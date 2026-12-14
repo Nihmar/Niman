@@ -6078,4 +6078,14 @@ final class GalicianStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'A descarga aínda non está dispoñible nesta versión.';
+  @override
+  String get tabShelf => 'Andel';
+  @override
+  String get shelfInLibrary => 'Na biblioteca';
+  @override
+  String get shelfReading => 'Lendo';
+  @override
+  String get shelfGridPending =>
+      'Aquí aparecerán os libros da biblioteca, con cubertas, filtros e orde. '
+      'Esa parte aínda está por chegar.';
 }

@@ -5448,4 +5448,12 @@ final class ChineseStrings extends Strings {
   String get catalogDownloadIntoLibrary => '下载到资料库';
   @override
   String get catalogDownloadSoon => '此版本暂不支持下载。';
+  @override
+  String get tabShelf => '书架';
+  @override
+  String get shelfInLibrary => '资料库中';
+  @override
+  String get shelfReading => '在读';
+  @override
+  String get shelfGridPending => '资料库中的书将在此列出,带封面、筛选和排序。这部分尚未推出。';
 }

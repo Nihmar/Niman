@@ -6098,4 +6098,14 @@ final class BelarusianStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'Спампоўка пакуль недаступная ў гэтай версіі.';
+  @override
+  String get tabShelf => 'Паліца';
+  @override
+  String get shelfInLibrary => 'У бібліятэцы';
+  @override
+  String get shelfReading => 'Чытаю';
+  @override
+  String get shelfGridPending =>
+      'Тут будуць кнігі бібліятэкі з вокладкамі, фільтрамі і сартаваннем. '
+      'Гэтая частка яшчэ наперадзе.';
 }

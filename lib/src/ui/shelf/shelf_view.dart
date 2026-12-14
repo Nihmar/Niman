@@ -1,0 +1,190 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:niman/src/library/session.dart';
+import 'package:niman/src/opds/catalog/catalog.dart';
+import 'package:niman/src/ui/shelf/catalog_actions.dart';
+import 'package:niman/src/ui/shelf/catalog_browser.dart';
+import 'package:niman/src/ui/shelf/catalog_browser_page.dart';
+import 'package:niman/src/ui/shelf/catalog_downloads.dart';
+import 'package:niman/src/ui/shelf/catalog_feeds.dart';
+import 'package:niman/src/ui/shelf/catalog_probe_fn.dart';
+import 'package:niman/src/ui/shelf/catalog_thumbnail.dart';
+import 'package:niman/src/ui/shelf/shelf_catalogs.dart';
+import 'package:niman/src/ui/shelf/shelf_catalogs_page.dart';
+import 'package:niman/src/ui/shelf/shelf_column.dart';
+import 'package:niman/src/ui/shelf/shelf_library_page.dart';
+import 'package:niman/src/ui/shelf/shelf_shape.dart';
+import 'package:niman/src/ui/strings.dart';
+
+/// The Shelf (#1523): the library's books, and the library's OPDS catalogs.
+///
+/// On a wide window a column — **In the library**, **Catalogs** and each
+/// catalog, **Add catalog** — stands beside the page it picks. On a phone,
+/// and on a tablet held upright, there is no column: the library's page is
+/// the tab, with a **Catalogs** button heading it.
+///
+/// The catalogs are the library's `LibraryFeature.catalogs`: off, there is
+/// no column entry and no button, and the library's page is all there is.
+final class ShelfView extends StatefulWidget {
+  /// The Shelf of [session]'s library; [openFile] opens a book, comic or
+  /// PDF at its library-relative path in its reader, as the tree does.
+  ///
+  /// [opener], [downloads] and [thumbnail] are the seams of the catalogs'
+  /// browsing: the feeds, the download engine and the thumbnails.
+  const new({
+    required this.session,
+    required this.openFile,
+    this.opener = openCatalogFeeds,
+    this.probe,
+    this.reading = readShelfReading,
+    this.downloads,
+    this.thumbnail = placeholderThumbnail,
+    super.key,
+  });
+
+  /// The open library.
+  final LibrarySession session;
+
+  /// Opens a file in its reader.
+  final ValueChanged<String> openFile;
+
+  /// Opens a catalog's feeds.
+  final CatalogFeedsOpener opener;
+
+  /// What tries a catalog's address, when it is not the service's own.
+  final CatalogProbeFn? probe;
+
+  /// Reads the files being read, for the **Reading** row.
+  final ShelfReadingLoader reading;
+
+  /// The download engine's answers; none until it is wired.
+  final CatalogDownloads? downloads;
+
+  /// Draws a thumbnail.
+  final CatalogThumbnailBuilder thumbnail;
+
+  @override
+  State<ShelfView> createState() => _ShelfViewState();
+}
+
+final class _ShelfViewState extends State<ShelfView> {
+  late final ShelfCatalogs _catalogs = ShelfCatalogs(widget.session);
+  late final CatalogActions _actions = CatalogActions(
+    session: widget.session,
+    catalogs: _catalogs,
+    probe: widget.probe,
+  );
+  late final CatalogDownloads _downloads =
+      widget.downloads ?? NoCatalogDownloads();
+  String? _selected;
+
+  @override
+  void dispose() {
+    _catalogs.dispose();
+    if (widget.downloads == null) {
+      (_downloads as NoCatalogDownloads).dispose();
+    }
+    super.dispose();
+  }
+
+  Future<void> _add() async {
+    final added = await _actions.add(context);
+    if (added != null && mounted) setState(() => _selected = added.id);
+  }
+
+  Future<void> _remove(Catalog catalog) async {
+    final removed = await _actions.remove(context, catalog);
+    if (removed && mounted && _selected == catalog.id) {
+      setState(() => _selected = null);
+    }
+  }
+
+  /// Opens [catalog] on a page of its own.
+  void _push(Catalog catalog) {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (context) => CatalogBrowserPage(
+          catalogs: _catalogs,
+          catalogId: catalog.id,
+          actions: _actions,
+          opener: widget.opener,
+          downloads: _downloads,
+          thumbnail: widget.thumbnail,
+        ),
+      ),
+    );
+  }
+
+  void _openCatalogs() {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (context) => ShelfCatalogsPage(
+          catalogs: _catalogs,
+          actions: _actions,
+          onOpen: _push,
+        ),
+      ),
+    );
+  }
+
+  Widget _catalogsButton() => Padding(
+    padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+    child: Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: OutlinedButton.icon(
+        key: const Key('shelf-catalogs-button'),
+        onPressed: _openCatalogs,
+        icon: const Icon(Icons.cloud_outlined),
+        label: Text(AppStrings.shelfCatalogs),
+      ),
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: _catalogs,
+      builder: (context, _) {
+        final column = ShelfShape.column(context);
+        final catalogsOn = _catalogs.enabled;
+        final selected = column && catalogsOn
+            ? _catalogs.byId(_selected)
+            : null;
+        final page = selected == null
+            ? ShelfLibraryPage(
+                root: widget.session.root,
+                onOpen: widget.openFile,
+                loader: widget.reading,
+                header: !column && catalogsOn ? _catalogsButton() : null,
+              )
+            : CatalogBrowser(
+                key: ValueKey(selected.id),
+                catalog: selected,
+                actions: _actions,
+                opener: widget.opener,
+                downloads: _downloads,
+                thumbnail: widget.thumbnail,
+              );
+        if (!column) return page;
+        return Row(
+          key: const Key('shelf-view'),
+          children: [
+            ShelfColumn(
+              catalogs: _catalogs.catalogs,
+              catalogsOn: catalogsOn,
+              selectedId: selected?.id,
+              onLibrary: () => setState(() => _selected = null),
+              onOpen: (catalog) => setState(() => _selected = catalog.id),
+              onAdd: () => unawaited(_add()),
+              onEdit: (catalog) => unawaited(_actions.edit(context, catalog)),
+              onRemove: (catalog) => unawaited(_remove(catalog)),
+            ),
+            const VerticalDivider(width: 1),
+            Expanded(child: page),
+          ],
+        );
+      },
+    );
+  }
+}

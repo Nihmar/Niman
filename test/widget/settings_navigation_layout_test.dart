@@ -26,7 +26,8 @@ void main() {
 
   Future<void> pump(
     WidgetTester tester, {
-    Size size = const Size(400, 900),
+    // Tall enough for every destination's row and the preview after them.
+    Size size = const Size(400, 1200),
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -55,7 +56,7 @@ void main() {
 
     final saved = await session.navigation;
     // Study starts hidden (#533), and the saved layout says so.
-    expect(saved.library?.hidden, {'todo', 'study'});
+    expect(saved.library?.hidden, {'todo', 'study', 'shelf'});
     expect(saved.device, isNull);
     expect(previewed(tester), [
       'files',
@@ -145,7 +146,7 @@ void main() {
 
     var saved = await session.navigation;
     expect(saved.library?.hidden, {'todo'}, reason: 'the library untouched');
-    expect(saved.device?.hidden, {'todo', 'search', 'study'});
+    expect(saved.device?.hidden, {'todo', 'search', 'study', 'shelf'});
 
     await tester.tap(find.text('This library'));
     await tester.pumpAndSettle();
@@ -184,7 +185,7 @@ void main() {
     await tester.pumpAndSettle();
     final saved = (await session.navigation).library!;
     expect(saved.start, 'home', reason: 'kept, to come back with Home');
-    expect(saved.hidden, {'home', 'study'});
+    expect(saved.hidden, {'home', 'study', 'shelf'});
     expect(
       find.text(
         AppStrings.navigationStartHidden(
@@ -213,6 +214,9 @@ void main() {
       tester,
     ) async {
       final opened = <bool>[];
+      tester.view.physicalSize = const Size(800, 1200);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
       await session.setNavigation(
         const NavigationLayout(order: ['search', 'files', 'todo']),
         onDevice: false,

@@ -6079,4 +6079,14 @@ final class SlovenianStrings extends Strings {
   String get catalogDownloadIntoLibrary => 'Prenesi v knjižnico';
   @override
   String get catalogDownloadSoon => 'Prenos v tej različici še ni na voljo.';
+  @override
+  String get tabShelf => 'Polica';
+  @override
+  String get shelfInLibrary => 'V knjižnici';
+  @override
+  String get shelfReading => 'V branju';
+  @override
+  String get shelfGridPending =>
+      'Tukaj bodo knjige iz knjižnice z naslovnicami, filtri in razvrščanjem. '
+      'Ta del šele pride.';
 }

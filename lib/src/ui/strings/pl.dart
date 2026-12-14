@@ -6118,4 +6118,14 @@ final class PolishStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'Pobieranie nie jest jeszcze dostępne w tej wersji.';
+  @override
+  String get tabShelf => 'Półka';
+  @override
+  String get shelfInLibrary => 'W bibliotece';
+  @override
+  String get shelfReading => 'W trakcie czytania';
+  @override
+  String get shelfGridPending =>
+      'Tu pojawią się książki z biblioteki, z okładkami, filtrami i '
+      'sortowaniem. Ta część dopiero powstanie.';
 }

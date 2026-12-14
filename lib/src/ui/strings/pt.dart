@@ -6072,4 +6072,14 @@ final class PortugueseStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'O download ainda não está disponível nesta versão.';
+  @override
+  String get tabShelf => 'Estante';
+  @override
+  String get shelfInLibrary => 'Na biblioteca';
+  @override
+  String get shelfReading => 'Lendo';
+  @override
+  String get shelfGridPending =>
+      'Aqui aparecerão os livros da biblioteca, com capas, filtros e '
+      'ordenação. Essa parte ainda está por vir.';
 }

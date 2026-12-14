@@ -6159,4 +6159,14 @@ final class GermanStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'Das Herunterladen ist in dieser Version noch nicht verfügbar.';
+  @override
+  String get tabShelf => 'Regal';
+  @override
+  String get shelfInLibrary => 'In der Bibliothek';
+  @override
+  String get shelfReading => 'Wird gelesen';
+  @override
+  String get shelfGridPending =>
+      'Hier erscheinen die Bücher der Bibliothek mit Covern, Filtern und '
+      'Sortierung. Dieser Teil kommt noch.';
 }

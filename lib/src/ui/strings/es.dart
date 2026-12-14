@@ -6116,4 +6116,14 @@ final class SpanishStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'La descarga aún no está disponible en esta versión.';
+  @override
+  String get tabShelf => 'Estantería';
+  @override
+  String get shelfInLibrary => 'En la biblioteca';
+  @override
+  String get shelfReading => 'Leyendo';
+  @override
+  String get shelfGridPending =>
+      'Aquí aparecerán los libros de la biblioteca, con portadas, filtros y '
+      'orden. Esa parte aún está por llegar.';
 }

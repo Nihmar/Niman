@@ -5964,4 +5964,14 @@ final class EnglishStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'Downloading is not available yet in this version.';
+  @override
+  String get tabShelf => 'Shelf';
+  @override
+  String get shelfInLibrary => 'In the library';
+  @override
+  String get shelfReading => 'Reading';
+  @override
+  String get shelfGridPending =>
+      "The library's books will be listed here, with covers, filters and "
+      'sorting. That part is still to come.';
 }

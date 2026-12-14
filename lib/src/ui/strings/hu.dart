@@ -6073,4 +6073,14 @@ final class HungarianStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'A letöltés még nem érhető el ebben a verzióban.';
+  @override
+  String get tabShelf => 'Polc';
+  @override
+  String get shelfInLibrary => 'A könyvtárban';
+  @override
+  String get shelfReading => 'Olvasás alatt';
+  @override
+  String get shelfGridPending =>
+      'Itt fognak megjelenni a könyvtár könyvei borítóval, szűrőkkel és '
+      'rendezéssel. Ez a rész még hátravan.';
 }

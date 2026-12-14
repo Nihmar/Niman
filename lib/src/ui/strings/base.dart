@@ -3189,4 +3189,8 @@ abstract base class Strings {
   String catalogFromCatalog(String name);
   String get catalogDownloadIntoLibrary;
   String get catalogDownloadSoon;
+  String get tabShelf;
+  String get shelfInLibrary;
+  String get shelfReading;
+  String get shelfGridPending;
 }

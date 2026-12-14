@@ -6077,4 +6077,14 @@ final class FinnishStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'Lataaminen ei ole vielä käytettävissä tässä versiossa.';
+  @override
+  String get tabShelf => 'Hylly';
+  @override
+  String get shelfInLibrary => 'Kirjastossa';
+  @override
+  String get shelfReading => 'Luettavana';
+  @override
+  String get shelfGridPending =>
+      'Tähän tulevat kirjaston kirjat kansineen, suodattimineen ja '
+      'lajitteluineen. Tämä osa on vielä tulossa.';
 }

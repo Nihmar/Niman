@@ -6070,4 +6070,14 @@ final class SwedishStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'Nedladdning är inte tillgänglig ännu i den här versionen.';
+  @override
+  String get tabShelf => 'Hylla';
+  @override
+  String get shelfInLibrary => 'I biblioteket';
+  @override
+  String get shelfReading => 'Läser nu';
+  @override
+  String get shelfGridPending =>
+      'Här visas bibliotekets böcker, med omslag, filter och sortering. Den '
+      'delen kommer senare.';
 }

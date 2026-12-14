@@ -6110,4 +6110,14 @@ final class DutchStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'Downloaden is in deze versie nog niet beschikbaar.';
+  @override
+  String get tabShelf => 'Plank';
+  @override
+  String get shelfInLibrary => 'In de bibliotheek';
+  @override
+  String get shelfReading => 'Aan het lezen';
+  @override
+  String get shelfGridPending =>
+      'Hier komen de boeken van de bibliotheek, met omslagen, filters en '
+      'sortering. Dat deel komt nog.';
 }

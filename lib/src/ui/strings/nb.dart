@@ -6017,4 +6017,14 @@ final class NorwegianStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'Nedlasting er ikke tilgjengelig ennå i denne versjonen.';
+  @override
+  String get tabShelf => 'Hylle';
+  @override
+  String get shelfInLibrary => 'I biblioteket';
+  @override
+  String get shelfReading => 'Under lesing';
+  @override
+  String get shelfGridPending =>
+      'Her kommer bibliotekets bøker, med omslag, filtre og sortering. Den '
+      'delen kommer senere.';
 }

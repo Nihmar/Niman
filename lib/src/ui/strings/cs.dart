@@ -6034,4 +6034,14 @@ final class CzechStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'Stahování zatím v této verzi není dostupné.';
+  @override
+  String get tabShelf => 'Police';
+  @override
+  String get shelfInLibrary => 'V knihovně';
+  @override
+  String get shelfReading => 'Rozečtené';
+  @override
+  String get shelfGridPending =>
+      'Tady budou knihy knihovny s obálkami, filtry a řazením. Tahle část '
+      'teprve přijde.';
 }

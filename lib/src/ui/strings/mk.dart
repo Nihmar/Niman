@@ -6078,4 +6078,14 @@ final class MacedonianStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'Преземањето сè уште не е достапно во оваа верзија.';
+  @override
+  String get tabShelf => 'Полица';
+  @override
+  String get shelfInLibrary => 'Во библиотеката';
+  @override
+  String get shelfReading => 'Во читање';
+  @override
+  String get shelfGridPending =>
+      'Овде ќе бидат книгите од библиотеката, со корици, филтри и '
+      'подредување. Тој дел допрва доаѓа.';
 }

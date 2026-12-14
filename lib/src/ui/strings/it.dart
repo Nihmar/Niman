@@ -6090,4 +6090,14 @@ final class ItalianStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'Lo scaricamento non è ancora disponibile in questa versione.';
+  @override
+  String get tabShelf => 'Scaffale';
+  @override
+  String get shelfInLibrary => 'Nella libreria';
+  @override
+  String get shelfReading => 'In lettura';
+  @override
+  String get shelfGridPending =>
+      'Qui compariranno i libri della libreria, con copertine, filtri e '
+      'ordinamento. Questa parte deve ancora arrivare.';
 }

@@ -5971,4 +5971,14 @@ final class EstonianStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'Allalaadimine pole selles versioonis veel saadaval.';
+  @override
+  String get tabShelf => 'Riiul';
+  @override
+  String get shelfInLibrary => 'Raamatukogus';
+  @override
+  String get shelfReading => 'Pooleli';
+  @override
+  String get shelfGridPending =>
+      'Siia tulevad raamatukogu raamatud koos kaante, filtrite ja '
+      'sortimisega. See osa on alles tulemas.';
 }

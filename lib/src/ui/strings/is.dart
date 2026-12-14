@@ -6034,4 +6034,14 @@ final class IcelandicStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'Niðurhal er ekki enn í boði í þessari útgáfu.';
+  @override
+  String get tabShelf => 'Hilla';
+  @override
+  String get shelfInLibrary => 'Í safninu';
+  @override
+  String get shelfReading => 'Í lestri';
+  @override
+  String get shelfGridPending =>
+      'Bækur safnsins birtast hér, með kápum, síum og röðun. Sá hluti er enn '
+      'ókominn.';
 }

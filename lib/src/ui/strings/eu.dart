@@ -6110,4 +6110,14 @@ final class BasqueStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'Deskarga ez dago oraindik eskuragarri bertsio honetan.';
+  @override
+  String get tabShelf => 'Apala';
+  @override
+  String get shelfInLibrary => 'Liburutegian';
+  @override
+  String get shelfReading => 'Irakurtzen';
+  @override
+  String get shelfGridPending =>
+      'Hemen liburutegiko liburuak agertuko dira, azalekin, iragazkiekin eta '
+      'ordenarekin. Zati hori oraindik badator.';
 }

@@ -6062,4 +6062,14 @@ final class BulgarianStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'Изтеглянето още не е налично в тази версия.';
+  @override
+  String get tabShelf => 'Рафт';
+  @override
+  String get shelfInLibrary => 'В библиотеката';
+  @override
+  String get shelfReading => 'Чета в момента';
+  @override
+  String get shelfGridPending =>
+      'Тук ще са книгите на библиотеката, с корици, филтри и подредба. Тази '
+      'част предстои.';
 }

@@ -5969,4 +5969,14 @@ final class HindiStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'इस संस्करण में डाउनलोड अभी उपलब्ध नहीं है।';
+  @override
+  String get tabShelf => 'शेल्फ़';
+  @override
+  String get shelfInLibrary => 'लाइब्रेरी में';
+  @override
+  String get shelfReading => 'पढ़ रहे हैं';
+  @override
+  String get shelfGridPending =>
+      'यहाँ लाइब्रेरी की किताबें कवर, फ़िल्टर और क्रम के साथ दिखेंगी। यह '
+      'हिस्सा अभी आना बाकी है।';
 }

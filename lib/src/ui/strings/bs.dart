@@ -6056,4 +6056,14 @@ final class BosnianStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'Preuzimanje još nije dostupno u ovoj verziji.';
+  @override
+  String get tabShelf => 'Polica';
+  @override
+  String get shelfInLibrary => 'U biblioteci';
+  @override
+  String get shelfReading => 'U čitanju';
+  @override
+  String get shelfGridPending =>
+      'Ovdje će biti knjige iz biblioteke, s koricama, filterima i '
+      'sortiranjem. Taj dio tek dolazi.';
 }

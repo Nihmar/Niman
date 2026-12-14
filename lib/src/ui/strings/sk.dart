@@ -6064,4 +6064,14 @@ final class SlovakStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'Sťahovanie zatiaľ nie je v tejto verzii dostupné.';
+  @override
+  String get tabShelf => 'Polica';
+  @override
+  String get shelfInLibrary => 'V knižnici';
+  @override
+  String get shelfReading => 'Rozčítané';
+  @override
+  String get shelfGridPending =>
+      'Tu budú knihy knižnice s obálkami, filtrami a radením. Táto časť ešte '
+      'len príde.';
 }

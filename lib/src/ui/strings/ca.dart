@@ -6128,4 +6128,14 @@ final class CatalanStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'La baixada encara no està disponible en aquesta versió.';
+  @override
+  String get tabShelf => 'Prestatge';
+  @override
+  String get shelfInLibrary => 'A la biblioteca';
+  @override
+  String get shelfReading => 'Llegint';
+  @override
+  String get shelfGridPending =>
+      'Aquí hi haurà els llibres de la biblioteca, amb portades, filtres i '
+      "ordenació. Aquesta part encara ha d'arribar.";
 }

@@ -6086,4 +6086,14 @@ final class UkrainianStrings extends Strings {
   String get catalogDownloadIntoLibrary => 'Завантажити до бібліотеки';
   @override
   String get catalogDownloadSoon => 'Завантаження ще недоступне в цій версії.';
+  @override
+  String get tabShelf => 'Полиця';
+  @override
+  String get shelfInLibrary => 'У бібліотеці';
+  @override
+  String get shelfReading => 'Читаю';
+  @override
+  String get shelfGridPending =>
+      "Тут з'являться книги бібліотеки з обкладинками, фільтрами та "
+      'сортуванням. Ця частина ще попереду.';
 }

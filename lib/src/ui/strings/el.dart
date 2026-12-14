@@ -6219,4 +6219,14 @@ final class GreekStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'Η λήψη δεν είναι ακόμη διαθέσιμη σε αυτή την έκδοση.';
+  @override
+  String get tabShelf => 'Ράφι';
+  @override
+  String get shelfInLibrary => 'Στη βιβλιοθήκη';
+  @override
+  String get shelfReading => 'Διαβάζω';
+  @override
+  String get shelfGridPending =>
+      'Εδώ θα εμφανίζονται τα βιβλία της βιβλιοθήκης, με εξώφυλλα, φίλτρα και '
+      'ταξινόμηση. Αυτό το μέρος έρχεται αργότερα.';
 }

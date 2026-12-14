@@ -6207,4 +6207,14 @@ final class FrenchStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       "Le téléchargement n'est pas encore disponible dans cette version.";
+  @override
+  String get tabShelf => 'Étagère';
+  @override
+  String get shelfInLibrary => 'Dans la bibliothèque';
+  @override
+  String get shelfReading => 'En cours de lecture';
+  @override
+  String get shelfGridPending =>
+      'Les livres de la bibliothèque seront listés ici, avec couvertures, '
+      'filtres et tri. Cette partie reste à venir.';
 }

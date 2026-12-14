@@ -6006,4 +6006,14 @@ final class DanishStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'Download er endnu ikke tilgængelig i denne version.';
+  @override
+  String get tabShelf => 'Hylde';
+  @override
+  String get shelfInLibrary => 'I biblioteket';
+  @override
+  String get shelfReading => 'I gang med at læse';
+  @override
+  String get shelfGridPending =>
+      'Her kommer bibliotekets bøger med omslag, filtre og sortering. Den del '
+      'mangler endnu.';
 }

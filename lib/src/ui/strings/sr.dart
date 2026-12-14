@@ -6049,4 +6049,14 @@ final class SerbianStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'Преузимање још није доступно у овој верзији.';
+  @override
+  String get tabShelf => 'Полица';
+  @override
+  String get shelfInLibrary => 'У библиотеци';
+  @override
+  String get shelfReading => 'У читању';
+  @override
+  String get shelfGridPending =>
+      'Овде ће бити књиге из библиотеке, са корицама, филтерима и сортирањем. '
+      'Тај део тек долази.';
 }

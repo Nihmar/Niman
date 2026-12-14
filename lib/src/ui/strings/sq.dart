@@ -6087,4 +6087,14 @@ final class AlbanianStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'Shkarkimi nuk është ende i disponueshëm në këtë version.';
+  @override
+  String get tabShelf => 'Rafti';
+  @override
+  String get shelfInLibrary => 'Në bibliotekë';
+  @override
+  String get shelfReading => 'Duke lexuar';
+  @override
+  String get shelfGridPending =>
+      'Këtu do të dalin librat e bibliotekës, me kapakë, filtra dhe renditje. '
+      'Kjo pjesë do të vijë më vonë.';
 }

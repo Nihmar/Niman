@@ -6127,6 +6127,16 @@ final class RomanianStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'Descărcarea nu este încă disponibilă în această versiune.';
+  @override
+  String get tabShelf => 'Raft';
+  @override
+  String get shelfInLibrary => 'În bibliotecă';
+  @override
+  String get shelfReading => 'În lectură';
+  @override
+  String get shelfGridPending =>
+      'Aici vor apărea cărțile bibliotecii, cu coperți, filtre și sortare. '
+      'Această parte urmează.';
 }
 
 /// The "de" Romanian puts between a number from 20 up and what it counts:

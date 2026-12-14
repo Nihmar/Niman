@@ -6059,4 +6059,14 @@ final class CroatianStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'Preuzimanje još nije dostupno u ovoj verziji.';
+  @override
+  String get tabShelf => 'Polica';
+  @override
+  String get shelfInLibrary => 'U knjižnici';
+  @override
+  String get shelfReading => 'U čitanju';
+  @override
+  String get shelfGridPending =>
+      'Ovdje će biti knjige iz knjižnice, s koricama, filtrima i sortiranjem. '
+      'Taj dio tek dolazi.';
 }

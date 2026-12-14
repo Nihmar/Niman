@@ -3017,4 +3017,8 @@ final class AppStrings {
   static String catalogFromCatalog(String name) => _s.catalogFromCatalog(name);
   static String get catalogDownloadIntoLibrary => _s.catalogDownloadIntoLibrary;
   static String get catalogDownloadSoon => _s.catalogDownloadSoon;
+  static String get tabShelf => _s.tabShelf;
+  static String get shelfInLibrary => _s.shelfInLibrary;
+  static String get shelfReading => _s.shelfReading;
+  static String get shelfGridPending => _s.shelfGridPending;
 }

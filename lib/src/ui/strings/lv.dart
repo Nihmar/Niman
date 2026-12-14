@@ -6035,4 +6035,14 @@ final class LatvianStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'Lejupielāde šajā versijā vēl nav pieejama.';
+  @override
+  String get tabShelf => 'Plaukts';
+  @override
+  String get shelfInLibrary => 'Bibliotēkā';
+  @override
+  String get shelfReading => 'Lasāmās';
+  @override
+  String get shelfGridPending =>
+      'Šeit būs bibliotēkas grāmatas ar vāciņiem, filtriem un kārtošanu. Šī '
+      'daļa vēl tiks pievienota.';
 }

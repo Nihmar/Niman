@@ -5996,4 +5996,14 @@ final class TurkishStrings extends Strings {
   String get catalogDownloadIntoLibrary => 'Kitaplığa indir';
   @override
   String get catalogDownloadSoon => 'İndirme bu sürümde henüz kullanılamıyor.';
+  @override
+  String get tabShelf => 'Raf';
+  @override
+  String get shelfInLibrary => 'Kitaplıkta';
+  @override
+  String get shelfReading => 'Okunuyor';
+  @override
+  String get shelfGridPending =>
+      'Kitaplıktaki kitaplar burada kapaklar, süzgeçler ve sıralamayla '
+      'listelenecek. Bu kısım henüz gelmedi.';
 }

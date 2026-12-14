@@ -5571,4 +5571,13 @@ final class JapaneseStrings extends Strings {
   String get catalogDownloadIntoLibrary => 'ライブラリにダウンロード';
   @override
   String get catalogDownloadSoon => 'このバージョンではまだダウンロードできません。';
+  @override
+  String get tabShelf => '本棚';
+  @override
+  String get shelfInLibrary => 'ライブラリ内';
+  @override
+  String get shelfReading => '読書中';
+  @override
+  String get shelfGridPending =>
+      'ここにライブラリの本が表紙、フィルター、並べ替えとともに並びます。この部分は今後追加されます。';
 }

@@ -38,7 +38,22 @@ void main() {
       expect(featureOf(AppCommand.tabStudy), LibraryFeature.kindFlashcards);
       expect(featureOf(AppCommand.newKanban), LibraryFeature.kindKanban);
       expect(featureOf(AppCommand.tabHome), LibraryFeature.home);
+      expect(featureOf(AppCommand.tabShelf), LibraryFeature.readers);
+      expect(featureOf(AppCommand.addCatalog), LibraryFeature.catalogs);
     });
+
+    test(
+      'Add catalog goes with the catalogs, and the Shelf with the readers',
+      () {
+        final noCatalogs = off([LibraryFeature.catalogs]);
+        expect(commandFeatureOn(AppCommand.addCatalog, noCatalogs), isFalse);
+        expect(commandFeatureOn(AppCommand.tabShelf, noCatalogs), isTrue);
+        final noReaders = off([LibraryFeature.readers]);
+        expect(commandFeatureOn(AppCommand.tabShelf, noReaders), isFalse);
+        // A child follows its parent: no readers, no catalogs.
+        expect(commandFeatureOn(AppCommand.addCatalog, noReaders), isFalse);
+      },
+    );
 
     test('files, the editor, export, trash and settings are core', () {
       for (final command in [

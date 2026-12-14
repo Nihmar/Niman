@@ -6110,4 +6110,14 @@ final class LithuanianStrings extends Strings {
   @override
   String get catalogDownloadSoon =>
       'Atsisiuntimas šioje versijoje dar nepasiekiamas.';
+  @override
+  String get tabShelf => 'Lentyna';
+  @override
+  String get shelfInLibrary => 'Bibliotekoje';
+  @override
+  String get shelfReading => 'Skaitoma';
+  @override
+  String get shelfGridPending =>
+      'Čia bus bibliotekos knygos su viršeliais, filtrais ir rikiavimu. Ši '
+      'dalis dar bus pridėta.';
 }
