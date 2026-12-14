@@ -213,4 +213,23 @@ void main() {
       expect(result.xhtml, contains('<li id="u">uno</li><li>uno bis</li>'));
     });
   });
+
+  test('a paragraph added by a definition list is no term', () {
+    final book = chapterOf(
+      page(
+        '<p class="indent">Prima del glossario.</p>\n'
+        '<dl><dt>Termine</dt><dd>Significato del termine.</dd></dl>\n'
+        '<p class="indent">Dopo il glossario.</p>\n',
+      ),
+    );
+    final result = writeChecked(
+      book,
+      book.markdown.replaceFirst(
+        '**Termine**',
+        'Nuovo paragrafo.\n\n**Termine**',
+      ),
+    );
+    expect(result.xhtml, isNot(contains('<dt>Nuovo')));
+    expect(result.xhtml, contains('<p class="indent">Nuovo paragrafo.</p>'));
+  });
 }

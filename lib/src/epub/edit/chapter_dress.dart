@@ -54,7 +54,8 @@ final class DressBook {
   Dress? _of(MdLeaf leaf) {
     final element = leaf.site?.element;
     if (leaf.kind != MdKind.paragraph || element == null) return null;
-    if (leaf.site!.isRun) return null;
+    if (leaf.site!.isRun || leaf.lock != null) return null;
+    if (element.local != 'p' && element.local != 'div') return null;
     return (
       name: element.name,
       open: bareTag(c.text.substring(element.start, element.openEnd)),

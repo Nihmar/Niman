@@ -259,11 +259,11 @@ final class NodeRenderer {
     )?.site;
     final li = site?.element;
     final from = c.pairing.movedFromOld[head];
-    final id = from == null ? null : relocatedId(c, from);
-    var open = li == null
+    // An item's `id` stays an anchor where it was: on an item, in a list of
+    // notes, it would make of it a note.
+    final open = li == null
         ? '<li>'
         : _bare(c.text.substring(li.start, li.openEnd));
-    if (id != null) open = _withId(open, id);
     final inner = site?.inner;
     final wrapOpen = inner == null
         ? ''
