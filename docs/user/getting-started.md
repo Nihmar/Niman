@@ -76,6 +76,7 @@ any step; nothing of it is left in your library.
   `::` lines and highlights, studied with spaced repetition.
 - [Kanban boards](kanban.md) — a note as columns of cards, dragged on a
   computer, moved from a sheet on a phone.
+- [Shelf](shelf.md) — the library's books, and OPDS catalogs to browse.
 - [Organization](organization.md) — trash, history, templates, tags — and
   reading pictures, PDFs and books.
 - [Export](export.md) — a note, a folder or the library out as Markdown,

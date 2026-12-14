@@ -5912,4 +5912,135 @@ final class NorwegianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Det kunne ikke lages noe bilde til denne merknaden.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Kataloger';
+  @override
+  String get featureOffCatalogs =>
+      'Ingen kataloger: Hyllen beholder bare bibliotekets egne bøker.';
+  @override
+  String get shelfAddCatalog => 'Legg til katalog';
+  @override
+  String get shelfNoCatalogs =>
+      'Ingen kataloger ennå. Legg til en for å bla gjennom bøkene.';
+  @override
+  String get shelfOfferBody =>
+      'Hyllen samler katalogene og bøkene dine. Vis den i navigasjonen?';
+  @override
+  String get catalogEdit => 'Rediger';
+  @override
+  String get catalogEditTitle => 'Rediger katalog';
+  @override
+  String get catalogRemove => 'Fjern';
+  @override
+  String catalogRemoveTitle(String name) => 'Fjerne «$name»?';
+  @override
+  String get catalogRemoveBody =>
+      'Katalogen fjernes fra biblioteket på alle enheter, og passordet fra '
+      'denne. Bøker som allerede er lastet ned, blir værende.';
+  @override
+  String get catalogAddressLabel => 'Katalogens adresse';
+  @override
+  String get catalogName => 'Navn';
+  @override
+  String get catalogPasswordNote =>
+      'Passordet blir på denne enheten, i systemets sikre lagring. Katalogens '
+      'navn, adresse og bruker følger biblioteket: andre enheter spør bare om '
+      'passordet.';
+  @override
+  String get catalogTry => 'Prøv';
+  @override
+  String get catalogAdd => 'Legg til';
+  @override
+  String get catalogPlainWarning =>
+      'Adressen er http://: passordet og bøkene sendes ukryptert. Det går '
+      'fint på et hjemmenettverk eller over VPN.';
+  @override
+  String catalogFound(String title) => 'OPDS-katalog «$title».';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS-katalog «$title». Den ber om bruker og passord.';
+  @override
+  String get catalogNeedsCredentials => 'Katalogen ber om bruker og passord.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Katalogen godtok ikke denne brukeren og dette passordet.';
+  @override
+  String get catalogNotOpds => 'Adressen svarer, men ikke med en OPDS-katalog.';
+  @override
+  String get catalogNotFound => 'Det er ingenting på denne adressen.';
+  @override
+  String get catalogUnreachable => 'Katalogen kunne ikke nås.';
+  @override
+  String get catalogAddressEmpty => 'Skriv inn katalogens adresse.';
+  @override
+  String get catalogAddressScheme =>
+      'Adressen må begynne med http:// eller https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'La bruker og passord stå utenfor adressen: de har egne felt.';
+  @override
+  String get catalogAddressInvalid => 'Dette er ikke en nettadresse.';
+  @override
+  String catalogPasswordTitle(String name) => 'Passord for «$name»';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Denne enheten har ikke passord for $user ennå. Det blir her, i '
+      'systemets sikre lagring.';
+  @override
+  String get catalogEnterPassword => 'Skriv inn passord';
+  @override
+  String get catalogBack => 'Tilbake';
+  @override
+  String get catalogSearchHint => 'Søk i katalogen';
+  @override
+  String get catalogEmpty => 'Ingenting her.';
+  @override
+  String get catalogMoreFailed => 'Neste side kunne ikke lastes.';
+  @override
+  String get catalogStateDrm => 'Beskyttet med DRM: Niman kan ikke åpne den';
+  @override
+  String get catalogStateNoFormat => 'Ingen format som Niman kan åpne';
+  @override
+  String catalogDownloading(String percent) => 'Laster ned $percent %';
+  @override
+  String get catalogDownloadingUnknown => 'Laster ned…';
+  @override
+  String get catalogFormats => 'Format';
+  @override
+  String get catalogFormatNoOpen => 'åpnes ikke i Niman';
+  @override
+  String catalogFromCatalog(String name) => 'Fra katalogen $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Last ned til biblioteket';
+  @override
+  String get tabShelf => 'Hylle';
+  @override
+  String get shelfInLibrary => 'I biblioteket';
+  @override
+  String get shelfReading => 'Under lesing';
+  @override
+  String get shelfGridPending =>
+      'Her kommer bibliotekets bøker, med omslag, filtre og sortering. Den '
+      'delen kommer senere.';
+  @override
+  String get catalogStorageFull => 'Det er ikke mer plass på enheten.';
+  @override
+  String get catalogStorageFailed =>
+      'Det går ikke an å skrive til bibliotekets mappe.';
+  @override
+  String get catalogDownloadNotBook => 'Katalogen sendte ikke en bok.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '«$title» ble ikke lastet ned. $reason';
+  @override
+  String get booksFolderDefault => 'Bøker';
+  @override
+  String get unknownAuthorFolder => 'Ukjent forfatter';
+  @override
+  String get catalogDownloadFolderTitle => 'Nedlastingsmappe';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Bøkene legges her, én mappe per forfatter.';
 }

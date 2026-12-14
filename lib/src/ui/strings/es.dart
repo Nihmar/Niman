@@ -6005,4 +6005,141 @@ final class SpanishStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'No se pudo crear una imagen para esta anotación.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Catálogos';
+  @override
+  String get featureOffCatalogs =>
+      'Sin catálogos: la Estantería solo guarda los libros de la propia '
+      'biblioteca.';
+  @override
+  String get shelfAddCatalog => 'Añadir catálogo';
+  @override
+  String get shelfNoCatalogs =>
+      'Aún no hay catálogos. Añade uno para explorar sus libros.';
+  @override
+  String get shelfOfferBody =>
+      'La Estantería reúne tus catálogos y tus libros. ¿Mostrarla en la '
+      'navegación?';
+  @override
+  String get catalogEdit => 'Editar';
+  @override
+  String get catalogEditTitle => 'Editar catálogo';
+  @override
+  String get catalogRemove => 'Quitar';
+  @override
+  String catalogRemoveTitle(String name) => '¿Quitar «$name»?';
+  @override
+  String get catalogRemoveBody =>
+      'El catálogo se quita de la biblioteca en todos los dispositivos, y su '
+      'contraseña de este. Los libros ya descargados se quedan.';
+  @override
+  String get catalogAddressLabel => 'Dirección del catálogo';
+  @override
+  String get catalogName => 'Nombre';
+  @override
+  String get catalogPasswordNote =>
+      'La contraseña se queda en este dispositivo, en el almacenamiento '
+      'seguro del sistema. El nombre, la dirección y el usuario del catálogo '
+      'viajan con la biblioteca: los demás dispositivos solo piden la '
+      'contraseña.';
+  @override
+  String get catalogTry => 'Probar';
+  @override
+  String get catalogAdd => 'Añadir';
+  @override
+  String get catalogPlainWarning =>
+      'La dirección es http://: la contraseña y los libros viajan sin cifrar. '
+      'Es aceptable en una red doméstica o con una VPN.';
+  @override
+  String catalogFound(String title) => 'Catálogo OPDS «$title».';
+  @override
+  String catalogFoundAccount(String title) =>
+      'Catálogo OPDS «$title». Pide usuario y contraseña.';
+  @override
+  String get catalogNeedsCredentials =>
+      'El catálogo pide usuario y contraseña.';
+  @override
+  String get catalogCredentialsRefused =>
+      'El catálogo no ha aceptado este usuario y contraseña.';
+  @override
+  String get catalogNotOpds =>
+      'Esta dirección responde, pero no con un catálogo OPDS.';
+  @override
+  String get catalogNotFound => 'No hay nada en esta dirección.';
+  @override
+  String get catalogUnreachable => 'No se ha podido acceder al catálogo.';
+  @override
+  String get catalogAddressEmpty => 'Escribe la dirección del catálogo.';
+  @override
+  String get catalogAddressScheme =>
+      'La dirección debe empezar por http:// o https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'No pongas el usuario y la contraseña en la dirección: tienen sus '
+      'propios campos.';
+  @override
+  String get catalogAddressInvalid => 'Esto no es una dirección web.';
+  @override
+  String catalogPasswordTitle(String name) => 'Contraseña de «$name»';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Este dispositivo aún no tiene contraseña para $user. Se quedará aquí, '
+      'en el almacenamiento seguro del sistema.';
+  @override
+  String get catalogEnterPassword => 'Introducir contraseña';
+  @override
+  String get catalogBack => 'Atrás';
+  @override
+  String get catalogSearchHint => 'Buscar en el catálogo';
+  @override
+  String get catalogEmpty => 'No hay nada aquí.';
+  @override
+  String get catalogMoreFailed => 'No se ha podido cargar la página siguiente.';
+  @override
+  String get catalogStateDrm => 'Protegido con DRM: Niman no puede abrirlo';
+  @override
+  String get catalogStateNoFormat => 'Ningún formato que Niman pueda abrir';
+  @override
+  String catalogDownloading(String percent) => 'Descargando $percent %';
+  @override
+  String get catalogDownloadingUnknown => 'Descargando…';
+  @override
+  String get catalogFormats => 'Formato';
+  @override
+  String get catalogFormatNoOpen => 'no se abre en Niman';
+  @override
+  String catalogFromCatalog(String name) => 'Del catálogo $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Descargar a la biblioteca';
+  @override
+  String get tabShelf => 'Estantería';
+  @override
+  String get shelfInLibrary => 'En la biblioteca';
+  @override
+  String get shelfReading => 'Leyendo';
+  @override
+  String get shelfGridPending =>
+      'Aquí aparecerán los libros de la biblioteca, con portadas, filtros y '
+      'orden. Esa parte aún está por llegar.';
+  @override
+  String get catalogStorageFull => 'No queda espacio en este dispositivo.';
+  @override
+  String get catalogStorageFailed =>
+      'No se puede escribir en la carpeta de la biblioteca.';
+  @override
+  String get catalogDownloadNotBook => 'El catálogo no ha enviado un libro.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '«$title» no se ha descargado. $reason';
+  @override
+  String get booksFolderDefault => 'Libros';
+  @override
+  String get unknownAuthorFolder => 'Autor desconocido';
+  @override
+  String get catalogDownloadFolderTitle => 'Carpeta de descargas';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Los libros van aquí, una carpeta por autor.';
 }

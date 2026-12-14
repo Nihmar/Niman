@@ -6001,4 +6001,139 @@ final class DutchStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Er kon geen afbeelding voor deze aantekening worden gemaakt.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Catalogi';
+  @override
+  String get featureOffCatalogs =>
+      'Geen catalogi: de Plank bewaart alleen de eigen boeken van de '
+      'bibliotheek.';
+  @override
+  String get shelfAddCatalog => 'Catalogus toevoegen';
+  @override
+  String get shelfNoCatalogs =>
+      'Nog geen catalogi. Voeg er een toe om de boeken te bekijken.';
+  @override
+  String get shelfOfferBody =>
+      'De Plank bevat je catalogi en boeken. In de navigatie tonen?';
+  @override
+  String get catalogEdit => 'Bewerken';
+  @override
+  String get catalogEditTitle => 'Catalogus bewerken';
+  @override
+  String get catalogRemove => 'Verwijderen';
+  @override
+  String catalogRemoveTitle(String name) => '‘$name’ verwijderen?';
+  @override
+  String get catalogRemoveBody =>
+      'De catalogus verdwijnt op alle apparaten uit de bibliotheek, en het '
+      'wachtwoord van dit apparaat. Al gedownloade boeken blijven staan.';
+  @override
+  String get catalogAddressLabel => 'Adres van de catalogus';
+  @override
+  String get catalogName => 'Naam';
+  @override
+  String get catalogPasswordNote =>
+      'Het wachtwoord blijft op dit apparaat, in de beveiligde opslag van het '
+      'systeem. Naam, adres en gebruiker van de catalogus reizen mee met de '
+      'bibliotheek: andere apparaten vragen alleen om het wachtwoord.';
+  @override
+  String get catalogTry => 'Proberen';
+  @override
+  String get catalogAdd => 'Toevoegen';
+  @override
+  String get catalogPlainWarning =>
+      'Het adres is http://: het wachtwoord en de boeken reizen '
+      'onversleuteld. Op een thuisnetwerk of via een VPN is dat prima.';
+  @override
+  String catalogFound(String title) => 'OPDS-catalogus ‘$title’.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS-catalogus ‘$title’. Hij vraagt om een gebruiker en wachtwoord.';
+  @override
+  String get catalogNeedsCredentials =>
+      'De catalogus vraagt om een gebruiker en wachtwoord.';
+  @override
+  String get catalogCredentialsRefused =>
+      'De catalogus heeft deze gebruiker en dit wachtwoord niet geaccepteerd.';
+  @override
+  String get catalogNotOpds =>
+      'Dit adres antwoordt, maar niet met een OPDS-catalogus.';
+  @override
+  String get catalogNotFound => 'Op dit adres is niets te vinden.';
+  @override
+  String get catalogUnreachable => 'De catalogus is niet bereikbaar.';
+  @override
+  String get catalogAddressEmpty => 'Typ het adres van de catalogus.';
+  @override
+  String get catalogAddressScheme =>
+      'Het adres moet beginnen met http:// of https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Zet gebruiker en wachtwoord niet in het adres: daarvoor zijn eigen '
+      'velden.';
+  @override
+  String get catalogAddressInvalid => 'Dit is geen webadres.';
+  @override
+  String catalogPasswordTitle(String name) => 'Wachtwoord voor ‘$name’';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Dit apparaat heeft nog geen wachtwoord voor $user. Het blijft hier, in '
+      'de beveiligde opslag van het systeem.';
+  @override
+  String get catalogEnterPassword => 'Wachtwoord invoeren';
+  @override
+  String get catalogBack => 'Terug';
+  @override
+  String get catalogSearchHint => 'Zoeken in de catalogus';
+  @override
+  String get catalogEmpty => 'Hier is niets.';
+  @override
+  String get catalogMoreFailed => 'De volgende pagina kon niet worden geladen.';
+  @override
+  String get catalogStateDrm => 'Beveiligd met DRM: Niman kan het niet openen';
+  @override
+  String get catalogStateNoFormat => 'Geen formaat dat Niman kan openen';
+  @override
+  String catalogDownloading(String percent) => 'Downloaden $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Downloaden…';
+  @override
+  String get catalogFormats => 'Formaat';
+  @override
+  String get catalogFormatNoOpen => 'opent niet in Niman';
+  @override
+  String catalogFromCatalog(String name) => 'Uit de catalogus $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Downloaden naar de bibliotheek';
+  @override
+  String get tabShelf => 'Plank';
+  @override
+  String get shelfInLibrary => 'In de bibliotheek';
+  @override
+  String get shelfReading => 'Aan het lezen';
+  @override
+  String get shelfGridPending =>
+      'Hier komen de boeken van de bibliotheek, met omslagen, filters en '
+      'sortering. Dat deel komt nog.';
+  @override
+  String get catalogStorageFull => 'Er is geen ruimte meer op dit apparaat.';
+  @override
+  String get catalogStorageFailed =>
+      'In de map van de bibliotheek kan niet worden geschreven.';
+  @override
+  String get catalogDownloadNotBook => 'De catalogus heeft geen boek gestuurd.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '‘$title’ is niet gedownload. $reason';
+  @override
+  String get booksFolderDefault => 'Boeken';
+  @override
+  String get unknownAuthorFolder => 'Onbekende auteur';
+  @override
+  String get catalogDownloadFolderTitle => 'Downloadmap';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Boeken komen hier, één map per auteur.';
 }

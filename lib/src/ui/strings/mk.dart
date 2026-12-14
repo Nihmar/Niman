@@ -5971,4 +5971,137 @@ final class MacedonianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Не можеше да се создаде слика за оваа анотација.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Каталози';
+  @override
+  String get featureOffCatalogs =>
+      'Без каталози: полицата ги чува само книгите на самата библиотека.';
+  @override
+  String get shelfAddCatalog => 'Додај каталог';
+  @override
+  String get shelfNoCatalogs =>
+      'Сè уште нема каталози. Додајте еден за да ги прелистувате неговите '
+      'книги.';
+  @override
+  String get shelfOfferBody =>
+      'Полицата ги содржи вашите каталози и книги. Да се прикаже во '
+      'навигацијата?';
+  @override
+  String get catalogEdit => 'Уреди';
+  @override
+  String get catalogEditTitle => 'Уредување на каталог';
+  @override
+  String get catalogRemove => 'Отстрани';
+  @override
+  String catalogRemoveTitle(String name) => 'Да се отстрани „$name“?';
+  @override
+  String get catalogRemoveBody =>
+      'Каталогот се отстранува од библиотеката на сите уреди, а неговата '
+      'лозинка од овој. Веќе преземените книги остануваат.';
+  @override
+  String get catalogAddressLabel => 'Адреса на каталогот';
+  @override
+  String get catalogName => 'Име';
+  @override
+  String get catalogPasswordNote =>
+      'Лозинката останува на овој уред, во безбедното складиште на системот. '
+      'Името, адресата и корисникот на каталогот патуваат со библиотеката: '
+      'другите уреди бараат само лозинка.';
+  @override
+  String get catalogTry => 'Пробај';
+  @override
+  String get catalogAdd => 'Додај';
+  @override
+  String get catalogPlainWarning =>
+      'Адресата е http://: лозинката и книгите патуваат нешифрирани. Тоа е во '
+      'ред на домашна мрежа или преку VPN.';
+  @override
+  String catalogFound(String title) => 'OPDS каталог „$title“.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS каталог „$title“. Бара корисник и лозинка.';
+  @override
+  String get catalogNeedsCredentials => 'Каталогот бара корисник и лозинка.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Каталогот не го прифати овој корисник и лозинка.';
+  @override
+  String get catalogNotOpds => 'Адресата одговара, но не со OPDS каталог.';
+  @override
+  String get catalogNotFound => 'На оваа адреса нема ништо.';
+  @override
+  String get catalogUnreachable => 'Каталогот не може да се достигне.';
+  @override
+  String get catalogAddressEmpty => 'Внесете ја адресата на каталогот.';
+  @override
+  String get catalogAddressScheme =>
+      'Адресата мора да започнува со http:// или https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Не ставајте корисник и лозинка во адресата: за нив има посебни полиња.';
+  @override
+  String get catalogAddressInvalid => 'Ова не е веб-адреса.';
+  @override
+  String catalogPasswordTitle(String name) => 'Лозинка за „$name“';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Овој уред сè уште нема лозинка за $user. Ќе остане тука, во безбедното '
+      'складиште на системот.';
+  @override
+  String get catalogEnterPassword => 'Внеси лозинка';
+  @override
+  String get catalogBack => 'Назад';
+  @override
+  String get catalogSearchHint => 'Пребарај во каталогот';
+  @override
+  String get catalogEmpty => 'Овде нема ништо.';
+  @override
+  String get catalogMoreFailed => 'Следната страница не можеше да се вчита.';
+  @override
+  String get catalogStateDrm => 'Заштитено со DRM: Niman не може да го отвори';
+  @override
+  String get catalogStateNoFormat => 'Нема формат што Niman може да го отвори';
+  @override
+  String catalogDownloading(String percent) => 'Преземање $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Преземање…';
+  @override
+  String get catalogFormats => 'Формат';
+  @override
+  String get catalogFormatNoOpen => 'не се отвора во Niman';
+  @override
+  String catalogFromCatalog(String name) => 'Од каталогот $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Преземи во библиотеката';
+  @override
+  String get tabShelf => 'Полица';
+  @override
+  String get shelfInLibrary => 'Во библиотеката';
+  @override
+  String get shelfReading => 'Во читање';
+  @override
+  String get shelfGridPending =>
+      'Овде ќе бидат книгите од библиотеката, со корици, филтри и '
+      'подредување. Тој дел допрва доаѓа.';
+  @override
+  String get catalogStorageFull => 'На уредот нема повеќе слободен простор.';
+  @override
+  String get catalogStorageFailed =>
+      'Во папката на библиотеката не може да се пишува.';
+  @override
+  String get catalogDownloadNotBook => 'Каталогот не прати книга.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '„$title“ не е преземена. $reason';
+  @override
+  String get booksFolderDefault => 'Книги';
+  @override
+  String get unknownAuthorFolder => 'Непознат автор';
+  @override
+  String get catalogDownloadFolderTitle => 'Папка за преземања';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Книгите одат тука, по една папка за автор.';
 }

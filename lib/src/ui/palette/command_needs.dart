@@ -199,6 +199,8 @@ Set<CommandNeed> commandNeeds(AppCommand command) => switch (command) {
   AppCommand.tabSettings ||
   AppCommand.tabHome ||
   AppCommand.tabStudy ||
+  AppCommand.tabShelf ||
+  AppCommand.addCatalog ||
   AppCommand.reopenClosedTab ||
   AppCommand.noteBack ||
   AppCommand.noteForward ||

@@ -77,11 +77,11 @@ The Mac's menu bar holds the same commands, each with its key:
   the same keys, pinch, wheel and commands zoom the book's text instead, the
   books' own text size (see
   [organization](organization.md#files-that-are-not-notes))
-- `Ctrl/⌘+1…7` — Files, Todo, Search, Quick note, Settings,
-  [Home](home.md) and [Study](flashcards.md#study-the-decks) tabs (on a
-  wide window Settings opens as a floating window; Study opens even while
-  it is hidden from the navigation); on a Mac Settings is `⌘,`, as in
-  every Mac app
+- `Ctrl/⌘+1…8` — Files, Todo, Search, Quick note, Settings,
+  [Home](home.md), [Study](flashcards.md#study-the-decks) and
+  [Shelf](shelf.md) tabs (on a wide window Settings opens as a floating
+  window; Study and the Shelf open even while they are hidden from the
+  navigation); on a Mac Settings is `⌘,`, as in every Mac app
 
 Formatting, in both editors, on the note's selection:
 

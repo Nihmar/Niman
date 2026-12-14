@@ -147,6 +147,50 @@ null for none; `cancel()`), meant to be called as a row is drawn.
   older than an hour, so a read is not a write each time. The folder's walk runs
   on a background isolate.
 
+## How the app uses it (#1521, #1523)
+
+The engine is the **library's**, not a screen's. `LibraryBooks`
+(`lib/src/opds/library_books.dart`) holds the `BookDownloads`, the
+`BookOriginIndex` and the `CatalogThumbnails` of the open library beside its
+`CatalogService`; `OpenLibrarySettings` makes it when the settings are
+attached and disposes it when they are detached (which cancels the downloads
+and leaves no partial file), and `LibraryPreferences.books` hands it out. A
+download therefore goes on when the user leaves the Shelf, closes a pushed
+page, or the window changes between a phone's shape and a wide one.
+
+- **Nothing on disk before it is used.** The registry, the index and the
+  thumbnails are each made on their first ask; the index is not read until a
+  row of a catalog asks (`refresh()`), and the cache folder is only looked up
+  when the first thumbnail is asked for (a request made before it is found can
+  still be cancelled, and then never goes out). Opening a library gains no
+  work.
+- **The index follows the sync** through the sync service's `localChanges`
+  (library-relative paths), asked for when the index is made, since the sync
+  is made after the settings.
+- **A book that is in is told to the library's index**:
+  `LibraryBooks.download` waits for the result and calls
+  `LibrarySession.wrote(root:, files: [absolute path])` with the root captured
+  at the start, so a library switched meanwhile is not told; the watcher alone
+  does not see it on Android.
+- **A failure is said, a cancel is not.** `LibraryBooks.failures` is a
+  broadcast stream of `BookDownloadFailure` (the title, the typed failure, and
+  a `retry` only for a network or server failure: a refused password, a
+  certificate, a full disk or a book that is not there do not change by
+  trying again). The app listens from its start (`DownloadNotices`) and shows
+  a note wherever the user is, with the title and the reason in words and no
+  address.
+- **A changed account reaches the thumbnails.** `CatalogService.accountChanges`
+  names the catalog whose address, user, password or trusted certificate was
+  changed through the service, or that was removed; `LibraryBooks` listens and
+  calls `CatalogThumbnails.forget`, so the next picture is fetched with the
+  account of now. Nothing in the screens has to remember.
+- **One format for the row and the page**: `CatalogFormatList.preselected`
+  (EPUB first, else the first format Niman opens).
+- **The rows' reading of the engine** is `LibraryCatalogDownloads`
+  (`ui/shelf/`): downloading, then in the library, else the entry's own state;
+  every ask names the catalog, since an entry's id means something only inside
+  its catalog.
+
 ## What was not done
 
 - **A server error has no type of its own**: it is an `OpdsNetworkFailure` with

@@ -5980,4 +5980,137 @@ final class AlbanianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Për këtë shënim nuk u krijua dot imazh.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Katalogët';
+  @override
+  String get featureOffCatalogs =>
+      'Pa katalogë: Rafti mban vetëm librat e vetë bibliotekës.';
+  @override
+  String get shelfAddCatalog => 'Shto katalog';
+  @override
+  String get shelfNoCatalogs =>
+      'Ende pa katalogë. Shto një për të shfletuar librat e tij.';
+  @override
+  String get shelfOfferBody =>
+      'Rafti përmban katalogët dhe librat e tua. Ta shfaq te navigimi?';
+  @override
+  String get catalogEdit => 'Ndrysho';
+  @override
+  String get catalogEditTitle => 'Ndrysho katalogun';
+  @override
+  String get catalogRemove => 'Hiq';
+  @override
+  String catalogRemoveTitle(String name) => 'Të hiqet «$name»?';
+  @override
+  String get catalogRemoveBody =>
+      'Katalogu hiqet nga biblioteka në çdo pajisje, dhe fjalëkalimi i tij '
+      'nga kjo. Librat e shkarkuar tashmë mbeten.';
+  @override
+  String get catalogAddressLabel => 'Adresa e katalogut';
+  @override
+  String get catalogName => 'Emri';
+  @override
+  String get catalogPasswordNote =>
+      'Fjalëkalimi mbetet në këtë pajisje, në hapësirën e sigurt të sistemit. '
+      'Emri, adresa dhe përdoruesi i katalogut udhëtojnë me bibliotekën: '
+      'pajisjet e tjera kërkojnë vetëm fjalëkalimin.';
+  @override
+  String get catalogTry => 'Provo';
+  @override
+  String get catalogAdd => 'Shto';
+  @override
+  String get catalogPlainWarning =>
+      'Adresa është http://: fjalëkalimi dhe librat udhëtojnë pa enkriptim. '
+      'Kjo është në rregull në një rrjet shtëpie ose me VPN.';
+  @override
+  String catalogFound(String title) => 'Katalog OPDS «$title».';
+  @override
+  String catalogFoundAccount(String title) =>
+      'Katalog OPDS «$title». Kërkon përdorues dhe fjalëkalim.';
+  @override
+  String get catalogNeedsCredentials =>
+      'Katalogu kërkon përdorues dhe fjalëkalim.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Katalogu nuk e pranoi këtë përdorues dhe fjalëkalim.';
+  @override
+  String get catalogNotOpds =>
+      'Kjo adresë përgjigjet, por jo me një katalog OPDS.';
+  @override
+  String get catalogNotFound => 'Në këtë adresë nuk ka asgjë.';
+  @override
+  String get catalogUnreachable => 'Katalogu nuk arrihet.';
+  @override
+  String get catalogAddressEmpty => 'Shkruaj adresën e katalogut.';
+  @override
+  String get catalogAddressScheme =>
+      'Adresa duhet të fillojë me http:// ose https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Mos vendos përdoruesin dhe fjalëkalimin në adresë: kanë fushat e tyre.';
+  @override
+  String get catalogAddressInvalid => 'Kjo nuk është adresë uebi.';
+  @override
+  String catalogPasswordTitle(String name) => 'Fjalëkalimi për «$name»';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Kjo pajisje nuk ka ende fjalëkalim për $user. Do të mbetet këtu, në '
+      'hapësirën e sigurt të sistemit.';
+  @override
+  String get catalogEnterPassword => 'Fut fjalëkalimin';
+  @override
+  String get catalogBack => 'Mbrapa';
+  @override
+  String get catalogSearchHint => 'Kërko në katalog';
+  @override
+  String get catalogEmpty => 'Këtu nuk ka asgjë.';
+  @override
+  String get catalogMoreFailed => 'Faqja tjetër nuk u ngarkua.';
+  @override
+  String get catalogStateDrm => 'E mbrojtur me DRM: Niman nuk mund ta hapë';
+  @override
+  String get catalogStateNoFormat => 'Asnjë format që Niman mund ta hapë';
+  @override
+  String catalogDownloading(String percent) => 'Po shkarkohet $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Po shkarkohet…';
+  @override
+  String get catalogFormats => 'Formati';
+  @override
+  String get catalogFormatNoOpen => 'nuk hapet në Niman';
+  @override
+  String catalogFromCatalog(String name) => 'Nga katalogu $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Shkarko në bibliotekë';
+  @override
+  String get tabShelf => 'Rafti';
+  @override
+  String get shelfInLibrary => 'Në bibliotekë';
+  @override
+  String get shelfReading => 'Duke lexuar';
+  @override
+  String get shelfGridPending =>
+      'Këtu do të dalin librat e bibliotekës, me kapakë, filtra dhe renditje. '
+      'Kjo pjesë do të vijë më vonë.';
+  @override
+  String get catalogStorageFull => 'Në pajisje nuk ka më vend.';
+  @override
+  String get catalogStorageFailed =>
+      'Në dosjen e bibliotekës nuk mund të shkruhet.';
+  @override
+  String get catalogDownloadNotBook => 'Katalogu nuk dërgoi një libër.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '«$title» nuk u shkarkua. $reason';
+  @override
+  String get booksFolderDefault => 'Libra';
+  @override
+  String get unknownAuthorFolder => 'Autor i panjohur';
+  @override
+  String get catalogDownloadFolderTitle => 'Dosja e shkarkimeve';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Librat vendosen këtu, një dosje për çdo autor.';
 }

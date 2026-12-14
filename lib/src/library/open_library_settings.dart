@@ -11,6 +11,8 @@ import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/core/welcome.dart';
 import 'package:niman/src/db/app_database.dart';
+import 'package:niman/src/opds/catalog/catalog_service.dart';
+import 'package:niman/src/opds/library_books.dart';
 import 'package:path/path.dart' as p;
 
 /// The open library's `.niman/settings.json` (T-ML-10): its reader, the
@@ -37,6 +39,18 @@ final class OpenLibrarySettings {
 
   /// The open library's features (#1109); every one on while none is open.
   ValueListenable<Features> get features => _features;
+
+  CatalogService? _catalogs;
+  LibraryBooks? _books;
+
+  /// The open library's catalogs (#1520), over the one reader of its
+  /// settings; null while none is open.
+  CatalogService? get catalogs => _catalogs;
+
+  /// The open library's downloads, book origins and thumbnails (#1521),
+  /// beside its catalogs; null while none is open. Nothing is read until
+  /// they are used.
+  LibraryBooks? get books => _books;
 
   /// The open library's settings, or the shipped defaults while none is
   /// open (T-ML-10).
@@ -68,6 +82,8 @@ final class OpenLibrarySettings {
     String abs,
     AppDatabase appDb, {
     required bool opening,
+    Stream<Set<String>>? Function() syncChanges = _noSync,
+    Future<void> Function(String root, List<String> files) wrote = _told,
   }) async {
     // Whether this open is a library being created: a folder with no
     // settings file, asked before the seed below can write one (#1109). A
@@ -99,16 +115,40 @@ final class OpenLibrarySettings {
       features: _features,
     );
     _configRepo = config;
+    // A rebuild of the index attaches again over a new reader: what was made
+    // over the old one goes (its downloads are cancelled).
+    _books?.dispose();
+    _catalogs?.close();
+    final catalogs = _catalogs = CatalogService(
+      libraryPath: abs,
+      config: config,
+    );
+    _books = LibraryBooks(
+      root: abs,
+      config: config,
+      catalogs: catalogs,
+      syncChanges: syncChanges,
+      wrote: wrote,
+    );
     return config;
   }
 
   /// Drops the library's settings: nothing is open.
   void detach() {
     _configRepo = null;
+    // The downloads still running are cancelled, and leave nothing behind.
+    _books?.dispose();
+    _books = null;
+    _catalogs?.close();
+    _catalogs = null;
     // Nothing is open: every feature reads as on until a library says
     // otherwise, so the next open never starts from the last one's.
     _features.value = const Features();
   }
+
+  static Stream<Set<String>>? _noSync() => null;
+
+  static Future<void> _told(String root, List<String> files) async {}
 
   /// Whether the library at [abs] has a `.niman/settings.json`.
   Future<bool> _hasSettingsFile(String abs) =>
