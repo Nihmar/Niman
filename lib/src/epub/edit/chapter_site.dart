@@ -3,6 +3,7 @@
 /// part of it that holds its words.
 library;
 
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_markup.dart';
 import 'package:niman/src/epub/edit/chapter_rules.dart';
 
@@ -88,7 +89,7 @@ final class Site {
   final bool line;
 
   /// Why it is not edited; null when it is.
-  String? lock;
+  ChapterLock? lock;
 
   /// Whether it is a run of text, not an element.
   bool get isRun => element == null;

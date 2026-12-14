@@ -1,6 +1,7 @@
 /// The block of the XHTML a mark led to, as a [Site] (#1534).
 library;
 
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_markup.dart';
 import 'package:niman/src/epub/edit/chapter_old_inline.dart';
 import 'package:niman/src/epub/edit/chapter_rules.dart';
@@ -68,7 +69,10 @@ final class SiteBuilder {
         flatten: true,
       )
       ..lock = trailing
-          ? 'it has text after its nested list'
+          ? const ChapterLock(
+              ChapterLockReason.textAfterList,
+              'it has text after its nested list',
+            )
           : contentLock(found.nodes, flatten: true);
   }
 
@@ -157,7 +161,10 @@ final class SiteBuilder {
           start: element.start,
           end: element.end,
           element: element,
-          lock: 'it is a term of a definition list',
+          lock: const ChapterLock(
+            ChapterLockReason.term,
+            'it is a term of a definition list',
+          ),
         );
       default:
         return Site(
@@ -165,22 +172,33 @@ final class SiteBuilder {
           start: element.start,
           end: element.end,
           element: element,
-          lock: 'it is a callout or a diagram',
+          lock: const ChapterLock(
+            ChapterLockReason.diagram,
+            'it is a callout or a diagram',
+          ),
         );
     }
   }
 
-  String? _tableLock(XEl table) {
+  ChapterLock? _tableLock(XEl table) {
     final rows = table.descendants.where((e) => e.local == 'tr').toList();
     if (table.descendants.any((e) => e.local == 'table')) {
-      return 'it holds a table in a table';
+      return const ChapterLock(
+        ChapterLockReason.nestedTable,
+        'it holds a table in a table',
+      );
     }
     for (final row in rows) {
       for (final cell in row.children.whereType<XEl>()) {
         if (cell.local != 'td' && cell.local != 'th') continue;
         final span = (cell.attr('colspan') ?? '1').trim();
         final down = (cell.attr('rowspan') ?? '1').trim();
-        if (span != '1' || down != '1') return 'it has merged cells';
+        if (span != '1' || down != '1') {
+          return const ChapterLock(
+            ChapterLockReason.mergedCells,
+            'it has merged cells',
+          );
+        }
         final lock = contentLock(cell.children);
         if (lock != null) return lock;
       }
@@ -192,13 +210,18 @@ final class SiteBuilder {
             .where((c) => c.local == 'td' || c.local == 'th')
             .length,
     };
-    if (widths.length > 1) return 'its rows have not all the same cells';
+    if (widths.length > 1) {
+      return const ChapterLock(
+        ChapterLockReason.unevenRows,
+        'its rows have not all the same cells',
+      );
+    }
     return null;
   }
 
   /// Why the words in [nodes] cannot be edited; null when they can.
-  String? contentLock(List<XNode> nodes, {bool flatten = false}) {
-    String? lock;
+  ChapterLock? contentLock(List<XNode> nodes, {bool flatten = false}) {
+    ChapterLock? lock;
     void scan(XNode node, {bool top = false}) {
       if (lock != null || node is! XEl) return;
       final name = node.local;
@@ -207,13 +230,16 @@ final class SiteBuilder {
       }
       if (name == 'img' || name == 'image') {
         if (pictureKey(node, pictureInBook) == null) {
-          lock = 'it holds a picture the book does not have';
+          lock = const ChapterLock(
+            ChapterLockReason.missingPicture,
+            'it holds a picture the book does not have',
+          );
         }
         return;
       }
       if (name == 'svg') {
         if ((mathKey(node) ?? pictureKey(node, pictureInBook)) == null) {
-          lock = 'it holds an SVG';
+          lock = const ChapterLock(ChapterLockReason.svg, 'it holds an SVG');
         }
         return;
       }
@@ -222,7 +248,12 @@ final class SiteBuilder {
           dressTags.contains(name) ||
           (top && flatten && blockTags.contains(name));
       if (!allowed) {
-        lock = name == 'math' ? 'it holds MathML' : 'it holds a <${node.name}>';
+        lock = name == 'math'
+            ? const ChapterLock(ChapterLockReason.mathml, 'it holds MathML')
+            : ChapterLock(
+                ChapterLockReason.foreignElement,
+                'it holds a <${node.name}>',
+              );
         return;
       }
       node.children.forEach(scan);

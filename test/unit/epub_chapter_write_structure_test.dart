@@ -339,7 +339,7 @@ void main() {
           isA<ChapterWriteFailure>().having(
             (e) => e.reason,
             'reason',
-            ChapterFailureReason.unsupported,
+            ChapterFailureReason.noteAdded,
           ),
         ),
       );

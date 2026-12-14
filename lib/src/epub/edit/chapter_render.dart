@@ -5,6 +5,7 @@ library;
 
 import 'package:niman/src/epub/edit/chapter_entities.dart';
 import 'package:niman/src/epub/edit/chapter_failure.dart';
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_markup.dart';
 import 'package:niman/src/epub/edit/chapter_md.dart';
 import 'package:niman/src/epub/edit/chapter_old_inline.dart';
@@ -96,7 +97,7 @@ final class NodeRenderer {
         return _item(node);
       case MdBox():
         throw c.fail(
-          ChapterFailureReason.unsupported,
+          ChapterFailureReason.noteAdded,
           node.line,
           'a note cannot be added to a chapter',
         );
@@ -160,9 +161,10 @@ final class NodeRenderer {
         return _item(leaf.parent!);
       case MdKind.opaque:
         throw c.fail(
-          ChapterFailureReason.unsupported,
+          ChapterFailureReason.notStorable,
           leaf.line,
-          'a chapter has no way to say ${leaf.why}',
+          'a chapter has no way to say ${leaf.opaque?.name}',
+          lock: ChapterLock(leaf.opaque ?? ChapterLockReason.appBlock),
         );
     }
   }
@@ -211,7 +213,7 @@ final class NodeRenderer {
   String _item(MdBox item) {
     if (item.unsupported != null) {
       throw c.fail(
-        ChapterFailureReason.unsupported,
+        ChapterFailureReason.itemShape,
         item.line,
         'a chapter cannot say ${item.unsupported}',
       );

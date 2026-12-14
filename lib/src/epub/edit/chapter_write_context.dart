@@ -5,6 +5,7 @@ library;
 import 'package:niman/src/epub/edit/chapter_atoms.dart';
 import 'package:niman/src/epub/edit/chapter_changes.dart';
 import 'package:niman/src/epub/edit/chapter_failure.dart';
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_markup.dart';
 import 'package:niman/src/epub/edit/chapter_md.dart';
 import 'package:niman/src/epub/edit/chapter_md_canon.dart';
@@ -95,14 +96,16 @@ final class WriteContext {
   ChapterWriteFailure fail(
     ChapterFailureReason reason,
     int line,
-    String detail,
-  ) => ChapterWriteFailure(
+    String detail, {
+    ChapterLock? lock,
+  }) => ChapterWriteFailure(
     reason,
     line,
     line >= 0 && line < edited.lines.length
         ? excerptOf(edited.lines[line])
         : '',
     detail,
+    lock: lock,
   );
 
   /// The white space the line [offset] is on starts with, when nothing else

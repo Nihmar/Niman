@@ -8,6 +8,7 @@
 /// is not the same, nothing is traced.
 library;
 
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_markup.dart';
 import 'package:niman/src/epub/edit/chapter_rules.dart';
 import 'package:niman/src/markdown/from_html/html_markdown.dart';
@@ -53,16 +54,16 @@ final class TraceCandidate {
 /// What the trace found.
 final class TraceResult {
   /// A result.
-  const new(this.candidates, this.markedLines, this.anchorLines) : why = null;
+  const new(this.candidates, this.markedLines, this.anchorLines) : lock = null;
 
   /// A trace that found nothing.
-  const new failed(this.why)
+  const new failed(this.lock)
     : candidates = const <TraceCandidate>[],
       markedLines = const <int, List<int>>{},
       anchorLines = const <int, int>{};
 
   /// Why nothing was traced; null when something was.
-  final String? why;
+  final ChapterLock? lock;
 
   /// The candidates, by their mark.
   final List<TraceCandidate> candidates;
@@ -88,7 +89,10 @@ TraceResult traceChapter(
   final open = _freeChar(source);
   if (open == null) {
     return const TraceResult.failed(
-      'the chapter uses the characters the trace needs',
+      ChapterLock(
+        ChapterLockReason.notTraced,
+        'the chapter uses the characters the trace needs',
+      ),
     );
   }
   final close = open + 1;
@@ -120,7 +124,10 @@ TraceResult traceChapter(
     drop = {...drop, ...stray};
   }
   return const TraceResult.failed(
-    'the marks changed what the chapter reads as',
+    ChapterLock(
+      ChapterLockReason.notTraced,
+      'the marks changed what the chapter reads as',
+    ),
   );
 }
 

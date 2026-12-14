@@ -6,6 +6,7 @@ import 'package:niman/src/epub/edit/chapter_boxes.dart';
 import 'package:niman/src/epub/edit/chapter_changes.dart';
 import 'package:niman/src/epub/edit/chapter_entities.dart';
 import 'package:niman/src/epub/edit/chapter_failure.dart';
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_markup.dart';
 import 'package:niman/src/epub/edit/chapter_md.dart';
 import 'package:niman/src/epub/edit/chapter_rules.dart';
@@ -90,6 +91,7 @@ void _removeBox(
       '',
       'a block of the chapter that cannot be traced would be taken out',
       original: true,
+      lock: const ChapterLock(ChapterLockReason.notTraced),
     );
   }
   gone.add((
@@ -109,6 +111,7 @@ void _checkLeaf(WriteContext c, MdLeaf leaf) {
       c.old.lines[leaf.line].trim(),
       'it is read-only (${leaf.lock}) and was taken out',
       original: true,
+      lock: leaf.lock ?? const ChapterLock(ChapterLockReason.notTraced),
     );
   }
 }
@@ -256,7 +259,7 @@ void _checkNeighbours(WriteContext c, _Gone range) {
       text(siblings.sublist(0, at).reversed) &&
       text(siblings.sublist(at + 1))) {
     throw ChapterWriteFailure(
-      ChapterFailureReason.unsupported,
+      ChapterFailureReason.runsMerge,
       range.line,
       c.old.lines[range.line].trim(),
       'taking this block out would run the text before and after it into '

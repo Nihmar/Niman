@@ -3,6 +3,7 @@
 /// say — paragraphs, headings, lists, quotes, tables, notes, code.
 library;
 
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_site.dart';
 import 'package:niman/src/markdown/block.dart';
 import 'package:niman/src/markdown/block_node.dart';
@@ -126,7 +127,7 @@ final class MdLeaf extends MdNode {
     this.rows = const <List<String>>[],
     this.aligns = const <String>[],
     this.raw = '',
-    this.why = '',
+    this.opaque,
   });
 
   /// What it is.
@@ -151,7 +152,7 @@ final class MdLeaf extends MdNode {
   final String raw;
 
   /// Why an opaque block cannot be written.
-  final String why;
+  final ChapterLockReason? opaque;
 
   /// For an item: whether it is a task, and ticked.
   bool? task;
@@ -163,7 +164,7 @@ final class MdLeaf extends MdNode {
   Site? site;
 
   /// Why the book's block is not edited; null when it is.
-  String? lock;
+  ChapterLock? lock;
 }
 
 /// A text read as a chapter's Markdown.
@@ -228,7 +229,7 @@ final class _Reader {
       case LeafNode():
         return _leaf(node, parent);
       case QuoteNode(callout: != null):
-        return _opaque(node.line, _spanOf(node), 'a callout');
+        return _opaque(node.line, _spanOf(node), ChapterLockReason.callout);
       case QuoteNode():
         final box = MdBox(node.line, MdBoxKind.quote);
         box.children.addAll(read(node.children, box));
@@ -247,7 +248,7 @@ final class _Reader {
       case FootnoteNode():
         return _note(node);
       case ColumnsNode() || ColumnNode():
-        return _opaque(node.line, _spanOf(node), 'columns');
+        return _opaque(node.line, _spanOf(node), ChapterLockReason.columns);
     }
   }
 
@@ -316,7 +317,7 @@ final class _Reader {
           MdKind.opaque,
           lastLine: last,
           raw: raw.join('\n'),
-          why: 'a link definition',
+          opaque: ChapterLockReason.linkDefinition,
         );
       case BlockKind.paragraph when leaf.headingLevel > 0:
         return MdLeaf(
@@ -366,7 +367,7 @@ final class _Reader {
           MdKind.opaque,
           lastLine: last,
           raw: raw.join('\n'),
-          why: 'a formula block',
+          opaque: ChapterLockReason.formulaBlock,
         );
       case BlockKind.frontmatter:
         return MdLeaf(
@@ -374,7 +375,7 @@ final class _Reader {
           MdKind.opaque,
           lastLine: last,
           raw: raw.join('\n'),
-          why: 'front matter',
+          opaque: ChapterLockReason.frontMatter,
         );
       case BlockKind.html:
         return MdLeaf(
@@ -382,7 +383,7 @@ final class _Reader {
           MdKind.opaque,
           lastLine: last,
           raw: raw.join('\n'),
-          why: 'an HTML block',
+          opaque: ChapterLockReason.htmlBlock,
         );
       case BlockKind.quote || BlockKind.listItem || BlockKind.div:
         return MdLeaf(
@@ -390,7 +391,7 @@ final class _Reader {
           MdKind.opaque,
           lastLine: last,
           raw: raw.join('\n'),
-          why: 'a block of the app',
+          opaque: ChapterLockReason.appBlock,
         );
     }
   }
@@ -426,12 +427,12 @@ final class _Reader {
   static String _dedent(String line) =>
       line.replaceFirst(RegExp('^ {1,4}'), '');
 
-  MdLeaf _opaque(int line, (int, int) span, String why) => MdLeaf(
+  MdLeaf _opaque(int line, (int, int) span, ChapterLockReason why) => MdLeaf(
     span.$1,
     MdKind.opaque,
     lastLine: span.$2,
     raw: doc.linesText(span.$1, span.$2),
-    why: why,
+    opaque: why,
   );
 
   /// The first and last line a container's leaves cover.

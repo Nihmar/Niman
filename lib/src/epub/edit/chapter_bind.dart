@@ -1,6 +1,7 @@
 /// Which block of the XHTML each block of the Markdown is (#1534).
 library;
 
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_md.dart';
 import 'package:niman/src/epub/edit/chapter_rules.dart';
 import 'package:niman/src/epub/edit/chapter_site.dart';
@@ -13,21 +14,16 @@ void bindLeaves(
   MdDoc md,
   NoteRules notes,
   TraceResult trace,
-  SiteBuilder builder, {
-  String? chapterLock,
-}) {
+  SiteBuilder builder,
+) {
   final byLine = <int, TraceCandidate>{
     for (final entry in trace.anchorLines.entries)
       entry.value: trace.candidates[entry.key],
   };
   for (final leaf in md.leaves) {
-    if (chapterLock != null) {
-      leaf.lock = chapterLock;
-      continue;
-    }
     switch (leaf.kind) {
       case MdKind.opaque:
-        leaf.lock = 'it is ${leaf.why}, which a chapter has no way to say';
+        leaf.lock = _opaque(leaf);
       case MdKind.paragraph || MdKind.heading || MdKind.item || MdKind.note:
         _bindWords(leaf, md, notes, trace, builder);
       case MdKind.table || MdKind.code || MdKind.rule:
@@ -41,20 +37,31 @@ void bindLeaves(
         if (element == null || element.local != want) {
           // A block of the same line that is another kind of element: a
           // definition term is a bold paragraph.
-          leaf.lock = candidate == null
-              ? _untraced
-              : 'it is not what its place in the book says';
+          leaf.lock = candidate == null ? _untraced : _elsewhere;
           continue;
         }
         leaf.site = builder.byId(element);
         leaf.lock = leaf.kind == MdKind.code
-            ? 'code is not edited'
+            ? const ChapterLock(ChapterLockReason.code, 'code is not edited')
             : leaf.site!.lock;
     }
   }
 }
 
-const String _untraced = 'it could not be traced to its place in the book';
+const ChapterLock _untraced = ChapterLock(
+  ChapterLockReason.notTraced,
+  'it could not be traced to its place in the book',
+);
+
+const ChapterLock _elsewhere = ChapterLock(
+  ChapterLockReason.severalElements,
+  'it is not what its place in the book says',
+);
+
+ChapterLock _opaque(MdLeaf leaf) => ChapterLock(
+  leaf.opaque ?? ChapterLockReason.appBlock,
+  'a chapter has no way to say ${leaf.opaque?.name}',
+);
 
 void _bindWords(
   MdLeaf leaf,
@@ -80,7 +87,10 @@ void _bindWords(
     return;
   }
   if (top.length > 1 && top.map((c) => c.from).toSet().length > 1) {
-    leaf.lock = 'it is made of more than one element of the book';
+    leaf.lock = const ChapterLock(
+      ChapterLockReason.severalElements,
+      'it is made of more than one element of the book',
+    );
     return;
   }
   final candidate = top.first;
@@ -104,7 +114,7 @@ void _bindWords(
     _ => site.kind == SiteKind.item,
   };
   if (!fits) {
-    leaf.lock = 'it is not what its place in the book says';
+    leaf.lock = _elsewhere;
     return;
   }
   leaf
@@ -113,7 +123,7 @@ void _bindWords(
 }
 
 /// A paragraph that is a definition term, which is traced by its `id`.
-String? _byTerm(MdLeaf leaf, TraceResult trace, SiteBuilder builder) {
+ChapterLock? _byTerm(MdLeaf leaf, TraceResult trace, SiteBuilder builder) {
   if (leaf.kind != MdKind.paragraph) return null;
   for (final entry in trace.anchorLines.entries) {
     if (entry.value != leaf.line) continue;
@@ -124,4 +134,12 @@ String? _byTerm(MdLeaf leaf, TraceResult trace, SiteBuilder builder) {
     }
   }
   return null;
+}
+
+/// Locks every leaf of [md] for [lock]: the chapter as a whole is not
+/// edited.
+void lockLeaves(MdDoc md, ChapterLock lock) {
+  for (final leaf in md.leaves) {
+    leaf.lock = leaf.kind == MdKind.opaque ? _opaque(leaf) : lock;
+  }
 }

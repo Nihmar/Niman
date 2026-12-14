@@ -32,6 +32,7 @@ ChapterChangeKind? editInline(
       ChapterFailureReason.unreadable,
       line,
       'the block ${run.lock}',
+      lock: run.lock,
     );
   }
   // What the XHTML says must be what the Markdown says it does: it is what
@@ -70,7 +71,7 @@ ChapterChangeKind? editInline(
     );
     if (inside == null) {
       throw c.fail(
-        ChapterFailureReason.unsupported,
+        ChapterFailureReason.formatting,
         line,
         'the formatting of this block cannot be changed',
       );

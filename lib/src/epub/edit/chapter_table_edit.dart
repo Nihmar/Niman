@@ -19,7 +19,7 @@ bool editTable(WriteContext c, MdLeaf o, MdLeaf n) {
   if (n.aligns.any((a) => a.isNotEmpty) || o.aligns.any((a) => a.isNotEmpty)) {
     if (n.aligns.join() != o.aligns.join()) {
       throw c.fail(
-        ChapterFailureReason.unsupported,
+        ChapterFailureReason.tableAlignment,
         n.line,
         'a table cannot say how its columns are aligned',
       );
@@ -27,7 +27,7 @@ bool editTable(WriteContext c, MdLeaf o, MdLeaf n) {
   }
   if (n.rows.first.length != o.rows.first.length) {
     throw c.fail(
-      ChapterFailureReason.unsupported,
+      ChapterFailureReason.tableColumns,
       n.line,
       'the columns of a table cannot be added or taken out',
     );
@@ -165,7 +165,7 @@ void _keepIds(WriteContext c, XEl row, List<XEl> rows, Set<int> gone) {
 }
 
 Exception _moved(WriteContext c, MdLeaf n) => c.fail(
-  ChapterFailureReason.unsupported,
+  ChapterFailureReason.tableRowsMoved,
   n.line,
   'rows of a table cannot be moved',
 );

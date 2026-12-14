@@ -10,6 +10,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/epub/edit/chapter_failure.dart';
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_source.dart';
 import 'package:niman/src/epub/edit/chapter_write.dart';
 
@@ -251,7 +252,8 @@ void main() {
         writeBackChapter(book, '${book.markdown}\n\n> [!tip] Titolo\n> corpo');
         fail('it wrote');
       } on ChapterWriteFailure catch (e) {
-        expect(e.reason, ChapterFailureReason.unsupported);
+        expect(e.reason, ChapterFailureReason.notStorable);
+        expect(e.lock?.reason, ChapterLockReason.callout);
         expect(e.line, 4);
         expect(e.excerpt, '> [!tip] Titolo');
         expect(e.detail, contains('callout'));

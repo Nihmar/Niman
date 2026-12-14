@@ -5,6 +5,7 @@ library;
 import 'package:niman/src/epub/edit/chapter_boxes.dart';
 import 'package:niman/src/epub/edit/chapter_changes.dart';
 import 'package:niman/src/epub/edit/chapter_failure.dart';
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_md.dart';
 import 'package:niman/src/epub/edit/chapter_render.dart';
 import 'package:niman/src/epub/edit/chapter_write_context.dart';
@@ -127,7 +128,7 @@ void _insertRun(
             : boxElement(c.pairing.oldBoxOfNew[parent]!));
   if (holder == null) {
     throw c.fail(
-      ChapterFailureReason.unsupported,
+      ChapterFailureReason.noPlace,
       run.first.line,
       'there is no place in the chapter for this block',
     );
@@ -176,9 +177,10 @@ void _note(WriteContext c, MdNode node) {
     case MdLeaf():
       if (node.kind == MdKind.opaque) {
         throw c.fail(
-          ChapterFailureReason.unsupported,
+          ChapterFailureReason.notStorable,
           node.line,
-          'a chapter has no way to say ${node.why}',
+          'a chapter has no way to say ${node.opaque?.name}',
+          lock: ChapterLock(node.opaque ?? ChapterLockReason.appBlock),
         );
       }
       c.note(ChapterChangeKind.added, to: node);

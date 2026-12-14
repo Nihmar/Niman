@@ -17,6 +17,7 @@ import 'package:niman/src/epub/edit/chapter_changes.dart';
 import 'package:niman/src/epub/edit/chapter_convert.dart';
 import 'package:niman/src/epub/edit/chapter_failure.dart';
 import 'package:niman/src/epub/edit/chapter_insertions.dart';
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_md.dart';
 import 'package:niman/src/epub/edit/chapter_md_canon.dart';
 import 'package:niman/src/epub/edit/chapter_removals.dart';
@@ -76,6 +77,7 @@ ChapterWriteBack writeBackChapter(EpubChapterSource source, String edited) {
       -1,
       '',
       'the chapter is read-only: ${source.lock}',
+      lock: source.lock,
     );
   }
   final c = WriteContext(source, MdDoc(text));
@@ -136,6 +138,7 @@ void _pairs(WriteContext c) {
         ChapterFailureReason.readOnly,
         n.line,
         'the block is read-only: ${o.lock}',
+        lock: o.lock ?? const ChapterLock(ChapterLockReason.notTraced),
       );
     }
     final kind = _edit(c, o, n, site);
@@ -148,7 +151,12 @@ ChapterChangeKind _edit(WriteContext c, MdLeaf o, MdLeaf n, Site site) {
     case MdKind.table:
       return editTable(c, o, n) ? tableChange : ChapterChangeKind.reformatted;
     case MdKind.code:
-      throw c.fail(ChapterFailureReason.readOnly, n.line, 'code is not edited');
+      throw c.fail(
+        ChapterFailureReason.readOnly,
+        n.line,
+        'code is not edited',
+        lock: const ChapterLock(ChapterLockReason.code),
+      );
     case MdKind.paragraph || MdKind.heading || MdKind.item || MdKind.note:
       var kind = retag(c, o, n, site);
       final words = editInline(

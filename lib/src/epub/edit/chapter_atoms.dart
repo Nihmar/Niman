@@ -4,6 +4,7 @@ library;
 
 import 'package:niman/src/epub/edit/chapter_entities.dart';
 import 'package:niman/src/epub/edit/chapter_failure.dart';
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_markup.dart';
 import 'package:niman/src/epub/edit/chapter_old_inline.dart';
 import 'package:niman/src/epub/edit/chapter_rewrite.dart';
@@ -85,7 +86,7 @@ final class AtomBank {
       final id = key.substring(5);
       if (id.startsWith('new:')) {
         throw ChapterWriteFailure(
-          ChapterFailureReason.unsupported,
+          ChapterFailureReason.noteAdded,
           line,
           '',
           'a note cannot be added to a chapter',
@@ -101,10 +102,11 @@ final class AtomBank {
     final element = _formulas[key];
     if (element == null) {
       throw ChapterWriteFailure(
-        ChapterFailureReason.unsupported,
+        ChapterFailureReason.notStorable,
         line,
         '',
         'a formula cannot be added to a chapter',
+        lock: const ChapterLock(ChapterLockReason.formulaBlock),
       );
     }
     return _withoutIds(_source.substring(element.start, element.end));
