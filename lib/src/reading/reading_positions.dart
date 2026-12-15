@@ -174,14 +174,21 @@ final class ReadingPositions implements PositionStore, ComicChoiceStore {
   /// out.
   Future<List<ReadingEntry>> entries() async {
     final all = await _state.readAll();
-    final out = <ReadingEntry>[];
-    for (final MapEntry(:key, :value) in all.entries) {
-      if (BookLocation.fromJson(value) == null || value is! Map) continue;
-      final at = DateTime.tryParse('${value[atKey]}');
-      if (at == null) continue;
-      out.add((path: key, at: at, progress: progressOf(value)));
-    }
-    return out..sort((a, b) => b.at.compareTo(a.at));
+    return [
+      for (final MapEntry(:key, :value) in all.entries) ?_entryOf(key, value),
+    ]..sort((a, b) => b.at.compareTo(a.at));
+  }
+
+  /// Where the file at [path], library-relative, was left, as [entries] has
+  /// it; null when it never was, or the entry is no place.
+  Future<ReadingEntry?> entryOf(String path) async =>
+      _entryOf(path, (await _state.read([path]))[path]);
+
+  static ReadingEntry? _entryOf(String path, Object? value) {
+    if (BookLocation.fromJson(value) == null || value is! Map) return null;
+    final at = DateTime.tryParse('${value[atKey]}');
+    if (at == null) return null;
+    return (path: path, at: at, progress: progressOf(value));
   }
 
   /// How far through the file an entry says the reader was, 0 to 1; null
