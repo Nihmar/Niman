@@ -35,6 +35,13 @@ wherever a book is: first the Reading row of the Shelf, later its grid.
   never read has none yet: it is keyed by a hash of its path, size and
   modification time (`p1-<sha256>`), in a namespace of its own. The `1` is the
   format of the cover (its size, its quality): a change makes new covers.
+- A book gets its fingerprint some time after its cover was made (the queue
+  reads the file), and loses it at once when the file changes. A fingerprinted
+  book whose key is missing is looked for under the key of its file as it is
+  now (the empty "none" too) and, when found, kept under the fingerprint and
+  answered without opening the book. A cover being made for a path joins the
+  request that arrives for it with a fingerprint, and ends up under that key.
+  On screen the old picture stays until the new request answers.
 - A book with **no cover** is an empty file under its key, so its file is not
   opened at every scroll. A failure that may pass (the file busy, an I/O
   error, pdfium not started) is *not* kept: the book is left alone for 30

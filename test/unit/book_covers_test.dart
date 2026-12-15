@@ -245,6 +245,167 @@ void main() {
     });
   });
 
+  group('a book that gets its fingerprint', () {
+    File plain() =>
+        File(p.join(dir.path, 'plain.epub'))..writeAsBytesSync([1, 2, 3]);
+    ShelfBook without() => _book(1, fingerprint: null, path: 'plain.epub');
+    ShelfBook with_() => _book(1, fingerprint: 'arrived', path: 'plain.epub');
+
+    Future<Uint8List?> made(BookCovers books, List<int> bytes) async {
+      final request = books.request(without());
+      await maker.began('plain.epub');
+      maker.make('plain.epub', bytes);
+      return await request.bytes;
+    }
+
+    test('finds the cover made under its file, without opening it', () async {
+      plain();
+      final books = covers();
+      expect(await made(books, [8]), [8]);
+
+      expect(await books.request(with_()).bytes, [8]);
+      expect(maker.started, ['plain.epub']);
+      books.close();
+    });
+
+    test('keeps it under its fingerprint from then on', () async {
+      final file = plain();
+      final books = covers();
+      await made(books, [8]);
+      await books.request(with_()).bytes;
+      books.close();
+
+      // The file's own key is gone with the file; the fingerprint's is not.
+      file.deleteSync();
+      final fresh = covers();
+      expect(await fresh.request(with_()).bytes, [8]);
+      expect(maker.started, ['plain.epub']);
+      fresh.close();
+    });
+
+    test('finds that the book has no cover, too', () async {
+      plain();
+      final books = covers();
+      final first = books.request(without());
+      await maker.began('plain.epub');
+      maker.gates['plain.epub']!.complete(const CoverOutcome.none());
+      await first.bytes;
+
+      expect(await books.request(with_()).bytes, isNull);
+      expect(maker.started, ['plain.epub']);
+      books.close();
+      final fresh = covers();
+      expect(await fresh.request(with_()).bytes, isNull);
+      expect(maker.started, ['plain.epub']);
+      fresh.close();
+    });
+
+    test('does not take a cover made for the file as it was', () async {
+      final file = plain();
+      final books = covers();
+      await made(books, [8]);
+      file.writeAsBytesSync([1, 2, 3, 4, 5, 6]);
+
+      final changed = books.request(with_());
+      await until(() => maker.started.length == 2);
+      maker.make('plain.epub', [9]);
+      expect(await changed.bytes, [9]);
+      books.close();
+    });
+
+    test(
+      'joins the cover being made, and it is kept under the fingerprint',
+      () async {
+        final file = plain();
+        final books = covers();
+        final first = books.request(without());
+        await maker.began('plain.epub');
+        final second = books.request(with_());
+        maker.make('plain.epub', [7]);
+        expect(await first.bytes, [7]);
+        expect(await second.bytes, [7]);
+        expect(maker.started, ['plain.epub']);
+        books.close();
+
+        file.deleteSync();
+        final fresh = covers();
+        expect(await fresh.request(with_()).bytes, [7]);
+        expect(maker.started, ['plain.epub']);
+        fresh.close();
+      },
+    );
+
+    test('joins the cover waiting to be made', () async {
+      plain();
+      final books = covers(concurrency: 1);
+      final blocker = books.request(_book(9));
+      await maker.began('book9.epub');
+      final first = books.request(without());
+      final second = books.request(with_());
+      maker.make('book9.epub');
+      await blocker.bytes;
+      await maker.began('plain.epub');
+      maker.make('plain.epub', [7]);
+      expect(await first.bytes, [7]);
+      expect(await second.bytes, [7]);
+      expect(maker.started, ['book9.epub', 'plain.epub']);
+      books.close();
+    });
+
+    test(
+      'is made once when the old request is given up as the new asks',
+      () async {
+        plain();
+        final books = covers(concurrency: 1);
+        final blocker = books.request(_book(9));
+        await maker.began('book9.epub');
+        // A tile whose book got its fingerprint: the old request is given up
+        // and the new one asks, in the same frame.
+        final old = books.request(without())..cancel();
+        final fresh = books.request(with_());
+        expect(await old.bytes, isNull);
+        maker.make('book9.epub');
+        await blocker.bytes;
+        await maker.began('plain.epub');
+        maker.make('plain.epub', [7]);
+        expect(await fresh.bytes, [7]);
+        expect(maker.started, ['book9.epub', 'plain.epub']);
+        books.close();
+      },
+    );
+
+    test(
+      'is made once when the old request is given up after the new asks',
+      () async {
+        plain();
+        final books = covers();
+        final old = books.request(without());
+        await maker.began('plain.epub');
+        final fresh = books.request(with_());
+        old.cancel();
+        maker.make('plain.epub', [7]);
+        expect(await fresh.bytes, [7]);
+        expect(maker.started, ['plain.epub']);
+        books.close();
+      },
+    );
+
+    test(
+      'a failure of the file is not retried under its fingerprint',
+      () async {
+        plain();
+        final books = covers();
+        final first = books.request(without());
+        await maker.began('plain.epub');
+        maker.gates['plain.epub']!.complete(const CoverOutcome.failed());
+        await first.bytes;
+        expect(await books.request(with_()).bytes, isNull);
+        expect(maker.started, ['plain.epub']);
+        books.close();
+      },
+    );
+  });
+
   group('what is made at once', () {
     test('two requests for one book share the work', () async {
       final books = covers();

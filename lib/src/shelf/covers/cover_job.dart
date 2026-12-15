@@ -13,7 +13,7 @@ import 'package:path/path.dart' as p;
 /// The work of one book's cover, shared by every request for it.
 final class CoverJob {
   /// The job of [book], whose file is at [path] (absolute).
-  new(this.shareKey, this.book, this.path);
+  new(this.shareKey, this.book, this.path) : fingerprint = book.fingerprint;
 
   /// What two requests for one cover have in common.
   final String shareKey;
@@ -23,6 +23,10 @@ final class CoverJob {
 
   /// Its file's absolute path.
   final String path;
+
+  /// What tells the file's content apart, once it is known: the book's own,
+  /// or the one it got while the cover was being made.
+  String? fingerprint;
 
   /// What the cover is kept under, once it is known.
   String? key;

@@ -261,50 +261,73 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('a changed book is asked for again, the old one given up', (
-      tester,
-    ) async {
+    Future<_Source> showing(WidgetTester tester, ShelfBook book) async {
       final source = _Source();
       await tester.pumpWidget(
-        _app(BookCover(book: _book(), height: 160, source: source.call)),
+        _app(BookCover(book: book, height: 160, source: source.call)),
       );
       source.answers.first.complete(solidJpeg(60, 90));
       await tester.runAsync(() => Future<void>.delayed(Duration.zero));
       await tester.pump();
       expect(find.byKey(const Key('book-cover-image')), findsOneWidget);
+      return source;
+    }
 
-      await tester.pumpWidget(
-        _app(
-          BookCover(
-            book: _book(fingerprint: 'edited', title: 'Another'),
-            height: 160,
-            source: source.call,
-          ),
-        ),
-      );
+    Future<void> show(WidgetTester tester, _Source source, ShelfBook book) =>
+        tester.pumpWidget(
+          _app(BookCover(book: book, height: 160, source: source.call)),
+        );
+
+    testWidgets('another file is asked for, and the old picture goes', (
+      tester,
+    ) async {
+      final source = await showing(tester, _book());
+      await show(tester, source, _book(path: 'Eco/other.epub', title: 'Other'));
       expect(source.asked, hasLength(2));
       expect(source.cancelled, 1);
-      // The old cover is not shown for the new book.
       expect(find.byKey(const Key('book-cover-image')), findsNothing);
-      expect(find.text('Another'), findsOneWidget);
+      expect(find.text('Other'), findsOneWidget);
     });
 
-    testWidgets('an answer for the old book is not taken for the new', (
+    testWidgets('a file that gets its fingerprint keeps its picture', (
+      tester,
+    ) async {
+      final source = await showing(tester, _book(fingerprint: null));
+      await show(tester, source, _book());
+      expect(source.asked, hasLength(2));
+      expect(source.cancelled, 1);
+      // The new request has not answered: the picture does not blink.
+      expect(find.byKey(const Key('book-cover-image')), findsOneWidget);
+      expect(find.text('The Name of the Rose'), findsNothing);
+
+      source.answers.last.complete(solidJpeg(30, 45));
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump();
+      expect(find.byKey(const Key('book-cover-image')), findsOneWidget);
+    });
+
+    testWidgets('a file whose new answer is none goes to the tile', (
+      tester,
+    ) async {
+      final source = await showing(tester, _book(fingerprint: null));
+      await show(tester, source, _book());
+      source.answers.last.complete(null);
+      // The answer is taken, then the frame it asks for is drawn.
+      await tester.pump();
+      await tester.pump();
+      expect(find.byKey(const Key('book-cover-image')), findsNothing);
+      expect(find.text('The Name of the Rose'), findsOneWidget);
+    });
+
+    testWidgets('an answer for the old request is not taken for the new', (
       tester,
     ) async {
       final source = _Source();
       await tester.pumpWidget(
         _app(BookCover(book: _book(), height: 160, source: source.call)),
       );
-      await tester.pumpWidget(
-        _app(
-          BookCover(
-            book: _book(fingerprint: 'edited'),
-            height: 160,
-            source: source.call,
-          ),
-        ),
-      );
+      await show(tester, source, _book(fingerprint: 'edited'));
+      // Given up, it answers none: the new one's answer is still awaited.
       source.answers.first.complete(solidJpeg(10, 10));
       await tester.pump();
       expect(find.byKey(const Key('book-cover-image')), findsNothing);

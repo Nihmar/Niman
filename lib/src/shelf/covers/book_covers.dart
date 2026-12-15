@@ -12,6 +12,7 @@ import 'package:niman/src/shelf/covers/cover_abort.dart';
 import 'package:niman/src/shelf/covers/cover_directory.dart';
 import 'package:niman/src/shelf/covers/cover_job.dart';
 import 'package:niman/src/shelf/covers/cover_key.dart';
+import 'package:niman/src/shelf/covers/cover_lookup.dart';
 import 'package:niman/src/shelf/covers/cover_maker.dart';
 import 'package:niman/src/shelf/covers/cover_outcome.dart';
 import 'package:niman/src/shelf/covers/cover_request.dart';
@@ -83,24 +84,38 @@ final class BookCovers {
   bool _closed = false;
 
   /// The cover of [book].
+  ///
+  /// A book that gets its fingerprint while its cover is being made (a
+  /// request for the same file, now with one) joins that work, whose result
+  /// is kept under the fingerprint.
   CoverRequest request(ShelfBook book) {
     if (_closed) return CoverRequest.answered(null);
     final path = p.joinAll([root, ...p.url.split(book.path)]);
     final fingerprint = book.fingerprint;
-    final shareKey = fingerprint == null ? 'p:$path' : 'f:$fingerprint';
-    final failed = _failed[shareKey];
-    if (failed != null && DateTime.now().difference(failed) < retryAfter) {
+    final byPath = 'p:$path';
+    final shareKey = fingerprint == null ? byPath : 'f:$fingerprint';
+    if (_leftAlone(shareKey) || (fingerprint != null && _leftAlone(byPath))) {
       return CoverRequest.answered(null);
     }
-    var fresh = false;
-    final job = _jobs.putIfAbsent(shareKey, () {
-      fresh = true;
-      return CoverJob(shareKey, book, path);
-    });
+    var job = _jobs[shareKey];
+    if (job == null && fingerprint != null) {
+      job = _jobs[byPath];
+      if (job != null) {
+        job.fingerprint = fingerprint;
+        _jobs[shareKey] = job;
+      }
+    }
+    final fresh = job == null;
+    job ??= _jobs[shareKey] = CoverJob(shareKey, book, path);
     final request = job.join(_abandon);
     job.asked = ++_asks;
     if (fresh) unawaited(_look(job));
     return request;
+  }
+
+  bool _leftAlone(String shareKey) {
+    final failed = _failed[shareKey];
+    return failed != null && DateTime.now().difference(failed) < retryAfter;
   }
 
   /// Stops everything: the covers under way are given up and their files
@@ -131,13 +146,17 @@ final class BookCovers {
   Future<void> _look(CoverJob job) async {
     Uint8List? kept;
     try {
-      final fingerprint = job.book.fingerprint;
-      final key = fingerprint == null
-          ? await coverKeyOfFile(job.path)
-          : coverKeyOfFingerprint(fingerprint);
-      if (key == null) return _fail(job);
-      job.key = key;
-      kept = await (await _cacheOf()).read(key);
+      final cache = await _cacheOf();
+      CoverLookup? found;
+      String? looked;
+      // The book may get its fingerprint while the cache is read.
+      do {
+        looked = job.fingerprint;
+        found = await lookUpCover(cache, job.path, looked);
+      } while (!_closed && !job.isDone && looked != job.fingerprint);
+      if (found == null) return _fail(job);
+      job.key = found.key;
+      kept = found.kept;
     } on Object catch (error) {
       // The folder cannot be read: the cover is made all the same.
       _log.warning('the covers kept could not be read: $error');
@@ -155,7 +174,7 @@ final class BookCovers {
   void _abandon(CoverJob job) {
     if (job.started) return;
     _waiting.remove(job);
-    _jobs.remove(job.shareKey);
+    _forget(job);
     job.finish(null);
   }
 
@@ -195,7 +214,7 @@ final class BookCovers {
       return;
     }
     try {
-      await (await _cacheOf()).write(job.key!, bytes ?? Uint8List(0));
+      await (await _cacheOf()).write(_keyOf(job), bytes ?? Uint8List(0));
     } on Object catch (error) {
       _log.warning('a cover was not kept: $error');
     }
@@ -242,13 +261,25 @@ final class BookCovers {
     }
   }
 
+  /// What the cover is kept under now: the fingerprint's when the book got
+  /// one while it was made.
+  String _keyOf(CoverJob job) {
+    final fingerprint = job.fingerprint;
+    return fingerprint == null ? job.key! : coverKeyOfFingerprint(fingerprint);
+  }
+
   void _fail(CoverJob job) {
-    _failed[job.shareKey] = DateTime.now();
+    final now = DateTime.now();
+    _failed[job.shareKey] = now;
+    _failed['p:${job.path}'] = now;
     _end(job, null);
   }
 
   void _end(CoverJob job, Uint8List? bytes) {
     job.finish(bytes);
-    if (identical(_jobs[job.shareKey], job)) _jobs.remove(job.shareKey);
+    _forget(job);
   }
+
+  void _forget(CoverJob job) =>
+      _jobs.removeWhere((_, other) => identical(other, job));
 }

@@ -64,7 +64,11 @@ final class _BookCoverState extends State<BookCover> {
         before.path != now.path ||
         before.fingerprint != now.fingerprint) {
       _request?.cancel();
-      _bytes = null;
+      // The same file with another fingerprint (it was read, or it changed)
+      // keeps its picture until the new answer: the cover does not blink.
+      if (oldWidget.source != widget.source || before.path != now.path) {
+        _bytes = null;
+      }
       _ask();
     }
   }
@@ -85,7 +89,9 @@ final class _BookCoverState extends State<BookCover> {
     _request = request;
     unawaited(
       request.bytes.then((bytes) {
-        if (!mounted || !identical(_request, request) || bytes == null) return;
+        if (!mounted || !identical(_request, request)) return;
+        // No cover now: whatever was drawn for the book before goes.
+        if (bytes == null && _bytes == null) return;
         setState(() => _bytes = bytes);
       }),
     );
