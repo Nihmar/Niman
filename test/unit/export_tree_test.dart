@@ -12,6 +12,8 @@ import 'package:niman/src/export/export_tree_pages.dart';
 import 'package:niman/src/export/pdf_webview.dart';
 import 'package:path/path.dart' as p;
 
+import '../support/unreadable_note.dart';
+
 /// The engine's stand-in for a folder's PDF run: writes the page itself as
 /// the "PDF", so the test can read what the page was. Top-level, so the
 /// spawned isolate may take it — a closure cannot cross the boundary.
@@ -29,11 +31,25 @@ Future<ProcessAnswer> _printPage(
   return (exit: 0, stdout: '');
 }
 
-/// A Unix socket is the unreadable note the failure tests make: Windows has
-/// no such file for the walk to list, so they run on Linux and macOS.
-final String? _unixSocketsSkip = Platform.isWindows
-    ? 'a Unix socket is Linux and macOS'
-    : null;
+/// The engine's stand-in for a run in which one page does not print: the
+/// page that says `FAILME` makes the engine exit with an error.
+Future<ProcessAnswer> _printUnlessMarked(
+  String exe,
+  List<String> args, {
+  Duration? timeout,
+  int? outputLimit,
+}) async {
+  final html = Uri.parse(args.last).toFilePath();
+  if ((await File(html).readAsString()).contains('FAILME')) {
+    return (exit: 1, stdout: 'cannot print');
+  }
+  return await _printPage(
+    exe,
+    args,
+    timeout: timeout,
+    outputLimit: outputLimit,
+  );
+}
 
 /// Why the symlink tests do not run here, when the platform refuses to make
 /// a symbolic link — Windows without the privilege, for one.
@@ -480,37 +496,74 @@ void main() {
     );
   });
 
-  /// Binds the unreadable note the failure tests use: a Unix socket is
-  /// listed as a file, so the walk takes it for a note, and opening it is
-  /// what fails — a read error in the middle of the walk, the way a
-  /// permission error would be, without `chmod`.
+  /// The unreadable note the failure tests use: listed in the walk, and
+  /// failing when it is read — the way a permission error would.
   Future<void> brokenNote() async {
-    final server = await ServerSocket.bind(
-      InternetAddress(
-        p.join(notes, 'broken.md'),
-        type: InternetAddressType.unix,
-      ),
-      0,
-    );
-    addTearDown(server.close);
+    await makeUnreadable(p.join(notes, 'broken.md'));
   }
 
-  test('a failed zip export leaves no archive behind', () async {
-    await brokenNote();
+  test(
+    'a note that cannot be read is left out of the zip, and named',
+    () async {
+      await brokenNote();
+      for (final format in [ExportTreeFormat.markdown, ExportTreeFormat.html]) {
+        final result = await TreeExport.run(
+          dir: notes,
+          zipPath: zip,
+          format: format,
+          language: 'en',
+        );
+        expect(result.failures.map((failure) => failure.path), ['broken.md']);
+        expect(result.failures.single.reason, isNotEmpty);
+        final files = await contents();
+        expect(files.keys.any((name) => name.startsWith('broken')), isFalse);
+        // The others are in it, and the archive reads whole.
+        expect(
+          files.keys,
+          contains(format == ExportTreeFormat.html ? 'b.html' : 'b.md'),
+        );
+        expect(result.written, files.length);
+      }
+    },
+  );
+
+  test('a note that does not print is left out of a PDF zip', () async {
+    await File(p.join(notes, 'bad.md')).writeAsString('# Bad\n\nFAILME\n');
+    final result = await TreeExport.run(
+      dir: notes,
+      zipPath: zip,
+      format: ExportTreeFormat.pdf,
+      language: 'en',
+      engine: 'engine',
+      runner: _printUnlessMarked,
+    );
+    expect(result.failures.map((failure) => failure.path), ['bad.md']);
+    final files = await contents();
+    expect(files.keys, containsAll(<String>['a.pdf', 'b.pdf', 'sub/c.pdf']));
+    expect(files.keys, isNot(contains('bad.pdf')));
+  });
+
+  test('a zip in which nothing could be written is a failure', () async {
+    final only = await Directory(p.join(lib.path, 'Only')).create();
+    await makeUnreadable(p.join(only.path, 'broken.md'));
     await expectLater(
       TreeExport.run(
-        dir: notes,
+        dir: only.path,
         zipPath: zip,
         format: ExportTreeFormat.markdown,
         language: 'en',
       ),
-      // The read of `broken.md` is what failed; an isolate's uncaught
-      // error crosses the port as its text.
-      throwsA(predicate<Object>((error) => '$error'.contains('broken.md'))),
+      throwsA(
+        isA<TreeExportNothingWritten>().having(
+          (error) => error.failures.single.path,
+          'path',
+          'broken.md',
+        ),
+      ),
     );
-    // The half-written zip is gone: what failed is not an export.
+    // What failed is not an export: no archive is left.
     expect(File(zip).existsSync(), isFalse);
-  }, skip: _unixSocketsSkip);
+  });
 
   test('a failed EPUB export leaves no archive behind', () async {
     await brokenNote();
@@ -524,10 +577,11 @@ void main() {
       ),
       throwsA(predicate<Object>((error) => '$error'.contains('broken.md'))),
     );
-    // The failure path used to close the book — a whole, readable EPUB
-    // holding the chapters written before it — and leave it there.
+    // A book with a chapter missing is not that book: it fails whole, and the
+    // failure path used to close it — a whole, readable EPUB holding the
+    // chapters written before it — and leave it there.
     expect(File(epub).existsSync(), isFalse);
-  }, skip: _unixSocketsSkip);
+  });
 
   test('a cancelled export leaves no zip behind', () async {
     // Enough entries that the isolate is still writing when the cancel

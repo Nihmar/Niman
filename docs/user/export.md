@@ -219,6 +219,13 @@ let go of the file yet, and then the app says so. An export never
 overwrites the last one: a second zip of the same folder, placed outside
 the app, is written as `name (2).zip` beside it.
 
+**A note that cannot be made does not end the zip.** A Markdown, HTML or PDF
+zip leaves out a note it cannot read, build or print, and a file it cannot
+open, and goes on with the rest: when it lands, the app lists what was left
+out. If not one file could be written, the export fails and no zip is left.
+A book is different: a book missing a chapter is not that book, so an EPUB
+export that cannot make one of its chapters fails whole.
+
 On a desktop the progress of every export — a folder's zip or book, a
 note's PDF or EPUB — is a card in the window's bottom-right corner rather
 than a dialog (#712): you can keep writing while a long PDF is drawn, and

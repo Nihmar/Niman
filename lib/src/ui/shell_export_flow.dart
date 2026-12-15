@@ -464,12 +464,19 @@ final class ShellExportFlow {
           ExportProgressDialog(export: export, closeOnDone: modal),
     );
     try {
-      await export.done;
+      final result = await export.done;
       // Published whether or not the screen is still there: a staged file
       // left behind is a file the user never asked for.
       final landing = await _delivery.publishTree(target, root: root);
       if (!context.mounted) return;
       _delivery.showLanded(context, landing);
+      // What was left out is said until the report draws it (#1548).
+      if (result.failures.isNotEmpty) {
+        _delivery.showFailed(
+          context,
+          result.failures.map((failure) => failure.path).join(', '),
+        );
+      }
     } on ExportCancelled catch (cancelled) {
       // The dialog closed itself; a cancel says nothing unless the zip is
       // still there (a Windows handle the killed isolate did not let go).
