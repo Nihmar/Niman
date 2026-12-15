@@ -62,7 +62,7 @@ void main() {
   Future<String?> titleOf(String path) async =>
       (await queries.byPaths([path]))[path]?.title;
 
-  ShelfBookQueue makeQueue() => ShelfBookQueue(
+  ShelfBookQueue makeQueue({DateTime Function()? clock}) => ShelfBookQueue(
     store: store,
     root: root,
     read: (kind, path) {
@@ -75,7 +75,7 @@ void main() {
     retryAtMost: const Duration(seconds: 25),
     onWritten: () => written++,
     timer: timers.call,
-    now: () => now,
+    now: clock ?? () => now,
   );
 
   setUp(() {
@@ -242,6 +242,30 @@ void main() {
       }
       expect(waits.map((w) => w.inSeconds), [10, 20, 25, 25]);
     });
+
+    test(
+      'whose wait ends as the pass does is tried again all the same',
+      () async {
+        await addFile('a.epub');
+        readers['a.epub'] = () async => throw const BookBusy('held');
+        // Six seconds pass between any two looks at the clock: the ten the file
+        // waits are over between the last look for a file and the end.
+        queue = makeQueue(
+          clock: () {
+            final then = now;
+            now = now.add(const Duration(seconds: 6));
+            return then;
+          },
+        )..want();
+        await queue.pass;
+        expect(timers.delays, [Duration.zero]);
+        readers.remove('a.epub');
+        timers.fireNext();
+        await queue.pass;
+        expect(await titleOf('a.epub'), 'a.epub');
+        queue.stop();
+      },
+    );
 
     test('is not read again by a change before its time', () async {
       await addFile('busy.pdf');

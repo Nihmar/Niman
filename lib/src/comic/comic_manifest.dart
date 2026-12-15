@@ -67,9 +67,7 @@ final class ComicManifest {
     );
   }
 
-  // 2: the description's writer and language (#1522); a manifest kept
-  // before them would read as a comic without either.
-  static const int _version = 2;
+  static const int _version = 1;
 
   /// The pages, in reading order.
   final List<ComicPage> pages;

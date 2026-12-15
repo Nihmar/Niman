@@ -89,6 +89,9 @@ final class ShelfBookQueue {
   /// many times in a row it was busy.
   final Map<int, ({DateTime until, int times})> _busy = {};
 
+  /// When [_skipped] was last asked: a file due by then was to be had.
+  DateTime _looked = DateTime.fromMillisecondsSinceEpoch(0);
+
   /// Whether the Shelf asked for the queue.
   bool get wanted => _wanted;
 
@@ -171,7 +174,7 @@ final class ShelfBookQueue {
 
   /// The ids of the files whose wait is not over.
   Set<int> _skipped() {
-    final now = _now();
+    final now = _looked = _now();
     return {
       for (final MapEntry(:key, :value) in _busy.entries)
         if (value.until.isAfter(now)) key,
@@ -181,16 +184,16 @@ final class ShelfBookQueue {
   /// Sets the timer for the busy files that are still to be tried: the pass
   /// is over and nothing else may wake the queue, but they must be.
   void _retryLater() {
-    final now = _now();
-    // A file that was due and is not waiting any more (it was read in the
-    // pass, or is gone) is not to be remembered.
-    _busy.removeWhere((_, busy) => !busy.until.isAfter(now));
+    // A file that was due at the pass's last look and was not found waiting
+    // is gone, or is read. One that came due since was not looked for yet.
+    _busy.removeWhere((_, busy) => !busy.until.isAfter(_looked));
     if (_busy.isEmpty) return;
     final soonest = _busy.values
         .map((busy) => busy.until)
         .reduce((a, b) => a.isBefore(b) ? a : b);
     _retryTimer?.cancel();
-    _retryTimer = _timer(soonest.difference(now), () {
+    final wait = soonest.difference(_now());
+    _retryTimer = _timer(wait.isNegative ? Duration.zero : wait, () {
       _retryTimer = null;
       _start();
     });

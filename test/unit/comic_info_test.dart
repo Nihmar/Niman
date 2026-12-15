@@ -74,18 +74,28 @@ void main() {
       expect(_info('<Title>T</Title>').writer, isNull);
     });
 
-    test('a manifest kept before the writer and the language is not read', () {
-      final manifest = ComicManifest(
-        pages: const [],
-        sizes: const [],
-        key: 'k',
-        costly: false,
-        info: _info('<Writer>W</Writer>'),
-      );
-      final kept = Map<String, Object?>.of(manifest.toJson());
-      expect(ComicManifest.fromJson(kept)?.info?.writer, 'W');
-      expect(ComicManifest.fromJson({...kept, 'version': 1}), isNull);
-    });
+    test(
+      'a manifest kept before the writer and the language is still read',
+      () {
+        final manifest = ComicManifest(
+          pages: const [],
+          sizes: const [],
+          key: 'k',
+          costly: false,
+          info: _info('<Writer>W</Writer>'),
+        );
+        final kept = manifest.toJson();
+        expect(ComicManifest.fromJson(kept)?.info?.writer, 'W');
+        // The comics already in the cache are not gone through again for two
+        // fields the reader does not use.
+        final info = Map<String, Object?>.of(
+          kept['info']! as Map<String, Object?>,
+        )..remove('writer');
+        final before = ComicManifest.fromJson({...kept, 'info': info});
+        expect(before, isNotNull);
+        expect(before!.info?.writer, isNull);
+      },
+    );
 
     test('keeps what it has through JSON', () {
       final info = _info(
