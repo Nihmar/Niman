@@ -21,11 +21,9 @@ typedef ShelfGridSourceFn = Future<ShelfGridSource?> Function();
 /// as are loaded in one go, so that the grid does not jump. An answer that
 /// comes after a newer ask is dropped.
 final class ShelfGridController extends ChangeNotifier {
-  /// Reads from [source] at each ask, and again whenever [changed] notifies.
+  /// Reads from `source` at each ask, and again whenever `changed` notifies.
   /// The first page is asked for at once.
-  new({required ShelfGridSourceFn source, required Listenable changed})
-    : _source = source,
-      _changed = changed {
+  new({required this._source, required this._changed}) {
     _changed.addListener(_onChanged);
     unawaited(_replace(first: true));
   }
@@ -59,6 +57,10 @@ final class ShelfGridController extends ChangeNotifier {
   int _replacing = 0;
   bool _again = false;
   bool _paging = false;
+  bool _pagingFailed = false;
+  bool _known = false;
+  ShelfGridSource? _current;
+  int _tops = 0;
 
   /// What the books must pass.
   ShelfFilter get filter => _filter;
@@ -95,23 +97,34 @@ final class ShelfGridController extends ChangeNotifier {
   /// not landed.
   bool get isLoading => _loading;
 
+  /// How many times a first page has landed (a new filter, a new order,
+  /// another library): the list is then at its top.
+  int get firstPages => _tops;
+
   /// Whether the last read failed; the books shown are those before it.
   bool get hasFailed => _failed;
 
   void _restart() {
     _loading = true;
     notifyListeners();
-    unawaited(_replace(first: true, withReading: false));
+    unawaited(_replace(first: true));
   }
 
   /// Reads the books again after a failure: all those shown, or the first
   /// page when there are none.
   void retry() {
     if (_disposed) return;
+    final paging = _pagingFailed;
     _loading = _items.isEmpty;
     _failed = false;
+    _pagingFailed = false;
     notifyListeners();
-    unawaited(_replace(first: _items.isEmpty));
+    // A page that failed is asked for again: the books shown stay.
+    if (paging && _items.isNotEmpty) {
+      unawaited(loadMore());
+    } else {
+      unawaited(_replace(first: _items.isEmpty));
+    }
   }
 
   void _onChanged() {
@@ -123,29 +136,32 @@ final class ShelfGridController extends ChangeNotifier {
     unawaited(_replace(first: false));
   }
 
-  Future<void> _replace({required bool first, bool withReading = true}) async {
+  Future<void> _replace({required bool first}) async {
     final epoch = ++_epoch;
-    final filter = _filter;
-    final sort = _sort;
-    // The first page, or all that is loaded, in one page.
-    final limit = first || _items.length < pageSize ? pageSize : _items.length;
     _replacing++;
     try {
       final source = await _source();
       if (_disposed || epoch != _epoch) return;
+      final clearing = _known && source != _current;
+      if (clearing) _forget();
+      _known = true;
+      _current = source;
       if (source == null) {
-        _reading = const [];
-        _land(const [], ShelfCounts.none, null);
+        _land(const [], ShelfCounts.none, null, first: true);
         return;
       }
+      // The first page, or all that is loaded, in one page.
+      final limit = first || _items.length < pageSize
+          ? pageSize
+          : _items.length;
       final (page, counts, reading) = await (
-        source.page(filter: filter, sort: sort, limit: limit),
+        source.page(filter: _filter, sort: _sort, limit: limit),
         source.counts(),
-        withReading ? _readingOf(source) : Future.value(null),
+        _readingOf(source),
       ).wait;
       if (_disposed || epoch != _epoch) return;
-      if (reading != null) _reading = reading;
-      _land(page.items, counts, page.next);
+      _reading = reading;
+      _land(page.items, counts, page.next, first: first || clearing);
     } on Object catch (error) {
       if (_disposed || epoch != _epoch) return;
       _log.warning('the Shelf could not read its books: $error');
@@ -169,13 +185,35 @@ final class ShelfGridController extends ChangeNotifier {
     return page.items;
   }
 
-  void _land(List<ShelfItem> items, ShelfCounts counts, ShelfGridCursor? next) {
+  // Another library: what was read of the last one, and the filters that name
+  // its authors, series or catalogs, mean nothing here.
+  void _forget() {
+    _filter = ShelfFilter.none;
+    _items = const [];
+    _reading = const [];
+    _counts = ShelfCounts.none;
+    _next = null;
+    _more = false;
+    _loading = true;
+    _failed = false;
+    _pagingFailed = false;
+    notifyListeners();
+  }
+
+  void _land(
+    List<ShelfItem> items,
+    ShelfCounts counts,
+    ShelfGridCursor? next, {
+    required bool first,
+  }) {
+    if (first) _tops++;
     _items = items;
     _counts = counts;
     _next = next;
     _more = next != null;
     _loading = false;
     _failed = false;
+    _pagingFailed = false;
     notifyListeners();
   }
 
@@ -187,6 +225,11 @@ final class ShelfGridController extends ChangeNotifier {
     _paging = true;
     try {
       final source = await _source();
+      if (source != _current) {
+        // Another library came: the refresh starts it over.
+        _onChanged();
+        return;
+      }
       if (source == null) return;
       var after = _next;
       final seen = {for (final item in _items) item.book.path};
@@ -197,7 +240,6 @@ final class ShelfGridController extends ChangeNotifier {
           filter: _filter,
           sort: _sort,
           after: after,
-          limit: pageSize,
         );
         if (_disposed || epoch != _epoch) return;
         for (final item in page.items) {
@@ -214,6 +256,7 @@ final class ShelfGridController extends ChangeNotifier {
       if (_disposed || epoch != _epoch) return;
       _log.warning('the Shelf could not read more books: $error');
       _failed = true;
+      _pagingFailed = true;
       notifyListeners();
     } finally {
       _paging = false;

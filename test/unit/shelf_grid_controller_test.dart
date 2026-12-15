@@ -61,14 +61,10 @@ void main() {
     changed.notifyListeners();
     await pumpEventQueue();
     expect([for (final i in controller.reading) i.book.name], ['Book 000']);
-    final reads = source.readingCalls;
     controller.filter = const ShelfFilter(text: 'Book 002');
     await pumpEventQueue();
-    expect(source.readingCalls, reads);
+    expect(controller.items, hasLength(1));
     expect(controller.reading, hasLength(1));
-    changed.notifyListeners();
-    await pumpEventQueue();
-    expect(source.readingCalls, reads + 1);
   });
 
   test('no source: nothing to show, no failure', () async {
@@ -320,6 +316,118 @@ void main() {
     await pumpEventQueue();
     expect(controller.items, hasLength(1));
     expect(controller.hasFailed, isFalse);
+  });
+
+  test(
+    'a filter changed while a read runs does not lose the Reading row',
+    () async {
+      build(hold: true);
+      source.books = [fakeShelfItem(0, state: ShelfReadState.reading)];
+      await pumpEventQueue();
+      controller.filter = const ShelfFilter(text: 'Book 00');
+      await pumpEventQueue();
+      for (final call in source.calls) {
+        call.completer.complete(source.answerFor(call));
+      }
+      await pumpEventQueue();
+      expect(controller.reading, hasLength(1));
+      changed.notifyListeners();
+      controller.sort = ShelfSort.title;
+      await pumpEventQueue();
+      for (final call in source.calls.skip(2)) {
+        if (!call.completer.isCompleted) {
+          call.completer.complete(source.answerFor(call));
+        }
+      }
+      await pumpEventQueue();
+      expect(controller.reading, hasLength(1));
+    },
+  );
+
+  test('a failed page is asked again by retry, the books staying', () async {
+    build();
+    await pumpEventQueue();
+    source.failWith = StateError('gone');
+    await controller.loadMore();
+    expect(controller.hasFailed, isTrue);
+    expect(controller.items, hasLength(60));
+    source.failWith = null;
+    controller.retry();
+    expect(controller.items, hasLength(60));
+    await pumpEventQueue();
+    expect(controller.hasFailed, isFalse);
+    expect(controller.items, hasLength(120));
+    expect(paths().toSet(), hasLength(120));
+  });
+
+  group('another library', () {
+    late FakeShelfGridSource other;
+    FakeShelfGridSource? answering;
+
+    void swap() {
+      changed = ChangeNotifier();
+      source = FakeShelfGridSource([
+        for (var i = 0; i < 80; i++) fakeShelfItem(i),
+      ]);
+      other = FakeShelfGridSource([
+        fakeShelfItem(500, state: ShelfReadState.reading),
+        fakeShelfItem(501),
+      ], hold: true);
+      answering = source;
+      controller = ShelfGridController(
+        source: () async => answering,
+        changed: changed,
+      );
+    }
+
+    test('drops the filter, the books and the row at once', () async {
+      swap();
+      await pumpEventQueue();
+      controller.sort = ShelfSort.title;
+      controller.filter = const ShelfFilter(text: 'Book 00');
+      await pumpEventQueue();
+      final tops = controller.firstPages;
+      answering = other;
+      changed.notifyListeners();
+      await pumpEventQueue();
+      expect(controller.filter, ShelfFilter.none);
+      expect(controller.sort, ShelfSort.title);
+      expect(controller.items, isEmpty);
+      expect(controller.reading, isEmpty);
+      expect(controller.counts.all, 0);
+      expect(controller.isLoading, isTrue);
+      expect(other.calls.single.filter, ShelfFilter.none);
+      other.calls.single.completer.complete(
+        other.answerFor(other.calls.single),
+      );
+      await pumpEventQueue();
+      expect(controller.items, hasLength(2));
+      expect(controller.reading, hasLength(1));
+      expect(controller.firstPages, tops + 1);
+    });
+
+    test('no library clears too', () async {
+      swap();
+      await pumpEventQueue();
+      answering = null;
+      changed.notifyListeners();
+      await pumpEventQueue();
+      expect(controller.items, isEmpty);
+      expect(controller.reading, isEmpty);
+      expect(controller.isLoading, isFalse);
+    });
+  });
+
+  test('a new filter, a new order: a first page, back at the top', () async {
+    build();
+    await pumpEventQueue();
+    final tops = controller.firstPages;
+    changed.notifyListeners();
+    await pumpEventQueue();
+    expect(controller.firstPages, tops);
+    controller.sort = ShelfSort.title;
+    await pumpEventQueue();
+    expect(controller.firstPages, tops + 1);
   });
 
   test('nothing happens after dispose', () async {

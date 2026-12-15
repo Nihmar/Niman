@@ -13,6 +13,7 @@ import 'package:niman/src/ui/shelf/catalog_downloads.dart';
 import 'package:niman/src/ui/shelf/catalog_feeds.dart';
 import 'package:niman/src/ui/shelf/catalog_probe_fn.dart';
 import 'package:niman/src/ui/shelf/catalog_thumbnail.dart';
+import 'package:niman/src/ui/shelf/grid/shelf_grid_controller.dart';
 import 'package:niman/src/ui/shelf/library_catalog_downloads.dart';
 import 'package:niman/src/ui/shelf/online_comic_screen.dart';
 import 'package:niman/src/ui/shelf/shelf_catalogs.dart';
@@ -46,7 +47,6 @@ final class ShelfView extends StatefulWidget {
     required this.openFile,
     this.opener = openCatalogFeeds,
     this.probe,
-    this.reading = readShelfReading,
     this.downloads,
     this.thumbnail,
     super.key,
@@ -63,9 +63,6 @@ final class ShelfView extends StatefulWidget {
 
   /// What tries a catalog's address, when it is not the service's own.
   final CatalogProbeFn? probe;
-
-  /// Reads the files being read, for the **Reading** row.
-  final ShelfReadingLoader reading;
 
   /// Makes what answers the rows about downloads, given the library's
   /// catalogs and what opens a book; the library's engine's when null.
@@ -87,6 +84,7 @@ final class _ShelfViewState extends State<ShelfView> {
   );
   final ShelfRoutes _routes = ShelfRoutes();
   late final ShelfLibraryBooks _books;
+  late final ShelfGridController _grid;
   late final CatalogDownloads _downloads = (widget.downloads ?? _engine)(
     _catalogs,
     _open,
@@ -100,10 +98,12 @@ final class _ShelfViewState extends State<ShelfView> {
   void initState() {
     super.initState();
     _books = ShelfLibraryBooks(widget.session);
+    _grid = ShelfGridController(source: _books.grid, changed: _books);
   }
 
   @override
   void dispose() {
+    _grid.dispose();
     _books.dispose();
     if (_downloads case final ChangeNotifier notifier) notifier.dispose();
     _catalogs.dispose();
@@ -232,11 +232,8 @@ final class _ShelfViewState extends State<ShelfView> {
             : null;
         final page = selected == null
             ? ShelfLibraryPage(
-                root: widget.session.root,
+                controller: _grid,
                 onOpen: widget.openFile,
-                loader: widget.reading,
-                bookLoader: _books.byPaths,
-                booksChanged: _books,
                 covers: _books.cover,
                 header: !column && catalogsOn ? _catalogsButton() : null,
               )
