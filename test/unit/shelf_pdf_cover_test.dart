@@ -216,7 +216,7 @@ void main() {
       }
     }
 
-    test('a format, a password and a security error are the file\'s', () async {
+    test("a format, a password and a security error are the file's", () async {
       await expectVerdict(const PdfException('format', 3), none: true);
       await expectVerdict(const PdfException('password', 4), none: true);
       await expectVerdict(const PdfException('security', 5), none: true);
