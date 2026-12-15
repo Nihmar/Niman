@@ -254,7 +254,7 @@ jobs:
       # it, and weighs more than it against the repository's 10 GB of caches.
       - name: Gradle and its dependencies
         id: gradle
-        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
         with:
           path: |
             ~/.gradle/caches/modules-2
@@ -263,6 +263,11 @@ jobs:
           key: gradle-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ steps.plugins.outputs.hash }}-${{ hashFiles('android/**/*.gradle.kts', 'android/gradle.properties', 'android/gradle/wrapper/gradle-wrapper.properties', 'packages/*/android/*.gradle*', '.github/workflows/check.yml') }}
           restore-keys: |
             gradle-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-
+      - name: Files the cache brought
+        id: brought
+        run: |
+          mkdir -p ~/.gradle/caches/modules-2
+          echo "files=$(find ~/.gradle/caches/modules-2 -type f | wc -l)" >> "$GITHUB_OUTPUT"
       # An exact match was saved by a green run of these same tasks: it holds
       # everything. Offline is what makes Gradle believe it — online it asks
       # again, a day later, for every file a repository said it does not have
@@ -300,11 +305,37 @@ jobs:
       - name: Android API-level lint
         working-directory: android
         run: ./gradlew $GRADLE_OFFLINE :app:lintBetaDebug
-      # Last, so it lists what the tasks above made Gradle install; a
-      # package's name is its folder's path.
-      - name: SDK packages the cache goes with
-        if: steps.gradle.outputs.cache-hit != 'true'
+      # Maven Central can refuse a run that starts from nothing halfway
+      # (429), and a job that saved only when green began from nothing again,
+      # to be refused again. So a red run saves what it downloaded as well,
+      # under a key no run asks for exactly: the next one starts from there,
+      # online, and only a green run writes the key that means "complete".
+      # The SDK packages are listed last, once the tasks above made Gradle
+      # install them; a package's name is its folder's path.
+      - name: What to keep of the downloads
+        id: keep
+        if: ${{ !cancelled() && steps.brought.outcome == 'success' && steps.gradle.outputs.cache-hit != 'true' }}
+        env:
+          COMPLETE: ${{ steps.gradle.outputs.cache-primary-key }}
+          PARTIAL: gradle-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-partial-${{ github.run_id }}-${{ github.run_attempt }}
+          BROUGHT: ${{ steps.brought.outputs.files }}
+          STATUS: ${{ job.status }}
         run: |
-          cd "$ANDROID_HOME"
-          ls -d build-tools/* cmake/* ndk/* platforms/* | tr / ';' \
-            | tee ~/.gradle/sdk-packages
+          (cd "$ANDROID_HOME" && ls -d build-tools/* cmake/* ndk/* platforms/*) \
+            | tr / ';' | tee ~/.gradle/sdk-packages
+          files="$(find ~/.gradle/caches/modules-2 -type f | wc -l)"
+          echo "downloaded files: $BROUGHT before, $files now"
+          if [ "$STATUS" = success ]; then
+            echo "key=$COMPLETE" >> "$GITHUB_OUTPUT"
+          elif [ "$files" -gt "$BROUGHT" ]; then
+            echo "key=$PARTIAL" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Save Gradle and its dependencies
+        if: ${{ !cancelled() && steps.keep.outputs.key != '' }}
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+            ~/.gradle/sdk-packages
+          key: ${{ steps.keep.outputs.key }}

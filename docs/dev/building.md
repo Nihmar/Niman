@@ -103,7 +103,9 @@ itself, which names the tasks. On an exact match both tasks run with
 SDK packages offline either, so the cache carries the list of the ones its
 run ended with, and the missing ones are installed first. Anything else
 starts from the latest cache of the same Flutter, downloads what is missing
-and saves a cache of its own. If an offline run says `No cached version
+and saves a cache of its own. A run that fails while downloading saves what
+it got too, as a `partial` cache: run the job again and it goes on from
+there. If an offline run says `No cached version
 available for offline mode`, something that decides the downloads is
 missing from the key: add it there, do not drop `--offline`. Without the
 flag Gradle asks again, after a day, for every file a repository once said
