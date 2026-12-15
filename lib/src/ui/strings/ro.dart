@@ -6218,74 +6218,75 @@ final class RomanianStrings extends Strings {
   @override
   String get shelfReading => 'În lectură';
   @override
-  String get shelfAll => 'All';
+  String get shelfAll => 'Toate';
   @override
-  String get shelfFound => 'Found';
+  String get shelfFound => 'Găsite';
   @override
-  String get shelfUnread => 'Unread';
+  String get shelfUnread => 'Necitite';
   @override
-  String get shelfRead => 'Read';
+  String get shelfRead => 'Citite';
   @override
-  String get shelfComics => 'Comics';
+  String get shelfComics => 'Benzi desenate';
   @override
   String get shelfKind => 'Format';
   @override
-  String get shelfState => 'Reading state';
+  String get shelfState => 'Stare de lectură';
   @override
-  String get shelfRating => 'Rating';
+  String get shelfRating => 'Notă';
   @override
-  String get shelfRatingAny => 'Any rating';
+  String get shelfRatingAny => 'Orice notă';
   @override
-  String get shelfRated => 'Rated';
+  String get shelfRated => 'Cu notă';
   @override
-  String get shelfUnrated => 'Not rated';
+  String get shelfUnrated => 'Fără notă';
   @override
-  String shelfStarsAtLeast(int stars) => '$stars stars or more';
+  String shelfStarsAtLeast(int stars) => '$stars stele sau mai multe';
   @override
-  String shelfStars(int stars) => '$stars out of 5 stars';
+  String shelfStars(int stars) => '$stars din 5 stele';
   @override
-  String get shelfWithReview => 'With a review';
+  String get shelfWithReview => 'Cu recenzie';
   @override
-  String get shelfWithHighlights => 'With highlights';
+  String get shelfWithHighlights => 'Cu evidențieri';
   @override
   String get shelfOrigin => 'Catalog';
   @override
-  String get shelfOriginAny => 'Any origin';
+  String get shelfOriginAny => 'Orice origine';
   @override
-  String get shelfByHand => 'Added by hand';
+  String get shelfByHand => 'Adăugate manual';
   @override
-  String get shelfAuthor => 'Author';
+  String get shelfAuthor => 'Autor';
   @override
-  String get shelfAuthorAny => 'Any author';
+  String get shelfAuthorAny => 'Orice autor';
   @override
-  String get shelfSeries => 'Series';
+  String get shelfSeries => 'Serie';
   @override
-  String get shelfSeriesAny => 'Any series';
+  String get shelfSeriesAny => 'Orice serie';
   @override
-  String get shelfFindName => 'Find a name';
+  String get shelfFindName => 'Caută un nume';
   @override
-  String get shelfSearch => 'Search the books';
+  String get shelfSearch => 'Caută în cărți';
   @override
-  String get shelfSearchHint => 'Title or author';
+  String get shelfSearchHint => 'Titlu sau autor';
   @override
-  String get shelfSort => 'Sort by';
+  String get shelfSort => 'Sortează după';
   @override
-  String get shelfSortLastRead => 'Last read';
+  String get shelfSortLastRead => 'Ultima citire';
   @override
-  String get shelfSortTitle => 'Title';
+  String get shelfSortTitle => 'Titlu';
   @override
-  String get shelfSortAdded => 'Date added';
+  String get shelfSortAdded => 'Data adăugării';
   @override
-  String get shelfFilters => 'Filters';
+  String get shelfFilters => 'Filtre';
   @override
-  String get shelfClearFilters => 'Clear filters';
+  String get shelfClearFilters => 'Șterge filtrele';
   @override
   String get shelfNoBooks =>
-      "No books yet. The library's EPUBs, PDFs and comics show up here.";
+      'Încă nu există cărți. EPUB-urile, PDF-urile și benzile desenate din '
+      'bibliotecă apar aici.';
   @override
-  String get shelfNoMatch => 'No book matches these filters.';
+  String get shelfNoMatch => 'Nicio carte nu se potrivește cu aceste filtre.';
   @override
-  String get shelfLoadFailed => 'The books could not be read.';
+  String get shelfLoadFailed => 'Cărțile nu au putut fi citite.';
   @override
   String get catalogStorageFull => 'Pe acest dispozitiv nu mai este loc.';
   @override

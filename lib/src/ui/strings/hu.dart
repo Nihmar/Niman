@@ -6161,74 +6161,75 @@ final class HungarianStrings extends Strings {
   @override
   String get shelfReading => 'Olvasás alatt';
   @override
-  String get shelfAll => 'All';
+  String get shelfAll => 'Mind';
   @override
-  String get shelfFound => 'Found';
+  String get shelfFound => 'Megtalált';
   @override
-  String get shelfUnread => 'Unread';
+  String get shelfUnread => 'Olvasatlan';
   @override
-  String get shelfRead => 'Read';
+  String get shelfRead => 'Elolvasott';
   @override
-  String get shelfComics => 'Comics';
+  String get shelfComics => 'Képregények';
   @override
-  String get shelfKind => 'Format';
+  String get shelfKind => 'Formátum';
   @override
-  String get shelfState => 'Reading state';
+  String get shelfState => 'Olvasási állapot';
   @override
-  String get shelfRating => 'Rating';
+  String get shelfRating => 'Értékelés';
   @override
-  String get shelfRatingAny => 'Any rating';
+  String get shelfRatingAny => 'Bármilyen értékelés';
   @override
-  String get shelfRated => 'Rated';
+  String get shelfRated => 'Értékelt';
   @override
-  String get shelfUnrated => 'Not rated';
+  String get shelfUnrated => 'Értékelés nélküli';
   @override
-  String shelfStarsAtLeast(int stars) => '$stars stars or more';
+  String shelfStarsAtLeast(int stars) => '$stars csillag vagy több';
   @override
-  String shelfStars(int stars) => '$stars out of 5 stars';
+  String shelfStars(int stars) => '$stars csillag az 5-ből';
   @override
-  String get shelfWithReview => 'With a review';
+  String get shelfWithReview => 'Értékeléssel';
   @override
-  String get shelfWithHighlights => 'With highlights';
+  String get shelfWithHighlights => 'Kiemelésekkel';
   @override
-  String get shelfOrigin => 'Catalog';
+  String get shelfOrigin => 'Katalógus';
   @override
-  String get shelfOriginAny => 'Any origin';
+  String get shelfOriginAny => 'Bármilyen forrás';
   @override
-  String get shelfByHand => 'Added by hand';
+  String get shelfByHand => 'Kézzel hozzáadott';
   @override
-  String get shelfAuthor => 'Author';
+  String get shelfAuthor => 'Szerző';
   @override
-  String get shelfAuthorAny => 'Any author';
+  String get shelfAuthorAny => 'Bármely szerző';
   @override
-  String get shelfSeries => 'Series';
+  String get shelfSeries => 'Sorozat';
   @override
-  String get shelfSeriesAny => 'Any series';
+  String get shelfSeriesAny => 'Bármely sorozat';
   @override
-  String get shelfFindName => 'Find a name';
+  String get shelfFindName => 'Név keresése';
   @override
-  String get shelfSearch => 'Search the books';
+  String get shelfSearch => 'Keresés a könyvek között';
   @override
-  String get shelfSearchHint => 'Title or author';
+  String get shelfSearchHint => 'Cím vagy szerző';
   @override
-  String get shelfSort => 'Sort by';
+  String get shelfSort => 'Rendezés alapja';
   @override
-  String get shelfSortLastRead => 'Last read';
+  String get shelfSortLastRead => 'Utoljára olvasott';
   @override
-  String get shelfSortTitle => 'Title';
+  String get shelfSortTitle => 'Cím';
   @override
-  String get shelfSortAdded => 'Date added';
+  String get shelfSortAdded => 'Hozzáadás dátuma';
   @override
-  String get shelfFilters => 'Filters';
+  String get shelfFilters => 'Szűrők';
   @override
-  String get shelfClearFilters => 'Clear filters';
+  String get shelfClearFilters => 'Szűrők törlése';
   @override
   String get shelfNoBooks =>
-      "No books yet. The library's EPUBs, PDFs and comics show up here.";
+      'Még nincs könyv. A könyvtár EPUB-jai, PDF-jei és képregényei itt '
+      'jelennek meg.';
   @override
-  String get shelfNoMatch => 'No book matches these filters.';
+  String get shelfNoMatch => 'Egy könyv sem felel meg ezeknek a szűrőknek.';
   @override
-  String get shelfLoadFailed => 'The books could not be read.';
+  String get shelfLoadFailed => 'A könyveket nem sikerült beolvasni.';
   @override
   String get catalogStorageFull => 'Nincs több hely az eszközön.';
   @override

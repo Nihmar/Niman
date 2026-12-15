@@ -6086,74 +6086,75 @@ final class TurkishStrings extends Strings {
   @override
   String get shelfReading => 'Okunuyor';
   @override
-  String get shelfAll => 'All';
+  String get shelfAll => 'Tümü';
   @override
-  String get shelfFound => 'Found';
+  String get shelfFound => 'Bulunanlar';
   @override
-  String get shelfUnread => 'Unread';
+  String get shelfUnread => 'Okunmamış';
   @override
-  String get shelfRead => 'Read';
+  String get shelfRead => 'Okunmuş';
   @override
-  String get shelfComics => 'Comics';
+  String get shelfComics => 'Çizgi romanlar';
   @override
-  String get shelfKind => 'Format';
+  String get shelfKind => 'Biçim';
   @override
-  String get shelfState => 'Reading state';
+  String get shelfState => 'Okuma durumu';
   @override
-  String get shelfRating => 'Rating';
+  String get shelfRating => 'Puan';
   @override
-  String get shelfRatingAny => 'Any rating';
+  String get shelfRatingAny => 'Herhangi bir puan';
   @override
-  String get shelfRated => 'Rated';
+  String get shelfRated => 'Puanlı';
   @override
-  String get shelfUnrated => 'Not rated';
+  String get shelfUnrated => 'Puansız';
   @override
-  String shelfStarsAtLeast(int stars) => '$stars stars or more';
+  String shelfStarsAtLeast(int stars) => '$stars yıldız veya daha fazlası';
   @override
-  String shelfStars(int stars) => '$stars out of 5 stars';
+  String shelfStars(int stars) => '5 yıldız üzerinden $stars';
   @override
-  String get shelfWithReview => 'With a review';
+  String get shelfWithReview => 'İncelemeli';
   @override
-  String get shelfWithHighlights => 'With highlights';
+  String get shelfWithHighlights => 'Vurgulu';
   @override
-  String get shelfOrigin => 'Catalog';
+  String get shelfOrigin => 'Katalog';
   @override
-  String get shelfOriginAny => 'Any origin';
+  String get shelfOriginAny => 'Herhangi bir kaynak';
   @override
-  String get shelfByHand => 'Added by hand';
+  String get shelfByHand => 'Elle eklenenler';
   @override
-  String get shelfAuthor => 'Author';
+  String get shelfAuthor => 'Yazar';
   @override
-  String get shelfAuthorAny => 'Any author';
+  String get shelfAuthorAny => 'Herhangi bir yazar';
   @override
-  String get shelfSeries => 'Series';
+  String get shelfSeries => 'Seri';
   @override
-  String get shelfSeriesAny => 'Any series';
+  String get shelfSeriesAny => 'Herhangi bir seri';
   @override
-  String get shelfFindName => 'Find a name';
+  String get shelfFindName => 'Bir ad bul';
   @override
-  String get shelfSearch => 'Search the books';
+  String get shelfSearch => 'Kitaplarda ara';
   @override
-  String get shelfSearchHint => 'Title or author';
+  String get shelfSearchHint => 'Başlık veya yazar';
   @override
-  String get shelfSort => 'Sort by';
+  String get shelfSort => 'Sıralama ölçütü';
   @override
-  String get shelfSortLastRead => 'Last read';
+  String get shelfSortLastRead => 'Son okunan';
   @override
-  String get shelfSortTitle => 'Title';
+  String get shelfSortTitle => 'Başlık';
   @override
-  String get shelfSortAdded => 'Date added';
+  String get shelfSortAdded => 'Eklenme tarihi';
   @override
-  String get shelfFilters => 'Filters';
+  String get shelfFilters => 'Filtreler';
   @override
-  String get shelfClearFilters => 'Clear filters';
+  String get shelfClearFilters => 'Filtreleri temizle';
   @override
   String get shelfNoBooks =>
-      "No books yet. The library's EPUBs, PDFs and comics show up here.";
+      'Henüz kitap yok. Kitaplıktaki EPUB, PDF ve çizgi romanlar burada '
+      'görünür.';
   @override
-  String get shelfNoMatch => 'No book matches these filters.';
+  String get shelfNoMatch => 'Hiçbir kitap bu filtrelerle eşleşmiyor.';
   @override
-  String get shelfLoadFailed => 'The books could not be read.';
+  String get shelfLoadFailed => 'Kitaplar okunamadı.';
   @override
   String get catalogStorageFull => 'Cihazda yer kalmadı.';
   @override

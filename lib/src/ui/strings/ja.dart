@@ -5657,74 +5657,73 @@ final class JapaneseStrings extends Strings {
   @override
   String get shelfReading => '読書中';
   @override
-  String get shelfAll => 'All';
+  String get shelfAll => 'すべて';
   @override
-  String get shelfFound => 'Found';
+  String get shelfFound => '検出済み';
   @override
-  String get shelfUnread => 'Unread';
+  String get shelfUnread => '未読';
   @override
-  String get shelfRead => 'Read';
+  String get shelfRead => '既読';
   @override
-  String get shelfComics => 'Comics';
+  String get shelfComics => 'コミック';
   @override
-  String get shelfKind => 'Format';
+  String get shelfKind => '形式';
   @override
-  String get shelfState => 'Reading state';
+  String get shelfState => '読書状態';
   @override
-  String get shelfRating => 'Rating';
+  String get shelfRating => '評価';
   @override
-  String get shelfRatingAny => 'Any rating';
+  String get shelfRatingAny => 'すべての評価';
   @override
-  String get shelfRated => 'Rated';
+  String get shelfRated => '評価あり';
   @override
-  String get shelfUnrated => 'Not rated';
+  String get shelfUnrated => '評価なし';
   @override
-  String shelfStarsAtLeast(int stars) => '$stars stars or more';
+  String shelfStarsAtLeast(int stars) => '$stars つ星以上';
   @override
-  String shelfStars(int stars) => '$stars out of 5 stars';
+  String shelfStars(int stars) => '5 つ星中 $stars';
   @override
-  String get shelfWithReview => 'With a review';
+  String get shelfWithReview => 'レビューあり';
   @override
-  String get shelfWithHighlights => 'With highlights';
+  String get shelfWithHighlights => 'ハイライトあり';
   @override
-  String get shelfOrigin => 'Catalog';
+  String get shelfOrigin => 'カタログ';
   @override
-  String get shelfOriginAny => 'Any origin';
+  String get shelfOriginAny => 'すべての入手元';
   @override
-  String get shelfByHand => 'Added by hand';
+  String get shelfByHand => '手動で追加';
   @override
-  String get shelfAuthor => 'Author';
+  String get shelfAuthor => '著者';
   @override
-  String get shelfAuthorAny => 'Any author';
+  String get shelfAuthorAny => 'すべての著者';
   @override
-  String get shelfSeries => 'Series';
+  String get shelfSeries => 'シリーズ';
   @override
-  String get shelfSeriesAny => 'Any series';
+  String get shelfSeriesAny => 'すべてのシリーズ';
   @override
-  String get shelfFindName => 'Find a name';
+  String get shelfFindName => '名前を探す';
   @override
-  String get shelfSearch => 'Search the books';
+  String get shelfSearch => '本を検索';
   @override
-  String get shelfSearchHint => 'Title or author';
+  String get shelfSearchHint => 'タイトルまたは著者';
   @override
-  String get shelfSort => 'Sort by';
+  String get shelfSort => '並べ替え';
   @override
-  String get shelfSortLastRead => 'Last read';
+  String get shelfSortLastRead => '最後に読んだ日';
   @override
-  String get shelfSortTitle => 'Title';
+  String get shelfSortTitle => 'タイトル';
   @override
-  String get shelfSortAdded => 'Date added';
+  String get shelfSortAdded => '追加日';
   @override
-  String get shelfFilters => 'Filters';
+  String get shelfFilters => 'フィルター';
   @override
-  String get shelfClearFilters => 'Clear filters';
+  String get shelfClearFilters => 'フィルターを解除';
   @override
-  String get shelfNoBooks =>
-      "No books yet. The library's EPUBs, PDFs and comics show up here.";
+  String get shelfNoBooks => 'まだ本がありません。ライブラリの EPUB、PDF、コミックがここに表示されます。';
   @override
-  String get shelfNoMatch => 'No book matches these filters.';
+  String get shelfNoMatch => '条件に合う本はありません。';
   @override
-  String get shelfLoadFailed => 'The books could not be read.';
+  String get shelfLoadFailed => '本を読み込めませんでした。';
   @override
   String get catalogStorageFull => 'デバイスの空き容量がありません。';
   @override
