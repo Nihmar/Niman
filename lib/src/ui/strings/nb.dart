@@ -2642,6 +2642,10 @@ final class NorwegianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Valgt: $count';
   @override
+  String get selectRowAction => 'Velg';
+  @override
+  String get selectionCloseTooltip => 'Lukk utvalg';
+  @override
   String get deletedMessage => 'Slettet';
   @override
   String deleteForeverConfirm(String name) => '$name slettes permanent';

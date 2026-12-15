@@ -2674,6 +2674,10 @@ final class BulgarianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Избрани: $count';
   @override
+  String get selectRowAction => 'Избери';
+  @override
+  String get selectionCloseTooltip => 'Затвори избора';
+  @override
   String get deletedMessage => 'Изтрито';
   @override
   String deleteForeverConfirm(String name) =>

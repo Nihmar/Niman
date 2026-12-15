@@ -2679,6 +2679,10 @@ final class FinnishStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Valittu: $count';
   @override
+  String get selectRowAction => 'Valitse';
+  @override
+  String get selectionCloseTooltip => 'Sulje valinta';
+  @override
   String get deletedMessage => 'Poistettu';
   @override
   String deleteForeverConfirm(String name) => '$name poistetaan pysyvästi';

@@ -2676,6 +2676,10 @@ final class GalicianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Seleccionados: $count';
   @override
+  String get selectRowAction => 'Seleccionar';
+  @override
+  String get selectionCloseTooltip => 'Pechar a selección';
+  @override
   String get deletedMessage => 'Borrado';
   @override
   String deleteForeverConfirm(String name) => '$name borraráse permanentemente';

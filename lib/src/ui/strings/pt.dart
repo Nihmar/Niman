@@ -2668,6 +2668,10 @@ final class PortugueseStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Selecionados: $count';
   @override
+  String get selectRowAction => 'Selecionar';
+  @override
+  String get selectionCloseTooltip => 'Fechar a seleção';
+  @override
   String get deletedMessage => 'Excluído';
   @override
   String deleteForeverConfirm(String name) =>

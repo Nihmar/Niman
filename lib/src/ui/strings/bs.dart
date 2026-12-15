@@ -2648,6 +2648,10 @@ final class BosnianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Odabrano: $count';
   @override
+  String get selectRowAction => 'Odaberi';
+  @override
+  String get selectionCloseTooltip => 'Zatvori odabir';
+  @override
   String get deletedMessage => 'Obrisano';
   @override
   String deleteForeverConfirm(String name) => '$name će biti trajno obrisano';

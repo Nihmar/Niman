@@ -1,0 +1,136 @@
+// #1549: the marks the tree and the grid share, and the selection mode that
+// rides on them — what notifies, what ends it, and what a read of the tree
+// lets go of.
+import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/ui/tree_marks.dart';
+
+import '../fakes/fake_library_session.dart';
+
+void main() {
+  late TreeMarks marks;
+  late int told;
+  late List<bool> modes;
+
+  setUp(() {
+    marks = TreeMarks();
+    told = 0;
+    modes = [];
+    marks.addListener(() => told++);
+    marks.selectingListenable.addListener(() => modes.add(marks.selecting));
+  });
+  tearDown(() => marks.dispose());
+
+  test('start marks the row and starts the selection, once', () {
+    marks.start('a.md');
+    expect(marks.selecting, isTrue);
+    expect(marks.toList(), ['a.md']);
+    expect(modes, [true]);
+
+    marks
+      ..mark('b.md')
+      ..toggle('c.md');
+    expect(marks.length, 3);
+    // The mode was told of once: only its change is.
+    expect(modes, [true]);
+  });
+
+  test('the last mark let go ends the selection', () {
+    marks
+      ..start('a.md')
+      ..mark('b.md')
+      ..toggle('a.md');
+    expect(marks.selecting, isTrue);
+    marks.toggle('b.md');
+    expect(marks.selecting, isFalse);
+    expect(marks.isEmpty, isTrue);
+    expect(modes, [true, false]);
+  });
+
+  test('clear lets every mark go, and the selection with them', () {
+    marks
+      ..start('a.md')
+      ..addAll(['b.md', 'c.md'])
+      ..clear();
+    expect(marks.isEmpty, isTrue);
+    expect(marks.selecting, isFalse);
+    final before = told;
+    marks.clear();
+    expect(told, before, reason: 'nothing to let go of tells nobody');
+  });
+
+  test('a mark made twice, or a list already marked, tells nobody', () {
+    marks.mark('a.md');
+    final before = told;
+    marks
+      ..mark('a.md')
+      ..addAll(['a.md']);
+    expect(told, before);
+  });
+
+  test('without the selection a mark stays plain: no boxes, no mode', () {
+    marks.toggle('a.md');
+    expect(marks.selecting, isFalse);
+    expect(marks.showsBoxes, isFalse);
+    marks.boxes = true;
+    expect(marks.showsBoxes, isTrue);
+    marks
+      ..boxes = false
+      ..start('b.md');
+    expect(marks.showsBoxes, isTrue);
+  });
+
+  test('several marked rows drag together, one does not', () {
+    marks.toggle('a.md');
+    expect(marks.dragPaths('a.md'), isNull);
+    marks.toggle('b.md');
+    expect(marks.dragPaths('a.md'), unorderedEquals(['a.md', 'b.md']));
+    expect(marks.dragPaths('c.md'), isNull);
+  });
+
+  group('a read of the tree', () {
+    late FakeLibrarySession session;
+
+    setUp(() async {
+      session = FakeLibrarySession();
+      await session.open('/lib', create: false);
+      await session.createFolder(parentPath: '', name: 'Zulu');
+      await session.createNote(parentPath: 'Zulu', name: 'inner');
+      await session.createNote(parentPath: '', name: 'alpha');
+    });
+    tearDown(() => session.dispose());
+
+    test('lets go of a row folded away, outside the selection', () async {
+      marks.addAll(['Zulu/inner.md', 'alpha.md']);
+      await marks.dropOutside(<String>{}, session);
+      expect(marks.toList(), ['alpha.md']);
+    });
+
+    test('keeps a row folded away in the selection', () async {
+      marks
+        ..start('Zulu/inner.md')
+        ..mark('alpha.md');
+      await marks.dropOutside(<String>{}, session);
+      expect(marks.toList(), ['Zulu/inner.md', 'alpha.md']);
+    });
+
+    test('lets go of a row that is gone, in both', () async {
+      marks.addAll(['alpha.md', 'gone.md']);
+      await marks.dropOutside(<String>{}, session);
+      expect(marks.toList(), ['alpha.md']);
+
+      marks
+        ..clear()
+        ..start('Zulu/inner.md')
+        ..mark('gone.md');
+      await marks.dropOutside(<String>{}, session);
+      expect(marks.toList(), ['Zulu/inner.md']);
+    });
+
+    test('ends the selection when what it held is all gone', () async {
+      marks.start('gone.md');
+      await marks.dropOutside(<String>{}, session);
+      expect(marks.selecting, isFalse);
+      expect(marks.isEmpty, isTrue);
+    });
+  });
+}

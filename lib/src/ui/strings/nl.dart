@@ -2690,6 +2690,10 @@ final class DutchStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Geselecteerd: $count';
   @override
+  String get selectRowAction => 'Selecteren';
+  @override
+  String get selectionCloseTooltip => 'Selectie sluiten';
+  @override
   String get deletedMessage => 'Verwijderd';
   @override
   String deleteForeverConfirm(String name) =>

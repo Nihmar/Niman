@@ -2654,6 +2654,10 @@ final class IcelandicStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Valið: $count';
   @override
+  String get selectRowAction => 'Velja';
+  @override
+  String get selectionCloseTooltip => 'Loka vali';
+  @override
   String get deletedMessage => 'Eytt';
   @override
   String deleteForeverConfirm(String name) => '$name verður varanlega eytt';

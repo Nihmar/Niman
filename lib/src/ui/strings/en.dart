@@ -2628,6 +2628,10 @@ final class EnglishStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Selected: $count';
   @override
+  String get selectRowAction => 'Select';
+  @override
+  String get selectionCloseTooltip => 'Close selection';
+  @override
   String get deletedMessage => 'Deleted';
   @override
   String deleteForeverConfirm(String name) =>

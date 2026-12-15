@@ -2627,6 +2627,10 @@ final class EstonianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Valitud: $count';
   @override
+  String get selectRowAction => 'Vali';
+  @override
+  String get selectionCloseTooltip => 'Sulge valik';
+  @override
   String get deletedMessage => 'Kustutatud';
   @override
   String deleteForeverConfirm(String name) => '$name kustutatakse püsivalt';

@@ -2619,6 +2619,10 @@ final class HindiStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'चयनित: $count';
   @override
+  String get selectRowAction => 'चुनें';
+  @override
+  String get selectionCloseTooltip => 'चयन बंद करें';
+  @override
   String get deletedMessage => 'हटाया गया';
   @override
   String deleteForeverConfirm(String name) =>

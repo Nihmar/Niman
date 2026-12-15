@@ -37,13 +37,16 @@ typedef MarkedEntry = ({
 
 /// The actions in the order they are shown, each saying whether it applies to
 /// what [facts] holds: the menu leaves out those that do not, the bar greys
-/// them out in place so nothing moves under a thumb.
-List<MarkedEntry> markedEntries(MarkedFacts facts) => [
+/// them out in place so nothing moves under a thumb. Without [facts] — not
+/// read yet, or too many rows to look at one by one — each applies.
+List<MarkedEntry> markedEntries(MarkedFacts? facts) => [
   (
     action: MarkedAction.pin,
-    icon: facts.unpins ? Icons.push_pin : Icons.push_pin_outlined,
-    label: facts.unpins ? AppStrings.actionUnpin : AppStrings.actionPin,
-    enabled: facts.pinnable.isNotEmpty,
+    icon: facts?.unpins ?? false ? Icons.push_pin : Icons.push_pin_outlined,
+    label: facts?.unpins ?? false
+        ? AppStrings.actionUnpin
+        : AppStrings.actionPin,
+    enabled: facts?.pinnable.isNotEmpty ?? true,
     destructive: false,
   ),
   (
@@ -64,7 +67,7 @@ List<MarkedEntry> markedEntries(MarkedFacts facts) => [
     action: MarkedAction.duplicate,
     icon: Icons.copy_all_outlined,
     label: AppStrings.actionDuplicate,
-    enabled: facts.files.isNotEmpty,
+    enabled: facts?.files.isNotEmpty ?? true,
     destructive: false,
   ),
   (
@@ -87,7 +90,7 @@ const List<MarkedAction> _barOrder = [
 ];
 
 /// [markedEntries] in the bar's order.
-List<MarkedEntry> markedBarEntries(MarkedFacts facts) {
+List<MarkedEntry> markedBarEntries(MarkedFacts? facts) {
   final entries = markedEntries(facts);
   return [
     for (final action in _barOrder)

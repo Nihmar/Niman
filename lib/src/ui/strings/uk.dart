@@ -2653,6 +2653,10 @@ final class UkrainianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Вибрано: $count';
   @override
+  String get selectRowAction => 'Вибрати';
+  @override
+  String get selectionCloseTooltip => 'Закрити вибір';
+  @override
   String get deletedMessage => 'Видалено';
   @override
   String deleteForeverConfirm(String name) => '$name буде остаточно видалено';

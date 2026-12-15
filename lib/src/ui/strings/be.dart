@@ -2653,6 +2653,10 @@ final class BelarusianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Выбрана: $count';
   @override
+  String get selectRowAction => 'Выбраць';
+  @override
+  String get selectionCloseTooltip => 'Закрыць выбар';
+  @override
   String get deletedMessage => 'Выдалена';
   @override
   String deleteForeverConfirm(String name) => '$name будзе канчаткова выдалена';

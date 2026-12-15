@@ -2648,6 +2648,10 @@ final class SlovenianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Izbrano: $count';
   @override
+  String get selectRowAction => 'Izberi';
+  @override
+  String get selectionCloseTooltip => 'Zapri izbiro';
+  @override
   String get deletedMessage => 'Izbrisano';
   @override
   String deleteForeverConfirm(String name) => '$name se trajno izbriše';

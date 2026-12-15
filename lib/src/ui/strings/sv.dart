@@ -2671,6 +2671,10 @@ final class SwedishStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Markerade: $count';
   @override
+  String get selectRowAction => 'Markera';
+  @override
+  String get selectionCloseTooltip => 'Stäng markeringen';
+  @override
   String get deletedMessage => 'Togs bort';
   @override
   String deleteForeverConfirm(String name) => '$name tas bort permanent';

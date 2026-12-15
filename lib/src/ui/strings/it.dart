@@ -2689,6 +2689,10 @@ final class ItalianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Selezionati: $count';
   @override
+  String get selectRowAction => 'Seleziona';
+  @override
+  String get selectionCloseTooltip => 'Chiudi la selezione';
+  @override
   String get deletedMessage => 'Eliminato';
   @override
   String deleteForeverConfirm(String name) =>

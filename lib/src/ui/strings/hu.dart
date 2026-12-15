@@ -2673,6 +2673,10 @@ final class HungarianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Kijelölve: $count';
   @override
+  String get selectRowAction => 'Kijelölés';
+  @override
+  String get selectionCloseTooltip => 'Kijelölés bezárása';
+  @override
   String get deletedMessage => 'Törölve';
   @override
   String deleteForeverConfirm(String name) => '$name véglegesen törlődik';

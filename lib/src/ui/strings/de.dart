@@ -2708,6 +2708,10 @@ final class GermanStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Ausgewählt: $count';
   @override
+  String get selectRowAction => 'Auswählen';
+  @override
+  String get selectionCloseTooltip => 'Auswahl beenden';
+  @override
   String get deletedMessage => 'Gelöscht';
   @override
   String deleteForeverConfirm(String name) => '$name wird endgültig gelöscht';

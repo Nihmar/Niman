@@ -2674,6 +2674,10 @@ final class BasqueStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Hautatuta: $count';
   @override
+  String get selectRowAction => 'Hautatu';
+  @override
+  String get selectionCloseTooltip => 'Itxi hautapena';
+  @override
   String get deletedMessage => 'Ezabatua';
   @override
   String deleteForeverConfirm(String name) => '$name betirako ezabatuko da';

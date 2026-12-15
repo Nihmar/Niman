@@ -2727,6 +2727,10 @@ final class FrenchStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Sélectionnés: $count';
   @override
+  String get selectRowAction => 'Sélectionner';
+  @override
+  String get selectionCloseTooltip => 'Fermer la sélection';
+  @override
   String get deletedMessage => 'Supprimé';
   @override
   String deleteForeverConfirm(String name) =>

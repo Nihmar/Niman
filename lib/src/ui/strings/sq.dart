@@ -2674,6 +2674,10 @@ final class AlbanianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Të zgjedhura: $count';
   @override
+  String get selectRowAction => 'Zgjidh';
+  @override
+  String get selectionCloseTooltip => 'Mbyll përzgjedhjen';
+  @override
   String get deletedMessage => 'U fshi';
   @override
   String deleteForeverConfirm(String name) =>

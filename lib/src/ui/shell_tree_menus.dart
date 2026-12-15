@@ -34,6 +34,7 @@ final class ShellTreeMenus {
     required this.features,
     required this.offersOcr,
     required this.wide,
+    required this.startSelection,
   });
 
   /// The actions on one row, and the creation flows they hold.
@@ -57,6 +58,9 @@ final class ShellTreeMenus {
   /// Whether the shell is the wide one: a row's menu offers a new tab.
   final bool Function() wide;
 
+  /// Starts the selection with the row at the path marked (#1549).
+  final void Function(String path) startSelection;
+
   /// Shows Search scoped to a folder (#1462), which a folder's menu offers;
   /// set by the tab bodies, which own the Search tab's requests.
   void Function(String folder)? searchInFolder;
@@ -68,8 +72,14 @@ final class ShellTreeMenus {
   /// Long-press context menu on a tree row (T-UI-05): the note actions,
   /// scoped to the pressed row. New note/folder target the row's folder
   /// (issue #100 moved the menu itself into `shell_row_menu.dart`).
-  /// A pointer's menu grows from [anchor], the row held.
-  Future<void> rowMenu(BuildContext context, Note note, Rect? anchor) async {
+  /// A pointer's menu grows from [anchor], the row held. A row that is
+  /// [markable] offers **Select** (#1549); a pinned note's copy is not.
+  Future<void> rowMenu(
+    BuildContext context,
+    Note note,
+    Rect? anchor, {
+    bool markable = true,
+  }) async {
     final here = note.isDir ? note.path : parentOf(note.path);
     final isQuickNote = await rows.controller.ops?.quickNotePath == note.path;
     if (!context.mounted) return;
@@ -78,6 +88,7 @@ final class ShellTreeMenus {
       note: note,
       isQuickNote: isQuickNote,
       offersRecognize: offersOcr(),
+      offersSelect: markable,
       features: features(),
       anchor: anchor,
     );
@@ -90,8 +101,9 @@ final class ShellTreeMenus {
   Future<void> rowMenuAt(
     BuildContext context,
     Note note,
-    Offset position,
-  ) async {
+    Offset position, {
+    bool markable = true,
+  }) async {
     _treeMenuLog.debug('row menu asked: "${note.path}"');
     final here = note.isDir ? note.path : parentOf(note.path);
     final isQuickNote = await rows.controller.ops?.quickNotePath == note.path;
@@ -103,6 +115,7 @@ final class ShellTreeMenus {
       position: position,
       offersNewTab: wide(),
       offersRecognize: offersOcr(),
+      offersSelect: markable,
       features: features(),
     );
     _treeMenuLog.debug('row menu closed: "${note.path}" -> $action');
@@ -122,6 +135,10 @@ final class ShellTreeMenus {
   }) async {
     if (action == searchInFolderAction) {
       searchInFolder?.call(note.path);
+      return;
+    }
+    if (action == selectRowAction) {
+      startSelection(note.path);
       return;
     }
     await rows.run(context, action, note, here, anchor: anchor);

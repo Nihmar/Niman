@@ -2427,6 +2427,10 @@ final class ChineseStrings extends Strings {
   @override
   String treeMarkedCount(int count) => '已选：$count';
   @override
+  String get selectRowAction => '选择';
+  @override
+  String get selectionCloseTooltip => '关闭选择';
+  @override
   String get deletedMessage => '已删除';
   @override
   String deleteForeverConfirm(String name) => '$name 将被永久删除';

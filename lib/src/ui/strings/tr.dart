@@ -2636,6 +2636,10 @@ final class TurkishStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Seçili: $count';
   @override
+  String get selectRowAction => 'Seç';
+  @override
+  String get selectionCloseTooltip => 'Seçimi kapat';
+  @override
   String get deletedMessage => 'Silindi';
   @override
   String deleteForeverConfirm(String name) => '$name kalıcı olarak silinecek';

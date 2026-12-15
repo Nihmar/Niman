@@ -2686,6 +2686,10 @@ final class RomanianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Selectate: $count';
   @override
+  String get selectRowAction => 'Selectează';
+  @override
+  String get selectionCloseTooltip => 'Închide selecția';
+  @override
   String get deletedMessage => 'Șters';
   @override
   String deleteForeverConfirm(String name) => '$name se șterge permanent';

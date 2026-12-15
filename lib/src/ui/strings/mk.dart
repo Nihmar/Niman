@@ -2674,6 +2674,10 @@ final class MacedonianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Избрани: $count';
   @override
+  String get selectRowAction => 'Избери';
+  @override
+  String get selectionCloseTooltip => 'Затвори го изборот';
+  @override
   String get deletedMessage => 'Избришано';
   @override
   String deleteForeverConfirm(String name) => '$name ќе биде трајно избришано';

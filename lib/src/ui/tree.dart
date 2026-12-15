@@ -54,7 +54,9 @@ final class NoteTree extends StatefulWidget {
     this.onRename,
     this.onDelete,
     this.onLongPress,
+    this.onPinnedLongPress,
     this.onSecondaryTapDown,
+    this.onPinnedSecondaryTapDown,
     this.onOpenInNewTab,
     this.onBackgroundSecondaryTapUp,
     this.onMarkedMenu,
@@ -131,10 +133,20 @@ final class NoteTree extends StatefulWidget {
   /// the row's place on screen, for a pointer's menu to grow from.
   final void Function(Note note, Rect? anchor)? onLongPress;
 
+  /// [onLongPress] for a pinned note's copy above the tree (#1549), whose
+  /// menu cannot start a selection: the copies are not markable. Null is
+  /// [onLongPress].
+  final void Function(Note note, Rect? anchor)? onPinnedLongPress;
+
   /// Called with the row's note on right-click (context menu at the
   /// cursor, T-PP-20): the desktop twin of [onLongPress], which stays
   /// for touchscreens.
   final void Function(Note note, TapDownDetails details)? onSecondaryTapDown;
+
+  /// [onSecondaryTapDown] for a pinned note's copy (#1549). Null is
+  /// [onSecondaryTapDown].
+  final void Function(Note note, TapDownDetails details)?
+  onPinnedSecondaryTapDown;
 
   /// Called with a note's row on a middle click: the note in a tab of its
   /// own, as a browser opens a link (0.0.8 test round).
@@ -339,7 +351,7 @@ final class _NoteTreeState extends State<NoteTree> {
     }
     final menu = widget.onLongPress;
     if (menu == null) return KeyEventResult.ignored;
-    _marks.clear();
+    if (!_marks.showsBoxes) _marks.clear();
     menu(row.note, anchor);
     return KeyEventResult.handled;
   }
@@ -433,14 +445,15 @@ final class _NoteTreeState extends State<NoteTree> {
   }
 
   /// A right click on [note]: on one of several marked rows, their menu;
-  /// on any other row, its own, the marks let go.
+  /// on any other row, its own, the marks let go — unless the boxes are
+  /// shown, where a menu is no click elsewhere and the marks stand (#1549).
   void _secondaryTap(Note note, TapDownDetails details) {
     final marked = widget.onMarkedMenu;
     if (marked != null && _marks.isAmongSeveral(note.path)) {
       marked(_marks.toList(), menuAnchorAt(details.globalPosition));
       return;
     }
-    _marks.clear();
+    if (!_marks.showsBoxes) _marks.clear();
     widget.onSecondaryTapDown?.call(note, details);
   }
 
@@ -507,7 +520,13 @@ final class _NoteTreeState extends State<NoteTree> {
       _focus.requestFocus();
       return;
     }
-    _marks.clear();
+    // The selection marks and opens nothing; the desktop's boxes leave the
+    // marks standing under a click that opens a note (#1549).
+    if (_marks.selecting) {
+      if (row != null && !row.pinned) _marks.toggle(note.path);
+      return;
+    }
+    if (!_marks.showsBoxes) _marks.clear();
     setState(() {
       _cursor.moveTo(
         row?.path ?? note.path,
@@ -707,7 +726,17 @@ final class _NoteTreeState extends State<NoteTree> {
       focused: _cursor.isOn(walked, focused: _focus.hasPrimaryFocus),
       onSelect: (note) => _rowActivated(note, walked),
       onToggle: (path) => _rowToggled(path, pinned: false),
-      onLongPress: widget.onLongPress,
+      // In the selection a hold marks, as a tap does; a drag it begins
+      // still carries the marked rows.
+      onLongPress: _marks.selecting
+          ? (note, _) => _marks.mark(note.path)
+          : widget.onLongPress,
+      mark: _marks.showsBoxes
+          ? (
+              marked: _marks.contains(note.path),
+              onToggle: () => _marks.toggle(note.path),
+            )
+          : null,
       onSecondaryTapDown: widget.onSecondaryTapDown == null
           ? null
           : _secondaryTap,
@@ -753,8 +782,13 @@ final class _NoteTreeState extends State<NoteTree> {
       focused: _cursor.isOn(walked, focused: _focus.hasPrimaryFocus),
       onSelect: (note) => _rowActivated(note, walked),
       onToggle: (path) => _rowToggled(path, pinned: true),
-      onLongPress: widget.onLongPress,
-      onSecondaryTapDown: widget.onSecondaryTapDown,
+      // Not markable: in the selection the copy answers nothing, rather than
+      // open a note under the marks.
+      onLongPress: _marks.selecting
+          ? null
+          : widget.onPinnedLongPress ?? widget.onLongPress,
+      onSecondaryTapDown:
+          widget.onPinnedSecondaryTapDown ?? widget.onSecondaryTapDown,
       onMiddleClick: widget.onOpenInNewTab,
       // A drop here goes into the note's folder, as on its tree row (#574).
       onMove: widget.onMove,

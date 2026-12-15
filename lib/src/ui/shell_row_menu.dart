@@ -45,6 +45,10 @@ RowMenuEntry _kindEntry(CreateKind kind, String prefix) => (
 /// The action a folder's *Search in this folder* resolves to (#1462).
 const String searchInFolderAction = 'searchfolder';
 
+/// The action *Select* resolves to (#1549): the row is marked and the
+/// selection starts.
+const String selectRowAction = 'select';
+
 /// The phone's long-press sheet (T-UI-05): the note actions, scoped to
 /// the pressed row. Resolves to the chosen action, or null. A pointer's
 /// menu grows from [anchor], the row held.
@@ -53,6 +57,7 @@ Future<String?> showRowMenuSheet(
   required Note note,
   required bool isQuickNote,
   bool offersRecognize = false,
+  bool offersSelect = false,
   Features features = const Features(),
   Rect? anchor,
 }) {
@@ -67,6 +72,7 @@ Future<String?> showRowMenuSheet(
           note,
           isQuickNote: isQuickNote,
           offersRecognize: offersRecognize,
+          offersSelect: offersSelect,
           features: features,
         ).indexed) ...[
           if (index > 0) const Divider(height: 1, indent: 16, endIndent: 16),
@@ -98,6 +104,7 @@ Future<String?> showRowMenuAt(
   required Offset position,
   bool offersNewTab = false,
   bool offersRecognize = false,
+  bool offersSelect = false,
   Features features = const Features(),
 }) {
   return _showEntriesAt(
@@ -108,6 +115,7 @@ Future<String?> showRowMenuAt(
       isQuickNote: isQuickNote,
       offersNewTab: offersNewTab,
       offersRecognize: offersRecognize,
+      offersSelect: offersSelect,
       features: features,
     ),
   );
@@ -281,13 +289,17 @@ final class RowMenuHeader extends StatelessWidget {
 /// its menu is opened at all, or merely beside the note, which is the
 /// afterthought it looks like.
 ///
-/// [offersNewTab] adds Open in new tab first, where tabs exist (#23). An
-/// entry whose feature is off in [features] is left out (#1109).
+/// [offersNewTab] adds Open in new tab first, where tabs exist (#23).
+/// [offersSelect] puts **Select** first, alone in a group (#1549): the tree's
+/// rows and the grid's tiles start the selection with it, a pinned note's
+/// copy does not. An entry whose feature is off in [features] is left out
+/// (#1109).
 List<List<RowMenuEntry>> rowMenuGroups(
   Note note, {
   required bool isQuickNote,
   bool offersNewTab = false,
   bool offersRecognize = false,
+  bool offersSelect = false,
   Features features = const Features(),
 }) {
   final parts = _rowMenuParts(
@@ -298,6 +310,16 @@ List<List<RowMenuEntry>> rowMenuGroups(
     features: features,
   );
   return [
+    if (offersSelect)
+      [
+        (
+          key: const Key('menu-select'),
+          icon: Icons.check_box_outlined,
+          label: AppStrings.selectRowAction,
+          value: selectRowAction,
+          destructive: false,
+        ),
+      ],
     if (note.isDir) parts.create,
     if (parts.roles.isNotEmpty) parts.roles,
     parts.file,

@@ -2639,6 +2639,10 @@ final class DanishStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Valgt: $count';
   @override
+  String get selectRowAction => 'Vælg';
+  @override
+  String get selectionCloseTooltip => 'Afslut valg';
+  @override
   String get deletedMessage => 'Slettet';
   @override
   String deleteForeverConfirm(String name) => '$name slettes permanent';

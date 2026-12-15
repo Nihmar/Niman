@@ -2649,6 +2649,10 @@ final class SlovakStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Vybrané: $count';
   @override
+  String get selectRowAction => 'Vybrať';
+  @override
+  String get selectionCloseTooltip => 'Zavrieť výber';
+  @override
   String get deletedMessage => 'Vymazané';
   @override
   String deleteForeverConfirm(String name) => '$name sa trvalo vymaže';

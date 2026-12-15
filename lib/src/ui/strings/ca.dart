@@ -2702,6 +2702,10 @@ final class CatalanStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Seleccionats: $count';
   @override
+  String get selectRowAction => 'Selecciona';
+  @override
+  String get selectionCloseTooltip => 'Tanca la selecció';
+  @override
   String get deletedMessage => 'Esborrat';
   @override
   String deleteForeverConfirm(String name) => '$name s’esborrarà permanentment';

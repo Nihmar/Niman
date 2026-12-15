@@ -2638,6 +2638,10 @@ final class LatvianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Atlasīti: $count';
   @override
+  String get selectRowAction => 'Atlasīt';
+  @override
+  String get selectionCloseTooltip => 'Aizvērt atlasi';
+  @override
   String get deletedMessage => 'Dzēsts';
   @override
   String deleteForeverConfirm(String name) =>
