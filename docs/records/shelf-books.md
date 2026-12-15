@@ -1,0 +1,57 @@
+# The Shelf's books in the index, and their covers (#1522)
+
+Part of the Shelf work (#1518, [the design](../design/shelf/README.md)). The
+Shelf draws every EPUB, PDF and comic of a library with its cover, its title
+and its authors, in an order, a page at a time. This record is the engine under
+it: `lib/src/db/shelf_books_table.dart` and `lib/src/shelf/`. The grid, its
+filters and the book's page are #1523 and #1524.
+
+## The rows
+
+`shelf_books` has one row for every book of `notes`, by the same id, and
+`shelf_authors` one for every author of a book, in the book's order.
+
+- **SQLite keeps them, through triggers on `notes`**, as it keeps `tag_counts`
+  and `stem_trigrams`. A walk, a save, a move, a sync or a delete keeps the
+  shelf without knowing of it, and there is no comparing of two lists to find
+  what changed.
+- **The shelf is whole before any book is opened.** A row starts *waiting*, with
+  the key of the file's name for its title. Reading the file fills it in.
+- **A file whose size or time changed waits again**, and shows what it said
+  before until it is read. A rename reads nothing again. A file that becomes
+  another kind starts afresh: what the EPUB said is not the PDF's.
+- **No schema bump.** The issue planned one, after the search's
+  (#1507–#1509). A bump wipes the index file and reads every note again, on
+  every device, for tables no note is in. They are made on a file from before
+  them behind the tree, as the Home's indexes are (`ensureDerived`), from the
+  rows on hand. An upgrade of the index drops them with the rest.
+- Nothing here is of the library's own: delete the index and the files fill it
+  again.
+
+### What is written
+
+`ShelfBookStore.write` writes what a file said **for the file as it was
+found**: the row must still have the size, the time and the kind the job read.
+A row that moved on is left alone, and its file waits its turn.
+
+An author is ordered by the name as the book files it (`Svevo, Italo`). A book
+that does not say is taken to write the surname last. A book with no author, or
+no series, has the last character there is for its key, and comes after the
+others. The place in a series is ordered as file names are, so `2` comes before
+`10` and `Annual 1` is a place too.
+
+### The orders
+
+Title, author, series and date added, each over every kind or one. Each has an
+index that ends in the id, and a page starts where the one before ended (a
+cursor of the last row's values), so a page costs the page wherever it is.
+
+Measured on the development machine, 200 000 notes and 50 000 or 100 000 books
+(`test/perf/shelf_books_perf_test.dart`):
+
+| What | Cost |
+|---|---|
+| A page of 60, first or half-way, any order | 0.3–2 ms |
+| The triggers on a note that is no book | 2 µs when it is added, 4 µs when it is written again |
+| Filling an index from before the tables | 0.2 s, behind the tree |
+| Finding the next file to read and writing it, 50 000 waiting | 0.7 ms |

@@ -344,7 +344,6 @@ void main() {
   test('no page sorts or reads the whole table', () async {
     for (final order in ShelfBookOrder.values) {
       for (final kind in [null, BookKind.comic]) {
-        if (order == ShelfBookOrder.series && kind != null) continue;
         final columns = order.columns.join(', ');
         final plan = await db
             .customSelect(

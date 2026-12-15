@@ -75,6 +75,7 @@ final List<String> _createIndexes = [
   _books('kind_author', 'kind, author_key, title_key, id'),
   _books('kind_added', 'kind, added, id'),
   _books('series', 'series_key, series_index_key, title_key, id'),
+  _books('kind_series', 'kind, series_key, series_index_key, title_key, id'),
   _books('waiting', 'modified, id', 'state = $shelfBookWaiting'),
   _createAuthorsIndex,
 ];
