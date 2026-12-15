@@ -4,8 +4,8 @@ Part of the Shelf work (#1518, [the design](../design/shelf/README.md)). The
 Shelf draws every EPUB, PDF and comic of a library with its cover, its title
 and its authors, in an order, a page at a time. This record is the engine under
 it: `lib/src/db/shelf_books_table.dart` and `lib/src/shelf/`. The covers have
-[a record of their own](shelf-covers.md). The grid, its
-filters and the book's page are #1523 and #1524.
+[a record of their own](shelf-covers.md). The grid and its filters have [theirs](shelf-grid.md) (#1523); the book's page
+is #1524.
 
 ## The rows
 

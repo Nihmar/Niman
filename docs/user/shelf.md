@@ -5,11 +5,9 @@ in it, and the OPDS **catalogs** (a Calibre-Web, a Kavita, a Komga, a
 Jellyfin library) a library can browse. It is one of the destinations of the
 rail and the bottom bar, between Home and Study.
 
-> **What works today.** The Shelf shows the books you are reading with their
-> covers, lets you add, change and browse catalogs, and **downloads** their
-> books into the library. The grid of all the library's books (with filters
-> and sorting) is still to come: the Shelf says so where it will be. A book
-> you already have opens from the tree, as before.
+It shows all the library's books with their covers, the ones you are reading
+first, with a search, filters and an order; and it browses the catalogs and
+**downloads** their books into the library.
 
 ## The tab starts hidden
 
@@ -46,8 +44,35 @@ books the first time you open the Shelf, in the background, so in a large
 library titles fill in little by little. Covers are kept on the device: they
 are not in the library and do not sync.
 
-Under the row, the place of the grid of the library's books says it is to
-come.
+Under the row are **all the books**, as a grid: the cover with its format, the
+title, the author, your stars and how far you got. More load as you scroll. A
+tap opens the book.
+
+**Search** finds books by title or author: every word you type has to be there,
+in any order, and capitals and accents do not matter.
+
+**Filters** narrow the grid, and work together:
+
+- **Reading**, **Unread** and **Read**, each with how many there are. A book is
+  *Read* when its note says you finished it, whatever page it is at; *Reading*
+  when you opened it and are not at its end; *Unread* otherwise.
+- **EPUB**, **PDF** or **Comics**.
+- **Rating**: rated, not rated, or a number of stars and more.
+- **With a review** and **With highlights**, from the book's
+  [companion note](organization.md#annotating-a-pdf-a-book-or-a-comic).
+- **Catalog**: the one a book was downloaded from, or *Added by hand*.
+- **Author** and **Series**, found by name in a list. A series shows its volumes
+  in their order.
+
+**Sort by** last read (the books you opened, the latest first, then the rest by
+title), title, author, rating or date added. The date added is the file's date of
+creation; on Linux and Android, which do not report one, it is its last change
+(see [platforms](platforms.md#date-created)).
+
+On a computer and on a tablet in landscape the filters are above the grid. On a
+tablet held upright and on a phone the reading states are there, and
+**Filters** opens the others. The filters go with the Shelf's other pages: they
+stay while you visit a catalog, and start again with the app.
 
 ## Catalogs
 

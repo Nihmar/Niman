@@ -676,7 +676,8 @@ window and full screen on a phone ([flashcards](flashcards.md#studying)).
 The [Shelf](shelf.md) is a destination that takes the window's whole island,
 with its own column (**In the library**, **Catalogs**) in place of the tree;
 on a phone, and on a tablet held upright, it has no column and a
-**Catalogs** button instead. It is the same on every platform.
+**Catalogs** button instead, and the filters that do not fit open from a
+**Filters** button. It is the same on every platform.
 
 ## Date created
 

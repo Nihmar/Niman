@@ -58,3 +58,4 @@ block-parser plans followed on 2026-11-26.
 | [shelf-books.md](shelf-books.md) | The Shelf's books in the index: the rows kept by triggers, what each file says about itself, the queue that reads it, the orders and their pages (#1522) |
 | [review-v0.1.3.md](review-v0.1.3.md) | Code review of everything merged after v0.1.3: what was fixed, what is open |
 | [shelf-covers.md](shelf-covers.md) | The covers of the library's books: which picture each kind gives, the bounds a picture is decoded within, the JPEG kept in the device's cache and what it is keyed by, how they are made (at most two at a time, newest first, the file held), the tile that stands in for one (#1522) |
+| [shelf-grid.md](shelf-grid.md) | The grid of the library's books: what is filtered in the index and what from the reading places, the origins and the companion notes, the three read states, the orders that put some books first, the search, what a page costs (#1523) |
