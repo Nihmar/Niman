@@ -54,7 +54,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      _app(ShelfReadingRow(items: items, onOpen: (_) {})),
+      _app(ShelfReadingRow(items: items, onOpen: (_) {}, onBook: (_) {})),
     );
     expect(find.text('Book 000'), findsWidgets);
     expect(find.text('Author 0'), findsWidgets);
@@ -67,11 +67,18 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      _app(const ShelfReadingRow(items: [], onOpen: _none)),
+      _app(const ShelfReadingRow(items: [], onOpen: _none, onBook: _noBook)),
     );
     expect(find.byKey(const Key('shelf-reading-empty')), findsOneWidget);
     await tester.pumpWidget(
-      _app(const ShelfReadingRow(items: [], onOpen: _none, loading: true)),
+      _app(
+        const ShelfReadingRow(
+          items: [],
+          onOpen: _none,
+          onBook: _noBook,
+          loading: true,
+        ),
+      ),
     );
     expect(find.byKey(const Key('shelf-reading-empty')), findsNothing);
   });
@@ -82,7 +89,7 @@ void main() {
     Future<double> coverHeight(TargetPlatform platform) async {
       await tester.pumpWidget(
         _app(
-          ShelfReadingRow(items: items, onOpen: (_) {}),
+          ShelfReadingRow(items: items, onOpen: (_) {}, onBook: (_) {}),
           theme: ThemeData(
             platform: platform,
             visualDensity: platform == TargetPlatform.windows
@@ -104,7 +111,14 @@ void main() {
   ) async {
     final source = _Source();
     await tester.pumpWidget(
-      _app(ShelfReadingRow(items: items, onOpen: (_) {}, covers: source.call)),
+      _app(
+        ShelfReadingRow(
+          items: items,
+          onOpen: (_) {},
+          onBook: (_) {},
+          covers: source.call,
+        ),
+      ),
     );
     final path = items.first.book.path;
     final before = tester.getRect(_card(path));
@@ -133,6 +147,7 @@ void main() {
             fakeShelfItem(1, authors: const [], state: ShelfReadState.reading),
           ],
           onOpen: (_) {},
+          onBook: (_) {},
         ),
       ),
     );
@@ -146,8 +161,15 @@ void main() {
     tester,
   ) async {
     final opened = <String>[];
+    final pages = <String>[];
     await tester.pumpWidget(
-      _app(ShelfReadingRow(items: items, onOpen: opened.add)),
+      _app(
+        ShelfReadingRow(
+          items: items,
+          onOpen: opened.add,
+          onBook: (book) => pages.add(book.path),
+        ),
+      ),
     );
     expect(
       tester.getTopLeft(_card(items[0].book.path)).dx,
@@ -155,6 +177,12 @@ void main() {
     );
     await tester.tap(_card(items[1].book.path));
     expect(opened, [items[1].book.path]);
+    expect(pages, isEmpty);
+    await tester.tap(
+      find.byKey(Key('shelf-reading-about-${items[0].book.path}')),
+    );
+    expect(pages, [items[0].book.path]);
+    expect(opened, hasLength(1));
   });
 
   testWidgets('large text does not overflow a card', (tester) async {
@@ -169,6 +197,7 @@ void main() {
             ),
           ],
           onOpen: (_) {},
+          onBook: (_) {},
         ),
         textScale: 2,
       ),
@@ -183,6 +212,7 @@ void main() {
         ShelfReadingRow(
           items: [items.first],
           onOpen: (_) {},
+          onBook: (_) {},
           covers: source.call,
         ),
       ),
@@ -193,3 +223,5 @@ void main() {
 }
 
 void _none(String path) {}
+
+void _noBook(ShelfBook book) {}

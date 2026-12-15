@@ -102,8 +102,11 @@ final class LocalBookController extends ChangeNotifier {
   /// Whether the book is read, being read or not begun, as shown.
   ShelfReadState get state {
     if (_chosenDay == null) return _loaded?.state ?? ShelfReadState.unread;
-    if (_chosenDay!.day != null) return ShelfReadState.read;
-    return progress == null ? ShelfReadState.unread : ShelfReadState.reading;
+    return ShelfReadState.of(
+      finished: _chosenDay!.day != null,
+      placed: progress != null,
+      progress: progress,
+    );
   }
 
   /// Whether the book has a place to read again from: it is begun or read.

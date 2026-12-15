@@ -31,8 +31,9 @@ final class LibraryLocalBooks implements LocalBookSource {
   /// annotate, and [annotates] says whether it does. [beforeWrite] runs before
   /// a book's companion note, library-relative, is written (an open editor of
   /// it saves first, or it would write its copy back over the change); not for
-  /// a note that is made. [onWritten] runs after one was, and [today] is the
-  /// day a book is marked as read.
+  /// a note that is made. [onWritten] runs after a write, with the note that
+  /// was there, null for one made. [today] is the day a book is marked as
+  /// read.
   new({
     required this.shelf,
     required this.verdicts,
@@ -51,8 +52,8 @@ final class LibraryLocalBooks implements LocalBookSource {
   /// Runs before a companion note is written.
   final Future<void> Function(String companion)? beforeWrite;
 
-  /// Runs after a note was written.
-  final void Function()? onWritten;
+  /// Runs after a companion note was written.
+  final void Function(String? companion)? onWritten;
 
   /// Today, local time.
   final DateTime Function() today;
@@ -134,7 +135,7 @@ final class LibraryLocalBooks implements LocalBookSource {
         await beforeWrite?.call(note);
       }
       await write(notes);
-      onWritten?.call();
+      onWritten?.call(companions.firstOrNull);
     });
     _tail = done.then<void>((_) {}, onError: (Object _) {});
     return done;

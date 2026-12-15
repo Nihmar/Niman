@@ -137,7 +137,7 @@ void main() {
         if (failSaving) throw StateError('not saved');
         await hold;
       },
-      onWritten: () => events.add('written'),
+      onWritten: (_) => events.add('written'),
       today: () => today,
     );
   });

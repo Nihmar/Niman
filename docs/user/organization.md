@@ -1013,8 +1013,8 @@ annotation of a file that has none makes one in the **annotations folder**
 file: `Dune - Annotation.md`. Later ones are added at its end. A file with
 several companions gets its annotations in the first, by path.
 
-The companion also keeps what you think of the file (#1524), in plain text
-you can edit by hand:
+The companion also keeps what you think of the file (#1524), from its page in
+the [Shelf](shelf.md#a-books-page) or written by hand, in plain text:
 
 - `rating: 4` in its frontmatter, whole stars from 1 to 5;
 - `finished: 2026-12-02` in its frontmatter, the day you read it through.

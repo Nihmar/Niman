@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:niman/src/shelf/covers/cover_request.dart';
 import 'package:niman/src/shelf/grid/shelf_item.dart';
+import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_book_tile.dart';
 
 /// The Shelf's books as a grid in a `CustomScrollView` (#1523): tiles built
@@ -25,8 +26,8 @@ final class ShelfBookSliver extends StatelessWidget {
   /// The books, in order.
   final List<ShelfItem> items;
 
-  /// Opens a book at its library-relative path.
-  final ValueChanged<String> onOpen;
+  /// Opens a book's page.
+  final ValueChanged<ShelfBook> onOpen;
 
   /// Asked for after the frame in which the end of [items] was built, while
   /// there may be more; null when there is no more.

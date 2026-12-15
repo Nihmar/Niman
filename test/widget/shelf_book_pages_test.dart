@@ -1,0 +1,321 @@
+// A library book's page in the Shelf (#1524), over a real file and index: how
+// a tap of the grid and the Reading row's button get there, what its buttons
+// do, and what is typed on it as it is left.
+import 'dart:async';
+import 'dart:io';
+
+import 'package:drift/drift.dart' show driftRuntimeOptions;
+import 'package:drift/native.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/annotations/annotation.dart';
+import 'package:niman/src/core/file_holds.dart';
+import 'package:niman/src/core/name_sort_key.dart';
+import 'package:niman/src/core/settings/library_settings.dart';
+import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/reading/book_location.dart';
+import 'package:niman/src/reading/reading_positions.dart';
+import 'package:niman/src/shelf/covers/book_covers.dart';
+import 'package:niman/src/shelf/library_shelf.dart';
+import 'package:niman/src/ui/shelf/book/local_book_page.dart';
+import 'package:niman/src/ui/shelf/book/shelf_book_host.dart';
+import 'package:niman/src/ui/shelf/shelf_back.dart';
+import 'package:niman/src/ui/shelf/shelf_library_page.dart';
+import 'package:niman/src/ui/shelf/shelf_view.dart';
+import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/unsaved_notes.dart';
+import 'package:path/path.dart' as p;
+
+import '../fakes/epub_builder.dart';
+import '../fakes/shelf_fixture.dart';
+
+const _wide = Size(1400, 900);
+const _phone = Size(400, 800);
+
+const _note = 'Zeno - Annotation.md';
+const _place = EpubLocation(chapter: 'OEBPS/c1.xhtml', line: 1);
+
+void main() {
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
+
+  late ShelfFixture fx;
+  late UnsavedTracker unsaved;
+  late ShelfBack back;
+  late List<String> opened;
+  late List<(String, String)> places;
+
+  final page = find.byType(LocalBookPage);
+  final grid = find.byType(ShelfLibraryPage);
+  final review = find.byKey(const Key('local-book-review'));
+
+  Finder tile(String path) => find.byKey(Key('shelf-book-$path'));
+
+  Future<void> addBook(
+    IndexDatabase db,
+    String name,
+    String title,
+    String author,
+  ) async {
+    final file = writeTestEpub(
+      p.join(fx.dir.path, name),
+      chapters: [(path: 'c1.xhtml', body: '<p>Text.</p>')],
+      title: title,
+      metadata: '<dc:creator>$author</dc:creator>',
+    );
+    final stat = file.statSync();
+    await db
+        .into(db.notes)
+        .insert(
+          NotesCompanion.insert(
+            path: name,
+            parent: 0,
+            name: name,
+            nameKey: nameSortKey(name),
+            isDir: false,
+            size: stat.size,
+            modified: stat.modified,
+            created: stat.modified,
+          ),
+        );
+    await fx.session.seedFile(name);
+  }
+
+  /// Turns both event loops until [done]; the landing is awaited, not a time.
+  Future<void> until(WidgetTester tester, bool Function() done) async {
+    final deadline = DateTime.now().add(const Duration(seconds: 30));
+    while (!done()) {
+      if (DateTime.now().isAfter(deadline)) fail('it never came');
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+  }
+
+  /// The Shelf over three books, one of them begun, with their titles read.
+  Future<void> boot(WidgetTester tester, Size size) async {
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    opened = [];
+    places = [];
+    back = ShelfBack();
+    unsaved = UnsavedTracker();
+    addTearDown(unsaved.dispose);
+    final index = StreamController<void>.broadcast();
+    addTearDown(index.close);
+    final db = IndexDatabase(NativeDatabase.memory());
+    addTearDown(() => tester.runAsync(db.close));
+    final holds = FileHolds();
+    await tester.runAsync(() async {
+      fx = await ShelfFixture.open();
+      await addBook(db, 'Dragon.epub', 'The Dragon', 'Bruce Lee');
+      await addBook(db, 'Mockingbird.epub', 'Mockingbird', 'Lee');
+      await addBook(db, 'Zeno.epub', 'Zeno', 'Italo Svevo');
+      await ReadingPositions(fx.dir.path)
+          .write('Dragon.epub', _place, progress: 0.5);
+    });
+    addTearDown(() => tester.runAsync(fx.dispose));
+    final shelf = fx.session.shelf = LibraryShelf(
+      root: fx.dir.path,
+      db: db,
+      indexChanges: index.stream,
+      holds: holds,
+      covers: BookCovers(
+        root: fx.dir.path,
+        holds: holds,
+        cacheDirectory: () async =>
+            Directory(p.join(fx.dir.path, '.covers'))..createSync(),
+      ),
+    );
+    addTearDown(shelf.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ShelfView(
+            session: fx.session,
+            openFile: opened.add,
+            back: back,
+            host: ShelfBookHost(
+              openPlace: (path, at) => places.add((path, at)),
+              unsaved: unsaved,
+            ),
+          ),
+        ),
+      ),
+    );
+    await until(
+      tester,
+      () =>
+          find.text('Zeno').evaluate().isNotEmpty &&
+          find.text('Bruce Lee').evaluate().isNotEmpty &&
+          find.text('Lee').evaluate().isNotEmpty,
+    );
+  }
+
+  /// Opens the page of the book at [path] from the grid, read through.
+  Future<void> openPage(WidgetTester tester, String path) async {
+    await tester.ensureVisible(tile(path));
+    await tester.tap(tile(path));
+    await tester.pumpAndSettle();
+    expect(page, findsOneWidget);
+    await until(
+      tester,
+      () => tester.widget<TextField>(review).enabled ?? false,
+    );
+  }
+
+  testWidgets(
+    'a book of the grid opens beside the column, and Back closes it',
+    (tester) async {
+      await boot(tester, _wide);
+      await openPage(tester, 'Zeno.epub');
+      expect(grid, findsNothing);
+      expect(find.byKey(const Key('shelf-column')), findsOneWidget);
+      expect(opened, isEmpty);
+
+      expect(back.take(), isTrue);
+      await tester.pumpAndSettle();
+      expect(page, findsNothing);
+      expect(grid, findsOneWidget);
+      expect(back.take(), isFalse);
+
+      await openPage(tester, 'Zeno.epub');
+      await tester.tap(
+        find.descendant(
+          of: find.byKey(const Key('shelf-column')),
+          matching: find.text(AppStrings.shelfInLibrary),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(page, findsNothing);
+    },
+  );
+
+  testWidgets('on a phone it is pushed, and gone once the book is opened', (
+    tester,
+  ) async {
+    await boot(tester, _phone);
+    await openPage(tester, 'Zeno.epub');
+    expect(grid, findsNothing);
+    await tester.tap(find.byKey(const Key('local-book-open')));
+    await tester.pumpAndSettle();
+    expect(opened, ['Zeno.epub']);
+    expect(page, findsNothing);
+    expect(grid, findsOneWidget);
+  });
+
+  testWidgets('the Reading row reads at once, and its button opens the page', (
+    tester,
+  ) async {
+    await boot(tester, _wide);
+    await tester.tap(find.byKey(const Key('shelf-reading-about-Dragon.epub')));
+    await tester.pumpAndSettle();
+    expect(page, findsOneWidget);
+    expect(opened, isEmpty);
+  });
+
+  testWidgets("an author's name shows that author's books, not a namesake's", (
+    tester,
+  ) async {
+    await boot(tester, _wide);
+    await openPage(tester, 'Mockingbird.epub');
+    await tester.tap(find.byKey(const Key('local-book-authors')));
+    await until(
+      tester,
+      () =>
+          tile('Mockingbird.epub').evaluate().isNotEmpty &&
+          tile('Dragon.epub').evaluate().isEmpty,
+    );
+    expect(page, findsNothing);
+    expect(tile('Zeno.epub'), findsNothing);
+  });
+
+  testWidgets('read again forgets the place and opens the book', (
+    tester,
+  ) async {
+    await boot(tester, _wide);
+    await openPage(tester, 'Dragon.epub');
+    await tester.tap(find.byKey(const Key('local-book-read-again')));
+    await until(tester, () => opened.isNotEmpty);
+    expect(opened, ['Dragon.epub']);
+    final entry = await tester.runAsync(
+      () => ReadingPositions(fx.dir.path).read('Dragon.epub'),
+    );
+    expect(entry, isNull);
+    // The Shelf gathers what changed before it says so; closed, it does not.
+    fx.session.shelf!.dispose();
+  });
+
+  testWidgets('the stars go to the companion note, whose editors are told', (
+    tester,
+  ) async {
+    await boot(tester, _wide);
+    final told = <Set<String>>[];
+    final listening = unsaved.diskChanges.listen(told.add);
+    addTearDown(listening.cancel);
+    await tester.runAsync(
+      () => fx.session.seedFile(
+        _note,
+        content: '---\nannotates: "[[Zeno.epub]]"\n---\n\nFine.\n',
+      ),
+    );
+    await openPage(tester, 'Zeno.epub');
+    expect(tester.widget<TextField>(review).controller!.text, 'Fine.');
+    await tester.tap(find.byKey(const Key('local-book-star-4')));
+    await until(tester, () => told.isNotEmpty);
+    expect(told.single, {p.join(fx.dir.path, _note)});
+    final note = await fx.session.readNote(_note);
+    expect(note, contains('rating: 4'));
+    expect(note, contains('Fine.'));
+
+    await tester.tap(find.byKey(const Key('local-book-open-note')));
+    await tester.pumpAndSettle();
+    expect(opened, [_note]);
+  });
+
+  testWidgets('a highlight opens the book at its place', (tester) async {
+    await boot(tester, _phone);
+    final mark = const Annotation(
+      path: 'Zeno.epub',
+      place: _place,
+      label: 'Chapter 1',
+    ).toMarkdown(linkType: LinkType.wikilink);
+    await tester.runAsync(
+      () => fx.session.seedFile(
+        _note,
+        content:
+            '---\nannotates: "[[Zeno.epub]]"\n---\n\n'
+            '$mark',
+      ),
+    );
+    await openPage(tester, 'Zeno.epub');
+    final tiled = find.byKey(const Key('local-book-mark-0'));
+    await until(tester, () => tiled.evaluate().isNotEmpty);
+    await tester.ensureVisible(tiled);
+    await tester.tap(tiled);
+    await tester.pumpAndSettle();
+    expect(places, [('Zeno.epub', _place.toFragment())]);
+    expect(opened, isEmpty);
+    expect(page, findsNothing);
+  });
+
+  testWidgets('a review typed as the page is left is in the note', (
+    tester,
+  ) async {
+    await boot(tester, _wide);
+    await openPage(tester, 'Zeno.epub');
+    await tester.enterText(review, 'Better the second time.');
+    await tester.pump();
+    expect(unsaved.unsavedPaths, [p.join(fx.dir.path, 'Zeno.epub')]);
+
+    expect(back.take(), isTrue);
+    await until(tester, () => !unsaved.hasUnsaved);
+    await openPage(tester, 'Zeno.epub');
+    await until(
+      tester,
+      () =>
+          tester.widget<TextField>(review).controller!.text ==
+          'Better the second time.',
+    );
+    expect(find.byKey(const Key('local-book-open-note')), findsOneWidget);
+  });
+}

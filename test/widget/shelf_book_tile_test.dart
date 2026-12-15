@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/shelf/book_kind.dart';
 import 'package:niman/src/shelf/grid/shelf_item.dart';
 import 'package:niman/src/shelf/grid/shelf_read_state.dart';
+import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_book_tile.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -15,7 +16,7 @@ Widget _app(
   ShelfItem item, {
   double width = 140,
   double textScale = 1,
-  ValueChanged<String>? onOpen,
+  ValueChanged<ShelfBook>? onOpen,
   Brightness brightness = Brightness.light,
 }) => MaterialApp(
   theme: ThemeData(
@@ -193,14 +194,18 @@ void main() {
 
   testWidgets('a tap opens it', (tester) async {
     final opened = <String>[];
-    await tester.pumpWidget(_app(fakeShelfItem(7), onOpen: opened.add));
+    await tester.pumpWidget(
+      _app(fakeShelfItem(7), onOpen: (book) => opened.add(book.path)),
+    );
     await tester.tap(find.byType(ShelfBookTile));
     expect(opened, ['Book 007.epub']);
   });
 
   testWidgets('a keyboard user focuses it and presses Enter', (tester) async {
     final opened = <String>[];
-    await tester.pumpWidget(_app(fakeShelfItem(7), onOpen: opened.add));
+    await tester.pumpWidget(
+      _app(fakeShelfItem(7), onOpen: (book) => opened.add(book.path)),
+    );
     await tester.sendKeyEvent(LogicalKeyboardKey.tab);
     await tester.pump();
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);

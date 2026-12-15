@@ -95,6 +95,21 @@ void main() {
     expect(written, isEmpty);
   });
 
+  testWidgets('a new line just begun is nothing to write, and stays', (
+    tester,
+  ) async {
+    await boot(tester, note: 'Fine');
+    await tester.enterText(field, 'Fine\n');
+    timers.fireAll();
+    await tester.pump();
+    expect(written, isEmpty);
+
+    // What the note says is the same review: the line is not taken away.
+    saved.value = 'Fine ';
+    await tester.pump();
+    expect(shownText(tester), 'Fine\n');
+  });
+
   testWidgets('writes when the field loses focus', (tester) async {
     await boot(tester);
     await tester.tap(field);

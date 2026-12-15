@@ -3,6 +3,8 @@ library;
 
 import 'dart:async';
 
+import 'package:niman/src/annotations/review_block.dart';
+
 /// The review a reader types, and what of it the note has.
 ///
 /// It writes only text the note does not have. A write that is under way
@@ -37,8 +39,9 @@ final class LocalBookReviewSaver {
   /// Whether the last write failed and nothing has been written since.
   bool get failed => _failed;
 
-  /// Whether what is typed is not what the note has.
-  bool get isDirty => text != _synced;
+  /// Whether what is typed is not what the note has. The space around it is
+  /// not kept there: a new line just begun is no change.
+  bool get isDirty => reviewText(text) != reviewText(_synced);
 
   /// Whether a write is under way.
   bool get isSaving => _running != null;
@@ -56,7 +59,7 @@ final class LocalBookReviewSaver {
   /// Otherwise the typed text stays, and is written over the note's.
   bool receive(String saved) {
     final mine = isEditing;
-    final show = !mine && saved != text;
+    final show = !mine && reviewText(saved) != reviewText(text);
     _synced = saved;
     if (show) text = saved;
     if (!mine && _failed) {
@@ -107,7 +110,7 @@ final class LocalBookReviewSaver {
   }
 
   Future<void> _run() async {
-    while (!_discarded && text != _synced) {
+    while (!_discarded && isDirty) {
       final sent = text;
       try {
         await _write(sent);
