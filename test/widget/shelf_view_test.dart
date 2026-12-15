@@ -12,10 +12,12 @@ import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/opds/catalog/catalog_address.dart';
 import 'package:niman/src/opds/catalog/catalog_probe_result.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
+import 'package:niman/src/shelf/grid/shelf_filter.dart';
 import 'package:niman/src/shelf/grid/shelf_item.dart';
 import 'package:niman/src/shelf/grid/shelf_read_state.dart';
 import 'package:niman/src/ui/shelf/catalog_downloads.dart';
 import 'package:niman/src/ui/shelf/catalog_row_state.dart';
+import 'package:niman/src/ui/shelf/grid/shelf_grid_controller.dart';
 import 'package:niman/src/ui/shelf/shelf_view.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
@@ -55,9 +57,11 @@ void main() {
   late FakeCatalogProbe probe;
   late List<String> opened;
   late List<ShelfItem> reading;
+  FakeShelfGridSource? gridSource;
 
   setUp(() {
     probe = FakeCatalogProbe();
+    gridSource = null;
     opened = [];
     reading = [_read('Dune.pdf', 0.3), _read('Zeno.epub', 0.6)];
     feeds = FakeCatalogFeeds(
@@ -79,6 +83,7 @@ void main() {
     double textScale = 1,
     List<String> catalogs = const ['Home', 'Comics'],
     CatalogDownloadsFactory? downloads,
+    ShelfHeaderBuilder? headerBuilder,
   }) async {
     fx = (await tester.runAsync(ShelfFixture.open))!;
     addTearDown(() => tester.runAsync(fx.dispose));
@@ -101,7 +106,8 @@ void main() {
             openFile: opened.add,
             opener: (catalog, access) => feeds,
             probe: probe.call,
-            grid: () async => FakeShelfGridSource(reading),
+            grid: () async => gridSource ??= FakeShelfGridSource(reading),
+            headerBuilder: headerBuilder,
             downloads: downloads,
           ),
         ),
@@ -340,6 +346,83 @@ void main() {
       expect(find.byKey(const Key('other')), findsOneWidget);
       expect(find.byKey(const Key('shelf-catalogs-page')), findsNothing);
       expect(opened, ['Libri/Zeno.epub']);
+    });
+  });
+
+  group('the grid', () {
+    testWidgets('keeps its filter, books and place across a catalog', (
+      tester,
+    ) async {
+      ShelfGridController? grid;
+      reading = [
+        for (var i = 0; i < 120; i++)
+          fakeShelfItem(i, state: ShelfReadState.unread),
+      ];
+      await boot(
+        tester,
+        headerBuilder: (context, controller) {
+          grid = controller;
+          return null;
+        },
+      );
+      expect(grid!.items, hasLength(60));
+      grid!.filter = const ShelfFilter(text: 'Book 0');
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -700));
+      await tester.pumpAndSettle();
+      double offset() => tester
+          .state<ScrollableState>(
+            find
+                .descendant(
+                  of: find.byType(CustomScrollView),
+                  matching: find.byType(Scrollable),
+                )
+                .first,
+          )
+          .position
+          .pixels;
+      final before = offset();
+      expect(before, greaterThan(0));
+      final items = grid!.items;
+
+      await tester.tap(tile('Home'));
+      await tester.pumpAndSettle();
+      expect(find.byType(CustomScrollView), findsNothing);
+      await tester.tap(tile(AppStrings.shelfInLibrary));
+      await tester.pumpAndSettle();
+
+      expect(grid!.filter.text, 'Book 0');
+      expect(grid!.items, items);
+      expect(offset(), before);
+    });
+
+    testWidgets('is made with the view and gone with it', (tester) async {
+      ShelfGridController? grid;
+      await boot(
+        tester,
+        headerBuilder: (context, controller) {
+          grid = controller;
+          return null;
+        },
+      );
+      await tester.pumpWidget(const SizedBox());
+      expect(() => grid!.addListener(() {}), throwsFlutterError);
+    });
+
+    testWidgets('a header is above the Catalogs button\'s place', (
+      tester,
+    ) async {
+      await boot(
+        tester,
+        size: _phone,
+        headerBuilder: (context, controller) =>
+            const SizedBox(height: 30, key: Key('my-header')),
+      );
+      final button = tester.getTopLeft(
+        find.byKey(const Key('shelf-catalogs-button')),
+      );
+      final mine = tester.getTopLeft(find.byKey(const Key('my-header')));
+      expect(mine.dy, greaterThan(button.dy));
     });
   });
 

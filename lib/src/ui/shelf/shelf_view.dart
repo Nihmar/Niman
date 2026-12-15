@@ -26,7 +26,7 @@ import 'package:niman/src/ui/shelf/shelf_shape.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Builds what heads the library's page, with the controller of its grid.
-typedef ShelfHeaderBuilder = Widget Function(
+typedef ShelfHeaderBuilder = Widget? Function(
   BuildContext context,
   ShelfGridController controller,
 );
