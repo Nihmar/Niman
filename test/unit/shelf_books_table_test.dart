@@ -145,12 +145,20 @@ void main() {
 
     test('wait again when the file changed, and show what it said', () async {
       final id = await addFile('b.epub', modified: 5);
-      await readAll({'b.epub': const BookDetails(title: 'Old')});
+      await readAll({
+        'b.epub': const BookDetails(title: 'Old', fingerprint: 'f'),
+      });
       await change(id, const NotesCompanion(size: Value(1)));
       expect(await store.next(), isNull, reason: 'written as it was');
+      expect((await all()).single.fingerprint, 'f');
       await change(id, const NotesCompanion(size: Value(2)));
       expect((await store.next())?.path, 'b.epub');
       expect(await names(), ['Old']);
+      expect(
+        (await all()).single.fingerprint,
+        isNull,
+        reason: 'it told the old content apart',
+      );
       await readAll({'b.epub': const BookDetails(title: 'New')});
       await change(id, NotesCompanion(modified: Value(at(9))));
       expect((await store.next())?.modified, 9);

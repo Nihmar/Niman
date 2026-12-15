@@ -18,7 +18,8 @@ filters and the book's page are #1523 and #1524.
 - **The shelf is whole before any book is opened.** A row starts *waiting*, with
   the key of the file's name for its title. Reading the file fills it in.
 - **A file whose size or time changed waits again**, and shows what it said
-  before until it is read. A rename reads nothing again. A file that becomes
+  before until it is read. Its fingerprint goes at once: a cover made of the new
+  content is never kept under the old one's. A rename reads nothing again. A file that becomes
   another kind starts afresh: what the EPUB said is not the PDF's.
 - **No schema bump.** The issue planned one, after the search's
   (#1507–#1509). A bump wipes the index file and reads every note again, on

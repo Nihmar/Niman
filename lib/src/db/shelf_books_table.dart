@@ -6,7 +6,8 @@
 /// knowing it, and the shelf is whole before any book was opened: a row
 /// starts with the file name's key for its title, [shelfBookWaiting], and
 /// `ShelfBookStore` fills it in once the file was read. A file whose size or
-/// time changed waits again, and shows what it said before until then.
+/// time changed waits again, and shows what it said before until then; only
+/// its fingerprint goes at once, for it told another content apart.
 ///
 /// Not a drift table: declaring one is a schema bump, and an upgrade of the
 /// index file is a wipe and a full rescan. A new or upgraded file gets the
@@ -136,6 +137,8 @@ final String _createChange =
     'title_key = CASE WHEN title IS NULL THEN NEW.name_key ELSE title_key END, '
     'state = CASE WHEN size = NEW.size AND modified = NEW.modified '
     'THEN state ELSE $shelfBookWaiting END, '
+    'fingerprint = CASE WHEN size = NEW.size AND modified = NEW.modified '
+    'THEN fingerprint END, '
     'size = NEW.size, modified = NEW.modified, added = NEW.created '
     'WHERE id = NEW.id; '
     'INSERT INTO $shelfBooksTable $_columns SELECT ${_values('NEW')} '
