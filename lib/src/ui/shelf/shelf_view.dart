@@ -25,6 +25,12 @@ import 'package:niman/src/ui/shelf/shelf_routes.dart';
 import 'package:niman/src/ui/shelf/shelf_shape.dart';
 import 'package:niman/src/ui/strings.dart';
 
+/// Builds what heads the library's page, with the controller of its grid.
+typedef ShelfHeaderBuilder = Widget Function(
+  BuildContext context,
+  ShelfGridController controller,
+);
+
 /// The Shelf (#1523): the library's books, and the library's OPDS catalogs.
 ///
 /// On a wide window a column — **In the library**, **Catalogs** and each
@@ -50,6 +56,7 @@ final class ShelfView extends StatefulWidget {
     this.downloads,
     this.thumbnail,
     this.grid,
+    this.headerBuilder,
     super.key,
   });
 
@@ -74,6 +81,11 @@ final class ShelfView extends StatefulWidget {
 
   /// What answers for the library's books; the library's own when null.
   final ShelfGridSourceFn? grid;
+
+  /// What heads the library's page, given the grid's controller: the filter
+  /// bar and the title. It scrolls with the page, under the **Catalogs**
+  /// button when there is one.
+  final ShelfHeaderBuilder? headerBuilder;
 
   @override
   State<ShelfView> createState() => _ShelfViewState();
@@ -227,6 +239,17 @@ final class _ShelfViewState extends State<ShelfView> {
     ),
   );
 
+  /// The page's header: the **Catalogs** button, and what the builder makes.
+  Widget? _header(BuildContext context, {required bool button}) {
+    final built = widget.headerBuilder?.call(context, _grid);
+    if (!button) return built;
+    if (built == null) return _catalogsButton();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [_catalogsButton(), built],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -242,7 +265,7 @@ final class _ShelfViewState extends State<ShelfView> {
                 controller: _grid,
                 onOpen: widget.openFile,
                 covers: _books.cover,
-                header: !column && catalogsOn ? _catalogsButton() : null,
+                header: _header(context, button: !column && catalogsOn),
               )
             : CatalogBrowser(
                 key: ValueKey(selected.id),
