@@ -6106,74 +6106,75 @@ final class NorwegianStrings extends Strings {
   @override
   String get shelfReading => 'Under lesing';
   @override
-  String get shelfAll => 'All';
+  String get shelfAll => 'Alle';
   @override
-  String get shelfFound => 'Found';
+  String get shelfFound => 'Funnet';
   @override
-  String get shelfUnread => 'Unread';
+  String get shelfUnread => 'Uleste';
   @override
-  String get shelfRead => 'Read';
+  String get shelfRead => 'Leste';
   @override
-  String get shelfComics => 'Comics';
+  String get shelfComics => 'Tegneserier';
   @override
   String get shelfKind => 'Format';
   @override
-  String get shelfState => 'Reading state';
+  String get shelfState => 'Lesestatus';
   @override
-  String get shelfRating => 'Rating';
+  String get shelfRating => 'Vurdering';
   @override
-  String get shelfRatingAny => 'Any rating';
+  String get shelfRatingAny => 'Enhver vurdering';
   @override
-  String get shelfRated => 'Rated';
+  String get shelfRated => 'Vurdert';
   @override
-  String get shelfUnrated => 'Not rated';
+  String get shelfUnrated => 'Uten vurdering';
   @override
-  String shelfStarsAtLeast(int stars) => '$stars stars or more';
+  String shelfStarsAtLeast(int stars) => '$stars stjerner eller flere';
   @override
-  String shelfStars(int stars) => '$stars out of 5 stars';
+  String shelfStars(int stars) => '$stars av 5 stjerner';
   @override
-  String get shelfWithReview => 'With a review';
+  String get shelfWithReview => 'Med anmeldelse';
   @override
-  String get shelfWithHighlights => 'With highlights';
+  String get shelfWithHighlights => 'Med uthevinger';
   @override
-  String get shelfOrigin => 'Catalog';
+  String get shelfOrigin => 'Katalog';
   @override
-  String get shelfOriginAny => 'Any origin';
+  String get shelfOriginAny => 'Enhver opprinnelse';
   @override
-  String get shelfByHand => 'Added by hand';
+  String get shelfByHand => 'Lagt til manuelt';
   @override
-  String get shelfAuthor => 'Author';
+  String get shelfAuthor => 'Forfatter';
   @override
-  String get shelfAuthorAny => 'Any author';
+  String get shelfAuthorAny => 'Enhver forfatter';
   @override
-  String get shelfSeries => 'Series';
+  String get shelfSeries => 'Serie';
   @override
-  String get shelfSeriesAny => 'Any series';
+  String get shelfSeriesAny => 'Enhver serie';
   @override
-  String get shelfFindName => 'Find a name';
+  String get shelfFindName => 'Finn et navn';
   @override
-  String get shelfSearch => 'Search the books';
+  String get shelfSearch => 'Søk i bøkene';
   @override
-  String get shelfSearchHint => 'Title or author';
+  String get shelfSearchHint => 'Tittel eller forfatter';
   @override
-  String get shelfSort => 'Sort by';
+  String get shelfSort => 'Sorter etter';
   @override
-  String get shelfSortLastRead => 'Last read';
+  String get shelfSortLastRead => 'Sist lest';
   @override
-  String get shelfSortTitle => 'Title';
+  String get shelfSortTitle => 'Tittel';
   @override
-  String get shelfSortAdded => 'Date added';
+  String get shelfSortAdded => 'Dato lagt til';
   @override
-  String get shelfFilters => 'Filters';
+  String get shelfFilters => 'Filtre';
   @override
-  String get shelfClearFilters => 'Clear filters';
+  String get shelfClearFilters => 'Fjern filtre';
   @override
   String get shelfNoBooks =>
-      "No books yet. The library's EPUBs, PDFs and comics show up here.";
+      'Ingen bøker ennå. Bibliotekets EPUB-er, PDF-er og tegneserier vises '
+      'her.';
   @override
-  String get shelfNoMatch => 'No book matches these filters.';
+  String get shelfNoMatch => 'Ingen bøker passer til disse filtrene.';
   @override
-  String get shelfLoadFailed => 'The books could not be read.';
+  String get shelfLoadFailed => 'Bøkene kunne ikke leses.';
   @override
   String get catalogStorageFull => 'Det er ikke mer plass på enheten.';
   @override

@@ -6123,74 +6123,75 @@ final class IcelandicStrings extends Strings {
   @override
   String get shelfReading => 'Í lestri';
   @override
-  String get shelfAll => 'All';
+  String get shelfAll => 'Allar';
   @override
-  String get shelfFound => 'Found';
+  String get shelfFound => 'Fundnar';
   @override
-  String get shelfUnread => 'Unread';
+  String get shelfUnread => 'Ólesnar';
   @override
-  String get shelfRead => 'Read';
+  String get shelfRead => 'Lesnar';
   @override
-  String get shelfComics => 'Comics';
+  String get shelfComics => 'Teiknimyndasögur';
   @override
-  String get shelfKind => 'Format';
+  String get shelfKind => 'Snið';
   @override
-  String get shelfState => 'Reading state';
+  String get shelfState => 'Lestrarstaða';
   @override
-  String get shelfRating => 'Rating';
+  String get shelfRating => 'Einkunn';
   @override
-  String get shelfRatingAny => 'Any rating';
+  String get shelfRatingAny => 'Hvaða einkunn sem er';
   @override
-  String get shelfRated => 'Rated';
+  String get shelfRated => 'Með einkunn';
   @override
-  String get shelfUnrated => 'Not rated';
+  String get shelfUnrated => 'Án einkunnar';
   @override
-  String shelfStarsAtLeast(int stars) => '$stars stars or more';
+  String shelfStarsAtLeast(int stars) => '$stars stjörnur eða fleiri';
   @override
-  String shelfStars(int stars) => '$stars out of 5 stars';
+  String shelfStars(int stars) => '$stars af 5 stjörnum';
   @override
-  String get shelfWithReview => 'With a review';
+  String get shelfWithReview => 'Með umsögn';
   @override
-  String get shelfWithHighlights => 'With highlights';
+  String get shelfWithHighlights => 'Með áherslum';
   @override
-  String get shelfOrigin => 'Catalog';
+  String get shelfOrigin => 'Bókaskrá';
   @override
-  String get shelfOriginAny => 'Any origin';
+  String get shelfOriginAny => 'Hvaða uppruni sem er';
   @override
-  String get shelfByHand => 'Added by hand';
+  String get shelfByHand => 'Bættar við handvirkt';
   @override
-  String get shelfAuthor => 'Author';
+  String get shelfAuthor => 'Höfundur';
   @override
-  String get shelfAuthorAny => 'Any author';
+  String get shelfAuthorAny => 'Hvaða höfundur sem er';
   @override
-  String get shelfSeries => 'Series';
+  String get shelfSeries => 'Röð';
   @override
-  String get shelfSeriesAny => 'Any series';
+  String get shelfSeriesAny => 'Hvaða röð sem er';
   @override
-  String get shelfFindName => 'Find a name';
+  String get shelfFindName => 'Finna nafn';
   @override
-  String get shelfSearch => 'Search the books';
+  String get shelfSearch => 'Leita í bókunum';
   @override
-  String get shelfSearchHint => 'Title or author';
+  String get shelfSearchHint => 'Titill eða höfundur';
   @override
-  String get shelfSort => 'Sort by';
+  String get shelfSort => 'Raða eftir';
   @override
-  String get shelfSortLastRead => 'Last read';
+  String get shelfSortLastRead => 'Síðast lesið';
   @override
-  String get shelfSortTitle => 'Title';
+  String get shelfSortTitle => 'Titill';
   @override
-  String get shelfSortAdded => 'Date added';
+  String get shelfSortAdded => 'Dagsetning viðbótar';
   @override
-  String get shelfFilters => 'Filters';
+  String get shelfFilters => 'Síur';
   @override
-  String get shelfClearFilters => 'Clear filters';
+  String get shelfClearFilters => 'Hreinsa síur';
   @override
   String get shelfNoBooks =>
-      "No books yet. The library's EPUBs, PDFs and comics show up here.";
+      'Engar bækur enn. EPUB-skrár, PDF-skrár og teiknimyndasögur safnsins '
+      'birtast hér.';
   @override
-  String get shelfNoMatch => 'No book matches these filters.';
+  String get shelfNoMatch => 'Engin bók passar við þessar síur.';
   @override
-  String get shelfLoadFailed => 'The books could not be read.';
+  String get shelfLoadFailed => 'Ekki tókst að lesa bækurnar.';
   @override
   String get catalogStorageFull => 'Ekkert pláss er eftir á tækinu.';
   @override
