@@ -6151,74 +6151,74 @@ final class SlovakStrings extends Strings {
   @override
   String get shelfReading => 'Rozčítané';
   @override
-  String get shelfAll => 'All';
+  String get shelfAll => 'Všetky';
   @override
-  String get shelfFound => 'Found';
+  String get shelfFound => 'Nájdené';
   @override
-  String get shelfUnread => 'Unread';
+  String get shelfUnread => 'Neprečítané';
   @override
-  String get shelfRead => 'Read';
+  String get shelfRead => 'Prečítané';
   @override
-  String get shelfComics => 'Comics';
+  String get shelfComics => 'Komiksy';
   @override
-  String get shelfKind => 'Format';
+  String get shelfKind => 'Formát';
   @override
-  String get shelfState => 'Reading state';
+  String get shelfState => 'Stav čítania';
   @override
-  String get shelfRating => 'Rating';
+  String get shelfRating => 'Hodnotenie';
   @override
-  String get shelfRatingAny => 'Any rating';
+  String get shelfRatingAny => 'Akékoľvek hodnotenie';
   @override
-  String get shelfRated => 'Rated';
+  String get shelfRated => 'Hodnotené';
   @override
-  String get shelfUnrated => 'Not rated';
+  String get shelfUnrated => 'Bez hodnotenia';
   @override
-  String shelfStarsAtLeast(int stars) => '$stars stars or more';
+  String shelfStarsAtLeast(int stars) => '$stars hviezdičky a viac';
   @override
-  String shelfStars(int stars) => '$stars out of 5 stars';
+  String shelfStars(int stars) => '$stars z 5 hviezdičiek';
   @override
-  String get shelfWithReview => 'With a review';
+  String get shelfWithReview => 'S recenziou';
   @override
-  String get shelfWithHighlights => 'With highlights';
+  String get shelfWithHighlights => 'So zvýrazneniami';
   @override
-  String get shelfOrigin => 'Catalog';
+  String get shelfOrigin => 'Katalóg';
   @override
-  String get shelfOriginAny => 'Any origin';
+  String get shelfOriginAny => 'Akýkoľvek pôvod';
   @override
-  String get shelfByHand => 'Added by hand';
+  String get shelfByHand => 'Pridané ručne';
   @override
-  String get shelfAuthor => 'Author';
+  String get shelfAuthor => 'Autor';
   @override
-  String get shelfAuthorAny => 'Any author';
+  String get shelfAuthorAny => 'Akýkoľvek autor';
   @override
-  String get shelfSeries => 'Series';
+  String get shelfSeries => 'Séria';
   @override
-  String get shelfSeriesAny => 'Any series';
+  String get shelfSeriesAny => 'Akákoľvek séria';
   @override
-  String get shelfFindName => 'Find a name';
+  String get shelfFindName => 'Nájsť meno';
   @override
-  String get shelfSearch => 'Search the books';
+  String get shelfSearch => 'Hľadať v knihách';
   @override
-  String get shelfSearchHint => 'Title or author';
+  String get shelfSearchHint => 'Názov alebo autor';
   @override
-  String get shelfSort => 'Sort by';
+  String get shelfSort => 'Zoradiť podľa';
   @override
-  String get shelfSortLastRead => 'Last read';
+  String get shelfSortLastRead => 'Naposledy čítané';
   @override
-  String get shelfSortTitle => 'Title';
+  String get shelfSortTitle => 'Názov';
   @override
-  String get shelfSortAdded => 'Date added';
+  String get shelfSortAdded => 'Dátum pridania';
   @override
-  String get shelfFilters => 'Filters';
+  String get shelfFilters => 'Filtre';
   @override
-  String get shelfClearFilters => 'Clear filters';
+  String get shelfClearFilters => 'Zrušiť filtre';
   @override
   String get shelfNoBooks =>
-      "No books yet. The library's EPUBs, PDFs and comics show up here.";
+      'Zatiaľ žiadne knihy. Tu sa zobrazia EPUB, PDF a komiksy z knižnice.';
   @override
-  String get shelfNoMatch => 'No book matches these filters.';
+  String get shelfNoMatch => 'Žiadna kniha nezodpovedá týmto filtrom.';
   @override
-  String get shelfLoadFailed => 'The books could not be read.';
+  String get shelfLoadFailed => 'Knihy sa nepodarilo načítať.';
   @override
   String get catalogStorageFull => 'V zariadení už nie je miesto.';
   @override

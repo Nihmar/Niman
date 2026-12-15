@@ -6122,74 +6122,74 @@ final class LatvianStrings extends Strings {
   @override
   String get shelfReading => 'Lasāmās';
   @override
-  String get shelfAll => 'All';
+  String get shelfAll => 'Visas';
   @override
-  String get shelfFound => 'Found';
+  String get shelfFound => 'Atrastās';
   @override
-  String get shelfUnread => 'Unread';
+  String get shelfUnread => 'Nelasītās';
   @override
-  String get shelfRead => 'Read';
+  String get shelfRead => 'Izlasītās';
   @override
-  String get shelfComics => 'Comics';
+  String get shelfComics => 'Komiksi';
   @override
-  String get shelfKind => 'Format';
+  String get shelfKind => 'Formāts';
   @override
-  String get shelfState => 'Reading state';
+  String get shelfState => 'Lasīšanas stāvoklis';
   @override
-  String get shelfRating => 'Rating';
+  String get shelfRating => 'Vērtējums';
   @override
-  String get shelfRatingAny => 'Any rating';
+  String get shelfRatingAny => 'Jebkurš vērtējums';
   @override
-  String get shelfRated => 'Rated';
+  String get shelfRated => 'Novērtētās';
   @override
-  String get shelfUnrated => 'Not rated';
+  String get shelfUnrated => 'Bez vērtējuma';
   @override
-  String shelfStarsAtLeast(int stars) => '$stars stars or more';
+  String shelfStarsAtLeast(int stars) => '$stars zvaigznes vai vairāk';
   @override
-  String shelfStars(int stars) => '$stars out of 5 stars';
+  String shelfStars(int stars) => '$stars no 5 zvaigznēm';
   @override
-  String get shelfWithReview => 'With a review';
+  String get shelfWithReview => 'Ar recenziju';
   @override
-  String get shelfWithHighlights => 'With highlights';
+  String get shelfWithHighlights => 'Ar izcēlumiem';
   @override
-  String get shelfOrigin => 'Catalog';
+  String get shelfOrigin => 'Katalogs';
   @override
-  String get shelfOriginAny => 'Any origin';
+  String get shelfOriginAny => 'Jebkāda izcelsme';
   @override
-  String get shelfByHand => 'Added by hand';
+  String get shelfByHand => 'Pievienotas ar roku';
   @override
-  String get shelfAuthor => 'Author';
+  String get shelfAuthor => 'Autors';
   @override
-  String get shelfAuthorAny => 'Any author';
+  String get shelfAuthorAny => 'Jebkurš autors';
   @override
-  String get shelfSeries => 'Series';
+  String get shelfSeries => 'Sērija';
   @override
-  String get shelfSeriesAny => 'Any series';
+  String get shelfSeriesAny => 'Jebkura sērija';
   @override
-  String get shelfFindName => 'Find a name';
+  String get shelfFindName => 'Atrast vārdu';
   @override
-  String get shelfSearch => 'Search the books';
+  String get shelfSearch => 'Meklēt grāmatās';
   @override
-  String get shelfSearchHint => 'Title or author';
+  String get shelfSearchHint => 'Nosaukums vai autors';
   @override
-  String get shelfSort => 'Sort by';
+  String get shelfSort => 'Kārtot pēc';
   @override
-  String get shelfSortLastRead => 'Last read';
+  String get shelfSortLastRead => 'Pēdējā lasīšana';
   @override
-  String get shelfSortTitle => 'Title';
+  String get shelfSortTitle => 'Nosaukums';
   @override
-  String get shelfSortAdded => 'Date added';
+  String get shelfSortAdded => 'Pievienošanas datums';
   @override
-  String get shelfFilters => 'Filters';
+  String get shelfFilters => 'Filtri';
   @override
-  String get shelfClearFilters => 'Clear filters';
+  String get shelfClearFilters => 'Notīrīt filtrus';
   @override
   String get shelfNoBooks =>
-      "No books yet. The library's EPUBs, PDFs and comics show up here.";
+      'Grāmatu vēl nav. Šeit parādās bibliotēkas EPUB, PDF un komiksi.';
   @override
-  String get shelfNoMatch => 'No book matches these filters.';
+  String get shelfNoMatch => 'Neviena grāmata neatbilst šiem filtriem.';
   @override
-  String get shelfLoadFailed => 'The books could not be read.';
+  String get shelfLoadFailed => 'Grāmatas neizdevās nolasīt.';
   @override
   String get catalogStorageFull => 'Ierīcē vairs nav vietas.';
   @override

@@ -6174,74 +6174,74 @@ final class UkrainianStrings extends Strings {
   @override
   String get shelfReading => 'Читаю';
   @override
-  String get shelfAll => 'All';
+  String get shelfAll => 'Усі';
   @override
-  String get shelfFound => 'Found';
+  String get shelfFound => 'Знайдені';
   @override
-  String get shelfUnread => 'Unread';
+  String get shelfUnread => 'Непрочитані';
   @override
-  String get shelfRead => 'Read';
+  String get shelfRead => 'Прочитані';
   @override
-  String get shelfComics => 'Comics';
+  String get shelfComics => 'Комікси';
   @override
-  String get shelfKind => 'Format';
+  String get shelfKind => 'Формат';
   @override
-  String get shelfState => 'Reading state';
+  String get shelfState => 'Стан читання';
   @override
-  String get shelfRating => 'Rating';
+  String get shelfRating => 'Оцінка';
   @override
-  String get shelfRatingAny => 'Any rating';
+  String get shelfRatingAny => 'Будь-яка оцінка';
   @override
-  String get shelfRated => 'Rated';
+  String get shelfRated => 'З оцінкою';
   @override
-  String get shelfUnrated => 'Not rated';
+  String get shelfUnrated => 'Без оцінки';
   @override
-  String shelfStarsAtLeast(int stars) => '$stars stars or more';
+  String shelfStarsAtLeast(int stars) => '$stars зірки і більше';
   @override
-  String shelfStars(int stars) => '$stars out of 5 stars';
+  String shelfStars(int stars) => '$stars із 5 зірок';
   @override
-  String get shelfWithReview => 'With a review';
+  String get shelfWithReview => 'З відгуком';
   @override
-  String get shelfWithHighlights => 'With highlights';
+  String get shelfWithHighlights => 'З виділеннями';
   @override
-  String get shelfOrigin => 'Catalog';
+  String get shelfOrigin => 'Каталог';
   @override
-  String get shelfOriginAny => 'Any origin';
+  String get shelfOriginAny => 'Будь-яке джерело';
   @override
-  String get shelfByHand => 'Added by hand';
+  String get shelfByHand => 'Додані вручну';
   @override
-  String get shelfAuthor => 'Author';
+  String get shelfAuthor => 'Автор';
   @override
-  String get shelfAuthorAny => 'Any author';
+  String get shelfAuthorAny => 'Будь-який автор';
   @override
-  String get shelfSeries => 'Series';
+  String get shelfSeries => 'Серія';
   @override
-  String get shelfSeriesAny => 'Any series';
+  String get shelfSeriesAny => 'Будь-яка серія';
   @override
-  String get shelfFindName => 'Find a name';
+  String get shelfFindName => 'Знайти за іменем';
   @override
-  String get shelfSearch => 'Search the books';
+  String get shelfSearch => 'Пошук по книгах';
   @override
-  String get shelfSearchHint => 'Title or author';
+  String get shelfSearchHint => 'Назва або автор';
   @override
-  String get shelfSort => 'Sort by';
+  String get shelfSort => 'Сортувати за';
   @override
-  String get shelfSortLastRead => 'Last read';
+  String get shelfSortLastRead => 'Останнє читання';
   @override
-  String get shelfSortTitle => 'Title';
+  String get shelfSortTitle => 'Назва';
   @override
-  String get shelfSortAdded => 'Date added';
+  String get shelfSortAdded => 'Дата додавання';
   @override
-  String get shelfFilters => 'Filters';
+  String get shelfFilters => 'Фільтри';
   @override
-  String get shelfClearFilters => 'Clear filters';
+  String get shelfClearFilters => 'Скинути фільтри';
   @override
   String get shelfNoBooks =>
-      "No books yet. The library's EPUBs, PDFs and comics show up here.";
+      'Книг ще немає. Тут відображаються EPUB, PDF і комікси з бібліотеки.';
   @override
-  String get shelfNoMatch => 'No book matches these filters.';
+  String get shelfNoMatch => 'Жодна книга не відповідає цим фільтрам.';
   @override
-  String get shelfLoadFailed => 'The books could not be read.';
+  String get shelfLoadFailed => 'Не вдалося прочитати книги.';
   @override
   String get catalogStorageFull => 'На пристрої не лишилося місця.';
   @override

@@ -6167,74 +6167,75 @@ final class SlovenianStrings extends Strings {
   @override
   String get shelfReading => 'V branju';
   @override
-  String get shelfAll => 'All';
+  String get shelfAll => 'Vse';
   @override
-  String get shelfFound => 'Found';
+  String get shelfFound => 'Najdene';
   @override
-  String get shelfUnread => 'Unread';
+  String get shelfUnread => 'Neprebrane';
   @override
-  String get shelfRead => 'Read';
+  String get shelfRead => 'Prebrane';
   @override
-  String get shelfComics => 'Comics';
+  String get shelfComics => 'Stripi';
   @override
-  String get shelfKind => 'Format';
+  String get shelfKind => 'Oblika';
   @override
-  String get shelfState => 'Reading state';
+  String get shelfState => 'Stanje branja';
   @override
-  String get shelfRating => 'Rating';
+  String get shelfRating => 'Ocena';
   @override
-  String get shelfRatingAny => 'Any rating';
+  String get shelfRatingAny => 'Katera koli ocena';
   @override
-  String get shelfRated => 'Rated';
+  String get shelfRated => 'Ocenjene';
   @override
-  String get shelfUnrated => 'Not rated';
+  String get shelfUnrated => 'Brez ocene';
   @override
-  String shelfStarsAtLeast(int stars) => '$stars stars or more';
+  String shelfStarsAtLeast(int stars) =>
+      stars == 2 ? '2 zvezdici ali več' : '$stars zvezde ali več';
   @override
-  String shelfStars(int stars) => '$stars out of 5 stars';
+  String shelfStars(int stars) => '$stars od 5 zvezdic';
   @override
-  String get shelfWithReview => 'With a review';
+  String get shelfWithReview => 'Z recenzijo';
   @override
-  String get shelfWithHighlights => 'With highlights';
+  String get shelfWithHighlights => 'Z označbami';
   @override
-  String get shelfOrigin => 'Catalog';
+  String get shelfOrigin => 'Katalog';
   @override
-  String get shelfOriginAny => 'Any origin';
+  String get shelfOriginAny => 'Kateri koli izvor';
   @override
-  String get shelfByHand => 'Added by hand';
+  String get shelfByHand => 'Dodane ročno';
   @override
-  String get shelfAuthor => 'Author';
+  String get shelfAuthor => 'Avtor';
   @override
-  String get shelfAuthorAny => 'Any author';
+  String get shelfAuthorAny => 'Kateri koli avtor';
   @override
-  String get shelfSeries => 'Series';
+  String get shelfSeries => 'Serija';
   @override
-  String get shelfSeriesAny => 'Any series';
+  String get shelfSeriesAny => 'Katera koli serija';
   @override
-  String get shelfFindName => 'Find a name';
+  String get shelfFindName => 'Poišči ime';
   @override
-  String get shelfSearch => 'Search the books';
+  String get shelfSearch => 'Išči po knjigah';
   @override
-  String get shelfSearchHint => 'Title or author';
+  String get shelfSearchHint => 'Naslov ali avtor';
   @override
-  String get shelfSort => 'Sort by';
+  String get shelfSort => 'Razvrsti po';
   @override
-  String get shelfSortLastRead => 'Last read';
+  String get shelfSortLastRead => 'Zadnje branje';
   @override
-  String get shelfSortTitle => 'Title';
+  String get shelfSortTitle => 'Naslov';
   @override
-  String get shelfSortAdded => 'Date added';
+  String get shelfSortAdded => 'Datum dodajanja';
   @override
-  String get shelfFilters => 'Filters';
+  String get shelfFilters => 'Filtri';
   @override
-  String get shelfClearFilters => 'Clear filters';
+  String get shelfClearFilters => 'Počisti filtre';
   @override
   String get shelfNoBooks =>
-      "No books yet. The library's EPUBs, PDFs and comics show up here.";
+      'Knjig še ni. Tu se pojavijo EPUB-i, PDF-ji in stripi iz knjižnice.';
   @override
-  String get shelfNoMatch => 'No book matches these filters.';
+  String get shelfNoMatch => 'Nobena knjiga ne ustreza tem filtrom.';
   @override
-  String get shelfLoadFailed => 'The books could not be read.';
+  String get shelfLoadFailed => 'Knjig ni bilo mogoče prebrati.';
   @override
   String get catalogStorageFull => 'V napravi ni več prostora.';
   @override
