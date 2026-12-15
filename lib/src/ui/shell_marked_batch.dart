@@ -46,8 +46,9 @@ final class ShellMarkedBatch {
   final ShellRowActions rows;
 
   /// Exports the library-relative paths in one zip, a pointer's menu
-  /// growing from the anchor.
-  final Future<void> Function(
+  /// growing from the anchor: true once it ran, false when the user turned
+  /// back from a dialog.
+  final Future<bool> Function(
     BuildContext context,
     List<String> paths,
     Rect anchor,
@@ -62,28 +63,30 @@ final class ShellMarkedBatch {
   }
 
   /// Exports [paths] and what is under the folders among them, in one zip.
-  Future<void> export(BuildContext context, List<String> paths, Rect anchor) =>
+  /// False when the user turned back from a dialog.
+  Future<bool> export(BuildContext context, List<String> paths, Rect anchor) =>
       exportSelection(context, treeOutermost(paths), anchor);
 
   /// Pins the notes among [facts] that are not pinned, or — [unpin] — takes
   /// the pin off those that are.
-  Future<void> pin(MarkedFacts facts, {required bool unpin}) async {
+  Future<bool> pin(MarkedFacts facts, {required bool unpin}) async {
     final ops = rows.controller.ops;
-    if (ops == null) return;
+    if (ops == null) return false;
     await rows.guard(() async {
       for (final note in facts.pinnable) {
         if (note.pinned == !unpin) continue;
         await ops.setPinned(note.path, pinned: !unpin);
       }
     });
+    return true;
   }
 
   /// Copies each file among [facts] beside itself. The open notes are saved
   /// once first, so the copies hold what is on screen; one that cannot be
   /// copied does not stop the others, and is counted.
-  Future<void> duplicate(BuildContext context, MarkedFacts facts) async {
+  Future<bool> duplicate(BuildContext context, MarkedFacts facts) async {
     final ops = rows.controller.ops;
-    if (ops == null) return;
+    if (ops == null) return false;
     var failed = 0;
     await rows.guard(() async {
       await rows.saveOpen();
@@ -97,7 +100,7 @@ final class ShellMarkedBatch {
         }
       }
     });
-    if (failed == 0 || !context.mounted) return;
+    if (failed == 0 || !context.mounted) return true;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         persist: false,
@@ -107,5 +110,6 @@ final class ShellMarkedBatch {
         ),
       ),
     );
+    return true;
   }
 }

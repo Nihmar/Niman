@@ -1,18 +1,55 @@
+import 'package:flutter/foundation.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/lazy_drag_paths.dart';
 
-/// The rows marked together (#712), by path: `Shift`+click, `Shift`+the
-/// arrows and `Space` mark, a plain click or `Esc` lets go; so does a row
-/// leaving the tree (#979). The tree's own rows only, not the pinned
-/// block's copies.
-final class TreeMarks {
+/// The rows marked together (#712), by path, and whether the touch
+/// selection is on (#1549). One object for the list and the grid and for the
+/// bars over them: the marks are in one place, whoever shows them.
+///
+/// On a desktop `Shift`+click, `Shift`+the arrows and `Space` mark, a plain
+/// click or `Esc` lets go; so does a row folded away or leaving the tree
+/// (#979). In the selection a tap marks, and a mark under a folder that is
+/// folded stays: a thumb cannot Shift+click, and a mark out of sight is
+/// still one the count in the header tells. The tree's own rows only, not
+/// the pinned block's copies.
+final class TreeMarks extends ChangeNotifier {
   final Set<String> _paths = {};
+
+  /// Told when the selection starts or ends and of nothing else: what only
+  /// the mode changes — a bar, the system's Back — does not follow every
+  /// mark.
+  final ValueNotifier<bool> _selecting = ValueNotifier<bool>(false);
+
+  bool _boxes = false;
+  bool _disposed = false;
+
+  /// The selection's state, for what follows the mode alone.
+  ValueListenable<bool> get selectingListenable => _selecting;
+
+  /// Whether the selection is on: a tap marks, and every row has its box.
+  bool get selecting => _selecting.value;
+
+  /// Whether the desktop's setting asks for a box on every row (#1549).
+  bool get boxes => _boxes;
+
+  set boxes(bool value) {
+    if (_boxes == value) return;
+    _boxes = value;
+    _changed();
+  }
+
+  /// Whether every row wears its box and a plain click leaves the marks
+  /// standing: in the selection, or by the desktop's setting.
+  bool get showsBoxes => selecting || _boxes;
 
   /// Whether no row is marked.
   bool get isEmpty => _paths.isEmpty;
 
   /// Whether a row is marked.
   bool get isNotEmpty => _paths.isNotEmpty;
+
+  /// How many rows are marked.
+  int get length => _paths.length;
 
   /// Whether the row at [path] is marked.
   bool contains(String path) => _paths.contains(path);
@@ -25,16 +62,38 @@ final class TreeMarks {
   /// The marked rows' paths.
   List<String> toList() => _paths.toList();
 
-  /// Marks the row at [path], or lets it go when it is marked.
+  /// Starts the selection with the row at [path] marked.
+  void start(String path) {
+    _paths.add(path);
+    _selecting.value = true;
+    _changed();
+  }
+
+  /// Marks the row at [path], or lets it go when it is marked; the last one
+  /// let go ends the selection.
   void toggle(String path) {
     if (!_paths.remove(path)) _paths.add(path);
+    _changed();
+  }
+
+  /// Marks the row at [path], whether it was marked or not.
+  void mark(String path) {
+    if (_paths.add(path)) _changed();
   }
 
   /// Marks the rows at [paths].
-  void addAll(Iterable<String> paths) => _paths.addAll(paths);
+  void addAll(Iterable<String> paths) {
+    final before = _paths.length;
+    _paths.addAll(paths);
+    if (_paths.length != before) _changed();
+  }
 
-  /// Lets every mark go.
-  void clear() => _paths.clear();
+  /// Lets every mark go, and the selection with them.
+  void clear() {
+    if (_paths.isEmpty && !selecting) return;
+    _paths.clear();
+    _changed();
+  }
 
   /// The paths a drag started on [path] carries (#996): every marked row's
   /// when [path] is one of several marked rows, else null, the row's own.
@@ -46,17 +105,41 @@ final class TreeMarks {
       isAmongSeveral(path) ? LazyDragPaths(_paths.toList) : null;
 
   /// Lets go of the marks on rows that are no longer in the tree — deleted,
-  /// moved, renamed or folded away — so a `Delete` never goes to paths that
-  /// are not on screen (#979). Once per read, not per frame.
+  /// moved or renamed — and, outside the selection, folded away (#979), so a
+  /// `Delete` never goes to paths that are not on screen. Once per read, not
+  /// per frame.
   ///
   /// A row is folded away when a folder above it is not in [expanded]; one
   /// that is gone is asked of [session]'s index, whatever page it was in.
   Future<void> dropOutside(Set<String> expanded, LibrarySession session) async {
     if (_paths.isEmpty) return;
-    _paths.removeWhere((path) => !_isUnderOpenFolders(path, expanded));
-    if (_paths.isEmpty) return;
-    final gone = await session.tree.missingPaths(_paths.toList());
-    _paths.removeWhere(gone.contains);
+    var dropped = false;
+    if (!selecting) {
+      final before = _paths.length;
+      _paths.removeWhere((path) => !_isUnderOpenFolders(path, expanded));
+      dropped = _paths.length != before;
+    }
+    if (_paths.isNotEmpty) {
+      final gone = await session.tree.missingPaths(_paths.toList());
+      final before = _paths.length;
+      _paths.removeWhere(gone.contains);
+      dropped = dropped || _paths.length != before;
+    }
+    if (dropped) _changed();
+  }
+
+  /// Tells the listeners, and ends the selection when its last mark went.
+  void _changed() {
+    if (_disposed) return;
+    if (_paths.isEmpty) _selecting.value = false;
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    _selecting.dispose();
+    super.dispose();
   }
 
   /// Whether every folder above [path] is in [expanded].

@@ -21,6 +21,7 @@ import 'package:niman/src/ui/shell_tree_menus.dart';
 import 'package:niman/src/ui/tour/tour_steps.dart';
 import 'package:niman/src/ui/tour/tour_targets.dart';
 import 'package:niman/src/ui/tree.dart';
+import 'package:niman/src/ui/tree_marks.dart';
 
 /// The Files pane: the tree or the grid, and where the grid is.
 final class ShellFilesPane {
@@ -44,6 +45,7 @@ final class ShellFilesPane {
     required this.menus,
     required this.rows,
     required this.marked,
+    required this.marks,
     required this.editing,
     required this.onToggle,
     required this.onSelect,
@@ -86,6 +88,9 @@ final class ShellFilesPane {
 
   /// What several marked rows do together (#712).
   final ShellMarkedActions marked;
+
+  /// The rows marked together, in the tree and in the grid (#1549).
+  final TreeMarks marks;
 
   /// The rows renamed and made in place (#707, #712).
   final ShellTreeEditing editing;
@@ -235,6 +240,7 @@ final class ShellFilesPane {
                     : null,
                 onDeleteMarked: (paths) =>
                     unawaited(marked.delete(context, paths)),
+                marks: marks,
                 focusNode: focusNode,
                 renaming: editing.renaming,
                 creating: editing.creating,

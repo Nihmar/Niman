@@ -21,7 +21,6 @@ import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/export/pdf_printer.dart';
 import 'package:niman/src/import/html/html_file.dart';
 import 'package:niman/src/library/new_item_folder.dart';
-import 'package:niman/src/library/note_relocation.dart' show linkRewriteBatch;
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ocr/ocr_installation.dart';
 import 'package:niman/src/ocr/ocr_queue.dart';
@@ -48,6 +47,7 @@ import 'package:niman/src/ui/journal/journal_flow.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/kinds/flashcards/review_tab.dart';
 import 'package:niman/src/ui/link_update_dialog.dart';
+import 'package:niman/src/ui/links_progress_notice.dart';
 import 'package:niman/src/ui/mac_menu_bar.dart';
 import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/outside_files.dart';
@@ -112,6 +112,7 @@ import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tour/tour_host.dart';
 import 'package:niman/src/ui/trash.dart';
 import 'package:niman/src/ui/tree_click_clock.dart';
+import 'package:niman/src/ui/tree_marks.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/ui/window_controller.dart';
 import 'package:niman/src/ui/zen_mode.dart';
@@ -642,7 +643,11 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       exportSelection: (context, paths, anchor) =>
           _exportFlow.runSelectionExport(context, paths, anchor: anchor),
     ),
+    _marks,
   );
+
+  /// The rows marked together, in the list and in the grid (#712, #1549).
+  final TreeMarks _marks = TreeMarks();
 
   /// The tree's and the grid's menus: a row's, the empty space's, and the
   /// footer's New menu (issue #100 moved them into [ShellTreeMenus]).
@@ -665,7 +670,9 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     onLinksRewritten: () {
       if (mounted) _selection.reload();
     },
-    onLinksProgress: _showLinksProgress,
+    onLinksProgress: (done, total) {
+      if (mounted) showLinksProgress(context, done, total);
+    },
     // The links in the tasks follow the move too (#1152).
     taskLinks: TaskLinkRewriter(
       map: _tasks.links,
@@ -1393,6 +1400,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     _immersive.removeListener(_rebuild);
     _immersive.dispose();
     _tabsListenable.dispose();
+    _marks.dispose();
     _selection.dispose();
     _expanded.dispose();
     _workspace.dispose();
@@ -1429,23 +1437,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     super.didChangeAppLifecycleState(state);
     _lifecycle.changed(state);
-  }
-
-  /// Says how far the rewrite of the links to a note that moved has come
-  /// (#1041), in one snack bar that is replaced as it goes and leaves when it
-  /// is done: a rewrite of a thousand notes runs after the move has returned,
-  /// and would otherwise be unseen. A rewrite of a few notes is over before
-  /// it would be read, and says nothing.
-  void _showLinksProgress(int done, int total) {
-    if (!mounted || total <= linkRewriteBatch) return;
-    final messenger = ScaffoldMessenger.of(context)..clearSnackBars();
-    if (done >= total) return;
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(AppStrings.linksUpdating(done, total)),
-        duration: const Duration(seconds: 30),
-      ),
-    );
   }
 
   @override
@@ -1918,6 +1909,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     menus: _treeMenus,
     rows: _rowActions,
     marked: _markedActions,
+    marks: _marks,
     editing: _treeEditing,
     onToggle: _selection.toggleFolder,
     onSelect: _treeOpen.fromPane,
