@@ -112,8 +112,9 @@ void main() {
     build();
     await pumpEventQueue();
     final calls = source.calls.length;
-    controller.filter = ShelfFilter.none;
-    controller.sort = ShelfSort.lastRead;
+    controller
+      ..filter = ShelfFilter.none
+      ..sort = ShelfSort.lastRead;
     await pumpEventQueue();
     expect(source.calls, hasLength(calls));
   });
@@ -383,8 +384,9 @@ void main() {
     test('drops the filter, the books and the row at once', () async {
       swap();
       await pumpEventQueue();
-      controller.sort = ShelfSort.title;
-      controller.filter = const ShelfFilter(text: 'Book 00');
+      controller
+        ..sort = ShelfSort.title
+        ..filter = const ShelfFilter(text: 'Book 00');
       await pumpEventQueue();
       final tops = controller.firstPages;
       answering = other;
@@ -434,8 +436,9 @@ void main() {
     build(hold: true);
     await pumpEventQueue();
     var notified = 0;
-    controller.addListener(() => notified++);
-    controller.dispose();
+    controller
+      ..addListener(() => notified++)
+      ..dispose();
     source.calls.first.completer.complete(source.answerFor(source.calls.first));
     changed.notifyListeners();
     await pumpEventQueue();
