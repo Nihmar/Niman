@@ -181,6 +181,17 @@ void main() {
       }
     });
 
+    test('a book started over keeps no older place of the other side', () {
+      final merged = mergeReadingJson(
+        base: json({'a.pdf': at(1, '2026-09-24T10:00:00Z')}),
+        local: json({
+          'a.pdf': {'at': '2026-09-25T12:00:00Z'},
+        }),
+        remote: json({'a.pdf': at(9, '2026-09-25T11:00:00Z')}),
+      );
+      expect(parsed(merged)['a.pdf'], {'at': '2026-09-25T12:00:00Z'});
+    });
+
     test('a book one side carried to a new name is not brought back', () {
       final entry = at(3, '2026-09-25T10:00:00Z');
       final merged = mergeReadingJson(

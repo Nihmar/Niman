@@ -91,6 +91,18 @@ final class ReadingPositions implements PositionStore, ComicChoiceStore {
   /// its place elsewhere (`OutsideBooks`) and never arrives.
   static Stream<ReadingArrival> get arrivals => _arrived.stream;
 
+  static final StreamController<ReadingArrival> _restarted =
+      StreamController<ReadingArrival>.broadcast(sync: true);
+
+  /// The files to be read again from the start ([startOver]), told before the
+  /// place is taken away: a reader that has the file open goes to its start,
+  /// and lets go of the place it had not written down yet.
+  static Stream<ReadingArrival> get restarts => _restarted.stream;
+
+  /// Whether [file] is the one at [path], an absolute path.
+  bool isFile(ReadingArrival file, String path) =>
+      file.root == root && file.path == keyOf(path);
+
   LibraryStateFile get _state => LibraryStateFile(root, filePath);
 
   /// The library-relative key of [path], an absolute path; null when it
@@ -134,6 +146,26 @@ final class ReadingPositions implements PositionStore, ComicChoiceStore {
     if (wrote && arriving && (before ?? 0) < readingFinished) {
       _arrived.add((root: root, path: path));
     }
+  }
+
+  /// Forgets where the file at [path], library-relative, was left: it is read
+  /// again from its start. What stays is dated now, for the sync to take it
+  /// over a place another device wrote before; the language and the comic's
+  /// choice are not a place, and are kept. Whoever asks then bumps
+  /// `ReadingProgress.written`, as after a place written.
+  Future<void> startOver(String path) async {
+    _restarted.add((root: root, path: path));
+    final now = DateTime.now().toUtc().toIso8601String();
+    await _state.update((entries) {
+      final entry = entries[path];
+      if (BookLocation.fromJson(entry) == null) return false;
+      entries[path] = {
+        atKey: now,
+        languageKey: ?_languageOf(entry),
+        comicKey: ?_comicOf(entry),
+      };
+      return true;
+    });
   }
 
   /// Every file read in the library, the latest first: its path, when it was

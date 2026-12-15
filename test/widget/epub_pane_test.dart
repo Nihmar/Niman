@@ -496,6 +496,84 @@ void main() {
     });
   });
 
+  group('a book read again from its start (#1524)', () {
+    late ReadingPositions positions;
+    setUp(() => positions = ReadingPositions(dir.path));
+
+    Future<EpubLocation> leftInTwo(WidgetTester tester, String path) async {
+      final two = readEpub(path, p.join(dir.path, 'probe')).chapters[1];
+      final place = EpubLocation(chapter: two.file, line: 60);
+      await tester.runAsync(
+        () => positions.write('novel.epub', place, progress: 0.6),
+      );
+      return place;
+    }
+
+    testWidgets('goes to its start, and the place moved to is not written', (
+      tester,
+    ) async {
+      final path = twoChapters();
+      await leftInTwo(tester, path);
+      await pump(tester, path, positions: positions);
+      // Moved, and not at rest yet when the book is started over.
+      tester
+          .state<MarkdownReadViewState>(find.byType(MarkdownReadView))
+          .jumpToLine(100);
+      await tester.pump();
+      await tester.runAsync(() => positions.startOver('novel.epub'));
+      await tester.pumpAndSettle();
+      expect(find.text('Chapter one'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpWidget(const SizedBox());
+      expect(await tester.runAsync(() => positions.read('novel.epub')), isNull);
+    });
+
+    testWidgets('out of sight, it is at its start when it is seen again', (
+      tester,
+    ) async {
+      final path = twoChapters();
+      await leftInTwo(tester, path);
+      final hidden = ValueNotifier(false);
+      addTearDown(hidden.dispose);
+      await tester.runAsync(() async {
+        await tester.pumpWidget(
+          ValueListenableBuilder(
+            valueListenable: hidden,
+            child: pane(path, positions: positions),
+            builder: (context, hide, child) => Offstage(
+              offstage: hide,
+              child: TickerMode(enabled: !hide, child: child!),
+            ),
+          ),
+        );
+        final state = tester.state<EpubPaneState>(find.byType(EpubPane));
+        for (var i = 0; i < 250 && state.document == null; i++) {
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        }
+      });
+      await tester.pumpAndSettle();
+      expect(find.text('Chapter one'), findsNothing);
+      hidden.value = true;
+      await tester.pumpAndSettle();
+      await tester.runAsync(() => positions.startOver('novel.epub'));
+      await tester.pumpAndSettle();
+      hidden.value = false;
+      await tester.pumpAndSettle();
+      expect(find.text('Chapter one'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets("another book's start moves nothing", (tester) async {
+      final path = twoChapters();
+      await leftInTwo(tester, path);
+      await pump(tester, path, positions: positions);
+      await tester.runAsync(() => positions.startOver('other.epub'));
+      await tester.pumpAndSettle();
+      expect(find.text('Chapter one'), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
+  });
+
   group('a book opened from outside a library', () {
     late OutsideBooks books;
     late OutsidePlace place;

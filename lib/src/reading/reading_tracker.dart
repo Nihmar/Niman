@@ -61,6 +61,15 @@ final class ReadingTracker {
     _placed = true;
   }
 
+  /// The document is read again from [start], null while it is being opened:
+  /// the place it was left at is no more, written down or not.
+  void startedOver(BookLocation? start) {
+    _timer?.cancel();
+    _unsaved = null;
+    _unsavedProgress = null;
+    _saved = start;
+  }
+
   /// The reader is at [here].
   void moved(BookLocation here, {double? progress}) {
     if (!_placed || _key == null) return;
