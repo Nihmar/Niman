@@ -547,8 +547,10 @@ void main() {
           ),
         );
         final state = tester.state<EpubPaneState>(find.byType(EpubPane));
-        for (var i = 0; i < 250 && state.document == null; i++) {
-          await Future<void>.delayed(const Duration(milliseconds: 20));
+        final until = DateTime.now().add(const Duration(seconds: 30));
+        while (state.document == null) {
+          if (DateTime.now().isAfter(until)) fail('the book never opened');
+          await Future<void>.delayed(Duration.zero);
         }
       });
       await tester.pumpAndSettle();
