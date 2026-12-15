@@ -14,6 +14,8 @@ final class ComicInfo {
     this.title,
     this.series,
     this.number,
+    this.writer,
+    this.languageIso,
     this.manga = ComicManga.unknown,
     this.format,
     this.doublePages = const {},
@@ -35,6 +37,8 @@ final class ComicInfo {
       title: text('title'),
       series: text('series'),
       number: text('number'),
+      writer: text('writer'),
+      languageIso: text('languageIso'),
       manga: ComicManga.parse(text('manga')),
       format: text('format'),
       doublePages: pages(json['doublePages']),
@@ -74,6 +78,8 @@ final class ComicInfo {
       title: field('Title'),
       series: field('Series'),
       number: field('Number'),
+      writer: field('Writer'),
+      languageIso: field('LanguageISO'),
       manga: ComicManga.parse(field('Manga')),
       format: field('Format'),
       doublePages: doublePages,
@@ -89,6 +95,12 @@ final class ComicInfo {
 
   /// `Number`, as written: an issue can be `12.5` or `Annual 1`.
   final String? number;
+
+  /// `Writer`: the people who wrote it, separated by commas.
+  final String? writer;
+
+  /// `LanguageISO`: the language it is written in, `en`.
+  final String? languageIso;
 
   /// `Manga`.
   final ComicManga manga;
@@ -107,6 +119,8 @@ final class ComicInfo {
     'title': ?title,
     'series': ?series,
     'number': ?number,
+    'writer': ?writer,
+    'languageIso': ?languageIso,
     'manga': manga.name,
     'format': ?format,
     if (doublePages.isNotEmpty) 'doublePages': doublePages.toList()..sort(),
@@ -119,6 +133,8 @@ final class ComicInfo {
       other.title == title &&
       other.series == series &&
       other.number == number &&
+      other.writer == writer &&
+      other.languageIso == languageIso &&
       other.manga == manga &&
       other.format == format &&
       _sameSet(other.doublePages, doublePages) &&
@@ -129,6 +145,8 @@ final class ComicInfo {
     title,
     series,
     number,
+    writer,
+    languageIso,
     manga,
     format,
     Object.hashAllUnordered(doublePages),
