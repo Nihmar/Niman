@@ -63,32 +63,38 @@ final class _ShelfFiltersSheetState extends State<ShelfFiltersSheet> {
       authors: widget.controls.authors,
       series: widget.controls.series,
     );
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Text(AppStrings.shelfFilters, style: theme.textTheme.titleMedium),
-              TextButton(
-                key: const Key('shelf-clear-filters'),
-                onPressed: _filter.isNone
-                    ? null
-                    : () => _onFilter(ShelfFilter.none),
-                child: Text(AppStrings.shelfClearFilters),
-              ),
-            ],
-          ),
-          _Heading(AppStrings.shelfKind),
-          ShelfKindChips(controls: controls),
-          const SizedBox(height: 12),
-          ShelfExtraChips(controls: controls, dividers: false),
-          _Heading(AppStrings.shelfSort),
-          ShelfSortMenu(controls: controls),
-        ],
+    return SizedBox(
+      width: double.infinity,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(
+                  AppStrings.shelfFilters,
+                  style: theme.textTheme.titleMedium,
+                ),
+                TextButton(
+                  key: const Key('shelf-clear-filters'),
+                  onPressed: _filter.isNone
+                      ? null
+                      : () => _onFilter(ShelfFilter.none),
+                  child: Text(AppStrings.shelfClearFilters),
+                ),
+              ],
+            ),
+            _Heading(AppStrings.shelfKind),
+            ShelfKindChips(controls: controls),
+            const SizedBox(height: 12),
+            ShelfExtraChips(controls: controls, dividers: false),
+            _Heading(AppStrings.shelfSort),
+            ShelfSortMenu(controls: controls),
+          ],
+        ),
       ),
     );
   }

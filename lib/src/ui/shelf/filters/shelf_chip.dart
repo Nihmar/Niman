@@ -61,8 +61,10 @@ final class ShelfChip extends StatelessWidget {
             Flexible(
               child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
             ),
-            if (menu && onClear == null)
+            if (menu && onClear == null) ...[
+              const SizedBox(width: 2),
               const Icon(Icons.arrow_drop_down, size: 18),
+            ],
           ],
         ),
       ),
