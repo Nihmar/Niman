@@ -24,6 +24,7 @@ import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/settings_tab.dart';
 import 'package:niman/src/ui/shelf/download_notices.dart';
+import 'package:niman/src/ui/shelf/shelf_back.dart';
 import 'package:niman/src/ui/shelf/shelf_view.dart';
 import 'package:niman/src/ui/shell_fab.dart';
 import 'package:niman/src/ui/shell_files_pane.dart';
@@ -232,6 +233,11 @@ final class ShellTabBodies {
     for (final tab in ShellTab.values) bodyFor(tab, controller),
   ];
 
+  final ShelfBack _shelfBack = ShelfBack();
+
+  /// Offers Back to the tab on screen; true when it closed something.
+  bool tabTakesBack() => nav.tab == ShellTab.shelf && _shelfBack.take();
+
   /// The body for [tab], or a placeholder until its first visit (lazy so
   /// opening a library does not inflate all five tabs up front).
   Widget bodyFor(ShellTab tab, LibrarySession controller) {
@@ -266,6 +272,7 @@ final class ShellTabBodies {
       ShellTab.shelf => ShelfView(
         session: controller,
         openFile: openSearchNote,
+        back: _shelfBack,
       ),
       ShellTab.settings => SettingsTab(
         // A palette pick opens the tab where it points, once (#229).

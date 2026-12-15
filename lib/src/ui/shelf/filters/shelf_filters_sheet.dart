@@ -68,7 +68,7 @@ final class _ShelfFiltersSheetState extends State<ShelfFiltersSheet> {
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Wrap(
               alignment: WrapAlignment.spaceBetween,
@@ -92,7 +92,10 @@ final class _ShelfFiltersSheetState extends State<ShelfFiltersSheet> {
             const SizedBox(height: 12),
             ShelfExtraChips(controls: controls, dividers: false),
             _Heading(AppStrings.shelfSort),
-            ShelfSortMenu(controls: controls),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: ShelfSortMenu(controls: controls),
+            ),
           ],
         ),
       ),

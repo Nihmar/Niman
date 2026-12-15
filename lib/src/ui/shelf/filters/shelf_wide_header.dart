@@ -42,12 +42,7 @@ final class ShelfWideHeader extends StatelessWidget {
                   children: [
                     Expanded(child: title),
                     const SizedBox(width: 16),
-                    Flexible(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 280),
-                        child: search,
-                      ),
-                    ),
+                    SizedBox(width: 280, child: search),
                     const SizedBox(width: 8),
                     sort,
                   ],
