@@ -44,10 +44,13 @@ final class VerdictNotes {
   /// [FileVerdict.none] when it has none.
   Future<FileVerdict> read(String path) async {
     final notes = await companions.of(path);
-    if (notes.isEmpty) return FileVerdict.none;
-    final text = normalizedLineEndings(
-      await companions.ops.readNote(notes.first),
-    );
+    return notes.isEmpty ? FileVerdict.none : await readIn(notes.first);
+  }
+
+  /// What the companion note at [note], library-relative, says: for a caller
+  /// that has the file's companions already (`CompanionNotes.of`).
+  Future<FileVerdict> readIn(String note) async {
+    final text = normalizedLineEndings(await companions.ops.readNote(note));
     return await Isolate.run(() => FileVerdict.parse(text));
   }
 
