@@ -58,6 +58,8 @@ final class ShelfBookSliver extends StatelessWidget {
               columns;
           // Two rows from the end is early enough for the page to come first.
           final near = items.length - columns * 2;
+          // Where each book is, made once for all the tiles that ask.
+          Map<String, int>? places;
           return SliverGrid(
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: columns,
@@ -83,8 +85,9 @@ final class ShelfBookSliver extends StatelessWidget {
               childCount: items.length,
               findChildIndexCallback: (key) {
                 if (key is! ValueKey<String>) return null;
-                final at = items.indexWhere((e) => e.book.path == key.value);
-                return at < 0 ? null : at;
+                return (places ??= {
+                  for (final (i, item) in items.indexed) item.book.path: i,
+                })[key.value];
               },
             ),
           );

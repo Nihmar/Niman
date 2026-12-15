@@ -54,7 +54,7 @@ void main() {
     expect(find.text('Bob'), findsNothing);
   });
 
-  testWidgets('the badge is the file\'s own extension, upper-cased', (
+  testWidgets("the badge is the file's own extension, upper-cased", (
     tester,
   ) async {
     await tester.pumpWidget(_app(fakeShelfItem(1, kind: BookKind.pdf)));
