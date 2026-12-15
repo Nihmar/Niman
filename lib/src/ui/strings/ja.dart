@@ -5659,7 +5659,7 @@ final class JapaneseStrings extends Strings {
   @override
   String get shelfAll => 'すべて';
   @override
-  String get shelfFound => '検出済み';
+  String get shelfFound => '見つかった本';
   @override
   String get shelfUnread => '未読';
   @override
