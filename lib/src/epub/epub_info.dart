@@ -5,6 +5,7 @@
 library;
 
 import 'package:meta/meta.dart';
+import 'package:niman/src/epub/epub_creator.dart';
 import 'package:xml/xml.dart';
 
 /// A book's metadata, as its package document gives it.
@@ -14,6 +15,7 @@ final class EpubInfo {
   const new({
     this.title,
     this.authors = const [],
+    this.creators = const [],
     this.language,
     this.publisher,
     this.published,
@@ -32,6 +34,9 @@ final class EpubInfo {
 
   /// Every `dc:creator`, in order.
   final List<String> authors;
+
+  /// The same creators with how each is filed and the part each had.
+  final List<EpubCreator> creators;
 
   /// `dc:language`.
   final String? language;
@@ -97,6 +102,7 @@ EpubInfo epubInfoOf(XmlDocument opf, String? Function(String id) pathOf) {
   return EpubInfo(
     title: first('title'),
     authors: all('creator'),
+    creators: _creators(metadata, metas),
     language: first('language'),
     publisher: first('publisher'),
     published: first('date'),
@@ -112,6 +118,41 @@ EpubInfo epubInfoOf(XmlDocument opf, String? Function(String id) pathOf) {
     rights: first('rights'),
     cover: _cover(opf, metas, pathOf),
   );
+}
+
+/// Every `dc:creator` with its filing and its role: EPUB 2 writes them as
+/// attributes (`opf:file-as`, `opf:role`), EPUB 3 as `<meta refines>`.
+List<EpubCreator> _creators(XmlElement metadata, List<XmlElement> metas) {
+  String? refined(String? id, String property) => id == null
+      ? null
+      : metas
+            .where(
+              (meta) =>
+                  meta.getAttribute('refines') == '#$id' &&
+                  meta.getAttribute('property') == property,
+            )
+            .map((meta) => _clean(meta.innerText))
+            .where((text) => text.isNotEmpty)
+            .firstOrNull;
+  String? attribute(XmlElement element, String local) => element.attributes
+      .where((attribute) => attribute.name.local == local)
+      .map((attribute) => _clean(attribute.value))
+      .where((text) => text.isNotEmpty)
+      .firstOrNull;
+  return [
+    for (final element in metadata.descendantElements)
+      if (element.localName == 'creator')
+        if (_clean(element.innerText) case final name when name.isNotEmpty)
+          EpubCreator(
+            name,
+            fileAs:
+                attribute(element, 'file-as') ??
+                refined(element.getAttribute('id'), 'file-as'),
+            role:
+                attribute(element, 'role') ??
+                refined(element.getAttribute('id'), 'role'),
+          ),
+  ];
 }
 
 /// The book's own identifier: the one the package names as unique, else
