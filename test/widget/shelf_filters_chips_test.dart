@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/shelf/book_kind.dart';
 import 'package:niman/src/shelf/grid/shelf_filter.dart';
-import 'package:niman/src/shelf/grid/shelf_origin.dart';
 import 'package:niman/src/shelf/grid/shelf_name.dart';
+import 'package:niman/src/shelf/grid/shelf_origin.dart';
 import 'package:niman/src/shelf/grid/shelf_read_state.dart';
 import 'package:niman/src/shelf/grid/shelf_sort.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -88,7 +88,7 @@ void main() {
       );
       expect(
         tester.getSemantics(_key('shelf-state-read')),
-        containsSemantics(
+        isSemantics(
           label: 'Read \u00B7 4',
           isButton: true,
           hasSelectedState: true,
@@ -97,7 +97,7 @@ void main() {
       );
       expect(
         tester.getSemantics(_key('shelf-state-unread')),
-        containsSemantics(hasSelectedState: true, isSelected: false),
+        isSemantics(hasSelectedState: true, isSelected: false),
       );
       handle.dispose();
     }, variant: shelfPointer);

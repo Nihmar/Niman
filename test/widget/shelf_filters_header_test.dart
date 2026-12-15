@@ -21,40 +21,37 @@ const _landscape = Size(1194, 834);
 Finder _key(String key) => find.byKey(Key(key));
 
 final class _Page {
-  _Page(
+  new(
     this.tester, {
     ShelfFilter filter = ShelfFilter.none,
     this.back,
-    bool tickers = true,
-    bool onCatalogs = true,
-    bool catalogsOn = true,
+    this.tickers = true,
+    this.onCatalogs = true,
+    this.catalogsOn = true,
   }) : filter = ValueNotifier(filter),
        sort = ValueNotifier(ShelfSort.lastRead),
-       log = ShelfHeaderLog(),
-       _tickers = tickers,
-       _onCatalogs = onCatalogs,
-       _catalogsOn = catalogsOn;
+       log = ShelfHeaderLog();
 
   final WidgetTester tester;
   final ValueNotifier<ShelfFilter> filter;
   final ValueNotifier<ShelfSort> sort;
   final ShelfHeaderLog log;
   final ShelfBack? back;
-  final bool _tickers;
-  final bool _onCatalogs;
-  final bool _catalogsOn;
+  final bool tickers;
+  final bool onCatalogs;
+  final bool catalogsOn;
 
   Future<void> open(Size size, {double textScale = 1}) => pumpShelfFilters(
     tester,
     TickerMode(
-      enabled: _tickers,
+      enabled: tickers,
       child: ShelfHeaderHost(
         filter: filter,
         sort: sort,
         log: log,
         back: back,
-        onCatalogs: _onCatalogs,
-        catalogsOn: _catalogsOn,
+        onCatalogs: onCatalogs,
+        catalogsOn: catalogsOn,
       ),
     ),
     size: size,
@@ -462,7 +459,7 @@ void main() {
     testWidgets('the state, which the row shows, is not a hidden filter', (
       tester,
     ) async {
-      final page = _Page(tester, filter: const ShelfFilter(reviewed: false));
+      final page = _Page(tester);
       await page.open(_phone);
       await page.tap('shelf-state-read');
       expect(
