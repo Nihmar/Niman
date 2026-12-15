@@ -74,6 +74,8 @@ the covers, and `want()`, which the Shelf calls when it is opened.
   is tried again after 30 seconds, then a minute, up to half an hour.
 - The queue stops with the library, at once. The file in hand is let go of when
   its read ends, and what it said is not written.
+- A write already begun is waited for: the Shelf's writes run beside the
+  indexer's (`Indexer.beside`), so the index never closes in the middle of one.
 
 | Kind | What is read |
 |---|---|

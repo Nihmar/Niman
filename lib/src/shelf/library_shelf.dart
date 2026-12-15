@@ -16,6 +16,15 @@ import 'package:niman/src/shelf/shelf_book_queue.dart';
 import 'package:niman/src/shelf/shelf_book_store.dart';
 import 'package:niman/src/shelf/shelf_timer.dart';
 
+/// What the Shelf is given of a library's index: the index, what runs a write
+/// for the index to wait for it before it closes, and the signal of its
+/// writes.
+typedef ShelfIndex = ({
+  GeneratedDatabase index,
+  ShelfBookWrites beside,
+  Stream<void> changes,
+});
+
 /// The Shelf's side of one library.
 ///
 /// Made with the library's session over its index, and gone with it
@@ -26,13 +35,16 @@ final class LibraryShelf {
   /// The Shelf of the library at [root] over its index `_db`.
   ///
   /// `indexChanges` fires on every write of the index, which is how the books
-  /// of a library that changed are found. `read` reads one book file,
+  /// of a library that changed are found. `_beside` runs every write of the
+  /// Shelf's, for the index to wait for it before it closes
+  /// (`Indexer.beside`). `read` reads one book file,
   /// `holds` is where the files it opens are told to the views that rename
   /// or delete files, and `_timer` is how it waits.
   new({
     required this.root,
     required this._db,
     required Stream<void> indexChanges,
+    this._beside = ShelfBookQueue.alone,
     ShelfBookRead read = readBookFile,
     FileHolds? holds,
     BookCovers? covers,
@@ -42,6 +54,7 @@ final class LibraryShelf {
     queries = ShelfBookQueries(_db);
     _queue = ShelfBookQueue(
       store: ShelfBookStore(_db),
+      beside: _beside,
       root: root,
       read: read,
       holds: holds,
@@ -70,6 +83,7 @@ final class LibraryShelf {
   final BookCovers covers;
 
   final GeneratedDatabase _db;
+  final ShelfBookWrites _beside;
   final ShelfTimer _timer;
   late final ShelfBookQueue _queue;
   late final StreamSubscription<void> _index;
@@ -97,7 +111,7 @@ final class LibraryShelf {
 
   Future<void> _want() async {
     try {
-      await ensureShelfBooks(_db);
+      await _beside(() => ensureShelfBooks(_db));
     } on Object catch (error) {
       // Asked again, it tries again.
       _wanting = null;

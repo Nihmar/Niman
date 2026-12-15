@@ -11,7 +11,6 @@ import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/core/welcome.dart';
 import 'package:niman/src/db/app_database.dart';
-import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
 import 'package:niman/src/opds/library_books.dart';
 import 'package:niman/src/shelf/library_shelf.dart';
@@ -84,14 +83,14 @@ final class OpenLibrarySettings {
 
   /// Reads the settings of the library at [abs] from here on, and returns
   /// their reader; [opening] is false for a rebuild of the index, which is
-  /// not an open. `shelf` is the library's index and the signal of its writes,
-  /// for the books of the Shelf (#1522); without it the library has none.
+  /// not an open. [shelf] is the library's index for the books of the
+  /// Shelf (#1522); without it the library has none.
   Future<LibraryConfigRepo> attach(
     String abs,
     AppDatabase appDb, {
     required bool opening,
     Future<void> Function(String root, List<String> files) wrote = _told,
-    ({IndexDatabase index, Stream<void> changes})? shelf,
+    ShelfIndex? shelf,
   }) async {
     // Whether this open is a library being created: a folder with no
     // settings file, asked before the seed below can write one (#1109). A
@@ -129,7 +128,12 @@ final class OpenLibrarySettings {
     _shelf?.dispose();
     _shelf = shelf == null
         ? null
-        : LibraryShelf(root: abs, db: shelf.index, indexChanges: shelf.changes);
+        : LibraryShelf(
+            root: abs,
+            db: shelf.index,
+            beside: shelf.beside,
+            indexChanges: shelf.changes,
+          );
     _catalogs?.close();
     final catalogs = _catalogs = CatalogService(
       libraryPath: abs,

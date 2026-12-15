@@ -81,7 +81,13 @@ lines or when responsibilities mix.
   one scheduled after the last ended — ten times its duration at least,
   five minutes at least, three times that while the watch is healthy — and
   none while the app is in the background or hidden. A watch that restarts
-  (`missedChanges`) and the manual rescan ask for a walk at once. The
+  (`missedChanges`) and the manual rescan ask for a walk at once. A
+  library that closes ends the walk first: `Indexer.close`
+  (`db/index_work.dart`) stops it, and the pass that makes the stems again,
+  between two steps, lets the writes already asked for be made, and only
+  then does `LibraryIndexFiles.close` close the database — after ten seconds
+  at most, for a step that is that long. The next open goes on from what the
+  walk had written. The
   watcher's batches run through `WatchBatchQueue` — one in flight, the ones
   that arrive meanwhile merged into one (#1062). A move the OS paired with
   its destination is those two paths; only a move with no known destination

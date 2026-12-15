@@ -26,6 +26,10 @@ import 'package:niman/src/shelf/shelf_book_store.dart';
 import 'package:niman/src/shelf/shelf_timer.dart';
 import 'package:path/path.dart' as p;
 
+/// Runs a write of the Shelf's on the index, which is not closed before it
+/// has ended; does nothing once the index is closing.
+typedef ShelfBookWrites = Future<void> Function(Future<void> Function() write);
+
 /// Reads the books of one library into [store].
 final class ShelfBookQueue {
   /// A queue over [store] for the library at [root] (absolute), reading with
@@ -38,6 +42,7 @@ final class ShelfBookQueue {
     required this.store,
     required this.root,
     this.read = readBookFile,
+    this.beside = alone,
     FileHolds? holds,
     this.settle = const Duration(seconds: 2),
     this.retryAfter = const Duration(seconds: 30),
@@ -53,6 +58,12 @@ final class ShelfBookQueue {
 
   /// The library's root, absolute.
   final String root;
+
+  /// Runs the writes.
+  final ShelfBookWrites beside;
+
+  /// Runs a write on an index that no one closes under it.
+  static Future<void> alone(Future<void> Function() write) => write();
 
   /// Reads one file.
   final ShelfBookRead read;
@@ -252,7 +263,8 @@ final class ShelfBookQueue {
   /// queue. True when a row was written.
   Future<bool> _record(ShelfBookJob job, Future<bool> Function() write) async {
     try {
-      final written = await write();
+      var written = false;
+      await beside(() async => written = await write());
       if (written && !_stopped) onWritten?.call();
       return written;
     } on Object catch (error) {
