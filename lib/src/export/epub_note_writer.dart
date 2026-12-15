@@ -177,6 +177,26 @@ Future<NoteEpubWritten> _write(
   NoteEpubJob job,
   bool Function() isCancelled,
 ) async {
+  final drawn = await writeNoteEpubFile(job, isCancelled);
+  final bytes = await File(job.file).readAsBytes();
+  return NoteEpubWritten(
+    TransferableTypedData.fromList(<Uint8List>[bytes]),
+    formulas: drawn.formulas,
+    sources: drawn.sources,
+  );
+}
+
+/// Writes [job]'s container to its `file`, on the isolate that calls this,
+/// and says what the page did with the formulas.
+///
+/// What [writeNoteEpub] does on its own isolate, and a run that already is
+/// on one — the conversion of many notes — calls directly rather than
+/// spawning another. [isCancelled] is asked between the stages; a stop
+/// throws [EpubExportCancelled], and the file is left as far as it got.
+Future<({int formulas, int sources})> writeNoteEpubFile(
+  NoteEpubJob job,
+  bool Function() isCancelled,
+) async {
   void check() {
     if (isCancelled()) throw const EpubExportCancelled();
   }
@@ -243,12 +263,7 @@ Future<NoteEpubWritten> _write(
     await book.close();
   }
   check();
-  final bytes = await File(job.file).readAsBytes();
-  return NoteEpubWritten(
-    TransferableTypedData.fromList(<Uint8List>[bytes]),
-    formulas: formulas,
-    sources: sources,
-  );
+  return (formulas: formulas, sources: sources);
 }
 
 /// How many times [needle] appears in [text]; a diagnostic count, not a
