@@ -33,7 +33,7 @@ final class ShelfBookTile extends StatelessWidget {
   static const double _titleFont = 13;
   static const double _authorFont = 12;
   static const double _lineHeight = 1.3;
-  static const double _starsPlace = 14;
+  static const double _starsPlace = 16;
   static const double _barHeight = 3;
 
   /// The height of a tile [width] wide, at the text scale of [context].
@@ -144,7 +144,7 @@ final class ShelfBookTile extends StatelessWidget {
                       child: rating == null
                           ? null
                           : Align(
-                              alignment: AlignmentDirectional.centerStart,
+                              alignment: AlignmentDirectional.topStart,
                               child: ShelfStars(stars: rating),
                             ),
                     ),

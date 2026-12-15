@@ -11,10 +11,10 @@ first, with a search, filters and an order; and it browses the catalogs and
 
 ## The tab starts hidden
 
-A library with no catalog has no use for a Shelf, so it starts hidden, as
-[Study](flashcards.md#study-the-decks) does. It is offered the first time a
-catalog is added: a note at the bottom says *The Shelf holds your catalogs
-and your books*, with **Show**. You can also show it any time from
+A library with no books and no catalog has no use for a Shelf, so it starts
+hidden, as [Study](flashcards.md#study-the-decks) does. It is offered once, when
+the library has its first book or a catalog is added: a note at the bottom says
+*The Shelf holds your catalogs and your books*, with **Show**. You can also show it any time from
 **Settings → Navigation**, and `Ctrl+8` or the palette's **Go to: Shelf**
 reach it while it is hidden.
 
@@ -27,7 +27,7 @@ It follows the **PDF, EPUB and comic readers** switch of
   page: **In the library**, and under **Catalogs** each catalog of the
   library with **Add catalog**. The tree steps aside, as it does for Home.
 - **On a phone, and on a tablet held upright**, there is no column: the
-  library's page is the tab, and a **Catalogs** button heads it. The button
+  library's page is the tab, with a **Catalogs** button in its title row. The button
   opens the list of catalogs (with **Add catalog**), and a catalog opens on a
   page of its own.
 
