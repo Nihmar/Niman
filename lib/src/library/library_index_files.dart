@@ -96,8 +96,8 @@ final class LibraryIndexFiles {
 
   /// [IndexDatabase.ensureRecentIndex], [IndexDatabase.ensureCreatedIndex],
   /// [IndexDatabase.ensureNameIndex], [IndexDatabase.ensurePinnedIndex],
-  /// [IndexDatabase.ensureTagCounts] and
-  /// [IndexDatabase.ensureStemTrigrams],
+  /// [IndexDatabase.ensureTagCounts], [IndexDatabase.ensureStemTrigrams] and
+  /// [IndexDatabase.ensureShelfBooks],
   /// logged rather than thrown: their readers answer without them, only
   /// slower.
   Future<void> ensureDerived(IndexDatabase db) async {
@@ -109,13 +109,14 @@ final class LibraryIndexFiles {
       await db.ensurePinnedIndex();
       await db.ensureTagCounts();
       await db.ensureStemTrigrams();
+      await db.ensureShelfBooks();
       _log.debug(
-        'notes_recent, tag counts and name trigrams ready in '
+        'notes_recent, tag counts, name trigrams and books ready in '
         '${clock.elapsedMilliseconds} ms',
       );
     } on Object catch (error) {
       _log.warning(
-        'notes_recent, tag counts or name trigrams not built: $error',
+        'notes_recent, tag counts, name trigrams or books not built: $error',
       );
     }
   }
