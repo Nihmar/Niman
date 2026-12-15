@@ -82,7 +82,10 @@ void main() {
         await shelfKey(tester);
         expect(find.byKey(const Key('shelf-view')), findsOneWidget);
         expect(find.byKey(const Key('shelf-column')), findsOneWidget);
-        expect(find.byKey(const Key('shelf-library-page')), findsOneWidget);
+        expect(
+          find.byKey(const PageStorageKey<String>('shelf-library-page')),
+          findsOneWidget,
+        );
         expect(find.byKey(const Key('rail-shelf')), findsNothing);
 
         await offer(tester);
@@ -143,7 +146,10 @@ void main() {
       await settle(tester);
       await tester.tap(find.byKey(const Key('rail-shelf')));
       await settle(tester);
-      expect(find.byKey(const Key('shelf-library-page')), findsOneWidget);
+      expect(
+        find.byKey(const PageStorageKey<String>('shelf-library-page')),
+        findsOneWidget,
+      );
       expect(find.byKey(const Key('shelf-column')), findsNothing);
       expect(find.byKey(const Key('shelf-catalogs-button')), findsOneWidget);
     }, variant: tabletPlatform);
@@ -254,7 +260,10 @@ void main() {
 
       await tester.tap(find.byKey(const Key('tab-shelf')));
       await settle(tester);
-      expect(find.byKey(const Key('shelf-library-page')), findsOneWidget);
+      expect(
+        find.byKey(const PageStorageKey<String>('shelf-library-page')),
+        findsOneWidget,
+      );
       expect(find.byKey(const Key('shelf-column')), findsNothing);
       expect(
         find.descendant(

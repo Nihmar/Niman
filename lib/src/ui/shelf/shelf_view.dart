@@ -13,6 +13,7 @@ import 'package:niman/src/ui/shelf/catalog_downloads.dart';
 import 'package:niman/src/ui/shelf/catalog_feeds.dart';
 import 'package:niman/src/ui/shelf/catalog_probe_fn.dart';
 import 'package:niman/src/ui/shelf/catalog_thumbnail.dart';
+import 'package:niman/src/ui/shelf/grid/shelf_grid_controller.dart';
 import 'package:niman/src/ui/shelf/library_catalog_downloads.dart';
 import 'package:niman/src/ui/shelf/online_comic_screen.dart';
 import 'package:niman/src/ui/shelf/shelf_catalogs.dart';
@@ -23,6 +24,12 @@ import 'package:niman/src/ui/shelf/shelf_library_page.dart';
 import 'package:niman/src/ui/shelf/shelf_routes.dart';
 import 'package:niman/src/ui/shelf/shelf_shape.dart';
 import 'package:niman/src/ui/strings.dart';
+
+/// Builds what heads the library's page, with the controller of its grid.
+typedef ShelfHeaderBuilder = Widget Function(
+  BuildContext context,
+  ShelfGridController controller,
+);
 
 /// The Shelf (#1523): the library's books, and the library's OPDS catalogs.
 ///
@@ -46,9 +53,10 @@ final class ShelfView extends StatefulWidget {
     required this.openFile,
     this.opener = openCatalogFeeds,
     this.probe,
-    this.reading = readShelfReading,
     this.downloads,
     this.thumbnail,
+    this.grid,
+    this.headerBuilder,
     super.key,
   });
 
@@ -64,15 +72,20 @@ final class ShelfView extends StatefulWidget {
   /// What tries a catalog's address, when it is not the service's own.
   final CatalogProbeFn? probe;
 
-  /// Reads the files being read, for the **Reading** row.
-  final ShelfReadingLoader reading;
-
   /// Makes what answers the rows about downloads, given the library's
   /// catalogs and what opens a book; the library's engine's when null.
   final CatalogDownloadsFactory? downloads;
 
   /// Draws a thumbnail; the library's when null.
   final CatalogThumbnailBuilder? thumbnail;
+
+  /// What answers for the library's books; the library's own when null.
+  final ShelfGridSourceFn? grid;
+
+  /// What heads the library's page, given the grid's controller: the filter
+  /// bar and the title. It scrolls with the page, under the **Catalogs**
+  /// button when there is one.
+  final ShelfHeaderBuilder? headerBuilder;
 
   @override
   State<ShelfView> createState() => _ShelfViewState();
@@ -87,6 +100,7 @@ final class _ShelfViewState extends State<ShelfView> {
   );
   final ShelfRoutes _routes = ShelfRoutes();
   late final ShelfLibraryBooks _books;
+  late final ShelfGridController _grid;
   late final CatalogDownloads _downloads = (widget.downloads ?? _engine)(
     _catalogs,
     _open,
@@ -100,10 +114,15 @@ final class _ShelfViewState extends State<ShelfView> {
   void initState() {
     super.initState();
     _books = ShelfLibraryBooks(widget.session);
+    _grid = ShelfGridController(
+      source: widget.grid ?? _books.grid,
+      changed: _books,
+    );
   }
 
   @override
   void dispose() {
+    _grid.dispose();
     _books.dispose();
     if (_downloads case final ChangeNotifier notifier) notifier.dispose();
     _catalogs.dispose();
@@ -220,6 +239,17 @@ final class _ShelfViewState extends State<ShelfView> {
     ),
   );
 
+  /// The page's header: the **Catalogs** button, and what the builder makes.
+  Widget? _header(BuildContext context, {required bool button}) {
+    final built = widget.headerBuilder?.call(context, _grid);
+    if (!button) return built;
+    if (built == null) return _catalogsButton();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [_catalogsButton(), built],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -232,13 +262,10 @@ final class _ShelfViewState extends State<ShelfView> {
             : null;
         final page = selected == null
             ? ShelfLibraryPage(
-                root: widget.session.root,
+                controller: _grid,
                 onOpen: widget.openFile,
-                loader: widget.reading,
-                bookLoader: _books.byPaths,
-                booksChanged: _books,
                 covers: _books.cover,
-                header: !column && catalogsOn ? _catalogsButton() : null,
+                header: _header(context, button: !column && catalogsOn),
               )
             : CatalogBrowser(
                 key: ValueKey(selected.id),

@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/shelf/covers/cover_request.dart';
+import 'package:niman/src/shelf/grid/shelf_grid_source.dart';
 import 'package:niman/src/shelf/library_shelf.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
 
@@ -30,13 +31,13 @@ final class ShelfLibraryBooks extends ChangeNotifier {
   LibraryShelf? _shelf;
   bool _disposed = false;
 
-  /// The books at library-relative [paths], by path; those the index does not
-  /// know are left out, and all of them are while no library is open.
-  Future<Map<String, ShelfBook>> byPaths(Iterable<String> paths) async {
+  /// What the grid asks for the library's books: null while no library is
+  /// open, otherwise the library's, once it can answer.
+  Future<ShelfGridSource?> grid() async {
     final shelf = _shelf;
-    if (shelf == null) return const {};
+    if (shelf == null) return null;
     await shelf.want();
-    return await shelf.queries.byPaths(paths);
+    return shelf.grid;
   }
 
   /// Asks for the cover of [book].
