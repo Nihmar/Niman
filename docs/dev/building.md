@@ -95,6 +95,23 @@ app's own Kotlin exists at `minSdk` (the `NewApi` and `InlinedApi` lint
 checks only). Locally: the same commands, with `gradlew.bat` on Windows
 and `JAVA_HOME` set (Android Studio's `jbr` will do).
 
+That job keeps what Gradle downloads between runs, under a key made of
+everything that decides the downloads: the Flutter version, the Android
+plugins with the versions pub resolved, the Gradle files and `check.yml`
+itself, which names the tasks. On an exact match both tasks run with
+`--offline`, so no repository is asked for anything. Gradle does not install
+SDK packages offline either, so the cache carries the list of the ones its
+run ended with, and the missing ones are installed first. Anything else
+starts from the latest cache of the same Flutter, downloads what is missing
+and saves a cache of its own. A run that fails while downloading saves what
+it got too, as a `partial` cache: run the job again and it goes on from
+there. If an offline run says `No cached version
+available for offline mode`, something that decides the downloads is
+missing from the key: add it there, do not drop `--offline`. Without the
+flag Gradle asks again, after a day, for every file a repository once said
+it does not have, and one `429 Too Many Requests` from Maven Central fails
+the build.
+
 The third, `macos` (on `macos-26`), builds the OCR engine the app bundles,
 runs the suite on a Mac (the live OCR case against that engine), builds the
 beta app in debug mode, and runs `app_boot` and `sync_e2e` with `-d macos`.
