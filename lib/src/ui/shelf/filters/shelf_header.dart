@@ -6,6 +6,7 @@ import 'package:niman/src/shelf/grid/shelf_sort.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_compact_header.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_controls.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_wide_header.dart';
+import 'package:niman/src/ui/shelf/shelf_back.dart';
 import 'package:niman/src/ui/shelf/shelf_shape.dart';
 
 /// The top of the library's page of the Shelf: its title, the search, the
@@ -35,6 +36,7 @@ final class ShelfHeader extends StatefulWidget {
     required this.authors,
     required this.series,
     this.onCatalogs,
+    this.back,
     super.key,
   });
 
@@ -62,6 +64,11 @@ final class ShelfHeader extends StatefulWidget {
   /// Opens the catalogs, where there is no column.
   final VoidCallback? onCatalogs;
 
+  /// Where the header offers to take the system's Back: while the search is
+  /// open it closes and empties it. Without one, the header's own pop
+  /// handler does, which is right only where no other one shares the route.
+  final ShelfBack? back;
+
   /// Finds the authors.
   final ShelfNameLoader authors;
 
@@ -76,11 +83,52 @@ final class _ShelfHeaderState extends State<ShelfHeader> {
   late bool _searching = widget.filter.text.isNotEmpty;
 
   @override
+  void initState() {
+    super.initState();
+    widget.back?.taker = _take;
+  }
+
+  @override
+  void dispose() {
+    _release(widget.back);
+    super.dispose();
+  }
+
+  void _release(ShelfBack? back) {
+    if (back != null && back.taker == _take) back.taker = null;
+  }
+
+  // Back on an open search does what its close button does.
+  bool _take() {
+    if (!_searching || ShelfShape.column(context) || !_shown) return false;
+    _close();
+    return true;
+  }
+
+  // A tab that is not the one shown stays mounted under a disabled
+  // [TickerMode]: its search must not hold the Back of the one that is.
+  bool get _shown => TickerMode.valuesOf(context).enabled;
+
+  void _close() {
+    if (widget.filter.text.isNotEmpty) {
+      widget.onFilter(widget.filter.copyWith(text: ''));
+    }
+    setState(() => _searching = false);
+  }
+
+  @override
   void didUpdateWidget(ShelfHeader oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.back != widget.back) {
+      _release(oldWidget.back);
+      widget.back?.taker = _take;
+    }
     // A text the filters hold is never hidden behind a closed search.
     if (widget.filter.text.isNotEmpty && !_searching) _searching = true;
   }
+
+  // The box has emptied the text itself.
+  void _closeBox() => setState(() => _searching = false);
 
   @override
   Widget build(BuildContext context) {
@@ -97,16 +145,18 @@ final class _ShelfHeaderState extends State<ShelfHeader> {
     );
     if (ShelfShape.column(context)) return ShelfWideHeader(controls: controls);
     return PopScope(
-      canPop: !_searching,
+      canPop: !_searching || !_shown,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) setState(() => _searching = false);
+        // The shell asks through [ShelfHeader.back] first; this is for a
+        // route with nobody else to ask.
+        if (!didPop && widget.back == null) _close();
       },
       child: ShelfCompactHeader(
         controls: controls,
         onCatalogs: widget.onCatalogs,
         searching: _searching,
         onSearch: () => setState(() => _searching = true),
-        onClose: () => setState(() => _searching = false),
+        onClose: _closeBox,
       ),
     );
   }

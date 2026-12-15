@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:niman/src/shelf/grid/shelf_name.dart';
 import 'package:niman/src/ui/device_shape.dart';
+import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_choice_row.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_controls.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -175,7 +176,8 @@ final class _ShelfNamePickerState extends State<ShelfNamePicker> {
             key: const Key('shelf-name-find'),
             controller: _find,
             focusNode: _focus,
-            autofocus: true,
+            // A thumb's keyboard would cover half the list unasked.
+            autofocus: pointerDense(theme),
             textInputAction: TextInputAction.search,
             onChanged: _typed,
             onSubmitted: _submitted,

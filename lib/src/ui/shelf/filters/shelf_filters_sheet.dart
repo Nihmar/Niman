@@ -68,14 +68,11 @@ final class _ShelfFiltersSheetState extends State<ShelfFiltersSheet> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Expanded(
-                child: Text(
-                  AppStrings.shelfFilters,
-                  style: theme.textTheme.titleMedium,
-                ),
-              ),
+              Text(AppStrings.shelfFilters, style: theme.textTheme.titleMedium),
               TextButton(
                 key: const Key('shelf-clear-filters'),
                 onPressed: _filter.isNone

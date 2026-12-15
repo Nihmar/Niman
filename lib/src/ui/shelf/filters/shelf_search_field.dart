@@ -47,7 +47,11 @@ final class _ShelfSearchFieldState extends State<ShelfSearchField> {
     super.didUpdateWidget(oldWidget);
     // What came back from what was typed is not an edit from outside: the
     // caret stays where the user has it.
-    if (widget.text == _sent || widget.text == _controller.text) return;
+    if (widget.text == _sent) return;
+    if (widget.text == _controller.text) {
+      _sent = widget.text;
+      return;
+    }
     _timer?.cancel();
     _sent = widget.text;
     _controller.value = TextEditingValue(
