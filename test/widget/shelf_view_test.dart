@@ -243,7 +243,7 @@ void main() {
   group('Read, from a page pushed over the shell', () {
     FakeCatalogDownloads? fake;
 
-    CatalogDownloadsFactory inLibrary() => (catalogs, open) {
+    CatalogDownloadsFactory inLibrary() => (catalogs, open, _) {
       fake = FakeCatalogDownloads()
         ..states['b0'] = const CatalogInLibrary('Libri/Zeno.epub')
         ..reads['b0'] = () => open('Libri/Zeno.epub');

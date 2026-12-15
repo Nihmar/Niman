@@ -19,6 +19,19 @@ String? opdsPlainText(XmlElement element) {
   } else {
     raw = element.innerText.replaceAll(_lineBreak, '\n');
   }
+  return _tidy(raw);
+}
+
+/// The text of a description an OPDS 2.0 feed gives as a string: HTML (an
+/// Open Library description is one) with its tags dropped, or plain text as
+/// it is. Paragraphs and line breaks stay as line breaks; null when nothing
+/// is left.
+String? opdsPlainTextOfString(String text) {
+  final looksHtml = RegExp(r'<\s*/?\s*[a-zA-Z]').hasMatch(text);
+  return _tidy(looksHtml ? _fromHtml(text) : text.replaceAll(_lineBreak, '\n'));
+}
+
+String? _tidy(String raw) {
   final lines = [
     for (final line in raw.split('\n')) line.replaceAll(_blanks, ' ').trim(),
   ];

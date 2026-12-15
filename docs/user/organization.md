@@ -1278,6 +1278,23 @@ device. There are no annotations or links to a page until **Add to
 library** copies it in — under its own name and extension — taking its
 place and its choices with it.
 
+### A comic read from a catalog
+
+A catalog that serves a comic **page by page** (Kavita, Komga and the other
+servers of OPDS-PSE; see [the Shelf](shelf.md#reading-a-comic-without-downloading-it))
+lets you read it without downloading the file. It reads on a screen of its
+own, over the app, as a comic opened from outside a library does: in the look
+kept on this device for those comics, with the same row, full screen and
+pages grid, and **Back** leaves full screen before it leaves the screen.
+Where you left it and the choices you made for it are kept on this device,
+under the catalog and the comic — not in the library, not synced. With none
+kept, it opens at the page the server says you read last.
+
+Nothing that needs a file or a note is there, as for a comic outside a
+library: no *Open in default app*, no link to a page, no annotating, no text
+recognition (the buttons stay in their place, greyed). **Download** the comic
+into the library and it has them all, opening where you were reading online.
+
 ## Converting a book into notes
 
 A book in EPUB is read in the note pane like a note, and it can also

@@ -17,7 +17,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:niman/src/comic/comic_session.dart';
+import 'package:niman/src/comic/comic_source.dart';
 import 'package:niman/src/comic/picture_size.dart';
 import 'package:niman/src/editor/note_column.dart';
 import 'package:niman/src/ui/comic_areas.dart';
@@ -46,7 +46,7 @@ final class ComicStreamView extends StatefulWidget {
   });
 
   /// The comic.
-  final ComicSession session;
+  final ComicSource session;
 
   /// The note column the pages are set in.
   final NoteColumn column;

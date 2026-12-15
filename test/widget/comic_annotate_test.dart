@@ -154,7 +154,7 @@ void main() {
       for (var i = 0; i < 250 && state.session == null && !state.failed; i++) {
         await Future<void>.delayed(const Duration(milliseconds: 20));
       }
-      if (measured) await state.session?.settled;
+      if (measured) await (state.session as ComicSession?)?.settled;
       // The marks are asked for as the pane opens.
       await Future<void>.delayed(const Duration(milliseconds: 20));
     });
@@ -745,7 +745,7 @@ void main() {
         for (var i = 0; i < 250 && state.session == null; i++) {
           await Future<void>.delayed(const Duration(milliseconds: 20));
         }
-        await state.session?.settled;
+        await (state.session as ComicSession?)?.settled;
       });
       await tester.pumpAndSettle();
       final state = tester.state<ComicPaneState>(find.byType(ComicPane));

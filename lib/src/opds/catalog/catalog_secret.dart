@@ -32,7 +32,9 @@ final class CatalogSecret {
     final fingerprint = json['fingerprint'];
     return CatalogSecret(
       origin: origin,
-      password: password is String && password.isNotEmpty ? password : null,
+      // An empty password is one that was given: a catalog may ask for the
+      // account with the password left blank.
+      password: password is String ? password : null,
       trustedFingerprint: fingerprint is String && fingerprint.isNotEmpty
           ? fingerprint
           : null,
@@ -42,7 +44,8 @@ final class CatalogSecret {
   /// The origin (`scheme://host[:port]`) the secret was given for.
   final String origin;
 
-  /// The account's password, or null when the catalog has none.
+  /// The account's password, or null when the device holds none. An empty
+  /// string is a password: one that was really given, empty.
   final String? password;
 
   /// The certificate (SHA-256) the user trusted for the host, or null.

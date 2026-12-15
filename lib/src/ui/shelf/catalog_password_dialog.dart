@@ -10,8 +10,8 @@ import 'package:niman/src/ui/strings.dart';
 
 /// Asks for the password of [catalog] (#1520): the library carries the
 /// catalog to another device, and the password stayed on the first. The
-/// password is tried before it is kept: it resolves to one the catalog took,
-/// or to null when the dialog is cancelled.
+/// password is tried before it is kept: it resolves to one the catalog took
+/// (an empty one is a password), or to null when the dialog is cancelled.
 Future<String?> showCatalogPasswordDialog(
   BuildContext context, {
   required CatalogService service,
@@ -64,8 +64,8 @@ final class _CatalogPasswordDialogState extends State<CatalogPasswordDialog> {
   }
 
   Future<void> _submit() async {
+    // A catalog may ask for the account with the password left blank.
     final password = _password.text;
-    if (password.isEmpty) return;
     setState(() {
       _trying = true;
       _problem = null;

@@ -14,9 +14,11 @@ sealed class CatalogRowState {
   ///
   /// An entry is offered as soon as one of its formats opens in Niman and
   /// is not protected: a book listed in an Adobe DRM edition and in a clean
-  /// one is the clean one's.
+  /// one is the clean one's. One with no file Niman opens that the catalog
+  /// serves page by page is read online (#1526), whatever its files are.
   static CatalogRowState of(OpdsEntry entry) {
     if (entry.openable.isNotEmpty) return const CatalogDownloadable();
+    if (entry.pageStream != null) return const CatalogOnlineOnly();
     return entry.isProtected
         ? const CatalogProtected()
         : const CatalogNoOpenFormat();
@@ -47,6 +49,13 @@ final class CatalogDownloading extends CatalogRowState {
 
   /// How much of it is there.
   final double? progress;
+}
+
+/// There is no file to download, but the catalog serves the pages one by
+/// one: **Read online** (#1526).
+final class CatalogOnlineOnly extends CatalogRowState {
+  /// See [CatalogRowState.new].
+  const new();
 }
 
 /// The only formats are protected by Adobe or LCP DRM: shown, never

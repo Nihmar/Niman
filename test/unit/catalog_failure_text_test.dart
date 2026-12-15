@@ -2,6 +2,7 @@
 // exception, and a book that did not come says what a page that did not load
 // does not.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/opds/catalog/catalog_probe_result.dart';
 import 'package:niman/src/opds/opds_failure.dart';
 import 'package:niman/src/ui/shelf/catalog_probe_text.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -19,6 +20,17 @@ void main() {
         AppStrings.catalogStorageFailed,
       );
     });
+
+    test(
+      'a catalog that signs in some other way is not asked for a password',
+      () {
+        final text = catalogFailureText(
+          const OpdsAuthFailure('a', unsupportedSignIn: true),
+        );
+        expect(text.message, AppStrings.catalogNotOpds);
+        expect(text.detail, CatalogNotOpds.unsupportedSignIn);
+      },
+    );
 
     test('every failure has a message of its own kind', () {
       final messages = {

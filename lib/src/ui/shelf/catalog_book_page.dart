@@ -98,12 +98,14 @@ final class _CatalogBookPageState extends State<CatalogBookPage> {
               ],
             ),
             const SizedBox(height: 16),
-            CatalogFormatList(
-              formats: entry.acquisitions,
-              selected: _format,
-              onSelect: (i) => setState(() => _format = i),
-            ),
-            const SizedBox(height: 12),
+            if (entry.acquisitions.isNotEmpty) ...[
+              CatalogFormatList(
+                formats: entry.acquisitions,
+                selected: _format,
+                onSelect: (i) => setState(() => _format = i),
+              ),
+              const SizedBox(height: 12),
+            ],
             _action(context),
             if (entry.summary case final summary? when summary.isNotEmpty) ...[
               const SizedBox(height: 16),
@@ -135,6 +137,15 @@ final class _CatalogBookPageState extends State<CatalogBookPage> {
     final onDownload = format == null
         ? null
         : downloads.downloadOf(widget.catalog, entry, format);
+    // A comic the catalog serves page by page can be read without it.
+    final read = entry.pageStream == null
+        ? null
+        : FilledButton.tonalIcon(
+            key: const Key('catalog-read-online'),
+            onPressed: downloads.readOnlineOf(widget.catalog, entry),
+            icon: const Icon(Icons.auto_stories_outlined),
+            label: Text(AppStrings.catalogReadOnline),
+          );
     return switch (state) {
       CatalogInLibrary() => Row(
         children: [
@@ -149,30 +160,47 @@ final class _CatalogBookPageState extends State<CatalogBookPage> {
           ),
         ],
       ),
-      CatalogDownloading(:final progress) => Row(
+      CatalogDownloading(:final progress) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: LinearProgressIndicator(
-              key: const Key('catalog-book-progress'),
-              value: progress,
-            ),
+          Row(
+            children: [
+              Expanded(
+                child: LinearProgressIndicator(
+                  key: const Key('catalog-book-progress'),
+                  value: progress,
+                ),
+              ),
+              TextButton(
+                key: const Key('catalog-cancel-download'),
+                onPressed: downloads.cancelOf(widget.catalog, entry),
+                child: Text(AppStrings.actionCancel),
+              ),
+            ],
           ),
-          TextButton(
-            key: const Key('catalog-cancel-download'),
-            onPressed: downloads.cancelOf(widget.catalog, entry),
-            child: Text(AppStrings.actionCancel),
-          ),
+          if (read != null) ...[const SizedBox(height: 8), read],
         ],
+      ),
+      CatalogOnlineOnly() => Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: read,
       ),
       CatalogDownloadable() ||
       CatalogProtected() ||
       CatalogNoOpenFormat() => Align(
         alignment: AlignmentDirectional.centerStart,
-        child: FilledButton.icon(
-          key: const Key('catalog-download'),
-          onPressed: state is CatalogDownloadable ? onDownload : null,
-          icon: const Icon(Icons.download_outlined),
-          label: Text(AppStrings.catalogDownloadIntoLibrary),
+        child: Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            FilledButton.icon(
+              key: const Key('catalog-download'),
+              onPressed: state is CatalogDownloadable ? onDownload : null,
+              icon: const Icon(Icons.download_outlined),
+              label: Text(AppStrings.catalogDownloadIntoLibrary),
+            ),
+            ?read,
+          ],
         ),
       ),
     };

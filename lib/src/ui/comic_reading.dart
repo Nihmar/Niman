@@ -15,7 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:niman/src/comic/comic_layout.dart';
 import 'package:niman/src/comic/comic_options.dart';
-import 'package:niman/src/comic/comic_session.dart';
+import 'package:niman/src/comic/comic_source.dart';
 import 'package:niman/src/comic/comic_view.dart';
 import 'package:niman/src/editor/note_column.dart';
 import 'package:niman/src/ui/comic_annotating.dart';
@@ -46,7 +46,7 @@ final class ComicReading extends StatefulWidget {
   });
 
   /// The comic.
-  final ComicSession session;
+  final ComicSource session;
 
   /// How it is read.
   final ComicLayout layout;

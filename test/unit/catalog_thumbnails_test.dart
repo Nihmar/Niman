@@ -7,12 +7,14 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/core/bounded_folder_cache.dart';
 import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/catalog/catalog_access.dart';
+import 'package:niman/src/opds/catalog/catalog_cache_names.dart';
 import 'package:niman/src/opds/opds_credentials.dart';
 import 'package:niman/src/opds/opds_link.dart';
 import 'package:niman/src/opds/thumbnails/catalog_thumbnails.dart';
-import 'package:niman/src/opds/thumbnails/thumbnail_cache.dart';
+import 'package:niman/src/opds/thumbnails/thumbnail_key.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/fake_opds_server.dart';
@@ -39,11 +41,12 @@ void main() {
   CatalogThumbnails make({
     int concurrency = 4,
     int maxImageBytes = 4 * 1024 * 1024,
-    int cacheBytes = ThumbnailCache.defaultMaxBytes,
+    int cacheBytes = BoundedFolderCache.defaultMaxBytes,
     Duration retryAfter = const Duration(minutes: 2),
+    Future<CatalogAccess> Function(Catalog catalog)? accessOf,
   }) => CatalogThumbnails(
-    cache: ThumbnailCache(cacheDir, maxBytes: cacheBytes),
-    accessOf: (_) async => access,
+    cache: BoundedFolderCache(cacheDir, maxBytes: cacheBytes),
+    accessOf: accessOf ?? (_) async => access,
     concurrency: concurrency,
     maxImageBytes: maxImageBytes,
     retryAfter: retryAfter,
@@ -88,7 +91,7 @@ void main() {
       final bytes = await thumbnails.request(catalog(), _link(url)).bytes;
       expect(bytes, image(100));
       expect(server!.requests, hasLength(1));
-      expect(cached(), [ThumbnailCache.keyOf(url)]);
+      expect(cached(), [thumbnailKeyOf(catalog(), url)]);
     });
 
     test(
@@ -217,6 +220,56 @@ void main() {
       expect(bytes, image(10));
     });
 
+    test(
+      'read before it changed is not made into a connection after it',
+      () async {
+        server = await FakeOpdsServer.start((r) {
+          final auth = r.headers.value(HttpHeaders.authorizationHeader);
+          if (auth != 'Basic ${base64.encode(utf8.encode('reader:new'))}') {
+            r.response.statusCode = HttpStatus.unauthorized;
+            r.response.headers.set(
+              HttpHeaders.wwwAuthenticateHeader,
+              'Basic realm="x"',
+            );
+            return;
+          }
+          r.response.headers.contentType = ContentType('image', 'png');
+          r.response.add(image(10));
+        });
+        final gate = Completer<void>();
+        var asked = 0;
+        thumbnails.close();
+        thumbnails = make(
+          accessOf: (_) async {
+            // The first read is held back until the account has changed.
+            if (++asked == 1) {
+              await gate.future;
+              return const CatalogAccess(
+                credentials: OpdsCredentials(
+                  username: 'reader',
+                  password: 'old',
+                ),
+              );
+            }
+            return const CatalogAccess(
+              credentials: OpdsCredentials(username: 'reader', password: 'new'),
+            );
+          },
+        );
+        final request = thumbnails.request(
+          catalog(user: 'reader'),
+          _link(server!.url('/a.png')),
+        );
+        while (asked == 0) {
+          await pumpEventQueue();
+        }
+        thumbnails.forget('c1');
+        gate.complete();
+        expect(await request.bytes.timeout(_ceiling), image(10));
+        expect(asked, 2, reason: 'the old account was not used');
+      },
+    );
+
     test('is not sent to another origin', () async {
       other = await FakeOpdsServer.start((r) {
         r.response.statusCode = HttpStatus.unauthorized;
@@ -320,8 +373,129 @@ void main() {
     });
   });
 
+  group('a catalog whose account changed or that is gone', () {
+    Catalog other({String id = 'c2', String user = ''}) => Catalog(
+      id: id,
+      name: 'o',
+      url: server!.url('/opds').toString(),
+      user: user,
+    );
+
+    test('does not share a fetch, or a picture, with another catalog of the '
+        'same address', () async {
+      await serveImages();
+      final url = server!.url('/cover/1.jpg');
+      final mine = thumbnails.request(catalog(), _link(url));
+      final theirs = thumbnails.request(other(), _link(url));
+      await Future.wait([mine.bytes, theirs.bytes]);
+      expect(server!.requests, hasLength(2));
+      expect(cached(), hasLength(2));
+      // Each is then read from its own file.
+      await thumbnails.request(catalog(), _link(url)).bytes;
+      await thumbnails.request(other(), _link(url)).bytes;
+      expect(server!.requests, hasLength(2));
+    });
+
+    test("loses its pictures from the device, and no other's", () async {
+      await serveImages();
+      final url = server!.url('/cover/1.jpg');
+      await thumbnails.request(catalog(), _link(url)).bytes;
+      await thumbnails.request(other(), _link(url)).bytes;
+      expect(cached(), hasLength(2));
+      thumbnails.forget('c1');
+      await _until(() => cached().length == 1);
+      expect(
+        cached().single,
+        startsWith(CatalogCacheNames.catalogPrefix('c2')),
+      );
+      // The next one is fetched again, with the account of now.
+      server!.requests.clear();
+      await thumbnails.request(catalog(), _link(url)).bytes;
+      expect(server!.requests, hasLength(1));
+    });
+
+    test(
+      'is not made to wait out a failure it had with the old account',
+      () async {
+        var status = 401;
+        server = await FakeOpdsServer.start((r) {
+          if (status != 200) {
+            r.response.statusCode = status;
+            return;
+          }
+          r.response.headers.contentType = ContentType('image', 'png');
+          r.response.add(image(10));
+        });
+        final url = server!.url('/cover/1.jpg');
+        expect(await thumbnails.request(catalog(), _link(url)).bytes, isNull);
+        // Held against it: not asked for again.
+        expect(await thumbnails.request(catalog(), _link(url)).bytes, isNull);
+        expect(server!.requests, hasLength(1));
+        status = 200;
+        thumbnails.forget('c1');
+        expect(
+          await thumbnails.request(catalog(), _link(url)).bytes,
+          image(10),
+        );
+      },
+    );
+
+    test('has no picture kept that was begun before it changed', () async {
+      await serveImages();
+      final gate = Completer<void>();
+      var asked = 0;
+      thumbnails.close();
+      thumbnails = make(
+        accessOf: (_) async {
+          // The first read of the account is held back until it has changed.
+          if (++asked == 1) await gate.future;
+          return const CatalogAccess();
+        },
+      );
+      final request = thumbnails.request(
+        catalog(),
+        _link(server!.url('/cover/1.jpg')),
+      );
+      await _until(() => asked == 1);
+      thumbnails.forget('c1');
+      // The purge has had its turn (the cache's jobs run in turn).
+      await thumbnails.cache.removeWithPrefix('none.');
+      gate.complete();
+      expect(await request.bytes.timeout(_ceiling), image(100));
+      await thumbnails.cache.removeWithPrefix('none.');
+      expect(cached(), isEmpty);
+      // One asked for after it is kept.
+      await thumbnails
+          .request(catalog(), _link(server!.url('/cover/2.jpg')))
+          .bytes;
+      expect(cached(), hasLength(1));
+    });
+
+    test('has no failure remembered that came after it changed', () async {
+      final gate = Completer<void>();
+      var status = 500;
+      server = await FakeOpdsServer.start((r) async {
+        await gate.future;
+        if (status != 200) {
+          r.response.statusCode = status;
+          return;
+        }
+        r.response.headers.contentType = ContentType('image', 'png');
+        r.response.add(image(10));
+      });
+      final url = server!.url('/cover/1.jpg');
+      final request = thumbnails.request(catalog(), _link(url));
+      await _until(() => server!.requests.isNotEmpty);
+      thumbnails.forget('c1');
+      gate.complete();
+      expect(await request.bytes.timeout(_ceiling), isNull);
+      status = 200;
+      expect(await thumbnails.request(catalog(), _link(url)).bytes, image(10));
+    });
+  });
+
   group('the cache', () {
-    late ThumbnailCache cache;
+    late BoundedFolderCache cache;
 
     Future<void> put(String key, int n) => cache.write(key, image(n));
 
@@ -329,7 +503,7 @@ void main() {
         File(p.join(cacheDir.path, key))
             .setLastModifiedSync(DateTime.now().subtract(by));
 
-    setUp(() => cache = ThumbnailCache(cacheDir, maxBytes: 1000));
+    setUp(() => cache = BoundedFolderCache(cacheDir, maxBytes: 1000));
 
     test('has nothing for a key it never kept', () async {
       expect(await cache.read('nothing'), isNull);
@@ -382,12 +556,55 @@ void main() {
       expect(cached(), ['b']);
     });
 
-    test('names a thumbnail by the hash of its address', () {
-      final key = ThumbnailCache.keyOf(Uri.parse('https://x.org/a.jpg'));
-      expect(key, hasLength(64));
-      expect(key, matches(RegExp(r'^[0-9a-f]+$')));
+    test('drops the files of one prefix and leaves the others', () async {
+      await put('x.1', 100);
+      await put('x.2', 100);
+      await put('y.1', 100);
+      await cache.removeWithPrefix('x.');
+      expect(cached(), ['y.1']);
+      expect(await cache.size(), 100);
+      // What it held is counted again: the bound is still the bound.
+      await put('y.2', 450);
+      await put('y.3', 450);
+      expect(await cache.size(), lessThanOrEqualTo(1000));
+      expect(cached(), contains('y.3'));
+    });
+
+    test('lists the keys of one prefix', () async {
+      await put('x.1', 10);
+      await put('x.2', 10);
+      await put('y.1', 10);
+      expect(await cache.keysWithPrefix('x.'), unorderedEquals(['x.1', 'x.2']));
+      expect(await cache.keysWithPrefix('z.'), isEmpty);
+    });
+
+    test('is named for the catalog, the account, then the address', () {
+      server = null;
+      const one = Catalog(id: 'c1', name: 'a', url: 'https://x.org/opds');
+      final url = Uri.parse('https://x.org/a.jpg');
+      final key = thumbnailKeyOf(one, url);
+      expect(key, startsWith(CatalogCacheNames.accountPrefix(one)));
+      expect(key, startsWith(CatalogCacheNames.catalogPrefix('c1')));
+      expect(key, matches(RegExp(r'^[0-9a-f]+\.[0-9a-f]+\.[0-9a-f]{64}$')));
+      expect(thumbnailKeyOf(one, Uri.parse('https://x.org/b.jpg')), isNot(key));
+      // Another catalog, or another user of it, is another name.
       expect(
-        ThumbnailCache.keyOf(Uri.parse('https://x.org/b.jpg')),
+        thumbnailKeyOf(
+          const Catalog(id: 'c2', name: 'a', url: 'https://x.org/opds'),
+          url,
+        ),
+        isNot(key),
+      );
+      expect(
+        thumbnailKeyOf(
+          const Catalog(
+            id: 'c1',
+            name: 'a',
+            url: 'https://x.org/opds',
+            user: 'someone',
+          ),
+          url,
+        ),
         isNot(key),
       );
     });
@@ -396,3 +613,12 @@ void main() {
 
 Catalog _noServer() =>
     const Catalog(id: 'c0', name: 'none', url: 'http://127.0.0.1:1/opds');
+
+/// Waits, a little at a time, until [done].
+Future<void> _until(bool Function() done) async {
+  final until = DateTime.now().add(_ceiling);
+  while (!done()) {
+    if (DateTime.now().isAfter(until)) fail('never came to be');
+    await Future<void>.delayed(const Duration(milliseconds: 5));
+  }
+}

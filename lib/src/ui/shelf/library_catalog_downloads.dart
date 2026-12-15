@@ -20,12 +20,14 @@ import 'package:niman/src/ui/shelf/shelf_catalogs.dart';
 final class LibraryCatalogDownloads extends ChangeNotifier
     implements CatalogDownloads {
   /// The answers over [catalogs]' library. [open] opens the book kept at a
-  /// library-relative path; the folder and the unknown author's folder are
+  /// library-relative path, [readOnline] reads a comic a catalog serves page
+  /// by page; the folder and the unknown author's folder are
   /// named by [defaultFolder] and [unknownAuthor], in the language of the
   /// moment.
   new({
     required this.catalogs,
     required this.open,
+    required this.readOnline,
     required this.defaultFolder,
     required this.unknownAuthor,
   }) {
@@ -38,6 +40,9 @@ final class LibraryCatalogDownloads extends ChangeNotifier
 
   /// Opens the book kept at a library-relative path.
   final ValueChanged<String> open;
+
+  /// Reads a comic a catalog serves page by page, without downloading it.
+  final void Function(Catalog catalog, OpdsEntry entry) readOnline;
 
   /// The name of the books folder, in the app's language.
   final String Function() defaultFolder;
@@ -106,6 +111,12 @@ final class LibraryCatalogDownloads extends ChangeNotifier
     final path = _books?.origins.pathOf(catalog.id, entry.id);
     return path == null ? null : () => open(path);
   }
+
+  @override
+  VoidCallback? readOnlineOf(Catalog catalog, OpdsEntry entry) =>
+      _books == null || entry.pageStream == null
+      ? null
+      : () => readOnline(catalog, entry);
 
   @override
   void dispose() {

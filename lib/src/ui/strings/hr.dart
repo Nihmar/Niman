@@ -6166,4 +6166,24 @@ final class CroatianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Knjige idu ovdje, jedna mapa po autoru.';
+  @override
+  String get catalogReadOnline => 'Čitaj na mreži';
+  @override
+  String get catalogPageNotPicture => 'Katalog nije poslao sliku.';
+  @override
+  String get catalogPagesNotListed =>
+      'Katalog nije poslao popis stranica ovog stripa.';
+  @override
+  String get catalogPublicTitle => 'Javni katalozi';
+  @override
+  String get catalogPublicAdded => 'Dodano';
+  @override
+  String get catalogPublicGutenberg =>
+      'Besplatne knjige u javnoj domeni, na mnogim jezicima';
+  @override
+  String get catalogPublicTextos =>
+      'Besplatna klasična književnost na španjolskom';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Besplatna poljska književnost i školska lektira';
 }

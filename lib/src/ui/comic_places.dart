@@ -36,14 +36,15 @@ PdfLocation comicStartOf(
 }
 
 /// The page [page] (from 1) of the comic at [path], as a place to link to;
-/// null where the comic is outside a library, which has no place to link to.
+/// null where the comic is outside a library, or no file, which have no place
+/// to link to.
 PlaceToLink? comicPlaceLink(
-  String path,
+  String? path,
   ReadingPositions? positions,
   int page,
 ) {
-  final key = positions?.keyOf(path);
-  if (key == null) return null;
+  final key = path == null ? null : positions?.keyOf(path);
+  if (path == null || key == null) return null;
   return (
     path: key,
     place: PdfLocation(page: page),

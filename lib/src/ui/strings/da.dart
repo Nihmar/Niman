@@ -6115,4 +6115,23 @@ final class DanishStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Bøgerne lægges her, i en mappe for hver forfatter.';
+  @override
+  String get catalogReadOnline => 'Læs online';
+  @override
+  String get catalogPageNotPicture => 'Kataloget sendte ikke et billede.';
+  @override
+  String get catalogPagesNotListed =>
+      'Kataloget sendte ikke en liste over denne tegneseries sider.';
+  @override
+  String get catalogPublicTitle => 'Offentlige kataloger';
+  @override
+  String get catalogPublicAdded => 'Tilføjet';
+  @override
+  String get catalogPublicGutenberg =>
+      'Gratis bøger i det offentlige domæne, på mange sprog';
+  @override
+  String get catalogPublicTextos => 'Gratis litterære klassikere på spansk';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Gratis polsk litteratur og skolelæsning';
 }

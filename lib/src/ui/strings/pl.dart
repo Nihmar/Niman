@@ -6227,4 +6227,23 @@ final class PolishStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Książki trafiają tutaj, po jednym folderze na autora.';
+  @override
+  String get catalogReadOnline => 'Czytaj online';
+  @override
+  String get catalogPageNotPicture => 'Katalog nie przysłał obrazu.';
+  @override
+  String get catalogPagesNotListed =>
+      'Katalog nie przysłał listy stron tego komiksu.';
+  @override
+  String get catalogPublicTitle => 'Katalogi publiczne';
+  @override
+  String get catalogPublicAdded => 'Dodano';
+  @override
+  String get catalogPublicGutenberg =>
+      'Darmowe książki w domenie publicznej, w wielu językach';
+  @override
+  String get catalogPublicTextos => 'Darmowa klasyka literatury po hiszpańsku';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Darmowa literatura polska i lektury szkolne';
 }

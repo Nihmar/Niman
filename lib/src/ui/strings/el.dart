@@ -6334,4 +6334,24 @@ final class GreekStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Τα βιβλία πηγαίνουν εδώ, ένας φάκελος ανά συγγραφέα.';
+  @override
+  String get catalogReadOnline => 'Ανάγνωση online';
+  @override
+  String get catalogPageNotPicture => 'Ο κατάλογος δεν έστειλε εικόνα.';
+  @override
+  String get catalogPagesNotListed =>
+      'Ο κατάλογος δεν έστειλε τη λίστα των σελίδων αυτού του κόμικ.';
+  @override
+  String get catalogPublicTitle => 'Δημόσιοι κατάλογοι';
+  @override
+  String get catalogPublicAdded => 'Προστέθηκε';
+  @override
+  String get catalogPublicGutenberg =>
+      'Δωρεάν βιβλία κοινού κτήματος, σε πολλές γλώσσες';
+  @override
+  String get catalogPublicTextos =>
+      'Δωρεάν κλασικά της λογοτεχνίας στα ισπανικά';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Δωρεάν πολωνική λογοτεχνία και σχολικά αναγνώσματα';
 }

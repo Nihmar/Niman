@@ -5551,4 +5551,20 @@ final class ChineseStrings extends Strings {
   String get catalogDownloadFolderTitle => '下载文件夹';
   @override
   String get catalogDownloadFolderHint => '书会放在这里,每位作者一个文件夹。';
+  @override
+  String get catalogReadOnline => '在线阅读';
+  @override
+  String get catalogPageNotPicture => '目录没有发来图片。';
+  @override
+  String get catalogPagesNotListed => '目录没有发来这本漫画的页面列表。';
+  @override
+  String get catalogPublicTitle => '公共目录';
+  @override
+  String get catalogPublicAdded => '已添加';
+  @override
+  String get catalogPublicGutenberg => '公共领域的免费图书,多种语言';
+  @override
+  String get catalogPublicTextos => '免费的西班牙语文学经典';
+  @override
+  String get catalogPublicWolneLektury => '免费的波兰语文学与学校读物';
 }

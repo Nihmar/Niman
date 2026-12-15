@@ -6142,4 +6142,24 @@ final class CzechStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Knihy se ukládají sem, do složky pro každého autora.';
+  @override
+  String get catalogReadOnline => 'Číst online';
+  @override
+  String get catalogPageNotPicture => 'Katalog neposlal obrázek.';
+  @override
+  String get catalogPagesNotListed =>
+      'Katalog neposlal seznam stránek tohoto komiksu.';
+  @override
+  String get catalogPublicTitle => 'Veřejné katalogy';
+  @override
+  String get catalogPublicAdded => 'Přidáno';
+  @override
+  String get catalogPublicGutenberg =>
+      'Bezplatné knihy ve volném užití, v mnoha jazycích';
+  @override
+  String get catalogPublicTextos =>
+      'Bezplatné klasiky literatury ve španělštině';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Bezplatná polská literatura a školní četba';
 }

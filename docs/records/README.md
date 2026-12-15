@@ -52,5 +52,7 @@ block-parser plans followed on 2026-11-26.
 | [library-features.md](library-features.md) | A per-library switchboard for the macro features: the model, the gating seam, the introduction, the phases (#1109) — built in 0.2.6 |
 | [apple-platforms.md](apple-platforms.md) | The plan for macOS and iOS: storage grants, the Mac desktop, widgets, signing, CI, phases and the owner's decisions — built in 0.3.0 (preview) |
 | [opds-catalogs.md](opds-catalogs.md) | A library's OPDS catalogs: the list in `settings.json` and its merge, the password and the trusted certificate on the device, the address a user types, the probe (#1520) |
+| [opds-2.md](opds-2.md) | OPDS 2.0: the JSON feeds read into the model of the Atom parser, groups and shared publications, RFC 6570 search templates, authentication documents, preferring 2.0 when a catalog offers both (#1525) |
 | [opds-downloads.md](opds-downloads.md) | A book from a catalog into the library: the streamed download and where it lands, `.niman/books.json` and the lookup a page of rows asks, the thumbnails and their device cache (#1521) |
+| [opds-streaming.md](opds-streaming.md) | A comic read from a catalog page by page, without downloading it: OPDS-PSE and manifests of pictures, the comic source behind the reader, the fetching, the page cache and what it is keyed by, the place kept on the device and carried into the library (#1526) |
 | [review-v0.1.3.md](review-v0.1.3.md) | Code review of everything merged after v0.1.3: what was fixed, what is open |

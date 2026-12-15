@@ -2,14 +2,31 @@
 library;
 
 import 'package:meta/meta.dart';
+import 'package:niman/src/opds/opds_uri_template.dart';
 
-/// An OpenSearch URL template, such as `/search?q={searchTerms}&page=
-/// {startPage?}`, ready to be filled with a query.
+/// How a search template is written.
+enum OpdsTemplateSyntax {
+  /// OpenSearch's: `{searchTerms}`, with `{startPage?}` for an optional
+  /// parameter. OPDS 1.2 uses it.
+  openSearch,
+
+  /// RFC 6570's: `{?query,title}`, `{&x}`, `{x}`. OPDS 2.0 uses it, with the
+  /// search terms in `query`.
+  uriTemplate,
+}
+
+/// A search URL template, ready to be filled with a query: OpenSearch's, such
+/// as `/search?q={searchTerms}&page={startPage?}`, or an RFC 6570 one, such
+/// as `/search{?query}`.
 @immutable
 final class OpdsSearchTemplate {
   /// A template as written (relative ones resolve against the feed's
   /// address when expanded).
-  const new(this.template, {this.type});
+  const new(
+    this.template, {
+    this.type,
+    this.syntax = OpdsTemplateSyntax.openSearch,
+  });
 
   /// The template as the feed or the description wrote it.
   final String template;
@@ -17,18 +34,31 @@ final class OpdsSearchTemplate {
   /// The media type the search results come back as.
   final String? type;
 
+  /// How [template] is written.
+  final OpdsTemplateSyntax syntax;
+
+  /// The variables of an RFC 6570 template that take the search terms.
+  static const List<String> _termsVariables = ['query', 'searchTerms'];
+
   static final RegExp _placeholder = RegExp(r'\{([^{}]*)\}');
   static final RegExp _wholeValue = RegExp(r'^([^=]*)=\{([^{}]*)\}$');
 
-  /// Whether the template has a `{searchTerms}` to fill.
-  bool get hasSearchTerms => template.contains('{searchTerms');
+  /// Whether the template has a place for the search terms: `{searchTerms}`
+  /// in an OpenSearch one, `query` (or `searchTerms`) in an RFC 6570 one.
+  bool get hasSearchTerms => switch (syntax) {
+    OpdsTemplateSyntax.openSearch => template.contains('{searchTerms'),
+    OpdsTemplateSyntax.uriTemplate => OpdsUriTemplate.variables(
+      template,
+    ).any(_termsVariables.contains),
+  };
 
   /// The address that searches for [terms], resolved against [base].
   ///
-  /// Parameters the template requires and the caller did not give take
-  /// plain defaults (the first page, [count] results, any language);
-  /// optional ones, and ones the client does not know, are left out of the
-  /// address, so the server uses its own.
+  /// In an OpenSearch template, parameters it requires and the caller did
+  /// not give take plain defaults (the first page, [count] results, any
+  /// language); optional ones, and ones the client does not know, are left
+  /// out of the address, so the server uses its own. In an RFC 6570 one only
+  /// the search terms have a value, and every other variable is left out.
   Uri expand(
     String terms,
     Uri base, {
@@ -36,6 +66,13 @@ final class OpdsSearchTemplate {
     int startIndex = 1,
     int count = 25,
   }) {
+    if (syntax == OpdsTemplateSyntax.uriTemplate) {
+      return base.resolve(
+        OpdsUriTemplate.expand(template, {
+          for (final name in _termsVariables) name: terms,
+        }),
+      );
+    }
     final values = <String, String>{
       'searchTerms': terms,
       'startPage': '$startPage',

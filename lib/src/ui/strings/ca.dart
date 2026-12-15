@@ -6242,4 +6242,24 @@ final class CatalanStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Els llibres hi van, una carpeta per autor.';
+  @override
+  String get catalogReadOnline => 'Llegeix en línia';
+  @override
+  String get catalogPageNotPicture => 'El catàleg no ha enviat cap imatge.';
+  @override
+  String get catalogPagesNotListed =>
+      "El catàleg no ha enviat la llista de pàgines d'aquest còmic.";
+  @override
+  String get catalogPublicTitle => 'Catàlegs públics';
+  @override
+  String get catalogPublicAdded => 'Afegit';
+  @override
+  String get catalogPublicGutenberg =>
+      'Llibres gratuïts de domini públic, en molts idiomes';
+  @override
+  String get catalogPublicTextos =>
+      'Clàssics gratuïts de la literatura en castellà';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Literatura polonesa gratuïta i lectures escolars';
 }

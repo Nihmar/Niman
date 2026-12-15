@@ -6204,4 +6204,24 @@ final class ItalianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'I libri vanno qui, una cartella per autore.';
+  @override
+  String get catalogReadOnline => 'Leggi online';
+  @override
+  String get catalogPageNotPicture => "Il catalogo non ha mandato un'immagine.";
+  @override
+  String get catalogPagesNotListed =>
+      "Il catalogo non ha mandato l'elenco delle pagine di questo fumetto.";
+  @override
+  String get catalogPublicTitle => 'Cataloghi pubblici';
+  @override
+  String get catalogPublicAdded => 'Aggiunto';
+  @override
+  String get catalogPublicGutenberg =>
+      'Libri gratuiti di pubblico dominio, in molte lingue';
+  @override
+  String get catalogPublicTextos =>
+      'Classici della letteratura gratuiti, in spagnolo';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Letteratura polacca gratuita e letture scolastiche';
 }

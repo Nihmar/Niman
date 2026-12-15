@@ -6206,4 +6206,24 @@ final class BelarusianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Кнігі трапляюць сюды, у асобную тэчку для кожнага аўтара.';
+  @override
+  String get catalogReadOnline => 'Чытаць онлайн';
+  @override
+  String get catalogPageNotPicture => 'Каталог не даслаў малюнак.';
+  @override
+  String get catalogPagesNotListed =>
+      'Каталог не даслаў спіс старонак гэтага коміксу.';
+  @override
+  String get catalogPublicTitle => 'Публічныя каталогі';
+  @override
+  String get catalogPublicAdded => 'Дададзена';
+  @override
+  String get catalogPublicGutenberg =>
+      'Бясплатныя кнігі ў грамадскім набытку на многіх мовах';
+  @override
+  String get catalogPublicTextos =>
+      'Бясплатная класічная літаратура на іспанскай мове';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Бясплатная польская літаратура і школьныя лектуры';
 }

@@ -19,10 +19,11 @@ import 'package:niman/src/comic/comic_look_theme.dart';
 import 'package:niman/src/comic/comic_looks.dart';
 import 'package:niman/src/core/custom_theme.dart';
 import 'package:niman/src/library/app_preferences.dart';
+import 'package:niman/src/reading/device_look.dart';
 import 'package:niman/src/reading/outside_books.dart';
 
 /// The comics' look on this device, for the comics outside any library.
-final class OutsideComicLook implements ComicLookSource {
+final class OutsideComicLook implements ComicLookSource, DeviceLook {
   /// The look kept in [books]; its custom themes are [themes]'s, the
   /// installation's.
   new(this.books, this.themes);
@@ -43,6 +44,7 @@ final class OutsideComicLook implements ComicLookSource {
 
   /// Puts the device's look over the library's. Does nothing while it is on
   /// screen already.
+  @override
   Future<void> show() async {
     if (_shown) return;
     _shown = true;
@@ -54,6 +56,7 @@ final class OutsideComicLook implements ComicLookSource {
 
   /// Takes the device's look away: the library's shows again. Does nothing
   /// when it is not on screen.
+  @override
   void hide() {
     if (!_shown) return;
     _shown = false;

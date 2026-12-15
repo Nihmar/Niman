@@ -1,0 +1,649 @@
+{
+ "@context": "https://readium.org/webpub-manifest/context.jsonld",
+ "metadata": {
+  "title": "Open Library"
+ },
+ "links": [
+  {
+   "href": "https://openlibrary.org/opds/",
+   "type": "application/opds+json",
+   "rel": "self"
+  },
+  {
+   "href": "https://openlibrary.org/opds/",
+   "type": "application/opds+json",
+   "rel": "start"
+  },
+  {
+   "href": "https://openlibrary.org/opds/search{?query,language,mode,media_type,limit}",
+   "type": "application/opds+json",
+   "rel": "search",
+   "templated": true
+  },
+  {
+   "href": "https://openlibrary.org/opds/genres/authors{?genre,language}",
+   "type": "application/opds+json",
+   "rel": "https://openlibrary.org/opds/rel/genre/authors",
+   "templated": true
+  },
+  {
+   "href": "https://openlibrary.org/opds/authors/books{?author,language,limit,title}",
+   "type": "application/opds+json",
+   "rel": "https://openlibrary.org/opds/rel/authors/books",
+   "templated": true
+  },
+  {
+   "href": "https://archive.org/services/loans/loan/?action=user_bookshelf",
+   "type": "application/opds+json",
+   "rel": "http://opds-spec.org/shelf"
+  },
+  {
+   "href": "https://archive.org/services/loans/loan/?action=user_profile",
+   "type": "application/opds-profile+json",
+   "rel": "profile"
+  },
+  {
+   "href": "https://openlibrary.org/opds/?page=2",
+   "type": "application/opds+json",
+   "rel": "next"
+  }
+ ],
+ "publications": [],
+ "navigation": [
+  {
+   "href": "https://openlibrary.org/opds/search?sort=trending&category=crime-and-thrillers",
+   "title": "Crime and thrillers",
+   "type": "application/opds+json",
+   "properties": {
+    "code": "crime-and-thrillers",
+    "icon": "browse-crime-and-thrillers"
+   }
+  },
+  {
+   "href": "https://openlibrary.org/opds/search?sort=trending&category=romance",
+   "title": "Romance",
+   "type": "application/opds+json",
+   "properties": {
+    "code": "romance",
+    "icon": "browse-romance"
+   }
+  },
+  {
+   "href": "https://openlibrary.org/opds/search?sort=trending&category=fantasy",
+   "title": "Fantasy",
+   "type": "application/opds+json",
+   "properties": {
+    "code": "fantasy",
+    "icon": "browse-fantasy"
+   }
+  }
+ ],
+ "groups": [
+  {
+   "metadata": {
+    "title": "Reading interests"
+   },
+   "links": [],
+   "navigation": [
+    {
+     "href": "https://openlibrary.org/opds/search?sort=trending&interest=crime",
+     "title": "Crime",
+     "type": "application/opds+json",
+     "rel": "https://openlibrary.org/opds/rel/reading-interest",
+     "properties": {
+      "code": "crime",
+      "icon": "interest-crime"
+     }
+    },
+    {
+     "href": "https://openlibrary.org/opds/search?sort=trending&interest=true-crime",
+     "title": "True crime",
+     "type": "application/opds+json",
+     "rel": "https://openlibrary.org/opds/rel/reading-interest",
+     "properties": {
+      "code": "true-crime",
+      "icon": "interest-true-crime"
+     }
+    },
+    {
+     "href": "https://openlibrary.org/opds/search?sort=trending&interest=thrillers",
+     "title": "Thrillers",
+     "type": "application/opds+json",
+     "rel": "https://openlibrary.org/opds/rel/reading-interest",
+     "properties": {
+      "code": "thrillers",
+      "icon": "interest-thrillers"
+     }
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "title": "Trending Books",
+    "numberOfItems": 2401,
+    "itemsPerPage": 25,
+    "currentPage": 1
+   },
+   "links": [
+    {
+     "href": "https://openlibrary.org/opds/search?query=trending_score_hourly_sum%3A%5B1+TO+%2A%5D+-subject%3A%22content_warning%3Acover%22+ebook_access%3A%5Bborrowable+TO+%2A%5D+readinglog_count%3A%5B4+TO+%2A%5D&limit=25&sort=trending&title=Trending+Books",
+     "type": "application/opds+json",
+     "rel": [
+      "self",
+      "http://opds-spec.org/sort/popular"
+     ]
+    },
+    {
+     "href": "https://openlibrary.org/opds/search?query=trending_score_hourly_sum%3A%5B1+TO+%2A%5D+-subject%3A%22content_warning%3Acover%22+ebook_access%3A%5Bborrowable+TO+%2A%5D+readinglog_count%3A%5B4+TO+%2A%5D&limit=25&sort=trending&title=Trending+Books&page=1",
+     "type": "application/opds+json",
+     "rel": "first"
+    },
+    {
+     "href": "https://openlibrary.org/opds/search?query=trending_score_hourly_sum%3A%5B1+TO+%2A%5D+-subject%3A%22content_warning%3Acover%22+ebook_access%3A%5Bborrowable+TO+%2A%5D+readinglog_count%3A%5B4+TO+%2A%5D&limit=25&sort=trending&title=Trending+Books&page=2",
+     "type": "application/opds+json",
+     "rel": "next"
+    },
+    {
+     "href": "https://openlibrary.org/opds/search?query=trending_score_hourly_sum%3A%5B1+TO+%2A%5D+-subject%3A%22content_warning%3Acover%22+ebook_access%3A%5Bborrowable+TO+%2A%5D+readinglog_count%3A%5B4+TO+%2A%5D&limit=25&sort=trending&title=Trending+Books&page=97",
+     "type": "application/opds+json",
+     "rel": "last"
+    }
+   ],
+   "publications": [
+    {
+     "metadata": {
+      "title": "The courage to be yourself",
+      "@type": "http://schema.org/Book",
+      "language": [
+       "en"
+      ],
+      "description": "<p>Sue Patton Thoele continues her quest to help readers enhance their self-esteem and tap into their core emotional strength. Geared to women who too often find themselves meeting the wants of others at the expense of their own needs, the book provides necessary tools to help readers transform their fears into the courage to express their own authentic selves.</p>",
+      "author": [
+       {
+        "name": "Sue Patton Thoele",
+        "links": [
+         {
+          "href": "https://openlibrary.org/authors/OL220824A",
+          "type": "text/html",
+          "rel": "author"
+         },
+         {
+          "href": "https://openlibrary.org/opds/authors/OL220824A",
+          "type": "application/opds+json",
+          "rel": "author"
+         },
+         {
+          "href": "https://covers.openlibrary.org/a/olid/OL220824A-L.jpg?default=false",
+          "type": "image/jpeg",
+          "rel": "https://openlibrary.org/opds/rel/portrait"
+         }
+        ]
+       }
+      ],
+      "subject": [
+       {
+        "name": "Science and learning",
+        "scheme": "https://openlibrary.org/opds/rel/genre",
+        "code": "science-and-learning",
+        "links": [
+         {
+          "href": "https://openlibrary.org/opds/search?sort=trending&category=science-and-learning",
+          "type": "application/opds+json"
+         }
+        ]
+       },
+       {
+        "name": "Self-help",
+        "scheme": "https://openlibrary.org/opds/rel/interest",
+        "code": "self-help",
+        "links": [
+         {
+          "href": "https://openlibrary.org/opds/search?sort=trending&interest=self-help",
+          "type": "application/opds+json"
+         }
+        ]
+       },
+       {
+        "name": "Dependencia (Psicología)",
+        "links": [
+         {
+          "href": "https://openlibrary.org/opds/search?query=subject%3A%22Dependencia+%28Psicolog%C3%ADa%29%22&title=Dependencia+%28Psicolog%C3%ADa%29",
+          "type": "application/opds+json"
+         }
+        ]
+       }
+      ],
+      "subtitle": "a woman's guide to emotional strength and self-esteem / Sue Patton Thoele.",
+      "numberOfPages": 234
+     },
+     "links": [
+      {
+       "href": "https://openlibrary.org/opds/search?work=OL1844074W&edition=OL23172040M",
+       "type": "application/opds-publication+json",
+       "rel": "self"
+      },
+      {
+       "href": "https://openlibrary.org/opds/authors/OL220824A/books?mode=ebooks&sort=rating",
+       "type": "application/opds+json",
+       "rel": "related",
+       "title": "More by Sue Patton Thoele"
+      }
+     ],
+     "images": [
+      {
+       "href": "https://archive.org/download/l_covers_0009/l_covers_0009_59.zip/0009595120-L.jpg",
+       "type": "image/jpeg",
+       "rel": "cover",
+       "width": 323,
+       "height": 500
+      },
+      {
+       "href": "https://covers.openlibrary.org/b/id/9595120-L.jpg",
+       "type": "image/jpeg",
+       "rel": "cover",
+       "width": 323,
+       "height": 500
+      }
+     ]
+    },
+    {
+     "metadata": {
+      "title": "The psychology of wealth",
+      "@type": "http://schema.org/Book",
+      "language": [
+       "en"
+      ],
+      "author": [
+       {
+        "name": "Charles L. Richards",
+        "links": [
+         {
+          "href": "https://openlibrary.org/authors/OL7027937A",
+          "type": "text/html",
+          "rel": "author"
+         },
+         {
+          "href": "https://openlibrary.org/opds/authors/OL7027937A",
+          "type": "application/opds+json",
+          "rel": "author"
+         },
+         {
+          "href": "https://covers.openlibrary.org/a/olid/OL7027937A-L.jpg?default=false",
+          "type": "image/jpeg",
+          "rel": "https://openlibrary.org/opds/rel/portrait"
+         }
+        ]
+       }
+      ],
+      "subject": [
+       {
+        "name": "Business",
+        "scheme": "https://openlibrary.org/opds/rel/genre",
+        "code": "business",
+        "links": [
+         {
+          "href": "https://openlibrary.org/opds/search?sort=trending&category=business",
+          "type": "application/opds+json"
+         }
+        ]
+       },
+       {
+        "name": "Wealth",
+        "links": [
+         {
+          "href": "https://openlibrary.org/opds/search?query=subject%3A%22Wealth%22&title=Wealth",
+          "type": "application/opds+json"
+         }
+        ]
+       },
+       {
+        "name": "Money",
+        "links": [
+         {
+          "href": "https://openlibrary.org/opds/search?query=subject%3A%22Money%22&title=Money",
+          "type": "application/opds+json"
+         }
+        ]
+       }
+      ],
+      "subtitle": "understand your relationship with money and achieve prosperity"
+     },
+     "links": [
+      {
+       "href": "https://openlibrary.org/opds/search?work=OL16215820W&edition=OL25078716M",
+       "type": "application/opds-publication+json",
+       "rel": "self"
+      },
+      {
+       "href": "https://openlibrary.org/opds/authors/OL7027937A/books?mode=ebooks&sort=rating",
+       "type": "application/opds+json",
+       "rel": "related",
+       "title": "More by Charles L. Richards"
+      }
+     ],
+     "images": [
+      {
+       "href": "https://archive.org/download/l_covers_0014/l_covers_0014_62.zip/0014626186-L.jpg",
+       "type": "image/jpeg",
+       "rel": "cover"
+      },
+      {
+       "href": "https://covers.openlibrary.org/b/id/14626186-L.jpg",
+       "type": "image/jpeg",
+       "rel": "cover"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "title": "Classic Books",
+    "description": "Beloved works from before 1950 that have been digitized and made available to the public as ebooks.",
+    "numberOfItems": 3617,
+    "itemsPerPage": 25,
+    "currentPage": 1
+   },
+   "links": [
+    {
+     "href": "https://openlibrary.org/opds/search?query=ddc%3A8%2A+first_publish_year%3A%5B%2A+TO+1950%5D+publish_year%3A%5B2000+TO+%2A%5D+NOT+public_scan_b%3Afalse+-subject%3A%22content_warning%3Acover%22&limit=25&sort=trending&title=Classic+Books",
+     "type": "application/opds+json",
+     "rel": "self"
+    },
+    {
+     "href": "https://openlibrary.org/opds/search?query=ddc%3A8%2A+first_publish_year%3A%5B%2A+TO+1950%5D+publish_year%3A%5B2000+TO+%2A%5D+NOT+public_scan_b%3Afalse+-subject%3A%22content_warning%3Acover%22&limit=25&sort=trending&title=Classic+Books&page=1",
+     "type": "application/opds+json",
+     "rel": "first"
+    },
+    {
+     "href": "https://openlibrary.org/opds/search?query=ddc%3A8%2A+first_publish_year%3A%5B%2A+TO+1950%5D+publish_year%3A%5B2000+TO+%2A%5D+NOT+public_scan_b%3Afalse+-subject%3A%22content_warning%3Acover%22&limit=25&sort=trending&title=Classic+Books&page=2",
+     "type": "application/opds+json",
+     "rel": "next"
+    },
+    {
+     "href": "https://openlibrary.org/opds/search?query=ddc%3A8%2A+first_publish_year%3A%5B%2A+TO+1950%5D+publish_year%3A%5B2000+TO+%2A%5D+NOT+public_scan_b%3Afalse+-subject%3A%22content_warning%3Acover%22&limit=25&sort=trending&title=Classic+Books&page=145",
+     "type": "application/opds+json",
+     "rel": "last"
+    }
+   ],
+   "publications": [
+    {
+     "metadata": {
+      "title": "Art of poetry",
+      "@type": "http://schema.org/Book",
+      "language": [
+       "en"
+      ],
+      "description": "<p>One of the first books written on what is now called aesthetics. Although parts are lost (e.g., comedy), it has been very influential in western thought, such as the part on tragedy.</p>",
+      "author": [
+       {
+        "name": "Aristotle",
+        "links": [
+         {
+          "href": "https://openlibrary.org/authors/OL22105A",
+          "type": "text/html",
+          "rel": "author"
+         },
+         {
+          "href": "https://openlibrary.org/opds/authors/OL22105A",
+          "type": "application/opds+json",
+          "rel": "author"
+         },
+         {
+          "href": "https://covers.openlibrary.org/a/olid/OL22105A-L.jpg?default=false",
+          "type": "image/jpeg",
+          "rel": "https://openlibrary.org/opds/rel/portrait"
+         }
+        ]
+       }
+      ],
+      "subject": [
+       {
+        "name": "Arts",
+        "scheme": "https://openlibrary.org/opds/rel/genre",
+        "code": "arts",
+        "links": [
+         {
+          "href": "https://openlibrary.org/opds/search?sort=trending&category=arts",
+          "type": "application/opds+json"
+         }
+        ]
+       },
+       {
+        "name": "Philosophy",
+        "scheme": "https://openlibrary.org/opds/rel/interest",
+        "code": "philosophy",
+        "links": [
+         {
+          "href": "https://openlibrary.org/opds/search?sort=trending&interest=philosophy",
+          "type": "application/opds+json"
+         }
+        ]
+       },
+       {
+        "name": "Early works to 1800",
+        "links": [
+         {
+          "href": "https://openlibrary.org/opds/search?query=subject%3A%22Early+works+to+1800%22&title=Early+works+to+1800",
+          "type": "application/opds+json"
+         }
+        ]
+       }
+      ],
+      "numberOfPages": 129,
+      "aggregateRating": {
+       "@type": "AggregateRating",
+       "ratingValue": 3.86,
+       "ratingCount": 7,
+       "bestRating": 5,
+       "worstRating": 1
+      }
+     },
+     "links": [
+      {
+       "href": "https://openlibrary.org/opds/search?work=OL13703833W&edition=OL24633152M",
+       "type": "application/opds-publication+json",
+       "rel": "self"
+      },
+      {
+       "href": "https://openlibrary.org/opds/authors/OL22105A/books?mode=ebooks&sort=rating",
+       "type": "application/opds+json",
+       "rel": "related",
+       "title": "More by Aristotle"
+      }
+     ],
+     "images": [
+      {
+       "href": "https://covers.openlibrary.org/b/id/6724430-L.jpg",
+       "type": "image/jpeg",
+       "rel": "cover",
+       "width": 309,
+       "height": 500
+      }
+     ]
+    },
+    {
+     "metadata": {
+      "title": "The Phantom of the Opera",
+      "@type": "http://schema.org/Book",
+      "language": [
+       "en"
+      ],
+      "description": "<p>“When I die and am in Heaven,” Christine Daaé’s father said, “I will send the Angel of Music to you.” It is with these words still in her ears years later that Christine accepts the disembodied voice that speaks to her to claim that divine title, and to give her singing lessons within her dressing room at the Paris Opera, as the fulfillment of her beloved father’s promise. And when those lessons lead her to a performance that astonishes the whole city, who could doubt but that the Angel had indeed come?</p>\n<p>Yet there is another, more sinister presence stalking about the Opéra Garnier: the Opera Ghost. A creature who not only makes inconvenient demands—such as the exclusive use of Box Five at every performance, as well as a sizable retainer paid monthly—but who also hangs a man for wandering into the wrong part of the Opera’s cavernous cellars, and sends a chandelier plunging down onto the heads of a packed house when his demands are not met.</p>\n<p>But is the Opéra truly host to so many supernatural phenomena, or could it be that the Angel and the Opera Ghost are in fact one and the same? And could it be also that he is far less angel than demon? And if so, will Christine realize her peril before it is too late?</p>",
+      "author": [
+       {
+        "name": "Gaston Leroux",
+        "links": [
+         {
+          "href": "https://openlibrary.org/authors/OL219597A",
+          "type": "text/html",
+          "rel": "author"
+         },
+         {
+          "href": "https://openlibrary.org/opds/authors/OL219597A",
+          "type": "application/opds+json",
+          "rel": "author"
+         },
+         {
+          "href": "https://covers.openlibrary.org/a/olid/OL219597A-L.jpg?default=false",
+          "type": "image/jpeg",
+          "rel": "https://openlibrary.org/opds/rel/portrait"
+         }
+        ]
+       }
+      ],
+      "subject": [
+       {
+        "name": "Fiction",
+        "scheme": "https://openlibrary.org/opds/rel/genre",
+        "code": "fiction",
+        "links": [
+         {
+          "href": "https://openlibrary.org/opds/search?sort=trending&category=fiction",
+          "type": "application/opds+json"
+         }
+        ]
+       },
+       {
+        "name": "Horror",
+        "scheme": "https://openlibrary.org/opds/rel/interest",
+        "code": "horror",
+        "links": [
+         {
+          "href": "https://openlibrary.org/opds/search?sort=trending&interest=horror",
+          "type": "application/opds+json"
+         }
+        ]
+       },
+       {
+        "name": "Fiction",
+        "links": [
+         {
+          "href": "https://openlibrary.org/opds/search?query=subject%3A%22Fiction%22&title=Fiction",
+          "type": "application/opds+json"
+         }
+        ]
+       }
+      ],
+      "numberOfPages": 276,
+      "aggregateRating": {
+       "@type": "AggregateRating",
+       "ratingValue": 3.85,
+       "ratingCount": 47,
+       "bestRating": 5,
+       "worstRating": 1
+      }
+     },
+     "links": [
+      {
+       "href": "https://openlibrary.org/opds/search?work=OL1833989W&edition=OL37044480M",
+       "type": "application/opds-publication+json",
+       "rel": "self"
+      },
+      {
+       "href": "https://openlibrary.org/opds/authors/OL219597A/books?mode=ebooks&sort=rating",
+       "type": "application/opds+json",
+       "rel": "related",
+       "title": "More by Gaston Leroux"
+      }
+     ],
+     "images": [
+      {
+       "href": "https://archive.org/download/l_covers_0012/l_covers_0012_62.zip/0012621718-L.jpg",
+       "type": "image/jpeg",
+       "rel": "cover",
+       "width": 333,
+       "height": 500
+      },
+      {
+       "href": "https://covers.openlibrary.org/b/id/12621718-L.jpg",
+       "type": "image/jpeg",
+       "rel": "cover",
+       "width": 333,
+       "height": 500
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "facets": [
+  {
+   "metadata": {
+    "title": "Access"
+   },
+   "links": [
+    {
+     "title": "Everything",
+     "href": "https://openlibrary.org/opds/",
+     "type": "application/opds+json",
+     "rel": [
+      "self",
+      "https://openlibrary.org/opds/rel/facet/availability"
+     ],
+     "properties": {
+      "active": true
+     }
+    },
+    {
+     "title": "Open Access",
+     "href": "https://openlibrary.org/opds/?mode=open_access",
+     "type": "application/opds+json",
+     "rel": "https://openlibrary.org/opds/rel/facet/availability"
+    },
+    {
+     "title": "Borrow",
+     "href": "https://openlibrary.org/opds/?mode=ebooks",
+     "type": "application/opds+json",
+     "rel": "https://openlibrary.org/opds/rel/facet/availability"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "title": "Language"
+   },
+   "links": [
+    {
+     "title": "All",
+     "href": "https://openlibrary.org/opds/",
+     "type": "application/opds+json",
+     "rel": [
+      "self",
+      "https://openlibrary.org/opds/rel/facet/language"
+     ],
+     "properties": {
+      "active": true
+     }
+    },
+    {
+     "title": "Abkhaz",
+     "href": "https://openlibrary.org/opds/?language=ab",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     },
+     "rel": "https://openlibrary.org/opds/rel/facet/language"
+    },
+    {
+     "title": "Afrikaans",
+     "href": "https://openlibrary.org/opds/?language=af",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 352
+     },
+     "rel": "https://openlibrary.org/opds/rel/facet/language"
+    },
+    {
+     "title": "Akan",
+     "href": "https://openlibrary.org/opds/?language=ak",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     },
+     "rel": "https://openlibrary.org/opds/rel/facet/language"
+    }
+   ]
+  }
+ ]
+}

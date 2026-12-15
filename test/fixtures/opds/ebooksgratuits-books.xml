@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:app="http://www.w3.org/2007/app" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/" xml:lang="fr" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns="http://www.w3.org/2005/Atom">
+   <id>https://www.ebooksgratuits.com/opds/feed.php</id>
+   <link type="text/html" href="https://www.ebooksgratuits.com/ebooks.php" rel="alternate"/>
+   <link type="application/atom+xml" href="https://www.ebooksgratuits.com/opds/feed.php" rel="self"/>
+   <link type="application/opensearchdescription+xml" href="/opds/opensearch.xml" rel="search" title="Rechercher sur Ebooksgratuits"/>
+   <title>Liste des ebooks</title>
+  <published>2026-12-14T06:22:12Z</published>
+  <icon>https://www.ebooksgratuits.com/favicon.png</icon>
+  <author>
+    <name>Ebooks libres et gratuits - Catalogue des livres</name>
+    <uri>https://www.ebooksgratuits.com</uri>
+    <email>contact@ebooksgratuits.com</email>
+  </author>
+  <link type="application/atom+xml" href="/opds/feed.php" rel="start" title="OPDS Catalog"/>
+
+<opensearch:totalResults>3288</opensearch:totalResults>
+<opensearch:itemsPerPage>100</opensearch:itemsPerPage>
+<link type="application/atom+xml" href="https://www.ebooksgratuits.com/opds/feed.php?page=1" rel="next" title="Next Page"/>
+   <entry>
+      <title>La Femme fidèle</title>
+      <id>https://www.ebooksgratuits.com/details.php?book=3543</id>
+      <author>
+         <name>Undset, Sigrid</name>
+         <uri>https://www.ebooksgratuits.com/ebooks.php?auteur=Undset_Sigrid</uri>
+      </author>
+      <published>2026-12-12T00:00:00-08:00</published>
+      <dcterms:language>fr</dcterms:language>
+      <link type="text/html" href="https://www.ebooksgratuits.com/details.php?book=3543" rel="alternate" title="Voir sur ebooksgratuits.com" />
+      <link type="application/atom+xml" href="https://www.ebooksgratuits.com/opds/feed.php?mode=author&amp;id=714" rel="related" title="Du même auteur" />
+      <category term="Romans" label="Romans"/>
+      <content type="text"><![CDATA[Nathalie, fille d'une militante féministe et indépendante par son métier et Sigurt, homme issu du milieu campagnard, sont mariés depuis seize ans. Lorsqu'elle découvre que son mari la trompe, ils divorcent. Elle a, à son tour, une liaison avec un ami d'enfance qui l'a toujours aimé. L'auteur analyse à travers Nathalie et son entourage, les différents aspects de l'amour conjugal, du rôle de la femme au foyer. Nous sommes en Norvège, à une époque où ce pays a déjà bien évolué au sujet de la condition féminine. Le récit se déroule au milieu de paysages merveilleux, des fjords décrits avec sobriété, mais cependant pleins de poésie et de couleurs d'une gamme infinie.<br /><br />Édition illustrée groupe Ebooks libres et gratuits]]></content>
+      <dcterms:source>https://www.ebooksgratuits.com/ebooks.php</dcterms:source>
+      <link type="application/epub+zip" href="https://www.ebooksgratuits.com/newsendbook.php?id=3543&amp;format=epub" rel="http://opds-spec.org/acquisition" />
+      <link type="application/x-mobipocket-ebook" href="https://www.ebooksgratuits.com/newsendbook.php?id=3543&amp;format=mp" rel="http://opds-spec.org/acquisition" />
+      <link type="application/pdf" href="https://www.ebooksgratuits.com/newsendbook.php?id=3543&amp;format=pdf" rel="http://opds-spec.org/acquisition" />
+      <link type="application/zip" href="https://www.ebooksgratuits.com/newsendbook.php?id=3543&amp;format=so" rel="http://opds-spec.org/acquisition" />
+   </entry>
+   <entry>
+      <title>Nouvelles scènes de la vie russe</title>
+      <id>https://www.ebooksgratuits.com/details.php?book=3542</id>
+      <author>
+         <name>Tourgueniev, Ivan Sergueïevitch</name>
+         <uri>https://www.ebooksgratuits.com/ebooks.php?auteur=Tourgueniev_Ivan+Sergue%C3%AFevitch</uri>
+      </author>
+      <published>2026-12-12T00:00:00-08:00</published>
+      <dcterms:language>fr</dcterms:language>
+      <link type="text/html" href="https://www.ebooksgratuits.com/details.php?book=3542" rel="alternate" title="Voir sur ebooksgratuits.com" />
+      <link type="application/atom+xml" href="https://www.ebooksgratuits.com/opds/feed.php?mode=author&amp;id=150" rel="related" title="Du même auteur" />
+      <category term="Nouvelles - Contes" label="Nouvelles - Contes"/>
+      <content type="text"><![CDATA[Comme les «Scènes de la vie russe», ce recueil est une création de l’éditeur français de Tourgueniev, qui a rassemblé dans ce qu’il faut bien appeler un fourre-tout des textes publiés en Russie à différentes époques et par l’intermédiaire de différentes revues ou publications. Le recueil a paru en français après la mort de l’auteur et rassemble des nouvelles, certaines longues d’autres très courtes, deux pièces de théâtre et une nouvelle par lettres. Ces récits ont été écrits avant l’abolition du servage et Tourgueniev, qui militait en sa faveur, ne prive pas de le critiquer, tout en évitant de provoquer la censure tsariste. La mort, ou le désastre, cette constante dans l’œuvre de Tourgueniev, est présente dans les quatre premières pièces du recueil.<br />L’auberge du grand chemin (1855). Le serf d’une riche veuve, qui a gagné quelque argent en travaillant beaucoup, lui achète un bout de terrain et bâtit une auberge. Il épouse une lingère, serve de la même maîtresse et beaucoup plus jeune que lui, et leur affaire prospère. Un jour un jeune commis accompagnant son patron fait halte et séduit l’épouse de l’aubergiste...<br />L’Antchar. Cette nouvelle tire son nom d’un arbre fabuleux cité dans un poème de Pouchkine, lequel poème intervient dans le récit. Un gentilhomme, jeune encore, vient visiter une de ses propriétés, à la campagne. Un voisin vient lui rendre visite et l’invite à dîner. Il fait la connaissance d’une jeune et jolie jeune fille, une autre voisine, Nadejda, et de son frère, Piotr. Celui-ci est un bohème doué, qui chante, joue de la guitare et anime toute la jeunesse locale, il boit beaucoup. La jeune fille de la maison, Marie est amoureuse de Piotr, et le supplie de se ranger et d’arrêter cette vie stérile. Nadejda flirte avec notre héros, qui se rend au bal de la ville voisine, où toute la jeunesse locale se retrouve...<br />Le pain d’autrui (1848). Pièce de théâtre. La jeune propriétaire d’un domaine à la campagne, Olga, qui vit à Saint-Pétersbourg, vient le visiter pour la première fois depuis de nombreuses années, afin de le présenter à son mari, Pavel, haut fonctionnaire. Elle y retrouve un vieux gentilhomme pauvre, Kousofkine, qui y est hébergé depuis de longues années. D’autres visiteurs, des voisins, arrivent pour saluer les nouveaux arrivants. On se met à table et au cours du repas les nouveaux arrivants s’amusent à ridiculiser le malheureux Kousofkine et à l’enivrer...<br />Une correspondance. Le narrateur comment, se trouvant à Dresde, on lui signale la présence d’un compatriote, Alexis, gravement malade. Il lui tient compagnie, se lie d’amitié, bien qu’il n’y ait aucune illusion à se faire sur son état, et reçoit d’Alexis, quelques heures avant sa mort un paquet de lettres, celles qu’il a reçues d’une jeune fille, Marie, et les copies de celles qu’il lui a envoyées.<br />Deux journées dans les grands bois (1857). Cette courte nouvelle raconte deux journées de chasse dans la grande forêt russe.<br />Le partage. Pièce de théâtre. La scène se passe chez Bagalaïeff, maréchal de la noblesse du district, chargé d’arbitrer les désaccords entre gentilshommes. Il s’apprête à recevoir Bezpandine et sa sœur, Mme Kaourova, qui n’arrivent pas à se partager une propriété reçue en héritage. Des visiteurs arrivent, dont un certain Aloupkine, nouvellement arrivé dans le district, que du coup on agrège au groupe d’arbitres...<br /><br />Édition Ebooks libres et gratuits.]]></content>
+      <dcterms:source>https://www.ebooksgratuits.com/ebooks.php</dcterms:source>
+      <link type="application/epub+zip" href="https://www.ebooksgratuits.com/newsendbook.php?id=3542&amp;format=epub" rel="http://opds-spec.org/acquisition" />
+      <link type="application/x-mobipocket-ebook" href="https://www.ebooksgratuits.com/newsendbook.php?id=3542&amp;format=mp" rel="http://opds-spec.org/acquisition" />
+      <link type="application/pdf" href="https://www.ebooksgratuits.com/newsendbook.php?id=3542&amp;format=pdf" rel="http://opds-spec.org/acquisition" />
+      <link type="application/zip" href="https://www.ebooksgratuits.com/newsendbook.php?id=3542&amp;format=so" rel="http://opds-spec.org/acquisition" />
+   </entry>
+</feed>
