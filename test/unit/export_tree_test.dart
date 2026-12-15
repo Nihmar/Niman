@@ -184,6 +184,31 @@ void main() {
     },
   );
 
+  // #1547: the names of a selection are relative to the folder that holds it
+  // all, and so is what the pages read: the heading a link lands on, and the
+  // picture the engine fetches.
+  test('a selection in one folder finds its headings and pictures', () async {
+    File(p.join(notes, 'from.md'))
+        .writeAsStringSync('[[to#Issue #12]]\n\n![p](shot.png)\n');
+    File(p.join(notes, 'to.md')).writeAsStringSync('# Issue #12\n');
+    File(p.join(notes, 'shot.png')).writeAsBytesSync([1, 2, 3]);
+    final root = ExportTreePages.walkSelection(lib.path, [
+      'Notes/from.md',
+      'Notes/to.md',
+      'Notes/shot.png',
+    ]);
+    final page = ExportTreePages.built(
+      '[[to#Issue #12]]\n\n![p](shot.png)\n',
+      'from.md',
+      root,
+      'en',
+      '.pdf',
+      embedPictures: true,
+    ).html;
+    expect(page, contains(Uri.file(p.join(notes, 'shot.png')).toString()));
+    expect(page, contains('href="to.pdf#issue-12"'));
+  });
+
   test('what is gone, or hidden, is left out of a selection', () async {
     await TreeExport.run(
       dir: lib.path,

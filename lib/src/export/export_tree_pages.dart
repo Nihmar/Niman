@@ -99,7 +99,9 @@ abstract final class ExportTreePages {
         _visit(Directory(abs), rel, entries);
       }
     }
-    return index(root, entries);
+    // The names are relative to the folder that holds them all, so that is
+    // the walk's root: a picture or a linked note is read from under it.
+    return index(p.join(root, base), entries);
   }
 
   /// The deepest folder that holds every one of [paths]: '' when they share
