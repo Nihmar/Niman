@@ -5,6 +5,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:meta/meta.dart';
 import 'package:niman/src/core/bounded_folder_cache.dart';
 import 'package:niman/src/core/file_holds.dart';
 import 'package:niman/src/core/logging.dart';
@@ -82,6 +83,11 @@ final class BookCovers {
   int _running = 0;
   bool _heavyRunning = false;
   bool _closed = false;
+
+  /// How many books were looked for among the covers kept, have none there and
+  /// wait for their turn to have one made.
+  @visibleForTesting
+  int get waiting => _waiting.length;
 
   /// The cover of [book].
   ///

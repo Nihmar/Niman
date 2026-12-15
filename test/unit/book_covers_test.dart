@@ -439,9 +439,7 @@ void main() {
     test('at most two are made at a time', () async {
       final books = covers();
       final requests = [for (var i = 1; i <= 5; i++) books.request(_book(i))];
-      await until(() => maker.started.length == 2);
-      await pumpEventQueue();
-      expect(maker.started, hasLength(2));
+      await until(() => maker.started.length == 2 && books.waiting == 3);
       maker.make(maker.started.first);
       await until(() => maker.started.length == 3);
       for (final request in requests) {
@@ -457,8 +455,7 @@ void main() {
       final rest = [
         for (final id in [2, 3, 4]) books.request(_book(id)),
       ];
-      // Every lookup is over once nothing is left to begin.
-      await pumpEventQueue();
+      await until(() => books.waiting == 3);
       maker.make('book1.epub');
       await first.bytes;
       await maker.began('book4.epub');
@@ -488,7 +485,7 @@ void main() {
         books.request(_book(3)),
         books.request(_book(2)),
       ];
-      await pumpEventQueue();
+      await until(() => books.waiting == 2);
       maker.make('book1.epub');
       await first.bytes;
       await maker.began('book2.epub');
@@ -532,10 +529,8 @@ void main() {
         ..request(_book(1, extension: 'cb7'))
         ..request(_book(2, extension: 'cbr'))
         ..request(_book(3));
-      await until(() => maker.started.length == 2);
-      await pumpEventQueue();
       // The second archive waits for the first; the EPUB does not.
-      expect(maker.started, hasLength(2));
+      await until(() => maker.started.length == 2 && books.waiting == 1);
       expect(maker.started, contains('book3.epub'));
       final archive = maker.started.firstWhere((name) => name != 'book3.epub');
       maker.make(archive);
