@@ -20,6 +20,7 @@ ShelfItem fakeShelfItem(
   String? title,
   List<String>? authors,
   String? ext,
+  String? path,
 }) {
   final n = i.toString().padLeft(3, '0');
   final extension =
@@ -32,7 +33,7 @@ ShelfItem fakeShelfItem(
   return ShelfItem(
     ShelfBook(
       id: i + 1,
-      path: 'Book $n.$extension',
+      path: path ?? 'Book $n.$extension',
       kind: kind,
       title: title ?? 'Book $n',
       authors: authors ?? ['Author $i'],

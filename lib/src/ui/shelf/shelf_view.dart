@@ -49,6 +49,7 @@ final class ShelfView extends StatefulWidget {
     this.probe,
     this.downloads,
     this.thumbnail,
+    this.grid,
     super.key,
   });
 
@@ -70,6 +71,9 @@ final class ShelfView extends StatefulWidget {
 
   /// Draws a thumbnail; the library's when null.
   final CatalogThumbnailBuilder? thumbnail;
+
+  /// What answers for the library's books; the library's own when null.
+  final ShelfGridSourceFn? grid;
 
   @override
   State<ShelfView> createState() => _ShelfViewState();
@@ -98,7 +102,10 @@ final class _ShelfViewState extends State<ShelfView> {
   void initState() {
     super.initState();
     _books = ShelfLibraryBooks(widget.session);
-    _grid = ShelfGridController(source: _books.grid, changed: _books);
+    _grid = ShelfGridController(
+      source: widget.grid ?? _books.grid,
+      changed: _books,
+    );
   }
 
   @override

@@ -12,16 +12,19 @@ import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/opds/catalog/catalog_address.dart';
 import 'package:niman/src/opds/catalog/catalog_probe_result.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
-import 'package:niman/src/reading/reading_positions.dart';
+import 'package:niman/src/shelf/grid/shelf_item.dart';
+import 'package:niman/src/shelf/grid/shelf_read_state.dart';
 import 'package:niman/src/ui/shelf/catalog_downloads.dart';
 import 'package:niman/src/ui/shelf/catalog_row_state.dart';
 import 'package:niman/src/ui/shelf/shelf_view.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:path/path.dart' as p;
 
 import '../fakes/fake_catalog_downloads.dart';
 import '../fakes/fake_catalog_feeds.dart';
 import '../fakes/fake_catalog_probe.dart';
 import '../fakes/fake_catalog_secret_store.dart';
+import '../fakes/fake_shelf_grid_source.dart';
 import '../fakes/shelf_fixture.dart';
 
 const _desktop = Size(1400, 900);
@@ -38,15 +41,20 @@ CatalogFound _found(String name) => CatalogFound(
   searchable: false,
 );
 
-ReadingEntry _read(String path, double progress) =>
-    (path: path, at: DateTime.utc(2026), progress: progress);
+ShelfItem _read(String path, double progress) => fakeShelfItem(
+  0,
+  path: path,
+  title: p.basenameWithoutExtension(path),
+  state: ShelfReadState.reading,
+  progress: progress,
+);
 
 void main() {
   late ShelfFixture fx;
   late FakeCatalogFeeds feeds;
   late FakeCatalogProbe probe;
   late List<String> opened;
-  late List<ReadingEntry> reading;
+  late List<ShelfItem> reading;
 
   setUp(() {
     probe = FakeCatalogProbe();
@@ -93,7 +101,7 @@ void main() {
             openFile: opened.add,
             opener: (catalog, access) => feeds,
             probe: probe.call,
-            reading: (root) async => reading,
+            grid: () async => FakeShelfGridSource(reading),
             downloads: downloads,
           ),
         ),
@@ -141,8 +149,11 @@ void main() {
             tester.widget<ListTile>(tile(AppStrings.shelfInLibrary)).selected,
             isTrue,
           );
-          expect(find.byKey(const Key('shelf-library-page')), findsOneWidget);
-          expect(find.byKey(const Key('shelf-grid-pending')), findsOneWidget);
+          expect(
+            find.byKey(const PageStorageKey<String>('shelf-library-page')),
+            findsOneWidget,
+          );
+          expect(find.byKey(const Key('shelf-grid-heading')), findsOneWidget);
         },
         variant: variant ?? TargetPlatformVariant.only(TargetPlatform.android),
       );
@@ -155,13 +166,19 @@ void main() {
       await tester.tap(tile('Home'));
       await tester.pumpAndSettle();
       expect(tester.widget<ListTile>(tile('Home')).selected, isTrue);
-      expect(find.byKey(const Key('shelf-library-page')), findsNothing);
+      expect(
+        find.byKey(const PageStorageKey<String>('shelf-library-page')),
+        findsNothing,
+      );
       expect(entry('b0'), findsOneWidget);
       expect(find.byKey(const Key('shelf-column')), findsOneWidget);
 
       await tester.tap(tile(AppStrings.shelfInLibrary));
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('shelf-library-page')), findsOneWidget);
+      expect(
+        find.byKey(const PageStorageKey<String>('shelf-library-page')),
+        findsOneWidget,
+      );
     });
 
     testWidgets("the tablet keeps a thumb's targets in the column", (
@@ -184,7 +201,10 @@ void main() {
       ) async {
         await boot(tester, size: size);
         expect(find.byKey(const Key('shelf-column')), findsNothing);
-        expect(find.byKey(const Key('shelf-library-page')), findsOneWidget);
+        expect(
+          find.byKey(const PageStorageKey<String>('shelf-library-page')),
+          findsOneWidget,
+        );
         expect(find.byKey(const Key('shelf-catalogs-button')), findsOneWidget);
         expect(find.text(AppStrings.shelfCatalogs), findsOneWidget);
       });
@@ -209,7 +229,10 @@ void main() {
       expect(find.byKey(const Key('shelf-catalogs-page')), findsOneWidget);
       await tester.pageBack();
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('shelf-library-page')), findsOneWidget);
+      expect(
+        find.byKey(const PageStorageKey<String>('shelf-library-page')),
+        findsOneWidget,
+      );
     });
 
     testWidgets('a catalog page follows an edit, and goes with its catalog', (
@@ -268,10 +291,15 @@ void main() {
       expect(find.byKey(const Key('catalog-book-page')), findsNothing);
       expect(find.byKey(const Key('shelf-catalogs-page')), findsNothing);
       expect(find.byKey(const Key('catalog-entries')), findsNothing);
-      expect(find.byKey(const Key('shelf-library-page')), findsOneWidget);
+      expect(
+        find.byKey(const PageStorageKey<String>('shelf-library-page')),
+        findsOneWidget,
+      );
       expect(
         Navigator.of(
-          tester.element(find.byKey(const Key('shelf-library-page'))),
+          tester.element(
+            find.byKey(const PageStorageKey<String>('shelf-library-page')),
+          ),
         ).canPop(),
         isFalse,
         reason: 'the reader would otherwise open behind them',
@@ -333,10 +361,10 @@ void main() {
       expect(find.text(AppStrings.homeReadingEmpty), findsOneWidget);
     });
 
-    testWidgets("the books' grid is not faked: its place says it is to come", (
-      tester,
-    ) async {
+    testWidgets('a library without books says so in the grid', (tester) async {
+      reading = [];
       await boot(tester);
+      expect(find.byKey(const Key('shelf-grid-empty')), findsOneWidget);
       expect(find.text(AppStrings.shelfNoBooks), findsOneWidget);
     });
   });
@@ -370,7 +398,10 @@ void main() {
       fx.session.features.value = off();
       await tester.pumpAndSettle();
       expect(entry('b0'), findsNothing);
-      expect(find.byKey(const Key('shelf-library-page')), findsOneWidget);
+      expect(
+        find.byKey(const PageStorageKey<String>('shelf-library-page')),
+        findsOneWidget,
+      );
     });
 
     testWidgets('off, a phone has no Catalogs button', (tester) async {
@@ -378,7 +409,10 @@ void main() {
       fx.session.features.value = off();
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('shelf-catalogs-button')), findsNothing);
-      expect(find.byKey(const Key('shelf-library-page')), findsOneWidget);
+      expect(
+        find.byKey(const PageStorageKey<String>('shelf-library-page')),
+        findsOneWidget,
+      );
     });
 
     testWidgets('off, a catalog page that is open closes', (tester) async {
@@ -393,7 +427,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(entry('b0'), findsNothing);
       expect(find.byKey(const Key('shelf-catalogs-page')), findsNothing);
-      expect(find.byKey(const Key('shelf-library-page')), findsOneWidget);
+      expect(
+        find.byKey(const PageStorageKey<String>('shelf-library-page')),
+        findsOneWidget,
+      );
     });
   });
 
