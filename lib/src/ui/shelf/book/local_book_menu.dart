@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The **⋮** menu of a narrow library book's page (#1524): what the buttons
@@ -25,9 +26,14 @@ final class LocalBookMenu extends StatelessWidget {
       onSelected: (action) => action(),
       itemBuilder: (context) => [
         if (again != null)
-          PopupMenuItem(value: again, child: Text(AppStrings.shelfReadAgain)),
+          menuItem(
+            context,
+            value: again,
+            child: Text(AppStrings.shelfReadAgain),
+          ),
         if (note != null)
-          PopupMenuItem(
+          menuItem(
+            context,
             value: note,
             child: Text(AppStrings.annotationOpenNote),
           ),
