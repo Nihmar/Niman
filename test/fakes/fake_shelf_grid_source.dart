@@ -47,7 +47,7 @@ ShelfItem fakeShelfItem(
 
 /// One page asked of [FakeShelfGridSource], answered by the test.
 final class FakePageCall {
-  FakePageCall(this.filter, this.sort, this.after, this.limit);
+  new(this.filter, this.sort, this.after, this.limit);
 
   final ShelfFilter filter;
   final ShelfSort sort;
@@ -60,7 +60,7 @@ final class FakePageCall {
 /// answer it; otherwise it answers at once, `next` being the number of books
 /// gone through.
 final class FakeShelfGridSource implements ShelfGridSource {
-  FakeShelfGridSource(this.books, {this.hold = false});
+  new(this.books, {this.hold = false});
 
   List<ShelfItem> books;
   bool hold;

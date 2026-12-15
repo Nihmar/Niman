@@ -354,10 +354,7 @@ void main() {
       tester,
     ) async {
       ShelfGridController? grid;
-      reading = [
-        for (var i = 0; i < 120; i++)
-          fakeShelfItem(i, state: ShelfReadState.unread),
-      ];
+      reading = [for (var i = 0; i < 120; i++) fakeShelfItem(i)];
       await boot(
         tester,
         headerBuilder: (context, controller) {
@@ -409,7 +406,7 @@ void main() {
       expect(() => grid!.addListener(() {}), throwsFlutterError);
     });
 
-    testWidgets('a header is above the Catalogs button\'s place', (
+    testWidgets("a header is above the Catalogs button's place", (
       tester,
     ) async {
       await boot(
