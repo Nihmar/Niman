@@ -19,6 +19,7 @@ import 'package:niman/src/db/index_reconcile.dart';
 import 'package:niman/src/db/index_restem.dart';
 import 'package:niman/src/db/index_scan.dart';
 import 'package:niman/src/db/index_tree.dart';
+import 'package:niman/src/db/index_work.dart';
 import 'package:niman/src/db/read_cancel.dart';
 import 'package:niman/src/frontmatter/parser.dart';
 import 'package:niman/src/search/tokens/stem_language.dart';
@@ -53,14 +54,24 @@ final class Indexer {
   /// The rewrite of a folder's rows to its new path (#1063).
   late final IndexMove _move = IndexMove(_db, _dao, _store, _tree);
 
+  /// The writes of this index and its long passes, ended by [close].
+  final IndexWork _work = IndexWork();
+
   /// The directory-at-a-time full scan (#302).
-  late final IndexReconciler _scan = IndexReconciler(_db, _dao, _tree, _store);
+  late final IndexReconciler _scan = IndexReconciler(
+    _db,
+    _dao,
+    _tree,
+    _store,
+    _work,
+  );
 
   /// The pass that makes the stems of the notes again (#1508).
   late final IndexRestem _restem = IndexRestem(
     _db,
     _tree,
     _store,
+    _work,
     () async => await beforeRestemWrite?.call(),
   );
 
@@ -96,9 +107,8 @@ final class Indexer {
   /// content pass reads them, with [onProgress], and only the stem table is
   /// written. The index answers searches meanwhile. [stopped] ends the pass
   /// between two chunks; it resumes where it stopped, at the next call.
-  Future<void> restemNotes(String root, {bool Function()? stopped}) async {
-    await _restem.run(root, step: _synchronized, stopped: stopped);
-  }
+  Future<void> restemNotes(String root, {bool Function()? stopped}) =>
+      _work.pass(() => _restem.run(root, stopped: stopped));
 
   /// The DAO over the same database, exposed for read-side callers.
   NoteDao get dao => _dao;
@@ -172,14 +182,25 @@ final class Indexer {
   set awaitedByWriter(bool Function(String rel) awaited) =>
       _tree.awaited = awaited;
 
-  Future<void> _chain = Future<void>.value();
-
   /// Runs [fn] serially with every other index mutation.
-  Future<T> _synchronized<T>(Future<T> Function() fn) {
-    final next = _chain.then((_) => fn());
-    _chain = next.then<void>((_) {}, onError: (Object _) {});
-    return next;
-  }
+  Future<T> _synchronized<T>(Future<T> Function() fn) => _work.step(fn);
+
+  /// Whether [close] was asked for: a pass that has ended may have stopped
+  /// short.
+  bool get closing => _work.stopping;
+
+  /// Runs [build], which writes to this index outside the mutex, as one of
+  /// the passes [close] waits for; it asks [closing] between its writes.
+  Future<void> beside(Future<void> Function() build) => _work.pass(build);
+
+  /// Ends this indexer's work, so the database can be closed: a scan or a
+  /// stem pass stops between two of its steps, the writes already asked for
+  /// are made, and one asked for later throws a [StateError].
+  ///
+  /// What a stopped pass leaves is what a killed app leaves: the next scan,
+  /// or the next stem pass, goes on from it. A step that is long is waited
+  /// for up to [IndexWork.close]'s bound.
+  Future<void> close() => _work.close();
 
   /// Rebuilds the index from a full disk scan of `root`.
   ///
@@ -195,8 +216,8 @@ final class Indexer {
   /// It holds the mutex a directory at a time, not for the whole walk: a
   /// note made, renamed or deleted meanwhile is written at once (#697), on
   /// a phone's first index as on a million notes' rescan. Two scans still
-  /// run one after the other.
-  Future<void> fullScan(String root) {
+  /// run one after the other. [close] ends it between two directories.
+  Future<void> fullScan(String root) => _work.pass(() {
     final next = _scans.then(
       (_) => _scan.fullScan(
         root,
@@ -207,7 +228,7 @@ final class Indexer {
     );
     _scans = next.then<void>((_) {}, onError: (Object _) {});
     return next;
-  }
+  });
 
   /// The scans, one after the other: each takes the mutex a step at a
   /// time, so the mutex alone no longer keeps two apart.
@@ -238,6 +259,8 @@ final class Indexer {
   /// scan writes digests it read, and a row written without one would lose
   /// the digest the rename pairing keys on — so this is the empty index's
   /// alone.
+  ///
+  /// Throws a [StateError] when [close] ends it before the tree is whole.
   Future<bool> indexTreeFirst(String root) {
     return _synchronized(() async {
       final wrote = await _scan.treeFirst(root, onChanged: onChanged);

@@ -95,7 +95,7 @@ final class LibraryIndexPasses {
         IndexingStatus.contentOwed.value = true;
       }
       await pass();
-      if (contents) _log.info('first index complete');
+      if (contents && !indexer.closing) _log.info('first index complete');
     } on Object catch (error) {
       // The periodic rescan finds what is still missing and reads it.
       _log.error('index pass failed: $error');

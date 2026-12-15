@@ -221,7 +221,7 @@ final class IndexTree {
   ///
   /// Returns the parsed contents and the digest map for every entry
   /// [old] is keyed root-relative, which serves both a full scan and a
-  /// subtree walk.
+  /// subtree walk. [cancel] cuts the read short ([readRelContents]).
   Future<({Map<String, NoteContent> contents, Map<String, String> shas})>
   readContents(
     String root,
@@ -230,6 +230,7 @@ final class IndexTree {
     bool? contentOwed,
     int progressTotal = 0,
     int doneBase = 0,
+    ReadCancel? cancel,
   }) async {
     final shas = <String, String>{};
     final todo = <String>[];
@@ -270,6 +271,7 @@ final class IndexTree {
       todo,
       total: progressTotal,
       doneBase: doneBase,
+      cancel: cancel,
     );
     for (final c in contents.values) {
       shas[c.rel] = c.sha256;
