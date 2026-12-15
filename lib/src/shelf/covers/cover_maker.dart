@@ -37,11 +37,13 @@ typedef CoverMaker = Future<CoverOutcome> Function(CoverTask task);
 const AppLogger _log = AppLogger(name: 'shelf-covers');
 
 /// Makes the cover of a book: the picture read out of the file (an archive
-/// is opened on an isolate that [CoverTask.abort] kills), scaled by the
-/// engine's codecs, and encoded as a JPEG on an isolate.
+/// is opened on an isolate that is let run to its end, and its file closed),
+/// scaled by the engine's codecs, and encoded as a JPEG on an isolate.
 ///
-/// Never throws: a file that cannot be read just now, a stop, or a pdfium
-/// that did not start is a failure; a file with nothing to show is none.
+/// Never throws: a file that cannot be read just now, a stop ([CoverTask.abort]
+/// is checked between the steps, never by killing one), a pdfium that did not
+/// start or any pdfium error that is not a verdict on the file is a failure;
+/// a file with nothing to show is none.
 Future<CoverOutcome> makeCover(CoverTask task) async {
   try {
     final (:pixels, :failed) = await _pixelsOf(task);

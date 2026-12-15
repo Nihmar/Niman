@@ -56,6 +56,48 @@ final class _Closing extends Fake implements PdfDocument {
   }
 }
 
+/// A page that does not render, and the document that holds it.
+final class _Page extends Fake implements PdfPage {
+  @override
+  double get width => 595;
+
+  @override
+  double get height => 842;
+
+  @override
+  PdfPageRenderCancellationToken createCancellationToken() => _Token();
+
+  @override
+  Future<PdfImage?> render({
+    int x = 0,
+    int y = 0,
+    int? width,
+    int? height,
+    double? fullWidth,
+    double? fullHeight,
+    int? backgroundColor,
+    PdfPageRotation? rotationOverride,
+    PdfAnnotationRenderingMode annotationRenderingMode =
+        PdfAnnotationRenderingMode.annotationAndForms,
+    int flags = PdfPageRenderFlags.none,
+    PdfPageRenderCancellationToken? cancellationToken,
+    PdfPageRenderPriority? priority,
+  }) async => null;
+}
+
+final class _Token extends Fake implements PdfPageRenderCancellationToken {
+  @override
+  void cancel() {}
+}
+
+final class _Blank extends Fake implements PdfDocument {
+  @override
+  final List<PdfPage> pages = [_Page()];
+
+  @override
+  Future<void> dispose() async {}
+}
+
 void main() {
   late Directory dir;
   var pdfium = false;
@@ -156,5 +198,60 @@ void main() {
       ),
     );
     expect(jpegSize(outcome.bytes!), (339, 480));
+  });
+
+  group('what pdfium says of the file', () {
+    // These need no pdfium: the opener answers.
+    Future<PdfDocument> Function(String) refusing(PdfException error) =>
+        (_) async => throw error;
+
+    Future<void> expectVerdict(PdfException error, {required bool none}) async {
+      final path = p.join(dir.path, 'verdict.pdf');
+      File(path).writeAsBytesSync([1, 2, 3]);
+      final render = renderPdfCover(path, CoverAbort(), open: refusing(error));
+      if (none) {
+        expect(await render, isNull);
+      } else {
+        await expectLater(render, throwsA(same(error)));
+      }
+    }
+
+    test('a format, a password and a security error are the file\'s', () async {
+      await expectVerdict(const PdfException('format', 3), none: true);
+      await expectVerdict(const PdfException('password', 4), none: true);
+      await expectVerdict(const PdfException('security', 5), none: true);
+      await expectVerdict(const PdfPasswordException('password'), none: true);
+    });
+
+    test('any other error, or none, may pass and is not kept', () async {
+      await expectVerdict(const PdfException('unknown'), none: false);
+      await expectVerdict(const PdfException('file', 2), none: false);
+      await expectVerdict(const PdfException('unknown', 1), none: false);
+      await expectVerdict(const PdfException('page', 6), none: false);
+    });
+
+    test('a page that does not render is a failure that may pass', () async {
+      final path = p.join(dir.path, 'blank.pdf');
+      File(path).writeAsBytesSync([1, 2, 3]);
+      await expectLater(
+        renderPdfCover(path, CoverAbort(), open: (_) async => _Blank()),
+        throwsA(isA<StateError>()),
+      );
+    });
+
+    test('a render stopped by the word is not a failure of the file', () async {
+      final path = p.join(dir.path, 'stopped.pdf');
+      File(path).writeAsBytesSync([1, 2, 3]);
+      final abort = CoverAbort();
+      final cover = renderPdfCover(
+        path,
+        abort,
+        open: (_) async {
+          abort.raise();
+          return _Blank();
+        },
+      );
+      expect(await cover, isNull);
+    });
   });
 }
