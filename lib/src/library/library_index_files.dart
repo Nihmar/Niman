@@ -8,13 +8,16 @@ import 'package:drift/native.dart';
 import 'package:drift/remote.dart' show DriftRemoteException;
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/db/indexer.dart';
 
-/// Opens, repairs and deletes the index file of a library (T-ML-03, #368).
+/// Opens, repairs, closes and deletes the index file of a library (T-ML-03,
+/// #368).
 ///
 /// The session's own connection to each library's index goes through here:
-/// [open] warms it and rebuilds a file sqlite reports as damaged, [delete]
-/// removes one for a rebuild or a forgotten library, and [ensureDerived]
-/// builds what a file from before an index feature lacks.
+/// [open] warms it and rebuilds a file sqlite reports as damaged, [close]
+/// closes it once nothing writes to it any more, [delete] removes one for a
+/// rebuild or a forgotten library, and [ensureDerived] builds what a file from
+/// before an index feature lacks.
 final class LibraryIndexFiles {
   /// Index files opened with [openDb] and located, for [delete], with
   /// [locate].
@@ -72,6 +75,24 @@ final class LibraryIndexFiles {
     }
   }
 
+  /// The indexer of each index this opened and has not closed.
+  final Map<IndexDatabase, Indexer> _indexers = Map.identity();
+
+  /// The one indexer that writes to [db], which [close] ends.
+  Indexer indexerOf(IndexDatabase db) => _indexers[db] ??= Indexer(db);
+
+  /// Closes [db] once its indexer's work has ended (`Indexer.close`): a scan
+  /// still writing into a closing database was cut in the middle of a
+  /// transaction, and left its file open.
+  ///
+  /// Keyed by the database, so a library closed while it is still opening
+  /// ends its first walk too.
+  Future<void> close(IndexDatabase? db) async {
+    if (db == null) return;
+    await _indexers.remove(db)?.close();
+    await db.close();
+  }
+
   /// Deletes the index file of a library, if it can be found.
   ///
   /// The file and the write-ahead log beside it go together: a rebuilt index
@@ -99,16 +120,28 @@ final class LibraryIndexFiles {
   /// [IndexDatabase.ensureTagCounts] and
   /// [IndexDatabase.ensureStemTrigrams],
   /// logged rather than thrown: their readers answer without them, only
-  /// slower.
+  /// slower. [close] waits for the one being built, and the next open builds
+  /// the rest.
   Future<void> ensureDerived(IndexDatabase db) async {
+    final indexer = _indexers[db];
+    if (indexer == null) return;
+    await indexer.beside(() => _ensureDerived(db, indexer));
+  }
+
+  Future<void> _ensureDerived(IndexDatabase db, Indexer indexer) async {
     final clock = Stopwatch()..start();
     try {
-      await db.ensureRecentIndex();
-      await db.ensureCreatedIndex();
-      await db.ensureNameIndex();
-      await db.ensurePinnedIndex();
-      await db.ensureTagCounts();
-      await db.ensureStemTrigrams();
+      for (final ensure in [
+        db.ensureRecentIndex,
+        db.ensureCreatedIndex,
+        db.ensureNameIndex,
+        db.ensurePinnedIndex,
+        db.ensureTagCounts,
+        db.ensureStemTrigrams,
+      ]) {
+        if (indexer.closing) return;
+        await ensure();
+      }
       _log.debug(
         'notes_recent, tag counts and name trigrams ready in '
         '${clock.elapsedMilliseconds} ms',

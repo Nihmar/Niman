@@ -18,18 +18,20 @@ import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/index_content_store.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/index_tree.dart';
+import 'package:niman/src/db/index_work.dart';
 import 'package:niman/src/search/tokens/index_bounds.dart';
 
 /// Makes the stems of the notes again.
 final class IndexRestem {
   /// Creates the pass over [_db], reading through [_tree] and writing
-  /// through [_store].
-  new(this._db, this._tree, this._store, this.beforeWrite)
+  /// through [_store], its writes the steps of [_work].
+  new(this._db, this._tree, this._store, this._work, this.beforeWrite)
     : _log = const AppLogger(name: 'indexer');
 
   final IndexDatabase _db;
   final IndexTree _tree;
   final IndexContentStore _store;
+  final IndexWork _work;
   final AppLogger _log;
 
   /// How many notes are read and written per chunk.
@@ -46,31 +48,24 @@ final class IndexRestem {
 
   bool _running = false;
 
-  /// Runs the pass if one is owed; answers how many notes it made again. Each
-  /// [step] takes the indexer's lock for its writes, and the reads go on
-  /// without it. [stopped] ends the pass between two chunks.
-  Future<int> run(
-    String root, {
-    required Future<T> Function<T>(Future<T> Function() fn) step,
-    bool Function()? stopped,
-  }) async {
+  /// Runs the pass if one is owed; answers how many notes it made again. Its
+  /// writes take the indexer's lock a step at a time, and the reads go on
+  /// without it. [stopped], or the index closing, ends the pass between two
+  /// steps.
+  Future<int> run(String root, {bool Function()? stopped}) async {
     if (_running) return 0;
     _running = true;
     try {
-      return await _run(root, step, stopped);
+      return await _run(root, stopped);
     } finally {
       _running = false;
     }
   }
 
-  Future<int> _run(
-    String root,
-    Future<T> Function<T>(Future<T> Function() fn) step,
-    bool Function()? stopped,
-  ) async {
+  Future<int> _run(String root, bool Function()? stopped) async {
     final state = _store.stemState;
     final clock = Stopwatch()..start();
-    final total = await step(() async {
+    final total = await _work.step(() async {
       final pass = await state.pass;
       if (pass == null) return -1;
       final row = await _db
@@ -85,8 +80,8 @@ final class IndexRestem {
     _log.info('stems: making them again for $total note(s)');
     var done = 0;
     while (true) {
-      if (stopped?.call() ?? false) return done;
-      final taken = await step(() async {
+      if (_work.stopping || (stopped?.call() ?? false)) return done;
+      final taken = await _work.step(() async {
         final pass = await state.pass;
         if (pass == null) return null;
         final page = await _db
@@ -103,14 +98,19 @@ final class IndexRestem {
       });
       if (taken == null || taken.page.isEmpty) break;
       final rows = taken.page;
-      final contents = await _tree.readRelContents(
-        root,
-        [for (final row in rows) row.read<String>('path')],
-        total: total,
-        doneBase: done,
+      final contents = await _work.cancellable(
+        (cancel) => _tree.readRelContents(
+          root,
+          [for (final row in rows) row.read<String>('path')],
+          total: total,
+          doneBase: done,
+          cancel: cancel,
+        ),
       );
+      // Cut short, maybe: a note missing here is not one no one can read.
+      if (_work.stopping) return done;
       await beforeWrite();
-      final wrote = await step(
+      final wrote = await _work.step(
         () => _db.transaction(() async {
           // The languages changed while the chunk was read: the pass it was
           // read for is another one, which starts from its own cursor, and

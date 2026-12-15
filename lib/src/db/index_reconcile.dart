@@ -34,6 +34,7 @@ import 'package:niman/src/db/index_note_content.dart';
 import 'package:niman/src/db/index_scan.dart';
 import 'package:niman/src/db/index_tree.dart';
 import 'package:niman/src/db/index_tree_first.dart';
+import 'package:niman/src/db/index_work.dart';
 import 'package:niman/src/db/pending_link_queue.dart';
 import 'package:niman/src/db/scan_late_pairing.dart';
 import 'package:niman/src/db/scan_orphans.dart';
@@ -45,8 +46,8 @@ import 'package:niman/src/db/scan_touches.dart';
 /// its mutex before calling in; [fullScan] takes it a step at a time.
 final class IndexReconciler {
   /// Creates the reconciler over the given [IndexDatabase], sharing the
-  /// tree sync and content store of the indexer facade.
-  new(this._db, this._dao, this._tree, this._store)
+  /// tree sync, the content store and the work of the indexer facade.
+  new(this._db, this._dao, this._tree, this._store, this._work)
     : _log = const AppLogger(name: 'indexer');
 
   final IndexDatabase _db;
@@ -57,10 +58,18 @@ final class IndexReconciler {
 
   final IndexContentStore _store;
 
+  /// Says when the index is closing, which ends a scan between two steps.
+  final IndexWork _work;
+
   final AppLogger _log;
 
   /// The first index of an empty library, the tree alone.
-  late final IndexTreeFirst _treeFirst = IndexTreeFirst(_db, _dao, _tree);
+  late final IndexTreeFirst _treeFirst = IndexTreeFirst(
+    _db,
+    _dao,
+    _tree,
+    _work,
+  );
 
   /// The link edges the walk defers to its end.
   late final PendingLinkQueue _links = PendingLinkQueue(_db, _store);
@@ -95,12 +104,17 @@ final class IndexReconciler {
   /// fallback, and for explicit re-index. Answers whether the index wrote;
   /// [onChanged] fires once at the end when it did, and [onRemoved] with
   /// the paths the scan pruned.
+  ///
+  /// When the index closes the scan ends between two steps: the directories
+  /// it reached are written, and nothing is paired or pruned on the word of
+  /// half a walk. The next scan does the rest.
   Future<void> fullScan(
     String root, {
     required Future<T> Function<T>(Future<T> Function() fn) step,
     void Function(IndexChange change)? onChanged,
     void Function(Set<String> removed)? onRemoved,
   }) async {
+    if (_work.stopping) return;
     // Each [step] holds the indexer's lock: the setup, one directory, the
     // close. Between them a write outside the scan goes through — a note
     // made during a long walk opens at once (#697) — and [touches] keeps
@@ -130,9 +144,10 @@ final class IndexReconciler {
     var entries = 0;
     var files = 0;
     var reads = 0;
+    var whole = false;
     final removed = <String>{};
     try {
-      final walk = await DirWalker.start(root);
+      final walk = await _work.walk(root);
       Object? failure;
       try {
         for (
@@ -156,6 +171,8 @@ final class IndexReconciler {
             progressTotal: progressTotal,
             readsDone: reads,
           );
+          // Cut short, maybe: what was read is not all the folder has.
+          if (_work.stopping) break;
           final readMs = dirClock.elapsedMilliseconds;
           final current = listing;
           final result = await step(() => _reconcileDir(root, current, read));
@@ -180,6 +197,12 @@ final class IndexReconciler {
         await walk.close(error: failure);
       }
       await step(() async {
+        if (_work.stopping) {
+          // The stems the walk wrote are known to this scan alone: the links
+          // waiting for them are answered now, or no later scan would.
+          await _store.dangling.flush();
+          return;
+        }
         if (hadRows) {
           final paired = await _late.pair(
             root,
@@ -197,12 +220,19 @@ final class IndexReconciler {
         // The notes this walk made answer links that were waiting.
         await _store.dangling.flush();
         if (contentOwed && await _store.repairDerivedRows()) wrote = true;
+        whole = true;
       });
     } finally {
       await step(() async {
         touches.end();
         await _orphans.close();
       });
+    }
+    // Not [IndexWork.stopping]: a scan that had ended by then tells what it
+    // pruned, which no later scan would.
+    if (!whole) {
+      _log.info('fullScan $root: stopped, the index is closing');
+      return;
     }
     _log.info(
       'fullScan $root: $entries entr(ies) ($files file, '
@@ -273,13 +303,16 @@ final class IndexReconciler {
         version: version,
       );
     }
-    final read = await _tree.readContents(
-      root,
-      state.entries,
-      state.old,
-      contentOwed: contentOwed,
-      progressTotal: progressTotal,
-      doneBase: readsDone,
+    final read = await _work.cancellable(
+      (cancel) => _tree.readContents(
+        root,
+        state.entries,
+        state.old,
+        contentOwed: contentOwed,
+        progressTotal: progressTotal,
+        doneBase: readsDone,
+        cancel: cancel,
+      ),
     );
     return (
       contents: read.contents,
