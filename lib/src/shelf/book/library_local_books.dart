@@ -19,15 +19,19 @@ import 'package:niman/src/shelf/book/local_book_source.dart';
 import 'package:niman/src/shelf/grid/shelf_read_state.dart';
 import 'package:niman/src/shelf/library_shelf.dart';
 
-/// The books of one open library, read and written through explicit seams.
+/// The books of one library, read and written through explicit seams.
+///
+/// It is that library's for good: once it is closed ([LibraryShelf.isDisposed])
+/// nothing is read, and a write fails rather than land in the notes of the
+/// library opened after it.
 final class LibraryLocalBooks implements LocalBookSource {
-  /// Books of whichever library the seams answer for.
+  /// The books of the library of [shelf].
   ///
-  /// [shelf] is the open library's Shelf, null when none is; its `want` has
-  /// completed before a book is asked for. [verdicts] are its verdict notes,
-  /// null when there is no library or it does not annotate, and [annotates]
-  /// says whether it does. [beforeWrite] runs before a note is written (the
-  /// open editors save theirs), [onWritten] after one was, and [today] is the
+  /// [verdicts] are its verdict notes, null when it is closed or does not
+  /// annotate, and [annotates] says whether it does. [beforeWrite] runs before
+  /// a book's companion note, library-relative, is written (an open editor of
+  /// it saves first, or it would write its copy back over the change); not for
+  /// a note that is made. [onWritten] runs after one was, and [today] is the
   /// day a book is marked as read.
   new({
     required this.shelf,
@@ -38,15 +42,14 @@ final class LibraryLocalBooks implements LocalBookSource {
     this.today = DateTime.now,
   });
 
-  /// The open library's Shelf, or null when none is.
-  final LibraryShelf? Function() shelf;
+  /// The library's Shelf.
+  final LibraryShelf shelf;
 
-  /// The open library's verdicts, or null when they are not to be read or
-  /// written.
+  /// The library's verdicts, or null when they are not to be read or written.
   final Future<VerdictNotes?> Function() verdicts;
 
-  /// Runs before a note is written.
-  final Future<void> Function()? beforeWrite;
+  /// Runs before a companion note is written.
+  final Future<void> Function(String companion)? beforeWrite;
 
   /// Runs after a note was written.
   final void Function()? onWritten;
@@ -62,8 +65,8 @@ final class LibraryLocalBooks implements LocalBookSource {
 
   @override
   Future<LocalBook?> read(String path) async {
-    final shelf = this.shelf();
-    if (shelf == null) return null;
+    if (shelf.isDisposed) return null;
+    await shelf.want();
     final book = (await shelf.queries.byPaths([path]))[path];
     if (book == null) return null;
     final notes = annotates ? await verdicts() : null;
@@ -99,10 +102,11 @@ final class LibraryLocalBooks implements LocalBookSource {
 
   @override
   Future<void> rate(String path, int? stars) =>
-      _write((notes) => notes.setRating(path, stars));
+      _write(path, (notes) => notes.setRating(path, stars));
 
   @override
   Future<void> markRead(String path, {required bool read}) => _write(
+    path,
     (notes) => read
         ? notes.finishIfUnset(path, today())
         : notes.setFinished(path, null),
@@ -110,17 +114,25 @@ final class LibraryLocalBooks implements LocalBookSource {
 
   @override
   Future<void> writeReview(String path, String review) =>
-      _write((notes) => notes.setReview(path, review));
+      _write(path, (notes) => notes.setReview(path, review));
 
-  /// Runs [write] once the writes asked before it have ended, whether they
-  /// succeeded or not.
-  Future<void> _write(Future<Object?> Function(VerdictNotes notes) write) {
+  /// Runs [write], of the book at [path], once the writes asked before it have
+  /// ended, whether they succeeded or not.
+  Future<void> _write(
+    String path,
+    Future<Object?> Function(VerdictNotes notes) write,
+  ) {
     final done = _tail.then((_) async {
       final notes = annotates ? await verdicts() : null;
-      if (notes == null) {
+      final companions = await notes?.companions.of(path);
+      // Asked last: the library may have closed on the way here, and the
+      // verdicts be another's.
+      if (notes == null || companions == null || shelf.isDisposed) {
         throw StateError('The library has no verdicts to write');
       }
-      await beforeWrite?.call();
+      if (companions.firstOrNull case final note?) {
+        await beforeWrite?.call(note);
+      }
       await write(notes);
       onWritten?.call();
     });

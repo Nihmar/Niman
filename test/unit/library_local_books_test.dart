@@ -77,7 +77,6 @@ void main() {
   late StreamController<void> indexChanges;
   late LibraryShelf shelf;
   late LibraryLocalBooks books;
-  late bool open;
   late bool annotating;
   late bool hasVerdicts;
   late DateTime today;
@@ -123,7 +122,6 @@ void main() {
       coalesce: const Duration(milliseconds: 1),
     );
     await shelf.want();
-    open = true;
     annotating = true;
     hasVerdicts = true;
     today = DateTime(2026, 12, 15);
@@ -131,11 +129,11 @@ void main() {
     hold = null;
     failSaving = false;
     books = LibraryLocalBooks(
-      shelf: () => open ? shelf : null,
+      shelf: shelf,
       verdicts: () async => hasVerdicts ? notes : null,
       annotates: () => annotating,
-      beforeWrite: () async {
-        events.add('before');
+      beforeWrite: (companion) async {
+        events.add('before $companion');
         if (failSaving) throw StateError('not saved');
         await hold;
       },
@@ -182,7 +180,7 @@ void main() {
       // A note is no book.
       await note('Plain', '');
       expect(await books.read('Plain.md'), isNull);
-      open = false;
+      shelf.dispose();
       expect(await books.read(_dune), isNull);
     });
 
@@ -339,7 +337,12 @@ void main() {
     test('each write is told before and after', () async {
       await books.rate(_dune, 2);
       await books.writeReview(_dune, 'Fine.');
-      expect(events, ['before', 'written', 'before', 'written']);
+      // The first one makes the note: no editor can have it open.
+      expect(events, [
+        'written',
+        'before Annotations/Dune - Annotation.md',
+        'written',
+      ]);
     });
 
     test('read is the day, and a day it has is kept', () async {
@@ -384,23 +387,22 @@ void main() {
     });
 
     test('they run in the order asked, the first held open', () async {
+      await note('Dune notes', '');
       final held = Completer<void>();
       hold = held.future;
       final first = books.rate(_dune, 2);
       final second = books.rate(_dune, 5);
       final review = books.writeReview(_dune, 'Sublime.');
+      while (events.isEmpty) {
+        await Future<void>.delayed(Duration.zero);
+      }
       await pumpEventQueue();
       // Only the first has begun: the others wait for it.
-      expect(events, ['before']);
+      expect(events, ['before Dune notes.md']);
       held.complete();
       await Future.wait([first, second, review]);
       expect(events, [
-        'before',
-        'written',
-        'before',
-        'written',
-        'before',
-        'written',
+        for (var i = 0; i < 3; i++) ...['before Dune notes.md', 'written'],
       ]);
       final book = (await books.read(_dune))!;
       expect(book.verdict.rating, 5);
@@ -408,6 +410,7 @@ void main() {
     });
 
     test('a failed write throws to its caller and blocks none', () async {
+      await note('Dune notes', '');
       final held = Completer<void>();
       hold = held.future;
       final bad = books.rate(_dune, 9);
@@ -442,6 +445,17 @@ void main() {
       await books.rate(_dune, 3);
       expect((await books.read(_dune))!.verdict.rating, 3);
     });
+  });
+
+  test('a library closed is written nothing, whatever is open after', () async {
+    await books.rate(_dune, 2);
+    final note = file('Annotations/Dune - Annotation.md');
+    final pending = books.writeReview(_dune, 'For the library left.');
+    final failed = expectLater(pending, throwsStateError);
+    shelf.dispose();
+    await failed;
+    await expectLater(books.rate(_dune, 5), throwsStateError);
+    expect(file('Annotations/Dune - Annotation.md'), note);
   });
 
   test('the Shelf hears of a write, and its grid shows it', () async {
