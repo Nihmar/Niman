@@ -34,6 +34,7 @@ import '../fakes/opds_samples.dart';
 const Duration _ceiling = Duration(seconds: 120);
 
 void main() {
+  late Directory root;
   late Directory lib;
   late Directory cache;
   late Directory pages;
@@ -47,8 +48,11 @@ void main() {
   FakeOpdsServer? server;
 
   setUp(() async {
-    lib = await Directory.systemTemp.createTemp('niman_books_');
-    cache = Directory(p.join(lib.path, '..', 'niman_books_cache'));
+    // Each test's own folders, beside each other: what the device keeps is
+    // outside the library, and no test sees another's.
+    root = await Directory.systemTemp.createTemp('niman_books_');
+    lib = await Directory(p.join(root.path, 'library')).create();
+    cache = Directory(p.join(root.path, 'cache'));
     repo = LibraryConfigRepo(lib.path);
     catalogs = CatalogService(
       libraryPath: lib.path,
@@ -59,7 +63,7 @@ void main() {
     failures = [];
     cacheAsked = 0;
     pagesAsked = 0;
-    pages = Directory(p.join(lib.path, '..', 'niman_books_pages'));
+    pages = Directory(p.join(root.path, 'pages'));
     books = LibraryBooks(
       root: lib.path,
       config: repo,
@@ -82,9 +86,7 @@ void main() {
     catalogs.close();
     await server?.close();
     server = null;
-    await lib.delete(recursive: true);
-    if (cache.existsSync()) await cache.delete(recursive: true);
-    if (pages.existsSync()) await pages.delete(recursive: true);
+    await root.delete(recursive: true);
   });
 
   Catalog catalog({String user = ''}) => Catalog(
