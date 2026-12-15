@@ -6213,6 +6213,33 @@ final class MacedonianStrings extends Strings {
   @override
   String get shelfFindName => 'Најди име';
   @override
+  String get shelfYourRating => 'Вашата оцена';
+  @override
+  String get shelfRatingHint =>
+      'Допрете ја повторно избраната ѕвезда за да ја отстраните';
+  @override
+  String get shelfReview => 'Рецензија';
+  @override
+  String get shelfReviewHint => 'Што мислите за неа?';
+  @override
+  String get shelfReviewWhere =>
+      'Се чува на почетокот на белешката со анотации на книгата';
+  @override
+  String shelfReadOn(String date) => 'Прочитана на $date';
+  @override
+  String get shelfMarkRead => 'Означи како прочитана';
+  @override
+  String get shelfMarkUnread => 'Означи како непрочитана';
+  @override
+  String get shelfReadAgain => 'Читај повторно од почеток';
+  @override
+  String get shelfBookDetails => 'За книгата';
+  @override
+  String get shelfVerdictFailed =>
+      'Белешката на книгата не можеше да се запише';
+  @override
+  String get shelfOpenPlace => 'Отвори го местото';
+  @override
   String get shelfSearch => 'Барај по книгите';
   @override
   String get shelfSearchHint => 'Наслов или автор';

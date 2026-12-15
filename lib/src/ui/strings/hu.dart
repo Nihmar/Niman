@@ -6207,6 +6207,32 @@ final class HungarianStrings extends Strings {
   @override
   String get shelfFindName => 'Név keresése';
   @override
+  String get shelfYourRating => 'Az értékelésed';
+  @override
+  String get shelfRatingHint =>
+      'Az értékelés törléséhez koppints újra a kiválasztott csillagra';
+  @override
+  String get shelfReview => 'Vélemény';
+  @override
+  String get shelfReviewHint => 'Hogy tetszett?';
+  @override
+  String get shelfReviewWhere =>
+      'A könyv megjegyzéseket tartalmazó jegyzetének elején van';
+  @override
+  String shelfReadOn(String date) => 'Elolvasva: $date';
+  @override
+  String get shelfMarkRead => 'Megjelölés olvasottként';
+  @override
+  String get shelfMarkUnread => 'Megjelölés olvasatlanként';
+  @override
+  String get shelfReadAgain => 'Újraolvasás az elejétől';
+  @override
+  String get shelfBookDetails => 'A könyvről';
+  @override
+  String get shelfVerdictFailed => 'A könyv jegyzetét nem sikerült megírni';
+  @override
+  String get shelfOpenPlace => 'Hely megnyitása';
+  @override
   String get shelfSearch => 'Keresés a könyvek között';
   @override
   String get shelfSearchHint => 'Cím vagy szerző';

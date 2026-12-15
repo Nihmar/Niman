@@ -6099,6 +6099,31 @@ final class EnglishStrings extends Strings {
   @override
   String get shelfFindName => 'Find a name';
   @override
+  String get shelfYourRating => 'Your rating';
+  @override
+  String get shelfRatingHint => 'Tap the chosen star again to clear it';
+  @override
+  String get shelfReview => 'Review';
+  @override
+  String get shelfReviewHint => 'What did you make of it?';
+  @override
+  String get shelfReviewWhere =>
+      "Kept at the top of the book's annotation note";
+  @override
+  String shelfReadOn(String date) => 'Read on $date';
+  @override
+  String get shelfMarkRead => 'Mark as read';
+  @override
+  String get shelfMarkUnread => 'Mark as unread';
+  @override
+  String get shelfReadAgain => 'Read again from the start';
+  @override
+  String get shelfBookDetails => 'About the book';
+  @override
+  String get shelfVerdictFailed => "The book's note could not be written";
+  @override
+  String get shelfOpenPlace => 'Open the place';
+  @override
   String get shelfSearch => 'Search the books';
   @override
   String get shelfSearchHint => 'Title or author';

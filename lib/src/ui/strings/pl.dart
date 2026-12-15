@@ -6251,6 +6251,32 @@ final class PolishStrings extends Strings {
   @override
   String get shelfFindName => 'Znajdź nazwę';
   @override
+  String get shelfYourRating => 'Twoja ocena';
+  @override
+  String get shelfRatingHint =>
+      'Dotknij ponownie wybranej gwiazdki, aby ją usunąć';
+  @override
+  String get shelfReview => 'Recenzja';
+  @override
+  String get shelfReviewHint => 'Co o niej sądzisz?';
+  @override
+  String get shelfReviewWhere =>
+      'Przechowywana na początku notatki z adnotacjami książki';
+  @override
+  String shelfReadOn(String date) => 'Przeczytano $date';
+  @override
+  String get shelfMarkRead => 'Oznacz jako przeczytaną';
+  @override
+  String get shelfMarkUnread => 'Oznacz jako nieprzeczytaną';
+  @override
+  String get shelfReadAgain => 'Czytaj ponownie od początku';
+  @override
+  String get shelfBookDetails => 'O książce';
+  @override
+  String get shelfVerdictFailed => 'Nie udało się zapisać notatki książki';
+  @override
+  String get shelfOpenPlace => 'Otwórz miejsce';
+  @override
   String get shelfSearch => 'Szukaj w książkach';
   @override
   String get shelfSearchHint => 'Tytuł lub autor';

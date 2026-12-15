@@ -6244,6 +6244,31 @@ final class LithuanianStrings extends Strings {
   @override
   String get shelfFindName => 'Rasti vardą';
   @override
+  String get shelfYourRating => 'Jūsų įvertinimas';
+  @override
+  String get shelfRatingHint =>
+      'Dar kartą palieskite pasirinktą žvaigždutę, kad ją panaikintumėte';
+  @override
+  String get shelfReview => 'Atsiliepimas';
+  @override
+  String get shelfReviewHint => 'Ką apie ją manote?';
+  @override
+  String get shelfReviewWhere => 'Laikoma knygos anotacijų užrašo pradžioje';
+  @override
+  String shelfReadOn(String date) => 'Perskaityta $date';
+  @override
+  String get shelfMarkRead => 'Pažymėti kaip perskaitytą';
+  @override
+  String get shelfMarkUnread => 'Pažymėti kaip neskaitytą';
+  @override
+  String get shelfReadAgain => 'Skaityti iš naujo nuo pradžios';
+  @override
+  String get shelfBookDetails => 'Apie knygą';
+  @override
+  String get shelfVerdictFailed => 'Nepavyko įrašyti knygos užrašo';
+  @override
+  String get shelfOpenPlace => 'Atverti vietą';
+  @override
   String get shelfSearch => 'Ieškoti knygose';
   @override
   String get shelfSearchHint => 'Pavadinimas arba autorius';

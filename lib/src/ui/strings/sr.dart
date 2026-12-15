@@ -6181,6 +6181,32 @@ final class SerbianStrings extends Strings {
   @override
   String get shelfFindName => 'Пронађи име';
   @override
+  String get shelfYourRating => 'Ваша оцена';
+  @override
+  String get shelfRatingHint =>
+      'Поново додирните изабрану звездицу да бисте је уклонили';
+  @override
+  String get shelfReview => 'Рецензија';
+  @override
+  String get shelfReviewHint => 'Шта мислите о њој?';
+  @override
+  String get shelfReviewWhere =>
+      'Чува се на почетку белешке са анотацијама књиге';
+  @override
+  String shelfReadOn(String date) => 'Прочитано $date';
+  @override
+  String get shelfMarkRead => 'Означи као прочитано';
+  @override
+  String get shelfMarkUnread => 'Означи као непрочитано';
+  @override
+  String get shelfReadAgain => 'Читај поново од почетка';
+  @override
+  String get shelfBookDetails => 'О књизи';
+  @override
+  String get shelfVerdictFailed => 'Белешка књиге није могла да се запише';
+  @override
+  String get shelfOpenPlace => 'Отвори место';
+  @override
   String get shelfSearch => 'Претрага књига';
   @override
   String get shelfSearchHint => 'Наслов или аутор';

@@ -6167,6 +6167,32 @@ final class CzechStrings extends Strings {
   @override
   String get shelfFindName => 'Najít jméno';
   @override
+  String get shelfYourRating => 'Vaše hodnocení';
+  @override
+  String get shelfRatingHint =>
+      'Dalším klepnutím na vybranou hvězdičku hodnocení zrušíte';
+  @override
+  String get shelfReview => 'Recenze';
+  @override
+  String get shelfReviewHint => 'Jak se vám líbila?';
+  @override
+  String get shelfReviewWhere =>
+      'Uloženo na začátku poznámky s anotacemi knihy';
+  @override
+  String shelfReadOn(String date) => 'Přečteno $date';
+  @override
+  String get shelfMarkRead => 'Označit jako přečtené';
+  @override
+  String get shelfMarkUnread => 'Označit jako nepřečtené';
+  @override
+  String get shelfReadAgain => 'Číst znovu od začátku';
+  @override
+  String get shelfBookDetails => 'O knize';
+  @override
+  String get shelfVerdictFailed => 'Poznámku knihy se nepodařilo zapsat';
+  @override
+  String get shelfOpenPlace => 'Otevřít místo';
+  @override
   String get shelfSearch => 'Hledat v knihách';
   @override
   String get shelfSearchHint => 'Název nebo autor';

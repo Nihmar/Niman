@@ -5703,6 +5703,30 @@ final class JapaneseStrings extends Strings {
   @override
   String get shelfFindName => '名前を探す';
   @override
+  String get shelfYourRating => 'あなたの評価';
+  @override
+  String get shelfRatingHint => '選んだ星をもう一度タップすると評価を消せます';
+  @override
+  String get shelfReview => 'レビュー';
+  @override
+  String get shelfReviewHint => 'どうでしたか？';
+  @override
+  String get shelfReviewWhere => '本の注釈ノートの先頭に保存されます';
+  @override
+  String shelfReadOn(String date) => '$dateに読了';
+  @override
+  String get shelfMarkRead => '読了にする';
+  @override
+  String get shelfMarkUnread => '未読にする';
+  @override
+  String get shelfReadAgain => '最初から読み直す';
+  @override
+  String get shelfBookDetails => '本の情報';
+  @override
+  String get shelfVerdictFailed => '本のノートに書き込めませんでした';
+  @override
+  String get shelfOpenPlace => 'この箇所を開く';
+  @override
   String get shelfSearch => '本を検索';
   @override
   String get shelfSearchHint => 'タイトルまたは著者';

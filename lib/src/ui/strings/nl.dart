@@ -6246,6 +6246,33 @@ final class DutchStrings extends Strings {
   @override
   String get shelfFindName => 'Een naam zoeken';
   @override
+  String get shelfYourRating => 'Jouw beoordeling';
+  @override
+  String get shelfRatingHint =>
+      'Tik nogmaals op de gekozen ster om hem te wissen';
+  @override
+  String get shelfReview => 'Recensie';
+  @override
+  String get shelfReviewHint => 'Wat vond je ervan?';
+  @override
+  String get shelfReviewWhere =>
+      'Staat bovenaan de annotatienotitie van het boek';
+  @override
+  String shelfReadOn(String date) => 'Gelezen op $date';
+  @override
+  String get shelfMarkRead => 'Markeren als gelezen';
+  @override
+  String get shelfMarkUnread => 'Markeren als ongelezen';
+  @override
+  String get shelfReadAgain => 'Opnieuw lezen vanaf het begin';
+  @override
+  String get shelfBookDetails => 'Over het boek';
+  @override
+  String get shelfVerdictFailed =>
+      'De notitie van het boek kon niet worden geschreven';
+  @override
+  String get shelfOpenPlace => 'Plek openen';
+  @override
   String get shelfSearch => 'In de boeken zoeken';
   @override
   String get shelfSearchHint => 'Titel of auteur';

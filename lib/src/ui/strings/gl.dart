@@ -6216,6 +6216,31 @@ final class GalicianStrings extends Strings {
   @override
   String get shelfFindName => 'Buscar un nome';
   @override
+  String get shelfYourRating => 'A túa valoración';
+  @override
+  String get shelfRatingHint => 'Toca de novo a estrela elixida para quitala';
+  @override
+  String get shelfReview => 'Recensión';
+  @override
+  String get shelfReviewHint => 'Que che pareceu?';
+  @override
+  String get shelfReviewWhere =>
+      'Gárdase ao principio da nota de anotacións do libro';
+  @override
+  String shelfReadOn(String date) => 'Lido o $date';
+  @override
+  String get shelfMarkRead => 'Marcar como lido';
+  @override
+  String get shelfMarkUnread => 'Marcar como non lido';
+  @override
+  String get shelfReadAgain => 'Ler de novo desde o principio';
+  @override
+  String get shelfBookDetails => 'Ficha do libro';
+  @override
+  String get shelfVerdictFailed => 'Non se puido escribir a nota do libro';
+  @override
+  String get shelfOpenPlace => 'Abrir o lugar';
+  @override
   String get shelfSearch => 'Buscar nos libros';
   @override
   String get shelfSearchHint => 'Título ou autor';

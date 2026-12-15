@@ -6214,6 +6214,32 @@ final class SlovenianStrings extends Strings {
   @override
   String get shelfFindName => 'Poišči ime';
   @override
+  String get shelfYourRating => 'Vaša ocena';
+  @override
+  String get shelfRatingHint =>
+      'Znova tapnite izbrano zvezdico, da jo odstranite';
+  @override
+  String get shelfReview => 'Recenzija';
+  @override
+  String get shelfReviewHint => 'Kaj menite o njej?';
+  @override
+  String get shelfReviewWhere =>
+      'Shranjeno na začetku zapiska z opombami knjige';
+  @override
+  String shelfReadOn(String date) => 'Prebrano $date';
+  @override
+  String get shelfMarkRead => 'Označi kot prebrano';
+  @override
+  String get shelfMarkUnread => 'Označi kot neprebrano';
+  @override
+  String get shelfReadAgain => 'Beri znova od začetka';
+  @override
+  String get shelfBookDetails => 'O knjigi';
+  @override
+  String get shelfVerdictFailed => 'Zapiska knjige ni bilo mogoče zapisati';
+  @override
+  String get shelfOpenPlace => 'Odpri mesto';
+  @override
   String get shelfSearch => 'Išči po knjigah';
   @override
   String get shelfSearchHint => 'Naslov ali avtor';

@@ -6140,6 +6140,31 @@ final class DanishStrings extends Strings {
   @override
   String get shelfFindName => 'Find et navn';
   @override
+  String get shelfYourRating => 'Din bedømmelse';
+  @override
+  String get shelfRatingHint =>
+      'Tryk på den valgte stjerne igen for at fjerne den';
+  @override
+  String get shelfReview => 'Anmeldelse';
+  @override
+  String get shelfReviewHint => 'Hvad synes du om den?';
+  @override
+  String get shelfReviewWhere => 'Gemmes øverst i bogens annotationsnote';
+  @override
+  String shelfReadOn(String date) => 'Læst den $date';
+  @override
+  String get shelfMarkRead => 'Markér som læst';
+  @override
+  String get shelfMarkUnread => 'Markér som ulæst';
+  @override
+  String get shelfReadAgain => 'Læs igen fra begyndelsen';
+  @override
+  String get shelfBookDetails => 'Om bogen';
+  @override
+  String get shelfVerdictFailed => 'Bogens note kunne ikke skrives';
+  @override
+  String get shelfOpenPlace => 'Åbn stedet';
+  @override
   String get shelfSearch => 'Søg i bøgerne';
   @override
   String get shelfSearchHint => 'Titel eller forfatter';

@@ -6205,6 +6205,32 @@ final class SwedishStrings extends Strings {
   @override
   String get shelfFindName => 'Hitta ett namn';
   @override
+  String get shelfYourRating => 'Ditt betyg';
+  @override
+  String get shelfRatingHint =>
+      'Tryck på den valda stjärnan igen för att ta bort den';
+  @override
+  String get shelfReview => 'Recension';
+  @override
+  String get shelfReviewHint => 'Vad tyckte du om den?';
+  @override
+  String get shelfReviewWhere =>
+      'Sparas överst i bokens anteckning med kommentarer';
+  @override
+  String shelfReadOn(String date) => 'Läst den $date';
+  @override
+  String get shelfMarkRead => 'Markera som läst';
+  @override
+  String get shelfMarkUnread => 'Markera som oläst';
+  @override
+  String get shelfReadAgain => 'Läs igen från början';
+  @override
+  String get shelfBookDetails => 'Om boken';
+  @override
+  String get shelfVerdictFailed => 'Bokens anteckning kunde inte skrivas';
+  @override
+  String get shelfOpenPlace => 'Öppna stället';
+  @override
   String get shelfSearch => 'Sök i böckerna';
   @override
   String get shelfSearchHint => 'Titel eller författare';

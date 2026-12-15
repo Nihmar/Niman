@@ -6210,6 +6210,32 @@ final class PortugueseStrings extends Strings {
   @override
   String get shelfFindName => 'Procurar um nome';
   @override
+  String get shelfYourRating => 'A sua avaliação';
+  @override
+  String get shelfRatingHint =>
+      'Toque de novo na estrela escolhida para a retirar';
+  @override
+  String get shelfReview => 'Crítica';
+  @override
+  String get shelfReviewHint => 'O que achou?';
+  @override
+  String get shelfReviewWhere =>
+      'Guardada no início da nota de anotações do livro';
+  @override
+  String shelfReadOn(String date) => 'Lido em $date';
+  @override
+  String get shelfMarkRead => 'Marcar como lido';
+  @override
+  String get shelfMarkUnread => 'Marcar como não lido';
+  @override
+  String get shelfReadAgain => 'Ler de novo desde o início';
+  @override
+  String get shelfBookDetails => 'Sobre o livro';
+  @override
+  String get shelfVerdictFailed => 'Não foi possível escrever a nota do livro';
+  @override
+  String get shelfOpenPlace => 'Abrir o local';
+  @override
   String get shelfSearch => 'Procurar nos livros';
   @override
   String get shelfSearchHint => 'Título ou autor';

@@ -6357,6 +6357,33 @@ final class GreekStrings extends Strings {
   @override
   String get shelfFindName => 'Αναζήτηση ονόματος';
   @override
+  String get shelfYourRating => 'Η βαθμολογία σας';
+  @override
+  String get shelfRatingHint =>
+      'Πατήστε ξανά το επιλεγμένο αστέρι για να την αφαιρέσετε';
+  @override
+  String get shelfReview => 'Κριτική';
+  @override
+  String get shelfReviewHint => 'Πώς σας φάνηκε;';
+  @override
+  String get shelfReviewWhere =>
+      'Φυλάσσεται στην αρχή της σημείωσης σχολίων του βιβλίου';
+  @override
+  String shelfReadOn(String date) => 'Διαβάστηκε στις $date';
+  @override
+  String get shelfMarkRead => 'Σήμανση ως διαβασμένο';
+  @override
+  String get shelfMarkUnread => 'Σήμανση ως αδιάβαστο';
+  @override
+  String get shelfReadAgain => 'Ανάγνωση ξανά από την αρχή';
+  @override
+  String get shelfBookDetails => 'Σχετικά με το βιβλίο';
+  @override
+  String get shelfVerdictFailed =>
+      'Δεν ήταν δυνατή η εγγραφή της σημείωσης του βιβλίου';
+  @override
+  String get shelfOpenPlace => 'Άνοιγμα του σημείου';
+  @override
   String get shelfSearch => 'Αναζήτηση στα βιβλία';
   @override
   String get shelfSearchHint => 'Τίτλος ή συγγραφέας';

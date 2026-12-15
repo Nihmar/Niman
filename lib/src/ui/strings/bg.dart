@@ -6195,6 +6195,33 @@ final class BulgarianStrings extends Strings {
   @override
   String get shelfFindName => 'Търсене на име';
   @override
+  String get shelfYourRating => 'Вашата оценка';
+  @override
+  String get shelfRatingHint =>
+      'Докоснете отново избраната звезда, за да премахнете оценката';
+  @override
+  String get shelfReview => 'Рецензия';
+  @override
+  String get shelfReviewHint => 'Какво мислите за нея?';
+  @override
+  String get shelfReviewWhere =>
+      'Пази се в началото на бележката с анотации на книгата';
+  @override
+  String shelfReadOn(String date) => 'Прочетена на $date';
+  @override
+  String get shelfMarkRead => 'Отбелязване като прочетена';
+  @override
+  String get shelfMarkUnread => 'Отбелязване като непрочетена';
+  @override
+  String get shelfReadAgain => 'Четене отново от началото';
+  @override
+  String get shelfBookDetails => 'За книгата';
+  @override
+  String get shelfVerdictFailed =>
+      'Бележката на книгата не можа да бъде записана';
+  @override
+  String get shelfOpenPlace => 'Отваряне на мястото';
+  @override
   String get shelfSearch => 'Търсене в книгите';
   @override
   String get shelfSearchHint => 'Заглавие или автор';

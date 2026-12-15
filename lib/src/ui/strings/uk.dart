@@ -6220,6 +6220,32 @@ final class UkrainianStrings extends Strings {
   @override
   String get shelfFindName => 'Знайти за іменем';
   @override
+  String get shelfYourRating => 'Ваша оцінка';
+  @override
+  String get shelfRatingHint =>
+      'Торкніться вибраної зірки ще раз, щоб прибрати оцінку';
+  @override
+  String get shelfReview => 'Відгук';
+  @override
+  String get shelfReviewHint => 'Що ви про неї думаєте?';
+  @override
+  String get shelfReviewWhere =>
+      'Зберігається на початку нотатки з анотаціями книги';
+  @override
+  String shelfReadOn(String date) => 'Прочитано $date';
+  @override
+  String get shelfMarkRead => 'Позначити прочитаною';
+  @override
+  String get shelfMarkUnread => 'Позначити непрочитаною';
+  @override
+  String get shelfReadAgain => 'Читати знову з початку';
+  @override
+  String get shelfBookDetails => 'Про книгу';
+  @override
+  String get shelfVerdictFailed => 'Не вдалося записати нотатку книги';
+  @override
+  String get shelfOpenPlace => 'Відкрити місце';
+  @override
   String get shelfSearch => 'Пошук по книгах';
   @override
   String get shelfSearchHint => 'Назва або автор';

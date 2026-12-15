@@ -6228,6 +6228,33 @@ final class ItalianStrings extends Strings {
   @override
   String get shelfFindName => 'Cerca un nome';
   @override
+  String get shelfYourRating => 'Il tuo voto';
+  @override
+  String get shelfRatingHint =>
+      'Tocca di nuovo la stella scelta per togliere il voto';
+  @override
+  String get shelfReview => 'Recensione';
+  @override
+  String get shelfReviewHint => 'Che cosa ne pensi?';
+  @override
+  String get shelfReviewWhere =>
+      'In testa alla nota delle annotazioni del libro';
+  @override
+  String shelfReadOn(String date) => 'Letto il $date';
+  @override
+  String get shelfMarkRead => 'Segna come letto';
+  @override
+  String get shelfMarkUnread => 'Segna come non letto';
+  @override
+  String get shelfReadAgain => "Rileggi dall'inizio";
+  @override
+  String get shelfBookDetails => 'Scheda del libro';
+  @override
+  String get shelfVerdictFailed =>
+      'Non è stato possibile scrivere la nota del libro';
+  @override
+  String get shelfOpenPlace => 'Apri il punto';
+  @override
   String get shelfSearch => 'Cerca tra i libri';
   @override
   String get shelfSearchHint => 'Titolo o autore';

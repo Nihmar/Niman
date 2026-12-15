@@ -6168,6 +6168,31 @@ final class LatvianStrings extends Strings {
   @override
   String get shelfFindName => 'Atrast vārdu';
   @override
+  String get shelfYourRating => 'Jūsu vērtējums';
+  @override
+  String get shelfRatingHint =>
+      'Pieskarieties izvēlētajai zvaigznei vēlreiz, lai to noņemtu';
+  @override
+  String get shelfReview => 'Atsauksme';
+  @override
+  String get shelfReviewHint => 'Ko jūs par to domājat?';
+  @override
+  String get shelfReviewWhere => 'Glabājas grāmatas anotāciju piezīmes sākumā';
+  @override
+  String shelfReadOn(String date) => 'Izlasīta $date';
+  @override
+  String get shelfMarkRead => 'Atzīmēt kā izlasītu';
+  @override
+  String get shelfMarkUnread => 'Atzīmēt kā neizlasītu';
+  @override
+  String get shelfReadAgain => 'Lasīt vēlreiz no sākuma';
+  @override
+  String get shelfBookDetails => 'Par grāmatu';
+  @override
+  String get shelfVerdictFailed => 'Grāmatas piezīmi neizdevās ierakstīt';
+  @override
+  String get shelfOpenPlace => 'Atvērt vietu';
+  @override
   String get shelfSearch => 'Meklēt grāmatās';
   @override
   String get shelfSearchHint => 'Nosaukums vai autors';

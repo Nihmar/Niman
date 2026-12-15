@@ -3297,6 +3297,43 @@ abstract base class Strings {
   String get shelfSeries;
   String get shelfSeriesAny;
   String get shelfFindName;
+
+  /// A library book's page (#1524): over the stars.
+  String get shelfYourRating;
+
+  /// Beside the stars, what a second tap does.
+  String get shelfRatingHint;
+
+  /// Over the review.
+  String get shelfReview;
+
+  /// In the empty review field.
+  String get shelfReviewHint;
+
+  /// Under the review: where it is kept.
+  String get shelfReviewWhere;
+
+  /// The day the book was read, as the language writes a date.
+  String shelfReadOn(String date);
+
+  /// Says the book was read today.
+  String get shelfMarkRead;
+
+  /// Says it was not.
+  String get shelfMarkUnread;
+
+  /// Opens the book at its start, its place forgotten.
+  String get shelfReadAgain;
+
+  /// Opens a library book's page.
+  String get shelfBookDetails;
+
+  /// Stars, a review or a read state could not be written.
+  String get shelfVerdictFailed;
+
+  /// Opens the book at a passage marked.
+  String get shelfOpenPlace;
+
   String get shelfSearch;
   String get shelfSearchHint;
   String get shelfSort;

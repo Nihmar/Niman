@@ -6266,6 +6266,32 @@ final class CatalanStrings extends Strings {
   @override
   String get shelfFindName => 'Cerca un nom';
   @override
+  String get shelfYourRating => 'La teva valoració';
+  @override
+  String get shelfRatingHint =>
+      "Torna a tocar l'estrella triada per treure la valoració";
+  @override
+  String get shelfReview => 'Ressenya';
+  @override
+  String get shelfReviewHint => "Què n'has pensat?";
+  @override
+  String get shelfReviewWhere =>
+      "Es desa al principi de la nota d'anotacions del llibre";
+  @override
+  String shelfReadOn(String date) => 'Llegit el $date';
+  @override
+  String get shelfMarkRead => 'Marca com a llegit';
+  @override
+  String get shelfMarkUnread => 'Marca com a no llegit';
+  @override
+  String get shelfReadAgain => 'Torna a llegir des del principi';
+  @override
+  String get shelfBookDetails => 'Fitxa del llibre';
+  @override
+  String get shelfVerdictFailed => "No s'ha pogut escriure la nota del llibre";
+  @override
+  String get shelfOpenPlace => 'Obre el lloc';
+  @override
   String get shelfSearch => 'Cerca entre els llibres';
   @override
   String get shelfSearchHint => 'Títol o autor';

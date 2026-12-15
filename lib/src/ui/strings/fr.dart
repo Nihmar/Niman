@@ -6345,6 +6345,32 @@ final class FrenchStrings extends Strings {
   @override
   String get shelfFindName => 'Chercher un nom';
   @override
+  String get shelfYourRating => 'Votre note';
+  @override
+  String get shelfRatingHint =>
+      "Touchez à nouveau l'étoile choisie pour retirer la note";
+  @override
+  String get shelfReview => 'Critique';
+  @override
+  String get shelfReviewHint => "Qu'en avez-vous pensé ?";
+  @override
+  String get shelfReviewWhere =>
+      "Conservée en tête de la note d'annotations du livre";
+  @override
+  String shelfReadOn(String date) => 'Lu le $date';
+  @override
+  String get shelfMarkRead => 'Marquer comme lu';
+  @override
+  String get shelfMarkUnread => 'Marquer comme non lu';
+  @override
+  String get shelfReadAgain => 'Relire depuis le début';
+  @override
+  String get shelfBookDetails => 'À propos du livre';
+  @override
+  String get shelfVerdictFailed => "La note du livre n'a pas pu être écrite";
+  @override
+  String get shelfOpenPlace => 'Ouvrir le passage';
+  @override
   String get shelfSearch => 'Rechercher dans les livres';
   @override
   String get shelfSearchHint => 'Titre ou auteur';
