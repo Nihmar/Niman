@@ -44,7 +44,17 @@ final class ShelfStateChips extends StatelessWidget {
           onTap: () => pick(filter.state == state ? null : state),
         ),
     ];
-    if (!scroll) return Wrap(spacing: 8, runSpacing: 4, children: chips);
+    return Semantics(
+      container: true,
+      label: AppStrings.shelfState,
+      child: scroll ? _scrolling(chips) : _wrapped(chips),
+    );
+  }
+
+  Widget _wrapped(List<Widget> chips) =>
+      Wrap(spacing: 8, runSpacing: 4, children: chips);
+
+  Widget _scrolling(List<Widget> chips) {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
