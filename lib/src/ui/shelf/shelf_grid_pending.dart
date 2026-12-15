@@ -23,7 +23,7 @@ final class ShelfGridPending extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            AppStrings.shelfGridPending,
+            AppStrings.shelfNoBooks,
             key: const Key('shelf-grid-pending'),
             textAlign: TextAlign.center,
             style: theme.textTheme.bodyMedium?.copyWith(

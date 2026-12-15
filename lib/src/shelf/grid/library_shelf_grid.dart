@@ -1,0 +1,141 @@
+/// The Shelf's grid over one library's index (#1523).
+library;
+
+import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/reading/reading_finished.dart';
+import 'package:niman/src/shelf/grid/shelf_companion_texts.dart';
+import 'package:niman/src/shelf/grid/shelf_counts.dart';
+import 'package:niman/src/shelf/grid/shelf_facts_reader.dart';
+import 'package:niman/src/shelf/grid/shelf_filter.dart';
+import 'package:niman/src/shelf/grid/shelf_grid_source.dart';
+import 'package:niman/src/shelf/grid/shelf_item.dart';
+import 'package:niman/src/shelf/grid/shelf_name.dart';
+import 'package:niman/src/shelf/grid/shelf_read_state.dart';
+import 'package:niman/src/shelf/grid/shelf_sort.dart';
+import 'package:niman/src/shelf/shelf_book_order.dart';
+import 'package:niman/src/shelf/shelf_book_queries.dart';
+import 'package:niman/src/shelf/shelf_book_where.dart';
+
+/// Answers the grid from the index and the facts (`ShelfFactsReader`).
+///
+/// What the index holds of a book is filtered there. What its reader made of
+/// it is in sets of ids, which are few, and the index is asked for those ids
+/// or for the others. *Last read* and *rating* have books to put first, whose
+/// order is the facts'; the rest follows by title, as a page of the index.
+final class LibraryShelfGrid implements ShelfGridSource {
+  /// The grid of the library at `root` (absolute) over its index [db], which
+  /// must have the books' tables.
+  new({required String root, required IndexDatabase db})
+    : _queries = ShelfBookQueries(db),
+      _facts = ShelfFactsReader(root: root, db: db),
+      _texts = ShelfCompanionTexts(root);
+
+  final ShelfBookQueries _queries;
+  final ShelfFactsReader _facts;
+  final ShelfCompanionTexts _texts;
+
+  /// The notes, the positions or the origins changed: they are read again.
+  void forget() => _facts.forget();
+
+  @override
+  Future<ShelfGridPage> page({
+    ShelfFilter filter = ShelfFilter.none,
+    ShelfSort sort = ShelfSort.lastRead,
+    ShelfGridCursor? after,
+    int limit = 60,
+  }) async {
+    final (:facts, :companions) = await _facts.read();
+    final reading = facts.reading(readingFinished);
+    var (:among, :except) = facts.narrow(filter, reading);
+    if (filter.reviewed || filter.annotated) {
+      final texts = await _texts.of(companions);
+      for (final ids in [
+        if (filter.reviewed) texts.reviewed,
+        if (filter.annotated) texts.annotated,
+      ]) {
+        among = among?.intersection(ids) ?? ids.difference(except);
+      }
+    }
+    final where = ShelfBookWhere(
+      kind: filter.kind,
+      author: filter.author?.key,
+      series: filter.series?.key,
+      text: filter.text,
+      among: among,
+      except: except,
+    );
+    final first = [
+      for (final id in switch (sort) {
+        ShelfSort.lastRead => facts.opened,
+        ShelfSort.rating => facts.rated,
+        _ => const <int>[],
+      })
+        if ((among?.contains(id) ?? true) && !except.contains(id)) id,
+    ];
+    final items = <ShelfItem>[];
+    var ranked = after?.ranked ?? 0;
+    if (after?.rest == null && ranked < first.length) {
+      final found = await _queries.ranked(
+        first,
+        where: where,
+        from: ranked,
+        limit: limit,
+      );
+      items.addAll([for (final row in found) facts.itemOf(row.book, reading)]);
+      ranked = found.length < limit ? first.length : found.last.place + 1;
+    }
+    // A page filled by the books that come first still has the others after
+    // it, or an empty page that says there is none.
+    if (items.length == limit) {
+      return ShelfGridPage(items, next: ShelfGridCursor(ranked: ranked));
+    }
+    final rest = await _queries.page(
+      order: _order(sort, filter),
+      where: where.without(first.toSet()),
+      after: after?.rest,
+      limit: limit - items.length,
+    );
+    items.addAll([for (final book in rest.books) facts.itemOf(book, reading)]);
+    return ShelfGridPage(
+      items,
+      next: rest.next == null
+          ? null
+          : ShelfGridCursor(ranked: ranked, rest: rest.next),
+    );
+  }
+
+  static ShelfBookOrder _order(ShelfSort sort, ShelfFilter filter) =>
+      switch (sort) {
+        ShelfSort.author => ShelfBookOrder.author,
+        ShelfSort.added => ShelfBookOrder.added,
+        ShelfSort.title || ShelfSort.lastRead || ShelfSort.rating =>
+          // The volumes of one series read in their order.
+          filter.series == null ? ShelfBookOrder.title : ShelfBookOrder.series,
+      };
+
+  @override
+  Future<ShelfCounts> counts() async {
+    final (:facts, companions: _) = await _facts.read();
+    final kinds = await _queries.counts();
+    final all = kinds.values.fold(0, (sum, count) => sum + count);
+    final read = facts.finished.length;
+    final reading = facts.reading(readingFinished).length;
+    return ShelfCounts(
+      kinds: kinds,
+      states: {
+        ShelfReadState.reading: reading,
+        ShelfReadState.read: read,
+        // Counted one moment apart, a book may be gone in between.
+        ShelfReadState.unread: (all - read - reading).clamp(0, all),
+      },
+    );
+  }
+
+  @override
+  Future<List<ShelfName>> authors({String matching = '', int limit = 200}) =>
+      _queries.authors(matching: matching, limit: limit);
+
+  @override
+  Future<List<ShelfName>> series({String matching = '', int limit = 200}) =>
+      _queries.series(matching: matching, limit: limit);
+}

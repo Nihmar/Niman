@@ -337,7 +337,7 @@ void main() {
       tester,
     ) async {
       await boot(tester);
-      expect(find.text(AppStrings.shelfGridPending), findsOneWidget);
+      expect(find.text(AppStrings.shelfNoBooks), findsOneWidget);
     });
   });
 

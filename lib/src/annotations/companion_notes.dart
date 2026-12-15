@@ -342,18 +342,24 @@ final class CompanionNotes {
   /// (`[[Books/Dune.epub]]`, as Obsidian writes a link in a property), a
   /// Markdown link, or a bare path.
   Future<ResolveResult> _resolve(String value, {required String from}) {
+    final query = queryOf(value, from: from);
+    return query.markdown
+        ? links.resolveMarkdown(query.target, from: from)
+        : links.resolveWiki(query.target, from: from);
+  }
+
+  /// What a value of [key], written in the note at [from], asks the index
+  /// for: a wikilink, a Markdown link or a bare path.
+  static LinkQuery queryOf(String value, {required String from}) {
     final text = value.trim();
     if (text.startsWith('[[') && text.endsWith(']]')) {
-      return links.resolveWiki(
-        parseWikiRef(text.substring(2, text.length - 2)).target,
-        from: from,
-      );
+      final ref = parseWikiRef(text.substring(2, text.length - 2));
+      return (target: ref.target, from: from, markdown: false);
     }
     final markdown = _markdownLink.firstMatch(text);
-    if (markdown != null) {
-      return links.resolveMarkdown(markdown[1]!, from: from);
-    }
-    return links.resolveWiki(text, from: from);
+    return markdown == null
+        ? (target: text, from: from, markdown: false)
+        : (target: markdown[1]!, from: from, markdown: true);
   }
 
   static final RegExp _markdownLink = RegExp(r'^\[[^\]]*\]\(([^)]+)\)$');

@@ -6167,9 +6167,74 @@ final class MacedonianStrings extends Strings {
   @override
   String get shelfReading => 'Во читање';
   @override
-  String get shelfGridPending =>
-      'Овде ќе бидат книгите од библиотеката, со корици, филтри и '
-      'подредување. Тој дел допрва доаѓа.';
+  String get shelfAll => 'All';
+  @override
+  String get shelfFound => 'Found';
+  @override
+  String get shelfUnread => 'Unread';
+  @override
+  String get shelfRead => 'Read';
+  @override
+  String get shelfComics => 'Comics';
+  @override
+  String get shelfKind => 'Format';
+  @override
+  String get shelfState => 'Reading state';
+  @override
+  String get shelfRating => 'Rating';
+  @override
+  String get shelfRatingAny => 'Any rating';
+  @override
+  String get shelfRated => 'Rated';
+  @override
+  String get shelfUnrated => 'Not rated';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars stars or more';
+  @override
+  String shelfStars(int stars) => '$stars out of 5 stars';
+  @override
+  String get shelfWithReview => 'With a review';
+  @override
+  String get shelfWithHighlights => 'With highlights';
+  @override
+  String get shelfOrigin => 'Catalog';
+  @override
+  String get shelfOriginAny => 'Any origin';
+  @override
+  String get shelfByHand => 'Added by hand';
+  @override
+  String get shelfAuthor => 'Author';
+  @override
+  String get shelfAuthorAny => 'Any author';
+  @override
+  String get shelfSeries => 'Series';
+  @override
+  String get shelfSeriesAny => 'Any series';
+  @override
+  String get shelfFindName => 'Find a name';
+  @override
+  String get shelfSearch => 'Search the books';
+  @override
+  String get shelfSearchHint => 'Title or author';
+  @override
+  String get shelfSort => 'Sort by';
+  @override
+  String get shelfSortLastRead => 'Last read';
+  @override
+  String get shelfSortTitle => 'Title';
+  @override
+  String get shelfSortAdded => 'Date added';
+  @override
+  String get shelfFilters => 'Filters';
+  @override
+  String get shelfClearFilters => 'Clear filters';
+  @override
+  String get shelfNoBooks =>
+      "No books yet. The library's EPUBs, PDFs and comics show up here.";
+  @override
+  String get shelfNoMatch => 'No book matches these filters.';
+  @override
+  String get shelfLoadFailed => 'The books could not be read.';
   @override
   String get catalogStorageFull => 'На уредот нема повеќе слободен простор.';
   @override
