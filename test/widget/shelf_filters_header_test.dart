@@ -91,6 +91,11 @@ void main() {
         tester.getCenter(_key('shelf-sort')).dy,
         closeTo(tester.getCenter(find.text(AppStrings.shelfInLibrary)).dy, 30),
       );
+      // The order ends where the page does.
+      expect(
+        tester.getRect(_key('shelf-sort')).right,
+        closeTo(tester.getRect(find.byType(ShelfHeader)).right, 8),
+      );
       for (final key in [
         'shelf-state-all',
         'shelf-kind-epub',

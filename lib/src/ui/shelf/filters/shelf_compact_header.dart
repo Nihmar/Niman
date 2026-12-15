@@ -68,7 +68,7 @@ final class ShelfCompactHeader extends StatelessWidget {
             if (catalogs != null && tablet)
               OutlinedButton.icon(
                 key: const Key('shelf-catalogs'),
-                icon: const Icon(Icons.dns_outlined),
+                icon: const Icon(Icons.cloud_outlined),
                 label: Text(AppStrings.shelfCatalogs),
                 onPressed: catalogs,
               ),
@@ -76,7 +76,7 @@ final class ShelfCompactHeader extends StatelessWidget {
               IconButton(
                 key: const Key('shelf-catalogs'),
                 tooltip: AppStrings.shelfCatalogs,
-                icon: const Icon(Icons.dns_outlined),
+                icon: const Icon(Icons.cloud_outlined),
                 onPressed: catalogs,
               ),
             if (!tablet) filters,

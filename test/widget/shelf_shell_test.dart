@@ -151,7 +151,7 @@ void main() {
         findsOneWidget,
       );
       expect(find.byKey(const Key('shelf-column')), findsNothing);
-      expect(find.byKey(const Key('shelf-catalogs-button')), findsOneWidget);
+      expect(find.byKey(const Key('shelf-catalogs')), findsOneWidget);
     }, variant: tabletPlatform);
   });
 
@@ -272,7 +272,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.byKey(const Key('shelf-catalogs-button')), findsOneWidget);
+      expect(find.byKey(const Key('shelf-catalogs')), findsOneWidget);
     });
   });
 

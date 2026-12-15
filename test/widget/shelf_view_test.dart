@@ -137,7 +137,7 @@ void main() {
         (tester) async {
           await boot(tester, size: size);
           expect(find.byKey(const Key('shelf-column')), findsOneWidget);
-          expect(find.byKey(const Key('shelf-catalogs-button')), findsNothing);
+          expect(find.byKey(const Key('shelf-catalogs')), findsNothing);
           expect(tile(AppStrings.shelfInLibrary), findsOneWidget);
           expect(find.text(AppStrings.shelfCatalogs), findsOneWidget);
           expect(tile('Home'), findsOneWidget);
@@ -205,7 +205,7 @@ void main() {
           find.byKey(const PageStorageKey<String>('shelf-library-page')),
           findsOneWidget,
         );
-        expect(find.byKey(const Key('shelf-catalogs-button')), findsOneWidget);
+        expect(find.byKey(const Key('shelf-catalogs')), findsOneWidget);
         expect(find.text(AppStrings.shelfCatalogs), findsOneWidget);
       });
     }
@@ -214,7 +214,7 @@ void main() {
       tester,
     ) async {
       await boot(tester, size: _phone);
-      await tester.tap(find.byKey(const Key('shelf-catalogs-button')));
+      await tester.tap(find.byKey(const Key('shelf-catalogs')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('shelf-catalogs-page')), findsOneWidget);
       expect(tile('Home'), findsOneWidget);
@@ -239,7 +239,7 @@ void main() {
       tester,
     ) async {
       await boot(tester, size: _phone);
-      await tester.tap(find.byKey(const Key('shelf-catalogs-button')));
+      await tester.tap(find.byKey(const Key('shelf-catalogs')));
       await tester.pumpAndSettle();
       await tester.tap(tile('Home'));
       await tester.pumpAndSettle();
@@ -276,7 +276,7 @@ void main() {
     testWidgets('opens the book with every page of the Shelf gone, from a '
         "book's page", (tester) async {
       await boot(tester, size: _phone, downloads: inLibrary());
-      await tester.tap(find.byKey(const Key('shelf-catalogs-button')));
+      await tester.tap(find.byKey(const Key('shelf-catalogs')));
       await tester.pumpAndSettle();
       await tester.tap(tile('Home'));
       await tester.pumpAndSettle();
@@ -308,7 +308,7 @@ void main() {
 
     testWidgets("and from a row of the catalog's page", (tester) async {
       await boot(tester, size: _phone, downloads: inLibrary());
-      await tester.tap(find.byKey(const Key('shelf-catalogs-button')));
+      await tester.tap(find.byKey(const Key('shelf-catalogs')));
       await tester.pumpAndSettle();
       await tester.tap(tile('Home'));
       await tester.pumpAndSettle();
@@ -324,7 +324,7 @@ void main() {
       tester,
     ) async {
       await boot(tester, size: _phone, downloads: inLibrary());
-      await tester.tap(find.byKey(const Key('shelf-catalogs-button')));
+      await tester.tap(find.byKey(const Key('shelf-catalogs')));
       await tester.pumpAndSettle();
       await tester.tap(tile('Home'));
       await tester.pumpAndSettle();
@@ -408,7 +408,7 @@ void main() {
       await boot(tester, size: _phone);
       fx.session.features.value = off();
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('shelf-catalogs-button')), findsNothing);
+      expect(find.byKey(const Key('shelf-catalogs')), findsNothing);
       expect(
         find.byKey(const PageStorageKey<String>('shelf-library-page')),
         findsOneWidget,
@@ -417,7 +417,7 @@ void main() {
 
     testWidgets('off, a catalog page that is open closes', (tester) async {
       await boot(tester, size: _phone);
-      await tester.tap(find.byKey(const Key('shelf-catalogs-button')));
+      await tester.tap(find.byKey(const Key('shelf-catalogs')));
       await tester.pumpAndSettle();
       await tester.tap(tile('Home'));
       await tester.pumpAndSettle();
@@ -620,7 +620,7 @@ void main() {
       await boot(tester, size: const Size(320, 640), textScale: 2);
       expect(tester.takeException(), isNull);
 
-      await tester.tap(find.byKey(const Key('shelf-catalogs-button')));
+      await tester.tap(find.byKey(const Key('shelf-catalogs')));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       expect(tile('Home'), findsOneWidget);

@@ -6,6 +6,8 @@ import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/opds_entry.dart';
 import 'package:niman/src/opds/opds_link.dart';
 import 'package:niman/src/opds/thumbnails/thumbnail_request.dart';
+import 'package:niman/src/shelf/grid/shelf_grid_source.dart';
+import 'package:niman/src/shelf/grid/shelf_name.dart';
 import 'package:niman/src/ui/shelf/catalog_actions.dart';
 import 'package:niman/src/ui/shelf/catalog_browser.dart';
 import 'package:niman/src/ui/shelf/catalog_browser_page.dart';
@@ -13,9 +15,11 @@ import 'package:niman/src/ui/shelf/catalog_downloads.dart';
 import 'package:niman/src/ui/shelf/catalog_feeds.dart';
 import 'package:niman/src/ui/shelf/catalog_probe_fn.dart';
 import 'package:niman/src/ui/shelf/catalog_thumbnail.dart';
+import 'package:niman/src/ui/shelf/filters/shelf_header.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_grid_controller.dart';
 import 'package:niman/src/ui/shelf/library_catalog_downloads.dart';
 import 'package:niman/src/ui/shelf/online_comic_screen.dart';
+import 'package:niman/src/ui/shelf/shelf_back.dart';
 import 'package:niman/src/ui/shelf/shelf_catalogs.dart';
 import 'package:niman/src/ui/shelf/shelf_catalogs_page.dart';
 import 'package:niman/src/ui/shelf/shelf_column.dart';
@@ -25,18 +29,12 @@ import 'package:niman/src/ui/shelf/shelf_routes.dart';
 import 'package:niman/src/ui/shelf/shelf_shape.dart';
 import 'package:niman/src/ui/strings.dart';
 
-/// Builds what heads the library's page, with the controller of its grid.
-typedef ShelfHeaderBuilder = Widget Function(
-  BuildContext context,
-  ShelfGridController controller,
-);
-
 /// The Shelf (#1523): the library's books, and the library's OPDS catalogs.
 ///
 /// On a wide window a column — **In the library**, **Catalogs** and each
 /// catalog, **Add catalog** — stands beside the page it picks. On a phone,
 /// and on a tablet held upright, there is no column: the library's page is
-/// the tab, with a **Catalogs** button heading it.
+/// the tab, with a **Catalogs** button in its header.
 ///
 /// The catalogs are the library's `LibraryFeature.catalogs`: off, there is
 /// no column entry and no button, and the library's page is all there is.
@@ -56,7 +54,7 @@ final class ShelfView extends StatefulWidget {
     this.downloads,
     this.thumbnail,
     this.grid,
-    this.headerBuilder,
+    this.back,
     super.key,
   });
 
@@ -82,10 +80,8 @@ final class ShelfView extends StatefulWidget {
   /// What answers for the library's books; the library's own when null.
   final ShelfGridSourceFn? grid;
 
-  /// What heads the library's page, given the grid's controller: the filter
-  /// bar and the title. It scrolls with the page, under the **Catalogs**
-  /// button when there is one.
-  final ShelfHeaderBuilder? headerBuilder;
+  /// Where the shell offers the system's Back to the Shelf first.
+  final ShelfBack? back;
 
   @override
   State<ShelfView> createState() => _ShelfViewState();
@@ -108,16 +104,14 @@ final class _ShelfViewState extends State<ShelfView> {
   );
   late final CatalogThumbnailBuilder _thumbnail =
       widget.thumbnail ?? thumbnailsFrom(_thumbnailOf);
+  late final ShelfGridSourceFn _source = widget.grid ?? _books.grid;
   String? _selected;
 
   @override
   void initState() {
     super.initState();
     _books = ShelfLibraryBooks(widget.session);
-    _grid = ShelfGridController(
-      source: widget.grid ?? _books.grid,
-      changed: _books,
-    );
+    _grid = ShelfGridController(source: _source, changed: _books);
   }
 
   @override
@@ -226,29 +220,34 @@ final class _ShelfViewState extends State<ShelfView> {
     );
   }
 
-  Widget _catalogsButton() => Padding(
-    padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-    child: Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: OutlinedButton.icon(
-        key: const Key('shelf-catalogs-button'),
-        onPressed: _openCatalogs,
-        icon: const Icon(Icons.cloud_outlined),
-        label: Text(AppStrings.shelfCatalogs),
+  Future<List<ShelfName>> _names(
+    Future<List<ShelfName>> Function(ShelfGridSource source) ask,
+  ) async {
+    final source = await _source();
+    return source == null ? const [] : await ask(source);
+  }
+
+  /// The library page's header: the search, the filters and the order, with
+  /// the **Catalogs** button where no [column] lists them.
+  Widget _header({required bool column}) => ListenableBuilder(
+    listenable: _grid,
+    builder: (context, _) => Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      child: ShelfHeader(
+        filter: _grid.filter,
+        onFilter: (filter) => _grid.filter = filter,
+        sort: _grid.sort,
+        onSort: (sort) => _grid.sort = sort,
+        counts: _grid.counts,
+        catalogs: _catalogs.catalogs,
+        catalogsOn: _catalogs.enabled,
+        onCatalogs: column ? null : _openCatalogs,
+        authors: (text) => _names((source) => source.authors(matching: text)),
+        series: (text) => _names((source) => source.series(matching: text)),
+        back: widget.back,
       ),
     ),
   );
-
-  /// The page's header: the **Catalogs** button, and what the builder makes.
-  Widget? _header(BuildContext context, {required bool button}) {
-    final built = widget.headerBuilder?.call(context, _grid);
-    if (!button) return built;
-    if (built == null) return _catalogsButton();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [_catalogsButton(), built],
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -265,7 +264,7 @@ final class _ShelfViewState extends State<ShelfView> {
                 controller: _grid,
                 onOpen: widget.openFile,
                 covers: _books.cover,
-                header: _header(context, button: !column && catalogsOn),
+                header: _header(column: column),
               )
             : CatalogBrowser(
                 key: ValueKey(selected.id),
@@ -280,15 +279,19 @@ final class _ShelfViewState extends State<ShelfView> {
         return Row(
           key: const Key('shelf-view'),
           children: [
-            ShelfColumn(
-              catalogs: _catalogs.catalogs,
-              catalogsOn: catalogsOn,
-              selectedId: selected?.id,
-              onLibrary: () => setState(() => _selected = null),
-              onOpen: (catalog) => setState(() => _selected = catalog.id),
-              onAdd: () => unawaited(_add()),
-              onEdit: (catalog) => unawaited(_actions.edit(context, catalog)),
-              onRemove: (catalog) => unawaited(_remove(catalog)),
+            ListenableBuilder(
+              listenable: _grid,
+              builder: (context, _) => ShelfColumn(
+                books: _grid.counts.all,
+                catalogs: _catalogs.catalogs,
+                catalogsOn: catalogsOn,
+                selectedId: selected?.id,
+                onLibrary: () => setState(() => _selected = null),
+                onOpen: (catalog) => setState(() => _selected = catalog.id),
+                onAdd: () => unawaited(_add()),
+                onEdit: (catalog) => unawaited(_actions.edit(context, catalog)),
+                onRemove: (catalog) => unawaited(_remove(catalog)),
+              ),
             ),
             const VerticalDivider(width: 1),
             Expanded(child: page),
