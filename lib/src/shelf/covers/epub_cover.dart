@@ -5,9 +5,9 @@ import 'dart:typed_data';
 
 import 'package:archive/archive_io.dart';
 import 'package:niman/src/comic/picture_size.dart';
-import 'package:niman/src/core/percent.dart';
 import 'package:niman/src/epub/epub_archive.dart';
 import 'package:niman/src/epub/epub_info.dart';
+import 'package:niman/src/epub/epub_path.dart';
 import 'package:niman/src/epub/epub_text_bytes.dart';
 import 'package:niman/src/shelf/covers/cover_geometry.dart';
 import 'package:path/path.dart' as p;
@@ -45,7 +45,7 @@ Uint8List? _coverOf(EpubArchive archive) {
       if (item.localName == 'item')
         if (item.getAttribute('id') case final id?)
           if (item.getAttribute('href') case final href?)
-            id: _resolve(opfDir, href),
+            id: epubPathOf(opfDir, href),
   };
   final named = epubInfoOf(opf, (id) => manifest[id]).cover;
   if (named != null) {
@@ -79,7 +79,7 @@ Uint8List? _firstPicture(EpubArchive archive, String page) {
       ? null
       : [for (var i = 1; i <= 4; i++) match.group(i)].nonNulls.firstOrNull;
   if (target == null || _scheme.hasMatch(target)) return null;
-  return _picture(archive, _resolve(p.posix.dirname(page), target));
+  return _picture(archive, epubPathOf(p.posix.dirname(page), target));
 }
 
 /// The bytes of [path] when they are a picture the engine decodes, and not
@@ -94,16 +94,6 @@ Uint8List? _picture(EpubArchive archive, String path) {
   if (bytes == null) return null;
   final size = pictureSizeOf(bytes);
   return size != null && coverDeclaredSizeOk(size) ? bytes : null;
-}
-
-String _resolve(String dir, String href) {
-  final hash = href.indexOf('#');
-  final bare = hash < 0 ? href : href.substring(0, hash);
-  return p.posix.normalize(
-    dir == '.' || dir.isEmpty
-        ? percentDecoded(bare)
-        : p.posix.join(dir, percentDecoded(bare)),
-  );
 }
 
 /// An `<img src>` or an SVG `<image href>`.

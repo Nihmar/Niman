@@ -10,6 +10,7 @@ import 'package:niman/src/core/file_holds.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/shelf_books_table.dart';
 import 'package:niman/src/shelf/book_file_reader.dart';
+import 'package:niman/src/shelf/covers/book_covers.dart';
 import 'package:niman/src/shelf/shelf_book_queries.dart';
 import 'package:niman/src/shelf/shelf_book_queue.dart';
 import 'package:niman/src/shelf/shelf_book_store.dart';
@@ -34,9 +35,10 @@ final class LibraryShelf {
     required Stream<void> indexChanges,
     ShelfBookRead read = readBookFile,
     FileHolds? holds,
+    BookCovers? covers,
     this._timer = Timer.new,
     this.coalesce = const Duration(milliseconds: 250),
-  }) {
+  }) : covers = covers ?? BookCovers(root: root, holds: holds) {
     queries = ShelfBookQueries(_db);
     _queue = ShelfBookQueue(
       store: ShelfBookStore(_db),
@@ -63,6 +65,9 @@ final class LibraryShelf {
   /// completed: until then an index from before the books may have no table
   /// for them.
   late final ShelfBookQueries queries;
+
+  /// The books' covers, made when one is asked for and kept on the device.
+  final BookCovers covers;
 
   final GeneratedDatabase _db;
   final ShelfTimer _timer;
@@ -112,12 +117,13 @@ final class LibraryShelf {
     });
   }
 
-  /// Stops reading, at once: the file being read is not waited for and
-  /// nothing is written after.
+  /// Stops reading, at once: the files being read, for what they say or for
+  /// their covers, are not waited for and nothing is written after.
   void dispose() {
     if (_disposed) return;
     _disposed = true;
     _queue.stop();
+    covers.close();
     unawaited(_index.cancel());
     _announcing?.cancel();
     _announcing = null;

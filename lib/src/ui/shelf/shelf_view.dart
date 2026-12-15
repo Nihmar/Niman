@@ -18,6 +18,7 @@ import 'package:niman/src/ui/shelf/online_comic_screen.dart';
 import 'package:niman/src/ui/shelf/shelf_catalogs.dart';
 import 'package:niman/src/ui/shelf/shelf_catalogs_page.dart';
 import 'package:niman/src/ui/shelf/shelf_column.dart';
+import 'package:niman/src/ui/shelf/shelf_library_books.dart';
 import 'package:niman/src/ui/shelf/shelf_library_page.dart';
 import 'package:niman/src/ui/shelf/shelf_routes.dart';
 import 'package:niman/src/ui/shelf/shelf_shape.dart';
@@ -85,6 +86,7 @@ final class _ShelfViewState extends State<ShelfView> {
     probe: widget.probe,
   );
   final ShelfRoutes _routes = ShelfRoutes();
+  late final ShelfLibraryBooks _books;
   late final CatalogDownloads _downloads = (widget.downloads ?? _engine)(
     _catalogs,
     _open,
@@ -95,7 +97,14 @@ final class _ShelfViewState extends State<ShelfView> {
   String? _selected;
 
   @override
+  void initState() {
+    super.initState();
+    _books = ShelfLibraryBooks(widget.session);
+  }
+
+  @override
   void dispose() {
+    _books.dispose();
     if (_downloads case final ChangeNotifier notifier) notifier.dispose();
     _catalogs.dispose();
     super.dispose();
@@ -226,6 +235,9 @@ final class _ShelfViewState extends State<ShelfView> {
                 root: widget.session.root,
                 onOpen: widget.openFile,
                 loader: widget.reading,
+                bookLoader: _books.byPaths,
+                booksChanged: _books,
+                covers: _books.cover,
                 header: !column && catalogsOn ? _catalogsButton() : null,
               )
             : CatalogBrowser(
