@@ -6166,74 +6166,76 @@ final class FinnishStrings extends Strings {
   @override
   String get shelfReading => 'Luettavana';
   @override
-  String get shelfAll => 'All';
+  String get shelfAll => 'Kaikki';
   @override
-  String get shelfFound => 'Found';
+  String get shelfFound => 'Löydetyt';
   @override
-  String get shelfUnread => 'Unread';
+  String get shelfUnread => 'Lukemattomat';
   @override
-  String get shelfRead => 'Read';
+  String get shelfRead => 'Luetut';
   @override
-  String get shelfComics => 'Comics';
+  String get shelfComics => 'Sarjakuvat';
   @override
-  String get shelfKind => 'Format';
+  String get shelfKind => 'Muoto';
   @override
-  String get shelfState => 'Reading state';
+  String get shelfState => 'Lukutila';
   @override
-  String get shelfRating => 'Rating';
+  String get shelfRating => 'Arvosana';
   @override
-  String get shelfRatingAny => 'Any rating';
+  String get shelfRatingAny => 'Mikä tahansa arvosana';
   @override
-  String get shelfRated => 'Rated';
+  String get shelfRated => 'Arvosanalla';
   @override
-  String get shelfUnrated => 'Not rated';
+  String get shelfUnrated => 'Ilman arvosanaa';
   @override
-  String shelfStarsAtLeast(int stars) => '$stars stars or more';
+  String shelfStarsAtLeast(int stars) => '$stars tähteä tai enemmän';
   @override
-  String shelfStars(int stars) => '$stars out of 5 stars';
+  String shelfStars(int stars) =>
+      stars == 1 ? '1 tähti viidestä' : '$stars tähteä viidestä';
   @override
-  String get shelfWithReview => 'With a review';
+  String get shelfWithReview => 'Arvostelulla';
   @override
-  String get shelfWithHighlights => 'With highlights';
+  String get shelfWithHighlights => 'Korostuksilla';
   @override
-  String get shelfOrigin => 'Catalog';
+  String get shelfOrigin => 'Luettelo';
   @override
-  String get shelfOriginAny => 'Any origin';
+  String get shelfOriginAny => 'Mikä tahansa alkuperä';
   @override
-  String get shelfByHand => 'Added by hand';
+  String get shelfByHand => 'Lisätty käsin';
   @override
-  String get shelfAuthor => 'Author';
+  String get shelfAuthor => 'Kirjoittaja';
   @override
-  String get shelfAuthorAny => 'Any author';
+  String get shelfAuthorAny => 'Kuka tahansa kirjoittaja';
   @override
-  String get shelfSeries => 'Series';
+  String get shelfSeries => 'Sarja';
   @override
-  String get shelfSeriesAny => 'Any series';
+  String get shelfSeriesAny => 'Mikä tahansa sarja';
   @override
-  String get shelfFindName => 'Find a name';
+  String get shelfFindName => 'Etsi nimeä';
   @override
-  String get shelfSearch => 'Search the books';
+  String get shelfSearch => 'Hae kirjoista';
   @override
-  String get shelfSearchHint => 'Title or author';
+  String get shelfSearchHint => 'Nimeke tai kirjoittaja';
   @override
-  String get shelfSort => 'Sort by';
+  String get shelfSort => 'Lajitteluperuste';
   @override
-  String get shelfSortLastRead => 'Last read';
+  String get shelfSortLastRead => 'Viimeksi luettu';
   @override
-  String get shelfSortTitle => 'Title';
+  String get shelfSortTitle => 'Nimeke';
   @override
-  String get shelfSortAdded => 'Date added';
+  String get shelfSortAdded => 'Lisäyspäivä';
   @override
-  String get shelfFilters => 'Filters';
+  String get shelfFilters => 'Suodattimet';
   @override
-  String get shelfClearFilters => 'Clear filters';
+  String get shelfClearFilters => 'Tyhjennä suodattimet';
   @override
   String get shelfNoBooks =>
-      "No books yet. The library's EPUBs, PDFs and comics show up here.";
+      'Kirjoja ei vielä ole. Kirjaston EPUB-, PDF- ja sarjakuvatiedostot '
+      'näkyvät tässä.';
   @override
-  String get shelfNoMatch => 'No book matches these filters.';
+  String get shelfNoMatch => 'Mikään kirja ei vastaa näitä suodattimia.';
   @override
-  String get shelfLoadFailed => 'The books could not be read.';
+  String get shelfLoadFailed => 'Kirjoja ei voitu lukea.';
   @override
   String get catalogStorageFull => 'Laitteessa ei ole enää tilaa.';
   @override

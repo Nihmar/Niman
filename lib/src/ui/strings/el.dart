@@ -6311,74 +6311,75 @@ final class GreekStrings extends Strings {
   @override
   String get shelfReading => 'Διαβάζω';
   @override
-  String get shelfAll => 'All';
+  String get shelfAll => 'Όλα';
   @override
-  String get shelfFound => 'Found';
+  String get shelfFound => 'Βρέθηκαν';
   @override
-  String get shelfUnread => 'Unread';
+  String get shelfUnread => 'Μη αναγνωσμένα';
   @override
-  String get shelfRead => 'Read';
+  String get shelfRead => 'Αναγνωσμένα';
   @override
-  String get shelfComics => 'Comics';
+  String get shelfComics => 'Κόμικς';
   @override
-  String get shelfKind => 'Format';
+  String get shelfKind => 'Μορφή';
   @override
-  String get shelfState => 'Reading state';
+  String get shelfState => 'Κατάσταση ανάγνωσης';
   @override
-  String get shelfRating => 'Rating';
+  String get shelfRating => 'Βαθμολογία';
   @override
-  String get shelfRatingAny => 'Any rating';
+  String get shelfRatingAny => 'Οποιαδήποτε βαθμολογία';
   @override
-  String get shelfRated => 'Rated';
+  String get shelfRated => 'Βαθμολογημένα';
   @override
-  String get shelfUnrated => 'Not rated';
+  String get shelfUnrated => 'Χωρίς βαθμολογία';
   @override
-  String shelfStarsAtLeast(int stars) => '$stars stars or more';
+  String shelfStarsAtLeast(int stars) => '$stars αστέρια ή περισσότερα';
   @override
-  String shelfStars(int stars) => '$stars out of 5 stars';
+  String shelfStars(int stars) => '$stars στα 5 αστέρια';
   @override
-  String get shelfWithReview => 'With a review';
+  String get shelfWithReview => 'Με κριτική';
   @override
-  String get shelfWithHighlights => 'With highlights';
+  String get shelfWithHighlights => 'Με επισημάνσεις';
   @override
-  String get shelfOrigin => 'Catalog';
+  String get shelfOrigin => 'Κατάλογος';
   @override
-  String get shelfOriginAny => 'Any origin';
+  String get shelfOriginAny => 'Οποιαδήποτε προέλευση';
   @override
-  String get shelfByHand => 'Added by hand';
+  String get shelfByHand => 'Προστέθηκαν χειροκίνητα';
   @override
-  String get shelfAuthor => 'Author';
+  String get shelfAuthor => 'Συγγραφέας';
   @override
-  String get shelfAuthorAny => 'Any author';
+  String get shelfAuthorAny => 'Οποιοσδήποτε συγγραφέας';
   @override
-  String get shelfSeries => 'Series';
+  String get shelfSeries => 'Σειρά';
   @override
-  String get shelfSeriesAny => 'Any series';
+  String get shelfSeriesAny => 'Οποιαδήποτε σειρά';
   @override
-  String get shelfFindName => 'Find a name';
+  String get shelfFindName => 'Αναζήτηση ονόματος';
   @override
-  String get shelfSearch => 'Search the books';
+  String get shelfSearch => 'Αναζήτηση στα βιβλία';
   @override
-  String get shelfSearchHint => 'Title or author';
+  String get shelfSearchHint => 'Τίτλος ή συγγραφέας';
   @override
-  String get shelfSort => 'Sort by';
+  String get shelfSort => 'Ταξινόμηση κατά';
   @override
-  String get shelfSortLastRead => 'Last read';
+  String get shelfSortLastRead => 'Τελευταία ανάγνωση';
   @override
-  String get shelfSortTitle => 'Title';
+  String get shelfSortTitle => 'Τίτλος';
   @override
-  String get shelfSortAdded => 'Date added';
+  String get shelfSortAdded => 'Ημερομηνία προσθήκης';
   @override
-  String get shelfFilters => 'Filters';
+  String get shelfFilters => 'Φίλτρα';
   @override
-  String get shelfClearFilters => 'Clear filters';
+  String get shelfClearFilters => 'Εκκαθάριση φίλτρων';
   @override
   String get shelfNoBooks =>
-      "No books yet. The library's EPUBs, PDFs and comics show up here.";
+      'Δεν υπάρχουν ακόμη βιβλία. Τα EPUB, τα PDF και τα κόμικς της '
+      'βιβλιοθήκης εμφανίζονται εδώ.';
   @override
-  String get shelfNoMatch => 'No book matches these filters.';
+  String get shelfNoMatch => 'Κανένα βιβλίο δεν ταιριάζει με αυτά τα φίλτρα.';
   @override
-  String get shelfLoadFailed => 'The books could not be read.';
+  String get shelfLoadFailed => 'Δεν ήταν δυνατή η ανάγνωση των βιβλίων.';
   @override
   String get catalogStorageFull => 'Δεν έχει μείνει χώρος στη συσκευή.';
   @override

@@ -5533,74 +5533,73 @@ final class ChineseStrings extends Strings {
   @override
   String get shelfReading => '在读';
   @override
-  String get shelfAll => 'All';
+  String get shelfAll => '全部';
   @override
-  String get shelfFound => 'Found';
+  String get shelfFound => '已找到';
   @override
-  String get shelfUnread => 'Unread';
+  String get shelfUnread => '未读';
   @override
-  String get shelfRead => 'Read';
+  String get shelfRead => '已读';
   @override
-  String get shelfComics => 'Comics';
+  String get shelfComics => '漫画';
   @override
-  String get shelfKind => 'Format';
+  String get shelfKind => '格式';
   @override
-  String get shelfState => 'Reading state';
+  String get shelfState => '阅读状态';
   @override
-  String get shelfRating => 'Rating';
+  String get shelfRating => '评分';
   @override
-  String get shelfRatingAny => 'Any rating';
+  String get shelfRatingAny => '任意评分';
   @override
-  String get shelfRated => 'Rated';
+  String get shelfRated => '已评分';
   @override
-  String get shelfUnrated => 'Not rated';
+  String get shelfUnrated => '未评分';
   @override
-  String shelfStarsAtLeast(int stars) => '$stars stars or more';
+  String shelfStarsAtLeast(int stars) => '$stars 星及以上';
   @override
-  String shelfStars(int stars) => '$stars out of 5 stars';
+  String shelfStars(int stars) => '5 星中的 $stars 星';
   @override
-  String get shelfWithReview => 'With a review';
+  String get shelfWithReview => '有书评';
   @override
-  String get shelfWithHighlights => 'With highlights';
+  String get shelfWithHighlights => '有高亮';
   @override
-  String get shelfOrigin => 'Catalog';
+  String get shelfOrigin => '目录';
   @override
-  String get shelfOriginAny => 'Any origin';
+  String get shelfOriginAny => '任意来源';
   @override
-  String get shelfByHand => 'Added by hand';
+  String get shelfByHand => '手动添加';
   @override
-  String get shelfAuthor => 'Author';
+  String get shelfAuthor => '作者';
   @override
-  String get shelfAuthorAny => 'Any author';
+  String get shelfAuthorAny => '任意作者';
   @override
-  String get shelfSeries => 'Series';
+  String get shelfSeries => '系列';
   @override
-  String get shelfSeriesAny => 'Any series';
+  String get shelfSeriesAny => '任意系列';
   @override
-  String get shelfFindName => 'Find a name';
+  String get shelfFindName => '查找名称';
   @override
-  String get shelfSearch => 'Search the books';
+  String get shelfSearch => '搜索书籍';
   @override
-  String get shelfSearchHint => 'Title or author';
+  String get shelfSearchHint => '书名或作者';
   @override
-  String get shelfSort => 'Sort by';
+  String get shelfSort => '排序方式';
   @override
-  String get shelfSortLastRead => 'Last read';
+  String get shelfSortLastRead => '最近阅读';
   @override
-  String get shelfSortTitle => 'Title';
+  String get shelfSortTitle => '书名';
   @override
-  String get shelfSortAdded => 'Date added';
+  String get shelfSortAdded => '添加日期';
   @override
-  String get shelfFilters => 'Filters';
+  String get shelfFilters => '筛选';
   @override
-  String get shelfClearFilters => 'Clear filters';
+  String get shelfClearFilters => '清除筛选';
   @override
-  String get shelfNoBooks =>
-      "No books yet. The library's EPUBs, PDFs and comics show up here.";
+  String get shelfNoBooks => '还没有书籍。资料库中的 EPUB、PDF 和漫画会显示在这里。';
   @override
-  String get shelfNoMatch => 'No book matches these filters.';
+  String get shelfNoMatch => '没有符合这些筛选条件的书籍。';
   @override
-  String get shelfLoadFailed => 'The books could not be read.';
+  String get shelfLoadFailed => '无法读取这些书籍。';
   @override
   String get catalogStorageFull => '设备上没有剩余空间了。';
   @override

@@ -6057,74 +6057,74 @@ final class HindiStrings extends Strings {
   @override
   String get shelfReading => 'पढ़ रहे हैं';
   @override
-  String get shelfAll => 'All';
+  String get shelfAll => 'सभी';
   @override
-  String get shelfFound => 'Found';
+  String get shelfFound => 'मिलीं';
   @override
-  String get shelfUnread => 'Unread';
+  String get shelfUnread => 'अनपढ़ी';
   @override
-  String get shelfRead => 'Read';
+  String get shelfRead => 'पढ़ी हुईं';
   @override
-  String get shelfComics => 'Comics';
+  String get shelfComics => 'कॉमिक्स';
   @override
-  String get shelfKind => 'Format';
+  String get shelfKind => 'फ़ॉर्मैट';
   @override
-  String get shelfState => 'Reading state';
+  String get shelfState => 'पढ़ने की स्थिति';
   @override
-  String get shelfRating => 'Rating';
+  String get shelfRating => 'रेटिंग';
   @override
-  String get shelfRatingAny => 'Any rating';
+  String get shelfRatingAny => 'कोई भी रेटिंग';
   @override
-  String get shelfRated => 'Rated';
+  String get shelfRated => 'रेटिंग वाली';
   @override
-  String get shelfUnrated => 'Not rated';
+  String get shelfUnrated => 'बिना रेटिंग की';
   @override
-  String shelfStarsAtLeast(int stars) => '$stars stars or more';
+  String shelfStarsAtLeast(int stars) => '$stars या अधिक स्टार';
   @override
-  String shelfStars(int stars) => '$stars out of 5 stars';
+  String shelfStars(int stars) => '5 में से $stars स्टार';
   @override
-  String get shelfWithReview => 'With a review';
+  String get shelfWithReview => 'समीक्षा के साथ';
   @override
-  String get shelfWithHighlights => 'With highlights';
+  String get shelfWithHighlights => 'हाइलाइट के साथ';
   @override
-  String get shelfOrigin => 'Catalog';
+  String get shelfOrigin => 'कैटलॉग';
   @override
-  String get shelfOriginAny => 'Any origin';
+  String get shelfOriginAny => 'कोई भी स्रोत';
   @override
-  String get shelfByHand => 'Added by hand';
+  String get shelfByHand => 'हाथ से जोड़ी गईं';
   @override
-  String get shelfAuthor => 'Author';
+  String get shelfAuthor => 'लेखक';
   @override
-  String get shelfAuthorAny => 'Any author';
+  String get shelfAuthorAny => 'कोई भी लेखक';
   @override
-  String get shelfSeries => 'Series';
+  String get shelfSeries => 'श्रृंखला';
   @override
-  String get shelfSeriesAny => 'Any series';
+  String get shelfSeriesAny => 'कोई भी श्रृंखला';
   @override
-  String get shelfFindName => 'Find a name';
+  String get shelfFindName => 'नाम खोजें';
   @override
-  String get shelfSearch => 'Search the books';
+  String get shelfSearch => 'किताबों में खोजें';
   @override
-  String get shelfSearchHint => 'Title or author';
+  String get shelfSearchHint => 'शीर्षक या लेखक';
   @override
-  String get shelfSort => 'Sort by';
+  String get shelfSort => 'क्रमबद्ध करें';
   @override
-  String get shelfSortLastRead => 'Last read';
+  String get shelfSortLastRead => 'पिछली बार पढ़ी';
   @override
-  String get shelfSortTitle => 'Title';
+  String get shelfSortTitle => 'शीर्षक';
   @override
-  String get shelfSortAdded => 'Date added';
+  String get shelfSortAdded => 'जोड़ने की तारीख़';
   @override
-  String get shelfFilters => 'Filters';
+  String get shelfFilters => 'फ़िल्टर';
   @override
-  String get shelfClearFilters => 'Clear filters';
+  String get shelfClearFilters => 'फ़िल्टर हटाएँ';
   @override
   String get shelfNoBooks =>
-      "No books yet. The library's EPUBs, PDFs and comics show up here.";
+      'अभी कोई किताब नहीं। लाइब्रेरी की EPUB, PDF और कॉमिक्स यहाँ दिखती हैं।';
   @override
-  String get shelfNoMatch => 'No book matches these filters.';
+  String get shelfNoMatch => 'कोई भी किताब इन फ़िल्टर से मेल नहीं खाती।';
   @override
-  String get shelfLoadFailed => 'The books could not be read.';
+  String get shelfLoadFailed => 'किताबें पढ़ी नहीं जा सकीं।';
   @override
   String get catalogStorageFull => 'इस डिवाइस में जगह नहीं बची है।';
   @override

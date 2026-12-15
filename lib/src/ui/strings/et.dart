@@ -6058,74 +6058,75 @@ final class EstonianStrings extends Strings {
   @override
   String get shelfReading => 'Pooleli';
   @override
-  String get shelfAll => 'All';
+  String get shelfAll => 'Kõik';
   @override
-  String get shelfFound => 'Found';
+  String get shelfFound => 'Leitud';
   @override
-  String get shelfUnread => 'Unread';
+  String get shelfUnread => 'Lugemata';
   @override
-  String get shelfRead => 'Read';
+  String get shelfRead => 'Loetud';
   @override
-  String get shelfComics => 'Comics';
+  String get shelfComics => 'Koomiksid';
   @override
-  String get shelfKind => 'Format';
+  String get shelfKind => 'Vorming';
   @override
-  String get shelfState => 'Reading state';
+  String get shelfState => 'Lugemisolek';
   @override
-  String get shelfRating => 'Rating';
+  String get shelfRating => 'Hinnang';
   @override
-  String get shelfRatingAny => 'Any rating';
+  String get shelfRatingAny => 'Mis tahes hinnang';
   @override
-  String get shelfRated => 'Rated';
+  String get shelfRated => 'Hinnatud';
   @override
-  String get shelfUnrated => 'Not rated';
+  String get shelfUnrated => 'Hindamata';
   @override
-  String shelfStarsAtLeast(int stars) => '$stars stars or more';
+  String shelfStarsAtLeast(int stars) => '$stars tärni või rohkem';
   @override
-  String shelfStars(int stars) => '$stars out of 5 stars';
+  String shelfStars(int stars) => '$stars tärni 5-st';
   @override
-  String get shelfWithReview => 'With a review';
+  String get shelfWithReview => 'Arvustusega';
   @override
-  String get shelfWithHighlights => 'With highlights';
+  String get shelfWithHighlights => 'Esiletõstetega';
   @override
-  String get shelfOrigin => 'Catalog';
+  String get shelfOrigin => 'Kataloog';
   @override
-  String get shelfOriginAny => 'Any origin';
+  String get shelfOriginAny => 'Mis tahes päritolu';
   @override
-  String get shelfByHand => 'Added by hand';
+  String get shelfByHand => 'Käsitsi lisatud';
   @override
-  String get shelfAuthor => 'Author';
+  String get shelfAuthor => 'Autor';
   @override
-  String get shelfAuthorAny => 'Any author';
+  String get shelfAuthorAny => 'Mis tahes autor';
   @override
-  String get shelfSeries => 'Series';
+  String get shelfSeries => 'Sari';
   @override
-  String get shelfSeriesAny => 'Any series';
+  String get shelfSeriesAny => 'Mis tahes sari';
   @override
-  String get shelfFindName => 'Find a name';
+  String get shelfFindName => 'Otsi nime';
   @override
-  String get shelfSearch => 'Search the books';
+  String get shelfSearch => 'Otsi raamatutest';
   @override
-  String get shelfSearchHint => 'Title or author';
+  String get shelfSearchHint => 'Pealkiri või autor';
   @override
-  String get shelfSort => 'Sort by';
+  String get shelfSort => 'Sorteeri järgi';
   @override
-  String get shelfSortLastRead => 'Last read';
+  String get shelfSortLastRead => 'Viimati loetud';
   @override
-  String get shelfSortTitle => 'Title';
+  String get shelfSortTitle => 'Pealkiri';
   @override
-  String get shelfSortAdded => 'Date added';
+  String get shelfSortAdded => 'Lisamise kuupäev';
   @override
-  String get shelfFilters => 'Filters';
+  String get shelfFilters => 'Filtrid';
   @override
-  String get shelfClearFilters => 'Clear filters';
+  String get shelfClearFilters => 'Tühista filtrid';
   @override
   String get shelfNoBooks =>
-      "No books yet. The library's EPUBs, PDFs and comics show up here.";
+      'Raamatuid veel pole. Siin kuvatakse raamatukogu EPUB-id, PDF-id ja '
+      'koomiksid.';
   @override
-  String get shelfNoMatch => 'No book matches these filters.';
+  String get shelfNoMatch => 'Ükski raamat neile filtritele ei vasta.';
   @override
-  String get shelfLoadFailed => 'The books could not be read.';
+  String get shelfLoadFailed => 'Raamatuid ei õnnestunud lugeda.';
   @override
   String get catalogStorageFull => 'Seadmes pole enam ruumi.';
   @override
