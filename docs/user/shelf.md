@@ -5,11 +5,11 @@ in it, and the OPDS **catalogs** (a Calibre-Web, a Kavita, a Komga, a
 Jellyfin library) a library can browse. It is one of the destinations of the
 rail and the bottom bar, between Home and Study.
 
-> **What works today.** The Shelf lists what you are reading, lets you add,
-> change and browse catalogs, and **downloads** their books into the
-> library. The grid of the library's books (covers, filters, sorting) is
-> still to come: the Shelf says so where it will be. A book you already have
-> opens from the tree, as before.
+> **What works today.** The Shelf shows the books you are reading with their
+> covers, lets you add, change and browse catalogs, and **downloads** their
+> books into the library. The grid of all the library's books (with filters
+> and sorting) is still to come: the Shelf says so where it will be. A book
+> you already have opens from the tree, as before.
 
 ## The tab starts hidden
 
@@ -36,9 +36,18 @@ It follows the **PDF, EPUB and comic readers** switch of
 ### In the library
 
 The **Reading** row lists the books, comics and PDFs you have begun and not
-finished, the latest first, each with how far you got. A tap opens the file
-in its reader. Under it, the place of the grid of the library's books says
-it is to come.
+finished, the latest first, each with its cover, its title and how far you
+got. A tap opens the file in its reader.
+
+The title is the one the book gives itself; a file that gives none, as many
+PDFs do, shows its name. The cover is the book's own, the first page of a
+comic or of a PDF, or a plain tile with the title. Niman starts reading the
+books the first time you open the Shelf, in the background, so in a large
+library titles fill in little by little. Covers are kept on the device: they
+are not in the library and do not sync.
+
+Under the row, the place of the grid of the library's books says it is to
+come.
 
 ## Catalogs
 

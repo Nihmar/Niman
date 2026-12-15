@@ -109,6 +109,11 @@ dependencies:
   path: ^1.9.1
   path_provider: ^2.1.6
 
+  # The Shelf reads a PDF's title and author on pdfrx's worker, through the
+  # bindings pdfrx itself loads (lib/src/shelf/pdf_book_reader.dart): the
+  # version pdfrx resolves.
+  pdfium_dart: ^0.4.3
+
   # The attachment viewer's PDFs (lib/src/ui/attachment_view.dart): PDFium,
   # bundled on Android, Linux and Windows through Dart build hooks, as
   # sqlite3 is below — the first build on a machine needs network.

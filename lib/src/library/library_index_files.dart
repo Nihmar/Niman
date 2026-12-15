@@ -9,6 +9,7 @@ import 'package:drift/remote.dart' show DriftRemoteException;
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
+import 'package:niman/src/shelf/library_shelf.dart';
 
 /// Opens, repairs, closes and deletes the index file of a library (T-ML-03,
 /// #368).
@@ -81,6 +82,11 @@ final class LibraryIndexFiles {
   /// The one indexer that writes to [db], which [close] ends.
   Indexer indexerOf(IndexDatabase db) => _indexers[db] ??= Indexer(db);
 
+  /// What the Shelf is given of [db], whose writes [changes] tells of: its own
+  /// writes run beside the indexer's, so [close] waits for them too.
+  ShelfIndex shelfIndexOf(IndexDatabase db, Stream<void> changes) =>
+      (index: db, beside: indexerOf(db).beside, changes: changes);
+
   /// Closes [db] once its indexer's work has ended (`Indexer.close`): a scan
   /// still writing into a closing database was cut in the middle of a
   /// transaction, and left its file open.
@@ -117,8 +123,8 @@ final class LibraryIndexFiles {
 
   /// [IndexDatabase.ensureRecentIndex], [IndexDatabase.ensureCreatedIndex],
   /// [IndexDatabase.ensureNameIndex], [IndexDatabase.ensurePinnedIndex],
-  /// [IndexDatabase.ensureTagCounts] and
-  /// [IndexDatabase.ensureStemTrigrams],
+  /// [IndexDatabase.ensureTagCounts], [IndexDatabase.ensureStemTrigrams] and
+  /// [IndexDatabase.ensureShelfBooks],
   /// logged rather than thrown: their readers answer without them, only
   /// slower. [close] waits for the one being built, and the next open builds
   /// the rest.
@@ -138,17 +144,18 @@ final class LibraryIndexFiles {
         db.ensurePinnedIndex,
         db.ensureTagCounts,
         db.ensureStemTrigrams,
+        db.ensureShelfBooks,
       ]) {
         if (indexer.closing) return;
         await ensure();
       }
       _log.debug(
-        'notes_recent, tag counts and name trigrams ready in '
+        'notes_recent, tag counts, name trigrams and books ready in '
         '${clock.elapsedMilliseconds} ms',
       );
     } on Object catch (error) {
       _log.warning(
-        'notes_recent, tag counts or name trigrams not built: $error',
+        'notes_recent, tag counts, name trigrams or books not built: $error',
       );
     }
   }

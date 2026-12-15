@@ -22,8 +22,10 @@ import 'package:niman/src/library/file_watcher.dart';
 import 'package:niman/src/library/indexing_status.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/search/tokens/stem_language.dart';
+import 'package:niman/src/shelf/shelf_book_queries.dart';
 import 'package:path/path.dart' as p;
 
+import '../fakes/epub_builder.dart';
 import '../fakes/fake_sync_secret_store.dart';
 
 /// Watches one index connection: holds a commit for as long as a test asks,
@@ -198,6 +200,27 @@ void main() {
       final whole = IndexDatabase(NativeDatabase(indexFile(root.path)));
       expect(await contentRows(whole), folders);
       await whole.close();
+    });
+
+    test('closes its index after the book the Shelf is writing', () async {
+      writeTestEpub(
+        p.join(root.path, 'zeno.epub'),
+        chapters: [(path: 'c1.xhtml', body: '<p>Trieste.</p>')],
+        title: 'Zeno',
+      );
+      await controller.open(root.path, create: false);
+      await controller.rescanNow();
+      final connection = connections.single;
+      final shelf = controller.librarySettings.shelf!;
+      final held = connection.holdNextCommit();
+      await shelf.want();
+      await held;
+      await expectWaits(connection, controller.close);
+
+      final left = IndexDatabase(NativeDatabase(indexFile(root.path)));
+      final book = await ShelfBookQueries(left).byPaths(['zeno.epub']);
+      expect(book['zeno.epub']!.title, 'Zeno');
+      await left.close();
     });
 
     test(

@@ -457,6 +457,7 @@ final class LibraryController implements LibrarySession {
       appDb,
       opening: _phase == LibraryPhase.opening,
       wrote: (root, files) => wrote(root: root, files: files),
+      shelf: _indexFiles.shelfIndexOf(indexDb, _changes.indexChanges),
     );
     final indexer = _indexFiles.indexerOf(indexDb);
     indexer

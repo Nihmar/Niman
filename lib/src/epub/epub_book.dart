@@ -21,6 +21,7 @@ import 'package:html/parser.dart' as html;
 import 'package:niman/src/core/percent.dart';
 import 'package:niman/src/epub/epub_archive.dart';
 import 'package:niman/src/epub/epub_info.dart';
+import 'package:niman/src/epub/epub_path.dart';
 import 'package:niman/src/markdown/from_html/html_markdown.dart';
 import 'package:niman/src/markdown/from_html/xhtml_source.dart';
 import 'package:path/path.dart' as p;
@@ -149,7 +150,7 @@ Iterable<EpubBook?> _readSteps(EpubArchive archive) sync* {
     final href = item.getAttribute('href');
     if (id == null || href == null) continue;
     manifest[id] = (
-      path: _resolve(opfDir, href),
+      path: epubPathOf(opfDir, href),
       type: item.getAttribute('media-type') ?? '',
       properties: item.getAttribute('properties') ?? '',
     );
@@ -182,7 +183,7 @@ Iterable<EpubBook?> _readSteps(EpubArchive archive) sync* {
     final dir = p.posix.dirname(chapter);
     final converted = HtmlMarkdown(
       picture: (src) {
-        final resolved = _resolve(dir, src);
+        final resolved = epubPathOf(dir, src);
         if (!archive.has(resolved)) return null;
         final index = pictureIndex.putIfAbsent(resolved, () {
           pictures.add(resolved);
@@ -196,7 +197,7 @@ Iterable<EpubBook?> _readSteps(EpubArchive archive) sync* {
         final target = hash < 0 ? href : href.substring(0, hash);
         final fragment = hash < 0 ? '' : href.substring(hash + 1);
         links.add((
-          file: target.isEmpty ? chapter : _resolve(dir, target),
+          file: target.isEmpty ? chapter : epubPathOf(dir, target),
           fragment: fragment,
         ));
         return '$epubLinkScheme:${links.length - 1}';
@@ -230,20 +231,6 @@ typedef _Item = ({String path, String type, String properties});
 
 /// An `http:`, `mailto:`… href, which leaves the book.
 final RegExp _scheme = RegExp('^[A-Za-z][A-Za-z0-9+.-]*:');
-
-/// [href], as written in a file of folder [dir], as a path in the zip.
-String _resolve(String dir, String href) {
-  final hash = href.indexOf('#');
-  final bare = hash < 0 ? href : href.substring(0, hash);
-  // A book spells a name either way — `cit%C3%A9.xhtml`, or the raw UTF-8
-  // `cité.xhtml` that most books with accents or CJK names write — and a
-  // stray `%` is a character of it: [percentDecoded] reads all three.
-  final decoded = percentDecoded(bare);
-  final joined = dir.isEmpty || dir == '.'
-      ? decoded
-      : p.posix.join(dir, decoded);
-  return p.posix.normalize(joined);
-}
 
 /// The elements under [node] named [local], whatever their prefix: an OPF
 /// may write `<item>` or `<opf:item>`.
@@ -371,7 +358,7 @@ EpubTocEntry _entry(String dir, String href, String title, int depth) {
   final hash = href.indexOf('#');
   return (
     title: title,
-    file: _resolve(dir, href),
+    file: epubPathOf(dir, href),
     fragment: hash < 0 ? '' : href.substring(hash + 1),
     depth: depth,
   );

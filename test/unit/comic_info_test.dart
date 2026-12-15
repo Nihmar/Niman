@@ -6,6 +6,7 @@ import 'package:niman/src/comic/comic_detect.dart';
 import 'package:niman/src/comic/comic_hints.dart';
 import 'package:niman/src/comic/comic_info.dart';
 import 'package:niman/src/comic/comic_manga.dart';
+import 'package:niman/src/comic/comic_manifest.dart';
 import 'package:niman/src/comic/picture_size.dart';
 
 import '../fakes/comic_builder.dart';
@@ -61,6 +62,40 @@ void main() {
       expect(ComicInfo.parse('<Other><Title>x</Title></Other>'), isNull);
       expect(ComicInfo.parse(''), isNull);
     });
+
+    test('reads who wrote it and the language it is in', () {
+      final info = _info(
+        '<Writer>Brian K. Vaughan, Fiona Staples</Writer>'
+        '<LanguageISO>en</LanguageISO>',
+      );
+      expect(info.writer, 'Brian K. Vaughan, Fiona Staples');
+      expect(info.languageIso, 'en');
+      expect(ComicInfo.fromJson(info.toJson()), info);
+      expect(_info('<Title>T</Title>').writer, isNull);
+    });
+
+    test(
+      'a manifest kept before the writer and the language is still read',
+      () {
+        final manifest = ComicManifest(
+          pages: const [],
+          sizes: const [],
+          key: 'k',
+          costly: false,
+          info: _info('<Writer>W</Writer>'),
+        );
+        final kept = manifest.toJson();
+        expect(ComicManifest.fromJson(kept)?.info?.writer, 'W');
+        // The comics already in the cache are not gone through again for two
+        // fields the reader does not use.
+        final info = Map<String, Object?>.of(
+          kept['info']! as Map<String, Object?>,
+        )..remove('writer');
+        final before = ComicManifest.fromJson({...kept, 'info': info});
+        expect(before, isNotNull);
+        expect(before!.info?.writer, isNull);
+      },
+    );
 
     test('keeps what it has through JSON', () {
       final info = _info(
