@@ -6430,7 +6430,8 @@ final class GermanStrings extends Strings {
       'In einem neuen Ordner an einem Ort deiner Wahl';
   @override
   String get convertWhereOutsideMixed =>
-      'Nur die Dateien der Notizen; Bücher und Seiten werden zu Notizen der Bibliothek';
+      'Nur die Dateien der Notizen; Bücher und Seiten werden zu Notizen der '
+      'Bibliothek';
   @override
   String convertWhereLibraryAt(String folder) =>
       'In $folder · zum Ändern tippen';
@@ -6501,4 +6502,8 @@ final class GermanStrings extends Strings {
   @override
   String get convertNeedsLibrary =>
       'Öffne eine Bibliothek, um Dateien umzuwandeln.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Umwandlung fehlgeschlagen: $error';
 }

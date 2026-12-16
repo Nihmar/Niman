@@ -6423,4 +6423,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get convertNeedsLibrary =>
       'Відкрийте бібліотеку, щоб перетворювати файли.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Перетворення не вдалося: $error';
 }

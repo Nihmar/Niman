@@ -6351,7 +6351,8 @@ final class GalicianStrings extends Strings {
   String get convertWhereOutsideFiles => 'Nun cartafol novo, onde escollas';
   @override
   String get convertWhereOutsideMixed =>
-      'Só os ficheiros das notas; os libros e as páxinas pasan a ser notas da biblioteca';
+      'Só os ficheiros das notas; os libros e as páxinas pasan a ser notas da '
+      'biblioteca';
   @override
   String convertWhereLibraryAt(String folder) =>
       'En $folder · toca para cambiar';
@@ -6421,4 +6422,8 @@ final class GalicianStrings extends Strings {
   @override
   String get convertNeedsLibrary =>
       'Abre unha biblioteca para converter ficheiros.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'A conversión fallou: $error';
 }

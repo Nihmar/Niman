@@ -3180,4 +3180,7 @@ final class AppStrings {
   static String get convertReportNoEngine => _s.convertReportNoEngine;
   static String get convertClose => _s.convertClose;
   static String get convertNeedsLibrary => _s.convertNeedsLibrary;
+
+  // Convert: its dialog, its run and its report (#1548).
+  static String convertFailed(Object error) => _s.convertFailed(error);
 }

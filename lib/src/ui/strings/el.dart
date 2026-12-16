@@ -6497,7 +6497,8 @@ final class GreekStrings extends Strings {
       'Σε νέο φάκελο, σε θέση της επιλογής σας';
   @override
   String get convertWhereOutsideMixed =>
-      'Μόνο τα αρχεία των σημειώσεων· τα βιβλία και οι σελίδες γίνονται σημειώσεις της βιβλιοθήκης';
+      'Μόνο τα αρχεία των σημειώσεων· τα βιβλία και οι σελίδες γίνονται '
+      'σημειώσεις της βιβλιοθήκης';
   @override
   String convertWhereLibraryAt(String folder) =>
       'Σε $folder · πατήστε για αλλαγή';
@@ -6568,4 +6569,8 @@ final class GreekStrings extends Strings {
   @override
   String get convertNeedsLibrary =>
       'Ανοίξτε μια βιβλιοθήκη για να μετατρέψετε αρχεία.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Η μετατροπή απέτυχε: $error';
 }

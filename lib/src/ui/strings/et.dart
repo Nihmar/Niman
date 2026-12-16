@@ -6306,4 +6306,8 @@ final class EstonianStrings extends Strings {
   String get convertClose => 'Sulge';
   @override
   String get convertNeedsLibrary => 'Failide teisendamiseks ava kogu.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Teisendamine ebaõnnestus: $error';
 }

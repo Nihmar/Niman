@@ -3417,4 +3417,7 @@ abstract base class Strings {
   String get convertReportNoEngine;
   String get convertClose;
   String get convertNeedsLibrary;
+
+  // Convert: its dialog, its run and its report (#1548).
+  String convertFailed(Object error);
 }

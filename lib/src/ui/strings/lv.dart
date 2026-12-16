@@ -6300,7 +6300,8 @@ final class LatvianStrings extends Strings {
   String get convertWhereOutsideFiles => 'Jaunā mapē, jūsu izvēlētā vietā';
   @override
   String get convertWhereOutsideMixed =>
-      'Tikai piezīmju faili; grāmatas un tīmekļa lapas kļūst par bibliotēkas piezīmēm';
+      'Tikai piezīmju faili; grāmatas un tīmekļa lapas kļūst par bibliotēkas '
+      'piezīmēm';
   @override
   String convertWhereLibraryAt(String folder) =>
       'Mapē $folder · pieskarieties, lai mainītu';
@@ -6369,4 +6370,8 @@ final class LatvianStrings extends Strings {
   @override
   String get convertNeedsLibrary =>
       'Lai pārvērstu failus, atveriet bibliotēku.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Pārvēršana neizdevās: $error';
 }

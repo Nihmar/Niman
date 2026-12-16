@@ -6368,4 +6368,8 @@ final class CzechStrings extends Strings {
   String get convertClose => 'Zavřít';
   @override
   String get convertNeedsLibrary => 'Pro převod souborů otevřete knihovnu.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Převod se nezdařil: $error';
 }

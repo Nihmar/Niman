@@ -6380,7 +6380,8 @@ final class BasqueStrings extends Strings {
       'Karpeta berri batean, aukeratzen duzun lekuan';
   @override
   String get convertWhereOutsideMixed =>
-      'Oharren fitxategiak bakarrik; liburuak eta web-orriak bibliotekako ohar bihurtzen dira';
+      'Oharren fitxategiak bakarrik; liburuak eta web-orriak bibliotekako '
+      'ohar bihurtzen dira';
   @override
   String convertWhereLibraryAt(String folder) =>
       'Hemen: $folder · ukitu aldatzeko';
@@ -6453,4 +6454,8 @@ final class BasqueStrings extends Strings {
   @override
   String get convertNeedsLibrary =>
       'Ireki biblioteka bat fitxategiak bihurtzeko.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Bihurketak huts egin du: $error';
 }

@@ -5889,4 +5889,8 @@ final class JapaneseStrings extends Strings {
   String get convertClose => '閉じる';
   @override
   String get convertNeedsLibrary => 'ファイルを変換するには、ライブラリを開いてください。';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => '変換に失敗しました: $error';
 }

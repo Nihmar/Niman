@@ -6355,7 +6355,8 @@ final class AlbanianStrings extends Strings {
       'Në një dosje të re, në një vend që zgjidhni';
   @override
   String get convertWhereOutsideMixed =>
-      'Vetëm skedarët e shënimeve; librat dhe faqet bëhen shënime të bibliotekës';
+      'Vetëm skedarët e shënimeve; librat dhe faqet bëhen shënime të '
+      'bibliotekës';
   @override
   String convertWhereLibraryAt(String folder) =>
       'Në $folder · trokitni për ta ndryshuar';
@@ -6425,4 +6426,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get convertNeedsLibrary =>
       'Hapni një bibliotekë për të shndërruar skedarë.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Shndërrimi dështoi: $error';
 }

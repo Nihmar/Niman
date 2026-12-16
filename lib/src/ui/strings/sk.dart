@@ -6401,4 +6401,8 @@ final class SlovakStrings extends Strings {
   @override
   String get convertNeedsLibrary =>
       'Ak chcete previesť súbory, otvorte knižnicu.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Prevod zlyhal: $error';
 }

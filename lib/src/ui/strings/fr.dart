@@ -6483,7 +6483,8 @@ final class FrenchStrings extends Strings {
       'Dans un nouveau dossier, à l’endroit de votre choix';
   @override
   String get convertWhereOutsideMixed =>
-      'Seulement les fichiers des notes ; les livres et les pages deviennent des notes de la bibliothèque';
+      'Seulement les fichiers des notes ; les livres et les pages deviennent '
+      'des notes de la bibliothèque';
   @override
   String convertWhereLibraryAt(String folder) =>
       'Dans $folder · touchez pour changer';
@@ -6555,4 +6556,8 @@ final class FrenchStrings extends Strings {
   @override
   String get convertNeedsLibrary =>
       'Ouvrez une bibliothèque pour convertir des fichiers.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Échec de la conversion : $error';
 }

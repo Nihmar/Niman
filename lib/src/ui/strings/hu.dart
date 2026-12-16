@@ -6340,7 +6340,8 @@ final class HungarianStrings extends Strings {
   String get convertWhereOutsideFiles => 'Új mappába, a választott helyre';
   @override
   String get convertWhereOutsideMixed =>
-      'Csak a jegyzetek fájljai; a könyvek és a weboldalak a könyvtár jegyzeteivé válnak';
+      'Csak a jegyzetek fájljai; a könyvek és a weboldalak a könyvtár '
+      'jegyzeteivé válnak';
   @override
   String convertWhereLibraryAt(String folder) =>
       'Ide: $folder · koppintson a módosításhoz';
@@ -6411,4 +6412,8 @@ final class HungarianStrings extends Strings {
   @override
   String get convertNeedsLibrary =>
       'Nyisson meg egy könyvtárat a fájlok átalakításához.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Az átalakítás nem sikerült: $error';
 }

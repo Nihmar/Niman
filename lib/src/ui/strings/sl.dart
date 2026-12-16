@@ -6417,4 +6417,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get convertNeedsLibrary =>
       'Odprite knjižnico, da pretvorite datoteke.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Pretvorba ni uspela: $error';
 }

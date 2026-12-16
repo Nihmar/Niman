@@ -6371,4 +6371,8 @@ final class IcelandicStrings extends Strings {
   String get convertClose => 'Loka';
   @override
   String get convertNeedsLibrary => 'Opnaðu bókasafn til að umbreyta skrám.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Umbreyting mistókst: $error';
 }

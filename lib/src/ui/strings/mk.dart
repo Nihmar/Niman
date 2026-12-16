@@ -6350,7 +6350,8 @@ final class MacedonianStrings extends Strings {
       'Во нова папка, на место што ќе го изберете';
   @override
   String get convertWhereOutsideMixed =>
-      'Само датотеките на белешките; книгите и веб-страниците стануваат белешки во библиотеката';
+      'Само датотеките на белешките; книгите и веб-страниците стануваат '
+      'белешки во библиотеката';
   @override
   String convertWhereLibraryAt(String folder) =>
       'Во $folder · допрете за промена';
@@ -6415,10 +6416,15 @@ final class MacedonianStrings extends Strings {
       'Дискот е полн, па остатокот не беше претворен.';
   @override
   String get convertReportNoEngine =>
-      'Програмата за печатење PDF повеќе ја нема, па остатокот не беше претворен.';
+      'Програмата за печатење PDF повеќе ја нема, па остатокот не беше '
+      'претворен.';
   @override
   String get convertClose => 'Затвори';
   @override
   String get convertNeedsLibrary =>
       'Отворете библиотека за да претворате датотеки.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Претворањето не успеа: $error';
 }

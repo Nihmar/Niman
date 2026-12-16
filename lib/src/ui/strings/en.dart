@@ -6298,4 +6298,8 @@ final class EnglishStrings extends Strings {
   String get convertClose => 'Close';
   @override
   String get convertNeedsLibrary => 'Open a library to convert files.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Conversion failed: $error';
 }

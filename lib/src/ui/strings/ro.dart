@@ -6467,6 +6467,10 @@ final class RomanianStrings extends Strings {
   @override
   String get convertNeedsLibrary =>
       'Deschide o bibliotecă pentru a converti fișiere.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Conversia a eșuat: $error';
 }
 
 /// The "de" Romanian puts between a number from 20 up and what it counts:

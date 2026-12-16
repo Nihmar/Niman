@@ -6392,4 +6392,8 @@ final class BosnianStrings extends Strings {
   @override
   String get convertNeedsLibrary =>
       'Otvorite biblioteku da biste pretvarali datoteke.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Pretvorba nije uspjela: $error';
 }

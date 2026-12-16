@@ -6442,10 +6442,15 @@ final class LithuanianStrings extends Strings {
       'Diskas pilnas, todėl likusi dalis nebuvo konvertuota.';
   @override
   String get convertReportNoEngine =>
-      'PDF spausdinimo priemonės nebėra, todėl likusi dalis nebuvo konvertuota.';
+      'PDF spausdinimo priemonės nebėra, todėl likusi dalis nebuvo '
+      'konvertuota.';
   @override
   String get convertClose => 'Uždaryti';
   @override
   String get convertNeedsLibrary =>
       'Norėdami konvertuoti failus, atidarykite biblioteką.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Konvertuoti nepavyko: $error';
 }

@@ -6340,7 +6340,8 @@ final class SwedishStrings extends Strings {
   String get convertWhereOutsideFiles => 'I en ny mapp, på en plats du väljer';
   @override
   String get convertWhereOutsideMixed =>
-      'Bara anteckningarnas filer; böcker och sidor blir anteckningar i biblioteket';
+      'Bara anteckningarnas filer; böcker och sidor blir anteckningar i '
+      'biblioteket';
   @override
   String convertWhereLibraryAt(String folder) =>
       'I $folder · tryck för att ändra';
@@ -6410,4 +6411,8 @@ final class SwedishStrings extends Strings {
   @override
   String get convertNeedsLibrary =>
       'Öppna ett bibliotek för att konvertera filer.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Konverteringen misslyckades: $error';
 }

@@ -6340,4 +6340,8 @@ final class DanishStrings extends Strings {
   String get convertClose => 'Luk';
   @override
   String get convertNeedsLibrary => 'Åbn et bibliotek for at konvertere filer.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Konvertering mislykkedes: $error';
 }

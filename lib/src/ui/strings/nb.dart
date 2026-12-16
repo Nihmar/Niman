@@ -6355,4 +6355,8 @@ final class NorwegianStrings extends Strings {
   String get convertClose => 'Lukk';
   @override
   String get convertNeedsLibrary => 'Åpne et bibliotek for å konvertere filer.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Konverteringen mislyktes: $error';
 }

@@ -6386,7 +6386,8 @@ final class DutchStrings extends Strings {
       'In een nieuwe map, op een plek die je kiest';
   @override
   String get convertWhereOutsideMixed =>
-      'Alleen de bestanden van de notities; boeken en webpagina’s worden notities in de bibliotheek';
+      'Alleen de bestanden van de notities; boeken en webpagina’s worden '
+      'notities in de bibliotheek';
   @override
   String convertWhereLibraryAt(String folder) =>
       'In $folder · tik om te wijzigen';
@@ -6457,4 +6458,8 @@ final class DutchStrings extends Strings {
   @override
   String get convertNeedsLibrary =>
       'Open een bibliotheek om bestanden om te zetten.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Omzetten mislukt: $error';
 }

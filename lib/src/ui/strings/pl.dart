@@ -6386,7 +6386,8 @@ final class PolishStrings extends Strings {
   String get convertWhereOutsideFiles => 'W nowym folderze, w wybranym miejscu';
   @override
   String get convertWhereOutsideMixed =>
-      'Tylko pliki notatek; książki i strony internetowe stają się notatkami w bibliotece';
+      'Tylko pliki notatek; książki i strony internetowe stają się notatkami '
+      'w bibliotece';
   @override
   String convertWhereLibraryAt(String folder) =>
       'W $folder · dotknij, aby zmienić';
@@ -6456,4 +6457,8 @@ final class PolishStrings extends Strings {
   String get convertClose => 'Zamknij';
   @override
   String get convertNeedsLibrary => 'Otwórz bibliotekę, aby konwertować pliki.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Konwersja nie powiodła się: $error';
 }

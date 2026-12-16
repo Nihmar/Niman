@@ -6350,7 +6350,8 @@ final class FinnishStrings extends Strings {
       'Uuteen kansioon, valitsemaasi paikkaan';
   @override
   String get convertWhereOutsideMixed =>
-      'Vain muistiinpanojen tiedostot; kirjat ja verkkosivut muuttuvat kirjaston muistiinpanoiksi';
+      'Vain muistiinpanojen tiedostot; kirjat ja verkkosivut muuttuvat '
+      'kirjaston muistiinpanoiksi';
   @override
   String convertWhereLibraryAt(String folder) =>
       'Kansioon $folder · vaihda napauttamalla';
@@ -6419,4 +6420,8 @@ final class FinnishStrings extends Strings {
   String get convertClose => 'Sulje';
   @override
   String get convertNeedsLibrary => 'Avaa kirjasto muuntaaksesi tiedostoja.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Muunnos epäonnistui: $error';
 }

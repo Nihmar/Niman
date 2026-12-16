@@ -6326,7 +6326,8 @@ final class CroatianStrings extends Strings {
       'U novu mapu, na mjesto koje odaberete';
   @override
   String get convertWhereOutsideMixed =>
-      'Samo datoteke bilješki; knjige i web-stranice postaju bilješke u biblioteci';
+      'Samo datoteke bilješki; knjige i web-stranice postaju bilješke u '
+      'biblioteci';
   @override
   String convertWhereLibraryAt(String folder) =>
       'U $folder · dodirnite za promjenu';
@@ -6395,4 +6396,8 @@ final class CroatianStrings extends Strings {
   @override
   String get convertNeedsLibrary =>
       'Otvorite biblioteku za pretvaranje datoteka.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Pretvorba nije uspjela: $error';
 }

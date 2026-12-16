@@ -6303,4 +6303,8 @@ final class HindiStrings extends Strings {
   String get convertClose => 'बंद करें';
   @override
   String get convertNeedsLibrary => 'फ़ाइलें बदलने के लिए कोई लाइब्रेरी खोलें।';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'बदलने में विफल: $error';
 }

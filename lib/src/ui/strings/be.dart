@@ -6434,4 +6434,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get convertNeedsLibrary =>
       'Адкрыйце бібліятэку, каб пераўтвараць файлы.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Не ўдалося пераўтварыць: $error';
 }

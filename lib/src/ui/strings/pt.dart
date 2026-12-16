@@ -6347,7 +6347,8 @@ final class PortugueseStrings extends Strings {
       'Em uma nova pasta, em um local à sua escolha';
   @override
   String get convertWhereOutsideMixed =>
-      'Só os arquivos das notas; livros e páginas da web viram notas da biblioteca';
+      'Só os arquivos das notas; livros e páginas da web viram notas da '
+      'biblioteca';
   @override
   String convertWhereLibraryAt(String folder) =>
       'Em $folder · toque para alterar';
@@ -6412,10 +6413,15 @@ final class PortugueseStrings extends Strings {
       'O disco está cheio, então o restante não foi convertido.';
   @override
   String get convertReportNoEngine =>
-      'A impressora de PDF não existe mais, então o restante não foi convertido.';
+      'A impressora de PDF não existe mais, então o restante não foi '
+      'convertido.';
   @override
   String get convertClose => 'Fechar';
   @override
   String get convertNeedsLibrary =>
       'Abra uma biblioteca para converter arquivos.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'A conversão falhou: $error';
 }

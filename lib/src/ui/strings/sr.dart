@@ -6384,4 +6384,8 @@ final class SerbianStrings extends Strings {
   @override
   String get convertNeedsLibrary =>
       'Отворите библиотеку да бисте претворили датотеке.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Претварање није успело: $error';
 }

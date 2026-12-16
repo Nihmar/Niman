@@ -6403,7 +6403,8 @@ final class CatalanStrings extends Strings {
       'En una carpeta nova, en un lloc que triïs';
   @override
   String get convertWhereOutsideMixed =>
-      'Només els fitxers de les notes; els llibres i les pàgines es converteixen en notes de la biblioteca';
+      'Només els fitxers de les notes; els llibres i les pàgines es '
+      'converteixen en notes de la biblioteca';
   @override
   String convertWhereLibraryAt(String folder) =>
       'A $folder · toca per canviar-ho';
@@ -6473,4 +6474,8 @@ final class CatalanStrings extends Strings {
   @override
   String get convertNeedsLibrary =>
       'Obre una biblioteca per convertir fitxers.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'La conversió ha fallat: $error';
 }

@@ -6430,9 +6430,14 @@ final class ItalianStrings extends Strings {
       'Il disco è pieno, quindi il resto non è stato convertito.';
   @override
   String get convertReportNoEngine =>
-      'Il programma di stampa PDF non c’è più, quindi il resto non è stato convertito.';
+      'Il programma di stampa PDF non c’è più, quindi il resto non è stato '
+      'convertito.';
   @override
   String get convertClose => 'Chiudi';
   @override
   String get convertNeedsLibrary => 'Apri una libreria per convertire i file.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Conversione non riuscita: $error';
 }

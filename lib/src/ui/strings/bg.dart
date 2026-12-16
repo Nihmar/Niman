@@ -6330,7 +6330,8 @@ final class BulgarianStrings extends Strings {
   String get convertWhereOutsideFiles => 'В нова папка, на място по ваш избор';
   @override
   String get convertWhereOutsideMixed =>
-      'Само файловете на бележките; книгите и страниците стават бележки в библиотеката';
+      'Само файловете на бележките; книгите и страниците стават бележки в '
+      'библиотеката';
   @override
   String convertWhereLibraryAt(String folder) =>
       'В $folder · докоснете за промяна';
@@ -6394,10 +6395,15 @@ final class BulgarianStrings extends Strings {
       'Дискът е пълен, затова останалото не беше преобразувано.';
   @override
   String get convertReportNoEngine =>
-      'PDF принтерът вече не е наличен, затова останалото не беше преобразувано.';
+      'PDF принтерът вече не е наличен, затова останалото не беше '
+      'преобразувано.';
   @override
   String get convertClose => 'Затвори';
   @override
   String get convertNeedsLibrary =>
       'Отворете библиотека, за да преобразувате файлове.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Преобразуването не успя: $error';
 }

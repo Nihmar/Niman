@@ -6333,4 +6333,8 @@ final class TurkishStrings extends Strings {
   @override
   String get convertNeedsLibrary =>
       'Dosyaları dönüştürmek için bir kütüphane açın.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Dönüştürme başarısız: $error';
 }

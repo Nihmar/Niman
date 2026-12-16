@@ -5764,4 +5764,8 @@ final class ChineseStrings extends Strings {
   String get convertClose => '关闭';
   @override
   String get convertNeedsLibrary => '请先打开文库，再转换文件。';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => '转换失败：$error';
 }
