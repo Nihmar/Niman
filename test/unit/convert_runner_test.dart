@@ -136,6 +136,25 @@ void main() {
     });
   });
 
+  test(
+    'a zip of forty notes counts for forty, so the bar never goes back',
+    () async {
+      final zip = _Step('zip', reportTotal: 41);
+      final next = _Step('next');
+      final runner = ConvertRunner([zip, next]);
+      final report = runner.run();
+      await zip.started.future;
+      expect(runner.progress.value.total, 42);
+      zip.finish.complete();
+      await next.started.future;
+      // The one file the zip made, which knew of forty-one entries.
+      expect(runner.progress.value.done, 41);
+      expect(runner.progress.value.total, 42);
+      next.finish.complete();
+      await report;
+    },
+  );
+
   group('a stop', () {
     test('stops the step in hand and starts none after it', () async {
       final a = _Step('a');

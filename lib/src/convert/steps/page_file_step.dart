@@ -117,7 +117,7 @@ final class PageFileStep implements ConvertStep {
         readBytes: note.readAsBytes,
         isCancelled: () => _stopped,
         onPdfProgress: (report) =>
-            host.progress(0, 1, spec.source.label, part: pdfPart(report)),
+            host.progress(0, 1, spec.source.label, part: secondHalfOf(report)),
       ),
       stopped: () => _stopped,
     );

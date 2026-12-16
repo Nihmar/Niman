@@ -87,6 +87,7 @@ final class ConvertRunner {
   int _pauses = 0;
   Completer<void>? _resumed;
   int _doneBefore = 0;
+  int _stepKnown = 0;
   int _remaining = 0;
 
   /// Whether the run was asked to stop.
@@ -141,6 +142,7 @@ final class ConvertRunner {
       }
       _remaining = steps.skip(at + 1).fold(0, (sum, s) => sum + s.units);
       _current = step;
+      _stepKnown = step.units;
       if (_paused) step.pause();
       ConvertStepResult result;
       try {
@@ -158,7 +160,14 @@ final class ConvertRunner {
       }
       _current = null;
       outcomes.add((step: step, result: result));
-      _doneBefore += result.converted + result.failures.length;
+      final processed = result.converted + result.failures.length;
+      // A step that ran to its end counts for all the files it knew of — a
+      // zip of forty notes is forty, not the one file it made — so the bar
+      // never goes back.
+      _doneBefore +=
+          result.end == ConvertRunEnd.finished && result.notReachedCount == 0
+          ? (processed > _stepKnown ? processed : _stepKnown)
+          : processed;
       if (result.end != ConvertRunEnd.finished &&
           result.end != ConvertRunEnd.stopped) {
         ended = result.end;
@@ -207,6 +216,7 @@ final class ConvertRunner {
   ) {
     if (_over || !identical(step, _current)) return;
     final known = total > step.units ? total : step.units;
+    if (known > _stepKnown) _stepKnown = known;
     progress.value = ConvertProgress(
       done: _doneBefore + done,
       total: _doneBefore + known + _remaining,

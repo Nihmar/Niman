@@ -75,6 +75,37 @@ final class _Step implements ConvertStep {
   ConvertStep? retry(ConvertStepResult result) => again;
 }
 
+/// A step that is over before the progress dialog has had a frame to be built
+/// in.
+final class _Instant implements ConvertStep {
+  new();
+
+  @override
+  int get units => 1;
+
+  @override
+  List<String> get names => ['quick.md'];
+
+  @override
+  Future<ConvertStepResult> run(ConvertStepHost host) async =>
+      const ConvertStepResult(
+        converted: 1,
+        landings: [ConvertLanding('/outside/quick.html')],
+      );
+
+  @override
+  void pause() {}
+
+  @override
+  void resume() {}
+
+  @override
+  Future<void> stop() async {}
+
+  @override
+  ConvertStep? retry(ConvertStepResult result) => null;
+}
+
 final class _NoPrinter implements PdfPrinter {
   const new();
 
@@ -501,6 +532,18 @@ void main() {
       });
     });
   }
+
+  testWidgets('a run over before its dialog is built leaves the dialog sound', (
+    tester,
+  ) async {
+    steps = [_Instant()];
+    await pumpApp(tester, wide: false);
+    await begin(tester);
+    // Neither the dialog's bar nor the report listens to anything gone.
+    expect(tester.takeException(), isNull);
+    expect(key('convert-progress'), findsNothing);
+    expect(find.byType(SnackBar), findsOneWidget);
+  });
 
   group('a phone that loses the app', () {
     testWidgets('pauses between two files and goes on when it is back', (

@@ -33,3 +33,9 @@ Future<T?> buildCutByPause<T>(
 /// known, as it is when an engine prints.
 double? pdfPart(PdfExportProgress report) =>
     report.total > 0 ? (report.done / report.total).clamp(0.0, 1.0) : null;
+
+/// How far a web page made a PDF is when its PDF is at [report]: the page's
+/// conversion into a note was the first half of the work, the PDF is the
+/// second, so the bar never goes back when it starts.
+double secondHalfOf(PdfExportProgress report) =>
+    0.5 + (pdfPart(report) ?? 0) / 2;

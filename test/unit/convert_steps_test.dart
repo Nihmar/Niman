@@ -18,6 +18,7 @@ import 'package:niman/src/convert/convert_steps.dart';
 import 'package:niman/src/convert/note_file_builder.dart';
 import 'package:niman/src/convert/steps/book_step.dart';
 import 'package:niman/src/convert/steps/loose_notes_step.dart';
+import 'package:niman/src/convert/steps/build_cut_by_pause.dart';
 import 'package:niman/src/convert/steps/one_note_step.dart';
 import 'package:niman/src/convert/steps/tree_step.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
@@ -69,6 +70,35 @@ final class _Host implements ConvertStepHost {
 }
 
 void main() {
+  group('the bar of a page made a PDF', () {
+    test('goes on from where the conversion left it', () {
+      expect(
+        secondHalfOf(const PdfExportProgress(stage: PdfExportStage.printing)),
+        0.5,
+      );
+      expect(
+        secondHalfOf(
+          const PdfExportProgress(
+            stage: PdfExportStage.drawing,
+            done: 5,
+            total: 10,
+          ),
+        ),
+        0.75,
+      );
+      expect(
+        secondHalfOf(
+          const PdfExportProgress(
+            stage: PdfExportStage.drawing,
+            done: 10,
+            total: 10,
+          ),
+        ),
+        1,
+      );
+    });
+  });
+
   late Directory tmp;
   late String root;
   late String outside;

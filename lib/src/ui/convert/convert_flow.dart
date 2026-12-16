@@ -313,8 +313,10 @@ final class ConvertFlow {
     try {
       return await running;
     } finally {
+      // Its notifier is not disposed: a modal dialog may not have been built
+      // yet, and would listen to a notifier that is gone. It holds nothing
+      // the collector cannot take.
       lifecycle.detach();
-      runner.progress.dispose();
     }
   }
 
