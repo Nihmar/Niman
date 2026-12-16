@@ -6301,4 +6301,63 @@ final class HungarianStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Ingyenes lengyel irodalom és iskolai olvasmányok';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Formátum';
+  @override
+  String get convertHow => 'Hogyan';
+  @override
+  String get convertWhere => 'Hová';
+  @override
+  String get convertHowBooks => 'Hogyan, a könyvekhez';
+  @override
+  String get convertHowFile => 'Egy fájl jegyzetenként';
+  @override
+  String get convertHowFileDetail => 'Az almappák megmaradnak';
+  @override
+  String get convertHowBook => 'Egy könyv';
+  @override
+  String get convertHowBookDetail => 'Minden jegyzet egy fejezet';
+  @override
+  String get convertHowZip => 'Minden egy zipben';
+  @override
+  String get convertHowZipDetail => 'Egyetlen fájl a küldéshez';
+  @override
+  String get convertPerChapterBooks => 'Egy mappa minden könyvnek';
+  @override
+  String get convertWhereOutsideFiles => 'Új mappába, a választott helyre';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Csak a jegyzetek fájljai; a könyvek és a weboldalak a könyvtár jegyzeteivé válnak';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'Ide: $folder · koppintson a módosításhoz';
+  @override
+  String get convertWhereBeside => 'Az eredetik mellé';
+  @override
+  String get convertWhereBesideDetail => 'Minden eredmény a saját fájlja mellé';
+  @override
+  String convertLeftOut(String names) =>
+      'Nincs mit átalakítani, kihagyva: $names';
+  @override
+  String convertKindNotes(int n) => 'Jegyzetek: $n';
+  @override
+  String convertKindBooks(int n) => 'Könyvek: $n';
+  @override
+  String convertKindPages(int n) => 'Weboldalak: $n';
+  @override
+  String get convertOriginalsStay => 'Az eredetik a helyükön maradnak.';
+  @override
+  String get convertCounting => 'Jegyzetek megszámolása…';
+  @override
+  String get convertNoNotes => 'Itt nincs átalakítandó jegyzet.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'A fájlt nem sikerült beolvasni.';
+  @override
+  String get convertReasonPrint => 'Az oldalt nem sikerült kinyomtatni.';
+  @override
+  String get convertReasonOther => 'Valami hiba történt ennél a fájlnál.';
 }

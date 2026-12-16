@@ -6197,4 +6197,62 @@ final class HindiStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'मुफ़्त पोलिश साहित्य और स्कूली पठन सामग्री';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'फ़ॉर्मैट';
+  @override
+  String get convertHow => 'कैसे';
+  @override
+  String get convertWhere => 'कहाँ';
+  @override
+  String get convertHowBooks => 'किताबों के लिए कैसे';
+  @override
+  String get convertHowFile => 'हर नोट के लिए एक फ़ाइल';
+  @override
+  String get convertHowFileDetail => 'सबफ़ोल्डर वैसे ही रहते हैं';
+  @override
+  String get convertHowBook => 'एक किताब';
+  @override
+  String get convertHowBookDetail => 'हर नोट एक अध्याय है';
+  @override
+  String get convertHowZip => 'सब कुछ एक ज़िप में';
+  @override
+  String get convertHowZipDetail => 'भेजने के लिए एक ही फ़ाइल';
+  @override
+  String get convertPerChapterBooks => 'हर किताब के लिए एक फ़ोल्डर';
+  @override
+  String get convertWhereOutsideFiles => 'नए फ़ोल्डर में, आपकी चुनी जगह पर';
+  @override
+  String get convertWhereOutsideMixed =>
+      'सिर्फ़ नोट की फ़ाइलें; किताबें और वेब पेज लाइब्रेरी में नोट बन जाते हैं';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      '$folder में · बदलने के लिए टैप करें';
+  @override
+  String get convertWhereBeside => 'मूल फ़ाइलों के बगल में';
+  @override
+  String get convertWhereBesideDetail => 'हर नतीजा उसकी फ़ाइल के बगल में';
+  @override
+  String convertLeftOut(String names) => 'बदलने को कुछ नहीं, छोड़ा गया: $names';
+  @override
+  String convertKindNotes(int n) => 'नोट: $n';
+  @override
+  String convertKindBooks(int n) => 'किताबें: $n';
+  @override
+  String convertKindPages(int n) => 'वेब पेज: $n';
+  @override
+  String get convertOriginalsStay => 'मूल फ़ाइलें जहाँ हैं वहीं रहती हैं।';
+  @override
+  String get convertCounting => 'नोट गिने जा रहे हैं…';
+  @override
+  String get convertNoNotes => 'यहाँ बदलने के लिए कोई नोट नहीं है।';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'फ़ाइल पढ़ी नहीं जा सकी।';
+  @override
+  String get convertReasonPrint => 'पेज प्रिंट नहीं हो सका।';
+  @override
+  String get convertReasonOther => 'इस फ़ाइल में कुछ गड़बड़ हो गई।';
 }

@@ -6225,4 +6225,63 @@ final class TurkishStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Ücretsiz Polonya edebiyatı ve okul okumaları';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Biçim';
+  @override
+  String get convertHow => 'Nasıl';
+  @override
+  String get convertWhere => 'Nereye';
+  @override
+  String get convertHowBooks => 'Nasıl, kitaplar için';
+  @override
+  String get convertHowFile => 'Her not için bir dosya';
+  @override
+  String get convertHowFileDetail => 'Alt klasörler olduğu gibi kalır';
+  @override
+  String get convertHowBook => 'Tek kitap';
+  @override
+  String get convertHowBookDetail => 'Her not bir bölüm olur';
+  @override
+  String get convertHowZip => 'Hepsi tek zip dosyasında';
+  @override
+  String get convertHowZipDetail => 'Gönderilecek tek dosya';
+  @override
+  String get convertPerChapterBooks => 'Her kitap için bir klasör';
+  @override
+  String get convertWhereOutsideFiles => 'Seçtiğiniz yerde yeni bir klasöre';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Yalnızca notların dosyaları; kitaplar ve sayfalar kütüphanede not olur';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      '$folder içinde · değiştirmek için dokunun';
+  @override
+  String get convertWhereBeside => 'Orijinallerin yanına';
+  @override
+  String get convertWhereBesideDetail => 'Her sonuç kendi dosyasının yanında';
+  @override
+  String convertLeftOut(String names) =>
+      'Dönüştürülecek bir şey yok, atlananlar: $names';
+  @override
+  String convertKindNotes(int n) => 'Notlar: $n';
+  @override
+  String convertKindBooks(int n) => 'Kitaplar: $n';
+  @override
+  String convertKindPages(int n) => 'Web sayfaları: $n';
+  @override
+  String get convertOriginalsStay => 'Orijinaller olduğu yerde kalır.';
+  @override
+  String get convertCounting => 'Notlar sayılıyor…';
+  @override
+  String get convertNoNotes => 'Burada dönüştürülecek not yok.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Dosya okunamadı.';
+  @override
+  String get convertReasonPrint => 'Sayfa yazdırılamadı.';
+  @override
+  String get convertReasonOther => 'Bu dosyada bir şeyler ters gitti.';
 }

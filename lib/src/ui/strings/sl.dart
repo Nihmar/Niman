@@ -6309,4 +6309,62 @@ final class SlovenianStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Brezplačna poljska književnost in šolsko branje';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Format';
+  @override
+  String get convertHow => 'Kako';
+  @override
+  String get convertWhere => 'Kam';
+  @override
+  String get convertHowBooks => 'Kako, za knjige';
+  @override
+  String get convertHowFile => 'Ena datoteka na zapisek';
+  @override
+  String get convertHowFileDetail => 'Podmape ostanejo take, kot so';
+  @override
+  String get convertHowBook => 'Ena knjiga';
+  @override
+  String get convertHowBookDetail => 'Vsak zapisek je poglavje';
+  @override
+  String get convertHowZip => 'Vse v enem zipu';
+  @override
+  String get convertHowZipDetail => 'Ena datoteka za pošiljanje';
+  @override
+  String get convertPerChapterBooks => 'Mapa za vsako knjigo';
+  @override
+  String get convertWhereOutsideFiles => 'V novo mapo na izbranem mestu';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Samo datoteke zapiskov; knjige in strani postanejo zapiski v knjižnici';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'V $folder · tapnite za spremembo';
+  @override
+  String get convertWhereBeside => 'Poleg izvirnikov';
+  @override
+  String get convertWhereBesideDetail => 'Vsak rezultat ob svoji datoteki';
+  @override
+  String convertLeftOut(String names) => 'Nič za pretvorbo, izpuščeno: $names';
+  @override
+  String convertKindNotes(int n) => 'Zapiski: $n';
+  @override
+  String convertKindBooks(int n) => 'Knjige: $n';
+  @override
+  String convertKindPages(int n) => 'Spletne strani: $n';
+  @override
+  String get convertOriginalsStay => 'Izvirniki ostanejo, kjer so.';
+  @override
+  String get convertCounting => 'Štetje zapiskov…';
+  @override
+  String get convertNoNotes => 'Tukaj ni zapiska za pretvorbo.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Datoteke ni bilo mogoče prebrati.';
+  @override
+  String get convertReasonPrint => 'Strani ni bilo mogoče natisniti.';
+  @override
+  String get convertReasonOther => 'Pri tej datoteki je šlo nekaj narobe.';
 }

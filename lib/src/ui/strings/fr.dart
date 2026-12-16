@@ -6443,4 +6443,64 @@ final class FrenchStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Littérature polonaise gratuite et lectures scolaires';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Format';
+  @override
+  String get convertHow => 'Comment';
+  @override
+  String get convertWhere => 'Où';
+  @override
+  String get convertHowBooks => 'Comment, pour les livres';
+  @override
+  String get convertHowFile => 'Un fichier par note';
+  @override
+  String get convertHowFileDetail => 'Les sous-dossiers sont conservés';
+  @override
+  String get convertHowBook => 'Un livre';
+  @override
+  String get convertHowBookDetail => 'Chaque note est un chapitre';
+  @override
+  String get convertHowZip => 'Tout dans un zip';
+  @override
+  String get convertHowZipDetail => 'Un seul fichier à envoyer';
+  @override
+  String get convertPerChapterBooks => 'Un dossier par livre';
+  @override
+  String get convertWhereOutsideFiles =>
+      'Dans un nouveau dossier, à l’endroit de votre choix';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Seulement les fichiers des notes ; les livres et les pages deviennent des notes de la bibliothèque';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'Dans $folder · touchez pour changer';
+  @override
+  String get convertWhereBeside => 'À côté des originaux';
+  @override
+  String get convertWhereBesideDetail =>
+      'Chaque résultat à côté de son fichier';
+  @override
+  String convertLeftOut(String names) => 'Rien à convertir, ignoré : $names';
+  @override
+  String convertKindNotes(int n) => 'Notes : $n';
+  @override
+  String convertKindBooks(int n) => 'Livres : $n';
+  @override
+  String convertKindPages(int n) => 'Pages web : $n';
+  @override
+  String get convertOriginalsStay => 'Les originaux restent où ils sont.';
+  @override
+  String get convertCounting => 'Comptage des notes…';
+  @override
+  String get convertNoNotes => 'Il n’y a aucune note à convertir ici.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Le fichier n’a pas pu être lu.';
+  @override
+  String get convertReasonPrint => 'La page n’a pas pu être imprimée.';
+  @override
+  String get convertReasonOther => 'Un problème est survenu avec ce fichier.';
 }

@@ -6337,4 +6337,66 @@ final class LithuanianStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Nemokama lenkų literatūra ir mokyklinė lektūra';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Formatas';
+  @override
+  String get convertHow => 'Kaip';
+  @override
+  String get convertWhere => 'Kur';
+  @override
+  String get convertHowBooks => 'Kaip, knygoms';
+  @override
+  String get convertHowFile => 'Vienas failas kiekvienam užrašui';
+  @override
+  String get convertHowFileDetail => 'Poaplankiai lieka tokie, kokie yra';
+  @override
+  String get convertHowBook => 'Viena knyga';
+  @override
+  String get convertHowBookDetail => 'Kiekvienas užrašas – skyrius';
+  @override
+  String get convertHowZip => 'Viskas viename zip faile';
+  @override
+  String get convertHowZipDetail => 'Vienas failas, kurį lengva išsiųsti';
+  @override
+  String get convertPerChapterBooks => 'Aplankas kiekvienai knygai';
+  @override
+  String get convertWhereOutsideFiles =>
+      'Naujame aplanke, jūsų pasirinktoje vietoje';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Tik užrašų failai; knygos ir tinklalapiai tampa bibliotekos užrašais';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'Aplanke $folder · palieskite, kad pakeistumėte';
+  @override
+  String get convertWhereBeside => 'Šalia originalų';
+  @override
+  String get convertWhereBesideDetail =>
+      'Kiekvienas rezultatas šalia savo failo';
+  @override
+  String convertLeftOut(String names) =>
+      'Nėra ko konvertuoti, praleista: $names';
+  @override
+  String convertKindNotes(int n) => 'Užrašai: $n';
+  @override
+  String convertKindBooks(int n) => 'Knygos: $n';
+  @override
+  String convertKindPages(int n) => 'Tinklalapiai: $n';
+  @override
+  String get convertOriginalsStay => 'Originalai lieka savo vietoje.';
+  @override
+  String get convertCounting => 'Skaičiuojami užrašai…';
+  @override
+  String get convertNoNotes =>
+      'Čia nėra užrašų, kuriuos būtų galima konvertuoti.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Nepavyko perskaityti failo.';
+  @override
+  String get convertReasonPrint => 'Nepavyko išspausdinti puslapio.';
+  @override
+  String get convertReasonOther => 'Su šiuo failu kažkas nepavyko.';
 }

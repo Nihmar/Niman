@@ -6287,4 +6287,64 @@ final class CroatianStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Besplatna poljska književnost i školska lektira';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Format';
+  @override
+  String get convertHow => 'Kako';
+  @override
+  String get convertWhere => 'Gdje';
+  @override
+  String get convertHowBooks => 'Kako, za knjige';
+  @override
+  String get convertHowFile => 'Jedna datoteka po bilješci';
+  @override
+  String get convertHowFileDetail => 'Podmape ostaju kakve jesu';
+  @override
+  String get convertHowBook => 'Jedna knjiga';
+  @override
+  String get convertHowBookDetail => 'Svaka bilješka je poglavlje';
+  @override
+  String get convertHowZip => 'Sve u jednom zipu';
+  @override
+  String get convertHowZipDetail => 'Jedna datoteka za slanje';
+  @override
+  String get convertPerChapterBooks => 'Mapa za svaku knjigu';
+  @override
+  String get convertWhereOutsideFiles =>
+      'U novu mapu, na mjesto koje odaberete';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Samo datoteke bilješki; knjige i web-stranice postaju bilješke u biblioteci';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'U $folder · dodirnite za promjenu';
+  @override
+  String get convertWhereBeside => 'Pokraj originala';
+  @override
+  String get convertWhereBesideDetail => 'Svaki rezultat pokraj svoje datoteke';
+  @override
+  String convertLeftOut(String names) =>
+      'Nema se što pretvoriti, preskočeno: $names';
+  @override
+  String convertKindNotes(int n) => 'Bilješke: $n';
+  @override
+  String convertKindBooks(int n) => 'Knjige: $n';
+  @override
+  String convertKindPages(int n) => 'Web-stranice: $n';
+  @override
+  String get convertOriginalsStay => 'Originali ostaju gdje jesu.';
+  @override
+  String get convertCounting => 'Brojanje bilješki…';
+  @override
+  String get convertNoNotes => 'Ovdje nema bilješke za pretvaranje.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Datoteku nije bilo moguće pročitati.';
+  @override
+  String get convertReasonPrint => 'Stranicu nije bilo moguće ispisati.';
+  @override
+  String get convertReasonOther => 'Nešto je pošlo po zlu s ovom datotekom.';
 }

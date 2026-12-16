@@ -6276,4 +6276,64 @@ final class SerbianStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Бесплатна пољска књижевност и школска лектира';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Формат';
+  @override
+  String get convertHow => 'Како';
+  @override
+  String get convertWhere => 'Где';
+  @override
+  String get convertHowBooks => 'Како, за књиге';
+  @override
+  String get convertHowFile => 'Једна датотека по белешци';
+  @override
+  String get convertHowFileDetail => 'Потфасцикле остају какве јесу';
+  @override
+  String get convertHowBook => 'Једна књига';
+  @override
+  String get convertHowBookDetail => 'Свака белешка је поглавље';
+  @override
+  String get convertHowZip => 'Све у једној ZIP датотеци';
+  @override
+  String get convertHowZipDetail => 'Једна датотека за слање';
+  @override
+  String get convertPerChapterBooks => 'Фасцикла за сваку књигу';
+  @override
+  String get convertWhereOutsideFiles =>
+      'У нову фасциклу, на месту које изаберете';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Само датотеке белешки; књиге и странице постају белешке у библиотеци';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'У $folder · додирните да промените';
+  @override
+  String get convertWhereBeside => 'Поред оригинала';
+  @override
+  String get convertWhereBesideDetail => 'Сваки резултат уз своју датотеку';
+  @override
+  String convertLeftOut(String names) =>
+      'Нема шта да се претвори, изостављено: $names';
+  @override
+  String convertKindNotes(int n) => 'Белешке: $n';
+  @override
+  String convertKindBooks(int n) => 'Књиге: $n';
+  @override
+  String convertKindPages(int n) => 'Веб странице: $n';
+  @override
+  String get convertOriginalsStay => 'Оригинали остају где јесу.';
+  @override
+  String get convertCounting => 'Бројање белешки…';
+  @override
+  String get convertNoNotes => 'Овде нема белешке за претварање.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Датотеку није било могуће прочитати.';
+  @override
+  String get convertReasonPrint => 'Страницу није било могуће одштампати.';
+  @override
+  String get convertReasonOther => 'Нешто је пошло наопако са овом датотеком.';
 }

@@ -6262,4 +6262,62 @@ final class LatvianStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Bezmaksas poļu literatūra un skolas lasāmviela';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Formāts';
+  @override
+  String get convertHow => 'Kā';
+  @override
+  String get convertWhere => 'Kur';
+  @override
+  String get convertHowBooks => 'Kā, grāmatām';
+  @override
+  String get convertHowFile => 'Viens fails katrai piezīmei';
+  @override
+  String get convertHowFileDetail => 'Apakšmapes paliek tādas, kādas ir';
+  @override
+  String get convertHowBook => 'Viena grāmata';
+  @override
+  String get convertHowBookDetail => 'Katra piezīme ir nodaļa';
+  @override
+  String get convertHowZip => 'Viss vienā zip failā';
+  @override
+  String get convertHowZipDetail => 'Viens fails nosūtīšanai';
+  @override
+  String get convertPerChapterBooks => 'Mape katrai grāmatai';
+  @override
+  String get convertWhereOutsideFiles => 'Jaunā mapē, jūsu izvēlētā vietā';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Tikai piezīmju faili; grāmatas un tīmekļa lapas kļūst par bibliotēkas piezīmēm';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'Mapē $folder · pieskarieties, lai mainītu';
+  @override
+  String get convertWhereBeside => 'Blakus oriģināliem';
+  @override
+  String get convertWhereBesideDetail => 'Katrs rezultāts blakus savam failam';
+  @override
+  String convertLeftOut(String names) => 'Nav ko pārvērst, izlaists: $names';
+  @override
+  String convertKindNotes(int n) => 'Piezīmes: $n';
+  @override
+  String convertKindBooks(int n) => 'Grāmatas: $n';
+  @override
+  String convertKindPages(int n) => 'Tīmekļa lapas: $n';
+  @override
+  String get convertOriginalsStay => 'Oriģināli paliek savā vietā.';
+  @override
+  String get convertCounting => 'Notiek piezīmju skaitīšana…';
+  @override
+  String get convertNoNotes => 'Šeit nav piezīmju, ko pārvērst.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Failu neizdevās nolasīt.';
+  @override
+  String get convertReasonPrint => 'Lapu neizdevās izdrukāt.';
+  @override
+  String get convertReasonOther => 'Ar šo failu kaut kas nogāja greizi.';
 }

@@ -5788,4 +5788,60 @@ final class JapaneseStrings extends Strings {
   String get catalogPublicTextos => 'スペイン語の無料の文学クラシック';
   @override
   String get catalogPublicWolneLektury => 'ポーランド語の無料の文学作品と学校の課題図書';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => '形式';
+  @override
+  String get convertHow => '方法';
+  @override
+  String get convertWhere => '保存先';
+  @override
+  String get convertHowBooks => '本の場合';
+  @override
+  String get convertHowFile => 'ノートごとに1ファイル';
+  @override
+  String get convertHowFileDetail => 'サブフォルダはそのまま';
+  @override
+  String get convertHowBook => '1冊の本';
+  @override
+  String get convertHowBookDetail => '各ノートが1章になります';
+  @override
+  String get convertHowZip => 'すべてを1つのzipに';
+  @override
+  String get convertHowZipDetail => '送りやすい1ファイル';
+  @override
+  String get convertPerChapterBooks => '本ごとにフォルダを作成';
+  @override
+  String get convertWhereOutsideFiles => '選んだ場所に新しいフォルダを作成';
+  @override
+  String get convertWhereOutsideMixed => 'ノートのファイルのみ。本とウェブページはライブラリ内のノートになります';
+  @override
+  String convertWhereLibraryAt(String folder) => '$folder 内 · タップして変更';
+  @override
+  String get convertWhereBeside => '元のファイルの隣';
+  @override
+  String get convertWhereBesideDetail => '各結果を元のファイルの隣に保存';
+  @override
+  String convertLeftOut(String names) => '変換するものがないため除外: $names';
+  @override
+  String convertKindNotes(int n) => 'ノート: $n';
+  @override
+  String convertKindBooks(int n) => '本: $n';
+  @override
+  String convertKindPages(int n) => 'ウェブページ: $n';
+  @override
+  String get convertOriginalsStay => '元のファイルはそのまま残ります。';
+  @override
+  String get convertCounting => 'ノートを数えています…';
+  @override
+  String get convertNoNotes => 'ここには変換するノートがありません。';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'ファイルを読み込めませんでした。';
+  @override
+  String get convertReasonPrint => 'ページを印刷できませんでした。';
+  @override
+  String get convertReasonOther => 'このファイルで問題が発生しました。';
 }

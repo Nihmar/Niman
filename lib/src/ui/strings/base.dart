@@ -3364,4 +3364,34 @@ abstract base class Strings {
   String get catalogPublicGutenberg;
   String get catalogPublicTextos;
   String get catalogPublicWolneLektury;
+
+  // Convert: its dialog, its run and its report (#1548).
+  String get convertFormat;
+  String get convertHow;
+  String get convertWhere;
+  String get convertHowBooks;
+  String get convertHowFile;
+  String get convertHowFileDetail;
+  String get convertHowBook;
+  String get convertHowBookDetail;
+  String get convertHowZip;
+  String get convertHowZipDetail;
+  String get convertPerChapterBooks;
+  String get convertWhereOutsideFiles;
+  String get convertWhereOutsideMixed;
+  String convertWhereLibraryAt(String folder);
+  String get convertWhereBeside;
+  String get convertWhereBesideDetail;
+  String convertLeftOut(String names);
+  String convertKindNotes(int n);
+  String convertKindBooks(int n);
+  String convertKindPages(int n);
+  String get convertOriginalsStay;
+  String get convertCounting;
+  String get convertNoNotes;
+
+  // Convert: its dialog, its run and its report (#1548).
+  String get convertReasonUnreadable;
+  String get convertReasonPrint;
+  String get convertReasonOther;
 }

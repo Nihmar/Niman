@@ -6262,4 +6262,62 @@ final class CzechStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Bezplatná polská literatura a školní četba';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Formát';
+  @override
+  String get convertHow => 'Jak';
+  @override
+  String get convertWhere => 'Kam';
+  @override
+  String get convertHowBooks => 'Jak, u knih';
+  @override
+  String get convertHowFile => 'Jeden soubor na poznámku';
+  @override
+  String get convertHowFileDetail => 'Podsložky zůstanou, jak jsou';
+  @override
+  String get convertHowBook => 'Jedna kniha';
+  @override
+  String get convertHowBookDetail => 'Každá poznámka je kapitola';
+  @override
+  String get convertHowZip => 'Vše v jednom zipu';
+  @override
+  String get convertHowZipDetail => 'Jeden soubor k odeslání';
+  @override
+  String get convertPerChapterBooks => 'Složka pro každou knihu';
+  @override
+  String get convertWhereOutsideFiles => 'V nové složce, na místě podle výběru';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Jen soubory poznámek; knihy a stránky se stanou poznámkami knihovny';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'Do $folder · klepnutím změníte';
+  @override
+  String get convertWhereBeside => 'Vedle originálů';
+  @override
+  String get convertWhereBesideDetail => 'Každý výsledek vedle svého souboru';
+  @override
+  String convertLeftOut(String names) => 'Není co převádět, vynecháno: $names';
+  @override
+  String convertKindNotes(int n) => 'Poznámky: $n';
+  @override
+  String convertKindBooks(int n) => 'Knihy: $n';
+  @override
+  String convertKindPages(int n) => 'Webové stránky: $n';
+  @override
+  String get convertOriginalsStay => 'Originály zůstanou na místě.';
+  @override
+  String get convertCounting => 'Počítání poznámek…';
+  @override
+  String get convertNoNotes => 'Zde není žádná poznámka k převedení.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Soubor se nepodařilo přečíst.';
+  @override
+  String get convertReasonPrint => 'Stránku se nepodařilo vytisknout.';
+  @override
+  String get convertReasonOther => 'S tímto souborem se něco pokazilo.';
 }

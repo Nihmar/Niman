@@ -6313,4 +6313,62 @@ final class GalicianStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Literatura polaca gratuíta e lecturas escolares';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Formato';
+  @override
+  String get convertHow => 'Como';
+  @override
+  String get convertWhere => 'Onde';
+  @override
+  String get convertHowBooks => 'Como, para os libros';
+  @override
+  String get convertHowFile => 'Un ficheiro por nota';
+  @override
+  String get convertHowFileDetail => 'Os subcartafoles manteñense';
+  @override
+  String get convertHowBook => 'Un libro';
+  @override
+  String get convertHowBookDetail => 'Cada nota é un capítulo';
+  @override
+  String get convertHowZip => 'Todo nun zip';
+  @override
+  String get convertHowZipDetail => 'Un só ficheiro para enviar';
+  @override
+  String get convertPerChapterBooks => 'Un cartafol por libro';
+  @override
+  String get convertWhereOutsideFiles => 'Nun cartafol novo, onde escollas';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Só os ficheiros das notas; os libros e as páxinas pasan a ser notas da biblioteca';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'En $folder · toca para cambiar';
+  @override
+  String get convertWhereBeside => 'Xunto aos orixinais';
+  @override
+  String get convertWhereBesideDetail => 'Cada resultado xunto ao seu ficheiro';
+  @override
+  String convertLeftOut(String names) => 'Nada que converter, omitidos: $names';
+  @override
+  String convertKindNotes(int n) => 'Notas: $n';
+  @override
+  String convertKindBooks(int n) => 'Libros: $n';
+  @override
+  String convertKindPages(int n) => 'Páxinas web: $n';
+  @override
+  String get convertOriginalsStay => 'Os orixinais quedan onde están.';
+  @override
+  String get convertCounting => 'Contando as notas…';
+  @override
+  String get convertNoNotes => 'Aquí non hai ningunha nota que converter.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Non se puido ler o ficheiro.';
+  @override
+  String get convertReasonPrint => 'Non se puido imprimir a páxina.';
+  @override
+  String get convertReasonOther => 'Algo saíu mal con este ficheiro.';
 }

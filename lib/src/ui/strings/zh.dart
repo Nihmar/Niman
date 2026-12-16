@@ -5664,4 +5664,60 @@ final class ChineseStrings extends Strings {
   String get catalogPublicTextos => '免费的西班牙语文学经典';
   @override
   String get catalogPublicWolneLektury => '免费的波兰语文学与学校读物';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => '格式';
+  @override
+  String get convertHow => '方式';
+  @override
+  String get convertWhere => '位置';
+  @override
+  String get convertHowBooks => '图书的转换方式';
+  @override
+  String get convertHowFile => '每个笔记一个文件';
+  @override
+  String get convertHowFileDetail => '子文件夹保持原样';
+  @override
+  String get convertHowBook => '一本书';
+  @override
+  String get convertHowBookDetail => '每个笔记为一章';
+  @override
+  String get convertHowZip => '全部打包为一个 zip';
+  @override
+  String get convertHowZipDetail => '只需发送一个文件';
+  @override
+  String get convertPerChapterBooks => '每本书一个文件夹';
+  @override
+  String get convertWhereOutsideFiles => '在您选择的位置新建文件夹';
+  @override
+  String get convertWhereOutsideMixed => '仅笔记的文件；图书和网页会成为文库中的笔记';
+  @override
+  String convertWhereLibraryAt(String folder) => '在 $folder · 点按可更改';
+  @override
+  String get convertWhereBeside => '原文件旁边';
+  @override
+  String get convertWhereBesideDetail => '每个结果放在其源文件旁';
+  @override
+  String convertLeftOut(String names) => '没有可转换的内容，已跳过：$names';
+  @override
+  String convertKindNotes(int n) => '笔记：$n';
+  @override
+  String convertKindBooks(int n) => '图书：$n';
+  @override
+  String convertKindPages(int n) => '网页：$n';
+  @override
+  String get convertOriginalsStay => '原文件保留在原处。';
+  @override
+  String get convertCounting => '正在统计笔记…';
+  @override
+  String get convertNoNotes => '这里没有可转换的笔记。';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => '无法读取此文件。';
+  @override
+  String get convertReasonPrint => '无法打印此页面。';
+  @override
+  String get convertReasonOther => '此文件出了点问题。';
 }

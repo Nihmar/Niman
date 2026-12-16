@@ -6346,4 +6346,64 @@ final class DutchStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Gratis Poolse literatuur en schoolleesstof';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Indeling';
+  @override
+  String get convertHow => 'Hoe';
+  @override
+  String get convertWhere => 'Waar';
+  @override
+  String get convertHowBooks => 'Hoe, voor de boeken';
+  @override
+  String get convertHowFile => 'Eén bestand per notitie';
+  @override
+  String get convertHowFileDetail => 'Submappen blijven zoals ze zijn';
+  @override
+  String get convertHowBook => 'Eén boek';
+  @override
+  String get convertHowBookDetail => 'Elke notitie is een hoofdstuk';
+  @override
+  String get convertHowZip => 'Alles in één zip';
+  @override
+  String get convertHowZipDetail => 'Eén bestand om te versturen';
+  @override
+  String get convertPerChapterBooks => 'Een map voor elk boek';
+  @override
+  String get convertWhereOutsideFiles =>
+      'In een nieuwe map, op een plek die je kiest';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Alleen de bestanden van de notities; boeken en webpagina’s worden notities in de bibliotheek';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'In $folder · tik om te wijzigen';
+  @override
+  String get convertWhereBeside => 'Naast de originelen';
+  @override
+  String get convertWhereBesideDetail => 'Elk resultaat naast zijn bestand';
+  @override
+  String convertLeftOut(String names) =>
+      'Niets om om te zetten, overgeslagen: $names';
+  @override
+  String convertKindNotes(int n) => 'Notities: $n';
+  @override
+  String convertKindBooks(int n) => 'Boeken: $n';
+  @override
+  String convertKindPages(int n) => 'Webpagina’s: $n';
+  @override
+  String get convertOriginalsStay => 'De originelen blijven waar ze zijn.';
+  @override
+  String get convertCounting => 'Notities tellen…';
+  @override
+  String get convertNoNotes => 'Hier is geen notitie om om te zetten.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Het bestand kon niet worden gelezen.';
+  @override
+  String get convertReasonPrint => 'De pagina kon niet worden afgedrukt.';
+  @override
+  String get convertReasonOther => 'Er ging iets mis met dit bestand.';
 }

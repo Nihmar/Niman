@@ -6364,4 +6364,64 @@ final class CatalanStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Literatura polonesa gratuïta i lectures escolars';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Format';
+  @override
+  String get convertHow => 'Com';
+  @override
+  String get convertWhere => 'On';
+  @override
+  String get convertHowBooks => 'Com, per als llibres';
+  @override
+  String get convertHowFile => 'Un fitxer per nota';
+  @override
+  String get convertHowFileDetail => 'Les subcarpetes es mantenen';
+  @override
+  String get convertHowBook => 'Un llibre';
+  @override
+  String get convertHowBookDetail => 'Cada nota és un capítol';
+  @override
+  String get convertHowZip => 'Tot en un sol zip';
+  @override
+  String get convertHowZipDetail => 'Un sol fitxer per enviar';
+  @override
+  String get convertPerChapterBooks => 'Una carpeta per a cada llibre';
+  @override
+  String get convertWhereOutsideFiles =>
+      'En una carpeta nova, en un lloc que triïs';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Només els fitxers de les notes; els llibres i les pàgines es converteixen en notes de la biblioteca';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'A $folder · toca per canviar-ho';
+  @override
+  String get convertWhereBeside => 'Al costat dels originals';
+  @override
+  String get convertWhereBesideDetail =>
+      'Cada resultat al costat del seu fitxer';
+  @override
+  String convertLeftOut(String names) => 'Res a convertir, s’ha omès: $names';
+  @override
+  String convertKindNotes(int n) => 'Notes: $n';
+  @override
+  String convertKindBooks(int n) => 'Llibres: $n';
+  @override
+  String convertKindPages(int n) => 'Pàgines web: $n';
+  @override
+  String get convertOriginalsStay => 'Els originals es queden on són.';
+  @override
+  String get convertCounting => 'S’estan comptant les notes…';
+  @override
+  String get convertNoNotes => 'Aquí no hi ha cap nota per convertir.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'No s’ha pogut llegir el fitxer.';
+  @override
+  String get convertReasonPrint => 'No s’ha pogut imprimir la pàgina.';
+  @override
+  String get convertReasonOther => 'Alguna cosa ha fallat amb aquest fitxer.';
 }

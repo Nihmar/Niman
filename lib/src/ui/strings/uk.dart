@@ -6315,4 +6315,63 @@ final class UkrainianStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Безкоштовна польська література та шкільна лектура';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Формат';
+  @override
+  String get convertHow => 'Як';
+  @override
+  String get convertWhere => 'Куди';
+  @override
+  String get convertHowBooks => 'Як, для книг';
+  @override
+  String get convertHowFile => 'Один файл на нотатку';
+  @override
+  String get convertHowFileDetail => 'Підпапки залишаються як є';
+  @override
+  String get convertHowBook => 'Одна книга';
+  @override
+  String get convertHowBookDetail => 'Кожна нотатка — розділ';
+  @override
+  String get convertHowZip => 'Усе в одному zip';
+  @override
+  String get convertHowZipDetail => 'Один файл для надсилання';
+  @override
+  String get convertPerChapterBooks => 'Папка для кожної книги';
+  @override
+  String get convertWhereOutsideFiles => 'У нову папку в обраному місці';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Лише файли нотаток; книги й сторінки стають нотатками в бібліотеці';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'У $folder · торкніться, щоб змінити';
+  @override
+  String get convertWhereBeside => 'Поруч з оригіналами';
+  @override
+  String get convertWhereBesideDetail => 'Кожен результат біля свого файлу';
+  @override
+  String convertLeftOut(String names) =>
+      'Нічого перетворювати, пропущено: $names';
+  @override
+  String convertKindNotes(int n) => 'Нотатки: $n';
+  @override
+  String convertKindBooks(int n) => 'Книги: $n';
+  @override
+  String convertKindPages(int n) => 'Вебсторінки: $n';
+  @override
+  String get convertOriginalsStay => 'Оригінали залишаються на своїх місцях.';
+  @override
+  String get convertCounting => 'Підрахунок нотаток…';
+  @override
+  String get convertNoNotes => 'Тут немає нотатки для перетворення.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Не вдалося прочитати файл.';
+  @override
+  String get convertReasonPrint => 'Не вдалося надрукувати сторінку.';
+  @override
+  String get convertReasonOther => 'З цим файлом щось пішло не так.';
 }

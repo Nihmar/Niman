@@ -3126,4 +3126,35 @@ final class AppStrings {
   static String get catalogPublicGutenberg => _s.catalogPublicGutenberg;
   static String get catalogPublicTextos => _s.catalogPublicTextos;
   static String get catalogPublicWolneLektury => _s.catalogPublicWolneLektury;
+
+  // Convert: its dialog, its run and its report (#1548).
+  static String get convertFormat => _s.convertFormat;
+  static String get convertHow => _s.convertHow;
+  static String get convertWhere => _s.convertWhere;
+  static String get convertHowBooks => _s.convertHowBooks;
+  static String get convertHowFile => _s.convertHowFile;
+  static String get convertHowFileDetail => _s.convertHowFileDetail;
+  static String get convertHowBook => _s.convertHowBook;
+  static String get convertHowBookDetail => _s.convertHowBookDetail;
+  static String get convertHowZip => _s.convertHowZip;
+  static String get convertHowZipDetail => _s.convertHowZipDetail;
+  static String get convertPerChapterBooks => _s.convertPerChapterBooks;
+  static String get convertWhereOutsideFiles => _s.convertWhereOutsideFiles;
+  static String get convertWhereOutsideMixed => _s.convertWhereOutsideMixed;
+  static String convertWhereLibraryAt(String folder) =>
+      _s.convertWhereLibraryAt(folder);
+  static String get convertWhereBeside => _s.convertWhereBeside;
+  static String get convertWhereBesideDetail => _s.convertWhereBesideDetail;
+  static String convertLeftOut(String names) => _s.convertLeftOut(names);
+  static String convertKindNotes(int n) => _s.convertKindNotes(n);
+  static String convertKindBooks(int n) => _s.convertKindBooks(n);
+  static String convertKindPages(int n) => _s.convertKindPages(n);
+  static String get convertOriginalsStay => _s.convertOriginalsStay;
+  static String get convertCounting => _s.convertCounting;
+  static String get convertNoNotes => _s.convertNoNotes;
+
+  // Convert: its dialog, its run and its report (#1548).
+  static String get convertReasonUnreadable => _s.convertReasonUnreadable;
+  static String get convertReasonPrint => _s.convertReasonPrint;
+  static String get convertReasonOther => _s.convertReasonOther;
 }

@@ -6315,4 +6315,64 @@ final class AlbanianStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Letërsi polake falas dhe lektura shkollore';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Formati';
+  @override
+  String get convertHow => 'Si';
+  @override
+  String get convertWhere => 'Ku';
+  @override
+  String get convertHowBooks => 'Si, për librat';
+  @override
+  String get convertHowFile => 'Një skedar për çdo shënim';
+  @override
+  String get convertHowFileDetail => 'Nëndosjet mbeten siç janë';
+  @override
+  String get convertHowBook => 'Një libër';
+  @override
+  String get convertHowBookDetail => 'Çdo shënim është një kapitull';
+  @override
+  String get convertHowZip => 'Gjithçka në një zip';
+  @override
+  String get convertHowZipDetail => 'Një skedar për ta dërguar';
+  @override
+  String get convertPerChapterBooks => 'Një dosje për çdo libër';
+  @override
+  String get convertWhereOutsideFiles =>
+      'Në një dosje të re, në një vend që zgjidhni';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Vetëm skedarët e shënimeve; librat dhe faqet bëhen shënime të bibliotekës';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'Në $folder · trokitni për ta ndryshuar';
+  @override
+  String get convertWhereBeside => 'Pranë origjinaleve';
+  @override
+  String get convertWhereBesideDetail => 'Çdo rezultat pranë skedarit të vet';
+  @override
+  String convertLeftOut(String names) =>
+      'Asgjë për të shndërruar, lënë jashtë: $names';
+  @override
+  String convertKindNotes(int n) => 'Shënime: $n';
+  @override
+  String convertKindBooks(int n) => 'Libra: $n';
+  @override
+  String convertKindPages(int n) => 'Faqe uebi: $n';
+  @override
+  String get convertOriginalsStay => 'Origjinalet mbeten aty ku janë.';
+  @override
+  String get convertCounting => 'Po numërohen shënimet…';
+  @override
+  String get convertNoNotes => 'Këtu nuk ka asnjë shënim për të shndërruar.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Skedari nuk mund të lexohej.';
+  @override
+  String get convertReasonPrint => 'Faqja nuk mund të printohej.';
+  @override
+  String get convertReasonOther => 'Diçka shkoi keq me këtë skedar.';
 }

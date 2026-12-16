@@ -6292,4 +6292,64 @@ final class SlovakStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Bezplatná poľská literatúra a školské čítanie';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Formát';
+  @override
+  String get convertHow => 'Ako';
+  @override
+  String get convertWhere => 'Kam';
+  @override
+  String get convertHowBooks => 'Ako, pre knihy';
+  @override
+  String get convertHowFile => 'Jeden súbor na poznámku';
+  @override
+  String get convertHowFileDetail => 'Podpriečinky zostanú zachované';
+  @override
+  String get convertHowBook => 'Jedna kniha';
+  @override
+  String get convertHowBookDetail => 'Každá poznámka je kapitola';
+  @override
+  String get convertHowZip => 'Všetko v jednom zip';
+  @override
+  String get convertHowZipDetail => 'Jeden súbor na odoslanie';
+  @override
+  String get convertPerChapterBooks => 'Priečinok pre každú knihu';
+  @override
+  String get convertWhereOutsideFiles =>
+      'Do nového priečinka na zvolenom mieste';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Iba súbory poznámok; knihy a stránky sa stanú poznámkami v knižnici';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'V priečinku $folder · ťuknutím zmeníte';
+  @override
+  String get convertWhereBeside => 'Vedľa originálov';
+  @override
+  String get convertWhereBesideDetail => 'Každý výsledok vedľa svojho súboru';
+  @override
+  String convertLeftOut(String names) =>
+      'Nie je čo previesť, vynechané: $names';
+  @override
+  String convertKindNotes(int n) => 'Poznámky: $n';
+  @override
+  String convertKindBooks(int n) => 'Knihy: $n';
+  @override
+  String convertKindPages(int n) => 'Webové stránky: $n';
+  @override
+  String get convertOriginalsStay => 'Originály zostanú tam, kde sú.';
+  @override
+  String get convertCounting => 'Počítajú sa poznámky…';
+  @override
+  String get convertNoNotes => 'Tu nie je žiadna poznámka na prevod.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Súbor sa nepodarilo prečítať.';
+  @override
+  String get convertReasonPrint => 'Stránku sa nepodarilo vytlačiť.';
+  @override
+  String get convertReasonOther => 'S týmto súborom sa niečo pokazilo.';
 }

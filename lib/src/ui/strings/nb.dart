@@ -6247,4 +6247,64 @@ final class NorwegianStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Gratis polsk litteratur og skolelektyre';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Format';
+  @override
+  String get convertHow => 'Hvordan';
+  @override
+  String get convertWhere => 'Hvor';
+  @override
+  String get convertHowBooks => 'Hvordan, for bøker';
+  @override
+  String get convertHowFile => 'Én fil per notat';
+  @override
+  String get convertHowFileDetail => 'Undermapper beholdes som de er';
+  @override
+  String get convertHowBook => 'Én bok';
+  @override
+  String get convertHowBookDetail => 'Hvert notat blir et kapittel';
+  @override
+  String get convertHowZip => 'Alt i én zip-fil';
+  @override
+  String get convertHowZipDetail => 'Én fil å sende';
+  @override
+  String get convertPerChapterBooks => 'En mappe for hver bok';
+  @override
+  String get convertWhereOutsideFiles => 'I en ny mappe, på et sted du velger';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Bare filene til notatene; bøker og nettsider blir notater i biblioteket';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'I $folder · trykk for å endre';
+  @override
+  String get convertWhereBeside => 'Ved siden av originalene';
+  @override
+  String get convertWhereBesideDetail =>
+      'Hvert resultat ved siden av filen sin';
+  @override
+  String convertLeftOut(String names) =>
+      'Ingenting å konvertere, utelatt: $names';
+  @override
+  String convertKindNotes(int n) => 'Notater: $n';
+  @override
+  String convertKindBooks(int n) => 'Bøker: $n';
+  @override
+  String convertKindPages(int n) => 'Nettsider: $n';
+  @override
+  String get convertOriginalsStay => 'Originalene blir værende der de er.';
+  @override
+  String get convertCounting => 'Teller notatene…';
+  @override
+  String get convertNoNotes => 'Det er ingen notater å konvertere her.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Filen kunne ikke leses.';
+  @override
+  String get convertReasonPrint => 'Siden kunne ikke skrives ut.';
+  @override
+  String get convertReasonOther => 'Noe gikk galt med denne filen.';
 }

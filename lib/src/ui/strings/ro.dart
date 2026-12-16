@@ -6361,6 +6361,63 @@ final class RomanianStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Literatură poloneză gratuită și lecturi școlare';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Format';
+  @override
+  String get convertHow => 'Cum';
+  @override
+  String get convertWhere => 'Unde';
+  @override
+  String get convertHowBooks => 'Cum, pentru cărți';
+  @override
+  String get convertHowFile => 'Un fișier pentru fiecare notă';
+  @override
+  String get convertHowFileDetail => 'Subdosarele rămân ca sunt';
+  @override
+  String get convertHowBook => 'O carte';
+  @override
+  String get convertHowBookDetail => 'Fiecare notă e un capitol';
+  @override
+  String get convertHowZip => 'Totul într-un singur zip';
+  @override
+  String get convertHowZipDetail => 'Un singur fișier de trimis';
+  @override
+  String get convertPerChapterBooks => 'Un dosar pentru fiecare carte';
+  @override
+  String get convertWhereOutsideFiles =>
+      'Într-un dosar nou, într-un loc la alegere';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Doar fișierele notelor; cărțile și paginile devin note în bibliotecă';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'În $folder · atinge pentru a schimba';
+  @override
+  String get convertWhereBeside => 'Lângă originale';
+  @override
+  String get convertWhereBesideDetail => 'Fiecare rezultat lângă fișierul său';
+  @override
+  String convertLeftOut(String names) => 'Nimic de convertit, omise: $names';
+  @override
+  String convertKindNotes(int n) => 'Note: $n';
+  @override
+  String convertKindBooks(int n) => 'Cărți: $n';
+  @override
+  String convertKindPages(int n) => 'Pagini web: $n';
+  @override
+  String get convertOriginalsStay => 'Originalele rămân unde sunt.';
+  @override
+  String get convertCounting => 'Se numără notele…';
+  @override
+  String get convertNoNotes => 'Aici nu există nicio notă de convertit.';
+  @override
+  String get convertReasonUnreadable => 'Fișierul nu a putut fi citit.';
+  @override
+  String get convertReasonPrint => 'Pagina nu a putut fi tipărită.';
+  @override
+  String get convertReasonOther => 'Ceva nu a mers bine cu acest fișier.';
 }
 
 /// The "de" Romanian puts between a number from 20 up and what it counts:

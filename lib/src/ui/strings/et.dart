@@ -6199,4 +6199,63 @@ final class EstonianStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Tasuta poola kirjandus ja koolilektüür';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Vorming';
+  @override
+  String get convertHow => 'Kuidas';
+  @override
+  String get convertWhere => 'Kuhu';
+  @override
+  String get convertHowBooks => 'Kuidas, raamatute puhul';
+  @override
+  String get convertHowFile => 'Üks fail märke kohta';
+  @override
+  String get convertHowFileDetail => 'Alamkaustad jäävad samaks';
+  @override
+  String get convertHowBook => 'Üks raamat';
+  @override
+  String get convertHowBookDetail => 'Iga märge on peatükk';
+  @override
+  String get convertHowZip => 'Kõik ühes zip-failis';
+  @override
+  String get convertHowZipDetail => 'Üks fail saatmiseks';
+  @override
+  String get convertPerChapterBooks => 'Kaust iga raamatu jaoks';
+  @override
+  String get convertWhereOutsideFiles => 'Uude kausta, sinu valitud kohta';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Ainult märgete failid; raamatud ja veebilehed saavad kogu märgeteks';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'Kausta $folder · puuduta muutmiseks';
+  @override
+  String get convertWhereBeside => 'Originaalide kõrvale';
+  @override
+  String get convertWhereBesideDetail => 'Iga tulemus oma faili kõrvale';
+  @override
+  String convertLeftOut(String names) =>
+      'Pole midagi teisendada, vahele jäetud: $names';
+  @override
+  String convertKindNotes(int n) => 'Märkmeid: $n';
+  @override
+  String convertKindBooks(int n) => 'Raamatuid: $n';
+  @override
+  String convertKindPages(int n) => 'Veebilehti: $n';
+  @override
+  String get convertOriginalsStay => 'Originaalid jäävad paigale.';
+  @override
+  String get convertCounting => 'Märgete lugemine…';
+  @override
+  String get convertNoNotes => 'Siin pole ühtegi teisendatavat märget.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Faili ei õnnestunud lugeda.';
+  @override
+  String get convertReasonPrint => 'Lehte ei õnnestunud printida.';
+  @override
+  String get convertReasonOther => 'Selle failiga läks midagi valesti.';
 }

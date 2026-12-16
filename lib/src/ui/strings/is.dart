@@ -6263,4 +6263,64 @@ final class IcelandicStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Ókeypis pólskar bókmenntir og skólalesefni';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Snið';
+  @override
+  String get convertHow => 'Hvernig';
+  @override
+  String get convertWhere => 'Hvert';
+  @override
+  String get convertHowBooks => 'Hvernig, fyrir bækurnar';
+  @override
+  String get convertHowFile => 'Ein skrá á hverja glósu';
+  @override
+  String get convertHowFileDetail => 'Undirmöppur haldast óbreyttar';
+  @override
+  String get convertHowBook => 'Ein bók';
+  @override
+  String get convertHowBookDetail => 'Hver glósa er kafli';
+  @override
+  String get convertHowZip => 'Allt í einu zip';
+  @override
+  String get convertHowZipDetail => 'Ein skrá til að senda';
+  @override
+  String get convertPerChapterBooks => 'Mappa fyrir hverja bók';
+  @override
+  String get convertWhereOutsideFiles => 'Í nýja möppu, á stað sem þú velur';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Aðeins skrár glósanna; bækur og vefsíður verða glósur í bókasafninu';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'Í $folder · ýttu til að breyta';
+  @override
+  String get convertWhereBeside => 'Við hlið frumskránna';
+  @override
+  String get convertWhereBesideDetail =>
+      'Hver niðurstaða við hlið sinnar skrár';
+  @override
+  String convertLeftOut(String names) => 'Ekkert að umbreyta, sleppt: $names';
+  @override
+  String convertKindNotes(int n) => 'Glósur: $n';
+  @override
+  String convertKindBooks(int n) => 'Bækur: $n';
+  @override
+  String convertKindPages(int n) => 'Vefsíður: $n';
+  @override
+  String get convertOriginalsStay =>
+      'Upprunalegu skrárnar eru áfram á sínum stað.';
+  @override
+  String get convertCounting => 'Tel glósurnar…';
+  @override
+  String get convertNoNotes => 'Engin glósa til að umbreyta hér.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Ekki tókst að lesa skrána.';
+  @override
+  String get convertReasonPrint => 'Ekki tókst að prenta síðuna.';
+  @override
+  String get convertReasonOther => 'Eitthvað fór úrskeiðis með þessa skrá.';
 }

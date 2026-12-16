@@ -6192,4 +6192,62 @@ final class EnglishStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Free Polish literature and school readings';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Format';
+  @override
+  String get convertHow => 'How';
+  @override
+  String get convertWhere => 'Where';
+  @override
+  String get convertHowBooks => 'How, for the books';
+  @override
+  String get convertHowFile => 'One file per note';
+  @override
+  String get convertHowFileDetail => 'Subfolders stay as they are';
+  @override
+  String get convertHowBook => 'One book';
+  @override
+  String get convertHowBookDetail => 'Each note is a chapter';
+  @override
+  String get convertHowZip => 'Everything in one zip';
+  @override
+  String get convertHowZipDetail => 'One file to send';
+  @override
+  String get convertPerChapterBooks => 'A folder for each book';
+  @override
+  String get convertWhereOutsideFiles =>
+      'In a new folder, in a place you choose';
+  @override
+  String get convertWhereOutsideMixed =>
+      "Only the notes' files; books and pages become notes of the library";
+  @override
+  String convertWhereLibraryAt(String folder) => 'In $folder · tap to change';
+  @override
+  String get convertWhereBeside => 'Beside the originals';
+  @override
+  String get convertWhereBesideDetail => 'Each result next to its file';
+  @override
+  String convertLeftOut(String names) => 'Nothing to convert, left out: $names';
+  @override
+  String convertKindNotes(int n) => 'Notes: $n';
+  @override
+  String convertKindBooks(int n) => 'Books: $n';
+  @override
+  String convertKindPages(int n) => 'Web pages: $n';
+  @override
+  String get convertOriginalsStay => 'The originals stay where they are.';
+  @override
+  String get convertCounting => 'Counting the notes…';
+  @override
+  String get convertNoNotes => 'There is no note to convert here.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'The file could not be read.';
+  @override
+  String get convertReasonPrint => 'The page could not be printed.';
+  @override
+  String get convertReasonOther => 'Something went wrong with this file.';
 }

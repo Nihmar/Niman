@@ -6340,4 +6340,66 @@ final class BasqueStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Poloniar literatura doakoa eta eskola-irakurgaiak';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Formatua';
+  @override
+  String get convertHow => 'Nola';
+  @override
+  String get convertWhere => 'Non';
+  @override
+  String get convertHowBooks => 'Nola, liburuentzat';
+  @override
+  String get convertHowFile => 'Fitxategi bat ohar bakoitzeko';
+  @override
+  String get convertHowFileDetail => 'Azpikarpetak horrela geratzen dira';
+  @override
+  String get convertHowBook => 'Liburu bat';
+  @override
+  String get convertHowBookDetail => 'Ohar bakoitza kapitulu bat da';
+  @override
+  String get convertHowZip => 'Dena zip batean';
+  @override
+  String get convertHowZipDetail => 'Bidaltzeko fitxategi bakarra';
+  @override
+  String get convertPerChapterBooks => 'Karpeta bat liburu bakoitzeko';
+  @override
+  String get convertWhereOutsideFiles =>
+      'Karpeta berri batean, aukeratzen duzun lekuan';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Oharren fitxategiak bakarrik; liburuak eta web-orriak bibliotekako ohar bihurtzen dira';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'Hemen: $folder · ukitu aldatzeko';
+  @override
+  String get convertWhereBeside => 'Jatorrizkoen ondoan';
+  @override
+  String get convertWhereBesideDetail =>
+      'Emaitza bakoitza bere fitxategiaren ondoan';
+  @override
+  String convertLeftOut(String names) =>
+      'Bihurtzeko ezer ez, kanpoan utzita: $names';
+  @override
+  String convertKindNotes(int n) => 'Oharrak: $n';
+  @override
+  String convertKindBooks(int n) => 'Liburuak: $n';
+  @override
+  String convertKindPages(int n) => 'Web-orriak: $n';
+  @override
+  String get convertOriginalsStay =>
+      'Jatorrizkoak dauden lekuan geratzen dira.';
+  @override
+  String get convertCounting => 'Oharrak zenbatzen…';
+  @override
+  String get convertNoNotes => 'Ez dago hemen bihurtzeko oharrik.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Ezin izan da fitxategia irakurri.';
+  @override
+  String get convertReasonPrint => 'Ezin izan da orria inprimatu.';
+  @override
+  String get convertReasonOther => 'Zerbait gaizki atera da fitxategi honekin.';
 }

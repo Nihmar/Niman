@@ -6457,4 +6457,65 @@ final class GreekStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Δωρεάν πολωνική λογοτεχνία και σχολικά αναγνώσματα';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Μορφή';
+  @override
+  String get convertHow => 'Πώς';
+  @override
+  String get convertWhere => 'Πού';
+  @override
+  String get convertHowBooks => 'Πώς, για τα βιβλία';
+  @override
+  String get convertHowFile => 'Ένα αρχείο ανά σημείωση';
+  @override
+  String get convertHowFileDetail => 'Οι υποφάκελοι μένουν όπως είναι';
+  @override
+  String get convertHowBook => 'Ένα βιβλίο';
+  @override
+  String get convertHowBookDetail => 'Κάθε σημείωση είναι κεφάλαιο';
+  @override
+  String get convertHowZip => 'Όλα σε ένα zip';
+  @override
+  String get convertHowZipDetail => 'Ένα αρχείο για αποστολή';
+  @override
+  String get convertPerChapterBooks => 'Ένας φάκελος για κάθε βιβλίο';
+  @override
+  String get convertWhereOutsideFiles =>
+      'Σε νέο φάκελο, σε θέση της επιλογής σας';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Μόνο τα αρχεία των σημειώσεων· τα βιβλία και οι σελίδες γίνονται σημειώσεις της βιβλιοθήκης';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'Σε $folder · πατήστε για αλλαγή';
+  @override
+  String get convertWhereBeside => 'Δίπλα στα πρωτότυπα';
+  @override
+  String get convertWhereBesideDetail => 'Κάθε αποτέλεσμα δίπλα στο αρχείο του';
+  @override
+  String convertLeftOut(String names) =>
+      'Δεν υπάρχει τίποτα για μετατροπή, παραλείφθηκαν: $names';
+  @override
+  String convertKindNotes(int n) => 'Σημειώσεις: $n';
+  @override
+  String convertKindBooks(int n) => 'Βιβλία: $n';
+  @override
+  String convertKindPages(int n) => 'Ιστοσελίδες: $n';
+  @override
+  String get convertOriginalsStay => 'Τα πρωτότυπα μένουν εκεί που είναι.';
+  @override
+  String get convertCounting => 'Καταμέτρηση σημειώσεων…';
+  @override
+  String get convertNoNotes => 'Δεν υπάρχει σημείωση για μετατροπή εδώ.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable =>
+      'Δεν ήταν δυνατή η ανάγνωση του αρχείου.';
+  @override
+  String get convertReasonPrint => 'Δεν ήταν δυνατή η εκτύπωση της σελίδας.';
+  @override
+  String get convertReasonOther => 'Κάτι πήγε στραβά με αυτό το αρχείο.';
 }

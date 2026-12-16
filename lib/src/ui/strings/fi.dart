@@ -6310,4 +6310,64 @@ final class FinnishStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Ilmaista puolalaista kirjallisuutta ja koulun lukemistoa';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Muoto';
+  @override
+  String get convertHow => 'Tapa';
+  @override
+  String get convertWhere => 'Minne';
+  @override
+  String get convertHowBooks => 'Tapa kirjoille';
+  @override
+  String get convertHowFile => 'Yksi tiedosto muistiinpanoa kohden';
+  @override
+  String get convertHowFileDetail => 'Alikansiot säilyvät';
+  @override
+  String get convertHowBook => 'Yksi kirja';
+  @override
+  String get convertHowBookDetail => 'Jokainen muistiinpano on luku';
+  @override
+  String get convertHowZip => 'Kaikki yhdessä zip-tiedostossa';
+  @override
+  String get convertHowZipDetail => 'Yksi lähetettävä tiedosto';
+  @override
+  String get convertPerChapterBooks => 'Kansio jokaiselle kirjalle';
+  @override
+  String get convertWhereOutsideFiles =>
+      'Uuteen kansioon, valitsemaasi paikkaan';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Vain muistiinpanojen tiedostot; kirjat ja verkkosivut muuttuvat kirjaston muistiinpanoiksi';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'Kansioon $folder · vaihda napauttamalla';
+  @override
+  String get convertWhereBeside => 'Alkuperäisten viereen';
+  @override
+  String get convertWhereBesideDetail => 'Jokainen tulos tiedostonsa viereen';
+  @override
+  String convertLeftOut(String names) =>
+      'Ei muunnettavaa, jätetty pois: $names';
+  @override
+  String convertKindNotes(int n) => 'Muistiinpanoja: $n';
+  @override
+  String convertKindBooks(int n) => 'Kirjoja: $n';
+  @override
+  String convertKindPages(int n) => 'Verkkosivuja: $n';
+  @override
+  String get convertOriginalsStay => 'Alkuperäiset pysyvät paikoillaan.';
+  @override
+  String get convertCounting => 'Lasketaan muistiinpanoja…';
+  @override
+  String get convertNoNotes => 'Täällä ei ole muunnettavaa muistiinpanoa.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Tiedostoa ei voitu lukea.';
+  @override
+  String get convertReasonPrint => 'Sivua ei voitu tulostaa.';
+  @override
+  String get convertReasonOther => 'Tämän tiedoston kanssa meni jokin pieleen.';
 }
