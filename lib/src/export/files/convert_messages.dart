@@ -67,6 +67,29 @@ final class ConvertWrote {
   final String path;
 }
 
+/// Where a pause has got to, as the isolate says it.
+enum ConvertHold {
+  /// The run goes on: no pause, or the one there was is lifted.
+  released,
+
+  /// The pause is heard; the note in hand is still being finished.
+  heard,
+
+  /// The note in hand is done and the next does not start until the run goes
+  /// on: nothing is being written.
+  waiting,
+}
+
+/// The isolate's word on its pause: [state] is where it has got to.
+@immutable
+final class ConvertHoldNotice {
+  /// The pause is at [state].
+  const new(this.state);
+
+  /// Where it is.
+  final ConvertHold state;
+}
+
 /// The run is over, as [end] says; the isolate has nothing more to say.
 @immutable
 final class ConvertEnded {

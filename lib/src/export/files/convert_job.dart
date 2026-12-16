@@ -34,11 +34,23 @@ typedef ConvertJobMessage = ({ConvertRequest request, SendPort events});
 Future<void> convertJob(ConvertJobMessage message) async {
   final request = message.request;
   final events = message.events;
-  // The cancellation mailbox: the parent asks, and the run stops between two
-  // notes, with nothing half-written.
+  // The mailbox: the parent asks, and the run stops between two notes, with
+  // nothing half-written. `true` holds the run before the next note, `false`
+  // lets it go on; anything else is the stop.
   final cancel = ReceivePort();
   final stop = ConvertStop();
-  cancel.listen((_) => stop.request());
+  cancel.listen((message) {
+    switch (message) {
+      case true:
+        stop.pause();
+        events.send(const ConvertHoldNotice(ConvertHold.heard));
+      case false:
+        stop.resume();
+        events.send(const ConvertHoldNotice(ConvertHold.released));
+      default:
+        stop.request();
+    }
+  });
   events.send(cancel.sendPort);
   final writer = ConvertWriter(events);
   ConvertNote? notes;
@@ -95,27 +107,42 @@ Future<ConvertEnd> _run(
 ) async {
   var done = 0;
   for (final entry in todo) {
-    // Between notes, where nothing is half-written.
+    // Between notes, where nothing is half-written: a pause holds the run
+    // here, and a stop ends it.
+    await _hold(stop, events);
     if (stop.requested) return ConvertEnd.cancelled;
     // The note in hand, and how many are done before it.
     events.send(
       ExportProgress(done: done, total: todo.length, current: entry.note),
     );
-    try {
-      final path = await notes.convert(entry);
-      events.send(ConvertWrote(entry.note, path));
-    } on EpubExportCancelled {
-      return ConvertEnd.cancelled;
-    } on EpubPicturesStopped {
-      return ConvertEnd.cancelled;
-    } on TreeExportNoEngine {
-      rethrow;
-    } on Object catch (error) {
-      // A note the user's stop interrupted did not fail.
-      if (stop.requested) return ConvertEnd.cancelled;
-      events.send(ExportFailure(entry.note, failureReason(error)));
-      // Every later file would fail the same way.
-      if (isDiskFull(error)) return ConvertEnd.diskFull;
+    var again = true;
+    while (again) {
+      again = false;
+      final pauses = stop.pauses;
+      try {
+        final path = await notes.convert(entry);
+        events.send(ConvertWrote(entry.note, path));
+      } on EpubExportCancelled {
+        return ConvertEnd.cancelled;
+      } on EpubPicturesStopped {
+        return ConvertEnd.cancelled;
+      } on TreeExportNoEngine {
+        rethrow;
+      } on Object catch (error) {
+        // A note the user's stop interrupted did not fail.
+        if (stop.requested) return ConvertEnd.cancelled;
+        if (stop.pauses != pauses) {
+          // A print the pause cut short — the system takes the app's work
+          // away — is tried again once the run goes on, not counted failed.
+          await _hold(stop, events);
+          if (stop.requested) return ConvertEnd.cancelled;
+          again = true;
+          continue;
+        }
+        events.send(ExportFailure(entry.note, failureReason(error)));
+        // Every later file would fail the same way.
+        if (isDiskFull(error)) return ConvertEnd.diskFull;
+      }
     }
     done++;
   }
@@ -123,6 +150,13 @@ Future<ConvertEnd> _run(
     ExportProgress(done: done, total: todo.length, current: todo.last.note),
   );
   return ConvertEnd.finished;
+}
+
+/// Waits while the run is paused, saying so once the note in hand is done and
+/// nothing is being written.
+Future<void> _hold(ConvertStop stop, SendPort events) async {
+  if (stop.paused) events.send(const ConvertHoldNotice(ConvertHold.waiting));
+  await stop.whileHeld();
 }
 
 /// The notes of the request and where each goes.

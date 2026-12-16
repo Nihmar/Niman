@@ -51,6 +51,33 @@ Future<ProcessAnswer> _printUnlessMarked(
   );
 }
 
+/// The engine's stand-in for a page that never prints: a real process that
+/// outlives the test unless it is killed, the way a stuck browser does.
+Future<ProcessAnswer> _printHanging(
+  String exe,
+  List<String> args, {
+  Duration? timeout,
+  int? outputLimit,
+}) async {
+  File(_hangStarted).writeAsStringSync('started');
+  final answer = await runProcess(
+    Platform.isWindows ? 'ping' : 'sleep',
+    Platform.isWindows ? ['-n', '300', '127.0.0.1'] : ['300'],
+    timeout: timeout,
+  );
+  File(_hangEnded).writeAsStringSync('${answer.exit}');
+  return answer;
+}
+
+final String _hangStarted = p.join(
+  Directory.systemTemp.path,
+  'niman_tree_hang.started',
+);
+final String _hangEnded = p.join(
+  Directory.systemTemp.path,
+  'niman_tree_hang.ended',
+);
+
 /// Why the symlink tests do not run here, when the platform refuses to make
 /// a symbolic link — Windows without the privilege, for one.
 final String? _symlinkSkip = () {
@@ -69,7 +96,7 @@ final String? _symlinkSkip = () {
 /// macOS by default) holds `a.md` and `a.MD` as one file. Probed where the
 /// tests make their library.
 final String? _caseFoldSkip = () {
-  final dir = Directory.current.createTempSync('niman_case_');
+  final dir = Directory.systemTemp.createTempSync('niman_case_');
   try {
     File(p.join(dir.path, 'probe')).createSync();
     return File(p.join(dir.path, 'PROBE')).existsSync()
@@ -91,7 +118,7 @@ void main() {
   late String zip;
 
   setUp(() async {
-    lib = await Directory.current.createTemp('niman_tree_');
+    lib = await Directory.systemTemp.createTemp('niman_tree_');
     notes = p.join(lib.path, 'Notes');
     await Directory(p.join(notes, 'sub')).create(recursive: true);
     await Directory(p.join(lib.path, '.niman')).create(recursive: true);
@@ -634,6 +661,34 @@ void main() {
     await export.cancel();
 
     await expectLater(export.done, throwsA(isA<ExportCancelled>()));
+    expect(File(zip).existsSync(), isFalse);
+  });
+
+  test('a stop in the middle of a print kills the engine at once', () async {
+    for (final mark in [_hangStarted, _hangEnded]) {
+      if (File(mark).existsSync()) File(mark).deleteSync();
+    }
+    final export = await TreeExport.start(
+      dir: notes,
+      zipPath: zip,
+      format: ExportTreeFormat.pdf,
+      language: 'en',
+      engine: 'engine',
+      runner: _printHanging,
+    );
+    final stopwatch = Stopwatch()..start();
+    while (!File(_hangStarted).existsSync()) {
+      if (stopwatch.elapsed > const Duration(seconds: 60)) fail('no print');
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
+    await export.cancel();
+    await expectLater(export.done, throwsA(isA<ExportCancelled>()));
+    // The engine's process was killed — it ended with a killed process's
+    // exit code, not its own timeout — and the isolate came back on its own,
+    // not killed after the grace a cancel gives it.
+    expect(export.killed, isFalse);
+    expect(File(_hangEnded).existsSync(), isTrue);
+    expect(int.parse(File(_hangEnded).readAsStringSync()), isNot(0));
     expect(File(zip).existsSync(), isFalse);
   });
 }

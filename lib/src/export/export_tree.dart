@@ -40,6 +40,7 @@ import 'package:niman/src/export/export_tree_pages.dart';
 import 'package:niman/src/export/export_tree_printer.dart';
 import 'package:niman/src/export/export_tree_result.dart';
 import 'package:niman/src/export/export_tree_zip.dart';
+import 'package:niman/src/export/files/convert_stop.dart';
 import 'package:niman/src/export/files/export_failure.dart';
 import 'package:niman/src/export/paper_size.dart';
 import 'package:niman/src/export/pdf_webview.dart';
@@ -142,6 +143,12 @@ final class TreeExport {
   final Completer<TreeExportResult> _done = Completer<TreeExportResult>();
   bool _cancelled = false;
   bool _settling = false;
+
+  /// Whether a cancel had to kill the isolate: it did not end within the
+  /// grace a cancel gives it.
+  @visibleForTesting
+  bool get killed => _killed;
+  bool _killed = false;
 
   /// What the isolate left out, as it said so; and how many files it wrote.
   final List<ExportFailure> _failures = <ExportFailure>[];
@@ -371,6 +378,7 @@ final class TreeExport {
         return;
       }
     }
+    _killed = true;
     _isolate.kill(priority: Isolate.immediate);
     await _done.future.then<void>((_) {}, onError: (Object _) {});
   }
@@ -438,8 +446,10 @@ Future<void> _exportTree(TreeExportRequest request) async {
   // The cancellation mailbox: the parent asks the export to stop, and the
   // encoder is closed on the way out instead of being torn off by a kill.
   final cancel = ReceivePort();
-  var cancelled = false;
-  cancel.listen((_) => cancelled = true);
+  // A page in the middle of a print is not waited for: the engine's process
+  // is killed, and the entry in hand ends at once (#1548).
+  final stop = ConvertStop();
+  cancel.listen((_) => stop.request());
   request.events.send(cancel.sendPort);
   // The EPUB is a zip with a package to end it: the book closes what the
   // encoder would, and the plain formats have no book. Its metadata and
@@ -480,7 +490,7 @@ Future<void> _exportTree(TreeExportRequest request) async {
   // A book's pictures from the web, downloaded here (#1309).
   final web = book == null
       ? null
-      : EpubWebPictures(isCancelled: () => cancelled);
+      : EpubWebPictures(isCancelled: () => stop.requested);
   // The PDF format's scratch: one page and one PDF at a time, reused.
   final scratch = request.format == ExportTreeFormat.pdf
       ? Directory.systemTemp.createTempSync('niman-tree-pdf-')
@@ -502,7 +512,7 @@ Future<void> _exportTree(TreeExportRequest request) async {
     var done = 0;
     for (final entry in entries) {
       // Between entries, where the zip is never half-written.
-      if (cancelled) {
+      if (stop.requested) {
         stopped = true;
         break;
       }
@@ -582,6 +592,7 @@ Future<void> _exportTree(TreeExportRequest request) async {
     }
     rethrow;
   } finally {
+    stop.close();
     cancel.close();
     await web?.close();
     try {

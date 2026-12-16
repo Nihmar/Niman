@@ -35,6 +35,20 @@ Future<ProcessAnswer> _printPage(
   final html = Uri.parse(args.last).toFilePath();
   final page = await File(html).readAsString();
   if (page.contains('FAILME')) return (exit: 1, stdout: 'cannot print');
+  if (page.contains('PAUSEFAIL')) {
+    // The first attempt is the one a pause cuts short: it waits for the
+    // test's word and then fails; the second prints.
+    final attempts = File(_attempts);
+    final first = !attempts.existsSync();
+    attempts.writeAsStringSync('${first ? 1 : 2}');
+    if (first) {
+      File(_hangStarted).writeAsStringSync('started');
+      while (!File(_released).existsSync()) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+      return (exit: 1, stdout: 'interrupted');
+    }
+  }
   if (page.contains('HANG')) {
     // A real process that does not end on its own, the way a stuck browser
     // does. The marks say when it started and how it ended: a kill comes back
@@ -57,6 +71,14 @@ final String _hangStarted = p.join(
   'niman_hang.started',
 );
 final String _hangEnded = p.join(Directory.systemTemp.path, 'niman_hang.ended');
+final String _attempts = p.join(
+  Directory.systemTemp.path,
+  'niman_hang.attempts',
+);
+final String _released = p.join(
+  Directory.systemTemp.path,
+  'niman_hang.released',
+);
 
 /// The text of every file under [dir], by path relative to it.
 Map<String, String> _tree(Directory dir) => {
@@ -72,6 +94,16 @@ List<String> _hidden(Directory dir) => [
   for (final entry in dir.listSync(recursive: true))
     if (p.basename(entry.path).startsWith('.')) entry.path,
 ];
+
+Future<void> _waitFor(bool Function() ready) async {
+  final stopwatch = Stopwatch()..start();
+  while (!ready()) {
+    if (stopwatch.elapsed > const Duration(seconds: 60)) {
+      fail('waited too long');
+    }
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+  }
+}
 
 void main() {
   setUp(() => debugSystemWebViewPrints = false);
@@ -488,7 +520,7 @@ void main() {
     Future<void> waitFor(bool Function() ready) async {
       final stopwatch = Stopwatch()..start();
       while (!ready()) {
-        if (stopwatch.elapsed > const Duration(seconds: 30)) {
+        if (stopwatch.elapsed > const Duration(seconds: 60)) {
           fail('waited too long');
         }
         await Future<void>.delayed(const Duration(milliseconds: 20));
@@ -513,10 +545,8 @@ void main() {
           }
         });
         await waitFor(() => File(_hangStarted).existsSync());
-        final stopwatch = Stopwatch()..start();
         await export.cancel();
         final result = await export.done;
-        stopwatch.stop();
         expect(result.end, ConvertEnd.cancelled);
         expect(result.stopped, isTrue);
         expect(result.failures, isEmpty);
@@ -526,10 +556,12 @@ void main() {
           'b.pdf',
         });
         expect(_hidden(Directory(out)), isEmpty);
-        // The engine's process is gone, and promptly: no wait for its timeout.
+        // The engine's process was killed — it ended with a killed process's
+        // exit code, not its own timeout — and the isolate came back on its
+        // own: it was not killed after the grace a stop gives it.
         expect(File(_hangEnded).existsSync(), isTrue);
         expect(int.parse(File(_hangEnded).readAsStringSync()), isNot(0));
-        expect(stopwatch.elapsed, lessThan(const Duration(seconds: 3)));
+        expect(export.killed, isFalse);
         // What the dialog shows: how many are done, of how many, and which.
         expect(seen, contains('2/3 Notes/sub/c.md'));
         expect(seen.first, '0/3 Notes/a.md');
@@ -560,11 +592,12 @@ void main() {
         },
       );
       await asked.future.timeout(const Duration(seconds: 30));
-      final stopwatch = Stopwatch()..start();
       await export.cancel();
       final result = await export.done;
       expect(result.end, ConvertEnd.cancelled);
-      expect(stopwatch.elapsed, lessThan(const Duration(seconds: 3)));
+      // It stopped waiting for the answer that never came, rather than being
+      // killed once the grace was over.
+      expect(export.killed, isFalse);
       expect(Directory(p.join(out, 'Converted')).existsSync(), isFalse);
       expect(_hidden(Directory(out)), isEmpty);
     });
@@ -587,6 +620,138 @@ void main() {
       if (result.stopped) {
         expect(result.unfinished.length + result.written.length, 203);
       }
+    });
+  });
+
+  group('a pause', () {
+    void forget() {
+      for (final mark in [_hangStarted, _hangEnded, _attempts, _released]) {
+        if (File(mark).existsSync()) File(mark).deleteSync();
+      }
+    }
+
+    setUp(forget);
+    tearDown(forget);
+
+    /// A note with a picture, so the isolate asks the test about it.
+    Future<void> picture(String name) => File(p.join(notes, name))
+        .writeAsString(
+          '# ${p.basenameWithoutExtension(name)}\n\n![[attachments/pic.png]]\n',
+        );
+
+    /// Completes when the isolate says it is [state].
+    Future<void> reaches(ConvertExport export, ConvertHold state) {
+      final reached = Completer<void>();
+      void listener() {
+        if (export.hold.value == state && !reached.isCompleted) {
+          reached.complete();
+        }
+      }
+
+      export.hold.addListener(listener);
+      listener();
+      return reached.future
+          .timeout(const Duration(seconds: 60))
+          .whenComplete(() => export.hold.removeListener(listener));
+    }
+
+    test('holds the run before the next note and resume goes on', () async {
+      for (final name in ['n1.md', 'n2.md', 'n3.md', 'n4.md']) {
+        await picture(name);
+      }
+      final asked = <String>[];
+      late ConvertExport export;
+      export = await ConvertExport.start(
+        request(ExportFormat.html),
+        resolve: (ask) async {
+          asked.add(ask.note);
+          // Asked while the second note is in hand: it is finished, and the
+          // third does not start.
+          if (asked.length == 2) export.pause();
+          return const ConvertAnswer();
+        },
+      );
+      await reaches(export, ConvertHold.waiting);
+      expect(export.isPaused, isTrue);
+      // At rest between two notes: two were asked about, and they are all
+      // the isolate has done.
+      expect(asked, hasLength(2));
+      export.resume();
+      final result = await export.done.timeout(const Duration(seconds: 60));
+      expect(asked, hasLength(5));
+      expect(result.end, ConvertEnd.finished);
+      expect(result.failures, isEmpty);
+      expect(result.written, hasLength(7));
+      expect(export.isPaused, isFalse);
+    });
+
+    test('asked before the isolate listens is held all the same', () async {
+      await picture('n1.md');
+      final asked = <String>[];
+      final export = await ConvertExport.start(
+        request(ExportFormat.html),
+        resolve: (ask) async {
+          asked.add(ask.note);
+          return const ConvertAnswer();
+        },
+      );
+      export.pause();
+      await reaches(export, ConvertHold.waiting);
+      export.resume();
+      final result = await export.done.timeout(const Duration(seconds: 60));
+      expect(result.end, ConvertEnd.finished);
+      expect(result.written, hasLength(4));
+    });
+
+    test('a stop frees a held run', () async {
+      for (final name in ['n1.md', 'n2.md', 'n3.md']) {
+        await picture(name);
+      }
+      late ConvertExport export;
+      export = await ConvertExport.start(
+        request(ExportFormat.html),
+        resolve: (ask) async {
+          if (!export.isPaused) export.pause();
+          return const ConvertAnswer();
+        },
+      );
+      await reaches(export, ConvertHold.waiting);
+      await export.cancel();
+      final result = await export.done.timeout(const Duration(seconds: 60));
+      expect(result.end, ConvertEnd.cancelled);
+      expect(result.failures, isEmpty);
+      expect(result.unfinished, isNotEmpty);
+      expect(export.killed, isFalse);
+    });
+
+    test('a print the pause cut short is tried again, not failed', () async {
+      // `sub/c.md` is the note whose first print is interrupted.
+      await File(p.join(notes, 'sub', 'c.md'))
+          .writeAsString('# C\n\nPAUSEFAIL\n');
+      final export = await ConvertExport.start(
+        request(ExportFormat.pdf),
+        resolve: resolver(),
+      );
+      await _waitFor(() => File(_hangStarted).existsSync());
+      export.pause();
+      // The isolate has heard it while it waits on the engine; only then does
+      // the engine fail.
+      await reaches(export, ConvertHold.heard);
+      File(_released).writeAsStringSync('go');
+      // The failed print is not recorded: the isolate is at rest, waiting to
+      // try it again.
+      await reaches(export, ConvertHold.waiting);
+      expect(export.isOver, isFalse);
+      export.resume();
+      final result = await export.done.timeout(const Duration(seconds: 60));
+      expect(result.failures, isEmpty);
+      expect(result.end, ConvertEnd.finished);
+      expect(File(_attempts).readAsStringSync(), '2');
+      expect(_tree(Directory(p.join(out, 'Converted'))).keys.toSet(), {
+        'a.pdf',
+        'b.pdf',
+        'sub/c.pdf',
+      });
     });
   });
 

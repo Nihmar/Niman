@@ -64,9 +64,22 @@ final class ConvertExport {
   /// How far it has got; null until the first note is done.
   final ValueNotifier<ExportProgress?> progress;
 
+  /// Where a pause has got to: [ConvertHold.waiting] is the isolate at rest
+  /// between two notes, which is when the app may be left.
+  final ValueNotifier<ConvertHold> hold = ValueNotifier<ConvertHold>(
+    ConvertHold.released,
+  );
+
+  /// Whether a stop had to kill the isolate: it did not end within the grace
+  /// a stop gives it, so a print that cannot be interrupted was in hand.
+  @visibleForTesting
+  bool get killed => _killed;
+  bool _killed = false;
+
   final Completer<ConvertResult> _done = Completer<ConvertResult>();
   bool _cancelled = false;
   bool _settling = false;
+  bool _held = false;
   SendPort? _cancelPort;
 
   ConvertPlan _plan = const ConvertPlan(entries: <ConvertPlanEntry>[]);
@@ -151,6 +164,8 @@ final class ConvertExport {
       switch (message) {
         case SendPort():
           _cancelPort = message;
+          // A pause asked for before the isolate was listening.
+          if (_held) message.send(true);
         case ConvertPlanned():
           _plan = message.plan;
         case ConvertWrote():
@@ -161,6 +176,8 @@ final class ConvertExport {
           _failures.add(message);
         case ExportProgress():
           progress.value = message;
+        case ConvertHoldNotice():
+          hold.value = message.state;
         case ConvertMadeFolder():
           _made.add(message.path);
         case ConvertTemp():
@@ -271,6 +288,7 @@ final class ConvertExport {
       _done.complete(result);
     }
     progress.dispose();
+    hold.dispose();
   }
 
   /// The notes the run was to convert and neither wrote nor failed.
@@ -308,6 +326,25 @@ final class ConvertExport {
     await removeEmptyFolders(_made);
   }
 
+  /// Whether the run is held between two notes.
+  bool get isPaused => _held && !isOver;
+
+  /// Holds the run before the next note: the one in hand is finished first,
+  /// so nothing is half-written. A phone does this when the app leaves the
+  /// screen, where the system takes the work away.
+  void pause() {
+    if (_held || isOver || _cancelled) return;
+    _held = true;
+    _cancelPort?.send(true);
+  }
+
+  /// Lets a held run go on with the next note.
+  void resume() {
+    if (!_held) return;
+    _held = false;
+    if (!isOver) _cancelPort?.send(false);
+  }
+
   /// Stops the run, keeping the files already written.
   ///
   /// The isolate is asked to stop between two notes — nothing is then
@@ -336,6 +373,7 @@ final class ConvertExport {
         return;
       }
     }
+    _killed = true;
     _isolate.kill(priority: Isolate.immediate);
     await _done.future.then<void>((_) {}, onError: (Object _) {});
   }

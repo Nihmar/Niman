@@ -1,4 +1,5 @@
-/// The stop of a conversion, as the isolate sees it (#1547).
+/// The stop and the pause of a conversion, as the isolate sees them (#1547,
+/// #1548).
 library;
 
 import 'dart:async';
@@ -29,6 +30,7 @@ final class ConvertStop {
   void request() {
     if (requested) return;
     _signal.complete();
+    resume();
     killRunningProcesses();
     _sweep = Timer.periodic(
       const Duration(milliseconds: 50),
@@ -38,6 +40,37 @@ final class ConvertStop {
 
   /// Ends the sweep for the processes: the run is over.
   void close() => _sweep?.cancel();
+
+  Completer<void>? _resumed;
+  int _pauses = 0;
+
+  /// Whether the run is held between two notes.
+  bool get paused => _resumed != null;
+
+  /// How many times the run has been paused: a note whose attempt saw it
+  /// change was interrupted by a pause, and is tried again rather than
+  /// failed.
+  int get pauses => _pauses;
+
+  /// Holds the run before the next note. The note in hand finishes.
+  void pause() {
+    if (paused || requested) return;
+    _pauses++;
+    _resumed = Completer<void>();
+  }
+
+  /// Lets a held run go on.
+  void resume() {
+    final held = _resumed;
+    _resumed = null;
+    if (held != null && !held.isCompleted) held.complete();
+  }
+
+  /// Returns when the run is not held, or when a stop is asked for.
+  Future<void> whileHeld() async {
+    final held = _resumed;
+    if (held != null) await unlessStopped<void>(held.future);
+  }
 
   /// [wait], or null when a stop comes first.
   Future<T?> unlessStopped<T>(Future<T> wait) =>
