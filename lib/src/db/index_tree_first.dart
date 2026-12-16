@@ -8,6 +8,7 @@ import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/index_note_content.dart';
 import 'package:niman/src/db/index_scan.dart';
 import 'package:niman/src/db/index_tree.dart';
+import 'package:niman/src/db/index_work.dart';
 
 /// Writes the walk's rows into an empty index without reading a note, a
 /// directory at a time, so a first open waits for the tree and not for the
@@ -17,7 +18,7 @@ import 'package:niman/src/db/index_tree.dart';
 /// entry point.
 final class IndexTreeFirst {
   /// Creates the pass over the shared index handles.
-  new(this._db, this._dao, this._tree)
+  new(this._db, this._dao, this._tree, this._work)
     : _log = const AppLogger(name: 'indexer');
 
   final IndexDatabase _db;
@@ -26,10 +27,14 @@ final class IndexTreeFirst {
 
   final IndexTree _tree;
 
+  /// Says when the index is closing, which ends the walk.
+  final IndexWork _work;
+
   final AppLogger _log;
 
   /// Mirrors the tree under [root] when the index has no rows. Answers
-  /// whether it wrote; [onChanged] fires when it did.
+  /// whether it wrote; [onChanged] fires when it did. Throws a [StateError]
+  /// when the index closes before the walk has ended.
   Future<bool> run(
     String root, {
     void Function(IndexChange change)? onChanged,
@@ -37,7 +42,7 @@ final class IndexTreeFirst {
     if (await _dao.hasRows()) return false;
     var wrote = false;
     var entries = 0;
-    final walk = await DirWalker.start(root);
+    final walk = await _work.walk(root);
     Object? failure;
     try {
       for (
@@ -45,6 +50,7 @@ final class IndexTreeFirst {
         listing != null;
         listing = await walk.next()
       ) {
+        if (_work.stopping) break;
         listing.logs.forEach(_log.debug);
         if (listing.failed) continue;
         entries += listing.entries.length;
@@ -80,6 +86,9 @@ final class IndexTreeFirst {
       rethrow;
     } finally {
       await walk.close(error: failure);
+    }
+    if (_work.stopping) {
+      throw StateError('The index closed before its tree was whole');
     }
     if (entries == 0) return false;
     _log.info(

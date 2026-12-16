@@ -20,10 +20,8 @@ import 'package:niman/src/epub/epub_document.dart';
 import 'package:niman/src/markdown/edit/source_find.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/markdown/surface.dart';
-import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/ui/action_sheet.dart';
-import 'package:niman/src/ui/epub_contents_sheet.dart';
 import 'package:niman/src/ui/epub_edit/epub_edit_actions.dart';
 import 'package:niman/src/ui/epub_edit/epub_edit_bar.dart';
 import 'package:niman/src/ui/epub_edit/epub_edit_decorations.dart';
@@ -32,6 +30,8 @@ import 'package:niman/src/ui/epub_edit/epub_edit_words.dart';
 import 'package:niman/src/ui/epub_edit/epub_unplaced_sheet.dart';
 import 'package:niman/src/ui/epub_theme.dart';
 import 'package:niman/src/ui/note_find_keys.dart';
+import 'package:niman/src/ui/reader_contents/reader_contents.dart';
+import 'package:niman/src/ui/reader_contents/reader_contents_pane.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Where the editor opens: a chapter, and a place in it.
@@ -44,6 +44,7 @@ final class EpubEditor extends StatefulWidget {
   const new({
     required this.session,
     required this.document,
+    required this.contents,
     required this.start,
     required this.onLeave,
     required this.onSave,
@@ -58,7 +59,10 @@ final class EpubEditor extends StatefulWidget {
   /// The book as the reader has it: its contents and its language.
   final EpubDocument document;
 
-  /// Where to open.
+  /// The book's contents, as the reader lists them.
+  final List<ReaderContentsEntry> contents;
+
+  /// Where to open: a line of the chapter as the book has it.
   final EpubEditStart start;
 
   /// Leaves the editor for the reader.
@@ -95,6 +99,12 @@ final class EpubEditorState extends State<EpubEditor> {
     actions: () => _actions.actions,
     active: () => _focus.hasFocus,
   );
+
+  /// The book's contents, and where they show over or beside the text.
+  late final ReaderContents _contents = ReaderContents(
+    onPick: _goToEntry,
+    onLeave: _focus.requestFocus,
+  );
   late String _file = widget.start.file;
 
   /// The chapter being read to be opened: until it is, and when it cannot
@@ -119,7 +129,16 @@ final class EpubEditorState extends State<EpubEditor> {
     if (widget.start.notice case final words?) _notice.say(words);
     widget.session.addListener(_changed);
     _keys.attach();
+    _contents.load(widget.contents);
     unawaited(_open(widget.start.file, widget.start.line, widget.start.column));
+  }
+
+  @override
+  void didUpdateWidget(EpubEditor oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.contents, widget.contents)) {
+      _contents.load(widget.contents, at: _entryHere());
+    }
   }
 
   @override
@@ -130,6 +149,7 @@ final class EpubEditorState extends State<EpubEditor> {
       ..onRefused = null
       ..where = null
       ..goTo = null;
+    _contents.dispose();
     _find.dispose();
     _notice.dispose();
     _focus.dispose();
@@ -149,7 +169,14 @@ final class EpubEditorState extends State<EpubEditor> {
     );
   }
 
-  Future<void> _open(String file, int line, int column) async {
+  /// Opens the chapter [file] at [line] of it as the book has it, or of the
+  /// text as it is [edited].
+  Future<void> _open(
+    String file,
+    int line,
+    int column, {
+    bool edited = false,
+  }) async {
     setState(() {
       _opening = file;
       _failed = false;
@@ -164,11 +191,15 @@ final class EpubEditorState extends State<EpubEditor> {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted || _editing != opened) return;
         final buffer = opened.buffer;
-        final at = line.clamp(0, buffer.lineCount - 1);
+        final at = (edited ? line : opened.lineOfReader(line)).clamp(
+          0,
+          buffer.lineCount - 1,
+        );
         final offset = buffer.offsetAt(at, column);
         opened.surface
           ..placeCaret(offset)
           ..jumpToLine(at, offset: offset, centered: true);
+        _contents.current.value = _entryHere();
       });
     } on ChapterOpenException catch (error) {
       if (!mounted || _opening != file) return;
@@ -197,7 +228,7 @@ final class EpubEditorState extends State<EpubEditor> {
   /// it: the paragraph the review said cannot be written.
   void _goTo(String file, int line) {
     if (file != _file) {
-      unawaited(_open(file, line, 0));
+      unawaited(_open(file, line, 0, edited: true));
       return;
     }
     final editing = _editing;
@@ -220,25 +251,21 @@ final class EpubEditorState extends State<EpubEditor> {
     unawaited(_open(chapters[at], 0, 0));
   }
 
-  Future<void> _contents(Rect? anchor) async {
-    final editing = _editing;
-    final top = editing == null
-        ? 0
-        : _chapterStart +
-              editing.buffer.lineOf(editing.surface.selection.extent);
-    final line = await showEpubContents(
-      context,
-      widget.document,
-      top,
-      anchor: anchor,
+  /// Goes to the entry [index] of the contents, in whatever chapter it is.
+  void _goToEntry(int index) {
+    final place = widget.document.locationAt(
+      widget.document.contents[index].line,
+      0,
     );
-    if (line == null || !mounted) return;
-    final place = widget.document.locationAt(line, 0);
-    if (place == null) return;
-    final start = widget.document.lineOfLocation(
-      EpubLocation(chapter: place.chapter, line: 0),
+    if (place != null) unawaited(_open(place.chapter, place.line, 0));
+  }
+
+  /// The entry of the contents the caret is under; -1 before the first.
+  int _entryHere() {
+    final line = _chapterStart + _where().line;
+    return widget.document.contents.lastIndexWhere(
+      (entry) => entry.line <= line,
     );
-    unawaited(_open(place.chapter, start == null ? 0 : line - start, 0));
   }
 
   int get _chapterStart =>
@@ -255,7 +282,13 @@ final class EpubEditorState extends State<EpubEditor> {
       sheetKey: const Key('epub-edit-more-sheet'),
       anchor: anchor,
       items: (context) => [
-        _entry(context, 'contents', Icons.toc, AppStrings.outlineTooltip),
+        _entry(
+          context,
+          'contents',
+          Icons.toc,
+          AppStrings.outlineTooltip,
+          enabled: widget.contents.isNotEmpty,
+        ),
         _entry(
           context,
           'previous',
@@ -288,7 +321,7 @@ final class EpubEditorState extends State<EpubEditor> {
     if (!mounted) return;
     switch (choice) {
       case 'contents':
-        unawaited(_contents(anchor));
+        unawaited(_contents.press(context));
       case 'previous':
         _step(-1);
       case 'next':
@@ -368,62 +401,66 @@ final class EpubEditorState extends State<EpubEditor> {
   Widget build(BuildContext context) {
     final editing = _editing;
     final session = widget.session;
-    return LayoutBuilder(
-      builder: (context, box) {
-        final compact = box.maxWidth < 600;
-        return Padding(
-          padding: EdgeInsets.only(
-            bottom: MediaQuery.viewInsetsOf(context).bottom,
-          ),
-          child: ColoredBox(
-            color: Theme.of(context).colorScheme.surface,
-            child: Focus(
-              canRequestFocus: false,
-              skipTraversal: true,
-              onKeyEvent: _onKey,
-              child: Column(
-                children: [
-                  EpubEditBar(
-                    compact: compact,
-                    changed: session.changedParagraphs,
-                    onRead: _leave,
-                    onSave: session.changedParagraphs > 0
-                        ? () => widget.onSave(context)
-                        : null,
-                    toolbar: compact ? null : _toolbar(false),
-                  ),
-                  EpubEditNoticeLine(notice: _notice),
-                  if (editing?.chapter.lock case final lock?)
-                    _banner(epubChapterLockWords(lock)),
-                  if (editing != null && editing.unplaced.isNotEmpty)
-                    _banner(
-                      AppStrings.epubEditUnplacedBanner(
-                        editing.unplaced.length,
-                      ),
-                      action: TextButton(
-                        key: const Key('epub-edit-unplaced-show'),
-                        onPressed: () => unawaited(
-                          showEpubUnplaced(context, session, _file),
+    return ReaderContentsScope(
+      contents: _contents,
+      theme: ReaderContentsScope.themeOf(context),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final compact = box.maxWidth < 600;
+          return Padding(
+            padding: EdgeInsets.only(
+              bottom: MediaQuery.viewInsetsOf(context).bottom,
+            ),
+            child: ColoredBox(
+              color: Theme.of(context).colorScheme.surface,
+              child: Focus(
+                canRequestFocus: false,
+                skipTraversal: true,
+                onKeyEvent: _onKey,
+                child: Column(
+                  children: [
+                    EpubEditBar(
+                      compact: compact,
+                      changed: session.changedParagraphs,
+                      onRead: _leave,
+                      onSave: session.changedParagraphs > 0
+                          ? () => widget.onSave(context)
+                          : null,
+                      toolbar: compact ? null : _toolbar(false),
+                    ),
+                    EpubEditNoticeLine(notice: _notice),
+                    if (editing?.chapter.lock case final lock?)
+                      _banner(epubChapterLockWords(lock)),
+                    if (editing != null && editing.unplaced.isNotEmpty)
+                      _banner(
+                        AppStrings.epubEditUnplacedBanner(
+                          editing.unplaced.length,
                         ),
-                        child: Text(AppStrings.epubEditShow),
+                        action: TextButton(
+                          key: const Key('epub-edit-unplaced-show'),
+                          onPressed: () => unawaited(
+                            showEpubUnplaced(context, session, _file),
+                          ),
+                          child: Text(AppStrings.epubEditShow),
+                        ),
+                      ),
+                    ListenableBuilder(
+                      listenable: _find,
+                      builder: (context, _) => FindBar(
+                        controller: _find,
+                        column: widget.column,
+                        keyPrefix: 'epub-edit',
                       ),
                     ),
-                  ListenableBuilder(
-                    listenable: _find,
-                    builder: (context, _) => FindBar(
-                      controller: _find,
-                      column: widget.column,
-                      keyPrefix: 'epub-edit',
-                    ),
-                  ),
-                  Expanded(child: _text(editing)),
-                  if (compact) _toolbar(true),
-                ],
+                    Expanded(child: ReaderContentsHost(child: _text(editing))),
+                    if (compact) _toolbar(true),
+                  ],
+                ),
               ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 
@@ -458,6 +495,7 @@ final class EpubEditorState extends State<EpubEditor> {
           decorations: EpubEditDecorations(editing),
           activeItems: _active,
           embedResolver: (target) async => editing.chapter.pictures[target],
+          onSelection: (_) => _contents.current.value = _entryHere(),
           onChanged: (edit) {
             _notice.wrote();
             _find.noteEdited(edit);

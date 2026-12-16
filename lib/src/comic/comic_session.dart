@@ -19,6 +19,7 @@ import 'package:niman/src/comic/comic_manifest.dart';
 import 'package:niman/src/comic/comic_messages.dart';
 import 'package:niman/src/comic/comic_page.dart';
 import 'package:niman/src/comic/comic_refused.dart';
+import 'package:niman/src/comic/comic_source.dart';
 import 'package:niman/src/comic/comic_worker.dart';
 import 'package:niman/src/comic/picture_size.dart';
 
@@ -27,8 +28,6 @@ import 'package:niman/src/comic/picture_size.dart';
 /// is the longest it waits for.
 const Duration _closeGrace = Duration(seconds: 10);
 
-int _nextId = 0;
-
 /// The sessions asked to close whose worker has not ended yet.
 final Set<ComicSession> _closingSessions = {};
 
@@ -36,8 +35,8 @@ final Set<ComicSession> _closingSessions = {};
 Completer<void>? _allClosed;
 
 /// A comic that is open, and the isolate that reads it.
-final class ComicSession {
-  new _(this.path, this._events) : id = _nextId++ {
+final class ComicSession implements ComicSource {
+  new _(this.path, this._events) : id = nextComicSourceId() {
     _events.listen(_receive);
   }
 
@@ -90,8 +89,7 @@ final class ComicSession {
     return session;
   }
 
-  /// What names this session: a pane keys what it decodes by it and a page
-  /// index, and a session opened again for the same comic is another one.
+  @override
   final int id;
 
   /// The comic's file.
@@ -120,10 +118,10 @@ final class ComicSession {
   /// The paths of the pages in the archive, in reading order.
   List<String> get names => _names;
 
-  /// How many pages the comic has.
+  @override
   int get pageCount => _manifest.pages.length;
 
-  /// What its `ComicInfo.xml` says; null when it has none.
+  @override
   ComicInfo? get info => _manifest.info;
 
   /// The key of the comic outside a library (`comicKey`).
@@ -133,13 +131,12 @@ final class ComicSession {
   /// reads it once into the cache, and serves the pages from there.
   bool get costly => _manifest.costly;
 
-  /// The pages' sizes as far as they are known, by page: null for a page
-  /// not measured yet. A new list each time a batch arrives.
+  @override
   ValueListenable<List<PictureSize?>> get sizes => _sizes;
 
-  /// Notes the size of page [index], as its picture reports it when it is
-  /// decoded, where the worker has not measured it yet: a page on screen is
-  /// laid out, and drawn on, without waiting for the pass to reach it.
+  /// A page on screen is laid out, and drawn on, without waiting for the
+  /// worker's pass to reach it.
+  @override
   void learnSize(int index, PictureSize size) {
     final known = _sizes.value;
     if (index < 0 || index >= known.length || known[index] != null) return;
@@ -157,13 +154,14 @@ final class ComicSession {
   @visibleForTesting
   bool get holdsArchive => _holdsArchive;
 
-  /// Whether the session is closed, or its worker is gone.
+  @override
   bool get isClosed => _closing || _ended_;
 
-  /// The bytes of page [index] (from 0), moved from the worker without a
-  /// copy. Throws a [FormatException] for a page that cannot be read, and a
-  /// [StateError] when the session is closed.
-  Future<Uint8List> page(int index) {
+  /// Moved from the worker without a copy; [width] is no use to an archive,
+  /// whose pages are what they are. Throws a [FormatException] for a page
+  /// that cannot be read.
+  @override
+  Future<Uint8List> page(int index, {int width = 0}) {
     if (index < 0 || index >= pageCount) {
       return Future.error(RangeError.index(index, _manifest.pages, 'index'));
     }
@@ -175,17 +173,20 @@ final class ComicSession {
     return completer.future;
   }
 
-  /// Tells the worker the reader is on pages [first] to [last] (from 0): of
-  /// the pages asked for and not yet served, those are served first, and
+  @override
+  bool standsIn(int index, {int width = 0}) => false;
+
+  /// Of the pages asked for and not yet served, those are served first, and
   /// after them the newest asked for, so a page the reader has moved past
   /// does not hold up the one they have reached.
+  @override
   void focus(int first, int last) {
     if (isClosed || !_opened.isCompleted) return;
     _requests.send(ComicFocusRequest(first, last));
   }
 
-  /// Closes the comic: the worker closes the archive and ends, and this
-  /// completes once it has. Pages asked for and not served fail.
+  /// The worker closes the archive and ends, and this completes once it has.
+  @override
   Future<void> close() async {
     if (!_closing) {
       _closing = true;

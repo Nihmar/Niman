@@ -350,6 +350,13 @@ final class EstonianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalender';
   @override
+  String get journalCalendarNewTabTitle => 'Ava sissekanded uuel vahekaardil';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Kalendrist avatud sissekanne saab oma vahekaardi ega võta avatud '
+      'märkme kohta. Telefonis jäävad kõik märkmed niikuinii '
+      'avatuks.';
+  @override
   String get journalEventTimesTitle => 'Sündmuste ajad';
   @override
   String get journalEventTimesSubtitle =>
@@ -1650,6 +1657,8 @@ final class EstonianStrings extends Strings {
   String get editorFindCloseTooltip => 'Sulge otsing';
   @override
   String get readerFindListTooltip => 'Kõik vasted';
+  @override
+  String get readerContentsFilter => 'Filtreeri pealkirju';
   @override
   String get editorFindReplaceModeTooltip => 'Asendamisrežiim';
   @override
@@ -6476,9 +6485,100 @@ final class EstonianStrings extends Strings {
   @override
   String get shelfReading => 'Pooleli';
   @override
-  String get shelfGridPending =>
-      'Siia tulevad raamatukogu raamatud koos kaante, filtrite ja '
-      'sortimisega. See osa on alles tulemas.';
+  String get shelfAll => 'Kõik';
+  @override
+  String get shelfFound => 'Leitud';
+  @override
+  String get shelfUnread => 'Lugemata';
+  @override
+  String get shelfRead => 'Loetud';
+  @override
+  String get shelfComics => 'Koomiksid';
+  @override
+  String get shelfKind => 'Vorming';
+  @override
+  String get shelfState => 'Lugemisolek';
+  @override
+  String get shelfRating => 'Hinnang';
+  @override
+  String get shelfRatingAny => 'Mis tahes hinnang';
+  @override
+  String get shelfRated => 'Hinnatud';
+  @override
+  String get shelfUnrated => 'Hindamata';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars tärni või rohkem';
+  @override
+  String shelfStars(int stars) => '$stars tärni 5-st';
+  @override
+  String get shelfWithReview => 'Arvustusega';
+  @override
+  String get shelfWithHighlights => 'Esiletõstetega';
+  @override
+  String get shelfOrigin => 'Kataloog';
+  @override
+  String get shelfOriginAny => 'Mis tahes päritolu';
+  @override
+  String get shelfByHand => 'Käsitsi lisatud';
+  @override
+  String get shelfAuthor => 'Autor';
+  @override
+  String get shelfAuthorAny => 'Mis tahes autor';
+  @override
+  String get shelfSeries => 'Sari';
+  @override
+  String get shelfSeriesAny => 'Mis tahes sari';
+  @override
+  String get shelfFindName => 'Otsi nime';
+  @override
+  String get shelfYourRating => 'Sinu hinnang';
+  @override
+  String get shelfRatingHint =>
+      'Hinnangu eemaldamiseks puuduta valitud tärni uuesti';
+  @override
+  String get shelfReview => 'Arvustus';
+  @override
+  String get shelfReviewHint => 'Mida sa sellest arvad?';
+  @override
+  String get shelfReviewWhere => 'Hoitakse raamatu märkuste märkme alguses';
+  @override
+  String shelfReadOn(String date) => 'Loetud $date';
+  @override
+  String get shelfMarkRead => 'Märgi loetuks';
+  @override
+  String get shelfMarkUnread => 'Märgi lugemata';
+  @override
+  String get shelfReadAgain => 'Loe uuesti algusest';
+  @override
+  String get shelfBookDetails => 'Raamatu teave';
+  @override
+  String get shelfVerdictFailed => 'Raamatu märget ei saanud kirjutada';
+  @override
+  String get shelfOpenPlace => 'Ava koht';
+  @override
+  String get shelfSearch => 'Otsi raamatutest';
+  @override
+  String get shelfSearchHint => 'Pealkiri või autor';
+  @override
+  String get shelfSort => 'Sorteeri järgi';
+  @override
+  String get shelfSortLastRead => 'Viimati loetud';
+  @override
+  String get shelfSortTitle => 'Pealkiri';
+  @override
+  String get shelfSortAdded => 'Lisamise kuupäev';
+  @override
+  String get shelfFilters => 'Filtrid';
+  @override
+  String get shelfClearFilters => 'Tühista filtrid';
+  @override
+  String get shelfNoBooks =>
+      'Raamatuid veel pole. Siin kuvatakse raamatukogu EPUB-id, PDF-id ja '
+      'koomiksid.';
+  @override
+  String get shelfNoMatch => 'Ükski raamat neile filtritele ei vasta.';
+  @override
+  String get shelfLoadFailed => 'Raamatuid ei õnnestunud lugeda.';
   @override
   String get catalogStorageFull => 'Seadmes pole enam ruumi.';
   @override
@@ -6497,4 +6597,24 @@ final class EstonianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Raamatud lähevad siia, iga autori jaoks eraldi kaust.';
+  @override
+  String get catalogReadOnline => 'Loe veebis';
+  @override
+  String get catalogPageNotPicture => 'Kataloog ei saatnud pilti.';
+  @override
+  String get catalogPagesNotListed =>
+      'Kataloog ei saatnud selle koomiksi lehekülgede loendit.';
+  @override
+  String get catalogPublicTitle => 'Avalikud kataloogid';
+  @override
+  String get catalogPublicAdded => 'Lisatud';
+  @override
+  String get catalogPublicGutenberg =>
+      'Tasuta avalikus omandis raamatud paljudes keeltes';
+  @override
+  String get catalogPublicTextos =>
+      'Tasuta kirjanduse klassika hispaania keeles';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Tasuta poola kirjandus ja koolilektüür';
 }

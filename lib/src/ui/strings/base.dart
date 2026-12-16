@@ -203,6 +203,8 @@ abstract base class Strings {
   /// Settings › Journal's calendar heading and its one setting (#730):
   /// the times as written, or as a clock in the reader's own zone.
   String get journalCalendarTitle;
+  String get journalCalendarNewTabTitle;
+  String get journalCalendarNewTabSubtitle;
   String get journalEventTimesTitle;
   String get journalEventTimesSubtitle;
   String get journalEventTimesWritten;
@@ -1003,6 +1005,7 @@ abstract base class Strings {
 
   /// The list of every hit of a book's find (#1498).
   String get readerFindListTooltip;
+  String get readerContentsFilter;
   String get editorFindReplaceModeTooltip;
   String get editorReplaceOneTooltip;
   String get editorReplaceAllTooltip;
@@ -3391,7 +3394,77 @@ abstract base class Strings {
   String get tabShelf;
   String get shelfInLibrary;
   String get shelfReading;
-  String get shelfGridPending;
+  String get shelfAll;
+  String get shelfFound;
+  String get shelfUnread;
+  String get shelfRead;
+  String get shelfComics;
+  String get shelfKind;
+  String get shelfState;
+  String get shelfRating;
+  String get shelfRatingAny;
+  String get shelfRated;
+  String get shelfUnrated;
+  String shelfStarsAtLeast(int stars);
+  String shelfStars(int stars);
+  String get shelfWithReview;
+  String get shelfWithHighlights;
+  String get shelfOrigin;
+  String get shelfOriginAny;
+  String get shelfByHand;
+  String get shelfAuthor;
+  String get shelfAuthorAny;
+  String get shelfSeries;
+  String get shelfSeriesAny;
+  String get shelfFindName;
+
+  /// A library book's page (#1524): over the stars.
+  String get shelfYourRating;
+
+  /// Beside the stars, what a second tap does.
+  String get shelfRatingHint;
+
+  /// Over the review.
+  String get shelfReview;
+
+  /// In the empty review field.
+  String get shelfReviewHint;
+
+  /// Under the review: where it is kept.
+  String get shelfReviewWhere;
+
+  /// The day the book was read, as the language writes a date.
+  String shelfReadOn(String date);
+
+  /// Says the book was read today.
+  String get shelfMarkRead;
+
+  /// Says it was not.
+  String get shelfMarkUnread;
+
+  /// Opens the book at its start, its place forgotten.
+  String get shelfReadAgain;
+
+  /// Opens a library book's page.
+  String get shelfBookDetails;
+
+  /// Stars, a review or a read state could not be written.
+  String get shelfVerdictFailed;
+
+  /// Opens the book at a passage marked.
+  String get shelfOpenPlace;
+
+  String get shelfSearch;
+  String get shelfSearchHint;
+  String get shelfSort;
+  String get shelfSortLastRead;
+  String get shelfSortTitle;
+  String get shelfSortAdded;
+  String get shelfFilters;
+  String get shelfClearFilters;
+  String get shelfNoBooks;
+  String get shelfNoMatch;
+  String get shelfLoadFailed;
   String get catalogStorageFull;
   String get catalogStorageFailed;
   String get catalogDownloadNotBook;
@@ -3400,4 +3473,12 @@ abstract base class Strings {
   String get unknownAuthorFolder;
   String get catalogDownloadFolderTitle;
   String get catalogDownloadFolderHint;
+  String get catalogReadOnline;
+  String get catalogPageNotPicture;
+  String get catalogPagesNotListed;
+  String get catalogPublicTitle;
+  String get catalogPublicAdded;
+  String get catalogPublicGutenberg;
+  String get catalogPublicTextos;
+  String get catalogPublicWolneLektury;
 }

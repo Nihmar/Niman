@@ -17,7 +17,7 @@ final class ComicChoiceHome {
   /// [positions], or, for a comic [outside] any library, the place it was
   /// opened from. Null where nothing keeps a choice.
   static ComicChoiceHome? of({
-    required String path,
+    String? path,
     ReadingPositions? positions,
     OutsidePlace? outside,
   }) {
@@ -27,7 +27,7 @@ final class ComicChoiceHome {
           ? ComicChoiceHome(store, outside.key)
           : null;
     }
-    final key = positions?.keyOf(path);
+    final key = path == null ? null : positions?.keyOf(path);
     return positions == null || key == null
         ? null
         : ComicChoiceHome(positions, key);

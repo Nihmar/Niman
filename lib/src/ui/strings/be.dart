@@ -353,6 +353,13 @@ final class BelarusianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Каляндар';
   @override
+  String get journalCalendarNewTabTitle => 'Адкрываць запісы ў новай укладцы';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Запіс, адкрыты з календара, атрымлівае ўласную ўкладку замест '
+      'таго, каб заняць месца адкрытай нататкі. На тэлефоне ўсе нататкі '
+      'і так застаюцца адкрытымі.';
+  @override
   String get journalEventTimesTitle => 'Час падзей';
   @override
   String get journalEventTimesSubtitle =>
@@ -1712,6 +1719,8 @@ final class BelarusianStrings extends Strings {
   String get editorFindCloseTooltip => 'Зачыніць пошук';
   @override
   String get readerFindListTooltip => 'Усе супадзенні';
+  @override
+  String get readerContentsFilter => 'Фільтр загалоўкаў';
   @override
   String get editorFindReplaceModeTooltip => 'Рэжым замены';
   @override
@@ -6659,9 +6668,100 @@ final class BelarusianStrings extends Strings {
   @override
   String get shelfReading => 'Чытаю';
   @override
-  String get shelfGridPending =>
-      'Тут будуць кнігі бібліятэкі з вокладкамі, фільтрамі і сартаваннем. '
-      'Гэтая частка яшчэ наперадзе.';
+  String get shelfAll => 'Усе';
+  @override
+  String get shelfFound => 'Знойдзеныя';
+  @override
+  String get shelfUnread => 'Непрачытаныя';
+  @override
+  String get shelfRead => 'Прачытаныя';
+  @override
+  String get shelfComics => 'Коміксы';
+  @override
+  String get shelfKind => 'Фармат';
+  @override
+  String get shelfState => 'Стан чытання';
+  @override
+  String get shelfRating => 'Ацэнка';
+  @override
+  String get shelfRatingAny => 'Любая ацэнка';
+  @override
+  String get shelfRated => 'З ацэнкай';
+  @override
+  String get shelfUnrated => 'Без ацэнкі';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars зоркі і больш';
+  @override
+  String shelfStars(int stars) => '$stars з 5 зорак';
+  @override
+  String get shelfWithReview => 'З водгукам';
+  @override
+  String get shelfWithHighlights => 'З вылучэннямі';
+  @override
+  String get shelfOrigin => 'Каталог';
+  @override
+  String get shelfOriginAny => 'Любое паходжанне';
+  @override
+  String get shelfByHand => 'Дададзеныя ўручную';
+  @override
+  String get shelfAuthor => 'Аўтар';
+  @override
+  String get shelfAuthorAny => 'Любы аўтар';
+  @override
+  String get shelfSeries => 'Серыя';
+  @override
+  String get shelfSeriesAny => 'Любая серыя';
+  @override
+  String get shelfFindName => 'Знайсці імя';
+  @override
+  String get shelfYourRating => 'Ваша ацэнка';
+  @override
+  String get shelfRatingHint =>
+      'Націсніце выбраную зорку яшчэ раз, каб зняць ацэнку';
+  @override
+  String get shelfReview => 'Водгук';
+  @override
+  String get shelfReviewHint => 'Што вы пра яе думаеце?';
+  @override
+  String get shelfReviewWhere =>
+      'Захоўваецца ў пачатку нататкі з анатацыямі кнігі';
+  @override
+  String shelfReadOn(String date) => 'Прачытана $date';
+  @override
+  String get shelfMarkRead => 'Пазначыць прачытанай';
+  @override
+  String get shelfMarkUnread => 'Пазначыць непрачытанай';
+  @override
+  String get shelfReadAgain => 'Чытаць зноў з пачатку';
+  @override
+  String get shelfBookDetails => 'Пра кнігу';
+  @override
+  String get shelfVerdictFailed => 'Не ўдалося запісаць нататку кнігі';
+  @override
+  String get shelfOpenPlace => 'Адкрыць месца';
+  @override
+  String get shelfSearch => 'Пошук па кнігах';
+  @override
+  String get shelfSearchHint => 'Назва або аўтар';
+  @override
+  String get shelfSort => 'Сартаваць па';
+  @override
+  String get shelfSortLastRead => 'Апошняе чытанне';
+  @override
+  String get shelfSortTitle => 'Назва';
+  @override
+  String get shelfSortAdded => 'Дата даданя';
+  @override
+  String get shelfFilters => 'Фільтры';
+  @override
+  String get shelfClearFilters => 'Скінуць фільтры';
+  @override
+  String get shelfNoBooks =>
+      'Кніг пакуль няма. Тут паказваюцца EPUB, PDF і коміксы з бібліятэкі.';
+  @override
+  String get shelfNoMatch => 'Ніводная кніга не адпавядае гэтым фільтрам.';
+  @override
+  String get shelfLoadFailed => 'Не ўдалося прачытаць кнігі.';
   @override
   String get catalogStorageFull => 'На прыладзе не засталося месца.';
   @override
@@ -6680,4 +6780,24 @@ final class BelarusianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Кнігі трапляюць сюды, у асобную тэчку для кожнага аўтара.';
+  @override
+  String get catalogReadOnline => 'Чытаць онлайн';
+  @override
+  String get catalogPageNotPicture => 'Каталог не даслаў малюнак.';
+  @override
+  String get catalogPagesNotListed =>
+      'Каталог не даслаў спіс старонак гэтага коміксу.';
+  @override
+  String get catalogPublicTitle => 'Публічныя каталогі';
+  @override
+  String get catalogPublicAdded => 'Дададзена';
+  @override
+  String get catalogPublicGutenberg =>
+      'Бясплатныя кнігі ў грамадскім набытку на многіх мовах';
+  @override
+  String get catalogPublicTextos =>
+      'Бясплатная класічная літаратура на іспанскай мове';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Бясплатная польская літаратура і школьныя лектуры';
 }

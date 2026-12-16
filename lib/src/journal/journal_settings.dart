@@ -18,17 +18,18 @@ const int maxJournalDayStartHour = 6;
 /// The journal's settings.
 @immutable
 final class JournalSettings {
-  /// Settings with [folder], [entryName], [template], [dayStartHour] and
-  /// [clockTimes]; the defaults are a fresh library's.
+  /// Settings with [folder], [entryName], [template], [dayStartHour],
+  /// [clockTimes] and [calendarNewTab]; the defaults are a fresh library's.
   const new({
     this.folder = defaultJournalFolder,
     this.entryName = defaultJournalEntryName,
     this.template,
     this.dayStartHour = 0,
     this.clockTimes = false,
+    this.calendarNewTab = false,
   });
 
-  /// Reads the four keys out of `settings.json`. A value that is missing,
+  /// Reads the [keys] out of `settings.json`. A value that is missing,
   /// of the wrong type or out of range reads as the default, the settings
   /// file's rule; an entry name that cannot name one entry per day too.
   factory fromJson(Map<String, Object?> json) {
@@ -51,6 +52,7 @@ final class JournalSettings {
           ? start
           : 0,
       clockTimes: json[clockTimesKey] == true,
+      calendarNewTab: json[calendarNewTabKey] == true,
     );
   }
 
@@ -69,6 +71,9 @@ final class JournalSettings {
   /// See [clockTimes].
   static const String clockTimesKey = 'journalClockTimes';
 
+  /// See [calendarNewTab].
+  static const String calendarNewTabKey = 'journalCalendarNewTab';
+
   /// Every key, for the settings file's known-key list.
   static const Set<String> keys = {
     folderKey,
@@ -76,6 +81,7 @@ final class JournalSettings {
     templateKey,
     dayStartKey,
     clockTimesKey,
+    calendarNewTabKey,
   };
 
   /// The library-relative folder the entries go in; empty is the root.
@@ -96,6 +102,11 @@ final class JournalSettings {
   /// time in the device's zone) rather than as the file writes it
   /// (`9-12`) (#730). The file is never touched by it.
   final bool clockTimes;
+
+  /// Whether an entry opened from the calendar goes in a tab of its own
+  /// rather than in place of the note on screen. A phone has no tabs: there
+  /// a note opened always joins the open ones.
+  final bool calendarNewTab;
 
   /// The parsed [entryName].
   JournalPattern get pattern => JournalPattern.orDefault(entryName);
@@ -145,6 +156,7 @@ final class JournalSettings {
     templateKey: ?template,
     dayStartKey: dayStartHour,
     clockTimesKey: clockTimes,
+    calendarNewTabKey: calendarNewTab,
   };
 
   /// These settings with the given fields replaced; [clearTemplate] goes
@@ -156,12 +168,14 @@ final class JournalSettings {
     bool clearTemplate = false,
     int? dayStartHour,
     bool? clockTimes,
+    bool? calendarNewTab,
   }) => JournalSettings(
     folder: folder ?? this.folder,
     entryName: entryName ?? this.entryName,
     template: clearTemplate ? null : template ?? this.template,
     dayStartHour: dayStartHour ?? this.dayStartHour,
     clockTimes: clockTimes ?? this.clockTimes,
+    calendarNewTab: calendarNewTab ?? this.calendarNewTab,
   );
 
   @override
@@ -171,11 +185,18 @@ final class JournalSettings {
       other.entryName == entryName &&
       other.template == template &&
       other.dayStartHour == dayStartHour &&
-      other.clockTimes == clockTimes;
+      other.clockTimes == clockTimes &&
+      other.calendarNewTab == calendarNewTab;
 
   @override
-  int get hashCode =>
-      Object.hash(folder, entryName, template, dayStartHour, clockTimes);
+  int get hashCode => Object.hash(
+    folder,
+    entryName,
+    template,
+    dayStartHour,
+    clockTimes,
+    calendarNewTab,
+  );
 }
 
 /// [folder] trimmed, without empty, `.` or `..` segments or a leading

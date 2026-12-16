@@ -1,6 +1,5 @@
 // An EPUB picked in the tree is read in the note pane (#280): drawn by the
-// note's read view in the books' own look, its contents a sheet from the
-// row below that jumps to the chapter picked.
+// note's read view in the books' own look.
 //
 // XHTML is written in pieces, and a space between two would be a word
 // of the book: its literals run on without one.
@@ -304,27 +303,6 @@ void main() {
     });
   });
 
-  testWidgets('the contents sheet jumps to the entry picked', (tester) async {
-    await pump(tester, twoChapters());
-    await tester.tap(find.byKey(const Key('epub-contents-button')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('epub-contents')), findsOneWidget);
-    // The chapter being read is the one marked.
-    expect(
-      tester
-          .widget<ListTile>(find.byKey(const Key('epub-contents-0')))
-          .selected,
-      isTrue,
-    );
-    expect(find.text('The end.'), findsNothing);
-    await tester.tap(find.byKey(const Key('epub-contents-1')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('epub-contents')), findsNothing);
-    expect(find.text('The end.'), findsOneWidget);
-    expect(find.text('Chapter one'), findsNothing);
-    await tester.pumpWidget(const SizedBox());
-  });
-
   testWidgets('the convert entry waits for the book, then converts it', (
     tester,
   ) async {
@@ -493,6 +471,86 @@ void main() {
       await tester.pump();
       await tester.pumpWidget(const SizedBox());
       expect(await settled(tester), isA<EpubLocation>());
+    });
+  });
+
+  group('a book read again from its start (#1524)', () {
+    late ReadingPositions positions;
+    setUp(() => positions = ReadingPositions(dir.path));
+
+    Future<EpubLocation> leftInTwo(WidgetTester tester, String path) async {
+      final two = readEpub(path, p.join(dir.path, 'probe')).chapters[1];
+      final place = EpubLocation(chapter: two.file, line: 60);
+      await tester.runAsync(
+        () => positions.write('novel.epub', place, progress: 0.6),
+      );
+      return place;
+    }
+
+    testWidgets('goes to its start, and the place moved to is not written', (
+      tester,
+    ) async {
+      final path = twoChapters();
+      await leftInTwo(tester, path);
+      await pump(tester, path, positions: positions);
+      // Moved, and not at rest yet when the book is started over.
+      tester
+          .state<MarkdownReadViewState>(find.byType(MarkdownReadView))
+          .jumpToLine(100);
+      await tester.pump();
+      await tester.runAsync(() => positions.startOver('novel.epub'));
+      await tester.pumpAndSettle();
+      expect(find.text('Chapter one'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpWidget(const SizedBox());
+      expect(await tester.runAsync(() => positions.read('novel.epub')), isNull);
+    });
+
+    testWidgets('out of sight, it is at its start when it is seen again', (
+      tester,
+    ) async {
+      final path = twoChapters();
+      await leftInTwo(tester, path);
+      final hidden = ValueNotifier(false);
+      addTearDown(hidden.dispose);
+      await tester.runAsync(() async {
+        await tester.pumpWidget(
+          ValueListenableBuilder(
+            valueListenable: hidden,
+            child: pane(path, positions: positions),
+            builder: (context, hide, child) => Offstage(
+              offstage: hide,
+              child: TickerMode(enabled: !hide, child: child!),
+            ),
+          ),
+        );
+        final state = tester.state<EpubPaneState>(find.byType(EpubPane));
+        final until = DateTime.now().add(const Duration(seconds: 30));
+        while (state.document == null) {
+          if (DateTime.now().isAfter(until)) fail('the book never opened');
+          await Future<void>.delayed(Duration.zero);
+        }
+      });
+      await tester.pumpAndSettle();
+      expect(find.text('Chapter one'), findsNothing);
+      hidden.value = true;
+      await tester.pumpAndSettle();
+      await tester.runAsync(() => positions.startOver('novel.epub'));
+      await tester.pumpAndSettle();
+      hidden.value = false;
+      await tester.pumpAndSettle();
+      expect(find.text('Chapter one'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets("another book's start moves nothing", (tester) async {
+      final path = twoChapters();
+      await leftInTwo(tester, path);
+      await pump(tester, path, positions: positions);
+      await tester.runAsync(() => positions.startOver('other.epub'));
+      await tester.pumpAndSettle();
+      expect(find.text('Chapter one'), findsNothing);
+      await tester.pumpWidget(const SizedBox());
     });
   });
 

@@ -355,6 +355,13 @@ final class SlovakStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalendár';
   @override
+  String get journalCalendarNewTabTitle => 'Otvárať záznamy na novej karte';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Záznam otvorený z kalendára dostane vlastnú kartu, namiesto toho, '
+      'aby nahradil otvorenú poznámku. V telefóne zostávajú všetky '
+      'poznámky otvorené tak či tak.';
+  @override
   String get journalEventTimesTitle => 'Časy udalostí';
   @override
   String get journalEventTimesSubtitle =>
@@ -1687,6 +1694,8 @@ final class SlovakStrings extends Strings {
   String get editorFindCloseTooltip => 'Zavrieť vyhľadávanie';
   @override
   String get readerFindListTooltip => 'Všetky zhody';
+  @override
+  String get readerContentsFilter => 'Filtrovať názvy';
   @override
   String get editorFindReplaceModeTooltip => 'Režim nahradzovania';
   @override
@@ -6598,9 +6607,100 @@ final class SlovakStrings extends Strings {
   @override
   String get shelfReading => 'Rozčítané';
   @override
-  String get shelfGridPending =>
-      'Tu budú knihy knižnice s obálkami, filtrami a radením. Táto časť ešte '
-      'len príde.';
+  String get shelfAll => 'Všetky';
+  @override
+  String get shelfFound => 'Nájdené';
+  @override
+  String get shelfUnread => 'Neprečítané';
+  @override
+  String get shelfRead => 'Prečítané';
+  @override
+  String get shelfComics => 'Komiksy';
+  @override
+  String get shelfKind => 'Formát';
+  @override
+  String get shelfState => 'Stav čítania';
+  @override
+  String get shelfRating => 'Hodnotenie';
+  @override
+  String get shelfRatingAny => 'Akékoľvek hodnotenie';
+  @override
+  String get shelfRated => 'Hodnotené';
+  @override
+  String get shelfUnrated => 'Bez hodnotenia';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars hviezdičky a viac';
+  @override
+  String shelfStars(int stars) => '$stars z 5 hviezdičiek';
+  @override
+  String get shelfWithReview => 'S recenziou';
+  @override
+  String get shelfWithHighlights => 'So zvýrazneniami';
+  @override
+  String get shelfOrigin => 'Katalóg';
+  @override
+  String get shelfOriginAny => 'Akýkoľvek pôvod';
+  @override
+  String get shelfByHand => 'Pridané ručne';
+  @override
+  String get shelfAuthor => 'Autor';
+  @override
+  String get shelfAuthorAny => 'Akýkoľvek autor';
+  @override
+  String get shelfSeries => 'Séria';
+  @override
+  String get shelfSeriesAny => 'Akákoľvek séria';
+  @override
+  String get shelfFindName => 'Nájsť meno';
+  @override
+  String get shelfYourRating => 'Vaše hodnotenie';
+  @override
+  String get shelfRatingHint =>
+      'Opätovným klepnutím na vybranú hviezdičku hodnotenie zrušíte';
+  @override
+  String get shelfReview => 'Recenzia';
+  @override
+  String get shelfReviewHint => 'Ako sa vám páčila?';
+  @override
+  String get shelfReviewWhere =>
+      'Uložené na začiatku poznámky s anotáciami knihy';
+  @override
+  String shelfReadOn(String date) => 'Prečítané $date';
+  @override
+  String get shelfMarkRead => 'Označiť ako prečítané';
+  @override
+  String get shelfMarkUnread => 'Označiť ako neprečítané';
+  @override
+  String get shelfReadAgain => 'Čítať znova od začiatku';
+  @override
+  String get shelfBookDetails => 'O knihe';
+  @override
+  String get shelfVerdictFailed => 'Poznámku knihy sa nepodarilo zapísať';
+  @override
+  String get shelfOpenPlace => 'Otvoriť miesto';
+  @override
+  String get shelfSearch => 'Hľadať v knihách';
+  @override
+  String get shelfSearchHint => 'Názov alebo autor';
+  @override
+  String get shelfSort => 'Zoradiť podľa';
+  @override
+  String get shelfSortLastRead => 'Naposledy čítané';
+  @override
+  String get shelfSortTitle => 'Názov';
+  @override
+  String get shelfSortAdded => 'Dátum pridania';
+  @override
+  String get shelfFilters => 'Filtre';
+  @override
+  String get shelfClearFilters => 'Zrušiť filtre';
+  @override
+  String get shelfNoBooks =>
+      'Zatiaľ žiadne knihy. Tu sa zobrazia EPUB, PDF a komiksy z knižnice.';
+  @override
+  String get shelfNoMatch => 'Žiadna kniha nezodpovedá týmto filtrom.';
+  @override
+  String get shelfLoadFailed => 'Knihy sa nepodarilo načítať.';
   @override
   String get catalogStorageFull => 'V zariadení už nie je miesto.';
   @override
@@ -6619,4 +6719,24 @@ final class SlovakStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Knihy sa ukladajú sem, do priečinka pre každého autora.';
+  @override
+  String get catalogReadOnline => 'Čítať online';
+  @override
+  String get catalogPageNotPicture => 'Katalóg neposlal obrázok.';
+  @override
+  String get catalogPagesNotListed =>
+      'Katalóg neposlal zoznam strán tohto komiksu.';
+  @override
+  String get catalogPublicTitle => 'Verejné katalógy';
+  @override
+  String get catalogPublicAdded => 'Pridané';
+  @override
+  String get catalogPublicGutenberg =>
+      'Bezplatné knihy vo verejnej doméne, v mnohých jazykoch';
+  @override
+  String get catalogPublicTextos =>
+      'Bezplatné klasiky literatúry v španielčine';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Bezplatná poľská literatúra a školské čítanie';
 }

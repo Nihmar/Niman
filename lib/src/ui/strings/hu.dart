@@ -352,6 +352,13 @@ final class HungarianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Naptár';
   @override
+  String get journalCalendarNewTabTitle => 'Bejegyzések megnyitása új lapon';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'A naptárból megnyitott bejegyzés saját lapot kap, és nem a '
+      'megnyitott jegyzet helyére kerül. Telefonon amúgy is minden '
+      'jegyzet nyitva marad.';
+  @override
   String get journalEventTimesTitle => 'Eseményidők';
   @override
   String get journalEventTimesSubtitle =>
@@ -1647,6 +1654,8 @@ final class HungarianStrings extends Strings {
   String get editorFindCloseTooltip => 'Keresés bezárása';
   @override
   String get readerFindListTooltip => 'Összes találat';
+  @override
+  String get readerContentsFilter => 'Címek szűrése';
   @override
   String get editorFindReplaceModeTooltip => 'Csere mód';
   @override
@@ -6563,9 +6572,101 @@ final class HungarianStrings extends Strings {
   @override
   String get shelfReading => 'Olvasás alatt';
   @override
-  String get shelfGridPending =>
-      'Itt fognak megjelenni a könyvtár könyvei borítóval, szűrőkkel és '
-      'rendezéssel. Ez a rész még hátravan.';
+  String get shelfAll => 'Mind';
+  @override
+  String get shelfFound => 'Megtalált';
+  @override
+  String get shelfUnread => 'Olvasatlan';
+  @override
+  String get shelfRead => 'Elolvasott';
+  @override
+  String get shelfComics => 'Képregények';
+  @override
+  String get shelfKind => 'Formátum';
+  @override
+  String get shelfState => 'Olvasási állapot';
+  @override
+  String get shelfRating => 'Értékelés';
+  @override
+  String get shelfRatingAny => 'Bármilyen értékelés';
+  @override
+  String get shelfRated => 'Értékelt';
+  @override
+  String get shelfUnrated => 'Értékelés nélküli';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars csillag vagy több';
+  @override
+  String shelfStars(int stars) => '$stars csillag az 5-ből';
+  @override
+  String get shelfWithReview => 'Értékeléssel';
+  @override
+  String get shelfWithHighlights => 'Kiemelésekkel';
+  @override
+  String get shelfOrigin => 'Katalógus';
+  @override
+  String get shelfOriginAny => 'Bármilyen forrás';
+  @override
+  String get shelfByHand => 'Kézzel hozzáadott';
+  @override
+  String get shelfAuthor => 'Szerző';
+  @override
+  String get shelfAuthorAny => 'Bármely szerző';
+  @override
+  String get shelfSeries => 'Sorozat';
+  @override
+  String get shelfSeriesAny => 'Bármely sorozat';
+  @override
+  String get shelfFindName => 'Név keresése';
+  @override
+  String get shelfYourRating => 'Az értékelésed';
+  @override
+  String get shelfRatingHint =>
+      'Az értékelés törléséhez koppints újra a kiválasztott csillagra';
+  @override
+  String get shelfReview => 'Vélemény';
+  @override
+  String get shelfReviewHint => 'Hogy tetszett?';
+  @override
+  String get shelfReviewWhere =>
+      'A könyv megjegyzéseket tartalmazó jegyzetének elején van';
+  @override
+  String shelfReadOn(String date) => 'Elolvasva: $date';
+  @override
+  String get shelfMarkRead => 'Megjelölés olvasottként';
+  @override
+  String get shelfMarkUnread => 'Megjelölés olvasatlanként';
+  @override
+  String get shelfReadAgain => 'Újraolvasás az elejétől';
+  @override
+  String get shelfBookDetails => 'A könyvről';
+  @override
+  String get shelfVerdictFailed => 'A könyv jegyzetét nem sikerült megírni';
+  @override
+  String get shelfOpenPlace => 'Hely megnyitása';
+  @override
+  String get shelfSearch => 'Keresés a könyvek között';
+  @override
+  String get shelfSearchHint => 'Cím vagy szerző';
+  @override
+  String get shelfSort => 'Rendezés alapja';
+  @override
+  String get shelfSortLastRead => 'Utoljára olvasott';
+  @override
+  String get shelfSortTitle => 'Cím';
+  @override
+  String get shelfSortAdded => 'Hozzáadás dátuma';
+  @override
+  String get shelfFilters => 'Szűrők';
+  @override
+  String get shelfClearFilters => 'Szűrők törlése';
+  @override
+  String get shelfNoBooks =>
+      'Még nincs könyv. A könyvtár EPUB-jai, PDF-jei és képregényei itt '
+      'jelennek meg.';
+  @override
+  String get shelfNoMatch => 'Egy könyv sem felel meg ezeknek a szűrőknek.';
+  @override
+  String get shelfLoadFailed => 'A könyveket nem sikerült beolvasni.';
   @override
   String get catalogStorageFull => 'Nincs több hely az eszközön.';
   @override
@@ -6584,4 +6685,22 @@ final class HungarianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'A könyvek ide kerülnek, szerzőnként egy mappába.';
+  @override
+  String get catalogReadOnline => 'Olvasás online';
+  @override
+  String get catalogPageNotPicture => 'A katalógus nem küldött képet.';
+  @override
+  String get catalogPagesNotListed =>
+      'A katalógus nem küldte el a képregény oldalainak listáját.';
+  @override
+  String get catalogPublicTitle => 'Nyilvános katalógusok';
+  @override
+  String get catalogPublicAdded => 'Hozzáadva';
+  @override
+  String get catalogPublicGutenberg => 'Ingyenes, közkincs könyvek sok nyelven';
+  @override
+  String get catalogPublicTextos => 'Ingyenes irodalmi klasszikusok spanyolul';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Ingyenes lengyel irodalom és iskolai olvasmányok';
 }

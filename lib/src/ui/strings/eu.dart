@@ -353,6 +353,13 @@ final class BasqueStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Egutegia';
   @override
+  String get journalCalendarNewTabTitle => 'Ireki sarrerak fitxa berrian';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Egutegitik irekitako sarrera batek bere fitxa du, irekita dagoen '
+      'oharraren lekua hartu beharrean. Telefonoan ohar guztiak irekita '
+      'geratzen dira beti.';
+  @override
   String get journalEventTimesTitle => 'Gertaeren orduak';
   @override
   String get journalEventTimesSubtitle =>
@@ -1667,6 +1674,8 @@ final class BasqueStrings extends Strings {
   String get editorFindCloseTooltip => 'Itxi bilaketa';
   @override
   String get readerFindListTooltip => 'Bat-etorze guztiak';
+  @override
+  String get readerContentsFilter => 'Iragazi izenburuak';
   @override
   String get editorFindReplaceModeTooltip => 'Ordezkapen-eredua';
   @override
@@ -6622,9 +6631,100 @@ final class BasqueStrings extends Strings {
   @override
   String get shelfReading => 'Irakurtzen';
   @override
-  String get shelfGridPending =>
-      'Hemen liburutegiko liburuak agertuko dira, azalekin, iragazkiekin eta '
-      'ordenarekin. Zati hori oraindik badator.';
+  String get shelfAll => 'Denak';
+  @override
+  String get shelfFound => 'Aurkituak';
+  @override
+  String get shelfUnread => 'Irakurri gabeak';
+  @override
+  String get shelfRead => 'Irakurriak';
+  @override
+  String get shelfComics => 'Komikiak';
+  @override
+  String get shelfKind => 'Formatua';
+  @override
+  String get shelfState => 'Irakurketa-egoera';
+  @override
+  String get shelfRating => 'Balorazioa';
+  @override
+  String get shelfRatingAny => 'Edozein balorazio';
+  @override
+  String get shelfRated => 'Baloratuak';
+  @override
+  String get shelfUnrated => 'Baloratu gabeak';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars izar edo gehiago';
+  @override
+  String shelfStars(int stars) => '5 izarretik $stars';
+  @override
+  String get shelfWithReview => 'Iritziarekin';
+  @override
+  String get shelfWithHighlights => 'Nabarmenduekin';
+  @override
+  String get shelfOrigin => 'Katalogoa';
+  @override
+  String get shelfOriginAny => 'Edozein jatorri';
+  @override
+  String get shelfByHand => 'Eskuz gehituak';
+  @override
+  String get shelfAuthor => 'Egilea';
+  @override
+  String get shelfAuthorAny => 'Edozein egile';
+  @override
+  String get shelfSeries => 'Saila';
+  @override
+  String get shelfSeriesAny => 'Edozein sail';
+  @override
+  String get shelfFindName => 'Bilatu izen bat';
+  @override
+  String get shelfYourRating => 'Zure balorazioa';
+  @override
+  String get shelfRatingHint => 'Sakatu berriro hautatutako izarra kentzeko';
+  @override
+  String get shelfReview => 'Kritika';
+  @override
+  String get shelfReviewHint => 'Zer iruditu zaizu?';
+  @override
+  String get shelfReviewWhere =>
+      'Liburuaren oharpenen oharraren hasieran gordetzen da';
+  @override
+  String shelfReadOn(String date) => 'Irakurrita: $date';
+  @override
+  String get shelfMarkRead => 'Markatu irakurritako gisa';
+  @override
+  String get shelfMarkUnread => 'Markatu irakurri gabeko gisa';
+  @override
+  String get shelfReadAgain => 'Irakurri berriro hasieratik';
+  @override
+  String get shelfBookDetails => 'Liburuari buruz';
+  @override
+  String get shelfVerdictFailed => 'Ezin izan da liburuaren oharra idatzi';
+  @override
+  String get shelfOpenPlace => 'Ireki lekua';
+  @override
+  String get shelfSearch => 'Bilatu liburuetan';
+  @override
+  String get shelfSearchHint => 'Izenburua edo egilea';
+  @override
+  String get shelfSort => 'Ordenatu honen arabera';
+  @override
+  String get shelfSortLastRead => 'Azken irakurketa';
+  @override
+  String get shelfSortTitle => 'Izenburua';
+  @override
+  String get shelfSortAdded => 'Gehitze-data';
+  @override
+  String get shelfFilters => 'Iragazkiak';
+  @override
+  String get shelfClearFilters => 'Garbitu iragazkiak';
+  @override
+  String get shelfNoBooks =>
+      'Oraindik ez dago libururik. Liburutegiko EPUB, PDF eta komikiak hemen '
+      'agertzen dira.';
+  @override
+  String get shelfNoMatch => 'Ez dago iragazki hauei dagokien libururik.';
+  @override
+  String get shelfLoadFailed => 'Ezin izan dira liburuak irakurri.';
   @override
   String get catalogStorageFull => 'Ez dago leku libre gehiagorik gailuan.';
   @override
@@ -6643,4 +6743,24 @@ final class BasqueStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Liburuak hemen gordetzen dira, egile bakoitzeko karpeta bat.';
+  @override
+  String get catalogReadOnline => 'Irakurri linean';
+  @override
+  String get catalogPageNotPicture => 'Katalogoak ez du irudirik bidali.';
+  @override
+  String get catalogPagesNotListed =>
+      'Katalogoak ez du komiki honen orrialdeen zerrendarik bidali.';
+  @override
+  String get catalogPublicTitle => 'Katalogo publikoak';
+  @override
+  String get catalogPublicAdded => 'Gehituta';
+  @override
+  String get catalogPublicGutenberg =>
+      'Jabetza publikoko liburu doakoak, hizkuntza askotan';
+  @override
+  String get catalogPublicTextos =>
+      'Literaturaren klasiko doakoak, gaztelaniaz';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Poloniar literatura doakoa eta eskola-irakurgaiak';
 }

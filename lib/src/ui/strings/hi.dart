@@ -342,6 +342,12 @@ final class HindiStrings extends Strings {
   @override
   String get journalCalendarTitle => 'कैलेंडर';
   @override
+  String get journalCalendarNewTabTitle => 'प्रविष्टियाँ नए टैब में खोलें';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'कैलेंडर से खोली गई प्रविष्टि खुले नोट की जगह लेने के बजाय अपने '
+      'अलग टैब में खुलती है। फ़ोन पर सभी नोट वैसे भी खुले रहते हैं।';
+  @override
   String get journalEventTimesTitle => 'ईवेंट के समय';
   @override
   String get journalEventTimesSubtitle =>
@@ -1638,6 +1644,8 @@ final class HindiStrings extends Strings {
   String get editorFindCloseTooltip => 'खोज बंद करें';
   @override
   String get readerFindListTooltip => 'सभी मिलान';
+  @override
+  String get readerContentsFilter => 'शीर्षक फ़िल्टर करें';
   @override
   String get editorFindReplaceModeTooltip => 'बदलाव मोड';
   @override
@@ -6468,9 +6476,100 @@ final class HindiStrings extends Strings {
   @override
   String get shelfReading => 'पढ़ रहे हैं';
   @override
-  String get shelfGridPending =>
-      'यहाँ लाइब्रेरी की किताबें कवर, फ़िल्टर और क्रम के साथ दिखेंगी। यह '
-      'हिस्सा अभी आना बाकी है।';
+  String get shelfAll => 'सभी';
+  @override
+  String get shelfFound => 'मिलीं';
+  @override
+  String get shelfUnread => 'अनपढ़ी';
+  @override
+  String get shelfRead => 'पढ़ी हुईं';
+  @override
+  String get shelfComics => 'कॉमिक्स';
+  @override
+  String get shelfKind => 'फ़ॉर्मैट';
+  @override
+  String get shelfState => 'पढ़ने की स्थिति';
+  @override
+  String get shelfRating => 'रेटिंग';
+  @override
+  String get shelfRatingAny => 'कोई भी रेटिंग';
+  @override
+  String get shelfRated => 'रेटिंग वाली';
+  @override
+  String get shelfUnrated => 'बिना रेटिंग की';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars या अधिक स्टार';
+  @override
+  String shelfStars(int stars) => '5 में से $stars स्टार';
+  @override
+  String get shelfWithReview => 'समीक्षा के साथ';
+  @override
+  String get shelfWithHighlights => 'हाइलाइट के साथ';
+  @override
+  String get shelfOrigin => 'कैटलॉग';
+  @override
+  String get shelfOriginAny => 'कोई भी स्रोत';
+  @override
+  String get shelfByHand => 'हाथ से जोड़ी गईं';
+  @override
+  String get shelfAuthor => 'लेखक';
+  @override
+  String get shelfAuthorAny => 'कोई भी लेखक';
+  @override
+  String get shelfSeries => 'श्रृंखला';
+  @override
+  String get shelfSeriesAny => 'कोई भी श्रृंखला';
+  @override
+  String get shelfFindName => 'नाम खोजें';
+  @override
+  String get shelfYourRating => 'आपकी रेटिंग';
+  @override
+  String get shelfRatingHint =>
+      'रेटिंग हटाने के लिए चुने हुए तारे पर फिर से टैप करें';
+  @override
+  String get shelfReview => 'समीक्षा';
+  @override
+  String get shelfReviewHint => 'आपको यह कैसी लगी?';
+  @override
+  String get shelfReviewWhere =>
+      'पुस्तक के टिप्पणी नोट की शुरुआत में रखी जाती है';
+  @override
+  String shelfReadOn(String date) => '$date को पढ़ी';
+  @override
+  String get shelfMarkRead => 'पढ़ी हुई चिह्नित करें';
+  @override
+  String get shelfMarkUnread => 'बिना पढ़ी चिह्नित करें';
+  @override
+  String get shelfReadAgain => 'शुरुआत से फिर पढ़ें';
+  @override
+  String get shelfBookDetails => 'पुस्तक के बारे में';
+  @override
+  String get shelfVerdictFailed => 'पुस्तक का नोट लिखा नहीं जा सका';
+  @override
+  String get shelfOpenPlace => 'स्थान खोलें';
+  @override
+  String get shelfSearch => 'किताबों में खोजें';
+  @override
+  String get shelfSearchHint => 'शीर्षक या लेखक';
+  @override
+  String get shelfSort => 'क्रमबद्ध करें';
+  @override
+  String get shelfSortLastRead => 'पिछली बार पढ़ी';
+  @override
+  String get shelfSortTitle => 'शीर्षक';
+  @override
+  String get shelfSortAdded => 'जोड़ने की तारीख़';
+  @override
+  String get shelfFilters => 'फ़िल्टर';
+  @override
+  String get shelfClearFilters => 'फ़िल्टर हटाएँ';
+  @override
+  String get shelfNoBooks =>
+      'अभी कोई किताब नहीं। लाइब्रेरी की EPUB, PDF और कॉमिक्स यहाँ दिखती हैं।';
+  @override
+  String get shelfNoMatch => 'कोई भी किताब इन फ़िल्टर से मेल नहीं खाती।';
+  @override
+  String get shelfLoadFailed => 'किताबें पढ़ी नहीं जा सकीं।';
   @override
   String get catalogStorageFull => 'इस डिवाइस में जगह नहीं बची है।';
   @override
@@ -6490,4 +6589,23 @@ final class HindiStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'किताबें यहीं जाती हैं, हर लेखक का एक फ़ोल्डर।';
+  @override
+  String get catalogReadOnline => 'ऑनलाइन पढ़ें';
+  @override
+  String get catalogPageNotPicture => 'कैटलॉग ने चित्र नहीं भेजा।';
+  @override
+  String get catalogPagesNotListed =>
+      'कैटलॉग ने इस कॉमिक के पन्नों की सूची नहीं भेजी।';
+  @override
+  String get catalogPublicTitle => 'सार्वजनिक कैटलॉग';
+  @override
+  String get catalogPublicAdded => 'जोड़ा गया';
+  @override
+  String get catalogPublicGutenberg =>
+      'सार्वजनिक डोमेन की मुफ़्त किताबें, कई भाषाओं में';
+  @override
+  String get catalogPublicTextos => 'साहित्य के मुफ़्त क्लासिक, स्पेनिश में';
+  @override
+  String get catalogPublicWolneLektury =>
+      'मुफ़्त पोलिश साहित्य और स्कूली पठन सामग्री';
 }

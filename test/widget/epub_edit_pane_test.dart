@@ -6,6 +6,7 @@
 // XHTML is written in pieces, and a space between two would be a word
 // of the book: its literals run on without one.
 // ignore_for_file: missing_whitespace_between_adjacent_strings
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -18,6 +19,7 @@ import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/ui/epub_edit/epub_editor.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
+import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -81,9 +83,10 @@ void main() {
       );
 
   /// Real time: the book is read, checked and its draft read on isolates,
-  /// and what they answer is handled by the next frame.
+  /// and what they answer is handled by the next frame. It waits for as long
+  /// as that takes, the test's own time limit its only end.
   Future<void> until(WidgetTester tester, bool Function() done) async {
-    for (var i = 0; i < 300 && !done(); i++) {
+    while (!done()) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 20)),
       );
@@ -242,6 +245,49 @@ void main() {
       final inChapter = editing.buffer.lineOf(caret);
       expect(editing.buffer.lineAt(inChapter), contains('It goes on'));
       expect(editing.buffer.columnOf(caret), 6);
+    });
+
+    testWidgets('paragraphs added above do not move where it opens', (
+      tester,
+    ) async {
+      final file = book();
+      final state = await open(tester, file.path);
+      final at = await startEditing(tester);
+      at.editing!.surface.replaceRange(0, 0, 'One.\n\nTwo.\n\nThree.\n\n');
+      await tester.tap(find.text(AppStrings.noteModeRead));
+      await settle(tester);
+
+      final markdown = state.document!.markdown.split('\n');
+      final line = markdown.indexWhere((l) => l.contains('It goes on'));
+      // The draft's write, still to end, needs the frames to go on.
+      unawaited(state.edit.begin(line: line));
+      final editing = (await editor(tester)).editing!;
+      final caret = editing.surface.selection.extent;
+      expect(
+        editing.buffer.lineAt(editing.buffer.lineOf(caret)),
+        contains('It goes on'),
+      );
+    });
+
+    testWidgets('the contents show beside it, and go to a chapter', (
+      tester,
+    ) async {
+      tester.view
+        ..physicalSize = const Size(1400, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      addTearDown(ReaderContents.forget);
+      await open(tester, book().path);
+      final at = await startEditing(tester);
+      await tester.tap(find.byKey(const Key('epub-edit-more')));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('epub-edit-contents')));
+      await settle(tester);
+      expect(find.byKey(const Key('reader-contents')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('reader-contents-1')));
+      await until(tester, () => at.file.endsWith('two.xhtml'));
+      // Beside the text it stays, to go on from.
+      expect(find.byKey(const Key('reader-contents')), findsOneWidget);
     });
 
     testWidgets('a locked block shows with its lock', (tester) async {

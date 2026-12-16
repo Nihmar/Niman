@@ -363,6 +363,14 @@ final class FrenchStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Calendrier';
   @override
+  String get journalCalendarNewTabTitle =>
+      'Ouvrir les entrées dans un nouvel onglet';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Une entrée ouverte depuis le calendrier a son propre onglet au '
+      'lieu de prendre la place de la note ouverte. Sur un téléphone, '
+      'toutes les notes restent ouvertes de toute façon.';
+  @override
   String get journalEventTimesTitle => 'Heures des événements';
   @override
   String get journalEventTimesSubtitle =>
@@ -1707,6 +1715,8 @@ final class FrenchStrings extends Strings {
   String get editorFindCloseTooltip => 'Fermer la recherche';
   @override
   String get readerFindListTooltip => 'Toutes les occurrences';
+  @override
+  String get readerContentsFilter => 'Filtrer les titres';
   @override
   String get editorFindReplaceModeTooltip => 'Mode remplacement';
   @override
@@ -6741,9 +6751,102 @@ final class FrenchStrings extends Strings {
   @override
   String get shelfReading => 'En cours de lecture';
   @override
-  String get shelfGridPending =>
-      'Les livres de la bibliothèque seront listés ici, avec couvertures, '
-      'filtres et tri. Cette partie reste à venir.';
+  String get shelfAll => 'Tous';
+  @override
+  String get shelfFound => 'Trouvés';
+  @override
+  String get shelfUnread => 'Non lus';
+  @override
+  String get shelfRead => 'Lus';
+  @override
+  String get shelfComics => 'Bandes dessinées';
+  @override
+  String get shelfKind => 'Format';
+  @override
+  String get shelfState => 'État de lecture';
+  @override
+  String get shelfRating => 'Note';
+  @override
+  String get shelfRatingAny => 'Toutes les notes';
+  @override
+  String get shelfRated => 'Notés';
+  @override
+  String get shelfUnrated => 'Non notés';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars étoiles ou plus';
+  @override
+  String shelfStars(int stars) =>
+      stars == 1 ? '1 étoile sur 5' : '$stars étoiles sur 5';
+  @override
+  String get shelfWithReview => 'Avec une critique';
+  @override
+  String get shelfWithHighlights => 'Avec des surlignages';
+  @override
+  String get shelfOrigin => 'Catalogue';
+  @override
+  String get shelfOriginAny => 'Toute origine';
+  @override
+  String get shelfByHand => 'Ajoutés à la main';
+  @override
+  String get shelfAuthor => 'Auteur';
+  @override
+  String get shelfAuthorAny => 'Tous les auteurs';
+  @override
+  String get shelfSeries => 'Série';
+  @override
+  String get shelfSeriesAny => 'Toutes les séries';
+  @override
+  String get shelfFindName => 'Chercher un nom';
+  @override
+  String get shelfYourRating => 'Votre note';
+  @override
+  String get shelfRatingHint =>
+      "Touchez à nouveau l'étoile choisie pour retirer la note";
+  @override
+  String get shelfReview => 'Critique';
+  @override
+  String get shelfReviewHint => "Qu'en avez-vous pensé ?";
+  @override
+  String get shelfReviewWhere =>
+      "Conservée en tête de la note d'annotations du livre";
+  @override
+  String shelfReadOn(String date) => 'Lu le $date';
+  @override
+  String get shelfMarkRead => 'Marquer comme lu';
+  @override
+  String get shelfMarkUnread => 'Marquer comme non lu';
+  @override
+  String get shelfReadAgain => 'Relire depuis le début';
+  @override
+  String get shelfBookDetails => 'À propos du livre';
+  @override
+  String get shelfVerdictFailed => "La note du livre n'a pas pu être écrite";
+  @override
+  String get shelfOpenPlace => 'Ouvrir le passage';
+  @override
+  String get shelfSearch => 'Rechercher dans les livres';
+  @override
+  String get shelfSearchHint => 'Titre ou auteur';
+  @override
+  String get shelfSort => 'Trier par';
+  @override
+  String get shelfSortLastRead => 'Dernière lecture';
+  @override
+  String get shelfSortTitle => 'Titre';
+  @override
+  String get shelfSortAdded => "Date d'ajout";
+  @override
+  String get shelfFilters => 'Filtres';
+  @override
+  String get shelfClearFilters => 'Effacer les filtres';
+  @override
+  String get shelfNoBooks =>
+      "Aucun livre pour l'instant. Les EPUB, les PDF et les bandes dessinées "
+      'de la bibliothèque apparaissent ici.';
+  @override
+  String get shelfNoMatch => 'Aucun livre ne correspond à ces filtres.';
+  @override
+  String get shelfLoadFailed => "Les livres n'ont pas pu être lus.";
   @override
   String get catalogStorageFull => "Il n'y a plus de place sur cet appareil.";
   @override
@@ -6763,4 +6866,24 @@ final class FrenchStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Les livres vont ici, un dossier par auteur.';
+  @override
+  String get catalogReadOnline => 'Lire en ligne';
+  @override
+  String get catalogPageNotPicture => "Le catalogue n'a pas envoyé d'image.";
+  @override
+  String get catalogPagesNotListed =>
+      "Le catalogue n'a pas envoyé la liste des pages de cette bande dessinée.";
+  @override
+  String get catalogPublicTitle => 'Catalogues publics';
+  @override
+  String get catalogPublicAdded => 'Ajouté';
+  @override
+  String get catalogPublicGutenberg =>
+      'Livres gratuits du domaine public, en de nombreuses langues';
+  @override
+  String get catalogPublicTextos =>
+      'Classiques de la littérature gratuits, en espagnol';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Littérature polonaise gratuite et lectures scolaires';
 }

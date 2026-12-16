@@ -27,6 +27,7 @@ import 'package:niman/src/core/theme.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/outside_place.dart';
 import 'package:niman/src/reading/position_store.dart';
+import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/reading/reading_tracker.dart';
 import 'package:niman/src/ui/attachment_view.dart';
 import 'package:niman/src/ui/comic_look_target.dart';
@@ -127,6 +128,7 @@ void main() {
     ComicLookRequest? onEditLook,
     OutsidePlace? outside,
     String? anchor,
+    ReadingPositions? positions,
     int reloadToken = 0,
     ValueNotifier<BookScreen?>? fullScreen,
   }) => MaterialApp(
@@ -137,6 +139,7 @@ void main() {
         cacheDir: () async => p.join(dir.path, 'cache'),
         onEditLook: onEditLook,
         outside: outside,
+        positions: positions,
         anchor: anchor,
         reloadToken: reloadToken,
         fullScreen: fullScreen,
@@ -150,6 +153,7 @@ void main() {
     ComicLookRequest? onEditLook,
     OutsidePlace? outside,
     String? anchor,
+    ReadingPositions? positions,
     ValueNotifier<BookScreen?>? fullScreen,
     bool measured = false,
   }) async {
@@ -160,6 +164,7 @@ void main() {
           path,
           onEditLook: onEditLook,
           outside: outside,
+          positions: positions,
           anchor: anchor,
           fullScreen: fullScreen,
         ),
@@ -169,7 +174,7 @@ void main() {
         await Future<void>.delayed(const Duration(milliseconds: 20));
       }
       // Every page measured, which a stream's extents wait for.
-      if (measured) await state.session?.settled;
+      if (measured) await (state.session as ComicSession?)?.settled;
     });
     await tester.pumpAndSettle();
     return state;
@@ -685,7 +690,7 @@ void main() {
         for (var i = 0; i < 250 && state.session == null; i++) {
           await Future<void>.delayed(const Duration(milliseconds: 20));
         }
-        await state.session?.settled;
+        await (state.session as ComicSession?)?.settled;
       });
       await tester.pumpAndSettle();
       expect(state.page, 3);
@@ -1092,5 +1097,20 @@ void main() {
       final context = tester.element(find.byType(ComicReading));
       expect(Theme.of(context).brightness, Brightness.dark);
     });
+  });
+
+  comicTest('read again from its start, it goes there (#1524)', (tester) async {
+    final positions = ReadingPositions(dir.path);
+    await tester.runAsync(
+      () => positions.write('story.cbz', const PdfLocation(page: 5)),
+    );
+    final state = await pump(tester, comic(8), positions: positions);
+    expect(state.page, 5);
+    await tester.runAsync(() => positions.startOver('story.cbz'));
+    await tester.pumpAndSettle();
+    expect(state.page, 1);
+    expect(pageText(1, 8), findsOneWidget);
+    await tester.pump(const Duration(seconds: 2));
+    expect(await tester.runAsync(() => positions.read('story.cbz')), isNull);
   });
 }

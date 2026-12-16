@@ -2,23 +2,31 @@
 // by its key while hidden, a destination of the rail and of the phone's bar
 // once shown, and gone with the readers; and in Settings, the way to the
 // first catalog that needs no Shelf.
+import 'dart:async';
 import 'dart:io';
 
+import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
+import 'package:niman/src/core/name_sort_key.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/core/settings/library_features.dart';
+import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
 import 'package:niman/src/opds/library_books.dart';
+import 'package:niman/src/shelf/grid/shelf_filter.dart';
+import 'package:niman/src/shelf/library_shelf.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/settings_area_features.dart';
 import 'package:niman/src/ui/settings_areas.dart';
+import 'package:niman/src/ui/shelf/filters/shelf_header.dart';
+import 'package:niman/src/ui/shelf/filters/shelf_search_field.dart';
 import 'package:niman/src/ui/shelf/settings_catalogs.dart';
 import 'package:niman/src/ui/shelf/shelf_offer.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -68,6 +76,24 @@ void main() {
     await settle(tester);
   }
 
+  Future<void> bootPhone(WidgetTester tester) async {
+    setSurfaceSize(tester, const Size(400, 800));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          librarySessionProvider.overrideWithValue(controller),
+          todoSourceFactoryProvider.overrideWithValue((_) => FakeTodoSource()),
+          windowControllerProvider.overrideWithValue(FakeWindowController()),
+        ],
+        child: const NimanApp(),
+      ),
+    );
+    await tester.pump();
+    await openLibrary(tester, filePicker);
+    await controller.createNote(parentPath: '', name: 'alpha');
+    await settle(tester);
+  }
+
   group('a tablet in landscape', () {
     testWidgets(
       'the Shelf is hidden, Ctrl+8 opens it, and the offer shows it',
@@ -82,7 +108,10 @@ void main() {
         await shelfKey(tester);
         expect(find.byKey(const Key('shelf-view')), findsOneWidget);
         expect(find.byKey(const Key('shelf-column')), findsOneWidget);
-        expect(find.byKey(const Key('shelf-library-page')), findsOneWidget);
+        expect(
+          find.byKey(const PageStorageKey<String>('shelf-library-page')),
+          findsOneWidget,
+        );
         expect(find.byKey(const Key('rail-shelf')), findsNothing);
 
         await offer(tester);
@@ -143,9 +172,12 @@ void main() {
       await settle(tester);
       await tester.tap(find.byKey(const Key('rail-shelf')));
       await settle(tester);
-      expect(find.byKey(const Key('shelf-library-page')), findsOneWidget);
+      expect(
+        find.byKey(const PageStorageKey<String>('shelf-library-page')),
+        findsOneWidget,
+      );
       expect(find.byKey(const Key('shelf-column')), findsNothing);
-      expect(find.byKey(const Key('shelf-catalogs-button')), findsOneWidget);
+      expect(find.byKey(const Key('shelf-catalogs')), findsOneWidget);
     }, variant: tabletPlatform);
   });
 
@@ -221,30 +253,10 @@ void main() {
   });
 
   group('a phone', () {
-    Future<void> boot(WidgetTester tester) async {
-      setSurfaceSize(tester, const Size(400, 800));
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            librarySessionProvider.overrideWithValue(controller),
-            todoSourceFactoryProvider.overrideWithValue(
-              (_) => FakeTodoSource(),
-            ),
-            windowControllerProvider.overrideWithValue(FakeWindowController()),
-          ],
-          child: const NimanApp(),
-        ),
-      );
-      await tester.pump();
-      await openLibrary(tester, filePicker);
-      await controller.createNote(parentPath: '', name: 'alpha');
-      await settle(tester);
-    }
-
     testWidgets('the bar has the Shelf once it is shown, and its title', (
       tester,
     ) async {
-      await boot(tester);
+      await bootPhone(tester);
       expect(find.byKey(const Key('tab-shelf')), findsNothing);
 
       await offer(tester);
@@ -254,17 +266,138 @@ void main() {
 
       await tester.tap(find.byKey(const Key('tab-shelf')));
       await settle(tester);
-      expect(find.byKey(const Key('shelf-library-page')), findsOneWidget);
+      expect(
+        find.byKey(const PageStorageKey<String>('shelf-library-page')),
+        findsOneWidget,
+      );
       expect(find.byKey(const Key('shelf-column')), findsNothing);
+      // One title, the page's own: the bar is the status bar's room.
+      expect(tester.getSize(find.byType(AppBar)).height, 0);
       expect(
         find.descendant(
-          of: find.byType(AppBar),
+          of: find.byType(ShelfHeader),
           matching: find.text(AppStrings.tabShelf),
         ),
         findsOneWidget,
       );
-      expect(find.byKey(const Key('shelf-catalogs-button')), findsOneWidget);
+      expect(find.byKey(const Key('shelf-catalogs')), findsOneWidget);
     });
+  });
+
+  group('Back with the search of the Shelf open', () {
+    Future<void> showShelf(WidgetTester tester, String destination) async {
+      await offer(tester);
+      await tester.tap(find.byKey(const Key('shelf-offer-show')));
+      await settle(tester);
+      await tester.tap(find.byKey(Key('$destination-shelf')));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('shelf-search-open')));
+      await settle(tester);
+      await tester.enterText(find.byKey(const Key('shelf-search')), 'dune');
+      await tester.pump(ShelfSearchField.pause);
+      await settle(tester);
+    }
+
+    ShelfFilter filter(WidgetTester tester) =>
+        tester.widget<ShelfHeader>(find.byType(ShelfHeader)).filter;
+
+    Future<void> backCloses(WidgetTester tester) async {
+      expect(filter(tester).text, 'dune');
+      expect(await tester.binding.handlePopRoute(), isTrue);
+      await settle(tester);
+      expect(find.byType(ShelfHeader), findsOneWidget, reason: 'still here');
+      expect(find.byKey(const Key('shelf-search')), findsNothing);
+      expect(filter(tester).isNone, isTrue);
+    }
+
+    testWidgets('closes it and stays, on a phone', (tester) async {
+      await bootPhone(tester);
+      await showShelf(tester, 'tab');
+      await backCloses(tester);
+    }, variant: tabletPlatform);
+
+    testWidgets('closes it and stays, on a tablet held upright', (
+      tester,
+    ) async {
+      await pumpTabletShell(
+        tester,
+        controller: controller,
+        filePicker: filePicker,
+        size: tabletPortrait,
+      );
+      await showShelf(tester, 'rail');
+      await backCloses(tester);
+    }, variant: tabletPlatform);
+
+    testWidgets('a Shelf out of sight takes no Back', (tester) async {
+      await bootPhone(tester);
+      await showShelf(tester, 'tab');
+      await tester.tap(find.byKey(const Key('tab-files')));
+      await settle(tester);
+      // Nothing to step back from: the app is left.
+      expect(await tester.binding.handlePopRoute(), isFalse);
+      await tester.tap(find.byKey(const Key('tab-shelf')));
+      await settle(tester);
+      expect(filter(tester).text, 'dune');
+    }, variant: tabletPlatform);
+  });
+
+  group('the first book', () {
+    testWidgets('offers the Shelf, once', (tester) async {
+      final db = IndexDatabase(NativeDatabase.memory());
+      final index = StreamController<void>.broadcast();
+      await pumpTabletShell(
+        tester,
+        controller: controller,
+        filePicker: filePicker,
+      );
+      final shelf = LibraryShelf(
+        root: 'library',
+        db: db,
+        indexChanges: index.stream,
+      );
+      controller.shelf = shelf;
+
+      Future<void> change() async {
+        controller.notify();
+        await settle(tester);
+      }
+
+      await change();
+      expect(find.byKey(const Key('shelf-offer')), findsNothing);
+
+      // The index answers in the test's own zone, as the app's asks it.
+      unawaited(
+        db
+            .into(db.notes)
+            .insert(
+              NotesCompanion.insert(
+                path: 'Dune.epub',
+                parent: 0,
+                name: 'Dune.epub',
+                nameKey: nameSortKey('Dune.epub'),
+                isDir: false,
+                size: 1,
+                modified: DateTime(2026),
+                created: DateTime(2026),
+              ),
+            ),
+      );
+      await settle(tester);
+      await change();
+      expect(find.byKey(const Key('shelf-offer')), findsOneWidget);
+      // Left alone it goes, and does not come back.
+      ScaffoldMessenger.of(tester.element(find.byType(Scaffold).first))
+          .removeCurrentSnackBar();
+      await settle(tester);
+      await change();
+      expect(find.byKey(const Key('shelf-offer')), findsNothing);
+      expect((await controller.navigation).library?.hidden, contains('shelf'));
+      shelf.dispose();
+      unawaited(index.close());
+      unawaited(db.close());
+      await settle(tester);
+    }, variant: tabletPlatform);
   });
 
   group('Settings → Catalogs', () {

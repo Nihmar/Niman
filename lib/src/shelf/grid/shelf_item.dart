@@ -1,0 +1,35 @@
+/// A book as the Shelf's grid draws it (#1523).
+library;
+
+import 'package:meta/meta.dart';
+import 'package:niman/src/shelf/grid/shelf_read_state.dart';
+import 'package:niman/src/shelf/shelf_book.dart';
+
+/// A book with what its reader made of it.
+@immutable
+final class ShelfItem {
+  /// The [book], [state] and whatever else is known of it.
+  const new(
+    this.book, {
+    this.state = ShelfReadState.unread,
+    this.rating,
+    this.progress,
+  });
+
+  /// The book.
+  final ShelfBook book;
+
+  /// Whether it was read.
+  final ShelfReadState state;
+
+  /// Its stars, 1 to 5; null when it has none.
+  final int? rating;
+
+  /// How far through it the reader is, 0 to 1; null when it was not opened or
+  /// the reader did not say.
+  final double? progress;
+
+  /// What the tile's bar shows, 0 to 1, or null for no bar: a book that was
+  /// read is full, wherever it was left.
+  double? get bar => state == ShelfReadState.read ? 1 : progress;
+}

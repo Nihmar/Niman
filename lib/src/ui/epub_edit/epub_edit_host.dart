@@ -28,6 +28,7 @@ import 'package:niman/src/ui/epub_edit/epub_editor.dart';
 import 'package:niman/src/ui/epub_edit/epub_review_flow.dart';
 import 'package:niman/src/ui/epub_edit/epub_save_notes_strip.dart';
 import 'package:niman/src/ui/epub_pane.dart';
+import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -570,7 +571,8 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
 
   /// [reader] with the editor over it while the book is edited. The reader
   /// stays where it is, under, so that leaving puts the reader back as it was.
-  Widget wrap(Widget reader) {
+  /// The editor lists the same [contents].
+  Widget wrap(Widget reader, List<ReaderContentsEntry> contents) {
     final session = _session;
     final document = _document;
     final start = _start;
@@ -585,6 +587,7 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
           child: EpubEditor(
             session: session,
             document: document,
+            contents: contents,
             start: start,
             column: pane().column,
             spellCheck: pane().spellCheck,

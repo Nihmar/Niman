@@ -14,6 +14,7 @@ import 'package:niman/src/opds/opds_facet.dart';
 import 'package:niman/src/opds/opds_facet_group.dart';
 import 'package:niman/src/opds/opds_failure.dart';
 import 'package:niman/src/opds/opds_format.dart';
+import 'package:niman/src/opds/opds_page_stream.dart';
 import 'package:niman/src/ui/shelf/catalog_actions.dart';
 import 'package:niman/src/ui/shelf/catalog_browser.dart';
 import 'package:niman/src/ui/shelf/catalog_format_list.dart';
@@ -841,6 +842,123 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       expect(find.byKey(const Key('catalog-book-page')), findsOneWidget);
+    });
+  });
+  group('a comic the catalog serves page by page (#1526)', () {
+    OpdsPageStream pages() => OpdsPageTemplate(
+      template: '/pages/{pageNumber}',
+      base: _u('/opds'),
+      count: 12,
+    );
+
+    void serve() {
+      feeds.answers[_u('/opds/svevo')] = catalogFeed(
+        '/opds/svevo',
+        entries: [
+          // Only pages: no file to download.
+          catalogBook(
+            'pages',
+            'Only pages',
+            formats: const [],
+            pageStream: pages(),
+          ),
+          // A file and its pages.
+          catalogBook('both', 'File and pages', pageStream: pages()),
+          // A file only.
+          catalogBook('file', 'File only'),
+        ],
+      );
+    }
+
+    testWidgets('with no file is readable, not a book with no format', (
+      tester,
+    ) async {
+      serve();
+      final downloads = FakeCatalogDownloads();
+      final read = <String>[];
+      downloads.readOnlines['pages'] = () => read.add('pages');
+      await boot(tester, downloads: downloads);
+      await walkToSvevo(tester);
+      expect(
+        inRow('pages', find.byKey(const Key('catalog-read-online'))),
+        findsOneWidget,
+      );
+      expect(
+        inRow('pages', find.byKey(const Key('catalog-no-format'))),
+        findsNothing,
+      );
+      expect(
+        inRow('pages', find.byKey(const Key('catalog-download'))),
+        findsNothing,
+      );
+      await tester.tap(
+        inRow('pages', find.byKey(const Key('catalog-read-online'))),
+      );
+      expect(read, ['pages']);
+    });
+
+    testWidgets('with a file keeps Download on its row, and has both on its '
+        'page', (tester) async {
+      serve();
+      final downloads = FakeCatalogDownloads();
+      final read = <String>[];
+      downloads.readOnlines['both'] = () => read.add('both');
+      await boot(tester, downloads: downloads);
+      await walkToSvevo(tester);
+      expect(
+        inRow('both', find.byKey(const Key('catalog-download'))),
+        findsOneWidget,
+      );
+      expect(
+        inRow('both', find.byKey(const Key('catalog-read-online'))),
+        findsNothing,
+      );
+      await tester.tap(entry('both'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('catalog-download')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('catalog-read-online')));
+      expect(read, ['both']);
+    }, variant: _desktopVariant);
+
+    testWidgets('on its page with no file there is no list of formats and no '
+        'Download', (tester) async {
+      serve();
+      final downloads = FakeCatalogDownloads();
+      downloads.readOnlines['pages'] = () {};
+      await boot(tester, downloads: downloads);
+      await walkToSvevo(tester);
+      await tester.tap(entry('pages'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('catalog-read-online')), findsOneWidget);
+      expect(find.byKey(const Key('catalog-download')), findsNothing);
+      expect(find.text(AppStrings.catalogFormats), findsNothing);
+    }, variant: _desktopVariant);
+
+    testWidgets('is disabled while nothing can be done for it', (tester) async {
+      serve();
+      await boot(tester);
+      await walkToSvevo(tester);
+      expect(
+        enabled(
+          tester,
+          inRow('pages', find.byKey(const Key('catalog-read-online'))),
+        ),
+        isFalse,
+      );
+    });
+
+    testWidgets('on a phone fits its row and its page', (tester) async {
+      serve();
+      final downloads = FakeCatalogDownloads();
+      downloads.readOnlines['both'] = () {};
+      await boot(tester, size: const Size(360, 640), downloads: downloads);
+      await walkToSvevo(tester);
+      expect(tester.takeException(), isNull);
+      await tester.tap(entry('both'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.byKey(const Key('catalog-read-online')), findsOneWidget);
+      expect(find.byKey(const Key('catalog-download')), findsOneWidget);
     });
   });
 }

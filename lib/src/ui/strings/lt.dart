@@ -354,6 +354,13 @@ final class LithuanianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalendorius';
   @override
+  String get journalCalendarNewTabTitle => 'Atverti įrašus naujoje kortelėje';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Iš kalendoriaus atvertas įrašas gauna savo kortelę, o ne užima '
+      'atverto užrašo vietą. Telefone visi užrašai ir taip lieka '
+      'atverti.';
+  @override
   String get journalEventTimesTitle => 'Įvykių laikai';
   @override
   String get journalEventTimesSubtitle =>
@@ -1694,6 +1701,8 @@ final class LithuanianStrings extends Strings {
   String get editorFindCloseTooltip => 'Uždaryti paiešką';
   @override
   String get readerFindListTooltip => 'Visi atitikmenys';
+  @override
+  String get readerContentsFilter => 'Filtruoti pavadinimus';
   @override
   String get editorFindReplaceModeTooltip => 'Pakeitimo režimas';
   @override
@@ -6649,9 +6658,99 @@ final class LithuanianStrings extends Strings {
   @override
   String get shelfReading => 'Skaitoma';
   @override
-  String get shelfGridPending =>
-      'Čia bus bibliotekos knygos su viršeliais, filtrais ir rikiavimu. Ši '
-      'dalis dar bus pridėta.';
+  String get shelfAll => 'Visos';
+  @override
+  String get shelfFound => 'Rastos';
+  @override
+  String get shelfUnread => 'Neskaitytos';
+  @override
+  String get shelfRead => 'Perskaitytos';
+  @override
+  String get shelfComics => 'Komiksai';
+  @override
+  String get shelfKind => 'Formatas';
+  @override
+  String get shelfState => 'Skaitymo būsena';
+  @override
+  String get shelfRating => 'Įvertinimas';
+  @override
+  String get shelfRatingAny => 'Bet koks įvertinimas';
+  @override
+  String get shelfRated => 'Įvertintos';
+  @override
+  String get shelfUnrated => 'Neįvertintos';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars žvaigždutės ar daugiau';
+  @override
+  String shelfStars(int stars) => '$stars iš 5 žvaigždučių';
+  @override
+  String get shelfWithReview => 'Su recenzija';
+  @override
+  String get shelfWithHighlights => 'Su paryškinimais';
+  @override
+  String get shelfOrigin => 'Katalogas';
+  @override
+  String get shelfOriginAny => 'Bet kokia kilmė';
+  @override
+  String get shelfByHand => 'Pridėtos rankiniu būdu';
+  @override
+  String get shelfAuthor => 'Autorius';
+  @override
+  String get shelfAuthorAny => 'Bet kuris autorius';
+  @override
+  String get shelfSeries => 'Serija';
+  @override
+  String get shelfSeriesAny => 'Bet kuri serija';
+  @override
+  String get shelfFindName => 'Rasti vardą';
+  @override
+  String get shelfYourRating => 'Jūsų įvertinimas';
+  @override
+  String get shelfRatingHint =>
+      'Dar kartą palieskite pasirinktą žvaigždutę, kad ją panaikintumėte';
+  @override
+  String get shelfReview => 'Atsiliepimas';
+  @override
+  String get shelfReviewHint => 'Ką apie ją manote?';
+  @override
+  String get shelfReviewWhere => 'Laikoma knygos anotacijų užrašo pradžioje';
+  @override
+  String shelfReadOn(String date) => 'Perskaityta $date';
+  @override
+  String get shelfMarkRead => 'Pažymėti kaip perskaitytą';
+  @override
+  String get shelfMarkUnread => 'Pažymėti kaip neskaitytą';
+  @override
+  String get shelfReadAgain => 'Skaityti iš naujo nuo pradžios';
+  @override
+  String get shelfBookDetails => 'Apie knygą';
+  @override
+  String get shelfVerdictFailed => 'Nepavyko įrašyti knygos užrašo';
+  @override
+  String get shelfOpenPlace => 'Atverti vietą';
+  @override
+  String get shelfSearch => 'Ieškoti knygose';
+  @override
+  String get shelfSearchHint => 'Pavadinimas arba autorius';
+  @override
+  String get shelfSort => 'Rūšiuoti pagal';
+  @override
+  String get shelfSortLastRead => 'Paskutinis skaitymas';
+  @override
+  String get shelfSortTitle => 'Pavadinimas';
+  @override
+  String get shelfSortAdded => 'Pridėjimo data';
+  @override
+  String get shelfFilters => 'Filtrai';
+  @override
+  String get shelfClearFilters => 'Išvalyti filtrus';
+  @override
+  String get shelfNoBooks =>
+      'Knygų dar nėra. Čia rodomi bibliotekos EPUB, PDF ir komiksai.';
+  @override
+  String get shelfNoMatch => 'Nė viena knyga neatitinka šių filtrų.';
+  @override
+  String get shelfLoadFailed => 'Nepavyko perskaityti knygų.';
   @override
   String get catalogStorageFull => 'Įrenginyje nebėra vietos.';
   @override
@@ -6670,4 +6769,23 @@ final class LithuanianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Knygos patenka čia, kiekvienam autoriui po aplanką.';
+  @override
+  String get catalogReadOnline => 'Skaityti internetu';
+  @override
+  String get catalogPageNotPicture => 'Katalogas neatsiuntė paveikslėlio.';
+  @override
+  String get catalogPagesNotListed =>
+      'Katalogas neatsiuntė šio komikso puslapių sąrašo.';
+  @override
+  String get catalogPublicTitle => 'Viešieji katalogai';
+  @override
+  String get catalogPublicAdded => 'Pridėta';
+  @override
+  String get catalogPublicGutenberg =>
+      'Nemokamos viešojo domeno knygos daugeliu kalbų';
+  @override
+  String get catalogPublicTextos => 'Nemokama literatūros klasika ispanų kalba';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Nemokama lenkų literatūra ir mokyklinė lektūra';
 }

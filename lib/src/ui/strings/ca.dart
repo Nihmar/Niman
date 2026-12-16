@@ -358,6 +358,14 @@ final class CatalanStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Calendari';
   @override
+  String get journalCalendarNewTabTitle =>
+      'Obre les entrades en una pestanya nova';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Una entrada oberta des del calendari té la seva pestanya en lloc '
+      'd’ocupar la de la nota oberta. Al telèfon totes les notes ja '
+      'queden obertes.';
+  @override
   String get journalEventTimesTitle => 'Hores dels esdeveniments';
   @override
   String get journalEventTimesSubtitle =>
@@ -1680,6 +1688,8 @@ final class CatalanStrings extends Strings {
   String get editorFindCloseTooltip => 'Tanca la cerca';
   @override
   String get readerFindListTooltip => 'Totes les coincidències';
+  @override
+  String get readerContentsFilter => 'Filtra els títols';
   @override
   String get editorFindReplaceModeTooltip => 'Mode de substitució';
   @override
@@ -6646,9 +6656,101 @@ final class CatalanStrings extends Strings {
   @override
   String get shelfReading => 'Llegint';
   @override
-  String get shelfGridPending =>
-      'Aquí hi haurà els llibres de la biblioteca, amb portades, filtres i '
-      "ordenació. Aquesta part encara ha d'arribar.";
+  String get shelfAll => 'Tots';
+  @override
+  String get shelfFound => 'Trobats';
+  @override
+  String get shelfUnread => 'No llegits';
+  @override
+  String get shelfRead => 'Llegits';
+  @override
+  String get shelfComics => 'Còmics';
+  @override
+  String get shelfKind => 'Format';
+  @override
+  String get shelfState => 'Estat de lectura';
+  @override
+  String get shelfRating => 'Valoració';
+  @override
+  String get shelfRatingAny => 'Qualsevol valoració';
+  @override
+  String get shelfRated => 'Valorats';
+  @override
+  String get shelfUnrated => 'Sense valoració';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars estrelles o més';
+  @override
+  String shelfStars(int stars) => '$stars de 5 estrelles';
+  @override
+  String get shelfWithReview => 'Amb ressenya';
+  @override
+  String get shelfWithHighlights => 'Amb ressaltats';
+  @override
+  String get shelfOrigin => 'Catàleg';
+  @override
+  String get shelfOriginAny => 'Qualsevol origen';
+  @override
+  String get shelfByHand => 'Afegits a mà';
+  @override
+  String get shelfAuthor => 'Autor';
+  @override
+  String get shelfAuthorAny => 'Qualsevol autor';
+  @override
+  String get shelfSeries => 'Sèrie';
+  @override
+  String get shelfSeriesAny => 'Qualsevol sèrie';
+  @override
+  String get shelfFindName => 'Cerca un nom';
+  @override
+  String get shelfYourRating => 'La teva valoració';
+  @override
+  String get shelfRatingHint =>
+      "Torna a tocar l'estrella triada per treure la valoració";
+  @override
+  String get shelfReview => 'Ressenya';
+  @override
+  String get shelfReviewHint => "Què n'has pensat?";
+  @override
+  String get shelfReviewWhere =>
+      "Es desa al principi de la nota d'anotacions del llibre";
+  @override
+  String shelfReadOn(String date) => 'Llegit el $date';
+  @override
+  String get shelfMarkRead => 'Marca com a llegit';
+  @override
+  String get shelfMarkUnread => 'Marca com a no llegit';
+  @override
+  String get shelfReadAgain => 'Torna a llegir des del principi';
+  @override
+  String get shelfBookDetails => 'Fitxa del llibre';
+  @override
+  String get shelfVerdictFailed => "No s'ha pogut escriure la nota del llibre";
+  @override
+  String get shelfOpenPlace => 'Obre el lloc';
+  @override
+  String get shelfSearch => 'Cerca entre els llibres';
+  @override
+  String get shelfSearchHint => 'Títol o autor';
+  @override
+  String get shelfSort => 'Ordena per';
+  @override
+  String get shelfSortLastRead => 'Última lectura';
+  @override
+  String get shelfSortTitle => 'Títol';
+  @override
+  String get shelfSortAdded => "Data d'addició";
+  @override
+  String get shelfFilters => 'Filtres';
+  @override
+  String get shelfClearFilters => 'Treu els filtres';
+  @override
+  String get shelfNoBooks =>
+      'Encara no hi ha cap llibre. Aquí apareixen els EPUB, els PDF i els '
+      'còmics de la biblioteca.';
+  @override
+  String get shelfNoMatch => 'Cap llibre coincideix amb aquests filtres.';
+  @override
+  String get shelfLoadFailed => "No s'han pogut llegir els llibres.";
   @override
   String get catalogStorageFull => 'No queda espai en aquest dispositiu.';
   @override
@@ -6668,4 +6770,24 @@ final class CatalanStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Els llibres hi van, una carpeta per autor.';
+  @override
+  String get catalogReadOnline => 'Llegeix en línia';
+  @override
+  String get catalogPageNotPicture => 'El catàleg no ha enviat cap imatge.';
+  @override
+  String get catalogPagesNotListed =>
+      "El catàleg no ha enviat la llista de pàgines d'aquest còmic.";
+  @override
+  String get catalogPublicTitle => 'Catàlegs públics';
+  @override
+  String get catalogPublicAdded => 'Afegit';
+  @override
+  String get catalogPublicGutenberg =>
+      'Llibres gratuïts de domini públic, en molts idiomes';
+  @override
+  String get catalogPublicTextos =>
+      'Clàssics gratuïts de la literatura en castellà';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Literatura polonesa gratuïta i lectures escolars';
 }

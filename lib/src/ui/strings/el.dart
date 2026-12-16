@@ -361,6 +361,14 @@ final class GreekStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Ημερολόγιο';
   @override
+  String get journalCalendarNewTabTitle =>
+      'Άνοιγμα καταχωρίσεων σε νέα καρτέλα';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Μια καταχώριση που ανοίγει από το ημερολόγιο παίρνει δική της '
+      'καρτέλα αντί να πάρει τη θέση της ανοιχτής σημείωσης. Στο '
+      'τηλέφωνο όλες οι σημειώσεις μένουν ούτως ή άλλως ανοιχτές.';
+  @override
   String get journalEventTimesTitle => 'Ώρες συμβάντων';
   @override
   String get journalEventTimesSubtitle =>
@@ -1709,6 +1717,8 @@ final class GreekStrings extends Strings {
   String get editorFindCloseTooltip => 'Κλείσιμο αναζήτησης';
   @override
   String get readerFindListTooltip => 'Όλα τα αποτελέσματα';
+  @override
+  String get readerContentsFilter => 'Φίλτρο τίτλων';
   @override
   String get editorFindReplaceModeTooltip => 'Λειτουργία αντικατάστασης';
   @override
@@ -6750,9 +6760,102 @@ final class GreekStrings extends Strings {
   @override
   String get shelfReading => 'Διαβάζω';
   @override
-  String get shelfGridPending =>
-      'Εδώ θα εμφανίζονται τα βιβλία της βιβλιοθήκης, με εξώφυλλα, φίλτρα και '
-      'ταξινόμηση. Αυτό το μέρος έρχεται αργότερα.';
+  String get shelfAll => 'Όλα';
+  @override
+  String get shelfFound => 'Βρέθηκαν';
+  @override
+  String get shelfUnread => 'Μη αναγνωσμένα';
+  @override
+  String get shelfRead => 'Αναγνωσμένα';
+  @override
+  String get shelfComics => 'Κόμικς';
+  @override
+  String get shelfKind => 'Μορφή';
+  @override
+  String get shelfState => 'Κατάσταση ανάγνωσης';
+  @override
+  String get shelfRating => 'Βαθμολογία';
+  @override
+  String get shelfRatingAny => 'Οποιαδήποτε βαθμολογία';
+  @override
+  String get shelfRated => 'Βαθμολογημένα';
+  @override
+  String get shelfUnrated => 'Χωρίς βαθμολογία';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars αστέρια ή περισσότερα';
+  @override
+  String shelfStars(int stars) => '$stars στα 5 αστέρια';
+  @override
+  String get shelfWithReview => 'Με κριτική';
+  @override
+  String get shelfWithHighlights => 'Με επισημάνσεις';
+  @override
+  String get shelfOrigin => 'Κατάλογος';
+  @override
+  String get shelfOriginAny => 'Οποιαδήποτε προέλευση';
+  @override
+  String get shelfByHand => 'Προστέθηκαν χειροκίνητα';
+  @override
+  String get shelfAuthor => 'Συγγραφέας';
+  @override
+  String get shelfAuthorAny => 'Οποιοσδήποτε συγγραφέας';
+  @override
+  String get shelfSeries => 'Σειρά';
+  @override
+  String get shelfSeriesAny => 'Οποιαδήποτε σειρά';
+  @override
+  String get shelfFindName => 'Αναζήτηση ονόματος';
+  @override
+  String get shelfYourRating => 'Η βαθμολογία σας';
+  @override
+  String get shelfRatingHint =>
+      'Πατήστε ξανά το επιλεγμένο αστέρι για να την αφαιρέσετε';
+  @override
+  String get shelfReview => 'Κριτική';
+  @override
+  String get shelfReviewHint => 'Πώς σας φάνηκε;';
+  @override
+  String get shelfReviewWhere =>
+      'Φυλάσσεται στην αρχή της σημείωσης σχολίων του βιβλίου';
+  @override
+  String shelfReadOn(String date) => 'Διαβάστηκε στις $date';
+  @override
+  String get shelfMarkRead => 'Σήμανση ως διαβασμένο';
+  @override
+  String get shelfMarkUnread => 'Σήμανση ως αδιάβαστο';
+  @override
+  String get shelfReadAgain => 'Ανάγνωση ξανά από την αρχή';
+  @override
+  String get shelfBookDetails => 'Σχετικά με το βιβλίο';
+  @override
+  String get shelfVerdictFailed =>
+      'Δεν ήταν δυνατή η εγγραφή της σημείωσης του βιβλίου';
+  @override
+  String get shelfOpenPlace => 'Άνοιγμα του σημείου';
+  @override
+  String get shelfSearch => 'Αναζήτηση στα βιβλία';
+  @override
+  String get shelfSearchHint => 'Τίτλος ή συγγραφέας';
+  @override
+  String get shelfSort => 'Ταξινόμηση κατά';
+  @override
+  String get shelfSortLastRead => 'Τελευταία ανάγνωση';
+  @override
+  String get shelfSortTitle => 'Τίτλος';
+  @override
+  String get shelfSortAdded => 'Ημερομηνία προσθήκης';
+  @override
+  String get shelfFilters => 'Φίλτρα';
+  @override
+  String get shelfClearFilters => 'Εκκαθάριση φίλτρων';
+  @override
+  String get shelfNoBooks =>
+      'Δεν υπάρχουν ακόμη βιβλία. Τα EPUB, τα PDF και τα κόμικς της '
+      'βιβλιοθήκης εμφανίζονται εδώ.';
+  @override
+  String get shelfNoMatch => 'Κανένα βιβλίο δεν ταιριάζει με αυτά τα φίλτρα.';
+  @override
+  String get shelfLoadFailed => 'Δεν ήταν δυνατή η ανάγνωση των βιβλίων.';
   @override
   String get catalogStorageFull => 'Δεν έχει μείνει χώρος στη συσκευή.';
   @override
@@ -6773,4 +6876,24 @@ final class GreekStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Τα βιβλία πηγαίνουν εδώ, ένας φάκελος ανά συγγραφέα.';
+  @override
+  String get catalogReadOnline => 'Ανάγνωση online';
+  @override
+  String get catalogPageNotPicture => 'Ο κατάλογος δεν έστειλε εικόνα.';
+  @override
+  String get catalogPagesNotListed =>
+      'Ο κατάλογος δεν έστειλε τη λίστα των σελίδων αυτού του κόμικ.';
+  @override
+  String get catalogPublicTitle => 'Δημόσιοι κατάλογοι';
+  @override
+  String get catalogPublicAdded => 'Προστέθηκε';
+  @override
+  String get catalogPublicGutenberg =>
+      'Δωρεάν βιβλία κοινού κτήματος, σε πολλές γλώσσες';
+  @override
+  String get catalogPublicTextos =>
+      'Δωρεάν κλασικά της λογοτεχνίας στα ισπανικά';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Δωρεάν πολωνική λογοτεχνία και σχολικά αναγνώσματα';
 }

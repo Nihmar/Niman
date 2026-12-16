@@ -18,6 +18,7 @@ import 'package:niman/src/markdown/render/read_selection.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/preview/math_cache.dart';
 import 'package:niman/src/reading/book_location.dart';
+import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/reading/reading_tracker.dart';
 import 'package:niman/src/ui/annotation_mark_chooser.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
@@ -25,14 +26,16 @@ import 'package:niman/src/ui/attachment_unreadable.dart';
 import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/epub_bar.dart';
 import 'package:niman/src/ui/epub_chrome.dart';
-import 'package:niman/src/ui/epub_contents_sheet.dart';
+import 'package:niman/src/ui/epub_contents.dart';
 import 'package:niman/src/ui/epub_controls.dart';
 import 'package:niman/src/ui/epub_edit/epub_edit_host.dart';
 import 'package:niman/src/ui/epub_find.dart';
 import 'package:niman/src/ui/epub_find_results.dart';
+import 'package:niman/src/ui/epub_gather.dart';
 import 'package:niman/src/ui/epub_line_keeper.dart';
 import 'package:niman/src/ui/epub_links.dart';
 import 'package:niman/src/ui/epub_pane.dart';
+import 'package:niman/src/ui/epub_pane_look.dart';
 import 'package:niman/src/ui/epub_places.dart';
 import 'package:niman/src/ui/epub_progress_line.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
@@ -42,8 +45,8 @@ import 'package:niman/src/ui/epub_status_line.dart';
 import 'package:niman/src/ui/epub_text_zoom.dart';
 import 'package:niman/src/ui/epub_theme.dart';
 import 'package:niman/src/ui/file_marks.dart';
-import 'package:niman/src/ui/gather_groups.dart';
-import 'package:niman/src/ui/gather_highlights.dart';
+import 'package:niman/src/ui/reader_contents/reader_contents.dart';
+import 'package:niman/src/ui/reader_contents/reader_contents_pane.dart';
 import 'package:niman/src/ui/reader_find_bar.dart';
 
 /// The pane's state, so a test can ask what it shows.
@@ -65,6 +68,13 @@ final class EpubPaneState extends State<EpubPane> {
   /// and where the reader is in it, followed as it scrolls.
   EpubProgress? _progress;
   ValueNotifier<EpubProgressHere>? _here;
+
+  /// The book's contents, and where they show.
+  late final ReaderContents _contents = ReaderContents(
+    onPick: (index) => _goTo(_document!.contents[index].line),
+    onLeave: () => _readKey.currentState?.focus(),
+    onMoves: _keeper.keep,
+  );
 
   /// The book read aloud (#1276), where the platform reads aloud.
   EpubReadAloudHost? _aloud;
@@ -102,6 +112,11 @@ final class EpubPaneState extends State<EpubPane> {
   /// The link's fragment last gone to: handed again as a tab comes back,
   /// it does not move the reader.
   String? _anchorTaken;
+
+  late final StreamSubscription<ReadingArrival> _restarts;
+
+  /// Whether the place read while the file opens was taken away since.
+  bool _fromStart = false;
 
   /// The book over the whole window (#621), drawn in the root overlay. The
   /// pane moves there under [_paneKey], so it keeps its place and state.
@@ -159,6 +174,7 @@ final class EpubPaneState extends State<EpubPane> {
       ..follow(widget.fileChanges);
     _status = _withStatus;
     _keeper.attach();
+    _restarts = ReadingPositions.restarts.listen(_onRestart);
     unawaited(_open());
   }
 
@@ -240,6 +256,7 @@ final class EpubPaneState extends State<EpubPane> {
     _document = null;
     _buffer = null;
     _edit.reset();
+    _contents.load(const []);
     _dropProgress();
     _dropAloud();
     _dropFind();
@@ -247,8 +264,20 @@ final class EpubPaneState extends State<EpubPane> {
     unawaited(_open());
   }
 
+  /// The file is read again from its start (`ReadingPositions.startOver`):
+  /// the place it was left at, held here or still being read, is no more.
+  void _onRestart(ReadingArrival file) {
+    if (!(widget.positions?.isFile(file, widget.path) ?? false)) return;
+    _fromStart = true;
+    final document = _document;
+    final start = document?.locationAt(0, 0);
+    _reading.startedOver(start);
+    if (start != null) _show(document!, start);
+  }
+
   @override
   void dispose() {
+    unawaited(_restarts.cancel());
     _keeper.detach();
     EpubLooks.revision.removeListener(_onLook);
     _controls.removeListener(_onControls);
@@ -260,6 +289,7 @@ final class EpubPaneState extends State<EpubPane> {
       ..release()
       ..dispose();
     _fullScreenFocus.dispose();
+    _contents.dispose();
     _dropProgress();
     _dropAloud();
     _dropFind();
@@ -274,6 +304,7 @@ final class EpubPaneState extends State<EpubPane> {
   Future<void> _open() async {
     final open = ++_opens;
     _followMarks();
+    _fromStart = false;
     final reading = _reading = widget.readingTracker();
     try {
       final left = reading.read();
@@ -290,6 +321,7 @@ final class EpubPaneState extends State<EpubPane> {
         _dropProgress();
         final progress = _progress = document.progress();
         _here = ValueNotifier(epubProgressHere(document, progress, null));
+        _contents.load(epubContents(document, progress));
         _dropAloud();
         if (_engine case final engine?) {
           _aloud = EpubReadAloudHost(
@@ -312,10 +344,11 @@ final class EpubPaneState extends State<EpubPane> {
         if (!mounted || open != _opens) return;
         _anchorTaken = widget.anchor;
         // A book read again keeps its place, not the link it was opened by.
-        final place = [if (!_kept) _linked(), saved].firstWhere(
-          (place) => place != null && _show(document, place),
-          orElse: () => null,
-        );
+        final place = [if (!_kept) _linked(), if (!_fromStart) saved]
+            .firstWhere(
+              (place) => place != null && _show(document, place),
+              orElse: () => null,
+            );
         reading.placed(place);
         _kept = false;
         _followProgress();
@@ -344,6 +377,11 @@ final class EpubPaneState extends State<EpubPane> {
     _readKey.currentState?.showAnchor((line: line, fraction: place.fraction));
     return true;
   }
+
+  /// Goes to [line], which is then the line being read: at the top of the
+  /// text, where a jump leaves the end of what comes before it.
+  void _goTo(int line) =>
+      _readKey.currentState?.showAnchor((line: line, fraction: 0));
 
   void _dropAloud() {
     _aloud
@@ -374,20 +412,6 @@ final class EpubPaneState extends State<EpubPane> {
     _find?.clear();
     setState(() => _finding = false);
     _readKey.currentState?.focus();
-  }
-
-  /// Gathers the book's highlights and annotations (#1474).
-  Future<void> _gather(EpubDocument document) async {
-    final source = widget.marks;
-    final key = widget.positions?.keyOf(widget.path);
-    if (source == null || key == null) return;
-    await showGatheredMarks(
-      context,
-      source: source,
-      path: key,
-      linkType: widget.linkType,
-      groupOf: (place) => epubGatherGroup(document, place),
-    );
   }
 
   Future<void> _showFindResults() async {
@@ -436,6 +460,7 @@ final class EpubPaneState extends State<EpubPane> {
       _readKey.currentState?.topAnchor,
       atEnd: end,
     );
+    _contents.current.value = here.value.entry;
   }
 
   /// A tap on the progress line: the next view, shown on every book at
@@ -479,14 +504,6 @@ final class EpubPaneState extends State<EpubPane> {
     if (here != null) {
       _reading.moved(here, progress: _here?.value.at.inBook);
     }
-  }
-
-  Future<void> _showContents(Rect? anchor) async {
-    final document = _document;
-    if (document == null) return;
-    final top = _readKey.currentState?.topAnchor?.line ?? 0;
-    final line = await showEpubContents(context, document, top, anchor: anchor);
-    if (line != null) _readKey.currentState?.jumpToLine(line);
   }
 
   /// Follows the marks of the book now shown.
@@ -564,14 +581,7 @@ final class EpubPaneState extends State<EpubPane> {
   Widget build(BuildContext context) {
     final pane = KeyedSubtree(
       key: _paneKey,
-      child: ListenableBuilder(
-        listenable: EpubLooks.revision,
-        // The whole pane wears the book's look, its row included.
-        builder: (context, _) => Theme(
-          data: epubThemeOf(context),
-          child: Builder(builder: _pane),
-        ),
-      ),
+      child: EpubPaneLook(contents: _contents, pane: _pane),
     );
     return OverlayPortal(
       controller: _portal,
@@ -608,7 +618,10 @@ final class EpubPaneState extends State<EpubPane> {
               ? const AttachmentUnreadable()
               : document == null || buffer == null
               ? const Center(child: CircularProgressIndicator())
-              : _book(context, document, buffer),
+              : ReaderContentsHost(
+                  foot: _controls.floating ? EpubBar.footOf(context) : 0,
+                  child: _book(context, document, buffer),
+                ),
           row: EpubBar(
             path: widget.path,
             launcher: widget.launcher,
@@ -618,7 +631,7 @@ final class EpubPaneState extends State<EpubPane> {
             onFind: _find == null ? null : _openFind,
             onContents: document == null || document.contents.isEmpty
                 ? null
-                : (anchor) => unawaited(_showContents(anchor)),
+                : () => unawaited(_contents.press(this.context)),
             onConvert: document == null ? null : widget.onConvert,
             edit: _edit.command,
             onGather:
@@ -626,7 +639,7 @@ final class EpubPaneState extends State<EpubPane> {
                     widget.positions == null ||
                     widget.marks == null
                 ? null
-                : () => unawaited(_gather(document)),
+                : () => unawaited(gatherEpubMarks(context, widget, document)),
             here: document == null || widget.positions == null
                 ? null
                 : () => _places.here(),
@@ -667,6 +680,7 @@ final class EpubPaneState extends State<EpubPane> {
           strip: _edit.strip(),
         ),
       ),
+      _contents.entries,
     );
   }
 
@@ -696,12 +710,8 @@ final class EpubPaneState extends State<EpubPane> {
       mathCache: _mathCache,
       controller: _scroll,
       column: widget.column,
-      onTapLink: (text, href) => followEpubLink(
-        context,
-        _document,
-        href,
-        jumpToLine: (line) => _readKey.currentState?.jumpToLine(line),
-      ),
+      onTapLink: (text, href) =>
+          followEpubLink(context, _document, href, jumpToLine: _goTo),
       embedResolver: (target) async => document.pictures[target],
       // A paragraph links, and annotates, only in a library.
       selectionActions: _selectionActions(),

@@ -357,6 +357,13 @@ final class PolishStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalendarz';
   @override
+  String get journalCalendarNewTabTitle => 'Otwieraj wpisy w nowej karcie';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Wpis otwarty z kalendarza dostaje własną kartę, zamiast zajmować '
+      'miejsce otwartej notatki. Na telefonie wszystkie notatki i tak '
+      'pozostają otwarte.';
+  @override
   String get journalEventTimesTitle => 'Godziny wydarzeń';
   @override
   String get journalEventTimesSubtitle =>
@@ -1727,6 +1734,8 @@ final class PolishStrings extends Strings {
   String get editorFindCloseTooltip => 'Zamknij wyszukiwanie';
   @override
   String get readerFindListTooltip => 'Wszystkie trafienia';
+  @override
+  String get readerContentsFilter => 'Filtruj tytuły';
   @override
   String get editorFindReplaceModeTooltip => 'Tryb zamiany';
   @override
@@ -6683,9 +6692,101 @@ final class PolishStrings extends Strings {
   @override
   String get shelfReading => 'W trakcie czytania';
   @override
-  String get shelfGridPending =>
-      'Tu pojawią się książki z biblioteki, z okładkami, filtrami i '
-      'sortowaniem. Ta część dopiero powstanie.';
+  String get shelfAll => 'Wszystkie';
+  @override
+  String get shelfFound => 'Znalezione';
+  @override
+  String get shelfUnread => 'Nieprzeczytane';
+  @override
+  String get shelfRead => 'Przeczytane';
+  @override
+  String get shelfComics => 'Komiksy';
+  @override
+  String get shelfKind => 'Format';
+  @override
+  String get shelfState => 'Stan czytania';
+  @override
+  String get shelfRating => 'Ocena';
+  @override
+  String get shelfRatingAny => 'Dowolna ocena';
+  @override
+  String get shelfRated => 'Ocenione';
+  @override
+  String get shelfUnrated => 'Bez oceny';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars gwiazdki lub więcej';
+  @override
+  String shelfStars(int stars) => '$stars z 5 gwiazdek';
+  @override
+  String get shelfWithReview => 'Z recenzją';
+  @override
+  String get shelfWithHighlights => 'Z zaznaczeniami';
+  @override
+  String get shelfOrigin => 'Katalog';
+  @override
+  String get shelfOriginAny => 'Dowolne pochodzenie';
+  @override
+  String get shelfByHand => 'Dodane ręcznie';
+  @override
+  String get shelfAuthor => 'Autor';
+  @override
+  String get shelfAuthorAny => 'Dowolny autor';
+  @override
+  String get shelfSeries => 'Seria';
+  @override
+  String get shelfSeriesAny => 'Dowolna seria';
+  @override
+  String get shelfFindName => 'Znajdź nazwę';
+  @override
+  String get shelfYourRating => 'Twoja ocena';
+  @override
+  String get shelfRatingHint =>
+      'Dotknij ponownie wybranej gwiazdki, aby ją usunąć';
+  @override
+  String get shelfReview => 'Recenzja';
+  @override
+  String get shelfReviewHint => 'Co o niej sądzisz?';
+  @override
+  String get shelfReviewWhere =>
+      'Przechowywana na początku notatki z adnotacjami książki';
+  @override
+  String shelfReadOn(String date) => 'Przeczytano $date';
+  @override
+  String get shelfMarkRead => 'Oznacz jako przeczytaną';
+  @override
+  String get shelfMarkUnread => 'Oznacz jako nieprzeczytaną';
+  @override
+  String get shelfReadAgain => 'Czytaj ponownie od początku';
+  @override
+  String get shelfBookDetails => 'O książce';
+  @override
+  String get shelfVerdictFailed => 'Nie udało się zapisać notatki książki';
+  @override
+  String get shelfOpenPlace => 'Otwórz miejsce';
+  @override
+  String get shelfSearch => 'Szukaj w książkach';
+  @override
+  String get shelfSearchHint => 'Tytuł lub autor';
+  @override
+  String get shelfSort => 'Sortuj według';
+  @override
+  String get shelfSortLastRead => 'Ostatnio czytane';
+  @override
+  String get shelfSortTitle => 'Tytuł';
+  @override
+  String get shelfSortAdded => 'Data dodania';
+  @override
+  String get shelfFilters => 'Filtry';
+  @override
+  String get shelfClearFilters => 'Wyczyść filtry';
+  @override
+  String get shelfNoBooks =>
+      'Nie ma jeszcze książek. EPUB-y, PDF-y i komiksy z biblioteki pojawiają '
+      'się tutaj.';
+  @override
+  String get shelfNoMatch => 'Żadna książka nie pasuje do tych filtrów.';
+  @override
+  String get shelfLoadFailed => 'Nie udało się odczytać książek.';
   @override
   String get catalogStorageFull => 'Na urządzeniu nie ma już miejsca.';
   @override
@@ -6705,4 +6806,23 @@ final class PolishStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Książki trafiają tutaj, po jednym folderze na autora.';
+  @override
+  String get catalogReadOnline => 'Czytaj online';
+  @override
+  String get catalogPageNotPicture => 'Katalog nie przysłał obrazu.';
+  @override
+  String get catalogPagesNotListed =>
+      'Katalog nie przysłał listy stron tego komiksu.';
+  @override
+  String get catalogPublicTitle => 'Katalogi publiczne';
+  @override
+  String get catalogPublicAdded => 'Dodano';
+  @override
+  String get catalogPublicGutenberg =>
+      'Darmowe książki w domenie publicznej, w wielu językach';
+  @override
+  String get catalogPublicTextos => 'Darmowa klasyka literatury po hiszpańsku';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Darmowa literatura polska i lektury szkolne';
 }

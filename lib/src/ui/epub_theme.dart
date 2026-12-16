@@ -43,6 +43,20 @@ String epubFontLabel(EpubFont font) => switch (font) {
 /// The app's own theme is kept as it is when the books ask for nothing
 /// else, so a book on the app's colors is on exactly the note's.
 ThemeData epubThemeOf(BuildContext context) {
+  final base = epubPanelThemeOf(context);
+  final face = epubFontFamily(EpubLooks.look.font);
+  if (face.family == null) return base;
+  return base.copyWith(
+    textTheme: base.textTheme.apply(
+      fontFamily: face.family,
+      fontFamilyFallback: face.fallback,
+    ),
+  );
+}
+
+/// The colours a book is read in at [context], in the app's own face: for a
+/// list beside the book's text, which is the app's and not the book's.
+ThemeData epubPanelThemeOf(BuildContext context) {
   final app = Theme.of(context);
   final look = EpubLooks.look;
   final named = EpubLooks.theme;
@@ -52,17 +66,9 @@ ThemeData epubThemeOf(BuildContext context) {
     AppBrightness.night => Brightness.dark,
     AppBrightness.system => MediaQuery.platformBrightnessOf(context),
   };
-  final base = named == null && brightness == app.brightness
+  return named == null && brightness == app.brightness
       ? app
       : buildAppTheme(named ?? AppThemes.effective, brightness);
-  final face = epubFontFamily(look.font);
-  if (face.family == null) return base;
-  return base.copyWith(
-    textTheme: base.textTheme.apply(
-      fontFamily: face.family,
-      fontFamilyFallback: face.fallback,
-    ),
-  );
 }
 
 /// The scaler a book's text is read at: the platform's, times the books'

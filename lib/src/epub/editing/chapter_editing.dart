@@ -113,6 +113,10 @@ final class ChapterEditing {
   /// stands at: where the reader goes when the editing is left.
   int readerLine(int line) => marks.originOf(line);
 
+  /// The line of the text where [line] of the chapter as the book has it
+  /// stands: where the editing opens from the reader.
+  int lineOfReader(int line) => marks.lineFrom(line);
+
   /// The chapter's text now.
   String get text => buffer.text;
 

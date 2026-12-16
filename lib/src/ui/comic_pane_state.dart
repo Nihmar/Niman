@@ -11,8 +11,10 @@ import 'package:niman/src/comic/comic_detect.dart';
 import 'package:niman/src/comic/comic_looks.dart';
 import 'package:niman/src/comic/comic_recognised.dart';
 import 'package:niman/src/comic/comic_session.dart';
+import 'package:niman/src/comic/comic_source.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/reading/book_location.dart';
+import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/reading/reading_tracker.dart';
 import 'package:niman/src/ui/attachment_unreadable.dart';
 import 'package:niman/src/ui/comic_annotating.dart';
@@ -38,8 +40,8 @@ final class ComicPaneState extends State<ComicPane> {
   static const AppLogger _log = AppLogger(name: 'comic');
 
   /// The comic, once opened.
-  ComicSession? get session => _session;
-  ComicSession? _session;
+  ComicSource? get session => _session;
+  ComicSource? _session;
 
   /// Whether the comic could not be read.
   bool get failed => _failed;
@@ -63,6 +65,11 @@ final class ComicPaneState extends State<ComicPane> {
   /// The link's fragment last gone to: handed again as a tab comes back, it
   /// does not move the reader.
   String? _anchorTaken;
+
+  late final StreamSubscription<ReadingArrival> _restarts;
+
+  /// Whether the place read while the file opens was taken away since.
+  bool _fromStart = false;
 
   /// The comic over the whole window (#621), drawn in the root overlay. The
   /// pane moves there under [_paneKey], so it keeps its place and state.
@@ -94,6 +101,7 @@ final class ComicPaneState extends State<ComicPane> {
     _controls
       ..follow(widget.fullScreen)
       ..addListener(_onControls);
+    _restarts = ReadingPositions.restarts.listen(_onRestart);
     unawaited(_open());
   }
 
@@ -121,7 +129,7 @@ final class ComicPaneState extends State<ComicPane> {
       _controls.follow(widget.fullScreen);
       _onControls();
     }
-    if (oldWidget.path == widget.path) {
+    if (oldWidget.path == widget.path && oldWidget.name == widget.name) {
       final anchor = widget.anchor;
       final session = _session;
       final again =
@@ -144,8 +152,22 @@ final class ComicPaneState extends State<ComicPane> {
     unawaited(_open());
   }
 
+  /// The file is read again from its start (`ReadingPositions.startOver`):
+  /// the place it was left at, held here or still being read, is no more.
+  void _onRestart(ReadingArrival file) {
+    final path = widget.path;
+    if (path == null || !(widget.positions?.isFile(file, path) ?? false)) {
+      return;
+    }
+    _fromStart = true;
+    const start = PdfLocation(page: 1);
+    _tracker.startedOver(start);
+    if (_session case final session?) _go(session, start);
+  }
+
   @override
   void dispose() {
+    unawaited(_restarts.cancel());
     _controls.removeListener(_onControls);
     // A comic closed in full screen takes the window out with it.
     _controls
@@ -168,19 +190,24 @@ final class ComicPaneState extends State<ComicPane> {
   Future<void> _open() async {
     final open = ++_opens;
     _annotating.follow();
+    _fromStart = false;
     final tracker = _tracker = widget.readingTracker();
-    ComicSession? session;
+    ComicSource? session;
     try {
       final left = tracker.read();
       final chosen = _chosen();
-      session = await ComicSession.open(widget.path, await widget.cacheDir());
+      session = await _openSource();
       final saved = await left;
       final choice = await chosen;
       if (!mounted || open != _opens) {
         unawaited(session.close());
         return;
       }
-      final place = comicStartOf(session.pageCount, _linked(), saved);
+      final place = comicStartOf(
+        session.pageCount,
+        _linked(),
+        _fromStart ? null : saved,
+      );
       setState(() {
         _session = session;
         _choice = choice;
@@ -193,11 +220,17 @@ final class ComicPaneState extends State<ComicPane> {
       _annotating.areas.flash(place);
       tracker.placed(place);
     } on Object catch (error) {
-      _log.warning('could not read ${widget.path}: $error');
+      _log.warning('could not read ${widget.title}: $error');
       if (session != null) unawaited(session.close());
       if (!mounted || open != _opens) return;
       setState(() => _failed = true);
     }
+  }
+
+  Future<ComicSource> _openSource() async {
+    final opener = widget.opener;
+    if (opener != null) return await opener();
+    return await ComicSession.open(widget.path!, await widget.cacheDir());
   }
 
   /// The place the link's fragment names, when it names a page.
@@ -209,7 +242,7 @@ final class ComicPaneState extends State<ComicPane> {
 
   /// Shows [place], which is a page of [session]; once the build in progress
   /// is done when [afterBuild], as a widget that is updated asks.
-  void _go(ComicSession session, PdfLocation place, {bool afterBuild = false}) {
+  void _go(ComicSource session, PdfLocation place, {bool afterBuild = false}) {
     _page = place.page.clamp(1, session.pageCount) - 1;
     _fraction = comicFractionOf(place);
     _here.value = (first: _page, last: _page);
@@ -235,7 +268,7 @@ final class ComicPaneState extends State<ComicPane> {
     try {
       return await _choiceHome()?.read() ?? const ComicChoice();
     } on Object catch (error) {
-      _log.warning('could not read the choice for ${widget.path}: $error');
+      _log.warning('could not read the choice for ${widget.title}: $error');
       return const ComicChoice();
     }
   }
@@ -258,7 +291,7 @@ final class ComicPaneState extends State<ComicPane> {
     open(
       anchor,
       ComicLookTarget(
-        name: p.basename(widget.path),
+        name: widget.path == null ? widget.title : p.basename(widget.path!),
         choice: _choice,
         hints: comicHintsOf(session.info, sizes),
         recognised: comicRecognisedOf(session.info, sizes),
@@ -385,6 +418,7 @@ final class ComicPaneState extends State<ComicPane> {
               ),
         row: ComicBar(
           path: widget.path,
+          name: widget.name,
           launcher: widget.launcher,
           linkType: widget.linkType,
           onEditLook: widget.onEditLook == null ? null : _editLook,

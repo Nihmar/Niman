@@ -5,6 +5,7 @@ import 'package:meta/meta.dart';
 import 'package:niman/src/opds/opds_acquisition.dart';
 import 'package:niman/src/opds/opds_entry_kind.dart';
 import 'package:niman/src/opds/opds_link.dart';
+import 'package:niman/src/opds/opds_page_stream.dart';
 
 /// One `<entry>`: a publication or a link to another feed.
 @immutable
@@ -25,6 +26,7 @@ final class OpdsEntry {
     this.thumbnail,
     this.navigation,
     this.acquisitions = const [],
+    this.pageStream,
     this.links = const [],
   });
 
@@ -70,6 +72,10 @@ final class OpdsEntry {
 
   /// The acquisition links, in the feed's order.
   final List<OpdsAcquisition> acquisitions;
+
+  /// How its pages can be read from the server one by one, when the catalog
+  /// serves them (#1526): null for a book, or a comic that is only a file.
+  final OpdsPageStream? pageStream;
 
   /// Every link of the entry as the feed wrote it.
   final List<OpdsLink> links;

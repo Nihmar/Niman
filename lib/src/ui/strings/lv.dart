@@ -350,6 +350,13 @@ final class LatvianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalendārs';
   @override
+  String get journalCalendarNewTabTitle => 'Atvērt ierakstus jaunā cilnē';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'No kalendāra atvērts ieraksts iegūst savu cilni, nevis aizņem '
+      'atvērtās piezīmes vietu. Tālrunī visas piezīmes tāpat paliek '
+      'atvērtas.';
+  @override
   String get journalEventTimesTitle => 'Notikumu laiki';
   @override
   String get journalEventTimesSubtitle =>
@@ -1646,6 +1653,8 @@ final class LatvianStrings extends Strings {
   String get editorFindCloseTooltip => 'Aizvērt meklēšanu';
   @override
   String get readerFindListTooltip => 'Visas atbilsmes';
+  @override
+  String get readerContentsFilter => 'Filtrēt nosaukumus';
   @override
   String get editorFindReplaceModeTooltip => 'Aizstāšanas režīms';
   @override
@@ -6534,9 +6543,99 @@ final class LatvianStrings extends Strings {
   @override
   String get shelfReading => 'Lasāmās';
   @override
-  String get shelfGridPending =>
-      'Šeit būs bibliotēkas grāmatas ar vāciņiem, filtriem un kārtošanu. Šī '
-      'daļa vēl tiks pievienota.';
+  String get shelfAll => 'Visas';
+  @override
+  String get shelfFound => 'Atrastās';
+  @override
+  String get shelfUnread => 'Nelasītās';
+  @override
+  String get shelfRead => 'Izlasītās';
+  @override
+  String get shelfComics => 'Komiksi';
+  @override
+  String get shelfKind => 'Formāts';
+  @override
+  String get shelfState => 'Lasīšanas stāvoklis';
+  @override
+  String get shelfRating => 'Vērtējums';
+  @override
+  String get shelfRatingAny => 'Jebkurš vērtējums';
+  @override
+  String get shelfRated => 'Novērtētās';
+  @override
+  String get shelfUnrated => 'Bez vērtējuma';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars zvaigznes vai vairāk';
+  @override
+  String shelfStars(int stars) => '$stars no 5 zvaigznēm';
+  @override
+  String get shelfWithReview => 'Ar recenziju';
+  @override
+  String get shelfWithHighlights => 'Ar izcēlumiem';
+  @override
+  String get shelfOrigin => 'Katalogs';
+  @override
+  String get shelfOriginAny => 'Jebkāda izcelsme';
+  @override
+  String get shelfByHand => 'Pievienotas ar roku';
+  @override
+  String get shelfAuthor => 'Autors';
+  @override
+  String get shelfAuthorAny => 'Jebkurš autors';
+  @override
+  String get shelfSeries => 'Sērija';
+  @override
+  String get shelfSeriesAny => 'Jebkura sērija';
+  @override
+  String get shelfFindName => 'Atrast vārdu';
+  @override
+  String get shelfYourRating => 'Jūsu vērtējums';
+  @override
+  String get shelfRatingHint =>
+      'Pieskarieties izvēlētajai zvaigznei vēlreiz, lai to noņemtu';
+  @override
+  String get shelfReview => 'Atsauksme';
+  @override
+  String get shelfReviewHint => 'Ko jūs par to domājat?';
+  @override
+  String get shelfReviewWhere => 'Glabājas grāmatas anotāciju piezīmes sākumā';
+  @override
+  String shelfReadOn(String date) => 'Izlasīta $date';
+  @override
+  String get shelfMarkRead => 'Atzīmēt kā izlasītu';
+  @override
+  String get shelfMarkUnread => 'Atzīmēt kā neizlasītu';
+  @override
+  String get shelfReadAgain => 'Lasīt vēlreiz no sākuma';
+  @override
+  String get shelfBookDetails => 'Par grāmatu';
+  @override
+  String get shelfVerdictFailed => 'Grāmatas piezīmi neizdevās ierakstīt';
+  @override
+  String get shelfOpenPlace => 'Atvērt vietu';
+  @override
+  String get shelfSearch => 'Meklēt grāmatās';
+  @override
+  String get shelfSearchHint => 'Nosaukums vai autors';
+  @override
+  String get shelfSort => 'Kārtot pēc';
+  @override
+  String get shelfSortLastRead => 'Pēdējā lasīšana';
+  @override
+  String get shelfSortTitle => 'Nosaukums';
+  @override
+  String get shelfSortAdded => 'Pievienošanas datums';
+  @override
+  String get shelfFilters => 'Filtri';
+  @override
+  String get shelfClearFilters => 'Notīrīt filtrus';
+  @override
+  String get shelfNoBooks =>
+      'Grāmatu vēl nav. Šeit parādās bibliotēkas EPUB, PDF un komiksi.';
+  @override
+  String get shelfNoMatch => 'Neviena grāmata neatbilst šiem filtriem.';
+  @override
+  String get shelfLoadFailed => 'Grāmatas neizdevās nolasīt.';
   @override
   String get catalogStorageFull => 'Ierīcē vairs nav vietas.';
   @override
@@ -6555,4 +6654,24 @@ final class LatvianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Grāmatas nonāk šeit, katram autoram sava mape.';
+  @override
+  String get catalogReadOnline => 'Lasīt tiešsaistē';
+  @override
+  String get catalogPageNotPicture => 'Katalogs neatsūtīja attēlu.';
+  @override
+  String get catalogPagesNotListed =>
+      'Katalogs neatsūtīja šī komiksa lappušu sarakstu.';
+  @override
+  String get catalogPublicTitle => 'Publiskie katalogi';
+  @override
+  String get catalogPublicAdded => 'Pievienots';
+  @override
+  String get catalogPublicGutenberg =>
+      'Bezmaksas grāmatas publiskajā īpašumā daudzās valodās';
+  @override
+  String get catalogPublicTextos =>
+      'Bezmaksas literatūras klasika spāņu valodā';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Bezmaksas poļu literatūra un skolas lasāmviela';
 }

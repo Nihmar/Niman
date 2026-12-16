@@ -1,0 +1,281 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:niman/src/reading/book_location.dart';
+import 'package:niman/src/shelf/book/local_book_source.dart';
+import 'package:niman/src/shelf/covers/cover_request.dart';
+import 'package:niman/src/shelf/shelf_book.dart';
+import 'package:niman/src/shelf/shelf_timer.dart';
+import 'package:niman/src/ui/shelf/book/local_book_controller.dart';
+import 'package:niman/src/ui/shelf/book/local_book_head.dart';
+import 'package:niman/src/ui/shelf/book/local_book_marks.dart';
+import 'package:niman/src/ui/shelf/book/local_book_menu.dart';
+import 'package:niman/src/ui/shelf/catalog_breadcrumb.dart';
+import 'package:niman/src/ui/shelf/shelf_back.dart';
+import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/unsaved_notes.dart';
+
+/// A library book's page (#1524, mockups D5 and P3): the cover, what the file
+/// is, whether it is read, the reader's stars and review, and the highlights
+/// and annotations, in one scroll.
+///
+/// The shape follows the width the page is given: from [wideMinWidth] the cover
+/// stands at the start with everything beside it, below it the cover is small
+/// and the stars and buttons take the width. It knows no library: everything
+/// it reads and does comes through its arguments.
+final class LocalBookPage extends StatefulWidget {
+  /// The page of [book], read through [source] and again whenever [changed]
+  /// notifies.
+  ///
+  /// [onOpen] opens the book in the reader and [onReadAgain] at its start;
+  /// [onOpenNote] opens the companion note, given its path, and [onOpenPlace]
+  /// the book at a mark. A name that taps through is an author's when
+  /// [onAuthor] is given. [onClose] is Back, and is called once when the book
+  /// is gone from the library.
+  ///
+  /// A [pushed] page is a route of its own, with an app bar and its Back; one
+  /// that is not stands in the Shelf's column, with a breadcrumb of its own,
+  /// and takes the system's Back through [back] while its tab is the shown
+  /// one.
+  const new({
+    required this.source,
+    required this.book,
+    required this.changed,
+    required this.catalogName,
+    required this.onOpen,
+    required this.onReadAgain,
+    required this.onOpenNote,
+    required this.onOpenPlace,
+    required this.onClose,
+    required this.pushed,
+    this.covers,
+    this.onAuthor,
+    this.back,
+    this.reviewTimer = Timer.new,
+    this.unsaved,
+    this.bookPath,
+    super.key,
+  });
+
+  /// The narrowest page that is wide.
+  static const double wideMinWidth = 720;
+
+  /// What is read of the books, and written to them.
+  final LocalBookSource source;
+
+  /// The book, as the Shelf knows it.
+  final ShelfBook book;
+
+  /// Notifies when the library's books or notes may have changed.
+  final Listenable changed;
+
+  /// Where the covers are asked for.
+  final BookCoverSource? covers;
+
+  /// The name of a catalog; null when it is not known.
+  final String? Function(String catalogId) catalogName;
+
+  /// Opens the book in its reader.
+  final VoidCallback onOpen;
+
+  /// Opens the book at its start.
+  final VoidCallback onReadAgain;
+
+  /// Opens the companion note at the path it is given.
+  final ValueChanged<String> onOpenNote;
+
+  /// Opens the book at a place.
+  final ValueChanged<BookLocation> onOpenPlace;
+
+  /// Shows the books of an author.
+  final ValueChanged<String>? onAuthor;
+
+  /// Goes back; also asked once when the book is gone.
+  final VoidCallback onClose;
+
+  /// Whether the page is a route of its own.
+  final bool pushed;
+
+  /// Where the page offers to take the system's Back, when it is not pushed.
+  final ShelfBack? back;
+
+  /// Waits for the review's write.
+  final ShelfTimer reviewTimer;
+
+  /// What owes the disk text that is not written: the review being typed is
+  /// registered with it under [bookPath], and one left unwritten when the
+  /// page goes is handed over to it. Without it the page writes it itself.
+  final UnsavedTracker? unsaved;
+
+  /// The book's absolute path, the review's identity for [unsaved].
+  final String? bookPath;
+
+  @override
+  State<LocalBookPage> createState() => _LocalBookPageState();
+}
+
+final class _LocalBookPageState extends State<LocalBookPage> {
+  late LocalBookController _controller = _controllerOf(widget);
+  final GlobalKey _reviewKey = GlobalKey();
+  bool _closed = false;
+
+  LocalBookController _controllerOf(LocalBookPage page) => LocalBookController(
+    source: page.source,
+    path: page.book.path,
+    book: page.book,
+    changed: page.changed,
+    onVerdictFailed: _tellFailure,
+  )..addListener(_watch);
+
+  @override
+  void initState() {
+    super.initState();
+    widget.back?.taker = _take;
+  }
+
+  @override
+  void didUpdateWidget(LocalBookPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.back != widget.back) {
+      _release(oldWidget.back);
+      widget.back?.taker = _take;
+    }
+    if (oldWidget.source != widget.source ||
+        oldWidget.changed != widget.changed ||
+        oldWidget.book.path != widget.book.path) {
+      _controller
+        ..removeListener(_watch)
+        ..dispose();
+      _closed = false;
+      _controller = _controllerOf(widget);
+    }
+  }
+
+  @override
+  void dispose() {
+    _release(widget.back);
+    _controller
+      ..removeListener(_watch)
+      ..dispose();
+    super.dispose();
+  }
+
+  void _release(ShelfBack? back) {
+    if (back != null && back.taker == _take) back.taker = null;
+  }
+
+  // A tab that is not the one shown stays mounted under a disabled
+  // [TickerMode]: its page must not hold the Back of the one that is.
+  bool get _shown => TickerMode.valuesOf(context).enabled;
+
+  bool _take() {
+    if (widget.pushed || !_shown) return false;
+    widget.onClose();
+    return true;
+  }
+
+  void _watch() {
+    if (!_controller.isGone || _closed) return;
+    _closed = true;
+    widget.onClose();
+  }
+
+  void _tellFailure() {
+    if (!mounted) return;
+    ScaffoldMessenger.maybeOf(context)
+        ?.showSnackBar(SnackBar(content: Text(AppStrings.shelfVerdictFailed)));
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: _controller,
+    builder: (context, _) => LayoutBuilder(
+      builder: (context, box) {
+        final wide = box.maxWidth >= LocalBookPage.wideMinWidth;
+        final menu = wide ? null : _menu();
+        if (widget.pushed) {
+          return Scaffold(
+            appBar: AppBar(
+              title: Text(AppStrings.shelfInLibrary),
+              actions: [?menu],
+            ),
+            body: SafeArea(top: false, child: _scroll(wide)),
+          );
+        }
+        return PopScope(
+          canPop: !_shown,
+          onPopInvokedWithResult: (didPop, _) {
+            // The shell asks through [LocalBookPage.back] first; this is for
+            // a route with nobody else to ask.
+            if (!didPop && widget.back == null) widget.onClose();
+          },
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: CatalogBreadcrumb(
+                      titles: [
+                        AppStrings.shelfInLibrary,
+                        _controller.book.name,
+                      ],
+                      onBack: widget.onClose,
+                      onGoTo: (_) => widget.onClose(),
+                    ),
+                  ),
+                  ?menu,
+                ],
+              ),
+              Expanded(child: _scroll(wide)),
+            ],
+          ),
+        );
+      },
+    ),
+  );
+
+  Widget _menu() {
+    final c = _controller;
+    final companion = c.annotates ? c.companion : null;
+    return LocalBookMenu(
+      onReadAgain: c.hasPlace ? widget.onReadAgain : null,
+      onOpenNote: companion == null ? null : () => widget.onOpenNote(companion),
+    );
+  }
+
+  Widget _scroll(bool wide) {
+    final c = _controller;
+    return CustomScrollView(
+      key: const Key('local-book-page'),
+      slivers: [
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+          sliver: SliverToBoxAdapter(
+            child: LocalBookHead(
+              controller: c,
+              wide: wide,
+              reviewKey: _reviewKey,
+              covers: widget.covers,
+              catalogName: widget.catalogName,
+              onOpen: widget.onOpen,
+              onReadAgain: widget.onReadAgain,
+              onOpenNote: widget.onOpenNote,
+              onAuthor: widget.onAuthor,
+              timer: widget.reviewTimer,
+              unsaved: widget.unsaved,
+              bookPath: widget.bookPath,
+            ),
+          ),
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+          sliver: LocalBookMarks(
+            marks: c.annotates ? c.marks : const [],
+            indent: wide ? LocalBookHead.coverWidth + LocalBookHead.gap : 0,
+            onOpenPlace: widget.onOpenPlace,
+          ),
+        ),
+      ],
+    );
+  }
+}

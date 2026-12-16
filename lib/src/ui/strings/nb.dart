@@ -354,6 +354,13 @@ final class NorwegianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalender';
   @override
+  String get journalCalendarNewTabTitle => 'Åpne innlegg i en ny fane';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Et innlegg åpnet fra kalenderen får sin egen fane i stedet for å ta '
+      'plassen til det åpne notatet. På en telefon forblir alle notater åpne '
+      'uansett.';
+  @override
   String get journalEventTimesTitle => 'Hendelsestider';
   @override
   String get journalEventTimesSubtitle =>
@@ -1652,6 +1659,8 @@ final class NorwegianStrings extends Strings {
   String get editorFindCloseTooltip => 'Lukk søk';
   @override
   String get readerFindListTooltip => 'Alle treff';
+  @override
+  String get readerContentsFilter => 'Filtrer titler';
   @override
   String get editorFindReplaceModeTooltip => 'Erstatningsmodus';
   @override
@@ -6521,9 +6530,100 @@ final class NorwegianStrings extends Strings {
   @override
   String get shelfReading => 'Under lesing';
   @override
-  String get shelfGridPending =>
-      'Her kommer bibliotekets bøker, med omslag, filtre og sortering. Den '
-      'delen kommer senere.';
+  String get shelfAll => 'Alle';
+  @override
+  String get shelfFound => 'Funnet';
+  @override
+  String get shelfUnread => 'Uleste';
+  @override
+  String get shelfRead => 'Leste';
+  @override
+  String get shelfComics => 'Tegneserier';
+  @override
+  String get shelfKind => 'Format';
+  @override
+  String get shelfState => 'Lesestatus';
+  @override
+  String get shelfRating => 'Vurdering';
+  @override
+  String get shelfRatingAny => 'Enhver vurdering';
+  @override
+  String get shelfRated => 'Vurdert';
+  @override
+  String get shelfUnrated => 'Uten vurdering';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars stjerner eller flere';
+  @override
+  String shelfStars(int stars) => '$stars av 5 stjerner';
+  @override
+  String get shelfWithReview => 'Med anmeldelse';
+  @override
+  String get shelfWithHighlights => 'Med uthevinger';
+  @override
+  String get shelfOrigin => 'Katalog';
+  @override
+  String get shelfOriginAny => 'Enhver opprinnelse';
+  @override
+  String get shelfByHand => 'Lagt til manuelt';
+  @override
+  String get shelfAuthor => 'Forfatter';
+  @override
+  String get shelfAuthorAny => 'Enhver forfatter';
+  @override
+  String get shelfSeries => 'Serie';
+  @override
+  String get shelfSeriesAny => 'Enhver serie';
+  @override
+  String get shelfFindName => 'Finn et navn';
+  @override
+  String get shelfYourRating => 'Din vurdering';
+  @override
+  String get shelfRatingHint =>
+      'Trykk på den valgte stjernen igjen for å fjerne den';
+  @override
+  String get shelfReview => 'Anmeldelse';
+  @override
+  String get shelfReviewHint => 'Hva syntes du om den?';
+  @override
+  String get shelfReviewWhere => 'Lagres øverst i bokens merknadsnotat';
+  @override
+  String shelfReadOn(String date) => 'Lest $date';
+  @override
+  String get shelfMarkRead => 'Merk som lest';
+  @override
+  String get shelfMarkUnread => 'Merk som ulest';
+  @override
+  String get shelfReadAgain => 'Les på nytt fra begynnelsen';
+  @override
+  String get shelfBookDetails => 'Om boken';
+  @override
+  String get shelfVerdictFailed => 'Notatet til boken kunne ikke skrives';
+  @override
+  String get shelfOpenPlace => 'Åpne stedet';
+  @override
+  String get shelfSearch => 'Søk i bøkene';
+  @override
+  String get shelfSearchHint => 'Tittel eller forfatter';
+  @override
+  String get shelfSort => 'Sorter etter';
+  @override
+  String get shelfSortLastRead => 'Sist lest';
+  @override
+  String get shelfSortTitle => 'Tittel';
+  @override
+  String get shelfSortAdded => 'Dato lagt til';
+  @override
+  String get shelfFilters => 'Filtre';
+  @override
+  String get shelfClearFilters => 'Fjern filtre';
+  @override
+  String get shelfNoBooks =>
+      'Ingen bøker ennå. Bibliotekets EPUB-er, PDF-er og tegneserier vises '
+      'her.';
+  @override
+  String get shelfNoMatch => 'Ingen bøker passer til disse filtrene.';
+  @override
+  String get shelfLoadFailed => 'Bøkene kunne ikke leses.';
   @override
   String get catalogStorageFull => 'Det er ikke mer plass på enheten.';
   @override
@@ -6543,4 +6643,23 @@ final class NorwegianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Bøkene legges her, én mappe per forfatter.';
+  @override
+  String get catalogReadOnline => 'Les på nett';
+  @override
+  String get catalogPageNotPicture => 'Katalogen sendte ikke et bilde.';
+  @override
+  String get catalogPagesNotListed =>
+      'Katalogen sendte ikke listen over sidene i denne tegneserien.';
+  @override
+  String get catalogPublicTitle => 'Offentlige kataloger';
+  @override
+  String get catalogPublicAdded => 'Lagt til';
+  @override
+  String get catalogPublicGutenberg =>
+      'Gratis bøker uten opphavsrett, på mange språk';
+  @override
+  String get catalogPublicTextos => 'Gratis litterære klassikere på spansk';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Gratis polsk litteratur og skolelektyre';
 }

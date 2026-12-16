@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/ui/journal/settings_journal.dart';
+import 'package:niman/src/ui/settings_keys.dart';
+import 'package:niman/src/ui/settings_tab.dart';
 import 'package:niman/src/ui/strings.dart';
 
 import '../fakes/fake_library_session.dart';
@@ -109,6 +111,56 @@ void main() {
     await tester.tap(find.byKey(const Key('journal-template-none')));
     await tester.pumpAndSettle();
     expect((await session.journal).template, isNull);
+  });
+
+  testWidgets('the calendar opens entries in a new tab when switched on', (
+    tester,
+  ) async {
+    await pump(tester);
+    final title = find.text(AppStrings.journalCalendarNewTabTitle);
+    await tester.tap(title);
+    await tester.pumpAndSettle();
+    expect(await session.journal, const JournalSettings(calendarNewTab: true));
+
+    await tester.tap(title);
+    await tester.pumpAndSettle();
+    expect(await session.journal, const JournalSettings());
+  });
+
+  testWidgets('the settings search finds the new-tab switch and its state', (
+    tester,
+  ) async {
+    await session.setJournal(const JournalSettings(calendarNewTab: true));
+    tester.view.physicalSize = const Size(1200, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: SettingsTab(controller: session)),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const Key('settings-search-field')),
+      AppStrings.journalCalendarNewTabTitle,
+    );
+    // The search waits out a typing pause.
+    await tester.pump(const Duration(milliseconds: 250));
+    await tester.pumpAndSettle();
+    final found = find.byKey(
+      const Key('settings-search-journal-calendar-new-tab-setting'),
+    );
+    expect(
+      find.descendant(
+        of: found,
+        matching: find.textContaining(AppStrings.settingsToggleOn),
+      ),
+      findsOne,
+    );
+    await tester.tap(found);
+    await tester.pumpAndSettle();
+    expect(find.byType(SettingsJournalScreen), findsOne);
+    expect(find.byKey(SettingsKeys.journalCalendarNewTab), findsOne);
   });
 
   testWidgets('event times are read as written, or as a clock', (tester) async {

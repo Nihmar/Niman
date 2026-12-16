@@ -357,6 +357,13 @@ final class BosnianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalendar';
   @override
+  String get journalCalendarNewTabTitle => 'Otvaraj unose u novoj kartici';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Unos otvoren iz kalendara dobija vlastitu karticu umjesto da '
+      'zauzme mjesto otvorene bilješke. Na telefonu sve bilješke ionako '
+      'ostaju otvorene.';
+  @override
   String get journalEventTimesTitle => 'Vremena događaja';
   @override
   String get journalEventTimesSubtitle =>
@@ -1714,6 +1721,8 @@ final class BosnianStrings extends Strings {
   String get editorFindCloseTooltip => 'Zatvori pretragu';
   @override
   String get readerFindListTooltip => 'Sva podudaranja';
+  @override
+  String get readerContentsFilter => 'Filtriraj naslove';
   @override
   String get editorFindReplaceModeTooltip => 'Način zamjene';
   @override
@@ -6616,9 +6625,101 @@ final class BosnianStrings extends Strings {
   @override
   String get shelfReading => 'U čitanju';
   @override
-  String get shelfGridPending =>
-      'Ovdje će biti knjige iz biblioteke, s koricama, filterima i '
-      'sortiranjem. Taj dio tek dolazi.';
+  String get shelfAll => 'Sve';
+  @override
+  String get shelfFound => 'Pronađene';
+  @override
+  String get shelfUnread => 'Nepročitane';
+  @override
+  String get shelfRead => 'Pročitane';
+  @override
+  String get shelfComics => 'Stripovi';
+  @override
+  String get shelfKind => 'Format';
+  @override
+  String get shelfState => 'Stanje čitanja';
+  @override
+  String get shelfRating => 'Ocjena';
+  @override
+  String get shelfRatingAny => 'Bilo koja ocjena';
+  @override
+  String get shelfRated => 'Ocijenjene';
+  @override
+  String get shelfUnrated => 'Bez ocjene';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars zvjezdice ili više';
+  @override
+  String shelfStars(int stars) => '$stars od 5 zvjezdica';
+  @override
+  String get shelfWithReview => 'S recenzijom';
+  @override
+  String get shelfWithHighlights => 'S istaknutim dijelovima';
+  @override
+  String get shelfOrigin => 'Katalog';
+  @override
+  String get shelfOriginAny => 'Bilo koje porijeklo';
+  @override
+  String get shelfByHand => 'Dodane ručno';
+  @override
+  String get shelfAuthor => 'Autor';
+  @override
+  String get shelfAuthorAny => 'Bilo koji autor';
+  @override
+  String get shelfSeries => 'Serija';
+  @override
+  String get shelfSeriesAny => 'Bilo koja serija';
+  @override
+  String get shelfFindName => 'Pronađi ime';
+  @override
+  String get shelfYourRating => 'Vaša ocjena';
+  @override
+  String get shelfRatingHint =>
+      'Ponovo dodirnite odabranu zvjezdicu da uklonite ocjenu';
+  @override
+  String get shelfReview => 'Recenzija';
+  @override
+  String get shelfReviewHint => 'Šta mislite o njoj?';
+  @override
+  String get shelfReviewWhere =>
+      'Čuva se na početku bilješke s anotacijama knjige';
+  @override
+  String shelfReadOn(String date) => 'Pročitano $date';
+  @override
+  String get shelfMarkRead => 'Označi kao pročitano';
+  @override
+  String get shelfMarkUnread => 'Označi kao nepročitano';
+  @override
+  String get shelfReadAgain => 'Čitaj ponovo od početka';
+  @override
+  String get shelfBookDetails => 'O knjizi';
+  @override
+  String get shelfVerdictFailed => 'Bilješka knjige nije mogla biti zapisana';
+  @override
+  String get shelfOpenPlace => 'Otvori mjesto';
+  @override
+  String get shelfSearch => 'Pretraga knjiga';
+  @override
+  String get shelfSearchHint => 'Naslov ili autor';
+  @override
+  String get shelfSort => 'Poredaj po';
+  @override
+  String get shelfSortLastRead => 'Zadnje čitanje';
+  @override
+  String get shelfSortTitle => 'Naslov';
+  @override
+  String get shelfSortAdded => 'Datum dodavanja';
+  @override
+  String get shelfFilters => 'Filteri';
+  @override
+  String get shelfClearFilters => 'Ukloni filtere';
+  @override
+  String get shelfNoBooks =>
+      'Još nema knjiga. Ovdje se pojavljuju EPUB-ovi, PDF-ovi i stripovi iz '
+      'biblioteke.';
+  @override
+  String get shelfNoMatch => 'Nijedna knjiga ne odgovara ovim filterima.';
+  @override
+  String get shelfLoadFailed => 'Knjige nije bilo moguće pročitati.';
   @override
   String get catalogStorageFull => 'Na uređaju nema više slobodnog prostora.';
   @override
@@ -6637,4 +6738,24 @@ final class BosnianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Knjige idu ovdje, jedna mapa po autoru.';
+  @override
+  String get catalogReadOnline => 'Čitaj na mreži';
+  @override
+  String get catalogPageNotPicture => 'Katalog nije poslao sliku.';
+  @override
+  String get catalogPagesNotListed =>
+      'Katalog nije poslao popis stranica ovog stripa.';
+  @override
+  String get catalogPublicTitle => 'Javni katalozi';
+  @override
+  String get catalogPublicAdded => 'Dodano';
+  @override
+  String get catalogPublicGutenberg =>
+      'Besplatne knjige u javnom vlasništvu, na mnogim jezicima';
+  @override
+  String get catalogPublicTextos =>
+      'Besplatna klasična književnost na španskom';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Besplatna poljska književnost i školska lektira';
 }

@@ -356,6 +356,13 @@ final class SerbianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Календар';
   @override
+  String get journalCalendarNewTabTitle => 'Отварај уносе у новој картици';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Унос отворен из календара добија своју картицу уместо да заузме '
+      'место отворене белешке. На телефону све белешке ионако остају '
+      'отворене.';
+  @override
   String get journalEventTimesTitle => 'Времена догађаја';
   @override
   String get journalEventTimesSubtitle =>
@@ -1711,6 +1718,8 @@ final class SerbianStrings extends Strings {
   String get editorFindCloseTooltip => 'Затвори претрагу';
   @override
   String get readerFindListTooltip => 'Сва поклапања';
+  @override
+  String get readerContentsFilter => 'Филтрирај наслове';
   @override
   String get editorFindReplaceModeTooltip => 'Начин замене';
   @override
@@ -6608,9 +6617,100 @@ final class SerbianStrings extends Strings {
   @override
   String get shelfReading => 'У читању';
   @override
-  String get shelfGridPending =>
-      'Овде ће бити књиге из библиотеке, са корицама, филтерима и сортирањем. '
-      'Тај део тек долази.';
+  String get shelfAll => 'Све';
+  @override
+  String get shelfFound => 'Пронађене';
+  @override
+  String get shelfUnread => 'Непрочитане';
+  @override
+  String get shelfRead => 'Прочитане';
+  @override
+  String get shelfComics => 'Стрипови';
+  @override
+  String get shelfKind => 'Формат';
+  @override
+  String get shelfState => 'Стање читања';
+  @override
+  String get shelfRating => 'Оцена';
+  @override
+  String get shelfRatingAny => 'Било која оцена';
+  @override
+  String get shelfRated => 'Оцењене';
+  @override
+  String get shelfUnrated => 'Без оцене';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars звездице или више';
+  @override
+  String shelfStars(int stars) => '$stars од 5 звездица';
+  @override
+  String get shelfWithReview => 'Са рецензијом';
+  @override
+  String get shelfWithHighlights => 'Са истакнутим деловима';
+  @override
+  String get shelfOrigin => 'Каталог';
+  @override
+  String get shelfOriginAny => 'Било које порекло';
+  @override
+  String get shelfByHand => 'Додате ручно';
+  @override
+  String get shelfAuthor => 'Аутор';
+  @override
+  String get shelfAuthorAny => 'Било који аутор';
+  @override
+  String get shelfSeries => 'Серија';
+  @override
+  String get shelfSeriesAny => 'Било која серија';
+  @override
+  String get shelfFindName => 'Пронађи име';
+  @override
+  String get shelfYourRating => 'Ваша оцена';
+  @override
+  String get shelfRatingHint =>
+      'Поново додирните изабрану звездицу да бисте је уклонили';
+  @override
+  String get shelfReview => 'Рецензија';
+  @override
+  String get shelfReviewHint => 'Шта мислите о њој?';
+  @override
+  String get shelfReviewWhere =>
+      'Чува се на почетку белешке са анотацијама књиге';
+  @override
+  String shelfReadOn(String date) => 'Прочитано $date';
+  @override
+  String get shelfMarkRead => 'Означи као прочитано';
+  @override
+  String get shelfMarkUnread => 'Означи као непрочитано';
+  @override
+  String get shelfReadAgain => 'Читај поново од почетка';
+  @override
+  String get shelfBookDetails => 'О књизи';
+  @override
+  String get shelfVerdictFailed => 'Белешка књиге није могла да се запише';
+  @override
+  String get shelfOpenPlace => 'Отвори место';
+  @override
+  String get shelfSearch => 'Претрага књига';
+  @override
+  String get shelfSearchHint => 'Наслов или аутор';
+  @override
+  String get shelfSort => 'Поређај по';
+  @override
+  String get shelfSortLastRead => 'Последње читање';
+  @override
+  String get shelfSortTitle => 'Наслов';
+  @override
+  String get shelfSortAdded => 'Датум додавања';
+  @override
+  String get shelfFilters => 'Филтери';
+  @override
+  String get shelfClearFilters => 'Уклони филтере';
+  @override
+  String get shelfNoBooks =>
+      'Још нема књига. Овде се појављују EPUB, PDF и стрипови из библиотеке.';
+  @override
+  String get shelfNoMatch => 'Ниједна књига не одговара овим филтерима.';
+  @override
+  String get shelfLoadFailed => 'Књиге није било могуће прочитати.';
   @override
   String get catalogStorageFull => 'На уређају нема више слободног простора.';
   @override
@@ -6630,4 +6730,23 @@ final class SerbianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Књиге иду овде, једна фасцикла по аутору.';
+  @override
+  String get catalogReadOnline => 'Читај на мрежи';
+  @override
+  String get catalogPageNotPicture => 'Каталог није послао слику.';
+  @override
+  String get catalogPagesNotListed =>
+      'Каталог није послао списак страница овог стрипа.';
+  @override
+  String get catalogPublicTitle => 'Јавни каталози';
+  @override
+  String get catalogPublicAdded => 'Додато';
+  @override
+  String get catalogPublicGutenberg =>
+      'Бесплатне књиге у јавном власништву, на многим језицима';
+  @override
+  String get catalogPublicTextos => 'Бесплатна класична књижевност на шпанском';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Бесплатна пољска књижевност и школска лектира';
 }

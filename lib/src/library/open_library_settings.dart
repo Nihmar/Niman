@@ -13,6 +13,7 @@ import 'package:niman/src/core/welcome.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
 import 'package:niman/src/opds/library_books.dart';
+import 'package:niman/src/shelf/library_shelf.dart';
 import 'package:path/path.dart' as p;
 
 /// The open library's `.niman/settings.json` (T-ML-10): its reader, the
@@ -42,6 +43,7 @@ final class OpenLibrarySettings {
 
   CatalogService? _catalogs;
   LibraryBooks? _books;
+  LibraryShelf? _shelf;
 
   /// The open library's catalogs (#1520), over the one reader of its
   /// settings; null while none is open.
@@ -51,6 +53,10 @@ final class OpenLibrarySettings {
   /// beside its catalogs; null while none is open. Nothing is read until
   /// they are used.
   LibraryBooks? get books => _books;
+
+  /// The open library's books as the Shelf shows them (#1522), over its
+  /// index; null while none is open. Nothing is read until the Shelf asks.
+  LibraryShelf? get shelf => _shelf;
 
   /// The open library's settings, or the shipped defaults while none is
   /// open (T-ML-10).
@@ -77,12 +83,14 @@ final class OpenLibrarySettings {
 
   /// Reads the settings of the library at [abs] from here on, and returns
   /// their reader; [opening] is false for a rebuild of the index, which is
-  /// not an open.
+  /// not an open. [shelf] is the library's index for the books of the
+  /// Shelf (#1522); without it the library has none.
   Future<LibraryConfigRepo> attach(
     String abs,
     AppDatabase appDb, {
     required bool opening,
     Future<void> Function(String root, List<String> files) wrote = _told,
+    ShelfIndex? shelf,
   }) async {
     // Whether this open is a library being created: a folder with no
     // settings file, asked before the seed below can write one (#1109). A
@@ -117,6 +125,15 @@ final class OpenLibrarySettings {
     // A rebuild of the index attaches again over a new reader: what was made
     // over the old one goes (its downloads are cancelled).
     _books?.dispose();
+    _shelf?.dispose();
+    _shelf = shelf == null
+        ? null
+        : LibraryShelf(
+            root: abs,
+            db: shelf.index,
+            beside: shelf.beside,
+            indexChanges: shelf.changes,
+          );
     _catalogs?.close();
     final catalogs = _catalogs = CatalogService(
       libraryPath: abs,
@@ -131,12 +148,22 @@ final class OpenLibrarySettings {
     return config;
   }
 
+  /// Hands [changes], the library-relative paths the sync writes here, to what
+  /// keeps the books' origins and what shows them.
+  void followSync(Stream<Set<String>> changes) {
+    _books?.followSync(changes);
+    _shelf?.followSync(changes);
+  }
+
   /// Drops the library's settings: nothing is open.
   void detach() {
     _configRepo = null;
     // The downloads still running are cancelled, and leave nothing behind.
     _books?.dispose();
     _books = null;
+    // Reading stops here, before the library's index closes.
+    _shelf?.dispose();
+    _shelf = null;
     _catalogs?.close();
     _catalogs = null;
     // Nothing is open: every feature reads as on until a library says

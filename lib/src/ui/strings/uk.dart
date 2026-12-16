@@ -354,6 +354,13 @@ final class UkrainianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Календар';
   @override
+  String get journalCalendarNewTabTitle => 'Відкривати записи в новій вкладці';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Запис, відкритий із календаря, отримує власну вкладку, а не '
+      'займає місце відкритої нотатки. На телефоні всі нотатки й так '
+      'залишаються відкритими.';
+  @override
   String get journalEventTimesTitle => 'Час подій';
   @override
   String get journalEventTimesSubtitle =>
@@ -1717,6 +1724,8 @@ final class UkrainianStrings extends Strings {
   String get editorFindCloseTooltip => 'Закрити пошук';
   @override
   String get readerFindListTooltip => 'Усі збіги';
+  @override
+  String get readerContentsFilter => 'Фільтр заголовків';
   @override
   String get editorFindReplaceModeTooltip => 'Режим заміни';
   @override
@@ -6651,9 +6660,100 @@ final class UkrainianStrings extends Strings {
   @override
   String get shelfReading => 'Читаю';
   @override
-  String get shelfGridPending =>
-      "Тут з'являться книги бібліотеки з обкладинками, фільтрами та "
-      'сортуванням. Ця частина ще попереду.';
+  String get shelfAll => 'Усі';
+  @override
+  String get shelfFound => 'Знайдені';
+  @override
+  String get shelfUnread => 'Непрочитані';
+  @override
+  String get shelfRead => 'Прочитані';
+  @override
+  String get shelfComics => 'Комікси';
+  @override
+  String get shelfKind => 'Формат';
+  @override
+  String get shelfState => 'Стан читання';
+  @override
+  String get shelfRating => 'Оцінка';
+  @override
+  String get shelfRatingAny => 'Будь-яка оцінка';
+  @override
+  String get shelfRated => 'З оцінкою';
+  @override
+  String get shelfUnrated => 'Без оцінки';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars зірки і більше';
+  @override
+  String shelfStars(int stars) => '$stars із 5 зірок';
+  @override
+  String get shelfWithReview => 'З відгуком';
+  @override
+  String get shelfWithHighlights => 'З виділеннями';
+  @override
+  String get shelfOrigin => 'Каталог';
+  @override
+  String get shelfOriginAny => 'Будь-яке джерело';
+  @override
+  String get shelfByHand => 'Додані вручну';
+  @override
+  String get shelfAuthor => 'Автор';
+  @override
+  String get shelfAuthorAny => 'Будь-який автор';
+  @override
+  String get shelfSeries => 'Серія';
+  @override
+  String get shelfSeriesAny => 'Будь-яка серія';
+  @override
+  String get shelfFindName => 'Знайти за іменем';
+  @override
+  String get shelfYourRating => 'Ваша оцінка';
+  @override
+  String get shelfRatingHint =>
+      'Торкніться вибраної зірки ще раз, щоб прибрати оцінку';
+  @override
+  String get shelfReview => 'Відгук';
+  @override
+  String get shelfReviewHint => 'Що ви про неї думаєте?';
+  @override
+  String get shelfReviewWhere =>
+      'Зберігається на початку нотатки з анотаціями книги';
+  @override
+  String shelfReadOn(String date) => 'Прочитано $date';
+  @override
+  String get shelfMarkRead => 'Позначити прочитаною';
+  @override
+  String get shelfMarkUnread => 'Позначити непрочитаною';
+  @override
+  String get shelfReadAgain => 'Читати знову з початку';
+  @override
+  String get shelfBookDetails => 'Про книгу';
+  @override
+  String get shelfVerdictFailed => 'Не вдалося записати нотатку книги';
+  @override
+  String get shelfOpenPlace => 'Відкрити місце';
+  @override
+  String get shelfSearch => 'Пошук по книгах';
+  @override
+  String get shelfSearchHint => 'Назва або автор';
+  @override
+  String get shelfSort => 'Сортувати за';
+  @override
+  String get shelfSortLastRead => 'Останнє читання';
+  @override
+  String get shelfSortTitle => 'Назва';
+  @override
+  String get shelfSortAdded => 'Дата додавання';
+  @override
+  String get shelfFilters => 'Фільтри';
+  @override
+  String get shelfClearFilters => 'Скинути фільтри';
+  @override
+  String get shelfNoBooks =>
+      'Книг ще немає. Тут відображаються EPUB, PDF і комікси з бібліотеки.';
+  @override
+  String get shelfNoMatch => 'Жодна книга не відповідає цим фільтрам.';
+  @override
+  String get shelfLoadFailed => 'Не вдалося прочитати книги.';
   @override
   String get catalogStorageFull => 'На пристрої не лишилося місця.';
   @override
@@ -6672,4 +6772,24 @@ final class UkrainianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Книги потрапляють сюди, по одній теці на автора.';
+  @override
+  String get catalogReadOnline => 'Читати онлайн';
+  @override
+  String get catalogPageNotPicture => 'Каталог не надіслав зображення.';
+  @override
+  String get catalogPagesNotListed =>
+      'Каталог не надіслав список сторінок цього коміксу.';
+  @override
+  String get catalogPublicTitle => 'Публічні каталоги';
+  @override
+  String get catalogPublicAdded => 'Додано';
+  @override
+  String get catalogPublicGutenberg =>
+      'Безкоштовні книжки у суспільному надбанні, багатьма мовами';
+  @override
+  String get catalogPublicTextos =>
+      'Безкоштовна класична література іспанською';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Безкоштовна польська література та шкільна лектура';
 }

@@ -35,8 +35,9 @@ import 'package:niman/src/markdown/render/scroll_anchor.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Where the reader is, as the line shows it: the chapter's title and the
-/// measures.
-typedef EpubProgressHere = ({String title, EpubProgressAt at});
+/// measures, and the contents entry it is under, by its index (-1 before the
+/// first).
+typedef EpubProgressHere = ({String title, EpubProgressAt at, int entry});
 
 /// Where the reader of [document] is, its [progress] measured with the
 /// top of the view at [top], or at the book's end when [atEnd].
@@ -54,6 +55,7 @@ EpubProgressHere epubProgressHere(
         ? AppStrings.convertChapterName.replaceAll('{n}', '${at.chapter}')
         : document.contents[entry].title,
     at: at,
+    entry: entry,
   );
 }
 

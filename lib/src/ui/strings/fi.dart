@@ -353,6 +353,14 @@ final class FinnishStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalenteri';
   @override
+  String get journalCalendarNewTabTitle =>
+      'Avaa merkinnät uudessa välilehdessä';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Kalenterista avattu merkintä saa oman välilehden eikä korvaa '
+      'avointa muistiinpanoa. Puhelimessa kaikki muistiinpanot pysyvät '
+      'joka tapauksessa auki.';
+  @override
   String get journalEventTimesTitle => 'Tapahtumien ajat';
   @override
   String get journalEventTimesSubtitle =>
@@ -1667,6 +1675,8 @@ final class FinnishStrings extends Strings {
   String get editorFindCloseTooltip => 'Sulje haku';
   @override
   String get readerFindListTooltip => 'Kaikki osumat';
+  @override
+  String get readerContentsFilter => 'Suodata otsikoita';
   @override
   String get editorFindReplaceModeTooltip => 'Korvaustila';
   @override
@@ -6585,9 +6595,102 @@ final class FinnishStrings extends Strings {
   @override
   String get shelfReading => 'Luettavana';
   @override
-  String get shelfGridPending =>
-      'Tähän tulevat kirjaston kirjat kansineen, suodattimineen ja '
-      'lajitteluineen. Tämä osa on vielä tulossa.';
+  String get shelfAll => 'Kaikki';
+  @override
+  String get shelfFound => 'Löydetyt';
+  @override
+  String get shelfUnread => 'Lukemattomat';
+  @override
+  String get shelfRead => 'Luetut';
+  @override
+  String get shelfComics => 'Sarjakuvat';
+  @override
+  String get shelfKind => 'Muoto';
+  @override
+  String get shelfState => 'Lukutila';
+  @override
+  String get shelfRating => 'Arvosana';
+  @override
+  String get shelfRatingAny => 'Mikä tahansa arvosana';
+  @override
+  String get shelfRated => 'Arvosanalla';
+  @override
+  String get shelfUnrated => 'Ilman arvosanaa';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars tähteä tai enemmän';
+  @override
+  String shelfStars(int stars) =>
+      stars == 1 ? '1 tähti viidestä' : '$stars tähteä viidestä';
+  @override
+  String get shelfWithReview => 'Arvostelulla';
+  @override
+  String get shelfWithHighlights => 'Korostuksilla';
+  @override
+  String get shelfOrigin => 'Luettelo';
+  @override
+  String get shelfOriginAny => 'Mikä tahansa alkuperä';
+  @override
+  String get shelfByHand => 'Lisätty käsin';
+  @override
+  String get shelfAuthor => 'Kirjoittaja';
+  @override
+  String get shelfAuthorAny => 'Kuka tahansa kirjoittaja';
+  @override
+  String get shelfSeries => 'Sarja';
+  @override
+  String get shelfSeriesAny => 'Mikä tahansa sarja';
+  @override
+  String get shelfFindName => 'Etsi nimeä';
+  @override
+  String get shelfYourRating => 'Arviosi';
+  @override
+  String get shelfRatingHint =>
+      'Poista arvio napauttamalla valittua tähteä uudelleen';
+  @override
+  String get shelfReview => 'Arvostelu';
+  @override
+  String get shelfReviewHint => 'Mitä pidit siitä?';
+  @override
+  String get shelfReviewWhere =>
+      'Säilytetään kirjan merkintämuistiinpanon alussa';
+  @override
+  String shelfReadOn(String date) => 'Luettu $date';
+  @override
+  String get shelfMarkRead => 'Merkitse luetuksi';
+  @override
+  String get shelfMarkUnread => 'Merkitse lukemattomaksi';
+  @override
+  String get shelfReadAgain => 'Lue uudelleen alusta';
+  @override
+  String get shelfBookDetails => 'Tietoja kirjasta';
+  @override
+  String get shelfVerdictFailed => 'Kirjan muistiinpanoa ei voitu kirjoittaa';
+  @override
+  String get shelfOpenPlace => 'Avaa kohta';
+  @override
+  String get shelfSearch => 'Hae kirjoista';
+  @override
+  String get shelfSearchHint => 'Nimeke tai kirjoittaja';
+  @override
+  String get shelfSort => 'Lajitteluperuste';
+  @override
+  String get shelfSortLastRead => 'Viimeksi luettu';
+  @override
+  String get shelfSortTitle => 'Nimeke';
+  @override
+  String get shelfSortAdded => 'Lisäyspäivä';
+  @override
+  String get shelfFilters => 'Suodattimet';
+  @override
+  String get shelfClearFilters => 'Tyhjennä suodattimet';
+  @override
+  String get shelfNoBooks =>
+      'Kirjoja ei vielä ole. Kirjaston EPUB-, PDF- ja sarjakuvatiedostot '
+      'näkyvät tässä.';
+  @override
+  String get shelfNoMatch => 'Mikään kirja ei vastaa näitä suodattimia.';
+  @override
+  String get shelfLoadFailed => 'Kirjoja ei voitu lukea.';
   @override
   String get catalogStorageFull => 'Laitteessa ei ole enää tilaa.';
   @override
@@ -6606,4 +6709,24 @@ final class FinnishStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Kirjat tallennetaan tänne, yksi kansio kirjoittajaa kohden.';
+  @override
+  String get catalogReadOnline => 'Lue verkossa';
+  @override
+  String get catalogPageNotPicture => 'Luettelo ei lähettänyt kuvaa.';
+  @override
+  String get catalogPagesNotListed =>
+      'Luettelo ei lähettänyt tämän sarjakuvan sivulistaa.';
+  @override
+  String get catalogPublicTitle => 'Julkiset luettelot';
+  @override
+  String get catalogPublicAdded => 'Lisätty';
+  @override
+  String get catalogPublicGutenberg =>
+      'Ilmaisia tekijänoikeusvapaita kirjoja monilla kielillä';
+  @override
+  String get catalogPublicTextos =>
+      'Ilmaisia kirjallisuuden klassikoita espanjaksi';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Ilmaista puolalaista kirjallisuutta ja koulun lukemistoa';
 }

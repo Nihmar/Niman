@@ -285,20 +285,31 @@ DirListing _listOne(String root, String abs, List<String> pending) {
 /// whole run and closes it in a `finally`, so an exception in the middle of
 /// a reconciliation cannot leave the isolate walking behind it.
 final class DirWalker {
-  new _(this._messages, this._events, this._isolate, this._root, this._ticket);
+  new _(
+    this._messages,
+    this._events,
+    this._isolate,
+    this._root,
+    this._ticket,
+    this._open,
+  );
 
   final ReceivePort _messages;
   final StreamIterator<Object?> _events;
   final Isolate _isolate;
   final String _root;
   final int _ticket;
+  final Set<DirWalker>? _open;
 
   SendPort? _requests;
   bool _finished = false;
   bool _portsClosed = false;
 
   /// Spawns the walk isolate for [root] and waits for it to be ready.
-  static Future<DirWalker> start(String root) async {
+  ///
+  /// The walk is in [open] until it is closed, for whoever may have to close
+  /// it from outside: [next] then answers null.
+  static Future<DirWalker> start(String root, {Set<DirWalker>? open}) async {
     final messages = ReceivePort();
     final isolate = await Isolate.spawn<(String, SendPort)>(
       walkDirectories,
@@ -312,6 +323,7 @@ final class DirWalker {
       isolate,
       root,
       IsolateGauge.begin('walk "$root"'),
+      open,
     );
     try {
       walker._requests = await walker._ready();
@@ -319,6 +331,7 @@ final class DirWalker {
       await walker.close();
       rethrow;
     }
+    open?.add(walker);
     return walker;
   }
 
@@ -356,6 +369,7 @@ final class DirWalker {
   /// Stops the walk and its isolate. Safe to call more than once, and after
   /// a walk that reached its end on its own.
   Future<void> close({Object? error}) async {
+    _open?.remove(this);
     if (!_finished) {
       _finished = true;
       _isolate.kill(priority: Isolate.immediate);

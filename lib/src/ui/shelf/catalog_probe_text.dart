@@ -78,6 +78,12 @@ CatalogProbeText catalogProbeText(CatalogProbeResult result) =>
 /// [failure] in plain words (#1521), in the shape the Add catalog dialog's
 /// probe uses.
 CatalogProbeText catalogFailureText(OpdsFailure failure) => switch (failure) {
+  OpdsAuthFailure(unsupportedSignIn: true) => (
+    icon: Icons.lock_outline,
+    ok: false,
+    message: AppStrings.catalogNotOpds,
+    detail: CatalogNotOpds.unsupportedSignIn,
+  ),
   OpdsAuthFailure(:final credentialsSent) => (
     icon: Icons.lock_outline,
     ok: false,

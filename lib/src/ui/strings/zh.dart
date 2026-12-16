@@ -327,6 +327,11 @@ final class ChineseStrings extends Strings {
   @override
   String get journalCalendarTitle => '日历';
   @override
+  String get journalCalendarNewTabTitle => '在新标签页中打开条目';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      '从日历打开的条目会使用自己的标签页，而不是取代当前打开的笔记。在手机上，所有笔记本来就会保持打开。';
+  @override
   String get journalEventTimesTitle => '事件时间';
   @override
   String get journalEventTimesSubtitle => '按文件中所写，或按你所在时区的时钟';
@@ -1506,6 +1511,8 @@ final class ChineseStrings extends Strings {
   String get editorFindCloseTooltip => '关闭查找';
   @override
   String get readerFindListTooltip => '所有匹配项';
+  @override
+  String get readerContentsFilter => '筛选标题';
   @override
   String get editorFindReplaceModeTooltip => '替换模式';
   @override
@@ -5877,7 +5884,97 @@ final class ChineseStrings extends Strings {
   @override
   String get shelfReading => '在读';
   @override
-  String get shelfGridPending => '资料库中的书将在此列出,带封面、筛选和排序。这部分尚未推出。';
+  String get shelfAll => '全部';
+  @override
+  String get shelfFound => '已找到';
+  @override
+  String get shelfUnread => '未读';
+  @override
+  String get shelfRead => '已读';
+  @override
+  String get shelfComics => '漫画';
+  @override
+  String get shelfKind => '格式';
+  @override
+  String get shelfState => '阅读状态';
+  @override
+  String get shelfRating => '评分';
+  @override
+  String get shelfRatingAny => '任意评分';
+  @override
+  String get shelfRated => '已评分';
+  @override
+  String get shelfUnrated => '未评分';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars 星及以上';
+  @override
+  String shelfStars(int stars) => '5 星中的 $stars 星';
+  @override
+  String get shelfWithReview => '有书评';
+  @override
+  String get shelfWithHighlights => '有高亮';
+  @override
+  String get shelfOrigin => '目录';
+  @override
+  String get shelfOriginAny => '任意来源';
+  @override
+  String get shelfByHand => '手动添加';
+  @override
+  String get shelfAuthor => '作者';
+  @override
+  String get shelfAuthorAny => '任意作者';
+  @override
+  String get shelfSeries => '系列';
+  @override
+  String get shelfSeriesAny => '任意系列';
+  @override
+  String get shelfFindName => '查找名称';
+  @override
+  String get shelfYourRating => '你的评分';
+  @override
+  String get shelfRatingHint => '再次点按所选的星即可清除评分';
+  @override
+  String get shelfReview => '书评';
+  @override
+  String get shelfReviewHint => '你觉得怎么样？';
+  @override
+  String get shelfReviewWhere => '保存在本书批注笔记的开头';
+  @override
+  String shelfReadOn(String date) => '读完于 $date';
+  @override
+  String get shelfMarkRead => '标记为已读';
+  @override
+  String get shelfMarkUnread => '标记为未读';
+  @override
+  String get shelfReadAgain => '从头重读';
+  @override
+  String get shelfBookDetails => '关于本书';
+  @override
+  String get shelfVerdictFailed => '无法写入本书的笔记';
+  @override
+  String get shelfOpenPlace => '打开该处';
+  @override
+  String get shelfSearch => '搜索书籍';
+  @override
+  String get shelfSearchHint => '书名或作者';
+  @override
+  String get shelfSort => '排序方式';
+  @override
+  String get shelfSortLastRead => '最近阅读';
+  @override
+  String get shelfSortTitle => '书名';
+  @override
+  String get shelfSortAdded => '添加日期';
+  @override
+  String get shelfFilters => '筛选';
+  @override
+  String get shelfClearFilters => '清除筛选';
+  @override
+  String get shelfNoBooks => '还没有书籍。资料库中的 EPUB、PDF 和漫画会显示在这里。';
+  @override
+  String get shelfNoMatch => '没有符合这些筛选条件的书籍。';
+  @override
+  String get shelfLoadFailed => '无法读取这些书籍。';
   @override
   String get catalogStorageFull => '设备上没有剩余空间了。';
   @override
@@ -5895,4 +5992,20 @@ final class ChineseStrings extends Strings {
   String get catalogDownloadFolderTitle => '下载文件夹';
   @override
   String get catalogDownloadFolderHint => '书会放在这里,每位作者一个文件夹。';
+  @override
+  String get catalogReadOnline => '在线阅读';
+  @override
+  String get catalogPageNotPicture => '目录没有发来图片。';
+  @override
+  String get catalogPagesNotListed => '目录没有发来这本漫画的页面列表。';
+  @override
+  String get catalogPublicTitle => '公共目录';
+  @override
+  String get catalogPublicAdded => '已添加';
+  @override
+  String get catalogPublicGutenberg => '公共领域的免费图书,多种语言';
+  @override
+  String get catalogPublicTextos => '免费的西班牙语文学经典';
+  @override
+  String get catalogPublicWolneLektury => '免费的波兰语文学与学校读物';
 }

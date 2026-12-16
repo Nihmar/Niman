@@ -457,8 +457,9 @@ final class LibraryController implements LibrarySession {
       appDb,
       opening: _phase == LibraryPhase.opening,
       wrote: (root, files) => wrote(root: root, files: files),
+      shelf: _indexFiles.shelfIndexOf(indexDb, _changes.indexChanges),
     );
-    final indexer = Indexer(indexDb);
+    final indexer = _indexFiles.indexerOf(indexDb);
     indexer
       ..onChanged = ((change) =>
           _changes.indexChanged(change, folders: indexer.changedFolders))
@@ -526,7 +527,7 @@ final class LibraryController implements LibrarySession {
       probe: syncProbe,
     );
     _sync = sync;
-    _settings.books?.followSync(sync.localChanges);
+    _settings.followSync(sync.localChanges);
     ops.syncHints = sync.hint;
     // Loads the status, then the automatic triggers take over (the
     // "library opened" full sync among them) — idle without a
@@ -843,7 +844,8 @@ final class LibraryController implements LibrarySession {
   /// Drops everything that belongs to the open library, the index file
   /// included: it is that library's own file (T-ML-03), so leaving it
   /// open would keep a connection — and, for the search connection, a
-  /// worker isolate — per library ever opened this session.
+  /// worker isolate — per library ever opened this session. It closes last,
+  /// once the scan or the pass still writing to it has stopped.
   Future<void> _teardown() async {
     IndexingStatus.contentOwed.value = false;
     _rescans?.stop();
@@ -875,7 +877,7 @@ final class LibraryController implements LibrarySession {
     final indexDb = _indexDb;
     _indexDb = null;
     await searchDb?.close();
-    await indexDb?.close();
+    await _indexFiles.close(indexDb);
   }
 
   /// Makes the stems of the open library's notes again when the languages

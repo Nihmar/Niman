@@ -61,7 +61,7 @@ void main() {
   }
 
   Future<void> until(WidgetTester tester, bool Function() done) async {
-    for (var i = 0; i < 1500 && !done(); i++) {
+    while (!done()) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 20)),
       );

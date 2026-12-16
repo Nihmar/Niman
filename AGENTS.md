@@ -85,6 +85,15 @@ Pending work is tracked in [GitHub Issues](https://github.com/Nihmar/Niman/issue
   `integration` **only once a feature's implementation is finished** —
   never after intermediate commits of work in progress.
 - **New tests must be portable**: use `p.join` for paths (never literal `/`), no `chmod`.
+- **No test depends on how fast the machine is**: the one that runs it may be
+  loaded, and a CI runner is. A test waits for **what it needs to have
+  happened** — a `Completer` the fake completes, a future, a condition looked
+  at until it holds, under a generous ceiling that only says *it never came* —
+  never for a fixed time (`Future.delayed`) or a fixed number of turns
+  (`pumpEventQueue`) in the hope that real I/O, an isolate or a server is done
+  by then. `pumpEventQueue` is enough only where everything is fakes or an
+  in-memory database. Time the code itself waits is driven by a fake timer or
+  clock. A duration is never asserted, outside `test/perf/` as above.
 
 ## Codegen
 - Two drift DBs in `lib/src/db/`, `.g.dart` committed:
@@ -107,7 +116,7 @@ Pending work is tracked in [GitHub Issues](https://github.com/Nihmar/Niman/issue
   A *dictionary* is a pack of meanings (`lib/src/dictionary/`); the *personal dictionary* is the spelling's words (*Add to dictionary*).
 - **Every platform ships every feature**: a feature lands on Android, Linux, Windows, macOS and iOS in the same round — no platform is left behind, forgotten or quietly skipped. macOS and iOS are the most neglected platforms, because developing and testing on them is the hardest, so they may lag behind; a gap there is still stated in the issue and in `docs/user/platforms.md`, as for any platform. Same capability, not the same UI: the shape adapts to the surface (desktop tabs are an open-notes switcher on a phone) while the model underneath stays one. A platform that genuinely cannot have it says so in the issue and in `docs/user/platforms.md` — as a decision, not an omission.
 - **Interface**: icons are outline — a filled one says a state is on (selected tab, pinned note, current library). A control that shows in only some states keeps its place: disable it, or put it on the side the row grows from, so nothing on screen moves under a thumb already on it.
-- **Layout**: `lib/src/<module>/` — annotations, calendar, capture, core, db, diagrams, dictionary, diff, editor, epub, export, flashcards, frontmatter, history, home, import, journal, kanban, library, links, lint, markdown, ocr, opds, preview, reading, search, spellcheck, sync, templates, todo, transcription, ui, update, widget, workspace.
+- **Layout**: `lib/src/<module>/` — annotations, calendar, capture, core, db, diagrams, dictionary, diff, editor, epub, export, flashcards, frontmatter, history, home, import, journal, kanban, library, links, lint, markdown, ocr, opds, preview, reading, search, shelf, spellcheck, sync, templates, todo, transcription, ui, update, widget, workspace.
 - **No god classes**: one class per file, split at ~300 lines or when responsibilities mix.
   - **The gate**: `test/unit/source_file_size_test.dart` fails a file in `lib/`
     over 600 code lines (blank and comment-only lines do not count). The files

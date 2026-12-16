@@ -358,6 +358,14 @@ final class SpanishStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Calendario';
   @override
+  String get journalCalendarNewTabTitle =>
+      'Abrir las entradas en una pestaña nueva';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Una entrada abierta desde el calendario tiene su propia pestaña '
+      'en vez de ocupar la de la nota abierta. En el teléfono todas las '
+      'notas siguen abiertas de todos modos.';
+  @override
   String get journalEventTimesTitle => 'Horas de los eventos';
   @override
   String get journalEventTimesSubtitle =>
@@ -1673,6 +1681,8 @@ final class SpanishStrings extends Strings {
   String get editorFindCloseTooltip => 'Cerrar la búsqueda';
   @override
   String get readerFindListTooltip => 'Todas las coincidencias';
+  @override
+  String get readerContentsFilter => 'Filtrar títulos';
   @override
   String get editorFindReplaceModeTooltip => 'Modo reemplazo';
   @override
@@ -6631,9 +6641,101 @@ final class SpanishStrings extends Strings {
   @override
   String get shelfReading => 'Leyendo';
   @override
-  String get shelfGridPending =>
-      'Aquí aparecerán los libros de la biblioteca, con portadas, filtros y '
-      'orden. Esa parte aún está por llegar.';
+  String get shelfAll => 'Todos';
+  @override
+  String get shelfFound => 'Encontrados';
+  @override
+  String get shelfUnread => 'Sin leer';
+  @override
+  String get shelfRead => 'Leídos';
+  @override
+  String get shelfComics => 'Cómics';
+  @override
+  String get shelfKind => 'Formato';
+  @override
+  String get shelfState => 'Estado de lectura';
+  @override
+  String get shelfRating => 'Valoración';
+  @override
+  String get shelfRatingAny => 'Cualquier valoración';
+  @override
+  String get shelfRated => 'Valorados';
+  @override
+  String get shelfUnrated => 'Sin valorar';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars estrellas o más';
+  @override
+  String shelfStars(int stars) => '$stars de 5 estrellas';
+  @override
+  String get shelfWithReview => 'Con reseña';
+  @override
+  String get shelfWithHighlights => 'Con resaltados';
+  @override
+  String get shelfOrigin => 'Catálogo';
+  @override
+  String get shelfOriginAny => 'Cualquier origen';
+  @override
+  String get shelfByHand => 'Añadidos a mano';
+  @override
+  String get shelfAuthor => 'Autor';
+  @override
+  String get shelfAuthorAny => 'Cualquier autor';
+  @override
+  String get shelfSeries => 'Serie';
+  @override
+  String get shelfSeriesAny => 'Cualquier serie';
+  @override
+  String get shelfFindName => 'Buscar un nombre';
+  @override
+  String get shelfYourRating => 'Tu valoración';
+  @override
+  String get shelfRatingHint =>
+      'Toca de nuevo la estrella elegida para quitarla';
+  @override
+  String get shelfReview => 'Reseña';
+  @override
+  String get shelfReviewHint => '¿Qué te ha parecido?';
+  @override
+  String get shelfReviewWhere =>
+      'Se guarda al principio de la nota de anotaciones del libro';
+  @override
+  String shelfReadOn(String date) => 'Leído el $date';
+  @override
+  String get shelfMarkRead => 'Marcar como leído';
+  @override
+  String get shelfMarkUnread => 'Marcar como no leído';
+  @override
+  String get shelfReadAgain => 'Volver a leer desde el principio';
+  @override
+  String get shelfBookDetails => 'Ficha del libro';
+  @override
+  String get shelfVerdictFailed => 'No se pudo escribir la nota del libro';
+  @override
+  String get shelfOpenPlace => 'Abrir el lugar';
+  @override
+  String get shelfSearch => 'Buscar en los libros';
+  @override
+  String get shelfSearchHint => 'Título o autor';
+  @override
+  String get shelfSort => 'Ordenar por';
+  @override
+  String get shelfSortLastRead => 'Última lectura';
+  @override
+  String get shelfSortTitle => 'Título';
+  @override
+  String get shelfSortAdded => 'Fecha de adición';
+  @override
+  String get shelfFilters => 'Filtros';
+  @override
+  String get shelfClearFilters => 'Quitar filtros';
+  @override
+  String get shelfNoBooks =>
+      'Aún no hay libros. Aquí aparecen los EPUB, los PDF y los cómics de la '
+      'biblioteca.';
+  @override
+  String get shelfNoMatch => 'Ningún libro coincide con estos filtros.';
+  @override
+  String get shelfLoadFailed => 'No se pudieron leer los libros.';
   @override
   String get catalogStorageFull => 'No queda espacio en este dispositivo.';
   @override
@@ -6653,4 +6755,24 @@ final class SpanishStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Los libros van aquí, una carpeta por autor.';
+  @override
+  String get catalogReadOnline => 'Leer en línea';
+  @override
+  String get catalogPageNotPicture => 'El catálogo no ha enviado una imagen.';
+  @override
+  String get catalogPagesNotListed =>
+      'El catálogo no ha enviado la lista de páginas de este cómic.';
+  @override
+  String get catalogPublicTitle => 'Catálogos públicos';
+  @override
+  String get catalogPublicAdded => 'Añadido';
+  @override
+  String get catalogPublicGutenberg =>
+      'Libros gratuitos de dominio público, en muchos idiomas';
+  @override
+  String get catalogPublicTextos =>
+      'Clásicos de la literatura gratuitos, en español';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Literatura polaca gratuita y lecturas escolares';
 }

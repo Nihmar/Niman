@@ -198,7 +198,8 @@ The review: the body's first block, above the annotations.
   path order), rewritten with its line endings kept, or made in the
   annotations folder as annotating makes it. Reading never makes a note;
   clearing what is not there makes none. The callers save the open editors
-  first, as the annotation flow does.
+  first, as the annotation flow does. The Shelf's page of a book is one
+  ([shelf-book-page.md](shelf-book-page.md)).
 - **Read** is `finished:` being set. The reader arriving at the end sets it,
   once: `ReadingPositions.write` compares the progress it replaces with the
   one it writes, and announces on `ReadingPositions.arrivals` only the write

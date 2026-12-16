@@ -73,6 +73,13 @@ final class BookOrigins {
     };
   }
 
+  /// Where every file that came from a catalog came from, by path: the files
+  /// named, there or not.
+  Future<Map<String, BookOrigin>> all() async => {
+    for (final MapEntry(:key, :value) in (await _state.readAll()).entries)
+      key: ?BookOrigin.fromJson(value),
+  };
+
   /// Carries the entries of [from] to [to], both library-relative: a file
   /// renamed or moved, or a folder and every file under it.
   Future<void> moved(String from, String to) async {

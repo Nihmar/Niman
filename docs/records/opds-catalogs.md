@@ -63,9 +63,15 @@ with a JSON value:
 ```
 
 `password` and `fingerprint` (the certificate's SHA-256, as the sync's trust
-flow writes it) are there only when there is one. Removing a catalog deletes
+flow writes it) are there only when there is one. **An empty password is a
+password**: some catalogs (Standard Ebooks') ask for the account with the
+e-mail as the user and the password left blank, so `"password": ""` is kept and
+read back as given, and told apart from a secret with no `password`, which is
+a device that holds none. Removing a catalog deletes
 the entry. A catalog with no entry on this device — it came with the sync —
-reads as *needs the password*.
+reads as *needs the password*; so does one with a user and no `password` in its
+entry. One with `"password": ""` does not: its account is sent, empty, once
+the catalog asks for it.
 
 The storage handling is the sync's. `SecureSyncSecretStore` used to hold the
 Android Keystore / Credential Manager / libsecret / Keychain calls and the
@@ -130,13 +136,85 @@ guessed, and a catalog that needs none never receives one; only after a
 challenge are the user and password sent, to that origin only (the client's
 rule).
 
+## Public catalogs, ready to add (#1527)
+
+`publicCatalogs` (`lib/src/ui/shelf/public_catalogs.dart`) is the list, as
+data: one `PublicCatalog` per catalog (an id, its name, its address, the
+languages of its books, and a function giving one line on what it holds in the
+language of the app). **Adding or removing a catalog is one entry there, its
+line in `ui/strings/` (all the language files) and its fixtures** in
+`test/fixtures/opds/`, named in the one-line-per-catalog table of
+`test/unit/public_catalogs_test.dart`, which fails for a catalog with none.
+
+The *Add catalog* dialog shows them under its fields (not when editing), each
+with **Add**. One tap runs the same probe as **Try** on the catalog's address
+and, if it is found, closes the dialog with the result the typed address would
+have given (the catalog's name, no user), so `CatalogService.add` and the
+secrets are the ones every catalog goes through. The catalog is kept **at the
+address the list gives**: the probe may have followed a 1.2 root to its OPDS 2.0
+one (see [opds-2.md](opds-2.md)), and the dialog puts the vouched address back
+(`CatalogFound.at`), so that it is still this catalog in the library. Which
+catalog is which is `PublicCatalog.isIn`: the address it is kept at, or one the
+entry vouches for in `alsoAt`, compared as `CatalogAddress` writes them,
+**never the host**, because another catalog on the same server is another
+catalog. A catalog typed by hand at that address, or brought by the sync, is the
+same one. While it is tried the row
+shows a spinner and the other **Add** buttons wait; a failure is the probe's
+own words, under the list, and the dialog stays. A catalog is *in the library*
+when `isIn` says so (one typed by hand that the probe moved to an OPDS 2.0
+address the list does not vouch for is not recognised).
+
+**A search of its own.** An entry may carry `search`, an OpenSearch template
+kept beside its address. `OpdsClient` takes it as `fallbackSearch` and uses it
+only when the catalog's own description does not answer as one: a 404, a page
+that is no description, or a description with no template to use. A description
+that works wins, and a network or account failure is told as it is.
+`openCatalogFeeds` looks it up with `publicCatalogOf(catalog)`, so a catalog
+added by hand, or one that was already in the library, has it too; nothing is
+stored in the catalog.
+
+What an entry has to be: free and DRM-free books, an EPUB offered straight, no
+account. What was checked on 2026-12-14, walking the live feeds:
+
+- **Project Gutenberg**: the root and *Popular* open, each book is a door to
+  its own feed, and that feed offers its EPUBs straight. Its OpenSearch
+  description (the only search it gives, `/catalog/osd-books.xml`) answers 404
+  while `/ebooks/search.opds/?query=…` itself works, so the entry carries that as
+  its `search` (above).
+- **textos.info**: sections use `rel="http://opds-spec.org/subsection"`, which
+  `OpdsEntryParser` did not take for a door (*Autores*, *Titulos* read as
+  notes); it does now. Search is an OpenSearch description whose Atom template
+  has `&query=` after a path with no `?`, which the template expands as
+  written.
+- **Wolne Lektury**: a genre is one page with every book (a megabyte, no
+  paging); a book links both to its page (`subsection`) and to its EPUB, and is
+  a book; the search template carries `{atom:author}` and friends, which are
+  left out. Its thumbnails are one placeholder picture.
+- **Ebooks libres et gratuits** (French) is **not offered**: its feeds are read
+  without a problem (no relations on its doors, inline icons, `published` for
+  `updated`, the older `xmlns:opds`), but its server took from 4 to 40 s to
+  answer the same request (several tries), and the probe waits 15 s.
+- **Standard Ebooks** answers 401 and wants a Patrons Circle account.
+
 ## The service
 
 `CatalogService` (one per library, over the library's `LibraryConfigRepo` and a
 `CatalogSecretStore`): `list`, `byId`, `probe`, `add(found, name:, password:)`,
 `update(id, name:, url:, user:, password:, trustedFingerprint:)`, `remove(id)`
 and `access(catalog)`, which gives `OpdsClient` its `credentials` and
-`trustedFingerprint`, or says `needsPassword`. `add` stores the secret before
-the list, so a catalog never shows up on this device without it, and takes the
+`trustedFingerprint`, or says `needsPassword`.
+
+**An empty password.** The dialog turns **a user with the password box left empty into an account
+with an empty password** (never into "none"), which the probe sends only after
+the catalog asks for one, as it does any account, and says *refused* if the
+catalog does not take it. In **Edit** an empty box keeps the device's password
+as long as the user is the same; when the user is changed, the old user's
+password is not carried to the new one: an empty box is then an empty password,
+which is what `update` stores (`password: ''` sets it, `null` leaves it, and a
+changed user with `null` keeps none). The password dialog (a catalog that came
+with the sync) accepts an empty answer, and keeps it. A secret is still for one
+origin only.
+
+`add` stores the secret before the list, so a catalog never shows up on this device without it, and takes the
 secret back if the list cannot be written; `remove` takes the catalog out of
 the list, then deletes the secret.

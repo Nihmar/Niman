@@ -78,6 +78,18 @@ final class ChapterMarks {
     return 0;
   }
 
+  /// The line that stands now where the line [origin] of the chapter as it
+  /// was did: the one that came from it, or the last that came from one
+  /// before it.
+  int lineFrom(int origin) {
+    var found = 0;
+    for (var at = 0; at < _origin.length; at++) {
+      if (_origin[at] == origin) return at;
+      if (_origin[at] >= 0 && _origin[at] < origin) found = at;
+    }
+    return found;
+  }
+
   /// Follows [edit], which replaced [SourceEdit.removedLines] lines from
   /// [SourceEdit.firstLine] by [SourceEdit.insertedLines].
   void edited(SourceEdit edit) {

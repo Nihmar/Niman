@@ -356,6 +356,14 @@ final class GalicianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Calendario';
   @override
+  String get journalCalendarNewTabTitle =>
+      'Abrir as entradas nunha lapela nova';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Unha entrada aberta desde o calendario ten a súa propia lapela en '
+      'vez de ocupar a da nota aberta. No teléfono todas as notas seguen '
+      'abertas de todos os xeitos.';
+  @override
   String get journalEventTimesTitle => 'Horas dos eventos';
   @override
   String get journalEventTimesSubtitle =>
@@ -1666,6 +1674,8 @@ final class GalicianStrings extends Strings {
   String get editorFindCloseTooltip => 'Pechar a busca';
   @override
   String get readerFindListTooltip => 'Todas as coincidencias';
+  @override
+  String get readerContentsFilter => 'Filtrar títulos';
   @override
   String get editorFindReplaceModeTooltip => 'Modo de substitución';
   @override
@@ -6589,9 +6599,100 @@ final class GalicianStrings extends Strings {
   @override
   String get shelfReading => 'Lendo';
   @override
-  String get shelfGridPending =>
-      'Aquí aparecerán os libros da biblioteca, con cubertas, filtros e orde. '
-      'Esa parte aínda está por chegar.';
+  String get shelfAll => 'Todos';
+  @override
+  String get shelfFound => 'Atopados';
+  @override
+  String get shelfUnread => 'Sen ler';
+  @override
+  String get shelfRead => 'Lidos';
+  @override
+  String get shelfComics => 'Cómics';
+  @override
+  String get shelfKind => 'Formato';
+  @override
+  String get shelfState => 'Estado de lectura';
+  @override
+  String get shelfRating => 'Valoración';
+  @override
+  String get shelfRatingAny => 'Calquera valoración';
+  @override
+  String get shelfRated => 'Valorados';
+  @override
+  String get shelfUnrated => 'Sen valorar';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars estrelas ou máis';
+  @override
+  String shelfStars(int stars) => '$stars de 5 estrelas';
+  @override
+  String get shelfWithReview => 'Con recensión';
+  @override
+  String get shelfWithHighlights => 'Con resaltados';
+  @override
+  String get shelfOrigin => 'Catálogo';
+  @override
+  String get shelfOriginAny => 'Calquera orixe';
+  @override
+  String get shelfByHand => 'Engadidos a man';
+  @override
+  String get shelfAuthor => 'Autor';
+  @override
+  String get shelfAuthorAny => 'Calquera autor';
+  @override
+  String get shelfSeries => 'Serie';
+  @override
+  String get shelfSeriesAny => 'Calquera serie';
+  @override
+  String get shelfFindName => 'Buscar un nome';
+  @override
+  String get shelfYourRating => 'A túa valoración';
+  @override
+  String get shelfRatingHint => 'Toca de novo a estrela elixida para quitala';
+  @override
+  String get shelfReview => 'Recensión';
+  @override
+  String get shelfReviewHint => 'Que che pareceu?';
+  @override
+  String get shelfReviewWhere =>
+      'Gárdase ao principio da nota de anotacións do libro';
+  @override
+  String shelfReadOn(String date) => 'Lido o $date';
+  @override
+  String get shelfMarkRead => 'Marcar como lido';
+  @override
+  String get shelfMarkUnread => 'Marcar como non lido';
+  @override
+  String get shelfReadAgain => 'Ler de novo desde o principio';
+  @override
+  String get shelfBookDetails => 'Ficha do libro';
+  @override
+  String get shelfVerdictFailed => 'Non se puido escribir a nota do libro';
+  @override
+  String get shelfOpenPlace => 'Abrir o lugar';
+  @override
+  String get shelfSearch => 'Buscar nos libros';
+  @override
+  String get shelfSearchHint => 'Título ou autor';
+  @override
+  String get shelfSort => 'Ordenar por';
+  @override
+  String get shelfSortLastRead => 'Última lectura';
+  @override
+  String get shelfSortTitle => 'Título';
+  @override
+  String get shelfSortAdded => 'Data de engadido';
+  @override
+  String get shelfFilters => 'Filtros';
+  @override
+  String get shelfClearFilters => 'Quitar os filtros';
+  @override
+  String get shelfNoBooks =>
+      'Aínda non hai libros. Aquí aparecen os EPUB, os PDF e os cómics da '
+      'biblioteca.';
+  @override
+  String get shelfNoMatch => 'Ningún libro coincide con estes filtros.';
+  @override
+  String get shelfLoadFailed => 'Non se puideron ler os libros.';
   @override
   String get catalogStorageFull => 'Non queda espazo neste dispositivo.';
   @override
@@ -6611,4 +6712,24 @@ final class GalicianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Os libros van aquí, un cartafol por autor.';
+  @override
+  String get catalogReadOnline => 'Ler en liña';
+  @override
+  String get catalogPageNotPicture => 'O catálogo non enviou unha imaxe.';
+  @override
+  String get catalogPagesNotListed =>
+      'O catálogo non enviou a lista de páxinas deste cómic.';
+  @override
+  String get catalogPublicTitle => 'Catálogos públicos';
+  @override
+  String get catalogPublicAdded => 'Engadido';
+  @override
+  String get catalogPublicGutenberg =>
+      'Libros gratuítos de dominio público, en moitos idiomas';
+  @override
+  String get catalogPublicTextos =>
+      'Clásicos da literatura gratuítos, en castelán';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Literatura polaca gratuíta e lecturas escolares';
 }

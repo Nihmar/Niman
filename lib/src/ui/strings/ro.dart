@@ -361,6 +361,14 @@ final class RomanianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Calendar';
   @override
+  String get journalCalendarNewTabTitle =>
+      'Deschide intrările într-o filă nouă';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'O intrare deschisă din calendar primește propria filă în loc să '
+      'ia locul notei deschise. Pe telefon toate notele rămân oricum '
+      'deschise.';
+  @override
   String get journalEventTimesTitle => 'Orele evenimentelor';
   @override
   String get journalEventTimesSubtitle =>
@@ -1712,6 +1720,8 @@ final class RomanianStrings extends Strings {
   String get editorFindCloseTooltip => 'Închide căutarea';
   @override
   String get readerFindListTooltip => 'Toate potrivirile';
+  @override
+  String get readerContentsFilter => 'Filtrează titlurile';
   @override
   String get editorFindReplaceModeTooltip => 'Modul de înlocuire';
   @override
@@ -6670,9 +6680,100 @@ final class RomanianStrings extends Strings {
   @override
   String get shelfReading => 'În lectură';
   @override
-  String get shelfGridPending =>
-      'Aici vor apărea cărțile bibliotecii, cu coperți, filtre și sortare. '
-      'Această parte urmează.';
+  String get shelfAll => 'Toate';
+  @override
+  String get shelfFound => 'Găsite';
+  @override
+  String get shelfUnread => 'Necitite';
+  @override
+  String get shelfRead => 'Citite';
+  @override
+  String get shelfComics => 'Benzi desenate';
+  @override
+  String get shelfKind => 'Format';
+  @override
+  String get shelfState => 'Stare de lectură';
+  @override
+  String get shelfRating => 'Notă';
+  @override
+  String get shelfRatingAny => 'Orice notă';
+  @override
+  String get shelfRated => 'Cu notă';
+  @override
+  String get shelfUnrated => 'Fără notă';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars stele sau mai multe';
+  @override
+  String shelfStars(int stars) => '$stars din 5 stele';
+  @override
+  String get shelfWithReview => 'Cu recenzie';
+  @override
+  String get shelfWithHighlights => 'Cu evidențieri';
+  @override
+  String get shelfOrigin => 'Catalog';
+  @override
+  String get shelfOriginAny => 'Orice origine';
+  @override
+  String get shelfByHand => 'Adăugate manual';
+  @override
+  String get shelfAuthor => 'Autor';
+  @override
+  String get shelfAuthorAny => 'Orice autor';
+  @override
+  String get shelfSeries => 'Serie';
+  @override
+  String get shelfSeriesAny => 'Orice serie';
+  @override
+  String get shelfFindName => 'Caută un nume';
+  @override
+  String get shelfYourRating => 'Evaluarea ta';
+  @override
+  String get shelfRatingHint => 'Atinge din nou steaua aleasă ca să o elimini';
+  @override
+  String get shelfReview => 'Recenzie';
+  @override
+  String get shelfReviewHint => 'Ce părere ai?';
+  @override
+  String get shelfReviewWhere =>
+      'Se păstrează la începutul notei de adnotări a cărții';
+  @override
+  String shelfReadOn(String date) => 'Citită pe $date';
+  @override
+  String get shelfMarkRead => 'Marchează ca citită';
+  @override
+  String get shelfMarkUnread => 'Marchează ca necitită';
+  @override
+  String get shelfReadAgain => 'Citește din nou de la început';
+  @override
+  String get shelfBookDetails => 'Despre carte';
+  @override
+  String get shelfVerdictFailed => 'Nota cărții nu a putut fi scrisă';
+  @override
+  String get shelfOpenPlace => 'Deschide locul';
+  @override
+  String get shelfSearch => 'Caută în cărți';
+  @override
+  String get shelfSearchHint => 'Titlu sau autor';
+  @override
+  String get shelfSort => 'Sortează după';
+  @override
+  String get shelfSortLastRead => 'Ultima citire';
+  @override
+  String get shelfSortTitle => 'Titlu';
+  @override
+  String get shelfSortAdded => 'Data adăugării';
+  @override
+  String get shelfFilters => 'Filtre';
+  @override
+  String get shelfClearFilters => 'Șterge filtrele';
+  @override
+  String get shelfNoBooks =>
+      'Încă nu există cărți. EPUB-urile, PDF-urile și benzile desenate din '
+      'bibliotecă apar aici.';
+  @override
+  String get shelfNoMatch => 'Nicio carte nu se potrivește cu aceste filtre.';
+  @override
+  String get shelfLoadFailed => 'Cărțile nu au putut fi citite.';
   @override
   String get catalogStorageFull => 'Pe acest dispozitiv nu mai este loc.';
   @override
@@ -6692,6 +6793,26 @@ final class RomanianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Cărțile ajung aici, câte un dosar pentru fiecare autor.';
+  @override
+  String get catalogReadOnline => 'Citește online';
+  @override
+  String get catalogPageNotPicture => 'Catalogul nu a trimis o imagine.';
+  @override
+  String get catalogPagesNotListed =>
+      'Catalogul nu a trimis lista paginilor acestei benzi desenate.';
+  @override
+  String get catalogPublicTitle => 'Cataloage publice';
+  @override
+  String get catalogPublicAdded => 'Adăugat';
+  @override
+  String get catalogPublicGutenberg =>
+      'Cărți gratuite din domeniul public, în multe limbi';
+  @override
+  String get catalogPublicTextos =>
+      'Clasici ai literaturii, gratuit, în spaniolă';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Literatură poloneză gratuită și lecturi școlare';
 }
 
 /// The "de" Romanian puts between a number from 20 up and what it counts:

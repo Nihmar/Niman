@@ -1,0 +1,212 @@
+import 'package:flutter/material.dart';
+import 'package:niman/src/shelf/covers/cover_request.dart';
+import 'package:niman/src/shelf/grid/shelf_item.dart';
+import 'package:niman/src/shelf/shelf_book.dart';
+import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/shelf/book_cover.dart';
+import 'package:niman/src/ui/shelf/book_cover_tile.dart';
+import 'package:niman/src/ui/shelf/grid/shelf_stars.dart';
+import 'package:niman/src/ui/strings.dart';
+import 'package:path/path.dart' as p;
+
+/// A book of the Shelf's grid (#1523): its cover with the format's badge, the
+/// title, the first author, and the stars and the progress bar when it has
+/// them. A tap opens the book's page.
+///
+/// The tile is as tall as [extentFor] says at a given width and text scale,
+/// with or without stars and bar: their place is kept, so nothing moves when
+/// a rating or a position comes.
+final class ShelfBookTile extends StatelessWidget {
+  /// The tile of [item], opened through [onOpen]; [covers] asks for its cover.
+  const new({required this.item, required this.onOpen, this.covers, super.key});
+
+  /// The book and what its reader made of it.
+  final ShelfItem item;
+
+  /// Opens the book's page.
+  final ValueChanged<ShelfBook> onOpen;
+
+  /// Where the cover is asked for.
+  final BookCoverSource? covers;
+
+  static const double _gap = 6;
+  static const double _titleFont = 13;
+  static const double _authorFont = 12;
+  static const double _lineHeight = 1.3;
+  static const double _starsPlace = 16;
+  static const double _barHeight = 3;
+
+  /// The height of a tile [width] wide, at the text scale of [context].
+  static double extentFor(BuildContext context, double width) {
+    final scaler = MediaQuery.textScalerOf(context);
+    return width / BookCoverTile.aspect +
+        _gap +
+        scaler.scale(_titleFont) * _lineHeight +
+        scaler.scale(_authorFont) * _lineHeight +
+        _gap / 2 +
+        _starsPlace +
+        _barHeight +
+        _gap;
+  }
+
+  /// What the badge says: the file's own extension, upper-cased.
+  static String format(ShelfItem item) {
+    final extension = p.extension(item.book.path);
+    return extension.length > 1
+        ? extension.substring(1).toUpperCase()
+        : item.book.kind.name.toUpperCase();
+  }
+
+  String _label() {
+    final book = item.book;
+    final bar = item.bar;
+    return [
+      book.name,
+      ?book.authors.isEmpty ? null : book.authors.first,
+      format(item),
+      ?item.rating == null ? null : AppStrings.shelfStars(item.rating!),
+      ?bar == null ? null : '${(bar * 100).floor()}%',
+    ].join(', ');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final book = item.book;
+    final bar = item.bar;
+    final rating = item.rating;
+    final authors = book.authors;
+    const strut = StrutStyle(
+      fontSize: _titleFont,
+      height: _lineHeight,
+      forceStrutHeight: true,
+    );
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        return Semantics(
+          button: true,
+          label: _label(),
+          excludeSemantics: true,
+          onTap: () => onOpen(book),
+          child: SizedBox(
+            width: width,
+            height: extentFor(context, width),
+            child: Stack(
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Stack(
+                      children: [
+                        BookCover(
+                          book: book,
+                          height: width / BookCoverTile.aspect,
+                          source: covers,
+                        ),
+                        PositionedDirectional(
+                          start: 5,
+                          bottom: 5,
+                          child: _Badge(text: format(item)),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: _gap),
+                    Text(
+                      book.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      strutStyle: strut,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontSize: _titleFont,
+                        height: _lineHeight,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    Text(
+                      authors.isEmpty ? '' : authors.first,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      strutStyle: const StrutStyle(
+                        fontSize: _authorFont,
+                        height: _lineHeight,
+                        forceStrutHeight: true,
+                      ),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        fontSize: _authorFont,
+                        height: _lineHeight,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: _gap / 2),
+                    SizedBox(
+                      height: _starsPlace,
+                      child: rating == null
+                          ? null
+                          : Align(
+                              alignment: AlignmentDirectional.topStart,
+                              child: ShelfStars(stars: rating),
+                            ),
+                    ),
+                    SizedBox(
+                      height: _barHeight,
+                      child: bar == null
+                          ? null
+                          : LinearProgressIndicator(
+                              key: const Key('shelf-tile-bar'),
+                              value: bar,
+                              minHeight: _barHeight,
+                            ),
+                    ),
+                  ],
+                ),
+                Positioned.fill(
+                  child: Material(
+                    type: MaterialType.transparency,
+                    child: InkWell(
+                      key: Key('shelf-book-${book.path}'),
+                      borderRadius: BorderRadius.circular(
+                        pointerDense(theme) ? 3 : 4,
+                      ),
+                      onTap: () => onOpen(book),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+final class _Badge extends StatelessWidget {
+  const new({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: scheme.surface.withValues(alpha: 0.92),
+        borderRadius: BorderRadius.circular(3),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+        child: Text(
+          text,
+          maxLines: 1,
+          style: TextStyle(
+            fontSize: 9,
+            height: 1.2,
+            fontWeight: FontWeight.w700,
+            color: scheme.onSurface,
+          ),
+        ),
+      ),
+    );
+  }
+}

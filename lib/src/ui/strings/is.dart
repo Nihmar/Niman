@@ -353,6 +353,13 @@ final class IcelandicStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Dagatal';
   @override
+  String get journalCalendarNewTabTitle => 'Opna færslur í nýjum flipa';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Færsla sem er opnuð úr dagatalinu fær eigin flipa í stað þess að '
+      'taka sæti opna minnispunktsins. Í síma haldast allir '
+      'minnispunktar opnir hvort sem er.';
+  @override
   String get journalEventTimesTitle => 'Tímar viðburða';
   @override
   String get journalEventTimesSubtitle =>
@@ -1676,6 +1683,8 @@ final class IcelandicStrings extends Strings {
   String get editorFindCloseTooltip => 'Loka leit';
   @override
   String get readerFindListTooltip => 'Allar niðurstöður';
+  @override
+  String get readerContentsFilter => 'Sía titla';
   @override
   String get editorFindReplaceModeTooltip => 'Umskiptahamur';
   @override
@@ -6558,9 +6567,100 @@ final class IcelandicStrings extends Strings {
   @override
   String get shelfReading => 'Í lestri';
   @override
-  String get shelfGridPending =>
-      'Bækur safnsins birtast hér, með kápum, síum og röðun. Sá hluti er enn '
-      'ókominn.';
+  String get shelfAll => 'Allar';
+  @override
+  String get shelfFound => 'Fundnar';
+  @override
+  String get shelfUnread => 'Ólesnar';
+  @override
+  String get shelfRead => 'Lesnar';
+  @override
+  String get shelfComics => 'Teiknimyndasögur';
+  @override
+  String get shelfKind => 'Snið';
+  @override
+  String get shelfState => 'Lestrarstaða';
+  @override
+  String get shelfRating => 'Einkunn';
+  @override
+  String get shelfRatingAny => 'Hvaða einkunn sem er';
+  @override
+  String get shelfRated => 'Með einkunn';
+  @override
+  String get shelfUnrated => 'Án einkunnar';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars stjörnur eða fleiri';
+  @override
+  String shelfStars(int stars) => '$stars af 5 stjörnum';
+  @override
+  String get shelfWithReview => 'Með umsögn';
+  @override
+  String get shelfWithHighlights => 'Með áherslum';
+  @override
+  String get shelfOrigin => 'Bókaskrá';
+  @override
+  String get shelfOriginAny => 'Hvaða uppruni sem er';
+  @override
+  String get shelfByHand => 'Bættar við handvirkt';
+  @override
+  String get shelfAuthor => 'Höfundur';
+  @override
+  String get shelfAuthorAny => 'Hvaða höfundur sem er';
+  @override
+  String get shelfSeries => 'Röð';
+  @override
+  String get shelfSeriesAny => 'Hvaða röð sem er';
+  @override
+  String get shelfFindName => 'Finna nafn';
+  @override
+  String get shelfYourRating => 'Einkunnin þín';
+  @override
+  String get shelfRatingHint =>
+      'Ýttu aftur á valda stjörnu til að fjarlægja einkunnina';
+  @override
+  String get shelfReview => 'Umsögn';
+  @override
+  String get shelfReviewHint => 'Hvað fannst þér?';
+  @override
+  String get shelfReviewWhere => 'Geymd efst í athugasemdaglósu bókarinnar';
+  @override
+  String shelfReadOn(String date) => 'Lesin $date';
+  @override
+  String get shelfMarkRead => 'Merkja sem lesna';
+  @override
+  String get shelfMarkUnread => 'Merkja sem ólesna';
+  @override
+  String get shelfReadAgain => 'Lesa aftur frá byrjun';
+  @override
+  String get shelfBookDetails => 'Um bókina';
+  @override
+  String get shelfVerdictFailed => 'Ekki tókst að skrifa glósu bókarinnar';
+  @override
+  String get shelfOpenPlace => 'Opna staðinn';
+  @override
+  String get shelfSearch => 'Leita í bókunum';
+  @override
+  String get shelfSearchHint => 'Titill eða höfundur';
+  @override
+  String get shelfSort => 'Raða eftir';
+  @override
+  String get shelfSortLastRead => 'Síðast lesið';
+  @override
+  String get shelfSortTitle => 'Titill';
+  @override
+  String get shelfSortAdded => 'Dagsetning viðbótar';
+  @override
+  String get shelfFilters => 'Síur';
+  @override
+  String get shelfClearFilters => 'Hreinsa síur';
+  @override
+  String get shelfNoBooks =>
+      'Engar bækur enn. EPUB-skrár, PDF-skrár og teiknimyndasögur safnsins '
+      'birtast hér.';
+  @override
+  String get shelfNoMatch => 'Engin bók passar við þessar síur.';
+  @override
+  String get shelfLoadFailed => 'Ekki tókst að lesa bækurnar.';
   @override
   String get catalogStorageFull => 'Ekkert pláss er eftir á tækinu.';
   @override
@@ -6579,4 +6679,23 @@ final class IcelandicStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Bækurnar fara hingað, ein mappa fyrir hvern höfund.';
+  @override
+  String get catalogReadOnline => 'Lesa á netinu';
+  @override
+  String get catalogPageNotPicture => 'Bókaskráin sendi ekki mynd.';
+  @override
+  String get catalogPagesNotListed =>
+      'Bókaskráin sendi ekki lista yfir síður þessarar myndasögu.';
+  @override
+  String get catalogPublicTitle => 'Opnar bókaskrár';
+  @override
+  String get catalogPublicAdded => 'Bætt við';
+  @override
+  String get catalogPublicGutenberg =>
+      'Ókeypis bækur í almenningseign á mörgum tungumálum';
+  @override
+  String get catalogPublicTextos => 'Ókeypis sígild bókmenntaverk á spænsku';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Ókeypis pólskar bókmenntir og skólalesefni';
 }

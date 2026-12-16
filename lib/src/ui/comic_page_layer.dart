@@ -9,7 +9,7 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:niman/src/comic/comic_session.dart';
+import 'package:niman/src/comic/comic_source.dart';
 import 'package:niman/src/ui/comic_areas.dart';
 import 'package:niman/src/ui/comic_page_marks.dart';
 import 'package:niman/src/ui/comic_page_surface.dart';
@@ -30,7 +30,7 @@ final class ComicPageLayer extends StatelessWidget {
   });
 
   /// The comic, whose pages' sizes place the layer.
-  final ComicSession session;
+  final ComicSource session;
 
   /// The page, counted from 0.
   final int page;

@@ -1,24 +1,64 @@
 import 'package:flutter/material.dart';
-import 'package:niman/src/reading/reading_positions.dart';
+import 'package:niman/src/shelf/covers/cover_request.dart';
+import 'package:niman/src/shelf/grid/shelf_item.dart';
+import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/shelf/book_cover.dart';
 import 'package:niman/src/ui/strings.dart';
-import 'package:path/path.dart' as p;
 
-/// The Shelf's **Reading** row (#1523): the books, comics and PDFs read
-/// last, the latest first, each with how far the reader got. A tap opens
-/// the file in its reader.
+/// The Shelf's **Reading** row (#1523): the books begun and not read, the
+/// latest first, each with its cover, title, author and how far the reader
+/// got. A tap opens the file in its reader, and a button its page.
+///
+/// A card has the same size whether the cover has come or not, and so does the
+/// row, so nothing moves under a thumb.
 final class ShelfReadingRow extends StatelessWidget {
-  /// The row over [entries], opening a file through [onOpen].
-  const new({required this.entries, required this.onOpen, super.key});
+  /// The row over [items], opening a file through [onOpen] and a book's page
+  /// through [onBook]; [covers] asks for their covers. While [loading] and
+  /// without books, the row says nothing yet.
+  const new({
+    required this.items,
+    required this.onOpen,
+    required this.onBook,
+    this.covers,
+    this.loading = false,
+    super.key,
+  });
 
-  /// The files being read, the latest first.
-  final List<ReadingEntry> entries;
+  /// The books being read, the latest first.
+  final List<ShelfItem> items;
 
   /// Opens the file at its library-relative path.
   final ValueChanged<String> onOpen;
 
-  /// The width of one card.
-  static const double cardWidth = 232;
+  /// Opens a book's page.
+  final ValueChanged<ShelfBook> onBook;
+
+  /// Where the covers are asked for.
+  final BookCoverSource? covers;
+
+  /// Whether the books are still being read for the first time.
+  final bool loading;
+
+  /// The height of a cover on a card, on a pointer and under a thumb.
+  static double coverHeight(ThemeData theme) => pointerDense(theme) ? 106 : 84;
+
+  static const double _padding = 12;
+  static const double _gap = 12;
+  static const double _titleFont = 14;
+  static const double _smallFont = 12;
+  static const double _lineHeight = 1.3;
+
+  /// The height of a card: the cover, or the text when it is taller.
+  static double cardHeight(BuildContext context) {
+    final scaler = MediaQuery.textScalerOf(context);
+    final text =
+        scaler.scale(_titleFont) * _lineHeight * 2 +
+        scaler.scale(_smallFont) * _lineHeight * 2 +
+        6;
+    final cover = coverHeight(Theme.of(context));
+    return (cover > text ? cover : text) + _padding * 2;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,36 +67,42 @@ final class ShelfReadingRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 8),
           child: Text(
             AppStrings.shelfReading,
             style: theme.textTheme.titleSmall,
           ),
         ),
-        if (entries.isEmpty)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-            child: Text(
-              AppStrings.homeReadingEmpty,
-              key: const Key('shelf-reading-empty'),
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
+        if (items.isEmpty)
+          if (!loading)
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 8),
+              child: Text(
+                AppStrings.homeReadingEmpty,
+                key: const Key('shelf-reading-empty'),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
               ),
-            ),
-          )
+            )
+          else
+            const SizedBox.shrink()
         else
           SizedBox(
-            // The cards' height follows the text: two lines of title and the
-            // bar must fit when the text is large.
-            height: MediaQuery.textScalerOf(context).scale(80),
+            height: cardHeight(context),
             child: ListView.separated(
               key: const Key('shelf-reading'),
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              itemCount: entries.length,
+              itemCount: items.length,
               separatorBuilder: (_, _) => const SizedBox(width: 8),
-              itemBuilder: (context, i) =>
-                  _ReadingCard(entry: entries[i], onOpen: onOpen),
+              itemBuilder: (context, i) => _ReadingCard(
+                key: ValueKey(items[i].book.path),
+                item: items[i],
+                onOpen: onOpen,
+                onBook: onBook,
+                covers: covers,
+              ),
             ),
           ),
       ],
@@ -65,71 +111,98 @@ final class ShelfReadingRow extends StatelessWidget {
 }
 
 final class _ReadingCard extends StatelessWidget {
-  const new({required this.entry, required this.onOpen});
+  const new({
+    required this.item,
+    required this.onOpen,
+    required this.onBook,
+    required this.covers,
+    super.key,
+  });
 
-  final ReadingEntry entry;
+  final ShelfItem item;
   final ValueChanged<String> onOpen;
-
-  /// The icon of the file's kind: a PDF, a comic, a book.
-  static IconData _iconOf(String path) =>
-      switch (p.extension(path).toLowerCase()) {
-        '.pdf' => Icons.picture_as_pdf_outlined,
-        '.epub' => Icons.menu_book_outlined,
-        _ => Icons.collections_bookmark_outlined,
-      };
+  final ValueChanged<ShelfBook> onBook;
+  final BookCoverSource? covers;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    final progress = entry.progress;
+    final book = item.book;
+    final bar = item.bar;
+    final muted = theme.colorScheme.onSurfaceVariant;
     return SizedBox(
-      width: ShelfReadingRow.cardWidth,
+      width: pointerDense(theme) ? 320 : 280,
       child: Card.outlined(
-        key: Key('shelf-reading-${entry.path}'),
+        key: Key('shelf-reading-${book.path}'),
         margin: EdgeInsets.zero,
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: () => onOpen(entry.path),
+          onTap: () => onOpen(book.path),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            padding: const EdgeInsets.all(ShelfReadingRow._padding),
             child: Row(
               children: [
-                Icon(_iconOf(entry.path), color: scheme.onSurfaceVariant),
-                const SizedBox(width: 12),
+                BookCover(
+                  book: book,
+                  height: ShelfReadingRow.coverHeight(theme),
+                  source: covers,
+                ),
+                const SizedBox(width: ShelfReadingRow._gap),
                 Expanded(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        p.basenameWithoutExtension(entry.path),
+                        book.name,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.bodyMedium?.copyWith(
+                          fontSize: ShelfReadingRow._titleFont,
+                          height: ShelfReadingRow._lineHeight,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      if (progress != null) ...[
+                      if (book.authors.isNotEmpty)
+                        Text(
+                          book.authors.first,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            fontSize: ShelfReadingRow._smallFont,
+                            height: ShelfReadingRow._lineHeight,
+                            color: muted,
+                          ),
+                        ),
+                      if (bar != null) ...[
                         const SizedBox(height: 6),
                         Row(
                           children: [
                             Expanded(
                               child: LinearProgressIndicator(
-                                value: progress,
+                                value: bar,
                                 minHeight: pointerDense(theme) ? 3 : 4,
                               ),
                             ),
                             const SizedBox(width: 8),
                             Text(
-                              '${(progress * 100).floor()}%',
-                              style: theme.textTheme.bodySmall,
+                              '${(bar * 100).floor()}%',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                fontSize: ShelfReadingRow._smallFont,
+                                height: ShelfReadingRow._lineHeight,
+                              ),
                             ),
                           ],
                         ),
                       ],
                     ],
                   ),
+                ),
+                IconButton(
+                  key: Key('shelf-reading-about-${book.path}'),
+                  tooltip: AppStrings.shelfBookDetails,
+                  icon: const Icon(Icons.info_outline),
+                  onPressed: () => onBook(book),
                 ),
               ],
             ),

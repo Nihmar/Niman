@@ -59,6 +59,7 @@ import 'package:niman/src/search/replace.dart';
 import 'package:niman/src/search/saved_search.dart';
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/search/tag_repo.dart';
+import 'package:niman/src/shelf/library_shelf.dart';
 import 'package:niman/src/sync/sync_service.dart';
 import 'package:niman/src/templates/repo.dart';
 import 'package:niman/src/todo/task_link_rewrites.dart';
@@ -172,6 +173,10 @@ final class FakeLibrarySession
   /// The fake library's books: a test that downloads hands in the engine.
   @override
   LibraryBooks? books;
+
+  /// The fake library's Shelf: a test that reads books hands in one.
+  @override
+  LibraryShelf? shelf;
 
   @override
   Future<FeaturesIntroduction> get featuresIntroduction async =>

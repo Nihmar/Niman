@@ -44,7 +44,8 @@ the tiles use the width.
   templates left out: the time for today, the day for older ones.
 - **Pinned** — the notes whose frontmatter says `pinned: true`.
 - **Journal calendar** — the journal's month, the days with an entry
-  marked; a tap opens that day.
+  marked; a tap opens that day, in the tab the journal's setting names
+  (see [journal](journal.md#which-tab-an-entry-opens-in)).
 - **Top tags** — the twelve tags used most; a tap shows a tag's notes.
 - **Random note** — a note picked at random, to read again; ↻ picks
   another.

@@ -357,6 +357,14 @@ final class DutchStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalender';
   @override
+  String get journalCalendarNewTabTitle =>
+      'Dagboeknotities openen in een nieuw tabblad';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Een dagboeknotitie die je vanuit de kalender opent, krijgt een '
+      'eigen tabblad in plaats van de open notitie te vervangen. Op een '
+      'telefoon blijven alle notities sowieso open.';
+  @override
   String get journalEventTimesTitle => 'Gebeurtenistijden';
   @override
   String get journalEventTimesSubtitle =>
@@ -1689,6 +1697,8 @@ final class DutchStrings extends Strings {
   String get editorFindCloseTooltip => 'Zoekvenster sluiten';
   @override
   String get readerFindListTooltip => 'Alle treffers';
+  @override
+  String get readerContentsFilter => 'Filter titels';
   @override
   String get editorFindReplaceModeTooltip => 'Vervangmodus';
   @override
@@ -6638,9 +6648,102 @@ final class DutchStrings extends Strings {
   @override
   String get shelfReading => 'Aan het lezen';
   @override
-  String get shelfGridPending =>
-      'Hier komen de boeken van de bibliotheek, met omslagen, filters en '
-      'sortering. Dat deel komt nog.';
+  String get shelfAll => 'Alles';
+  @override
+  String get shelfFound => 'Gevonden';
+  @override
+  String get shelfUnread => 'Ongelezen';
+  @override
+  String get shelfRead => 'Gelezen';
+  @override
+  String get shelfComics => 'Strips';
+  @override
+  String get shelfKind => 'Formaat';
+  @override
+  String get shelfState => 'Leesstatus';
+  @override
+  String get shelfRating => 'Beoordeling';
+  @override
+  String get shelfRatingAny => 'Elke beoordeling';
+  @override
+  String get shelfRated => 'Beoordeeld';
+  @override
+  String get shelfUnrated => 'Niet beoordeeld';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars sterren of meer';
+  @override
+  String shelfStars(int stars) => '$stars van de 5 sterren';
+  @override
+  String get shelfWithReview => 'Met recensie';
+  @override
+  String get shelfWithHighlights => 'Met markeringen';
+  @override
+  String get shelfOrigin => 'Catalogus';
+  @override
+  String get shelfOriginAny => 'Elke herkomst';
+  @override
+  String get shelfByHand => 'Handmatig toegevoegd';
+  @override
+  String get shelfAuthor => 'Auteur';
+  @override
+  String get shelfAuthorAny => 'Elke auteur';
+  @override
+  String get shelfSeries => 'Reeks';
+  @override
+  String get shelfSeriesAny => 'Elke reeks';
+  @override
+  String get shelfFindName => 'Een naam zoeken';
+  @override
+  String get shelfYourRating => 'Jouw beoordeling';
+  @override
+  String get shelfRatingHint =>
+      'Tik nogmaals op de gekozen ster om hem te wissen';
+  @override
+  String get shelfReview => 'Recensie';
+  @override
+  String get shelfReviewHint => 'Wat vond je ervan?';
+  @override
+  String get shelfReviewWhere =>
+      'Staat bovenaan de annotatienotitie van het boek';
+  @override
+  String shelfReadOn(String date) => 'Gelezen op $date';
+  @override
+  String get shelfMarkRead => 'Markeren als gelezen';
+  @override
+  String get shelfMarkUnread => 'Markeren als ongelezen';
+  @override
+  String get shelfReadAgain => 'Opnieuw lezen vanaf het begin';
+  @override
+  String get shelfBookDetails => 'Over het boek';
+  @override
+  String get shelfVerdictFailed =>
+      'De notitie van het boek kon niet worden geschreven';
+  @override
+  String get shelfOpenPlace => 'Plek openen';
+  @override
+  String get shelfSearch => 'In de boeken zoeken';
+  @override
+  String get shelfSearchHint => 'Titel of auteur';
+  @override
+  String get shelfSort => 'Sorteren op';
+  @override
+  String get shelfSortLastRead => 'Laatst gelezen';
+  @override
+  String get shelfSortTitle => 'Titel';
+  @override
+  String get shelfSortAdded => 'Datum toegevoegd';
+  @override
+  String get shelfFilters => 'Filters';
+  @override
+  String get shelfClearFilters => 'Filters wissen';
+  @override
+  String get shelfNoBooks =>
+      "Nog geen boeken. De EPUB's, pdf's en strips van de bibliotheek "
+      'verschijnen hier.';
+  @override
+  String get shelfNoMatch => 'Geen enkel boek komt overeen met deze filters.';
+  @override
+  String get shelfLoadFailed => 'De boeken konden niet worden gelezen.';
   @override
   String get catalogStorageFull => 'Er is geen ruimte meer op dit apparaat.';
   @override
@@ -6660,4 +6763,25 @@ final class DutchStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Boeken komen hier, één map per auteur.';
+  @override
+  String get catalogReadOnline => 'Online lezen';
+  @override
+  String get catalogPageNotPicture =>
+      'De catalogus heeft geen afbeelding gestuurd.';
+  @override
+  String get catalogPagesNotListed =>
+      "De catalogus heeft de lijst met pagina's van deze strip niet gestuurd.";
+  @override
+  String get catalogPublicTitle => 'Openbare catalogi';
+  @override
+  String get catalogPublicAdded => 'Toegevoegd';
+  @override
+  String get catalogPublicGutenberg =>
+      'Gratis boeken uit het publieke domein, in veel talen';
+  @override
+  String get catalogPublicTextos =>
+      'Gratis klassiekers van de literatuur, in het Spaans';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Gratis Poolse literatuur en schoolleesstof';
 }

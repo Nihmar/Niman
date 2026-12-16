@@ -359,6 +359,13 @@ final class BulgarianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Календар';
   @override
+  String get journalCalendarNewTabTitle => 'Отваряне на записите в нов раздел';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Запис, отворен от календара, получава собствен раздел, вместо да '
+      'заеме мястото на отворената бележка. На телефон всички бележки и '
+      'без това остават отворени.';
+  @override
   String get journalEventTimesTitle => 'Часове на събитията';
   @override
   String get journalEventTimesSubtitle =>
@@ -1670,6 +1677,8 @@ final class BulgarianStrings extends Strings {
   String get editorFindCloseTooltip => 'Затвори търсенето';
   @override
   String get readerFindListTooltip => 'Всички съвпадения';
+  @override
+  String get readerContentsFilter => 'Филтър на заглавията';
   @override
   String get editorFindReplaceModeTooltip => 'Режим на заместване';
   @override
@@ -6578,9 +6587,101 @@ final class BulgarianStrings extends Strings {
   @override
   String get shelfReading => 'Чета в момента';
   @override
-  String get shelfGridPending =>
-      'Тук ще са книгите на библиотеката, с корици, филтри и подредба. Тази '
-      'част предстои.';
+  String get shelfAll => 'Всички';
+  @override
+  String get shelfFound => 'Намерени';
+  @override
+  String get shelfUnread => 'Непрочетени';
+  @override
+  String get shelfRead => 'Прочетени';
+  @override
+  String get shelfComics => 'Комикси';
+  @override
+  String get shelfKind => 'Формат';
+  @override
+  String get shelfState => 'Състояние на четенето';
+  @override
+  String get shelfRating => 'Оценка';
+  @override
+  String get shelfRatingAny => 'Всякаква оценка';
+  @override
+  String get shelfRated => 'С оценка';
+  @override
+  String get shelfUnrated => 'Без оценка';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars звезди или повече';
+  @override
+  String shelfStars(int stars) => '$stars от 5 звезди';
+  @override
+  String get shelfWithReview => 'С отзив';
+  @override
+  String get shelfWithHighlights => 'С маркирания';
+  @override
+  String get shelfOrigin => 'Каталог';
+  @override
+  String get shelfOriginAny => 'Всякакъв произход';
+  @override
+  String get shelfByHand => 'Добавени ръчно';
+  @override
+  String get shelfAuthor => 'Автор';
+  @override
+  String get shelfAuthorAny => 'Всеки автор';
+  @override
+  String get shelfSeries => 'Серия';
+  @override
+  String get shelfSeriesAny => 'Всяка серия';
+  @override
+  String get shelfFindName => 'Търсене на име';
+  @override
+  String get shelfYourRating => 'Вашата оценка';
+  @override
+  String get shelfRatingHint =>
+      'Докоснете отново избраната звезда, за да премахнете оценката';
+  @override
+  String get shelfReview => 'Рецензия';
+  @override
+  String get shelfReviewHint => 'Какво мислите за нея?';
+  @override
+  String get shelfReviewWhere =>
+      'Пази се в началото на бележката с анотации на книгата';
+  @override
+  String shelfReadOn(String date) => 'Прочетена на $date';
+  @override
+  String get shelfMarkRead => 'Отбелязване като прочетена';
+  @override
+  String get shelfMarkUnread => 'Отбелязване като непрочетена';
+  @override
+  String get shelfReadAgain => 'Четене отново от началото';
+  @override
+  String get shelfBookDetails => 'За книгата';
+  @override
+  String get shelfVerdictFailed =>
+      'Бележката на книгата не можа да бъде записана';
+  @override
+  String get shelfOpenPlace => 'Отваряне на мястото';
+  @override
+  String get shelfSearch => 'Търсене в книгите';
+  @override
+  String get shelfSearchHint => 'Заглавие или автор';
+  @override
+  String get shelfSort => 'Подреждане по';
+  @override
+  String get shelfSortLastRead => 'Последно четене';
+  @override
+  String get shelfSortTitle => 'Заглавие';
+  @override
+  String get shelfSortAdded => 'Дата на добавяне';
+  @override
+  String get shelfFilters => 'Филтри';
+  @override
+  String get shelfClearFilters => 'Изчисти филтрите';
+  @override
+  String get shelfNoBooks =>
+      'Още няма книги. Тук се появяват EPUB, PDF и комиксите от библиотеката.';
+  @override
+  String get shelfNoMatch => 'Няма книга, която отговаря на тези филтри.';
+  @override
+  String get shelfLoadFailed => 'Книгите не можаха да бъдат прочетени.';
   @override
   String get catalogStorageFull => 'На устройството не е останало място.';
   @override
@@ -6600,4 +6701,24 @@ final class BulgarianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Книгите отиват тук, по една папка за автор.';
+  @override
+  String get catalogReadOnline => 'Четене онлайн';
+  @override
+  String get catalogPageNotPicture => 'Каталогът не изпрати изображение.';
+  @override
+  String get catalogPagesNotListed =>
+      'Каталогът не изпрати списък със страниците на този комикс.';
+  @override
+  String get catalogPublicTitle => 'Публични каталози';
+  @override
+  String get catalogPublicAdded => 'Добавен';
+  @override
+  String get catalogPublicGutenberg =>
+      'Безплатни книги в публичното достояние на много езици';
+  @override
+  String get catalogPublicTextos =>
+      'Безплатна класическа литература на испански';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Безплатна полска литература и училищно четиво';
 }

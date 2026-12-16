@@ -352,6 +352,13 @@ final class EnglishStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Calendar';
   @override
+  String get journalCalendarNewTabTitle => 'Open entries in a new tab';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'An entry opened from the calendar gets a tab of its own instead '
+      "of taking the open note's place. On a phone every note stays open "
+      'anyway.';
+  @override
   String get journalEventTimesTitle => 'Event times';
   @override
   String get journalEventTimesSubtitle =>
@@ -1649,6 +1656,8 @@ final class EnglishStrings extends Strings {
   String get editorFindCloseTooltip => 'Close find';
   @override
   String get readerFindListTooltip => 'All matches';
+  @override
+  String get readerContentsFilter => 'Filter titles';
   @override
   String get editorFindReplaceModeTooltip => 'Replace mode';
   @override
@@ -6469,9 +6478,99 @@ final class EnglishStrings extends Strings {
   @override
   String get shelfReading => 'Reading';
   @override
-  String get shelfGridPending =>
-      "The library's books will be listed here, with covers, filters and "
-      'sorting. That part is still to come.';
+  String get shelfAll => 'All';
+  @override
+  String get shelfFound => 'Found';
+  @override
+  String get shelfUnread => 'Unread';
+  @override
+  String get shelfRead => 'Read';
+  @override
+  String get shelfComics => 'Comics';
+  @override
+  String get shelfKind => 'Format';
+  @override
+  String get shelfState => 'Reading state';
+  @override
+  String get shelfRating => 'Rating';
+  @override
+  String get shelfRatingAny => 'Any rating';
+  @override
+  String get shelfRated => 'Rated';
+  @override
+  String get shelfUnrated => 'Not rated';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars stars or more';
+  @override
+  String shelfStars(int stars) => '$stars out of 5 stars';
+  @override
+  String get shelfWithReview => 'With a review';
+  @override
+  String get shelfWithHighlights => 'With highlights';
+  @override
+  String get shelfOrigin => 'Catalog';
+  @override
+  String get shelfOriginAny => 'Any origin';
+  @override
+  String get shelfByHand => 'Added by hand';
+  @override
+  String get shelfAuthor => 'Author';
+  @override
+  String get shelfAuthorAny => 'Any author';
+  @override
+  String get shelfSeries => 'Series';
+  @override
+  String get shelfSeriesAny => 'Any series';
+  @override
+  String get shelfFindName => 'Find a name';
+  @override
+  String get shelfYourRating => 'Your rating';
+  @override
+  String get shelfRatingHint => 'Tap the chosen star again to clear it';
+  @override
+  String get shelfReview => 'Review';
+  @override
+  String get shelfReviewHint => 'What did you make of it?';
+  @override
+  String get shelfReviewWhere =>
+      "Kept at the top of the book's annotation note";
+  @override
+  String shelfReadOn(String date) => 'Read on $date';
+  @override
+  String get shelfMarkRead => 'Mark as read';
+  @override
+  String get shelfMarkUnread => 'Mark as unread';
+  @override
+  String get shelfReadAgain => 'Read again from the start';
+  @override
+  String get shelfBookDetails => 'About the book';
+  @override
+  String get shelfVerdictFailed => "The book's note could not be written";
+  @override
+  String get shelfOpenPlace => 'Open the place';
+  @override
+  String get shelfSearch => 'Search the books';
+  @override
+  String get shelfSearchHint => 'Title or author';
+  @override
+  String get shelfSort => 'Sort by';
+  @override
+  String get shelfSortLastRead => 'Last read';
+  @override
+  String get shelfSortTitle => 'Title';
+  @override
+  String get shelfSortAdded => 'Date added';
+  @override
+  String get shelfFilters => 'Filters';
+  @override
+  String get shelfClearFilters => 'Clear filters';
+  @override
+  String get shelfNoBooks =>
+      "No books yet. The library's EPUBs, PDFs and comics show up here.";
+  @override
+  String get shelfNoMatch => 'No book matches these filters.';
+  @override
+  String get shelfLoadFailed => 'The books could not be read.';
   @override
   String get catalogStorageFull => 'There is no room left on this device.';
   @override
@@ -6490,4 +6589,23 @@ final class EnglishStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Books go here, one folder per author.';
+  @override
+  String get catalogReadOnline => 'Read online';
+  @override
+  String get catalogPageNotPicture => 'The catalog did not send a picture.';
+  @override
+  String get catalogPagesNotListed =>
+      'The catalog did not list the pages of this comic.';
+  @override
+  String get catalogPublicTitle => 'Public catalogs';
+  @override
+  String get catalogPublicAdded => 'Added';
+  @override
+  String get catalogPublicGutenberg =>
+      'Free public-domain books, in many languages';
+  @override
+  String get catalogPublicTextos => 'Free classics of literature, in Spanish';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Free Polish literature and school readings';
 }

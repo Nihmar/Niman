@@ -357,6 +357,14 @@ final class SwedishStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalender';
   @override
+  String get journalCalendarNewTabTitle =>
+      'Öppna dagboksanteckningar i en ny flik';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'En dagboksanteckning som öppnas från kalendern får en egen flik i '
+      'stället för att ta den öppna anteckningens plats. På en telefon förblir '
+      'alla anteckningar öppna ändå.';
+  @override
   String get journalEventTimesTitle => 'Händelsetider';
   @override
   String get journalEventTimesSubtitle =>
@@ -1667,6 +1675,8 @@ final class SwedishStrings extends Strings {
   String get editorFindCloseTooltip => 'Stäng sök';
   @override
   String get readerFindListTooltip => 'Alla träffar';
+  @override
+  String get readerContentsFilter => 'Filtrera titlar';
   @override
   String get editorFindReplaceModeTooltip => 'Ersättningsläge';
   @override
@@ -6580,9 +6590,101 @@ final class SwedishStrings extends Strings {
   @override
   String get shelfReading => 'Läser nu';
   @override
-  String get shelfGridPending =>
-      'Här visas bibliotekets böcker, med omslag, filter och sortering. Den '
-      'delen kommer senare.';
+  String get shelfAll => 'Alla';
+  @override
+  String get shelfFound => 'Hittade';
+  @override
+  String get shelfUnread => 'Olästa';
+  @override
+  String get shelfRead => 'Lästa';
+  @override
+  String get shelfComics => 'Serier';
+  @override
+  String get shelfKind => 'Format';
+  @override
+  String get shelfState => 'Lässtatus';
+  @override
+  String get shelfRating => 'Betyg';
+  @override
+  String get shelfRatingAny => 'Vilket betyg som helst';
+  @override
+  String get shelfRated => 'Betygsatta';
+  @override
+  String get shelfUnrated => 'Utan betyg';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars stjärnor eller fler';
+  @override
+  String shelfStars(int stars) => '$stars av 5 stjärnor';
+  @override
+  String get shelfWithReview => 'Med recension';
+  @override
+  String get shelfWithHighlights => 'Med markeringar';
+  @override
+  String get shelfOrigin => 'Katalog';
+  @override
+  String get shelfOriginAny => 'Valfritt ursprung';
+  @override
+  String get shelfByHand => 'Tillagda för hand';
+  @override
+  String get shelfAuthor => 'Författare';
+  @override
+  String get shelfAuthorAny => 'Valfri författare';
+  @override
+  String get shelfSeries => 'Serie';
+  @override
+  String get shelfSeriesAny => 'Valfri serie';
+  @override
+  String get shelfFindName => 'Hitta ett namn';
+  @override
+  String get shelfYourRating => 'Ditt betyg';
+  @override
+  String get shelfRatingHint =>
+      'Tryck på den valda stjärnan igen för att ta bort den';
+  @override
+  String get shelfReview => 'Recension';
+  @override
+  String get shelfReviewHint => 'Vad tyckte du om den?';
+  @override
+  String get shelfReviewWhere =>
+      'Sparas överst i bokens anteckning med kommentarer';
+  @override
+  String shelfReadOn(String date) => 'Läst den $date';
+  @override
+  String get shelfMarkRead => 'Markera som läst';
+  @override
+  String get shelfMarkUnread => 'Markera som oläst';
+  @override
+  String get shelfReadAgain => 'Läs igen från början';
+  @override
+  String get shelfBookDetails => 'Om boken';
+  @override
+  String get shelfVerdictFailed => 'Bokens anteckning kunde inte skrivas';
+  @override
+  String get shelfOpenPlace => 'Öppna stället';
+  @override
+  String get shelfSearch => 'Sök i böckerna';
+  @override
+  String get shelfSearchHint => 'Titel eller författare';
+  @override
+  String get shelfSort => 'Sortera efter';
+  @override
+  String get shelfSortLastRead => 'Senast läst';
+  @override
+  String get shelfSortTitle => 'Titel';
+  @override
+  String get shelfSortAdded => 'Datum tillagd';
+  @override
+  String get shelfFilters => 'Filter';
+  @override
+  String get shelfClearFilters => 'Rensa filter';
+  @override
+  String get shelfNoBooks =>
+      'Inga böcker än. Bibliotekets EPUB-filer, PDF-filer och serier visas '
+      'här.';
+  @override
+  String get shelfNoMatch => 'Ingen bok matchar de här filtren.';
+  @override
+  String get shelfLoadFailed => 'Böckerna kunde inte läsas.';
   @override
   String get catalogStorageFull => 'Det finns inget utrymme kvar på enheten.';
   @override
@@ -6602,4 +6704,23 @@ final class SwedishStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Böckerna hamnar här, en mapp per författare.';
+  @override
+  String get catalogReadOnline => 'Läs online';
+  @override
+  String get catalogPageNotPicture => 'Katalogen skickade ingen bild.';
+  @override
+  String get catalogPagesNotListed =>
+      'Katalogen skickade ingen lista över sidorna i den här serien.';
+  @override
+  String get catalogPublicTitle => 'Offentliga kataloger';
+  @override
+  String get catalogPublicAdded => 'Tillagd';
+  @override
+  String get catalogPublicGutenberg =>
+      'Gratis böcker i det fria, på många språk';
+  @override
+  String get catalogPublicTextos => 'Gratis litterära klassiker på spanska';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Gratis polsk litteratur och skolläsning';
 }
