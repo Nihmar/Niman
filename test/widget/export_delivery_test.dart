@@ -109,33 +109,6 @@ void main() {
           wrote: (root, path) async => told.add(path),
         );
 
-    test("a folder's export published in the library", () async {
-      final exports = delivery(open: library.path);
-      final target = (await exports.treeTarget(
-        const ExportIntoLibrary('Docs'),
-        name: 'Docs',
-        extension: 'zip',
-        root: library.path,
-      ))!;
-      File(target.path).writeAsBytesSync([1, 2, 3]);
-      final landing = await exports.publishTree(target, root: library.path);
-      expect(told, [landing.path]);
-      expect(p.isWithin(p.join(library.path, 'Docs'), landing.path!), isTrue);
-    });
-
-    test('nothing is told when another library is open now', () async {
-      final exports = delivery(open: p.join(library.path, '..', 'other'));
-      final target = (await exports.treeTarget(
-        const ExportIntoLibrary('Docs'),
-        name: 'Docs',
-        extension: 'zip',
-        root: library.path,
-      ))!;
-      File(target.path).writeAsBytesSync([1, 2, 3]);
-      await exports.publishTree(target, root: library.path);
-      expect(told, isEmpty);
-    });
-
     testWidgets('a note exported into the library, and one the save dialog '
         'put there', (tester) async {
       final saved = p.join(library.path, 'Docs', 'picked.pdf');

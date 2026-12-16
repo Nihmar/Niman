@@ -1,12 +1,13 @@
 // Settings → Export (#1285): the paper a PDF export is printed on, picked
 // from the sizes offered, kept app-wide, and found by the settings search;
-// and, with a shell around it, the exports it starts (#1411).
+// and, with a shell around it, the conversions it starts (#1411, #1548).
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/core/language.dart';
 import 'package:niman/src/export/paper_size.dart';
 import 'package:niman/src/ui/settings.dart';
+import 'package:niman/src/ui/settings_convert.dart';
 import 'package:niman/src/ui/settings_export.dart';
-import 'package:niman/src/ui/settings_exports.dart';
 import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -68,19 +69,20 @@ void main() {
     );
   });
 
-  group('the exports it starts (#1411)', () {
+  group('the conversions it starts (#1411, #1548)', () {
     var notes = 0;
     var libraries = 0;
     BuildContext? noteContext;
 
     SettingsHost hostFor({String? shown}) => SettingsHost(
-      exports: SettingsExports(
+      convert: SettingsConvert(
         shownNote: () => shown,
-        exportNote: (context) async {
+        convertNote: (context) async {
           notes++;
           noteContext = context;
         },
-        exportLibrary: (context) async => libraries++,
+        convertLibrary: (context) async => libraries++,
+        pickAndConvert: (context, {required page}) async {},
       ),
     );
 
@@ -95,7 +97,7 @@ void main() {
       noteContext = null;
     });
 
-    testWidgets('Export library… exports the library', (tester) async {
+    testWidgets('Convert library… converts the library', (tester) async {
       await pump(tester, host: hostFor(shown: 'Docs/Plan.md'));
       await openArea(tester);
       await tester.tap(find.byKey(const Key('export-library-setting')));
@@ -104,7 +106,7 @@ void main() {
       expect(notes, 0);
     });
 
-    testWidgets('Export note… names the note and exports it', (tester) async {
+    testWidgets('Convert… names the note and converts it', (tester) async {
       await pump(tester, host: hostFor(shown: 'Docs/Plan.md'));
       await openArea(tester);
       final row = find.byKey(const Key('export-note-setting'));
@@ -138,24 +140,66 @@ void main() {
       expect(notes, 0);
     });
 
-    testWidgets('a folder is pointed to its row menu', (tester) async {
-      await pump(tester, host: hostFor());
-      await openArea(tester);
-      expect(
-        find.text(AppStrings.exportFolderHint(AppStrings.exportFolderTitle)),
-        findsOneWidget,
-      );
-    });
-
-    testWidgets('the settings search finds both', (tester) async {
-      await pump(tester, host: hostFor());
+    Future<void> search(WidgetTester tester, String query) async {
       await tester.enterText(
         find.byKey(const Key('settings-search-field')),
-        'export',
+        query,
       );
       await tester.pumpAndSettle(const Duration(milliseconds: 400));
-      expect(find.text(AppStrings.exportNoteTitle), findsOneWidget);
-      expect(find.text(AppStrings.exportLibraryTitle), findsOneWidget);
+    }
+
+    // What the rows were called when they were exports, and the formats they
+    // made, still find them (#1548).
+    for (final query in ['export', 'markdown', 'epub', 'pdf', 'html']) {
+      testWidgets('the settings search finds both by "$query"', (tester) async {
+        await pump(tester, host: hostFor());
+        await search(tester, query);
+        expect(find.text(AppStrings.convertCommand), findsOneWidget);
+        expect(find.text(AppStrings.convertLibraryCommand), findsOneWidget);
+      });
+    }
+
+    testWidgets('a book and a page picked in Maintenance are found by their '
+        'old words', (tester) async {
+      await pump(tester, host: hostFor());
+      for (final query in ['epub', 'markdown']) {
+        await search(tester, query);
+        expect(find.text(AppStrings.convertBookCommand), findsOneWidget);
+      }
+      await search(tester, 'html');
+      expect(find.text(AppStrings.convertPageCommand), findsOneWidget);
+    });
+
+    testWidgets('in Italian, "esporta" finds them too', (tester) async {
+      AppLanguages.choice = AppLanguage.italian;
+      addTearDown(AppLanguages.reset);
+      await pump(tester, host: hostFor());
+      await search(tester, 'esporta');
+      expect(find.text(AppStrings.convertCommand), findsOneWidget);
+      expect(find.text(AppStrings.convertLibraryCommand), findsOneWidget);
+    });
+
+    testWidgets('Maintenance picks a book or a page, and converts it', (
+      tester,
+    ) async {
+      final picked = <bool>[];
+      await pump(
+        tester,
+        host: SettingsHost(
+          convert: SettingsConvert(
+            shownNote: () => null,
+            convertNote: (context) async {},
+            convertLibrary: (context) async {},
+            pickAndConvert: (context, {required page}) async =>
+                picked.add(page),
+          ),
+        ),
+      );
+      await tester.tap(find.byKey(const Key('epub-convert-setting')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('html-convert-setting')));
+      await tester.pump();
+      expect(picked, [false, true]);
     });
 
     testWidgets('without a shell the area holds the paper alone', (

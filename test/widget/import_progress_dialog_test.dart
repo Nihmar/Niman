@@ -5,7 +5,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:niman/src/ui/convert_progress_dialog.dart';
+import 'package:niman/src/ui/import_progress_dialog.dart';
 
 void main() {
   Future<BuildContext> pumpHost(WidgetTester tester) async {
@@ -24,10 +24,10 @@ void main() {
   }
 
   void showProgress(BuildContext context, Future<void> done) =>
-      ConvertProgressDialog.show(
+      ImportProgressDialog.show(
         context,
         // A determinate bar settles; the spinner of an unknown one never does.
-        progress: ValueNotifier<ConvertProgress?>((
+        progress: ValueNotifier<ImportProgress?>((
           done: 1,
           total: 2,
           what: 'a.png',
@@ -35,6 +35,7 @@ void main() {
         done: done,
         cancel: () async {},
         reading: 'Reading',
+        title: 'Import',
         key: const Key('progress'),
       );
 

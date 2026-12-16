@@ -4,8 +4,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/convert/convert_runner.dart';
 import 'package:niman/src/export/export_progress_host.dart';
-import 'package:niman/src/export/export_working_dialog.dart';
+import 'package:niman/src/ui/convert/convert_run_dialog.dart';
 
 void main() {
   Future<Completer<void>> start(
@@ -23,8 +24,8 @@ void main() {
             onPressed: () => showExportProgress(
               context,
               done: done.future,
-              build: (context, {required modal}) => ExportWorkingDialog(
-                title: 'note',
+              build: (context, {required modal}) => ConvertRunDialog(
+                runner: ConvertRunner(const []),
                 done: done.future,
                 closeOnDone: modal,
               ),
@@ -60,9 +61,9 @@ void main() {
   testWidgets('a phone gets the dialog', (tester) async {
     final done = await start(tester, dense: false);
     expect(find.byKey(const Key('export-progress-card')), findsNothing);
-    expect(find.byKey(const Key('export-working')), findsOne);
+    expect(find.byKey(const Key('convert-progress')), findsOne);
     done.complete();
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('export-working')), findsNothing);
+    expect(find.byKey(const Key('convert-progress')), findsNothing);
   });
 }

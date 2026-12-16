@@ -321,11 +321,11 @@ void main() {
       // A folder alone: nothing to pin and nothing to duplicate.
       expect(enabled(tester, 'pin'), isFalse);
       expect(enabled(tester, 'duplicate'), isFalse);
-      expect(enabled(tester, 'export'), isTrue);
+      expect(enabled(tester, 'convert'), isTrue);
       expect(enabled(tester, 'move'), isTrue);
       expect(enabled(tester, 'delete'), isTrue);
       final places = [
-        for (final action in ['export', 'move', 'pin', 'duplicate', 'delete'])
+        for (final action in ['convert', 'move', 'pin', 'duplicate', 'delete'])
           tester.getRect(key('selection-bar-$action')),
       ];
 
@@ -335,7 +335,7 @@ void main() {
       expect(enabled(tester, 'pin'), isTrue);
       expect(enabled(tester, 'duplicate'), isTrue);
       expect(places, [
-        for (final action in ['export', 'move', 'pin', 'duplicate', 'delete'])
+        for (final action in ['convert', 'move', 'pin', 'duplicate', 'delete'])
           tester.getRect(key('selection-bar-$action')),
       ]);
     });

@@ -192,7 +192,7 @@ void main() {
     await tester.tap(noteRow('Other'), buttons: kSecondaryButton);
     await settle(tester);
 
-    expect(find.byKey(const Key('marked-menu-export')), findsOne);
+    expect(find.byKey(const Key('marked-menu-convert')), findsOne);
     expect(find.byKey(const Key('marked-menu-pin')), findsNothing);
     expect(find.byKey(const Key('marked-menu-duplicate')), findsNothing);
   }, variant: _linux);

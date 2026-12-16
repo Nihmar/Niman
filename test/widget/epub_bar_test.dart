@@ -328,7 +328,7 @@ void main() {
         AppStrings.annotateAction,
         AppStrings.epubLookTitle,
         AppStrings.copyPlaceLink,
-        AppStrings.convertAction,
+        AppStrings.convertCommand,
       ]) {
         expect(find.text(text), findsOneWidget);
       }

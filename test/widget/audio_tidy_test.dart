@@ -102,7 +102,7 @@ void main() {
     await tester.tap(find.byKey(const Key('note-menu')));
     await settle(tester);
 
-    expect(find.byKey(const Key('note-menu-export')), findsOneWidget);
+    expect(find.byKey(const Key('note-menu-convert')), findsOneWidget);
     expect(find.byKey(const Key('note-menu-format')), findsNothing);
   });
 
@@ -113,7 +113,7 @@ void main() {
     final savesBefore = controller.saves.length;
     await openPalette(tester, AppStrings.formatNoteTitle);
 
-    // The palette is open — Export is still there — and the tidy is not.
+    // The palette is open — Convert is still there — and the tidy is not.
     expect(offered(tester), contains(AppCommand.exportNote));
     expect(offered(tester), isNot(contains(AppCommand.formatNote)));
     expect(controller.saves.length, savesBefore, reason: 'nothing written');
