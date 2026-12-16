@@ -97,8 +97,12 @@ final class _Content extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    // "n of m" says something only past one file; for one, the name of the
+    // file in hand is under the bar.
     final text = progress.paused
         ? AppStrings.convertPaused
+        : !progress.several
+        ? (progress.current.isEmpty ? AppStrings.convertPreparing : null)
         : progress.done == 0 && progress.current.isEmpty
         ? AppStrings.convertPreparing
         : AppStrings.convertProgress(progress.done, progress.total);
@@ -111,10 +115,11 @@ final class _Content extends StatelessWidget {
           value: progress.fraction,
         ),
         const SizedBox(height: 12),
-        Semantics(
-          liveRegion: true,
-          child: Text(text, key: const Key('convert-count')),
-        ),
+        if (text != null)
+          Semantics(
+            liveRegion: true,
+            child: Text(text, key: const Key('convert-count')),
+          ),
         if (progress.current.isNotEmpty)
           Text(
             p.posix.basename(progress.current.replaceAll(r'\', '/')),

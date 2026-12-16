@@ -249,6 +249,25 @@ void main() {
         expect(find.text(AppStrings.convertReportConverted(3)), findsOneWidget);
       });
 
+      testWidgets('one file says its name, not "1 of 1"', (tester) async {
+        final a = _Step('only.md');
+        steps = [a];
+        await pumpApp(tester, wide: wide);
+        await begin(tester);
+        expect(find.text('only.md'), findsOneWidget);
+        expect(find.text(AppStrings.convertProgress(0, 1)), findsNothing);
+        expect(find.byKey(const Key('convert-count')), findsNothing);
+        expect(
+          tester.widget<LinearProgressIndicator>(key('convert-bar')).value,
+          isNull,
+        );
+        a.finish();
+        await settle(tester);
+        await settle(tester);
+        await tester.tap(key('convert-close'));
+        await settle(tester);
+      });
+
       testWidgets('Stop halfway keeps what is finished and starts no more', (
         tester,
       ) async {
