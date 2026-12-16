@@ -3,6 +3,8 @@
 /// frame that measured what it landed among (#256, §8.4.3).
 library;
 
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/markdown/render/read_entries.dart';
 import 'package:niman/src/markdown/render/scroll_anchor.dart';
@@ -44,6 +46,10 @@ final class ReadJumps {
   /// jump into a note of thirty-word paragraphs: three passes, and the last one
   /// moves nothing.
   static const int maxAttempts = 12;
+
+  /// How far from its place a move may leave the view, in pixels, and be
+  /// there.
+  static const double _landing = 0.5;
 
   /// How many pointers are down on the view: a finger on the page, or a
   /// mouse button held on it.
@@ -122,7 +128,7 @@ final class ReadJumps {
     final offset = heights
         .offsetOf(index)
         .clamp(0.0, controller.position.maxScrollExtent);
-    final moved = (controller.position.pixels - offset).abs() > 0.5;
+    final moved = (controller.position.pixels - offset).abs() > _landing;
     if (moved) {
       controller.jumpTo(offset);
     } else if (attempt > 0) {
@@ -140,6 +146,11 @@ final class ReadJumps {
   /// block's lines share its height evenly, so a paragraph of one line is
   /// that line and a code block of forty is cut in forty. Null while there
   /// is nothing drawn to ask.
+  ///
+  /// A line whose top is within [_landing] of the view's is the one at the
+  /// top: a move that lands on it is done there, and the sum of the heights
+  /// above it is not exact to the last digit. Without this the view set at a
+  /// chapter could say it was at the end of the one before.
   ScrollAnchor? get topAnchor {
     final heights = entries.heights;
     final blocks = entries.blocks;
@@ -147,7 +158,7 @@ final class ReadJumps {
     if (heights == null || blocks.isEmpty || !scroll.hasClients) return null;
     final y = scroll.offset - top();
     if (y <= 0) return (line: 0, fraction: 0.0);
-    final index = heights.indexAt(y);
+    final index = heights.indexAt(y + _landing);
     if (index == null) {
       // Past the blocks, in the footnotes: the note's last line, whole.
       return (line: blocks.last.endLine - 1, fraction: 1.0);
@@ -155,10 +166,14 @@ final class ReadJumps {
     final block = blocks[index];
     final extent = heights.extentFor(index);
     final lines = block.endLine - block.startLine;
-    final into = extent > 0 ? (y - heights.offsetOf(index)) / extent : 0.0;
-    final exact = into.clamp(0.0, 1.0) * lines;
-    final line = exact.floor().clamp(0, lines - 1);
-    return (line: block.startLine + line, fraction: exact - line);
+    final past = y - heights.offsetOf(index);
+    double linesIn(double height) =>
+        extent > 0 ? (height / extent).clamp(0.0, 1.0) * lines : 0.0;
+    final line = linesIn(past + _landing).floor().clamp(0, lines - 1);
+    return (
+      line: block.startLine + line,
+      fraction: math.max(0, linesIn(past) - line),
+    );
   }
 
   /// Scrolls the view so [anchor]'s line is at its top, as far into it as
@@ -184,7 +199,7 @@ final class ReadJumps {
         ? 0.0
         : (top() + heights.offsetOf(index) + into * heights.extentFor(index))
               .clamp(0.0, scroll.position.maxScrollExtent);
-    final moved = (scroll.position.pixels - offset).abs() > 0.5;
+    final moved = (scroll.position.pixels - offset).abs() > _landing;
     if (moved) {
       scroll.jumpTo(offset);
     } else if (attempt > 0) {
@@ -204,7 +219,7 @@ final class ReadJumps {
     final pass = _passOf(since);
     if (!scroll.hasClients || pass == null) return;
     final end = scroll.position.maxScrollExtent;
-    if ((scroll.position.pixels - end).abs() <= 0.5 && attempt > 0) return;
+    if ((scroll.position.pixels - end).abs() <= _landing && attempt > 0) return;
     scroll.jumpTo(end);
     if (attempt >= maxAttempts) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
