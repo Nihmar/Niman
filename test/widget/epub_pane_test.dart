@@ -1,6 +1,5 @@
 // An EPUB picked in the tree is read in the note pane (#280): drawn by the
-// note's read view in the books' own look, its contents a sheet from the
-// row below that jumps to the chapter picked.
+// note's read view in the books' own look.
 //
 // XHTML is written in pieces, and a space between two would be a word
 // of the book: its literals run on without one.
@@ -302,27 +301,6 @@ void main() {
       expect(find.byKey(const Key('epub-status-line')), findsNothing);
       await tester.pumpWidget(const SizedBox());
     });
-  });
-
-  testWidgets('the contents sheet jumps to the entry picked', (tester) async {
-    await pump(tester, twoChapters());
-    await tester.tap(find.byKey(const Key('epub-contents-button')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('epub-contents')), findsOneWidget);
-    // The chapter being read is the one marked.
-    expect(
-      tester
-          .widget<ListTile>(find.byKey(const Key('epub-contents-0')))
-          .selected,
-      isTrue,
-    );
-    expect(find.text('The end.'), findsNothing);
-    await tester.tap(find.byKey(const Key('epub-contents-1')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('epub-contents')), findsNothing);
-    expect(find.text('The end.'), findsOneWidget);
-    expect(find.text('Chapter one'), findsNothing);
-    await tester.pumpWidget(const SizedBox());
   });
 
   testWidgets('the convert entry waits for the book, then converts it', (

@@ -42,18 +42,19 @@ final class EpubLineKeeper with WidgetsBindingObserver {
   void moved({required bool held}) {
     _held = held;
     _watching = true;
-    _keep();
+    keep();
   }
 
   @override
   void didChangeMetrics() {
     if (!_watching) return;
     if (!_held) _watching = false;
-    _keep();
+    keep();
   }
 
-  /// Notes where the view is, and puts it back after the frame.
-  void _keep() {
+  /// Notes where the view is, and puts it back after the frame: the next one
+  /// moves it, or changes its width.
+  void keep() {
     _noted = _measure();
     WidgetsBinding.instance.addPostFrameCallback((_) => _restore());
   }

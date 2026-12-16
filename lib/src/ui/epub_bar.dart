@@ -23,6 +23,7 @@ import 'package:niman/src/ui/epub_book_sheet.dart';
 import 'package:niman/src/ui/epub_progress_line.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/place_link_button.dart';
+import 'package:niman/src/ui/reader_contents/reader_contents_pane.dart';
 import 'package:niman/src/ui/row_group_divider.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
@@ -84,9 +85,8 @@ final class EpubBar extends StatelessWidget {
   /// Opens the find bar over the book (#1498); null while it is read.
   final VoidCallback? onFind;
 
-  /// Opens the book's contents, from the button's place, as
-  /// [onEditLook].
-  final ValueChanged<Rect?>? onContents;
+  /// Shows the book's contents, or puts them away; null while it has none.
+  final VoidCallback? onContents;
 
   /// Converts the book into notes (#1138); null while it is read, or
   /// where there is no library to convert it into.
@@ -244,12 +244,10 @@ final class EpubBar extends StatelessWidget {
     builder: (context) => IconButton(
       key: const Key('epub-contents-button'),
       tooltip: AppStrings.outlineTooltip,
+      isSelected: ReaderContentsScope.shownOf(context),
       icon: const Icon(Icons.toc),
       visualDensity: density,
-      onPressed: switch (onContents) {
-        final open? => () => open(menuAnchorOf(context)),
-        null => null,
-      },
+      onPressed: onContents,
     ),
   );
 

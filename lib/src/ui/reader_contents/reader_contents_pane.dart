@@ -14,13 +14,21 @@ import 'package:niman/src/ui/reader_contents/reader_contents_view.dart';
 /// is, and those inside whether the panel shows.
 final class ReaderContentsScope extends StatelessWidget {
   /// The pane [child].
-  const new({required this.contents, required this.child, super.key});
+  const new({
+    required this.contents,
+    required this.child,
+    this.theme,
+    super.key,
+  });
 
   /// The contents of the file read.
   final ReaderContents contents;
 
   /// The pane.
   final Widget child;
+
+  /// The panel's look; null for the one around the text.
+  final ThemeData? theme;
 
   /// Whether the contents show beside or over the text at [context]; false
   /// outside a reader.
@@ -41,6 +49,7 @@ final class ReaderContentsScope extends StatelessWidget {
             contents: contents,
             beside: contents.beside,
             over: contents.over,
+            theme: theme,
             child: child!,
           ),
           child: child,
@@ -56,31 +65,31 @@ final class _ContentsAt extends InheritedWidget {
     required this.contents,
     required this.beside,
     required this.over,
+    required this.theme,
     required super.child,
   });
 
   final ReaderContents contents;
   final bool beside;
   final bool over;
+  final ThemeData? theme;
 
   @override
   bool updateShouldNotify(_ContentsAt oldWidget) =>
       !identical(contents, oldWidget.contents) ||
       beside != oldWidget.beside ||
-      over != oldWidget.over;
+      over != oldWidget.over ||
+      theme != oldWidget.theme;
 }
 
 /// The text of a reader, [child], with its contents where its
 /// [ReaderContentsScope] has them.
 final class ReaderContentsHost extends StatelessWidget {
   /// The text, and the panel of its contents.
-  const new({required this.child, this.theme, this.foot = 0, super.key});
+  const new({required this.child, this.foot = 0, super.key});
 
   /// The text.
   final Widget child;
-
-  /// The panel's look; null for the pane's own.
-  final ThemeData? theme;
 
   /// The height at the panel's bottom something else may cover.
   final double foot;
@@ -101,10 +110,7 @@ final class ReaderContentsHost extends StatelessWidget {
           children: [
             Expanded(child: child),
             if (at.beside)
-              SizedBox(
-                width: ReaderContents.width,
-                child: _panel(context, at.contents),
-              ),
+              SizedBox(width: ReaderContents.width, child: _panel(context, at)),
           ],
         ),
         if (at.over) ...[
@@ -122,7 +128,7 @@ final class ReaderContentsHost extends StatelessWidget {
             child: LayoutBuilder(
               builder: (context, box) => SizedBox(
                 width: math.min(ReaderContents.width, box.maxWidth - _leftBare),
-                child: _panel(context, at.contents, over: true),
+                child: _panel(context, at, over: true),
               ),
             ),
           ),
@@ -131,12 +137,9 @@ final class ReaderContentsHost extends StatelessWidget {
     );
   }
 
-  Widget _panel(
-    BuildContext context,
-    ReaderContents contents, {
-    bool over = false,
-  }) {
-    final look = theme ?? Theme.of(context);
+  Widget _panel(BuildContext context, _ContentsAt at, {bool over = false}) {
+    final contents = at.contents;
+    final look = at.theme ?? Theme.of(context);
     const corner = Radius.circular(10);
     return Theme(
       data: look,

@@ -88,7 +88,7 @@ void main() {
               linkType: LinkType.wikilink,
               title: title,
               onEditLook: full ? (anchor) => onEditLook?.call(anchor) : null,
-              onContents: full ? (_) {} : null,
+              onContents: full ? () {} : null,
               onConvert: full ? () => onConvert?.call() : null,
               here: full ? place : null,
               onAnnotate: full ? () => onAnnotate?.call() : null,
