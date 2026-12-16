@@ -260,7 +260,6 @@ void main() {
         expect(folders, contains('Trips 2'));
         expect(folders, isNot(contains('Trips 3')));
       },
-      skip: false,
     );
   });
 

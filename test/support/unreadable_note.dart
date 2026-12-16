@@ -6,9 +6,12 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// Makes [path] a file that is listed and cannot be read, until the test
 /// ends: a Unix socket where there are such, and a file locked by another
-/// handle where Windows locks are mandatory.
+/// handle where Windows locks are mandatory. A file already there is replaced.
 Future<void> makeUnreadable(String path) async {
   if (!Platform.isWindows) {
+    // A socket is bound only where nothing is.
+    final there = File(path);
+    if (await there.exists()) await there.delete();
     final server = await ServerSocket.bind(
       InternetAddress(path, type: InternetAddressType.unix),
       0,
