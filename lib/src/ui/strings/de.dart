@@ -1251,6 +1251,8 @@ final class GermanStrings extends Strings {
   @override
   String get readerFindListTooltip => 'Alle Treffer';
   @override
+  String get readerContentsFilter => 'Titel filtern';
+  @override
   String get editorFindReplaceModeTooltip => 'Ersetzen-Modus';
   @override
   String get editorReplaceOneTooltip => 'Diesen Treffer ersetzen';

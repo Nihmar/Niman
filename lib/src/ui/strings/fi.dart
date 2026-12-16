@@ -1249,6 +1249,8 @@ final class FinnishStrings extends Strings {
   @override
   String get readerFindListTooltip => 'Kaikki osumat';
   @override
+  String get readerContentsFilter => 'Suodata otsikoita';
+  @override
   String get editorFindReplaceModeTooltip => 'Korvaustila';
   @override
   String get editorReplaceOneTooltip => 'Korvaa tämä osuma';

@@ -1245,6 +1245,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get readerFindListTooltip => 'Vsa ujemanja';
   @override
+  String get readerContentsFilter => 'Filtriraj naslove';
+  @override
   String get editorFindReplaceModeTooltip => 'Način zamenjave';
   @override
   String get editorReplaceOneTooltip => 'Zamenjaj ta zadetek';

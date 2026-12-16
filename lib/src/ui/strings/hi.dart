@@ -1228,6 +1228,8 @@ final class HindiStrings extends Strings {
   @override
   String get readerFindListTooltip => 'सभी मिलान';
   @override
+  String get readerContentsFilter => 'शीर्षक फ़िल्टर करें';
+  @override
   String get editorFindReplaceModeTooltip => 'बदलाव मोड';
   @override
   String get editorReplaceOneTooltip => 'यह मेल बदलें';

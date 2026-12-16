@@ -1265,6 +1265,8 @@ final class FrenchStrings extends Strings {
   @override
   String get readerFindListTooltip => 'Toutes les occurrences';
   @override
+  String get readerContentsFilter => 'Filtrer les titres';
+  @override
   String get editorFindReplaceModeTooltip => 'Mode remplacement';
   @override
   String get editorReplaceOneTooltip => 'Remplacer cette correspondance';

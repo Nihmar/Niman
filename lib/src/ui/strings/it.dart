@@ -1257,6 +1257,8 @@ final class ItalianStrings extends Strings {
   @override
   String get readerFindListTooltip => 'Tutte le occorrenze';
   @override
+  String get readerContentsFilter => 'Filtra i titoli';
+  @override
   String get editorFindReplaceModeTooltip => 'Modalità sostituzione';
   @override
   String get editorReplaceOneTooltip => 'Sostituisci questa';

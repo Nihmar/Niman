@@ -1176,6 +1176,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get readerFindListTooltip => 'すべての一致';
   @override
+  String get readerContentsFilter => 'タイトルを絞り込む';
+  @override
   String get editorFindReplaceModeTooltip => '置換モード';
   @override
   String get editorReplaceOneTooltip => 'この一致を置換';

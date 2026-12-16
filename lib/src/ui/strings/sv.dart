@@ -1247,6 +1247,8 @@ final class SwedishStrings extends Strings {
   @override
   String get readerFindListTooltip => 'Alla träffar';
   @override
+  String get readerContentsFilter => 'Filtrera titlar';
+  @override
   String get editorFindReplaceModeTooltip => 'Ersättningsläge';
   @override
   String get editorReplaceOneTooltip => 'Ersätt den här träffen';

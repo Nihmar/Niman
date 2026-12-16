@@ -1237,6 +1237,8 @@ final class CroatianStrings extends Strings {
   @override
   String get readerFindListTooltip => 'Sva podudaranja';
   @override
+  String get readerContentsFilter => 'Filtriraj naslove';
+  @override
   String get editorFindReplaceModeTooltip => 'Način zamjene';
   @override
   String get editorReplaceOneTooltip => 'Zamijeni ovaj rezultat';

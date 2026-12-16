@@ -1242,6 +1242,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get readerFindListTooltip => 'Всички съвпадения';
   @override
+  String get readerContentsFilter => 'Филтър на заглавията';
+  @override
   String get editorFindReplaceModeTooltip => 'Режим на заместване';
   @override
   String get editorReplaceOneTooltip => 'Замени този резултат';

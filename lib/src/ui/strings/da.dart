@@ -1236,6 +1236,8 @@ final class DanishStrings extends Strings {
   @override
   String get readerFindListTooltip => 'Alle fund';
   @override
+  String get readerContentsFilter => 'Filtrér titler';
+  @override
   String get editorFindReplaceModeTooltip => 'Erstatningstilstand';
   @override
   String get editorReplaceOneTooltip => 'Erstat denne match';
