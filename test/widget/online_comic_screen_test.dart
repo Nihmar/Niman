@@ -22,6 +22,7 @@ import 'package:niman/src/opds/opds_page_stream.dart';
 import 'package:niman/src/opds/pages/online_comic.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/online_comic_places.dart';
+import 'package:niman/src/reading/reading_progress.dart';
 import 'package:niman/src/ui/comic_pane.dart';
 import 'package:niman/src/ui/shelf/online_comic_screen.dart';
 import 'package:niman/src/ui/shelf/shelf_routes.dart';
@@ -160,9 +161,6 @@ void main() {
     }
     routes.closeAll();
     await tester.pumpAndSettle();
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 100)),
-    );
   }
 
   /// Lets everything go, the library with it.
@@ -221,7 +219,11 @@ void main() {
           await tester.pump(const Duration(milliseconds: 400));
         }
         expect(pane(tester).page, 3);
+        // The pane lets the comic go and its place is written on an isolate:
+        // however long that takes, the write says when it is done.
+        final before = ReadingProgress.written.value;
         await close(tester);
+        await until(tester, () => ReadingProgress.written.value > before);
         expect(
           await kept(tester),
           isA<PdfLocation>().having((l) => l.page, 'page', 3),
