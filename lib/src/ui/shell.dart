@@ -1536,7 +1536,9 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     if (_selection.takePreview() case final path?) {
       _workspace.showPreviewWhenOpen(path);
     }
-    _leaveZenIfEmpty();
+    // With nothing open left to read, the chrome and the window size come
+    // back rather than wait.
+    _immersive.leaveIfEmpty();
     final props = ShellLayoutProps(
       controller: controller,
       selectedPath: selectedPath,
@@ -1697,11 +1699,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
 
   /// Whether Zen is what is on screen.
   bool get _inZen => _immersive.inZen;
-
-  /// Leaves Zen once there is nothing left for it to show — the last tab
-  /// closed, another place of the rail chosen, the window narrowed — so
-  /// the chrome and the window size come back rather than wait.
-  void _leaveZenIfEmpty() => _immersive.leaveIfEmpty();
 
   /// The keys the user chose, winning in both editors too (#159); not
   /// under a dialog or another screen.

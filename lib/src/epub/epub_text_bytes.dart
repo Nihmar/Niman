@@ -44,6 +44,48 @@ String decodeEpubText(Uint8List bytes) {
   return utf8.decode(bytes, allowMalformed: true);
 }
 
+/// How a text file is encoded, as [decodeEpubText] reads it.
+enum EpubTextEncoding {
+  /// UTF-8, with no byte order mark.
+  utf8,
+
+  /// UTF-8 behind a byte order mark.
+  utf8Bom,
+
+  /// UTF-16, little endian, with or without its mark.
+  utf16le,
+
+  /// UTF-16, big endian, with or without its mark.
+  utf16be,
+
+  /// A single-byte encoding read as Windows-1252.
+  windows1252,
+}
+
+/// What [decodeEpubText] reads [bytes] as, and whether a byte order mark
+/// opens them.
+({EpubTextEncoding encoding, bool bom}) epubTextEncodingOf(Uint8List bytes) {
+  if (_startsWith(bytes, const [0xEF, 0xBB, 0xBF])) {
+    return (encoding: EpubTextEncoding.utf8Bom, bom: true);
+  }
+  if (_startsWith(bytes, const [0xFE, 0xFF])) {
+    return (encoding: EpubTextEncoding.utf16be, bom: true);
+  }
+  if (_startsWith(bytes, const [0xFF, 0xFE])) {
+    return (encoding: EpubTextEncoding.utf16le, bom: true);
+  }
+  if (_startsWith(bytes, const [0x3C, 0x00, 0x3F, 0x00])) {
+    return (encoding: EpubTextEncoding.utf16le, bom: false);
+  }
+  if (_startsWith(bytes, const [0x00, 0x3C, 0x00, 0x3F])) {
+    return (encoding: EpubTextEncoding.utf16be, bom: false);
+  }
+  if (_singleByteLabels.contains(_declaredEncoding(bytes))) {
+    return (encoding: EpubTextEncoding.windows1252, bom: false);
+  }
+  return (encoding: EpubTextEncoding.utf8, bom: false);
+}
+
 /// The names of the single-byte encodings read as Windows-1252: the WHATWG
 /// labels of ISO-8859-1 and Windows-1252 (which a browser makes one) and
 /// their common spellings.

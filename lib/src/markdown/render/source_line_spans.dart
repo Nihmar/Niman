@@ -279,12 +279,14 @@ extension SourceLineSpans on SourceLine {
     // A table row's pieces box no bracket: the rows `live` lays out in
     // columns are not drawn as source.
     final boxes = ink == null ? brackets : const <(int, bool)>[];
+    final edited = ink == null ? changed : const <(int, int)>[];
     final cuts = <int>{start, end};
     for (final range in <(int, int)?>[
       chosen,
       written,
       held,
       for (final match in matches) (match.$1, match.$2),
+      ...edited,
       for (final box in boxes) (box.$1, box.$1 + 1),
       for (final hidden in concealed) (hidden.$1, hidden.$2),
     ]) {
@@ -317,6 +319,18 @@ extension SourceLineSpans on SourceLine {
         piece = (piece ?? const TextStyle()).copyWith(
           background: Paint()..color = _selectionColor,
         );
+      }
+      // The words changed since the note was opened (#1535): the theme's own
+      // colour for what is added, behind and under them.
+      for (final words in edited) {
+        if (from >= words.$1 && to <= words.$2) {
+          piece = (piece ?? const TextStyle()).copyWith(
+            background: Paint()..color = syntax.task.withValues(alpha: 0.18),
+            decoration: TextDecoration.underline,
+            decorationColor: syntax.task,
+            decorationThickness: 1.5,
+          );
+        }
       }
       // A match is drawn over the selection: the current one *is* the
       // selection, and it has to read as the one the bar is on.

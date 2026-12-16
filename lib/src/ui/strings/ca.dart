@@ -464,6 +464,432 @@ final class CatalanStrings extends Strings {
   String get epubProgressShowChapter => 'Mostra el progrés al capítol';
   @override
   String get epubMoreTooltip => 'Més per a aquest llibre';
+
+  @override
+  String get epubEditAction => 'Edita el text';
+
+  @override
+  String get epubEditFromHere => 'Edita des d’aquí';
+
+  @override
+  String get epubEditBack => 'Torna a la lectura';
+
+  @override
+  String get epubEditPreviousChapter => 'Capítol anterior';
+
+  @override
+  String get epubEditNextChapter => 'Capítol següent';
+
+  @override
+  String get epubEditChecking =>
+      'S’està comprovant si aquest llibre es pot editar…';
+
+  @override
+  String get epubEditNeedsLibrary =>
+      'Afegiu el llibre a la biblioteca per editar-lo.';
+
+  @override
+  String get epubEditProtected =>
+      'Aquest llibre està protegit (DRM): no es pot editar.';
+
+  @override
+  String get epubEditSigned =>
+      'Aquest llibre està signat per l’editorial: un canvi trencaria la '
+      'signatura.';
+
+  @override
+  String get epubEditUnsupportedZip =>
+      'El fitxer d’aquest llibre està construït d’una manera que no es pot '
+      'reescriure amb seguretat.';
+
+  @override
+  String get epubEditNotABook => 'Aquest fitxer no és un llibre EPUB.';
+
+  @override
+  String get epubEditUnreadable =>
+      'No s’ha pogut llegir aquest llibre per comprovar-lo.';
+
+  @override
+  String epubEditLocked(String reason) => 'Només lectura: $reason';
+
+  @override
+  String epubEditChapterLocked(String reason) =>
+      'Aquest capítol no es pot editar: $reason';
+
+  @override
+  String epubEditChanged(int count) => count == 0
+      ? 'Cap canvi'
+      : count == 1
+      ? '1 paràgraf canviat'
+      : '$count paràgrafs canviats';
+
+  @override
+  String get epubEditDraftKept => 'Esborrany desat en aquest dispositiu';
+
+  @override
+  String epubEditStrip(int count) =>
+      count == 1 ? '1 paràgraf per desar' : '$count paràgrafs per desar';
+
+  @override
+  String get epubEditStripMerged =>
+      'El llibre ha canviat després que escrivíssiu aquests canvis. S’han '
+      'tornat a aplicar allà on el text coincideix.';
+
+  @override
+  String get epubEditContinue => 'Continua editant';
+
+  @override
+  String get epubEditDiscard => 'Descarta';
+
+  @override
+  String get epubEditDiscardTitle => 'Voleu descartar els canvis?';
+
+  @override
+  String get epubEditDiscardBody =>
+      'Els canvis d’aquest llibre que no s’han desat es perdran. No es pot '
+      'desfer.';
+
+  @override
+  String epubEditUnplacedBanner(int count) => count == 1
+      ? '1 dels vostres paràgrafs no s’ha pogut col·locar al llibre canviat'
+      : '$count dels vostres paràgrafs no s’han pogut col·locar al llibre '
+            'canviat';
+
+  @override
+  String get epubEditShow => 'Mostra';
+
+  @override
+  String get epubEditUnplacedTitle => 'Paràgrafs que no s’han pogut col·locar';
+
+  @override
+  String get epubEditUnplacedBody =>
+      'El llibre ha canviat després que els escrivíssiu. Es conserven aquí '
+      'fins que els col·loqueu al lloc que els correspon o els descarteu.';
+
+  @override
+  String get epubEditCopy => 'Copia';
+
+  @override
+  String get epubEditDismiss => 'Descarta';
+
+  @override
+  String get epubEditBookChanged =>
+      'El llibre ha canviat al disc des que es va obrir. Es torna a llegir.';
+
+  @override
+  String get epubEditLoadFailed =>
+      'No s’ha pogut obrir aquest capítol per editar-lo.';
+
+  @override
+  String epubEditEditorLabel(String chapter) => 'Edició: $chapter';
+
+  @override
+  String get epubEditLineBreak => 'Salt de línia dins del paràgraf';
+
+  @override
+  String get epubEditNewParagraph => 'Paràgraf nou';
+
+  @override
+  String get epubLockBytes =>
+      'el seu text no es pot escriure de nou byte per byte';
+
+  @override
+  String get epubLockNotXml => 'el capítol no està ben format';
+
+  @override
+  String get epubLockNoBody => 'el capítol no té cos';
+
+  @override
+  String get epubLockNotTraced => 'no s’ha trobat el seu lloc al llibre';
+
+  @override
+  String get epubLockSeveralElements =>
+      'està format per diversos elements del llibre';
+
+  @override
+  String get epubLockMergedCells => 'una taula amb cel·les combinades';
+
+  @override
+  String get epubLockNestedTable => 'una taula dins d’una taula';
+
+  @override
+  String get epubLockUnevenRows =>
+      'una taula amb files de diferent nombre de cel·les';
+
+  @override
+  String get epubLockSvg => 'un dibuix vectorial';
+
+  @override
+  String get epubLockFormula => 'una fórmula';
+
+  @override
+  String get epubLockForeign => 'conté un element que el text no pot conservar';
+
+  @override
+  String get epubLockMissingPicture => 'una imatge que el llibre no té';
+
+  @override
+  String get epubLockCode => 'codi';
+
+  @override
+  String get epubLockTerm => 'un terme d’una llista de definicions';
+
+  @override
+  String get epubLockCallout => 'un quadre destacat o un diagrama';
+
+  @override
+  String get epubLockTextAfterList => 'paraules després d’una llista imbricada';
+
+  @override
+  String get epubLockFrontMatter => 'frontmatter';
+
+  @override
+  String get epubLockHtmlBlock => 'un bloc HTML';
+
+  @override
+  String get epubLockLinkDefinition => 'una definició d’enllaç';
+
+  @override
+  String get epubLockColumns => 'columnes';
+
+  @override
+  String get epubLockAppBlock => 'un bloc que un llibre no pot contenir';
+
+  @override
+  String get epubLockContents => 'l’índex del llibre';
+
+  @override
+  String epubFailNotStorable(String what) =>
+      'Un llibre no pot desar això: $what.';
+
+  @override
+  String get epubFailNoteAdded =>
+      'No es pot afegir una nota al peu: les notes al peu d’un capítol són '
+      'les del llibre.';
+
+  @override
+  String get epubFailNoteStillCited =>
+      'S’ha tret el text d’una nota al peu mentre el capítol encara la cita.';
+
+  @override
+  String get epubFailDanglingNote =>
+      'Hi ha una referència a una nota al peu que no existeix.';
+
+  @override
+  String get epubFailTableColumns =>
+      'No es poden afegir ni treure columnes d’una taula.';
+
+  @override
+  String get epubFailTableAlignment =>
+      'No es pot assignar una alineació a les columnes d’una taula.';
+
+  @override
+  String get epubFailTaskBox =>
+      'No es pot afegir ni treure una casella d’un element de llista.';
+
+  @override
+  String get epubFailKindChange =>
+      'Un bloc no es pot convertir en aquest tipus de bloc.';
+
+  @override
+  String get epubFailNoPlace => 'No hi ha lloc al capítol per a aquest bloc.';
+
+  @override
+  String get epubFailFormatting =>
+      'No es pot canviar el format d’aquest paràgraf.';
+
+  @override
+  String get epubFailRunsMerge =>
+      'Si es traguessin, el text de banda i banda s’ajuntaria en un sol '
+      'paràgraf.';
+
+  @override
+  String get epubFailItemShape =>
+      'Un element de llista o una nota al peu només pot contenir un bloc.';
+
+  @override
+  String get epubFailEmptyChapter => 'El capítol es quedaria sense text.';
+
+  @override
+  String get epubFailUnreadable =>
+      'Un bloc del llibre no s’ha pogut llegir amb seguretat.';
+
+  @override
+  String get epubFailMismatch =>
+      'El capítol no es llegiria tal com s’ha escrit.';
+
+  @override
+  String get epubFailMalformed => 'El capítol no estaria ben format.';
+
+  @override
+  String get epubEditElsewhere =>
+      'Aquest llibre s’està editant en un altre lloc.';
+
+  @override
+  String epubReviewTitleIn(int count, String book) => count == 1
+      ? '1 paràgraf canviat a «$book»'
+      : '$count paràgrafs canviats a «$book»';
+
+  @override
+  String get epubReviewWorking => 'S’estan llegint els vostres canvis…';
+
+  @override
+  String get epubReviewKindChanged => 'Canviat';
+
+  @override
+  String get epubReviewKindReformatted => 'Format canviat';
+
+  @override
+  String get epubReviewKindAdded => 'Afegit';
+
+  @override
+  String get epubReviewKindRemoved => 'Eliminat';
+
+  @override
+  String get epubReviewKindMoved => 'Mogut';
+
+  @override
+  String get epubReviewBefore => 'Abans';
+
+  @override
+  String get epubReviewAfter => 'Després';
+
+  @override
+  String get epubReviewUndo => 'Desfés aquest canvi';
+
+  @override
+  String epubReviewHintFollow(int count) => count == 1
+      ? '1 marca de les vostres notes s’actualitza'
+      : '$count marques de les vostres notes s’actualitzen';
+
+  @override
+  String epubReviewHintLost(int count) => count == 1
+      ? '1 marca es queda a la seva nota, sense lloc al llibre'
+      : '$count marques es queden a les seves notes, sense lloc al llibre';
+
+  @override
+  String epubReviewHighlights(int count) => count == 1
+      ? '1 ressaltat segueix el text'
+      : '$count ressaltats segueixen el text';
+
+  @override
+  String epubReviewAnnotations(int count) => count == 1
+      ? '1 anotació segueix el text'
+      : '$count anotacions segueixen el text';
+
+  @override
+  String epubReviewLinks(int count) => count == 1
+      ? '1 enllaç a aquest llibre s’actualitza'
+      : '$count enllaços a aquest llibre s’actualitzen';
+
+  @override
+  String epubReviewLost(int count) => count == 1
+      ? '1 fragment ja no té lloc al llibre. El seu ressaltat es queda a la '
+            'nota.'
+      : '$count fragments ja no tenen lloc al llibre. Els seus ressaltats es '
+            'queden a les notes.';
+
+  @override
+  String epubReviewLostItem(String note, String quote) => '$note: «$quote»';
+
+  @override
+  String epubReviewQuotesKept(int count) => count == 1
+      ? '1 cita que heu canviat a les notes es deixa tal com és.'
+      : '$count cites que heu canviat a les notes es deixen tal com són.';
+
+  @override
+  String epubReviewUnread(int count) => count == 1
+      ? '1 nota no s’ha pogut llegir. Es tornarà a provar en desar.'
+      : '$count notes no s’han pogut llegir. Es tornaran a provar en desar.';
+
+  @override
+  String get epubReviewTrash =>
+      'El llibre tal com era va a la paperera, des d’on el podeu restaurar.';
+
+  @override
+  String epubReviewSyncSize(String size) =>
+      'La sincronització tornarà a enviar el fitxer sencer ($size).';
+
+  @override
+  String get epubReviewNoTrash =>
+      'La paperera està desactivada: no hi haurà manera de tornar al llibre '
+      'tal com era.';
+
+  @override
+  String get epubReviewNoTrashConfirm => 'Desa sense poder tornar enrere';
+
+  @override
+  String get epubReviewCannot => 'Aquest paràgraf no es pot escriure';
+
+  @override
+  String get epubReviewGoTo => 'Ves al paràgraf';
+
+  @override
+  String get epubReviewSave => 'Desa al llibre';
+
+  @override
+  String get epubReviewDiscardAll => 'Descarta-ho tot';
+
+  @override
+  String get epubReviewKeepWriting => 'Continua escrivint';
+
+  @override
+  String get epubReviewUnplacedNote => 'No col·locat: es queda a l’esborrany';
+
+  @override
+  String get epubReviewEmpty => 'No hi ha res per desar.';
+
+  @override
+  String get epubReviewBroken => 'No s’han pogut revisar els canvis.';
+
+  @override
+  String get epubReviewBrokenChanged =>
+      'El llibre ha canviat al disc. Torneu a l’editor: el llibre es tornarà '
+      'a llegir.';
+
+  @override
+  String get epubSaving => 'S’està desant…';
+
+  @override
+  String get epubSaved => 'Desat al llibre.';
+
+  @override
+  String get epubSaveChanged =>
+      'El llibre ha canviat al disc mentre escrivíeu. Els vostres canvis '
+      's’han aplicat al text nou: repasseu-los i torneu a desar.';
+
+  @override
+  String get epubSaveUnverified =>
+      'El llibre nou no ha coincidit amb l’antic, de manera que no s’ha '
+      'canviat res.';
+
+  @override
+  String get epubSaveRefused =>
+      'Aquest llibre ja no es pot editar, de manera que no s’ha canviat res.';
+
+  @override
+  String get epubSaveUnwritable =>
+      'No s’ha pogut escriure el llibre: no hi ha espai o permís. No s’ha '
+      'canviat res.';
+
+  @override
+  String get epubSaveStale =>
+      'El text ha canviat mentre es comprovaven els canvis. Repasseu-los i '
+      'torneu a desar.';
+
+  @override
+  String epubSavedNotesFailed(int count) => count == 1
+      ? 'El llibre s’ha desat, però 1 nota no s’ha pogut actualitzar.'
+      : 'El llibre s’ha desat, però $count notes no s’han pogut actualitzar.';
+
+  @override
+  String get epubSaveTryAgain => 'Torna-ho a provar';
+
+  @override
+  String get epubSaveUnexpected =>
+      'No s’ha pogut desar el llibre. No s’ha canviat res; els detalls són al '
+      'registre.';
+
   @override
   String get epubShowControlsHint => 'Mostra els controls';
   @override

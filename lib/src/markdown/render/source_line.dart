@@ -27,6 +27,7 @@ import 'package:niman/src/markdown/render/live_tables.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/markdown/render/source_line_gutter.dart';
 import 'package:niman/src/markdown/render/source_line_layout.dart';
+import 'package:niman/src/markdown/render/source_line_lock.dart';
 import 'package:niman/src/markdown/render/source_line_spans.dart';
 import 'package:niman/src/markdown/render/source_line_squiggles.dart';
 import 'package:niman/src/markdown/render/source_line_wrapped_row.dart';
@@ -65,6 +66,9 @@ final class SourceLine extends StatelessWidget {
     required this.deadLinks,
     required this.templateProblems,
     required this.found,
+    required this.changed,
+    required this.lock,
+    required this.lockFirst,
     required this.scope,
     required this.brackets,
     required this.rowColor,
@@ -197,6 +201,15 @@ final class SourceLine extends StatelessWidget {
   /// current one.
   final List<(int, int, bool)> found;
 
+  /// The words of this line that read as changed (#1535), local.
+  final List<(int, int)> changed;
+
+  /// Why the line cannot be edited, or null.
+  final String? lock;
+
+  /// Whether the line opens its locked block, where the lock is shown.
+  final bool lockFirst;
+
   /// The range of this line the find bar holds the search to (find in
   /// selection, #1394), local, or null: shown behind the matches.
   final (int, int)? scope;
@@ -241,7 +254,7 @@ final class SourceLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
+    final row = SizedBox(
       width: double.infinity,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -256,6 +269,8 @@ final class SourceLine extends StatelessWidget {
         ],
       ),
     );
+    final reason = lock;
+    return reason == null ? row : lockedRow(context, reason, row);
   }
 
   /// The line as [spot] says to draw it, rebuilt when a formula the line
