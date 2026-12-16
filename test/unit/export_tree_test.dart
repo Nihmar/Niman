@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/process_run.dart';
 import 'package:niman/src/export/export_tree.dart';
 import 'package:niman/src/export/export_tree_pages.dart';
+import 'package:niman/src/export/files/convert_messages.dart' show ConvertHold;
 import 'package:niman/src/export/pdf_webview.dart';
 import 'package:path/path.dart' as p;
 
@@ -76,6 +77,45 @@ final String _hangStarted = p.join(
 final String _hangEnded = p.join(
   Directory.systemTemp.path,
   'niman_tree_hang.ended',
+);
+
+/// The engine's stand-in for a print a pause cuts short: the first attempt at
+/// the page that says `PAUSEFAIL` waits for the test's word and then fails;
+/// the second prints.
+Future<ProcessAnswer> _printPauseFail(
+  String exe,
+  List<String> args, {
+  Duration? timeout,
+  int? outputLimit,
+}) async {
+  final html = Uri.parse(args.last).toFilePath();
+  if ((await File(html).readAsString()).contains('PAUSEFAIL')) {
+    final attempts = File(_attempts);
+    final first = !attempts.existsSync();
+    attempts.writeAsStringSync(first ? '1' : '2');
+    if (first) {
+      File(_hangStarted).writeAsStringSync('started');
+      while (!File(_released).existsSync()) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+      return (exit: 1, stdout: 'interrupted');
+    }
+  }
+  return await _printPage(
+    exe,
+    args,
+    timeout: timeout,
+    outputLimit: outputLimit,
+  );
+}
+
+final String _attempts = p.join(
+  Directory.systemTemp.path,
+  'niman_tree_hang.attempts',
+);
+final String _released = p.join(
+  Directory.systemTemp.path,
+  'niman_tree_hang.released',
 );
 
 /// Why the symlink tests do not run here, when the platform refuses to make
@@ -690,5 +730,103 @@ void main() {
     expect(File(_hangEnded).existsSync(), isTrue);
     expect(int.parse(File(_hangEnded).readAsStringSync()), isNot(0));
     expect(File(zip).existsSync(), isFalse);
+  });
+
+  group('a pause', () {
+    void forget() {
+      for (final mark in [_hangStarted, _attempts, _released]) {
+        if (File(mark).existsSync()) File(mark).deleteSync();
+      }
+    }
+
+    setUp(forget);
+    tearDown(forget);
+
+    Future<void> reaches(TreeExport export, ConvertHold state) {
+      final reached = Completer<void>();
+      void listener() {
+        if (export.hold.value == state && !reached.isCompleted) {
+          reached.complete();
+        }
+      }
+
+      export.hold.addListener(listener);
+      listener();
+      return reached.future
+          .timeout(const Duration(seconds: 60))
+          .whenComplete(() => export.hold.removeListener(listener));
+    }
+
+    test('holds the zip between two entries, and resume goes on', () async {
+      for (var at = 0; at < 300; at++) {
+        await File(p.join(notes, 'n$at.md')).writeAsString('# Note $at\n');
+      }
+      final export = await TreeExport.start(
+        dir: notes,
+        zipPath: zip,
+        format: ExportTreeFormat.markdown,
+        language: 'en',
+      );
+      export.pause();
+      await reaches(export, ConvertHold.waiting);
+      expect(export.isPaused, isTrue);
+      export.resume();
+      final result = await export.done.timeout(const Duration(seconds: 60));
+      expect(result.failures, isEmpty);
+      final names = {
+        for (final file in ZipDecoder().decodeBytes(
+          File(zip).readAsBytesSync(),
+        ))
+          file.name,
+      };
+      expect(names, contains('n299.md'));
+      expect(names, contains('sub/c.md'));
+    });
+
+    test('a stop frees a held zip', () async {
+      final export = await TreeExport.start(
+        dir: notes,
+        zipPath: zip,
+        format: ExportTreeFormat.markdown,
+        language: 'en',
+      );
+      export.pause();
+      await reaches(export, ConvertHold.waiting);
+      await export.cancel();
+      await expectLater(export.done, throwsA(isA<ExportCancelled>()));
+      expect(export.killed, isFalse);
+    });
+
+    test('a print the pause cut short is tried again, not left out', () async {
+      await File(p.join(notes, 'b.md')).writeAsString('# B\n\nPAUSEFAIL\n');
+      final export = await TreeExport.start(
+        dir: notes,
+        zipPath: zip,
+        format: ExportTreeFormat.pdf,
+        language: 'en',
+        engine: 'engine',
+        runner: _printPauseFail,
+      );
+      while (!File(_hangStarted).existsSync()) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+      export.pause();
+      // The isolate has heard it while it waits on the engine; only then does
+      // the engine fail.
+      await reaches(export, ConvertHold.heard);
+      File(_released).writeAsStringSync('go');
+      await reaches(export, ConvertHold.waiting);
+      export.resume();
+      final result = await export.done.timeout(const Duration(seconds: 60));
+      expect(result.failures, isEmpty);
+      expect(File(_attempts).readAsStringSync(), '2');
+      final names = {
+        for (final file in ZipDecoder().decodeBytes(
+          File(zip).readAsBytesSync(),
+        ))
+          file.name,
+      };
+      expect(names, containsAll(['a.pdf', 'b.pdf', 'sub/c.pdf']));
+    });
   });
 }

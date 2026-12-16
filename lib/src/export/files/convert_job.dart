@@ -14,6 +14,7 @@ import 'package:niman/src/export/epub_note_writer.dart';
 import 'package:niman/src/export/epub_web_pictures.dart';
 import 'package:niman/src/export/export_tree.dart';
 import 'package:niman/src/export/export_tree_pages.dart';
+import 'package:niman/src/export/files/convert_hold.dart';
 import 'package:niman/src/export/files/convert_links.dart';
 import 'package:niman/src/export/files/convert_messages.dart';
 import 'package:niman/src/export/files/convert_note.dart';
@@ -39,18 +40,7 @@ Future<void> convertJob(ConvertJobMessage message) async {
   // lets it go on; anything else is the stop.
   final cancel = ReceivePort();
   final stop = ConvertStop();
-  cancel.listen((message) {
-    switch (message) {
-      case true:
-        stop.pause();
-        events.send(const ConvertHoldNotice(ConvertHold.heard));
-      case false:
-        stop.resume();
-        events.send(const ConvertHoldNotice(ConvertHold.released));
-      default:
-        stop.request();
-    }
-  });
+  listenForHold(cancel, stop, events);
   events.send(cancel.sendPort);
   final writer = ConvertWriter(events);
   ConvertNote? notes;
@@ -109,7 +99,7 @@ Future<ConvertEnd> _run(
   for (final entry in todo) {
     // Between notes, where nothing is half-written: a pause holds the run
     // here, and a stop ends it.
-    await _hold(stop, events);
+    await holdWhilePaused(stop, events);
     if (stop.requested) return ConvertEnd.cancelled;
     // The note in hand, and how many are done before it.
     events.send(
@@ -134,7 +124,7 @@ Future<ConvertEnd> _run(
         if (stop.pauses != pauses) {
           // A print the pause cut short — the system takes the app's work
           // away — is tried again once the run goes on, not counted failed.
-          await _hold(stop, events);
+          await holdWhilePaused(stop, events);
           if (stop.requested) return ConvertEnd.cancelled;
           again = true;
           continue;
@@ -150,13 +140,6 @@ Future<ConvertEnd> _run(
     ExportProgress(done: done, total: todo.length, current: todo.last.note),
   );
   return ConvertEnd.finished;
-}
-
-/// Waits while the run is paused, saying so once the note in hand is done and
-/// nothing is being written.
-Future<void> _hold(ConvertStop stop, SendPort events) async {
-  if (stop.paused) events.send(const ConvertHoldNotice(ConvertHold.waiting));
-  await stop.whileHeld();
 }
 
 /// The notes of the request and where each goes.

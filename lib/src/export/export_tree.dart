@@ -40,6 +40,9 @@ import 'package:niman/src/export/export_tree_pages.dart';
 import 'package:niman/src/export/export_tree_printer.dart';
 import 'package:niman/src/export/export_tree_result.dart';
 import 'package:niman/src/export/export_tree_zip.dart';
+import 'package:niman/src/export/files/convert_hold.dart';
+import 'package:niman/src/export/files/convert_messages.dart'
+    show ConvertHold, ConvertHoldNotice;
 import 'package:niman/src/export/files/convert_stop.dart';
 import 'package:niman/src/export/files/export_failure.dart';
 import 'package:niman/src/export/paper_size.dart';
@@ -139,6 +142,33 @@ final class TreeExport {
 
   /// How far it has got; null until the first entry is written.
   final ValueNotifier<ExportProgress?> progress;
+
+  /// Where a pause has got to: [ConvertHold.waiting] is the isolate at rest
+  /// between two entries.
+  final ValueNotifier<ConvertHold> hold = ValueNotifier<ConvertHold>(
+    ConvertHold.released,
+  );
+
+  bool _held = false;
+
+  /// Whether the export is held between two entries.
+  bool get isPaused => _held && !isOver;
+
+  /// Holds the export before its next entry: the one in hand is finished, so
+  /// the archive is never half written. A phone does this when the app leaves
+  /// the screen. A print the pause cut short is tried again, not left out.
+  void pause() {
+    if (_held || isOver || _cancelled) return;
+    _held = true;
+    _cancelPort?.send(true);
+  }
+
+  /// Lets a held export go on.
+  void resume() {
+    if (!_held) return;
+    _held = false;
+    if (!isOver) _cancelPort?.send(false);
+  }
 
   final Completer<TreeExportResult> _done = Completer<TreeExportResult>();
   bool _cancelled = false;
@@ -275,10 +305,14 @@ final class TreeExport {
     _events.listen((message) {
       if (message is ExportProgress) {
         progress.value = message;
+      } else if (message is ConvertHoldNotice) {
+        hold.value = message.state;
       } else if (message is SendPort) {
         // The isolate's cancellation mailbox: what lets a cancel close the
         // zip instead of killing the isolate with a file handle open.
         _cancelPort = message;
+        // A pause asked for before the isolate was listening.
+        if (_held) message.send(true);
       } else if (message is _TreeExportLog) {
         // Logged here, on the parent: the isolate's buffer goes with it.
         if (message.warning) {
@@ -335,6 +369,7 @@ final class TreeExport {
       _done.complete(TreeExportResult(written: _written, failures: _failures));
     }
     progress.dispose();
+    hold.dispose();
   }
 
   /// Removes the half-written zip; false when it is still there.
@@ -449,7 +484,7 @@ Future<void> _exportTree(TreeExportRequest request) async {
   // A page in the middle of a print is not waited for: the engine's process
   // is killed, and the entry in hand ends at once (#1548).
   final stop = ConvertStop();
-  cancel.listen((_) => stop.request());
+  listenForHold(cancel, stop, request.events);
   request.events.send(cancel.sendPort);
   // The EPUB is a zip with a package to end it: the book closes what the
   // encoder would, and the plain formats have no book. Its metadata and
@@ -511,7 +546,9 @@ Future<void> _exportTree(TreeExportRequest request) async {
     var sourceCount = 0;
     var done = 0;
     for (final entry in entries) {
-      // Between entries, where the zip is never half-written.
+      // Between entries, where the zip is never half-written: a pause holds the
+      // run here, and a stop ends it.
+      await holdWhilePaused(stop, request.events);
       if (stop.requested) {
         stopped = true;
         break;
@@ -544,16 +581,22 @@ Future<void> _exportTree(TreeExportRequest request) async {
         if (await ExportTreeZip.addFile(encoder!, entry, request.events)) {
           written++;
         }
-      } else if (await ExportTreeZip.addPage(encoder!, entry, (
-        tree: tree,
-        language: request.language,
-        pdf: request.format == ExportTreeFormat.pdf,
-        kanban: request.kanban,
-        paper: request.paper,
-        scratch: scratch,
-        engine: request.engine,
-        runner: request.runner,
-      ), request.events)) {
+      } else if (await ExportTreeZip.addPage(
+        encoder!,
+        entry,
+        (
+          tree: tree,
+          language: request.language,
+          pdf: request.format == ExportTreeFormat.pdf,
+          kanban: request.kanban,
+          paper: request.paper,
+          scratch: scratch,
+          engine: request.engine,
+          runner: request.runner,
+        ),
+        request.events,
+        stop: stop,
+      )) {
         written++;
       }
       done++;

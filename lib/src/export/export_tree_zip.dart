@@ -14,6 +14,8 @@ import 'package:archive/archive_io.dart';
 import 'package:niman/src/core/process_run.dart';
 import 'package:niman/src/export/export_tree_pages.dart';
 import 'package:niman/src/export/export_tree_printer.dart';
+import 'package:niman/src/export/files/convert_hold.dart';
+import 'package:niman/src/export/files/convert_stop.dart';
 import 'package:niman/src/export/files/export_failure.dart';
 import 'package:niman/src/export/paper_size.dart';
 
@@ -62,8 +64,10 @@ abstract final class ExportTreeZip {
     ZipFileEncoder encoder,
     ExportTreeEntry entry,
     ExportTreeZipPages pages,
-    SendPort events,
-  ) async {
+    SendPort events, {
+    ConvertStop? stop,
+  }) async {
+    final pauses = stop?.pauses;
     final stem = pages.tree.names[entry.rel]!;
     String? html;
     String? pdf;
@@ -100,6 +104,14 @@ abstract final class ExportTreeZip {
     } on TreeExportNoEngine {
       rethrow;
     } on Object catch (error) {
+      // A print the pause cut short — the system takes the app's work away —
+      // is tried again once the run goes on, not left out.
+      if (stop != null && !stop.requested && stop.pauses != pauses) {
+        await holdWhilePaused(stop, events);
+        if (!stop.requested) {
+          return await addPage(encoder, entry, pages, events, stop: stop);
+        }
+      }
       events.send(ExportFailure.of(entry.rel, error));
       return false;
     }

@@ -29,7 +29,7 @@ final class TreeStep implements ConvertStep {
 
   TreeExport? _export;
   bool _stopped = false;
-  bool _failedWhole = false;
+  bool _paused = false;
 
   String get _extension => spec.book ? 'epub' : 'zip';
 
@@ -77,6 +77,7 @@ final class TreeStep implements ConvertStep {
     }
     _export = export;
     if (_stopped) unawaited(export.cancel());
+    if (_paused) export.pause();
     void report() {
       final value = export.progress.value;
       if (value != null) host.progress(value.done, value.total, value.current);
@@ -101,7 +102,6 @@ final class TreeStep implements ConvertStep {
     } on ExportCancelled {
       return ConvertStepResult.notRun(names, units);
     } on TreeExportNothingWritten catch (nothing) {
-      _failedWhole = true;
       return ConvertStepResult(
         failures: [for (final failure in nothing.failures) failureOf(failure)],
       );
@@ -112,7 +112,6 @@ final class TreeStep implements ConvertStep {
         end: ConvertRunEnd.noEngine,
       );
     } on Object catch (error) {
-      _failedWhole = true;
       await _discard(target);
       return ConvertStepResult(
         failures: [
@@ -141,10 +140,16 @@ final class TreeStep implements ConvertStep {
   }
 
   @override
-  void pause() {}
+  void pause() {
+    _paused = true;
+    _export?.pause();
+  }
 
   @override
-  void resume() {}
+  void resume() {
+    _paused = false;
+    _export?.resume();
+  }
 
   @override
   Future<void> stop() async {
@@ -154,5 +159,6 @@ final class TreeStep implements ConvertStep {
 
   @override
   ConvertStep? retry(ConvertStepResult result) =>
-      _failedWhole ? TreeStep(spec, env) : null;
+      // An archive that was made but left notes out cannot be added to.
+      result.converted == 0 ? TreeStep(spec, env) : null;
 }
