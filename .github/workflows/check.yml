@@ -12,6 +12,13 @@ on:
     branches:
       - main
 
+# A push to a pull request cancels the run of the commit it replaces, which
+# held a Mac for an answer nobody waits for. Every commit of main keeps its
+# own run.
+concurrency:
+  group: check-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 env:
   FLUTTER_VERSION: '3.47.2'
 
