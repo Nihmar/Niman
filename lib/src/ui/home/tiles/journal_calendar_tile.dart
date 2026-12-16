@@ -59,8 +59,9 @@ final class _JournalCalendarTileState extends State<JournalCalendarTile> {
                 today: days.today,
                 cell: max(cell, 16),
                 onMonth: (month) => setState(() => _month = month),
-                onDay: (day) =>
-                    unawaited(widget.host.journal.openDay(context, day)),
+                onDay: (day) => unawaited(
+                  widget.host.journal.openFromCalendar(context, day),
+                ),
               ),
             );
           },

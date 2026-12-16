@@ -357,6 +357,14 @@ final class DutchStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalender';
   @override
+  String get journalCalendarNewTabTitle =>
+      'Dagboeknotities openen in een nieuw tabblad';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Een dagboeknotitie die je vanuit de kalender opent, krijgt een '
+      'eigen tabblad in plaats van de open notitie te vervangen. Op een '
+      'telefoon blijven alle notities sowieso open.';
+  @override
   String get journalEventTimesTitle => 'Gebeurtenistijden';
   @override
   String get journalEventTimesSubtitle =>

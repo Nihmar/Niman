@@ -342,6 +342,12 @@ final class HindiStrings extends Strings {
   @override
   String get journalCalendarTitle => 'कैलेंडर';
   @override
+  String get journalCalendarNewTabTitle => 'प्रविष्टियाँ नए टैब में खोलें';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'कैलेंडर से खोली गई प्रविष्टि खुले नोट की जगह लेने के बजाय अपने '
+      'अलग टैब में खुलती है। फ़ोन पर सभी नोट वैसे भी खुले रहते हैं।';
+  @override
   String get journalEventTimesTitle => 'ईवेंट के समय';
   @override
   String get journalEventTimesSubtitle =>

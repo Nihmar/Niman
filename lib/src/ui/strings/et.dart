@@ -350,6 +350,13 @@ final class EstonianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalender';
   @override
+  String get journalCalendarNewTabTitle => 'Ava sissekanded uuel vahekaardil';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Kalendrist avatud sissekanne saab oma vahekaardi ega võta avatud '
+      'märkme kohta. Telefonis jäävad kõik märkmed niikuinii '
+      'avatuks.';
+  @override
   String get journalEventTimesTitle => 'Sündmuste ajad';
   @override
   String get journalEventTimesSubtitle =>

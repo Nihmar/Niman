@@ -356,6 +356,13 @@ final class MacedonianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Календар';
   @override
+  String get journalCalendarNewTabTitle => 'Отворај ги записите во нов јазичок';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Запис отворен од календарот добива свој јазичок наместо да го '
+      'заземе местото на отворената белешка. На телефон сите белешки и '
+      'онака остануваат отворени.';
+  @override
   String get journalEventTimesTitle => 'Времиња на настани';
   @override
   String get journalEventTimesSubtitle =>

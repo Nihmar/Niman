@@ -99,6 +99,22 @@ void main() {
       );
     });
 
+    test('an entry from the calendar takes the open tab until told not to', () {
+      expect(const JournalSettings().calendarNewTab, isFalse);
+      expect(JournalSettings.fromJson(const {}).calendarNewTab, isFalse);
+      expect(
+        JournalSettings.fromJson(const {'journalCalendarNewTab': 1})
+            .calendarNewTab,
+        isFalse,
+        reason: 'a value that is not a boolean reads as the default',
+      );
+      expect(
+        JournalSettings.fromJson(const {'journalCalendarNewTab': true})
+            .calendarNewTab,
+        isTrue,
+      );
+    });
+
     test('they travel in settings.json', () {
       final config = LibraryConfig.defaults.copyWith(
         journal: const JournalSettings(
@@ -106,12 +122,14 @@ void main() {
           template: 'Templates/Day.md',
           dayStartHour: 4,
           clockTimes: true,
+          calendarNewTab: true,
         ),
       );
       final json = config.toJsonMap();
       expect(json['journalFolder'], 'Diary');
       expect(json['journalTemplate'], 'Templates/Day.md');
       expect(json['journalClockTimes'], isTrue);
+      expect(json['journalCalendarNewTab'], isTrue);
       expect(LibraryConfig.fromJsonMap(json), config);
       expect(LibraryConfig.fromJsonMap(json).extra, isEmpty);
       expect(

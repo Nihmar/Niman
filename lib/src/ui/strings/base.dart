@@ -203,6 +203,8 @@ abstract base class Strings {
   /// Settings › Journal's calendar heading and its one setting (#730):
   /// the times as written, or as a clock in the reader's own zone.
   String get journalCalendarTitle;
+  String get journalCalendarNewTabTitle;
+  String get journalCalendarNewTabSubtitle;
   String get journalEventTimesTitle;
   String get journalEventTimesSubtitle;
   String get journalEventTimesWritten;

@@ -347,6 +347,12 @@ final class TurkishStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Takvim';
   @override
+  String get journalCalendarNewTabTitle => 'Girdileri yeni sekmede aç';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Takvimden açılan bir girdi, açık notun yerini almak yerine kendi '
+      'sekmesinde açılır. Telefonda tüm notlar zaten açık kalır.';
+  @override
   String get journalEventTimesTitle => 'Etkinlik saatleri';
   @override
   String get journalEventTimesSubtitle =>

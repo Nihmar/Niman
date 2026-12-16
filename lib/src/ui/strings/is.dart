@@ -353,6 +353,13 @@ final class IcelandicStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Dagatal';
   @override
+  String get journalCalendarNewTabTitle => 'Opna færslur í nýjum flipa';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Færsla sem er opnuð úr dagatalinu fær eigin flipa í stað þess að '
+      'taka sæti opna minnispunktsins. Í síma haldast allir '
+      'minnispunktar opnir hvort sem er.';
+  @override
   String get journalEventTimesTitle => 'Tímar viðburða';
   @override
   String get journalEventTimesSubtitle =>

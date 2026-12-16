@@ -357,6 +357,13 @@ final class PolishStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalendarz';
   @override
+  String get journalCalendarNewTabTitle => 'Otwieraj wpisy w nowej karcie';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Wpis otwarty z kalendarza dostaje własną kartę, zamiast zajmować '
+      'miejsce otwartej notatki. Na telefonie wszystkie notatki i tak '
+      'pozostają otwarte.';
+  @override
   String get journalEventTimesTitle => 'Godziny wydarzeń';
   @override
   String get journalEventTimesSubtitle =>

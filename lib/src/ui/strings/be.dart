@@ -353,6 +353,13 @@ final class BelarusianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Каляндар';
   @override
+  String get journalCalendarNewTabTitle => 'Адкрываць запісы ў новай укладцы';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Запіс, адкрыты з календара, атрымлівае ўласную ўкладку замест '
+      'таго, каб заняць месца адкрытай нататкі. На тэлефоне ўсе нататкі '
+      'і так застаюцца адкрытымі.';
+  @override
   String get journalEventTimesTitle => 'Час падзей';
   @override
   String get journalEventTimesSubtitle =>

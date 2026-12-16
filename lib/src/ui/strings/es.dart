@@ -358,6 +358,14 @@ final class SpanishStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Calendario';
   @override
+  String get journalCalendarNewTabTitle =>
+      'Abrir las entradas en una pestaña nueva';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Una entrada abierta desde el calendario tiene su propia pestaña '
+      'en vez de ocupar la de la nota abierta. En el teléfono todas las '
+      'notas siguen abiertas de todos modos.';
+  @override
   String get journalEventTimesTitle => 'Horas de los eventos';
   @override
   String get journalEventTimesSubtitle =>

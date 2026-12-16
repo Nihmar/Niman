@@ -800,7 +800,8 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   /// [anchor] is a heading to land on, [caret] a template `{{cursor}}`
   /// offset (#53), [preview] opens the note in its preview (a template's
   /// `open` directive, #51). [followsLink] counts a link followed: a PDF
-  /// or a book goes back to the link's place (#282).
+  /// or a book goes back to the link's place (#282). [newTab] gives it a tab
+  /// of its own on a wide window; a phone's notes all stay open as it is.
   void _showNote(
     String path, {
     String? anchor,
@@ -808,6 +809,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     List<String>? find,
     bool preview = false,
     bool followsLink = false,
+    bool newTab = false,
   }) {
     // A note opened right now shows only its preview: the IME has no
     // target and must go before the transition, or its resize lands
@@ -820,6 +822,9 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       followsLink: followsLink,
       bringFiles: _wide && !_panesShowNotes,
     );
+    // After the selection, which would otherwise take the note for one
+    // reopened and read it twice.
+    if (newTab && _wide) _workspace.show(path, newTab: true);
   }
 
   /// Reads back what was left open in the library, and the tree as it was:
@@ -1305,8 +1310,10 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       controller: widget.controller,
       templates: _templateFlow,
       guard: _guard,
-      onOpen: (path) => _openNoteFromLink(path, null),
-      onCreated: _openNewJournalEntry,
+      onOpen: (path, {required newTab}) =>
+          _showNote(path, followsLink: true, newTab: newTab),
+      onCreated: (path, caret, {required newTab}) =>
+          _showNote(path, caret: caret, newTab: newTab),
     );
     _tasks.open();
     _annotations.watchReading();
@@ -1760,11 +1767,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   /// closed, another place of the rail chosen, the window narrowed — so
   /// the chrome and the window size come back rather than wait.
   void _leaveZenIfEmpty() => _immersive.leaveIfEmpty();
-
-  /// Opens an entry the journal just made, the caret where its template
-  /// put it.
-  void _openNewJournalEntry(String path, int? caret) =>
-      _showNote(path, caret: caret);
 
   /// The keys the user chose, winning in both editors too (#159); not
   /// under a dialog or another screen.

@@ -358,6 +358,14 @@ final class CatalanStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Calendari';
   @override
+  String get journalCalendarNewTabTitle =>
+      'Obre les entrades en una pestanya nova';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Una entrada oberta des del calendari té la seva pestanya en lloc '
+      'd’ocupar la de la nota oberta. Al telèfon totes les notes ja '
+      'queden obertes.';
+  @override
   String get journalEventTimesTitle => 'Hores dels esdeveniments';
   @override
   String get journalEventTimesSubtitle =>

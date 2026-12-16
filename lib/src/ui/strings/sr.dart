@@ -356,6 +356,13 @@ final class SerbianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Календар';
   @override
+  String get journalCalendarNewTabTitle => 'Отварај уносе у новој картици';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Унос отворен из календара добија своју картицу уместо да заузме '
+      'место отворене белешке. На телефону све белешке ионако остају '
+      'отворене.';
+  @override
   String get journalEventTimesTitle => 'Времена догађаја';
   @override
   String get journalEventTimesSubtitle =>

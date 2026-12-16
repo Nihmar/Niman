@@ -360,6 +360,13 @@ final class ItalianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Calendario';
   @override
+  String get journalCalendarNewTabTitle => 'Apri le voci in una nuova scheda';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Una voce aperta dal calendario ha una scheda sua invece di '
+      'prendere il posto della nota aperta. Sul telefono tutte le note '
+      'restano comunque aperte.';
+  @override
   String get journalEventTimesTitle => 'Orari degli eventi';
   @override
   String get journalEventTimesSubtitle =>

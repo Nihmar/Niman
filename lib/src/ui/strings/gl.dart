@@ -356,6 +356,14 @@ final class GalicianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Calendario';
   @override
+  String get journalCalendarNewTabTitle =>
+      'Abrir as entradas nunha lapela nova';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Unha entrada aberta desde o calendario ten a súa propia lapela en '
+      'vez de ocupar a da nota aberta. No teléfono todas as notas seguen '
+      'abertas de todos os xeitos.';
+  @override
   String get journalEventTimesTitle => 'Horas dos eventos';
   @override
   String get journalEventTimesSubtitle =>

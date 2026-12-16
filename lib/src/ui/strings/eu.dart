@@ -353,6 +353,13 @@ final class BasqueStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Egutegia';
   @override
+  String get journalCalendarNewTabTitle => 'Ireki sarrerak fitxa berrian';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Egutegitik irekitako sarrera batek bere fitxa du, irekita dagoen '
+      'oharraren lekua hartu beharrean. Telefonoan ohar guztiak irekita '
+      'geratzen dira beti.';
+  @override
   String get journalEventTimesTitle => 'Gertaeren orduak';
   @override
   String get journalEventTimesSubtitle =>

@@ -350,6 +350,13 @@ final class LatvianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalendārs';
   @override
+  String get journalCalendarNewTabTitle => 'Atvērt ierakstus jaunā cilnē';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'No kalendāra atvērts ieraksts iegūst savu cilni, nevis aizņem '
+      'atvērtās piezīmes vietu. Tālrunī visas piezīmes tāpat paliek '
+      'atvērtas.';
+  @override
   String get journalEventTimesTitle => 'Notikumu laiki';
   @override
   String get journalEventTimesSubtitle =>
