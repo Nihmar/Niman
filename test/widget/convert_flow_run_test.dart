@@ -9,10 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/convert/convert_sources.dart';
 import 'package:niman/src/export/export_tree_book.dart';
-import 'package:niman/src/export/note_html_source.dart';
-import 'package:niman/src/export/printed_todo_block.dart';
 import 'package:niman/src/export/pdf_printer.dart';
 import 'package:niman/src/export/pdf_webview.dart';
+import 'package:niman/src/export/printed_todo_block.dart';
 import 'package:niman/src/ui/convert/convert_flow.dart';
 import 'package:niman/src/ui/convert/convert_readers.dart';
 import 'package:niman/src/ui/export_seams.dart';
@@ -41,7 +40,7 @@ void main() {
   late Directory outside;
   EpubMetadataProblem? problem;
   PrintedTodoBlocks? handed;
-  List<String> asked = [];
+  var asked = <String>[];
 
   setUp(() async {
     debugSystemWebViewPrints = false;

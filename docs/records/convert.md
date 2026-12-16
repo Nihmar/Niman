@@ -104,8 +104,7 @@ Code: the pure model and the run in `lib/src/convert/`, the widgets in
   file.
 - **Steps and the runner**: each job is a `ConvertStep` over its engine —
   `ConvertExport`, `TreeExport`, `EpubConversion`, `HtmlConversion`, and a
-  headless `NoteFileBuilder` for one note (the work `NoteExportBuilder` does,
-  with no dialog). `ConvertRunner` runs them in turn: one progress (the files
+  headless `NoteFileBuilder` for one note. `ConvertRunner` runs them in turn: one progress (the files
   done and the files in all, the larger of what a step guessed and what its
   engine says), `stop` (the step in hand is cut short, no next one starts,
   what is not reached is counted and named), `pause`/`resume` (told to the step
@@ -129,8 +128,18 @@ Code: the pure model and the run in `lib/src/convert/`, the widgets in
   steps. A single note's PDF printed on the UI isolate by a process engine is
   waited for (about a second a note): that isolate also runs other processes,
   so none is killed from it; the system WebView's print is cancelled.
-- **Not paused**: a zip or book is one file, written by one isolate; the OS
-  freezing it is all a pause can mean there.
+- **The bar does not go back.** A step that ran to its end counts for all the
+  files it knew of — a zip of forty notes is forty, not the one file it made —
+  and a web page made a PDF goes on from where its conversion left the bar (the
+  PDF is the second half).
+- **The run outlives its window.** What a run still has to say — the report, a
+  failure, Retry — is shown over the screen it was asked from while that is
+  there, and over the root navigator's after (`ConvertUi`): Settings' floating
+  window, a sheet or a pane may be closed minutes before the end. The same
+  holds for Export slides as PDF. The system Back does not close a progress
+  dialog that is modal, which has the run's only Stop; and the run's progress
+  is left to the collector, not disposed as the run ends, for a dialog not yet
+  built.
 
 ## Where it is found, and what went (#1548)
 
@@ -159,6 +168,10 @@ Code: the pure model and the run in `lib/src/convert/`, the widgets in
   progress dialog is `ImportProgressDialog`. The old flows, their dialogs, the
   tree export's progress dialog, `NoteExportBuilder` and the strings only they
   read are gone.
+- **A share is told by its name.** A shared book or page whose cache copy has no
+  extension is a book or a page by the name it came with, or by what the share
+  found it to be (`ConvertSources.fromFiles`'s `name` and `kind`); the copy is
+  deleted whatever happened, with no library open too.
 - **A zip or book pauses** between two entries as the loose conversion does
   (`ConvertStop` in `TreeExport`'s isolate); a print a pause cut short is
   printed again, not left out.
