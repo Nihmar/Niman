@@ -196,30 +196,42 @@ const int _dpLimit = 40000;
 
 /// How many words two blocks share, and whether they share enough to be the
 /// same block: at least two fifths of the shorter one's words.
-int _shared(AlignBlock a, AlignBlock b) {
+int _shared(AlignBlock a, AlignBlock b, _Words words) {
   if (a.words.isEmpty || b.words.isEmpty) return 0;
-  final common = _common(a, b);
+  final common = words.common(a, b);
   final shorter = a.words.length < b.words.length
       ? a.words.length
       : b.words.length;
   return common * 5 >= shorter * 2 ? common : 0;
 }
 
-/// How many words two blocks have in common.
-int _common(AlignBlock a, AlignBlock b) {
-  final seen = <String, int>{};
-  for (final word in a.words) {
-    seen[word] = (seen[word] ?? 0) + 1;
-  }
-  var common = 0;
-  for (final word in b.words) {
-    final left = seen[word] ?? 0;
-    if (left > 0) {
-      seen[word] = left - 1;
-      common++;
+/// The words of blocks compared with each other, as sorted numbers: a
+/// chapter written anew has every block compared with every other, and
+/// counting words by their letters took seconds.
+final class _Words {
+  final Map<String, int> _ids = <String, int>{};
+  final Map<AlignBlock, List<int>> _sorted =
+      Map<AlignBlock, List<int>>.identity();
+
+  List<int> _of(AlignBlock block) => _sorted[block] ??= [
+    for (final word in block.words) _ids.putIfAbsent(word, () => _ids.length),
+  ]..sort();
+
+  /// How many words two blocks have in common.
+  int common(AlignBlock a, AlignBlock b) {
+    final x = _of(a);
+    final y = _of(b);
+    var common = 0;
+    var i = 0;
+    var j = 0;
+    while (i < x.length && j < y.length) {
+      final by = x[i] - y[j];
+      if (by == 0) common++;
+      if (by <= 0) i++;
+      if (by >= 0) j++;
     }
+    return common;
   }
-  return common;
 }
 
 List<(int, int)> _bestPairs(
@@ -232,11 +244,12 @@ List<(int, int)> _bestPairs(
 ) {
   final k = i1 - i0;
   final m = j1 - j0;
+  final words = _Words();
   final score = [
     for (var a = 0; a < k; a++)
       [
         for (var b = 0; b < m; b++)
-          _shared(oldBlocks[i0 + a], newBlocks[j0 + b]),
+          _shared(oldBlocks[i0 + a], newBlocks[j0 + b], words),
       ],
   ];
   final dp = [for (var a = 0; a <= k; a++) List<int>.filled(m + 1, 0)];
@@ -275,10 +288,11 @@ List<(int, int)> _greedyPairs(
   int j1,
 ) {
   final out = <(int, int)>[];
+  final words = _Words();
   var from = j0;
   for (var i = i0; i < i1; i++) {
     for (var j = from; j < j1 && j < from + 8; j++) {
-      if (_shared(oldBlocks[i], newBlocks[j]) > 0) {
+      if (_shared(oldBlocks[i], newBlocks[j], words) > 0) {
         out.add((i, j));
         from = j + 1;
         break;
@@ -336,11 +350,12 @@ List<BlockAlign> _moved(
       restNew.isNotEmpty &&
       restOld.length * restNew.length <= _moveLimit) {
     final scored = <(int, int, int)>[];
+    final words = _Words();
+    final news = [for (final j in restNew) (j, newOf(j))];
     for (final i in restOld) {
       final a = oldOf(i);
-      for (final j in restNew) {
-        final b = newOf(j);
-        final common = _common(a, b);
+      for (final (j, b) in news) {
+        final common = words.common(a, b);
         final shorter = a.words.length < b.words.length
             ? a.words.length
             : b.words.length;
