@@ -878,6 +878,11 @@ final class IcelandicStrings extends Strings {
   String get epubSaveTryAgain => 'Reyna aftur';
 
   @override
+  String get epubSaveUnexpected =>
+      'Ekki tókst að vista bókina. Engu var breytt; nánari upplýsingar eru í '
+      'annálnum.';
+
+  @override
   String get epubShowControlsHint => 'Sýna stjórntækin';
   @override
   String get epubStatusClockTitle => 'Klukka á fullum skjá';

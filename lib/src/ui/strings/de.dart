@@ -894,6 +894,11 @@ final class GermanStrings extends Strings {
   String get epubSaveTryAgain => 'Erneut versuchen';
 
   @override
+  String get epubSaveUnexpected =>
+      'Das Buch konnte nicht gespeichert werden. Es wurde nichts geändert; '
+      'die Einzelheiten stehen im Protokoll.';
+
+  @override
   String get epubShowControlsHint => 'Bedienelemente zeigen';
   @override
   String get epubStatusClockTitle => 'Uhrzeit im Vollbild';

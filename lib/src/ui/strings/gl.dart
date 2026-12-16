@@ -869,6 +869,11 @@ final class GalicianStrings extends Strings {
   String get epubSaveTryAgain => 'Tentar de novo';
 
   @override
+  String get epubSaveUnexpected =>
+      'Non se puido gardar o libro. Non se cambiou nada; os detalles están no '
+      'rexistro.';
+
+  @override
   String get epubShowControlsHint => 'Amosar os controis';
   @override
   String get epubStatusClockTitle => 'Hora a pantalla completa';

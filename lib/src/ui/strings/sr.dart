@@ -920,6 +920,11 @@ final class SerbianStrings extends Strings {
   String get epubSaveTryAgain => 'Покушај поново';
 
   @override
+  String get epubSaveUnexpected =>
+      'Књигу није било могуће сачувати. Ништа није измењено; детаљи су у '
+      'дневнику.';
+
+  @override
   String get epubShowControlsHint => 'Прикажи контроле';
   @override
   String get epubStatusClockTitle => 'Време на целом екрану';

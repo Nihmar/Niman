@@ -896,6 +896,11 @@ final class LithuanianStrings extends Strings {
   String get epubSaveTryAgain => 'Bandyti dar kartą';
 
   @override
+  String get epubSaveUnexpected =>
+      'Knygos nepavyko išsaugoti. Nieko nepakeista; išsami informacija yra '
+      'žurnale.';
+
+  @override
   String get epubShowControlsHint => 'Rodyti valdiklius';
   @override
   String get epubStatusClockTitle => 'Laikas visame ekrane';

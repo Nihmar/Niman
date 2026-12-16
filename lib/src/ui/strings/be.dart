@@ -918,6 +918,11 @@ final class BelarusianStrings extends Strings {
   String get epubSaveTryAgain => 'Паспрабаваць зноў';
 
   @override
+  String get epubSaveUnexpected =>
+      'Кнігу не ўдалося захаваць. Нічога не змянілася; падрабязнасці ў '
+      'журнале.';
+
+  @override
   String get epubShowControlsHint => 'Паказаць элементы кіравання';
   @override
   String get epubStatusClockTitle => 'Час на ўвесь экран';

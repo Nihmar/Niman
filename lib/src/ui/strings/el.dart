@@ -895,6 +895,11 @@ final class GreekStrings extends Strings {
   String get epubSaveTryAgain => 'Νέα προσπάθεια';
 
   @override
+  String get epubSaveUnexpected =>
+      'Το βιβλίο δεν μπόρεσε να αποθηκευτεί. Δεν άλλαξε τίποτα· οι '
+      'λεπτομέρειες είναι στο αρχείο καταγραφής.';
+
+  @override
   String get epubShowControlsHint => 'Εμφάνιση των χειριστηρίων';
   @override
   String get epubStatusClockTitle => 'Ώρα σε πλήρη οθόνη';

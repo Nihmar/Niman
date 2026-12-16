@@ -882,6 +882,11 @@ final class BulgarianStrings extends Strings {
   String get epubSaveTryAgain => 'Опитай отново';
 
   @override
+  String get epubSaveUnexpected =>
+      'Книгата не можа да бъде запазена. Нищо не е променено; подробностите '
+      'са в дневника.';
+
+  @override
   String get epubShowControlsHint => 'Покажи контролите';
   @override
   String get epubStatusClockTitle => 'Час на цял екран';

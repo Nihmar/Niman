@@ -20,6 +20,7 @@ import 'dart:io';
 import 'package:niman/src/annotations/epub_place_follow.dart';
 import 'package:niman/src/annotations/epub_place_plan.dart';
 import 'package:niman/src/core/disk_stamp.dart';
+import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/epub/draft/epub_draft.dart';
 import 'package:niman/src/epub/edit/epub_edit_save.dart';
 import 'package:niman/src/epub/edit/epub_save_failure.dart';
@@ -57,6 +58,8 @@ final class EpubSaveSeams {
   final bool Function() syncs;
 }
 
+const AppLogger _log = AppLogger(name: 'epub-save');
+
 /// Why a save did not happen.
 enum EpubSaveProblem {
   /// The book is not the file the edits were made on.
@@ -73,6 +76,10 @@ enum EpubSaveProblem {
 
   /// The review is not of what the chapters say now.
   stale,
+
+  /// Something not listed went wrong before the book was touched; it is in
+  /// the log.
+  unexpected,
 }
 
 /// What a save came to.
@@ -122,16 +129,16 @@ Future<EpubSaveResult> saveEpubBook({
   required EpubSaveSeams seams,
   EpubPlacePlan? plan,
 }) async {
-  await session.settle();
-  final stamp = session.stamp;
-  if (stamp == null || !review.canSave) {
-    return const EpubSaveFailed(EpubSaveProblem.stale);
-  }
-  if (!review.madeFrom(await session.editedChapters())) {
-    return const EpubSaveFailed(EpubSaveProblem.stale);
-  }
   final FileReplacement published;
   try {
+    await session.settle();
+    final stamp = session.stamp;
+    if (stamp == null || !review.canSave) {
+      return const EpubSaveFailed(EpubSaveProblem.stale);
+    }
+    if (!review.madeFrom(await session.editedChapters())) {
+      return const EpubSaveFailed(EpubSaveProblem.stale);
+    }
     published = await saveEpubEdits(
       path: session.path,
       opened: stamp,
@@ -141,6 +148,13 @@ Future<EpubSaveResult> saveEpubBook({
         ready,
         unchanged: opened,
       ),
+    );
+  } on ChapterOpenException catch (error) {
+    return EpubSaveFailed(
+      error.failure == ChapterOpenFailure.bookChanged
+          ? EpubSaveProblem.changedOnDisk
+          : EpubSaveProblem.unexpected,
+      '$error',
     );
   } on EpubChangedOnDisk catch (error) {
     return EpubSaveFailed(EpubSaveProblem.changedOnDisk, '$error');
@@ -154,6 +168,10 @@ Future<EpubSaveResult> saveEpubBook({
     return EpubSaveFailed(EpubSaveProblem.refused, '$error');
   } on FileSystemException catch (error) {
     return EpubSaveFailed(EpubSaveProblem.unwritable, '$error');
+  } on Object catch (error, stack) {
+    // Before the book was put in place: nothing changed.
+    _log.error('saving the book failed: $error\n$stack');
+    return EpubSaveFailed(EpubSaveProblem.unexpected, '$error');
   }
   // The book is the new one now. What is still to do is in the notes and in
   // the draft; a failure of either is not the save's.
@@ -161,11 +179,15 @@ Future<EpubSaveResult> saveEpubBook({
   if (plan != null) {
     try {
       report = await plan.apply(flushOpen: seams.flushOpen);
-    } on Object {
-      report = null;
+    } on Object catch (error, stack) {
+      _log.error('following the notes failed: $error\n$stack');
     }
   }
-  await _keepWhatIsLeft(session, review, published);
+  try {
+    await _keepWhatIsLeft(session, review, published);
+  } on Object catch (error, stack) {
+    _log.error('could not keep what is left of the draft: $error\n$stack');
+  }
   return EpubSaved(trashed: published.trashed, plan: plan, report: report);
 }
 
@@ -178,16 +200,15 @@ Future<void> _keepWhatIsLeft(
 ) async {
   final written = {for (final c in review.chapters) c.file: c.markdown};
   final left = <String, DraftChapter>{};
-  for (final MapEntry(:key, :value) in session.opened.entries) {
-    if (value.unplaced.isEmpty) continue;
-    final now = written[key] ?? value.chapter.markdown;
-    left[key] = DraftChapter(
-      original: now,
-      edited: now,
-      unplaced: [...value.unplaced],
-    );
+  for (final MapEntry(:key, :value) in session.unplacedByChapter.entries) {
+    final now =
+        written[key] ??
+        session.chapter(key)?.chapter.markdown ??
+        session.draft?.chapters[key]?.original ??
+        '';
+    left[key] = DraftChapter(original: now, edited: now, unplaced: value);
   }
-  final stamp = published.stamp ?? DiskStamp.of(session.path);
+  final stamp = published.stamp ?? await DiskStamp.ofAsync(session.path);
   final draft = EpubDraft(
     root: session.root,
     path: session.relativePath,
@@ -196,6 +217,5 @@ Future<void> _keepWhatIsLeft(
     chapters: left,
     savedAt: DateTime.now(),
   );
-  session.forget();
-  await session.drafts.write(draft);
+  await session.replaceWith(draft);
 }

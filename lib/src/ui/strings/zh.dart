@@ -756,6 +756,9 @@ final class ChineseStrings extends Strings {
   String get epubSaveTryAgain => '重试';
 
   @override
+  String get epubSaveUnexpected => '无法保存这本书。没有任何更改；详细信息在日志中。';
+
+  @override
   String get epubShowControlsHint => '显示控制栏';
   @override
   String get epubStatusClockTitle => '全屏时间';

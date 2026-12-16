@@ -9,11 +9,15 @@ import 'package:flutter/foundation.dart';
 import 'package:niman/src/annotations/epub_place_plan.dart';
 import 'package:niman/src/annotations/epub_place_rewrite.dart'
     show EpubPlaceChange;
+import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/epub/edit/chapter_changes.dart';
+import 'package:niman/src/epub/edit/chapter_failure.dart';
 import 'package:niman/src/epub/edit/epub_moves.dart';
 import 'package:niman/src/epub/editing/epub_edit_review.dart';
 import 'package:niman/src/epub/editing/epub_edit_saver.dart';
 import 'package:niman/src/epub/editing/epub_edit_session.dart';
+
+const AppLogger _log = AppLogger(name: 'epub-review');
 
 /// Where the review is.
 enum EpubReviewPhase {
@@ -105,6 +109,7 @@ final class EpubReviewController extends ChangeNotifier {
   List<EpubReviewRow> _rows = const [];
   bool _trashOn = true;
   bool _disposed = false;
+  bool _reading = false;
   int _runs = 0;
   EpubSaveResult? _result;
   Map<String, List<EpubPlaceChange>> _byChapter = const {};
@@ -149,10 +154,18 @@ final class EpubReviewController extends ChangeNotifier {
     _notify();
   }
 
+  /// Whether the review is being worked out again, after an undo: its rows
+  /// are of the text before it, and neither Undo nor Save can be pressed.
+  bool get reading => _reading;
+
+  /// Whether a change can be undone now.
+  bool get canUndo => _phase == EpubReviewPhase.ready && !_reading;
+
   /// Whether Save can be pressed: everything is written back and checked,
   /// and with the trash off the loss of the old book is confirmed.
   bool get canSave =>
       _phase == EpubReviewPhase.ready &&
+      !_reading &&
       (_review?.canSave ?? false) &&
       (_trashOn || _noWayBack);
 
@@ -161,10 +174,11 @@ final class EpubReviewController extends ChangeNotifier {
   /// [quietly] keeps the rows on screen meanwhile (after an undo).
   Future<void> load({bool quietly = false}) async {
     final run = ++_runs;
+    _reading = true;
     if (!quietly) {
       _phase = EpubReviewPhase.working;
-      _notify();
     }
+    _notify();
     try {
       final stamp = session.stamp;
       final edited = await session.editedChapters();
@@ -185,11 +199,21 @@ final class EpubReviewController extends ChangeNotifier {
       _byChapter = _placesByChapter(review, plan);
       _rows = _rowsOf(review);
       _phase = EpubReviewPhase.ready;
+      for (final chapter in review.refused) {
+        if (chapter.failure?.reason == ChapterFailureReason.unreadable) {
+          _log.warning(
+            'a chapter could not be written back: ${chapter.file}: '
+            '${chapter.failure?.detail}',
+          );
+        }
+      }
     } on Object catch (error) {
       if (_disposed || run != _runs) return;
+      _log.warning('the review could not be made: $error');
       _phase = EpubReviewPhase.broken;
       _failure = error;
     }
+    _reading = false;
     _notify();
   }
 
@@ -209,8 +233,8 @@ final class EpubReviewController extends ChangeNotifier {
         rows.add(EpubReviewChangeRow(chapter.file, change));
       }
     }
-    for (final MapEntry(:key, :value) in session.opened.entries) {
-      for (final text in value.unplaced) {
+    for (final MapEntry(:key, :value) in session.unplacedByChapter.entries) {
+      for (final text in value) {
         rows.add(EpubReviewUnplacedRow(key, text));
       }
     }
@@ -254,15 +278,18 @@ final class EpubReviewController extends ChangeNotifier {
     return (follow: follow, lost: lost);
   }
 
-  /// Undoes [change] of the chapter [file]: the row goes, the editor and the
-  /// draft follow, and the rest is read again.
+  /// Undoes [change] of the chapter [file]: the editor and the draft follow,
+  /// and the review is read again. Not while it is being read: the rows on
+  /// screen are of the text before.
   Future<void> undo(String file, ChapterChange change) async {
-    await session.revert(file, change);
-    _rows = [
-      for (final row in _rows)
-        if (!(row is EpubReviewChangeRow && identical(row.change, change))) row,
-    ];
+    if (!canUndo) return;
+    _reading = true;
     _notify();
+    try {
+      await session.revert(file, change);
+    } on Object catch (error) {
+      _log.warning('could not undo a change: $error');
+    }
     await load(quietly: true);
   }
 
@@ -273,18 +300,22 @@ final class EpubReviewController extends ChangeNotifier {
     _result = null;
     _phase = EpubReviewPhase.saving;
     _notify();
-    final result = await saveEpubBook(
-      session: session,
-      review: review,
-      seams: seams,
-      plan: _plan,
-    );
-    _result = result;
-    if (result is EpubSaved) {
-      _phase = EpubReviewPhase.saved;
-    } else {
-      _phase = EpubReviewPhase.ready;
+    EpubSaveResult result;
+    try {
+      result = await saveEpubBook(
+        session: session,
+        review: review,
+        seams: seams,
+        plan: _plan,
+      );
+    } on Object catch (error, stack) {
+      _log.error('the save ended in an error: $error\n$stack');
+      result = EpubSaveFailed(EpubSaveProblem.unexpected, '$error');
     }
+    _result = result;
+    _phase = result is EpubSaved
+        ? EpubReviewPhase.saved
+        : EpubReviewPhase.ready;
     _notify();
     return result;
   }

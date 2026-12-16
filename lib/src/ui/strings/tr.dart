@@ -826,6 +826,10 @@ final class TurkishStrings extends Strings {
   String get epubSaveTryAgain => 'Yeniden dene';
 
   @override
+  String get epubSaveUnexpected =>
+      'Kitap kaydedilemedi. Hiçbir şey değişmedi; ayrıntılar günlükte.';
+
+  @override
   String get epubShowControlsHint => 'Denetimleri göster';
   @override
   String get epubStatusClockTitle => 'Tam ekranda saat';

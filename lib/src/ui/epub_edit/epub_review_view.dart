@@ -19,6 +19,7 @@ String epubSaveProblemWords(EpubSaveProblem problem) => switch (problem) {
   EpubSaveProblem.refused => AppStrings.epubSaveRefused,
   EpubSaveProblem.unwritable => AppStrings.epubSaveUnwritable,
   EpubSaveProblem.stale => AppStrings.epubSaveStale,
+  EpubSaveProblem.unexpected => AppStrings.epubSaveUnexpected,
 };
 
 /// The review of [controller]'s edits of the book called [bookTitle].
@@ -87,7 +88,9 @@ final class EpubReviewView extends StatelessWidget {
               key: const Key('review-back'),
               tooltip: AppStrings.epubReviewKeepWriting,
               icon: const Icon(Icons.arrow_back),
-              onPressed: onClose,
+              onPressed: controller.phase == EpubReviewPhase.saving
+                  ? null
+                  : onClose,
             ),
           Expanded(
             child: Text(

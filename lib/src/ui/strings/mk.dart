@@ -880,6 +880,11 @@ final class MacedonianStrings extends Strings {
   String get epubSaveTryAgain => 'Обиди се повторно';
 
   @override
+  String get epubSaveUnexpected =>
+      'Книгата не можеше да се зачува. Ништо не е променето; деталите се во '
+      'дневникот.';
+
+  @override
   String get epubShowControlsHint => 'Прикажи ги контролите';
   @override
   String get epubStatusClockTitle => 'Време на целосен екран';

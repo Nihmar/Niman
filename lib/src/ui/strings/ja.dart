@@ -766,6 +766,9 @@ final class JapaneseStrings extends Strings {
   String get epubSaveTryAgain => '再試行';
 
   @override
+  String get epubSaveUnexpected => '本を保存できませんでした。何も変更されていません。詳細はログにあります。';
+
+  @override
   String get epubShowControlsHint => 'コントロールを表示';
   @override
   String get epubStatusClockTitle => '全画面の時刻';

@@ -139,15 +139,20 @@ EpubEditReview reviewEditsNow(
     for (final MapEntry(key: file, value: text) in edited.entries) {
       final entry = layout.named(file);
       if (entry == null) throw EpubReviewChanged(path);
-      final bytes = readZipEntry(input, layout, entry, limit: epubMaxTextBytes);
-      final resolve = chapterPictureResolver(layout, file);
-      final source = EpubChapterSource.read(
-        fileName: file,
-        bytes: bytes,
-        pictureInBook: (src) => resolve(src) != null,
-      );
-      if (text.replaceAll('\r\n', '\n') == source.markdown) continue;
       try {
+        final bytes = readZipEntry(
+          input,
+          layout,
+          entry,
+          limit: epubMaxTextBytes,
+        );
+        final resolve = chapterPictureResolver(layout, file);
+        final source = EpubChapterSource.read(
+          fileName: file,
+          bytes: bytes,
+          pictureInBook: (src) => resolve(src) != null,
+        );
+        if (text.replaceAll('\r\n', '\n') == source.markdown) continue;
         final back = writeBackChapter(source, text);
         chapters.add(
           ChapterReview.written(
@@ -162,6 +167,21 @@ EpubEditReview reviewEditsNow(
       } on ChapterWriteFailure catch (failure) {
         chapters.add(
           ChapterReview.refused(file: file, edited: text, failure: failure),
+        );
+      } on Object catch (error) {
+        // Whatever else goes wrong in one chapter is that chapter's refusal,
+        // not the whole review's; its detail is for the log of whoever asked.
+        chapters.add(
+          ChapterReview.refused(
+            file: file,
+            edited: text,
+            failure: ChapterWriteFailure(
+              ChapterFailureReason.unreadable,
+              -1,
+              '',
+              '$error',
+            ),
+          ),
         );
       }
     }

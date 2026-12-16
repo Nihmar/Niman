@@ -859,6 +859,11 @@ final class EstonianStrings extends Strings {
   String get epubSaveTryAgain => 'Proovi uuesti';
 
   @override
+  String get epubSaveUnexpected =>
+      'Raamatut ei õnnestunud salvestada. Midagi ei muudetud; üksikasjad on '
+      'logis.';
+
+  @override
   String get epubShowControlsHint => 'Näita juhtnuppe';
   @override
   String get epubStatusClockTitle => 'Kell täisekraanil';

@@ -861,6 +861,10 @@ final class NorwegianStrings extends Strings {
   String get epubSaveTryAgain => 'Prøv igjen';
 
   @override
+  String get epubSaveUnexpected =>
+      'Boken kunne ikke lagres. Ingenting er endret; detaljene står i loggen.';
+
+  @override
   String get epubShowControlsHint => 'Vis kontrollene';
   @override
   String get epubStatusClockTitle => 'Klokke i fullskjerm';

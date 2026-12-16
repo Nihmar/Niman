@@ -888,6 +888,11 @@ final class ItalianStrings extends Strings {
   String get epubSaveTryAgain => 'Riprova';
 
   @override
+  String get epubSaveUnexpected =>
+      'Non è stato possibile salvare il libro. Non è stato cambiato nulla; i '
+      'dettagli sono nel log.';
+
+  @override
   String get epubShowControlsHint => 'Mostra i comandi';
   @override
   String get epubStatusClockTitle => 'Ora a schermo intero';
