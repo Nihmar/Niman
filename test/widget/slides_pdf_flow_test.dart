@@ -8,7 +8,6 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:niman/src/export/paper_size.dart';
 import 'package:niman/src/export/pdf_printer.dart';
 import 'package:niman/src/export/pdf_webview.dart';
 import 'package:niman/src/ui/export_seams.dart';
@@ -19,7 +18,7 @@ import '../fakes/fake_library_session.dart';
 
 /// A printer that writes a file and, when told, waits to be let go.
 final class _Printer implements PdfPrinter {
-  _Printer({required this.can});
+  new({required this.can});
 
   final bool can;
   Completer<void>? hold;

@@ -6,7 +6,7 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
-/// [countNotesOnDisk]'s count, on the isolate that calls it.
+/// The count of `countNotesOnDisk`, on the isolate that calls it.
 int countNotesSync(String root, List<String> folders) {
   var count = 0;
   final pending = <String>[
