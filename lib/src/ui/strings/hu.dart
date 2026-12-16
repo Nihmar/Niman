@@ -1253,6 +1253,8 @@ final class HungarianStrings extends Strings {
   @override
   String get readerFindListTooltip => 'Összes találat';
   @override
+  String get readerContentsFilter => 'Címek szűrése';
+  @override
   String get editorFindReplaceModeTooltip => 'Csere mód';
   @override
   String get editorReplaceOneTooltip => 'Ez a találat cserélése';

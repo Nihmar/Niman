@@ -3,7 +3,7 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:niman/src/ui/action_sheet.dart';
+import 'package:niman/src/ui/reader_contents/reader_contents_pane.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Find, contents and pages, side by side.
@@ -25,9 +25,8 @@ final class PdfReaderButtons extends StatelessWidget {
   /// Opens the find bar, or closes it when it is open.
   final VoidCallback? onFind;
 
-  /// Opens the contents, from the rectangle of the button; null while the
-  /// PDF has none.
-  final void Function(Rect? anchor)? onContents;
+  /// Shows the contents, or puts them away; null while the PDF has none.
+  final VoidCallback? onContents;
 
   /// Opens the pages.
   final VoidCallback? onPages;
@@ -51,16 +50,13 @@ final class PdfReaderButtons extends StatelessWidget {
         visualDensity: VisualDensity.compact,
         onPressed: onFind,
       ),
-      Builder(
-        builder: (context) => IconButton(
-          key: const Key('pdf-contents-button'),
-          tooltip: AppStrings.outlineTooltip,
-          icon: const Icon(Icons.toc),
-          visualDensity: VisualDensity.compact,
-          onPressed: onContents == null
-              ? null
-              : () => onContents!(menuAnchorOf(context)),
-        ),
+      IconButton(
+        key: const Key('pdf-contents-button'),
+        tooltip: AppStrings.outlineTooltip,
+        icon: const Icon(Icons.toc),
+        isSelected: ReaderContentsScope.shownOf(context),
+        visualDensity: VisualDensity.compact,
+        onPressed: onContents,
       ),
       IconButton(
         key: const Key('pdf-pages-button'),

@@ -614,9 +614,10 @@ library.
   type, and every hit in the PDF is marked on its page, the one you are on
   in a stronger colour, counted as `3 / 12` while the pages are still being
   searched; **Enter** or the arrows go to the next and the previous hit,
-  and the close button puts the bar and the marks away. **Outline** lists
-  the PDF's own contents, indented by depth, the entry you are reading
-  marked, a tap going to its page; it is off for a PDF without an outline.
+  and the close button puts the bar and the marks away. **Outline** shows
+  the PDF's own contents, indented by depth, each with its page, in the same
+  panel as [a book's](#the-contents-of-a-book-or-a-pdf); it is off for a PDF
+  without an outline.
   **Pages** shows every page as a thumbnail, the page you are on outlined
   (the same grid as a comic's), a tap going to it. A scanned PDF has no
   text to find until it is [recognized](text-recognition.md).
@@ -653,11 +654,9 @@ library.
 - **EPUB books** open in the note pane too, on every platform, and read
   like a note, in the note column. The book's own styles are not used —
   its headings, emphasis, lists, quotes, tables and pictures are, in
-  Niman's typography. The **Outline** button at the start of the book's
-  row lists the
-  book's table of contents, the chapter being read marked, and jumps to
-  the entry picked; a link inside the book jumps within it, a web link
-  opens in the browser.
+  Niman's typography. The **Outline** button on the book's row shows
+  [its contents](#the-contents-of-a-book-or-a-pdf); a link inside the book
+  jumps within it, a web link opens in the browser.
 - Books have **a look of their own**, apart from the notes: **Aa** (on
   the book's row on a tablet and a desktop, in its **⋯** sheet on a
   phone) opens it, and so does Settings → Appearance →
@@ -791,6 +790,32 @@ library.
 - **With the readers off** ([Features](features.md)), a PDF, a book or a
   [comic](#comics) is not shown either: the pane names the file and offers
   **Open in default app**, on every platform. Pictures are still shown.
+
+### The contents of a book or a PDF
+
+**Outline**, on the row under a book or a PDF, shows its table of contents.
+
+- Where the reader has the room (from about 780 pixels of its own width) it is
+  a **panel beside the text**, on a desktop and on a tablet. It stays open
+  while you read: the chapter you are in is marked, and the list follows it,
+  except while the pointer is over the list. Each entry says where it begins —
+  how far into the book, or the page of a PDF. The button, or the panel's close
+  button, puts it away; the next book you open has it as you left it, until
+  Niman is closed.
+- It is the reader's own panel, not the [side panel](editing.md) of the notes:
+  it is there in full screen, for a book opened from outside any library, and
+  in each pane of a split window, every book with its own.
+- Where there is less room, with a mouse it opens **over the text**, and goes
+  once you pick an entry, click the text or press **Esc**.
+- On a phone, and on a tablet without the room, it is a **sheet** from the
+  bottom, opened at the chapter you are reading.
+- **Filter titles** leaves the entries with what you type in their title,
+  whatever the case and the accents.
+- **From the keyboard**: opened on a desktop, the filter has the keys. The
+  arrows move over the entries, **Enter** goes to the one they are on, and
+  **Esc** clears the filter, then goes back to the text.
+
+A book or a PDF without a table of contents has the button greyed.
 
 ### Comics
 

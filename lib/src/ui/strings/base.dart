@@ -888,6 +888,7 @@ abstract base class Strings {
 
   /// The list of every hit of a book's find (#1498).
   String get readerFindListTooltip;
+  String get readerContentsFilter;
   String get editorFindReplaceModeTooltip;
   String get editorReplaceOneTooltip;
   String get editorReplaceAllTooltip;

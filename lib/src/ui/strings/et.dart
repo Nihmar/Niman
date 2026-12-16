@@ -1240,6 +1240,8 @@ final class EstonianStrings extends Strings {
   @override
   String get readerFindListTooltip => 'Kõik vasted';
   @override
+  String get readerContentsFilter => 'Filtreeri pealkirju';
+  @override
   String get editorFindReplaceModeTooltip => 'Asendamisrežiim';
   @override
   String get editorReplaceOneTooltip => 'Asenda see tulemus';

@@ -1280,6 +1280,8 @@ final class GreekStrings extends Strings {
   @override
   String get readerFindListTooltip => 'Όλα τα αποτελέσματα';
   @override
+  String get readerContentsFilter => 'Φίλτρο τίτλων';
+  @override
   String get editorFindReplaceModeTooltip => 'Λειτουργία αντικατάστασης';
   @override
   String get editorReplaceOneTooltip => 'Αντικατάσταση αυτού του ταυτίματος';

@@ -1257,6 +1257,8 @@ final class PolishStrings extends Strings {
   @override
   String get readerFindListTooltip => 'Wszystkie trafienia';
   @override
+  String get readerContentsFilter => 'Filtruj tytuły';
+  @override
   String get editorFindReplaceModeTooltip => 'Tryb zamiany';
   @override
   String get editorReplaceOneTooltip => 'Zamień to dopasowanie';

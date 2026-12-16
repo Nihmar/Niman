@@ -1248,6 +1248,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get readerFindListTooltip => 'Të gjitha përputhjet';
   @override
+  String get readerContentsFilter => 'Filtro titujt';
+  @override
   String get editorFindReplaceModeTooltip => 'Modi i zëvendësimit';
   @override
   String get editorReplaceOneTooltip => 'Zëvendëso këtë përputhje';

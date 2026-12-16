@@ -21,7 +21,6 @@ import 'package:niman/src/ui/ocr/ocr_area_flows.dart';
 import 'package:niman/src/ui/ocr/ocr_file_controls.dart';
 import 'package:niman/src/ui/ocr/ocr_line_layer.dart';
 import 'package:niman/src/ui/pdf_contents.dart';
-import 'package:niman/src/ui/pdf_contents_sheet.dart';
 import 'package:niman/src/ui/pdf_document_view.dart';
 import 'package:niman/src/ui/pdf_find.dart';
 import 'package:niman/src/ui/pdf_held_document.dart';
@@ -33,6 +32,8 @@ import 'package:niman/src/ui/pdf_reader_buttons.dart';
 import 'package:niman/src/ui/pdf_selection_menu.dart';
 import 'package:niman/src/ui/place_link_button.dart';
 import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/reader_contents/reader_contents.dart';
+import 'package:niman/src/ui/reader_contents/reader_contents_pane.dart';
 import 'package:niman/src/ui/reader_find_bar.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
@@ -66,6 +67,18 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
 
   /// The PDF's contents, once read; empty for a PDF without an outline.
   List<PdfContentsEntry> _contents = const [];
+
+  /// Where the contents show, and the page they say is read.
+  late final ReaderContents _panel = ReaderContents(
+    onPick: (index) {
+      final page = _contents[index].page;
+      if (page != null) _goToPage(page);
+    },
+    onLeave: () {
+      if (_controller.isReady) _controller.requestFocus();
+    },
+  );
+  int? _panelPage;
 
   /// The text selected, when some is.
   PdfTextSelection? _selection;
@@ -113,7 +126,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
         _ready = false;
         _selection = null;
         _closeFind();
-        _contents = const [];
+        _listContents(const []);
       } else {
         _fromStart = false;
         _reading = ReadingTracker(widget.positions, widget.path);
@@ -145,7 +158,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     _reading.flush();
     _ready = false;
     _closeFind();
-    _contents = const [];
+    _listContents(const []);
     _follow();
     _document.dispose();
     _document = _hold();
@@ -158,6 +171,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     _marks?.dispose();
     _controller.removeListener(_onMove);
     _find.dispose();
+    _panel.dispose();
     _reading.flush();
     super.dispose();
   }
@@ -265,6 +279,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
       _controller.visibleRect.top,
     );
     if (here != null) {
+      _followContents(here.page);
       // The page reached over the pages: the last page is the whole of it.
       _reading.moved(here, progress: here.page / _controller.pageCount);
     }
@@ -287,7 +302,21 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     final reading = _reading;
     final outline = await _controller.document.loadOutline();
     if (!mounted || !identical(reading, _reading)) return;
-    setState(() => _contents = pdfContents(outline));
+    setState(() => _listContents(pdfContents(outline)));
+    _followContents(_pages()?.page ?? 1);
+  }
+
+  void _listContents(List<PdfContentsEntry> entries) {
+    _contents = entries;
+    _panel.load(pdfContentsRows(entries));
+    _panelPage = null;
+  }
+
+  /// Marks the entry [page] is under, looked for once a page.
+  void _followContents(int page) {
+    if (page == _panelPage) return;
+    _panelPage = page;
+    _panel.current.value = pdfContentsEntryAt(_contents, page) ?? -1;
   }
 
   void _openFind() => setState(() => _finding = true);
@@ -309,16 +338,6 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
         if (shown) _reading.placed(place);
       }),
     );
-  }
-
-  Future<void> _showContents(Rect? anchor) async {
-    final page = await showPdfContents(
-      context,
-      _contents,
-      _pages()?.page ?? 1,
-      anchor: anchor,
-    );
-    if (page != null && mounted) _goToPage(page);
   }
 
   /// Gathers the PDF's highlights and annotations (#1474).
@@ -508,16 +527,21 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
   );
 
   @override
-  Widget build(BuildContext context) => Column(
+  Widget build(BuildContext context) =>
+      ReaderContentsScope(contents: _panel, child: _column(context));
+
+  Widget _column(BuildContext context) => Column(
     children: [
       if (_finding)
         ReaderFindBar(source: _find, onClose: () => setState(_closeFind)),
       Expanded(
-        child: switch (_document.ref) {
-          // Let go of while its file is renamed, moved or deleted.
-          null => const SizedBox.expand(),
-          final ref => _viewer(ref),
-        },
+        child: ReaderContentsHost(
+          child: switch (_document.ref) {
+            // Let go of while its file is renamed, moved or deleted.
+            null => const SizedBox.expand(),
+            final ref => _viewer(ref),
+          },
+        ),
       ),
       AttachmentBar(
         path: widget.path,
@@ -526,7 +550,9 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
           PdfReaderButtons(
             finding: _finding,
             onFind: _ready ? _toggleFind : null,
-            onContents: _contents.isEmpty ? null : _showContents,
+            onContents: _contents.isEmpty
+                ? null
+                : () => unawaited(_panel.press(context)),
             onPages: _ready ? _showPages : null,
             onGather: _ready && _annotates && widget.marks != null
                 ? () => unawaited(_gather())

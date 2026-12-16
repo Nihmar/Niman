@@ -1256,6 +1256,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get readerFindListTooltip => 'Todas as correspondências';
   @override
+  String get readerContentsFilter => 'Filtrar títulos';
+  @override
   String get editorFindReplaceModeTooltip => 'Modo substituição';
   @override
   String get editorReplaceOneTooltip => 'Substituir esta';

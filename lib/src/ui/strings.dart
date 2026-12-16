@@ -909,6 +909,7 @@ final class AppStrings {
   static String get editorFindNextTooltip => _s.editorFindNextTooltip;
   static String get editorFindCloseTooltip => _s.editorFindCloseTooltip;
   static String get readerFindListTooltip => _s.readerFindListTooltip;
+  static String get readerContentsFilter => _s.readerContentsFilter;
   static String get editorFindReplaceModeTooltip =>
       _s.editorFindReplaceModeTooltip;
   static String get editorReplaceOneTooltip => _s.editorReplaceOneTooltip;

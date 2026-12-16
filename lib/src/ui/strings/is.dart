@@ -1249,6 +1249,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get readerFindListTooltip => 'Allar niðurstöður';
   @override
+  String get readerContentsFilter => 'Sía titla';
+  @override
   String get editorFindReplaceModeTooltip => 'Umskiptahamur';
   @override
   String get editorReplaceOneTooltip => 'Skipta út þennan samanburð';

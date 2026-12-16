@@ -1240,6 +1240,8 @@ final class TurkishStrings extends Strings {
   @override
   String get readerFindListTooltip => 'Tüm eşleşmeler';
   @override
+  String get readerContentsFilter => 'Başlıkları filtrele';
+  @override
   String get editorFindReplaceModeTooltip => 'Değiştirme modu';
   @override
   String get editorReplaceOneTooltip => 'Bu eşleşmeyi değiştir';

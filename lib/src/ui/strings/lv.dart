@@ -1242,6 +1242,8 @@ final class LatvianStrings extends Strings {
   @override
   String get readerFindListTooltip => 'Visas atbilsmes';
   @override
+  String get readerContentsFilter => 'Filtrēt nosaukumus';
+  @override
   String get editorFindReplaceModeTooltip => 'Aizstāšanas režīms';
   @override
   String get editorReplaceOneTooltip => 'Aizstāt šo rezultātu';
