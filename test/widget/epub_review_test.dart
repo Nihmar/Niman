@@ -166,10 +166,46 @@ void main() {
       final state = await reviewing(tester);
       final undo = find.byIcon(Icons.undo).evaluate().length;
       await tester.tap(find.byIcon(Icons.undo).last);
-      await until(tester, () => state.edit.session!.changedParagraphs == 1);
-      expect(find.byIcon(Icons.undo).evaluate().length, undo - 1);
+      // The row goes once the review is read again.
+      await until(
+        tester,
+        () =>
+            find.byIcon(Icons.undo).evaluate().length == undo - 1 &&
+            state.edit.session!.changedParagraphs == 1,
+      );
       final two = state.edit.session!.chapter(epubTestTwo)!;
       expect(two.text, isNot(contains('very quiet')));
+    });
+
+    testWidgets('fits a phone on its side, its buttons in sight', (
+      tester,
+    ) async {
+      tester.view
+        ..physicalSize = const Size(640, 320)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.runAsync(() async {
+        await lib.dispose();
+        lib = await EpubTestLibrary.make(trash: false);
+      });
+      await reviewing(tester);
+      expect(tester.takeException(), isNull);
+      expect(
+        find.byKey(const Key('review-save')).hitTestable(),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('a copy that came while it was open is taken after it', (
+      tester,
+    ) async {
+      await reviewing(tester);
+      await tester.runAsync(() async => lib.makeBook(c: 'Third, rewritten.'));
+      changes.add({lib.bookPath});
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('review-keep-writing')));
+      await until(tester, editorSaying(tester, 'Third, rewritten.'));
+      expect(editorSaying(tester, 'A brand new opening paragraph.')(), isTrue);
     });
 
     testWidgets('with the trash off asks for the way back to be given up', (

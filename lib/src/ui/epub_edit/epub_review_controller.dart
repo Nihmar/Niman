@@ -284,6 +284,7 @@ final class EpubReviewController extends ChangeNotifier {
   Future<void> undo(String file, ChapterChange change) async {
     if (!canUndo) return;
     _reading = true;
+    _result = null;
     _notify();
     try {
       await session.revert(file, change);
@@ -317,6 +318,11 @@ final class EpubReviewController extends ChangeNotifier {
         ? EpubReviewPhase.saved
         : EpubReviewPhase.ready;
     _notify();
+    if (result is EpubSaveFailed && result.problem == EpubSaveProblem.stale) {
+      // The rows are not what the chapters say: they are made again, to be
+      // looked at before another press.
+      unawaited(load(quietly: true));
+    }
     return result;
   }
 

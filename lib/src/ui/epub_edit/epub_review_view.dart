@@ -3,8 +3,6 @@
 /// does to the notes; what happens to the book as it was; and the buttons.
 library;
 
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:niman/src/epub/editing/epub_edit_saver.dart';
 import 'package:niman/src/sync/sync_transfer_line.dart' show formatBytes;
@@ -64,12 +62,15 @@ final class EpubReviewView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: controller,
-    builder: (context, _) => Column(
-      children: [
-        _header(context),
-        Expanded(child: _body(context)),
-        if (controller.phase != EpubReviewPhase.broken) _footer(context),
-      ],
+    builder: (context, _) => LayoutBuilder(
+      builder: (context, box) => Column(
+        children: [
+          _header(context),
+          Expanded(child: _body(context)),
+          if (controller.phase != EpubReviewPhase.broken)
+            _footer(context, box.maxHeight * 0.4),
+        ],
+      ),
     ),
   );
 
@@ -157,7 +158,9 @@ final class EpubReviewView extends StatelessWidget {
     }
   }
 
-  Widget _footer(BuildContext context) {
+  /// What the save does besides the text, no taller than [most] — it scrolls,
+  /// on a phone on its side — and the buttons, always in sight.
+  Widget _footer(BuildContext context, double most) {
     final theme = Theme.of(context);
     final plan = controller.plan;
     final saving = controller.phase == EpubReviewPhase.saving;
@@ -187,79 +190,93 @@ final class EpubReviewView extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            for (final line in lines) Text(line, style: style),
-            if (lost.isNotEmpty) ...[
-              Text(
-                AppStrings.epubReviewLost(lost.length),
-                key: const Key('review-lost'),
-                style: style,
-              ),
-              for (final passage in lost.take(5))
-                Padding(
-                  padding: const EdgeInsets.only(left: 12),
-                  child: Text(
-                    AppStrings.epubReviewLostItem(passage.note, passage.quote),
-                    style: style,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-            ],
-            const SizedBox(height: 8),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(
-                  controller.trashOn
-                      ? Icons.delete_outline
-                      : Icons.warning_amber_outlined,
-                  size: 18,
-                  color: controller.trashOn
-                      ? theme.colorScheme.onSurfaceVariant
-                      : theme.colorScheme.error,
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    [
-                      if (controller.trashOn)
-                        AppStrings.epubReviewTrash
-                      else
-                        AppStrings.epubReviewNoTrash,
-                      if (controller.syncs && controller.size != null)
-                        AppStrings.epubReviewSyncSize(
-                          formatBytes(controller.size!),
+            ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: most),
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final line in lines) Text(line, style: style),
+                    if (lost.isNotEmpty) ...[
+                      Text(
+                        AppStrings.epubReviewLost(lost.length),
+                        key: const Key('review-lost'),
+                        style: style,
+                      ),
+                      for (final passage in lost.take(5))
+                        Padding(
+                          padding: const EdgeInsets.only(left: 12),
+                          child: Text(
+                            AppStrings.epubReviewLostItem(
+                              passage.note,
+                              passage.quote,
+                            ),
+                            style: style,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
-                    ].join(' '),
-                    key: const Key('review-trash'),
-                    style: style,
-                  ),
+                    ],
+                    const SizedBox(height: 8),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(
+                          controller.trashOn
+                              ? Icons.delete_outline
+                              : Icons.warning_amber_outlined,
+                          size: 18,
+                          color: controller.trashOn
+                              ? theme.colorScheme.onSurfaceVariant
+                              : theme.colorScheme.error,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            [
+                              if (controller.trashOn)
+                                AppStrings.epubReviewTrash
+                              else
+                                AppStrings.epubReviewNoTrash,
+                              if (controller.syncs && controller.size != null)
+                                AppStrings.epubReviewSyncSize(
+                                  formatBytes(controller.size!),
+                                ),
+                            ].join(' '),
+                            key: const Key('review-trash'),
+                            style: style,
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (!controller.trashOn)
+                      CheckboxListTile(
+                        key: const Key('review-no-way-back'),
+                        dense: true,
+                        contentPadding: EdgeInsets.zero,
+                        controlAffinity: ListTileControlAffinity.leading,
+                        title: Text(AppStrings.epubReviewNoTrashConfirm),
+                        value: controller.noWayBackConfirmed,
+                        onChanged: saving
+                            ? null
+                            : (value) => controller.noWayBackConfirmed =
+                                  value ?? false,
+                      ),
+                    if (result is EpubSaveFailed)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Text(
+                          epubSaveProblemWords(result.problem),
+                          key: const Key('review-save-failed'),
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: theme.colorScheme.error,
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
-              ],
+              ),
             ),
-            if (!controller.trashOn)
-              CheckboxListTile(
-                key: const Key('review-no-way-back'),
-                dense: true,
-                contentPadding: EdgeInsets.zero,
-                controlAffinity: ListTileControlAffinity.leading,
-                title: Text(AppStrings.epubReviewNoTrashConfirm),
-                value: controller.noWayBackConfirmed,
-                onChanged: saving
-                    ? null
-                    : (value) => controller.noWayBackConfirmed = value ?? false,
-              ),
-            if (result is EpubSaveFailed)
-              Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: Text(
-                  epubSaveProblemWords(result.problem),
-                  key: const Key('review-save-failed'),
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.error,
-                  ),
-                ),
-              ),
             const SizedBox(height: 12),
             if (saving)
               const LinearProgressIndicator(key: Key('review-saving')),
@@ -294,6 +311,3 @@ final class EpubReviewView extends StatelessWidget {
     );
   }
 }
-
-/// Starts [work] without waiting, for a button.
-void fire(Future<void> Function() work) => unawaited(work());

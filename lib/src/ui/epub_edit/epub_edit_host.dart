@@ -483,6 +483,8 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
       }
     } finally {
       _saving = false;
+      // Another copy of the book may have come while the review was open.
+      unawaited(changedOnDisk());
     }
   }
 
