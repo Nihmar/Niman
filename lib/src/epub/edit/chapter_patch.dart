@@ -292,7 +292,7 @@ Splice? _hunk({
     }
     if (best == null) return null;
     insertAt = best;
-    if (text.contains(_cutMark)) {
+    if (inserted.any((t) => t is CutTok)) {
       text = text.replaceAll(_cutMark, cutAround(source, bestStack, cutCore!));
     }
   }

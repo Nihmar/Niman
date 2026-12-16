@@ -3,6 +3,8 @@
 /// chapter's own.
 library;
 
+import 'package:niman/src/epub/edit/chapter_failure.dart';
+
 /// One edit.
 final class Splice {
   /// Replaces `[start, end)` with [text].
@@ -52,8 +54,9 @@ final class Splices {
 
   /// [source] with every edit made.
   ///
-  /// Throws a [StateError] when two edits overlap: what the write-back
-  /// plans never does.
+  /// Throws a [ChapterWriteFailure] when two edits overlap, which no plan of
+  /// the write-back should make: the chapter is written the other way round,
+  /// or refused, and never by an error nobody expects.
   String applyTo(String source) {
     final ordered = _order(_all);
     final starts = [for (final (s, _) in ordered) s.start];
@@ -69,7 +72,7 @@ final class Splices {
     var at = 0;
     for (final (splice, _) in _order(widened)) {
       if (splice.start < at) {
-        throw StateError('edits overlap at ${splice.start}');
+        throw _failure('edits overlap at ${splice.start}');
       }
       out
         ..write(source.substring(at, splice.start))
@@ -85,12 +88,15 @@ final class Splices {
     final inside = Splices();
     for (final (splice, _) in _all) {
       if (splice.start < start || splice.end > end) {
-        throw StateError('an edit is outside ${splice.start}');
+        throw _failure('an edit is outside ${splice.start}');
       }
       inside.replace(splice.start - start, splice.end - start, splice.text);
     }
     return inside.applyTo(source.substring(start, end));
   }
+
+  static ChapterWriteFailure _failure(String detail) =>
+      ChapterWriteFailure(ChapterFailureReason.malformed, -1, '', detail);
 
   static List<(Splice, int)> _order(List<(Splice, int)> all) =>
       [...all]..sort((a, b) {
