@@ -17,6 +17,7 @@ final class ConvertProgress {
     required this.done,
     required this.total,
     required this.current,
+    this.part,
     this.paused = false,
     this.stopping = false,
   });
@@ -30,20 +31,32 @@ final class ConvertProgress {
   /// What is being made; empty before the first file.
   final String current;
 
+  /// How much of the file in hand is done, 0..1; null when its engine does not
+  /// say.
+  final double? part;
+
   /// Whether the run is held, as a phone does when the app leaves the screen.
   final bool paused;
 
   /// Whether a stop was asked for and the work is ending.
   final bool stopping;
 
-  /// How far, 0..1; null while nothing is known.
-  double? get fraction => total <= 0 ? null : (done / total).clamp(0.0, 1.0);
+  /// How far, 0..1; null — a bar that only says it is working — where there is
+  /// one file and its engine does not say how far it is.
+  double? get fraction {
+    if (total <= 0 || (total == 1 && part == null)) return null;
+    return ((done + (part ?? 0)) / total).clamp(0.0, 1.0);
+  }
+
+  /// Whether "n of m" says something: there is more than one file.
+  bool get several => total > 1;
 
   /// The same, [paused] or [stopping] as given.
   ConvertProgress copyWith({bool? paused, bool? stopping}) => ConvertProgress(
     done: done,
     total: total,
     current: current,
+    part: part,
     paused: paused ?? this.paused,
     stopping: stopping ?? this.stopping,
   );
@@ -70,6 +83,7 @@ final class ConvertRunner {
   ConvertStep? _current;
   bool _stopRequested = false;
   bool _paused = false;
+  bool _over = false;
   int _pauses = 0;
   Completer<void>? _resumed;
   int _doneBefore = 0;
@@ -95,6 +109,16 @@ final class ConvertRunner {
   /// A step that ends the run — a full disk, a print engine that is gone —
   /// leaves the steps after it unstarted, as a stop does.
   Future<ConvertReport> run() async {
+    try {
+      return await _runSteps();
+    } finally {
+      // The card or dialog may still be closing: nothing it does now reaches
+      // a progress that is about to be disposed.
+      _over = true;
+    }
+  }
+
+  Future<ConvertReport> _runSteps() async {
     final outcomes = <ConvertOutcome>[];
     var ended = ConvertRunEnd.finished;
     for (var at = 0; at < steps.length; at++) {
@@ -145,7 +169,7 @@ final class ConvertRunner {
 
   /// Holds the run before its next file.
   void pause() {
-    if (_paused || _stopRequested) return;
+    if (_paused || _stopRequested || _over) return;
     _paused = true;
     _pauses++;
     _resumed = Completer<void>();
@@ -155,7 +179,7 @@ final class ConvertRunner {
 
   /// Lets a held run go on.
   void resume() {
-    if (!_paused) return;
+    if (!_paused || _over) return;
     _paused = false;
     _resumed?.complete();
     _resumed = null;
@@ -166,7 +190,7 @@ final class ConvertRunner {
   /// Stops the run: the file in hand is cut short, the finished ones stay,
   /// and no next file starts.
   Future<void> stop() async {
-    if (_stopRequested) return;
+    if (_stopRequested || _over) return;
     _stopRequested = true;
     progress.value = progress.value.copyWith(stopping: true);
     _resumed?.complete();
@@ -174,13 +198,20 @@ final class ConvertRunner {
     await _current?.stop();
   }
 
-  void _report(ConvertStep step, int done, int total, String current) {
-    if (!identical(step, _current)) return;
+  void _report(
+    ConvertStep step,
+    int done,
+    int total,
+    String current,
+    double? part,
+  ) {
+    if (_over || !identical(step, _current)) return;
     final known = total > step.units ? total : step.units;
     progress.value = ConvertProgress(
       done: _doneBefore + done,
       total: _doneBefore + known + _remaining,
       current: current,
+      part: part,
       paused: _paused,
       stopping: _stopRequested,
     );
@@ -194,8 +225,8 @@ final class _HostOf implements ConvertStepHost {
   final ConvertStep _step;
 
   @override
-  void progress(int done, int total, String current) =>
-      _runner._report(_step, done, total, current);
+  void progress(int done, int total, String current, {double? part}) =>
+      _runner._report(_step, done, total, current, part);
 
   @override
   bool get stopRequested => _runner.stopRequested;

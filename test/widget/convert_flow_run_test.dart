@@ -97,6 +97,7 @@ void main() {
             outside.path,
         wide: () => true,
       ),
+      guard: (action) => action(),
       saveOpen: () async {},
       pdfEngineLookup: () async => null,
       epubMetadataProblem: (folder) async => problem,

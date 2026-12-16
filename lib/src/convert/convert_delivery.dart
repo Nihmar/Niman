@@ -31,7 +31,12 @@ final class ConvertSharedFolder {
   Future<String>? _path;
 
   /// The folder, made on first use.
-  Future<String> get path => _path ??= _make();
+  Future<String> get path => _path ??= _make().onError<Object>((error, trace) {
+    // A folder that could not be made is asked for again, not failed for
+    // ever.
+    _path = null;
+    Error.throwWithStackTrace(error, trace);
+  });
 
   Future<String> _make() async {
     final free = await Isolate.run(() => freeFolderName(parent, name));

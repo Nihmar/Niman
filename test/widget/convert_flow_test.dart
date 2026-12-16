@@ -92,12 +92,14 @@ final class _NoPrinter implements PdfPrinter {
 void main() {
   late FakeLibrarySession session;
   late List<ConvertStep> steps;
+  late Future<void> Function() onSave;
   late List<String> revealed;
   late List<String> opened;
 
   setUp(() async {
     session = FakeLibrarySession();
     await session.open('/lib', create: false);
+    onSave = () async {};
     steps = [];
     revealed = [];
     opened = [];
@@ -139,7 +141,8 @@ void main() {
           '/outside',
       wide: () => wide,
     ),
-    saveOpen: () async {},
+    guard: (action) => action(),
+    saveOpen: () => onSave(),
     pdfEngineLookup: () async => 'engine',
     epubMetadataProblem: (folder) async => null,
     linkSource: () => null,
@@ -424,6 +427,38 @@ void main() {
         expect(key('convert-failure').evaluate().length, lessThan(40));
       });
 
+      testWidgets(
+        'forty results are one place, and the tree shows one folder',
+        (tester) async {
+          final a = _Step(
+            'a.md',
+            result: ConvertStepResult(
+              converted: 40,
+              landings: [
+                for (var n = 0; n < 40; n++)
+                  ConvertLanding(
+                    p.join(session.root!, 'Books', 'B $n'),
+                    isFolder: true,
+                  ),
+              ],
+            ),
+          );
+          steps = [a];
+          await pumpApp(tester, wide: wide);
+          await begin(tester);
+          a.finish();
+          await settle(tester);
+          await settle(tester);
+          final prefix = AppStrings.convertReportIn('').trim();
+          final places = find.byWidgetPredicate(
+            (widget) =>
+                widget is Text && (widget.data ?? '').startsWith(prefix),
+          );
+          expect(places, findsOneWidget);
+          expect(revealed, ['Books']);
+        },
+      );
+
       testWidgets('at twice the text size nothing overflows', (tester) async {
         final a = _Step(
           'a-note-with-a-very-long-name-that-goes-on-and-on.md',
@@ -485,6 +520,20 @@ void main() {
       a.finish();
       await settle(tester);
     });
+  });
+
+  testWidgets('an error anywhere in the flow is said, not lost', (
+    tester,
+  ) async {
+    onSave = () async => throw StateError('disk gone');
+    await pumpApp(tester);
+    await tester.tap(key('start'));
+    await settle(tester);
+    expect(
+      find.text(AppStrings.convertFailed(StateError('disk gone'))),
+      findsOneWidget,
+    );
+    expect(current.running, isFalse);
   });
 
   testWidgets('a dismissed dialog starts nothing', (tester) async {

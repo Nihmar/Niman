@@ -4,6 +4,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/convert/convert_places.dart';
 import 'package:niman/src/convert/convert_report.dart';
 import 'package:niman/src/ui/convert/convert_problems.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -59,72 +60,72 @@ final class ConvertReportDialog extends StatelessWidget {
     return AppStrings.convertReportDone;
   }
 
-  List<Widget Function(BuildContext)> _rows() {
-    return [
+  List<Widget Function(BuildContext)> _rows() => [
+    (context) => _Line(
+      icon: Icons.check_circle_outline,
+      text: AppStrings.convertReportConverted(report.converted),
+    ),
+    // What went wrong comes before where what worked is: that is what a person
+    // came to the report to read.
+    if (report.failures.isNotEmpty)
       (context) => _Line(
-        icon: Icons.check_circle_outline,
-        text: AppStrings.convertReportConverted(report.converted),
+        icon: Icons.error_outline,
+        text: AppStrings.convertReportFailed(report.failures.length),
+        error: true,
       ),
-      for (final landing in report.landings)
-        (context) => Padding(
-          padding: const EdgeInsets.only(left: 32, bottom: 4),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(AppStrings.convertReportIn(place(landing))),
-              if (onShow != null)
-                TextButton(
-                  onPressed: () => onShow!(landing),
-                  child: Text(AppStrings.openInFileManager),
-                ),
-            ],
-          ),
+    for (final failure in report.failures)
+      (context) => ListTile(
+        key: const Key('convert-failure'),
+        dense: true,
+        contentPadding: const EdgeInsets.only(left: 32),
+        title: Text(
+          p.posix.basename(failure.name.replaceAll(r'\', '/')),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
         ),
-      if (report.failures.isNotEmpty)
-        (context) => _Line(
-          icon: Icons.error_outline,
-          text: AppStrings.convertReportFailed(report.failures.length),
-          error: true,
+        subtitle: Text(convertReasonText(failure)),
+      ),
+    if (report.end == ConvertRunEnd.diskFull)
+      (context) => _Line(
+        icon: Icons.warning_amber,
+        text: AppStrings.convertReportDiskFull,
+      ),
+    if (report.end == ConvertRunEnd.noEngine)
+      (context) => _Line(
+        icon: Icons.warning_amber,
+        text: AppStrings.convertReportNoEngine,
+      ),
+    if (report.notReachedCount > 0)
+      (context) => _Line(
+        icon: Icons.pause_circle_outline,
+        text: AppStrings.convertReportNotReached(report.notReachedCount),
+      ),
+    for (final name in report.notReached)
+      (context) => ListTile(
+        dense: true,
+        contentPadding: const EdgeInsets.only(left: 32),
+        title: Text(
+          p.posix.basename(name.replaceAll(r'\', '/')),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
         ),
-      for (final failure in report.failures)
-        (context) => ListTile(
-          key: const Key('convert-failure'),
-          dense: true,
-          contentPadding: const EdgeInsets.only(left: 32),
-          title: Text(
-            p.posix.basename(failure.name.replaceAll(r'\', '/')),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-          subtitle: Text(convertReasonText(failure)),
+      ),
+    for (final landing in convertPlaces(report.landings))
+      (context) => Padding(
+        padding: const EdgeInsets.only(left: 32, bottom: 4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(AppStrings.convertReportIn(place(landing))),
+            if (onShow != null)
+              TextButton(
+                onPressed: () => onShow!(landing),
+                child: Text(AppStrings.openInFileManager),
+              ),
+          ],
         ),
-      if (report.end == ConvertRunEnd.diskFull)
-        (context) => _Line(
-          icon: Icons.warning_amber,
-          text: AppStrings.convertReportDiskFull,
-        ),
-      if (report.end == ConvertRunEnd.noEngine)
-        (context) => _Line(
-          icon: Icons.warning_amber,
-          text: AppStrings.convertReportNoEngine,
-        ),
-      if (report.notReachedCount > 0)
-        (context) => _Line(
-          icon: Icons.pause_circle_outline,
-          text: AppStrings.convertReportNotReached(report.notReachedCount),
-        ),
-      for (final name in report.notReached)
-        (context) => ListTile(
-          dense: true,
-          contentPadding: const EdgeInsets.only(left: 32),
-          title: Text(
-            p.posix.basename(name.replaceAll(r'\', '/')),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-    ];
-  }
+      ),
+  ];
 
   @override
   Widget build(BuildContext context) {

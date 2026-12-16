@@ -6,14 +6,20 @@ import 'dart:io';
 import 'package:archive/archive_io.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/convert/convert_choices.dart';
+import 'package:niman/src/convert/convert_delivery.dart';
 import 'package:niman/src/convert/convert_env.dart';
 import 'package:niman/src/convert/convert_options.dart';
 import 'package:niman/src/convert/convert_report.dart';
 import 'package:niman/src/convert/convert_runner.dart';
 import 'package:niman/src/convert/convert_sources.dart';
 import 'package:niman/src/convert/convert_spec.dart';
+import 'package:niman/src/convert/convert_step.dart';
 import 'package:niman/src/convert/convert_steps.dart';
 import 'package:niman/src/convert/note_file_builder.dart';
+import 'package:niman/src/convert/steps/book_step.dart';
+import 'package:niman/src/convert/steps/loose_notes_step.dart';
+import 'package:niman/src/convert/steps/one_note_step.dart';
+import 'package:niman/src/convert/steps/tree_step.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/export/epub_note.dart';
 import 'package:niman/src/export/paper_size.dart';
@@ -43,6 +49,24 @@ final class _Prints implements PdfPrinter {
 const String _page =
     '<html><head><title>Page</title></head><body><article><h1>Page</h1>'
     '<p>Some text of the page.</p></article></body></html>';
+
+/// A run that was paused while the step was at work, as the system's own
+/// save dialog does to an app on Android.
+final class _Host implements ConvertStepHost {
+  new();
+
+  @override
+  int pauses = 0;
+
+  @override
+  bool get stopRequested => false;
+
+  @override
+  Future<void> whileHeld() async {}
+
+  @override
+  void progress(int done, int total, String current, {double? part}) {}
+}
 
 void main() {
   late Directory tmp;
@@ -365,6 +389,116 @@ void main() {
       final folder = p.join(outside, 'Selection');
       expect(Directory(folder).listSync(), hasLength(2));
       expect(report.landings.map((l) => p.dirname(l.path)).toSet(), {folder});
+    });
+  });
+
+  group('a save that fails', () {
+    test('is a failure, not asked again because a pause came', () async {
+      final host = _Host();
+      var asked = 0;
+      final base = env();
+      final step = OneNoteStep(
+        const OneNoteSpec(
+          path: 'a.md',
+          format: ConvertNoteFormat.html,
+          where: ConvertWhere.outside,
+          folder: '',
+        ),
+        ConvertEnv(
+          root: base.root,
+          libraryName: base.libraryName,
+          language: base.language,
+          words: base.words,
+          builder: base.builder,
+          engine: null,
+          attachments: base.attachments,
+          linkType: base.linkType,
+          readNote: base.readNote,
+          readNoteBytes: base.readNoteBytes,
+          wrote: base.wrote,
+          indexMade: base.indexMade,
+          startFolder: null,
+          saveFile:
+              ({
+                required name,
+                required bytes,
+                required mimeType,
+                required dialogTitle,
+                initialDirectory,
+              }) async {
+                asked++;
+                // The system's dialog sent the app away, and then failed.
+                host.pauses++;
+                throw const FileSystemException('cannot write');
+              },
+        ),
+      );
+      final result = await step.run(host);
+      expect(asked, 1);
+      expect(result.failures, hasLength(1));
+      expect(result.failures.single.reason, ConvertReason.file);
+    });
+  });
+
+  group('a retry', () {
+    const notRun = ConvertStepResult.notRun(['x'], 1);
+
+    test('runs whole what was not reached, in every kind of step', () {
+      final specs = ConvertSpecs.of(
+        choices(
+          ConvertSources.fromLibrary(const [
+            (path: 'a.md', isDir: false),
+            (path: 'b.md', isDir: false),
+            (path: 'Books/c.epub', isDir: false),
+            (path: 'Docs/d.html', isDir: false),
+          ], root: root),
+        ),
+        root: root,
+        libraryName: 'Lib',
+        selectionName: 'Selection',
+      );
+      final steps = ConvertSteps.of(specs, env());
+      expect(steps.map((s) => s.runtimeType), [
+        LooseNotesStep,
+        BookStep,
+        isNot(isNull),
+      ]);
+      for (final step in steps) {
+        expect(step.retry(notRun), isNotNull);
+      }
+    });
+
+    test('a zip that was made but left notes out is not run again', () {
+      final spec = ConvertSpecs.of(
+        choices(notes(['a.md', 'Trips/b.md'])).withHow(ConvertHow.zip),
+        root: root,
+        libraryName: 'Lib',
+        selectionName: 'Selection',
+      ).single;
+      final step = ConvertSteps.of([spec], env()).single as TreeStep;
+      expect(
+        step.retry(
+          const ConvertStepResult(
+            converted: 1,
+            failures: [ConvertFailure('x', ConvertReason.file)],
+          ),
+        ),
+        isNull,
+      );
+      expect(step.retry(const ConvertStepResult.notRun(['x'], 1)), isNotNull);
+    });
+  });
+
+  group('the folder of several files', () {
+    test('that could not be made is made again next time', () async {
+      final parent = p.join(tmp.path, 'blocked');
+      File(parent).writeAsStringSync('a file where a folder should be');
+      final folder = ConvertSharedFolder(parent: parent, name: 'Out');
+      await expectLater(folder.path, throwsA(isA<FileSystemException>()));
+      File(parent).deleteSync();
+      Directory(parent).createSync();
+      expect(await folder.path, p.join(parent, 'Out'));
+      expect(Directory(p.join(parent, 'Out')).existsSync(), isTrue);
     });
   });
 }

@@ -27,7 +27,6 @@ final class BookStep implements ConvertStep {
 
   EpubConversion? _conversion;
   bool _stopped = false;
-  bool _failed = false;
 
   @override
   List<String> get names => [spec.source.label];
@@ -48,7 +47,15 @@ final class BookStep implements ConvertStep {
     );
     _conversion = conversion;
     if (_stopped) unawaited(conversion.cancel());
+    void report() {
+      final value = conversion.progress.value;
+      if (value != null && value.total > 0) {
+        host.progress(0, 1, value.what, part: value.done / value.total);
+      }
+    }
+
     host.progress(0, 1, spec.source.label);
+    conversion.progress.addListener(report);
     try {
       final converted = await conversion.done;
       await env.indexMade(
@@ -73,7 +80,6 @@ final class BookStep implements ConvertStep {
     } on EpubConvertCancelled {
       return ConvertStepResult.notRun(names, units);
     } on Object catch (error) {
-      _failed = true;
       return ConvertStepResult(
         failures: [
           ConvertFailure(
@@ -86,6 +92,8 @@ final class BookStep implements ConvertStep {
             ? ConvertRunEnd.diskFull
             : ConvertRunEnd.finished,
       );
+    } finally {
+      conversion.progress.removeListener(report);
     }
   }
 
@@ -102,6 +110,5 @@ final class BookStep implements ConvertStep {
   }
 
   @override
-  ConvertStep? retry(ConvertStepResult result) =>
-      _failed ? BookStep(spec, env) : null;
+  ConvertStep? retry(ConvertStepResult result) => BookStep(spec, env);
 }

@@ -85,6 +85,9 @@ final class ConvertSources {
       final inLibrary = root != null && p.isWithin(root, file);
       final kind = convertKindOf(file);
       final named = files.length == 1 ? name : null;
+      final parent = inLibrary
+          ? _parentOf(p.posix.joinAll(p.split(p.relative(file, from: root))))
+          : null;
       switch (kind) {
         case ConvertKind.book:
           books.add(
@@ -93,6 +96,7 @@ final class ConvertSources {
               path: file,
               inLibrary: inLibrary,
               name: named,
+              parent: parent,
             ),
           );
         case ConvertKind.page:
@@ -102,6 +106,7 @@ final class ConvertSources {
               path: file,
               inLibrary: inLibrary,
               name: named,
+              parent: parent,
             ),
           );
         case ConvertKind.note:
@@ -191,11 +196,18 @@ final class ConvertSources {
         : folders.isNotEmpty
         ? folders.first.path
         : null;
-    if (first != null) {
-      final parent = p.posix.dirname(first);
-      return parent == '.' ? '' : parent;
+    if (first != null) return _parentOf(first);
+    // A book or a page in the library goes beside it, where it was put.
+    for (final file in [...books, ...pages]) {
+      final parent = file.parent;
+      if (parent != null) return parent;
     }
     return '';
+  }
+
+  static String _parentOf(String path) {
+    final parent = p.posix.dirname(path);
+    return parent == '.' ? '' : parent;
   }
 
   /// The folders and notes together, library-relative: the paths a

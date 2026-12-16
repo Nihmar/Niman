@@ -14,6 +14,7 @@ import 'package:niman/src/convert/convert_reasons.dart';
 import 'package:niman/src/convert/convert_report.dart';
 import 'package:niman/src/convert/convert_spec.dart';
 import 'package:niman/src/convert/convert_step.dart';
+import 'package:niman/src/convert/steps/build_cut_by_pause.dart';
 import 'package:niman/src/convert/steps/file_delivery.dart';
 import 'package:niman/src/export/files/export_failure.dart';
 import 'package:niman/src/import/html/html_conversion.dart';
@@ -36,7 +37,6 @@ final class PageFileStep implements ConvertStep {
 
   HtmlConversion? _conversion;
   bool _stopped = false;
-  bool _failed = false;
 
   @override
   List<String> get names => [spec.source.label];
@@ -52,7 +52,6 @@ final class PageFileStep implements ConvertStep {
       return await _convert(host, scratch.path);
     } on Object catch (error) {
       if (_stopped) return ConvertStepResult.notRun(names, units);
-      _failed = true;
       return ConvertStepResult(
         failures: [
           ConvertFailure(
@@ -90,50 +89,56 @@ final class PageFileStep implements ConvertStep {
     );
     _conversion = conversion;
     if (_stopped) unawaited(conversion.cancel());
+    void report() {
+      final value = conversion.progress.value;
+      if (value != null && value.total > 0) {
+        host.progress(0, 1, value.what, part: value.done / value.total / 2);
+      }
+    }
+
+    conversion.progress.addListener(report);
     final HtmlConverted converted;
     try {
       converted = await conversion.done;
     } on HtmlConvertCancelled {
       return ConvertStepResult.notRun(names, units);
+    } finally {
+      conversion.progress.removeListener(report);
     }
     final note = File(p.joinAll([scratch, ...converted.open.split('/')]));
-    while (true) {
-      final pauses = host.pauses;
-      try {
-        final built = await env.builder.build(
-          format: spec.format.export,
-          path: converted.open,
-          root: scratch,
-          readText: () async =>
-              utf8.decode(await note.readAsBytes(), allowMalformed: true),
-          readBytes: note.readAsBytes,
-          isCancelled: () => _stopped,
-        );
-        if (built == null || _stopped) {
-          return ConvertStepResult.notRun(names, units);
-        }
-        final landing = await deliverFile(
-          env,
-          built.payload,
-          where: spec.where,
-          folder: spec.folder,
-          inFolder: spec.inFolder,
-          shared: shared,
-        );
-        if (landing == null) return const ConvertStepResult();
-        return ConvertStepResult(
-          converted: 1,
-          landings: [landing],
-          drawn: !built.selectable,
-          engineFailure: built.engineFailure,
-        );
-      } on Object {
-        if (_stopped || host.pauses == pauses) rethrow;
-        // A print the pause cut short is tried again once the run goes on.
-        await host.whileHeld();
-        if (host.stopRequested) return ConvertStepResult.notRun(names, units);
-      }
+    final built = await buildCutByPause(
+      host,
+      () => env.builder.build(
+        format: spec.format.export,
+        path: converted.open,
+        root: scratch,
+        readText: () async =>
+            utf8.decode(await note.readAsBytes(), allowMalformed: true),
+        readBytes: note.readAsBytes,
+        isCancelled: () => _stopped,
+        onPdfProgress: (report) =>
+            host.progress(0, 1, spec.source.label, part: pdfPart(report)),
+      ),
+      stopped: () => _stopped,
+    );
+    if (built == null || _stopped) {
+      return ConvertStepResult.notRun(names, units);
     }
+    final landing = await deliverFile(
+      env,
+      built.payload,
+      where: spec.where,
+      folder: spec.folder,
+      inFolder: spec.inFolder,
+      shared: shared,
+    );
+    if (landing == null) return const ConvertStepResult();
+    return ConvertStepResult(
+      converted: 1,
+      landings: [landing],
+      drawn: !built.selectable,
+      engineFailure: built.engineFailure,
+    );
   }
 
   @override
@@ -150,5 +155,5 @@ final class PageFileStep implements ConvertStep {
 
   @override
   ConvertStep? retry(ConvertStepResult result) =>
-      _failed ? PageFileStep(spec, env, shared: shared) : null;
+      PageFileStep(spec, env, shared: shared);
 }

@@ -223,13 +223,13 @@ final class ConvertReport {
       landings.length == 1 &&
       outcomes.length == 1;
 
-  /// Whether there is nothing to say: nothing was made, nothing failed, and
-  /// the user did not stop it — a save dialog that was dismissed.
+  /// Whether there is nothing to say: nothing was made and nothing failed —
+  /// a save dialog that was dismissed, or a stop the user knows of, pressed
+  /// before anything was done.
   bool get isSilent =>
       converted == 0 &&
       failures.isEmpty &&
-      notReachedCount == 0 &&
-      end == ConvertRunEnd.finished;
+      (end == ConvertRunEnd.finished || end == ConvertRunEnd.stopped);
 
   /// The steps that run again for what failed or was not reached: each
   /// step's own retry, where it has one.

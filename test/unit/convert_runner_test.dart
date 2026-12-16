@@ -15,12 +15,14 @@ final class _Step implements ConvertStep {
     this.result = const ConvertStepResult(converted: 1),
     this.retried,
     this.reportTotal,
+    this.reportPart,
   });
 
   final String name;
   final ConvertStepResult result;
   final ConvertStep? retried;
   final int? reportTotal;
+  final double? reportPart;
   final Completer<void> started = Completer<void>();
   final Completer<void> finish = Completer<void>();
   final List<String> calls = <String>[];
@@ -35,7 +37,7 @@ final class _Step implements ConvertStep {
   @override
   Future<ConvertStepResult> run(ConvertStepHost host) async {
     started.complete();
-    host.progress(0, reportTotal ?? units, name);
+    host.progress(0, reportTotal ?? units, name, part: reportPart);
     await finish.future;
     if (stopped) return ConvertStepResult.notRun(names, units);
     host.progress(units, units, name);
@@ -100,6 +102,40 @@ void main() {
     await report;
   });
 
+  group('the bar', () {
+    test('says nothing where one file has nothing to say', () async {
+      final a = _Step('a');
+      final runner = ConvertRunner([a]);
+      final report = runner.run();
+      await a.started.future;
+      expect(runner.progress.value.fraction, isNull);
+      expect(runner.progress.value.several, isFalse);
+      a.finish.complete();
+      await report;
+    });
+
+    test('follows the part of the one file in hand', () async {
+      final a = _Step('a', reportPart: 0.25);
+      final runner = ConvertRunner([a]);
+      final report = runner.run();
+      await a.started.future;
+      expect(runner.progress.value.fraction, 0.25);
+      a.finish.complete();
+      await report;
+    });
+
+    test('folds the part of a file into the files done', () async {
+      final a = _Step('a', units: 4, reportPart: 0.5);
+      final runner = ConvertRunner([a]);
+      final report = runner.run();
+      await a.started.future;
+      expect(runner.progress.value.several, isTrue);
+      expect(runner.progress.value.fraction, 0.125);
+      a.finish.complete();
+      await report;
+    });
+  });
+
   group('a stop', () {
     test('stops the step in hand and starts none after it', () async {
       final a = _Step('a');
@@ -147,6 +183,22 @@ void main() {
       expect(result.end, ConvertRunEnd.stopped);
       expect(result.notReached, ['b']);
     });
+  });
+
+  test('stop and pause once the run is over touch nothing', () async {
+    final a = _Step('a');
+    final runner = ConvertRunner([a]);
+    final report = runner.run();
+    await a.started.future;
+    a.finish.complete();
+    await report;
+    // The card is still closing: its notifier is gone.
+    runner.progress.dispose();
+    await runner.stop();
+    runner
+      ..pause()
+      ..resume();
+    expect(a.calls, isEmpty);
   });
 
   group('a pause', () {
@@ -266,6 +318,22 @@ void main() {
         ),
       ]);
       expect(report.isPlainSuccess, isFalse);
+      expect(report.isSilent, isFalse);
+    });
+
+    test('a stop before anything was made is silent', () {
+      final report = ConvertReport([
+        (step: _Step('a'), result: const ConvertStepResult.notRun(['a'], 1)),
+      ]);
+      expect(report.isSilent, isTrue);
+      expect(report.retries, hasLength(0));
+    });
+
+    test('a stop with something made is a report', () {
+      final report = ConvertReport([
+        (step: _Step('a'), result: const ConvertStepResult(converted: 1)),
+        (step: _Step('b'), result: const ConvertStepResult.notRun(['b'], 1)),
+      ]);
       expect(report.isSilent, isFalse);
     });
 

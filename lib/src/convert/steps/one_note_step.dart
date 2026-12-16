@@ -7,6 +7,8 @@ import 'package:niman/src/convert/convert_reasons.dart';
 import 'package:niman/src/convert/convert_report.dart';
 import 'package:niman/src/convert/convert_spec.dart';
 import 'package:niman/src/convert/convert_step.dart';
+import 'package:niman/src/convert/note_file_builder.dart';
+import 'package:niman/src/convert/steps/build_cut_by_pause.dart';
 import 'package:niman/src/convert/steps/file_delivery.dart';
 import 'package:niman/src/export/files/export_failure.dart';
 import 'package:path/path.dart' as p;
@@ -23,7 +25,6 @@ final class OneNoteStep implements ConvertStep {
   final ConvertEnv env;
 
   bool _stopped = false;
-  bool _failed = false;
 
   @override
   List<String> get names => [p.posix.basename(spec.path)];
@@ -34,57 +35,57 @@ final class OneNoteStep implements ConvertStep {
   @override
   Future<ConvertStepResult> run(ConvertStepHost host) async {
     host.progress(0, 1, spec.path);
-    while (true) {
-      final pauses = host.pauses;
-      try {
-        final built = await env.builder.build(
+    final ConvertBuilt? built;
+    try {
+      // Only the build is tried again when a pause cut it short: the system's
+      // save dialog may itself send the app away, and asking to save again
+      // for that would never end.
+      built = await buildCutByPause(
+        host,
+        () => env.builder.build(
           format: spec.format.export,
           path: spec.path,
           root: env.root,
           readText: () => env.readNote(spec.path),
           readBytes: () => env.readNoteBytes(spec.path),
           isCancelled: () => _stopped,
-        );
-        if (built == null || _stopped) {
-          return ConvertStepResult.notRun(names, units);
-        }
-        final landing = await deliverFile(
-          env,
-          built.payload,
-          where: spec.where,
-          folder: spec.folder,
-          inFolder: false,
-        );
-        // A dismissed save dialog is an answer, not a failure.
-        if (landing == null) return const ConvertStepResult();
-        return ConvertStepResult(
-          converted: 1,
-          landings: [landing],
-          drawn: !built.selectable,
-          engineFailure: built.engineFailure,
-        );
-      } on Object catch (error) {
-        if (_stopped) return ConvertStepResult.notRun(names, units);
-        // A print the pause cut short is tried again once the run goes on.
-        if (host.pauses != pauses) {
-          await host.whileHeld();
-          if (host.stopRequested) return ConvertStepResult.notRun(names, units);
-          continue;
-        }
-        _failed = true;
-        return ConvertStepResult(
-          failures: [
-            ConvertFailure(
-              spec.path,
-              reasonOfError(error),
-              detail: failureReason(error),
-            ),
-          ],
-          end: isDiskFull(error)
-              ? ConvertRunEnd.diskFull
-              : ConvertRunEnd.finished,
-        );
+          onPdfProgress: (report) =>
+              host.progress(0, 1, spec.path, part: pdfPart(report)),
+        ),
+        stopped: () => _stopped,
+      );
+      if (built == null || _stopped) {
+        return ConvertStepResult.notRun(names, units);
       }
+      final landing = await deliverFile(
+        env,
+        built.payload,
+        where: spec.where,
+        folder: spec.folder,
+        inFolder: false,
+      );
+      // A dismissed save dialog is an answer, not a failure.
+      if (landing == null) return const ConvertStepResult();
+      return ConvertStepResult(
+        converted: 1,
+        landings: [landing],
+        drawn: !built.selectable,
+        engineFailure: built.engineFailure,
+      );
+    } on Object catch (error) {
+      if (_stopped) return ConvertStepResult.notRun(names, units);
+      return ConvertStepResult(
+        failures: [
+          ConvertFailure(
+            spec.path,
+            reasonOfError(error),
+            detail: failureReason(error),
+          ),
+        ],
+        end: isDiskFull(error)
+            ? ConvertRunEnd.diskFull
+            : ConvertRunEnd.finished,
+      );
     }
   }
 
@@ -98,6 +99,5 @@ final class OneNoteStep implements ConvertStep {
   Future<void> stop() async => _stopped = true;
 
   @override
-  ConvertStep? retry(ConvertStepResult result) =>
-      _failed ? OneNoteStep(spec, env) : null;
+  ConvertStep? retry(ConvertStepResult result) => OneNoteStep(spec, env);
 }

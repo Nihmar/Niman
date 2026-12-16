@@ -18,6 +18,7 @@ import 'package:niman/src/convert/convert_spec.dart';
 import 'package:niman/src/convert/convert_step.dart';
 import 'package:niman/src/convert/convert_steps.dart';
 import 'package:niman/src/convert/note_file_builder.dart';
+import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/export/export_folder.dart';
 import 'package:niman/src/export/export_progress_host.dart';
@@ -37,6 +38,8 @@ import 'package:niman/src/ui/library_folder_tile.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
+const AppLogger _log = AppLogger(name: 'convert');
+
 /// Converts for one library session.
 final class ConvertFlow {
   /// Converts in [session]'s library through [seams]. [saveOpen] writes the
@@ -47,6 +50,7 @@ final class ConvertFlow {
   new({
     required this.session,
     required this.seams,
+    required this.guard,
     required this.saveOpen,
     required this.pdfEngineLookup,
     required this.epubMetadataProblem,
@@ -64,6 +68,9 @@ final class ConvertFlow {
 
   /// The printer, the book builder and the system's dialogs.
   final ExportSeams seams;
+
+  /// Serializes mutating flows, reporting errors: the shell's guard.
+  final Future<void> Function(Future<void> Function() action) guard;
 
   /// Writes every open note's unsaved edits: what is converted is the note as
   /// it stands.
@@ -164,6 +171,14 @@ final class ConvertFlow {
         _running = true;
         try {
           await _convert(context, sources, root);
+        } on Object catch (error, trace) {
+          // Said, not lost in a future nobody waits for.
+          _log.error('convert failed: $error\n$trace');
+          if (context.mounted) {
+            ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+              SnackBar(content: Text(AppStrings.convertFailed(error))),
+            );
+          }
         } finally {
           _running = false;
         }
@@ -186,7 +201,7 @@ final class ConvertFlow {
   ) async {
     // What is converted is the note as it stands, not as it was last
     // written: the editors' pending edits land first.
-    await saveOpen();
+    await guard(saveOpen);
     // The system WebView needs no engine at all; the desktops look for one
     // now, before the dialog says whether PDF is on offer.
     final engine = systemWebViewPrints ? null : await pdfEngineLookup();

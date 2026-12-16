@@ -26,6 +26,7 @@ final class ConvertSource {
     this.isFolder = false,
     this.inLibrary = true,
     this.name,
+    this.parent,
   });
 
   /// What it is. A folder is [ConvertKind.note]: it holds notes.
@@ -41,6 +42,10 @@ final class ConvertSource {
   /// Whether the file is in the open library: what lets its results go
   /// beside it.
   final bool inLibrary;
+
+  /// The library folder a file in the library is in, library-relative; null
+  /// for a file outside it: where its results go to start with.
+  final String? parent;
 
   /// What a book or page is called when its file is not: the name a share
   /// came with, rather than its copy's.

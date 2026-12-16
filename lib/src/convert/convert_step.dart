@@ -5,8 +5,9 @@ import 'package:niman/src/convert/convert_report.dart';
 
 /// What a step may ask of the run that holds it.
 abstract interface class ConvertStepHost {
-  /// Says how far the step is: [done] of [total] files, and the one in hand.
-  void progress(int done, int total, String current);
+  /// Says how far the step is: [done] of [total] files, and the one in hand;
+  /// [part] is how much of that file is done, 0..1, where its engine says.
+  void progress(int done, int total, String current, {double? part});
 
   /// Whether a stop was asked for.
   bool get stopRequested;

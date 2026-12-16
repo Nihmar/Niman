@@ -168,7 +168,8 @@ final class LooseNotesStep implements ConvertStep {
   @override
   ConvertStep? retry(ConvertStepResult result) {
     final last = _last;
-    if (last == null) return null;
+    // A step that never started runs whole; one that ran, for what is left.
+    if (last == null) return LooseNotesStep(spec, env, request: _request);
     return LooseNotesStep(
       spec,
       env,

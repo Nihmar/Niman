@@ -3,6 +3,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/convert/convert_places.dart';
 import 'package:niman/src/convert/convert_report.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/convert/convert_report_dialog.dart';
@@ -36,7 +37,9 @@ Future<bool> sayConvertReport(
     onShow: supportsTreeContextActions
         ? (landing) => runTreeContextAction(
             landing.path,
-            TreeContextAction.openInFileManager,
+            landing.isFolder
+                ? TreeContextAction.openInDefaultApp
+                : TreeContextAction.openInFileManager,
           )
         : null,
   );
@@ -49,7 +52,7 @@ String _place(ConvertLanding landing, String root) =>
     ? p.posix.joinAll(p.split(p.relative(landing.path, from: root)))
     : landing.path;
 
-/// The tree shows the folder of what was made, and a converted book's first
+/// The tree shows one folder of what was made, and a converted book's first
 /// note is opened.
 void _show(
   ConvertReport report, {
@@ -57,14 +60,8 @@ void _show(
   required void Function(String folder) reveal,
   required void Function(String note) open,
 }) {
-  for (final landing in report.landings) {
-    if (!p.isWithin(root, landing.path)) continue;
-    final relative = p.posix.joinAll(
-      p.split(p.relative(landing.path, from: root)),
-    );
-    final folder = landing.isFolder ? relative : p.posix.dirname(relative);
-    reveal(folder == '.' ? '' : folder);
-  }
+  final folder = convertRevealFolder(report.landings, root);
+  if (folder != null) reveal(folder);
   final first = report.landings.map((landing) => landing.open).nonNulls;
   if (report.isPlainSuccess && first.isNotEmpty) open(first.first);
 }

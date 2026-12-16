@@ -273,6 +273,8 @@ void main() {
       expect(choices.allToNotes, isTrue);
       expect(choices.wheres, [ConvertWhere.library, ConvertWhere.beside]);
       expect(choices.where, ConvertWhere.library);
+      // Where the book was put, as the dialog it replaces started.
+      expect(choices.folder, 'Books');
     });
 
     test('a book from outside has no original to be beside', () {
