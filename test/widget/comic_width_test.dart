@@ -268,6 +268,22 @@ void main() {
     expect(store.kept, isEmpty);
     await tester.pump(ComicChoiceKeeper.rest);
     expect(store.kept.single.width, ComicWidth.custom(width));
+    // Two turns before a frame are two turns.
+    final mouse = TestPointer(1, PointerDeviceKind.mouse);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    GestureBinding.instance
+      ..handlePointerEvent(
+        mouse.hover(tester.getCenter(find.byType(ComicStreamView))),
+      )
+      ..handlePointerEvent(mouse.scroll(const Offset(0, -30)))
+      ..handlePointerEvent(mouse.scroll(const Offset(0, -30)));
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await tester.pump();
+    expect(
+      tester.getSize(pictureOf(4)).width,
+      closeTo(width * 1.105 * 1.105, 2),
+    );
+    await wheel(tester, 60);
     // A wheel that turns by less than a pixel at a time gets there too.
     for (var i = 0; i < 60; i++) {
       await wheel(tester, 0.1);

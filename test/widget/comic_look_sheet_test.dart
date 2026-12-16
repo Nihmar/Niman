@@ -452,6 +452,19 @@ void main() {
       expect(choices.last.width, isNull);
     });
 
+    testWidgets('set for this comic is not what the others are offered', (
+      tester,
+    ) async {
+      await session.setComicLook(const ComicLook(mode: ComicMode.stream));
+      await open(
+        tester,
+        target: comic(choice: stream.copyWith(width: ComicWidth.custom(820))),
+      );
+      await segment(tester, 'comic-look-scope', AppStrings.comicScopeLibrary);
+      await segment(tester, 'comic-look-width', AppStrings.comicWidthCustom);
+      expect((await session.comicLook).width, ComicWidth.custom(700));
+    });
+
     testWidgets('follows the slider as it moves, and is kept once, when it is '
         'let go', (tester) async {
       await open(tester, target: comic(choice: stream));

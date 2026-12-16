@@ -168,6 +168,8 @@ final class _ComicLookPanelState extends State<ComicLookPanel> {
         _hint(target),
         if (comic) _recognised(target),
         ComicLayoutControls(
+          // What one scope had set is not offered to the other.
+          key: ValueKey(_scope),
           layout: _layoutOf(look),
           automaticWidth: _automaticWidth,
           onMode: (mode) => _pick(

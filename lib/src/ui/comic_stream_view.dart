@@ -100,9 +100,9 @@ final class ComicStreamViewState extends State<ComicStreamView> {
     if (mounted) setState(() {});
   });
 
-  /// The width the wheel set last: any other that comes is the reader's pick,
-  /// shown as it is and not zoomed.
-  ComicWidth? _set;
+  /// The width the wheel asked for, until it comes back as the widget's: a
+  /// second turn before the next frame goes on from it.
+  ComicWidth? _asked;
 
   /// How far the column is widened: 1 is the column's own width.
   double get zoom => _zoom;
@@ -113,7 +113,9 @@ final class ComicStreamViewState extends State<ComicStreamView> {
   @override
   void didUpdateWidget(ComicStreamView oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.width != widget.width && widget.width != _set) _zoom = 1;
+    // Any other width is the reader's pick, shown as it is and not zoomed.
+    if (oldWidget.width != widget.width && widget.width != _asked) _zoom = 1;
+    _asked = null;
   }
 
   @override
@@ -224,7 +226,7 @@ final class ComicStreamViewState extends State<ComicStreamView> {
     _wheeled = next.drawn;
     _drawn(next.drawn, zoom: next.zoom);
     final width = next.width;
-    if (width != null && width != widget.width) widget.onWidth(_set = width);
+    if (width != null) widget.onWidth(_asked = width);
   }
 
   /// Draws the column [width] wide, zoomed to [zoom].
@@ -246,7 +248,7 @@ final class ComicStreamViewState extends State<ComicStreamView> {
     });
   }
 
-  double _columnWidth(double viewport) => widget.width.within(
+  double _columnWidth(double viewport) => (_asked ?? widget.width).within(
     viewport,
     automatic: widget.column.enabled ? widget.column.width : null,
   );

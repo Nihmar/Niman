@@ -284,14 +284,15 @@ final class ComicPaneState extends State<ComicPane> {
   /// Keeps [choice] as what the reader chose for this comic, and lays it out
   /// by it at once: the sheet that sets how a comic reads calls it.
   Future<void> setChoice(ComicChoice choice) async {
-    if (choice != _choice) setState(() => _choice = choice);
+    if (mounted && choice != _choice) setState(() => _choice = choice);
     await _keeper.keep(choice);
   }
 
   /// Lays the comic out by [choice], and keeps it once it rests: a slider or
   /// the wheel is making it.
   void adjustChoice(ComicChoice choice) {
-    if (choice == _choice) return;
+    // The comic may go while its sheet is open.
+    if (!mounted || choice == _choice) return;
     setState(() => _choice = choice);
     _keeper.adjusted(choice);
   }

@@ -52,7 +52,13 @@ final class ComicSegments<T> extends StatelessWidget {
                 ),
               ),
               if (detail case final detail?)
-                Text(detail, style: Theme.of(context).textTheme.bodySmall),
+                Expanded(
+                  child: Text(
+                    detail,
+                    textAlign: TextAlign.end,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ),
             ],
           ),
           const SizedBox(height: 8),
