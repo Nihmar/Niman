@@ -77,14 +77,21 @@ names a bare hash can be trusted to be that commit. Both scripts do it the
 same way; the release workflow builds from a tag and passes the bare hash.
 
 `check` (`.github/workflows/check.yml`) runs on every pull request and on
-`main`, in four jobs that run in parallel. The first, `check`, runs the
-formatting gate, analyze, `flutter test` and the integration files, so the
-suite cannot rot unnoticed again (issue #241). The WebDAV sync flow needs
+`main`, in five kinds of job that run in parallel. A push to a pull request
+cancels the run of the commit before it. The first job, `check`, runs the
+formatting gate, analyze and the integration files, so they cannot rot
+unnoticed again (issue #241). The WebDAV sync flow needs
 a device (`flutter test -d linux`), which CI provides on a virtual
-display, and CI installs hunspell so the live spell-check cases run there
-instead of skipping (issue #363).
+display.
 
-The second, `android-unit`, runs the JVM unit tests of the Android app
+The second, `suite`, is the whole of `flutter test`, in four parts at once:
+`scripts/ci-tests.sh shard I N` lists the files of each. Files are shared
+out, not cases as `flutter test --total-shards` does: loading a file takes
+longer than running it, and that option loads every file in every part. CI
+installs hunspell there so the live spell-check cases run instead of skipping
+(issue #363).
+
+The third, `android-unit`, runs the JVM unit tests of the Android app
 module (`android/app/src/test`, e.g. `LaunchIntentTest`, `ShareCopyTest`):
 `flutter build apk --config-only` writes the Gradle project
 (`android/gradlew` and `android/local.properties` are not in the
@@ -112,12 +119,24 @@ flag Gradle asks again, after a day, for every file a repository once said
 it does not have, and one `429 Too Many Requests` from Maven Central fails
 the build.
 
-The third, `macos` (on `macos-26`), builds the OCR engine the app bundles,
-runs the suite on a Mac (the live OCR case against that engine), builds the
-beta app in debug mode, and runs `app_boot` and `sync_e2e` with `-d macos`.
-The fourth, `ios`, builds the iOS beta app for a device, unsigned, and runs
+The fourth, `macos` (on `macos-26`), builds the OCR engine the app bundles,
+runs the tests a Mac can answer differently (the live OCR case against that
+engine), builds the beta app in debug mode, and runs `app_boot` and
+`sync_e2e` with `-d macos`. `scripts/ci-tests.sh mac` lists those tests: the
+files that name macOS or Apple or read `Platform.operatingSystem`, and the
+ones with a line `// On a Mac: <why>`.
+The fifth, `ios`, builds the iOS beta app for a device, unsigned, and runs
 `app_boot` and `sync_e2e` in an iPhone simulator through
 `scripts/ios-sim-test.sh`.
+
+The whole suite runs on a Mac in `mac-suite`
+(`.github/workflows/mac-suite.yml`): every night `main` has commits its last
+green night did not see, before a release is published, and by hand
+(`gh workflow run mac-suite.yml`). On a pull request it took 90 minutes of
+the 100 the checks did, and in 150 runs (November–December 2026) failed there
+alone three times, each on one test that lost a race, none on how a Mac
+works; one of the races was the app's (#1526). What only a Mac would show in
+the rest of the suite is therefore seen the night after a merge.
 
 ## The Apple builds (macOS and iOS)
 

@@ -1,6 +1,7 @@
 // Issue #41: one Niman per session. The first launch claims it and
 // listens; a later one hands its arguments over and is told to exit, and
 // a message without the session's token is turned away.
+// On a Mac: the claim goes through its own sockets and folders.
 import 'dart:convert';
 import 'dart:io';
 

@@ -1,6 +1,7 @@
 // The cover of a PDF (#1522): its first page, rendered by pdfium at the size
 // the cover is kept at, on white, the document closed on every path. Needs
 // pdfium; where it cannot start, the cases say so and skip.
+// On a Mac: pdfium is another build.
 import 'dart:io';
 
 import 'package:flutter/services.dart';

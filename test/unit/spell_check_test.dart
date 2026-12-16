@@ -1,6 +1,7 @@
 // T-PP-09 (revised): hunspell through FFI drives the editor's underline.
 // The engine is exercised live where the system has it, and the document
 // state is exercised with a fake so the logic runs everywhere.
+// On a Mac: hunspell is looked for in other places.
 import 'dart:async';
 import 'dart:io';
 

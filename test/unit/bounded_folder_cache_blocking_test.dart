@@ -1,5 +1,6 @@
 // The walks of a bounded cache's folder (#1526), which others change while
 // they go: a file or the folder itself that went after it was seen.
+// On a Mac: a folder walked while it changes lists differently.
 import 'dart:async';
 import 'dart:io';
 

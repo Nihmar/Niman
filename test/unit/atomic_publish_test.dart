@@ -2,6 +2,7 @@
 // storage before it is renamed over the note. A rename makes the new bytes
 // the file for any reader, but not durable: without the flush, a power cut
 // after it can bring the note back empty.
+// On a Mac: the flush and the rename are its own file system's.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';

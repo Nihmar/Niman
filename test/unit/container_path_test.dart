@@ -2,6 +2,7 @@
 // docs/records/apple-platforms.md): a path remembered before the container
 // moved is rebased onto today's Documents, and the folders offered as
 // libraries are the ones there that can be.
+// On a Mac: the temporary folder is itself behind a link.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
