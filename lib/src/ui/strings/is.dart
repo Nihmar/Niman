@@ -6123,9 +6123,75 @@ final class IcelandicStrings extends Strings {
   @override
   String get shelfReading => 'Í lestri';
   @override
-  String get shelfGridPending =>
-      'Bækur safnsins birtast hér, með kápum, síum og röðun. Sá hluti er enn '
-      'ókominn.';
+  String get shelfAll => 'Allar';
+  @override
+  String get shelfFound => 'Fundnar';
+  @override
+  String get shelfUnread => 'Ólesnar';
+  @override
+  String get shelfRead => 'Lesnar';
+  @override
+  String get shelfComics => 'Teiknimyndasögur';
+  @override
+  String get shelfKind => 'Snið';
+  @override
+  String get shelfState => 'Lestrarstaða';
+  @override
+  String get shelfRating => 'Einkunn';
+  @override
+  String get shelfRatingAny => 'Hvaða einkunn sem er';
+  @override
+  String get shelfRated => 'Með einkunn';
+  @override
+  String get shelfUnrated => 'Án einkunnar';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars stjörnur eða fleiri';
+  @override
+  String shelfStars(int stars) => '$stars af 5 stjörnum';
+  @override
+  String get shelfWithReview => 'Með umsögn';
+  @override
+  String get shelfWithHighlights => 'Með áherslum';
+  @override
+  String get shelfOrigin => 'Bókaskrá';
+  @override
+  String get shelfOriginAny => 'Hvaða uppruni sem er';
+  @override
+  String get shelfByHand => 'Bættar við handvirkt';
+  @override
+  String get shelfAuthor => 'Höfundur';
+  @override
+  String get shelfAuthorAny => 'Hvaða höfundur sem er';
+  @override
+  String get shelfSeries => 'Röð';
+  @override
+  String get shelfSeriesAny => 'Hvaða röð sem er';
+  @override
+  String get shelfFindName => 'Finna nafn';
+  @override
+  String get shelfSearch => 'Leita í bókunum';
+  @override
+  String get shelfSearchHint => 'Titill eða höfundur';
+  @override
+  String get shelfSort => 'Raða eftir';
+  @override
+  String get shelfSortLastRead => 'Síðast lesið';
+  @override
+  String get shelfSortTitle => 'Titill';
+  @override
+  String get shelfSortAdded => 'Dagsetning viðbótar';
+  @override
+  String get shelfFilters => 'Síur';
+  @override
+  String get shelfClearFilters => 'Hreinsa síur';
+  @override
+  String get shelfNoBooks =>
+      'Engar bækur enn. EPUB-skrár, PDF-skrár og teiknimyndasögur safnsins '
+      'birtast hér.';
+  @override
+  String get shelfNoMatch => 'Engin bók passar við þessar síur.';
+  @override
+  String get shelfLoadFailed => 'Ekki tókst að lesa bækurnar.';
   @override
   String get catalogStorageFull => 'Ekkert pláss er eftir á tækinu.';
   @override

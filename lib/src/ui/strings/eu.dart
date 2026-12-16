@@ -6199,9 +6199,75 @@ final class BasqueStrings extends Strings {
   @override
   String get shelfReading => 'Irakurtzen';
   @override
-  String get shelfGridPending =>
-      'Hemen liburutegiko liburuak agertuko dira, azalekin, iragazkiekin eta '
-      'ordenarekin. Zati hori oraindik badator.';
+  String get shelfAll => 'Denak';
+  @override
+  String get shelfFound => 'Aurkituak';
+  @override
+  String get shelfUnread => 'Irakurri gabeak';
+  @override
+  String get shelfRead => 'Irakurriak';
+  @override
+  String get shelfComics => 'Komikiak';
+  @override
+  String get shelfKind => 'Formatua';
+  @override
+  String get shelfState => 'Irakurketa-egoera';
+  @override
+  String get shelfRating => 'Balorazioa';
+  @override
+  String get shelfRatingAny => 'Edozein balorazio';
+  @override
+  String get shelfRated => 'Baloratuak';
+  @override
+  String get shelfUnrated => 'Baloratu gabeak';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars izar edo gehiago';
+  @override
+  String shelfStars(int stars) => '5 izarretik $stars';
+  @override
+  String get shelfWithReview => 'Iritziarekin';
+  @override
+  String get shelfWithHighlights => 'Nabarmenduekin';
+  @override
+  String get shelfOrigin => 'Katalogoa';
+  @override
+  String get shelfOriginAny => 'Edozein jatorri';
+  @override
+  String get shelfByHand => 'Eskuz gehituak';
+  @override
+  String get shelfAuthor => 'Egilea';
+  @override
+  String get shelfAuthorAny => 'Edozein egile';
+  @override
+  String get shelfSeries => 'Saila';
+  @override
+  String get shelfSeriesAny => 'Edozein sail';
+  @override
+  String get shelfFindName => 'Bilatu izen bat';
+  @override
+  String get shelfSearch => 'Bilatu liburuetan';
+  @override
+  String get shelfSearchHint => 'Izenburua edo egilea';
+  @override
+  String get shelfSort => 'Ordenatu honen arabera';
+  @override
+  String get shelfSortLastRead => 'Azken irakurketa';
+  @override
+  String get shelfSortTitle => 'Izenburua';
+  @override
+  String get shelfSortAdded => 'Gehitze-data';
+  @override
+  String get shelfFilters => 'Iragazkiak';
+  @override
+  String get shelfClearFilters => 'Garbitu iragazkiak';
+  @override
+  String get shelfNoBooks =>
+      'Oraindik ez dago libururik. Liburutegiko EPUB, PDF eta komikiak hemen '
+      'agertzen dira.';
+  @override
+  String get shelfNoMatch => 'Ez dago iragazki hauei dagokien libururik.';
+  @override
+  String get shelfLoadFailed => 'Ezin izan dira liburuak irakurri.';
   @override
   String get catalogStorageFull => 'Ez dago leku libre gehiagorik gailuan.';
   @override

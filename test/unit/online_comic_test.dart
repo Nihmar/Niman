@@ -569,6 +569,7 @@ void main() {
       // Past the connection, which forgetting closes: the bytes are in hand
       // when the account changes.
       final gate = Completer<void>();
+      final begun = Completer<void>();
       var epoch = 0;
       final comic = OnlineComic(
         pages: OnlinePages.template(
@@ -578,6 +579,7 @@ void main() {
             .storeFor(catalog(), server.entry(), 6),
         catalog: catalog(),
         download: (url) async {
+          if (!begun.isCompleted) begun.complete();
           await gate.future;
           return testPng(40, 60);
         },
@@ -586,7 +588,8 @@ void main() {
       );
       opened.add(comic);
       final page = comic.page(0, width: 256);
-      await pumpEventQueue();
+      // The device's cache is looked in first, however long that takes.
+      await begun.future.timeout(_ceiling);
       epoch++;
       gate.complete();
       expect(await page.timeout(_ceiling), isNotEmpty);

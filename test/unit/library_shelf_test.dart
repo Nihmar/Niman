@@ -2,6 +2,7 @@
 // made on an index from before them, a signal that is one for a run of
 // changes, and a close that is at once and clean.
 import 'dart:async';
+import 'dart:io';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,7 +10,12 @@ import 'package:niman/src/core/file_holds.dart';
 import 'package:niman/src/core/name_sort_key.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/shelf_books_table.dart';
+import 'package:niman/src/opds/download/book_origin.dart';
+import 'package:niman/src/opds/download/book_origins.dart';
+import 'package:niman/src/reading/reading_positions.dart';
+import 'package:niman/src/reading/reading_progress.dart';
 import 'package:niman/src/shelf/book_details.dart';
+import 'package:niman/src/shelf/grid/shelf_read_state.dart';
 import 'package:niman/src/shelf/library_shelf.dart';
 import 'package:niman/src/shelf/shelf_book_order.dart';
 
@@ -22,6 +28,7 @@ void main() {
   late List<String> reads;
   late Map<String, Completer<BookDetails>> held;
   late LibraryShelf shelf;
+  late Directory root;
   late List<void> signals;
   const coalesce = Duration(milliseconds: 7);
 
@@ -49,7 +56,9 @@ void main() {
       '${book.title}',
   ];
 
-  setUp(() {
+  setUp(() async {
+    root = await Directory.systemTemp.createTemp('niman_shelf_');
+    addTearDown(() => root.delete(recursive: true));
     db = IndexDatabase(NativeDatabase.memory());
     addTearDown(db.close);
     index = StreamController<void>.broadcast();
@@ -59,7 +68,7 @@ void main() {
     held = {};
     signals = [];
     shelf = LibraryShelf(
-      root: 'library',
+      root: root.path,
       db: db,
       indexChanges: index.stream,
       read: (kind, path) {
@@ -160,6 +169,76 @@ void main() {
     timers.fireAll();
     await pumpEventQueue();
     expect(signals, hasLength(1));
+  });
+
+  group('what is said of the books', () {
+    final origin = BookOrigin(
+      catalogId: 'home',
+      entryId: 'e',
+      url: 'https://books.test/e',
+      at: at(1),
+    );
+
+    /// One signal comes, and only after [change].
+    Future<void> announces(FutureOr<void> Function() change) async {
+      timers.fireAll();
+      await pumpEventQueue();
+      signals.clear();
+      await change();
+      await pumpEventQueue();
+      timers.fireAll();
+      await pumpEventQueue();
+      expect(signals, hasLength(1));
+    }
+
+    test('is a signal when a reader writes a place down', () async {
+      await addFile('a.epub');
+      await shelf.want();
+      Future<int?> reading() async =>
+          (await shelf.grid.counts()).states[ShelfReadState.reading];
+      expect(await reading(), 0);
+      await announces(() async {
+        await File('${root.path}/.niman/reading.json').create(recursive: true);
+        await File('${root.path}/.niman/reading.json').writeAsString(
+          '{"a.epub": {"page": 2, "at": "2026-12-01T00:00:00Z", '
+          '"progress": 0.5}}',
+        );
+        ReadingProgress.written.value++;
+      });
+      // And the grid does not answer from what it read before.
+      expect(await reading(), 1);
+    });
+
+    test('is a signal when an origin is recorded, in this library', () async {
+      await shelf.want();
+      await announces(() => BookOrigins(root.path).record('a.epub', origin));
+      final other = await Directory.systemTemp.createTemp('niman_other_');
+      addTearDown(() => other.delete(recursive: true));
+      signals.clear();
+      await BookOrigins(other.path).record('a.epub', origin);
+      await pumpEventQueue();
+      timers.fireAll();
+      await pumpEventQueue();
+      expect(signals, isEmpty);
+    });
+
+    test('is a signal when the sync brings either file', () async {
+      final sync = StreamController<Set<String>>.broadcast();
+      addTearDown(sync.close);
+      shelf.followSync(sync.stream);
+      await shelf.want();
+      for (final path in [ReadingPositions.filePath, BookOrigins.filePath]) {
+        await announces(() => sync.add({'x.md', path}));
+      }
+      signals.clear();
+      sync.add({'x.md'});
+      await pumpEventQueue();
+      timers.fireAll();
+      await pumpEventQueue();
+      expect(signals, isEmpty);
+      shelf.dispose();
+      expect(sync.hasListener, isFalse);
+    });
   });
 
   group('closing', () {

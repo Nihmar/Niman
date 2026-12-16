@@ -527,7 +527,7 @@ final class LibraryController implements LibrarySession {
       probe: syncProbe,
     );
     _sync = sync;
-    _settings.books?.followSync(sync.localChanges);
+    _settings.followSync(sync.localChanges);
     ops.syncHints = sync.hint;
     // Loads the status, then the automatic triggers take over (the
     // "library opened" full sync among them) — idle without a

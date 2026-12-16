@@ -148,6 +148,13 @@ final class OpenLibrarySettings {
     return config;
   }
 
+  /// Hands [changes], the library-relative paths the sync writes here, to what
+  /// keeps the books' origins and what shows them.
+  void followSync(Stream<Set<String>> changes) {
+    _books?.followSync(changes);
+    _shelf?.followSync(changes);
+  }
+
   /// Drops the library's settings: nothing is open.
   void detach() {
     _configRepo = null;

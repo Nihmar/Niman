@@ -16,6 +16,7 @@ import 'package:niman/src/shelf/shelf_book_order.dart';
 import 'package:niman/src/shelf/shelf_book_page.dart';
 import 'package:niman/src/shelf/shelf_book_queries.dart';
 import 'package:niman/src/shelf/shelf_book_store.dart';
+import 'package:niman/src/shelf/shelf_book_where.dart';
 
 void main() {
   late IndexDatabase db;
@@ -60,7 +61,10 @@ void main() {
   Future<List<ShelfBook>> all([
     ShelfBookOrder order = ShelfBookOrder.title,
     BookKind? kind,
-  ]) async => (await queries.page(order: order, kind: kind)).books;
+  ]) async => (await queries.page(
+    order: order,
+    where: ShelfBookWhere(kind: kind),
+  )).books;
 
   Future<List<String>> names([
     ShelfBookOrder order = ShelfBookOrder.title,
@@ -326,7 +330,7 @@ void main() {
           do {
             final page = await queries.page(
               order: order,
-              kind: kind,
+              where: ShelfBookWhere(kind: kind),
               after: after,
               limit: 1,
             );

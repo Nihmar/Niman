@@ -6185,9 +6185,74 @@ final class BelarusianStrings extends Strings {
   @override
   String get shelfReading => 'Чытаю';
   @override
-  String get shelfGridPending =>
-      'Тут будуць кнігі бібліятэкі з вокладкамі, фільтрамі і сартаваннем. '
-      'Гэтая частка яшчэ наперадзе.';
+  String get shelfAll => 'Усе';
+  @override
+  String get shelfFound => 'Знойдзеныя';
+  @override
+  String get shelfUnread => 'Непрачытаныя';
+  @override
+  String get shelfRead => 'Прачытаныя';
+  @override
+  String get shelfComics => 'Коміксы';
+  @override
+  String get shelfKind => 'Фармат';
+  @override
+  String get shelfState => 'Стан чытання';
+  @override
+  String get shelfRating => 'Ацэнка';
+  @override
+  String get shelfRatingAny => 'Любая ацэнка';
+  @override
+  String get shelfRated => 'З ацэнкай';
+  @override
+  String get shelfUnrated => 'Без ацэнкі';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars зоркі і больш';
+  @override
+  String shelfStars(int stars) => '$stars з 5 зорак';
+  @override
+  String get shelfWithReview => 'З водгукам';
+  @override
+  String get shelfWithHighlights => 'З вылучэннямі';
+  @override
+  String get shelfOrigin => 'Каталог';
+  @override
+  String get shelfOriginAny => 'Любое паходжанне';
+  @override
+  String get shelfByHand => 'Дададзеныя ўручную';
+  @override
+  String get shelfAuthor => 'Аўтар';
+  @override
+  String get shelfAuthorAny => 'Любы аўтар';
+  @override
+  String get shelfSeries => 'Серыя';
+  @override
+  String get shelfSeriesAny => 'Любая серыя';
+  @override
+  String get shelfFindName => 'Знайсці імя';
+  @override
+  String get shelfSearch => 'Пошук па кнігах';
+  @override
+  String get shelfSearchHint => 'Назва або аўтар';
+  @override
+  String get shelfSort => 'Сартаваць па';
+  @override
+  String get shelfSortLastRead => 'Апошняе чытанне';
+  @override
+  String get shelfSortTitle => 'Назва';
+  @override
+  String get shelfSortAdded => 'Дата даданя';
+  @override
+  String get shelfFilters => 'Фільтры';
+  @override
+  String get shelfClearFilters => 'Скінуць фільтры';
+  @override
+  String get shelfNoBooks =>
+      'Кніг пакуль няма. Тут паказваюцца EPUB, PDF і коміксы з бібліятэкі.';
+  @override
+  String get shelfNoMatch => 'Ніводная кніга не адпавядае гэтым фільтрам.';
+  @override
+  String get shelfLoadFailed => 'Не ўдалося прачытаць кнігі.';
   @override
   String get catalogStorageFull => 'На прыладзе не засталося месца.';
   @override

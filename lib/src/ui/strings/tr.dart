@@ -6086,9 +6086,75 @@ final class TurkishStrings extends Strings {
   @override
   String get shelfReading => 'Okunuyor';
   @override
-  String get shelfGridPending =>
-      'Kitaplıktaki kitaplar burada kapaklar, süzgeçler ve sıralamayla '
-      'listelenecek. Bu kısım henüz gelmedi.';
+  String get shelfAll => 'Tümü';
+  @override
+  String get shelfFound => 'Bulunanlar';
+  @override
+  String get shelfUnread => 'Okunmamış';
+  @override
+  String get shelfRead => 'Okunmuş';
+  @override
+  String get shelfComics => 'Çizgi romanlar';
+  @override
+  String get shelfKind => 'Biçim';
+  @override
+  String get shelfState => 'Okuma durumu';
+  @override
+  String get shelfRating => 'Puan';
+  @override
+  String get shelfRatingAny => 'Herhangi bir puan';
+  @override
+  String get shelfRated => 'Puanlı';
+  @override
+  String get shelfUnrated => 'Puansız';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars yıldız veya daha fazlası';
+  @override
+  String shelfStars(int stars) => '5 yıldız üzerinden $stars';
+  @override
+  String get shelfWithReview => 'İncelemeli';
+  @override
+  String get shelfWithHighlights => 'Vurgulu';
+  @override
+  String get shelfOrigin => 'Katalog';
+  @override
+  String get shelfOriginAny => 'Herhangi bir kaynak';
+  @override
+  String get shelfByHand => 'Elle eklenenler';
+  @override
+  String get shelfAuthor => 'Yazar';
+  @override
+  String get shelfAuthorAny => 'Herhangi bir yazar';
+  @override
+  String get shelfSeries => 'Seri';
+  @override
+  String get shelfSeriesAny => 'Herhangi bir seri';
+  @override
+  String get shelfFindName => 'Bir ad bul';
+  @override
+  String get shelfSearch => 'Kitaplarda ara';
+  @override
+  String get shelfSearchHint => 'Başlık veya yazar';
+  @override
+  String get shelfSort => 'Sıralama ölçütü';
+  @override
+  String get shelfSortLastRead => 'Son okunan';
+  @override
+  String get shelfSortTitle => 'Başlık';
+  @override
+  String get shelfSortAdded => 'Eklenme tarihi';
+  @override
+  String get shelfFilters => 'Filtreler';
+  @override
+  String get shelfClearFilters => 'Filtreleri temizle';
+  @override
+  String get shelfNoBooks =>
+      'Henüz kitap yok. Kitaplıktaki EPUB, PDF ve çizgi romanlar burada '
+      'görünür.';
+  @override
+  String get shelfNoMatch => 'Hiçbir kitap bu filtrelerle eşleşmiyor.';
+  @override
+  String get shelfLoadFailed => 'Kitaplar okunamadı.';
   @override
   String get catalogStorageFull => 'Cihazda yer kalmadı.';
   @override

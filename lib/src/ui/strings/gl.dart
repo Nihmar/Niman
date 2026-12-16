@@ -6170,9 +6170,75 @@ final class GalicianStrings extends Strings {
   @override
   String get shelfReading => 'Lendo';
   @override
-  String get shelfGridPending =>
-      'Aquí aparecerán os libros da biblioteca, con cubertas, filtros e orde. '
-      'Esa parte aínda está por chegar.';
+  String get shelfAll => 'Todos';
+  @override
+  String get shelfFound => 'Atopados';
+  @override
+  String get shelfUnread => 'Sen ler';
+  @override
+  String get shelfRead => 'Lidos';
+  @override
+  String get shelfComics => 'Cómics';
+  @override
+  String get shelfKind => 'Formato';
+  @override
+  String get shelfState => 'Estado de lectura';
+  @override
+  String get shelfRating => 'Valoración';
+  @override
+  String get shelfRatingAny => 'Calquera valoración';
+  @override
+  String get shelfRated => 'Valorados';
+  @override
+  String get shelfUnrated => 'Sen valorar';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars estrelas ou máis';
+  @override
+  String shelfStars(int stars) => '$stars de 5 estrelas';
+  @override
+  String get shelfWithReview => 'Con recensión';
+  @override
+  String get shelfWithHighlights => 'Con resaltados';
+  @override
+  String get shelfOrigin => 'Catálogo';
+  @override
+  String get shelfOriginAny => 'Calquera orixe';
+  @override
+  String get shelfByHand => 'Engadidos a man';
+  @override
+  String get shelfAuthor => 'Autor';
+  @override
+  String get shelfAuthorAny => 'Calquera autor';
+  @override
+  String get shelfSeries => 'Serie';
+  @override
+  String get shelfSeriesAny => 'Calquera serie';
+  @override
+  String get shelfFindName => 'Buscar un nome';
+  @override
+  String get shelfSearch => 'Buscar nos libros';
+  @override
+  String get shelfSearchHint => 'Título ou autor';
+  @override
+  String get shelfSort => 'Ordenar por';
+  @override
+  String get shelfSortLastRead => 'Última lectura';
+  @override
+  String get shelfSortTitle => 'Título';
+  @override
+  String get shelfSortAdded => 'Data de engadido';
+  @override
+  String get shelfFilters => 'Filtros';
+  @override
+  String get shelfClearFilters => 'Quitar os filtros';
+  @override
+  String get shelfNoBooks =>
+      'Aínda non hai libros. Aquí aparecen os EPUB, os PDF e os cómics da '
+      'biblioteca.';
+  @override
+  String get shelfNoMatch => 'Ningún libro coincide con estes filtros.';
+  @override
+  String get shelfLoadFailed => 'Non se puideron ler os libros.';
   @override
   String get catalogStorageFull => 'Non queda espazo neste dispositivo.';
   @override

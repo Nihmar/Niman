@@ -6167,9 +6167,75 @@ final class SlovenianStrings extends Strings {
   @override
   String get shelfReading => 'V branju';
   @override
-  String get shelfGridPending =>
-      'Tukaj bodo knjige iz knjižnice z naslovnicami, filtri in razvrščanjem. '
-      'Ta del šele pride.';
+  String get shelfAll => 'Vse';
+  @override
+  String get shelfFound => 'Najdene';
+  @override
+  String get shelfUnread => 'Neprebrane';
+  @override
+  String get shelfRead => 'Prebrane';
+  @override
+  String get shelfComics => 'Stripi';
+  @override
+  String get shelfKind => 'Oblika';
+  @override
+  String get shelfState => 'Stanje branja';
+  @override
+  String get shelfRating => 'Ocena';
+  @override
+  String get shelfRatingAny => 'Katera koli ocena';
+  @override
+  String get shelfRated => 'Ocenjene';
+  @override
+  String get shelfUnrated => 'Brez ocene';
+  @override
+  String shelfStarsAtLeast(int stars) =>
+      stars == 2 ? '2 zvezdici ali več' : '$stars zvezde ali več';
+  @override
+  String shelfStars(int stars) => '$stars od 5 zvezdic';
+  @override
+  String get shelfWithReview => 'Z recenzijo';
+  @override
+  String get shelfWithHighlights => 'Z označbami';
+  @override
+  String get shelfOrigin => 'Katalog';
+  @override
+  String get shelfOriginAny => 'Kateri koli izvor';
+  @override
+  String get shelfByHand => 'Dodane ročno';
+  @override
+  String get shelfAuthor => 'Avtor';
+  @override
+  String get shelfAuthorAny => 'Kateri koli avtor';
+  @override
+  String get shelfSeries => 'Serija';
+  @override
+  String get shelfSeriesAny => 'Katera koli serija';
+  @override
+  String get shelfFindName => 'Poišči ime';
+  @override
+  String get shelfSearch => 'Išči po knjigah';
+  @override
+  String get shelfSearchHint => 'Naslov ali avtor';
+  @override
+  String get shelfSort => 'Razvrsti po';
+  @override
+  String get shelfSortLastRead => 'Zadnje branje';
+  @override
+  String get shelfSortTitle => 'Naslov';
+  @override
+  String get shelfSortAdded => 'Datum dodajanja';
+  @override
+  String get shelfFilters => 'Filtri';
+  @override
+  String get shelfClearFilters => 'Počisti filtre';
+  @override
+  String get shelfNoBooks =>
+      'Knjig še ni. Tu se pojavijo EPUB-i, PDF-ji in stripi iz knjižnice.';
+  @override
+  String get shelfNoMatch => 'Nobena knjiga ne ustreza tem filtrom.';
+  @override
+  String get shelfLoadFailed => 'Knjig ni bilo mogoče prebrati.';
   @override
   String get catalogStorageFull => 'V napravi ni več prostora.';
   @override

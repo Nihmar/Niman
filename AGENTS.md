@@ -85,6 +85,15 @@ Pending work is tracked in [GitHub Issues](https://github.com/Nihmar/Niman/issue
   `integration` **only once a feature's implementation is finished** —
   never after intermediate commits of work in progress.
 - **New tests must be portable**: use `p.join` for paths (never literal `/`), no `chmod`.
+- **No test depends on how fast the machine is**: the one that runs it may be
+  loaded, and a CI runner is. A test waits for **what it needs to have
+  happened** — a `Completer` the fake completes, a future, a condition looked
+  at until it holds, under a generous ceiling that only says *it never came* —
+  never for a fixed time (`Future.delayed`) or a fixed number of turns
+  (`pumpEventQueue`) in the hope that real I/O, an isolate or a server is done
+  by then. `pumpEventQueue` is enough only where everything is fakes or an
+  in-memory database. Time the code itself waits is driven by a fake timer or
+  clock. A duration is never asserted, outside `test/perf/` as above.
 
 ## Codegen
 - Two drift DBs in `lib/src/db/`, `.g.dart` committed:

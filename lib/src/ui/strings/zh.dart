@@ -5533,7 +5533,73 @@ final class ChineseStrings extends Strings {
   @override
   String get shelfReading => '在读';
   @override
-  String get shelfGridPending => '资料库中的书将在此列出,带封面、筛选和排序。这部分尚未推出。';
+  String get shelfAll => '全部';
+  @override
+  String get shelfFound => '已找到';
+  @override
+  String get shelfUnread => '未读';
+  @override
+  String get shelfRead => '已读';
+  @override
+  String get shelfComics => '漫画';
+  @override
+  String get shelfKind => '格式';
+  @override
+  String get shelfState => '阅读状态';
+  @override
+  String get shelfRating => '评分';
+  @override
+  String get shelfRatingAny => '任意评分';
+  @override
+  String get shelfRated => '已评分';
+  @override
+  String get shelfUnrated => '未评分';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars 星及以上';
+  @override
+  String shelfStars(int stars) => '5 星中的 $stars 星';
+  @override
+  String get shelfWithReview => '有书评';
+  @override
+  String get shelfWithHighlights => '有高亮';
+  @override
+  String get shelfOrigin => '目录';
+  @override
+  String get shelfOriginAny => '任意来源';
+  @override
+  String get shelfByHand => '手动添加';
+  @override
+  String get shelfAuthor => '作者';
+  @override
+  String get shelfAuthorAny => '任意作者';
+  @override
+  String get shelfSeries => '系列';
+  @override
+  String get shelfSeriesAny => '任意系列';
+  @override
+  String get shelfFindName => '查找名称';
+  @override
+  String get shelfSearch => '搜索书籍';
+  @override
+  String get shelfSearchHint => '书名或作者';
+  @override
+  String get shelfSort => '排序方式';
+  @override
+  String get shelfSortLastRead => '最近阅读';
+  @override
+  String get shelfSortTitle => '书名';
+  @override
+  String get shelfSortAdded => '添加日期';
+  @override
+  String get shelfFilters => '筛选';
+  @override
+  String get shelfClearFilters => '清除筛选';
+  @override
+  String get shelfNoBooks => '还没有书籍。资料库中的 EPUB、PDF 和漫画会显示在这里。';
+  @override
+  String get shelfNoMatch => '没有符合这些筛选条件的书籍。';
+  @override
+  String get shelfLoadFailed => '无法读取这些书籍。';
   @override
   String get catalogStorageFull => '设备上没有剩余空间了。';
   @override

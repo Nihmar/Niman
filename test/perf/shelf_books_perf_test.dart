@@ -18,6 +18,7 @@ import 'package:niman/src/shelf/shelf_book_order.dart';
 import 'package:niman/src/shelf/shelf_book_page.dart';
 import 'package:niman/src/shelf/shelf_book_queries.dart';
 import 'package:niman/src/shelf/shelf_book_store.dart';
+import 'package:niman/src/shelf/shelf_book_where.dart';
 
 final bool _referenceHost = Platform.environment['NIMAN_PERF'] == '1';
 
@@ -104,21 +105,27 @@ void main() {
     final queries = ShelfBookQueries(db);
     for (final order in ShelfBookOrder.values) {
       for (final kind in [null, BookKind.comic]) {
-        await queries.page(order: order, kind: kind);
+        await queries.page(
+          order: order,
+          where: ShelfBookWhere(kind: kind),
+        );
         late ShelfBookPage page;
         final first = await timed(
-          () async => page = await queries.page(order: order, kind: kind),
+          () async => page = await queries.page(
+            order: order,
+            where: ShelfBookWhere(kind: kind),
+          ),
         );
         // Half the shelf on: the cursor of a page that long.
         final half = await queries.page(
           order: order,
-          kind: kind,
+          where: ShelfBookWhere(kind: kind),
           limit: kind == null ? _books : _books ~/ 2,
         );
         final deep = await timed(
           () async => page = await queries.page(
             order: order,
-            kind: kind,
+            where: ShelfBookWhere(kind: kind),
             after: half.next,
           ),
         );

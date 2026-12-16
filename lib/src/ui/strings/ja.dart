@@ -5657,8 +5657,73 @@ final class JapaneseStrings extends Strings {
   @override
   String get shelfReading => '読書中';
   @override
-  String get shelfGridPending =>
-      'ここにライブラリの本が表紙、フィルター、並べ替えとともに並びます。この部分は今後追加されます。';
+  String get shelfAll => 'すべて';
+  @override
+  String get shelfFound => '見つかった本';
+  @override
+  String get shelfUnread => '未読';
+  @override
+  String get shelfRead => '既読';
+  @override
+  String get shelfComics => 'コミック';
+  @override
+  String get shelfKind => '形式';
+  @override
+  String get shelfState => '読書状態';
+  @override
+  String get shelfRating => '評価';
+  @override
+  String get shelfRatingAny => 'すべての評価';
+  @override
+  String get shelfRated => '評価あり';
+  @override
+  String get shelfUnrated => '評価なし';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars つ星以上';
+  @override
+  String shelfStars(int stars) => '5 つ星中 $stars';
+  @override
+  String get shelfWithReview => 'レビューあり';
+  @override
+  String get shelfWithHighlights => 'ハイライトあり';
+  @override
+  String get shelfOrigin => 'カタログ';
+  @override
+  String get shelfOriginAny => 'すべての入手元';
+  @override
+  String get shelfByHand => '手動で追加';
+  @override
+  String get shelfAuthor => '著者';
+  @override
+  String get shelfAuthorAny => 'すべての著者';
+  @override
+  String get shelfSeries => 'シリーズ';
+  @override
+  String get shelfSeriesAny => 'すべてのシリーズ';
+  @override
+  String get shelfFindName => '名前を探す';
+  @override
+  String get shelfSearch => '本を検索';
+  @override
+  String get shelfSearchHint => 'タイトルまたは著者';
+  @override
+  String get shelfSort => '並べ替え';
+  @override
+  String get shelfSortLastRead => '最後に読んだ日';
+  @override
+  String get shelfSortTitle => 'タイトル';
+  @override
+  String get shelfSortAdded => '追加日';
+  @override
+  String get shelfFilters => 'フィルター';
+  @override
+  String get shelfClearFilters => 'フィルターを解除';
+  @override
+  String get shelfNoBooks => 'まだ本がありません。ライブラリの EPUB、PDF、コミックがここに表示されます。';
+  @override
+  String get shelfNoMatch => '条件に合う本はありません。';
+  @override
+  String get shelfLoadFailed => '本を読み込めませんでした。';
   @override
   String get catalogStorageFull => 'デバイスの空き容量がありません。';
   @override

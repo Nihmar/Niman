@@ -6220,9 +6220,75 @@ final class CatalanStrings extends Strings {
   @override
   String get shelfReading => 'Llegint';
   @override
-  String get shelfGridPending =>
-      'Aquí hi haurà els llibres de la biblioteca, amb portades, filtres i '
-      "ordenació. Aquesta part encara ha d'arribar.";
+  String get shelfAll => 'Tots';
+  @override
+  String get shelfFound => 'Trobats';
+  @override
+  String get shelfUnread => 'No llegits';
+  @override
+  String get shelfRead => 'Llegits';
+  @override
+  String get shelfComics => 'Còmics';
+  @override
+  String get shelfKind => 'Format';
+  @override
+  String get shelfState => 'Estat de lectura';
+  @override
+  String get shelfRating => 'Valoració';
+  @override
+  String get shelfRatingAny => 'Qualsevol valoració';
+  @override
+  String get shelfRated => 'Valorats';
+  @override
+  String get shelfUnrated => 'Sense valoració';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars estrelles o més';
+  @override
+  String shelfStars(int stars) => '$stars de 5 estrelles';
+  @override
+  String get shelfWithReview => 'Amb ressenya';
+  @override
+  String get shelfWithHighlights => 'Amb ressaltats';
+  @override
+  String get shelfOrigin => 'Catàleg';
+  @override
+  String get shelfOriginAny => 'Qualsevol origen';
+  @override
+  String get shelfByHand => 'Afegits a mà';
+  @override
+  String get shelfAuthor => 'Autor';
+  @override
+  String get shelfAuthorAny => 'Qualsevol autor';
+  @override
+  String get shelfSeries => 'Sèrie';
+  @override
+  String get shelfSeriesAny => 'Qualsevol sèrie';
+  @override
+  String get shelfFindName => 'Cerca un nom';
+  @override
+  String get shelfSearch => 'Cerca entre els llibres';
+  @override
+  String get shelfSearchHint => 'Títol o autor';
+  @override
+  String get shelfSort => 'Ordena per';
+  @override
+  String get shelfSortLastRead => 'Última lectura';
+  @override
+  String get shelfSortTitle => 'Títol';
+  @override
+  String get shelfSortAdded => "Data d'addició";
+  @override
+  String get shelfFilters => 'Filtres';
+  @override
+  String get shelfClearFilters => 'Treu els filtres';
+  @override
+  String get shelfNoBooks =>
+      'Encara no hi ha cap llibre. Aquí apareixen els EPUB, els PDF i els '
+      'còmics de la biblioteca.';
+  @override
+  String get shelfNoMatch => 'Cap llibre coincideix amb aquests filtres.';
+  @override
+  String get shelfLoadFailed => "No s'han pogut llegir els llibres.";
   @override
   String get catalogStorageFull => 'No queda espai en aquest dispositiu.';
   @override

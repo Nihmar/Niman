@@ -6058,9 +6058,75 @@ final class EstonianStrings extends Strings {
   @override
   String get shelfReading => 'Pooleli';
   @override
-  String get shelfGridPending =>
-      'Siia tulevad raamatukogu raamatud koos kaante, filtrite ja '
-      'sortimisega. See osa on alles tulemas.';
+  String get shelfAll => 'Kõik';
+  @override
+  String get shelfFound => 'Leitud';
+  @override
+  String get shelfUnread => 'Lugemata';
+  @override
+  String get shelfRead => 'Loetud';
+  @override
+  String get shelfComics => 'Koomiksid';
+  @override
+  String get shelfKind => 'Vorming';
+  @override
+  String get shelfState => 'Lugemisolek';
+  @override
+  String get shelfRating => 'Hinnang';
+  @override
+  String get shelfRatingAny => 'Mis tahes hinnang';
+  @override
+  String get shelfRated => 'Hinnatud';
+  @override
+  String get shelfUnrated => 'Hindamata';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars tärni või rohkem';
+  @override
+  String shelfStars(int stars) => '$stars tärni 5-st';
+  @override
+  String get shelfWithReview => 'Arvustusega';
+  @override
+  String get shelfWithHighlights => 'Esiletõstetega';
+  @override
+  String get shelfOrigin => 'Kataloog';
+  @override
+  String get shelfOriginAny => 'Mis tahes päritolu';
+  @override
+  String get shelfByHand => 'Käsitsi lisatud';
+  @override
+  String get shelfAuthor => 'Autor';
+  @override
+  String get shelfAuthorAny => 'Mis tahes autor';
+  @override
+  String get shelfSeries => 'Sari';
+  @override
+  String get shelfSeriesAny => 'Mis tahes sari';
+  @override
+  String get shelfFindName => 'Otsi nime';
+  @override
+  String get shelfSearch => 'Otsi raamatutest';
+  @override
+  String get shelfSearchHint => 'Pealkiri või autor';
+  @override
+  String get shelfSort => 'Sorteeri järgi';
+  @override
+  String get shelfSortLastRead => 'Viimati loetud';
+  @override
+  String get shelfSortTitle => 'Pealkiri';
+  @override
+  String get shelfSortAdded => 'Lisamise kuupäev';
+  @override
+  String get shelfFilters => 'Filtrid';
+  @override
+  String get shelfClearFilters => 'Tühista filtrid';
+  @override
+  String get shelfNoBooks =>
+      'Raamatuid veel pole. Siin kuvatakse raamatukogu EPUB-id, PDF-id ja '
+      'koomiksid.';
+  @override
+  String get shelfNoMatch => 'Ükski raamat neile filtritele ei vasta.';
+  @override
+  String get shelfLoadFailed => 'Raamatuid ei õnnestunud lugeda.';
   @override
   String get catalogStorageFull => 'Seadmes pole enam ruumi.';
   @override

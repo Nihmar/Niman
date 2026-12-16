@@ -124,6 +124,10 @@ final class ShellPhoneChrome {
       valueListenable: nav.tabListenable,
       builder: (context, tab, _) => Scaffold(
         appBar: AppBar(
+          // The Shelf's page has its own title row, with its search in it
+          // (#1523): the bar is there for the status bar alone, and for the
+          // way back of a hidden tab.
+          toolbarHeight: tab == ShellTab.shelf && nav.shown(tab) ? 0 : null,
           // A hidden tab opened anyway is a page, not a tab (#536): back
           // instead of a bar with nothing to select.
           leading: nav.shown(tab)
@@ -132,7 +136,7 @@ final class ShellPhoneChrome {
                   key: const Key('hidden-tab-back'),
                   onPressed: onLeaveHiddenTab,
                 ),
-          title: Text(_tabTitle),
+          title: tab == ShellTab.shelf ? null : Text(_tabTitle),
           actions: switch (tab) {
             ShellTab.files => _filesAppBarActions(shellContext, controller),
             // The palette is not the library's search (#206): its own

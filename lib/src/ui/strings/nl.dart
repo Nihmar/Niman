@@ -6200,9 +6200,75 @@ final class DutchStrings extends Strings {
   @override
   String get shelfReading => 'Aan het lezen';
   @override
-  String get shelfGridPending =>
-      'Hier komen de boeken van de bibliotheek, met omslagen, filters en '
-      'sortering. Dat deel komt nog.';
+  String get shelfAll => 'Alles';
+  @override
+  String get shelfFound => 'Gevonden';
+  @override
+  String get shelfUnread => 'Ongelezen';
+  @override
+  String get shelfRead => 'Gelezen';
+  @override
+  String get shelfComics => 'Strips';
+  @override
+  String get shelfKind => 'Formaat';
+  @override
+  String get shelfState => 'Leesstatus';
+  @override
+  String get shelfRating => 'Beoordeling';
+  @override
+  String get shelfRatingAny => 'Elke beoordeling';
+  @override
+  String get shelfRated => 'Beoordeeld';
+  @override
+  String get shelfUnrated => 'Niet beoordeeld';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars sterren of meer';
+  @override
+  String shelfStars(int stars) => '$stars van de 5 sterren';
+  @override
+  String get shelfWithReview => 'Met recensie';
+  @override
+  String get shelfWithHighlights => 'Met markeringen';
+  @override
+  String get shelfOrigin => 'Catalogus';
+  @override
+  String get shelfOriginAny => 'Elke herkomst';
+  @override
+  String get shelfByHand => 'Handmatig toegevoegd';
+  @override
+  String get shelfAuthor => 'Auteur';
+  @override
+  String get shelfAuthorAny => 'Elke auteur';
+  @override
+  String get shelfSeries => 'Reeks';
+  @override
+  String get shelfSeriesAny => 'Elke reeks';
+  @override
+  String get shelfFindName => 'Een naam zoeken';
+  @override
+  String get shelfSearch => 'In de boeken zoeken';
+  @override
+  String get shelfSearchHint => 'Titel of auteur';
+  @override
+  String get shelfSort => 'Sorteren op';
+  @override
+  String get shelfSortLastRead => 'Laatst gelezen';
+  @override
+  String get shelfSortTitle => 'Titel';
+  @override
+  String get shelfSortAdded => 'Datum toegevoegd';
+  @override
+  String get shelfFilters => 'Filters';
+  @override
+  String get shelfClearFilters => 'Filters wissen';
+  @override
+  String get shelfNoBooks =>
+      "Nog geen boeken. De EPUB's, pdf's en strips van de bibliotheek "
+      'verschijnen hier.';
+  @override
+  String get shelfNoMatch => 'Geen enkel boek komt overeen met deze filters.';
+  @override
+  String get shelfLoadFailed => 'De boeken konden niet worden gelezen.';
   @override
   String get catalogStorageFull => 'Er is geen ruimte meer op dit apparaat.';
   @override

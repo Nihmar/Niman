@@ -6174,9 +6174,75 @@ final class AlbanianStrings extends Strings {
   @override
   String get shelfReading => 'Duke lexuar';
   @override
-  String get shelfGridPending =>
-      'Këtu do të dalin librat e bibliotekës, me kapakë, filtra dhe renditje. '
-      'Kjo pjesë do të vijë më vonë.';
+  String get shelfAll => 'Të gjitha';
+  @override
+  String get shelfFound => 'Të gjetura';
+  @override
+  String get shelfUnread => 'Të palexuara';
+  @override
+  String get shelfRead => 'Të lexuara';
+  @override
+  String get shelfComics => 'Komiksa';
+  @override
+  String get shelfKind => 'Formati';
+  @override
+  String get shelfState => 'Gjendja e leximit';
+  @override
+  String get shelfRating => 'Vlerësimi';
+  @override
+  String get shelfRatingAny => 'Çdo vlerësim';
+  @override
+  String get shelfRated => 'Të vlerësuara';
+  @override
+  String get shelfUnrated => 'Pa vlerësim';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars yje ose më shumë';
+  @override
+  String shelfStars(int stars) => '$stars nga 5 yje';
+  @override
+  String get shelfWithReview => 'Me recension';
+  @override
+  String get shelfWithHighlights => 'Me theksime';
+  @override
+  String get shelfOrigin => 'Katalogu';
+  @override
+  String get shelfOriginAny => 'Çdo burim';
+  @override
+  String get shelfByHand => 'Shtuar me dorë';
+  @override
+  String get shelfAuthor => 'Autori';
+  @override
+  String get shelfAuthorAny => 'Çdo autor';
+  @override
+  String get shelfSeries => 'Seria';
+  @override
+  String get shelfSeriesAny => 'Çdo seri';
+  @override
+  String get shelfFindName => 'Gjej një emër';
+  @override
+  String get shelfSearch => 'Kërko te librat';
+  @override
+  String get shelfSearchHint => 'Titulli ose autori';
+  @override
+  String get shelfSort => 'Rendit sipas';
+  @override
+  String get shelfSortLastRead => 'Leximi i fundit';
+  @override
+  String get shelfSortTitle => 'Titulli';
+  @override
+  String get shelfSortAdded => 'Data e shtimit';
+  @override
+  String get shelfFilters => 'Filtrat';
+  @override
+  String get shelfClearFilters => 'Pastro filtrat';
+  @override
+  String get shelfNoBooks =>
+      'Ende pa libra. EPUB-et, PDF-të dhe komiksat e bibliotekës shfaqen '
+      'këtu.';
+  @override
+  String get shelfNoMatch => 'Asnjë libër nuk përputhet me këta filtra.';
+  @override
+  String get shelfLoadFailed => 'Librat nuk u lexuan dot.';
   @override
   String get catalogStorageFull => 'Në pajisje nuk ka më vend.';
   @override

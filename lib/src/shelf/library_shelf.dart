@@ -5,12 +5,18 @@ library;
 
 import 'dart:async';
 
-import 'package:drift/drift.dart';
 import 'package:niman/src/core/file_holds.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/shelf_books_table.dart';
+import 'package:niman/src/opds/download/book_origins.dart';
+import 'package:niman/src/reading/reading_positions.dart';
+import 'package:niman/src/reading/reading_progress.dart';
 import 'package:niman/src/shelf/book_file_reader.dart';
 import 'package:niman/src/shelf/covers/book_covers.dart';
+import 'package:niman/src/shelf/grid/library_shelf_grid.dart';
+import 'package:niman/src/shelf/grid/shelf_grid_source.dart';
+import 'package:niman/src/shelf/shelf_book_order.dart';
 import 'package:niman/src/shelf/shelf_book_queries.dart';
 import 'package:niman/src/shelf/shelf_book_queue.dart';
 import 'package:niman/src/shelf/shelf_book_store.dart';
@@ -20,7 +26,7 @@ import 'package:niman/src/shelf/shelf_timer.dart';
 /// for the index to wait for it before it closes, and the signal of its
 /// writes.
 typedef ShelfIndex = ({
-  GeneratedDatabase index,
+  IndexDatabase index,
   ShelfBookWrites beside,
   Stream<void> changes,
 });
@@ -52,6 +58,7 @@ final class LibraryShelf {
     this.coalesce = const Duration(milliseconds: 250),
   }) : covers = covers ?? BookCovers(root: root, holds: holds) {
     queries = ShelfBookQueries(_db);
+    _grid = LibraryShelfGrid(root: root, db: _db);
     _queue = ShelfBookQueue(
       store: ShelfBookStore(_db),
       beside: _beside,
@@ -61,10 +68,16 @@ final class LibraryShelf {
       onWritten: _announce,
       timer: _timer,
     );
-    _index = indexChanges.listen((_) {
-      _queue.changed();
-      _announce();
-    });
+    _changed = [
+      indexChanges.listen((_) {
+        _queue.changed();
+        _factsChanged();
+      }),
+      BookOrigins.changes.listen((changed) {
+        if (changed == root) _factsChanged();
+      }),
+    ];
+    ReadingProgress.written.addListener(_factsChanged);
   }
 
   /// The library's absolute path.
@@ -79,14 +92,20 @@ final class LibraryShelf {
   /// for them.
   late final ShelfBookQueries queries;
 
+  /// What the Shelf's grid asks for (#1523): as [queries], once [want] has
+  /// completed.
+  ShelfGridSource get grid => _grid;
+
   /// The books' covers, made when one is asked for and kept on the device.
   final BookCovers covers;
 
-  final GeneratedDatabase _db;
+  final IndexDatabase _db;
   final ShelfBookWrites _beside;
   final ShelfTimer _timer;
   late final ShelfBookQueue _queue;
-  late final StreamSubscription<void> _index;
+  late final List<StreamSubscription<Object?>> _changed;
+  StreamSubscription<Set<String>>? _sync;
+  late final LibraryShelfGrid _grid;
   final StreamController<void> _changes = StreamController<void>.broadcast();
   Future<void>? _wanting;
   Timer? _announcing;
@@ -94,9 +113,9 @@ final class LibraryShelf {
 
   static const AppLogger _log = AppLogger(name: 'shelf');
 
-  /// Fires when the books' rows may have changed: a book was read, one was
-  /// added, moved or removed. One signal for a run of them; the Shelf asks
-  /// [queries] again.
+  /// Fires when the books may have changed: one was read for its details,
+  /// added, moved or removed, or what its reader made of it changed. One
+  /// signal for a run of them; the Shelf asks [queries] and [grid] again.
   Stream<void> get changes => _changes.stream;
 
   /// Whether the library is closed and the Shelf with it.
@@ -121,6 +140,36 @@ final class LibraryShelf {
     if (!_disposed) _queue.want();
   }
 
+  /// Follows [changes], the library-relative paths the sync wrote here: a
+  /// place read on another device, or where a book came from, is no note and
+  /// no change of the index.
+  void followSync(Stream<Set<String>> changes) {
+    if (_disposed) return;
+    unawaited(_sync?.cancel());
+    _sync = changes.listen((paths) {
+      if (paths.contains(ReadingPositions.filePath) ||
+          paths.contains(BookOrigins.filePath)) {
+        _factsChanged();
+      }
+    });
+  }
+
+  /// What is said of the books changed: the grid reads it again when asked.
+  void _factsChanged() {
+    _grid.forget();
+    _announce();
+  }
+
+  /// Whether the library has a book. It starts no reading: this is asked of a
+  /// library whose Shelf nobody may ever open.
+  Future<bool> hasBooks() async {
+    await _beside(() => ensureShelfBooks(_db));
+    return (await queries.page(
+      order: ShelfBookOrder.title,
+      limit: 1,
+    )).books.isNotEmpty;
+  }
+
   void _announce() {
     // Before the Shelf asks there is nothing for it to look at again.
     if (_disposed || _wanting == null || _announcing != null) return;
@@ -138,7 +187,11 @@ final class LibraryShelf {
     _disposed = true;
     _queue.stop();
     covers.close();
-    unawaited(_index.cancel());
+    ReadingProgress.written.removeListener(_factsChanged);
+    for (final subscription in _changed) {
+      unawaited(subscription.cancel());
+    }
+    unawaited(_sync?.cancel());
     _announcing?.cancel();
     _announcing = null;
     unawaited(_changes.close());

@@ -13,6 +13,7 @@ import 'package:niman/src/core/name_sort_key.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/shelf/covers/book_covers.dart';
 import 'package:niman/src/shelf/library_shelf.dart';
+import 'package:niman/src/ui/shelf/grid/shelf_book_tile.dart';
 import 'package:niman/src/ui/shelf/shelf_library_books.dart';
 import 'package:niman/src/ui/shelf/shelf_view.dart';
 import 'package:path/path.dart' as p;
@@ -88,7 +89,9 @@ void main() {
     }
   }
 
-  testWidgets('a book being read gets its title and its cover', (tester) async {
+  testWidgets('a book of the grid gets its title and its cover', (
+    tester,
+  ) async {
     await open(tester);
     await tester.runAsync(() => addBook(db, 'zeno.epub', 'Zeno Cosini'));
     final shelf = fx.session.shelf = shelfOf(db);
@@ -97,18 +100,13 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          body: ShelfView(
-            session: fx.session,
-            openFile: (_) {},
-            reading: (_) async => [
-              (path: 'zeno.epub', at: DateTime.utc(2026), progress: 0.4),
-            ],
-          ),
+          body: ShelfView(session: fx.session, openFile: (_) {}),
         ),
       ),
     );
-    final card = find.byKey(const Key('shelf-reading-zeno.epub'));
-    Finder inCard(Finder finder) => find.descendant(of: card, matching: finder);
+    final card = find.byKey(const Key('shelf-book-zeno.epub'));
+    final tile = find.ancestor(of: card, matching: find.byType(ShelfBookTile));
+    Finder inCard(Finder finder) => find.descendant(of: tile, matching: finder);
     await until(
       tester,
       () =>
@@ -139,9 +137,15 @@ void main() {
       var told = 0;
       books.addListener(() => told++);
 
+      Future<Map<String, String?>> titles() async {
+        final grid = await books.grid();
+        if (grid == null) return const {};
+        final page = await grid.page();
+        return {for (final i in page.items) i.book.path: i.book.title};
+      }
+
       Future<void> has(String path, String title) async {
-        while ((await books.byPaths(['a.epub', 'b.epub']))[path]?.title !=
-            title) {
+        while ((await titles())[path] != title) {
           await Future<void>.delayed(Duration.zero);
         }
       }
@@ -155,13 +159,13 @@ void main() {
       await pumpEventQueue();
       expect(told, greaterThan(0));
       await has('b.epub', 'In the second');
-      expect((await books.byPaths(['a.epub', 'b.epub'])).keys, ['b.epub']);
+      expect((await titles()).keys, ['b.epub']);
 
       second.dispose();
       fx.session.shelf = null;
       fx.session.bumpTree();
       await pumpEventQueue();
-      expect(await books.byPaths(['a.epub', 'b.epub']), isEmpty);
+      expect(await books.grid(), isNull);
       books.dispose();
     });
   });
