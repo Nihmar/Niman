@@ -2689,6 +2689,16 @@ final class ItalianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Selezionati: $count';
   @override
+  String get treeBoxesTitle => 'Caselle sempre visibili';
+  @override
+  String get treeBoxesSubtitle =>
+      "Una casella in fondo a ogni riga dell'elenco dei file per selezionarla "
+      'con un clic; aprire una nota mantiene la selezione. Solo sul computer.';
+  @override
+  String get selectRowAction => 'Seleziona';
+  @override
+  String get selectionCloseTooltip => 'Chiudi la selezione';
+  @override
   String get deletedMessage => 'Eliminato';
   @override
   String deleteForeverConfirm(String name) =>

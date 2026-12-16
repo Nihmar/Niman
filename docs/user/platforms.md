@@ -598,6 +598,29 @@ top of the sort menu, walks up one folder with the system Back, and
 opens the row sheet on a long press — renaming stays the dialog there,
 as it does in the tree.
 
+## Selecting several rows
+
+The touch selection (#1549, see [organization](organization.md#the-tree))
+ships on every platform; the shape adapts to the surface. On an Android or
+iOS phone the bars take the places of the Files app bar and of the bottom
+navigation, at their heights, and the **+** button leaves. On a tablet, and on
+any window wide enough for the tree beside the note, there is no bottom
+navigation: the header and the action bar lie over the tree's header and
+footer, so the rows keep their places. A desktop starts it from the row's
+right-click menu — **Select**, first — beside its own marking by `Shift`+click,
+`Space` and the arrows, and a touch screen on a desktop uses the same entry;
+there the bar carries the count too, the desktop's tree having no header.
+
+- **Android:** the system's Back, and the gesture that stands for it, leave
+  the selection before they do anything else.
+- **iOS:** there is no system Back button; the close button in the header
+  leaves the selection.
+- **Linux, Windows, macOS:** `Esc` lets the marks go, as it does for the
+  desktop's own marks. **Settings → Appearance → Checkboxes always visible**
+  is theirs only (see [organization](organization.md#the-tree)): a phone and a
+  tablet do not offer it, they have the selection, and its boxes come when it
+  starts.
+
 ## Window size
 
 The Linux and Windows window cannot be made narrower than 600 px — the

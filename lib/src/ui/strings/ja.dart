@@ -2483,6 +2483,15 @@ final class JapaneseStrings extends Strings {
   @override
   String treeMarkedCount(int count) => '選択中: $count';
   @override
+  String get treeBoxesTitle => 'チェックボックスを常に表示';
+  @override
+  String get treeBoxesSubtitle =>
+      'ファイル一覧の各行の右端にチェックボックスを表示し、クリックで選択できます。ノートを開いても選択は残ります。デスクトップのみ。';
+  @override
+  String get selectRowAction => '選択';
+  @override
+  String get selectionCloseTooltip => '選択を閉じる';
+  @override
   String get deletedMessage => '削除しました';
   @override
   String deleteForeverConfirm(String name) => '$name を完全に削除します';

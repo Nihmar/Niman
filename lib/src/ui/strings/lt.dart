@@ -2654,6 +2654,16 @@ final class LithuanianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Pažymėta: $count';
   @override
+  String get treeBoxesTitle => 'Žymimieji langeliai visada matomi';
+  @override
+  String get treeBoxesSubtitle =>
+      'Žymimasis langelis kiekvienos failų sąrašo eilutės gale pažymi ją '
+      'spustelėjus; atidarius užrašą žymės išlieka. Tik kompiuteryje.';
+  @override
+  String get selectRowAction => 'Pažymėti';
+  @override
+  String get selectionCloseTooltip => 'Uždaryti pasirinkimą';
+  @override
   String get deletedMessage => 'Ištrintas';
   @override
   String deleteForeverConfirm(String name) =>

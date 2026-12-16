@@ -2641,6 +2641,16 @@ final class CzechStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Vybráno: $count';
   @override
+  String get treeBoxesTitle => 'Zaškrtávací políčka vždy viditelná';
+  @override
+  String get treeBoxesSubtitle =>
+      'Zaškrtávací políčko na konci každého řádku seznamu souborů ho označí '
+      'kliknutím; otevření poznámky označení zachová. Jen na počítači.';
+  @override
+  String get selectRowAction => 'Vybrat';
+  @override
+  String get selectionCloseTooltip => 'Zavřít výběr';
+  @override
   String get deletedMessage => 'Smazáno';
   @override
   String deleteForeverConfirm(String name) => '$name se trvale smaže';

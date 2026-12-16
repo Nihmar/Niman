@@ -2653,6 +2653,16 @@ final class BelarusianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Выбрана: $count';
   @override
+  String get treeBoxesTitle => 'Сцяжкі заўсёды бачныя';
+  @override
+  String get treeBoxesSubtitle =>
+      'Сцяжок у канцы кожнага радка спісу файлаў дазваляе адзначыць яго '
+      "клікам; адкрыццё нататкі не здымае адзнакі. Толькі на камп'ютары.";
+  @override
+  String get selectRowAction => 'Выбраць';
+  @override
+  String get selectionCloseTooltip => 'Закрыць выбар';
+  @override
   String get deletedMessage => 'Выдалена';
   @override
   String deleteForeverConfirm(String name) => '$name будзе канчаткова выдалена';

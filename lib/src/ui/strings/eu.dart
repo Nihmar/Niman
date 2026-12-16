@@ -2674,6 +2674,17 @@ final class BasqueStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Hautatuta: $count';
   @override
+  String get treeBoxesTitle => 'Laukitxoak beti ikusgai';
+  @override
+  String get treeBoxesSubtitle =>
+      'Fitxategi-zerrendako errenkada bakoitzaren amaierako laukitxoak klik '
+      'batez markatzen du; ohar bat irekitzeak markak mantentzen ditu. '
+      'Ordenagailuan soilik.';
+  @override
+  String get selectRowAction => 'Hautatu';
+  @override
+  String get selectionCloseTooltip => 'Itxi hautapena';
+  @override
   String get deletedMessage => 'Ezabatua';
   @override
   String deleteForeverConfirm(String name) => '$name betirako ezabatuko da';

@@ -2686,6 +2686,16 @@ final class RomanianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Selectate: $count';
   @override
+  String get treeBoxesTitle => 'Casete de selectare mereu vizibile';
+  @override
+  String get treeBoxesSubtitle =>
+      'O casetă la capătul fiecărui rând din lista de fișiere îl bifează cu un '
+      'clic; deschiderea unei notițe păstrează bifele. Doar pe computer.';
+  @override
+  String get selectRowAction => 'Selectează';
+  @override
+  String get selectionCloseTooltip => 'Închide selecția';
+  @override
   String get deletedMessage => 'Șters';
   @override
   String deleteForeverConfirm(String name) => '$name se șterge permanent';

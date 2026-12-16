@@ -367,7 +367,75 @@ each beside itself; a folder is not copied), **Delete** — and `Delete`
 with the cursor on a marked row deletes them all; on any other row it
 deletes that row alone, and the marks let go. Into the trash, one **Undo**
 brings them all back. (A file's own notes stay where they are in that case:
-the question about them is asked for one file at a time.) **Reveal in tree**, in the palette and the View
+the question about them is asked for one file at a time.) The same rows can
+be marked with the selection below, by any hand on any screen.
+
+**Selecting several rows (#1549).** A long press on a row opens its menu, and
+**Select** — the first entry, on a note and on a folder, in the list and in
+the grid — marks that row and starts the selection. A right click opens the
+same menu on a desktop, so a touch screen there starts it too. The pinned
+block's copies of a note are not markable, and their menu has no **Select**:
+select the note's own row.
+
+While it is on:
+
+- **A tap marks or unmarks** a row, and opens nothing; a long press marks it
+  too (it leaves a marked row marked), and does not open the row's menu —
+  the menu's entries are the bar's. Holding a row and moving still drags it,
+  and the marked rows with it (#996). A folder is marked by its row and
+  still unfolds by its arrow; in the grid, where a folder has no arrow, a
+  folder's tile shows a small **Open** arrow in its corner that enters it,
+  and a tap on the tile marks it. Unmarking the last row leaves the
+  selection.
+- Every row shows a check box at its right end (`check_box` marked, the
+  outline when not) in a slot of its own, so the names do not move but for
+  the room they have; a marked row has the selected background too, and a
+  screen reader hears the row as checked. A pinned note's copy has none.
+- The top bar says **Selected: N** with a close button, in the place and at
+  the height of the Files bar, and the bottom bar — **Export…**, **Move…**,
+  **Pin**/**Unpin**, **Duplicate**, **Delete**, the desktop menu's actions
+  and the same code — takes the place of the navigation bar, at its height.
+  What does not apply to what is marked (nothing to pin among folders, no file
+  to duplicate) is grey where it stands, not left out. The **+** button leaves
+  while the selection is on. On a tablet, or a window wide enough for the
+  tree beside the note, there is no bottom navigation: the header and the
+  bar lie over the tree's own header and over its footer (*New*, sync, trash,
+  sort), at their heights, and a window with no header of its own — a
+  desktop's — has the bar carry the close button and the count as well. In
+  every layout the list does not move under a thumb as the selection starts
+  or ends.
+- An action that is carried out ends the selection; a dialog turned back
+  from — the folder to move into, the format of an export — leaves it where
+  it is.
+- The system's **Back** leaves the selection first, before anything else
+  Back does. So does the close button; the selection also ends when you
+  switch to another tab or destination, and when a note is opened any other
+  way (the search, a link, the palette).
+- The marks are one set for the list and for the grid: switching between
+  them keeps the selection. A mark under a folder you fold **stays** — the
+  count says so — unlike the desktop's own marks above, which a folded
+  folder lets go of. A row deleted or moved away is let go of in both.
+
+**Checkboxes always visible (desktops).** **Settings → Appearance →
+Checkboxes always visible** (off by default, kept on this device) puts a check
+box at the end of every row of the Files list, in a slot of its own, and of
+every tile of the grid. A click on the box marks or unmarks the row; a plain
+click on the row opens the note as ever and **keeps** the marks (with the
+setting off, a plain click lets them go). `Shift`+click, `Space` and
+`Shift`+the arrows mark as before, `Esc` lets the marks go, and so does a
+folder folded over them. A right click on a marked row opens the marked rows'
+menu when several are marked; when one is, it is the row's own menu, and the
+marks stay. The grid's tiles do the same: a box in the corner marks, a right
+click or the menu key on one of several marked tiles opens their menu, and
+`Delete` with the cursor on one of them deletes them all (a click on a box
+brings the cursor to the tile); on any other tile the menu is its own, the
+marks standing, and `Delete` is that tile's alone and lets them go. A mark
+made in the grid under a folder that is folded in the list stays while the
+grid holds the pane, and goes when the list is back, so nothing is deleted out
+of sight. A phone and a tablet do not offer the setting: they have the selection, which shows the same boxes while it is
+on.
+
+**Reveal in tree**, in the palette and the View
 menu, shows the note on screen as the tree's row and gives the tree the
 keyboard; its key is `Ctrl`+`Shift`+`R` (`⇧⌘R` on a Mac) — `Ctrl`+`Shift`+`E`,
 the usual one, is the editor's inline code — and Settings → Keyboard

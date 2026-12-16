@@ -2674,6 +2674,16 @@ final class BulgarianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Избрани: $count';
   @override
+  String get treeBoxesTitle => 'Квадратчета винаги видими';
+  @override
+  String get treeBoxesSubtitle =>
+      'Квадратче в края на всеки ред от списъка с файлове го отбелязва с '
+      'щракване; отварянето на бележка запазва отметките. Само на компютър.';
+  @override
+  String get selectRowAction => 'Избери';
+  @override
+  String get selectionCloseTooltip => 'Затвори избора';
+  @override
   String get deletedMessage => 'Изтрито';
   @override
   String deleteForeverConfirm(String name) =>

@@ -30,6 +30,9 @@ import 'package:niman/src/ui/todo_list_buttons.dart';
 import 'package:niman/src/ui/tour/tour_steps.dart';
 import 'package:niman/src/ui/tour/tour_targets.dart';
 import 'package:niman/src/ui/trash.dart';
+import 'package:niman/src/ui/tree_selection_bar.dart';
+import 'package:niman/src/ui/tree_selection_flow.dart';
+import 'package:niman/src/ui/tree_selection_header.dart';
 
 /// The phone's tab chrome, drawn from the shell's tab state.
 final class ShellPhoneChrome {
@@ -49,6 +52,7 @@ final class ShellPhoneChrome {
     required this.palette,
     required this.journalUi,
     required this.syncActions,
+    required this.selecting,
     required this.workspace,
     required this.openNotesButton,
     required this.sortToggle,
@@ -89,6 +93,10 @@ final class ShellPhoneChrome {
   /// The sync's status button.
   final ShellSyncActions syncActions;
 
+  /// The touch selection (#1549): while it is on, Files' bar says how many
+  /// rows are marked and the bottom bar holds what they can be given.
+  final TreeSelectionFlow selecting;
+
   /// The notes open: Files' bar shows their switcher while there are any.
   final ShellWorkspace workspace;
 
@@ -120,84 +128,113 @@ final class ShellPhoneChrome {
     required List<Widget> bodies,
   }) {
     final shellContext = context;
-    return ValueListenableBuilder<ShellTab>(
-      valueListenable: nav.tabListenable,
-      builder: (context, tab, _) => Scaffold(
-        appBar: AppBar(
-          // The Shelf's page has its own title row, with its search in it
-          // (#1523): the bar is there for the status bar alone, and for the
-          // way back of a hidden tab.
-          toolbarHeight: tab == ShellTab.shelf && nav.shown(tab) ? 0 : null,
-          // A hidden tab opened anyway is a page, not a tab (#536): back
-          // instead of a bar with nothing to select.
-          leading: nav.shown(tab)
-              ? null
-              : BackButton(
-                  key: const Key('hidden-tab-back'),
-                  onPressed: onLeaveHiddenTab,
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        nav.tabListenable,
+        selecting.marks.selectingListenable,
+      ]),
+      builder: (context, _) {
+        final tab = nav.tab;
+        // The selection's bars take the place of the app bar and of the
+        // bottom navigation, at their heights, and the FAB leaves: no row
+        // moves under a thumb as it starts or ends.
+        final picking = selecting.marks.selecting && tab == ShellTab.files;
+        final bottom = picking
+            ? selecting.bar(TreeSelectionBarShape.phone)
+            : tabBar();
+        return Scaffold(
+          appBar: picking
+              ? _selectionAppBar(context)
+              : AppBar(
+                  // The Shelf's page has its own title row, with its search
+                  // in it (#1523): the bar is there for the status bar alone,
+                  // and for the way back of a hidden tab.
+                  toolbarHeight: tab == ShellTab.shelf && nav.shown(tab)
+                      ? 0
+                      : null,
+                  // A hidden tab opened anyway is a page, not a tab (#536):
+                  // back instead of a bar with nothing to select.
+                  leading: nav.shown(tab)
+                      ? null
+                      : BackButton(
+                          key: const Key('hidden-tab-back'),
+                          onPressed: onLeaveHiddenTab,
+                        ),
+                  title: tab == ShellTab.shelf ? null : Text(_tabTitle),
+                  actions: switch (tab) {
+                    ShellTab.files => _filesAppBarActions(
+                      shellContext,
+                      controller,
+                    ),
+                    // The palette is not the library's search (#206): its own
+                    // way in, on the bar of the tab whose results it used to
+                    // sit above.
+                    ShellTab.search => [
+                      IconButton(
+                        key: const Key('search-open-palette'),
+                        tooltip: AppStrings.commandPaletteTitle,
+                        icon: const Icon(Icons.bolt_outlined),
+                        onPressed: () => unawaited(palette.open(context)),
+                      ),
+                    ],
+                    ShellTab.todo => [
+                      TodoAppBarActions(controller: todo, view: todoView),
+                    ],
+                    _ => const [],
+                  },
                 ),
-          title: tab == ShellTab.shelf ? null : Text(_tabTitle),
-          actions: switch (tab) {
-            ShellTab.files => _filesAppBarActions(shellContext, controller),
-            // The palette is not the library's search (#206): its own
-            // way in, on the bar of the tab whose results it used to
-            // sit above.
-            ShellTab.search => [
-              IconButton(
-                key: const Key('search-open-palette'),
-                tooltip: AppStrings.commandPaletteTitle,
-                icon: const Icon(Icons.bolt_outlined),
-                onPressed: () => unawaited(palette.open(context)),
-              ),
-            ],
-            ShellTab.todo => [
-              TodoAppBarActions(controller: todo, view: todoView),
-            ],
-            _ => const [],
+          // Bodies stay mounted once visited (see TabBodyStack): the switch
+          // only flips visibility and fades the incoming body in, instead of
+          // rebuilding two transparency layers mid-animation. The stack itself
+          // stays the direct body child on every tab: wrapping it in anything
+          // conditional (like the FAB scrim was) reparents the whole subtree
+          // and remounts every body, defeating the keep-alive. Only its
+          // currentIndex changes here; [bodies] are the same instances across
+          // a switch, so no body re-inflates.
+          body: fab.measuring(switch (ocrQueue) {
+            final queue? => Column(
+              children: [
+                OcrJobStatus(queue: queue),
+                Expanded(
+                  child: TabBodyStack(
+                    currentIndex: tab.index,
+                    retainLayout: <int>{ShellTab.search.index},
+                    children: bodies,
+                  ),
+                ),
+              ],
+            ),
+            null => TabBodyStack(
+              currentIndex: tab.index,
+              retainLayout: <int>{ShellTab.search.index},
+              children: bodies,
+            ),
+          }),
+          floatingActionButton: picking ? null : _tabFab(shellContext),
+          bottomNavigationBar: switch (controller.sync) {
+            _ when !nav.shown(tab) => null,
+            final sync? when tab == ShellTab.files => Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SyncProgressStrip(sync: sync),
+                bottom,
+              ],
+            ),
+            _ => bottom,
           },
-        ),
-        // Bodies stay mounted once visited (see TabBodyStack): the switch
-        // only flips visibility and fades the incoming body in, instead of
-        // rebuilding two transparency layers mid-animation. The stack itself
-        // stays the direct body child on every tab: wrapping it in anything
-        // conditional (like the FAB scrim was) reparents the whole subtree
-        // and remounts every body, defeating the keep-alive. Only its
-        // currentIndex changes here; [bodies] are the same instances across
-        // a switch, so no body re-inflates.
-        body: fab.measuring(switch (ocrQueue) {
-          final queue? => Column(
-            children: [
-              OcrJobStatus(queue: queue),
-              Expanded(
-                child: TabBodyStack(
-                  currentIndex: tab.index,
-                  retainLayout: <int>{ShellTab.search.index},
-                  children: bodies,
-                ),
-              ),
-            ],
-          ),
-          null => TabBodyStack(
-            currentIndex: tab.index,
-            retainLayout: <int>{ShellTab.search.index},
-            children: bodies,
-          ),
-        }),
-        floatingActionButton: _tabFab(shellContext),
-        bottomNavigationBar: switch (controller.sync) {
-          _ when !nav.shown(tab) => null,
-          final sync? when tab == ShellTab.files => Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SyncProgressStrip(sync: sync),
-              tabBar(),
-            ],
-          ),
-          _ => tabBar(),
-        },
-      ),
+        );
+      },
     );
   }
+
+  /// Files' app bar while the selection is on (#1549): the close button and
+  /// the count, in the bar's own place and height.
+  AppBar _selectionAppBar(BuildContext context) => AppBar(
+    key: const Key('selection-app-bar'),
+    backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
+    leading: TreeSelectionClose(marks: selecting.marks),
+    title: TreeSelectionCount(marks: selecting.marks),
+  );
 
   /// The app bar's title on each tab: the tab's own name, matching the
   /// label under the icon that got you there. The Files tab used to say

@@ -2674,6 +2674,17 @@ final class AlbanianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Të zgjedhura: $count';
   @override
+  String get treeBoxesTitle => 'Kutitë e zgjedhjes gjithmonë të dukshme';
+  @override
+  String get treeBoxesSubtitle =>
+      'Një kuti zgjedhjeje në fund të çdo rreshti të listës së skedarëve e '
+      'shënon me një klik; hapja e një shënimi i ruan shenjat. Vetëm në '
+      'kompjuter.';
+  @override
+  String get selectRowAction => 'Zgjidh';
+  @override
+  String get selectionCloseTooltip => 'Mbyll përzgjedhjen';
+  @override
   String get deletedMessage => 'U fshi';
   @override
   String deleteForeverConfirm(String name) =>

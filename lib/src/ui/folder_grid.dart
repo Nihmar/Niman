@@ -26,14 +26,15 @@ import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ocr/ocr_queue.dart';
 import 'package:niman/src/ui/folder_crumbs.dart';
+import 'package:niman/src/ui/folder_grid_empty.dart';
+import 'package:niman/src/ui/folder_grid_marked.dart';
 import 'package:niman/src/ui/folder_grid_tile.dart';
 import 'package:niman/src/ui/ocr/ocr_tree_order.dart';
-import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tree.dart' show TreeRename;
 import 'package:niman/src/ui/tree_drag.dart';
 import 'package:niman/src/ui/tree_drag_scroll.dart';
+import 'package:niman/src/ui/tree_marks.dart';
 import 'package:niman/src/ui/tree_rename_field.dart';
-import 'package:path/path.dart' as p;
 
 /// A tile's height, and the least width one takes: the columns follow the
 /// pane's width at roughly these.
@@ -74,8 +75,24 @@ final class FolderGrid extends StatefulWidget {
     this.onDelete,
     this.ocrQueue,
     this.renaming,
+    this.marks,
+    this.onMarkedMenu,
+    this.onDeleteMarked,
     super.key,
   });
+
+  /// The menu of several marked tiles (#712, #1549): a right click or the
+  /// menu key on one of them, with their paths and where it was asked. Null
+  /// leaves every tile to its own menu.
+  final void Function(List<String> paths, Rect anchor)? onMarkedMenu;
+
+  /// Deletes the marked tiles, on `Delete` with the cursor on one of them.
+  final ValueChanged<List<String>>? onDeleteMarked;
+
+  /// The rows marked together (#1549), the tree's own: the grid shows them,
+  /// marks by tap while the selection is on, and carries them in a drag.
+  /// Null leaves every tile unmarkable.
+  final TreeMarks? marks;
 
   /// The session providing the index and the change-event stream.
   final LibrarySession controller;
@@ -180,14 +197,19 @@ final class _FolderGridState extends State<FolderGrid> {
   /// The tile a rename has been revealed for, so it is scrolled to once.
   String? _revealed;
 
+  /// The grid's pane, which the tiles' places are measured from.
+  final GlobalKey _paneKey = GlobalKey();
+
   @override
   void initState() {
     super.initState();
     _focus.addListener(_onFocusChanged);
+    widget.marks?.addListener(_onMarksChanged);
   }
 
   @override
   void dispose() {
+    widget.marks?.removeListener(_onMarksChanged);
     _focus.removeListener(_onFocusChanged);
     _focus.dispose();
     _scroll.dispose();
@@ -197,6 +219,10 @@ final class _FolderGridState extends State<FolderGrid> {
   @override
   void didUpdateWidget(FolderGrid oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (widget.marks != oldWidget.marks) {
+      oldWidget.marks?.removeListener(_onMarksChanged);
+      widget.marks?.addListener(_onMarksChanged);
+    }
     if (widget.controller != oldWidget.controller) {
       _rows = null;
     }
@@ -208,6 +234,11 @@ final class _FolderGridState extends State<FolderGrid> {
   }
 
   void _onFocusChanged() {
+    if (mounted) setState(() {});
+  }
+
+  /// A mark made or let go — here, in the tree or by a bar: the tiles redraw.
+  void _onMarksChanged() {
     if (mounted) setState(() {});
   }
 
@@ -336,7 +367,9 @@ final class _FolderGridState extends State<FolderGrid> {
                     return const Center(child: CircularProgressIndicator());
                   }
                   _current = rows;
-                  if (rows.rows.isEmpty) return _empty(context, rows.folder);
+                  if (rows.rows.isEmpty) {
+                    return FolderGridEmpty(folder: rows.folder);
+                  }
                   return _grid(context, rows);
                 },
               ),
@@ -344,38 +377,6 @@ final class _FolderGridState extends State<FolderGrid> {
           ),
         ),
       ],
-    );
-  }
-
-  /// The invitation an empty folder shows: the folder's name, and how to
-  /// fill it.
-  Widget _empty(BuildContext context, String folder) {
-    final theme = Theme.of(context);
-    final label = folder.isEmpty ? AppStrings.libraryCrumb : p.basename(folder);
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              folder.isEmpty
-                  ? AppStrings.treeEmpty
-                  : AppStrings.folderEmpty(label),
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              AppStrings.folderEmptyHint,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 
@@ -438,6 +439,7 @@ final class _FolderGridState extends State<FolderGrid> {
           ? null
           : (details) => unawaited(background(rows.folder, details)),
       child: Listener(
+        key: _paneKey,
         onPointerDown: (_) {
           if (_keyboardFocus) setState(() => _keyboardFocus = false);
         },
@@ -466,34 +468,102 @@ final class _FolderGridState extends State<FolderGrid> {
     final longPress = widget.onLongPress;
     final secondary = widget.onSecondaryTapDown;
     final middle = widget.onOpenInNewTab;
+    final marks = widget.marks;
+    final selecting = marks?.selecting ?? false;
     return FolderGridTile(
       note: note,
       sidecar: sidecar,
       selected: !note.isDir && note.path == widget.selectedPath,
+      mark: marks != null && marks.showsBoxes
+          ? (
+              marked: marks.contains(note.path),
+              // A click on the box is a click in the pane: the cursor comes
+              // to the tile, and `Delete` and the menu key act from it.
+              onToggle: () {
+                setState(() {
+                  _focusIndex = index;
+                  _keyboardFocus = false;
+                });
+                _focus.requestFocus();
+                marks.toggle(note.path);
+              },
+            )
+          : null,
+      dragPaths: marks?.dragPaths(note.path),
+      // A tap marks in the selection; the folder is entered by its corner.
+      onOpenFolder: selecting ? () => _open(note, index) : null,
       focused: _keyboardFocus && _focus.hasPrimaryFocus && _focusIndex == index,
       sort: widget.sort,
       ocrQueue: widget.ocrQueue,
       onTap: () {
-        setState(() {
-          _focusIndex = index;
-          _keyboardFocus = false;
-        });
-        // A folder takes the keyboard for the walk; a note opens for
-        // writing and the shell gives the caret to it (#727), so taking
-        // the keys here would leave the note unable to be typed into.
-        if (note.isDir) _focus.requestFocus();
-        widget.onOpen(note);
+        if (selecting) {
+          marks!.toggle(note.path);
+          return;
+        }
+        // A plain tap lets the desktop's marks go, as the tree's does,
+        // unless the boxes are shown (#1549).
+        if (marks != null && !marks.showsBoxes) marks.clear();
+        _open(note, index);
       },
-      onLongPress: longPress == null
+      onLongPress: selecting
+          ? (_) => marks!.mark(note.path)
+          : longPress == null
           ? null
           : (anchor) => longPress(note, anchor),
       onSecondaryTapDown: secondary == null
           ? null
-          : (details) => secondary(note, details),
+          : (details) => _marked.secondaryTap(note, details, secondary),
       onMiddleClick: middle == null ? null : () => middle(note),
       onMove: widget.onMove,
       renaming: widget.renaming?.path == note.path,
     );
+  }
+
+  /// What several marked tiles ask of a menu and of `Delete`.
+  FolderGridMarked get _marked => FolderGridMarked(
+    marks: widget.marks,
+    onMarkedMenu: widget.onMarkedMenu,
+    onDeleteMarked: widget.onDeleteMarked,
+    onMenu: widget.onLongPress,
+    onDelete: widget.onDelete,
+  );
+
+  /// The menu key and `Shift`+`F10` on the focused tile, anchored at the
+  /// tile (#1072).
+  KeyEventResult _openMenu(_GridRows rows) {
+    final index = _focusIndex;
+    final box = _paneKey.currentContext?.findRenderObject();
+    if (index == null ||
+        index < 0 ||
+        index >= rows.rows.length ||
+        box is! RenderBox ||
+        !box.attached) {
+      return KeyEventResult.ignored;
+    }
+    final width = _tileWidth(box.size.width, _columns);
+    final scrolled = _scroll.hasClients ? _scroll.offset : 0.0;
+    final at = Offset(
+      _padding + (index % _columns) * (width + _gap),
+      _padding + (index ~/ _columns) * (_tileHeight + _gap) - scrolled,
+    );
+    final opened = _marked.menu(
+      rows.rows[index].$1,
+      box.localToGlobal(at) & Size(width, _tileHeight),
+    );
+    return opened ? KeyEventResult.handled : KeyEventResult.ignored;
+  }
+
+  /// Opens [note], the tile at [index]: a folder is entered, a note opens.
+  void _open(Note note, int index) {
+    setState(() {
+      _focusIndex = index;
+      _keyboardFocus = false;
+    });
+    // A folder takes the keyboard for the walk; a note opens for writing and
+    // the shell gives the caret to it (#727), so taking the keys here would
+    // leave the note unable to be typed into.
+    if (note.isDir) _focus.requestFocus();
+    widget.onOpen(note);
   }
 
   /// The rename field over the tile at [index]: at least 220 px wide,
@@ -569,6 +639,23 @@ final class _FolderGridState extends State<FolderGrid> {
     }
     final key = event.logicalKey;
     final keys = HardwareKeyboard.instance;
+    // `Esc` lets the marks go, as it does in the tree.
+    final marks = widget.marks;
+    if (key == LogicalKeyboardKey.escape && marks != null && marks.isNotEmpty) {
+      marks.clear();
+      return KeyEventResult.handled;
+    }
+    // The menu key and `Shift`+`F10` open the focused tile's menu, as the
+    // tree's do (#1072).
+    final current = _current;
+    if (current != null &&
+        !keys.isControlPressed &&
+        !keys.isAltPressed &&
+        !keys.isMetaPressed &&
+        (key == LogicalKeyboardKey.contextMenu ||
+            (key == LogicalKeyboardKey.f10 && keys.isShiftPressed))) {
+      return _openMenu(current);
+    }
     // Alt+Up is the pane's own way up (#727) — the one modified key the
     // walk keeps.
     if (key == LogicalKeyboardKey.arrowUp && keys.isAltPressed) return _up();
@@ -621,7 +708,7 @@ final class _FolderGridState extends State<FolderGrid> {
     } else if (key == LogicalKeyboardKey.delete) {
       final path = _focusedPath(rows);
       if (path == null) return KeyEventResult.ignored;
-      widget.onDelete?.call(path);
+      _marked.delete(path);
       return KeyEventResult.handled;
     } else {
       return KeyEventResult.ignored;

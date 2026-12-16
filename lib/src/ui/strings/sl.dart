@@ -2648,6 +2648,16 @@ final class SlovenianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Izbrano: $count';
   @override
+  String get treeBoxesTitle => 'Potrditvena polja vedno vidna';
+  @override
+  String get treeBoxesSubtitle =>
+      'Potrditveno polje na koncu vsake vrstice seznama datotek jo označi s '
+      'klikom; odprtje zapiska ohrani oznake. Samo v računalniku.';
+  @override
+  String get selectRowAction => 'Izberi';
+  @override
+  String get selectionCloseTooltip => 'Zapri izbiro';
+  @override
   String get deletedMessage => 'Izbrisano';
   @override
   String deleteForeverConfirm(String name) => '$name se trajno izbriše';

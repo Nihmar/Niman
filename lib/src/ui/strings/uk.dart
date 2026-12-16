@@ -2653,6 +2653,16 @@ final class UkrainianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Вибрано: $count';
   @override
+  String get treeBoxesTitle => 'Прапорці завжди видимі';
+  @override
+  String get treeBoxesSubtitle =>
+      'Прапорець у кінці кожного рядка списку файлів позначає його кліком; '
+      "відкриття нотатки зберігає позначки. Лише на комп'ютері.";
+  @override
+  String get selectRowAction => 'Вибрати';
+  @override
+  String get selectionCloseTooltip => 'Закрити вибір';
+  @override
   String get deletedMessage => 'Видалено';
   @override
   String deleteForeverConfirm(String name) => '$name буде остаточно видалено';

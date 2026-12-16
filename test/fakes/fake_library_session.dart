@@ -728,6 +728,15 @@ final class FakeLibrarySession
   }
 
   @override
+  Future<bool> get treeBoxes async => _config.treeBoxes;
+
+  @override
+  Future<void> setTreeBoxes({required bool enabled}) async {
+    _config = _config.copyWith(treeBoxes: enabled);
+    _bump();
+  }
+
+  @override
   Future<double> get treeWidth async => _config.treeWidth;
 
   @override
@@ -2012,8 +2021,19 @@ final class FakeLibrarySession
     final newRel = resolvePath(targetParent, target);
     _repath(path, newRel);
     _bump();
+    // The index has the move and the caller does not know yet: the tree has
+    // read it, and the screen it was asked from may be gone.
+    final held = movesHeldAfter[path];
+    if (held != null) await held.future;
     return _noteAt(newRel);
   }
+
+  /// A move that [movesHeldAfter] holds returns only once its completer has
+  /// completed — after the index changed and told its listeners.
+  final Map<String, Completer<void>> movesHeldAfter = {};
+
+  /// The same for [delete].
+  final Map<String, Completer<void>> deletesHeldAfter = {};
 
   /// Pins by editing the row's content, exactly as the real ops edit the
   /// file — so a widget test that pins sees the same frontmatter a person
@@ -2050,6 +2070,8 @@ final class FakeLibrarySession
       _removeSubtree(path);
     }
     _bump();
+    final held = deletesHeldAfter[path];
+    if (held != null) await held.future;
   }
 
   @override

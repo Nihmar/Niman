@@ -2628,6 +2628,16 @@ final class EnglishStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Selected: $count';
   @override
+  String get treeBoxesTitle => 'Checkboxes always visible';
+  @override
+  String get treeBoxesSubtitle =>
+      'A checkbox ends every row of the Files list to mark it with a click; '
+      'opening a note keeps the marks. Desktop only.';
+  @override
+  String get selectRowAction => 'Select';
+  @override
+  String get selectionCloseTooltip => 'Close selection';
+  @override
   String get deletedMessage => 'Deleted';
   @override
   String deleteForeverConfirm(String name) =>

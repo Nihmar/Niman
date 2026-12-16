@@ -2676,6 +2676,16 @@ final class GalicianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Seleccionados: $count';
   @override
+  String get treeBoxesTitle => 'Caselas sempre visibles';
+  @override
+  String get treeBoxesSubtitle =>
+      'Unha casela ao final de cada fila da lista de ficheiros márcaa cun '
+      'clic; abrir unha nota mantén as marcas. Só no ordenador.';
+  @override
+  String get selectRowAction => 'Seleccionar';
+  @override
+  String get selectionCloseTooltip => 'Pechar a selección';
+  @override
   String get deletedMessage => 'Borrado';
   @override
   String deleteForeverConfirm(String name) => '$name borraráse permanentemente';

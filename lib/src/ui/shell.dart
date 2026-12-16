@@ -21,7 +21,6 @@ import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/export/pdf_printer.dart';
 import 'package:niman/src/import/html/html_file.dart';
 import 'package:niman/src/library/new_item_folder.dart';
-import 'package:niman/src/library/note_relocation.dart' show linkRewriteBatch;
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ocr/ocr_installation.dart';
 import 'package:niman/src/ocr/ocr_queue.dart';
@@ -48,6 +47,7 @@ import 'package:niman/src/ui/journal/journal_flow.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/kinds/flashcards/review_tab.dart';
 import 'package:niman/src/ui/link_update_dialog.dart';
+import 'package:niman/src/ui/links_progress_notice.dart';
 import 'package:niman/src/ui/mac_menu_bar.dart';
 import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/outside_files.dart';
@@ -62,6 +62,7 @@ import 'package:niman/src/ui/shell_export_flow.dart';
 import 'package:niman/src/ui/shell_fab.dart';
 import 'package:niman/src/ui/shell_features_intro.dart';
 import 'package:niman/src/ui/shell_files_pane.dart';
+import 'package:niman/src/ui/shell_guard.dart';
 import 'package:niman/src/ui/shell_home_widgets.dart';
 import 'package:niman/src/ui/shell_import_flow.dart';
 import 'package:niman/src/ui/shell_inbound_routes.dart';
@@ -112,6 +113,8 @@ import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tour/tour_host.dart';
 import 'package:niman/src/ui/trash.dart';
 import 'package:niman/src/ui/tree_click_clock.dart';
+import 'package:niman/src/ui/tree_marks.dart';
+import 'package:niman/src/ui/tree_selection_flow.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/ui/window_controller.dart';
 import 'package:niman/src/ui/zen_mode.dart';
@@ -257,7 +260,6 @@ final class LibraryShell extends ConsumerStatefulWidget {
 final class _LibraryShellState extends ConsumerState<LibraryShell>
     with WidgetsBindingObserver {
   final ExpandedFolders _expanded = ExpandedFolders();
-  bool _busy = false;
 
   /// What is selected and what shows, and what the note about to open is
   /// asked (#1256): every transition between screens goes through it, and
@@ -642,6 +644,20 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       exportSelection: (context, paths, anchor) =>
           _exportFlow.runSelectionExport(context, paths, anchor: anchor),
     ),
+    _marks,
+  );
+
+  /// The rows marked together, in the list and in the grid (#712, #1549).
+  final TreeMarks _marks = TreeMarks();
+
+  /// The touch selection over them (#1549).
+  late final TreeSelectionFlow _selecting = TreeSelectionFlow(
+    marks: _marks,
+    actions: _markedActions,
+    nav: _nav,
+    selection: _selection,
+    context: () => context,
+    mounted: () => mounted,
   );
 
   /// The tree's and the grid's menus: a row's, the empty space's, and the
@@ -654,6 +670,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     features: () => _features,
     offersOcr: () => _ocr.offers,
     wide: () => _wide,
+    startSelection: _selecting.start,
   );
 
   late final ShellRowActions _rowActions = ShellRowActions(
@@ -665,7 +682,9 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     onLinksRewritten: () {
       if (mounted) _selection.reload();
     },
-    onLinksProgress: _showLinksProgress,
+    onLinksProgress: (done, total) {
+      if (mounted) showLinksProgress(context, done, total);
+    },
     // The links in the tasks follow the move too (#1152).
     taskLinks: TaskLinkRewriter(
       map: _tasks.links,
@@ -1323,6 +1342,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       ..start()
       ..pushStudy();
     _workspaceFollow.attach();
+    _selecting.attach();
     _workspace.unsavedPaths = _unsavedRelPaths;
     widget.controller.librarySettings.features.addListener(
       _tabs.featuresChanged,
@@ -1374,6 +1394,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     _bodies.dispose();
     _treeFocus.dispose();
     _workspaceFollow.detach();
+    _selecting.detach();
     widget.controller.librarySettings.features.removeListener(
       _tabs.featuresChanged,
     );
@@ -1393,6 +1414,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     _immersive.removeListener(_rebuild);
     _immersive.dispose();
     _tabsListenable.dispose();
+    _marks.dispose();
     _selection.dispose();
     _expanded.dispose();
     _workspace.dispose();
@@ -1431,23 +1453,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     _lifecycle.changed(state);
   }
 
-  /// Says how far the rewrite of the links to a note that moved has come
-  /// (#1041), in one snack bar that is replaced as it goes and leaves when it
-  /// is done: a rewrite of a thousand notes runs after the move has returned,
-  /// and would otherwise be unseen. A rewrite of a few notes is over before
-  /// it would be read, and says nothing.
-  void _showLinksProgress(int done, int total) {
-    if (!mounted || total <= linkRewriteBatch) return;
-    final messenger = ScaffoldMessenger.of(context)..clearSnackBars();
-    if (done >= total) return;
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(AppStrings.linksUpdating(done, total)),
-        duration: const Duration(seconds: 30),
-      ),
-    );
-  }
-
   @override
   void didUpdateWidget(covariant LibraryShell oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -1478,26 +1483,12 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     logNextFrame('shell', 'search result open first frame');
   }
 
-  Future<void> _guard(Future<void> Function() action) async {
-    // Pure reentrancy flag (no UI reads it): no setState around it, so a
-    // guarded action rebuilds once for its own state instead of three
-    // times around the transition it animates (issue #4).
-    if (_busy) return;
-    _busy = true;
-    try {
-      await action();
-    } on Object catch (error) {
-      const AppLogger(name: 'shell').error('guarded action failed: $error');
-      if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(AppStrings.shellActionFailed)));
-      }
-      return;
-    } finally {
-      _busy = false;
-    }
-  }
+  late final ShellGuard _guardian = ShellGuard(
+    context: () => context,
+    mounted: () => mounted,
+  );
+
+  Future<void> _guard(Future<void> Function() action) => _guardian.run(action);
 
   /// Annotates a place of a book or a PDF in its companion note, over the
   /// file (#284).
@@ -1648,6 +1639,8 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
           _selection.treeVisible &&
           _files.gridInFolder,
       onBackStep: _files.gridUp,
+      selecting: _marks.selectingListenable,
+      onLeaveSelection: _selecting.end,
       onSwitchLibrary: () => _windows.switchLibrary(context),
       onNewItem: (item) => _treeMenus.newItemInFiles(context, item),
       // The touch way into the palette (#206); the desktop has a key.
@@ -1717,6 +1710,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     palette: _palette,
     journalUi: _journalUi,
     syncActions: _syncActions,
+    selecting: _selecting,
     workspace: _workspace,
     openNotesButton: _openNotes.button,
     sortToggle: _bodies.sortToggle,
@@ -1918,6 +1912,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     menus: _treeMenus,
     rows: _rowActions,
     marked: _markedActions,
+    selecting: _selecting,
     editing: _treeEditing,
     onToggle: _selection.toggleFolder,
     onSelect: _treeOpen.fromPane,

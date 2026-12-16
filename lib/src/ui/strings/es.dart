@@ -2695,6 +2695,16 @@ final class SpanishStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Seleccionados: $count';
   @override
+  String get treeBoxesTitle => 'Casillas siempre visibles';
+  @override
+  String get treeBoxesSubtitle =>
+      'Una casilla al final de cada fila de la lista de archivos la marca con '
+      'un clic; abrir una nota mantiene las marcas. Solo en el ordenador.';
+  @override
+  String get selectRowAction => 'Seleccionar';
+  @override
+  String get selectionCloseTooltip => 'Cerrar la selección';
+  @override
   String get deletedMessage => 'Eliminado';
   @override
   String deleteForeverConfirm(String name) =>

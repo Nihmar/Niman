@@ -2745,6 +2745,17 @@ final class GreekStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Επιλεγμένα: $count';
   @override
+  String get treeBoxesTitle => 'Πλαίσια επιλογής πάντα ορατά';
+  @override
+  String get treeBoxesSubtitle =>
+      'Ένα πλαίσιο επιλογής στο τέλος κάθε γραμμής της λίστας αρχείων την '
+      'επιλέγει με κλικ· το άνοιγμα σημείωσης διατηρεί τις επιλογές. Μόνο σε '
+      'υπολογιστή.';
+  @override
+  String get selectRowAction => 'Επιλογή';
+  @override
+  String get selectionCloseTooltip => 'Κλείσιμο επιλογής';
+  @override
   String get deletedMessage => 'Διαγράφηκε';
   @override
   String deleteForeverConfirm(String name) => 'Το $name θα διαγραφεί μόνιμα';

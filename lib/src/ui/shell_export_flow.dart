@@ -370,17 +370,18 @@ final class ShellExportFlow {
   /// Exports the marked rows of the tree (#1455): the library-relative
   /// [paths], notes and folders, in one zip through the same settings as a
   /// folder's — the format asked (a book is not on offer: a selection has no
-  /// order of its own to read in), where it goes, the progress dialog.
-  Future<void> runSelectionExport(
+  /// order of its own to read in), where it goes, the progress dialog. True
+  /// once it ran, false when a dialog was turned back from (#1549).
+  Future<bool> runSelectionExport(
     BuildContext context,
     List<String> paths, {
     Rect? anchor,
   }) async {
     final root = controller.root;
-    if (root == null || paths.isEmpty) return;
+    if (root == null || paths.isEmpty) return false;
     await guard(saveOpen);
     final engine = systemWebViewPrints ? null : await pdfEngineLookup();
-    if (!context.mounted) return;
+    if (!context.mounted) return false;
     final format = await _chooseExportTreeFormat(
       context,
       library: false,
@@ -388,7 +389,7 @@ final class ShellExportFlow {
       pdfAvailable: systemWebViewPrints || engine != null,
       anchor: anchor,
     );
-    if (format == null || !context.mounted) return;
+    if (format == null || !context.mounted) return false;
     final name = AppStrings.exportSelectionName;
     final destination = await showExportDestinationDialog(
       context,
@@ -402,7 +403,7 @@ final class ShellExportFlow {
         title: AppStrings.convertInto,
       ),
     );
-    if (destination == null || !context.mounted) return;
+    if (destination == null || !context.mounted) return false;
     final target = await _delivery.treeTarget(
       destination,
       name: name,
@@ -413,7 +414,7 @@ final class ShellExportFlow {
         root,
       ),
     );
-    if (target == null || !context.mounted) return;
+    if (target == null || !context.mounted) return false;
     await _runTreeExport(
       context,
       root: root,
@@ -424,6 +425,7 @@ final class ShellExportFlow {
       libraryPath: name,
       paths: paths,
     );
+    return true;
   }
 
   /// Runs the export into [target] behind its progress dialog, and says where

@@ -2727,6 +2727,17 @@ final class FrenchStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Sélectionnés: $count';
   @override
+  String get treeBoxesTitle => 'Cases à cocher toujours visibles';
+  @override
+  String get treeBoxesSubtitle =>
+      'Une case à cocher au bout de chaque ligne de la liste des fichiers la '
+      "marque d'un clic ; ouvrir une note conserve les marques. Sur ordinateur "
+      'seulement.';
+  @override
+  String get selectRowAction => 'Sélectionner';
+  @override
+  String get selectionCloseTooltip => 'Fermer la sélection';
+  @override
   String get deletedMessage => 'Supprimé';
   @override
   String deleteForeverConfirm(String name) =>

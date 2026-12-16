@@ -2646,6 +2646,16 @@ final class SerbianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Изабрано: $count';
   @override
+  String get treeBoxesTitle => 'Поља за потврду увек видљива';
+  @override
+  String get treeBoxesSubtitle =>
+      'Поље за потврду на крају сваког реда листе датотека означава га кликом; '
+      'отварање белешке задржава ознаке. Само на рачунару.';
+  @override
+  String get selectRowAction => 'Изабери';
+  @override
+  String get selectionCloseTooltip => 'Затвори избор';
+  @override
   String get deletedMessage => 'Обрисано';
   @override
   String deleteForeverConfirm(String name) => '$name ће бити трајно обрисано';

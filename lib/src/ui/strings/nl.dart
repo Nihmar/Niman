@@ -2690,6 +2690,17 @@ final class DutchStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Geselecteerd: $count';
   @override
+  String get treeBoxesTitle => 'Selectievakjes altijd zichtbaar';
+  @override
+  String get treeBoxesSubtitle =>
+      'Een selectievakje aan het einde van elke rij van de bestandslijst '
+      'markeert de rij met een klik; een notitie openen laat de markeringen '
+      'staan. Alleen op de computer.';
+  @override
+  String get selectRowAction => 'Selecteren';
+  @override
+  String get selectionCloseTooltip => 'Selectie sluiten';
+  @override
   String get deletedMessage => 'Verwijderd';
   @override
   String deleteForeverConfirm(String name) =>
