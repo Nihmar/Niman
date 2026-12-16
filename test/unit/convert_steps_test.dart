@@ -1,0 +1,370 @@
+// The steps of a run on their real engines (#1548): a library on disk, the
+// files each step makes, where they land, what the index is told, and what a
+// retry runs again.
+import 'dart:io';
+
+import 'package:archive/archive_io.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/convert/convert_choices.dart';
+import 'package:niman/src/convert/convert_env.dart';
+import 'package:niman/src/convert/convert_options.dart';
+import 'package:niman/src/convert/convert_report.dart';
+import 'package:niman/src/convert/convert_runner.dart';
+import 'package:niman/src/convert/convert_sources.dart';
+import 'package:niman/src/convert/convert_spec.dart';
+import 'package:niman/src/convert/convert_steps.dart';
+import 'package:niman/src/convert/note_file_builder.dart';
+import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
+import 'package:niman/src/export/epub_note.dart';
+import 'package:niman/src/export/paper_size.dart';
+import 'package:niman/src/export/pdf_printer.dart';
+import 'package:path/path.dart' as p;
+
+import '../fakes/epub_builder.dart';
+import '../support/unreadable_note.dart';
+
+final class _Prints implements PdfPrinter {
+  new();
+
+  @override
+  Future<bool> get canPrint async => true;
+
+  @override
+  Future<PdfOutcome> print(
+    String htmlPath,
+    String pdfPath, {
+    PdfPaper paper = PdfPaper.a4,
+  }) async {
+    await File(pdfPath).writeAsBytes(<int>[1, 2, 3, 4]);
+    return const PdfPrinted();
+  }
+}
+
+const String _page =
+    '<html><head><title>Page</title></head><body><article><h1>Page</h1>'
+    '<p>Some text of the page.</p></article></body></html>';
+
+void main() {
+  late Directory tmp;
+  late String root;
+  late String outside;
+  late List<String> told;
+  late List<String> saved;
+  late bool dismiss;
+
+  setUp(() async {
+    tmp = await Directory.systemTemp.createTemp('niman_steps_');
+    root = p.join(tmp.path, 'lib');
+    outside = p.join(tmp.path, 'outside');
+    await Directory(p.join(root, 'Trips', 'Deep')).create(recursive: true);
+    await Directory(outside).create();
+    await File(p.join(root, 'a.md')).writeAsString('# A\n');
+    await File(p.join(root, 'Trips', 'b.md')).writeAsString('# B\n');
+    await File(p.join(root, 'Trips', 'Deep', 'c.md')).writeAsString('# C\n');
+    told = [];
+    saved = [];
+    dismiss = false;
+  });
+
+  tearDown(() => tmp.delete(recursive: true));
+
+  ConvertEnv env({String? outsideFolder}) => ConvertEnv(
+    root: root,
+    libraryName: 'Lib',
+    language: 'en',
+    words: (chapter: 'Chapter {n}', opening: 'Opening', contents: 'Contents'),
+    builder: NoteFileBuilder(
+      pdfPrinter: _Prints(),
+      epubExport: exportNoteEpub,
+      language: 'en',
+      paper: PaperSize.a4,
+      kanban: false,
+    ),
+    engine: null,
+    attachments: 'attachments',
+    linkType: LinkType.wikilink,
+    readNote: (path) => File(p.join(root, path)).readAsString(),
+    readNoteBytes: (path) => File(p.join(root, path)).readAsBytes(),
+    wrote: (files) async => told.addAll(files),
+    indexMade: ({required made, required note, attachments}) async {
+      told.add(made);
+    },
+    saveFile:
+        ({
+          required name,
+          required bytes,
+          required mimeType,
+          required dialogTitle,
+          initialDirectory,
+        }) async {
+          if (dismiss) return null;
+          final path = p.join(outside, name);
+          await File(path).writeAsBytes(bytes);
+          saved.add(path);
+          return path;
+        },
+    startFolder: null,
+    outsideFolder: outsideFolder,
+  );
+
+  Future<ConvertReport> run(
+    ConvertChoices choices, {
+    String? outsideFolder,
+    ConvertEnv? with_,
+  }) {
+    final specs = ConvertSpecs.of(
+      choices,
+      root: root,
+      libraryName: 'Lib',
+      selectionName: 'Selection',
+    );
+    final runner = ConvertRunner(
+      ConvertSteps.of(specs, with_ ?? env(outsideFolder: outsideFolder)),
+    );
+    return runner.run();
+  }
+
+  ConvertChoices choices(ConvertSources sources, {bool pdf = false}) =>
+      ConvertChoices.start(sources, pdfAvailable: pdf);
+
+  ConvertSources notes(List<String> paths, {List<String> folders = const []}) =>
+      ConvertSources.fromLibrary([
+        for (final path in paths) (path: path, isDir: false),
+        for (final folder in folders) (path: folder, isDir: true),
+      ], root: root);
+
+  group('several notes, loose', () {
+    test('into a new folder of the library, the index told', () async {
+      final sources = notes(['a.md', 'Trips/b.md']);
+      final report = await run(
+        choices(sources)
+            .withNoteFormat(ConvertNoteFormat.markdown)
+            .withWhere(ConvertWhere.library)
+            .withFolder('Trips'),
+      );
+      expect(report.converted, 2);
+      expect(report.failures, isEmpty);
+      final folder = p.join(root, 'Trips', 'Selection');
+      expect(File(p.join(folder, 'a.md')).existsSync(), isTrue);
+      expect(File(p.join(folder, 'Trips', 'b.md')).existsSync(), isTrue);
+      expect(report.landings.single.path, folder);
+      expect(told.toSet(), {
+        p.join(folder, 'a.md'),
+        p.join(folder, 'Trips', 'b.md'),
+      });
+    });
+
+    test('beside the originals, each in its own folder', () async {
+      final sources = notes(['a.md', 'Trips/b.md']);
+      final report = await run(
+        choices(sources)
+            .withNoteFormat(ConvertNoteFormat.html)
+            .withWhere(ConvertWhere.beside),
+      );
+      expect(report.converted, 2);
+      expect(File(p.join(root, 'a.html')).existsSync(), isTrue);
+      expect(File(p.join(root, 'Trips', 'b.html')).existsSync(), isTrue);
+    });
+
+    test('outside the app, in a new folder at the place picked', () async {
+      final report = await run(
+        choices(
+          notes(const [], folders: ['Trips']),
+        ).withSources(notes(const [], folders: ['Trips']).withFolderNotes(2)),
+        outsideFolder: outside,
+      );
+      expect(report.converted, 2);
+      expect(File(p.join(outside, 'Trips', 'b.html')).existsSync(), isTrue);
+      expect(
+        File(p.join(outside, 'Trips', 'Deep', 'c.html')).existsSync(),
+        isTrue,
+      );
+    });
+
+    test(
+      'a note that cannot be read fails alone, and a retry is for it',
+      () async {
+        await makeUnreadable(p.join(root, 'Trips', 'b.md'));
+        final sources = notes(const [], folders: ['Trips']).withFolderNotes(2);
+        final choice = choices(sources)
+            .withNoteFormat(ConvertNoteFormat.html)
+            .withWhere(ConvertWhere.library);
+        final report = await run(choice);
+        expect(report.converted, 1);
+        expect(report.failures.single.name, 'Trips/b.md');
+        expect(report.failures.single.reason, ConvertReason.file);
+        final retries = report.retries;
+        expect(retries, hasLength(1));
+        // The same folder, the same names: nothing new is made for `c`.
+        final again = await ConvertRunner(retries).run();
+        expect(again.converted, 0);
+        expect(again.failures.single.name, 'Trips/b.md');
+        final folders = [
+          for (final entry in Directory(root).listSync())
+            if (entry is Directory) p.basename(entry.path),
+        ];
+        expect(folders, contains('Trips 2'));
+        expect(folders, isNot(contains('Trips 3')));
+      },
+      skip: false,
+    );
+  });
+
+  group('several notes, one zip or one book', () {
+    test('a zip outside the app, never over another', () async {
+      final sources = notes(['a.md', 'Trips/b.md']);
+      final zip = choices(sources)
+          .withNoteFormat(ConvertNoteFormat.html)
+          .withHow(ConvertHow.zip);
+      final first = await run(zip, outsideFolder: outside);
+      final second = await run(zip, outsideFolder: outside);
+      expect(first.converted, 1);
+      expect(p.basename(first.landings.single.path), 'Selection.zip');
+      expect(p.basename(second.landings.single.path), 'Selection (2).zip');
+      final archive = ZipDecoder().decodeBytes(
+        File(first.landings.single.path).readAsBytesSync(),
+      );
+      expect(archive.files.map((f) => f.name), containsAll(['a.html']));
+    });
+
+    test('a book in the library is published under a free name', () async {
+      final sources = notes(['a.md', 'Trips/b.md']);
+      final book = choices(sources)
+          .withNoteFormat(ConvertNoteFormat.epub)
+          .withHow(ConvertHow.book)
+          .withWhere(ConvertWhere.library)
+          .withFolder('Trips');
+      final first = await run(book);
+      final second = await run(book);
+      expect(p.basename(first.landings.single.path), 'Selection.epub');
+      expect(p.basename(second.landings.single.path), isNot('Selection.epub'));
+      expect(File(first.landings.single.path).existsSync(), isTrue);
+      expect(told, contains(first.landings.single.path));
+      // The hidden staging file is gone.
+      expect(
+        Directory(p.join(root, 'Trips'))
+            .listSync()
+            .where((e) => p.basename(e.path).startsWith('.')),
+        isEmpty,
+      );
+    });
+  });
+
+  group('one note', () {
+    test('through the save dialog', () async {
+      final report = await run(
+        choices(notes(['a.md'])).withNoteFormat(ConvertNoteFormat.html),
+      );
+      expect(report.isPlainSuccess, isTrue);
+      expect(saved.single, p.join(outside, 'a.html'));
+      expect(report.drawn, isFalse);
+    });
+
+    test('a dismissed dialog is silent', () async {
+      dismiss = true;
+      final report = await run(
+        choices(notes(['a.md'])).withNoteFormat(ConvertNoteFormat.html),
+      );
+      expect(report.isSilent, isTrue);
+    });
+
+    test('into a library folder, under a name no file has', () async {
+      final choice = choices(notes(['a.md']))
+          .withNoteFormat(ConvertNoteFormat.markdown)
+          .withWhere(ConvertWhere.library)
+          .withFolder('Trips');
+      final first = await run(choice);
+      expect(p.basename(first.landings.single.path), isNot('a_1.md'));
+      expect(File(first.landings.single.path).existsSync(), isTrue);
+      final again = await run(choice);
+      expect(p.basename(again.landings.single.path), isNot('a.md'));
+      expect(told, hasLength(2));
+    });
+
+    test('a PDF the engine printed', () async {
+      final report = await run(
+        choices(
+          notes(['a.md']),
+          pdf: true,
+        ).withNoteFormat(ConvertNoteFormat.pdf),
+      );
+      expect(File(saved.single).readAsBytesSync(), [1, 2, 3, 4]);
+      expect(report.converted, 1);
+    });
+  });
+
+  group('books and pages', () {
+    test('a book made into notes beside it', () async {
+      Directory(p.join(root, 'Books')).createSync();
+      writeTestEpub(
+        p.join(root, 'Books', 'dune.epub'),
+        chapters: [
+          (path: 'c1.xhtml', body: '<h1>One</h1><p>First chapter.</p>'),
+          (path: 'c2.xhtml', body: '<h1>Two</h1><p>Second chapter.</p>'),
+        ],
+      );
+      final sources = ConvertSources.fromLibrary(const [
+        (path: 'Books/dune.epub', isDir: false),
+      ], root: root);
+      final report = await run(choices(sources).withWhere(ConvertWhere.beside));
+      expect(report.converted, 1);
+      expect(report.failures, isEmpty);
+      expect(
+        Directory(p.join(root, 'Books', 'A Test Book')).existsSync(),
+        isTrue,
+      );
+      expect(told, isNotEmpty);
+    });
+
+    test('a file that is no book fails alone, and can be retried', () async {
+      final bad = p.join(root, 'bad.epub');
+      File(bad).writeAsStringSync('not a zip');
+      final good = p.join(root, 'good.html');
+      File(good).writeAsStringSync(_page);
+      final sources = ConvertSources.fromFiles([bad, good], root: root);
+      final report = await run(
+        choices(sources).withWhere(ConvertWhere.library),
+      );
+      expect(report.converted, 1);
+      expect(report.failures.single.reason, ConvertReason.notABook);
+      expect(report.retries, hasLength(1));
+    });
+
+    test('a page made a note in the library', () async {
+      final page = p.join(outside, 'page.html');
+      File(page).writeAsStringSync(_page);
+      final sources = ConvertSources.fromFiles([page], root: root);
+      final report = await run(choices(sources).withFolder('Trips'));
+      expect(report.converted, 1);
+      expect(report.failures, isEmpty);
+      expect(
+        Directory(p.join(root, 'Trips'))
+            .listSync()
+            .map((e) => p.basename(e.path)),
+        contains('Page.md'),
+      );
+    });
+
+    test('several pages made EPUBs go in one new folder', () async {
+      final pages = [
+        for (final name in ['one', 'two'])
+          () {
+            final path = p.join(outside, '$name.html');
+            File(path).writeAsStringSync(_page);
+            return path;
+          }(),
+      ];
+      final sources = ConvertSources.fromFiles(pages, root: root);
+      final report = await run(
+        choices(sources)
+            .withPageFormat(ConvertPageFormat.epub)
+            .withWhere(ConvertWhere.outside),
+        outsideFolder: outside,
+      );
+      expect(report.converted, 2);
+      final folder = p.join(outside, 'Selection');
+      expect(Directory(folder).listSync(), hasLength(2));
+      expect(report.landings.map((l) => p.dirname(l.path)).toSet(), {folder});
+    });
+  });
+}

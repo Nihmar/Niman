@@ -139,7 +139,7 @@ Future<ConvertEnd> _run(
           again = true;
           continue;
         }
-        events.send(ExportFailure(entry.note, failureReason(error)));
+        events.send(ExportFailure.of(entry.note, error));
         // Every later file would fail the same way.
         if (isDiskFull(error)) return ConvertEnd.diskFull;
       }

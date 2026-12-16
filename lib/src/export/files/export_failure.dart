@@ -5,13 +5,33 @@ import 'dart:io';
 
 import 'package:meta/meta.dart';
 
+/// What kind of failure it was, which the words of the error — the system's,
+/// in its own language — do not say.
+enum ExportFailureKind {
+  /// The file could not be opened, read or written.
+  file,
+
+  /// The page could not be printed.
+  print,
+
+  /// Anything else.
+  other,
+}
+
 /// One note, or one file, a run could not make: the run went on without it.
 ///
-/// Plain strings, so it crosses the isolate's port and a caller can show it.
+/// Plain data, so it crosses the isolate's port and a caller can show it.
 @immutable
 final class ExportFailure {
-  /// [path] could not be made, for [reason].
-  const new(this.path, this.reason);
+  /// [path] could not be made, for [reason]; [kind] is what sort of failure.
+  const new(this.path, this.reason, {this.kind = ExportFailureKind.other});
+
+  /// [path] could not be made because of [error].
+  factory of(String path, Object error) =>
+      ExportFailure(path, failureReason(error), kind: failureKind(error));
+
+  /// What sort of failure it is.
+  final ExportFailureKind kind;
 
   /// Where the failure is. A conversion's is the note's path in the library
   /// (slash-separated, relative to its root); a zip's is the entry's, as the
@@ -38,6 +58,15 @@ String failureReason(Object error) {
   if (error is StateError) return error.message;
   final text = '$error';
   return text.startsWith('Exception: ') ? text.substring(11) : text;
+}
+
+/// The kind of [error]: a file system error, a print that failed, or other.
+ExportFailureKind failureKind(Object error) {
+  if (error is FileSystemException) return ExportFailureKind.file;
+  if (error is StateError && error.message.startsWith('printing "')) {
+    return ExportFailureKind.print;
+  }
+  return ExportFailureKind.other;
 }
 
 /// Whether [error] is the disk being full: every later file would fail the

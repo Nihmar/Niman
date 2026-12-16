@@ -181,10 +181,19 @@ final class PageFileSpec extends ConvertSpec {
     required this.where,
     required this.folder,
     required this.inFolder,
+    required this.asBook,
+    required this.folderName,
   });
 
   /// The page.
   final ConvertSource source;
+
+  /// Whether the page is read as a book, which an EPUB or a PDF makes one
+  /// note of.
+  final bool asBook;
+
+  /// What the folder of several files is called.
+  final String folderName;
 
   /// EPUB or PDF.
   final ConvertNoteFormat format;
@@ -254,6 +263,8 @@ abstract final class ConvertSpecs {
                   ? _parent(choices, page, root)
                   : choices.folder,
               inFolder: several && choices.where != ConvertWhere.beside,
+              asBook: !several && choices.pageIsBook,
+              folderName: selectionName,
             ),
           );
       }

@@ -48,7 +48,7 @@ abstract final class ExportTreeZip {
         await handle.close();
       }
     } on FileSystemException catch (error) {
-      events.send(ExportFailure(entry.rel, failureReason(error)));
+      events.send(ExportFailure.of(entry.rel, error));
       return false;
     }
     await encoder.addFile(File(entry.abs), entry.rel);
@@ -100,7 +100,7 @@ abstract final class ExportTreeZip {
     } on TreeExportNoEngine {
       rethrow;
     } on Object catch (error) {
-      events.send(ExportFailure(entry.rel, failureReason(error)));
+      events.send(ExportFailure.of(entry.rel, error));
       return false;
     }
     if (pdf != null) {
