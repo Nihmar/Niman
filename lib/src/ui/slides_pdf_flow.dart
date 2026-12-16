@@ -21,6 +21,8 @@ import 'package:niman/src/export/slide_page.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
+import 'package:niman/src/ui/convert/convert_questions.dart';
+import 'package:niman/src/ui/convert/convert_ui.dart';
 import 'package:niman/src/ui/export_delivery.dart';
 import 'package:niman/src/ui/export_destination.dart';
 import 'package:niman/src/ui/export_seams.dart';
@@ -77,27 +79,37 @@ final class SlidesPdfFlow {
       context,
       scaler: const TextScaler.linear(slideTextScale),
     );
+    final ui = ConvertUi(context);
     final note = await ops.find(path);
     final title = note == null ? p.basename(path) : displayNameOf(note);
-    if (!context.mounted) return;
     final parent = p.posix.dirname(path);
-    final destination = await showExportDestinationDialog(
-      context,
-      what: AppStrings.exportDestinationWhat(AppStrings.exportFormatPdf, title),
-      folder: parent == '.' ? '' : parent,
-      pickFolder: (current) => pickLibraryFolder(
+    final destination = await ui.over(
+      (context) => showExportDestinationDialog(
         context,
-        session,
-        current: current,
-        title: AppStrings.convertInto,
+        what: AppStrings.exportDestinationWhat(
+          AppStrings.exportFormatPdf,
+          title,
+        ),
+        folder: parent == '.' ? '' : parent,
+        pickFolder: (current) async => await ui.over<String?>(
+          (context) => pickLibraryFolder(
+            context,
+            session,
+            current: current,
+            title: AppStrings.convertInto,
+          ),
+        ),
       ),
     );
-    if (destination == null || !context.mounted) return;
+    if (destination == null) return;
     await guard(() async {
       await saveOpen();
-      if (!context.mounted) return;
-      final built = await _build(context, path, title, root, theme);
-      if (built == null || !context.mounted) return;
+      // What is still to say is said over the app's own screen when the one
+      // it was asked from is gone.
+      final built = await ui.over(
+        (context) => _build(context, path, title, root, theme),
+      );
+      if (built == null) return;
       final delivery = ExportDelivery(
         saveExportFile: seams.saveExportFile,
         pickExportFolder: seams.pickExportFolder,
@@ -110,13 +122,14 @@ final class SlidesPdfFlow {
         await session.librarySettings.exportFolder,
         root,
       );
-      if (!context.mounted) return;
-      await delivery.deliverNote(
-        context,
-        built,
-        destination,
-        root: root,
-        initialDirectory: start,
+      await ui.over(
+        (context) => delivery.deliverNote(
+          context,
+          built,
+          destination,
+          root: root,
+          initialDirectory: start,
+        ),
       );
     });
   }
@@ -135,7 +148,7 @@ final class SlidesPdfFlow {
     // before the note is read, since a picture of the pages has no text to
     // select and takes minutes on a long note.
     if (!await seams.pdfPrinter.canPrint) {
-      if (!context.mounted || !await _confirmPicture(context)) return null;
+      if (!context.mounted || !await confirmPdfPicture(context)) return null;
     }
     if (!context.mounted) return null;
     final progress = ValueNotifier<PdfExportProgress?>(null);
@@ -179,30 +192,9 @@ final class SlidesPdfFlow {
         slides: true,
       );
     } finally {
+      // The notifier is left to the collector: a modal dialog not built yet
+      // would listen to one that is gone.
       if (!done.isCompleted) done.complete();
-      progress.dispose();
     }
-  }
-
-  Future<bool> _confirmPicture(BuildContext context) async {
-    final go = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        key: const Key('slides-pdf-picture'),
-        title: Text(AppStrings.exportPdfNoEngineTitle),
-        content: Text(AppStrings.exportPdfNoEngine),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(AppStrings.actionCancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(AppStrings.exportAnyway),
-          ),
-        ],
-      ),
-    );
-    return go ?? false;
   }
 }

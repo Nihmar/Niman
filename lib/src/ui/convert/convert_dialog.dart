@@ -50,6 +50,9 @@ Future<ConvertChoices?> showConvertDialog(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
+    // On the root navigator, as a dialog is: the window it was asked from may
+    // close while the sheet is up.
+    useRootNavigator: true,
     builder: (context) => dialog,
   );
 }

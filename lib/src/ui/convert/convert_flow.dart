@@ -34,6 +34,7 @@ import 'package:niman/src/ui/convert/convert_lifecycle.dart';
 import 'package:niman/src/ui/convert/convert_questions.dart';
 import 'package:niman/src/ui/convert/convert_readers.dart';
 import 'package:niman/src/ui/convert/convert_run_dialog.dart';
+import 'package:niman/src/ui/convert/convert_ui.dart';
 import 'package:niman/src/ui/export_delivery.dart';
 import 'package:niman/src/ui/export_seams.dart';
 import 'package:niman/src/ui/library_folder_tile.dart';
@@ -203,16 +204,17 @@ final class ConvertFlow {
         return;
       } else {
         _running = true;
+        final ui = ConvertUi(context);
         try {
-          await _convert(context, sources, root, onStarted);
+          await _convert(ui, sources, root, onStarted);
         } on Object catch (error, trace) {
           // Said, not lost in a future nobody waits for.
           _log.error('convert failed: $error\n$trace');
-          if (context.mounted) {
-            ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+          await ui.over(
+            (context) async => ScaffoldMessenger.maybeOf(context)?.showSnackBar(
               SnackBar(content: Text(AppStrings.convertFailed(error))),
-            );
-          }
+            ),
+          );
         } finally {
           _running = false;
         }
@@ -223,7 +225,7 @@ final class ConvertFlow {
   }
 
   Future<void> _convert(
-    BuildContext context,
+    ConvertUi ui,
     ConvertSources sources,
     String root,
     void Function()? onStarted,
@@ -234,46 +236,51 @@ final class ConvertFlow {
     // The system WebView needs no engine at all; the desktops look for one
     // now, before the dialog says whether PDF is on offer.
     final engine = systemWebViewPrints ? null : await pdfEngineLookup();
-    if (!context.mounted) return;
+    if (!ui.alive) return;
     final libraryName = p.basename(root);
-    final choices = await showConvertDialog(
-      context,
-      sources: sources,
-      pdfAvailable: systemWebViewPrints || engine != null,
-      readers: readers ?? ConvertReaders.real(root),
-      pickFolder: (current) => pickLibraryFolder(
+    final choices = await ui.over(
+      (context) => showConvertDialog(
         context,
-        session,
-        current: current,
-        title: AppStrings.convertInto,
+        sources: sources,
+        pdfAvailable: systemWebViewPrints || engine != null,
+        readers: readers ?? ConvertReaders.real(root),
+        pickFolder: (current) async => await ui.over<String?>(
+          (context) => pickLibraryFolder(
+            context,
+            session,
+            current: current,
+            title: AppStrings.convertInto,
+          ),
+        ),
+        libraryName: libraryName,
+        sheet: !seams.wide(),
       ),
-      libraryName: libraryName,
-      sheet: !seams.wide(),
     );
-    if (choices == null || !context.mounted) return;
+    if (choices == null || !ui.alive) return;
     final specs = ConvertSpecs.of(
       choices,
       root: root,
       libraryName: libraryName,
       selectionName: AppStrings.exportSelectionName,
     );
-    if (!await _questions(context, specs, root)) return;
-    if (!context.mounted) return;
+    if (!await _questions(ui, specs, root)) return;
     final outside = await _outsideFolder(specs);
     if (outside == null && _needsOutside(specs)) return;
-    if (!context.mounted) return;
-    final env = await convertEnvOf(
-      context,
-      session: session,
-      seams: seams,
-      root: root,
-      libraryName: libraryName,
-      engine: engine,
-      outsideFolder: outside,
-      linkSource: linkSource(),
-      todoBlocks: todoBlocks,
+    if (!ui.alive) return;
+    final env = await ui.over(
+      (context) => convertEnvOf(
+        context,
+        session: session,
+        seams: seams,
+        root: root,
+        libraryName: libraryName,
+        engine: engine,
+        outsideFolder: outside,
+        linkSource: linkSource(),
+        todoBlocks: todoBlocks,
+      ),
     );
-    if (!context.mounted) return;
+    if (env == null) return;
     final delivery = ExportDelivery(
       saveExportFile: seams.saveExportFile,
       pickExportFolder: seams.pickExportFolder,
@@ -285,18 +292,21 @@ final class ConvertFlow {
     var steps = stepFactory(specs, env);
     onStarted?.call();
     while (true) {
-      final report = await _run(context, steps);
-      if (!context.mounted) return;
-      final again = await sayConvertReport(
-        context,
-        report: report,
-        session: session,
-        root: root,
-        delivery: delivery,
-        reveal: reveal,
-        open: open,
+      // The caller's screen may be gone by now; the root's is there.
+      final report = await ui.over((context) => _run(context, steps));
+      if (report == null) return;
+      final again = await ui.over(
+        (context) => sayConvertReport(
+          context,
+          report: report,
+          session: session,
+          root: root,
+          delivery: delivery,
+          reveal: reveal,
+          open: open,
+        ),
       );
-      if (!again || !context.mounted) return;
+      if (again != true) return;
       steps = report.retries;
       if (steps.isEmpty) return;
     }
@@ -329,7 +339,7 @@ final class ConvertFlow {
   /// The questions a format may ask before anything is written; false when
   /// the user declines one.
   Future<bool> _questions(
-    BuildContext context,
+    ConvertUi ui,
     List<ConvertSpec> specs,
     String root,
   ) async {
@@ -339,8 +349,12 @@ final class ConvertFlow {
         final problem = await epubMetadataProblem(
           spec.dir.isEmpty ? root : p.joinAll([root, ...spec.dir.split('/')]),
         );
-        if (!context.mounted) return false;
-        if (problem != null && !await confirmEpubMetadata(context, problem)) {
+        if (!ui.alive) return false;
+        if (problem != null &&
+            await ui.over<bool>(
+                  (context) => confirmEpubMetadata(context, problem),
+                ) !=
+                true) {
           return false;
         }
       }
@@ -351,8 +365,7 @@ final class ConvertFlow {
           (spec is PageFileSpec && spec.format == ConvertNoteFormat.pdf),
     );
     if (printsPdf && !await seams.pdfPrinter.canPrint) {
-      if (!context.mounted) return false;
-      return await confirmPdfPicture(context);
+      return await ui.over(confirmPdfPicture) ?? false;
     }
     return true;
   }

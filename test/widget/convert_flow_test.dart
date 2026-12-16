@@ -124,6 +124,7 @@ void main() {
   late FakeLibrarySession session;
   late List<ConvertStep> steps;
   late Future<void> Function() onSave;
+  late ValueNotifier<bool> windowOpen;
   late List<String> revealed;
   late List<String> opened;
 
@@ -131,6 +132,7 @@ void main() {
     session = FakeLibrarySession();
     await session.open('/lib', create: false);
     onSave = () async {};
+    windowOpen = ValueNotifier<bool>(true);
     steps = [];
     revealed = [];
     opened = [];
@@ -217,14 +219,24 @@ void main() {
               .copyWith(textScaler: TextScaler.linear(textScale)),
           child: child!,
         ),
-        home: Builder(
-          builder: (context) => Scaffold(
-            body: TextButton(
-              key: const Key('start'),
-              onPressed: () => unawaited(current.convertPicks(context, picks)),
-              child: const Text('Start'),
-            ),
-          ),
+        // The button lives in a navigator of its own, as the settings window's
+        // does, which a test can take away.
+        home: ValueListenableBuilder<bool>(
+          valueListenable: windowOpen,
+          builder: (context, open, _) => open
+              ? Navigator(
+                  onGenerateRoute: (_) => MaterialPageRoute<void>(
+                    builder: (context) => Scaffold(
+                      body: TextButton(
+                        key: const Key('start'),
+                        onPressed: () =>
+                            unawaited(current.convertPicks(context, picks)),
+                        child: const Text('Start'),
+                      ),
+                    ),
+                  ),
+                )
+              : const SizedBox(),
         ),
       ),
     );
@@ -532,6 +544,55 @@ void main() {
       });
     });
   }
+
+  for (final wide in [true, false]) {
+    testWidgets(
+      'the report comes when the window it was asked from was closed mid-run '
+      '(${wide ? 'desktop' : 'phone'})',
+      (tester) async {
+        final a = _Step(
+          'a.md',
+          result: const ConvertStepResult(
+            converted: 1,
+            failures: [ConvertFailure('b.md', ConvertReason.file)],
+          ),
+        );
+        steps = [a];
+        await pumpApp(tester, wide: wide);
+        await begin(tester);
+        // The settings window, or the sheet, or the pane, goes away.
+        windowOpen.value = false;
+        await settle(tester);
+        a.finish();
+        await settle(tester);
+        await settle(tester);
+        expect(key('convert-report'), findsOneWidget);
+        expect(find.text('b.md'), findsOneWidget);
+        await tester.tap(key('convert-close'));
+        await settle(tester);
+        expect(current.running, isFalse);
+      },
+    );
+  }
+
+  testWidgets('the system Back does not close the phone\'s progress', (
+    tester,
+  ) async {
+    final a = _Step('a.md');
+    steps = [a];
+    await pumpApp(tester, wide: false);
+    await begin(tester);
+    await tester.binding.handlePopRoute();
+    await settle(tester);
+    // The run is still there to stop.
+    expect(key('convert-progress'), findsOneWidget);
+    expect(key('convert-stop'), findsOneWidget);
+    a.finish();
+    await settle(tester);
+    await settle(tester);
+    await tester.tap(key('convert-close'));
+    await settle(tester);
+  });
 
   testWidgets('a run over before its dialog is built leaves the dialog sound', (
     tester,
