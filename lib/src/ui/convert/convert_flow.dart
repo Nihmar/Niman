@@ -142,12 +142,24 @@ final class ConvertFlow {
     final root = session.root;
     if (root == null) {
       _needsLibrary(context);
+      // A share's copy goes whether or not there is a library to take it.
+      if (consume) await _delete(files);
     } else {
       await convert(
         context,
         ConvertSources.fromFiles(files, root: root, name: name),
         consume: consume ? files : const [],
       );
+    }
+  }
+
+  static Future<void> _delete(List<String> files) async {
+    for (final file in files) {
+      try {
+        await File(file).delete();
+      } on FileSystemException {
+        // A cache file that outlives us costs disk, not the conversion.
+      }
     }
   }
 
@@ -206,13 +218,7 @@ final class ConvertFlow {
         }
       }
     } finally {
-      for (final file in consume) {
-        try {
-          await File(file).delete();
-        } on FileSystemException {
-          // A cache file that outlives us costs disk, not the conversion.
-        }
-      }
+      await _delete(consume);
     }
   }
 

@@ -638,6 +638,31 @@ void main() {
     expect(current.running, isFalse);
   });
 
+  testWidgets('a copy from a share goes even with no library open', (
+    tester,
+  ) async {
+    final copy = File(
+      p.join(Directory.systemTemp.path, 'niman_share_${pid}_nolib.epub'),
+    )..writeAsStringSync('not a book');
+    addTearDown(() {
+      if (copy.existsSync()) copy.deleteSync();
+    });
+    await pumpApp(tester);
+    await session.close();
+    final context = tester.element(key('start'));
+    unawaited(current.convertFiles(context, [copy.path], consume: true));
+    await settle(tester);
+    expect(find.text(AppStrings.convertNeedsLibrary), findsOneWidget);
+    await tester.runAsync(() async {
+      final stopwatch = Stopwatch()..start();
+      while (copy.existsSync()) {
+        if (stopwatch.elapsed > const Duration(seconds: 60)) break;
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+    });
+    expect(copy.existsSync(), isFalse);
+  });
+
   testWidgets('Stop is a button the keyboard reaches', (tester) async {
     final a = _Step('a.md');
     steps = [a];

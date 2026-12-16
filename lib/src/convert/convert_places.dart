@@ -19,7 +19,9 @@ String convertFolderOf(ConvertLanding landing) =>
 List<ConvertLanding> convertPlaces(List<ConvertLanding> landings) {
   if (landings.length <= convertPlacesShown) return landings;
   final parents = <String>{
-    for (final landing in landings) p.dirname(convertFolderOf(landing)),
+    // Where each result sits: five PDFs in `Out/Pages` are in `Out/Pages`,
+    // not in `Out`.
+    for (final landing in landings) p.dirname(landing.path),
   };
   final folders = parents.length <= convertPlacesShown
       ? parents.toList()

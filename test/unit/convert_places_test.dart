@@ -28,6 +28,16 @@ void main() {
       expect(places.single.isFolder, isTrue);
     });
 
+    test('files are in the folder that holds them, not above it', () {
+      final pdfs = [
+        for (var n = 0; n < 5; n++)
+          ConvertLanding(at(p.join('Out', 'Pages', 'p$n.pdf'))),
+      ];
+      expect(convertPlaces(pdfs).map((place) => place.path), [
+        at(p.join('Out', 'Pages')),
+      ]);
+    });
+
     test('books in a few folders are those folders', () {
       final places = convertPlaces(books(40, folder: (n) => 'Shelf ${n % 3}'));
       expect(places.map((place) => place.path).toSet(), {
