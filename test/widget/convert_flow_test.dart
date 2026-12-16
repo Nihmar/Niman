@@ -575,7 +575,7 @@ void main() {
     );
   }
 
-  testWidgets('the system Back does not close the phone\'s progress', (
+  testWidgets("the system Back does not close the phone's progress", (
     tester,
   ) async {
     final a = _Step('a.md');
