@@ -87,8 +87,9 @@ dart format lib test tool
 - **Tests**: `flutter test` runs `test/unit/`, `test/widget/` and `test/perf/`.
   A perf file prints its numbers and holds its absolute bar behind
   `NIMAN_PERF=1 flutter test test/perf/<file>.dart`. New tests are portable:
-  `p.join` for paths, never a literal `/`, no `chmod`. A test of real file
-  system, watcher or native-library behaviour says so with a line `// On a Mac: <why>` before the
+  `p.join` for paths, never a literal `/`, no `chmod`. A new test goes in the
+  file that covers its subject; one of real file system, watcher or
+  native-library behaviour says so with a line `// On a Mac: <why>` before the
   imports, which makes the pull request's Mac run it.
 - **Integration**: `./scripts/niman.sh integration` runs the three files in
   `integration_test/`; the default run leaves them out. Run it once a feature's

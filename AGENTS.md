@@ -94,6 +94,10 @@ Pending work is tracked in [GitHub Issues](https://github.com/Nihmar/Niman/issue
   a library is seeded at `/tmp/niman/repro_lib`. Run all three via
   `integration` **only once a feature's implementation is finished** —
   never after intermediate commits of work in progress.
+- **A new test goes in the file that covers its subject**, and a new file is for
+  a new subject: in CI loading a test file costs more than running it, two
+  thirds of the suite's time on a Mac. This is not a reason to mix subjects in
+  one file.
 - **New tests must be portable**: use `p.join` for paths (never literal `/`), no `chmod`.
 - **No test depends on how fast the machine is**: the one that runs it may be
   loaded, and a CI runner is. A test waits for **what it needs to have
