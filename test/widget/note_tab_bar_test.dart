@@ -285,7 +285,7 @@ void main() {
       'reveal',
       'openexternal',
       'rename',
-      'export',
+      'convert',
     ]) {
       expect(
         find.byKey(Key('tab-menu-note-$key')),

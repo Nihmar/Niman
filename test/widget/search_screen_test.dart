@@ -160,7 +160,7 @@ void main() {
     await pick('Docs/b.md', 'copywikilink');
     await pick('Docs/b.md', 'history');
     await pick('Docs/b.md', 'rename');
-    await pick('Docs/b.md', 'export');
+    await pick('Docs/b.md', 'convert');
     await pick('Docs/b.md', 'delete');
     expect(noteMenu.ran, [
       for (final value in [
@@ -168,7 +168,7 @@ void main() {
         'copywikilink',
         'history',
         'rename',
-        'export',
+        'convert',
         'delete',
       ])
         ('Docs/b.md', value),

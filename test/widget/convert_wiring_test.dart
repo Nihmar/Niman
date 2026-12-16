@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/library/library_state.dart';
+import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/window_controller.dart';
@@ -113,6 +114,19 @@ void main() {
       await dismiss(tester);
     });
 
+    testWidgets("the open note's tab menu converts the note", (tester) async {
+      await openShell(tester, _desktop);
+      await tester.tap(noteRow('alpha.md'));
+      await settle(tester);
+      await tester.tap(key('note-tab-0'), buttons: kSecondaryButton);
+      await settle(tester);
+      expect(key('tab-menu-note-export'), findsNothing);
+      await tester.tap(key('tab-menu-note-convert'));
+      await settle(tester);
+      expect(what(tester), 'alpha');
+      await dismiss(tester);
+    });
+
     for (final (row, shown) in [
       ('alpha.md', 'alpha'),
       ('Box', 'Box'),
@@ -202,6 +216,24 @@ void main() {
   });
 
   group('on a phone', () {
+    testWidgets("a search hit's menu converts the note", (tester) async {
+      await openShell(tester, _phone);
+      session.searchHits = const [
+        SearchHit(noteId: 0, path: 'alpha.md', title: 'alpha', snippet: 'a'),
+      ];
+      await tester.tap(key('tab-search'));
+      await settle(tester);
+      await tester.enterText(key('search-query'), 'al');
+      await settle(tester);
+      await tester.longPress(key('search-hit-alpha.md'));
+      await settle(tester);
+      expect(key('search-hit-action-export'), findsNothing);
+      await tester.tap(key('search-hit-action-convert'));
+      await settle(tester);
+      expect(what(tester), 'alpha');
+      await dismiss(tester);
+    });
+
     testWidgets("a row's menu converts it, in a sheet", (tester) async {
       await openShell(tester, _phone);
       await tester.longPress(noteRow('Dune.epub'));

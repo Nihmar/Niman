@@ -23,6 +23,8 @@ const Map<String, String> _offTheUiIsolate = {
   'calendar/ics_files.dart': 'the import and the export, in Isolate.run',
   'comic/comic_cache.dart':
       "a comic folder's heartbeat, in the comic worker's isolate",
+  'convert/convert_count_blocking.dart':
+      "the count's walk, in countNotesOnDisk's Isolate.run",
   'core/bounded_folder_cache_blocking.dart':
       "the cache folder's walks, in Isolate.run",
   'core/download/download_files.dart': 'the scan and deletes it Isolate.runs',
