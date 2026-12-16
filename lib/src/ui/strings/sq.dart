@@ -351,6 +351,13 @@ final class AlbanianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalendari';
   @override
+  String get journalCalendarNewTabTitle => 'Hap hyrjet në skedë të re';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Një hyrje e hapur nga kalendari ka skedën e vet në vend që të zërë '
+      'vendin e shënimit të hapur. Në telefon të gjitha shënimet mbeten '
+      'gjithsesi të hapura.';
+  @override
   String get journalEventTimesTitle => 'Oret e ngjarjeve';
   @override
   String get journalEventTimesSubtitle =>

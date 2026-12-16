@@ -354,6 +354,14 @@ final class PortugueseStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Calendário';
   @override
+  String get journalCalendarNewTabTitle =>
+      'Abrir as entradas num novo separador';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Uma entrada aberta a partir do calendário tem o seu próprio '
+      'separador em vez de ocupar o da nota aberta. No telemóvel todas '
+      'as notas ficam abertas de qualquer forma.';
+  @override
   String get journalEventTimesTitle => 'Horas dos eventos';
   @override
   String get journalEventTimesSubtitle =>

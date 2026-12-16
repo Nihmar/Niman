@@ -330,6 +330,11 @@ final class JapaneseStrings extends Strings {
   @override
   String get journalCalendarTitle => 'カレンダー';
   @override
+  String get journalCalendarNewTabTitle => 'エントリを新しいタブで開く';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'カレンダーから開いたエントリは、開いているノートと置き換わらずに専用のタブで開きます。スマートフォンでは、どのノートも常に開いたままです。';
+  @override
   String get journalEventTimesTitle => '予定の時刻';
   @override
   String get journalEventTimesSubtitle => 'ファイルに書かれたまま、またはあなたの地域の時計で';

@@ -355,6 +355,13 @@ final class DanishStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalender';
   @override
+  String get journalCalendarNewTabTitle => 'Åbn indlæg i en ny fane';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Et indlæg åbnet fra kalenderen får sin egen fane i stedet for at '
+      'tage den åbne notes plads. På en telefon forbliver alle noter '
+      'åbne i forvejen.';
+  @override
   String get journalEventTimesTitle => 'Begivenhedstider';
   @override
   String get journalEventTimesSubtitle =>

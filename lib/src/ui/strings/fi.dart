@@ -353,6 +353,14 @@ final class FinnishStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalenteri';
   @override
+  String get journalCalendarNewTabTitle =>
+      'Avaa merkinnät uudessa välilehdessä';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Kalenterista avattu merkintä saa oman välilehden eikä korvaa '
+      'avointa muistiinpanoa. Puhelimessa kaikki muistiinpanot pysyvät '
+      'joka tapauksessa auki.';
+  @override
   String get journalEventTimesTitle => 'Tapahtumien ajat';
   @override
   String get journalEventTimesSubtitle =>

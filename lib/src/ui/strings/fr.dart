@@ -363,6 +363,14 @@ final class FrenchStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Calendrier';
   @override
+  String get journalCalendarNewTabTitle =>
+      'Ouvrir les entrées dans un nouvel onglet';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Une entrée ouverte depuis le calendrier a son propre onglet au '
+      'lieu de prendre la place de la note ouverte. Sur un téléphone, '
+      'toutes les notes restent ouvertes de toute façon.';
+  @override
   String get journalEventTimesTitle => 'Heures des événements';
   @override
   String get journalEventTimesSubtitle =>

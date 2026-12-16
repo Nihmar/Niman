@@ -361,6 +361,14 @@ final class RomanianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Calendar';
   @override
+  String get journalCalendarNewTabTitle =>
+      'Deschide intrările într-o filă nouă';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'O intrare deschisă din calendar primește propria filă în loc să '
+      'ia locul notei deschise. Pe telefon toate notele rămân oricum '
+      'deschise.';
+  @override
   String get journalEventTimesTitle => 'Orele evenimentelor';
   @override
   String get journalEventTimesSubtitle =>

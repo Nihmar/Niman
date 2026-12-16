@@ -359,6 +359,13 @@ final class BulgarianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Календар';
   @override
+  String get journalCalendarNewTabTitle => 'Отваряне на записите в нов раздел';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Запис, отворен от календара, получава собствен раздел, вместо да '
+      'заеме мястото на отворената бележка. На телефон всички бележки и '
+      'без това остават отворени.';
+  @override
   String get journalEventTimesTitle => 'Часове на събитията';
   @override
   String get journalEventTimesSubtitle =>

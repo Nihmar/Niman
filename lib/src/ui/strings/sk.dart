@@ -355,6 +355,13 @@ final class SlovakStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalendár';
   @override
+  String get journalCalendarNewTabTitle => 'Otvárať záznamy na novej karte';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Záznam otvorený z kalendára dostane vlastnú kartu, namiesto toho, '
+      'aby nahradil otvorenú poznámku. V telefóne zostávajú všetky '
+      'poznámky otvorené tak či tak.';
+  @override
   String get journalEventTimesTitle => 'Časy udalostí';
   @override
   String get journalEventTimesSubtitle =>

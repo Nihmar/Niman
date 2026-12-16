@@ -354,6 +354,13 @@ final class CzechStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalendář';
   @override
+  String get journalCalendarNewTabTitle => 'Otevírat záznamy na nové kartě';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Záznam otevřený z kalendáře dostane vlastní kartu, místo aby '
+      'nahradil otevřenou poznámku. V telefonu zůstávají otevřené '
+      'všechny poznámky tak jako tak.';
+  @override
   String get journalEventTimesTitle => 'Časy událostí';
   @override
   String get journalEventTimesSubtitle =>

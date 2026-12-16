@@ -354,6 +354,13 @@ final class LithuanianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalendorius';
   @override
+  String get journalCalendarNewTabTitle => 'Atverti įrašus naujoje kortelėje';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Iš kalendoriaus atvertas įrašas gauna savo kortelę, o ne užima '
+      'atverto užrašo vietą. Telefone visi užrašai ir taip lieka '
+      'atverti.';
+  @override
   String get journalEventTimesTitle => 'Įvykių laikai';
   @override
   String get journalEventTimesSubtitle =>

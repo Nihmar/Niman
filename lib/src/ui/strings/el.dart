@@ -361,6 +361,14 @@ final class GreekStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Ημερολόγιο';
   @override
+  String get journalCalendarNewTabTitle =>
+      'Άνοιγμα καταχωρίσεων σε νέα καρτέλα';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Μια καταχώριση που ανοίγει από το ημερολόγιο παίρνει δική της '
+      'καρτέλα αντί να πάρει τη θέση της ανοιχτής σημείωσης. Στο '
+      'τηλέφωνο όλες οι σημειώσεις μένουν ούτως ή άλλως ανοιχτές.';
+  @override
   String get journalEventTimesTitle => 'Ώρες συμβάντων';
   @override
   String get journalEventTimesSubtitle =>

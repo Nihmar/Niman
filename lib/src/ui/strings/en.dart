@@ -352,6 +352,13 @@ final class EnglishStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Calendar';
   @override
+  String get journalCalendarNewTabTitle => 'Open entries in a new tab';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'An entry opened from the calendar gets a tab of its own instead '
+      "of taking the open note's place. On a phone every note stays open "
+      'anyway.';
+  @override
   String get journalEventTimesTitle => 'Event times';
   @override
   String get journalEventTimesSubtitle =>

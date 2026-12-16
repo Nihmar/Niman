@@ -357,6 +357,13 @@ final class SlovenianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Koledar';
   @override
+  String get journalCalendarNewTabTitle => 'Odpri vnose v novem zavihku';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Vnos, odprt iz koledarja, dobi svoj zavihek, namesto da bi '
+      'zasedel mesto odprtega zapiska. V telefonu vsi zapiski tako ali '
+      'tako ostanejo odprti.';
+  @override
   String get journalEventTimesTitle => 'Časi dogodkov';
   @override
   String get journalEventTimesSubtitle =>

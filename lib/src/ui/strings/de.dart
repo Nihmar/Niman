@@ -359,6 +359,13 @@ final class GermanStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalender';
   @override
+  String get journalCalendarNewTabTitle => 'Einträge in neuem Tab öffnen';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Ein aus dem Kalender geöffneter Eintrag bekommt einen eigenen '
+      'Tab, statt die offene Notiz zu ersetzen. Auf dem Telefon bleiben '
+      'ohnehin alle Notizen offen.';
+  @override
   String get journalEventTimesTitle => 'Terminzeiten';
   @override
   String get journalEventTimesSubtitle =>

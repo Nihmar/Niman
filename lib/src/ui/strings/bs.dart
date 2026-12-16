@@ -357,6 +357,13 @@ final class BosnianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalendar';
   @override
+  String get journalCalendarNewTabTitle => 'Otvaraj unose u novoj kartici';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Unos otvoren iz kalendara dobija vlastitu karticu umjesto da '
+      'zauzme mjesto otvorene bilješke. Na telefonu sve bilješke ionako '
+      'ostaju otvorene.';
+  @override
   String get journalEventTimesTitle => 'Vremena događaja';
   @override
   String get journalEventTimesSubtitle =>

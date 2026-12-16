@@ -352,6 +352,13 @@ final class HungarianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Naptár';
   @override
+  String get journalCalendarNewTabTitle => 'Bejegyzések megnyitása új lapon';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'A naptárból megnyitott bejegyzés saját lapot kap, és nem a '
+      'megnyitott jegyzet helyére kerül. Telefonon amúgy is minden '
+      'jegyzet nyitva marad.';
+  @override
   String get journalEventTimesTitle => 'Eseményidők';
   @override
   String get journalEventTimesSubtitle =>

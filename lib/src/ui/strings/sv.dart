@@ -357,6 +357,14 @@ final class SwedishStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalender';
   @override
+  String get journalCalendarNewTabTitle =>
+      'Öppna dagboksanteckningar i en ny flik';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'En dagboksanteckning som öppnas från kalendern får en egen flik i '
+      'stället för att ta den öppna anteckningens plats. På en telefon förblir '
+      'alla anteckningar öppna ändå.';
+  @override
   String get journalEventTimesTitle => 'Händelsetider';
   @override
   String get journalEventTimesSubtitle =>

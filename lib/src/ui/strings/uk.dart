@@ -354,6 +354,13 @@ final class UkrainianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Календар';
   @override
+  String get journalCalendarNewTabTitle => 'Відкривати записи в новій вкладці';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Запис, відкритий із календаря, отримує власну вкладку, а не '
+      'займає місце відкритої нотатки. На телефоні всі нотатки й так '
+      'залишаються відкритими.';
+  @override
   String get journalEventTimesTitle => 'Час подій';
   @override
   String get journalEventTimesSubtitle =>

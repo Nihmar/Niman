@@ -354,6 +354,13 @@ final class NorwegianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalender';
   @override
+  String get journalCalendarNewTabTitle => 'Åpne innlegg i en ny fane';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Et innlegg åpnet fra kalenderen får sin egen fane i stedet for å ta '
+      'plassen til det åpne notatet. På en telefon forblir alle notater åpne '
+      'uansett.';
+  @override
   String get journalEventTimesTitle => 'Hendelsestider';
   @override
   String get journalEventTimesSubtitle =>

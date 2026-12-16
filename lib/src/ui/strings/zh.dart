@@ -327,6 +327,11 @@ final class ChineseStrings extends Strings {
   @override
   String get journalCalendarTitle => '日历';
   @override
+  String get journalCalendarNewTabTitle => '在新标签页中打开条目';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      '从日历打开的条目会使用自己的标签页，而不是取代当前打开的笔记。在手机上，所有笔记本来就会保持打开。';
+  @override
   String get journalEventTimesTitle => '事件时间';
   @override
   String get journalEventTimesSubtitle => '按文件中所写，或按你所在时区的时钟';
