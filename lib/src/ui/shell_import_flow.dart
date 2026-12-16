@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/capture/shared_page.dart';
+import 'package:niman/src/convert/convert_options.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/share_in.dart';
 import 'package:niman/src/epub/epub_archive.dart';
@@ -127,7 +128,13 @@ final class ShellImportFlow {
     // `mimetype` the format opens on.
     if (isBook(name) || await looksLikeEpub(path)) {
       if (context.mounted) {
-        await convert.convertFiles(context, [path], name: name, consume: true);
+        await convert.convertFiles(
+          context,
+          [path],
+          name: name,
+          kind: ConvertKind.book,
+          consume: true,
+        );
       }
       return;
     }
@@ -136,7 +143,13 @@ final class ShellImportFlow {
     if (isHtmlFile(name) ||
         (p.extension(name).isEmpty && await looksLikeHtml(path))) {
       if (context.mounted) {
-        await convert.convertFiles(context, [path], name: name, consume: true);
+        await convert.convertFiles(
+          context,
+          [path],
+          name: name,
+          kind: ConvertKind.page,
+          consume: true,
+        );
       }
       return;
     }

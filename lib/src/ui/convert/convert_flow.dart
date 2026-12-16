@@ -132,12 +132,13 @@ final class ConvertFlow {
 
   /// Converts files from outside — a drop, a share, a picker — at the
   /// absolute [files]. [name] is what a single file is called when its copy is
-  /// not; [consume] deletes the files afterwards, whatever happened: a
-  /// share's copies in the app's cache.
+  /// not, and [kind] what it is when neither says; [consume] deletes the files
+  /// afterwards, whatever happened: a share's copies in the app's cache.
   Future<void> convertFiles(
     BuildContext context,
     List<String> files, {
     String? name,
+    ConvertKind? kind,
     bool consume = false,
   }) async {
     final root = session.root;
@@ -148,7 +149,7 @@ final class ConvertFlow {
     } else {
       await convert(
         context,
-        ConvertSources.fromFiles(files, root: root, name: name),
+        ConvertSources.fromFiles(files, root: root, name: name, kind: kind),
         consume: consume ? files : const [],
       );
     }

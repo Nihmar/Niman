@@ -255,6 +255,32 @@ void main() {
     });
   });
 
+  group('a shared file whose copy is not named for what it is', () {
+    test('is told by the name it came with', () {
+      final sources = ConvertSources.fromFiles(
+        const ['/cache/share_9f3a'],
+        root: _root,
+        name: 'Dune.epub',
+      );
+      expect(sources.books.single.label, 'Dune.epub');
+      expect(sources.leftOut, isEmpty);
+    });
+
+    test('is told by what the caller found it to be, when no name says', () {
+      final sources = ConvertSources.fromFiles(
+        const ['/cache/share_9f3a'],
+        root: _root,
+        name: 'msf:1234',
+        kind: ConvertKind.book,
+      );
+      expect(sources.books, hasLength(1));
+      expect(sources.leftOut, isEmpty);
+      // With nothing to say, it is left out, as before.
+      final none = ConvertSources.fromFiles(const ['/cache/share_9f3a']);
+      expect(none.leftOut, ['share_9f3a']);
+    });
+  });
+
   group('books', () {
     final one = ConvertSources.fromFiles(const [
       '/lib/Books/dune.epub',

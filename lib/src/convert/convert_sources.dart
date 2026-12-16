@@ -77,22 +77,33 @@ final class ConvertSources {
   ///
   /// A note outside the library has nothing to become: the engines read the
   /// notes of the library.
-  factory fromFiles(List<String> files, {String? root, String? name}) {
+  ///
+  /// A single file is told by its [name] when its path does not say — a share's
+  /// cache copy — and, past that, by [kind], what the caller found it to be.
+  factory fromFiles(
+    List<String> files, {
+    String? root,
+    String? name,
+    ConvertKind? kind,
+  }) {
     final books = <ConvertSource>[];
     final pages = <ConvertSource>[];
     final leftOut = <String>[];
     for (final file in files) {
       final inLibrary = root != null && p.isWithin(root, file);
-      final kind = convertKindOf(file);
       final named = files.length == 1 ? name : null;
+      final found =
+          convertKindOf(file) ??
+          (named == null ? null : convertKindOf(named)) ??
+          (files.length == 1 ? kind : null);
       final parent = inLibrary
           ? _parentOf(p.posix.joinAll(p.split(p.relative(file, from: root))))
           : null;
-      switch (kind) {
+      switch (found) {
         case ConvertKind.book:
           books.add(
             ConvertSource(
-              kind: kind!,
+              kind: found!,
               path: file,
               inLibrary: inLibrary,
               name: named,
@@ -102,7 +113,7 @@ final class ConvertSources {
         case ConvertKind.page:
           pages.add(
             ConvertSource(
-              kind: kind!,
+              kind: found!,
               path: file,
               inLibrary: inLibrary,
               name: named,
