@@ -237,6 +237,11 @@ void main() {
     });
 
     testWidgets('a drag of the list does not put the row away', (tester) async {
+      // The room the system keeps at the bottom, under the row.
+      const inset = FakeViewPadding(bottom: 34);
+      tester.view
+        ..padding = inset
+        ..viewPadding = inset;
       final state = await pump(
         tester,
         fullScreen: fullScreen,

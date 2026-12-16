@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents_pane.dart';
+import 'package:niman/src/ui/reader_contents/reader_contents_row.dart';
 
 /// A pane that reads nothing, with a button where a reader's row is.
 final class _Pane extends StatefulWidget {
@@ -264,6 +265,37 @@ void main() {
       expect(inView(tester, 54), isTrue);
     });
 
+    testWidgets('catches up once the pointer has left', (tester) async {
+      final pane = await pump(tester, chapters(60), at: 10);
+      await press(tester);
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      await mouse.addPointer(location: tester.getCenter(row(10)));
+      addTearDown(mouse.removePointer);
+      await tester.pump();
+      pane.contents.current.value = 50;
+      await tester.pumpAndSettle();
+      expect(inView(tester, 50), isFalse);
+      await mouse.moveTo(tester.getCenter(find.byKey(const Key('text'))));
+      await tester.pumpAndSettle();
+      expect(inView(tester, 50), isTrue);
+    });
+
+    testWidgets('a row holds its title in the bold the system asks for', (
+      tester,
+    ) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(boldText: true);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+      await pump(tester, chapters(5), at: 1);
+      await press(tester);
+      final metrics = tester
+          .widget<ReaderContentsRow>(find.byType(ReaderContentsRow).first)
+          .metrics;
+      expect(metrics.bold, isTrue);
+    });
+
     testWidgets('keeps clear of what covers its bottom', (tester) async {
       final pane = await pump(tester, chapters(60), at: 10, foot: 80);
       await press(tester);
@@ -326,6 +358,24 @@ void main() {
       expect(row(0), findsNothing);
       expect(row(2), findsNothing);
       expect(count(tester), '1 / 3');
+    });
+
+    testWidgets('leaves the keys to an input method composing a word', (
+      tester,
+    ) async {
+      await pump(tester, chapters(60), at: 10);
+      await press(tester);
+      tester.testTextInput.updateEditingValue(
+        const TextEditingValue(
+          text: '4',
+          selection: TextSelection.collapsed(offset: 1),
+          composing: TextRange(start: 0, end: 1),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(tester.widget<TextField>(filter()).controller!.text, '4');
     });
 
     testWidgets('says when nothing matches', (tester) async {
@@ -488,6 +538,28 @@ void main() {
       await press(tester);
       expect(panel(), findsNothing);
       expect(find.byKey(const Key('reader-contents-sheet')), findsOneWidget);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+    testWidgets('on its side, the keyboard leaves the filter and the list', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        chapters(60),
+        size: const Size(800, 360),
+        pointer: false,
+      );
+      await press(tester);
+      expect(find.byKey(const Key('reader-contents-count')), findsOneWidget);
+      await tester.showKeyboard(filter());
+      tester.view.viewInsets = const FakeViewPadding(bottom: 200);
+      addTearDown(tester.view.resetViewInsets);
+      await tester.pumpAndSettle();
+      // A column too high for its room throws.
+      expect(tester.takeException(), isNull);
+      expect(find.byKey(const Key('reader-contents-count')), findsNothing);
+      expect(tester.getRect(filter()).bottom, lessThan(160));
+      expect(tester.widget<TextField>(filter()).focusNode!.hasFocus, isTrue);
     }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
     testWidgets('a tablet with the room has the panel', (tester) async {

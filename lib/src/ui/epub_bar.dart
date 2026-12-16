@@ -63,6 +63,11 @@ final class EpubBar extends StatelessWidget {
   /// The height of a wider pane's row: the name over the label.
   static const double wideHeight = 56;
 
+  /// What the row covers at [context] while it floats over the book: its
+  /// height, over the room the system keeps at the bottom.
+  static double footOf(BuildContext context) =>
+      wideHeight + MediaQuery.paddingOf(context).bottom;
+
   /// The room between the progress and the buttons on a wider pane.
   static const double wideGap = 24;
 

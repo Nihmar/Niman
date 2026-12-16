@@ -127,7 +127,10 @@ final class ReaderContentsHost extends StatelessWidget {
             alignment: AlignmentDirectional.centerEnd,
             child: LayoutBuilder(
               builder: (context, box) => SizedBox(
-                width: math.min(ReaderContents.width, box.maxWidth - _leftBare),
+                width: math.max(
+                  0,
+                  math.min(ReaderContents.width, box.maxWidth - _leftBare),
+                ),
                 child: _panel(context, at, over: true),
               ),
             ),

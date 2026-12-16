@@ -446,6 +446,9 @@ The code is in `lib/src/ui/reader_contents/`, and knows neither format:
   page, which would put the row away in full screen.
 - `reader_contents_view.dart` — the header, the filter (`foldName` on both
   sides) and its keys, shared with the sheet (`reader_contents_sheet.dart`).
+  The keys are the input method's while it composes a word. With less than
+  160 pixels of height, as a phone on its side leaves over its keyboard, the
+  header goes and the filter and the list have the room.
 - `reader_contents_list.dart`, `reader_contents_row.dart`,
   `reader_contents_place.dart` — the rows, built as they come into view. Two
   lines make a row higher than one, so where the thousandth is cannot be
@@ -453,7 +456,8 @@ The code is in `lib/src/ui/reader_contents/`, and knows neither format:
   (`CustomScrollView.center`), and only the rows around it are measured. A
   title is measured in the weight it has while read, so that no row changes
   height as the reading reaches it. The list is put anew at the current row
-  only when that row has left the view, and never under a pointer.
+  only when that row has left the view, and never under a pointer: what the
+  reading did meanwhile is followed once the pointer has left.
 
 A book gives it `epubContents` (`epub_contents.dart`: the share of the
 characters before each entry) and follows `EpubProgressHere.entry`; the width

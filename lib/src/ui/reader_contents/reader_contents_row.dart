@@ -18,7 +18,8 @@ import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 final class ReaderContentsMetrics {
   /// The rows of [entries], [width] across, in the text of [context].
   new(BuildContext context, this.entries, this.width)
-    : title = Theme.of(context).textTheme.bodyMedium ?? const TextStyle(),
+    : bold = MediaQuery.boldTextOf(context),
+      title = Theme.of(context).textTheme.bodyMedium ?? const TextStyle(),
       at = Theme.of(context).textTheme.labelSmall ?? const TextStyle(),
       scaler = MediaQuery.textScalerOf(context),
       direction = Directionality.of(context),
@@ -42,6 +43,9 @@ final class ReaderContentsMetrics {
   /// How wide a row is.
   final double width;
 
+  /// Whether the platform asks for every text in bold.
+  final bool bold;
+
   /// The face of a title.
   final TextStyle title;
 
@@ -63,6 +67,7 @@ final class ReaderContentsMetrics {
   bool sameAs(ReaderContentsMetrics other) =>
       identical(entries, other.entries) &&
       width == other.width &&
+      bold == other.bold &&
       title == other.title &&
       at == other.at &&
       scaler == other.scaler &&
@@ -92,7 +97,10 @@ final class ReaderContentsMetrics {
 
   Size _size(String text, TextStyle style, double room) {
     final painter = TextPainter(
-      text: TextSpan(text: text, style: style),
+      text: TextSpan(
+        text: text,
+        style: bold ? style.copyWith(fontWeight: FontWeight.bold) : style,
+      ),
       textScaler: scaler,
       textDirection: direction,
       maxLines: 2,

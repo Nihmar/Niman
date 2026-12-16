@@ -55,6 +55,7 @@ final class ReaderContentsView extends StatefulWidget {
 final class _ReaderContentsViewState extends State<ReaderContentsView> {
   final TextEditingController _filter = TextEditingController();
   final FocusNode _focus = FocusNode(debugLabel: 'contents filter');
+  static const Key _field = ValueKey('contents filter');
   final ValueNotifier<int?> _cursor = ValueNotifier<int?>(null);
 
   late List<int> _all = _every();
@@ -146,39 +147,68 @@ final class _ReaderContentsViewState extends State<ReaderContentsView> {
     _filtered('');
   }
 
+  late final Map<ShortcutActivator, VoidCallback> _keys = {
+    const SingleActivator(LogicalKeyboardKey.arrowDown): () => _move(1),
+    const SingleActivator(LogicalKeyboardKey.arrowUp): () => _move(-1),
+    const SingleActivator(LogicalKeyboardKey.escape): _escape,
+  };
+
+  /// The keys are the input method's while it composes a word: the arrows
+  /// choose among its candidates, Esc cancels it.
+  KeyEventResult _onKey(FocusNode node, KeyEvent event) {
+    final composing = _filter.value.composing;
+    if (composing.isValid && !composing.isCollapsed) {
+      return KeyEventResult.ignored;
+    }
+    for (final MapEntry(key: activator, value: run) in _keys.entries) {
+      if (!activator.accepts(event, HardwareKeyboard.instance)) continue;
+      run();
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
+  }
+
   @override
-  Widget build(BuildContext context) => CallbackShortcuts(
-    bindings: {
-      const SingleActivator(LogicalKeyboardKey.arrowDown): () => _move(1),
-      const SingleActivator(LogicalKeyboardKey.arrowUp): () => _move(-1),
-      const SingleActivator(LogicalKeyboardKey.escape): _escape,
-    },
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _header(context),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
-          child: TextField(
-            key: const Key('reader-contents-filter'),
-            controller: _filter,
-            focusNode: _focus,
-            textInputAction: TextInputAction.go,
-            decoration: InputDecoration(
-              hintText: AppStrings.readerContentsFilter,
-              prefixIcon: const Icon(Icons.search),
-              isDense: true,
-              border: const OutlineInputBorder(),
-            ),
-            onChanged: _filtered,
-            // Not the field's own way to finish, which lets go of the
-            // keyboard: the next arrow is for the list.
-            onEditingComplete: _enter,
-          ),
-        ),
-        Expanded(child: _rows.isEmpty ? _none(context) : _list()),
-      ],
+  Widget build(BuildContext context) => Focus(
+    canRequestFocus: false,
+    skipTraversal: true,
+    onKeyEvent: _onKey,
+    child: LayoutBuilder(
+      builder: (context, box) =>
+          _column(context, headed: box.maxHeight >= _leastHeaded),
     ),
+  );
+
+  /// The least height the header is shown in: under it, as on a phone on its
+  /// side with the keyboard up, the room is the filter's and the list's.
+  static const double _leastHeaded = 160;
+
+  Widget _column(BuildContext context, {required bool headed}) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      if (headed) _header(context),
+      Padding(
+        key: _field,
+        padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+        child: TextField(
+          key: const Key('reader-contents-filter'),
+          controller: _filter,
+          focusNode: _focus,
+          textInputAction: TextInputAction.go,
+          decoration: InputDecoration(
+            hintText: AppStrings.readerContentsFilter,
+            prefixIcon: const Icon(Icons.search),
+            isDense: true,
+            border: const OutlineInputBorder(),
+          ),
+          onChanged: _filtered,
+          // Not the field's own way to finish, which lets go of the
+          // keyboard: the next arrow is for the list.
+          onEditingComplete: _enter,
+        ),
+      ),
+      Expanded(child: _rows.isEmpty ? _none(context) : _list()),
+    ],
   );
 
   Widget _header(BuildContext context) {

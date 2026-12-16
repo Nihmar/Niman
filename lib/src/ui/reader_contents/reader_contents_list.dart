@@ -67,6 +67,9 @@ final class _ReaderContentsListState extends State<ReaderContentsList> {
   /// not have it moved.
   bool _pointed = false;
 
+  /// Whether the reading reached another entry meanwhile.
+  bool _missed = false;
+
   @override
   void initState() {
     super.initState();
@@ -106,6 +109,7 @@ final class _ReaderContentsListState extends State<ReaderContentsList> {
   /// The reading reached another entry: its row is brought into view when it
   /// has left it.
   void _follow() {
+    _missed = _pointed;
     if (_pointed || !widget.nested) return;
     final entry = widget.current.value;
     if (entry < 0 || _inView(entry)) return;
@@ -150,7 +154,10 @@ final class _ReaderContentsListState extends State<ReaderContentsList> {
   @override
   Widget build(BuildContext context) => MouseRegion(
     onEnter: (_) => _pointed = true,
-    onExit: (_) => _pointed = false,
+    onExit: (_) {
+      _pointed = false;
+      if (_missed) _follow();
+    },
     child: LayoutBuilder(
       builder: (context, box) {
         final metrics = _measured(context, box.maxWidth);

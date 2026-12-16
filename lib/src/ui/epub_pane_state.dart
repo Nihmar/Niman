@@ -608,7 +608,7 @@ final class EpubPaneState extends State<EpubPane> {
             : document == null || buffer == null
             ? const Center(child: CircularProgressIndicator())
             : ReaderContentsHost(
-                foot: _controls.floating ? EpubBar.wideHeight : 0,
+                foot: _controls.floating ? EpubBar.footOf(context) : 0,
                 child: _book(context, document, buffer),
               ),
         row: EpubBar(
