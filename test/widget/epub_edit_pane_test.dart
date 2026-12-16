@@ -269,6 +269,27 @@ void main() {
       expect(state.edit.editing, isFalse);
     });
 
+    testWidgets('a chapter that cannot be opened leaves the one that is', (
+      tester,
+    ) async {
+      final file = book();
+      await open(tester, file.path);
+      final state = await startEditing(tester);
+      final first = state.editing;
+      final named = state.file;
+      // Another copy of the book came, a sync's: not the one being edited.
+      file.writeAsBytesSync([...file.readAsBytesSync(), 0, 0]);
+      await tester.tap(find.byKey(const Key('epub-edit-more')));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('epub-edit-next')));
+      await until(
+        tester,
+        () => tester.any(find.text(AppStrings.epubEditBookChanged)),
+      );
+      expect(state.editing, same(first));
+      expect(state.file, named);
+    });
+
     testWidgets('the next chapter opens from the menu, the draft of both', (
       tester,
     ) async {

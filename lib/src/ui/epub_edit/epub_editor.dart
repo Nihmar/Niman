@@ -96,6 +96,10 @@ final class EpubEditorState extends State<EpubEditor> {
     active: () => _focus.hasFocus,
   );
   late String _file = widget.start.file;
+
+  /// The chapter being read to be opened: until it is, and when it cannot
+  /// be, the editor is on [_file].
+  late String _opening = _file;
   ChapterEditing? _editing;
   bool _failed = false;
 
@@ -147,13 +151,16 @@ final class EpubEditorState extends State<EpubEditor> {
 
   Future<void> _open(String file, int line, int column) async {
     setState(() {
-      _file = file;
+      _opening = file;
       _failed = false;
     });
     try {
       final opened = await widget.session.open(file);
-      if (!mounted || _file != file) return;
-      setState(() => _editing = opened);
+      if (!mounted || _opening != file) return;
+      setState(() {
+        _file = file;
+        _editing = opened;
+      });
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted || _editing != opened) return;
         final buffer = opened.buffer;
@@ -164,7 +171,7 @@ final class EpubEditorState extends State<EpubEditor> {
           ..jumpToLine(at, offset: offset, centered: true);
       });
     } on ChapterOpenException catch (error) {
-      if (!mounted) return;
+      if (!mounted || _opening != file) return;
       _notice.say(
         error.failure == ChapterOpenFailure.bookChanged
             ? AppStrings.epubEditBookChanged
