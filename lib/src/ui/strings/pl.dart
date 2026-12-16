@@ -2682,6 +2682,13 @@ final class PolishStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Zaznaczono: $count';
   @override
+  String get treeBoxesTitle => 'Pola wyboru zawsze widoczne';
+  @override
+  String get treeBoxesSubtitle =>
+      'Pole wyboru na końcu każdego wiersza listy plików zaznacza go '
+      'kliknięciem; otwarcie notatki zachowuje zaznaczenia. Tylko na '
+      'komputerze.';
+  @override
   String get selectRowAction => 'Zaznacz';
   @override
   String get selectionCloseTooltip => 'Zamknij zaznaczanie';

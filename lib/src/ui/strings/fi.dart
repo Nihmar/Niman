@@ -2679,6 +2679,13 @@ final class FinnishStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Valittu: $count';
   @override
+  String get treeBoxesTitle => 'Valintaruudut aina näkyvissä';
+  @override
+  String get treeBoxesSubtitle =>
+      'Tiedostoluettelon jokaisen rivin päässä oleva valintaruutu merkitsee '
+      'rivin napsautuksella; muistiinpanon avaaminen säilyttää merkinnät. Vain '
+      'tietokoneella.';
+  @override
   String get selectRowAction => 'Valitse';
   @override
   String get selectionCloseTooltip => 'Sulje valinta';

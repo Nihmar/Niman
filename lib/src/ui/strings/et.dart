@@ -2627,6 +2627,12 @@ final class EstonianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Valitud: $count';
   @override
+  String get treeBoxesTitle => 'Märkeruudud alati nähtaval';
+  @override
+  String get treeBoxesSubtitle =>
+      'Märkeruut faililoendi iga rea lõpus märgib rea klõpsuga; märkme avamine '
+      'jätab märgistused alles. Ainult arvutis.';
+  @override
   String get selectRowAction => 'Vali';
   @override
   String get selectionCloseTooltip => 'Sulge valik';

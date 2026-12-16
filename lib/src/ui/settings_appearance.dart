@@ -19,6 +19,7 @@ import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/settings_slider_row.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/tree_boxes.dart';
 
 /// The Appearance area of the settings home (issue #104): the app's own
 /// look — language, the interface text size, the books' own look (#280), the
@@ -48,6 +49,7 @@ final class _SettingsAppearanceScreenState
   EpubLook _epubLook = const EpubLook();
   ComicLook _comicLook = const ComicLook();
   bool _closeToTray = true;
+  bool _treeBoxes = false;
 
   /// The tray is the desktops': elsewhere there is nothing to close into.
   static final bool _hasTray = Platform.isLinux || Platform.isWindows;
@@ -71,6 +73,7 @@ final class _SettingsAppearanceScreenState
     final epubLook = await controller.librarySettings.epubLook;
     final comicLook = await controller.librarySettings.comicLook;
     final closeToTray = await controller.appSettings.closeToTray;
+    final treeBoxes = await controller.librarySettings.treeBoxes;
     if (!mounted) return;
     setState(() {
       _language = language;
@@ -79,6 +82,7 @@ final class _SettingsAppearanceScreenState
       _epubLook = epubLook;
       _comicLook = comicLook;
       _closeToTray = closeToTray;
+      _treeBoxes = treeBoxes;
     });
   }
 
@@ -169,6 +173,15 @@ final class _SettingsAppearanceScreenState
     await showComicLookSheet(context, session: controller, anchor: anchor);
     final look = await controller.librarySettings.comicLook;
     if (mounted) setState(() => _comicLook = look);
+  }
+
+  /// Persists the Files list's boxes (#1549); the shell redraws the tree
+  /// through the session's event.
+  Future<void> _setTreeBoxes({required bool enabled}) async {
+    final controller = widget.controller;
+    await controller.librarySettings.setTreeBoxes(enabled: enabled);
+    controller.notify();
+    if (mounted) setState(() => _treeBoxes = enabled);
   }
 
   Future<void> _setCloseToTray({required bool enabled}) async {
@@ -277,6 +290,18 @@ final class _SettingsAppearanceScreenState
                   unawaited(_setEpubLook(_epubLook.copyWith(showBattery: on))),
             ),
           ),
+          // The desktops only (#1549): a phone and a tablet select by touch,
+          // and show the boxes when they do.
+          if (offersTreeBoxes)
+            HighlightRow(
+              key: SettingsKeys.treeBoxes,
+              child: SettingsSwitchRow(
+                title: AppStrings.treeBoxesTitle,
+                description: AppStrings.treeBoxesSubtitle,
+                value: _treeBoxes,
+                onChanged: (value) => unawaited(_setTreeBoxes(enabled: value)),
+              ),
+            ),
           // The window's × (#209): the desktops only, where there is a
           // tray to hide into.
           if (_hasTray)

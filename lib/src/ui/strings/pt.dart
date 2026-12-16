@@ -2668,6 +2668,12 @@ final class PortugueseStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Selecionados: $count';
   @override
+  String get treeBoxesTitle => 'Caixas de seleção sempre visíveis';
+  @override
+  String get treeBoxesSubtitle =>
+      'Uma caixa de seleção no fim de cada linha da lista de ficheiros marca-a '
+      'com um clique; abrir uma nota mantém as marcas. Só no computador.';
+  @override
   String get selectRowAction => 'Selecionar';
   @override
   String get selectionCloseTooltip => 'Fechar a seleção';

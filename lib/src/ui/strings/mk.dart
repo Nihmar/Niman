@@ -2674,6 +2674,13 @@ final class MacedonianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Избрани: $count';
   @override
+  String get treeBoxesTitle => 'Полињата за штиклирање секогаш видливи';
+  @override
+  String get treeBoxesSubtitle =>
+      'Полето за штиклирање на крајот од секој ред во списокот со датотеки го '
+      'означува со клик; отворањето белешка ги задржува ознаките. Само на '
+      'компјутер.';
+  @override
   String get selectRowAction => 'Избери';
   @override
   String get selectionCloseTooltip => 'Затвори го изборот';

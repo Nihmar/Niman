@@ -2648,6 +2648,12 @@ final class BosnianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Odabrano: $count';
   @override
+  String get treeBoxesTitle => 'Potvrdni okviri uvijek vidljivi';
+  @override
+  String get treeBoxesSubtitle =>
+      'Potvrdni okvir na kraju svakog reda popisa datoteka označava ga klikom; '
+      'otvaranje bilješke zadržava oznake. Samo na računaru.';
+  @override
   String get selectRowAction => 'Odaberi';
   @override
   String get selectionCloseTooltip => 'Zatvori odabir';

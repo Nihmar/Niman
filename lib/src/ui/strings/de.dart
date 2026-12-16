@@ -2708,6 +2708,13 @@ final class GermanStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Ausgewählt: $count';
   @override
+  String get treeBoxesTitle => 'Kontrollkästchen immer sichtbar';
+  @override
+  String get treeBoxesSubtitle =>
+      'Ein Kontrollkästchen am Ende jeder Zeile der Dateiliste markiert sie '
+      'per Klick; eine Notiz zu öffnen lässt die Markierungen stehen. Nur am '
+      'Computer.';
+  @override
   String get selectRowAction => 'Auswählen';
   @override
   String get selectionCloseTooltip => 'Auswahl beenden';

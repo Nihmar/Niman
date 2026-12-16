@@ -2671,6 +2671,12 @@ final class SwedishStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Markerade: $count';
   @override
+  String get treeBoxesTitle => 'Kryssrutor alltid synliga';
+  @override
+  String get treeBoxesSubtitle =>
+      'En kryssruta i slutet av varje rad i fillistan markerar raden med ett '
+      'klick; att öppna en anteckning behåller markeringarna. Bara på datorn.';
+  @override
   String get selectRowAction => 'Markera';
   @override
   String get selectionCloseTooltip => 'Stäng markeringen';

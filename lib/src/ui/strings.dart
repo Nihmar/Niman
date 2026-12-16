@@ -1693,6 +1693,8 @@ final class AppStrings {
   static String get movedToTrash => _s.movedToTrash;
   static String get movedMessage => _s.movedMessage;
   static String treeMarkedCount(int count) => _s.treeMarkedCount(count);
+  static String get treeBoxesTitle => _s.treeBoxesTitle;
+  static String get treeBoxesSubtitle => _s.treeBoxesSubtitle;
   static String get selectRowAction => _s.selectRowAction;
   static String get selectionCloseTooltip => _s.selectionCloseTooltip;
   static String get deletedMessage => _s.deletedMessage;

@@ -2654,6 +2654,12 @@ final class IcelandicStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Valið: $count';
   @override
+  String get treeBoxesTitle => 'Gátreitir alltaf sýnilegir';
+  @override
+  String get treeBoxesSubtitle =>
+      'Gátreitur í enda hverrar línu í skráalistanum merkir hana með smelli; '
+      'að opna minnismiða heldur merkjunum. Aðeins í tölvu.';
+  @override
   String get selectRowAction => 'Velja';
   @override
   String get selectionCloseTooltip => 'Loka vali';

@@ -201,6 +201,8 @@ final class ShellFilesPane {
       _gridFolder ??= treeFolder();
     }
     final sort = settings().treeSort;
+    // The desktops' own setting (#1549); read by the rows built below.
+    selecting.marks.boxes = desktop() && settings().treeBoxes;
     return TourTarget(
       id: TourTargets.tree,
       child: ReadingProgressScope(

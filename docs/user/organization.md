@@ -416,6 +416,20 @@ While it is on:
   count says so — unlike the desktop's own marks above, which a folded
   folder lets go of. A row deleted or moved away is let go of in both.
 
+**Checkboxes always visible (desktops).** **Settings → Appearance →
+Checkboxes always visible** (off by default, kept on this device) puts a check
+box at the end of every row of the Files list, in a slot of its own, and of
+every tile of the grid. A click on the box marks or unmarks the row; a plain
+click on the row opens the note as ever and **keeps** the marks (with the
+setting off, a plain click lets them go). `Shift`+click, `Space` and
+`Shift`+the arrows mark as before, `Esc` lets the marks go, and so does a
+folder folded over them. A right click on a marked row opens the marked rows'
+menu when several are marked; when one is, it is the row's own menu, and the
+marks stay. The grid takes the boxes and `Esc`, not the marked rows' menu: use
+the selection's bar or the list for that. A phone and a tablet do not offer
+the setting: they have the selection, which shows the same boxes while it is
+on.
+
 **Reveal in tree**, in the palette and the View
 menu, shows the note on screen as the tree's row and gives the tree the
 keyboard; its key is `Ctrl`+`Shift`+`R` (`⇧⌘R` on a Mac) — `Ctrl`+`Shift`+`E`,

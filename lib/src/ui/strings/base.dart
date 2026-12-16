@@ -1619,6 +1619,8 @@ abstract base class Strings {
   String get movedToTrash;
   String get movedMessage;
   String treeMarkedCount(int count);
+  String get treeBoxesTitle;
+  String get treeBoxesSubtitle;
   String get selectRowAction;
   String get selectionCloseTooltip;
   String get deletedMessage;

@@ -2642,6 +2642,12 @@ final class NorwegianStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Valgt: $count';
   @override
+  String get treeBoxesTitle => 'Avkrysningsbokser alltid synlige';
+  @override
+  String get treeBoxesSubtitle =>
+      'En avkrysningsboks i enden av hver rad i fillisten markerer den med et '
+      'klikk; å åpne et notat beholder markeringene. Bare på datamaskin.';
+  @override
   String get selectRowAction => 'Velg';
   @override
   String get selectionCloseTooltip => 'Lukk utvalg';

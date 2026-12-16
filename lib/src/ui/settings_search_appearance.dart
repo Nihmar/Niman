@@ -10,6 +10,7 @@ import 'package:niman/src/ui/settings_search_entry.dart';
 import 'package:niman/src/ui/settings_search_scope.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/theme/theme_row.dart';
+import 'package:niman/src/ui/tree_boxes.dart';
 
 /// The settings search's rows of Appearance and Themes (#104), in the
 /// order the search lists them.
@@ -107,6 +108,17 @@ List<SettingsSearchEntry> appearanceSearchEntries(SettingsSearchScope scope) {
       areaId: SettingsAreaId.appearance,
       open: () => pushAppearance(SettingsKeys.comicLook),
     ),
+    // The desktops only (#1549): elsewhere the selection brings its boxes.
+    if (offersTreeBoxes)
+      SettingsSearchEntry(
+        title: AppStrings.treeBoxesTitle,
+        area: appearance,
+        rowKey: SettingsKeys.treeBoxes,
+        value: () async =>
+            scope.onOff(on: await controller.librarySettings.treeBoxes),
+        areaId: SettingsAreaId.appearance,
+        open: () => pushAppearance(SettingsKeys.treeBoxes),
+      ),
     // The desktops only (#209): elsewhere there is no tray to close into.
     if (Platform.isLinux || Platform.isWindows)
       SettingsSearchEntry(

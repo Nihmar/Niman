@@ -1,0 +1,215 @@
+// #1549: the desktop's setting "Checkboxes always visible" — a box at the end
+// of every row, a click on it marks, a click on the row opens the note and
+// leaves the marks, `Esc` lets them go; off, a plain click lets them go.
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/app.dart';
+import 'package:niman/src/core/settings/library_settings.dart';
+import 'package:niman/src/library/library_state.dart';
+import 'package:niman/src/todo/todo_source.dart';
+import 'package:niman/src/ui/folder_grid.dart';
+import 'package:niman/src/ui/note_view.dart';
+import 'package:niman/src/ui/tree_row_metrics.dart';
+import 'package:niman/src/ui/window_controller.dart';
+
+import '../fakes/fake_library_session.dart';
+import '../fakes/fake_todo_source.dart';
+import '../fakes/fake_window_controller.dart';
+import '../fakes/shell_harness.dart';
+
+void main() {
+  late FakeLibrarySession session;
+  late FakeFilePicker filePicker;
+  final linux = TargetPlatformVariant.only(TargetPlatform.linux);
+
+  setUp(() {
+    session = FakeLibrarySession();
+    filePicker = useFakeFilePicker();
+  });
+  tearDown(() async {
+    await session.close();
+    await session.dispose();
+  });
+
+  Future<void> openShell(WidgetTester tester, {required bool boxes}) async {
+    setSurfaceSize(tester, const Size(1400, 900));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          librarySessionProvider.overrideWithValue(session),
+          todoSourceFactoryProvider.overrideWithValue((_) => FakeTodoSource()),
+          windowControllerProvider.overrideWithValue(
+            FakeWindowController(customTitleBar: true),
+          ),
+        ],
+        child: const NimanApp(),
+      ),
+    );
+    await tester.pump();
+    await openLibrary(tester, filePicker);
+    await session.setTreeBoxes(enabled: boxes);
+    await session.createFolder(parentPath: '', name: 'Zulu');
+    for (final name in ['alpha', 'bravo', 'charlie']) {
+      await session.createNote(parentPath: '', name: name);
+    }
+    await settle(tester);
+  }
+
+  Finder key(String name) => find.byKey(Key(name));
+
+  /// Whether a note view shows the note at [path].
+  Finder noteOpen(String path) => find.byWidgetPredicate(
+    (w) => w is NoteView && w.path.endsWith(path),
+    skipOffstage: false,
+  );
+
+  Future<void> click(WidgetTester tester, Finder finder) async {
+    await tester.tap(finder);
+    await settle(tester);
+  }
+
+  testWidgets('every row has its box, and a click on a box marks the row and '
+      'opens nothing', (tester) async {
+    await openShell(tester, boxes: true);
+    expect(find.byIcon(Icons.check_box_outline_blank), findsNWidgets(4));
+    final slot = tester.getRect(key('row-box-alpha.md'));
+    expect(slot.width, TreeRowMetrics.pointer.boxSlot);
+    expect(slot.right, tester.getRect(noteTree()).right);
+
+    await click(tester, key('row-box-alpha.md'));
+    expect(find.byIcon(Icons.check_box), findsOne);
+    expect(noteOpen('alpha.md'), findsNothing);
+    await click(tester, key('row-box-alpha.md'));
+    expect(find.byIcon(Icons.check_box), findsNothing);
+  }, variant: linux);
+
+  testWidgets('a click on the row opens the note and keeps the marks, Esc '
+      'lets them go', (tester) async {
+    await openShell(tester, boxes: true);
+    await click(tester, key('row-box-alpha.md'));
+    await click(tester, key('row-box-charlie.md'));
+
+    await click(tester, noteRow('bravo.md'));
+    expect(noteOpen('bravo.md'), findsOne);
+    expect(find.byIcon(Icons.check_box), findsNWidgets(2));
+
+    // The note took the keys; a click on a folder gives them back to the tree.
+    await click(tester, noteRow('Zulu'));
+    expect(find.byIcon(Icons.check_box), findsNWidgets(2));
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await settle(tester);
+    expect(find.byIcon(Icons.check_box), findsNothing);
+    expect(find.byIcon(Icons.check_box_outline_blank), findsNWidgets(4));
+  }, variant: linux);
+
+  testWidgets('Shift+click and Space still mark; the boxes show them', (
+    tester,
+  ) async {
+    await openShell(tester, boxes: true);
+    await click(tester, noteRow('alpha.md'));
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.tap(noteRow('charlie.md'));
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+    await settle(tester);
+    expect(find.byIcon(Icons.check_box), findsNWidgets(3));
+  }, variant: linux);
+
+  testWidgets('a right click is the marked rows menu among several, the '
+      'rows own menu with one, and the marks stay', (tester) async {
+    await openShell(tester, boxes: true);
+    await click(tester, key('row-box-alpha.md'));
+
+    await tester.tap(noteRow('alpha.md'), buttons: kSecondaryButton);
+    await settle(tester);
+    expect(key('menu-rename'), findsOne);
+    await tester.tapAt(const Offset(5, 5));
+    await settle(tester);
+    expect(find.byIcon(Icons.check_box), findsOne);
+
+    await click(tester, key('row-box-bravo.md'));
+    await tester.tap(noteRow('bravo.md'), buttons: kSecondaryButton);
+    await settle(tester);
+    expect(find.text('Selected: 2'), findsOne);
+    expect(key('marked-menu-delete'), findsOne);
+  }, variant: linux);
+
+  testWidgets(
+    'a folder folded over marks lets them go, as the desktop marks do',
+    (tester) async {
+      await session.createNote(parentPath: '', name: 'zz');
+      await openShell(tester, boxes: true);
+      await session.createNote(parentPath: 'Zulu', name: 'inner');
+      await settle(tester);
+      final chevron = find.descendant(
+        of: find
+            .ancestor(of: noteRow('Zulu'), matching: find.byType(InkWell))
+            .first,
+        matching: find.byIcon(Icons.chevron_right),
+      );
+      await click(tester, chevron);
+      await click(tester, key('row-box-Zulu/inner.md'));
+      expect(find.byIcon(Icons.check_box), findsOne);
+
+      await click(
+        tester,
+        find.descendant(
+          of: find
+              .ancestor(of: noteRow('Zulu'), matching: find.byType(InkWell))
+              .first,
+          matching: find.byIcon(Icons.expand_more),
+        ),
+      );
+      expect(find.byIcon(Icons.check_box), findsNothing);
+    },
+    variant: linux,
+  );
+
+  testWidgets('with the setting off there is no box, and a plain click lets '
+      'the marks go', (tester) async {
+    await openShell(tester, boxes: false);
+    expect(key('row-box-alpha.md'), findsNothing);
+    await click(tester, noteRow('alpha.md'));
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.tap(noteRow('charlie.md'));
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+    await settle(tester);
+
+    await tester.tap(noteRow('bravo.md'), buttons: kSecondaryButton);
+    await settle(tester);
+    expect(find.text('Selected: 3'), findsOne);
+    await tester.tapAt(const Offset(5, 5));
+    await settle(tester);
+
+    await click(tester, noteRow('bravo.md'));
+    await tester.tap(noteRow('alpha.md'), buttons: kSecondaryButton);
+    await settle(tester);
+    expect(key('menu-rename'), findsOne, reason: 'the marks went');
+  }, variant: linux);
+
+  testWidgets('the setting reaches the grid: its tiles have boxes too', (
+    tester,
+  ) async {
+    await openShell(tester, boxes: true);
+    await session.setTreeView(TreeView.grid);
+    session.notify();
+    await settle(tester);
+    expect(find.byType(FolderGrid), findsOne);
+
+    await click(tester, key('tile-box-alpha.md'));
+    expect(find.byIcon(Icons.check_box), findsOne);
+    await click(tester, key('grid-tile-bravo.md'));
+    expect(find.byIcon(Icons.check_box), findsOne, reason: 'a tap opens');
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await settle(tester);
+  }, variant: linux);
+
+  testWidgets('a touch device never shows them, whatever the file says', (
+    tester,
+  ) async {
+    await openShell(tester, boxes: true);
+    expect(key('row-box-alpha.md'), findsNothing);
+  });
+}

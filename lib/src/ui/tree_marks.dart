@@ -20,7 +20,6 @@ final class TreeMarks extends ChangeNotifier {
   /// mark.
   final ValueNotifier<bool> _selecting = ValueNotifier<bool>(false);
 
-  bool _boxes = false;
   bool _disposed = false;
 
   /// The selection's state, for what follows the mode alone.
@@ -30,17 +29,15 @@ final class TreeMarks extends ChangeNotifier {
   bool get selecting => _selecting.value;
 
   /// Whether the desktop's setting asks for a box on every row (#1549).
-  bool get boxes => _boxes;
-
-  set boxes(bool value) {
-    if (_boxes == value) return;
-    _boxes = value;
-    _changed();
-  }
+  ///
+  /// Set by the Files pane as it is built, from the setting: the rows built
+  /// after it read it, so it tells nobody — a listener redrawing in the
+  /// middle of a build would be an error.
+  bool boxes = false;
 
   /// Whether every row wears its box and a plain click leaves the marks
   /// standing: in the selection, or by the desktop's setting.
-  bool get showsBoxes => selecting || _boxes;
+  bool get showsBoxes => selecting || boxes;
 
   /// Whether no row is marked.
   bool get isEmpty => _paths.isEmpty;

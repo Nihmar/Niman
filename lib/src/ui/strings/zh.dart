@@ -2427,6 +2427,10 @@ final class ChineseStrings extends Strings {
   @override
   String treeMarkedCount(int count) => '已选：$count';
   @override
+  String get treeBoxesTitle => '始终显示复选框';
+  @override
+  String get treeBoxesSubtitle => '文件列表每一行末尾显示一个复选框，单击即可勾选；打开笔记时勾选保持不变。仅限桌面端。';
+  @override
   String get selectRowAction => '选择';
   @override
   String get selectionCloseTooltip => '关闭选择';

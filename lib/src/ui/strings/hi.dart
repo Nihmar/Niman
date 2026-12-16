@@ -2619,6 +2619,12 @@ final class HindiStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'चयनित: $count';
   @override
+  String get treeBoxesTitle => 'चेकबॉक्स हमेशा दिखाएँ';
+  @override
+  String get treeBoxesSubtitle =>
+      'फ़ाइल सूची की हर पंक्ति के अंत में चेकबॉक्स एक क्लिक से उसे चिह्नित '
+      'करता है; नोट खोलने पर चिह्न बने रहते हैं। केवल डेस्कटॉप पर।';
+  @override
   String get selectRowAction => 'चुनें';
   @override
   String get selectionCloseTooltip => 'चयन बंद करें';

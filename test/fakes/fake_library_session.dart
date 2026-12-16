@@ -728,6 +728,15 @@ final class FakeLibrarySession
   }
 
   @override
+  Future<bool> get treeBoxes async => _config.treeBoxes;
+
+  @override
+  Future<void> setTreeBoxes({required bool enabled}) async {
+    _config = _config.copyWith(treeBoxes: enabled);
+    _bump();
+  }
+
+  @override
   Future<double> get treeWidth async => _config.treeWidth;
 
   @override

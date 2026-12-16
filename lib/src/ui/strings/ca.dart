@@ -2702,6 +2702,12 @@ final class CatalanStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Seleccionats: $count';
   @override
+  String get treeBoxesTitle => 'Caselles sempre visibles';
+  @override
+  String get treeBoxesSubtitle =>
+      'Una casella al final de cada fila de la llista de fitxers la marca amb '
+      "un clic; obrir una nota manté les marques. Només a l'ordinador.";
+  @override
   String get selectRowAction => 'Selecciona';
   @override
   String get selectionCloseTooltip => 'Tanca la selecció';

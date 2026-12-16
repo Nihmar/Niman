@@ -2649,6 +2649,12 @@ final class SlovakStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Vybrané: $count';
   @override
+  String get treeBoxesTitle => 'Zaškrtávacie polia vždy viditeľné';
+  @override
+  String get treeBoxesSubtitle =>
+      'Zaškrtávacie pole na konci každého riadka zoznamu súborov ho označí '
+      'kliknutím; otvorenie poznámky označenia zachová. Iba na počítači.';
+  @override
   String get selectRowAction => 'Vybrať';
   @override
   String get selectionCloseTooltip => 'Zavrieť výber';

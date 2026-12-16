@@ -2639,6 +2639,12 @@ final class DanishStrings extends Strings {
   @override
   String treeMarkedCount(int count) => 'Valgt: $count';
   @override
+  String get treeBoxesTitle => 'Afkrydsningsfelter altid synlige';
+  @override
+  String get treeBoxesSubtitle =>
+      'Et afkrydsningsfelt for enden af hver række i fillisten markerer den '
+      'med et klik; at åbne en note bevarer markeringerne. Kun på computeren.';
+  @override
   String get selectRowAction => 'Vælg';
   @override
   String get selectionCloseTooltip => 'Afslut valg';
