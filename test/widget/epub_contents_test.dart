@@ -4,11 +4,8 @@
 //
 // XHTML is written in pieces, and a space between two would be a word
 // of the book: its literals run on without one.
-// ignore_for_file: missing_whitespace_between_adjacent_strings
-import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -38,6 +35,10 @@ void main() {
     ReadAloudEngine.platform = engine;
   });
 
+  final links = [
+    for (var i = 1; i <= 20; i++) '<li><a href="c$i.xhtml">Chapter $i</a></li>',
+  ];
+
   /// Twenty chapters of the same length, a twentieth of the book each.
   String twenty() => writeTestEpub(
     p.join(dir.path, 'novel.epub'),
@@ -50,10 +51,7 @@ void main() {
               '${List.filled(30, '<p>A paragraph of the book.</p>').join()}',
         ),
     ],
-    nav:
-        '<ol>'
-        '${[for (var i = 1; i <= 20; i++) '<li><a href="c$i.xhtml">Chapter $i</a></li>'].join()}'
-        '</ol>',
+    nav: '<ol>${links.join()}</ol>',
   ).path;
 
   Future<EpubPaneState> pump(
@@ -252,7 +250,6 @@ void main() {
       await tester.drag(
         find.byKey(const Key('reader-contents-list')),
         const Offset(0, -100),
-        kind: PointerDeviceKind.touch,
       );
       await tester.pumpAndSettle();
       expect(state.controls.shown, isTrue);

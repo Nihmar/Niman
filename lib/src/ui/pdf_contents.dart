@@ -1,6 +1,7 @@
-/// A PDF's outline as the flat list its contents sheet shows (#1472).
+/// A PDF's outline as the flat list its contents show (#1472).
 library;
 
+import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:pdfrx/pdfrx.dart';
 
 /// One entry of a PDF's contents: its [title], how deep it sits, and the
@@ -46,6 +47,17 @@ int? _pageOf(PdfDest? dest) {
   final page = dest?.pageNumber;
   return page != null && page > 0 ? page : null;
 }
+
+/// [entries] as the reader lists them, each with its page.
+List<ReaderContentsEntry> pdfContentsRows(List<PdfContentsEntry> entries) => [
+  for (final PdfContentsEntry(:title, :depth, :page) in entries)
+    ReaderContentsEntry(
+      title: title,
+      depth: depth,
+      at: page == null ? '' : '$page',
+      enabled: page != null,
+    ),
+];
 
 /// The index in [entries] of the one [page] (from 1) is under: the last
 /// that starts at or before it; null before the first.

@@ -105,8 +105,8 @@ final class ReaderContentsMetrics {
 }
 
 /// A row: the entry's title, at its depth when [nested], and where it
-/// begins; filled while it is the entry being read, ringed while the keys
-/// are on it.
+/// begins; filled, with the accent at its edge, while it is the entry being
+/// read, ringed while the keys are on it.
 final class ReaderContentsRow extends StatefulWidget {
   /// The row of the entry at [index] of [metrics].
   const new({
@@ -208,7 +208,16 @@ final class _ReaderContentsRowState extends State<ReaderContentsRow> {
             // The keyboard is the filter's, whose arrows move over the rows.
             canRequestFocus: false,
             onTap: entry.enabled ? () => widget.onPick(widget.index) : null,
-            child: _text(scheme, entry, current: current),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                border: current
+                    ? BorderDirectional(
+                        start: BorderSide(color: scheme.primary, width: 3),
+                      )
+                    : null,
+              ),
+              child: _text(scheme, entry, current: current),
+            ),
           ),
         ),
       ),

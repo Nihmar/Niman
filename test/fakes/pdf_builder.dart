@@ -8,12 +8,17 @@ import 'dart:typed_data';
 /// A value is written as a PDF text string: as it is when it is plain ASCII,
 /// as UTF-16BE with a byte order mark otherwise. A null [info] writes none.
 Uint8List testPdf({Map<String, String>? info}) {
-  final objects = <String>[
+  return _pdf([
     '<< /Type /Catalog /Pages 2 0 R >>',
     '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
     '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] >>',
     if (info != null) '<< ${_entries(info)} >>',
-  ];
+  ], trailer: info == null ? '' : ' /Info 4 0 R');
+}
+
+/// The PDF of [objects], the catalogue first, with its cross-reference
+/// table and the [trailer]'s own entries.
+Uint8List _pdf(List<String> objects, {String trailer = ''}) {
   final out = BytesBuilder()..add(latin1.encode('%PDF-1.4\n'));
   final offsets = <int>[];
   for (final (index, body) in objects.indexed) {
@@ -28,7 +33,7 @@ Uint8List testPdf({Map<String, String>? info}) {
   }
   table
     ..write('trailer\n<< /Size ${objects.length + 1} /Root 1 0 R')
-    ..write(info == null ? '' : ' /Info 4 0 R')
+    ..write(trailer)
     ..write(' >>\nstartxref\n$xref\n%%EOF\n');
   out.add(latin1.encode(table.toString()));
   return out.takeBytes();
@@ -51,4 +56,39 @@ String _text(String value) {
     hex.write(unit.toRadixString(16).padLeft(4, '0'));
   }
   return '<$hex>';
+}
+
+/// A PDF of [pages] blank pages whose outline names each title's page, from
+/// 1.
+Uint8List testOutlinedPdf({
+  required int pages,
+  required List<(String title, int page)> outline,
+}) {
+  // The catalogue, the pages' tree and the outline's root, then the pages,
+  // then the entries.
+  const firstPage = 4;
+  final firstEntry = firstPage + pages;
+  final lastEntry = firstEntry + outline.length - 1;
+  final kids = [for (var i = 0; i < pages; i++) '${firstPage + i} 0 R'];
+  final ends = '/First $firstEntry 0 R /Last $lastEntry 0 R';
+  String entry(int index) {
+    final (title, page) = outline[index];
+    final at = firstEntry + index;
+    return [
+      '<< /Title ${_text(title)} /Parent 3 0 R',
+      '/Dest [${firstPage + page - 1} 0 R /Fit]',
+      if (at > firstEntry) '/Prev ${at - 1} 0 R',
+      if (at < lastEntry) '/Next ${at + 1} 0 R',
+      '>>',
+    ].join(' ');
+  }
+
+  return _pdf([
+    '<< /Type /Catalog /Pages 2 0 R /Outlines 3 0 R >>',
+    '<< /Type /Pages /Count $pages /Kids [${kids.join(' ')}] >>',
+    '<< /Type /Outlines /Count ${outline.length} $ends >>',
+    for (var i = 0; i < pages; i++)
+      '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] >>',
+    for (var i = 0; i < outline.length; i++) entry(i),
+  ]);
 }

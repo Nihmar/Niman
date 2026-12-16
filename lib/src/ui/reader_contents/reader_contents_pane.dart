@@ -148,7 +148,7 @@ final class ReaderContentsHost extends StatelessWidget {
         onNotification: (_) => true,
         child: Material(
           key: const Key('reader-contents'),
-          color: look.colorScheme.surfaceContainerLow,
+          color: look.colorScheme.surfaceContainer,
           elevation: over ? 8 : 0,
           clipBehavior: over ? Clip.antiAlias : Clip.none,
           shape: over
