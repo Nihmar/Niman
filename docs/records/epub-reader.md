@@ -128,10 +128,9 @@ Read the EPUB with what the app has, draw it with the app's read view.
   `SettingsKeys.epubStatusBattery`, in the search too).
 - `lib/src/ui/attachment_bar.dart` — `AttachmentBar`, the row under
   every attachment, with an `actions` slot left of *Open in default
-  app*. The book puts its **Aa** and **Outline** buttons there (Outline
-  disabled while the book is read or when it has no contents): a sheet
-  of the contents indented by depth, the chapter at the top of the view
-  marked, a tap jumps.
+  app*. A book has a row of its own instead (see *The book's row and its
+  controls*), with its contents on it (see *The contents, beside the
+  text*).
 
 Tests: `test/unit/html_markdown_test.dart`, `test/unit/xhtml_source_test.dart`,
 `test/unit/epub_document_test.dart` (books built by
@@ -344,8 +343,8 @@ another device wrote.
 Tests: `test/unit/reading_positions_test.dart`,
 `test/unit/pdf_location_test.dart`, `test/unit/note_ops_reading_test.dart`,
 the `#281` groups of `test/widget/epub_pane_test.dart` and
-`test/unit/state_merge_test.dart`. The PDF view has no widget test:
-pdfium does not load under `flutter test`.
+`test/unit/state_merge_test.dart`. The PDF view's own widget test is
+`test/widget/pdf_contents_test.dart`, over a PDF pdfium lays out.
 
 ## A book opened from outside any library (#281)
 
@@ -424,6 +423,53 @@ Tests: `test/unit/epub_convert_test.dart`,
 `test/unit/epub_convert_plan_test.dart`, `test/unit/epub_picture_type_test.dart`,
 `test/widget/epub_convert_dialog_test.dart`,
 `test/widget/epub_convert_flow_test.dart`.
+
+## The contents, beside the text
+
+A book's contents and a PDF's were a menu that covered the text and went at
+every pick. They are a panel of the reader now; what was drawn and why this
+one is [docs/design/reader-contents](../design/reader-contents/README.md).
+The code is in `lib/src/ui/reader_contents/`, and knows neither format:
+
+- `reader_contents.dart` — `ReaderContents`, one for each pane that reads:
+  the entries (`ReaderContentsEntry`: title, depth, where it begins), the one
+  being read (`current`), and where the panel is. `fit` is told the pane's
+  width as it is laid out: from 780 (`width` + `minTextWidth`) the panel is
+  `beside` the text; under it, `press` shows it `over` the text for a pointer
+  and opens the sheet for a thumb. A phone has the sheet at any width. Being
+  open is kept in memory for the next file, never on disk.
+- `reader_contents_pane.dart` — `ReaderContentsScope`, around the whole pane,
+  measures it and tells the row's button whether the panel shows;
+  `ReaderContentsHost`, around the text, lays the panel out. The text keeps
+  its place in the tree in every case, and with it its state. The list's
+  scroll notifications stop at the panel: a drag there is not one of the
+  page, which would put the row away in full screen.
+- `reader_contents_view.dart` — the header, the filter (`foldName` on both
+  sides) and its keys, shared with the sheet (`reader_contents_sheet.dart`).
+- `reader_contents_list.dart`, `reader_contents_row.dart`,
+  `reader_contents_place.dart` — the rows, built as they come into view. Two
+  lines make a row higher than one, so where the thousandth is cannot be
+  worked out without the others: the list starts from the row it opens at
+  (`CustomScrollView.center`), and only the rows around it are measured. A
+  title is measured in the weight it has while read, so that no row changes
+  height as the reading reaches it. The list is put anew at the current row
+  only when that row has left the view, and never under a pointer.
+
+A book gives it `epubContents` (`epub_contents.dart`: the share of the
+characters before each entry) and follows `EpubProgressHere.entry`; the width
+the panel takes or gives back goes through `EpubLineKeeper.keep`, so the line
+read stays. `EpubPaneLook` gives the panel the book's colours in the app's
+face. A PDF gives it `pdfContentsRows` and looks the entry up once a page.
+
+A pick, and a link inside the book, go through `showAnchor` and not
+`jumpToLine`: the second leaves the end of what comes before in sight, and the
+line at the top, which the contents and the progress are told by, was still
+the chapter before's. `ReadJumps.topAnchor` counts a line within the half
+pixel a move lands in as the one at the top, for the same reason.
+
+Tests: `test/unit/reader_contents_place_test.dart`,
+`test/widget/reader_contents_test.dart`, `test/widget/epub_contents_test.dart`,
+`test/widget/pdf_contents_test.dart`.
 
 ## The book's row and its controls
 
