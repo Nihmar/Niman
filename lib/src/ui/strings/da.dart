@@ -2247,13 +2247,9 @@ final class DanishStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Importeret til $folder (udeladte filer: $count)';
   @override
-  String get convertAction => 'Konvertér til Markdown…';
-  @override
   String get epubConvertCommand => 'Konvertér EPUB til Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Konvertér en EPUB til Markdown';
-  @override
-  String get convertTitle => 'Konvertér til Markdown';
   @override
   String get epubConvertReading => 'Læser bogen…';
   @override
@@ -2267,8 +2263,6 @@ final class DanishStrings extends Strings {
   String get convertOneNoteDetail => 'Hele bogen i en enkelt note';
   @override
   String get convertInto => 'Til';
-  @override
-  String get convertTarget => 'Konvertér til';
   @override
   String get convertTargetNote => 'Markdown-note';
   @override
@@ -2285,11 +2279,6 @@ final class DanishStrings extends Strings {
   String epubConvertNotABook(String name) => '“$name” er ikke en læsbar EPUB';
   @override
   String get epubConvertTooLarge => 'Denne bog er for stor til at konvertere';
-  @override
-  String get epubConvertFailed => 'Bogen kunne ikke konverteres';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Åbn et bibliotek for at konvertere en bog til noter';
   @override
   String get addBookToLibrary => 'Føj til biblioteket';
   @override
@@ -2313,17 +2302,12 @@ final class DanishStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML-filer: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Åbn et bibliotek for at konvertere en webside til en note';
-  @override
   String htmlConvertUnreadable(String name) => '“$name” kunne ikke læses';
   @override
   String get htmlConvertTooLarge => 'Denne side er for stor til at konvertere';
   @override
   String get htmlConvertCharset =>
       'Tegnkodningen på denne side understøttes ikke';
-  @override
-  String get htmlConvertFailed => 'Siden kunne ikke konverteres';
   @override
   String get htmlDropTitle => 'Hvad skal der ske med den droppede HTML-fil?';
   @override
@@ -2391,8 +2375,6 @@ final class DanishStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Eksport mislykkedes: $error';
   @override
-  String get exportFolderTitle => 'Eksportér mappe…';
-  @override
   String get exportSelectionName => 'Markering';
   @override
   String get exportLibraryTitle => 'Eksportér bibliotek…';
@@ -2400,10 +2382,6 @@ final class DanishStrings extends Strings {
   String get exportNoteTitle => 'Eksportér note…';
   @override
   String get exportNoteOpenOne => 'Åbn en note for at eksportere den';
-  @override
-  String exportFolderHint(String action) =>
-      'For at eksportere en mappe skal du åbne menuen på dens række i træet '
-      'og vælge „$action“.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6344,4 +6322,14 @@ final class DanishStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'Konvertering mislykkedes: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Konvertér…';
+  @override
+  String get convertLibraryCommand => 'Konvertér bibliotek…';
+  @override
+  String get convertBookCommand => 'Konvertér en bog…';
+  @override
+  String get convertPageCommand => 'Konvertér en webside…';
 }

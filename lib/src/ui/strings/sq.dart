@@ -2274,13 +2274,9 @@ final class AlbanianStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'U importua në $folder (skedarë të lënë jashtë: $count)';
   @override
-  String get convertAction => 'Shndërro në Markdown…';
-  @override
   String get epubConvertCommand => 'Shndërro EPUB në Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Shndërro një EPUB në Markdown';
-  @override
-  String get convertTitle => 'Shndërro në Markdown';
   @override
   String get epubConvertReading => 'Po lexohet libri…';
   @override
@@ -2294,8 +2290,6 @@ final class AlbanianStrings extends Strings {
   String get convertOneNoteDetail => 'I gjithë libri në një shënim të vetëm';
   @override
   String get convertInto => 'Në';
-  @override
-  String get convertTarget => 'Shndërro në';
   @override
   String get convertTargetNote => 'Shënim Markdown';
   @override
@@ -2314,11 +2308,6 @@ final class AlbanianStrings extends Strings {
   @override
   String get epubConvertTooLarge =>
       'Ky libër është shumë i madh për t’u shndërruar';
-  @override
-  String get epubConvertFailed => 'Libri nuk mund të shndërrohej';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Hapni një bibliotekë për ta shndërruar një libër në shënime';
   @override
   String get addBookToLibrary => 'Shto në bibliotekë';
   @override
@@ -2344,9 +2333,6 @@ final class AlbanianStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'Skedarë HTML: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Hapni një bibliotekë për ta shndërruar një faqe uebi në shënim';
-  @override
   String htmlConvertUnreadable(String name) => '“$name” nuk u lexua dot';
   @override
   String get htmlConvertTooLarge =>
@@ -2354,8 +2340,6 @@ final class AlbanianStrings extends Strings {
   @override
   String get htmlConvertCharset =>
       'Kodimi i tekstit të kësaj faqeje nuk mbështetet';
-  @override
-  String get htmlConvertFailed => 'Faqja nuk u shndërrua dot';
   @override
   String get htmlDropTitle => 'Çfarë të bëhet me HTML-në e lëshuar?';
   @override
@@ -2425,8 +2409,6 @@ final class AlbanianStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Eksportimi dështoi: $error';
   @override
-  String get exportFolderTitle => 'Eksporto dosjen…';
-  @override
   String get exportSelectionName => 'Përzgjedhja';
   @override
   String get exportLibraryTitle => 'Eksporto bibliotekën…';
@@ -2434,10 +2416,6 @@ final class AlbanianStrings extends Strings {
   String get exportNoteTitle => 'Eksporto shënimin…';
   @override
   String get exportNoteOpenOne => 'Hap një shënim për ta eksportuar';
-  @override
-  String exportFolderHint(String action) =>
-      'Për të eksportuar një dosje, hap menunë në rreshtin e saj në pemë dhe '
-      'zgjidh “$action”.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6430,4 +6408,14 @@ final class AlbanianStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'Shndërrimi dështoi: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Shndërro…';
+  @override
+  String get convertLibraryCommand => 'Shndërro bibliotekën…';
+  @override
+  String get convertBookCommand => 'Shndërro një libër…';
+  @override
+  String get convertPageCommand => 'Shndërro një faqe uebi…';
 }

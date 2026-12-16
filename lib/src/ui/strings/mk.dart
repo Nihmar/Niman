@@ -2276,13 +2276,9 @@ final class MacedonianStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Увезено во $folder (прескокнати датотеки: $count)';
   @override
-  String get convertAction => 'Претвори во Markdown…';
-  @override
   String get epubConvertCommand => 'Претвори EPUB во Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Претвори EPUB во Markdown';
-  @override
-  String get convertTitle => 'Претвори во Markdown';
   @override
   String get epubConvertReading => 'Се чита книгата…';
   @override
@@ -2296,8 +2292,6 @@ final class MacedonianStrings extends Strings {
   String get convertOneNoteDetail => 'Целата книга во една белешка';
   @override
   String get convertInto => 'Во';
-  @override
-  String get convertTarget => 'Претвори во';
   @override
   String get convertTargetNote => 'Markdown белешка';
   @override
@@ -2314,11 +2308,6 @@ final class MacedonianStrings extends Strings {
   String epubConvertNotABook(String name) => '„$name“ не е читлив EPUB';
   @override
   String get epubConvertTooLarge => 'Оваа книга е преголема за претворање';
-  @override
-  String get epubConvertFailed => 'Книгата не можеше да се претвори';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Отворете библиотека за да претворите книга во белешки';
   @override
   String get addBookToLibrary => 'Додај во библиотеката';
   @override
@@ -2343,9 +2332,6 @@ final class MacedonianStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML датотеки: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Отворете библиотека за да претворите веб-страница во белешка';
-  @override
   String htmlConvertUnreadable(String name) =>
       '„$name“ не можеше да се прочита';
   @override
@@ -2353,8 +2339,6 @@ final class MacedonianStrings extends Strings {
   @override
   String get htmlConvertCharset =>
       'Кодирањето на текстот на оваа страница не е поддржано';
-  @override
-  String get htmlConvertFailed => 'Страницата не можеше да се претвори';
   @override
   String get htmlDropTitle => 'Што да се прави со спуштениот HTML?';
   @override
@@ -2424,8 +2408,6 @@ final class MacedonianStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Извозот не успеа: $error';
   @override
-  String get exportFolderTitle => 'Извези папка…';
-  @override
   String get exportSelectionName => 'Избор';
   @override
   String get exportLibraryTitle => 'Извези библиотека…';
@@ -2433,10 +2415,6 @@ final class MacedonianStrings extends Strings {
   String get exportNoteTitle => 'Извези белешка…';
   @override
   String get exportNoteOpenOne => 'Отворете белешка за да ја извезете';
-  @override
-  String exportFolderHint(String action) =>
-      'За да извезете папка, отворете го менито на нејзиниот ред во дрвото и '
-      'изберете „$action“.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6427,4 +6405,14 @@ final class MacedonianStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'Претворањето не успеа: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Претвори…';
+  @override
+  String get convertLibraryCommand => 'Претвори библиотека…';
+  @override
+  String get convertBookCommand => 'Претвори книга…';
+  @override
+  String get convertPageCommand => 'Претвори веб-страница…';
 }

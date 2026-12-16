@@ -1,6 +1,6 @@
 /// One note made into the file a single export writes (#1548), with no screen
-/// in the way: the same work `NoteExportBuilder` does behind its dialogs, for
-/// a run that has its own progress and its own Stop.
+/// in the way: a note read, and made the file a single export writes, for a
+/// run that has its own progress and its own Stop.
 library;
 
 import 'dart:async';
@@ -17,6 +17,7 @@ import 'package:niman/src/export/printed_todo_block.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/preview/math_cache.dart';
+import 'package:niman/src/ui/kinds/slides/slide_split.dart';
 import 'package:path/path.dart' as p;
 
 /// A note built: the file to write, whether a PDF has text to select, and why
@@ -76,7 +77,8 @@ final class NoteFileBuilder {
   /// [format]. [readText] and [readBytes] read it as it stands.
   ///
   /// [isCancelled] is asked between the stages; null comes back when it
-  /// answers true. [onPdfProgress] hears the drawing of a PDF.
+  /// answers true. [onPdfProgress] hears the drawing of a PDF. [slides] makes a
+  /// PDF of a slides note's slides (#534): one 16:9 sheet a slide.
   Future<ConvertBuilt?> build({
     required ExportFormat format,
     required String path,
@@ -85,6 +87,7 @@ final class NoteFileBuilder {
     required Future<Uint8List> Function() readBytes,
     required bool Function() isCancelled,
     PdfProgressListener? onPdfProgress,
+    bool slides = false,
   }) async {
     final title = p.basenameWithoutExtension(path);
     if (format == ExportFormat.markdown) {
@@ -153,6 +156,9 @@ final class NoteFileBuilder {
             mathCache: cache,
             onProgress: onPdfProgress,
             isCancelled: isCancelled,
+            slides: slides
+                ? [for (final slide in splitSlides(text)) slide.markdown]
+                : null,
             kanban: kanban,
             paper: paper,
           );

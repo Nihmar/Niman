@@ -2275,13 +2275,9 @@ final class HungarianStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Importálva ide: $folder (kihagyott fájlok: $count)';
   @override
-  String get convertAction => 'Átalakítás Markdownná…';
-  @override
   String get epubConvertCommand => 'EPUB átalakítása Markdownná…';
   @override
   String get epubConvertSettingsTitle => 'EPUB átalakítása Markdownná';
-  @override
-  String get convertTitle => 'Átalakítás Markdownná';
   @override
   String get epubConvertReading => 'A könyv olvasása…';
   @override
@@ -2295,8 +2291,6 @@ final class HungarianStrings extends Strings {
   String get convertOneNoteDetail => 'Az egész könyv egyetlen jegyzetben';
   @override
   String get convertInto => 'Ide';
-  @override
-  String get convertTarget => 'Átalakítás ebbe';
   @override
   String get convertTargetNote => 'Markdown jegyzet';
   @override
@@ -2313,11 +2307,6 @@ final class HungarianStrings extends Strings {
   String epubConvertNotABook(String name) => '„$name” nem olvasható EPUB';
   @override
   String get epubConvertTooLarge => 'Ez a könyv túl nagy az átalakításhoz';
-  @override
-  String get epubConvertFailed => 'A könyvet nem sikerült átalakítani';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Nyiss meg egy könyvtárat, hogy a könyvet jegyzetekké alakíthasd';
   @override
   String get addBookToLibrary => 'Hozzáadás a könyvtárhoz';
   @override
@@ -2342,16 +2331,11 @@ final class HungarianStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML-fájlok: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Nyiss meg egy könyvtárat, hogy a weboldalt jegyzetté alakíthasd';
-  @override
   String htmlConvertUnreadable(String name) => '„$name” nem olvasható';
   @override
   String get htmlConvertTooLarge => 'Ez az oldal túl nagy az átalakításhoz';
   @override
   String get htmlConvertCharset => 'Az oldal szövegkódolása nem támogatott';
-  @override
-  String get htmlConvertFailed => 'Az oldalt nem sikerült átalakítani';
   @override
   String get htmlDropTitle => 'Mi legyen az eldobott HTML-lel?';
   @override
@@ -2420,8 +2404,6 @@ final class HungarianStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Az exportálás nem sikerült: $error';
   @override
-  String get exportFolderTitle => 'Mappa exportálása…';
-  @override
   String get exportSelectionName => 'Kijelölés';
   @override
   String get exportLibraryTitle => 'Könyvtár exportálása…';
@@ -2429,10 +2411,6 @@ final class HungarianStrings extends Strings {
   String get exportNoteTitle => 'Jegyzet exportálása…';
   @override
   String get exportNoteOpenOne => 'Nyisson meg egy jegyzetet az exportáláshoz';
-  @override
-  String exportFolderHint(String action) =>
-      'Mappa exportálásához nyissa meg a sorához tartozó menüt a fában, és '
-      'válassza a „$action” parancsot.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6416,4 +6394,14 @@ final class HungarianStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'Az átalakítás nem sikerült: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Átalakítás…';
+  @override
+  String get convertLibraryCommand => 'Könyvtár átalakítása…';
+  @override
+  String get convertBookCommand => 'Könyv átalakítása…';
+  @override
+  String get convertPageCommand => 'Weboldal átalakítása…';
 }

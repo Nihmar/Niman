@@ -2237,13 +2237,9 @@ final class EstonianStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Imporditud kausta $folder (vahele jäetud faile: $count)';
   @override
-  String get convertAction => 'Teisenda Markdowniks…';
-  @override
   String get epubConvertCommand => 'Teisenda EPUB Markdowniks…';
   @override
   String get epubConvertSettingsTitle => 'Teisenda EPUB Markdowniks';
-  @override
-  String get convertTitle => 'Teisenda Markdowniks';
   @override
   String get epubConvertReading => 'Raamatut loetakse…';
   @override
@@ -2257,8 +2253,6 @@ final class EstonianStrings extends Strings {
   String get convertOneNoteDetail => 'Kogu raamat ühes märkmes';
   @override
   String get convertInto => 'Kausta';
-  @override
-  String get convertTarget => 'Teisenda';
   @override
   String get convertTargetNote => 'Markdown-märge';
   @override
@@ -2275,11 +2269,6 @@ final class EstonianStrings extends Strings {
   String epubConvertNotABook(String name) => '„$name“ ei ole loetav EPUB';
   @override
   String get epubConvertTooLarge => 'See raamat on teisendamiseks liiga suur';
-  @override
-  String get epubConvertFailed => 'Raamatut ei õnnestunud teisendada';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Raamatu märkmeteks teisendamiseks ava kogu';
   @override
   String get addBookToLibrary => 'Lisa kogusse';
   @override
@@ -2304,16 +2293,11 @@ final class EstonianStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML-faile: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Veebilehe märkmeks teisendamiseks ava kogu';
-  @override
   String htmlConvertUnreadable(String name) => '„$name“ ei õnnestunud lugeda';
   @override
   String get htmlConvertTooLarge => 'See leht on teisendamiseks liiga suur';
   @override
   String get htmlConvertCharset => 'Selle lehe tekstikodeeringut ei toetata';
-  @override
-  String get htmlConvertFailed => 'Lehte ei õnnestunud teisendada';
   @override
   String get htmlDropTitle => 'Mida teha ülekantud HTML-iga?';
   @override
@@ -2380,8 +2364,6 @@ final class EstonianStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Eksport ebaõnnestus: $error';
   @override
-  String get exportFolderTitle => 'Ekspordi kaust…';
-  @override
   String get exportSelectionName => 'Valik';
   @override
   String get exportLibraryTitle => 'Ekspordi teek…';
@@ -2389,9 +2371,6 @@ final class EstonianStrings extends Strings {
   String get exportNoteTitle => 'Ekspordi märge…';
   @override
   String get exportNoteOpenOne => 'Ava märge, et seda eksportida';
-  @override
-  String exportFolderHint(String action) =>
-      'Kausta eksportimiseks ava selle rea menüü puus ja vali „$action“.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6310,4 +6289,14 @@ final class EstonianStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'Teisendamine ebaõnnestus: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Teisenda…';
+  @override
+  String get convertLibraryCommand => 'Teisenda teek…';
+  @override
+  String get convertBookCommand => 'Teisenda raamat…';
+  @override
+  String get convertPageCommand => 'Teisenda veebileht…';
 }

@@ -6,10 +6,18 @@ import 'package:niman/src/ui/settings_areas.dart';
 @immutable
 final class PaletteSetting {
   /// A row titled [title] of [area], at [target].
-  const new({required this.title, required this.area, required this.target});
+  const new({
+    required this.title,
+    required this.area,
+    required this.target,
+    this.keywords = '',
+  });
 
   /// The row's own title, as the settings screen reads it.
   final String title;
+
+  /// Words that find it besides its title (what it was once called).
+  final String keywords;
 
   /// Where it lives, for the line under it.
   final String area;

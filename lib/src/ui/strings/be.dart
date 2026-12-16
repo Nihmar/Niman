@@ -2255,13 +2255,9 @@ final class BelarusianStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Імпартавана ў $folder (прапушчана файлаў: $count)';
   @override
-  String get convertAction => 'Пераўтварыць у Markdown…';
-  @override
   String get epubConvertCommand => 'Пераўтварыць EPUB у Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Пераўтварыць EPUB у Markdown';
-  @override
-  String get convertTitle => 'Пераўтварыць у Markdown';
   @override
   String get epubConvertReading => 'Чытанне кнігі…';
   @override
@@ -2275,8 +2271,6 @@ final class BelarusianStrings extends Strings {
   String get convertOneNoteDetail => 'Уся кніга ў адной нататцы';
   @override
   String get convertInto => 'У';
-  @override
-  String get convertTarget => 'Пераўтварыць у';
   @override
   String get convertTargetNote => 'Заўвага Markdown';
   @override
@@ -2294,11 +2288,6 @@ final class BelarusianStrings extends Strings {
       '«$name» не з’яўляецца чытэльным EPUB';
   @override
   String get epubConvertTooLarge => 'Гэта кніга завялікая для пераўтварэння';
-  @override
-  String get epubConvertFailed => 'Не ўдалося пераўтварыць кнігу';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Адкрыйце бібліятэку, каб пераўтварыць кнігу ў нататкі';
   @override
   String get addBookToLibrary => 'Дадаць у бібліятэку';
   @override
@@ -2322,9 +2311,6 @@ final class BelarusianStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'Файлы HTML: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Адкрыйце бібліятэку, каб пераўтварыць вэб-старонку ў нататку';
-  @override
   String htmlConvertUnreadable(String name) => '«$name» не ўдалося прачытаць';
   @override
   String get htmlConvertTooLarge =>
@@ -2332,8 +2318,6 @@ final class BelarusianStrings extends Strings {
   @override
   String get htmlConvertCharset =>
       'Кадзіроўка тэксту гэтай старонкі не падтрымліваецца';
-  @override
-  String get htmlConvertFailed => 'Не ўдалося пераўтварыць старонку';
   @override
   String get htmlDropTitle => 'Што рабіць з перацягнутым HTML?';
   @override
@@ -2402,8 +2386,6 @@ final class BelarusianStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Не ўдалося экспартаваць: $error';
   @override
-  String get exportFolderTitle => 'Экспарт папкі…';
-  @override
   String get exportSelectionName => 'Выбранае';
   @override
   String get exportLibraryTitle => 'Экспарт бібліятэкі…';
@@ -2411,10 +2393,6 @@ final class BelarusianStrings extends Strings {
   String get exportNoteTitle => 'Экспарт заўвагі…';
   @override
   String get exportNoteOpenOne => 'Адкрыйце заўвагу, каб яе экспартаваць';
-  @override
-  String exportFolderHint(String action) =>
-      'Каб экспартаваць папку, адкрыйце меню на яе радку ў дрэве і абярыце '
-      '«$action».';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6438,4 +6416,14 @@ final class BelarusianStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'Не ўдалося пераўтварыць: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Пераўтварыць…';
+  @override
+  String get convertLibraryCommand => 'Пераўтварыць бібліятэку…';
+  @override
+  String get convertBookCommand => 'Пераўтварыць кнігу…';
+  @override
+  String get convertPageCommand => 'Пераўтварыць вэб-старонку…';
 }

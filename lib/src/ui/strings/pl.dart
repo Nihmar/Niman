@@ -2282,13 +2282,9 @@ final class PolishStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Zaimportowano do $folder (pominięte pliki: $count)';
   @override
-  String get convertAction => 'Konwertuj na Markdown…';
-  @override
   String get epubConvertCommand => 'Konwertuj EPUB na Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Konwertuj EPUB na Markdown';
-  @override
-  String get convertTitle => 'Konwertuj na Markdown';
   @override
   String get epubConvertReading => 'Czytanie książki…';
   @override
@@ -2302,8 +2298,6 @@ final class PolishStrings extends Strings {
   String get convertOneNoteDetail => 'Cała książka w jednej notatce';
   @override
   String get convertInto => 'Do';
-  @override
-  String get convertTarget => 'Zamień na';
   @override
   String get convertTargetNote => 'Notatka Markdown';
   @override
@@ -2321,11 +2315,6 @@ final class PolishStrings extends Strings {
       '„$name” nie jest czytelnym plikiem EPUB';
   @override
   String get epubConvertTooLarge => 'Ta książka jest za duża do konwersji';
-  @override
-  String get epubConvertFailed => 'Nie udało się skonwertować książki';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Otwórz bibliotekę, aby skonwertować książkę na notatki';
   @override
   String get addBookToLibrary => 'Dodaj do biblioteki';
   @override
@@ -2350,17 +2339,12 @@ final class PolishStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'Pliki HTML: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Otwórz bibliotekę, aby skonwertować stronę internetową na notatkę';
-  @override
   String htmlConvertUnreadable(String name) => 'Nie można odczytać „$name”';
   @override
   String get htmlConvertTooLarge => 'Ta strona jest za duża do konwersji';
   @override
   String get htmlConvertCharset =>
       'Kodowanie tekstu tej strony nie jest obsługiwane';
-  @override
-  String get htmlConvertFailed => 'Nie udało się skonwertować strony';
   @override
   String get htmlDropTitle => 'Co zrobić z upuszczonym plikiem HTML?';
   @override
@@ -2430,8 +2414,6 @@ final class PolishStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Eksport nie powiódł się: $error';
   @override
-  String get exportFolderTitle => 'Eksportuj folder…';
-  @override
   String get exportSelectionName => 'Zaznaczenie';
   @override
   String get exportLibraryTitle => 'Eksportuj bibliotekę…';
@@ -2439,10 +2421,6 @@ final class PolishStrings extends Strings {
   String get exportNoteTitle => 'Eksportuj notatkę…';
   @override
   String get exportNoteOpenOne => 'Otwórz notatkę, aby ją wyeksportować';
-  @override
-  String exportFolderHint(String action) =>
-      'Aby wyeksportować folder, otwórz menu jego wiersza w drzewie i wybierz '
-      '„$action”.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6461,4 +6439,14 @@ final class PolishStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'Konwersja nie powiodła się: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Konwertuj…';
+  @override
+  String get convertLibraryCommand => 'Konwertuj bibliotekę…';
+  @override
+  String get convertBookCommand => 'Konwertuj książkę…';
+  @override
+  String get convertPageCommand => 'Konwertuj stronę internetową…';
 }

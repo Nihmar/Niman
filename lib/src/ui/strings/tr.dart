@@ -2243,13 +2243,9 @@ final class TurkishStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       '$folder klasörüne aktarıldı (atlanan dosyalar: $count)';
   @override
-  String get convertAction => 'Markdown’a dönüştür…';
-  @override
   String get epubConvertCommand => 'EPUB’u Markdown’a dönüştür…';
   @override
   String get epubConvertSettingsTitle => 'Bir EPUB’u Markdown’a dönüştür';
-  @override
-  String get convertTitle => 'Markdown’a dönüştür';
   @override
   String get epubConvertReading => 'Kitap okunuyor…';
   @override
@@ -2263,8 +2259,6 @@ final class TurkishStrings extends Strings {
   String get convertOneNoteDetail => 'Kitabın tamamı tek bir notta';
   @override
   String get convertInto => 'Hedef';
-  @override
-  String get convertTarget => 'Şuna dönüştür';
   @override
   String get convertTargetNote => 'Markdown notu';
   @override
@@ -2282,11 +2276,6 @@ final class TurkishStrings extends Strings {
       '“$name” okunabilir bir EPUB değil';
   @override
   String get epubConvertTooLarge => 'Bu kitap dönüştürmek için çok büyük';
-  @override
-  String get epubConvertFailed => 'Kitap dönüştürülemedi';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Bir kitabı notlara dönüştürmek için bir kitaplık açın';
   @override
   String get addBookToLibrary => 'Kütüphaneye ekle';
   @override
@@ -2311,16 +2300,11 @@ final class TurkishStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML dosyaları: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Bir web sayfasını nota dönüştürmek için bir kitaplık açın';
-  @override
   String htmlConvertUnreadable(String name) => '“$name” okunamadı';
   @override
   String get htmlConvertTooLarge => 'Bu sayfa dönüştürülemeyecek kadar büyük';
   @override
   String get htmlConvertCharset => 'Bu sayfanın metin kodlaması desteklenmiyor';
-  @override
-  String get htmlConvertFailed => 'Sayfa dönüştürülemedi';
   @override
   String get htmlDropTitle => 'Bırakılan HTML ile ne yapılsın?';
   @override
@@ -2388,8 +2372,6 @@ final class TurkishStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Dışa aktarma başarısız: $error';
   @override
-  String get exportFolderTitle => 'Klasörü dışa aktar…';
-  @override
   String get exportSelectionName => 'Seçim';
   @override
   String get exportLibraryTitle => 'Kitaplığı dışa aktar…';
@@ -2397,10 +2379,6 @@ final class TurkishStrings extends Strings {
   String get exportNoteTitle => 'Notu dışa aktar…';
   @override
   String get exportNoteOpenOne => 'Dışa aktarmak için bir not açın';
-  @override
-  String exportFolderHint(String action) =>
-      'Bir klasörü dışa aktarmak için ağaçtaki satırının menüsünü açıp '
-      '“$action” seçeneğini seçin.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6337,4 +6315,14 @@ final class TurkishStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'Dönüştürme başarısız: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Dönüştür…';
+  @override
+  String get convertLibraryCommand => 'Kitaplığı dönüştür…';
+  @override
+  String get convertBookCommand => 'Bir kitabı dönüştür…';
+  @override
+  String get convertPageCommand => 'Bir web sayfasını dönüştür…';
 }

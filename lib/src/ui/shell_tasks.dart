@@ -223,12 +223,13 @@ final class ShellTasks {
     await guard(() => todo.add(line));
   }
 
-  /// The lists the `todo` fences of a note are at this moment, for an export
-  /// to print in their place (#1152); none while the Todo feature is off,
-  /// where the fence is the code it is.
-  Future<PrintedTodoBlocks> exportBlocks(String path, String text) =>
+  /// The lists the `todo` fences with the given sources are at this moment,
+  /// for a conversion to print in their place (#1152): the note at
+  /// library-relative [path] is the one they are in. None while the Todo
+  /// feature is off, where the fence is the code it is.
+  Future<PrintedTodoBlocks> convertBlocks(List<String> sources, String path) =>
       session.librarySettings.features.value.isOn(LibraryFeature.todo)
-      ? ExportTodoBlocks(notes).of(text: text, notePath: path)
+      ? ExportTodoBlocks(notes).ofSources(sources, notePath: path)
       : Future<PrintedTodoBlocks>.value(const <String, PrintedTodoBlock>{});
 
   /// The `+`/`@`/`#` tokens the two files already use (#730): the Add

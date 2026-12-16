@@ -2277,13 +2277,9 @@ final class BasqueStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       '$folder karpetara inportatua (alde batera utzitako fitxategiak: $count)';
   @override
-  String get convertAction => 'Bihurtu Markdown-era…';
-  @override
   String get epubConvertCommand => 'Bihurtu EPUB Markdown-era…';
   @override
   String get epubConvertSettingsTitle => 'Bihurtu EPUB bat Markdown-era';
-  @override
-  String get convertTitle => 'Bihurtu Markdown-era';
   @override
   String get epubConvertReading => 'Liburua irakurtzen…';
   @override
@@ -2297,8 +2293,6 @@ final class BasqueStrings extends Strings {
   String get convertOneNoteDetail => 'Liburu osoa ohar bakar batean';
   @override
   String get convertInto => 'Hona';
-  @override
-  String get convertTarget => 'Bihurtu hau bezala';
   @override
   String get convertTargetNote => 'Markdown oharra';
   @override
@@ -2316,11 +2310,6 @@ final class BasqueStrings extends Strings {
       '«$name» ez da EPUB irakurgarri bat';
   @override
   String get epubConvertTooLarge => 'Liburu hau handiegia da bihurtzeko';
-  @override
-  String get epubConvertFailed => 'Ezin izan da liburua bihurtu';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Ireki liburutegi bat liburu bat ohar bihurtzeko';
   @override
   String get addBookToLibrary => 'Gehitu bibliotekara';
   @override
@@ -2345,16 +2334,11 @@ final class BasqueStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML fitxategiak: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Ireki liburutegi bat web-orri bat ohar bihurtzeko';
-  @override
   String htmlConvertUnreadable(String name) => '«$name» ezin izan da irakurri';
   @override
   String get htmlConvertTooLarge => 'Orri hau handiegia da bihurtzeko';
   @override
   String get htmlConvertCharset => 'Orri honen testu-kodeketa ez da onartzen';
-  @override
-  String get htmlConvertFailed => 'Ezin izan da orria bihurtu';
   @override
   String get htmlDropTitle => 'Zer egin jaregindako HTMLarekin?';
   @override
@@ -2423,8 +2407,6 @@ final class BasqueStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Esportazioak huts egin du: $error';
   @override
-  String get exportFolderTitle => 'Esportatu karpeta…';
-  @override
   String get exportSelectionName => 'Hautapena';
   @override
   String get exportLibraryTitle => 'Esportatu liburutegia…';
@@ -2432,10 +2414,6 @@ final class BasqueStrings extends Strings {
   String get exportNoteTitle => 'Esportatu oharra…';
   @override
   String get exportNoteOpenOne => 'Ireki ohar bat esportatzeko';
-  @override
-  String exportFolderHint(String action) =>
-      'Karpeta bat esportatzeko, ireki haren errenkadako menua zuhaitzean eta '
-      'aukeratu “$action”.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6458,4 +6436,14 @@ final class BasqueStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'Bihurketak huts egin du: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Bihurtu…';
+  @override
+  String get convertLibraryCommand => 'Bihurtu liburutegia…';
+  @override
+  String get convertBookCommand => 'Bihurtu liburu bat…';
+  @override
+  String get convertPageCommand => 'Bihurtu web-orri bat…';
 }

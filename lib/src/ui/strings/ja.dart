@@ -2119,13 +2119,9 @@ final class JapaneseStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       '$folder に読み込みました（除外したファイル：$count 件）';
   @override
-  String get convertAction => 'Markdown に変換…';
-  @override
   String get epubConvertCommand => 'EPUB を Markdown に変換…';
   @override
   String get epubConvertSettingsTitle => 'EPUB を Markdown に変換';
-  @override
-  String get convertTitle => 'Markdown に変換';
   @override
   String get epubConvertReading => '本を読み込んでいます…';
   @override
@@ -2139,8 +2135,6 @@ final class JapaneseStrings extends Strings {
   String get convertOneNoteDetail => '本全体を1つのノートに';
   @override
   String get convertInto => '保存先';
-  @override
-  String get convertTarget => '変換先';
   @override
   String get convertTargetNote => 'Markdownノート';
   @override
@@ -2156,10 +2150,6 @@ final class JapaneseStrings extends Strings {
   String epubConvertNotABook(String name) => '「$name」 は読み込める EPUB ではありません';
   @override
   String get epubConvertTooLarge => 'この本は大きすぎて変換できません';
-  @override
-  String get epubConvertFailed => '本を変換できませんでした';
-  @override
-  String get epubConvertNeedsLibrary => '本をノートに変換するにはライブラリを開いてください';
   @override
   String get addBookToLibrary => 'ライブラリに追加';
   @override
@@ -2183,15 +2173,11 @@ final class JapaneseStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML ファイル：$count 件';
   @override
-  String get htmlConvertNeedsLibrary => 'Web ページをノートに変換するにはライブラリを開いてください';
-  @override
   String htmlConvertUnreadable(String name) => '「$name」 を読み込めませんでした';
   @override
   String get htmlConvertTooLarge => 'このページは大きすぎて変換できません';
   @override
   String get htmlConvertCharset => 'このページの文字エンコーディングには対応していません';
-  @override
-  String get htmlConvertFailed => 'ページを変換できませんでした';
   @override
   String get htmlDropTitle => 'ドロップした HTML をどうしますか？';
   @override
@@ -2252,8 +2238,6 @@ final class JapaneseStrings extends Strings {
   @override
   String exportFailed(Object error) => 'エクスポートに失敗しました: $error';
   @override
-  String get exportFolderTitle => 'フォルダーをエクスポート…';
-  @override
   String get exportSelectionName => '選択';
   @override
   String get exportLibraryTitle => 'ライブラリをエクスポート…';
@@ -2261,9 +2245,6 @@ final class JapaneseStrings extends Strings {
   String get exportNoteTitle => 'ノートをエクスポート…';
   @override
   String get exportNoteOpenOne => 'ノートを開くとエクスポートできます';
-  @override
-  String exportFolderHint(String action) =>
-      'フォルダーをエクスポートするには、ツリーでその行のメニューを開いて「$action」を選びます。';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -5893,4 +5874,14 @@ final class JapaneseStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => '変換に失敗しました: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => '変換…';
+  @override
+  String get convertLibraryCommand => 'ライブラリを変換…';
+  @override
+  String get convertBookCommand => '本を変換…';
+  @override
+  String get convertPageCommand => 'ウェブページを変換…';
 }

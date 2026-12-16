@@ -2302,13 +2302,9 @@ final class CatalanStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Importat a $folder (fitxers omesos: $count)';
   @override
-  String get convertAction => 'Converteix a Markdown…';
-  @override
   String get epubConvertCommand => 'Converteix un EPUB a Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Converteix un EPUB a Markdown';
-  @override
-  String get convertTitle => 'Converteix a Markdown';
   @override
   String get epubConvertReading => 'S’està llegint el llibre…';
   @override
@@ -2322,8 +2318,6 @@ final class CatalanStrings extends Strings {
   String get convertOneNoteDetail => 'Tot el llibre en una sola nota';
   @override
   String get convertInto => 'A';
-  @override
-  String get convertTarget => 'Converteix a';
   @override
   String get convertTargetNote => 'Nota Markdown';
   @override
@@ -2342,11 +2336,6 @@ final class CatalanStrings extends Strings {
   @override
   String get epubConvertTooLarge =>
       'Aquest llibre és massa gran per convertir-lo';
-  @override
-  String get epubConvertFailed => 'No s’ha pogut convertir el llibre';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Obriu una biblioteca per convertir un llibre en notes';
   @override
   String get addBookToLibrary => 'Afegeix a la biblioteca';
   @override
@@ -2371,9 +2360,6 @@ final class CatalanStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'Fitxers HTML: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Obriu una biblioteca per convertir una pàgina web en una nota';
-  @override
   String htmlConvertUnreadable(String name) => '«$name» no s’ha pogut llegir';
   @override
   String get htmlConvertTooLarge =>
@@ -2381,8 +2367,6 @@ final class CatalanStrings extends Strings {
   @override
   String get htmlConvertCharset =>
       'La codificació del text d’aquesta pàgina no és compatible';
-  @override
-  String get htmlConvertFailed => 'No s’ha pogut convertir la pàgina';
   @override
   String get htmlDropTitle => 'Què voleu fer amb l’HTML deixat anar?';
   @override
@@ -2451,8 +2435,6 @@ final class CatalanStrings extends Strings {
   @override
   String exportFailed(Object error) => 'L’exportació ha fallat: $error';
   @override
-  String get exportFolderTitle => 'Exporta la carpeta…';
-  @override
   String get exportSelectionName => 'Selecció';
   @override
   String get exportLibraryTitle => 'Exporta la biblioteca…';
@@ -2460,10 +2442,6 @@ final class CatalanStrings extends Strings {
   String get exportNoteTitle => 'Exporta la nota…';
   @override
   String get exportNoteOpenOne => 'Obre una nota per exportar-la';
-  @override
-  String exportFolderHint(String action) =>
-      'Per exportar una carpeta, obre el menú de la seva fila a l’arbre i '
-      'tria «$action».';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6478,4 +6456,14 @@ final class CatalanStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'La conversió ha fallat: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Converteix…';
+  @override
+  String get convertLibraryCommand => 'Converteix la biblioteca…';
+  @override
+  String get convertBookCommand => 'Converteix un llibre…';
+  @override
+  String get convertPageCommand => 'Converteix una pàgina web…';
 }

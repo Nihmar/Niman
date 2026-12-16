@@ -19,7 +19,6 @@ import 'package:niman/src/core/tray.dart';
 import 'package:niman/src/editor/editor_only.dart';
 import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/export/pdf_printer.dart';
-import 'package:niman/src/import/html/html_file.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ocr/ocr_installation.dart';
@@ -37,12 +36,11 @@ import 'package:niman/src/ui/deferred_listenable.dart';
 import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/dismiss_chain.dart';
 import 'package:niman/src/ui/dock/close_overlay_action.dart';
-import 'package:niman/src/ui/epub_convert_flow.dart';
 import 'package:niman/src/ui/expanded_folders.dart';
+import 'package:niman/src/ui/export_seams.dart';
 import 'package:niman/src/ui/feature_off.dart';
 import 'package:niman/src/ui/features_link.dart';
 import 'package:niman/src/ui/history/history_flow.dart';
-import 'package:niman/src/ui/html_convert_flow.dart';
 import 'package:niman/src/ui/journal/journal_flow.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/kinds/flashcards/review_tab.dart';
@@ -56,9 +54,9 @@ import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/shell_annotation_flow.dart';
 import 'package:niman/src/ui/shell_commands.dart';
 import 'package:niman/src/ui/shell_compare_tab.dart';
+import 'package:niman/src/ui/shell_convert_flows.dart';
 import 'package:niman/src/ui/shell_create_flow.dart';
 import 'package:niman/src/ui/shell_dock.dart';
-import 'package:niman/src/ui/shell_export_flow.dart';
 import 'package:niman/src/ui/shell_fab.dart';
 import 'package:niman/src/ui/shell_features_intro.dart';
 import 'package:niman/src/ui/shell_files_pane.dart';
@@ -578,54 +576,37 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     _selection.selectFolder(item.path, expand: false);
   }
 
-  /// The exports: a note, a folder, the library (#24).
-  late final ShellExportFlow _exportFlow = ShellExportFlow(
+  /// Convert…, and Export slides as PDF (#1548): from the tree, the palette,
+  /// Settings, a drop and a share.
+  late final ShellConvertFlows _flows = ShellConvertFlows(
     controller: widget.controller,
+    seams: ExportSeams(
+      pdfPrinter: widget.pdfPrinter,
+      epubExport: widget.epubExport,
+      saveExportFile: widget.saveExportFile,
+      pickExportFolder: widget.pickExportFolder,
+      wide: () => _wide,
+    ),
     guard: _guard,
     saveOpen: () => widget.unsavedTracker.saveAll(),
-    saveExportFile: widget.saveExportFile,
-    pickExportFolder: widget.pickExportFolder,
-    pdfPrinter: widget.pdfPrinter,
     pdfEngineLookup: widget.pdfEngineLookup,
     epubMetadataProblem: widget.epubMetadataProblem,
-    epubExport: widget.epubExport,
     linkSource: () => _settings.linkSource,
-    todoBlocks: _tasks.exportBlocks,
-    wide: () => _wide,
-    shownNote: () => _shown.isAttachment ? null : _shown.path,
+    todoBlocks: _tasks.convertBlocks,
     reveal: _selection.revealFolder,
-  );
-
-  /// Converting a book into notes (#1138): from its row in the reader, the
-  /// tree, the palette, a drop or a share.
-  late final EpubConvertFlow _epubConvert = EpubConvertFlow(
-    session: widget.controller,
-    reveal: _selection.revealFolder,
-    open: (note) => _openNoteFromLink(note, null),
-  );
-
-  /// Converting a web page into a note (#1293), from the same places.
-  late final HtmlConvertFlow _htmlConvert = HtmlConvertFlow(
-    session: widget.controller,
-    reveal: _selection.revealFolder,
-    exports: _exportFlow.seams,
     open: (note) => _openNoteFromLink(note, null),
   );
 
   /// Converts the book or the web page at [path], absolute.
-  void _convertBook(String path) => unawaited(
-    isHtmlFile(path)
-        ? _htmlConvert.run(context, path)
-        : _epubConvert.run(context, path),
-  );
+  void _convertFile(String path) =>
+      unawaited(_flows.convert.convertFiles(context, [path]));
 
   /// Shares, Notion exports, books and folders brought in from outside.
   late final ShellImportFlow _imports = ShellImportFlow(
     controller: widget.controller,
     guard: _guard,
     capture: _captureFlow,
-    epubConvert: _epubConvert,
-    htmlConvert: _htmlConvert,
+    convert: _flows.convert,
     attachDropped: _noteActions.attachDropped,
     canAttachDropped: () => _noteActions.canAttachDropped,
     shareText: _quickNote.share,
@@ -641,8 +622,8 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     _rowActions,
     ShellMarkedBatch(
       rows: _rowActions,
-      exportSelection: (context, paths, anchor) =>
-          _exportFlow.runSelectionExport(context, paths, anchor: anchor),
+      convertSelection: (context, picks, onStarted) =>
+          _flows.convert.convertPicks(context, picks, onStarted: onStarted),
     ),
     _marks,
   );
@@ -664,7 +645,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   /// footer's New menu (issue #100 moved them into [ShellTreeMenus]).
   late final ShellTreeMenus _treeMenus = ShellTreeMenus(
     rows: _rowActions,
-    exports: _exportFlow,
+    convert: _flows.convert,
     journal: _journalFlow,
     capture: _captureFlow,
     features: () => _features,
@@ -727,16 +708,8 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     onOpenInNewTab: (path) => _workspace.show(path, newTab: true),
     onOpenBeside: (path) => _workspace.openBeside(path, SplitAxis.right),
     onHistory: _openHistory,
-    onExport: (path, anchor) =>
-        _exportFlow.runNoteExport(context, path, anchor: anchor),
-    onExportFolder: (path, anchor) =>
-        _exportFlow.runRowFolderExport(context, path, anchor),
+    onConvert: (picks) => _flows.convert.convertPicks(context, picks),
     onRecognize: _ocr.recognize,
-    onConvertFile: (path) {
-      if (widget.controller.root case final root?) {
-        _convertBook(p.join(root, path));
-      }
-    },
   );
 
   /// Note creation from the library's templates (#51, T-M4-07): the flow
@@ -786,10 +759,10 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   );
 
   /// What the settings ask of this shell: how many reminders a Features
-  /// switch cancelled (#1109), the exports Settings → Export starts (#1411).
+  /// switch cancelled (#1109), the conversions Settings starts (#1411, #1548).
   late final SettingsHost _settingsHost = SettingsHost(
     featureReconcile: () => _tasks.todo.featureReconcile,
-    exports: _exportFlow.settingsExports,
+    convert: _flows.settings(() => _shown.isAttachment ? null : _shown.path),
   );
 
   /// The open notes' kinds as their views report them, and the raw editor
@@ -901,7 +874,8 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     tasks: _tasks,
     unsaved: widget.unsavedTracker,
     window: widget.window,
-    exports: _exportFlow,
+    convert: _flows.convert,
+    slides: _flows.slides,
     rows: _rowActions,
     palette: () => _palette,
     read: ref.read,
@@ -940,7 +914,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     annotating: () => _annotations.enabled,
     annotate: _annotate,
     ocrActions: () => _ocr.actions,
-    convertBook: _convertBook,
+    convertBook: _convertFile,
     tasks: _tasks,
     unsaved: widget.unsavedTracker,
     spellCheck: widget.spellCheck,
@@ -955,7 +929,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     openNote: _openNoteFromLink,
     tabBodyFor: _bodies.bodyFor,
     wide: () => _wide,
-    exports: _exportFlow.seams,
+    exports: _flows.seams,
     context: () => context,
     mounted: () => mounted,
   );
@@ -1016,9 +990,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     quickNote: _quickNote,
     createFlow: _createFlow,
     captureFlow: _captureFlow,
-    exportFlow: _exportFlow,
-    epubConvert: _epubConvert,
-    htmlConvert: _htmlConvert,
+    convert: _flows.convert,
     journalFlow: _journalFlow,
     journalUi: () => _journalUi,
     immersive: _immersive,

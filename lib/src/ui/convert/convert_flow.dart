@@ -8,6 +8,7 @@ library;
 import 'dart:async';
 import 'dart:io';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/convert/convert_env.dart';
 import 'package:niman/src/convert/convert_options.dart';
@@ -23,6 +24,7 @@ import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/export/export_folder.dart';
 import 'package:niman/src/export/export_progress_host.dart';
 import 'package:niman/src/export/pdf_webview.dart';
+import 'package:niman/src/import/html/html_file.dart' show htmlPickerExtensions;
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/ui/convert/convert_dialog.dart';
@@ -111,17 +113,19 @@ final class ConvertFlow {
   bool get running => _running;
 
   /// Converts the rows picked in the tree: [picks] are library-relative.
+  /// [onStarted] is told when the run starts — the dialog confirmed, the
+  /// questions answered — which is when the tree's selection ends.
   Future<void> convertPicks(
     BuildContext context,
     List<ConvertPick> picks, {
-    Rect? anchor,
+    void Function()? onStarted,
   }) async {
     final root = session.root;
     if (root == null) return _needsLibrary(context);
     await convert(
       context,
       ConvertSources.fromLibrary(picks, root: root),
-      anchor: anchor,
+      onStarted: onStarted,
     );
   }
 
@@ -147,15 +151,33 @@ final class ConvertFlow {
     }
   }
 
+  /// Asks for a book — or, with [page], a saved web page — with the system's
+  /// picker, and converts it.
+  Future<void> pickAndConvert(
+    BuildContext context, {
+    required bool page,
+  }) async {
+    final picked = await FilePicker.pickFile(
+      dialogTitle: page
+          ? AppStrings.htmlConvertPickTitle
+          : AppStrings.epubConvertPickTitle,
+      type: FileType.custom,
+      allowedExtensions: page ? htmlPickerExtensions : const ['epub'],
+    );
+    final path = picked?.path;
+    if (path == null || !context.mounted) return;
+    await convertFiles(context, [path]);
+  }
+
   void _needsLibrary(BuildContext context) => ScaffoldMessenger.maybeOf(context)
       ?.showSnackBar(SnackBar(content: Text(AppStrings.convertNeedsLibrary)));
 
-  /// Converts [sources]: asks, runs and reports. [consume] are files to delete
-  /// at the end.
+  /// Converts [sources]: asks, runs and reports. [onStarted] is told when the
+  /// run starts; [consume] are files to delete at the end.
   Future<void> convert(
     BuildContext context,
     ConvertSources sources, {
-    Rect? anchor,
+    void Function()? onStarted,
     List<String> consume = const [],
   }) async {
     final root = session.root;
@@ -170,7 +192,7 @@ final class ConvertFlow {
       } else {
         _running = true;
         try {
-          await _convert(context, sources, root);
+          await _convert(context, sources, root, onStarted);
         } on Object catch (error, trace) {
           // Said, not lost in a future nobody waits for.
           _log.error('convert failed: $error\n$trace');
@@ -198,6 +220,7 @@ final class ConvertFlow {
     BuildContext context,
     ConvertSources sources,
     String root,
+    void Function()? onStarted,
   ) async {
     // What is converted is the note as it stands, not as it was last
     // written: the editors' pending edits land first.
@@ -254,6 +277,7 @@ final class ConvertFlow {
       wrote: (root, path) => session.wrote(root: root, files: [path]),
     );
     var steps = stepFactory(specs, env);
+    onStarted?.call();
     while (true) {
       final report = await _run(context, steps);
       if (!context.mounted) return;

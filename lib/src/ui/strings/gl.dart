@@ -2279,13 +2279,9 @@ final class GalicianStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Importado en $folder (ficheiros omitidos: $count)';
   @override
-  String get convertAction => 'Converter a Markdown…';
-  @override
   String get epubConvertCommand => 'Converter EPUB a Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Converter un EPUB a Markdown';
-  @override
-  String get convertTitle => 'Converter a Markdown';
   @override
   String get epubConvertReading => 'Lendo o libro…';
   @override
@@ -2299,8 +2295,6 @@ final class GalicianStrings extends Strings {
   String get convertOneNoteDetail => 'O libro enteiro nunha soa nota';
   @override
   String get convertInto => 'En';
-  @override
-  String get convertTarget => 'Converter en';
   @override
   String get convertTargetNote => 'Nota Markdown';
   @override
@@ -2318,11 +2312,6 @@ final class GalicianStrings extends Strings {
   @override
   String get epubConvertTooLarge =>
       'Este libro é grande de máis para convertelo';
-  @override
-  String get epubConvertFailed => 'Non se puido converter o libro';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Abre unha biblioteca para converter un libro en notas';
   @override
   String get addBookToLibrary => 'Engadir á biblioteca';
   @override
@@ -2348,9 +2337,6 @@ final class GalicianStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'Ficheiros HTML: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Abre unha biblioteca para converter unha páxina web en nota';
-  @override
   String htmlConvertUnreadable(String name) => '«$name» non se puido ler';
   @override
   String get htmlConvertTooLarge =>
@@ -2358,8 +2344,6 @@ final class GalicianStrings extends Strings {
   @override
   String get htmlConvertCharset =>
       'A codificación do texto desta páxina non é compatible';
-  @override
-  String get htmlConvertFailed => 'Non se puido converter a páxina';
   @override
   String get htmlDropTitle => 'Que facer co HTML soltado?';
   @override
@@ -2428,8 +2412,6 @@ final class GalicianStrings extends Strings {
   @override
   String exportFailed(Object error) => 'A exportación fallou: $error';
   @override
-  String get exportFolderTitle => 'Exportar o cartafol…';
-  @override
   String get exportSelectionName => 'Selección';
   @override
   String get exportLibraryTitle => 'Exportar a biblioteca…';
@@ -2437,10 +2419,6 @@ final class GalicianStrings extends Strings {
   String get exportNoteTitle => 'Exportar a nota…';
   @override
   String get exportNoteOpenOne => 'Abre unha nota para exportala';
-  @override
-  String exportFolderHint(String action) =>
-      'Para exportar un cartafol, abre o menú da súa fila na árbore e escolle '
-      '«$action».';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6426,4 +6404,14 @@ final class GalicianStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'A conversión fallou: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Converter…';
+  @override
+  String get convertLibraryCommand => 'Converter a biblioteca…';
+  @override
+  String get convertBookCommand => 'Converter un libro…';
+  @override
+  String get convertPageCommand => 'Converter unha páxina web…';
 }

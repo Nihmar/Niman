@@ -2283,13 +2283,9 @@ final class FinnishStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Tuotu kansioon $folder (pois jätettyjä tiedostoja: $count)';
   @override
-  String get convertAction => 'Muunna Markdowniksi…';
-  @override
   String get epubConvertCommand => 'Muunna EPUB Markdowniksi…';
   @override
   String get epubConvertSettingsTitle => 'Muunna EPUB Markdowniksi';
-  @override
-  String get convertTitle => 'Muunna Markdowniksi';
   @override
   String get epubConvertReading => 'Luetaan kirjaa…';
   @override
@@ -2303,8 +2299,6 @@ final class FinnishStrings extends Strings {
   String get convertOneNoteDetail => 'Koko kirja yhdessä muistiinpanossa';
   @override
   String get convertInto => 'Kohteeseen';
-  @override
-  String get convertTarget => 'Muunna muotoon';
   @override
   String get convertTargetNote => 'Markdown-muistiinpano';
   @override
@@ -2321,11 +2315,6 @@ final class FinnishStrings extends Strings {
   String epubConvertNotABook(String name) => '”$name” ei ole luettava EPUB';
   @override
   String get epubConvertTooLarge => 'Tämä kirja on liian suuri muunnettavaksi';
-  @override
-  String get epubConvertFailed => 'Kirjaa ei voitu muuntaa';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Avaa kirjasto muuntaaksesi kirjan muistiinpanoiksi';
   @override
   String get addBookToLibrary => 'Lisää kirjastoon';
   @override
@@ -2350,17 +2339,12 @@ final class FinnishStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML-tiedostoja: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Avaa kirjasto muuntaaksesi verkkosivun muistiinpanoksi';
-  @override
   String htmlConvertUnreadable(String name) =>
       'Tiedostoa ”$name” ei voitu lukea';
   @override
   String get htmlConvertTooLarge => 'Tämä sivu on liian suuri muunnettavaksi';
   @override
   String get htmlConvertCharset => 'Tämän sivun merkistökoodausta ei tueta';
-  @override
-  String get htmlConvertFailed => 'Sivua ei voitu muuntaa';
   @override
   String get htmlDropTitle => 'Mitä pudotetulle HTML-tiedostolle tehdään?';
   @override
@@ -2429,8 +2413,6 @@ final class FinnishStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Vienti epäonnistui: $error';
   @override
-  String get exportFolderTitle => 'Vie kansio…';
-  @override
   String get exportSelectionName => 'Valinta';
   @override
   String get exportLibraryTitle => 'Vie kirjasto…';
@@ -2438,10 +2420,6 @@ final class FinnishStrings extends Strings {
   String get exportNoteTitle => 'Vie muistiinpano…';
   @override
   String get exportNoteOpenOne => 'Avaa muistiinpano viedäksesi sen';
-  @override
-  String exportFolderHint(String action) =>
-      'Voit viedä kansion avaamalla sen rivin valikon puussa ja valitsemalla '
-      '”$action”.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6424,4 +6402,14 @@ final class FinnishStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'Muunnos epäonnistui: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Muunna…';
+  @override
+  String get convertLibraryCommand => 'Muunna kirjasto…';
+  @override
+  String get convertBookCommand => 'Muunna kirja…';
+  @override
+  String get convertPageCommand => 'Muunna verkkosivu…';
 }

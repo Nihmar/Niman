@@ -70,7 +70,7 @@ enum NoteMenuAction {
   makeFlashcards,
 
   /// Write the note out as a file (#24).
-  export,
+  convert,
 
   /// The Markdown cheatsheet (#265).
   cheatsheet,
@@ -313,9 +313,9 @@ final class NoteMenuButton extends StatelessWidget {
             ),
           _item(
             context,
-            NoteMenuAction.export,
-            Icons.save_alt_outlined,
-            AppStrings.exportTitle,
+            NoteMenuAction.convert,
+            Icons.transform_outlined,
+            AppStrings.convertCommand,
           ),
           if (!slides)
             _item(
@@ -427,9 +427,9 @@ final class NoteMenuButton extends StatelessWidget {
     ),
     _item(
       context,
-      NoteMenuAction.export,
-      Icons.save_alt_outlined,
-      AppStrings.exportTitle,
+      NoteMenuAction.convert,
+      Icons.transform_outlined,
+      AppStrings.convertCommand,
     ),
     menuDivider(context),
     _item(

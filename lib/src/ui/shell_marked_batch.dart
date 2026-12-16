@@ -1,8 +1,11 @@
 /// What several marked tree rows are given beyond a move and a delete
-/// (#1455): their export in one zip, a pin, and a copy of the files.
+/// (#1455): their conversion, a pin, and a copy of the files.
 library;
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:niman/src/convert/convert_sources.dart' show ConvertPick;
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/index_database.dart';
@@ -37,23 +40,25 @@ final class MarkedFacts {
   ];
 }
 
-/// The marked rows' export, pin and duplicate, through the single row's own.
+/// The marked rows' conversion, pin and duplicate, through the single row's
+/// own.
 final class ShellMarkedBatch {
-  /// Acts through [rows]; [exportSelection] runs the export of the paths.
-  new({required this.rows, required this.exportSelection});
+  /// Acts through [rows]; [convertSelection] runs the conversion of the picks.
+  new({required this.rows, required this.convertSelection});
 
   /// The actions on one row: their guard, their callbacks.
   final ShellRowActions rows;
 
-  /// Exports the library-relative paths in one zip, a pointer's menu
-  /// growing from the anchor: true once it ran, false when the user turned
-  /// back from a dialog.
-  final Future<bool> Function(
+  /// Converts the picked rows, library-relative. `onStarted` is told once the
+  /// run has started — the dialog confirmed, the questions answered — which is
+  /// when the selection ends, not when the run does: on a desktop it goes on
+  /// under its card for minutes.
+  final Future<void> Function(
     BuildContext context,
-    List<String> paths,
-    Rect anchor,
+    List<ConvertPick> picks,
+    void Function() onStarted,
   )
-  exportSelection;
+  convertSelection;
 
   /// What [paths] are, as the menu offers by it.
   Future<MarkedFacts> facts(List<String> paths) async {
@@ -62,10 +67,19 @@ final class ShellMarkedBatch {
     return MarkedFacts([for (final path in paths) ?await ops.find(path)]);
   }
 
-  /// Exports [paths] and what is under the folders among them, in one zip.
-  /// False when the user turned back from a dialog.
-  Future<bool> export(BuildContext context, List<String> paths, Rect anchor) =>
-      exportSelection(context, treeOutermost(paths), anchor);
+  /// Converts [paths], whatever they are — notes, folders, books, pages — as
+  /// one conversion. True once it started, false when the user turned back
+  /// from the dialog or a question: the selection (#1549) ends with the one
+  /// and stays through the other.
+  Future<bool> convert(BuildContext context, List<String> paths) async {
+    final found = await facts(treeOutermost(paths));
+    if (found.notes.isEmpty || !context.mounted) return false;
+    return await startedOrEnded(
+      (onStarted) => convertSelection(context, [
+        for (final note in found.notes) (path: note.path, isDir: note.isDir),
+      ], onStarted),
+    );
+  }
 
   /// Pins the notes among [facts] that are not pinned, or — [unpin] — takes
   /// the pin off those that are.
@@ -112,4 +126,28 @@ final class ShellMarkedBatch {
     );
     return true;
   }
+}
+
+/// Runs [run], and answers true as soon as it says it started — the dialog
+/// confirmed, the questions answered — while the work goes on; false when it
+/// ends without having started.
+///
+/// This is when the tree's selection ends (#1548): a run on a desktop goes on
+/// under its card for minutes, and a dialog turned back from leaves the
+/// selection as it was.
+Future<bool> startedOrEnded(
+  Future<void> Function(void Function() onStarted) run,
+) {
+  final started = Completer<bool>();
+  unawaited(
+    run(() {
+          if (!started.isCompleted) started.complete(true);
+        })
+        // A failure is the run's own to say; the selection stays.
+        .then<void>((_) {}, onError: (Object _) {})
+        .whenComplete(() {
+          if (!started.isCompleted) started.complete(false);
+        }),
+  );
+  return started.future;
 }

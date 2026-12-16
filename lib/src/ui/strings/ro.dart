@@ -2285,13 +2285,9 @@ final class RomanianStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Importat în $folder (fișiere omise: $count)';
   @override
-  String get convertAction => 'Convertește în Markdown…';
-  @override
   String get epubConvertCommand => 'Convertește EPUB în Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Convertește un EPUB în Markdown';
-  @override
-  String get convertTitle => 'Convertește în Markdown';
   @override
   String get epubConvertReading => 'Se citește cartea…';
   @override
@@ -2305,8 +2301,6 @@ final class RomanianStrings extends Strings {
   String get convertOneNoteDetail => 'Toată cartea într-o singură notă';
   @override
   String get convertInto => 'În';
-  @override
-  String get convertTarget => 'Convertește în';
   @override
   String get convertTargetNote => 'Notă Markdown';
   @override
@@ -2324,11 +2318,6 @@ final class RomanianStrings extends Strings {
   @override
   String get epubConvertTooLarge =>
       'Această carte este prea mare pentru a fi convertită';
-  @override
-  String get epubConvertFailed => 'Cartea nu a putut fi convertită';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Deschide o bibliotecă pentru a converti o carte în note';
   @override
   String get addBookToLibrary => 'Adaugă în bibliotecă';
   @override
@@ -2354,9 +2343,6 @@ final class RomanianStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'Fișiere HTML: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Deschide o bibliotecă pentru a converti o pagină web într-o notă';
-  @override
   String htmlConvertUnreadable(String name) => '„$name” nu a putut fi citit';
   @override
   String get htmlConvertTooLarge =>
@@ -2364,8 +2350,6 @@ final class RomanianStrings extends Strings {
   @override
   String get htmlConvertCharset =>
       'Codificarea textului acestei pagini nu este acceptată';
-  @override
-  String get htmlConvertFailed => 'Pagina nu a putut fi convertită';
   @override
   String get htmlDropTitle => 'Ce să se facă cu HTML-ul plasat aici?';
   @override
@@ -2434,8 +2418,6 @@ final class RomanianStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Exportul a eșuat: $error';
   @override
-  String get exportFolderTitle => 'Exportă folderul…';
-  @override
   String get exportSelectionName => 'Selecție';
   @override
   String get exportLibraryTitle => 'Exportă biblioteca…';
@@ -2443,10 +2425,6 @@ final class RomanianStrings extends Strings {
   String get exportNoteTitle => 'Exportă nota…';
   @override
   String get exportNoteOpenOne => 'Deschide o notă ca s-o exporți';
-  @override
-  String exportFolderHint(String action) =>
-      'Pentru a exporta un folder, deschide meniul rândului său din arbore și '
-      'alege „$action”.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6471,6 +6449,16 @@ final class RomanianStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'Conversia a eșuat: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Convertește…';
+  @override
+  String get convertLibraryCommand => 'Convertește biblioteca…';
+  @override
+  String get convertBookCommand => 'Convertește o carte…';
+  @override
+  String get convertPageCommand => 'Convertește o pagină web…';
 }
 
 /// The "de" Romanian puts between a number from 20 up and what it counts:

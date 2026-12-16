@@ -2258,13 +2258,9 @@ final class UkrainianStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Імпортовано до $folder (пропущено файлів: $count)';
   @override
-  String get convertAction => 'Перетворити на Markdown…';
-  @override
   String get epubConvertCommand => 'Перетворити EPUB на Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Перетворити EPUB на Markdown';
-  @override
-  String get convertTitle => 'Перетворити на Markdown';
   @override
   String get epubConvertReading => 'Читання книги…';
   @override
@@ -2278,8 +2274,6 @@ final class UkrainianStrings extends Strings {
   String get convertOneNoteDetail => 'Уся книга в одній нотатці';
   @override
   String get convertInto => 'До';
-  @override
-  String get convertTarget => 'Перетворити на';
   @override
   String get convertTargetNote => 'Нотатка Markdown';
   @override
@@ -2296,11 +2290,6 @@ final class UkrainianStrings extends Strings {
   String epubConvertNotABook(String name) => '«$name» не є читабельним EPUB';
   @override
   String get epubConvertTooLarge => 'Ця книга завелика для перетворення';
-  @override
-  String get epubConvertFailed => 'Не вдалося перетворити книгу';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Відкрийте бібліотеку, щоб перетворити книгу на нотатки';
   @override
   String get addBookToLibrary => 'Додати до бібліотеки';
   @override
@@ -2324,17 +2313,12 @@ final class UkrainianStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'Файли HTML: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Відкрийте бібліотеку, щоб перетворити вебсторінку на нотатку';
-  @override
   String htmlConvertUnreadable(String name) => '«$name» не вдалося прочитати';
   @override
   String get htmlConvertTooLarge => 'Ця сторінка завелика для перетворення';
   @override
   String get htmlConvertCharset =>
       'Кодування тексту цієї сторінки не підтримується';
-  @override
-  String get htmlConvertFailed => 'Не вдалося перетворити сторінку';
   @override
   String get htmlDropTitle => 'Що зробити з перетягнутим файлом HTML?';
   @override
@@ -2402,8 +2386,6 @@ final class UkrainianStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Експорт не вдався: $error';
   @override
-  String get exportFolderTitle => 'Експортувати теку…';
-  @override
   String get exportSelectionName => 'Вибране';
   @override
   String get exportLibraryTitle => 'Експортувати бібліотеку…';
@@ -2411,10 +2393,6 @@ final class UkrainianStrings extends Strings {
   String get exportNoteTitle => 'Експортувати нотатку…';
   @override
   String get exportNoteOpenOne => 'Відкрийте нотатку, щоб її експортувати';
-  @override
-  String exportFolderHint(String action) =>
-      'Щоб експортувати теку, відкрийте меню на її рядку в дереві й виберіть '
-      '«$action».';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6427,4 +6405,14 @@ final class UkrainianStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'Перетворення не вдалося: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Перетворити…';
+  @override
+  String get convertLibraryCommand => 'Перетворити бібліотеку…';
+  @override
+  String get convertBookCommand => 'Перетворити книгу…';
+  @override
+  String get convertPageCommand => 'Перетворити вебсторінку…';
 }

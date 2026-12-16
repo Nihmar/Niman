@@ -2255,13 +2255,9 @@ final class BosnianStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Uvezeno u $folder (izostavljene datoteke: $count)';
   @override
-  String get convertAction => 'Pretvori u Markdown…';
-  @override
   String get epubConvertCommand => 'Pretvori EPUB u Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Pretvori EPUB u Markdown';
-  @override
-  String get convertTitle => 'Pretvori u Markdown';
   @override
   String get epubConvertReading => 'Čitanje knjige…';
   @override
@@ -2275,8 +2271,6 @@ final class BosnianStrings extends Strings {
   String get convertOneNoteDetail => 'Cijela knjiga u jednoj bilješci';
   @override
   String get convertInto => 'U';
-  @override
-  String get convertTarget => 'Pretvori u';
   @override
   String get convertTargetNote => 'Markdown bilješka';
   @override
@@ -2293,11 +2287,6 @@ final class BosnianStrings extends Strings {
   String epubConvertNotABook(String name) => '„$name“ nije čitljiv EPUB';
   @override
   String get epubConvertTooLarge => 'Ova knjiga je prevelika za pretvaranje';
-  @override
-  String get epubConvertFailed => 'Knjigu nije bilo moguće pretvoriti';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Otvorite biblioteku da biste knjigu pretvorili u bilješke';
   @override
   String get addBookToLibrary => 'Dodaj u biblioteku';
   @override
@@ -2321,17 +2310,12 @@ final class BosnianStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML datoteke: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Otvorite biblioteku da biste web stranicu pretvorili u bilješku';
-  @override
   String htmlConvertUnreadable(String name) => '„$name“ se ne može pročitati';
   @override
   String get htmlConvertTooLarge => 'Ova stranica je prevelika za pretvaranje';
   @override
   String get htmlConvertCharset =>
       'Kodiranje teksta ove stranice nije podržano';
-  @override
-  String get htmlConvertFailed => 'Stranicu nije moguće pretvoriti';
   @override
   String get htmlDropTitle => 'Šta učiniti s ispuštenim HTML-om?';
   @override
@@ -2400,8 +2384,6 @@ final class BosnianStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Izvoz nije uspio: $error';
   @override
-  String get exportFolderTitle => 'Izvezi fasciklu…';
-  @override
   String get exportSelectionName => 'Odabrano';
   @override
   String get exportLibraryTitle => 'Izvezi biblioteku…';
@@ -2409,10 +2391,6 @@ final class BosnianStrings extends Strings {
   String get exportNoteTitle => 'Izvezi bilješku…';
   @override
   String get exportNoteOpenOne => 'Otvorite bilješku da biste je izvezli';
-  @override
-  String exportFolderHint(String action) =>
-      'Da izvezete fasciklu, otvorite meni na njenom redu u stablu i '
-      'odaberite „$action“.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6396,4 +6374,14 @@ final class BosnianStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'Pretvorba nije uspjela: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Pretvori…';
+  @override
+  String get convertLibraryCommand => 'Pretvori biblioteku…';
+  @override
+  String get convertBookCommand => 'Pretvori knjigu…';
+  @override
+  String get convertPageCommand => 'Pretvori web stranicu…';
 }

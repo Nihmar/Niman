@@ -1,6 +1,5 @@
-/// The progress of a conversion into notes (a book, #1138; a web page,
-/// #1293), with the way to stop it: one dialog for both, which differ only
-/// in what they are called and in what follows them.
+/// The progress of a folder's import (#1295), with the way to stop it: it
+/// closes itself when the work ends, however it ends.
 library;
 
 import 'dart:async';
@@ -10,14 +9,13 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
-/// How far a conversion has got: `done` of `total` steps, and the name of
-/// the one being written (`what`). The progress of the book's and of the
-/// page's conversion alike.
-typedef ConvertProgress = ({int done, int total, String what});
+/// How far an import has got: `done` of `total` steps, and the name of the
+/// one being written (`what`).
+typedef ImportProgress = ({int done, int total, String what});
 
-/// A conversion's progress, with the way to stop it; it closes itself when
-/// the conversion ends, however it ends.
-final class ConvertProgressDialog extends StatefulWidget {
+/// An import's progress, with the way to stop it; it closes itself when it
+/// ends, however it ends.
+final class ImportProgressDialog extends StatefulWidget {
   /// Follows a conversion: [progress] says how far it is, [done] ends when
   /// it does (with a value or an error), [cancel] asks it to stop.
   /// [reading] is what is said before the first step is known.
@@ -26,9 +24,9 @@ final class ConvertProgressDialog extends StatefulWidget {
     required this.done,
     required this.cancel,
     required this.reading,
+    required this.title,
     super.key,
     this.cancelKey,
-    this.title,
   });
 
   /// Puts the dialog over [context]'s screen, for the conversion whose
@@ -36,18 +34,18 @@ final class ConvertProgressDialog extends StatefulWidget {
   /// by stopping the conversion, and closes itself when that ends.
   static void show(
     BuildContext context, {
-    required ValueListenable<ConvertProgress?> progress,
+    required ValueListenable<ImportProgress?> progress,
     required Future<void> done,
     required Future<void> Function() cancel,
     required String reading,
-    String? title,
+    required String title,
     Key? key,
     Key? cancelKey,
   }) => unawaited(
     showDialog<void>(
       context: context,
       barrierDismissible: false,
-      builder: (context) => ConvertProgressDialog(
+      builder: (context) => ImportProgressDialog(
         key: key,
         progress: progress,
         done: done,
@@ -60,7 +58,7 @@ final class ConvertProgressDialog extends StatefulWidget {
   );
 
   /// How far the conversion is; null before its first step.
-  final ValueListenable<ConvertProgress?> progress;
+  final ValueListenable<ImportProgress?> progress;
 
   /// Ends when the conversion does.
   final Future<void> done;
@@ -74,14 +72,14 @@ final class ConvertProgressDialog extends StatefulWidget {
   /// The key of the Cancel button.
   final Key? cancelKey;
 
-  /// What the dialog is titled; "Convert to Markdown" when null.
-  final String? title;
+  /// What the dialog is titled.
+  final String title;
 
   @override
-  State<ConvertProgressDialog> createState() => _ConvertProgressDialogState();
+  State<ImportProgressDialog> createState() => _ImportProgressDialogState();
 }
 
-final class _ConvertProgressDialogState extends State<ConvertProgressDialog> {
+final class _ImportProgressDialogState extends State<ImportProgressDialog> {
   @override
   void initState() {
     super.initState();
@@ -105,8 +103,8 @@ final class _ConvertProgressDialogState extends State<ConvertProgressDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: Text(widget.title ?? AppStrings.convertTitle),
-    content: ValueListenableBuilder<ConvertProgress?>(
+    title: Text(widget.title),
+    content: ValueListenableBuilder<ImportProgress?>(
       valueListenable: widget.progress,
       builder: (context, progress, _) => Column(
         mainAxisSize: MainAxisSize.min,

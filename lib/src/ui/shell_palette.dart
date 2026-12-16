@@ -218,6 +218,7 @@ final class ShellPalette {
             title: entry.title,
             area: entry.area,
             target: (area: area, row: entry.rowKey),
+            keywords: entry.keywords,
           ),
     ];
   }

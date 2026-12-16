@@ -1476,10 +1476,8 @@ final class AppStrings {
   static String get importFolderReading => _s.importFolderReading;
   static String importFolderSkipped(String folder, int count) =>
       _s.importFolderSkipped(folder, count);
-  static String get convertAction => _s.convertAction;
   static String get epubConvertCommand => _s.epubConvertCommand;
   static String get epubConvertSettingsTitle => _s.epubConvertSettingsTitle;
-  static String get convertTitle => _s.convertTitle;
   static String get epubConvertReading => _s.epubConvertReading;
   static String get convertPerChapter => _s.convertPerChapter;
   static String convertPerChapterDetail(int notes, int folders) =>
@@ -1487,7 +1485,6 @@ final class AppStrings {
   static String get convertOneNote => _s.convertOneNote;
   static String get convertOneNoteDetail => _s.convertOneNoteDetail;
   static String get convertInto => _s.convertInto;
-  static String get convertTarget => _s.convertTarget;
   static String get convertTargetNote => _s.convertTargetNote;
   static String get convertStart => _s.convertStart;
   static String convertProgress(int done, int total) =>
@@ -1498,8 +1495,6 @@ final class AppStrings {
   static String epubConvertNotABook(String name) =>
       _s.epubConvertNotABook(name);
   static String get epubConvertTooLarge => _s.epubConvertTooLarge;
-  static String get epubConvertFailed => _s.epubConvertFailed;
-  static String get epubConvertNeedsLibrary => _s.epubConvertNeedsLibrary;
   static String get addBookToLibrary => _s.addBookToLibrary;
   static String addBookFailed(String name) => _s.addBookFailed(name);
   static String get convertChapterName => _s.convertChapterName;
@@ -1511,12 +1506,10 @@ final class AppStrings {
   static String get htmlConvertPickTitle => _s.htmlConvertPickTitle;
   static String get htmlConvertReading => _s.htmlConvertReading;
   static String htmlConvertMany(int count) => _s.htmlConvertMany(count);
-  static String get htmlConvertNeedsLibrary => _s.htmlConvertNeedsLibrary;
   static String htmlConvertUnreadable(String name) =>
       _s.htmlConvertUnreadable(name);
   static String get htmlConvertTooLarge => _s.htmlConvertTooLarge;
   static String get htmlConvertCharset => _s.htmlConvertCharset;
-  static String get htmlConvertFailed => _s.htmlConvertFailed;
   static String get htmlDropTitle => _s.htmlDropTitle;
   static String get htmlDropConvertDetail => _s.htmlDropConvertDetail;
   static String get htmlDropAttach => _s.htmlDropAttach;
@@ -1574,12 +1567,10 @@ final class AppStrings {
 
   static String get exportFormatMarkdown => _s.exportFormatMarkdown;
   static String get exportFormatHtml => _s.exportFormatHtml;
-  static String get exportFolderTitle => _s.exportFolderTitle;
   static String get exportSelectionName => _s.exportSelectionName;
   static String get exportLibraryTitle => _s.exportLibraryTitle;
   static String get exportNoteTitle => _s.exportNoteTitle;
   static String get exportNoteOpenOne => _s.exportNoteOpenOne;
-  static String exportFolderHint(String action) => _s.exportFolderHint(action);
   static String get exportFormatPdf => _s.exportFormatPdf;
   static String get exportFormatEpub => _s.exportFormatEpub;
   static String get exportEpubNoMetadataTitle => _s.exportEpubNoMetadataTitle;
@@ -3183,4 +3174,10 @@ final class AppStrings {
 
   // Convert: its dialog, its run and its report (#1548).
   static String convertFailed(Object error) => _s.convertFailed(error);
+
+  // Convert: its dialog, its run and its report (#1548).
+  static String get convertCommand => _s.convertCommand;
+  static String get convertLibraryCommand => _s.convertLibraryCommand;
+  static String get convertBookCommand => _s.convertBookCommand;
+  static String get convertPageCommand => _s.convertPageCommand;
 }

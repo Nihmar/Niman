@@ -2297,13 +2297,9 @@ final class GermanStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Importiert nach $folder (ausgelassene Dateien: $count)';
   @override
-  String get convertAction => 'In Markdown umwandeln…';
-  @override
   String get epubConvertCommand => 'EPUB in Markdown umwandeln…';
   @override
   String get epubConvertSettingsTitle => 'Ein EPUB in Markdown umwandeln';
-  @override
-  String get convertTitle => 'In Markdown umwandeln';
   @override
   String get epubConvertReading => 'Buch wird gelesen…';
   @override
@@ -2317,8 +2313,6 @@ final class GermanStrings extends Strings {
   String get convertOneNoteDetail => 'Das ganze Buch in einer Notiz';
   @override
   String get convertInto => 'Nach';
-  @override
-  String get convertTarget => 'Umwandeln in';
   @override
   String get convertTargetNote => 'Markdown-Notiz';
   @override
@@ -2336,11 +2330,6 @@ final class GermanStrings extends Strings {
   String epubConvertNotABook(String name) => '„$name“ ist kein lesbares EPUB';
   @override
   String get epubConvertTooLarge => 'Dieses Buch ist zu groß zum Umwandeln';
-  @override
-  String get epubConvertFailed => 'Das Buch konnte nicht umgewandelt werden';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Öffne eine Bibliothek, um ein Buch in Notizen umzuwandeln';
   @override
   String get addBookToLibrary => 'Zur Bibliothek hinzufügen';
   @override
@@ -2365,9 +2354,6 @@ final class GermanStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML-Dateien: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Öffne eine Bibliothek, um eine Webseite in eine Notiz umzuwandeln';
-  @override
   String htmlConvertUnreadable(String name) =>
       '„$name“ konnte nicht gelesen werden';
   @override
@@ -2375,8 +2361,6 @@ final class GermanStrings extends Strings {
   @override
   String get htmlConvertCharset =>
       'Die Zeichenkodierung dieser Seite wird nicht unterstützt';
-  @override
-  String get htmlConvertFailed => 'Die Seite konnte nicht umgewandelt werden';
   @override
   String get htmlDropTitle => 'Was soll mit dem abgelegten HTML geschehen?';
   @override
@@ -2447,8 +2431,6 @@ final class GermanStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Export fehlgeschlagen: $error';
   @override
-  String get exportFolderTitle => 'Ordner exportieren…';
-  @override
   String get exportSelectionName => 'Auswahl';
   @override
   String get exportLibraryTitle => 'Bibliothek exportieren…';
@@ -2456,10 +2438,6 @@ final class GermanStrings extends Strings {
   String get exportNoteTitle => 'Notiz exportieren…';
   @override
   String get exportNoteOpenOne => 'Eine Notiz öffnen, um sie zu exportieren';
-  @override
-  String exportFolderHint(String action) =>
-      'Um einen Ordner zu exportieren, das Menü seiner Zeile im Baum öffnen '
-      'und „$action“ wählen.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6506,4 +6484,14 @@ final class GermanStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'Umwandlung fehlgeschlagen: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Umwandeln…';
+  @override
+  String get convertLibraryCommand => 'Bibliothek umwandeln…';
+  @override
+  String get convertBookCommand => 'Buch umwandeln…';
+  @override
+  String get convertPageCommand => 'Webseite umwandeln…';
 }

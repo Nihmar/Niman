@@ -2259,13 +2259,9 @@ final class LithuanianStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Importuota į $folder (praleisti failai: $count)';
   @override
-  String get convertAction => 'Konvertuoti į Markdown…';
-  @override
   String get epubConvertCommand => 'Konvertuoti EPUB į Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Konvertuoti EPUB į Markdown';
-  @override
-  String get convertTitle => 'Konvertuoti į Markdown';
   @override
   String get epubConvertReading => 'Skaitoma knyga…';
   @override
@@ -2279,8 +2275,6 @@ final class LithuanianStrings extends Strings {
   String get convertOneNoteDetail => 'Visa knyga vienoje pastaboje';
   @override
   String get convertInto => 'Į';
-  @override
-  String get convertTarget => 'Konvertuoti į';
   @override
   String get convertTargetNote => 'Markdown pastaba';
   @override
@@ -2297,11 +2291,6 @@ final class LithuanianStrings extends Strings {
   String epubConvertNotABook(String name) => '„$name“ nėra skaitomas EPUB';
   @override
   String get epubConvertTooLarge => 'Ši knyga per didelė konvertuoti';
-  @override
-  String get epubConvertFailed => 'Knygos konvertuoti nepavyko';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Atidarykite biblioteką, kad knygą konvertuotumėte į pastabas';
   @override
   String get addBookToLibrary => 'Pridėti į biblioteką';
   @override
@@ -2325,16 +2314,11 @@ final class LithuanianStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML failai: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Atidarykite biblioteką, kad tinklalapį konvertuotumėte į pastabą';
-  @override
   String htmlConvertUnreadable(String name) => '„$name“ nepavyko perskaityti';
   @override
   String get htmlConvertTooLarge => 'Šis puslapis per didelis konvertuoti';
   @override
   String get htmlConvertCharset => 'Šio puslapio teksto koduotė nepalaikoma';
-  @override
-  String get htmlConvertFailed => 'Puslapio konvertuoti nepavyko';
   @override
   String get htmlDropTitle => 'Ką daryti su numestu HTML?';
   @override
@@ -2404,8 +2388,6 @@ final class LithuanianStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Eksportuoti nepavyko: $error';
   @override
-  String get exportFolderTitle => 'Eksportuoti aplanką…';
-  @override
   String get exportSelectionName => 'Pasirinkimas';
   @override
   String get exportLibraryTitle => 'Eksportuoti biblioteką…';
@@ -2413,10 +2395,6 @@ final class LithuanianStrings extends Strings {
   String get exportNoteTitle => 'Eksportuoti pastabą…';
   @override
   String get exportNoteOpenOne => 'Atidarykite pastabą, kad ją eksportuotumėte';
-  @override
-  String exportFolderHint(String action) =>
-      'Norėdami eksportuoti aplanką, medyje atidarykite jo eilutės meniu ir '
-      'pasirinkite „$action“.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6453,4 +6431,14 @@ final class LithuanianStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'Konvertuoti nepavyko: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Konvertuoti…';
+  @override
+  String get convertLibraryCommand => 'Konvertuoti biblioteką…';
+  @override
+  String get convertBookCommand => 'Konvertuoti knygą…';
+  @override
+  String get convertPageCommand => 'Konvertuoti tinklalapį…';
 }

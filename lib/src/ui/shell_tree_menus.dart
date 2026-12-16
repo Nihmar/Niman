@@ -13,22 +13,22 @@ import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/capture/capture_flow.dart';
+import 'package:niman/src/ui/convert/convert_flow.dart';
 import 'package:niman/src/ui/create_kinds.dart';
 import 'package:niman/src/ui/journal/journal_flow.dart';
-import 'package:niman/src/ui/shell_export_flow.dart';
 import 'package:niman/src/ui/shell_row_actions.dart';
 import 'package:niman/src/ui/shell_row_menu.dart';
 import 'package:niman/src/ui/shell_tree_footer.dart';
 
 /// The menus over the Files pane, run through the shell's row actions.
 final class ShellTreeMenus {
-  /// Menus whose choices [rows] carries out, [exports] writing a folder or
-  /// the library out, [journal] and [capture] behind the New menu's
+  /// Menus whose choices [rows] carries out, [convert] converting a folder or
+  /// the library, [journal] and [capture] behind the New menu's
   /// entries of theirs. [features], [offersOcr] and [wide] are read when a
   /// menu opens: what it offers follows them.
   new({
     required this.rows,
-    required this.exports,
+    required this.convert,
     required this.journal,
     required this.capture,
     required this.features,
@@ -40,8 +40,8 @@ final class ShellTreeMenus {
   /// The actions on one row, and the creation flows they hold.
   final ShellRowActions rows;
 
-  /// The exports: a folder's, the library's.
-  final ShellExportFlow exports;
+  /// Convert…: a folder's, the library's.
+  final ConvertFlow convert;
 
   /// Today's journal entry, the New menu's first entry.
   final JournalFlow journal;
@@ -155,11 +155,11 @@ final class ShellTreeMenus {
     );
     _treeMenuLog.debug('background menu closed -> $action');
     if (!context.mounted) return;
-    await _runBackground(context, action, '', position);
+    await _runBackground(context, action, '');
   }
 
   /// The right-click menu on the grid's empty space: a note, a note from
-  /// a template or a folder in the folder shown, and that folder's export
+  /// a template or a folder in the folder shown, and that folder's Convert
   /// (the library's at the root).
   Future<void> gridBackgroundAt(
     BuildContext context,
@@ -174,17 +174,16 @@ final class ShellTreeMenus {
       features: features(),
     );
     if (!context.mounted) return;
-    await _runBackground(context, action, folder, position);
+    await _runBackground(context, action, folder);
   }
 
   /// Runs an empty space's menu [action] in [folder] (`''` the root): the
-  /// export the menu offers there — a folder's, or the library's at the
+  /// conversion the menu offers there — a folder's, or the library's at the
   /// root — or what it makes.
   Future<void> _runBackground(
     BuildContext context,
     String? action,
     String folder,
-    Offset position,
   ) async {
     switch (action) {
       case 'note':
@@ -193,22 +192,12 @@ final class ShellTreeMenus {
         await rows.templates.createFromTemplate(context, parent: folder);
       case 'folder':
         await rows.creates.createFolder(context, parent: folder);
-      case 'exportfolder':
-        await exports.runFolderExport(
-          context,
-          folder,
-          library: false,
-          anchor: menuAnchorAt(position),
-        );
+      case 'convertfolder':
+        await convert.convertPicks(context, [(path: folder, isDir: true)]);
       case searchInFolderAction:
         searchInFolder?.call(folder);
-      case 'exportlibrary':
-        await exports.runFolderExport(
-          context,
-          '',
-          library: true,
-          anchor: menuAnchorAt(position),
-        );
+      case 'convertlibrary':
+        await convert.convertPicks(context, [(path: '', isDir: true)]);
       default:
         // The kinds a folder creates in place: one table (#1013).
         await createKindFromMenu(action, rows.creates, context, parent: folder);

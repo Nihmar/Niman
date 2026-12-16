@@ -199,7 +199,7 @@ final class _CommandPaletteState extends State<CommandPalette> {
     final ranked = paletteRank(
       widget.commands,
       query,
-      name: (c) => c.name,
+      name: (c) => '${c.name} ${c.keywords}',
       id: (c) => c.command,
       recent: widget.recentCommands,
     );
@@ -278,7 +278,7 @@ final class _CommandPaletteState extends State<CommandPalette> {
     return paletteRank(
       widget.settings,
       query,
-      name: (s) => '${s.area} ${s.title}',
+      name: (s) => '${s.area} ${s.title} ${s.keywords}',
       id: (s) => s.title,
     ).take(5).toList();
   }

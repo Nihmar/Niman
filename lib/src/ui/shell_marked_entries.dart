@@ -13,8 +13,8 @@ enum MarkedAction {
   /// Pins the notes, or takes the pin off.
   pin,
 
-  /// Exports the rows in one zip.
-  export,
+  /// Converts the rows: notes, folders, books and pages (#1548).
+  convert,
 
   /// Moves the rows into a folder.
   move,
@@ -50,9 +50,9 @@ List<MarkedEntry> markedEntries(MarkedFacts? facts) => [
     destructive: false,
   ),
   (
-    action: MarkedAction.export,
-    icon: Icons.save_alt_outlined,
-    label: '${AppStrings.exportTitle}…',
+    action: MarkedAction.convert,
+    icon: Icons.transform_outlined,
+    label: AppStrings.convertCommand,
     enabled: true,
     destructive: false,
   ),
@@ -79,10 +79,10 @@ List<MarkedEntry> markedEntries(MarkedFacts? facts) => [
   ),
 ];
 
-/// The bar's order: what is asked most — the export and the move — first, as
-/// the mockup draws it, where the menu opens on the pin.
+/// The bar's order: what is asked most — the conversion and the move — first,
+/// as the mockup draws it, where the menu opens on the pin.
 const List<MarkedAction> _barOrder = [
-  MarkedAction.export,
+  MarkedAction.convert,
   MarkedAction.move,
   MarkedAction.pin,
   MarkedAction.duplicate,

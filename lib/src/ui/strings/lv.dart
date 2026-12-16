@@ -2248,13 +2248,9 @@ final class LatvianStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Importēts mapē $folder (izlaisti faili: $count)';
   @override
-  String get convertAction => 'Pārvērst Markdown formātā…';
-  @override
   String get epubConvertCommand => 'Pārvērst EPUB Markdown formātā…';
   @override
   String get epubConvertSettingsTitle => 'Pārvērst EPUB Markdown formātā';
-  @override
-  String get convertTitle => 'Pārvērst Markdown formātā';
   @override
   String get epubConvertReading => 'Notiek grāmatas lasīšana…';
   @override
@@ -2268,8 +2264,6 @@ final class LatvianStrings extends Strings {
   String get convertOneNoteDetail => 'Visa grāmata vienā piezīmē';
   @override
   String get convertInto => 'Uz';
-  @override
-  String get convertTarget => 'Pārvērst par';
   @override
   String get convertTargetNote => 'Markdown piezīme';
   @override
@@ -2287,11 +2281,6 @@ final class LatvianStrings extends Strings {
   @override
   String get epubConvertTooLarge =>
       'Šī grāmata ir pārāk liela, lai to pārvērstu';
-  @override
-  String get epubConvertFailed => 'Grāmatu neizdevās pārvērst';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Atveriet bibliotēku, lai pārvērstu grāmatu piezīmēs';
   @override
   String get addBookToLibrary => 'Pievienot bibliotēkai';
   @override
@@ -2315,17 +2304,12 @@ final class LatvianStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML faili: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Atveriet bibliotēku, lai tīmekļa lapu pārvērstu piezīmē';
-  @override
   String htmlConvertUnreadable(String name) => '“$name” nevarēja nolasīt';
   @override
   String get htmlConvertTooLarge => 'Šī lapa ir pārāk liela, lai to pārvērstu';
   @override
   String get htmlConvertCharset =>
       'Šīs lapas teksta kodējums netiek atbalstīts';
-  @override
-  String get htmlConvertFailed => 'Lapu nevarēja pārvērst';
   @override
   String get htmlDropTitle => 'Ko darīt ar nomesto HTML?';
   @override
@@ -2392,8 +2376,6 @@ final class LatvianStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Eksportēšana neizdevās: $error';
   @override
-  String get exportFolderTitle => 'Eksportēt mapi…';
-  @override
   String get exportSelectionName => 'Atlase';
   @override
   String get exportLibraryTitle => 'Eksportēt bibliotēku…';
@@ -2401,10 +2383,6 @@ final class LatvianStrings extends Strings {
   String get exportNoteTitle => 'Eksportēt piezīmi…';
   @override
   String get exportNoteOpenOne => 'Atveriet piezīmi, lai to eksportētu';
-  @override
-  String exportFolderHint(String action) =>
-      'Lai eksportētu mapi, kokā atveriet tās rindas izvēlni un izvēlieties '
-      '„$action“.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6374,4 +6352,14 @@ final class LatvianStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'Pārvēršana neizdevās: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Pārvērst…';
+  @override
+  String get convertLibraryCommand => 'Pārvērst bibliotēku…';
+  @override
+  String get convertBookCommand => 'Pārvērst grāmatu…';
+  @override
+  String get convertPageCommand => 'Pārvērst tīmekļa lapu…';
 }

@@ -2255,13 +2255,9 @@ final class SlovakStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Importované do $folder (vynechané súbory: $count)';
   @override
-  String get convertAction => 'Previesť na Markdown…';
-  @override
   String get epubConvertCommand => 'Previesť EPUB na Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Previesť EPUB na Markdown';
-  @override
-  String get convertTitle => 'Previesť na Markdown';
   @override
   String get epubConvertReading => 'Číta sa kniha…';
   @override
@@ -2275,8 +2271,6 @@ final class SlovakStrings extends Strings {
   String get convertOneNoteDetail => 'Celá kniha v jednej poznámke';
   @override
   String get convertInto => 'Do';
-  @override
-  String get convertTarget => 'Previesť na';
   @override
   String get convertTargetNote => 'Poznámka Markdown';
   @override
@@ -2293,11 +2287,6 @@ final class SlovakStrings extends Strings {
   String epubConvertNotABook(String name) => '„$name“ nie je čitateľný EPUB';
   @override
   String get epubConvertTooLarge => 'Táto kniha je na prevod príliš veľká';
-  @override
-  String get epubConvertFailed => 'Knihu sa nepodarilo previesť';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Otvorte knižnicu, aby ste mohli previesť knihu na poznámky';
   @override
   String get addBookToLibrary => 'Pridať do knižnice';
   @override
@@ -2322,17 +2311,12 @@ final class SlovakStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'Súbory HTML: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Otvorte knižnicu, aby ste mohli previesť webovú stránku na poznámku';
-  @override
   String htmlConvertUnreadable(String name) => '„$name“ sa nepodarilo prečítať';
   @override
   String get htmlConvertTooLarge => 'Táto stránka je na prevod príliš veľká';
   @override
   String get htmlConvertCharset =>
       'Kódovanie textu tejto stránky nie je podporované';
-  @override
-  String get htmlConvertFailed => 'Stránku sa nepodarilo previesť';
   @override
   String get htmlDropTitle => 'Čo urobiť s presunutým súborom HTML?';
   @override
@@ -2401,8 +2385,6 @@ final class SlovakStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Export zlyhal: $error';
   @override
-  String get exportFolderTitle => 'Exportovať priečinok…';
-  @override
   String get exportSelectionName => 'Výber';
   @override
   String get exportLibraryTitle => 'Exportovať knižnicu…';
@@ -2411,9 +2393,6 @@ final class SlovakStrings extends Strings {
   @override
   String get exportNoteOpenOne =>
       'Otvorte poznámku, aby ste ju mohli exportovať';
-  @override
-  String exportFolderHint(String action) =>
-      'Priečinok exportujete z ponuky na jeho riadku v strome: „$action“.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6405,4 +6384,14 @@ final class SlovakStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'Prevod zlyhal: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Previesť…';
+  @override
+  String get convertLibraryCommand => 'Previesť knižnicu…';
+  @override
+  String get convertBookCommand => 'Previesť knihu…';
+  @override
+  String get convertPageCommand => 'Previesť webovú stránku…';
 }

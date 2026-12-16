@@ -2273,13 +2273,9 @@ final class BulgarianStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Импортирано в $folder (пропуснати файлове: $count)';
   @override
-  String get convertAction => 'Преобразуване в Markdown…';
-  @override
   String get epubConvertCommand => 'Преобразуване на EPUB в Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Преобразуване на EPUB в Markdown';
-  @override
-  String get convertTitle => 'Преобразуване в Markdown';
   @override
   String get epubConvertReading => 'Четене на книгата…';
   @override
@@ -2293,8 +2289,6 @@ final class BulgarianStrings extends Strings {
   String get convertOneNoteDetail => 'Цялата книга в една бележка';
   @override
   String get convertInto => 'В';
-  @override
-  String get convertTarget => 'Преобразуване в';
   @override
   String get convertTargetNote => 'Бележка в Markdown';
   @override
@@ -2312,11 +2306,6 @@ final class BulgarianStrings extends Strings {
   @override
   String get epubConvertTooLarge =>
       'Тази книга е твърде голяма за преобразуване';
-  @override
-  String get epubConvertFailed => 'Книгата не можа да бъде преобразувана';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Отворете библиотека, за да преобразувате книга в бележки';
   @override
   String get addBookToLibrary => 'Добавяне в библиотеката';
   @override
@@ -2342,9 +2331,6 @@ final class BulgarianStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML файлове: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Отворете библиотека, за да преобразувате уеб страница в бележка';
-  @override
   String htmlConvertUnreadable(String name) => '„$name“ не може да се прочете';
   @override
   String get htmlConvertTooLarge =>
@@ -2352,8 +2338,6 @@ final class BulgarianStrings extends Strings {
   @override
   String get htmlConvertCharset =>
       'Кодирането на текста на тази страница не се поддържа';
-  @override
-  String get htmlConvertFailed => 'Страницата не може да се преобразува';
   @override
   String get htmlDropTitle => 'Какво да се направи с пуснатия HTML?';
   @override
@@ -2423,8 +2407,6 @@ final class BulgarianStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Изнасянето не успя: $error';
   @override
-  String get exportFolderTitle => 'Изнасяне на папка…';
-  @override
   String get exportSelectionName => 'Избрани';
   @override
   String get exportLibraryTitle => 'Изнасяне на библиотеката…';
@@ -2432,10 +2414,6 @@ final class BulgarianStrings extends Strings {
   String get exportNoteTitle => 'Изнасяне на бележката…';
   @override
   String get exportNoteOpenOne => 'Отворете бележка, за да я изнесете';
-  @override
-  String exportFolderHint(String action) =>
-      'За да изнесете папка, отворете менюто на реда ѝ в дървото и изберете '
-      '„$action“.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6406,4 +6384,14 @@ final class BulgarianStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'Преобразуването не успя: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Преобразуване…';
+  @override
+  String get convertLibraryCommand => 'Преобразуване на библиотеката…';
+  @override
+  String get convertBookCommand => 'Преобразуване на книга…';
+  @override
+  String get convertPageCommand => 'Преобразуване на уеб страница…';
 }

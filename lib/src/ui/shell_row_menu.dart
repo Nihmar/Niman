@@ -8,11 +8,11 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/convert/convert_source.dart' show convertKindOf;
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/db/index_database.dart';
-import 'package:niman/src/import/html/html_file.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/create_kinds.dart';
 import 'package:niman/src/ui/file_icon.dart';
@@ -126,9 +126,9 @@ Future<String?> showRowMenuAt(
 /// `flashcards` or `folder`, or null.
 ///
 /// With [here] given — the folder the grid shows (#727) — "here" means
-/// that folder, and the caller creates inside it: the export entry is the
-/// folder's rather than the library's, and resolves to `exportfolder`
-/// instead of `exportlibrary`.
+/// that folder, and the caller creates inside it: the Convert entry is the
+/// folder's rather than the library's, and resolves to `convertfolder`
+/// instead of `convertlibrary`.
 Future<String?> showTreeBackgroundMenuAt(
   BuildContext context, {
   required Offset position,
@@ -173,12 +173,12 @@ Future<String?> showTreeBackgroundMenuAt(
           destructive: false,
         ),
       (
-        key: const Key('tree-menu-export'),
-        icon: Icons.save_alt_outlined,
+        key: const Key('tree-menu-convert'),
+        icon: Icons.transform_outlined,
         label: here == null
-            ? AppStrings.exportLibraryTitle
-            : AppStrings.exportFolderTitle,
-        value: here == null ? 'exportlibrary' : 'exportfolder',
+            ? AppStrings.convertLibraryCommand
+            : AppStrings.convertCommand,
+        value: here == null ? 'convertlibrary' : 'convertfolder',
         destructive: false,
       ),
     ],
@@ -466,17 +466,14 @@ _RowMenuParts _rowMenuParts(
   // What the file is: what it is called, where it lives, and — on the
   // desktop — the ways out of Niman, and a tab of its own.
   final file = <RowMenuEntry>[
-    // A folder, or a note: only a Markdown note is exported as a note —
-    // what `_exportNote` reads and writes back — so a picture or a PDF row
-    // does not offer an export that would silently re-encode it (M1).
-    if (note.isDir || isMarkdownNote(note.name))
+    // A folder, a note, a book, a web page: what Convert can make something
+    // of. A picture or a PDF row has nothing to become (#1548).
+    if (note.isDir || convertKindOf(note.name) != null)
       (
-        key: Key(note.isDir ? 'menu-export-folder' : 'menu-export'),
-        icon: Icons.save_alt_outlined,
-        label: note.isDir
-            ? AppStrings.exportFolderTitle
-            : AppStrings.exportTitle,
-        value: note.isDir ? 'exportfolder' : 'export',
+        key: const Key('menu-convert'),
+        icon: Icons.transform_outlined,
+        label: AppStrings.convertCommand,
+        value: 'convert',
         destructive: false,
       ),
     // A scan or a picture: its text into a note beside it (#594).
@@ -486,24 +483,6 @@ _RowMenuParts _rowMenuParts(
         icon: Icons.document_scanner_outlined,
         label: AppStrings.ocrRecognizeAction,
         value: 'recognize',
-        destructive: false,
-      ),
-    // A web page saved as a file: a note of the library (#1293).
-    if (!note.isDir && isHtmlFile(note.name))
-      (
-        key: const Key('menu-convert-html'),
-        icon: Icons.note_add_outlined,
-        label: AppStrings.convertAction,
-        value: 'converthtml',
-        destructive: false,
-      ),
-    // A book: its chapters into notes of the library (#1138).
-    if (!note.isDir && _isBook(note.name))
-      (
-        key: const Key('menu-convert-epub'),
-        icon: Icons.note_add_outlined,
-        label: AppStrings.convertAction,
-        value: 'convertepub',
         destructive: false,
       ),
     if (!note.isDir && offersNewTab)
@@ -598,6 +577,3 @@ _RowMenuParts _rowMenuParts(
 
   return (create: create, roles: roles, file: file, destroy: destroy);
 }
-
-/// Whether [name] is a book the app reads, and can convert into notes.
-bool _isBook(String name) => name.toLowerCase().endsWith('.epub');

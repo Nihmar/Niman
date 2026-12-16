@@ -2069,13 +2069,9 @@ final class ChineseStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       '已导入到 $folder（跳过的文件：$count 个）';
   @override
-  String get convertAction => '转换为 Markdown…';
-  @override
   String get epubConvertCommand => '将 EPUB 转换为 Markdown…';
   @override
   String get epubConvertSettingsTitle => '将 EPUB 转换为 Markdown';
-  @override
-  String get convertTitle => '转换为 Markdown';
   @override
   String get epubConvertReading => '正在读取图书…';
   @override
@@ -2089,8 +2085,6 @@ final class ChineseStrings extends Strings {
   String get convertOneNoteDetail => '整本书放在一个笔记中';
   @override
   String get convertInto => '保存到';
-  @override
-  String get convertTarget => '转换为';
   @override
   String get convertTargetNote => 'Markdown 笔记';
   @override
@@ -2106,10 +2100,6 @@ final class ChineseStrings extends Strings {
   String epubConvertNotABook(String name) => '“$name” 不是可读取的 EPUB';
   @override
   String get epubConvertTooLarge => '这本书太大，无法转换';
-  @override
-  String get epubConvertFailed => '无法转换这本书';
-  @override
-  String get epubConvertNeedsLibrary => '请打开一个资料库，以便将图书转换为笔记';
   @override
   String get addBookToLibrary => '添加到文库';
   @override
@@ -2133,15 +2123,11 @@ final class ChineseStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML 文件：$count 个';
   @override
-  String get htmlConvertNeedsLibrary => '请打开一个资料库，以便将网页转换为笔记';
-  @override
   String htmlConvertUnreadable(String name) => '无法读取“$name”';
   @override
   String get htmlConvertTooLarge => '这个网页太大，无法转换';
   @override
   String get htmlConvertCharset => '不支持此网页的文本编码';
-  @override
-  String get htmlConvertFailed => '无法转换此网页';
   @override
   String get htmlDropTitle => '如何处理拖入的 HTML？';
   @override
@@ -2202,8 +2188,6 @@ final class ChineseStrings extends Strings {
   @override
   String exportFailed(Object error) => '导出失败：$error';
   @override
-  String get exportFolderTitle => '导出文件夹…';
-  @override
   String get exportSelectionName => '所选内容';
   @override
   String get exportLibraryTitle => '导出库…';
@@ -2211,9 +2195,6 @@ final class ChineseStrings extends Strings {
   String get exportNoteTitle => '导出笔记…';
   @override
   String get exportNoteOpenOne => '打开笔记后即可导出';
-  @override
-  String exportFolderHint(String action) =>
-      '要导出文件夹，请在文件树中打开其所在行的菜单，然后选择“$action”。';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -5768,4 +5749,14 @@ final class ChineseStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => '转换失败：$error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => '转换…';
+  @override
+  String get convertLibraryCommand => '转换库…';
+  @override
+  String get convertBookCommand => '转换一本书…';
+  @override
+  String get convertPageCommand => '转换网页…';
 }

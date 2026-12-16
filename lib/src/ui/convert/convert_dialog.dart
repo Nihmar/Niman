@@ -160,6 +160,13 @@ final class _ConvertDialogState extends State<ConvertDialog> {
     }
   }
 
+  /// What is being read: the folders' notes, a book, or a page.
+  String get _readingText => widget.sources.counting
+      ? AppStrings.convertCounting
+      : widget.sources.books.isNotEmpty
+      ? AppStrings.epubConvertReading
+      : AppStrings.htmlConvertReading;
+
   Future<void> _pickFolder() async {
     final picked = await widget.pickFolder(_choices.folder);
     if (picked == null || !mounted) return;
@@ -238,7 +245,7 @@ final class _ConvertDialogState extends State<ConvertDialog> {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 ),
                 const SizedBox(width: 16),
-                Expanded(child: Text(AppStrings.convertCounting)),
+                Expanded(child: Text(_readingText)),
               ],
             ),
           )

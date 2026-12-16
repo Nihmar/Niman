@@ -20,8 +20,8 @@ import 'package:niman/src/ui/tree_marks.dart';
 /// The marked rows' actions, through the single row's own.
 final class ShellMarkedActions {
   /// Acts through [rows], the shell's actions on one row; [batch] gives
-  /// them their export, pin and copy (#1455). An action that is carried out
-  /// ends the selection (#1549) that [marks] holds.
+  /// them their conversion, pin and copy (#1455, #1548). An action that is
+  /// carried out ends the selection (#1549) that [marks] holds.
   new(this.rows, this.batch, this.marks);
 
   /// The actions on one row: their guard, their callbacks, their moves.
@@ -37,7 +37,7 @@ final class ShellMarkedActions {
   Future<void> _lastMove = Future<void>.value();
 
   /// The menu of [paths], at [anchor]: how many, then what they can be
-  /// given — Pin, Export…, Move…, Duplicate — and Delete.
+  /// given — Pin, Convert…, Move…, Duplicate — and Delete.
   Future<void> menu(
     BuildContext context,
     List<String> paths,
@@ -84,8 +84,8 @@ final class ShellMarkedActions {
     switch (action) {
       case MarkedAction.pin:
         done = await batch.pin(facts, unpin: facts.unpins);
-      case MarkedAction.export:
-        done = await batch.export(context, paths, anchor);
+      case MarkedAction.convert:
+        done = await batch.convert(context, paths);
       case MarkedAction.duplicate:
         done = await batch.duplicate(context, facts);
       case MarkedAction.move:

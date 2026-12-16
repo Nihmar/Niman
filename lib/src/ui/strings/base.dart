@@ -1390,17 +1390,14 @@ abstract base class Strings {
   String importFolderSkipped(String folder, int count);
   // Converting an EPUB into notes (#1138). The chapter name keeps `{n}`
   // for the number: the conversion fills it in on its isolate.
-  String get convertAction;
   String get epubConvertCommand;
   String get epubConvertSettingsTitle;
-  String get convertTitle;
   String get epubConvertReading;
   String get convertPerChapter;
   String convertPerChapterDetail(int notes, int folders);
   String get convertOneNote;
   String get convertOneNoteDetail;
   String get convertInto;
-  String get convertTarget;
   String get convertTargetNote;
   String get convertStart;
   String convertProgress(int done, int total);
@@ -1408,8 +1405,6 @@ abstract base class Strings {
   String get epubConvertProtected;
   String epubConvertNotABook(String name);
   String get epubConvertTooLarge;
-  String get epubConvertFailed;
-  String get epubConvertNeedsLibrary;
   String get addBookToLibrary;
   String addBookFailed(String name);
   String get convertChapterName;
@@ -1421,11 +1416,9 @@ abstract base class Strings {
   String get htmlConvertPickTitle;
   String get htmlConvertReading;
   String htmlConvertMany(int count);
-  String get htmlConvertNeedsLibrary;
   String htmlConvertUnreadable(String name);
   String get htmlConvertTooLarge;
   String get htmlConvertCharset;
-  String get htmlConvertFailed;
   String get htmlDropTitle;
   String get htmlDropConvertDetail;
   String get htmlDropAttach;
@@ -1463,12 +1456,10 @@ abstract base class Strings {
   String get pdfPaperSubtitle;
   String get exportFormatMarkdown;
   String get exportFormatHtml;
-  String get exportFolderTitle;
   String get exportSelectionName;
   String get exportLibraryTitle;
   String get exportNoteTitle;
   String get exportNoteOpenOne;
-  String exportFolderHint(String action);
   String get exportFormatPdf;
   String get exportFormatEpub;
 
@@ -3420,4 +3411,10 @@ abstract base class Strings {
 
   // Convert: its dialog, its run and its report (#1548).
   String convertFailed(Object error);
+
+  // Convert: its dialog, its run and its report (#1548).
+  String get convertCommand;
+  String get convertLibraryCommand;
+  String get convertBookCommand;
+  String get convertPageCommand;
 }

@@ -2289,13 +2289,9 @@ final class ItalianStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Importata in $folder (file saltati: $count)';
   @override
-  String get convertAction => 'Converti in Markdown…';
-  @override
   String get epubConvertCommand => 'Converti EPUB in Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Converti un EPUB in Markdown';
-  @override
-  String get convertTitle => 'Converti in Markdown';
   @override
   String get epubConvertReading => 'Lettura del libro…';
   @override
@@ -2309,8 +2305,6 @@ final class ItalianStrings extends Strings {
   String get convertOneNoteDetail => 'Tutto il libro in una sola nota';
   @override
   String get convertInto => 'In';
-  @override
-  String get convertTarget => 'Converti in';
   @override
   String get convertTargetNote => 'Nota Markdown';
   @override
@@ -2328,11 +2322,6 @@ final class ItalianStrings extends Strings {
   @override
   String get epubConvertTooLarge =>
       'Questo libro è troppo grande da convertire';
-  @override
-  String get epubConvertFailed => 'Non è stato possibile convertire il libro';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Apri una libreria per convertire un libro in note';
   @override
   String get addBookToLibrary => 'Aggiungi alla libreria';
   @override
@@ -2357,9 +2346,6 @@ final class ItalianStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'File HTML: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Apri una libreria per convertire una pagina web in nota';
-  @override
   String htmlConvertUnreadable(String name) => '«$name» non può essere letto';
   @override
   String get htmlConvertTooLarge =>
@@ -2367,8 +2353,6 @@ final class ItalianStrings extends Strings {
   @override
   String get htmlConvertCharset =>
       'La codifica del testo di questa pagina non è supportata';
-  @override
-  String get htmlConvertFailed => 'Non è stato possibile convertire la pagina';
   @override
   String get htmlDropTitle => 'Cosa fare con l’HTML trascinato?';
   @override
@@ -2437,8 +2421,6 @@ final class ItalianStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Esportazione non riuscita: $error';
   @override
-  String get exportFolderTitle => 'Esporta cartella…';
-  @override
   String get exportSelectionName => 'Selezione';
   @override
   String get exportLibraryTitle => 'Esporta libreria…';
@@ -2446,10 +2428,6 @@ final class ItalianStrings extends Strings {
   String get exportNoteTitle => 'Esporta nota…';
   @override
   String get exportNoteOpenOne => 'Apri una nota per esportarla';
-  @override
-  String exportFolderHint(String action) =>
-      'Per esportare una cartella, apri il menu della sua riga nell’albero e '
-      'scegli “$action”.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6440,4 +6418,14 @@ final class ItalianStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'Conversione non riuscita: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Converti…';
+  @override
+  String get convertLibraryCommand => 'Converti libreria…';
+  @override
+  String get convertBookCommand => 'Converti un libro…';
+  @override
+  String get convertPageCommand => 'Converti una pagina web…';
 }

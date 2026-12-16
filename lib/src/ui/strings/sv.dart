@@ -2273,13 +2273,9 @@ final class SwedishStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Importerad till $folder (utelämnade filer: $count)';
   @override
-  String get convertAction => 'Konvertera till Markdown…';
-  @override
   String get epubConvertCommand => 'Konvertera EPUB till Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Konvertera en EPUB till Markdown';
-  @override
-  String get convertTitle => 'Konvertera till Markdown';
   @override
   String get epubConvertReading => 'Läser boken…';
   @override
@@ -2293,8 +2289,6 @@ final class SwedishStrings extends Strings {
   String get convertOneNoteDetail => 'Hela boken i en enda anteckning';
   @override
   String get convertInto => 'Till';
-  @override
-  String get convertTarget => 'Konvertera till';
   @override
   String get convertTargetNote => 'Markdown-anteckning';
   @override
@@ -2312,11 +2306,6 @@ final class SwedishStrings extends Strings {
   @override
   String get epubConvertTooLarge =>
       'Den här boken är för stor för att konverteras';
-  @override
-  String get epubConvertFailed => 'Boken kunde inte konverteras';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Öppna ett bibliotek för att konvertera en bok till anteckningar';
   @override
   String get addBookToLibrary => 'Lägg till i biblioteket';
   @override
@@ -2341,17 +2330,12 @@ final class SwedishStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML-filer: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Öppna ett bibliotek för att konvertera en webbsida till en anteckning';
-  @override
   String htmlConvertUnreadable(String name) => '”$name” kunde inte läsas';
   @override
   String get htmlConvertTooLarge =>
       'Den här sidan är för stor för att konverteras';
   @override
   String get htmlConvertCharset => 'Textkodningen för den här sidan stöds inte';
-  @override
-  String get htmlConvertFailed => 'Sidan kunde inte konverteras';
   @override
   String get htmlDropTitle => 'Vad ska göras med den släppta HTML-filen?';
   @override
@@ -2420,8 +2404,6 @@ final class SwedishStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Exporten misslyckades: $error';
   @override
-  String get exportFolderTitle => 'Exportera mapp…';
-  @override
   String get exportSelectionName => 'Markering';
   @override
   String get exportLibraryTitle => 'Exportera bibliotek…';
@@ -2429,10 +2411,6 @@ final class SwedishStrings extends Strings {
   String get exportNoteTitle => 'Exportera anteckning…';
   @override
   String get exportNoteOpenOne => 'Öppna en anteckning för att exportera den';
-  @override
-  String exportFolderHint(String action) =>
-      'Om du vill exportera en mapp öppnar du menyn på dess rad i trädet och '
-      'väljer ”$action”.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6415,4 +6393,14 @@ final class SwedishStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'Konverteringen misslyckades: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Konvertera…';
+  @override
+  String get convertLibraryCommand => 'Konvertera bibliotek…';
+  @override
+  String get convertBookCommand => 'Konvertera en bok…';
+  @override
+  String get convertPageCommand => 'Konvertera en webbsida…';
 }

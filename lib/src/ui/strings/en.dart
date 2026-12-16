@@ -2237,13 +2237,9 @@ final class EnglishStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Imported into $folder (files left out: $count)';
   @override
-  String get convertAction => 'Convert to Markdown…';
-  @override
   String get epubConvertCommand => 'Convert EPUB to Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Convert an EPUB to Markdown';
-  @override
-  String get convertTitle => 'Convert to Markdown';
   @override
   String get epubConvertReading => 'Reading the book…';
   @override
@@ -2257,8 +2253,6 @@ final class EnglishStrings extends Strings {
   String get convertOneNoteDetail => 'The whole book in a single note';
   @override
   String get convertInto => 'Into';
-  @override
-  String get convertTarget => 'Convert to';
   @override
   String get convertTargetNote => 'Markdown note';
   @override
@@ -2276,11 +2270,6 @@ final class EnglishStrings extends Strings {
       '“$name” is not an EPUB that can be read';
   @override
   String get epubConvertTooLarge => 'This book is too large to convert';
-  @override
-  String get epubConvertFailed => 'The book could not be converted';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Open a library to convert a book into notes';
   @override
   String get addBookToLibrary => 'Add to library';
   @override
@@ -2304,17 +2293,12 @@ final class EnglishStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML files: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Open a library to convert a web page into a note';
-  @override
   String htmlConvertUnreadable(String name) => '“$name” could not be read';
   @override
   String get htmlConvertTooLarge => 'This page is too large to convert';
   @override
   String get htmlConvertCharset =>
       'The text encoding of this page is not supported';
-  @override
-  String get htmlConvertFailed => 'The page could not be converted';
   @override
   String get htmlDropTitle => 'What to do with the dropped HTML?';
   @override
@@ -2382,8 +2366,6 @@ final class EnglishStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Export failed: $error';
   @override
-  String get exportFolderTitle => 'Export folder…';
-  @override
   String get exportSelectionName => 'Selection';
   @override
   String get exportLibraryTitle => 'Export library…';
@@ -2391,10 +2373,6 @@ final class EnglishStrings extends Strings {
   String get exportNoteTitle => 'Export note…';
   @override
   String get exportNoteOpenOne => 'Open a note to export it';
-  @override
-  String exportFolderHint(String action) =>
-      'To export a folder, open the menu on its row in the tree and choose '
-      '“$action”.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6302,4 +6280,14 @@ final class EnglishStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'Conversion failed: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Convert…';
+  @override
+  String get convertLibraryCommand => 'Convert library…';
+  @override
+  String get convertBookCommand => 'Convert a book…';
+  @override
+  String get convertPageCommand => 'Convert a web page…';
 }

@@ -2333,13 +2333,9 @@ final class GreekStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Εισήχθη στο $folder (αρχεία που παραλείφθηκαν: $count)';
   @override
-  String get convertAction => 'Μετατροπή σε Markdown…';
-  @override
   String get epubConvertCommand => 'Μετατροπή EPUB σε Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Μετατροπή ενός EPUB σε Markdown';
-  @override
-  String get convertTitle => 'Μετατροπή σε Markdown';
   @override
   String get epubConvertReading => 'Ανάγνωση του βιβλίου…';
   @override
@@ -2353,8 +2349,6 @@ final class GreekStrings extends Strings {
   String get convertOneNoteDetail => 'Όλο το βιβλίο σε μία σημείωση';
   @override
   String get convertInto => 'Σε';
-  @override
-  String get convertTarget => 'Μετατροπή σε';
   @override
   String get convertTargetNote => 'Σημείωση Markdown';
   @override
@@ -2374,11 +2368,6 @@ final class GreekStrings extends Strings {
   @override
   String get epubConvertTooLarge =>
       'Αυτό το βιβλίο είναι πολύ μεγάλο για μετατροπή';
-  @override
-  String get epubConvertFailed => 'Δεν ήταν δυνατή η μετατροπή του βιβλίου';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Ανοίξτε μια βιβλιοθήκη για να μετατρέψετε ένα βιβλίο σε σημειώσεις';
   @override
   String get addBookToLibrary => 'Προσθήκη στη βιβλιοθήκη';
   @override
@@ -2403,9 +2392,6 @@ final class GreekStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'Αρχεία HTML: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Ανοίξτε μια βιβλιοθήκη για να μετατρέψετε μια ιστοσελίδα σε σημείωση';
-  @override
   String htmlConvertUnreadable(String name) =>
       'Το «$name» δεν ήταν δυνατό να διαβαστεί';
   @override
@@ -2414,8 +2400,6 @@ final class GreekStrings extends Strings {
   @override
   String get htmlConvertCharset =>
       'Η κωδικοποίηση κειμένου αυτής της σελίδας δεν υποστηρίζεται';
-  @override
-  String get htmlConvertFailed => 'Δεν ήταν δυνατή η μετατροπή της σελίδας';
   @override
   String get htmlDropTitle => 'Τι να γίνει με το HTML που αφήσατε;';
   @override
@@ -2486,8 +2470,6 @@ final class GreekStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Η εξαγωγή απέτυχε: $error';
   @override
-  String get exportFolderTitle => 'Εξαγωγή φακέλου…';
-  @override
   String get exportSelectionName => 'Επιλογή';
   @override
   String get exportLibraryTitle => 'Εξαγωγή βιβλιοθήκης…';
@@ -2495,10 +2477,6 @@ final class GreekStrings extends Strings {
   String get exportNoteTitle => 'Εξαγωγή σημείωσης…';
   @override
   String get exportNoteOpenOne => 'Ανοίξτε μια σημείωση για να την εξαγάγετε';
-  @override
-  String exportFolderHint(String action) =>
-      'Για να εξαγάγετε έναν φάκελο, ανοίξτε το μενού στη γραμμή του στο '
-      'δέντρο και επιλέξτε «$action».';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6573,4 +6551,14 @@ final class GreekStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'Η μετατροπή απέτυχε: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Μετατροπή…';
+  @override
+  String get convertLibraryCommand => 'Μετατροπή βιβλιοθήκης…';
+  @override
+  String get convertBookCommand => 'Μετατροπή βιβλίου…';
+  @override
+  String get convertPageCommand => 'Μετατροπή ιστοσελίδας…';
 }

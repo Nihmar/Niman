@@ -2287,13 +2287,9 @@ final class DutchStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Geïmporteerd in $folder (overgeslagen bestanden: $count)';
   @override
-  String get convertAction => 'Omzetten naar Markdown…';
-  @override
   String get epubConvertCommand => 'EPUB omzetten naar Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Een EPUB omzetten naar Markdown';
-  @override
-  String get convertTitle => 'Omzetten naar Markdown';
   @override
   String get epubConvertReading => 'Boek wordt gelezen…';
   @override
@@ -2307,8 +2303,6 @@ final class DutchStrings extends Strings {
   String get convertOneNoteDetail => 'Het hele boek in één notitie';
   @override
   String get convertInto => 'Naar';
-  @override
-  String get convertTarget => 'Omzetten naar';
   @override
   String get convertTargetNote => 'Markdown-notitie';
   @override
@@ -2325,11 +2319,6 @@ final class DutchStrings extends Strings {
   String epubConvertNotABook(String name) => '“$name” is geen leesbare EPUB';
   @override
   String get epubConvertTooLarge => 'Dit boek is te groot om om te zetten';
-  @override
-  String get epubConvertFailed => 'Het boek kon niet worden omgezet';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Open een bibliotheek om een boek naar notities om te zetten';
   @override
   String get addBookToLibrary => 'Aan bibliotheek toevoegen';
   @override
@@ -2355,9 +2344,6 @@ final class DutchStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML-bestanden: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Open een bibliotheek om een webpagina naar een notitie om te zetten';
-  @override
   String htmlConvertUnreadable(String name) =>
       '“$name” kon niet worden gelezen';
   @override
@@ -2365,8 +2351,6 @@ final class DutchStrings extends Strings {
   @override
   String get htmlConvertCharset =>
       'De tekencodering van deze pagina wordt niet ondersteund';
-  @override
-  String get htmlConvertFailed => 'De pagina kon niet worden omgezet';
   @override
   String get htmlDropTitle => 'Wat moet er met de neergezette HTML gebeuren?';
   @override
@@ -2437,8 +2421,6 @@ final class DutchStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Export mislukt: $error';
   @override
-  String get exportFolderTitle => 'Map exporteren…';
-  @override
   String get exportSelectionName => 'Selectie';
   @override
   String get exportLibraryTitle => 'Bibliotheek exporteren…';
@@ -2446,10 +2428,6 @@ final class DutchStrings extends Strings {
   String get exportNoteTitle => 'Notitie exporteren…';
   @override
   String get exportNoteOpenOne => 'Open een notitie om die te exporteren';
-  @override
-  String exportFolderHint(String action) =>
-      'Om een map te exporteren, open je het menu op de rij ervan in de boom '
-      'en kies je „$action”.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6462,4 +6440,14 @@ final class DutchStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'Omzetten mislukt: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Omzetten…';
+  @override
+  String get convertLibraryCommand => 'Bibliotheek omzetten…';
+  @override
+  String get convertBookCommand => 'Een boek omzetten…';
+  @override
+  String get convertPageCommand => 'Een webpagina omzetten…';
 }

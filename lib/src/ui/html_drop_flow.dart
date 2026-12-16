@@ -1,11 +1,11 @@
 /// Web pages dropped on the window (#1293): the question
 /// (`html_drop_dialog.dart`), then what was chosen — the files attached to
-/// the note on screen, as a drop always did (#1250), converted into notes
-/// (`html_convert_flow.dart`), or both, attached first.
+/// the note on screen, as a drop always did (#1250), converted
+/// (`convert/convert_flow.dart`), or both, attached first.
 library;
 
 import 'package:flutter/material.dart';
-import 'package:niman/src/ui/html_convert_flow.dart';
+import 'package:niman/src/ui/convert/convert_flow.dart';
 import 'package:niman/src/ui/html_drop_dialog.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
@@ -22,7 +22,7 @@ final class HtmlDropFlow {
   });
 
   /// Converts the pages.
-  final HtmlConvertFlow convert;
+  final ConvertFlow convert;
 
   /// Attaches files to the note on screen; false when none took them.
   final Future<bool> Function(List<String> paths) attach;
@@ -53,6 +53,6 @@ final class HtmlDropFlow {
       }
     }
     if (choice == HtmlDropChoice.attach || !context.mounted) return;
-    await convert.runAll(context, paths);
+    await convert.convertFiles(context, paths);
   }
 }

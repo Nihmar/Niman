@@ -2223,13 +2223,9 @@ final class HindiStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       '$folder में आयात किया गया (छोड़ी गई फ़ाइलें: $count)';
   @override
-  String get convertAction => 'Markdown में बदलें…';
-  @override
   String get epubConvertCommand => 'EPUB को Markdown में बदलें…';
   @override
   String get epubConvertSettingsTitle => 'किसी EPUB को Markdown में बदलें';
-  @override
-  String get convertTitle => 'Markdown में बदलें';
   @override
   String get epubConvertReading => 'किताब पढ़ी जा रही है…';
   @override
@@ -2243,8 +2239,6 @@ final class HindiStrings extends Strings {
   String get convertOneNoteDetail => 'पूरी किताब एक ही नोट में';
   @override
   String get convertInto => 'यहाँ';
-  @override
-  String get convertTarget => 'इसमें बदलें';
   @override
   String get convertTargetNote => 'Markdown नोट';
   @override
@@ -2262,11 +2256,6 @@ final class HindiStrings extends Strings {
   String epubConvertNotABook(String name) => '“$name” पढ़ने योग्य EPUB नहीं है';
   @override
   String get epubConvertTooLarge => 'यह किताब बदलने के लिए बहुत बड़ी है';
-  @override
-  String get epubConvertFailed => 'किताब बदली नहीं जा सकी';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'किताब को नोट्स में बदलने के लिए कोई लाइब्रेरी खोलें';
   @override
   String get addBookToLibrary => 'लाइब्रेरी में जोड़ें';
   @override
@@ -2291,17 +2280,12 @@ final class HindiStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML फ़ाइलें: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'वेब पेज को नोट में बदलने के लिए कोई लाइब्रेरी खोलें';
-  @override
   String htmlConvertUnreadable(String name) => '“$name” पढ़ी नहीं जा सकी';
   @override
   String get htmlConvertTooLarge => 'यह पेज बदलने के लिए बहुत बड़ा है';
   @override
   String get htmlConvertCharset =>
       'इस पेज का टेक्स्ट एन्कोडिंग समर्थित नहीं है';
-  @override
-  String get htmlConvertFailed => 'पेज बदला नहीं जा सका';
   @override
   String get htmlDropTitle => 'छोड़ी गई HTML का क्या करें?';
   @override
@@ -2369,8 +2353,6 @@ final class HindiStrings extends Strings {
   @override
   String exportFailed(Object error) => 'निर्यात विफल: $error';
   @override
-  String get exportFolderTitle => 'फ़ोल्डर निर्यात करें…';
-  @override
   String get exportSelectionName => 'चयन';
   @override
   String get exportLibraryTitle => 'लाइब्रेरी निर्यात करें…';
@@ -2378,10 +2360,6 @@ final class HindiStrings extends Strings {
   String get exportNoteTitle => 'नोट निर्यात करें…';
   @override
   String get exportNoteOpenOne => 'नोट निर्यात करने के लिए उसे खोलें';
-  @override
-  String exportFolderHint(String action) =>
-      'फ़ोल्डर निर्यात करने के लिए, ट्री में उसकी पंक्ति का मेनू खोलें और '
-      '“$action” चुनें।';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -6307,4 +6285,14 @@ final class HindiStrings extends Strings {
   // Convert: its dialog, its run and its report (#1548).
   @override
   String convertFailed(Object error) => 'बदलने में विफल: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'बदलें…';
+  @override
+  String get convertLibraryCommand => 'लाइब्रेरी बदलें…';
+  @override
+  String get convertBookCommand => 'किताब बदलें…';
+  @override
+  String get convertPageCommand => 'वेब पेज बदलें…';
 }
