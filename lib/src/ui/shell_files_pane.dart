@@ -284,6 +284,7 @@ final class ShellFilesPane {
                   onRename: (path) => unawaited(rows.rename(context, path)),
                   onDelete: (path) => unawaited(rows.delete(context, path)),
                   renaming: editing.renaming,
+                  marks: selecting.marks,
                 ),
               ),
           ],

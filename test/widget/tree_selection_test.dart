@@ -8,8 +8,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
+import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
+import 'package:niman/src/ui/folder_grid.dart';
 import 'package:niman/src/ui/palette/palette_swipe.dart';
 import 'package:niman/src/ui/window_controller.dart';
 
@@ -312,7 +314,7 @@ void main() {
       await openShell(tester, _phone);
       await startOn(tester, 'Zulu');
       await settle(tester);
-      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump();
 
       // A folder alone: nothing to pin and nothing to duplicate.
       expect(enabled(tester, 'pin'), isFalse);
@@ -326,7 +328,7 @@ void main() {
       ];
 
       await tapRow(tester, 'alpha.md');
-      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump();
 
       expect(enabled(tester, 'pin'), isTrue);
       expect(enabled(tester, 'duplicate'), isTrue);
@@ -508,7 +510,7 @@ void main() {
       await openShell(tester, _tablet);
       await startOn(tester, 'alpha.md');
       await tapRow(tester, 'bravo.md');
-      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump();
 
       await tester.tap(key('selection-bar-pin'));
       await settle(tester);
@@ -621,5 +623,120 @@ void main() {
       await chevron(tester, 'Zulu', open: false);
       expect(find.text('Selected: 2'), findsOne);
     }, variant: linux);
+  });
+
+  group('in the grid', () {
+    /// Shows the library as tiles, as the sort menu's choice does.
+    Future<void> showGrid(WidgetTester tester) async {
+      await session.setTreeView(TreeView.grid);
+      session.notify();
+      await settle(tester);
+      expect(find.byType(FolderGrid), findsOne);
+    }
+
+    Finder tile(String path) => key('grid-tile-$path');
+
+    Future<void> startOnTile(WidgetTester tester, String path) async {
+      await tester.longPress(tile(path));
+      await settle(tester);
+      await tester.tap(key('menu-select'));
+      await settle(tester);
+    }
+
+    testWidgets('Select starts it, a tap marks a tile, and no tile moves', (
+      tester,
+    ) async {
+      await openShell(tester, _phone);
+      await showGrid(tester);
+      final first = tester.getRect(tile('alpha.md'));
+
+      await startOnTile(tester, 'alpha.md');
+
+      expect(find.text('Selected: 1'), findsOne);
+      expect(tester.getRect(tile('alpha.md')), first);
+      expect(find.byIcon(Icons.check_box), findsOne);
+      await tester.tap(tile('bravo.md'));
+      await settle(tester);
+      expect(find.text('Selected: 2'), findsOne);
+      expect(key('full-note'), findsNothing);
+      await tester.tap(tile('bravo.md'));
+      await settle(tester);
+      expect(find.text('Selected: 1'), findsOne);
+    });
+
+    testWidgets('a folder is marked by its tile and entered by its corner', (
+      tester,
+    ) async {
+      await openShell(tester, _phone);
+      await showGrid(tester);
+      await startOnTile(tester, 'alpha.md');
+      expect(key('tile-open-alpha.md'), findsNothing);
+
+      await tester.tap(tile('Zulu'));
+      await settle(tester);
+      expect(find.text('Selected: 2'), findsOne);
+      expect(tester.widget<FolderGrid>(find.byType(FolderGrid)).folder, '');
+
+      await tester.tap(key('tile-open-Zulu'));
+      await settle(tester);
+      expect(tester.widget<FolderGrid>(find.byType(FolderGrid)).folder, 'Zulu');
+      // The marks went along into the folder.
+      expect(find.text('Selected: 2'), findsOne);
+      await tester.tap(tile('Zulu/inner.md'));
+      await settle(tester);
+      expect(find.text('Selected: 3'), findsOne);
+    });
+
+    testWidgets("the same marks are the list's and the grid's", (tester) async {
+      await openShell(tester, _phone);
+      await startOn(tester, 'alpha.md');
+      await tapRow(tester, 'bravo.md');
+
+      await showGrid(tester);
+      expect(find.text('Selected: 2'), findsOne);
+      expect(find.byIcon(Icons.check_box), findsNWidgets(2));
+      await tester.tap(tile('charlie.md'));
+      await settle(tester);
+
+      await session.setTreeView(TreeView.list);
+      session.notify();
+      await settle(tester);
+      expect(find.text('Selected: 3'), findsOne);
+      expect(find.byIcon(Icons.check_box), findsNWidgets(3));
+    });
+
+    testWidgets('Back leaves the selection before it steps out of a folder', (
+      tester,
+    ) async {
+      await openShell(tester, _phone);
+      await showGrid(tester);
+      await startOnTile(tester, 'alpha.md');
+      await tester.tap(key('tile-open-Zulu'));
+      await settle(tester);
+
+      await tester.binding.handlePopRoute();
+      await settle(tester);
+      expect(key('selection-count'), findsNothing);
+      expect(tester.widget<FolderGrid>(find.byType(FolderGrid)).folder, 'Zulu');
+
+      await tester.binding.handlePopRoute();
+      await settle(tester);
+      expect(tester.widget<FolderGrid>(find.byType(FolderGrid)).folder, '');
+    });
+
+    testWidgets('an action goes through the bar, and ends it', (tester) async {
+      await openShell(tester, _phone);
+      await showGrid(tester);
+      await startOnTile(tester, 'alpha.md');
+      await tester.tap(tile('bravo.md'));
+      await settle(tester);
+
+      await tester.tap(key('selection-bar-pin'));
+      await settle(tester);
+
+      expect((await session.find('alpha.md'))!.pinned, isTrue);
+      expect((await session.find('bravo.md'))!.pinned, isTrue);
+      expect(key('selection-count'), findsNothing);
+    });
   });
 }

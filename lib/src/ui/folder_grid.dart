@@ -32,6 +32,7 @@ import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tree.dart' show TreeRename;
 import 'package:niman/src/ui/tree_drag.dart';
 import 'package:niman/src/ui/tree_drag_scroll.dart';
+import 'package:niman/src/ui/tree_marks.dart';
 import 'package:niman/src/ui/tree_rename_field.dart';
 import 'package:path/path.dart' as p;
 
@@ -74,8 +75,14 @@ final class FolderGrid extends StatefulWidget {
     this.onDelete,
     this.ocrQueue,
     this.renaming,
+    this.marks,
     super.key,
   });
+
+  /// The rows marked together (#1549), the tree's own: the grid shows them,
+  /// marks by tap while the selection is on, and carries them in a drag.
+  /// Null leaves every tile unmarkable.
+  final TreeMarks? marks;
 
   /// The session providing the index and the change-event stream.
   final LibrarySession controller;
@@ -184,10 +191,12 @@ final class _FolderGridState extends State<FolderGrid> {
   void initState() {
     super.initState();
     _focus.addListener(_onFocusChanged);
+    widget.marks?.addListener(_onMarksChanged);
   }
 
   @override
   void dispose() {
+    widget.marks?.removeListener(_onMarksChanged);
     _focus.removeListener(_onFocusChanged);
     _focus.dispose();
     _scroll.dispose();
@@ -197,6 +206,10 @@ final class _FolderGridState extends State<FolderGrid> {
   @override
   void didUpdateWidget(FolderGrid oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (widget.marks != oldWidget.marks) {
+      oldWidget.marks?.removeListener(_onMarksChanged);
+      widget.marks?.addListener(_onMarksChanged);
+    }
     if (widget.controller != oldWidget.controller) {
       _rows = null;
     }
@@ -208,6 +221,11 @@ final class _FolderGridState extends State<FolderGrid> {
   }
 
   void _onFocusChanged() {
+    if (mounted) setState(() {});
+  }
+
+  /// A mark made or let go — here, in the tree or by a bar: the tiles redraw.
+  void _onMarksChanged() {
     if (mounted) setState(() {});
   }
 
@@ -466,25 +484,37 @@ final class _FolderGridState extends State<FolderGrid> {
     final longPress = widget.onLongPress;
     final secondary = widget.onSecondaryTapDown;
     final middle = widget.onOpenInNewTab;
+    final marks = widget.marks;
+    final selecting = marks?.selecting ?? false;
     return FolderGridTile(
       note: note,
       sidecar: sidecar,
       selected: !note.isDir && note.path == widget.selectedPath,
+      mark: marks != null && marks.showsBoxes
+          ? (
+              marked: marks.contains(note.path),
+              onToggle: () => marks.toggle(note.path),
+            )
+          : null,
+      dragPaths: marks?.dragPaths(note.path),
+      // A tap marks in the selection; the folder is entered by its corner.
+      onOpenFolder: selecting ? () => _open(note, index) : null,
       focused: _keyboardFocus && _focus.hasPrimaryFocus && _focusIndex == index,
       sort: widget.sort,
       ocrQueue: widget.ocrQueue,
       onTap: () {
-        setState(() {
-          _focusIndex = index;
-          _keyboardFocus = false;
-        });
-        // A folder takes the keyboard for the walk; a note opens for
-        // writing and the shell gives the caret to it (#727), so taking
-        // the keys here would leave the note unable to be typed into.
-        if (note.isDir) _focus.requestFocus();
-        widget.onOpen(note);
+        if (selecting) {
+          marks!.toggle(note.path);
+          return;
+        }
+        // A plain tap lets the desktop's marks go, as the tree's does,
+        // unless the boxes are shown (#1549).
+        if (marks != null && !marks.showsBoxes) marks.clear();
+        _open(note, index);
       },
-      onLongPress: longPress == null
+      onLongPress: selecting
+          ? (_) => marks!.mark(note.path)
+          : longPress == null
           ? null
           : (anchor) => longPress(note, anchor),
       onSecondaryTapDown: secondary == null
@@ -494,6 +524,19 @@ final class _FolderGridState extends State<FolderGrid> {
       onMove: widget.onMove,
       renaming: widget.renaming?.path == note.path,
     );
+  }
+
+  /// Opens [note], the tile at [index]: a folder is entered, a note opens.
+  void _open(Note note, int index) {
+    setState(() {
+      _focusIndex = index;
+      _keyboardFocus = false;
+    });
+    // A folder takes the keyboard for the walk; a note opens for writing and
+    // the shell gives the caret to it (#727), so taking the keys here would
+    // leave the note unable to be typed into.
+    if (note.isDir) _focus.requestFocus();
+    widget.onOpen(note);
   }
 
   /// The rename field over the tile at [index]: at least 220 px wide,
@@ -569,6 +612,12 @@ final class _FolderGridState extends State<FolderGrid> {
     }
     final key = event.logicalKey;
     final keys = HardwareKeyboard.instance;
+    // `Esc` lets the marks go, as it does in the tree.
+    final marks = widget.marks;
+    if (key == LogicalKeyboardKey.escape && marks != null && marks.isNotEmpty) {
+      marks.clear();
+      return KeyEventResult.handled;
+    }
     // Alt+Up is the pane's own way up (#727) — the one modified key the
     // walk keeps.
     if (key == LogicalKeyboardKey.arrowUp && keys.isAltPressed) return _up();

@@ -11,8 +11,11 @@ import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/file_icon.dart';
 import 'package:niman/src/ui/ocr/ocr_file_actions.dart';
 import 'package:niman/src/ui/ocr/ocr_tree_ring.dart';
+import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tree.dart' show displayNameOf, isoDate;
 import 'package:niman/src/ui/tree_drag.dart';
+import 'package:niman/src/ui/tree_row_box.dart';
+import 'package:niman/src/ui/tree_row_tile.dart' show TreeRowMark;
 
 /// A tile of the folder grid.
 final class FolderGridTile extends StatelessWidget {
@@ -29,7 +32,10 @@ final class FolderGridTile extends StatelessWidget {
     this.onSecondaryTapDown,
     this.onMiddleClick,
     this.onMove,
+    this.dragPaths,
     this.renaming = false,
+    this.mark,
+    this.onOpenFolder,
     super.key,
   });
 
@@ -67,6 +73,19 @@ final class FolderGridTile extends StatelessWidget {
 
   /// Moves a dragged tile (#567); null leaves the tile where it is.
   final TreeMove? onMove;
+
+  /// The paths a drag of this tile carries: the marked tiles' when it is
+  /// one of several (#996), else null, its own.
+  final List<String>? dragPaths;
+
+  /// The check box in the tile's corner while the selection is on or the
+  /// desktop's setting asks for it (#1549); null otherwise.
+  final TreeRowMark? mark;
+
+  /// Enters the folder while the selection is on, where a tap marks it: the
+  /// grid has no chevron to unfold a folder with, so a small arrow in its
+  /// corner stands for it (#1549). Null where a tap enters.
+  final VoidCallback? onOpenFolder;
 
   /// Whether its name is being edited in place: a drag in the field
   /// selects text, so the tile is not dragged then.
@@ -107,7 +126,9 @@ final class FolderGridTile extends StatelessWidget {
       borderRadius: BorderRadius.circular(6),
       child: Container(
         decoration: BoxDecoration(
-          color: selected ? theme.highlightColor.withValues(alpha: 0.4) : null,
+          color: selected || (mark?.marked ?? false)
+              ? theme.highlightColor.withValues(alpha: 0.4)
+              : null,
           border: focused
               ? Border.all(color: theme.colorScheme.primary, width: 2)
               : null,
@@ -149,14 +170,49 @@ final class FolderGridTile extends StatelessWidget {
                 right: 0,
                 child: Icon(Icons.push_pin, size: 13),
               ),
+            // Over the tile's padding, and no part of its size: the tiles
+            // keep the layout they had (#1549).
+            if (mark case final mark?)
+              Positioned(
+                top: -12,
+                left: -6,
+                child: TreeRowBox(
+                  key: Key('tile-box-${note.path}'),
+                  marked: mark.marked,
+                  label: displayNameOf(note),
+                  onToggle: mark.onToggle,
+                  width: 40,
+                  height: 40,
+                ),
+              ),
+            if (onOpenFolder case final open? when note.isDir)
+              Positioned(
+                top: -12,
+                right: -6,
+                child: IconButton(
+                  key: Key('tile-open-${note.path}'),
+                  tooltip: AppStrings.actionOpen,
+                  constraints: const BoxConstraints.tightFor(
+                    width: 40,
+                    height: 40,
+                  ),
+                  padding: EdgeInsets.zero,
+                  icon: const Icon(Icons.chevron_right),
+                  onPressed: open,
+                ),
+              ),
           ],
         ),
       ),
     );
+    if (mark case final mark?) {
+      tile = Semantics(selected: mark.marked, child: tile);
+    }
     final move = onMove;
     if (move != null && !renaming) {
       tile = TreeRowDrag(
         note: note,
+        paths: dragPaths,
         onMove: move,
         onLongPress: longPress,
         child: tile,
