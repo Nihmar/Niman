@@ -158,6 +158,7 @@ final class SourceEditorLayout {
     linkHrefAt: (index, start) => editor.styler?.linkHrefAt(index, start),
     findMatches: () => editor.services.findMatches,
     brackets: () => editor.matchingBrackets,
+    decorations: () => editor.services.decorations,
   );
 
   /// The caret as the lines and the toolbar are told it: its spot, its

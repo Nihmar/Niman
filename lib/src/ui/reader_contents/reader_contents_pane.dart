@@ -37,6 +37,11 @@ final class ReaderContentsScope extends StatelessWidget {
     return at != null && (at.beside || at.over);
   }
 
+  /// The panel's look at [context]: what a pane drawn over a reader's shows
+  /// its own contents in. Null outside a reader, or for the one around it.
+  static ThemeData? themeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_ContentsAt>()?.theme;
+
   @override
   Widget build(BuildContext context) {
     final phone = isPhone(context);

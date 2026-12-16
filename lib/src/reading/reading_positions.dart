@@ -148,6 +148,30 @@ final class ReadingPositions implements PositionStore, ComicChoiceStore {
     }
   }
 
+  /// Moves where the file at [path], library-relative, was left to what
+  /// [move] makes of it, which says null to leave it (#1536): a book whose
+  /// text was edited is left at the same words. Says whether the place moved.
+  ///
+  /// Nothing else about the entry changes: not when it was read, not how far
+  /// through the file the reader was, the language or the comic's choice. So
+  /// it is never an arrival at the end ([arrivals]), and the file does not
+  /// turn finished, or unread, by being edited. [move] runs on a background
+  /// isolate: it captures plain values only.
+  Future<bool> relocate(
+    String path,
+    BookLocation? Function(BookLocation place) move,
+  ) {
+    return _state.update((entries) {
+      final entry = entries[path];
+      final place = BookLocation.fromJson(entry);
+      if (entry is! Map || place == null) return false;
+      final moved = move(place);
+      if (moved == null || moved == place) return false;
+      entries[path] = {...entry.cast<String, Object?>(), ...moved.toJson()};
+      return true;
+    });
+  }
+
   /// Forgets where the file at [path], library-relative, was left: it is read
   /// again from its start. What stays is dated now, for the sync to take it
   /// over a place another device wrote before; the language and the comic's

@@ -1,3 +1,5 @@
+import 'dart:io' show File;
+
 import 'package:flutter/foundation.dart';
 import 'package:meta/meta.dart';
 import 'package:niman/src/core/files.dart' show DiskStamp;
@@ -12,10 +14,13 @@ import 'package:niman/src/history/history_manifest.dart';
 import 'package:niman/src/home/home_layout.dart';
 import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/library/app_preferences.dart';
+import 'package:niman/src/library/file_changed_on_disk.dart'
+    show FileChangedOnDisk;
 import 'package:niman/src/library/heading_link_rewrites.dart';
 import 'package:niman/src/library/library_preferences.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/library/library_tree.dart';
+import 'package:niman/src/library/note_op_seams.dart' show FileReplacement;
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/library/note_relocation.dart';
 import 'package:niman/src/library/note_rewrites.dart';
@@ -276,6 +281,21 @@ abstract interface class NoteOperations {
   /// so a restore brings it back to [path], and the new one is written whole
   /// under the same name, so every link to it stays.
   Future<void> replaceFile(String path, List<int> bytes);
+
+  /// [replaceFile] with the new file already written: [temp], beside the
+  /// file at [path], takes its place by a flush and a rename (EPUB editing,
+  /// #1533). The old file goes to the trash under the same rule, and the
+  /// answer says whether it did, and gives the new file's stamp.
+  ///
+  /// With [unchanged] the file at [path] must still be the one it stamped,
+  /// checked once the operation's turn has come and right before anything
+  /// moves: otherwise [FileChangedOnDisk] is thrown and nothing is touched.
+  /// The temp is the caller's to delete when this throws.
+  Future<FileReplacement> replaceFileWith(
+    String path,
+    File temp, {
+    DiskStamp? unchanged,
+  });
 
   /// Pins or unpins the note at [path] (T-M4-04).
   ///

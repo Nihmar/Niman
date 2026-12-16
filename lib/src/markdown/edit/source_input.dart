@@ -112,6 +112,9 @@ final class SourceInput implements DeltaTextInputClient {
 
   TextInputConnection? _connection;
 
+  /// Whether the last platform edit was refused by the note's guard.
+  bool _refused = false;
+
   /// Whether the platform currently has this surface attached.
   bool get isAttached => _connection?.attached ?? false;
 
@@ -434,6 +437,12 @@ final class SourceInput implements DeltaTextInputClient {
     final selectionBefore = selection();
     final removed = removalOf(buffer, start, end, inserted);
     final edit = buffer.replaceRange(start, end, inserted);
+    // The note's guard said no: the note is what it was, and the platform is
+    // told so.
+    if (edit.refused) {
+      _refused = true;
+      return false;
+    }
     onTokenizer(edit, buffer);
     final stored = buffer.length - before + (end - start);
     final exact = start == from && end == to && stored == inserted.length;
@@ -551,6 +560,7 @@ final class SourceInput implements DeltaTextInputClient {
   void updateEditingValueWithDeltas(List<TextEditingDelta> deltas) {
     if (deltas.isEmpty) return;
     _updating = true;
+    _refused = false;
     final TextEditingValue? value;
     try {
       value = _applyDeltas(deltas);
@@ -677,6 +687,9 @@ final class SourceInput implements DeltaTextInputClient {
           ),
         );
         if (!exact) drifted = true;
+        // A refused edit leaves the note unlike what the platform holds
+        // after it: the platform is told what the note says.
+        if (_refused) known = false;
       }
       _composing = _shifted(delta.composing, origin);
       if (known) value = delta.apply(value);

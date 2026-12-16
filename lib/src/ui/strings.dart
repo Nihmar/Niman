@@ -349,6 +349,133 @@ final class AppStrings {
   static String get epubMoreTooltip => _s.epubMoreTooltip;
   static String get epubShowControlsHint => _s.epubShowControlsHint;
 
+  // Books: editing the text (#1535).
+  static String get epubEditAction => _s.epubEditAction;
+  static String get epubEditFromHere => _s.epubEditFromHere;
+  static String get epubEditBack => _s.epubEditBack;
+  static String get epubEditPreviousChapter => _s.epubEditPreviousChapter;
+  static String get epubEditNextChapter => _s.epubEditNextChapter;
+  static String get epubEditChecking => _s.epubEditChecking;
+  static String get epubEditNeedsLibrary => _s.epubEditNeedsLibrary;
+  static String get epubEditProtected => _s.epubEditProtected;
+  static String get epubEditSigned => _s.epubEditSigned;
+  static String get epubEditUnsupportedZip => _s.epubEditUnsupportedZip;
+  static String get epubEditNotABook => _s.epubEditNotABook;
+  static String get epubEditUnreadable => _s.epubEditUnreadable;
+  static String epubEditLocked(String reason) => _s.epubEditLocked(reason);
+  static String epubEditChapterLocked(String reason) =>
+      _s.epubEditChapterLocked(reason);
+  static String epubEditChanged(int count) => _s.epubEditChanged(count);
+  static String get epubEditDraftKept => _s.epubEditDraftKept;
+  static String epubEditStrip(int count) => _s.epubEditStrip(count);
+  static String get epubEditStripMerged => _s.epubEditStripMerged;
+  static String get epubEditContinue => _s.epubEditContinue;
+  static String get epubEditDiscard => _s.epubEditDiscard;
+  static String get epubEditDiscardTitle => _s.epubEditDiscardTitle;
+  static String get epubEditDiscardBody => _s.epubEditDiscardBody;
+  static String epubEditUnplacedBanner(int count) =>
+      _s.epubEditUnplacedBanner(count);
+  static String get epubEditShow => _s.epubEditShow;
+  static String get epubEditUnplacedTitle => _s.epubEditUnplacedTitle;
+  static String get epubEditUnplacedBody => _s.epubEditUnplacedBody;
+  static String get epubEditCopy => _s.epubEditCopy;
+  static String get epubEditDismiss => _s.epubEditDismiss;
+  static String get epubEditBookChanged => _s.epubEditBookChanged;
+  static String get epubEditLoadFailed => _s.epubEditLoadFailed;
+  static String epubEditEditorLabel(String chapter) =>
+      _s.epubEditEditorLabel(chapter);
+  static String get epubEditLineBreak => _s.epubEditLineBreak;
+  static String get epubEditNewParagraph => _s.epubEditNewParagraph;
+  static String get epubLockBytes => _s.epubLockBytes;
+  static String get epubLockNotXml => _s.epubLockNotXml;
+  static String get epubLockNoBody => _s.epubLockNoBody;
+  static String get epubLockNotTraced => _s.epubLockNotTraced;
+  static String get epubLockSeveralElements => _s.epubLockSeveralElements;
+  static String get epubLockMergedCells => _s.epubLockMergedCells;
+  static String get epubLockNestedTable => _s.epubLockNestedTable;
+  static String get epubLockUnevenRows => _s.epubLockUnevenRows;
+  static String get epubLockSvg => _s.epubLockSvg;
+  static String get epubLockFormula => _s.epubLockFormula;
+  static String get epubLockForeign => _s.epubLockForeign;
+  static String get epubLockMissingPicture => _s.epubLockMissingPicture;
+  static String get epubLockCode => _s.epubLockCode;
+  static String get epubLockTerm => _s.epubLockTerm;
+  static String get epubLockCallout => _s.epubLockCallout;
+  static String get epubLockTextAfterList => _s.epubLockTextAfterList;
+  static String get epubLockFrontMatter => _s.epubLockFrontMatter;
+  static String get epubLockHtmlBlock => _s.epubLockHtmlBlock;
+  static String get epubLockLinkDefinition => _s.epubLockLinkDefinition;
+  static String get epubLockColumns => _s.epubLockColumns;
+  static String get epubLockAppBlock => _s.epubLockAppBlock;
+  static String get epubLockContents => _s.epubLockContents;
+  static String epubFailNotStorable(String what) =>
+      _s.epubFailNotStorable(what);
+  static String get epubFailNoteAdded => _s.epubFailNoteAdded;
+  static String get epubFailNoteStillCited => _s.epubFailNoteStillCited;
+  static String get epubFailDanglingNote => _s.epubFailDanglingNote;
+  static String get epubFailTableColumns => _s.epubFailTableColumns;
+  static String get epubFailTableAlignment => _s.epubFailTableAlignment;
+  static String get epubFailTaskBox => _s.epubFailTaskBox;
+  static String get epubFailKindChange => _s.epubFailKindChange;
+  static String get epubFailNoPlace => _s.epubFailNoPlace;
+  static String get epubFailFormatting => _s.epubFailFormatting;
+  static String get epubFailRunsMerge => _s.epubFailRunsMerge;
+  static String get epubFailItemShape => _s.epubFailItemShape;
+  static String get epubFailEmptyChapter => _s.epubFailEmptyChapter;
+  static String get epubFailUnreadable => _s.epubFailUnreadable;
+  static String get epubFailMismatch => _s.epubFailMismatch;
+  static String get epubFailMalformed => _s.epubFailMalformed;
+  static String get epubEditElsewhere => _s.epubEditElsewhere;
+  static String epubReviewTitleIn(int count, String book) =>
+      _s.epubReviewTitleIn(count, book);
+  static String get epubReviewWorking => _s.epubReviewWorking;
+  static String get epubReviewKindChanged => _s.epubReviewKindChanged;
+  static String get epubReviewKindReformatted => _s.epubReviewKindReformatted;
+  static String get epubReviewKindAdded => _s.epubReviewKindAdded;
+  static String get epubReviewKindRemoved => _s.epubReviewKindRemoved;
+  static String get epubReviewKindMoved => _s.epubReviewKindMoved;
+  static String get epubReviewBefore => _s.epubReviewBefore;
+  static String get epubReviewAfter => _s.epubReviewAfter;
+  static String get epubReviewUndo => _s.epubReviewUndo;
+  static String epubReviewHintFollow(int count) =>
+      _s.epubReviewHintFollow(count);
+  static String epubReviewHintLost(int count) => _s.epubReviewHintLost(count);
+  static String epubReviewHighlights(int count) =>
+      _s.epubReviewHighlights(count);
+  static String epubReviewAnnotations(int count) =>
+      _s.epubReviewAnnotations(count);
+  static String epubReviewLinks(int count) => _s.epubReviewLinks(count);
+  static String epubReviewLost(int count) => _s.epubReviewLost(count);
+  static String epubReviewLostItem(String note, String quote) =>
+      _s.epubReviewLostItem(note, quote);
+  static String epubReviewQuotesKept(int count) =>
+      _s.epubReviewQuotesKept(count);
+  static String epubReviewUnread(int count) => _s.epubReviewUnread(count);
+  static String get epubReviewTrash => _s.epubReviewTrash;
+  static String epubReviewSyncSize(String size) => _s.epubReviewSyncSize(size);
+  static String get epubReviewNoTrash => _s.epubReviewNoTrash;
+  static String get epubReviewNoTrashConfirm => _s.epubReviewNoTrashConfirm;
+  static String get epubReviewCannot => _s.epubReviewCannot;
+  static String get epubReviewGoTo => _s.epubReviewGoTo;
+  static String get epubReviewSave => _s.epubReviewSave;
+  static String get epubReviewDiscardAll => _s.epubReviewDiscardAll;
+  static String get epubReviewKeepWriting => _s.epubReviewKeepWriting;
+  static String get epubReviewUnplacedNote => _s.epubReviewUnplacedNote;
+  static String get epubReviewEmpty => _s.epubReviewEmpty;
+  static String get epubReviewBroken => _s.epubReviewBroken;
+  static String get epubReviewBrokenChanged => _s.epubReviewBrokenChanged;
+  static String get epubSaving => _s.epubSaving;
+  static String get epubSaved => _s.epubSaved;
+  static String get epubSaveChanged => _s.epubSaveChanged;
+  static String get epubSaveUnverified => _s.epubSaveUnverified;
+  static String get epubSaveRefused => _s.epubSaveRefused;
+  static String get epubSaveUnwritable => _s.epubSaveUnwritable;
+  static String get epubSaveStale => _s.epubSaveStale;
+  static String epubSavedNotesFailed(int count) =>
+      _s.epubSavedNotesFailed(count);
+  static String get epubSaveTryAgain => _s.epubSaveTryAgain;
+  static String get epubSaveUnexpected => _s.epubSaveUnexpected;
+
   /// The clock and the battery in full screen (#1414).
   static String get epubStatusClockTitle => _s.epubStatusClockTitle;
   static String get epubStatusBatteryTitle => _s.epubStatusBatteryTitle;

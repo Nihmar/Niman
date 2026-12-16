@@ -5,9 +5,11 @@ import 'dart:io';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
+import 'package:niman/src/library/file_changed_on_disk.dart';
 import 'package:niman/src/library/note_ops.dart';
 import 'package:path/path.dart' as p;
 
@@ -95,5 +97,63 @@ void main() {
   test('is refused for a folder', () async {
     await ops.createFolder(parentPath: '', name: 'Dir');
     expect(() => ops.replaceFile('Dir', [1]), throwsArgumentError);
+  });
+
+  group('replaceFileWith, a file written already', () {
+    File ready([List<int> bytes = const [8, 8, 8]]) {
+      final temp = File(p.join(root.path, '.pic.png.tmp-1'))
+        ..writeAsBytesSync(bytes);
+      return temp;
+    }
+
+    test("takes the old one's place, the old one is in the trash", () async {
+      final result = await ops.replaceFileWith('pic.png', ready());
+      expect(result.trashed, isTrue);
+      expect(result.stamp, isNotNull);
+      expect(file('pic.png').readAsBytesSync(), [8, 8, 8]);
+      final item = (await ops.trashItems()).single;
+      expect(item.originalPath, 'pic.png');
+      expect(file('.trash/${item.name}').readAsBytesSync(), [1, 2, 3]);
+      expect(hints, ['changed pic.png']);
+      expect(file('.pic.png.tmp-1').existsSync(), isFalse);
+    });
+
+    test('with the trash off keeps nothing, and says so', () async {
+      await ops.setTrashEnabled(enabled: false);
+      final result = await ops.replaceFileWith('pic.png', ready());
+      expect(result.trashed, isFalse);
+      expect(await ops.trashItems(), isEmpty);
+    });
+
+    test('a file that is not the stamped one is left alone', () async {
+      final stamp = DiskStamp.of(file('pic.png').path)!;
+      file('pic.png').writeAsBytesSync([1, 2, 3, 4, 5]);
+      final temp = ready();
+      await expectLater(
+        ops.replaceFileWith('pic.png', temp, unchanged: stamp),
+        throwsA(isA<FileChangedOnDisk>()),
+      );
+      expect(file('pic.png').readAsBytesSync(), [1, 2, 3, 4, 5]);
+      expect(await ops.trashItems(), isEmpty);
+      expect(hints, isEmpty);
+      // The temp is the caller's.
+      expect(temp.existsSync(), isTrue);
+    });
+
+    test('the stamp is checked in its turn, not when it is asked', () async {
+      final stamp = DiskStamp.of(file('pic.png').path)!;
+      final temp = ready();
+      // An operation already queued changes the file first.
+      final first = ops.replaceFile('pic.png', [5, 5, 5, 5]);
+      final second = ops.replaceFileWith('pic.png', temp, unchanged: stamp);
+      await first;
+      await expectLater(second, throwsA(isA<FileChangedOnDisk>()));
+      expect(file('pic.png').readAsBytesSync(), [5, 5, 5, 5]);
+    });
+
+    test('is refused for a folder', () async {
+      await ops.createFolder(parentPath: '', name: 'Dir');
+      expect(() => ops.replaceFileWith('Dir', ready()), throwsArgumentError);
+    });
   });
 }
