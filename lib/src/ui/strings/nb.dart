@@ -6159,6 +6159,31 @@ final class NorwegianStrings extends Strings {
   @override
   String get shelfFindName => 'Finn et navn';
   @override
+  String get shelfYourRating => 'Din vurdering';
+  @override
+  String get shelfRatingHint =>
+      'Trykk på den valgte stjernen igjen for å fjerne den';
+  @override
+  String get shelfReview => 'Anmeldelse';
+  @override
+  String get shelfReviewHint => 'Hva syntes du om den?';
+  @override
+  String get shelfReviewWhere => 'Lagres øverst i bokens merknadsnotat';
+  @override
+  String shelfReadOn(String date) => 'Lest $date';
+  @override
+  String get shelfMarkRead => 'Merk som lest';
+  @override
+  String get shelfMarkUnread => 'Merk som ulest';
+  @override
+  String get shelfReadAgain => 'Les på nytt fra begynnelsen';
+  @override
+  String get shelfBookDetails => 'Om boken';
+  @override
+  String get shelfVerdictFailed => 'Notatet til boken kunne ikke skrives';
+  @override
+  String get shelfOpenPlace => 'Åpne stedet';
+  @override
   String get shelfSearch => 'Søk i bøkene';
   @override
   String get shelfSearchHint => 'Tittel eller forfatter';

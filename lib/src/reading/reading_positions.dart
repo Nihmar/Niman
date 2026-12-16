@@ -91,6 +91,18 @@ final class ReadingPositions implements PositionStore, ComicChoiceStore {
   /// its place elsewhere (`OutsideBooks`) and never arrives.
   static Stream<ReadingArrival> get arrivals => _arrived.stream;
 
+  static final StreamController<ReadingArrival> _restarted =
+      StreamController<ReadingArrival>.broadcast(sync: true);
+
+  /// The files to be read again from the start ([startOver]), told before the
+  /// place is taken away: a reader that has the file open goes to its start,
+  /// and lets go of the place it had not written down yet.
+  static Stream<ReadingArrival> get restarts => _restarted.stream;
+
+  /// Whether [file] is the one at [path], an absolute path.
+  bool isFile(ReadingArrival file, String path) =>
+      file.root == root && file.path == keyOf(path);
+
   LibraryStateFile get _state => LibraryStateFile(root, filePath);
 
   /// The library-relative key of [path], an absolute path; null when it
@@ -136,20 +148,47 @@ final class ReadingPositions implements PositionStore, ComicChoiceStore {
     }
   }
 
+  /// Forgets where the file at [path], library-relative, was left: it is read
+  /// again from its start. What stays is dated now, for the sync to take it
+  /// over a place another device wrote before; the language and the comic's
+  /// choice are not a place, and are kept. Whoever asks then bumps
+  /// `ReadingProgress.written`, as after a place written.
+  Future<void> startOver(String path) async {
+    _restarted.add((root: root, path: path));
+    final now = DateTime.now().toUtc().toIso8601String();
+    await _state.update((entries) {
+      final entry = entries[path];
+      if (BookLocation.fromJson(entry) == null) return false;
+      entries[path] = {
+        atKey: now,
+        languageKey: ?_languageOf(entry),
+        comicKey: ?_comicOf(entry),
+      };
+      return true;
+    });
+  }
+
   /// Every file read in the library, the latest first: its path, when it was
   /// left and how far through it the reader was, when it said (#1473). An
   /// entry that is no place (it holds only a language or a choice) is left
   /// out.
   Future<List<ReadingEntry>> entries() async {
     final all = await _state.readAll();
-    final out = <ReadingEntry>[];
-    for (final MapEntry(:key, :value) in all.entries) {
-      if (BookLocation.fromJson(value) == null || value is! Map) continue;
-      final at = DateTime.tryParse('${value[atKey]}');
-      if (at == null) continue;
-      out.add((path: key, at: at, progress: progressOf(value)));
-    }
-    return out..sort((a, b) => b.at.compareTo(a.at));
+    return [
+      for (final MapEntry(:key, :value) in all.entries) ?_entryOf(key, value),
+    ]..sort((a, b) => b.at.compareTo(a.at));
+  }
+
+  /// Where the file at [path], library-relative, was left, as [entries] has
+  /// it; null when it never was, or the entry is no place.
+  Future<ReadingEntry?> entryOf(String path) async =>
+      _entryOf(path, (await _state.read([path]))[path]);
+
+  static ReadingEntry? _entryOf(String path, Object? value) {
+    if (BookLocation.fromJson(value) == null || value is! Map) return null;
+    final at = DateTime.tryParse('${value[atKey]}');
+    if (at == null) return null;
+    return (path: path, at: at, progress: progressOf(value));
   }
 
   /// How far through the file an entry says the reader was, 0 to 1; null

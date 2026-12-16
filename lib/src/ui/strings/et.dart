@@ -6111,6 +6111,31 @@ final class EstonianStrings extends Strings {
   @override
   String get shelfFindName => 'Otsi nime';
   @override
+  String get shelfYourRating => 'Sinu hinnang';
+  @override
+  String get shelfRatingHint =>
+      'Hinnangu eemaldamiseks puuduta valitud tärni uuesti';
+  @override
+  String get shelfReview => 'Arvustus';
+  @override
+  String get shelfReviewHint => 'Mida sa sellest arvad?';
+  @override
+  String get shelfReviewWhere => 'Hoitakse raamatu märkuste märkme alguses';
+  @override
+  String shelfReadOn(String date) => 'Loetud $date';
+  @override
+  String get shelfMarkRead => 'Märgi loetuks';
+  @override
+  String get shelfMarkUnread => 'Märgi lugemata';
+  @override
+  String get shelfReadAgain => 'Loe uuesti algusest';
+  @override
+  String get shelfBookDetails => 'Raamatu teave';
+  @override
+  String get shelfVerdictFailed => 'Raamatu märget ei saanud kirjutada';
+  @override
+  String get shelfOpenPlace => 'Ava koht';
+  @override
   String get shelfSearch => 'Otsi raamatutest';
   @override
   String get shelfSearchHint => 'Pealkiri või autor';

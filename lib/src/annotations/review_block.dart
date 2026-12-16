@@ -34,7 +34,7 @@ import 'package:niman/src/frontmatter/parser.dart';
 /// around it taken off; empty for a note that opens on its first mark.
 String reviewOf(String text) {
   final range = reviewRange(text);
-  return _said(text.substring(range.start, range.end));
+  return reviewText(text.substring(range.start, range.end));
 }
 
 /// [text] with [review] as its first block, in place of the one it has.
@@ -45,13 +45,13 @@ String reviewOf(String text) {
 String withReview(String text, String review) {
   final range = reviewRange(text);
   final block = text.substring(range.start, range.end);
-  final said = _said(review);
-  if (_said(block) == said) return text;
+  final said = reviewText(review);
+  if (reviewText(block) == said) return text;
   final rest = text.substring(range.end);
   final String set;
   if (said.isEmpty) {
     set = rest.isEmpty ? '' : '\n';
-  } else if (_said(block).isEmpty) {
+  } else if (reviewText(block).isEmpty) {
     set = '\n$said\n${rest.isEmpty ? '' : '\n'}';
   } else {
     final lead = block.substring(0, _firstLine(block));
@@ -66,8 +66,9 @@ String withReview(String text, String review) {
   return '${text.substring(0, range.start)}$set$rest';
 }
 
-/// [text] without the blank lines before it and the space after it.
-String _said(String text) => text.substring(_firstLine(text)).trimRight();
+/// [text] as a note keeps it for a review: without the blank lines before it
+/// and the space after it.
+String reviewText(String text) => text.substring(_firstLine(text)).trimRight();
 
 /// Where the first line of [text] that holds something starts; its end when
 /// every line is blank.

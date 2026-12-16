@@ -6299,6 +6299,33 @@ final class GermanStrings extends Strings {
   @override
   String get shelfFindName => 'Namen suchen';
   @override
+  String get shelfYourRating => 'Deine Bewertung';
+  @override
+  String get shelfRatingHint =>
+      'Den gewählten Stern noch einmal antippen, um die Bewertung zu entfernen';
+  @override
+  String get shelfReview => 'Rezension';
+  @override
+  String get shelfReviewHint => 'Wie fandest du es?';
+  @override
+  String get shelfReviewWhere =>
+      'Steht am Anfang der Anmerkungsnotiz des Buchs';
+  @override
+  String shelfReadOn(String date) => 'Gelesen am $date';
+  @override
+  String get shelfMarkRead => 'Als gelesen markieren';
+  @override
+  String get shelfMarkUnread => 'Als ungelesen markieren';
+  @override
+  String get shelfReadAgain => 'Von vorn lesen';
+  @override
+  String get shelfBookDetails => 'Über das Buch';
+  @override
+  String get shelfVerdictFailed =>
+      'Die Notiz des Buchs konnte nicht geschrieben werden';
+  @override
+  String get shelfOpenPlace => 'Stelle öffnen';
+  @override
   String get shelfSearch => 'In den Büchern suchen';
   @override
   String get shelfSearchHint => 'Titel oder Autor';

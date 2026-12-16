@@ -23,6 +23,7 @@ import 'package:niman/src/ui/search_request.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/settings_tab.dart';
+import 'package:niman/src/ui/shelf/book/shelf_book_host.dart';
 import 'package:niman/src/ui/shelf/download_notices.dart';
 import 'package:niman/src/ui/shelf/shelf_back.dart';
 import 'package:niman/src/ui/shelf/shelf_first_book.dart';
@@ -196,7 +197,15 @@ final class ShellTabBodies {
   final void Function(String path, List<String> terms) openSearchHit;
 
   /// Shows a note, the caret at an offset when there is one.
-  final void Function(String path, {int? caret}) showNote;
+  /// `anchor` is a place of a book or a PDF, and `followsLink` goes there
+  /// even when it was the last one gone to.
+  final void Function(
+    String path, {
+    int? caret,
+    String? anchor,
+    bool followsLink,
+  })
+  showNote;
 
   /// Shows the todo list.
   final VoidCallback openTodo;
@@ -282,6 +291,11 @@ final class ShellTabBodies {
         session: controller,
         openFile: openSearchNote,
         back: _shelfBack,
+        host: ShelfBookHost(
+          openPlace: (path, fragment) =>
+              showNote(path, anchor: fragment, followsLink: true),
+          unsaved: unsaved,
+        ),
       ),
       ShellTab.settings => SettingsTab(
         // A palette pick opens the tab where it points, once (#229).

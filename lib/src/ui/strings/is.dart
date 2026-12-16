@@ -6176,6 +6176,31 @@ final class IcelandicStrings extends Strings {
   @override
   String get shelfFindName => 'Finna nafn';
   @override
+  String get shelfYourRating => 'Einkunnin þín';
+  @override
+  String get shelfRatingHint =>
+      'Ýttu aftur á valda stjörnu til að fjarlægja einkunnina';
+  @override
+  String get shelfReview => 'Umsögn';
+  @override
+  String get shelfReviewHint => 'Hvað fannst þér?';
+  @override
+  String get shelfReviewWhere => 'Geymd efst í athugasemdaglósu bókarinnar';
+  @override
+  String shelfReadOn(String date) => 'Lesin $date';
+  @override
+  String get shelfMarkRead => 'Merkja sem lesna';
+  @override
+  String get shelfMarkUnread => 'Merkja sem ólesna';
+  @override
+  String get shelfReadAgain => 'Lesa aftur frá byrjun';
+  @override
+  String get shelfBookDetails => 'Um bókina';
+  @override
+  String get shelfVerdictFailed => 'Ekki tókst að skrifa glósu bókarinnar';
+  @override
+  String get shelfOpenPlace => 'Opna staðinn';
+  @override
   String get shelfSearch => 'Leita í bókunum';
   @override
   String get shelfSearchHint => 'Titill eða höfundur';

@@ -6221,6 +6221,32 @@ final class FinnishStrings extends Strings {
   @override
   String get shelfFindName => 'Etsi nimeä';
   @override
+  String get shelfYourRating => 'Arviosi';
+  @override
+  String get shelfRatingHint =>
+      'Poista arvio napauttamalla valittua tähteä uudelleen';
+  @override
+  String get shelfReview => 'Arvostelu';
+  @override
+  String get shelfReviewHint => 'Mitä pidit siitä?';
+  @override
+  String get shelfReviewWhere =>
+      'Säilytetään kirjan merkintämuistiinpanon alussa';
+  @override
+  String shelfReadOn(String date) => 'Luettu $date';
+  @override
+  String get shelfMarkRead => 'Merkitse luetuksi';
+  @override
+  String get shelfMarkUnread => 'Merkitse lukemattomaksi';
+  @override
+  String get shelfReadAgain => 'Lue uudelleen alusta';
+  @override
+  String get shelfBookDetails => 'Tietoja kirjasta';
+  @override
+  String get shelfVerdictFailed => 'Kirjan muistiinpanoa ei voitu kirjoittaa';
+  @override
+  String get shelfOpenPlace => 'Avaa kohta';
+  @override
   String get shelfSearch => 'Hae kirjoista';
   @override
   String get shelfSearchHint => 'Nimeke tai kirjoittaja';

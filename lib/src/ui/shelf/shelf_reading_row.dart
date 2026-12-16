@@ -1,22 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/shelf/covers/cover_request.dart';
 import 'package:niman/src/shelf/grid/shelf_item.dart';
+import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/shelf/book_cover.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The Shelf's **Reading** row (#1523): the books begun and not read, the
 /// latest first, each with its cover, title, author and how far the reader
-/// got. A tap opens the file in its reader.
+/// got. A tap opens the file in its reader, and a button its page.
 ///
 /// A card has the same size whether the cover has come or not, and so does the
 /// row, so nothing moves under a thumb.
 final class ShelfReadingRow extends StatelessWidget {
-  /// The row over [items], opening a file through [onOpen]; [covers] asks for
-  /// their covers. While [loading] and without books, the row says nothing yet.
+  /// The row over [items], opening a file through [onOpen] and a book's page
+  /// through [onBook]; [covers] asks for their covers. While [loading] and
+  /// without books, the row says nothing yet.
   const new({
     required this.items,
     required this.onOpen,
+    required this.onBook,
     this.covers,
     this.loading = false,
     super.key,
@@ -27,6 +30,9 @@ final class ShelfReadingRow extends StatelessWidget {
 
   /// Opens the file at its library-relative path.
   final ValueChanged<String> onOpen;
+
+  /// Opens a book's page.
+  final ValueChanged<ShelfBook> onBook;
 
   /// Where the covers are asked for.
   final BookCoverSource? covers;
@@ -94,6 +100,7 @@ final class ShelfReadingRow extends StatelessWidget {
                 key: ValueKey(items[i].book.path),
                 item: items[i],
                 onOpen: onOpen,
+                onBook: onBook,
                 covers: covers,
               ),
             ),
@@ -107,12 +114,14 @@ final class _ReadingCard extends StatelessWidget {
   const new({
     required this.item,
     required this.onOpen,
+    required this.onBook,
     required this.covers,
     super.key,
   });
 
   final ShelfItem item;
   final ValueChanged<String> onOpen;
+  final ValueChanged<ShelfBook> onBook;
   final BookCoverSource? covers;
 
   @override
@@ -188,6 +197,12 @@ final class _ReadingCard extends StatelessWidget {
                       ],
                     ],
                   ),
+                ),
+                IconButton(
+                  key: Key('shelf-reading-about-${book.path}'),
+                  tooltip: AppStrings.shelfBookDetails,
+                  icon: const Icon(Icons.info_outline),
+                  onPressed: () => onBook(book),
                 ),
               ],
             ),

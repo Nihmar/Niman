@@ -6,8 +6,12 @@ import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/opds_entry.dart';
 import 'package:niman/src/opds/opds_link.dart';
 import 'package:niman/src/opds/thumbnails/thumbnail_request.dart';
+import 'package:niman/src/shelf/grid/shelf_filter.dart';
 import 'package:niman/src/shelf/grid/shelf_grid_source.dart';
 import 'package:niman/src/shelf/grid/shelf_name.dart';
+import 'package:niman/src/shelf/shelf_book.dart';
+import 'package:niman/src/ui/shelf/book/shelf_book_host.dart';
+import 'package:niman/src/ui/shelf/book/shelf_book_pages.dart';
 import 'package:niman/src/ui/shelf/catalog_actions.dart';
 import 'package:niman/src/ui/shelf/catalog_browser.dart';
 import 'package:niman/src/ui/shelf/catalog_browser_page.dart';
@@ -25,6 +29,7 @@ import 'package:niman/src/ui/shelf/shelf_catalogs_page.dart';
 import 'package:niman/src/ui/shelf/shelf_column.dart';
 import 'package:niman/src/ui/shelf/shelf_library_books.dart';
 import 'package:niman/src/ui/shelf/shelf_library_page.dart';
+import 'package:niman/src/ui/shelf/shelf_page_closing.dart';
 import 'package:niman/src/ui/shelf/shelf_routes.dart';
 import 'package:niman/src/ui/shelf/shelf_shape.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -34,7 +39,8 @@ import 'package:niman/src/ui/strings.dart';
 /// On a wide window a column — **In the library**, **Catalogs** and each
 /// catalog, **Add catalog** — stands beside the page it picks. On a phone,
 /// and on a tablet held upright, there is no column: the library's page is
-/// the tab, with a **Catalogs** button in its header.
+/// the tab, with a **Catalogs** button in its header. A book's own page
+/// (#1524) stands where the library's was, or is pushed over the shell.
 ///
 /// The catalogs are the library's `LibraryFeature.catalogs`: off, there is
 /// no column entry and no button, and the library's page is all there is.
@@ -55,6 +61,7 @@ final class ShelfView extends StatefulWidget {
     this.thumbnail,
     this.grid,
     this.back,
+    this.host,
     super.key,
   });
 
@@ -83,6 +90,9 @@ final class ShelfView extends StatefulWidget {
   /// Where the shell offers the system's Back to the Shelf first.
   final ShelfBack? back;
 
+  /// What a library book's page needs of the shell.
+  final ShelfBookHost? host;
+
   @override
   State<ShelfView> createState() => _ShelfViewState();
 }
@@ -105,7 +115,18 @@ final class _ShelfViewState extends State<ShelfView> {
   late final CatalogThumbnailBuilder _thumbnail =
       widget.thumbnail ?? thumbnailsFrom(_thumbnailOf);
   late final ShelfGridSourceFn _source = widget.grid ?? _books.grid;
+  late final ShelfBookPages _pages = ShelfBookPages(
+    books: _books,
+    host: widget.host,
+    open: _open,
+    leave: _routes.closeAll,
+    catalogName: (id) => _catalogs.byId(id)?.name,
+    onAuthor: (name) => unawaited(_showAuthor(name)),
+  );
   String? _selected;
+
+  /// The library book whose page stands beside the column.
+  ShelfBook? _book;
 
   @override
   void initState() {
@@ -173,9 +194,48 @@ final class _ShelfViewState extends State<ShelfView> {
     );
   }
 
+  /// Opens the page of [book]: beside the column, or over the shell.
+  void _openBook(ShelfBook book) {
+    if (ShelfShape.column(context)) return setState(() => _book = book);
+    unawaited(
+      _routes.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (context) =>
+              _pages.page(
+                book,
+                pushed: true,
+                onClose: () => closeShelfPage(context),
+              ) ??
+              const Scaffold(),
+        ),
+      ),
+    );
+  }
+
+  /// Shows the books of the author called [name] in the grid: those the index
+  /// files under that name, or, where it spells the name another way, those
+  /// that have its words.
+  Future<void> _showAuthor(String name) async {
+    final names = await _names((source) => source.authors(matching: name));
+    if (!mounted) return;
+    final author = names.where((author) => author.name == name).firstOrNull;
+    _routes.closeAll();
+    setState(() => _book = null);
+    _grid.filter = author == null
+        ? ShelfFilter(text: name)
+        : ShelfFilter(author: author);
+  }
+
+  /// Picks the catalog [id] in the column, or the library's books.
+  void _select(String? id) => setState(() {
+    _selected = id;
+    _book = null;
+  });
+
   Future<void> _add() async {
     final added = await _actions.add(context);
-    if (added != null && mounted) setState(() => _selected = added.id);
+    if (added != null && mounted) _select(added.id);
   }
 
   Future<void> _remove(Catalog catalog) async {
@@ -249,6 +309,17 @@ final class _ShelfViewState extends State<ShelfView> {
     ),
   );
 
+  /// The page of the book opened beside the column, if one is.
+  Widget? _bookPage() => switch (_book) {
+    final book? => _pages.page(
+      book,
+      pushed: false,
+      back: widget.back,
+      onClose: () => setState(() => _book = null),
+    ),
+    null => null,
+  };
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -260,12 +331,14 @@ final class _ShelfViewState extends State<ShelfView> {
             ? _catalogs.byId(_selected)
             : null;
         final page = selected == null
-            ? ShelfLibraryPage(
-                controller: _grid,
-                onOpen: widget.openFile,
-                covers: _books.cover,
-                header: _header(column: column),
-              )
+            ? (column ? _bookPage() : null) ??
+                  ShelfLibraryPage(
+                    controller: _grid,
+                    onOpen: widget.openFile,
+                    onBook: _openBook,
+                    covers: _books.cover,
+                    header: _header(column: column),
+                  )
             : CatalogBrowser(
                 key: ValueKey(selected.id),
                 catalog: selected,
@@ -286,8 +359,8 @@ final class _ShelfViewState extends State<ShelfView> {
                 catalogs: _catalogs.catalogs,
                 catalogsOn: catalogsOn,
                 selectedId: selected?.id,
-                onLibrary: () => setState(() => _selected = null),
-                onOpen: (catalog) => setState(() => _selected = catalog.id),
+                onLibrary: () => _select(null),
+                onOpen: (catalog) => _select(catalog.id),
                 onAdd: () => unawaited(_add()),
                 onEdit: (catalog) => unawaited(_actions.edit(context, catalog)),
                 onRemove: (catalog) => unawaited(_remove(catalog)),

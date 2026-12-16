@@ -18,6 +18,7 @@ import 'package:niman/src/markdown/render/read_selection.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/preview/math_cache.dart';
 import 'package:niman/src/reading/book_location.dart';
+import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/reading/reading_tracker.dart';
 import 'package:niman/src/ui/annotation_mark_chooser.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
@@ -98,6 +99,11 @@ final class EpubPaneState extends State<EpubPane> {
   /// it does not move the reader.
   String? _anchorTaken;
 
+  late final StreamSubscription<ReadingArrival> _restarts;
+
+  /// Whether the place read while the file opens was taken away since.
+  bool _fromStart = false;
+
   /// The book over the whole window (#621), drawn in the root overlay. The
   /// pane moves there under [_paneKey], so it keeps its place and state.
   final OverlayPortalController _portal = OverlayPortalController();
@@ -134,6 +140,7 @@ final class EpubPaneState extends State<EpubPane> {
     EpubLooks.revision.addListener(_onLook);
     _status = _withStatus;
     _keeper.attach();
+    _restarts = ReadingPositions.restarts.listen(_onRestart);
     unawaited(_open());
   }
 
@@ -205,8 +212,20 @@ final class EpubPaneState extends State<EpubPane> {
     unawaited(_open());
   }
 
+  /// The file is read again from its start (`ReadingPositions.startOver`):
+  /// the place it was left at, held here or still being read, is no more.
+  void _onRestart(ReadingArrival file) {
+    if (!(widget.positions?.isFile(file, widget.path) ?? false)) return;
+    _fromStart = true;
+    final document = _document;
+    final start = document?.locationAt(0, 0);
+    _reading.startedOver(start);
+    if (start != null) _show(document!, start);
+  }
+
   @override
   void dispose() {
+    unawaited(_restarts.cancel());
     _keeper.detach();
     EpubLooks.revision.removeListener(_onLook);
     _controls.removeListener(_onControls);
@@ -228,6 +247,7 @@ final class EpubPaneState extends State<EpubPane> {
   Future<void> _open() async {
     final open = ++_opens;
     _followMarks();
+    _fromStart = false;
     final reading = _reading = widget.readingTracker();
     try {
       final left = reading.read();
@@ -264,7 +284,7 @@ final class EpubPaneState extends State<EpubPane> {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted || open != _opens) return;
         _anchorTaken = widget.anchor;
-        final place = [_linked(), saved].firstWhere(
+        final place = [_linked(), if (!_fromStart) saved].firstWhere(
           (place) => place != null && _show(document, place),
           orElse: () => null,
         );

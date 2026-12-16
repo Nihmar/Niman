@@ -6272,6 +6272,31 @@ final class RomanianStrings extends Strings {
   @override
   String get shelfFindName => 'Caută un nume';
   @override
+  String get shelfYourRating => 'Evaluarea ta';
+  @override
+  String get shelfRatingHint => 'Atinge din nou steaua aleasă ca să o elimini';
+  @override
+  String get shelfReview => 'Recenzie';
+  @override
+  String get shelfReviewHint => 'Ce părere ai?';
+  @override
+  String get shelfReviewWhere =>
+      'Se păstrează la începutul notei de adnotări a cărții';
+  @override
+  String shelfReadOn(String date) => 'Citită pe $date';
+  @override
+  String get shelfMarkRead => 'Marchează ca citită';
+  @override
+  String get shelfMarkUnread => 'Marchează ca necitită';
+  @override
+  String get shelfReadAgain => 'Citește din nou de la început';
+  @override
+  String get shelfBookDetails => 'Despre carte';
+  @override
+  String get shelfVerdictFailed => 'Nota cărții nu a putut fi scrisă';
+  @override
+  String get shelfOpenPlace => 'Deschide locul';
+  @override
   String get shelfSearch => 'Caută în cărți';
   @override
   String get shelfSearchHint => 'Titlu sau autor';

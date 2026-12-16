@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/shelf/covers/cover_request.dart';
+import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_book_sliver.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_grid_controller.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_grid_states.dart';
@@ -16,11 +17,13 @@ import 'package:niman/src/ui/strings.dart';
 /// The row is there while no filter is on.
 final class ShelfLibraryPage extends StatefulWidget {
   /// The page of the books [controller] reads, opening files through
-  /// [onOpen]; [header] sits above everything (the filter bar, or the
-  /// phone's **Catalogs** button).
+  /// [onOpen] and books' own pages through [onBook];
+  /// [header] sits above everything (the filter bar, or the phone's
+  /// **Catalogs** button).
   const new({
     required this.controller,
     required this.onOpen,
+    required this.onBook,
     this.header,
     this.covers,
     super.key,
@@ -31,6 +34,9 @@ final class ShelfLibraryPage extends StatefulWidget {
 
   /// Opens a file at its library-relative path in its reader.
   final ValueChanged<String> onOpen;
+
+  /// Opens a book's page (#1524).
+  final ValueChanged<ShelfBook> onBook;
 
   /// What heads the page, if anything.
   final Widget? header;
@@ -83,6 +89,7 @@ final class _ShelfLibraryPageState extends State<ShelfLibraryPage> {
     final controller = widget.controller;
     final header = widget.header;
     final onOpen = widget.onOpen;
+    final onBook = widget.onBook;
     final covers = widget.covers;
     return ListenableBuilder(
       listenable: controller,
@@ -100,6 +107,7 @@ final class _ShelfLibraryPageState extends State<ShelfLibraryPage> {
                 child: ShelfReadingRow(
                   items: c.reading,
                   onOpen: onOpen,
+                  onBook: onBook,
                   covers: covers,
                   loading: c.isLoading,
                 ),
@@ -117,7 +125,7 @@ final class _ShelfLibraryPageState extends State<ShelfLibraryPage> {
             if (c.items.isNotEmpty)
               ShelfBookSliver(
                 items: c.items,
-                onOpen: onOpen,
+                onOpen: onBook,
                 covers: covers,
                 onNearEnd: c.hasMore ? () => unawaited(c.loadMore()) : null,
               ),

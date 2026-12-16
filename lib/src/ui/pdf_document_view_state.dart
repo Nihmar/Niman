@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/annotations/annotation.dart';
 import 'package:niman/src/annotations/annotation_mark.dart';
 import 'package:niman/src/reading/book_location.dart';
+import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/reading/reading_tracker.dart';
 import 'package:niman/src/ui/annotation_mark_chooser.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
@@ -51,6 +52,11 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
   /// it does not move the reader.
   String? _anchorTaken;
 
+  late final StreamSubscription<ReadingArrival> _restarts;
+
+  /// Whether the place read while the file opens was taken away since.
+  bool _fromStart = false;
+
   /// Whether the PDF is laid out, and has pages to link to.
   bool _ready = false;
 
@@ -83,6 +89,17 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     _follow();
     _document = _hold();
     _controller.addListener(_onMove);
+    _restarts = ReadingPositions.restarts.listen(_onRestart);
+  }
+
+  /// The file is read again from its start (`ReadingPositions.startOver`):
+  /// the place it was left at, held here or still being read, is no more.
+  void _onRestart(ReadingArrival file) {
+    if (!(widget.positions?.isFile(file, widget.path) ?? false)) return;
+    _fromStart = true;
+    const start = PdfLocation(page: 1);
+    _reading.startedOver(start);
+    if (_ready && _controller.isReady) unawaited(_show(_controller, start));
   }
 
   PdfHeldDocument _hold() => PdfHeldDocument(widget.path)..addListener(_onHeld);
@@ -98,6 +115,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
         _closeFind();
         _contents = const [];
       } else {
+        _fromStart = false;
         _reading = ReadingTracker(widget.positions, widget.path);
         _left = _reading.read();
       }
@@ -135,6 +153,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
 
   @override
   void dispose() {
+    unawaited(_restarts.cancel());
     _document.dispose();
     _marks?.dispose();
     _controller.removeListener(_onMove);
@@ -160,6 +179,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
       lookUp: _lookUp,
       onAnnotate: widget.onAnnotate,
     );
+    _fromStart = false;
     _reading = ReadingTracker(widget.positions, widget.path);
     _left = _reading.read();
     _marks?.dispose();
@@ -207,7 +227,8 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     unawaited(_drawMarks());
     unawaited(_loadContents());
     _anchorTaken = widget.anchor;
-    for (final place in [_linked(), if (left is PdfLocation) left]) {
+    final saved = left is PdfLocation && !_fromStart ? left : null;
+    for (final place in [_linked(), saved]) {
       if (place != null && await _show(controller, place)) {
         reading.placed(place);
         return;

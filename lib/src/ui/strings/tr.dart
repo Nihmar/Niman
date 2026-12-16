@@ -6138,6 +6138,31 @@ final class TurkishStrings extends Strings {
   @override
   String get shelfFindName => 'Bir ad bul';
   @override
+  String get shelfYourRating => 'Puanınız';
+  @override
+  String get shelfRatingHint =>
+      'Puanı kaldırmak için seçili yıldıza yeniden dokunun';
+  @override
+  String get shelfReview => 'İnceleme';
+  @override
+  String get shelfReviewHint => 'Nasıl buldunuz?';
+  @override
+  String get shelfReviewWhere => 'Kitabın açıklama notunun başında tutulur';
+  @override
+  String shelfReadOn(String date) => 'Okunma tarihi: $date';
+  @override
+  String get shelfMarkRead => 'Okundu olarak işaretle';
+  @override
+  String get shelfMarkUnread => 'Okunmadı olarak işaretle';
+  @override
+  String get shelfReadAgain => 'Baştan yeniden oku';
+  @override
+  String get shelfBookDetails => 'Kitap hakkında';
+  @override
+  String get shelfVerdictFailed => 'Kitabın notu yazılamadı';
+  @override
+  String get shelfOpenPlace => 'Yeri aç';
+  @override
   String get shelfSearch => 'Kitaplarda ara';
   @override
   String get shelfSearchHint => 'Başlık veya yazar';

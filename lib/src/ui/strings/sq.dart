@@ -6227,6 +6227,31 @@ final class AlbanianStrings extends Strings {
   @override
   String get shelfFindName => 'Gjej një emër';
   @override
+  String get shelfYourRating => 'Vlerësimi juaj';
+  @override
+  String get shelfRatingHint => 'Prekni sërish yllin e zgjedhur për ta hequr';
+  @override
+  String get shelfReview => 'Recensioni';
+  @override
+  String get shelfReviewHint => 'Si ju duk?';
+  @override
+  String get shelfReviewWhere =>
+      'Ruhet në krye të shënimit me anotimet e librit';
+  @override
+  String shelfReadOn(String date) => 'Lexuar më $date';
+  @override
+  String get shelfMarkRead => 'Shëno si të lexuar';
+  @override
+  String get shelfMarkUnread => 'Shëno si të palexuar';
+  @override
+  String get shelfReadAgain => 'Lexo sërish nga fillimi';
+  @override
+  String get shelfBookDetails => 'Rreth librit';
+  @override
+  String get shelfVerdictFailed => 'Shënimi i librit nuk mund të shkruhej';
+  @override
+  String get shelfOpenPlace => 'Hap vendin';
+  @override
   String get shelfSearch => 'Kërko te librat';
   @override
   String get shelfSearchHint => 'Titulli ose autori';

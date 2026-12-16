@@ -6109,6 +6109,32 @@ final class HindiStrings extends Strings {
   @override
   String get shelfFindName => 'नाम खोजें';
   @override
+  String get shelfYourRating => 'आपकी रेटिंग';
+  @override
+  String get shelfRatingHint =>
+      'रेटिंग हटाने के लिए चुने हुए तारे पर फिर से टैप करें';
+  @override
+  String get shelfReview => 'समीक्षा';
+  @override
+  String get shelfReviewHint => 'आपको यह कैसी लगी?';
+  @override
+  String get shelfReviewWhere =>
+      'पुस्तक के टिप्पणी नोट की शुरुआत में रखी जाती है';
+  @override
+  String shelfReadOn(String date) => '$date को पढ़ी';
+  @override
+  String get shelfMarkRead => 'पढ़ी हुई चिह्नित करें';
+  @override
+  String get shelfMarkUnread => 'बिना पढ़ी चिह्नित करें';
+  @override
+  String get shelfReadAgain => 'शुरुआत से फिर पढ़ें';
+  @override
+  String get shelfBookDetails => 'पुस्तक के बारे में';
+  @override
+  String get shelfVerdictFailed => 'पुस्तक का नोट लिखा नहीं जा सका';
+  @override
+  String get shelfOpenPlace => 'स्थान खोलें';
+  @override
   String get shelfSearch => 'किताबों में खोजें';
   @override
   String get shelfSearchHint => 'शीर्षक या लेखक';

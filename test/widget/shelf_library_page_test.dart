@@ -21,6 +21,7 @@ void main() {
   late FakeShelfGridSource source;
   late ShelfGridController controller;
   late List<String> opened;
+  late List<String> pages;
 
   Future<void> boot(
     WidgetTester tester, {
@@ -36,6 +37,7 @@ void main() {
     changed = ChangeNotifier();
     addTearDown(changed.dispose);
     opened = [];
+    pages = [];
     source = FakeShelfGridSource([
       for (var i = 0; i < books; i++)
         fakeShelfItem(
@@ -61,6 +63,7 @@ void main() {
               body: ShelfLibraryPage(
                 controller: controller,
                 onOpen: opened.add,
+                onBook: (book) => pages.add(book.path),
                 header: header,
               ),
             ),
@@ -106,7 +109,8 @@ void main() {
     testWidgets('the tiles open their books', (tester) async {
       await boot(tester);
       await tester.tap(find.byType(ShelfBookTile).at(2));
-      expect(opened, ['Book 002.epub']);
+      expect(pages, ['Book 002.epub']);
+      expect(opened, isEmpty);
     });
 
     testWidgets('large text does not overflow, at any width', (tester) async {
@@ -244,7 +248,11 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: ShelfLibraryPage(controller: controller, onOpen: (_) {}),
+            body: ShelfLibraryPage(
+              controller: controller,
+              onOpen: (_) {},
+              onBook: (_) {},
+            ),
           ),
         ),
       );
@@ -301,7 +309,11 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: ShelfLibraryPage(controller: controller, onOpen: (_) {}),
+            body: ShelfLibraryPage(
+              controller: controller,
+              onOpen: (_) {},
+              onBook: (_) {},
+            ),
           ),
         ),
       );

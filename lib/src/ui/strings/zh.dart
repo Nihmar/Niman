@@ -5584,6 +5584,30 @@ final class ChineseStrings extends Strings {
   @override
   String get shelfFindName => '查找名称';
   @override
+  String get shelfYourRating => '你的评分';
+  @override
+  String get shelfRatingHint => '再次点按所选的星即可清除评分';
+  @override
+  String get shelfReview => '书评';
+  @override
+  String get shelfReviewHint => '你觉得怎么样？';
+  @override
+  String get shelfReviewWhere => '保存在本书批注笔记的开头';
+  @override
+  String shelfReadOn(String date) => '读完于 $date';
+  @override
+  String get shelfMarkRead => '标记为已读';
+  @override
+  String get shelfMarkUnread => '标记为未读';
+  @override
+  String get shelfReadAgain => '从头重读';
+  @override
+  String get shelfBookDetails => '关于本书';
+  @override
+  String get shelfVerdictFailed => '无法写入本书的笔记';
+  @override
+  String get shelfOpenPlace => '打开该处';
+  @override
   String get shelfSearch => '搜索书籍';
   @override
   String get shelfSearchHint => '书名或作者';

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/shelf/covers/cover_request.dart';
 import 'package:niman/src/shelf/grid/shelf_item.dart';
+import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/shelf/book_cover.dart';
 import 'package:niman/src/ui/shelf/book_cover_tile.dart';
@@ -10,21 +11,20 @@ import 'package:path/path.dart' as p;
 
 /// A book of the Shelf's grid (#1523): its cover with the format's badge, the
 /// title, the first author, and the stars and the progress bar when it has
-/// them. A tap opens the book.
+/// them. A tap opens the book's page.
 ///
 /// The tile is as tall as [extentFor] says at a given width and text scale,
 /// with or without stars and bar: their place is kept, so nothing moves when
 /// a rating or a position comes.
 final class ShelfBookTile extends StatelessWidget {
-  /// The tile of [item], opened through [onOpen] with its path; [covers] asks
-  /// for its cover.
+  /// The tile of [item], opened through [onOpen]; [covers] asks for its cover.
   const new({required this.item, required this.onOpen, this.covers, super.key});
 
   /// The book and what its reader made of it.
   final ShelfItem item;
 
-  /// Opens the book at its library-relative path.
-  final ValueChanged<String> onOpen;
+  /// Opens the book's page.
+  final ValueChanged<ShelfBook> onOpen;
 
   /// Where the cover is asked for.
   final BookCoverSource? covers;
@@ -88,7 +88,7 @@ final class ShelfBookTile extends StatelessWidget {
           button: true,
           label: _label(),
           excludeSemantics: true,
-          onTap: () => onOpen(book.path),
+          onTap: () => onOpen(book),
           child: SizedBox(
             width: width,
             height: extentFor(context, width),
@@ -168,7 +168,7 @@ final class ShelfBookTile extends StatelessWidget {
                       borderRadius: BorderRadius.circular(
                         pointerDense(theme) ? 3 : 4,
                       ),
-                      onTap: () => onOpen(book.path),
+                      onTap: () => onOpen(book),
                     ),
                   ),
                 ),

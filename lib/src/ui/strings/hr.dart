@@ -6198,6 +6198,32 @@ final class CroatianStrings extends Strings {
   @override
   String get shelfFindName => 'Pronađi ime';
   @override
+  String get shelfYourRating => 'Vaša ocjena';
+  @override
+  String get shelfRatingHint =>
+      'Ponovno dodirnite odabranu zvjezdicu da uklonite ocjenu';
+  @override
+  String get shelfReview => 'Recenzija';
+  @override
+  String get shelfReviewHint => 'Što mislite o njoj?';
+  @override
+  String get shelfReviewWhere =>
+      'Čuva se na početku bilješke s anotacijama knjige';
+  @override
+  String shelfReadOn(String date) => 'Pročitano $date';
+  @override
+  String get shelfMarkRead => 'Označi kao pročitano';
+  @override
+  String get shelfMarkUnread => 'Označi kao nepročitano';
+  @override
+  String get shelfReadAgain => 'Čitaj ponovno od početka';
+  @override
+  String get shelfBookDetails => 'O knjizi';
+  @override
+  String get shelfVerdictFailed => 'Bilješku knjige nije bilo moguće zapisati';
+  @override
+  String get shelfOpenPlace => 'Otvori mjesto';
+  @override
   String get shelfSearch => 'Pretraži knjige';
   @override
   String get shelfSearchHint => 'Naslov ili autor';

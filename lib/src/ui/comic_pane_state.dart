@@ -14,6 +14,7 @@ import 'package:niman/src/comic/comic_session.dart';
 import 'package:niman/src/comic/comic_source.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/reading/book_location.dart';
+import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/reading/reading_tracker.dart';
 import 'package:niman/src/ui/attachment_unreadable.dart';
 import 'package:niman/src/ui/comic_annotating.dart';
@@ -65,6 +66,11 @@ final class ComicPaneState extends State<ComicPane> {
   /// does not move the reader.
   String? _anchorTaken;
 
+  late final StreamSubscription<ReadingArrival> _restarts;
+
+  /// Whether the place read while the file opens was taken away since.
+  bool _fromStart = false;
+
   /// The comic over the whole window (#621), drawn in the root overlay. The
   /// pane moves there under [_paneKey], so it keeps its place and state.
   final OverlayPortalController _portal = OverlayPortalController();
@@ -95,6 +101,7 @@ final class ComicPaneState extends State<ComicPane> {
     _controls
       ..follow(widget.fullScreen)
       ..addListener(_onControls);
+    _restarts = ReadingPositions.restarts.listen(_onRestart);
     unawaited(_open());
   }
 
@@ -145,8 +152,22 @@ final class ComicPaneState extends State<ComicPane> {
     unawaited(_open());
   }
 
+  /// The file is read again from its start (`ReadingPositions.startOver`):
+  /// the place it was left at, held here or still being read, is no more.
+  void _onRestart(ReadingArrival file) {
+    final path = widget.path;
+    if (path == null || !(widget.positions?.isFile(file, path) ?? false)) {
+      return;
+    }
+    _fromStart = true;
+    const start = PdfLocation(page: 1);
+    _tracker.startedOver(start);
+    if (_session case final session?) _go(session, start);
+  }
+
   @override
   void dispose() {
+    unawaited(_restarts.cancel());
     _controls.removeListener(_onControls);
     // A comic closed in full screen takes the window out with it.
     _controls
@@ -169,6 +190,7 @@ final class ComicPaneState extends State<ComicPane> {
   Future<void> _open() async {
     final open = ++_opens;
     _annotating.follow();
+    _fromStart = false;
     final tracker = _tracker = widget.readingTracker();
     ComicSource? session;
     try {
@@ -181,7 +203,11 @@ final class ComicPaneState extends State<ComicPane> {
         unawaited(session.close());
         return;
       }
-      final place = comicStartOf(session.pageCount, _linked(), saved);
+      final place = comicStartOf(
+        session.pageCount,
+        _linked(),
+        _fromStart ? null : saved,
+      );
       setState(() {
         _session = session;
         _choice = choice;

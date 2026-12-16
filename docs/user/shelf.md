@@ -35,7 +35,8 @@ It follows the **PDF, EPUB and comic readers** switch of
 
 The **Reading** row lists the books, comics and PDFs you have begun and not
 finished, the latest first, each with its cover, its title and how far you
-got. A tap opens the file in its reader.
+got. A tap opens the file in its reader, and its **About the book** button the
+book's [own page](#a-books-page).
 
 The title is the one the book gives itself; a file that gives none, as many
 PDFs do, shows its name. The cover is the book's own, the first page of a
@@ -46,7 +47,7 @@ are not in the library and do not sync.
 
 Under the row are **all the books**, as a grid: the cover with its format, the
 title, the author, your stars and how far you got. More load as you scroll. A
-tap opens the book.
+tap opens the book's [own page](#a-books-page).
 
 **Search** finds books by title or author: every word you type has to be there,
 in any order, and capitals and accents do not matter.
@@ -73,6 +74,32 @@ On a computer and on a tablet in landscape the filters are above the grid. On a
 tablet held upright and on a phone the reading states are there, and
 **Filters** opens the others. The filters go with the Shelf's other pages: they
 stay while you visit a catalog, and start again with the app.
+
+### A book's page
+
+Beside the column on a computer and on a tablet in landscape, and on a page of
+its own elsewhere:
+
+- **Open**, or **Continue reading** for a book you are in the middle of. **Read
+  again from the start** forgets the place you were at, on this device and on
+  the ones the library syncs with, and opens the book at its beginning; a book
+  already open goes back to its start. The day you finished it stays.
+- Whether you have read it: *Read on* a day, *Reading* with how far you are, or
+  *Unread*. **Mark as read** gives it today's date, for a book you read
+  elsewhere or a PDF nobody reads to the end; **Mark as unread** takes the date
+  away. Reaching the end of a book marks it too.
+- **Your rating**, one to five stars. Tap the chosen star again to clear it.
+- A **review**, written there. It is saved by itself, when you stop typing and
+  when you leave. It is plain Markdown at the top of the book's
+  [companion note](organization.md#annotating-a-pdf-a-book-or-a-comic), which
+  **Open note** opens: change it in either place.
+- The book's **highlights and annotations**. A tap opens the book there.
+- The author's name shows the author's other books.
+
+Stars, the date and the review are in the companion note and nowhere else, so
+they sync with it and the [search](search.md) finds them. With **Annotations**
+off in [Features](features.md) the page shows none of them, and the notes stay
+as they are.
 
 ## Catalogs
 

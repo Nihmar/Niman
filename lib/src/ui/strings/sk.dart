@@ -6204,6 +6204,32 @@ final class SlovakStrings extends Strings {
   @override
   String get shelfFindName => 'Nájsť meno';
   @override
+  String get shelfYourRating => 'Vaše hodnotenie';
+  @override
+  String get shelfRatingHint =>
+      'Opätovným klepnutím na vybranú hviezdičku hodnotenie zrušíte';
+  @override
+  String get shelfReview => 'Recenzia';
+  @override
+  String get shelfReviewHint => 'Ako sa vám páčila?';
+  @override
+  String get shelfReviewWhere =>
+      'Uložené na začiatku poznámky s anotáciami knihy';
+  @override
+  String shelfReadOn(String date) => 'Prečítané $date';
+  @override
+  String get shelfMarkRead => 'Označiť ako prečítané';
+  @override
+  String get shelfMarkUnread => 'Označiť ako neprečítané';
+  @override
+  String get shelfReadAgain => 'Čítať znova od začiatku';
+  @override
+  String get shelfBookDetails => 'O knihe';
+  @override
+  String get shelfVerdictFailed => 'Poznámku knihy sa nepodarilo zapísať';
+  @override
+  String get shelfOpenPlace => 'Otvoriť miesto';
+  @override
   String get shelfSearch => 'Hľadať v knihách';
   @override
   String get shelfSearchHint => 'Názov alebo autor';

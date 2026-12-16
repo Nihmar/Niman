@@ -141,10 +141,15 @@ final class CompanionNotes {
   /// Where the file at library-relative [path] was annotated (#285): every
   /// link of its companions to a place of it, in the companions' order and
   /// then their text's.
-  Future<List<AnnotationMark>> marksOf(String path) async {
+  Future<List<AnnotationMark>> marksOf(String path) async =>
+      await marksIn(path, await of(path));
+
+  /// [marksOf] over [notes], the companions of the file at [path] as [of]
+  /// gave them: for a caller that has them already.
+  Future<List<AnnotationMark>> marksIn(String path, List<String> notes) async {
     final out = <AnnotationMark>[];
     final pointsHere = <String, bool>{};
-    for (final note in await of(path)) {
+    for (final note in notes) {
       // The note as the editor opens it, which is the text its offsets are
       // for: a CRLF companion read as it is on disk put every mark one
       // character late per `\r` before it (#374).

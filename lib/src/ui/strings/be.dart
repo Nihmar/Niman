@@ -6238,6 +6238,32 @@ final class BelarusianStrings extends Strings {
   @override
   String get shelfFindName => 'Знайсці імя';
   @override
+  String get shelfYourRating => 'Ваша ацэнка';
+  @override
+  String get shelfRatingHint =>
+      'Націсніце выбраную зорку яшчэ раз, каб зняць ацэнку';
+  @override
+  String get shelfReview => 'Водгук';
+  @override
+  String get shelfReviewHint => 'Што вы пра яе думаеце?';
+  @override
+  String get shelfReviewWhere =>
+      'Захоўваецца ў пачатку нататкі з анатацыямі кнігі';
+  @override
+  String shelfReadOn(String date) => 'Прачытана $date';
+  @override
+  String get shelfMarkRead => 'Пазначыць прачытанай';
+  @override
+  String get shelfMarkUnread => 'Пазначыць непрачытанай';
+  @override
+  String get shelfReadAgain => 'Чытаць зноў з пачатку';
+  @override
+  String get shelfBookDetails => 'Пра кнігу';
+  @override
+  String get shelfVerdictFailed => 'Не ўдалося запісаць нататку кнігі';
+  @override
+  String get shelfOpenPlace => 'Адкрыць месца';
+  @override
   String get shelfSearch => 'Пошук па кнігах';
   @override
   String get shelfSearchHint => 'Назва або аўтар';

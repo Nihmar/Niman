@@ -6252,6 +6252,31 @@ final class BasqueStrings extends Strings {
   @override
   String get shelfFindName => 'Bilatu izen bat';
   @override
+  String get shelfYourRating => 'Zure balorazioa';
+  @override
+  String get shelfRatingHint => 'Sakatu berriro hautatutako izarra kentzeko';
+  @override
+  String get shelfReview => 'Kritika';
+  @override
+  String get shelfReviewHint => 'Zer iruditu zaizu?';
+  @override
+  String get shelfReviewWhere =>
+      'Liburuaren oharpenen oharraren hasieran gordetzen da';
+  @override
+  String shelfReadOn(String date) => 'Irakurrita: $date';
+  @override
+  String get shelfMarkRead => 'Markatu irakurritako gisa';
+  @override
+  String get shelfMarkUnread => 'Markatu irakurri gabeko gisa';
+  @override
+  String get shelfReadAgain => 'Irakurri berriro hasieratik';
+  @override
+  String get shelfBookDetails => 'Liburuari buruz';
+  @override
+  String get shelfVerdictFailed => 'Ezin izan da liburuaren oharra idatzi';
+  @override
+  String get shelfOpenPlace => 'Ireki lekua';
+  @override
   String get shelfSearch => 'Bilatu liburuetan';
   @override
   String get shelfSearchHint => 'Izenburua edo egilea';

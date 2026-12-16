@@ -44,7 +44,14 @@ final class ShelfFacts {
   /// counts as at its end.
   Set<int> reading(double readThrough) => {
     for (final MapEntry(:key, :value) in places.entries)
-      if (!finished.contains(key) && (value ?? 0) < readThrough) key,
+      if (ShelfReadState.of(
+            finished: finished.contains(key),
+            placed: true,
+            progress: value,
+            readThrough: readThrough,
+          ) ==
+          ShelfReadState.reading)
+        key,
   };
 
   /// What [book] is in the grid.
