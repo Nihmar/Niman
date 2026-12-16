@@ -87,7 +87,9 @@ dart format lib test tool
 - **Tests**: `flutter test` runs `test/unit/`, `test/widget/` and `test/perf/`.
   A perf file prints its numbers and holds its absolute bar behind
   `NIMAN_PERF=1 flutter test test/perf/<file>.dart`. New tests are portable:
-  `p.join` for paths, never a literal `/`, no `chmod`.
+  `p.join` for paths, never a literal `/`, no `chmod`. A test of real file
+  system, watcher or native-library behaviour says so with a line `// On a Mac: <why>` before the
+  imports, which makes the pull request's Mac run it.
 - **Integration**: `./scripts/niman.sh integration` runs the three files in
   `integration_test/`; the default run leaves them out. Run it once a feature's
   implementation is finished, not after an intermediate commit — the WebDAV flow
@@ -99,11 +101,13 @@ dart format lib test tool
 - **Windows**: `scripts\niman.bat check`, and `pwsh scripts/newfail.ps1` prints
   only the failures that are not already in `scripts/known-failures.txt`.
 
-CI (`.github/workflows/check.yml`) runs on every pull request and on `main`, in
-four jobs: the formatting gate, analyze, the unit, widget and perf suites, and
-the integration files, the WebDAV flow included; the Android module's Kotlin
-unit tests and API-level lint; the suite, a beta build and the integration files
-on a Mac; and an iOS beta build with the integration files in a simulator.
+CI (`.github/workflows/check.yml`) runs on every pull request and on `main`: the
+formatting gate, analyze and the integration files, the WebDAV flow included;
+the unit, widget and perf suites, in four parts; the Android module's Kotlin
+unit tests and API-level lint; the tests a Mac can answer differently, a beta
+build and the integration files on a Mac; and an iOS beta build with the
+integration files in a simulator. The whole suite runs on a Mac every night and
+before a release (`.github/workflows/mac-suite.yml`).
 
 ## How a change is proposed
 

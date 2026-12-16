@@ -1,6 +1,7 @@
 // What a PDF says about itself, as the Shelf reads it (#1522): its title and
 // author through pdfium, on pdfrx's worker. They need pdfium; where it cannot
 // start they say so and skip.
+// On a Mac: pdfium is another build.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';

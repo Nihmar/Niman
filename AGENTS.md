@@ -36,26 +36,36 @@ Pending work is tracked in [GitHub Issues](https://github.com/Nihmar/Niman/issue
   `dart format lib test tool` (both idempotent); CI gates the result with
   `dart format --output=none --set-exit-if-changed lib test tool`, so drift
   fails the job.
-- CI (`.github/workflows/check.yml`) runs that gate + analyze + `flutter test` +
-  the integration files on every PR, and installs `hunspell`, `hunspell-en-us`
+- CI (`.github/workflows/check.yml`) runs that gate + analyze + the
+  integration files on every PR, and, in four parallel jobs that share out the
+  test files (`scripts/ci-tests.sh`), the whole of `flutter test`. Those
+  install `hunspell`, `hunspell-en-us`
   and `hunspell-it` so the live cases of `test/unit/spell_check_test.dart` check
   real words there instead of skipping, and `tesseract-ocr` + `tesseract-ocr-eng`
   for the live case of `test/unit/ocr_engine_test.dart` (`NIMAN_OCR_ENGINE=<path>`
-  runs it against a build of `scripts/ocr-engine.sh` instead). A second job,
+  runs it against a build of `scripts/ocr-engine.sh` instead). Another job,
   in parallel, runs the Android app module's Kotlin unit tests
   (`android/app/src/test`) on the JVM: `flutter build apk --config-only`,
   then `cd android && ./gradlew :app:testBetaDebugUnitTest` (#813) and the
-  Android API-level lint, `./gradlew :app:lintBetaDebug`. A third,
-  on `macos-26`, runs the suite on a Mac (the live OCR case against the
-  bundled engine it builds), a debug build of the beta app, and `app_boot`
-  and `sync_e2e` (`-d macos`). A fourth, on `macos-26` too, builds the iOS
-  beta app for a device unsigned and runs `app_boot` and `sync_e2e` in an
-  iPhone simulator (`scripts/ios-sim-test.sh`). Run checks
+  Android API-level lint, `./gradlew :app:lintBetaDebug`. Another,
+  on `macos-26`, runs the tests a Mac can answer differently (below; the live
+  OCR case against the bundled engine it builds), a debug build of the beta
+  app, and `app_boot` and `sync_e2e` (`-d macos`). The last, on `macos-26` too,
+  builds the iOS beta app for a device unsigned and runs `app_boot` and
+  `sync_e2e` in an iPhone simulator (`scripts/ios-sim-test.sh`). A push to a PR
+  cancels the run of the commit before it. Run checks
   locally too:
   - Linux: `./scripts/niman.sh check` (logs: `/tmp/niman/niman-check.log`),
     plus `./scripts/niman.sh integration` for `integration_test/`
   - Windows: `scripts\niman.bat check` (logs: `%TEMP%\niman\`),
     plus `scripts\niman.bat integration` for the headless files there
+- **The whole suite runs on a Mac every night and before a release**
+  (`.github/workflows/mac-suite.yml`), not on a PR: there it took 90 minutes
+  and found nothing of the Mac's own. A PR's Mac runs the files that name
+  macOS or Apple, or read `Platform.operatingSystem`, and the ones with a line
+  `// On a Mac: <why>` before the imports. Give that line to a test of real
+  file system, watcher or native-library behaviour. A red night is looked at
+  like a red `main`.
 - A second workflow (`.github/workflows/site.yml`) builds the documentation
   site on every PR, with the deploy's own Jekyll steps and read-only (issue
   #470): a change to `_config.yml`, `_layouts/`, `_includes/`, `assets/css/` or

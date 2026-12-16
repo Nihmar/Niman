@@ -1,6 +1,7 @@
 // What the file watcher's batches queue for the sync, in the order the
 // batches came (#1147 review): the probe that tells a changed file from a
 // deleted one runs on an isolate, and two batches' probes must not race.
+// On a Mac: the batches come from FSEvents.
 import 'dart:async';
 import 'dart:io';
 

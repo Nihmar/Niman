@@ -1,3 +1,4 @@
+// On a Mac: APFS takes two cases of a name for one file.
 import 'dart:convert';
 import 'dart:io';
 
