@@ -425,9 +425,14 @@ setting off, a plain click lets them go). `Shift`+click, `Space` and
 `Shift`+the arrows mark as before, `Esc` lets the marks go, and so does a
 folder folded over them. A right click on a marked row opens the marked rows'
 menu when several are marked; when one is, it is the row's own menu, and the
-marks stay. The grid takes the boxes and `Esc`, not the marked rows' menu: use
-the selection's bar or the list for that. A phone and a tablet do not offer
-the setting: they have the selection, which shows the same boxes while it is
+marks stay. The grid's tiles do the same: a box in the corner marks, a right
+click or the menu key on one of several marked tiles opens their menu, and
+`Delete` with the cursor on one of them deletes them all (a click on a box
+brings the cursor to the tile); on any other tile the menu is its own, the
+marks standing, and `Delete` is that tile's alone and lets them go. A mark
+made in the grid under a folder that is folded in the list stays while the
+grid holds the pane, and goes when the list is back, so nothing is deleted out
+of sight. A phone and a tablet do not offer the setting: they have the selection, which shows the same boxes while it is
 on.
 
 **Reveal in tree**, in the palette and the View

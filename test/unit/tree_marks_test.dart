@@ -123,8 +123,9 @@ void main() {
         marks.dropFolded(<String>{});
         expect(marks.isEmpty, isTrue);
 
-        marks.start('Zulu/inner.md');
-        marks.dropFolded(<String>{});
+        marks
+          ..start('Zulu/inner.md')
+          ..dropFolded(<String>{});
         expect(marks.toList(), ['Zulu/inner.md']);
       },
     );

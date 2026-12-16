@@ -278,6 +278,83 @@ void main() {
     expect(find.text('Selected: 1'), findsOne);
   }, variant: linux);
 
+  Future<void> gridWithTwoMarked(WidgetTester tester) async {
+    await openShell(tester, boxes: true);
+    await session.setTreeView(TreeView.grid);
+    session.notify();
+    await settle(tester);
+    await click(tester, key('tile-box-alpha.md'));
+    await click(tester, key('tile-box-bravo.md'));
+    expect(find.byIcon(Icons.check_box), findsNWidgets(2));
+  }
+
+  testWidgets('in the grid a right click on one of several marked tiles opens '
+      'their menu, on one alone its own, the marks standing', (tester) async {
+    await gridWithTwoMarked(tester);
+
+    await tester.tap(key('grid-tile-bravo.md'), buttons: kSecondaryButton);
+    await settle(tester);
+    expect(find.text('Selected: 2'), findsOne);
+    expect(key('marked-menu-delete'), findsOne);
+    await tester.tapAt(const Offset(5, 5));
+    await settle(tester);
+
+    // A tile that is not marked: its own menu, and the marks stand.
+    await tester.tap(key('grid-tile-charlie.md'), buttons: kSecondaryButton);
+    await settle(tester);
+    expect(key('menu-rename'), findsOne);
+    await tester.tapAt(const Offset(5, 5));
+    await settle(tester);
+    expect(find.byIcon(Icons.check_box), findsNWidgets(2));
+  }, variant: linux);
+
+  testWidgets('in the grid the menu key does the same from the cursor', (
+    tester,
+  ) async {
+    await gridWithTwoMarked(tester);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.contextMenu);
+    await settle(tester);
+    expect(find.text('Selected: 2'), findsOne);
+    await tester.tapAt(const Offset(5, 5));
+    await settle(tester);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.sendKeyEvent(LogicalKeyboardKey.contextMenu);
+    await settle(tester);
+    expect(key('menu-rename'), findsOne);
+  }, variant: linux);
+
+  testWidgets('in the grid Delete on a marked tile deletes the marked ones', (
+    tester,
+  ) async {
+    await gridWithTwoMarked(tester);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.delete);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(await session.find('alpha.md'), isNull);
+    expect(await session.find('bravo.md'), isNull);
+    expect(await session.find('charlie.md'), isNotNull);
+    expect(find.text('Undo'), findsOne);
+  }, variant: linux);
+
+  testWidgets('in the grid Delete on any other tile deletes that tile alone '
+      'and the marks let go', (tester) async {
+    await gridWithTwoMarked(tester);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.sendKeyEvent(LogicalKeyboardKey.delete);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(await session.find('charlie.md'), isNull);
+    expect(await session.find('alpha.md'), isNotNull);
+    expect(await session.find('bravo.md'), isNotNull);
+    expect(find.byIcon(Icons.check_box), findsNothing);
+  }, variant: linux);
+
   testWidgets('a touch device never shows them, whatever the file says', (
     tester,
   ) async {

@@ -287,6 +287,13 @@ final class ShellFilesPane {
                   onDelete: (path) => unawaited(rows.delete(context, path)),
                   renaming: editing.renaming,
                   marks: selecting.marks,
+                  // Several tiles at once (#712): a pointer's, with keys.
+                  onMarkedMenu: desktop()
+                      ? (paths, anchor) =>
+                            unawaited(marked.menu(context, paths, anchor))
+                      : null,
+                  onDeleteMarked: (paths) =>
+                      unawaited(marked.delete(context, paths)),
                 ),
               ),
           ],
