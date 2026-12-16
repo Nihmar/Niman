@@ -471,6 +471,7 @@ final class AppStrings {
   static String epubSavedNotesFailed(int count) =>
       _s.epubSavedNotesFailed(count);
   static String get epubSaveTryAgain => _s.epubSaveTryAgain;
+  static String get epubSaveUnexpected => _s.epubSaveUnexpected;
 
   /// The clock and the battery in full screen (#1414).
   static String get epubStatusClockTitle => _s.epubStatusClockTitle;

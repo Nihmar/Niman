@@ -923,6 +923,11 @@ final class BosnianStrings extends Strings {
   String get epubSaveTryAgain => 'Pokušaj ponovo';
 
   @override
+  String get epubSaveUnexpected =>
+      'Knjigu nije bilo moguće sačuvati. Ništa nije promijenjeno; detalji su '
+      'u dnevniku.';
+
+  @override
   String get epubShowControlsHint => 'Prikaži kontrole';
   @override
   String get epubStatusClockTitle => 'Vrijeme na cijelom ekranu';

@@ -872,6 +872,10 @@ final class SwedishStrings extends Strings {
   String get epubSaveTryAgain => 'Försök igen';
 
   @override
+  String get epubSaveUnexpected =>
+      'Boken kunde inte sparas. Ingenting ändrades; detaljerna finns i loggen.';
+
+  @override
   String get epubShowControlsHint => 'Visa kontrollerna';
   @override
   String get epubStatusClockTitle => 'Klocka i helskärm';

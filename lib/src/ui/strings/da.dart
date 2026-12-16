@@ -859,6 +859,10 @@ final class DanishStrings extends Strings {
   String get epubSaveTryAgain => 'Prøv igen';
 
   @override
+  String get epubSaveUnexpected =>
+      'Bogen kunne ikke gemmes. Intet er ændret; detaljerne står i loggen.';
+
+  @override
   String get epubShowControlsHint => 'Vis betjeningen';
   @override
   String get epubStatusClockTitle => 'Klokkeslæt i fuld skærm';

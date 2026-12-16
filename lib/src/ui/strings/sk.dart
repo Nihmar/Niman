@@ -893,6 +893,11 @@ final class SlovakStrings extends Strings {
   String get epubSaveTryAgain => 'Skúsiť znova';
 
   @override
+  String get epubSaveUnexpected =>
+      'Knihu sa nepodarilo uložiť. Nič sa nezmenilo; podrobnosti sú v '
+      'protokole.';
+
+  @override
   String get epubShowControlsHint => 'Zobraziť ovládacie prvky';
   @override
   String get epubStatusClockTitle => 'Čas na celej obrazovke';

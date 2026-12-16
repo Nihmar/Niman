@@ -886,6 +886,11 @@ final class CzechStrings extends Strings {
   String get epubSaveTryAgain => 'Zkusit znovu';
 
   @override
+  String get epubSaveUnexpected =>
+      'Knihu se nepodařilo uložit. Nic se nezměnilo; podrobnosti jsou v '
+      'protokolu.';
+
+  @override
   String get epubShowControlsHint => 'Zobrazit ovládací prvky';
   @override
   String get epubStatusClockTitle => 'Čas na celé obrazovce';

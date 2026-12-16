@@ -50,6 +50,16 @@ void main() {
     return folder.existsSync() ? folder.listSync() : const [];
   }
 
+  /// Lets what is in flight run: real time, a few frames.
+  Future<void> quiet(WidgetTester tester) async {
+    for (var i = 0; i < 30; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump(const Duration(milliseconds: 20));
+    }
+  }
+
   Future<void> until(WidgetTester tester, bool Function() done) async {
     for (var i = 0; i < 1500 && !done(); i++) {
       await tester.runAsync(
@@ -256,7 +266,7 @@ void main() {
       await reviewing(tester);
       await tester.tap(find.byKey(const Key('review-save')));
       await until(tester, () => !tester.any(find.byType(EpubEditor)));
-      await until(tester, () => false);
+      await quiet(tester);
       final left = await tester.runAsync(() => lib.positions.read(epubTestRel));
       // A paragraph and a blank line went in above: line 4 is line 6.
       expect((left! as EpubLocation).line, 6);
@@ -289,13 +299,31 @@ void main() {
       lib
           .makeBook(c: 'Third, rewritten by a sync.')
           .setLastModifiedSync(DateTime.now().add(const Duration(minutes: 3)));
-      changes.add({epubTestRel});
+      changes.add({lib.bookPath});
       await until(
         tester,
         () => tester.any(find.textContaining('rewritten by a sync')),
       );
       expect(find.textContaining('rewritten by a sync'), findsWidgets);
       expect(state.failed, isFalse);
+    });
+
+    testWidgets('an event for a file that did not change leaves the editor', (
+      tester,
+    ) async {
+      await reviewing(tester);
+      await tester.tap(find.byKey(const Key('review-keep-writing')));
+      await settle(tester);
+      final before = tester
+          .state<EpubEditorState>(find.byType(EpubEditor))
+          .editing;
+      // The watcher also tells of the app's own writes, and of a touch.
+      changes.add({lib.bookPath});
+      await quiet(tester);
+      expect(
+        tester.state<EpubEditorState>(find.byType(EpubEditor)).editing,
+        same(before),
+      );
     });
 
     testWidgets('while it is edited, the editor goes through the merge', (
@@ -311,7 +339,7 @@ void main() {
       lib
           .makeBook(c: 'Third, rewritten by a sync.')
           .setLastModifiedSync(DateTime.now().add(const Duration(minutes: 3)));
-      changes.add({epubTestRel});
+      changes.add({lib.bookPath});
       await until(tester, editorSaying(tester, 'rewritten by a sync'));
       final editing = tester
           .state<EpubEditorState>(find.byType(EpubEditor))

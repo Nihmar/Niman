@@ -10,6 +10,7 @@ import 'dart:isolate';
 import 'package:flutter/material.dart';
 import 'package:niman/src/annotations/epub_place_plan.dart';
 import 'package:niman/src/core/disk_stamp.dart';
+import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/epub/draft/epub_draft.dart';
 import 'package:niman/src/epub/draft/epub_drafts.dart';
 import 'package:niman/src/epub/edit/epub_edit_check.dart';
@@ -30,6 +31,8 @@ import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
+const AppLogger _log = AppLogger(name: 'epub-edit');
+
 /// The edit command of a book: whether it can be pressed, and if not, why.
 typedef EpubEditCommand = ({VoidCallback? run, String? reason});
 
@@ -48,7 +51,14 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
   }) {
     controls.onEditingEnded = _backed;
     WidgetsBinding.instance.addObserver(this);
+    _draftChanges = EpubDrafts.changes.listen((book) {
+      if (book.root == positions?.root && book.path == positions?.keyOf(path)) {
+        unawaited(_refresh());
+      }
+    });
   }
+
+  late final StreamSubscription<void> _draftChanges;
 
   /// The app is going away, or out of sight: what was written is kept now,
   /// not after the rest.
@@ -98,6 +108,12 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
   bool _editing = false;
   EpubEditStart? _start;
   bool _saving = false;
+  String? _attachedPath;
+  int _revision = 0;
+  bool _refreshing = false;
+  bool _refreshAgain = false;
+  bool _checking = false;
+  bool _again = false;
   StreamSubscription<Set<String>>? _changes;
   EpubSaved? _pending;
   EpubSaveSeams? _seams;
@@ -115,6 +131,9 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
   /// draft.
   void attach(EpubDocument document) {
     reset();
+    // What a save left to do is of that book, not of the next one.
+    if (_attachedPath != path) _pending = null;
+    _attachedPath = path;
     _document = document;
     _ready = _start0(document, ++_attached);
     unawaited(_ready);
@@ -129,15 +148,17 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
     unawaited(drafts.cleanOnce());
     final key = positions?.keyOf(path);
     _cacheDir = await pane().cacheDir();
-    var saved = key == null || refusal != null
+    final read = key == null || refusal != null
         ? null
-        : await drafts.read(positions!.root, key);
+        : await drafts.readRevised(positions!.root, key);
+    var saved = read?.draft;
+    var revision = read?.revision ?? 0;
     if (saved != null) {
       // A save that died after publishing the book left a draft the book
       // already holds: it goes by itself.
       final reconciled = await reconcileDraft(file, saved);
       if (!identical(reconciled, saved)) {
-        await drafts.write(reconciled);
+        revision = await drafts.write(reconciled);
         saved = reconciled.isEmpty ? null : reconciled;
       }
     }
@@ -145,21 +166,26 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
     _readStamp = stamp;
     _refusal = refusal;
     _checked = true;
-    if (saved != null) _session = _newSession(document, saved);
+    _revision = revision;
+    if (saved != null) _session = _newSession(document, saved, _revision);
     notifyListeners();
   }
 
-  EpubEditSession _newSession(EpubDocument document, [EpubDraft? draft]) =>
-      EpubEditSession(
-        path: path,
-        root: positions!.root,
-        relativePath: positions!.keyOf(path)!,
-        chapters: [for (final chapter in document.chapters) chapter.file],
-        cacheDir: _cacheDir ?? '',
-        drafts: drafts,
-        draft: draft,
-        expected: _readStamp,
-      )..addListener(notifyListeners);
+  EpubEditSession _newSession(
+    EpubDocument document, [
+    EpubDraft? draft,
+    int revision = 0,
+  ]) => EpubEditSession(
+    revision: revision,
+    path: path,
+    root: positions!.root,
+    relativePath: positions!.keyOf(path)!,
+    chapters: [for (final chapter in document.chapters) chapter.file],
+    cacheDir: _cacheDir ?? '',
+    drafts: drafts,
+    draft: draft,
+    expected: _readStamp,
+  )..addListener(notifyListeners);
 
   /// Forgets the book: another is read, or the same again.
   void reset() {
@@ -182,6 +208,7 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
     _disposed = true;
     WidgetsBinding.instance.removeObserver(this);
     unawaited(_changes?.cancel());
+    unawaited(_draftChanges.cancel());
     controls.onEditingEnded = null;
     reset();
     super.dispose();
@@ -262,9 +289,15 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   Future<void> _open(EpubEditStart start, {String? notice}) async {
+    if (_document == null || _editing || command.run == null) return;
+    // A draft another pane wrote since this one read it is the draft, not
+    // what this one holds.
+    await _refreshIfBehind();
     final document = _document;
-    if (document == null || _editing || command.run == null) return;
-    (_session ??= _newSession(document)).editing = true;
+    if (document == null || _editing || command.run == null || _disposed) {
+      return;
+    }
+    (_session ??= _newSession(document, null, _revision)).editing = true;
     _start = (
       file: start.file,
       line: start.line,
@@ -274,6 +307,66 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
     _editing = true;
     controls.beginEditing(cover: phone());
     notifyListeners();
+  }
+
+  /// Whether another session wrote the draft since this one read it.
+  Future<bool> _behind() async {
+    final key = positions?.keyOf(path);
+    if (key == null || _document == null) return false;
+    final session = _session;
+    if (session != null) return await session.isBehind();
+    return _revision != drafts.revisionOf(positions!.root, key);
+  }
+
+  /// Makes the session anew from the draft on disk, when it is behind it.
+  Future<void> _refreshIfBehind() async {
+    if (_editing || !await _behind() || _disposed || _editing) return;
+    final document = _document;
+    final key = positions?.keyOf(path);
+    if (document == null || key == null) return;
+    final read = await drafts.readRevised(positions!.root, key);
+    if (_disposed || _editing || _document != document) return;
+    _session
+      ?..editing = false
+      ..removeListener(notifyListeners)
+      ..dispose();
+    _revision = read.revision;
+    _session = read.draft == null
+        ? null
+        : _newSession(document, read.draft, read.revision);
+    notifyListeners();
+  }
+
+  /// Follows a draft that was written: by this pane's own session, which then
+  /// knows it, or by another pane's, and then it is read.
+  Future<void> _refresh() async {
+    _refreshAgain = true;
+    if (_refreshing) return;
+    _refreshing = true;
+    try {
+      while (_refreshAgain && !_disposed) {
+        _refreshAgain = false;
+        await _refreshIfBehind();
+      }
+    } finally {
+      _refreshing = false;
+    }
+  }
+
+  /// Throws the draft away, from the strip: not while another pane edits the
+  /// book, and not what this session only thinks the draft is.
+  Future<void> discard() async {
+    final session = _session;
+    final key = positions?.keyOf(path);
+    if (session == null || key == null) return;
+    if (EpubEditSession.editedElsewhere(positions!.root, key, mine: session)) {
+      return;
+    }
+    if (await session.isBehind()) {
+      await _refreshIfBehind();
+      return;
+    }
+    await session.discard();
   }
 
   /// Back to the reader, at [line] of [file].
@@ -317,7 +410,7 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
       count: session.changedParagraphs,
       merged: session.draft?.merged ?? false,
       onContinue: () => unawaited(begin()),
-      onDiscard: () => unawaited(session.discard()),
+      onDiscard: () => unawaited(discard()),
     );
   }
 
@@ -328,8 +421,8 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
     EpubFollowReport? report;
     try {
       report = await plan.apply(flushOpen: _seams?.flushOpen);
-    } on Object {
-      report = null;
+    } on Object catch (error, stack) {
+      _log.error('following the notes failed again: $error\n$stack');
     }
     if (_disposed) return;
     _pending = plan.pending.isEmpty && (report?.complete ?? false)
@@ -373,6 +466,7 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
         titleOf: titleOf,
         wide: wide,
       );
+      if (_disposed) return;
       switch (outcome) {
         case EpubReviewBack():
           break;
@@ -397,6 +491,7 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
     EpubSaved result,
     ScaffoldMessengerState? messenger,
   ) async {
+    if (_disposed) return;
     _editing = false;
     _session?.editing = false;
     controls.endEditing();
@@ -431,26 +526,45 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
     ), notice: notice);
   }
 
-  /// Follows [changes], the files changed from outside: this book among
-  /// them is read again.
+  /// Follows [changes], the files changed from outside — absolute paths,
+  /// the app's own writes among them: when this book is one, and its file is
+  /// not the one that was read, it is read again.
   void follow(Stream<Set<String>>? changes) {
     unawaited(_changes?.cancel());
     _changes = changes?.listen((paths) {
-      final key = positions?.keyOf(path);
-      if (key != null && paths.contains(key)) unawaited(changedOnDisk());
+      if (paths.any((changed) => p.equals(changed, path))) {
+        unawaited(changedOnDisk());
+      }
     });
   }
 
-  /// The book changed on disk while it was read or edited, from outside — a
-  /// sync: it is read again where the reader is; while it is edited, the
-  /// draft goes through the merge and the editor opens again.
+  /// The book may have changed on disk while it was read or edited, from
+  /// outside — a sync. Unless the file is the one that was read, it is read
+  /// again where the reader is; while it is edited, the draft goes through
+  /// the merge and the editor opens again.
   Future<void> changedOnDisk() async {
-    if (_saving || _disposed) return;
-    if (_editing) {
-      await _reopen(AppStrings.epubEditBookChanged);
-    } else {
-      holdReading();
-      await reread();
+    final stamp = _readStamp;
+    if (_saving || _disposed || stamp == null) return;
+    if (_checking) {
+      _again = true;
+      return;
+    }
+    _checking = true;
+    try {
+      if (await stamp.matchesAsync(path)) return;
+      if (_disposed || _saving || !identical(stamp, _readStamp)) return;
+      if (_editing) {
+        await _reopen(AppStrings.epubEditBookChanged);
+      } else {
+        holdReading();
+        await reread();
+      }
+    } finally {
+      _checking = false;
+      if (_again) {
+        _again = false;
+        unawaited(changedOnDisk());
+      }
     }
   }
 

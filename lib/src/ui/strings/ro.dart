@@ -906,6 +906,11 @@ final class RomanianStrings extends Strings {
   String get epubSaveTryAgain => 'Încearcă din nou';
 
   @override
+  String get epubSaveUnexpected =>
+      'Cartea nu a putut fi salvată. Nu s-a schimbat nimic; detaliile sunt în '
+      'jurnal.';
+
+  @override
   String get epubShowControlsHint => 'Arată comenzile';
   @override
   String get epubStatusClockTitle => 'Ora pe tot ecranul';

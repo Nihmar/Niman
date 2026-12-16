@@ -923,6 +923,10 @@ final class UkrainianStrings extends Strings {
   String get epubSaveTryAgain => 'Спробувати знову';
 
   @override
+  String get epubSaveUnexpected =>
+      'Книгу не вдалося зберегти. Нічого не змінено; подробиці в журналі.';
+
+  @override
   String get epubShowControlsHint => 'Показати елементи керування';
   @override
   String get epubStatusClockTitle => 'Час на весь екран';

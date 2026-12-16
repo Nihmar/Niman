@@ -1,6 +1,6 @@
 /// The editing of one book (#1535): the chapters opened to be edited, what
 /// was changed in them, and the draft that keeps it on this device until the
-/// changes are saved into the book (stage 2).
+/// changes are saved into the book.
 ///
 /// A session knows the book by its path and the stamp it had when the first
 /// chapter was read, so that a save can tell the file is still the one the
@@ -66,6 +66,7 @@ final class EpubEditSession extends ChangeNotifier {
     required this.drafts,
     this.draft,
     this.expected,
+    this.revision = 0,
     this.rest = const Duration(milliseconds: 500),
     this.onRefused,
   }) {
@@ -101,6 +102,10 @@ final class EpubEditSession extends ChangeNotifier {
 
   /// The stamp the reader knew the book by.
   final DiskStamp? expected;
+
+  /// The revision of the draft this session knows ([EpubDrafts.revisionOf]):
+  /// as it was read, or as this session wrote it last.
+  int revision;
 
   /// How long after the last edit the draft is written.
   final Duration rest;
@@ -150,6 +155,14 @@ final class EpubEditSession extends ChangeNotifier {
   /// is of changes that are gone.
   int _epoch = 0;
 
+  /// Whether another session wrote the book's draft since this one read or
+  /// wrote it: what it holds is older than what is on disk. Waits for its own
+  /// writes first.
+  Future<bool> isBehind() async {
+    await _writing;
+    return revision != drafts.revisionOf(root, relativePath);
+  }
+
   /// The book as it was when its first chapter was read: what a save checks
   /// the file against.
   DiskStamp? get stamp => _stamp;
@@ -178,9 +191,6 @@ final class EpubEditSession extends ChangeNotifier {
   /// Whether there is anything to keep.
   bool get hasChanges => changedParagraphs > 0 || unplacedParagraphs > 0;
 
-  /// Whether the changes can be saved into the book. Stage 2.
-  bool get canSave => false;
-
   /// Opens the chapter [file] to be edited, with the draft's changes on it.
   /// The chapter once open is the same one every time it is asked for.
   ///
@@ -199,6 +209,7 @@ final class EpubEditSession extends ChangeNotifier {
   }
 
   Future<ChapterEditing> _load(String file) async {
+    final epoch = _epoch;
     final result = await loadChapterToEdit(
       path: path,
       file: file,
@@ -224,6 +235,8 @@ final class EpubEditSession extends ChangeNotifier {
           edited = merged.text;
           unplaced = [...unplaced, ...merged.unplaced];
         }
+        // The changes were thrown away meanwhile: the chapter as it is.
+        if (epoch != _epoch) return await _load(file);
         final editing = ChapterEditing.open(
           chapter: chapter,
           edited: edited,
@@ -257,7 +270,12 @@ final class EpubEditSession extends ChangeNotifier {
     _schedule();
   }
 
+  /// Whether something was changed since the draft was last written: a session
+  /// that only shows a draft never writes it, over what another one wrote.
+  bool _unwritten = false;
+
   void _schedule() {
+    _unwritten = true;
     _timer?.cancel();
     _timer = Timer(rest, () => unawaited(settle()));
   }
@@ -281,11 +299,12 @@ final class EpubEditSession extends ChangeNotifier {
       _counts[entry.key] = count;
     }
     _notify();
-    await _keep();
+    if (_unwritten) await _keep();
   }
 
   /// Writes the draft the chapters stand for.
   Future<void> _keep() {
+    _unwritten = false;
     final stamp = _stamp;
     final chaptersNow = <String, DraftChapter>{
       ...?draft?.chapters,
@@ -318,7 +337,9 @@ final class EpubEditSession extends ChangeNotifier {
           )
         : kept;
     draft = next.isEmpty ? null : next;
-    return _writing = _writing.then((_) => drafts.write(next));
+    return _writing = _writing.then((_) async {
+      revision = await drafts.write(next);
+    });
   }
 
   /// The Markdown of every chapter that has changes, by its file in the zip,
@@ -327,10 +348,17 @@ final class EpubEditSession extends ChangeNotifier {
   ///
   /// Throws [ChapterOpenException].
   Future<Map<String, String>> editedChapters() async {
-    for (final entry
-        in (draft?.chapters ?? const <String, DraftChapter>{}).entries) {
-      if (!_open.containsKey(entry.key) && !entry.value.isEmpty) {
+    for (final entry in [...?draft?.chapters.entries]) {
+      if (_open.containsKey(entry.key) || entry.value.isEmpty) continue;
+      if (!chapters.contains(entry.key)) {
+        await _orphaned(entry.key, entry.value, 'it is not in the book');
+        continue;
+      }
+      try {
         await open(entry.key);
+      } on ChapterOpenException catch (error) {
+        if (error.failure == ChapterOpenFailure.bookChanged) rethrow;
+        await _orphaned(entry.key, entry.value, error.detail);
       }
     }
     return {
@@ -339,6 +367,36 @@ final class EpubEditSession extends ChangeNotifier {
           file: editing.text,
     };
   }
+
+  /// A chapter of the draft that the book no longer has, or cannot read: its
+  /// changed paragraphs are kept as paragraphs waiting for a place, and the
+  /// rest of the draft goes on.
+  Future<void> _orphaned(String file, DraftChapter saved, String why) async {
+    _log.warning('draft chapter $file is kept as unplaced: $why');
+    final texts = await Isolate.run(
+      () => changedParagraphTexts(saved.original, saved.edited),
+    );
+    final kept = DraftChapter(
+      original: saved.original,
+      edited: saved.original,
+      unplaced: [...saved.unplaced, ...texts],
+    );
+    draft = draft?.withChapters({...draft!.chapters, file: kept});
+    _counts[file] = 0;
+    _notify();
+    await _keep();
+  }
+
+  /// The paragraphs waiting for a place, by chapter: in the chapters open and
+  /// in the draft's that were not opened.
+  Map<String, List<String>> get unplacedByChapter => {
+    for (final entry
+        in (draft?.chapters ?? const <String, DraftChapter>{}).entries)
+      if (!_open.containsKey(entry.key) && entry.value.unplaced.isNotEmpty)
+        entry.key: [...entry.value.unplaced],
+    for (final entry in _open.entries)
+      if (entry.value.unplaced.isNotEmpty) entry.key: [...entry.value.unplaced],
+  };
 
   /// Undoes [change] of the chapter [file]: the block as it was, or none
   /// where it was added. The editor, the counts and the draft follow, as for
@@ -361,6 +419,7 @@ final class EpubEditSession extends ChangeNotifier {
     _timer?.cancel();
     _timer = null;
     _epoch++;
+    _unwritten = false;
     _open.clear();
     _opening.clear();
     _counts.clear();
@@ -383,10 +442,20 @@ final class EpubEditSession extends ChangeNotifier {
 
   /// Throws every change away: the draft goes, and the chapters are read again
   /// from the book when they are next opened.
-  Future<void> discard() async {
+  Future<void> discard() {
     forget();
-    await _writing;
-    await drafts.delete(root, relativePath);
+    return _writing = _writing.then((_) async {
+      revision = await drafts.delete(root, relativePath);
+    });
+  }
+
+  /// Lets go of every change, and keeps [left] as the book's draft: what a
+  /// save had no place for.
+  Future<void> replaceWith(EpubDraft left) {
+    forget();
+    return _writing = _writing.then((_) async {
+      revision = await drafts.write(left);
+    });
   }
 
   void _notify() {

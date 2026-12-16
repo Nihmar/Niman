@@ -848,6 +848,11 @@ final class HungarianStrings extends Strings {
   String get epubSaveTryAgain => 'Próbáld újra';
 
   @override
+  String get epubSaveUnexpected =>
+      'A könyvet nem sikerült menteni. Semmi sem változott; a részletek a '
+      'naplóban vannak.';
+
+  @override
   String get epubShowControlsHint => 'A vezérlők megjelenítése';
   @override
   String get epubStatusClockTitle => 'Idő teljes képernyőn';

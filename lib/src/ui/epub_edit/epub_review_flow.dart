@@ -161,16 +161,35 @@ final class _Review extends StatelessWidget {
     }
   }
 
+  bool get _saving => controller.phase == EpubReviewPhase.saving;
+
+  // The review cannot be left while it saves: the book is being written, and
+  // what ends the save has to find the page it was started from.
   @override
-  Widget build(BuildContext context) => EpubReviewView(
-    controller: controller,
-    bookTitle: bookTitle,
-    titleOf: titleOf,
-    wide: wide,
-    onClose: () => Navigator.of(context).pop(const EpubReviewBack()),
-    onGoTo: (file, line) =>
-        Navigator.of(context).pop(EpubReviewGoTo(file, line)),
-    onDiscardAll: () => unawaited(_discard(context)),
-    onSave: () => unawaited(_save(context)),
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: controller,
+    builder: (context, _) => PopScope(
+      canPop: !_saving,
+      child: EpubReviewView(
+        controller: controller,
+        bookTitle: bookTitle,
+        titleOf: titleOf,
+        wide: wide,
+        onClose: () {
+          if (!_saving) {
+            Navigator.of(context).pop(const EpubReviewBack());
+          }
+        },
+        onGoTo: (file, line) {
+          if (!_saving) {
+            Navigator.of(context).pop(EpubReviewGoTo(file, line));
+          }
+        },
+        onDiscardAll: () {
+          if (!_saving) unawaited(_discard(context));
+        },
+        onSave: () => unawaited(_save(context)),
+      ),
+    ),
   );
 }

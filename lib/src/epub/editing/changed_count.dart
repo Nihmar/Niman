@@ -21,3 +21,15 @@ int changedParagraphsOf(String original, String edited) {
 /// [changedParagraphsOf] on an isolate.
 Future<int> changedParagraphsInBackground(String original, String edited) =>
     Isolate.run(() => changedParagraphsOf(original, edited));
+
+/// The text of the blocks of [edited] that are changed or added: what a
+/// chapter that cannot be written back keeps of what was written in it.
+List<String> changedParagraphTexts(String original, String edited) {
+  if (original == edited) return const [];
+  final aligned = alignChapterMarkdown(original, edited);
+  return [
+    for (final entry in aligned.entries)
+      if (entry.kind == AlignKind.changed || entry.kind == AlignKind.added)
+        aligned.newBlocks[entry.newIndex].text,
+  ];
+}

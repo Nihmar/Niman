@@ -901,6 +901,11 @@ final class FrenchStrings extends Strings {
   String get epubSaveTryAgain => 'Réessayer';
 
   @override
+  String get epubSaveUnexpected =>
+      'Le livre n’a pas pu être enregistré. Rien n’a été modifié ; les '
+      'détails sont dans le journal.';
+
+  @override
   String get epubShowControlsHint => 'Afficher les commandes';
   @override
   String get epubStatusClockTitle => 'Heure en plein écran';

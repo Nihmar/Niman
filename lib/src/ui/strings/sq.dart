@@ -864,6 +864,11 @@ final class AlbanianStrings extends Strings {
   String get epubSaveTryAgain => 'Provo përsëri';
 
   @override
+  String get epubSaveUnexpected =>
+      'Libri nuk u ruajt dot. Nuk u ndryshua asgjë; hollësitë janë në '
+      'regjistër.';
+
+  @override
   String get epubShowControlsHint => 'Shfaq kontrollet';
   @override
   String get epubStatusClockTitle => 'Ora në ekran të plotë';

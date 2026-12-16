@@ -847,6 +847,10 @@ final class HindiStrings extends Strings {
   String get epubSaveTryAgain => 'फिर कोशिश करें';
 
   @override
+  String get epubSaveUnexpected =>
+      'किताब सहेजी नहीं जा सकी। कुछ नहीं बदला; विवरण लॉग में है।';
+
+  @override
   String get epubShowControlsHint => 'नियंत्रण दिखाएँ';
   @override
   String get epubStatusClockTitle => 'पूर्ण स्क्रीन में समय';

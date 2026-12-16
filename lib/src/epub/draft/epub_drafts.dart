@@ -10,6 +10,7 @@
 /// draft, and is set aside under a name of its own, never deleted.
 library;
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
@@ -60,64 +61,106 @@ final class EpubDrafts {
     return '$key.json';
   }
 
+  /// How many times the draft of a book was written or taken away in this
+  /// run of the app, by the library and path: two panes on one book tell by it
+  /// that the other wrote a draft they do not know.
+  static final Map<String, int> _revisions = {};
+
+  static String _revisionKey(String root, String path) => '$root\n$path';
+
+  /// The revision of the draft of [path] in [root]: the same number as long
+  /// as nobody wrote it.
+  int revisionOf(String root, String path) =>
+      _revisions[_revisionKey(root, path)] ?? 0;
+
   /// The draft of the book [path] of the library [root]; null when there is
   /// none, or the file does not read. It waits for the writes queued before
   /// it, so a draft just written is the one read.
-  Future<EpubDraft?> read(String root, String path) async {
+  Future<EpubDraft?> read(String root, String path) async =>
+      (await readRevised(root, path)).draft;
+
+  /// [read], with the revision the draft is at.
+  Future<({EpubDraft? draft, int revision})> readRevised(
+    String root,
+    String path,
+  ) async {
     final folder = await _folder();
-    if (folder == null) return null;
+    if (folder == null) return (draft: null, revision: revisionOf(root, path));
     final file = p.join(folder, fileNameOf(root, path));
     EpubDraft? found;
+    var revision = 0;
     await _queued(folder, () async {
+      revision = revisionOf(root, path);
       try {
-        found = await Isolate.run(() => readDraftFile(file));
+        found = await _readDraftFileApart(file);
       } on Object catch (error) {
         _log.warning('could not read a draft: $error');
       }
     });
-    return found;
+    return (draft: found, revision: revision);
   }
 
   /// Keeps [draft]; one with nothing in it takes the book's draft away.
-  Future<void> write(EpubDraft draft) async {
+  /// Answers the revision the draft is at then.
+  Future<int> write(EpubDraft draft) async {
     final folder = await _folder();
-    if (folder == null) return;
+    if (folder == null) return revisionOf(draft.root, draft.path);
     final file = p.join(folder, fileNameOf(draft.root, draft.path));
+    var revision = 0;
     await _queued(folder, () async {
       try {
         if (draft.isEmpty) {
-          await Isolate.run(() => deleteDraftFile(file));
+          await _deleteDraftFileApart(file);
         } else {
-          await Isolate.run(() => writeDraftFile(file, draft));
+          await _writeDraftFileApart(file, draft);
         }
       } on Object catch (error) {
         _log.warning('could not keep a draft: $error');
       }
+      revision = _bumped(draft.root, draft.path);
     });
+    return revision;
   }
 
-  /// Takes the draft of the book [path] of [root] away.
-  Future<void> delete(String root, String path) async {
+  /// Takes the draft of the book [path] of [root] away; answers the revision
+  /// then.
+  Future<int> delete(String root, String path) async {
     final folder = await _folder();
-    if (folder == null) return;
+    if (folder == null) return revisionOf(root, path);
     final file = p.join(folder, fileNameOf(root, path));
+    var revision = 0;
     await _queued(folder, () async {
       try {
-        await Isolate.run(() => deleteDraftFile(file));
+        await _deleteDraftFileApart(file);
       } on Object catch (error) {
         _log.warning('could not drop a draft: $error');
       }
+      revision = _bumped(root, path);
     });
+    return revision;
   }
+
+  static int _bumped(String root, String path) {
+    final key = _revisionKey(root, path);
+    final revision = _revisions[key] = (_revisions[key] ?? 0) + 1;
+    _changes.add((root: root, path: path));
+    return revision;
+  }
+
+  static final StreamController<({String root, String path})> _changes =
+      StreamController.broadcast();
+
+  /// The books whose draft was written or taken away, as it happens.
+  static Stream<({String root, String path})> get changes => _changes.stream;
 
   /// Carries the drafts of what moved from [from] to [to] — both paths of the
   /// library [root] — a book, or a folder and the books under it.
   Future<void> moved(String root, String from, String to) async {
     final folder = await _folder();
-    if (folder == null || !Directory(folder).existsSync()) return;
+    if (folder == null || !await Directory(folder).exists()) return;
     await _queued(folder, () async {
       try {
-        await Isolate.run(() => moveDraftFiles(folder, root, from, to));
+        await _moveDraftFilesApart(folder, root, from, to);
       } on Object catch (error) {
         _log.warning('could not carry the drafts: $error');
       }
@@ -147,11 +190,11 @@ final class EpubDrafts {
   /// written.
   Future<void> clean({DateTime? now}) async {
     final folder = await _folder();
-    if (folder == null || !Directory(folder).existsSync()) return;
+    if (folder == null || !await Directory(folder).exists()) return;
     final at = now ?? DateTime.now();
     await _queued(folder, () async {
       try {
-        await Isolate.run(() => cleanDraftFiles(folder, at));
+        await _cleanDraftFilesApart(folder, at);
       } on Object catch (error) {
         _log.warning('could not clean the drafts: $error');
       }
@@ -164,6 +207,29 @@ final class EpubDrafts {
     return run;
   }
 }
+
+// The work on the files, on an isolate. Top-level functions, so that a closure
+// carries its arguments and nothing of who asked: what stands around it there
+// may be a thing no isolate can be sent, and then nothing would be kept.
+
+Future<EpubDraft?> _readDraftFileApart(String file) =>
+    Isolate.run(() => readDraftFile(file));
+
+Future<void> _writeDraftFileApart(String file, EpubDraft draft) =>
+    Isolate.run(() => writeDraftFile(file, draft));
+
+Future<void> _deleteDraftFileApart(String file) =>
+    Isolate.run(() => deleteDraftFile(file));
+
+Future<void> _moveDraftFilesApart(
+  String folder,
+  String root,
+  String from,
+  String to,
+) => Isolate.run(() => moveDraftFiles(folder, root, from, to));
+
+Future<void> _cleanDraftFilesApart(String folder, DateTime now) =>
+    Isolate.run(() => cleanDraftFiles(folder, now));
 
 /// Reads the draft file at [path], here. A file that does not read is set
 /// aside.

@@ -928,6 +928,11 @@ final class PolishStrings extends Strings {
   String get epubSaveTryAgain => 'Spróbuj ponownie';
 
   @override
+  String get epubSaveUnexpected =>
+      'Nie udało się zapisać książki. Nic nie zmieniono; szczegóły są w '
+      'dzienniku.';
+
+  @override
   String get epubShowControlsHint => 'Pokaż elementy sterujące';
   @override
   String get epubStatusClockTitle => 'Godzina na pełnym ekranie';

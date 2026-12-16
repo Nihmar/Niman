@@ -864,6 +864,10 @@ final class FinnishStrings extends Strings {
   String get epubSaveTryAgain => 'Yritä uudelleen';
 
   @override
+  String get epubSaveUnexpected =>
+      'Kirjaa ei voitu tallentaa. Mitään ei muutettu; tiedot ovat lokissa.';
+
+  @override
   String get epubShowControlsHint => 'Näytä hallintapainikkeet';
   @override
   String get epubStatusClockTitle => 'Kello koko näytössä';

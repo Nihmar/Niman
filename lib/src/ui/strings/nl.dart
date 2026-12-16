@@ -890,6 +890,11 @@ final class DutchStrings extends Strings {
   String get epubSaveTryAgain => 'Opnieuw proberen';
 
   @override
+  String get epubSaveUnexpected =>
+      'Het boek kon niet worden opgeslagen. Er is niets gewijzigd; de details '
+      'staan in het logboek.';
+
+  @override
   String get epubShowControlsHint => 'Bediening tonen';
   @override
   String get epubStatusClockTitle => 'Tijd op volledig scherm';

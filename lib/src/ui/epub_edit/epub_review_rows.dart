@@ -3,6 +3,8 @@
 /// a paragraph that was not placed.
 library;
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/theme_tokens.dart';
 import 'package:niman/src/epub/edit/chapter_changes.dart';
@@ -172,7 +174,9 @@ final class EpubReviewRowView extends StatelessWidget {
             key: ValueKey<String>('review-undo-${change.line}-${row.file}'),
             tooltip: AppStrings.epubReviewUndo,
             icon: const Icon(Icons.undo),
-            onPressed: () => controller.undo(row.file, change),
+            onPressed: controller.canUndo
+                ? () => unawaited(controller.undo(row.file, change))
+                : null,
           ),
         ],
       ),

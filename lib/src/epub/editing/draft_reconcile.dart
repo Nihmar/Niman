@@ -18,18 +18,23 @@ import 'package:niman/src/epub/epub_archive.dart' show epubMaxTextBytes;
 /// [draft] without the chapters the book at [path] holds as they are written
 /// there; the same draft, identical, when the book is the file it was made
 /// on or nothing is. On an isolate.
-Future<EpubDraft> reconcileDraft(String path, EpubDraft draft) {
+Future<EpubDraft> reconcileDraft(String path, EpubDraft draft) async =>
+    await Isolate.run<EpubDraft?>(() {
+      // A draft that comes back from an isolate is a copy: one that is the
+      // same is said to be, not sent.
+      final next = reconcileDraftNow(path, draft);
+      return identical(next, draft) ? null : next;
+    }) ??
+    draft;
+
+/// [reconcileDraft], here.
+EpubDraft reconcileDraftNow(String path, EpubDraft draft) {
   final stamp = DiskStamp.of(path);
   if (stamp == null ||
       (stamp.size == draft.size &&
           stamp.modified.millisecondsSinceEpoch == draft.modifiedMs)) {
-    return Future<EpubDraft>.value(draft);
+    return draft;
   }
-  return Isolate.run(() => reconcileDraftNow(path, draft));
-}
-
-/// [reconcileDraft], here.
-EpubDraft reconcileDraftNow(String path, EpubDraft draft) {
   RandomAccessFile? input;
   try {
     input = File(path).openSync();

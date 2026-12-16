@@ -878,6 +878,11 @@ final class CatalanStrings extends Strings {
   String get epubSaveTryAgain => 'Torna-ho a provar';
 
   @override
+  String get epubSaveUnexpected =>
+      'No s’ha pogut desar el llibre. No s’ha canviat res; els detalls són al '
+      'registre.';
+
+  @override
   String get epubShowControlsHint => 'Mostra els controls';
   @override
   String get epubStatusClockTitle => 'Hora a pantalla completa';

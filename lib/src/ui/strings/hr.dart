@@ -929,6 +929,11 @@ final class CroatianStrings extends Strings {
   String get epubSaveTryAgain => 'Pokušaj ponovno';
 
   @override
+  String get epubSaveUnexpected =>
+      'Knjigu nije bilo moguće spremiti. Ništa nije promijenjeno; pojedinosti '
+      'su u zapisniku.';
+
+  @override
   String get epubShowControlsHint => 'Prikaži kontrole';
   @override
   String get epubStatusClockTitle => 'Vrijeme na cijelom zaslonu';

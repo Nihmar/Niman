@@ -860,6 +860,11 @@ final class EnglishStrings extends Strings {
   String get epubSaveTryAgain => 'Try again';
 
   @override
+  String get epubSaveUnexpected =>
+      'The book could not be saved. Nothing was changed; the details are in '
+      'the log.';
+
+  @override
   String get epubShowControlsHint => 'Show the controls';
   @override
   String get epubStatusClockTitle => 'Time in full screen';

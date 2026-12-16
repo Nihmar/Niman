@@ -363,6 +363,7 @@ abstract base class Strings {
   String get epubSaveStale;
   String epubSavedNotesFailed(int count);
   String get epubSaveTryAgain;
+  String get epubSaveUnexpected;
 
   String get epubShowControlsHint;
 

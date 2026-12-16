@@ -872,6 +872,11 @@ final class PortugueseStrings extends Strings {
   String get epubSaveTryAgain => 'Tentar de novo';
 
   @override
+  String get epubSaveUnexpected =>
+      'Não foi possível guardar o livro. Nada foi alterado; os detalhes estão '
+      'no registo.';
+
+  @override
   String get epubShowControlsHint => 'Mostrar os controles';
   @override
   String get epubStatusClockTitle => 'Hora em ecrã inteiro';

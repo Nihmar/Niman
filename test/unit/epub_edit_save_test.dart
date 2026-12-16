@@ -251,7 +251,7 @@ void main() {
       // Every other file of the zip is as it was.
       final now = ZipDecoder().decodeBytes(File(bookPath()).readAsBytesSync());
       expect(
-        now.findFile('OEBPS/cover.png')?.content as List<int>,
+        now.findFile('OEBPS/cover.png')!.content as List<int>,
         Uint8List.fromList(const [1, 2, 3, 4]),
       );
       // The book as it was is in the trash, whole.
@@ -269,7 +269,7 @@ void main() {
       expect(note, contains('A note of mine.'));
       // The reading position moved with it.
       final left = await positions.read(_rel);
-      expect((left! as EpubLocation).line, line + 2);
+      expect((left as EpubLocation?)!.line, line + 2);
       // The draft is gone.
       expect(await drafts.read(root.path, _rel), isNull);
       s.dispose();
@@ -373,7 +373,7 @@ void main() {
       seams: seams,
       plan: plan,
     );
-    final saved = result! as EpubSaved;
+    final saved = result as EpubSaved;
     expect(saved.complete, isFalse);
     expect(saved.plan, same(plan));
     expect(chaptersOnDisk()[_one], contains('A brand new opening paragraph.'));

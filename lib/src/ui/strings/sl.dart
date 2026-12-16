@@ -885,6 +885,11 @@ final class SlovenianStrings extends Strings {
   String get epubSaveTryAgain => 'Poskusi znova';
 
   @override
+  String get epubSaveUnexpected =>
+      'Knjige ni bilo mogoče shraniti. Nič ni bilo spremenjeno; podrobnosti '
+      'so v dnevniku.';
+
+  @override
   String get epubShowControlsHint => 'Pokaži kontrole';
   @override
   String get epubStatusClockTitle => 'Ura prek celotnega zaslona';

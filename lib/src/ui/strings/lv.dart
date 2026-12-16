@@ -853,6 +853,11 @@ final class LatvianStrings extends Strings {
   String get epubSaveTryAgain => 'Mēģināt vēlreiz';
 
   @override
+  String get epubSaveUnexpected =>
+      'Grāmatu neizdevās saglabāt. Nekas netika mainīts; sīkāka informācija '
+      'ir žurnālā.';
+
+  @override
   String get epubShowControlsHint => 'Rādīt vadīklas';
   @override
   String get epubStatusClockTitle => 'Laiks pilnekrānā';

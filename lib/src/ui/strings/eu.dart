@@ -869,6 +869,11 @@ final class BasqueStrings extends Strings {
   String get epubSaveTryAgain => 'Saiatu berriro';
 
   @override
+  String get epubSaveUnexpected =>
+      'Liburua ezin izan da gorde. Ez da ezer aldatu; xehetasunak '
+      'erregistroan daude.';
+
+  @override
   String get epubShowControlsHint => 'Erakutsi kontrolak';
   @override
   String get epubStatusClockTitle => 'Ordua pantaila osoan';
