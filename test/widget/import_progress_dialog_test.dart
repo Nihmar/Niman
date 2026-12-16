@@ -51,6 +51,20 @@ void main() {
     expect(find.byKey(const Key('progress')), findsNothing);
   });
 
+  testWidgets('the system Back does not close it', (tester) async {
+    final context = await pumpHost(tester);
+    final done = Completer<void>();
+    showProgress(context, done.future);
+    await tester.pumpAndSettle();
+    // A run that goes on with no dialog on screen has no way to be stopped.
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('progress')), findsOne);
+    done.complete();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('progress')), findsNothing);
+  });
+
   testWidgets('leaves a dialog opened over it open', (tester) async {
     final context = await pumpHost(tester);
     final done = Completer<void>();

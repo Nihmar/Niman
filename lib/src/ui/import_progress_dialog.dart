@@ -101,8 +101,13 @@ final class _ImportProgressDialogState extends State<ImportProgressDialog> {
     }
   }
 
+  // Back does not close it: a run that goes on with no dialog on screen has no
+  // Stop. The dialog closes itself when the work ends.
   @override
-  Widget build(BuildContext context) => AlertDialog(
+  Widget build(BuildContext context) =>
+      PopScope(canPop: false, child: _dialog());
+
+  Widget _dialog() => AlertDialog(
     title: Text(widget.title),
     content: ValueListenableBuilder<ImportProgress?>(
       valueListenable: widget.progress,

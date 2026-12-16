@@ -70,8 +70,13 @@ final class _PdfExportProgressDialogState
     if (mounted && widget.closeOnDone) Navigator.of(context).pop();
   }
 
+  // Back does not close it: a run that goes on with no dialog on screen has no
+  // Stop. The dialog closes itself when the work ends.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      PopScope(canPop: !widget.closeOnDone, child: _dialog(context));
+
+  Widget _dialog(BuildContext context) {
     final theme = Theme.of(context);
     return AlertDialog(
       key: const Key('pdf-export-progress'),
