@@ -14,6 +14,10 @@ abstract interface class ComicLookSource {
   /// Keeps [look], and puts it on screen with the theme it names.
   Future<void> setLook(ComicLook look);
 
+  /// How wide the column is that these comics are read in unless told
+  /// otherwise, in logical pixels; null where they fill the window.
+  Future<double?> get automaticWidth;
+
   /// The custom themes this installation holds, by name: the themes a look
   /// may name besides the shipped ones.
   Future<List<CustomTheme>> customThemes();

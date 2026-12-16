@@ -3199,6 +3199,11 @@ abstract base class Strings {
   String get comicModeTitle;
   String get comicModePages;
   String get comicModeStream;
+  String get comicWidthTitle;
+  String get comicWidthAutomatic;
+  String get comicWidthCustom;
+  String get comicWidthWindow;
+  String get comicWidthHint;
   String get comicAxisTitle;
   String get comicAxisHorizontal;
   String get comicAxisVertical;

@@ -17,6 +17,7 @@ import 'package:niman/src/comic/comic_layout.dart';
 import 'package:niman/src/comic/comic_options.dart';
 import 'package:niman/src/comic/comic_source.dart';
 import 'package:niman/src/comic/comic_view.dart';
+import 'package:niman/src/comic/comic_width.dart';
 import 'package:niman/src/editor/note_column.dart';
 import 'package:niman/src/ui/comic_annotating.dart';
 import 'package:niman/src/ui/comic_area_menu.dart';
@@ -39,6 +40,7 @@ final class ComicReading extends StatefulWidget {
     required this.initialPage,
     required this.initialFraction,
     required this.onPlace,
+    required this.onWidth,
     required this.onTap,
     required this.focusNode,
     required this.annotating,
@@ -67,6 +69,9 @@ final class ComicReading extends StatefulWidget {
 
   /// The reader moved.
   final ValueChanged<ComicReadingPlace> onPlace;
+
+  /// The reader set the width of the pages, in a stream.
+  final ValueChanged<ComicWidth> onWidth;
 
   /// The reader tapped where nothing turns the page: the controls' tap.
   final VoidCallback onTap;
@@ -214,7 +219,9 @@ final class ComicReadingState extends State<ComicReading> {
       return ComicStreamView(
         key: _stream,
         session: widget.session,
+        width: layout.width,
         column: widget.column,
+        onWidth: widget.onWidth,
         initial: (page: _page, fraction: _fraction),
         onPlace: (place) => _placed((
           first: place.page,

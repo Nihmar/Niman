@@ -5994,6 +5994,16 @@ final class BosnianStrings extends Strings {
   @override
   String get comicModeStream => 'Neprekidan tok';
   @override
+  String get comicWidthTitle => 'Širina stranica';
+  @override
+  String get comicWidthAutomatic => 'Automatski';
+  @override
+  String get comicWidthCustom => 'Prilagođeno';
+  @override
+  String get comicWidthWindow => 'Cijeli prozor';
+  @override
+  String get comicWidthHint => 'Na užem ekranu stranice ga ispunjavaju.';
+  @override
   String get comicAxisTitle => 'Stranice se okreću';
   @override
   String get comicAxisHorizontal => 'Horizontalno';

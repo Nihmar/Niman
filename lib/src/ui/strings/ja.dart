@@ -5521,6 +5521,16 @@ final class JapaneseStrings extends Strings {
   @override
   String get comicModeStream => '連続スクロール';
   @override
+  String get comicWidthTitle => 'ページの幅';
+  @override
+  String get comicWidthAutomatic => '自動';
+  @override
+  String get comicWidthCustom => 'カスタム';
+  @override
+  String get comicWidthWindow => 'ウィンドウ全体';
+  @override
+  String get comicWidthHint => 'これより狭い画面では、ページが画面いっぱいに表示されます。';
+  @override
   String get comicAxisTitle => 'ページのめくり方';
   @override
   String get comicAxisHorizontal => '横方向';

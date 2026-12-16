@@ -15,11 +15,16 @@ final class ComicSegments<T> extends StatelessWidget {
     required this.options,
     required this.value,
     required this.onChanged,
+    this.detail,
     super.key,
   });
 
   /// What the row sets.
   final String title;
+
+  /// What the value amounts to, at the end of the title's line; null for
+  /// nothing.
+  final String? detail;
 
   /// Every value offered, in order.
   final List<ComicSegment<T>> options;
@@ -38,7 +43,18 @@ final class ComicSegments<T> extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(title, style: Theme.of(context).textTheme.labelLarge),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  title,
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
+              ),
+              if (detail case final detail?)
+                Text(detail, style: Theme.of(context).textTheme.bodySmall),
+            ],
+          ),
           const SizedBox(height: 8),
           SegmentedButton<T>(
             showSelectedIcon: false,

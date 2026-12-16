@@ -2985,6 +2985,14 @@ final class AppStrings {
   static String get comicModeTitle => _s.comicModeTitle;
   static String get comicModePages => _s.comicModePages;
   static String get comicModeStream => _s.comicModeStream;
+  static String get comicWidthTitle => _s.comicWidthTitle;
+  static String get comicWidthAutomatic => _s.comicWidthAutomatic;
+  static String get comicWidthCustom => _s.comicWidthCustom;
+  static String get comicWidthWindow => _s.comicWidthWindow;
+  static String get comicWidthHint => _s.comicWidthHint;
+
+  /// A width in logical pixels, as the slider reads it.
+  static String comicWidthValue(double width) => '${width.round()} px';
   static String get comicAxisTitle => _s.comicAxisTitle;
   static String get comicAxisHorizontal => _s.comicAxisHorizontal;
   static String get comicAxisVertical => _s.comicAxisVertical;

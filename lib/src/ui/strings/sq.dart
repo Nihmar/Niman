@@ -6024,6 +6024,17 @@ final class AlbanianStrings extends Strings {
   @override
   String get comicModeStream => 'Rrjedhë e vazhdueshme';
   @override
+  String get comicWidthTitle => 'Gjerësia e faqeve';
+  @override
+  String get comicWidthAutomatic => 'Automatike';
+  @override
+  String get comicWidthCustom => 'E përshtatur';
+  @override
+  String get comicWidthWindow => 'E gjithë dritarja';
+  @override
+  String get comicWidthHint =>
+      'Në një ekran më të ngushtë, faqet e mbushin atë.';
+  @override
   String get comicAxisTitle => 'Faqet kthehen';
   @override
   String get comicAxisHorizontal => 'Horizontalisht';

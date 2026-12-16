@@ -6048,6 +6048,16 @@ final class DutchStrings extends Strings {
   @override
   String get comicModeStream => 'Doorlopende stroom';
   @override
+  String get comicWidthTitle => "Breedte van de pagina's";
+  @override
+  String get comicWidthAutomatic => 'Automatisch';
+  @override
+  String get comicWidthCustom => 'Aangepast';
+  @override
+  String get comicWidthWindow => 'Hele venster';
+  @override
+  String get comicWidthHint => "Op een smaller scherm vullen de pagina's het.";
+  @override
   String get comicAxisTitle => "Pagina's bladeren";
   @override
   String get comicAxisHorizontal => 'Horizontaal';

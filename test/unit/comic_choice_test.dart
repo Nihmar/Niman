@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/comic/comic_choice.dart';
 import 'package:niman/src/comic/comic_choice_store.dart';
 import 'package:niman/src/comic/comic_options.dart';
+import 'package:niman/src/comic/comic_width.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/outside_books.dart';
 import 'package:niman/src/reading/reading_positions.dart';
@@ -34,6 +35,7 @@ void main() {
         const ComicChoice(direction: ComicDirection.leftToRight),
         const ComicChoice(spreads: ComicSpreads.wide),
         const ComicChoice(coverAlone: false),
+        const ComicChoice(width: ComicWidth.automatic),
       ]) {
         expect(choice.isEmpty, isFalse, reason: '$choice');
       }

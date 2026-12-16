@@ -5902,6 +5902,16 @@ final class EnglishStrings extends Strings {
   @override
   String get comicModeStream => 'Continuous stream';
   @override
+  String get comicWidthTitle => 'Page width';
+  @override
+  String get comicWidthAutomatic => 'Automatic';
+  @override
+  String get comicWidthCustom => 'Custom';
+  @override
+  String get comicWidthWindow => 'Whole window';
+  @override
+  String get comicWidthHint => 'On a narrower screen the pages fill it.';
+  @override
   String get comicAxisTitle => 'Pages turn';
   @override
   String get comicAxisHorizontal => 'Horizontally';

@@ -6031,6 +6031,17 @@ final class ItalianStrings extends Strings {
   @override
   String get comicModeStream => 'Flusso continuo';
   @override
+  String get comicWidthTitle => 'Larghezza delle pagine';
+  @override
+  String get comicWidthAutomatic => 'Automatica';
+  @override
+  String get comicWidthCustom => 'Su misura';
+  @override
+  String get comicWidthWindow => 'Tutta la finestra';
+  @override
+  String get comicWidthHint =>
+      'Su uno schermo più stretto le pagine lo riempiono.';
+  @override
   String get comicAxisTitle => 'Le pagine scorrono';
   @override
   String get comicAxisHorizontal => 'In orizzontale';

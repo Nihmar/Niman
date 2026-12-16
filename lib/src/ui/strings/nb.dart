@@ -5958,6 +5958,16 @@ final class NorwegianStrings extends Strings {
   @override
   String get comicModeStream => 'Kontinuerlig strøm';
   @override
+  String get comicWidthTitle => 'Bredde på sidene';
+  @override
+  String get comicWidthAutomatic => 'Automatisk';
+  @override
+  String get comicWidthCustom => 'Tilpasset';
+  @override
+  String get comicWidthWindow => 'Hele vinduet';
+  @override
+  String get comicWidthHint => 'På en smalere skjerm fyller sidene den.';
+  @override
   String get comicAxisTitle => 'Sidene vendes';
   @override
   String get comicAxisHorizontal => 'Vannrett';

@@ -6035,6 +6035,16 @@ final class BelarusianStrings extends Strings {
   @override
   String get comicModeStream => 'Бесперапынная стужка';
   @override
+  String get comicWidthTitle => 'Шырыня старонак';
+  @override
+  String get comicWidthAutomatic => 'Аўтаматычна';
+  @override
+  String get comicWidthCustom => 'Свая';
+  @override
+  String get comicWidthWindow => 'Усё акно';
+  @override
+  String get comicWidthHint => 'На вузейшым экране старонкі запаўняюць яго.';
+  @override
   String get comicAxisTitle => 'Старонкі гартаюцца';
   @override
   String get comicAxisHorizontal => 'Гарызантальна';

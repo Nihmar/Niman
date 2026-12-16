@@ -5945,6 +5945,16 @@ final class DanishStrings extends Strings {
   @override
   String get comicModeStream => 'Kontinuerlig strøm';
   @override
+  String get comicWidthTitle => 'Sidernes bredde';
+  @override
+  String get comicWidthAutomatic => 'Automatisk';
+  @override
+  String get comicWidthCustom => 'Tilpasset';
+  @override
+  String get comicWidthWindow => 'Hele vinduet';
+  @override
+  String get comicWidthHint => 'På en smallere skærm fylder siderne den ud.';
+  @override
   String get comicAxisTitle => 'Siderne vendes';
   @override
   String get comicAxisHorizontal => 'Vandret';
