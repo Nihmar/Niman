@@ -132,8 +132,42 @@ Code: the pure model and the run in `lib/src/convert/`, the widgets in
 - **Not paused**: a zip or book is one file, written by one isolate; the OS
   freezing it is all a pause can mean there.
 
+## Where it is found, and what went (#1548)
+
+- **One entry, Convert…**, in the note's ⋮ menu, the row menu of a note, a
+  folder, a book and a web page (list, grid and phone), the tree's empty space
+  (the library's, or the grid's folder), the marked rows' menu and the
+  selection's bar (every marked row goes in, books and pages too), the palette,
+  Settings (Export; Maintenance for a book or a page picked there), the
+  reader's ⋯ sheet, an outside book or page, and the drop, the share and the
+  launch of one. `ShellConvertFlows` builds the flow once; the shell wires it.
+- **The selection ends when the run starts** (`startedOrEnded`): the dialog
+  confirmed and the questions answered. A dialog turned back from leaves it.
+- **The command ids stay.** `exportNote`, `exportLibrary`, `convertEpub` and
+  `convertHtml` are stored by name — shortcuts, pins, recents — so they are
+  still the commands, and open Convert: the open note, the library, a book
+  (the one on screen, else one picked) and a page. Their labels are new
+  (*Convert…*, *Convert library…*, *Convert a book…*, *Convert a web page…*), and
+  their old words — what they were called in the language of the app, and the
+  formats — are search keywords, in the palette (`PaletteCommand.keywords`) and
+  in Settings (`SettingsSearchEntry.keywords`). Searching *export* in the
+  Export area needs no keyword: the area's own name is matched.
+- **What stayed of the old flows.** Export slides as PDF has its own flow
+  (`SlidesPdfFlow`), built by the same `NoteFileBuilder` as Convert's single
+  files; `ExportDelivery`, `ExportDestination` and `ExportSeams` serve it, the
+  diagram's export and the conversion's landing message. The folder import's
+  progress dialog is `ImportProgressDialog`. The old flows, their dialogs, the
+  tree export's progress dialog, `NoteExportBuilder` and the strings only they
+  read are gone.
+- **A zip or book pauses** between two entries as the loose conversion does
+  (`ConvertStop` in `TreeExport`'s isolate); a print a pause cut short is
+  printed again, not left out.
+
 ## Not done here
 
 - Slides notes are converted as plain notes, as in a folder's export.
 - The folder count reads the disk, not the index: counting by the index would
   add a method to `LibraryTree` and to its fakes.
+- The conversions have not been tried on a device: the pause on Android and
+  iOS, the SAF folder pick for loose files, the WebView's print and its stop,
+  and macOS and iOS as a whole.

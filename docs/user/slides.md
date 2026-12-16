@@ -105,7 +105,7 @@ on every platform, until the talk ends.
 ## Export
 
 **Export slides as PDF** in the ⋮ writes one 16:9 page per slide, through
-the same PDF export every note has (see [export](export.md)): the text
-stays selectable where a browser engine prints it, and the speaker notes
-are left out. **Export…** still writes the note itself as Markdown, HTML,
-PDF or EPUB.
+the same PDF every note has (see [convert](export.md#what-each-format-is)):
+the text stays selectable where a browser engine prints it, and the speaker
+notes are left out. It is its own entry, not part of Convert. **Convert…**
+writes the note itself as Markdown, HTML, PDF or EPUB.

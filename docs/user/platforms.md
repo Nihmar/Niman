@@ -6,8 +6,8 @@ Supported today: **Android** (minSdk 30, Android 11), **Linux** (Wayland),
 run but are not released yet — see [iOS](#ios).
 New tests must be portable too (see [conventions](../dev/conventions.md)).
 
-Export is one feature on every platform: Markdown, HTML, PDF and EPUB
-are in both choosers, note and folder alike. EPUB is platform-neutral
+Convert is one feature on every platform: Markdown, HTML, PDF and EPUB
+are in its dialog, note and folder alike. EPUB is platform-neutral
 Dart — no engine, no WebView — so a book is built the same way
 everywhere; PDF goes through each platform's own printer (below).
 Where the file goes is the same on all of them too: **into the library**
@@ -15,6 +15,23 @@ is plain files written into a folder of it (see
 [export](export.md#where-it-goes)), and **outside the app** is the
 system's own dialog or picker, which the sections below describe per
 platform.
+
+What differs, for [Convert](export.md#convert):
+
+- **Its progress** is a card in the window's corner on the desktops, which
+  holds nothing, and a dialog on a phone or a tablet.
+- **Leaving the app pauses the run** on Android and iOS: it holds between two
+  files and goes on when you come back, as text recognition does. There is
+  no foreground service, and iOS gives about half a minute in the background
+  anyway; if the app is closed, the files finished stay. The desktops do not
+  pause.
+- **Several PDFs at once** — loose files, a zip of PDFs, several pages — need a
+  print engine: a Chromium-family browser or Edge on Linux and Windows, the
+  system WebView on Android, WebKit on a Mac and an iPhone. Where there is none,
+  **PDF** is offered for one note or page, which is drawn after the question
+  it has always asked.
+- **Marking rows** to convert them is the desktops' mouse and keyboard and, on
+  a phone or a tablet, **Select** in a row's long-press menu.
 
 Dictionaries (**Settings → Dictionaries**, [settings](settings.md#dictionaries))
 are the same on every platform: one dictionary per language, downloaded

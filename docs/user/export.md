@@ -1,13 +1,83 @@
-# Export: a note, a folder, the library
+# Convert: notes into files, books and pages into notes
 
-Niman writes what it holds out as plain files, through the system's own
-pickers. Nothing leaves the app except what you ask for, and what leaves
-is yours to keep: no account, no format of ours to get back in.
+Niman turns what it holds into other files — and other files into notes —
+through the system's own pickers, with one function: **Convert…**. Nothing
+leaves the app except what you ask for, and what leaves is yours to keep: no
+account, no format of ours to get back in. The originals always stay.
 
-## A note
+## Convert…
 
-The note's ⋮ menu (**Export…**), the palette (*Note: Export…*) or
-**Settings → Export → Export note…** writes one file:
+**Convert…** is in the note's ⋮ menu, in the menu of a row of the tree — a
+note, a folder, a book (`.epub`) or a saved web page (`.html`) — in the tree's
+empty space (the library's, or the folder shown in the grid), in the menu and
+the bar of [marked rows](organization.md#the-tree), in the palette, in
+**Settings → Export**, in the reader's **⋯** sheet and on a book or a page
+opened from outside the library. A drop of web pages on the window, a book or a
+page shared to Niman, and the pickers in **Settings → Maintenance** (*Convert a
+book…*, *Convert a web page…*) open the same dialog with what they were handed.
+
+It asks three things, each only when there is a choice:
+
+| | Notes | A book (EPUB) | A web page |
+|---|---|---|---|
+| **Format** | HTML, PDF, EPUB, Markdown | notes | a note, EPUB, PDF |
+| **How** | one file a note, one book (EPUB only), one zip | a note a chapter, or one note | the same, when the page is a book |
+| **Where** | outside the app, in a library folder, beside the originals | a library folder, beside the originals | as its format |
+
+- **How** is not asked for a single note. A book — or a page that is a
+  [book](organization.md#a-page-that-is-a-book) — is cut into a note a chapter
+  (a folder with an `index.md`) or kept as one note.
+- **Where**: *outside the app* writes loose files into a new folder, at a
+  place you pick once — never one save dialog a file — and one file, a zip or
+  a book through the system's dialog or picker; *into the library* writes into
+  a folder of the open library, picked with Niman's own folder picker;
+  *beside the originals* puts each result next to its file, under the first
+  free name (`name.html`, then `name 2.html`). A book or a page that becomes
+  notes is written into the library, so *outside the app* is not offered for it.
+  *Beside* is not offered for a zip or a book, for a file that is outside the
+  library, or for Markdown: a note made Markdown beside itself would only be a
+  copy.
+- A selection of several kinds shows a format for each. A file with nothing to
+  become — a picture, a PDF — is named in a line as left out; what a folder
+  holds beyond its notes is not.
+- **PDF** is offered where the machine has something to print with (below). A
+  single note or page is always offered it: with no browser or WebView the page
+  is drawn instead, after the question a single note's export has always asked.
+- The dialog does not remember the last choices.
+
+**The run.** One run goes over everything chosen, a file at a time, with one
+progress: the bar, *n of m*, the name of the file in hand and **Stop**. On a
+desktop it is a card in the window's bottom-right corner, which holds nothing —
+you can keep writing while a long PDF is drawn — and on a phone a dialog. A
+folder is counted first on a background thread, so the dialog never freezes on
+a library of any size. Only one conversion runs at a time: asking for a second
+says so and does nothing.
+
+- **Stop** keeps what is finished, leaves no half file, and starts no next one.
+  An engine running a page's print is stopped in a moment.
+- A file that fails does not end the run. Two things do: a full disk and a
+  print engine that went away; the run ends with what was done.
+- On **Android and iOS, leaving the app pauses the run** between two files, and
+  coming back goes on with it, as text recognition does: the system takes the
+  app's work away in the background, there is no service to keep it alive, and
+  iOS gives about half a minute anyway. A print the pause cut short is tried
+  again, not counted as failed. If the app is closed, the finished files stay.
+  A zip or a book is one file, written by one background task: the pause holds
+  it between two of its entries.
+- The notes' unsaved edits are saved first: what is converted is the note as it
+  stands. The index is told of the files written in the library as they are
+  made.
+
+**The report.** One file that worked says where it went, as a short message,
+with **Show in file manager** on a desktop. Anything else ends in a report: how
+many were converted and where, which were not and why in plain words, and what
+a stop did not reach. **Retry** runs again for those alone, into the same folder
+under the same names. A zip or a book that was made but left a note out is not
+run again: nothing can be added to a finished archive.
+
+## What each format is
+
+A note made into a file, in any of these ways:
 
 - **Markdown** — the note as it stands, under its own name (`Notes/it.md`
   becomes `it.md`).
@@ -76,17 +146,18 @@ A task item prints as the box that marks it, the bullet off, so a
 checklist reads as one in the HTML, the PDF and the EPUB — inside a kanban
 board's columns and cards too.
 
-A slides note has one more entry in its ⋮: **Export slides as PDF**, one
-16:9 page per slide and no speaker notes, printed the same way as the PDF
-above (see [slide notes](slides.md#export)).
+A slides note has one more entry in its ⋮, which stays its own and is not
+part of Convert: **Export slides as PDF**, one 16:9 page per slide and no
+speaker notes, printed the same way as the PDF above (see
+[slide notes](slides.md#export)).
 
 A `todo` block (see
 [a list of tasks in a note](tasks.md#a-list-of-tasks-in-a-note)) is printed as
-the list it is **at the moment of the export** — ☐ and ☑ and the words of each
-task, links by their labels — in the HTML, the PDF (printed or drawn) and the
-EPUB, not as its source; a block with an error prints its error lines. A
-folder's or the library's export has no tasks at hand and prints the block as
-the code it is on disk.
+the list it is **at the moment of the conversion** — ☐ and ☑ and the words of
+each task, links by their labels — in the HTML, the PDF (printed or drawn) and
+the EPUB, not as its source; a block with an error prints its error lines. In
+a zip or a book the tasks are not at hand, and the block is printed as the code
+it is on disk.
 
 A kanban board exports as its board, in every format, while Kanban boards
 are on in [Features](features.md) (off, it exports as its sections and
@@ -108,15 +179,15 @@ in the rest of the note. Obsidian's settings footer is left out.
 A link to another note becomes the text it shows on a page exported on
 its own — a wikilink highlighted, a Markdown link its own words — since
 one page has nothing to point at; a link to a website stays a link.
-Export a folder, below, and its note-to-note links become links.
+Convert several notes, below, and their note-to-note links become links.
 
 ### A book's metadata
 
 An EPUB takes its metadata from the frontmatter: the note's own for a
-single note, `index.md`'s for a folder or the library — the note the
+single note, `index.md`'s for a folder or the library made one book — the note the
 book's author writes the metadata in, when the exported folder has one at
 its root. When there is no `index.md`, or it carries no frontmatter, the
-export asks first: the book would carry the folder's name and no author,
+conversion asks first: the book would carry the folder's name and no author,
 cover or series, and the dialog lets you stop and write the note before
 going on. The keys are the usual ones, so a note written for another tool
 reads the same here:
@@ -154,122 +225,118 @@ the same note or folder again and it is still **the same book**: with no
 folder's path in the library, so it is the same on every export (rename or
 move the note and it is a new book). Two notes are two books.
 
-## A folder, or the whole library
+## Several notes: files, a book or a zip
 
-The row menu on a folder (**Export folder…**), the tree's empty space
-(**Export library…**), the palette (*Library: Export library…*) or
-**Settings → Export → Export library…** writes one zip:
+A folder, the whole library or [marked rows](organization.md#the-tree) are
+several notes, and **How** says what they become:
 
-- **Markdown** — the subtree as it is on disk, attachments included.
-- **HTML** — every Markdown note as a page at its own relative path, the
-  other files copied beside it. A picture used by several notes is stored
-  once. A wikilink between two notes of the export becomes a relative
-  link, and so does a link — wikilink or Markdown — to any other file of
-  the folder, a PDF or an attachment in whichever subfolder it sits: it
-  points at the copy beside the pages, `../attachments/target.pdf` from
-  a page one folder down, though the note names it `[[target.pdf]]`. A
-  link to a note or a file outside the folder — which the zip does not
-  hold — stays as the note wrote it, so nothing points at a page that is
-  not there.
-- **PDF** — every Markdown note as **its own PDF**, one file per note, at
-  the note's own relative path (`Notes/it.md` becomes `Notes/it.pdf`);
-  the other files are copied beside them, and each page carries its own
-  note's pictures inside it. Links between notes point at the other
-  PDFs, and a link to another file of the folder at its copy. Printing a
-  folder needs something to print with, as a note's PDF does; where the
-  machine has neither a browser nor a system WebView (Android's, or
-  WebKit on a Mac or an iPhone), the format is not offered.
-- **EPUB** — the folder (or the library) as **one book**: every Markdown
-  note is a chapter, in name order (below), with a table of
-  contents — nested by folder: a folder is an entry with its chapters
-  under it, and a folder's `00 …` note, the page a part opens on, is that
-  entry — and links between the chapters. The pictures the chapters show travel
-  inside the book, each one once; an attachment no chapter shows is left
-  out. The book's metadata and cover are the `index.md` frontmatter at the
-  exported folder's root, and that note is also the book's first chapter,
-  after the cover page, wherever its name sorts: the page with the title
-  and the contents opens the book. One EPUB, not one per note — a folder is a book,
-  and the format is what its reader expects. It is the way back from
+- **One file a note** — each note its own file, loose, in the format chosen:
+  Markdown (the file's own bytes, not the note read and written back), HTML
+  (a page with its pictures inside it), PDF (printed one at a time on the
+  paper picked in Settings) or EPUB (a book of its own, one chapter a note).
+  The subfolders stay as they are. Links between the notes converted point at
+  the files they became — relative, with their heading anchors — for HTML and
+  PDF; a link to a note outside the set, and an attachment, reads as on a
+  single note's export. In an EPUB a link to another note stays text. Loose
+  files are the notes only: attachments are not copied. A name already taken
+  gets the next free one; nothing is overwritten.
+- **One book** (EPUB only) — the folder or the selection as **one book**: every
+  Markdown note is a chapter, in name order (below), with a table of contents —
+  nested by folder: a folder is an entry with its chapters under it, and a
+  folder's `00 …` note, the page a part opens on, is that entry — and links
+  between the chapters. The pictures the chapters show travel inside the book,
+  each one once; an attachment no chapter shows is left out. The book's
+  metadata and cover are the `index.md` frontmatter at the exported folder's
+  root, and that note is also the book's first chapter, after the cover page,
+  wherever its name sorts: the page with the title and the contents opens the
+  book. It is the way back from
   [converting a book into notes](organization.md#converting-a-book-into-notes):
-  the converted folder's `index.md`, numbered chapters and pictures make
-  the book again, with its metadata and cover.
+  the converted folder's `index.md`, numbered chapters and pictures make the
+  book again, with its metadata and cover. A selection's chapters follow the
+  tree's name order.
+- **One zip** — Markdown: the subtree as it is on disk, attachments included;
+  HTML: every note a page at its own relative path, the other files copied
+  beside it, a picture used by several notes stored once, a link between two
+  notes of the set (or to any other file of the folder) relative, one to
+  something outside the folder left as the note wrote it; PDF: every note **its
+  own PDF** at its relative path, the other files beside them, links pointing
+  at the other PDFs.
+
+Loose files and a zip of PDFs need something to print with, as a single note's
+PDF does; where the machine has neither a browser nor a system WebView, **PDF**
+is offered for one note or page only.
 
 **The order** of a folder's contents, in every format, is by name, numbers
 in numeric order, as the tree sorts names — folders and notes together:
 capitals and small letters are not told apart, nor accents, and numbers go
 by their value, so `Chapter 2` comes before `Chapter 10`. (The tree itself
-lists folders before notes; an export does not, so that `01 Preface.md`,
+lists folders before notes; a conversion does not, so that `01 Preface.md`,
 `02 Part One/` and `03 Epilogue.md` read in that order.) In a book that is
 the order of the chapters, the contents and the spine: a book you convert
 into notes (and so number its chapters and parts) reads in order when you
-export it again, with `index.md` first.
+convert it again, with `index.md` first.
 
 Anything whose name starts with a dot (`.niman`, `.trash`, `.history`,
-`.draft.md`) is not part of an export, folders and files alike: those
+`.draft.md`) is not part of a conversion, folders and files alike: those
 are the app's own corners, and the tree that lists a library does not
 show them either. An empty folder is kept in the Markdown, HTML and PDF
 zips; a book has no folders to keep, and a folder with no Markdown note
 at all is refused there — there would be no chapter to read.
 
 The zip is streamed while it is written, one entry at a time, so a
-library of any size exports without the whole of it ever being in memory.
-A progress dialog shows the entry being written and can stop the run; a
-cancelled export removes the half-written zip — unless Windows has not
-let go of the file yet, and then the app says so. An export never
-overwrites the last one: a second zip of the same folder, placed outside
-the app, is written as `name (2).zip` beside it.
+library of any size is converted without the whole of it ever being in memory.
+A cancelled run removes the half-written zip — unless Windows has not
+let go of the file yet, and then the app says so. A zip never overwrites the
+last one: a second zip of the same folder, placed outside the app, is written as
+`name (2).zip` beside it. A zip made from a selection is called `Selection.zip`;
+a loose conversion of a selection goes into a folder called `Selection`.
 
-**A note that cannot be made does not end the zip.** A Markdown, HTML or PDF
-zip leaves out a note it cannot read, build or print, and a file it cannot
-open, and goes on with the rest: when it lands, the app lists what was left
-out. If not one file could be written, the export fails and no zip is left.
-A book is different: a book missing a chapter is not that book, so an EPUB
-export that cannot make one of its chapters fails whole.
+**A note that cannot be made does not end the run.** Loose files, and a
+Markdown, HTML or PDF zip, leave out a note they cannot read, build or print,
+and go on with the rest; the report lists what was left out and why. If not one
+file could be written to a zip, it fails and no zip is left. A book is different:
+a book missing a chapter is not that book, so an EPUB that cannot make one of
+its chapters fails whole.
 
-On a desktop the progress of every export — a folder's zip or book, a
-note's PDF or EPUB — is a card in the window's bottom-right corner rather
-than a dialog (#712): you can keep writing while a long PDF is drawn, and
-**Cancel** on the card stops it. A phone keeps the dialog.
+## Books and web pages
 
-## Several rows of the tree
-
-**Export…** in the menu of [marked rows](organization.md#the-tree) writes the
-notes and folders marked — from anywhere in the tree — as one zip, `Selection.zip`,
-through the same format chooser, destination and progress as a folder's:
-Markdown, HTML or PDF (there is no EPUB: a selection has no order of its own
-to read in). A folder in it goes with all it holds; the entries are named by
-where they are under the deepest folder that holds every one of them, and
-links between them are resolved inside the zip, as in a folder's.
+A book (`.epub`) becomes a note a chapter, or one note; a web page becomes a
+note, an EPUB or a PDF — see
+[converting a book into notes](organization.md#converting-a-book-into-notes)
+and [converting a web page into a note](organization.md#converting-a-web-page-into-a-note).
+They can be converted with notes in the same run: a selection of marked rows
+may hold several books and pages, and each is converted in turn, a page as a
+page. A page made an EPUB or a PDF is converted into a note in a scratch folder
+outside the library first, which is removed whatever happens.
 
 ## Where it goes
 
-Every export asks, once its format is chosen — and, for a book, once its
-metadata has been looked at — where the file goes:
+- **Outside the app** — through the system's own dialog, as
+  [below](#where-it-lands): the save dialog for one file, the folder picker for
+  a zip or a book, and, for loose files, a folder picked once into which a new
+  folder is made, named after the folder, the library or *Selection*.
+- **Into the library** — written into a folder of the open library, picked with
+  Niman's own folder picker (the one **Move to…** uses, which can also make a
+  folder that does not exist yet). It starts on the note's own folder; for a
+  folder or a selection, on the folder that holds it — the top of the library
+  for the library itself; for a book or page in the library, where it is. The
+  files are ordinary files of the library, in the tree: no system dialog is
+  opened, and the tree shows their folder when the run is over (the one folder
+  they share, when there are several).
+- **Beside the originals** — each result next to its file, as above.
 
-- **Outside the app** (the choice it starts on) — through the system's own
-  dialog, as [below](#where-it-lands): the save dialog for a note, the
-  folder picker for a folder's or the library's zip or book.
-- **Into the library** — a file written into a folder of the open
-  library, picked with Niman's own folder picker (the one **Move to…**
-  uses, which can also make a folder that does not exist yet). It starts
-  on the note's own folder; for a folder or the library, on the folder
-  that holds the exported one — the top of the library for the library
-  itself. The file is an ordinary file of the library, in the tree beside
-  the notes: no system dialog is opened, and the tree shows its folder
-  when the banner says where it went.
-
-Into the library, the file never replaces one that is there: it takes the
+Into the library, a file never replaces one that is there: it takes the
 library's own name for a copy, the first free of `name.pdf`, `name_1.pdf`,
 `name_2.pdf` and so on (`Docs.zip`, `Docs_1.zip` for a folder's zip, and
 `Docs.epub` for its book). It is written whole under a hidden name first
 and renamed when it is finished, so the library never sees half a file.
 
-A folder can be exported **into itself** — pick the folder as the
+A folder can be converted **into itself** — pick the folder as the
 destination. The zip being written is hidden while it grows and the walk
 skips what is hidden, so it never holds itself; a zip or book left there by
-an earlier export is a file of the folder like any other, and the next export
-carries it. A note exported as Markdown into its own folder is a copy
-of it, `name_1.md`.
+an earlier run is a file of the folder like any other, and the next run
+carries it. A note made Markdown into its own folder is a copy of it,
+`name_1.md`.
 
 It is the same on every platform: into the library is plain files; outside
 the app is the system's dialog or picker, as the platforms differ in
@@ -286,8 +353,9 @@ Android the library's folder is the place the picker starts from when a
 note is saved; a folder's zip is placed with the system's folder picker,
 which takes no starting place. On a Mac and an iPhone the system chooses
 (see [platforms](platforms.md#where-an-exports-dialog-opens)).
-Niman says where the file went when it is done — for a file written into the
-library, by its path in the library. The banner goes away on its
-own after a few seconds; on a wide window it also has a close button, and on
-desktop it offers **Show in file manager** to open the folder with the file
-selected. Nothing waits for you to press it.
+Niman says where it went when it is done — for a file written into the
+library, by its path in the library — as a short message for one file, as the
+report for more. The message goes away on its own after a few seconds; on a
+wide window it also has a close button, and on desktop it offers **Show in
+file manager** to open the folder with the file selected. Nothing waits for you
+to press it.
