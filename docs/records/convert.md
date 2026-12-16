@@ -1,4 +1,4 @@
-# Convert: several notes into one file each (#1547, #1550)
+# Convert: the engine and the dialog (#1547, #1548, #1550)
 
 The engine under the **Convert…** dialog (#1548): notes converted into Markdown,
 HTML, PDF or EPUB, **one file each**, loose. It adds no conversion; it runs the
@@ -71,8 +71,69 @@ print or open: it is left out and recorded (`TreeExportResult.failures`), each
 entry made whole before the encoder is touched. Nothing written at all is still
 a failure (`TreeExportNothingWritten`). The one book fails whole.
 
+## Pause
+
+`ConvertExport.pause` holds the isolate before the next note: the one in hand
+is finished, so nothing is half written. The isolate says where it is
+(`ConvertHold`: `heard`, `waiting` between two notes, `released`), and a caller
+waits for that, not for a time. A note whose attempt saw a pause begin and
+failed is not recorded as failed: the print was cut short by the system taking
+the work away, and it is tried again once the run goes on. A stop frees a held
+run. The zip's stop kills its engine process, as the loose conversion's does.
+
+## The dialog and the run (#1548)
+
+Code: the pure model and the run in `lib/src/convert/`, the widgets in
+`lib/src/ui/convert/`. The mockup is `docs/design/convert/`.
+
+- **Sources** (`ConvertSources`): what a tree selection or the files a drop, a
+  share or a picker hands in are, by kind — notes, folders of notes, EPUBs, web
+  pages — and the files with nothing to become. A pick inside a picked folder is
+  that folder's; the library is the folder ''. A folder is counted on an
+  isolate (`countNotesOnDisk`, as the conversion walks: no dot name, no link),
+  never on the UI isolate, and the dialog waits for the count.
+- **Choices** (`ConvertChoices`): pure, immutable. What is offered for the
+  sources, the defaults, and `_fit`, which gives way each answer another change
+  made impossible (a book for a format that is no EPUB, beside for a zip). The
+  table of cases is `test/unit/convert_choices_test.dart`. PDF is offered where
+  there is a print engine, and for one file always: it is drawn there, after
+  the question a single note's export asks. The last choices are not
+  remembered: the dialogs this replaces did not.
+- **Jobs** (`ConvertSpecs`): the choices as plain data, a job for each engine:
+  one note, loose notes, a zip or book, a book, a page as notes, a page as a
+  file.
+- **Steps and the runner**: each job is a `ConvertStep` over its engine —
+  `ConvertExport`, `TreeExport`, `EpubConversion`, `HtmlConversion`, and a
+  headless `NoteFileBuilder` for one note (the work `NoteExportBuilder` does,
+  with no dialog). `ConvertRunner` runs them in turn: one progress (the files
+  done and the files in all, the larger of what a step guessed and what its
+  engine says), `stop` (the step in hand is cut short, no next one starts,
+  what is not reached is counted and named), `pause`/`resume` (told to the step
+  in hand, and holding the next one). A step never throws; a full disk or a
+  vanished print engine ends the run, the steps after it unstarted.
+- **Failures** carry a kind (`ExportFailureKind`): the system's own words are in
+  its language and say nothing a program can use. The report says it plainly.
+- **Retry** runs `retry` of each step that did less than asked: the loose
+  conversion by `ConvertRequest.retrying` (the same folder, the same names, the
+  failed notes and, after a stop, the ones not reached), a book or page again.
+  A zip or book that left notes out is not run again: nothing can be added to a
+  finished archive; one that failed whole is.
+- **The flow** (`ConvertFlow`): saves the open notes' edits, asks, asks the
+  questions a format may ask (a book with no metadata, a PDF that would be a
+  picture), asks the place outside the app once, runs, and says how it ended.
+  One conversion at a time: a second request says so and does nothing. Leaving
+  the app on a phone holds the run (`ConvertLifecycle`); the desktops do not.
+  The index is told of files in batches (`LibrarySession.wrote`).
+- **The stop** is prompt: a loose conversion and a zip kill the engine process
+  in the middle of a page; a book or page conversion stops between two of its
+  steps. A single note's PDF printed on the UI isolate by a process engine is
+  waited for (about a second a note): that isolate also runs other processes,
+  so none is killed from it; the system WebView's print is cancelled.
+- **Not paused**: a zip or book is one file, written by one isolate; the OS
+  freezing it is all a pause can mean there.
+
 ## Not done here
 
-- The dialog and the report (#1548); until then the zip's landing lists the
-  names left out with the export-failed string.
 - Slides notes are converted as plain notes, as in a folder's export.
+- The folder count reads the disk, not the index: counting by the index would
+  add a method to `LibraryTree` and to its fakes.
