@@ -6292,4 +6292,42 @@ final class DanishStrings extends Strings {
   String get convertReasonPrint => 'Siden kunne ikke udskrives.';
   @override
   String get convertReasonOther => 'Noget gik galt med denne fil.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Stop';
+  @override
+  String get convertStopping => 'Stopper…';
+  @override
+  String get convertPaused => 'På pause, mens appen er i baggrunden';
+  @override
+  String get convertPreparing => 'Forbereder…';
+  @override
+  String get convertBusy => 'En anden konvertering kører allerede.';
+  @override
+  String get convertReportDone => 'Konvertering færdig';
+  @override
+  String get convertReportProblems => 'Nogle filer blev ikke konverteret';
+  @override
+  String get convertReportStopped => 'Konvertering stoppet';
+  @override
+  String get convertReportNone => 'Intet blev konverteret';
+  @override
+  String convertReportConverted(int n) => 'Konverteret: $n';
+  @override
+  String convertReportIn(String place) => 'I $place';
+  @override
+  String convertReportFailed(int n) => 'Ikke konverteret: $n';
+  @override
+  String convertReportNotReached(int n) => 'Ikke nået: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Disken er fuld, så resten blev ikke konverteret.';
+  @override
+  String get convertReportNoEngine =>
+      'PDF-printeren er væk, så resten blev ikke konverteret.';
+  @override
+  String get convertClose => 'Luk';
+  @override
+  String get convertNeedsLibrary => 'Åbn et bibliotek for at konvertere filer.';
 }

@@ -6284,4 +6284,43 @@ final class TurkishStrings extends Strings {
   String get convertReasonPrint => 'Sayfa yazdırılamadı.';
   @override
   String get convertReasonOther => 'Bu dosyada bir şeyler ters gitti.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Durdur';
+  @override
+  String get convertStopping => 'Durduruluyor…';
+  @override
+  String get convertPaused => 'Uygulama arka planda olduğu için duraklatıldı';
+  @override
+  String get convertPreparing => 'Hazırlanıyor…';
+  @override
+  String get convertBusy => 'Başka bir dönüştürme zaten çalışıyor.';
+  @override
+  String get convertReportDone => 'Dönüştürme tamamlandı';
+  @override
+  String get convertReportProblems => 'Bazı dosyalar dönüştürülemedi';
+  @override
+  String get convertReportStopped => 'Dönüştürme durduruldu';
+  @override
+  String get convertReportNone => 'Hiçbir şey dönüştürülmedi';
+  @override
+  String convertReportConverted(int n) => 'Dönüştürülen: $n';
+  @override
+  String convertReportIn(String place) => '$place konumunda';
+  @override
+  String convertReportFailed(int n) => 'Dönüştürülemeyen: $n';
+  @override
+  String convertReportNotReached(int n) => 'İşlenmeyen: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Disk dolu, bu yüzden kalanı dönüştürülmedi.';
+  @override
+  String get convertReportNoEngine =>
+      'PDF yazıcısı kayboldu, bu yüzden kalanı dönüştürülmedi.';
+  @override
+  String get convertClose => 'Kapat';
+  @override
+  String get convertNeedsLibrary =>
+      'Dosyaları dönüştürmek için bir kütüphane açın.';
 }

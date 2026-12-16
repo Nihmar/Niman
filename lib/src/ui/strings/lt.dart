@@ -6399,4 +6399,43 @@ final class LithuanianStrings extends Strings {
   String get convertReasonPrint => 'Nepavyko išspausdinti puslapio.';
   @override
   String get convertReasonOther => 'Su šiuo failu kažkas nepavyko.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Stabdyti';
+  @override
+  String get convertStopping => 'Stabdoma…';
+  @override
+  String get convertPaused => 'Pristabdyta, kol programa veikia fone';
+  @override
+  String get convertPreparing => 'Ruošiama…';
+  @override
+  String get convertBusy => 'Kita konversija jau vykdoma.';
+  @override
+  String get convertReportDone => 'Konversija baigta';
+  @override
+  String get convertReportProblems => 'Kai kurie failai nebuvo konvertuoti';
+  @override
+  String get convertReportStopped => 'Konversija sustabdyta';
+  @override
+  String get convertReportNone => 'Nieko nekonvertuota';
+  @override
+  String convertReportConverted(int n) => 'Konvertuota: $n';
+  @override
+  String convertReportIn(String place) => 'Aplanke $place';
+  @override
+  String convertReportFailed(int n) => 'Nekonvertuota: $n';
+  @override
+  String convertReportNotReached(int n) => 'Nepasiekta: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Diskas pilnas, todėl likusi dalis nebuvo konvertuota.';
+  @override
+  String get convertReportNoEngine =>
+      'PDF spausdinimo priemonės nebėra, todėl likusi dalis nebuvo konvertuota.';
+  @override
+  String get convertClose => 'Uždaryti';
+  @override
+  String get convertNeedsLibrary =>
+      'Norėdami konvertuoti failus, atidarykite biblioteką.';
 }

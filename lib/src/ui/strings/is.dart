@@ -6323,4 +6323,42 @@ final class IcelandicStrings extends Strings {
   String get convertReasonPrint => 'Ekki tókst að prenta síðuna.';
   @override
   String get convertReasonOther => 'Eitthvað fór úrskeiðis með þessa skrá.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Stöðva';
+  @override
+  String get convertStopping => 'Stöðva…';
+  @override
+  String get convertPaused => 'Í bið meðan forritið er í bakgrunni';
+  @override
+  String get convertPreparing => 'Undirbý…';
+  @override
+  String get convertBusy => 'Önnur umbreyting er þegar í gangi.';
+  @override
+  String get convertReportDone => 'Umbreytingu lokið';
+  @override
+  String get convertReportProblems => 'Sumar skrár voru ekki umbreyttar';
+  @override
+  String get convertReportStopped => 'Umbreyting stöðvuð';
+  @override
+  String get convertReportNone => 'Ekkert var umbreytt';
+  @override
+  String convertReportConverted(int n) => 'Umbreytt: $n';
+  @override
+  String convertReportIn(String place) => 'Í $place';
+  @override
+  String convertReportFailed(int n) => 'Ekki umbreytt: $n';
+  @override
+  String convertReportNotReached(int n) => 'Ekki komið að: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Diskurinn er fullur, svo restin var ekki umbreytt.';
+  @override
+  String get convertReportNoEngine =>
+      'PDF-prentarinn er horfinn, svo restin var ekki umbreytt.';
+  @override
+  String get convertClose => 'Loka';
+  @override
+  String get convertNeedsLibrary => 'Opnaðu bókasafn til að umbreyta skrám.';
 }

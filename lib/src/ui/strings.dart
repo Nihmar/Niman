@@ -3157,4 +3157,23 @@ final class AppStrings {
   static String get convertReasonUnreadable => _s.convertReasonUnreadable;
   static String get convertReasonPrint => _s.convertReasonPrint;
   static String get convertReasonOther => _s.convertReasonOther;
+
+  // Convert: its dialog, its run and its report (#1548).
+  static String get convertStop => _s.convertStop;
+  static String get convertStopping => _s.convertStopping;
+  static String get convertPaused => _s.convertPaused;
+  static String get convertPreparing => _s.convertPreparing;
+  static String get convertBusy => _s.convertBusy;
+  static String get convertReportDone => _s.convertReportDone;
+  static String get convertReportProblems => _s.convertReportProblems;
+  static String get convertReportStopped => _s.convertReportStopped;
+  static String get convertReportNone => _s.convertReportNone;
+  static String convertReportConverted(int n) => _s.convertReportConverted(n);
+  static String convertReportIn(String place) => _s.convertReportIn(place);
+  static String convertReportFailed(int n) => _s.convertReportFailed(n);
+  static String convertReportNotReached(int n) => _s.convertReportNotReached(n);
+  static String get convertReportDiskFull => _s.convertReportDiskFull;
+  static String get convertReportNoEngine => _s.convertReportNoEngine;
+  static String get convertClose => _s.convertClose;
+  static String get convertNeedsLibrary => _s.convertNeedsLibrary;
 }

@@ -6371,4 +6371,43 @@ final class MacedonianStrings extends Strings {
   String get convertReasonPrint => 'Страницата не можеше да се отпечати.';
   @override
   String get convertReasonOther => 'Нешто тргна наопаку со оваа датотека.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Прекини';
+  @override
+  String get convertStopping => 'Се прекинува…';
+  @override
+  String get convertPaused => 'Паузирано додека апликацијата е во заднина';
+  @override
+  String get convertPreparing => 'Се подготвува…';
+  @override
+  String get convertBusy => 'Друго претворање веќе е во тек.';
+  @override
+  String get convertReportDone => 'Претворањето е завршено';
+  @override
+  String get convertReportProblems => 'Некои датотеки не беа претворени';
+  @override
+  String get convertReportStopped => 'Претворањето е прекинато';
+  @override
+  String get convertReportNone => 'Ништо не беше претворено';
+  @override
+  String convertReportConverted(int n) => 'Претворени: $n';
+  @override
+  String convertReportIn(String place) => 'Во $place';
+  @override
+  String convertReportFailed(int n) => 'Непретворени: $n';
+  @override
+  String convertReportNotReached(int n) => 'Недостигнати: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Дискот е полн, па остатокот не беше претворен.';
+  @override
+  String get convertReportNoEngine =>
+      'Програмата за печатење PDF повеќе ја нема, па остатокот не беше претворен.';
+  @override
+  String get convertClose => 'Затвори';
+  @override
+  String get convertNeedsLibrary =>
+      'Отворете библиотека за да претворате датотеки.';
 }

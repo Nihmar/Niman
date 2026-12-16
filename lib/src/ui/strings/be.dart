@@ -6385,4 +6385,43 @@ final class BelarusianStrings extends Strings {
   String get convertReasonPrint => 'Не ўдалося надрукаваць старонку.';
   @override
   String get convertReasonOther => 'З гэтым файлам нешта пайшло не так.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Спыніць';
+  @override
+  String get convertStopping => 'Спыняецца…';
+  @override
+  String get convertPaused => 'Прыпынена, пакуль праграма ў фоне';
+  @override
+  String get convertPreparing => 'Падрыхтоўка…';
+  @override
+  String get convertBusy => 'Іншае пераўтварэнне ўжо выконваецца.';
+  @override
+  String get convertReportDone => 'Пераўтварэнне завершана';
+  @override
+  String get convertReportProblems => 'Некаторыя файлы не пераўтвораны';
+  @override
+  String get convertReportStopped => 'Пераўтварэнне спынена';
+  @override
+  String get convertReportNone => 'Нічога не пераўтворана';
+  @override
+  String convertReportConverted(int n) => 'Пераўтворана: $n';
+  @override
+  String convertReportIn(String place) => 'У $place';
+  @override
+  String convertReportFailed(int n) => 'Не пераўтворана: $n';
+  @override
+  String convertReportNotReached(int n) => 'Не апрацавана: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Дыск запоўнены, таму астатняе не пераўтворана.';
+  @override
+  String get convertReportNoEngine =>
+      'Друк у PDF больш недаступны, таму астатняе не пераўтворана.';
+  @override
+  String get convertClose => 'Закрыць';
+  @override
+  String get convertNeedsLibrary =>
+      'Адкрыйце бібліятэку, каб пераўтвараць файлы.';
 }

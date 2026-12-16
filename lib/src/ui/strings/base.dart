@@ -3394,4 +3394,23 @@ abstract base class Strings {
   String get convertReasonUnreadable;
   String get convertReasonPrint;
   String get convertReasonOther;
+
+  // Convert: its dialog, its run and its report (#1548).
+  String get convertStop;
+  String get convertStopping;
+  String get convertPaused;
+  String get convertPreparing;
+  String get convertBusy;
+  String get convertReportDone;
+  String get convertReportProblems;
+  String get convertReportStopped;
+  String get convertReportNone;
+  String convertReportConverted(int n);
+  String convertReportIn(String place);
+  String convertReportFailed(int n);
+  String convertReportNotReached(int n);
+  String get convertReportDiskFull;
+  String get convertReportNoEngine;
+  String get convertClose;
+  String get convertNeedsLibrary;
 }

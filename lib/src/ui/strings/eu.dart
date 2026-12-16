@@ -6402,4 +6402,44 @@ final class BasqueStrings extends Strings {
   String get convertReasonPrint => 'Ezin izan da orria inprimatu.';
   @override
   String get convertReasonOther => 'Zerbait gaizki atera da fitxategi honekin.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Gelditu';
+  @override
+  String get convertStopping => 'Gelditzen…';
+  @override
+  String get convertPaused =>
+      'Pausatuta aplikazioa atzeko planoan dagoen bitartean';
+  @override
+  String get convertPreparing => 'Prestatzen…';
+  @override
+  String get convertBusy => 'Beste bihurketa bat martxan dago jada.';
+  @override
+  String get convertReportDone => 'Bihurketa eginda';
+  @override
+  String get convertReportProblems => 'Fitxategi batzuk ez dira bihurtu';
+  @override
+  String get convertReportStopped => 'Bihurketa gelditu da';
+  @override
+  String get convertReportNone => 'Ez da ezer bihurtu';
+  @override
+  String convertReportConverted(int n) => 'Bihurtuta: $n';
+  @override
+  String convertReportIn(String place) => 'Hemen: $place';
+  @override
+  String convertReportFailed(int n) => 'Bihurtu gabe: $n';
+  @override
+  String convertReportNotReached(int n) => 'Iritsi gabe: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Diskoa beteta dago, beraz gainerakoa ez da bihurtu.';
+  @override
+  String get convertReportNoEngine =>
+      'PDF inprimagailua desagertu da, beraz gainerakoa ez da bihurtu.';
+  @override
+  String get convertClose => 'Itxi';
+  @override
+  String get convertNeedsLibrary =>
+      'Ireki biblioteka bat fitxategiak bihurtzeko.';
 }

@@ -220,7 +220,7 @@ final class ConvertReport {
       failures.isEmpty &&
       notReachedCount == 0 &&
       end == ConvertRunEnd.finished &&
-      landings.length <= 1 &&
+      landings.length == 1 &&
       outcomes.length == 1;
 
   /// Whether there is nothing to say: nothing was made, nothing failed, and

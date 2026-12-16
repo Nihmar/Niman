@@ -6371,4 +6371,44 @@ final class GalicianStrings extends Strings {
   String get convertReasonPrint => 'Non se puido imprimir a páxina.';
   @override
   String get convertReasonOther => 'Algo saíu mal con este ficheiro.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Parar';
+  @override
+  String get convertStopping => 'Parando…';
+  @override
+  String get convertPaused =>
+      'En pausa mentres a aplicación está en segundo plano';
+  @override
+  String get convertPreparing => 'Preparando…';
+  @override
+  String get convertBusy => 'Xa hai outra conversión en curso.';
+  @override
+  String get convertReportDone => 'Conversión feita';
+  @override
+  String get convertReportProblems => 'Algúns ficheiros non se converteron';
+  @override
+  String get convertReportStopped => 'Conversión detida';
+  @override
+  String get convertReportNone => 'Non se converteu nada';
+  @override
+  String convertReportConverted(int n) => 'Convertidos: $n';
+  @override
+  String convertReportIn(String place) => 'En $place';
+  @override
+  String convertReportFailed(int n) => 'Sen converter: $n';
+  @override
+  String convertReportNotReached(int n) => 'Sen procesar: $n';
+  @override
+  String get convertReportDiskFull =>
+      'O disco está cheo, polo que o resto non se converteu.';
+  @override
+  String get convertReportNoEngine =>
+      'A impresora de PDF desapareceu, polo que o resto non se converteu.';
+  @override
+  String get convertClose => 'Pechar';
+  @override
+  String get convertNeedsLibrary =>
+      'Abre unha biblioteca para converter ficheiros.';
 }

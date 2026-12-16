@@ -6369,4 +6369,43 @@ final class PortugueseStrings extends Strings {
   String get convertReasonPrint => 'Não foi possível imprimir a página.';
   @override
   String get convertReasonOther => 'Algo deu errado com este arquivo.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Parar';
+  @override
+  String get convertStopping => 'Parando…';
+  @override
+  String get convertPaused => 'Em pausa enquanto o app está em segundo plano';
+  @override
+  String get convertPreparing => 'Preparando…';
+  @override
+  String get convertBusy => 'Outra conversão já está em andamento.';
+  @override
+  String get convertReportDone => 'Conversão concluída';
+  @override
+  String get convertReportProblems => 'Alguns arquivos não foram convertidos';
+  @override
+  String get convertReportStopped => 'Conversão interrompida';
+  @override
+  String get convertReportNone => 'Nada foi convertido';
+  @override
+  String convertReportConverted(int n) => 'Convertidos: $n';
+  @override
+  String convertReportIn(String place) => 'Em $place';
+  @override
+  String convertReportFailed(int n) => 'Não convertidos: $n';
+  @override
+  String convertReportNotReached(int n) => 'Não alcançados: $n';
+  @override
+  String get convertReportDiskFull =>
+      'O disco está cheio, então o restante não foi convertido.';
+  @override
+  String get convertReportNoEngine =>
+      'A impressora de PDF não existe mais, então o restante não foi convertido.';
+  @override
+  String get convertClose => 'Fechar';
+  @override
+  String get convertNeedsLibrary =>
+      'Abra uma biblioteca para converter arquivos.';
 }

@@ -6320,4 +6320,42 @@ final class CzechStrings extends Strings {
   String get convertReasonPrint => 'Stránku se nepodařilo vytisknout.';
   @override
   String get convertReasonOther => 'S tímto souborem se něco pokazilo.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Zastavit';
+  @override
+  String get convertStopping => 'Zastavování…';
+  @override
+  String get convertPaused => 'Pozastaveno, dokud je aplikace na pozadí';
+  @override
+  String get convertPreparing => 'Příprava…';
+  @override
+  String get convertBusy => 'Jiný převod už běží.';
+  @override
+  String get convertReportDone => 'Převod dokončen';
+  @override
+  String get convertReportProblems => 'Některé soubory nebyly převedeny';
+  @override
+  String get convertReportStopped => 'Převod zastaven';
+  @override
+  String get convertReportNone => 'Nic nebylo převedeno';
+  @override
+  String convertReportConverted(int n) => 'Převedeno: $n';
+  @override
+  String convertReportIn(String place) => 'V $place';
+  @override
+  String convertReportFailed(int n) => 'Nepřevedeno: $n';
+  @override
+  String convertReportNotReached(int n) => 'Nezpracováno: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Disk je plný, zbytek proto nebyl převeden.';
+  @override
+  String get convertReportNoEngine =>
+      'Tiskárna PDF už není k dispozici, zbytek proto nebyl převeden.';
+  @override
+  String get convertClose => 'Zavřít';
+  @override
+  String get convertNeedsLibrary => 'Pro převod souborů otevřete knihovnu.';
 }

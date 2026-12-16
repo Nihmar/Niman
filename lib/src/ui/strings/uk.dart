@@ -6374,4 +6374,43 @@ final class UkrainianStrings extends Strings {
   String get convertReasonPrint => 'Не вдалося надрукувати сторінку.';
   @override
   String get convertReasonOther => 'З цим файлом щось пішло не так.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Зупинити';
+  @override
+  String get convertStopping => 'Зупинення…';
+  @override
+  String get convertPaused => 'Призупинено, поки застосунок у фоновому режимі';
+  @override
+  String get convertPreparing => 'Підготовка…';
+  @override
+  String get convertBusy => 'Інше перетворення вже виконується.';
+  @override
+  String get convertReportDone => 'Перетворення завершено';
+  @override
+  String get convertReportProblems => 'Деякі файли не вдалося перетворити';
+  @override
+  String get convertReportStopped => 'Перетворення зупинено';
+  @override
+  String get convertReportNone => 'Нічого не перетворено';
+  @override
+  String convertReportConverted(int n) => 'Перетворено: $n';
+  @override
+  String convertReportIn(String place) => 'У $place';
+  @override
+  String convertReportFailed(int n) => 'Не перетворено: $n';
+  @override
+  String convertReportNotReached(int n) => 'Не оброблено: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Диск заповнений, тому решту не перетворено.';
+  @override
+  String get convertReportNoEngine =>
+      'Засіб друку PDF зник, тому решту не перетворено.';
+  @override
+  String get convertClose => 'Закрити';
+  @override
+  String get convertNeedsLibrary =>
+      'Відкрийте бібліотеку, щоб перетворювати файли.';
 }

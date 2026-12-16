@@ -6250,4 +6250,42 @@ final class EnglishStrings extends Strings {
   String get convertReasonPrint => 'The page could not be printed.';
   @override
   String get convertReasonOther => 'Something went wrong with this file.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Stop';
+  @override
+  String get convertStopping => 'Stopping…';
+  @override
+  String get convertPaused => 'Paused while the app is in the background';
+  @override
+  String get convertPreparing => 'Preparing…';
+  @override
+  String get convertBusy => 'Another conversion is already running.';
+  @override
+  String get convertReportDone => 'Conversion done';
+  @override
+  String get convertReportProblems => 'Some files were not converted';
+  @override
+  String get convertReportStopped => 'Conversion stopped';
+  @override
+  String get convertReportNone => 'Nothing was converted';
+  @override
+  String convertReportConverted(int n) => 'Converted: $n';
+  @override
+  String convertReportIn(String place) => 'In $place';
+  @override
+  String convertReportFailed(int n) => 'Not converted: $n';
+  @override
+  String convertReportNotReached(int n) => 'Not reached: $n';
+  @override
+  String get convertReportDiskFull =>
+      'The disk is full, so the rest was not converted.';
+  @override
+  String get convertReportNoEngine =>
+      'The PDF printer is gone, so the rest was not converted.';
+  @override
+  String get convertClose => 'Close';
+  @override
+  String get convertNeedsLibrary => 'Open a library to convert files.';
 }

@@ -6424,4 +6424,43 @@ final class CatalanStrings extends Strings {
   String get convertReasonPrint => 'No s’ha pogut imprimir la pàgina.';
   @override
   String get convertReasonOther => 'Alguna cosa ha fallat amb aquest fitxer.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Atura';
+  @override
+  String get convertStopping => 'S’està aturant…';
+  @override
+  String get convertPaused => 'En pausa mentre l’aplicació és en segon pla';
+  @override
+  String get convertPreparing => 'S’està preparant…';
+  @override
+  String get convertBusy => 'Ja hi ha una altra conversió en curs.';
+  @override
+  String get convertReportDone => 'Conversió acabada';
+  @override
+  String get convertReportProblems => 'Alguns fitxers no s’han convertit';
+  @override
+  String get convertReportStopped => 'Conversió aturada';
+  @override
+  String get convertReportNone => 'No s’ha convertit res';
+  @override
+  String convertReportConverted(int n) => 'Convertits: $n';
+  @override
+  String convertReportIn(String place) => 'A $place';
+  @override
+  String convertReportFailed(int n) => 'No convertits: $n';
+  @override
+  String convertReportNotReached(int n) => 'Sense processar: $n';
+  @override
+  String get convertReportDiskFull =>
+      'El disc és ple, així que la resta no s’ha convertit.';
+  @override
+  String get convertReportNoEngine =>
+      'La impressora de PDF ja no hi és, així que la resta no s’ha convertit.';
+  @override
+  String get convertClose => 'Tanca';
+  @override
+  String get convertNeedsLibrary =>
+      'Obre una biblioteca per convertir fitxers.';
 }

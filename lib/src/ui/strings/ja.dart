@@ -5844,4 +5844,40 @@ final class JapaneseStrings extends Strings {
   String get convertReasonPrint => 'ページを印刷できませんでした。';
   @override
   String get convertReasonOther => 'このファイルで問題が発生しました。';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => '停止';
+  @override
+  String get convertStopping => '停止しています…';
+  @override
+  String get convertPaused => 'アプリがバックグラウンドの間は一時停止中';
+  @override
+  String get convertPreparing => '準備しています…';
+  @override
+  String get convertBusy => '別の変換がすでに実行中です。';
+  @override
+  String get convertReportDone => '変換が完了しました';
+  @override
+  String get convertReportProblems => '変換されなかったファイルがあります';
+  @override
+  String get convertReportStopped => '変換を停止しました';
+  @override
+  String get convertReportNone => '何も変換されませんでした';
+  @override
+  String convertReportConverted(int n) => '変換済み: $n';
+  @override
+  String convertReportIn(String place) => '保存先: $place';
+  @override
+  String convertReportFailed(int n) => '変換できなかった項目: $n';
+  @override
+  String convertReportNotReached(int n) => '未処理: $n';
+  @override
+  String get convertReportDiskFull => 'ディスクがいっぱいのため、残りは変換されませんでした。';
+  @override
+  String get convertReportNoEngine => 'PDF印刷機能が見つからないため、残りは変換されませんでした。';
+  @override
+  String get convertClose => '閉じる';
+  @override
+  String get convertNeedsLibrary => 'ファイルを変換するには、ライブラリを開いてください。';
 }

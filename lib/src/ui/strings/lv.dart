@@ -6320,4 +6320,43 @@ final class LatvianStrings extends Strings {
   String get convertReasonPrint => 'Lapu neizdevās izdrukāt.';
   @override
   String get convertReasonOther => 'Ar šo failu kaut kas nogāja greizi.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Apturēt';
+  @override
+  String get convertStopping => 'Notiek apturēšana…';
+  @override
+  String get convertPaused => 'Apturēts, kamēr lietotne ir fonā';
+  @override
+  String get convertPreparing => 'Notiek sagatavošana…';
+  @override
+  String get convertBusy => 'Jau tiek veikta cita pārvēršana.';
+  @override
+  String get convertReportDone => 'Pārvēršana pabeigta';
+  @override
+  String get convertReportProblems => 'Daži faili netika pārvērsti';
+  @override
+  String get convertReportStopped => 'Pārvēršana apturēta';
+  @override
+  String get convertReportNone => 'Nekas netika pārvērsts';
+  @override
+  String convertReportConverted(int n) => 'Pārvērsti: $n';
+  @override
+  String convertReportIn(String place) => 'Mapē $place';
+  @override
+  String convertReportFailed(int n) => 'Nav pārvērsti: $n';
+  @override
+  String convertReportNotReached(int n) => 'Nesasniegti: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Disks ir pilns, tāpēc pārējais netika pārvērsts.';
+  @override
+  String get convertReportNoEngine =>
+      'PDF drukāšanas rīka vairs nav, tāpēc pārējais netika pārvērsts.';
+  @override
+  String get convertClose => 'Aizvērt';
+  @override
+  String get convertNeedsLibrary =>
+      'Lai pārvērstu failus, atveriet bibliotēku.';
 }

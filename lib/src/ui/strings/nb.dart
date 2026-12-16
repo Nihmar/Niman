@@ -6307,4 +6307,42 @@ final class NorwegianStrings extends Strings {
   String get convertReasonPrint => 'Siden kunne ikke skrives ut.';
   @override
   String get convertReasonOther => 'Noe gikk galt med denne filen.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Stopp';
+  @override
+  String get convertStopping => 'Stopper…';
+  @override
+  String get convertPaused => 'Satt på pause mens appen er i bakgrunnen';
+  @override
+  String get convertPreparing => 'Forbereder…';
+  @override
+  String get convertBusy => 'En annen konvertering pågår allerede.';
+  @override
+  String get convertReportDone => 'Konverteringen er ferdig';
+  @override
+  String get convertReportProblems => 'Noen filer ble ikke konvertert';
+  @override
+  String get convertReportStopped => 'Konverteringen ble stoppet';
+  @override
+  String get convertReportNone => 'Ingenting ble konvertert';
+  @override
+  String convertReportConverted(int n) => 'Konvertert: $n';
+  @override
+  String convertReportIn(String place) => 'I $place';
+  @override
+  String convertReportFailed(int n) => 'Ikke konvertert: $n';
+  @override
+  String convertReportNotReached(int n) => 'Ikke nådd: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Disken er full, så resten ble ikke konvertert.';
+  @override
+  String get convertReportNoEngine =>
+      'PDF-skriveren finnes ikke lenger, så resten ble ikke konvertert.';
+  @override
+  String get convertClose => 'Lukk';
+  @override
+  String get convertNeedsLibrary => 'Åpne et bibliotek for å konvertere filer.';
 }

@@ -6347,4 +6347,42 @@ final class CroatianStrings extends Strings {
   String get convertReasonPrint => 'Stranicu nije bilo moguće ispisati.';
   @override
   String get convertReasonOther => 'Nešto je pošlo po zlu s ovom datotekom.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Zaustavi';
+  @override
+  String get convertStopping => 'Zaustavljanje…';
+  @override
+  String get convertPaused => 'Pauzirano dok je aplikacija u pozadini';
+  @override
+  String get convertPreparing => 'Priprema…';
+  @override
+  String get convertBusy => 'Druga je pretvorba već u tijeku.';
+  @override
+  String get convertReportDone => 'Pretvorba završena';
+  @override
+  String get convertReportProblems => 'Neke datoteke nisu pretvorene';
+  @override
+  String get convertReportStopped => 'Pretvorba zaustavljena';
+  @override
+  String get convertReportNone => 'Ništa nije pretvoreno';
+  @override
+  String convertReportConverted(int n) => 'Pretvoreno: $n';
+  @override
+  String convertReportIn(String place) => 'U $place';
+  @override
+  String convertReportFailed(int n) => 'Nije pretvoreno: $n';
+  @override
+  String convertReportNotReached(int n) => 'Nije stiglo na red: $n';
+  @override
+  String get convertReportDiskFull => 'Disk je pun, pa ostatak nije pretvoren.';
+  @override
+  String get convertReportNoEngine =>
+      'PDF pisač je nestao, pa ostatak nije pretvoren.';
+  @override
+  String get convertClose => 'Zatvori';
+  @override
+  String get convertNeedsLibrary =>
+      'Otvorite biblioteku za pretvaranje datoteka.';
 }

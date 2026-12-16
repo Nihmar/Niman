@@ -6258,4 +6258,42 @@ final class EstonianStrings extends Strings {
   String get convertReasonPrint => 'Lehte ei õnnestunud printida.';
   @override
   String get convertReasonOther => 'Selle failiga läks midagi valesti.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Peata';
+  @override
+  String get convertStopping => 'Peatamine…';
+  @override
+  String get convertPaused => 'Peatatud, kuni rakendus on taustal';
+  @override
+  String get convertPreparing => 'Ettevalmistus…';
+  @override
+  String get convertBusy => 'Teine teisendamine juba käib.';
+  @override
+  String get convertReportDone => 'Teisendamine valmis';
+  @override
+  String get convertReportProblems => 'Mõnda faili ei teisendatud';
+  @override
+  String get convertReportStopped => 'Teisendamine peatati';
+  @override
+  String get convertReportNone => 'Midagi ei teisendatud';
+  @override
+  String convertReportConverted(int n) => 'Teisendatud: $n';
+  @override
+  String convertReportIn(String place) => 'Asukoht: $place';
+  @override
+  String convertReportFailed(int n) => 'Teisendamata: $n';
+  @override
+  String convertReportNotReached(int n) => 'Jõudmata: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Ketas on täis, seega ülejäänut ei teisendatud.';
+  @override
+  String get convertReportNoEngine =>
+      'PDF-printer kadus, seega ülejäänut ei teisendatud.';
+  @override
+  String get convertClose => 'Sulge';
+  @override
+  String get convertNeedsLibrary => 'Failide teisendamiseks ava kogu.';
 }

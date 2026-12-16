@@ -5720,4 +5720,40 @@ final class ChineseStrings extends Strings {
   String get convertReasonPrint => '无法打印此页面。';
   @override
   String get convertReasonOther => '此文件出了点问题。';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => '停止';
+  @override
+  String get convertStopping => '正在停止…';
+  @override
+  String get convertPaused => '应用在后台时已暂停';
+  @override
+  String get convertPreparing => '正在准备…';
+  @override
+  String get convertBusy => '已有另一个转换正在运行。';
+  @override
+  String get convertReportDone => '转换完成';
+  @override
+  String get convertReportProblems => '部分文件未能转换';
+  @override
+  String get convertReportStopped => '转换已停止';
+  @override
+  String get convertReportNone => '没有任何内容被转换';
+  @override
+  String convertReportConverted(int n) => '已转换：$n';
+  @override
+  String convertReportIn(String place) => '位于 $place';
+  @override
+  String convertReportFailed(int n) => '未转换：$n';
+  @override
+  String convertReportNotReached(int n) => '未处理：$n';
+  @override
+  String get convertReportDiskFull => '磁盘已满，其余文件未转换。';
+  @override
+  String get convertReportNoEngine => 'PDF 打印程序已不存在，其余文件未转换。';
+  @override
+  String get convertClose => '关闭';
+  @override
+  String get convertNeedsLibrary => '请先打开文库，再转换文件。';
 }

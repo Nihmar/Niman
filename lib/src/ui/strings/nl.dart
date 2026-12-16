@@ -6406,4 +6406,44 @@ final class DutchStrings extends Strings {
   String get convertReasonPrint => 'De pagina kon niet worden afgedrukt.';
   @override
   String get convertReasonOther => 'Er ging iets mis met dit bestand.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Stoppen';
+  @override
+  String get convertStopping => 'Stoppen…';
+  @override
+  String get convertPaused =>
+      'Gepauzeerd terwijl de app op de achtergrond staat';
+  @override
+  String get convertPreparing => 'Voorbereiden…';
+  @override
+  String get convertBusy => 'Er loopt al een andere omzetting.';
+  @override
+  String get convertReportDone => 'Omzetten voltooid';
+  @override
+  String get convertReportProblems => 'Sommige bestanden zijn niet omgezet';
+  @override
+  String get convertReportStopped => 'Omzetten gestopt';
+  @override
+  String get convertReportNone => 'Er is niets omgezet';
+  @override
+  String convertReportConverted(int n) => 'Omgezet: $n';
+  @override
+  String convertReportIn(String place) => 'In $place';
+  @override
+  String convertReportFailed(int n) => 'Niet omgezet: $n';
+  @override
+  String convertReportNotReached(int n) => 'Niet bereikt: $n';
+  @override
+  String get convertReportDiskFull =>
+      'De schijf is vol, dus de rest is niet omgezet.';
+  @override
+  String get convertReportNoEngine =>
+      'De pdf-printer is verdwenen, dus de rest is niet omgezet.';
+  @override
+  String get convertClose => 'Sluiten';
+  @override
+  String get convertNeedsLibrary =>
+      'Open een bibliotheek om bestanden om te zetten.';
 }

@@ -6370,4 +6370,42 @@ final class FinnishStrings extends Strings {
   String get convertReasonPrint => 'Sivua ei voitu tulostaa.';
   @override
   String get convertReasonOther => 'Tämän tiedoston kanssa meni jokin pieleen.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Pysäytä';
+  @override
+  String get convertStopping => 'Pysäytetään…';
+  @override
+  String get convertPaused => 'Tauolla, kun sovellus on taustalla';
+  @override
+  String get convertPreparing => 'Valmistellaan…';
+  @override
+  String get convertBusy => 'Toinen muunnos on jo käynnissä.';
+  @override
+  String get convertReportDone => 'Muunnos valmis';
+  @override
+  String get convertReportProblems => 'Joitakin tiedostoja ei muunnettu';
+  @override
+  String get convertReportStopped => 'Muunnos pysäytetty';
+  @override
+  String get convertReportNone => 'Mitään ei muunnettu';
+  @override
+  String convertReportConverted(int n) => 'Muunnettu: $n';
+  @override
+  String convertReportIn(String place) => 'Sijainti: $place';
+  @override
+  String convertReportFailed(int n) => 'Ei muunnettu: $n';
+  @override
+  String convertReportNotReached(int n) => 'Käsittelemättä: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Levy on täynnä, joten loppua ei muunnettu.';
+  @override
+  String get convertReportNoEngine =>
+      'PDF-tulostin on kadonnut, joten loppua ei muunnettu.';
+  @override
+  String get convertClose => 'Sulje';
+  @override
+  String get convertNeedsLibrary => 'Avaa kirjasto muuntaaksesi tiedostoja.';
 }

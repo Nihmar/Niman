@@ -6360,4 +6360,44 @@ final class HungarianStrings extends Strings {
   String get convertReasonPrint => 'Az oldalt nem sikerült kinyomtatni.';
   @override
   String get convertReasonOther => 'Valami hiba történt ennél a fájlnál.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Leállítás';
+  @override
+  String get convertStopping => 'Leállítás folyamatban…';
+  @override
+  String get convertPaused =>
+      'Szüneteltetve, amíg az alkalmazás a háttérben van';
+  @override
+  String get convertPreparing => 'Előkészítés…';
+  @override
+  String get convertBusy => 'Már fut egy másik átalakítás.';
+  @override
+  String get convertReportDone => 'Az átalakítás kész';
+  @override
+  String get convertReportProblems => 'Néhány fájl nem lett átalakítva';
+  @override
+  String get convertReportStopped => 'Az átalakítás leállt';
+  @override
+  String get convertReportNone => 'Semmi nem lett átalakítva';
+  @override
+  String convertReportConverted(int n) => 'Átalakítva: $n';
+  @override
+  String convertReportIn(String place) => 'Helye: $place';
+  @override
+  String convertReportFailed(int n) => 'Nem alakítva át: $n';
+  @override
+  String convertReportNotReached(int n) => 'El sem kezdve: $n';
+  @override
+  String get convertReportDiskFull =>
+      'A lemez megtelt, ezért a többi nem lett átalakítva.';
+  @override
+  String get convertReportNoEngine =>
+      'A PDF-nyomtató eltűnt, ezért a többi nem lett átalakítva.';
+  @override
+  String get convertClose => 'Bezárás';
+  @override
+  String get convertNeedsLibrary =>
+      'Nyisson meg egy könyvtárat a fájlok átalakításához.';
 }

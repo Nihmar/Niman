@@ -189,8 +189,7 @@ void main() {
 
     test('before a step starts is told to it as it starts', () async {
       final a = _Step('a');
-      final runner = ConvertRunner([a]);
-      runner.pause();
+      final runner = ConvertRunner([a])..pause();
       final report = runner.run();
       await pumpEventQueue();
       expect(a.started.isCompleted, isFalse);

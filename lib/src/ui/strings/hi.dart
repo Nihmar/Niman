@@ -6255,4 +6255,42 @@ final class HindiStrings extends Strings {
   String get convertReasonPrint => 'पेज प्रिंट नहीं हो सका।';
   @override
   String get convertReasonOther => 'इस फ़ाइल में कुछ गड़बड़ हो गई।';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'रोकें';
+  @override
+  String get convertStopping => 'रोका जा रहा है…';
+  @override
+  String get convertPaused => 'ऐप के बैकग्राउंड में रहने तक रुका हुआ';
+  @override
+  String get convertPreparing => 'तैयारी हो रही है…';
+  @override
+  String get convertBusy => 'दूसरा रूपांतरण पहले से चल रहा है।';
+  @override
+  String get convertReportDone => 'रूपांतरण पूरा हुआ';
+  @override
+  String get convertReportProblems => 'कुछ फ़ाइलें नहीं बदली जा सकीं';
+  @override
+  String get convertReportStopped => 'रूपांतरण रोका गया';
+  @override
+  String get convertReportNone => 'कुछ भी नहीं बदला गया';
+  @override
+  String convertReportConverted(int n) => 'बदली गईं: $n';
+  @override
+  String convertReportIn(String place) => 'यहाँ: $place';
+  @override
+  String convertReportFailed(int n) => 'नहीं बदली गईं: $n';
+  @override
+  String convertReportNotReached(int n) => 'शुरू नहीं हुईं: $n';
+  @override
+  String get convertReportDiskFull =>
+      'डिस्क भर गई है, इसलिए बाकी नहीं बदली गईं।';
+  @override
+  String get convertReportNoEngine =>
+      'PDF प्रिंटर गायब हो गया, इसलिए बाकी नहीं बदली गईं।';
+  @override
+  String get convertClose => 'बंद करें';
+  @override
+  String get convertNeedsLibrary => 'फ़ाइलें बदलने के लिए कोई लाइब्रेरी खोलें।';
 }

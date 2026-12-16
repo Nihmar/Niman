@@ -6518,4 +6518,43 @@ final class GreekStrings extends Strings {
   String get convertReasonPrint => 'Δεν ήταν δυνατή η εκτύπωση της σελίδας.';
   @override
   String get convertReasonOther => 'Κάτι πήγε στραβά με αυτό το αρχείο.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Διακοπή';
+  @override
+  String get convertStopping => 'Γίνεται διακοπή…';
+  @override
+  String get convertPaused => 'Σε παύση όσο η εφαρμογή είναι στο παρασκήνιο';
+  @override
+  String get convertPreparing => 'Προετοιμασία…';
+  @override
+  String get convertBusy => 'Μια άλλη μετατροπή βρίσκεται ήδη σε εξέλιξη.';
+  @override
+  String get convertReportDone => 'Η μετατροπή ολοκληρώθηκε';
+  @override
+  String get convertReportProblems => 'Ορισμένα αρχεία δεν μετατράπηκαν';
+  @override
+  String get convertReportStopped => 'Η μετατροπή διακόπηκε';
+  @override
+  String get convertReportNone => 'Δεν μετατράπηκε τίποτα';
+  @override
+  String convertReportConverted(int n) => 'Μετατράπηκαν: $n';
+  @override
+  String convertReportIn(String place) => 'Σε $place';
+  @override
+  String convertReportFailed(int n) => 'Δεν μετατράπηκαν: $n';
+  @override
+  String convertReportNotReached(int n) => 'Δεν επεξεργάστηκαν: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Ο δίσκος είναι γεμάτος, επομένως τα υπόλοιπα δεν μετατράπηκαν.';
+  @override
+  String get convertReportNoEngine =>
+      'Ο εκτυπωτής PDF δεν υπάρχει πια, επομένως τα υπόλοιπα δεν μετατράπηκαν.';
+  @override
+  String get convertClose => 'Κλείσιμο';
+  @override
+  String get convertNeedsLibrary =>
+      'Ανοίξτε μια βιβλιοθήκη για να μετατρέψετε αρχεία.';
 }

@@ -6418,6 +6418,45 @@ final class RomanianStrings extends Strings {
   String get convertReasonPrint => 'Pagina nu a putut fi tipărită.';
   @override
   String get convertReasonOther => 'Ceva nu a mers bine cu acest fișier.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Oprește';
+  @override
+  String get convertStopping => 'Se oprește…';
+  @override
+  String get convertPaused => 'În pauză cât timp aplicația e în fundal';
+  @override
+  String get convertPreparing => 'Se pregătește…';
+  @override
+  String get convertBusy => 'O altă conversie rulează deja.';
+  @override
+  String get convertReportDone => 'Conversie terminată';
+  @override
+  String get convertReportProblems => 'Unele fișiere nu au fost convertite';
+  @override
+  String get convertReportStopped => 'Conversie oprită';
+  @override
+  String get convertReportNone => 'Nimic nu a fost convertit';
+  @override
+  String convertReportConverted(int n) => 'Convertite: $n';
+  @override
+  String convertReportIn(String place) => 'În $place';
+  @override
+  String convertReportFailed(int n) => 'Neconvertite: $n';
+  @override
+  String convertReportNotReached(int n) => 'Neprelucrate: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Discul e plin, așa că restul nu a fost convertit.';
+  @override
+  String get convertReportNoEngine =>
+      'Imprimanta PDF a dispărut, așa că restul nu a fost convertit.';
+  @override
+  String get convertClose => 'Închide';
+  @override
+  String get convertNeedsLibrary =>
+      'Deschide o bibliotecă pentru a converti fișiere.';
 }
 
 /// The "de" Romanian puts between a number from 20 up and what it counts:

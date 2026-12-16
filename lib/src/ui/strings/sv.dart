@@ -6361,4 +6361,43 @@ final class SwedishStrings extends Strings {
   String get convertReasonPrint => 'Sidan kunde inte skrivas ut.';
   @override
   String get convertReasonOther => 'Något gick fel med den här filen.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Stoppa';
+  @override
+  String get convertStopping => 'Stoppar…';
+  @override
+  String get convertPaused => 'Pausad medan appen är i bakgrunden';
+  @override
+  String get convertPreparing => 'Förbereder…';
+  @override
+  String get convertBusy => 'En annan konvertering pågår redan.';
+  @override
+  String get convertReportDone => 'Konverteringen är klar';
+  @override
+  String get convertReportProblems => 'Vissa filer konverterades inte';
+  @override
+  String get convertReportStopped => 'Konverteringen stoppades';
+  @override
+  String get convertReportNone => 'Inget konverterades';
+  @override
+  String convertReportConverted(int n) => 'Konverterade: $n';
+  @override
+  String convertReportIn(String place) => 'I $place';
+  @override
+  String convertReportFailed(int n) => 'Inte konverterade: $n';
+  @override
+  String convertReportNotReached(int n) => 'Ej påbörjade: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Disken är full, så resten konverterades inte.';
+  @override
+  String get convertReportNoEngine =>
+      'PDF-skrivaren är borta, så resten konverterades inte.';
+  @override
+  String get convertClose => 'Stäng';
+  @override
+  String get convertNeedsLibrary =>
+      'Öppna ett bibliotek för att konvertera filer.';
 }

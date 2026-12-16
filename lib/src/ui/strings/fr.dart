@@ -6503,4 +6503,45 @@ final class FrenchStrings extends Strings {
   String get convertReasonPrint => 'La page n’a pas pu être imprimée.';
   @override
   String get convertReasonOther => 'Un problème est survenu avec ce fichier.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Arrêter';
+  @override
+  String get convertStopping => 'Arrêt…';
+  @override
+  String get convertPaused =>
+      'En pause tant que l’application est en arrière-plan';
+  @override
+  String get convertPreparing => 'Préparation…';
+  @override
+  String get convertBusy => 'Une autre conversion est déjà en cours.';
+  @override
+  String get convertReportDone => 'Conversion terminée';
+  @override
+  String get convertReportProblems =>
+      'Certains fichiers n’ont pas été convertis';
+  @override
+  String get convertReportStopped => 'Conversion arrêtée';
+  @override
+  String get convertReportNone => 'Rien n’a été converti';
+  @override
+  String convertReportConverted(int n) => 'Convertis : $n';
+  @override
+  String convertReportIn(String place) => 'Dans $place';
+  @override
+  String convertReportFailed(int n) => 'Non convertis : $n';
+  @override
+  String convertReportNotReached(int n) => 'Non traités : $n';
+  @override
+  String get convertReportDiskFull =>
+      'Le disque est plein, le reste n’a donc pas été converti.';
+  @override
+  String get convertReportNoEngine =>
+      'L’imprimante PDF a disparu, le reste n’a donc pas été converti.';
+  @override
+  String get convertClose => 'Fermer';
+  @override
+  String get convertNeedsLibrary =>
+      'Ouvrez une bibliothèque pour convertir des fichiers.';
 }

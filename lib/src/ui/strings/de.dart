@@ -6451,4 +6451,43 @@ final class GermanStrings extends Strings {
   String get convertReasonPrint => 'Die Seite konnte nicht gedruckt werden.';
   @override
   String get convertReasonOther => 'Mit dieser Datei ist etwas schiefgelaufen.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Stopp';
+  @override
+  String get convertStopping => 'Wird gestoppt…';
+  @override
+  String get convertPaused => 'Pausiert, solange die App im Hintergrund ist';
+  @override
+  String get convertPreparing => 'Wird vorbereitet…';
+  @override
+  String get convertBusy => 'Es läuft bereits eine andere Umwandlung.';
+  @override
+  String get convertReportDone => 'Umwandlung abgeschlossen';
+  @override
+  String get convertReportProblems => 'Einige Dateien wurden nicht umgewandelt';
+  @override
+  String get convertReportStopped => 'Umwandlung gestoppt';
+  @override
+  String get convertReportNone => 'Nichts wurde umgewandelt';
+  @override
+  String convertReportConverted(int n) => 'Umgewandelt: $n';
+  @override
+  String convertReportIn(String place) => 'In $place';
+  @override
+  String convertReportFailed(int n) => 'Nicht umgewandelt: $n';
+  @override
+  String convertReportNotReached(int n) => 'Nicht erreicht: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Die Festplatte ist voll, der Rest wurde nicht umgewandelt.';
+  @override
+  String get convertReportNoEngine =>
+      'Der PDF-Drucker ist weg, der Rest wurde nicht umgewandelt.';
+  @override
+  String get convertClose => 'Schließen';
+  @override
+  String get convertNeedsLibrary =>
+      'Öffne eine Bibliothek, um Dateien umzuwandeln.';
 }

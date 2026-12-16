@@ -6352,4 +6352,43 @@ final class SlovakStrings extends Strings {
   String get convertReasonPrint => 'Stránku sa nepodarilo vytlačiť.';
   @override
   String get convertReasonOther => 'S týmto súborom sa niečo pokazilo.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Zastaviť';
+  @override
+  String get convertStopping => 'Zastavuje sa…';
+  @override
+  String get convertPaused => 'Pozastavené, kým je aplikácia na pozadí';
+  @override
+  String get convertPreparing => 'Pripravuje sa…';
+  @override
+  String get convertBusy => 'Už beží iný prevod.';
+  @override
+  String get convertReportDone => 'Prevod dokončený';
+  @override
+  String get convertReportProblems => 'Niektoré súbory sa nepodarilo previesť';
+  @override
+  String get convertReportStopped => 'Prevod zastavený';
+  @override
+  String get convertReportNone => 'Nič sa neprevedlo';
+  @override
+  String convertReportConverted(int n) => 'Prevedené: $n';
+  @override
+  String convertReportIn(String place) => 'V $place';
+  @override
+  String convertReportFailed(int n) => 'Neprevedené: $n';
+  @override
+  String convertReportNotReached(int n) => 'Nespracované: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Disk je plný, preto sa zvyšok neprevedol.';
+  @override
+  String get convertReportNoEngine =>
+      'Tlačiareň PDF zmizla, preto sa zvyšok neprevedol.';
+  @override
+  String get convertClose => 'Zavrieť';
+  @override
+  String get convertNeedsLibrary =>
+      'Ak chcete previesť súbory, otvorte knižnicu.';
 }

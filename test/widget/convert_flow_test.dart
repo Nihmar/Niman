@@ -1,0 +1,554 @@
+// Convert from the tree to the report (#1548): the dialog, one run over what
+// was chosen with its progress and its Stop, the pause of a phone that loses
+// the app, the report with its Retry, a full disk, and the short message of
+// one file that worked — on a desktop window and on a phone, at twice the text
+// size too.
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/convert/convert_report.dart';
+import 'package:niman/src/convert/convert_sources.dart';
+import 'package:niman/src/convert/convert_step.dart';
+import 'package:niman/src/export/pdf_printer.dart';
+import 'package:niman/src/ui/convert/convert_flow.dart';
+import 'package:niman/src/ui/convert/convert_readers.dart';
+import 'package:niman/src/ui/export_seams.dart';
+import 'package:niman/src/ui/strings.dart';
+import 'package:path/path.dart' as p;
+
+import '../fakes/fake_library_session.dart';
+
+/// A step whose work the test finishes when it likes.
+final class _Step implements ConvertStep {
+  new(
+    this.name, {
+    this.units = 1,
+    this.result = const ConvertStepResult(converted: 1),
+    this.again,
+  });
+
+  final String name;
+  final ConvertStepResult result;
+  final ConvertStep? again;
+  final List<String> calls = <String>[];
+  Completer<void>? _gate;
+  bool _stopped = false;
+
+  @override
+  final int units;
+
+  /// Lets the work end.
+  void finish() => _gate!.complete();
+
+  bool get started => _gate != null;
+
+  @override
+  List<String> get names => [name];
+
+  @override
+  Future<ConvertStepResult> run(ConvertStepHost host) async {
+    _gate = Completer<void>();
+    host.progress(0, units, name);
+    await _gate!.future;
+    if (_stopped) return ConvertStepResult.notRun(names, units);
+    host.progress(units, units, name);
+    return result;
+  }
+
+  @override
+  void pause() => calls.add('pause');
+
+  @override
+  void resume() => calls.add('resume');
+
+  @override
+  Future<void> stop() async {
+    _stopped = true;
+    calls.add('stop');
+    if (!(_gate?.isCompleted ?? true)) _gate!.complete();
+  }
+
+  @override
+  ConvertStep? retry(ConvertStepResult result) => again;
+}
+
+final class _NoPrinter implements PdfPrinter {
+  const new();
+
+  @override
+  Future<bool> get canPrint async => true;
+
+  @override
+  Future<PdfOutcome> print(
+    String htmlPath,
+    String pdfPath, {
+    PdfPaper paper = PdfPaper.a4,
+  }) async => const PdfNoEngine();
+}
+
+void main() {
+  late FakeLibrarySession session;
+  late List<ConvertStep> steps;
+  late List<String> revealed;
+  late List<String> opened;
+
+  setUp(() async {
+    session = FakeLibrarySession();
+    await session.open('/lib', create: false);
+    steps = [];
+    revealed = [];
+    opened = [];
+  });
+
+  tearDown(() async {
+    await session.close();
+    await session.dispose();
+  });
+
+  ConvertFlow flow({bool wide = true, bool? pause}) => ConvertFlow(
+    session: session,
+    seams: ExportSeams(
+      pdfPrinter: const _NoPrinter(),
+      epubExport:
+          ({
+            required text,
+            required title,
+            required path,
+            required root,
+            required language,
+            linkSource,
+            isCancelled,
+            todoBlocks = const {},
+            kanban = false,
+          }) async => (
+            name: 'n.epub',
+            bytes: Uint8List(0),
+            mimeType: 'application/epub+zip',
+          ),
+      saveExportFile: ({
+        required name,
+        required bytes,
+        required mimeType,
+        required dialogTitle,
+        initialDirectory,
+      }) async => null,
+      pickExportFolder: ({required dialogTitle, initialDirectory}) async =>
+          '/outside',
+      wide: () => wide,
+    ),
+    saveOpen: () async {},
+    pdfEngineLookup: () async => 'engine',
+    epubMetadataProblem: (folder) async => null,
+    linkSource: () => null,
+    todoBlocks: null,
+    reveal: revealed.add,
+    open: opened.add,
+    readers: ConvertReaders(
+      count: (folders) async => 3,
+      book: (_) async =>
+          (title: 'B', authors: <String>[], notes: 2, folders: 0),
+      page: (_) async => null,
+    ),
+    pauseOnLeave: pause ?? false,
+    stepFactory: (specs, env) => steps,
+  );
+
+  late ConvertFlow current;
+
+  Future<void> pumpApp(
+    WidgetTester tester, {
+    bool wide = true,
+    double textScale = 1,
+    bool? pause,
+    List<ConvertPick> picks = const [
+      (path: 'a.md', isDir: false),
+      (path: 'b.md', isDir: false),
+    ],
+  }) async {
+    tester.view
+      ..physicalSize = wide ? const Size(1200, 900) : const Size(390, 844)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    current = flow(wide: wide, pause: pause);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(
+          visualDensity: wide ? VisualDensity.compact : VisualDensity.standard,
+        ),
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(textScale)),
+          child: child!,
+        ),
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: TextButton(
+              key: const Key('start'),
+              onPressed: () => unawaited(current.convertPicks(context, picks)),
+              child: const Text('Start'),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Lets what is waiting on a future that is already answered go on.
+  Future<void> settle(WidgetTester tester) async {
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+  }
+
+  Finder key(String name) => find.byKey(Key(name));
+
+  Future<void> begin(WidgetTester tester) async {
+    await tester.tap(key('start'));
+    await settle(tester);
+    await tester.tap(key('convert-start'));
+    await settle(tester);
+    await settle(tester);
+  }
+
+  for (final wide in [true, false]) {
+    final where = wide ? 'a desktop window' : 'a phone';
+
+    group('on $where', () {
+      testWidgets('one progress for the whole run', (tester) async {
+        final a = _Step(
+          'Trips/a.md',
+          units: 2,
+          result: const ConvertStepResult(converted: 2),
+        );
+        final b = _Step('b.epub');
+        steps = [a, b];
+        await pumpApp(tester, wide: wide);
+        await begin(tester);
+        expect(
+          key('export-progress-card'),
+          wide ? findsOneWidget : findsNothing,
+        );
+        expect(key('convert-progress'), findsOneWidget);
+        expect(find.text(AppStrings.convertProgress(0, 3)), findsOneWidget);
+        expect(find.text('a.md'), findsOneWidget);
+        a.finish();
+        await settle(tester);
+        expect(find.text(AppStrings.convertProgress(2, 3)), findsOneWidget);
+        expect(find.text('b.epub'), findsOneWidget);
+        b.finish();
+        await settle(tester);
+        await settle(tester);
+        // Everything worked, in two places: a report, not a message.
+        expect(key('convert-progress'), findsNothing);
+        expect(key('convert-report'), findsOneWidget);
+        expect(find.text(AppStrings.convertReportConverted(3)), findsOneWidget);
+      });
+
+      testWidgets('Stop halfway keeps what is finished and starts no more', (
+        tester,
+      ) async {
+        final a = _Step('a.md');
+        final b = _Step('b.md', units: 4);
+        final c = _Step('c.md');
+        steps = [a, b, c];
+        await pumpApp(tester, wide: wide);
+        await begin(tester);
+        a.finish();
+        await settle(tester);
+        await tester.tap(key('convert-stop'));
+        await settle(tester);
+        await settle(tester);
+        expect(b.calls, ['stop']);
+        expect(c.started, isFalse);
+        expect(find.text(AppStrings.convertReportStopped), findsOneWidget);
+        expect(find.text(AppStrings.convertReportConverted(1)), findsOneWidget);
+        expect(
+          find.text(AppStrings.convertReportNotReached(5)),
+          findsOneWidget,
+        );
+        // What was not reached is named, and can be done again.
+        expect(find.text('c.md'), findsOneWidget);
+      });
+
+      testWidgets('a failed file is named, said plainly, and retried alone', (
+        tester,
+      ) async {
+        final retried = _Step(
+          'b.md',
+          result: const ConvertStepResult(
+            converted: 1,
+            landings: [ConvertLanding('/outside/b.html')],
+          ),
+        );
+        final a = _Step(
+          'a.md',
+          result: const ConvertStepResult(
+            converted: 1,
+            failures: [ConvertFailure('Trips/b.md', ConvertReason.file)],
+          ),
+          again: retried,
+        );
+        steps = [a];
+        await pumpApp(tester, wide: wide);
+        await begin(tester);
+        a.finish();
+        await settle(tester);
+        await settle(tester);
+        expect(find.text(AppStrings.convertReportProblems), findsOneWidget);
+        expect(find.text('b.md'), findsOneWidget);
+        expect(find.text(AppStrings.convertReasonUnreadable), findsOneWidget);
+        await tester.tap(key('convert-retry'));
+        await settle(tester);
+        await settle(tester);
+        // The retry runs the failed one only, behind its own progress.
+        expect(retried.started, isTrue);
+        expect(a.calls, isEmpty);
+        retried.finish();
+        await settle(tester);
+        await settle(tester);
+        expect(find.byType(SnackBar), findsOneWidget);
+        expect(key('convert-report'), findsNothing);
+      });
+
+      testWidgets('a full disk ends the run and says what was not done', (
+        tester,
+      ) async {
+        final a = _Step(
+          'a.md',
+          result: const ConvertStepResult(
+            converted: 1,
+            failures: [
+              ConvertFailure('b.md', ConvertReason.other, detail: 'No space'),
+            ],
+            notReached: ['c.md'],
+            notReachedCount: 1,
+            end: ConvertRunEnd.diskFull,
+          ),
+        );
+        final b = _Step('later.epub');
+        steps = [a, b];
+        await pumpApp(tester, wide: wide);
+        await begin(tester);
+        a.finish();
+        await settle(tester);
+        await settle(tester);
+        expect(b.started, isFalse);
+        expect(find.text(AppStrings.convertReportDiskFull), findsOneWidget);
+        expect(
+          find.text(AppStrings.convertReportNotReached(2)),
+          findsOneWidget,
+        );
+        expect(find.text(AppStrings.convertReasonOther), findsOneWidget);
+      });
+
+      testWidgets('one file that worked is a short message, not a report', (
+        tester,
+      ) async {
+        final a = _Step(
+          'a.md',
+          result: const ConvertStepResult(
+            converted: 1,
+            landings: [ConvertLanding('/outside/a.html')],
+          ),
+        );
+        steps = [a];
+        await pumpApp(tester, wide: wide);
+        await begin(tester);
+        a.finish();
+        await settle(tester);
+        await settle(tester);
+        expect(key('convert-report'), findsNothing);
+        expect(
+          find.text(AppStrings.exportDone('/outside/a.html')),
+          findsOneWidget,
+        );
+      });
+
+      testWidgets('nothing made and nothing failed says nothing', (
+        tester,
+      ) async {
+        final a = _Step('a.md', result: const ConvertStepResult());
+        steps = [a];
+        await pumpApp(tester, wide: wide);
+        await begin(tester);
+        a.finish();
+        await settle(tester);
+        await settle(tester);
+        expect(key('convert-report'), findsNothing);
+        expect(find.byType(SnackBar), findsNothing);
+      });
+
+      testWidgets('a second request while one runs says so', (tester) async {
+        final a = _Step('a.md');
+        steps = [a];
+        await pumpApp(tester, wide: wide);
+        await begin(tester);
+        expect(current.running, isTrue);
+        final context = tester.element(key('start'));
+        unawaited(
+          current.convertPicks(context, const [(path: 'c.md', isDir: false)]),
+        );
+        await settle(tester);
+        expect(find.text(AppStrings.convertBusy), findsOneWidget);
+        // The first goes on, undisturbed.
+        expect(a.started, isTrue);
+        a.finish();
+        await settle(tester);
+        await settle(tester);
+        // The report is the end of it: closed, the flow is free.
+        await tester.tap(key('convert-close'));
+        await settle(tester);
+        expect(current.running, isFalse);
+      });
+
+      testWidgets('a long list of failures is a lazy list', (tester) async {
+        final a = _Step(
+          'a.md',
+          result: ConvertStepResult(
+            failures: [
+              for (var n = 0; n < 5000; n++)
+                ConvertFailure('Notes/n$n.md', ConvertReason.file),
+            ],
+          ),
+        );
+        steps = [a];
+        await pumpApp(tester, wide: wide);
+        await begin(tester);
+        a.finish();
+        await settle(tester);
+        await settle(tester);
+        expect(key('convert-report'), findsOneWidget);
+        expect(find.text(AppStrings.convertReportFailed(5000)), findsOneWidget);
+        expect(key('convert-failure').evaluate().length, lessThan(40));
+      });
+
+      testWidgets('at twice the text size nothing overflows', (tester) async {
+        final a = _Step(
+          'a-note-with-a-very-long-name-that-goes-on-and-on.md',
+          result: const ConvertStepResult(
+            converted: 1,
+            failures: [ConvertFailure('b.md', ConvertReason.print)],
+            landings: [ConvertLanding('/outside/Selection', isFolder: true)],
+          ),
+        );
+        steps = [a];
+        await pumpApp(tester, wide: wide, textScale: 2);
+        await begin(tester);
+        expect(tester.takeException(), isNull);
+        a.finish();
+        await settle(tester);
+        await settle(tester);
+        expect(key('convert-report'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await tester.tap(key('convert-close'));
+        await settle(tester);
+      });
+    });
+  }
+
+  group('a phone that loses the app', () {
+    testWidgets('pauses between two files and goes on when it is back', (
+      tester,
+    ) async {
+      final a = _Step('a.md');
+      final b = _Step('b.md');
+      steps = [a, b];
+      await pumpApp(tester, wide: false, pause: true);
+      await begin(tester);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      await settle(tester);
+      expect(a.calls, ['pause']);
+      a.finish();
+      await settle(tester);
+      // The file in hand was finished; the next does not start while away.
+      expect(b.started, isFalse);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await settle(tester);
+      expect(b.started, isTrue);
+      expect(find.text(AppStrings.convertPaused), findsNothing);
+      b.finish();
+      await settle(tester);
+      await settle(tester);
+      expect(find.text(AppStrings.convertReportConverted(2)), findsOneWidget);
+    });
+
+    testWidgets('a desktop does not pause', (tester) async {
+      final a = _Step('a.md');
+      steps = [a];
+      await pumpApp(tester, pause: false);
+      await begin(tester);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      await settle(tester);
+      expect(a.calls, isEmpty);
+      a.finish();
+      await settle(tester);
+    });
+  });
+
+  testWidgets('a dismissed dialog starts nothing', (tester) async {
+    final a = _Step('a.md');
+    steps = [a];
+    await pumpApp(tester);
+    await tester.tap(key('start'));
+    await settle(tester);
+    await tester.tap(key('convert-cancel'));
+    await settle(tester);
+    expect(a.started, isFalse);
+    expect(current.running, isFalse);
+  });
+
+  testWidgets('a copy from a share is deleted afterwards, whatever happened', (
+    tester,
+  ) async {
+    final copy = File(
+      p.join(Directory.systemTemp.path, 'niman_share_${pid}_copy.epub'),
+    )..writeAsStringSync('not a book');
+    addTearDown(() {
+      if (copy.existsSync()) copy.deleteSync();
+    });
+    steps = [_Step('a.md')];
+    await pumpApp(tester);
+    final context = tester.element(key('start'));
+    unawaited(current.convertFiles(context, [copy.path], consume: true));
+    await settle(tester);
+    // The user changes their mind: the copy goes all the same.
+    await tester.tap(key('convert-cancel'));
+    await settle(tester);
+    await tester.runAsync(() async {
+      final stopwatch = Stopwatch()..start();
+      while (copy.existsSync()) {
+        if (stopwatch.elapsed > const Duration(seconds: 60)) break;
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+    });
+    expect(copy.existsSync(), isFalse);
+    expect(current.running, isFalse);
+  });
+
+  testWidgets('Stop is a button the keyboard reaches', (tester) async {
+    final a = _Step('a.md');
+    steps = [a];
+    await pumpApp(tester);
+    await begin(tester);
+    for (var step = 0; step < 40; step++) {
+      final focused = FocusManager.instance.primaryFocus?.context;
+      if (focused != null &&
+          find
+              .descendant(
+                of: key('convert-stop'),
+                matching: find.byWidget(focused.widget),
+              )
+              .evaluate()
+              .isNotEmpty) {
+        break;
+      }
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+    }
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await settle(tester);
+    expect(a.calls, ['stop']);
+  });
+}

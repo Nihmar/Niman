@@ -6406,4 +6406,43 @@ final class PolishStrings extends Strings {
   String get convertReasonPrint => 'Nie udało się wydrukować strony.';
   @override
   String get convertReasonOther => 'Coś poszło nie tak z tym plikiem.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Zatrzymaj';
+  @override
+  String get convertStopping => 'Zatrzymywanie…';
+  @override
+  String get convertPaused => 'Wstrzymano, gdy aplikacja działa w tle';
+  @override
+  String get convertPreparing => 'Przygotowywanie…';
+  @override
+  String get convertBusy => 'Trwa już inna konwersja.';
+  @override
+  String get convertReportDone => 'Konwersja zakończona';
+  @override
+  String get convertReportProblems =>
+      'Niektóre pliki nie zostały skonwertowane';
+  @override
+  String get convertReportStopped => 'Konwersja zatrzymana';
+  @override
+  String get convertReportNone => 'Nic nie zostało skonwertowane';
+  @override
+  String convertReportConverted(int n) => 'Skonwertowano: $n';
+  @override
+  String convertReportIn(String place) => 'W $place';
+  @override
+  String convertReportFailed(int n) => 'Nie skonwertowano: $n';
+  @override
+  String convertReportNotReached(int n) => 'Nieobsłużone: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Dysk jest pełny, więc reszta nie została skonwertowana.';
+  @override
+  String get convertReportNoEngine =>
+      'Drukarki PDF już nie ma, więc reszta nie została skonwertowana.';
+  @override
+  String get convertClose => 'Zamknij';
+  @override
+  String get convertNeedsLibrary => 'Otwórz bibliotekę, aby konwertować pliki.';
 }

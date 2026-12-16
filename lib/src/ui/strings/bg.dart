@@ -6351,4 +6351,43 @@ final class BulgarianStrings extends Strings {
   String get convertReasonPrint => 'Страницата не можа да бъде отпечатана.';
   @override
   String get convertReasonOther => 'Нещо се обърка с този файл.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Спри';
+  @override
+  String get convertStopping => 'Спиране…';
+  @override
+  String get convertPaused => 'На пауза, докато приложението е на заден план';
+  @override
+  String get convertPreparing => 'Подготовка…';
+  @override
+  String get convertBusy => 'Вече се изпълнява друго преобразуване.';
+  @override
+  String get convertReportDone => 'Преобразуването приключи';
+  @override
+  String get convertReportProblems => 'Някои файлове не бяха преобразувани';
+  @override
+  String get convertReportStopped => 'Преобразуването е спряно';
+  @override
+  String get convertReportNone => 'Нищо не беше преобразувано';
+  @override
+  String convertReportConverted(int n) => 'Преобразувани: $n';
+  @override
+  String convertReportIn(String place) => 'В $place';
+  @override
+  String convertReportFailed(int n) => 'Непреобразувани: $n';
+  @override
+  String convertReportNotReached(int n) => 'Необработени: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Дискът е пълен, затова останалото не беше преобразувано.';
+  @override
+  String get convertReportNoEngine =>
+      'PDF принтерът вече не е наличен, затова останалото не беше преобразувано.';
+  @override
+  String get convertClose => 'Затвори';
+  @override
+  String get convertNeedsLibrary =>
+      'Отворете библиотека, за да преобразувате файлове.';
 }

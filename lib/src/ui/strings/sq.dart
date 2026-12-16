@@ -6375,4 +6375,43 @@ final class AlbanianStrings extends Strings {
   String get convertReasonPrint => 'Faqja nuk mund të printohej.';
   @override
   String get convertReasonOther => 'Diçka shkoi keq me këtë skedar.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Ndalo';
+  @override
+  String get convertStopping => 'Po ndalet…';
+  @override
+  String get convertPaused => 'Në pauzë ndërsa aplikacioni është në sfond';
+  @override
+  String get convertPreparing => 'Po përgatitet…';
+  @override
+  String get convertBusy => 'Një shndërrim tjetër është tashmë në ecuri.';
+  @override
+  String get convertReportDone => 'Shndërrimi u krye';
+  @override
+  String get convertReportProblems => 'Disa skedarë nuk u shndërruan';
+  @override
+  String get convertReportStopped => 'Shndërrimi u ndal';
+  @override
+  String get convertReportNone => 'Asgjë nuk u shndërrua';
+  @override
+  String convertReportConverted(int n) => 'Të shndërruara: $n';
+  @override
+  String convertReportIn(String place) => 'Në $place';
+  @override
+  String convertReportFailed(int n) => 'Të pashndërruara: $n';
+  @override
+  String convertReportNotReached(int n) => 'Të paarritura: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Disku është plot, ndaj pjesa tjetër nuk u shndërrua.';
+  @override
+  String get convertReportNoEngine =>
+      'Printeri PDF nuk ekziston më, ndaj pjesa tjetër nuk u shndërrua.';
+  @override
+  String get convertClose => 'Mbyll';
+  @override
+  String get convertNeedsLibrary =>
+      'Hapni një bibliotekë për të shndërruar skedarë.';
 }

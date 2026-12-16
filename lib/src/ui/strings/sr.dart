@@ -6336,4 +6336,42 @@ final class SerbianStrings extends Strings {
   String get convertReasonPrint => 'Страницу није било могуће одштампати.';
   @override
   String get convertReasonOther => 'Нешто је пошло наопако са овом датотеком.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Заустави';
+  @override
+  String get convertStopping => 'Заустављање…';
+  @override
+  String get convertPaused => 'Паузирано док је апликација у позадини';
+  @override
+  String get convertPreparing => 'Припрема…';
+  @override
+  String get convertBusy => 'Друго претварање је већ у току.';
+  @override
+  String get convertReportDone => 'Претварање завршено';
+  @override
+  String get convertReportProblems => 'Неке датотеке нису претворене';
+  @override
+  String get convertReportStopped => 'Претварање заустављено';
+  @override
+  String get convertReportNone => 'Ништа није претворено';
+  @override
+  String convertReportConverted(int n) => 'Претворено: $n';
+  @override
+  String convertReportIn(String place) => 'У $place';
+  @override
+  String convertReportFailed(int n) => 'Непретворено: $n';
+  @override
+  String convertReportNotReached(int n) => 'Необрађено: $n';
+  @override
+  String get convertReportDiskFull => 'Диск је пун, па остатак није претворен.';
+  @override
+  String get convertReportNoEngine =>
+      'PDF штампач је нестао, па остатак није претворен.';
+  @override
+  String get convertClose => 'Затвори';
+  @override
+  String get convertNeedsLibrary =>
+      'Отворите библиотеку да бисте претворили датотеке.';
 }

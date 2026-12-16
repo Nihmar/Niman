@@ -6367,4 +6367,44 @@ final class SlovenianStrings extends Strings {
   String get convertReasonPrint => 'Strani ni bilo mogoče natisniti.';
   @override
   String get convertReasonOther => 'Pri tej datoteki je šlo nekaj narobe.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Ustavi';
+  @override
+  String get convertStopping => 'Ustavljanje…';
+  @override
+  String get convertPaused => 'Premor, dokler je aplikacija v ozadju';
+  @override
+  String get convertPreparing => 'Priprava…';
+  @override
+  String get convertBusy => 'Druga pretvorba že poteka.';
+  @override
+  String get convertReportDone => 'Pretvorba končana';
+  @override
+  String get convertReportProblems =>
+      'Nekaterih datotek ni bilo mogoče pretvoriti';
+  @override
+  String get convertReportStopped => 'Pretvorba ustavljena';
+  @override
+  String get convertReportNone => 'Nič ni bilo pretvorjeno';
+  @override
+  String convertReportConverted(int n) => 'Pretvorjeno: $n';
+  @override
+  String convertReportIn(String place) => 'V $place';
+  @override
+  String convertReportFailed(int n) => 'Nepretvorjeno: $n';
+  @override
+  String convertReportNotReached(int n) => 'Neobdelano: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Disk je poln, zato preostalo ni bilo pretvorjeno.';
+  @override
+  String get convertReportNoEngine =>
+      'Tiskalnika PDF ni več, zato preostalo ni bilo pretvorjeno.';
+  @override
+  String get convertClose => 'Zapri';
+  @override
+  String get convertNeedsLibrary =>
+      'Odprite knjižnico, da pretvorite datoteke.';
 }

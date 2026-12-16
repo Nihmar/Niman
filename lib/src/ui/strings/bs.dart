@@ -6344,4 +6344,42 @@ final class BosnianStrings extends Strings {
   String get convertReasonPrint => 'Stranicu nije bilo moguće odštampati.';
   @override
   String get convertReasonOther => 'Nešto je pošlo po zlu s ovom datotekom.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Zaustavi';
+  @override
+  String get convertStopping => 'Zaustavljanje…';
+  @override
+  String get convertPaused => 'Pauzirano dok je aplikacija u pozadini';
+  @override
+  String get convertPreparing => 'Priprema…';
+  @override
+  String get convertBusy => 'Drugo pretvaranje je već u toku.';
+  @override
+  String get convertReportDone => 'Pretvaranje završeno';
+  @override
+  String get convertReportProblems => 'Neke datoteke nisu pretvorene';
+  @override
+  String get convertReportStopped => 'Pretvaranje zaustavljeno';
+  @override
+  String get convertReportNone => 'Ništa nije pretvoreno';
+  @override
+  String convertReportConverted(int n) => 'Pretvoreno: $n';
+  @override
+  String convertReportIn(String place) => 'U $place';
+  @override
+  String convertReportFailed(int n) => 'Nije pretvoreno: $n';
+  @override
+  String convertReportNotReached(int n) => 'Nije obrađeno: $n';
+  @override
+  String get convertReportDiskFull => 'Disk je pun, pa ostatak nije pretvoren.';
+  @override
+  String get convertReportNoEngine =>
+      'PDF štampač više nije dostupan, pa ostatak nije pretvoren.';
+  @override
+  String get convertClose => 'Zatvori';
+  @override
+  String get convertNeedsLibrary =>
+      'Otvorite biblioteku da biste pretvarali datoteke.';
 }
