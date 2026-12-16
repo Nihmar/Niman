@@ -126,7 +126,7 @@ final class ShellJournalUi {
     readEntry: _readEntry,
     revision: controller.revision,
     onOpenDay: (day, {confirmed = false}) =>
-        unawaited(flow.openDay(context, day, confirmed: confirmed)),
+        unawaited(flow.openFromCalendar(context, day, confirmed: confirmed)),
     eventsOn: _showsEvents ? _eventsOn : null,
     goalsOn: _showsEvents ? _goalsOn : null,
     eventDaysIn: _showsEvents ? _eventDaysIn : null,
@@ -241,7 +241,9 @@ final class ShellJournalUi {
           onOpenDay: (day, {confirmed = false}) {
             // The screen goes first: the entry opens in the shell.
             Navigator.of(screen).pop();
-            unawaited(flow.openDay(context, day, confirmed: confirmed));
+            unawaited(
+              flow.openFromCalendar(context, day, confirmed: confirmed),
+            );
           },
         ),
       ),

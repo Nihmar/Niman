@@ -56,8 +56,8 @@ void main() {
         onNoteFiled: ({required path, required preview, required caret}) {},
       ),
       guard: (action) => action(),
-      onOpen: opened.add,
-      onCreated: (path, caret) => created.add((path, caret)),
+      onOpen: (path, {required newTab}) => opened.add(path),
+      onCreated: (path, caret, {required newTab}) => created.add((path, caret)),
       clock: () => now,
     );
   });
@@ -279,8 +279,8 @@ void main() {
           errors.add(error);
         }
       },
-      onOpen: opened.add,
-      onCreated: (path, caret) => created.add((path, caret)),
+      onOpen: (path, {required newTab}) => opened.add(path),
+      onCreated: (path, caret, {required newTab}) => created.add((path, caret)),
       clock: () => now,
     );
     final context = await pump(tester);
@@ -333,8 +333,8 @@ void main() {
           errors.add(error);
         }
       },
-      onOpen: opened.add,
-      onCreated: (path, caret) => created.add((path, caret)),
+      onOpen: (path, {required newTab}) => opened.add(path),
+      onCreated: (path, caret, {required newTab}) => created.add((path, caret)),
       clock: () => now,
     );
     final context = await pump(tester);
