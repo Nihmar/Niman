@@ -42,6 +42,7 @@ library;
 import 'dart:typed_data';
 
 import 'package:meta/meta.dart';
+import 'package:niman/src/markdown/edit/edit_guard.dart';
 import 'package:niman/src/markdown/line_store.dart';
 import 'package:niman/src/markdown/prefix_sums.dart';
 import 'package:niman/src/markdown/source_edit.dart';
@@ -152,6 +153,14 @@ final class SourceBuffer {
   int _length;
 
   int _revision = 0;
+
+  /// What may not be edited, asked before every edit; null for a note whose
+  /// text is all free (#1535).
+  EditGuard? guard;
+
+  /// Whether the guard lets `[start, end)` be changed; true without a guard.
+  bool allows(int start, int end) =>
+      guard?.refusal([(lineOf(start), lineOf(end))]) == null;
 
   /// How many times the text has changed.
   ///
@@ -348,11 +357,16 @@ final class SourceBuffer {
   /// rather than rewritten: what an undo needs, because it puts back text the
   /// note held — a mixed-ending file's `\n` in a CRLF note included — and a
   /// rewrite would make the undone text a different length from the record.
+  ///
+  /// The guard is asked first, with the lines of [changes] — the spans of the
+  /// old text the edit really changes, by default `[start, end)` — and an
+  /// edit it refuses is not applied: the answer is [SourceEdit.refused].
   SourceEdit replaceRange(
     int start,
     int end,
     String replacement, {
     bool verbatim = false,
+    List<(int, int)>? changes,
   }) {
     assert(
       start >= 0 && end >= start && end <= _length,
@@ -368,6 +382,24 @@ final class SourceBuffer {
       );
     }
 
+    final guard = this.guard;
+    if (guard != null) {
+      final why = guard.refusal([
+        for (final (from, to) in changes ?? [(start, end)])
+          (lineOf(from), lineOf(to)),
+      ]);
+      if (why != null) {
+        guard.refused(why);
+        return SourceEdit(
+          firstLine: lineOf(start),
+          removedLines: 1,
+          insertedLines: 1,
+          revision: _revision,
+          start: start,
+          refused: true,
+        );
+      }
+    }
     final lengthBefore = _length;
     final startLine = lineOf(start);
     final startColumn = start - offsetOfLine(startLine);
@@ -423,7 +455,7 @@ final class SourceBuffer {
     _length = _index.total.toInt();
     _revision++;
     assert(_validate(), 'buffer invariants broken after the edit');
-    return SourceEdit(
+    final done = SourceEdit(
       firstLine: startLine,
       removedLines: removedCount,
       insertedLines: merged.length,
@@ -432,6 +464,8 @@ final class SourceBuffer {
       removedLength: end - start,
       insertedLength: _length - lengthBefore + (end - start),
     );
+    guard?.applied(done);
+    return done;
   }
 
   /// The terminators [text] has, in order: `\r\n` or `\n`.

@@ -19,14 +19,19 @@ final class ReplaceAllEdit {
   /// at least one, in note order — with what [matcher] makes of [template]
   /// for each, and where the caret [caretWas] goes: moved by the matches
   /// before it.
+  ///
+  /// A match the note's guard keeps from being changed is left as it is
+  /// (#1535); with none left the edit changes nothing.
   factory of(
     SourceBuffer buffer,
-    List<int> starts,
-    List<int> ends,
+    List<int> allStarts,
+    List<int> allEnds,
     FindMatcher matcher,
     String template, {
     required int caretWas,
   }) {
+    final (starts, ends) = matchesTheGuardAllows(buffer, allStarts, allEnds);
+    if (starts.isEmpty) return ReplaceAllEdit._(0, 0, '', const [], caretWas);
     var caret = caretWas;
     final first = starts.first;
     final out = StringBuffer();
@@ -101,4 +106,19 @@ final class ReplaceAllEdit {
 
   /// Where the caret goes.
   final int caret;
+}
+
+/// The matches `[starts[i], ends[i])` of [buffer] its guard lets be changed
+/// (#1535): all of them for a note with none.
+(List<int>, List<int>) matchesTheGuardAllows(
+  SourceBuffer buffer,
+  List<int> starts,
+  List<int> ends,
+) {
+  if (buffer.guard == null) return (starts, ends);
+  final kept = [
+    for (var i = 0; i < starts.length; i++)
+      if (buffer.allows(starts[i], ends[i])) i,
+  ];
+  return ([for (final i in kept) starts[i]], [for (final i in kept) ends[i]]);
 }

@@ -181,7 +181,7 @@ List<AnnotationLink> annotationLinksIn(String text) {
     }
     final highlight = _highlightIn(fragment);
     if (highlight != null) {
-      final quote = _quoteAround(text, link.start);
+      final quote = quoteAround(text, link.start);
       out.add((
         target: target,
         markdown: markdown,
@@ -201,7 +201,7 @@ List<AnnotationLink> annotationLinksIn(String text) {
     }
     final section = heading == 0 ? null : headings[heading - 1];
     final lineStart = text.lastIndexOf('\n', link.start) + 1;
-    final quote = _quoteAround(text, link.start);
+    final quote = quoteAround(text, link.start);
     out.add((
       target: target,
       markdown: markdown,
@@ -231,17 +231,17 @@ List<AnnotationLink> annotationLinksIn(String text) {
         _withComment(
           link,
           text,
-          _quoteAround(text, starts[i]).end,
+          quoteAround(text, starts[i]).end,
           // To the next heading, or where the next mark's quote begins (a
           // highlight follows an annotation with no heading of its own), or
           // a gathered section: whichever comes first.
-          _commentEnd(text, _quoteAround(text, starts[i]).end, [
+          _commentEnd(text, quoteAround(text, starts[i]).end, [
             limits[i],
             // Only a mark that quotes: a link to a place inside the comment
             // (`see [[Other.pdf#page=1]]`) is part of what was said.
             if (i + 1 < out.length &&
                 (out[i + 1].highlight != null || out[i + 1].quote.isNotEmpty))
-              _quoteAround(text, starts[i + 1]).start,
+              quoteAround(text, starts[i + 1]).start,
             for (final region in gathered) region.start,
           ]),
         ),
@@ -293,12 +293,12 @@ HighlightColour? _highlightIn(String fragment) {
   return null;
 }
 
-/// The quote a highlight's link at [at] closes: the run of `>` lines around
+/// The quote the link at [at] closes: the run of `>` lines around
 /// it, from the start of its first line to past the end of its last, and
 /// the passage they quote — the link's own line left out, the escapes
 /// `Annotation.toMarkdown` wrote undone. A link on a line of its own is its
 /// own quote.
-({int start, int end, String text}) _quoteAround(String text, int at) {
+({int start, int end, String text}) quoteAround(String text, int at) {
   int lineStartAt(int offset) =>
       offset == 0 ? 0 : text.lastIndexOf('\n', offset - 1) + 1;
   int lineEndAt(int offset) {

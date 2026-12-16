@@ -457,6 +457,429 @@ final class BasqueStrings extends Strings {
   String get epubProgressShowChapter => 'Erakutsi kapituluko aurrerapena';
   @override
   String get epubMoreTooltip => 'Liburu honetarako gehiago';
+
+  @override
+  String get epubEditAction => 'Editatu testua';
+
+  @override
+  String get epubEditFromHere => 'Editatu hemendik';
+
+  @override
+  String get epubEditBack => 'Itzuli irakurtzera';
+
+  @override
+  String get epubEditPreviousChapter => 'Aurreko kapitulua';
+
+  @override
+  String get epubEditNextChapter => 'Hurrengo kapitulua';
+
+  @override
+  String get epubEditChecking => 'Liburu hau edita daitekeen egiaztatzen…';
+
+  @override
+  String get epubEditNeedsLibrary => 'Gehitu liburua liburutegira editatzeko.';
+
+  @override
+  String get epubEditProtected =>
+      'Liburu hau babestuta dago (DRM): ezin da editatu.';
+
+  @override
+  String get epubEditSigned =>
+      'Liburu hau argitaratzaileak sinatu du: aldaketa batek sinadura '
+      'hautsiko luke.';
+
+  @override
+  String get epubEditUnsupportedZip =>
+      'Liburu honen fitxategia era horretan dago eraikita, ezin da '
+      'segurtasunez berridatzi.';
+
+  @override
+  String get epubEditNotABook => 'Fitxategi hau ez da EPUB liburu bat.';
+
+  @override
+  String get epubEditUnreadable =>
+      'Liburu hau ezin izan da irakurri egiaztatzeko.';
+
+  @override
+  String epubEditLocked(String reason) => 'Irakurtzeko soilik: $reason';
+
+  @override
+  String epubEditChapterLocked(String reason) =>
+      'Kapitulu hau ezin da editatu: $reason';
+
+  @override
+  String epubEditChanged(int count) =>
+      count == 0 ? 'Aldaketarik ez' : '$count paragrafo aldatu';
+
+  @override
+  String get epubEditDraftKept => 'Zirriborroa gailu honetan gorde da';
+
+  @override
+  String epubEditStrip(int count) => '$count paragrafo gordetzeko';
+
+  @override
+  String get epubEditStripMerged =>
+      'Liburua aldatu egin da aldaketa horiek idatzi ondoren. Berriro '
+      'aplikatu dira testua berdina den lekuetan.';
+
+  @override
+  String get epubEditContinue => 'Jarraitu editatzen';
+
+  @override
+  String get epubEditDiscard => 'Baztertu';
+
+  @override
+  String get epubEditDiscardTitle => 'Aldaketak baztertu?';
+
+  @override
+  String get epubEditDiscardBody =>
+      'Liburu honetako gorde gabeko aldaketak galdu egingo dira. Ezin da '
+      'desegin.';
+
+  @override
+  String epubEditUnplacedBanner(int count) => count == 1
+      ? '1 paragrafo ezin izan da aldatutako liburuan kokatu'
+      : '$count paragrafo ezin izan dira aldatutako liburuan kokatu';
+
+  @override
+  String get epubEditShow => 'Erakutsi';
+
+  @override
+  String get epubEditUnplacedTitle => 'Kokatu ezin izan diren paragrafoak';
+
+  @override
+  String get epubEditUnplacedBody =>
+      'Liburua aldatu egin da horiek idatzi ondoren. Hemen gordetzen dira, '
+      'dagozkien lekuan jarri edo baztertu arte.';
+
+  @override
+  String get epubEditCopy => 'Kopiatu';
+
+  @override
+  String get epubEditDismiss => 'Baztertu';
+
+  @override
+  String get epubEditBookChanged =>
+      'Liburua aldatu egin da diskoan irekitzeko garaitik. Berriro irakurtzen '
+      'ari da.';
+
+  @override
+  String get epubEditLoadFailed =>
+      'Kapitulu hau ezin izan da editatzeko ireki.';
+
+  @override
+  String epubEditEditorLabel(String chapter) => 'Editatzen: $chapter';
+
+  @override
+  String get epubEditLineBreak => 'Lerro-jauzia paragrafoan';
+
+  @override
+  String get epubEditNewParagraph => 'Paragrafo berria';
+
+  @override
+  String get epubLockBytes => 'bere testua ezin da bytez byte berridatzi';
+
+  @override
+  String get epubLockNotXml => 'kapitulua ez dago ondo osatua';
+
+  @override
+  String get epubLockNoBody => 'kapituluak ez du gorputzik';
+
+  @override
+  String get epubLockNotTraced => 'ezin izan da liburuan bere lekua aurkitu';
+
+  @override
+  String get epubLockSeveralElements =>
+      'liburuko hainbat elementuz osatuta dago';
+
+  @override
+  String get epubLockMergedCells => 'gelaxka konbinatuak dituen taula';
+
+  @override
+  String get epubLockNestedTable => 'taula baten barruko taula';
+
+  @override
+  String get epubLockUnevenRows =>
+      'errenkadek gelaxka kopuru ezberdina duten taula';
+
+  @override
+  String get epubLockSvg => 'marrazki bektoriala';
+
+  @override
+  String get epubLockFormula => 'formula';
+
+  @override
+  String get epubLockForeign => 'testuak gorde ezin duen elementu bat dauka';
+
+  @override
+  String get epubLockMissingPicture => 'liburuan ez dagoen irudi bat';
+
+  @override
+  String get epubLockCode => 'kodea';
+
+  @override
+  String get epubLockTerm => 'definizio-zerrenda bateko termino bat';
+
+  @override
+  String get epubLockCallout => 'nabarmendutako koadroa edo diagrama';
+
+  @override
+  String get epubLockTextAfterList =>
+      'habiaratutako zerrenda baten ondorengo hitzak';
+
+  @override
+  String get epubLockFrontMatter => 'frontmatter';
+
+  @override
+  String get epubLockHtmlBlock => 'HTML bloke bat';
+
+  @override
+  String get epubLockLinkDefinition => 'esteka-definizio bat';
+
+  @override
+  String get epubLockColumns => 'zutabeak';
+
+  @override
+  String get epubLockAppBlock => 'liburu batek eduki ezin duen bloke bat';
+
+  @override
+  String get epubLockContents => 'liburuaren aurkibidea';
+
+  @override
+  String epubFailNotStorable(String what) =>
+      'Liburu batek ezin du hau gorde: $what.';
+
+  @override
+  String get epubFailNoteAdded =>
+      'Ezin da oin-oharrik gehitu: kapitulu baten oin-oharrak liburuarenak '
+      'dira.';
+
+  @override
+  String get epubFailNoteStillCited =>
+      'Oin-ohar baten testua kendu da, kapituluak oraindik aipatzen duen '
+      'bitartean.';
+
+  @override
+  String get epubFailDanglingNote =>
+      'Ez dagoen oin-ohar baten erreferentzia bat dago.';
+
+  @override
+  String get epubFailTableColumns =>
+      'Taula baten zutabeak ezin dira gehitu edo kendu.';
+
+  @override
+  String get epubFailTableAlignment =>
+      'Taula baten zutabeei ezin zaie lerrokatzerik eman.';
+
+  @override
+  String get epubFailTaskBox =>
+      'Zerrenda-elementu bati ezin zaio kontrol-laukirik gehitu edo kendu.';
+
+  @override
+  String get epubFailKindChange =>
+      'Bloke bat ezin da mota honetako bloke bihurtu.';
+
+  @override
+  String get epubFailNoPlace =>
+      'Kapituluan ez dago leku hutsik bloke honetarako.';
+
+  @override
+  String get epubFailFormatting => 'Paragrafo honen formatua ezin da aldatu.';
+
+  @override
+  String get epubFailRunsMerge =>
+      'Hau kenduz gero, bi aldeetako testua paragrafo bakar batean elkartuko '
+      'litzateke.';
+
+  @override
+  String get epubFailItemShape =>
+      'Zerrenda-elementu batek edo oin-ohar batek bloke bakar bat izan dezake.';
+
+  @override
+  String get epubFailEmptyChapter =>
+      'Kapitulua testurik gabe geratuko litzateke.';
+
+  @override
+  String get epubFailUnreadable =>
+      'Liburuko bloke bat ezin izan da segurtasunez irakurri.';
+
+  @override
+  String get epubFailMismatch =>
+      'Kapitulua ez litzateke idatzi zen bezala irakurriko.';
+
+  @override
+  String get epubFailMalformed => 'Kapitulua ez litzateke ondo osatuta egongo.';
+
+  @override
+  String get epubEditElsewhere =>
+      'Liburu hau beste leku batean editatzen ari da.';
+
+  @override
+  String epubReviewTitleIn(int count, String book) => count == 1
+      ? 'Paragrafo 1 aldatu da “$book” liburuan'
+      : '$count paragrafo aldatu dira “$book” liburuan';
+
+  @override
+  String get epubReviewWorking => 'Zure aldaketak irakurtzen…';
+
+  @override
+  String get epubReviewKindChanged => 'Aldatuta';
+
+  @override
+  String get epubReviewKindReformatted => 'Formatua aldatuta';
+
+  @override
+  String get epubReviewKindAdded => 'Gehituta';
+
+  @override
+  String get epubReviewKindRemoved => 'Kenduta';
+
+  @override
+  String get epubReviewKindMoved => 'Mugituta';
+
+  @override
+  String get epubReviewBefore => 'Aurretik';
+
+  @override
+  String get epubReviewAfter => 'Ondoren';
+
+  @override
+  String get epubReviewUndo => 'Desegin aldaketa hau';
+
+  @override
+  String epubReviewHintFollow(int count) => count == 1
+      ? 'Zure oharretako marka 1 eguneratzen da'
+      : 'Zure oharretako $count marka eguneratzen dira';
+
+  @override
+  String epubReviewHintLost(int count) => count == 1
+      ? 'Marka 1 bere oharrean geratzen da, liburuan lekurik gabe'
+      : '$count marka beren oharretan geratzen dira, liburuan lekurik gabe';
+
+  @override
+  String epubReviewHighlights(int count) => count == 1
+      ? 'Nabarmendu 1 testuari jarraitzen dio'
+      : '$count nabarmendu testuari jarraitzen diote';
+
+  @override
+  String epubReviewAnnotations(int count) => count == 1
+      ? 'Oharpen 1 testuari jarraitzen dio'
+      : '$count oharpen testuari jarraitzen diote';
+
+  @override
+  String epubReviewLinks(int count) => count == 1
+      ? 'Liburu honetarako esteka 1 eguneratzen da'
+      : 'Liburu honetarako $count esteka eguneratzen dira';
+
+  @override
+  String epubReviewLost(int count) => count == 1
+      ? 'Pasarte 1 ez du lekurik liburuan. Bere nabarmenduak oharrean '
+            'jarraitzen du.'
+      : '$count pasartek ez dute lekurik liburuan. Haien nabarmenduak '
+            'oharretan jarraitzen dute.';
+
+  @override
+  String epubReviewLostItem(String note, String quote) => '$note: “$quote”';
+
+  @override
+  String epubReviewQuotesKept(int count) => count == 1
+      ? 'Zure oharretan aldatu duzun aipu 1 dagoen bezala uzten da.'
+      : 'Zure oharretan aldatu dituzun $count aipu dauden bezala uzten dira.';
+
+  @override
+  String epubReviewUnread(int count) => count == 1
+      ? 'Ohar 1 ezin izan da irakurri. Gordetzean berriro saiatuko da.'
+      : '$count ohar ezin izan dira irakurri. Gordetzean berriro saiatuko '
+            'dira.';
+
+  @override
+  String get epubReviewTrash =>
+      'Liburua zegoen bezala zakarrontzira doa, handik berreskura dezakezu.';
+
+  @override
+  String epubReviewSyncSize(String size) =>
+      'Sinkronizazioak fitxategi osoa berriro bidaliko du ($size).';
+
+  @override
+  String get epubReviewNoTrash =>
+      'Zakarrontzia desaktibatuta dago: ez dago liburua zegoen bezala '
+      'berreskuratzeko biderik.';
+
+  @override
+  String get epubReviewNoTrashConfirm => 'Gorde atzera biderik gabe';
+
+  @override
+  String get epubReviewCannot => 'Paragrafo hau ezin da idatzi';
+
+  @override
+  String get epubReviewGoTo => 'Joan paragrafora';
+
+  @override
+  String get epubReviewSave => 'Gorde liburuan';
+
+  @override
+  String get epubReviewDiscardAll => 'Baztertu denak';
+
+  @override
+  String get epubReviewKeepWriting => 'Jarraitu idazten';
+
+  @override
+  String get epubReviewUnplacedNote =>
+      'Kokatu gabe: zure zirriborroan geratzen da';
+
+  @override
+  String get epubReviewEmpty => 'Ez dago gordetzeko ezer.';
+
+  @override
+  String get epubReviewBroken => 'Aldaketak ezin izan dira berrikusi.';
+
+  @override
+  String get epubReviewBrokenChanged =>
+      'Liburua aldatu da diskoan. Itzuli editorera: liburua berriro '
+      'irakurriko da.';
+
+  @override
+  String get epubSaving => 'Gordetzen…';
+
+  @override
+  String get epubSaved => 'Liburuan gordeta.';
+
+  @override
+  String get epubSaveChanged =>
+      'Liburua aldatu da diskoan idazten ari zinen bitartean. Zure aldaketak '
+      'bere testu berrian aplikatu dira: berrikusi eta gorde berriro.';
+
+  @override
+  String get epubSaveUnverified =>
+      'Liburu berria ez zetorren zaharrarekin bat, beraz ez da ezer aldatu.';
+
+  @override
+  String get epubSaveRefused =>
+      'Liburu hau ezin da gehiago editatu, beraz ez da ezer aldatu.';
+
+  @override
+  String get epubSaveUnwritable =>
+      'Liburua ezin izan da idatzi: ez dago tokirik edo baimenik. Ez da ezer '
+      'aldatu.';
+
+  @override
+  String get epubSaveStale =>
+      'Testua aldatu da aldaketak egiaztatzen ziren bitartean. Berrikusi eta '
+      'gorde berriro.';
+
+  @override
+  String epubSavedNotesFailed(int count) => count == 1
+      ? 'Liburua gorde da, baina ohar 1 ezin izan da eguneratu.'
+      : 'Liburua gorde da, baina $count ohar ezin izan dira eguneratu.';
+
+  @override
+  String get epubSaveTryAgain => 'Saiatu berriro';
+
+  @override
+  String get epubSaveUnexpected =>
+      'Liburua ezin izan da gorde. Ez da ezer aldatu; xehetasunak '
+      'erregistroan daude.';
+
   @override
   String get epubShowControlsHint => 'Erakutsi kontrolak';
   @override

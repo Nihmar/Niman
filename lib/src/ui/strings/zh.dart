@@ -419,6 +419,350 @@ final class ChineseStrings extends Strings {
   String get epubProgressShowChapter => '显示本章进度';
   @override
   String get epubMoreTooltip => '本书的更多操作';
+
+  @override
+  String get epubEditAction => '编辑文本';
+
+  @override
+  String get epubEditFromHere => '从这里开始编辑';
+
+  @override
+  String get epubEditBack => '返回阅读';
+
+  @override
+  String get epubEditPreviousChapter => '上一章';
+
+  @override
+  String get epubEditNextChapter => '下一章';
+
+  @override
+  String get epubEditChecking => '正在检查这本书是否可以编辑…';
+
+  @override
+  String get epubEditNeedsLibrary => '请将这本书添加到资料库后再编辑。';
+
+  @override
+  String get epubEditProtected => '这本书受保护（DRM）：无法编辑。';
+
+  @override
+  String get epubEditSigned => '这本书由出版方签名：任何更改都会破坏签名。';
+
+  @override
+  String get epubEditUnsupportedZip => '这本书的文件结构无法安全地重新写入。';
+
+  @override
+  String get epubEditNotABook => '此文件不是 EPUB 图书。';
+
+  @override
+  String get epubEditUnreadable => '无法读取这本书以进行检查。';
+
+  @override
+  String epubEditLocked(String reason) => '只读：$reason';
+
+  @override
+  String epubEditChapterLocked(String reason) => '此章无法编辑：$reason';
+
+  @override
+  String epubEditChanged(int count) => count == 0 ? '没有更改' : '已更改 $count 段';
+
+  @override
+  String get epubEditDraftKept => '草稿已保存在此设备上';
+
+  @override
+  String epubEditStrip(int count) => '$count 段待保存';
+
+  @override
+  String get epubEditStripMerged => '你写下这些更改之后，这本书发生了变化。在文本相同的位置，更改已重新应用。';
+
+  @override
+  String get epubEditContinue => '继续编辑';
+
+  @override
+  String get epubEditDiscard => '放弃';
+
+  @override
+  String get epubEditDiscardTitle => '放弃更改？';
+
+  @override
+  String get epubEditDiscardBody => '这本书中尚未保存的更改将丢失。此操作无法撤销。';
+
+  @override
+  String epubEditUnplacedBanner(int count) => '有 $count 段无法放入已更改的书中';
+
+  @override
+  String get epubEditShow => '显示';
+
+  @override
+  String get epubEditUnplacedTitle => '无法放置的段落';
+
+  @override
+  String get epubEditUnplacedBody =>
+      '你写下这些段落之后，这本书发生了变化。它们会保存在这里，直到你将其放到合适的位置或忽略它们。';
+
+  @override
+  String get epubEditCopy => '复制';
+
+  @override
+  String get epubEditDismiss => '忽略';
+
+  @override
+  String get epubEditBookChanged => '这本书自打开后在磁盘上发生了变化，正在重新读取。';
+
+  @override
+  String get epubEditLoadFailed => '无法打开此章进行编辑。';
+
+  @override
+  String epubEditEditorLabel(String chapter) => '正在编辑 $chapter';
+
+  @override
+  String get epubEditLineBreak => '段内换行';
+
+  @override
+  String get epubEditNewParagraph => '新段落';
+
+  @override
+  String get epubLockBytes => '其文本无法逐字节写回';
+
+  @override
+  String get epubLockNotXml => '该章结构不规范';
+
+  @override
+  String get epubLockNoBody => '该章没有正文';
+
+  @override
+  String get epubLockNotTraced => '在书中找不到它的位置';
+
+  @override
+  String get epubLockSeveralElements => '它由书中的多个元素组成';
+
+  @override
+  String get epubLockMergedCells => '含合并单元格的表格';
+
+  @override
+  String get epubLockNestedTable => '嵌套在表格中的表格';
+
+  @override
+  String get epubLockUnevenRows => '各行单元格数量不同的表格';
+
+  @override
+  String get epubLockSvg => '矢量图';
+
+  @override
+  String get epubLockFormula => '公式';
+
+  @override
+  String get epubLockForeign => '它含有文本无法保留的元素';
+
+  @override
+  String get epubLockMissingPicture => '书中没有的图片';
+
+  @override
+  String get epubLockCode => '代码';
+
+  @override
+  String get epubLockTerm => '定义列表中的术语';
+
+  @override
+  String get epubLockCallout => '提示框或图表';
+
+  @override
+  String get epubLockTextAfterList => '嵌套列表之后的文字';
+
+  @override
+  String get epubLockFrontMatter => 'frontmatter';
+
+  @override
+  String get epubLockHtmlBlock => 'HTML 块';
+
+  @override
+  String get epubLockLinkDefinition => '链接定义';
+
+  @override
+  String get epubLockColumns => '列';
+
+  @override
+  String get epubLockAppBlock => '书无法容纳的块';
+
+  @override
+  String get epubLockContents => '本书的目录';
+
+  @override
+  String epubFailNotStorable(String what) => '书无法存储此内容：$what。';
+
+  @override
+  String get epubFailNoteAdded => '无法添加脚注：章节的脚注属于整本书。';
+
+  @override
+  String get epubFailNoteStillCited => '脚注的文本被移除了，但该章仍在引用它。';
+
+  @override
+  String get epubFailDanglingNote => '存在对一个不存在的脚注的引用。';
+
+  @override
+  String get epubFailTableColumns => '无法添加或删除表格的列。';
+
+  @override
+  String get epubFailTableAlignment => '无法为表格的列设置对齐方式。';
+
+  @override
+  String get epubFailTaskBox => '无法为列表项添加或移除复选框。';
+
+  @override
+  String get epubFailKindChange => '无法将块改成这种类型的块。';
+
+  @override
+  String get epubFailNoPlace => '该章中没有位置放置这个块。';
+
+  @override
+  String get epubFailFormatting => '无法更改此段落的格式。';
+
+  @override
+  String get epubFailRunsMerge => '移除它会使前后的文本合并成一个段落。';
+
+  @override
+  String get epubFailItemShape => '一个列表项或脚注只能包含一个块。';
+
+  @override
+  String get epubFailEmptyChapter => '该章将不剩任何文本。';
+
+  @override
+  String get epubFailUnreadable => '无法安全地读取书中的一个块。';
+
+  @override
+  String get epubFailMismatch => '该章无法按写入的内容读回。';
+
+  @override
+  String get epubFailMalformed => '该章结构将不规范。';
+
+  @override
+  String get epubEditElsewhere => '这本书正在别处编辑。';
+
+  @override
+  String epubReviewTitleIn(int count, String book) => '“$book” 中有 $count 段已更改';
+
+  @override
+  String get epubReviewWorking => '正在读取你的更改…';
+
+  @override
+  String get epubReviewKindChanged => '已更改';
+
+  @override
+  String get epubReviewKindReformatted => '格式已更改';
+
+  @override
+  String get epubReviewKindAdded => '已添加';
+
+  @override
+  String get epubReviewKindRemoved => '已移除';
+
+  @override
+  String get epubReviewKindMoved => '已移动';
+
+  @override
+  String get epubReviewBefore => '之前';
+
+  @override
+  String get epubReviewAfter => '之后';
+
+  @override
+  String get epubReviewUndo => '撤销此更改';
+
+  @override
+  String epubReviewHintFollow(int count) => '你笔记中的 $count 个标记会更新';
+
+  @override
+  String epubReviewHintLost(int count) => '$count 个标记保留在各自的笔记中，但书中已没有位置';
+
+  @override
+  String epubReviewHighlights(int count) => '$count 处高亮跟随文本';
+
+  @override
+  String epubReviewAnnotations(int count) => '$count 条批注跟随文本';
+
+  @override
+  String epubReviewLinks(int count) => '指向本书的 $count 个链接会更新';
+
+  @override
+  String epubReviewLost(int count) => '$count 段文字在书中已没有位置。它们的高亮保留在笔记中。';
+
+  @override
+  String epubReviewLostItem(String note, String quote) => '$note：“$quote”';
+
+  @override
+  String epubReviewQuotesKept(int count) => '你在笔记中改过的 $count 处引用保持原样。';
+
+  @override
+  String epubReviewUnread(int count) => '有 $count 篇笔记无法读取。保存时会再试一次。';
+
+  @override
+  String get epubReviewTrash => '原来的书会放入回收站，你可以从那里恢复。';
+
+  @override
+  String epubReviewSyncSize(String size) => '同步将重新发送整个文件（$size）。';
+
+  @override
+  String get epubReviewNoTrash => '回收站已关闭：无法回到原来的书。';
+
+  @override
+  String get epubReviewNoTrashConfirm => '无退路地保存';
+
+  @override
+  String get epubReviewCannot => '无法写入此段落';
+
+  @override
+  String get epubReviewGoTo => '转到该段落';
+
+  @override
+  String get epubReviewSave => '保存到书中';
+
+  @override
+  String get epubReviewDiscardAll => '全部放弃';
+
+  @override
+  String get epubReviewKeepWriting => '继续写';
+
+  @override
+  String get epubReviewUnplacedNote => '未放置：保留在你的草稿中';
+
+  @override
+  String get epubReviewEmpty => '没有可保存的内容。';
+
+  @override
+  String get epubReviewBroken => '无法检查这些更改。';
+
+  @override
+  String get epubReviewBrokenChanged => '这本书在磁盘上已更改。请返回编辑器：书将重新读取。';
+
+  @override
+  String get epubSaving => '正在保存…';
+
+  @override
+  String get epubSaved => '已保存到书中。';
+
+  @override
+  String get epubSaveChanged => '你写作期间，这本书在磁盘上发生了变化。你的更改已应用到它的新文本：请检查后再次保存。';
+
+  @override
+  String get epubSaveUnverified => '新书与旧书不一致，因此没有做任何更改。';
+
+  @override
+  String get epubSaveRefused => '这本书已无法再编辑，因此没有做任何更改。';
+
+  @override
+  String get epubSaveUnwritable => '无法写入这本书：空间不足或没有权限。没有做任何更改。';
+
+  @override
+  String get epubSaveStale => '检查更改期间文本发生了变化。请检查后再次保存。';
+
+  @override
+  String epubSavedNotesFailed(int count) => '书已保存，但有 $count 篇笔记无法更新。';
+
+  @override
+  String get epubSaveTryAgain => '重试';
+
+  @override
+  String get epubSaveUnexpected => '无法保存这本书。没有任何更改；详细信息在日志中。';
+
   @override
   String get epubShowControlsHint => '显示控制栏';
   @override
