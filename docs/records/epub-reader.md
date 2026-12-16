@@ -585,13 +585,13 @@ actions' place with no progress), `test/widget/epub_controls_test.dart`,
 `test/widget/read_text_tap_test.dart`, `test/widget/epub_pane_test.dart`,
 `test/widget/epub_status_line_test.dart`.
 
-## Editing a book's text (#1532, #1535)
+## Editing a book's text (#1532–#1536)
 
 The text of a book of a library is edited in the reader, a chapter at a
 time, in the live editor (`MarkdownSurface`, `live` mode) dressed in the
 books' look. Mockups: `docs/design/epub-edit/` (`sp.png` the phone,
-`sd1.png` the desktop). Stage 1 is the editor and the draft; the review
-and the save into the book are stage 2.
+`sd1.png` the desktop). The marks that follow the text (#1536) are in
+[annotations.md](annotations.md).
 
 - **Entering.** The book's ⋮ sheet has *Edit text*: greyed, with the
   reason under it, while the check runs (`epubEditRefusalOf`, on an
@@ -652,14 +652,82 @@ and the save into the book are stage 2.
 - **The reader** shows a strip over the book while there are unsaved
   changes (*3 paragraphs to save*, Continue, Discard), which is also how
   opening the book again offers to go on.
-- **Stage 2's seam**: `EpubEditSession` holds the book's path, the stamp
-  it was read at, the chapters open and their edits; `canSave` is false and
-  the Save button is in its place, greyed.
+  Two panes on one book share the draft: `EpubDrafts` counts its writes and
+  says when one happens, so a pane that only shows the draft follows the
+  other's, only one edits at a time, and neither writes over what it has not
+  read.
+- **The contents** are the readers' panel (`ReaderContentsHost`) over the
+  editor's text, with a `ReaderContents` of its own. A line the reader names
+  is one of the chapter as the book has it: `ChapterMarks.lineFrom` finds
+  where it stands in the edited text, `originOf` the way back.
 
-Known limits: the reasons a block is read-only are the engine's English
-phrases, shown as they are inside a translated sentence; a book edited on
-two devices before a sync is a conflict of whole files, as any attachment
-is.
+### The save
+
+`saveEpubBook` (`lib/src/epub/editing/epub_edit_saver.dart`), in an order
+that leaves the book or the draft whole wherever it stops:
+
+1. the draft is kept;
+2. `reviewEdits`, before it and on an isolate, has written every changed
+   chapter back and read it again; the save takes only a review made from
+   exactly what the chapters say now;
+3. `saveEpubEdits` writes the new book beside the old one and checks it
+   against it, then `NoteOperations.replaceFileWith` puts the old one in the
+   trash and renames the new one in its place, if the old one is still the
+   file that was opened;
+4. the notes and the reading position follow (`EpubPlacePlan.apply`);
+5. the draft goes, or keeps only the paragraphs that had no place.
+
+A failure up to 3 changes nothing and says why (`EpubSaveProblem`). One in 4
+or 5 is no failure of the save: the book is saved, and a strip over it offers
+to try the notes again. If the app dies after 3, the draft's chapters read as
+the book's own at the next opening and go by themselves (`reconcileDraft`),
+and the marks are found by their quotes.
+
+### A chapter written back (#1534)
+
+`lib/src/epub/edit/chapter_*.dart`. The chapter is never written again from
+its Markdown: what a page holds and Markdown does not (classes, ids, empty
+elements, styles) would be lost.
+
+- `EpubChapterSource` converts the XHTML as the reader does and traces each
+  block of the Markdown to the stretch of bytes it came from. A block that
+  cannot be traced, or that Markdown does not say whole, is locked with its
+  reason (`ChapterLockReason`).
+- `writeBackChapter` lines the old blocks up with the new ones
+  (`alignBlocks`). A block not touched keeps its bytes. Changed words are
+  patched between the tags; changed formatting has the block's inside written
+  again in the same element; a new block is dressed as those near it; a block
+  taken out leaves its `id`s to the next, so links to it still land.
+- The changes are splices of the original bytes, in its own encoding and line
+  endings. Two that overlap are an error, never merged.
+- **The result is converted again and has to read exactly as what was
+  edited**, and be well-formed; otherwise the block is refused
+  (`ChapterWriteFailure`) with its line. The patch is tried on the source's
+  own text first and, if that does not read back, with the inside of the
+  blocks written anew.
+
+### The zip (#1533)
+
+`lib/src/epub/edit/zip_*.dart` and `epub_edit_save.dart`. The records of the
+other files are copied as the bytes they are, in their order, `mimetype`
+first and stored; only the offsets in the directory change. A zip that is not
+a plain classic one, or that disagrees with itself, is refused before any
+editing (`epubEditRefusalOf`), as are a book with DRM (`rights.xml`, or an
+`encryption.xml` that names more than the two font obfuscations) and one that
+is signed: the signature would break. The copy is read back against the
+original before it is published. A book is never held whole in memory.
+
+Known limits: a book edited on two devices before a sync is a conflict of
+whole files, as any attachment is; chapters are neither added, removed nor
+reordered; footnotes are not added.
+
+Tests: `epub_chapter_*_test.dart` (with random edits of generated chapters),
+`zip_patch_test.dart`, `epub_edit_refusal_test.dart`,
+`epub_edit_session_test.dart`, `epub_draft*_test.dart`,
+`epub_edit_save_test.dart` and `epub_edit_save_hardening_test.dart` (a real
+library), `test/widget/epub_edit_pane_test.dart`,
+`test/widget/epub_review_test.dart`, `test/widget/chapter_guard_paths_test.dart`;
+the speeds in `test/perf/epub_*_perf_test.dart`.
 
 ## Later, maybe
 

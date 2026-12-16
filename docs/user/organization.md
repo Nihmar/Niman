@@ -1056,9 +1056,9 @@ search finds them as it finds any frontmatter field (`rating = 5`).
 
 Nothing is written to a PDF, a picture or a comic, ever — it is never
 reported as saved, because there is nothing of it in the editor to save. An
-EPUB is the exception: its text can be edited (see *Editing a book's text*).
-A picture, a PDF or a book is shown, not edited as a note, so the editor's controls are not offered
-around it: no editor/preview switch, and its ⋮ menu (on a phone) keeps
+EPUB is the exception: [its text can be edited](#editing-a-books-text), and
+the book is written when you save. A picture, a PDF or a book is shown, not
+edited as a note, so the editor's controls are not offered around it: no editor/preview switch, and its ⋮ menu (on a phone) keeps
 the file's own actions — rename, move, delete — without the outline,
 tags, typewriter, **Tidy Markdown**, cheatsheet or history. The palette
 leaves those commands out too.
@@ -1334,7 +1334,8 @@ at the top goes back to the book, at the place you were writing.
   **Shift+Enter** — on a phone **⋮ → Line break in the paragraph** — a
   line break inside it. **Backspace** at the start of a paragraph joins it
   to the one before. The contents and the previous and next chapter are in
-  the editor's ⋮ menu.
+  the editor's ⋮ menu; the contents open as they do in
+  [the reader](#the-contents-of-a-book-or-a-pdf).
 - What cannot be written back faithfully — a table with merged cells, a
   formula, a picture the book does not have — shows in its place, tinted,
   with a lock that says why, and cannot be changed by typing, pasting,
@@ -1352,7 +1353,33 @@ at the top goes back to the book, at the place you were writing.
   rewritten safely, or a book opened from outside any library (**Add to
   library** first).
 
-Saving the changes into the book is the next step of this work.
+### Saving into the book
+
+**Save** opens the review first: every paragraph changed in the whole book,
+as it was and as it will be, with the words that differ marked. Each has an
+**Undo**. Under them it says what else the save does.
+
+- **The book itself is written again.** Only the paragraphs you touched
+  change in it: the rest of the chapter, the styles, the fonts, the pictures
+  and the other files stay as they were, byte by byte. The new book is
+  checked against the old one before it takes its place; if anything is
+  wrong, nothing is changed and your draft stays.
+- **The book as it was goes to the trash**, once for each save, and can be
+  restored from there. With the trash off there is no way back, and the
+  review asks you to say so before it saves.
+- **Your highlights, annotations and links follow the text**, and so does
+  the place you were reading at. Where you changed the words of a highlighted
+  passage, the quote in your note becomes the new words, unless you had
+  edited that quote yourself. A passage you deleted keeps its highlight in
+  the note, and the review lists it: it has no place in the book any more.
+  If a note could not be written, the book says so, with **Try again**.
+- **A paragraph that cannot be written** into the book is shown with the
+  reason and **Go to the paragraph**; the book is saved once it is put
+  right. A chapter cannot be left empty, and a footnote can be neither added
+  nor removed while the text still cites it.
+- **In a library that syncs**, the whole file is sent again. A book edited on
+  two devices before they sync is a conflict between two files, as for any
+  attachment: the two texts are not merged.
 
 ## Converting a book into notes
 
