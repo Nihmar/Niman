@@ -28,6 +28,9 @@ not saved:
 - **A new day starts at** (`journalDayStart`, 0 to 6): for late nights,
   at 4 the journal's "today" stays on the day before until four in the
   morning.
+- **Calendar → Open entries in a new tab** (`journalCalendarNewTab`, off):
+  where an entry opened [from the calendar](#which-tab-an-entry-opens-in)
+  goes when a note is open.
 
 ## Opening the journal
 
@@ -72,6 +75,25 @@ and the date picker follow the same day.
 
 The **+** button on the phone's Files tab starts with *Today's journal
 entry*.
+
+### Which tab an entry opens in
+
+An entry opened from the calendar takes the place of the note in the
+current tab. With **Settings → Journal → Calendar → Open entries in a new
+tab** on, it gets a tab of its own in the focused pane and the note stays
+open in its tab. The setting belongs to the library and travels with it.
+
+- It holds for every calendar — the side panel's, the Journal screen's and
+  the [Home](home.md)'s — and for all they list: a day, **Today**, *On this
+  day*, the weekly review, the latest entries. An entry just made follows it
+  like one that was there.
+- An entry already open is shown in the tab it has, and an empty new tab on
+  screen is filled, whatever the setting says.
+- *Today's entry*, the previous and next entry, and a tap on an event's
+  reminder keep to the current tab: they are not the calendar.
+- A phone has no tabs: an entry opened there always joins the
+  [open notes](platforms.md#open-notes), so the setting changes nothing on
+  it.
 
 ## Streak, on this day and the weekly review
 
