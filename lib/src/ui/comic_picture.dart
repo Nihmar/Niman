@@ -95,27 +95,28 @@ final class _ComicPictureState extends State<ComicPicture> {
       MediaQuery.devicePixelRatioOf(context),
       scale: widget.scale,
     );
-    final picture = Image(
-      key: ValueKey(_attempt),
-      image: image,
-      fit: BoxFit.contain,
-      alignment: widget.alignment,
-      // A deeper decode keeps the frame it has until the sharper one lands.
-      gaplessPlayback: true,
-      frameBuilder: (context, child, frame, synchronous) =>
-          synchronous || frame != null ? child : const SizedBox.expand(),
-      errorBuilder: (context, error, stack) => switch (error) {
-        final OpdsFailure failure => ComicPageFailure(
-          failure: failure,
-          onRetry: () => _retry(image),
-        ),
-        _ => Center(
-          child: Icon(
-            Icons.broken_image_outlined,
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
+    // The whole box from the start: nothing has a size before its first frame.
+    final picture = SizedBox.expand(
+      child: Image(
+        key: ValueKey(_attempt),
+        image: image,
+        fit: BoxFit.contain,
+        alignment: widget.alignment,
+        // A decode at another size keeps the frame it has until it lands.
+        gaplessPlayback: true,
+        errorBuilder: (context, error, stack) => switch (error) {
+          final OpdsFailure failure => ComicPageFailure(
+            failure: failure,
+            onRetry: () => _retry(image),
           ),
-        ),
-      },
+          _ => Center(
+            child: Icon(
+              Icons.broken_image_outlined,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
+        },
+      ),
     );
     final over = widget.layer;
     if (over == null) return picture;

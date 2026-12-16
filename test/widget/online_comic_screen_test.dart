@@ -64,7 +64,11 @@ void main() {
     expect(done(), isTrue, reason: 'never came to be');
   }
 
-  bool pictureShown() => find.byType(RawImage).evaluate().isNotEmpty;
+  /// Whether a page has its picture: the box it goes in is there before.
+  bool pictureShown() => find
+      .byType(RawImage)
+      .evaluate()
+      .any((raw) => (raw.widget as RawImage).image != null);
 
   /// A library with a catalog on a server of pages, and the app under it.
   Future<void> boot(
