@@ -255,6 +255,20 @@ void main() {
       expect(result.retries, isEmpty);
     });
 
+    test('several files made in one place are a report, not a message', () {
+      final report = ConvertReport([
+        (
+          step: _Step('a'),
+          result: const ConvertStepResult(
+            converted: 2,
+            landings: [ConvertLanding('/out', isFolder: true)],
+          ),
+        ),
+      ]);
+      expect(report.isPlainSuccess, isFalse);
+      expect(report.isSilent, isFalse);
+    });
+
     test('nothing made, failed or stopped is silent', () async {
       final a = _Step('a', result: const ConvertStepResult());
       final runner = ConvertRunner([a]);

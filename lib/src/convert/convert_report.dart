@@ -216,7 +216,7 @@ final class ConvertReport {
   /// Whether one file was made and nothing else happened: said with a short
   /// message, not a report.
   bool get isPlainSuccess =>
-      converted > 0 &&
+      converted == 1 &&
       failures.isEmpty &&
       notReachedCount == 0 &&
       end == ConvertRunEnd.finished &&
