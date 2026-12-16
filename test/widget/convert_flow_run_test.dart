@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/convert/convert_sources.dart';
 import 'package:niman/src/export/export_tree_book.dart';
+import 'package:niman/src/export/note_html_source.dart';
+import 'package:niman/src/export/printed_todo_block.dart';
 import 'package:niman/src/export/pdf_printer.dart';
 import 'package:niman/src/export/pdf_webview.dart';
 import 'package:niman/src/ui/convert/convert_flow.dart';
@@ -38,10 +40,14 @@ void main() {
   late Directory library;
   late Directory outside;
   EpubMetadataProblem? problem;
+  PrintedTodoBlocks? handed;
+  List<String> asked = [];
 
   setUp(() async {
     debugSystemWebViewPrints = false;
     problem = null;
+    handed = null;
+    asked = [];
     library = Directory.systemTemp.createTempSync('niman-convert-flow-');
     outside = Directory.systemTemp.createTempSync('niman-convert-out-');
     Directory(p.join(library.path, 'Trips')).createSync();
@@ -81,11 +87,14 @@ void main() {
               isCancelled,
               todoBlocks = const {},
               kanban = false,
-            }) async => (
-              name: 'n.epub',
-              bytes: Uint8List(0),
-              mimeType: 'application/epub+zip',
-            ),
+            }) async {
+              handed = todoBlocks;
+              return (
+                name: 'n.epub',
+                bytes: Uint8List(0),
+                mimeType: 'application/epub+zip',
+              );
+            },
         saveExportFile: ({
           required name,
           required bytes,
@@ -102,7 +111,16 @@ void main() {
       pdfEngineLookup: () async => null,
       epubMetadataProblem: (folder) async => problem,
       linkSource: () => null,
-      todoBlocks: null,
+      todoBlocks: (sources, note) async {
+        asked = sources;
+        return {
+          for (final source in sources)
+            todoBlockKey(source): const PrintedTodoBlock(
+              head: 'Tasks · 1',
+              tasks: [(done: false, text: 'Pay the bill +house')],
+            ),
+        };
+      },
       reveal: (_) {},
       open: (_) {},
       readers: ConvertReaders(
@@ -175,6 +193,29 @@ void main() {
     await tester.tap(key('convert-close'));
     await settle(tester);
     expect(current.running, isFalse);
+  });
+
+  testWidgets("a note's todo fences reach the builder as lists (#1152)", (
+    tester,
+  ) async {
+    await session.createNote(
+      parentPath: '',
+      name: 'plan',
+      content: '# Plan\n\n```todo\nlink: any\n```\n',
+    );
+    await pumpApp(tester, const [(path: 'plan.md', isDir: false)]);
+    await tester.tap(key('start'));
+    await settle(tester);
+    await tester.tap(key('convert-format-note-epub'));
+    await tester.pump();
+    await tester.tap(key('convert-start'));
+    await until(tester, () => handed != null);
+    expect(asked, ['link: any']);
+    final block = handed![todoBlockKey('link: any')]!;
+    expect(block.head, 'Tasks · 1');
+    expect(block.tasks, [(done: false, text: 'Pay the bill +house')]);
+    await until(tester, () => !current.running);
+    await settle(tester);
   });
 
   testWidgets('a note beside its original, in HTML', (tester) async {

@@ -659,6 +659,58 @@ void main() {
     expect(current.running, isFalse);
   });
 
+  testWidgets("the open notes' edits are written before anything is read", (
+    tester,
+  ) async {
+    final writing = Completer<void>();
+    onSave = () => writing.future;
+    final a = _Step('a.md');
+    steps = [a];
+    await pumpApp(tester);
+    await tester.tap(key('start'));
+    await settle(tester);
+    // The editors' edits are still going to disk: nothing asks, nothing reads.
+    expect(key('convert-what'), findsNothing);
+    writing.complete();
+    await settle(tester);
+    expect(key('convert-what'), findsOneWidget);
+    await tester.tap(key('convert-cancel'));
+    await settle(tester);
+  });
+
+  for (final switched in [false, true]) {
+    testWidgets(
+      'a library ${switched ? 'switched' : 'closed'} during the run: the '
+      'report is said, the tree is left alone',
+      (tester) async {
+        final a = _Step(
+          'a.md',
+          result: const ConvertStepResult(
+            converted: 1,
+            failures: [ConvertFailure('b.md', ConvertReason.file)],
+            landings: [ConvertLanding('/lib/Out/a.html')],
+          ),
+        );
+        steps = [a];
+        await pumpApp(tester);
+        await begin(tester);
+        await session.close();
+        if (switched) await session.open('/other', create: false);
+        a.finish();
+        await settle(tester);
+        await settle(tester);
+        expect(tester.takeException(), isNull);
+        expect(key('convert-report'), findsOneWidget);
+        // What was made is in the old library: the new one shows none of it.
+        expect(revealed, isEmpty);
+        expect(opened, isEmpty);
+        await tester.tap(key('convert-close'));
+        await settle(tester);
+        expect(current.running, isFalse);
+      },
+    );
+  }
+
   testWidgets('a dismissed dialog starts nothing', (tester) async {
     final a = _Step('a.md');
     steps = [a];
