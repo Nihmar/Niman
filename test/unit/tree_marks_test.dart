@@ -113,6 +113,22 @@ void main() {
       expect(marks.toList(), ['Zulu/inner.md', 'alpha.md']);
     });
 
+    test(
+      'under the grid only a row that is gone goes, not one folded',
+      () async {
+        marks.addAll(['Zulu/inner.md', 'gone.md']);
+        await marks.dropOutside(<String>{}, session, folded: false);
+        expect(marks.toList(), ['Zulu/inner.md']);
+        // The list on screen again: the folded one goes, unless selecting.
+        marks.dropFolded(<String>{});
+        expect(marks.isEmpty, isTrue);
+
+        marks.start('Zulu/inner.md');
+        marks.dropFolded(<String>{});
+        expect(marks.toList(), ['Zulu/inner.md']);
+      },
+    );
+
     test('lets go of a row that is gone, in both', () async {
       marks.addAll(['alpha.md', 'gone.md']);
       await marks.dropOutside(<String>{}, session);

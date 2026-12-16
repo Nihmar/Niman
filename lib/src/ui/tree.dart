@@ -199,7 +199,13 @@ final class _NoteTreeState extends State<NoteTree> {
     session: () => widget.controller,
     expanded: () => widget.expanded,
     sort: () => widget.sort,
-    dropMarks: () => _marks.dropOutside(widget.expanded, widget.controller),
+    // Folded away is the list's notion: under the grid it is the grid's
+    // marks, in folders the tree does not show, that must not be dropped.
+    dropMarks: () => _marks.dropOutside(
+      widget.expanded,
+      widget.controller,
+      folded: widget.active,
+    ),
     onPageLanded: () => setState(() {}),
   );
 
@@ -594,6 +600,13 @@ final class _NoteTreeState extends State<NoteTree> {
     // Hidden under the grid the pane lets the keyboard go: the rows it
     // would walk are not the ones on screen (#727).
     if (!widget.active && oldWidget.active) _focus.unfocus();
+    // On screen again: the marks the grid made under folded folders go, once
+    // the frame is built (the marks tell the grid and the bars).
+    if (widget.active && !oldWidget.active) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _marks.dropFolded(widget.expanded);
+      });
+    }
   }
 
   @override

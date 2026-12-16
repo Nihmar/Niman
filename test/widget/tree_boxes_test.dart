@@ -206,6 +206,78 @@ void main() {
     await settle(tester);
   }, variant: linux);
 
+  /// The grid on Zulu with Zulu folded in the tree behind it: entered in the
+  /// grid, which opens it in the tree, then folded there.
+  Future<void> gridOnFoldedZulu(WidgetTester tester) async {
+    await session.createNote(parentPath: 'Zulu', name: 'inner');
+    await session.setTreeView(TreeView.grid);
+    session.notify();
+    await settle(tester);
+    await click(tester, key('grid-tile-Zulu'));
+    await session.setTreeView(TreeView.list);
+    session.notify();
+    await settle(tester);
+    await click(
+      tester,
+      find.descendant(
+        of: find
+            .ancestor(of: noteRow('Zulu'), matching: find.byType(InkWell))
+            .first,
+        matching: find.byIcon(Icons.expand_more),
+      ),
+    );
+    await session.setTreeView(TreeView.grid);
+    session.notify();
+    await settle(tester);
+    expect(key('grid-tile-Zulu/inner.md'), findsOne);
+  }
+
+  testWidgets('a mark made in the grid survives the tree behind it, where '
+      'the folder is folded; on the list the folded marks go', (tester) async {
+    await openShell(tester, boxes: true);
+    await gridOnFoldedZulu(tester);
+    await click(tester, key('tile-box-Zulu/inner.md'));
+    expect(find.byIcon(Icons.check_box), findsOne);
+
+    // The index changes — an autosave is enough — and the hidden tree reads.
+    await session.createNote(parentPath: '', name: 'zz');
+    await settle(tester);
+    expect(find.byIcon(Icons.check_box), findsOne);
+
+    // Back on the list, the folded folder has no mark to act on out of sight.
+    await session.setTreeView(TreeView.list);
+    session.notify();
+    await settle(tester);
+    await click(
+      tester,
+      find.descendant(
+        of: find
+            .ancestor(of: noteRow('Zulu'), matching: find.byType(InkWell))
+            .first,
+        matching: find.byIcon(Icons.chevron_right),
+      ),
+    );
+    expect(key('row-box-Zulu/inner.md'), findsOne);
+    expect(find.byIcon(Icons.check_box), findsNothing);
+  }, variant: linux);
+
+  testWidgets('a mark of the selection stays through the same switch', (
+    tester,
+  ) async {
+    await openShell(tester, boxes: false);
+    await gridOnFoldedZulu(tester);
+    await tester.longPress(key('grid-tile-Zulu/inner.md'));
+    await settle(tester);
+    await tester.tap(key('menu-select'));
+    await settle(tester);
+
+    await session.setTreeView(TreeView.list);
+    session.notify();
+    await settle(tester);
+
+    expect(find.text('Selected: 1'), findsOne);
+  }, variant: linux);
+
   testWidgets('a touch device never shows them, whatever the file says', (
     tester,
   ) async {

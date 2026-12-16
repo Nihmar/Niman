@@ -107,15 +107,17 @@ final class TreeMarks extends ChangeNotifier {
   /// per frame.
   ///
   /// A row is folded away when a folder above it is not in [expanded]; one
-  /// that is gone is asked of [session]'s index, whatever page it was in.
-  Future<void> dropOutside(Set<String> expanded, LibrarySession session) async {
+  /// that is gone is asked of [session]'s index, whatever page it was in. In
+  /// the selection a folded row stays marked: the count says so. With
+  /// [folded] false — the grid holds the pane, and the tree under it is not
+  /// the list on screen — only the rows that are gone go.
+  Future<void> dropOutside(
+    Set<String> expanded,
+    LibrarySession session, {
+    bool folded = true,
+  }) async {
     if (_paths.isEmpty) return;
-    var dropped = false;
-    if (!selecting) {
-      final before = _paths.length;
-      _paths.removeWhere((path) => !_isUnderOpenFolders(path, expanded));
-      dropped = _paths.length != before;
-    }
+    var dropped = folded && _dropFolded(expanded);
     if (_paths.isNotEmpty) {
       final gone = await session.tree.missingPaths(_paths.toList());
       final before = _paths.length;
@@ -123,6 +125,20 @@ final class TreeMarks extends ChangeNotifier {
       dropped = dropped || _paths.length != before;
     }
     if (dropped) _changed();
+  }
+
+  /// Lets go of the marks under folders that are not in [expanded], outside
+  /// the selection: the list is on screen again after the grid held the pane,
+  /// and no mark is to be acted on out of sight (#979).
+  void dropFolded(Set<String> expanded) {
+    if (_dropFolded(expanded)) _changed();
+  }
+
+  bool _dropFolded(Set<String> expanded) {
+    if (selecting) return false;
+    final before = _paths.length;
+    _paths.removeWhere((path) => !_isUnderOpenFolders(path, expanded));
+    return _paths.length != before;
   }
 
   /// Tells the listeners, and ends the selection when its last mark went.
