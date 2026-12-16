@@ -1,3 +1,4 @@
+// On a Mac: FSEvents reports the changes, not inotify.
 import 'dart:async';
 import 'dart:io';
 

@@ -1,0 +1,72 @@
+name: mac-suite
+
+# The whole suite on a Mac: every night there is something new on main,
+# before a release (release.yml calls it), and by hand. A pull request runs
+# there only the tests a Mac can answer differently (check.yml).
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_call:
+  workflow_dispatch:
+
+env:
+  FLUTTER_VERSION: '3.47.2'
+
+jobs:
+  # A night after a day without commits has nothing to say. The last green
+  # night is asked for, not the last one: a red one runs again.
+  changed:
+    name: Anything new since the last green night
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    outputs:
+      run: ${{ steps.compare.outputs.run }}
+    steps:
+      - id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          last=
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            last="$(gh run list --workflow mac-suite.yml --branch main \
+              --status success --limit 1 --json headSha --jq '.[].headSha')"
+          fi
+          echo "last green: ${last:-not asked}, now: $GITHUB_SHA"
+          if [ "$last" = "$GITHUB_SHA" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  suite:
+    name: macOS tests (${{ matrix.part }} of 3)
+    needs: changed
+    if: needs.changed.outputs.run == 'true'
+    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      # Five Macs at once is what the repository gets: three leave two for
+      # the pull requests.
+      matrix:
+        part: [1, 2, 3]
+    permissions:
+      contents: read
+    steps:
+      # Actions are pinned to a commit SHA, as in check.yml (issue #393).
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+      # The live OCR case skips here: check.yml builds the engine and runs it
+      # on every pull request.
+      - name: Unit, widget and perf tests
+        run: |
+          files="$(./scripts/ci-tests.sh shard ${{ matrix.part }} 3)"
+          flutter test $files

@@ -1,3 +1,4 @@
+// On a Mac: the library is watched through FSEvents.
 import 'dart:async';
 import 'dart:io';
 

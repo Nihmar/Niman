@@ -472,7 +472,9 @@ cost time (three cores, one queue).
   (`xcodebuild test` for `packages/niman_apple/`, as the Kotlin job runs
   the Android ones), and `app_boot` headless. The read view's goldens get a
   `macos/` set beside `linux/` and `windows/` (CoreText rounds glyphs its
-  own way).
+  own way). Since 2026-12-16 the pull request's Mac runs only the tests it can
+  answer differently, and the whole suite every night and before a release
+  (`mac-suite.yml`, [building](../dev/building.md)): it had grown to 90 minutes.
 - **`release.yml`**: a `macos` job — build, sign, notarise, staple,
   `.dmg` + `.zip` into `github-release`'s files — and an `ios` job that
   builds the `.ipa` and uploads it to TestFlight. New secrets: the
