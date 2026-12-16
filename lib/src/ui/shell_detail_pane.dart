@@ -7,6 +7,7 @@ import 'package:niman/src/annotations/annotation.dart';
 import 'package:niman/src/annotations/annotation_mark_source.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
+import 'package:niman/src/epub/editing/epub_edit_saver.dart';
 import 'package:niman/src/epub/epub_progress.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/ui/attachment_view.dart';
@@ -65,6 +66,8 @@ final class ShellDetailPane extends StatelessWidget {
     this.onEpubTextScale,
     this.onEpubProgressView,
     this.epubFullScreen,
+    this.epubSave,
+    this.externalChanges,
     super.key,
   });
 
@@ -98,6 +101,12 @@ final class ShellDetailPane extends StatelessWidget {
 
   /// Which book or comic is read in full screen (#621).
   final ValueNotifier<BookScreen?>? epubFullScreen;
+
+  /// What the library gives a save of a book's text (#1535).
+  final Future<EpubSaveSeams?> Function()? epubSave;
+
+  /// The files changed from outside the app (#1535).
+  final Stream<Set<String>>? externalChanges;
 
   /// What the open library lends the note (#1257).
   final NoteServices services;
@@ -276,6 +285,9 @@ final class ShellDetailPane extends StatelessWidget {
           ocr: ocr,
           marks: marks,
           fullScreen: epubFullScreen,
+          spellCheck: services.spellCheck,
+          saveSeams: epubSave,
+          fileChanges: externalChanges,
         )
       : _noteView(root, tab);
 

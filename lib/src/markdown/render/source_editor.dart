@@ -611,7 +611,15 @@ final class SourceEditor extends ChangeNotifier {
     final removed = known
         ? (text: '', held: null)
         : removalOf(buffer, start, end, text);
-    final edit = buffer.replaceRange(start, end, text, verbatim: verbatim);
+    final edit = buffer.replaceRange(
+      start,
+      end,
+      text,
+      verbatim: verbatim,
+      changes: known ? changedSpans(start, hunks) : null,
+    );
+    // The note's guard said no: nothing changed, nothing to record.
+    if (edit.refused) return;
     final stored = buffer.length - before + (end - start);
     final next = (caret ?? SelectionModel.at(start + stored)).clampTo(
       buffer.length,
@@ -689,6 +697,7 @@ final class SourceEditor extends ChangeNotifier {
     swallowedBreak: () => controls.suggest.takeSwallowedBreak(),
     tableEnter: () => controls.tableKeys.enter(),
     onPaste: () => actions.onPaste,
+    paragraphKeys: () => behaviour.paragraphKeys,
   );
 
   /// The caret's bracket and its pair, boxed in the lines (#1405).

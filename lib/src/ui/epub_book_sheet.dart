@@ -31,6 +31,9 @@ enum EpubBookAction {
   /// Converts the book into notes (#1138).
   convert(Icons.note_add_outlined, 1),
 
+  /// Edits the book's text (#1535).
+  edit(Icons.edit_outlined, 1),
+
   /// Hands the book to the system's application.
   openOutside(Icons.open_in_new, 1);
 
@@ -51,6 +54,7 @@ enum EpubBookAction {
     EpubBookAction.copyLink => AppStrings.copyPlaceLink,
     EpubBookAction.gather => AppStrings.gatherHighlightsAction,
     EpubBookAction.convert => AppStrings.convertAction,
+    EpubBookAction.edit => AppStrings.epubEditAction,
     EpubBookAction.openOutside => AppStrings.openInDefaultApp,
   };
 }
@@ -61,12 +65,14 @@ enum EpubBookAction {
 /// Every verb in [listed] is shown, and one not in [enabled] is greyed
 /// rather than left out: a book still being read, or a file outside a
 /// library, does not make a row come and go. A pointer's menu grows from
-/// [anchor], the button that opened it.
+/// [anchor], the button that opened it. A greyed verb says why, from
+/// [reasons], under its name and in a tooltip.
 Future<EpubBookAction?> showEpubBookSheet(
   BuildContext context, {
   required String path,
   required Set<EpubBookAction> listed,
   required Set<EpubBookAction> enabled,
+  Map<EpubBookAction, String> reasons = const {},
   Rect? anchor,
 }) {
   return showActionSheet<EpubBookAction>(
@@ -85,14 +91,20 @@ Future<EpubBookAction?> showEpubBookSheet(
         for (final (index, action) in shown.indexed) ...[
           if (index > 0 && shown[index - 1].group != action.group)
             const Divider(height: 1, indent: 16, endIndent: 16),
-          ListTile(
-            key: Key('epub-book-${action.name}'),
-            enabled: enabled.contains(action),
-            leading: Icon(action.icon),
-            title: Text(action.label),
-            onTap: enabled.contains(action)
-                ? () => Navigator.of(context).pop(action)
-                : null,
+          Tooltip(
+            message: enabled.contains(action) ? '' : reasons[action] ?? '',
+            child: ListTile(
+              key: Key('epub-book-${action.name}'),
+              enabled: enabled.contains(action),
+              leading: Icon(action.icon),
+              title: Text(action.label),
+              subtitle: !enabled.contains(action) && reasons[action] != null
+                  ? Text(reasons[action]!)
+                  : null,
+              onTap: enabled.contains(action)
+                  ? () => Navigator.of(context).pop(action)
+                  : null,
+            ),
           ),
         ],
       ];

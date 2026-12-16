@@ -23,6 +23,7 @@ final class SourceEdit {
     this.start = -1,
     this.removedLength = 0,
     this.insertedLength = 0,
+    this.refused = false,
   });
 
   /// The line the edit began on, in the coordinates *before* it was applied.
@@ -49,6 +50,9 @@ final class SourceEdit {
 
   /// How many code units it put in, from [start].
   final int insertedLength;
+
+  /// Whether the buffer's guard refused the edit: nothing was changed.
+  final bool refused;
 
   /// How many lines the document gained: negative when it lost some.
   int get lineDelta => insertedLines - removedLines;

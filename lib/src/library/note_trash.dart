@@ -6,6 +6,7 @@ import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
 import 'package:niman/src/history/note_history.dart';
+import 'package:niman/src/library/file_changed_on_disk.dart';
 import 'package:niman/src/library/note_op_seams.dart';
 import 'package:niman/src/sync/sync_store.dart';
 import 'package:path/path.dart' as p;
@@ -105,19 +106,46 @@ final class NoteTrash {
   /// back to [path], not to a second file) while the trash toggle is on, and
   /// the new bytes are written in place, whole or not at all. The sync sees
   /// one file changed.
-  Future<void> replaceFile(String path, List<int> bytes) {
+  Future<void> replaceFile(String path, List<int> bytes) =>
+      _replace(path, (abs) => writeFileAtomically(File(abs), bytes));
+
+  /// [replaceFile], with the new file already written: [temp] is the whole
+  /// of it, in the same folder as the file at [path] (or as the file a link
+  /// there points to), and takes its place by a flush and a rename. The temp
+  /// is the caller's to delete when this throws.
+  ///
+  /// When [unchanged] is given, the file at [path] must still be the one it
+  /// stamped when the operation gets to run, after the ones queued before
+  /// it, right before the copy to the trash, or [FileChangedOnDisk] is
+  /// thrown and nothing is touched.
+  Future<FileReplacement> replaceFileWith(
+    String path,
+    File temp, {
+    DiskStamp? unchanged,
+  }) =>
+      _replace(path, (abs) => publishTempFile(temp, abs), unchanged: unchanged);
+
+  Future<FileReplacement> _replace(
+    String path,
+    Future<DiskStamp?> Function(String abs) write, {
+    DiskStamp? unchanged,
+  }) {
     return serialize(() async {
       final row = await find(path);
       if (row.isDir) {
         throw ArgumentError('replaceFile was given a folder: "$path"');
       }
       final abs = _abs(path);
+      if (unchanged != null && !await unchanged.matchesAsync(abs)) {
+        throw FileChangedOnDisk(abs);
+      }
       final trashAbs = (await config.config).trashEnabled
           ? await moveIntoTrash(path, isDir: false, copy: true)
           : null;
-      await writeFileAtomically(File(abs), bytes);
+      final stamp = await write(abs);
       hint(path, SyncOpKind.changed);
       await indexer.applyEvents(root, [abs, ?trashAbs]);
+      return (trashed: trashAbs != null, stamp: stamp);
     });
   }
 

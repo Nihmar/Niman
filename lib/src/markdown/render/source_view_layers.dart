@@ -278,7 +278,9 @@ final class SourceViewLayers {
     final marks = layout.marks;
     return SourceLine(
       key: ValueKey<int>(index),
-      fold: inColumn ? SourceFoldMark.none : editor.foldMarkOf(index),
+      fold: inColumn || !editor.behaviour.folding
+          ? SourceFoldMark.none
+          : editor.foldMarkOf(index),
       onFold: () => editor.toggleFold(index),
       onFoldDown: controls.pointer.controlPressed,
       onDiagramDown: controls.pointer.diagramDown,
@@ -340,6 +342,9 @@ final class SourceViewLayers {
       misspelled: marks.misspelledIn(index),
       deadLinks: marks.deadLinksIn(index, styled),
       found: marks.foundIn(index),
+      changed: marks.changedIn(index),
+      lock: marks.lockIn(index),
+      lockFirst: marks.opensLockAt(index),
       scope: marks.scopeIn(index),
       brackets: marks.bracketsIn(index),
       templateProblems: controls.hints.problemsIn(index),

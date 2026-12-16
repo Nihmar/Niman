@@ -456,6 +456,483 @@ final class UkrainianStrings extends Strings {
   String get epubProgressShowChapter => 'Показати поступ у розділі';
   @override
   String get epubMoreTooltip => 'Більше для цієї книги';
+
+  @override
+  String get epubEditAction => 'Редагувати текст';
+
+  @override
+  String get epubEditFromHere => 'Редагувати звідси';
+
+  @override
+  String get epubEditBack => 'Назад до читання';
+
+  @override
+  String get epubEditPreviousChapter => 'Попередній розділ';
+
+  @override
+  String get epubEditNextChapter => 'Наступний розділ';
+
+  @override
+  String get epubEditChecking => 'Перевіряється, чи можна редагувати цю книгу…';
+
+  @override
+  String get epubEditNeedsLibrary =>
+      'Додайте книгу до бібліотеки, щоб її редагувати.';
+
+  @override
+  String get epubEditProtected =>
+      'Ця книга захищена (DRM): її не можна редагувати.';
+
+  @override
+  String get epubEditSigned =>
+      'Цю книгу підписано видавцем: зміна пошкодила б підпис.';
+
+  @override
+  String get epubEditUnsupportedZip =>
+      'Файл цієї книги побудовано так, що його не можна безпечно переписати.';
+
+  @override
+  String get epubEditNotABook => 'Цей файл не є книгою EPUB.';
+
+  @override
+  String get epubEditUnreadable =>
+      'Цю книгу не вдалося прочитати для перевірки.';
+
+  @override
+  String epubEditLocked(String reason) => 'Лише для читання: $reason';
+
+  @override
+  String epubEditChapterLocked(String reason) =>
+      'Цей розділ не можна редагувати: $reason';
+
+  @override
+  String epubEditChanged(int count) => count == 0
+      ? 'Немає змін'
+      : count % 10 == 1 && count % 100 != 11
+      ? 'Змінено: $count абзац'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? 'Змінено: $count абзаци'
+      : 'Змінено: $count абзаців';
+
+  @override
+  String get epubEditDraftKept => 'Чернетку збережено на цьому пристрої';
+
+  @override
+  String epubEditStrip(int count) => count % 10 == 1 && count % 100 != 11
+      ? 'Потрібно зберегти: $count абзац'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? 'Потрібно зберегти: $count абзаци'
+      : 'Потрібно зберегти: $count абзаців';
+
+  @override
+  String get epubEditStripMerged =>
+      'Книга змінилася після того, як ви написали ці зміни. Їх застосовано '
+      'знову там, де текст однаковий.';
+
+  @override
+  String get epubEditContinue => 'Продовжити редагування';
+
+  @override
+  String get epubEditDiscard => 'Скасувати';
+
+  @override
+  String get epubEditDiscardTitle => 'Скасувати зміни?';
+
+  @override
+  String get epubEditDiscardBody =>
+      'Незбережені зміни в цій книзі буде втрачено. Це не можна скасувати.';
+
+  @override
+  String epubEditUnplacedBanner(int count) =>
+      count % 10 == 1 && count % 100 != 11
+      ? 'Не вдалося розмістити у зміненій книзі: $count ваш абзац'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? 'Не вдалося розмістити у зміненій книзі: $count ваші абзаци'
+      : 'Не вдалося розмістити у зміненій книзі: $count ваших абзаців';
+
+  @override
+  String get epubEditShow => 'Показати';
+
+  @override
+  String get epubEditUnplacedTitle => 'Абзаци, які не вдалося розмістити';
+
+  @override
+  String get epubEditUnplacedBody =>
+      'Книга змінилася після того, як ви їх написали. Вони зберігаються тут, '
+      'доки ви не поставите їх на місце або не закриєте.';
+
+  @override
+  String get epubEditCopy => 'Копіювати';
+
+  @override
+  String get epubEditDismiss => 'Закрити';
+
+  @override
+  String get epubEditBookChanged =>
+      'Книга змінилася на диску після відкриття. Її читають знову.';
+
+  @override
+  String get epubEditLoadFailed =>
+      'Цей розділ не вдалося відкрити для редагування.';
+
+  @override
+  String epubEditEditorLabel(String chapter) => 'Редагування: $chapter';
+
+  @override
+  String get epubEditLineBreak => 'Розрив рядка в абзаці';
+
+  @override
+  String get epubEditNewParagraph => 'Новий абзац';
+
+  @override
+  String get epubLockBytes => 'його текст не можна записати назад байт у байт';
+
+  @override
+  String get epubLockNotXml => 'розділ не є правильно сформованим';
+
+  @override
+  String get epubLockNoBody => 'розділ не має основної частини';
+
+  @override
+  String get epubLockNotTraced => 'його місце в книзі не вдалося знайти';
+
+  @override
+  String get epubLockSeveralElements =>
+      'він складається з кількох елементів книги';
+
+  @override
+  String get epubLockMergedCells => 'таблиця з об’єднаними клітинками';
+
+  @override
+  String get epubLockNestedTable => 'таблиця всередині таблиці';
+
+  @override
+  String get epubLockUnevenRows =>
+      'таблиця, рядки якої мають різну кількість клітинок';
+
+  @override
+  String get epubLockSvg => 'векторний малюнок';
+
+  @override
+  String get epubLockFormula => 'формула';
+
+  @override
+  String get epubLockForeign =>
+      'він містить елемент, який текст не може зберегти';
+
+  @override
+  String get epubLockMissingPicture => 'зображення, якого немає в книзі';
+
+  @override
+  String get epubLockCode => 'код';
+
+  @override
+  String get epubLockTerm => 'термін зі списку визначень';
+
+  @override
+  String get epubLockCallout => 'виділений блок або діаграма';
+
+  @override
+  String get epubLockTextAfterList => 'слова після вкладеного списку';
+
+  @override
+  String get epubLockFrontMatter => 'frontmatter';
+
+  @override
+  String get epubLockHtmlBlock => 'блок HTML';
+
+  @override
+  String get epubLockLinkDefinition => 'визначення посилання';
+
+  @override
+  String get epubLockColumns => 'стовпці';
+
+  @override
+  String get epubLockAppBlock => 'блок, який книга не може містити';
+
+  @override
+  String get epubLockContents => 'зміст книги';
+
+  @override
+  String epubFailNotStorable(String what) =>
+      'Книга не може зберегти це: $what.';
+
+  @override
+  String get epubFailNoteAdded =>
+      'Виноску не можна додати: виноски розділу належать книзі.';
+
+  @override
+  String get epubFailNoteStillCited =>
+      'Текст виноски вилучено, хоча розділ досі на неї посилається.';
+
+  @override
+  String get epubFailDanglingNote => 'Є посилання на виноску, якої не існує.';
+
+  @override
+  String get epubFailTableColumns =>
+      'Стовпці таблиці не можна додавати чи вилучати.';
+
+  @override
+  String get epubFailTableAlignment =>
+      'Стовпцям таблиці не можна задати вирівнювання.';
+
+  @override
+  String get epubFailTaskBox =>
+      'Прапорець не можна додати до елемента списку чи зняти з нього.';
+
+  @override
+  String get epubFailKindChange =>
+      'Блок не можна перетворити на блок цього виду.';
+
+  @override
+  String get epubFailNoPlace => 'У розділі немає місця для цього блоку.';
+
+  @override
+  String get epubFailFormatting =>
+      'Форматування цього абзацу не можна змінити.';
+
+  @override
+  String get epubFailRunsMerge =>
+      'Якщо це вилучити, текст з обох боків зіллється в один абзац.';
+
+  @override
+  String get epubFailItemShape =>
+      'Елемент списку або виноска може містити лише один блок.';
+
+  @override
+  String get epubFailEmptyChapter => 'У розділі не лишилося б тексту.';
+
+  @override
+  String get epubFailUnreadable => 'Блок книги не вдалося безпечно прочитати.';
+
+  @override
+  String get epubFailMismatch =>
+      'Розділ не прочитався б назад так, як його написано.';
+
+  @override
+  String get epubFailMalformed => 'Розділ не був би правильно сформованим.';
+
+  @override
+  String get epubEditElsewhere => 'Цю книгу редагують в іншому місці.';
+
+  @override
+  String epubReviewTitleIn(int count, String book) =>
+      count % 10 == 1 && count % 100 != 11
+      ? 'У «$book» змінено: $count абзац'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? 'У «$book» змінено: $count абзаци'
+      : 'У «$book» змінено: $count абзаців';
+
+  @override
+  String get epubReviewWorking => 'Читаються ваші зміни…';
+
+  @override
+  String get epubReviewKindChanged => 'Змінено';
+
+  @override
+  String get epubReviewKindReformatted => 'Змінено форматування';
+
+  @override
+  String get epubReviewKindAdded => 'Додано';
+
+  @override
+  String get epubReviewKindRemoved => 'Вилучено';
+
+  @override
+  String get epubReviewKindMoved => 'Переміщено';
+
+  @override
+  String get epubReviewBefore => 'До';
+
+  @override
+  String get epubReviewAfter => 'Після';
+
+  @override
+  String get epubReviewUndo => 'Скасувати цю зміну';
+
+  @override
+  String epubReviewHintFollow(int count) => count % 10 == 1 && count % 100 != 11
+      ? 'Оновлюється $count позначка у ваших нотатках'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? 'Оновлюються $count позначки у ваших нотатках'
+      : 'Оновлюється $count позначок у ваших нотатках';
+
+  @override
+  String epubReviewHintLost(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count позначка залишається у своїй нотатці, але в книзі для неї вже '
+            'немає місця'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count позначки залишаються у своїх нотатках, але в книзі для них '
+            'вже немає місця'
+      : '$count позначок залишається у своїх нотатках, але в книзі для них '
+            'вже немає місця';
+
+  @override
+  String epubReviewHighlights(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count виділення йде за текстом'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count виділення йдуть за текстом'
+      : '$count виділень іде за текстом';
+
+  @override
+  String epubReviewAnnotations(int count) =>
+      count % 10 == 1 && count % 100 != 11
+      ? '$count анотація йде за текстом'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count анотації йдуть за текстом'
+      : '$count анотацій іде за текстом';
+
+  @override
+  String epubReviewLinks(int count) => count % 10 == 1 && count % 100 != 11
+      ? 'Оновлюється $count посилання на цю книгу'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? 'Оновлюються $count посилання на цю книгу'
+      : 'Оновлюється $count посилань на цю книгу';
+
+  @override
+  String epubReviewLost(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count уривок більше не має місця в книзі. Його виділення '
+            'залишається в нотатці.'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count уривки більше не мають місця в книзі. Їхні виділення '
+            'залишаються в нотатках.'
+      : '$count уривків більше не мають місця в книзі. Їхні виділення '
+            'залишаються в нотатках.';
+
+  @override
+  String epubReviewLostItem(String note, String quote) => '$note: «$quote»';
+
+  @override
+  String epubReviewQuotesKept(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count цитату, яку ви змінили в нотатках, залишено як є.'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count цитати, які ви змінили в нотатках, залишено як є.'
+      : '$count цитат, які ви змінили в нотатках, залишено як є.';
+
+  @override
+  String epubReviewUnread(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count нотатку не вдалося прочитати. Під час збереження буде ще одна '
+            'спроба.'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count нотатки не вдалося прочитати. Під час збереження буде ще одна '
+            'спроба.'
+      : '$count нотаток не вдалося прочитати. Під час збереження буде ще одна '
+            'спроба.';
+
+  @override
+  String get epubReviewTrash =>
+      'Книга в колишньому вигляді потрапляє до кошика, звідки її можна '
+      'відновити.';
+
+  @override
+  String epubReviewSyncSize(String size) =>
+      'Синхронізація знову надішле весь файл ($size).';
+
+  @override
+  String get epubReviewNoTrash =>
+      'Кошик вимкнено: повернутися до книги в колишньому вигляді не вийде.';
+
+  @override
+  String get epubReviewNoTrashConfirm => 'Зберегти без шляху назад';
+
+  @override
+  String get epubReviewCannot => 'Цей абзац не можна записати';
+
+  @override
+  String get epubReviewGoTo => 'Перейти до абзацу';
+
+  @override
+  String get epubReviewSave => 'Зберегти в книзі';
+
+  @override
+  String get epubReviewDiscardAll => 'Скасувати все';
+
+  @override
+  String get epubReviewKeepWriting => 'Писати далі';
+
+  @override
+  String get epubReviewUnplacedNote =>
+      'Не розміщено: залишається у вашій чернетці';
+
+  @override
+  String get epubReviewEmpty => 'Немає чого зберігати.';
+
+  @override
+  String get epubReviewBroken => 'Зміни не вдалося переглянути.';
+
+  @override
+  String get epubReviewBrokenChanged =>
+      'Книга змінилася на диску. Поверніться до редактора: книгу буде '
+      'прочитано знову.';
+
+  @override
+  String get epubSaving => 'Збереження…';
+
+  @override
+  String get epubSaved => 'Збережено в книзі.';
+
+  @override
+  String get epubSaveChanged =>
+      'Книга змінилася на диску, поки ви писали. Ваші зміни застосовано до її '
+      'нового тексту: перегляньте їх і збережіть знову.';
+
+  @override
+  String get epubSaveUnverified =>
+      'Нова книга не збіглася зі старою, тому нічого не змінено.';
+
+  @override
+  String get epubSaveRefused =>
+      'Цю книгу більше не можна редагувати, тому нічого не змінено.';
+
+  @override
+  String get epubSaveUnwritable =>
+      'Книгу не вдалося записати: немає місця або дозволу. Нічого не змінено.';
+
+  @override
+  String get epubSaveStale =>
+      'Текст змінився під час перевірки змін. Перегляньте їх і збережіть '
+      'знову.';
+
+  @override
+  String epubSavedNotesFailed(int count) => count % 10 == 1 && count % 100 != 11
+      ? 'Книгу збережено, але $count нотатку не вдалося оновити.'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? 'Книгу збережено, але $count нотатки не вдалося оновити.'
+      : 'Книгу збережено, але $count нотаток не вдалося оновити.';
+
+  @override
+  String get epubSaveTryAgain => 'Спробувати знову';
+
+  @override
+  String get epubSaveUnexpected =>
+      'Книгу не вдалося зберегти. Нічого не змінено; подробиці в журналі.';
+
   @override
   String get epubShowControlsHint => 'Показати елементи керування';
   @override

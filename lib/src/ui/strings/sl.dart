@@ -461,6 +461,441 @@ final class SlovenianStrings extends Strings {
   String get epubProgressShowChapter => 'Pokaži napredek v poglavju';
   @override
   String get epubMoreTooltip => 'Več za to knjigo';
+
+  @override
+  String get epubEditAction => 'Uredi besedilo';
+
+  @override
+  String get epubEditFromHere => 'Uredi od tu';
+
+  @override
+  String get epubEditBack => 'Nazaj na branje';
+
+  @override
+  String get epubEditPreviousChapter => 'Prejšnje poglavje';
+
+  @override
+  String get epubEditNextChapter => 'Naslednje poglavje';
+
+  @override
+  String get epubEditChecking =>
+      'Preverjanje, ali je to knjigo mogoče urejati…';
+
+  @override
+  String get epubEditNeedsLibrary =>
+      'Dodajte knjigo v knjižnico, da jo boste lahko urejali.';
+
+  @override
+  String get epubEditProtected =>
+      'Ta knjiga je zaščitena (DRM): je ni mogoče urejati.';
+
+  @override
+  String get epubEditSigned =>
+      'To knjigo je podpisal založnik: sprememba bi razbila podpis.';
+
+  @override
+  String get epubEditUnsupportedZip =>
+      'Datoteka te knjige je zgrajena tako, da je ni mogoče varno prepisati.';
+
+  @override
+  String get epubEditNotABook => 'Ta datoteka ni knjiga EPUB.';
+
+  @override
+  String get epubEditUnreadable =>
+      'Te knjige ni bilo mogoče prebrati za preverjanje.';
+
+  @override
+  String epubEditLocked(String reason) => 'Samo za branje: $reason';
+
+  @override
+  String epubEditChapterLocked(String reason) =>
+      'Tega poglavja ni mogoče urejati: $reason';
+
+  @override
+  String epubEditChanged(int count) => count == 0
+      ? 'Brez sprememb'
+      : count % 100 == 1
+      ? '$count spremenjen odstavek'
+      : count % 100 == 2
+      ? '$count spremenjena odstavka'
+      : count % 100 == 3 || count % 100 == 4
+      ? '$count spremenjeni odstavki'
+      : '$count spremenjenih odstavkov';
+
+  @override
+  String get epubEditDraftKept => 'Osnutek je shranjen v tej napravi';
+
+  @override
+  String epubEditStrip(int count) => count % 100 == 1
+      ? 'Za shranjevanje: $count odstavek'
+      : count % 100 == 2
+      ? 'Za shranjevanje: $count odstavka'
+      : count % 100 == 3 || count % 100 == 4
+      ? 'Za shranjevanje: $count odstavki'
+      : 'Za shranjevanje: $count odstavkov';
+
+  @override
+  String get epubEditStripMerged =>
+      'Knjiga se je spremenila, potem ko ste napisali te spremembe. Znova so '
+      'bile uporabljene tam, kjer je besedilo enako.';
+
+  @override
+  String get epubEditContinue => 'Nadaljuj z urejanjem';
+
+  @override
+  String get epubEditDiscard => 'Zavrzi';
+
+  @override
+  String get epubEditDiscardTitle => 'Zavreči spremembe?';
+
+  @override
+  String get epubEditDiscardBody =>
+      'Neshranjene spremembe te knjige bodo izgubljene. Tega ni mogoče '
+      'razveljaviti.';
+
+  @override
+  String epubEditUnplacedBanner(int count) => count % 100 == 1
+      ? 'V spremenjeno knjigo ni bilo mogoče umestiti: $count vaš odstavek'
+      : count % 100 == 2
+      ? 'V spremenjeno knjigo ni bilo mogoče umestiti: $count vaša odstavka'
+      : count % 100 == 3 || count % 100 == 4
+      ? 'V spremenjeno knjigo ni bilo mogoče umestiti: $count vaše odstavke'
+      : 'V spremenjeno knjigo ni bilo mogoče umestiti: $count vaših odstavkov';
+
+  @override
+  String get epubEditShow => 'Prikaži';
+
+  @override
+  String get epubEditUnplacedTitle =>
+      'Odstavki, ki jih ni bilo mogoče umestiti';
+
+  @override
+  String get epubEditUnplacedBody =>
+      'Knjiga se je spremenila, potem ko ste jih napisali. Hranijo se tukaj, '
+      'dokler jih ne postavite na pravo mesto ali jih ne zavrnete.';
+
+  @override
+  String get epubEditCopy => 'Kopiraj';
+
+  @override
+  String get epubEditDismiss => 'Zavrni';
+
+  @override
+  String get epubEditBookChanged =>
+      'Knjiga se je na disku spremenila, odkar je bila odprta. Znova se bere.';
+
+  @override
+  String get epubEditLoadFailed =>
+      'Tega poglavja ni bilo mogoče odpreti za urejanje.';
+
+  @override
+  String epubEditEditorLabel(String chapter) => 'Urejanje: $chapter';
+
+  @override
+  String get epubEditLineBreak => 'Prelom vrstice v odstavku';
+
+  @override
+  String get epubEditNewParagraph => 'Nov odstavek';
+
+  @override
+  String get epubLockBytes =>
+      'njegovega besedila ni mogoče zapisati nazaj bajt za bajtom';
+
+  @override
+  String get epubLockNotXml => 'poglavje ni pravilno oblikovano';
+
+  @override
+  String get epubLockNoBody => 'poglavje nima telesa';
+
+  @override
+  String get epubLockNotTraced =>
+      'njegovega mesta v knjigi ni bilo mogoče najti';
+
+  @override
+  String get epubLockSeveralElements => 'sestavljen je iz več elementov knjige';
+
+  @override
+  String get epubLockMergedCells => 'tabela z združenimi celicami';
+
+  @override
+  String get epubLockNestedTable => 'tabela v tabeli';
+
+  @override
+  String get epubLockUnevenRows =>
+      'tabela, katere vrstice imajo različno število celic';
+
+  @override
+  String get epubLockSvg => 'vektorska risba';
+
+  @override
+  String get epubLockFormula => 'formula';
+
+  @override
+  String get epubLockForeign =>
+      'vsebuje element, ki ga besedilo ne more obdržati';
+
+  @override
+  String get epubLockMissingPicture => 'slika, ki je knjiga nima';
+
+  @override
+  String get epubLockCode => 'koda';
+
+  @override
+  String get epubLockTerm => 'izraz s seznama definicij';
+
+  @override
+  String get epubLockCallout => 'poudarjeno polje ali diagram';
+
+  @override
+  String get epubLockTextAfterList => 'besede za gnezdenim seznamom';
+
+  @override
+  String get epubLockFrontMatter => 'frontmatter';
+
+  @override
+  String get epubLockHtmlBlock => 'blok HTML';
+
+  @override
+  String get epubLockLinkDefinition => 'definicija povezave';
+
+  @override
+  String get epubLockColumns => 'stolpci';
+
+  @override
+  String get epubLockAppBlock => 'blok, ki ga knjiga ne more vsebovati';
+
+  @override
+  String get epubLockContents => 'kazalo knjige';
+
+  @override
+  String epubFailNotStorable(String what) =>
+      'Knjiga tega ne more shraniti: $what.';
+
+  @override
+  String get epubFailNoteAdded =>
+      'Opombe pod črto ni mogoče dodati: opombe pod črto poglavja pripadajo '
+      'knjigi.';
+
+  @override
+  String get epubFailNoteStillCited =>
+      'Besedilo opombe pod črto je bilo odstranjeno, čeprav jo poglavje še '
+      'navaja.';
+
+  @override
+  String get epubFailDanglingNote =>
+      'Obstaja sklic na opombo pod črto, ki ne obstaja.';
+
+  @override
+  String get epubFailTableColumns =>
+      'Stolpcev tabele ni mogoče dodajati ali odstranjevati.';
+
+  @override
+  String get epubFailTableAlignment =>
+      'Stolpcem tabele ni mogoče dodeliti poravnave.';
+
+  @override
+  String get epubFailTaskBox =>
+      'Elementu seznama ni mogoče dodati potrditvenega polja ali ga '
+      'odstraniti.';
+
+  @override
+  String get epubFailKindChange =>
+      'Bloka ni mogoče spremeniti v blok te vrste.';
+
+  @override
+  String get epubFailNoPlace => 'V poglavju ni prostora za ta blok.';
+
+  @override
+  String get epubFailFormatting =>
+      'Oblikovanja tega odstavka ni mogoče spremeniti.';
+
+  @override
+  String get epubFailRunsMerge =>
+      'Z odstranitvijo bi se besedilo na obeh straneh združilo v en odstavek.';
+
+  @override
+  String get epubFailItemShape =>
+      'Element seznama ali opomba pod črto lahko vsebuje samo en blok.';
+
+  @override
+  String get epubFailEmptyChapter => 'V poglavju ne bi ostalo nobeno besedilo.';
+
+  @override
+  String get epubFailUnreadable =>
+      'Bloka knjige ni bilo mogoče varno prebrati.';
+
+  @override
+  String get epubFailMismatch =>
+      'Poglavje se ne bi prebralo nazaj tako, kot je bilo napisano.';
+
+  @override
+  String get epubFailMalformed => 'Poglavje ne bi bilo pravilno oblikovano.';
+
+  @override
+  String get epubEditElsewhere => 'Ta knjiga se ureja na drugem mestu.';
+
+  @override
+  String epubReviewTitleIn(int count, String book) =>
+      'V „$book“ spremenjenih odstavkov: $count';
+
+  @override
+  String get epubReviewWorking => 'Branje vaših sprememb…';
+
+  @override
+  String get epubReviewKindChanged => 'Spremenjeno';
+
+  @override
+  String get epubReviewKindReformatted => 'Oblikovanje spremenjeno';
+
+  @override
+  String get epubReviewKindAdded => 'Dodano';
+
+  @override
+  String get epubReviewKindRemoved => 'Odstranjeno';
+
+  @override
+  String get epubReviewKindMoved => 'Premaknjeno';
+
+  @override
+  String get epubReviewBefore => 'Pred';
+
+  @override
+  String get epubReviewAfter => 'Po';
+
+  @override
+  String get epubReviewUndo => 'Razveljavi to spremembo';
+
+  @override
+  String epubReviewHintFollow(int count) =>
+      'Posodobljenih oznak v vaših zapiskih: $count';
+
+  @override
+  String epubReviewHintLost(int count) =>
+      'Oznake, ki ostanejo v svojih zapiskih brez mesta v knjigi: $count';
+
+  @override
+  String epubReviewHighlights(int count) =>
+      'Poudarki, ki sledijo besedilu: $count';
+
+  @override
+  String epubReviewAnnotations(int count) =>
+      'Opombe, ki sledijo besedilu: $count';
+
+  @override
+  String epubReviewLinks(int count) =>
+      'Posodobljene povezave na to knjigo: $count';
+
+  @override
+  String epubReviewLost(int count) => count % 100 == 1
+      ? '$count odlomek v knjigi nima več mesta. Njegov poudarek ostane v '
+            'zapisku.'
+      : count % 100 == 2
+      ? '$count odlomka v knjigi nimata več mesta. Njuna poudarka ostaneta v '
+            'zapiskih.'
+      : count % 100 == 3 || count % 100 == 4
+      ? '$count odlomki v knjigi nimajo več mesta. Njihovi poudarki ostanejo '
+            'v zapiskih.'
+      : '$count odlomkov v knjigi nima več mesta. Njihovi poudarki ostanejo v '
+            'zapiskih.';
+
+  @override
+  String epubReviewLostItem(String note, String quote) => '$note: „$quote“';
+
+  @override
+  String epubReviewQuotesKept(int count) =>
+      'Citati, ki ste jih spremenili v zapiskih, ostanejo, kot so: $count';
+
+  @override
+  String epubReviewUnread(int count) =>
+      'Zapiski, ki jih ni bilo mogoče prebrati: $count. Ob shranjevanju bo '
+      'poskus ponovljen.';
+
+  @override
+  String get epubReviewTrash =>
+      'Knjiga, kakršna je bila, gre v koš, od koder jo lahko obnovite.';
+
+  @override
+  String epubReviewSyncSize(String size) =>
+      'Sinhronizacija bo znova poslala celotno datoteko ($size).';
+
+  @override
+  String get epubReviewNoTrash =>
+      'Koš je izklopljen: poti nazaj do knjige, kakršna je bila, ni.';
+
+  @override
+  String get epubReviewNoTrashConfirm => 'Shrani brez poti nazaj';
+
+  @override
+  String get epubReviewCannot => 'Tega odstavka ni mogoče zapisati';
+
+  @override
+  String get epubReviewGoTo => 'Pojdi na odstavek';
+
+  @override
+  String get epubReviewSave => 'Shrani v knjigo';
+
+  @override
+  String get epubReviewDiscardAll => 'Zavrzi vse';
+
+  @override
+  String get epubReviewKeepWriting => 'Nadaljuj s pisanjem';
+
+  @override
+  String get epubReviewUnplacedNote => 'Ni umeščeno: ostane v vašem osnutku';
+
+  @override
+  String get epubReviewEmpty => 'Ni ničesar za shraniti.';
+
+  @override
+  String get epubReviewBroken => 'Sprememb ni bilo mogoče pregledati.';
+
+  @override
+  String get epubReviewBrokenChanged =>
+      'Knjiga se je na disku spremenila. Vrnite se v urejevalnik: knjiga se '
+      'bo znova prebrala.';
+
+  @override
+  String get epubSaving => 'Shranjevanje…';
+
+  @override
+  String get epubSaved => 'Shranjeno v knjigo.';
+
+  @override
+  String get epubSaveChanged =>
+      'Knjiga se je na disku spremenila, medtem ko ste pisali. Vaše spremembe '
+      'so bile uporabljene za njeno novo besedilo: preglejte jih in znova '
+      'shranite.';
+
+  @override
+  String get epubSaveUnverified =>
+      'Nova knjiga se ni ujemala s staro, zato ni bilo nič spremenjeno.';
+
+  @override
+  String get epubSaveRefused =>
+      'Te knjige ni več mogoče urejati, zato ni bilo nič spremenjeno.';
+
+  @override
+  String get epubSaveUnwritable =>
+      'Knjige ni bilo mogoče zapisati: ni prostora ali dovoljenja. Nič ni '
+      'bilo spremenjeno.';
+
+  @override
+  String get epubSaveStale =>
+      'Besedilo se je spremenilo med preverjanjem sprememb. Preglejte jih in '
+      'znova shranite.';
+
+  @override
+  String epubSavedNotesFailed(int count) =>
+      'Knjiga je shranjena, vendar zapiskov ni bilo mogoče posodobiti: $count.';
+
+  @override
+  String get epubSaveTryAgain => 'Poskusi znova';
+
+  @override
+  String get epubSaveUnexpected =>
+      'Knjige ni bilo mogoče shraniti. Nič ni bilo spremenjeno; podrobnosti '
+      'so v dnevniku.';
+
   @override
   String get epubShowControlsHint => 'Pokaži kontrole';
   @override
