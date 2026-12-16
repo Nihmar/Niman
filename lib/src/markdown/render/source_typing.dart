@@ -123,6 +123,19 @@ final class SourceTyping {
         _replace(start, end, text, alone: true);
         return true;
       }
+      // The soft keyboard's delete, at the start of a paragraph: the join
+      // Backspace makes (`deleteBackward`), not one of its two breaks.
+      final caret = _selection();
+      if (inserted.isEmpty &&
+          end - start == 1 &&
+          caret.isCollapsed &&
+          caret.extent == end) {
+        final join = paragraphJoin(_buffer(), end);
+        if (join != null) {
+          _replace(join.$1, join.$2, '');
+          return true;
+        }
+      }
       return false;
     }
     if (inserted.isEmpty) {

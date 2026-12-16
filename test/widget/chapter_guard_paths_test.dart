@@ -117,6 +117,25 @@ void main() {
     expect(tester.testTextInput.editingState?['text'], _text);
   });
 
+  testWidgets("a soft keyboard's delete at a paragraph's start joins it", (
+    tester,
+  ) async {
+    final state = await pumpIt(tester);
+    buffer.guard = null;
+    state.editor.placeCaret(lockedStart());
+    await tester.pump();
+    tester.testTextInput.updateEditingValue(
+      TextEditingValue(
+        text: _text.replaceFirst('one.\n\n', 'one.\n'),
+        selection: TextSelection.collapsed(offset: lockedStart() - 1),
+      ),
+    );
+    await tester.pump();
+    expect(buffer.text, 'Free one.A formula stays.\n\nFree two.\n');
+    expect(state.editor.selection.extent, 'Free one.'.length);
+    expect(tester.testTextInput.editingState?['text'], buffer.text);
+  });
+
   testWidgets('typing in a free line is made', (tester) async {
     final state = await pumpIt(tester);
     state.editor.placeCaret(4);
