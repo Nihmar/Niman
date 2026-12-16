@@ -1,6 +1,7 @@
 // #697: a full scan holds the indexer's lock a directory at a time, so a
 // note made, deleted or renamed during it is written at once — and the
 // scan, whose listings may be older than that write, leaves it as written.
+// On a Mac: the scan lists its own file system.
 import 'dart:io';
 
 import 'package:drift/native.dart';

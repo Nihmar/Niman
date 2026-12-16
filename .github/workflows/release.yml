@@ -351,9 +351,18 @@ jobs:
             dist/niman-*-macos.dmg
             dist/niman-*-macos.zip
 
+  # Pull requests run only part of the suite on a Mac (check.yml): nothing is
+  # published until all of it passed there.
+  mac-suite:
+    name: The suite on a Mac
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/mac-suite.yml
+
   github-release:
     name: Publish GitHub Release
-    needs: [android, linux, windows, macos]
+    needs: [android, linux, windows, macos, mac-suite]
     runs-on: ubuntu-latest
     # Write is needed to create the release and upload its assets; it is the
     # only job that gets it (issue #393).

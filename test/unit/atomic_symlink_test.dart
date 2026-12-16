@@ -1,6 +1,7 @@
 // A note that is a symbolic link is written through it (#1368): the atomic
 // rename used to replace the link with a regular file, so the link's target
 // was never updated and the link was gone.
+// On a Mac: the links are its own file system's.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';

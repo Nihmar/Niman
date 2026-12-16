@@ -1,3 +1,4 @@
+// On a Mac: the lock is its own file system's.
 import 'dart:io';
 import 'dart:isolate';
 
