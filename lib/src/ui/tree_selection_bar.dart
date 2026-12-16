@@ -44,13 +44,9 @@ final class TreeSelectionBar extends StatefulWidget {
   final Future<Note?> Function(String path) find;
 
   /// Carries out an action on the marked rows, a dialog of it growing from
-  /// the anchor.
-  final Future<void> Function(
-    BuildContext context,
-    MarkedAction action,
-    Rect anchor,
-  )
-  onAction;
+  /// the anchor. It runs on the shell's context, not the bar's: the bar goes
+  /// when the last marked row leaves the index, before the action is done.
+  final Future<void> Function(MarkedAction action, Rect anchor) onAction;
 
   /// Where the bar is.
   final TreeSelectionBarShape shape;
@@ -129,15 +125,11 @@ final class _TreeSelectionBarState extends State<TreeSelectionBar> {
     });
   }
 
-  Future<void> _act(BuildContext context, MarkedAction action) async {
+  Future<void> _act(MarkedAction action) async {
     if (_busy) return;
     setState(() => _busy = true);
     try {
-      await widget.onAction(
-        context,
-        action,
-        menuAnchorOf(this.context) ?? Rect.zero,
-      );
+      await widget.onAction(action, menuAnchorOf(context) ?? Rect.zero);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -185,7 +177,7 @@ final class _TreeSelectionBarState extends State<TreeSelectionBar> {
       child: InkWell(
         key: Key('selection-bar-${entry.action.name}'),
         onTap: entry.enabled && !_busy
-            ? () => unawaited(_act(context, entry.action))
+            ? () => unawaited(_act(entry.action))
             : null,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -260,7 +252,7 @@ final class _TreeSelectionBarState extends State<TreeSelectionBar> {
       icon: Icon(entry.icon),
       color: _ink(context, entry),
       onPressed: entry.enabled && !_busy
-          ? () => unawaited(_act(context, entry.action))
+          ? () => unawaited(_act(entry.action))
           : null,
     );
     return widget.withCount ? button : Expanded(child: button);

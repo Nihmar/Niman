@@ -2,6 +2,8 @@
 // row menu's Select starts it, a tap marks, the bars take the places of the
 // app bar and the bottom navigation (the footer, on a tablet) at their
 // heights, Back leaves it, and its actions go through the desktop menu's.
+import 'dart:async';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -414,6 +416,62 @@ void main() {
       expect(await session.find('Zulu/alpha.md'), isNotNull);
       expect(await session.find('Zulu/bravo.md'), isNotNull);
       expect(key('selection-count'), findsNothing);
+    });
+
+    testWidgets('a delete still reports after the last row left the index and '
+        'the bar with it: the Undo is there', (tester) async {
+      final held = {
+        'alpha.md': Completer<void>(),
+        'bravo.md': Completer<void>(),
+      };
+      session.deletesHeldAfter.addAll(held);
+      await openShell(tester, _phone);
+      await startOn(tester, 'alpha.md');
+      await tapRow(tester, 'bravo.md');
+
+      await tester.tap(key('selection-bar-delete'));
+      await settle(tester);
+      held['alpha.md']!.complete();
+      await settle(tester);
+      held['bravo.md']!.complete();
+      // Not yet: the index lost both rows, the selection and its bar went,
+      // and the delete is still in flight.
+      await tester.pump();
+      expect(key('selection-bar'), findsNothing);
+      await tester.pump(const Duration(milliseconds: 500));
+
+      expect(find.text('Undo'), findsOne);
+      await tester.tap(find.text('Undo'));
+      await settle(tester);
+      expect(noteRow('alpha.md'), findsOne);
+      expect(noteRow('bravo.md'), findsOne);
+    });
+
+    testWidgets('a move still reports after the bar went with the last row', (
+      tester,
+    ) async {
+      final held = {
+        'alpha.md': Completer<void>(),
+        'bravo.md': Completer<void>(),
+      };
+      session.movesHeldAfter.addAll(held);
+      await openShell(tester, _phone);
+      await startOn(tester, 'alpha.md');
+      await tapRow(tester, 'bravo.md');
+      await tester.tap(key('selection-bar-move'));
+      await settle(tester);
+      await tester.tap(find.text('Zulu').last);
+      await settle(tester);
+      await tester.tap(find.widgetWithText(FilledButton, 'Move'));
+      await settle(tester);
+      held['alpha.md']!.complete();
+      await settle(tester);
+      held['bravo.md']!.complete();
+      await tester.pump();
+      expect(key('selection-bar'), findsNothing);
+      await tester.pump(const Duration(milliseconds: 500));
+
+      expect(find.textContaining('Moved'), findsOne);
     });
 
     testWidgets('a marked row that is gone is let go of, the last one ends '

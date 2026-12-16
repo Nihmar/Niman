@@ -23,6 +23,8 @@ final class TreeSelectionFlow {
     required this.actions,
     required this.nav,
     required this.selection,
+    required this.context,
+    required this.mounted,
   });
 
   /// The rows marked, and whether the selection is on.
@@ -36,6 +38,15 @@ final class TreeSelectionFlow {
 
   /// The shell's selected note: one opened ends it.
   final ShellSelection selection;
+
+  /// The shell's context, which an action runs on: the bar's own goes with
+  /// the selection the moment the last marked row leaves the index, and an
+  /// action still under way — a delete's Undo, a move's report — must reach
+  /// its snack bar and its dialogs.
+  final BuildContext Function() context;
+
+  /// Whether the shell is still on screen.
+  final bool Function() mounted;
 
   /// Starts listening to what ends the selection.
   void attach() {
@@ -123,15 +134,11 @@ final class TreeSelectionFlow {
   /// Carries out [action] on the marked rows, a dialog of it growing from
   /// [anchor]. The selection ends when it was carried out and stays when the
   /// user turned back.
-  Future<void> run(
-    BuildContext context,
-    MarkedAction action,
-    Rect anchor,
-  ) async {
+  Future<void> run(MarkedAction action, Rect anchor) async {
     final paths = marks.toList();
     if (paths.isEmpty) return;
     final facts = await actions.batch.facts(paths);
-    if (!context.mounted) return;
-    await actions.run(context, action, paths, facts, anchor);
+    if (!mounted()) return;
+    await actions.run(context(), action, paths, facts, anchor);
   }
 }

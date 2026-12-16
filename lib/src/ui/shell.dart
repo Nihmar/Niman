@@ -656,6 +656,8 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     actions: _markedActions,
     nav: _nav,
     selection: _selection,
+    context: () => context,
+    mounted: () => mounted,
   );
 
   /// The tree's and the grid's menus: a row's, the empty space's, and the
