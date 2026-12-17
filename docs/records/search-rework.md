@@ -763,7 +763,8 @@ what was measured (2026-12-14, a Windows desktop, the JIT of `flutter test`).
   (`shelfOf`: the `.pdf` and `.epub` rows of `notes`) before each file, at most
   once in two seconds and at most once in ten times what the last comparison
   cost. A move is a path that vanished and a new one with the same size, time
-  and name; its rows are kept.
+  and name; its rows are kept. The listing goes through a partial index of its
+  own (see the first review, below).
 
 **What the reviews of #1508 and #1537 found, and where it is held here.**
 
@@ -771,7 +772,7 @@ what was measured (2026-12-14, a Windows desktop, the JIT of `flutter test`).
 |---|---|---|
 | A page of work read, then written after the state changed under it | `BookStore.write` checks that the row is still waiting, with the size and time the read began at, in the transaction that writes | `book_store_test` (changed meanwhile, read twice, forgotten), `book_queue_test` (changes during its read) |
 | State changed in several statements | `write`, `settle` and `reconcile` are each one transaction, parts and row together | `book_store_test` (killed in the middle; a read again killed keeps the parts it had) |
-| One unreadable file making every open redo the pass | a failed file is a state of its row with its size and time: not tried until the file changes; a busy file waits a minute and records nothing | `book_queue_test` (never retried, three opens) |
+| One unreadable file making every open redo the pass | a failed file is a state of its row with its size and time: not tried until the file changes; a busy file records nothing, waits a minute and then twice as long each time, to an hour | `book_queue_test` (never retried, three opens) |
 | A pass of one library running on another opened meanwhile | each library has a queue, a connection and a progress of its own, and a switch or a close ends them one after the other | `library_books_test` (each library its own reading, a switch turned off and on at once) |
 | A shared progress callback | none: `BookQueue.progress` is its own notifier, not the indexer's `onProgress` | `book_queue_test` (two libraries) |
 | A tap that waits on a slow read | a tap uses the passage already read, else the word typed; the places are read when the row is built | `search_screen_books_test` (a tap does not wait) |
@@ -830,6 +831,67 @@ EPUBs among them) takes 0.3–0.4 s and the first comparison with the rows 0.14�
 s; the queue does it before a file at most once in ten times what the last one
 cost, so a library of that size spends one tenth of its idle time on it while
 notes are being saved, and none while nothing changes.
+
+**The first review (2026-12-17).** Ten findings, each with the test that
+fails without its fix (checked by undoing the fix):
+
+1. *A fallback is not an off.* `LibraryConfigStore.readChecked` says when the
+   defaults stood in for a missing, unreadable or invalid `settings.json`, and
+   the switch is a `BooksSwitch`: `on`, `off`, or `held` (not known: stop and
+   keep the file). Only a valid file that reads off, or an edit that sets the
+   switch itself, deletes; a repo that was let go of no longer moves the
+   notifiers the next library shares; and after a fallback an edit of another
+   setting — which writes the defaults over the file — leaves the switch held
+   (`search_books_setting_test`). The file written over an unreadable one says
+   `searchBooks: false` for good, so the next open reads off: that is the
+   existing overwrite of an invalid settings file, which this does not change.
+2. *Faults of a PDF.* pdfium reports every open error as a `PdfException`; only
+   the codes for format, password and security are unreadable (`pdfFault`); the
+   file error, an unnamed one and a failed start are busy. An EPUB's isolate
+   that cannot start or ran out of memory is busy, what the zip's parse refuses
+   is unreadable (`book_reader_test`, with a real garbage file reading as the
+   format code).
+3. *The queue's timer.* One timer is set when the loop ends, for the next
+   comparison or the end of a busy file's wait, and a change that arrives as
+   the loop ends is seen by it. A busy file waits a minute, then twice as long
+   each time, to an hour; what the index says changed or moved is tried at
+   once (`book_queue_test`, with the timers and the clock held: no test waits
+   for a time to pass).
+4. *One place for the row and the tap*: the places of a book come with
+   `BookHit.place` first, in every order (`book_search_test`, a page that is the
+   better match and a page that is first).
+5. *Not done here*: a second hit in a book already open (the panes' find), by
+   the coordinator's branch.
+6. *The EPUBs' rows* (`EpubTexts`): two conversions at a time, none for a query
+   that has gone, one for a book whoever asks, and the parts of the last books
+   kept up to 48 MB by path, size and time; a book that was read again is
+   forgotten by its path and no other (`epub_texts_test`, `book_search_test`,
+   `search_screen_books_test`).
+7. *The shelf's index*: `notes_books`, a partial index on the PDFs and EPUBs
+   made by the library's upkeep and, for whoever asks first, by the first
+   listing, which waits for it; no schema bump. The statement names it
+   (`INDEXED BY`): without statistics the planner chose `notes_created`'s
+   equality on `is_dir` over it (`book_shelf_test`, with the query plan).
+8. *`languagesChanged` after `useLanguages`.* The order is not observable by a
+   test: the queue waits two seconds before comparing, so the session test
+   (`library_session_books_test`) passes with either order.
+9. *A leftover file* is deleted when the switch reads off and nothing is
+   reading (`book_reading_test`).
+10. *A failed open of the search* is not kept for the session and leaves no
+    listener (`book_reading_test`).
+
+*Measured for 6* (`test/perf/book_places_perf_test.dart`, eight EPUBs of 500
+chapters never opened, a word typed in four letters 150 ms apart, every row of
+every query built as the screen builds them): before, **32 conversions and 3.8
+s** until the last row was read; after, **8 conversions (one a book) and 2.1
+s**. The typing is the same; the 24 conversions saved are what the
+superseded queries' rows asked for.
+
+*Measured for 7* (`book_read_perf_test`, one million notes, 3 000 books among
+them): listing the shelf was a walk of the table, **254 ms**; through the
+partial index it is **15 ms** (plan: `SCAN notes USING INDEX notes_books`), the
+index costs 225 ms once, and the comparison of the queue (listing and
+comparing) **20 ms** where it was 270–420 ms.
 
 **Not measured, not tried.**
 

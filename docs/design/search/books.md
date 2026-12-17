@@ -43,11 +43,15 @@ what the excerpt shows, by one function.
 
 **As built:** the EPUB is read with its pictures left in the zip (`readEpub(…, pictures: false)`, never cached), or from the reader's
 cache when the book was opened; a chapter's paragraphs are `buildBookText`'s, the text the reader's find searches. The columns are made
-on an isolate in chunks of 24 pages. A read that cannot be completed *now* (the file changed, a view holds it, the queue stops) records
-nothing and is tried again after a minute; one that cannot be completed *ever* (damaged, protected) is `failed`. Windows' file holds
+on an isolate in chunks of 24 pages. A read that cannot be completed *now* (the file changed, a view holds it, the queue stops, a file
+another program holds or a cloud has not brought, pdfium that cannot start) records nothing and is tried again after a minute and then
+after twice as long each time, to an hour, by a timer the loop sets as it ends; one that cannot be completed *ever* (a format pdfium does
+not know, a password, a security handler, a zip that is not a book) is `failed`. Windows' file holds
 (`FileHolds`) make the read let the PDF go when a rename, move or delete of it is asked. The queue compares its rows with the index at
-most once in two seconds and ten times what the last comparison cost. Progress is "Books read: 12 / 240" and the count of those that could
-not be read. The switch is also off while Search itself is (Features).
+most once in two seconds and ten times what the last comparison cost, listing the shelf through the partial index `notes_books` (made by
+the library's upkeep or by the first listing, before the first comparison; 15 ms at a million notes where the scan was 254 ms). Progress is "Books read: 12 / 240" and the count of those that could
+not be read. The switch is `on`, `off` or `held`: a settings file that cannot be read, or Search switched off in Features, holds the
+reading and keeps its file; only a file that was read and says off, or an edit that sets it off, deletes it.
 
 ## What the search shows
 
@@ -59,7 +63,9 @@ stay the notes'. Sort applies inside the group. The passage is read from the fil
 from its page), never kept in the index.
 A tap opens the reader at `place` with the find bar open on the words (#1498 / #1472), the first hit at or after the place current.
 
-**As built:** the first page is 30 books. The word the bar opens on is the first one marked in the best passage, as the book writes it;
+**As built:** the first page is 30 books. The row and the tap open the same place in every order. The passages of EPUB rows come from
+conversions made two at a time, never for a query that has gone, once for a book, and kept (48 MB, by path, size and time); a book the
+queue wrote again is forgotten by its path alone. The word the bar opens on is the first one marked in the best passage, as the book writes it;
 a tap never waits for the passage. The PDF's find starts at the hit's page (pdfrx's `startPageNumber`), the EPUB's from the line the view
 is at. `type:` is not in the grammar yet; when it is, it is a filter a file cannot answer too.
 
