@@ -112,7 +112,11 @@ void main() {
         ),
       );
       final state = tester.state<EpubPaneState>(find.byType(EpubPane));
-      for (var i = 0; i < 250 && state.document == null && !state.failed; i++) {
+      // Read, and checked whether it can be edited: a selection's menu says
+      // so (#1535).
+      while (!state.failed &&
+          (state.document == null ||
+              state.edit.command.reason == AppStrings.epubEditChecking)) {
         await Future<void>.delayed(const Duration(milliseconds: 20));
       }
     });
@@ -163,6 +167,7 @@ void main() {
       AppStrings.readAloudFromHere,
       AppStrings.annotateAction,
       AppStrings.copyPlaceLink,
+      AppStrings.epubEditFromHere,
     ]);
     await tester.pumpWidget(const SizedBox());
   });
