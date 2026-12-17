@@ -19,6 +19,7 @@ import 'package:niman/src/search/books/epub_parts.dart';
 import 'package:niman/src/search/books/pdf_parts.dart';
 import 'package:niman/src/search/tokens/stem_language.dart';
 import 'package:path/path.dart' as p;
+import 'package:pdfrx/pdfrx.dart' show PdfException, PdfPasswordException;
 
 /// A file that cannot be read now but may be later: nothing is recorded.
 final class BookBusy implements Exception {
@@ -44,6 +45,45 @@ final class BookUnreadable implements Exception {
   @override
   String toString() => 'BookUnreadable($why)';
 }
+
+/// pdfium's error codes (`FPDF_ERR_*`) for a file that cannot be read at all:
+/// a format it does not know, a password, a security handler it lacks.
+const Set<int> _pdfUnreadableCodes = {3, 4, 5};
+
+/// What a failure of pdfium or of the read of a PDF says of the file.
+///
+/// pdfium reports every open error as a [PdfException]; only its code says
+/// which. A damaged, protected or not-a-PDF file is unreadable, and stays
+/// recorded as such until it changes. The file error (a file another program
+/// holds, one a cloud has not brought here yet), an error the code does not
+/// name and any other failure — pdfium that cannot start, an isolate that
+/// cannot be spawned — say nothing of the file: it is busy, and is tried
+/// again.
+Exception pdfFault(Object error) => switch (error) {
+  final BookBusy busy => busy,
+  final BookUnreadable bad => bad,
+  PdfPasswordException() => BookUnreadable('$error'),
+  PdfException(:final errorCode?)
+      when _pdfUnreadableCodes.contains(errorCode) =>
+    BookUnreadable('$error'),
+  _ => BookBusy('$error'),
+};
+
+/// What a failure of the read of an EPUB says of the book.
+///
+/// A file that cannot be opened, an isolate that cannot be started and one
+/// that ran out of memory say nothing of the book: it is busy. What the
+/// parse of the zip and its XML refuses — not a book, protected, a broken
+/// archive — is the book's own, and is unreadable.
+Exception epubFault(Object error) => switch (error) {
+  final BookBusy busy => busy,
+  final BookUnreadable bad => bad,
+  FileSystemException() ||
+  IsolateSpawnException() ||
+  RemoteError() ||
+  OutOfMemoryError() => BookBusy('$error'),
+  _ => BookUnreadable('$error'),
+};
 
 /// How many pages of a PDF are made into columns at a time, on an isolate.
 const int pdfChunkPages = 24;
@@ -140,10 +180,8 @@ final class BookReader {
         language: read.language,
         signature: BookStore.expectedStems(read.language, library),
       );
-    } on FileSystemException catch (e) {
-      throw BookBusy(e.message);
     } on Object catch (e) {
-      throw BookUnreadable('$e');
+      throw epubFault(e);
     }
   }
 
@@ -155,10 +193,8 @@ final class BookReader {
     final PdfTexts texts;
     try {
       texts = await PdfTexts.open(abs, start: startPdfium);
-    } on FileSystemException catch (e) {
-      throw BookBusy(e.message);
     } on Object catch (e) {
-      throw BookUnreadable('$e');
+      throw pdfFault(e);
     }
     final rows = <BookPartRow>[];
     try {
@@ -181,7 +217,7 @@ final class BookReader {
     } on BookBusy {
       rethrow;
     } on Object catch (e) {
-      throw BookUnreadable('$e');
+      throw pdfFault(e);
     } finally {
       await texts.close();
     }
