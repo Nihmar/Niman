@@ -113,6 +113,7 @@ final class LibraryIndexFiles {
       await db.ensurePinnedIndex();
       await db.ensureTagCounts();
       await db.ensureStemTrigrams();
+      await db.ensureShelfIndex();
       _log.debug(
         'notes_recent, tag counts and name trigrams ready in '
         '${clock.elapsedMilliseconds} ms',

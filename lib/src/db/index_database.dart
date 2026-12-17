@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:drift/drift.dart';
 import 'package:niman/src/db/notes_fts.dart';
 import 'package:niman/src/db/stem_state.dart';
@@ -417,6 +419,43 @@ class IndexDatabase extends _$IndexDatabase {
   static const String _createPinnedIndex =
       'CREATE INDEX IF NOT EXISTS notes_pinned ON notes (path) '
       'WHERE pinned = 1';
+
+  /// The PDFs and EPUBs by path: a partial index, one entry for each of them
+  /// and none for the notes, so listing the shelf (#1510) walks the few
+  /// thousand entries it names and not every row of the table (0.3-0.4 s at a
+  /// million notes). The `WHERE` is the one `shelfOf` asks, written the same,
+  /// for the planner to prove the index serves the query.
+  static const String createShelfIndex =
+      'CREATE INDEX IF NOT EXISTS notes_books ON notes '
+      '(path) WHERE $shelfCondition';
+
+  /// What makes a row of `notes` a book of the shelf.
+  static const String shelfCondition =
+      "is_dir = 0 AND (lower(substr(name, -4)) = '.pdf' "
+      "OR lower(substr(name, -5)) = '.epub')";
+
+  Future<void>? _shelfIndex;
+
+  /// Builds the `notes_books` index on a file from before it, the way
+  /// [ensureRecentIndex] does and for the same reason: not a schema bump.
+  /// Built once for this connection, whoever asks first: the library's
+  /// upkeep after it opens, or the books' first comparison, which does not
+  /// run before it. Until it exists the shelf is listed by reading the table,
+  /// which still answers.
+  Future<void> ensureShelfIndex() {
+    final made = _shelfIndex ??= customStatement(createShelfIndex);
+    // An index that could not be made is not kept as made: the next ask tries
+    // again.
+    unawaited(
+      made.then<void>(
+        (_) {},
+        onError: (Object _) {
+          if (identical(_shelfIndex, made)) _shelfIndex = null;
+        },
+      ),
+    );
+    return made;
+  }
 
   /// Builds the `notes_recent` index the Home's recently modified tile
   /// (#535) walks, when this file lacks it; nothing when it has it.

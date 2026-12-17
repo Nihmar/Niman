@@ -5,19 +5,34 @@
 /// rows. Nothing is read from disk here.
 library;
 
-import 'package:drift/drift.dart' show DatabaseConnectionUser;
+import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/search/books/book_store.dart';
+
+/// The statement that lists the shelf through its partial index, named: with
+/// no statistics the planner prefers `notes_created`'s equality on `is_dir`, a
+/// walk of every file of the table, to a scan of an index that holds only the
+/// books. Fails if the index is not there.
+const String shelfSql =
+    'SELECT path, size, modified, created FROM notes '
+    'INDEXED BY notes_books WHERE ${IndexDatabase.shelfCondition}';
+
+/// The same list read from the table, for an index that could not be made.
+const String shelfScanSql =
+    'SELECT path, size, modified, created FROM notes '
+    'WHERE ${IndexDatabase.shelfCondition}';
 
 /// The files of the shelf, as the index has them: path, size, and the seconds
 /// they were changed and created at.
-Future<List<ShelfFile>> shelfOf(DatabaseConnectionUser index) async {
-  final rows = await index
-      .customSelect(
-        'SELECT path, size, modified, created FROM notes WHERE is_dir = 0 '
-        "AND (lower(substr(name, -4)) = '.pdf' "
-        "OR lower(substr(name, -5)) = '.epub')",
-      )
-      .get();
+Future<List<ShelfFile>> shelfOf(IndexDatabase index) async {
+  // The partial index first: the comparison never runs before it is there.
+  var sql = shelfSql;
+  try {
+    await index.ensureShelfIndex();
+  } on Object {
+    // Answered all the same, by reading the table.
+    sql = shelfScanSql;
+  }
+  final rows = await index.customSelect(sql).get();
   return [
     for (final row in rows)
       (
