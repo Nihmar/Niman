@@ -163,6 +163,10 @@ final class EpubEditSession extends ChangeNotifier {
     return revision != drafts.revisionOf(root, relativePath);
   }
 
+  /// Completes when every write of the draft asked for so far has ended. After
+  /// [dispose] that includes the last one: the session is done with the disk.
+  Future<void> get kept => _writing;
+
   /// The book as it was when its first chapter was read: what a save checks
   /// the file against.
   DiskStamp? get stamp => _stamp;
@@ -466,12 +470,12 @@ final class EpubEditSession extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     editing = false;
-    if (_timer != null) {
-      _timer!.cancel();
-      _timer = null;
-      // What was changed since the last write is not lost with the pane.
-      unawaited(_keepOnClose());
-    }
+    _timer?.cancel();
+    _timer = null;
+    // What was changed since the last write is not lost with the pane. It is
+    // handed over now, also when a [settle] is still counting: that one finds
+    // nothing left to write, and [kept] knows of the last write.
+    if (_unwritten) unawaited(_keepOnClose());
     super.dispose();
   }
 

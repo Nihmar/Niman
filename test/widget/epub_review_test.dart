@@ -17,6 +17,7 @@ import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/epub_library.dart';
+import '../fakes/epub_pane_closing.dart';
 
 /// A few frames, in place of `pumpAndSettle`: the editor's caret blinks for
 /// ever.
@@ -140,7 +141,7 @@ void main() {
   }
 
   group('the review', () {
-    testWidgets('says every change, paragraph by paragraph', (tester) async {
+    testEpubPane('says every change, paragraph by paragraph', (tester) async {
       await reviewing(tester);
       expect(find.byKey(const Key('review-title')), findsOneWidget);
       expect(find.textContaining('2 paragraphs changed'), findsWidgets);
@@ -160,7 +161,7 @@ void main() {
       expect(save.onPressed, isNotNull);
     });
 
-    testWidgets('undoes one change: the row goes, the editor follows', (
+    testEpubPane('undoes one change: the row goes, the editor follows', (
       tester,
     ) async {
       final state = await reviewing(tester);
@@ -177,7 +178,7 @@ void main() {
       expect(two.text, isNot(contains('very quiet')));
     });
 
-    testWidgets('fits a phone on its side, its buttons in sight', (
+    testEpubPane('fits a phone on its side, its buttons in sight', (
       tester,
     ) async {
       tester.view
@@ -196,7 +197,7 @@ void main() {
       );
     });
 
-    testWidgets('a copy that came while it was open is taken after it', (
+    testEpubPane('a copy that came while it was open is taken after it', (
       tester,
     ) async {
       await reviewing(tester);
@@ -208,7 +209,7 @@ void main() {
       expect(editorSaying(tester, 'A brand new opening paragraph.')(), isTrue);
     });
 
-    testWidgets('with the trash off asks for the way back to be given up', (
+    testEpubPane('with the trash off asks for the way back to be given up', (
       tester,
     ) async {
       await tester.runAsync(() async {
@@ -225,7 +226,7 @@ void main() {
       expect(save().onPressed, isNotNull);
     });
 
-    testWidgets('a chapter that cannot be written is shown, Save greyed', (
+    testEpubPane('a chapter that cannot be written is shown, Save greyed', (
       tester,
     ) async {
       final state = await open(tester);
@@ -265,7 +266,7 @@ void main() {
   });
 
   group('saving', () {
-    testWidgets('puts the new book in place and the reader on it', (
+    testEpubPane('puts the new book in place and the reader on it', (
       tester,
     ) async {
       final state = await reviewing(tester);
@@ -292,7 +293,7 @@ void main() {
       );
     });
 
-    testWidgets('the reader stays at the paragraph it was at', (tester) async {
+    testEpubPane('the reader stays at the paragraph it was at', (tester) async {
       await tester.runAsync(
         () => lib.positions.write(
           epubTestRel,
@@ -308,28 +309,31 @@ void main() {
       expect((left! as EpubLocation).line, 6);
     });
 
-    testWidgets('a book that changed under the edits goes back to the editor', (
-      tester,
-    ) async {
-      await reviewing(tester);
-      lib
-          .makeBook(c: 'Third, rewritten elsewhere.')
-          .setLastModifiedSync(DateTime.now().add(const Duration(minutes: 3)));
-      await tester.tap(find.byKey(const Key('review-save')));
-      await until(tester, editorSaying(tester, 'rewritten elsewhere'));
-      expect(find.byType(EpubEditor), findsOneWidget);
-      // The writer's paragraph is in the editor, on the new book.
-      final editing = tester
-          .state<EpubEditorState>(find.byType(EpubEditor))
-          .editing;
-      expect(editing?.text, contains('A brand new opening paragraph.'));
-      expect(editing?.text, contains('rewritten elsewhere'));
-      expect(kept(), isNotEmpty);
-    });
+    testEpubPane(
+      'a book that changed under the edits goes back to the editor',
+      (tester) async {
+        await reviewing(tester);
+        lib
+            .makeBook(c: 'Third, rewritten elsewhere.')
+            .setLastModifiedSync(
+              DateTime.now().add(const Duration(minutes: 3)),
+            );
+        await tester.tap(find.byKey(const Key('review-save')));
+        await until(tester, editorSaying(tester, 'rewritten elsewhere'));
+        expect(find.byType(EpubEditor), findsOneWidget);
+        // The writer's paragraph is in the editor, on the new book.
+        final editing = tester
+            .state<EpubEditorState>(find.byType(EpubEditor))
+            .editing;
+        expect(editing?.text, contains('A brand new opening paragraph.'));
+        expect(editing?.text, contains('rewritten elsewhere'));
+        expect(kept(), isNotEmpty);
+      },
+    );
   });
 
   group('a book changed from outside', () {
-    testWidgets('is read again, where the reader is', (tester) async {
+    testEpubPane('is read again, where the reader is', (tester) async {
       final state = await open(tester);
       expect(find.textContaining('rewritten by a sync'), findsNothing);
       lib
@@ -344,7 +348,7 @@ void main() {
       expect(state.failed, isFalse);
     });
 
-    testWidgets('an event for a file that did not change leaves the editor', (
+    testEpubPane('an event for a file that did not change leaves the editor', (
       tester,
     ) async {
       await reviewing(tester);
@@ -362,7 +366,7 @@ void main() {
       );
     });
 
-    testWidgets('while it is edited, the editor goes through the merge', (
+    testEpubPane('while it is edited, the editor goes through the merge', (
       tester,
     ) async {
       await reviewing(tester);

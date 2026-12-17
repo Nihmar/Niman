@@ -59,6 +59,7 @@ void main() {
   late ReadingPositions positions;
   late EpubDrafts drafts;
   late EpubSaveSeams seams;
+  final sessions = <EpubEditSession>[];
 
   String bookPath() => p.join(root.path, _rel);
 
@@ -73,18 +74,21 @@ void main() {
     },
   );
 
-  EpubEditSession session({DiskStamp? expected, EpubDraft? draft}) =>
-      EpubEditSession(
-        path: bookPath(),
-        root: root.path,
-        relativePath: _rel,
-        chapters: const [_one, _two],
-        cacheDir: p.join(root.path, '.cache'),
-        drafts: drafts,
-        expected: expected,
-        draft: draft,
-        rest: const Duration(milliseconds: 10),
-      );
+  EpubEditSession session({DiskStamp? expected, EpubDraft? draft}) {
+    final session = EpubEditSession(
+      path: bookPath(),
+      root: root.path,
+      relativePath: _rel,
+      chapters: const [_one, _two],
+      cacheDir: p.join(root.path, '.cache'),
+      drafts: drafts,
+      expected: expected,
+      draft: draft,
+      rest: const Duration(milliseconds: 10),
+    );
+    sessions.add(session);
+    return session;
+  }
 
   setUp(() async {
     root = await Directory.systemTemp.createTemp('niman_save_');
@@ -120,6 +124,9 @@ void main() {
   });
 
   tearDown(() async {
+    // A session disposed still writes its draft, in the folder removed here.
+    await Future.wait([for (final s in sessions) s.kept]);
+    sessions.clear();
     await ops.writer.indexed;
     await db.close();
     await root.delete(recursive: true);
