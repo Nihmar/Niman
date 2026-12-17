@@ -1,12 +1,14 @@
 // The books of a real library session (#1510): the switch in its settings
 // starts the reading of the shelf its index lists, the search finds what was
 // read, and switching it off deletes the file.
+import 'dart:async';
 import 'dart:io';
 
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/db/app_database.dart';
+import 'package:niman/src/db/book_index_database.dart';
 import 'package:niman/src/db/book_index_files.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/library/library_state.dart';
@@ -49,12 +51,21 @@ void main() {
     syncSecrets: FakeSyncSecretStore(),
   );
 
-  Future<void> until(bool Function() done) async {
-    for (var i = 0; i < 600; i++) {
-      if (done()) return;
-      await Future<void>.delayed(const Duration(milliseconds: 20));
+  /// Completes when the reading has read [count] books: its progress is the
+  /// event; the ceiling is for a reading that never gets there.
+  Future<void> read(LibraryController controller, int count) {
+    final progress = controller.bookReading.progress;
+    final completer = Completer<void>();
+    void check() {
+      if (!completer.isCompleted && (progress.value?.read ?? 0) >= count) {
+        progress.removeListener(check);
+        completer.complete();
+      }
     }
-    fail('the books did not get there');
+
+    progress.addListener(check);
+    check();
+    return completer.future.timeout(const Duration(minutes: 2));
   }
 
   test('the switch reads the shelf, the search finds it, off deletes the '
@@ -64,12 +75,12 @@ void main() {
     await controller.open(root.path, create: false);
     final booksFile = bookIndexFileBeside(indexFile);
     // Off by default: nothing is read and there is no file.
-    await Future<void>.delayed(const Duration(milliseconds: 200));
+    await controller.bookReading.settled;
     expect(controller.bookReading.progress.value, isNull);
     expect(booksFile.existsSync(), isFalse);
 
     await controller.librarySettings.setSearchBooks(enabled: true);
-    await until(() => (controller.bookReading.progress.value?.read ?? 0) == 1);
+    await read(controller, 1);
     expect(booksFile.existsSync(), isTrue);
     final books = (await controller.bookReading.searchSource)!;
     final hits = await books.search(parseQuery('lighthouse'));
@@ -82,9 +93,10 @@ void main() {
 
     // Open again with the switch on in the file: read from the rows.
     await controller.open(root.path, create: false);
-    await until(() => (controller.bookReading.progress.value?.read ?? 0) == 1);
+    await read(controller, 1);
     await controller.librarySettings.setSearchBooks(enabled: false);
-    await until(() => !booksFile.existsSync());
+    await controller.bookReading.settled;
+    expect(booksFile.existsSync(), isFalse);
     expect(controller.bookReading.progress.value, isNull);
   });
 
@@ -96,12 +108,41 @@ void main() {
       await controller.open(root.path, create: false);
       await controller.librarySettings.setSearchBooks(enabled: true);
       final booksFile = bookIndexFileBeside(indexFile);
-      await until(
-        () => (controller.bookReading.progress.value?.read ?? 0) == 1,
-      );
+      await read(controller, 1);
       await controller.forgetLibrary(root.path);
       expect(booksFile.existsSync(), isFalse);
       expect(indexFile.existsSync(), isFalse);
     },
   );
+
+  test('choosing other spelling dictionaries reads the books again with the '
+      'new languages', () async {
+    File(p.join(root.path, '.niman', 'settings.json'))
+      ..createSync(recursive: true)
+      ..writeAsStringSync('{"spellDictionaries": ["it_IT"]}');
+    final controller = makeController();
+    addTearDown(controller.dispose);
+    await controller.open(root.path, create: false);
+    await controller.librarySettings.setSearchBooks(enabled: true);
+    await read(controller, 1);
+    final booksFile = bookIndexFileBeside(indexFile);
+
+    Future<String?> stems() async {
+      final db = BookIndexDatabase(NativeDatabase(booksFile));
+      try {
+        final rows = await db.customSelect('SELECT stems FROM books').get();
+        return rows.single.read<String>('stems');
+      } finally {
+        await db.close();
+      }
+    }
+
+    expect(await stems(), 'it');
+    // The next write of a book is the event: the search announces it.
+    final search = (await controller.bookReading.searchSource)!;
+    final again = search.changes.first;
+    await controller.librarySettings.setSpellDictionaries(['en_US']);
+    expect(await again.timeout(const Duration(minutes: 2)), 'Docs.epub');
+    expect(await stems(), 'en');
+  });
 }

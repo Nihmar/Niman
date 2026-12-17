@@ -885,8 +885,10 @@ final class LibraryController implements LibrarySession {
     final indexer = _indexer;
     final root = _root;
     if (indexer == null || root == null) return;
+    final owed = await _passes.useLanguages(indexer, names);
+    // After the new languages are set: the books are compared with them.
     _sources.bookReading.languagesChanged();
-    if (await _passes.useLanguages(indexer, names)) unawaited(_restem(root));
+    if (owed) unawaited(_restem(root));
   }
 
   Future<void> _safeRescan(String abs) async {
