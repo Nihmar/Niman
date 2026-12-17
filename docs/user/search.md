@@ -443,7 +443,9 @@ read. The words are kept in a file of their own on the device, which is deleted
 when the switch goes off, and which a library you close keeps for the next
 time: Niman goes on from where it was. A file added, changed, moved or
 deleted is followed; a moved file is not read again. A file that cannot be
-read (damaged, protected) is tried again only when it changes, and a PDF with
+read (damaged, protected) is tried again only when it changes; one that is
+busy for now (held by another program, not downloaded yet) is tried again
+after a minute, then after longer and longer, to an hour. A PDF with
 no text (a scan) is not read at all: the note its [text recognition](text-recognition.md)
 made is searched already.
 

@@ -763,7 +763,8 @@ what was measured (2026-12-14, a Windows desktop, the JIT of `flutter test`).
   (`shelfOf`: the `.pdf` and `.epub` rows of `notes`) before each file, at most
   once in two seconds and at most once in ten times what the last comparison
   cost. A move is a path that vanished and a new one with the same size, time
-  and name; its rows are kept.
+  and name; its rows are kept. The listing goes through a partial index of its
+  own (see the first review, below).
 
 **What the reviews of #1508 and #1537 found, and where it is held here.**
 
@@ -771,7 +772,7 @@ what was measured (2026-12-14, a Windows desktop, the JIT of `flutter test`).
 |---|---|---|
 | A page of work read, then written after the state changed under it | `BookStore.write` checks that the row is still waiting, with the size and time the read began at, in the transaction that writes | `book_store_test` (changed meanwhile, read twice, forgotten), `book_queue_test` (changes during its read) |
 | State changed in several statements | `write`, `settle` and `reconcile` are each one transaction, parts and row together | `book_store_test` (killed in the middle; a read again killed keeps the parts it had) |
-| One unreadable file making every open redo the pass | a failed file is a state of its row with its size and time: not tried until the file changes; a busy file waits a minute and records nothing | `book_queue_test` (never retried, three opens) |
+| One unreadable file making every open redo the pass | a failed file is a state of its row with its size and time: not tried until the file changes; a busy file records nothing, waits a minute and then twice as long each time, to an hour | `book_queue_test` (never retried, three opens) |
 | A pass of one library running on another opened meanwhile | each library has a queue, a connection and a progress of its own, and a switch or a close ends them one after the other | `library_books_test` (each library its own reading, a switch turned off and on at once) |
 | A shared progress callback | none: `BookQueue.progress` is its own notifier, not the indexer's `onProgress` | `book_queue_test` (two libraries) |
 | A tap that waits on a slow read | a tap uses the passage already read, else the word typed; the places are read when the row is built | `search_screen_books_test` (a tap does not wait) |
@@ -825,11 +826,78 @@ pages and the isolate's messages. The columns (bigrams, stems) are made on an
 isolate in chunks of 24 pages. The EPUB's conversion is one `Isolate.run`; its
 stalls are the hand-over of 1 000 parts.
 
-*Following the index*: listing the shelf at a million notes (3 000 PDFs and
-EPUBs among them) takes 0.3–0.4 s and the first comparison with the rows 0.14–0.2
-s; the queue does it before a file at most once in ten times what the last one
-cost, so a library of that size spends one tenth of its idle time on it while
-notes are being saved, and none while nothing changes.
+*Following the index*: at a million notes, 3 000 PDFs and EPUBs among them,
+listing the shelf takes 32 ms, the first comparison with the rows 0.11 s and the
+ones after it, listing included, 27 ms. The queue does it at most once in ten
+times what the last one cost, and not at all while nothing changes.
+
+**The first review (2026-12-17).** Ten findings, each with the test that
+fails without its fix (checked by undoing the fix):
+
+1. *A fallback is not an off.* `LibraryConfigStore.readChecked` says when the
+   defaults stood in for a missing, unreadable or invalid `settings.json`, and
+   the switch is a `BooksSwitch`: `on`, `off`, or `held` (not known: stop and
+   keep the file). Only a valid file that reads off, or an edit that sets the
+   switch itself, deletes; a repo that was let go of no longer moves the
+   notifiers the next library shares; and after a fallback an edit of another
+   setting — which writes the defaults over the file — leaves the switch held
+   (`search_books_setting_test`). The file written over an unreadable one says
+   `searchBooks: false` for good, so the next open reads off: that is the
+   existing overwrite of an invalid settings file, which this does not change.
+2. *Faults of a PDF.* pdfium reports every open error as a `PdfException`; only
+   the codes for format, password and security are unreadable (`pdfFault`); the
+   file error, an unnamed one and a failed start are busy. An EPUB's isolate
+   that cannot start or ran out of memory is busy, what the zip's parse refuses
+   is unreadable (`book_reader_test`, with a real garbage file reading as the
+   format code).
+3. *The queue's timer.* One timer is set when the loop ends, for the next
+   comparison or the end of a busy file's wait, and a change that arrives as
+   the loop ends is seen by it. A busy file waits a minute, then twice as long
+   each time, to an hour; what the index says changed or moved is tried at
+   once. A comparison that failed is made again after the same waits, or at the
+   next change (`book_queue_test`, with the timers and the clock held: no test
+   waits for a time to pass).
+4. *One place for the row and the tap*: the places of a book come with
+   `BookHit.place` first, in every order (`book_search_test`, a page that is the
+   better match and a page that is first).
+5. *A second hit in a book already open* is followed. Each opening of a hit
+   hands the reader a list of words of its own: the same list handed again (a
+   tab that comes back, a file read again after a rename) moves nothing and
+   opens no bar that was closed, a new one does both, also at the same place.
+   The bar's field says what the reader searches for, whoever asked; and what a
+   note was opened for is not asked of the tab shown next
+   (`search_open_book_test`, `search_open_pdf_test` with the PDF viewer and
+   pdfium themselves, `shell_selection_test`).
+6. *The EPUBs' rows* (`EpubTexts`): two conversions at a time, none for a query
+   that has gone, one for a book whoever asks, and the parts of the last books
+   kept up to 48 MB by path, size and time; a book that was read again is
+   forgotten by its path and no other (`epub_texts_test`, `book_search_test`,
+   `search_screen_books_test`).
+7. *The shelf's rows*: listing the books was a walk of the table of the files.
+   It reads `shelf_books`, the rows the index keeps for the Shelf (#1522)
+   through triggers, made first for an index from before them; `CROSS JOIN`
+   goes from the books to their files (`book_shelf_test`, with the query plan).
+   A partial index of its own was built first and dropped when the Shelf's
+   table came: two structures for one list.
+8. *`languagesChanged` after `useLanguages`.* The order is not observable by a
+   test: the queue waits two seconds before comparing, so the session test
+   (`library_session_books_test`) passes with either order.
+9. *A leftover file* is deleted when the switch reads off and nothing is
+   reading (`book_reading_test`).
+10. *A failed open of the search* is not kept for the session and leaves no
+    listener (`book_reading_test`).
+
+*Measured for 6* (`test/perf/book_places_perf_test.dart`, eight EPUBs of 500
+chapters never opened, a word typed in four letters 150 ms apart, every row of
+every query built as the screen builds them): before, **32 conversions and 3.8
+s** until the last row was read; after, **8 conversions (one a book) and 2.1
+s**. The typing is the same; the 24 conversions saved are what the
+superseded queries' rows asked for.
+
+*Measured for 7* (`book_read_perf_test`, one million notes, 3 000 books among
+them): listing the shelf was a walk of the table, **254 ms**; from the Shelf's
+rows it is **32 ms**, and the comparison of the queue (listing and comparing)
+**27 ms** where it was 270–420 ms.
 
 **Not measured, not tried.**
 
@@ -843,8 +911,6 @@ notes are being saved, and none while nothing changes.
   real small files.
 - Hyphens: only what pdfium and a hand-made PDF do. Text laid out in columns or
   in an order the PDF does not give is searched as pdfium returns it.
-- The PDF pane's find from a page is not covered by a test: the viewer needs the
-  engine inside a widget test. The EPUB's is.
 - The translations of the new strings of the Search area and the results group
   (37 languages) were written without a native review.
 - The indexing speed of a book in Chinese, Japanese or Korean (the bigrams of a

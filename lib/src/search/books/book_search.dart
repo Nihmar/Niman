@@ -14,6 +14,7 @@ import 'package:niman/src/db/book_index_database.dart';
 import 'package:niman/src/search/books/book_columns.dart';
 import 'package:niman/src/search/books/book_queries.dart';
 import 'package:niman/src/search/books/book_texts.dart';
+import 'package:niman/src/search/books/epub_texts.dart';
 import 'package:niman/src/search/books/pdf_parts.dart';
 import 'package:niman/src/search/passage_needle.dart';
 import 'package:niman/src/search/passage_reader.dart';
@@ -89,13 +90,20 @@ abstract interface class BookSearchSource {
     bool Function()? current,
   });
 
-  /// The places of [hit] that hold the words of [query], the best first, each
-  /// with its passage read from the file; the first has the passage of the
-  /// row.
-  Future<List<BookPlace>> places(BookHit hit, SearchQuery query);
+  /// The places of [hit] that hold the words of [query], each with its passage
+  /// read from the file: the first is [BookHit.place], the one the row opens,
+  /// whatever the order of the results, then the best of the others.
+  /// [current] says whether the answer is still wanted: a conversion of an
+  /// EPUB that is not is not started.
+  Future<List<BookPlace>> places(
+    BookHit hit,
+    SearchQuery query, {
+    bool Function()? current,
+  });
 
-  /// Fires when the books' index changed: what was read of it is old.
-  Stream<void> get changes;
+  /// Fires with the library-relative path of a book that was read again: what
+  /// was read of that book is old, and of no other.
+  Stream<String> get changes;
 }
 
 /// [BookSearchSource] over the books' index file.
@@ -111,9 +119,13 @@ final class BookSearch implements BookSearchSource {
     required this.library,
     required this.startPdfium,
     required this.cacheDir,
-    this.changes = const Stream<void>.empty(),
+    this.changes = const Stream<String>.empty(),
     this.onClose,
-  });
+    EpubTexts? epubs,
+  }) : epubs = epubs ?? EpubTexts();
+
+  /// The conversions of the EPUBs the rows read, and what they made.
+  final EpubTexts epubs;
 
   /// What the owner of the search does when it closes.
   final Future<void> Function()? onClose;
@@ -139,7 +151,7 @@ final class BookSearch implements BookSearchSource {
   final Future<String> Function() cacheDir;
 
   @override
-  final Stream<void> changes;
+  final Stream<String> changes;
 
   /// Closes the connection.
   Future<void> close() async {
@@ -205,8 +217,13 @@ final class BookSearch implements BookSearchSource {
   }
 
   @override
-  Future<List<BookPlace>> places(BookHit hit, SearchQuery query) async {
+  Future<List<BookPlace>> places(
+    BookHit hit,
+    SearchQuery query, {
+    bool Function()? current,
+  }) async {
     try {
+      if (!(current?.call() ?? true)) return const [];
       final queries = await _queries(query);
       final range = await _run((
         sql:
@@ -217,7 +234,7 @@ final class BookSearch implements BookSearchSource {
       final low = range.single.read<int?>('low');
       final high = range.single.read<int?>('high');
       if (low == null || high == null) return const [];
-      final rows = await _run(queries.places(low, high));
+      final rows = await _run(queries.places(low, high, first: hit.place));
       final found = [
         for (final row in rows)
           (place: row.read<String>('place'), label: row.read<String>('label')),
@@ -228,6 +245,8 @@ final class BookSearch implements BookSearchSource {
         [for (final f in found) f.place],
         startPdfium: startPdfium,
         cacheDir: cacheDir,
+        epubs: epubs,
+        wanted: current,
       );
       final needles = await _needles(query);
       final stemmers = needles.any((needle) => needle.stems.isNotEmpty)

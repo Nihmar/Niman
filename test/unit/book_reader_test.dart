@@ -4,8 +4,10 @@
 // The PDF cases run real pdfium; where it cannot be loaded (a host with no
 // way to fetch it) they skip with the reason printed.
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/epub/epub_archive.dart' show EpubRefusal, EpubRefused;
 import 'package:niman/src/epub/epub_document.dart';
 import 'package:niman/src/epub/epub_document_cache.dart';
 import 'package:niman/src/search/books/book_hyphens.dart';
@@ -15,6 +17,7 @@ import 'package:niman/src/search/books/epub_parts.dart';
 import 'package:niman/src/search/books/pdf_parts.dart';
 import 'package:niman/src/search/tokens/stem_language.dart';
 import 'package:path/path.dart' as p;
+import 'package:pdfrx/pdfrx.dart' show PdfException, PdfPasswordException;
 
 import '../fakes/epub_builder.dart';
 import '../support/tiny_pdf.dart';
@@ -264,5 +267,72 @@ void main() {
         throwsA(isA<BookUnreadable>()),
       );
     });
+  });
+
+  group('what a failure says of the file', () {
+    test('pdfium reports every open error as one exception: only the code of '
+        "a format, a password or a security handler is the file's own", () {
+      for (final code in [3, 4, 5]) {
+        expect(
+          pdfFault(PdfException('open', code)),
+          isA<BookUnreadable>(),
+          reason: 'code $code',
+        );
+      }
+      expect(
+        pdfFault(const PdfPasswordException('no password')),
+        isA<BookUnreadable>(),
+      );
+      // The file error (held by another program, not here yet), an error with
+      // no name, a failed start and a failed isolate: the file may be fine.
+      for (final other in <Object>[
+        const PdfException('open', 2),
+        const PdfException('open', 1),
+        const PdfException('open'),
+        StateError('pdfium cannot start'),
+        const FileSystemException('locked'),
+        IsolateSpawnException('no isolate'),
+      ]) {
+        expect(pdfFault(other), isA<BookBusy>(), reason: '$other');
+      }
+    });
+
+    test('an isolate that cannot start or ran out of memory is no damaged '
+        'book, a refusal of its zip is', () {
+      for (final busy in <Object>[
+        IsolateSpawnException('no isolate'),
+        RemoteError('Computation ended without result', ''),
+        const OutOfMemoryError(),
+        const FileSystemException('cloud file'),
+      ]) {
+        expect(epubFault(busy), isA<BookBusy>(), reason: '$busy');
+      }
+      for (final damaged in <Object>[
+        const FormatException('not a zip'),
+        const EpubRefused(EpubRefusal.protected, 'encrypted'),
+        StateError('no chapters'),
+      ]) {
+        expect(epubFault(damaged), isA<BookUnreadable>(), reason: '$damaged');
+      }
+    });
+
+    test(
+      'a pdfium that cannot start leaves the file busy, not failed',
+      () async {
+        final file = pdf('start.pdf', [
+          ['a page'],
+        ]);
+        final failing = BookReader(
+          root: dir.path,
+          cacheDir: () async => cache.path,
+          startPdfium: () async => throw StateError('no pdfium here'),
+        );
+        await expectLater(
+          failing.read(_job(file, 'start.pdf'), const {}),
+          throwsA(isA<BookBusy>()),
+        );
+      },
+      skip: pdfium,
+    );
   });
 }

@@ -220,8 +220,15 @@ final class BookQueries {
   }
 
   /// The best [limit] parts of one book, whose parts are those from [low] to
-  /// [high], that match, each with its `score`.
-  BookStatement places(int low, int high, {int limit = bookPlacesShown}) {
+  /// [high], that match, each with its `score`: the part at [first] — the one
+  /// the book's row opens — before the others, which come by score and then by
+  /// place in the book.
+  BookStatement places(
+    int low,
+    int high, {
+    required String first,
+    int limit = bookPlacesShown,
+  }) {
     final args = SqlArgs();
     final candidates =
         'SELECT found.id AS id FROM '
@@ -234,7 +241,8 @@ final class BookQueries {
           'SELECT bp.id AS part, bp.place AS place, bp.label AS label, '
           '$_score AS score FROM candidates c '
           'JOIN book_parts bp ON bp.id = c.id $_joinScores '
-          'ORDER BY score, bp.ordinal LIMIT ${args.add(limit)}',
+          'ORDER BY (bp.place = ${args.add(first)}) DESC, score, bp.ordinal '
+          'LIMIT ${args.add(limit)}',
       args: args.values,
     );
   }

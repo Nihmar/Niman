@@ -6,10 +6,10 @@
 /// way (`epubPartText`), the cached conversion when the reader has opened it.
 library;
 
-import 'dart:isolate';
+import 'dart:io';
 
 import 'package:niman/src/reading/book_location.dart';
-import 'package:niman/src/search/books/epub_parts.dart';
+import 'package:niman/src/search/books/epub_texts.dart';
 import 'package:niman/src/search/books/pdf_parts.dart';
 import 'package:path/path.dart' as p;
 
@@ -20,11 +20,13 @@ Future<Map<String, String>> readPartTexts(
   List<String> places, {
   required PdfiumStarter startPdfium,
   required Future<String> Function() cacheDir,
+  required EpubTexts epubs,
+  bool Function()? wanted,
 }) async {
   try {
     return switch (p.extension(abs).toLowerCase()) {
       '.pdf' => await _pdfTexts(abs, places, startPdfium),
-      '.epub' => await _epubTexts(abs, places, await cacheDir()),
+      '.epub' => await _epubTexts(abs, places, epubs, await cacheDir(), wanted),
       _ => const {},
     };
   } on Object {
@@ -56,11 +58,22 @@ Future<Map<String, String>> _pdfTexts(
 Future<Map<String, String>> _epubTexts(
   String abs,
   List<String> places,
+  EpubTexts epubs,
   String cacheDir,
-) => Isolate.run(() {
-  final document = epubForIndex(abs, cacheDir);
-  return {for (final place in places) place: ?epubPartText(document, place)};
-});
+  bool Function()? wanted,
+) async {
+  final parts = await epubs.parts(
+    abs,
+    cacheDir,
+    stat: await File(abs).stat(),
+    wanted: wanted,
+  );
+  if (parts == null) return const {};
+  return {
+    for (final part in parts)
+      if (places.contains(part.place)) part.place: part.text,
+  };
+}
 
 /// The first word marked in [passage] (between `<mark>` and `</mark>`), as the
 /// book writes it: what the reader's find is opened on.

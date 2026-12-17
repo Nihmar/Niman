@@ -84,9 +84,22 @@ final class LibraryConfigRepo {
       _config ??= _store.readChecked().then(_seen);
 
   LibraryConfig _seen(({LibraryConfig config, bool fallback}) read) {
+    // A file that read as valid with the switch on ends a doubt; one that did
+    // not read raises it.
+    if (read.fallback) {
+      _unsure = true;
+    } else if (read.config.searchBooks) {
+      _unsure = false;
+    }
     _publish(read.config, fallback: read.fallback);
     return read.config;
   }
+
+  /// Whether what the switch of the books is stays in doubt: the defaults
+  /// stood in for the file, and a write of another setting since has put them
+  /// in it, `searchBooks: false` among them, which the user never chose. Only
+  /// an edit that sets the switch itself, or a file that says on, ends it.
+  bool _unsure = false;
 
   /// Puts [config] on the notifiers, unless the library was let go of. With
   /// [fallback] it is the defaults standing in for a file that could not be
@@ -96,7 +109,7 @@ final class LibraryConfigRepo {
     _features.value = config.features;
     _catalogs.value = config.catalogs;
     _searchBooks.value =
-        fallback || !config.features.isOn(LibraryFeature.search)
+        fallback || _unsure || !config.features.isOn(LibraryFeature.search)
         ? BooksSwitch.held
         : config.searchBooks
         ? BooksSwitch.on
@@ -125,6 +138,8 @@ final class LibraryConfigRepo {
       final current = await config;
       final updated = change(current);
       if (updated == current) return;
+      // The switch was edited: it is chosen now, whatever was in doubt.
+      if (updated.searchBooks != current.searchBooks) _unsure = false;
       final fileChanged = await _store.write(updated);
       _config = Future<LibraryConfig>.value(updated);
       _publish(updated);

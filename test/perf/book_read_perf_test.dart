@@ -247,6 +247,12 @@ void main() {
     final clock = Stopwatch()..start();
     final shelf = await shelfOf(index);
     final listed = clock.elapsedMilliseconds;
+    final plan = [
+      for (final row
+          in await index.customSelect('EXPLAIN QUERY PLAN $shelfSql').get())
+        row.read<String>('detail'),
+    ];
+    expect(shelf, hasLength(3000));
     final db = BookIndexDatabase(NativeDatabase.memory());
     addTearDown(db.close);
     final store = BookStore(db);
@@ -261,8 +267,8 @@ void main() {
     final again = await store.reconcile(await shelfOf(index));
     print(
       '  $notes notes, ${shelf.length} books on the shelf: listed in '
-      '$listed ms, first comparison $first ms, the next one (listing and '
-      'comparing) ${clock.elapsedMilliseconds} ms, changes ${again.any}',
+      '$listed ms, plan $plan; first comparison $first ms, the next one '
+      '(listing and comparing) ${clock.elapsedMilliseconds} ms',
     );
     expect(again.any, isFalse);
   });

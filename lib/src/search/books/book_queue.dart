@@ -46,9 +46,12 @@ final class BookQueue {
     FileHolds? holds,
     this.settle = const Duration(seconds: 2),
     this.retry = const Duration(minutes: 1),
+    this.longestRetry = const Duration(hours: 1),
     DateTime Function()? now,
+    Timer Function(Duration wait, void Function() fire)? timer,
   }) : _holds = holds ?? FileHolds.instance,
-       _now = now ?? DateTime.now;
+       _now = now ?? DateTime.now,
+       _timerOf = timer ?? Timer.new;
 
   /// The books' index.
   final BookStore store;
@@ -69,11 +72,20 @@ final class BookQueue {
   /// soonest.
   final Duration settle;
 
-  /// How long a file that was busy waits before it is tried again.
+  /// How long a file that was busy waits before it is tried again; each time
+  /// it is busy again the wait doubles, up to [longestRetry]: a file that is
+  /// busy for ever (a cloud file that is offline) is asked about once an hour
+  /// in the end, not once a minute.
   final Duration retry;
+
+  /// The longest wait between two tries of a busy file.
+  final Duration longestRetry;
 
   final FileHolds _holds;
   final DateTime Function() _now;
+
+  /// Makes the timer that wakes the queue (a test holds it).
+  final Timer Function(Duration wait, void Function() fire) _timerOf;
 
   static const AppLogger _log = AppLogger(name: 'books');
 
@@ -90,6 +102,23 @@ final class BookQueue {
   /// The files that were busy, and when they may be tried again.
   final Map<int, DateTime> _busy = {};
 
+  /// How many times in a row each of them was busy.
+  final Map<int, int> _tries = {};
+
+  /// What a file busy for the [tries]-th time in a row waits.
+  Duration backoff(int tries) {
+    var wait = retry;
+    for (var i = 1; i < tries && wait < longestRetry; i++) {
+      wait *= 2;
+    }
+    return wait < longestRetry ? wait : longestRetry;
+  }
+
+  /// How many times in a row the loop itself failed, and when it is tried
+  /// again at the soonest.
+  int _failures = 0;
+  DateTime? _failedUntil;
+
   /// When the shelf was last compared, and how long that took.
   DateTime? _compared;
   Duration _took = Duration.zero;
@@ -97,28 +126,72 @@ final class BookQueue {
   /// Whether nothing is being read and nothing is scheduled.
   bool get isIdle => _loop == null && _timer == null;
 
+  /// Completes when the loop that is running, if one is, has ended: a test
+  /// waits on it instead of on the clock.
+  Future<void> get loopEnded => _loop ?? Future<void>.value();
+
   /// Whether the queue was stopped.
   bool get stopped => _stopped;
 
   /// Starts reading: compares the shelf and goes through what waits.
   void start() => _kick();
 
+  /// The files the queue has read or recorded, by their library-relative
+  /// path: what a search that shows them reads again.
+  Stream<String> get written => _written.stream;
+  final StreamController<String> _written =
+      StreamController<String>.broadcast();
+
   /// The library's index changed, or its languages: the shelf is compared
   /// again before the next file, a moment from now at the soonest.
   void changed() {
     if (_stopped) return;
     _dirty = true;
-    if (_loop != null || _timer != null) return;
-    _timer = Timer(settle, () {
+    _failedUntil = null;
+    // A loop that is running looks at it before its next file, and when it
+    // ends it sets the timer for what it left.
+    if (_loop == null) _schedule();
+  }
+
+  void _kick() {
+    if (_stopped || _loop != null) return;
+    _loop = _run().whenComplete(() {
+      _loop = null;
+      // What came in while the loop was ending, and the files that wait for
+      // their time, are not lost: a timer wakes the queue for them.
+      _schedule();
+    });
+  }
+
+  /// Sets the one timer to the next thing the queue is waiting for: the
+  /// comparison of a shelf that changed, or the end of a busy file's wait.
+  void _schedule() {
+    if (_stopped) return;
+    final now = _now();
+    DateTime? at;
+    if (_dirty) {
+      final last = _compared;
+      final gap = _gap;
+      at = last == null || now.difference(last) >= gap
+          ? now.add(settle)
+          : last.add(gap);
+    }
+    for (final until in _busy.values) {
+      if (at == null || until.isBefore(at)) at = until;
+    }
+    if (at == null) return;
+    if (_failedUntil case final failed? when at.isBefore(failed)) at = failed;
+    final wait = at.difference(now);
+    _timer?.cancel();
+    _timer = _timerOf(wait.isNegative ? Duration.zero : wait, () {
       _timer = null;
       _kick();
     });
   }
 
-  void _kick() {
-    if (_stopped || _loop != null) return;
-    _loop = _run().whenComplete(() => _loop = null);
-  }
+  /// What the last comparison cost, ten times over, or [settle]: the least
+  /// time between two comparisons.
+  Duration get _gap => _took * 10 > settle ? _took * 10 : settle;
 
   /// Stops reading. The file being read is let go of between two of its pages
   /// and what an EPUB's isolate makes is dropped; the answer is when the loop
@@ -132,6 +205,7 @@ final class BookQueue {
   }
 
   Future<void> _run() async {
+    _failedUntil = null;
     try {
       while (!_stopped) {
         if (_dirty && !await _compare()) return;
@@ -140,6 +214,7 @@ final class BookQueue {
         final job = await store.next(skip: _busy.keys.toSet());
         if (job == null || _stopped) {
           await _count();
+          _failures = 0;
           return;
         }
         await _readOne(job);
@@ -148,9 +223,12 @@ final class BookQueue {
         await Future<void>.delayed(Duration.zero);
       }
     } on Object catch (error) {
-      // A closed index ends the queue; anything else is logged and the next
-      // change starts it again.
-      if (!_stopped) _log.warning('the queue stopped: $error');
+      // A closed index ends the queue. Anything else is tried again, from the
+      // comparison, later each time, or when the index changes.
+      if (_stopped) return;
+      _log.warning('the queue stopped: $error');
+      _dirty = true;
+      _failedUntil = _now().add(backoff(++_failures));
     }
   }
 
@@ -159,15 +237,10 @@ final class BookQueue {
   Future<bool> _compare() async {
     final last = _compared;
     // Paced by what the last comparison cost, as the library's own walks are:
-    // listing the shelf reads the index's rows, 0.3 s at a million notes.
-    final gap = _took * 10 > settle ? _took * 10 : settle;
-    if (last != null && _now().difference(last) < gap) {
+    // listing the shelf reads a row of the index for every book.
+    if (last != null && _now().difference(last) < _gap) {
       // Compared a moment ago: the change is looked at when that moment is
-      // over, not before each file.
-      _timer ??= Timer(gap, () {
-        _timer = null;
-        _kick();
-      });
+      // over, not before each file; the timer of the loop's end sees to it.
       return true;
     }
     _dirty = false;
@@ -183,8 +256,12 @@ final class BookQueue {
         '${change.moved} moved, ${change.removed} gone, '
         '${change.restemmed} to stem again',
       );
-      // What was busy may have been moved or changed: tried again at once.
-      _busy.clear();
+      // What was busy may have been moved or changed: tried again at once, and
+      // what was learnt of it is old.
+      for (final id in change.touched) {
+        _busy.remove(id);
+        _tries.remove(id);
+      }
     }
     await _count();
     return !_stopped;
@@ -224,25 +301,40 @@ final class BookQueue {
         unawaited(attempt.then<void>((_) {}, onError: (Object _) {}));
         return;
       }
-      if (!await store.write(job, extract)) {
+      if (await store.write(job, extract)) {
+        _tries.remove(job.id);
+        if (!_written.isClosed) _written.add(job.path);
+      } else {
         _log.debug('${job.path}: changed while it was read');
       }
     } on BookBusy catch (busy) {
       _log.debug('${job.path}: busy (${busy.why})');
-      _busy[job.id] = _now().add(retry);
+      _waitFor(job);
     } on BookUnreadable catch (bad) {
       _log.warning('${job.path}: cannot be read (${bad.why})');
-      await store.settle(job, BookState.failed);
+      if (await store.settle(job, BookState.failed) && !_written.isClosed) {
+        _written.add(job.path);
+      }
     } on Object catch (error) {
       // Something this loop does not know: the file waits, the others go on.
       if (_stopped) return;
       _log.warning('${job.path}: not read ($error)');
-      _busy[job.id] = _now().add(retry);
+      _waitFor(job);
     } finally {
       hold.drop();
     }
   }
 
-  /// Releases the progress notifier.
-  void dispose() => _progress.dispose();
+  /// The file [job] could not be read now: it waits, longer each time.
+  void _waitFor(BookJob job) {
+    final tries = _tries[job.id] = (_tries[job.id] ?? 0) + 1;
+    _busy[job.id] = _now().add(backoff(tries));
+  }
+
+  /// Releases the progress notifier and the stream of what was written.
+  void dispose() {
+    _timer?.cancel();
+    _progress.dispose();
+    unawaited(_written.close());
+  }
 }
