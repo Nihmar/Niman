@@ -8,7 +8,6 @@ import 'package:niman/src/annotations/annotation.dart';
 import 'package:niman/src/calendar/calendar_source.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/frame_cost.dart';
-import 'package:niman/src/core/frame_log.dart';
 import 'package:niman/src/core/launch_requests.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/features.dart';
@@ -78,6 +77,7 @@ import 'package:niman/src/ui/shell_note_fade.dart';
 import 'package:niman/src/ui/shell_note_history.dart';
 import 'package:niman/src/ui/shell_note_kind.dart';
 import 'package:niman/src/ui/shell_note_menu.dart';
+import 'package:niman/src/ui/shell_note_opener.dart';
 import 'package:niman/src/ui/shell_note_panes.dart';
 import 'package:niman/src/ui/shell_ocr.dart';
 import 'package:niman/src/ui/shell_ocr_flow.dart';
@@ -416,8 +416,8 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     openTodo: _openTodo,
     addTodo: _tasks.add,
     openQuickNote: _quickNote.openFromTile,
-    openRecognizedText: _openRecognizedText,
-    openNote: (path) => _openNoteFromLink(path, null),
+    openRecognizedText: _opener.open,
+    openNote: _opener.fromLink,
     revealFolder: _selection.revealFolder,
   );
 
@@ -437,7 +437,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     openStudy: () => _tabs.destinationSelected(ShellTab.study),
     openFeatures: _openFeaturesFromWidget,
     onRequest: _featuresIntro.requested,
-    openNote: _openNoteFromLink,
+    openNote: _opener.fromLink,
     mounted: () => mounted,
     allows: _intents.allows,
     onTargetBlocked: () =>
@@ -518,7 +518,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     linkSource: () => _settings.linkSource,
     suggester: () => _settings.wikilinkSuggester,
     editor: () => _settings.editor,
-    openNote: _openNoteFromLink,
+    openNote: _opener.fromLink,
     workspace: _workspace,
     guard: _guard,
     context: () => context,
@@ -563,7 +563,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     },
     attachmentsFolder: () => _settings.editor.attachmentsFolder,
     linkType: () => _settings.editor.linkType,
-    onCaptured: (path) => _openNoteFromLink(path, null),
+    onCaptured: _opener.fromLink,
     // A picture, a PDF or a book on screen is no note to append to (#636).
     openNote: () => _shown.isAttachment ? null : _shown.path,
   );
@@ -572,7 +572,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   /// only takes the selection.
   void _onItemCreated(CreatedItem item) {
     if (!mounted) return;
-    if (!item.isDir) return _showNote(item.path);
+    if (!item.isDir) return _opener.open(item.path);
     _selection.selectFolder(item.path, expand: false);
   }
 
@@ -599,7 +599,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   late final EpubConvertFlow _epubConvert = EpubConvertFlow(
     session: widget.controller,
     reveal: _selection.revealFolder,
-    open: (note) => _openNoteFromLink(note, null),
+    open: _opener.fromLink,
   );
 
   /// Converting a web page into a note (#1293), from the same places.
@@ -607,7 +607,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     session: widget.controller,
     reveal: _selection.revealFolder,
     exports: _exportFlow.seams,
-    open: (note) => _openNoteFromLink(note, null),
+    open: _opener.fromLink,
   );
 
   /// Converts the book or the web page at [path], absolute.
@@ -629,7 +629,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     shareText: _quickNote.share,
     newItemFolder: () => _newItemRule.folder,
     reveal: _selection.revealFolder,
-    openNote: (path) => _openNoteFromLink(path, null),
+    openNote: _opener.fromLink,
   );
 
   /// What a tree row's menu choice does: rename, move, delete, pin, open
@@ -782,45 +782,15 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     mounted: () => mounted,
   );
 
-  void _openNoteFromLink(String path, String? anchor) {
-    const AppLogger(name: 'links').debug(
-      'shell open request: $path anchor=${anchor == null ? '-' : '"$anchor"'} '
-      '(current tab ${_tab.name})',
-    );
-    _showNote(path, anchor: anchor, followsLink: true);
-  }
-
-  /// Shows the note at [path] (library-relative): the one way the shell
-  /// opens a note, whoever asks (#709, #710). It selects the note, keeps
-  /// the tab it was opened from for the way back and, on a wide window,
-  /// brings Files forward — the only slot a note shows in there — so a
-  /// note opened from the Home, the Todo list or the search does not
-  /// open out of sight behind it.
-  ///
-  /// [anchor] is a heading to land on, [caret] a template `{{cursor}}`
-  /// offset (#53), [preview] opens the note in its preview (a template's
-  /// `open` directive, #51). [followsLink] counts a link followed: a PDF
-  /// or a book goes back to the link's place (#282).
-  void _showNote(
-    String path, {
-    String? anchor,
-    int? caret,
-    List<String>? find,
-    bool preview = false,
-    bool followsLink = false,
-  }) {
-    // A note opened right now shows only its preview: the IME has no
-    // target and must go before the transition, or its resize lands
-    // mid-fade.
-    if (_shown.preview) FocusManager.instance.primaryFocus?.unfocus();
-    _selection.open(
-      path,
-      request: OpenRequest(anchor: anchor, caret: caret, find: find),
-      preview: preview,
-      followsLink: followsLink,
-      bringFiles: _wide && !_panesShowNotes,
-    );
-  }
+  /// Every way the shell opens a note: from a link, a search, a flow that
+  /// just made it.
+  late final ShellNoteOpener _opener = ShellNoteOpener(
+    selection: _selection,
+    workspace: _workspace,
+    shown: _shown,
+    wide: () => _wide,
+    panesShowNotes: () => _panesShowNotes,
+  );
 
   /// Reads back what was left open in the library, and the tree as it was:
   /// the folders that were expanded, and the ones above the note on screen
@@ -927,8 +897,8 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     createFlow: _createFlow,
     templateFlow: _templateFlow,
     palette: _palette,
-    openSearchNote: _openSearchNote,
-    openNote: _openNoteFromLink,
+    openSearchNote: _opener.fromSearch,
+    openNote: _opener.fromLink,
     tabBodyFor: _bodies.bodyFor,
     wide: () => _wide,
     exports: _exportFlow.seams,
@@ -964,9 +934,9 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     spellCheck: widget.spellCheck,
     transcription: widget.transcription,
     ocr: widget.ocr,
-    openSearchNote: _openSearchNote,
-    openSearchHit: _openSearchHit,
-    showNote: _showNote,
+    openSearchNote: _opener.fromSearch,
+    openSearchHit: _opener.fromSearch,
+    showNote: _opener.open,
     openTodo: _openTodo,
     revealInTree: _revealInTree,
     noteMenu: _noteMenu,
@@ -1064,7 +1034,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     createFlow: _createFlow,
     changes: _tabsListenable,
     unsaved: _unsavedRelPaths,
-    open: (path) => _openNoteFromLink(path, null),
+    open: _opener.fromLink,
     context: () => context,
   );
 
@@ -1080,7 +1050,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     tasks: () => _tasks.notes,
     // All versions: the page, whatever the window.
     onOpenHistory: (path) => unawaited(_openHistoryPage(path)),
-    onOpenNoteFromLink: (path) => _openNoteFromLink(path, null),
+    onOpenNoteFromLink: _opener.fromLink,
     onOpenVersion: (path, version) => unawaited(_compare.open(path, version)),
     onChanged: _rebuild,
     unsaved: widget.unsavedTracker,
@@ -1131,9 +1101,9 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     workspace: _workspace,
     read: ref.read,
     onCounted: () => _homeWidgets.pushStudy(),
-    showNote: _showNote,
+    showNote: _opener.open,
     openDeck: (path) =>
-        _wide ? _treeOpen.show(path, newTab: false) : _showNote(path),
+        _wide ? _treeOpen.show(path, newTab: false) : _opener.open(path),
     newDeck: () => unawaited(_createFlow.createFlashcards(context)),
     mounted: () => mounted,
   );
@@ -1145,7 +1115,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     workspace: _workspace,
     missing: widget.controller.tree.missingPaths,
     show: (path) {
-      if (mounted) _openSearchNote(path);
+      if (mounted) _opener.fromSearch(path);
     },
   );
 
@@ -1298,15 +1268,17 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       newItemRule: _newItemRule,
       guard: _guard,
       opensPreviewOnly: () => _shown.preview,
-      onNoteFiled: _onTemplateNoteFiled,
+      onNoteFiled: _opener.filed,
       nameInPlace: _treeEditing.nameInPlace,
     );
     _journalFlow = JournalFlow(
       controller: widget.controller,
       templates: _templateFlow,
       guard: _guard,
-      onOpen: (path) => _openNoteFromLink(path, null),
-      onCreated: _openNewJournalEntry,
+      onOpen: (path, {required newTab}) =>
+          _opener.open(path, followsLink: true, newTab: newTab),
+      onCreated: (path, caret, {required newTab}) =>
+          _opener.open(path, caret: caret, newTab: newTab),
     );
     _tasks.open();
     _annotations.watchReading();
@@ -1454,23 +1426,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     activeNote: () => _shown.path,
   );
 
-  /// Opens a search result at [path] (library-relative): phone — the
-  /// note takes the screen, back returns to the search tab; wide — the
-  /// rail flips to Files and the detail pane shows it alongside the tree
-  /// (the search body would otherwise hide the selection).
-  void _openSearchNote(String path) {
-    _showNote(path);
-    logNextFrame('shell', 'search result open first frame');
-  }
-
-  /// Opens a search result at the words it matched (#1045): the note
-  /// shows the first of [terms] it holds, selected, with the find bar
-  /// marking the rest.
-  void _openSearchHit(String path, List<String> terms, [String? anchor]) {
-    _showNote(path, anchor: anchor, find: terms);
-    logNextFrame('shell', 'search result open first frame');
-  }
-
   Future<void> _guard(Future<void> Function() action) async {
     // Pure reentrancy flag (no UI reads it): no setState around it, so a
     // guarded action rebuilds once for its own state instead of three
@@ -1504,7 +1459,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       if (mounted) _selection.reload();
     },
     onOpen: (path, offset) =>
-        _onTemplateNoteFiled(path: path, preview: false, caret: offset),
+        _opener.filed(path: path, preview: false, caret: offset),
   );
 
   void _annotate(Annotation annotation) =>
@@ -1522,7 +1477,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
         widget.controller.notify();
         if (mounted) _selection.reload();
       },
-      onOpen: _openRecognizedText,
+      onOpen: _opener.open,
     ),
     _ => null,
   };
@@ -1532,22 +1487,9 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     queue: widget.ocrQueue,
     controller: widget.controller,
     features: () => _features,
-    openNote: _openRecognizedText,
+    openNote: _opener.open,
     context: () => context,
   );
-
-  /// Opens the note at [path] (a recognized text).
-  void _openRecognizedText(String path) =>
-      _onTemplateNoteFiled(path: path, preview: false, caret: null);
-
-  /// Opens a note the template flow just filed (#51): preview per its
-  /// `open` directive, caret per its `{{cursor}}`. The state the flow
-  /// cannot know is set here, not in the flow.
-  void _onTemplateNoteFiled({
-    required String path,
-    required bool preview,
-    required int? caret,
-  }) => _showNote(path, preview: preview, caret: caret);
 
   /// Opens the history of the note at [path]; a restore reloads the open
   /// note when it is that one.
@@ -1594,7 +1536,9 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     if (_selection.takePreview() case final path?) {
       _workspace.showPreviewWhenOpen(path);
     }
-    _leaveZenIfEmpty();
+    // With nothing open left to read, the chrome and the window size come
+    // back rather than wait.
+    _immersive.leaveIfEmpty();
     final props = ShellLayoutProps(
       controller: controller,
       selectedPath: selectedPath,
@@ -1650,6 +1594,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       wideBackAvailable: _wideLayout.backAvailable,
       onWideBack: _wideLayout.back,
       noteTakesBack: _shown.takesBack,
+      tabTakesBack: _bodies.tabTakesBack,
       buildWideSlots: () => _wideLayout.slots(controller),
       zen: _inZen,
       zenTitle: p.basename(_workspace.value.activePath ?? ''),
@@ -1755,16 +1700,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   /// Whether Zen is what is on screen.
   bool get _inZen => _immersive.inZen;
 
-  /// Leaves Zen once there is nothing left for it to show — the last tab
-  /// closed, another place of the rail chosen, the window narrowed — so
-  /// the chrome and the window size come back rather than wait.
-  void _leaveZenIfEmpty() => _immersive.leaveIfEmpty();
-
-  /// Opens an entry the journal just made, the caret where its template
-  /// put it.
-  void _openNewJournalEntry(String path, int? caret) =>
-      _showNote(path, caret: caret);
-
   /// The keys the user chose, winning in both editors too (#159); not
   /// under a dialog or another screen.
   late final ChosenKeys _chosenKeys = ChosenKeys(
@@ -1778,7 +1713,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   Future<void> _openPath(String path) async {
     final root = widget.controller.root;
     if (root != null && p.isWithin(root, path)) {
-      _openNoteFromLink(relPath(path, root), null);
+      _opener.fromLink(relPath(path, root));
       return;
     }
     await openOutsideFile(
@@ -1847,7 +1782,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     labelOf: _commands.labelOf,
     recentNotes: () => _workspace.recentNotes,
     wide: () => _wide,
-    openNote: (path) => _openNoteFromLink(path, null),
+    openNote: _opener.fromLink,
     openSettingsAt: _bodies.openSettingsAt,
     runHomeAction: (action) =>
         unawaited(_bodies.homeActions.run(context, action)),

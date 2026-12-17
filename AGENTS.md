@@ -36,26 +36,36 @@ Pending work is tracked in [GitHub Issues](https://github.com/Nihmar/Niman/issue
   `dart format lib test tool` (both idempotent); CI gates the result with
   `dart format --output=none --set-exit-if-changed lib test tool`, so drift
   fails the job.
-- CI (`.github/workflows/check.yml`) runs that gate + analyze + `flutter test` +
-  the integration files on every PR, and installs `hunspell`, `hunspell-en-us`
+- CI (`.github/workflows/check.yml`) runs that gate + analyze + the
+  integration files on every PR, and, in four parallel jobs that share out the
+  test files (`scripts/ci-tests.sh`), the whole of `flutter test`. Those
+  install `hunspell`, `hunspell-en-us`
   and `hunspell-it` so the live cases of `test/unit/spell_check_test.dart` check
   real words there instead of skipping, and `tesseract-ocr` + `tesseract-ocr-eng`
   for the live case of `test/unit/ocr_engine_test.dart` (`NIMAN_OCR_ENGINE=<path>`
-  runs it against a build of `scripts/ocr-engine.sh` instead). A second job,
+  runs it against a build of `scripts/ocr-engine.sh` instead). Another job,
   in parallel, runs the Android app module's Kotlin unit tests
   (`android/app/src/test`) on the JVM: `flutter build apk --config-only`,
   then `cd android && ./gradlew :app:testBetaDebugUnitTest` (#813) and the
-  Android API-level lint, `./gradlew :app:lintBetaDebug`. A third,
-  on `macos-26`, runs the suite on a Mac (the live OCR case against the
-  bundled engine it builds), a debug build of the beta app, and `app_boot`
-  and `sync_e2e` (`-d macos`). A fourth, on `macos-26` too, builds the iOS
-  beta app for a device unsigned and runs `app_boot` and `sync_e2e` in an
-  iPhone simulator (`scripts/ios-sim-test.sh`). Run checks
+  Android API-level lint, `./gradlew :app:lintBetaDebug`. Another,
+  on `macos-26`, runs the tests a Mac can answer differently (below; the live
+  OCR case against the bundled engine it builds), a debug build of the beta
+  app, and `app_boot` and `sync_e2e` (`-d macos`). The last, on `macos-26` too,
+  builds the iOS beta app for a device unsigned and runs `app_boot` and
+  `sync_e2e` in an iPhone simulator (`scripts/ios-sim-test.sh`). A push to a PR
+  cancels the run of the commit before it. Run checks
   locally too:
   - Linux: `./scripts/niman.sh check` (logs: `/tmp/niman/niman-check.log`),
     plus `./scripts/niman.sh integration` for `integration_test/`
   - Windows: `scripts\niman.bat check` (logs: `%TEMP%\niman\`),
     plus `scripts\niman.bat integration` for the headless files there
+- **The whole suite runs on a Mac every night and before a release**
+  (`.github/workflows/mac-suite.yml`), not on a PR: there it took 90 minutes
+  and found nothing of the Mac's own. A PR's Mac runs the files that name
+  macOS or Apple, or read `Platform.operatingSystem`, and the ones with a line
+  `// On a Mac: <why>` before the imports. Give that line to a test of real
+  file system, watcher or native-library behaviour. A red night is looked at
+  like a red `main`.
 - A second workflow (`.github/workflows/site.yml`) builds the documentation
   site on every PR, with the deploy's own Jekyll steps and read-only (issue
   #470): a change to `_config.yml`, `_layouts/`, `_includes/`, `assets/css/` or
@@ -84,7 +94,20 @@ Pending work is tracked in [GitHub Issues](https://github.com/Nihmar/Niman/issue
   a library is seeded at `/tmp/niman/repro_lib`. Run all three via
   `integration` **only once a feature's implementation is finished** —
   never after intermediate commits of work in progress.
+- **A new test goes in the file that covers its subject**, and a new file is for
+  a new subject: in CI loading a test file costs more than running it, two
+  thirds of the suite's time on a Mac. This is not a reason to mix subjects in
+  one file.
 - **New tests must be portable**: use `p.join` for paths (never literal `/`), no `chmod`.
+- **No test depends on how fast the machine is**: the one that runs it may be
+  loaded, and a CI runner is. A test waits for **what it needs to have
+  happened** — a `Completer` the fake completes, a future, a condition looked
+  at until it holds, under a generous ceiling that only says *it never came* —
+  never for a fixed time (`Future.delayed`) or a fixed number of turns
+  (`pumpEventQueue`) in the hope that real I/O, an isolate or a server is done
+  by then. `pumpEventQueue` is enough only where everything is fakes or an
+  in-memory database. Time the code itself waits is driven by a fake timer or
+  clock. A duration is never asserted, outside `test/perf/` as above.
 
 ## Codegen
 - Two drift DBs in `lib/src/db/`, `.g.dart` committed:
@@ -107,7 +130,7 @@ Pending work is tracked in [GitHub Issues](https://github.com/Nihmar/Niman/issue
   A *dictionary* is a pack of meanings (`lib/src/dictionary/`); the *personal dictionary* is the spelling's words (*Add to dictionary*).
 - **Every platform ships every feature**: a feature lands on Android, Linux, Windows, macOS and iOS in the same round — no platform is left behind, forgotten or quietly skipped. macOS and iOS are the most neglected platforms, because developing and testing on them is the hardest, so they may lag behind; a gap there is still stated in the issue and in `docs/user/platforms.md`, as for any platform. Same capability, not the same UI: the shape adapts to the surface (desktop tabs are an open-notes switcher on a phone) while the model underneath stays one. A platform that genuinely cannot have it says so in the issue and in `docs/user/platforms.md` — as a decision, not an omission.
 - **Interface**: icons are outline — a filled one says a state is on (selected tab, pinned note, current library). A control that shows in only some states keeps its place: disable it, or put it on the side the row grows from, so nothing on screen moves under a thumb already on it.
-- **Layout**: `lib/src/<module>/` — annotations, calendar, capture, core, db, diagrams, dictionary, diff, editor, epub, export, flashcards, frontmatter, history, home, import, journal, kanban, library, links, lint, markdown, ocr, opds, preview, reading, search, spellcheck, sync, templates, todo, transcription, ui, update, widget, workspace.
+- **Layout**: `lib/src/<module>/` — annotations, calendar, capture, core, db, diagrams, dictionary, diff, editor, epub, export, flashcards, frontmatter, history, home, import, journal, kanban, library, links, lint, markdown, ocr, opds, preview, reading, search, shelf, spellcheck, sync, templates, todo, transcription, ui, update, widget, workspace.
 - **No god classes**: one class per file, split at ~300 lines or when responsibilities mix.
   - **The gate**: `test/unit/source_file_size_test.dart` fails a file in `lib/`
     over 600 code lines (blank and comment-only lines do not count). The files

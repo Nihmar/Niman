@@ -7,6 +7,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/reading_positions.dart';
+import 'package:niman/src/reading/reading_tracker.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
@@ -272,6 +273,77 @@ void main() {
       expect(await positions.read('x.pdf'), const PdfLocation(page: 4));
     });
 
+    group('a book edited (#1536)', () {
+      const old = EpubLocation(chapter: 'ch1.xhtml', line: 7, fraction: 0.4);
+
+      test('is left at the same words, everything else as it was', () async {
+        holding('books/Dune.epub');
+        await positions.write(
+          'books/Dune.epub',
+          old,
+          at: DateTime.utc(2026, 9, 25, 10),
+          progress: 0.5,
+        );
+        await positions.setLanguage('books/Dune.epub', 'it');
+        final arrived = <ReadingArrival>[];
+        final listening = ReadingPositions.arrivals.listen(arrived.add);
+        addTearDown(listening.cancel);
+        final moved = await positions.relocate(
+          'books/Dune.epub',
+          (place) => switch (place) {
+            final EpubLocation e => EpubLocation(
+              chapter: e.chapter,
+              line: e.line + 4,
+              fraction: e.fraction,
+            ),
+            _ => null,
+          },
+        );
+        expect(moved, isTrue);
+        final json = jsonDecode(kept().readAsStringSync()) as Map;
+        expect(json['books/Dune.epub'], {
+          'chapter': 'ch1.xhtml',
+          'line': 11,
+          'fraction': 0.4,
+          'at': '2026-09-25T10:00:00.000Z',
+          'progress': 0.5,
+          'language': 'it',
+        });
+        expect(arrived, isEmpty);
+      });
+
+      test('moved to the very end it is no arrival, and no progress', () async {
+        holding('books/Dune.epub');
+        await positions.write('books/Dune.epub', old, progress: 0.4);
+        final arrived = <ReadingArrival>[];
+        final listening = ReadingPositions.arrivals.listen(arrived.add);
+        addTearDown(listening.cancel);
+        await positions.relocate(
+          'books/Dune.epub',
+          (place) => const EpubLocation(chapter: 'ch1.xhtml', line: 99999),
+        );
+        await Future<void>.delayed(Duration.zero);
+        expect(arrived, isEmpty);
+        final json = jsonDecode(kept().readAsStringSync()) as Map;
+        expect((json['books/Dune.epub'] as Map)['progress'], 0.4);
+      });
+
+      test('a place that is not there or not moved writes nothing', () async {
+        expect(await positions.relocate('none.epub', (_) => old), isFalse);
+        expect(kept().existsSync(), isFalse);
+        holding('books/Dune.epub');
+        await positions.write('books/Dune.epub', old);
+        expect(
+          await positions.relocate('books/Dune.epub', (_) => old),
+          isFalse,
+        );
+        expect(
+          await positions.relocate('books/Dune.epub', (_) => null),
+          isFalse,
+        );
+      });
+    });
+
     group('the language chosen for a PDF (#1383)', () {
       test('is none until one is chosen', () async {
         expect(await positions.language('papers/a.pdf'), isNull);
@@ -363,6 +435,82 @@ void main() {
           await positions.read('a.pdf'),
           const PdfLocation(page: 3, fraction: 0.5),
         );
+      });
+    });
+
+    group('a file read again from its start (#1524)', () {
+      test('has no place any more, and keeps what is no place', () async {
+        final before = DateTime.utc(2026);
+        await positions.setLanguage('a.pdf', 'it');
+        await positions.write(
+          'a.pdf',
+          const PdfLocation(page: 9),
+          at: before,
+          progress: 0.9,
+        );
+        await positions.startOver('a.pdf');
+        expect(await positions.read('a.pdf'), isNull);
+        expect(await positions.entries(), isEmpty);
+        expect(await positions.language('a.pdf'), 'it');
+        final entry =
+            (jsonDecode(kept().readAsStringSync()) as Map)['a.pdf'] as Map;
+        expect(
+          DateTime.parse('${entry[ReadingPositions.atKey]}').isAfter(before),
+          isTrue,
+        );
+      });
+
+      test('is told of before its place is gone', () async {
+        await positions.write('a.pdf', const PdfLocation(page: 9));
+        final told = <ReadingArrival>[];
+        final listening = ReadingPositions.restarts.listen(told.add);
+        final over = positions.startOver('a.pdf');
+        expect(told, [(root: root.path, path: 'a.pdf')]);
+        await over;
+        await listening.cancel();
+        expect(
+          positions.isFile(told.single, p.join(root.path, 'a.pdf')),
+          isTrue,
+        );
+        expect(
+          positions.isFile(told.single, p.join(root.path, 'b.pdf')),
+          isFalse,
+        );
+      });
+
+      test('never opened, nothing is written', () async {
+        await positions.startOver('a.pdf');
+        expect(kept().existsSync(), isFalse);
+      });
+
+      test('arrives at its end anew', () async {
+        final arrived = <ReadingArrival>[];
+        final listening = ReadingPositions.arrivals.listen(arrived.add);
+        await positions.write('a.pdf', const PdfLocation(page: 9), progress: 1);
+        await positions.startOver('a.pdf');
+        await positions.write('a.pdf', const PdfLocation(page: 9), progress: 1);
+        await pumpEventQueue();
+        await listening.cancel();
+        expect(arrived, hasLength(2));
+      });
+
+      test('a tracker lets go of the place it had not written', () async {
+        final tracker = ReadingTracker(positions, p.join(root.path, 'a.pdf'))
+          ..placed(null);
+        const start = PdfLocation(page: 1);
+        tracker
+          ..moved(const PdfLocation(page: 9))
+          ..startedOver(start)
+          // The view settles on the start: no reading yet.
+          ..moved(start)
+          ..flush();
+        await positions.setLanguage('a.pdf', 'it');
+        expect(await positions.read('a.pdf'), isNull);
+        tracker
+          ..moved(const PdfLocation(page: 2))
+          ..flush();
+        await positions.setLanguage('a.pdf', 'en');
+        expect(await positions.read('a.pdf'), const PdfLocation(page: 2));
       });
     });
 

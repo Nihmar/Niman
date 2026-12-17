@@ -15,7 +15,9 @@ import 'package:niman/src/comic/comic_hints.dart';
 import 'package:niman/src/comic/comic_layout.dart';
 import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/comic/comic_look_source.dart';
+import 'package:niman/src/comic/comic_looks.dart';
 import 'package:niman/src/comic/comic_recognised.dart';
+import 'package:niman/src/comic/comic_width.dart';
 import 'package:niman/src/core/custom_theme.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/library/session_comic_look.dart';
@@ -76,6 +78,7 @@ final class ComicLookPanel extends StatefulWidget {
 
 final class _ComicLookPanelState extends State<ComicLookPanel> {
   ComicLook? _look;
+  double? _automaticWidth;
   List<CustomTheme> _custom = const <CustomTheme>[];
   late ComicChoice _choice = widget.target?.choice ?? const ComicChoice();
   late _Scope _scope = widget.target == null ? _Scope.all : _Scope.comic;
@@ -93,10 +96,12 @@ final class _ComicLookPanelState extends State<ComicLookPanel> {
   Future<void> _load() async {
     final look = await widget.source.look;
     final custom = await widget.source.customThemes();
+    final automaticWidth = await widget.source.automaticWidth;
     if (!mounted) return;
     setState(() {
       _look = look;
       _custom = custom;
+      _automaticWidth = automaticWidth;
     });
   }
 
@@ -110,8 +115,22 @@ final class _ComicLookPanelState extends State<ComicLookPanel> {
     await widget.target?.onChoice(choice);
   }
 
-  /// A pick of the five: the comic's choice, or the look, as the sheet is
-  /// set over one or over all.
+  /// The width's slider moves: the open comic follows it, and the width is
+  /// kept when the slider is let go.
+  void _adjustWidth(ComicLook look, ComicWidth width) {
+    if (_scope == _Scope.comic) {
+      final choice = _choice.copyWith(width: width);
+      setState(() => _choice = choice);
+      widget.target?.onAdjust(choice);
+    } else {
+      final next = look.copyWith(width: width);
+      setState(() => _look = next);
+      ComicLooks.preview(next);
+    }
+  }
+
+  /// A pick of one of the controls: the comic's choice, or the look, as the
+  /// sheet is set over one or over all.
   void _pick(
     ComicLook look, {
     required ComicChoice Function(ComicChoice choice) choice,
@@ -120,7 +139,7 @@ final class _ComicLookPanelState extends State<ComicLookPanel> {
     _scope == _Scope.comic ? _setChoice(choice(_choice)) : _setLook(all(look)),
   );
 
-  /// What the five controls show: the layout the comic is read in, or the
+  /// What the controls show: the layout the comic is read in, or the
   /// look alone where it is the look that is set.
   ComicLayout _layoutOf(ComicLook look) => _scope == _Scope.comic
       ? ComicLayout.resolve(
@@ -149,12 +168,21 @@ final class _ComicLookPanelState extends State<ComicLookPanel> {
         _hint(target),
         if (comic) _recognised(target),
         ComicLayoutControls(
+          // What one scope had set is not offered to the other.
+          key: ValueKey(_scope),
           layout: _layoutOf(look),
+          automaticWidth: _automaticWidth,
           onMode: (mode) => _pick(
             look,
             choice: (c) => c.copyWith(mode: mode),
             all: (l) => l.copyWith(mode: mode),
           ),
+          onWidth: (width) => _pick(
+            look,
+            choice: (c) => c.copyWith(width: width),
+            all: (l) => l.copyWith(width: width),
+          ),
+          onWidthAdjusted: (width) => _adjustWidth(look, width),
           onAxis: (axis) => _pick(
             look,
             choice: (c) => c.copyWith(axis: axis),

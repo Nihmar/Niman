@@ -298,6 +298,7 @@ void main() {
     expect(now.choice.isEmpty, isTrue);
 
     // The device's own look, over every comic opened from outside.
+    await tester.ensureVisible(find.byKey(const Key('comic-look-scope')));
     await tester.tap(
       find.descendant(
         of: find.byKey(const Key('comic-look-scope')),

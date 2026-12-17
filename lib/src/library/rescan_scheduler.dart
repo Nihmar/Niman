@@ -98,7 +98,8 @@ final class RescanScheduler {
     _arm(interval);
   }
 
-  /// Stops the timer. A scan already running finishes; no other starts.
+  /// Stops the timer; no other scan starts. One already running is the
+  /// indexer's to end (`Indexer.close`), before the index closes.
   void stop() {
     _closed = true;
     _timer?.cancel();

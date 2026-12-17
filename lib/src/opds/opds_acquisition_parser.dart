@@ -9,15 +9,23 @@ import 'package:niman/src/opds/opds_link.dart';
 import 'package:niman/src/opds/opds_xml.dart';
 import 'package:xml/xml.dart';
 
-/// Turns an acquisition `<link>` into an [OpdsAcquisition].
+/// Turns an acquisition link, of either version of OPDS, into an
+/// [OpdsAcquisition].
 abstract final class OpdsAcquisitionParser {
   /// The acquisition [element] describes, as [link], or null when its `rel`
   /// is not an acquisition relation.
   static OpdsAcquisition? parse(XmlElement element, OpdsLink link) {
-    final kind = OpdsAcquisitionKind.fromRel(link.rel);
-    if (kind == null) return null;
     final indirect = <String>[];
     _collect(element, indirect);
+    return fromLink(link, indirect);
+  }
+
+  /// The acquisition [link] is, with [indirect] the media types behind it
+  /// (nested ones flattened), or null when its `rel` is not an acquisition
+  /// relation.
+  static OpdsAcquisition? fromLink(OpdsLink link, List<String> indirect) {
+    final kind = OpdsAcquisitionKind.fromRel(link.rel);
+    if (kind == null) return null;
     return OpdsAcquisition(
       link: link,
       kind: kind,

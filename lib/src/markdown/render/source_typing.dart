@@ -9,6 +9,7 @@ import 'package:niman/src/markdown/edit/bracket_pairs.dart';
 import 'package:niman/src/markdown/edit/caret_motion.dart';
 import 'package:niman/src/markdown/edit/enter_edit.dart';
 import 'package:niman/src/markdown/edit/list_indent_edit.dart';
+import 'package:niman/src/markdown/edit/paragraph_keys.dart';
 import 'package:niman/src/markdown/edit/plain_indent_edit.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
 import 'package:niman/src/markdown/edit/smart_typography.dart';
@@ -52,7 +53,10 @@ final class SourceTyping {
     required this._swallowedBreak,
     required this._tableEnter,
     required this._onPaste,
+    this._paragraphKeys = _never,
   });
+
+  static bool _never() => false;
 
   /// The note the view draws.
   final SourceBuffer Function() _buffer;
@@ -100,6 +104,9 @@ final class SourceTyping {
   /// What takes the clipboard before the text does, or null.
   final Future<bool> Function()? Function() _onPaste;
 
+  /// Whether Enter, Backspace and a paste are a book's (#1535).
+  final bool Function() _paragraphKeys;
+
   /// The brackets typed in pairs, and the closing ones they wrote.
   final BracketPairs brackets = BracketPairs();
 
@@ -108,6 +115,29 @@ final class SourceTyping {
   /// or — the soft keyboard's delete, one character before the caret — an
   /// empty pair taken whole. Answers whether it did one of them.
   bool typed(int start, int end, String inserted) {
+    if (_paragraphKeys()) {
+      // A paste the platform delivered: its paragraphs, not its line breaks.
+      if (inserted.length > 1 && inserted.contains('\n')) {
+        final text = paragraphPaste(inserted);
+        if (text == inserted) return false;
+        _replace(start, end, text, alone: true);
+        return true;
+      }
+      // The soft keyboard's delete, at the start of a paragraph: the join
+      // Backspace makes (`deleteBackward`), not one of its two breaks.
+      final caret = _selection();
+      if (inserted.isEmpty &&
+          end - start == 1 &&
+          caret.isCollapsed &&
+          caret.extent == end) {
+        final join = paragraphJoin(_buffer(), end);
+        if (join != null) {
+          _replace(join.$1, join.$2, '');
+          return true;
+        }
+      }
+      return false;
+    }
     if (inserted.isEmpty) {
       final caret = _selection();
       if (end - start != 1 || !caret.isCollapsed || caret.extent != end) {
@@ -280,9 +310,29 @@ final class SourceTyping {
     if (_swallowedBreak()) return true;
     // In a table in `live`: the cell below, or out of it.
     if (_tableEnter()) return true;
-    if (start != end) return false;
+    if (start != end && !_paragraphKeys()) return false;
     final buffer = _buffer();
     if (!isPlainLine(buffer.lineOf(start))) return false;
+    if (_paragraphKeys()) {
+      final shift = HardwareKeyboard.instance.isShiftPressed;
+      if (start == end) {
+        final edit = enterEdit(buffer, start, indentWidth: _indentWidth());
+        if (edit != null) {
+          _replace(
+            edit.start,
+            edit.end,
+            edit.text,
+            caret: edit.caret,
+            verbatim: edit.verbatim,
+          );
+          return true;
+        }
+      }
+      final paragraph = paragraphEnter(buffer, start, end, hard: shift);
+      if (paragraph == null) return false;
+      _replace(paragraph.start, paragraph.end, paragraph.text);
+      return true;
+    }
     // The rule is `enterEdit`'s: a list item behind its quote marks is
     // carried on, a quote line starts the next with its marks, an empty
     // nested item goes back a level (#1049).
@@ -410,7 +460,13 @@ final class SourceTyping {
       _replace(selection.start, selection.end, '');
       return;
     }
-    if (motion == CaretMotion.characterLeft &&
+    if (_paragraphKeys() && motion == CaretMotion.characterLeft) {
+      final join = paragraphJoin(buffer, selection.extent);
+      if (join != null) {
+        _replace(join.$1, join.$2, '');
+        return;
+      }
+    } else if (motion == CaretMotion.characterLeft &&
         _applyBracket(brackets.backspace(buffer, selection.extent))) {
       return;
     }
@@ -461,8 +517,11 @@ final class SourceTyping {
   Future<void> cutSelection() async {
     final text = selectedText;
     if (text == null) return;
-    await Clipboard.setData(ClipboardData(text: text));
     final selection = _selection();
+    // A cut the note's guard refuses takes nothing to the clipboard.
+    if (_buffer().allows(selection.start, selection.end)) {
+      await Clipboard.setData(ClipboardData(text: text));
+    }
     // A cut is a decision: not a step of the deleting before it (#1339).
     _replace(selection.start, selection.end, '', alone: true);
   }
@@ -474,8 +533,9 @@ final class SourceTyping {
     if (hook != null && await hook()) return;
     if (!_mounted()) return;
     final data = await Clipboard.getData(Clipboard.kTextPlain);
-    final text = data?.text;
+    var text = data?.text;
     if (text == null || text.isEmpty) return;
+    if (_paragraphKeys()) text = paragraphPaste(text);
     final selection = _selection();
     // The caret goes after what the note *stored*: a Windows clipboard's
     // `\r\n` pasted into an LF note is shorter than the text that was copied.

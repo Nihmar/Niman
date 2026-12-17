@@ -2,14 +2,56 @@
 // nobody left to show it to.
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/comic/comic_info.dart';
 import 'package:niman/src/comic/comic_session.dart';
+import 'package:niman/src/comic/comic_source.dart';
+import 'package:niman/src/comic/picture_size.dart';
 import 'package:niman/src/ui/comic_page_image.dart';
+import 'package:niman/src/ui/comic_page_key.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/comic_builder.dart';
+
+/// A comic whose page 0 is a small picture, said to be a stand-in or not.
+final class _Source implements ComicSource {
+  new({required this.standIn});
+
+  final bool standIn;
+
+  @override
+  final int id = nextComicSourceId();
+
+  @override
+  int get pageCount => 1;
+
+  @override
+  ComicInfo? get info => null;
+
+  @override
+  final ValueNotifier<List<PictureSize?>> sizes = ValueNotifier([null]);
+
+  @override
+  void learnSize(int index, PictureSize size) {}
+
+  @override
+  Future<Uint8List> page(int index, {int width = 0}) async => testPng(40, 60);
+
+  @override
+  bool standsIn(int index, {int width = 0}) => standIn;
+
+  @override
+  void focus(int first, int last) {}
+
+  @override
+  bool get isClosed => false;
+
+  @override
+  Future<void> close() async {}
+}
 
 void main() {
   late Directory dir;
@@ -69,5 +111,36 @@ void main() {
       }, closed: false),
     );
     expect(told, hasLength(1));
+  });
+
+  /// Loads page 0 of [source] through the image cache, as an `Image` does.
+  Future<ComicPageKey> load(_Source source) async {
+    final image = ComicPageImage(source, 0, width: 256);
+    final key = await image.obtainKey(ImageConfiguration.empty);
+    final loaded = Completer<void>();
+    late ImageStreamListener listener;
+    final stream = image.resolve(ImageConfiguration.empty);
+    listener = ImageStreamListener((info, _) {
+      if (!loaded.isCompleted) loaded.complete();
+    });
+    stream.addListener(listener);
+    await loaded.future;
+    // The cache is told of an image after the frame it came with.
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    stream.removeListener(listener);
+    return key;
+  }
+
+  testWidgets('a picture that stands in for a sharper one is not kept by the '
+      'image cache as that one', (tester) async {
+    PaintingBinding.instance.imageCache.clear();
+    final key = await tester.runAsync(() => load(_Source(standIn: true)));
+    expect(PaintingBinding.instance.imageCache.containsKey(key!), isFalse);
+  });
+
+  testWidgets('a picture that is the one asked for is kept', (tester) async {
+    PaintingBinding.instance.imageCache.clear();
+    final key = await tester.runAsync(() => load(_Source(standIn: false)));
+    expect(PaintingBinding.instance.imageCache.containsKey(key!), isTrue);
   });
 }

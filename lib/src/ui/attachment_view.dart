@@ -18,8 +18,10 @@ import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/editor/note_column.dart';
+import 'package:niman/src/epub/editing/epub_edit_saver.dart';
 import 'package:niman/src/epub/epub_progress.dart';
 import 'package:niman/src/reading/reading_positions.dart';
+import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/ui/comic_look_target.dart';
 import 'package:niman/src/ui/comic_pane.dart';
 import 'package:niman/src/ui/epub_pane.dart';
@@ -84,6 +86,9 @@ final class AttachmentView extends StatelessWidget {
     this.marks,
     this.ocr,
     this.fullScreen,
+    this.spellCheck,
+    this.saveSeams,
+    this.fileChanges,
     super.key,
   });
 
@@ -150,6 +155,15 @@ final class AttachmentView extends StatelessWidget {
   /// [ComicPane.fullScreen]).
   final ValueNotifier<BookScreen?>? fullScreen;
 
+  /// The app's spelling, for editing a book's text ([EpubPane.spellCheck]).
+  final EditorSpellCheck? spellCheck;
+
+  /// What the library gives a save of a book's text ([EpubPane.saveSeams]).
+  final Future<EpubSaveSeams?> Function()? saveSeams;
+
+  /// The files changed from outside ([EpubPane.fileChanges]).
+  final Stream<Set<String>>? fileChanges;
+
   bool get _isPdf => p.extension(path).toLowerCase() == '.pdf';
 
   @override
@@ -175,6 +189,9 @@ final class AttachmentView extends StatelessWidget {
         },
         marks: marks,
         fullScreen: fullScreen,
+        spellCheck: spellCheck,
+        saveSeams: saveSeams,
+        fileChanges: fileChanges,
       );
     }
     // A comic reads on its own ground, and brings its own row.

@@ -35,6 +35,16 @@ final class OpdsLink {
   /// The size in bytes the link announces, when it does.
   final int? length;
 
+  /// The relations the link has: [rel] is one, or several separated by
+  /// spaces (Atom's way, and what a list of them is read as).
+  List<String> get rels =>
+      (rel ?? '').split(RegExp(r'\s+')).where((r) => r.isNotEmpty).toList();
+
+  /// Whether one of the link's relations is [name], compared without regard
+  /// to case.
+  bool hasRel(String name) =>
+      rels.any((r) => r.toLowerCase() == name.toLowerCase());
+
   /// Whether [type] is an Atom feed (an OPDS catalog among them).
   bool get isAtom =>
       (type ?? '').toLowerCase().startsWith('application/atom+xml');

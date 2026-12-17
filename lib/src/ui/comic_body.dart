@@ -7,8 +7,9 @@ import 'package:niman/src/comic/comic_choice.dart';
 import 'package:niman/src/comic/comic_detect.dart';
 import 'package:niman/src/comic/comic_layout.dart';
 import 'package:niman/src/comic/comic_looks.dart';
-import 'package:niman/src/comic/comic_session.dart';
+import 'package:niman/src/comic/comic_source.dart';
 import 'package:niman/src/comic/comic_spreads.dart';
+import 'package:niman/src/comic/comic_width.dart';
 import 'package:niman/src/comic/picture_size.dart';
 import 'package:niman/src/editor/note_column.dart';
 import 'package:niman/src/ui/comic_annotating.dart';
@@ -18,7 +19,7 @@ import 'package:niman/src/ui/comic_reading.dart';
 /// How [session] is read: the comics' look, under what the comic says of
 /// itself from its [sizes] so far, under what the reader [choice] says.
 ComicLayout comicLayoutOf(
-  ComicSession session,
+  ComicSource session,
   List<PictureSize?> sizes,
   ComicChoice choice,
 ) => ComicLayout.resolve(
@@ -39,6 +40,7 @@ final class ComicBody extends StatelessWidget {
     required this.page,
     required this.fraction,
     required this.onPlace,
+    required this.onWidth,
     required this.onTap,
     required this.focusNode,
     required this.readerKey,
@@ -47,12 +49,12 @@ final class ComicBody extends StatelessWidget {
   });
 
   /// The comic.
-  final ComicSession session;
+  final ComicSource session;
 
   /// What the reader chose for it.
   final ComicChoice choice;
 
-  /// The note column a stream is set in.
+  /// The column a stream is set in unless it has a width of its own.
   final NoteColumn column;
 
   /// Whether the comic is read in full screen, on black.
@@ -66,6 +68,9 @@ final class ComicBody extends StatelessWidget {
 
   /// The reader moved.
   final ValueChanged<ComicReadingPlace> onPlace;
+
+  /// The reader set the width of the pages, in a stream.
+  final ValueChanged<ComicWidth> onWidth;
 
   /// The reader tapped where nothing turns the page.
   final VoidCallback onTap;
@@ -103,6 +108,7 @@ final class ComicBody extends StatelessWidget {
             initialPage: page,
             initialFraction: fraction,
             onPlace: onPlace,
+            onWidth: onWidth,
             onTap: onTap,
             focusNode: focusNode,
             annotating: annotating,

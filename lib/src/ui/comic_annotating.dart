@@ -17,7 +17,7 @@ import 'package:niman/src/annotations/annotation_mark.dart';
 import 'package:niman/src/annotations/annotation_picture.dart';
 import 'package:niman/src/comic/comic_area.dart';
 import 'package:niman/src/comic/comic_crop.dart';
-import 'package:niman/src/comic/comic_session.dart';
+import 'package:niman/src/comic/comic_source.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/ocr/ocr_page_source.dart' show decodeOcrBytes;
 import 'package:niman/src/reading/book_location.dart';
@@ -32,7 +32,6 @@ import 'package:niman/src/ui/file_marks.dart';
 import 'package:niman/src/ui/ocr/ocr_area_dialog.dart';
 import 'package:niman/src/ui/place_link_button.dart';
 import 'package:niman/src/ui/strings.dart';
-import 'package:path/path.dart' as p;
 
 /// The annotating of the comic that [owner], its pane, shows.
 final class ComicAnnotating {
@@ -52,7 +51,10 @@ final class ComicAnnotating {
   ComicPane get _pane => owner.widget;
 
   /// The comic's library-relative path; null outside a library.
-  String? get _key => _pane.positions?.keyOf(_pane.path);
+  String? get _key {
+    final path = _pane.path;
+    return path == null ? null : _pane.positions?.keyOf(path);
+  }
 
   /// Whether the comic can be annotated: it is in a library whose shell
   /// takes annotations.
@@ -74,7 +76,7 @@ final class ComicAnnotating {
   }
 
   /// What is drawn over each page of [session].
-  ComicLayerBuilder layerFor(ComicSession session) =>
+  ComicLayerBuilder layerFor(ComicSource session) =>
       (page, alignment) => ComicPageLayer(
         session: session,
         page: page,
@@ -105,7 +107,7 @@ final class ComicAnnotating {
   /// Annotates the page in view of [session], [here] saying which are; with a
   /// pair on screen, the one the reader picks from a menu at [anchor].
   Future<void> annotatePage(
-    ComicSession session,
+    ComicSource session,
     ComicHere here,
     Rect? anchor,
   ) async {
@@ -116,7 +118,7 @@ final class ComicAnnotating {
   /// Reads the text of the page being read; with a pair on screen it asks
   /// which, from a menu at [anchor] (#1479).
   Future<void> recognizePage(
-    ComicSession session,
+    ComicSource session,
     ComicHere here,
     Rect? anchor,
   ) async {
@@ -125,7 +127,7 @@ final class ComicAnnotating {
   }
 
   /// Reads the text of the area drawn (#1479).
-  Future<void> recognizeArea(ComicSession session) async {
+  Future<void> recognizeArea(ComicSource session) async {
     final page = areas.page;
     final area = areas.area;
     if (page == null || area == null) return;
@@ -134,11 +136,7 @@ final class ComicAnnotating {
     if (kept != null) await _recognize(session, page, kept);
   }
 
-  Future<void> _recognize(
-    ComicSession session,
-    int page,
-    PageArea? area,
-  ) async {
+  Future<void> _recognize(ComicSource session, int page, PageArea? area) async {
     final context = owner.context;
     await showOcrAreaText(
       context,
@@ -159,7 +157,7 @@ final class ComicAnnotating {
   }
 
   /// Annotates the area drawn, and puts it away.
-  Future<void> annotateArea(ComicSession session) async {
+  Future<void> annotateArea(ComicSource session) async {
     final page = areas.page;
     final area = areas.area;
     if (page == null || area == null) return;
@@ -204,7 +202,7 @@ final class ComicAnnotating {
   /// Hands the annotation of page [page] (from 0), or of [area] of it, to the
   /// shell, with the picture of it when one can be made.
   Future<void> _annotate(
-    ComicSession session,
+    ComicSource session,
     int page,
     PageArea? area, {
     String quote = '',
@@ -216,10 +214,10 @@ final class ComicAnnotating {
     try {
       picture = AnnotationPicture(
         bytes: await cropPage(await session.page(page), area),
-        name: '${p.basenameWithoutExtension(_pane.path)} - p${page + 1}',
+        name: '${_pane.title} - p${page + 1}',
       );
     } on Object catch (error) {
-      _log.warning('no picture of page ${page + 1} of ${_pane.path}: $error');
+      _log.warning('no picture of page ${page + 1} of ${_pane.title}: $error');
       if (owner.mounted) {
         ScaffoldMessenger.maybeOf(owner.context)?.showSnackBar(
           SnackBar(content: Text(AppStrings.annotationPictureFailed)),

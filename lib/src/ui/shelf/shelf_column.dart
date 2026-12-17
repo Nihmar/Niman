@@ -18,12 +18,17 @@ final class ShelfColumn extends StatelessWidget {
     required this.onAdd,
     required this.onEdit,
     required this.onRemove,
+    this.books = 0,
     this.selectedId,
     super.key,
   });
 
   /// The column's width.
   static const double width = 248;
+
+  /// How many books the library has, said beside **In the library**; none
+  /// says nothing.
+  final int books;
 
   /// The library's catalogs.
   final List<Catalog> catalogs;
@@ -64,6 +69,7 @@ final class ShelfColumn extends StatelessWidget {
             selected: selectedId == null,
             leading: const Icon(Icons.menu_book_outlined),
             title: Text(AppStrings.shelfInLibrary),
+            trailing: books == 0 ? null : Text('$books'),
             onTap: onLibrary,
           ),
           if (catalogsOn) ...[

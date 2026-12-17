@@ -11,6 +11,7 @@ import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
 import 'package:niman/src/opds/library_books.dart';
 import 'package:niman/src/search/saved_search.dart';
+import 'package:niman/src/shelf/library_shelf.dart';
 
 /// The settings a library keeps for itself (#1258), in its
 /// `.niman/settings.json`: the features it offers, its editor, its tree,
@@ -59,6 +60,11 @@ abstract interface class LibraryPreferences {
   /// thumbnails (#1521); null while no library is open. They belong to the
   /// library, not to a screen, and go on while the user is elsewhere.
   LibraryBooks? get books;
+
+  /// The open library's books as the Shelf shows them (#1522): what the index
+  /// has of them and the reading of what each says about itself; null while
+  /// no library is open. Nothing is read until the Shelf asks (`want`).
+  LibraryShelf? get shelf;
 
   /// Whether the note editor shows the row-number column (default true).
   Future<bool> get lineNumbersEnabled;

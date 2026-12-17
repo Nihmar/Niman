@@ -10,6 +10,7 @@ import 'package:niman/src/opds/opds_client.dart';
 import 'package:niman/src/opds/opds_credentials.dart';
 import 'package:niman/src/opds/opds_failure.dart';
 import 'package:niman/src/opds/opds_format.dart';
+import 'package:niman/src/opds/opds_search_template.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/fake_opds_server.dart';
@@ -54,8 +55,10 @@ void main() {
     String? trustedFingerprint,
     int maxBytes = 32 * 1024 * 1024,
     String path = '/opds',
+    OpdsSearchTemplate? fallbackSearch,
   }) {
     final made = OpdsClient(
+      fallbackSearch: fallbackSearch,
       catalog: server.url(path),
       credentials: credentials,
       trustedFingerprint: trustedFingerprint,
@@ -77,7 +80,10 @@ void main() {
       expect(feed.entries, hasLength(5));
       expect(feed.entries.first.openable.single.format, OpdsFormat.cbz);
       expect(feed.url, server.url('/opds'));
-      expect(server.requests.single.accept, startsWith('application/atom+xml'));
+      expect(
+        server.requests.single.accept,
+        startsWith('application/opds+json, application/atom+xml'),
+      );
       expect(server.requests.single.authorization, isNull);
     });
 
@@ -398,6 +404,119 @@ void main() {
       final results = await c.search(await c.root(), 'a b');
       expect(results.title, 'a b');
       expect(server.requests, hasLength(2));
+    });
+
+    group('when the description does not answer (#1527)', () {
+      const fallback = OpdsSearchTemplate('/fallback?query={searchTerms}');
+
+      /// A catalog whose description is [describe]; results come from
+      /// `/fallback` and `/opds/search`.
+      Future<void> serve(void Function(HttpRequest r) describe) async {
+        server = await FakeOpdsServer.start((r) {
+          switch (r.uri.path) {
+            case '/osd':
+              describe(r);
+            case '/fallback':
+              _send(r, _feed('fallback ${r.uri.queryParameters['query']}'));
+            case '/opds/search':
+              _send(r, _feed('own ${r.uri.queryParameters['query']}'));
+            default:
+              _send(r, root);
+          }
+        });
+      }
+
+      Future<String> searched(OpdsClient c) async =>
+          (await c.search(await c.root(), 'dante')).title;
+
+      void working(HttpRequest r) => _send(
+        r,
+        _fixture('jellyfin-search-description.xml')
+            .replaceAll('https://jelly.example.org', server.origin.toString()),
+        type: 'application/opensearchdescription+xml',
+      );
+
+      test('a 404 searches with the fallback', () async {
+        await serve((r) => r.response.statusCode = HttpStatus.notFound);
+        expect(
+          await searched(client(fallbackSearch: fallback)),
+          'fallback dante',
+        );
+      });
+
+      test('a web page is no description either', () async {
+        await serve((r) => _send(r, '<html/>', type: 'text/html'));
+        expect(
+          await searched(client(fallbackSearch: fallback)),
+          'fallback dante',
+        );
+      });
+
+      test('nor is another XML document', () async {
+        await serve(
+          (r) => _send(r, '<feed xmlns="http://www.w3.org/2005/Atom"/>'),
+        );
+        expect(
+          await searched(client(fallbackSearch: fallback)),
+          'fallback dante',
+        );
+      });
+
+      test('a description with no template to use does too', () async {
+        await serve(
+          (r) => _send(
+            r,
+            '<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">'
+            '<Url type="text/html" template="/x?q={searchTerms}"/>'
+            '</OpenSearchDescription>',
+            type: 'application/opensearchdescription+xml',
+          ),
+        );
+        expect(
+          await searched(client(fallbackSearch: fallback)),
+          'fallback dante',
+        );
+      });
+
+      test('a description that works wins', () async {
+        await serve(working);
+        expect(await searched(client(fallbackSearch: fallback)), 'own dante');
+      });
+
+      test('without a fallback the 404 is told as it is', () async {
+        await serve((r) => r.response.statusCode = HttpStatus.notFound);
+        final c = client();
+        await expectLater(
+          c.search(await c.root(), 'dante'),
+          throwsA(isA<OpdsNotFound>()),
+        );
+      });
+
+      test(
+        'a connection that drops is a network failure, not the fallback',
+        () async {
+          await serve((r) async => (await r.response.detachSocket()).destroy());
+          final c = client(fallbackSearch: fallback);
+          await expectLater(
+            c.search(await c.root(), 'dante'),
+            throwsA(isA<OpdsNetworkFailure>()),
+          );
+          expect(server.requests.where((q) => q.path == '/fallback'), isEmpty);
+        },
+      );
+
+      test(
+        'an account asked for is an auth failure, not the fallback',
+        () async {
+          await serve((r) => r.response.statusCode = HttpStatus.unauthorized);
+          final c = client(fallbackSearch: fallback);
+          await expectLater(
+            c.search(await c.root(), 'dante'),
+            throwsA(isA<OpdsAuthFailure>()),
+          );
+          expect(server.requests.where((q) => q.path == '/fallback'), isEmpty);
+        },
+      );
     });
 
     test('a catalog with no search says so', () async {

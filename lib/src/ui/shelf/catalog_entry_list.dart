@@ -81,7 +81,9 @@ final class CatalogEntryList extends StatelessWidget {
             );
           }
           final entry = entries[i];
-          if (entry.acquisitions.isEmpty && entry.navigation != null) {
+          if (entry.acquisitions.isEmpty &&
+              entry.pageStream == null &&
+              entry.navigation != null) {
             return _FolderRow(entry: entry, onTap: () => onOpenFolder(entry));
           }
           return CatalogEntryRow(
@@ -94,6 +96,7 @@ final class CatalogEntryList extends StatelessWidget {
             onDownload: _download(entry),
             onCancel: downloads.cancelOf(catalog, entry),
             onRead: downloads.readOf(catalog, entry),
+            onReadOnline: downloads.readOnlineOf(catalog, entry),
           );
         },
       ),

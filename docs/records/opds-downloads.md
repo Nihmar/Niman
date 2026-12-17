@@ -133,15 +133,21 @@ null for none; `cancel()`), meant to be called as a row is drawn.
 
 - A `data:` address (Project Gutenberg) is decoded where it stands: no network,
   no cache.
-- Others are looked for in the `ThumbnailCache`, and fetched with the catalog's
+- Others are looked for in the `BoundedFolderCache` (`lib/src/core/`, #1526), and fetched with the catalog's
   account and trusted certificate (`accessOf`, `CatalogService.access`) when
   absent, then kept. Images over 4 MiB, web pages and XML are not taken.
 - **At most four at once**, the last asked first (a row just drawn is on
   screen), a request cancelled before it began never goes out, and two asks for
-  one address share a fetch. A failed address is left alone for two minutes.
+  one address *of one account* share a fetch (see the key below). A failed
+  address is left alone for two minutes.
 - **The cache** is a folder of the device (`thumbnailCacheDirectory()`: the
   application's cache folder), never in a library and never synced. One file per
-  address, named by its SHA-256, written to a hidden name and renamed in. Past
+  address *and account*, named as the pages of a comic read online are
+  (`CatalogCacheNames`, `lib/src/opds/catalog/`): the catalog's id hashed, the
+  account's (its origin and user) hashed, then the SHA-256 of the address — the
+  same key names the fetch and a remembered failure, so two catalogs with one
+  address never share what one's account fetched, and a picture is never served
+  to another account. Written to a hidden name and renamed in. Past
   64 MiB the **least recently used** go until it is down to 80%: a file's
   modification time is its last use, set when written and renewed by a read
   older than an hour, so a read is not a write each time. The folder's walk runs
@@ -183,8 +189,17 @@ page, or the window changes between a phone's shape and a wide one.
 - **A changed account reaches the thumbnails.** `CatalogService.accountChanges`
   names the catalog whose address, user, password or trusted certificate was
   changed through the service, or that was removed; `LibraryBooks` listens and
-  calls `CatalogThumbnails.forget`, so the next picture is fetched with the
-  account of now. Nothing in the screens has to remember.
+  calls `CatalogThumbnails.forget`: the connection made with the old account
+  goes, **and so do the catalog's pictures on the device** (`removeWithPrefix`
+  by the catalog's part of the name) **and the failures remembered**, so a new
+  password does not wait out the two minutes. A picture whose fetch began
+  before the change is served but not written after it (an epoch per catalog,
+  also guarding the connection made from an account read before the change).
+  When the thumbnails were not made yet in this run, `LibraryBooks` drops the
+  pictures an earlier run kept all the same. The next picture is fetched with
+  the account of now. Nothing in the screens has to remember. Files named the
+  old way (the address's hash alone) by a test build are not migrated: no
+  release had the Shelf, and they age out of the least-recently-used cache.
 - **One format for the row and the page**: `CatalogFormatList.preselected`
   (EPUB first, else the first format Niman opens).
 - **The rows' reading of the engine** is `LibraryCatalogDownloads`

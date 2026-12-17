@@ -253,10 +253,20 @@ final class _SettingsJournalScreenState extends State<SettingsJournalScreen> {
                     onTap: () => _pickDayStart(settings),
                   ),
                 ),
-                // The calendar beside it: `calendar.txt` is a second file
-                // of the library's own, so what it says is settled here
-                // (#730).
+                // The calendar: where a day tapped on it opens, and how the
+                // events of `calendar.txt`, a second file of the library's
+                // own, are read (#730).
                 SettingsSection(AppStrings.journalCalendarTitle),
+                HighlightRow(
+                  key: SettingsKeys.journalCalendarNewTab,
+                  child: SettingsSwitchRow(
+                    title: AppStrings.journalCalendarNewTabTitle,
+                    description: AppStrings.journalCalendarNewTabSubtitle,
+                    value: settings.calendarNewTab,
+                    onChanged: (on) =>
+                        unawaited(_save(settings.copyWith(calendarNewTab: on))),
+                  ),
+                ),
                 HighlightRow(
                   key: SettingsKeys.journalEventTimes,
                   child: SettingsValueRow(

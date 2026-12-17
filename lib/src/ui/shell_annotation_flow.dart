@@ -27,15 +27,14 @@ import 'package:niman/src/annotations/annotation_mark_source.dart';
 import 'package:niman/src/annotations/annotation_picture.dart';
 import 'package:niman/src/annotations/companion_notes.dart';
 import 'package:niman/src/annotations/finish_on_arrival.dart';
-import 'package:niman/src/annotations/verdict_notes.dart';
 import 'package:niman/src/core/logging.dart';
-import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/markdown/render/mark_highlight.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/ui/annotation_sheet.dart';
 import 'package:niman/src/ui/highlight_cards_flow.dart';
+import 'package:niman/src/ui/library_verdicts.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:path/path.dart' as p;
@@ -53,7 +52,7 @@ final class ShellAnnotationFlow
   }) : _finishing = FinishOnArrival(
          arrivals: ReadingPositions.arrivals,
          root: () => controller.root,
-         verdicts: () => _verdictsOf(controller),
+         verdicts: () => libraryVerdicts(controller),
          beforeWrite: unsaved.saveAll,
          onWritten: onWritten,
        );
@@ -79,31 +78,13 @@ final class ShellAnnotationFlow
 
   /// Whether the readers annotate (#1109): off, they offer no annotating and
   /// draw no marks, the companion notes untouched.
-  bool get enabled => controller.librarySettings.features.value.isOn(
-    LibraryFeature.annotations,
-  );
+  bool get enabled => libraryAnnotates(controller);
 
   /// Starts marking the files the reader reaches the end of as read (#1524).
   void watchReading() => _finishing.start();
 
   /// Stops marking them.
   void unwatchReading() => _finishing.stop();
-
-  /// The library's verdicts, or null while it is closed or does not annotate.
-  static Future<VerdictNotes?> _verdictsOf(LibrarySession controller) async {
-    final ops = controller.ops;
-    final fields = await controller.fieldSource;
-    final links = await controller.linkSource;
-    final on = controller.librarySettings.features.value.isOn(
-      LibraryFeature.annotations,
-    );
-    if (!on || ops == null || fields == null || links == null) return null;
-    return VerdictNotes(
-      companions: CompanionNotes(fields: fields, links: links, ops: ops),
-      folder: await ops.annotationsFolder,
-      suffix: AppStrings.annotationNoteSuffix,
-    );
-  }
 
   @override
   Future<List<AnnotationMark>> marksOf(String path) async {

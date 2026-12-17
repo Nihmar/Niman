@@ -330,6 +330,11 @@ final class JapaneseStrings extends Strings {
   @override
   String get journalCalendarTitle => 'カレンダー';
   @override
+  String get journalCalendarNewTabTitle => 'エントリを新しいタブで開く';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'カレンダーから開いたエントリは、開いているノートと置き換わらずに専用のタブで開きます。スマートフォンでは、どのノートも常に開いたままです。';
+  @override
   String get journalEventTimesTitle => '予定の時刻';
   @override
   String get journalEventTimesSubtitle => 'ファイルに書かれたまま、またはあなたの地域の時計で';
@@ -418,6 +423,356 @@ final class JapaneseStrings extends Strings {
   String get epubProgressShowChapter => '章の進み具合を表示';
   @override
   String get epubMoreTooltip => 'この本のその他の操作';
+
+  @override
+  String get epubEditAction => 'テキストを編集';
+
+  @override
+  String get epubEditFromHere => 'ここから編集';
+
+  @override
+  String get epubEditBack => '読書に戻る';
+
+  @override
+  String get epubEditPreviousChapter => '前の章';
+
+  @override
+  String get epubEditNextChapter => '次の章';
+
+  @override
+  String get epubEditChecking => 'この本を編集できるか確認しています…';
+
+  @override
+  String get epubEditNeedsLibrary => '編集するには、本をライブラリに追加してください。';
+
+  @override
+  String get epubEditProtected => 'この本は保護されています（DRM）：編集できません。';
+
+  @override
+  String get epubEditSigned => 'この本は出版社の署名が付いています：変更すると署名が壊れます。';
+
+  @override
+  String get epubEditUnsupportedZip => 'この本のファイルは、安全に書き換えられない構造になっています。';
+
+  @override
+  String get epubEditNotABook => 'このファイルは EPUB の本ではありません。';
+
+  @override
+  String get epubEditUnreadable => '確認のためにこの本を読み込めませんでした。';
+
+  @override
+  String epubEditLocked(String reason) => '読み取り専用：$reason';
+
+  @override
+  String epubEditChapterLocked(String reason) => 'この章は編集できません：$reason';
+
+  @override
+  String epubEditChanged(int count) => count == 0 ? '変更なし' : '$count 段落を変更';
+
+  @override
+  String get epubEditDraftKept => '下書きをこの端末に保存しました';
+
+  @override
+  String epubEditStrip(int count) => '$count 段落が未保存';
+
+  @override
+  String get epubEditStripMerged =>
+      'この変更を書いた後に、本が更新されました。テキストが同じ箇所には、変更をもう一度適用しました。';
+
+  @override
+  String get epubEditContinue => '編集を続ける';
+
+  @override
+  String get epubEditDiscard => '破棄';
+
+  @override
+  String get epubEditDiscardTitle => '変更を破棄しますか？';
+
+  @override
+  String get epubEditDiscardBody => 'この本の未保存の変更は失われます。元に戻すことはできません。';
+
+  @override
+  String epubEditUnplacedBanner(int count) => '変更された本に配置できなかった段落が $count 件あります';
+
+  @override
+  String get epubEditShow => '表示';
+
+  @override
+  String get epubEditUnplacedTitle => '配置できなかった段落';
+
+  @override
+  String get epubEditUnplacedBody =>
+      'これらを書いた後に、本が更新されました。正しい位置に戻すか、破棄するまで、ここに保管されます。';
+
+  @override
+  String get epubEditCopy => 'コピー';
+
+  @override
+  String get epubEditDismiss => '破棄';
+
+  @override
+  String get epubEditBookChanged => 'この本は、開いた後にディスク上で変更されました。読み込み直しています。';
+
+  @override
+  String get epubEditLoadFailed => 'この章を編集用に開けませんでした。';
+
+  @override
+  String epubEditEditorLabel(String chapter) => '$chapter を編集中';
+
+  @override
+  String get epubEditLineBreak => '段落内の改行';
+
+  @override
+  String get epubEditNewParagraph => '新しい段落';
+
+  @override
+  String get epubLockBytes => '本文をバイト単位で元どおりに書き戻せない';
+
+  @override
+  String get epubLockNotXml => '章の構造が正しくない';
+
+  @override
+  String get epubLockNoBody => '章に本文がない';
+
+  @override
+  String get epubLockNotTraced => '本の中での位置が見つからなかった';
+
+  @override
+  String get epubLockSeveralElements => '本の複数の要素でできている';
+
+  @override
+  String get epubLockMergedCells => 'セルを結合した表';
+
+  @override
+  String get epubLockNestedTable => '表の中の表';
+
+  @override
+  String get epubLockUnevenRows => '行ごとにセル数が異なる表';
+
+  @override
+  String get epubLockSvg => 'ベクター図';
+
+  @override
+  String get epubLockFormula => '数式';
+
+  @override
+  String get epubLockForeign => 'テキストでは保持できない要素を含んでいる';
+
+  @override
+  String get epubLockMissingPicture => '本にない画像';
+
+  @override
+  String get epubLockCode => 'コード';
+
+  @override
+  String get epubLockTerm => '定義リストの用語';
+
+  @override
+  String get epubLockCallout => 'コールアウトまたは図';
+
+  @override
+  String get epubLockTextAfterList => '入れ子のリストの後の語句';
+
+  @override
+  String get epubLockFrontMatter => 'frontmatter';
+
+  @override
+  String get epubLockHtmlBlock => 'HTML ブロック';
+
+  @override
+  String get epubLockLinkDefinition => 'リンク定義';
+
+  @override
+  String get epubLockColumns => '列';
+
+  @override
+  String get epubLockAppBlock => '本が保持できないブロック';
+
+  @override
+  String get epubLockContents => '本の目次';
+
+  @override
+  String epubFailNotStorable(String what) => '本にはこれを保存できません：$what。';
+
+  @override
+  String get epubFailNoteAdded => '脚注は追加できません：章の脚注は本全体のものです。';
+
+  @override
+  String get epubFailNoteStillCited => '章がまだ引用している脚注の本文が取り除かれました。';
+
+  @override
+  String get epubFailDanglingNote => '存在しない脚注への参照があります。';
+
+  @override
+  String get epubFailTableColumns => '表の列は追加も削除もできません。';
+
+  @override
+  String get epubFailTableAlignment => '表の列に配置は設定できません。';
+
+  @override
+  String get epubFailTaskBox => 'リスト項目にチェックボックスを追加したり外したりすることはできません。';
+
+  @override
+  String get epubFailKindChange => 'ブロックをこの種類のブロックにはできません。';
+
+  @override
+  String get epubFailNoPlace => '章にこのブロックを置く場所がありません。';
+
+  @override
+  String get epubFailFormatting => 'この段落の書式は変更できません。';
+
+  @override
+  String get epubFailRunsMerge => 'これを取り除くと、前後のテキストが1つの段落につながってしまいます。';
+
+  @override
+  String get epubFailItemShape => 'リスト項目または脚注に入れられるブロックは1つだけです。';
+
+  @override
+  String get epubFailEmptyChapter => '章に本文が残らなくなります。';
+
+  @override
+  String get epubFailUnreadable => '本のブロックを安全に読み取れませんでした。';
+
+  @override
+  String get epubFailMismatch => '章が書いたとおりに読み戻せなくなります。';
+
+  @override
+  String get epubFailMalformed => '章の構造が正しくなくなります。';
+
+  @override
+  String get epubEditElsewhere => 'この本は別の場所で編集されています。';
+
+  @override
+  String epubReviewTitleIn(int count, String book) => '「$book」で $count 段落を変更';
+
+  @override
+  String get epubReviewWorking => '変更を読み込んでいます…';
+
+  @override
+  String get epubReviewKindChanged => '変更';
+
+  @override
+  String get epubReviewKindReformatted => '書式を変更';
+
+  @override
+  String get epubReviewKindAdded => '追加';
+
+  @override
+  String get epubReviewKindRemoved => '削除';
+
+  @override
+  String get epubReviewKindMoved => '移動';
+
+  @override
+  String get epubReviewBefore => '変更前';
+
+  @override
+  String get epubReviewAfter => '変更後';
+
+  @override
+  String get epubReviewUndo => 'この変更を元に戻す';
+
+  @override
+  String epubReviewHintFollow(int count) => 'ノート内の $count 個のマークを更新します';
+
+  @override
+  String epubReviewHintLost(int count) =>
+      '$count 個のマークはノートに残りますが、本の中には場所がなくなります';
+
+  @override
+  String epubReviewHighlights(int count) => '$count 件のハイライトがテキストに追従します';
+
+  @override
+  String epubReviewAnnotations(int count) => '$count 件の注釈がテキストに追従します';
+
+  @override
+  String epubReviewLinks(int count) => 'この本へのリンク $count 件を更新します';
+
+  @override
+  String epubReviewLost(int count) =>
+      '$count 箇所は本の中に場所がなくなりました。そのハイライトはノートに残ります。';
+
+  @override
+  String epubReviewLostItem(String note, String quote) => '$note：「$quote」';
+
+  @override
+  String epubReviewQuotesKept(int count) => 'ノートで変更した引用 $count 件はそのまま残します。';
+
+  @override
+  String epubReviewUnread(int count) => '$count 件のノートを読み取れませんでした。保存時にもう一度試します。';
+
+  @override
+  String get epubReviewTrash => '元の本はごみ箱に入り、そこから復元できます。';
+
+  @override
+  String epubReviewSyncSize(String size) => '同期でファイル全体を再送信します（$size）。';
+
+  @override
+  String get epubReviewNoTrash => 'ごみ箱がオフです：元の本に戻す方法はありません。';
+
+  @override
+  String get epubReviewNoTrashConfirm => '戻せない状態で保存';
+
+  @override
+  String get epubReviewCannot => 'この段落は書き込めません';
+
+  @override
+  String get epubReviewGoTo => '段落へ移動';
+
+  @override
+  String get epubReviewSave => '本に保存';
+
+  @override
+  String get epubReviewDiscardAll => 'すべて破棄';
+
+  @override
+  String get epubReviewKeepWriting => '書き続ける';
+
+  @override
+  String get epubReviewUnplacedNote => '未配置：下書きに残ります';
+
+  @override
+  String get epubReviewEmpty => '保存するものがありません。';
+
+  @override
+  String get epubReviewBroken => '変更を確認できませんでした。';
+
+  @override
+  String get epubReviewBrokenChanged =>
+      '本がディスク上で変更されました。エディターに戻ってください：本を読み込み直します。';
+
+  @override
+  String get epubSaving => '保存しています…';
+
+  @override
+  String get epubSaved => '本に保存しました。';
+
+  @override
+  String get epubSaveChanged =>
+      '書いている間に、本がディスク上で変更されました。変更は新しいテキストに適用されました：確認して、もう一度保存してください。';
+
+  @override
+  String get epubSaveUnverified => '新しい本が元の本と一致しなかったため、何も変更されませんでした。';
+
+  @override
+  String get epubSaveRefused => 'この本はもう編集できないため、何も変更されませんでした。';
+
+  @override
+  String get epubSaveUnwritable => '本を書き込めませんでした：空き容量または権限がありません。何も変更されませんでした。';
+
+  @override
+  String get epubSaveStale => '変更の確認中にテキストが変わりました。確認して、もう一度保存してください。';
+
+  @override
+  String epubSavedNotesFailed(int count) =>
+      '本を保存しましたが、$count 件のノートを更新できませんでした。';
+
+  @override
+  String get epubSaveTryAgain => '再試行';
+
+  @override
+  String get epubSaveUnexpected => '本を保存できませんでした。何も変更されていません。詳細はログにあります。';
+
   @override
   String get epubShowControlsHint => 'コントロールを表示';
   @override
@@ -1191,6 +1546,8 @@ final class JapaneseStrings extends Strings {
   String get editorFindCloseTooltip => '検索を閉じる';
   @override
   String get readerFindListTooltip => 'すべての一致';
+  @override
+  String get readerContentsFilter => 'タイトルを絞り込む';
   @override
   String get editorFindReplaceModeTooltip => '置換モード';
   @override
@@ -5530,6 +5887,16 @@ final class JapaneseStrings extends Strings {
   @override
   String get comicModeStream => '連続スクロール';
   @override
+  String get comicWidthTitle => 'ページの幅';
+  @override
+  String get comicWidthAutomatic => '自動';
+  @override
+  String get comicWidthCustom => 'カスタム';
+  @override
+  String get comicWidthWindow => 'ウィンドウ全体';
+  @override
+  String get comicWidthHint => 'これより狭い画面では、ページが画面いっぱいに表示されます。';
+  @override
   String get comicAxisTitle => 'ページのめくり方';
   @override
   String get comicAxisHorizontal => '横方向';
@@ -5673,8 +6040,97 @@ final class JapaneseStrings extends Strings {
   @override
   String get shelfReading => '読書中';
   @override
-  String get shelfGridPending =>
-      'ここにライブラリの本が表紙、フィルター、並べ替えとともに並びます。この部分は今後追加されます。';
+  String get shelfAll => 'すべて';
+  @override
+  String get shelfFound => '見つかった本';
+  @override
+  String get shelfUnread => '未読';
+  @override
+  String get shelfRead => '既読';
+  @override
+  String get shelfComics => 'コミック';
+  @override
+  String get shelfKind => '形式';
+  @override
+  String get shelfState => '読書状態';
+  @override
+  String get shelfRating => '評価';
+  @override
+  String get shelfRatingAny => 'すべての評価';
+  @override
+  String get shelfRated => '評価あり';
+  @override
+  String get shelfUnrated => '評価なし';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars つ星以上';
+  @override
+  String shelfStars(int stars) => '5 つ星中 $stars';
+  @override
+  String get shelfWithReview => 'レビューあり';
+  @override
+  String get shelfWithHighlights => 'ハイライトあり';
+  @override
+  String get shelfOrigin => 'カタログ';
+  @override
+  String get shelfOriginAny => 'すべての入手元';
+  @override
+  String get shelfByHand => '手動で追加';
+  @override
+  String get shelfAuthor => '著者';
+  @override
+  String get shelfAuthorAny => 'すべての著者';
+  @override
+  String get shelfSeries => 'シリーズ';
+  @override
+  String get shelfSeriesAny => 'すべてのシリーズ';
+  @override
+  String get shelfFindName => '名前を探す';
+  @override
+  String get shelfYourRating => 'あなたの評価';
+  @override
+  String get shelfRatingHint => '選んだ星をもう一度タップすると評価を消せます';
+  @override
+  String get shelfReview => 'レビュー';
+  @override
+  String get shelfReviewHint => 'どうでしたか？';
+  @override
+  String get shelfReviewWhere => '本の注釈ノートの先頭に保存されます';
+  @override
+  String shelfReadOn(String date) => '$dateに読了';
+  @override
+  String get shelfMarkRead => '読了にする';
+  @override
+  String get shelfMarkUnread => '未読にする';
+  @override
+  String get shelfReadAgain => '最初から読み直す';
+  @override
+  String get shelfBookDetails => '本の情報';
+  @override
+  String get shelfVerdictFailed => '本のノートに書き込めませんでした';
+  @override
+  String get shelfOpenPlace => 'この箇所を開く';
+  @override
+  String get shelfSearch => '本を検索';
+  @override
+  String get shelfSearchHint => 'タイトルまたは著者';
+  @override
+  String get shelfSort => '並べ替え';
+  @override
+  String get shelfSortLastRead => '最後に読んだ日';
+  @override
+  String get shelfSortTitle => 'タイトル';
+  @override
+  String get shelfSortAdded => '追加日';
+  @override
+  String get shelfFilters => 'フィルター';
+  @override
+  String get shelfClearFilters => 'フィルターを解除';
+  @override
+  String get shelfNoBooks => 'まだ本がありません。ライブラリの EPUB、PDF、コミックがここに表示されます。';
+  @override
+  String get shelfNoMatch => '条件に合う本はありません。';
+  @override
+  String get shelfLoadFailed => '本を読み込めませんでした。';
   @override
   String get catalogStorageFull => 'デバイスの空き容量がありません。';
   @override
@@ -5692,4 +6148,20 @@ final class JapaneseStrings extends Strings {
   String get catalogDownloadFolderTitle => 'ダウンロード先フォルダ';
   @override
   String get catalogDownloadFolderHint => '本はここに、著者ごとのフォルダに入ります。';
+  @override
+  String get catalogReadOnline => 'オンラインで読む';
+  @override
+  String get catalogPageNotPicture => 'カタログから画像が送られてきませんでした。';
+  @override
+  String get catalogPagesNotListed => 'カタログからこのコミックのページ一覧が送られてきませんでした。';
+  @override
+  String get catalogPublicTitle => '公開カタログ';
+  @override
+  String get catalogPublicAdded => '追加済み';
+  @override
+  String get catalogPublicGutenberg => 'パブリックドメインの無料の本、多言語';
+  @override
+  String get catalogPublicTextos => 'スペイン語の無料の文学クラシック';
+  @override
+  String get catalogPublicWolneLektury => 'ポーランド語の無料の文学作品と学校の課題図書';
 }

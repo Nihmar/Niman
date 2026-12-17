@@ -3,6 +3,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/comic/comic_options.dart';
+import 'package:niman/src/comic/comic_width.dart';
 import 'package:niman/src/core/settings/library_config.dart';
 import 'package:niman/src/core/theme.dart';
 
@@ -17,6 +18,7 @@ void main() {
     expect(look.direction, ComicDirection.leftToRight);
     expect(look.spreads, ComicSpreads.wide);
     expect(look.coverAlone, isTrue);
+    expect(look.width, ComicWidth.automatic);
     expect(look.showClock, isFalse);
     expect(look.showBattery, isFalse);
   });
@@ -30,6 +32,7 @@ void main() {
       direction: ComicDirection.rightToLeft,
       spreads: ComicSpreads.always,
       coverAlone: false,
+      width: ComicWidth.window,
       showClock: true,
       showBattery: true,
     );
@@ -41,6 +44,7 @@ void main() {
       'comicDirection': 'rightToLeft',
       'comicSpreads': 'always',
       'comicCoverAlone': false,
+      'comicWidth': 'window',
       'comicShowClock': true,
       'comicShowBattery': true,
     });
@@ -83,6 +87,7 @@ void main() {
       ComicLook.directionKey: 'up',
       ComicLook.spreadsKey: null,
       ComicLook.coverAloneKey: 'no',
+      ComicLook.widthKey: 'wide',
       ComicLook.showClockKey: 'yes',
       ComicLook.showBatteryKey: 1,
     });

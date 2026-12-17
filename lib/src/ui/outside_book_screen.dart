@@ -6,8 +6,8 @@
 /// keeps its place there too (`OutsideBooks`), and the choice made for a
 /// comic. What goes is everything that needs a library: no links to a place,
 /// no annotations, no marks. It can be read in full screen, and Back leaves
-/// that first. With a library open the screen's bar offers *Add to library*,
-/// which is how a book gets them.
+/// that first (`ReaderScreenFrame`). With a library open the screen's bar
+/// offers *Add to library*, which is how a book gets them.
 library;
 
 import 'dart:async';
@@ -25,10 +25,10 @@ import 'package:niman/src/ui/comic_look_sheet.dart';
 import 'package:niman/src/ui/comic_pane.dart';
 import 'package:niman/src/ui/epub_look_sheet.dart';
 import 'package:niman/src/ui/epub_pane.dart';
-import 'package:niman/src/ui/full_screen.dart';
+import 'package:niman/src/ui/full_screen.dart' show BookScreen;
 import 'package:niman/src/ui/outside_book.dart';
+import 'package:niman/src/ui/reader_screen_frame.dart';
 import 'package:niman/src/ui/strings.dart';
-import 'package:niman/src/ui/title_bar.dart';
 import 'package:niman/src/ui/window_controller.dart';
 import 'package:path/path.dart' as p;
 
@@ -54,14 +54,12 @@ final class _OutsideBookScreenState extends ConsumerState<OutsideBookScreen> {
   final ValueNotifier<BookScreen?> _fullScreen = ValueNotifier<BookScreen?>(
     null,
   );
-  bool _taken = false;
 
   /// The request the key was asked for, and the key: null while it is
   /// worked out, and when the file gives none.
   OutsideBookRequest? _keyed;
   String? _key;
   bool _keyKnown = false;
-  bool _lookShown = false;
   bool _adding = false;
 
   @override
@@ -72,45 +70,20 @@ final class _OutsideBookScreenState extends ConsumerState<OutsideBookScreen> {
     final themes = ref.read(librarySessionProvider).appSettings;
     _look = OutsideEpubLook(_book.places, themes);
     _comicLook = OutsideComicLook(_book.places, themes);
-    _fullScreen.addListener(_onFullScreen);
     _book.addListener(_onBook);
-    unawaited(_showLook());
     _follow();
   }
 
   @override
   void dispose() {
     _book.removeListener(_onBook);
-    _fullScreen
-      ..removeListener(_onFullScreen)
-      ..dispose();
-    if (_taken) applyFullScreen(_window, on: false);
-    // After the frame: the books under this screen listen to the look, and
-    // the tree is locked while it is taken down.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _look.hide();
-      _comicLook.hide();
-    });
+    _fullScreen.dispose();
     super.dispose();
-  }
-
-  void _onFullScreen() {
-    final on = _fullScreen.value?.immersive ?? false;
-    if (on == _taken) return;
-    _taken = on;
-    applyFullScreen(_window, on: on);
   }
 
   void _onBook() {
     if (!mounted) return;
     setState(_follow);
-  }
-
-  Future<void> _showLook() async {
-    // Both are over their library's while the screen is up: the book on it
-    // may be asked for again as the other kind.
-    await Future.wait([_look.show(), _comicLook.show()]);
-    if (mounted) setState(() => _lookShown = true);
   }
 
   /// Works out the key of the book now asked for, when it is another.
@@ -191,55 +164,23 @@ final class _OutsideBookScreenState extends ConsumerState<OutsideBookScreen> {
     final title = request == null
         ? ''
         : p.basenameWithoutExtension(request.name ?? request.path);
-    return PopScope(
-      // Back leaves full screen first, then closes the screen. Not a
-      // `canPop` that follows the full screen: a pane disposed in it clears
-      // the notifier while the tree is locked, and nothing may rebuild then.
-      canPop: false,
-      onPopInvokedWithResult: (didPop, _) {
-        if (didPop) return;
-        if (_fullScreen.value != null) {
-          _fullScreen.value = null;
-        } else {
-          Navigator.of(context).pop();
-        }
-      },
-      child: Scaffold(
-        appBar: _window.customTitleBar
-            ? null
-            : AppBar(
-                title: Text(title, key: const Key('outside-book-title')),
-                actions: _actions(request),
-              ),
-        body: Column(
-          children: [
-            if (_window.customTitleBar)
-              SlimTitleBar(
-                key: const Key('outside-book-bar'),
-                title: title,
-                window: _window,
-                actions: _actions(request),
-                leading: BackButton(
-                  onPressed: () => Navigator.of(context).maybePop(),
-                ),
-              ),
-            Expanded(
-              child: request == null || !_keyKnown || !_lookShown
-                  ? const Center(
-                      child: CircularProgressIndicator(
-                        key: Key('outside-book-loading'),
-                      ),
-                    )
-                  : _pane(request),
-            ),
-          ],
-        ),
-      ),
+    final key = _key;
+    return ReaderScreenFrame(
+      title: title,
+      window: _window,
+      fullScreen: _fullScreen,
+      // Both are over their library's while the screen is up: the book on it
+      // may be asked for again as the other kind.
+      looks: [_look, _comicLook],
+      actions: _actions(request),
+      titleKey: const Key('outside-book-title'),
+      barKey: const Key('outside-book-bar'),
+      loadingKey: const Key('outside-book-loading'),
+      body: request == null || !_keyKnown ? null : _pane(request, key),
     );
   }
 
-  Widget _pane(OutsideBookRequest request) {
-    final key = _key;
+  Widget _pane(OutsideBookRequest request, String? key) {
     if (isComicFile(request.path)) return _comicPane(request, key);
     return EpubPane(
       // A book asked for after another is a pane of its own: the old one

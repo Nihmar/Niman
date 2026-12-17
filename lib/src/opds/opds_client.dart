@@ -1,4 +1,4 @@
-/// Reading an OPDS 1.2 catalog.
+/// Reading an OPDS catalog.
 library;
 
 import 'dart:convert';
@@ -23,6 +23,11 @@ final class OpdsClient {
   /// verify it: without it, a self-signed catalog fails with an
   /// [OpdsCertificateFailure] that carries the fingerprint to confirm.
   /// A feed larger than [maxBytes] is refused.
+  ///
+  /// [fallbackSearch] is the template to search with when the catalog's own
+  /// OpenSearch description is not there (404) or is no description: a
+  /// catalog whose server is known to have lost it (#1527). A description
+  /// that works wins, and any other failure is told as it is.
   new({
     required Uri catalog,
     OpdsCredentials? credentials,
@@ -30,6 +35,7 @@ final class OpdsClient {
     HttpClient? httpClient,
     Duration timeout = const Duration(seconds: 30),
     int maxBytes = 32 * 1024 * 1024,
+    this.fallbackSearch,
   }) : catalog = _checked(catalog),
        _transport = OpdsTransport(
          catalog: catalog,
@@ -42,6 +48,9 @@ final class OpdsClient {
 
   /// The catalog's root address.
   final Uri catalog;
+
+  /// What to search with when the catalog's own description does not answer.
+  final OpdsSearchTemplate? fallbackSearch;
 
   final OpdsTransport _transport;
 
@@ -76,21 +85,35 @@ final class OpdsClient {
         'the address answered with a web page, not an OPDS feed',
       );
     }
-    return await OpdsFeedParser.parseInBackground(response.bytes, response.url);
+    return await OpdsFeedParser.parseInBackground(
+      response.bytes,
+      response.url,
+      contentType: response.contentType,
+    );
   }
 
   /// The template to search [from]'s catalog with, or null when it cannot
   /// be searched: the one the feed carries, else the best of its OpenSearch
-  /// description (fetched here).
+  /// description (fetched here), else [fallbackSearch] when that description
+  /// is not found, is no description, or has no template to use.
   Future<OpdsSearchTemplate?> searchTemplate(OpdsFeed from) async {
     final own = from.searchTemplate;
     if (own != null) return own;
     final description = from.searchDescription;
     if (description == null) return null;
-    final response = await _transport.get(description);
-    return OpdsSearchDescription.parse(
-      utf8.decode(response.bytes, allowMalformed: true),
-    ).best;
+    try {
+      final response = await _transport.get(description);
+      final best = OpdsSearchDescription.parse(
+        utf8.decode(response.bytes, allowMalformed: true),
+      ).best;
+      return best ?? fallbackSearch;
+    } on OpdsNotFound {
+      if (fallbackSearch == null) rethrow;
+      return fallbackSearch;
+    } on OpdsParseFailure {
+      if (fallbackSearch == null) rethrow;
+      return fallbackSearch;
+    }
   }
 
   /// The feed of results for [terms], searching the catalog [from] belongs

@@ -277,6 +277,9 @@ final class AppStrings {
   static String get calendarScopeAll => _s.calendarScopeAll;
   static String get calendarEventDay => _s.calendarEventDay;
   static String get journalCalendarTitle => _s.journalCalendarTitle;
+  static String get journalCalendarNewTabTitle => _s.journalCalendarNewTabTitle;
+  static String get journalCalendarNewTabSubtitle =>
+      _s.journalCalendarNewTabSubtitle;
   static String get journalEventTimesTitle => _s.journalEventTimesTitle;
   static String get journalEventTimesSubtitle => _s.journalEventTimesSubtitle;
   static String get journalEventTimesWritten => _s.journalEventTimesWritten;
@@ -345,6 +348,133 @@ final class AppStrings {
   static String get epubProgressShowChapter => _s.epubProgressShowChapter;
   static String get epubMoreTooltip => _s.epubMoreTooltip;
   static String get epubShowControlsHint => _s.epubShowControlsHint;
+
+  // Books: editing the text (#1535).
+  static String get epubEditAction => _s.epubEditAction;
+  static String get epubEditFromHere => _s.epubEditFromHere;
+  static String get epubEditBack => _s.epubEditBack;
+  static String get epubEditPreviousChapter => _s.epubEditPreviousChapter;
+  static String get epubEditNextChapter => _s.epubEditNextChapter;
+  static String get epubEditChecking => _s.epubEditChecking;
+  static String get epubEditNeedsLibrary => _s.epubEditNeedsLibrary;
+  static String get epubEditProtected => _s.epubEditProtected;
+  static String get epubEditSigned => _s.epubEditSigned;
+  static String get epubEditUnsupportedZip => _s.epubEditUnsupportedZip;
+  static String get epubEditNotABook => _s.epubEditNotABook;
+  static String get epubEditUnreadable => _s.epubEditUnreadable;
+  static String epubEditLocked(String reason) => _s.epubEditLocked(reason);
+  static String epubEditChapterLocked(String reason) =>
+      _s.epubEditChapterLocked(reason);
+  static String epubEditChanged(int count) => _s.epubEditChanged(count);
+  static String get epubEditDraftKept => _s.epubEditDraftKept;
+  static String epubEditStrip(int count) => _s.epubEditStrip(count);
+  static String get epubEditStripMerged => _s.epubEditStripMerged;
+  static String get epubEditContinue => _s.epubEditContinue;
+  static String get epubEditDiscard => _s.epubEditDiscard;
+  static String get epubEditDiscardTitle => _s.epubEditDiscardTitle;
+  static String get epubEditDiscardBody => _s.epubEditDiscardBody;
+  static String epubEditUnplacedBanner(int count) =>
+      _s.epubEditUnplacedBanner(count);
+  static String get epubEditShow => _s.epubEditShow;
+  static String get epubEditUnplacedTitle => _s.epubEditUnplacedTitle;
+  static String get epubEditUnplacedBody => _s.epubEditUnplacedBody;
+  static String get epubEditCopy => _s.epubEditCopy;
+  static String get epubEditDismiss => _s.epubEditDismiss;
+  static String get epubEditBookChanged => _s.epubEditBookChanged;
+  static String get epubEditLoadFailed => _s.epubEditLoadFailed;
+  static String epubEditEditorLabel(String chapter) =>
+      _s.epubEditEditorLabel(chapter);
+  static String get epubEditLineBreak => _s.epubEditLineBreak;
+  static String get epubEditNewParagraph => _s.epubEditNewParagraph;
+  static String get epubLockBytes => _s.epubLockBytes;
+  static String get epubLockNotXml => _s.epubLockNotXml;
+  static String get epubLockNoBody => _s.epubLockNoBody;
+  static String get epubLockNotTraced => _s.epubLockNotTraced;
+  static String get epubLockSeveralElements => _s.epubLockSeveralElements;
+  static String get epubLockMergedCells => _s.epubLockMergedCells;
+  static String get epubLockNestedTable => _s.epubLockNestedTable;
+  static String get epubLockUnevenRows => _s.epubLockUnevenRows;
+  static String get epubLockSvg => _s.epubLockSvg;
+  static String get epubLockFormula => _s.epubLockFormula;
+  static String get epubLockForeign => _s.epubLockForeign;
+  static String get epubLockMissingPicture => _s.epubLockMissingPicture;
+  static String get epubLockCode => _s.epubLockCode;
+  static String get epubLockTerm => _s.epubLockTerm;
+  static String get epubLockCallout => _s.epubLockCallout;
+  static String get epubLockTextAfterList => _s.epubLockTextAfterList;
+  static String get epubLockFrontMatter => _s.epubLockFrontMatter;
+  static String get epubLockHtmlBlock => _s.epubLockHtmlBlock;
+  static String get epubLockLinkDefinition => _s.epubLockLinkDefinition;
+  static String get epubLockColumns => _s.epubLockColumns;
+  static String get epubLockAppBlock => _s.epubLockAppBlock;
+  static String get epubLockContents => _s.epubLockContents;
+  static String epubFailNotStorable(String what) =>
+      _s.epubFailNotStorable(what);
+  static String get epubFailNoteAdded => _s.epubFailNoteAdded;
+  static String get epubFailNoteStillCited => _s.epubFailNoteStillCited;
+  static String get epubFailDanglingNote => _s.epubFailDanglingNote;
+  static String get epubFailTableColumns => _s.epubFailTableColumns;
+  static String get epubFailTableAlignment => _s.epubFailTableAlignment;
+  static String get epubFailTaskBox => _s.epubFailTaskBox;
+  static String get epubFailKindChange => _s.epubFailKindChange;
+  static String get epubFailNoPlace => _s.epubFailNoPlace;
+  static String get epubFailFormatting => _s.epubFailFormatting;
+  static String get epubFailRunsMerge => _s.epubFailRunsMerge;
+  static String get epubFailItemShape => _s.epubFailItemShape;
+  static String get epubFailEmptyChapter => _s.epubFailEmptyChapter;
+  static String get epubFailUnreadable => _s.epubFailUnreadable;
+  static String get epubFailMismatch => _s.epubFailMismatch;
+  static String get epubFailMalformed => _s.epubFailMalformed;
+  static String get epubEditElsewhere => _s.epubEditElsewhere;
+  static String epubReviewTitleIn(int count, String book) =>
+      _s.epubReviewTitleIn(count, book);
+  static String get epubReviewWorking => _s.epubReviewWorking;
+  static String get epubReviewKindChanged => _s.epubReviewKindChanged;
+  static String get epubReviewKindReformatted => _s.epubReviewKindReformatted;
+  static String get epubReviewKindAdded => _s.epubReviewKindAdded;
+  static String get epubReviewKindRemoved => _s.epubReviewKindRemoved;
+  static String get epubReviewKindMoved => _s.epubReviewKindMoved;
+  static String get epubReviewBefore => _s.epubReviewBefore;
+  static String get epubReviewAfter => _s.epubReviewAfter;
+  static String get epubReviewUndo => _s.epubReviewUndo;
+  static String epubReviewHintFollow(int count) =>
+      _s.epubReviewHintFollow(count);
+  static String epubReviewHintLost(int count) => _s.epubReviewHintLost(count);
+  static String epubReviewHighlights(int count) =>
+      _s.epubReviewHighlights(count);
+  static String epubReviewAnnotations(int count) =>
+      _s.epubReviewAnnotations(count);
+  static String epubReviewLinks(int count) => _s.epubReviewLinks(count);
+  static String epubReviewLost(int count) => _s.epubReviewLost(count);
+  static String epubReviewLostItem(String note, String quote) =>
+      _s.epubReviewLostItem(note, quote);
+  static String epubReviewQuotesKept(int count) =>
+      _s.epubReviewQuotesKept(count);
+  static String epubReviewUnread(int count) => _s.epubReviewUnread(count);
+  static String get epubReviewTrash => _s.epubReviewTrash;
+  static String epubReviewSyncSize(String size) => _s.epubReviewSyncSize(size);
+  static String get epubReviewNoTrash => _s.epubReviewNoTrash;
+  static String get epubReviewNoTrashConfirm => _s.epubReviewNoTrashConfirm;
+  static String get epubReviewCannot => _s.epubReviewCannot;
+  static String get epubReviewGoTo => _s.epubReviewGoTo;
+  static String get epubReviewSave => _s.epubReviewSave;
+  static String get epubReviewDiscardAll => _s.epubReviewDiscardAll;
+  static String get epubReviewKeepWriting => _s.epubReviewKeepWriting;
+  static String get epubReviewUnplacedNote => _s.epubReviewUnplacedNote;
+  static String get epubReviewEmpty => _s.epubReviewEmpty;
+  static String get epubReviewBroken => _s.epubReviewBroken;
+  static String get epubReviewBrokenChanged => _s.epubReviewBrokenChanged;
+  static String get epubSaving => _s.epubSaving;
+  static String get epubSaved => _s.epubSaved;
+  static String get epubSaveChanged => _s.epubSaveChanged;
+  static String get epubSaveUnverified => _s.epubSaveUnverified;
+  static String get epubSaveRefused => _s.epubSaveRefused;
+  static String get epubSaveUnwritable => _s.epubSaveUnwritable;
+  static String get epubSaveStale => _s.epubSaveStale;
+  static String epubSavedNotesFailed(int count) =>
+      _s.epubSavedNotesFailed(count);
+  static String get epubSaveTryAgain => _s.epubSaveTryAgain;
+  static String get epubSaveUnexpected => _s.epubSaveUnexpected;
 
   /// The clock and the battery in full screen (#1414).
   static String get epubStatusClockTitle => _s.epubStatusClockTitle;
@@ -915,6 +1045,7 @@ final class AppStrings {
   static String get editorFindNextTooltip => _s.editorFindNextTooltip;
   static String get editorFindCloseTooltip => _s.editorFindCloseTooltip;
   static String get readerFindListTooltip => _s.readerFindListTooltip;
+  static String get readerContentsFilter => _s.readerContentsFilter;
   static String get editorFindReplaceModeTooltip =>
       _s.editorFindReplaceModeTooltip;
   static String get editorReplaceOneTooltip => _s.editorReplaceOneTooltip;
@@ -2990,6 +3121,14 @@ final class AppStrings {
   static String get comicModeTitle => _s.comicModeTitle;
   static String get comicModePages => _s.comicModePages;
   static String get comicModeStream => _s.comicModeStream;
+  static String get comicWidthTitle => _s.comicWidthTitle;
+  static String get comicWidthAutomatic => _s.comicWidthAutomatic;
+  static String get comicWidthCustom => _s.comicWidthCustom;
+  static String get comicWidthWindow => _s.comicWidthWindow;
+  static String get comicWidthHint => _s.comicWidthHint;
+
+  /// A width in logical pixels, as the slider reads it.
+  static String comicWidthValue(double width) => '${width.round()} px';
   static String get comicAxisTitle => _s.comicAxisTitle;
   static String get comicAxisHorizontal => _s.comicAxisHorizontal;
   static String get comicAxisVertical => _s.comicAxisVertical;
@@ -3068,7 +3207,52 @@ final class AppStrings {
   static String get tabShelf => _s.tabShelf;
   static String get shelfInLibrary => _s.shelfInLibrary;
   static String get shelfReading => _s.shelfReading;
-  static String get shelfGridPending => _s.shelfGridPending;
+  static String get shelfAll => _s.shelfAll;
+  static String get shelfFound => _s.shelfFound;
+  static String get shelfUnread => _s.shelfUnread;
+  static String get shelfRead => _s.shelfRead;
+  static String get shelfComics => _s.shelfComics;
+  static String get shelfKind => _s.shelfKind;
+  static String get shelfState => _s.shelfState;
+  static String get shelfRating => _s.shelfRating;
+  static String get shelfRatingAny => _s.shelfRatingAny;
+  static String get shelfRated => _s.shelfRated;
+  static String get shelfUnrated => _s.shelfUnrated;
+  static String shelfStarsAtLeast(int stars) => _s.shelfStarsAtLeast(stars);
+  static String shelfStars(int stars) => _s.shelfStars(stars);
+  static String get shelfWithReview => _s.shelfWithReview;
+  static String get shelfWithHighlights => _s.shelfWithHighlights;
+  static String get shelfOrigin => _s.shelfOrigin;
+  static String get shelfOriginAny => _s.shelfOriginAny;
+  static String get shelfByHand => _s.shelfByHand;
+  static String get shelfAuthor => _s.shelfAuthor;
+  static String get shelfAuthorAny => _s.shelfAuthorAny;
+  static String get shelfSeries => _s.shelfSeries;
+  static String get shelfSeriesAny => _s.shelfSeriesAny;
+  static String get shelfFindName => _s.shelfFindName;
+  static String get shelfYourRating => _s.shelfYourRating;
+  static String get shelfRatingHint => _s.shelfRatingHint;
+  static String get shelfReview => _s.shelfReview;
+  static String get shelfReviewHint => _s.shelfReviewHint;
+  static String get shelfReviewWhere => _s.shelfReviewWhere;
+  static String shelfReadOn(String date) => _s.shelfReadOn(date);
+  static String get shelfMarkRead => _s.shelfMarkRead;
+  static String get shelfMarkUnread => _s.shelfMarkUnread;
+  static String get shelfReadAgain => _s.shelfReadAgain;
+  static String get shelfBookDetails => _s.shelfBookDetails;
+  static String get shelfVerdictFailed => _s.shelfVerdictFailed;
+  static String get shelfOpenPlace => _s.shelfOpenPlace;
+  static String get shelfSearch => _s.shelfSearch;
+  static String get shelfSearchHint => _s.shelfSearchHint;
+  static String get shelfSort => _s.shelfSort;
+  static String get shelfSortLastRead => _s.shelfSortLastRead;
+  static String get shelfSortTitle => _s.shelfSortTitle;
+  static String get shelfSortAdded => _s.shelfSortAdded;
+  static String get shelfFilters => _s.shelfFilters;
+  static String get shelfClearFilters => _s.shelfClearFilters;
+  static String get shelfNoBooks => _s.shelfNoBooks;
+  static String get shelfNoMatch => _s.shelfNoMatch;
+  static String get shelfLoadFailed => _s.shelfLoadFailed;
   static String get catalogStorageFull => _s.catalogStorageFull;
   static String get catalogStorageFailed => _s.catalogStorageFailed;
   static String get catalogDownloadNotBook => _s.catalogDownloadNotBook;
@@ -3078,4 +3262,12 @@ final class AppStrings {
   static String get unknownAuthorFolder => _s.unknownAuthorFolder;
   static String get catalogDownloadFolderTitle => _s.catalogDownloadFolderTitle;
   static String get catalogDownloadFolderHint => _s.catalogDownloadFolderHint;
+  static String get catalogReadOnline => _s.catalogReadOnline;
+  static String get catalogPageNotPicture => _s.catalogPageNotPicture;
+  static String get catalogPagesNotListed => _s.catalogPagesNotListed;
+  static String get catalogPublicTitle => _s.catalogPublicTitle;
+  static String get catalogPublicAdded => _s.catalogPublicAdded;
+  static String get catalogPublicGutenberg => _s.catalogPublicGutenberg;
+  static String get catalogPublicTextos => _s.catalogPublicTextos;
+  static String get catalogPublicWolneLektury => _s.catalogPublicWolneLektury;
 }

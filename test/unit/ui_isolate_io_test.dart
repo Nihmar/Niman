@@ -23,6 +23,8 @@ const Map<String, String> _offTheUiIsolate = {
   'calendar/ics_files.dart': 'the import and the export, in Isolate.run',
   'comic/comic_cache.dart':
       "a comic folder's heartbeat, in the comic worker's isolate",
+  'core/bounded_folder_cache_blocking.dart':
+      "the cache folder's walks, in Isolate.run",
   'core/download/download_files.dart': 'the scan and deletes it Isolate.runs',
   'core/download/file_download.dart': "the download's spawned isolate",
   'core/disk_stamp.dart':
@@ -39,6 +41,19 @@ const Map<String, String> _offTheUiIsolate = {
       'the scan, the install and the removal, in Isolate.run',
   'dictionary/tar_unpacker.dart':
       "unpackSync, in DictionaryDisk.install's Isolate.run",
+  'epub/draft/epub_drafts_blocking.dart':
+      "the drafts' files, in EpubDrafts' Isolate.run",
+  'epub/edit/epub_edit_check.dart':
+      "the verdict, which callers run in Isolate.run, and the save's isolate",
+  'epub/edit/epub_edit_prepare.dart': "the save's Isolate.run",
+  'epub/edit/epub_edit_verify.dart': "the save's Isolate.run",
+  'epub/edit/epub_font_key_guard.dart': "the save's Isolate.run",
+  'epub/edit/partial_file_blocking.dart': "the save's Isolate.run",
+  'epub/edit/zip_layout.dart': "the save's and the verdict's Isolate.run",
+  'epub/edit/zip_patch.dart': "the save's Isolate.run",
+  'epub/editing/chapter_load.dart': 'loadChapterToEditNow, in Isolate.run',
+  'epub/editing/draft_reconcile.dart': 'reconcileDraftNow, in Isolate.run',
+  'epub/editing/epub_edit_review.dart': 'reviewEditsNow, in Isolate.run',
   'epub/epub_document.dart': 'readEpub, in its Isolate.run',
   'epub/epub_document_cache.dart':
       "the kept book's read and write, called by readEpub in its Isolate.run",
@@ -92,8 +107,6 @@ const Map<String, String> _offTheUiIsolate = {
   'markdown/note_load.dart': 'loadNoteSync, in Isolate.run',
   'opds/download/book_origin_index_blocking.dart':
       "books.json and its files' stats, in Isolate.run",
-  'opds/thumbnails/thumbnail_cache_blocking.dart':
-      "the cache folder's walks, in Isolate.run",
   'reading/outside_book_key.dart': 'the package read, in Isolate.run',
   'search/replace.dart': 'the preview and replace chunks, in Isolate.run',
   'spellcheck/hunspell_spell_checker.dart':

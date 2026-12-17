@@ -1,5 +1,6 @@
 // Issue #79: the trash empties itself of what has waited long enough,
 // and of nothing else.
+// On a Mac: the ages are its own file system's.
 import 'dart:io';
 
 import 'package:drift/native.dart';

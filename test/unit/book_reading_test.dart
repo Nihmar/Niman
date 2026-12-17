@@ -368,7 +368,7 @@ void main() {
       startPdfium: () async {},
       openSearch: (file) async {
         if (fail) throw StateError('cannot open');
-        return openBookIndexFile(file);
+        return await openBookIndexFile(file);
       },
     )..attach();
     await until(() => (books.progress.value?.read ?? 0) == 1);

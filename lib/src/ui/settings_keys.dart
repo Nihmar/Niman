@@ -84,6 +84,7 @@ abstract final class SettingsKeys {
   static const journalEntryName = Key('journal-entry-name-setting');
   static const journalTemplate = Key('journal-template-setting');
   static const journalDayStart = Key('journal-day-start-setting');
+  static const journalCalendarNewTab = Key('journal-calendar-new-tab-setting');
   static const journalEventTimes = Key('journal-event-times-setting');
   static const newCardsPerDay = Key('new-cards-per-day-setting');
   static const suspendLeeches = Key('suspend-leeches-setting');

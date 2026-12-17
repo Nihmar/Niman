@@ -1,7 +1,9 @@
 import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/catalog/catalog_access.dart';
+import 'package:niman/src/opds/catalog/public_catalog.dart';
 import 'package:niman/src/opds/opds_client.dart';
 import 'package:niman/src/opds/opds_feed.dart';
+import 'package:niman/src/ui/shelf/public_catalogs.dart';
 
 /// What browsing a catalog asks of the OPDS client (#1521): its feeds, and
 /// a search. A seam so that a test browses a catalog held in memory.
@@ -27,12 +29,15 @@ typedef CatalogFeedsOpener = CatalogFeeds Function(
 
 /// The feeds of a catalog as `OpdsClient` reads them.
 final class OpdsCatalogFeeds implements CatalogFeeds {
-  /// Reads [catalog] with [access].
-  new(Catalog catalog, CatalogAccess access)
+  /// Reads [catalog] with [access]. When it is one of the public catalogs
+  /// ([among], the list by default) that has a search of its own to fall back
+  /// on, it searches with that when its description is dead.
+  new(Catalog catalog, CatalogAccess access, {List<PublicCatalog>? among})
     : _client = OpdsClient(
         catalog: catalog.uri,
         credentials: access.credentials,
         trustedFingerprint: access.trustedFingerprint,
+        fallbackSearch: publicCatalogOf(catalog, among: among)?.search,
       );
 
   final OpdsClient _client;

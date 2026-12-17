@@ -358,6 +358,14 @@ final class SpanishStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Calendario';
   @override
+  String get journalCalendarNewTabTitle =>
+      'Abrir las entradas en una pestaña nueva';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Una entrada abierta desde el calendario tiene su propia pestaña '
+      'en vez de ocupar la de la nota abierta. En el teléfono todas las '
+      'notas siguen abiertas de todos modos.';
+  @override
   String get journalEventTimesTitle => 'Horas de los eventos';
   @override
   String get journalEventTimesSubtitle =>
@@ -457,6 +465,428 @@ final class SpanishStrings extends Strings {
   String get epubProgressShowChapter => 'Mostrar el progreso en el capítulo';
   @override
   String get epubMoreTooltip => 'Más para este libro';
+
+  @override
+  String get epubEditAction => 'Editar texto';
+
+  @override
+  String get epubEditFromHere => 'Editar desde aquí';
+
+  @override
+  String get epubEditBack => 'Volver a la lectura';
+
+  @override
+  String get epubEditPreviousChapter => 'Capítulo anterior';
+
+  @override
+  String get epubEditNextChapter => 'Capítulo siguiente';
+
+  @override
+  String get epubEditChecking => 'Comprobando si este libro se puede editar…';
+
+  @override
+  String get epubEditNeedsLibrary =>
+      'Añade el libro a la biblioteca para editarlo.';
+
+  @override
+  String get epubEditProtected =>
+      'Este libro está protegido (DRM): no se puede editar.';
+
+  @override
+  String get epubEditSigned =>
+      'Este libro está firmado por su editorial: un cambio rompería la firma.';
+
+  @override
+  String get epubEditUnsupportedZip =>
+      'El archivo de este libro está construido de una forma que no se puede '
+      'reescribir con seguridad.';
+
+  @override
+  String get epubEditNotABook => 'Este archivo no es un libro EPUB.';
+
+  @override
+  String get epubEditUnreadable =>
+      'No se pudo leer este libro para comprobarlo.';
+
+  @override
+  String epubEditLocked(String reason) => 'Solo lectura: $reason';
+
+  @override
+  String epubEditChapterLocked(String reason) =>
+      'Este capítulo no se puede editar: $reason';
+
+  @override
+  String epubEditChanged(int count) => count == 0
+      ? 'Sin cambios'
+      : count == 1
+      ? '1 párrafo modificado'
+      : '$count párrafos modificados';
+
+  @override
+  String get epubEditDraftKept => 'Borrador guardado en este dispositivo';
+
+  @override
+  String epubEditStrip(int count) =>
+      count == 1 ? '1 párrafo por guardar' : '$count párrafos por guardar';
+
+  @override
+  String get epubEditStripMerged =>
+      'El libro cambió después de que escribieras estos cambios. Se aplicaron '
+      'de nuevo donde el texto es el mismo.';
+
+  @override
+  String get epubEditContinue => 'Seguir editando';
+
+  @override
+  String get epubEditDiscard => 'Descartar';
+
+  @override
+  String get epubEditDiscardTitle => '¿Descartar los cambios?';
+
+  @override
+  String get epubEditDiscardBody =>
+      'Los cambios de este libro que no se han guardado se perderán. No se '
+      'puede deshacer.';
+
+  @override
+  String epubEditUnplacedBanner(int count) => count == 1
+      ? '1 de tus párrafos no se pudo colocar en el libro modificado'
+      : '$count de tus párrafos no se pudieron colocar en el libro modificado';
+
+  @override
+  String get epubEditShow => 'Mostrar';
+
+  @override
+  String get epubEditUnplacedTitle => 'Párrafos que no se pudieron colocar';
+
+  @override
+  String get epubEditUnplacedBody =>
+      'El libro cambió después de que los escribieras. Se conservan aquí '
+      'hasta que los pongas donde corresponde o los descartes.';
+
+  @override
+  String get epubEditCopy => 'Copiar';
+
+  @override
+  String get epubEditDismiss => 'Descartar';
+
+  @override
+  String get epubEditBookChanged =>
+      'El libro cambió en el disco desde que se abrió. Se está leyendo de '
+      'nuevo.';
+
+  @override
+  String get epubEditLoadFailed =>
+      'No se pudo abrir este capítulo para editarlo.';
+
+  @override
+  String epubEditEditorLabel(String chapter) => 'Editando $chapter';
+
+  @override
+  String get epubEditLineBreak => 'Salto de línea en el párrafo';
+
+  @override
+  String get epubEditNewParagraph => 'Párrafo nuevo';
+
+  @override
+  String get epubLockBytes =>
+      'su texto no se puede volver a escribir byte a byte';
+
+  @override
+  String get epubLockNotXml => 'el capítulo no está bien formado';
+
+  @override
+  String get epubLockNoBody => 'el capítulo no tiene cuerpo';
+
+  @override
+  String get epubLockNotTraced => 'no se encontró su lugar en el libro';
+
+  @override
+  String get epubLockSeveralElements =>
+      'está formado por varios elementos del libro';
+
+  @override
+  String get epubLockMergedCells => 'una tabla con celdas combinadas';
+
+  @override
+  String get epubLockNestedTable => 'una tabla dentro de una tabla';
+
+  @override
+  String get epubLockUnevenRows =>
+      'una tabla cuyas filas tienen distinto número de celdas';
+
+  @override
+  String get epubLockSvg => 'un dibujo vectorial';
+
+  @override
+  String get epubLockFormula => 'una fórmula';
+
+  @override
+  String get epubLockForeign =>
+      'contiene un elemento que el texto no puede conservar';
+
+  @override
+  String get epubLockMissingPicture => 'una imagen que el libro no tiene';
+
+  @override
+  String get epubLockCode => 'código';
+
+  @override
+  String get epubLockTerm => 'un término de una lista de definiciones';
+
+  @override
+  String get epubLockCallout => 'un recuadro destacado o un diagrama';
+
+  @override
+  String get epubLockTextAfterList => 'palabras después de una lista anidada';
+
+  @override
+  String get epubLockFrontMatter => 'frontmatter';
+
+  @override
+  String get epubLockHtmlBlock => 'un bloque HTML';
+
+  @override
+  String get epubLockLinkDefinition => 'una definición de enlace';
+
+  @override
+  String get epubLockColumns => 'columnas';
+
+  @override
+  String get epubLockAppBlock => 'un bloque que un libro no puede contener';
+
+  @override
+  String get epubLockContents => 'el índice del libro';
+
+  @override
+  String epubFailNotStorable(String what) =>
+      'Un libro no puede guardar esto: $what.';
+
+  @override
+  String get epubFailNoteAdded =>
+      'No se puede añadir una nota al pie: las notas al pie de un capítulo '
+      'son las del libro.';
+
+  @override
+  String get epubFailNoteStillCited =>
+      'Se quitó el texto de una nota al pie mientras el capítulo aún la cita.';
+
+  @override
+  String get epubFailDanglingNote =>
+      'Hay una referencia a una nota al pie que no existe.';
+
+  @override
+  String get epubFailTableColumns =>
+      'No se pueden añadir ni quitar columnas de una tabla.';
+
+  @override
+  String get epubFailTableAlignment =>
+      'No se puede dar una alineación a las columnas de una tabla.';
+
+  @override
+  String get epubFailTaskBox =>
+      'No se puede añadir ni quitar una casilla de un elemento de lista.';
+
+  @override
+  String get epubFailKindChange =>
+      'Un bloque no se puede convertir en este tipo de bloque.';
+
+  @override
+  String get epubFailNoPlace => 'No hay lugar en el capítulo para este bloque.';
+
+  @override
+  String get epubFailFormatting =>
+      'No se puede cambiar el formato de este párrafo.';
+
+  @override
+  String get epubFailRunsMerge =>
+      'Al quitarlo, el texto de ambos lados quedaría unido en un solo párrafo.';
+
+  @override
+  String get epubFailItemShape =>
+      'Un elemento de lista o una nota al pie solo puede contener un bloque.';
+
+  @override
+  String get epubFailEmptyChapter => 'El capítulo se quedaría sin texto.';
+
+  @override
+  String get epubFailUnreadable =>
+      'No se pudo leer con seguridad un bloque del libro.';
+
+  @override
+  String get epubFailMismatch =>
+      'El capítulo no se leería de vuelta tal como se escribió.';
+
+  @override
+  String get epubFailMalformed => 'El capítulo no estaría bien formado.';
+
+  @override
+  String get epubEditElsewhere => 'Este libro se está editando en otro lugar.';
+
+  @override
+  String epubReviewTitleIn(int count, String book) => count == 1
+      ? '1 párrafo modificado en “$book”'
+      : '$count párrafos modificados en “$book”';
+
+  @override
+  String get epubReviewWorking => 'Leyendo tus cambios…';
+
+  @override
+  String get epubReviewKindChanged => 'Modificado';
+
+  @override
+  String get epubReviewKindReformatted => 'Formato modificado';
+
+  @override
+  String get epubReviewKindAdded => 'Añadido';
+
+  @override
+  String get epubReviewKindRemoved => 'Eliminado';
+
+  @override
+  String get epubReviewKindMoved => 'Movido';
+
+  @override
+  String get epubReviewBefore => 'Antes';
+
+  @override
+  String get epubReviewAfter => 'Después';
+
+  @override
+  String get epubReviewUndo => 'Deshacer este cambio';
+
+  @override
+  String epubReviewHintFollow(int count) => count == 1
+      ? 'Se actualiza 1 marca de tus notas'
+      : 'Se actualizan $count marcas de tus notas';
+
+  @override
+  String epubReviewHintLost(int count) => count == 1
+      ? '1 marca se queda en su nota, sin lugar en el libro'
+      : '$count marcas se quedan en sus notas, sin lugar en el libro';
+
+  @override
+  String epubReviewHighlights(int count) => count == 1
+      ? '1 resaltado sigue al texto'
+      : '$count resaltados siguen al texto';
+
+  @override
+  String epubReviewAnnotations(int count) => count == 1
+      ? '1 anotación sigue al texto'
+      : '$count anotaciones siguen al texto';
+
+  @override
+  String epubReviewLinks(int count) => count == 1
+      ? 'Se actualiza 1 enlace a este libro'
+      : 'Se actualizan $count enlaces a este libro';
+
+  @override
+  String epubReviewLost(int count) => count == 1
+      ? '1 pasaje ya no tiene lugar en el libro. Su resaltado se queda en la '
+            'nota.'
+      : '$count pasajes ya no tienen lugar en el libro. Sus resaltados se '
+            'quedan en las notas.';
+
+  @override
+  String epubReviewLostItem(String note, String quote) => '$note: “$quote”';
+
+  @override
+  String epubReviewQuotesKept(int count) => count == 1
+      ? '1 cita que cambiaste en tus notas se deja tal como está.'
+      : '$count citas que cambiaste en tus notas se dejan tal como están.';
+
+  @override
+  String epubReviewUnread(int count) => count == 1
+      ? 'No se pudo leer 1 nota. Se vuelve a intentar al guardar.'
+      : 'No se pudieron leer $count notas. Se vuelve a intentar al guardar.';
+
+  @override
+  String get epubReviewTrash =>
+      'El libro tal como era va a la papelera, desde donde puedes restaurarlo.';
+
+  @override
+  String epubReviewSyncSize(String size) =>
+      'La sincronización volverá a enviar el archivo entero ($size).';
+
+  @override
+  String get epubReviewNoTrash =>
+      'La papelera está desactivada: no habrá forma de volver al libro tal '
+      'como era.';
+
+  @override
+  String get epubReviewNoTrashConfirm => 'Guardar sin vuelta atrás';
+
+  @override
+  String get epubReviewCannot => 'Este párrafo no se puede escribir';
+
+  @override
+  String get epubReviewGoTo => 'Ir al párrafo';
+
+  @override
+  String get epubReviewSave => 'Guardar en el libro';
+
+  @override
+  String get epubReviewDiscardAll => 'Descartar todo';
+
+  @override
+  String get epubReviewKeepWriting => 'Seguir escribiendo';
+
+  @override
+  String get epubReviewUnplacedNote => 'Sin colocar: se queda en tu borrador';
+
+  @override
+  String get epubReviewEmpty => 'No hay nada que guardar.';
+
+  @override
+  String get epubReviewBroken => 'No se pudieron revisar los cambios.';
+
+  @override
+  String get epubReviewBrokenChanged =>
+      'El libro cambió en el disco. Vuelve al editor: el libro se leerá de '
+      'nuevo.';
+
+  @override
+  String get epubSaving => 'Guardando…';
+
+  @override
+  String get epubSaved => 'Guardado en el libro.';
+
+  @override
+  String get epubSaveChanged =>
+      'El libro cambió en el disco mientras escribías. Tus cambios se '
+      'aplicaron a su texto nuevo: revísalos y guarda de nuevo.';
+
+  @override
+  String get epubSaveUnverified =>
+      'El libro nuevo no coincidía con el anterior, así que no se cambió nada.';
+
+  @override
+  String get epubSaveRefused =>
+      'Este libro ya no se puede editar, así que no se cambió nada.';
+
+  @override
+  String get epubSaveUnwritable =>
+      'No se pudo escribir el libro: no hay espacio o permiso. No se cambió '
+      'nada.';
+
+  @override
+  String get epubSaveStale =>
+      'El texto cambió mientras se comprobaban los cambios. Revísalos y '
+      'guarda de nuevo.';
+
+  @override
+  String epubSavedNotesFailed(int count) => count == 1
+      ? 'El libro está guardado, pero no se pudo actualizar 1 nota.'
+      : 'El libro está guardado, pero no se pudieron actualizar $count notas.';
+
+  @override
+  String get epubSaveTryAgain => 'Reintentar';
+
+  @override
+  String get epubSaveUnexpected =>
+      'No se pudo guardar el libro. No se cambió nada; los detalles están en '
+      'el registro.';
+
   @override
   String get epubShowControlsHint => 'Mostrar los controles';
   @override
@@ -1271,6 +1701,8 @@ final class SpanishStrings extends Strings {
   @override
   String get readerFindListTooltip => 'Todas las coincidencias';
   @override
+  String get readerContentsFilter => 'Filtrar títulos';
+  @override
   String get editorFindReplaceModeTooltip => 'Modo reemplazo';
   @override
   String get editorReplaceOneTooltip => 'Reemplazar esta coincidencia';
@@ -1309,7 +1741,8 @@ final class SpanishStrings extends Strings {
   String get tagRenameMergeAction => 'Fusionar';
   @override
   String get tagRenameInvalid =>
-      'Una etiqueta se compone de letras, dígitos, _ y -, con / entre sus partes';
+      'Una etiqueta se compone de letras, dígitos, _ y -, con / entre sus '
+      'partes';
   @override
   String tagRenameDone(String tag, int notes) =>
       'Renombrada a #$tag en $notes nota(s)';
@@ -6064,6 +6497,17 @@ final class SpanishStrings extends Strings {
   @override
   String get comicModeStream => 'Flujo continuo';
   @override
+  String get comicWidthTitle => 'Ancho de las páginas';
+  @override
+  String get comicWidthAutomatic => 'Automático';
+  @override
+  String get comicWidthCustom => 'Personalizado';
+  @override
+  String get comicWidthWindow => 'Toda la ventana';
+  @override
+  String get comicWidthHint =>
+      'En una pantalla más estrecha, las páginas la llenan.';
+  @override
   String get comicAxisTitle => 'Las páginas pasan';
   @override
   String get comicAxisHorizontal => 'Horizontalmente';
@@ -6227,9 +6671,101 @@ final class SpanishStrings extends Strings {
   @override
   String get shelfReading => 'Leyendo';
   @override
-  String get shelfGridPending =>
-      'Aquí aparecerán los libros de la biblioteca, con portadas, filtros y '
-      'orden. Esa parte aún está por llegar.';
+  String get shelfAll => 'Todos';
+  @override
+  String get shelfFound => 'Encontrados';
+  @override
+  String get shelfUnread => 'Sin leer';
+  @override
+  String get shelfRead => 'Leídos';
+  @override
+  String get shelfComics => 'Cómics';
+  @override
+  String get shelfKind => 'Formato';
+  @override
+  String get shelfState => 'Estado de lectura';
+  @override
+  String get shelfRating => 'Valoración';
+  @override
+  String get shelfRatingAny => 'Cualquier valoración';
+  @override
+  String get shelfRated => 'Valorados';
+  @override
+  String get shelfUnrated => 'Sin valorar';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars estrellas o más';
+  @override
+  String shelfStars(int stars) => '$stars de 5 estrellas';
+  @override
+  String get shelfWithReview => 'Con reseña';
+  @override
+  String get shelfWithHighlights => 'Con resaltados';
+  @override
+  String get shelfOrigin => 'Catálogo';
+  @override
+  String get shelfOriginAny => 'Cualquier origen';
+  @override
+  String get shelfByHand => 'Añadidos a mano';
+  @override
+  String get shelfAuthor => 'Autor';
+  @override
+  String get shelfAuthorAny => 'Cualquier autor';
+  @override
+  String get shelfSeries => 'Serie';
+  @override
+  String get shelfSeriesAny => 'Cualquier serie';
+  @override
+  String get shelfFindName => 'Buscar un nombre';
+  @override
+  String get shelfYourRating => 'Tu valoración';
+  @override
+  String get shelfRatingHint =>
+      'Toca de nuevo la estrella elegida para quitarla';
+  @override
+  String get shelfReview => 'Reseña';
+  @override
+  String get shelfReviewHint => '¿Qué te ha parecido?';
+  @override
+  String get shelfReviewWhere =>
+      'Se guarda al principio de la nota de anotaciones del libro';
+  @override
+  String shelfReadOn(String date) => 'Leído el $date';
+  @override
+  String get shelfMarkRead => 'Marcar como leído';
+  @override
+  String get shelfMarkUnread => 'Marcar como no leído';
+  @override
+  String get shelfReadAgain => 'Volver a leer desde el principio';
+  @override
+  String get shelfBookDetails => 'Ficha del libro';
+  @override
+  String get shelfVerdictFailed => 'No se pudo escribir la nota del libro';
+  @override
+  String get shelfOpenPlace => 'Abrir el lugar';
+  @override
+  String get shelfSearch => 'Buscar en los libros';
+  @override
+  String get shelfSearchHint => 'Título o autor';
+  @override
+  String get shelfSort => 'Ordenar por';
+  @override
+  String get shelfSortLastRead => 'Última lectura';
+  @override
+  String get shelfSortTitle => 'Título';
+  @override
+  String get shelfSortAdded => 'Fecha de adición';
+  @override
+  String get shelfFilters => 'Filtros';
+  @override
+  String get shelfClearFilters => 'Quitar filtros';
+  @override
+  String get shelfNoBooks =>
+      'Aún no hay libros. Aquí aparecen los EPUB, los PDF y los cómics de la '
+      'biblioteca.';
+  @override
+  String get shelfNoMatch => 'Ningún libro coincide con estos filtros.';
+  @override
+  String get shelfLoadFailed => 'No se pudieron leer los libros.';
   @override
   String get catalogStorageFull => 'No queda espacio en este dispositivo.';
   @override
@@ -6249,4 +6785,24 @@ final class SpanishStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Los libros van aquí, una carpeta por autor.';
+  @override
+  String get catalogReadOnline => 'Leer en línea';
+  @override
+  String get catalogPageNotPicture => 'El catálogo no ha enviado una imagen.';
+  @override
+  String get catalogPagesNotListed =>
+      'El catálogo no ha enviado la lista de páginas de este cómic.';
+  @override
+  String get catalogPublicTitle => 'Catálogos públicos';
+  @override
+  String get catalogPublicAdded => 'Añadido';
+  @override
+  String get catalogPublicGutenberg =>
+      'Libros gratuitos de dominio público, en muchos idiomas';
+  @override
+  String get catalogPublicTextos =>
+      'Clásicos de la literatura gratuitos, en español';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Literatura polaca gratuita y lecturas escolares';
 }

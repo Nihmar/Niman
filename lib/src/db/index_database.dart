@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:niman/src/db/notes_fts.dart';
+import 'package:niman/src/db/shelf_books_table.dart' as shelf;
 import 'package:niman/src/db/stem_state.dart';
 import 'package:niman/src/db/stem_trigrams.dart' as stem_trigrams;
 import 'package:niman/src/db/tag_counts.dart' as tag_counts;
@@ -456,6 +457,11 @@ class IndexDatabase extends _$IndexDatabase {
   /// exists, a contains lookup of a name answers without it.
   Future<void> ensureStemTrigrams() => stem_trigrams.ensureStemTrigrams(this);
 
+  /// Builds the books of the Shelf (#1522) on a file from before them, filled
+  /// from the files on hand; nothing when it has them. Until they exist the
+  /// Shelf has no grid to draw.
+  Future<void> ensureShelfBooks() => shelf.ensureShelfBooks(this);
+
   /// The tables an upgrade drops, dependents before the rows they key on.
   static const List<String> _allTables = [
     'notes_fts',
@@ -466,6 +472,8 @@ class IndexDatabase extends _$IndexDatabase {
     'note_headings',
     'note_blocks',
     tag_counts.tagCountsTable,
+    shelf.shelfAuthorsTable,
+    shelf.shelfBooksTable,
     'pending_links',
     'dangling_links',
     'frontmatter_fields',
@@ -490,6 +498,7 @@ class IndexDatabase extends _$IndexDatabase {
     await db.customStatement(_createTreeIndex);
     await tag_counts.createTagCounts(db);
     await stem_trigrams.createStemTrigrams(db);
+    await shelf.createShelfBooks(db);
   }
 
   @override

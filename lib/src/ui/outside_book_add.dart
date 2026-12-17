@@ -14,13 +14,13 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:niman/src/comic/comic_choice_store.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/library_settings.dart'
     show defaultAttachmentsFolder;
 import 'package:niman/src/library/book_into_library.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/reading/outside_place.dart';
+import 'package:niman/src/reading/outside_place_carry.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/ui/library_folder_tile.dart';
 import 'package:niman/src/ui/outside_book.dart';
@@ -141,34 +141,17 @@ final class OutsideBookAdd {
       libraryRoot,
       p.joinAll([libraryRoot, ...added.path.split('/')]),
     );
-    await _carryPlace(libraryRoot, added.path, place);
+    // Read now: the reader has had the folder question to rest in, so what
+    // the pane keeps as they move is on the device by now.
+    if (place != null) {
+      await carryPlaceToLibrary(
+        place: place,
+        positions: ReadingPositions(libraryRoot),
+        path: added.path,
+      );
+    }
     return () {
       if (root() == libraryRoot) open(added.path);
     };
-  }
-
-  /// Writes where the book was left outside the library as its place in the
-  /// library, read now: the reader has had the folder question to rest in,
-  /// so what the pane keeps as they move is on the device by now. A comic
-  /// takes the choice made for it too. What cannot be carried costs the place
-  /// or the choice, not the book.
-  Future<void> _carryPlace(
-    String libraryRoot,
-    String path,
-    OutsidePlace? place,
-  ) async {
-    if (place == null) return;
-    try {
-      final positions = ReadingPositions(libraryRoot);
-      final location = await place.store.read(place.key);
-      if (location != null) await positions.write(path, location);
-      // Only a comic has a choice to carry.
-      final Object store = place.store;
-      if (store is! ComicChoiceStore) return;
-      final choice = await store.comicChoice(place.key);
-      if (!choice.isEmpty) await positions.setComicChoice(path, choice);
-    } on Object catch (error) {
-      _log.warning('the place of $path was not carried: $error');
-    }
   }
 }

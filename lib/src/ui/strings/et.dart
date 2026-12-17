@@ -350,6 +350,13 @@ final class EstonianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalender';
   @override
+  String get journalCalendarNewTabTitle => 'Ava sissekanded uuel vahekaardil';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Kalendrist avatud sissekanne saab oma vahekaardi ega võta avatud '
+      'märkme kohta. Telefonis jäävad kõik märkmed niikuinii '
+      'avatuks.';
+  @override
   String get journalEventTimesTitle => 'Sündmuste ajad';
   @override
   String get journalEventTimesSubtitle =>
@@ -445,6 +452,424 @@ final class EstonianStrings extends Strings {
   String get epubProgressShowChapter => 'Näita edenemist peatükis';
   @override
   String get epubMoreTooltip => 'Veel selle raamatu jaoks';
+
+  @override
+  String get epubEditAction => 'Redigeeri teksti';
+
+  @override
+  String get epubEditFromHere => 'Redigeeri siit alates';
+
+  @override
+  String get epubEditBack => 'Tagasi lugemise juurde';
+
+  @override
+  String get epubEditPreviousChapter => 'Eelmine peatükk';
+
+  @override
+  String get epubEditNextChapter => 'Järgmine peatükk';
+
+  @override
+  String get epubEditChecking =>
+      'Kontrollitakse, kas seda raamatut saab redigeerida…';
+
+  @override
+  String get epubEditNeedsLibrary =>
+      'Raamatu redigeerimiseks lisa see kogusse.';
+
+  @override
+  String get epubEditProtected =>
+      'See raamat on kaitstud (DRM): seda ei saa redigeerida.';
+
+  @override
+  String get epubEditSigned =>
+      'See raamat on kirjastaja allkirjastatud: muudatus rikuks allkirja.';
+
+  @override
+  String get epubEditUnsupportedZip =>
+      'Selle raamatu fail on ehitatud nii, et seda ei saa turvaliselt ümber '
+      'kirjutada.';
+
+  @override
+  String get epubEditNotABook => 'See fail ei ole EPUB-raamat.';
+
+  @override
+  String get epubEditUnreadable =>
+      'Seda raamatut ei õnnestunud kontrollimiseks lugeda.';
+
+  @override
+  String epubEditLocked(String reason) => 'Ainult lugemiseks: $reason';
+
+  @override
+  String epubEditChapterLocked(String reason) =>
+      'Seda peatükki ei saa redigeerida: $reason';
+
+  @override
+  String epubEditChanged(int count) => count == 0
+      ? 'Muudatusi pole'
+      : count == 1
+      ? '1 lõik muudetud'
+      : '$count lõiku muudetud';
+
+  @override
+  String get epubEditDraftKept => 'Mustand salvestatud sellesse seadmesse';
+
+  @override
+  String epubEditStrip(int count) =>
+      count == 1 ? '1 lõik salvestamata' : '$count lõiku salvestamata';
+
+  @override
+  String get epubEditStripMerged =>
+      'Raamat muutus pärast seda, kui sa need muudatused kirjutasid. Neid '
+      'rakendati uuesti seal, kus tekst on sama.';
+
+  @override
+  String get epubEditContinue => 'Jätka redigeerimist';
+
+  @override
+  String get epubEditDiscard => 'Loobu';
+
+  @override
+  String get epubEditDiscardTitle => 'Kas loobuda muudatustest?';
+
+  @override
+  String get epubEditDiscardBody =>
+      'Selle raamatu salvestamata muudatused lähevad kaotsi. Seda ei saa '
+      'tagasi võtta.';
+
+  @override
+  String epubEditUnplacedBanner(int count) =>
+      '$count sinu lõiku ei õnnestunud muudetud raamatus paigutada';
+
+  @override
+  String get epubEditShow => 'Kuva';
+
+  @override
+  String get epubEditUnplacedTitle => 'Lõigud, mida ei õnnestunud paigutada';
+
+  @override
+  String get epubEditUnplacedBody =>
+      'Raamat muutus pärast nende kirjutamist. Need hoitakse siin, kuni paned '
+      'need õigesse kohta või loobud neist.';
+
+  @override
+  String get epubEditCopy => 'Kopeeri';
+
+  @override
+  String get epubEditDismiss => 'Aldesta';
+
+  @override
+  String get epubEditBookChanged =>
+      'Raamat muutus kettal pärast avamist. Seda loetakse uuesti.';
+
+  @override
+  String get epubEditLoadFailed =>
+      'Seda peatükki ei õnnestunud redigeerimiseks avada.';
+
+  @override
+  String epubEditEditorLabel(String chapter) => 'Redigeeritakse: $chapter';
+
+  @override
+  String get epubEditLineBreak => 'Reavahetus lõigus';
+
+  @override
+  String get epubEditNewParagraph => 'Uus lõik';
+
+  @override
+  String get epubLockBytes => 'selle teksti ei saa baithaaval tagasi kirjutada';
+
+  @override
+  String get epubLockNotXml => 'peatükk ei ole korrektselt vormistatud';
+
+  @override
+  String get epubLockNoBody => 'peatükil puudub põhiosa';
+
+  @override
+  String get epubLockNotTraced => 'selle kohta raamatus ei leitud';
+
+  @override
+  String get epubLockSeveralElements =>
+      'see koosneb mitmest raamatu elemendist';
+
+  @override
+  String get epubLockMergedCells => 'tabel ühendatud lahtritega';
+
+  @override
+  String get epubLockNestedTable => 'tabel tabeli sees';
+
+  @override
+  String get epubLockUnevenRows =>
+      'tabel, mille ridades on erinev arv lahtreid';
+
+  @override
+  String get epubLockSvg => 'vektorjoonis';
+
+  @override
+  String get epubLockFormula => 'valem';
+
+  @override
+  String get epubLockForeign =>
+      'selles on element, mida tekst ei suuda säilitada';
+
+  @override
+  String get epubLockMissingPicture => 'pilt, mida raamatus ei ole';
+
+  @override
+  String get epubLockCode => 'kood';
+
+  @override
+  String get epubLockTerm => 'definitsiooniloendi termin';
+
+  @override
+  String get epubLockCallout => 'esiletõstetud kast või diagramm';
+
+  @override
+  String get epubLockTextAfterList => 'sõnad pesastatud loendi järel';
+
+  @override
+  String get epubLockFrontMatter => 'frontmatter';
+
+  @override
+  String get epubLockHtmlBlock => 'HTML-plokk';
+
+  @override
+  String get epubLockLinkDefinition => 'viite definitsioon';
+
+  @override
+  String get epubLockColumns => 'veerud';
+
+  @override
+  String get epubLockAppBlock => 'plokk, mida raamat ei saa sisaldada';
+
+  @override
+  String get epubLockContents => 'raamatu sisukord';
+
+  @override
+  String epubFailNotStorable(String what) =>
+      'Raamat ei saa seda salvestada: $what.';
+
+  @override
+  String get epubFailNoteAdded =>
+      'Joonealust märkust ei saa lisada: peatüki joonealused märkused '
+      'kuuluvad raamatule.';
+
+  @override
+  String get epubFailNoteStillCited =>
+      'Joonealuse märkuse tekst eemaldati, kuigi peatükk viitab sellele '
+      'endiselt.';
+
+  @override
+  String get epubFailDanglingNote =>
+      'On viide joonealusele märkusele, mida ei ole olemas.';
+
+  @override
+  String get epubFailTableColumns =>
+      'Tabeli veerge ei saa lisada ega eemaldada.';
+
+  @override
+  String get epubFailTableAlignment =>
+      'Tabeli veergudele ei saa joondust määrata.';
+
+  @override
+  String get epubFailTaskBox =>
+      'Märkeruutu ei saa loendi punktile lisada ega sellelt eemaldada.';
+
+  @override
+  String get epubFailKindChange => 'Plokist ei saa teha seda liiki plokki.';
+
+  @override
+  String get epubFailNoPlace => 'Peatükis pole sellele plokile kohta.';
+
+  @override
+  String get epubFailFormatting => 'Selle lõigu vormingut ei saa muuta.';
+
+  @override
+  String get epubFailRunsMerge =>
+      'Selle eemaldamine liidaks teksti mõlemal pool üheks lõiguks.';
+
+  @override
+  String get epubFailItemShape =>
+      'Loendi punkt või joonealune märkus saab sisaldada ainult ühte plokki.';
+
+  @override
+  String get epubFailEmptyChapter => 'Peatükile ei jääks teksti.';
+
+  @override
+  String get epubFailUnreadable =>
+      'Raamatu plokki ei õnnestunud turvaliselt lugeda.';
+
+  @override
+  String get epubFailMismatch =>
+      'Peatükk ei loeks tagasi nii, nagu see kirjutati.';
+
+  @override
+  String get epubFailMalformed => 'Peatükk ei oleks korrektselt vormistatud.';
+
+  @override
+  String get epubEditElsewhere => 'Seda raamatut redigeeritakse mujal.';
+
+  @override
+  String epubReviewTitleIn(int count, String book) => count == 1
+      ? '1 lõik muudetud raamatus „$book“'
+      : '$count lõiku muudetud raamatus „$book“';
+
+  @override
+  String get epubReviewWorking => 'Sinu muudatusi loetakse…';
+
+  @override
+  String get epubReviewKindChanged => 'Muudetud';
+
+  @override
+  String get epubReviewKindReformatted => 'Vorming muudetud';
+
+  @override
+  String get epubReviewKindAdded => 'Lisatud';
+
+  @override
+  String get epubReviewKindRemoved => 'Eemaldatud';
+
+  @override
+  String get epubReviewKindMoved => 'Liigutatud';
+
+  @override
+  String get epubReviewBefore => 'Enne';
+
+  @override
+  String get epubReviewAfter => 'Pärast';
+
+  @override
+  String get epubReviewUndo => 'Võta see muudatus tagasi';
+
+  @override
+  String epubReviewHintFollow(int count) => count == 1
+      ? '1 märgis sinu märkmetes uuendatakse'
+      : '$count märgist sinu märkmetes uuendatakse';
+
+  @override
+  String epubReviewHintLost(int count) => count == 1
+      ? '1 märgis jääb oma märkme juurde, raamatus pole sellele enam kohta'
+      : '$count märgist jääb oma märkmete juurde, raamatus pole neile enam '
+            'kohta';
+
+  @override
+  String epubReviewHighlights(int count) => count == 1
+      ? '1 esiletõst järgib teksti'
+      : '$count esiletõstu järgivad teksti';
+
+  @override
+  String epubReviewAnnotations(int count) =>
+      count == 1 ? '1 märkus järgib teksti' : '$count märkust järgivad teksti';
+
+  @override
+  String epubReviewLinks(int count) => count == 1
+      ? '1 viide sellele raamatule uuendatakse'
+      : '$count viidet sellele raamatule uuendatakse';
+
+  @override
+  String epubReviewLost(int count) => count == 1
+      ? '1 lõigul pole raamatus enam kohta. Selle esiletõst jääb märkmesse.'
+      : '$count lõigul pole raamatus enam kohta. Nende esiletõstud jäävad '
+            'märkmetesse.';
+
+  @override
+  String epubReviewLostItem(String note, String quote) => '$note: „$quote“';
+
+  @override
+  String epubReviewQuotesKept(int count) => count == 1
+      ? '1 tsitaat, mida märkmetes muutsid, jäetakse nii, nagu see on.'
+      : '$count tsitaati, mida märkmetes muutsid, jäetakse nii, nagu need on.';
+
+  @override
+  String epubReviewUnread(int count) => count == 1
+      ? '1 märget ei õnnestunud lugeda. Salvestamisel proovitakse uuesti.'
+      : '$count märget ei õnnestunud lugeda. Salvestamisel proovitakse uuesti.';
+
+  @override
+  String get epubReviewTrash =>
+      'Raamat sellisena, nagu see oli, läheb prügikasti, kust saad selle '
+      'taastada.';
+
+  @override
+  String epubReviewSyncSize(String size) =>
+      'Sünkroonimine saadab kogu faili uuesti ($size).';
+
+  @override
+  String get epubReviewNoTrash =>
+      'Prügikast on välja lülitatud: raamatu algse kujuni ei ole tagasiteed.';
+
+  @override
+  String get epubReviewNoTrashConfirm => 'Salvesta ilma tagasiteeta';
+
+  @override
+  String get epubReviewCannot => 'Seda lõiku ei saa kirjutada';
+
+  @override
+  String get epubReviewGoTo => 'Mine lõigu juurde';
+
+  @override
+  String get epubReviewSave => 'Salvesta raamatusse';
+
+  @override
+  String get epubReviewDiscardAll => 'Loobu kõigest';
+
+  @override
+  String get epubReviewKeepWriting => 'Jätka kirjutamist';
+
+  @override
+  String get epubReviewUnplacedNote => 'Paigutamata: jääb sinu mustandisse';
+
+  @override
+  String get epubReviewEmpty => 'Salvestada pole midagi.';
+
+  @override
+  String get epubReviewBroken => 'Muudatusi ei õnnestunud üle vaadata.';
+
+  @override
+  String get epubReviewBrokenChanged =>
+      'Raamat muutus kettal. Mine tagasi redaktori juurde: raamat loetakse '
+      'uuesti.';
+
+  @override
+  String get epubSaving => 'Salvestamine…';
+
+  @override
+  String get epubSaved => 'Raamatusse salvestatud.';
+
+  @override
+  String get epubSaveChanged =>
+      'Raamat muutus kettal, kui kirjutasid. Sinu muudatused rakendati selle '
+      'uuele tekstile: vaata need üle ja salvesta uuesti.';
+
+  @override
+  String get epubSaveUnverified =>
+      'Uus raamat ei ühtinud vanaga, seega ei muudetud midagi.';
+
+  @override
+  String get epubSaveRefused =>
+      'Seda raamatut ei saa enam redigeerida, seega ei muudetud midagi.';
+
+  @override
+  String get epubSaveUnwritable =>
+      'Raamatut ei õnnestunud kirjutada: ruumi või luba pole. Midagi ei '
+      'muudetud.';
+
+  @override
+  String get epubSaveStale =>
+      'Tekst muutus muudatuste kontrollimise ajal. Vaata need üle ja salvesta '
+      'uuesti.';
+
+  @override
+  String epubSavedNotesFailed(int count) => count == 1
+      ? 'Raamat on salvestatud, aga 1 märget ei õnnestunud uuendada.'
+      : 'Raamat on salvestatud, aga $count märget ei õnnestunud uuendada.';
+
+  @override
+  String get epubSaveTryAgain => 'Proovi uuesti';
+
+  @override
+  String get epubSaveUnexpected =>
+      'Raamatut ei õnnestunud salvestada. Midagi ei muudetud; üksikasjad on '
+      'logis.';
+
   @override
   String get epubShowControlsHint => 'Näita juhtnuppe';
   @override
@@ -1250,6 +1675,8 @@ final class EstonianStrings extends Strings {
   String get editorFindCloseTooltip => 'Sulge otsing';
   @override
   String get readerFindListTooltip => 'Kõik vasted';
+  @override
+  String get readerContentsFilter => 'Filtreeri pealkirju';
   @override
   String get editorFindReplaceModeTooltip => 'Asendamisrežiim';
   @override
@@ -5917,6 +6344,16 @@ final class EstonianStrings extends Strings {
   @override
   String get comicModeStream => 'Pidev voog';
   @override
+  String get comicWidthTitle => 'Lehekülgede laius';
+  @override
+  String get comicWidthAutomatic => 'Automaatne';
+  @override
+  String get comicWidthCustom => 'Kohandatud';
+  @override
+  String get comicWidthWindow => 'Kogu aken';
+  @override
+  String get comicWidthHint => 'Kitsamal ekraanil täidavad leheküljed selle.';
+  @override
   String get comicAxisTitle => 'Lehekülgi pööratakse';
   @override
   String get comicAxisHorizontal => 'Horisontaalselt';
@@ -6076,9 +6513,100 @@ final class EstonianStrings extends Strings {
   @override
   String get shelfReading => 'Pooleli';
   @override
-  String get shelfGridPending =>
-      'Siia tulevad raamatukogu raamatud koos kaante, filtrite ja '
-      'sortimisega. See osa on alles tulemas.';
+  String get shelfAll => 'Kõik';
+  @override
+  String get shelfFound => 'Leitud';
+  @override
+  String get shelfUnread => 'Lugemata';
+  @override
+  String get shelfRead => 'Loetud';
+  @override
+  String get shelfComics => 'Koomiksid';
+  @override
+  String get shelfKind => 'Vorming';
+  @override
+  String get shelfState => 'Lugemisolek';
+  @override
+  String get shelfRating => 'Hinnang';
+  @override
+  String get shelfRatingAny => 'Mis tahes hinnang';
+  @override
+  String get shelfRated => 'Hinnatud';
+  @override
+  String get shelfUnrated => 'Hindamata';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars tärni või rohkem';
+  @override
+  String shelfStars(int stars) => '$stars tärni 5-st';
+  @override
+  String get shelfWithReview => 'Arvustusega';
+  @override
+  String get shelfWithHighlights => 'Esiletõstetega';
+  @override
+  String get shelfOrigin => 'Kataloog';
+  @override
+  String get shelfOriginAny => 'Mis tahes päritolu';
+  @override
+  String get shelfByHand => 'Käsitsi lisatud';
+  @override
+  String get shelfAuthor => 'Autor';
+  @override
+  String get shelfAuthorAny => 'Mis tahes autor';
+  @override
+  String get shelfSeries => 'Sari';
+  @override
+  String get shelfSeriesAny => 'Mis tahes sari';
+  @override
+  String get shelfFindName => 'Otsi nime';
+  @override
+  String get shelfYourRating => 'Sinu hinnang';
+  @override
+  String get shelfRatingHint =>
+      'Hinnangu eemaldamiseks puuduta valitud tärni uuesti';
+  @override
+  String get shelfReview => 'Arvustus';
+  @override
+  String get shelfReviewHint => 'Mida sa sellest arvad?';
+  @override
+  String get shelfReviewWhere => 'Hoitakse raamatu märkuste märkme alguses';
+  @override
+  String shelfReadOn(String date) => 'Loetud $date';
+  @override
+  String get shelfMarkRead => 'Märgi loetuks';
+  @override
+  String get shelfMarkUnread => 'Märgi lugemata';
+  @override
+  String get shelfReadAgain => 'Loe uuesti algusest';
+  @override
+  String get shelfBookDetails => 'Raamatu teave';
+  @override
+  String get shelfVerdictFailed => 'Raamatu märget ei saanud kirjutada';
+  @override
+  String get shelfOpenPlace => 'Ava koht';
+  @override
+  String get shelfSearch => 'Otsi raamatutest';
+  @override
+  String get shelfSearchHint => 'Pealkiri või autor';
+  @override
+  String get shelfSort => 'Sorteeri järgi';
+  @override
+  String get shelfSortLastRead => 'Viimati loetud';
+  @override
+  String get shelfSortTitle => 'Pealkiri';
+  @override
+  String get shelfSortAdded => 'Lisamise kuupäev';
+  @override
+  String get shelfFilters => 'Filtrid';
+  @override
+  String get shelfClearFilters => 'Tühista filtrid';
+  @override
+  String get shelfNoBooks =>
+      'Raamatuid veel pole. Siin kuvatakse raamatukogu EPUB-id, PDF-id ja '
+      'koomiksid.';
+  @override
+  String get shelfNoMatch => 'Ükski raamat neile filtritele ei vasta.';
+  @override
+  String get shelfLoadFailed => 'Raamatuid ei õnnestunud lugeda.';
   @override
   String get catalogStorageFull => 'Seadmes pole enam ruumi.';
   @override
@@ -6097,4 +6625,24 @@ final class EstonianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Raamatud lähevad siia, iga autori jaoks eraldi kaust.';
+  @override
+  String get catalogReadOnline => 'Loe veebis';
+  @override
+  String get catalogPageNotPicture => 'Kataloog ei saatnud pilti.';
+  @override
+  String get catalogPagesNotListed =>
+      'Kataloog ei saatnud selle koomiksi lehekülgede loendit.';
+  @override
+  String get catalogPublicTitle => 'Avalikud kataloogid';
+  @override
+  String get catalogPublicAdded => 'Lisatud';
+  @override
+  String get catalogPublicGutenberg =>
+      'Tasuta avalikus omandis raamatud paljudes keeltes';
+  @override
+  String get catalogPublicTextos =>
+      'Tasuta kirjanduse klassika hispaania keeles';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Tasuta poola kirjandus ja koolilektüür';
 }

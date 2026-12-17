@@ -65,11 +65,12 @@ void main() {
 
     test('what a note was opened for is not asked of the tab shown next '
         '(#1510)', () {
-      selection.open(
-        'a.pdf',
-        request: const OpenRequest(anchor: 'page=5', find: ['spice']),
-      );
-      selection.follow('a.pdf');
+      selection
+        ..open(
+          'a.pdf',
+          request: const OpenRequest(anchor: 'page=5', find: ['spice']),
+        )
+        ..follow('a.pdf');
       expect(selection.request.anchor, 'page=5');
       selection.follow('b.pdf');
       expect(selection.request.anchor, isNull);

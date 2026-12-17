@@ -1,103 +1,139 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:niman/src/reading/reading_positions.dart';
-import 'package:niman/src/reading/reading_progress.dart';
-import 'package:niman/src/ui/home/tiles/continue_reading_tile.dart';
-import 'package:niman/src/ui/shelf/shelf_grid_pending.dart';
+import 'package:niman/src/shelf/covers/cover_request.dart';
+import 'package:niman/src/shelf/shelf_book.dart';
+import 'package:niman/src/ui/shelf/grid/shelf_book_sliver.dart';
+import 'package:niman/src/ui/shelf/grid/shelf_grid_controller.dart';
+import 'package:niman/src/ui/shelf/grid/shelf_grid_states.dart';
 import 'package:niman/src/ui/shelf/shelf_reading_row.dart';
+import 'package:niman/src/ui/strings.dart';
 
-/// The files of the library at a root being read, the latest first: what
-/// the **Reading** row lists.
-typedef ShelfReadingLoader = Future<List<ReadingEntry>> Function(String root);
-
-/// The files begun and not read through, and still there: the Home's
-/// *Continue reading* rule, read off `.niman/reading.json`.
-Future<List<ReadingEntry>> readShelfReading(String root) async {
-  final entries = await ReadingPositions(root).entries();
-  return await ContinueReadingTile.toContinue(root, entries);
-}
-
-/// The **In the library** page of the Shelf (#1523): the **Reading** row,
-/// and below it the place of the grid of the library's books.
+/// The **In the library** page of the Shelf (#1523): the **Reading** row, and
+/// below it the grid of the library's books under the filter and the order of
+/// [controller].
 ///
-/// The grid, its filters and its sort come with the index's `books` table
-/// (#1522); until then [ShelfGridPending] holds its place and says so.
+/// It is one scroll: [header], the row, a heading and the grid go up together.
+/// The row is there while no filter is on.
 final class ShelfLibraryPage extends StatefulWidget {
-  /// The page of the library at [root], opening files through [onOpen];
-  /// [header] sits above everything (the phone's **Catalogs** button).
+  /// The page of the books [controller] reads, opening files through
+  /// [onOpen] and books' own pages through [onBook];
+  /// [header] sits above everything (the filter bar, or the phone's
+  /// **Catalogs** button).
   const new({
-    required this.root,
+    required this.controller,
     required this.onOpen,
+    required this.onBook,
     this.header,
-    this.loader = readShelfReading,
+    this.covers,
     super.key,
   });
 
-  /// The library's absolute path, or null while none is open.
-  final String? root;
+  /// The books, the filter and the order.
+  final ShelfGridController controller;
 
   /// Opens a file at its library-relative path in its reader.
   final ValueChanged<String> onOpen;
 
+  /// Opens a book's page (#1524).
+  final ValueChanged<ShelfBook> onBook;
+
   /// What heads the page, if anything.
   final Widget? header;
 
-  /// Reads the files being read.
-  final ShelfReadingLoader loader;
+  /// Where the covers are asked for.
+  final BookCoverSource? covers;
 
   @override
   State<ShelfLibraryPage> createState() => _ShelfLibraryPageState();
 }
 
 final class _ShelfLibraryPageState extends State<ShelfLibraryPage> {
-  List<ReadingEntry> _reading = const [];
-  int _reads = 0;
+  final ScrollController _scroll = ScrollController();
+  late int _tops = widget.controller.firstPages;
 
   @override
   void initState() {
     super.initState();
-    ReadingProgress.written.addListener(_load);
-    _load();
+    widget.controller.addListener(_toTop);
   }
 
   @override
   void didUpdateWidget(ShelfLibraryPage oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.root != widget.root) {
-      _reading = const [];
-      _load();
+    if (oldWidget.controller != widget.controller) {
+      oldWidget.controller.removeListener(_toTop);
+      widget.controller.addListener(_toTop);
+      _tops = widget.controller.firstPages;
     }
   }
 
   @override
   void dispose() {
-    ReadingProgress.written.removeListener(_load);
+    widget.controller.removeListener(_toTop);
+    _scroll.dispose();
     super.dispose();
   }
 
-  /// Reads the files being read, again after each position a reader writes.
-  void _load() => unawaited(_refresh());
-
-  Future<void> _refresh() async {
-    final root = widget.root;
-    if (root == null) return;
-    final read = ++_reads;
-    final entries = await widget.loader(root);
-    if (!mounted || read != _reads) return;
-    setState(() => _reading = entries);
+  // A new first page (filter, order, another library) starts at the top.
+  void _toTop() {
+    final tops = widget.controller.firstPages;
+    if (tops == _tops) return;
+    _tops = tops;
+    if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      key: const Key('shelf-library-page'),
-      children: [
-        ?widget.header,
-        ShelfReadingRow(entries: _reading, onOpen: widget.onOpen),
-        const SizedBox(height: 24),
-        const Center(child: ShelfGridPending()),
-      ],
+    final theme = Theme.of(context);
+    final controller = widget.controller;
+    final header = widget.header;
+    final onOpen = widget.onOpen;
+    final onBook = widget.onBook;
+    final covers = widget.covers;
+    return ListenableBuilder(
+      listenable: controller,
+      builder: (context, _) {
+        final c = controller;
+        return CustomScrollView(
+          // Kept across a visit to a catalog: the offset goes in the page
+          // storage with the key.
+          key: const PageStorageKey<String>('shelf-library-page'),
+          controller: _scroll,
+          slivers: [
+            if (header != null) SliverToBoxAdapter(child: header),
+            if (c.filter.isNone)
+              SliverToBoxAdapter(
+                child: ShelfReadingRow(
+                  items: c.reading,
+                  onOpen: onOpen,
+                  onBook: onBook,
+                  covers: covers,
+                  loading: c.isLoading,
+                ),
+              ),
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(16, 20, 16, 8),
+                child: Text(
+                  c.filter.isNone ? AppStrings.shelfAll : AppStrings.shelfFound,
+                  key: const Key('shelf-grid-heading'),
+                  style: theme.textTheme.titleSmall,
+                ),
+              ),
+            ),
+            if (c.items.isNotEmpty)
+              ShelfBookSliver(
+                items: c.items,
+                onOpen: onBook,
+                covers: covers,
+                onNearEnd: c.hasMore ? () => unawaited(c.loadMore()) : null,
+              ),
+            if (c.items.isEmpty || c.hasFailed) ShelfGridStates(controller: c),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+          ],
+        );
+      },
     );
   }
 }

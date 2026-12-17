@@ -357,6 +357,13 @@ final class BosnianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalendar';
   @override
+  String get journalCalendarNewTabTitle => 'Otvaraj unose u novoj kartici';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Unos otvoren iz kalendara dobija vlastitu karticu umjesto da '
+      'zauzme mjesto otvorene bilješke. Na telefonu sve bilješke ionako '
+      'ostaju otvorene.';
+  @override
   String get journalEventTimesTitle => 'Vremena događaja';
   @override
   String get journalEventTimesSubtitle =>
@@ -453,6 +460,480 @@ final class BosnianStrings extends Strings {
   String get epubProgressShowChapter => 'Prikaži napredak u poglavlju';
   @override
   String get epubMoreTooltip => 'Više za ovu knjigu';
+
+  @override
+  String get epubEditAction => 'Uredi tekst';
+
+  @override
+  String get epubEditFromHere => 'Uredi odavde';
+
+  @override
+  String get epubEditBack => 'Nazad na čitanje';
+
+  @override
+  String get epubEditPreviousChapter => 'Prethodno poglavlje';
+
+  @override
+  String get epubEditNextChapter => 'Sljedeće poglavlje';
+
+  @override
+  String get epubEditChecking => 'Provjera može li se ova knjiga uređivati…';
+
+  @override
+  String get epubEditNeedsLibrary =>
+      'Dodajte knjigu u biblioteku da biste je uređivali.';
+
+  @override
+  String get epubEditProtected =>
+      'Ova knjiga je zaštićena (DRM): ne može se uređivati.';
+
+  @override
+  String get epubEditSigned =>
+      'Ovu knjigu je potpisao izdavač: izmjena bi narušila potpis.';
+
+  @override
+  String get epubEditUnsupportedZip =>
+      'Datoteka ove knjige je građena tako da se ne može sigurno prepisati.';
+
+  @override
+  String get epubEditNotABook => 'Ova datoteka nije EPUB knjiga.';
+
+  @override
+  String get epubEditUnreadable =>
+      'Ova knjiga nije mogla biti pročitana radi provjere.';
+
+  @override
+  String epubEditLocked(String reason) => 'Samo za čitanje: $reason';
+
+  @override
+  String epubEditChapterLocked(String reason) =>
+      'Ovo poglavlje se ne može uređivati: $reason';
+
+  @override
+  String epubEditChanged(int count) => count == 0
+      ? 'Nema izmjena'
+      : count % 10 == 1 && count % 100 != 11
+      ? 'Izmijenjeno: $count pasus'
+      : 'Izmijenjeno: $count pasusa';
+
+  @override
+  String get epubEditDraftKept => 'Nacrt je sačuvan na ovom uređaju';
+
+  @override
+  String epubEditStrip(int count) => count % 10 == 1 && count % 100 != 11
+      ? 'Nesačuvano: $count pasus'
+      : 'Nesačuvano: $count pasusa';
+
+  @override
+  String get epubEditStripMerged =>
+      'Knjiga je izmijenjena nakon što ste napisali ove izmjene. Primijenjene '
+      'su ponovo tamo gdje je tekst isti.';
+
+  @override
+  String get epubEditContinue => 'Nastavi uređivanje';
+
+  @override
+  String get epubEditDiscard => 'Odbaci';
+
+  @override
+  String get epubEditDiscardTitle => 'Odbaciti izmjene?';
+
+  @override
+  String get epubEditDiscardBody =>
+      'Nesačuvane izmjene ove knjige bit će izgubljene. Ovo se ne može '
+      'poništiti.';
+
+  @override
+  String epubEditUnplacedBanner(int count) =>
+      count % 10 == 1 && count % 100 != 11
+      ? '$count vaš pasus nije mogao biti smješten u izmijenjenu knjigu'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count vaša pasusa nisu mogla biti smještena u izmijenjenu knjigu'
+      : '$count vaših pasusa nije moglo biti smješteno u izmijenjenu knjigu';
+
+  @override
+  String get epubEditShow => 'Prikaži';
+
+  @override
+  String get epubEditUnplacedTitle => 'Pasusi koji nisu mogli biti smješteni';
+
+  @override
+  String get epubEditUnplacedBody =>
+      'Knjiga je izmijenjena nakon što ste ih napisali. Čuvaju se ovdje dok '
+      'ih ne smjestite na pravo mjesto ili ih odbacite.';
+
+  @override
+  String get epubEditCopy => 'Kopiraj';
+
+  @override
+  String get epubEditDismiss => 'Odbaci';
+
+  @override
+  String get epubEditBookChanged =>
+      'Knjiga je izmijenjena na disku od otvaranja. Ponovo se čita.';
+
+  @override
+  String get epubEditLoadFailed =>
+      'Ovo poglavlje nije moglo biti otvoreno za uređivanje.';
+
+  @override
+  String epubEditEditorLabel(String chapter) => 'Uređivanje: $chapter';
+
+  @override
+  String get epubEditLineBreak => 'Prijelom reda u pasusu';
+
+  @override
+  String get epubEditNewParagraph => 'Novi pasus';
+
+  @override
+  String get epubLockBytes =>
+      'njen tekst se ne može upisati nazad bajt po bajt';
+
+  @override
+  String get epubLockNotXml => 'poglavlje nije ispravno oblikovano';
+
+  @override
+  String get epubLockNoBody => 'poglavlje nema tijelo';
+
+  @override
+  String get epubLockNotTraced => 'nije pronađeno njegovo mjesto u knjizi';
+
+  @override
+  String get epubLockSeveralElements =>
+      'sastoji se od nekoliko elemenata knjige';
+
+  @override
+  String get epubLockMergedCells => 'tabela sa spojenim ćelijama';
+
+  @override
+  String get epubLockNestedTable => 'tabela unutar tabele';
+
+  @override
+  String get epubLockUnevenRows =>
+      'tabela čiji redovi imaju različit broj ćelija';
+
+  @override
+  String get epubLockSvg => 'vektorski crtež';
+
+  @override
+  String get epubLockFormula => 'formula';
+
+  @override
+  String get epubLockForeign => 'sadrži element koji tekst ne može zadržati';
+
+  @override
+  String get epubLockMissingPicture => 'slika koje u knjizi nema';
+
+  @override
+  String get epubLockCode => 'kod';
+
+  @override
+  String get epubLockTerm => 'pojam iz liste definicija';
+
+  @override
+  String get epubLockCallout => 'okvir s napomenom ili dijagram';
+
+  @override
+  String get epubLockTextAfterList => 'riječi iza ugniježdene liste';
+
+  @override
+  String get epubLockFrontMatter => 'frontmatter';
+
+  @override
+  String get epubLockHtmlBlock => 'HTML blok';
+
+  @override
+  String get epubLockLinkDefinition => 'definicija veze';
+
+  @override
+  String get epubLockColumns => 'kolone';
+
+  @override
+  String get epubLockAppBlock => 'blok koji knjiga ne može sadržavati';
+
+  @override
+  String get epubLockContents => 'sadržaj knjige';
+
+  @override
+  String epubFailNotStorable(String what) =>
+      'Knjiga ne može pohraniti ovo: $what.';
+
+  @override
+  String get epubFailNoteAdded =>
+      'Fusnota se ne može dodati: fusnote poglavlja pripadaju knjizi.';
+
+  @override
+  String get epubFailNoteStillCited =>
+      'Tekst fusnote je uklonjen, a poglavlje je još navodi.';
+
+  @override
+  String get epubFailDanglingNote =>
+      'Postoji upućivanje na fusnotu koja ne postoji.';
+
+  @override
+  String get epubFailTableColumns =>
+      'Kolone tabele se ne mogu dodavati ni uklanjati.';
+
+  @override
+  String get epubFailTableAlignment =>
+      'Kolonama tabele se ne može zadati poravnanje.';
+
+  @override
+  String get epubFailTaskBox =>
+      'Stavci liste se ne može dodati polje za potvrdu niti ukloniti.';
+
+  @override
+  String get epubFailKindChange =>
+      'Blok se ne može pretvoriti u blok ove vrste.';
+
+  @override
+  String get epubFailNoPlace => 'U poglavlju nema mjesta za ovaj blok.';
+
+  @override
+  String get epubFailFormatting =>
+      'Oblikovanje ovog pasusa se ne može promijeniti.';
+
+  @override
+  String get epubFailRunsMerge =>
+      'Uklanjanjem bi se tekst s obje strane spojio u jedan pasus.';
+
+  @override
+  String get epubFailItemShape =>
+      'Stavka liste ili fusnota može sadržavati samo jedan blok.';
+
+  @override
+  String get epubFailEmptyChapter => 'Poglavlje bi ostalo bez teksta.';
+
+  @override
+  String get epubFailUnreadable =>
+      'Blok knjige nije bilo moguće sigurno pročitati.';
+
+  @override
+  String get epubFailMismatch =>
+      'Poglavlje se ne bi pročitalo onako kako je napisano.';
+
+  @override
+  String get epubFailMalformed => 'Poglavlje ne bi bilo ispravno oblikovano.';
+
+  @override
+  String get epubEditElsewhere => 'Ova knjiga se uređuje na drugom mjestu.';
+
+  @override
+  String epubReviewTitleIn(int count, String book) =>
+      count % 10 == 1 && count % 100 != 11
+      ? 'U „$book“ izmijenjeno: $count pasus'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? 'U „$book“ izmijenjeno: $count pasusa'
+      : 'U „$book“ izmijenjeno: $count pasusa';
+
+  @override
+  String get epubReviewWorking => 'Čitanje vaših izmjena…';
+
+  @override
+  String get epubReviewKindChanged => 'Izmijenjeno';
+
+  @override
+  String get epubReviewKindReformatted => 'Izmijenjeno oblikovanje';
+
+  @override
+  String get epubReviewKindAdded => 'Dodano';
+
+  @override
+  String get epubReviewKindRemoved => 'Uklonjeno';
+
+  @override
+  String get epubReviewKindMoved => 'Premješteno';
+
+  @override
+  String get epubReviewBefore => 'Prije';
+
+  @override
+  String get epubReviewAfter => 'Poslije';
+
+  @override
+  String get epubReviewUndo => 'Poništi ovu izmjenu';
+
+  @override
+  String epubReviewHintFollow(int count) => count % 10 == 1 && count % 100 != 11
+      ? 'Ažurira se $count oznaka u vašim bilješkama'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? 'Ažuriraju se $count oznake u vašim bilješkama'
+      : 'Ažurira se $count oznaka u vašim bilješkama';
+
+  @override
+  String epubReviewHintLost(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count oznaka ostaje u svojoj bilješci, ali u knjizi za nju više '
+            'nema mjesta'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count oznake ostaju u svojim bilješkama, ali u knjizi za njih više '
+            'nema mjesta'
+      : '$count oznaka ostaje u svojim bilješkama, ali u knjizi za njih više '
+            'nema mjesta';
+
+  @override
+  String epubReviewHighlights(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count istaknuti dio prati tekst'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count istaknuta dijela prate tekst'
+      : '$count istaknutih dijelova prati tekst';
+
+  @override
+  String epubReviewAnnotations(int count) =>
+      count % 10 == 1 && count % 100 != 11
+      ? '$count anotacija prati tekst'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count anotacije prate tekst'
+      : '$count anotacija prati tekst';
+
+  @override
+  String epubReviewLinks(int count) => count % 10 == 1 && count % 100 != 11
+      ? 'Ažurira se $count veza prema ovoj knjizi'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? 'Ažuriraju se $count veze prema ovoj knjizi'
+      : 'Ažurira se $count veza prema ovoj knjizi';
+
+  @override
+  String epubReviewLost(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count odlomak više nema mjesta u knjizi. Njegovo isticanje ostaje u '
+            'bilješci.'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count odlomka više nemaju mjesta u knjizi. Njihova isticanja ostaju '
+            'u bilješkama.'
+      : '$count odlomaka više nemaju mjesta u knjizi. Njihova isticanja '
+            'ostaju u bilješkama.';
+
+  @override
+  String epubReviewLostItem(String note, String quote) => '$note: „$quote“';
+
+  @override
+  String epubReviewQuotesKept(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count citat koji ste izmijenili u bilješkama ostavljen je kakav jest.'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count citata koje ste izmijenili u bilješkama ostavljena su kakva '
+            'jesu.'
+      : '$count citata koje ste izmijenili u bilješkama ostavljeno je kakvo '
+            'jest.';
+
+  @override
+  String epubReviewUnread(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count bilješku nije bilo moguće pročitati. Pokušat će se ponovo pri '
+            'spremanju.'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count bilješke nije bilo moguće pročitati. Pokušat će se ponovo pri '
+            'spremanju.'
+      : '$count bilješki nije bilo moguće pročitati. Pokušat će se ponovo pri '
+            'spremanju.';
+
+  @override
+  String get epubReviewTrash =>
+      'Knjiga kakva je bila odlazi u korpu, odakle je možete vratiti.';
+
+  @override
+  String epubReviewSyncSize(String size) =>
+      'Sinhronizacija će ponovo poslati cijelu datoteku ($size).';
+
+  @override
+  String get epubReviewNoTrash =>
+      'Korpa je isključena: nema načina da se vratite na knjigu kakva je bila.';
+
+  @override
+  String get epubReviewNoTrashConfirm => 'Spremi bez povratka';
+
+  @override
+  String get epubReviewCannot => 'Ovaj pasus se ne može upisati';
+
+  @override
+  String get epubReviewGoTo => 'Idi na pasus';
+
+  @override
+  String get epubReviewSave => 'Spremi u knjigu';
+
+  @override
+  String get epubReviewDiscardAll => 'Odbaci sve';
+
+  @override
+  String get epubReviewKeepWriting => 'Nastavi pisati';
+
+  @override
+  String get epubReviewUnplacedNote => 'Nije smješteno: ostaje u vašem nacrtu';
+
+  @override
+  String get epubReviewEmpty => 'Nema ničega za spremanje.';
+
+  @override
+  String get epubReviewBroken => 'Izmjene nije bilo moguće pregledati.';
+
+  @override
+  String get epubReviewBrokenChanged =>
+      'Knjiga je izmijenjena na disku. Vratite se u uređivač: knjiga će se '
+      'ponovo pročitati.';
+
+  @override
+  String get epubSaving => 'Spremanje…';
+
+  @override
+  String get epubSaved => 'Spremljeno u knjigu.';
+
+  @override
+  String get epubSaveChanged =>
+      'Knjiga je izmijenjena na disku dok ste pisali. Vaše izmjene su '
+      'primijenjene na njen novi tekst: pregledajte ih i ponovo spremite.';
+
+  @override
+  String get epubSaveUnverified =>
+      'Nova knjiga se nije podudarala sa starom, pa ništa nije promijenjeno.';
+
+  @override
+  String get epubSaveRefused =>
+      'Ova knjiga se više ne može uređivati, pa ništa nije promijenjeno.';
+
+  @override
+  String get epubSaveUnwritable =>
+      'Knjigu nije bilo moguće zapisati: nema mjesta ili dozvole. Ništa nije '
+      'promijenjeno.';
+
+  @override
+  String get epubSaveStale =>
+      'Tekst se promijenio dok su se izmjene provjeravale. Pregledajte ih i '
+      'ponovo spremite.';
+
+  @override
+  String epubSavedNotesFailed(int count) => count % 10 == 1 && count % 100 != 11
+      ? 'Knjiga je spremljena, ali $count bilješku nije bilo moguće ažurirati.'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? 'Knjiga je spremljena, ali $count bilješke nije bilo moguće ažurirati.'
+      : 'Knjiga je spremljena, ali $count bilješki nije bilo moguće ažurirati.';
+
+  @override
+  String get epubSaveTryAgain => 'Pokušaj ponovo';
+
+  @override
+  String get epubSaveUnexpected =>
+      'Knjigu nije bilo moguće sačuvati. Ništa nije promijenjeno; detalji su '
+      'u dnevniku.';
+
   @override
   String get epubShowControlsHint => 'Prikaži kontrole';
   @override
@@ -1259,6 +1740,8 @@ final class BosnianStrings extends Strings {
   String get editorFindCloseTooltip => 'Zatvori pretragu';
   @override
   String get readerFindListTooltip => 'Sva podudaranja';
+  @override
+  String get readerContentsFilter => 'Filtriraj naslove';
   @override
   String get editorFindReplaceModeTooltip => 'Način zamjene';
   @override
@@ -6004,6 +6487,16 @@ final class BosnianStrings extends Strings {
   @override
   String get comicModeStream => 'Neprekidan tok';
   @override
+  String get comicWidthTitle => 'Širina stranica';
+  @override
+  String get comicWidthAutomatic => 'Automatski';
+  @override
+  String get comicWidthCustom => 'Prilagođeno';
+  @override
+  String get comicWidthWindow => 'Cijeli prozor';
+  @override
+  String get comicWidthHint => 'Na užem ekranu stranice ga ispunjavaju.';
+  @override
   String get comicAxisTitle => 'Stranice se okreću';
   @override
   String get comicAxisHorizontal => 'Horizontalno';
@@ -6161,9 +6654,101 @@ final class BosnianStrings extends Strings {
   @override
   String get shelfReading => 'U čitanju';
   @override
-  String get shelfGridPending =>
-      'Ovdje će biti knjige iz biblioteke, s koricama, filterima i '
-      'sortiranjem. Taj dio tek dolazi.';
+  String get shelfAll => 'Sve';
+  @override
+  String get shelfFound => 'Pronađene';
+  @override
+  String get shelfUnread => 'Nepročitane';
+  @override
+  String get shelfRead => 'Pročitane';
+  @override
+  String get shelfComics => 'Stripovi';
+  @override
+  String get shelfKind => 'Format';
+  @override
+  String get shelfState => 'Stanje čitanja';
+  @override
+  String get shelfRating => 'Ocjena';
+  @override
+  String get shelfRatingAny => 'Bilo koja ocjena';
+  @override
+  String get shelfRated => 'Ocijenjene';
+  @override
+  String get shelfUnrated => 'Bez ocjene';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars zvjezdice ili više';
+  @override
+  String shelfStars(int stars) => '$stars od 5 zvjezdica';
+  @override
+  String get shelfWithReview => 'S recenzijom';
+  @override
+  String get shelfWithHighlights => 'S istaknutim dijelovima';
+  @override
+  String get shelfOrigin => 'Katalog';
+  @override
+  String get shelfOriginAny => 'Bilo koje porijeklo';
+  @override
+  String get shelfByHand => 'Dodane ručno';
+  @override
+  String get shelfAuthor => 'Autor';
+  @override
+  String get shelfAuthorAny => 'Bilo koji autor';
+  @override
+  String get shelfSeries => 'Serija';
+  @override
+  String get shelfSeriesAny => 'Bilo koja serija';
+  @override
+  String get shelfFindName => 'Pronađi ime';
+  @override
+  String get shelfYourRating => 'Vaša ocjena';
+  @override
+  String get shelfRatingHint =>
+      'Ponovo dodirnite odabranu zvjezdicu da uklonite ocjenu';
+  @override
+  String get shelfReview => 'Recenzija';
+  @override
+  String get shelfReviewHint => 'Šta mislite o njoj?';
+  @override
+  String get shelfReviewWhere =>
+      'Čuva se na početku bilješke s anotacijama knjige';
+  @override
+  String shelfReadOn(String date) => 'Pročitano $date';
+  @override
+  String get shelfMarkRead => 'Označi kao pročitano';
+  @override
+  String get shelfMarkUnread => 'Označi kao nepročitano';
+  @override
+  String get shelfReadAgain => 'Čitaj ponovo od početka';
+  @override
+  String get shelfBookDetails => 'O knjizi';
+  @override
+  String get shelfVerdictFailed => 'Bilješka knjige nije mogla biti zapisana';
+  @override
+  String get shelfOpenPlace => 'Otvori mjesto';
+  @override
+  String get shelfSearch => 'Pretraga knjiga';
+  @override
+  String get shelfSearchHint => 'Naslov ili autor';
+  @override
+  String get shelfSort => 'Poredaj po';
+  @override
+  String get shelfSortLastRead => 'Zadnje čitanje';
+  @override
+  String get shelfSortTitle => 'Naslov';
+  @override
+  String get shelfSortAdded => 'Datum dodavanja';
+  @override
+  String get shelfFilters => 'Filteri';
+  @override
+  String get shelfClearFilters => 'Ukloni filtere';
+  @override
+  String get shelfNoBooks =>
+      'Još nema knjiga. Ovdje se pojavljuju EPUB-ovi, PDF-ovi i stripovi iz '
+      'biblioteke.';
+  @override
+  String get shelfNoMatch => 'Nijedna knjiga ne odgovara ovim filterima.';
+  @override
+  String get shelfLoadFailed => 'Knjige nije bilo moguće pročitati.';
   @override
   String get catalogStorageFull => 'Na uređaju nema više slobodnog prostora.';
   @override
@@ -6182,4 +6767,24 @@ final class BosnianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Knjige idu ovdje, jedna mapa po autoru.';
+  @override
+  String get catalogReadOnline => 'Čitaj na mreži';
+  @override
+  String get catalogPageNotPicture => 'Katalog nije poslao sliku.';
+  @override
+  String get catalogPagesNotListed =>
+      'Katalog nije poslao popis stranica ovog stripa.';
+  @override
+  String get catalogPublicTitle => 'Javni katalozi';
+  @override
+  String get catalogPublicAdded => 'Dodano';
+  @override
+  String get catalogPublicGutenberg =>
+      'Besplatne knjige u javnom vlasništvu, na mnogim jezicima';
+  @override
+  String get catalogPublicTextos =>
+      'Besplatna klasična književnost na španskom';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Besplatna poljska književnost i školska lektira';
 }

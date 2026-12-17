@@ -178,6 +178,16 @@ List<SettingsSearchEntry> librarySearchEntries(SettingsSearchScope scope) {
       open: () => pushJournal(SettingsKeys.journalDayStart),
     ),
     SettingsSearchEntry(
+      title: AppStrings.journalCalendarNewTabTitle,
+      area: journal,
+      rowKey: SettingsKeys.journalCalendarNewTab,
+      value: () async => ops == null
+          ? null
+          : scope.onOff(on: (await ops.journal).calendarNewTab),
+      areaId: SettingsAreaId.journal,
+      open: () => pushJournal(SettingsKeys.journalCalendarNewTab),
+    ),
+    SettingsSearchEntry(
       title: AppStrings.journalEventTimesTitle,
       area: journal,
       rowKey: SettingsKeys.journalEventTimes,

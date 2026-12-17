@@ -30,12 +30,20 @@ final class FileVerdict {
   /// an isolate.
   factory parse(String text) {
     final fields = parseFrontmatter(text)?.fields ?? const {};
+    final said = FileVerdict.ofFields(fields);
     return FileVerdict(
-      rating: _ratingOf(fields[ratingKey]),
-      finished: _dayOf(fields[finishedKey]),
+      rating: said.rating,
+      finished: said.finished,
       review: reviewOf(text),
     );
   }
+
+  /// What a companion whose frontmatter is [fields] says, but for its review,
+  /// which is in its body.
+  factory ofFields(Map<String, List<String>> fields) => FileVerdict(
+    rating: _ratingOf(fields[ratingKey]),
+    finished: _dayOf(fields[finishedKey]),
+  );
 
   /// The frontmatter key the rating is kept under.
   static const String ratingKey = 'rating';

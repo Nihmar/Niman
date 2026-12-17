@@ -1,0 +1,502 @@
+{
+  "@context": "https://readium.org/webpub-manifest/context.jsonld",
+  "metadata": {
+    "title": "Search Results",
+    "numberOfItems": 11,
+    "itemsPerPage": 3,
+    "currentPage": 1
+  },
+  "links": [
+    {
+      "href": "https://openlibrary.org/opds/search?query=dracula&mode=open_access&limit=3",
+      "type": "application/opds+json",
+      "rel": "self"
+    },
+    {
+      "href": "https://openlibrary.org/opds/search{?query,language,mode,media_type,limit}",
+      "type": "application/opds+json",
+      "rel": "search",
+      "templated": true
+    },
+    {
+      "href": "https://archive.org/services/loans/loan/?action=user_bookshelf",
+      "type": "application/opds+json",
+      "rel": "http://opds-spec.org/shelf"
+    },
+    {
+      "href": "https://archive.org/services/loans/loan/?action=user_profile",
+      "type": "application/opds-profile+json",
+      "rel": "profile"
+    },
+    {
+      "href": "https://openlibrary.org/opds/search?query=dracula&limit=3&mode=open_access&prefer_provider=standard_ebooks",
+      "type": "application/opds+json",
+      "rel": "self"
+    },
+    {
+      "href": "https://openlibrary.org/opds/search?query=dracula&limit=3&mode=open_access&prefer_provider=standard_ebooks&page=1",
+      "type": "application/opds+json",
+      "rel": "first"
+    },
+    {
+      "href": "https://openlibrary.org/opds/search?query=dracula&limit=3&mode=open_access&prefer_provider=standard_ebooks&page=2",
+      "type": "application/opds+json",
+      "rel": "next"
+    },
+    {
+      "href": "https://openlibrary.org/opds/search?query=dracula&limit=3&mode=open_access&prefer_provider=standard_ebooks&page=4",
+      "type": "application/opds+json",
+      "rel": "last"
+    }
+  ],
+  "publications": [
+    {
+      "metadata": {
+        "title": "Dracula",
+        "@type": "http://schema.org/Book",
+        "language": [
+          "en"
+        ],
+        "description": "<p><em>Dracula</em> is one of the most famous public-domain horror novels in existence, responsible not just for introducing the eponymous Count Dracula, but for introducing many of the common tropes we see in modern horror fiction.</p>\n<p>Count Dracula isn’t the first vampire to have graced the pages of literature—that honor is thought to belong to Lord Ruthven in <a href=\"/works/OL3625250W\"><em>The Vampyr</em></a>, by <a href=\"/authors/OL617722A\">John William Polidori</a>—but Dracula is the vampire on which modern vampires are based.</p>\n<p><em>Dracula</em> wasn’t as famous in its day as it is today; readers of the time seemed to enjoy it as nothing more than a good story, and <a href=\"/authors/OL31727A\">Stoker</a> died nearly penniless. But its long-lasting influence is undeniable, and for all its age Dracula remains a gripping, fast-paced, and enjoyable read.</p>",
+        "author": [
+          {
+            "name": "Bram Stoker",
+            "links": [
+              {
+                "href": "https://openlibrary.org/authors/OL31727A",
+                "type": "text/html",
+                "rel": "author"
+              },
+              {
+                "href": "https://openlibrary.org/opds/authors/OL31727A",
+                "type": "application/opds+json",
+                "rel": "author"
+              },
+              {
+                "href": "https://covers.openlibrary.org/a/olid/OL31727A-L.jpg?default=false",
+                "type": "image/jpeg",
+                "rel": "https://openlibrary.org/opds/rel/portrait"
+              }
+            ]
+          }
+        ],
+        "subject": [
+          {
+            "name": "Fiction",
+            "scheme": "https://openlibrary.org/opds/rel/genre",
+            "code": "fiction",
+            "links": [
+              {
+                "href": "https://openlibrary.org/opds/search?sort=trending&category=fiction",
+                "type": "application/opds+json"
+              }
+            ]
+          },
+          {
+            "name": "Horror",
+            "scheme": "https://openlibrary.org/opds/rel/interest",
+            "code": "horror",
+            "links": [
+              {
+                "href": "https://openlibrary.org/opds/search?sort=trending&interest=horror",
+                "type": "application/opds+json"
+              }
+            ]
+          },
+          {
+            "name": "English literature",
+            "links": [
+              {
+                "href": "https://openlibrary.org/opds/search?query=subject%3A%22English+literature%22&title=English+literature",
+                "type": "application/opds+json"
+              }
+            ]
+          }
+        ],
+        "numberOfPages": 384,
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": 4.01,
+          "ratingCount": 263,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      "links": [
+        {
+          "href": "https://openlibrary.org/opds/search?work=OL85892W&edition=OL37044817M",
+          "type": "application/opds-publication+json",
+          "rel": "self"
+        },
+        {
+          "href": "https://openlibrary.org/works/OL85892W",
+          "type": "text/html",
+          "rel": "alternate"
+        },
+        {
+          "href": "https://openlibrary.org/works/OL85892W.json",
+          "type": "application/json",
+          "rel": "alternate"
+        },
+        {
+          "href": "https://openlibrary.org/opds/books/OL37044817M",
+          "type": "application/opds-publication+json",
+          "rel": "alternate",
+          "title": "Dracula",
+          "properties": {
+            "edition": {
+              "key": "OL37044817M",
+              "@type": "http://schema.org/Book",
+              "author": [
+                "Bram Stoker"
+              ],
+              "published": "2014-01-01",
+              "language": [
+                "en"
+              ],
+              "cover": {
+                "href": "https://covers.openlibrary.org/b/id/12622155-M.jpg",
+                "type": "image/jpeg",
+                "width": 180,
+                "height": 269
+              },
+              "distributor": "Standard Ebooks",
+              "offer": {
+                "rel": "http://opds-spec.org/acquisition/open-access"
+              }
+            }
+          }
+        },
+        {
+          "href": "https://archive.org/services/loans/loan/?action=webpub&identifier=isbn_9781466386853&opds=1",
+          "type": "application/opds-publication+json",
+          "rel": "alternate",
+          "title": "Dracula",
+          "properties": {
+            "authenticate": {
+              "href": "https://archive.org/services/loans/loan/?action=authentication_document",
+              "type": "application/opds-authentication+json"
+            },
+            "edition": {
+              "key": "OL54497731M",
+              "@type": "http://schema.org/Book",
+              "author": [
+                "Bram Stoker"
+              ],
+              "published": "2011-01-01",
+              "language": [
+                "en"
+              ],
+              "cover": {
+                "href": "https://covers.openlibrary.org/b/id/15522635-M.jpg",
+                "type": "image/jpeg",
+                "width": 180,
+                "height": 304
+              },
+              "distributor": "Internet Archive",
+              "offer": {
+                "rel": "http://opds-spec.org/acquisition/borrow",
+                "availability": {
+                  "state": "available"
+                }
+              }
+            }
+          }
+        },
+        {
+          "href": "https://archive.org/services/opds",
+          "type": "application/opds+json",
+          "rel": "collection",
+          "title": "Internet Archive"
+        },
+        {
+          "href": "https://openlibrary.org/opds/authors/OL31727A/books?mode=ebooks&sort=rating",
+          "type": "application/opds+json",
+          "rel": "related",
+          "title": "More by Bram Stoker"
+        },
+        {
+          "href": "https://openlibrary.org/opds/search?sort=trending&category=fiction",
+          "type": "application/opds+json",
+          "rel": "related",
+          "title": "Popular in Fiction"
+        },
+        {
+          "href": "https://openlibrary.org/opds/search?work=OL85892W&editions=all",
+          "type": "application/opds+json",
+          "rel": "https://openlibrary.org/opds/rel/editions",
+          "title": "All editions"
+        }
+      ],
+      "images": [
+        {
+          "href": "https://archive.org/download/l_covers_0012/l_covers_0012_62.zip/0012622155-L.jpg",
+          "type": "image/jpeg",
+          "rel": "cover",
+          "width": 333,
+          "height": 500
+        },
+        {
+          "href": "https://covers.openlibrary.org/b/id/12622155-L.jpg",
+          "type": "image/jpeg",
+          "rel": "cover",
+          "width": 333,
+          "height": 500
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "title": "Dracula",
+        "@type": "http://schema.org/Book",
+        "language": [
+          "en"
+        ],
+        "author": [
+          {
+            "name": "Bram Stoker",
+            "links": [
+              {
+                "href": "https://openlibrary.org/authors/OL10316489A",
+                "type": "text/html",
+                "rel": "author"
+              },
+              {
+                "href": "https://openlibrary.org/opds/authors/OL10316489A",
+                "type": "application/opds+json",
+                "rel": "author"
+              },
+              {
+                "href": "https://covers.openlibrary.org/a/olid/OL10316489A-L.jpg?default=false",
+                "type": "image/jpeg",
+                "rel": "https://openlibrary.org/opds/rel/portrait"
+              }
+            ]
+          }
+        ],
+        "numberOfPages": 414,
+        "subject": []
+      },
+      "links": [
+        {
+          "href": "https://openlibrary.org/opds/search?work=OL35956226W&edition=OL62710935M",
+          "type": "application/opds-publication+json",
+          "rel": "self"
+        },
+        {
+          "href": "https://openlibrary.org/works/OL35956226W",
+          "type": "text/html",
+          "rel": "alternate"
+        },
+        {
+          "href": "https://openlibrary.org/works/OL35956226W.json",
+          "type": "application/json",
+          "rel": "alternate"
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/publications?id=345",
+          "type": "application/opds-publication+json",
+          "rel": "alternate",
+          "title": "Dracula",
+          "properties": {
+            "edition": {
+              "key": "OL62710935M",
+              "@type": "http://schema.org/Book",
+              "author": [
+                "Bram Stoker"
+              ],
+              "language": [
+                "en"
+              ],
+              "cover": {
+                "href": "https://covers.openlibrary.org/b/id/15288906-M.jpg",
+                "type": "image/jpeg",
+                "width": 180,
+                "height": 274
+              },
+              "distributor": "Project Gutenberg",
+              "offer": {
+                "rel": "http://opds-spec.org/acquisition/open-access"
+              }
+            }
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/",
+          "type": "application/opds+json",
+          "rel": "collection",
+          "title": "Project Gutenberg"
+        },
+        {
+          "href": "https://openlibrary.org/opds/authors/OL10316489A/books?mode=ebooks&sort=rating",
+          "type": "application/opds+json",
+          "rel": "related",
+          "title": "More by Bram Stoker"
+        },
+        {
+          "href": "https://openlibrary.org/opds/search?work=OL35956226W&editions=all",
+          "type": "application/opds+json",
+          "rel": "https://openlibrary.org/opds/rel/editions",
+          "title": "All editions"
+        }
+      ],
+      "images": [
+        {
+          "href": "https://archive.org/download/l_covers_0015/l_covers_0015_28.zip/0015288906-L.jpg",
+          "type": "image/jpeg",
+          "rel": "cover",
+          "width": 197,
+          "height": 300
+        },
+        {
+          "href": "https://covers.openlibrary.org/b/id/15288906-L.jpg",
+          "type": "image/jpeg",
+          "rel": "cover",
+          "width": 197,
+          "height": 300
+        }
+      ]
+    }
+  ],
+  "facets": [
+    {
+      "metadata": {
+        "title": "Access"
+      },
+      "links": [
+        {
+          "title": "Everything",
+          "href": "https://openlibrary.org/opds/search?query=dracula",
+          "type": "application/opds+json",
+          "rel": "https://openlibrary.org/opds/rel/facet/availability"
+        },
+        {
+          "title": "Open Access",
+          "href": "https://openlibrary.org/opds/search?query=dracula&mode=open_access",
+          "type": "application/opds+json",
+          "rel": [
+            "self",
+            "https://openlibrary.org/opds/rel/facet/availability"
+          ],
+          "properties": {
+            "active": true
+          }
+        },
+        {
+          "title": "Borrow",
+          "href": "https://openlibrary.org/opds/search?query=dracula&mode=ebooks",
+          "type": "application/opds+json",
+          "rel": "https://openlibrary.org/opds/rel/facet/availability"
+        },
+        {
+          "title": "Buy",
+          "href": "https://openlibrary.org/opds/search?query=dracula&mode=buyable",
+          "type": "application/opds+json",
+          "rel": "https://openlibrary.org/opds/rel/facet/availability"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "title": "Language"
+      },
+      "links": [
+        {
+          "title": "All",
+          "href": "https://openlibrary.org/opds/search?query=dracula&mode=open_access",
+          "type": "application/opds+json",
+          "rel": [
+            "self",
+            "https://openlibrary.org/opds/rel/facet/language"
+          ],
+          "properties": {
+            "active": true
+          }
+        },
+        {
+          "title": "Abkhaz",
+          "href": "https://openlibrary.org/opds/search?query=dracula&mode=open_access&language=ab",
+          "type": "application/opds+json",
+          "properties": {
+            "numberOfItems": 1
+          },
+          "rel": "https://openlibrary.org/opds/rel/facet/language"
+        },
+        {
+          "title": "Afrikaans",
+          "href": "https://openlibrary.org/opds/search?query=dracula&mode=open_access&language=af",
+          "type": "application/opds+json",
+          "properties": {
+            "numberOfItems": 352
+          },
+          "rel": "https://openlibrary.org/opds/rel/facet/language"
+        },
+        {
+          "title": "Akan",
+          "href": "https://openlibrary.org/opds/search?query=dracula&mode=open_access&language=ak",
+          "type": "application/opds+json",
+          "properties": {
+            "numberOfItems": 1
+          },
+          "rel": "https://openlibrary.org/opds/rel/facet/language"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "title": "Format"
+      },
+      "links": [
+        {
+          "title": "All",
+          "href": "https://openlibrary.org/opds/search?query=dracula&mode=open_access",
+          "type": "application/opds+json",
+          "rel": [
+            "self",
+            "https://openlibrary.org/opds/rel/facet/media-type"
+          ],
+          "properties": {
+            "active": true
+          }
+        },
+        {
+          "title": "Books",
+          "href": "https://openlibrary.org/opds/search?query=dracula&mode=open_access&media_type=ebook",
+          "type": "application/opds+json",
+          "rel": "https://openlibrary.org/opds/rel/facet/media-type"
+        },
+        {
+          "title": "Audiobooks",
+          "href": "https://openlibrary.org/opds/search?query=dracula&mode=open_access&media_type=audiobook",
+          "type": "application/opds+json",
+          "rel": "https://openlibrary.org/opds/rel/facet/media-type"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "title": "Accessibility"
+      },
+      "links": [
+        {
+          "title": "General",
+          "href": "https://openlibrary.org/opds/search?query=dracula&mode=open_access",
+          "type": "application/opds+json",
+          "rel": [
+            "self",
+            "https://openlibrary.org/opds/rel/facet/access"
+          ],
+          "properties": {
+            "active": true
+          }
+        },
+        {
+          "title": "Print Disabled",
+          "href": "https://openlibrary.org/opds/search?query=dracula&mode=open_access&access=print_disabled",
+          "type": "application/opds+json",
+          "rel": "https://openlibrary.org/opds/rel/facet/access"
+        }
+      ]
+    }
+  ]
+}

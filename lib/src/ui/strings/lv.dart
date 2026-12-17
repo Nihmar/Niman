@@ -350,6 +350,13 @@ final class LatvianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalendārs';
   @override
+  String get journalCalendarNewTabTitle => 'Atvērt ierakstus jaunā cilnē';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'No kalendāra atvērts ieraksts iegūst savu cilni, nevis aizņem '
+      'atvērtās piezīmes vietu. Tālrunī visas piezīmes tāpat paliek '
+      'atvērtas.';
+  @override
   String get journalEventTimesTitle => 'Notikumu laiki';
   @override
   String get journalEventTimesSubtitle =>
@@ -445,6 +452,418 @@ final class LatvianStrings extends Strings {
   String get epubProgressShowChapter => 'Rādīt progresu nodaļā';
   @override
   String get epubMoreTooltip => 'Vairāk šai grāmatai';
+
+  @override
+  String get epubEditAction => 'Rediģēt tekstu';
+
+  @override
+  String get epubEditFromHere => 'Rediģēt no šejienes';
+
+  @override
+  String get epubEditBack => 'Atpakaļ pie lasīšanas';
+
+  @override
+  String get epubEditPreviousChapter => 'Iepriekšējā nodaļa';
+
+  @override
+  String get epubEditNextChapter => 'Nākamā nodaļa';
+
+  @override
+  String get epubEditChecking => 'Notiek pārbaude, vai šo grāmatu var rediģēt…';
+
+  @override
+  String get epubEditNeedsLibrary =>
+      'Pievienojiet grāmatu bibliotēkai, lai to rediģētu.';
+
+  @override
+  String get epubEditProtected =>
+      'Šī grāmata ir aizsargāta (DRM): to nevar rediģēt.';
+
+  @override
+  String get epubEditSigned =>
+      'Šo grāmatu ir parakstījis izdevējs: izmaiņas sabojātu parakstu.';
+
+  @override
+  String get epubEditUnsupportedZip =>
+      'Šīs grāmatas fails ir veidots tā, ka to nevar droši pārrakstīt.';
+
+  @override
+  String get epubEditNotABook => 'Šis fails nav EPUB grāmata.';
+
+  @override
+  String get epubEditUnreadable =>
+      'Šo grāmatu neizdevās nolasīt, lai to pārbaudītu.';
+
+  @override
+  String epubEditLocked(String reason) => 'Tikai lasīšanai: $reason';
+
+  @override
+  String epubEditChapterLocked(String reason) =>
+      'Šo nodaļu nevar rediģēt: $reason';
+
+  @override
+  String epubEditChanged(int count) => count == 0
+      ? 'Izmaiņu nav'
+      : count % 10 == 0 || (count % 100 >= 11 && count % 100 <= 19)
+      ? 'Mainītas $count rindkopu'
+      : count % 10 == 1 && count % 100 != 11
+      ? 'Mainīta $count rindkopa'
+      : 'Mainītas $count rindkopas';
+
+  @override
+  String get epubEditDraftKept => 'Melnraksts saglabāts šajā ierīcē';
+
+  @override
+  String epubEditStrip(int count) =>
+      count % 10 == 0 || (count % 100 >= 11 && count % 100 <= 19)
+      ? 'Jāsaglabā: $count rindkopu'
+      : count % 10 == 1 && count % 100 != 11
+      ? 'Jāsaglabā: $count rindkopa'
+      : 'Jāsaglabā: $count rindkopas';
+
+  @override
+  String get epubEditStripMerged =>
+      'Grāmata mainījās pēc tam, kad uzrakstījāt šīs izmaiņas. Tās tika '
+      'piemērotas atkārtoti tur, kur teksts ir tāds pats.';
+
+  @override
+  String get epubEditContinue => 'Turpināt rediģēt';
+
+  @override
+  String get epubEditDiscard => 'Atmest';
+
+  @override
+  String get epubEditDiscardTitle => 'Atmest izmaiņas?';
+
+  @override
+  String get epubEditDiscardBody =>
+      'Šīs grāmatas nesaglabātās izmaiņas tiks zaudētas. To nevar atsaukt.';
+
+  @override
+  String epubEditUnplacedBanner(int count) =>
+      'Mainītajā grāmatā neizdevās ievietot jūsu rindkopas: $count';
+
+  @override
+  String get epubEditShow => 'Rādīt';
+
+  @override
+  String get epubEditUnplacedTitle => 'Rindkopas, kuras neizdevās ievietot';
+
+  @override
+  String get epubEditUnplacedBody =>
+      'Grāmata mainījās pēc tam, kad tās uzrakstījāt. Tās tiek glabātas šeit, '
+      'līdz ievietosiet tās īstajā vietā vai noraidīsiet.';
+
+  @override
+  String get epubEditCopy => 'Kopēt';
+
+  @override
+  String get epubEditDismiss => 'Noraidīt';
+
+  @override
+  String get epubEditBookChanged =>
+      'Grāmata diskā ir mainījusies kopš atvēršanas. Tā tiek lasīta atkārtoti.';
+
+  @override
+  String get epubEditLoadFailed => 'Šo nodaļu neizdevās atvērt rediģēšanai.';
+
+  @override
+  String epubEditEditorLabel(String chapter) => 'Tiek rediģēts: $chapter';
+
+  @override
+  String get epubEditLineBreak => 'Rindas pārnesums rindkopā';
+
+  @override
+  String get epubEditNewParagraph => 'Jauna rindkopa';
+
+  @override
+  String get epubLockBytes =>
+      'tās tekstu nevar ierakstīt atpakaļ baits pa baitam';
+
+  @override
+  String get epubLockNotXml => 'nodaļa nav pareizi veidota';
+
+  @override
+  String get epubLockNoBody => 'nodaļai nav pamatdaļas';
+
+  @override
+  String get epubLockNotTraced => 'tās vietu grāmatā neizdevās atrast';
+
+  @override
+  String get epubLockSeveralElements =>
+      'tā sastāv no vairākiem grāmatas elementiem';
+
+  @override
+  String get epubLockMergedCells => 'tabula ar apvienotām šūnām';
+
+  @override
+  String get epubLockNestedTable => 'tabula tabulā';
+
+  @override
+  String get epubLockUnevenRows => 'tabula, kuras rindās ir dažāds šūnu skaits';
+
+  @override
+  String get epubLockSvg => 'vektorzīmējums';
+
+  @override
+  String get epubLockFormula => 'formula';
+
+  @override
+  String get epubLockForeign => 'tajā ir elements, ko teksts nevar saglabāt';
+
+  @override
+  String get epubLockMissingPicture => 'attēls, kura grāmatā nav';
+
+  @override
+  String get epubLockCode => 'kods';
+
+  @override
+  String get epubLockTerm => 'definīciju saraksta termins';
+
+  @override
+  String get epubLockCallout => 'izcelts lodziņš vai diagramma';
+
+  @override
+  String get epubLockTextAfterList => 'vārdi pēc ligzdota saraksta';
+
+  @override
+  String get epubLockFrontMatter => 'frontmatter';
+
+  @override
+  String get epubLockHtmlBlock => 'HTML bloks';
+
+  @override
+  String get epubLockLinkDefinition => 'saites definīcija';
+
+  @override
+  String get epubLockColumns => 'kolonnas';
+
+  @override
+  String get epubLockAppBlock => 'bloks, ko grāmata nevar saturēt';
+
+  @override
+  String get epubLockContents => 'grāmatas saturs';
+
+  @override
+  String epubFailNotStorable(String what) =>
+      'Grāmata nevar saglabāt šo: $what.';
+
+  @override
+  String get epubFailNoteAdded =>
+      'Vēri pievienot nevar: nodaļas vēres pieder grāmatai.';
+
+  @override
+  String get epubFailNoteStillCited =>
+      'Vēres teksts tika noņemts, kamēr nodaļa uz to vēl atsaucas.';
+
+  @override
+  String get epubFailDanglingNote => 'Ir atsauce uz vēri, kuras nav.';
+
+  @override
+  String get epubFailTableColumns =>
+      'Tabulas kolonnas nevar pievienot vai noņemt.';
+
+  @override
+  String get epubFailTableAlignment =>
+      'Tabulas kolonnām nevar iestatīt līdzinājumu.';
+
+  @override
+  String get epubFailTaskBox =>
+      'Saraksta vienumam nevar pievienot izvēles rūtiņu vai to noņemt.';
+
+  @override
+  String get epubFailKindChange => 'Bloku nevar pārvērst par šāda veida bloku.';
+
+  @override
+  String get epubFailNoPlace => 'Nodaļā šim blokam nav vietas.';
+
+  @override
+  String get epubFailFormatting => 'Šīs rindkopas formatējumu nevar mainīt.';
+
+  @override
+  String get epubFailRunsMerge =>
+      'Noņemot to, teksts abās pusēs saplūstu vienā rindkopā.';
+
+  @override
+  String get epubFailItemShape =>
+      'Saraksta vienums vai vēre var saturēt tikai vienu bloku.';
+
+  @override
+  String get epubFailEmptyChapter => 'Nodaļā nepaliktu teksta.';
+
+  @override
+  String get epubFailUnreadable => 'Grāmatas bloku neizdevās droši nolasīt.';
+
+  @override
+  String get epubFailMismatch =>
+      'Nodaļa netiktu nolasīta atpakaļ tā, kā tā tika uzrakstīta.';
+
+  @override
+  String get epubFailMalformed => 'Nodaļa nebūtu pareizi veidota.';
+
+  @override
+  String get epubEditElsewhere => 'Šī grāmata tiek rediģēta citā vietā.';
+
+  @override
+  String epubReviewTitleIn(int count, String book) =>
+      'Grāmatā “$book” mainītas rindkopas: $count';
+
+  @override
+  String get epubReviewWorking => 'Notiek jūsu izmaiņu nolasīšana…';
+
+  @override
+  String get epubReviewKindChanged => 'Mainīts';
+
+  @override
+  String get epubReviewKindReformatted => 'Formatējums mainīts';
+
+  @override
+  String get epubReviewKindAdded => 'Pievienots';
+
+  @override
+  String get epubReviewKindRemoved => 'Noņemts';
+
+  @override
+  String get epubReviewKindMoved => 'Pārvietots';
+
+  @override
+  String get epubReviewBefore => 'Pirms';
+
+  @override
+  String get epubReviewAfter => 'Pēc';
+
+  @override
+  String get epubReviewUndo => 'Atsaukt šīs izmaiņas';
+
+  @override
+  String epubReviewHintFollow(int count) =>
+      'Atjaunināmo jūsu piezīmju atzīmju skaits: $count';
+
+  @override
+  String epubReviewHintLost(int count) =>
+      'Atzīmes, kas paliek savās piezīmēs bez vietas grāmatā: $count';
+
+  @override
+  String epubReviewHighlights(int count) =>
+      'Izceltie fragmenti, kas seko tekstam: $count';
+
+  @override
+  String epubReviewAnnotations(int count) =>
+      'Anotācijas, kas seko tekstam: $count';
+
+  @override
+  String epubReviewLinks(int count) =>
+      'Atjaunināmās saites uz šo grāmatu: $count';
+
+  @override
+  String epubReviewLost(int count) =>
+      count % 10 == 0 || (count % 100 >= 11 && count % 100 <= 19)
+      ? '$count fragmentiem grāmatā vairs nav vietas. To izcēlumi paliek '
+            'piezīmēs.'
+      : count % 10 == 1 && count % 100 != 11
+      ? '$count fragmentam grāmatā vairs nav vietas. Tā izcēlums paliek '
+            'piezīmē.'
+      : '$count fragmentiem grāmatā vairs nav vietas. To izcēlumi paliek '
+            'piezīmēs.';
+
+  @override
+  String epubReviewLostItem(String note, String quote) => '$note: “$quote”';
+
+  @override
+  String epubReviewQuotesKept(int count) =>
+      'Citāti, ko mainījāt piezīmēs, tiek atstāti kā ir: $count';
+
+  @override
+  String epubReviewUnread(int count) =>
+      'Piezīmes, kuras neizdevās nolasīt: $count. Saglabājot tiks mēģināts '
+      'vēlreiz.';
+
+  @override
+  String get epubReviewTrash =>
+      'Grāmata tādā veidā, kāda tā bija, tiek pārvietota uz konteineru, no '
+      'kurienes varat to atjaunot.';
+
+  @override
+  String epubReviewSyncSize(String size) =>
+      'Sinhronizācija vēlreiz nosūtīs visu failu ($size).';
+
+  @override
+  String get epubReviewNoTrash =>
+      'Konteiners ir izslēgts: ceļa atpakaļ uz grāmatu, kāda tā bija, nav.';
+
+  @override
+  String get epubReviewNoTrashConfirm => 'Saglabāt bez ceļa atpakaļ';
+
+  @override
+  String get epubReviewCannot => 'Šo rindkopu nevar ierakstīt';
+
+  @override
+  String get epubReviewGoTo => 'Pāriet uz rindkopu';
+
+  @override
+  String get epubReviewSave => 'Saglabāt grāmatā';
+
+  @override
+  String get epubReviewDiscardAll => 'Atmest visu';
+
+  @override
+  String get epubReviewKeepWriting => 'Rakstīt tālāk';
+
+  @override
+  String get epubReviewUnplacedNote => 'Nenovietots: paliek jūsu melnrakstā';
+
+  @override
+  String get epubReviewEmpty => 'Nav, ko saglabāt.';
+
+  @override
+  String get epubReviewBroken => 'Izmaiņas neizdevās pārskatīt.';
+
+  @override
+  String get epubReviewBrokenChanged =>
+      'Grāmata diskā ir mainījusies. Atgriezieties redaktorā: grāmata tiks '
+      'nolasīta atkārtoti.';
+
+  @override
+  String get epubSaving => 'Notiek saglabāšana…';
+
+  @override
+  String get epubSaved => 'Saglabāts grāmatā.';
+
+  @override
+  String get epubSaveChanged =>
+      'Grāmata diskā mainījās, kamēr rakstījāt. Jūsu izmaiņas tika piemērotas '
+      'tās jaunajam tekstam: pārskatiet tās un saglabājiet vēlreiz.';
+
+  @override
+  String get epubSaveUnverified =>
+      'Jaunā grāmata neatbilda vecajai, tāpēc nekas netika mainīts.';
+
+  @override
+  String get epubSaveRefused =>
+      'Šo grāmatu vairs nevar rediģēt, tāpēc nekas netika mainīts.';
+
+  @override
+  String get epubSaveUnwritable =>
+      'Grāmatu neizdevās ierakstīt: nav vietas vai atļaujas. Nekas netika '
+      'mainīts.';
+
+  @override
+  String get epubSaveStale =>
+      'Teksts mainījās, kamēr tika pārbaudītas izmaiņas. Pārskatiet tās un '
+      'saglabājiet vēlreiz.';
+
+  @override
+  String epubSavedNotesFailed(int count) =>
+      'Grāmata saglabāta, bet neizdevās atjaunināt piezīmes: $count.';
+
+  @override
+  String get epubSaveTryAgain => 'Mēģināt vēlreiz';
+
+  @override
+  String get epubSaveUnexpected =>
+      'Grāmatu neizdevās saglabāt. Nekas netika mainīts; sīkāka informācija '
+      'ir žurnālā.';
+
   @override
   String get epubShowControlsHint => 'Rādīt vadīklas';
   @override
@@ -1252,6 +1671,8 @@ final class LatvianStrings extends Strings {
   String get editorFindCloseTooltip => 'Aizvērt meklēšanu';
   @override
   String get readerFindListTooltip => 'Visas atbilsmes';
+  @override
+  String get readerContentsFilter => 'Filtrēt nosaukumus';
   @override
   String get editorFindReplaceModeTooltip => 'Aizstāšanas režīms';
   @override
@@ -5984,6 +6405,16 @@ final class LatvianStrings extends Strings {
   @override
   String get comicModeStream => 'Nepārtraukta plūsma';
   @override
+  String get comicWidthTitle => 'Lappušu platums';
+  @override
+  String get comicWidthAutomatic => 'Automātisks';
+  @override
+  String get comicWidthCustom => 'Pielāgots';
+  @override
+  String get comicWidthWindow => 'Viss logs';
+  @override
+  String get comicWidthHint => 'Šaurākā ekrānā lappuses to aizpilda.';
+  @override
   String get comicAxisTitle => 'Lappuses šķir';
   @override
   String get comicAxisHorizontal => 'Horizontāli';
@@ -6140,9 +6571,99 @@ final class LatvianStrings extends Strings {
   @override
   String get shelfReading => 'Lasāmās';
   @override
-  String get shelfGridPending =>
-      'Šeit būs bibliotēkas grāmatas ar vāciņiem, filtriem un kārtošanu. Šī '
-      'daļa vēl tiks pievienota.';
+  String get shelfAll => 'Visas';
+  @override
+  String get shelfFound => 'Atrastās';
+  @override
+  String get shelfUnread => 'Nelasītās';
+  @override
+  String get shelfRead => 'Izlasītās';
+  @override
+  String get shelfComics => 'Komiksi';
+  @override
+  String get shelfKind => 'Formāts';
+  @override
+  String get shelfState => 'Lasīšanas stāvoklis';
+  @override
+  String get shelfRating => 'Vērtējums';
+  @override
+  String get shelfRatingAny => 'Jebkurš vērtējums';
+  @override
+  String get shelfRated => 'Novērtētās';
+  @override
+  String get shelfUnrated => 'Bez vērtējuma';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars zvaigznes vai vairāk';
+  @override
+  String shelfStars(int stars) => '$stars no 5 zvaigznēm';
+  @override
+  String get shelfWithReview => 'Ar recenziju';
+  @override
+  String get shelfWithHighlights => 'Ar izcēlumiem';
+  @override
+  String get shelfOrigin => 'Katalogs';
+  @override
+  String get shelfOriginAny => 'Jebkāda izcelsme';
+  @override
+  String get shelfByHand => 'Pievienotas ar roku';
+  @override
+  String get shelfAuthor => 'Autors';
+  @override
+  String get shelfAuthorAny => 'Jebkurš autors';
+  @override
+  String get shelfSeries => 'Sērija';
+  @override
+  String get shelfSeriesAny => 'Jebkura sērija';
+  @override
+  String get shelfFindName => 'Atrast vārdu';
+  @override
+  String get shelfYourRating => 'Jūsu vērtējums';
+  @override
+  String get shelfRatingHint =>
+      'Pieskarieties izvēlētajai zvaigznei vēlreiz, lai to noņemtu';
+  @override
+  String get shelfReview => 'Atsauksme';
+  @override
+  String get shelfReviewHint => 'Ko jūs par to domājat?';
+  @override
+  String get shelfReviewWhere => 'Glabājas grāmatas anotāciju piezīmes sākumā';
+  @override
+  String shelfReadOn(String date) => 'Izlasīta $date';
+  @override
+  String get shelfMarkRead => 'Atzīmēt kā izlasītu';
+  @override
+  String get shelfMarkUnread => 'Atzīmēt kā neizlasītu';
+  @override
+  String get shelfReadAgain => 'Lasīt vēlreiz no sākuma';
+  @override
+  String get shelfBookDetails => 'Par grāmatu';
+  @override
+  String get shelfVerdictFailed => 'Grāmatas piezīmi neizdevās ierakstīt';
+  @override
+  String get shelfOpenPlace => 'Atvērt vietu';
+  @override
+  String get shelfSearch => 'Meklēt grāmatās';
+  @override
+  String get shelfSearchHint => 'Nosaukums vai autors';
+  @override
+  String get shelfSort => 'Kārtot pēc';
+  @override
+  String get shelfSortLastRead => 'Pēdējā lasīšana';
+  @override
+  String get shelfSortTitle => 'Nosaukums';
+  @override
+  String get shelfSortAdded => 'Pievienošanas datums';
+  @override
+  String get shelfFilters => 'Filtri';
+  @override
+  String get shelfClearFilters => 'Notīrīt filtrus';
+  @override
+  String get shelfNoBooks =>
+      'Grāmatu vēl nav. Šeit parādās bibliotēkas EPUB, PDF un komiksi.';
+  @override
+  String get shelfNoMatch => 'Neviena grāmata neatbilst šiem filtriem.';
+  @override
+  String get shelfLoadFailed => 'Grāmatas neizdevās nolasīt.';
   @override
   String get catalogStorageFull => 'Ierīcē vairs nav vietas.';
   @override
@@ -6161,4 +6682,24 @@ final class LatvianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Grāmatas nonāk šeit, katram autoram sava mape.';
+  @override
+  String get catalogReadOnline => 'Lasīt tiešsaistē';
+  @override
+  String get catalogPageNotPicture => 'Katalogs neatsūtīja attēlu.';
+  @override
+  String get catalogPagesNotListed =>
+      'Katalogs neatsūtīja šī komiksa lappušu sarakstu.';
+  @override
+  String get catalogPublicTitle => 'Publiskie katalogi';
+  @override
+  String get catalogPublicAdded => 'Pievienots';
+  @override
+  String get catalogPublicGutenberg =>
+      'Bezmaksas grāmatas publiskajā īpašumā daudzās valodās';
+  @override
+  String get catalogPublicTextos =>
+      'Bezmaksas literatūras klasika spāņu valodā';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Bezmaksas poļu literatūra un skolas lasāmviela';
 }

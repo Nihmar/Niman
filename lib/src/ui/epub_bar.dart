@@ -20,9 +20,11 @@ import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/attachment_bar.dart';
 import 'package:niman/src/ui/epub_book_sheet.dart';
+import 'package:niman/src/ui/epub_edit/epub_edit_host.dart';
 import 'package:niman/src/ui/epub_progress_line.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/place_link_button.dart';
+import 'package:niman/src/ui/reader_contents/reader_contents_pane.dart';
 import 'package:niman/src/ui/row_group_divider.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
@@ -43,6 +45,7 @@ final class EpubBar extends StatelessWidget {
     this.onFind,
     this.onContents,
     this.onConvert,
+    this.edit,
     this.onGather,
     this.here,
     this.onAnnotate,
@@ -61,6 +64,11 @@ final class EpubBar extends StatelessWidget {
 
   /// The height of a wider pane's row: the name over the label.
   static const double wideHeight = 56;
+
+  /// What the row covers at [context] while it floats over the book: its
+  /// height, over the room the system keeps at the bottom.
+  static double footOf(BuildContext context) =>
+      wideHeight + MediaQuery.paddingOf(context).bottom;
 
   /// The room between the progress and the buttons on a wider pane.
   static const double wideGap = 24;
@@ -84,13 +92,16 @@ final class EpubBar extends StatelessWidget {
   /// Opens the find bar over the book (#1498); null while it is read.
   final VoidCallback? onFind;
 
-  /// Opens the book's contents, from the button's place, as
-  /// [onEditLook].
-  final ValueChanged<Rect?>? onContents;
+  /// Shows the book's contents, or puts them away; null while it has none.
+  final VoidCallback? onContents;
 
   /// Converts the book into notes (#1138); null while it is read, or
   /// where there is no library to convert it into.
   final VoidCallback? onConvert;
+
+  /// Edits the book's text (#1535): what it does, or why it cannot — it is
+  /// listed greyed with the reason; null leaves it out.
+  final EpubEditCommand? edit;
 
   /// Gathers the book's highlights and annotations (#1474); null while it is
   /// read, or outside a library.
@@ -244,12 +255,10 @@ final class EpubBar extends StatelessWidget {
     builder: (context) => IconButton(
       key: const Key('epub-contents-button'),
       tooltip: AppStrings.outlineTooltip,
+      isSelected: ReaderContentsScope.shownOf(context),
       icon: const Icon(Icons.toc),
       visualDensity: density,
-      onPressed: switch (onContents) {
-        final open? => () => open(menuAnchorOf(context)),
-        null => null,
-      },
+      onPressed: onContents,
     ),
   );
 
@@ -289,6 +298,7 @@ final class EpubBar extends StatelessWidget {
         ],
         EpubBookAction.gather,
         EpubBookAction.convert,
+        if (edit != null) EpubBookAction.edit,
         if (supportsOpenInDefaultApp) EpubBookAction.openOutside,
       },
       enabled: {
@@ -299,8 +309,10 @@ final class EpubBar extends StatelessWidget {
         if (here != null) EpubBookAction.copyLink,
         if (onGather != null) EpubBookAction.gather,
         if (onConvert != null) EpubBookAction.convert,
+        if (edit?.run != null) EpubBookAction.edit,
         EpubBookAction.openOutside,
       },
+      reasons: {EpubBookAction.edit: ?edit?.reason},
       anchor: anchor,
     );
     if (action == null || !context.mounted) return;
@@ -320,6 +332,8 @@ final class EpubBar extends StatelessWidget {
         onGather?.call();
       case EpubBookAction.convert:
         onConvert?.call();
+      case EpubBookAction.edit:
+        edit?.run?.call();
       case EpubBookAction.openOutside:
         unawaited(openOutside(context, path: path, launcher: launcher));
     }

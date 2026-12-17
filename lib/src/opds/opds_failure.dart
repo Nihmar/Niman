@@ -24,11 +24,27 @@ sealed class OpdsFailure implements Exception {
 /// 401 or 403: the catalog wants an account, or refused the one given.
 final class OpdsAuthFailure extends OpdsFailure {
   /// [credentialsSent] says whether the request that was refused carried
-  /// credentials: false means the catalog needs some.
-  const new(super.message, {super.status, this.credentialsSent = false});
+  /// credentials: false means the catalog needs some. [unsupportedSignIn]
+  /// says the catalog told how to sign in and it is not by user and password
+  /// (an OAuth flow); [catalogTitle] is the name its authentication document
+  /// gives it.
+  const new(
+    super.message, {
+    super.status,
+    this.credentialsSent = false,
+    this.unsupportedSignIn = false,
+    this.catalogTitle,
+  });
 
   /// Whether the refused request carried credentials.
   final bool credentialsSent;
+
+  /// Whether the catalog's authentication document offers no way in that
+  /// this client speaks: an account is of no use.
+  final bool unsupportedSignIn;
+
+  /// The catalog's name from its authentication document, when it sent one.
+  final String? catalogTitle;
 }
 
 /// 404 or 410: the address is not there.

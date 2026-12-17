@@ -42,6 +42,7 @@ import 'package:niman/src/library/library_preferences.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/library/library_tree.dart';
 import 'package:niman/src/library/new_item_folder.dart';
+import 'package:niman/src/library/note_op_seams.dart';
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/library/note_relocation.dart';
 import 'package:niman/src/library/note_rewrites.dart';
@@ -61,6 +62,7 @@ import 'package:niman/src/search/replace.dart';
 import 'package:niman/src/search/saved_search.dart';
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/search/tag_repo.dart';
+import 'package:niman/src/shelf/library_shelf.dart';
 import 'package:niman/src/sync/sync_service.dart';
 import 'package:niman/src/templates/repo.dart';
 import 'package:niman/src/todo/task_link_rewrites.dart';
@@ -174,6 +176,10 @@ final class FakeLibrarySession
   /// The fake library's books: a test that downloads hands in the engine.
   @override
   LibraryBooks? books;
+
+  /// The fake library's Shelf: a test that reads books hands in one.
+  @override
+  LibraryShelf? shelf;
 
   @override
   Future<FeaturesIntroduction> get featuresIntroduction async =>
@@ -2106,6 +2112,18 @@ final class FakeLibrarySession
     final root = _root;
     if (root != null) File(p.join(root, path)).writeAsBytesSync(bytes);
     _bump();
+  }
+
+  @override
+  Future<FileReplacement> replaceFileWith(
+    String path,
+    File temp, {
+    DiskStamp? unchanged,
+  }) async {
+    final trashed = _trashEnabled;
+    await replaceFile(path, temp.readAsBytesSync());
+    temp.deleteSync();
+    return (trashed: trashed, stamp: null);
   }
 
   @override

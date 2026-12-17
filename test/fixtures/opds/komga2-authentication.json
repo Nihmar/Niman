@@ -1,0 +1,1 @@
+{"authentication":[{"type":"http://opds-spec.org/auth/basic","labels":{"login":"Email","password":"Password"}}],"title":"Komga","id":"https://demo.komga.org/opds/v2/auth","description":"Enter your email and password to authenticate.","links":[{"rel":"help","href":"https://komga.org"},{"rel":"logo","href":"https://demo.komga.org/android-chrome-512x512.png"}]}

@@ -141,10 +141,15 @@ final class CompanionNotes {
   /// Where the file at library-relative [path] was annotated (#285): every
   /// link of its companions to a place of it, in the companions' order and
   /// then their text's.
-  Future<List<AnnotationMark>> marksOf(String path) async {
+  Future<List<AnnotationMark>> marksOf(String path) async =>
+      await marksIn(path, await of(path));
+
+  /// [marksOf] over [notes], the companions of the file at [path] as [of]
+  /// gave them: for a caller that has them already.
+  Future<List<AnnotationMark>> marksIn(String path, List<String> notes) async {
     final out = <AnnotationMark>[];
     final pointsHere = <String, bool>{};
-    for (final note in await of(path)) {
+    for (final note in notes) {
       // The note as the editor opens it, which is the text its offsets are
       // for: a CRLF companion read as it is on disk put every mark one
       // character late per `\r` before it (#374).
@@ -342,18 +347,24 @@ final class CompanionNotes {
   /// (`[[Books/Dune.epub]]`, as Obsidian writes a link in a property), a
   /// Markdown link, or a bare path.
   Future<ResolveResult> _resolve(String value, {required String from}) {
+    final query = queryOf(value, from: from);
+    return query.markdown
+        ? links.resolveMarkdown(query.target, from: from)
+        : links.resolveWiki(query.target, from: from);
+  }
+
+  /// What a value of [key], written in the note at [from], asks the index
+  /// for: a wikilink, a Markdown link or a bare path.
+  static LinkQuery queryOf(String value, {required String from}) {
     final text = value.trim();
     if (text.startsWith('[[') && text.endsWith(']]')) {
-      return links.resolveWiki(
-        parseWikiRef(text.substring(2, text.length - 2)).target,
-        from: from,
-      );
+      final ref = parseWikiRef(text.substring(2, text.length - 2));
+      return (target: ref.target, from: from, markdown: false);
     }
     final markdown = _markdownLink.firstMatch(text);
-    if (markdown != null) {
-      return links.resolveMarkdown(markdown[1]!, from: from);
-    }
-    return links.resolveWiki(text, from: from);
+    return markdown == null
+        ? (target: text, from: from, markdown: false)
+        : (target: markdown[1]!, from: from, markdown: true);
   }
 
   static final RegExp _markdownLink = RegExp(r'^\[[^\]]*\]\(([^)]+)\)$');

@@ -11,6 +11,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/comic/comic_session.dart';
+import 'package:niman/src/comic/comic_width.dart';
 import 'package:niman/src/editor/note_column.dart';
 import 'package:niman/src/ui/comic_areas.dart';
 import 'package:niman/src/ui/comic_stream_geometry.dart';
@@ -59,9 +60,11 @@ void main() {
       MaterialApp(
         home: ComicStreamView(
           session: session,
+          width: ComicWidth.window,
           column: NoteColumn.off,
           initial: (page: 0, fraction: 0),
           onPlace: (_) {},
+          onWidth: (_) {},
           onTap: () {},
           areas: areas,
           layer: (_, _) => const SizedBox.shrink(),

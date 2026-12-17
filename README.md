@@ -354,7 +354,8 @@ asked. See [building](docs/dev/building.md).
   whatever secrets a feature needs).
 - **Testing:** `flutter_test` + `integration_test`.
 - **CI:** GitHub Actions — `check.yml` (the checks) runs on every pull request
-  and on `main`, `site.yml` builds the documentation site on every pull
+  and on `main`, `mac-suite.yml` runs the whole suite on a Mac every night and
+  before a release, `site.yml` builds the documentation site on every pull
   request, `pages.yml` publishes it from `main`; only `release.yml` is
   triggered by version tags.
 

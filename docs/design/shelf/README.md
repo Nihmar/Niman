@@ -53,6 +53,9 @@ follow direction A of [the tablet design](../tablet/README.md).
 
   **Read** means `finished:` is set. Reaching the end sets it, and so does
   **Mark as read**. **Mark as unread** clears it.
+- **A tap on a book of the grid opens its page** (2026-12-15), as a catalog's
+  does, and the page opens the reader. The Reading row opens the reader at
+  once, with a button for the page. #1523 had the grid open the reader.
 - **The filters:** kind; read state (Reading, Unread, Read); rating (rated,
   unrated, at least N stars); with a review; with highlights or annotations;
   catalog of origin or added by hand; author; series. Each one is an indexed

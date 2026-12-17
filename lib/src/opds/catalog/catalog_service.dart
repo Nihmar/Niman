@@ -78,6 +78,8 @@ final class CatalogService {
   ///
   /// The user name and the certificate are the ones it was tried with;
   /// [password] is the one it was tried with too, and stays on this device.
+  /// An empty one is kept as it is (a catalog may ask for the account with
+  /// the password left blank); null is none given.
   /// The secret is stored first, so the catalog never shows up here
   /// without it.
   Future<Catalog> add(
@@ -104,7 +106,7 @@ final class CatalogService {
     );
     final secret = CatalogSecret(
       origin: catalog.origin,
-      password: catalog.user.isEmpty ? null : _nonEmpty(password),
+      password: catalog.user.isEmpty ? null : password,
       trustedFingerprint: found.trustedFingerprint,
     );
     final stored = !secret.isEmpty;
@@ -124,12 +126,13 @@ final class CatalogService {
   /// happens when there is no such catalog (the sync may have removed it).
   ///
   /// [url] is read as a typed address and throws a
-  /// [CatalogAddressException] for one that is not. A [password] or a
-  /// [trustedFingerprint] replaces the device's. A catalog that moves to
-  /// another origin loses the secret that was for the old one — the
-  /// password is never sent to a server it was not typed for — unless the
-  /// new one is given with it; a catalog left with no user keeps no
-  /// password.
+  /// [CatalogAddressException] for one that is not. A [password] (an empty
+  /// one is a password) or a [trustedFingerprint] replaces the device's. A
+  /// catalog that moves to another origin loses the secret that was for the
+  /// old one — the password is never sent to a server it was not typed
+  /// for — unless the new one is given with it; a catalog left with no user
+  /// keeps no password, and one whose user changes does not keep the old
+  /// user's: it is the new user's to give.
   Future<void> update(
     String id, {
     String? name,
@@ -155,11 +158,10 @@ final class CatalogService {
         ? stored
         : null;
     final inherited = changed.origin == before.origin ? kept : null;
+    final sameAccount = changed.user == before.user ? inherited : null;
     final secret = CatalogSecret(
       origin: changed.origin,
-      password: changed.user.isEmpty
-          ? null
-          : _nonEmpty(password) ?? inherited?.password,
+      password: changed.user.isEmpty ? null : password ?? sameAccount?.password,
       trustedFingerprint:
           _nonEmpty(trustedFingerprint) ?? inherited?.trustedFingerprint,
     );

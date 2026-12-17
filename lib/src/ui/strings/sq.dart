@@ -351,6 +351,13 @@ final class AlbanianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Kalendari';
   @override
+  String get journalCalendarNewTabTitle => 'Hap hyrjet në skedë të re';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Një hyrje e hapur nga kalendari ka skedën e vet në vend që të zërë '
+      'vendin e shënimit të hapur. Në telefon të gjitha shënimet mbeten '
+      'gjithsesi të hapura.';
+  @override
   String get journalEventTimesTitle => 'Oret e ngjarjeve';
   @override
   String get journalEventTimesSubtitle =>
@@ -448,6 +455,426 @@ final class AlbanianStrings extends Strings {
   String get epubProgressShowChapter => 'Shfaq përparimin në kapitull';
   @override
   String get epubMoreTooltip => 'Më shumë për këtë libër';
+
+  @override
+  String get epubEditAction => 'Ndrysho tekstin';
+
+  @override
+  String get epubEditFromHere => 'Ndrysho që këtu';
+
+  @override
+  String get epubEditBack => 'Kthehu te leximi';
+
+  @override
+  String get epubEditPreviousChapter => 'Kapitulli i mëparshëm';
+
+  @override
+  String get epubEditNextChapter => 'Kapitulli tjetër';
+
+  @override
+  String get epubEditChecking =>
+      'Po kontrollohet nëse ky libër mund të ndryshohet…';
+
+  @override
+  String get epubEditNeedsLibrary =>
+      'Shtoni librin në bibliotekë që ta ndryshoni.';
+
+  @override
+  String get epubEditProtected =>
+      'Ky libër është i mbrojtur (DRM): nuk mund të ndryshohet.';
+
+  @override
+  String get epubEditSigned =>
+      'Ky libër është nënshkruar nga botuesi: një ndryshim do ta prishte '
+      'nënshkrimin.';
+
+  @override
+  String get epubEditUnsupportedZip =>
+      'Skedari i këtij libri është ndërtuar në mënyrë që nuk mund të '
+      'rishkruhet me siguri.';
+
+  @override
+  String get epubEditNotABook => 'Ky skedar nuk është libër EPUB.';
+
+  @override
+  String get epubEditUnreadable =>
+      'Ky libër nuk mund të lexohej për t’u kontrolluar.';
+
+  @override
+  String epubEditLocked(String reason) => 'Vetëm për lexim: $reason';
+
+  @override
+  String epubEditChapterLocked(String reason) =>
+      'Ky kapitull nuk mund të ndryshohet: $reason';
+
+  @override
+  String epubEditChanged(int count) => count == 0
+      ? 'Pa ndryshime'
+      : count == 1
+      ? '1 paragraf i ndryshuar'
+      : '$count paragrafë të ndryshuar';
+
+  @override
+  String get epubEditDraftKept => 'Skica u mbajt në këtë pajisje';
+
+  @override
+  String epubEditStrip(int count) => count == 1
+      ? '1 paragraf për t’u ruajtur'
+      : '$count paragrafë për t’u ruajtur';
+
+  @override
+  String get epubEditStripMerged =>
+      'Libri ndryshoi pasi i shkruatë këto ndryshime. Ato u zbatuan sërish '
+      'aty ku teksti është i njëjtë.';
+
+  @override
+  String get epubEditContinue => 'Vazhdo ndryshimin';
+
+  @override
+  String get epubEditDiscard => 'Hiq';
+
+  @override
+  String get epubEditDiscardTitle => 'Të hiqen ndryshimet?';
+
+  @override
+  String get epubEditDiscardBody =>
+      'Ndryshimet e këtij libri që nuk janë ruajtur do të humbasin. Kjo nuk '
+      'mund të zhbëhet.';
+
+  @override
+  String epubEditUnplacedBanner(int count) => count == 1
+      ? '1 nga paragrafët tuaj nuk u vendos dot në librin e ndryshuar'
+      : '$count nga paragrafët tuaj nuk u vendosën dot në librin e ndryshuar';
+
+  @override
+  String get epubEditShow => 'Shfaq';
+
+  @override
+  String get epubEditUnplacedTitle => 'Paragrafë që nuk u vendosën dot';
+
+  @override
+  String get epubEditUnplacedBody =>
+      'Libri ndryshoi pasi i shkruatë ata. Ata mbahen këtu derisa t’i '
+      'vendosni në vendin e tyre ose t’i hiqni.';
+
+  @override
+  String get epubEditCopy => 'Kopjo';
+
+  @override
+  String get epubEditDismiss => 'Hiq';
+
+  @override
+  String get epubEditBookChanged =>
+      'Libri ndryshoi në disk që nga hapja. Po lexohet sërish.';
+
+  @override
+  String get epubEditLoadFailed => 'Ky kapitull nuk u hap dot për ndryshim.';
+
+  @override
+  String epubEditEditorLabel(String chapter) => 'Po ndryshohet $chapter';
+
+  @override
+  String get epubEditLineBreak => 'Ndërprerje rreshti në paragraf';
+
+  @override
+  String get epubEditNewParagraph => 'Paragraf i ri';
+
+  @override
+  String get epubLockBytes =>
+      'teksti i tij nuk mund të shkruhet përsëri bajt pas bajti';
+
+  @override
+  String get epubLockNotXml => 'kapitulli nuk është i formuar saktë';
+
+  @override
+  String get epubLockNoBody => 'kapitulli nuk ka trup';
+
+  @override
+  String get epubLockNotTraced => 'vendi i tij në libër nuk u gjet';
+
+  @override
+  String get epubLockSeveralElements => 'përbëhet nga disa elemente të librit';
+
+  @override
+  String get epubLockMergedCells => 'një tabelë me qeliza të bashkuara';
+
+  @override
+  String get epubLockNestedTable => 'një tabelë brenda një tabele';
+
+  @override
+  String get epubLockUnevenRows =>
+      'një tabelë me rreshta që kanë numër të ndryshëm qelizash';
+
+  @override
+  String get epubLockSvg => 'një vizatim vektorial';
+
+  @override
+  String get epubLockFormula => 'një formulë';
+
+  @override
+  String get epubLockForeign =>
+      'përmban një element që teksti nuk mund ta ruajë';
+
+  @override
+  String get epubLockMissingPicture => 'një figurë që libri nuk e ka';
+
+  @override
+  String get epubLockCode => 'kod';
+
+  @override
+  String get epubLockTerm => 'një term i një liste përkufizimesh';
+
+  @override
+  String get epubLockCallout => 'një kuti e theksuar ose një diagram';
+
+  @override
+  String get epubLockTextAfterList => 'fjalë pas një liste të futur';
+
+  @override
+  String get epubLockFrontMatter => 'frontmatter';
+
+  @override
+  String get epubLockHtmlBlock => 'një bllok HTML';
+
+  @override
+  String get epubLockLinkDefinition => 'një përkufizim lidhjeje';
+
+  @override
+  String get epubLockColumns => 'kolona';
+
+  @override
+  String get epubLockAppBlock => 'një bllok që një libër nuk mund ta mbajë';
+
+  @override
+  String get epubLockContents => 'përmbajtja e librit';
+
+  @override
+  String epubFailNotStorable(String what) =>
+      'Një libër nuk mund ta ruajë këtë: $what.';
+
+  @override
+  String get epubFailNoteAdded =>
+      'Nuk mund të shtohet një shënim në fund: shënimet në fund të një '
+      'kapitulli i përkasin librit.';
+
+  @override
+  String get epubFailNoteStillCited =>
+      'Teksti i një shënimi në fund u hoq ndërsa kapitulli e përmend ende.';
+
+  @override
+  String get epubFailDanglingNote =>
+      'Ka një referencë te një shënim në fund që nuk ekziston.';
+
+  @override
+  String get epubFailTableColumns =>
+      'Kolonat e një tabele nuk mund të shtohen ose hiqen.';
+
+  @override
+  String get epubFailTableAlignment =>
+      'Kolonave të një tabele nuk mund t’u jepet rreshtim.';
+
+  @override
+  String get epubFailTaskBox =>
+      'Një kuti zgjedhjeje nuk mund t’i shtohet një elementi liste dhe nuk '
+      'mund t’i hiqet.';
+
+  @override
+  String get epubFailKindChange =>
+      'Një bllok nuk mund të bëhet bllok i këtij lloji.';
+
+  @override
+  String get epubFailNoPlace => 'Në kapitull nuk ka vend për këtë bllok.';
+
+  @override
+  String get epubFailFormatting =>
+      'Formatimi i këtij paragrafi nuk mund të ndryshohet.';
+
+  @override
+  String get epubFailRunsMerge =>
+      'Heqja e tij do ta bashkonte tekstin nga të dyja anët në një paragraf '
+      'të vetëm.';
+
+  @override
+  String get epubFailItemShape =>
+      'Një element liste ose një shënim në fund mund të mbajë vetëm një bllok.';
+
+  @override
+  String get epubFailEmptyChapter => 'Kapitulli do të mbetej pa tekst.';
+
+  @override
+  String get epubFailUnreadable =>
+      'Një bllok i librit nuk u lexua dot në mënyrë të sigurt.';
+
+  @override
+  String get epubFailMismatch =>
+      'Kapitulli nuk do të lexohej mbrapsht ashtu siç u shkrua.';
+
+  @override
+  String get epubFailMalformed => 'Kapitulli nuk do të ishte i formuar saktë.';
+
+  @override
+  String get epubEditElsewhere => 'Ky libër po ndryshohet diku tjetër.';
+
+  @override
+  String epubReviewTitleIn(int count, String book) => count == 1
+      ? '1 paragraf i ndryshuar në “$book”'
+      : '$count paragrafë të ndryshuar në “$book”';
+
+  @override
+  String get epubReviewWorking => 'Po lexohen ndryshimet tuaja…';
+
+  @override
+  String get epubReviewKindChanged => 'Ndryshuar';
+
+  @override
+  String get epubReviewKindReformatted => 'Formatimi u ndryshua';
+
+  @override
+  String get epubReviewKindAdded => 'Shtuar';
+
+  @override
+  String get epubReviewKindRemoved => 'Hequr';
+
+  @override
+  String get epubReviewKindMoved => 'Zhvendosur';
+
+  @override
+  String get epubReviewBefore => 'Para';
+
+  @override
+  String get epubReviewAfter => 'Pas';
+
+  @override
+  String get epubReviewUndo => 'Zhbëj këtë ndryshim';
+
+  @override
+  String epubReviewHintFollow(int count) => count == 1
+      ? '1 shenjë në shënimet tuaja përditësohet'
+      : '$count shenja në shënimet tuaja përditësohen';
+
+  @override
+  String epubReviewHintLost(int count) => count == 1
+      ? '1 shenjë mbetet në shënimin e saj, pa vend në libër'
+      : '$count shenja mbeten në shënimet e tyre, pa vend në libër';
+
+  @override
+  String epubReviewHighlights(int count) => count == 1
+      ? '1 theksim ndjek tekstin'
+      : '$count theksime ndjekin tekstin';
+
+  @override
+  String epubReviewAnnotations(int count) =>
+      count == 1 ? '1 anotim ndjek tekstin' : '$count anotime ndjekin tekstin';
+
+  @override
+  String epubReviewLinks(int count) => count == 1
+      ? '1 lidhje për këtë libër përditësohet'
+      : '$count lidhje për këtë libër përditësohen';
+
+  @override
+  String epubReviewLost(int count) => count == 1
+      ? '1 pasazh nuk ka më vend në libër. Theksimi i tij mbetet në shënim.'
+      : '$count pasazhe nuk kanë më vend në libër. Theksimet e tyre mbeten në '
+            'shënime.';
+
+  @override
+  String epubReviewLostItem(String note, String quote) => '$note: “$quote”';
+
+  @override
+  String epubReviewQuotesKept(int count) => count == 1
+      ? '1 citim që keni ndryshuar në shënimet tuaja lihet siç është.'
+      : '$count citime që keni ndryshuar në shënimet tuaja lihen siç janë.';
+
+  @override
+  String epubReviewUnread(int count) => count == 1
+      ? '1 shënim nuk u lexua dot. Do të provohet sërish kur të ruani.'
+      : '$count shënime nuk u lexuan dot. Do të provohen sërish kur të ruani.';
+
+  @override
+  String get epubReviewTrash =>
+      'Libri siç ishte shkon te koshi, ku mund ta riktheni.';
+
+  @override
+  String epubReviewSyncSize(String size) =>
+      'Sinkronizimi do ta dërgojë sërish gjithë skedarin ($size).';
+
+  @override
+  String get epubReviewNoTrash =>
+      'Koshi është çaktivizuar: nuk ka rrugë kthimi te libri siç ishte.';
+
+  @override
+  String get epubReviewNoTrashConfirm => 'Ruaj pa rrugë kthimi';
+
+  @override
+  String get epubReviewCannot => 'Ky paragraf nuk mund të shkruhet';
+
+  @override
+  String get epubReviewGoTo => 'Shko te paragrafi';
+
+  @override
+  String get epubReviewSave => 'Ruaj në libër';
+
+  @override
+  String get epubReviewDiscardAll => 'Hiq të gjitha';
+
+  @override
+  String get epubReviewKeepWriting => 'Vazhdo të shkruash';
+
+  @override
+  String get epubReviewUnplacedNote => 'Nuk u vendos: mbetet në skicën tuaj';
+
+  @override
+  String get epubReviewEmpty => 'Nuk ka çfarë të ruhet.';
+
+  @override
+  String get epubReviewBroken => 'Ndryshimet nuk u shqyrtuan dot.';
+
+  @override
+  String get epubReviewBrokenChanged =>
+      'Libri ndryshoi në disk. Kthehuni te redaktori: libri do të lexohet '
+      'sërish.';
+
+  @override
+  String get epubSaving => 'Po ruhet…';
+
+  @override
+  String get epubSaved => 'U ruajt në libër.';
+
+  @override
+  String get epubSaveChanged =>
+      'Libri ndryshoi në disk ndërsa shkruanit. Ndryshimet tuaja u zbatuan në '
+      'tekstin e ri: shqyrtojini dhe ruajeni sërish.';
+
+  @override
+  String get epubSaveUnverified =>
+      'Libri i ri nuk përputhej me të vjetrin, ndaj nuk u ndryshua asgjë.';
+
+  @override
+  String get epubSaveRefused =>
+      'Ky libër nuk mund të ndryshohet më, ndaj nuk u ndryshua asgjë.';
+
+  @override
+  String get epubSaveUnwritable =>
+      'Libri nuk u shkrua dot: nuk ka vend ose leje. Nuk u ndryshua asgjë.';
+
+  @override
+  String get epubSaveStale =>
+      'Teksti ndryshoi ndërsa ndryshimet po kontrolloheshin. Shqyrtojini dhe '
+      'ruajeni sërish.';
+
+  @override
+  String epubSavedNotesFailed(int count) => count == 1
+      ? 'Libri u ruajt, por 1 shënim nuk u përditësua dot.'
+      : 'Libri u ruajt, por $count shënime nuk u përditësuan dot.';
+
+  @override
+  String get epubSaveTryAgain => 'Provo përsëri';
+
+  @override
+  String get epubSaveUnexpected =>
+      'Libri nuk u ruajt dot. Nuk u ndryshua asgjë; hollësitë janë në '
+      'regjistër.';
+
   @override
   String get epubShowControlsHint => 'Shfaq kontrollet';
   @override
@@ -1258,6 +1685,8 @@ final class AlbanianStrings extends Strings {
   String get editorFindCloseTooltip => 'Mbyll kërkimin';
   @override
   String get readerFindListTooltip => 'Të gjitha përputhjet';
+  @override
+  String get readerContentsFilter => 'Filtro titujt';
   @override
   String get editorFindReplaceModeTooltip => 'Modi i zëvendësimit';
   @override
@@ -6033,6 +6462,17 @@ final class AlbanianStrings extends Strings {
   @override
   String get comicModeStream => 'Rrjedhë e vazhdueshme';
   @override
+  String get comicWidthTitle => 'Gjerësia e faqeve';
+  @override
+  String get comicWidthAutomatic => 'Automatike';
+  @override
+  String get comicWidthCustom => 'E përshtatur';
+  @override
+  String get comicWidthWindow => 'E gjithë dritarja';
+  @override
+  String get comicWidthHint =>
+      'Në një ekran më të ngushtë, faqet e mbushin atë.';
+  @override
   String get comicAxisTitle => 'Faqet kthehen';
   @override
   String get comicAxisHorizontal => 'Horizontalisht';
@@ -6192,9 +6632,100 @@ final class AlbanianStrings extends Strings {
   @override
   String get shelfReading => 'Duke lexuar';
   @override
-  String get shelfGridPending =>
-      'Këtu do të dalin librat e bibliotekës, me kapakë, filtra dhe renditje. '
-      'Kjo pjesë do të vijë më vonë.';
+  String get shelfAll => 'Të gjitha';
+  @override
+  String get shelfFound => 'Të gjetura';
+  @override
+  String get shelfUnread => 'Të palexuara';
+  @override
+  String get shelfRead => 'Të lexuara';
+  @override
+  String get shelfComics => 'Komiksa';
+  @override
+  String get shelfKind => 'Formati';
+  @override
+  String get shelfState => 'Gjendja e leximit';
+  @override
+  String get shelfRating => 'Vlerësimi';
+  @override
+  String get shelfRatingAny => 'Çdo vlerësim';
+  @override
+  String get shelfRated => 'Të vlerësuara';
+  @override
+  String get shelfUnrated => 'Pa vlerësim';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars yje ose më shumë';
+  @override
+  String shelfStars(int stars) => '$stars nga 5 yje';
+  @override
+  String get shelfWithReview => 'Me recension';
+  @override
+  String get shelfWithHighlights => 'Me theksime';
+  @override
+  String get shelfOrigin => 'Katalogu';
+  @override
+  String get shelfOriginAny => 'Çdo burim';
+  @override
+  String get shelfByHand => 'Shtuar me dorë';
+  @override
+  String get shelfAuthor => 'Autori';
+  @override
+  String get shelfAuthorAny => 'Çdo autor';
+  @override
+  String get shelfSeries => 'Seria';
+  @override
+  String get shelfSeriesAny => 'Çdo seri';
+  @override
+  String get shelfFindName => 'Gjej një emër';
+  @override
+  String get shelfYourRating => 'Vlerësimi juaj';
+  @override
+  String get shelfRatingHint => 'Prekni sërish yllin e zgjedhur për ta hequr';
+  @override
+  String get shelfReview => 'Recensioni';
+  @override
+  String get shelfReviewHint => 'Si ju duk?';
+  @override
+  String get shelfReviewWhere =>
+      'Ruhet në krye të shënimit me anotimet e librit';
+  @override
+  String shelfReadOn(String date) => 'Lexuar më $date';
+  @override
+  String get shelfMarkRead => 'Shëno si të lexuar';
+  @override
+  String get shelfMarkUnread => 'Shëno si të palexuar';
+  @override
+  String get shelfReadAgain => 'Lexo sërish nga fillimi';
+  @override
+  String get shelfBookDetails => 'Rreth librit';
+  @override
+  String get shelfVerdictFailed => 'Shënimi i librit nuk mund të shkruhej';
+  @override
+  String get shelfOpenPlace => 'Hap vendin';
+  @override
+  String get shelfSearch => 'Kërko te librat';
+  @override
+  String get shelfSearchHint => 'Titulli ose autori';
+  @override
+  String get shelfSort => 'Rendit sipas';
+  @override
+  String get shelfSortLastRead => 'Leximi i fundit';
+  @override
+  String get shelfSortTitle => 'Titulli';
+  @override
+  String get shelfSortAdded => 'Data e shtimit';
+  @override
+  String get shelfFilters => 'Filtrat';
+  @override
+  String get shelfClearFilters => 'Pastro filtrat';
+  @override
+  String get shelfNoBooks =>
+      'Ende pa libra. EPUB-et, PDF-të dhe komiksat e bibliotekës shfaqen '
+      'këtu.';
+  @override
+  String get shelfNoMatch => 'Asnjë libër nuk përputhet me këta filtra.';
+  @override
+  String get shelfLoadFailed => 'Librat nuk u lexuan dot.';
   @override
   String get catalogStorageFull => 'Në pajisje nuk ka më vend.';
   @override
@@ -6214,4 +6745,23 @@ final class AlbanianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Librat vendosen këtu, një dosje për çdo autor.';
+  @override
+  String get catalogReadOnline => 'Lexo në linjë';
+  @override
+  String get catalogPageNotPicture => 'Katalogu nuk dërgoi një imazh.';
+  @override
+  String get catalogPagesNotListed =>
+      'Katalogu nuk dërgoi listën e faqeve të këtij komiku.';
+  @override
+  String get catalogPublicTitle => 'Katalogë publikë';
+  @override
+  String get catalogPublicAdded => 'U shtua';
+  @override
+  String get catalogPublicGutenberg =>
+      'Libra falas në domenin publik, në shumë gjuhë';
+  @override
+  String get catalogPublicTextos => 'Klasikë falas të letërsisë, në spanjisht';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Letërsi polake falas dhe lektura shkollore';
 }

@@ -8,6 +8,7 @@ import 'package:niman/src/opds/opds_entry_kind.dart';
 import 'package:niman/src/opds/opds_link.dart';
 import 'package:niman/src/opds/opds_link_parser.dart';
 import 'package:niman/src/opds/opds_namespaces.dart';
+import 'package:niman/src/opds/opds_page_stream_parser.dart';
 import 'package:niman/src/opds/opds_plain_text.dart';
 import 'package:niman/src/opds/opds_xml.dart';
 import 'package:xml/xml.dart';
@@ -43,15 +44,16 @@ abstract final class OpdsEntryParser {
       final acquisition = OpdsAcquisitionParser.parse(link, parsed);
       if (acquisition != null) acquisitions.add(acquisition);
     }
-    final navigation = _navigation(
-      links,
-      hasAcquisitions: acquisitions.isNotEmpty,
-    );
+    // A comic served page by page and not as a file is a publication all the
+    // same (#1526).
+    final stream = OpdsPageStreamParser.parse(element, base);
+    final isPublication = acquisitions.isNotEmpty || stream != null;
+    final navigation = _navigation(links, hasAcquisitions: isPublication);
     final title = element.atomText('title') ?? '';
     return OpdsEntry(
       id: element.atomText('id') ?? title,
       title: title,
-      kind: acquisitions.isNotEmpty
+      kind: isPublication
           ? OpdsEntryKind.acquisition
           : navigation != null
           ? OpdsEntryKind.navigation
@@ -74,6 +76,7 @@ abstract final class OpdsEntryParser {
       thumbnail: _rel(links, [_thumbnail, ..._oldThumbnails]),
       navigation: navigation,
       acquisitions: acquisitions,
+      pageStream: stream,
       links: links,
     );
   }
@@ -124,6 +127,7 @@ abstract final class OpdsEntryParser {
     final name = rel.substring(prefix.length);
     return name.startsWith('sort/') ||
         const {
+          'subsection',
           'featured',
           'recommended',
           'popular',

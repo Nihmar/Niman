@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/strings.dart';
-import 'package:path/path.dart' as p;
 
 /// One verb of the comic sheet, in the order the sheet lists them.
 enum ComicAction {
@@ -43,7 +42,7 @@ enum ComicAction {
   };
 }
 
-/// Shows the verbs of the comic at [path]; resolves to the one picked, or
+/// Shows the verbs of the comic called [name]; resolves to the one picked, or
 /// null when the sheet was dismissed.
 ///
 /// Every verb in [listed] is shown, and one not in [enabled] is greyed
@@ -51,7 +50,7 @@ enum ComicAction {
 /// menu grows from [anchor], the button that opened it.
 Future<ComicAction?> showComicSheet(
   BuildContext context, {
-  required String path,
+  required String name,
   required Set<ComicAction> listed,
   required Set<ComicAction> enabled,
   Rect? anchor,
@@ -68,7 +67,7 @@ Future<ComicAction?> showComicSheet(
       return [
         // The menu on a desktop grows from the comic's own row, which names
         // it; the sheet covers the comic, and has to.
-        if (thumbDense(Theme.of(context))) _ComicHeader(name: p.basename(path)),
+        if (thumbDense(Theme.of(context))) _ComicHeader(name: name),
         for (final (index, action) in shown.indexed) ...[
           if (index > 0 && shown[index - 1].group != action.group)
             const Divider(height: 1, indent: 16, endIndent: 16),

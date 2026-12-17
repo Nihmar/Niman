@@ -676,7 +676,9 @@ window and full screen on a phone ([flashcards](flashcards.md#studying)).
 The [Shelf](shelf.md) is a destination that takes the window's whole island,
 with its own column (**In the library**, **Catalogs**) in place of the tree;
 on a phone, and on a tablet held upright, it has no column and a
-**Catalogs** button instead. It is the same on every platform.
+**Catalogs** button instead, and the filters that do not fit open from a
+**Filters** button. A book's page stands beside the column, and is pushed over
+the app where there is none. It is the same on every platform.
 
 ## Date created
 
@@ -805,7 +807,9 @@ of tabs: a count on the note bar opens the list. One note is on screen
 at a time, and the phone has no split: a phone's width holds one note,
 in landscape too. With no tabs there is no new tab either: the switcher's
 *New note* makes a note, and a phone with no note on screen shows its
-tree, which is its way in. The phone keeps at most 30 notes open: opening one more
+tree, which is its way in. For the same reason the journal's
+[Open entries in a new tab](journal.md#which-tab-an-entry-opens-in) changes
+nothing on a phone, where an entry always joins the open notes. The phone keeps at most 30 notes open: opening one more
 closes the one shown longest ago that has no unsaved edits, and it opens
 again where you left it.
 

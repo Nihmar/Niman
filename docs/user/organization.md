@@ -614,9 +614,10 @@ library.
   type, and every hit in the PDF is marked on its page, the one you are on
   in a stronger colour, counted as `3 / 12` while the pages are still being
   searched; **Enter** or the arrows go to the next and the previous hit,
-  and the close button puts the bar and the marks away. **Outline** lists
-  the PDF's own contents, indented by depth, the entry you are reading
-  marked, a tap going to its page; it is off for a PDF without an outline.
+  and the close button puts the bar and the marks away. **Outline** shows
+  the PDF's own contents, indented by depth, each with its page, in the same
+  panel as [a book's](#the-contents-of-a-book-or-a-pdf); it is off for a PDF
+  without an outline.
   **Pages** shows every page as a thumbnail, the page you are on outlined
   (the same grid as a comic's), a tap going to it. A scanned PDF has no
   text to find until it is [recognized](text-recognition.md).
@@ -653,11 +654,9 @@ library.
 - **EPUB books** open in the note pane too, on every platform, and read
   like a note, in the note column. The book's own styles are not used —
   its headings, emphasis, lists, quotes, tables and pictures are, in
-  Niman's typography. The **Outline** button at the start of the book's
-  row lists the
-  book's table of contents, the chapter being read marked, and jumps to
-  the entry picked; a link inside the book jumps within it, a web link
-  opens in the browser.
+  Niman's typography. The **Outline** button on the book's row shows
+  [its contents](#the-contents-of-a-book-or-a-pdf); a link inside the book
+  jumps within it, a web link opens in the browser.
 - Books have **a look of their own**, apart from the notes: **Aa** (on
   the book's row on a tablet and a desktop, in its **⋯** sheet on a
   phone) opens it, and so does Settings → Appearance →
@@ -792,6 +791,32 @@ library.
   [comic](#comics) is not shown either: the pane names the file and offers
   **Open in default app**, on every platform. Pictures are still shown.
 
+### The contents of a book or a PDF
+
+**Outline**, on the row under a book or a PDF, shows its table of contents.
+
+- Where the reader has the room (from about 780 pixels of its own width) it is
+  a **panel beside the text**, on a desktop and on a tablet. It stays open
+  while you read: the chapter you are in is marked, and the list follows it,
+  except while the pointer is over the list. Each entry says where it begins —
+  how far into the book, or the page of a PDF. The button, or the panel's close
+  button, puts it away; the next book you open has it as you left it, until
+  Niman is closed.
+- It is the reader's own panel, not the [side panel](editing.md) of the notes:
+  it is there in full screen, for a book opened from outside any library, and
+  in each pane of a split window, every book with its own.
+- Where there is less room, with a mouse it opens **over the text**, and goes
+  once you pick an entry, click the text or press **Esc**.
+- On a phone, and on a tablet without the room, it is a **sheet** from the
+  bottom, opened at the chapter you are reading.
+- **Filter titles** leaves the entries with what you type in their title,
+  whatever the case and the accents.
+- **From the keyboard**: opened on a desktop, the filter has the keys. The
+  arrows move over the entries, **Enter** goes to the one they are on, and
+  **Esc** clears the filter, then goes back to the text.
+
+A book or a PDF without a table of contents has the button greyed.
+
 ### Comics
 
 A comic archive — **`.cbz`** (ZIP), **`.cbr`** (RAR), **`.cb7`** (7z) or
@@ -805,8 +830,9 @@ A protected (password) archive, one with no pictures, or one too large to
 read safely is refused with a message.
 
 - **Two ways to read**: **one page at a time**, turned sideways or up and
-  down, or a **continuous stream**, the pages one under the other at the
-  note column's width, as a webtoon is read. Pages turned sideways go
+  down, or a **continuous stream**, the pages one under the other in a
+  column [as wide as you want](#the-width-of-a-comics-pages), as a webtoon
+  is read. Pages turned sideways go
   **left to right** or **right to left**, as a manga is read.
 - **Turning pages**: swipe, or tap the side thirds of the page — the
   forward third is the right one left to right and the left one right to
@@ -818,7 +844,9 @@ read safely is refused with a message.
 - **Zooming a page**: pinch it, double-tap where to zoom (again to come
   back), or turn the wheel with `Ctrl` held. A zoomed page is dragged
   around and turns only once its edge is reached; the next page opens
-  whole. In the stream the zoom is the whole stream's.
+  whole. In the stream the zoom is the whole stream's: a pinch widens it
+  past the screen, and `Ctrl` and the wheel set
+  [the width of its pages](#the-width-of-a-comics-pages) first.
 - **Two pages side by side**: on a wide window (wider than tall) the pages
   can be shown in pairs, as a printed comic is opened — mirrored right to
   left. The cover stands alone, and so does a page drawn across two (one
@@ -849,8 +877,8 @@ read safely is refused with a message.
   so does Settings → Appearance → **Comic appearance**. At the top,
   **Applies to** says what a change touches:
   - **All comics in this library**: theme and brightness, how the pages
-    are read (one at a time or the stream), how they turn (sideways or up
-    and down), the direction, two pages side by side (never, on a wide
+    are read (one at a time or the stream), how wide the stream's pages are,
+    how they turn (sideways or up and down), the direction, two pages side by side (never, on a wide
     window, always), the cover alone, and the clock and the battery in
     full screen. A fresh library reads one page at a time, sideways, left
     to right, in pairs on a wide window.
@@ -860,7 +888,7 @@ read safely is refused with a message.
     and synced with it. **Use the library's look** forgets them.
   A control that does not apply stays in its place, greyed: the direction
   when the pages turn up and down or in the stream, the pairs in the
-  stream.
+  stream, the width when the pages are read one at a time.
 - **What a comic says of itself** is followed when you have chosen nothing
   for it: a `ComicInfo.xml` that calls it a manga reads it right to left,
   one that calls it a webtoon reads it in the stream, and so does a comic
@@ -873,6 +901,32 @@ read safely is refused with a message.
   it through once, in the background, and keeps its pages in Niman's
   cache, so later pages and later openings are quick. Such an archive over
   1 GB is refused. The cache keeps the 100 comics last read, up to 1 GB.
+
+#### The width of a comic's pages
+
+In the continuous stream, **Page width** in the look sheet says how wide the
+pages are, for this comic or for all of them:
+
+- **Automatic**: the column of your notes in a library — *Column width* in
+  Settings → Editor, the whole pane when the readable line length is off — and
+  a column of 700 px for a comic opened from outside a library or read from a
+  catalog.
+- **Custom**: the width on the slider, from 400 to 1600 px. The comic follows
+  the slider behind the sheet.
+- **Whole window**: from edge to edge.
+
+With a mouse, `Ctrl` and the wheel over the comic set the same width, for this
+comic, without opening the sheet; past the window's width they zoom, and the
+zoom is not kept. A width is in pixels and not a share of the window, so it
+means the same on every device the library is synced with: a screen narrower
+than it — a phone held upright — is simply filled, and the column shows when
+there is room for it, on a tablet or with the phone on its side. The point you
+are reading stays where it is when the width changes or the device is turned.
+Beside the pages there is the comics' background, black in full screen, and
+scrolling or tapping there does what it does on a page.
+
+Read one at a time or in pairs, the pages are already whole in the window, so
+the control is greyed: zoom a page instead.
 
 ### Annotating a PDF, a book or a comic
 
@@ -1013,8 +1067,8 @@ annotation of a file that has none makes one in the **annotations folder**
 file: `Dune - Annotation.md`. Later ones are added at its end. A file with
 several companions gets its annotations in the first, by path.
 
-The companion also keeps what you think of the file (#1524), in plain text
-you can edit by hand:
+The companion also keeps what you think of the file (#1524), from its page in
+the [Shelf](shelf.md#a-books-page) or written by hand, in plain text:
 
 - `rating: 4` in its frontmatter, whole stars from 1 to 5;
 - `finished: 2026-12-02` in its frontmatter, the day you read it through.
@@ -1029,10 +1083,11 @@ you can edit by hand:
 They are ordinary frontmatter and text: they sync with the note, and the
 search finds them as it finds any frontmatter field (`rating = 5`).
 
-Nothing is written to such a file, ever — it is never reported as saved,
-because there is nothing of it in the editor to save. A picture, a PDF or
-a book is shown, not edited, so the editor's controls are not offered
-around it: no editor/preview switch, and its ⋮ menu (on a phone) keeps
+Nothing is written to a PDF, a picture or a comic, ever — it is never
+reported as saved, because there is nothing of it in the editor to save. An
+EPUB is the exception: [its text can be edited](#editing-a-books-text), and
+the book is written when you save. A picture, a PDF or a book is shown, not
+edited as a note, so the editor's controls are not offered around it: no editor/preview switch, and its ⋮ menu (on a phone) keeps
 the file's own actions — rename, move, delete — without the outline,
 tags, typewriter, **Tidy Markdown**, cheatsheet or history. The palette
 leaves those commands out too.
@@ -1277,6 +1332,83 @@ look's **All comics** there means the comics read this way, on this
 device. There are no annotations or links to a page until **Add to
 library** copies it in — under its own name and extension — taking its
 place and its choices with it.
+
+### A comic read from a catalog
+
+A catalog that serves a comic **page by page** (Kavita, Komga and the other
+servers of OPDS-PSE; see [the Shelf](shelf.md#reading-a-comic-without-downloading-it))
+lets you read it without downloading the file. It reads on a screen of its
+own, over the app, as a comic opened from outside a library does: in the look
+kept on this device for those comics, with the same row, full screen and
+pages grid, and **Back** leaves full screen before it leaves the screen.
+Where you left it and the choices you made for it are kept on this device,
+under the catalog and the comic — not in the library, not synced. With none
+kept, it opens at the page the server says you read last.
+
+Nothing that needs a file or a note is there, as for a comic outside a
+library: no *Open in default app*, no link to a page, no annotating, no text
+recognition (the buttons stay in their place, greyed). **Download** the comic
+into the library and it has them all, opening where you were reading online.
+
+## Editing a book's text
+
+An EPUB of a library can be edited, a chapter at a time, as a note is:
+**⋮ → Edit text**, or **Edit from here** in the menu of a selected
+passage, which opens the chapter with the cursor there. **Read | Edit**
+at the top goes back to the book, at the place you were writing.
+
+- The chapter is the live editor in the books' look. Bold, italic, a
+  heading, a quote, undo and redo, find and replace. **Enter** starts a
+  new paragraph (in a book a single line break is only a space);
+  **Shift+Enter** — on a phone **⋮ → Line break in the paragraph** — a
+  line break inside it. **Backspace** at the start of a paragraph joins it
+  to the one before. The contents and the previous and next chapter are in
+  the editor's ⋮ menu; the contents open as they do in
+  [the reader](#the-contents-of-a-book-or-a-pdf).
+- What cannot be written back faithfully — a table with merged cells, a
+  formula, a picture the book does not have — shows in its place, tinted,
+  with a lock that says why, and cannot be changed by typing, pasting,
+  replacing or undoing.
+- The words you changed are marked in green.
+- **Until you save**, your changes are a draft on this device: they
+  survive closing the app, are never synced and never go in the library's
+  folder. The book shows *N paragraphs to save* with **Continue** and
+  **Discard**. If the book changed meanwhile (a sync), the draft is applied
+  again where your paragraphs are unchanged, and the rest is kept and shown
+  to you — copy it from there — never dropped. Moving or renaming the book
+  takes the draft along; deleting the book deletes it.
+- A book that cannot be edited keeps the command greyed with the reason:
+  protected by DRM, signed by its publisher, a file that cannot be
+  rewritten safely, or a book opened from outside any library (**Add to
+  library** first).
+
+### Saving into the book
+
+**Save** opens the review first: every paragraph changed in the whole book,
+as it was and as it will be, with the words that differ marked. Each has an
+**Undo**. Under them it says what else the save does.
+
+- **The book itself is written again.** Only the paragraphs you touched
+  change in it: the rest of the chapter, the styles, the fonts, the pictures
+  and the other files stay as they were, byte by byte. The new book is
+  checked against the old one before it takes its place; if anything is
+  wrong, nothing is changed and your draft stays.
+- **The book as it was goes to the trash**, once for each save, and can be
+  restored from there. With the trash off there is no way back, and the
+  review asks you to say so before it saves.
+- **Your highlights, annotations and links follow the text**, and so does
+  the place you were reading at. Where you changed the words of a highlighted
+  passage, the quote in your note becomes the new words, unless you had
+  edited that quote yourself. A passage you deleted keeps its highlight in
+  the note, and the review lists it: it has no place in the book any more.
+  If a note could not be written, the book says so, with **Try again**.
+- **A paragraph that cannot be written** into the book is shown with the
+  reason and **Go to the paragraph**; the book is saved once it is put
+  right. A chapter cannot be left empty, and a footnote can be neither added
+  nor removed while the text still cites it.
+- **In a library that syncs**, the whole file is sent again. A book edited on
+  two devices before they sync is a conflict between two files, as for any
+  attachment: the two texts are not merged.
 
 ## Converting a book into notes
 

@@ -13,7 +13,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
-import 'package:niman/src/comic/comic_session.dart';
+import 'package:niman/src/comic/comic_source.dart';
 import 'package:niman/src/comic/comic_spreads.dart';
 import 'package:niman/src/comic/comic_view.dart';
 import 'package:niman/src/ui/comic_areas.dart';
@@ -42,7 +42,7 @@ final class ComicPagedView extends StatefulWidget {
   });
 
   /// The comic.
-  final ComicSession session;
+  final ComicSource session;
 
   /// What is shown, in reading order.
   final List<ComicView> views;

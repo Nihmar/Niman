@@ -1,0 +1,240 @@
+// A tile of the Shelf's grid (#1523): the format's badge, the title, the
+// author, the stars and the bar, always in the same height; one button.
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/shelf/book_kind.dart';
+import 'package:niman/src/shelf/grid/shelf_item.dart';
+import 'package:niman/src/shelf/grid/shelf_read_state.dart';
+import 'package:niman/src/shelf/shelf_book.dart';
+import 'package:niman/src/ui/shelf/grid/shelf_book_tile.dart';
+import 'package:niman/src/ui/strings.dart';
+
+import '../fakes/fake_shelf_grid_source.dart';
+
+Widget _app(
+  ShelfItem item, {
+  double width = 140,
+  double textScale = 1,
+  ValueChanged<ShelfBook>? onOpen,
+  Brightness brightness = Brightness.light,
+}) => MaterialApp(
+  theme: ThemeData(
+    brightness: brightness,
+    platform: TargetPlatform.windows,
+    visualDensity: VisualDensity.compact,
+  ),
+  home: Builder(
+    builder: (context) => MediaQuery(
+      data: MediaQuery.of(context)
+          .copyWith(textScaler: TextScaler.linear(textScale)),
+      child: Scaffold(
+        body: Center(
+          child: SizedBox(
+            width: width,
+            child: ShelfBookTile(item: item, onOpen: onOpen ?? (_) {}),
+          ),
+        ),
+      ),
+    ),
+  ),
+);
+
+Size _size(WidgetTester tester) => tester.getSize(find.byType(ShelfBookTile));
+
+void main() {
+  testWidgets('shows the format badge, the title and the first author', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _app(fakeShelfItem(1, authors: const ['Ada', 'Bob'])),
+    );
+    expect(find.text('EPUB'), findsOneWidget);
+    expect(find.text('Book 001'), findsWidgets);
+    expect(find.text('Ada'), findsWidgets);
+    expect(find.text('Bob'), findsNothing);
+  });
+
+  testWidgets("the badge is the file's own extension, upper-cased", (
+    tester,
+  ) async {
+    await tester.pumpWidget(_app(fakeShelfItem(1, kind: BookKind.pdf)));
+    expect(find.text('PDF'), findsOneWidget);
+    await tester.pumpWidget(_app(fakeShelfItem(1, kind: BookKind.comic)));
+    expect(find.text('CBZ'), findsOneWidget);
+    await tester.pumpWidget(
+      _app(fakeShelfItem(1, kind: BookKind.comic, ext: 'cbr')),
+    );
+    expect(find.text('CBR'), findsOneWidget);
+  });
+
+  testWidgets('the cover fills the width at its aspect', (tester) async {
+    await tester.pumpWidget(_app(fakeShelfItem(1)));
+    final cover = tester.getSize(find.byKey(const Key('book-cover')));
+    expect(cover.width, closeTo(140, 0.5));
+    expect(cover.height, closeTo(140 / 0.7, 0.5));
+  });
+
+  group('the same height', () {
+    final variants = {
+      'bare': fakeShelfItem(1),
+      'stars': fakeShelfItem(1, rating: 4),
+      'bar': fakeShelfItem(1, progress: 0.5),
+      'both': fakeShelfItem(1, rating: 5, progress: 0.2),
+      'read': fakeShelfItem(1, state: ShelfReadState.read),
+      'no author': fakeShelfItem(1, authors: const []),
+      'long title': fakeShelfItem(1, title: 'A title ' * 20),
+    };
+    for (final scale in [1.0, 2.0]) {
+      for (final width in [100.0, 140.0]) {
+        testWidgets('at $width wide and text x$scale', (tester) async {
+          final sizes = <String, Size>{};
+          final covers = <String, Offset>{};
+          for (final MapEntry(:key, :value) in variants.entries) {
+            await tester.pumpWidget(
+              _app(value, width: width, textScale: scale),
+            );
+            expect(tester.takeException(), isNull, reason: key);
+            sizes[key] = _size(tester);
+            covers[key] = tester.getTopLeft(
+              find.byKey(const Key('book-cover')),
+            );
+          }
+          expect(sizes.values.toSet(), hasLength(1), reason: '$sizes');
+          expect(covers.values.toSet(), hasLength(1));
+          final expected = ShelfBookTile.extentFor(
+            tester.element(find.byType(ShelfBookTile)),
+            width,
+          );
+          expect(sizes.values.first.height, expected);
+        });
+      }
+    }
+  });
+
+  testWidgets('stars: the ones it has are filled, the others outlined', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_app(fakeShelfItem(1, rating: 3)));
+    expect(find.byIcon(Icons.star), findsNWidgets(3));
+    expect(find.byIcon(Icons.star_border), findsNWidgets(2));
+    await tester.pumpWidget(_app(fakeShelfItem(1)));
+    expect(find.byIcon(Icons.star), findsNothing);
+    expect(find.byIcon(Icons.star_border), findsNothing);
+  });
+
+  for (final brightness in Brightness.values) {
+    testWidgets('the stars have contrast in the $brightness theme', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _app(fakeShelfItem(1, rating: 3), brightness: brightness),
+      );
+      final star = tester.widget<Icon>(find.byIcon(Icons.star).first);
+      final page = ThemeData(brightness: brightness).colorScheme.surface;
+      double lum(Color c) => c.computeLuminance();
+      final a = lum(star.color!) + 0.05;
+      final b = lum(page) + 0.05;
+      final ratio = a > b ? a / b : b / a;
+      expect(ratio, greaterThanOrEqualTo(3));
+    });
+  }
+
+  testWidgets('the bar shows how far, full for a book that was read', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_app(fakeShelfItem(1, progress: 0.4)));
+    expect(
+      tester
+          .widget<LinearProgressIndicator>(
+            find.byKey(const Key('shelf-tile-bar')),
+          )
+          .value,
+      0.4,
+    );
+    await tester.pumpWidget(
+      _app(fakeShelfItem(1, progress: 0.4, state: ShelfReadState.read)),
+    );
+    expect(
+      tester
+          .widget<LinearProgressIndicator>(
+            find.byKey(const Key('shelf-tile-bar')),
+          )
+          .value,
+      1,
+    );
+  });
+
+  testWidgets('is one button, labelled with all it says', (tester) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(
+      _app(
+        fakeShelfItem(
+          1,
+          kind: BookKind.pdf,
+          rating: 4,
+          progress: 0.37,
+          authors: const ['Ada'],
+        ),
+      ),
+    );
+    final node = tester.getSemantics(
+      find.bySemanticsLabel(RegExp('^Book 001, Ada')),
+    );
+    expect(
+      node,
+      matchesSemantics(
+        isButton: true,
+        hasTapAction: true,
+        label: 'Book 001, Ada, PDF, ${AppStrings.shelfStars(4)}, 37%',
+      ),
+    );
+    handle.dispose();
+  });
+
+  testWidgets('a tap opens it', (tester) async {
+    final opened = <String>[];
+    await tester.pumpWidget(
+      _app(fakeShelfItem(7), onOpen: (book) => opened.add(book.path)),
+    );
+    await tester.tap(find.byType(ShelfBookTile));
+    expect(opened, ['Book 007.epub']);
+  });
+
+  testWidgets('a keyboard user focuses it and presses Enter', (tester) async {
+    final opened = <String>[];
+    await tester.pumpWidget(
+      _app(fakeShelfItem(7), onOpen: (book) => opened.add(book.path)),
+    );
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    expect(opened, ['Book 007.epub']);
+  });
+
+  testWidgets('the ink for hover and focus covers the whole tile', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_app(fakeShelfItem(7)));
+    final ink = find.byKey(const Key('shelf-book-Book 007.epub'));
+    expect(tester.getRect(ink), tester.getRect(find.byType(ShelfBookTile)));
+    expect(tester.widget<InkWell>(ink).onTap, isNotNull);
+  });
+
+  testWidgets('text at 2.0 does not overflow in a narrow tile', (tester) async {
+    await tester.pumpWidget(
+      _app(
+        fakeShelfItem(
+          1,
+          rating: 5,
+          progress: 0.5,
+          title: 'A very long title that goes on',
+          authors: const ['An author with a very long name'],
+        ),
+        width: 100,
+        textScale: 2,
+      ),
+    );
+    expect(tester.takeException(), isNull);
+  });
+}

@@ -182,8 +182,15 @@ final class EditStep {
     final landing = undoing ? before : after;
     if (hunks.length == 1) {
       final text = _toText(hunks.first, undoing: undoing);
+      final edit = buffer.replaceRange(
+        start,
+        start + span,
+        text,
+        verbatim: true,
+      );
+      if (edit.refused) return null;
       return (
-        edit: buffer.replaceRange(start, start + span, text, verbatim: true),
+        edit: edit,
         selection: landing ?? SelectionModel.at(start + text.length),
       );
     }
@@ -207,14 +214,41 @@ final class EditStep {
       at += _fromLength(hunk, undoing: undoing);
     }
     final replacement = '$text';
+    // What the step really changes, for the buffer's guard: the hunks, not
+    // the unchanged text between them.
+    final changes = <(int, int)>[];
+    var from = start;
+    for (final hunk in hunks) {
+      from += hunk.gap;
+      final length = _fromLength(hunk, undoing: undoing);
+      changes.add((from, from + length));
+      from += length;
+    }
+    final edit = buffer.replaceRange(
+      start,
+      start + span,
+      replacement,
+      verbatim: true,
+      changes: changes,
+    );
+    if (edit.refused) return null;
     return (
-      edit: buffer.replaceRange(
-        start,
-        start + span,
-        replacement,
-        verbatim: true,
-      ),
+      edit: edit,
       selection: landing ?? SelectionModel.at(start + replacement.length),
     );
   }
+}
+
+/// The spans of the note a Replace all of [hunks] from [start] really
+/// changes, one a hunk: what the buffer's guard is asked about, rather than
+/// the unchanged text between them.
+List<(int, int)> changedSpans(int start, List<EditHunk> hunks) {
+  final out = <(int, int)>[];
+  var at = start;
+  for (final hunk in hunks) {
+    at += hunk.gap;
+    out.add((at, at + hunk.removedLength));
+    at += hunk.removedLength;
+  }
+  return out;
 }

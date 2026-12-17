@@ -37,7 +37,8 @@ final class JournalFlow {
   /// A flow over [controller]'s library; [templates] lends it the way
   /// template includes are found, [guard] reports failures, [onOpen]
   /// opens an entry that exists and [onCreated] one just made (with the
-  /// template's caret). [clock] is the device's time (tests fix it).
+  /// template's caret), both told whether it goes in a tab of its own.
+  /// [clock] is the device's time (tests fix it).
   new({
     required this.controller,
     required this.templates,
@@ -56,11 +57,14 @@ final class JournalFlow {
   /// Serializes mutating flows, reporting errors.
   final Future<void> Function(Future<void> Function() action) guard;
 
-  /// Opens the entry at a library-relative path.
-  final void Function(String path) onOpen;
+  /// Opens the entry at a library-relative path, in a tab of its own when
+  /// `newTab`.
+  final void Function(String path, {required bool newTab}) onOpen;
 
-  /// Opens an entry just made, with the caret where the template put it.
-  final void Function(String path, int? caret) onCreated;
+  /// Opens an entry just made, with the caret where the template put it, in
+  /// a tab of its own when `newTab`.
+  final void Function(String path, int? caret, {required bool newTab})
+  onCreated;
 
   final DateTime Function() _clock;
 
@@ -82,19 +86,37 @@ final class JournalFlow {
 
   /// Opens [day]'s entry. One that does not exist is made — after
   /// asking, unless [day] is today or the making was [confirmed] already
-  /// (the phone's Create button).
+  /// (the phone's Create button). It takes the place of the note on
+  /// screen: the ways in that walk the journal or ask for today.
   Future<void> openDay(
     BuildContext context,
     DateTime day, {
     bool confirmed = false,
+  }) => _open(context, day, confirmed: confirmed, fromCalendar: false);
+
+  /// Opens [day]'s entry from a calendar — the dock's, the Journal
+  /// screen's, the Home's — as [openDay] does, in a tab of its own when the
+  /// library says so ([JournalSettings.calendarNewTab]).
+  Future<void> openFromCalendar(
+    BuildContext context,
+    DateTime day, {
+    bool confirmed = false,
+  }) => _open(context, day, confirmed: confirmed, fromCalendar: true);
+
+  Future<void> _open(
+    BuildContext context,
+    DateTime day, {
+    required bool confirmed,
+    required bool fromCalendar,
   }) async {
     final ops = controller.ops;
     if (ops == null) return;
     final settings = await ops.journal;
+    final newTab = fromCalendar && settings.calendarNewTab;
     final path = settings.entryPath(day);
     if (await ops.find(path) != null) {
       _log.info('journal: open ${journalDayLabel(day)} ($path)');
-      onOpen(path);
+      onOpen(path, newTab: newTab);
       return;
     }
     if (!confirmed && day != settings.today(_clock())) {
@@ -103,7 +125,7 @@ final class JournalFlow {
       if (create != true) return;
     }
     if (!context.mounted) return;
-    await _create(context, settings, day, path);
+    await _create(context, settings, day, path, newTab: newTab);
   }
 
   /// Opens the entry before [day]'s, skipping the days without one; the
@@ -173,8 +195,9 @@ final class JournalFlow {
     BuildContext context,
     JournalSettings settings,
     DateTime day,
-    String path,
-  ) async {
+    String path, {
+    required bool newTab,
+  }) async {
     final ops = controller.ops!;
     final messenger = ScaffoldMessenger.of(context);
     var source = builtInJournalTemplate;
@@ -237,7 +260,7 @@ final class JournalFlow {
       );
       if (held != null) {
         _log.info('journal: open ${journalDayLabel(day)} (${held.path})');
-        onOpen(held.path);
+        onOpen(held.path, newTab: newTab);
         return;
       }
       // Per-creation counters (#52, #359), reserved on disk under the guard
@@ -266,7 +289,7 @@ final class JournalFlow {
       });
       await counters?.save();
       _log.info('journal: made ${journalDayLabel(day)} (${row.path})');
-      onCreated(row.path, rendered.caret);
+      onCreated(row.path, rendered.caret, newTab: newTab);
     });
   }
 }

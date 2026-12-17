@@ -134,6 +134,22 @@ void main() {
     expect('$secret', isNot(contains('AB:CD:EF')));
   });
 
+  test('an empty password is kept, and is not no password', () async {
+    final store = SecureCatalogSecretStore();
+    const blank = CatalogSecret(
+      origin: 'https://books.example.org',
+      password: '',
+    );
+    await store.write(work, 'cat1', blank);
+    final read = await store.read(work, 'cat1');
+    expect(read!.password, '');
+    expect(read.isEmpty, isFalse);
+    expect(
+      read,
+      isNot(const CatalogSecret(origin: 'https://books.example.org')),
+    );
+  });
+
   test('a secret with neither is empty', () {
     expect(const CatalogSecret(origin: 'http://nas').isEmpty, isTrue);
     expect(secret.isEmpty, isFalse);

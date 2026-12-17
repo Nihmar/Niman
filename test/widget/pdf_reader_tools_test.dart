@@ -1,10 +1,9 @@
 // What a PDF's row gives to move through it (#1472): the find bar over a
-// search, the contents sheet, the pages grid shared with the comic's.
+// search, its outline as contents, the pages grid shared with the comic's.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/ui/pages_sheet.dart';
 import 'package:niman/src/ui/pdf_contents.dart';
-import 'package:niman/src/ui/pdf_contents_sheet.dart';
 import 'package:niman/src/ui/pdf_reader_buttons.dart';
 import 'package:niman/src/ui/reader_find_bar.dart';
 
@@ -142,56 +141,16 @@ void main() {
     });
   });
 
-  group('the contents sheet', () {
-    final entries = [
-      const PdfContentsEntry(title: 'Part', depth: 0, page: 1),
-      const PdfContentsEntry(title: 'Chapter', depth: 1, page: 5),
-      const PdfContentsEntry(title: 'Nowhere', depth: 1, page: null),
-    ];
-
-    Future<void> open(WidgetTester tester, void Function(int?) picked) async {
-      tester.view.physicalSize = const Size(500, 900);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      await tester.pumpWidget(
-        app(
-          Builder(
-            builder: (context) => TextButton(
-              onPressed: () async =>
-                  picked(await showPdfContents(context, entries, 6)),
-              child: const Text('open'),
-            ),
-          ),
-        ),
-      );
-      await tester.tap(find.text('open'));
-      await tester.pumpAndSettle();
-    }
-
-    testWidgets('marks the entry being read and goes to a tap', (tester) async {
-      int? page;
-      await open(tester, (value) => page = value);
-      expect(find.byKey(const Key('pdf-contents')), findsOneWidget);
-      expect(
-        tester
-            .widget<ListTile>(find.byKey(const Key('pdf-contents-1')))
-            .selected,
-        isTrue,
-      );
-      await tester.tap(find.byKey(const Key('pdf-contents-0')));
-      await tester.pumpAndSettle();
-      expect(page, 1);
-    });
-
-    testWidgets('an entry that goes to no page is off', (tester) async {
-      await open(tester, (_) {});
-      expect(
-        tester
-            .widget<ListTile>(find.byKey(const Key('pdf-contents-2')))
-            .enabled,
-        isFalse,
-      );
-    });
+  test('the outline lists its pages, and an entry with none is off', () {
+    final rows = pdfContentsRows(const [
+      PdfContentsEntry(title: 'Part', depth: 0, page: 1),
+      PdfContentsEntry(title: 'Chapter', depth: 1, page: 5),
+      PdfContentsEntry(title: 'Nowhere', depth: 1, page: null),
+    ]);
+    expect([for (final row in rows) row.title], ['Part', 'Chapter', 'Nowhere']);
+    expect([for (final row in rows) row.depth], [0, 1, 1]);
+    expect([for (final row in rows) row.at], ['1', '5', '']);
+    expect([for (final row in rows) row.enabled], [true, true, false]);
   });
 
   group('the pages grid', () {
@@ -246,7 +205,7 @@ void main() {
       }
     });
 
-    testWidgets('the contents button hands its place to the sheet', (
+    testWidgets('the contents button and the find button answer', (
       tester,
     ) async {
       var opened = 0;
@@ -254,7 +213,7 @@ void main() {
         app(
           PdfReaderButtons(
             onFind: () {},
-            onContents: (_) => opened++,
+            onContents: () => opened++,
             onPages: () {},
             finding: true,
           ),

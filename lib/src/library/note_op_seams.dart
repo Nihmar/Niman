@@ -1,3 +1,4 @@
+import 'package:niman/src/core/disk_stamp.dart';
 import 'package:niman/src/sync/sync_store.dart';
 
 /// Hears what a user operation did to a library-relative path, for the
@@ -13,3 +14,8 @@ typedef SyncHintSink = void Function(
 /// the op chain `NoteOps` owns and hands to its collaborators, so a trash,
 /// a move and a sync write never interleave on disk.
 typedef Serializer = Future<T> Function<T>(Future<T> Function() fn);
+
+/// What replacing a file with a ready one did: whether the file as it was
+/// went to the trash (the toggle is on), and the stamp of the file that took
+/// its place, when one could be taken.
+typedef FileReplacement = ({bool trashed, DiskStamp? stamp});

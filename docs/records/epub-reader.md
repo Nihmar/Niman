@@ -128,10 +128,9 @@ Read the EPUB with what the app has, draw it with the app's read view.
   `SettingsKeys.epubStatusBattery`, in the search too).
 - `lib/src/ui/attachment_bar.dart` — `AttachmentBar`, the row under
   every attachment, with an `actions` slot left of *Open in default
-  app*. The book puts its **Aa** and **Outline** buttons there (Outline
-  disabled while the book is read or when it has no contents): a sheet
-  of the contents indented by depth, the chapter at the top of the view
-  marked, a tap jumps.
+  app*. A book has a row of its own instead (see *The book's row and its
+  controls*), with its contents on it (see *The contents, beside the
+  text*).
 
 Tests: `test/unit/html_markdown_test.dart`, `test/unit/xhtml_source_test.dart`,
 `test/unit/epub_document_test.dart` (books built by
@@ -344,8 +343,8 @@ another device wrote.
 Tests: `test/unit/reading_positions_test.dart`,
 `test/unit/pdf_location_test.dart`, `test/unit/note_ops_reading_test.dart`,
 the `#281` groups of `test/widget/epub_pane_test.dart` and
-`test/unit/state_merge_test.dart`. The PDF view has no widget test:
-pdfium does not load under `flutter test`.
+`test/unit/state_merge_test.dart`. The PDF view's own widget test is
+`test/widget/pdf_contents_test.dart`, over a PDF pdfium lays out.
 
 ## A book opened from outside any library (#281)
 
@@ -424,6 +423,57 @@ Tests: `test/unit/epub_convert_test.dart`,
 `test/unit/epub_convert_plan_test.dart`, `test/unit/epub_picture_type_test.dart`,
 `test/widget/epub_convert_dialog_test.dart`,
 `test/widget/epub_convert_flow_test.dart`.
+
+## The contents, beside the text
+
+A book's contents and a PDF's were a menu that covered the text and went at
+every pick. They are a panel of the reader now; what was drawn and why this
+one is [docs/design/reader-contents](../design/reader-contents/README.md).
+The code is in `lib/src/ui/reader_contents/`, and knows neither format:
+
+- `reader_contents.dart` — `ReaderContents`, one for each pane that reads:
+  the entries (`ReaderContentsEntry`: title, depth, where it begins), the one
+  being read (`current`), and where the panel is. `fit` is told the pane's
+  width as it is laid out: from 780 (`width` + `minTextWidth`) the panel is
+  `beside` the text; under it, `press` shows it `over` the text for a pointer
+  and opens the sheet for a thumb. A phone has the sheet at any width. Being
+  open is kept in memory for the next file, never on disk.
+- `reader_contents_pane.dart` — `ReaderContentsScope`, around the whole pane,
+  measures it and tells the row's button whether the panel shows;
+  `ReaderContentsHost`, around the text, lays the panel out. The text keeps
+  its place in the tree in every case, and with it its state. The list's
+  scroll notifications stop at the panel: a drag there is not one of the
+  page, which would put the row away in full screen.
+- `reader_contents_view.dart` — the header, the filter (`foldName` on both
+  sides) and its keys, shared with the sheet (`reader_contents_sheet.dart`).
+  The keys are the input method's while it composes a word. With less than
+  160 pixels of height, as a phone on its side leaves over its keyboard, the
+  header goes and the filter and the list have the room.
+- `reader_contents_list.dart`, `reader_contents_row.dart`,
+  `reader_contents_place.dart` — the rows, built as they come into view. Two
+  lines make a row higher than one, so where the thousandth is cannot be
+  worked out without the others: the list starts from the row it opens at
+  (`CustomScrollView.center`), and only the rows around it are measured. A
+  title is measured in the weight it has while read, so that no row changes
+  height as the reading reaches it. The list is put anew at the current row
+  only when that row has left the view, and never under a pointer: what the
+  reading did meanwhile is followed once the pointer has left.
+
+A book gives it `epubContents` (`epub_contents.dart`: the share of the
+characters before each entry) and follows `EpubProgressHere.entry`; the width
+the panel takes or gives back goes through `EpubLineKeeper.keep`, so the line
+read stays. `EpubPaneLook` gives the panel the book's colours in the app's
+face. A PDF gives it `pdfContentsRows` and looks the entry up once a page.
+
+A pick, and a link inside the book, go through `showAnchor` and not
+`jumpToLine`: the second leaves the end of what comes before in sight, and the
+line at the top, which the contents and the progress are told by, was still
+the chapter before's. `ReadJumps.topAnchor` counts a line within the half
+pixel a move lands in as the one at the top, for the same reason.
+
+Tests: `test/unit/reader_contents_place_test.dart`,
+`test/widget/reader_contents_test.dart`, `test/widget/epub_contents_test.dart`,
+`test/widget/pdf_contents_test.dart`.
 
 ## The book's row and its controls
 
@@ -534,6 +584,150 @@ Tests: `test/widget/epub_bar_test.dart` (the zones, the groups, the
 actions' place with no progress), `test/widget/epub_controls_test.dart`,
 `test/widget/read_text_tap_test.dart`, `test/widget/epub_pane_test.dart`,
 `test/widget/epub_status_line_test.dart`.
+
+## Editing a book's text (#1532–#1536)
+
+The text of a book of a library is edited in the reader, a chapter at a
+time, in the live editor (`MarkdownSurface`, `live` mode) dressed in the
+books' look. Mockups: `docs/design/epub-edit/` (`sp.png` the phone,
+`sd1.png` the desktop). The marks that follow the text (#1536) are in
+[annotations.md](annotations.md).
+
+- **Entering.** The book's ⋮ sheet has *Edit text*: greyed, with the
+  reason under it, while the check runs (`epubEditRefusalOf`, on an
+  isolate) and for a book that is protected, signed, or whose zip cannot be
+  rewritten, and for a book opened from outside any library (*Add the
+  book to the library*). A selection's menu has *Edit from here*, which
+  opens the chapter with the caret at that place. Both live in the
+  reader (`LibraryFeature.readers`): with the readers off the book is not
+  shown, so there is nothing to edit. On a phone the editor takes the
+  screen (`EpubControls.beginEditing`) and has its own bar; on a desktop
+  it is in place and holds the screen only so that Back steps out of it.
+- **The editor** is `lib/src/ui/epub_edit/epub_editor.dart`, with
+  `EpubEditHost` as the collaborator the pane wires in. One chapter at a
+  time; the contents, the previous and the next chapter are in its ⋮
+  menu. Only the formats the write-back can store are offered: bold,
+  italic, a heading, a quote, and a line break inside the paragraph.
+  There is no wikilink suggester, no context menu of inserts.
+- **Enter is a paragraph** (`SourceBehaviour.paragraphKeys`, off for
+  notes): a line break inside a paragraph is only a space in a book, so
+  Enter writes a blank line; Shift+Enter (the ⋮ menu's *Line break* on a
+  phone) a hard break, backslash and newline; lists and quotes go on as
+  they do in notes. Backspace at the start of a paragraph joins it to the
+  one before in one press. A paste is paragraphs where blank lines
+  separate them, and a single line break is a space, as Markdown reads it
+  (text with a list, a heading or a table in it is left as it is); brackets
+  are not paired.
+- **Read-only blocks** are guarded where every edit passes: the buffer asks
+  its `EditGuard` before it applies any edit (`SourceBuffer.guard`), and an
+  edit it refuses is not applied (`SourceEdit.refused`). Typing, an IME,
+  a paste, a cut, select all and delete, an undo, the toolbar's commands,
+  drag and drop and Replace all (which skips the matches in a locked
+  block) all end in `SourceBuffer.replaceRange`. The guard of a chapter is
+  `LockedLines`: the blocks `EpubChapterSource` says cannot be edited, with
+  the blank lines round them, followed as the lines above move. A refusal
+  says why once (`EpubEditNotice`), and a locked block is tinted with a
+  lock that says why on a hover or a tap.
+- **Changed words** are marked in the theme's *added* colour
+  (`SyntaxColors.task`, the diff's own): `ChapterMarks` remembers the line
+  of the chapter as it was each line came from and compares only the lines
+  an edit touched, word by word.
+- **The draft** (`lib/src/epub/draft/`, `lib/src/epub/editing/`): what was
+  changed and not saved is kept in `<application support>/epub-drafts/`,
+  one file a book named by its library and path — on this device only,
+  never in the library folder, never synced. Two lines of JSON: a header
+  (the book, the stamp of the file the draft was made on) and, per
+  chapter, the original Markdown, the edited one and the paragraphs that
+  could not be placed. It is written a moment after the last edit, off the
+  UI isolate, and atomically; a file that does not read is set aside
+  (`.unread-<time>`), never deleted. A chapter edited back to what it was
+  leaves it. If the book changed on disk since, the chapters whose
+  original is the same carry on, and the others are merged block by block
+  with the alignment of #1534 (`mergeDraftChapter`): a paragraph the writer
+  changed is changed again where the book has it as it was; what the book
+  changed too, or removed, is kept and shown (*N paragraphs could not be
+  placed*, with Copy and Dismiss), never dropped. A moved or renamed book
+  takes its draft along (`NoteRelocation`, as the reading positions), and
+  a deleted one loses it when the library sees the file leave.
+- **The reader** shows a strip over the book while there are unsaved
+  changes (*3 paragraphs to save*, Continue, Discard), which is also how
+  opening the book again offers to go on.
+  Two panes on one book share the draft: `EpubDrafts` counts its writes and
+  says when one happens, so a pane that only shows the draft follows the
+  other's, only one edits at a time, and neither writes over what it has not
+  read.
+- **The contents** are the readers' panel (`ReaderContentsHost`) over the
+  editor's text, with a `ReaderContents` of its own. A line the reader names
+  is one of the chapter as the book has it: `ChapterMarks.lineFrom` finds
+  where it stands in the edited text, `originOf` the way back.
+
+### The save
+
+`saveEpubBook` (`lib/src/epub/editing/epub_edit_saver.dart`), in an order
+that leaves the book or the draft whole wherever it stops:
+
+1. the draft is kept;
+2. `reviewEdits`, before it and on an isolate, has written every changed
+   chapter back and read it again; the save takes only a review made from
+   exactly what the chapters say now;
+3. `saveEpubEdits` writes the new book beside the old one and checks it
+   against it, then `NoteOperations.replaceFileWith` puts the old one in the
+   trash and renames the new one in its place, if the old one is still the
+   file that was opened;
+4. the notes and the reading position follow (`EpubPlacePlan.apply`);
+5. the draft goes, or keeps only the paragraphs that had no place.
+
+A failure up to 3 changes nothing and says why (`EpubSaveProblem`). One in 4
+or 5 is no failure of the save: the book is saved, and a strip over it offers
+to try the notes again. If the app dies after 3, the draft's chapters read as
+the book's own at the next opening and go by themselves (`reconcileDraft`),
+and the marks are found by their quotes.
+
+### A chapter written back (#1534)
+
+`lib/src/epub/edit/chapter_*.dart`. The chapter is never written again from
+its Markdown: what a page holds and Markdown does not (classes, ids, empty
+elements, styles) would be lost.
+
+- `EpubChapterSource` converts the XHTML as the reader does and traces each
+  block of the Markdown to the stretch of bytes it came from. A block that
+  cannot be traced, or that Markdown does not say whole, is locked with its
+  reason (`ChapterLockReason`).
+- `writeBackChapter` lines the old blocks up with the new ones
+  (`alignBlocks`). A block not touched keeps its bytes. Changed words are
+  patched between the tags; changed formatting has the block's inside written
+  again in the same element; a new block is dressed as those near it; a block
+  taken out leaves its `id`s to the next, so links to it still land.
+- The changes are splices of the original bytes, in its own encoding and line
+  endings. Two that overlap are an error, never merged.
+- **The result is converted again and has to read exactly as what was
+  edited**, and be well-formed; otherwise the block is refused
+  (`ChapterWriteFailure`) with its line. The patch is tried on the source's
+  own text first and, if that does not read back, with the inside of the
+  blocks written anew.
+
+### The zip (#1533)
+
+`lib/src/epub/edit/zip_*.dart` and `epub_edit_save.dart`. The records of the
+other files are copied as the bytes they are, in their order, `mimetype`
+first and stored; only the offsets in the directory change. A zip that is not
+a plain classic one, or that disagrees with itself, is refused before any
+editing (`epubEditRefusalOf`), as are a book with DRM (`rights.xml`, or an
+`encryption.xml` that names more than the two font obfuscations) and one that
+is signed: the signature would break. The copy is read back against the
+original before it is published. A book is never held whole in memory.
+
+Known limits: a book edited on two devices before a sync is a conflict of
+whole files, as any attachment is; chapters are neither added, removed nor
+reordered; footnotes are not added.
+
+Tests: `epub_chapter_*_test.dart` (with random edits of generated chapters),
+`zip_patch_test.dart`, `epub_edit_refusal_test.dart`,
+`epub_edit_session_test.dart`, `epub_draft*_test.dart`,
+`epub_edit_save_test.dart` and `epub_edit_save_hardening_test.dart` (a real
+library), `test/widget/epub_edit_pane_test.dart`,
+`test/widget/epub_review_test.dart`, `test/widget/chapter_guard_paths_test.dart`;
+the speeds in `test/perf/epub_*_perf_test.dart`.
 
 ## Later, maybe
 

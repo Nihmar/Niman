@@ -118,8 +118,8 @@ time of its own and is removed when cleared, as before.
 - **`ComicLook`** (`comic_look.dart`), per library and device like the
   books' look: theme, brightness, mode (`pages` / `stream`), axis
   (`horizontal` / `vertical`), direction (`leftToRight` / `rightToLeft`),
-  spreads (`never` / `wide` / `always`), the cover alone, the clock and the
-  battery in full screen. Published to `ComicLooks` as the books' look is
+  spreads (`never` / `wide` / `always`), the cover alone, the width of the
+  stream, the clock and the battery in full screen. Published to `ComicLooks` as the books' look is
   to `EpubLooks`. Default: one page at a time, sideways, left to right,
   pairs on a wide pane, the cover alone.
 - **`ComicHints`** (`comic_detect.dart`): what the comic says of itself.
@@ -156,8 +156,8 @@ full-screen levels), `EpubChrome`, `EpubStatusLine` (clock, battery),
   possible double tap, about 300 ms, before it turns or shows the
   controls: the price of double-tap zoom. The side thirds turn, the middle
   one shows and hides the controls; keys and the plain wheel turn too.
-- **The stream**: a lazy list of every page at the note column's width,
-  each page's height from its size (unknown: the last known ratio, else
+- **The stream**: a lazy list of every page at the width the comic is read
+  at (*The width of the stream*, below), each page's height from its size (unknown: the last known ratio, else
   2:3), the page in view kept in place when a size above it arrives. The
   list places its pages where the stream's geometry says they start
   (`ComicStreamList`, `ComicStreamSliver`), not by Flutter's list of varied
@@ -323,6 +323,57 @@ view (`SubsamplingScaleImageView`). Flutter has no decode of a region, so
 tiles would take a decoder of our own. A profile build on the phone
 (`scripts/niman.bat apk frames`, #1144) splits the frames into build and
 raster and says whether that is where the time goes.
+
+## The width of the stream
+
+Until 2026-12-16 the stream's width was not a choice: the note column's in the
+note pane, and, on the screens that had no column to give (a comic from
+outside, or from a catalog), the whole window — on a 1920 px window a webtoon
+drawn 800 px wide was one blurred panel to a screen.
+
+- **`ComicWidth`** (`comic_width.dart`): `automatic`, a number of pixels, or
+  `window`. A field of the look (`comicWidth`) and of the choice per comic
+  (`width`), resolved like the others by `ComicLayout`; no hint has a say.
+  The column is `min(window, width)`, the note column's own rule (#171).
+- **Pixels, not a share of the window**: a choice per comic is synced, and the
+  40% that suits a desktop is a sliver on a phone. Logical pixels, so it is
+  the same size in the hand everywhere.
+- **Automatic** is what each pane had or should have had: the note column in a
+  library, unchanged for who reads there, and a fresh library's 700 px where
+  there is no library (`ComicPane.column`'s default). `ComicLookSource`
+  tells the sheet how wide that is.
+- **Pictures may be drawn wider than their own pixels** when the reader asks:
+  on a dense phone screen they always are. The default, near the 690–800 px a
+  webtoon is drawn at, seldom does.
+- **Greyed for pages read one at a time or in pairs**: each is whole in the
+  window, so its width is the window's height's business.
+- **`Ctrl` and the wheel** (`comicWheeled`, `comic_stream_width.dart`) change
+  the width up to the window's, kept for the comic; past it they zoom, as they
+  did, for as long as the comic is open. Where the window is narrower than the
+  width kept, only the zoom moves, and a zoom on its way back rests at the
+  window's width. A pinch is still only a zoom: on a touch screen it is how a
+  detail is looked at, and it should not leave the column changed.
+- **Adjusting and keeping** are apart: the slider and the wheel lay the comic
+  out at every step (`ComicPaneState.adjustChoice`, `ComicLooks.preview`),
+  and the width is written when the slider is let go or the wheel rests
+  (`ComicChoiceKeeper`), and at once when the comic is closed before that.
+- **The place kept** is what is at the top of the view (`_top`), which at the
+  very end of the comic is not the place reported: the last page is the one
+  being read there, even with the top on the page before it.
+- **The decode follows once the width rests** (`ComicDecodeWidth`, 200 ms): a
+  drag crosses several decode sizes, and each would decode every page in reach
+  again and fetch a catalog's again. The pages keep the picture they have
+  until the new one lands; a `frameBuilder` used to take it away.
+
+Tests: `test/unit/comic_width_test.dart`, `test/widget/comic_width_test.dart`,
+and the width's group in `test/widget/comic_look_sheet_test.dart`.
+
+## Read from a catalog
+
+A comic a catalog serves page by page (OPDS-PSE) reads in the same pane
+without being downloaded: `ComicPane` holds a `ComicSource`, which the archive's
+`ComicSession` and the catalog's `OnlineComic` both are; a page that does not
+come says why in its place, with Retry. See [opds-streaming.md](opds-streaming.md).
 
 ## Later, maybe
 

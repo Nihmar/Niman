@@ -353,6 +353,13 @@ final class IcelandicStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Dagatal';
   @override
+  String get journalCalendarNewTabTitle => 'Opna færslur í nýjum flipa';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Færsla sem er opnuð úr dagatalinu fær eigin flipa í stað þess að '
+      'taka sæti opna minnispunktsins. Í síma haldast allir '
+      'minnispunktar opnir hvort sem er.';
+  @override
   String get journalEventTimesTitle => 'Tímar viðburða';
   @override
   String get journalEventTimesSubtitle =>
@@ -447,6 +454,441 @@ final class IcelandicStrings extends Strings {
   String get epubProgressShowChapter => 'Sýna framvindu í kaflanum';
   @override
   String get epubMoreTooltip => 'Meira fyrir þessa bók';
+
+  @override
+  String get epubEditAction => 'Breyta texta';
+
+  @override
+  String get epubEditFromHere => 'Breyta héðan';
+
+  @override
+  String get epubEditBack => 'Aftur í lestur';
+
+  @override
+  String get epubEditPreviousChapter => 'Fyrri kafli';
+
+  @override
+  String get epubEditNextChapter => 'Næsti kafli';
+
+  @override
+  String get epubEditChecking => 'Athuga hvort hægt sé að breyta þessari bók…';
+
+  @override
+  String get epubEditNeedsLibrary =>
+      'Bættu bókinni við safnið til að breyta henni.';
+
+  @override
+  String get epubEditProtected =>
+      'Þessi bók er varin (DRM): ekki er hægt að breyta henni.';
+
+  @override
+  String get epubEditSigned =>
+      'Útgefandi hefur undirritað þessa bók: breyting myndi rjúfa '
+      'undirskriftina.';
+
+  @override
+  String get epubEditUnsupportedZip =>
+      'Skrá þessarar bókar er byggð þannig að ekki er hægt að endurskrifa '
+      'hana á öruggan hátt.';
+
+  @override
+  String get epubEditNotABook => 'Þessi skrá er ekki EPUB-bók.';
+
+  @override
+  String get epubEditUnreadable =>
+      'Ekki tókst að lesa þessa bók til að athuga hana.';
+
+  @override
+  String epubEditLocked(String reason) => 'Skrifvarið: $reason';
+
+  @override
+  String epubEditChapterLocked(String reason) =>
+      'Ekki er hægt að breyta þessum kafla: $reason';
+
+  @override
+  String epubEditChanged(int count) => count == 0
+      ? 'Engar breytingar'
+      : count % 10 == 1 && count % 100 != 11
+      ? '$count málsgrein breytt'
+      : '$count málsgreinar breyttar';
+
+  @override
+  String get epubEditDraftKept => 'Drög geymd á þessu tæki';
+
+  @override
+  String epubEditStrip(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count málsgrein óvistuð'
+      : '$count málsgreinar óvistaðar';
+
+  @override
+  String get epubEditStripMerged =>
+      'Bókin breyttist eftir að þú skrifaðir þessar breytingar. Þær voru '
+      'færðar aftur inn þar sem textinn er sá sami.';
+
+  @override
+  String get epubEditContinue => 'Halda áfram að breyta';
+
+  @override
+  String get epubEditDiscard => 'Henda';
+
+  @override
+  String get epubEditDiscardTitle => 'Henda breytingunum?';
+
+  @override
+  String get epubEditDiscardBody =>
+      'Breytingum á þessari bók sem ekki eru vistaðar verður glatað. Ekki er '
+      'hægt að afturkalla þetta.';
+
+  @override
+  String epubEditUnplacedBanner(int count) =>
+      count % 10 == 1 && count % 100 != 11
+      ? '$count af málsgreinum þínum komst ekki fyrir í breyttu bókinni'
+      : '$count af málsgreinum þínum komust ekki fyrir í breyttu bókinni';
+
+  @override
+  String get epubEditShow => 'Sýna';
+
+  @override
+  String get epubEditUnplacedTitle => 'Málsgreinar sem komust ekki fyrir';
+
+  @override
+  String get epubEditUnplacedBody =>
+      'Bókin breyttist eftir að þú skrifaðir þær. Þær eru geymdar hér þar til '
+      'þú setur þær á réttan stað eða hafnar þeim.';
+
+  @override
+  String get epubEditCopy => 'Afrita';
+
+  @override
+  String get epubEditDismiss => 'Hafna';
+
+  @override
+  String get epubEditBookChanged =>
+      'Bókinni var breytt á diskinum eftir að hún var opnuð. Hún er lesin '
+      'aftur.';
+
+  @override
+  String get epubEditLoadFailed =>
+      'Ekki tókst að opna þennan kafla til breytinga.';
+
+  @override
+  String epubEditEditorLabel(String chapter) => 'Breyting á $chapter';
+
+  @override
+  String get epubEditLineBreak => 'Línuskil í málsgrein';
+
+  @override
+  String get epubEditNewParagraph => 'Ný málsgrein';
+
+  @override
+  String get epubLockBytes =>
+      'ekki er hægt að skrifa texta þess aftur bæti fyrir bæti';
+
+  @override
+  String get epubLockNotXml => 'kaflinn er ekki rétt myndaður';
+
+  @override
+  String get epubLockNoBody => 'kaflinn hefur ekkert meginmál';
+
+  @override
+  String get epubLockNotTraced => 'ekki tókst að finna stað þess í bókinni';
+
+  @override
+  String get epubLockSeveralElements =>
+      'það er gert úr nokkrum þáttum bókarinnar';
+
+  @override
+  String get epubLockMergedCells => 'tafla með sameinuðum reitum';
+
+  @override
+  String get epubLockNestedTable => 'tafla inni í töflu';
+
+  @override
+  String get epubLockUnevenRows => 'tafla þar sem raðir hafa mismarga reiti';
+
+  @override
+  String get epubLockSvg => 'vektormynd';
+
+  @override
+  String get epubLockFormula => 'formúla';
+
+  @override
+  String get epubLockForeign =>
+      'það inniheldur þátt sem textinn getur ekki varðveitt';
+
+  @override
+  String get epubLockMissingPicture => 'mynd sem bókin hefur ekki';
+
+  @override
+  String get epubLockCode => 'kóði';
+
+  @override
+  String get epubLockTerm => 'hugtak úr skilgreiningalista';
+
+  @override
+  String get epubLockCallout => 'áberandi reitur eða skýringarmynd';
+
+  @override
+  String get epubLockTextAfterList => 'orð á eftir innfelldum lista';
+
+  @override
+  String get epubLockFrontMatter => 'frontmatter';
+
+  @override
+  String get epubLockHtmlBlock => 'HTML-blokk';
+
+  @override
+  String get epubLockLinkDefinition => 'tengilsskilgreining';
+
+  @override
+  String get epubLockColumns => 'dálkar';
+
+  @override
+  String get epubLockAppBlock => 'blokk sem bók getur ekki geymt';
+
+  @override
+  String get epubLockContents => 'efnisyfirlit bókarinnar';
+
+  @override
+  String epubFailNotStorable(String what) =>
+      'Bók getur ekki geymt þetta: $what.';
+
+  @override
+  String get epubFailNoteAdded =>
+      'Ekki er hægt að bæta við neðanmálsgrein: neðanmálsgreinar kafla '
+      'tilheyra bókinni.';
+
+  @override
+  String get epubFailNoteStillCited =>
+      'Texti neðanmálsgreinar var fjarlægður á meðan kaflinn vitnar enn í '
+      'hana.';
+
+  @override
+  String get epubFailDanglingNote =>
+      'Vísað er í neðanmálsgrein sem er ekki til.';
+
+  @override
+  String get epubFailTableColumns =>
+      'Ekki er hægt að bæta við eða fjarlægja dálka töflu.';
+
+  @override
+  String get epubFailTableAlignment =>
+      'Ekki er hægt að stilla jöfnun á dálka töflu.';
+
+  @override
+  String get epubFailTaskBox =>
+      'Ekki er hægt að bæta gátreit við listaatriði eða fjarlægja hann af því.';
+
+  @override
+  String get epubFailKindChange =>
+      'Ekki er hægt að gera blokk að þessari tegund blokkar.';
+
+  @override
+  String get epubFailNoPlace =>
+      'Enginn staður er í kaflanum fyrir þessa blokk.';
+
+  @override
+  String get epubFailFormatting =>
+      'Ekki er hægt að breyta sniði þessarar málsgreinar.';
+
+  @override
+  String get epubFailRunsMerge =>
+      'Ef þetta væri fjarlægt rynni textinn beggja vegna saman í eina '
+      'málsgrein.';
+
+  @override
+  String get epubFailItemShape =>
+      'Listaatriði eða neðanmálsgrein getur aðeins innihaldið eina blokk.';
+
+  @override
+  String get epubFailEmptyChapter => 'Kaflinn yrði eftir án texta.';
+
+  @override
+  String get epubFailUnreadable =>
+      'Ekki tókst að lesa blokk bókarinnar á öruggan hátt.';
+
+  @override
+  String get epubFailMismatch =>
+      'Kaflinn læsist ekki til baka eins og hann var skrifaður.';
+
+  @override
+  String get epubFailMalformed => 'Kaflinn yrði ekki rétt myndaður.';
+
+  @override
+  String get epubEditElsewhere => 'Þessari bók er breytt á öðrum stað.';
+
+  @override
+  String epubReviewTitleIn(int count, String book) =>
+      count % 10 == 1 && count % 100 != 11
+      ? '$count málsgrein breytt í „$book“'
+      : '$count málsgreinar breyttar í „$book“';
+
+  @override
+  String get epubReviewWorking => 'Les breytingarnar þínar…';
+
+  @override
+  String get epubReviewKindChanged => 'Breytt';
+
+  @override
+  String get epubReviewKindReformatted => 'Sniði breytt';
+
+  @override
+  String get epubReviewKindAdded => 'Bætt við';
+
+  @override
+  String get epubReviewKindRemoved => 'Fjarlægt';
+
+  @override
+  String get epubReviewKindMoved => 'Fært';
+
+  @override
+  String get epubReviewBefore => 'Áður';
+
+  @override
+  String get epubReviewAfter => 'Eftir';
+
+  @override
+  String get epubReviewUndo => 'Afturkalla þessa breytingu';
+
+  @override
+  String epubReviewHintFollow(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count merking í glósunum þínum er uppfærð'
+      : '$count merkingar í glósunum þínum eru uppfærðar';
+
+  @override
+  String epubReviewHintLost(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count merking er áfram í glósunni sinni, en á engan stað eftir í '
+            'bókinni'
+      : '$count merkingar eru áfram í glósunum sínum, en eiga engan stað '
+            'eftir í bókinni';
+
+  @override
+  String epubReviewHighlights(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count áhersla fylgir textanum'
+      : '$count áherslur fylgja textanum';
+
+  @override
+  String epubReviewAnnotations(int count) =>
+      count % 10 == 1 && count % 100 != 11
+      ? '$count athugasemd fylgir textanum'
+      : '$count athugasemdir fylgja textanum';
+
+  @override
+  String epubReviewLinks(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count tengill á þessa bók er uppfærður'
+      : '$count tenglar á þessa bók eru uppfærðir';
+
+  @override
+  String epubReviewLost(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count textabrot á engan stað lengur í bókinni. Áherslan á það er '
+            'áfram í glósunni.'
+      : '$count textabrot eiga engan stað lengur í bókinni. Áherslurnar á þau '
+            'eru áfram í glósunum.';
+
+  @override
+  String epubReviewLostItem(String note, String quote) => '$note: „$quote“';
+
+  @override
+  String epubReviewQuotesKept(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count tilvitnun sem þú breyttir í glósunum þínum er látin vera eins '
+            'og hún er.'
+      : '$count tilvitnanir sem þú breyttir í glósunum þínum eru látnar vera '
+            'eins og þær eru.';
+
+  @override
+  String epubReviewUnread(int count) => count % 10 == 1 && count % 100 != 11
+      ? 'Ekki tókst að lesa $count glósu. Reynt er aftur þegar þú vistar.'
+      : 'Ekki tókst að lesa $count glósur. Reynt er aftur þegar þú vistar.';
+
+  @override
+  String get epubReviewTrash =>
+      'Bókin eins og hún var er færð í Korpur, þar sem þú getur endurheimt '
+      'hana.';
+
+  @override
+  String epubReviewSyncSize(String size) =>
+      'Samstillingin sendir alla skrána aftur ($size).';
+
+  @override
+  String get epubReviewNoTrash =>
+      'Korpur er óvirkur: engin leið er til baka að bókinni eins og hún var.';
+
+  @override
+  String get epubReviewNoTrashConfirm => 'Vista án leiðar til baka';
+
+  @override
+  String get epubReviewCannot => 'Ekki er hægt að skrifa þessa málsgrein';
+
+  @override
+  String get epubReviewGoTo => 'Fara í málsgreinina';
+
+  @override
+  String get epubReviewSave => 'Vista í bókinni';
+
+  @override
+  String get epubReviewDiscardAll => 'Henda öllu';
+
+  @override
+  String get epubReviewKeepWriting => 'Halda áfram að skrifa';
+
+  @override
+  String get epubReviewUnplacedNote =>
+      'Ekki sett á stað: er áfram í drögunum þínum';
+
+  @override
+  String get epubReviewEmpty => 'Ekkert er til að vista.';
+
+  @override
+  String get epubReviewBroken => 'Ekki tókst að fara yfir breytingarnar.';
+
+  @override
+  String get epubReviewBrokenChanged =>
+      'Bókinni var breytt á diskinum. Farðu aftur í ritilinn: bókin verður '
+      'lesin aftur.';
+
+  @override
+  String get epubSaving => 'Vistar…';
+
+  @override
+  String get epubSaved => 'Vistað í bókinni.';
+
+  @override
+  String get epubSaveChanged =>
+      'Bókinni var breytt á diskinum á meðan þú skrifaðir. Breytingarnar '
+      'þínar voru færðar á nýja textann hennar: farðu yfir þær og vistaðu '
+      'aftur.';
+
+  @override
+  String get epubSaveUnverified =>
+      'Nýja bókin passaði ekki við þá gömlu, svo engu var breytt.';
+
+  @override
+  String get epubSaveRefused =>
+      'Ekki er lengur hægt að breyta þessari bók, svo engu var breytt.';
+
+  @override
+  String get epubSaveUnwritable =>
+      'Ekki tókst að skrifa bókina: ekkert pláss eða engin heimild. Engu var '
+      'breytt.';
+
+  @override
+  String get epubSaveStale =>
+      'Textanum var breytt á meðan breytingarnar voru athugaðar. Farðu yfir '
+      'þær og vistaðu aftur.';
+
+  @override
+  String epubSavedNotesFailed(int count) => count % 10 == 1 && count % 100 != 11
+      ? 'Bókin er vistuð, en ekki tókst að uppfæra $count glósu.'
+      : 'Bókin er vistuð, en ekki tókst að uppfæra $count glósur.';
+
+  @override
+  String get epubSaveTryAgain => 'Reyna aftur';
+
+  @override
+  String get epubSaveUnexpected =>
+      'Ekki tókst að vista bókina. Engu var breytt; nánari upplýsingar eru í '
+      'annálnum.';
+
   @override
   String get epubShowControlsHint => 'Sýna stjórntækin';
   @override
@@ -1259,6 +1701,8 @@ final class IcelandicStrings extends Strings {
   String get editorFindCloseTooltip => 'Loka leit';
   @override
   String get readerFindListTooltip => 'Allar niðurstöður';
+  @override
+  String get readerContentsFilter => 'Sía titla';
   @override
   String get editorFindReplaceModeTooltip => 'Umskiptahamur';
   @override
@@ -5983,6 +6427,16 @@ final class IcelandicStrings extends Strings {
   @override
   String get comicModeStream => 'Samfellt flæði';
   @override
+  String get comicWidthTitle => 'Breidd síðna';
+  @override
+  String get comicWidthAutomatic => 'Sjálfvirk';
+  @override
+  String get comicWidthCustom => 'Sérsniðin';
+  @override
+  String get comicWidthWindow => 'Allur glugginn';
+  @override
+  String get comicWidthHint => 'Á mjórri skjá fylla síðurnar hann.';
+  @override
   String get comicAxisTitle => 'Síðum er flett';
   @override
   String get comicAxisHorizontal => 'Lárétt';
@@ -6141,9 +6595,100 @@ final class IcelandicStrings extends Strings {
   @override
   String get shelfReading => 'Í lestri';
   @override
-  String get shelfGridPending =>
-      'Bækur safnsins birtast hér, með kápum, síum og röðun. Sá hluti er enn '
-      'ókominn.';
+  String get shelfAll => 'Allar';
+  @override
+  String get shelfFound => 'Fundnar';
+  @override
+  String get shelfUnread => 'Ólesnar';
+  @override
+  String get shelfRead => 'Lesnar';
+  @override
+  String get shelfComics => 'Teiknimyndasögur';
+  @override
+  String get shelfKind => 'Snið';
+  @override
+  String get shelfState => 'Lestrarstaða';
+  @override
+  String get shelfRating => 'Einkunn';
+  @override
+  String get shelfRatingAny => 'Hvaða einkunn sem er';
+  @override
+  String get shelfRated => 'Með einkunn';
+  @override
+  String get shelfUnrated => 'Án einkunnar';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars stjörnur eða fleiri';
+  @override
+  String shelfStars(int stars) => '$stars af 5 stjörnum';
+  @override
+  String get shelfWithReview => 'Með umsögn';
+  @override
+  String get shelfWithHighlights => 'Með áherslum';
+  @override
+  String get shelfOrigin => 'Bókaskrá';
+  @override
+  String get shelfOriginAny => 'Hvaða uppruni sem er';
+  @override
+  String get shelfByHand => 'Bættar við handvirkt';
+  @override
+  String get shelfAuthor => 'Höfundur';
+  @override
+  String get shelfAuthorAny => 'Hvaða höfundur sem er';
+  @override
+  String get shelfSeries => 'Röð';
+  @override
+  String get shelfSeriesAny => 'Hvaða röð sem er';
+  @override
+  String get shelfFindName => 'Finna nafn';
+  @override
+  String get shelfYourRating => 'Einkunnin þín';
+  @override
+  String get shelfRatingHint =>
+      'Ýttu aftur á valda stjörnu til að fjarlægja einkunnina';
+  @override
+  String get shelfReview => 'Umsögn';
+  @override
+  String get shelfReviewHint => 'Hvað fannst þér?';
+  @override
+  String get shelfReviewWhere => 'Geymd efst í athugasemdaglósu bókarinnar';
+  @override
+  String shelfReadOn(String date) => 'Lesin $date';
+  @override
+  String get shelfMarkRead => 'Merkja sem lesna';
+  @override
+  String get shelfMarkUnread => 'Merkja sem ólesna';
+  @override
+  String get shelfReadAgain => 'Lesa aftur frá byrjun';
+  @override
+  String get shelfBookDetails => 'Um bókina';
+  @override
+  String get shelfVerdictFailed => 'Ekki tókst að skrifa glósu bókarinnar';
+  @override
+  String get shelfOpenPlace => 'Opna staðinn';
+  @override
+  String get shelfSearch => 'Leita í bókunum';
+  @override
+  String get shelfSearchHint => 'Titill eða höfundur';
+  @override
+  String get shelfSort => 'Raða eftir';
+  @override
+  String get shelfSortLastRead => 'Síðast lesið';
+  @override
+  String get shelfSortTitle => 'Titill';
+  @override
+  String get shelfSortAdded => 'Dagsetning viðbótar';
+  @override
+  String get shelfFilters => 'Síur';
+  @override
+  String get shelfClearFilters => 'Hreinsa síur';
+  @override
+  String get shelfNoBooks =>
+      'Engar bækur enn. EPUB-skrár, PDF-skrár og teiknimyndasögur safnsins '
+      'birtast hér.';
+  @override
+  String get shelfNoMatch => 'Engin bók passar við þessar síur.';
+  @override
+  String get shelfLoadFailed => 'Ekki tókst að lesa bækurnar.';
   @override
   String get catalogStorageFull => 'Ekkert pláss er eftir á tækinu.';
   @override
@@ -6162,4 +6707,23 @@ final class IcelandicStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Bækurnar fara hingað, ein mappa fyrir hvern höfund.';
+  @override
+  String get catalogReadOnline => 'Lesa á netinu';
+  @override
+  String get catalogPageNotPicture => 'Bókaskráin sendi ekki mynd.';
+  @override
+  String get catalogPagesNotListed =>
+      'Bókaskráin sendi ekki lista yfir síður þessarar myndasögu.';
+  @override
+  String get catalogPublicTitle => 'Opnar bókaskrár';
+  @override
+  String get catalogPublicAdded => 'Bætt við';
+  @override
+  String get catalogPublicGutenberg =>
+      'Ókeypis bækur í almenningseign á mörgum tungumálum';
+  @override
+  String get catalogPublicTextos => 'Ókeypis sígild bókmenntaverk á spænsku';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Ókeypis pólskar bókmenntir og skólalesefni';
 }

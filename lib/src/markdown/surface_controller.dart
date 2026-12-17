@@ -460,7 +460,14 @@ final class MarkdownSurfaceController {
     final removed = known
         ? (text: '', held: null)
         : removalOf(buffer, start, end, text);
-    final edit = buffer.replaceRange(start, end, text, verbatim: verbatim);
+    final edit = buffer.replaceRange(
+      start,
+      end,
+      text,
+      verbatim: verbatim,
+      changes: known ? changedSpans(start, hunks) : null,
+    );
+    if (edit.refused) return;
     final stored = buffer.length - before + (end - start);
     final next = (caret ?? SelectionModel.at(start + stored)).clampTo(
       buffer.length,

@@ -353,6 +353,13 @@ final class BelarusianStrings extends Strings {
   @override
   String get journalCalendarTitle => 'Каляндар';
   @override
+  String get journalCalendarNewTabTitle => 'Адкрываць запісы ў новай укладцы';
+  @override
+  String get journalCalendarNewTabSubtitle =>
+      'Запіс, адкрыты з календара, атрымлівае ўласную ўкладку замест '
+      'таго, каб заняць месца адкрытай нататкі. На тэлефоне ўсе нататкі '
+      'і так застаюцца адкрытымі.';
+  @override
   String get journalEventTimesTitle => 'Час падзей';
   @override
   String get journalEventTimesSubtitle =>
@@ -448,6 +455,480 @@ final class BelarusianStrings extends Strings {
   String get epubProgressShowChapter => 'Паказаць прагрэс у раздзеле';
   @override
   String get epubMoreTooltip => 'Яшчэ для гэтай кнігі';
+
+  @override
+  String get epubEditAction => 'Рэдагаваць тэкст';
+
+  @override
+  String get epubEditFromHere => 'Рэдагаваць адсюль';
+
+  @override
+  String get epubEditBack => 'Вярнуцца да чытання';
+
+  @override
+  String get epubEditPreviousChapter => 'Папярэдні раздзел';
+
+  @override
+  String get epubEditNextChapter => 'Наступны раздзел';
+
+  @override
+  String get epubEditChecking =>
+      'Правяраецца, ці можна рэдагаваць гэтую кнігу…';
+
+  @override
+  String get epubEditNeedsLibrary =>
+      'Дадайце кнігу ў бібліятэку, каб рэдагаваць яе.';
+
+  @override
+  String get epubEditProtected =>
+      'Гэтая кніга абароненая (DRM): яе нельга рэдагаваць.';
+
+  @override
+  String get epubEditSigned =>
+      'Гэтая кніга падпісана выдаўцом: змяненне пашкодзіць подпіс.';
+
+  @override
+  String get epubEditUnsupportedZip =>
+      'Файл гэтай кнігі ўладкаваны так, што яго нельга бяспечна перазапісаць.';
+
+  @override
+  String get epubEditNotABook => 'Гэты файл не з’яўляецца кнігай EPUB.';
+
+  @override
+  String get epubEditUnreadable =>
+      'Гэтую кнігу не ўдалося прачытаць для праверкі.';
+
+  @override
+  String epubEditLocked(String reason) => 'Толькі для чытання: $reason';
+
+  @override
+  String epubEditChapterLocked(String reason) =>
+      'Гэты раздзел нельга рэдагаваць: $reason';
+
+  @override
+  String epubEditChanged(int count) => count == 0
+      ? 'Няма змяненняў'
+      : count % 10 == 1 && count % 100 != 11
+      ? 'Змяніўся $count абзац'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? 'Змянілася $count абзацы'
+      : 'Змянілася $count абзацаў';
+
+  @override
+  String get epubEditDraftKept => 'Чарнавік захаваны на гэтай прыладзе';
+
+  @override
+  String epubEditStrip(int count) => count % 10 == 1 && count % 100 != 11
+      ? 'Трэба захаваць: $count абзац'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? 'Трэба захаваць: $count абзацы'
+      : 'Трэба захаваць: $count абзацаў';
+
+  @override
+  String get epubEditStripMerged =>
+      'Кніга змянілася пасля таго, як вы напісалі гэтыя змены. Іх ужылі '
+      'паўторна там, дзе тэкст супадае.';
+
+  @override
+  String get epubEditContinue => 'Працягнуць рэдагаванне';
+
+  @override
+  String get epubEditDiscard => 'Адмяніць';
+
+  @override
+  String get epubEditDiscardTitle => 'Адмяніць змены?';
+
+  @override
+  String get epubEditDiscardBody =>
+      'Незахаваныя змены гэтай кнігі будуць страчаныя. Гэта нельга адмяніць.';
+
+  @override
+  String epubEditUnplacedBanner(int count) =>
+      count % 10 == 1 && count % 100 != 11
+      ? 'Не ўдалося змясціць у змененую кнігу: $count ваш абзац'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? 'Не ўдалося змясціць у змененую кнігу: $count вашы абзацы'
+      : 'Не ўдалося змясціць у змененую кнігу: $count вашых абзацаў';
+
+  @override
+  String get epubEditShow => 'Паказаць';
+
+  @override
+  String get epubEditUnplacedTitle => 'Абзацы, якія не ўдалося змясціць';
+
+  @override
+  String get epubEditUnplacedBody =>
+      'Кніга змянілася пасля таго, як вы напісалі гэта. Яны захоўваюцца тут, '
+      'пакуль вы не пакладзяце іх на месца або не закрыеце.';
+
+  @override
+  String get epubEditCopy => 'Капіяваць';
+
+  @override
+  String get epubEditDismiss => 'Зачыніць';
+
+  @override
+  String get epubEditBookChanged =>
+      'Кніга змянілася на дыску пасля адкрыцця. Яе чытаюць нанова.';
+
+  @override
+  String get epubEditLoadFailed =>
+      'Не ўдалося адкрыць гэты раздзел для рэдагавання.';
+
+  @override
+  String epubEditEditorLabel(String chapter) => 'Рэдагаванне: $chapter';
+
+  @override
+  String get epubEditLineBreak => 'Разрыў радка ў абзацы';
+
+  @override
+  String get epubEditNewParagraph => 'Новы абзац';
+
+  @override
+  String get epubLockBytes => 'яго тэкст нельга запісаць назад байт у байт';
+
+  @override
+  String get epubLockNotXml => 'раздзел няправільна сфарміраваны';
+
+  @override
+  String get epubLockNoBody => 'у раздзеле няма асноўнай часткі';
+
+  @override
+  String get epubLockNotTraced => 'не ўдалося знайсці яго месца ў кнізе';
+
+  @override
+  String get epubLockSeveralElements =>
+      'ён складаецца з некалькіх элементаў кнігі';
+
+  @override
+  String get epubLockMergedCells => 'табліца з аб’яднанымі ячэйкамі';
+
+  @override
+  String get epubLockNestedTable => 'табліца ўнутры табліцы';
+
+  @override
+  String get epubLockUnevenRows =>
+      'табліца, радкі якой маюць розную колькасць ячэек';
+
+  @override
+  String get epubLockSvg => 'вектарны малюнак';
+
+  @override
+  String get epubLockFormula => 'формула';
+
+  @override
+  String get epubLockForeign => 'у ім ёсць элемент, які тэкст не можа захаваць';
+
+  @override
+  String get epubLockMissingPicture => 'малюнак, якога няма ў кнізе';
+
+  @override
+  String get epubLockCode => 'код';
+
+  @override
+  String get epubLockTerm => 'тэрмін са спісу азначэнняў';
+
+  @override
+  String get epubLockCallout => 'выноска або дыяграма';
+
+  @override
+  String get epubLockTextAfterList => 'словы пасля ўкладзенага спісу';
+
+  @override
+  String get epubLockFrontMatter => 'frontmatter';
+
+  @override
+  String get epubLockHtmlBlock => 'HTML-блок';
+
+  @override
+  String get epubLockLinkDefinition => 'вызначэнне спасылкі';
+
+  @override
+  String get epubLockColumns => 'калонкі';
+
+  @override
+  String get epubLockAppBlock => 'блок, які кніга не можа ўтрымліваць';
+
+  @override
+  String get epubLockContents => 'змест кнігі';
+
+  @override
+  String epubFailNotStorable(String what) =>
+      'Кніга не можа захаваць гэта: $what.';
+
+  @override
+  String get epubFailNoteAdded =>
+      'Нельга дадаць зноску: зноскі раздзела належаць усёй кнізе.';
+
+  @override
+  String get epubFailNoteStillCited =>
+      'Тэкст зноскі выдалілі, калі раздзел яшчэ спасылаецца на яе.';
+
+  @override
+  String get epubFailDanglingNote => 'Ёсць спасылка на зноску, якой не існуе.';
+
+  @override
+  String get epubFailTableColumns =>
+      'Калонкі табліцы нельга дадаваць або выдаляць.';
+
+  @override
+  String get epubFailTableAlignment =>
+      'Для калонак табліцы нельга задаць выраўноўванне.';
+
+  @override
+  String get epubFailTaskBox =>
+      'Нельга дадаць сцяжок да пункта спісу або прыбраць яго.';
+
+  @override
+  String get epubFailKindChange => 'Блок нельга зрабіць блокам такога тыпу.';
+
+  @override
+  String get epubFailNoPlace => 'У раздзеле няма месца для гэтага блока.';
+
+  @override
+  String get epubFailFormatting => 'Фарматаванне гэтага абзаца нельга змяніць.';
+
+  @override
+  String get epubFailRunsMerge =>
+      'Пасля выдалення тэкст па абодва бакі ад яго зліўся б у адзін абзац.';
+
+  @override
+  String get epubFailItemShape =>
+      'Пункт спісу або зноска могуць утрымліваць толькі адзін блок.';
+
+  @override
+  String get epubFailEmptyChapter => 'У раздзеле не засталося б тэксту.';
+
+  @override
+  String get epubFailUnreadable => 'Блок кнігі не ўдалося бяспечна прачытаць.';
+
+  @override
+  String get epubFailMismatch =>
+      'Раздзел не чытаўся б назад так, як быў напісаны.';
+
+  @override
+  String get epubFailMalformed => 'Раздзел быў бы няправільна сфарміраваны.';
+
+  @override
+  String get epubEditElsewhere => 'Гэтая кніга рэдагуецца ў іншым месцы.';
+
+  @override
+  String epubReviewTitleIn(int count, String book) =>
+      count % 10 == 1 && count % 100 != 11
+      ? 'Змяніўся $count абзац у «$book»'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? 'Змянілася $count абзацы ў «$book»'
+      : 'Змянілася $count абзацаў у «$book»';
+
+  @override
+  String get epubReviewWorking => 'Чытаюцца вашы змены…';
+
+  @override
+  String get epubReviewKindChanged => 'Зменена';
+
+  @override
+  String get epubReviewKindReformatted => 'Фарматаванне зменена';
+
+  @override
+  String get epubReviewKindAdded => 'Дададзена';
+
+  @override
+  String get epubReviewKindRemoved => 'Выдалена';
+
+  @override
+  String get epubReviewKindMoved => 'Перамешчана';
+
+  @override
+  String get epubReviewBefore => 'Было';
+
+  @override
+  String get epubReviewAfter => 'Стала';
+
+  @override
+  String get epubReviewUndo => 'Адрабіць гэту змену';
+
+  @override
+  String epubReviewHintFollow(int count) => count % 10 == 1 && count % 100 != 11
+      ? 'Абноўліваецца $count пазнака ў вашых нататках'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? 'Абноўліваюцца $count пазнакі ў вашых нататках'
+      : 'Абноўліваюцца $count пазнак у вашых нататках';
+
+  @override
+  String epubReviewHintLost(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count пазнака застаецца ў сваёй нататцы, але ў кнізе для яе больш '
+            'няма месца'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count пазнакі застаюцца ў сваіх нататках, але ў кнізе для іх больш '
+            'няма месца'
+      : '$count пазнак застаюцца ў сваіх нататках, але ў кнізе для іх больш '
+            'няма месца';
+
+  @override
+  String epubReviewHighlights(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count вылучэнне ідзе за тэкстам'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count вылучэнні ідуць за тэкстам'
+      : '$count вылучэнняў ідуць за тэкстам';
+
+  @override
+  String epubReviewAnnotations(int count) =>
+      count % 10 == 1 && count % 100 != 11
+      ? '$count анатацыя ідзе за тэкстам'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count анатацыі ідуць за тэкстам'
+      : '$count анатацый ідуць за тэкстам';
+
+  @override
+  String epubReviewLinks(int count) => count % 10 == 1 && count % 100 != 11
+      ? 'Абноўліваецца $count спасылка на гэту кнігу'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? 'Абноўліваюцца $count спасылкі на гэту кнігу'
+      : 'Абноўліваюцца $count спасылак на гэту кнігу';
+
+  @override
+  String epubReviewLost(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count фрагмент больш не мае месца ў кнізе. Яго вылучэнне застаецца '
+            'ў нататцы.'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count фрагменты больш не маюць месца ў кнізе. Іх вылучэнні '
+            'застаюцца ў нататках.'
+      : '$count фрагментаў больш не маюць месца ў кнізе. Іх вылучэнні '
+            'застаюцца ў нататках.';
+
+  @override
+  String epubReviewLostItem(String note, String quote) => '$note: «$quote»';
+
+  @override
+  String epubReviewQuotesKept(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count цытата, якую вы змянілі ў нататках, пакінута як ёсць.'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count цытаты, якія вы змянілі ў нататках, пакінуты як ёсць.'
+      : '$count цытат, якія вы змянілі ў нататках, пакінуты як ёсць.';
+
+  @override
+  String epubReviewUnread(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count нататку не ўдалося прачытаць. Яе паспрабуюць зноў пры '
+            'захаванні.'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count нататкі не ўдалося прачытаць. Іх паспрабуюць зноў пры '
+            'захаванні.'
+      : '$count нататак не ўдалося прачытаць. Іх паспрабуюць зноў пры '
+            'захаванні.';
+
+  @override
+  String get epubReviewTrash =>
+      'Кніга ў ранейшым выглядзе трапляе ў кошык, адкуль яе можна аднавіць.';
+
+  @override
+  String epubReviewSyncSize(String size) =>
+      'Сінхранізацыя адправіць увесь файл нанова ($size).';
+
+  @override
+  String get epubReviewNoTrash =>
+      'Кошык выключаны: вярнуцца да кнігі ў ранейшым выглядзе будзе нельга.';
+
+  @override
+  String get epubReviewNoTrashConfirm => 'Захаваць без магчымасці вярнуцца';
+
+  @override
+  String get epubReviewCannot => 'Гэты абзац нельга запісаць';
+
+  @override
+  String get epubReviewGoTo => 'Перайсці да абзаца';
+
+  @override
+  String get epubReviewSave => 'Захаваць у кнізе';
+
+  @override
+  String get epubReviewDiscardAll => 'Адмяніць усё';
+
+  @override
+  String get epubReviewKeepWriting => 'Працягнуць пісаць';
+
+  @override
+  String get epubReviewUnplacedNote => 'Не размешчана: застаецца ў чарнавіку';
+
+  @override
+  String get epubReviewEmpty => 'Няма чаго захоўваць.';
+
+  @override
+  String get epubReviewBroken => 'Не ўдалося прагледзець змены.';
+
+  @override
+  String get epubReviewBrokenChanged =>
+      'Кніга змянілася на дыску. Вярніцеся ў рэдактар: кнігу прачытаюць '
+      'нанова.';
+
+  @override
+  String get epubSaving => 'Захаванне…';
+
+  @override
+  String get epubSaved => 'Захавана ў кнізе.';
+
+  @override
+  String get epubSaveChanged =>
+      'Кніга змянілася на дыску, пакуль вы пісалі. Вашы змены ўжытыя да яе '
+      'новага тэксту: праглядзьце іх і захавайце яшчэ раз.';
+
+  @override
+  String get epubSaveUnverified =>
+      'Новая кніга не супала са старой, таму нічога не змянілася.';
+
+  @override
+  String get epubSaveRefused =>
+      'Гэтую кнігу больш нельга рэдагаваць, таму нічога не змянілася.';
+
+  @override
+  String get epubSaveUnwritable =>
+      'Кнігу не ўдалося запісаць: няма месца або дазволу. Нічога не змянілася.';
+
+  @override
+  String get epubSaveStale =>
+      'Тэкст змяніўся, пакуль змены правяраліся. Праглядзьце іх і захавайце '
+      'яшчэ раз.';
+
+  @override
+  String epubSavedNotesFailed(int count) => count % 10 == 1 && count % 100 != 11
+      ? 'Кніга захавана, але $count нататку не ўдалося абнавіць.'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? 'Кніга захавана, але $count нататкі не ўдалося абнавіць.'
+      : 'Кніга захавана, але $count нататак не ўдалося абнавіць.';
+
+  @override
+  String get epubSaveTryAgain => 'Паспрабаваць зноў';
+
+  @override
+  String get epubSaveUnexpected =>
+      'Кнігу не ўдалося захаваць. Нічога не змянілася; падрабязнасці ў '
+      'журнале.';
+
   @override
   String get epubShowControlsHint => 'Паказаць элементы кіравання';
   @override
@@ -1256,6 +1737,8 @@ final class BelarusianStrings extends Strings {
   String get editorFindCloseTooltip => 'Зачыніць пошук';
   @override
   String get readerFindListTooltip => 'Усе супадзенні';
+  @override
+  String get readerContentsFilter => 'Фільтр загалоўкаў';
   @override
   String get editorFindReplaceModeTooltip => 'Рэжым замены';
   @override
@@ -6044,6 +6527,16 @@ final class BelarusianStrings extends Strings {
   @override
   String get comicModeStream => 'Бесперапынная стужка';
   @override
+  String get comicWidthTitle => 'Шырыня старонак';
+  @override
+  String get comicWidthAutomatic => 'Аўтаматычна';
+  @override
+  String get comicWidthCustom => 'Свая';
+  @override
+  String get comicWidthWindow => 'Усё акно';
+  @override
+  String get comicWidthHint => 'На вузейшым экране старонкі запаўняюць яго.';
+  @override
   String get comicAxisTitle => 'Старонкі гартаюцца';
   @override
   String get comicAxisHorizontal => 'Гарызантальна';
@@ -6203,9 +6696,100 @@ final class BelarusianStrings extends Strings {
   @override
   String get shelfReading => 'Чытаю';
   @override
-  String get shelfGridPending =>
-      'Тут будуць кнігі бібліятэкі з вокладкамі, фільтрамі і сартаваннем. '
-      'Гэтая частка яшчэ наперадзе.';
+  String get shelfAll => 'Усе';
+  @override
+  String get shelfFound => 'Знойдзеныя';
+  @override
+  String get shelfUnread => 'Непрачытаныя';
+  @override
+  String get shelfRead => 'Прачытаныя';
+  @override
+  String get shelfComics => 'Коміксы';
+  @override
+  String get shelfKind => 'Фармат';
+  @override
+  String get shelfState => 'Стан чытання';
+  @override
+  String get shelfRating => 'Ацэнка';
+  @override
+  String get shelfRatingAny => 'Любая ацэнка';
+  @override
+  String get shelfRated => 'З ацэнкай';
+  @override
+  String get shelfUnrated => 'Без ацэнкі';
+  @override
+  String shelfStarsAtLeast(int stars) => '$stars зоркі і больш';
+  @override
+  String shelfStars(int stars) => '$stars з 5 зорак';
+  @override
+  String get shelfWithReview => 'З водгукам';
+  @override
+  String get shelfWithHighlights => 'З вылучэннямі';
+  @override
+  String get shelfOrigin => 'Каталог';
+  @override
+  String get shelfOriginAny => 'Любое паходжанне';
+  @override
+  String get shelfByHand => 'Дададзеныя ўручную';
+  @override
+  String get shelfAuthor => 'Аўтар';
+  @override
+  String get shelfAuthorAny => 'Любы аўтар';
+  @override
+  String get shelfSeries => 'Серыя';
+  @override
+  String get shelfSeriesAny => 'Любая серыя';
+  @override
+  String get shelfFindName => 'Знайсці імя';
+  @override
+  String get shelfYourRating => 'Ваша ацэнка';
+  @override
+  String get shelfRatingHint =>
+      'Націсніце выбраную зорку яшчэ раз, каб зняць ацэнку';
+  @override
+  String get shelfReview => 'Водгук';
+  @override
+  String get shelfReviewHint => 'Што вы пра яе думаеце?';
+  @override
+  String get shelfReviewWhere =>
+      'Захоўваецца ў пачатку нататкі з анатацыямі кнігі';
+  @override
+  String shelfReadOn(String date) => 'Прачытана $date';
+  @override
+  String get shelfMarkRead => 'Пазначыць прачытанай';
+  @override
+  String get shelfMarkUnread => 'Пазначыць непрачытанай';
+  @override
+  String get shelfReadAgain => 'Чытаць зноў з пачатку';
+  @override
+  String get shelfBookDetails => 'Пра кнігу';
+  @override
+  String get shelfVerdictFailed => 'Не ўдалося запісаць нататку кнігі';
+  @override
+  String get shelfOpenPlace => 'Адкрыць месца';
+  @override
+  String get shelfSearch => 'Пошук па кнігах';
+  @override
+  String get shelfSearchHint => 'Назва або аўтар';
+  @override
+  String get shelfSort => 'Сартаваць па';
+  @override
+  String get shelfSortLastRead => 'Апошняе чытанне';
+  @override
+  String get shelfSortTitle => 'Назва';
+  @override
+  String get shelfSortAdded => 'Дата даданя';
+  @override
+  String get shelfFilters => 'Фільтры';
+  @override
+  String get shelfClearFilters => 'Скінуць фільтры';
+  @override
+  String get shelfNoBooks =>
+      'Кніг пакуль няма. Тут паказваюцца EPUB, PDF і коміксы з бібліятэкі.';
+  @override
+  String get shelfNoMatch => 'Ніводная кніга не адпавядае гэтым фільтрам.';
+  @override
+  String get shelfLoadFailed => 'Не ўдалося прачытаць кнігі.';
   @override
   String get catalogStorageFull => 'На прыладзе не засталося месца.';
   @override
@@ -6224,4 +6808,24 @@ final class BelarusianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Кнігі трапляюць сюды, у асобную тэчку для кожнага аўтара.';
+  @override
+  String get catalogReadOnline => 'Чытаць онлайн';
+  @override
+  String get catalogPageNotPicture => 'Каталог не даслаў малюнак.';
+  @override
+  String get catalogPagesNotListed =>
+      'Каталог не даслаў спіс старонак гэтага коміксу.';
+  @override
+  String get catalogPublicTitle => 'Публічныя каталогі';
+  @override
+  String get catalogPublicAdded => 'Дададзена';
+  @override
+  String get catalogPublicGutenberg =>
+      'Бясплатныя кнігі ў грамадскім набытку на многіх мовах';
+  @override
+  String get catalogPublicTextos =>
+      'Бясплатная класічная літаратура на іспанскай мове';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Бясплатная польская літаратура і школьныя лектуры';
 }
