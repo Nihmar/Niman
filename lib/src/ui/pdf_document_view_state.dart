@@ -27,7 +27,7 @@ import 'package:niman/src/ui/pdf_held_document.dart';
 import 'package:niman/src/ui/pdf_line_menu.dart';
 import 'package:niman/src/ui/pdf_look_up.dart';
 import 'package:niman/src/ui/pdf_mark_layer.dart';
-import 'package:niman/src/ui/pdf_pages_sheet.dart';
+import 'package:niman/src/ui/pdf_pages.dart';
 import 'package:niman/src/ui/pdf_reader_buttons.dart';
 import 'package:niman/src/ui/pdf_selection_menu.dart';
 import 'package:niman/src/ui/place_link_button.dart';
@@ -131,6 +131,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
         _selection = null;
         _closeFind();
         _listContents(const []);
+        _panel.loadPages(null);
       } else {
         _fromStart = false;
         _reading = ReadingTracker(widget.positions, widget.path);
@@ -167,6 +168,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     _ready = false;
     _closeFind();
     _listContents(const []);
+    _panel.loadPages(null);
     _follow();
     _document.dispose();
     _document = _hold();
@@ -246,7 +248,15 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     final reading = _reading;
     final left = await _left;
     if (!mounted || !identical(reading, _reading)) return;
-    setState(() => _ready = true);
+    setState(() {
+      _ready = true;
+      _panel.loadPages(
+        pdfReaderPages(
+          controller.document,
+          onPick: (page) => _goToPage(page + 1),
+        ),
+      );
+    });
     unawaited(_drawMarks());
     unawaited(_loadContents());
     _anchorTaken = widget.anchor;
@@ -326,6 +336,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
   void _followContents(int page) {
     if (page == _panelPage) return;
     _panelPage = page;
+    _panel.page.value = page - 1;
     _panel.current.value = pdfContentsEntryAt(_contents, page) ?? -1;
   }
 
@@ -382,15 +393,6 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
       linkType: widget.linkType,
       groupOf: (place) => pdfGatherGroup(_contents, place),
     );
-  }
-
-  Future<void> _showPages() async {
-    final page = await showPdfPages(
-      context,
-      _controller.document,
-      current: (_pages()?.page ?? 1) - 1,
-    );
-    if (page != null && mounted) _goToPage(page + 1);
   }
 
   /// The page on screen and the page count, once laid out.
@@ -587,7 +589,9 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
             onContents: _contents.isEmpty
                 ? null
                 : () => unawaited(_panel.press(context)),
-            onPages: _ready ? _showPages : null,
+            onPages: _ready
+                ? () => unawaited(_panel.pressPages(context))
+                : null,
             onGather: _ready && _annotates && widget.marks != null
                 ? () => unawaited(_gather())
                 : null,

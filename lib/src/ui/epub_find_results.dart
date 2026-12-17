@@ -9,7 +9,7 @@ import 'package:niman/src/epub/book_text.dart';
 import 'package:niman/src/epub/epub_document.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/epub_find.dart';
-import 'package:niman/src/ui/pages_sheet.dart';
+import 'package:niman/src/ui/panel_sheet.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// How many characters of the paragraph show either side of the hit.

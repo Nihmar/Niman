@@ -48,9 +48,9 @@ void main() {
     }
   }
 
-  testWidgets('marks the page read, goes to a pick, and keeps the page', (
-    tester,
-  ) async {
+  /// Starts pdfium and shows a PDF with an outline; false
+  /// where pdfium does not start here.
+  Future<bool> show(WidgetTester tester, {Size? size}) async {
     // The folder pdfrx would ask the platform for.
     Pdfrx.cacheDirectoryPath = dir.path;
     Object? none;
@@ -64,10 +64,10 @@ void main() {
     });
     if (none != null) {
       markTestSkipped('pdfium does not start here: $none');
-      return;
+      return false;
     }
     tester.view
-      ..physicalSize = const Size(1200, 800)
+      ..physicalSize = size ?? const Size(1200, 800)
       ..devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final path = p.join(dir.path, 'a.pdf');
@@ -93,6 +93,27 @@ void main() {
           button().evaluate().isNotEmpty &&
           tester.widget<IconButton>(button()).onPressed != null,
     );
+    return true;
+  }
+
+  /// Lets go of the PDF, which its file may then be deleted after.
+  Future<void> leave(WidgetTester tester) async {
+    await tester.pumpWidget(const SizedBox());
+    // The PDF is let go of once its view has gone, and not at once.
+    await until(tester, () {
+      try {
+        File(p.join(dir.path, 'a.pdf')).deleteSync();
+        return true;
+      } on FileSystemException {
+        return false;
+      }
+    });
+  }
+
+  testWidgets('marks the page read, goes to a pick, and keeps the page', (
+    tester,
+  ) async {
+    if (!await show(tester)) return;
     await tester.tap(button());
     await tester.pump();
     expect(panel(), findsOneWidget);
@@ -121,15 +142,46 @@ void main() {
     await tester.pumpAndSettle();
     expect(panel(), findsNothing);
     expect(into(), closeTo(0, 0.05), reason: 'the page read stays');
-    await tester.pumpWidget(const SizedBox());
-    // The PDF is let go of once its view has gone, and not at once.
-    await until(tester, () {
-      try {
-        File(path).deleteSync();
-        return true;
-      } on FileSystemException {
-        return false;
-      }
-    });
+    await leave(tester);
+  });
+
+  testWidgets('the pages share the panel: a click goes to the page, the '
+      'buttons swap and close it', (tester) async {
+    if (!await show(tester)) return;
+    final pages = find.byKey(const Key('pdf-pages-button'));
+    bool lit(Finder finder) =>
+        tester.widget<IconButton>(finder).isSelected ?? false;
+
+    await tester.tap(pages);
+    await tester.pump();
+    expect(find.byKey(const Key('reader-pages')), findsOneWidget);
+    expect(lit(pages), isTrue);
+    expect(lit(button()), isFalse);
+    expect(find.byKey(const Key('pdf-page-0')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('pdf-page-4')));
+    final controller = tester
+        .widget<PdfViewer>(find.byType(PdfViewer))
+        .controller!;
+    final page = controller.layout.pageLayouts[4];
+    await until(
+      tester,
+      () =>
+          ((controller.visibleRect.top - page.top) / page.height).abs() < 0.05,
+    );
+    await until(tester, () => find.text('5 / 12').evaluate().isNotEmpty);
+    expect(find.byKey(const Key('reader-pages')), findsOneWidget);
+
+    await tester.tap(button());
+    await tester.pump();
+    expect(panel(), findsOneWidget);
+    expect(find.byKey(const Key('reader-pages')), findsNothing);
+    expect(lit(button()), isTrue);
+    expect(lit(pages), isFalse);
+
+    await tester.tap(button());
+    await tester.pumpAndSettle();
+    expect(panel(), findsNothing);
+    await leave(tester);
   });
 }

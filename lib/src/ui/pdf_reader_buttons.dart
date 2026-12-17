@@ -3,6 +3,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents_pane.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -28,7 +29,7 @@ final class PdfReaderButtons extends StatelessWidget {
   /// Shows the contents, or puts them away; null while the PDF has none.
   final VoidCallback? onContents;
 
-  /// Opens the pages.
+  /// Shows the pages, or puts them away.
   final VoidCallback? onPages;
 
   /// Gathers the PDF's highlights and annotations (#1474); null where the
@@ -54,7 +55,8 @@ final class PdfReaderButtons extends StatelessWidget {
         key: const Key('pdf-contents-button'),
         tooltip: AppStrings.outlineTooltip,
         icon: const Icon(Icons.toc),
-        isSelected: ReaderContentsScope.shownOf(context),
+        isSelected:
+            ReaderContentsScope.partOf(context) == ReaderPanelPart.contents,
         visualDensity: VisualDensity.compact,
         onPressed: onContents,
       ),
@@ -62,6 +64,9 @@ final class PdfReaderButtons extends StatelessWidget {
         key: const Key('pdf-pages-button'),
         tooltip: AppStrings.ocrPagesTitle,
         icon: const Icon(Icons.grid_view_outlined),
+        selectedIcon: const Icon(Icons.grid_view),
+        isSelected:
+            ReaderContentsScope.partOf(context) == ReaderPanelPart.pages,
         visualDensity: VisualDensity.compact,
         onPressed: onPages,
       ),

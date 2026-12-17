@@ -690,8 +690,9 @@ library.
   panel as [a book's](#the-contents-of-a-book-or-a-pdf); it is off for a PDF
   without an outline.
   **Pages** shows every page as a thumbnail, the page you are on outlined
-  (the same grid as a comic's), a tap going to it. A scanned PDF has no
-  text to find until it is [recognized](text-recognition.md).
+  (the same grid as a comic's), a click going to it, in the same panel as the
+  contents: see [the panel](#the-contents-of-a-book-or-a-pdf). A scanned PDF
+  has no text to find until it is [recognized](text-recognition.md).
 - **A book reopens fast** (#1481): the first opening converts it, and the
   converted book is kept in Niman's cache on the device — not in the library,
   and never synced — with its pictures, so opening it again is quick. The
@@ -877,9 +878,20 @@ library.
   how far into the book, or the page of a PDF. The button, or the panel's close
   button, puts it away; the next book you open has it as you left it, until
   Niman is closed.
-- It is the reader's own panel, not the [side panel](editing.md) of the notes:
-  it is there in full screen, for a book opened from outside any library, and
-  in each pane of a split window, every book with its own.
+- It is the reader's own panel, not the [side panel](editing.md) of the notes,
+  but it stands in the same column. On a wide window with one pane, a panel
+  beside the text is an **island of its own** at the right, as high as the
+  window and with the same gap and corners as the side panel, which is not
+  shown while it is: the book's island, with its row, is the one beside it.
+  Closing the panel, or opening another kind of file in the pane, brings the
+  side panel back as you left it; asking for the side panel (its button,
+  `Ctrl+Shift+B`, or a command that opens one of its panes) puts the reader's
+  panel away instead. The last one asked for is the one shown, and the side
+  panel's button reads as off while the reader's panel is in its place.
+- In full screen, for a book opened from outside any library, and in each pane
+  of a split window (every book with its own) there is no column to share: the
+  panel is a strip of the pane, with a line between it and the text, and the
+  side panel stays as it was.
 - Where there is less room, with a mouse it opens **over the text**, and goes
   once you pick an entry, click the text or press **Esc**.
 - On a phone, and on a tablet without the room, it is a **sheet** from the
@@ -891,6 +903,20 @@ library.
   **Esc** clears the filter, then goes back to the text.
 
 A book or a PDF without a table of contents has the button greyed.
+
+**Pages**, on the row of a PDF and of a [comic](#comics), is the other thing
+the same panel shows: every page as a thumbnail, built as it comes into view.
+
+- It has the shapes the contents have: **beside** the page where there is
+  room, over it with a mouse where there is not, a sheet on a phone. Beside,
+  it stays open while you read: the page you are on is outlined, and the grid
+  follows it when it leaves the view, except while the pointer is over the
+  grid. A click goes to the page; **Esc** and the panel's close button do what
+  they do for the contents.
+- The two buttons share the panel: pressing the other one **swaps** what it
+  shows, pressing the one that is lit **closes** it, and each is lit while its
+  part shows. The next file opened has the panel as you left it, with the part
+  it was left on if the file has it.
 
 ### Comics
 
@@ -935,7 +961,9 @@ read safely is refused with a message.
   180 · 7%` for a pair), and its track is the comic's scrubber: tap or
   drag along it to go to a page. Right to left it fills from the right.
 - **The pages grid** shows every page small, the one being read outlined;
-  tap one to go there.
+  click one to go there. It is [the reader's panel](#the-contents-of-a-book-or-a-pdf)
+  — beside the page where there is room, and it stays open while you read —
+  and the **pages** button is lit while it shows.
 - **Annotating** a page, or an area drawn on it, works as for a book; the
   note gets a picture of what you annotated — see
   [annotating a comic](#annotating-a-pdf-a-book-or-a-comic). With a mouse,

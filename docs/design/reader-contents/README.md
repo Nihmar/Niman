@@ -27,7 +27,7 @@ mockup and the app disagree, the app is what ships. How it works is
   window: it is not there in full screen, nor for a book opened from outside a
   library, so those would have needed a second shape; its other tabs have
   nothing to say of a book; and with two panes it speaks of the active one
-  only.
+  only. (It does share its column with the reader's panel, see below.)
 - **A better menu** was the smallest change, and still covered the text and
   went at every pick: looking for a passage over three chapters is opening it
   three times.
@@ -43,8 +43,27 @@ mockup and the app disagree, the app is what ships. How it works is
   the text beside its 300, the panel is beside it; with less, over it, and a
   pick puts it away. A thumb without the room has the sheet.
 - **The same for a book and a PDF**, in one piece of code.
-- **The notes' side panel stays**: with both open there are two columns at the
-  right. Each has its own button.
+- **The notes' side panel stays, and takes turns with the panel** (changed
+  2026-12-17; first it was "with both open there are two columns at the
+  right, each with its own button"). The owner tried it on Windows with the
+  side panel open: two columns side by side, the side panel empty for a book,
+  and the panel glued square inside the text's island. One right column is
+  what the window has, so now a reader's panel beside the text stands in the
+  side panel's place, as an island of its own (the gap and the corners of the
+  side panel's, the book's island beside it with its own four), and the side
+  panel is not shown meanwhile. The last one asked for wins: the side
+  panel's button, its shortcut or a command that opens one of its panes puts the
+  reader's panel away, and the reader's button puts the side panel away. The
+  side panel's *open or shut* is remembered, not changed, so it is back as it
+  was when the panel goes or another kind of file takes the pane. Where there
+  is no column to share, the panel stays a strip of its pane: in a split
+  window (the side panel speaks for the focused pane, and hiding it by focus
+  would move the layout at every click), in full screen and for a book from
+  outside any library.
+- **Pages are the panel's second part** (2026-12-17). A PDF's and a comic's
+  page grid was a modal sheet. It is the same panel as the contents now, with
+  the same three shapes; its button swaps what the panel shows, the lit one
+  closes it, and the grid follows the page read, never under the pointer.
 - **The panel is not a setting.** The next file opened has it as it was left,
   until the app is closed; nothing is written down.
 - **The button does not move**: it is greyed for a file without contents, and

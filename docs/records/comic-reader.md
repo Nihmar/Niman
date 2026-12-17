@@ -171,7 +171,11 @@ full-screen levels), `EpubChrome`, `EpubStatusLine` (clock, battery),
   the room left, and the buttons in groups — pages and look, annotate and
   link, full screen and more. The
   **pages grid** shows small thumbnails, the current page
-  outlined (`ui/pages_sheet.dart`, which a PDF's pages grid shares, #1472).
+  outlined, in the reader's panel beside the page, over it or as a sheet
+  (`ui/reader_contents/reader_pages_view.dart`, which a PDF's pages share,
+  #1472; the panel is the book's, see
+  [epub-reader.md](epub-reader.md#the-contents-beside-the-text)). The pane
+  gives it `comicReaderPages` (`ui/comic_pages.dart`) and the page being read.
   To a screen reader the line is adjustable (#1440): it says its value as a
   percentage with the values an increase and a decrease give, and they turn
   `ComicProgressLine.adjustStep` pages through `onJump`, the jump a drag ends
