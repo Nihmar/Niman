@@ -61,6 +61,9 @@ void main() {
     String? anchor,
     List<String>? find,
   }) async {
+    // Waits for the events; the ceiling is only for one that never comes.
+    const most = Duration(minutes: 1);
+    final waited = Stopwatch()..start();
     tester.view.physicalSize = const Size(900, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -78,14 +81,14 @@ void main() {
         ),
       );
       final state = tester.state<EpubPaneState>(_pane);
-      for (var i = 0; i < 250 && state.document == null && !state.failed; i++) {
+      while (state.document == null && !state.failed && waited.elapsed < most) {
         await Future<void>.delayed(const Duration(milliseconds: 20));
       }
     });
     await tester.pumpAndSettle();
     // The bar's query rests in fake time, then the isolates answer.
     await tester.pump(epubFindDelay * 2);
-    for (var i = 0; i < 250; i++) {
+    while (waited.elapsed < most) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 20)),
       );

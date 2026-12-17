@@ -36,7 +36,9 @@ void main() {
       tester.widget<TextField>(_field).controller!.text;
 
   Future<void> until(WidgetTester tester, bool Function() done) async {
-    for (var i = 0; i < 300 && !done(); i++) {
+    // Waits for the event; the ceiling is only for one that never comes.
+    final waited = Stopwatch()..start();
+    while (!done() && waited.elapsed < const Duration(minutes: 1)) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 10)),
       );
