@@ -64,6 +64,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
   /// Finding text in the PDF (#1472), and whether its bar is open.
   late final PdfFind _find = PdfFind(_controller);
   bool _finding = false;
+  final ReaderFindFocus _findFocus = ReaderFindFocus();
 
   /// The words of the last hit of the library search the bar was opened on.
   List<String>? _findTaken;
@@ -178,6 +179,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     _marks?.dispose();
     _controller.removeListener(_onMove);
     _find.dispose();
+    _findFocus.dispose();
     _panel.dispose();
     _reading.flush();
     super.dispose();
@@ -327,7 +329,10 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     _panel.current.value = pdfContentsEntryAt(_contents, page) ?? -1;
   }
 
-  void _openFind() => setState(() => _finding = true);
+  void _openFind() {
+    _findFocus.raise();
+    setState(() => _finding = true);
+  }
 
   /// Whether a hit of the library search is asked for that was not yet.
   bool get _findAsked =>
@@ -558,7 +563,11 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
   Widget _column(BuildContext context) => Column(
     children: [
       if (_finding)
-        ReaderFindBar(source: _find, onClose: () => setState(_closeFind)),
+        ReaderFindBar(
+          source: _find,
+          onClose: () => setState(_closeFind),
+          focus: _findFocus,
+        ),
       Expanded(
         child: ReaderContentsHost(
           child: switch (_document.ref) {

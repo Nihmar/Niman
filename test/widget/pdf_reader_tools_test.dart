@@ -50,7 +50,13 @@ void main() {
       final search = _Search();
       var closed = false;
       await tester.pumpWidget(
-        app(ReaderFindBar(source: search, onClose: () => closed = true)),
+        app(
+          ReaderFindBar(
+            source: search,
+            onClose: () => closed = true,
+            focus: ReaderFindFocus(),
+          ),
+        ),
       );
       await tester.enterText(
         find.byKey(const Key('reader-find-field')),
@@ -85,12 +91,22 @@ void main() {
         'word (#1510)', (tester) async {
       final search = _Search()..query = 'spice';
       await tester.pumpWidget(
-        app(ReaderFindBar(source: search, onClose: () {})),
+        app(
+          ReaderFindBar(
+            source: search,
+            onClose: () {},
+            focus: ReaderFindFocus(),
+          ),
+        ),
       );
       TextField field() =>
           tester.widget<TextField>(find.byKey(const Key('reader-find-field')));
       expect(field().controller!.text, 'spice');
-      expect(field().autofocus, isFalse, reason: 'no keyboard is raised');
+      expect(
+        field().focusNode!.hasFocus,
+        isFalse,
+        reason: 'no keyboard is raised',
+      );
 
       search.update(() => search.query = 'silk');
       await tester.pump();
@@ -99,7 +115,13 @@ void main() {
 
       final other = _Search()..query = 'salt';
       await tester.pumpWidget(
-        app(ReaderFindBar(source: other, onClose: () {})),
+        app(
+          ReaderFindBar(
+            source: other,
+            onClose: () {},
+            focus: ReaderFindFocus(),
+          ),
+        ),
       );
       expect(field().controller!.text, 'salt');
       search.update(() => search.query = 'pepper');
@@ -108,20 +130,27 @@ void main() {
     });
 
     testWidgets('opened by hand, it takes the keyboard', (tester) async {
+      final focus = ReaderFindFocus()..raise();
       await tester.pumpWidget(
-        app(ReaderFindBar(source: _Search(), onClose: () {})),
+        app(ReaderFindBar(source: _Search(), onClose: () {}, focus: focus)),
       );
       final field = tester.widget<TextField>(
         find.byKey(const Key('reader-find-field')),
       );
       expect(field.controller!.text, isEmpty);
-      expect(field.autofocus, isTrue);
+      expect(field.focusNode!.hasFocus, isTrue);
     });
 
     testWidgets('says so while the document is still searched', (tester) async {
       final search = _Search();
       await tester.pumpWidget(
-        app(ReaderFindBar(source: search, onClose: () {})),
+        app(
+          ReaderFindBar(
+            source: search,
+            onClose: () {},
+            focus: ReaderFindFocus(),
+          ),
+        ),
       );
       await tester.enterText(find.byKey(const Key('reader-find-field')), 'x');
       search.update(() => search.searching = true);

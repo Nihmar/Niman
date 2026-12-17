@@ -683,7 +683,9 @@ library.
   type, and every hit in the PDF is marked on its page, the one you are on
   in a stronger colour, counted as `3 / 12` while the pages are still being
   searched; **Enter** or the arrows go to the next and the previous hit,
-  and the close button puts the bar and the marks away. **Outline** shows
+  and the close button puts the bar and the marks away. The field takes the
+  keyboard as the bar opens, and `Ctrl+F` again, with the bar open, brings
+  it back to the field with its text selected. **Outline** shows
   the PDF's own contents, indented by depth, each with its page, in the same
   panel as [a book's](#the-contents-of-a-book-or-a-pdf); it is off for a PDF
   without an outline.
@@ -768,6 +770,10 @@ library.
   in another colour, counted as `3 / 12`; **Enter** or the arrows go to the
   next and the previous hit (round from the last to the first), and the book
   scrolls to it. The first hit is the one at or below where you are reading.
+  The field takes the keyboard as the bar opens (not when a hit of the
+  [library search](search.md) opens the book on it), and `Ctrl+F` or *Find*
+  again, with the bar open, brings it back to the field with its text
+  selected.
   The list button shows every hit under the chapter it is in, each with the
   words around it, and a tap goes to it; the close button, or **Esc**, puts
   the bar and the marks away. The words are those of the headings,

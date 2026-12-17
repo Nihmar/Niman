@@ -38,17 +38,45 @@ abstract interface class ReaderFindSource implements Listenable {
   void previous();
 }
 
+/// A request that a find bar's field take the keyboard: the reader's way to
+/// say that the writer asked for the bar, as it opens and again each time the
+/// writer asks while it is open.
+///
+/// A request made before the bar exists waits for it, so the reader does not
+/// need to know whether the bar is built yet. A bar the reader opens for
+/// another reason — a hit of the library search (#1510) — is opened with no
+/// request, and leaves the keyboard where it was.
+final class ReaderFindFocus extends ChangeNotifier {
+  bool _pending = false;
+
+  /// Asks for the field to take the keyboard, with its text selected.
+  void raise() {
+    _pending = true;
+    notifyListeners();
+  }
+
+  /// Whether a request is waiting; taking it answers it.
+  bool _take() {
+    final waiting = _pending;
+    _pending = false;
+    return waiting;
+  }
+}
+
 /// The find bar of a reader, over [source]; [onClose] puts it away, and
 /// [onList], where there is one, opens the list of every hit.
 ///
 /// The field says what the source searches for, also when the reader was sent
 /// to another word (#1510): a hit of the library search opens the book on its
-/// words. The keyboard is raised only for a bar with nothing to search yet.
+/// words. The keyboard is raised only when [focus] asks for it: `autofocus`
+/// leaves it where it is while the book holds it, and does nothing for a bar
+/// that is open already.
 final class ReaderFindBar extends StatefulWidget {
   /// The bar for [source].
   const new({
     required this.source,
     required this.onClose,
+    required this.focus,
     this.onList,
     super.key,
   });
@@ -62,6 +90,9 @@ final class ReaderFindBar extends StatefulWidget {
   /// Opens the list of every hit; null where the reader has none.
   final VoidCallback? onList;
 
+  /// Where the reader asks for the field to take the keyboard.
+  final ReaderFindFocus focus;
+
   @override
   State<ReaderFindBar> createState() => _ReaderFindBarState();
 }
@@ -70,16 +101,24 @@ final class _ReaderFindBarState extends State<ReaderFindBar> {
   late final TextEditingController _text = TextEditingController(
     text: widget.source.query,
   );
+  final FocusNode _node = FocusNode(debugLabel: 'reader find');
 
   @override
   void initState() {
     super.initState();
     widget.source.addListener(_follow);
+    widget.focus.addListener(_raise);
+    _raise();
   }
 
   @override
   void didUpdateWidget(ReaderFindBar oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.focus, widget.focus)) {
+      oldWidget.focus.removeListener(_raise);
+      widget.focus.addListener(_raise);
+      _raise();
+    }
     if (identical(oldWidget.source, widget.source)) return;
     oldWidget.source.removeListener(_follow);
     widget.source.addListener(_follow);
@@ -92,9 +131,22 @@ final class _ReaderFindBarState extends State<ReaderFindBar> {
     if (_text.text != query) _text.text = query;
   }
 
+  /// Takes the keyboard, with the text selected, when it is asked for. A
+  /// field that is not in the tree yet takes it as it is put there.
+  void _raise() {
+    if (!widget.focus._take()) return;
+    _text.selection = TextSelection(
+      baseOffset: 0,
+      extentOffset: _text.text.length,
+    );
+    _node.requestFocus();
+  }
+
   @override
   void dispose() {
     widget.source.removeListener(_follow);
+    widget.focus.removeListener(_raise);
+    _node.dispose();
     _text.dispose();
     super.dispose();
   }
@@ -130,7 +182,7 @@ final class _ReaderFindBarState extends State<ReaderFindBar> {
                   child: TextField(
                     key: const Key('reader-find-field'),
                     controller: _text,
-                    autofocus: source.query.isEmpty,
+                    focusNode: _node,
                     textInputAction: TextInputAction.search,
                     decoration: InputDecoration(
                       hintText: AppStrings.editorFindHint,
