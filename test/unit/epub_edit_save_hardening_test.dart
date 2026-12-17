@@ -34,22 +34,31 @@ final class _Failing implements NoteOperations {
 
 void main() {
   late EpubTestLibrary lib;
+  final sessions = <EpubEditSession>[];
 
   setUp(() async => lib = await EpubTestLibrary.make());
-  tearDown(() => lib.dispose());
+  tearDown(() async {
+    // A session disposed still writes its draft, in a folder removed here.
+    await Future.wait([for (final s in sessions) s.kept]);
+    sessions.clear();
+    await lib.dispose();
+  });
 
-  EpubEditSession session({EpubDraft? draft, int revision = 0}) =>
-      EpubEditSession(
-        path: lib.bookPath,
-        root: lib.root.path,
-        relativePath: epubTestRel,
-        chapters: const [epubTestOne, epubTestTwo],
-        cacheDir: p.join(lib.root.path, '.cache'),
-        drafts: lib.drafts,
-        draft: draft,
-        revision: revision,
-        rest: const Duration(milliseconds: 10),
-      );
+  EpubEditSession session({EpubDraft? draft, int revision = 0}) {
+    final session = EpubEditSession(
+      path: lib.bookPath,
+      root: lib.root.path,
+      relativePath: epubTestRel,
+      chapters: const [epubTestOne, epubTestTwo],
+      cacheDir: p.join(lib.root.path, '.cache'),
+      drafts: lib.drafts,
+      draft: draft,
+      revision: revision,
+      rest: const Duration(milliseconds: 10),
+    );
+    sessions.add(session);
+    return session;
+  }
 
   EpubDraft draftOf(Map<String, DraftChapter> chapters) => EpubDraft(
     root: lib.root.path,
