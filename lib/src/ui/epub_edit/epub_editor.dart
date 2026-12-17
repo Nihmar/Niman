@@ -25,6 +25,7 @@ import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/epub_edit/epub_edit_actions.dart';
 import 'package:niman/src/ui/epub_edit/epub_edit_bar.dart';
 import 'package:niman/src/ui/epub_edit/epub_edit_decorations.dart';
+import 'package:niman/src/ui/epub_edit/epub_edit_leave.dart';
 import 'package:niman/src/ui/epub_edit/epub_edit_notice.dart';
 import 'package:niman/src/ui/epub_edit/epub_edit_words.dart';
 import 'package:niman/src/ui/epub_edit/epub_unplaced_sheet.dart';
@@ -48,6 +49,7 @@ final class EpubEditor extends StatefulWidget {
     required this.start,
     required this.onLeave,
     required this.onSave,
+    required this.onDiscard,
     this.column = NoteColumn.off,
     this.spellCheck,
     super.key,
@@ -70,6 +72,10 @@ final class EpubEditor extends StatefulWidget {
 
   /// Opens the review before saving, from the editor's context.
   final void Function(BuildContext context) onSave;
+
+  /// Throws every change away, once the writer has said so; false when the
+  /// draft is not this editor's to throw away.
+  final Future<bool> Function() onDiscard;
 
   /// The note column the text is set in.
   final NoteColumn column;
@@ -240,6 +246,33 @@ final class EpubEditorState extends State<EpubEditor> {
   void _leave() {
     final at = _where();
     widget.onLeave(at.file, at.line);
+  }
+
+  /// Leaves the editor: at once when nothing is changed, else after asking
+  /// what becomes of the changes. Esc and the way back keep the draft and
+  /// never ask.
+  Future<void> _cancel() async {
+    if (!widget.session.hasUnsavedChanges) {
+      _leave();
+      return;
+    }
+    final choice = await askEpubEditLeave(context);
+    if (!mounted) return;
+    switch (choice) {
+      case EpubEditLeave.stay:
+        _focus.requestFocus();
+      case EpubEditLeave.keep:
+        _leave();
+      case EpubEditLeave.discard:
+        final at = _where();
+        final discarded = await widget.onDiscard();
+        if (!mounted) return;
+        if (discarded) {
+          widget.onLeave(at.file, at.line);
+        } else {
+          _notice.say(AppStrings.epubEditElsewhere);
+        }
+    }
   }
 
   int get _index => widget.session.chapters.indexOf(_file);
@@ -423,6 +456,7 @@ final class EpubEditorState extends State<EpubEditor> {
                       compact: compact,
                       changed: session.changedParagraphs,
                       onRead: _leave,
+                      onCancel: () => unawaited(_cancel()),
                       onSave: session.changedParagraphs > 0
                           ? () => widget.onSave(context)
                           : null,

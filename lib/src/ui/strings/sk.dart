@@ -465,9 +465,6 @@ final class SlovakStrings extends Strings {
   String get epubEditFromHere => 'Upraviť odtiaľto';
 
   @override
-  String get epubEditBack => 'Späť na čítanie';
-
-  @override
   String get epubEditPreviousChapter => 'Predchádzajúca kapitola';
 
   @override
@@ -584,6 +581,18 @@ final class SlovakStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Nový odsek';
+
+  @override
+  String get epubEditLeaveTitle => 'Odísť s neuloženými zmenami?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Vaše zmeny ešte nie sú uložené v knihe. Ponechajte ich ako koncept v '
+      'tomto zariadení a pokračujte neskôr, alebo ich zahoďte: nedá sa to '
+      'vrátiť späť.';
+
+  @override
+  String get epubEditLeaveKeep => 'Ponechať koncept a odísť';
 
   @override
   String get epubLockBytes => 'jeho text sa nedá zapísať späť bajt po bajte';

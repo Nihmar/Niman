@@ -453,9 +453,6 @@ final class HindiStrings extends Strings {
   String get epubEditFromHere => 'यहाँ से संपादित करें';
 
   @override
-  String get epubEditBack => 'पढ़ने पर लौटें';
-
-  @override
   String get epubEditPreviousChapter => 'पिछला अध्याय';
 
   @override
@@ -566,6 +563,18 @@ final class HindiStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'नया अनुच्छेद';
+
+  @override
+  String get epubEditLeaveTitle => 'बिना सहेजे बदलावों के साथ बाहर निकलें?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'आपके बदलाव अभी किताब में सहेजे नहीं गए हैं। बाद में जारी रखने के लिए '
+      'उन्हें इस डिवाइस पर ड्राफ़्ट के रूप में रखें, या उन्हें छोड़ दें: इसे '
+      'पूर्ववत नहीं किया जा सकता।';
+
+  @override
+  String get epubEditLeaveKeep => 'ड्राफ़्ट रखें और बाहर निकलें';
 
   @override
   String get epubLockBytes => 'इसका पाठ बाइट-दर-बाइट वापस नहीं लिखा जा सकता';

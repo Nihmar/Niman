@@ -468,9 +468,6 @@ final class PortugueseStrings extends Strings {
   String get epubEditFromHere => 'Editar a partir daqui';
 
   @override
-  String get epubEditBack => 'Voltar à leitura';
-
-  @override
   String get epubEditPreviousChapter => 'Capítulo anterior';
 
   @override
@@ -584,6 +581,18 @@ final class PortugueseStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Novo parágrafo';
+
+  @override
+  String get epubEditLeaveTitle => 'Sair com alterações não guardadas?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'As alterações ainda não estão guardadas no livro. Pode mantê-las como '
+      'rascunho neste dispositivo para continuar mais tarde, ou descartá-las: '
+      'isto não pode ser desfeito.';
+
+  @override
+  String get epubEditLeaveKeep => 'Manter o rascunho e sair';
 
   @override
   String get epubLockBytes => 'o seu texto não pode ser reescrito byte a byte';

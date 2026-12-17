@@ -460,9 +460,6 @@ final class LatvianStrings extends Strings {
   String get epubEditFromHere => 'Rediģēt no šejienes';
 
   @override
-  String get epubEditBack => 'Atpakaļ pie lasīšanas';
-
-  @override
   String get epubEditPreviousChapter => 'Iepriekšējā nodaļa';
 
   @override
@@ -575,6 +572,17 @@ final class LatvianStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Jauna rindkopa';
+
+  @override
+  String get epubEditLeaveTitle => 'Iziet ar nesaglabātām izmaiņām?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Jūsu izmaiņas vēl nav saglabātas grāmatā. Paturiet tās kā melnrakstu '
+      'šajā ierīcē, lai turpinātu vēlāk, vai atmetiet tās: to nevar atsaukt.';
+
+  @override
+  String get epubEditLeaveKeep => 'Paturēt melnrakstu un iziet';
 
   @override
   String get epubLockBytes =>

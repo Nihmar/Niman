@@ -472,9 +472,6 @@ final class BulgarianStrings extends Strings {
   String get epubEditFromHere => 'Редактиране оттук';
 
   @override
-  String get epubEditBack => 'Обратно към четенето';
-
-  @override
   String get epubEditPreviousChapter => 'Предишна глава';
 
   @override
@@ -588,6 +585,18 @@ final class BulgarianStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Нов абзац';
+
+  @override
+  String get epubEditLeaveTitle => 'Да излезете ли с незапазени промени?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Промените ви още не са запазени в книгата. Задръжте ги като чернова на '
+      'това устройство, за да продължите по-късно, или ги откажете: това не '
+      'може да се отмени.';
+
+  @override
+  String get epubEditLeaveKeep => 'Запази черновата и излез';
 
   @override
   String get epubLockBytes =>

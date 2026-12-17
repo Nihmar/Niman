@@ -478,9 +478,6 @@ final class FrenchStrings extends Strings {
   String get epubEditFromHere => 'Modifier à partir d’ici';
 
   @override
-  String get epubEditBack => 'Retour à la lecture';
-
-  @override
   String get epubEditPreviousChapter => 'Chapitre précédent';
 
   @override
@@ -597,6 +594,19 @@ final class FrenchStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Nouveau paragraphe';
+
+  @override
+  String get epubEditLeaveTitle =>
+      'Quitter avec des modifications non enregistrées ?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Vos modifications ne sont pas encore enregistrées dans le livre. '
+      'Conservez-les comme brouillon sur cet appareil pour continuer plus '
+      'tard, ou abandonnez-les : cette action est irréversible.';
+
+  @override
+  String get epubEditLeaveKeep => 'Garder le brouillon et quitter';
 
   @override
   String get epubLockBytes =>

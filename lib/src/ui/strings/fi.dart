@@ -464,9 +464,6 @@ final class FinnishStrings extends Strings {
   String get epubEditFromHere => 'Muokkaa tästä alkaen';
 
   @override
-  String get epubEditBack => 'Takaisin lukemiseen';
-
-  @override
   String get epubEditPreviousChapter => 'Edellinen luku';
 
   @override
@@ -577,6 +574,19 @@ final class FinnishStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Uusi kappale';
+
+  @override
+  String get epubEditLeaveTitle =>
+      'Poistutaanko tallentamattomien muutosten kanssa?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Muutoksiasi ei ole vielä tallennettu kirjaan. Säilytä ne luonnoksena '
+      'tällä laitteella jatkaaksesi myöhemmin tai hylkää ne: tätä ei voi '
+      'kumota.';
+
+  @override
+  String get epubEditLeaveKeep => 'Säilytä luonnos ja poistu';
 
   @override
   String get epubLockBytes =>

@@ -455,9 +455,6 @@ final class TurkishStrings extends Strings {
   String get epubEditFromHere => 'Buradan düzenle';
 
   @override
-  String get epubEditBack => 'Okumaya dön';
-
-  @override
   String get epubEditPreviousChapter => 'Önceki bölüm';
 
   @override
@@ -561,6 +558,18 @@ final class TurkishStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Yeni paragraf';
+
+  @override
+  String get epubEditLeaveTitle => 'Kaydedilmemiş değişikliklerle çıkılsın mı?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Değişiklikleriniz henüz kitapta kaydedilmedi. Daha sonra devam etmek '
+      'için bunları bu cihazda taslak olarak saklayın ya da atın: atılanlar '
+      'geri getirilemez.';
+
+  @override
+  String get epubEditLeaveKeep => 'Taslağı sakla ve çık';
 
   @override
   String get epubLockBytes => 'metni bayt bayt geri yazılamaz';

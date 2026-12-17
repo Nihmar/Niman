@@ -10,12 +10,14 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/epub/draft/epub_drafts.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/reading/outside_books.dart';
 import 'package:niman/src/reading/outside_place.dart';
 import 'package:niman/src/reading/reading_positions.dart';
+import 'package:niman/src/ui/epub_edit/epub_edit_host.dart';
 import 'package:niman/src/ui/epub_edit/epub_editor.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
@@ -367,6 +369,122 @@ void main() {
       two.editing!.surface.replaceRange(0, 0, 'Part two. ');
       await until(tester, () => state.edit.session!.changedParagraphs == 2);
       expect(state.edit.session!.changedParagraphs, 2);
+    });
+  });
+
+  group('Cancel', () {
+    /// Writes a paragraph into the chapter and waits for it to be counted.
+    Future<EpubEditHost> write(WidgetTester tester, EpubEditorState at) async {
+      final host = tester.state<EpubPaneState>(find.byType(EpubPane)).edit;
+      at.editing!.surface.replaceRange(0, 0, 'Prologue. ');
+      await until(tester, () => host.session!.changedParagraphs == 1);
+      return host;
+    }
+
+    testEpubPane('with nothing changed it leaves at once', (tester) async {
+      await open(tester, book().path);
+      await startEditing(tester);
+      expect(find.byKey(const Key('epub-edit-cancel')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('epub-edit-cancel')));
+      await settle(tester);
+      expect(find.byKey(const Key('epub-edit-leave')), findsNothing);
+      expect(find.byType(EpubEditor), findsNothing);
+      expect(kept(), isEmpty);
+    });
+
+    testEpubPane('with changes it asks, and Continue goes on editing', (
+      tester,
+    ) async {
+      await open(tester, book().path);
+      final at = await startEditing(tester);
+      final host = await write(tester, at);
+      await tester.tap(find.byKey(const Key('epub-edit-cancel')));
+      await settle(tester);
+      expect(find.byKey(const Key('epub-edit-leave')), findsOneWidget);
+      expect(find.text(AppStrings.epubEditLeaveTitle), findsOneWidget);
+      await tester.tap(find.byKey(const Key('epub-edit-leave-stay')));
+      await settle(tester);
+      expect(find.byKey(const Key('epub-edit-leave')), findsNothing);
+      expect(find.byType(EpubEditor), findsOneWidget);
+      expect(host.session!.changedParagraphs, 1);
+    });
+
+    testEpubPane('Esc on the question goes on editing and discards nothing', (
+      tester,
+    ) async {
+      await open(tester, book().path);
+      final at = await startEditing(tester);
+      final host = await write(tester, at);
+      await tester.tap(find.byKey(const Key('epub-edit-cancel')));
+      await settle(tester);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await settle(tester);
+      expect(find.byKey(const Key('epub-edit-leave')), findsNothing);
+      expect(find.byType(EpubEditor), findsOneWidget);
+      expect(host.session!.changedParagraphs, 1);
+      expect(at.editing!.text, startsWith('Prologue. '));
+    });
+
+    testEpubPane('Keep leaves, and the draft stays', (tester) async {
+      await open(tester, book().path);
+      final at = await startEditing(tester);
+      final host = await write(tester, at);
+      await tester.tap(find.byKey(const Key('epub-edit-cancel')));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('epub-edit-leave-keep')));
+      await until(tester, () => !host.editing);
+      expect(find.byType(EpubEditor), findsNothing);
+      expect(find.text(AppStrings.epubEditStrip(1)), findsOneWidget);
+      await until(tester, () => kept().isNotEmpty);
+    });
+
+    testEpubPane('Discard leaves, and the draft is gone', (tester) async {
+      await open(tester, book().path);
+      final at = await startEditing(tester);
+      final host = await write(tester, at);
+      await until(tester, () => kept().isNotEmpty);
+      await tester.tap(find.byKey(const Key('epub-edit-cancel')));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('epub-edit-leave-discard')));
+      await until(tester, () => !host.editing && kept().isEmpty);
+      expect(find.byType(EpubEditor), findsNothing);
+      expect(find.byKey(const Key('epub-edit-strip')), findsNothing);
+      expect(host.session!.changedParagraphs, 0);
+    });
+
+    testEpubPane('Esc in the editor leaves keeping the draft, as ever', (
+      tester,
+    ) async {
+      await open(tester, book().path);
+      final at = await startEditing(tester);
+      final host = await write(tester, at);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await until(tester, () => !host.editing);
+      expect(find.byKey(const Key('epub-edit-leave')), findsNothing);
+      expect(find.text(AppStrings.epubEditStrip(1)), findsOneWidget);
+    });
+
+    testEpubPane('on a phone the close button is the Cancel', (tester) async {
+      tester.view
+        ..physicalSize = const Size(400, 800)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await open(tester, book().path);
+      await startEditing(tester);
+      expect(find.byKey(const Key('epub-edit-cancel')), findsNothing);
+      // Nothing changed: it leaves at once.
+      await tester.tap(find.byKey(const Key('epub-edit-close')));
+      await settle(tester);
+      expect(find.byType(EpubEditor), findsNothing);
+
+      final at = await startEditing(tester);
+      await write(tester, at);
+      await tester.tap(find.byKey(const Key('epub-edit-close')));
+      await settle(tester);
+      expect(find.byKey(const Key('epub-edit-leave')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('epub-edit-leave-stay')));
+      await settle(tester);
+      expect(find.byType(EpubEditor), findsOneWidget);
     });
   });
 

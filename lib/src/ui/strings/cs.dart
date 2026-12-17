@@ -463,9 +463,6 @@ final class CzechStrings extends Strings {
   String get epubEditFromHere => 'Upravit odsud';
 
   @override
-  String get epubEditBack => 'Zpět ke čtení';
-
-  @override
   String get epubEditPreviousChapter => 'Předchozí kapitola';
 
   @override
@@ -581,6 +578,18 @@ final class CzechStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Nový odstavec';
+
+  @override
+  String get epubEditLeaveTitle => 'Odejít s neuloženými změnami?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Vaše změny ještě nejsou uloženy v knize. Ponechte je jako koncept v '
+      'tomto zařízení a pokračujte později, nebo je zahoďte: zahození nelze '
+      'vrátit zpět.';
+
+  @override
+  String get epubEditLeaveKeep => 'Ponechat koncept a odejít';
 
   @override
   String get epubLockBytes => 'jeho text nelze zapsat zpět bajt po bajtu';

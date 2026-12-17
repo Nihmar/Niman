@@ -472,9 +472,6 @@ final class CatalanStrings extends Strings {
   String get epubEditFromHere => 'Edita des d’aquí';
 
   @override
-  String get epubEditBack => 'Torna a la lectura';
-
-  @override
   String get epubEditPreviousChapter => 'Capítol anterior';
 
   @override
@@ -588,6 +585,18 @@ final class CatalanStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Paràgraf nou';
+
+  @override
+  String get epubEditLeaveTitle => 'Voleu sortir amb canvis sense guardar?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Els canvis encara no estan guardats al llibre. Conserveu-los com a '
+      'esborrany en aquest dispositiu per continuar més tard, o descarteu-los: '
+      'no es pot desfer.';
+
+  @override
+  String get epubEditLeaveKeep => 'Conserva l’esborrany i surt';
 
   @override
   String get epubLockBytes =>

@@ -195,6 +195,12 @@ final class EpubEditSession extends ChangeNotifier {
   /// Whether there is anything to keep.
   bool get hasChanges => changedParagraphs > 0 || unplacedParagraphs > 0;
 
+  /// Whether there is anything not in the book yet: what [hasChanges] says,
+  /// and what was written in a chapter since the last count, which has not
+  /// caught up with it.
+  bool get hasUnsavedChanges =>
+      hasChanges || _open.values.any((editing) => editing.isChanged);
+
   /// Opens the chapter [file] to be edited, with the draft's changes on it.
   /// The chapter once open is the same one every time it is asked for.
   ///

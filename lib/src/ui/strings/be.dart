@@ -463,9 +463,6 @@ final class BelarusianStrings extends Strings {
   String get epubEditFromHere => 'Рэдагаваць адсюль';
 
   @override
-  String get epubEditBack => 'Вярнуцца да чытання';
-
-  @override
   String get epubEditPreviousChapter => 'Папярэдні раздзел';
 
   @override
@@ -589,6 +586,17 @@ final class BelarusianStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Новы абзац';
+
+  @override
+  String get epubEditLeaveTitle => 'Выйсці з незахаванымі зменамі?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Вашы змены яшчэ не захаваны ў кнізе. Пакіньце іх чарнавіком на гэтай '
+      'прыладзе, каб працягнуць пазней, або адмяніце іх: гэта нельга вярнуць.';
+
+  @override
+  String get epubEditLeaveKeep => 'Пакінуць чарнавік і выйсці';
 
   @override
   String get epubLockBytes => 'яго тэкст нельга запісаць назад байт у байт';

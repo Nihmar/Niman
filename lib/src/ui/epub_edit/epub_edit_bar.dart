@@ -90,7 +90,7 @@ SingleActivator _undoKeys({bool shift = false}) => SingleActivator(
   shift: shift,
 );
 
-/// The chapter editor's top: Read | Edit, and Save.
+/// The chapter editor's top: Read | Edit, Cancel and Save.
 final class EpubEditBar extends StatelessWidget {
   /// The bar of a chapter with [changed] paragraphs changed; Read goes back
   /// to the book. With [toolbar] — a desktop's — the buttons stand in the
@@ -98,6 +98,7 @@ final class EpubEditBar extends StatelessWidget {
   const new({
     required this.changed,
     required this.onRead,
+    required this.onCancel,
     this.onSave,
     this.toolbar,
     this.compact = false,
@@ -110,13 +111,19 @@ final class EpubEditBar extends StatelessWidget {
   /// Goes back to reading.
   final VoidCallback onRead;
 
+  /// Leaves the editor: at once when nothing is changed, else after asking
+  /// what becomes of the changes. A phone's close button does it, a
+  /// desktop's Cancel.
+  final VoidCallback onCancel;
+
   /// Opens the review before saving; null leaves Save greyed.
   final VoidCallback? onSave;
 
   /// The toolbar's buttons, for a row of its own.
   final Widget? toolbar;
 
-  /// Whether the bar is a phone's: a close button, the pill and Save.
+  /// Whether the bar is a phone's: a close button, the pill and Save; the
+  /// close button is its Cancel, which leaves no room for a button of its own.
   final bool compact;
 
   /// The width from which the bar says how much is changed, beside Save.
@@ -169,9 +176,9 @@ final class EpubEditBar extends StatelessWidget {
               if (compact)
                 IconButton(
                   key: const Key('epub-edit-close'),
-                  tooltip: AppStrings.epubEditBack,
+                  tooltip: AppStrings.actionCancel,
                   icon: const Icon(Icons.close),
-                  onPressed: onRead,
+                  onPressed: onCancel,
                 ),
               pill,
               if (toolbar != null) ...[
@@ -182,6 +189,14 @@ final class EpubEditBar extends StatelessWidget {
               if (!compact && roomy) ...[
                 const SizedBox(width: 12),
                 SizedBox(width: 200, child: status),
+              ],
+              if (!compact) ...[
+                const SizedBox(width: 12),
+                TextButton(
+                  key: const Key('epub-edit-cancel'),
+                  onPressed: onCancel,
+                  child: Text(AppStrings.actionCancel),
+                ),
               ],
               const SizedBox(width: 12),
               Tooltip(

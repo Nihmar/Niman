@@ -462,9 +462,6 @@ final class IcelandicStrings extends Strings {
   String get epubEditFromHere => 'Breyta héðan';
 
   @override
-  String get epubEditBack => 'Aftur í lestur';
-
-  @override
   String get epubEditPreviousChapter => 'Fyrri kafli';
 
   @override
@@ -579,6 +576,19 @@ final class IcelandicStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Ný málsgrein';
+
+  @override
+  String get epubEditLeaveTitle =>
+      'Hætta með breytingum sem ekki eru vistaðar?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Breytingarnar þínar eru ekki enn vistaðar í bókinni. Geymdu þær sem '
+      'drög á þessu tæki til að halda áfram síðar, eða hentu þeim: ekki er '
+      'hægt að afturkalla það.';
+
+  @override
+  String get epubEditLeaveKeep => 'Geyma drögin og hætta';
 
   @override
   String get epubLockBytes =>

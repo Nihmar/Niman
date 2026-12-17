@@ -470,9 +470,6 @@ final class GalicianStrings extends Strings {
   String get epubEditFromHere => 'Editar desde aquí';
 
   @override
-  String get epubEditBack => 'Volver á lectura';
-
-  @override
   String get epubEditPreviousChapter => 'Capítulo anterior';
 
   @override
@@ -583,6 +580,18 @@ final class GalicianStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Novo parágrafo';
+
+  @override
+  String get epubEditLeaveTitle => 'Saír con cambios sen gardar?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Os teus cambios aínda non están gardados no libro. Consérvaos como '
+      'borrador neste dispositivo para continuar máis tarde, ou descártaos: '
+      'non se pode desfacer.';
+
+  @override
+  String get epubEditLeaveKeep => 'Conservar o borrador e saír';
 
   @override
   String get epubLockBytes =>

@@ -464,9 +464,6 @@ final class UkrainianStrings extends Strings {
   String get epubEditFromHere => 'Редагувати звідси';
 
   @override
-  String get epubEditBack => 'Назад до читання';
-
-  @override
   String get epubEditPreviousChapter => 'Попередній розділ';
 
   @override
@@ -589,6 +586,18 @@ final class UkrainianStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Новий абзац';
+
+  @override
+  String get epubEditLeaveTitle => 'Вийти з незбереженими змінами?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Ваші зміни ще не збережено в книзі. Залиште їх чернеткою на цьому '
+      'пристрої, щоб продовжити пізніше, або скасуйте їх: це не можна '
+      'скасувати.';
+
+  @override
+  String get epubEditLeaveKeep => 'Залишити чернетку й вийти';
 
   @override
   String get epubLockBytes => 'його текст не можна записати назад байт у байт';

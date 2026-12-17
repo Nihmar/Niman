@@ -465,9 +465,6 @@ final class CroatianStrings extends Strings {
   String get epubEditFromHere => 'Uredi odavde';
 
   @override
-  String get epubEditBack => 'Natrag na čitanje';
-
-  @override
   String get epubEditPreviousChapter => 'Prethodno poglavlje';
 
   @override
@@ -592,6 +589,18 @@ final class CroatianStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Novi odlomak';
+
+  @override
+  String get epubEditLeaveTitle => 'Izaći s nespremljenim izmjenama?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Vaše izmjene još nisu spremljene u knjigu. Zadržite ih kao nacrt na '
+      'ovom uređaju da biste nastavili kasnije ili ih odbacite: to se ne može '
+      'poništiti.';
+
+  @override
+  String get epubEditLeaveKeep => 'Zadrži nacrt i izađi';
 
   @override
   String get epubLockBytes =>

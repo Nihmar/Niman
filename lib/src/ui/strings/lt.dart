@@ -464,9 +464,6 @@ final class LithuanianStrings extends Strings {
   String get epubEditFromHere => 'Redaguoti nuo čia';
 
   @override
-  String get epubEditBack => 'Grįžti prie skaitymo';
-
-  @override
   String get epubEditPreviousChapter => 'Ankstesnis skyrius';
 
   @override
@@ -579,6 +576,18 @@ final class LithuanianStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Nauja pastraipa';
+
+  @override
+  String get epubEditLeaveTitle => 'Išeiti su neišsaugotais pakeitimais?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Jūsų pakeitimai dar neišsaugoti knygoje. Palikite juos juodraščiu šiame '
+      'įrenginyje, kad galėtumėte tęsti vėliau, arba atmeskite: to atšaukti '
+      'negalima.';
+
+  @override
+  String get epubEditLeaveKeep => 'Palikti juodraštį ir išeiti';
 
   @override
   String get epubLockBytes =>

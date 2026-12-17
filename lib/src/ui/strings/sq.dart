@@ -463,9 +463,6 @@ final class AlbanianStrings extends Strings {
   String get epubEditFromHere => 'Ndrysho që këtu';
 
   @override
-  String get epubEditBack => 'Kthehu te leximi';
-
-  @override
   String get epubEditPreviousChapter => 'Kapitulli i mëparshëm';
 
   @override
@@ -578,6 +575,18 @@ final class AlbanianStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Paragraf i ri';
+
+  @override
+  String get epubEditLeaveTitle => 'Të dilni me ndryshime të paruajtura?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Ndryshimet tuaja nuk janë ruajtur ende në libër. Mbajini si skicë në '
+      'këtë pajisje për të vazhduar më vonë, ose hiqini: kjo nuk mund të '
+      'zhbëhet.';
+
+  @override
+  String get epubEditLeaveKeep => 'Mbaj skicën dhe dil';
 
   @override
   String get epubLockBytes =>

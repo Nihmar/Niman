@@ -470,9 +470,6 @@ final class SwedishStrings extends Strings {
   String get epubEditFromHere => 'Redigera härifrån';
 
   @override
-  String get epubEditBack => 'Tillbaka till läsning';
-
-  @override
   String get epubEditPreviousChapter => 'Föregående kapitel';
 
   @override
@@ -583,6 +580,18 @@ final class SwedishStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Nytt stycke';
+
+  @override
+  String get epubEditLeaveTitle => 'Lämna med ändringar som inte är sparade?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Dina ändringar är inte sparade i boken än. Behåll dem som ett utkast på '
+      'den här enheten för att fortsätta senare, eller kasta dem: Det går inte '
+      'att ångra.';
+
+  @override
+  String get epubEditLeaveKeep => 'Behåll utkastet och lämna';
 
   @override
   String get epubLockBytes => 'texten kan inte skrivas tillbaka byte för byte';

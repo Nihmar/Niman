@@ -477,9 +477,6 @@ final class GreekStrings extends Strings {
   String get epubEditFromHere => 'Επεξεργασία από εδώ';
 
   @override
-  String get epubEditBack => 'Επιστροφή στην ανάγνωση';
-
-  @override
   String get epubEditPreviousChapter => 'Προηγούμενο κεφάλαιο';
 
   @override
@@ -596,6 +593,19 @@ final class GreekStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Νέα παράγραφος';
+
+  @override
+  String get epubEditLeaveTitle =>
+      'Έξοδος με αλλαγές που δεν έχουν αποθηκευτεί;';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Οι αλλαγές σας δεν έχουν αποθηκευτεί ακόμη στο βιβλίο. Κρατήστε τις ως '
+      'πρόχειρο σε αυτή τη συσκευή για να συνεχίσετε αργότερα ή απορρίψτε τις: '
+      'αυτό δεν μπορεί να αναιρεθεί.';
+
+  @override
+  String get epubEditLeaveKeep => 'Διατήρηση προχείρου και έξοδος';
 
   @override
   String get epubLockBytes =>

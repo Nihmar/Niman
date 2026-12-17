@@ -469,9 +469,6 @@ final class PolishStrings extends Strings {
   String get epubEditFromHere => 'Edytuj od tego miejsca';
 
   @override
-  String get epubEditBack => 'Wróć do czytania';
-
-  @override
   String get epubEditPreviousChapter => 'Poprzedni rozdział';
 
   @override
@@ -591,6 +588,18 @@ final class PolishStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Nowy akapit';
+
+  @override
+  String get epubEditLeaveTitle => 'Wyjść z niezapisanymi zmianami?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Twoje zmiany nie są jeszcze zapisane w książce. Zachowaj je jako wersję '
+      'roboczą na tym urządzeniu, aby kontynuować później, albo je odrzuć: '
+      'tego nie można cofnąć.';
+
+  @override
+  String get epubEditLeaveKeep => 'Zachowaj wersję roboczą i wyjdź';
 
   @override
   String get epubLockBytes =>

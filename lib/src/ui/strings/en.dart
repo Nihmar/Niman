@@ -463,9 +463,6 @@ final class EnglishStrings extends Strings {
   String get epubEditFromHere => 'Edit from here';
 
   @override
-  String get epubEditBack => 'Back to reading';
-
-  @override
   String get epubEditPreviousChapter => 'Previous chapter';
 
   @override
@@ -574,6 +571,18 @@ final class EnglishStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'New paragraph';
+
+  @override
+  String get epubEditLeaveTitle => 'Leave with unsaved changes?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Your changes are not saved in the book yet. Keep them as a draft on '
+      'this device to go on later, or discard them: discarding cannot be '
+      'undone.';
+
+  @override
+  String get epubEditLeaveKeep => 'Keep draft and leave';
 
   @override
   String get epubLockBytes => 'its text cannot be written back byte for byte';

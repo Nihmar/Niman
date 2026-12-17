@@ -460,9 +460,6 @@ final class EstonianStrings extends Strings {
   String get epubEditFromHere => 'Redigeeri siit alates';
 
   @override
-  String get epubEditBack => 'Tagasi lugemise juurde';
-
-  @override
   String get epubEditPreviousChapter => 'Eelmine peatükk';
 
   @override
@@ -573,6 +570,18 @@ final class EstonianStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Uus lõik';
+
+  @override
+  String get epubEditLeaveTitle => 'Kas lahkuda salvestamata muudatustega?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Su muudatused ei ole veel raamatusse salvestatud. Hoia neid mustandina '
+      'selles seadmes, et hiljem jätkata, või loobu neist: seda ei saa tagasi '
+      'võtta.';
+
+  @override
+  String get epubEditLeaveKeep => 'Hoia mustandit ja lahku';
 
   @override
   String get epubLockBytes => 'selle teksti ei saa baithaaval tagasi kirjutada';
