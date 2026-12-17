@@ -6449,6 +6449,16 @@ final class SerbianStrings extends Strings {
   @override
   String get comicModeStream => 'Непрекидан ток';
   @override
+  String get comicWidthTitle => 'Ширина страница';
+  @override
+  String get comicWidthAutomatic => 'Аутоматска';
+  @override
+  String get comicWidthCustom => 'Прилагођена';
+  @override
+  String get comicWidthWindow => 'Цео прозор';
+  @override
+  String get comicWidthHint => 'На ужем екрану странице га испуњавају.';
+  @override
   String get comicAxisTitle => 'Странице се окрећу';
   @override
   String get comicAxisHorizontal => 'Хоризонтално';

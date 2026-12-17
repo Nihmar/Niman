@@ -6424,6 +6424,16 @@ final class FinnishStrings extends Strings {
   @override
   String get comicModeStream => 'Jatkuva virta';
   @override
+  String get comicWidthTitle => 'Sivujen leveys';
+  @override
+  String get comicWidthAutomatic => 'Automaattinen';
+  @override
+  String get comicWidthCustom => 'Mukautettu';
+  @override
+  String get comicWidthWindow => 'Koko ikkuna';
+  @override
+  String get comicWidthHint => 'Kapeammalla näytöllä sivut täyttävät sen.';
+  @override
   String get comicAxisTitle => 'Sivut vaihtuvat';
   @override
   String get comicAxisHorizontal => 'Vaakasuunnassa';

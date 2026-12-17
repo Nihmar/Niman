@@ -94,6 +94,11 @@ void main() {
     );
   }
 
+  /// Whether a page has its picture: the box it goes in is there before.
+  bool pictureShown(WidgetTester tester) => tester
+      .widgetList<RawImage>(find.byType(RawImage))
+      .any((raw) => raw.image != null);
+
   /// Waits, in real time, until [done]: a page comes over a socket and is
   /// decoded by the engine, which fake time never lets happen.
   Future<void> until(WidgetTester tester, bool Function() done) async {
@@ -110,14 +115,14 @@ void main() {
     WidgetTester tester, {
     Size size = const Size(360, 800),
     OnlineComics? using,
-    bool pictureShown = true,
+    bool waitPicture = true,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(pane(using: using));
-    if (pictureShown) {
-      await until(tester, () => find.byType(RawImage).evaluate().isNotEmpty);
+    if (waitPicture) {
+      await until(tester, () => pictureShown(tester));
     }
   }
 
@@ -216,7 +221,7 @@ void main() {
       tester,
     ) async {
       server.statuses[0] = 500;
-      await show(tester, pictureShown: false);
+      await show(tester, waitPicture: false);
       await until(
         tester,
         () => find.byKey(const Key('comic-page-failure')).evaluate().isNotEmpty,
@@ -228,13 +233,13 @@ void main() {
       // The tap waits for a double tap that does not come, then turns.
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pump(const Duration(milliseconds: 400));
-      await until(tester, () => find.byType(RawImage).evaluate().isNotEmpty);
+      await until(tester, () => pictureShown(tester));
       await leave(tester);
     });
 
     testWidgets('asks again for that page alone when told to', (tester) async {
       server.statuses[0] = 500;
-      await show(tester, pictureShown: false);
+      await show(tester, waitPicture: false);
       await until(
         tester,
         () => find.byKey(const Key('comic-page-retry')).evaluate().isNotEmpty,
@@ -244,7 +249,7 @@ void main() {
       await tester.tap(find.byKey(const Key('comic-page-retry')));
       // The tap waits for a double tap that does not come.
       await tester.pump(const Duration(milliseconds: 400));
-      await until(tester, () => find.byType(RawImage).evaluate().isNotEmpty);
+      await until(tester, () => pictureShown(tester));
       expect(server.askedPages.where((n) => n == 0).length, before + 1);
       expect(find.byKey(const Key('comic-page-failure')), findsNothing);
       await leave(tester);
@@ -259,7 +264,7 @@ void main() {
       access = const CatalogAccess(
         credentials: OpdsCredentials(username: 'reader', password: 'wrong'),
       );
-      await show(tester, pictureShown: false);
+      await show(tester, waitPicture: false);
       await until(
         tester,
         () => find.byKey(const Key('comic-page-failure')).evaluate().isNotEmpty,
@@ -270,7 +275,7 @@ void main() {
 
     testWidgets('says an answer that is no picture is none', (tester) async {
       server.bodies[0] = '<html>Sign in</html>';
-      await show(tester, pictureShown: false);
+      await show(tester, waitPicture: false);
       await until(
         tester,
         () => find.byKey(const Key('comic-page-failure')).evaluate().isNotEmpty,
@@ -285,7 +290,7 @@ void main() {
       );
       server.statuses[0] = 500;
       server.statuses[1] = 500;
-      await show(tester, size: const Size(360, 640), pictureShown: false);
+      await show(tester, size: const Size(360, 640), waitPicture: false);
       await until(
         tester,
         () =>
@@ -329,7 +334,7 @@ void main() {
           ),
         ),
       );
-      await until(tester, () => find.byType(RawImage).evaluate().isNotEmpty);
+      await until(tester, () => pictureShown(tester));
       expect(server.askedPages, contains(0));
       expect(find.byKey(const Key('comic-page-failure')), findsNothing);
       await leave(tester);
@@ -362,7 +367,7 @@ void main() {
           ),
         ),
       );
-      await until(tester, () => find.byType(RawImage).evaluate().isNotEmpty);
+      await until(tester, () => pictureShown(tester));
       expect(find.byKey(const Key('comic-page-failure')), findsNothing);
       await leave(tester);
       server = (await tester.runAsync(FakePageServer.start))!;

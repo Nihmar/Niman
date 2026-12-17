@@ -6426,6 +6426,17 @@ final class PortugueseStrings extends Strings {
   @override
   String get comicModeStream => 'Fluxo contínuo';
   @override
+  String get comicWidthTitle => 'Largura das páginas';
+  @override
+  String get comicWidthAutomatic => 'Automática';
+  @override
+  String get comicWidthCustom => 'Personalizada';
+  @override
+  String get comicWidthWindow => 'Toda a janela';
+  @override
+  String get comicWidthHint =>
+      'Num ecrã mais estreito, as páginas preenchem-no.';
+  @override
   String get comicAxisTitle => 'As páginas passam';
   @override
   String get comicAxisHorizontal => 'Na horizontal';

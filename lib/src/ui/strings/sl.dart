@@ -6444,6 +6444,16 @@ final class SlovenianStrings extends Strings {
   @override
   String get comicModeStream => 'Neprekinjen tok';
   @override
+  String get comicWidthTitle => 'Širina strani';
+  @override
+  String get comicWidthAutomatic => 'Samodejno';
+  @override
+  String get comicWidthCustom => 'Po meri';
+  @override
+  String get comicWidthWindow => 'Celotno okno';
+  @override
+  String get comicWidthHint => 'Na ožjem zaslonu ga strani zapolnijo.';
+  @override
   String get comicAxisTitle => 'Strani se obračajo';
   @override
   String get comicAxisHorizontal => 'Vodoravno';

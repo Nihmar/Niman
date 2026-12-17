@@ -5735,6 +5735,16 @@ final class ChineseStrings extends Strings {
   @override
   String get comicModeStream => '连续滚动';
   @override
+  String get comicWidthTitle => '页面宽度';
+  @override
+  String get comicWidthAutomatic => '自动';
+  @override
+  String get comicWidthCustom => '自定义';
+  @override
+  String get comicWidthWindow => '整个窗口';
+  @override
+  String get comicWidthHint => '在更窄的屏幕上，页面会占满屏幕。';
+  @override
   String get comicAxisTitle => '翻页方向';
   @override
   String get comicAxisHorizontal => '水平';

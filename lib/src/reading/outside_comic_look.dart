@@ -18,6 +18,8 @@ import 'package:niman/src/comic/comic_look_source.dart';
 import 'package:niman/src/comic/comic_look_theme.dart';
 import 'package:niman/src/comic/comic_looks.dart';
 import 'package:niman/src/core/custom_theme.dart';
+import 'package:niman/src/core/settings/library_config.dart'
+    show defaultNoteColumnWidth;
 import 'package:niman/src/library/app_preferences.dart';
 import 'package:niman/src/reading/device_look.dart';
 import 'package:niman/src/reading/outside_books.dart';
@@ -73,6 +75,10 @@ final class OutsideComicLook implements ComicLookSource, DeviceLook {
     await books.writeComicLook(look);
     if (shown) await _publish(look);
   });
+
+  /// A fresh library's column: there is no library to have another.
+  @override
+  Future<double?> get automaticWidth async => defaultNoteColumnWidth;
 
   @override
   Future<List<CustomTheme>> customThemes() => themes.customThemes();

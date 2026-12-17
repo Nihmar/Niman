@@ -6315,6 +6315,16 @@ final class EstonianStrings extends Strings {
   @override
   String get comicModeStream => 'Pidev voog';
   @override
+  String get comicWidthTitle => 'Lehekülgede laius';
+  @override
+  String get comicWidthAutomatic => 'Automaatne';
+  @override
+  String get comicWidthCustom => 'Kohandatud';
+  @override
+  String get comicWidthWindow => 'Kogu aken';
+  @override
+  String get comicWidthHint => 'Kitsamal ekraanil täidavad leheküljed selle.';
+  @override
   String get comicAxisTitle => 'Lehekülgi pööratakse';
   @override
   String get comicAxisHorizontal => 'Horisontaalselt';

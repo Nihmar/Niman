@@ -6510,6 +6510,16 @@ final class RomanianStrings extends Strings {
   @override
   String get comicModeStream => 'Flux continuu';
   @override
+  String get comicWidthTitle => 'Lățimea paginilor';
+  @override
+  String get comicWidthAutomatic => 'Automată';
+  @override
+  String get comicWidthCustom => 'Personalizată';
+  @override
+  String get comicWidthWindow => 'Toată fereastra';
+  @override
+  String get comicWidthHint => 'Pe un ecran mai îngust, paginile îl umplu.';
+  @override
   String get comicAxisTitle => 'Paginile se întorc';
   @override
   String get comicAxisHorizontal => 'Orizontal';

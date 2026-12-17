@@ -14,6 +14,7 @@ import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/comic/comic_looks.dart';
 import 'package:niman/src/comic/comic_options.dart';
 import 'package:niman/src/comic/comic_recognised.dart';
+import 'package:niman/src/comic/comic_width.dart';
 import 'package:niman/src/core/app_theme.dart';
 import 'package:niman/src/core/theme.dart';
 import 'package:niman/src/reading/outside_books.dart';
@@ -29,10 +30,12 @@ import '../fakes/fake_library_session.dart';
 void main() {
   late FakeLibrarySession session;
   late List<ComicChoice> choices;
+  late List<ComicChoice> adjusted;
 
   setUp(() {
     session = FakeLibrarySession();
     choices = [];
+    adjusted = [];
   });
   tearDown(() {
     ComicLooks.clearOverride();
@@ -51,6 +54,7 @@ void main() {
     hints: hints,
     recognised: recognised,
     onChoice: (picked) async => choices.add(picked),
+    onAdjust: adjusted.add,
   );
 
   Future<void> open(
@@ -409,6 +413,92 @@ void main() {
     expect(find.byType(BottomSheet), findsNothing);
     await segment(tester, 'comic-look-direction', AppStrings.comicDirectionRtl);
     expect(choices.single.direction, ComicDirection.rightToLeft);
+  });
+
+  group('the width of the pages', () {
+    const stream = ComicChoice(mode: ComicMode.stream);
+    final slider = find.byKey(const Key('comic-look-width-slider'));
+
+    testWidgets('is the notes’ column by itself, and greyed when the pages '
+        'are turned', (tester) async {
+      await session.setNoteColumnWidth(910);
+      await open(tester, target: comic());
+      expect(enabled(tester, 'comic-look-width'), isFalse);
+      expect(tester.widget<Slider>(slider).onChanged, isNull);
+      await segment(tester, 'comic-look-mode', AppStrings.comicModeStream);
+      expect(enabled(tester, 'comic-look-width'), isTrue);
+      expect(picked(tester, 'comic-look-width'), {ComicWidthKind.automatic});
+      expect(find.text(AppStrings.comicWidthValue(910)), findsOneWidget);
+      expect(tester.widget<Slider>(slider).value, 910);
+    });
+
+    testWidgets('is picked for this comic, and the one set comes back', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        target: comic(choice: stream.copyWith(width: ComicWidth.custom(820))),
+      );
+      expect(picked(tester, 'comic-look-width'), {ComicWidthKind.custom});
+      await segment(tester, 'comic-look-width', AppStrings.comicWidthWindow);
+      expect(choices.last.width, ComicWidth.window);
+      await segment(tester, 'comic-look-width', AppStrings.comicWidthCustom);
+      expect(choices.last.width, ComicWidth.custom(820));
+      await segment(tester, 'comic-look-width', AppStrings.comicWidthAutomatic);
+      expect(choices.last.width, ComicWidth.automatic);
+      await tester.ensureVisible(reset());
+      await tester.tap(reset());
+      await tester.pumpAndSettle();
+      expect(choices.last.width, isNull);
+    });
+
+    testWidgets('set for this comic is not what the others are offered', (
+      tester,
+    ) async {
+      await session.setComicLook(const ComicLook(mode: ComicMode.stream));
+      await open(
+        tester,
+        target: comic(choice: stream.copyWith(width: ComicWidth.custom(820))),
+      );
+      await segment(tester, 'comic-look-scope', AppStrings.comicScopeLibrary);
+      await segment(tester, 'comic-look-width', AppStrings.comicWidthCustom);
+      expect((await session.comicLook).width, ComicWidth.custom(700));
+    });
+
+    testWidgets('follows the slider as it moves, and is kept once, when it is '
+        'let go', (tester) async {
+      await open(tester, target: comic(choice: stream));
+      await tester.ensureVisible(slider);
+      final drag = await tester.startGesture(tester.getCenter(slider));
+      await drag.moveBy(const Offset(40, 0));
+      await tester.pump();
+      await drag.moveBy(const Offset(40, 0));
+      await tester.pump();
+      expect(adjusted, hasLength(greaterThan(1)));
+      expect(choices, isEmpty);
+      await drag.up();
+      await tester.pumpAndSettle();
+      expect(choices.single, adjusted.last);
+      expect(choices.single.width!.kind, ComicWidthKind.custom);
+      expect(choices.single.mode, ComicMode.stream);
+    });
+
+    testWidgets('over all the comics, shows on them as it moves and is the '
+        'library’s when it is let go', (tester) async {
+      await session.setComicLook(const ComicLook(mode: ComicMode.stream));
+      ComicLooks.apply(await session.comicLook);
+      await open(tester);
+      await tester.ensureVisible(slider);
+      final drag = await tester.startGesture(tester.getCenter(slider));
+      await drag.moveBy(const Offset(60, 0));
+      await tester.pump();
+      final shown = ComicLooks.look.width;
+      expect(shown.kind, ComicWidthKind.custom);
+      expect((await session.comicLook).width, ComicWidth.automatic);
+      await drag.up();
+      await tester.pumpAndSettle();
+      expect((await session.comicLook).width, shown);
+    });
   });
 
   group('from the settings, with no comic', () {

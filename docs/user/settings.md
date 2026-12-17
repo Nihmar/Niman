@@ -221,6 +221,7 @@ leave the file at its next write.
 | `comicDirection` | `leftToRight` | Which way they turn sideways: `leftToRight` or `rightToLeft` |
 | `comicSpreads` | `wide` | Two pages side by side: `never`, `wide` (on a window wider than tall) or `always` |
 | `comicCoverAlone` | true | The cover stands alone, so the pairs start on page 2 |
+| `comicWidth` | `automatic` | How wide the pages are in the continuous stream: `automatic` (the notes' column), a number of pixels, or `window` |
 | `comicShowClock` | false | Full screen shows the time of day over the comic |
 | `comicShowBattery` | false | Full screen shows the battery level beside the clock |
 | `deviceNavigation` | none (= the library's `navigation`) | This device's own navigation, same shape as `navigation`, set by **Only on this device**; while there, it wins |

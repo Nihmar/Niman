@@ -6585,6 +6585,16 @@ final class GreekStrings extends Strings {
   @override
   String get comicModeStream => 'Συνεχής ροή';
   @override
+  String get comicWidthTitle => 'Πλάτος σελίδων';
+  @override
+  String get comicWidthAutomatic => 'Αυτόματο';
+  @override
+  String get comicWidthCustom => 'Προσαρμοσμένο';
+  @override
+  String get comicWidthWindow => 'Όλο το παράθυρο';
+  @override
+  String get comicWidthHint => 'Σε στενότερη οθόνη οι σελίδες τη γεμίζουν.';
+  @override
   String get comicAxisTitle => 'Οι σελίδες γυρίζουν';
   @override
   String get comicAxisHorizontal => 'Οριζόντια';

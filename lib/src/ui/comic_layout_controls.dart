@@ -1,28 +1,35 @@
-/// The five controls of how a comic is laid out, in the comic's look sheet
-/// (#1420): the mode, the axis the pages turn along, the direction, the
-/// spreads and the cover. The same five set one comic's choice and, over all
-/// the comics, the look.
+/// The controls of how a comic is laid out, in the comic's look sheet
+/// (#1420): the mode, the width of a stream's pages, the axis the pages turn
+/// along, the direction, the spreads and the cover. The same ones set one
+/// comic's choice and, over all the comics, the look.
 library;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/comic/comic_layout.dart';
 import 'package:niman/src/comic/comic_options.dart';
+import 'package:niman/src/comic/comic_width.dart';
 import 'package:niman/src/ui/app_switch_list_tile.dart';
 import 'package:niman/src/ui/comic_labels.dart';
 import 'package:niman/src/ui/comic_segments.dart';
+import 'package:niman/src/ui/comic_width_control.dart';
 import 'package:niman/src/ui/strings.dart';
 
-/// The mode, the axis, the direction, the spreads and the cover of [layout].
+/// The mode, the width, the axis, the direction, the spreads and the cover of
+/// [layout].
 ///
 /// A control that does not apply keeps its place, disabled: the axis, the
-/// spreads and the cover do nothing in a stream, the direction nothing
+/// spreads and the cover do nothing in a stream, the width nothing when the
+/// pages are turned, each whole in the window, the direction nothing
 /// when the pages turn up and down, the cover nothing when no two pages
 /// share a view.
 final class ComicLayoutControls extends StatelessWidget {
   /// The controls for [layout], each reporting its pick.
   const new({
     required this.layout,
+    required this.automaticWidth,
     required this.onMode,
+    required this.onWidth,
+    required this.onWidthAdjusted,
     required this.onAxis,
     required this.onDirection,
     required this.onSpreads,
@@ -33,8 +40,17 @@ final class ComicLayoutControls extends StatelessWidget {
   /// What is shown picked.
   final ComicLayout layout;
 
+  /// How wide the comics' own column is, null for the whole window.
+  final double? automaticWidth;
+
   /// The mode was picked.
   final ValueChanged<ComicMode> onMode;
+
+  /// The width was picked.
+  final ValueChanged<ComicWidth> onWidth;
+
+  /// The width is being set: a slider that moves.
+  final ValueChanged<ComicWidth> onWidthAdjusted;
 
   /// The axis was picked.
   final ValueChanged<ComicAxis> onAxis;
@@ -64,6 +80,12 @@ final class ComicLayoutControls extends StatelessWidget {
             for (final mode in ComicMode.values) (mode, comicModeLabel(mode)),
           ],
           onChanged: onMode,
+        ),
+        ComicWidthControl(
+          width: layout.width,
+          automatic: automaticWidth,
+          onAdjust: onWidthAdjusted,
+          onWidth: pages ? null : onWidth,
         ),
         ComicSegments<ComicAxis>(
           key: const Key('comic-look-axis'),

@@ -899,8 +899,9 @@ A protected (password) archive, one with no pictures, or one too large to
 read safely is refused with a message.
 
 - **Two ways to read**: **one page at a time**, turned sideways or up and
-  down, or a **continuous stream**, the pages one under the other at the
-  note column's width, as a webtoon is read. Pages turned sideways go
+  down, or a **continuous stream**, the pages one under the other in a
+  column [as wide as you want](#the-width-of-a-comics-pages), as a webtoon
+  is read. Pages turned sideways go
   **left to right** or **right to left**, as a manga is read.
 - **Turning pages**: swipe, or tap the side thirds of the page — the
   forward third is the right one left to right and the left one right to
@@ -912,7 +913,9 @@ read safely is refused with a message.
 - **Zooming a page**: pinch it, double-tap where to zoom (again to come
   back), or turn the wheel with `Ctrl` held. A zoomed page is dragged
   around and turns only once its edge is reached; the next page opens
-  whole. In the stream the zoom is the whole stream's.
+  whole. In the stream the zoom is the whole stream's: a pinch widens it
+  past the screen, and `Ctrl` and the wheel set
+  [the width of its pages](#the-width-of-a-comics-pages) first.
 - **Two pages side by side**: on a wide window (wider than tall) the pages
   can be shown in pairs, as a printed comic is opened — mirrored right to
   left. The cover stands alone, and so does a page drawn across two (one
@@ -943,8 +946,8 @@ read safely is refused with a message.
   so does Settings → Appearance → **Comic appearance**. At the top,
   **Applies to** says what a change touches:
   - **All comics in this library**: theme and brightness, how the pages
-    are read (one at a time or the stream), how they turn (sideways or up
-    and down), the direction, two pages side by side (never, on a wide
+    are read (one at a time or the stream), how wide the stream's pages are,
+    how they turn (sideways or up and down), the direction, two pages side by side (never, on a wide
     window, always), the cover alone, and the clock and the battery in
     full screen. A fresh library reads one page at a time, sideways, left
     to right, in pairs on a wide window.
@@ -954,7 +957,7 @@ read safely is refused with a message.
     and synced with it. **Use the library's look** forgets them.
   A control that does not apply stays in its place, greyed: the direction
   when the pages turn up and down or in the stream, the pairs in the
-  stream.
+  stream, the width when the pages are read one at a time.
 - **What a comic says of itself** is followed when you have chosen nothing
   for it: a `ComicInfo.xml` that calls it a manga reads it right to left,
   one that calls it a webtoon reads it in the stream, and so does a comic
@@ -967,6 +970,32 @@ read safely is refused with a message.
   it through once, in the background, and keeps its pages in Niman's
   cache, so later pages and later openings are quick. Such an archive over
   1 GB is refused. The cache keeps the 100 comics last read, up to 1 GB.
+
+#### The width of a comic's pages
+
+In the continuous stream, **Page width** in the look sheet says how wide the
+pages are, for this comic or for all of them:
+
+- **Automatic**: the column of your notes in a library — *Column width* in
+  Settings → Editor, the whole pane when the readable line length is off — and
+  a column of 700 px for a comic opened from outside a library or read from a
+  catalog.
+- **Custom**: the width on the slider, from 400 to 1600 px. The comic follows
+  the slider behind the sheet.
+- **Whole window**: from edge to edge.
+
+With a mouse, `Ctrl` and the wheel over the comic set the same width, for this
+comic, without opening the sheet; past the window's width they zoom, and the
+zoom is not kept. A width is in pixels and not a share of the window, so it
+means the same on every device the library is synced with: a screen narrower
+than it — a phone held upright — is simply filled, and the column shows when
+there is room for it, on a tablet or with the phone on its side. The point you
+are reading stays where it is when the width changes or the device is turned.
+Beside the pages there is the comics' background, black in full screen, and
+scrolling or tapping there does what it does on a page.
+
+Read one at a time or in pairs, the pages are already whole in the window, so
+the control is greyed: zoom a page instead.
 
 ### Annotating a PDF, a book or a comic
 

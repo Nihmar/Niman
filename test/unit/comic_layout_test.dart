@@ -6,6 +6,7 @@ import 'package:niman/src/comic/comic_hints.dart';
 import 'package:niman/src/comic/comic_layout.dart';
 import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/comic/comic_options.dart';
+import 'package:niman/src/comic/comic_width.dart';
 
 void main() {
   // A look that says the opposite of the defaults everywhere.
@@ -28,6 +29,7 @@ void main() {
         direction: ComicDirection.rightToLeft,
         spreads: ComicSpreads.always,
         coverAlone: false,
+        width: ComicWidth.automatic,
       ),
     );
     final plain = ComicLayout.resolve(const ComicLook(), none, nothing);
@@ -196,6 +198,7 @@ void main() {
         direction: ComicDirection.leftToRight,
         spreads: ComicSpreads.never,
         coverAlone: true,
+        width: ComicWidth.window,
       ),
     );
     expect(
@@ -206,6 +209,7 @@ void main() {
         direction: ComicDirection.leftToRight,
         spreads: ComicSpreads.never,
         coverAlone: true,
+        width: ComicWidth.window,
       ),
     );
     expect(layout.hashCode, layout.hashCode);

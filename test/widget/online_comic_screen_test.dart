@@ -22,6 +22,7 @@ import 'package:niman/src/opds/opds_page_stream.dart';
 import 'package:niman/src/opds/pages/online_comic.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/online_comic_places.dart';
+import 'package:niman/src/reading/reading_progress.dart';
 import 'package:niman/src/ui/comic_pane.dart';
 import 'package:niman/src/ui/shelf/online_comic_screen.dart';
 import 'package:niman/src/ui/shelf/shelf_routes.dart';
@@ -64,7 +65,11 @@ void main() {
     expect(done(), isTrue, reason: 'never came to be');
   }
 
-  bool pictureShown() => find.byType(RawImage).evaluate().isNotEmpty;
+  /// Whether a page has its picture: the box it goes in is there before.
+  bool pictureShown() => find
+      .byType(RawImage)
+      .evaluate()
+      .any((raw) => (raw.widget as RawImage).image != null);
 
   /// A library with a catalog on a server of pages, and the app under it.
   Future<void> boot(
@@ -156,9 +161,6 @@ void main() {
     }
     routes.closeAll();
     await tester.pumpAndSettle();
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 100)),
-    );
   }
 
   /// Lets everything go, the library with it.
@@ -217,7 +219,11 @@ void main() {
           await tester.pump(const Duration(milliseconds: 400));
         }
         expect(pane(tester).page, 3);
+        // The pane lets the comic go and its place is written on an isolate:
+        // however long that takes, the write says when it is done.
+        final before = ReadingProgress.written.value;
         await close(tester);
+        await until(tester, () => ReadingProgress.written.value > before);
         expect(
           await kept(tester),
           isA<PdfLocation>().having((l) => l.page, 'page', 3),

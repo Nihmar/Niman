@@ -6401,6 +6401,16 @@ final class HungarianStrings extends Strings {
   @override
   String get comicModeStream => 'Folyamatos görgetés';
   @override
+  String get comicWidthTitle => 'Az oldalak szélessége';
+  @override
+  String get comicWidthAutomatic => 'Automatikus';
+  @override
+  String get comicWidthCustom => 'Egyéni';
+  @override
+  String get comicWidthWindow => 'Teljes ablak';
+  @override
+  String get comicWidthHint => 'Keskenyebb képernyőt az oldalak kitöltik.';
+  @override
   String get comicAxisTitle => 'Lapozás';
   @override
   String get comicAxisHorizontal => 'Vízszintesen';

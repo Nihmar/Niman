@@ -6397,6 +6397,16 @@ final class IcelandicStrings extends Strings {
   @override
   String get comicModeStream => 'Samfellt flæði';
   @override
+  String get comicWidthTitle => 'Breidd síðna';
+  @override
+  String get comicWidthAutomatic => 'Sjálfvirk';
+  @override
+  String get comicWidthCustom => 'Sérsniðin';
+  @override
+  String get comicWidthWindow => 'Allur glugginn';
+  @override
+  String get comicWidthHint => 'Á mjórri skjá fylla síðurnar hann.';
+  @override
   String get comicAxisTitle => 'Síðum er flett';
   @override
   String get comicAxisHorizontal => 'Lárétt';

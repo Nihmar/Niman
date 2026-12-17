@@ -4,7 +4,7 @@
 // carries plain data: which library, and which tab or note inside it. The
 // shell applies the target once it mounts — switching libraries first when
 // the widget points elsewhere — through the same `_openTodo` /
-// `_openNoteFromLink` the in-app controls use, so a widget can never open
+// `ShellNoteOpener` the in-app controls use, so a widget can never open
 // something the app itself could not.
 //
 // The shape mirrors `core/shortcuts.dart`: a platform service on Android,

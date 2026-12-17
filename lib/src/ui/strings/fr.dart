@@ -6573,6 +6573,17 @@ final class FrenchStrings extends Strings {
   @override
   String get comicModeStream => 'Défilement continu';
   @override
+  String get comicWidthTitle => 'Largeur des pages';
+  @override
+  String get comicWidthAutomatic => 'Automatique';
+  @override
+  String get comicWidthCustom => 'Personnalisée';
+  @override
+  String get comicWidthWindow => 'Toute la fenêtre';
+  @override
+  String get comicWidthHint =>
+      'Sur un écran plus étroit, les pages le remplissent.';
+  @override
   String get comicAxisTitle => 'Les pages tournent';
   @override
   String get comicAxisHorizontal => 'Horizontalement';

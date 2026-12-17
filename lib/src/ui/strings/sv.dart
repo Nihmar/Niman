@@ -6420,6 +6420,16 @@ final class SwedishStrings extends Strings {
   @override
   String get comicModeStream => 'Kontinuerligt flöde';
   @override
+  String get comicWidthTitle => 'Sidornas bredd';
+  @override
+  String get comicWidthAutomatic => 'Automatisk';
+  @override
+  String get comicWidthCustom => 'Anpassad';
+  @override
+  String get comicWidthWindow => 'Hela fönstret';
+  @override
+  String get comicWidthHint => 'På en smalare skärm fyller sidorna den.';
+  @override
   String get comicAxisTitle => 'Sidorna bläddras';
   @override
   String get comicAxisHorizontal => 'Vågrätt';

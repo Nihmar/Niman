@@ -6460,6 +6460,17 @@ final class BasqueStrings extends Strings {
   @override
   String get comicModeStream => 'Jario jarraitua';
   @override
+  String get comicWidthTitle => 'Orrien zabalera';
+  @override
+  String get comicWidthAutomatic => 'Automatikoa';
+  @override
+  String get comicWidthCustom => 'Pertsonalizatua';
+  @override
+  String get comicWidthWindow => 'Leiho osoa';
+  @override
+  String get comicWidthHint =>
+      'Pantaila estuago batean, orriek bete egiten dute.';
+  @override
   String get comicAxisTitle => 'Orriak pasatzen dira';
   @override
   String get comicAxisHorizontal => 'Horizontalki';

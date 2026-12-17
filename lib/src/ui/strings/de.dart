@@ -6523,6 +6523,17 @@ final class GermanStrings extends Strings {
   @override
   String get comicModeStream => 'Fortlaufender Strom';
   @override
+  String get comicWidthTitle => 'Seitenbreite';
+  @override
+  String get comicWidthAutomatic => 'Automatisch';
+  @override
+  String get comicWidthCustom => 'Eigene';
+  @override
+  String get comicWidthWindow => 'Ganzes Fenster';
+  @override
+  String get comicWidthHint =>
+      'Auf einem schmaleren Bildschirm füllen die Seiten ihn aus.';
+  @override
   String get comicAxisTitle => 'Seiten blättern';
   @override
   String get comicAxisHorizontal => 'Horizontal';

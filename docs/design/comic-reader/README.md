@@ -15,6 +15,7 @@ is [docs/records/comic-reader.md](../../records/comic-reader.md).
 | Phone: the pages grid | [Phone-4-Pages](html/Phone-4-Pages.html) |
 | Phone: an area drawn on a page and annotated | [Phone-5-Annotate](html/Phone-5-Annotate.html) |
 | Desktop: the comic in the note pane, its row | [Desktop-1-Reading](html/Desktop-1-Reading.html) |
+| Desktop: the width of the stream's pages, in the look sheet (2026-12-16) | [Desktop-3-Width](html/Desktop-3-Width.html) |
 | Desktop: two pages side by side, the marks of the annotations | [Desktop-2-Spread](html/Desktop-2-Spread.html) |
 
 ## Decided with them
@@ -32,3 +33,21 @@ is [docs/records/comic-reader.md](../../records/comic-reader.md).
 - **Links to a page and annotations in the first round**, an area of a page
   included: its crop goes into the companion note as a picture.
 - **All four archive types**: `.cbz`, `.cbr`, `.cb7`, `.cbt`.
+
+## Decided later: the width of the stream (2026-12-16)
+
+Agreed against [Desktop-3-Width](html/Desktop-3-Width.html), after a webtoon
+read from a catalog filled a 1920 px window with one panel.
+
+- **In the look sheet**, under how the pages are read: automatic, custom with
+  a slider (400 to 1600 px), the whole window; for one comic or for all.
+- **In pixels**, not a share of the window, since the choice is synced.
+- **Automatic**: the note column in a library, as before; 700 px, a fresh
+  library's, for a comic from outside or from a catalog, which filled the
+  window.
+- **`Ctrl` and the wheel** change it too, and it is kept; past the window's
+  width they zoom, as they did.
+- **Greyed** when the pages are read one at a time or in pairs.
+
+The other way looked at was the sheet alone, with the wheel left to the zoom:
+safer from a change made by mistake, slower to adjust while reading.

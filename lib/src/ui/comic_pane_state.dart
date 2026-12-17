@@ -12,6 +12,7 @@ import 'package:niman/src/comic/comic_looks.dart';
 import 'package:niman/src/comic/comic_recognised.dart';
 import 'package:niman/src/comic/comic_session.dart';
 import 'package:niman/src/comic/comic_source.dart';
+import 'package:niman/src/comic/comic_width.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/reading_positions.dart';
@@ -21,6 +22,7 @@ import 'package:niman/src/ui/comic_annotating.dart';
 import 'package:niman/src/ui/comic_bar.dart';
 import 'package:niman/src/ui/comic_body.dart';
 import 'package:niman/src/ui/comic_choice_home.dart';
+import 'package:niman/src/ui/comic_choice_keeper.dart';
 import 'package:niman/src/ui/comic_look_target.dart';
 import 'package:niman/src/ui/comic_on_black.dart';
 import 'package:niman/src/ui/comic_pages_sheet.dart';
@@ -55,6 +57,9 @@ final class ComicPaneState extends State<ComicPane> {
   /// What annotates the comic: the area drawn, the marks.
   late final ComicAnnotating _annotating = ComicAnnotating(this);
   ComicChoice _choice = const ComicChoice();
+
+  /// What keeps [_choice], for the comic open.
+  late ComicChoiceKeeper _keeper;
 
   /// The page at the top of the view, counted from 0, and how far down it
   /// the top is: the place, as it is followed.
@@ -145,6 +150,7 @@ final class ComicPaneState extends State<ComicPane> {
       return;
     }
     _tracker.flush();
+    _keeper.flush();
     // The build that follows shows the spinner until the new comic is open.
     _dropSession();
     _failed = false;
@@ -175,6 +181,7 @@ final class ComicPaneState extends State<ComicPane> {
       ..dispose();
     _focus.dispose();
     _tracker.flush();
+    _keeper.flush();
     _dropSession();
     _here.dispose();
     _annotating.dispose();
@@ -192,6 +199,13 @@ final class ComicPaneState extends State<ComicPane> {
     _annotating.follow();
     _fromStart = false;
     final tracker = _tracker = widget.readingTracker();
+    _keeper = ComicChoiceKeeper(
+      ComicChoiceHome.of(
+        path: widget.path,
+        positions: widget.positions,
+        outside: widget.outside,
+      ),
+    );
     ComicSource? session;
     try {
       final left = tracker.read();
@@ -258,15 +272,9 @@ final class ComicPaneState extends State<ComicPane> {
     }
   }
 
-  ComicChoiceHome? _choiceHome() => ComicChoiceHome.of(
-    path: widget.path,
-    positions: widget.positions,
-    outside: widget.outside,
-  );
-
   Future<ComicChoice> _chosen() async {
     try {
-      return await _choiceHome()?.read() ?? const ComicChoice();
+      return await _keeper.home?.read() ?? const ComicChoice();
     } on Object catch (error) {
       _log.warning('could not read the choice for ${widget.title}: $error');
       return const ComicChoice();
@@ -276,10 +284,22 @@ final class ComicPaneState extends State<ComicPane> {
   /// Keeps [choice] as what the reader chose for this comic, and lays it out
   /// by it at once: the sheet that sets how a comic reads calls it.
   Future<void> setChoice(ComicChoice choice) async {
-    if (choice == _choice) return;
-    setState(() => _choice = choice);
-    await _choiceHome()?.keep(choice);
+    if (mounted && choice != _choice) setState(() => _choice = choice);
+    await _keeper.keep(choice);
   }
+
+  /// Lays the comic out by [choice], and keeps it once it rests: a slider or
+  /// the wheel is making it.
+  void adjustChoice(ComicChoice choice) {
+    // The comic may go while its sheet is open.
+    if (!mounted || choice == _choice) return;
+    setState(() => _choice = choice);
+    _keeper.adjusted(choice);
+  }
+
+  /// Control and the wheel set the width of the pages, for this comic.
+  void _onWidth(ComicWidth width) =>
+      adjustChoice(_choice.copyWith(width: width));
 
   /// The sheet that sets how the comics look is asked for: it is handed this
   /// comic, with what it says of itself as far as its pages are measured.
@@ -296,6 +316,7 @@ final class ComicPaneState extends State<ComicPane> {
         hints: comicHintsOf(session.info, sizes),
         recognised: comicRecognisedOf(session.info, sizes),
         onChoice: setChoice,
+        onAdjust: adjustChoice,
       ),
     );
   }
@@ -411,6 +432,7 @@ final class ComicPaneState extends State<ComicPane> {
                 page: _page,
                 fraction: _fraction,
                 onPlace: _onPlace,
+                onWidth: _onWidth,
                 onTap: _tap,
                 focusNode: _focus,
                 readerKey: _readerKey,

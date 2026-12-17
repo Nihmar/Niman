@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Fumetto — la larghezza delle pagine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;padding:16px;background:#F4F5F7;font-family:Inter,system-ui,sans-serif}
+.seg{display:flex;border:1px solid #C9CDD3;border-radius:18px;overflow:hidden}
+.seg button{flex:1;border:0;border-right:1px solid #C9CDD3;background:#fff;font:13px Inter,system-ui,sans-serif;padding:8px 6px;color:#1F1F1F;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:#DCE6F5;color:#123F78;font-weight:500}
+.seg button:disabled{color:#9AA0A6;cursor:default}
+.lb{display:flex;justify-content:space-between;font-size:13px;font-weight:500;margin:14px 0 8px}
+.lb span{font-weight:400;color:#5F6368}
+</style>
+</head>
+<body>
+<div style="width:1280px;height:820px;box-sizing:border-box;display:flex;flex-direction:column;background:#fff;color:#1F1F1F;overflow:hidden;position:relative;box-shadow:0 2px 12px rgba(0,0,0,.12)">
+  <div style="height:34px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#5F6368;border-bottom:1px solid #E3E4E6">Un secondo — volume 1</div>
+  <div id="view" style="flex:1;min-height:0;overflow-y:auto;background:#F4F5F7"><div id="col" style="margin:0 auto"></div></div>
+  <div style="height:44px;flex-shrink:0;display:flex;align-items:center;gap:14px;border-top:1px solid #E3E4E6;padding:0 16px;font-size:12px;color:#2B2D31">
+    <span>Un secondo — volume 1</span><span id="label" style="color:#5F6368">Pagina 1 di 40</span>
+    <span style="flex:1;height:4px;border-radius:2px;background:#E3E4E6"></span><span>Aspetto</span>
+  </div>
+  <div style="position:absolute;right:24px;bottom:56px;width:380px;box-sizing:border-box;background:#fff;border:1px solid #E3E4E6;border-radius:12px;padding:14px 16px 16px;box-shadow:0 4px 20px rgba(0,0,0,.18)">
+    <div style="font-size:15px;font-weight:600">Aspetto dei fumetti</div>
+    <div class="lb">Si applica a</div>
+    <div class="seg"><button aria-pressed="true">Questo fumetto</button><button aria-pressed="false">Tutti i fumetti</button></div>
+    <div class="lb">Lettura</div>
+    <div class="seg" id="mode"><button data-v="pages" aria-pressed="false">Una pagina alla volta</button><button data-v="stream" aria-pressed="true">Flusso continuo</button></div>
+    <div class="lb">Larghezza delle pagine <span id="value">800 px</span></div>
+    <div class="seg" id="kind"><button data-v="automatic">Automatica</button><button data-v="custom">Su misura</button><button data-v="window">Tutta la finestra</button></div>
+    <input id="slider" type="range" min="400" max="1600" step="20" value="800" aria-label="Larghezza delle pagine" style="width:100%;margin:14px 0 8px">
+    <div style="font-size:12px;color:#5F6368">Su uno schermo più stretto le pagine lo riempiono.</div>
+  </div>
+</div>
+<p style="font-size:13px;color:#5F6368;width:1280px;line-height:1.5">La striscia segue il cursore, e il punto in cima alla finestra resta dov'è. <b>Automatica</b> è la colonna delle note in una libreria, 700 px per un fumetto aperto da fuori o da un catalogo. <b>Ctrl + rotella</b> cambia la stessa larghezza fino a quella della finestra; oltre, ingrandisce. Con <b>una pagina alla volta</b> il comando resta al suo posto, in grigio: la pagina sta già intera nella finestra.</p>
+<script src="comic-page.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const view = $('view'), col = $('col');
+col.innerHTML = Array.from({length: 40}, (_, i) => `<div style="width:100%;aspect-ratio:2/3">${comicPage(i + 1)}</div>`).join('');
+let kind = 'custom', pixels = 800, mode = 'stream', zoom = 1;
+const width = () => {
+  const room = view.clientWidth;
+  return (kind === 'window' ? room : Math.min(room, kind === 'automatic' ? 700 : pixels)) * zoom;
+};
+function draw() {
+  const at = view.scrollTop / Math.max(1, col.offsetHeight);
+  col.style.width = (mode === 'pages' ? view.clientHeight * 2 / 3 : width()) + 'px';
+  view.scrollTop = at * col.offsetHeight;
+  for (const button of $('kind').children) {
+    button.setAttribute('aria-pressed', button.dataset.v === kind);
+    button.disabled = mode === 'pages';
+  }
+  for (const button of $('mode').children) button.setAttribute('aria-pressed', button.dataset.v === mode);
+  $('slider').disabled = mode === 'pages';
+  $('slider').value = kind === 'automatic' ? 700 : kind === 'window' ? 1600 : pixels;
+  $('value').textContent = kind === 'window' ? 'Tutta la finestra' : (kind === 'automatic' ? 700 : Math.round(pixels)) + ' px';
+}
+$('kind').onclick = e => { if (e.target.dataset.v) { kind = e.target.dataset.v; zoom = 1; draw(); } };
+$('mode').onclick = e => { if (e.target.dataset.v) { mode = e.target.dataset.v; draw(); } };
+$('slider').oninput = e => { pixels = +e.target.value; kind = 'custom'; zoom = 1; draw(); };
+view.addEventListener('scroll', () => {
+  $('label').textContent = `Pagina ${Math.min(40, Math.floor(view.scrollTop / (col.offsetWidth * 1.5)) + 1)} di 40`;
+});
+view.addEventListener('wheel', e => {
+  if (!e.ctrlKey || mode === 'pages') return;
+  e.preventDefault();
+  const room = view.clientWidth, target = width() * Math.exp(-e.deltaY / 300);
+  if (target >= room) { kind = 'window'; zoom = Math.min(4, target / room); }
+  else { kind = 'custom'; pixels = Math.max(400, target); zoom = 1; }
+  draw();
+}, {passive: false});
+draw();
+</script>
+</body>
+</html>
