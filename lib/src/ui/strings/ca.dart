@@ -6494,6 +6494,17 @@ final class CatalanStrings extends Strings {
   @override
   String get comicModeStream => 'Flux continu';
   @override
+  String get comicWidthTitle => 'Amplada de les pàgines';
+  @override
+  String get comicWidthAutomatic => 'Automàtica';
+  @override
+  String get comicWidthCustom => 'Personalitzada';
+  @override
+  String get comicWidthWindow => 'Tota la finestra';
+  @override
+  String get comicWidthHint =>
+      'En una pantalla més estreta, les pàgines l’omplen.';
+  @override
   String get comicAxisTitle => 'Les pàgines passen';
   @override
   String get comicAxisHorizontal => 'Horitzontalment';

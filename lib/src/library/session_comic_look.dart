@@ -22,6 +22,15 @@ final class SessionComicLook implements ComicLookSource {
   Future<void> setLook(ComicLook look) =>
       session.librarySettings.setComicLook(look);
 
+  /// The notes' column, where the library keeps its notes to one.
+  @override
+  Future<double?> get automaticWidth async {
+    final settings = session.librarySettings;
+    return await settings.readableLineLength
+        ? await settings.noteColumnWidth
+        : null;
+  }
+
   @override
   Future<List<CustomTheme>> customThemes() =>
       session.appSettings.customThemes();

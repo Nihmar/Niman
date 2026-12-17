@@ -6451,6 +6451,16 @@ final class SlovakStrings extends Strings {
   @override
   String get comicModeStream => 'Súvislý tok';
   @override
+  String get comicWidthTitle => 'Šírka strán';
+  @override
+  String get comicWidthAutomatic => 'Automatická';
+  @override
+  String get comicWidthCustom => 'Vlastná';
+  @override
+  String get comicWidthWindow => 'Celé okno';
+  @override
+  String get comicWidthHint => 'Na užšej obrazovke ju strany vyplnia.';
+  @override
   String get comicAxisTitle => 'Strany sa otáčajú';
   @override
   String get comicAxisHorizontal => 'Vodorovne';

@@ -53,7 +53,7 @@ final class ComicPane extends StatefulWidget {
     this.opener,
     this.name,
     this.launcher = const OsLauncher(),
-    this.column = NoteColumn.off,
+    this.column = const NoteColumn(),
     this.cacheDir = comicCacheDir,
     this.onEditLook,
     this.positions,
@@ -88,7 +88,9 @@ final class ComicPane extends StatefulWidget {
   /// The OS seam behind the button to the system's application.
   final OsLauncher launcher;
 
-  /// The shell's note column, which a comic read as a stream is set in.
+  /// The column a comic read as a stream is set in unless it has a width of
+  /// its own (`ComicWidth`): the shell's note column, and a fresh library's
+  /// where there is no library.
   final NoteColumn column;
 
   /// Where the comic's manifest and, for an archive that is costly to read

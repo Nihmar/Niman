@@ -6534,6 +6534,16 @@ final class PolishStrings extends Strings {
   @override
   String get comicModeStream => 'Ciągły strumień';
   @override
+  String get comicWidthTitle => 'Szerokość stron';
+  @override
+  String get comicWidthAutomatic => 'Automatyczna';
+  @override
+  String get comicWidthCustom => 'Własna';
+  @override
+  String get comicWidthWindow => 'Całe okno';
+  @override
+  String get comicWidthHint => 'Na węższym ekranie strony go wypełniają.';
+  @override
   String get comicAxisTitle => 'Strony zmieniają się';
   @override
   String get comicAxisHorizontal => 'Poziomo';

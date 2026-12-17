@@ -6416,6 +6416,16 @@ final class CzechStrings extends Strings {
   @override
   String get comicModeStream => 'Souvislý proud';
   @override
+  String get comicWidthTitle => 'Šířka stránek';
+  @override
+  String get comicWidthAutomatic => 'Automatická';
+  @override
+  String get comicWidthCustom => 'Vlastní';
+  @override
+  String get comicWidthWindow => 'Celé okno';
+  @override
+  String get comicWidthHint => 'Na užším displeji ho stránky vyplní.';
+  @override
   String get comicAxisTitle => 'Stránky se otáčejí';
   @override
   String get comicAxisHorizontal => 'Vodorovně';

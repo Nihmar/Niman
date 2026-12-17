@@ -6317,6 +6317,17 @@ final class HindiStrings extends Strings {
   @override
   String get comicModeStream => 'लगातार स्ट्रीम';
   @override
+  String get comicWidthTitle => 'पृष्ठों की चौड़ाई';
+  @override
+  String get comicWidthAutomatic => 'स्वचालित';
+  @override
+  String get comicWidthCustom => 'कस्टम';
+  @override
+  String get comicWidthWindow => 'पूरी विंडो';
+  @override
+  String get comicWidthHint =>
+      'इससे संकरी स्क्रीन पर पृष्ठ उसे पूरा भर देते हैं।';
+  @override
   String get comicAxisTitle => 'पृष्ठ पलटना';
   @override
   String get comicAxisHorizontal => 'क्षैतिज';

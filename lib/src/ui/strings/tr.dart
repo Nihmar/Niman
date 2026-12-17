@@ -6324,6 +6324,16 @@ final class TurkishStrings extends Strings {
   @override
   String get comicModeStream => 'Sürekli akış';
   @override
+  String get comicWidthTitle => 'Sayfaların genişliği';
+  @override
+  String get comicWidthAutomatic => 'Otomatik';
+  @override
+  String get comicWidthCustom => 'Özel';
+  @override
+  String get comicWidthWindow => 'Tüm pencere';
+  @override
+  String get comicWidthHint => 'Daha dar bir ekranda sayfalar ekranı doldurur.';
+  @override
   String get comicAxisTitle => 'Sayfalar çevrilir';
   @override
   String get comicAxisHorizontal => 'Yatay';

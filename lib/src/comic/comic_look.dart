@@ -1,7 +1,7 @@
 /// How the library's comics look and read (#1420): their own theme and
 /// brightness, apart from the notes' and the books', the mode, the axis and
-/// the direction they are read in, when two pages share a view, and whether
-/// full screen keeps the clock and the battery in view.
+/// the direction they are read in, when two pages share a view, how wide a
+/// stream is, and whether full screen keeps the clock and the battery in view.
 ///
 /// Device settings of the library, kept per library as the books' look is:
 /// a custom theme lives on the device that made it, and what suits a phone
@@ -10,6 +10,7 @@ library;
 
 import 'package:meta/meta.dart';
 import 'package:niman/src/comic/comic_options.dart';
+import 'package:niman/src/comic/comic_width.dart';
 import 'package:niman/src/core/theme.dart';
 
 /// How the comics look and read.
@@ -26,6 +27,7 @@ final class ComicLook {
     this.direction = ComicDirection.leftToRight,
     this.spreads = ComicSpreads.wide,
     this.coverAlone = true,
+    this.width = ComicWidth.automatic,
     this.showClock = false,
     this.showBattery = false,
   });
@@ -45,6 +47,7 @@ final class ComicLook {
       direction: ComicDirection.fromName(json[directionKey]),
       spreads: ComicSpreads.fromName(json[spreadsKey]),
       coverAlone: json[coverAloneKey] != false,
+      width: ComicWidth.tryJson(json[widthKey]) ?? ComicWidth.automatic,
       showClock: json[showClockKey] == true,
       showBattery: json[showBatteryKey] == true,
     );
@@ -72,6 +75,9 @@ final class ComicLook {
   static const String coverAloneKey = 'comicCoverAlone';
 
   /// See [themeKey].
+  static const String widthKey = 'comicWidth';
+
+  /// See [themeKey].
   static const String showClockKey = 'comicShowClock';
 
   /// See [themeKey].
@@ -86,6 +92,7 @@ final class ComicLook {
     directionKey,
     spreadsKey,
     coverAloneKey,
+    widthKey,
     showClockKey,
     showBatteryKey,
   };
@@ -113,6 +120,9 @@ final class ComicLook {
   /// paired: the pairs then fall as the printed book's do.
   final bool coverAlone;
 
+  /// How wide the pages of a stream are.
+  final ComicWidth width;
+
   /// Whether full screen shows the time of day over the comic: the system
   /// status bar is gone there, and with it the clock.
   final bool showClock;
@@ -134,6 +144,7 @@ final class ComicLook {
     ComicDirection? direction,
     ComicSpreads? spreads,
     bool? coverAlone,
+    ComicWidth? width,
     bool? showClock,
     bool? showBattery,
   }) => ComicLook(
@@ -144,6 +155,7 @@ final class ComicLook {
     direction: direction ?? this.direction,
     spreads: spreads ?? this.spreads,
     coverAlone: coverAlone ?? this.coverAlone,
+    width: width ?? this.width,
     showClock: showClock ?? this.showClock,
     showBattery: showBattery ?? this.showBattery,
   );
@@ -158,6 +170,7 @@ final class ComicLook {
     directionKey: direction.name,
     spreadsKey: spreads.name,
     coverAloneKey: coverAlone,
+    widthKey: width.toJson(),
     showClockKey: showClock,
     showBatteryKey: showBattery,
   };
@@ -172,6 +185,7 @@ final class ComicLook {
       other.direction == direction &&
       other.spreads == spreads &&
       other.coverAlone == coverAlone &&
+      other.width == width &&
       other.showClock == showClock &&
       other.showBattery == showBattery;
 
@@ -184,6 +198,7 @@ final class ComicLook {
     direction,
     spreads,
     coverAlone,
+    width,
     showClock,
     showBattery,
   );

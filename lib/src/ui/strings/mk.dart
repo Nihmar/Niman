@@ -6447,6 +6447,16 @@ final class MacedonianStrings extends Strings {
   @override
   String get comicModeStream => 'Непрекинат тек';
   @override
+  String get comicWidthTitle => 'Ширина на страниците';
+  @override
+  String get comicWidthAutomatic => 'Автоматска';
+  @override
+  String get comicWidthCustom => 'Приспособена';
+  @override
+  String get comicWidthWindow => 'Целиот прозорец';
+  @override
+  String get comicWidthHint => 'На потесен екран страниците го исполнуваат.';
+  @override
   String get comicAxisTitle => 'Страниците се листаат';
   @override
   String get comicAxisHorizontal => 'Хоризонтално';

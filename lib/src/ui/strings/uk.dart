@@ -6503,6 +6503,16 @@ final class UkrainianStrings extends Strings {
   @override
   String get comicModeStream => 'Безперервна стрічка';
   @override
+  String get comicWidthTitle => 'Ширина сторінок';
+  @override
+  String get comicWidthAutomatic => 'Автоматична';
+  @override
+  String get comicWidthCustom => 'Власна';
+  @override
+  String get comicWidthWindow => 'Усе вікно';
+  @override
+  String get comicWidthHint => 'На вужчому екрані сторінки заповнюють його.';
+  @override
   String get comicAxisTitle => 'Сторінки гортаються';
   @override
   String get comicAxisHorizontal => 'Горизонтально';

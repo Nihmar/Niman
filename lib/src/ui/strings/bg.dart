@@ -6430,6 +6430,16 @@ final class BulgarianStrings extends Strings {
   @override
   String get comicModeStream => 'Непрекъснат поток';
   @override
+  String get comicWidthTitle => 'Ширина на страниците';
+  @override
+  String get comicWidthAutomatic => 'Автоматична';
+  @override
+  String get comicWidthCustom => 'По избор';
+  @override
+  String get comicWidthWindow => 'Целият прозорец';
+  @override
+  String get comicWidthHint => 'На по-тесен екран страниците го запълват.';
+  @override
   String get comicAxisTitle => 'Страниците се обръщат';
   @override
   String get comicAxisHorizontal => 'Хоризонтално';

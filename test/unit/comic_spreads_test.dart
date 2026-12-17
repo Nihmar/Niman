@@ -5,6 +5,7 @@ import 'package:niman/src/comic/comic_layout.dart';
 import 'package:niman/src/comic/comic_options.dart';
 import 'package:niman/src/comic/comic_spreads.dart';
 import 'package:niman/src/comic/comic_view.dart';
+import 'package:niman/src/comic/comic_width.dart';
 import 'package:niman/src/comic/picture_size.dart';
 
 void main() {
@@ -19,6 +20,7 @@ void main() {
     direction: direction,
     spreads: spreads,
     coverAlone: coverAlone,
+    width: ComicWidth.automatic,
   );
 
   /// The views as lists of pages, as a test reads them best.

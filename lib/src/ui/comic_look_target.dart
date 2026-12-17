@@ -15,13 +15,15 @@ typedef ComicLookRequest = void Function(Rect? anchor, ComicLookTarget target);
 final class ComicLookTarget {
   /// The comic called [name], for which [choice] was chosen and which says
   /// [hints] of itself ([recognised] is why); [onChoice] keeps a new choice
-  /// and lays the comic out by it at once.
+  /// and lays the comic out by it at once, [onAdjust] only lays it out while
+  /// a slider moves.
   const new({
     required this.name,
     required this.choice,
     required this.hints,
     required this.recognised,
     required this.onChoice,
+    required this.onAdjust,
   });
 
   /// The comic's file name.
@@ -38,4 +40,7 @@ final class ComicLookTarget {
 
   /// Keeps [choice] for the comic.
   final Future<void> Function(ComicChoice choice) onChoice;
+
+  /// Lays the comic out by [choice], which is kept once it rests.
+  final void Function(ComicChoice choice) onAdjust;
 }

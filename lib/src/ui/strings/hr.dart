@@ -6480,6 +6480,16 @@ final class CroatianStrings extends Strings {
   @override
   String get comicModeStream => 'Neprekinut tok';
   @override
+  String get comicWidthTitle => 'Širina stranica';
+  @override
+  String get comicWidthAutomatic => 'Automatski';
+  @override
+  String get comicWidthCustom => 'Prilagođeno';
+  @override
+  String get comicWidthWindow => 'Cijeli prozor';
+  @override
+  String get comicWidthHint => 'Na užem zaslonu stranice ga ispunjavaju.';
+  @override
   String get comicAxisTitle => 'Stranice se okreću';
   @override
   String get comicAxisHorizontal => 'Vodoravno';

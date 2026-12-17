@@ -6438,6 +6438,17 @@ final class GalicianStrings extends Strings {
   @override
   String get comicModeStream => 'Fluxo continuo';
   @override
+  String get comicWidthTitle => 'Ancho das páxinas';
+  @override
+  String get comicWidthAutomatic => 'Automático';
+  @override
+  String get comicWidthCustom => 'Personalizado';
+  @override
+  String get comicWidthWindow => 'Toda a xanela';
+  @override
+  String get comicWidthHint =>
+      'Nunha pantalla máis estreita, as páxinas énchena.';
+  @override
   String get comicAxisTitle => 'As páxinas pasan';
   @override
   String get comicAxisHorizontal => 'Horizontalmente';

@@ -6498,6 +6498,16 @@ final class LithuanianStrings extends Strings {
   @override
   String get comicModeStream => 'Ištisinis srautas';
   @override
+  String get comicWidthTitle => 'Puslapių plotis';
+  @override
+  String get comicWidthAutomatic => 'Automatinis';
+  @override
+  String get comicWidthCustom => 'Pasirinktas';
+  @override
+  String get comicWidthWindow => 'Visas langas';
+  @override
+  String get comicWidthHint => 'Siauresniame ekrane puslapiai jį užpildo.';
+  @override
   String get comicAxisTitle => 'Puslapiai verčiami';
   @override
   String get comicAxisHorizontal => 'Horizontaliai';

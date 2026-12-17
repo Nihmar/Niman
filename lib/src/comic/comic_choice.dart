@@ -7,6 +7,7 @@ library;
 
 import 'package:meta/meta.dart';
 import 'package:niman/src/comic/comic_options.dart';
+import 'package:niman/src/comic/comic_width.dart';
 
 /// The choices made for one comic.
 @immutable
@@ -18,6 +19,7 @@ final class ComicChoice {
     this.direction,
     this.spreads,
     this.coverAlone,
+    this.width,
   });
 
   /// Reads a choice out of [json]. What is missing or cannot be read is not
@@ -32,6 +34,7 @@ final class ComicChoice {
       direction: ComicDirection.tryName(json[directionKey]),
       spreads: ComicSpreads.tryName(json[spreadsKey]),
       coverAlone: coverAlone is bool ? coverAlone : null,
+      width: ComicWidth.tryJson(json[widthKey]),
     );
   }
 
@@ -50,6 +53,9 @@ final class ComicChoice {
   /// See [modeKey].
   static const String coverAloneKey = 'coverAlone';
 
+  /// See [modeKey].
+  static const String widthKey = 'width';
+
   /// Pages or a stream; null for the hint's, then the look's.
   final ComicMode? mode;
 
@@ -65,13 +71,17 @@ final class ComicChoice {
   /// Whether the cover stands alone; null for the look's.
   final bool? coverAlone;
 
+  /// How wide the pages of a stream are; null for the look's.
+  final ComicWidth? width;
+
   /// Whether nothing is chosen.
   bool get isEmpty =>
       mode == null &&
       axis == null &&
       direction == null &&
       spreads == null &&
-      coverAlone == null;
+      coverAlone == null &&
+      width == null;
 
   /// A copy with the given fields chosen; a `clear` flag leaves that one
   /// to the hints and the look again.
@@ -86,12 +96,15 @@ final class ComicChoice {
     bool clearSpreads = false,
     bool? coverAlone,
     bool clearCoverAlone = false,
+    ComicWidth? width,
+    bool clearWidth = false,
   }) => ComicChoice(
     mode: clearMode ? null : mode ?? this.mode,
     axis: clearAxis ? null : axis ?? this.axis,
     direction: clearDirection ? null : direction ?? this.direction,
     spreads: clearSpreads ? null : spreads ?? this.spreads,
     coverAlone: clearCoverAlone ? null : coverAlone ?? this.coverAlone,
+    width: clearWidth ? null : width ?? this.width,
   );
 
   /// The fields chosen, which `fromJson` reads back; empty when none is.
@@ -101,6 +114,7 @@ final class ComicChoice {
     if (direction != null) directionKey: direction!.name,
     if (spreads != null) spreadsKey: spreads!.name,
     if (coverAlone != null) coverAloneKey: coverAlone,
+    if (width != null) widthKey: width!.toJson(),
   };
 
   @override
@@ -110,10 +124,12 @@ final class ComicChoice {
       other.axis == axis &&
       other.direction == direction &&
       other.spreads == spreads &&
-      other.coverAlone == coverAlone;
+      other.coverAlone == coverAlone &&
+      other.width == width;
 
   @override
-  int get hashCode => Object.hash(mode, axis, direction, spreads, coverAlone);
+  int get hashCode =>
+      Object.hash(mode, axis, direction, spreads, coverAlone, width);
 
   @override
   String toString() => 'ComicChoice(${toJson()})';

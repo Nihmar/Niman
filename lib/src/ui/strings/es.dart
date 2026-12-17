@@ -6478,6 +6478,17 @@ final class SpanishStrings extends Strings {
   @override
   String get comicModeStream => 'Flujo continuo';
   @override
+  String get comicWidthTitle => 'Ancho de las páginas';
+  @override
+  String get comicWidthAutomatic => 'Automático';
+  @override
+  String get comicWidthCustom => 'Personalizado';
+  @override
+  String get comicWidthWindow => 'Toda la ventana';
+  @override
+  String get comicWidthHint =>
+      'En una pantalla más estrecha, las páginas la llenan.';
+  @override
   String get comicAxisTitle => 'Las páginas pasan';
   @override
   String get comicAxisHorizontal => 'Horizontalmente';

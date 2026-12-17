@@ -6387,6 +6387,16 @@ final class LatvianStrings extends Strings {
   @override
   String get comicModeStream => 'Nepārtraukta plūsma';
   @override
+  String get comicWidthTitle => 'Lappušu platums';
+  @override
+  String get comicWidthAutomatic => 'Automātisks';
+  @override
+  String get comicWidthCustom => 'Pielāgots';
+  @override
+  String get comicWidthWindow => 'Viss logs';
+  @override
+  String get comicWidthHint => 'Šaurākā ekrānā lappuses to aizpilda.';
+  @override
   String get comicAxisTitle => 'Lappuses šķir';
   @override
   String get comicAxisHorizontal => 'Horizontāli';
