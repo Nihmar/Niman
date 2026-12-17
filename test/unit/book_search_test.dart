@@ -16,6 +16,8 @@ import 'package:niman/src/search/books/book_reader.dart';
 import 'package:niman/src/search/books/book_search.dart';
 import 'package:niman/src/search/books/book_store.dart';
 import 'package:niman/src/search/books/book_texts.dart';
+import 'package:niman/src/search/books/epub_parts.dart';
+import 'package:niman/src/search/books/epub_texts.dart';
 import 'package:niman/src/search/query/query_parser.dart';
 import 'package:niman/src/search/query/query_stems.dart';
 import 'package:niman/src/search/query/search_order.dart';
@@ -242,6 +244,32 @@ void main() {
       expect(firstMarkedWord(place.passage), 'esempio');
     }, skip: pdfium);
 
+    test('the row shows the place the tap opens, in every order, and the '
+        'shorter page does not take it', () async {
+      // Page 2 is the better match (the same word in a shorter page); page 1
+      // is the first in the book.
+      await shelve('Docs/ferrovia.pdf', [
+        ['ferrovia ${'riga ' * 40}'],
+        ['ferrovia'],
+      ]);
+      for (final order in SearchOrder.values) {
+        final hits = await find('ferrovia', order: order);
+        final hit = hits.single;
+        final places = await search.places(hit, parseQuery('ferrovia'));
+        expect(places.first.place, hit.place, reason: order.name);
+        expect(places.map((place) => place.place).toSet(), {
+          'page=1',
+          'page=2',
+        });
+      }
+      // By date and by name the book's first match is the place; by relevance
+      // the best, and the same two are never apart.
+      expect(
+        (await find('ferrovia', order: SearchOrder.name)).single.place,
+        'page=1',
+      );
+    }, skip: pdfium);
+
     test('a file that changed since it was read still opens its row, with no '
         'passage', () async {
       final hit = (await find('autobus')).single;
@@ -295,6 +323,63 @@ void main() {
         expect(place.passage, contains('<mark>viaggio</mark>'));
       },
     );
+  });
+
+  group('the rows of EPUBs', () {
+    test('a book is converted once for all its rows, and not at all for a '
+        'query that was typed over', () async {
+      final file = writeTestEpub(
+        p.join(dir.path, 'rows.epub'),
+        chapters: [
+          (
+            path: 'ch1.xhtml',
+            body: '<h1>One</h1><p>The lighthouse stood alone.</p>',
+          ),
+          (
+            path: 'ch2.xhtml',
+            body: '<h1>Two</h1><p>Another lighthouse, further out.</p>',
+          ),
+        ],
+      );
+      await read(file, 'rows.epub');
+      var converted = 0;
+      final epubs = EpubTexts(
+        convert: (abs, cache) async {
+          converted++;
+          return readEpubPartsHere(abs, cache).parts;
+        },
+      );
+      final counting = BookSearch(
+        db,
+        root: dir.path,
+        stems: () async => QueryStems([StemLanguage.italian]),
+        folders: (_) async => const {},
+        library: () => italian,
+        startPdfium: () async {},
+        cacheDir: () async => p.join(dir.path, 'cache'),
+        epubs: epubs,
+      );
+      final query = parseQuery('lighthouse');
+      final hit = (await counting.search(query)).single;
+      // The rows of letters typed one after the other, all of one book.
+      final rows = await Future.wait([
+        for (var i = 0; i < 4; i++) counting.places(hit, query),
+      ]);
+      expect(converted, 1);
+      for (final places in rows) {
+        expect(places.first.passage, contains('<mark>lighthouse</mark>'));
+      }
+      // Another query for the same, unchanged book: still kept.
+      await counting.places(hit, parseQuery('lighthouse stood'));
+      expect(converted, 1);
+      // A query that is gone never converts: a book not kept, not started.
+      epubs.forget(file.path);
+      expect(await counting.places(hit, query, current: () => false), isEmpty);
+      expect(converted, 1);
+      // And one that is wanted converts again.
+      await counting.places(hit, query);
+      expect(converted, 2);
+    });
   });
 
   group('words of other scripts', () {

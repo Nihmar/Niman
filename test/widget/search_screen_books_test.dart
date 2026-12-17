@@ -233,11 +233,36 @@ void main() {
     expect(books.placeReads, 1);
     await tester.pump();
     expect(books.placeReads, 1, reason: 'a redraw reads nothing');
-    books.change();
+    books.change('Docs/Dune.pdf');
     await tester.pump();
     // The next draw of the row asks again.
     await tester.tap(find.byKey(const Key('search-book-toggle')));
     await tester.pump();
     expect(books.placeReads, 2);
+  });
+
+  testWidgets('a book read again is read again for its row, and no other '
+      'is', (tester) async {
+    books.hits = [_book('Docs/Dune.pdf'), _book('Docs/Emma.pdf')];
+    await type(tester, 'spice');
+    expect(books.placeReads, 2);
+    books.change('Docs/Emma.pdf');
+    await tester.pump();
+    // Drawn again: the row of Emma asks, the row of Dune has its places.
+    await tester.tap(find.byKey(const Key('search-book-toggle')).first);
+    await tester.pump();
+    expect(books.placeReads, 3);
+    expect(books.placesAsked.last, 'Docs/Emma.pdf');
+  });
+
+  testWidgets('the passages of a query that was typed over are asked as not '
+      'wanted', (tester) async {
+    await type(tester, 'spice');
+    final first = books.currents.single;
+    expect(first(), isTrue);
+    await tester.enterText(find.byKey(const Key('search-query')), 'melange');
+    await settle(tester);
+    expect(first(), isFalse, reason: 'the first query is gone');
+    expect(books.currents.last(), isTrue);
   });
 }

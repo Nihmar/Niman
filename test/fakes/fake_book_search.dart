@@ -26,16 +26,20 @@ final class FakeBookSearch implements BookSearchSource {
   /// The text of each query asked, in order, and the order it was asked in.
   final List<(String, SearchOrder)> asked = [];
 
-  /// How many reads of places were started.
+  /// How many reads of places were started, the path of each, and the
+  /// `current` each was given.
   int placeReads = 0;
+  final List<String> placesAsked = [];
+  final List<bool Function()> currents = [];
 
-  final StreamController<void> _changes = StreamController<void>.broadcast();
+  final StreamController<String> _changes =
+      StreamController<String>.broadcast();
 
-  /// Announces that the books' index changed.
-  void change() => _changes.add(null);
+  /// Announces that the book at [path] was read again.
+  void change(String path) => _changes.add(path);
 
   @override
-  Stream<void> get changes => _changes.stream;
+  Stream<String> get changes => _changes.stream;
 
   @override
   Future<List<BookHit>> search(
@@ -52,8 +56,14 @@ final class FakeBookSearch implements BookSearchSource {
   }
 
   @override
-  Future<List<BookPlace>> places(BookHit hit, SearchQuery query) {
+  Future<List<BookPlace>> places(
+    BookHit hit,
+    SearchQuery query, {
+    bool Function()? current,
+  }) {
     placeReads++;
+    placesAsked.add(hit.path);
+    if (current != null) currents.add(current);
     if (placesNever) return Completer<List<BookPlace>>().future;
     return Future.value(
       placesOf[hit.path] ??

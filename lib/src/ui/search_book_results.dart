@@ -30,9 +30,12 @@ final class SearchBookResults extends ChangeNotifier {
   String? _asked;
   int _generation = 0;
   BookSearchSource? _heard;
-  StreamSubscription<void>? _changes;
+  StreamSubscription<String>? _changes;
   final Map<int, Future<List<BookPlace>>> _places = {};
   final Map<int, List<BookPlace>> _loaded = {};
+
+  /// The file of each book asked about, to forget the books that changed.
+  final Map<int, String> _files = {};
   final Set<int> _open = {};
   bool _disposed = false;
 
@@ -91,10 +94,15 @@ final class SearchBookResults extends ChangeNotifier {
     if (identical(_heard, source)) return;
     unawaited(_changes?.cancel());
     _heard = source;
-    _changes = source.changes.listen((_) {
-      // A book was read or changed: what was read of the others is old.
-      _places.clear();
-      _loaded.clear();
+    _changes = source.changes.listen((path) {
+      // A book was read again: what was read of that one is old, and of the
+      // others is not.
+      final ids = {
+        for (final entry in _files.entries)
+          if (entry.value == path) entry.key,
+      };
+      _places.removeWhere((id, _) => ids.contains(id));
+      _loaded.removeWhere((id, _) => ids.contains(id));
     });
   }
 
@@ -106,6 +114,7 @@ final class SearchBookResults extends ChangeNotifier {
   }
 
   void _forget() {
+    _files.clear();
     _places.clear();
     _loaded.clear();
     _open.clear();
@@ -125,7 +134,8 @@ final class SearchBookResults extends ChangeNotifier {
     final cached = _places[hit.id];
     if (cached != null) return cached;
     final generation = _generation;
-    final read = _read(hit).then((places) {
+    _files[hit.id] = hit.path;
+    final read = _read(hit, () => generation == _generation).then((places) {
       // Only what was read for the results on screen is kept.
       if (generation == _generation) _loaded[hit.id] = places;
       return places;
@@ -133,9 +143,10 @@ final class SearchBookResults extends ChangeNotifier {
     return _places[hit.id] = read;
   }
 
-  Future<List<BookPlace>> _read(BookHit hit) async {
+  Future<List<BookPlace>> _read(BookHit hit, bool Function() current) async {
     final source = await this.source();
-    return source == null ? const [] : await source.places(hit, _query);
+    if (source == null) return const [];
+    return await source.places(hit, _query, current: current);
   }
 
   /// Whether the other places of [hit] are open.

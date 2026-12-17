@@ -25,10 +25,12 @@ import 'package:niman/src/search/books/book_reader.dart';
 import 'package:niman/src/search/books/book_search.dart';
 import 'package:niman/src/search/books/book_shelf.dart';
 import 'package:niman/src/search/books/book_store.dart';
+import 'package:niman/src/search/books/epub_texts.dart';
 import 'package:niman/src/search/books/pdf_parts.dart';
 import 'package:niman/src/search/query/folder_index.dart';
 import 'package:niman/src/search/query/query_languages.dart';
 import 'package:niman/src/search/tokens/stem_language.dart';
+import 'package:path/path.dart' as p;
 
 /// What a library gives the books' reading to work with.
 typedef BooksHost = ({
@@ -51,6 +53,7 @@ final class BookReading {
     required this.cacheDir,
     required this.startPdfium,
     this.openSearch = openBookIndexFile,
+    this.settle = const Duration(seconds: 2),
     ValueNotifier<BookCounts?>? progress,
   }) : _progress = progress ?? ValueNotifier(null);
 
@@ -65,6 +68,9 @@ final class BookReading {
 
   /// Starts pdfium.
   final PdfiumStarter startPdfium;
+
+  /// How soon after a change of the index the shelf is compared again.
+  final Duration settle;
 
   /// Opens the search's connection to the books' file (a test fails it).
   final Future<BookIndexDatabase> Function(File file) openSearch;
@@ -84,11 +90,14 @@ final class BookReading {
       // The file first: an open that fails leaves no listener behind.
       final db = await openSearch(reading.file);
       final languages = QueryLanguages(index, host.languages);
-      final changes = StreamController<void>.broadcast();
+      final changes = StreamController<String>.broadcast();
+      final epubs = EpubTexts();
       final heard = host.indexChanges.listen((_) => languages.invalidate());
-      final done = reading.queue.progress;
-      void changed() => changes.add(null);
-      done.addListener(changed);
+      // A book that was read again: only what was kept of it is old.
+      final written = reading.queue.written.listen((path) {
+        epubs.forget(p.join(host.root() ?? '', path));
+        changes.add(path);
+      });
       return BookSearch(
         db,
         root: host.root() ?? '',
@@ -98,8 +107,9 @@ final class BookReading {
         startPdfium: startPdfium,
         cacheDir: cacheDir,
         changes: changes.stream,
+        epubs: epubs,
         onClose: () async {
-          done.removeListener(changed);
+          await written.cancel();
           await heard.cancel();
           await changes.close();
         },
@@ -121,6 +131,10 @@ final class BookReading {
   ValueListenable<BooksSwitch>? _watched;
   StreamSubscription<void>? _changes;
   int _session = 0;
+
+  /// Completes when every change asked of the reading so far has been made:
+  /// a test waits on it instead of on the clock.
+  Future<void> get settled => _chain;
 
   /// A library was opened: the books are read if its switch is on, and are
   /// from now on whenever it is.
@@ -205,6 +219,7 @@ final class BookReading {
       shelf: () => shelfOf(index),
       languages: host.languages,
       root: root,
+      settle: settle,
     );
     void forward() => _progress.value = queue.progress.value;
     queue.progress.addListener(forward);
