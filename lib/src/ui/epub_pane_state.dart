@@ -29,12 +29,11 @@ import 'package:niman/src/ui/epub_chrome.dart';
 import 'package:niman/src/ui/epub_contents.dart';
 import 'package:niman/src/ui/epub_controls.dart';
 import 'package:niman/src/ui/epub_edit/epub_edit_host.dart';
-import 'package:niman/src/ui/epub_find.dart';
-import 'package:niman/src/ui/epub_find_results.dart';
 import 'package:niman/src/ui/epub_gather.dart';
 import 'package:niman/src/ui/epub_line_keeper.dart';
 import 'package:niman/src/ui/epub_links.dart';
 import 'package:niman/src/ui/epub_pane.dart';
+import 'package:niman/src/ui/epub_pane_find.dart';
 import 'package:niman/src/ui/epub_pane_look.dart';
 import 'package:niman/src/ui/epub_places.dart';
 import 'package:niman/src/ui/epub_progress_line.dart';
@@ -47,7 +46,6 @@ import 'package:niman/src/ui/epub_theme.dart';
 import 'package:niman/src/ui/file_marks.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents_pane.dart';
-import 'package:niman/src/ui/reader_find_bar.dart';
 
 /// The pane's state, so a test can ask what it shows.
 final class EpubPaneState extends State<EpubPane> {
@@ -79,12 +77,10 @@ final class EpubPaneState extends State<EpubPane> {
   /// The book read aloud (#1276), where the platform reads aloud.
   EpubReadAloudHost? _aloud;
 
-  /// The find in the book (#1498), and whether its bar is open.
-  EpubFind? _find;
-  bool _finding = false;
-
-  /// The words of the last hit of the library search the bar was opened on.
-  List<String>? _findTaken;
+  /// The find in the book (#1498), and its bar.
+  late final EpubPaneFind _find = EpubPaneFind(
+    view: () => _readKey.currentState,
+  )..addListener(_onFind);
 
   /// The engine books are read aloud with here; null where there is none.
   ReadAloudEngine? get _engine => widget.readAloud ?? ReadAloudEngine.platform;
@@ -246,7 +242,7 @@ final class EpubPaneState extends State<EpubPane> {
       final again =
           anchor != _anchorTaken ||
           widget.reloadToken != oldWidget.reloadToken ||
-          _findAsked;
+          _find.asked(widget.find);
       if (anchor == null || !again || document == null) return;
       // Still being read, the book takes the link when it opens.
       _anchorTaken = anchor;
@@ -254,7 +250,7 @@ final class EpubPaneState extends State<EpubPane> {
       if (place == null) return;
       _reading.flush();
       if (_show(document, place)) _reading.placed(place);
-      _findFromSearch();
+      _find.fromSearch(widget.find);
       return;
     }
     _reading.flush();
@@ -265,7 +261,7 @@ final class EpubPaneState extends State<EpubPane> {
     _contents.load(const []);
     _dropProgress();
     _dropAloud();
-    _dropFind();
+    _find.detach();
     _failed = false;
     unawaited(_open());
   }
@@ -298,7 +294,7 @@ final class EpubPaneState extends State<EpubPane> {
     _contents.dispose();
     _dropProgress();
     _dropAloud();
-    _dropFind();
+    _find.dispose();
     _marks?.dispose();
     _blockMarks.dispose();
     _reading.flush();
@@ -337,12 +333,7 @@ final class EpubPaneState extends State<EpubPane> {
             onSpoken: _spokenAt,
           )..addListener(_onAloud);
         }
-        _dropFind();
-        _find = EpubFind(
-          document: document,
-          topLine: () => _readKey.currentState?.topAnchor?.line,
-          show: (place) => _readKey.currentState?.showAnchor(place),
-        )..addListener(_onFind);
+        _find.attach(document);
       });
       // Once the view is there to be scrolled: the link's place, else
       // where the book was left, else its start.
@@ -358,7 +349,7 @@ final class EpubPaneState extends State<EpubPane> {
         reading.placed(place);
         _kept = false;
         _followProgress();
-        _findFromSearch();
+        _find.fromSearch(widget.find);
       });
     } on Object catch (error) {
       _log.warning('could not read ${widget.path}: $error');
@@ -399,51 +390,6 @@ final class EpubPaneState extends State<EpubPane> {
 
   void _onFind() {
     if (mounted) setState(() {});
-  }
-
-  /// Lets go of the search, and shuts its bar.
-  void _dropFind() {
-    _find
-      ?..removeListener(_onFind)
-      ..dispose();
-    _find = null;
-    _finding = false;
-  }
-
-  void _openFind() {
-    if (_find != null) setState(() => _finding = true);
-  }
-
-  /// Whether a hit of the library search is asked for that was not yet.
-  bool get _findAsked =>
-      widget.find != null && !identical(widget.find, _findTaken);
-
-  /// Opens the find bar on the word a hit of the library search found, once
-  /// the book is at its place: the first hit at or below it is the current
-  /// one (#1510). Once for each hit asked for: a book read again, as after a
-  /// rename, does not open a bar that was closed.
-  void _findFromSearch() {
-    final find = _find;
-    if (!_findAsked || find == null || !mounted) return;
-    _findTaken = widget.find;
-    final word = widget.find!.firstOrNull ?? '';
-    if (word.isEmpty) return;
-    setState(() => _finding = true);
-    find.find(word);
-  }
-
-  /// Shuts the bar, with its hits, and gives the keyboard back to the book.
-  void _closeFind() {
-    _find?.clear();
-    setState(() => _finding = false);
-    _readKey.currentState?.focus();
-  }
-
-  Future<void> _showFindResults() async {
-    final find = _find;
-    if (find == null) return;
-    final hit = await showEpubFindResults(context, find);
-    if (hit != null) find.goTo(hit);
   }
 
   void _onAloud() {
@@ -597,7 +543,7 @@ final class EpubPaneState extends State<EpubPane> {
   Widget _zoomKeys(Widget child) => CallbackShortcuts(
     bindings: {
       ...?_zoom?.bindings,
-      if (_find != null) findInNoteKey(): _openFind,
+      if (_find.ready) findInNoteKey(): _find.open,
     },
     child: child,
   );
@@ -653,7 +599,7 @@ final class EpubPaneState extends State<EpubPane> {
             linkType: widget.linkType,
             title: document?.title,
             onEditLook: widget.onEditLook,
-            onFind: _find == null ? null : _openFind,
+            onFind: _find.ready ? _find.open : null,
             onContents: document == null || document.contents.isEmpty
                 ? null
                 : () => unawaited(_contents.press(this.context)),
@@ -684,13 +630,7 @@ final class EpubPaneState extends State<EpubPane> {
                 ? null
                 : () => _readAloudFrom(_places.topLine() ?? 0),
           ),
-          find: _finding && _find != null
-              ? ReaderFindBar(
-                  source: _find!,
-                  onClose: _closeFind,
-                  onList: () => unawaited(_showFindResults()),
-                )
-              : null,
+          find: _find.bar(context),
           hairline: _progressLine?.call(shape: EpubProgressShape.hairline),
           player: switch (_aloud) {
             final aloud? when aloud.active => aloud.bar(context),
@@ -743,7 +683,7 @@ final class EpubPaneState extends State<EpubPane> {
       marks: [
         ..._blockMarks.of(document, _marks?.marks ?? const []),
         ...?_aloud?.marks,
-        ...?_find?.marks,
+        ..._find.marks,
       ]..sort((a, b) => a.line.compareTo(b.line)),
       onTapMark: (start, end, anchor) =>
           _openMarks(document, start, end, anchor),
