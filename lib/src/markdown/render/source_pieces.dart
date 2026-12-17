@@ -1,10 +1,10 @@
 import 'package:flutter/rendering.dart';
 import 'package:niman/src/core/theme_tokens.dart';
-import 'package:niman/src/editor/highlight_style.dart';
 import 'package:niman/src/editor/highlighting.dart';
 import 'package:niman/src/markdown/block.dart';
 import 'package:niman/src/markdown/edit/caret_spot.dart';
 import 'package:niman/src/markdown/render/live_tables.dart';
+import 'package:niman/src/markdown/render/live_token_style.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/markdown/render/source_line.dart';
 import 'package:niman/src/markdown/render/source_paragraphs.dart';
@@ -89,11 +89,15 @@ final class SourcePieces {
         if (isSourceMarker(token.kind) || line != at.line) return true;
         return token.start < at.runStart || token.end > at.runEnd;
       },
-      styleOf: (token) => nestedTokenStyle(
+      // Measured in the style the lines are drawn in, so a cell is as wide
+      // as what is drawn in it.
+      styleOf: (token) => liveTokenStyle(
         token,
         _syntax() ??
             (_dark() ? SyntaxColors.fallbackDark : SyntaxColors.fallbackLight),
         dark: _dark(),
+        live: true,
+        theme: _theme(),
       ),
       theme: _theme(),
       scaler: _scaler(),
