@@ -30,6 +30,7 @@ final class SourcePieces {
     required this._dark,
     required this._theme,
     required this._scaler,
+    required this._ambient,
     required this._widthOf,
   });
 
@@ -62,6 +63,9 @@ final class SourcePieces {
 
   /// The text scaler of the last frame that laid the note out.
   final TextScaler Function() _scaler;
+
+  /// The text style the last frame drew the lines under.
+  final TextStyle Function() _ambient;
 
   /// The width a line is drawn at.
   final double Function(int line) _widthOf;
@@ -100,6 +104,7 @@ final class SourcePieces {
         theme: _theme(),
       ),
       theme: _theme(),
+      ambient: _ambient(),
       scaler: _scaler(),
       // A table in a side-by-side column is fitted to the column (#729).
       budget: _widthOf(index),

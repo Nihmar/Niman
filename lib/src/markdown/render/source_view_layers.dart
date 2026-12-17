@@ -34,6 +34,7 @@ final class SourceViewLayers {
     final controls = editor.controls;
     layout.metrics.syntax = editor.look.syntax ?? SyntaxColors.of(context);
     layout.metrics.scaler = MediaQuery.textScalerOf(context);
+    layout.metrics.ambient = DefaultTextStyle.of(context).style;
     // The touch selection draws above everything, handles and toolbar alike,
     // and follows the note as it scrolls; the desktop's menu stays where the
     // click was.

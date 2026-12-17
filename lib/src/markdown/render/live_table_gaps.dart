@@ -153,10 +153,13 @@ abstract final class LiveTableGaps {
   }
 
   /// How wide one character of a gap is before its spacing: a hundredth of
-  /// its size.
-  static double tinyAdvance(TextScaler scaler) {
+  /// its size, in the face [base] the row is drawn in.
+  static double tinyAdvance(TextStyle base, TextScaler scaler) {
     final painter = TextPainter(
-      text: TextSpan(text: 'xxxxxxxxxx', style: LiveTables.gapStyle(0)),
+      text: TextSpan(
+        text: 'xxxxxxxxxx',
+        style: base.merge(LiveTables.gapStyle(0)),
+      ),
       textDirection: TextDirection.ltr,
       textScaler: scaler,
     )..layout();

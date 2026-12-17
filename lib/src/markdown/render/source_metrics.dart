@@ -58,6 +58,10 @@ final class SourceMetrics {
   /// The syntax colours of the last frame, as [scaler] is its scaler.
   SyntaxColors? syntax;
 
+  /// The text style the last frame drew the lines under, as [scaler] is its
+  /// scaler: a line's style is laid over it, so a table is measured in it.
+  TextStyle ambient = const TextStyle();
+
   ({int digits, TextStyle style, TextScaler scaler, double width})? _digits;
 
   /// An em of the note's text, as drawn: what a column's minimum and the

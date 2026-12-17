@@ -1,21 +1,25 @@
-// A table's cells are measured in the style they are drawn in (#1497): inline
-// code is monospace in `live`, so a cell with much of it is as wide as the
-// monospace face makes it, and what is drawn in a column stays inside it.
+// A table's cells are measured in the style they are drawn in: inline code is
+// monospace in `live` (#1497), and every line is drawn under the ambient text
+// style, whose letter spacing the Material theme sets. What is drawn in a
+// column stays inside it, with code in the cell or without.
 //
-// The test font gives every glyph the same width, so the proportional and
-// the monospace face measure alike. The note's face is Roboto, loaded from
-// the Flutter cache, and the code's is the test font, a good deal wider.
+// The test font gives every glyph the same width, so the faces are loaded
+// from the Flutter cache: a narrow one for the note and a heavy, wider one for
+// the code. The app's own theme is the ambient one.
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/core/app_theme.dart';
+import 'package:niman/src/core/theme.dart';
 import 'package:niman/src/markdown/render/live_table_grid.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/markdown/render/source_view.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/markdown/surface.dart';
+import 'package:niman/src/ui/theme/palettes.dart';
 import 'package:path/path.dart' as p;
 
 const String _cell =
@@ -26,6 +30,13 @@ const String _note =
     '| Package | Decision | Notes |\n'
     '|---|---|---|\n'
     '| editor | keep | $_cell |\n';
+
+/// The same table with no code in its cells.
+const String _prose =
+    '| Package | Decision | Notes |\n'
+    '|---|---|---|\n'
+    '| editor | keep | one set of editing parts, written by us, and kept on '
+    'the one list of everything we own and ship |\n';
 
 /// The note's face, and the code's: a narrow face, and a heavy one a good
 /// deal wider, so a cell measured in the first and drawn in the second spills.
@@ -74,24 +85,35 @@ MarkdownTheme _theme({String? code}) {
   );
 }
 
-Future<void> _pump(WidgetTester tester, MarkdownTheme theme) async {
+/// Pumps [note] in `live` under the app's own theme, whose text style is the
+/// ambient one; [spacing] lays another letter spacing over it.
+Future<void> _pump(
+  WidgetTester tester,
+  MarkdownTheme theme, {
+  String note = _note,
+  double? spacing,
+}) async {
   tester.view.physicalSize = const Size(380, 800);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
+  Widget surface = MarkdownSurface(
+    buffer: SourceBuffer.fromText(note),
+    mode: MarkdownSurfaceMode.live,
+    theme: theme,
+  );
+  if (spacing != null) {
+    surface = DefaultTextStyle.merge(
+      style: TextStyle(letterSpacing: spacing),
+      child: surface,
+    );
+  }
   await tester.pumpWidget(
     MaterialApp(
-      home: Scaffold(
-        // The material text style has a letter spacing the cells are not
-        // measured with; a table is checked against its own faces here.
-        body: DefaultTextStyle(
-          style: const TextStyle(letterSpacing: 0),
-          child: MarkdownSurface(
-            buffer: SourceBuffer.fromText(_note),
-            mode: MarkdownSurfaceMode.live,
-            theme: theme,
-          ),
-        ),
+      theme: buildAppTheme(
+        const BuiltinAppTheme(AppPalette.niman),
+        Brightness.light,
       ),
+      home: Scaffold(body: surface),
     ),
   );
   await tester.pump();
@@ -134,6 +156,26 @@ List<(String, double, double)> _pieces(WidgetTester tester, EdgeInsets pad) {
   return out;
 }
 
+/// Where the last row's cells break: what the faces' widths move, the columns
+/// being the pane's.
+List<int> _breaks(WidgetTester tester) => [
+  for (final line
+      in (tester
+                  .widgetList<CustomPaint>(
+                    find.byWidgetPredicate(
+                      (widget) =>
+                          widget is CustomPaint &&
+                          widget.painter is LiveTableGridPainter,
+                    ),
+                  )
+                  .last
+                  .painter!
+              as LiveTableGridPainter)
+          .row
+          .wrapped)
+    for (final piece in line.pieces) piece.end,
+];
+
 void main() {
   setUpAll(() async {
     final root = Platform.environment['FLUTTER_ROOT'] ?? '';
@@ -157,6 +199,19 @@ void main() {
     }
   });
 
+  void expectInside(WidgetTester tester) {
+    for (final (text, width, room) in _pieces(
+      tester,
+      const EdgeInsets.all(4),
+    )) {
+      expect(
+        width,
+        lessThanOrEqualTo(room + 0.5),
+        reason: '"$text" is $width wide in a column with room for $room',
+      );
+    }
+  }
+
   testWidgets('what is drawn in a column of a fitted table is no wider than '
       'the column, inline code included', (tester) async {
     await _pump(tester, _theme());
@@ -166,41 +221,37 @@ void main() {
       contains('flutter_highlight'),
       reason: 'the cell with the code is drawn',
     );
-    for (final (text, width, room) in pieces) {
-      expect(
-        width,
-        lessThanOrEqualTo(room + 0.5),
-        reason: '"$text" is $width wide in a column with room for $room',
-      );
-    }
+    expectInside(tester);
+  });
+
+  testWidgets('the same with no code in the cells', (tester) async {
+    await _pump(tester, _theme(), note: _prose);
+    expect(
+      _pieces(tester, const EdgeInsets.all(4)).map((piece) => piece.$1).join(),
+      contains('everything'),
+      reason: 'the cell is drawn',
+    );
+    expectInside(tester);
+  });
+
+  testWidgets('a change of the ambient text style measures the rows again', (
+    tester,
+  ) async {
+    await _pump(tester, _theme(), note: _prose, spacing: 0);
+    final tight = _breaks(tester);
+    expectInside(tester);
+    await _pump(tester, _theme(), note: _prose, spacing: 3);
+    expect(_breaks(tester), isNot(tight));
+    expectInside(tester);
   });
 
   testWidgets('the columns follow the code face: a theme with another one '
       'measures the cell again', (tester) async {
     await _pump(tester, _theme());
-    // Where the last row's cells break: what the code face's width moves,
-    // the columns being the pane's.
-    List<int> breaks() => [
-      for (final line
-          in (tester
-                      .widgetList<CustomPaint>(
-                        find.byWidgetPredicate(
-                          (widget) =>
-                              widget is CustomPaint &&
-                              widget.painter is LiveTableGridPainter,
-                        ),
-                      )
-                      .last
-                      .painter!
-                  as LiveTableGridPainter)
-              .row
-              .wrapped)
-        for (final piece in line.pieces) piece.end,
-    ];
-    final heavy = breaks();
+    final heavy = _breaks(tester);
     await _pump(tester, _theme(code: _noteFace));
     expect(
-      breaks(),
+      _breaks(tester),
       isNot(heavy),
       reason: 'the cell was measured again with the code face of the new theme',
     );

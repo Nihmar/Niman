@@ -59,6 +59,7 @@ final class LiveTables {
   SourceBuffer? _buffer;
   int _revision = -1;
   MarkdownTheme? _theme;
+  TextStyle? _ambient;
   TextScaler? _scaler;
   Object? _tokensFrom;
 
@@ -104,6 +105,11 @@ final class LiveTables {
   /// that row again — and the row it left — and keeps the rest of the table's
   /// work (#494).
   ///
+  /// [ambient] is the text style the lines are drawn under
+  /// (`DefaultTextStyle`): a letter spacing, a font or a feature it brings
+  /// moves every advance, so the cells are measured and wrapped in it, and a
+  /// change of it measures the rows again.
+  ///
   /// [tokensFrom] is whatever [tokensOf] reads its answers from — the view's
   /// tokenizer: the colours of a long note land after its first frame, and a
   /// row measured before then was measured as plain text. When it changes the
@@ -117,6 +123,7 @@ final class LiveTables {
     required bool Function(int line, Token token) hidden,
     required TextStyle? Function(Token token) styleOf,
     required MarkdownTheme theme,
+    required TextStyle ambient,
     required TextScaler scaler,
     required double budget,
     Object? reveal,
@@ -129,6 +136,7 @@ final class LiveTables {
     final same =
         identical(buffer, _buffer) &&
         theme == _theme &&
+        ambient == _ambient &&
         scaler == _scaler &&
         tokensFrom == _tokensFrom;
     if (!same || buffer.revision != _revision) {
@@ -140,11 +148,18 @@ final class LiveTables {
       _buffer = buffer;
       _revision = buffer.revision;
       _theme = theme;
+      _ambient = ambient;
       _scaler = scaler;
       _tokensFrom = tokensFrom;
     }
     final at = line - block.startLine;
     if (at < 0 || at >= block.endLine - block.startLine) return null;
+    // The rows are set in the styles the lines are drawn in: a `Text` lays
+    // its own style over the ambient one, so that is what is measured.
+    final faces = (
+      header: ambient.merge(theme.tableHeader),
+      cell: ambient.merge(theme.tableCell),
+    );
     final table = _tables.putIfAbsent(
       block.startLine,
       () => LiveTableState(block),
@@ -155,7 +170,7 @@ final class LiveTables {
       tokensOf,
       hidden,
       styleOf,
-      theme,
+      faces,
       scaler,
       reveal,
       revealLine,
@@ -171,6 +186,7 @@ final class LiveTables {
           hidden,
           styleOf,
           theme,
+          faces,
           scaler,
           budget,
         )
@@ -189,7 +205,7 @@ final class LiveTables {
     List<Token> Function(int line) tokensOf,
     bool Function(int line, Token token) hidden,
     TextStyle? Function(Token token) styleOf,
-    MarkdownTheme theme,
+    LiveTableFaces faces,
     TextScaler scaler,
     Object? reveal,
     int? revealLine,
@@ -210,7 +226,7 @@ final class LiveTables {
         tokensOf,
         hidden,
         styleOf,
-        theme,
+        faces,
         scaler,
         shown,
         reveal,
@@ -227,7 +243,7 @@ final class LiveTables {
           tokensOf,
           hidden,
           styleOf,
-          theme,
+          faces,
           scaler,
         );
       }
@@ -240,7 +256,7 @@ final class LiveTables {
           tokensOf,
           hidden,
           styleOf,
-          theme,
+          faces,
           scaler,
         );
       }
@@ -260,7 +276,7 @@ final class LiveTables {
     List<Token> Function(int line) tokensOf,
     bool Function(int line, Token token) hidden,
     TextStyle? Function(Token token) styleOf,
-    MarkdownTheme theme,
+    LiveTableFaces faces,
     TextScaler scaler,
     int? shown,
     Object? reveal,
@@ -279,7 +295,7 @@ final class LiveTables {
           tokensOf,
           hidden,
           styleOf,
-          theme,
+          faces,
           scaler,
         ),
     ];
@@ -299,7 +315,7 @@ final class LiveTables {
     List<Token> Function(int line) tokensOf,
     bool Function(int line, Token token) hidden,
     TextStyle? Function(Token token) styleOf,
-    MarkdownTheme theme,
+    LiveTableFaces faces,
     TextScaler scaler,
   ) {
     table.touched.add(row);
@@ -311,7 +327,7 @@ final class LiveTables {
       tokensOf,
       hidden,
       styleOf,
-      theme,
+      faces,
       scaler,
     );
   }
@@ -327,7 +343,7 @@ final class LiveTables {
     List<Token> Function(int line) tokensOf,
     bool Function(int line, Token token) hidden,
     TextStyle? Function(Token token) styleOf,
-    MarkdownTheme theme,
+    LiveTableFaces faces,
     TextScaler scaler,
   ) {
     final key = (row == 0, text);
@@ -347,7 +363,7 @@ final class LiveTables {
         tokensOf,
         hidden,
         styleOf,
-        theme,
+        faces,
         scaler,
       ),
       delimiter: delimiter,
@@ -365,11 +381,11 @@ final class LiveTables {
     List<Token> Function(int line) tokensOf,
     bool Function(int line, Token token) hidden,
     TextStyle? Function(Token token) styleOf,
-    MarkdownTheme theme,
+    LiveTableFaces faces,
     TextScaler scaler,
   ) {
     final line = block.startLine + row;
-    final style = row == 0 ? theme.tableHeader : theme.tableCell;
+    final style = row == 0 ? faces.header : faces.cell;
     return <LiveTableMeasured>[
       for (final (start, end) in cells)
         LiveTableSpans.measure(

@@ -118,6 +118,7 @@ final class SourceEditorLayout {
     dark: () => editor.look.dark,
     theme: () => editor.look.theme,
     scaler: () => metrics.scaler,
+    ambient: () => metrics.ambient,
     widthOf: _widthOf,
   );
 

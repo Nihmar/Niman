@@ -28,6 +28,31 @@ void main() {
     expect(widths.widget, isFalse);
   });
 
+  testWidgets('a cell is measured under the ambient style it is drawn in', (
+    tester,
+  ) async {
+    // A `Text` lays its span over the `DefaultTextStyle`, whose letter
+    // spacing moves every glyph: the read view's table measures as it draws.
+    const span = TextSpan(text: 'ab cdef gh', style: _ten);
+    final widths = measureTableCell(
+      span,
+      TextScaler.noScaling,
+      ambient: const TextStyle(letterSpacing: 2),
+    );
+    expect(widths.natural, _px(120));
+    expect(widths.least, _px(48));
+    // The span's own style wins over the ambient one.
+    final own = measureTableCell(
+      const TextSpan(
+        text: 'ab cdef gh',
+        style: TextStyle(fontFamily: 'Ahem', fontSize: 10, letterSpacing: 0),
+      ),
+      TextScaler.noScaling,
+      ambient: const TextStyle(letterSpacing: 2),
+    );
+    expect(own.natural, _px(100));
+  });
+
   testWidgets('a styled word is measured in its style', (tester) async {
     // "ab" is set at twice the size: a floor measured from the plain text in
     // the base style read 20, and the word broke in the middle.
