@@ -14,6 +14,7 @@ import 'package:niman/src/ui/epub_bar.dart';
 import 'package:niman/src/ui/epub_progress_line.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/place_link_button.dart';
+import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/row_group_divider.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
@@ -125,6 +126,20 @@ void main() {
       tester.widget<ListTile>(find.byKey(Key('epub-book-$entry'))).enabled;
 
   group('a narrow pane', () {
+    testWidgets('lays out in the least a text keeps beside the panel', (
+      tester,
+    ) async {
+      await pump(tester, width: ReaderContents.minTextWidth);
+      expect(tester.takeException(), isNull);
+      final row = tester.getRect(find.byType(EpubBar));
+      expect(row.width, ReaderContents.minTextWidth);
+      for (final button in find.byType(IconButton).evaluate()) {
+        final at = tester.getRect(find.byWidget(button.widget));
+        expect(at.left, greaterThanOrEqualTo(row.left));
+        expect(at.right, lessThanOrEqualTo(row.right));
+      }
+    });
+
     testWidgets('one row: contents, progress, full screen, more', (
       tester,
     ) async {

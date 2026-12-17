@@ -12,6 +12,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents_sheet.dart';
 import 'package:niman/src/ui/reader_contents/reader_pages.dart';
@@ -138,17 +139,35 @@ final class ReaderContents extends ChangeNotifier {
 
   /// Takes the contents of the file now read, [at] being the entry read;
   /// empty while there are none. The pane, which builds itself anew with the
-  /// file, is not told.
+  /// file, is not told; whoever else listens is, once the frame is done.
   void load(List<ReaderContentsEntry> entries, {int at = -1}) {
     _entries = entries;
     if (_asked == ReaderPanelPart.contents) _over = false;
     current.value = at;
+    _announce();
   }
 
   /// Takes the pages of the file now read; null while it has none.
   void loadPages(ReaderPages? pages) {
     _pages = pages;
     if (_asked == ReaderPanelPart.pages) _over = false;
+    _announce();
+  }
+
+  bool _announcing = false;
+  bool _disposed = false;
+
+  /// Tells the listeners that there is, or is not, something to show, after
+  /// the frame: it is taken while a widget is being built.
+  void _announce() {
+    if (_announcing) return;
+    _announcing = true;
+    SchedulerBinding.instance
+      ..addPostFrameCallback((_) {
+        _announcing = false;
+        if (!_disposed) notifyListeners();
+      })
+      ..ensureVisualUpdate();
   }
 
   /// The pane is laid out [across] wide, on a [phone] or not: called as it
@@ -260,6 +279,7 @@ final class ReaderContents extends ChangeNotifier {
 
   @override
   void dispose() {
+    _disposed = true;
     _entries = const [];
     _pages = null;
     current.dispose();

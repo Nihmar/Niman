@@ -476,6 +476,35 @@ The code is in `lib/src/ui/reader_contents/`, and knows neither format:
   only when that row has left the view, and never under a pointer: what the
   reading did meanwhile is followed once the pointer has left.
 
+- `reader_column.dart`, `reader_column_panel.dart` — the right column of the
+  notes' window, which the panel shares with the side panel (decided
+  2026-12-17, [the design](../design/reader-contents/README.md)). `ReaderColumn`
+  belongs to the shell's `ShellDock`, and `ShellWideLayout` binds what only it
+  knows: whether a panel can take the column (wide, one pane, no Zen, no book
+  over the shell, nothing laid over the deck), the width the panes would have
+  with the column free (`across`), and the path of the file on stage. A
+  reader's `ReaderContentsScope` claims the column for its file
+  (`ReaderColumnFile`, put around each attachment tab by `ShellDetailPane`),
+  and `held` answers the last claim of the file on stage whose panel is
+  beside the text. `ShellDock.shown` and `on` are false while one is held, so
+  the title bar's tab row, the divider and the dock follow it, `toggleOpen`
+  and `showPanel` put the panel away first, and `ShellWideBody` draws
+  `ReaderColumnPanel` — the panel on an `Island` — where the dock would be.
+  The pane's own `ReaderContentsHost` then draws no panel beside the text, and
+  still draws the one over it. The editor's scope, nested in the book's, is a
+  later claim of the same file, so it holds the column over the book it hides.
+  Nothing below the shell is told in a build: a claim made or let go of, and
+  contents loaded, are announced after the frame.
+  **What decides the room** is `across`, from the window alone (its width, less
+  where the panes start and the two gaps), and `held` fits the panel to it
+  before answering; the reader's own layout uses the same number when the
+  column is enabled. The pane's width as laid out is never read: it is wider
+  once the dock gives way, so a decision made from it would flip the dock and
+  the panel at each frame near the threshold. `test/widget/shell_reader_column_test.dart`
+  sweeps the window's width across each threshold, up and down, with the dock
+  open or shut, and asks that the next frames change nothing and that the
+  same width is the same screen however it was reached.
+
 A book gives it `epubContents` (`epub_contents.dart`: the share of the
 characters before each entry) and follows `EpubProgressHere.entry`; the width
 the panel takes or gives back goes through `EpubLineKeeper.keep`, so the line
@@ -489,8 +518,9 @@ the chapter before's. `ReadJumps.topAnchor` counts a line within the half
 pixel a move lands in as the one at the top, for the same reason.
 
 Tests: `test/unit/reader_contents_place_test.dart`,
-`test/widget/reader_contents_test.dart`, `test/widget/epub_contents_test.dart`,
-`test/widget/pdf_contents_test.dart`.
+`test/widget/reader_contents_test.dart`, `test/widget/reader_pages_panel_test.dart`,
+`test/widget/reader_column_test.dart`, `test/widget/shell_reader_column_test.dart`,
+`test/widget/epub_contents_test.dart`, `test/widget/pdf_contents_test.dart`.
 
 ## The book's row and its controls
 

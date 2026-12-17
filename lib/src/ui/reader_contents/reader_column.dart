@@ -1,0 +1,181 @@
+/// The right column of the notes' window, where a reader's panel stands in
+/// the side panel's place: one column at a time, whichever was asked for last.
+///
+/// The shell owns the column and says what it needs to know: whether the
+/// window is one where a reader's panel can take it (one pane, no full
+/// screen, no Zen), how wide the pane would be with the column free, and
+/// which file is on stage. A reader's pane claims the column for its file;
+/// the claim that is on stage and has its panel beside the text is what
+/// `held` answers, and the side panel stays out of the way while there is one.
+///
+/// What decides whether the panel fits is the window, never the pane as it
+/// is laid out. The pane is wider once the side panel gives way, and a
+/// number read from it would change with the answer it was asked for.
+library;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:niman/src/ui/reader_contents/reader_contents.dart';
+
+/// One reader's hold on the column.
+final class ReaderColumnClaim {
+  /// A claim of the file at [path] for [contents], on a [phone] or not.
+  new({
+    required this.contents,
+    required this.path,
+    required this.phone,
+    required this.look,
+  });
+
+  /// The reader's panel.
+  final ReaderContents contents;
+
+  /// The file the panel is for.
+  final String path;
+
+  /// Whether the device is a phone, which has no panel beside the text.
+  bool phone;
+
+  /// The panel's look.
+  ThemeData look;
+}
+
+/// The column, as the shell and the readers see it.
+final class ReaderColumn extends ChangeNotifier {
+  /// A column that holds nothing, and is not enabled until [bind]ed.
+  new();
+
+  bool Function() _enabled = _never;
+  double Function() _across = _nothing;
+  String? Function() _active = _none;
+  final List<ReaderColumnClaim> _claims = [];
+  bool _announcing = false;
+  bool _disposed = false;
+
+  static bool _never() => false;
+  static double _nothing() => 0;
+  static String? _none() => null;
+
+  /// Tells it what only the shell knows: whether a panel can take the
+  /// column ([enabled]), how wide the pane is with the column free
+  /// ([across]), and the path of the file on stage ([active]).
+  void bind({
+    required bool Function() enabled,
+    required double Function() across,
+    required String? Function() active,
+  }) {
+    _enabled = enabled;
+    _across = across;
+    _active = active;
+  }
+
+  /// Whether a panel can take the column now.
+  bool get enabled => _enabled();
+
+  /// How wide the pane is with the column free: what the room beside the
+  /// text is judged by.
+  double get across => _across();
+
+  /// Claims the column for [contents], the panel of the file at [path].
+  ReaderColumnClaim claim(
+    ReaderContents contents, {
+    required String path,
+    required bool phone,
+    required ThemeData look,
+  }) {
+    final claim = ReaderColumnClaim(
+      contents: contents,
+      path: path,
+      phone: phone,
+      look: look,
+    );
+    contents.addListener(notifyListeners);
+    _claims.add(claim);
+    changedLater();
+    return claim;
+  }
+
+  /// Lets go of [claim].
+  void release(ReaderColumnClaim claim) {
+    claim.contents.removeListener(notifyListeners);
+    _claims.remove(claim);
+    changedLater();
+  }
+
+  /// The claim whose panel stands in the column: the last of the file on
+  /// stage, when it has its panel beside the text. Null when there is none,
+  /// and then the side panel has the column.
+  ///
+  /// The panel is fitted to the column's width first, so that this and the
+  /// reader's own pane answer from the one number.
+  ReaderColumnClaim? get held {
+    if (!enabled) return null;
+    final active = _active();
+    if (active == null) return null;
+    for (final claim in _claims.reversed) {
+      if (claim.path != active) continue;
+      claim.contents.fit(across, phone: claim.phone);
+      return claim.contents.beside ? claim : null;
+    }
+    return null;
+  }
+
+  /// Puts the panel away, when one holds the column.
+  void closePanel() => held?.contents.close();
+
+  /// Something changed that a build or an unmount did: the shell is told
+  /// once the frame is done, as it cannot be while it is being built.
+  void changedLater() {
+    if (_announcing) return;
+    _announcing = true;
+    SchedulerBinding.instance
+      ..addPostFrameCallback((_) {
+        _announcing = false;
+        if (!_disposed) notifyListeners();
+      })
+      ..ensureVisualUpdate();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    for (final claim in _claims) {
+      claim.contents.removeListener(notifyListeners);
+    }
+    _claims.clear();
+    super.dispose();
+  }
+}
+
+/// The column, for the readers in the panes below.
+final class ReaderColumnScope extends InheritedWidget {
+  /// Gives [column] to [child].
+  const new({required this.column, required super.child, super.key});
+
+  /// The column.
+  final ReaderColumn column;
+
+  /// The column at [context]; null where no shell has one.
+  static ReaderColumn? maybeOf(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<ReaderColumnScope>()?.column;
+
+  @override
+  bool updateShouldNotify(ReaderColumnScope oldWidget) =>
+      !identical(column, oldWidget.column);
+}
+
+/// The file a tab shows, for the reader in it.
+final class ReaderColumnFile extends InheritedWidget {
+  /// Says [path] is what [child] reads.
+  const new({required this.path, required super.child, super.key});
+
+  /// The file's absolute path.
+  final String path;
+
+  /// The path of the file read at [context]; null outside a tab.
+  static String? maybeOf(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<ReaderColumnFile>()?.path;
+
+  @override
+  bool updateShouldNotify(ReaderColumnFile oldWidget) => path != oldWidget.path;
+}

@@ -8,6 +8,7 @@ import 'package:niman/src/ui/hidden_slot.dart';
 import 'package:niman/src/ui/island.dart';
 import 'package:niman/src/ui/kinds/flashcards/review_tab.dart';
 import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/resize_divider.dart';
 import 'package:niman/src/ui/shell_compare_tab.dart';
 import 'package:niman/src/ui/shell_dock.dart';
@@ -26,6 +27,7 @@ import 'package:niman/src/ui/shell_zen.dart';
 import 'package:niman/src/ui/tab_body_stack.dart';
 import 'package:niman/src/ui/tree_shape.dart';
 import 'package:niman/src/workspace/workspace.dart';
+import 'package:path/path.dart' as p;
 
 /// The wide window's layout (#1256): its kept-alive slots, the tabs'
 /// place in the title bar, the dividers and the widths they leave the
@@ -50,7 +52,9 @@ final class ShellWideLayout {
     required this.tabRows,
     required this.wide,
     required this.context,
-  });
+  }) {
+    _bindReaderColumn();
+  }
 
   /// Where the shell is: the tab on screen.
   final ShellNavigationState nav;
@@ -99,6 +103,38 @@ final class ShellWideLayout {
 
   /// Where the window is measured.
   final BuildContext Function() context;
+
+  /// Tells the column a reader's panel takes in the dock's place what only
+  /// this layout knows. A panel can take it in a window of one pane, with no
+  /// Zen and no book over the shell, and nothing laid over the deck; the
+  /// room it has is judged by the pane's width with the column free, from the
+  /// window alone, so that the pane growing as the dock gives way does not
+  /// change the answer.
+  void _bindReaderColumn() {
+    dock.column.bind(
+      enabled: () {
+        final screen = immersive.fullScreen.value;
+        return wide() &&
+            !workspace.value.isSplit &&
+            !immersive.inZen &&
+            (screen == null || screen.inPlace) &&
+            !tabs.contentTabShows &&
+            !compare.shows &&
+            !reviewTab.shows;
+      },
+      across: () =>
+          MediaQuery.sizeOf(context()).width -
+          tabsStart -
+          Island.gap -
+          ResizeDivider.width,
+      active: () {
+        final root = dock.controller.root;
+        final path = workspace.value.activePath;
+        return root == null || path == null ? null : p.join(root, path);
+      },
+    );
+    immersive.fullScreen.addListener(dock.column.changedLater);
+  }
 
   /// The wide layout's tab slots: the tree + detail split for Files (and
   /// for an open quick note, which lives in the detail pane — its tab
@@ -201,12 +237,19 @@ final class ShellWideLayout {
   Widget tabsRow(Widget dragArea) {
     // The panes end where the dock begins, when it shows (#175), and
     // short of the window's edge by the base around the islands.
-    final docked = dock.shown ? dockWidth + ResizeDivider.width : 0;
+    final docked = _rightColumn;
     return tabRows.row(
       dragArea,
       panesWidth:
           MediaQuery.sizeOf(context()).width - tabsStart - docked - Island.gap,
     );
+  }
+
+  /// The room the right column takes: the dock's, or a reader's panel's in
+  /// its place, and the gap before it.
+  double get _rightColumn {
+    if (dock.shown) return dockWidth + ResizeDivider.width;
+    return dock.displaced ? ReaderContents.width + ResizeDivider.width : 0;
   }
 
   /// Where the tabs start in the title bar: the panes' island's left
@@ -277,7 +320,7 @@ final class ShellWideLayout {
   /// the deck where it has not, as the compare tab opens.
   void placeReview() {
     final w = workspace.value;
-    final docked = dock.shown ? dockWidth + ResizeDivider.width : 0;
+    final docked = _rightColumn;
     final panes =
         MediaQuery.sizeOf(context()).width - tabsStart - docked - Island.gap;
     if (w.isSplit) {

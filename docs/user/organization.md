@@ -872,9 +872,20 @@ library.
   how far into the book, or the page of a PDF. The button, or the panel's close
   button, puts it away; the next book you open has it as you left it, until
   Niman is closed.
-- It is the reader's own panel, not the [side panel](editing.md) of the notes:
-  it is there in full screen, for a book opened from outside any library, and
-  in each pane of a split window, every book with its own.
+- It is the reader's own panel, not the [side panel](editing.md) of the notes,
+  but it stands in the same column. On a wide window with one pane, a panel
+  beside the text is an **island of its own** at the right, as high as the
+  window and with the same gap and corners as the side panel, which is not
+  shown while it is: the book's island, with its row, is the one beside it.
+  Closing the panel, or opening another kind of file in the pane, brings the
+  side panel back as you left it; asking for the side panel (its button,
+  `Ctrl+Shift+B`, or a command that opens one of its panes) puts the reader's
+  panel away instead. The last one asked for is the one shown, and the side
+  panel's button reads as off while the reader's panel is in its place.
+- In full screen, for a book opened from outside any library, and in each pane
+  of a split window (every book with its own) there is no column to share: the
+  panel is a strip of the pane, with a line between it and the text, and the
+  side panel stays as it was.
 - Where there is less room, with a mouse it opens **over the text**, and goes
   once you pick an entry, click the text or press **Esc**.
 - On a phone, and on a tablet without the room, it is a **sheet** from the

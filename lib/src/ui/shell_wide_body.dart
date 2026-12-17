@@ -1,6 +1,8 @@
 /// The wide shell's body (issue #100 moved it out of the shell): the
 /// tree's island, the panes' and the dock's, the dividers over the gaps
-/// between them, and the dock laid over the note where it has no room.
+/// between them, and the dock laid over the note where it has no room. A
+/// reader's panel is an island in the dock's place while it shows beside
+/// the text.
 library;
 
 import 'package:flutter/material.dart';
@@ -12,6 +14,8 @@ import 'package:niman/src/ui/format_panel_presence.dart';
 import 'package:niman/src/ui/island.dart';
 import 'package:niman/src/ui/note_tab_bar.dart';
 import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/reader_contents/reader_column.dart';
+import 'package:niman/src/ui/reader_contents/reader_column_panel.dart';
 import 'package:niman/src/ui/resize_divider.dart';
 import 'package:niman/src/ui/shell_dock.dart';
 import 'package:niman/src/ui/shell_editor_settings.dart';
@@ -358,6 +362,8 @@ final class ShellWideBody {
     required bool treeBeside,
     required double dockHandleReach,
   }) {
+    // The reader's panel standing in the dock's place, when there is one.
+    final held = zen ? null : dock.column.held;
     return Row(
       children: [
         if (treeBeside && !zen) ...[
@@ -391,34 +397,37 @@ final class ShellWideBody {
               // A thumb's handle for the dock reaches over the panes' edge
               // (#849): the toolbar's format panel button stands clear of it
               // (#1413), the panes keep the width they have.
-              child: DockHandleReach(
-                reach: dockHandleReach,
-                child: Column(
-                  children: [
-                    // Without a title bar of the app's own (an Android
-                    // tablet, a phone in landscape) the tabs head the panes
-                    // instead: the same row, at the same x as the panes
-                    // below it.
-                    if (!customTitleBar()) ...[
-                      SizedBox(
-                        key: paneTabRowKey,
-                        height: NoteTabBar.rowHeight(
-                          touch: thumbDense(Theme.of(context)),
-                        ),
-                        child: LayoutBuilder(
-                          builder: (context, constraints) => tabRows.row(
-                            const SizedBox.shrink(),
-                            panesWidth: constraints.maxWidth,
-                            chrome: true,
+              child: ReaderColumnScope(
+                column: dock.column,
+                child: DockHandleReach(
+                  reach: dockHandleReach,
+                  child: Column(
+                    children: [
+                      // Without a title bar of the app's own (an Android
+                      // tablet, a phone in landscape) the tabs head the panes
+                      // instead: the same row, at the same x as the panes
+                      // below it.
+                      if (!customTitleBar()) ...[
+                        SizedBox(
+                          key: paneTabRowKey,
+                          height: NoteTabBar.rowHeight(
+                            touch: thumbDense(Theme.of(context)),
+                          ),
+                          child: LayoutBuilder(
+                            builder: (context, constraints) => tabRows.row(
+                              const SizedBox.shrink(),
+                              panesWidth: constraints.maxWidth,
+                              chrome: true,
+                            ),
                           ),
                         ),
+                        const Divider(height: 1),
+                      ],
+                      Expanded(
+                        child: zen ? zenPanes(controller) : panes(controller),
                       ),
-                      const Divider(height: 1),
                     ],
-                    Expanded(
-                      child: zen ? zenPanes(controller) : panes(controller),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -436,6 +445,9 @@ final class ShellWideBody {
               ),
             ),
           ),
+        ] else if (held != null) ...[
+          const SizedBox(width: ResizeDivider.width),
+          ReaderColumnPanel(claim: held),
         ],
       ],
     );

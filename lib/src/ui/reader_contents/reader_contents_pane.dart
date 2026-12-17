@@ -6,12 +6,17 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/device_shape.dart';
+import 'package:niman/src/ui/reader_contents/reader_column.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/reader_contents/reader_panel_body.dart';
 
 /// A reader's whole pane, its row included: it tells [contents] how wide it
 /// is, and those inside whether the panel shows.
-final class ReaderContentsScope extends StatelessWidget {
+///
+/// In a window whose right column a panel can take (`reader_column.dart`) it
+/// claims the column for its file, and the panel it shows beside the text is
+/// the column's island rather than a strip of the pane.
+final class ReaderContentsScope extends StatefulWidget {
   /// The pane [child].
   const new({
     required this.contents,
@@ -44,11 +49,66 @@ final class ReaderContentsScope extends StatelessWidget {
       context.dependOnInheritedWidgetOfExactType<_ContentsAt>()?.theme;
 
   @override
+  State<ReaderContentsScope> createState() => _ReaderContentsScopeState();
+}
+
+final class _ReaderContentsScopeState extends State<ReaderContentsScope> {
+  ReaderColumn? _column;
+  ReaderColumnClaim? _claim;
+
+  @override
+  void initState() {
+    super.initState();
+    _column = ReaderColumnScope.maybeOf(context);
+  }
+
+  @override
+  void didUpdateWidget(ReaderContentsScope oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.contents, widget.contents)) _release();
+  }
+
+  @override
+  void dispose() {
+    _release();
+    super.dispose();
+  }
+
+  void _release() {
+    if (_claim case final claim?) _column?.release(claim);
+    _claim = null;
+  }
+
+  /// Keeps the claim on the column up to date, and says whether the panel
+  /// beside the text is the column's.
+  bool _hosted(BuildContext context, ThemeData look, {required bool phone}) {
+    final column = _column;
+    final path = ReaderColumnFile.maybeOf(context);
+    if (column == null || path == null) return false;
+    final claim =
+        _claim ??
+        (_claim = column.claim(
+          widget.contents,
+          path: path,
+          phone: phone,
+          look: look,
+        ));
+    if (claim.look != look) {
+      claim.look = look;
+      column.changedLater();
+    }
+    return column.enabled;
+  }
+
+  @override
   Widget build(BuildContext context) {
     final phone = isPhone(context);
+    final contents = widget.contents;
+    final look = widget.theme ?? Theme.of(context);
     return LayoutBuilder(
       builder: (context, box) {
-        contents.fit(box.maxWidth, phone: phone);
+        final hosted = _hosted(context, look, phone: phone);
+        contents.fit(hosted ? _column!.across : box.maxWidth, phone: phone);
         return ListenableBuilder(
           listenable: contents,
           builder: (context, child) => _ContentsAt(
@@ -56,10 +116,11 @@ final class ReaderContentsScope extends StatelessWidget {
             beside: contents.beside,
             over: contents.over,
             part: contents.showing,
-            theme: theme,
+            hosted: hosted,
+            theme: widget.theme,
             child: child!,
           ),
-          child: child,
+          child: widget.child,
         );
       },
     );
@@ -73,6 +134,7 @@ final class _ContentsAt extends InheritedWidget {
     required this.beside,
     required this.over,
     required this.part,
+    required this.hosted,
     required this.theme,
     required super.child,
   });
@@ -81,6 +143,7 @@ final class _ContentsAt extends InheritedWidget {
   final bool beside;
   final bool over;
   final ReaderPanelPart? part;
+  final bool hosted;
   final ThemeData? theme;
 
   @override
@@ -89,6 +152,7 @@ final class _ContentsAt extends InheritedWidget {
       beside != oldWidget.beside ||
       over != oldWidget.over ||
       part != oldWidget.part ||
+      hosted != oldWidget.hosted ||
       theme != oldWidget.theme;
 }
 
@@ -119,7 +183,7 @@ final class ReaderContentsHost extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(child: child),
-            if (at.beside)
+            if (at.beside && !at.hosted)
               SizedBox(width: ReaderContents.width, child: _panel(context, at)),
           ],
         ),

@@ -17,6 +17,7 @@ import 'package:niman/src/ui/epub_bar.dart';
 import 'package:niman/src/ui/epub_progress_line.dart' show EpubProgressShape;
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/place_link_button.dart';
+import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/row_group_divider.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
@@ -86,6 +87,19 @@ void main() {
   }
 
   group('on a narrow pane', () {
+    testWidgets('lays out in the least a page keeps beside the panel', (
+      tester,
+    ) async {
+      await pumpBar(tester, width: ReaderContents.minTextWidth);
+      expect(tester.takeException(), isNull);
+      final row = tester.getRect(find.byType(ComicBar));
+      for (final button in find.byType(IconButton).evaluate()) {
+        final at = tester.getRect(find.byWidget(button.widget));
+        expect(at.left, greaterThanOrEqualTo(row.left));
+        expect(at.right, lessThanOrEqualTo(row.right));
+      }
+    });
+
     testWidgets('is one line, a thumb high: pages, progress, full screen, '
         'more', (tester) async {
       await pumpBar(tester, width: 400);
