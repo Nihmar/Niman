@@ -163,4 +163,41 @@ void main() {
     );
     expect(repo.searchBooks.value, BooksSwitch.on);
   });
+
+  test('an edit of another setting over a file that could not be read does '
+      'not turn the switch off: only an edit of the switch does', () async {
+    write('{"searchBooks": tru');
+    final repo = LibraryConfigRepo(lib.path);
+    await repo.config;
+    expect(repo.searchBooks.value, BooksSwitch.held);
+    // The defaults are written over the unreadable file, `searchBooks: false`
+    // among them: that is not an off the user chose.
+    await repo.update((c) => c.copyWith(linkPreview: false));
+    expect(
+      jsonDecode(settingsFile().readAsStringSync()),
+      containsPair('searchBooks', false),
+    );
+    expect(repo.searchBooks.value, BooksSwitch.held);
+    // Read again, the file says off and still means nothing here.
+    await repo.reload();
+    expect(repo.searchBooks.value, BooksSwitch.held);
+    // The user switches it on, and off: those are theirs.
+    await repo.update((c) => c.copyWith(searchBooks: true));
+    expect(repo.searchBooks.value, BooksSwitch.on);
+    await repo.update((c) => c.copyWith(searchBooks: false));
+    expect(repo.searchBooks.value, BooksSwitch.off);
+  });
+
+  test('a file that says on ends the doubt', () async {
+    write('{"searchBooks": tru');
+    final repo = LibraryConfigRepo(lib.path);
+    await repo.config;
+    await repo.update((c) => c.copyWith(linkPreview: false));
+    write('{"searchBooks": true}');
+    await repo.reload();
+    expect(repo.searchBooks.value, BooksSwitch.on);
+    write('{"searchBooks": false}');
+    await repo.reload();
+    expect(repo.searchBooks.value, BooksSwitch.off);
+  });
 }
