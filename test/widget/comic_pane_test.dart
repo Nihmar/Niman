@@ -9,6 +9,7 @@
 // until it has opened.
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -935,6 +936,25 @@ void main() {
         expect(now.fraction, closeTo(before.fraction, 0.05));
         expect(state.page, before.page + 1);
       }
+    }, size: const Size(1200, 800));
+
+    comicTest('beside the page it leaves the keyboard with the comic', (
+      tester,
+    ) async {
+      look();
+      // A pointer's density is what takes the keyboard into a panel.
+      debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+      final state = await pump(tester, comic(8));
+      await tester.tap(find.byKey(const Key('comic-pages-button')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('reader-pages')), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await tester.pumpAndSettle();
+      expect(state.page, 2);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await tester.pumpAndSettle();
+      expect(state.page, 3);
+      debugDefaultTargetPlatformOverride = null;
     }, size: const Size(1200, 800));
 
     comicTest('a phone has the sheet', (tester) async {

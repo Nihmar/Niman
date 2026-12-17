@@ -79,25 +79,26 @@ final class _ReaderContentsScopeState extends State<ReaderContentsScope> {
     _claim = null;
   }
 
-  /// Keeps the claim on the column up to date, and says whether the panel
-  /// beside the text is the column's.
+  /// Keeps the claim on the column up to date with the file, the device and
+  /// the look, and says whether the panel beside the text is the column's to
+  /// draw. A reader that has no claim, or is not the one on stage, draws its
+  /// own panel.
   bool _hosted(BuildContext context, ThemeData look, {required bool phone}) {
     final column = _column;
     final path = ReaderColumnFile.maybeOf(context);
     if (column == null || path == null) return false;
-    final claim =
-        _claim ??
-        (_claim = column.claim(
-          widget.contents,
-          path: path,
-          phone: phone,
-          look: look,
-        ));
-    if (claim.look != look) {
-      claim.look = look;
-      column.changedLater();
+    final claim = _claim;
+    if (claim == null) {
+      _claim = column.claim(
+        widget.contents,
+        path: path,
+        phone: phone,
+        look: look,
+      );
+    } else {
+      column.update(claim, path: path, phone: phone, look: look);
     }
-    return column.enabled;
+    return column.owns(_claim!);
   }
 
   @override

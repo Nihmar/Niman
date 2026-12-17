@@ -305,6 +305,18 @@ void main() {
       expect(pagesPanel(), findsNothing);
     });
 
+    testWidgets('beside the text the reader keeps the keyboard: from the '
+        'filter it goes back to the text on a swap', (tester) async {
+      final pane = await pump(tester, pages: 30);
+      await tap(tester, contentsButton());
+      expect(pane.text.hasFocus, isFalse, reason: 'the filter has it');
+      await tap(tester, pagesButton());
+      expect(pane.text.hasFocus, isTrue);
+      await tap(tester, pagesButton());
+      await tap(tester, pagesButton());
+      expect(pane.text.hasFocus, isTrue, reason: 'opened, it takes none');
+    });
+
     testWidgets('the text is not moved by a swap', (tester) async {
       final pane = await pump(tester, pages: 30);
       await tap(tester, contentsButton());
@@ -355,6 +367,15 @@ void main() {
 
       await tap(tester, cell(2));
       expect(pane.picked, [2]);
+      expect(pagesPanel(), findsNothing);
+    });
+
+    testWidgets('over the text it takes the keyboard, for Esc', (tester) async {
+      final pane = await pump(tester, pages: 30, size: const Size(700, 700));
+      await tap(tester, pagesButton());
+      expect(pane.text.hasFocus, isFalse);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
       expect(pagesPanel(), findsNothing);
     });
 

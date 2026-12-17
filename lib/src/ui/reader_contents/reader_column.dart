@@ -30,8 +30,9 @@ final class ReaderColumnClaim {
   /// The reader's panel.
   final ReaderContents contents;
 
-  /// The file the panel is for.
-  final String path;
+  /// The file the panel is for: it changes as the file is renamed or moved
+  /// while its tab stays open.
+  String path;
 
   /// Whether the device is a phone, which has no panel beside the text.
   bool phone;
@@ -95,6 +96,25 @@ final class ReaderColumn extends ChangeNotifier {
     return claim;
   }
 
+  /// Brings [claim] up to date with what its reader is now: one place for all
+  /// that can change while the reader stays. The shell is told, once the
+  /// frame is done, when something did.
+  void update(
+    ReaderColumnClaim claim, {
+    required String path,
+    required bool phone,
+    required ThemeData look,
+  }) {
+    if (claim.path == path && claim.phone == phone && claim.look == look) {
+      return;
+    }
+    claim
+      ..path = path
+      ..phone = phone
+      ..look = look;
+    changedLater();
+  }
+
   /// Lets go of [claim].
   void release(ReaderColumnClaim claim) {
     claim.contents.removeListener(notifyListeners);
@@ -102,22 +122,34 @@ final class ReaderColumn extends ChangeNotifier {
     changedLater();
   }
 
-  /// The claim whose panel stands in the column: the last of the file on
-  /// stage, when it has its panel beside the text. Null when there is none,
-  /// and then the side panel has the column.
-  ///
-  /// The panel is fitted to the column's width first, so that this and the
-  /// reader's own pane answer from the one number.
-  ReaderColumnClaim? get held {
+  /// The claim of the file on stage that can have the column: the last one,
+  /// where the column is enabled.
+  ReaderColumnClaim? get _onStage {
     if (!enabled) return null;
     final active = _active();
     if (active == null) return null;
     for (final claim in _claims.reversed) {
-      if (claim.path != active) continue;
-      claim.contents.fit(across, phone: claim.phone);
-      return claim.contents.beside ? claim : null;
+      if (claim.path == active) return claim;
     }
     return null;
+  }
+
+  /// Whether the column is [claim]'s to draw the panel in: the reader draws
+  /// no panel of its own beside the text while it is, and draws it there
+  /// whenever it is not, so a panel it says is shown always has a place.
+  bool owns(ReaderColumnClaim claim) => identical(_onStage, claim);
+
+  /// The claim whose panel stands in the column: the one on stage, when it
+  /// has its panel beside the text. Null when there is none, and then the
+  /// side panel has the column.
+  ///
+  /// The panel is fitted to the column's width first, so that this and the
+  /// reader's own pane answer from the one number.
+  ReaderColumnClaim? get held {
+    final claim = _onStage;
+    if (claim == null) return null;
+    claim.contents.fit(across, phone: claim.phone);
+    return claim.contents.beside ? claim : null;
   }
 
   /// Puts the panel away, when one holds the column.
@@ -164,7 +196,8 @@ final class ReaderColumnScope extends InheritedWidget {
       !identical(column, oldWidget.column);
 }
 
-/// The file a tab shows, for the reader in it.
+/// The file a tab shows, for the reader in it. A tab keeps its reader through
+/// a rename or a move, so the path it gives is followed.
 final class ReaderColumnFile extends InheritedWidget {
   /// Says [path] is what [child] reads.
   const new({required this.path, required super.child, super.key});

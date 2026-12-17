@@ -143,9 +143,29 @@ final class ReaderContents extends ChangeNotifier {
   void load(List<ReaderContentsEntry> entries, {int at = -1}) {
     _entries = entries;
     if (_asked == ReaderPanelPart.contents) _over = false;
-    current.value = at;
+    _read(at);
     _announce();
   }
+
+  /// Sets the entry read. A pane that reads another file does it as it is
+  /// updated, in a build, and the list that listens cannot be told then: it
+  /// is, once the frame is done, and the list is made anew for the entries
+  /// meanwhile.
+  void _read(int at) {
+    final asked = ++_reads;
+    if (SchedulerBinding.instance.schedulerPhase !=
+        SchedulerPhase.persistentCallbacks) {
+      current.value = at;
+      return;
+    }
+    SchedulerBinding.instance
+      ..addPostFrameCallback((_) {
+        if (!_disposed && asked == _reads) current.value = at;
+      })
+      ..ensureVisualUpdate();
+  }
+
+  int _reads = 0;
 
   /// Takes the pages of the file now read; null while it has none.
   void loadPages(ReaderPages? pages) {
@@ -230,6 +250,14 @@ final class ReaderContents extends ChangeNotifier {
   void _opened() {
     _keyboard = true;
     notifyListeners();
+    // The grid has no keys of its own beside the text, where the reader keeps
+    // the keyboard: what held it before, the contents' filter, is gone with
+    // its view.
+    if (_part == ReaderPanelPart.pages && beside) {
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+        if (!_disposed && showing == ReaderPanelPart.pages) onLeave();
+      });
+    }
   }
 
   /// Whether the panel now being built was just asked for, and takes the

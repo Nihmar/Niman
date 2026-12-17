@@ -2,6 +2,9 @@
 // its text takes the side panel's place, as an island of its own; the dock
 // comes back, as it was left, when the panel goes; and asking for the dock
 // puts the panel away. Over a PDF pdfium lays out, in the whole shell.
+// XHTML is written in pieces, and a space between two would be a word of the
+// book: its literals run on without one.
+// ignore_for_file: missing_whitespace_between_adjacent_strings
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -9,17 +12,22 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
+import 'package:niman/src/core/welcome.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/shelf/pdf_book_reader.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/attachment_bar.dart';
 import 'package:niman/src/ui/dock/right_dock.dart';
+import 'package:niman/src/ui/epub_edit/epub_editor.dart';
+import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/island.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
+import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/window_controller.dart';
 import 'package:path/path.dart' as p;
 import 'package:pdfrx/pdfrx.dart';
 
+import '../fakes/epub_builder.dart';
 import '../fakes/fake_library_session.dart';
 import '../fakes/fake_todo_source.dart';
 import '../fakes/fake_window_controller.dart';
@@ -38,6 +46,11 @@ void main() {
     ReaderContents.forget();
   });
   tearDown(() {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          null,
+        );
     try {
       dir.deleteSync(recursive: true);
     } on FileSystemException {
@@ -77,6 +90,28 @@ void main() {
     await settle(tester);
   }
 
+  /// The shell at [size] with a library open at `dir/lib`.
+  Future<void> startShell(WidgetTester tester, Size size) async {
+    setSurfaceSize(tester, size);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          librarySessionProvider.overrideWithValue(controller),
+          todoSourceFactoryProvider.overrideWithValue((_) => FakeTodoSource()),
+          // With a folder to keep things in, a first run has its deck.
+          welcomeStoreProvider.overrideWith(
+            (ref) async => MemoryWelcomeStore()..deckSeen = true,
+          ),
+          windowControllerProvider.overrideWithValue(FakeWindowController()),
+        ],
+        child: const NimanApp(),
+      ),
+    );
+    await tester.pump();
+    await openLibrary(tester, filePicker, parent: dir.path, name: 'lib');
+    Directory(controller.root!).createSync(recursive: true);
+  }
+
   /// The shell at [size] with a PDF open; false where pdfium does not start.
   Future<bool> open(WidgetTester tester, Size size) async {
     Pdfrx.cacheDirectoryPath = dir.path;
@@ -93,21 +128,8 @@ void main() {
       markTestSkipped('pdfium does not start here: $none');
       return false;
     }
-    setSurfaceSize(tester, size);
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          librarySessionProvider.overrideWithValue(controller),
-          todoSourceFactoryProvider.overrideWithValue((_) => FakeTodoSource()),
-          windowControllerProvider.overrideWithValue(FakeWindowController()),
-        ],
-        child: const NimanApp(),
-      ),
-    );
-    await tester.pump();
-    await openLibrary(tester, filePicker, parent: dir.path, name: 'lib');
+    await startShell(tester, size);
     final root = controller.root!;
-    Directory(root).createSync(recursive: true);
     File(p.join(root, 'a.pdf')).writeAsBytesSync(
       testOutlinedPdf(
         pages: 12,
@@ -306,6 +328,40 @@ void main() {
       expect(dock, findsNothing);
     });
 
+    testWidgets('a file moved while its tab is open keeps its panel in the '
+        'column', (tester) async {
+      if (!await open(tester, const Size(1600, 900))) return;
+      await tap(tester, contents);
+      expect(island, findsOne);
+      final root = controller.root!;
+      await controller.createFolder(parentPath: '', name: 'Docs');
+      Directory(p.join(root, 'Docs')).createSync();
+      File(p.join(root, 'a.pdf')).copySync(p.join(root, 'Docs', 'a.pdf'));
+      await settle(tester);
+
+      // Through the tree's own menu, which tells the workspace.
+      await tester.longPress(noteRow('a.pdf'));
+      await settle(tester);
+      await tester.ensureVisible(find.byKey(const Key('menu-move')));
+      await tester.tap(find.byKey(const Key('menu-move')));
+      await settle(tester);
+      await tester.tap(
+        find.descendant(of: find.byType(Dialog), matching: find.text('Docs')),
+      );
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('folder-picker-choose')));
+      await settle(tester);
+      expect(controller.workspace.activePath, 'Docs/a.pdf');
+
+      await ready(tester);
+      await settle(tester);
+      expect(island, findsOne, reason: "the panel is still the column's");
+      expect(panel, findsOne);
+      expect(dock, findsNothing);
+      expect(lit(tester), isFalse);
+      expect(tester.widget<IconButton>(contents).isSelected, isTrue);
+    });
+
     testWidgets('with the window split the dock stays and the panel stays in '
         'its pane', (tester) async {
       if (!await open(tester, const Size(2800, 900))) return;
@@ -348,6 +404,106 @@ void main() {
       final at = tester.getRect(find.byWidget(button.widget));
       expect(at.right, lessThanOrEqualTo(rect(tester, bar).right));
     }
+  });
+
+  group('a book', () {
+    final bookContents = find.byKey(const Key('epub-contents-button'));
+
+    /// Real time, as the book is read on an isolate; the editor's caret
+    /// blinks for ever, so a few frames take the place of settling.
+    Future<void> untilBook(WidgetTester tester, bool Function() done) async {
+      final waited = Stopwatch()..start();
+      while (!done()) {
+        if (waited.elapsed > const Duration(seconds: 60)) fail('it never came');
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump(const Duration(milliseconds: 20));
+      }
+      for (var i = 0; i < 8; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    /// The shell with a small book open, once it is read.
+    Future<void> openBook(WidgetTester tester) async {
+      // Where the app keeps what it caches: a book is converted into it.
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(
+            const MethodChannel('plugins.flutter.io/path_provider'),
+            (call) async => p.join(dir.path, 'device'),
+          );
+      Directory(p.join(dir.path, 'device')).createSync(recursive: true);
+      await startShell(tester, const Size(1600, 900));
+      writeTestEpub(
+        p.join(controller.root!, 'book.epub'),
+        nav:
+            '<ol><li><a href="one.xhtml">Chapter one</a></li>'
+            '<li><a href="two.xhtml">Chapter two</a></li></ol>',
+        chapters: [
+          (
+            path: 'one.xhtml',
+            body: '<h1>Chapter one</h1><p>It begins here.</p>',
+          ),
+          (path: 'two.xhtml', body: '<h1>Chapter two</h1><p>Second.</p>'),
+        ],
+      );
+      await controller.seedFile('book.epub');
+      await settle(tester);
+      await tester.tap(noteRow('book.epub'));
+      await settle(tester);
+      await untilBook(
+        tester,
+        () =>
+            bookContents.evaluate().isNotEmpty &&
+            tester.widget<IconButton>(bookContents).onPressed != null,
+      );
+    }
+
+    testWidgets('the contents are an island and the dock goes; closed, the '
+        'dock is back; the editor over it keeps one column', (tester) async {
+      await openBook(tester);
+      expect(dock, findsOne);
+      await tester.tap(bookContents);
+      await settle(tester);
+      expect(island, findsOne);
+      expect(panel, findsOne);
+      expect(dock, findsNothing);
+
+      await tester.tap(bookContents);
+      await settle(tester);
+      expect(island, findsNothing);
+      expect(dock, findsOne);
+
+      // Opened again, and the chapter editor over the book.
+      await tester.tap(bookContents);
+      await settle(tester);
+      expect(dock, findsNothing);
+      // The book is checked for editing on an isolate, before its sheet.
+      final state = tester.state<EpubPaneState>(find.byType(EpubPane));
+      await untilBook(
+        tester,
+        () => state.edit.command.reason != AppStrings.epubEditChecking,
+      );
+      await tester.tap(find.byKey(const Key('epub-more-button')));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('epub-book-edit')));
+      await untilBook(
+        tester,
+        () => find.byType(EpubEditor).evaluate().isNotEmpty,
+      );
+      expect(island, findsOne, reason: 'one column');
+      expect(panel, findsOne);
+      expect(dock, findsNothing);
+      expect(find.byKey(const Key('right-dock')), findsNothing);
+
+      // Its panel put away, the dock is back and no panel stays behind.
+      await tester.tap(find.byKey(const Key('reader-contents-close')));
+      await settle(tester);
+      expect(island, findsNothing);
+      expect(dock, findsOne);
+      await tester.pumpWidget(const SizedBox());
+    });
   });
 
   group('at any width', () {

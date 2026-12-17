@@ -63,7 +63,9 @@ final class ReaderPanelBody extends StatelessWidget {
       ReaderPanelPart.pages => ReaderPagesView(
         pages: contents.pages!,
         current: contents.page,
-        keyboard: keyboard,
+        // Beside the text the reader keeps the keys; over it the panel takes
+        // them, for Esc.
+        keyboard: keyboard && surface == ReaderPanelSurface.over,
         onPick: contents.pickPage,
         onLeave: contents.leave,
         onClose: contents.close,

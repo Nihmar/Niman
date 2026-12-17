@@ -465,7 +465,9 @@ The code is in `lib/src/ui/reader_contents/`, and knows neither format:
   the list does. A PDF gives it `pdfReaderPages` (`pdf_pages.dart`) and a comic
   `comicReaderPages` (`comic_pages.dart`); `reader_panel_header.dart` is the
   header both parts share, and `reader_panel_body.dart` the panel's surface
-  around either.
+  around either. Beside the text the pages take no keyboard (the reader keeps
+  its arrows and Page Down, and a swap from the contents, whose filter had the
+  keys, hands them back); over the text they take it, for Esc.
 - `reader_contents_list.dart`, `reader_contents_row.dart`,
   `reader_contents_place.dart` — the rows, built as they come into view. Two
   lines make a row higher than one, so where the thousandth is cannot be
@@ -486,7 +488,11 @@ The code is in `lib/src/ui/reader_contents/`, and knows neither format:
   reader's `ReaderContentsScope` claims the column for its file
   (`ReaderColumnFile`, put around each attachment tab by `ShellDetailPane`),
   and `held` answers the last claim of the file on stage whose panel is
-  beside the text. `ShellDock.shown` and `on` are false while one is held, so
+  beside the text. A claim is kept current in one place, `ReaderColumn.update`
+  (its path, which follows a file renamed or moved while its tab stays open,
+  its device and its look), and `owns(claim)` says whether the column is the
+  claim's to draw in: the reader draws its own panel beside the text whenever
+  it is not, so a panel it says is shown always has a place. `ShellDock.shown` and `on` are false while one is held, so
   the title bar's tab row, the divider and the dock follow it, `toggleOpen`
   and `showPanel` put the panel away first, and `ShellWideBody` draws
   `ReaderColumnPanel` — the panel on an `Island` — where the dock would be.
