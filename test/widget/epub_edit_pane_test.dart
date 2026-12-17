@@ -24,6 +24,7 @@ import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/epub_builder.dart';
+import '../fakes/epub_pane_closing.dart';
 
 /// A few frames, in place of `pumpAndSettle`: the editor's caret blinks for
 /// ever, and a frame is always scheduled.
@@ -147,7 +148,7 @@ void main() {
   }
 
   group('the command', () {
-    testWidgets('a signed book keeps it greyed, with the reason', (
+    testEpubPane('a signed book keeps it greyed, with the reason', (
       tester,
     ) async {
       final file = book(
@@ -165,7 +166,7 @@ void main() {
       expect(find.text(AppStrings.epubEditSigned), findsOneWidget);
     });
 
-    testWidgets('a protected book says so', (tester) async {
+    testEpubPane('a protected book says so', (tester) async {
       final file = book(
         files: {
           'META-INF/rights.xml': const [1],
@@ -176,7 +177,7 @@ void main() {
       expect(find.text(AppStrings.epubEditProtected), findsOneWidget);
     });
 
-    testWidgets('a book from outside any library says to add it first', (
+    testEpubPane('a book from outside any library says to add it first', (
       tester,
     ) async {
       final file = book();
@@ -197,7 +198,7 @@ void main() {
       expect(find.text(AppStrings.epubEditNeedsLibrary), findsOneWidget);
     });
 
-    testWidgets('a book that can be edited has it pressable', (tester) async {
+    testEpubPane('a book that can be edited has it pressable', (tester) async {
       final file = book();
       await open(tester, file.path);
       await openSheet(tester);
@@ -211,7 +212,7 @@ void main() {
   });
 
   group('the editor', () {
-    testWidgets('opens over the book, and Read goes back to it', (
+    testEpubPane('opens over the book, and Read goes back to it', (
       tester,
     ) async {
       final file = book();
@@ -233,7 +234,7 @@ void main() {
       expect(reading.editing, isFalse);
     });
 
-    testWidgets('Edit from here puts the caret at that place', (tester) async {
+    testEpubPane('Edit from here puts the caret at that place', (tester) async {
       final file = book();
       final state = await open(tester, file.path);
       final markdown = state.document!.markdown.split('\n');
@@ -247,7 +248,7 @@ void main() {
       expect(editing.buffer.columnOf(caret), 6);
     });
 
-    testWidgets('paragraphs added above do not move where it opens', (
+    testEpubPane('paragraphs added above do not move where it opens', (
       tester,
     ) async {
       final file = book();
@@ -269,7 +270,7 @@ void main() {
       );
     });
 
-    testWidgets('the contents show beside it, and go to a chapter', (
+    testEpubPane('the contents show beside it, and go to a chapter', (
       tester,
     ) async {
       tester.view
@@ -290,7 +291,7 @@ void main() {
       expect(find.byKey(const Key('reader-contents')), findsOneWidget);
     });
 
-    testWidgets('a locked block shows with its lock', (tester) async {
+    testEpubPane('a locked block shows with its lock', (tester) async {
       final file = book();
       await open(tester, file.path);
       final at = await startEditing(tester);
@@ -300,7 +301,7 @@ void main() {
       expect(find.byIcon(Icons.lock_outline), findsWidgets);
     });
 
-    testWidgets('leaving puts the reader at the place being written', (
+    testEpubPane('leaving puts the reader at the place being written', (
       tester,
     ) async {
       final file = book();
@@ -315,7 +316,7 @@ void main() {
       expect(state.edit.editing, isFalse);
     });
 
-    testWidgets('a chapter that cannot be opened leaves the one that is', (
+    testEpubPane('a chapter that cannot be opened leaves the one that is', (
       tester,
     ) async {
       final file = book();
@@ -336,7 +337,7 @@ void main() {
       expect(state.file, named);
     });
 
-    testWidgets('the next chapter opens from the menu, the draft of both', (
+    testEpubPane('the next chapter opens from the menu, the draft of both', (
       tester,
     ) async {
       final file = book();
@@ -370,7 +371,9 @@ void main() {
   });
 
   group('the draft', () {
-    testWidgets('shows over the book once the editing is left', (tester) async {
+    testEpubPane('shows over the book once the editing is left', (
+      tester,
+    ) async {
       final file = book();
       final state = await open(tester, file.path);
       final at = await startEditing(tester);
@@ -381,7 +384,7 @@ void main() {
       expect(find.text(AppStrings.epubEditStrip(1)), findsOneWidget);
     });
 
-    testWidgets('survives closing the app: the book opens offering to go on', (
+    testEpubPane('survives closing the app: the book opens offering to go on', (
       tester,
     ) async {
       final file = book();
@@ -390,10 +393,7 @@ void main() {
       at.editing!.surface.replaceRange(0, 0, 'Prologue. ');
       await until(tester, () => kept().isNotEmpty);
       // The app is closed: the pane goes.
-      await tester.pumpWidget(const SizedBox());
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 200)),
-      );
+      await closeEpubPane(tester);
       final again = await open(tester, file.path);
       await until(
         tester,
@@ -407,7 +407,7 @@ void main() {
       expect(back.editing!.restored, isTrue);
     });
 
-    testWidgets('discarded, it is gone', (tester) async {
+    testEpubPane('discarded, it is gone', (tester) async {
       final file = book();
       await open(tester, file.path);
       final at = await startEditing(tester);

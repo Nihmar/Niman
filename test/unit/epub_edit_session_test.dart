@@ -25,11 +25,17 @@ const String _two = 'OEBPS/two.xhtml';
 void main() {
   late Directory dir;
   late EpubDrafts drafts;
+  final sessions = <EpubEditSession>[];
   setUp(() {
     dir = Directory.systemTemp.createTempSync('niman_edit_session_');
     drafts = EpubDrafts(() async => p.join(dir.path, 'device'));
   });
-  tearDown(() => dir.deleteSync(recursive: true));
+  tearDown(() async {
+    // A session disposed still writes its draft, in the folder removed here.
+    await Future.wait([for (final s in sessions) s.kept]);
+    sessions.clear();
+    dir.deleteSync(recursive: true);
+  });
 
   File book({String third = 'It ends here.', String second = 'It goes on.'}) =>
       writeTestEpub(
@@ -47,18 +53,21 @@ void main() {
         ],
       );
 
-  EpubEditSession session({DiskStamp? expected, EpubDraft? draft}) =>
-      EpubEditSession(
-        path: p.join(dir.path, 'novel.epub'),
-        root: dir.path,
-        relativePath: 'novel.epub',
-        chapters: const [_one, _two],
-        cacheDir: p.join(dir.path, 'cache'),
-        drafts: drafts,
-        draft: draft,
-        expected: expected,
-        rest: const Duration(milliseconds: 10),
-      );
+  EpubEditSession session({DiskStamp? expected, EpubDraft? draft}) {
+    final session = EpubEditSession(
+      path: p.join(dir.path, 'novel.epub'),
+      root: dir.path,
+      relativePath: 'novel.epub',
+      chapters: const [_one, _two],
+      cacheDir: p.join(dir.path, 'cache'),
+      drafts: drafts,
+      draft: draft,
+      expected: expected,
+      rest: const Duration(milliseconds: 10),
+    );
+    sessions.add(session);
+    return session;
+  }
 
   group('a chapter opened', () {
     test('has its text, its locked block and its pictures read', () async {
@@ -268,6 +277,24 @@ void main() {
       again.dismissUnplaced(_one, 0);
       expect(again.unplacedParagraphs, 0);
       again.dispose();
+    });
+
+    test('closed while they are counted, they are kept all the same', () async {
+      book();
+      final s = session();
+      final editing = await s.open(_one);
+      editing.surface.replaceRange(0, 0, 'X');
+      // The count runs on an isolate: the session goes before it answers.
+      final counting = s.settle();
+      s.dispose();
+      await s.kept;
+      final kept = await drafts.read(dir.path, 'novel.epub');
+      expect(kept!.chapters[_one]!.edited, startsWith('X'));
+      final revision = drafts.revisionOf(dir.path, 'novel.epub');
+      // And the count, once it answers, writes nothing more.
+      await counting;
+      await s.kept;
+      expect(drafts.revisionOf(dir.path, 'novel.epub'), revision);
     });
 
     test('discarded, they are gone, and so is the draft', () async {

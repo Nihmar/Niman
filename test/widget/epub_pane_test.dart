@@ -107,11 +107,18 @@ void main() {
           onConvert: onConvert,
         ),
       );
-      final state = tester.state<EpubPaneState>(find.byType(EpubPane));
-      for (var i = 0; i < 250 && state.document == null && !state.failed; i++) {
-        await Future<void>.delayed(const Duration(milliseconds: 20));
-      }
     });
+    final state = tester.state<EpubPaneState>(find.byType(EpubPane));
+    // Read, and checked whether it can be edited: a selection's menu says so
+    // (#1535). The frames go on too, for a pane first built in fake time.
+    while (!state.failed &&
+        (state.document == null ||
+            state.edit.command.reason == AppStrings.epubEditChecking)) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+    }
     await tester.pumpAndSettle();
   }
 
