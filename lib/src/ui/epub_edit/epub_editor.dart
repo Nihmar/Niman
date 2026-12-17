@@ -248,6 +248,40 @@ final class EpubEditorState extends State<EpubEditor> {
     widget.onLeave(at.file, at.line);
   }
 
+  bool _moving = false;
+
+  /// Goes to the previous or the next changed paragraph, in this chapter or
+  /// the nearest chapter that has one.
+  Future<void> _change({required bool forward}) async {
+    if (_moving) return;
+    _moving = true;
+    try {
+      final editing = _editing;
+      final line = editing == null
+          ? 0
+          : editing.buffer.lineOf(editing.surface.selection.extent);
+      final target = await widget.session.changeFrom(
+        _file,
+        line,
+        forward: forward,
+      );
+      if (!mounted) return;
+      if (target == null) {
+        _notice.say(AppStrings.epubEditNoChangeToShow);
+      } else {
+        _goTo(target.file, target.line);
+      }
+    } finally {
+      _moving = false;
+    }
+  }
+
+  EpubChangeButtons get _changes => (
+    onPrevious: () => unawaited(_change(forward: false)),
+    onNext: () => unawaited(_change(forward: true)),
+    enabled: widget.session.changedParagraphs > 0,
+  );
+
   /// Leaves the editor: at once when nothing is changed, else after asking
   /// what becomes of the changes. Esc and the way back keep the draft and
   /// never ask.
@@ -395,7 +429,7 @@ final class EpubEditorState extends State<EpubEditor> {
     return KeyEventResult.ignored;
   }
 
-  Widget _toolbar(bool compact) {
+  Widget _toolbar(bool compact, {required bool roomy}) {
     final editing = _editing;
     return ListenableBuilder(
       listenable: Listenable.merge([_active, ?editing?.history.availability]),
@@ -407,6 +441,7 @@ final class EpubEditorState extends State<EpubEditor> {
           active: _active.value,
           onFind: () => _find.open(),
           onMore: (anchor) => unawaited(_more(anchor)),
+          changes: roomy ? null : _changes,
         ),
       ),
     );
@@ -440,6 +475,7 @@ final class EpubEditorState extends State<EpubEditor> {
       child: LayoutBuilder(
         builder: (context, box) {
           final compact = box.maxWidth < 600;
+          final roomy = box.maxWidth >= EpubEditBar.roomyWidth;
           return Padding(
             padding: EdgeInsets.only(
               bottom: MediaQuery.viewInsetsOf(context).bottom,
@@ -460,7 +496,8 @@ final class EpubEditorState extends State<EpubEditor> {
                       onSave: session.changedParagraphs > 0
                           ? () => widget.onSave(context)
                           : null,
-                      toolbar: compact ? null : _toolbar(false),
+                      changes: _changes,
+                      toolbar: compact ? null : _toolbar(false, roomy: roomy),
                     ),
                     EpubEditNoticeLine(notice: _notice),
                     if (editing?.chapter.lock case final lock?)
@@ -487,7 +524,7 @@ final class EpubEditorState extends State<EpubEditor> {
                       ),
                     ),
                     Expanded(child: ReaderContentsHost(child: _text(editing))),
-                    if (compact) _toolbar(true),
+                    if (compact) _toolbar(true, roomy: false),
                   ],
                 ),
               ),

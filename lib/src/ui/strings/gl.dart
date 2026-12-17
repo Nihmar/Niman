@@ -594,6 +594,17 @@ final class GalicianStrings extends Strings {
   String get epubEditLeaveKeep => 'Conservar o borrador e saír';
 
   @override
+  String get epubEditPreviousChange => 'Cambio anterior';
+
+  @override
+  String get epubEditNextChange => 'Cambio seguinte';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Non hai nada que amosar no texto: os cambios que quedan son parágrafos '
+      'que quitaches.';
+
+  @override
   String get epubLockBytes =>
       'o seu texto non se pode volver escribir byte a byte';
 

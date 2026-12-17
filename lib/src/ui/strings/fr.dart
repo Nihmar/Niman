@@ -609,6 +609,17 @@ final class FrenchStrings extends Strings {
   String get epubEditLeaveKeep => 'Garder le brouillon et quitter';
 
   @override
+  String get epubEditPreviousChange => 'Modification précédente';
+
+  @override
+  String get epubEditNextChange => 'Modification suivante';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Rien à montrer dans le texte : les modifications restantes sont des '
+      'paragraphes que vous avez supprimés.';
+
+  @override
   String get epubLockBytes =>
       'son texte ne peut pas être réécrit octet par octet';
 

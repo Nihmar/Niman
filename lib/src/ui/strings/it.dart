@@ -601,6 +601,17 @@ final class ItalianStrings extends Strings {
   String get epubEditLeaveKeep => 'Conserva la bozza ed esci';
 
   @override
+  String get epubEditPreviousChange => 'Modifica precedente';
+
+  @override
+  String get epubEditNextChange => 'Modifica successiva';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Niente da mostrare nel testo: le modifiche rimaste sono paragrafi che '
+      'hai tolto.';
+
+  @override
   String get epubLockBytes =>
       'il suo testo non può essere riscritto byte per byte';
 

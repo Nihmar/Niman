@@ -488,6 +488,120 @@ void main() {
     });
   });
 
+  group('the changes', () {
+    /// The caret's line, and the file it is in.
+    ({String file, String line}) caret(WidgetTester tester) {
+      final at = tester.state<EpubEditorState>(find.byType(EpubEditor));
+      final editing = at.editing!;
+      final line = editing.buffer.lineOf(editing.surface.selection.extent);
+      return (file: at.file, line: editing.buffer.lineAt(line));
+    }
+
+    /// Taps the button [key], scrolling the toolbar to it first: a phone's
+    /// does not hold them all.
+    Future<void> press(WidgetTester tester, String key) async {
+      await tester.ensureVisible(find.byKey(Key(key)));
+      await tester.tap(find.byKey(Key(key)));
+      await settle(tester);
+    }
+
+    /// Waits until the caret is in [file], on a line holding [text].
+    Future<void> until_(WidgetTester tester, String file, String text) => until(
+      tester,
+      () =>
+          tester.any(find.byType(EpubEditor)) &&
+          tester.state<EpubEditorState>(find.byType(EpubEditor)).editing !=
+              null &&
+          caret(tester).file.endsWith(file) &&
+          caret(tester).line.contains(text),
+    );
+
+    Future<EpubEditHost> changeTwoChapters(WidgetTester tester) async {
+      final host = (await open(tester, book().path)).edit;
+      final one = await startEditing(tester);
+      final line = one.editing!.buffer.lineAt;
+      final goes = [
+        for (var i = 0; i < one.editing!.buffer.lineCount; i++) line(i),
+      ].indexWhere((l) => l.contains('It goes on'));
+      final at = one.editing!.buffer.offsetOfLine(goes);
+      one.editing!.surface.replaceRange(at, at, 'Really. ');
+      await until(tester, () => host.session!.changedParagraphs == 1);
+      await press(tester, 'epub-edit-more');
+      await tester.tap(find.byKey(const Key('epub-edit-next')));
+      await until(tester, () => one.file.endsWith('two.xhtml'));
+      await until(tester, () => one.editing?.chapter.file == one.file);
+      final two = one.editing!;
+      final story = two.buffer.text.indexOf('Second');
+      two.surface.replaceRange(story, story, 'The ');
+      await until(tester, () => host.session!.changedParagraphs == 2);
+      // Back to the top of chapter one.
+      await press(tester, 'epub-edit-more');
+      await tester.tap(find.byKey(const Key('epub-edit-previous')));
+      await until_(tester, 'one.xhtml', 'Chapter one');
+      return host;
+    }
+
+    testEpubPane('are greyed, not hidden, while nothing is changed', (
+      tester,
+    ) async {
+      await open(tester, book().path);
+      await startEditing(tester);
+      for (final key in [
+        'epub-edit-previous-change',
+        'epub-edit-next-change',
+      ]) {
+        final button = tester.widget<InkWell>(find.byKey(Key(key)));
+        expect(button.onTap, isNull, reason: key);
+      }
+    });
+
+    testEpubPane('the buttons of the toolbar walk the changes, round', (
+      tester,
+    ) async {
+      await changeTwoChapters(tester);
+      await press(tester, 'epub-edit-next-change');
+      await until_(tester, 'one.xhtml', 'Really. It goes on');
+      await press(tester, 'epub-edit-next-change');
+      await until_(tester, 'two.xhtml', 'The Second');
+      // Past the last of the book: round to the first.
+      await press(tester, 'epub-edit-next-change');
+      await until_(tester, 'one.xhtml', 'Really. It goes on');
+      await press(tester, 'epub-edit-previous-change');
+      await until_(tester, 'two.xhtml', 'The Second');
+      await press(tester, 'epub-edit-previous-change');
+      await until_(tester, 'one.xhtml', 'Really. It goes on');
+    });
+
+    testEpubPane('a roomy bar has them beside what it says of the changes', (
+      tester,
+    ) async {
+      tester.view
+        ..physicalSize = const Size(1400, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      addTearDown(ReaderContents.forget);
+      await changeTwoChapters(tester);
+      expect(find.byKey(const Key('epub-edit-status')), findsOneWidget);
+      expect(find.byType(IconButton), findsWidgets);
+      await press(tester, 'epub-edit-next-change');
+      await until_(tester, 'one.xhtml', 'Really. It goes on');
+      await press(tester, 'epub-edit-next-change');
+      await until_(tester, 'two.xhtml', 'The Second');
+    });
+
+    testEpubPane('on a phone they are in the toolbar over the keyboard', (
+      tester,
+    ) async {
+      tester.view
+        ..physicalSize = const Size(400, 800)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await changeTwoChapters(tester);
+      await press(tester, 'epub-edit-next-change');
+      await until_(tester, 'one.xhtml', 'Really. It goes on');
+    });
+  });
+
   group('the draft', () {
     testEpubPane('shows over the book once the editing is left', (
       tester,

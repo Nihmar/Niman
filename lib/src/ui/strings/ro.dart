@@ -606,6 +606,17 @@ final class RomanianStrings extends Strings {
   String get epubEditLeaveKeep => 'Păstrează ciorna și ieși';
 
   @override
+  String get epubEditPreviousChange => 'Modificarea anterioară';
+
+  @override
+  String get epubEditNextChange => 'Modificarea următoare';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Nu e nimic de arătat în text: modificările rămase sunt paragrafe pe '
+      'care le-ai șters.';
+
+  @override
   String get epubLockBytes =>
       'textul său nu poate fi scris înapoi octet cu octet';
 

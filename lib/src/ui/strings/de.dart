@@ -603,6 +603,17 @@ final class GermanStrings extends Strings {
   String get epubEditLeaveKeep => 'Entwurf behalten und verlassen';
 
   @override
+  String get epubEditPreviousChange => 'Vorherige Änderung';
+
+  @override
+  String get epubEditNextChange => 'Nächste Änderung';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Im Text gibt es nichts zu zeigen: Die übrigen Änderungen sind Absätze, '
+      'die du entfernt hast.';
+
+  @override
   String get epubLockBytes =>
       'sein Text lässt sich nicht Byte für Byte zurückschreiben';
 

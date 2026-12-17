@@ -599,6 +599,17 @@ final class CatalanStrings extends Strings {
   String get epubEditLeaveKeep => 'Conserva l’esborrany i surt';
 
   @override
+  String get epubEditPreviousChange => 'Canvi anterior';
+
+  @override
+  String get epubEditNextChange => 'Canvi següent';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'No hi ha res a mostrar al text: els canvis que queden són paràgrafs que '
+      'heu eliminat.';
+
+  @override
   String get epubLockBytes =>
       'el seu text no es pot escriure de nou byte per byte';
 

@@ -607,6 +607,17 @@ final class SlovenianStrings extends Strings {
   String get epubEditLeaveKeep => 'Obdrži osnutek in zapusti';
 
   @override
+  String get epubEditPreviousChange => 'Prejšnja sprememba';
+
+  @override
+  String get epubEditNextChange => 'Naslednja sprememba';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'V besedilu ni česa pokazati: preostale spremembe so odstavki, ki ste '
+      'jih odstranili.';
+
+  @override
   String get epubLockBytes =>
       'njegovega besedila ni mogoče zapisati nazaj bajt za bajtom';
 

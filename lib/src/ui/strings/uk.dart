@@ -600,6 +600,16 @@ final class UkrainianStrings extends Strings {
   String get epubEditLeaveKeep => 'Залишити чернетку й вийти';
 
   @override
+  String get epubEditPreviousChange => 'Попередня зміна';
+
+  @override
+  String get epubEditNextChange => 'Наступна зміна';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'У тексті нічого показувати: решта змін — абзаци, які ви видалили.';
+
+  @override
   String get epubLockBytes => 'його текст не можна записати назад байт у байт';
 
   @override

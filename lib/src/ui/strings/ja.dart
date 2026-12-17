@@ -533,6 +533,15 @@ final class JapaneseStrings extends Strings {
   String get epubEditLeaveKeep => '下書きを残して閉じる';
 
   @override
+  String get epubEditPreviousChange => '前の変更';
+
+  @override
+  String get epubEditNextChange => '次の変更';
+
+  @override
+  String get epubEditNoChangeToShow => '本文に表示できるものはありません。残っている変更は、削除した段落です。';
+
+  @override
   String get epubLockBytes => '本文をバイト単位で元どおりに書き戻せない';
 
   @override

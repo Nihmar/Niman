@@ -589,6 +589,17 @@ final class FinnishStrings extends Strings {
   String get epubEditLeaveKeep => 'Säilytä luonnos ja poistu';
 
   @override
+  String get epubEditPreviousChange => 'Edellinen muutos';
+
+  @override
+  String get epubEditNextChange => 'Seuraava muutos';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Tekstissä ei ole mitään näytettävää: jäljellä olevat muutokset ovat '
+      'poistamiasi kappaleita.';
+
+  @override
   String get epubLockBytes =>
       'sen tekstiä ei voi kirjoittaa takaisin tavu tavulta';
 

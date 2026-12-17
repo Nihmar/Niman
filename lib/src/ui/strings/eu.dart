@@ -586,6 +586,17 @@ final class BasqueStrings extends Strings {
   String get epubEditLeaveKeep => 'Mantendu zirriborroa eta irten';
 
   @override
+  String get epubEditPreviousChange => 'Aurreko aldaketa';
+
+  @override
+  String get epubEditNextChange => 'Hurrengo aldaketa';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Testuan ez dago ezer erakusteko: gelditzen diren aldaketak kendu '
+      'dituzun paragrafoak dira.';
+
+  @override
   String get epubLockBytes => 'bere testua ezin da bytez byte berridatzi';
 
   @override

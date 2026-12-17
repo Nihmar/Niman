@@ -584,6 +584,17 @@ final class EstonianStrings extends Strings {
   String get epubEditLeaveKeep => 'Hoia mustandit ja lahku';
 
   @override
+  String get epubEditPreviousChange => 'Eelmine muudatus';
+
+  @override
+  String get epubEditNextChange => 'Järgmine muudatus';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Tekstis pole midagi näidata: ülejäänud muudatused on lõigud, mille sa '
+      'eemaldasid.';
+
+  @override
   String get epubLockBytes => 'selle teksti ei saa baithaaval tagasi kirjutada';
 
   @override

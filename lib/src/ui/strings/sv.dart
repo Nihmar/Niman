@@ -594,6 +594,17 @@ final class SwedishStrings extends Strings {
   String get epubEditLeaveKeep => 'Behåll utkastet och lämna';
 
   @override
+  String get epubEditPreviousChange => 'Föregående ändring';
+
+  @override
+  String get epubEditNextChange => 'Nästa ändring';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Det finns inget att visa i texten: de återstående ändringarna är '
+      'stycken du tog bort.';
+
+  @override
   String get epubLockBytes => 'texten kan inte skrivas tillbaka byte för byte';
 
   @override

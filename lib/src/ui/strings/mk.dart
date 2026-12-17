@@ -593,6 +593,17 @@ final class MacedonianStrings extends Strings {
   String get epubEditLeaveKeep => 'Задржи го нацртот и излези';
 
   @override
+  String get epubEditPreviousChange => 'Претходна промена';
+
+  @override
+  String get epubEditNextChange => 'Следна промена';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Во текстот нема што да се покаже: преостанатите промени се параграфи '
+      'што сте ги отстраниле.';
+
+  @override
   String get epubLockBytes =>
       'неговиот текст не може да се запише назад бајт по бајт';
 

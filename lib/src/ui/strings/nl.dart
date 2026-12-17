@@ -600,6 +600,17 @@ final class DutchStrings extends Strings {
   String get epubEditLeaveKeep => 'Concept bewaren en weggaan';
 
   @override
+  String get epubEditPreviousChange => 'Vorige wijziging';
+
+  @override
+  String get epubEditNextChange => 'Volgende wijziging';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Er is niets te tonen in de tekst: de resterende wijzigingen zijn '
+      'alinea’s die je hebt verwijderd.';
+
+  @override
   String get epubLockBytes =>
       'de tekst kan niet byte voor byte worden teruggeschreven';
 

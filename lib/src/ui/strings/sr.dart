@@ -596,6 +596,17 @@ final class SerbianStrings extends Strings {
   String get epubEditLeaveKeep => 'Задржи нацрт и изађи';
 
   @override
+  String get epubEditPreviousChange => 'Претходна измена';
+
+  @override
+  String get epubEditNextChange => 'Следећа измена';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'У тексту нема шта да се прикаже: преостале измене су пасуси које сте '
+      'уклонили.';
+
+  @override
   String get epubLockBytes =>
       'његов текст не може да се упише назад бајт по бајт';
 

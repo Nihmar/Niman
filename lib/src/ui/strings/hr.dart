@@ -603,6 +603,17 @@ final class CroatianStrings extends Strings {
   String get epubEditLeaveKeep => 'Zadrži nacrt i izađi';
 
   @override
+  String get epubEditPreviousChange => 'Prethodna izmjena';
+
+  @override
+  String get epubEditNextChange => 'Sljedeća izmjena';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'U tekstu nema što prikazati: preostale izmjene su odlomci koje ste '
+      'uklonili.';
+
+  @override
   String get epubLockBytes =>
       'njegov se tekst ne može upisati natrag bajt po bajt';
 

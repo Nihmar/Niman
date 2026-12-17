@@ -584,6 +584,17 @@ final class NorwegianStrings extends Strings {
   String get epubEditLeaveKeep => 'Behold kladden og forlat';
 
   @override
+  String get epubEditPreviousChange => 'Forrige endring';
+
+  @override
+  String get epubEditNextChange => 'Neste endring';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Det er ingenting å vise i teksten: endringene som er igjen er avsnitt '
+      'du fjernet.';
+
+  @override
   String get epubLockBytes => 'teksten kan ikke skrives tilbake byte for byte';
 
   @override

@@ -584,6 +584,17 @@ final class DanishStrings extends Strings {
   String get epubEditLeaveKeep => 'Behold kladden og forlad';
 
   @override
+  String get epubEditPreviousChange => 'Forrige ændring';
+
+  @override
+  String get epubEditNextChange => 'Næste ændring';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Der er intet at vise i teksten: de resterende ændringer er afsnit, du '
+      'har fjernet.';
+
+  @override
   String get epubLockBytes =>
       'dens tekst kan ikke skrives tilbage byte for byte';
 

@@ -608,6 +608,17 @@ final class GreekStrings extends Strings {
   String get epubEditLeaveKeep => 'Διατήρηση προχείρου και έξοδος';
 
   @override
+  String get epubEditPreviousChange => 'Προηγούμενη αλλαγή';
+
+  @override
+  String get epubEditNextChange => 'Επόμενη αλλαγή';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Δεν υπάρχει τίποτα να εμφανιστεί στο κείμενο: οι υπόλοιπες αλλαγές '
+      'είναι παράγραφοι που αφαιρέσατε.';
+
+  @override
   String get epubLockBytes =>
       'το κείμενό του δεν μπορεί να γραφτεί πίσω byte προς byte';
 

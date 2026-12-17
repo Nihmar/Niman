@@ -589,6 +589,17 @@ final class AlbanianStrings extends Strings {
   String get epubEditLeaveKeep => 'Mbaj skicën dhe dil';
 
   @override
+  String get epubEditPreviousChange => 'Ndryshimi i mëparshëm';
+
+  @override
+  String get epubEditNextChange => 'Ndryshimi tjetër';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Nuk ka asgjë për të treguar në tekst: ndryshimet e mbetura janë '
+      'paragrafë që keni hequr.';
+
+  @override
   String get epubLockBytes =>
       'teksti i tij nuk mund të shkruhet përsëri bajt pas bajti';
 

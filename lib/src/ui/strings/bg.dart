@@ -599,6 +599,16 @@ final class BulgarianStrings extends Strings {
   String get epubEditLeaveKeep => 'Запази черновата и излез';
 
   @override
+  String get epubEditPreviousChange => 'Предишна промяна';
+
+  @override
+  String get epubEditNextChange => 'Следваща промяна';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'В текста няма какво да се покаже: останалите промени са изтрити абзаци.';
+
+  @override
   String get epubLockBytes =>
       'текстът ѝ не може да се запише обратно байт по байт';
 

@@ -595,6 +595,17 @@ final class PortugueseStrings extends Strings {
   String get epubEditLeaveKeep => 'Manter o rascunho e sair';
 
   @override
+  String get epubEditPreviousChange => 'Alteração anterior';
+
+  @override
+  String get epubEditNextChange => 'Alteração seguinte';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Nada para mostrar no texto: as alterações que restam são parágrafos que '
+      'foram removidos.';
+
+  @override
   String get epubLockBytes => 'o seu texto não pode ser reescrito byte a byte';
 
   @override

@@ -595,6 +595,17 @@ final class SlovakStrings extends Strings {
   String get epubEditLeaveKeep => 'Ponechať koncept a odísť';
 
   @override
+  String get epubEditPreviousChange => 'Predchádzajúca zmena';
+
+  @override
+  String get epubEditNextChange => 'Ďalšia zmena';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'V texte nie je čo ukázať: zostávajúce zmeny sú odseky, ktoré ste '
+      'odstránili.';
+
+  @override
   String get epubLockBytes => 'jeho text sa nedá zapísať späť bajt po bajte';
 
   @override

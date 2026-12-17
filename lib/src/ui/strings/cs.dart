@@ -592,6 +592,17 @@ final class CzechStrings extends Strings {
   String get epubEditLeaveKeep => 'Ponechat koncept a odejít';
 
   @override
+  String get epubEditPreviousChange => 'Předchozí změna';
+
+  @override
+  String get epubEditNextChange => 'Další změna';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'V textu není co ukázat: zbývající změny jsou odstavce, které jste '
+      'odstranili.';
+
+  @override
   String get epubLockBytes => 'jeho text nelze zapsat zpět bajt po bajtu';
 
   @override

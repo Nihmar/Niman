@@ -590,6 +590,17 @@ final class LithuanianStrings extends Strings {
   String get epubEditLeaveKeep => 'Palikti juodraštį ir išeiti';
 
   @override
+  String get epubEditPreviousChange => 'Ankstesnis pakeitimas';
+
+  @override
+  String get epubEditNextChange => 'Kitas pakeitimas';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Tekste nėra ką parodyti: likę pakeitimai yra pastraipos, kurias '
+      'pašalinote.';
+
+  @override
   String get epubLockBytes =>
       'jos teksto negalima įrašyti atgal baitas į baitą';
 

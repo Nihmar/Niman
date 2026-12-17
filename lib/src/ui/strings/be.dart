@@ -599,6 +599,16 @@ final class BelarusianStrings extends Strings {
   String get epubEditLeaveKeep => 'Пакінуць чарнавік і выйсці';
 
   @override
+  String get epubEditPreviousChange => 'Папярэдняя змена';
+
+  @override
+  String get epubEditNextChange => 'Наступная змена';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'У тэксце няма чаго паказаць: засталіся толькі выдаленыя вамі абзацы.';
+
+  @override
   String get epubLockBytes => 'яго тэкст нельга запісаць назад байт у байт';
 
   @override

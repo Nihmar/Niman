@@ -572,6 +572,17 @@ final class TurkishStrings extends Strings {
   String get epubEditLeaveKeep => 'Taslağı sakla ve çık';
 
   @override
+  String get epubEditPreviousChange => 'Önceki değişiklik';
+
+  @override
+  String get epubEditNextChange => 'Sonraki değişiklik';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Metinde gösterilecek bir şey yok: kalan değişiklikler sildiğiniz '
+      'paragraflardır.';
+
+  @override
   String get epubLockBytes => 'metni bayt bayt geri yazılamaz';
 
   @override

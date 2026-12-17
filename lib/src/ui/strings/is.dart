@@ -591,6 +591,17 @@ final class IcelandicStrings extends Strings {
   String get epubEditLeaveKeep => 'Geyma drögin og hætta';
 
   @override
+  String get epubEditPreviousChange => 'Fyrri breyting';
+
+  @override
+  String get epubEditNextChange => 'Næsta breyting';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Ekkert að sýna í textanum: breytingarnar sem eftir eru eru efnisgreinar '
+      'sem þú fjarlægðir.';
+
+  @override
   String get epubLockBytes =>
       'ekki er hægt að skrifa texta þess aftur bæti fyrir bæti';
 

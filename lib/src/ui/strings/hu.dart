@@ -583,6 +583,17 @@ final class HungarianStrings extends Strings {
   String get epubEditLeaveKeep => 'Piszkozat megtartása és kilépés';
 
   @override
+  String get epubEditPreviousChange => 'Előző módosítás';
+
+  @override
+  String get epubEditNextChange => 'Következő módosítás';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'A szövegben nincs mit mutatni: a megmaradt módosítások az általad '
+      'eltávolított bekezdések.';
+
+  @override
   String get epubLockBytes => 'a szövege nem írható vissza bájtról bájtra';
 
   @override

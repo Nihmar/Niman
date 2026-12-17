@@ -602,6 +602,17 @@ final class PolishStrings extends Strings {
   String get epubEditLeaveKeep => 'Zachowaj wersję roboczą i wyjdź';
 
   @override
+  String get epubEditPreviousChange => 'Poprzednia zmiana';
+
+  @override
+  String get epubEditNextChange => 'Następna zmiana';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'W tekście nie ma nic do pokazania: pozostałe zmiany to usunięte '
+      'akapity.';
+
+  @override
   String get epubLockBytes =>
       'jego tekstu nie można zapisać z powrotem bajt po bajcie';
 

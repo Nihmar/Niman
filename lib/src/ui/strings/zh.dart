@@ -528,6 +528,15 @@ final class ChineseStrings extends Strings {
   String get epubEditLeaveKeep => '保留草稿并离开';
 
   @override
+  String get epubEditPreviousChange => '上一处更改';
+
+  @override
+  String get epubEditNextChange => '下一处更改';
+
+  @override
+  String get epubEditNoChangeToShow => '文本中没有可显示的内容：剩下的更改是你删除的段落。';
+
+  @override
   String get epubLockBytes => '其文本无法逐字节写回';
 
   @override

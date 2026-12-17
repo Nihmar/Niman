@@ -13,14 +13,41 @@ import 'package:niman/src/ui/epub_edit/epub_edit_actions.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/strings.dart';
 
-/// The toolbar's buttons: undo and redo, the formats, find, and the rest in
-/// a menu.
+/// The two buttons that go to the previous and the next change.
+typedef EpubChangeButtons = ({
+  VoidCallback onPrevious,
+  VoidCallback onNext,
+  bool enabled,
+});
+
+/// The changes' buttons as the bar draws them, greyed when there is none.
+List<Widget> _changeButtons(EpubChangeButtons changes) => [
+  IconButton(
+    key: const Key('epub-edit-previous-change'),
+    tooltip: AppStrings.epubEditPreviousChange,
+    icon: const Icon(Icons.keyboard_arrow_up),
+    visualDensity: VisualDensity.compact,
+    onPressed: changes.enabled ? changes.onPrevious : null,
+  ),
+  IconButton(
+    key: const Key('epub-edit-next-change'),
+    tooltip: AppStrings.epubEditNextChange,
+    icon: const Icon(Icons.keyboard_arrow_down),
+    visualDensity: VisualDensity.compact,
+    onPressed: changes.enabled ? changes.onNext : null,
+  ),
+];
+
+/// The toolbar's buttons: undo and redo, the formats, the changes' buttons
+/// when [changes] is given (the bar has them otherwise), find, and the rest
+/// in a menu.
 List<EditorToolbarButton> epubEditButtons({
   required EpubEditActions actions,
   required EditHistory? history,
   required Set<ToolbarItem> active,
   required VoidCallback onFind,
   required ValueChanged<Rect?> onMore,
+  EpubChangeButtons? changes,
 }) {
   final run = actions.actions;
   return [
@@ -65,6 +92,24 @@ List<EditorToolbarButton> epubEditButtons({
             ? (anchor) => actions.headingAt(anchor)
             : null,
       ),
+    if (changes != null) ...[
+      EditorToolbarButton(
+        key: const Key('epub-edit-previous-change'),
+        icon: Icons.keyboard_arrow_up,
+        tooltip: AppStrings.epubEditPreviousChange,
+        group: 'changes',
+        enabled: changes.enabled,
+        onPressed: changes.onPrevious,
+      ),
+      EditorToolbarButton(
+        key: const Key('epub-edit-next-change'),
+        icon: Icons.keyboard_arrow_down,
+        tooltip: AppStrings.epubEditNextChange,
+        group: 'changes',
+        enabled: changes.enabled,
+        onPressed: changes.onNext,
+      ),
+    ],
     EditorToolbarButton(
       key: const Key('epub-edit-find'),
       icon: Icons.search,
@@ -99,6 +144,7 @@ final class EpubEditBar extends StatelessWidget {
     required this.changed,
     required this.onRead,
     required this.onCancel,
+    required this.changes,
     this.onSave,
     this.toolbar,
     this.compact = false,
@@ -115,6 +161,11 @@ final class EpubEditBar extends StatelessWidget {
   /// what becomes of the changes. A phone's close button does it, a
   /// desktop's Cancel.
   final VoidCallback onCancel;
+
+  /// The buttons that go to the previous and the next change; they stand
+  /// beside what is said of the changes where there is room for it, and
+  /// elsewhere the toolbar has them.
+  final EpubChangeButtons changes;
 
   /// Opens the review before saving; null leaves Save greyed.
   final VoidCallback? onSave;
@@ -189,6 +240,7 @@ final class EpubEditBar extends StatelessWidget {
               if (!compact && roomy) ...[
                 const SizedBox(width: 12),
                 SizedBox(width: 200, child: status),
+                ..._changeButtons(changes),
               ],
               if (!compact) ...[
                 const SizedBox(width: 12),

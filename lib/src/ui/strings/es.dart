@@ -598,6 +598,17 @@ final class SpanishStrings extends Strings {
   String get epubEditLeaveKeep => 'Conservar borrador y salir';
 
   @override
+  String get epubEditPreviousChange => 'Cambio anterior';
+
+  @override
+  String get epubEditNextChange => 'Cambio siguiente';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'No hay nada que mostrar en el texto: los cambios que quedan son '
+      'párrafos que quitaste.';
+
+  @override
   String get epubLockBytes =>
       'su texto no se puede volver a escribir byte a byte';
 

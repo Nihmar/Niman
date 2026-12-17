@@ -585,6 +585,17 @@ final class EnglishStrings extends Strings {
   String get epubEditLeaveKeep => 'Keep draft and leave';
 
   @override
+  String get epubEditPreviousChange => 'Previous change';
+
+  @override
+  String get epubEditNextChange => 'Next change';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Nothing to show in the text: the changes left are paragraphs you took '
+      'out.';
+
+  @override
   String get epubLockBytes => 'its text cannot be written back byte for byte';
 
   @override

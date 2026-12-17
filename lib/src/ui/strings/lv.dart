@@ -585,6 +585,16 @@ final class LatvianStrings extends Strings {
   String get epubEditLeaveKeep => 'Paturēt melnrakstu un iziet';
 
   @override
+  String get epubEditPreviousChange => 'Iepriekšējā izmaiņa';
+
+  @override
+  String get epubEditNextChange => 'Nākamā izmaiņa';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Tekstā nav ko parādīt: atlikušās izmaiņas ir rindkopas, ko noņēmāt.';
+
+  @override
   String get epubLockBytes =>
       'tās tekstu nevar ierakstīt atpakaļ baits pa baitam';
 

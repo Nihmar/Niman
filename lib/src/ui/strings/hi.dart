@@ -577,6 +577,16 @@ final class HindiStrings extends Strings {
   String get epubEditLeaveKeep => 'ड्राफ़्ट रखें और बाहर निकलें';
 
   @override
+  String get epubEditPreviousChange => 'पिछला बदलाव';
+
+  @override
+  String get epubEditNextChange => 'अगला बदलाव';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'पाठ में दिखाने को कुछ नहीं है: बाकी बदलाव आपके हटाए हुए अनुच्छेद हैं।';
+
+  @override
   String get epubLockBytes => 'इसका पाठ बाइट-दर-बाइट वापस नहीं लिखा जा सकता';
 
   @override
