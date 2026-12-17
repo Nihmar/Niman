@@ -474,9 +474,6 @@ final class ItalianStrings extends Strings {
   String get epubEditFromHere => 'Modifica da qui';
 
   @override
-  String get epubEditBack => 'Torna alla lettura';
-
-  @override
   String get epubEditPreviousChapter => 'Capitolo precedente';
 
   @override
@@ -590,6 +587,42 @@ final class ItalianStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Nuovo paragrafo';
+
+  @override
+  String get epubEditLeaveTitle => 'Uscire con modifiche non salvate?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Le tue modifiche non sono ancora salvate nel libro. Conservale come '
+      'bozza su questo dispositivo per continuare più tardi, oppure scartale: '
+      'non si può annullare.';
+
+  @override
+  String get epubEditLeaveKeep => 'Conserva la bozza ed esci';
+
+  @override
+  String get epubEditPreviousChange => 'Modifica precedente';
+
+  @override
+  String get epubEditNextChange => 'Modifica successiva';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Niente da mostrare nel testo: le modifiche rimaste sono paragrafi che '
+      'hai tolto.';
+
+  @override
+  String get epubEditReadTooltip =>
+      'Torna alla lettura. Le tue modifiche restano come bozza su questo '
+      'dispositivo.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Rivedi le modifiche, poi salvale nel libro';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Esci dall’editor. Se ci sono modifiche, scegli tu che cosa farne.';
 
   @override
   String get epubLockBytes =>

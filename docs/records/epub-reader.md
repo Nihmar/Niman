@@ -611,6 +611,37 @@ books' look. Mockups: `docs/design/epub-edit/` (`sp.png` the phone,
   menu. Only the formats the write-back can store are offered: bold,
   italic, a heading, a quote, and a line break inside the paragraph.
   There is no wikilink suggester, no context menu of inserts.
+- **The bar** (`EpubEditBar`): Read | Edit, the toolbar on a desktop, what is
+  said of the changes, Cancel and Save. Read keeps the draft, as Esc and
+  Back do. **Cancel** (`EpubEditorState._cancel`): with nothing unsaved
+  (`EpubEditSession.hasUnsavedChanges`, which also looks at the open
+  chapters' text, since the counts trail an edit by the draft's rest) it
+  leaves at once; else `askEpubEditLeave` offers keep-and-leave, discard
+  (`EpubEditHost.discard`, which says whether it did: not while another
+  pane edits the book) or go on; a dismissed question is going on. On a
+  phone the close button is the Cancel, a button of its own having no room.
+  Save's tooltip says a review comes first; Read's that the changes stay as
+  a draft. Below `EpubEditBar.roomyWidth` — scaled by the text size, as the
+  status line and the changes' buttons need more room with it — nothing
+  more is added to the row, and a phone's pill is scaled down (`FittedBox`)
+  rather than overflow a large text. `test/widget/epub_edit_bar_test.dart`
+  lays the bar out at 360, 480, 600, 860 and 1280 px, in every language,
+  at text 1 and 1.3.
+- **Previous and next change**: `EpubEditSession.changeFrom` finds the
+  paragraph of the chapter, then of the next chapter in the book's order
+  that has changes (counted, or opened), round to the start. A paragraph is
+  a run of lines between blank ones (`ChangedParagraphs`), changed when one
+  of its lines is not a line of the chapter as it was
+  (`ChapterMarks.isChangedLine`, the test `changedIn` starts from, which
+  also holds for a line that only lost words): the marks are not computed a
+  second time, and only the lines between the caret and the change are
+  read, on a press, never per keystroke. Paragraphs taken out leave nothing
+  in the text: they are counted, and not reachable (a notice says so). No
+  shortcut yet: a key is an `AppCommand` of the remappable map, with its
+  strings, its entry in Settings and its line in `shortcuts.md`, and the
+  alt-arrows and the find's keys are taken; to be added if the buttons
+  prove too far. No `n / m` either: it would need the whole chapter
+  scanned after every edit.
 - **Enter is a paragraph** (`SourceBehaviour.paragraphKeys`, off for
   notes): a line break inside a paragraph is only a space in a book, so
   Enter writes a blank line; Shift+Enter (the ⋮ menu's *Line break* on a

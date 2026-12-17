@@ -1429,8 +1429,27 @@ into the library and it has them all, opening where you were reading online.
 
 An EPUB of a library can be edited, a chapter at a time, as a note is:
 **⋮ → Edit text**, or **Edit from here** in the menu of a selected
-passage, which opens the chapter with the cursor there. **Read | Edit**
-at the top goes back to the book, at the place you were writing.
+passage, which opens the chapter with the cursor there.
+
+At the top of the editor:
+
+- **Read | Edit** goes back to the book, at the place you were writing, and
+  keeps your changes as a draft on this device.
+- **Cancel** leaves the editor too. With nothing changed it leaves at once.
+  With changes it asks what becomes of them: **Keep draft and leave**,
+  **Discard**, or **Continue editing**. On a phone the **✕** before the
+  pill is the Cancel, to keep the bar short. **Esc**, and Back on a phone,
+  only leave and keep the draft: they never discard anything.
+- **Save** opens the review of the changes first (see
+  [below](#saving-into-the-book)); it is greyed while nothing is changed.
+- **Previous change** and **Next change** (arrows beside what is said of the
+  changes in a wide window, in the toolbar in a narrower one and on a phone,
+  where the toolbar scrolls) take the cursor to the paragraph you changed
+  before or after the one you are in, and past the last of a chapter into
+  the next chapter that has changes, in the book's order, round to the
+  first. They are greyed while nothing is changed. If all that is left is
+  paragraphs you took out, there is nothing in the text to go to, and the
+  editor says so.
 
 - The chapter is the live editor in the books' look. Bold, italic, a
   heading, a quote, undo and redo, find and replace. **Enter** starts a

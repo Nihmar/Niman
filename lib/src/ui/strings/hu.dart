@@ -465,9 +465,6 @@ final class HungarianStrings extends Strings {
   String get epubEditFromHere => 'Szerkesztés innen';
 
   @override
-  String get epubEditBack => 'Vissza az olvasáshoz';
-
-  @override
   String get epubEditPreviousChapter => 'Előző fejezet';
 
   @override
@@ -572,6 +569,43 @@ final class HungarianStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Új bekezdés';
+
+  @override
+  String get epubEditLeaveTitle => 'Kilépsz a nem mentett módosításokkal?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'A módosításaid még nincsenek elmentve a könyvbe. Tartsd meg őket '
+      'piszkozatként ezen az eszközön, hogy később folytathasd, vagy vesd el '
+      'őket: ez nem vonható vissza.';
+
+  @override
+  String get epubEditLeaveKeep => 'Piszkozat megtartása és kilépés';
+
+  @override
+  String get epubEditPreviousChange => 'Előző módosítás';
+
+  @override
+  String get epubEditNextChange => 'Következő módosítás';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'A szövegben nincs mit mutatni: a megmaradt módosítások az általad '
+      'eltávolított bekezdések.';
+
+  @override
+  String get epubEditReadTooltip =>
+      'Vissza az olvasáshoz. A módosításaid piszkozatként megmaradnak ezen az '
+      'eszközön.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Nézd át a módosításokat, aztán mentsd őket a könyvbe';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Kilépés a szerkesztőből. Ha vannak módosítások, te döntöd el, mi legyen '
+      'velük.';
 
   @override
   String get epubLockBytes => 'a szövege nem írható vissza bájtról bájtra';

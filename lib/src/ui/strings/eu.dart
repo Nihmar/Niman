@@ -465,9 +465,6 @@ final class BasqueStrings extends Strings {
   String get epubEditFromHere => 'Editatu hemendik';
 
   @override
-  String get epubEditBack => 'Itzuli irakurtzera';
-
-  @override
   String get epubEditPreviousChapter => 'Aurreko kapitulua';
 
   @override
@@ -575,6 +572,43 @@ final class BasqueStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Paragrafo berria';
+
+  @override
+  String get epubEditLeaveTitle => 'Gorde gabeko aldaketekin irten?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Zure aldaketak ez daude oraindik liburuan gordeta. Gorde itzazu '
+      'zirriborro gisa gailu honetan geroago jarraitzeko, edo baztertu itzazu: '
+      'ezin da desegin.';
+
+  @override
+  String get epubEditLeaveKeep => 'Mantendu zirriborroa eta irten';
+
+  @override
+  String get epubEditPreviousChange => 'Aurreko aldaketa';
+
+  @override
+  String get epubEditNextChange => 'Hurrengo aldaketa';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Testuan ez dago ezer erakusteko: gelditzen diren aldaketak kendu '
+      'dituzun paragrafoak dira.';
+
+  @override
+  String get epubEditReadTooltip =>
+      'Itzuli irakurketara. Zure aldaketak zirriborro gisa geratzen dira gailu '
+      'honetan.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Berrikusi aldaketak, eta gero gorde itzazu liburuan';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Irten editoretik. Aldaketarik badago, zuk erabakitzen duzu zer egin '
+      'haiekin.';
 
   @override
   String get epubLockBytes => 'bere testua ezin da bytez byte berridatzi';

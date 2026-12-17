@@ -472,9 +472,6 @@ final class DutchStrings extends Strings {
   String get epubEditFromHere => 'Vanaf hier bewerken';
 
   @override
-  String get epubEditBack => 'Terug naar lezen';
-
-  @override
   String get epubEditPreviousChapter => 'Vorig hoofdstuk';
 
   @override
@@ -589,6 +586,41 @@ final class DutchStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Nieuwe alinea';
+
+  @override
+  String get epubEditLeaveTitle => 'Weggaan met niet-opgeslagen wijzigingen?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Je wijzigingen zijn nog niet in het boek opgeslagen. Bewaar ze als '
+      'concept op dit apparaat om later verder te gaan, of verwerp ze: dat kan '
+      'niet ongedaan worden gemaakt.';
+
+  @override
+  String get epubEditLeaveKeep => 'Concept bewaren en weggaan';
+
+  @override
+  String get epubEditPreviousChange => 'Vorige wijziging';
+
+  @override
+  String get epubEditNextChange => 'Volgende wijziging';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Er is niets te tonen in de tekst: de resterende wijzigingen zijn '
+      'alinea’s die je hebt verwijderd.';
+
+  @override
+  String get epubEditReadTooltip =>
+      'Terug naar lezen. Je wijzigingen blijven als concept op dit apparaat.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Bekijk de wijzigingen en sla ze daarna op in het boek';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'De editor verlaten. Als er wijzigingen zijn, kies je wat ermee gebeurt.';
 
   @override
   String get epubLockBytes =>

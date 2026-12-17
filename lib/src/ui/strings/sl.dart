@@ -469,9 +469,6 @@ final class SlovenianStrings extends Strings {
   String get epubEditFromHere => 'Uredi od tu';
 
   @override
-  String get epubEditBack => 'Nazaj na branje';
-
-  @override
   String get epubEditPreviousChapter => 'Prejšnje poglavje';
 
   @override
@@ -596,6 +593,41 @@ final class SlovenianStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Nov odstavek';
+
+  @override
+  String get epubEditLeaveTitle => 'Zapustiti z neshranjenimi spremembami?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Vaše spremembe še niso shranjene v knjigi. Obdržite jih kot osnutek v '
+      'tej napravi, da boste nadaljevali pozneje, ali jih zavrzite: tega ni '
+      'mogoče razveljaviti.';
+
+  @override
+  String get epubEditLeaveKeep => 'Obdrži osnutek in zapusti';
+
+  @override
+  String get epubEditPreviousChange => 'Prejšnja sprememba';
+
+  @override
+  String get epubEditNextChange => 'Naslednja sprememba';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'V besedilu ni česa pokazati: preostale spremembe so odstavki, ki ste '
+      'jih odstranili.';
+
+  @override
+  String get epubEditReadTooltip =>
+      'Nazaj na branje. Vaše spremembe ostanejo kot osnutek v tej napravi.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Preglejte spremembe, nato jih shranite v knjigo';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Zapusti urejevalnik. Če so spremembe, izberete, kaj se z njimi zgodi.';
 
   @override
   String get epubLockBytes =>

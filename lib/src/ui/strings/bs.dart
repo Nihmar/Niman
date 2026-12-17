@@ -468,9 +468,6 @@ final class BosnianStrings extends Strings {
   String get epubEditFromHere => 'Uredi odavde';
 
   @override
-  String get epubEditBack => 'Nazad na čitanje';
-
-  @override
   String get epubEditPreviousChapter => 'Prethodno poglavlje';
 
   @override
@@ -586,6 +583,40 @@ final class BosnianStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Novi pasus';
+
+  @override
+  String get epubEditLeaveTitle => 'Izaći s nespremljenim izmjenama?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Vaše izmjene još nisu spremljene u knjigu. Zadržite ih kao nacrt na '
+      'ovom uređaju da biste nastavili kasnije ili ih odbacite: odbacivanje se '
+      'ne može poništiti.';
+
+  @override
+  String get epubEditLeaveKeep => 'Zadrži nacrt i izađi';
+
+  @override
+  String get epubEditPreviousChange => 'Prethodna izmjena';
+
+  @override
+  String get epubEditNextChange => 'Sljedeća izmjena';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'U tekstu nema šta prikazati: preostale izmjene su obrisani odlomci.';
+
+  @override
+  String get epubEditReadTooltip =>
+      'Nazad na čitanje. Vaše izmjene ostaju kao nacrt na ovom uređaju.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Pregledajte izmjene, pa ih spremite u knjigu';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Izlaz iz uređivača. Ako ima izmjena, vi birate što će biti s njima.';
 
   @override
   String get epubLockBytes =>

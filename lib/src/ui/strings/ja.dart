@@ -431,9 +431,6 @@ final class JapaneseStrings extends Strings {
   String get epubEditFromHere => 'ここから編集';
 
   @override
-  String get epubEditBack => '読書に戻る';
-
-  @override
   String get epubEditPreviousChapter => '前の章';
 
   @override
@@ -524,6 +521,34 @@ final class JapaneseStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => '新しい段落';
+
+  @override
+  String get epubEditLeaveTitle => '未保存の変更を残して閉じますか？';
+
+  @override
+  String get epubEditLeaveBody =>
+      'この本にはまだ保存されていない変更があります。後で続けられるよう、この端末に下書きとして残すか、破棄してください。破棄は元に戻せません。';
+
+  @override
+  String get epubEditLeaveKeep => '下書きを残して閉じる';
+
+  @override
+  String get epubEditPreviousChange => '前の変更';
+
+  @override
+  String get epubEditNextChange => '次の変更';
+
+  @override
+  String get epubEditNoChangeToShow => '本文に表示できるものはありません。残っている変更は、削除した段落です。';
+
+  @override
+  String get epubEditReadTooltip => '閲覧に戻ります。変更はこの端末に下書きとして残ります。';
+
+  @override
+  String get epubEditSaveTooltip => '変更を確認してから、本に保存します';
+
+  @override
+  String get epubEditCancelTooltip => '編集を終了します。変更がある場合は、その扱いを選べます。';
 
   @override
   String get epubLockBytes => '本文をバイト単位で元どおりに書き戻せない';

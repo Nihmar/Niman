@@ -427,9 +427,6 @@ final class ChineseStrings extends Strings {
   String get epubEditFromHere => '从这里开始编辑';
 
   @override
-  String get epubEditBack => '返回阅读';
-
-  @override
   String get epubEditPreviousChapter => '上一章';
 
   @override
@@ -519,6 +516,34 @@ final class ChineseStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => '新段落';
+
+  @override
+  String get epubEditLeaveTitle => '要带着未保存的更改离开吗？';
+
+  @override
+  String get epubEditLeaveBody =>
+      '你的更改尚未保存到书中。可以把它们作为草稿保留在此设备上，以便稍后继续；也可以放弃它们，放弃后无法撤销。';
+
+  @override
+  String get epubEditLeaveKeep => '保留草稿并离开';
+
+  @override
+  String get epubEditPreviousChange => '上一处更改';
+
+  @override
+  String get epubEditNextChange => '下一处更改';
+
+  @override
+  String get epubEditNoChangeToShow => '文本中没有可显示的内容：剩下的更改是你删除的段落。';
+
+  @override
+  String get epubEditReadTooltip => '返回阅读。你的更改会作为草稿保留在此设备上。';
+
+  @override
+  String get epubEditSaveTooltip => '先查看更改，然后保存到书中';
+
+  @override
+  String get epubEditCancelTooltip => '离开编辑器。如果有更改，由你选择如何处理。';
 
   @override
   String get epubLockBytes => '其文本无法逐字节写回';

@@ -195,6 +195,59 @@ final class EpubEditSession extends ChangeNotifier {
   /// Whether there is anything to keep.
   bool get hasChanges => changedParagraphs > 0 || unplacedParagraphs > 0;
 
+  /// Whether there is anything not in the book yet: what [hasChanges] says,
+  /// and what was written in a chapter since the last count, which has not
+  /// caught up with it.
+  bool get hasUnsavedChanges =>
+      hasChanges || _open.values.any((editing) => editing.isChanged);
+
+  /// The chapters that have changed paragraphs, as last counted, in reading
+  /// order.
+  List<String> get changedChapters => [
+    for (final file in chapters)
+      if ((_counts[file] ?? 0) > 0) file,
+  ];
+
+  /// Where the change after (or, going [forward] false, before) the line
+  /// [line] of the chapter [file] is: the next changed paragraph of the
+  /// chapter, else the first of the next chapter that has one in the book's
+  /// order, round to the start of the book. The line is of the chapter's
+  /// text as it is edited. Null when no paragraph of the text is changed —
+  /// the changes there are, say, only paragraphs taken out.
+  ///
+  /// Opens the chapters it looks into; one that cannot be opened is passed
+  /// over.
+  Future<({String file, int line})?> changeFrom(
+    String file,
+    int line, {
+    required bool forward,
+  }) async {
+    final here = _open[file];
+    if (here != null) {
+      final found = forward
+          ? here.changes.after(line)
+          : here.changes.before(line);
+      if (found != null) return (file: file, line: found);
+    }
+    final at = chapters.indexOf(file);
+    final changed = changedChapters.toSet();
+    final others = [
+      for (var i = 1; i < chapters.length; i++)
+        chapters[(forward ? at + i : at - i + chapters.length) %
+            chapters.length],
+    ];
+    for (final other in [...others.where(changed.contains), file]) {
+      try {
+        final editing = await open(other);
+        final found = forward ? editing.changes.first : editing.changes.last;
+        if (found != null) return (file: other, line: found);
+      } on ChapterOpenException {
+        continue;
+      }
+    }
+    return null;
+  }
+
   /// Opens the chapter [file] to be edited, with the draft's changes on it.
   /// The chapter once open is the same one every time it is asked for.
   ///

@@ -465,9 +465,6 @@ final class DanishStrings extends Strings {
   String get epubEditFromHere => 'Rediger herfra';
 
   @override
-  String get epubEditBack => 'Tilbage til læsning';
-
-  @override
   String get epubEditPreviousChapter => 'Forrige kapitel';
 
   @override
@@ -573,6 +570,43 @@ final class DanishStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Nyt afsnit';
+
+  @override
+  String get epubEditLeaveTitle => 'Forlad med ændringer, der ikke er gemt?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Dine ændringer er endnu ikke gemt i bogen. Behold dem som en kladde på '
+      'denne enhed for at fortsætte senere, eller kassér dem: det kan ikke '
+      'fortrydes.';
+
+  @override
+  String get epubEditLeaveKeep => 'Behold kladden og forlad';
+
+  @override
+  String get epubEditPreviousChange => 'Forrige ændring';
+
+  @override
+  String get epubEditNextChange => 'Næste ændring';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Der er intet at vise i teksten: de resterende ændringer er afsnit, du '
+      'har fjernet.';
+
+  @override
+  String get epubEditReadTooltip =>
+      'Tilbage til læsning. Dine ændringer bliver som en kladde på denne '
+      'enhed.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Gennemse ændringerne, og gem dem så i bogen';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Forlad editoren. Hvis der er ændringer, vælger du, hvad der sker med '
+      'dem.';
 
   @override
   String get epubLockBytes =>
