@@ -10,7 +10,8 @@ import 'package:niman/src/ui/epub_pane.dart';
 /// Takes the pane away, as closing the app does, and waits until the draft it
 /// had still to write is on disk.
 Future<void> closeEpubPane(WidgetTester tester) async {
-  final pane = find.byType(EpubPane);
+  // Offstage too: the review covers the pane on a phone.
+  final pane = find.byType(EpubPane, skipOffstage: false);
   final session = tester.any(pane)
       ? tester.state<EpubPaneState>(pane).edit.session
       : null;
