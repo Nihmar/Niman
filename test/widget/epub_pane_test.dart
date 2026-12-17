@@ -25,6 +25,7 @@ import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/outside_books.dart';
 import 'package:niman/src/reading/outside_place.dart';
 import 'package:niman/src/reading/reading_positions.dart';
+import 'package:niman/src/reading/reading_progress.dart';
 import 'package:niman/src/ui/attachment_view.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
@@ -34,6 +35,7 @@ import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/epub_builder.dart';
+import '../fakes/text_tops.dart';
 
 void main() {
   late Directory dir;
@@ -413,6 +415,146 @@ void main() {
       expect(view.topAnchor?.line, two.line + 60);
       expect(find.text('Chapter one'), findsNothing);
       await tester.pumpWidget(const SizedBox());
+    });
+
+    /// A novel of long paragraphs on a phone, open in its middle: nothing
+    /// above the page has ever been laid out.
+    Future<ScrollPosition> novel(WidgetTester tester) async {
+      tester.view
+        ..physicalSize = const Size(400, 800)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      String paragraph(int chapter, int at) =>
+          '<p>C${chapter}P$at. '
+          '${List.filled(8 + at * 7 % 60, 'and so it went on').join(' ')}</p>';
+      final path = writeTestEpub(
+        p.join(dir.path, 'novel.epub'),
+        chapters: [
+          for (var chapter = 0; chapter < 6; chapter++)
+            (
+              path: 'c$chapter.xhtml',
+              body:
+                  '<h1>Chapter $chapter</h1>'
+                  '${List.generate(40, (at) => paragraph(chapter, at)).join()}',
+            ),
+        ],
+      ).path;
+      final middle = readEpub(path, p.join(dir.path, 'probe')).chapters[3];
+      await tester.runAsync(
+        () => positions.write(
+          'novel.epub',
+          EpubLocation(chapter: middle.file, line: 20),
+        ),
+      );
+      await pump(tester, path, positions: positions);
+      return tester
+          .state<ScrollableState>(
+            find
+                .descendant(
+                  of: find.byType(MarkdownReadView),
+                  matching: find.byType(Scrollable),
+                )
+                .first,
+          )
+          .position;
+    }
+
+    /// Lets the reader rest in the novel, and closes it once the place it was
+    /// left at is on disk: the write runs on an isolate, and must land
+    /// before the folder goes.
+    Future<void> leave(WidgetTester tester) async {
+      final written = ReadingProgress.written.value;
+      await tester.pump(const Duration(seconds: 2));
+      while (ReadingProgress.written.value == written) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
+        await tester.pump();
+      }
+      await tester.pumpWidget(const SizedBox());
+    }
+
+    final paragraphs = RegExp(r'C\dP\d+');
+
+    testWidgets('dragged back from there, the text follows the finger', (
+      tester,
+    ) async {
+      await novel(tester);
+      for (var drag = 0; drag < 12; drag++) {
+        final finger = await tester.startGesture(const Offset(200, 150));
+        // Past the slop, where the page starts to follow.
+        await finger.moveBy(const Offset(0, 20));
+        await tester.pump();
+        for (var move = 0; move < 12; move++) {
+          final before = textTops(tester, paragraphs);
+          await finger.moveBy(const Offset(0, 40));
+          await tester.pump();
+          final after = textTops(tester, paragraphs);
+          expectMovedBy(before, after, 40, reason: 'drag $drag, move $move');
+        }
+        final left = textTops(tester, paragraphs);
+        await finger.up();
+        await tester.pumpAndSettle();
+        expectMovedBy(left, textTops(tester, paragraphs), 0, reason: 'let go');
+      }
+      await leave(tester);
+    });
+
+    testWidgets('flung back from there, the text glides without a jump', (
+      tester,
+    ) async {
+      final position = await novel(tester);
+      for (var fling = 0; fling < 4; fling++) {
+        await tester.flingFrom(
+          const Offset(200, 150),
+          const Offset(0, 200),
+          2500,
+        );
+        // The frame that still owes the finger's last move.
+        await tester.pump(const Duration(milliseconds: 16));
+        // Each frame moves the text no further than the one before: a page
+        // slowing down, with no step of its own.
+        var last = double.infinity;
+        while (position.isScrollingNotifier.value) {
+          final before = textTops(tester, paragraphs);
+          await tester.pump(const Duration(milliseconds: 16));
+          final after = textTops(tester, paragraphs);
+          final name = before.keys.firstWhere(after.containsKey);
+          final by = after[name]! - before[name]!;
+          expectMovedBy(before, after, by, reason: 'fling $fling');
+          expect(by, greaterThanOrEqualTo(0));
+          expect(by, lessThanOrEqualTo(last + 0.5));
+          last = by;
+        }
+      }
+      await leave(tester);
+    });
+
+    testWidgets('paged back from there, the place kept is the one on screen', (
+      tester,
+    ) async {
+      await novel(tester);
+      tester
+          .state<MarkdownReadViewState>(find.byType(MarkdownReadView))
+          .focus();
+      await tester.pump();
+      for (var page = 0; page < 5; page++) {
+        // Further than the blocks laid out around the page: the ones it
+        // lands among are measured by the frame that shows them.
+        await tester.sendKeyEvent(LogicalKeyboardKey.pageUp);
+        await tester.pumpAndSettle();
+      }
+      final view = tester.state<MarkdownReadViewState>(
+        find.byType(MarkdownReadView),
+      );
+      final pane = tester.state<EpubPaneState>(find.byType(EpubPane));
+      final top = view.topAnchor!;
+      final shown = pane.document!.locationAt(top.line, top.fraction)!;
+      await leave(tester);
+      final written = await tester.runAsync<BookLocation?>(
+        () => positions.read('novel.epub'),
+      );
+      expect(shown.isNear(written), isTrue, reason: '$written, not $shown');
     });
 
     testWidgets('a place in a chapter the book lost opens it at its start', (

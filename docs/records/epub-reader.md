@@ -333,7 +333,9 @@ writes of a library run one after the other, each reading the file afresh.
 
 `ReadingTracker` is what a pane feeds: `placed` once the document is set
 where it was left, `moved` as the view moves (the EPUB pane from the read
-view's `topAnchor` on every scroll, the PDF view from pdfrx's
+view's `topAnchor` on every scroll, and again after the frame that lays
+out what it scrolled to: a page further than the paragraphs around the
+last is placed by estimates until then; the PDF view from pdfrx's
 `visibleRect` against its page layout), `flush` when it lets the document
 go. It writes a place once the reader rests a second, and never a place
 the view merely settled on (`BookLocation.isNear`): a book opened and not
