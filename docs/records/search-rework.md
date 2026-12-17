@@ -887,6 +887,12 @@ fails without its fix (checked by undoing the fix):
 10. *A failed open of the search* is not kept for the session and leaves no
     listener (`book_reading_test`).
 
+**The second review (2026-12-17)**, of those fixes, found four things, fixed
+with their tests: changes that keep coming put the comparison off for ever (the
+wait counts from the first of them now); a book saved while a search converted
+it was counted twice in the cache, and one made while a row waited for its turn
+was made again; and the bound of that cache was described wrongly.
+
 *Measured for 6* (`test/perf/book_places_perf_test.dart`, eight EPUBs of 500
 chapters never opened, a word typed in four letters 150 ms apart, every row of
 every query built as the screen builds them): before, **32 conversions and 3.8

@@ -105,6 +105,7 @@ final class _Bench {
     FileHolds? holds,
     Duration retry = const Duration(minutes: 1),
     Duration longestRetry = const Duration(hours: 1),
+    Duration settle = Duration.zero,
     bool held = false,
   }) => BookQueue(
     store: store,
@@ -113,7 +114,7 @@ final class _Bench {
     languages: () => const {},
     root: 'root',
     holds: holds ?? FileHolds(),
-    settle: Duration.zero,
+    settle: settle,
     retry: retry,
     longestRetry: longestRetry,
     now: held ? () => clock : null,
@@ -400,6 +401,25 @@ void main() {
     bench.fireLast();
     await counted(queue, (c) => c.read == 2);
     expect(bench.reads, ['a.pdf', 'late.pdf']);
+    await queue.stop();
+  });
+
+  test('changes that keep coming do not put the comparison off', () async {
+    bench.files = [_file('a.pdf')];
+    const settle = Duration(seconds: 2);
+    final queue = bench.queue(held: true, settle: settle)..start();
+    await counted(queue, (c) => c.read == 1);
+    await queue.loopEnded;
+    bench
+      ..clock = bench.clock.add(const Duration(minutes: 1))
+      ..files = [_file('a.pdf'), _file('new.pdf')];
+    queue.changed();
+    expect(bench.timers.last.wait, settle);
+    bench.clock = bench.clock.add(const Duration(milliseconds: 1500));
+    queue.changed();
+    expect(bench.timers.last.wait, const Duration(milliseconds: 500));
+    bench.fireLast();
+    await counted(queue, (c) => c.read == 2);
     await queue.stop();
   });
 

@@ -171,6 +171,46 @@ void main() {
     expect(texts.keptBytes, kept);
   });
 
+  test('a file that changes while it is converted is counted once', () async {
+    final h = _Held();
+    final texts = EpubTexts(convert: h.convert);
+    final file = book('saved.epub', 'one');
+    final before = texts.parts(file.path, '', stat: await file.stat());
+    file.writeAsStringSync('another length');
+    final after = texts.parts(file.path, '', stat: await file.stat());
+    await h.release(0);
+    await before;
+    final kept = texts.keptBytes;
+    await h.release(1);
+    await after;
+    expect(h.calls, hasLength(2));
+    expect(texts.keptBytes, kept);
+  });
+
+  test(
+    'a book made while a row waited for its turn is not made again',
+    () async {
+      final h = _Held();
+      final texts = EpubTexts(convert: h.convert);
+      final others = [
+        for (final name in ['a.epub', 'b.epub'])
+          texts.parts(book(name).path, '', stat: await book(name).stat()),
+      ];
+      final same = book('same.epub');
+      final stat = await same.stat();
+      final rows = [
+        for (var i = 0; i < 2; i++) texts.parts(same.path, '', stat: stat),
+      ];
+      await h.release(0);
+      await h.release(2);
+      expect(await rows.first, isNotNull);
+      expect(await rows.last, isNotNull);
+      await h.release(1);
+      await Future.wait(others);
+      expect(h.calls, ['a.epub', 'b.epub', 'same.epub']);
+    },
+  );
+
   test('the bound is in bytes: the oldest book goes first, and a book bigger '
       'than the bound is not kept', () async {
     // 'words b0.epub' is 13 characters, 26 bytes; the bound holds two.

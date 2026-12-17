@@ -114,6 +114,10 @@ final class BookQueue {
     return wait < longestRetry ? wait : longestRetry;
   }
 
+  /// When the first change not compared yet came: the wait counts from it, or
+  /// a library that keeps changing would put the comparison off for ever.
+  DateTime? _dirtySince;
+
   /// How many times in a row the loop itself failed, and when it is tried
   /// again at the soonest.
   int _failures = 0;
@@ -147,6 +151,7 @@ final class BookQueue {
   void changed() {
     if (_stopped) return;
     _dirty = true;
+    _dirtySince ??= _now();
     _failedUntil = null;
     // A loop that is running looks at it before its next file, and when it
     // ends it sets the timer for what it left.
@@ -173,7 +178,7 @@ final class BookQueue {
       final last = _compared;
       final gap = _gap;
       at = last == null || now.difference(last) >= gap
-          ? now.add(settle)
+          ? (_dirtySince ?? now).add(settle)
           : last.add(gap);
     }
     for (final until in _busy.values) {
@@ -244,6 +249,7 @@ final class BookQueue {
       return true;
     }
     _dirty = false;
+    _dirtySince = null;
     final clock = Stopwatch()..start();
     final files = await shelf();
     if (_stopped) return false;
