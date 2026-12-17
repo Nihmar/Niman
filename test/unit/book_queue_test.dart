@@ -374,23 +374,27 @@ void main() {
 
   test('a change that arrives while the loop is ending is not lost', () async {
     bench.files = [_file('a.pdf')];
-    final queue = bench.queue();
-    var arrived = false;
-    // The count that ends the loop is the moment: a new file is listed and the
-    // index says so as the queue is done.
+    // The clock and the timers are held: the comparison a change asks for is
+    // never due in the loop that is ending, which is the window.
+    final queue = bench.queue(held: true);
+    final ending = Completer<void>();
+    // The last count of a loop is its last await: the test is resumed from
+    // here before the loop returns, so the change lands while it is running.
     queue.progress.addListener(() {
       final counts = queue.progress.value;
-      if (arrived ||
-          counts == null ||
-          counts.waiting != 0 ||
-          counts.read != 1) {
-        return;
+      if (counts != null && counts.waiting == 0 && counts.read == 1) {
+        if (!ending.isCompleted) ending.complete();
       }
-      arrived = true;
-      bench.files = [_file('a.pdf'), _file('late.pdf', modified: 50)];
-      queue.changed();
     });
     queue.start();
+    await ending.future;
+    expect(queue.isIdle, isFalse, reason: 'the loop has not ended yet');
+    bench.files = [_file('a.pdf'), _file('late.pdf', modified: 50)];
+    queue.changed();
+    // The loop ends, and sets the timer for what came in as it ended.
+    await when(bench.timersMade, () => bench.timers.isNotEmpty);
+    expect(bench.reads, ['a.pdf']);
+    bench.fireLast();
     await counted(queue, (c) => c.read == 2);
     expect(bench.reads, ['a.pdf', 'late.pdf']);
     await queue.stop();
