@@ -244,9 +244,27 @@ void main() {
       "ELSE '.md' END, 'n' || i, 0, 1000, 1700000000 + i, 1700000000 + i "
       'FROM g',
     );
+    // Before: the shelf read from the table, a walk of every row.
     final clock = Stopwatch()..start();
+    final scanned = (await index.customSelect(shelfScanSql).get()).length;
+    final scan = clock.elapsedMilliseconds;
+    // After: the partial index, built once, then the statement that names it.
+    clock
+      ..reset()
+      ..start();
+    await index.ensureShelfIndex();
+    final built = clock.elapsedMilliseconds;
+    clock
+      ..reset()
+      ..start();
     final shelf = await shelfOf(index);
     final listed = clock.elapsedMilliseconds;
+    final plan = [
+      for (final row
+          in await index.customSelect('EXPLAIN QUERY PLAN $shelfSql').get())
+        row.read<String>('detail'),
+    ];
+    expect(shelf, hasLength(scanned));
     final db = BookIndexDatabase(NativeDatabase.memory());
     addTearDown(db.close);
     final store = BookStore(db);
@@ -260,9 +278,10 @@ void main() {
       ..start();
     final again = await store.reconcile(await shelfOf(index));
     print(
-      '  $notes notes, ${shelf.length} books on the shelf: listed in '
-      '$listed ms, first comparison $first ms, the next one (listing and '
-      'comparing) ${clock.elapsedMilliseconds} ms, changes ${again.any}',
+      '  $notes notes, ${shelf.length} books on the shelf: read from the table '
+      'in $scan ms; index built in $built ms (once); listed through it in '
+      '$listed ms, plan $plan; first comparison $first ms, the next one '
+      '(listing and comparing) ${clock.elapsedMilliseconds} ms',
     );
     expect(again.any, isFalse);
   });
