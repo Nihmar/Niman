@@ -1501,6 +1501,20 @@ final class GalicianStrings extends Strings {
   @override
   String get searchTooShortHint => 'Escribe como mínimo 2 caracteres';
   @override
+  String get searchBooksTitle => 'Buscar dentro de PDF e libros';
+  @override
+  String get searchBooksSubtitle =>
+      'Le en segundo plano o texto dos PDF e EPUB da biblioteca para '
+      'que a busca poida atopalo. Leva de minutos a horas, e as '
+      'palabras gárdanse nun ficheiro só neste dispositivo.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Libros lidos: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Non se puideron ler: $count';
+  @override
+  String get searchBooksNone => 'Non hai ningún PDF nin EPUB na biblioteca';
+  @override
   String get searchNoMatches => 'Sen coincidencias';
   @override
   String get searchLoadMore => 'Mostrar máis';
@@ -1582,6 +1596,10 @@ final class GalicianStrings extends Strings {
       'Mostrando os primeiros $shown de $total';
   @override
   String searchTasksAndEvents(int count) => 'Tarefas e eventos · $count';
+  @override
+  String searchInBooks(int count) => 'En libros · $count';
+  @override
+  String searchBookPage(String page) => 'Páxina $page';
   @override
   String searchNotes(int count) => 'Notas · $count';
   @override

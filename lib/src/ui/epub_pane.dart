@@ -22,6 +22,7 @@ import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/editor/note_column.dart';
 import 'package:niman/src/epub/draft/epub_drafts.dart';
 import 'package:niman/src/epub/editing/epub_edit_saver.dart';
+import 'package:niman/src/epub/epub_cache_dir.dart';
 import 'package:niman/src/epub/epub_document.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/epub/epub_progress.dart';
@@ -34,14 +35,9 @@ import 'package:niman/src/ui/epub_pane_state.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/full_screen.dart';
-import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
 
+export 'package:niman/src/epub/epub_cache_dir.dart' show epubCacheDir;
 export 'package:niman/src/ui/epub_pane_state.dart' show EpubPaneState;
-
-/// The folder of the app's cache the books' pictures go under.
-Future<String> epubCacheDir() async =>
-    p.join((await getApplicationCacheDirectory()).path, 'epub');
 
 /// The EPUB at [path], an absolute path, read in the note pane.
 final class EpubPane extends StatefulWidget {
@@ -57,6 +53,7 @@ final class EpubPane extends StatefulWidget {
     this.positions,
     this.outside,
     this.anchor,
+    this.find,
     this.reloadToken = 0,
     this.linkType = LinkType.wikilink,
     this.onAnnotate,
@@ -111,6 +108,11 @@ final class EpubPane extends StatefulWidget {
   /// in it: `chapter=OEBPS/ch5.xhtml&line=12`. It wins over where the book
   /// was left.
   final String? anchor;
+
+  /// The words a hit of the library search found at [anchor] (#1510): the find
+  /// bar opens on the first, and the first hit at or after the place is the
+  /// current one. Taken once for each list handed.
+  final List<String>? find;
 
   /// Bumped when the same link is followed again, so the book goes back to
   /// its place.

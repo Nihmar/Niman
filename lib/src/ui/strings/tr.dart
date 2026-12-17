@@ -1458,6 +1458,21 @@ final class TurkishStrings extends Strings {
   @override
   String get searchTooShortHint => 'En az 2 karakter yazın';
   @override
+  String get searchBooksTitle => "PDF'lerde ve kitaplarda ara";
+  @override
+  String get searchBooksSubtitle =>
+      'Aramanın bulabilmesi için kitaplıktaki PDF ve EPUB '
+      'dosyalarının metnini arka planda okur. Dakikalardan saatlere '
+      'kadar sürebilir ve sözcükler yalnızca bu cihazda bir dosyada '
+      'saklanır.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Okunan kitaplar: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Okunamadı: $count';
+  @override
+  String get searchBooksNone => 'Kitaplıkta PDF veya EPUB yok';
+  @override
   String get searchNoMatches => 'Eşleşme yok';
   @override
   String get searchLoadMore => 'Daha fazla göster';
@@ -1537,6 +1552,10 @@ final class TurkishStrings extends Strings {
   String searchShowingFirst(int shown, int total) => 'İlk $shown / $total';
   @override
   String searchTasksAndEvents(int count) => 'Görevler ve etkinlikler · $count';
+  @override
+  String searchInBooks(int count) => 'Kitaplarda · $count';
+  @override
+  String searchBookPage(String page) => 'Sayfa $page';
   @override
   String searchNotes(int count) => 'Notlar · $count';
   @override

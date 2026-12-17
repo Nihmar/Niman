@@ -150,7 +150,7 @@ void main() {
           body: SearchScreen(
             controller: session,
             onOpenNote: (_) {},
-            onOpenHit: (_, terms) => opened.add(terms),
+            onOpenHit: (_, terms, [_]) => opened.add(terms),
             source: source,
           ),
         ),

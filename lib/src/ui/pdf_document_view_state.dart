@@ -65,6 +65,9 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
   late final PdfFind _find = PdfFind(_controller);
   bool _finding = false;
 
+  /// The words of the last hit of the library search the bar was opened on.
+  List<String>? _findTaken;
+
   /// The PDF's contents, once read; empty for a PDF without an outline.
   List<PdfContentsEntry> _contents = const [];
 
@@ -141,7 +144,9 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     if (oldWidget.path == widget.path) {
       final anchor = widget.anchor;
       final again =
-          anchor != _anchorTaken || widget.reloadToken != oldWidget.reloadToken;
+          anchor != _anchorTaken ||
+          widget.reloadToken != oldWidget.reloadToken ||
+          _findAsked;
       // Not laid out yet, the PDF takes the link when it is.
       if (anchor == null || !again || !_controller.isReady) return;
       _anchorTaken = anchor;
@@ -150,7 +155,9 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
       _reading.flush();
       unawaited(
         _show(_controller, place).then((shown) {
-          if (shown) _reading.placed(place);
+          if (!shown) return;
+          _reading.placed(place);
+          _findFromSearch(place);
         }),
       );
       return;
@@ -245,6 +252,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     for (final place in [_linked(), saved]) {
       if (place != null && await _show(controller, place)) {
         reading.placed(place);
+        _findFromSearch(place);
         return;
       }
     }
@@ -320,6 +328,23 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
   }
 
   void _openFind() => setState(() => _finding = true);
+
+  /// Whether a hit of the library search is asked for that was not yet.
+  bool get _findAsked =>
+      widget.find != null && !identical(widget.find, _findTaken);
+
+  /// Opens the find bar on the word a hit of the library search found, and
+  /// looks for it from [place]'s page on (#1510). Once for each hit asked for:
+  /// a PDF let go of for a rename and opened again does not open a bar that
+  /// was closed.
+  void _findFromSearch(PdfLocation place) {
+    if (!_findAsked || !mounted) return;
+    _findTaken = widget.find;
+    final word = widget.find!.firstOrNull ?? '';
+    if (word.isEmpty) return;
+    setState(() => _finding = true);
+    _find.findFrom(word, page: place.page);
+  }
 
   /// Puts the find bar away, with its hits.
   void _closeFind() {

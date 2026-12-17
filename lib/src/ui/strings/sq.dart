@@ -1497,6 +1497,20 @@ final class AlbanianStrings extends Strings {
   @override
   String get searchTooShortHint => 'Shkruani të paktën 2 shenja';
   @override
+  String get searchBooksTitle => 'Kërko brenda PDF-ve dhe librave';
+  @override
+  String get searchBooksSubtitle =>
+      'Lexon në prapavijë tekstin e PDF-ve dhe EPUB-ve të bibliotekës '
+      'që kërkimi ta gjejë. Zgjat nga minuta në orë, dhe fjalët ruhen '
+      'në një skedar vetëm në këtë pajisje.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Libra të lexuar: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Nuk u lexuan: $count';
+  @override
+  String get searchBooksNone => 'Nuk ka PDF ose EPUB në bibliotekë';
+  @override
   String get searchNoMatches => 'Nuk ka përputhje';
   @override
   String get searchLoadMore => 'Shfaq më shumë';
@@ -1576,6 +1590,10 @@ final class AlbanianStrings extends Strings {
       'Të parat $shown nga $total';
   @override
   String searchTasksAndEvents(int count) => 'Detyrat dhe ngjarjet · $count';
+  @override
+  String searchInBooks(int count) => 'Në libra · $count';
+  @override
+  String searchBookPage(String page) => 'Faqja $page';
   @override
   String searchNotes(int count) => 'Shënime · $count';
   @override

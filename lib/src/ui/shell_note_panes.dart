@@ -262,6 +262,7 @@ final class ShellNotePanes {
             null => null,
           },
           anchor: selection.request.anchor,
+          find: selection.request.find,
           reloadToken: selection.linksFollowed,
           linkType: settings.editor.linkType,
           onAnnotate: annotating() ? annotate : null,

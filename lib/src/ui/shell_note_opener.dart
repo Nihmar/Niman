@@ -87,9 +87,10 @@ final class ShellNoteOpener {
   /// otherwise hide the selection).
   ///
   /// With the [terms] it matched (#1045) the note shows the first of them
-  /// it holds, selected, with the find bar marking the rest.
-  void fromSearch(String path, [List<String>? terms]) {
-    open(path, find: terms);
+  /// it holds, selected, with the find bar marking the rest. A book or a PDF
+  /// opens at [anchor], the place of the hit (#1510).
+  void fromSearch(String path, [List<String>? terms, String? anchor]) {
+    open(path, anchor: anchor, find: terms);
     logNextFrame('shell', 'search result open first frame');
   }
 

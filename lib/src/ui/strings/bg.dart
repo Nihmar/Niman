@@ -1512,6 +1512,22 @@ final class BulgarianStrings extends Strings {
   @override
   String get searchTooShortHint => 'Въведете поне 2 символа';
   @override
+  String get searchBooksTitle => 'Търсене в PDF файлове и книги';
+  @override
+  String get searchBooksSubtitle =>
+      'Чете на заден план текста на PDF и EPUB файловете в '
+      'библиотеката, за да може търсенето да го намира. Отнема от '
+      'минути до часове, а думите се пазят във файл само на това '
+      'устройство.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Прочетени книги: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) =>
+      'Не можаха да бъдат прочетени: $count';
+  @override
+  String get searchBooksNone => 'Няма PDF или EPUB файлове в библиотеката';
+  @override
   String get searchNoMatches => 'Няма резултати';
   @override
   String get searchLoadMore => 'Покажи още';
@@ -1589,6 +1605,10 @@ final class BulgarianStrings extends Strings {
   String searchShowingFirst(int shown, int total) => 'Първите $shown от $total';
   @override
   String searchTasksAndEvents(int count) => 'Задачи и събития · $count';
+  @override
+  String searchInBooks(int count) => 'В книгите · $count';
+  @override
+  String searchBookPage(String page) => 'Страница $page';
   @override
   String searchNotes(int count) => 'Бележки · $count';
   @override

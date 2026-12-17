@@ -1519,6 +1519,21 @@ final class MacedonianStrings extends Strings {
   @override
   String get searchTooShortHint => 'Пишете барем 2 знака';
   @override
+  String get searchBooksTitle => 'Пребарувај во PDF и книги';
+  @override
+  String get searchBooksSubtitle =>
+      'Во позадина го чита текстот на PDF и EPUB датотеките од '
+      'библиотеката за пребарувањето да може да го најде. Трае од '
+      'минути до часови, а зборовите се чуваат во датотека само на '
+      'овој уред.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Прочитани книги: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Не можеше да се прочита: $count';
+  @override
+  String get searchBooksNone => 'Нема PDF или EPUB во библиотеката';
+  @override
   String get searchNoMatches => 'Нема совпаѓања';
   @override
   String get searchLoadMore => 'Прикажи повеќе';
@@ -1597,6 +1612,10 @@ final class MacedonianStrings extends Strings {
   String searchShowingFirst(int shown, int total) => 'Првите $shown од $total';
   @override
   String searchTasksAndEvents(int count) => 'Задачи и настани · $count';
+  @override
+  String searchInBooks(int count) => 'Во книги · $count';
+  @override
+  String searchBookPage(String page) => 'Страница $page';
   @override
   String searchNotes(int count) => 'Белешки · $count';
   @override

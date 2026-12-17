@@ -1520,6 +1520,20 @@ final class SlovenianStrings extends Strings {
   @override
   String get searchTooShortHint => 'Vpisajte vsaj 2 znaka';
   @override
+  String get searchBooksTitle => 'Iskanje po PDF-jih in knjigah';
+  @override
+  String get searchBooksSubtitle =>
+      'V ozadju prebere besedilo PDF-jev in EPUB-ov v knjižnici, da '
+      'ga iskanje lahko najde. Traja od minut do ur, besede pa se '
+      'shranjujejo v datoteko samo v tej napravi.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Prebrane knjige: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Ni bilo mogoče prebrati: $count';
+  @override
+  String get searchBooksNone => 'V knjižnici ni PDF-jev ali EPUB-ov';
+  @override
   String get searchNoMatches => 'Ni zadetkov';
   @override
   String get searchLoadMore => 'Prikaži več';
@@ -1597,6 +1611,10 @@ final class SlovenianStrings extends Strings {
   String searchShowingFirst(int shown, int total) => 'Prvih $shown od $total';
   @override
   String searchTasksAndEvents(int count) => 'Opravila in dogodki · $count';
+  @override
+  String searchInBooks(int count) => 'V knjigah · $count';
+  @override
+  String searchBookPage(String page) => 'Stran $page';
   @override
   String searchNotes(int count) => 'Zapiski · $count';
   @override

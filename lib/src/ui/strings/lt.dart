@@ -1532,6 +1532,20 @@ final class LithuanianStrings extends Strings {
   @override
   String get searchTooShortHint => 'Rašykite bent 2 simbolius';
   @override
+  String get searchBooksTitle => 'Ieškoti PDF failuose ir knygose';
+  @override
+  String get searchBooksSubtitle =>
+      'Fone nuskaito bibliotekos PDF ir EPUB failų tekstą, kad '
+      'paieška jį rastų. Tai trunka nuo minučių iki valandų, o '
+      'žodžiai saugomi faile tik šiame įrenginyje.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Perskaitytos knygos: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Nepavyko perskaityti: $count';
+  @override
+  String get searchBooksNone => 'Bibliotekoje nėra PDF ar EPUB failų';
+  @override
   String get searchNoMatches => 'Rezultatų nėra';
   @override
   String get searchLoadMore => 'Rodyti daugiau';
@@ -1611,6 +1625,10 @@ final class LithuanianStrings extends Strings {
       'Pirmieji $shown iš $total';
   @override
   String searchTasksAndEvents(int count) => 'Užduotys ir įvykiai · $count';
+  @override
+  String searchInBooks(int count) => 'Knygose · $count';
+  @override
+  String searchBookPage(String page) => 'Puslapis $page';
   @override
   String searchNotes(int count) => 'Užrašai · $count';
   @override

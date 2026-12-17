@@ -211,7 +211,12 @@ String pictureDirOf(String path, String cacheDir) {
 ///
 /// Throws a [FormatException] when the file is not an EPUB it can read: an
 /// [EpubRefused] says why (not a book, protected, too large).
-EpubDocument readEpub(String path, String pictureDir) {
+///
+/// With [pictures] false none is extracted and [EpubDocument.pictures] is
+/// empty: what the library search reads a whole shelf with (#1510), which has
+/// no use for the pictures and must not fill the cache with them. Such a
+/// document is never kept in the cache, which a reader opens it from.
+EpubDocument readEpub(String path, String pictureDir, {bool pictures = true}) {
   final input = InputFileStream(path);
   try {
     final book = parseEpub(EpubArchive.open(input));
@@ -228,7 +233,7 @@ EpubDocument readEpub(String path, String pictureDir) {
           if (text.lineOf(entry.file, entry.fragment) case final line?)
             (title: entry.title, line: line, depth: entry.depth),
       ],
-      pictures: _extract(book, pictureDir),
+      pictures: pictures ? _extract(book, pictureDir) : const {},
       links: [
         for (final target in book.links)
           text.lineOf(target.file, target.fragment),

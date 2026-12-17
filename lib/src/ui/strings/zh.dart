@@ -1356,6 +1356,17 @@ final class ChineseStrings extends Strings {
   @override
   String get searchTooShortHint => '请至少输入 2 个字符';
   @override
+  String get searchBooksTitle => '在 PDF 和书籍中搜索';
+  @override
+  String get searchBooksSubtitle =>
+      '在后台读取资料库中 PDF 和 EPUB 的文字，以便搜索能找到它们。需要几分钟到几小时，词语只保存在此设备上的一个文件中。';
+  @override
+  String searchBooksProgress(int done, int total) => '已读取的书籍: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => '无法读取: $count';
+  @override
+  String get searchBooksNone => '资料库中没有 PDF 或 EPUB';
+  @override
   String get searchNoMatches => '没有匹配结果';
   @override
   String get searchLoadMore => '显示更多';
@@ -1431,6 +1442,10 @@ final class ChineseStrings extends Strings {
   String searchShowingFirst(int shown, int total) => '显示前 $shown 项，共 $total 项';
   @override
   String searchTasksAndEvents(int count) => '任务和事件 · $count';
+  @override
+  String searchInBooks(int count) => '书籍中 · $count';
+  @override
+  String searchBookPage(String page) => '第$page页';
   @override
   String searchNotes(int count) => '笔记 · $count';
   @override

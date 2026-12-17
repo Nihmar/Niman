@@ -63,6 +63,20 @@ void main() {
       expect(nav.noteFrom, ShellTab.todo);
     });
 
+    test('what a note was opened for is not asked of the tab shown next '
+        '(#1510)', () {
+      selection
+        ..open(
+          'a.pdf',
+          request: const OpenRequest(anchor: 'page=5', find: ['spice']),
+        )
+        ..follow('a.pdf');
+      expect(selection.request.anchor, 'page=5');
+      selection.follow('b.pdf');
+      expect(selection.request.anchor, isNull);
+      expect(selection.request.find, isNull);
+    });
+
     test('a link followed is counted; a plain open is not', () {
       selection.open('a.md');
       expect(selection.linksFollowed, 0);

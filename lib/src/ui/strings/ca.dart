@@ -1516,6 +1516,21 @@ final class CatalanStrings extends Strings {
   @override
   String get searchTooShortHint => 'Escriu com a mínim 2 caràcters';
   @override
+  String get searchBooksTitle => 'Cerca dins de PDF i llibres';
+  @override
+  String get searchBooksSubtitle =>
+      'Llegeix en segon pla el text dels PDF i EPUB de la biblioteca '
+      'perquè la cerca el pugui trobar. Triga de minuts a hores, i '
+      'les paraules es guarden en un fitxer només en aquest '
+      'dispositiu.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Llibres llegits: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => "No s'han pogut llegir: $count";
+  @override
+  String get searchBooksNone => 'No hi ha cap PDF ni EPUB a la biblioteca';
+  @override
   String get searchNoMatches => 'Cap coincidència';
   @override
   String get searchLoadMore => 'Mostra més';
@@ -1597,6 +1612,10 @@ final class CatalanStrings extends Strings {
       'Es mostren els primers $shown de $total';
   @override
   String searchTasksAndEvents(int count) => 'Tasques i esdeveniments · $count';
+  @override
+  String searchInBooks(int count) => 'En llibres · $count';
+  @override
+  String searchBookPage(String page) => 'Pàgina $page';
   @override
   String searchNotes(int count) => 'Notes · $count';
   @override

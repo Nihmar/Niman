@@ -52,7 +52,8 @@ final class SearchSlot extends StatefulWidget {
   final void Function(String path) onOpenNote;
 
   /// See [SearchScreen.onOpenHit].
-  final void Function(String path, List<String> terms)? onOpenHit;
+  final void Function(String path, List<String> terms, [String? anchor])?
+  onOpenHit;
 
   /// The tasks and events already in memory (#730), and what opens one of
   /// their rows; both null in a host without the two files.

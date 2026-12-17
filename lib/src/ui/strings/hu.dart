@@ -1485,6 +1485,20 @@ final class HungarianStrings extends Strings {
   @override
   String get searchTooShortHint => 'Írd be legalább 2 jelet';
   @override
+  String get searchBooksTitle => 'Keresés PDF-ekben és könyvekben';
+  @override
+  String get searchBooksSubtitle =>
+      'A háttérben beolvassa a könyvtár PDF- és EPUB-fájljainak '
+      'szövegét, hogy a keresés megtalálhassa. Percektől órákig '
+      'tarthat, és a szavakat egy fájl őrzi, csak ezen az eszközön.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Beolvasott könyvek: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Nem olvasható: $count';
+  @override
+  String get searchBooksNone => 'Nincs PDF vagy EPUB a könyvtárban';
+  @override
   String get searchNoMatches => 'Nincs találat';
   @override
   String get searchLoadMore => 'Több megjelenítése';
@@ -1564,6 +1578,10 @@ final class HungarianStrings extends Strings {
       'Az első $shown a(z) $total közül';
   @override
   String searchTasksAndEvents(int count) => 'Feladatok és események · $count';
+  @override
+  String searchInBooks(int count) => 'Könyvekben · $count';
+  @override
+  String searchBookPage(String page) => 'Oldal $page';
   @override
   String searchNotes(int count) => 'Jegyzetek · $count';
   @override

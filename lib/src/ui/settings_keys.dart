@@ -97,6 +97,10 @@ abstract final class SettingsKeys {
   static Key featureRow(LibraryFeature feature) =>
       Key('feature-row-${feature.id}');
 
+  // Search.
+  static const searchBooks = Key('search-books-setting');
+  static const searchBooksProgress = Key('search-books-progress');
+
   // Trash and history.
   static const trash = Key('trash-setting');
   // Not a settings row: the trash screen's own Empty action, which is

@@ -149,6 +149,7 @@ const Set<String> _knownKeys = {
   'deleteCarriesNotes',
   'cascadeChecklist',
   'linkPreview',
+  'searchBooks',
   'frontmatterPanel',
   'lintRulesOff',
   'lintRulesOn',
@@ -262,6 +263,7 @@ LibraryConfig libraryConfigFromJsonMap(Map<String, Object?> json) {
     deleteCarriesNotes: _boolOr(json['deleteCarriesNotes'], true),
     cascadeChecklist: _boolOr(json['cascadeChecklist'], true),
     linkPreview: _boolOr(json['linkPreview'], true),
+    searchBooks: _boolOr(json['searchBooks'], false),
     frontmatterPanel: _boolOr(json['frontmatterPanel'], true),
     lintRulesOff: _lintRulesOffFrom(json['lintRulesOff'], json['lintRulesOn']),
     // The enum's name is the stored id (#726): a value a later build
@@ -382,6 +384,7 @@ Map<String, Object?> libraryConfigToJsonMap(LibraryConfig config) {
     'deleteCarriesNotes': config.deleteCarriesNotes,
     'cascadeChecklist': config.cascadeChecklist,
     'linkPreview': config.linkPreview,
+    'searchBooks': config.searchBooks,
     'frontmatterPanel': config.frontmatterPanel,
     'treeSort': config.treeSort.name,
     // Sorted, so the file does not churn on a set rebuilt in another

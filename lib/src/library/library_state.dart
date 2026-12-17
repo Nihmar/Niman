@@ -16,6 +16,7 @@ import 'package:niman/src/db/indexer.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/frontmatter/fields.dart';
 import 'package:niman/src/library/app_preferences.dart';
+import 'package:niman/src/library/book_reading.dart';
 import 'package:niman/src/library/container_path.dart';
 import 'package:niman/src/library/file_watcher.dart';
 import 'package:niman/src/library/forget_removed_files.dart';
@@ -30,6 +31,7 @@ import 'package:niman/src/library/library_preferences.dart';
 import 'package:niman/src/library/library_records.dart';
 import 'package:niman/src/library/library_registry.dart';
 import 'package:niman/src/library/library_sources.dart';
+import 'package:niman/src/library/library_sync_start.dart';
 import 'package:niman/src/library/library_tree.dart';
 import 'package:niman/src/library/library_watch.dart';
 import 'package:niman/src/library/library_widgets.dart';
@@ -49,11 +51,9 @@ import 'package:niman/src/search/replace.dart';
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/search/tag_repo.dart';
 import 'package:niman/src/sync/network_monitor.dart';
-import 'package:niman/src/sync/sync_engine.dart';
 import 'package:niman/src/sync/sync_probe.dart';
 import 'package:niman/src/sync/sync_secrets.dart';
 import 'package:niman/src/sync/sync_service.dart';
-import 'package:niman/src/sync/sync_store.dart';
 import 'package:niman/src/templates/repo.dart';
 import 'package:niman/src/update/update_check.dart';
 import 'package:niman/src/widget/widget_configs.dart';
@@ -324,6 +324,7 @@ final class LibraryController implements LibrarySession {
     ops: () => _ops,
     searchDbFactory: _searchDbFactory,
     indexChanges: _changes.indexChanges,
+    searchBooks: () => _settings.searchBooks,
     indexFileOf: indexFileOf,
   );
 
@@ -338,6 +339,9 @@ final class LibraryController implements LibrarySession {
   /// The open library's tree, read from its index.
   @override
   late final LibraryTree tree = IndexLibraryTree(() => _indexDb);
+
+  @override
+  BookReading get bookReading => _sources.bookReading;
 
   @override
   Future<SearchSource?> get searchSource => _sources.searchSource;
@@ -509,30 +513,16 @@ final class LibraryController implements LibrarySession {
     _indexer = indexer;
     _ops = ops;
     _root = abs;
-    // The library's WebDAV sync (M5): idle until configured; the state and
-    // the password are per device, keyed by this root.
-    final syncStore = SyncStore(appDb);
-    final sync = LibrarySyncService(
+    _sources.bookReading.attach();
+    final sync = _sync = startLibrarySync(
       root: abs,
-      engine: SyncEngine(
-        root: abs,
-        ops: ops,
-        store: syncStore,
-        secrets: syncSecrets,
-      ),
-      store: syncStore,
+      ops: ops,
+      appDb: appDb,
       secrets: syncSecrets,
       network: syncNetwork?.call(),
-      phone: Platform.isAndroid || Platform.isIOS,
       probe: syncProbe,
     );
-    _sync = sync;
     _settings.followSync(sync.localChanges);
-    ops.syncHints = sync.hint;
-    // Loads the status, then the automatic triggers take over (the
-    // "library opened" full sync among them) — idle without a
-    // destination.
-    unawaited(sync.start());
     // The library's own text sizes, on screen with it (T-M6-12) and
     // before the ready bump, so nothing paints at the wrong size first.
     final settings = await config.config;
@@ -676,7 +666,7 @@ final class LibraryController implements LibrarySession {
     unawaited(_widgets.saveLibraryMirror(db));
     // The index is derived data and the entry that named it is gone, so
     // the file would sit there forever with nothing pointing at it.
-    await _indexFiles.delete(libraryPath);
+    await _indexFiles.delete(libraryPath, books: true);
     _bump();
   }
 
@@ -847,6 +837,7 @@ final class LibraryController implements LibrarySession {
   /// worker isolate — per library ever opened this session. It closes last,
   /// once the scan or the pass still writing to it has stopped.
   Future<void> _teardown() async {
+    await _sources.bookReading.detach();
     IndexingStatus.contentOwed.value = false;
     _rescans?.stop();
     _rescans = null;
@@ -896,7 +887,10 @@ final class LibraryController implements LibrarySession {
     final indexer = _indexer;
     final root = _root;
     if (indexer == null || root == null) return;
-    if (await _passes.useLanguages(indexer, names)) unawaited(_restem(root));
+    final owed = await _passes.useLanguages(indexer, names);
+    // After the new languages are set: the books are compared with them.
+    _sources.bookReading.languagesChanged();
+    if (owed) unawaited(_restem(root));
   }
 
   Future<void> _safeRescan(String abs) async {

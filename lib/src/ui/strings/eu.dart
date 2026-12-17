@@ -1504,6 +1504,21 @@ final class BasqueStrings extends Strings {
   @override
   String get searchTooShortHint => 'Idatzi gutxienez 2 karaktere';
   @override
+  String get searchBooksTitle => 'Bilatu PDF eta liburuetan';
+  @override
+  String get searchBooksSubtitle =>
+      'Liburutegiko PDF eta EPUBen testua atzeko planoan irakurtzen '
+      'du, bilaketak aurki dezan. Minutuak edo orduak behar ditu, eta '
+      'hitzak gailu honetako fitxategi batean bakarrik gordetzen '
+      'dira.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Irakurritako liburuak: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Irakurri ezin direnak: $count';
+  @override
+  String get searchBooksNone => 'Ez dago PDF edo EPUBrik liburutegian';
+  @override
   String get searchNoMatches => 'Ez dago emaitzarik';
   @override
   String get searchLoadMore => 'Ikusi gehiago';
@@ -1584,6 +1599,10 @@ final class BasqueStrings extends Strings {
       'Lehen $shown, $total guztitik';
   @override
   String searchTasksAndEvents(int count) => 'Zereginak eta gertaerak · $count';
+  @override
+  String searchInBooks(int count) => 'Liburuetan · $count';
+  @override
+  String searchBookPage(String page) => 'Orria $page';
   @override
   String searchNotes(int count) => 'Oharrak · $count';
   @override

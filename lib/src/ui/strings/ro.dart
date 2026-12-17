@@ -1548,6 +1548,21 @@ final class RomanianStrings extends Strings {
   @override
   String get searchTooShortHint => 'Scrie cel puțin 2 caractere';
   @override
+  String get searchBooksTitle => 'Caută în PDF-uri și cărți';
+  @override
+  String get searchBooksSubtitle =>
+      'Citește în fundal textul PDF-urilor și EPUB-urilor din '
+      'bibliotecă, pentru ca și căutarea să îl poată găsi. Durează de '
+      'la minute la ore, iar cuvintele sunt păstrate într-un fișier '
+      'doar pe acest dispozitiv.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Cărți citite: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Nu au putut fi citite: $count';
+  @override
+  String get searchBooksNone => 'Niciun PDF sau EPUB în bibliotecă';
+  @override
   String get searchNoMatches => 'Niciun rezultat';
   @override
   String get searchLoadMore => 'Afișează mai multe';
@@ -1628,6 +1643,10 @@ final class RomanianStrings extends Strings {
       'Primele $shown din $total';
   @override
   String searchTasksAndEvents(int count) => 'Sarcini și evenimente · $count';
+  @override
+  String searchInBooks(int count) => 'În cărți · $count';
+  @override
+  String searchBookPage(String page) => 'Pagina $page';
   @override
   String searchNotes(int count) => 'Note · $count';
   @override

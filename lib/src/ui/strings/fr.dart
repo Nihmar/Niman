@@ -1542,6 +1542,21 @@ final class FrenchStrings extends Strings {
   @override
   String get searchTooShortHint => 'Saisissez au moins 2 caractères';
   @override
+  String get searchBooksTitle => 'Rechercher dans les PDF et les livres';
+  @override
+  String get searchBooksSubtitle =>
+      'Lit en arrière-plan le texte des PDF et des EPUB de la '
+      'bibliothèque pour que la recherche puisse le trouver. Cela '
+      'prend de quelques minutes à plusieurs heures, et les mots sont '
+      'conservés dans un fichier sur cet appareil uniquement.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Livres lus: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Illisibles: $count';
+  @override
+  String get searchBooksNone => 'Aucun PDF ni EPUB dans la bibliothèque';
+  @override
   String get searchNoMatches => 'Aucun résultat';
   @override
   String get searchLoadMore => 'Afficher plus';
@@ -1623,6 +1638,10 @@ final class FrenchStrings extends Strings {
       'Les $shown premiers sur $total';
   @override
   String searchTasksAndEvents(int count) => 'Tâches et événements · $count';
+  @override
+  String searchInBooks(int count) => 'Dans les livres · $count';
+  @override
+  String searchBookPage(String page) => 'Page $page';
   @override
   String searchNotes(int count) => 'Notes · $count';
   @override

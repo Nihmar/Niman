@@ -11,6 +11,7 @@ import 'package:niman/src/ui/settings_areas.dart';
 /// Reminders, for one that waits on two: see [areaShown].
 LibraryFeature? featureOfArea(SettingsAreaId area) => switch (area) {
   SettingsAreaId.journal => LibraryFeature.journal,
+  SettingsAreaId.search => LibraryFeature.search,
   SettingsAreaId.study => LibraryFeature.kindFlashcards,
   SettingsAreaId.catalogs => LibraryFeature.catalogs,
   SettingsAreaId.transcription => LibraryFeature.transcription,

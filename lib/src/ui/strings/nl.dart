@@ -1526,6 +1526,21 @@ final class DutchStrings extends Strings {
   @override
   String get searchTooShortHint => 'Typ minstens 2 tekens';
   @override
+  String get searchBooksTitle => "Zoeken in pdf's en boeken";
+  @override
+  String get searchBooksSubtitle =>
+      "Leest op de achtergrond de tekst van de pdf's en epubs van de "
+      'bibliotheek, zodat de zoekopdracht die kan vinden. Het duurt '
+      'minuten tot uren, en de woorden worden alleen op dit apparaat '
+      'in een bestand bewaard.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Gelezen boeken: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Niet leesbaar: $count';
+  @override
+  String get searchBooksNone => "Geen pdf's of epubs in de bibliotheek";
+  @override
   String get searchNoMatches => 'Geen overeenkomsten';
   @override
   String get searchLoadMore => 'Meer tonen';
@@ -1606,6 +1621,10 @@ final class DutchStrings extends Strings {
       'De eerste $shown van $total';
   @override
   String searchTasksAndEvents(int count) => 'Taken en gebeurtenissen · $count';
+  @override
+  String searchInBooks(int count) => 'In boeken · $count';
+  @override
+  String searchBookPage(String page) => 'Pagina $page';
   @override
   String searchNotes(int count) => 'Notities · $count';
   @override

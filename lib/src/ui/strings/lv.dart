@@ -1487,6 +1487,20 @@ final class LatvianStrings extends Strings {
   @override
   String get searchTooShortHint => 'Rakstiet vismaz 2 rakstzīmes';
   @override
+  String get searchBooksTitle => 'Meklēt PDF failos un grāmatās';
+  @override
+  String get searchBooksSubtitle =>
+      'Fonā nolasa bibliotēkas PDF un EPUB failu tekstu, lai '
+      'meklēšana to varētu atrast. Tas aizņem no minūtēm līdz '
+      'stundām, un vārdi tiek glabāti failā tikai šajā ierīcē.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Izlasītās grāmatas: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Nevarēja nolasīt: $count';
+  @override
+  String get searchBooksNone => 'Bibliotēkā nav PDF vai EPUB failu';
+  @override
   String get searchNoMatches => 'Nav rezultātu';
   @override
   String get searchLoadMore => 'Rādīt vairāk';
@@ -1564,6 +1578,10 @@ final class LatvianStrings extends Strings {
   String searchShowingFirst(int shown, int total) => 'Pirmie $shown no $total';
   @override
   String searchTasksAndEvents(int count) => 'Uzdevumi un notikumi · $count';
+  @override
+  String searchInBooks(int count) => 'Grāmatās · $count';
+  @override
+  String searchBookPage(String page) => 'Lappuse $page';
   @override
   String searchNotes(int count) => 'Piezīmes · $count';
   @override

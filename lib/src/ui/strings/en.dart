@@ -1487,6 +1487,20 @@ final class EnglishStrings extends Strings {
   @override
   String get searchTooShortHint => 'Type at least 2 characters';
   @override
+  String get searchBooksTitle => 'Search inside PDFs and books';
+  @override
+  String get searchBooksSubtitle =>
+      "Reads the text of the library's PDFs and EPUBs in the "
+      'background, so the search can find it. It takes minutes to '
+      'hours, and the words are kept in a file on this device only.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Books read: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Could not be read: $count';
+  @override
+  String get searchBooksNone => 'No PDFs or EPUBs in the library';
+  @override
   String get searchNoMatches => 'No matches';
   @override
   String get searchLoadMore => 'Show more';
@@ -1567,6 +1581,10 @@ final class EnglishStrings extends Strings {
       'Showing the first $shown of $total';
   @override
   String searchTasksAndEvents(int count) => 'Tasks and events · $count';
+  @override
+  String searchInBooks(int count) => 'In books · $count';
+  @override
+  String searchBookPage(String page) => 'Page $page';
   @override
   String searchNotes(int count) => 'Notes · $count';
   @override

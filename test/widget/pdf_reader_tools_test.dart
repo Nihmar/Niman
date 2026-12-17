@@ -18,7 +18,7 @@ final class _Search extends ChangeNotifier implements ReaderFindSource {
   @override
   bool truncated = false;
   @override
-  bool hasQuery = false;
+  String query = '';
   final List<String> asked = [];
   int nexts = 0;
   int previouses = 0;
@@ -31,7 +31,7 @@ final class _Search extends ChangeNotifier implements ReaderFindSource {
   @override
   void find(String text) {
     asked.add(text);
-    hasQuery = text.isNotEmpty;
+    query = text;
     notifyListeners();
   }
 
@@ -79,6 +79,43 @@ void main() {
 
       await tester.tap(find.byKey(const Key('reader-find-close')));
       expect(closed, isTrue);
+    });
+
+    testWidgets('says what is searched, when the reader was sent to another '
+        'word (#1510)', (tester) async {
+      final search = _Search()..query = 'spice';
+      await tester.pumpWidget(
+        app(ReaderFindBar(source: search, onClose: () {})),
+      );
+      TextField field() =>
+          tester.widget<TextField>(find.byKey(const Key('reader-find-field')));
+      expect(field().controller!.text, 'spice');
+      expect(field().autofocus, isFalse, reason: 'no keyboard is raised');
+
+      search.update(() => search.query = 'silk');
+      await tester.pump();
+      expect(field().controller!.text, 'silk');
+      expect(search.asked, isEmpty, reason: 'it is searched already');
+
+      final other = _Search()..query = 'salt';
+      await tester.pumpWidget(
+        app(ReaderFindBar(source: other, onClose: () {})),
+      );
+      expect(field().controller!.text, 'salt');
+      search.update(() => search.query = 'pepper');
+      await tester.pump();
+      expect(field().controller!.text, 'salt');
+    });
+
+    testWidgets('opened by hand, it takes the keyboard', (tester) async {
+      await tester.pumpWidget(
+        app(ReaderFindBar(source: _Search(), onClose: () {})),
+      );
+      final field = tester.widget<TextField>(
+        find.byKey(const Key('reader-find-field')),
+      );
+      expect(field.controller!.text, isEmpty);
+      expect(field.autofocus, isTrue);
     });
 
     testWidgets('says so while the document is still searched', (tester) async {

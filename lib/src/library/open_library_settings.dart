@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/settings/books_switch.dart';
 import 'package:niman/src/core/settings/device_settings_store.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/features_introduction.dart';
@@ -34,6 +35,10 @@ final class OpenLibrarySettings {
 
   final ValueNotifier<Features> _features = ValueNotifier(const Features());
 
+  final ValueNotifier<BooksSwitch> _searchBooks = ValueNotifier(
+    BooksSwitch.held,
+  );
+
   /// Whether the open that made this session was of a folder with no
   /// settings file: a library being created (#1109).
   bool _createdLibrary = false;
@@ -41,6 +46,9 @@ final class OpenLibrarySettings {
   /// The open library's features (#1109); every one on while none is open.
   ValueListenable<Features> get features => _features;
 
+  /// What the books' reading is asked (#1510): [BooksSwitch.held] while no
+  /// library is open or its settings are not known.
+  ValueListenable<BooksSwitch> get searchBooks => _searchBooks;
   CatalogService? _catalogs;
   LibraryBooks? _books;
   LibraryShelf? _shelf;
@@ -115,11 +123,13 @@ final class OpenLibrarySettings {
     } on Object catch (error) {
       _log.warning('welcome editor defaults unavailable ($error)');
     }
+    _configRepo?.detach();
     final config = LibraryConfigRepo(
       abs,
       device: DbDeviceSettingsStore(appDb),
       welcomeDefaults: welcomeDefaults,
       features: _features,
+      searchBooks: _searchBooks,
     );
     _configRepo = config;
     // A rebuild of the index attaches again over a new reader: what was made
@@ -157,6 +167,9 @@ final class OpenLibrarySettings {
 
   /// Drops the library's settings: nothing is open.
   void detach() {
+    // A read of this library that lands late must not move what the next one
+    // shows.
+    _configRepo?.detach();
     _configRepo = null;
     // The downloads still running are cancelled, and leave nothing behind.
     _books?.dispose();
@@ -169,6 +182,7 @@ final class OpenLibrarySettings {
     // Nothing is open: every feature reads as on until a library says
     // otherwise, so the next open never starts from the last one's.
     _features.value = const Features();
+    _searchBooks.value = BooksSwitch.held;
   }
 
   static Future<void> _told(String root, List<String> files) async {}

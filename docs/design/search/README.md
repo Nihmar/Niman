@@ -12,7 +12,7 @@ detail), Contains from the vocabulary (#1504), "Did you mean…" (#1503), the
 best passage and the match count (#1505), richer ranking (#1506). 2 — one
 index rebuild: weighted columns (#1507), word stems per language (#1508),
 CJK words (#1509). 3 — opt-in per library: PDFs and books in the library
-search (#1510). A semantic (embedding) search is out. Each phase starts
+search (#1510, [built](books.md)). A semantic (embedding) search is out. Each phase starts
 with its own design here and its own record; the tests pin results and
 order, and a `test/perf/` file holds the bars behind `NIMAN_PERF`.
 

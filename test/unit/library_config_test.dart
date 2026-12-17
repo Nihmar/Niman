@@ -583,6 +583,7 @@ void main() {
         'tidyOnClose',
         'cascadeChecklist',
         'linkPreview',
+        'searchBooks',
         'frontmatterPanel',
       ]) {
         expect(content, contains('"$key"'), reason: key);

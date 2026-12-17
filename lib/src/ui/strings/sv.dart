@@ -1506,6 +1506,22 @@ final class SwedishStrings extends Strings {
   @override
   String get searchTooShortHint => 'Skriv minst 2 tecken';
   @override
+  String get searchBooksTitle => 'Sök i PDF-filer och böcker';
+  @override
+  String get searchBooksSubtitle =>
+      'Läser texten i bibliotekets PDF-filer och EPUB-böcker i '
+      'bakgrunden så att sökningen kan hitta den. Det tar minuter '
+      'till timmar, och orden sparas i en fil enbart på den här '
+      'enheten.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Lästa böcker: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Kunde inte läsas: $count';
+  @override
+  String get searchBooksNone =>
+      'Inga PDF-filer eller EPUB-böcker i biblioteket';
+  @override
   String get searchNoMatches => 'Inga träffar';
   @override
   String get searchLoadMore => 'Visa mer';
@@ -1587,6 +1603,10 @@ final class SwedishStrings extends Strings {
       'De första $shown av $total';
   @override
   String searchTasksAndEvents(int count) => 'Uppgifter och händelser · $count';
+  @override
+  String searchInBooks(int count) => 'I böcker · $count';
+  @override
+  String searchBookPage(String page) => 'Sida $page';
   @override
   String searchNotes(int count) => 'Anteckningar · $count';
   @override

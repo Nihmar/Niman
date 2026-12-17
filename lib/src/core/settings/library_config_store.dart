@@ -48,8 +48,18 @@ final class LibraryConfigStore {
   /// file says about them, since an older build elsewhere may still write
   /// its own there. A device that has none yet takes the file's values
   /// once and keeps them: that is the move out of the shared file.
-  Future<LibraryConfig> read() async {
-    final json = await _readFile();
+  Future<LibraryConfig> read() async => (await readChecked()).config;
+
+  /// [read], and whether what it answers is the defaults for want of a file
+  /// to read (`fallback`): missing, unreadable or not an object. What a
+  /// setting that costs hours to undo — the books' reading (#1510) — must
+  /// not act on, since the file may only be late, or mid-sync.
+  Future<({LibraryConfig config, bool fallback})> readChecked() async {
+    final (:json, :fallback) = await _readFile();
+    return (config: await _configOf(json), fallback: fallback);
+  }
+
+  Future<LibraryConfig> _configOf(Map<String, Object?> json) async {
     final deviceStore = _device;
     if (deviceStore == null) return LibraryConfig.fromJsonMap(json);
     var device = await deviceStore.read(_libraryPath);
@@ -87,7 +97,7 @@ final class LibraryConfigStore {
   /// `warning` (that is the shape of a lost or trashed file); a library
   /// with no `.niman/` at all is an `info`, because that is simply a new
   /// one.
-  Future<Map<String, Object?>> _readFile() async {
+  Future<({Map<String, Object?> json, bool fallback})> _readFile() async {
     String raw;
     try {
       raw = await file.readAsString();
@@ -100,7 +110,7 @@ final class LibraryConfigStore {
       } else {
         _log.info('no settings.json yet: a new library, on defaults');
       }
-      return const {};
+      return (json: const <String, Object?>{}, fallback: true);
     }
     try {
       final decoded = jsonDecode(raw);
@@ -109,18 +119,22 @@ final class LibraryConfigStore {
           'settings.json is not an object in ${file.parent.path}: '
           'this library is on defaults',
         );
-        return const {};
+        return (json: const <String, Object?>{}, fallback: true);
       }
       // jsonDecode yields `Map<String, dynamic>`; bridge to the typed view.
-      return {
-        for (final entry in decoded.entries) entry.key.toString(): entry.value,
-      };
+      return (
+        json: {
+          for (final entry in decoded.entries)
+            entry.key.toString(): entry.value,
+        },
+        fallback: false,
+      );
     } on Object catch (error) {
       _log.warning(
         'settings.json could not be parsed in ${file.parent.path} ($error): '
         'this library is on defaults',
       );
-      return const {};
+      return (json: const <String, Object?>{}, fallback: true);
     }
   }
 

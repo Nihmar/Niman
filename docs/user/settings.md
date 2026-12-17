@@ -13,7 +13,7 @@ library.
 Settings is split into areas, grouped by what they change: **App**
 (appearance, themes, editor, keyboard shortcuts, commands, text
 recognition, dictionaries, export, updates, diagnostics),
-the open **Library** (features, folders, journal, study, catalogs, navigation, trash and history, sync,
+the open **Library** (features, folders, journal, study, catalogs, navigation, search, trash and history, sync,
 transcription, reminders), and **Maintenance** (re-index, rebuild the index, import a Notion
 export or a folder, import or export the calendar's events as `.ics` (see [journal](journal.md#import-and-export-ics)), convert a book or a saved web page picked there (**Convert a book…**, **Convert a web page…**), switch
 or close the library; in the settings window only the two library rows,
@@ -152,6 +152,7 @@ sync) in `.niman/settings.json`.
 | `tidyOnClose` | true | Tidy the Markdown of a note closed after an edit (**Settings → Editor → Tidy the Markdown on close**); notes over 4 MB are left as they are, and a `type: audio` note's clip document is never tidied |
 | `deleteCarriesNotes` | true | Which answer the delete question emphasises when the file's own notes (annotations, an OCR sidecar) could go with it (#717): the last one given, so the usual choice is one Enter away. The notes are never taken without the question |
 | `cascadeChecklist` | true | Ticking a checklist item ticks the tasks nested under it (**Settings → Editor → Tick nested checkboxes**); clearing a parent leaves its children as they are |
+| `searchBooks` | false | Whether the text of the library's PDFs and EPUBs is searched (**Settings → Search → Search inside PDFs and books**, #1510): read in the background into a file of its own on each device, deleted when this goes off; the switch syncs, the reading does not. See [search](search.md#pdfs-and-books) |
 | `linkPreview` | true | Whether hovering a link previews the note it points at (**Settings → Editor → Preview links**): a card at the pointer in the read view, with Ctrl (⌘) held in the editor, and a sheet from a long press on a touch screen (see [links](links.md#preview-a-link)) |
 | `frontmatterPanel` | true | Whether a note's frontmatter is drawn as the properties panel above it (**Settings → Editor → Properties panel**): closed until it is opened, away while the note is scrolled past its head. Off, a note is its own text everywhere (see [frontmatter](organization.md)) |
 | `lintRulesOff` | [] | The #72 rules on by default turned off, by id (`tight-lists`, `task-marker`, `list-spacing`, `closing-fence`, `fence-language`, `join-wrapped-items`, `join-paragraph-lines`, `split-paragraph-lines`), chosen in **Settings → Editor → Markdown rules**; a rule added in a later build runs, or not, as it ships |

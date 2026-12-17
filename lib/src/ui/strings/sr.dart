@@ -1553,6 +1553,21 @@ final class SerbianStrings extends Strings {
   @override
   String get searchTooShortHint => 'Укуцајте бар 2 знака';
   @override
+  String get searchBooksTitle => 'Претражи PDF-ове и књиге';
+  @override
+  String get searchBooksSubtitle =>
+      'У позадини чита текст PDF-ова и EPUB-ова из библиотеке како би '
+      'га претрага могла пронаћи. Траје од неколико минута до '
+      'неколико сати, а речи се чувају у датотеци само на овом '
+      'уређају.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Прочитане књиге: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Није могуће прочитати: $count';
+  @override
+  String get searchBooksNone => 'У библиотеци нема PDF-ова ни EPUB-ова';
+  @override
   String get searchNoMatches => 'Нема поклапања';
   @override
   String get searchLoadMore => 'Прикажи више';
@@ -1630,6 +1645,10 @@ final class SerbianStrings extends Strings {
   String searchShowingFirst(int shown, int total) => 'Првих $shown од $total';
   @override
   String searchTasksAndEvents(int count) => 'Задаци и догађаји · $count';
+  @override
+  String searchInBooks(int count) => 'У књигама · $count';
+  @override
+  String searchBookPage(String page) => 'Страница $page';
   @override
   String searchNotes(int count) => 'Белешке · $count';
   @override

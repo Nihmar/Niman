@@ -868,6 +868,12 @@ abstract base class Strings {
   String get searchModeContains;
   String get searchEmptyHint;
   String get searchTooShortHint;
+  // Search inside PDFs and books (#1510).
+  String get searchBooksTitle;
+  String get searchBooksSubtitle;
+  String searchBooksProgress(int done, int total);
+  String searchBooksUnreadable(int count);
+  String get searchBooksNone;
   String get searchNoMatches;
   String get searchLoadMore;
   String get searchStop;
@@ -934,6 +940,8 @@ abstract base class Strings {
   String searchTasksAndEvents(int count);
 
   /// The heading over the notes below it (`Notes · 3`).
+  String searchInBooks(int count);
+  String searchBookPage(String page);
   String searchNotes(int count);
 
   /// How many matches a note holds, under its result (`3 matches`).

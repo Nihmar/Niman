@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/settings/books_switch.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/features_introduction.dart';
 import 'package:niman/src/core/settings/library_config.dart';
@@ -44,6 +45,15 @@ final class OpenLibraryPreferences implements LibraryPreferences {
 
   @override
   ValueListenable<Features> get features => _settings.features;
+
+  @override
+  ValueListenable<BooksSwitch> get searchBooks => _settings.searchBooks;
+
+  @override
+  Future<void> setSearchBooks({required bool enabled}) async {
+    _log.info('search in books set to $enabled');
+    await _settings.edit((c) => c.copyWith(searchBooks: enabled));
+  }
 
   /// Whether the note editor shows the row-number column.
   @override

@@ -1490,6 +1490,20 @@ final class EstonianStrings extends Strings {
   @override
   String get searchTooShortHint => 'Kirjuta vähemalt 2 tähte';
   @override
+  String get searchBooksTitle => 'Otsi PDF-idest ja raamatutest';
+  @override
+  String get searchBooksSubtitle =>
+      'Loeb raamatukogu PDF- ja EPUB-failide teksti taustal, et '
+      'otsing seda leiaks. See võtab minuteid kuni tunde ning sõnu '
+      'hoitakse failis ainult sellel seadmel.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Loetud raamatud: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Ei õnnestunud lugeda: $count';
+  @override
+  String get searchBooksNone => 'Raamatukogus pole PDF- ega EPUB-faile';
+  @override
   String get searchNoMatches => 'Tulemusi pole';
   @override
   String get searchLoadMore => 'Kuva rohkem';
@@ -1569,6 +1583,10 @@ final class EstonianStrings extends Strings {
       'Esimesed $shown $total-st';
   @override
   String searchTasksAndEvents(int count) => 'Ülesanded ja sündmused · $count';
+  @override
+  String searchInBooks(int count) => 'Raamatutes · $count';
+  @override
+  String searchBookPage(String page) => 'Lehekülg $page';
   @override
   String searchNotes(int count) => 'Märkmed · $count';
   @override

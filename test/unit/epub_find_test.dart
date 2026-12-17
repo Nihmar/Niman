@@ -142,7 +142,7 @@ void main() {
     find.find('');
     expect(find.count, 0);
     expect(find.marks, isEmpty);
-    expect(find.hasQuery, isFalse);
+    expect(find.query, isEmpty);
     await found(find, 'wolf');
     find.clear();
     expect(find.count, 0);

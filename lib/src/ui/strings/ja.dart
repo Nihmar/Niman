@@ -1372,6 +1372,18 @@ final class JapaneseStrings extends Strings {
   @override
   String get searchTooShortHint => '少なくとも 2 文字入力してください';
   @override
+  String get searchBooksTitle => 'PDF や本の中を検索';
+  @override
+  String get searchBooksSubtitle =>
+      'ライブラリの PDF と EPUB '
+      'の本文をバックグラウンドで読み取り、検索で見つけられるようにします。数分から数時間かかり、単語はこの端末上のファイルにのみ保存されます。';
+  @override
+  String searchBooksProgress(int done, int total) => '読み取り済みの本: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => '読み取れなかったもの: $count';
+  @override
+  String get searchBooksNone => 'ライブラリに PDF や EPUB がありません';
+  @override
   String get searchNoMatches => '一致はありません';
   @override
   String get searchLoadMore => 'もっと表示';
@@ -1448,6 +1460,10 @@ final class JapaneseStrings extends Strings {
   String searchShowingFirst(int shown, int total) => '先頭の$shown件を表示（全$total件）';
   @override
   String searchTasksAndEvents(int count) => 'タスクと予定 · $count';
+  @override
+  String searchInBooks(int count) => '本の中 · $count';
+  @override
+  String searchBookPage(String page) => '$page ページ';
   @override
   String searchNotes(int count) => 'ノート · $count';
   @override

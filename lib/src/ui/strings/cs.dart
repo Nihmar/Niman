@@ -1521,6 +1521,20 @@ final class CzechStrings extends Strings {
   @override
   String get searchTooShortHint => 'Napište alespoň 2 znaky';
   @override
+  String get searchBooksTitle => 'Hledat v PDF a knihách';
+  @override
+  String get searchBooksSubtitle =>
+      'Na pozadí čte text PDF a EPUB souborů knihovny, aby ho '
+      'vyhledávání mohlo najít. Trvá to minuty až hodiny a slova se '
+      'ukládají do souboru jen na tomto zařízení.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Přečtené knihy: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Nelze přečíst: $count';
+  @override
+  String get searchBooksNone => 'V knihovně nejsou žádné soubory PDF ani EPUB';
+  @override
   String get searchNoMatches => 'Žádná shoda';
   @override
   String get searchLoadMore => 'Zobrazit další';
@@ -1598,6 +1612,10 @@ final class CzechStrings extends Strings {
   String searchShowingFirst(int shown, int total) => 'Prvních $shown z $total';
   @override
   String searchTasksAndEvents(int count) => 'Úkoly a události · $count';
+  @override
+  String searchInBooks(int count) => 'V knihách · $count';
+  @override
+  String searchBookPage(String page) => 'Strana $page';
   @override
   String searchNotes(int count) => 'Poznámky · $count';
   @override

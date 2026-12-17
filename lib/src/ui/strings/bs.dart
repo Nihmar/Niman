@@ -1556,6 +1556,21 @@ final class BosnianStrings extends Strings {
   @override
   String get searchTooShortHint => 'Ukucajte barem 2 znaka';
   @override
+  String get searchBooksTitle => 'Pretraži PDF-ove i knjige';
+  @override
+  String get searchBooksSubtitle =>
+      'U pozadini čita tekst PDF-ova i EPUB-ova iz biblioteke kako bi '
+      'ga pretraga mogla pronaći. Traje od nekoliko minuta do '
+      'nekoliko sati, a riječi se čuvaju u datoteci samo na ovom '
+      'uređaju.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Pročitane knjige: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Nije moguće pročitati: $count';
+  @override
+  String get searchBooksNone => 'U biblioteci nema PDF-ova ni EPUB-ova';
+  @override
   String get searchNoMatches => 'Nema podudaranja';
   @override
   String get searchLoadMore => 'Prikaži više';
@@ -1633,6 +1648,10 @@ final class BosnianStrings extends Strings {
   String searchShowingFirst(int shown, int total) => 'Prvih $shown od $total';
   @override
   String searchTasksAndEvents(int count) => 'Zadaci i događaji · $count';
+  @override
+  String searchInBooks(int count) => 'U knjigama · $count';
+  @override
+  String searchBookPage(String page) => 'Stranica $page';
   @override
   String searchNotes(int count) => 'Bilješke · $count';
   @override

@@ -25,8 +25,8 @@ abstract interface class ReaderFindSource implements Listenable {
   /// Whether the document is still being searched.
   bool get searching;
 
-  /// Whether the text searched is not empty.
-  bool get hasQuery;
+  /// The text searched; empty while there is none.
+  String get query;
 
   /// Searches for [text]; an empty text clears the hits.
   void find(String text);
@@ -40,6 +40,10 @@ abstract interface class ReaderFindSource implements Listenable {
 
 /// The find bar of a reader, over [source]; [onClose] puts it away, and
 /// [onList], where there is one, opens the list of every hit.
+///
+/// The field says what the source searches for, also when the reader was sent
+/// to another word (#1510): a hit of the library search opens the book on its
+/// words. The keyboard is raised only for a bar with nothing to search yet.
 final class ReaderFindBar extends StatefulWidget {
   /// The bar for [source].
   const new({
@@ -63,16 +67,40 @@ final class ReaderFindBar extends StatefulWidget {
 }
 
 final class _ReaderFindBarState extends State<ReaderFindBar> {
-  final TextEditingController _text = TextEditingController();
+  late final TextEditingController _text = TextEditingController(
+    text: widget.source.query,
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    widget.source.addListener(_follow);
+  }
+
+  @override
+  void didUpdateWidget(ReaderFindBar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (identical(oldWidget.source, widget.source)) return;
+    oldWidget.source.removeListener(_follow);
+    widget.source.addListener(_follow);
+    _follow();
+  }
+
+  /// Writes what is searched, when it is not what was typed here.
+  void _follow() {
+    final query = widget.source.query;
+    if (_text.text != query) _text.text = query;
+  }
 
   @override
   void dispose() {
+    widget.source.removeListener(_follow);
     _text.dispose();
     super.dispose();
   }
 
   String _status(ReaderFindSource source) {
-    if (!source.hasQuery) return '';
+    if (source.query.isEmpty) return '';
     if (source.count == 0) {
       return source.searching ? '...' : AppStrings.searchNoMatches;
     }
@@ -102,7 +130,7 @@ final class _ReaderFindBarState extends State<ReaderFindBar> {
                   child: TextField(
                     key: const Key('reader-find-field'),
                     controller: _text,
-                    autofocus: true,
+                    autofocus: source.query.isEmpty,
                     textInputAction: TextInputAction.search,
                     decoration: InputDecoration(
                       hintText: AppStrings.editorFindHint,

@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:niman/src/core/settings/books_switch.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/navigation_layout.dart';
 import 'package:niman/src/ui/feature_names.dart';
@@ -19,6 +20,7 @@ List<SettingsSearchEntry> librarySearchEntries(SettingsSearchScope scope) {
   void pushJournal(Key row) => scope.openArea(SettingsAreaId.journal, row);
   void pushTrash(Key row) => scope.openArea(SettingsAreaId.trashHistory, row);
   void pushStudy(Key row) => scope.openArea(SettingsAreaId.study, row);
+  void pushSearch(Key row) => scope.openArea(SettingsAreaId.search, row);
   void pushCatalogs(Key row) => scope.openArea(SettingsAreaId.catalogs, row);
   void pushNavigation(Key row) =>
       scope.openArea(SettingsAreaId.navigation, row);
@@ -27,6 +29,7 @@ List<SettingsSearchEntry> librarySearchEntries(SettingsSearchScope scope) {
   final journal = scope.libraryArea(AppStrings.paletteGroupJournal);
   final trashHistory = scope.libraryArea(AppStrings.settingsAreaTrashHistory);
   final study = scope.libraryArea(AppStrings.tabStudy);
+  final search = scope.libraryArea(AppStrings.tabSearch);
   final catalogs = scope.libraryArea(AppStrings.shelfCatalogs);
   final navigation = scope.libraryArea(AppStrings.settingsAreaNavigation);
   final featuresArea = scope.libraryArea(AppStrings.featuresTitle);
@@ -214,6 +217,16 @@ List<SettingsSearchEntry> librarySearchEntries(SettingsSearchScope scope) {
       ),
       areaId: SettingsAreaId.trashHistory,
       open: () => pushTrash(SettingsKeys.trashAutoEmpty),
+    ),
+    SettingsSearchEntry(
+      title: AppStrings.searchBooksTitle,
+      area: search,
+      rowKey: SettingsKeys.searchBooks,
+      value: () async => scope.onOff(
+        on: controller.librarySettings.searchBooks.value == BooksSwitch.on,
+      ),
+      areaId: SettingsAreaId.search,
+      open: () => pushSearch(SettingsKeys.searchBooks),
     ),
     SettingsSearchEntry(
       title: AppStrings.catalogDownloadFolderTitle,

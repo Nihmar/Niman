@@ -7,6 +7,7 @@ import 'package:drift/native.dart';
 // ignore: experimental_member_use
 import 'package:drift/remote.dart' show DriftRemoteException;
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/db/book_index_files.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
 import 'package:niman/src/shelf/library_shelf.dart';
@@ -105,11 +106,14 @@ final class LibraryIndexFiles {
   /// must not open on a stale journal. Best effort — a failure here costs
   /// disk space, not correctness, and must not turn "forget this library" or
   /// "rebuild its index" into an error.
-  Future<void> delete(String libraryPath) async {
+  Future<void> delete(String libraryPath, {bool books = false}) async {
     try {
       final locate = this.locate;
       if (locate == null) return;
       final file = await locate(libraryPath);
+      // The books' file is the library's too, and goes when it is forgotten;
+      // a rebuilt index leaves it, which is what it is a file of its own for.
+      if (books) await deleteBookIndexFile(bookIndexFileBeside(file));
       for (final sidecar in const ['', '-wal', '-shm']) {
         final part = File('${file.path}$sidecar');
         if (await part.exists()) {

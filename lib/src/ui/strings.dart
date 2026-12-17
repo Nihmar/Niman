@@ -947,6 +947,13 @@ final class AppStrings {
   static String get searchModeContains => _s.searchModeContains;
   static String get searchEmptyHint => _s.searchEmptyHint;
   static String get searchTooShortHint => _s.searchTooShortHint;
+  static String get searchBooksTitle => _s.searchBooksTitle;
+  static String get searchBooksSubtitle => _s.searchBooksSubtitle;
+  static String searchBooksProgress(int done, int total) =>
+      _s.searchBooksProgress(done, total);
+  static String searchBooksUnreadable(int count) =>
+      _s.searchBooksUnreadable(count);
+  static String get searchBooksNone => _s.searchBooksNone;
   static String get searchNoMatches => _s.searchNoMatches;
   static String get searchLoadMore => _s.searchLoadMore;
   static String searchShowingFirst(int shown, int total) =>
@@ -989,6 +996,8 @@ final class AppStrings {
   /// The Tasks and events group of a lone `+project`/`@context` (#730).
   static String searchTasksAndEvents(int count) =>
       _s.searchTasksAndEvents(count);
+  static String searchInBooks(int count) => _s.searchInBooks(count);
+  static String searchBookPage(String page) => _s.searchBookPage(page);
   static String searchNotes(int count) => _s.searchNotes(count);
   static String searchMatches(int count) => _s.searchMatches(count);
   static String searchMatchesAtLeast(int count) =>

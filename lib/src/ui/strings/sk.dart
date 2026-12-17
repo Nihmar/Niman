@@ -1528,6 +1528,20 @@ final class SlovakStrings extends Strings {
   @override
   String get searchTooShortHint => 'Napíšte aspoň 2 znaky';
   @override
+  String get searchBooksTitle => 'Hľadať v PDF a knihách';
+  @override
+  String get searchBooksSubtitle =>
+      'Na pozadí číta text súborov PDF a EPUB v knižnici, aby ho '
+      'vyhľadávanie mohlo nájsť. Trvá to minúty až hodiny a slová sa '
+      'ukladajú do súboru iba na tomto zariadení.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Prečítané knihy: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Nedá sa prečítať: $count';
+  @override
+  String get searchBooksNone => 'V knižnici nie sú žiadne súbory PDF ani EPUB';
+  @override
   String get searchNoMatches => 'Žiadne výsledky';
   @override
   String get searchLoadMore => 'Zobraziť viac';
@@ -1605,6 +1619,10 @@ final class SlovakStrings extends Strings {
   String searchShowingFirst(int shown, int total) => 'Prvých $shown z $total';
   @override
   String searchTasksAndEvents(int count) => 'Úlohy a udalosti · $count';
+  @override
+  String searchInBooks(int count) => 'V knihách · $count';
+  @override
+  String searchBookPage(String page) => 'Strana $page';
   @override
   String searchNotes(int count) => 'Poznámky · $count';
   @override
