@@ -1,14 +1,13 @@
-/// Where a reader's contents are in its pane: a panel at the text's end,
-/// beside it or over it.
+/// Where a reader's panel is in its pane: at the text's end, beside it or
+/// over it.
 library;
 
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/device_shape.dart';
-import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
-import 'package:niman/src/ui/reader_contents/reader_contents_view.dart';
+import 'package:niman/src/ui/reader_contents/reader_panel_body.dart';
 
 /// A reader's whole pane, its row included: it tells [contents] how wide it
 /// is, and those inside whether the panel shows.
@@ -30,12 +29,14 @@ final class ReaderContentsScope extends StatelessWidget {
   /// The panel's look; null for the one around the text.
   final ThemeData? theme;
 
-  /// Whether the contents show beside or over the text at [context]; false
-  /// outside a reader.
-  static bool shownOf(BuildContext context) {
-    final at = context.dependOnInheritedWidgetOfExactType<_ContentsAt>();
-    return at != null && (at.beside || at.over);
-  }
+  /// Whether the panel shows beside or over the text at [context], whatever
+  /// it holds; false outside a reader.
+  static bool shownOf(BuildContext context) => partOf(context) != null;
+
+  /// What the panel shows beside or over the text at [context]; null while
+  /// it does not, and outside a reader.
+  static ReaderPanelPart? partOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_ContentsAt>()?.part;
 
   /// The panel's look at [context]: what a pane drawn over a reader's shows
   /// its own contents in. Null outside a reader, or for the one around it.
@@ -54,6 +55,7 @@ final class ReaderContentsScope extends StatelessWidget {
             contents: contents,
             beside: contents.beside,
             over: contents.over,
+            part: contents.showing,
             theme: theme,
             child: child!,
           ),
@@ -70,6 +72,7 @@ final class _ContentsAt extends InheritedWidget {
     required this.contents,
     required this.beside,
     required this.over,
+    required this.part,
     required this.theme,
     required super.child,
   });
@@ -77,6 +80,7 @@ final class _ContentsAt extends InheritedWidget {
   final ReaderContents contents;
   final bool beside;
   final bool over;
+  final ReaderPanelPart? part;
   final ThemeData? theme;
 
   @override
@@ -84,10 +88,11 @@ final class _ContentsAt extends InheritedWidget {
       !identical(contents, oldWidget.contents) ||
       beside != oldWidget.beside ||
       over != oldWidget.over ||
+      part != oldWidget.part ||
       theme != oldWidget.theme;
 }
 
-/// The text of a reader, [child], with its contents where its
+/// The text of a reader, [child], with its panel where its
 /// [ReaderContentsScope] has them.
 final class ReaderContentsHost extends StatelessWidget {
   /// The text, and the panel of its contents.
@@ -145,40 +150,11 @@ final class ReaderContentsHost extends StatelessWidget {
     );
   }
 
-  Widget _panel(BuildContext context, _ContentsAt at, {bool over = false}) {
-    final contents = at.contents;
-    final look = at.theme ?? Theme.of(context);
-    const corner = Radius.circular(10);
-    return Theme(
-      data: look,
-      // The list scrolling is not the page scrolling.
-      child: NotificationListener<ScrollNotification>(
-        onNotification: (_) => true,
-        child: Material(
-          key: const Key('reader-contents'),
-          color: look.colorScheme.surfaceContainer,
-          elevation: over ? 8 : 0,
-          clipBehavior: over ? Clip.antiAlias : Clip.none,
-          shape: over
-              ? const RoundedRectangleBorder(
-                  borderRadius: BorderRadiusDirectional.horizontal(
-                    start: corner,
-                  ),
-                )
-              : BorderDirectional(
-                  start: BorderSide(color: look.colorScheme.outlineVariant),
-                ),
-          child: ReaderContentsView(
-            entries: contents.entries,
-            current: contents.current,
-            keyboard: contents.takeKeyboard() && pointerDense(look),
-            onPick: contents.pick,
-            onLeave: contents.leave,
-            onClose: contents.close,
-            foot: foot,
-          ),
-        ),
-      ),
-    );
-  }
+  Widget _panel(BuildContext context, _ContentsAt at, {bool over = false}) =>
+      ReaderPanelBody(
+        contents: at.contents,
+        look: at.theme ?? Theme.of(context),
+        surface: over ? ReaderPanelSurface.over : ReaderPanelSurface.flat,
+        foot: foot,
+      );
 }

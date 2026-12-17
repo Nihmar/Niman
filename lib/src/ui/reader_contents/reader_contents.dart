@@ -1,16 +1,30 @@
-/// What a reader's contents hold, and where they are open: a book's and a
-/// PDF's alike, so the two list and follow them the same way.
+/// What a reader's panel holds, and where it is open: a book's and a PDF's
+/// contents and the pages of a PDF or a comic, so that they are listed and
+/// followed the same way.
 ///
-/// They have three shapes, and the room in the reader's own pane says which.
-/// With room for it beside the text they are a panel there, which stays open
-/// while the file is read. Without, a pointer has the same panel over the
-/// text, closed by a pick, and a thumb a sheet from the bottom. A phone has
-/// the sheet whichever way it is turned.
+/// The panel has three shapes, and the room in the reader's own pane says
+/// which. With room for it beside the text it is a panel there, which stays
+/// open while the file is read. Without, a pointer has the same panel over
+/// the text, closed by a pick, and a thumb a sheet from the bottom. A phone
+/// has the sheet whichever way it is turned. What it shows is one of two
+/// parts, the contents or the pages: the button of the other swaps it, and
+/// the button of the one that shows puts the panel away.
 library;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents_sheet.dart';
+import 'package:niman/src/ui/reader_contents/reader_pages.dart';
+import 'package:niman/src/ui/reader_contents/reader_pages_sheet.dart';
+
+/// What the reader's panel shows.
+enum ReaderPanelPart {
+  /// The entries of the file's outline, listed.
+  contents,
+
+  /// The pages as a grid of thumbnails.
+  pages,
+}
 
 /// One entry: its [title], how deep it is nested (0 at the top), where it
 /// begins as its row says it — a percentage of the book, a page — and
@@ -38,9 +52,10 @@ final class ReaderContentsEntry {
   final bool enabled;
 }
 
-/// The contents of the file one pane reads, and whether they show.
+/// The panel of the file one pane reads: its contents and its pages, and
+/// whether, and which, they show.
 final class ReaderContents extends ChangeNotifier {
-  /// Contents whose entries go where [onPick] takes them, by their index.
+  /// A panel whose contents go where [onPick] takes them, by their index.
   ///
   /// [onLeave] gives the keyboard back to the text. [onMoves] is called
   /// before the panel takes room from the text or gives it back, in time to
@@ -53,14 +68,19 @@ final class ReaderContents extends ChangeNotifier {
   /// The least the text keeps beside the panel.
   static const double minTextWidth = 480;
 
-  /// Whether the panel was left open beside the text: the next file opened
-  /// starts the same way. For this run of the app, and only where the panel
-  /// has room of its own: it never opens over a text by itself.
+  /// Whether the panel was left open beside the text, and with which part:
+  /// the next file opened starts the same way. For this run of the app, and
+  /// only where the panel has room of its own: it never opens over a text by
+  /// itself.
   static bool _leftOpen = false;
+  static ReaderPanelPart _leftPart = ReaderPanelPart.contents;
 
   /// Forgets how the panel was left, for a test.
   @visibleForTesting
-  static void forget() => _leftOpen = false;
+  static void forget() {
+    _leftOpen = false;
+    _leftPart = ReaderPanelPart.contents;
+  }
 
   /// Goes to the entry at an index.
   final ValueChanged<int> onPick;
@@ -74,29 +94,61 @@ final class ReaderContents extends ChangeNotifier {
   /// The entry being read, followed as the text moves; -1 before the first.
   final ValueNotifier<int> current = ValueNotifier<int>(-1);
 
+  /// The page being read, from 0, followed as the text moves.
+  final ValueNotifier<int> page = ValueNotifier<int>(0);
+
   /// The entries, in the file's order.
   List<ReaderContentsEntry> get entries => _entries;
   List<ReaderContentsEntry> _entries = const [];
+
+  /// The pages, once there are some to show.
+  ReaderPages? get pages => _pages;
+  ReaderPages? _pages;
 
   bool _open = _leftOpen;
   bool _over = false;
   bool _room = false;
   bool _phone = false;
   bool _keyboard = false;
+  ReaderPanelPart _asked = _leftPart;
+
+  bool _has(ReaderPanelPart part) => switch (part) {
+    ReaderPanelPart.contents => _entries.isNotEmpty,
+    ReaderPanelPart.pages => (_pages?.count ?? 0) > 0,
+  };
+
+  /// The part the panel shows when it is open: the one last asked for, or
+  /// the other where the file has not the one asked for; null with none.
+  ReaderPanelPart? get _part {
+    for (final part in [_asked, ...ReaderPanelPart.values]) {
+      if (_has(part)) return part;
+    }
+    return null;
+  }
 
   /// Whether the panel shows beside the text.
-  bool get beside => _room && _open && _entries.isNotEmpty;
+  bool get beside => _room && _open && _part != null;
 
   /// Whether it shows over the text.
-  bool get over => !_room && _over && _entries.isNotEmpty;
+  bool get over => !_room && _over && _part != null;
+
+  /// What the panel shows, beside the text or over it; null while it does
+  /// not.
+  ReaderPanelPart? get showing => beside || over ? _part : null;
 
   /// Takes the contents of the file now read, [at] being the entry read;
   /// empty while there are none. The pane, which builds itself anew with the
   /// file, is not told.
   void load(List<ReaderContentsEntry> entries, {int at = -1}) {
     _entries = entries;
-    _over = false;
+    if (_asked == ReaderPanelPart.contents) _over = false;
     current.value = at;
+  }
+
+  /// Takes the pages of the file now read; null while it has none.
+  void loadPages(ReaderPages? pages) {
+    _pages = pages;
+    if (_asked == ReaderPanelPart.pages) _over = false;
   }
 
   /// The pane is laid out [across] wide, on a [phone] or not: called as it
@@ -109,22 +161,50 @@ final class ReaderContents extends ChangeNotifier {
     if (_room) _over = false;
   }
 
-  /// The button: shows the panel or puts it away, or opens the sheet.
-  Future<void> press(BuildContext context) async {
-    if (beside || over) {
+  /// The button of [part]: shows the panel with it, swaps what the panel
+  /// shows for it, puts the panel away when it is what shows, or opens the
+  /// sheet.
+  Future<void> press(
+    BuildContext context, {
+    ReaderPanelPart part = ReaderPanelPart.contents,
+  }) async {
+    if (!_has(part)) return;
+    if (showing == part) {
       close();
+    } else if (showing != null) {
+      _ask(part);
+      _opened();
     } else if (_room) {
       onMoves?.call();
       _leftOpen = _open = true;
+      _ask(part);
       _opened();
     } else if (!_phone && pointerDense(Theme.of(context))) {
       _over = true;
+      _ask(part);
       _opened();
     } else {
-      final listed = _entries;
-      final index = await showReaderContentsSheet(context, listed, current);
-      // Not where the pane has gone, or reads another file, meanwhile.
-      if (index != null && identical(listed, _entries)) onPick(index);
+      await _sheet(context, part);
+    }
+  }
+
+  /// The pages' button: [press] for the pages.
+  Future<void> pressPages(BuildContext context) =>
+      press(context, part: ReaderPanelPart.pages);
+
+  void _ask(ReaderPanelPart part) => _leftPart = _asked = part;
+
+  Future<void> _sheet(BuildContext context, ReaderPanelPart part) async {
+    switch (part) {
+      case ReaderPanelPart.contents:
+        final listed = _entries;
+        final index = await showReaderContentsSheet(context, listed, current);
+        // Not where the pane has gone, or reads another file, meanwhile.
+        if (index != null && identical(listed, _entries)) onPick(index);
+      case ReaderPanelPart.pages:
+        final listed = _pages!;
+        final target = await showReaderPagesSheet(context, listed, page);
+        if (target != null && identical(listed, _pages)) listed.onPick(target);
     }
   }
 
@@ -157,6 +237,16 @@ final class ReaderContents extends ChangeNotifier {
   /// made [byKey], for the next one.
   void pick(int index, {required bool byKey}) {
     onPick(index);
+    _picked(byKey: byKey);
+  }
+
+  /// A page was picked in the grid, which a click does and no key.
+  void pickPage(int target) {
+    _pages?.onPick(target);
+    _picked(byKey: false);
+  }
+
+  void _picked({required bool byKey}) {
     if (over) {
       close();
     } else if (!byKey) {
@@ -171,7 +261,9 @@ final class ReaderContents extends ChangeNotifier {
   @override
   void dispose() {
     _entries = const [];
+    _pages = null;
     current.dispose();
+    page.dispose();
     super.dispose();
   }
 }

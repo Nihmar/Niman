@@ -2,9 +2,10 @@
 // search, its outline as contents, the pages grid shared with the comic's.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:niman/src/ui/pages_sheet.dart';
 import 'package:niman/src/ui/pdf_contents.dart';
 import 'package:niman/src/ui/pdf_reader_buttons.dart';
+import 'package:niman/src/ui/reader_contents/reader_pages.dart';
+import 'package:niman/src/ui/reader_contents/reader_pages_view.dart';
 import 'package:niman/src/ui/reader_find_bar.dart';
 
 /// A search that records what the bar asks of it.
@@ -161,27 +162,23 @@ void main() {
       int? picked;
       await tester.pumpWidget(
         app(
-          Builder(
-            builder: (context) => TextButton(
-              onPressed: () async => picked = await showPagesSheet(
-                context,
-                title: 'Pages',
-                pageCount: 30,
-                current: 4,
-                sheetKey: 'pdf-pages-sheet',
-                cellKey: 'pdf-page-',
-                thumbnail: (context, page, box) => SizedBox.fromSize(size: box),
-              ),
-              child: const Text('open'),
+          ReaderPagesView(
+            pages: ReaderPages(
+              count: 30,
+              onPick: (page) => picked = page,
+              cellKey: 'pdf-page-',
+              sheetKey: 'pdf-pages-sheet',
+              thumbnail: (context, page, box) => SizedBox.fromSize(size: box),
             ),
+            current: ValueNotifier<int>(4),
+            onPick: (page) => picked = page,
+            onLeave: () {},
           ),
         ),
       );
-      await tester.tap(find.text('open'));
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('pdf-pages-sheet')), findsOneWidget);
       // Opens near the page being read, not at the top.
       expect(find.byKey(const Key('pdf-page-4')), findsOneWidget);
+      expect(find.byKey(const Key('pdf-page-29')), findsNothing);
       await tester.tap(find.byKey(const Key('pdf-page-4')));
       await tester.pumpAndSettle();
       expect(picked, 4);

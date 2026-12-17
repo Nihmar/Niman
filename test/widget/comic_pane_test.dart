@@ -37,6 +37,7 @@ import 'package:niman/src/ui/comic_reading.dart';
 import 'package:niman/src/ui/comic_stream_view.dart';
 import 'package:niman/src/ui/comic_zoom.dart';
 import 'package:niman/src/ui/full_screen.dart';
+import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -75,6 +76,7 @@ void main() {
   setUp(() {
     dir = Directory.systemTemp.createTempSync('niman_comic_pane_');
     ComicLooks.reset();
+    ReaderContents.forget();
   });
   // The worker lets go of the archive a moment after its pane is gone; on
   // Windows the folder cannot be removed while it holds it.
@@ -862,22 +864,31 @@ void main() {
     });
   });
 
-  group('the pages sheet', () {
-    comicTest('lists the pages, the one being read outlined, and a tap '
-        'jumps', (tester) async {
+  group('the pages panel', () {
+    comicTest('lists the pages beside the page, the one being read '
+        'outlined, and a click jumps and leaves it open', (tester) async {
       look();
       final state = await pump(tester, comic(8));
-      await tester.tap(find.byKey(const Key('comic-pages-button')));
+      final button = find.byKey(const Key('comic-pages-button'));
+      expect(tester.widget<IconButton>(button).isSelected, isFalse);
+      await tester.tap(button);
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('comic-pages-sheet')), findsOneWidget);
+      expect(find.byKey(const Key('reader-pages')), findsOneWidget);
+      expect(tester.widget<IconButton>(button).isSelected, isTrue);
       expect(find.byKey(const Key('comic-page-0')), findsOneWidget);
-      expect(find.text('1'), findsWidgets);
-      await tester.tap(find.byKey(const Key('comic-page-5')));
+      expect(find.text('1 / 8'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('comic-page-3')));
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('comic-pages-sheet')), findsNothing);
-      expect(state.page, 6);
-      expect(pageText(6, 8), findsOneWidget);
-    });
+      expect(find.byKey(const Key('reader-pages')), findsOneWidget);
+      expect(state.page, 4);
+      expect(pageText(4, 8), findsOneWidget);
+      expect(find.text('4 / 8'), findsOneWidget, reason: 'it follows');
+
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('reader-pages')), findsNothing);
+      expect(state.page, 4, reason: 'the page read stays as the panel goes');
+    }, size: const Size(1200, 800));
 
     comicTest('opens on the page being read', (tester) async {
       look();
@@ -896,6 +907,47 @@ void main() {
         reason: 'scrolled to it, and only the thumbnails in view are built',
       );
       expect(find.byKey(const Key('comic-page-0')), findsNothing);
+      expect(state.page, 60, reason: 'the panel took room, not the place');
+    }, size: const Size(1200, 800));
+
+    comicTest('a stream keeps the place read as the panel comes and goes', (
+      tester,
+    ) async {
+      look(mode: ComicMode.stream);
+      final state = await pump(tester, comic(5), measured: true);
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(ComicStreamView), const Offset(0, -900));
+      await tester.pumpAndSettle();
+      final reading = tester.state<ComicReadingState>(
+        find.byType(ComicReading),
+      );
+      final before = reading.stream!.place;
+      expect(before.fraction, greaterThan(0.2), reason: 'part way down');
+
+      final button = find.byKey(const Key('comic-pages-button'));
+      for (final _ in [0, 1]) {
+        final wide = tester.getSize(find.byType(ComicReading)).width;
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+        expect(tester.getSize(find.byType(ComicReading)).width, isNot(wide));
+        final now = reading.stream!.place;
+        expect(now.page, before.page);
+        expect(now.fraction, closeTo(before.fraction, 0.05));
+        expect(state.page, before.page + 1);
+      }
+    }, size: const Size(1200, 800));
+
+    comicTest('a phone has the sheet', (tester) async {
+      look();
+      final state = await pump(tester, comic(8));
+      await tester.tap(find.byKey(const Key('comic-pages-button')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('comic-pages-sheet')), findsOneWidget);
+      expect(find.byKey(const Key('reader-pages')), findsNothing);
+      await tester.tap(find.byKey(const Key('comic-page-3')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('comic-pages-sheet')), findsNothing);
+      expect(state.page, 4);
     });
   });
 

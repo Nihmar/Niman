@@ -435,11 +435,17 @@ The code is in `lib/src/ui/reader_contents/`, and knows neither format:
 
 - `reader_contents.dart` — `ReaderContents`, one for each pane that reads:
   the entries (`ReaderContentsEntry`: title, depth, where it begins), the one
-  being read (`current`), and where the panel is. `fit` is told the pane's
-  width as it is laid out: from 780 (`width` + `minTextWidth`) the panel is
-  `beside` the text; under it, `press` shows it `over` the text for a pointer
-  and opens the sheet for a thumb. A phone has the sheet at any width. Being
-  open is kept in memory for the next file, never on disk.
+  being read (`current`), the pages (`ReaderPages`, with the page being read
+  in `page`), and where the panel is. `fit` is told the pane's width as it is
+  laid out: from 780 (`width` + `minTextWidth`) the panel is `beside` the
+  text; under it, `press` shows it `over` the text for a pointer and opens
+  the sheet for a thumb. A phone has the sheet at any width. Being open, and
+  with which part, is kept in memory for the next file, never on disk.
+  The panel has two parts (`ReaderPanelPart`), the contents and the pages, and
+  one shape logic: `press(part)` shows the panel with that part, swaps to it
+  when the other shows, and puts the panel away when it is what shows, so the
+  two buttons of a row are one code path and each is lit by
+  `ReaderContentsScope.partOf`.
 - `reader_contents_pane.dart` — `ReaderContentsScope`, around the whole pane,
   measures it and tells the row's button whether the panel shows;
   `ReaderContentsHost`, around the text, lays the panel out. The text keeps
@@ -451,6 +457,15 @@ The code is in `lib/src/ui/reader_contents/`, and knows neither format:
   The keys are the input method's while it composes a word. With less than
   160 pixels of height, as a phone on its side leaves over its keyboard, the
   header goes and the filter and the list have the room.
+- `reader_pages_view.dart`, `reader_pages.dart`, `reader_pages_sheet.dart` —
+  the pages: a grid of thumbnails, lazy (`GridView.builder`), with as many
+  columns as fit at least 120 pixels each, so that 300 pixels of panel give
+  two. It opens with the page being read in the middle, outlines it, and
+  follows it when it has left the view and no pointer is over the grid, as
+  the list does. A PDF gives it `pdfReaderPages` (`pdf_pages.dart`) and a comic
+  `comicReaderPages` (`comic_pages.dart`); `reader_panel_header.dart` is the
+  header both parts share, and `reader_panel_body.dart` the panel's surface
+  around either.
 - `reader_contents_list.dart`, `reader_contents_row.dart`,
   `reader_contents_place.dart` — the rows, built as they come into view. Two
   lines make a row higher than one, so where the thousandth is cannot be
