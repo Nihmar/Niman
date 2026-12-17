@@ -82,9 +82,11 @@ ThemeData buildAppTheme(AppTheme theme, Brightness brightness) {
     brightness: brightness,
     colorScheme: colors.scheme,
     extensions: [colors.syntax],
-    // The scheme's selected fill is a dialog's own colour: the accent
-    // carries a chosen chip or segment instead.
-    chipTheme: selectionChipTheme(colors.tokens),
+  );
+  // The scheme's selected fill is a dialog's own colour: the accent carries
+  // a chosen chip or segment instead.
+  data = data.copyWith(
+    chipTheme: selectionChipTheme(colors.tokens, data.textTheme.labelLarge),
     segmentedButtonTheme: selectionSegmentedTheme(colors.tokens),
   );
   // A snackbar over a desktop window is a toast, not a bar across the

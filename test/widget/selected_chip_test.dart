@@ -62,6 +62,7 @@ void main() {
           '${brightness.name}', (tester) async {
         final tokens = themeColors(theme, brightness).tokens;
         final surfaces = _surfaces(tokens);
+        final step = _contrast(tokens.surfaceHigh, tokens.background);
         await tester.pumpWidget(
           MaterialApp(
             theme: buildAppTheme(theme, brightness),
@@ -107,12 +108,13 @@ void main() {
           final reason = '$name ${brightness.name} on $tone';
           final on = _drawnOf(tester, Key('on-$tone'));
           final off = _drawnOf(tester, Key('off-$tone'));
-          // The fill is the accent over the surface, so it is not the
-          // surface's own colour.
+          // The fill is the accent over the surface, as far from it as a
+          // raised surface was from the page, which is what a chosen chip
+          // was on the page.
           final fill = Color.alphaBlend(on.fill!, ground);
           expect(
             _contrast(fill, ground),
-            greaterThan(1.05),
+            greaterThanOrEqualTo(step),
             reason: '$reason: the fill is told from the surface',
           );
           expect(off.fill?.a ?? 0, 0, reason: '$reason: unchosen is bare');
@@ -149,22 +151,33 @@ void main() {
       test('a chosen segment is tinted in the accent: $name, '
           '${brightness.name}', () {
         final tokens = themeColors(theme, brightness).tokens;
+        final step = _contrast(tokens.surfaceHigh, tokens.background);
         final style = buildAppTheme(
           theme,
           brightness,
         ).segmentedButtonTheme.style!;
         final chosen = style.backgroundColor!.resolve({WidgetState.selected});
+        final label = style.foregroundColor!.resolve({WidgetState.selected})!;
         expect(chosen, isNotNull);
         for (final MapEntry(key: tone, value: ground) in _surfaces(
           tokens,
         ).entries) {
+          final reason = '$name ${brightness.name} on $tone';
+          final fill = Color.alphaBlend(chosen!, ground);
           expect(
-            _contrast(Color.alphaBlend(chosen!, ground), ground),
-            greaterThan(1.05),
-            reason: '$name ${brightness.name} on $tone',
+            _contrast(fill, ground),
+            greaterThanOrEqualTo(step),
+            reason: reason,
+          );
+          final plain = _contrast(tokens.text, ground);
+          expect(
+            _contrast(label, fill),
+            greaterThanOrEqualTo(plain * 0.8 < 4.5 ? plain * 0.8 : 4.5),
+            reason: '$reason: the label reads on the fill',
           );
         }
         expect(style.backgroundColor!.resolve({}), isNull);
+        expect(style.foregroundColor!.resolve({}), tokens.text);
       });
     }
   }
