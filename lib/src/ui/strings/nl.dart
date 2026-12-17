@@ -2744,13 +2744,9 @@ final class DutchStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Geïmporteerd in $folder (overgeslagen bestanden: $count)';
   @override
-  String get convertAction => 'Omzetten naar Markdown…';
-  @override
   String get epubConvertCommand => 'EPUB omzetten naar Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Een EPUB omzetten naar Markdown';
-  @override
-  String get convertTitle => 'Omzetten naar Markdown';
   @override
   String get epubConvertReading => 'Boek wordt gelezen…';
   @override
@@ -2764,8 +2760,6 @@ final class DutchStrings extends Strings {
   String get convertOneNoteDetail => 'Het hele boek in één notitie';
   @override
   String get convertInto => 'Naar';
-  @override
-  String get convertTarget => 'Omzetten naar';
   @override
   String get convertTargetNote => 'Markdown-notitie';
   @override
@@ -2782,11 +2776,6 @@ final class DutchStrings extends Strings {
   String epubConvertNotABook(String name) => '“$name” is geen leesbare EPUB';
   @override
   String get epubConvertTooLarge => 'Dit boek is te groot om om te zetten';
-  @override
-  String get epubConvertFailed => 'Het boek kon niet worden omgezet';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Open een bibliotheek om een boek naar notities om te zetten';
   @override
   String get addBookToLibrary => 'Aan bibliotheek toevoegen';
   @override
@@ -2812,9 +2801,6 @@ final class DutchStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML-bestanden: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Open een bibliotheek om een webpagina naar een notitie om te zetten';
-  @override
   String htmlConvertUnreadable(String name) =>
       '“$name” kon niet worden gelezen';
   @override
@@ -2822,8 +2808,6 @@ final class DutchStrings extends Strings {
   @override
   String get htmlConvertCharset =>
       'De tekencodering van deze pagina wordt niet ondersteund';
-  @override
-  String get htmlConvertFailed => 'De pagina kon niet worden omgezet';
   @override
   String get htmlDropTitle => 'Wat moet er met de neergezette HTML gebeuren?';
   @override
@@ -2894,8 +2878,6 @@ final class DutchStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Export mislukt: $error';
   @override
-  String get exportFolderTitle => 'Map exporteren…';
-  @override
   String get exportSelectionName => 'Selectie';
   @override
   String get exportLibraryTitle => 'Bibliotheek exporteren…';
@@ -2903,10 +2885,6 @@ final class DutchStrings extends Strings {
   String get exportNoteTitle => 'Notitie exporteren…';
   @override
   String get exportNoteOpenOne => 'Open een notitie om die te exporteren';
-  @override
-  String exportFolderHint(String action) =>
-      'Om een map te exporteren, open je het menu op de rij ervan in de boom '
-      'en kies je „$action”.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -3146,6 +3124,17 @@ final class DutchStrings extends Strings {
   String get movedMessage => 'Verplaatst';
   @override
   String treeMarkedCount(int count) => 'Geselecteerd: $count';
+  @override
+  String get treeBoxesTitle => 'Selectievakjes altijd zichtbaar';
+  @override
+  String get treeBoxesSubtitle =>
+      'Een selectievakje aan het einde van elke rij van de bestandslijst '
+      'markeert de rij met een klik; een notitie openen laat de markeringen '
+      'staan. Alleen op de computer.';
+  @override
+  String get selectRowAction => 'Selecteren';
+  @override
+  String get selectionCloseTooltip => 'Selectie sluiten';
   @override
   String get deletedMessage => 'Verwijderd';
   @override
@@ -6813,4 +6802,119 @@ final class DutchStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Gratis Poolse literatuur en schoolleesstof';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Indeling';
+  @override
+  String get convertHow => 'Hoe';
+  @override
+  String get convertWhere => 'Waar';
+  @override
+  String get convertHowBooks => 'Hoe, voor de boeken';
+  @override
+  String get convertHowFile => 'Eén bestand per notitie';
+  @override
+  String get convertHowFileDetail => 'Submappen blijven zoals ze zijn';
+  @override
+  String get convertHowBook => 'Eén boek';
+  @override
+  String get convertHowBookDetail => 'Elke notitie is een hoofdstuk';
+  @override
+  String get convertHowZip => 'Alles in één zip';
+  @override
+  String get convertHowZipDetail => 'Eén bestand om te versturen';
+  @override
+  String get convertPerChapterBooks => 'Een map voor elk boek';
+  @override
+  String get convertWhereOutsideFiles =>
+      'In een nieuwe map, op een plek die je kiest';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Alleen de bestanden van de notities; boeken en webpagina’s worden '
+      'notities in de bibliotheek';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'In $folder · tik om te wijzigen';
+  @override
+  String get convertWhereBeside => 'Naast de originelen';
+  @override
+  String get convertWhereBesideDetail => 'Elk resultaat naast zijn bestand';
+  @override
+  String convertLeftOut(String names) =>
+      'Niets om om te zetten, overgeslagen: $names';
+  @override
+  String convertKindNotes(int n) => 'Notities: $n';
+  @override
+  String convertKindBooks(int n) => 'Boeken: $n';
+  @override
+  String convertKindPages(int n) => 'Webpagina’s: $n';
+  @override
+  String get convertOriginalsStay => 'De originelen blijven waar ze zijn.';
+  @override
+  String get convertCounting => 'Notities tellen…';
+  @override
+  String get convertNoNotes => 'Hier is geen notitie om om te zetten.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Het bestand kon niet worden gelezen.';
+  @override
+  String get convertReasonPrint => 'De pagina kon niet worden afgedrukt.';
+  @override
+  String get convertReasonOther => 'Er ging iets mis met dit bestand.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Stoppen';
+  @override
+  String get convertStopping => 'Stoppen…';
+  @override
+  String get convertPaused =>
+      'Gepauzeerd terwijl de app op de achtergrond staat';
+  @override
+  String get convertPreparing => 'Voorbereiden…';
+  @override
+  String get convertBusy => 'Er loopt al een andere omzetting.';
+  @override
+  String get convertReportDone => 'Omzetten voltooid';
+  @override
+  String get convertReportProblems => 'Sommige bestanden zijn niet omgezet';
+  @override
+  String get convertReportStopped => 'Omzetten gestopt';
+  @override
+  String get convertReportNone => 'Er is niets omgezet';
+  @override
+  String convertReportConverted(int n) => 'Omgezet: $n';
+  @override
+  String convertReportIn(String place) => 'In $place';
+  @override
+  String convertReportFailed(int n) => 'Niet omgezet: $n';
+  @override
+  String convertReportNotReached(int n) => 'Niet bereikt: $n';
+  @override
+  String get convertReportDiskFull =>
+      'De schijf is vol, dus de rest is niet omgezet.';
+  @override
+  String get convertReportNoEngine =>
+      'De pdf-printer is verdwenen, dus de rest is niet omgezet.';
+  @override
+  String get convertClose => 'Sluiten';
+  @override
+  String get convertNeedsLibrary =>
+      'Open een bibliotheek om bestanden om te zetten.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Omzetten mislukt: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Omzetten…';
+  @override
+  String get convertLibraryCommand => 'Bibliotheek omzetten…';
+  @override
+  String get convertBookCommand => 'Een boek omzetten…';
+  @override
+  String get convertPageCommand => 'Een webpagina omzetten…';
 }

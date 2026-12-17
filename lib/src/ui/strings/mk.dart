@@ -2726,13 +2726,9 @@ final class MacedonianStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Увезено во $folder (прескокнати датотеки: $count)';
   @override
-  String get convertAction => 'Претвори во Markdown…';
-  @override
   String get epubConvertCommand => 'Претвори EPUB во Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Претвори EPUB во Markdown';
-  @override
-  String get convertTitle => 'Претвори во Markdown';
   @override
   String get epubConvertReading => 'Се чита книгата…';
   @override
@@ -2746,8 +2742,6 @@ final class MacedonianStrings extends Strings {
   String get convertOneNoteDetail => 'Целата книга во една белешка';
   @override
   String get convertInto => 'Во';
-  @override
-  String get convertTarget => 'Претвори во';
   @override
   String get convertTargetNote => 'Markdown белешка';
   @override
@@ -2764,11 +2758,6 @@ final class MacedonianStrings extends Strings {
   String epubConvertNotABook(String name) => '„$name“ не е читлив EPUB';
   @override
   String get epubConvertTooLarge => 'Оваа книга е преголема за претворање';
-  @override
-  String get epubConvertFailed => 'Книгата не можеше да се претвори';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Отворете библиотека за да претворите книга во белешки';
   @override
   String get addBookToLibrary => 'Додај во библиотеката';
   @override
@@ -2793,9 +2782,6 @@ final class MacedonianStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML датотеки: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Отворете библиотека за да претворите веб-страница во белешка';
-  @override
   String htmlConvertUnreadable(String name) =>
       '„$name“ не можеше да се прочита';
   @override
@@ -2803,8 +2789,6 @@ final class MacedonianStrings extends Strings {
   @override
   String get htmlConvertCharset =>
       'Кодирањето на текстот на оваа страница не е поддржано';
-  @override
-  String get htmlConvertFailed => 'Страницата не можеше да се претвори';
   @override
   String get htmlDropTitle => 'Што да се прави со спуштениот HTML?';
   @override
@@ -2874,8 +2858,6 @@ final class MacedonianStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Извозот не успеа: $error';
   @override
-  String get exportFolderTitle => 'Извези папка…';
-  @override
   String get exportSelectionName => 'Избор';
   @override
   String get exportLibraryTitle => 'Извези библиотека…';
@@ -2883,10 +2865,6 @@ final class MacedonianStrings extends Strings {
   String get exportNoteTitle => 'Извези белешка…';
   @override
   String get exportNoteOpenOne => 'Отворете белешка за да ја извезете';
-  @override
-  String exportFolderHint(String action) =>
-      'За да извезете папка, отворете го менито на нејзиниот ред во дрвото и '
-      'изберете „$action“.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -3123,6 +3101,17 @@ final class MacedonianStrings extends Strings {
   String get movedMessage => 'Преместено';
   @override
   String treeMarkedCount(int count) => 'Избрани: $count';
+  @override
+  String get treeBoxesTitle => 'Полињата за штиклирање секогаш видливи';
+  @override
+  String get treeBoxesSubtitle =>
+      'Полето за штиклирање на крајот од секој ред во списокот со датотеки го '
+      'означува со клик; отворањето белешка ги задржува ознаките. Само на '
+      'компјутер.';
+  @override
+  String get selectRowAction => 'Избери';
+  @override
+  String get selectionCloseTooltip => 'Затвори го изборот';
   @override
   String get deletedMessage => 'Избришано';
   @override
@@ -6770,4 +6759,120 @@ final class MacedonianStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Бесплатна полска литература и училишна лектира';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Формат';
+  @override
+  String get convertHow => 'Како';
+  @override
+  String get convertWhere => 'Каде';
+  @override
+  String get convertHowBooks => 'Како, за книгите';
+  @override
+  String get convertHowFile => 'Една датотека по белешка';
+  @override
+  String get convertHowFileDetail => 'Потпапките остануваат како што се';
+  @override
+  String get convertHowBook => 'Една книга';
+  @override
+  String get convertHowBookDetail => 'Секоја белешка е поглавје';
+  @override
+  String get convertHowZip => 'Сè во еден zip';
+  @override
+  String get convertHowZipDetail => 'Една датотека за испраќање';
+  @override
+  String get convertPerChapterBooks => 'Папка за секоја книга';
+  @override
+  String get convertWhereOutsideFiles =>
+      'Во нова папка, на место што ќе го изберете';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Само датотеките на белешките; книгите и веб-страниците стануваат '
+      'белешки во библиотеката';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'Во $folder · допрете за промена';
+  @override
+  String get convertWhereBeside => 'Покрај оригиналите';
+  @override
+  String get convertWhereBesideDetail =>
+      'Секој резултат покрај својата датотека';
+  @override
+  String convertLeftOut(String names) =>
+      'Нема што да се претвори, изоставено: $names';
+  @override
+  String convertKindNotes(int n) => 'Белешки: $n';
+  @override
+  String convertKindBooks(int n) => 'Книги: $n';
+  @override
+  String convertKindPages(int n) => 'Веб-страници: $n';
+  @override
+  String get convertOriginalsStay => 'Оригиналите остануваат каде што се.';
+  @override
+  String get convertCounting => 'Се бројат белешките…';
+  @override
+  String get convertNoNotes => 'Овде нема белешка за претворање.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Датотеката не можеше да се прочита.';
+  @override
+  String get convertReasonPrint => 'Страницата не можеше да се отпечати.';
+  @override
+  String get convertReasonOther => 'Нешто тргна наопаку со оваа датотека.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Прекини';
+  @override
+  String get convertStopping => 'Се прекинува…';
+  @override
+  String get convertPaused => 'Паузирано додека апликацијата е во заднина';
+  @override
+  String get convertPreparing => 'Се подготвува…';
+  @override
+  String get convertBusy => 'Друго претворање веќе е во тек.';
+  @override
+  String get convertReportDone => 'Претворањето е завршено';
+  @override
+  String get convertReportProblems => 'Некои датотеки не беа претворени';
+  @override
+  String get convertReportStopped => 'Претворањето е прекинато';
+  @override
+  String get convertReportNone => 'Ништо не беше претворено';
+  @override
+  String convertReportConverted(int n) => 'Претворени: $n';
+  @override
+  String convertReportIn(String place) => 'Во $place';
+  @override
+  String convertReportFailed(int n) => 'Непретворени: $n';
+  @override
+  String convertReportNotReached(int n) => 'Недостигнати: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Дискот е полн, па остатокот не беше претворен.';
+  @override
+  String get convertReportNoEngine =>
+      'Програмата за печатење PDF повеќе ја нема, па остатокот не беше '
+      'претворен.';
+  @override
+  String get convertClose => 'Затвори';
+  @override
+  String get convertNeedsLibrary =>
+      'Отворете библиотека за да претворате датотеки.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Претворањето не успеа: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Претвори…';
+  @override
+  String get convertLibraryCommand => 'Претвори библиотека…';
+  @override
+  String get convertBookCommand => 'Претвори книга…';
+  @override
+  String get convertPageCommand => 'Претвори веб-страница…';
 }

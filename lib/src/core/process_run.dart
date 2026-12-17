@@ -58,6 +58,7 @@ Future<ProcessAnswer> runProcess(
     environment: environment,
     includeParentEnvironment: environment == null,
   );
+  _running.add(process);
   final stdoutDone = collectProcessOutput(
     process.stdout,
     limit: outputLimit ?? processOutputLimit,
@@ -77,6 +78,24 @@ Future<ProcessAnswer> runProcess(
     unawaited(stdoutDone.then<void>((_) {}, onError: (Object _) {}));
     unawaited(stderrDone.then<void>((_) {}, onError: (Object _) {}));
     throw const ProcessTimedOut();
+  } finally {
+    _running.remove(process);
+  }
+}
+
+/// The processes [runProcess] started on this isolate and that have not
+/// ended.
+final Set<Process> _running = <Process>{};
+
+/// Kills every process [runProcess] has running on this isolate, at once.
+///
+/// For an isolate that exists to run one job — a conversion's — and is told
+/// to stop while its engine is in the middle of a page: the engine would
+/// otherwise run to its own timeout, minutes after the stop. Each [runProcess]
+/// then answers with the exit code of a killed process.
+void killRunningProcesses() {
+  for (final process in _running.toList()) {
+    process.kill(ProcessSignal.sigkill);
   }
 }
 

@@ -10,6 +10,7 @@ import 'package:niman/src/ui/ocr/ocr_tree_ring.dart';
 import 'package:niman/src/ui/reading_progress_scope.dart';
 import 'package:niman/src/ui/tree_drag.dart';
 import 'package:niman/src/ui/tree_rename_field.dart';
+import 'package:niman/src/ui/tree_row_box.dart';
 import 'package:niman/src/ui/tree_row_metrics.dart';
 import 'package:niman/src/ui/tree_spring_load.dart';
 
@@ -21,6 +22,10 @@ typedef TreeRename = ({
   Future<String?> Function(String name) submit,
   VoidCallback cancel,
 });
+
+/// A row's check box (#1549): whether the row is marked, and what a tap on
+/// the box does.
+typedef TreeRowMark = ({bool marked, VoidCallback onToggle});
 
 /// One row tile: chevron (folders) or doc icon (files), then the name —
 /// the name column is shared, per the mockup.
@@ -44,11 +49,17 @@ final class TreeRowTile extends StatelessWidget {
     this.sidecar = false,
     this.ocrQueue,
     this.renaming,
+    this.mark,
     super.key,
   });
 
   /// The rename under way on this row, or null.
   final TreeRename? renaming;
+
+  /// The check box at the row's end, while the selection is on or the
+  /// desktop's setting asks for it (#1549); null for a row that is not
+  /// markable — a pinned note's copy — and for every row otherwise.
+  final TreeRowMark? mark;
 
   /// Whether the keyboard's cursor is on this row (#727): a ring of its
   /// own, apart from the selection's fill, as a grid tile's is.
@@ -211,10 +222,23 @@ final class TreeRowTile extends StatelessWidget {
                   ),
                 ),
               ),
+            if (mark case final mark?)
+              TreeRowBox(
+                key: Key('row-box-${note.path}'),
+                marked: mark.marked,
+                label: displayNameOf(note),
+                onToggle: mark.onToggle,
+                width: metrics.boxSlot,
+                height: metrics.height,
+                iconSize: metrics.boxSize,
+              ),
           ],
         ),
       ),
     );
+    if (mark case final mark?) {
+      row = Semantics(selected: mark.marked, child: row);
+    }
     // A row being renamed is not dragged: a drag in its field selects text.
     if (move != null && renaming == null) {
       row = TreeRowDrag(

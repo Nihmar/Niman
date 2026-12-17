@@ -202,6 +202,13 @@ abstract interface class LibraryPreferences {
   /// Sets (and persists) the Files pane's view on this device.
   Future<void> setTreeView(TreeView view);
 
+  /// Whether a desktop's Files list shows a check box on every row (default
+  /// false, #1549): kept on this device.
+  Future<bool> get treeBoxes;
+
+  /// Sets (and persists) the always-visible check boxes.
+  Future<void> setTreeBoxes({required bool enabled});
+
   /// The tree pane's width in logical pixels (default
   /// [defaultTreeWidth]).
   Future<double> get treeWidth;

@@ -140,7 +140,7 @@ void main() {
       'rename',
       'move',
       'history',
-      'export',
+      'convert',
       'delete',
     ]) {
       expect(

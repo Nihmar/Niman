@@ -1515,17 +1515,14 @@ abstract base class Strings {
   String importFolderSkipped(String folder, int count);
   // Converting an EPUB into notes (#1138). The chapter name keeps `{n}`
   // for the number: the conversion fills it in on its isolate.
-  String get convertAction;
   String get epubConvertCommand;
   String get epubConvertSettingsTitle;
-  String get convertTitle;
   String get epubConvertReading;
   String get convertPerChapter;
   String convertPerChapterDetail(int notes, int folders);
   String get convertOneNote;
   String get convertOneNoteDetail;
   String get convertInto;
-  String get convertTarget;
   String get convertTargetNote;
   String get convertStart;
   String convertProgress(int done, int total);
@@ -1533,8 +1530,6 @@ abstract base class Strings {
   String get epubConvertProtected;
   String epubConvertNotABook(String name);
   String get epubConvertTooLarge;
-  String get epubConvertFailed;
-  String get epubConvertNeedsLibrary;
   String get addBookToLibrary;
   String addBookFailed(String name);
   String get convertChapterName;
@@ -1546,11 +1541,9 @@ abstract base class Strings {
   String get htmlConvertPickTitle;
   String get htmlConvertReading;
   String htmlConvertMany(int count);
-  String get htmlConvertNeedsLibrary;
   String htmlConvertUnreadable(String name);
   String get htmlConvertTooLarge;
   String get htmlConvertCharset;
-  String get htmlConvertFailed;
   String get htmlDropTitle;
   String get htmlDropConvertDetail;
   String get htmlDropAttach;
@@ -1588,12 +1581,10 @@ abstract base class Strings {
   String get pdfPaperSubtitle;
   String get exportFormatMarkdown;
   String get exportFormatHtml;
-  String get exportFolderTitle;
   String get exportSelectionName;
   String get exportLibraryTitle;
   String get exportNoteTitle;
   String get exportNoteOpenOne;
-  String exportFolderHint(String action);
   String get exportFormatPdf;
   String get exportFormatEpub;
 
@@ -1744,6 +1735,10 @@ abstract base class Strings {
   String get movedToTrash;
   String get movedMessage;
   String treeMarkedCount(int count);
+  String get treeBoxesTitle;
+  String get treeBoxesSubtitle;
+  String get selectRowAction;
+  String get selectionCloseTooltip;
   String get deletedMessage;
   String deleteForeverConfirm(String name);
 
@@ -3494,4 +3489,62 @@ abstract base class Strings {
   String get catalogPublicGutenberg;
   String get catalogPublicTextos;
   String get catalogPublicWolneLektury;
+
+  // Convert: its dialog, its run and its report (#1548).
+  String get convertFormat;
+  String get convertHow;
+  String get convertWhere;
+  String get convertHowBooks;
+  String get convertHowFile;
+  String get convertHowFileDetail;
+  String get convertHowBook;
+  String get convertHowBookDetail;
+  String get convertHowZip;
+  String get convertHowZipDetail;
+  String get convertPerChapterBooks;
+  String get convertWhereOutsideFiles;
+  String get convertWhereOutsideMixed;
+  String convertWhereLibraryAt(String folder);
+  String get convertWhereBeside;
+  String get convertWhereBesideDetail;
+  String convertLeftOut(String names);
+  String convertKindNotes(int n);
+  String convertKindBooks(int n);
+  String convertKindPages(int n);
+  String get convertOriginalsStay;
+  String get convertCounting;
+  String get convertNoNotes;
+
+  // Convert: its dialog, its run and its report (#1548).
+  String get convertReasonUnreadable;
+  String get convertReasonPrint;
+  String get convertReasonOther;
+
+  // Convert: its dialog, its run and its report (#1548).
+  String get convertStop;
+  String get convertStopping;
+  String get convertPaused;
+  String get convertPreparing;
+  String get convertBusy;
+  String get convertReportDone;
+  String get convertReportProblems;
+  String get convertReportStopped;
+  String get convertReportNone;
+  String convertReportConverted(int n);
+  String convertReportIn(String place);
+  String convertReportFailed(int n);
+  String convertReportNotReached(int n);
+  String get convertReportDiskFull;
+  String get convertReportNoEngine;
+  String get convertClose;
+  String get convertNeedsLibrary;
+
+  // Convert: its dialog, its run and its report (#1548).
+  String convertFailed(Object error);
+
+  // Convert: its dialog, its run and its report (#1548).
+  String get convertCommand;
+  String get convertLibraryCommand;
+  String get convertBookCommand;
+  String get convertPageCommand;
 }

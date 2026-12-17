@@ -8,6 +8,46 @@ import 'package:niman/src/export/pdf_export_progress_dialog.dart';
 import 'package:niman/src/export/pdf_printer.dart';
 
 void main() {
+  testWidgets('the system Back does not close the modal dialog', (
+    tester,
+  ) async {
+    final done = Completer<void>();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) => TextButton(
+            onPressed: () => showDialog<void>(
+              context: context,
+              barrierDismissible: false,
+              builder: (context) => PdfExportProgressDialog(
+                title: 'Note',
+                // A determinate bar settles; an unknown one never does.
+                progress: ValueNotifier<PdfExportProgress?>(
+                  const PdfExportProgress(
+                    stage: PdfExportStage.drawing,
+                    done: 1,
+                    total: 2,
+                  ),
+                ),
+                done: done.future,
+                onCancel: () {},
+              ),
+            ),
+            child: const Text('open'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('pdf-export-progress')), findsOneWidget);
+    done.complete();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('pdf-export-progress')), findsNothing);
+  });
+
   testWidgets('the dialog follows the export and cancels once', (tester) async {
     final progress = ValueNotifier<PdfExportProgress?>(
       const PdfExportProgress(stage: PdfExportStage.printing),

@@ -2741,13 +2741,9 @@ final class ItalianStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Importata in $folder (file saltati: $count)';
   @override
-  String get convertAction => 'Converti in Markdown…';
-  @override
   String get epubConvertCommand => 'Converti EPUB in Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Converti un EPUB in Markdown';
-  @override
-  String get convertTitle => 'Converti in Markdown';
   @override
   String get epubConvertReading => 'Lettura del libro…';
   @override
@@ -2761,8 +2757,6 @@ final class ItalianStrings extends Strings {
   String get convertOneNoteDetail => 'Tutto il libro in una sola nota';
   @override
   String get convertInto => 'In';
-  @override
-  String get convertTarget => 'Converti in';
   @override
   String get convertTargetNote => 'Nota Markdown';
   @override
@@ -2780,11 +2774,6 @@ final class ItalianStrings extends Strings {
   @override
   String get epubConvertTooLarge =>
       'Questo libro è troppo grande da convertire';
-  @override
-  String get epubConvertFailed => 'Non è stato possibile convertire il libro';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Apri una libreria per convertire un libro in note';
   @override
   String get addBookToLibrary => 'Aggiungi alla libreria';
   @override
@@ -2809,9 +2798,6 @@ final class ItalianStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'File HTML: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Apri una libreria per convertire una pagina web in nota';
-  @override
   String htmlConvertUnreadable(String name) => '«$name» non può essere letto';
   @override
   String get htmlConvertTooLarge =>
@@ -2819,8 +2805,6 @@ final class ItalianStrings extends Strings {
   @override
   String get htmlConvertCharset =>
       'La codifica del testo di questa pagina non è supportata';
-  @override
-  String get htmlConvertFailed => 'Non è stato possibile convertire la pagina';
   @override
   String get htmlDropTitle => 'Cosa fare con l’HTML trascinato?';
   @override
@@ -2889,8 +2873,6 @@ final class ItalianStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Esportazione non riuscita: $error';
   @override
-  String get exportFolderTitle => 'Esporta cartella…';
-  @override
   String get exportSelectionName => 'Selezione';
   @override
   String get exportLibraryTitle => 'Esporta libreria…';
@@ -2898,10 +2880,6 @@ final class ItalianStrings extends Strings {
   String get exportNoteTitle => 'Esporta nota…';
   @override
   String get exportNoteOpenOne => 'Apri una nota per esportarla';
-  @override
-  String exportFolderHint(String action) =>
-      'Per esportare una cartella, apri il menu della sua riga nell’albero e '
-      'scegli “$action”.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -3140,6 +3118,16 @@ final class ItalianStrings extends Strings {
   String get movedMessage => 'Spostato';
   @override
   String treeMarkedCount(int count) => 'Selezionati: $count';
+  @override
+  String get treeBoxesTitle => 'Caselle sempre visibili';
+  @override
+  String get treeBoxesSubtitle =>
+      "Una casella in fondo a ogni riga dell'elenco dei file per selezionarla "
+      'con un clic; aprire una nota mantiene la selezione. Solo sul computer.';
+  @override
+  String get selectRowAction => 'Seleziona';
+  @override
+  String get selectionCloseTooltip => 'Chiudi la selezione';
   @override
   String get deletedMessage => 'Eliminato';
   @override
@@ -6789,4 +6777,118 @@ final class ItalianStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Letteratura polacca gratuita e letture scolastiche';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Formato';
+  @override
+  String get convertHow => 'Come';
+  @override
+  String get convertWhere => 'Dove';
+  @override
+  String get convertHowBooks => 'Come, per i libri';
+  @override
+  String get convertHowFile => 'Un file per nota';
+  @override
+  String get convertHowFileDetail => 'Le sottocartelle restano come sono';
+  @override
+  String get convertHowBook => 'Un solo libro';
+  @override
+  String get convertHowBookDetail => 'Ogni nota è un capitolo';
+  @override
+  String get convertHowZip => 'Tutto in uno zip';
+  @override
+  String get convertHowZipDetail => 'Un solo file da inviare';
+  @override
+  String get convertPerChapterBooks => 'Una cartella per ogni libro';
+  @override
+  String get convertWhereOutsideFiles =>
+      'In una nuova cartella, in un posto a tua scelta';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Solo i file delle note; libri e pagine diventano note della libreria';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'In $folder · tocca per cambiare';
+  @override
+  String get convertWhereBeside => 'Accanto agli originali';
+  @override
+  String get convertWhereBesideDetail => 'Ogni risultato accanto al suo file';
+  @override
+  String convertLeftOut(String names) =>
+      'Niente da convertire, esclusi: $names';
+  @override
+  String convertKindNotes(int n) => 'Note: $n';
+  @override
+  String convertKindBooks(int n) => 'Libri: $n';
+  @override
+  String convertKindPages(int n) => 'Pagine web: $n';
+  @override
+  String get convertOriginalsStay => 'Gli originali restano dove sono.';
+  @override
+  String get convertCounting => 'Conteggio delle note…';
+  @override
+  String get convertNoNotes => 'Qui non c’è nessuna nota da convertire.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable =>
+      'Non è stato possibile leggere il file.';
+  @override
+  String get convertReasonPrint => 'Non è stato possibile stampare la pagina.';
+  @override
+  String get convertReasonOther => 'Qualcosa è andato storto con questo file.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Interrompi';
+  @override
+  String get convertStopping => 'Interruzione…';
+  @override
+  String get convertPaused => 'In pausa mentre l’app è in secondo piano';
+  @override
+  String get convertPreparing => 'Preparazione…';
+  @override
+  String get convertBusy => 'Un’altra conversione è già in corso.';
+  @override
+  String get convertReportDone => 'Conversione completata';
+  @override
+  String get convertReportProblems => 'Alcuni file non sono stati convertiti';
+  @override
+  String get convertReportStopped => 'Conversione interrotta';
+  @override
+  String get convertReportNone => 'Nessun file convertito';
+  @override
+  String convertReportConverted(int n) => 'Convertiti: $n';
+  @override
+  String convertReportIn(String place) => 'In $place';
+  @override
+  String convertReportFailed(int n) => 'Non convertiti: $n';
+  @override
+  String convertReportNotReached(int n) => 'Non raggiunti: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Il disco è pieno, quindi il resto non è stato convertito.';
+  @override
+  String get convertReportNoEngine =>
+      'Il programma di stampa PDF non c’è più, quindi il resto non è stato '
+      'convertito.';
+  @override
+  String get convertClose => 'Chiudi';
+  @override
+  String get convertNeedsLibrary => 'Apri una libreria per convertire i file.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Conversione non riuscita: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Converti…';
+  @override
+  String get convertLibraryCommand => 'Converti libreria…';
+  @override
+  String get convertBookCommand => 'Converti un libro…';
+  @override
+  String get convertPageCommand => 'Converti una pagina web…';
 }

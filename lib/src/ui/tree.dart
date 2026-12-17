@@ -54,11 +54,14 @@ final class NoteTree extends StatefulWidget {
     this.onRename,
     this.onDelete,
     this.onLongPress,
+    this.onPinnedLongPress,
     this.onSecondaryTapDown,
+    this.onPinnedSecondaryTapDown,
     this.onOpenInNewTab,
     this.onBackgroundSecondaryTapUp,
     this.onMarkedMenu,
     this.onDeleteMarked,
+    this.marks,
     this.focusNode,
     this.creating,
     this.onMove,
@@ -130,10 +133,20 @@ final class NoteTree extends StatefulWidget {
   /// the row's place on screen, for a pointer's menu to grow from.
   final void Function(Note note, Rect? anchor)? onLongPress;
 
+  /// [onLongPress] for a pinned note's copy above the tree (#1549), whose
+  /// menu cannot start a selection: the copies are not markable. Null is
+  /// [onLongPress].
+  final void Function(Note note, Rect? anchor)? onPinnedLongPress;
+
   /// Called with the row's note on right-click (context menu at the
   /// cursor, T-PP-20): the desktop twin of [onLongPress], which stays
   /// for touchscreens.
   final void Function(Note note, TapDownDetails details)? onSecondaryTapDown;
+
+  /// [onSecondaryTapDown] for a pinned note's copy (#1549). Null is
+  /// [onSecondaryTapDown].
+  final void Function(Note note, TapDownDetails details)?
+  onPinnedSecondaryTapDown;
 
   /// Called with a note's row on a middle click: the note in a tab of its
   /// own, as a browser opens a link (0.0.8 test round).
@@ -159,6 +172,11 @@ final class NoteTree extends StatefulWidget {
   /// Deletes the rows marked together, on `Delete` (#712).
   final ValueChanged<List<String>>? onDeleteMarked;
 
+  /// The rows marked together and whether the selection is on (#1549),
+  /// shared with the grid and the bars over the pane; null makes the tree's
+  /// own, which only it marks.
+  final TreeMarks? marks;
+
   /// The row being made, its name a field under its folder's row or at
   /// the top of the tree (#712); null while none is.
   final TreeCreate? creating;
@@ -181,7 +199,13 @@ final class _NoteTreeState extends State<NoteTree> {
     session: () => widget.controller,
     expanded: () => widget.expanded,
     sort: () => widget.sort,
-    dropMarks: () => _marks.dropOutside(widget.expanded, widget.controller),
+    // Folded away is the list's notion: under the grid it is the grid's
+    // marks, in folders the tree does not show, that must not be dropped.
+    dropMarks: () => _marks.dropOutside(
+      widget.expanded,
+      widget.controller,
+      folded: widget.active,
+    ),
     onPageLanded: () => setState(() {}),
   );
 
@@ -199,8 +223,12 @@ final class _NoteTreeState extends State<NoteTree> {
   late final FocusNode _focus =
       widget.focusNode ?? FocusNode(debugLabel: 'note-tree');
 
-  /// The rows marked together (#712).
-  final TreeMarks _marks = TreeMarks();
+  /// The tree's own marks, for a tree given none (#712).
+  final TreeMarks _ownMarks = TreeMarks();
+
+  /// The rows marked together: the shell's, shared with the grid, or the
+  /// tree's own.
+  TreeMarks get _marks => widget.marks ?? _ownMarks;
 
   /// The jump to a row by the name typed (#712).
   late final TreeTypeAhead _letters = TreeTypeAhead(
@@ -329,7 +357,7 @@ final class _NoteTreeState extends State<NoteTree> {
     }
     final menu = widget.onLongPress;
     if (menu == null) return KeyEventResult.ignored;
-    if (_marks.isNotEmpty) setState(_marks.clear);
+    if (!_marks.showsBoxes) _marks.clear();
     menu(row.note, anchor);
     return KeyEventResult.handled;
   }
@@ -367,11 +395,11 @@ final class _NoteTreeState extends State<NoteTree> {
     }
     if (keys.isShiftPressed) return null;
     if (marks && key == LogicalKeyboardKey.space && !row.pinned) {
-      setState(() => _marks.toggle(row.path));
+      _marks.toggle(row.path);
       return KeyEventResult.handled;
     }
     if (key == LogicalKeyboardKey.escape && _marks.isNotEmpty) {
-      setState(_marks.clear);
+      _marks.clear();
       return KeyEventResult.handled;
     }
     if (key == LogicalKeyboardKey.delete && _marks.isNotEmpty) {
@@ -382,10 +410,10 @@ final class _NoteTreeState extends State<NoteTree> {
         final delete = widget.onDeleteMarked;
         if (delete == null) return KeyEventResult.ignored;
         delete(_marks.toList());
-        setState(_marks.clear);
+        _marks.clear();
         return KeyEventResult.handled;
       }
-      setState(_marks.clear);
+      _marks.clear();
     }
     final typed = TreeTypeAhead.letterOf(event);
     return typed == null ? null : _letters.type(typed, at);
@@ -406,12 +434,12 @@ final class _NoteTreeState extends State<NoteTree> {
     final reader = TreeRangeReader(listing);
     final held = reader.heldPaths(first, last);
     if (held != null) {
-      setState(() => _marks.addAll(held));
+      _marks.addAll(held);
       return;
     }
     unawaited(
       reader.paths(first, last).then((paths) {
-        if (mounted) setState(() => _marks.addAll(paths));
+        if (mounted) _marks.addAll(paths);
       }, onError: _logReadFailure),
     );
   }
@@ -423,14 +451,15 @@ final class _NoteTreeState extends State<NoteTree> {
   }
 
   /// A right click on [note]: on one of several marked rows, their menu;
-  /// on any other row, its own, the marks let go.
+  /// on any other row, its own, the marks let go — unless the boxes are
+  /// shown, where a menu is no click elsewhere and the marks stand (#1549).
   void _secondaryTap(Note note, TapDownDetails details) {
     final marked = widget.onMarkedMenu;
     if (marked != null && _marks.isAmongSeveral(note.path)) {
       marked(_marks.toList(), menuAnchorAt(details.globalPosition));
       return;
     }
-    if (_marks.isNotEmpty) setState(_marks.clear);
+    if (!_marks.showsBoxes) _marks.clear();
     widget.onSecondaryTapDown?.call(note, details);
   }
 
@@ -497,8 +526,14 @@ final class _NoteTreeState extends State<NoteTree> {
       _focus.requestFocus();
       return;
     }
+    // The selection marks and opens nothing; the desktop's boxes leave the
+    // marks standing under a click that opens a note (#1549).
+    if (_marks.selecting) {
+      if (row != null && !row.pinned) _marks.toggle(note.path);
+      return;
+    }
+    if (!_marks.showsBoxes) _marks.clear();
     setState(() {
-      _marks.clear();
       _cursor.moveTo(
         row?.path ?? note.path,
         pinned: row?.pinned ?? false,
@@ -521,12 +556,15 @@ final class _NoteTreeState extends State<NoteTree> {
   void initState() {
     super.initState();
     _focus.addListener(_onFocusChanged);
+    _marks.addListener(_onMarksChanged);
     const AppLogger(name: 'tree.ui').debug('mount');
   }
 
   @override
   void dispose() {
     _focus.removeListener(_onFocusChanged);
+    _marks.removeListener(_onMarksChanged);
+    _ownMarks.dispose();
     if (widget.focusNode == null) _focus.dispose();
     _scroll.dispose();
     _spring.dispose();
@@ -540,9 +578,18 @@ final class _NoteTreeState extends State<NoteTree> {
     if (mounted) setState(() {});
   }
 
+  /// A mark made or let go, here or by the grid or a bar: the rows redraw.
+  void _onMarksChanged() {
+    if (mounted) setState(() {});
+  }
+
   @override
   void didUpdateWidget(NoteTree oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (widget.marks != oldWidget.marks) {
+      (oldWidget.marks ?? _ownMarks).removeListener(_onMarksChanged);
+      _marks.addListener(_onMarksChanged);
+    }
     if (widget.controller != oldWidget.controller) {
       // A new library: the rows belong to the old one, and so does the
       // pinned section's roll-up — asked once per library, so it has to be
@@ -553,6 +600,13 @@ final class _NoteTreeState extends State<NoteTree> {
     // Hidden under the grid the pane lets the keyboard go: the rows it
     // would walk are not the ones on screen (#727).
     if (!widget.active && oldWidget.active) _focus.unfocus();
+    // On screen again: the marks the grid made under folded folders go, once
+    // the frame is built (the marks tell the grid and the bars).
+    if (widget.active && !oldWidget.active) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _marks.dropFolded(widget.expanded);
+      });
+    }
   }
 
   @override
@@ -685,7 +739,17 @@ final class _NoteTreeState extends State<NoteTree> {
       focused: _cursor.isOn(walked, focused: _focus.hasPrimaryFocus),
       onSelect: (note) => _rowActivated(note, walked),
       onToggle: (path) => _rowToggled(path, pinned: false),
-      onLongPress: widget.onLongPress,
+      // In the selection a hold marks, as a tap does; a drag it begins
+      // still carries the marked rows.
+      onLongPress: _marks.selecting
+          ? (note, _) => _marks.mark(note.path)
+          : widget.onLongPress,
+      mark: _marks.showsBoxes
+          ? (
+              marked: _marks.contains(note.path),
+              onToggle: () => _marks.toggle(note.path),
+            )
+          : null,
       onSecondaryTapDown: widget.onSecondaryTapDown == null
           ? null
           : _secondaryTap,
@@ -731,8 +795,13 @@ final class _NoteTreeState extends State<NoteTree> {
       focused: _cursor.isOn(walked, focused: _focus.hasPrimaryFocus),
       onSelect: (note) => _rowActivated(note, walked),
       onToggle: (path) => _rowToggled(path, pinned: true),
-      onLongPress: widget.onLongPress,
-      onSecondaryTapDown: widget.onSecondaryTapDown,
+      // Not markable: in the selection the copy answers nothing, rather than
+      // open a note under the marks.
+      onLongPress: _marks.selecting
+          ? null
+          : widget.onPinnedLongPress ?? widget.onLongPress,
+      onSecondaryTapDown:
+          widget.onPinnedSecondaryTapDown ?? widget.onSecondaryTapDown,
       onMiddleClick: widget.onOpenInNewTab,
       // A drop here goes into the note's folder, as on its tree row (#574).
       onMove: widget.onMove,

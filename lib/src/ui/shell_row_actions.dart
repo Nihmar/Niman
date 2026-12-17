@@ -10,6 +10,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/convert/convert_sources.dart' show ConvertPick;
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/library/note_relocation.dart';
@@ -45,10 +46,8 @@ final class ShellRowActions {
     required this.onHistory,
     required this.onOpenInNewTab,
     required this.onOpenBeside,
-    required this.onExport,
-    required this.onExportFolder,
+    required this.onConvert,
     this.onRecognize,
-    this.onConvertFile,
     this.renameInPlace,
     this.confirmLinks,
     this.onLinksRewritten,
@@ -121,19 +120,12 @@ final class ShellRowActions {
   /// Opens the note in the other pane, splitting first if need be.
   final void Function(String path) onOpenBeside;
 
-  /// Writes the note at `path` out as a file (#24); a pointer's format
-  /// menu grows from `anchor`, where the row's menu was.
-  final Future<void> Function(String path, Rect? anchor) onExport;
-
-  /// Writes the folder at `path` out as one zip (#24); a pointer's format
-  /// menu grows from `anchor`, where the row's menu was.
-  final Future<void> Function(String path, Rect? anchor) onExportFolder;
+  /// Converts the row — a note, a folder, a book, a web page — as the Convert
+  /// dialog asks (#1548).
+  final Future<void> Function(List<ConvertPick> picks) onConvert;
 
   /// Recognizes the text of the file at `path` (#594); null offers none.
   final void Function(String path)? onRecognize;
-
-  /// Converts the book (#1138) or the web page (#1293) at `path` into notes.
-  final void Function(String path)? onConvertFile;
 
   /// Runs [action] for [note], creating in [here] where the action makes
   /// something new. A null action (the menu was dismissed) does nothing.
@@ -166,14 +158,10 @@ final class ShellRowActions {
         await pinToWidget(context, note);
       case 'history':
         await onHistory(note.path);
-      case 'export':
-        await onExport(note.path, anchor);
-      case 'exportfolder':
-        await onExportFolder(note.path, anchor);
+      case 'convert':
+        await onConvert([(path: note.path, isDir: note.isDir)]);
       case 'recognize':
         onRecognize?.call(note.path);
-      case 'convertepub' || 'converthtml':
-        onConvertFile?.call(note.path);
       case 'newtab':
         onOpenInNewTab(note.path);
       case 'beside':

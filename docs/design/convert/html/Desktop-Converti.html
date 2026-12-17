@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Converti: una sola finestra, desktop</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg-accent:#D6E3F7;--text-accent:#123F78;--border-accent:#9DB9E3;--text-secondary:#5F6368;--bg-neutral:#F1F2F4;--surface-2:#FFFFFF;--border:#D5D7DA;--fill-primary:#1A5FB4;--on-primary:#FFFFFF;--text-success:#1E7B34;--text-danger:#B3261E}
+*{box-sizing:border-box}
+body{margin:0;padding:24px;font-family:Inter,system-ui,sans-serif;color:#1F1F1F;background:#FFFFFF;line-height:1.4}
+button{font:inherit;color:inherit;background:transparent;border:1px solid var(--border);border-radius:8px;cursor:pointer;min-height:36px}
+button:focus-visible,.opt:focus-within{outline:2px solid var(--fill-primary);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+h3{font-size:20px;font-weight:500}
+
+
+</style>
+</head>
+<body>
+<p style="max-width:440px;font-size:13px;color:#5F6368;margin-top:0">Mockup interattivo: cambia i file di partenza e guarda come cambiano formato, modo e destinazione. </p>
+<h2 class="sr-only">Mockup interattivo della finestra unica Converti di Niman: cambiando i file di partenza cambiano formato, modo e destinazione.</h2>
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font-size:13px;padding:6px 12px}
+.chips button[aria-pressed=true]{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+.lab{font-size:13px;color:var(--text-secondary);margin:16px 0 8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:14px;line-height:1.4;cursor:pointer}
+.opt small{display:block;font-size:12px;color:var(--text-secondary)}
+.opt input{margin-top:3px}
+.go{background:var(--fill-primary);color:var(--on-primary)}
+.row{display:flex;align-items:center;gap:8px;font-size:14px;padding:6px 0;border-bottom:0.5px solid var(--border)}
+</style>
+<p class="lab" style="margin-top:0">Parti da</p>
+<div class="chips" id="src" role="group" aria-label="File di partenza"></div>
+<div style="background:var(--bg-neutral);border-radius:12px;padding:24px 16px;margin-top:16px;display:flex;justify-content:center">
+<div style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:20px 24px;width:100%;max-width:440px;box-sizing:border-box">
+<h3 id="ttl" style="margin:0 0 4px">Converti</h3>
+<div id="what" style="font-size:14px;color:var(--text-secondary)"></div>
+<div id="body"></div>
+</div></div>
+<script>
+const NOTE=['HTML','PDF','EPUB','Markdown'];
+const S={
+ nota:{n:'Una nota',w:'Lisbona.md',g:[{k:'nota',c:1,f:NOTE}]},
+ righe:{n:'Righe marcate',w:'6 note marcate nell\'albero',g:[{k:'nota',c:6,f:NOTE}]},
+ cart:{n:'Una cartella',w:'Viaggi, con 24 note e le sue sottocartelle',g:[{k:'nota',c:24,f:NOTE}]},
+ epub:{n:'Libri EPUB',w:'3 libri',g:[{k:'libro',c:3,f:['Note']}]},
+ web:{n:'Pagine web',w:'2 pagine web',g:[{k:'pagina',c:2,f:['Note','EPUB','PDF']}]},
+ misto:{n:'File misti',w:'5 file di tipo diverso',g:[{k:'nota',c:3,f:NOTE},{k:'libro',c:2,f:['Note']}]}
+};
+let cur='righe',fmt=[],how='file',where='out';
+const $=i=>document.getElementById(i);
+const pl={nota:['nota','note'],libro:['libro','libri'],pagina:['pagina web','pagine web']};
+function reset(){fmt=S[cur].g.map(g=>g.f[0]=='HTML'?'PDF':g.f[0]);how='file';where=S[cur].g.every((g,i)=>fmt[i]=='Note')?'lib':'out'}
+function radio(name,val,sel,t,d){return `<label class="opt"><input type="radio" name="${name}" value="${val}" ${sel==val?'checked':''}><span>${t}<small>${d}</small></span></label>`}
+function draw(){
+ $('src').innerHTML=Object.entries(S).map(([k,v])=>`<button type="button" data-s="${k}" aria-pressed="${k==cur}">${v.n}</button>`).join('');
+ document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{cur=b.dataset.s;reset();draw()});
+ const s=S[cur];$('ttl').textContent='Converti';$('what').textContent=s.w;
+ let h='';
+ s.g.forEach((g,i)=>{
+  h+=`<p class="lab">${s.g.length>1?g.c+' '+pl[g.k][g.c>1?1:0]+' in':'Formato'}</p><div class="chips" role="group">`+g.f.map(f=>`<button type="button" data-g="${i}" data-f="${f}" aria-pressed="${f==fmt[i]}">${f}</button>`).join('')+'</div>';
+ });
+ const ni=s.g.findIndex(g=>g.k=='nota'),n=s.g[ni],bi=s.g.findIndex(g=>g.k=='libro');
+ const many=s.g.reduce((a,g)=>a+g.c,0)>1,single=s.g.length==1;
+ if(n&&n.c>1&&single){
+  if(how=='book'&&fmt[ni]!='EPUB')how='file';
+  h+='<p class="lab">Come</p>'+radio('how','file',how,'Un file per nota','Le sottocartelle restano come sono')+(fmt[ni]=='EPUB'?radio('how','book',how,'Un solo libro','Ogni nota è un capitolo'):'')+radio('how','zip',how,'Tutto in uno zip','Un solo file da spedire');
+ }else if(bi>=0){
+  if(how!='one')how='chap';
+  h+='<p class="lab">Come, per i libri</p>'+radio('how','chap',how,'Una nota per capitolo','Una cartella per ogni libro')+radio('how','one',how,'Una nota sola','Tutto il libro in una nota');
+ }
+ const allNotes=s.g.every((g,i)=>fmt[i]=='Note');
+ const sep=many&&how!='zip'&&how!='book';
+ if(!sep&&!allNotes&&where=='near')where='out';
+ h+='<p class="lab">Dove</p>';
+ if(!allNotes)h+=radio('where','out',where,'Fuori dall\'app',bi>=0?'Solo i file delle note; i libri diventano note della libreria':sep?'In una cartella nuova, scelta da te':'Con la finestra di salvataggio del sistema');
+ h+=radio('where','lib',where,'Nella libreria','In Viaggi · tocca per cambiare cartella');
+ if(sep||allNotes)h+=radio('where','near',where,'Accanto agli originali','Ogni risultato vicino al suo file');
+ const tot=s.g.reduce((a,g)=>a+g.c,0);
+ h+=`<p style="font-size:13px;color:var(--text-secondary);margin:14px 0 0">Gli originali restano dove sono.</p><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px"><button type="button">Annulla</button><button type="button" class="go" id="go">Converti</button></div>`;
+ $('body').innerHTML=h;
+ document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{fmt[+b.dataset.g]=b.dataset.f;if(S[cur].g.every((g,i)=>fmt[i]=='Note')&&where=='out')where='lib';draw()});
+ document.querySelectorAll('input[name=how]').forEach(r=>r.onchange=()=>{how=r.value;draw()});
+ document.querySelectorAll('input[name=where]').forEach(r=>r.onchange=()=>{where=r.value});
+ $('go').onclick=()=>report(tot);
+}
+function report(tot){
+ const bad=tot>1;
+ $('ttl').textContent=bad?`Convertiti ${tot-1} di ${tot}`:'Conversione riuscita';
+ $('what').textContent=bad?'Uno non è riuscito. Gli altri sono pronti.':'Il file è pronto.';
+ $('body').innerHTML=`<div style="margin-top:16px"><div class="row"><span aria-hidden="true" style="color:var(--text-success);font-size:18px">&#10003;</span><span>${bad?(tot-1)+' file convertiti':'1 file convertito'}</span></div>`+(bad?`<div class="row"><span aria-hidden="true" style="color:var(--text-danger);font-size:18px">&#9888;</span><span style="flex:1">Un file<small style="display:block;font-size:12px;color:var(--text-secondary)">Il motivo, in parole semplici</small></span><button type="button" id="retry" style="font-size:13px">Riprova</button></div>`:'')+`</div><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px"><button type="button" id="back">Chiudi</button></div>`;
+ $('back').onclick=draw;if(bad)$('retry').onclick=()=>{report(1)};
+}
+reset();draw();
+</script>
+</body>
+</html>

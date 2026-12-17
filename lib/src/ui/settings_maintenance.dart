@@ -2,17 +2,13 @@ import 'dart:async';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/import/notion.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/calendar_ics_flow.dart';
-import 'package:niman/src/ui/device_shape.dart';
-import 'package:niman/src/ui/epub_convert_flow.dart';
-import 'package:niman/src/ui/export_seams.dart';
 import 'package:niman/src/ui/folder_import_flow.dart';
-import 'package:niman/src/ui/html_convert_flow.dart';
 import 'package:niman/src/ui/settings_area.dart';
+import 'package:niman/src/ui/settings_convert.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/switch_library_screen.dart';
@@ -31,6 +27,7 @@ final class SettingsMaintenanceGroup extends StatelessWidget {
     this.onClosed,
     this.compact = false,
     this.libraryRows = true,
+    this.convert,
     super.key,
   });
 
@@ -52,6 +49,10 @@ final class SettingsMaintenanceGroup extends StatelessWidget {
   /// Whether to offer Switch library and Close library; the library
   /// window does both where the rail is (#203).
   final bool libraryRows;
+
+  /// What converts a book or a web page picked here; null where no shell is
+  /// wired (a test of the settings alone): the rows are then left out.
+  final SettingsConvert? convert;
 
   /// Re-reads every note from disk into the index.
   Future<void> _rescan(BuildContext context) async {
@@ -231,49 +232,33 @@ final class SettingsMaintenanceGroup extends StatelessWidget {
               ),
             ),
           ),
-          // A book outside the library, into notes (#1138): the tree's menu,
-          // the reader's row and a drop convert one already at hand.
-          HighlightRow(
-            key: SettingsKeys.epubConvert,
-            child: ListTile(
-              dense: compact,
-              visualDensity: compact ? VisualDensity.compact : null,
-              leading: const Icon(Icons.menu_book_outlined),
-              title: Text(AppStrings.epubConvertSettingsTitle),
-              onTap: () => unawaited(
-                EpubConvertFlow(
-                  session: controller,
-                  reveal: (_) {},
-                  open: (_) {},
-                ).pickAndRun(context),
+          // A book or a saved web page from outside the library, converted
+          // (#1138, #1293, #1548): the tree's menu, the reader's row and a drop
+          // convert one already at hand.
+          if (convert case final convert?) ...[
+            HighlightRow(
+              key: SettingsKeys.epubConvert,
+              child: ListTile(
+                dense: compact,
+                visualDensity: compact ? VisualDensity.compact : null,
+                leading: const Icon(Icons.menu_book_outlined),
+                title: Text(AppStrings.convertBookCommand),
+                onTap: () =>
+                    unawaited(convert.pickAndConvert(context, page: false)),
               ),
             ),
-          ),
-          // A web page saved as a file, outside the library, into a note
-          // (#1293): the tree's menu and a drop convert one already at hand.
-          HighlightRow(
-            key: SettingsKeys.htmlConvert,
-            child: ListTile(
-              dense: compact,
-              visualDensity: compact ? VisualDensity.compact : null,
-              leading: const Icon(Icons.web_outlined),
-              title: Text(AppStrings.htmlConvertSettingsTitle),
-              onTap: () {
-                final wide = isWideShell(context);
-                unawaited(
-                  HtmlConvertFlow(
-                    session: controller,
-                    reveal: (_) {},
-                    open: (_) {},
-                    exports: ExportSeams.fromContainer(
-                      ProviderScope.containerOf(context, listen: false),
-                      wide: () => wide,
-                    ),
-                  ).pickAndRun(context),
-                );
-              },
+            HighlightRow(
+              key: SettingsKeys.htmlConvert,
+              child: ListTile(
+                dense: compact,
+                visualDensity: compact ? VisualDensity.compact : null,
+                leading: const Icon(Icons.web_outlined),
+                title: Text(AppStrings.convertPageCommand),
+                onTap: () =>
+                    unawaited(convert.pickAndConvert(context, page: true)),
+              ),
             ),
-          ),
+          ],
           // Above "Close library" on purpose: switching is the common
           // move and closing is the way out of every library at once.
           if (libraryRows) ...[

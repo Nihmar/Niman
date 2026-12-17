@@ -1,6 +1,6 @@
 import 'package:niman/src/core/settings/features_introduction.dart';
 import 'package:niman/src/todo/reminder_cancellation.dart';
-import 'package:niman/src/ui/settings_exports.dart';
+import 'package:niman/src/ui/settings_convert.dart';
 
 /// What the settings ask of the shell around them, given down through the
 /// settings the way the transcription models and the spell checker are:
@@ -8,12 +8,12 @@ import 'package:niman/src/ui/settings_exports.dart';
 /// the Export area starts (#1411).
 final class SettingsHost {
   /// A host with the [featureReconcile] of the shell's todo controller, the
-  /// [introduction] the Features screen opens with, and the [exports] the
-  /// Export area starts.
+  /// [introduction] the Features screen opens with, and the [convert] the
+  /// Export area and Maintenance start.
   const new({
     this.featureReconcile,
     this.introduction = FeaturesIntroduction.none,
-    this.exports,
+    this.convert,
   });
 
   /// The answer to *how many reminders did that cancel*, once the
@@ -28,16 +28,17 @@ final class SettingsHost {
   /// that it was seen.
   final FeaturesIntroduction introduction;
 
-  /// The exports the Export area starts: the note on screen and the
-  /// library. Null where no shell is wired (a test of the settings alone):
-  /// the area then holds the paper alone.
-  final SettingsExports? exports;
+  /// The conversions the Export area and Maintenance start: the note on
+  /// screen, the library, books and pages picked. Null where no shell is wired
+  /// (a test of the settings alone): the Export area then holds the paper
+  /// alone, and Maintenance no conversion.
+  final SettingsConvert? convert;
 
   /// This host with [introduction] set.
   SettingsHost withIntroduction(FeaturesIntroduction introduction) =>
       SettingsHost(
         featureReconcile: featureReconcile,
         introduction: introduction,
-        exports: exports,
+        convert: convert,
       );
 }

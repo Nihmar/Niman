@@ -39,6 +39,7 @@ final class ShellEditorSettings {
     this.sourceFont = defaultSourceFont,
     this.treeSort = TreeSort.nameAsc,
     this.treeView = TreeView.list,
+    this.treeBoxes = false,
     this.treeWidth = defaultTreeWidth,
     this.dockWidth = defaultDockWidth,
     this.toolbarLayout = ToolbarLayout.defaults,
@@ -98,6 +99,9 @@ final class ShellEditorSettings {
 
   /// How the Files pane shows a folder on this device (#727).
   final TreeView treeView;
+
+  /// Whether a desktop's Files list shows a check box on every row (#1549).
+  final bool treeBoxes;
 
   /// The tree pane's width in the wide layout, dragged and persisted per
   /// library (T-PP-21).
@@ -211,6 +215,7 @@ final class ShellEditorSettings {
     // Started with the rest, awaited below: a record's `wait` covers nine
     // futures, and this one makes the group ten (#727).
     final treeView = settings.treeView;
+    final treeBoxes = settings.treeBoxes;
     final folders = (
       ops?.attachmentsFolder ?? Future<String>.value(defaultAttachmentsFolder),
       ops?.templateFolder ?? Future<String>.value(defaultTemplateFolder),
@@ -268,6 +273,7 @@ final class ShellEditorSettings {
       sourceFont: sourceFont,
       treeSort: treeSort,
       treeView: await treeView,
+      treeBoxes: await treeBoxes,
       treeWidth: treeWidth,
       dockWidth: dockWidth,
       toolbarLayout: ToolbarLayout.parse(toolbar),
@@ -293,6 +299,7 @@ final class ShellEditorSettings {
     EditorKind? editorKind,
     TreeSort? treeSort,
     TreeView? treeView,
+    bool? treeBoxes,
     double? treeWidth,
     double? dockWidth,
     bool? typewriter,
@@ -316,6 +323,7 @@ final class ShellEditorSettings {
       sourceFont: sourceFont ?? this.sourceFont,
       treeSort: treeSort ?? this.treeSort,
       treeView: treeView ?? this.treeView,
+      treeBoxes: treeBoxes ?? this.treeBoxes,
       treeWidth: treeWidth ?? this.treeWidth,
       dockWidth: dockWidth ?? this.dockWidth,
       toolbarLayout: toolbarLayout,
@@ -348,6 +356,7 @@ final class ShellEditorSettings {
         sourceFont == other.sourceFont &&
         treeSort == other.treeSort &&
         treeView == other.treeView &&
+        treeBoxes == other.treeBoxes &&
         treeWidth == other.treeWidth &&
         dockWidth == other.dockWidth &&
         tidyOnClose == other.tidyOnClose &&
@@ -379,7 +388,7 @@ final class ShellEditorSettings {
     sourceFont,
     // One slot for the pair past [Object.hash]'s twenty: the two enums
     // travel together.
-    Object.hash(treeSort, treeView),
+    Object.hash(treeSort, treeView, treeBoxes),
     treeWidth,
     dockWidth,
     toolbarLayout.encode(),

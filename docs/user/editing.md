@@ -165,7 +165,7 @@ motion keeps the ellipsis instead.
   open-notes switcher, the palette's command does the same.
 - **The tab's note.** The same menu has **Reveal in tree** and, after it,
   everything the tree row's menu does to a note, from the same list (#1454):
-  **Pin**, **History**, **Export…**, **Show in file manager**, **Open in
+  **Pin**, **History**, **Convert…**, **Show in file manager**, **Open in
   default app**, **Copy path** (the library path), **Copy as wikilink**
   (`[[Name]]`, in the shortest form that names the note alone, as the `[[`
   suggester writes it), **Rename…**, **Move…**, **Duplicate** and **Delete**,

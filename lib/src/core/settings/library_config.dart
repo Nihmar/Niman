@@ -92,6 +92,7 @@ final class LibraryConfig {
     this.savedSearches = const <SavedSearch>[],
     this.recentSearches = const <String>[],
     this.treeView = TreeView.list,
+    this.treeBoxes = false,
     this.linkType = LinkType.wikilink,
     this.linkUpdate = LinkUpdate.automatic,
     this.exportFolder = ExportFolder.system,
@@ -293,6 +294,12 @@ final class LibraryConfig {
   /// answer per screen.
   final TreeView treeView;
 
+  /// Whether the Files list shows a check box at the end of every row, on a
+  /// desktop (default false, #1549): a click on the box marks the row, and a
+  /// click on the row opens it and leaves the marks. Kept on the device: it
+  /// is a mouse's setting, and a phone has the selection instead.
+  final bool treeBoxes;
+
   /// What the editor's link button inserts (default a wikilink).
   final LinkType linkType;
 
@@ -457,6 +464,7 @@ final class LibraryConfig {
     List<SavedSearch>? savedSearches,
     List<String>? recentSearches,
     TreeView? treeView,
+    bool? treeBoxes,
     LinkType? linkType,
     LinkUpdate? linkUpdate,
     ExportFolder? exportFolder,
@@ -525,6 +533,7 @@ final class LibraryConfig {
       savedSearches: savedSearches ?? this.savedSearches,
       recentSearches: recentSearches ?? this.recentSearches,
       treeView: treeView ?? this.treeView,
+      treeBoxes: treeBoxes ?? this.treeBoxes,
       linkType: linkType ?? this.linkType,
       linkUpdate: linkUpdate ?? this.linkUpdate,
       exportFolder: exportFolder ?? this.exportFolder,
@@ -598,6 +607,7 @@ final class LibraryConfig {
     'todoCollapsedSections',
     'recentSearches',
     'treeView',
+    'treeBoxes',
     'editorToolbar',
     'findOptions',
     'convertHtmlOnPaste',
@@ -692,6 +702,7 @@ final class LibraryConfig {
         listEquals(savedSearches, other.savedSearches) &&
         jsonDeepEquals(recentSearches, other.recentSearches) &&
         treeView == other.treeView &&
+        treeBoxes == other.treeBoxes &&
         linkType == other.linkType &&
         linkUpdate == other.linkUpdate &&
         exportFolder == other.exportFolder &&

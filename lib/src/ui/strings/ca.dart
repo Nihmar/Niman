@@ -2747,13 +2747,9 @@ final class CatalanStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Importat a $folder (fitxers omesos: $count)';
   @override
-  String get convertAction => 'Converteix a Markdown…';
-  @override
   String get epubConvertCommand => 'Converteix un EPUB a Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Converteix un EPUB a Markdown';
-  @override
-  String get convertTitle => 'Converteix a Markdown';
   @override
   String get epubConvertReading => 'S’està llegint el llibre…';
   @override
@@ -2767,8 +2763,6 @@ final class CatalanStrings extends Strings {
   String get convertOneNoteDetail => 'Tot el llibre en una sola nota';
   @override
   String get convertInto => 'A';
-  @override
-  String get convertTarget => 'Converteix a';
   @override
   String get convertTargetNote => 'Nota Markdown';
   @override
@@ -2787,11 +2781,6 @@ final class CatalanStrings extends Strings {
   @override
   String get epubConvertTooLarge =>
       'Aquest llibre és massa gran per convertir-lo';
-  @override
-  String get epubConvertFailed => 'No s’ha pogut convertir el llibre';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Obriu una biblioteca per convertir un llibre en notes';
   @override
   String get addBookToLibrary => 'Afegeix a la biblioteca';
   @override
@@ -2816,9 +2805,6 @@ final class CatalanStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'Fitxers HTML: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Obriu una biblioteca per convertir una pàgina web en una nota';
-  @override
   String htmlConvertUnreadable(String name) => '«$name» no s’ha pogut llegir';
   @override
   String get htmlConvertTooLarge =>
@@ -2826,8 +2812,6 @@ final class CatalanStrings extends Strings {
   @override
   String get htmlConvertCharset =>
       'La codificació del text d’aquesta pàgina no és compatible';
-  @override
-  String get htmlConvertFailed => 'No s’ha pogut convertir la pàgina';
   @override
   String get htmlDropTitle => 'Què voleu fer amb l’HTML deixat anar?';
   @override
@@ -2896,8 +2880,6 @@ final class CatalanStrings extends Strings {
   @override
   String exportFailed(Object error) => 'L’exportació ha fallat: $error';
   @override
-  String get exportFolderTitle => 'Exporta la carpeta…';
-  @override
   String get exportSelectionName => 'Selecció';
   @override
   String get exportLibraryTitle => 'Exporta la biblioteca…';
@@ -2905,10 +2887,6 @@ final class CatalanStrings extends Strings {
   String get exportNoteTitle => 'Exporta la nota…';
   @override
   String get exportNoteOpenOne => 'Obre una nota per exportar-la';
-  @override
-  String exportFolderHint(String action) =>
-      'Per exportar una carpeta, obre el menú de la seva fila a l’arbre i '
-      'tria «$action».';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -3146,6 +3124,16 @@ final class CatalanStrings extends Strings {
   String get movedMessage => 'Mogut';
   @override
   String treeMarkedCount(int count) => 'Seleccionats: $count';
+  @override
+  String get treeBoxesTitle => 'Caselles sempre visibles';
+  @override
+  String get treeBoxesSubtitle =>
+      'Una casella al final de cada fila de la llista de fitxers la marca amb '
+      "un clic; obrir una nota manté les marques. Només a l'ordinador.";
+  @override
+  String get selectRowAction => 'Selecciona';
+  @override
+  String get selectionCloseTooltip => 'Tanca la selecció';
   @override
   String get deletedMessage => 'Esborrat';
   @override
@@ -6820,4 +6808,118 @@ final class CatalanStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Literatura polonesa gratuïta i lectures escolars';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Format';
+  @override
+  String get convertHow => 'Com';
+  @override
+  String get convertWhere => 'On';
+  @override
+  String get convertHowBooks => 'Com, per als llibres';
+  @override
+  String get convertHowFile => 'Un fitxer per nota';
+  @override
+  String get convertHowFileDetail => 'Les subcarpetes es mantenen';
+  @override
+  String get convertHowBook => 'Un llibre';
+  @override
+  String get convertHowBookDetail => 'Cada nota és un capítol';
+  @override
+  String get convertHowZip => 'Tot en un sol zip';
+  @override
+  String get convertHowZipDetail => 'Un sol fitxer per enviar';
+  @override
+  String get convertPerChapterBooks => 'Una carpeta per a cada llibre';
+  @override
+  String get convertWhereOutsideFiles =>
+      'En una carpeta nova, en un lloc que triïs';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Només els fitxers de les notes; els llibres i les pàgines es '
+      'converteixen en notes de la biblioteca';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'A $folder · toca per canviar-ho';
+  @override
+  String get convertWhereBeside => 'Al costat dels originals';
+  @override
+  String get convertWhereBesideDetail =>
+      'Cada resultat al costat del seu fitxer';
+  @override
+  String convertLeftOut(String names) => 'Res a convertir, s’ha omès: $names';
+  @override
+  String convertKindNotes(int n) => 'Notes: $n';
+  @override
+  String convertKindBooks(int n) => 'Llibres: $n';
+  @override
+  String convertKindPages(int n) => 'Pàgines web: $n';
+  @override
+  String get convertOriginalsStay => 'Els originals es queden on són.';
+  @override
+  String get convertCounting => 'S’estan comptant les notes…';
+  @override
+  String get convertNoNotes => 'Aquí no hi ha cap nota per convertir.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'No s’ha pogut llegir el fitxer.';
+  @override
+  String get convertReasonPrint => 'No s’ha pogut imprimir la pàgina.';
+  @override
+  String get convertReasonOther => 'Alguna cosa ha fallat amb aquest fitxer.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Atura';
+  @override
+  String get convertStopping => 'S’està aturant…';
+  @override
+  String get convertPaused => 'En pausa mentre l’aplicació és en segon pla';
+  @override
+  String get convertPreparing => 'S’està preparant…';
+  @override
+  String get convertBusy => 'Ja hi ha una altra conversió en curs.';
+  @override
+  String get convertReportDone => 'Conversió acabada';
+  @override
+  String get convertReportProblems => 'Alguns fitxers no s’han convertit';
+  @override
+  String get convertReportStopped => 'Conversió aturada';
+  @override
+  String get convertReportNone => 'No s’ha convertit res';
+  @override
+  String convertReportConverted(int n) => 'Convertits: $n';
+  @override
+  String convertReportIn(String place) => 'A $place';
+  @override
+  String convertReportFailed(int n) => 'No convertits: $n';
+  @override
+  String convertReportNotReached(int n) => 'Sense processar: $n';
+  @override
+  String get convertReportDiskFull =>
+      'El disc és ple, així que la resta no s’ha convertit.';
+  @override
+  String get convertReportNoEngine =>
+      'La impressora de PDF ja no hi és, així que la resta no s’ha convertit.';
+  @override
+  String get convertClose => 'Tanca';
+  @override
+  String get convertNeedsLibrary =>
+      'Obre una biblioteca per convertir fitxers.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'La conversió ha fallat: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Converteix…';
+  @override
+  String get convertLibraryCommand => 'Converteix la biblioteca…';
+  @override
+  String get convertBookCommand => 'Converteix un llibre…';
+  @override
+  String get convertPageCommand => 'Converteix una pàgina web…';
 }

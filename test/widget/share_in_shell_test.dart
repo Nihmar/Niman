@@ -12,6 +12,7 @@ import 'package:niman/src/capture/page_reading.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/core/share_in.dart';
 import 'package:niman/src/core/shortcuts.dart';
+import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/ui/capture/background_capture.dart';
@@ -46,6 +47,8 @@ void main() {
         librarySessionProvider.overrideWithValue(controller),
         shortcutServiceProvider.overrideWithValue(shortcuts),
         shareInServiceProvider.overrideWithValue(shares),
+        // The machine's own search for a print engine is real I/O.
+        pdfEngineProvider.overrideWith((ref) => null),
         // The page is the test's own: no network, no isolate.
         captureServicesProvider.overrideWithValue(
           CaptureServices(
@@ -348,6 +351,50 @@ void main() {
       isFalse,
       reason: 'the shared copy is consumed by the import',
     );
+    await close();
+  });
+
+  testWidgets('a shared book opens Convert under the name it came with, and '
+      'its copy goes (#1548)', (tester) async {
+    final tmp = Directory.systemTemp.createTempSync('niman_share_book_');
+    addTearDown(() => tmp.deleteSync(recursive: true));
+    await tester.pumpWidget(buildApp());
+    await tester.pump();
+    await openLibrary(tester, filePicker, parent: tmp.path);
+    // The platform's copy is named for the cache, not for the book.
+    final copy = File(p.join(tmp.path, 'niman_share_9f3a2c.bin'))
+      ..writeAsStringSync('not a book');
+
+    shares.emit(SharedFile(path: copy.path, name: 'Dune.epub'));
+    Future<void> until(bool Function() found) async {
+      final stopwatch = Stopwatch()..start();
+      while (!found()) {
+        if (stopwatch.elapsed > const Duration(seconds: 60)) {
+          fail('it never came');
+        }
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump();
+      }
+    }
+
+    await until(
+      () => find.byKey(const Key('convert-what')).evaluate().isNotEmpty,
+    );
+    // The dialog is up: the copy is still there for the run to read.
+    expect(copy.existsSync(), isTrue);
+    await until(
+      () => find.byKey(const Key('convert-reading')).evaluate().isEmpty,
+    );
+    expect(
+      tester.widget<Text>(find.byKey(const Key('convert-what'))).data,
+      startsWith('Dune.epub'),
+    );
+    await tester.tap(find.byKey(const Key('convert-cancel')));
+    await until(() => !copy.existsSync());
+    await settle(tester);
+    expect(find.byKey(const Key('convert-what')), findsNothing);
     await close();
   });
 

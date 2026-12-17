@@ -16,6 +16,7 @@ import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/attachment_view.dart';
 import 'package:niman/src/ui/capture/paste_markdown_flow.dart';
 import 'package:niman/src/ui/cheatsheet/cheatsheet_screen.dart';
+import 'package:niman/src/ui/convert/convert_flow.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/epub_text_zoom.dart';
 import 'package:niman/src/ui/heading_rename_offers.dart';
@@ -35,7 +36,6 @@ import 'package:niman/src/ui/ocr/ocr_file_actions.dart';
 import 'package:niman/src/ui/palette/command_features.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/shell_editor_settings.dart';
-import 'package:niman/src/ui/shell_export_flow.dart';
 import 'package:niman/src/ui/shell_note_kind.dart';
 import 'package:niman/src/ui/shell_palette.dart';
 import 'package:niman/src/ui/shell_preview_actions.dart';
@@ -45,6 +45,7 @@ import 'package:niman/src/ui/shell_settings.dart';
 import 'package:niman/src/ui/shell_shown_note.dart';
 import 'package:niman/src/ui/shell_tasks.dart';
 import 'package:niman/src/ui/shell_template_flow.dart';
+import 'package:niman/src/ui/slides_pdf_flow.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/ui/window_controller.dart';
@@ -67,7 +68,8 @@ final class ShellNoteActions {
     required this.tasks,
     required this.unsaved,
     required this.window,
-    required this.exports,
+    required this.convert,
+    required this.slides,
     required this.rows,
     required this.palette,
     required this.read,
@@ -112,8 +114,11 @@ final class ShellNoteActions {
   /// The window the slides present in.
   final WindowController window;
 
-  /// The note's exports.
-  final ShellExportFlow exports;
+  /// Convert…, the note's way to every other format.
+  final ConvertFlow convert;
+
+  /// Export slides as PDF.
+  final SlidesPdfFlow slides;
 
   /// Rename, move and delete.
   final ShellRowActions rows;
@@ -270,11 +275,9 @@ final class ShellNoteActions {
         ),
         NoteMenuAction.palette => palette().open(context()),
         NoteMenuAction.format => format(),
-        NoteMenuAction.export => exports.runNoteExport(
-          context(),
-          path,
-          anchor: anchor,
-        ),
+        NoteMenuAction.convert => convert.convertPicks(context(), [
+          (path: path, isDir: false),
+        ]),
         NoteMenuAction.cheatsheet => openCheatsheet(),
         NoteMenuAction.history => openHistory(path),
         NoteMenuAction.readAloud => readAloud(),
@@ -296,11 +299,7 @@ final class ShellNoteActions {
         NoteMenuAction.present => present(),
         NoteMenuAction.presenterView => present(presenter: true),
         NoteMenuAction.markdownPreview => Future<void>.sync(showMarkdown),
-        NoteMenuAction.exportSlides => exports.runNoteExport(
-          context(),
-          path,
-          slidesPdf: true,
-        ),
+        NoteMenuAction.exportSlides => slides.run(context(), path),
         NoteMenuAction.rename => rows.rename(context(), path),
         NoteMenuAction.move => rows.move(context(), path),
         NoteMenuAction.delete => rows.delete(context(), path),

@@ -166,9 +166,9 @@ has scanned it.
 
 ## Export
 
-HTML, PDF and EPUB draw the board: see [export](export.md#a-note). A
+HTML, PDF and EPUB draw the board: see [export](export.md#what-each-format-is). A
 board of up to four columns prints on A4 landscape (on another paper,
-as many as fit: see [export](export.md#a-note)).
+as many as fit: see [export](export.md#what-each-format-is)).
 
 ## Not yet
 

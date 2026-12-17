@@ -358,16 +358,85 @@ the cursor's to the one clicked, `Shift`+`↑`/`↓` marks on from the
 keyboard, `Space` marks or unmarks the cursor's row, and `Esc` or a plain
 click lets them go — as does a row leaving the tree. A right click on a
 marked row opens their menu — *Selected: N*, **Pin** (the marked
-Markdown notes; **Unpin** when they all are), **Export…** (the notes and
-folders marked, in one zip, through the same format, destination and
-settings as a folder's — a note beside a folder, from anywhere in the
-tree, each under the folder that holds them all; there is no book of a
-selection), **Move…** into one folder, **Duplicate** (the marked files,
+Markdown notes; **Unpin** when they all are), **Convert…** (everything
+marked, from anywhere in the tree: notes, folders, books and web pages, in
+one [Convert](export.md#convert) dialog and one run — a format for each
+kind, one file a note, a book or a zip), **Move…** into one folder, **Duplicate** (the marked files,
 each beside itself; a folder is not copied), **Delete** — and `Delete`
 with the cursor on a marked row deletes them all; on any other row it
 deletes that row alone, and the marks let go. Into the trash, one **Undo**
 brings them all back. (A file's own notes stay where they are in that case:
-the question about them is asked for one file at a time.) **Reveal in tree**, in the palette and the View
+the question about them is asked for one file at a time.) The same rows can
+be marked with the selection below, by any hand on any screen.
+
+**Selecting several rows (#1549).** A long press on a row opens its menu, and
+**Select** — the first entry, on a note and on a folder, in the list and in
+the grid — marks that row and starts the selection. A right click opens the
+same menu on a desktop, so a touch screen there starts it too. The pinned
+block's copies of a note are not markable, and their menu has no **Select**:
+select the note's own row.
+
+While it is on:
+
+- **A tap marks or unmarks** a row, and opens nothing; a long press marks it
+  too (it leaves a marked row marked), and does not open the row's menu —
+  the menu's entries are the bar's. Holding a row and moving still drags it,
+  and the marked rows with it (#996). A folder is marked by its row and
+  still unfolds by its arrow; in the grid, where a folder has no arrow, a
+  folder's tile shows a small **Open** arrow in its corner that enters it,
+  and a tap on the tile marks it. Unmarking the last row leaves the
+  selection.
+- Every row shows a check box at its right end (`check_box` marked, the
+  outline when not) in a slot of its own, so the names do not move but for
+  the room they have; a marked row has the selected background too, and a
+  screen reader hears the row as checked. A pinned note's copy has none.
+- The top bar says **Selected: N** with a close button, in the place and at
+  the height of the Files bar, and the bottom bar — **Convert…**, **Move…**,
+  **Pin**/**Unpin**, **Duplicate**, **Delete**, the desktop menu's actions
+  and the same code — takes the place of the navigation bar, at its height.
+  What does not apply to what is marked (nothing to pin among folders, no file
+  to duplicate) is grey where it stands, not left out. The **+** button leaves
+  while the selection is on. On a tablet, or a window wide enough for the
+  tree beside the note, there is no bottom navigation: the header and the
+  bar lie over the tree's own header and over its footer (*New*, sync, trash,
+  sort), at their heights, and a window with no header of its own — a
+  desktop's — has the bar carry the close button and the count as well. In
+  every layout the list does not move under a thumb as the selection starts
+  or ends.
+- An action that is carried out ends the selection — a conversion ends it as
+  its run **starts**, the dialog confirmed and its questions answered, not
+  when the run is over: on a desktop that goes on under its card for minutes. A
+  dialog turned back from — the folder to move into, the formats of a
+  conversion — leaves it where it is.
+- The system's **Back** leaves the selection first, before anything else
+  Back does. So does the close button; the selection also ends when you
+  switch to another tab or destination, and when a note is opened any other
+  way (the search, a link, the palette).
+- The marks are one set for the list and for the grid: switching between
+  them keeps the selection. A mark under a folder you fold **stays** — the
+  count says so — unlike the desktop's own marks above, which a folded
+  folder lets go of. A row deleted or moved away is let go of in both.
+
+**Checkboxes always visible (desktops).** **Settings → Appearance →
+Checkboxes always visible** (off by default, kept on this device) puts a check
+box at the end of every row of the Files list, in a slot of its own, and of
+every tile of the grid. A click on the box marks or unmarks the row; a plain
+click on the row opens the note as ever and **keeps** the marks (with the
+setting off, a plain click lets them go). `Shift`+click, `Space` and
+`Shift`+the arrows mark as before, `Esc` lets the marks go, and so does a
+folder folded over them. A right click on a marked row opens the marked rows'
+menu when several are marked; when one is, it is the row's own menu, and the
+marks stay. The grid's tiles do the same: a box in the corner marks, a right
+click or the menu key on one of several marked tiles opens their menu, and
+`Delete` with the cursor on one of them deletes them all (a click on a box
+brings the cursor to the tile); on any other tile the menu is its own, the
+marks standing, and `Delete` is that tile's alone and lets them go. A mark
+made in the grid under a folder that is folded in the list stays while the
+grid holds the pane, and goes when the list is back, so nothing is deleted out
+of sight. A phone and a tablet do not offer the setting: they have the selection, which shows the same boxes while it is
+on.
+
+**Reveal in tree**, in the palette and the View
 menu, shows the note on screen as the tree's row and gives the tree the
 keyboard; its key is `Ctrl`+`Shift`+`R` (`⇧⌘R` on a Mac) — `Ctrl`+`Shift`+`E`,
 the usual one, is the editor's inline code — and Settings → Keyboard
@@ -683,7 +752,7 @@ library.
   that order. On a phone it is one row, a thumb high: **Outline**, how far
   you have read, **full screen**, and **⋯**, which opens a sheet naming
   the book — *Read aloud* (Android), *Annotate* and the look (**Aa**),
-  then *Copy the link to this place*, *Convert to Markdown…* and *Open in
+  then *Copy the link to this place*, *Convert…* and *Open in
   default app*. The book's name is in the bar above. On a tablet and a
   desktop the row has three parts: the book's title (as the book gives it,
   else its file's name) over how far you have read; the progress track,
@@ -1314,7 +1383,7 @@ Android, are
   it is; a copy Android made for the opening is deleted, as it is when the
   screen closes. If the copy fails (no space, a folder that cannot be
   written), a message says so and the screen stays as it was.
-- **Convert to Markdown…**, in the book's **⋯** sheet, is there when a library is
+- **Convert…**, in the book's **⋯** sheet, is there when a library is
   open: the screen closes and [the question](#converting-a-book-into-notes)
   is asked. With no library open the entry is greyed.
 
@@ -1414,9 +1483,9 @@ as it was and as it will be, with the words that differ marked. Each has an
 
 A book in EPUB is read in the note pane like a note, and it can also
 become notes of the library: editable, searchable, linkable, and exportable to another tool.
-**Convert to Markdown…** is in the book's own **⋯** sheet in the reader, in the
-tree's menu on an `.epub` row, in the palette (*Library: Convert EPUB to
-Markdown…*, which converts the book on screen or the one selected, and
+**Convert…** is in the book's own **⋯** sheet in the reader, in the
+tree's menu on an `.epub` row and in the menu of marked rows, in the palette
+(*Convert a book…*, which converts the book on screen or the one selected, and
 otherwise asks for a file), in *Settings → Maintenance* (a book outside
 the library), on the row of a
 [book opened from outside a library](#a-book-opened-from-outside-a-library),
@@ -1483,11 +1552,11 @@ reader leaves them out.
 
 A web page saved as a file — `.html`, `.htm` or `.xhtml`, what a
 browser's *Save page as* writes — can become a note of the library:
-editable, searchable, linkable. **Convert to Markdown…** is in the tree's
-menu on such a row, in the palette (*Library: Convert HTML to
-Markdown…*, which converts the page on screen or the one selected, and
-otherwise asks for a file), in *Settings → Maintenance* (**Convert an
-HTML file to Markdown**, for a file outside the library), and it is what
+editable, searchable, linkable. **Convert…** is in the tree's
+menu on such a row and in the menu of marked rows, in the palette
+(*Convert a web page…*, which converts the page on screen or the one
+selected, and otherwise asks for a file), in *Settings → Maintenance*
+(**Convert a web page…**, for a file outside the library), and it is what
 the **Convert** choice of a [drop on the window](#dropping-files-on-the-window)
 does, and what sharing a page to Niman, or opening it with Niman, does
 on Android.
@@ -1549,23 +1618,25 @@ page, each under 15 MB; the ones past it keep their web address.
 Choose **EPUB** or **PDF** in the dialog and the page becomes that file
 instead of a note — no note is left in the library. The page is converted as
 above, into a scratch folder outside the library, and the note it made is
-exported as a note's own [EPUB or PDF](export.md#a-note) is: the same page,
+made as a note's own [EPUB or PDF](export.md#what-each-format-is) is: the same page,
 the same paper (**Settings → Export**), the same browser engine for the PDF —
 and, on a desktop with none, the same warning that the pages would be a
 picture — and the same working dialog with its stop. The scratch folder is
 removed when the export ends, whether it was written, stopped or failed.
 
 - **Where it goes** is asked in the same dialog, as for any
-  [export](export.md#where-it-goes): **Outside the app** (the default), with
-  the system's save dialog, or **Into the library**, in a folder you pick —
-  the page's own folder, or the top of the library, to start with — under
-  the first free name (`Dune review.epub`, then `Dune review_1.epub`).
+  [conversion](export.md#where-it-goes): **Outside the app**, with the
+  system's save dialog, **Into the library**, in a folder you pick — the
+  page's own folder to start with — under the first free name (`Dune
+  review.epub`, then `Dune review_1.epub`), or **Beside the originals**.
 - **A page that is a book** is not cut into notes for a file: it is one
   note, and the EPUB takes its chapters from the note's headings, as for
-  [a note](export.md#a-note). The choice of how to cut it is not asked.
-- **Several pages** dropped at once are each converted and delivered in turn:
-  outside the app that is one save dialog a page. A stop of one stops the
-  ones after it.
+  [a note](export.md#what-each-format-is). The choice of how to cut it is not
+  asked.
+- **Several pages** dropped at once are each converted in turn, in one run
+  with one progress: outside the app they are written into a new folder, at a
+  place picked once. **Stop** keeps the ones finished and starts no more; the
+  report lists the ones that failed, with **Retry**.
 
 ### A page that is a book
 

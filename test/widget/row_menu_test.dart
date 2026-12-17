@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/library/library_state.dart';
+import 'package:niman/src/ui/strings.dart';
 
 import '../fakes/fake_library_session.dart';
 import '../fakes/shell_harness.dart';
@@ -116,51 +117,58 @@ void main() {
     expect(find.byKey(const Key('menu-new-kanban')), findsNothing);
   });
 
-  testWidgets('a book offers its conversion into notes, a note does not', (
-    tester,
-  ) async {
-    await pumpLibrary(tester);
-    await controller.seedFile('Dune.epub');
-    await controller.createNote(parentPath: '', name: 'Note');
-    await settle(tester);
-
-    await tester.longPress(noteRow('Dune.epub'));
-    await settle(tester);
-    expect(find.byKey(const Key('menu-convert-epub')), findsOneWidget);
-    // Among what the file is, before what to make beside it.
-    expect(
-      top(tester, 'menu-convert-epub'),
-      lessThan(top(tester, 'menu-new-note')),
-    );
-    await tester.tapAt(Offset.zero);
-    await settle(tester);
-
-    await tester.longPress(noteRow('Note.md'));
-    await settle(tester);
-    expect(find.byKey(const Key('menu-convert-epub')), findsNothing);
-  });
-
-  testWidgets('a web page offers its conversion into a note (#1293), '
-      'a note does not', (tester) async {
-    await pumpLibrary(tester);
-    await controller.seedFile('Page.html');
-    await controller.seedFile('Old.HTM');
-    await controller.createNote(parentPath: '', name: 'Note');
-    await settle(tester);
-
-    for (final name in ['Page.html', 'Old.HTM']) {
-      await tester.longPress(noteRow(name));
+  testWidgets(
+    'a book, a web page, a note and a folder offer Convert, a picture '
+    'and a PDF do not (#1548)',
+    (tester) async {
+      await pumpLibrary(tester);
+      await controller.seedFile('Dune.epub');
+      await controller.seedFile('Page.html');
+      await controller.seedFile('Old.HTM');
+      await controller.seedFile('photo.png');
+      await controller.seedFile('paper.pdf');
+      await controller.createFolder(parentPath: '', name: 'Box');
+      await controller.createNote(parentPath: '', name: 'Note');
       await settle(tester);
-      expect(find.byKey(const Key('menu-convert-html')), findsOneWidget);
-      expect(find.byKey(const Key('menu-convert-epub')), findsNothing);
-      await tester.tapAt(Offset.zero);
-      await settle(tester);
-    }
 
-    await tester.longPress(noteRow('Note.md'));
-    await settle(tester);
-    expect(find.byKey(const Key('menu-convert-html')), findsNothing);
-  });
+      for (final name in [
+        'Dune.epub',
+        'Page.html',
+        'Old.HTM',
+        'Note.md',
+        'Box',
+      ]) {
+        await tester.longPress(noteRow(name));
+        await settle(tester);
+        expect(
+          find.byKey(const Key('menu-convert')),
+          findsOneWidget,
+          reason: name,
+        );
+        expect(find.text(AppStrings.convertCommand), findsOneWidget);
+        // Among what the file is, before what to make beside it.
+        if (name == 'Dune.epub') {
+          expect(
+            top(tester, 'menu-convert'),
+            lessThan(top(tester, 'menu-new-note')),
+          );
+        }
+        await tester.tapAt(Offset.zero);
+        await settle(tester);
+      }
+      for (final name in ['photo.png', 'paper.pdf']) {
+        await tester.longPress(noteRow(name));
+        await settle(tester);
+        expect(
+          find.byKey(const Key('menu-convert')),
+          findsNothing,
+          reason: name,
+        );
+        await tester.tapAt(Offset.zero);
+        await settle(tester);
+      }
+    },
+  );
 
   testWidgets('on a folder, creating comes first', (tester) async {
     await pumpLibrary(tester);

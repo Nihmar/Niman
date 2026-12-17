@@ -12,9 +12,8 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/attachment_view.dart';
 import 'package:niman/src/ui/capture/capture_flow.dart';
-import 'package:niman/src/ui/epub_convert_flow.dart';
+import 'package:niman/src/ui/convert/convert_flow.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
-import 'package:niman/src/ui/html_convert_flow.dart';
 import 'package:niman/src/ui/journal/journal_flow.dart';
 import 'package:niman/src/ui/kinds/flashcards/review_tab.dart';
 import 'package:niman/src/ui/line_command_map.dart';
@@ -27,7 +26,6 @@ import 'package:niman/src/ui/shell_annotation_flow.dart';
 import 'package:niman/src/ui/shell_compare_tab.dart';
 import 'package:niman/src/ui/shell_create_flow.dart';
 import 'package:niman/src/ui/shell_dock.dart';
-import 'package:niman/src/ui/shell_export_flow.dart';
 import 'package:niman/src/ui/shell_journal_ui.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/shell_note_actions.dart';
@@ -76,9 +74,7 @@ final class ShellCommands {
     required this.quickNote,
     required this.createFlow,
     required this.captureFlow,
-    required this.exportFlow,
-    required this.epubConvert,
-    required this.htmlConvert,
+    required this.convert,
     required this.journalFlow,
     required this.journalUi,
     required this.immersive,
@@ -147,14 +143,8 @@ final class ShellCommands {
   /// Web pages captured as notes.
   final CaptureFlow captureFlow;
 
-  /// The exports.
-  final ShellExportFlow exportFlow;
-
-  /// Books converted into notes.
-  final EpubConvertFlow epubConvert;
-
-  /// Web pages converted into notes (#1293).
-  final HtmlConvertFlow htmlConvert;
+  /// Convert…: notes, the library, books, web pages (#1548).
+  final ConvertFlow convert;
 
   /// Journal entries opened and made.
   final JournalFlow journalFlow;
@@ -384,8 +374,9 @@ final class ShellCommands {
           unawaited(noteActions.showPanel(DockPane.lint)),
       for (final MapEntry(key: command, value: line) in lineCommandOf.entries)
         command: () => shown.handle?.runLineCommand(line),
-      AppCommand.exportNote: () =>
-          unawaited(exportFlow.runShownNoteExport(context())),
+      // The ids of the commands that were exports and conversions are stored
+      // (shortcuts, pins, recents), so they stay and open Convert (#1548).
+      AppCommand.exportNote: () => unawaited(_convertShown()),
       AppCommand.recognizeText: () {
         if (shown.path case final path?) recognize(path);
       },
@@ -393,7 +384,7 @@ final class ShellCommands {
       AppCommand.convertHtml: () => unawaited(_convertHtml()),
       AppCommand.highlightCards: () => unawaited(_highlightCards()),
       AppCommand.exportLibrary: () =>
-          unawaited(exportFlow.runFolderExport(context(), '', library: true)),
+          unawaited(convert.convertPicks(context(), [(path: '', isDir: true)])),
       AppCommand.renameTag: () => unawaited(
         TagRenameFlow(
           session: controller,
@@ -523,8 +514,15 @@ final class ShellCommands {
     activateTab(pane, step > 0 ? 0 : tabs.length - 1);
   }
 
-  /// The palette's conversion: the book on screen, else the book selected
-  /// in the tree, else one picked.
+  /// The palette's Convert of the note on screen.
+  Future<void> _convertShown() async {
+    final path = shown.isAttachment ? null : shown.path;
+    if (path == null) return;
+    await convert.convertPicks(context(), [(path: path, isDir: false)]);
+  }
+
+  /// The palette's conversion of a book: the one on screen, else the one
+  /// selected in the tree, else one picked.
   Future<void> _convertEpub() async {
     final root = controller.root;
     final book = [
@@ -532,9 +530,9 @@ final class ShellCommands {
       selection.path,
     ].nonNulls.where(isBook).firstOrNull;
     if (root != null && book != null) {
-      return await epubConvert.run(context(), p.join(root, book));
+      return await convert.convertFiles(context(), [p.join(root, book)]);
     }
-    await epubConvert.pickAndRun(context());
+    await convert.pickAndConvert(context(), page: false);
   }
 
   /// The palette's flashcards of the highlights (#1485): of the book on
@@ -552,8 +550,8 @@ final class ShellCommands {
     await flow.makeBookCards(context(), book);
   }
 
-  /// The palette's conversion of a web page (#1293): the one on screen,
-  /// else the one selected in the tree, else one picked.
+  /// The palette's conversion of a web page: the one on screen, else the one
+  /// selected in the tree, else one picked.
   Future<void> _convertHtml() async {
     final root = controller.root;
     final page = [
@@ -561,9 +559,9 @@ final class ShellCommands {
       selection.path,
     ].nonNulls.where(isHtmlFile).firstOrNull;
     if (root != null && page != null) {
-      return await htmlConvert.run(context(), p.join(root, page));
+      return await convert.convertFiles(context(), [p.join(root, page)]);
     }
-    await htmlConvert.pickAndRun(context());
+    await convert.pickAndConvert(context(), page: true);
   }
 
   /// Opens a Markdown file from anywhere (#77). One inside this library

@@ -302,6 +302,16 @@ final class OpenLibraryPreferences implements LibraryPreferences {
     await _settings.edit((c) => c.copyWith(treeView: view));
   }
 
+  /// Whether the Files list shows a check box on every row (#1549).
+  @override
+  Future<bool> get treeBoxes async => (await _settings.config).treeBoxes;
+
+  /// Sets (and persists) the always-visible check boxes.
+  @override
+  Future<void> setTreeBoxes({required bool enabled}) async {
+    await _settings.edit((c) => c.copyWith(treeBoxes: enabled));
+  }
+
   /// The tree pane's width in logical pixels.
   @override
   Future<double> get treeWidth async => (await _settings.config).treeWidth;

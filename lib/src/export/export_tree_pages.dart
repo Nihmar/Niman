@@ -99,7 +99,9 @@ abstract final class ExportTreePages {
         _visit(Directory(abs), rel, entries);
       }
     }
-    return index(root, entries);
+    // The names are relative to the folder that holds them all, so that is
+    // the walk's root: a picture or a linked note is read from under it.
+    return index(p.join(root, base), entries);
   }
 
   /// The deepest folder that holds every one of [paths]: '' when they share
@@ -280,11 +282,22 @@ abstract final class ExportTreePages {
       anchors: {...files.anchors, ...linkAnchors(text, noteDir, tree)},
       kanban: kanban,
     );
+    return pageOf(source, language, paper);
+  }
+
+  /// The whole page for [source], and the paper a printer must print it on
+  /// (#1170): what every export that has its source ready builds its pages
+  /// with, the zip's and a loose file's alike.
+  static ({String html, PdfPaper paper}) pageOf(
+    NoteHtmlSource source,
+    String language,
+    PaperSize paper,
+  ) {
     final html = NoteHtml(source);
     final board = html.boardSheetOn(paper);
     return (
       html: htmlPage(
-        title: title,
+        title: source.title,
         body: html.body(),
         fontFaces: html.fontFaces,
         language: language,

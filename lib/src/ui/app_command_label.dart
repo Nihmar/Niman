@@ -77,12 +77,14 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.changeToTitleCase => AppStrings.commandTitleCase,
   AppCommand.sortLinesAscending => AppStrings.commandSortLinesAscending,
   AppCommand.sortLinesDescending => AppStrings.commandSortLinesDescending,
-  AppCommand.exportNote => AppStrings.exportTitle,
+  // The names are stored (shortcuts, pins, recents): the commands that were
+  // exports and conversions now open Convert (#1548).
+  AppCommand.exportNote => AppStrings.convertStart,
   AppCommand.recognizeText => AppStrings.ocrRecognizeAction,
-  AppCommand.exportLibrary => AppStrings.exportLibraryTitle,
+  AppCommand.exportLibrary => _plain(AppStrings.convertLibraryCommand),
   AppCommand.renameTag => AppStrings.tagRenameTitle,
-  AppCommand.convertEpub => AppStrings.epubConvertCommand,
-  AppCommand.convertHtml => AppStrings.htmlConvertCommand,
+  AppCommand.convertEpub => _plain(AppStrings.convertBookCommand),
+  AppCommand.convertHtml => _plain(AppStrings.convertPageCommand),
   AppCommand.highlightCards => AppStrings.highlightCardsCommand,
   AppCommand.markdownCheatsheet => AppStrings.cheatsheetTitle,
   AppCommand.welcomeTour => AppStrings.welcomeTourCommand,
@@ -113,3 +115,9 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.focusSearch => AppStrings.searchHint,
   AppCommand.revealInTree => AppStrings.revealInTree,
 };
+
+/// [label] without its closing ellipsis: the palette puts one on every command
+/// that asks something (`paletteAsks`), and the shortcuts' reference lists
+/// the name alone.
+String _plain(String label) =>
+    label.endsWith('…') ? label.substring(0, label.length - 1) : label;

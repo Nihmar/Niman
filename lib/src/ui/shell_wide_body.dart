@@ -284,6 +284,9 @@ final class ShellWideBody {
   Widget _treeIsland(BuildContext context, LibrarySession controller) {
     final showsSearch = sidebarShowsSearch();
     final showsStudy = sidebarShowsStudy();
+    final headerHeight = NoteTabBar.rowHeight(
+      touch: thumbDense(Theme.of(context)),
+    );
     return KeyedSubtree(
       key: _treeIslandKey,
       child: Island(
@@ -303,20 +306,26 @@ final class ShellWideBody {
                   // Without a title bar of the app's own, nothing
                   // else says which library this is (#1134).
                   if (!customTitleBar()) ...[
-                    TreeHeader(
-                      library: libraryName(),
-                      folder: treeFolder(),
-                      height: NoteTabBar.rowHeight(
-                        touch: thumbDense(Theme.of(context)),
+                    files.selecting.overHeader(
+                      TreeHeader(
+                        library: libraryName(),
+                        folder: treeFolder(),
+                        height: headerHeight,
+                        onSwitchLibrary: onSwitchLibrary,
                       ),
-                      onSwitchLibrary: onSwitchLibrary,
+                      height: headerHeight,
                     ),
                     const Divider(height: 1),
                   ],
                   Expanded(child: files.build(context, controller)),
                   if (controller.sync case final sync?)
                     SyncProgressStrip(sync: sync),
-                  treeFooter(controller),
+                  // The selection's bar covers the footer (#1549), carrying
+                  // the count too where no header does.
+                  files.selecting.overFooter(
+                    treeFooter(controller),
+                    withCount: customTitleBar(),
+                  ),
                 ],
               ),
             ),

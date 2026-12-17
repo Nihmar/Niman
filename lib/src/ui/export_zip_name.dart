@@ -1,6 +1,5 @@
-/// The names an exported zip or book is written under (#24, split out of
-/// `shell_export_flow.dart`): the file name a folder's name makes, and a
-/// path no file holds yet.
+/// The names an exported zip or book is written under (#24): the file name
+/// a folder's name makes, and a path no file holds yet.
 library;
 
 import 'dart:io';

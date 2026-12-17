@@ -3,7 +3,6 @@
 /// so a test answers for them and the shell wires them once.
 library;
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/export/pdf_printer.dart';
 
@@ -17,18 +16,6 @@ final class ExportSeams {
     required this.pickExportFolder,
     required this.wide,
   });
-
-  /// The seams the app's providers hold, read once from [container].
-  factory fromContainer(
-    ProviderContainer container, {
-    required bool Function() wide,
-  }) => ExportSeams(
-    pdfPrinter: container.read(pdfPrinterProvider),
-    epubExport: container.read(epubNoteExportProvider),
-    saveExportFile: container.read(saveExportFileProvider),
-    pickExportFolder: container.read(pickExportFolderProvider),
-    wide: wide,
-  );
 
   /// Prints a page to PDF with a browser engine, when there is one.
   final PdfPrinter pdfPrinter;

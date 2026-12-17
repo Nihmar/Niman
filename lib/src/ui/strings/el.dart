@@ -2792,13 +2792,9 @@ final class GreekStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Εισήχθη στο $folder (αρχεία που παραλείφθηκαν: $count)';
   @override
-  String get convertAction => 'Μετατροπή σε Markdown…';
-  @override
   String get epubConvertCommand => 'Μετατροπή EPUB σε Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Μετατροπή ενός EPUB σε Markdown';
-  @override
-  String get convertTitle => 'Μετατροπή σε Markdown';
   @override
   String get epubConvertReading => 'Ανάγνωση του βιβλίου…';
   @override
@@ -2812,8 +2808,6 @@ final class GreekStrings extends Strings {
   String get convertOneNoteDetail => 'Όλο το βιβλίο σε μία σημείωση';
   @override
   String get convertInto => 'Σε';
-  @override
-  String get convertTarget => 'Μετατροπή σε';
   @override
   String get convertTargetNote => 'Σημείωση Markdown';
   @override
@@ -2833,11 +2827,6 @@ final class GreekStrings extends Strings {
   @override
   String get epubConvertTooLarge =>
       'Αυτό το βιβλίο είναι πολύ μεγάλο για μετατροπή';
-  @override
-  String get epubConvertFailed => 'Δεν ήταν δυνατή η μετατροπή του βιβλίου';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Ανοίξτε μια βιβλιοθήκη για να μετατρέψετε ένα βιβλίο σε σημειώσεις';
   @override
   String get addBookToLibrary => 'Προσθήκη στη βιβλιοθήκη';
   @override
@@ -2862,9 +2851,6 @@ final class GreekStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'Αρχεία HTML: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Ανοίξτε μια βιβλιοθήκη για να μετατρέψετε μια ιστοσελίδα σε σημείωση';
-  @override
   String htmlConvertUnreadable(String name) =>
       'Το «$name» δεν ήταν δυνατό να διαβαστεί';
   @override
@@ -2873,8 +2859,6 @@ final class GreekStrings extends Strings {
   @override
   String get htmlConvertCharset =>
       'Η κωδικοποίηση κειμένου αυτής της σελίδας δεν υποστηρίζεται';
-  @override
-  String get htmlConvertFailed => 'Δεν ήταν δυνατή η μετατροπή της σελίδας';
   @override
   String get htmlDropTitle => 'Τι να γίνει με το HTML που αφήσατε;';
   @override
@@ -2945,8 +2929,6 @@ final class GreekStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Η εξαγωγή απέτυχε: $error';
   @override
-  String get exportFolderTitle => 'Εξαγωγή φακέλου…';
-  @override
   String get exportSelectionName => 'Επιλογή';
   @override
   String get exportLibraryTitle => 'Εξαγωγή βιβλιοθήκης…';
@@ -2954,10 +2936,6 @@ final class GreekStrings extends Strings {
   String get exportNoteTitle => 'Εξαγωγή σημείωσης…';
   @override
   String get exportNoteOpenOne => 'Ανοίξτε μια σημείωση για να την εξαγάγετε';
-  @override
-  String exportFolderHint(String action) =>
-      'Για να εξαγάγετε έναν φάκελο, ανοίξτε το μενού στη γραμμή του στο '
-      'δέντρο και επιλέξτε «$action».';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -3203,6 +3181,17 @@ final class GreekStrings extends Strings {
   String get movedMessage => 'Μετακινήθηκαν';
   @override
   String treeMarkedCount(int count) => 'Επιλεγμένα: $count';
+  @override
+  String get treeBoxesTitle => 'Πλαίσια επιλογής πάντα ορατά';
+  @override
+  String get treeBoxesSubtitle =>
+      'Ένα πλαίσιο επιλογής στο τέλος κάθε γραμμής της λίστας αρχείων την '
+      'επιλέγει με κλικ· το άνοιγμα σημείωσης διατηρεί τις επιλογές. Μόνο σε '
+      'υπολογιστή.';
+  @override
+  String get selectRowAction => 'Επιλογή';
+  @override
+  String get selectionCloseTooltip => 'Κλείσιμο επιλογής';
   @override
   String get deletedMessage => 'Διαγράφηκε';
   @override
@@ -6926,4 +6915,119 @@ final class GreekStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Δωρεάν πολωνική λογοτεχνία και σχολικά αναγνώσματα';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Μορφή';
+  @override
+  String get convertHow => 'Πώς';
+  @override
+  String get convertWhere => 'Πού';
+  @override
+  String get convertHowBooks => 'Πώς, για τα βιβλία';
+  @override
+  String get convertHowFile => 'Ένα αρχείο ανά σημείωση';
+  @override
+  String get convertHowFileDetail => 'Οι υποφάκελοι μένουν όπως είναι';
+  @override
+  String get convertHowBook => 'Ένα βιβλίο';
+  @override
+  String get convertHowBookDetail => 'Κάθε σημείωση είναι κεφάλαιο';
+  @override
+  String get convertHowZip => 'Όλα σε ένα zip';
+  @override
+  String get convertHowZipDetail => 'Ένα αρχείο για αποστολή';
+  @override
+  String get convertPerChapterBooks => 'Ένας φάκελος για κάθε βιβλίο';
+  @override
+  String get convertWhereOutsideFiles =>
+      'Σε νέο φάκελο, σε θέση της επιλογής σας';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Μόνο τα αρχεία των σημειώσεων· τα βιβλία και οι σελίδες γίνονται '
+      'σημειώσεις της βιβλιοθήκης';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'Σε $folder · πατήστε για αλλαγή';
+  @override
+  String get convertWhereBeside => 'Δίπλα στα πρωτότυπα';
+  @override
+  String get convertWhereBesideDetail => 'Κάθε αποτέλεσμα δίπλα στο αρχείο του';
+  @override
+  String convertLeftOut(String names) =>
+      'Δεν υπάρχει τίποτα για μετατροπή, παραλείφθηκαν: $names';
+  @override
+  String convertKindNotes(int n) => 'Σημειώσεις: $n';
+  @override
+  String convertKindBooks(int n) => 'Βιβλία: $n';
+  @override
+  String convertKindPages(int n) => 'Ιστοσελίδες: $n';
+  @override
+  String get convertOriginalsStay => 'Τα πρωτότυπα μένουν εκεί που είναι.';
+  @override
+  String get convertCounting => 'Καταμέτρηση σημειώσεων…';
+  @override
+  String get convertNoNotes => 'Δεν υπάρχει σημείωση για μετατροπή εδώ.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable =>
+      'Δεν ήταν δυνατή η ανάγνωση του αρχείου.';
+  @override
+  String get convertReasonPrint => 'Δεν ήταν δυνατή η εκτύπωση της σελίδας.';
+  @override
+  String get convertReasonOther => 'Κάτι πήγε στραβά με αυτό το αρχείο.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Διακοπή';
+  @override
+  String get convertStopping => 'Γίνεται διακοπή…';
+  @override
+  String get convertPaused => 'Σε παύση όσο η εφαρμογή είναι στο παρασκήνιο';
+  @override
+  String get convertPreparing => 'Προετοιμασία…';
+  @override
+  String get convertBusy => 'Μια άλλη μετατροπή βρίσκεται ήδη σε εξέλιξη.';
+  @override
+  String get convertReportDone => 'Η μετατροπή ολοκληρώθηκε';
+  @override
+  String get convertReportProblems => 'Ορισμένα αρχεία δεν μετατράπηκαν';
+  @override
+  String get convertReportStopped => 'Η μετατροπή διακόπηκε';
+  @override
+  String get convertReportNone => 'Δεν μετατράπηκε τίποτα';
+  @override
+  String convertReportConverted(int n) => 'Μετατράπηκαν: $n';
+  @override
+  String convertReportIn(String place) => 'Σε $place';
+  @override
+  String convertReportFailed(int n) => 'Δεν μετατράπηκαν: $n';
+  @override
+  String convertReportNotReached(int n) => 'Δεν επεξεργάστηκαν: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Ο δίσκος είναι γεμάτος, επομένως τα υπόλοιπα δεν μετατράπηκαν.';
+  @override
+  String get convertReportNoEngine =>
+      'Ο εκτυπωτής PDF δεν υπάρχει πια, επομένως τα υπόλοιπα δεν μετατράπηκαν.';
+  @override
+  String get convertClose => 'Κλείσιμο';
+  @override
+  String get convertNeedsLibrary =>
+      'Ανοίξτε μια βιβλιοθήκη για να μετατρέψετε αρχεία.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Η μετατροπή απέτυχε: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Μετατροπή…';
+  @override
+  String get convertLibraryCommand => 'Μετατροπή βιβλιοθήκης…';
+  @override
+  String get convertBookCommand => 'Μετατροπή βιβλίου…';
+  @override
+  String get convertPageCommand => 'Μετατροπή ιστοσελίδας…';
 }

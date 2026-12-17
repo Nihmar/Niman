@@ -1,40 +1,18 @@
-/// Where an export goes once it is made (#24, split out of
-/// `shell_export_flow.dart`): the file written, and the banner that says
-/// where it landed.
+/// Where an export goes once it is made (#24): the file written, and the
+/// banner that says where it landed.
 library;
 
 import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/convert/note_file_builder.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/ui/export_destination.dart';
-import 'package:niman/src/ui/export_zip_name.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
-import 'package:niman/src/ui/note_export_builder.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
-
-/// Where a folder's export is written, and where it ends up: a file of
-/// the library is written under a hidden name first.
-final class TreeExportTarget {
-  const new _(this.path, {this.folder, this.stem, this.extension});
-
-  /// Where the export writes: the file itself outside the app, a hidden
-  /// staging file beside its place in the library.
-  final String path;
-
-  /// The library-relative folder the file is published in ('' is the top);
-  /// null outside the app.
-  final String? folder;
-
-  /// The name the file has in the library, without its extension.
-  final String? stem;
-
-  /// The extension of the file in the library, dot included.
-  final String? extension;
-}
 
 /// Where an export landed: `place` says it, `path` is its absolute path when
 /// `place` is not it, and `folder` is the library-relative folder it is in
@@ -102,7 +80,7 @@ final class ExportDelivery {
   /// went.
   Future<void> deliverNote(
     BuildContext context,
-    BuiltNoteExport built,
+    ConvertBuilt built,
     ExportDestination destination, {
     required String root,
     String? initialDirectory,
@@ -117,7 +95,7 @@ final class ExportDelivery {
 
   Future<void> _writeIntoLibrary(
     BuildContext context,
-    BuiltNoteExport built,
+    ConvertBuilt built,
     String folder,
     String root,
   ) async {
@@ -153,100 +131,12 @@ final class ExportDelivery {
     );
   }
 
-  /// Settles where a folder's export — [name], as a file of [extension]
-  /// (`zip` or `epub`) — is written for [destination]; null when the
-  /// user dismisses the system's folder picker.
-  ///
-  /// Outside the app the picker chooses the folder, opening at
-  /// [initialDirectory], and the file is `name (2).zip` where one is
-  /// already there. Into the library the export is written under a hidden
-  /// name in the library's folder — which a folder exported into itself
-  /// does not zip, as it walks nothing hidden — and [publishTree] gives it
-  /// its own name when the work is done.
-  Future<TreeExportTarget?> treeTarget(
-    ExportDestination destination, {
-    required String name,
-    required String extension,
-    required String root,
-    String? initialDirectory,
-  }) async {
-    switch (destination) {
-      case ExportOutside():
-        final folder = await pickExportFolder(
-          dialogTitle: AppStrings.exportTitle,
-          initialDirectory: initialDirectory,
-        );
-        if (folder == null) return null;
-        // An existing file is never overwritten silently: a second export
-        // of the same folder writes `name (2).zip` (L6).
-        return TreeExportTarget._(await freeZipPath(folder, name, extension));
-      case ExportIntoLibrary(:final folder):
-        final directory = folder.isEmpty ? root : p.join(root, folder);
-        final wanted = zipFileName(name, extension);
-        final staging = atomicTempPath(
-          File(p.join(directory, wanted)),
-          DateTime.now().microsecondsSinceEpoch,
-        );
-        return TreeExportTarget._(
-          staging.path,
-          folder: folder,
-          stem: p.basenameWithoutExtension(wanted),
-          extension: p.extension(wanted),
-        );
-    }
-  }
-
-  /// Publishes a folder's export written at [target] and answers where it
-  /// landed. Outside the app it is already where it goes; in the library
-  /// the staged file is given a name no file there holds ([uniqueFileName]:
-  /// `Docs_1.zip`) under [root] — and when that fails nothing is left
-  /// behind, the error rethrown. Either way, a file in the library open now
-  /// is told to its index.
-  Future<ExportLanding> publishTree(
-    TreeExportTarget target, {
-    required String root,
-  }) async {
-    final folder = target.folder;
-    if (folder == null) {
-      // The system's picker may have chosen a folder of the library.
-      await _indexIfInLibrary(target.path);
-      return (place: target.path, path: null, folder: null, root: null);
-    }
-    final directory = folder.isEmpty ? root : p.join(root, folder);
-    try {
-      final name = await uniqueFileName(
-        Directory(directory),
-        target.stem!,
-        target.extension!,
-      );
-      await File(target.path).rename(p.join(directory, name));
-      await _indexIfInLibrary(p.join(directory, name));
-      return (
-        place: folder.isEmpty ? name : '$folder/$name',
-        path: p.join(directory, name),
-        folder: folder,
-        root: root,
-      );
-    } on Object {
-      await _discard(target.path);
-      rethrow;
-    }
-  }
-
-  Future<void> _discard(String path) async {
-    try {
-      await File(path).delete();
-    } on FileSystemException {
-      // Already gone, or held: the failure is what the user is told.
-    }
-  }
-
   /// Saves the note [built] where the user picks — the save dialog, opening
   /// at [initialDirectory] — and says where it landed. A dismissed dialog
   /// says nothing; a failed write says so.
   Future<void> saveNote(
     BuildContext context,
-    BuiltNoteExport built, {
+    ConvertBuilt built, {
     String? initialDirectory,
   }) async {
     final payload = built.payload;

@@ -855,6 +855,22 @@ void main() {
       },
     );
 
+    test(
+      'the check boxes of the list are a device key, off by default (#1549)',
+      () {
+        expect(LibraryConfig.defaults.treeBoxes, isFalse);
+        expect(LibraryConfig.deviceKeys, contains('treeBoxes'));
+        final on = LibraryConfig.defaults.copyWith(treeBoxes: true);
+        expect(on.deviceJsonMap()['treeBoxes'], isTrue);
+        expect(on.libraryJsonMap().containsKey('treeBoxes'), isFalse);
+        expect(LibraryConfig.fromJsonMap(on.toJsonMap()), on);
+        expect(
+          LibraryConfig.fromJsonMap(const {'treeBoxes': 1}).treeBoxes,
+          isFalse,
+        );
+      },
+    );
+
     test('smart typography is a library setting, off by default (#1469)', () {
       expect(LibraryConfig.defaults.smartTypography, isFalse);
       expect(LibraryConfig.deviceKeys, isNot(contains('smartTypography')));

@@ -185,7 +185,7 @@ final class ShellOutsideRoutes {
     featuresIntro.requested();
     if (!context.mounted) return;
     // The library the books are converted into is the open one.
-    final session = imports.epubConvert.session;
+    final session = imports.controller;
     final root = session.root;
     if (root != null && p.isWithin(root, book.path)) {
       openNote(relPath(book.path, root));
@@ -208,9 +208,9 @@ final class ShellOutsideRoutes {
           : (path) {
               if (!context.mounted) return;
               unawaited(
-                imports.epubConvert.run(
+                imports.convert.convertFiles(
                   context,
-                  path,
+                  [path],
                   name: book.name,
                   consume: book.consume,
                 ),

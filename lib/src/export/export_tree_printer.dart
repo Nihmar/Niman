@@ -1,14 +1,14 @@
 /// The PDF glue of a folder export (#63), split from the isolate's
-/// orchestration: one page printed by the machine's engine and added to the
-/// zip.
+/// orchestration: one page printed by the machine's engine, for the zip's
+/// entry or for a loose file.
 library;
 
 import 'dart:io';
 import 'dart:isolate';
 
-import 'package:archive/archive_io.dart';
 import 'package:niman/src/core/process_run.dart';
 import 'package:niman/src/export/pdf_printer.dart';
+import 'package:niman/src/export/pdf_webview.dart';
 import 'package:path/path.dart' as p;
 
 /// A page the export's isolate asks the UI isolate to print with the
@@ -39,6 +39,13 @@ final class TreeExportPrint {
 
   /// Where the outcome goes back to.
   final SendPort reply;
+
+  /// Prints the page with the system WebView, on the isolate that calls
+  /// this, and sends the outcome back: what the UI isolate does with the
+  /// request, for every export that relays its prints.
+  Future<void> serve() => const WebViewPdfPrinter()
+      .print(htmlPath, pdfPath, paper: paper)
+      .then(reply.send);
 }
 
 /// Prints by asking the UI isolate to, over [_parent] ([TreeExportPrint]).
@@ -80,8 +87,8 @@ final class TreeExportNoEngine implements Exception {
 
 /// One page at a time, through the machine's printer.
 abstract final class ExportTreePrinter {
-  /// Prints [page] on [paper] with the machine's printer and adds the PDF
-  /// to [encoder] as `<stem>.pdf`.
+  /// Prints [page] on [paper] with the machine's printer into [scratch], and
+  /// answers the path of the PDF it wrote there, named [label] when it fails.
   ///
   /// [engine] is the desktop browser (Edge, Chromium); null where the
   /// system WebView prints (Android, a Mac's WebKit). It is the caller's
@@ -90,21 +97,23 @@ abstract final class ExportTreePrinter {
   /// [parent] ([TreeExportPrint]). [runner] runs the engine's
   /// process: null runs the real one, and a test hands in a top-level
   /// function of its own — a closure cannot cross the isolate boundary.
-  static Future<void> printInto(
-    ZipFileEncoder encoder,
+  ///
+  /// The scratch is reused for every page: the PDF it holds is the last
+  /// one's until the next call, which is the caller's to copy or add.
+  static Future<String> printTo(
     Directory scratch,
     String? engine,
     ProcessRunner? runner,
     String page,
-    String stem, {
+    String label, {
     required SendPort parent,
     PdfPaper paper = PdfPaper.a4,
   }) async {
     final htmlPath = p.join(scratch.path, 'page.html');
     final pdfPath = p.join(scratch.path, 'page.pdf');
     File(htmlPath).writeAsStringSync(page);
-    // The scratch is reused for every note: a PDF left by the last one must
-    // not pass for this one's, should the printer answer without writing.
+    // A PDF left by the last page must not pass for this one's, should the
+    // printer answer without writing.
     try {
       File(pdfPath).deleteSync();
     } on FileSystemException {
@@ -116,11 +125,16 @@ abstract final class ExportTreePrinter {
     final outcome = await printer.print(htmlPath, pdfPath, paper: paper);
     switch (outcome) {
       case PdfPrinted():
-        await encoder.addFile(File(pdfPath), '$stem.pdf');
+        // Opened here, before the caller reads it: a PDF that is not there
+        // is this page's failure, not a half entry in a zip.
+        if (await File(pdfPath).length() == 0) {
+          throw StateError('printing "$label": the PDF is empty');
+        }
+        return pdfPath;
       case PdfNoEngine():
         throw const TreeExportNoEngine();
       case PdfFailed(:final message):
-        throw StateError('printing "$stem": $message');
+        throw StateError('printing "$label": $message');
     }
   }
 }

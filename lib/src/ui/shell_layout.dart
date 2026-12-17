@@ -11,6 +11,7 @@
 /// in one place instead of spread over three hundred lines of builder.
 library;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/marquee_text.dart';
@@ -54,6 +55,8 @@ final class ShellLayoutProps {
     required this.onLeaveHiddenTab,
     required this.backStepAvailable,
     required this.onBackStep,
+    required this.selecting,
+    required this.onLeaveSelection,
     required this.onSwitchLibrary,
     required this.onNewItem,
     required this.buildWideSlots,
@@ -162,6 +165,13 @@ final class ShellLayoutProps {
 
   /// Takes that step: up one folder in the grid.
   final VoidCallback onBackStep;
+
+  /// Whether the Files pane's touch selection is on (#1549): Back leaves it
+  /// before it does anything else.
+  final ValueListenable<bool> selecting;
+
+  /// Ends the selection.
+  final VoidCallback onLeaveSelection;
 
   /// The rail's library button (#170): the library window (#203).
   final VoidCallback onSwitchLibrary;
@@ -272,21 +282,32 @@ final class NarrowShellLayout extends StatelessWidget {
     // claim: a field keeps the software keyboard (T-PP-10).
     return CallbackShortcuts(
       bindings: props.shortcutBindings,
-      child: PopScope(
-        canPop: !fullNote && !props.hiddenTab && !props.backStepAvailable,
-        onPopInvokedWithResult: (didPop, _) {
-          if (didPop) return;
-          if (fullNote) {
-            if (props.noteTakesBack?.call() ?? false) return;
-            props.onCloseFullScreenNote();
-          } else if (props.tabTakesBack?.call() ?? false) {
-            return;
-          } else if (props.hiddenTab) {
-            props.onLeaveHiddenTab();
-          } else if (props.backStepAvailable) {
-            props.onBackStep();
-          }
-        },
+      child: ValueListenableBuilder<bool>(
+        valueListenable: props.selecting,
+        // Back leaves the selection first (#1549), before anything else.
+        builder: (context, selecting, child) => PopScope(
+          canPop:
+              !selecting &&
+              !fullNote &&
+              !props.hiddenTab &&
+              !props.backStepAvailable,
+          onPopInvokedWithResult: (didPop, _) {
+            if (didPop) return;
+            if (selecting) {
+              props.onLeaveSelection();
+            } else if (fullNote) {
+              if (props.noteTakesBack?.call() ?? false) return;
+              props.onCloseFullScreenNote();
+            } else if (props.tabTakesBack?.call() ?? false) {
+              return;
+            } else if (props.hiddenTab) {
+              props.onLeaveHiddenTab();
+            } else if (props.backStepAvailable) {
+              props.onBackStep();
+            }
+          },
+          child: child!,
+        ),
         child: PaletteSwipe(
           // Two fingers down open the palette, over the tabs and over an
           // open note alike (#206).
@@ -362,13 +383,23 @@ final class WideShellLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     // A tablet is touch (#849): the system Back steps inside the app as the
     // phone's does, and the palette has its swipe, there being no key.
-    return PopScope(
-      canPop: !props.wideBackAvailable,
-      onPopInvokedWithResult: (didPop, _) {
-        if (didPop || (props.tabTakesBack?.call() ?? false)) return;
-        if (props.noteTakesBack?.call() ?? false) return;
-        props.onWideBack?.call();
-      },
+    return ValueListenableBuilder<bool>(
+      valueListenable: props.selecting,
+      // Back leaves the selection first (#1549), before anything else.
+      builder: (context, selecting, child) => PopScope(
+        canPop: !selecting && !props.wideBackAvailable,
+        onPopInvokedWithResult: (didPop, _) {
+          if (didPop) return;
+          if (selecting) {
+            props.onLeaveSelection();
+          } else if (props.tabTakesBack?.call() ?? false) {
+            return;
+          } else if (!(props.noteTakesBack?.call() ?? false)) {
+            props.onWideBack?.call();
+          }
+        },
+        child: child!,
+      ),
       child: _scaffold(context),
     );
   }

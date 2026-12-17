@@ -2714,13 +2714,9 @@ final class SwedishStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Importerad till $folder (utelämnade filer: $count)';
   @override
-  String get convertAction => 'Konvertera till Markdown…';
-  @override
   String get epubConvertCommand => 'Konvertera EPUB till Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Konvertera en EPUB till Markdown';
-  @override
-  String get convertTitle => 'Konvertera till Markdown';
   @override
   String get epubConvertReading => 'Läser boken…';
   @override
@@ -2734,8 +2730,6 @@ final class SwedishStrings extends Strings {
   String get convertOneNoteDetail => 'Hela boken i en enda anteckning';
   @override
   String get convertInto => 'Till';
-  @override
-  String get convertTarget => 'Konvertera till';
   @override
   String get convertTargetNote => 'Markdown-anteckning';
   @override
@@ -2753,11 +2747,6 @@ final class SwedishStrings extends Strings {
   @override
   String get epubConvertTooLarge =>
       'Den här boken är för stor för att konverteras';
-  @override
-  String get epubConvertFailed => 'Boken kunde inte konverteras';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Öppna ett bibliotek för att konvertera en bok till anteckningar';
   @override
   String get addBookToLibrary => 'Lägg till i biblioteket';
   @override
@@ -2782,17 +2771,12 @@ final class SwedishStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML-filer: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Öppna ett bibliotek för att konvertera en webbsida till en anteckning';
-  @override
   String htmlConvertUnreadable(String name) => '”$name” kunde inte läsas';
   @override
   String get htmlConvertTooLarge =>
       'Den här sidan är för stor för att konverteras';
   @override
   String get htmlConvertCharset => 'Textkodningen för den här sidan stöds inte';
-  @override
-  String get htmlConvertFailed => 'Sidan kunde inte konverteras';
   @override
   String get htmlDropTitle => 'Vad ska göras med den släppta HTML-filen?';
   @override
@@ -2861,8 +2845,6 @@ final class SwedishStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Exporten misslyckades: $error';
   @override
-  String get exportFolderTitle => 'Exportera mapp…';
-  @override
   String get exportSelectionName => 'Markering';
   @override
   String get exportLibraryTitle => 'Exportera bibliotek…';
@@ -2870,10 +2852,6 @@ final class SwedishStrings extends Strings {
   String get exportNoteTitle => 'Exportera anteckning…';
   @override
   String get exportNoteOpenOne => 'Öppna en anteckning för att exportera den';
-  @override
-  String exportFolderHint(String action) =>
-      'Om du vill exportera en mapp öppnar du menyn på dess rad i trädet och '
-      'väljer ”$action”.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -3111,6 +3089,16 @@ final class SwedishStrings extends Strings {
   String get movedMessage => 'Flyttad';
   @override
   String treeMarkedCount(int count) => 'Markerade: $count';
+  @override
+  String get treeBoxesTitle => 'Kryssrutor alltid synliga';
+  @override
+  String get treeBoxesSubtitle =>
+      'En kryssruta i slutet av varje rad i fillistan markerar raden med ett '
+      'klick; att öppna en anteckning behåller markeringarna. Bara på datorn.';
+  @override
+  String get selectRowAction => 'Markera';
+  @override
+  String get selectionCloseTooltip => 'Stäng markeringen';
   @override
   String get deletedMessage => 'Togs bort';
   @override
@@ -6753,4 +6741,117 @@ final class SwedishStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Gratis polsk litteratur och skolläsning';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Format';
+  @override
+  String get convertHow => 'Hur';
+  @override
+  String get convertWhere => 'Var';
+  @override
+  String get convertHowBooks => 'Hur, för böckerna';
+  @override
+  String get convertHowFile => 'En fil per anteckning';
+  @override
+  String get convertHowFileDetail => 'Undermappar behålls som de är';
+  @override
+  String get convertHowBook => 'En bok';
+  @override
+  String get convertHowBookDetail => 'Varje anteckning är ett kapitel';
+  @override
+  String get convertHowZip => 'Allt i en zip-fil';
+  @override
+  String get convertHowZipDetail => 'En fil att skicka';
+  @override
+  String get convertPerChapterBooks => 'En mapp för varje bok';
+  @override
+  String get convertWhereOutsideFiles => 'I en ny mapp, på en plats du väljer';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Bara anteckningarnas filer; böcker och sidor blir anteckningar i '
+      'biblioteket';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'I $folder · tryck för att ändra';
+  @override
+  String get convertWhereBeside => 'Bredvid originalen';
+  @override
+  String get convertWhereBesideDetail => 'Varje resultat intill sin fil';
+  @override
+  String convertLeftOut(String names) =>
+      'Inget att konvertera, utelämnat: $names';
+  @override
+  String convertKindNotes(int n) => 'Anteckningar: $n';
+  @override
+  String convertKindBooks(int n) => 'Böcker: $n';
+  @override
+  String convertKindPages(int n) => 'Webbsidor: $n';
+  @override
+  String get convertOriginalsStay => 'Originalen ligger kvar där de är.';
+  @override
+  String get convertCounting => 'Räknar anteckningarna…';
+  @override
+  String get convertNoNotes => 'Det finns ingen anteckning att konvertera här.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Filen kunde inte läsas.';
+  @override
+  String get convertReasonPrint => 'Sidan kunde inte skrivas ut.';
+  @override
+  String get convertReasonOther => 'Något gick fel med den här filen.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Stoppa';
+  @override
+  String get convertStopping => 'Stoppar…';
+  @override
+  String get convertPaused => 'Pausad medan appen är i bakgrunden';
+  @override
+  String get convertPreparing => 'Förbereder…';
+  @override
+  String get convertBusy => 'En annan konvertering pågår redan.';
+  @override
+  String get convertReportDone => 'Konverteringen är klar';
+  @override
+  String get convertReportProblems => 'Vissa filer konverterades inte';
+  @override
+  String get convertReportStopped => 'Konverteringen stoppades';
+  @override
+  String get convertReportNone => 'Inget konverterades';
+  @override
+  String convertReportConverted(int n) => 'Konverterade: $n';
+  @override
+  String convertReportIn(String place) => 'I $place';
+  @override
+  String convertReportFailed(int n) => 'Inte konverterade: $n';
+  @override
+  String convertReportNotReached(int n) => 'Ej påbörjade: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Disken är full, så resten konverterades inte.';
+  @override
+  String get convertReportNoEngine =>
+      'PDF-skrivaren är borta, så resten konverterades inte.';
+  @override
+  String get convertClose => 'Stäng';
+  @override
+  String get convertNeedsLibrary =>
+      'Öppna ett bibliotek för att konvertera filer.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Konverteringen misslyckades: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Konvertera…';
+  @override
+  String get convertLibraryCommand => 'Konvertera bibliotek…';
+  @override
+  String get convertBookCommand => 'Konvertera en bok…';
+  @override
+  String get convertPageCommand => 'Konvertera en webbsida…';
 }

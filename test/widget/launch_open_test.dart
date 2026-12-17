@@ -13,6 +13,7 @@ import 'package:niman/src/core/launch_args.dart';
 import 'package:niman/src/core/launch_requests.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
+import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/reading/outside_books.dart';
 import 'package:niman/src/todo/todo_source.dart';
@@ -128,9 +129,9 @@ void main() {
   });
 
   group('a book (#281)', () {
-    final dialog = find.byKey(const Key('epub-convert-dialog'));
+    final dialog = find.byKey(const Key('convert-dialog'));
     final reading = find.byKey(const Key('outside-book-bar'));
-    final needsLibrary = find.text(AppStrings.epubConvertNeedsLibrary);
+    final needsLibrary = find.text(AppStrings.convertNeedsLibrary);
     final addToLibrary = find.byKey(const Key('outside-book-add'));
 
     late Directory dir;
@@ -168,6 +169,8 @@ void main() {
         ProviderScope(
           overrides: [
             librarySessionProvider.overrideWithValue(controller),
+            // The machine's search for a print engine is real I/O.
+            pdfEngineProvider.overrideWith((ref) => null),
             todoSourceFactoryProvider.overrideWithValue(
               (_) => FakeTodoSource(),
             ),
@@ -187,7 +190,7 @@ void main() {
       await real(
         tester,
         until: () {
-          final start = find.byKey(const Key('epub-convert-start'));
+          final start = find.byKey(const Key('convert-start'));
           return start.evaluate().isNotEmpty &&
               tester.widget<FilledButton>(start).onPressed != null;
         },
@@ -426,6 +429,8 @@ void main() {
         ProviderScope(
           overrides: [
             librarySessionProvider.overrideWithValue(controller),
+            // The machine's search for a print engine is real I/O.
+            pdfEngineProvider.overrideWith((ref) => null),
             todoSourceFactoryProvider.overrideWithValue(
               (_) => FakeTodoSource(),
             ),
@@ -439,7 +444,7 @@ void main() {
       await settle(tester);
     }
 
-    final dialog = find.byKey(const Key('epub-convert-dialog'));
+    final dialog = find.byKey(const Key('convert-dialog'));
 
     testWidgets('with no library, a later launch’s comic is read on its '
         'own, with nothing to convert it into or add it to', (tester) async {

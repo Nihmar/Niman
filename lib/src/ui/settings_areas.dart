@@ -300,7 +300,7 @@ List<SettingsArea> settingsAreas({
       title: AppStrings.settingsSectionExport,
       build: (highlight) => SettingsExportScreen(
         controller: controller,
-        exports: host.exports,
+        convert: host.convert,
         highlight: highlight,
       ),
     ),
