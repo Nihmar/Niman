@@ -36,6 +36,7 @@ List<Widget> readSlivers({
       sliver: entries.hosts.isEmpty
           ? SliverMarkdownBlocks(
               heights: heights,
+              reading: true,
               delegate: SliverChildBuilderDelegate(
                 (context, index) => blockAt(context, index, width),
                 childCount: heights.length,

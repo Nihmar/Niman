@@ -9273,6 +9273,31 @@ line the reader was looking at stays put. This is what today's `ScrollMap`
 does *between two widgets*; inside one widget it is simply the layout's own
 invariant.
 
+**Built for estimates too, 2026-12-17.** Until then the sliver left the scroll
+offset alone when a block above the viewport was measured: "content moves by a
+few pixels", it said, and a moving offset was held to be worse. The few pixels
+were a page. A book opened in its middle has nothing measured above it, its
+paragraphs are one source line each — estimated at one row, drawn at ten or
+twenty, more on a phone — and every step back measured one and pushed the text
+down by the difference: the page was another at each step of the finger.
+
+`RenderSliverMarkdownBlocks` now *holds* a block: of the ones the last layout
+placed, the one at the viewport's top. It measures the cache area's blocks from
+it upwards, and returns what they moved it by as the sliver's
+`scrollOffsetCorrection`, within the layout, which Flutter's own list does as
+well. A drag goes on from the corrected offset and a fling goes on at its
+speed, so nothing jumps under a finger; what changes is the number. No more
+blocks are laid out than before: the cache area's, by their real heights.
+
+- **Reading or writing.** A block cut by the viewport's top that changes height
+  grows upwards in the read view (a picture that comes in late, out of the way
+  of the text under it), and downwards in the source view, where the caret may
+  be in it.
+- **A jump** to a place no frame has reached holds the place it asked for, by
+  the block's top.
+- **Side-by-side `columns`** have one offset between them:
+  [note-columns.md](note-columns.md), "Live: side by side, and editable".
+
 ### 8.4.4 Sliver, or custom `RenderSliver`?
 
 Two options, to be decided by measurement:
@@ -9480,9 +9505,9 @@ thirty-word paragraphs the first pass lands *off screen* and the third moves
 nothing, and the widget test that asserts the landing fails with the loop
 disabled. `NoteView` calls it for the read mode and keeps the fraction path for
 the legacy preview, which dies in phase 5. What a jump cannot fix is the map's
-own nature: into a region no frame has visited, the reader lands on the estimate
-and stays there, and the alternative — a scroll offset that moves under a finger
-already on the screen — is worse (§8.4.3).
+own nature: into a region no frame has visited, the reader lands on the estimate.
+(From 2026-12-17 the block landed on stays at the top while the ones around it
+are measured: §8.4.3.)
 
 **What the sliver makes visible, and does not fix.** A jump *offset* is now as
 good as the map: into a region no frame has visited it lands where the estimates

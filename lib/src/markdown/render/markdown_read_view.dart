@@ -276,9 +276,8 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
   /// or thirty visual ones). The height map knows where every block starts, so
   /// the line resolves to a block and the block to its offset. What that offset
   /// is worth is the map's business: exact where a frame has drawn, estimated
-  /// where none has, and a jump into unvisited territory lands on the estimate
-  /// and leaves the reader there (the alternative — moving under a finger
-  /// already on the screen — is worse, §8.4.3).
+  /// where none has. The block landed on stays at the top while the ones
+  /// around it are measured (§8.4.3).
   ///
   /// Does nothing without a controller, or for a line past the last block.
   void jumpToLine(int line) {

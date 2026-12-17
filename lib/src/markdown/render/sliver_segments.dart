@@ -13,6 +13,7 @@ library;
 
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show precisionErrorTolerance;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/markdown/render/block_heights.dart';
@@ -120,17 +121,81 @@ final class RenderSliverSegments extends RenderSliver
       ? heights.totalExtent
       : heights.offsetOf(_starts[index]);
 
+  /// The map, and its generation, [_offsets] were read from.
+  BlockHeights? _placedBy;
+  int _placedGeneration = 0;
+
+  /// How far the child at the viewport's top, or the first under it, starts
+  /// from where the last layout placed it: an estimate above it worked out
+  /// since. Zero when the note's blocks are no longer the same.
+  double _movedSince(List<RenderSliver> children) {
+    final viewTop = constraints.scrollOffset;
+    if (viewTop <= 0 ||
+        _placedBy != heights ||
+        _placedGeneration != heights.generation) {
+      return 0;
+    }
+    for (final (at, child) in children.indexed) {
+      final offset = _offsets[child];
+      final geometry = child.geometry;
+      if (offset == null || geometry == null) continue;
+      if (offset + geometry.scrollExtent > viewTop) {
+        return _startOf(at) - offset;
+      }
+    }
+    return 0;
+  }
+
+  /// Asks for the scroll offset to be moved by [correction], every child of
+  /// [children] laid out so far, or before it, placed where the map now has
+  /// it: the layout that follows starts from there.
+  void _correct(
+    double correction,
+    List<RenderSliver> children,
+    List<RenderSliver> before,
+  ) {
+    final placed = Set<RenderSliver>.identity()
+      ..addAll(before)
+      ..addAll(_laidOut);
+    _laidOut.clear();
+    _offsets.clear();
+    for (final (at, child) in children.indexed) {
+      if (!placed.contains(child)) continue;
+      _laidOut.add(child);
+      _offsets[child] = _startOf(at);
+    }
+    _placed();
+    geometry = SliverGeometry(scrollOffsetCorrection: correction);
+  }
+
+  void _placed() {
+    _placedBy = heights;
+    _placedGeneration = heights.generation;
+  }
+
   @override
   void performLayout() {
     final constraints = this.constraints;
     final before = List<RenderSliver>.of(_laidOut);
-    _laidOut.clear();
-    _offsets.clear();
     final children = <RenderSliver>[];
     for (var child = firstChild; child != null; child = childAfter(child)) {
       children.add(child);
     }
     assert(children.length == _starts.length, 'a start for every child');
+    final moved = _movedSince(children);
+    if (moved.abs() > precisionErrorTolerance) {
+      _correct(
+        math.max(
+          moved,
+          -(constraints.scrollOffset + constraints.precedingScrollExtent),
+        ),
+        children,
+        before,
+      );
+      return;
+    }
+    _laidOut.clear();
+    _offsets.clear();
     final from = constraints.scrollOffset + constraints.cacheOrigin;
     final to = from + constraints.remainingCacheExtent;
     // The first child that ends past the cache area's top.
@@ -181,7 +246,8 @@ final class RenderSliverSegments extends RenderSliver
       final geometry = child.geometry!;
       final correction = geometry.scrollOffsetCorrection;
       if (correction != null) {
-        this.geometry = SliverGeometry(scrollOffsetCorrection: correction);
+        _laidOut.add(child);
+        _correct(correction, children, before);
         return;
       }
       final paintOffset = above + geometry.paintOrigin;
@@ -210,6 +276,7 @@ final class RenderSliverSegments extends RenderSliver
         parentUsesSize: true,
       );
     }
+    _placed();
     final total = heights.totalExtent;
     final paintExtent = math.min(
       calculatePaintOffset(constraints, from: 0, to: total),

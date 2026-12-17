@@ -5,6 +5,7 @@
 // rendering.
 import 'dart:async';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -26,6 +27,7 @@ import 'package:niman/src/preview/math_widget.dart';
 
 import '../../tool/spec_suite.dart';
 import '../fakes/item_mark_finder.dart';
+import '../fakes/text_tops.dart';
 
 /// A cache that renders in-line, as the preview's own tests do.
 MathCache _syncCache() => MathCache(
@@ -583,6 +585,85 @@ void main() {
       tester.getTopLeft(blocks.at(1)).dy,
       greaterThanOrEqualTo(tester.getTopLeft(blocks.at(0)).dy + first.height),
     );
+  });
+
+  group('going back over blocks no frame has drawn', () {
+    final marks = RegExp(r'B\d+\.');
+
+    /// A note of blocks taller than their estimates (prose of one line that
+    /// wraps) and shorter (a formula of one row written on three lines).
+    String mixed(int blocks) => [
+      for (var at = 0; at < blocks; at++)
+        switch (at % 4) {
+          0 => '## B$at. A heading',
+          1 => 'B$at. ${List.filled(20 + at * 13 % 150, 'prose').join(' ')}',
+          2 => '\$\$\nx\n\$\$\n\nB$at. After a formula',
+          _ => '- B$at. ${List.filled(at % 50, 'item').join(' ')}',
+        },
+    ].join('\n\n');
+
+    Future<void> wheel(WidgetTester tester, double by) async {
+      tester.binding.handlePointerEvent(
+        PointerScrollEvent(
+          position: const Offset(400, 300),
+          scrollDelta: Offset(0, by),
+        ),
+      );
+      await tester.pump();
+    }
+
+    testWidgets('the text moves by the scroll, up to the top of the note', (
+      tester,
+    ) async {
+      final controller = ScrollController();
+      addTearDown(controller.dispose);
+      final note = mixed(240);
+      final state = await _pump(tester, note, controller: controller);
+      state.jumpToLine('\n'.allMatches(note).length ~/ 2);
+      await tester.pumpAndSettle();
+      var steps = 0;
+      while (controller.offset > 0) {
+        final before = textTops(tester, marks);
+        await wheel(tester, -120);
+        final after = textTops(tester, marks);
+        // A note drawn shorter than estimated ends sooner: the last step is
+        // what is left of it.
+        if (controller.offset == 0) break;
+        expectMovedBy(before, after, 120, reason: 'step ${steps++}');
+        await tester.pumpAndSettle();
+        expectMovedBy(after, textTops(tester, marks), 0, reason: 'at rest');
+      }
+      expect(steps, greaterThan(50));
+      await wheel(tester, -240);
+      await tester.pumpAndSettle();
+      expect(controller.offset, 0);
+      expect(textTops(tester, marks).keys.first, 'B0.');
+      expect(
+        tester.getTopLeft(find.textContaining('B0.', findRichText: true)).dy,
+        lessThan(40),
+        reason: 'the top of the note is its top: no room left over it',
+      );
+    });
+
+    testWidgets('a page at a time, the line at the top goes to the bottom', (
+      tester,
+    ) async {
+      final controller = ScrollController();
+      addTearDown(controller.dispose);
+      final state = await _pump(tester, mixed(240), controller: controller);
+      state.jumpToLine(600);
+      await tester.pumpAndSettle();
+      final page = controller.position.viewportDimension - 40;
+      for (var at = 0; at < 8; at++) {
+        final before = textTops(tester, marks);
+        await wheel(tester, -page);
+        final after = textTops(tester, marks);
+        final still = before.keys.where(after.containsKey);
+        for (final name in still) {
+          expect(after[name]! - before[name]!, closeTo(page, 0.5));
+        }
+      }
+    });
   });
 
   testWidgets('what a frame laid out is remembered', (tester) async {
