@@ -594,6 +594,20 @@ final class HungarianStrings extends Strings {
       'eltávolított bekezdések.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Vissza az olvasáshoz. A módosításaid piszkozatként megmaradnak ezen az '
+      'eszközön.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Nézd át a módosításokat, aztán mentsd őket a könyvbe';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Kilépés a szerkesztőből. Ha vannak módosítások, te döntöd el, mi legyen '
+      'velük.';
+
+  @override
   String get epubLockBytes => 'a szövege nem írható vissza bájtról bájtra';
 
   @override

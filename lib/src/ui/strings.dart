@@ -391,6 +391,9 @@ final class AppStrings {
   static String get epubEditPreviousChange => _s.epubEditPreviousChange;
   static String get epubEditNextChange => _s.epubEditNextChange;
   static String get epubEditNoChangeToShow => _s.epubEditNoChangeToShow;
+  static String get epubEditReadTooltip => _s.epubEditReadTooltip;
+  static String get epubEditSaveTooltip => _s.epubEditSaveTooltip;
+  static String get epubEditCancelTooltip => _s.epubEditCancelTooltip;
   static String get epubLockBytes => _s.epubLockBytes;
   static String get epubLockNotXml => _s.epubLockNotXml;
   static String get epubLockNoBody => _s.epubLockNoBody;

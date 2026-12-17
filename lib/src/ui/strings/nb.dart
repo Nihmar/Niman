@@ -595,6 +595,20 @@ final class NorwegianStrings extends Strings {
       'du fjernet.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Tilbake til lesing. Endringene dine blir liggende som en kladd på denne '
+      'enheten.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Gå gjennom endringene, og lagre dem så i boken';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Forlat redigeringen. Hvis det er endringer, velger du hva som skjer med '
+      'dem.';
+
+  @override
   String get epubLockBytes => 'teksten kan ikke skrives tilbake byte for byte';
 
   @override

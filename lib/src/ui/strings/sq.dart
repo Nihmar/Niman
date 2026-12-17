@@ -600,6 +600,18 @@ final class AlbanianStrings extends Strings {
       'paragrafë që keni hequr.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Kthehu te leximi. Ndryshimet tuaja mbeten si skicë në këtë pajisje.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Shqyrtoni ndryshimet, pastaj ruajini në libër';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Dil nga redaktori. Nëse ka ndryshime, ju zgjidhni çfarë bëhet me to.';
+
+  @override
   String get epubLockBytes =>
       'teksti i tij nuk mund të shkruhet përsëri bajt pas bajti';
 

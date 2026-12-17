@@ -587,6 +587,18 @@ final class HindiStrings extends Strings {
       'पाठ में दिखाने को कुछ नहीं है: बाकी बदलाव आपके हटाए हुए अनुच्छेद हैं।';
 
   @override
+  String get epubEditReadTooltip =>
+      'पढ़ने पर लौटें। आपके बदलाव इस डिवाइस पर ड्राफ़्ट के रूप में रहेंगे।';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'बदलावों की समीक्षा करें, फिर उन्हें किताब में सहेजें';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'संपादक से बाहर निकलें। बदलाव होने पर आप तय करते हैं कि उनका क्या होगा।';
+
+  @override
   String get epubLockBytes => 'इसका पाठ बाइट-दर-बाइट वापस नहीं लिखा जा सकता';
 
   @override

@@ -603,6 +603,18 @@ final class CzechStrings extends Strings {
       'odstranili.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Zpět ke čtení. Vaše změny zůstanou jako koncept v tomto zařízení.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Zkontrolujte změny a poté je uložte do knihy';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Opustit editor. Pokud jsou tu změny, sami rozhodnete, co s nimi bude.';
+
+  @override
   String get epubLockBytes => 'jeho text nelze zapsat zpět bajt po bajtu';
 
   @override

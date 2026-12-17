@@ -595,6 +595,20 @@ final class DanishStrings extends Strings {
       'har fjernet.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Tilbage til læsning. Dine ændringer bliver som en kladde på denne '
+      'enhed.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Gennemse ændringerne, og gem dem så i bogen';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Forlad editoren. Hvis der er ændringer, vælger du, hvad der sker med '
+      'dem.';
+
+  @override
   String get epubLockBytes =>
       'dens tekst kan ikke skrives tilbage byte for byte';
 

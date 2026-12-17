@@ -620,6 +620,20 @@ final class FrenchStrings extends Strings {
       'paragraphes que vous avez supprimés.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Retour à la lecture. Vos modifications restent en brouillon sur cet '
+      'appareil.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Relire les modifications, puis les enregistrer dans le livre';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Quitter l’éditeur. S’il y a des modifications, vous choisissez ce '
+      'qu’elles deviennent.';
+
+  @override
   String get epubLockBytes =>
       'son texte ne peut pas être réécrit octet par octet';
 

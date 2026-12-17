@@ -618,6 +618,18 @@ final class SlovenianStrings extends Strings {
       'jih odstranili.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Nazaj na branje. Vaše spremembe ostanejo kot osnutek v tej napravi.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Preglejte spremembe, nato jih shranite v knjigo';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Zapusti urejevalnik. Če so spremembe, izberete, kaj se z njimi zgodi.';
+
+  @override
   String get epubLockBytes =>
       'njegovega besedila ni mogoče zapisati nazaj bajt za bajtom';
 

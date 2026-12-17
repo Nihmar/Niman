@@ -605,6 +605,19 @@ final class GalicianStrings extends Strings {
       'que quitaches.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Volver á lectura. Os teus cambios quedan como borrador neste '
+      'dispositivo.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Revisa os cambios e despois gárdaos no libro';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Saír do editor. Se hai cambios, ti decides que se fai con eles.';
+
+  @override
   String get epubLockBytes =>
       'o seu texto non se pode volver escribir byte a byte';
 

@@ -596,6 +596,19 @@ final class EnglishStrings extends Strings {
       'out.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Back to reading. Your changes stay as a draft on this device.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Review the changes, then save them into the book';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Leave the editor. If there are changes, you choose what becomes of '
+      'them.';
+
+  @override
   String get epubLockBytes => 'its text cannot be written back byte for byte';
 
   @override

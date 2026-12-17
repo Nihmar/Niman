@@ -619,6 +619,20 @@ final class GreekStrings extends Strings {
       'είναι παράγραφοι που αφαιρέσατε.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Επιστροφή στην ανάγνωση. Οι αλλαγές σας μένουν ως πρόχειρο σε αυτή τη '
+      'συσκευή.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Ελέγξτε τις αλλαγές και μετά αποθηκεύστε τις στο βιβλίο';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Έξοδος από τον επεξεργαστή. Αν υπάρχουν αλλαγές, εσείς αποφασίζετε τι '
+      'θα γίνουν.';
+
+  @override
   String get epubLockBytes =>
       'το κείμενό του δεν μπορεί να γραφτεί πίσω byte προς byte';
 

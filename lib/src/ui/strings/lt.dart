@@ -601,6 +601,19 @@ final class LithuanianStrings extends Strings {
       'pašalinote.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Atgal į skaitymą. Jūsų pakeitimai liks juodraščiu šiame įrenginyje.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Peržiūrėkite pakeitimus, tada išsaugokite juos knygoje';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Išeiti iš redaktoriaus. Jei yra pakeitimų, patys pasirenkate, kas su '
+      'jais bus.';
+
+  @override
   String get epubLockBytes =>
       'jos teksto negalima įrašyti atgal baitas į baitą';
 

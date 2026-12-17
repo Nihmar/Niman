@@ -607,6 +607,18 @@ final class BosnianStrings extends Strings {
       'U tekstu nema šta prikazati: preostale izmjene su obrisani odlomci.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Nazad na čitanje. Vaše izmjene ostaju kao nacrt na ovom uređaju.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Pregledajte izmjene, pa ih spremite u knjigu';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Izlaz iz uređivača. Ako ima izmjena, vi birate što će biti s njima.';
+
+  @override
   String get epubLockBytes =>
       'njen tekst se ne može upisati nazad bajt po bajt';
 

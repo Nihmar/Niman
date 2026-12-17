@@ -605,6 +605,20 @@ final class SwedishStrings extends Strings {
       'stycken du tog bort.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Tillbaka till läsning. Dina ändringar finns kvar som ett utkast på den '
+      'här enheten.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Granska ändringarna och spara dem sedan i boken';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Lämna redigeringen. Om det finns ändringar väljer du vad som händer med '
+      'dem.';
+
+  @override
   String get epubLockBytes => 'texten kan inte skrivas tillbaka byte för byte';
 
   @override

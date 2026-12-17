@@ -606,6 +606,19 @@ final class PortugueseStrings extends Strings {
       'foram removidos.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Voltar à leitura. As alterações ficam como rascunho neste dispositivo.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Reveja as alterações e depois guarde-as no livro';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Sair do editor. Se houver alterações, pode escolher o que fazer com '
+      'elas.';
+
+  @override
   String get epubLockBytes => 'o seu texto não pode ser reescrito byte a byte';
 
   @override

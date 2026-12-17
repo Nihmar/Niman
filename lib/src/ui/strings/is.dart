@@ -602,6 +602,19 @@ final class IcelandicStrings extends Strings {
       'sem þú fjarlægðir.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Aftur í lestur. Breytingarnar þínar haldast sem drög á þessu tæki.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Farðu yfir breytingarnar og vistaðu þær svo í bókinni';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Hætta í ritlinum. Ef breytingar eru til staðar velur þú hvað verður um '
+      'þær.';
+
+  @override
   String get epubLockBytes =>
       'ekki er hægt að skrifa texta þess aftur bæti fyrir bæti';
 

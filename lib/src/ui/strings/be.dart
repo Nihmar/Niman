@@ -609,6 +609,19 @@ final class BelarusianStrings extends Strings {
       'У тэксце няма чаго паказаць: засталіся толькі выдаленыя вамі абзацы.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Назад да чытання. Вашы змены застаюцца чарнавіком на гэтай прыладзе.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Праглядзіце змены, потым захавайце іх у кнізе';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Выйсці з рэдактара. Калі ёсць змены, вы самі выбіраеце, што з імі '
+      'рабіць.';
+
+  @override
   String get epubLockBytes => 'яго тэкст нельга запісаць назад байт у байт';
 
   @override

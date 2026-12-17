@@ -609,6 +609,19 @@ final class SpanishStrings extends Strings {
       'párrafos que quitaste.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Volver a la lectura. Tus cambios se quedan como borrador en este '
+      'dispositivo.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Revisa los cambios y luego guárdalos en el libro';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Salir del editor. Si hay cambios, tú decides qué se hace con ellos.';
+
+  @override
   String get epubLockBytes =>
       'su texto no se puede volver a escribir byte a byte';
 

@@ -614,6 +614,19 @@ final class CroatianStrings extends Strings {
       'uklonili.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Natrag na čitanje. Vaše izmjene ostaju kao nacrt na ovom uređaju.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Pregledajte izmjene, pa ih spremite u knjigu';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Izlaz iz uređivača. Ako ima izmjena, vi birate što će se s njima '
+      'dogoditi.';
+
+  @override
   String get epubLockBytes =>
       'njegov se tekst ne može upisati natrag bajt po bajt';
 

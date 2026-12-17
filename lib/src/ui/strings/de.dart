@@ -614,6 +614,19 @@ final class GermanStrings extends Strings {
       'die du entfernt hast.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Zurück zum Lesen. Deine Änderungen bleiben als Entwurf auf diesem '
+      'Gerät.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Änderungen prüfen und dann im Buch speichern';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Editor verlassen. Bei Änderungen entscheidest du, was damit geschieht.';
+
+  @override
   String get epubLockBytes =>
       'sein Text lässt sich nicht Byte für Byte zurückschreiben';
 

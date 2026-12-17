@@ -475,7 +475,6 @@ final class EpubEditorState extends State<EpubEditor> {
       child: LayoutBuilder(
         builder: (context, box) {
           final compact = box.maxWidth < 600;
-          final roomy = box.maxWidth >= EpubEditBar.roomyWidth;
           return Padding(
             padding: EdgeInsets.only(
               bottom: MediaQuery.viewInsetsOf(context).bottom,
@@ -497,7 +496,9 @@ final class EpubEditorState extends State<EpubEditor> {
                           ? () => widget.onSave(context)
                           : null,
                       changes: _changes,
-                      toolbar: compact ? null : _toolbar(false, roomy: roomy),
+                      toolbar: compact
+                          ? null
+                          : ({required roomy}) => _toolbar(false, roomy: roomy),
                     ),
                     EpubEditNoticeLine(notice: _notice),
                     if (editing?.chapter.lock case final lock?)

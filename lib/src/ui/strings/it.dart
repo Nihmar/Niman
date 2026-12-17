@@ -612,6 +612,19 @@ final class ItalianStrings extends Strings {
       'hai tolto.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Torna alla lettura. Le tue modifiche restano come bozza su questo '
+      'dispositivo.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Rivedi le modifiche, poi salvale nel libro';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Esci dall’editor. Se ci sono modifiche, scegli tu che cosa farne.';
+
+  @override
   String get epubLockBytes =>
       'il suo testo non può essere riscritto byte per byte';
 

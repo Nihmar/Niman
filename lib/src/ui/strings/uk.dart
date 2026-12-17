@@ -610,6 +610,18 @@ final class UkrainianStrings extends Strings {
       'У тексті нічого показувати: решта змін — абзаци, які ви видалили.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Назад до читання. Ваші зміни залишаться чернеткою на цьому пристрої.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Перегляньте зміни, а потім збережіть їх у книзі';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Вийти з редактора. Якщо є зміни, ви самі вирішуєте, що з ними буде.';
+
+  @override
   String get epubLockBytes => 'його текст не можна записати назад байт у байт';
 
   @override

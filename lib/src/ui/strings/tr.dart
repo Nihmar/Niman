@@ -583,6 +583,18 @@ final class TurkishStrings extends Strings {
       'paragraflardır.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Okumaya dön. Değişiklikleriniz bu cihazda taslak olarak kalır.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Değişiklikleri gözden geçirin, sonra kitaba kaydedin';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Düzenleyiciden çık. Değişiklik varsa ne yapılacağını siz seçersiniz.';
+
+  @override
   String get epubLockBytes => 'metni bayt bayt geri yazılamaz';
 
   @override

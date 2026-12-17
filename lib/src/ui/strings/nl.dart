@@ -611,6 +611,18 @@ final class DutchStrings extends Strings {
       'alinea’s die je hebt verwijderd.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Terug naar lezen. Je wijzigingen blijven als concept op dit apparaat.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Bekijk de wijzigingen en sla ze daarna op in het boek';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'De editor verlaten. Als er wijzigingen zijn, kies je wat ermee gebeurt.';
+
+  @override
   String get epubLockBytes =>
       'de tekst kan niet byte voor byte worden teruggeschreven';
 

@@ -610,6 +610,19 @@ final class CatalanStrings extends Strings {
       'heu eliminat.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Torna a la lectura. Els canvis es conserven com a esborrany en aquest '
+      'dispositiu.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Reviseu els canvis i després guardeu-los al llibre';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Surt de l’editor. Si hi ha canvis, vosaltres decidiu què se’n fa.';
+
+  @override
   String get epubLockBytes =>
       'el seu text no es pot escriure de nou byte per byte';
 

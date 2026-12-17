@@ -595,6 +595,19 @@ final class EstonianStrings extends Strings {
       'eemaldasid.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Tagasi lugemise juurde. Sinu muudatused jäävad mustandina sellesse '
+      'seadmesse.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Vaata muudatused üle ja salvesta need siis raamatusse';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Lahku redaktorist. Kui on muudatusi, otsustad sina, mis nendega juhtub.';
+
+  @override
   String get epubLockBytes => 'selle teksti ei saa baithaaval tagasi kirjutada';
 
   @override

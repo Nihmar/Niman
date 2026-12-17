@@ -613,6 +613,19 @@ final class PolishStrings extends Strings {
       'akapity.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Wróć do czytania. Twoje zmiany zostaną jako wersja robocza na tym '
+      'urządzeniu.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Przejrzyj zmiany, a potem zapisz je w książce';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Zamknij edytor. Jeśli są zmiany, wybierasz, co się z nimi stanie.';
+
+  @override
   String get epubLockBytes =>
       'jego tekstu nie można zapisać z powrotem bajt po bajcie';
 

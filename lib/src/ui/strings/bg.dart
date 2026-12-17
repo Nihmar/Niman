@@ -609,6 +609,20 @@ final class BulgarianStrings extends Strings {
       'В текста няма какво да се покаже: останалите промени са изтрити абзаци.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Обратно към четенето. Промените ви остават като чернова на това '
+      'устройство.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Прегледайте промените, после ги запазете в книгата';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Излизане от редактора. Ако има промени, вие избирате какво да стане с '
+      'тях.';
+
+  @override
   String get epubLockBytes =>
       'текстът ѝ не може да се запише обратно байт по байт';
 

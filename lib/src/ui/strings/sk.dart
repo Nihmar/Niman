@@ -606,6 +606,18 @@ final class SlovakStrings extends Strings {
       'odstránili.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Späť na čítanie. Vaše zmeny zostanú ako koncept v tomto zariadení.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Skontrolujte zmeny a potom ich uložte do knihy';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Opustiť editor. Ak sú tu zmeny, sami rozhodnete, čo sa s nimi stane.';
+
+  @override
   String get epubLockBytes => 'jeho text sa nedá zapísať späť bajt po bajte';
 
   @override

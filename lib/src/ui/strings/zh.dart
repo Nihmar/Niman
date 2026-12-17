@@ -537,6 +537,15 @@ final class ChineseStrings extends Strings {
   String get epubEditNoChangeToShow => '文本中没有可显示的内容：剩下的更改是你删除的段落。';
 
   @override
+  String get epubEditReadTooltip => '返回阅读。你的更改会作为草稿保留在此设备上。';
+
+  @override
+  String get epubEditSaveTooltip => '先查看更改，然后保存到书中';
+
+  @override
+  String get epubEditCancelTooltip => '离开编辑器。如果有更改，由你选择如何处理。';
+
+  @override
   String get epubLockBytes => '其文本无法逐字节写回';
 
   @override

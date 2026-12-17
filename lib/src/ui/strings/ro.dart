@@ -617,6 +617,20 @@ final class RomanianStrings extends Strings {
       'care le-ai șters.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Înapoi la citire. Modificările tale rămân ca ciornă pe acest '
+      'dispozitiv.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Verifică modificările, apoi salvează-le în carte';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Ieși din editor. Dacă există modificări, tu alegi ce se întâmplă cu '
+      'ele.';
+
+  @override
   String get epubLockBytes =>
       'textul său nu poate fi scris înapoi octet cu octet';
 

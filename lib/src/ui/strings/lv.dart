@@ -595,6 +595,18 @@ final class LatvianStrings extends Strings {
       'Tekstā nav ko parādīt: atlikušās izmaiņas ir rindkopas, ko noņēmāt.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Atpakaļ uz lasīšanu. Jūsu izmaiņas paliek kā melnraksts šajā ierīcē.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Pārskatiet izmaiņas, tad saglabājiet tās grāmatā';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Iziet no redaktora. Ja ir izmaiņas, jūs izvēlaties, ko ar tām darīt.';
+
+  @override
   String get epubLockBytes =>
       'tās tekstu nevar ierakstīt atpakaļ baits pa baitam';
 

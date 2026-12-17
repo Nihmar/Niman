@@ -607,6 +607,18 @@ final class SerbianStrings extends Strings {
       'уклонили.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Назад на читање. Ваше измене остају као нацрт на овом уређају.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Прегледајте измене, па их сачувајте у књизи';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Изађите из уређивача. Ако има измена, ви бирате шта ће бити с њима.';
+
+  @override
   String get epubLockBytes =>
       'његов текст не може да се упише назад бајт по бајт';
 

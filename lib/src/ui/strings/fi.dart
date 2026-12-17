@@ -600,6 +600,19 @@ final class FinnishStrings extends Strings {
       'poistamiasi kappaleita.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Takaisin lukemiseen. Muutoksesi säilyvät luonnoksena tällä laitteella.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Tarkista muutokset ja tallenna ne sitten kirjaan';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Poistu muokkaimesta. Jos muutoksia on, valitset itse, mitä niille '
+      'tehdään.';
+
+  @override
   String get epubLockBytes =>
       'sen tekstiä ei voi kirjoittaa takaisin tavu tavulta';
 

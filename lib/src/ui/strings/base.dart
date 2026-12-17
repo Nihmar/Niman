@@ -289,6 +289,9 @@ abstract base class Strings {
   String get epubEditPreviousChange;
   String get epubEditNextChange;
   String get epubEditNoChangeToShow;
+  String get epubEditReadTooltip;
+  String get epubEditSaveTooltip;
+  String get epubEditCancelTooltip;
 
   String get epubLockBytes;
   String get epubLockNotXml;

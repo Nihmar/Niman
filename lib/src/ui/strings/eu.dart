@@ -597,6 +597,20 @@ final class BasqueStrings extends Strings {
       'dituzun paragrafoak dira.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Itzuli irakurketara. Zure aldaketak zirriborro gisa geratzen dira gailu '
+      'honetan.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Berrikusi aldaketak, eta gero gorde itzazu liburuan';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Irten editoretik. Aldaketarik badago, zuk erabakitzen duzu zer egin '
+      'haiekin.';
+
+  @override
   String get epubLockBytes => 'bere testua ezin da bytez byte berridatzi';
 
   @override

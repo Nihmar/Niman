@@ -542,6 +542,15 @@ final class JapaneseStrings extends Strings {
   String get epubEditNoChangeToShow => '本文に表示できるものはありません。残っている変更は、削除した段落です。';
 
   @override
+  String get epubEditReadTooltip => '閲覧に戻ります。変更はこの端末に下書きとして残ります。';
+
+  @override
+  String get epubEditSaveTooltip => '変更を確認してから、本に保存します';
+
+  @override
+  String get epubEditCancelTooltip => '編集を終了します。変更がある場合は、その扱いを選べます。';
+
+  @override
   String get epubLockBytes => '本文をバイト単位で元どおりに書き戻せない';
 
   @override

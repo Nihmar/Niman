@@ -604,6 +604,19 @@ final class MacedonianStrings extends Strings {
       'што сте ги отстраниле.';
 
   @override
+  String get epubEditReadTooltip =>
+      'Назад кон читањето. Вашите промени остануваат како нацрт на овој уред.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Прегледајте ги промените, па зачувајте ги во книгата';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Излези од уредникот. Ако има промени, вие одлучувате што ќе се случи со '
+      'нив.';
+
+  @override
   String get epubLockBytes =>
       'неговиот текст не може да се запише назад бајт по бајт';
 
