@@ -82,6 +82,7 @@ final class ShelfChange {
     this.changed = 0,
     this.moved = 0,
     this.restemmed = 0,
+    this.touched = const {},
   });
 
   /// Files new to the index, waiting to be read.
@@ -99,6 +100,10 @@ final class ShelfChange {
   /// Books read with stemmers other than the ones now in effect: they wait
   /// again, their parts kept until the new ones land.
   final int restemmed;
+
+  /// The rows that changed, moved, were removed or are to be read again: what
+  /// the queue has learnt of them (that a file was busy) is old.
+  final Set<int> touched;
 
   /// Whether anything changed.
   bool get any => added + removed + changed + moved + restemmed > 0;
@@ -169,6 +174,7 @@ final class BookStore {
     final added = <ShelfFile>[];
     var changed = 0;
     var restemmed = 0;
+    final touched = <int>{};
     for (final file in shelf) {
       final row = known[file.path];
       if (row == null) {
@@ -176,6 +182,7 @@ final class BookStore {
       } else if (row.read<int>('size') != file.size ||
           row.read<int>('modified') != file.modified) {
         changed++;
+        touched.add(row.read<int>('id'));
         await _dropParts(row.read<int>('id'));
         await _db.customStatement(
           'UPDATE books SET size = ?, modified = ?, created = ?, state = ?, '
@@ -199,6 +206,7 @@ final class BookStore {
             row.read<String>('stems') !=
                 expectedStems(row.read<String?>('lang'), library)) {
           restemmed++;
+          touched.add(row.read<int>('id'));
           await _db.customStatement('UPDATE books SET state = ? WHERE id = ?', [
             _waiting,
             row.read<int>('id'),
@@ -222,6 +230,7 @@ final class BookStore {
             p.posix.basename(file.path) ==
                 p.posix.basename(row.read<String>('path')),
       );
+      touched.add(row.read<int>('id'));
       if (at < 0) {
         removed++;
         await _dropParts(row.read<int>('id'));
@@ -263,6 +272,7 @@ final class BookStore {
       changed: changed,
       moved: moved,
       restemmed: restemmed,
+      touched: touched,
     );
   });
 

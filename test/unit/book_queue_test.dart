@@ -1,10 +1,13 @@
 // The queue that reads the shelf into the books' index (#1510): one file at a
 // time, newest first, resumable from the rows, following the index's changes,
-// and stopped at once.
+// and stopped at once. Nothing here waits for a time to pass: the tests wait
+// for the queue's own events (its progress, the reads it makes, the timers it
+// sets, which they hold and fire).
 import 'dart:async';
 
-import 'package:drift/drift.dart' show driftRuntimeOptions;
+import 'package:drift/drift.dart' show Variable, driftRuntimeOptions;
 import 'package:drift/native.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/file_holds.dart';
 import 'package:niman/src/db/book_index_database.dart';
@@ -24,6 +27,30 @@ BookExtract _text(String text) => BookExtract(
   ],
 );
 
+/// A timer the test holds: it fires when the test says so.
+final class _HeldTimer implements Timer {
+  new(this.wait, this._fire);
+
+  final Duration wait;
+  final void Function() _fire;
+  bool cancelled = false;
+  bool fired = false;
+
+  void fire() {
+    fired = true;
+    _fire();
+  }
+
+  @override
+  void cancel() => cancelled = true;
+
+  @override
+  bool get isActive => !cancelled && !fired;
+
+  @override
+  int get tick => 0;
+}
+
 /// A shelf the test edits and a reader it scripts.
 final class _Bench {
   new() {
@@ -38,6 +65,16 @@ final class _Bench {
   int running = 0;
   int mostRunning = 0;
 
+  /// Counts the reads that were started, for a test to wait on.
+  final ValueNotifier<int> started = ValueNotifier(0);
+
+  /// The timers the queue made, in order.
+  final List<_HeldTimer> timers = [];
+  final ValueNotifier<int> timersMade = ValueNotifier(0);
+
+  /// The clock a queue with held timers reads.
+  DateTime clock = DateTime(2026, 12, 17);
+
   /// What reading a path does; by default it makes a part of its own name.
   Future<BookExtract> Function(BookJob job, bool Function() stopped)? script;
 
@@ -49,8 +86,10 @@ final class _Bench {
     running++;
     if (running > mostRunning) mostRunning = running;
     reads.add(job.path);
+    started.value = reads.length;
     try {
-      await Future<void>.delayed(const Duration(milliseconds: 2));
+      // A turn of the event loop, so that two reads at once would overlap.
+      await Future<void>.value();
       final scripted = script;
       if (scripted != null) return await scripted(job, stopped ?? () => false);
       return _text('words of ${job.path}');
@@ -61,8 +100,9 @@ final class _Bench {
 
   BookQueue queue({
     FileHolds? holds,
-    Duration settle = Duration.zero,
     Duration retry = const Duration(minutes: 1),
+    Duration longestRetry = const Duration(hours: 1),
+    bool held = false,
   }) => BookQueue(
     store: store,
     read: read,
@@ -70,19 +110,48 @@ final class _Bench {
     languages: () => const {},
     root: 'root',
     holds: holds ?? FileHolds(),
-    settle: settle,
+    settle: Duration.zero,
     retry: retry,
+    longestRetry: longestRetry,
+    now: held ? () => clock : null,
+    timer: held
+        ? (wait, fire) {
+            final timer = _HeldTimer(wait, fire);
+            timers.add(timer);
+            timersMade.value = timers.length;
+            return timer;
+          }
+        : null,
   );
 
-  Future<void> idle(BookQueue queue) async {
-    for (var i = 0; i < 400; i++) {
-      await Future<void>.delayed(const Duration(milliseconds: 5));
-      final counts = queue.progress.value;
-      if (counts != null && counts.waiting == 0 && queue.isIdle) return;
-    }
-    fail('the queue did not go idle');
+  /// Fires the last timer the queue made, the clock having reached it.
+  void fireLast() {
+    final timer = timers.last;
+    clock = clock.add(timer.wait);
+    timer.fire();
   }
 }
+
+/// Completes when [done] is true, now or when [source] next notifies.
+Future<void> when(Listenable source, bool Function() done) {
+  if (done()) return Future<void>.value();
+  final completer = Completer<void>();
+  void check() {
+    if (!completer.isCompleted && done()) {
+      source.removeListener(check);
+      completer.complete();
+    }
+  }
+
+  source.addListener(check);
+  // A ceiling, for a queue that never gets there: not a time anything waits.
+  return completer.future.timeout(const Duration(minutes: 2));
+}
+
+Future<void> counted(BookQueue queue, bool Function(BookCounts) done) => when(
+  queue.progress,
+  () => queue.progress.value != null && done(queue.progress.value!),
+);
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -98,7 +167,7 @@ void main() {
       _file('mid.pdf', modified: 200),
     ];
     final queue = bench.queue()..start();
-    await bench.idle(queue);
+    await counted(queue, (c) => c.read == 3);
     expect(bench.reads, ['new.epub', 'mid.pdf', 'old.pdf']);
     expect(bench.mostRunning, 1);
     final counts = queue.progress.value!;
@@ -109,7 +178,7 @@ void main() {
   test('follows the index: a new file, a moved one, a deleted one', () async {
     bench.files = [_file('a.pdf'), _file('b.pdf', modified: 200)];
     final queue = bench.queue()..start();
-    await bench.idle(queue);
+    await counted(queue, (c) => c.read == 2);
     expect(bench.reads, ['b.pdf', 'a.pdf']);
     bench.files = [
       // a moved into a folder: its rows are kept, it is not read again.
@@ -118,15 +187,14 @@ void main() {
       _file('c.epub', modified: 400),
     ];
     queue.changed();
-    await bench.idle(queue);
+    await when(bench.started, () => bench.started.value == 3);
+    await counted(queue, (c) => c.read == 2 && c.total == 2);
     expect(bench.reads, ['b.pdf', 'a.pdf', 'c.epub']);
-    final counts = queue.progress.value!;
-    expect((counts.read, counts.total), (2, 2));
     await queue.stop();
   });
 
-  test('a file that changes during its read is read again, and the read '
-      'that began before writes nothing', () async {
+  test('a file that changes while it is read is read again, and what is '
+      'there ends as the new file', () async {
     bench.files = [_file('a.pdf')];
     final first = Completer<void>();
     var calls = 0;
@@ -141,43 +209,38 @@ void main() {
       return _text('new words');
     };
     final queue = bench.queue()..start();
-    await Future<void>.delayed(const Duration(milliseconds: 30));
+    await when(bench.started, () => bench.started.value == 1);
     queue.changed();
-    await Future<void>.delayed(const Duration(milliseconds: 30));
     first.complete();
-    await bench.idle(queue);
-    expect(calls, 2);
-    final rows = await bench.db
-        .customSelect(
-          "SELECT rowid FROM parts_fts WHERE parts_fts MATCH '\"old\"'",
-        )
-        .get();
-    expect(rows, isEmpty);
-    final fresh = await bench.db
-        .customSelect(
-          "SELECT rowid FROM parts_fts WHERE parts_fts MATCH '\"new\"'",
-        )
-        .get();
-    expect(fresh, hasLength(1));
+    await counted(queue, (c) => c.read == 1 && calls == 2);
+    Future<int> hits(String word) async {
+      final rows = await bench.db
+          .customSelect(
+            'SELECT rowid FROM parts_fts WHERE parts_fts MATCH ?',
+            variables: [Variable<String>('"$word"')],
+          )
+          .get();
+      return rows.length;
+    }
+
+    expect(await hits('old'), 0);
+    expect(await hits('new'), 1);
     await queue.stop();
   });
 
-  test('stopped, it answers at once and a late read writes nothing', () async {
+  test('stopped, it answers without waiting for the read, which writes '
+      'nothing when it lands', () async {
     bench.files = [_file('a.pdf'), _file('b.pdf', modified: 50)];
     final hang = Completer<BookExtract>();
     bench.script = (job, stopped) => hang.future;
     final queue = bench.queue()..start();
-    await Future<void>.delayed(const Duration(milliseconds: 40));
-    final clock = Stopwatch()..start();
+    await when(bench.started, () => bench.started.value == 1);
+    // The read never ends, and the stop does.
     await queue.stop();
-    expect(clock.elapsedMilliseconds, lessThan(500));
     expect(queue.stopped, isTrue);
-    // The read that was left behind lands after the stop: nothing is written,
-    // and the second file was never started.
     hang.complete(_text('too late'));
-    await Future<void>.delayed(const Duration(milliseconds: 40));
     expect((await bench.store.counts()).read, 0);
-    expect(bench.reads, ['a.pdf']);
+    expect(bench.reads, ['a.pdf'], reason: 'the second was never started');
   });
 
   test('resumes from the rows: what was read is not read again', () async {
@@ -193,14 +256,14 @@ void main() {
       return _text('words of ${job.path}');
     };
     final first = bench.queue()..start();
-    await Future<void>.delayed(const Duration(milliseconds: 60));
+    await when(bench.started, () => bench.started.value == 2);
     await first.stop();
     expect((await bench.store.counts()).read, 1);
     // The next open: a queue over the same rows.
     bench.script = null;
     bench.reads.clear();
     final second = bench.queue()..start();
-    await bench.idle(second);
+    await counted(second, (c) => c.read == 3);
     expect(bench.reads, ['b.pdf', 'c.pdf']);
     await second.stop();
   });
@@ -214,15 +277,14 @@ void main() {
         return _text('fine');
       };
     final first = bench.queue()..start();
-    await bench.idle(first);
+    await counted(first, (c) => c.read == 1 && c.failed == 1);
     await first.stop();
-    final counts = await bench.store.counts();
-    expect((counts.read, counts.failed), (1, 1));
     // Three opens later it is still not read, and nothing else is.
     for (var i = 0; i < 3; i++) {
       bench.reads.clear();
       final again = bench.queue()..start();
-      await bench.idle(again);
+      await counted(again, (c) => c.total == 2);
+      await again.loopEnded;
       await again.stop();
       expect(bench.reads, isEmpty);
     }
@@ -233,47 +295,121 @@ void main() {
       ]
       ..script = null;
     final after = bench.queue()..start();
-    await bench.idle(after);
+    await counted(after, (c) => c.read == 2);
     expect(bench.reads, ['bad.pdf']);
     await after.stop();
   });
 
-  test('a busy file waits, and is tried again when its time is up', () async {
-    bench.files = [_file('a.pdf'), _file('b.pdf', modified: 50)];
+  test('a busy file is tried again by itself when its time is up, with '
+      'nothing else to wake the queue', () async {
+    bench.files = [_file('a.pdf')];
     var busy = true;
     bench.script = (job, stopped) async {
-      if (job.path == 'a.pdf' && busy) throw const BookBusy('locked');
-      return _text('ok ${job.path}');
+      if (busy) throw const BookBusy('locked');
+      return _text('ok');
     };
-    final queue = bench.queue(retry: const Duration(milliseconds: 80))..start();
-    await Future<void>.delayed(const Duration(milliseconds: 60));
-    // b was read behind it, and a is recorded as nothing.
-    expect(bench.reads, ['a.pdf', 'b.pdf']);
+    final queue = bench.queue(held: true)..start();
+    // The loop ends with the file busy and nothing else waiting: it sets the
+    // timer of the wait.
+    await when(bench.timersMade, () => bench.timers.isNotEmpty);
+    expect(bench.reads, ['a.pdf']);
+    expect(bench.timers.last.wait, queue.backoff(1));
     expect((await bench.store.counts()).failed, 0);
     busy = false;
-    await Future<void>.delayed(const Duration(milliseconds: 120));
+    bench.fireLast();
+    await counted(queue, (c) => c.read == 1);
+    expect(bench.reads, ['a.pdf', 'a.pdf']);
+    await queue.stop();
+  });
+
+  test('a file busy for ever is asked about less and less often, up to a '
+      'longest wait', () async {
+    bench
+      ..files = [_file('a.pdf')]
+      ..script = (job, stopped) async => throw const BookBusy('offline');
+    final queue = bench.queue(
+      held: true,
+      longestRetry: const Duration(minutes: 10),
+    )..start();
+    expect(queue.backoff(1), const Duration(minutes: 1));
+    expect(queue.backoff(2), const Duration(minutes: 2));
+    expect(queue.backoff(4), const Duration(minutes: 8));
+    expect(queue.backoff(5), const Duration(minutes: 10));
+    expect(queue.backoff(40), const Duration(minutes: 10));
+    // What the queue asks for is that: each time busy, the wait doubles.
+    for (var attempt = 1; attempt <= 5; attempt++) {
+      await when(bench.timersMade, () => bench.timers.length == attempt);
+      expect(bench.timers.last.wait, queue.backoff(attempt));
+      bench.fireLast();
+    }
+    await when(bench.timersMade, () => bench.timers.length == 6);
+    expect(bench.timers.last.wait, const Duration(minutes: 10));
+    expect(bench.reads, hasLength(6));
+    await queue.stop();
+  });
+
+  test('a file that changes is not made to wait out its back-off', () async {
+    bench.files = [_file('a.pdf')];
+    var busy = true;
+    bench.script = (job, stopped) async {
+      if (busy) throw const BookBusy('being downloaded');
+      return _text('ok');
+    };
+    final queue = bench.queue(held: true, retry: const Duration(minutes: 5))
+      ..start();
+    await when(bench.timersMade, () => bench.timers.isNotEmpty);
+    expect(bench.timers.last.wait, const Duration(minutes: 5));
+    // The download ended: the index lists the file with its new size.
+    busy = false;
+    bench.files = [_file('a.pdf', size: 500, modified: 900)];
     queue.changed();
-    await bench.idle(queue);
-    expect(bench.reads.where((r) => r == 'a.pdf'), hasLength(2));
-    expect((await bench.store.counts()).read, 2);
+    // The timer now is the comparison's, not the five minutes' wait.
+    await when(bench.timersMade, () => bench.timers.length == 2);
+    expect(bench.timers.last.wait, lessThan(const Duration(minutes: 5)));
+    bench.fireLast();
+    await counted(queue, (c) => c.read == 1);
+    expect(bench.reads, ['a.pdf', 'a.pdf']);
+    await queue.stop();
+  });
+
+  test('a change that arrives while the loop is ending is not lost', () async {
+    bench.files = [_file('a.pdf')];
+    final queue = bench.queue();
+    var arrived = false;
+    // The count that ends the loop is the moment: a new file is listed and the
+    // index says so as the queue is done.
+    queue.progress.addListener(() {
+      final counts = queue.progress.value;
+      if (arrived ||
+          counts == null ||
+          counts.waiting != 0 ||
+          counts.read != 1) {
+        return;
+      }
+      arrived = true;
+      bench.files = [_file('a.pdf'), _file('late.pdf', modified: 50)];
+      queue.changed();
+    });
+    queue.start();
+    await counted(queue, (c) => c.read == 2);
+    expect(bench.reads, ['a.pdf', 'late.pdf']);
     await queue.stop();
   });
 
   test('a view that holds the file lets the read go when asked', () async {
     final holds = FileHolds();
     bench.files = [_file('a.pdf')];
-    final started = Completer<void>();
     var interrupted = false;
     bench.script = (job, stopped) async {
-      started.complete();
+      // The read ends between two pages, as the reader's does.
       while (!stopped()) {
-        await Future<void>.delayed(const Duration(milliseconds: 5));
+        await Future<void>.delayed(Duration.zero);
       }
       interrupted = true;
       throw const BookBusy('held');
     };
     final queue = bench.queue(holds: holds)..start();
-    await started.future;
+    await when(bench.started, () => bench.started.value == 1);
     var renamed = false;
     await holds.around([p.join('root', 'a.pdf')], () async {
       // The read has let the file go by the time the operation runs.
@@ -294,8 +430,8 @@ void main() {
       other.files = [_file('x.pdf'), _file('y.pdf', modified: 50)];
       final first = bench.queue()..start();
       final second = other.queue()..start();
-      await bench.idle(first);
-      await other.idle(second);
+      await counted(first, (c) => c.read == 1);
+      await counted(second, (c) => c.read == 2);
       expect(first.progress.value!.total, 1);
       expect(second.progress.value!.total, 2);
       await first.stop();
@@ -303,4 +439,18 @@ void main() {
       expect(other.reads, ['x.pdf', 'y.pdf']);
     },
   );
+
+  test('what is read is announced by its path, for a search to forget that '
+      'book and no other', () async {
+    bench.files = [_file('a.pdf', modified: 200), _file('b.pdf')];
+    final queue = bench.queue();
+    final written = <String>[];
+    final sub = queue.written.listen(written.add);
+    queue.start();
+    await counted(queue, (c) => c.read == 2);
+    await queue.loopEnded;
+    expect(written, ['a.pdf', 'b.pdf']);
+    await sub.cancel();
+    await queue.stop();
+  });
 }
