@@ -15,7 +15,7 @@ Settings is split into areas, grouped by what they change: **App**
 recognition, dictionaries, export, updates, diagnostics),
 the open **Library** (features, folders, journal, study, catalogs, navigation, trash and history, sync,
 transcription, reminders), and **Maintenance** (re-index, rebuild the index, import a Notion
-export or a folder, import or export the calendar's events as `.ics` (see [journal](journal.md#import-and-export-ics)), convert an EPUB or an HTML file to Markdown, switch
+export or a folder, import or export the calendar's events as `.ics` (see [journal](journal.md#import-and-export-ics)), convert a book or a saved web page picked there (**Convert a book…**, **Convert a web page…**), switch
 or close the library; in the settings window only the two library rows,
 switch and close, are left out, since the rail's library window switches
 and closes).
@@ -191,6 +191,7 @@ leave the file at its next write.
 | `recentSearches` | [] (key absent) | The last 20 searches meant on this device (#1462), newest first, as the text of the box: never in the library file (see [search](search.md#recent-and-saved-searches)) |
 | `todoCollapsedSections` | `{done}` | The todo list's sections folded on this device, by section id (#1003): Done starts folded, and an empty set leaves every section open |
 | `treeView` | `list` | How the Files pane shows a folder: `list` (the tree) or `grid` |
+| `treeBoxes` | false | A check box at the end of every row of the Files list, on a desktop (**Settings → Appearance → Checkboxes always visible**, #1549); kept on the device, and not offered on a phone or a tablet, which have the selection (see [organization](organization.md#the-tree)) |
 | `pinnedCollapsed` | false | Tree's pinned section rolled up |
 | `lineNumbers` | true | Editor row-number column |
 | `readableLineLength` | true | Keep a note's text in a centred column |
@@ -247,18 +248,18 @@ tray* (default on: the window's × hides Niman and leaves it running).
 
 ### Export
 
-**Settings → Export** starts an export and holds what an export is made
-on, the same for every library:
+**Settings → Export** starts a conversion and holds what a PDF is made on,
+the same for every library:
 
-- **Export note…** — exports the note on screen: it asks the format and
-  where the file goes, as the note's ⋮ menu does. The row names the note;
-  with none on screen it stays in its place, greyed, and says to open a
-  note first.
-- **Export library…** — exports the whole library as one zip or book, as
-  the palette's *Library: Export library…* does.
-- A folder is exported from its row menu in the tree (**Export folder…**),
-  which the area says in a line under these two. The search finds the two
-  rows too.
+- **Convert…** — converts the note on screen: it asks the format and where the
+  file goes, as the note's ⋮ menu does. The row names the note; with none on
+  screen it stays in its place, greyed, and says to open a note first.
+- **Convert library…** — converts the whole library, as the palette's
+  *Convert library…* does: one file a note, one book or one zip.
+- A folder, a book or a web page is converted from its row menu in the tree
+  (**Convert…**). Searching *export* — or *markdown*, *epub*, *pdf*, *html*, or
+  what the entry was called in your language — still finds these rows: the
+  conversion took the place of the exports.
 - **PDF paper** — the sheet a PDF export is printed on: A0, A1, A2, A3,
   **A4** (the default), A5, Letter, Legal or Tabloid. A note prints on it
   standing up; a kanban board on its side when its columns fit one row

@@ -2655,13 +2655,9 @@ final class EstonianStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Imporditud kausta $folder (vahele jäetud faile: $count)';
   @override
-  String get convertAction => 'Teisenda Markdowniks…';
-  @override
   String get epubConvertCommand => 'Teisenda EPUB Markdowniks…';
   @override
   String get epubConvertSettingsTitle => 'Teisenda EPUB Markdowniks';
-  @override
-  String get convertTitle => 'Teisenda Markdowniks';
   @override
   String get epubConvertReading => 'Raamatut loetakse…';
   @override
@@ -2675,8 +2671,6 @@ final class EstonianStrings extends Strings {
   String get convertOneNoteDetail => 'Kogu raamat ühes märkmes';
   @override
   String get convertInto => 'Kausta';
-  @override
-  String get convertTarget => 'Teisenda';
   @override
   String get convertTargetNote => 'Markdown-märge';
   @override
@@ -2693,11 +2687,6 @@ final class EstonianStrings extends Strings {
   String epubConvertNotABook(String name) => '„$name“ ei ole loetav EPUB';
   @override
   String get epubConvertTooLarge => 'See raamat on teisendamiseks liiga suur';
-  @override
-  String get epubConvertFailed => 'Raamatut ei õnnestunud teisendada';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Raamatu märkmeteks teisendamiseks ava kogu';
   @override
   String get addBookToLibrary => 'Lisa kogusse';
   @override
@@ -2722,16 +2711,11 @@ final class EstonianStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML-faile: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Veebilehe märkmeks teisendamiseks ava kogu';
-  @override
   String htmlConvertUnreadable(String name) => '„$name“ ei õnnestunud lugeda';
   @override
   String get htmlConvertTooLarge => 'See leht on teisendamiseks liiga suur';
   @override
   String get htmlConvertCharset => 'Selle lehe tekstikodeeringut ei toetata';
-  @override
-  String get htmlConvertFailed => 'Lehte ei õnnestunud teisendada';
   @override
   String get htmlDropTitle => 'Mida teha ülekantud HTML-iga?';
   @override
@@ -2798,8 +2782,6 @@ final class EstonianStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Eksport ebaõnnestus: $error';
   @override
-  String get exportFolderTitle => 'Ekspordi kaust…';
-  @override
   String get exportSelectionName => 'Valik';
   @override
   String get exportLibraryTitle => 'Ekspordi teek…';
@@ -2807,9 +2789,6 @@ final class EstonianStrings extends Strings {
   String get exportNoteTitle => 'Ekspordi märge…';
   @override
   String get exportNoteOpenOne => 'Ava märge, et seda eksportida';
-  @override
-  String exportFolderHint(String action) =>
-      'Kausta eksportimiseks ava selle rea menüü puus ja vali „$action“.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -3044,6 +3023,16 @@ final class EstonianStrings extends Strings {
   String get movedMessage => 'Liigutatud';
   @override
   String treeMarkedCount(int count) => 'Valitud: $count';
+  @override
+  String get treeBoxesTitle => 'Märkeruudud alati nähtaval';
+  @override
+  String get treeBoxesSubtitle =>
+      'Märkeruut faililoendi iga rea lõpus märgib rea klõpsuga; märkme avamine '
+      'jätab märgistused alles. Ainult arvutis.';
+  @override
+  String get selectRowAction => 'Vali';
+  @override
+  String get selectionCloseTooltip => 'Sulge valik';
   @override
   String get deletedMessage => 'Kustutatud';
   @override
@@ -6627,4 +6616,115 @@ final class EstonianStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Tasuta poola kirjandus ja koolilektüür';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Vorming';
+  @override
+  String get convertHow => 'Kuidas';
+  @override
+  String get convertWhere => 'Kuhu';
+  @override
+  String get convertHowBooks => 'Kuidas, raamatute puhul';
+  @override
+  String get convertHowFile => 'Üks fail märke kohta';
+  @override
+  String get convertHowFileDetail => 'Alamkaustad jäävad samaks';
+  @override
+  String get convertHowBook => 'Üks raamat';
+  @override
+  String get convertHowBookDetail => 'Iga märge on peatükk';
+  @override
+  String get convertHowZip => 'Kõik ühes zip-failis';
+  @override
+  String get convertHowZipDetail => 'Üks fail saatmiseks';
+  @override
+  String get convertPerChapterBooks => 'Kaust iga raamatu jaoks';
+  @override
+  String get convertWhereOutsideFiles => 'Uude kausta, sinu valitud kohta';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Ainult märgete failid; raamatud ja veebilehed saavad kogu märgeteks';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'Kausta $folder · puuduta muutmiseks';
+  @override
+  String get convertWhereBeside => 'Originaalide kõrvale';
+  @override
+  String get convertWhereBesideDetail => 'Iga tulemus oma faili kõrvale';
+  @override
+  String convertLeftOut(String names) =>
+      'Pole midagi teisendada, vahele jäetud: $names';
+  @override
+  String convertKindNotes(int n) => 'Märkmeid: $n';
+  @override
+  String convertKindBooks(int n) => 'Raamatuid: $n';
+  @override
+  String convertKindPages(int n) => 'Veebilehti: $n';
+  @override
+  String get convertOriginalsStay => 'Originaalid jäävad paigale.';
+  @override
+  String get convertCounting => 'Märgete lugemine…';
+  @override
+  String get convertNoNotes => 'Siin pole ühtegi teisendatavat märget.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Faili ei õnnestunud lugeda.';
+  @override
+  String get convertReasonPrint => 'Lehte ei õnnestunud printida.';
+  @override
+  String get convertReasonOther => 'Selle failiga läks midagi valesti.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Peata';
+  @override
+  String get convertStopping => 'Peatamine…';
+  @override
+  String get convertPaused => 'Peatatud, kuni rakendus on taustal';
+  @override
+  String get convertPreparing => 'Ettevalmistus…';
+  @override
+  String get convertBusy => 'Teine teisendamine juba käib.';
+  @override
+  String get convertReportDone => 'Teisendamine valmis';
+  @override
+  String get convertReportProblems => 'Mõnda faili ei teisendatud';
+  @override
+  String get convertReportStopped => 'Teisendamine peatati';
+  @override
+  String get convertReportNone => 'Midagi ei teisendatud';
+  @override
+  String convertReportConverted(int n) => 'Teisendatud: $n';
+  @override
+  String convertReportIn(String place) => 'Asukoht: $place';
+  @override
+  String convertReportFailed(int n) => 'Teisendamata: $n';
+  @override
+  String convertReportNotReached(int n) => 'Jõudmata: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Ketas on täis, seega ülejäänut ei teisendatud.';
+  @override
+  String get convertReportNoEngine =>
+      'PDF-printer kadus, seega ülejäänut ei teisendatud.';
+  @override
+  String get convertClose => 'Sulge';
+  @override
+  String get convertNeedsLibrary => 'Failide teisendamiseks ava kogu.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Teisendamine ebaõnnestus: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Teisenda…';
+  @override
+  String get convertLibraryCommand => 'Teisenda teek…';
+  @override
+  String get convertBookCommand => 'Teisenda raamat…';
+  @override
+  String get convertPageCommand => 'Teisenda veebileht…';
 }

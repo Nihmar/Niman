@@ -5,7 +5,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:niman/src/ui/html_convert_flow.dart';
+import 'package:niman/src/ui/convert/convert_flow.dart';
+import 'package:niman/src/ui/convert/convert_readers.dart';
 import 'package:niman/src/ui/html_drop_dialog.dart';
 import 'package:niman/src/ui/html_drop_flow.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -177,13 +178,23 @@ void main() {
               body: TextButton(
                 onPressed: () => unawaited(
                   HtmlDropFlow(
-                    convert: HtmlConvertFlow(
+                    convert: ConvertFlow(
                       session: session,
+                      seams: fakeExportSeams(),
+                      guard: (action) => action(),
+                      saveOpen: () async {},
+                      pdfEngineLookup: () async => null,
+                      epubMetadataProblem: (folder) async => null,
+                      linkSource: () => null,
+                      todoBlocks: null,
                       reveal: (_) {},
                       open: (_) {},
-                      exports: fakeExportSeams(),
                       // No page to read: none is a book.
-                      preview: (source, words, {name}) async => null,
+                      readers: ConvertReaders(
+                        count: (folders) async => 0,
+                        book: (_) async => throw StateError('no book'),
+                        page: (_) async => null,
+                      ),
                     ),
                     attach: (paths) async {
                       attached.add(paths);
@@ -223,7 +234,7 @@ void main() {
       expect(attached, [
         ['/d/One.html', '/d/Two.html'],
       ]);
-      expect(find.byKey(const Key('html-convert-dialog')), findsNothing);
+      expect(find.byKey(const Key('convert-dialog')), findsNothing);
     });
 
     testWidgets('Convert converts, asking where, and attaches nothing', (
@@ -232,7 +243,7 @@ void main() {
       await openLibrary();
       await drop(tester, ['/d/One.html'], 'html-drop-convert');
       expect(attached, isEmpty);
-      expect(find.byKey(const Key('html-convert-dialog')), findsOneWidget);
+      expect(find.byKey(const Key('convert-dialog')), findsOneWidget);
     });
 
     testWidgets('Attach and convert attaches first, then converts', (
@@ -243,7 +254,7 @@ void main() {
       expect(attached, [
         ['/d/One.html'],
       ]);
-      expect(find.byKey(const Key('html-convert-dialog')), findsOneWidget);
+      expect(find.byKey(const Key('convert-dialog')), findsOneWidget);
     });
 
     testWidgets('a note gone meanwhile says so, and Attach and convert goes '
@@ -252,7 +263,7 @@ void main() {
       attachWorks = false;
       await drop(tester, ['/d/One.html'], 'html-drop-both');
       expect(find.textContaining('One.html'), findsWidgets);
-      expect(find.byKey(const Key('html-convert-dialog')), findsOneWidget);
+      expect(find.byKey(const Key('convert-dialog')), findsOneWidget);
     });
   });
 }

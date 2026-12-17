@@ -188,7 +188,12 @@ String paletteGroupName(PaletteGroup group) => switch (group) {
 @immutable
 final class PaletteCommand {
   /// [command], called [name], bound to [binding] when it has a key.
-  const new({required this.command, required this.name, this.binding});
+  const new({
+    required this.command,
+    required this.name,
+    this.binding,
+    this.keywords = '',
+  });
 
   /// [command] with its palette name; [label] replaces the registry's
   /// own where the state words it better ("Show editor" while the
@@ -202,6 +207,7 @@ final class PaletteCommand {
       command: command,
       name: paletteAsks(command) ? '$name…' : name,
       binding: binding,
+      keywords: paletteKeywords(command),
     );
   }
 
@@ -211,6 +217,27 @@ final class PaletteCommand {
   /// What the palette calls it.
   final String name;
 
+  /// Words that find it besides its name: what it was called when it was an
+  /// export or a conversion into Markdown (#1548), which the stored shortcuts
+  /// and pins still know it by.
+  final String keywords;
+
   /// Its key, shown beside it; null when it has none.
   final ShortcutActivator? binding;
 }
+
+/// The old words of the commands Convert replaced, in the language of the app
+/// and as the formats are written.
+String paletteKeywords(AppCommand command) => switch (command) {
+  AppCommand.exportNote || AppCommand.exportLibrary =>
+    '${AppStrings.exportTitle} ${AppStrings.exportLibraryTitle} export '
+        '${AppStrings.exportFormatMarkdown} ${AppStrings.exportFormatEpub} '
+        '${AppStrings.exportFormatPdf} ${AppStrings.exportFormatHtml}',
+  AppCommand.convertEpub =>
+    '${AppStrings.epubConvertCommand} markdown epub '
+        '${AppStrings.exportFormatMarkdown}',
+  AppCommand.convertHtml =>
+    '${AppStrings.htmlConvertCommand} html markdown epub pdf '
+        '${AppStrings.exportFormatMarkdown}',
+  _ => '',
+};

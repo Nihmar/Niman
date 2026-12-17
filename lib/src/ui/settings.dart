@@ -181,7 +181,7 @@ final class _SettingsBodyState extends State<SettingsBody> {
         openArea: _openArea,
         keyboardAttached: _keyboard.attached,
         libraryRows: widget.libraryRows,
-        exports: widget.host.exports,
+        convert: widget.host.convert,
       ),
       query,
     );
@@ -426,6 +426,7 @@ final class _SettingsBodyState extends State<SettingsBody> {
           onClosed: widget.onClosed,
           compact: navigation != null,
           libraryRows: widget.libraryRows,
+          convert: widget.host.convert,
         ),
       ],
     );

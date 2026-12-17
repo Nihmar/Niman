@@ -2660,13 +2660,9 @@ final class LatvianStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Importēts mapē $folder (izlaisti faili: $count)';
   @override
-  String get convertAction => 'Pārvērst Markdown formātā…';
-  @override
   String get epubConvertCommand => 'Pārvērst EPUB Markdown formātā…';
   @override
   String get epubConvertSettingsTitle => 'Pārvērst EPUB Markdown formātā';
-  @override
-  String get convertTitle => 'Pārvērst Markdown formātā';
   @override
   String get epubConvertReading => 'Notiek grāmatas lasīšana…';
   @override
@@ -2680,8 +2676,6 @@ final class LatvianStrings extends Strings {
   String get convertOneNoteDetail => 'Visa grāmata vienā piezīmē';
   @override
   String get convertInto => 'Uz';
-  @override
-  String get convertTarget => 'Pārvērst par';
   @override
   String get convertTargetNote => 'Markdown piezīme';
   @override
@@ -2699,11 +2693,6 @@ final class LatvianStrings extends Strings {
   @override
   String get epubConvertTooLarge =>
       'Šī grāmata ir pārāk liela, lai to pārvērstu';
-  @override
-  String get epubConvertFailed => 'Grāmatu neizdevās pārvērst';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Atveriet bibliotēku, lai pārvērstu grāmatu piezīmēs';
   @override
   String get addBookToLibrary => 'Pievienot bibliotēkai';
   @override
@@ -2727,17 +2716,12 @@ final class LatvianStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML faili: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Atveriet bibliotēku, lai tīmekļa lapu pārvērstu piezīmē';
-  @override
   String htmlConvertUnreadable(String name) => '“$name” nevarēja nolasīt';
   @override
   String get htmlConvertTooLarge => 'Šī lapa ir pārāk liela, lai to pārvērstu';
   @override
   String get htmlConvertCharset =>
       'Šīs lapas teksta kodējums netiek atbalstīts';
-  @override
-  String get htmlConvertFailed => 'Lapu nevarēja pārvērst';
   @override
   String get htmlDropTitle => 'Ko darīt ar nomesto HTML?';
   @override
@@ -2804,8 +2788,6 @@ final class LatvianStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Eksportēšana neizdevās: $error';
   @override
-  String get exportFolderTitle => 'Eksportēt mapi…';
-  @override
   String get exportSelectionName => 'Atlase';
   @override
   String get exportLibraryTitle => 'Eksportēt bibliotēku…';
@@ -2813,10 +2795,6 @@ final class LatvianStrings extends Strings {
   String get exportNoteTitle => 'Eksportēt piezīmi…';
   @override
   String get exportNoteOpenOne => 'Atveriet piezīmi, lai to eksportētu';
-  @override
-  String exportFolderHint(String action) =>
-      'Lai eksportētu mapi, kokā atveriet tās rindas izvēlni un izvēlieties '
-      '„$action“.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -3049,6 +3027,16 @@ final class LatvianStrings extends Strings {
   String get movedMessage => 'Pārvietots';
   @override
   String treeMarkedCount(int count) => 'Atlasīti: $count';
+  @override
+  String get treeBoxesTitle => 'Izvēles rūtiņas vienmēr redzamas';
+  @override
+  String get treeBoxesSubtitle =>
+      'Izvēles rūtiņa katras failu saraksta rindas beigās atzīmē to ar '
+      'klikšķi; piezīmes atvēršana atzīmes saglabā. Tikai datorā.';
+  @override
+  String get selectRowAction => 'Atlasīt';
+  @override
+  String get selectionCloseTooltip => 'Aizvērt atlasi';
   @override
   String get deletedMessage => 'Dzēsts';
   @override
@@ -6684,4 +6672,116 @@ final class LatvianStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Bezmaksas poļu literatūra un skolas lasāmviela';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Formāts';
+  @override
+  String get convertHow => 'Kā';
+  @override
+  String get convertWhere => 'Kur';
+  @override
+  String get convertHowBooks => 'Kā, grāmatām';
+  @override
+  String get convertHowFile => 'Viens fails katrai piezīmei';
+  @override
+  String get convertHowFileDetail => 'Apakšmapes paliek tādas, kādas ir';
+  @override
+  String get convertHowBook => 'Viena grāmata';
+  @override
+  String get convertHowBookDetail => 'Katra piezīme ir nodaļa';
+  @override
+  String get convertHowZip => 'Viss vienā zip failā';
+  @override
+  String get convertHowZipDetail => 'Viens fails nosūtīšanai';
+  @override
+  String get convertPerChapterBooks => 'Mape katrai grāmatai';
+  @override
+  String get convertWhereOutsideFiles => 'Jaunā mapē, jūsu izvēlētā vietā';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Tikai piezīmju faili; grāmatas un tīmekļa lapas kļūst par bibliotēkas '
+      'piezīmēm';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'Mapē $folder · pieskarieties, lai mainītu';
+  @override
+  String get convertWhereBeside => 'Blakus oriģināliem';
+  @override
+  String get convertWhereBesideDetail => 'Katrs rezultāts blakus savam failam';
+  @override
+  String convertLeftOut(String names) => 'Nav ko pārvērst, izlaists: $names';
+  @override
+  String convertKindNotes(int n) => 'Piezīmes: $n';
+  @override
+  String convertKindBooks(int n) => 'Grāmatas: $n';
+  @override
+  String convertKindPages(int n) => 'Tīmekļa lapas: $n';
+  @override
+  String get convertOriginalsStay => 'Oriģināli paliek savā vietā.';
+  @override
+  String get convertCounting => 'Notiek piezīmju skaitīšana…';
+  @override
+  String get convertNoNotes => 'Šeit nav piezīmju, ko pārvērst.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Failu neizdevās nolasīt.';
+  @override
+  String get convertReasonPrint => 'Lapu neizdevās izdrukāt.';
+  @override
+  String get convertReasonOther => 'Ar šo failu kaut kas nogāja greizi.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Apturēt';
+  @override
+  String get convertStopping => 'Notiek apturēšana…';
+  @override
+  String get convertPaused => 'Apturēts, kamēr lietotne ir fonā';
+  @override
+  String get convertPreparing => 'Notiek sagatavošana…';
+  @override
+  String get convertBusy => 'Jau tiek veikta cita pārvēršana.';
+  @override
+  String get convertReportDone => 'Pārvēršana pabeigta';
+  @override
+  String get convertReportProblems => 'Daži faili netika pārvērsti';
+  @override
+  String get convertReportStopped => 'Pārvēršana apturēta';
+  @override
+  String get convertReportNone => 'Nekas netika pārvērsts';
+  @override
+  String convertReportConverted(int n) => 'Pārvērsti: $n';
+  @override
+  String convertReportIn(String place) => 'Mapē $place';
+  @override
+  String convertReportFailed(int n) => 'Nav pārvērsti: $n';
+  @override
+  String convertReportNotReached(int n) => 'Nesasniegti: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Disks ir pilns, tāpēc pārējais netika pārvērsts.';
+  @override
+  String get convertReportNoEngine =>
+      'PDF drukāšanas rīka vairs nav, tāpēc pārējais netika pārvērsts.';
+  @override
+  String get convertClose => 'Aizvērt';
+  @override
+  String get convertNeedsLibrary =>
+      'Lai pārvērstu failus, atveriet bibliotēku.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Pārvēršana neizdevās: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Pārvērst…';
+  @override
+  String get convertLibraryCommand => 'Pārvērst bibliotēku…';
+  @override
+  String get convertBookCommand => 'Pārvērst grāmatu…';
+  @override
+  String get convertPageCommand => 'Pārvērst tīmekļa lapu…';
 }

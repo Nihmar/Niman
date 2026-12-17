@@ -2735,13 +2735,9 @@ final class UkrainianStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Імпортовано до $folder (пропущено файлів: $count)';
   @override
-  String get convertAction => 'Перетворити на Markdown…';
-  @override
   String get epubConvertCommand => 'Перетворити EPUB на Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Перетворити EPUB на Markdown';
-  @override
-  String get convertTitle => 'Перетворити на Markdown';
   @override
   String get epubConvertReading => 'Читання книги…';
   @override
@@ -2755,8 +2751,6 @@ final class UkrainianStrings extends Strings {
   String get convertOneNoteDetail => 'Уся книга в одній нотатці';
   @override
   String get convertInto => 'До';
-  @override
-  String get convertTarget => 'Перетворити на';
   @override
   String get convertTargetNote => 'Нотатка Markdown';
   @override
@@ -2773,11 +2767,6 @@ final class UkrainianStrings extends Strings {
   String epubConvertNotABook(String name) => '«$name» не є читабельним EPUB';
   @override
   String get epubConvertTooLarge => 'Ця книга завелика для перетворення';
-  @override
-  String get epubConvertFailed => 'Не вдалося перетворити книгу';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Відкрийте бібліотеку, щоб перетворити книгу на нотатки';
   @override
   String get addBookToLibrary => 'Додати до бібліотеки';
   @override
@@ -2801,17 +2790,12 @@ final class UkrainianStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'Файли HTML: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Відкрийте бібліотеку, щоб перетворити вебсторінку на нотатку';
-  @override
   String htmlConvertUnreadable(String name) => '«$name» не вдалося прочитати';
   @override
   String get htmlConvertTooLarge => 'Ця сторінка завелика для перетворення';
   @override
   String get htmlConvertCharset =>
       'Кодування тексту цієї сторінки не підтримується';
-  @override
-  String get htmlConvertFailed => 'Не вдалося перетворити сторінку';
   @override
   String get htmlDropTitle => 'Що зробити з перетягнутим файлом HTML?';
   @override
@@ -2879,8 +2863,6 @@ final class UkrainianStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Експорт не вдався: $error';
   @override
-  String get exportFolderTitle => 'Експортувати теку…';
-  @override
   String get exportSelectionName => 'Вибране';
   @override
   String get exportLibraryTitle => 'Експортувати бібліотеку…';
@@ -2888,10 +2870,6 @@ final class UkrainianStrings extends Strings {
   String get exportNoteTitle => 'Експортувати нотатку…';
   @override
   String get exportNoteOpenOne => 'Відкрийте нотатку, щоб її експортувати';
-  @override
-  String exportFolderHint(String action) =>
-      'Щоб експортувати теку, відкрийте меню на її рядку в дереві й виберіть '
-      '«$action».';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -3129,6 +3107,16 @@ final class UkrainianStrings extends Strings {
   String get movedMessage => 'Переміщено';
   @override
   String treeMarkedCount(int count) => 'Вибрано: $count';
+  @override
+  String get treeBoxesTitle => 'Прапорці завжди видимі';
+  @override
+  String get treeBoxesSubtitle =>
+      'Прапорець у кінці кожного рядка списку файлів позначає його кліком; '
+      "відкриття нотатки зберігає позначки. Лише на комп'ютері.";
+  @override
+  String get selectRowAction => 'Вибрати';
+  @override
+  String get selectionCloseTooltip => 'Закрити вибір';
   @override
   String get deletedMessage => 'Видалено';
   @override
@@ -6802,4 +6790,116 @@ final class UkrainianStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Безкоштовна польська література та шкільна лектура';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Формат';
+  @override
+  String get convertHow => 'Як';
+  @override
+  String get convertWhere => 'Куди';
+  @override
+  String get convertHowBooks => 'Як, для книг';
+  @override
+  String get convertHowFile => 'Один файл на нотатку';
+  @override
+  String get convertHowFileDetail => 'Підпапки залишаються як є';
+  @override
+  String get convertHowBook => 'Одна книга';
+  @override
+  String get convertHowBookDetail => 'Кожна нотатка — розділ';
+  @override
+  String get convertHowZip => 'Усе в одному zip';
+  @override
+  String get convertHowZipDetail => 'Один файл для надсилання';
+  @override
+  String get convertPerChapterBooks => 'Папка для кожної книги';
+  @override
+  String get convertWhereOutsideFiles => 'У нову папку в обраному місці';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Лише файли нотаток; книги й сторінки стають нотатками в бібліотеці';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'У $folder · торкніться, щоб змінити';
+  @override
+  String get convertWhereBeside => 'Поруч з оригіналами';
+  @override
+  String get convertWhereBesideDetail => 'Кожен результат біля свого файлу';
+  @override
+  String convertLeftOut(String names) =>
+      'Нічого перетворювати, пропущено: $names';
+  @override
+  String convertKindNotes(int n) => 'Нотатки: $n';
+  @override
+  String convertKindBooks(int n) => 'Книги: $n';
+  @override
+  String convertKindPages(int n) => 'Вебсторінки: $n';
+  @override
+  String get convertOriginalsStay => 'Оригінали залишаються на своїх місцях.';
+  @override
+  String get convertCounting => 'Підрахунок нотаток…';
+  @override
+  String get convertNoNotes => 'Тут немає нотатки для перетворення.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Не вдалося прочитати файл.';
+  @override
+  String get convertReasonPrint => 'Не вдалося надрукувати сторінку.';
+  @override
+  String get convertReasonOther => 'З цим файлом щось пішло не так.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Зупинити';
+  @override
+  String get convertStopping => 'Зупинення…';
+  @override
+  String get convertPaused => 'Призупинено, поки застосунок у фоновому режимі';
+  @override
+  String get convertPreparing => 'Підготовка…';
+  @override
+  String get convertBusy => 'Інше перетворення вже виконується.';
+  @override
+  String get convertReportDone => 'Перетворення завершено';
+  @override
+  String get convertReportProblems => 'Деякі файли не вдалося перетворити';
+  @override
+  String get convertReportStopped => 'Перетворення зупинено';
+  @override
+  String get convertReportNone => 'Нічого не перетворено';
+  @override
+  String convertReportConverted(int n) => 'Перетворено: $n';
+  @override
+  String convertReportIn(String place) => 'У $place';
+  @override
+  String convertReportFailed(int n) => 'Не перетворено: $n';
+  @override
+  String convertReportNotReached(int n) => 'Не оброблено: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Диск заповнений, тому решту не перетворено.';
+  @override
+  String get convertReportNoEngine =>
+      'Засіб друку PDF зник, тому решту не перетворено.';
+  @override
+  String get convertClose => 'Закрити';
+  @override
+  String get convertNeedsLibrary =>
+      'Відкрийте бібліотеку, щоб перетворювати файли.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Перетворення не вдалося: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Перетворити…';
+  @override
+  String get convertLibraryCommand => 'Перетворити бібліотеку…';
+  @override
+  String get convertBookCommand => 'Перетворити книгу…';
+  @override
+  String get convertPageCommand => 'Перетворити вебсторінку…';
 }

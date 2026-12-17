@@ -2694,13 +2694,9 @@ final class AlbanianStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'U importua në $folder (skedarë të lënë jashtë: $count)';
   @override
-  String get convertAction => 'Shndërro në Markdown…';
-  @override
   String get epubConvertCommand => 'Shndërro EPUB në Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Shndërro një EPUB në Markdown';
-  @override
-  String get convertTitle => 'Shndërro në Markdown';
   @override
   String get epubConvertReading => 'Po lexohet libri…';
   @override
@@ -2714,8 +2710,6 @@ final class AlbanianStrings extends Strings {
   String get convertOneNoteDetail => 'I gjithë libri në një shënim të vetëm';
   @override
   String get convertInto => 'Në';
-  @override
-  String get convertTarget => 'Shndërro në';
   @override
   String get convertTargetNote => 'Shënim Markdown';
   @override
@@ -2734,11 +2728,6 @@ final class AlbanianStrings extends Strings {
   @override
   String get epubConvertTooLarge =>
       'Ky libër është shumë i madh për t’u shndërruar';
-  @override
-  String get epubConvertFailed => 'Libri nuk mund të shndërrohej';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Hapni një bibliotekë për ta shndërruar një libër në shënime';
   @override
   String get addBookToLibrary => 'Shto në bibliotekë';
   @override
@@ -2764,9 +2753,6 @@ final class AlbanianStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'Skedarë HTML: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Hapni një bibliotekë për ta shndërruar një faqe uebi në shënim';
-  @override
   String htmlConvertUnreadable(String name) => '“$name” nuk u lexua dot';
   @override
   String get htmlConvertTooLarge =>
@@ -2774,8 +2760,6 @@ final class AlbanianStrings extends Strings {
   @override
   String get htmlConvertCharset =>
       'Kodimi i tekstit të kësaj faqeje nuk mbështetet';
-  @override
-  String get htmlConvertFailed => 'Faqja nuk u shndërrua dot';
   @override
   String get htmlDropTitle => 'Çfarë të bëhet me HTML-në e lëshuar?';
   @override
@@ -2845,8 +2829,6 @@ final class AlbanianStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Eksportimi dështoi: $error';
   @override
-  String get exportFolderTitle => 'Eksporto dosjen…';
-  @override
   String get exportSelectionName => 'Përzgjedhja';
   @override
   String get exportLibraryTitle => 'Eksporto bibliotekën…';
@@ -2854,10 +2836,6 @@ final class AlbanianStrings extends Strings {
   String get exportNoteTitle => 'Eksporto shënimin…';
   @override
   String get exportNoteOpenOne => 'Hap një shënim për ta eksportuar';
-  @override
-  String exportFolderHint(String action) =>
-      'Për të eksportuar një dosje, hap menunë në rreshtin e saj në pemë dhe '
-      'zgjidh “$action”.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -3093,6 +3071,17 @@ final class AlbanianStrings extends Strings {
   String get movedMessage => 'U zhvendos';
   @override
   String treeMarkedCount(int count) => 'Të zgjedhura: $count';
+  @override
+  String get treeBoxesTitle => 'Kutitë e zgjedhjes gjithmonë të dukshme';
+  @override
+  String get treeBoxesSubtitle =>
+      'Një kuti zgjedhjeje në fund të çdo rreshti të listës së skedarëve e '
+      'shënon me një klik; hapja e një shënimi i ruan shenjat. Vetëm në '
+      'kompjuter.';
+  @override
+  String get selectRowAction => 'Zgjidh';
+  @override
+  String get selectionCloseTooltip => 'Mbyll përzgjedhjen';
   @override
   String get deletedMessage => 'U fshi';
   @override
@@ -6746,4 +6735,118 @@ final class AlbanianStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Letërsi polake falas dhe lektura shkollore';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Formati';
+  @override
+  String get convertHow => 'Si';
+  @override
+  String get convertWhere => 'Ku';
+  @override
+  String get convertHowBooks => 'Si, për librat';
+  @override
+  String get convertHowFile => 'Një skedar për çdo shënim';
+  @override
+  String get convertHowFileDetail => 'Nëndosjet mbeten siç janë';
+  @override
+  String get convertHowBook => 'Një libër';
+  @override
+  String get convertHowBookDetail => 'Çdo shënim është një kapitull';
+  @override
+  String get convertHowZip => 'Gjithçka në një zip';
+  @override
+  String get convertHowZipDetail => 'Një skedar për ta dërguar';
+  @override
+  String get convertPerChapterBooks => 'Një dosje për çdo libër';
+  @override
+  String get convertWhereOutsideFiles =>
+      'Në një dosje të re, në një vend që zgjidhni';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Vetëm skedarët e shënimeve; librat dhe faqet bëhen shënime të '
+      'bibliotekës';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'Në $folder · trokitni për ta ndryshuar';
+  @override
+  String get convertWhereBeside => 'Pranë origjinaleve';
+  @override
+  String get convertWhereBesideDetail => 'Çdo rezultat pranë skedarit të vet';
+  @override
+  String convertLeftOut(String names) =>
+      'Asgjë për të shndërruar, lënë jashtë: $names';
+  @override
+  String convertKindNotes(int n) => 'Shënime: $n';
+  @override
+  String convertKindBooks(int n) => 'Libra: $n';
+  @override
+  String convertKindPages(int n) => 'Faqe uebi: $n';
+  @override
+  String get convertOriginalsStay => 'Origjinalet mbeten aty ku janë.';
+  @override
+  String get convertCounting => 'Po numërohen shënimet…';
+  @override
+  String get convertNoNotes => 'Këtu nuk ka asnjë shënim për të shndërruar.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Skedari nuk mund të lexohej.';
+  @override
+  String get convertReasonPrint => 'Faqja nuk mund të printohej.';
+  @override
+  String get convertReasonOther => 'Diçka shkoi keq me këtë skedar.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Ndalo';
+  @override
+  String get convertStopping => 'Po ndalet…';
+  @override
+  String get convertPaused => 'Në pauzë ndërsa aplikacioni është në sfond';
+  @override
+  String get convertPreparing => 'Po përgatitet…';
+  @override
+  String get convertBusy => 'Një shndërrim tjetër është tashmë në ecuri.';
+  @override
+  String get convertReportDone => 'Shndërrimi u krye';
+  @override
+  String get convertReportProblems => 'Disa skedarë nuk u shndërruan';
+  @override
+  String get convertReportStopped => 'Shndërrimi u ndal';
+  @override
+  String get convertReportNone => 'Asgjë nuk u shndërrua';
+  @override
+  String convertReportConverted(int n) => 'Të shndërruara: $n';
+  @override
+  String convertReportIn(String place) => 'Në $place';
+  @override
+  String convertReportFailed(int n) => 'Të pashndërruara: $n';
+  @override
+  String convertReportNotReached(int n) => 'Të paarritura: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Disku është plot, ndaj pjesa tjetër nuk u shndërrua.';
+  @override
+  String get convertReportNoEngine =>
+      'Printeri PDF nuk ekziston më, ndaj pjesa tjetër nuk u shndërrua.';
+  @override
+  String get convertClose => 'Mbyll';
+  @override
+  String get convertNeedsLibrary =>
+      'Hapni një bibliotekë për të shndërruar skedarë.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Shndërrimi dështoi: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Shndërro…';
+  @override
+  String get convertLibraryCommand => 'Shndërro bibliotekën…';
+  @override
+  String get convertBookCommand => 'Shndërro një libër…';
+  @override
+  String get convertPageCommand => 'Shndërro një faqe uebi…';
 }

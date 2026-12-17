@@ -366,9 +366,9 @@ void main() {
     await settle(tester);
     expect(find.byKey(const Key('tree-menu-new-folder')), findsOneWidget);
     expect(
-      find.text(AppStrings.exportFolderTitle),
+      find.text(AppStrings.convertCommand),
       findsOneWidget,
-      reason: "the folder's export, not the library's",
+      reason: "the folder's Convert, not the library's",
     );
 
     await tester.tap(find.byKey(const Key('tree-menu-new-folder')));

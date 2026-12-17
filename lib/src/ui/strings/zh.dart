@@ -2413,13 +2413,9 @@ final class ChineseStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       '已导入到 $folder（跳过的文件：$count 个）';
   @override
-  String get convertAction => '转换为 Markdown…';
-  @override
   String get epubConvertCommand => '将 EPUB 转换为 Markdown…';
   @override
   String get epubConvertSettingsTitle => '将 EPUB 转换为 Markdown';
-  @override
-  String get convertTitle => '转换为 Markdown';
   @override
   String get epubConvertReading => '正在读取图书…';
   @override
@@ -2433,8 +2429,6 @@ final class ChineseStrings extends Strings {
   String get convertOneNoteDetail => '整本书放在一个笔记中';
   @override
   String get convertInto => '保存到';
-  @override
-  String get convertTarget => '转换为';
   @override
   String get convertTargetNote => 'Markdown 笔记';
   @override
@@ -2450,10 +2444,6 @@ final class ChineseStrings extends Strings {
   String epubConvertNotABook(String name) => '“$name” 不是可读取的 EPUB';
   @override
   String get epubConvertTooLarge => '这本书太大，无法转换';
-  @override
-  String get epubConvertFailed => '无法转换这本书';
-  @override
-  String get epubConvertNeedsLibrary => '请打开一个资料库，以便将图书转换为笔记';
   @override
   String get addBookToLibrary => '添加到文库';
   @override
@@ -2477,15 +2467,11 @@ final class ChineseStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML 文件：$count 个';
   @override
-  String get htmlConvertNeedsLibrary => '请打开一个资料库，以便将网页转换为笔记';
-  @override
   String htmlConvertUnreadable(String name) => '无法读取“$name”';
   @override
   String get htmlConvertTooLarge => '这个网页太大，无法转换';
   @override
   String get htmlConvertCharset => '不支持此网页的文本编码';
-  @override
-  String get htmlConvertFailed => '无法转换此网页';
   @override
   String get htmlDropTitle => '如何处理拖入的 HTML？';
   @override
@@ -2546,8 +2532,6 @@ final class ChineseStrings extends Strings {
   @override
   String exportFailed(Object error) => '导出失败：$error';
   @override
-  String get exportFolderTitle => '导出文件夹…';
-  @override
   String get exportSelectionName => '所选内容';
   @override
   String get exportLibraryTitle => '导出库…';
@@ -2555,9 +2539,6 @@ final class ChineseStrings extends Strings {
   String get exportNoteTitle => '导出笔记…';
   @override
   String get exportNoteOpenOne => '打开笔记后即可导出';
-  @override
-  String exportFolderHint(String action) =>
-      '要导出文件夹，请在文件树中打开其所在行的菜单，然后选择“$action”。';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -2770,6 +2751,14 @@ final class ChineseStrings extends Strings {
   String get movedMessage => '已移动';
   @override
   String treeMarkedCount(int count) => '已选：$count';
+  @override
+  String get treeBoxesTitle => '始终显示复选框';
+  @override
+  String get treeBoxesSubtitle => '文件列表每一行末尾显示一个复选框，单击即可勾选；打开笔记时勾选保持不变。仅限桌面端。';
+  @override
+  String get selectRowAction => '选择';
+  @override
+  String get selectionCloseTooltip => '关闭选择';
   @override
   String get deletedMessage => '已删除';
   @override
@@ -6018,4 +6007,110 @@ final class ChineseStrings extends Strings {
   String get catalogPublicTextos => '免费的西班牙语文学经典';
   @override
   String get catalogPublicWolneLektury => '免费的波兰语文学与学校读物';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => '格式';
+  @override
+  String get convertHow => '方式';
+  @override
+  String get convertWhere => '位置';
+  @override
+  String get convertHowBooks => '图书的转换方式';
+  @override
+  String get convertHowFile => '每个笔记一个文件';
+  @override
+  String get convertHowFileDetail => '子文件夹保持原样';
+  @override
+  String get convertHowBook => '一本书';
+  @override
+  String get convertHowBookDetail => '每个笔记为一章';
+  @override
+  String get convertHowZip => '全部打包为一个 zip';
+  @override
+  String get convertHowZipDetail => '只需发送一个文件';
+  @override
+  String get convertPerChapterBooks => '每本书一个文件夹';
+  @override
+  String get convertWhereOutsideFiles => '在您选择的位置新建文件夹';
+  @override
+  String get convertWhereOutsideMixed => '仅笔记的文件；图书和网页会成为文库中的笔记';
+  @override
+  String convertWhereLibraryAt(String folder) => '在 $folder · 点按可更改';
+  @override
+  String get convertWhereBeside => '原文件旁边';
+  @override
+  String get convertWhereBesideDetail => '每个结果放在其源文件旁';
+  @override
+  String convertLeftOut(String names) => '没有可转换的内容，已跳过：$names';
+  @override
+  String convertKindNotes(int n) => '笔记：$n';
+  @override
+  String convertKindBooks(int n) => '图书：$n';
+  @override
+  String convertKindPages(int n) => '网页：$n';
+  @override
+  String get convertOriginalsStay => '原文件保留在原处。';
+  @override
+  String get convertCounting => '正在统计笔记…';
+  @override
+  String get convertNoNotes => '这里没有可转换的笔记。';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => '无法读取此文件。';
+  @override
+  String get convertReasonPrint => '无法打印此页面。';
+  @override
+  String get convertReasonOther => '此文件出了点问题。';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => '停止';
+  @override
+  String get convertStopping => '正在停止…';
+  @override
+  String get convertPaused => '应用在后台时已暂停';
+  @override
+  String get convertPreparing => '正在准备…';
+  @override
+  String get convertBusy => '已有另一个转换正在运行。';
+  @override
+  String get convertReportDone => '转换完成';
+  @override
+  String get convertReportProblems => '部分文件未能转换';
+  @override
+  String get convertReportStopped => '转换已停止';
+  @override
+  String get convertReportNone => '没有任何内容被转换';
+  @override
+  String convertReportConverted(int n) => '已转换：$n';
+  @override
+  String convertReportIn(String place) => '位于 $place';
+  @override
+  String convertReportFailed(int n) => '未转换：$n';
+  @override
+  String convertReportNotReached(int n) => '未处理：$n';
+  @override
+  String get convertReportDiskFull => '磁盘已满，其余文件未转换。';
+  @override
+  String get convertReportNoEngine => 'PDF 打印程序已不存在，其余文件未转换。';
+  @override
+  String get convertClose => '关闭';
+  @override
+  String get convertNeedsLibrary => '请先打开文库，再转换文件。';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => '转换失败：$error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => '转换…';
+  @override
+  String get convertLibraryCommand => '转换库…';
+  @override
+  String get convertBookCommand => '转换一本书…';
+  @override
+  String get convertPageCommand => '转换网页…';
 }

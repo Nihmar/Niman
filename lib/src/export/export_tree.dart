@@ -38,12 +38,21 @@ import 'package:niman/src/export/epub_web_pictures.dart';
 import 'package:niman/src/export/export_tree_book.dart';
 import 'package:niman/src/export/export_tree_pages.dart';
 import 'package:niman/src/export/export_tree_printer.dart';
+import 'package:niman/src/export/export_tree_result.dart';
+import 'package:niman/src/export/export_tree_zip.dart';
+import 'package:niman/src/export/files/convert_hold.dart';
+import 'package:niman/src/export/files/convert_messages.dart'
+    show ConvertHold, ConvertHoldNotice;
+import 'package:niman/src/export/files/convert_stop.dart';
+import 'package:niman/src/export/files/export_failure.dart';
 import 'package:niman/src/export/paper_size.dart';
 import 'package:niman/src/export/pdf_webview.dart';
 import 'package:path/path.dart' as p;
 
 export 'package:niman/src/export/export_tree_printer.dart'
     show TreeExportNoEngine;
+export 'package:niman/src/export/export_tree_result.dart';
+export 'package:niman/src/export/files/export_failure.dart' show ExportFailure;
 
 const AppLogger _log = AppLogger(name: 'export');
 
@@ -134,9 +143,46 @@ final class TreeExport {
   /// How far it has got; null until the first entry is written.
   final ValueNotifier<ExportProgress?> progress;
 
-  final Completer<void> _done = Completer<void>();
+  /// Where a pause has got to: [ConvertHold.waiting] is the isolate at rest
+  /// between two entries.
+  final ValueNotifier<ConvertHold> hold = ValueNotifier<ConvertHold>(
+    ConvertHold.released,
+  );
+
+  bool _held = false;
+
+  /// Whether the export is held between two entries.
+  bool get isPaused => _held && !isOver;
+
+  /// Holds the export before its next entry: the one in hand is finished, so
+  /// the archive is never half written. A phone does this when the app leaves
+  /// the screen. A print the pause cut short is tried again, not left out.
+  void pause() {
+    if (_held || isOver || _cancelled) return;
+    _held = true;
+    _cancelPort?.send(true);
+  }
+
+  /// Lets a held export go on.
+  void resume() {
+    if (!_held) return;
+    _held = false;
+    if (!isOver) _cancelPort?.send(false);
+  }
+
+  final Completer<TreeExportResult> _done = Completer<TreeExportResult>();
   bool _cancelled = false;
   bool _settling = false;
+
+  /// Whether a cancel had to kill the isolate: it did not end within the
+  /// grace a cancel gives it.
+  @visibleForTesting
+  bool get killed => _killed;
+  bool _killed = false;
+
+  /// What the isolate left out, as it said so; and how many files it wrote.
+  final List<ExportFailure> _failures = <ExportFailure>[];
+  int _written = 0;
 
   /// Whether the isolate wrote the whole archive before it went: a cancel
   /// that lands after this is too late, and must not delete the export.
@@ -145,9 +191,11 @@ final class TreeExport {
   /// The isolate's cancellation mailbox, sent over the events port.
   SendPort? _cancelPort;
 
-  /// Completes when the zip is written; errors with the failure, or with
-  /// [ExportCancelled].
-  Future<void> get done => _done.future;
+  /// Completes when the zip is written, with what it left out (#1547): a
+  /// note that cannot be read, built or printed does not end a Markdown,
+  /// HTML or PDF zip. Errors with the failure, with [ExportCancelled], or —
+  /// when no file at all could be written — with [TreeExportNothingWritten].
+  Future<TreeExportResult> get done => _done.future;
 
   /// Whether the export is over, however it ended: [progress] is disposed
   /// with it, and a dialog that is first built after that has nothing to
@@ -225,7 +273,7 @@ final class TreeExport {
 
   /// Exports [dir] and answers when it is written: [start] without the
   /// watching, for a caller that does not show progress.
-  static Future<void> run({
+  static Future<TreeExportResult> run({
     required String dir,
     required String zipPath,
     required ExportTreeFormat format,
@@ -249,7 +297,7 @@ final class TreeExport {
       libraryPath: libraryPath,
       paths: paths,
     );
-    await export.done;
+    return await export.done;
   }
 
   void _listen() {
@@ -257,10 +305,14 @@ final class TreeExport {
     _events.listen((message) {
       if (message is ExportProgress) {
         progress.value = message;
+      } else if (message is ConvertHoldNotice) {
+        hold.value = message.state;
       } else if (message is SendPort) {
         // The isolate's cancellation mailbox: what lets a cancel close the
         // zip instead of killing the isolate with a file handle open.
         _cancelPort = message;
+        // A pause asked for before the isolate was listening.
+        if (_held) message.send(true);
       } else if (message is _TreeExportLog) {
         // Logged here, on the parent: the isolate's buffer goes with it.
         if (message.warning) {
@@ -274,14 +326,13 @@ final class TreeExport {
         unawaited(_settle(gauge, error: message));
       } else if (message is TreeExportPrint) {
         // The isolate's page, printed here: see [TreeExportPrint].
-        unawaited(
-          const WebViewPdfPrinter()
-              .print(message.htmlPath, message.pdfPath, paper: message.paper)
-              .then(message.reply.send),
-        );
+        unawaited(message.serve());
+      } else if (message is ExportFailure) {
+        _failures.add(message);
       } else if (message is _TreeExportDone) {
         // The whole archive is written; a cancel from here on is too late.
         _completed = true;
+        _written = message.written;
       }
     });
     _errors.listen(
@@ -309,10 +360,16 @@ final class TreeExport {
       // the snackbar says the export failed.
       await _removeZip();
       _done.completeError(error);
+    } else if (_failures.isNotEmpty && _written == 0) {
+      // Everything it was asked for failed: an archive with nothing in it is
+      // not an export.
+      await _removeZip();
+      _done.completeError(TreeExportNothingWritten(_failures));
     } else {
-      _done.complete();
+      _done.complete(TreeExportResult(written: _written, failures: _failures));
     }
     progress.dispose();
+    hold.dispose();
   }
 
   /// Removes the half-written zip; false when it is still there.
@@ -356,6 +413,7 @@ final class TreeExport {
         return;
       }
     }
+    _killed = true;
     _isolate.kill(priority: Isolate.immediate);
     await _done.future.then<void>((_) {}, onError: (Object _) {});
   }
@@ -384,8 +442,11 @@ final class _TreeExportLog {
 /// The isolate wrote the whole archive and is about to go: a cancel that
 /// lands from here on is too late, and must not delete a finished export.
 final class _TreeExportDone {
-  /// Creates the notice.
-  const new();
+  /// Creates the notice: the archive holds [written] files.
+  const new(this.written);
+
+  /// The files written, the folders not counted.
+  final int written;
 }
 
 /// The request the export isolate is spawned with.
@@ -420,8 +481,10 @@ Future<void> _exportTree(TreeExportRequest request) async {
   // The cancellation mailbox: the parent asks the export to stop, and the
   // encoder is closed on the way out instead of being torn off by a kill.
   final cancel = ReceivePort();
-  var cancelled = false;
-  cancel.listen((_) => cancelled = true);
+  // A page in the middle of a print is not waited for: the engine's process
+  // is killed, and the entry in hand ends at once (#1548).
+  final stop = ConvertStop();
+  listenForHold(cancel, stop, request.events);
   request.events.send(cancel.sendPort);
   // The EPUB is a zip with a package to end it: the book closes what the
   // encoder would, and the plain formats have no book. Its metadata and
@@ -462,7 +525,7 @@ Future<void> _exportTree(TreeExportRequest request) async {
   // A book's pictures from the web, downloaded here (#1309).
   final web = book == null
       ? null
-      : EpubWebPictures(isCancelled: () => cancelled);
+      : EpubWebPictures(isCancelled: () => stop.requested);
   // The PDF format's scratch: one page and one PDF at a time, reused.
   final scratch = request.format == ExportTreeFormat.pdf
       ? Directory.systemTemp.createTempSync('niman-tree-pdf-')
@@ -470,6 +533,7 @@ Future<void> _exportTree(TreeExportRequest request) async {
   // Whether the loop broke on a cancel: a cancel that lands after the last
   // entry is too late, and the archive it wrote is the whole export.
   var stopped = false;
+  var written = 0;
   try {
     // A book carries its chapters and the pictures they cite, not the
     // tree: a folder's attachments and its empty folders never enter the
@@ -482,8 +546,10 @@ Future<void> _exportTree(TreeExportRequest request) async {
     var sourceCount = 0;
     var done = 0;
     for (final entry in entries) {
-      // Between entries, where the zip is never half-written.
-      if (cancelled) {
+      // Between entries, where the zip is never half-written: a pause holds the
+      // run here, and a stop ends it.
+      await holdWhilePaused(stop, request.events);
+      if (stop.requested) {
         stopped = true;
         break;
       }
@@ -492,63 +558,46 @@ Future<void> _exportTree(TreeExportRequest request) async {
       // question waiting to happen (L8).
       if (entry.isDir) {
         encoder?.addArchiveFile(ArchiveFile.directory(entry.rel));
-      } else if (request.format == ExportTreeFormat.markdown) {
-        await encoder!.addFile(File(entry.abs), entry.rel);
-      } else if (ExportTreePages.isNote(entry.rel)) {
-        if (book != null) {
-          final ({int formulas, int sources}) drawn;
-          try {
-            drawn = await ExportTreeBook.addChapter(
-              book,
-              tree,
-              entry,
-              web: web!,
-              kanban: request.kanban,
-            );
-          } on EpubPicturesStopped {
-            // A stop heard while a picture came: the same as one heard
-            // between entries.
-            stopped = true;
-            break;
-          }
-          formulaCount += drawn.formulas;
-          sourceCount += drawn.sources;
-        } else {
-          final built = ExportTreePages.built(
-            ExportTreePages.readNote(entry.abs),
-            entry.rel,
+      } else if (book != null) {
+        final ({int formulas, int sources}) drawn;
+        try {
+          drawn = await ExportTreeBook.addChapter(
+            book,
             tree,
-            request.language,
-            // A PDF zip holds PDFs: its links point at them, not at pages
-            // the zip does not have.
-            request.format == ExportTreeFormat.pdf ? '.pdf' : '.html',
-            // A PDF page is printed from the scratch directory: a picture
-            // beside it in the zip has nothing to resolve against, so it is
-            // a `file:` URL the engine fetches.
-            embedPictures: request.format == ExportTreeFormat.pdf,
+            entry,
+            web: web!,
             kanban: request.kanban,
-            paper: request.paper,
           );
-          if (request.format == ExportTreeFormat.pdf) {
-            await ExportTreePrinter.printInto(
-              encoder!,
-              scratch!,
-              request.engine,
-              request.runner,
-              built.html,
-              tree.names[entry.rel]!,
-              parent: request.events,
-              // Each note on the sheet of its own (#1170).
-              paper: built.paper,
-            );
-          } else {
-            encoder!.addArchiveFile(
-              ArchiveFile.string('${tree.names[entry.rel]}.html', built.html),
-            );
-          }
+        } on EpubPicturesStopped {
+          // A stop heard while a picture came: the same as one heard
+          // between entries.
+          stopped = true;
+          break;
         }
-      } else {
-        if (encoder != null) await encoder.addFile(File(entry.abs), entry.rel);
+        formulaCount += drawn.formulas;
+        sourceCount += drawn.sources;
+      } else if (request.format == ExportTreeFormat.markdown ||
+          !ExportTreePages.isNote(entry.rel)) {
+        if (await ExportTreeZip.addFile(encoder!, entry, request.events)) {
+          written++;
+        }
+      } else if (await ExportTreeZip.addPage(
+        encoder!,
+        entry,
+        (
+          tree: tree,
+          language: request.language,
+          pdf: request.format == ExportTreeFormat.pdf,
+          kanban: request.kanban,
+          paper: request.paper,
+          scratch: scratch,
+          engine: request.engine,
+          runner: request.runner,
+        ),
+        request.events,
+        stop: stop,
+      )) {
+        written++;
       }
       done++;
       if (done % 8 == 0 || done == total) {
@@ -586,6 +635,7 @@ Future<void> _exportTree(TreeExportRequest request) async {
     }
     rethrow;
   } finally {
+    stop.close();
     cancel.close();
     await web?.close();
     try {
@@ -597,6 +647,6 @@ Future<void> _exportTree(TreeExportRequest request) async {
   if (!stopped) {
     // A cancel that arrives from here on is too late to stop anything; the
     // parent must not delete the archive it just finished.
-    request.events.send(const _TreeExportDone());
+    request.events.send(_TreeExportDone(written));
   }
 }

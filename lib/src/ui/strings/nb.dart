@@ -2664,13 +2664,9 @@ final class NorwegianStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Importert til $folder (utelatte filer: $count)';
   @override
-  String get convertAction => 'Konverter til Markdown…';
-  @override
   String get epubConvertCommand => 'Konverter EPUB til Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Konverter en EPUB til Markdown';
-  @override
-  String get convertTitle => 'Konverter til Markdown';
   @override
   String get epubConvertReading => 'Leser boken…';
   @override
@@ -2684,8 +2680,6 @@ final class NorwegianStrings extends Strings {
   String get convertOneNoteDetail => 'Hele boken i ett notat';
   @override
   String get convertInto => 'Til';
-  @override
-  String get convertTarget => 'Konverter til';
   @override
   String get convertTargetNote => 'Markdown-notat';
   @override
@@ -2702,11 +2696,6 @@ final class NorwegianStrings extends Strings {
   String epubConvertNotABook(String name) => '«$name» er ikke en lesbar EPUB';
   @override
   String get epubConvertTooLarge => 'Denne boken er for stor til å konverteres';
-  @override
-  String get epubConvertFailed => 'Boken kunne ikke konverteres';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Åpne et bibliotek for å konvertere en bok til notater';
   @override
   String get addBookToLibrary => 'Legg til i biblioteket';
   @override
@@ -2731,16 +2720,11 @@ final class NorwegianStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML-filer: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Åpne et bibliotek for å konvertere en nettside til et notat';
-  @override
   String htmlConvertUnreadable(String name) => '«$name» kunne ikke leses';
   @override
   String get htmlConvertTooLarge => 'Denne siden er for stor til å konverteres';
   @override
   String get htmlConvertCharset => 'Tekstkodingen på denne siden støttes ikke';
-  @override
-  String get htmlConvertFailed => 'Siden kunne ikke konverteres';
   @override
   String get htmlDropTitle => 'Hva skal gjøres med den slippede HTML-filen?';
   @override
@@ -2808,8 +2792,6 @@ final class NorwegianStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Eksporten mislyktes: $error';
   @override
-  String get exportFolderTitle => 'Eksporter mappe…';
-  @override
   String get exportSelectionName => 'Utvalg';
   @override
   String get exportLibraryTitle => 'Eksporter bibliotek…';
@@ -2817,10 +2799,6 @@ final class NorwegianStrings extends Strings {
   String get exportNoteTitle => 'Eksporter notat…';
   @override
   String get exportNoteOpenOne => 'Åpne et notat for å eksportere det';
-  @override
-  String exportFolderHint(String action) =>
-      'For å eksportere en mappe åpner du menyen på raden i treet og velger '
-      '«$action».';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -3056,6 +3034,16 @@ final class NorwegianStrings extends Strings {
   String get movedMessage => 'Flyttet';
   @override
   String treeMarkedCount(int count) => 'Valgt: $count';
+  @override
+  String get treeBoxesTitle => 'Avkrysningsbokser alltid synlige';
+  @override
+  String get treeBoxesSubtitle =>
+      'En avkrysningsboks i enden av hver rad i fillisten markerer den med et '
+      'klikk; å åpne et notat beholder markeringene. Bare på datamaskin.';
+  @override
+  String get selectRowAction => 'Velg';
+  @override
+  String get selectionCloseTooltip => 'Lukk utvalg';
   @override
   String get deletedMessage => 'Slettet';
   @override
@@ -6672,4 +6660,116 @@ final class NorwegianStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Gratis polsk litteratur og skolelektyre';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Format';
+  @override
+  String get convertHow => 'Hvordan';
+  @override
+  String get convertWhere => 'Hvor';
+  @override
+  String get convertHowBooks => 'Hvordan, for bøker';
+  @override
+  String get convertHowFile => 'Én fil per notat';
+  @override
+  String get convertHowFileDetail => 'Undermapper beholdes som de er';
+  @override
+  String get convertHowBook => 'Én bok';
+  @override
+  String get convertHowBookDetail => 'Hvert notat blir et kapittel';
+  @override
+  String get convertHowZip => 'Alt i én zip-fil';
+  @override
+  String get convertHowZipDetail => 'Én fil å sende';
+  @override
+  String get convertPerChapterBooks => 'En mappe for hver bok';
+  @override
+  String get convertWhereOutsideFiles => 'I en ny mappe, på et sted du velger';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Bare filene til notatene; bøker og nettsider blir notater i biblioteket';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'I $folder · trykk for å endre';
+  @override
+  String get convertWhereBeside => 'Ved siden av originalene';
+  @override
+  String get convertWhereBesideDetail =>
+      'Hvert resultat ved siden av filen sin';
+  @override
+  String convertLeftOut(String names) =>
+      'Ingenting å konvertere, utelatt: $names';
+  @override
+  String convertKindNotes(int n) => 'Notater: $n';
+  @override
+  String convertKindBooks(int n) => 'Bøker: $n';
+  @override
+  String convertKindPages(int n) => 'Nettsider: $n';
+  @override
+  String get convertOriginalsStay => 'Originalene blir værende der de er.';
+  @override
+  String get convertCounting => 'Teller notatene…';
+  @override
+  String get convertNoNotes => 'Det er ingen notater å konvertere her.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Filen kunne ikke leses.';
+  @override
+  String get convertReasonPrint => 'Siden kunne ikke skrives ut.';
+  @override
+  String get convertReasonOther => 'Noe gikk galt med denne filen.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Stopp';
+  @override
+  String get convertStopping => 'Stopper…';
+  @override
+  String get convertPaused => 'Satt på pause mens appen er i bakgrunnen';
+  @override
+  String get convertPreparing => 'Forbereder…';
+  @override
+  String get convertBusy => 'En annen konvertering pågår allerede.';
+  @override
+  String get convertReportDone => 'Konverteringen er ferdig';
+  @override
+  String get convertReportProblems => 'Noen filer ble ikke konvertert';
+  @override
+  String get convertReportStopped => 'Konverteringen ble stoppet';
+  @override
+  String get convertReportNone => 'Ingenting ble konvertert';
+  @override
+  String convertReportConverted(int n) => 'Konvertert: $n';
+  @override
+  String convertReportIn(String place) => 'I $place';
+  @override
+  String convertReportFailed(int n) => 'Ikke konvertert: $n';
+  @override
+  String convertReportNotReached(int n) => 'Ikke nådd: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Disken er full, så resten ble ikke konvertert.';
+  @override
+  String get convertReportNoEngine =>
+      'PDF-skriveren finnes ikke lenger, så resten ble ikke konvertert.';
+  @override
+  String get convertClose => 'Lukk';
+  @override
+  String get convertNeedsLibrary => 'Åpne et bibliotek for å konvertere filer.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Konverteringen mislyktes: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Konverter…';
+  @override
+  String get convertLibraryCommand => 'Konverter bibliotek…';
+  @override
+  String get convertBookCommand => 'Konverter en bok…';
+  @override
+  String get convertPageCommand => 'Konverter en nettside…';
 }

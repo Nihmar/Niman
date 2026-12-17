@@ -11,15 +11,18 @@ import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/folder_picker.dart';
 import 'package:niman/src/ui/shell_marked_batch.dart';
+import 'package:niman/src/ui/shell_marked_entries.dart';
 import 'package:niman/src/ui/shell_row_actions.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tree_drag.dart';
+import 'package:niman/src/ui/tree_marks.dart';
 
 /// The marked rows' actions, through the single row's own.
 final class ShellMarkedActions {
   /// Acts through [rows], the shell's actions on one row; [batch] gives
-  /// them their export, pin and copy (#1455).
-  new(this.rows, this.batch);
+  /// them their conversion, pin and copy (#1455, #1548). An action that is
+  /// carried out ends the selection (#1549) that [marks] holds.
+  new(this.rows, this.batch, this.marks);
 
   /// The actions on one row: their guard, their callbacks, their moves.
   final ShellRowActions rows;
@@ -27,11 +30,14 @@ final class ShellMarkedActions {
   /// What the marked rows are exported, pinned and duplicated with.
   final ShellMarkedBatch batch;
 
+  /// The rows marked, whose selection an action carried out ends.
+  final TreeMarks marks;
+
   /// The drop being carried out, or the last one: the next waits behind it.
   Future<void> _lastMove = Future<void>.value();
 
   /// The menu of [paths], at [anchor]: how many, then what they can be
-  /// given — Pin, Export…, Move…, Duplicate — and Delete.
+  /// given — Pin, Convert…, Move…, Duplicate — and Delete.
   Future<void> menu(
     BuildContext context,
     List<String> paths,
@@ -39,75 +45,66 @@ final class ShellMarkedActions {
   ) async {
     final facts = await batch.facts(paths);
     if (!context.mounted) return;
-    final pinnable = facts.pinnable.isNotEmpty;
-    final action = await showActionSheet<String>(
+    final action = await showActionSheet<MarkedAction>(
       context,
       anchor: anchor,
       title: AppStrings.treeMarkedCount(paths.length),
       items: (context) => [
-        if (pinnable)
-          ListTile(
-            key: const Key('marked-menu-pin'),
-            leading: Icon(
-              facts.unpins ? Icons.push_pin : Icons.push_pin_outlined,
+        for (final entry in markedEntries(facts))
+          if (entry.enabled)
+            ListTile(
+              key: Key('marked-menu-${entry.action.name}'),
+              leading: Icon(
+                entry.icon,
+                color: entry.destructive
+                    ? Theme.of(context).colorScheme.error
+                    : null,
+              ),
+              title: Text(entry.label),
+              onTap: () => Navigator.pop(context, entry.action),
             ),
-            title: Text(
-              facts.unpins ? AppStrings.actionUnpin : AppStrings.actionPin,
-            ),
-            onTap: () => Navigator.pop(context, 'pin'),
-          ),
-        ListTile(
-          key: const Key('marked-menu-export'),
-          leading: const Icon(Icons.save_alt_outlined),
-          title: Text('${AppStrings.exportTitle}…'),
-          onTap: () => Navigator.pop(context, 'export'),
-        ),
-        ListTile(
-          key: const Key('marked-menu-move'),
-          leading: const Icon(Icons.drive_folder_upload_outlined),
-          title: Text('${AppStrings.actionMove}…'),
-          onTap: () => Navigator.pop(context, 'move'),
-        ),
-        if (facts.files.isNotEmpty)
-          ListTile(
-            key: const Key('marked-menu-duplicate'),
-            leading: const Icon(Icons.copy_all_outlined),
-            title: Text(AppStrings.actionDuplicate),
-            onTap: () => Navigator.pop(context, 'duplicate'),
-          ),
-        ListTile(
-          key: const Key('marked-menu-delete'),
-          leading: Icon(
-            Icons.delete_outline,
-            color: Theme.of(context).colorScheme.error,
-          ),
-          title: Text(AppStrings.actionDelete),
-          onTap: () => Navigator.pop(context, 'delete'),
-        ),
       ],
     );
-    if (!context.mounted) return;
+    if (action == null || !context.mounted) return;
+    await run(context, action, paths, facts, anchor);
+  }
+
+  /// Carries out [action] on [paths], which [facts] describes, a pointer's
+  /// dialog growing from [anchor]. True once it was carried out, false when
+  /// the user turned back from its dialog: the selection (#1549) ends with
+  /// the one and stays through the other.
+  Future<bool> run(
+    BuildContext context,
+    MarkedAction action,
+    List<String> paths,
+    MarkedFacts facts,
+    Rect anchor,
+  ) async {
+    final bool done;
     switch (action) {
-      case 'pin':
-        await batch.pin(facts, unpin: facts.unpins);
-      case 'export':
-        await batch.export(context, paths, anchor);
-      case 'duplicate':
-        await batch.duplicate(context, facts);
-      case 'move':
-        await move(context, paths);
-      case 'delete':
-        await delete(context, paths);
+      case MarkedAction.pin:
+        done = await batch.pin(facts, unpin: facts.unpins);
+      case MarkedAction.convert:
+        done = await batch.convert(context, paths);
+      case MarkedAction.duplicate:
+        done = await batch.duplicate(context, facts);
+      case MarkedAction.move:
+        done = await move(context, paths);
+      case MarkedAction.delete:
+        done = await delete(context, paths);
     }
+    if (done && marks.selecting) marks.clear();
+    return done;
   }
 
   /// Moves [paths] into one folder chosen from a dialog: no folder among
   /// them, nor one inside them, is offered.
-  Future<void> move(BuildContext context, List<String> paths) async {
+  /// True once they were moved, false when the dialog was turned back from.
+  Future<bool> move(BuildContext context, List<String> paths) async {
     final ops = rows.controller.ops;
-    if (ops == null) return;
+    if (ops == null) return false;
     final folders = await rows.controller.tree.folders();
-    if (!context.mounted) return;
+    if (!context.mounted) return false;
     bool moving(String folder) =>
         paths.any((path) => folder == path || isUnder(path, folder));
     final target = await showFolderPicker(
@@ -122,8 +119,9 @@ final class ShellMarkedActions {
       ],
       ops: ops,
     );
-    if (target == null || !context.mounted) return;
+    if (target == null || !context.mounted) return false;
     await moveTo(context, paths, target);
+    return true;
   }
 
   /// Moves [paths] into [folder] — a drop's destination (#996), or the
@@ -203,11 +201,12 @@ final class ShellMarkedActions {
   /// Deletes [paths]: into the trash at once, one Undo bringing them all
   /// back; for good only once asked. Their own notes (#717) stay: that
   /// question is one file's, not a selection's.
-  Future<void> delete(BuildContext context, List<String> paths) async {
+  /// True once some were deleted, false when the question was answered no.
+  Future<bool> delete(BuildContext context, List<String> paths) async {
     final ops = rows.controller.ops;
-    if (ops == null) return;
+    if (ops == null) return false;
     final trash = await ops.trashEnabled;
-    if (!context.mounted) return;
+    if (!context.mounted) return false;
     if (!trash) {
       final sure = await showDialog<bool>(
         context: context,
@@ -227,7 +226,7 @@ final class ShellMarkedActions {
           ],
         ),
       );
-      if (sure != true || !context.mounted) return;
+      if (sure != true || !context.mounted) return false;
     }
     final gone = <String>[];
     final messenger = ScaffoldMessenger.of(context);
@@ -238,7 +237,7 @@ final class ShellMarkedActions {
         gone.add(path);
       }
     });
-    if (gone.isEmpty || !context.mounted) return;
+    if (gone.isEmpty || !context.mounted) return gone.isNotEmpty;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         persist: false,
@@ -263,5 +262,6 @@ final class ShellMarkedActions {
             : null,
       ),
     );
+    return true;
   }
 }

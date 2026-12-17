@@ -13,6 +13,7 @@ final class SettingsSearchEntry {
     required this.open,
     this.areaId,
     this.onHome = false,
+    this.keywords = '',
   });
 
   /// The row's title.
@@ -35,6 +36,10 @@ final class SettingsSearchEntry {
   /// itself — the command palette (#229). Null for the rows that sit on
   /// the settings home.
   final SettingsAreaId? areaId;
+
+  /// Words that find the row without being its title: what the entry it
+  /// replaced was called (#1548), so that searching for them still finds it.
+  final String keywords;
 
   /// True for the maintenance actions: they sit on the home itself, so
   /// opening them means clearing the search and flashing in place.

@@ -28,8 +28,15 @@ final class ExportTodoBlocks {
   Future<PrintedTodoBlocks> of({
     required String text,
     required String notePath,
+  }) => ofSources(ExportSources.todoBlockSources(text), notePath: notePath);
+
+  /// The same, for the [sources] of the fences, already taken from the note:
+  /// what a conversion that runs on another isolate sends here, in place of
+  /// the note's text.
+  Future<PrintedTodoBlocks> ofSources(
+    List<String> sources, {
+    required String notePath,
   }) async {
-    final sources = ExportSources.todoBlockSources(text);
     if (sources.isEmpty) return const <String, PrintedTodoBlock>{};
     // A tick a moment ago is in the files; the list is told by the map the
     // tasks have been read into.

@@ -2689,13 +2689,9 @@ final class SlovenianStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Uvoženo v $folder (izpuščene datoteke: $count)';
   @override
-  String get convertAction => 'Pretvori v Markdown…';
-  @override
   String get epubConvertCommand => 'Pretvori EPUB v Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Pretvori EPUB v Markdown';
-  @override
-  String get convertTitle => 'Pretvori v Markdown';
   @override
   String get epubConvertReading => 'Branje knjige…';
   @override
@@ -2709,8 +2705,6 @@ final class SlovenianStrings extends Strings {
   String get convertOneNoteDetail => 'Vsa knjiga v enem zapisku';
   @override
   String get convertInto => 'V';
-  @override
-  String get convertTarget => 'Pretvori v';
   @override
   String get convertTargetNote => 'Markdown opomba';
   @override
@@ -2727,11 +2721,6 @@ final class SlovenianStrings extends Strings {
   String epubConvertNotABook(String name) => '»$name« ni berljiv EPUB';
   @override
   String get epubConvertTooLarge => 'Ta knjiga je prevelika za pretvorbo';
-  @override
-  String get epubConvertFailed => 'Knjige ni bilo mogoče pretvoriti';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Odprite knjižnico, da knjigo pretvorite v zapiske';
   @override
   String get addBookToLibrary => 'Dodaj v knjižnico';
   @override
@@ -2756,17 +2745,12 @@ final class SlovenianStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'Datoteke HTML: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Odprite knjižnico, da spletno stran pretvorite v zapisek';
-  @override
   String htmlConvertUnreadable(String name) =>
       '»$name« ni bilo mogoče prebrati';
   @override
   String get htmlConvertTooLarge => 'Ta stran je prevelika za pretvorbo';
   @override
   String get htmlConvertCharset => 'Kodiranje besedila te strani ni podprto';
-  @override
-  String get htmlConvertFailed => 'Strani ni bilo mogoče pretvoriti';
   @override
   String get htmlDropTitle => 'Kaj storiti s spuščeno datoteko HTML?';
   @override
@@ -2834,8 +2818,6 @@ final class SlovenianStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Izvoz ni uspel: $error';
   @override
-  String get exportFolderTitle => 'Izvozi mapo…';
-  @override
   String get exportSelectionName => 'Izbor';
   @override
   String get exportLibraryTitle => 'Izvozi knjižnico…';
@@ -2843,10 +2825,6 @@ final class SlovenianStrings extends Strings {
   String get exportNoteTitle => 'Izvozi opombo…';
   @override
   String get exportNoteOpenOne => 'Odprite opombo, da jo izvozite';
-  @override
-  String exportFolderHint(String action) =>
-      'Če želite izvoziti mapo, v drevesu odprite meni na njeni vrstici in '
-      'izberite „$action“.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -3082,6 +3060,16 @@ final class SlovenianStrings extends Strings {
   String get movedMessage => 'Premaknjeno';
   @override
   String treeMarkedCount(int count) => 'Izbrano: $count';
+  @override
+  String get treeBoxesTitle => 'Potrditvena polja vedno vidna';
+  @override
+  String get treeBoxesSubtitle =>
+      'Potrditveno polje na koncu vsake vrstice seznama datotek jo označi s '
+      'klikom; odprtje zapiska ohrani oznake. Samo v računalniku.';
+  @override
+  String get selectRowAction => 'Izberi';
+  @override
+  String get selectionCloseTooltip => 'Zapri izbiro';
   @override
   String get deletedMessage => 'Izbrisano';
   @override
@@ -6754,4 +6742,116 @@ final class SlovenianStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Brezplačna poljska književnost in šolsko branje';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Format';
+  @override
+  String get convertHow => 'Kako';
+  @override
+  String get convertWhere => 'Kam';
+  @override
+  String get convertHowBooks => 'Kako, za knjige';
+  @override
+  String get convertHowFile => 'Ena datoteka na zapisek';
+  @override
+  String get convertHowFileDetail => 'Podmape ostanejo take, kot so';
+  @override
+  String get convertHowBook => 'Ena knjiga';
+  @override
+  String get convertHowBookDetail => 'Vsak zapisek je poglavje';
+  @override
+  String get convertHowZip => 'Vse v enem zipu';
+  @override
+  String get convertHowZipDetail => 'Ena datoteka za pošiljanje';
+  @override
+  String get convertPerChapterBooks => 'Mapa za vsako knjigo';
+  @override
+  String get convertWhereOutsideFiles => 'V novo mapo na izbranem mestu';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Samo datoteke zapiskov; knjige in strani postanejo zapiski v knjižnici';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'V $folder · tapnite za spremembo';
+  @override
+  String get convertWhereBeside => 'Poleg izvirnikov';
+  @override
+  String get convertWhereBesideDetail => 'Vsak rezultat ob svoji datoteki';
+  @override
+  String convertLeftOut(String names) => 'Nič za pretvorbo, izpuščeno: $names';
+  @override
+  String convertKindNotes(int n) => 'Zapiski: $n';
+  @override
+  String convertKindBooks(int n) => 'Knjige: $n';
+  @override
+  String convertKindPages(int n) => 'Spletne strani: $n';
+  @override
+  String get convertOriginalsStay => 'Izvirniki ostanejo, kjer so.';
+  @override
+  String get convertCounting => 'Štetje zapiskov…';
+  @override
+  String get convertNoNotes => 'Tukaj ni zapiska za pretvorbo.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Datoteke ni bilo mogoče prebrati.';
+  @override
+  String get convertReasonPrint => 'Strani ni bilo mogoče natisniti.';
+  @override
+  String get convertReasonOther => 'Pri tej datoteki je šlo nekaj narobe.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Ustavi';
+  @override
+  String get convertStopping => 'Ustavljanje…';
+  @override
+  String get convertPaused => 'Premor, dokler je aplikacija v ozadju';
+  @override
+  String get convertPreparing => 'Priprava…';
+  @override
+  String get convertBusy => 'Druga pretvorba že poteka.';
+  @override
+  String get convertReportDone => 'Pretvorba končana';
+  @override
+  String get convertReportProblems =>
+      'Nekaterih datotek ni bilo mogoče pretvoriti';
+  @override
+  String get convertReportStopped => 'Pretvorba ustavljena';
+  @override
+  String get convertReportNone => 'Nič ni bilo pretvorjeno';
+  @override
+  String convertReportConverted(int n) => 'Pretvorjeno: $n';
+  @override
+  String convertReportIn(String place) => 'V $place';
+  @override
+  String convertReportFailed(int n) => 'Nepretvorjeno: $n';
+  @override
+  String convertReportNotReached(int n) => 'Neobdelano: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Disk je poln, zato preostalo ni bilo pretvorjeno.';
+  @override
+  String get convertReportNoEngine =>
+      'Tiskalnika PDF ni več, zato preostalo ni bilo pretvorjeno.';
+  @override
+  String get convertClose => 'Zapri';
+  @override
+  String get convertNeedsLibrary =>
+      'Odprite knjižnico, da pretvorite datoteke.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Pretvorba ni uspela: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Pretvori…';
+  @override
+  String get convertLibraryCommand => 'Pretvori knjižnico…';
+  @override
+  String get convertBookCommand => 'Pretvori knjigo…';
+  @override
+  String get convertPageCommand => 'Pretvori spletno stran…';
 }

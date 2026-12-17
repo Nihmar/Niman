@@ -53,7 +53,7 @@ enum EpubBookAction {
     EpubBookAction.look => AppStrings.epubLookTitle,
     EpubBookAction.copyLink => AppStrings.copyPlaceLink,
     EpubBookAction.gather => AppStrings.gatherHighlightsAction,
-    EpubBookAction.convert => AppStrings.convertAction,
+    EpubBookAction.convert => AppStrings.convertCommand,
     EpubBookAction.edit => AppStrings.epubEditAction,
     EpubBookAction.openOutside => AppStrings.openInDefaultApp,
   };

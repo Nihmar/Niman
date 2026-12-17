@@ -9,8 +9,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/process_run.dart';
 import 'package:niman/src/export/export_tree.dart';
 import 'package:niman/src/export/export_tree_pages.dart';
+import 'package:niman/src/export/files/convert_messages.dart' show ConvertHold;
 import 'package:niman/src/export/pdf_webview.dart';
 import 'package:path/path.dart' as p;
+
+import '../support/unreadable_note.dart';
 
 /// The engine's stand-in for a folder's PDF run: writes the page itself as
 /// the "PDF", so the test can read what the page was. Top-level, so the
@@ -29,11 +32,91 @@ Future<ProcessAnswer> _printPage(
   return (exit: 0, stdout: '');
 }
 
-/// A Unix socket is the unreadable note the failure tests make: Windows has
-/// no such file for the walk to list, so they run on Linux and macOS.
-final String? _unixSocketsSkip = Platform.isWindows
-    ? 'a Unix socket is Linux and macOS'
-    : null;
+/// The engine's stand-in for a run in which one page does not print: the
+/// page that says `FAILME` makes the engine exit with an error.
+Future<ProcessAnswer> _printUnlessMarked(
+  String exe,
+  List<String> args, {
+  Duration? timeout,
+  int? outputLimit,
+}) async {
+  final html = Uri.parse(args.last).toFilePath();
+  if ((await File(html).readAsString()).contains('FAILME')) {
+    return (exit: 1, stdout: 'cannot print');
+  }
+  return await _printPage(
+    exe,
+    args,
+    timeout: timeout,
+    outputLimit: outputLimit,
+  );
+}
+
+/// The engine's stand-in for a page that never prints: a real process that
+/// outlives the test unless it is killed, the way a stuck browser does.
+Future<ProcessAnswer> _printHanging(
+  String exe,
+  List<String> args, {
+  Duration? timeout,
+  int? outputLimit,
+}) async {
+  File(_hangStarted).writeAsStringSync('started');
+  final answer = await runProcess(
+    Platform.isWindows ? 'ping' : 'sleep',
+    Platform.isWindows ? ['-n', '300', '127.0.0.1'] : ['300'],
+    timeout: timeout,
+  );
+  File(_hangEnded).writeAsStringSync('${answer.exit}');
+  return answer;
+}
+
+final String _hangStarted = p.join(
+  Directory.systemTemp.path,
+  'niman_tree_hang.started',
+);
+final String _hangEnded = p.join(
+  Directory.systemTemp.path,
+  'niman_tree_hang.ended',
+);
+
+/// The engine's stand-in for a print a pause cuts short: the first attempt at
+/// the page that says `PAUSEFAIL` waits for the test's word and then fails;
+/// the second prints.
+Future<ProcessAnswer> _printPauseFail(
+  String exe,
+  List<String> args, {
+  Duration? timeout,
+  int? outputLimit,
+}) async {
+  final html = Uri.parse(args.last).toFilePath();
+  if ((await File(html).readAsString()).contains('PAUSEFAIL')) {
+    final attempts = File(_attempts);
+    final first = !attempts.existsSync();
+    attempts.writeAsStringSync(first ? '1' : '2');
+    if (first) {
+      File(_hangStarted).writeAsStringSync('started');
+      while (!File(_released).existsSync()) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+      return (exit: 1, stdout: 'interrupted');
+    }
+  }
+  return await _printPage(
+    exe,
+    args,
+    timeout: timeout,
+    outputLimit: outputLimit,
+  );
+}
+
+final String _attempts = p.join(
+  Directory.systemTemp.path,
+  'niman_tree_hang.attempts',
+);
+final String _released = p.join(
+  Directory.systemTemp.path,
+  'niman_tree_hang.released',
+);
 
 /// Why the symlink tests do not run here, when the platform refuses to make
 /// a symbolic link — Windows without the privilege, for one.
@@ -53,7 +136,7 @@ final String? _symlinkSkip = () {
 /// macOS by default) holds `a.md` and `a.MD` as one file. Probed where the
 /// tests make their library.
 final String? _caseFoldSkip = () {
-  final dir = Directory.current.createTempSync('niman_case_');
+  final dir = Directory.systemTemp.createTempSync('niman_case_');
   try {
     File(p.join(dir.path, 'probe')).createSync();
     return File(p.join(dir.path, 'PROBE')).existsSync()
@@ -75,7 +158,7 @@ void main() {
   late String zip;
 
   setUp(() async {
-    lib = await Directory.current.createTemp('niman_tree_');
+    lib = await Directory.systemTemp.createTemp('niman_tree_');
     notes = p.join(lib.path, 'Notes');
     await Directory(p.join(notes, 'sub')).create(recursive: true);
     await Directory(p.join(lib.path, '.niman')).create(recursive: true);
@@ -167,6 +250,31 @@ void main() {
       expect(files['a.html'], isNot(contains('c.html')));
     },
   );
+
+  // #1547: the names of a selection are relative to the folder that holds it
+  // all, and so is what the pages read: the heading a link lands on, and the
+  // picture the engine fetches.
+  test('a selection in one folder finds its headings and pictures', () async {
+    File(p.join(notes, 'from.md'))
+        .writeAsStringSync('[[to#Issue #12]]\n\n![p](shot.png)\n');
+    File(p.join(notes, 'to.md')).writeAsStringSync('# Issue #12\n');
+    File(p.join(notes, 'shot.png')).writeAsBytesSync([1, 2, 3]);
+    final root = ExportTreePages.walkSelection(lib.path, [
+      'Notes/from.md',
+      'Notes/to.md',
+      'Notes/shot.png',
+    ]);
+    final page = ExportTreePages.built(
+      '[[to#Issue #12]]\n\n![p](shot.png)\n',
+      'from.md',
+      root,
+      'en',
+      '.pdf',
+      embedPictures: true,
+    ).html;
+    expect(page, contains(Uri.file(p.join(notes, 'shot.png')).toString()));
+    expect(page, contains('href="to.pdf#issue-12"'));
+  });
 
   test('what is gone, or hidden, is left out of a selection', () async {
     await TreeExport.run(
@@ -480,37 +588,74 @@ void main() {
     );
   });
 
-  /// Binds the unreadable note the failure tests use: a Unix socket is
-  /// listed as a file, so the walk takes it for a note, and opening it is
-  /// what fails — a read error in the middle of the walk, the way a
-  /// permission error would be, without `chmod`.
+  /// The unreadable note the failure tests use: listed in the walk, and
+  /// failing when it is read — the way a permission error would.
   Future<void> brokenNote() async {
-    final server = await ServerSocket.bind(
-      InternetAddress(
-        p.join(notes, 'broken.md'),
-        type: InternetAddressType.unix,
-      ),
-      0,
-    );
-    addTearDown(server.close);
+    await makeUnreadable(p.join(notes, 'broken.md'));
   }
 
-  test('a failed zip export leaves no archive behind', () async {
-    await brokenNote();
+  test(
+    'a note that cannot be read is left out of the zip, and named',
+    () async {
+      await brokenNote();
+      for (final format in [ExportTreeFormat.markdown, ExportTreeFormat.html]) {
+        final result = await TreeExport.run(
+          dir: notes,
+          zipPath: zip,
+          format: format,
+          language: 'en',
+        );
+        expect(result.failures.map((failure) => failure.path), ['broken.md']);
+        expect(result.failures.single.reason, isNotEmpty);
+        final files = await contents();
+        expect(files.keys.any((name) => name.startsWith('broken')), isFalse);
+        // The others are in it, and the archive reads whole.
+        expect(
+          files.keys,
+          contains(format == ExportTreeFormat.html ? 'b.html' : 'b.md'),
+        );
+        expect(result.written, files.length);
+      }
+    },
+  );
+
+  test('a note that does not print is left out of a PDF zip', () async {
+    await File(p.join(notes, 'bad.md')).writeAsString('# Bad\n\nFAILME\n');
+    final result = await TreeExport.run(
+      dir: notes,
+      zipPath: zip,
+      format: ExportTreeFormat.pdf,
+      language: 'en',
+      engine: 'engine',
+      runner: _printUnlessMarked,
+    );
+    expect(result.failures.map((failure) => failure.path), ['bad.md']);
+    final files = await contents();
+    expect(files.keys, containsAll(<String>['a.pdf', 'b.pdf', 'sub/c.pdf']));
+    expect(files.keys, isNot(contains('bad.pdf')));
+  });
+
+  test('a zip in which nothing could be written is a failure', () async {
+    final only = await Directory(p.join(lib.path, 'Only')).create();
+    await makeUnreadable(p.join(only.path, 'broken.md'));
     await expectLater(
       TreeExport.run(
-        dir: notes,
+        dir: only.path,
         zipPath: zip,
         format: ExportTreeFormat.markdown,
         language: 'en',
       ),
-      // The read of `broken.md` is what failed; an isolate's uncaught
-      // error crosses the port as its text.
-      throwsA(predicate<Object>((error) => '$error'.contains('broken.md'))),
+      throwsA(
+        isA<TreeExportNothingWritten>().having(
+          (error) => error.failures.single.path,
+          'path',
+          'broken.md',
+        ),
+      ),
     );
-    // The half-written zip is gone: what failed is not an export.
+    // What failed is not an export: no archive is left.
     expect(File(zip).existsSync(), isFalse);
-  }, skip: _unixSocketsSkip);
+  });
 
   test('a failed EPUB export leaves no archive behind', () async {
     await brokenNote();
@@ -524,10 +669,11 @@ void main() {
       ),
       throwsA(predicate<Object>((error) => '$error'.contains('broken.md'))),
     );
-    // The failure path used to close the book — a whole, readable EPUB
-    // holding the chapters written before it — and leave it there.
+    // A book with a chapter missing is not that book: it fails whole, and the
+    // failure path used to close it — a whole, readable EPUB holding the
+    // chapters written before it — and leave it there.
     expect(File(epub).existsSync(), isFalse);
-  }, skip: _unixSocketsSkip);
+  });
 
   test('a cancelled export leaves no zip behind', () async {
     // Enough entries that the isolate is still writing when the cancel
@@ -556,5 +702,131 @@ void main() {
 
     await expectLater(export.done, throwsA(isA<ExportCancelled>()));
     expect(File(zip).existsSync(), isFalse);
+  });
+
+  test('a stop in the middle of a print kills the engine at once', () async {
+    for (final mark in [_hangStarted, _hangEnded]) {
+      if (File(mark).existsSync()) File(mark).deleteSync();
+    }
+    final export = await TreeExport.start(
+      dir: notes,
+      zipPath: zip,
+      format: ExportTreeFormat.pdf,
+      language: 'en',
+      engine: 'engine',
+      runner: _printHanging,
+    );
+    final stopwatch = Stopwatch()..start();
+    while (!File(_hangStarted).existsSync()) {
+      if (stopwatch.elapsed > const Duration(seconds: 60)) fail('no print');
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
+    await export.cancel();
+    await expectLater(export.done, throwsA(isA<ExportCancelled>()));
+    // The engine's process was killed — it ended with a killed process's
+    // exit code, not its own timeout — and the isolate came back on its own,
+    // not killed after the grace a cancel gives it.
+    expect(export.killed, isFalse);
+    expect(File(_hangEnded).existsSync(), isTrue);
+    expect(int.parse(File(_hangEnded).readAsStringSync()), isNot(0));
+    expect(File(zip).existsSync(), isFalse);
+  });
+
+  group('a pause', () {
+    void forget() {
+      for (final mark in [_hangStarted, _attempts, _released]) {
+        if (File(mark).existsSync()) File(mark).deleteSync();
+      }
+    }
+
+    setUp(forget);
+    tearDown(forget);
+
+    Future<void> reaches(TreeExport export, ConvertHold state) {
+      final reached = Completer<void>();
+      void listener() {
+        if (export.hold.value == state && !reached.isCompleted) {
+          reached.complete();
+        }
+      }
+
+      export.hold.addListener(listener);
+      listener();
+      return reached.future
+          .timeout(const Duration(seconds: 60))
+          .whenComplete(() => export.hold.removeListener(listener));
+    }
+
+    test('holds the zip between two entries, and resume goes on', () async {
+      for (var at = 0; at < 300; at++) {
+        await File(p.join(notes, 'n$at.md')).writeAsString('# Note $at\n');
+      }
+      final export = await TreeExport.start(
+        dir: notes,
+        zipPath: zip,
+        format: ExportTreeFormat.markdown,
+        language: 'en',
+      );
+      export.pause();
+      await reaches(export, ConvertHold.waiting);
+      expect(export.isPaused, isTrue);
+      export.resume();
+      final result = await export.done.timeout(const Duration(seconds: 60));
+      expect(result.failures, isEmpty);
+      final names = {
+        for (final file in ZipDecoder().decodeBytes(
+          File(zip).readAsBytesSync(),
+        ))
+          file.name,
+      };
+      expect(names, contains('n299.md'));
+      expect(names, contains('sub/c.md'));
+    });
+
+    test('a stop frees a held zip', () async {
+      final export = await TreeExport.start(
+        dir: notes,
+        zipPath: zip,
+        format: ExportTreeFormat.markdown,
+        language: 'en',
+      );
+      export.pause();
+      await reaches(export, ConvertHold.waiting);
+      await export.cancel();
+      await expectLater(export.done, throwsA(isA<ExportCancelled>()));
+      expect(export.killed, isFalse);
+    });
+
+    test('a print the pause cut short is tried again, not left out', () async {
+      await File(p.join(notes, 'b.md')).writeAsString('# B\n\nPAUSEFAIL\n');
+      final export = await TreeExport.start(
+        dir: notes,
+        zipPath: zip,
+        format: ExportTreeFormat.pdf,
+        language: 'en',
+        engine: 'engine',
+        runner: _printPauseFail,
+      );
+      while (!File(_hangStarted).existsSync()) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+      export.pause();
+      // The isolate has heard it while it waits on the engine; only then does
+      // the engine fail.
+      await reaches(export, ConvertHold.heard);
+      File(_released).writeAsStringSync('go');
+      await reaches(export, ConvertHold.waiting);
+      export.resume();
+      final result = await export.done.timeout(const Duration(seconds: 60));
+      expect(result.failures, isEmpty);
+      expect(File(_attempts).readAsStringSync(), '2');
+      final names = {
+        for (final file in ZipDecoder().decodeBytes(
+          File(zip).readAsBytesSync(),
+        ))
+          file.name,
+      };
+      expect(names, containsAll(['a.pdf', 'b.pdf', 'sub/c.pdf']));
+    });
   });
 }

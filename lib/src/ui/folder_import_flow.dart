@@ -17,7 +17,7 @@ import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/import/folder/folder_import.dart';
 import 'package:niman/src/library/library_written.dart';
 import 'package:niman/src/library/session.dart';
-import 'package:niman/src/ui/convert_progress_dialog.dart';
+import 'package:niman/src/ui/import_progress_dialog.dart';
 import 'package:niman/src/ui/library_picker.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
@@ -131,7 +131,7 @@ final class FolderImportFlow {
       return;
     }
     final finished = indexed(import.done, root: root, attachments: attachments);
-    ConvertProgressDialog.show(
+    ImportProgressDialog.show(
       context,
       progress: import.progress,
       done: finished,

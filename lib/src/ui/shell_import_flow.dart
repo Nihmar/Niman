@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/capture/shared_page.dart';
+import 'package:niman/src/convert/convert_options.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/share_in.dart';
 import 'package:niman/src/epub/epub_archive.dart';
@@ -12,9 +13,8 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/markdown/note_bytes.dart';
 import 'package:niman/src/ui/attachment_view.dart';
 import 'package:niman/src/ui/capture/capture_flow.dart';
-import 'package:niman/src/ui/epub_convert_flow.dart';
+import 'package:niman/src/ui/convert/convert_flow.dart';
 import 'package:niman/src/ui/folder_import_flow.dart';
-import 'package:niman/src/ui/html_convert_flow.dart';
 import 'package:niman/src/ui/html_drop_flow.dart';
 import 'package:niman/src/ui/intent_features.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -29,8 +29,7 @@ final class ShellImportFlow {
     required this.controller,
     required this.guard,
     required this.capture,
-    required this.epubConvert,
-    required this.htmlConvert,
+    required this.convert,
     required this.attachDropped,
     required this.canAttachDropped,
     required this.shareText,
@@ -48,11 +47,8 @@ final class ShellImportFlow {
   /// Web pages captured as notes (#531).
   final CaptureFlow capture;
 
-  /// Books converted into notes (#1138).
-  final EpubConvertFlow epubConvert;
-
-  /// Web pages converted into notes (#1293).
-  final HtmlConvertFlow htmlConvert;
+  /// Books and web pages converted (#1138, #1293, #1548).
+  final ConvertFlow convert;
 
   /// Attaches files dropped on the window to the note on screen (#1250).
   final Future<bool> Function(List<String> paths) attachDropped;
@@ -132,7 +128,13 @@ final class ShellImportFlow {
     // `mimetype` the format opens on.
     if (isBook(name) || await looksLikeEpub(path)) {
       if (context.mounted) {
-        await epubConvert.run(context, path, name: name, consume: true);
+        await convert.convertFiles(
+          context,
+          [path],
+          name: name,
+          kind: ConvertKind.book,
+          consume: true,
+        );
       }
       return;
     }
@@ -141,7 +143,13 @@ final class ShellImportFlow {
     if (isHtmlFile(name) ||
         (p.extension(name).isEmpty && await looksLikeHtml(path))) {
       if (context.mounted) {
-        await htmlConvert.run(context, path, name: name, consume: true);
+        await convert.convertFiles(
+          context,
+          [path],
+          name: name,
+          kind: ConvertKind.page,
+          consume: true,
+        );
       }
       return;
     }
@@ -249,7 +257,7 @@ final class ShellImportFlow {
   Future<bool> dropPages(BuildContext context, List<String> paths) async {
     if (controller.root == null || !context.mounted) return false;
     await HtmlDropFlow(
-      convert: htmlConvert,
+      convert: convert,
       attach: attachDropped,
       canAttach: canAttachDropped,
     ).run(context, paths);
@@ -270,7 +278,7 @@ final class ShellImportFlow {
     // (#1138). With no library it is read on its own, by the screen that
     // opens one (#281).
     if (isBook(path)) {
-      await epubConvert.run(context, path);
+      await convert.convertFiles(context, [path]);
       return;
     }
     final root = controller.root;

@@ -2677,13 +2677,9 @@ final class HungarianStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Importálva ide: $folder (kihagyott fájlok: $count)';
   @override
-  String get convertAction => 'Átalakítás Markdownná…';
-  @override
   String get epubConvertCommand => 'EPUB átalakítása Markdownná…';
   @override
   String get epubConvertSettingsTitle => 'EPUB átalakítása Markdownná';
-  @override
-  String get convertTitle => 'Átalakítás Markdownná';
   @override
   String get epubConvertReading => 'A könyv olvasása…';
   @override
@@ -2697,8 +2693,6 @@ final class HungarianStrings extends Strings {
   String get convertOneNoteDetail => 'Az egész könyv egyetlen jegyzetben';
   @override
   String get convertInto => 'Ide';
-  @override
-  String get convertTarget => 'Átalakítás ebbe';
   @override
   String get convertTargetNote => 'Markdown jegyzet';
   @override
@@ -2715,11 +2709,6 @@ final class HungarianStrings extends Strings {
   String epubConvertNotABook(String name) => '„$name” nem olvasható EPUB';
   @override
   String get epubConvertTooLarge => 'Ez a könyv túl nagy az átalakításhoz';
-  @override
-  String get epubConvertFailed => 'A könyvet nem sikerült átalakítani';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Nyiss meg egy könyvtárat, hogy a könyvet jegyzetekké alakíthasd';
   @override
   String get addBookToLibrary => 'Hozzáadás a könyvtárhoz';
   @override
@@ -2744,16 +2733,11 @@ final class HungarianStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML-fájlok: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Nyiss meg egy könyvtárat, hogy a weboldalt jegyzetté alakíthasd';
-  @override
   String htmlConvertUnreadable(String name) => '„$name” nem olvasható';
   @override
   String get htmlConvertTooLarge => 'Ez az oldal túl nagy az átalakításhoz';
   @override
   String get htmlConvertCharset => 'Az oldal szövegkódolása nem támogatott';
-  @override
-  String get htmlConvertFailed => 'Az oldalt nem sikerült átalakítani';
   @override
   String get htmlDropTitle => 'Mi legyen az eldobott HTML-lel?';
   @override
@@ -2822,8 +2806,6 @@ final class HungarianStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Az exportálás nem sikerült: $error';
   @override
-  String get exportFolderTitle => 'Mappa exportálása…';
-  @override
   String get exportSelectionName => 'Kijelölés';
   @override
   String get exportLibraryTitle => 'Könyvtár exportálása…';
@@ -2831,10 +2813,6 @@ final class HungarianStrings extends Strings {
   String get exportNoteTitle => 'Jegyzet exportálása…';
   @override
   String get exportNoteOpenOne => 'Nyisson meg egy jegyzetet az exportáláshoz';
-  @override
-  String exportFolderHint(String action) =>
-      'Mappa exportálásához nyissa meg a sorához tartozó menüt a fában, és '
-      'válassza a „$action” parancsot.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -3074,6 +3052,17 @@ final class HungarianStrings extends Strings {
   String get movedMessage => 'Áthelyezve';
   @override
   String treeMarkedCount(int count) => 'Kijelölve: $count';
+  @override
+  String get treeBoxesTitle => 'Jelölőnégyzetek mindig láthatók';
+  @override
+  String get treeBoxesSubtitle =>
+      'A fájllista minden sorának végén lévő jelölőnégyzet egy kattintással '
+      'kijelöli a sort; jegyzet megnyitása megtartja a jelöléseket. Csak '
+      'számítógépen.';
+  @override
+  String get selectRowAction => 'Kijelölés';
+  @override
+  String get selectionCloseTooltip => 'Kijelölés bezárása';
   @override
   String get deletedMessage => 'Törölve';
   @override
@@ -6713,4 +6702,118 @@ final class HungarianStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Ingyenes lengyel irodalom és iskolai olvasmányok';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Formátum';
+  @override
+  String get convertHow => 'Hogyan';
+  @override
+  String get convertWhere => 'Hová';
+  @override
+  String get convertHowBooks => 'Hogyan, a könyvekhez';
+  @override
+  String get convertHowFile => 'Egy fájl jegyzetenként';
+  @override
+  String get convertHowFileDetail => 'Az almappák megmaradnak';
+  @override
+  String get convertHowBook => 'Egy könyv';
+  @override
+  String get convertHowBookDetail => 'Minden jegyzet egy fejezet';
+  @override
+  String get convertHowZip => 'Minden egy zipben';
+  @override
+  String get convertHowZipDetail => 'Egyetlen fájl a küldéshez';
+  @override
+  String get convertPerChapterBooks => 'Egy mappa minden könyvnek';
+  @override
+  String get convertWhereOutsideFiles => 'Új mappába, a választott helyre';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Csak a jegyzetek fájljai; a könyvek és a weboldalak a könyvtár '
+      'jegyzeteivé válnak';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'Ide: $folder · koppintson a módosításhoz';
+  @override
+  String get convertWhereBeside => 'Az eredetik mellé';
+  @override
+  String get convertWhereBesideDetail => 'Minden eredmény a saját fájlja mellé';
+  @override
+  String convertLeftOut(String names) =>
+      'Nincs mit átalakítani, kihagyva: $names';
+  @override
+  String convertKindNotes(int n) => 'Jegyzetek: $n';
+  @override
+  String convertKindBooks(int n) => 'Könyvek: $n';
+  @override
+  String convertKindPages(int n) => 'Weboldalak: $n';
+  @override
+  String get convertOriginalsStay => 'Az eredetik a helyükön maradnak.';
+  @override
+  String get convertCounting => 'Jegyzetek megszámolása…';
+  @override
+  String get convertNoNotes => 'Itt nincs átalakítandó jegyzet.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'A fájlt nem sikerült beolvasni.';
+  @override
+  String get convertReasonPrint => 'Az oldalt nem sikerült kinyomtatni.';
+  @override
+  String get convertReasonOther => 'Valami hiba történt ennél a fájlnál.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Leállítás';
+  @override
+  String get convertStopping => 'Leállítás folyamatban…';
+  @override
+  String get convertPaused =>
+      'Szüneteltetve, amíg az alkalmazás a háttérben van';
+  @override
+  String get convertPreparing => 'Előkészítés…';
+  @override
+  String get convertBusy => 'Már fut egy másik átalakítás.';
+  @override
+  String get convertReportDone => 'Az átalakítás kész';
+  @override
+  String get convertReportProblems => 'Néhány fájl nem lett átalakítva';
+  @override
+  String get convertReportStopped => 'Az átalakítás leállt';
+  @override
+  String get convertReportNone => 'Semmi nem lett átalakítva';
+  @override
+  String convertReportConverted(int n) => 'Átalakítva: $n';
+  @override
+  String convertReportIn(String place) => 'Helye: $place';
+  @override
+  String convertReportFailed(int n) => 'Nem alakítva át: $n';
+  @override
+  String convertReportNotReached(int n) => 'El sem kezdve: $n';
+  @override
+  String get convertReportDiskFull =>
+      'A lemez megtelt, ezért a többi nem lett átalakítva.';
+  @override
+  String get convertReportNoEngine =>
+      'A PDF-nyomtató eltűnt, ezért a többi nem lett átalakítva.';
+  @override
+  String get convertClose => 'Bezárás';
+  @override
+  String get convertNeedsLibrary =>
+      'Nyisson meg egy könyvtárat a fájlok átalakításához.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Az átalakítás nem sikerült: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Átalakítás…';
+  @override
+  String get convertLibraryCommand => 'Könyvtár átalakítása…';
+  @override
+  String get convertBookCommand => 'Könyv átalakítása…';
+  @override
+  String get convertPageCommand => 'Weboldal átalakítása…';
 }

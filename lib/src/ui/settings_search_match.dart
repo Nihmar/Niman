@@ -17,7 +17,8 @@ List<SettingsSearchEntry> matchSettingsEntries(
       if (words.every(
         (word) =>
             entry.title.toLowerCase().contains(word) ||
-            entry.area.toLowerCase().contains(word),
+            entry.area.toLowerCase().contains(word) ||
+            entry.keywords.toLowerCase().contains(word),
       ))
         entry,
   ];

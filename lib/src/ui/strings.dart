@@ -1603,10 +1603,8 @@ final class AppStrings {
   static String get importFolderReading => _s.importFolderReading;
   static String importFolderSkipped(String folder, int count) =>
       _s.importFolderSkipped(folder, count);
-  static String get convertAction => _s.convertAction;
   static String get epubConvertCommand => _s.epubConvertCommand;
   static String get epubConvertSettingsTitle => _s.epubConvertSettingsTitle;
-  static String get convertTitle => _s.convertTitle;
   static String get epubConvertReading => _s.epubConvertReading;
   static String get convertPerChapter => _s.convertPerChapter;
   static String convertPerChapterDetail(int notes, int folders) =>
@@ -1614,7 +1612,6 @@ final class AppStrings {
   static String get convertOneNote => _s.convertOneNote;
   static String get convertOneNoteDetail => _s.convertOneNoteDetail;
   static String get convertInto => _s.convertInto;
-  static String get convertTarget => _s.convertTarget;
   static String get convertTargetNote => _s.convertTargetNote;
   static String get convertStart => _s.convertStart;
   static String convertProgress(int done, int total) =>
@@ -1625,8 +1622,6 @@ final class AppStrings {
   static String epubConvertNotABook(String name) =>
       _s.epubConvertNotABook(name);
   static String get epubConvertTooLarge => _s.epubConvertTooLarge;
-  static String get epubConvertFailed => _s.epubConvertFailed;
-  static String get epubConvertNeedsLibrary => _s.epubConvertNeedsLibrary;
   static String get addBookToLibrary => _s.addBookToLibrary;
   static String addBookFailed(String name) => _s.addBookFailed(name);
   static String get convertChapterName => _s.convertChapterName;
@@ -1638,12 +1633,10 @@ final class AppStrings {
   static String get htmlConvertPickTitle => _s.htmlConvertPickTitle;
   static String get htmlConvertReading => _s.htmlConvertReading;
   static String htmlConvertMany(int count) => _s.htmlConvertMany(count);
-  static String get htmlConvertNeedsLibrary => _s.htmlConvertNeedsLibrary;
   static String htmlConvertUnreadable(String name) =>
       _s.htmlConvertUnreadable(name);
   static String get htmlConvertTooLarge => _s.htmlConvertTooLarge;
   static String get htmlConvertCharset => _s.htmlConvertCharset;
-  static String get htmlConvertFailed => _s.htmlConvertFailed;
   static String get htmlDropTitle => _s.htmlDropTitle;
   static String get htmlDropConvertDetail => _s.htmlDropConvertDetail;
   static String get htmlDropAttach => _s.htmlDropAttach;
@@ -1701,12 +1694,10 @@ final class AppStrings {
 
   static String get exportFormatMarkdown => _s.exportFormatMarkdown;
   static String get exportFormatHtml => _s.exportFormatHtml;
-  static String get exportFolderTitle => _s.exportFolderTitle;
   static String get exportSelectionName => _s.exportSelectionName;
   static String get exportLibraryTitle => _s.exportLibraryTitle;
   static String get exportNoteTitle => _s.exportNoteTitle;
   static String get exportNoteOpenOne => _s.exportNoteOpenOne;
-  static String exportFolderHint(String action) => _s.exportFolderHint(action);
   static String get exportFormatPdf => _s.exportFormatPdf;
   static String get exportFormatEpub => _s.exportFormatEpub;
   static String get exportEpubNoMetadataTitle => _s.exportEpubNoMetadataTitle;
@@ -1820,6 +1811,10 @@ final class AppStrings {
   static String get movedToTrash => _s.movedToTrash;
   static String get movedMessage => _s.movedMessage;
   static String treeMarkedCount(int count) => _s.treeMarkedCount(count);
+  static String get treeBoxesTitle => _s.treeBoxesTitle;
+  static String get treeBoxesSubtitle => _s.treeBoxesSubtitle;
+  static String get selectRowAction => _s.selectRowAction;
+  static String get selectionCloseTooltip => _s.selectionCloseTooltip;
   static String get deletedMessage => _s.deletedMessage;
   static String deleteForeverConfirm(String name) =>
       _s.deleteForeverConfirm(name);
@@ -3261,4 +3256,63 @@ final class AppStrings {
   static String get catalogPublicGutenberg => _s.catalogPublicGutenberg;
   static String get catalogPublicTextos => _s.catalogPublicTextos;
   static String get catalogPublicWolneLektury => _s.catalogPublicWolneLektury;
+
+  // Convert: its dialog, its run and its report (#1548).
+  static String get convertFormat => _s.convertFormat;
+  static String get convertHow => _s.convertHow;
+  static String get convertWhere => _s.convertWhere;
+  static String get convertHowBooks => _s.convertHowBooks;
+  static String get convertHowFile => _s.convertHowFile;
+  static String get convertHowFileDetail => _s.convertHowFileDetail;
+  static String get convertHowBook => _s.convertHowBook;
+  static String get convertHowBookDetail => _s.convertHowBookDetail;
+  static String get convertHowZip => _s.convertHowZip;
+  static String get convertHowZipDetail => _s.convertHowZipDetail;
+  static String get convertPerChapterBooks => _s.convertPerChapterBooks;
+  static String get convertWhereOutsideFiles => _s.convertWhereOutsideFiles;
+  static String get convertWhereOutsideMixed => _s.convertWhereOutsideMixed;
+  static String convertWhereLibraryAt(String folder) =>
+      _s.convertWhereLibraryAt(folder);
+  static String get convertWhereBeside => _s.convertWhereBeside;
+  static String get convertWhereBesideDetail => _s.convertWhereBesideDetail;
+  static String convertLeftOut(String names) => _s.convertLeftOut(names);
+  static String convertKindNotes(int n) => _s.convertKindNotes(n);
+  static String convertKindBooks(int n) => _s.convertKindBooks(n);
+  static String convertKindPages(int n) => _s.convertKindPages(n);
+  static String get convertOriginalsStay => _s.convertOriginalsStay;
+  static String get convertCounting => _s.convertCounting;
+  static String get convertNoNotes => _s.convertNoNotes;
+
+  // Convert: its dialog, its run and its report (#1548).
+  static String get convertReasonUnreadable => _s.convertReasonUnreadable;
+  static String get convertReasonPrint => _s.convertReasonPrint;
+  static String get convertReasonOther => _s.convertReasonOther;
+
+  // Convert: its dialog, its run and its report (#1548).
+  static String get convertStop => _s.convertStop;
+  static String get convertStopping => _s.convertStopping;
+  static String get convertPaused => _s.convertPaused;
+  static String get convertPreparing => _s.convertPreparing;
+  static String get convertBusy => _s.convertBusy;
+  static String get convertReportDone => _s.convertReportDone;
+  static String get convertReportProblems => _s.convertReportProblems;
+  static String get convertReportStopped => _s.convertReportStopped;
+  static String get convertReportNone => _s.convertReportNone;
+  static String convertReportConverted(int n) => _s.convertReportConverted(n);
+  static String convertReportIn(String place) => _s.convertReportIn(place);
+  static String convertReportFailed(int n) => _s.convertReportFailed(n);
+  static String convertReportNotReached(int n) => _s.convertReportNotReached(n);
+  static String get convertReportDiskFull => _s.convertReportDiskFull;
+  static String get convertReportNoEngine => _s.convertReportNoEngine;
+  static String get convertClose => _s.convertClose;
+  static String get convertNeedsLibrary => _s.convertNeedsLibrary;
+
+  // Convert: its dialog, its run and its report (#1548).
+  static String convertFailed(Object error) => _s.convertFailed(error);
+
+  // Convert: its dialog, its run and its report (#1548).
+  static String get convertCommand => _s.convertCommand;
+  static String get convertLibraryCommand => _s.convertLibraryCommand;
+  static String get convertBookCommand => _s.convertBookCommand;
+  static String get convertPageCommand => _s.convertPageCommand;
 }

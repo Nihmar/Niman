@@ -9,7 +9,6 @@ import 'package:niman/src/calendar/calendar_source.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/frame_cost.dart';
 import 'package:niman/src/core/launch_requests.dart';
-import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/core/share_in.dart';
@@ -18,9 +17,7 @@ import 'package:niman/src/core/tray.dart';
 import 'package:niman/src/editor/editor_only.dart';
 import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/export/pdf_printer.dart';
-import 'package:niman/src/import/html/html_file.dart';
 import 'package:niman/src/library/new_item_folder.dart';
-import 'package:niman/src/library/note_relocation.dart' show linkRewriteBatch;
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ocr/ocr_installation.dart';
 import 'package:niman/src/ocr/ocr_queue.dart';
@@ -37,16 +34,16 @@ import 'package:niman/src/ui/deferred_listenable.dart';
 import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/dismiss_chain.dart';
 import 'package:niman/src/ui/dock/close_overlay_action.dart';
-import 'package:niman/src/ui/epub_convert_flow.dart';
 import 'package:niman/src/ui/expanded_folders.dart';
+import 'package:niman/src/ui/export_seams.dart';
 import 'package:niman/src/ui/feature_off.dart';
 import 'package:niman/src/ui/features_link.dart';
 import 'package:niman/src/ui/history/history_flow.dart';
-import 'package:niman/src/ui/html_convert_flow.dart';
 import 'package:niman/src/ui/journal/journal_flow.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/kinds/flashcards/review_tab.dart';
 import 'package:niman/src/ui/link_update_dialog.dart';
+import 'package:niman/src/ui/links_progress_notice.dart';
 import 'package:niman/src/ui/mac_menu_bar.dart';
 import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/outside_files.dart';
@@ -55,12 +52,13 @@ import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/shell_annotation_flow.dart';
 import 'package:niman/src/ui/shell_commands.dart';
 import 'package:niman/src/ui/shell_compare_tab.dart';
+import 'package:niman/src/ui/shell_convert_flows.dart';
 import 'package:niman/src/ui/shell_create_flow.dart';
 import 'package:niman/src/ui/shell_dock.dart';
-import 'package:niman/src/ui/shell_export_flow.dart';
 import 'package:niman/src/ui/shell_fab.dart';
 import 'package:niman/src/ui/shell_features_intro.dart';
 import 'package:niman/src/ui/shell_files_pane.dart';
+import 'package:niman/src/ui/shell_guard.dart';
 import 'package:niman/src/ui/shell_home_widgets.dart';
 import 'package:niman/src/ui/shell_import_flow.dart';
 import 'package:niman/src/ui/shell_inbound_routes.dart';
@@ -112,6 +110,8 @@ import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tour/tour_host.dart';
 import 'package:niman/src/ui/trash.dart';
 import 'package:niman/src/ui/tree_click_clock.dart';
+import 'package:niman/src/ui/tree_marks.dart';
+import 'package:niman/src/ui/tree_selection_flow.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/ui/window_controller.dart';
 import 'package:niman/src/ui/zen_mode.dart';
@@ -257,7 +257,6 @@ final class LibraryShell extends ConsumerStatefulWidget {
 final class _LibraryShellState extends ConsumerState<LibraryShell>
     with WidgetsBindingObserver {
   final ExpandedFolders _expanded = ExpandedFolders();
-  bool _busy = false;
 
   /// What is selected and what shows, and what the note about to open is
   /// asked (#1256): every transition between screens goes through it, and
@@ -576,54 +575,37 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     _selection.selectFolder(item.path, expand: false);
   }
 
-  /// The exports: a note, a folder, the library (#24).
-  late final ShellExportFlow _exportFlow = ShellExportFlow(
+  /// Convert…, and Export slides as PDF (#1548): from the tree, the palette,
+  /// Settings, a drop and a share.
+  late final ShellConvertFlows _flows = ShellConvertFlows(
     controller: widget.controller,
+    seams: ExportSeams(
+      pdfPrinter: widget.pdfPrinter,
+      epubExport: widget.epubExport,
+      saveExportFile: widget.saveExportFile,
+      pickExportFolder: widget.pickExportFolder,
+      wide: () => _wide,
+    ),
     guard: _guard,
     saveOpen: () => widget.unsavedTracker.saveAll(),
-    saveExportFile: widget.saveExportFile,
-    pickExportFolder: widget.pickExportFolder,
-    pdfPrinter: widget.pdfPrinter,
     pdfEngineLookup: widget.pdfEngineLookup,
     epubMetadataProblem: widget.epubMetadataProblem,
-    epubExport: widget.epubExport,
     linkSource: () => _settings.linkSource,
-    todoBlocks: _tasks.exportBlocks,
-    wide: () => _wide,
-    shownNote: () => _shown.isAttachment ? null : _shown.path,
+    todoBlocks: _tasks.convertBlocks,
     reveal: _selection.revealFolder,
-  );
-
-  /// Converting a book into notes (#1138): from its row in the reader, the
-  /// tree, the palette, a drop or a share.
-  late final EpubConvertFlow _epubConvert = EpubConvertFlow(
-    session: widget.controller,
-    reveal: _selection.revealFolder,
-    open: _opener.fromLink,
-  );
-
-  /// Converting a web page into a note (#1293), from the same places.
-  late final HtmlConvertFlow _htmlConvert = HtmlConvertFlow(
-    session: widget.controller,
-    reveal: _selection.revealFolder,
-    exports: _exportFlow.seams,
     open: _opener.fromLink,
   );
 
   /// Converts the book or the web page at [path], absolute.
-  void _convertBook(String path) => unawaited(
-    isHtmlFile(path)
-        ? _htmlConvert.run(context, path)
-        : _epubConvert.run(context, path),
-  );
+  void _convertFile(String path) =>
+      unawaited(_flows.convert.convertFiles(context, [path]));
 
   /// Shares, Notion exports, books and folders brought in from outside.
   late final ShellImportFlow _imports = ShellImportFlow(
     controller: widget.controller,
     guard: _guard,
     capture: _captureFlow,
-    epubConvert: _epubConvert,
-    htmlConvert: _htmlConvert,
+    convert: _flows.convert,
     attachDropped: _noteActions.attachDropped,
     canAttachDropped: () => _noteActions.canAttachDropped,
     shareText: _quickNote.share,
@@ -639,21 +621,36 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     _rowActions,
     ShellMarkedBatch(
       rows: _rowActions,
-      exportSelection: (context, paths, anchor) =>
-          _exportFlow.runSelectionExport(context, paths, anchor: anchor),
+      convertSelection: (context, picks, onStarted) =>
+          _flows.convert.convertPicks(context, picks, onStarted: onStarted),
     ),
+    _marks,
+  );
+
+  /// The rows marked together, in the list and in the grid (#712, #1549).
+  final TreeMarks _marks = TreeMarks();
+
+  /// The touch selection over them (#1549).
+  late final TreeSelectionFlow _selecting = TreeSelectionFlow(
+    marks: _marks,
+    actions: _markedActions,
+    nav: _nav,
+    selection: _selection,
+    context: () => context,
+    mounted: () => mounted,
   );
 
   /// The tree's and the grid's menus: a row's, the empty space's, and the
   /// footer's New menu (issue #100 moved them into [ShellTreeMenus]).
   late final ShellTreeMenus _treeMenus = ShellTreeMenus(
     rows: _rowActions,
-    exports: _exportFlow,
+    convert: _flows.convert,
     journal: _journalFlow,
     capture: _captureFlow,
     features: () => _features,
     offersOcr: () => _ocr.offers,
     wide: () => _wide,
+    startSelection: _selecting.start,
   );
 
   late final ShellRowActions _rowActions = ShellRowActions(
@@ -665,7 +662,9 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     onLinksRewritten: () {
       if (mounted) _selection.reload();
     },
-    onLinksProgress: _showLinksProgress,
+    onLinksProgress: (done, total) {
+      if (mounted) showLinksProgress(context, done, total);
+    },
     // The links in the tasks follow the move too (#1152).
     taskLinks: TaskLinkRewriter(
       map: _tasks.links,
@@ -708,16 +707,8 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     onOpenInNewTab: (path) => _workspace.show(path, newTab: true),
     onOpenBeside: (path) => _workspace.openBeside(path, SplitAxis.right),
     onHistory: _openHistory,
-    onExport: (path, anchor) =>
-        _exportFlow.runNoteExport(context, path, anchor: anchor),
-    onExportFolder: (path, anchor) =>
-        _exportFlow.runRowFolderExport(context, path, anchor),
+    onConvert: (picks) => _flows.convert.convertPicks(context, picks),
     onRecognize: _ocr.recognize,
-    onConvertFile: (path) {
-      if (widget.controller.root case final root?) {
-        _convertBook(p.join(root, path));
-      }
-    },
   );
 
   /// Note creation from the library's templates (#51, T-M4-07): the flow
@@ -767,10 +758,10 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   );
 
   /// What the settings ask of this shell: how many reminders a Features
-  /// switch cancelled (#1109), the exports Settings → Export starts (#1411).
+  /// switch cancelled (#1109), the conversions Settings starts (#1411, #1548).
   late final SettingsHost _settingsHost = SettingsHost(
     featureReconcile: () => _tasks.todo.featureReconcile,
-    exports: _exportFlow.settingsExports,
+    convert: _flows.settings(() => _shown.isAttachment ? null : _shown.path),
   );
 
   /// The open notes' kinds as their views report them, and the raw editor
@@ -847,7 +838,8 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     tasks: _tasks,
     unsaved: widget.unsavedTracker,
     window: widget.window,
-    exports: _exportFlow,
+    convert: _flows.convert,
+    slides: _flows.slides,
     rows: _rowActions,
     palette: () => _palette,
     read: ref.read,
@@ -886,7 +878,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     annotating: () => _annotations.enabled,
     annotate: _annotate,
     ocrActions: () => _ocr.actions,
-    convertBook: _convertBook,
+    convertBook: _convertFile,
     tasks: _tasks,
     unsaved: widget.unsavedTracker,
     spellCheck: widget.spellCheck,
@@ -901,7 +893,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     openNote: _opener.fromLink,
     tabBodyFor: _bodies.bodyFor,
     wide: () => _wide,
-    exports: _exportFlow.seams,
+    exports: _flows.seams,
     context: () => context,
     mounted: () => mounted,
   );
@@ -962,9 +954,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     quickNote: _quickNote,
     createFlow: _createFlow,
     captureFlow: _captureFlow,
-    exportFlow: _exportFlow,
-    epubConvert: _epubConvert,
-    htmlConvert: _htmlConvert,
+    convert: _flows.convert,
     journalFlow: _journalFlow,
     journalUi: () => _journalUi,
     immersive: _immersive,
@@ -1288,6 +1278,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       ..start()
       ..pushStudy();
     _workspaceFollow.attach();
+    _selecting.attach();
     _workspace.unsavedPaths = _unsavedRelPaths;
     widget.controller.librarySettings.features.addListener(
       _tabs.featuresChanged,
@@ -1339,6 +1330,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     _bodies.dispose();
     _treeFocus.dispose();
     _workspaceFollow.detach();
+    _selecting.detach();
     widget.controller.librarySettings.features.removeListener(
       _tabs.featuresChanged,
     );
@@ -1358,6 +1350,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     _immersive.removeListener(_rebuild);
     _immersive.dispose();
     _tabsListenable.dispose();
+    _marks.dispose();
     _selection.dispose();
     _expanded.dispose();
     _workspace.dispose();
@@ -1396,23 +1389,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     _lifecycle.changed(state);
   }
 
-  /// Says how far the rewrite of the links to a note that moved has come
-  /// (#1041), in one snack bar that is replaced as it goes and leaves when it
-  /// is done: a rewrite of a thousand notes runs after the move has returned,
-  /// and would otherwise be unseen. A rewrite of a few notes is over before
-  /// it would be read, and says nothing.
-  void _showLinksProgress(int done, int total) {
-    if (!mounted || total <= linkRewriteBatch) return;
-    final messenger = ScaffoldMessenger.of(context)..clearSnackBars();
-    if (done >= total) return;
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(AppStrings.linksUpdating(done, total)),
-        duration: const Duration(seconds: 30),
-      ),
-    );
-  }
-
   @override
   void didUpdateWidget(covariant LibraryShell oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -1426,26 +1402,12 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     activeNote: () => _shown.path,
   );
 
-  Future<void> _guard(Future<void> Function() action) async {
-    // Pure reentrancy flag (no UI reads it): no setState around it, so a
-    // guarded action rebuilds once for its own state instead of three
-    // times around the transition it animates (issue #4).
-    if (_busy) return;
-    _busy = true;
-    try {
-      await action();
-    } on Object catch (error) {
-      const AppLogger(name: 'shell').error('guarded action failed: $error');
-      if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(AppStrings.shellActionFailed)));
-      }
-      return;
-    } finally {
-      _busy = false;
-    }
-  }
+  late final ShellGuard _guardian = ShellGuard(
+    context: () => context,
+    mounted: () => mounted,
+  );
+
+  Future<void> _guard(Future<void> Function() action) => _guardian.run(action);
 
   /// Annotates a place of a book or a PDF in its companion note, over the
   /// file (#284).
@@ -1585,6 +1547,8 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
           _selection.treeVisible &&
           _files.gridInFolder,
       onBackStep: _files.gridUp,
+      selecting: _marks.selectingListenable,
+      onLeaveSelection: _selecting.end,
       onSwitchLibrary: () => _windows.switchLibrary(context),
       onNewItem: (item) => _treeMenus.newItemInFiles(context, item),
       // The touch way into the palette (#206); the desktop has a key.
@@ -1654,6 +1618,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     palette: _palette,
     journalUi: _journalUi,
     syncActions: _syncActions,
+    selecting: _selecting,
     workspace: _workspace,
     openNotesButton: _openNotes.button,
     sortToggle: _bodies.sortToggle,
@@ -1850,6 +1815,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     menus: _treeMenus,
     rows: _rowActions,
     marked: _markedActions,
+    selecting: _selecting,
     editing: _treeEditing,
     onToggle: _selection.toggleFolder,
     onSelect: _treeOpen.fromPane,

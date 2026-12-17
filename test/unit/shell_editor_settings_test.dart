@@ -90,6 +90,9 @@ final class _CountedReads implements LibrarySession, LibraryPreferences {
   Future<TreeView> get treeView => _read(_inner.librarySettings.treeView);
 
   @override
+  Future<bool> get treeBoxes => _read(_inner.librarySettings.treeBoxes);
+
+  @override
   Future<double> get treeWidth => _read(_inner.librarySettings.treeWidth);
 
   @override
@@ -252,6 +255,17 @@ void main() {
     expect(read.copyWith(findOptions: 'word').smartTypography, isTrue);
   });
 
+  test('the read picks up the check boxes of the list (#1549)', () async {
+    final session = FakeLibrarySession();
+    final off = await ShellEditorSettings.read(session);
+    expect(off.treeBoxes, isFalse);
+    await session.setTreeBoxes(enabled: true);
+    final read = await ShellEditorSettings.read(session);
+    expect(read.treeBoxes, isTrue);
+    expect(read.copyWith(treeSort: TreeSort.nameDesc).treeBoxes, isTrue);
+    expect(read, isNot(off));
+  });
+
   test('the read picks up converting HTML on paste (#1397)', () async {
     final session = FakeLibrarySession();
     final off = await ShellEditorSettings.read(session);
@@ -272,7 +286,7 @@ void main() {
     expect(settings, ShellEditorSettings.defaults);
     expect(
       session.reads,
-      24,
+      25,
       reason: 'every setting the session answers; the two folders ride on ops',
     );
     expect(

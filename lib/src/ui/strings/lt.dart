@@ -2710,13 +2710,9 @@ final class LithuanianStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Importuota į $folder (praleisti failai: $count)';
   @override
-  String get convertAction => 'Konvertuoti į Markdown…';
-  @override
   String get epubConvertCommand => 'Konvertuoti EPUB į Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Konvertuoti EPUB į Markdown';
-  @override
-  String get convertTitle => 'Konvertuoti į Markdown';
   @override
   String get epubConvertReading => 'Skaitoma knyga…';
   @override
@@ -2730,8 +2726,6 @@ final class LithuanianStrings extends Strings {
   String get convertOneNoteDetail => 'Visa knyga vienoje pastaboje';
   @override
   String get convertInto => 'Į';
-  @override
-  String get convertTarget => 'Konvertuoti į';
   @override
   String get convertTargetNote => 'Markdown pastaba';
   @override
@@ -2748,11 +2742,6 @@ final class LithuanianStrings extends Strings {
   String epubConvertNotABook(String name) => '„$name“ nėra skaitomas EPUB';
   @override
   String get epubConvertTooLarge => 'Ši knyga per didelė konvertuoti';
-  @override
-  String get epubConvertFailed => 'Knygos konvertuoti nepavyko';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Atidarykite biblioteką, kad knygą konvertuotumėte į pastabas';
   @override
   String get addBookToLibrary => 'Pridėti į biblioteką';
   @override
@@ -2776,16 +2765,11 @@ final class LithuanianStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML failai: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Atidarykite biblioteką, kad tinklalapį konvertuotumėte į pastabą';
-  @override
   String htmlConvertUnreadable(String name) => '„$name“ nepavyko perskaityti';
   @override
   String get htmlConvertTooLarge => 'Šis puslapis per didelis konvertuoti';
   @override
   String get htmlConvertCharset => 'Šio puslapio teksto koduotė nepalaikoma';
-  @override
-  String get htmlConvertFailed => 'Puslapio konvertuoti nepavyko';
   @override
   String get htmlDropTitle => 'Ką daryti su numestu HTML?';
   @override
@@ -2855,8 +2839,6 @@ final class LithuanianStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Eksportuoti nepavyko: $error';
   @override
-  String get exportFolderTitle => 'Eksportuoti aplanką…';
-  @override
   String get exportSelectionName => 'Pasirinkimas';
   @override
   String get exportLibraryTitle => 'Eksportuoti biblioteką…';
@@ -2864,10 +2846,6 @@ final class LithuanianStrings extends Strings {
   String get exportNoteTitle => 'Eksportuoti pastabą…';
   @override
   String get exportNoteOpenOne => 'Atidarykite pastabą, kad ją eksportuotumėte';
-  @override
-  String exportFolderHint(String action) =>
-      'Norėdami eksportuoti aplanką, medyje atidarykite jo eilutės meniu ir '
-      'pasirinkite „$action“.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -3104,6 +3082,16 @@ final class LithuanianStrings extends Strings {
   String get movedMessage => 'Perkelta';
   @override
   String treeMarkedCount(int count) => 'Pažymėta: $count';
+  @override
+  String get treeBoxesTitle => 'Žymimieji langeliai visada matomi';
+  @override
+  String get treeBoxesSubtitle =>
+      'Žymimasis langelis kiekvienos failų sąrašo eilutės gale pažymi ją '
+      'spustelėjus; atidarius užrašą žymės išlieka. Tik kompiuteryje.';
+  @override
+  String get selectRowAction => 'Pažymėti';
+  @override
+  String get selectionCloseTooltip => 'Uždaryti pasirinkimą';
   @override
   String get deletedMessage => 'Ištrintas';
   @override
@@ -6798,4 +6786,120 @@ final class LithuanianStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Nemokama lenkų literatūra ir mokyklinė lektūra';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Formatas';
+  @override
+  String get convertHow => 'Kaip';
+  @override
+  String get convertWhere => 'Kur';
+  @override
+  String get convertHowBooks => 'Kaip, knygoms';
+  @override
+  String get convertHowFile => 'Vienas failas kiekvienam užrašui';
+  @override
+  String get convertHowFileDetail => 'Poaplankiai lieka tokie, kokie yra';
+  @override
+  String get convertHowBook => 'Viena knyga';
+  @override
+  String get convertHowBookDetail => 'Kiekvienas užrašas – skyrius';
+  @override
+  String get convertHowZip => 'Viskas viename zip faile';
+  @override
+  String get convertHowZipDetail => 'Vienas failas, kurį lengva išsiųsti';
+  @override
+  String get convertPerChapterBooks => 'Aplankas kiekvienai knygai';
+  @override
+  String get convertWhereOutsideFiles =>
+      'Naujame aplanke, jūsų pasirinktoje vietoje';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Tik užrašų failai; knygos ir tinklalapiai tampa bibliotekos užrašais';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'Aplanke $folder · palieskite, kad pakeistumėte';
+  @override
+  String get convertWhereBeside => 'Šalia originalų';
+  @override
+  String get convertWhereBesideDetail =>
+      'Kiekvienas rezultatas šalia savo failo';
+  @override
+  String convertLeftOut(String names) =>
+      'Nėra ko konvertuoti, praleista: $names';
+  @override
+  String convertKindNotes(int n) => 'Užrašai: $n';
+  @override
+  String convertKindBooks(int n) => 'Knygos: $n';
+  @override
+  String convertKindPages(int n) => 'Tinklalapiai: $n';
+  @override
+  String get convertOriginalsStay => 'Originalai lieka savo vietoje.';
+  @override
+  String get convertCounting => 'Skaičiuojami užrašai…';
+  @override
+  String get convertNoNotes =>
+      'Čia nėra užrašų, kuriuos būtų galima konvertuoti.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Nepavyko perskaityti failo.';
+  @override
+  String get convertReasonPrint => 'Nepavyko išspausdinti puslapio.';
+  @override
+  String get convertReasonOther => 'Su šiuo failu kažkas nepavyko.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Stabdyti';
+  @override
+  String get convertStopping => 'Stabdoma…';
+  @override
+  String get convertPaused => 'Pristabdyta, kol programa veikia fone';
+  @override
+  String get convertPreparing => 'Ruošiama…';
+  @override
+  String get convertBusy => 'Kita konversija jau vykdoma.';
+  @override
+  String get convertReportDone => 'Konversija baigta';
+  @override
+  String get convertReportProblems => 'Kai kurie failai nebuvo konvertuoti';
+  @override
+  String get convertReportStopped => 'Konversija sustabdyta';
+  @override
+  String get convertReportNone => 'Nieko nekonvertuota';
+  @override
+  String convertReportConverted(int n) => 'Konvertuota: $n';
+  @override
+  String convertReportIn(String place) => 'Aplanke $place';
+  @override
+  String convertReportFailed(int n) => 'Nekonvertuota: $n';
+  @override
+  String convertReportNotReached(int n) => 'Nepasiekta: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Diskas pilnas, todėl likusi dalis nebuvo konvertuota.';
+  @override
+  String get convertReportNoEngine =>
+      'PDF spausdinimo priemonės nebėra, todėl likusi dalis nebuvo '
+      'konvertuota.';
+  @override
+  String get convertClose => 'Uždaryti';
+  @override
+  String get convertNeedsLibrary =>
+      'Norėdami konvertuoti failus, atidarykite biblioteką.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Konvertuoti nepavyko: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Konvertuoti…';
+  @override
+  String get convertLibraryCommand => 'Konvertuoti biblioteką…';
+  @override
+  String get convertBookCommand => 'Konvertuoti knygą…';
+  @override
+  String get convertPageCommand => 'Konvertuoti tinklalapį…';
 }

@@ -79,8 +79,8 @@ any step; nothing of it is left in your library.
 - [Shelf](shelf.md) — the library's books, and OPDS catalogs to browse.
 - [Organization](organization.md) — trash, history, templates, tags — and
   reading pictures, PDFs and books.
-- [Export](export.md) — a note, a folder or the library out as Markdown,
-  HTML, PDF or EPUB.
+- [Convert](export.md) — notes out as Markdown, HTML, PDF or EPUB, a book or a
+  web page into notes.
 - [Journal](journal.md) — one note per day, with a calendar and a template.
 - [Tasks and reminders](tasks.md) — todo.txt plus `rem:` alarms.
 - [Themes](themes.md) — the shipped palettes, and a theme of your own.

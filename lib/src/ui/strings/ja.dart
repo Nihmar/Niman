@@ -2469,13 +2469,9 @@ final class JapaneseStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       '$folder に読み込みました（除外したファイル：$count 件）';
   @override
-  String get convertAction => 'Markdown に変換…';
-  @override
   String get epubConvertCommand => 'EPUB を Markdown に変換…';
   @override
   String get epubConvertSettingsTitle => 'EPUB を Markdown に変換';
-  @override
-  String get convertTitle => 'Markdown に変換';
   @override
   String get epubConvertReading => '本を読み込んでいます…';
   @override
@@ -2489,8 +2485,6 @@ final class JapaneseStrings extends Strings {
   String get convertOneNoteDetail => '本全体を1つのノートに';
   @override
   String get convertInto => '保存先';
-  @override
-  String get convertTarget => '変換先';
   @override
   String get convertTargetNote => 'Markdownノート';
   @override
@@ -2506,10 +2500,6 @@ final class JapaneseStrings extends Strings {
   String epubConvertNotABook(String name) => '「$name」 は読み込める EPUB ではありません';
   @override
   String get epubConvertTooLarge => 'この本は大きすぎて変換できません';
-  @override
-  String get epubConvertFailed => '本を変換できませんでした';
-  @override
-  String get epubConvertNeedsLibrary => '本をノートに変換するにはライブラリを開いてください';
   @override
   String get addBookToLibrary => 'ライブラリに追加';
   @override
@@ -2533,15 +2523,11 @@ final class JapaneseStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML ファイル：$count 件';
   @override
-  String get htmlConvertNeedsLibrary => 'Web ページをノートに変換するにはライブラリを開いてください';
-  @override
   String htmlConvertUnreadable(String name) => '「$name」 を読み込めませんでした';
   @override
   String get htmlConvertTooLarge => 'このページは大きすぎて変換できません';
   @override
   String get htmlConvertCharset => 'このページの文字エンコーディングには対応していません';
-  @override
-  String get htmlConvertFailed => 'ページを変換できませんでした';
   @override
   String get htmlDropTitle => 'ドロップした HTML をどうしますか？';
   @override
@@ -2602,8 +2588,6 @@ final class JapaneseStrings extends Strings {
   @override
   String exportFailed(Object error) => 'エクスポートに失敗しました: $error';
   @override
-  String get exportFolderTitle => 'フォルダーをエクスポート…';
-  @override
   String get exportSelectionName => '選択';
   @override
   String get exportLibraryTitle => 'ライブラリをエクスポート…';
@@ -2611,9 +2595,6 @@ final class JapaneseStrings extends Strings {
   String get exportNoteTitle => 'ノートをエクスポート…';
   @override
   String get exportNoteOpenOne => 'ノートを開くとエクスポートできます';
-  @override
-  String exportFolderHint(String action) =>
-      'フォルダーをエクスポートするには、ツリーでその行のメニューを開いて「$action」を選びます。';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -2832,6 +2813,15 @@ final class JapaneseStrings extends Strings {
   String get movedMessage => '移動しました';
   @override
   String treeMarkedCount(int count) => '選択中: $count';
+  @override
+  String get treeBoxesTitle => 'チェックボックスを常に表示';
+  @override
+  String get treeBoxesSubtitle =>
+      'ファイル一覧の各行の右端にチェックボックスを表示し、クリックで選択できます。ノートを開いても選択は残ります。デスクトップのみ。';
+  @override
+  String get selectRowAction => '選択';
+  @override
+  String get selectionCloseTooltip => '選択を閉じる';
   @override
   String get deletedMessage => '削除しました';
   @override
@@ -6148,4 +6138,110 @@ final class JapaneseStrings extends Strings {
   String get catalogPublicTextos => 'スペイン語の無料の文学クラシック';
   @override
   String get catalogPublicWolneLektury => 'ポーランド語の無料の文学作品と学校の課題図書';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => '形式';
+  @override
+  String get convertHow => '方法';
+  @override
+  String get convertWhere => '保存先';
+  @override
+  String get convertHowBooks => '本の場合';
+  @override
+  String get convertHowFile => 'ノートごとに1ファイル';
+  @override
+  String get convertHowFileDetail => 'サブフォルダはそのまま';
+  @override
+  String get convertHowBook => '1冊の本';
+  @override
+  String get convertHowBookDetail => '各ノートが1章になります';
+  @override
+  String get convertHowZip => 'すべてを1つのzipに';
+  @override
+  String get convertHowZipDetail => '送りやすい1ファイル';
+  @override
+  String get convertPerChapterBooks => '本ごとにフォルダを作成';
+  @override
+  String get convertWhereOutsideFiles => '選んだ場所に新しいフォルダを作成';
+  @override
+  String get convertWhereOutsideMixed => 'ノートのファイルのみ。本とウェブページはライブラリ内のノートになります';
+  @override
+  String convertWhereLibraryAt(String folder) => '$folder 内 · タップして変更';
+  @override
+  String get convertWhereBeside => '元のファイルの隣';
+  @override
+  String get convertWhereBesideDetail => '各結果を元のファイルの隣に保存';
+  @override
+  String convertLeftOut(String names) => '変換するものがないため除外: $names';
+  @override
+  String convertKindNotes(int n) => 'ノート: $n';
+  @override
+  String convertKindBooks(int n) => '本: $n';
+  @override
+  String convertKindPages(int n) => 'ウェブページ: $n';
+  @override
+  String get convertOriginalsStay => '元のファイルはそのまま残ります。';
+  @override
+  String get convertCounting => 'ノートを数えています…';
+  @override
+  String get convertNoNotes => 'ここには変換するノートがありません。';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'ファイルを読み込めませんでした。';
+  @override
+  String get convertReasonPrint => 'ページを印刷できませんでした。';
+  @override
+  String get convertReasonOther => 'このファイルで問題が発生しました。';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => '停止';
+  @override
+  String get convertStopping => '停止しています…';
+  @override
+  String get convertPaused => 'アプリがバックグラウンドの間は一時停止中';
+  @override
+  String get convertPreparing => '準備しています…';
+  @override
+  String get convertBusy => '別の変換がすでに実行中です。';
+  @override
+  String get convertReportDone => '変換が完了しました';
+  @override
+  String get convertReportProblems => '変換されなかったファイルがあります';
+  @override
+  String get convertReportStopped => '変換を停止しました';
+  @override
+  String get convertReportNone => '何も変換されませんでした';
+  @override
+  String convertReportConverted(int n) => '変換済み: $n';
+  @override
+  String convertReportIn(String place) => '保存先: $place';
+  @override
+  String convertReportFailed(int n) => '変換できなかった項目: $n';
+  @override
+  String convertReportNotReached(int n) => '未処理: $n';
+  @override
+  String get convertReportDiskFull => 'ディスクがいっぱいのため、残りは変換されませんでした。';
+  @override
+  String get convertReportNoEngine => 'PDF印刷機能が見つからないため、残りは変換されませんでした。';
+  @override
+  String get convertClose => '閉じる';
+  @override
+  String get convertNeedsLibrary => 'ファイルを変換するには、ライブラリを開いてください。';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => '変換に失敗しました: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => '変換…';
+  @override
+  String get convertLibraryCommand => 'ライブラリを変換…';
+  @override
+  String get convertBookCommand => '本を変換…';
+  @override
+  String get convertPageCommand => 'ウェブページを変換…';
 }

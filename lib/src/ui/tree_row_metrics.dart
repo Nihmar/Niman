@@ -10,16 +10,32 @@ import 'package:niman/src/ui/pointer_density.dart';
 /// leading slot half as wide, which starts every name closer to the edge.
 enum TreeRowMetrics {
   /// A touch screen's rows.
-  touch._(height: 40, leading: 48, indent: 16, chevronSize: 18),
+  touch._(
+    height: 40,
+    leading: 48,
+    indent: 16,
+    chevronSize: 18,
+    boxSlot: 48,
+    boxSize: 22,
+  ),
 
   /// A pointer's rows.
-  pointer._(height: 28, leading: 24, indent: 12, chevronSize: 16);
+  pointer._(
+    height: 28,
+    leading: 24,
+    indent: 12,
+    chevronSize: 16,
+    boxSlot: 32,
+    boxSize: 18,
+  );
 
   new _({
     required this.height,
     required this.leading,
     required this.indent,
     required this.chevronSize,
+    required this.boxSlot,
+    required this.boxSize,
   });
 
   /// The metrics [context]'s theme asks for.
@@ -37,4 +53,11 @@ enum TreeRowMetrics {
 
   /// The folder chevron's size.
   final double chevronSize;
+
+  /// The width of the slot a row's check box sits in, at the row's end
+  /// (#1549): a thumb's target on a touch screen.
+  final double boxSlot;
+
+  /// The check box glyph's size.
+  final double boxSize;
 }

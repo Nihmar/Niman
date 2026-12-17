@@ -2700,13 +2700,9 @@ final class BasqueStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       '$folder karpetara inportatua (alde batera utzitako fitxategiak: $count)';
   @override
-  String get convertAction => 'Bihurtu Markdown-era…';
-  @override
   String get epubConvertCommand => 'Bihurtu EPUB Markdown-era…';
   @override
   String get epubConvertSettingsTitle => 'Bihurtu EPUB bat Markdown-era';
-  @override
-  String get convertTitle => 'Bihurtu Markdown-era';
   @override
   String get epubConvertReading => 'Liburua irakurtzen…';
   @override
@@ -2720,8 +2716,6 @@ final class BasqueStrings extends Strings {
   String get convertOneNoteDetail => 'Liburu osoa ohar bakar batean';
   @override
   String get convertInto => 'Hona';
-  @override
-  String get convertTarget => 'Bihurtu hau bezala';
   @override
   String get convertTargetNote => 'Markdown oharra';
   @override
@@ -2739,11 +2733,6 @@ final class BasqueStrings extends Strings {
       '«$name» ez da EPUB irakurgarri bat';
   @override
   String get epubConvertTooLarge => 'Liburu hau handiegia da bihurtzeko';
-  @override
-  String get epubConvertFailed => 'Ezin izan da liburua bihurtu';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Ireki liburutegi bat liburu bat ohar bihurtzeko';
   @override
   String get addBookToLibrary => 'Gehitu bibliotekara';
   @override
@@ -2768,16 +2757,11 @@ final class BasqueStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML fitxategiak: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Ireki liburutegi bat web-orri bat ohar bihurtzeko';
-  @override
   String htmlConvertUnreadable(String name) => '«$name» ezin izan da irakurri';
   @override
   String get htmlConvertTooLarge => 'Orri hau handiegia da bihurtzeko';
   @override
   String get htmlConvertCharset => 'Orri honen testu-kodeketa ez da onartzen';
-  @override
-  String get htmlConvertFailed => 'Ezin izan da orria bihurtu';
   @override
   String get htmlDropTitle => 'Zer egin jaregindako HTMLarekin?';
   @override
@@ -2846,8 +2830,6 @@ final class BasqueStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Esportazioak huts egin du: $error';
   @override
-  String get exportFolderTitle => 'Esportatu karpeta…';
-  @override
   String get exportSelectionName => 'Hautapena';
   @override
   String get exportLibraryTitle => 'Esportatu liburutegia…';
@@ -2855,10 +2837,6 @@ final class BasqueStrings extends Strings {
   String get exportNoteTitle => 'Esportatu oharra…';
   @override
   String get exportNoteOpenOne => 'Ireki ohar bat esportatzeko';
-  @override
-  String exportFolderHint(String action) =>
-      'Karpeta bat esportatzeko, ireki haren errenkadako menua zuhaitzean eta '
-      'aukeratu “$action”.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -3096,6 +3074,17 @@ final class BasqueStrings extends Strings {
   String get movedMessage => 'Mugituta';
   @override
   String treeMarkedCount(int count) => 'Hautatuta: $count';
+  @override
+  String get treeBoxesTitle => 'Laukitxoak beti ikusgai';
+  @override
+  String get treeBoxesSubtitle =>
+      'Fitxategi-zerrendako errenkada bakoitzaren amaierako laukitxoak klik '
+      'batez markatzen du; ohar bat irekitzeak markak mantentzen ditu. '
+      'Ordenagailuan soilik.';
+  @override
+  String get selectRowAction => 'Hautatu';
+  @override
+  String get selectionCloseTooltip => 'Itxi hautapena';
   @override
   String get deletedMessage => 'Ezabatua';
   @override
@@ -6774,4 +6763,121 @@ final class BasqueStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Poloniar literatura doakoa eta eskola-irakurgaiak';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Formatua';
+  @override
+  String get convertHow => 'Nola';
+  @override
+  String get convertWhere => 'Non';
+  @override
+  String get convertHowBooks => 'Nola, liburuentzat';
+  @override
+  String get convertHowFile => 'Fitxategi bat ohar bakoitzeko';
+  @override
+  String get convertHowFileDetail => 'Azpikarpetak horrela geratzen dira';
+  @override
+  String get convertHowBook => 'Liburu bat';
+  @override
+  String get convertHowBookDetail => 'Ohar bakoitza kapitulu bat da';
+  @override
+  String get convertHowZip => 'Dena zip batean';
+  @override
+  String get convertHowZipDetail => 'Bidaltzeko fitxategi bakarra';
+  @override
+  String get convertPerChapterBooks => 'Karpeta bat liburu bakoitzeko';
+  @override
+  String get convertWhereOutsideFiles =>
+      'Karpeta berri batean, aukeratzen duzun lekuan';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Oharren fitxategiak bakarrik; liburuak eta web-orriak bibliotekako '
+      'ohar bihurtzen dira';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'Hemen: $folder · ukitu aldatzeko';
+  @override
+  String get convertWhereBeside => 'Jatorrizkoen ondoan';
+  @override
+  String get convertWhereBesideDetail =>
+      'Emaitza bakoitza bere fitxategiaren ondoan';
+  @override
+  String convertLeftOut(String names) =>
+      'Bihurtzeko ezer ez, kanpoan utzita: $names';
+  @override
+  String convertKindNotes(int n) => 'Oharrak: $n';
+  @override
+  String convertKindBooks(int n) => 'Liburuak: $n';
+  @override
+  String convertKindPages(int n) => 'Web-orriak: $n';
+  @override
+  String get convertOriginalsStay =>
+      'Jatorrizkoak dauden lekuan geratzen dira.';
+  @override
+  String get convertCounting => 'Oharrak zenbatzen…';
+  @override
+  String get convertNoNotes => 'Ez dago hemen bihurtzeko oharrik.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Ezin izan da fitxategia irakurri.';
+  @override
+  String get convertReasonPrint => 'Ezin izan da orria inprimatu.';
+  @override
+  String get convertReasonOther => 'Zerbait gaizki atera da fitxategi honekin.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Gelditu';
+  @override
+  String get convertStopping => 'Gelditzen…';
+  @override
+  String get convertPaused =>
+      'Pausatuta aplikazioa atzeko planoan dagoen bitartean';
+  @override
+  String get convertPreparing => 'Prestatzen…';
+  @override
+  String get convertBusy => 'Beste bihurketa bat martxan dago jada.';
+  @override
+  String get convertReportDone => 'Bihurketa eginda';
+  @override
+  String get convertReportProblems => 'Fitxategi batzuk ez dira bihurtu';
+  @override
+  String get convertReportStopped => 'Bihurketa gelditu da';
+  @override
+  String get convertReportNone => 'Ez da ezer bihurtu';
+  @override
+  String convertReportConverted(int n) => 'Bihurtuta: $n';
+  @override
+  String convertReportIn(String place) => 'Hemen: $place';
+  @override
+  String convertReportFailed(int n) => 'Bihurtu gabe: $n';
+  @override
+  String convertReportNotReached(int n) => 'Iritsi gabe: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Diskoa beteta dago, beraz gainerakoa ez da bihurtu.';
+  @override
+  String get convertReportNoEngine =>
+      'PDF inprimagailua desagertu da, beraz gainerakoa ez da bihurtu.';
+  @override
+  String get convertClose => 'Itxi';
+  @override
+  String get convertNeedsLibrary =>
+      'Ireki biblioteka bat fitxategiak bihurtzeko.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Bihurketak huts egin du: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Bihurtu…';
+  @override
+  String get convertLibraryCommand => 'Bihurtu liburutegia…';
+  @override
+  String get convertBookCommand => 'Bihurtu liburu bat…';
+  @override
+  String get convertPageCommand => 'Bihurtu web-orri bat…';
 }

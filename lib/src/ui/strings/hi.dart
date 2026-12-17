@@ -2634,13 +2634,9 @@ final class HindiStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       '$folder में आयात किया गया (छोड़ी गई फ़ाइलें: $count)';
   @override
-  String get convertAction => 'Markdown में बदलें…';
-  @override
   String get epubConvertCommand => 'EPUB को Markdown में बदलें…';
   @override
   String get epubConvertSettingsTitle => 'किसी EPUB को Markdown में बदलें';
-  @override
-  String get convertTitle => 'Markdown में बदलें';
   @override
   String get epubConvertReading => 'किताब पढ़ी जा रही है…';
   @override
@@ -2654,8 +2650,6 @@ final class HindiStrings extends Strings {
   String get convertOneNoteDetail => 'पूरी किताब एक ही नोट में';
   @override
   String get convertInto => 'यहाँ';
-  @override
-  String get convertTarget => 'इसमें बदलें';
   @override
   String get convertTargetNote => 'Markdown नोट';
   @override
@@ -2673,11 +2667,6 @@ final class HindiStrings extends Strings {
   String epubConvertNotABook(String name) => '“$name” पढ़ने योग्य EPUB नहीं है';
   @override
   String get epubConvertTooLarge => 'यह किताब बदलने के लिए बहुत बड़ी है';
-  @override
-  String get epubConvertFailed => 'किताब बदली नहीं जा सकी';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'किताब को नोट्स में बदलने के लिए कोई लाइब्रेरी खोलें';
   @override
   String get addBookToLibrary => 'लाइब्रेरी में जोड़ें';
   @override
@@ -2702,17 +2691,12 @@ final class HindiStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML फ़ाइलें: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'वेब पेज को नोट में बदलने के लिए कोई लाइब्रेरी खोलें';
-  @override
   String htmlConvertUnreadable(String name) => '“$name” पढ़ी नहीं जा सकी';
   @override
   String get htmlConvertTooLarge => 'यह पेज बदलने के लिए बहुत बड़ा है';
   @override
   String get htmlConvertCharset =>
       'इस पेज का टेक्स्ट एन्कोडिंग समर्थित नहीं है';
-  @override
-  String get htmlConvertFailed => 'पेज बदला नहीं जा सका';
   @override
   String get htmlDropTitle => 'छोड़ी गई HTML का क्या करें?';
   @override
@@ -2780,8 +2764,6 @@ final class HindiStrings extends Strings {
   @override
   String exportFailed(Object error) => 'निर्यात विफल: $error';
   @override
-  String get exportFolderTitle => 'फ़ोल्डर निर्यात करें…';
-  @override
   String get exportSelectionName => 'चयन';
   @override
   String get exportLibraryTitle => 'लाइब्रेरी निर्यात करें…';
@@ -2789,10 +2771,6 @@ final class HindiStrings extends Strings {
   String get exportNoteTitle => 'नोट निर्यात करें…';
   @override
   String get exportNoteOpenOne => 'नोट निर्यात करने के लिए उसे खोलें';
-  @override
-  String exportFolderHint(String action) =>
-      'फ़ोल्डर निर्यात करने के लिए, ट्री में उसकी पंक्ति का मेनू खोलें और '
-      '“$action” चुनें।';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -3029,6 +3007,16 @@ final class HindiStrings extends Strings {
   String get movedMessage => 'ले जाया गया';
   @override
   String treeMarkedCount(int count) => 'चयनित: $count';
+  @override
+  String get treeBoxesTitle => 'चेकबॉक्स हमेशा दिखाएँ';
+  @override
+  String get treeBoxesSubtitle =>
+      'फ़ाइल सूची की हर पंक्ति के अंत में चेकबॉक्स एक क्लिक से उसे चिह्नित '
+      'करता है; नोट खोलने पर चिह्न बने रहते हैं। केवल डेस्कटॉप पर।';
+  @override
+  String get selectRowAction => 'चुनें';
+  @override
+  String get selectionCloseTooltip => 'चयन बंद करें';
   @override
   String get deletedMessage => 'हटाया गया';
   @override
@@ -6619,4 +6607,114 @@ final class HindiStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'मुफ़्त पोलिश साहित्य और स्कूली पठन सामग्री';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'फ़ॉर्मैट';
+  @override
+  String get convertHow => 'कैसे';
+  @override
+  String get convertWhere => 'कहाँ';
+  @override
+  String get convertHowBooks => 'किताबों के लिए कैसे';
+  @override
+  String get convertHowFile => 'हर नोट के लिए एक फ़ाइल';
+  @override
+  String get convertHowFileDetail => 'सबफ़ोल्डर वैसे ही रहते हैं';
+  @override
+  String get convertHowBook => 'एक किताब';
+  @override
+  String get convertHowBookDetail => 'हर नोट एक अध्याय है';
+  @override
+  String get convertHowZip => 'सब कुछ एक ज़िप में';
+  @override
+  String get convertHowZipDetail => 'भेजने के लिए एक ही फ़ाइल';
+  @override
+  String get convertPerChapterBooks => 'हर किताब के लिए एक फ़ोल्डर';
+  @override
+  String get convertWhereOutsideFiles => 'नए फ़ोल्डर में, आपकी चुनी जगह पर';
+  @override
+  String get convertWhereOutsideMixed =>
+      'सिर्फ़ नोट की फ़ाइलें; किताबें और वेब पेज लाइब्रेरी में नोट बन जाते हैं';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      '$folder में · बदलने के लिए टैप करें';
+  @override
+  String get convertWhereBeside => 'मूल फ़ाइलों के बगल में';
+  @override
+  String get convertWhereBesideDetail => 'हर नतीजा उसकी फ़ाइल के बगल में';
+  @override
+  String convertLeftOut(String names) => 'बदलने को कुछ नहीं, छोड़ा गया: $names';
+  @override
+  String convertKindNotes(int n) => 'नोट: $n';
+  @override
+  String convertKindBooks(int n) => 'किताबें: $n';
+  @override
+  String convertKindPages(int n) => 'वेब पेज: $n';
+  @override
+  String get convertOriginalsStay => 'मूल फ़ाइलें जहाँ हैं वहीं रहती हैं।';
+  @override
+  String get convertCounting => 'नोट गिने जा रहे हैं…';
+  @override
+  String get convertNoNotes => 'यहाँ बदलने के लिए कोई नोट नहीं है।';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'फ़ाइल पढ़ी नहीं जा सकी।';
+  @override
+  String get convertReasonPrint => 'पेज प्रिंट नहीं हो सका।';
+  @override
+  String get convertReasonOther => 'इस फ़ाइल में कुछ गड़बड़ हो गई।';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'रोकें';
+  @override
+  String get convertStopping => 'रोका जा रहा है…';
+  @override
+  String get convertPaused => 'ऐप के बैकग्राउंड में रहने तक रुका हुआ';
+  @override
+  String get convertPreparing => 'तैयारी हो रही है…';
+  @override
+  String get convertBusy => 'दूसरा रूपांतरण पहले से चल रहा है।';
+  @override
+  String get convertReportDone => 'रूपांतरण पूरा हुआ';
+  @override
+  String get convertReportProblems => 'कुछ फ़ाइलें नहीं बदली जा सकीं';
+  @override
+  String get convertReportStopped => 'रूपांतरण रोका गया';
+  @override
+  String get convertReportNone => 'कुछ भी नहीं बदला गया';
+  @override
+  String convertReportConverted(int n) => 'बदली गईं: $n';
+  @override
+  String convertReportIn(String place) => 'यहाँ: $place';
+  @override
+  String convertReportFailed(int n) => 'नहीं बदली गईं: $n';
+  @override
+  String convertReportNotReached(int n) => 'शुरू नहीं हुईं: $n';
+  @override
+  String get convertReportDiskFull =>
+      'डिस्क भर गई है, इसलिए बाकी नहीं बदली गईं।';
+  @override
+  String get convertReportNoEngine =>
+      'PDF प्रिंटर गायब हो गया, इसलिए बाकी नहीं बदली गईं।';
+  @override
+  String get convertClose => 'बंद करें';
+  @override
+  String get convertNeedsLibrary => 'फ़ाइलें बदलने के लिए कोई लाइब्रेरी खोलें।';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'बदलने में विफल: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'बदलें…';
+  @override
+  String get convertLibraryCommand => 'लाइब्रेरी बदलें…';
+  @override
+  String get convertBookCommand => 'किताब बदलें…';
+  @override
+  String get convertPageCommand => 'वेब पेज बदलें…';
 }

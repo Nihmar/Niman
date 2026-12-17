@@ -2696,13 +2696,9 @@ final class IcelandicStrings extends Strings {
   String importFolderSkipped(String folder, int count) =>
       'Flutt inn í $folder (skrár sem var sleppt: $count)';
   @override
-  String get convertAction => 'Umbreyta í Markdown…';
-  @override
   String get epubConvertCommand => 'Umbreyta EPUB í Markdown…';
   @override
   String get epubConvertSettingsTitle => 'Umbreyta EPUB í Markdown';
-  @override
-  String get convertTitle => 'Umbreyta í Markdown';
   @override
   String get epubConvertReading => 'Les bókina…';
   @override
@@ -2716,8 +2712,6 @@ final class IcelandicStrings extends Strings {
   String get convertOneNoteDetail => 'Öll bókin í einni glósu';
   @override
   String get convertInto => 'Í';
-  @override
-  String get convertTarget => 'Umbreyta í';
   @override
   String get convertTargetNote => 'Markdown-minnisblað';
   @override
@@ -2735,11 +2729,6 @@ final class IcelandicStrings extends Strings {
       '„$name“ er ekki læsileg EPUB-skrá';
   @override
   String get epubConvertTooLarge => 'Þessi bók er of stór til að umbreyta';
-  @override
-  String get epubConvertFailed => 'Ekki tókst að umbreyta bókinni';
-  @override
-  String get epubConvertNeedsLibrary =>
-      'Opnaðu safn til að umbreyta bók í glósur';
   @override
   String get addBookToLibrary => 'Bæta við bókasafn';
   @override
@@ -2764,16 +2753,11 @@ final class IcelandicStrings extends Strings {
   @override
   String htmlConvertMany(int count) => 'HTML-skrár: $count';
   @override
-  String get htmlConvertNeedsLibrary =>
-      'Opnaðu safn til að umbreyta vefsíðu í glósu';
-  @override
   String htmlConvertUnreadable(String name) => 'Ekki tókst að lesa „$name“';
   @override
   String get htmlConvertTooLarge => 'Þessi síða er of stór til að umbreyta';
   @override
   String get htmlConvertCharset => 'Textakóðun þessarar síðu er ekki studd';
-  @override
-  String get htmlConvertFailed => 'Ekki tókst að umbreyta síðunni';
   @override
   String get htmlDropTitle => 'Hvað á að gera við HTML-skrána sem var sleppt?';
   @override
@@ -2840,8 +2824,6 @@ final class IcelandicStrings extends Strings {
   @override
   String exportFailed(Object error) => 'Útflutningur mistókst: $error';
   @override
-  String get exportFolderTitle => 'Flytja möppu út…';
-  @override
   String get exportSelectionName => 'Val';
   @override
   String get exportLibraryTitle => 'Flytja safnið út…';
@@ -2849,10 +2831,6 @@ final class IcelandicStrings extends Strings {
   String get exportNoteTitle => 'Flytja minnisblað út…';
   @override
   String get exportNoteOpenOne => 'Opnaðu minnisblað til að flytja það út';
-  @override
-  String exportFolderHint(String action) =>
-      'Til að flytja möppu út skaltu opna valmyndina á línu hennar í trénu og '
-      'velja „$action“.';
   @override
   String get exportFormatPdf => 'PDF';
 
@@ -3088,6 +3066,16 @@ final class IcelandicStrings extends Strings {
   String get movedMessage => 'Fært';
   @override
   String treeMarkedCount(int count) => 'Valið: $count';
+  @override
+  String get treeBoxesTitle => 'Gátreitir alltaf sýnilegir';
+  @override
+  String get treeBoxesSubtitle =>
+      'Gátreitur í enda hverrar línu í skráalistanum merkir hana með smelli; '
+      'að opna minnismiða heldur merkjunum. Aðeins í tölvu.';
+  @override
+  String get selectRowAction => 'Velja';
+  @override
+  String get selectionCloseTooltip => 'Loka vali';
   @override
   String get deletedMessage => 'Eytt';
   @override
@@ -6708,4 +6696,116 @@ final class IcelandicStrings extends Strings {
   @override
   String get catalogPublicWolneLektury =>
       'Ókeypis pólskar bókmenntir og skólalesefni';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertFormat => 'Snið';
+  @override
+  String get convertHow => 'Hvernig';
+  @override
+  String get convertWhere => 'Hvert';
+  @override
+  String get convertHowBooks => 'Hvernig, fyrir bækurnar';
+  @override
+  String get convertHowFile => 'Ein skrá á hverja glósu';
+  @override
+  String get convertHowFileDetail => 'Undirmöppur haldast óbreyttar';
+  @override
+  String get convertHowBook => 'Ein bók';
+  @override
+  String get convertHowBookDetail => 'Hver glósa er kafli';
+  @override
+  String get convertHowZip => 'Allt í einu zip';
+  @override
+  String get convertHowZipDetail => 'Ein skrá til að senda';
+  @override
+  String get convertPerChapterBooks => 'Mappa fyrir hverja bók';
+  @override
+  String get convertWhereOutsideFiles => 'Í nýja möppu, á stað sem þú velur';
+  @override
+  String get convertWhereOutsideMixed =>
+      'Aðeins skrár glósanna; bækur og vefsíður verða glósur í bókasafninu';
+  @override
+  String convertWhereLibraryAt(String folder) =>
+      'Í $folder · ýttu til að breyta';
+  @override
+  String get convertWhereBeside => 'Við hlið frumskránna';
+  @override
+  String get convertWhereBesideDetail =>
+      'Hver niðurstaða við hlið sinnar skrár';
+  @override
+  String convertLeftOut(String names) => 'Ekkert að umbreyta, sleppt: $names';
+  @override
+  String convertKindNotes(int n) => 'Glósur: $n';
+  @override
+  String convertKindBooks(int n) => 'Bækur: $n';
+  @override
+  String convertKindPages(int n) => 'Vefsíður: $n';
+  @override
+  String get convertOriginalsStay =>
+      'Upprunalegu skrárnar eru áfram á sínum stað.';
+  @override
+  String get convertCounting => 'Tel glósurnar…';
+  @override
+  String get convertNoNotes => 'Engin glósa til að umbreyta hér.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertReasonUnreadable => 'Ekki tókst að lesa skrána.';
+  @override
+  String get convertReasonPrint => 'Ekki tókst að prenta síðuna.';
+  @override
+  String get convertReasonOther => 'Eitthvað fór úrskeiðis með þessa skrá.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertStop => 'Stöðva';
+  @override
+  String get convertStopping => 'Stöðva…';
+  @override
+  String get convertPaused => 'Í bið meðan forritið er í bakgrunni';
+  @override
+  String get convertPreparing => 'Undirbý…';
+  @override
+  String get convertBusy => 'Önnur umbreyting er þegar í gangi.';
+  @override
+  String get convertReportDone => 'Umbreytingu lokið';
+  @override
+  String get convertReportProblems => 'Sumar skrár voru ekki umbreyttar';
+  @override
+  String get convertReportStopped => 'Umbreyting stöðvuð';
+  @override
+  String get convertReportNone => 'Ekkert var umbreytt';
+  @override
+  String convertReportConverted(int n) => 'Umbreytt: $n';
+  @override
+  String convertReportIn(String place) => 'Í $place';
+  @override
+  String convertReportFailed(int n) => 'Ekki umbreytt: $n';
+  @override
+  String convertReportNotReached(int n) => 'Ekki komið að: $n';
+  @override
+  String get convertReportDiskFull =>
+      'Diskurinn er fullur, svo restin var ekki umbreytt.';
+  @override
+  String get convertReportNoEngine =>
+      'PDF-prentarinn er horfinn, svo restin var ekki umbreytt.';
+  @override
+  String get convertClose => 'Loka';
+  @override
+  String get convertNeedsLibrary => 'Opnaðu bókasafn til að umbreyta skrám.';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String convertFailed(Object error) => 'Umbreyting mistókst: $error';
+
+  // Convert: its dialog, its run and its report (#1548).
+  @override
+  String get convertCommand => 'Umbreyta…';
+  @override
+  String get convertLibraryCommand => 'Umbreyta safn…';
+  @override
+  String get convertBookCommand => 'Umbreyta bók…';
+  @override
+  String get convertPageCommand => 'Umbreyta vefsíðu…';
 }

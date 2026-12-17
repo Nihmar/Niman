@@ -21,6 +21,7 @@ import 'package:niman/src/ui/shell_tree_menus.dart';
 import 'package:niman/src/ui/tour/tour_steps.dart';
 import 'package:niman/src/ui/tour/tour_targets.dart';
 import 'package:niman/src/ui/tree.dart';
+import 'package:niman/src/ui/tree_selection_flow.dart';
 
 /// The Files pane: the tree or the grid, and where the grid is.
 final class ShellFilesPane {
@@ -44,6 +45,7 @@ final class ShellFilesPane {
     required this.menus,
     required this.rows,
     required this.marked,
+    required this.selecting,
     required this.editing,
     required this.onToggle,
     required this.onSelect,
@@ -86,6 +88,9 @@ final class ShellFilesPane {
 
   /// What several marked rows do together (#712).
   final ShellMarkedActions marked;
+
+  /// The touch selection (#1549), whose marks the tree and the grid share.
+  final TreeSelectionFlow selecting;
 
   /// The rows renamed and made in place (#707, #712).
   final ShellTreeEditing editing;
@@ -196,6 +201,8 @@ final class ShellFilesPane {
       _gridFolder ??= treeFolder();
     }
     final sort = settings().treeSort;
+    // The desktops' own setting (#1549); read by the rows built below.
+    selecting.marks.boxes = desktop() && settings().treeBoxes;
     return TourTarget(
       id: TourTargets.tree,
       child: ReadingProgressScope(
@@ -219,8 +226,16 @@ final class ShellFilesPane {
                 onOpenInNewTab: onOpenInNewTab,
                 onLongPress: (note, anchor) =>
                     menus.rowMenu(context, note, anchor),
+                onPinnedLongPress: (note, anchor) =>
+                    menus.rowMenu(context, note, anchor, markable: false),
                 onSecondaryTapDown: (note, details) =>
                     menus.rowMenuAt(context, note, details.globalPosition),
+                onPinnedSecondaryTapDown: (note, details) => menus.rowMenuAt(
+                  context,
+                  note,
+                  details.globalPosition,
+                  markable: false,
+                ),
                 onBackgroundSecondaryTapUp: (details) => unawaited(
                   menus.treeBackgroundAt(context, details.globalPosition),
                 ),
@@ -235,6 +250,7 @@ final class ShellFilesPane {
                     : null,
                 onDeleteMarked: (paths) =>
                     unawaited(marked.delete(context, paths)),
+                marks: selecting.marks,
                 focusNode: focusNode,
                 renaming: editing.renaming,
                 creating: editing.creating,
@@ -270,6 +286,14 @@ final class ShellFilesPane {
                   onRename: (path) => unawaited(rows.rename(context, path)),
                   onDelete: (path) => unawaited(rows.delete(context, path)),
                   renaming: editing.renaming,
+                  marks: selecting.marks,
+                  // Several tiles at once (#712): a pointer's, with keys.
+                  onMarkedMenu: desktop()
+                      ? (paths, anchor) =>
+                            unawaited(marked.menu(context, paths, anchor))
+                      : null,
+                  onDeleteMarked: (paths) =>
+                      unawaited(marked.delete(context, paths)),
                 ),
               ),
           ],
