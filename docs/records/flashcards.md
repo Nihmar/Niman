@@ -291,9 +291,9 @@ build parted from the plan above, or said what the plan left open:
   on a phone its review takes the place of the last, and **Back to the
   deck** returns to where the first study began.
 - **Study opens a deck the way the tree does**, in place of the pane's
-  note. The search's way (`_showNote`) left the new deck *Loading…* in a
-  widget test when another deck was open beside the Study tree; not
-  followed further.
+  note. The search's way (`ShellNoteOpener.open`) left the new deck
+  *Loading…* in a widget test when another deck was open beside the Study
+  tree; not followed further.
 - **The Home tile is added from the Home's panel**, as Tags and the
   calendar are; it is not one of a new Home's tiles.
 - **The day's turn reaches the widget when the app comes back**: the
