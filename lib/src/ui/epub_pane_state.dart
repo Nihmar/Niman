@@ -466,7 +466,24 @@ final class EpubPaneState extends State<EpubPane> {
     _controls.tap();
   }
 
+  /// Whether the place is read again after the frame under way.
+  bool _readingAgain = false;
+
+  /// The view scrolled: the place is read now, and again once the frame has
+  /// laid out what it scrolled to. A page further than the blocks around the
+  /// last one is placed by estimates until then, and the place read off them
+  /// is another.
   void _onScroll() {
+    _followPlace();
+    if (_readingAgain) return;
+    _readingAgain = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _readingAgain = false;
+      if (mounted) _followPlace();
+    });
+  }
+
+  void _followPlace() {
     _followProgress();
     final anchor = _readKey.currentState?.topAnchor;
     final here = anchor == null

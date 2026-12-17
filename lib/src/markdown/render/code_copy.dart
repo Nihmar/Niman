@@ -121,8 +121,10 @@ final class _CodeCopyFrameState extends State<CodeCopyFrame> {
   /// frame's then.
   void _place() {
     final position = _position;
-    final box = context.findRenderObject();
+    // A block built and let go in one frame is asked after it: a layout
+    // corrected builds around the place it started from, too.
     if (!mounted || position == null || !position.hasPixels) return;
+    final box = context.findRenderObject();
     if (box is! RenderBox || !box.hasSize || !box.attached) return;
     final viewport = RenderAbstractViewport.maybeOf(box);
     if (viewport == null) return;

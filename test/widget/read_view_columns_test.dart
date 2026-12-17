@@ -1,6 +1,7 @@
 // The read view's columns (#729, `docs/records/note-columns.md`): side by
 // side where the width allows, stacked where it does not, each column
 // windowed by a sliver of its own.
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:katex_dart/katex_dart.dart';
@@ -9,6 +10,8 @@ import 'package:niman/src/markdown/render/markdown_read_view.dart';
 import 'package:niman/src/markdown/render/read_selection.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/preview/math_cache.dart';
+
+import '../fakes/text_tops.dart';
 
 MathCache _syncCache() => MathCache(
   renderer: (tex, {required displayMode}) =>
@@ -229,5 +232,52 @@ Outer
     // one's past three.
     expect(outer.left, greaterThan(one.right));
     expect(outer.top, lessThan(one.bottom));
+  });
+
+  testWidgets('scrolled back through, the columns and the text under them '
+      'move by the scroll', (tester) async {
+    String prose(String name, int words) =>
+        '$name. ${List.filled(words, 'prose').join(' ')}\n\n';
+    final note = StringBuffer();
+    for (var at = 0; at < 20; at++) {
+      note.write(prose('P$at', 80));
+    }
+    // Two columns alike: the lines of both are estimated as wrong.
+    note.write(':::: columns\n');
+    for (final column in ['L', 'R']) {
+      note.write('::: column\n');
+      for (var at = 0; at < 24; at++) {
+        note.write(prose('$column$at', 30 + at * 7 % 40));
+        if (at % 8 == 0) note.write('```\ncode\n```\n\n');
+      }
+      note.write(':::\n\n');
+    }
+    note.write('::::\n\n');
+    for (var at = 20; at < 60; at++) {
+      note.write(prose('P$at', 80));
+    }
+    final text = note.toString();
+    final controller = ScrollController();
+    addTearDown(controller.dispose);
+    final state = await _pump(tester, text, controller: controller);
+    final under = '\n'.allMatches(text.substring(0, text.indexOf('P30.')));
+    state.jumpToLine(under.length);
+    await tester.pumpAndSettle();
+    final marks = RegExp(r'[LPR]\d+\.');
+    final seen = <String>{};
+    while (!seen.contains('P10.')) {
+      final before = textTops(tester, marks);
+      tester.binding.handlePointerEvent(
+        const PointerScrollEvent(
+          position: Offset(400, 300),
+          scrollDelta: Offset(0, -110),
+        ),
+      );
+      await tester.pump();
+      final after = textTops(tester, marks);
+      seen.addAll(after.keys);
+      expectMovedBy(before, after, 110, reason: 'at ${controller.offset}');
+    }
+    expect(seen, containsAll(<String>['L0.', 'L23.', 'R0.', 'R23.']));
   });
 }

@@ -6,6 +6,7 @@
 // where they only existed until now: the read view's embed path was written in
 // phase 2 and never verified, so "images render" was a claim rather than a test
 // (asked on a device, 2026-09-21).
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -15,7 +16,10 @@ import 'package:katex_dart/katex_dart.dart' show KatexOptions, renderToBox;
 import 'package:niman/src/markdown/read_parser.dart';
 import 'package:niman/src/markdown/render/markdown_read_view.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
+import 'package:niman/src/preview/aspect_image.dart';
 import 'package:niman/src/preview/math_cache.dart';
+
+import '../fakes/text_tops.dart';
 
 /// The transparent 1x1 PNG the test image uses.
 const _onePxPng =
@@ -174,4 +178,59 @@ void main() {
     await tester.pump();
     expect(tapped, isNotEmpty, reason: 'the wikilink still follows');
   });
+
+  for (final (above, where) in [
+    (10.0, "across the view's top"),
+    (90.0, 'above the view'),
+  ]) {
+    testWidgets('a picture that comes in late $where moves nothing under it', (
+      tester,
+    ) async {
+      final resolved = Completer<String?>();
+      // A file of its own: a load a test before left under way is cached by
+      // its path, and never ends.
+      final late = png.copySync('${temp.path}/late-${above.round()}.png');
+      final prose = List.filled(12, 'prose').join(' ');
+      await pump(
+        tester,
+        [
+          for (var at = 0; at < 60; at++)
+            if (at == 30) '![[late.png]]' else 'P$at. $prose',
+        ].join('\n\n'),
+        resolve: (_) => resolved.future,
+      );
+      final view = tester.state<MarkdownReadViewState>(
+        find.byType(MarkdownReadView),
+      )..jumpToLine(60);
+      await tester.pumpAndSettle();
+      final position = tester
+          .state<ScrollableState>(
+            find
+                .descendant(
+                  of: find.byWidget(view.widget),
+                  matching: find.byType(Scrollable),
+                )
+                .first,
+          )
+          .position;
+      position.jumpTo(position.pixels + above);
+      await tester.pumpAndSettle();
+      final marks = RegExp(r'P\d+\.');
+      final before = textTops(tester, marks);
+      resolved.complete(late.path);
+      // Off screen too, the picture is decoded, and takes its own height.
+      final picture = find.descendant(
+        of: find.byType(AspectImage, skipOffstage: false),
+        matching: find.byType(AspectRatio, skipOffstage: false),
+        skipOffstage: false,
+      );
+      while (picture.evaluate().isEmpty) {
+        await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+        await tester.pump();
+      }
+      await tester.pumpAndSettle();
+      expect(tester.getSize(picture).height, greaterThan(200));
+      expectMovedBy(before, textTops(tester, marks), 0);
+    });
+  }
 }

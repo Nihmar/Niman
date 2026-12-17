@@ -22,6 +22,8 @@ import 'package:niman/src/markdown/render/source_view.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/ui/key_map.dart';
 
+import '../fakes/text_tops.dart';
+
 /// The monospace theme the source mode is set in.
 const MarkdownTheme _theme = MarkdownTheme(
   body: TextStyle(fontSize: 14, height: 1.5, fontFamily: 'monospace'),
@@ -1748,4 +1750,32 @@ void main() {
     await press(LogicalKeyboardKey.arrowLeft, control: true);
     expect(state.selection.extent, 8);
   });
+
+  for (final live in [false, true]) {
+    testWidgets('scrolled back over lines no frame has drawn, the text moves '
+        'by the scroll (${live ? 'live' : 'source'})', (tester) async {
+      final text = [
+        for (var at = 0; at < 200; at++)
+          'P$at. ${List.filled(5 + at * 13 % 60, 'prose').join(' ')}',
+      ].join('\n\n');
+      final state = await pump(tester, text, hideMarkers: live);
+      state.jumpToLine(200);
+      await tester.pumpAndSettle();
+      final marks = RegExp(r'P\d+\.');
+      final seen = <String>{};
+      while (!seen.contains('P40.')) {
+        final before = textTops(tester, marks);
+        tester.binding.handlePointerEvent(
+          const PointerScrollEvent(
+            position: Offset(200, 200),
+            scrollDelta: Offset(0, -60),
+          ),
+        );
+        await tester.pump();
+        final after = textTops(tester, marks);
+        seen.addAll(after.keys);
+        expectMovedBy(before, after, 60, reason: 'at ${state.scrollOffset}');
+      }
+    });
+  }
 }

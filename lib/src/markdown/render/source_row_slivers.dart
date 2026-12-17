@@ -157,6 +157,7 @@ Widget _columnsSliver(
               sliver: SliverMarkdownBlocks(
                 heights: layout.maps[at],
                 segment: true,
+                inColumns: true,
                 delegate: SliverChildBuilderDelegate(
                   (context, index) => line(
                     context,

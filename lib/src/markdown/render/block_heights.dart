@@ -2,6 +2,7 @@
 /// their measurements to: a note's whole height map, or a run of it.
 library;
 
+import 'package:meta/meta.dart';
 import 'package:niman/src/markdown/render/block_height_map.dart';
 
 /// The heights of a run of blocks, as `RenderSliverMarkdownBlocks` asks
@@ -35,9 +36,10 @@ abstract interface class BlockHeights {
 /// of ordinary blocks between two side-by-side `columns` blocks (#729),
 /// each a sliver of its own. The note's map stays the one coordinate
 /// system, so a jump, an anchor and a scroll bar read it as before.
+@immutable
 final class BlockHeightRange implements BlockHeights {
   /// Blocks `[start, end)` of [map].
-  new(this.map, this.start, this.end);
+  const new(this.map, this.start, this.end);
 
   /// The note's map.
   final BlockHeightMap map;
@@ -47,6 +49,18 @@ final class BlockHeightRange implements BlockHeights {
 
   /// One past its last.
   final int end;
+
+  // The same run of the same map is the same heights: a build makes a range
+  // anew, and its sliver's children are still where they were.
+  @override
+  bool operator ==(Object other) =>
+      other is BlockHeightRange &&
+      identical(other.map, map) &&
+      other.start == start &&
+      other.end == end;
+
+  @override
+  int get hashCode => Object.hash(map, start, end);
 
   @override
   int get length => end - start;

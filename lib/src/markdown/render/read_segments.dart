@@ -44,6 +44,7 @@ Widget readSegments({
         key: ValueKey<String>('blocks-$start'),
         heights: BlockHeightRange(heights, start, end),
         segment: true,
+        reading: true,
         delegate: SliverChildBuilderDelegate(
           (context, index) => blockAt(context, start + index, width),
           childCount: end - start,
@@ -104,6 +105,8 @@ Widget _columns(
               sliver: SliverMarkdownBlocks(
                 heights: layout.maps[at],
                 segment: true,
+                inColumns: true,
+                reading: true,
                 delegate: SliverChildBuilderDelegate(
                   (context, index) => blockAt(
                     context,

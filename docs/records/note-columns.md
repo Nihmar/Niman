@@ -375,10 +375,14 @@ takes the geometry of its tallest child. So:
 in the note's map at the host row, the way `RenderSliverMarkdownBlocks`
 records a measured row. **The one thing to check first (phase 5, step
 1):** the cross group ignores a child's scroll-offset correction.
-`SliverMarkdownBlocks` never asks for one: its comment says positions
-come from the map, and the scroll position is not corrected. If that
-turns out not to hold, the fallback is a render sliver of our own of the
-same shape, about 150 lines modelled on `RenderSliverCrossAxisGroup`.
+`SliverMarkdownBlocks` asked for none when this was written. Since
+2026-12-17 it does, to keep what is read in place while the blocks above
+it are measured (`unified-surface.md`, §8.4.3), so a column's does not
+(`inColumns`) and the proxy asks for the whole block: it finds a line the
+reader was looking at, in one column, and returns what the layout moved
+it by; or, when what is read is under the block, what the block grew by.
+The columns scroll as one, so a column whose lines above were estimated
+wrong by another amount still moves, by the difference.
 
 `RenderSliverMarkdownBlocks` lays out one child even when the whole
 sliver is out of the cache range, because `indexAt` falls back to the
