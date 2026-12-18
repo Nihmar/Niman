@@ -396,6 +396,18 @@ final class ShellTabBodies {
     _searchRequests.value = request;
     tabs.select(ShellTab.search);
   }
+  /// Shows the Search column on [text], typed into its box, which takes the
+  /// keyboard: the palette's last row, and what its Search page does on a
+  /// phone.
+  void showSearchFor(String text) {
+    _showSearch(SearchRequest.forText(text, focus: true));
+    if (wide()) selection.showSidebar();
+  }
+
+  /// Makes the note called [name], as the palette's **New note** does.
+  Future<void> createNoteNamed(String name) =>
+      treeMenus.rows.creates.createNoteNamed(name);
+
 
   /// The Home's way into the shell (#535). A note opens the way a search
   /// result does: over the tab on a phone, in the panes on a wide window.

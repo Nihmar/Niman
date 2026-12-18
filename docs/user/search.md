@@ -4,6 +4,38 @@ Full-text search across titles, aliases, headings, tags and text, with filters o
 
 Search is one of the [Features](features.md). Switched off, there is no search screen or command; the index is still kept, so switching it on again is instant. The PDFs and books are not read either while it is off.
 
+## One search
+
+`Ctrl/⌘+O` (**Go to note**) and `Ctrl/⌘+Shift+P` (the command palette) open
+one overlay for everything that can be found. It has a field and, at the
+field's right, a chip to keep to one kind (**All**, **Notes**, **Tasks**,
+**Commands**; `Tab` and `Shift+Tab` move between them, and the line at the foot
+says so). It lists, in this order:
+
+- **Notes** — those that have the words in their *name* first, and, when only
+  a few do, those that *hold* them in their text, found by the same search as
+  the Search column below. The text comes in a moment after the names and is
+  added under them: it never moves the row you have selected, and, when you
+  have put the arrows or the pointer on a row below the notes, it waits and
+  joins when you come back to them. `Enter` on the first row opens the note, as
+  Go to note always did.
+- **Tasks** — the open tasks of the Todo list whose text holds the words, with
+  the due date at the right. One opens the Todo list, as a task found by
+  `+project` does in the column. There is no chip and no group with the
+  [Todo feature](features.md) off.
+- **Commands** — as in the [command palette](shortcuts.md#the-command-palette),
+  with their keys, pins and recents, the Home's actions, and **New note «text»**
+  when no note has that name: one `Enter` makes it, where **New note** would,
+  with that name, and opens it.
+- **Settings** — the rows of the settings that hold the words.
+
+The last row, set apart under the list and always there once something is
+typed, is **Show all results beside** (`Ctrl/⌘+Shift+F`): it shows the Search
+column on the text typed and puts the cursor in its field. With nothing typed
+the overlay offers what was used lately. `Ctrl/⌘+O` opens it on **All**,
+`Ctrl/⌘+Shift+P` on **Commands**, in the window's upper middle; on a phone it
+is full width, and the last row, *Show all results*, opens the Search page.
+
 On a wide window Search is a **sidebar view** beside the note: picking it
 shows the field and the results in the left island in place of the tree,
 with the panes and the dock where they were, and opening a result keeps the

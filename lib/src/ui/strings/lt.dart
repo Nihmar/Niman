@@ -2674,7 +2674,17 @@ final class LithuanianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Įjungus abu redaktorius';
   @override
-  String get paletteHint => 'Ieškoti komandų ir užrašų';
+  String get paletteAll => 'Viskas';
+  @override
+  String get paletteShowAllBeside => 'Rodyti visus rezultatus šone';
+  @override
+  String get paletteShowAll => 'Rodyti visus rezultatus';
+  @override
+  String paletteNewNote(String text) => 'Nauja pastaba „$text“';
+  @override
+  String get paletteFilterFooter => 'tab filtruoti';
+  @override
+  String get paletteHint => 'Ieškoti užrašų, užduočių ir komandų';
   @override
   String get paletteNoResults => 'Nieko nerasta';
   @override

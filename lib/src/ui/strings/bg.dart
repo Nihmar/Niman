@@ -2665,7 +2665,17 @@ final class BulgarianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'С двата включени редактора';
   @override
-  String get paletteHint => 'Търсене на команди и бележки';
+  String get paletteAll => 'Всичко';
+  @override
+  String get paletteShowAllBeside => 'Показване на всички резултати отстрани';
+  @override
+  String get paletteShowAll => 'Показване на всички резултати';
+  @override
+  String paletteNewNote(String text) => 'Нова бележка „$text“';
+  @override
+  String get paletteFilterFooter => 'tab за филтриране';
+  @override
+  String get paletteHint => 'Търсене на бележки, задачи и команди';
   @override
   String get paletteNoResults => 'Няма съвпадения';
   @override

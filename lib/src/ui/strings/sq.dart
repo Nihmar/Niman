@@ -2656,7 +2656,17 @@ final class AlbanianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Me të dy redaktuesit aktivë';
   @override
-  String get paletteHint => 'Kërko komanda dhe shënime';
+  String get paletteAll => 'Të gjitha';
+  @override
+  String get paletteShowAllBeside => 'Shfaq të gjitha rezultatet anash';
+  @override
+  String get paletteShowAll => 'Shfaq të gjitha rezultatet';
+  @override
+  String paletteNewNote(String text) => 'Shënim i ri «$text»';
+  @override
+  String get paletteFilterFooter => 'tab për të filtruar';
+  @override
+  String get paletteHint => 'Kërko shënime, detyra dhe komanda';
   @override
   String get paletteNoResults => 'Asnjë përputhje';
   @override

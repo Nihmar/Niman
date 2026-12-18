@@ -2666,7 +2666,17 @@ final class FinnishStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Kun molemmat editorit ovat käytössä';
   @override
-  String get paletteHint => 'Hae komentoja ja muistiinpanoja';
+  String get paletteAll => 'Kaikki';
+  @override
+  String get paletteShowAllBeside => 'Näytä kaikki tulokset vieressä';
+  @override
+  String get paletteShowAll => 'Näytä kaikki tulokset';
+  @override
+  String paletteNewNote(String text) => 'Uusi muistiinpano ”$text”';
+  @override
+  String get paletteFilterFooter => 'tab suodattaa';
+  @override
+  String get paletteHint => 'Hae muistiinpanoja, tehtäviä ja komentoja';
   @override
   String get paletteNoResults => 'Ei osumia';
   @override

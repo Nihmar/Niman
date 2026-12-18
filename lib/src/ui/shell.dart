@@ -1735,16 +1735,11 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     transcription: widget.transcription,
     ocr: widget.ocr,
     spellCheck: widget.spellCheck,
-    commandHandlers: _commands.handlers,
-    commandsOffByFeature: _commands.offByFeature,
-    labelOf: _commands.labelOf,
+    shellCommands: _commands,
     recentNotes: () => _workspace.recentNotes,
     wide: () => _wide,
     openNote: _opener.fromLink,
-    openSettingsAt: _bodies.openSettingsAt,
-    runHomeAction: (action) =>
-        unawaited(_bodies.homeActions.run(context, action)),
-    openFeatures: () => _bodies.openSettingsAt(featuresTarget),
+    bodies: _bodies,
   );
 
   /// The wide shell's body: the islands, their dividers and the dock's

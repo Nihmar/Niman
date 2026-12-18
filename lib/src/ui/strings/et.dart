@@ -2618,7 +2618,17 @@ final class EstonianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Kui mõlemad redaktorid on lubatud';
   @override
-  String get paletteHint => 'Otsi käske ja märkmeid';
+  String get paletteAll => 'Kõik';
+  @override
+  String get paletteShowAllBeside => 'Näita kõiki tulemusi kõrval';
+  @override
+  String get paletteShowAll => 'Näita kõiki tulemusi';
+  @override
+  String paletteNewNote(String text) => 'Uus märge „$text“';
+  @override
+  String get paletteFilterFooter => 'tab filtreerimiseks';
+  @override
+  String get paletteHint => 'Otsi märkmeid, ülesandeid ja käske';
   @override
   String get paletteNoResults => 'Midagi ei leitud';
   @override

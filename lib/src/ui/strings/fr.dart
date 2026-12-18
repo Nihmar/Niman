@@ -2726,7 +2726,17 @@ final class FrenchStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Avec les deux éditeurs activés';
   @override
-  String get paletteHint => 'Chercher des commandes et des notes';
+  String get paletteAll => 'Tout';
+  @override
+  String get paletteShowAllBeside => 'Afficher tous les résultats à côté';
+  @override
+  String get paletteShowAll => 'Afficher tous les résultats';
+  @override
+  String paletteNewNote(String text) => 'Nouvelle note «\u00A0$text\u00A0»';
+  @override
+  String get paletteFilterFooter => 'tab pour filtrer';
+  @override
+  String get paletteHint => 'Chercher des notes, des tâches et des commandes';
   @override
   String get paletteNoResults => 'Aucun résultat';
   @override

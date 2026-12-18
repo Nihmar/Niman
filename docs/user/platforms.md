@@ -910,26 +910,28 @@ its controls hidden), a pinned Home or
 Todo, the search in the sidebar, the open note (the focused tab), and
 last the grid's folder. With none of them left Back leaves the app.
 
-The **command palette** is `Ctrl+Shift+P` on the desktop. On a phone or a
-tablet it is its own thing, apart from the library's search: **two
+The **command palette** is `Ctrl+Shift+P` on the desktop, and `Ctrl+O` opens
+the same overlay on its **All** chip, the one search for notes, open tasks,
+commands and settings ([search](search.md#one-search)). On a phone or a
+tablet it is its own thing, apart from the library's search page: **two
 fingers dragged down** anywhere open it, and so does *Command palette* in
-an open note's ⋮ menu, and on a phone the ⚡ on the Search tab's bar. The
-Search tab searches notes. Either way the palette offers only the
-commands that can run where you are; Settings → **Commands** lists them
-all, with their keys and what each one needs to show (an open note, a
-wide window, the desktop, and so on).
+an open note's ⋮ menu, and on a phone the ⚡ on the Search tab's bar. Either
+way the palette offers only the commands that can run where you are; Settings
+→ **Commands** lists them all, with their keys and what each one needs to show
+(an open note, a wide window, the desktop, and so on).
 
 On a device that has never had a hardware keyboard, nothing mentions
 keys you cannot press: the palette's rows and Settings → Commands drop
 the key column (what a command needs is still there), and the palette's
 footer says the pin is a tap. Plug a keyboard in and they come back.
 
-Typing in the palette also finds **settings**, listed after the commands
-and the notes: pick one and the settings open on that row. The rows of
+Typing in the palette also finds **settings**, listed last: pick one and the
+settings open on that row; they are read once, the first time something is
+typed. The rows of
 the keyboard and Commands pages are left out, since the palette already
 lists those commands itself.
 
-**Pinned commands** head the palette before anything is typed, above the
+**Pinned commands** head the commands before anything is typed, above the
 ones used lately. The pin on a command's row pins and unpins it, and
 `Alt+P` does the same to the selected row. Pins belong to the device,
 like the shortcuts, and a pinned command still shows only where it can

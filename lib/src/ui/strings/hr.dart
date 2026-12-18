@@ -2697,7 +2697,17 @@ final class CroatianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'S oba uključena uređivača';
   @override
-  String get paletteHint => 'Traži naredbe i bilješke';
+  String get paletteAll => 'Sve';
+  @override
+  String get paletteShowAllBeside => 'Prikaži sve rezultate sa strane';
+  @override
+  String get paletteShowAll => 'Prikaži sve rezultate';
+  @override
+  String paletteNewNote(String text) => 'Nova napomena „$text“';
+  @override
+  String get paletteFilterFooter => 'tab filtrira';
+  @override
+  String get paletteHint => 'Traži bilješke, zadatke i naredbe';
   @override
   String get paletteNoResults => 'Nema rezultata';
   @override

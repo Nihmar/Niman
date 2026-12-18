@@ -2630,7 +2630,17 @@ final class NorwegianStrings extends Strings {
   String get commandNeedTwoEditors =>
       'Med begge redigeringsprogrammene slått på';
   @override
-  String get paletteHint => 'Søk i kommandoer og notater';
+  String get paletteAll => 'Alle';
+  @override
+  String get paletteShowAllBeside => 'Vis alle resultater ved siden av';
+  @override
+  String get paletteShowAll => 'Vis alle resultater';
+  @override
+  String paletteNewNote(String text) => 'Nytt notat «$text»';
+  @override
+  String get paletteFilterFooter => 'tab for å filtrere';
+  @override
+  String get paletteHint => 'Søk i notater, oppgaver og kommandoer';
   @override
   String get paletteNoResults => 'Ingen treff';
   @override

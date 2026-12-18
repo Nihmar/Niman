@@ -2701,7 +2701,17 @@ final class RomanianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Cu ambele editoare activate';
   @override
-  String get paletteHint => 'Caută comenzi și note';
+  String get paletteAll => 'Tot';
+  @override
+  String get paletteShowAllBeside => 'Arată toate rezultatele alături';
+  @override
+  String get paletteShowAll => 'Arată toate rezultatele';
+  @override
+  String paletteNewNote(String text) => 'Notă nouă „$text”';
+  @override
+  String get paletteFilterFooter => 'tab pentru filtrare';
+  @override
+  String get paletteHint => 'Caută note, sarcini și comenzi';
   @override
   String get paletteNoResults => 'Nimic nu se potrivește';
   @override

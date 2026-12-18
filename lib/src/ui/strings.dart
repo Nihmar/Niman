@@ -1581,6 +1581,11 @@ final class AppStrings {
   static String get commandNeedZenRoom => _s.commandNeedZenRoom;
   static String get commandNeedPreview => _s.commandNeedPreview;
   static String get commandNeedTwoEditors => _s.commandNeedTwoEditors;
+  static String get paletteAll => _s.paletteAll;
+  static String get paletteShowAllBeside => _s.paletteShowAllBeside;
+  static String get paletteShowAll => _s.paletteShowAll;
+  static String paletteNewNote(String text) => _s.paletteNewNote(text);
+  static String get paletteFilterFooter => _s.paletteFilterFooter;
   static String get paletteHint => _s.paletteHint;
   static String get paletteNoResults => _s.paletteNoResults;
   static String get paletteCommands => _s.paletteCommands;

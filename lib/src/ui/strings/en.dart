@@ -2621,7 +2621,17 @@ final class EnglishStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'With both editors enabled';
   @override
-  String get paletteHint => 'Search commands and notes';
+  String get paletteAll => 'All';
+  @override
+  String get paletteShowAllBeside => 'Show all results beside';
+  @override
+  String get paletteShowAll => 'Show all results';
+  @override
+  String paletteNewNote(String text) => 'New note “$text”';
+  @override
+  String get paletteFilterFooter => 'tab to filter';
+  @override
+  String get paletteHint => 'Search notes, tasks and commands';
   @override
   String get paletteNoResults => 'Nothing matches';
   @override

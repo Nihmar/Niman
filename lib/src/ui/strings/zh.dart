@@ -2378,7 +2378,17 @@ final class ChineseStrings extends Strings {
   @override
   String get commandNeedTwoEditors => '两个编辑器均已启用';
   @override
-  String get paletteHint => '搜索命令和笔记';
+  String get paletteAll => '全部';
+  @override
+  String get paletteShowAllBeside => '在旁边显示所有结果';
+  @override
+  String get paletteShowAll => '显示所有结果';
+  @override
+  String paletteNewNote(String text) => '新建笔记“$text”';
+  @override
+  String get paletteFilterFooter => 'tab 筛选';
+  @override
+  String get paletteHint => '搜索笔记、待办和命令';
   @override
   String get paletteNoResults => '没有匹配项';
   @override

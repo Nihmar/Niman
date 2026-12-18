@@ -2693,7 +2693,17 @@ final class SerbianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Са оба укључена уређивача';
   @override
-  String get paletteHint => 'Тражи команде и белешке';
+  String get paletteAll => 'Све';
+  @override
+  String get paletteShowAllBeside => 'Прикажи све резултате са стране';
+  @override
+  String get paletteShowAll => 'Прикажи све резултате';
+  @override
+  String paletteNewNote(String text) => 'Нова белешка „$text“';
+  @override
+  String get paletteFilterFooter => 'tab филтрира';
+  @override
+  String get paletteHint => 'Тражи белешке, задатке и команде';
   @override
   String get paletteNoResults => 'Нема резултата';
   @override

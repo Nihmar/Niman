@@ -2690,7 +2690,17 @@ final class CatalanStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Amb tots dos editors activats';
   @override
-  String get paletteHint => 'Cerca ordres i notes';
+  String get paletteAll => 'Tot';
+  @override
+  String get paletteShowAllBeside => 'Mostra tots els resultats al costat';
+  @override
+  String get paletteShowAll => 'Mostra tots els resultats';
+  @override
+  String paletteNewNote(String text) => 'Nota nova «$text»';
+  @override
+  String get paletteFilterFooter => 'tab per filtrar';
+  @override
+  String get paletteHint => 'Cerca notes, tasques i ordres';
   @override
   String get paletteNoResults => 'Cap coincidència';
   @override

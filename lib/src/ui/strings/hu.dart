@@ -2642,7 +2642,17 @@ final class HungarianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Mindkét szerkesztő bekapcsolásával';
   @override
-  String get paletteHint => 'Parancsok és jegyzetek keresése';
+  String get paletteAll => 'Mind';
+  @override
+  String get paletteShowAllBeside => 'Összes találat megjelenítése oldalt';
+  @override
+  String get paletteShowAll => 'Összes találat megjelenítése';
+  @override
+  String paletteNewNote(String text) => 'Új jegyzet „$text”';
+  @override
+  String get paletteFilterFooter => 'tab a szűréshez';
+  @override
+  String get paletteHint => 'Jegyzetek, teendők és parancsok keresése';
   @override
   String get paletteNoResults => 'Nincs találat';
   @override

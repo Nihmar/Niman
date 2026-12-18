@@ -1485,6 +1485,11 @@ abstract base class Strings {
   String get commandNeedZenRoom;
   String get commandNeedPreview;
   String get commandNeedTwoEditors;
+  String get paletteAll;
+  String get paletteShowAllBeside;
+  String get paletteShowAll;
+  String paletteNewNote(String text);
+  String get paletteFilterFooter;
   String get paletteHint;
   String get paletteNoResults;
   String get paletteCommands;

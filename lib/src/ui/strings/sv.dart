@@ -2659,7 +2659,17 @@ final class SwedishStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Med båda redigerarna aktiverade';
   @override
-  String get paletteHint => 'Sök kommandon och anteckningar';
+  String get paletteAll => 'Alla';
+  @override
+  String get paletteShowAllBeside => 'Visa alla resultat bredvid';
+  @override
+  String get paletteShowAll => 'Visa alla resultat';
+  @override
+  String paletteNewNote(String text) => 'Ny anteckning ”$text”';
+  @override
+  String get paletteFilterFooter => 'tab för att filtrera';
+  @override
+  String get paletteHint => 'Sök anteckningar, uppgifter och kommandon';
   @override
   String get paletteNoResults => 'Inga träffar';
   @override

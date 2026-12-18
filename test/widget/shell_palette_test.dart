@@ -7,13 +7,21 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
+import 'package:niman/src/core/settings/features.dart';
+import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/library/library_state.dart';
+import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/palette/command_needs.dart';
 import 'package:niman/src/ui/palette/command_palette.dart';
+import 'package:niman/src/ui/palette/palette_filter.dart';
+import 'package:niman/src/ui/palette/palette_note_line.dart';
+import 'package:niman/src/ui/palette/palette_task_line.dart';
+import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/todo_tab.dart';
 import 'package:niman/src/ui/window_controller.dart';
 
 import '../fakes/fake_library_session.dart';
@@ -36,13 +44,19 @@ void main() {
     addTearDown(() => ReadAloudEngine.platform = platform);
   });
 
-  Future<void> pumpAt(WidgetTester tester, Size size) async {
+  Future<void> pumpAt(
+    WidgetTester tester,
+    Size size, {
+    List<String> tasks = const [],
+  }) async {
     setSurfaceSize(tester, size);
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
           librarySessionProvider.overrideWithValue(controller),
-          todoSourceFactoryProvider.overrideWithValue((_) => FakeTodoSource()),
+          todoSourceFactoryProvider.overrideWithValue(
+            (_) => FakeTodoSource(todo: tasks),
+          ),
           windowControllerProvider.overrideWithValue(
             FakeWindowController(customTitleBar: true),
           ),
@@ -225,6 +239,111 @@ void main() {
         CommandNeed.readsAloud,
       }),
     );
+  });
+
+  // The palette as one search, from the shell: Ctrl+O opens it on All,
+  // Ctrl+Shift+P on Commands.
+  PaletteFilter chipOn(WidgetTester tester) => PaletteFilter.values.firstWhere(
+    (filter) =>
+        find.byKey(Key('palette-chip-${filter.name}')).evaluate().isNotEmpty &&
+        tester
+            .widget<ChoiceChip>(find.byKey(Key('palette-chip-${filter.name}')))
+            .selected,
+  );
+
+  testWidgets('Ctrl+O opens on All, Ctrl+Shift+P on Commands', (tester) async {
+    await pumpAt(tester, const Size(1400, 900));
+    await keys(tester, LogicalKeyboardKey.keyO);
+    expect(chipOn(tester), PaletteFilter.all);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await settle(tester);
+
+    await keys(tester, LogicalKeyboardKey.keyP, shift: true);
+    expect(chipOn(tester), PaletteFilter.commands);
+  });
+
+  testWidgets('the notes by name come first, then the ones that hold the '
+      'words', (tester) async {
+    await pumpAt(tester, const Size(1400, 900));
+    controller.searchHits = const [
+      SearchHit(noteId: 0, path: 'beta.md', title: 'beta', snippet: ''),
+    ];
+    await keys(tester, LogicalKeyboardKey.keyO);
+    await type(tester, 'alp');
+    await tester.pump(const Duration(milliseconds: 300));
+    await settle(tester);
+    final paths = [
+      for (final line in tester.widgetList<PaletteNoteLine>(
+        find.byType(PaletteNoteLine),
+      ))
+        line.path,
+    ];
+    expect(paths, ['alpha.md', 'beta.md']);
+  });
+
+  testWidgets('the open tasks with the words are in it, and open the Todo '
+      'list', (tester) async {
+    await pumpAt(
+      tester,
+      const Size(1400, 900),
+      tasks: ['call the bank +home due:2026-12-24', 'buy bread'],
+    );
+    await controller.createNote(parentPath: '', name: 'ledger');
+    await settle(tester);
+    await keys(tester, LogicalKeyboardKey.keyO);
+    await type(tester, 'bank');
+    expect(find.byType(PaletteTaskLine), findsOne);
+    expect(find.text('call the bank'), findsOne);
+    await tester.tap(find.byType(PaletteTaskLine));
+    await settle(tester);
+    expect(find.byType(TodoTab), findsOne);
+  });
+
+  testWidgets('with Todo off there are no tasks, and no chip for them', (
+    tester,
+  ) async {
+    await pumpAt(tester, const Size(1400, 900), tasks: ['call the bank']);
+    controller.features.value = const Features().withSwitch(
+      LibraryFeature.todo,
+      on: false,
+    );
+    await settle(tester);
+    await keys(tester, LogicalKeyboardKey.keyO);
+    expect(find.byKey(const Key('palette-chip-tasks')), findsNothing);
+    await type(tester, 'bank');
+    expect(find.byType(PaletteTaskLine), findsNothing);
+  });
+
+  testWidgets('New note makes the note called what was typed, and opens it', (
+    tester,
+  ) async {
+    await pumpAt(tester, const Size(1400, 900));
+    await keys(tester, LogicalKeyboardKey.keyO);
+    await type(tester, 'brand new');
+    await tester.tap(find.text(AppStrings.paletteNewNote('brand new')));
+    await settle(tester);
+    expect(await controller.ops!.find('brand new.md'), isNotNull);
+    expect(
+      tester.widget<NoteView>(find.byType(NoteView)).path,
+      endsWith('brand new.md'),
+    );
+  });
+
+  testWidgets('the last row opens the Search column on what was typed, the '
+      'field ready', (tester) async {
+    await pumpAt(tester, const Size(1400, 900));
+    await keys(tester, LogicalKeyboardKey.keyO);
+    await type(tester, 'budget');
+    await tester.tap(find.byKey(const Key('palette-show-all')));
+    await settle(tester);
+
+    expect(find.byKey(const Key('command-palette')), findsNothing);
+    final field = tester.widget<TextField>(
+      find.byKey(const Key('search-query')),
+    );
+    expect(field.controller?.text, 'budget');
+    expect(field.focusNode?.hasFocus, isTrue);
+    expect(find.byKey(const Key('tree-island')), findsOne);
   });
 
   // #206 moved the phone's commands out of the Search tab and into a

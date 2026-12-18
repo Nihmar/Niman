@@ -2684,7 +2684,17 @@ final class ItalianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Con entrambi gli editor abilitati';
   @override
-  String get paletteHint => 'Cerca comandi e note';
+  String get paletteAll => 'Tutto';
+  @override
+  String get paletteShowAllBeside => 'Mostra tutti i risultati a lato';
+  @override
+  String get paletteShowAll => 'Mostra tutti i risultati';
+  @override
+  String paletteNewNote(String text) => 'Nuova nota «$text»';
+  @override
+  String get paletteFilterFooter => 'tab per filtrare';
+  @override
+  String get paletteHint => 'Cerca note, attività e comandi';
   @override
   String get paletteNoResults => 'Nessun risultato';
   @override

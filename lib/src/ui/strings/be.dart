@@ -2691,7 +2691,17 @@ final class BelarusianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'З абодвума ўключанымі рэдактарамі';
   @override
-  String get paletteHint => 'Шукаць каманды і нататкі';
+  String get paletteAll => 'Усе';
+  @override
+  String get paletteShowAllBeside => 'Паказаць усе вынікі збоку';
+  @override
+  String get paletteShowAll => 'Паказаць усе вынікі';
+  @override
+  String paletteNewNote(String text) => 'Новая заўвага «$text»';
+  @override
+  String get paletteFilterFooter => 'tab фільтраваць';
+  @override
+  String get paletteHint => 'Шукаць нататкі, заданні і каманды';
   @override
   String get paletteNoResults => 'Нічога не знойдзена';
   @override

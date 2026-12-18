@@ -2595,7 +2595,17 @@ final class TurkishStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Her iki düzenleyici de etkinken';
   @override
-  String get paletteHint => 'Komut ve not ara';
+  String get paletteAll => 'Tümü';
+  @override
+  String get paletteShowAllBeside => 'Tüm sonuçları yanda göster';
+  @override
+  String get paletteShowAll => 'Tüm sonuçları göster';
+  @override
+  String paletteNewNote(String text) => 'Yeni not “$text”';
+  @override
+  String get paletteFilterFooter => 'filtrelemek için tab';
+  @override
+  String get paletteHint => 'Not, görev ve komut ara';
   @override
   String get paletteNoResults => 'Eşleşen yok';
   @override

@@ -2701,7 +2701,17 @@ final class GermanStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Wenn beide Editoren aktiviert sind';
   @override
-  String get paletteHint => 'Befehle und Notizen suchen';
+  String get paletteAll => 'Alle';
+  @override
+  String get paletteShowAllBeside => 'Alle Ergebnisse daneben anzeigen';
+  @override
+  String get paletteShowAll => 'Alle Ergebnisse anzeigen';
+  @override
+  String paletteNewNote(String text) => 'Neue Notiz „$text“';
+  @override
+  String get paletteFilterFooter => 'Tab zum Filtern';
+  @override
+  String get paletteHint => 'Notizen, Aufgaben und Befehle suchen';
   @override
   String get paletteNoResults => 'Keine Treffer';
   @override

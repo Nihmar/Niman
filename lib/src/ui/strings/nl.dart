@@ -2687,7 +2687,17 @@ final class DutchStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Met beide editors ingeschakeld';
   @override
-  String get paletteHint => 'Opdrachten en notities zoeken';
+  String get paletteAll => 'Alles';
+  @override
+  String get paletteShowAllBeside => 'Alle resultaten ernaast tonen';
+  @override
+  String get paletteShowAll => 'Alle resultaten tonen';
+  @override
+  String paletteNewNote(String text) => 'Nieuwe notitie “$text”';
+  @override
+  String get paletteFilterFooter => 'tab om te filteren';
+  @override
+  String get paletteHint => 'Notities, taken en opdrachten zoeken';
   @override
   String get paletteNoResults => 'Niets gevonden';
   @override

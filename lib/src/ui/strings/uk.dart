@@ -2697,7 +2697,17 @@ final class UkrainianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'З обома увімкненими редакторами';
   @override
-  String get paletteHint => 'Шукати команди й нотатки';
+  String get paletteAll => 'Усе';
+  @override
+  String get paletteShowAllBeside => 'Показати всі результати збоку';
+  @override
+  String get paletteShowAll => 'Показати всі результати';
+  @override
+  String paletteNewNote(String text) => 'Нова нотатка «$text»';
+  @override
+  String get paletteFilterFooter => 'tab фільтрувати';
+  @override
+  String get paletteHint => 'Шукати нотатки, завдання й команди';
   @override
   String get paletteNoResults => 'Нічого не знайдено';
   @override

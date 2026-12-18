@@ -2665,7 +2665,17 @@ final class SlovakStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'So zapnutými oboma editormi';
   @override
-  String get paletteHint => 'Hľadať príkazy a poznámky';
+  String get paletteAll => 'Všetko';
+  @override
+  String get paletteShowAllBeside => 'Zobraziť všetky výsledky vedľa';
+  @override
+  String get paletteShowAll => 'Zobraziť všetky výsledky';
+  @override
+  String paletteNewNote(String text) => 'Nová poznámka „$text“';
+  @override
+  String get paletteFilterFooter => 'tab filtruje';
+  @override
+  String get paletteHint => 'Hľadať poznámky, úlohy a príkazy';
   @override
   String get paletteNoResults => 'Nič nezodpovedá';
   @override

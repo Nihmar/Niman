@@ -2737,7 +2737,17 @@ final class GreekStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Με ενεργούς και τους δύο επεξεργαστές';
   @override
-  String get paletteHint => 'Αναζήτηση εντολών και σημειώσεων';
+  String get paletteAll => 'Όλα';
+  @override
+  String get paletteShowAllBeside => 'Εμφάνιση όλων των αποτελεσμάτων στο πλάι';
+  @override
+  String get paletteShowAll => 'Εμφάνιση όλων των αποτελεσμάτων';
+  @override
+  String paletteNewNote(String text) => 'Νέα σημείωση «$text»';
+  @override
+  String get paletteFilterFooter => 'tab για φιλτράρισμα';
+  @override
+  String get paletteHint => 'Αναζήτηση σημειώσεων, καθηκόντων και εντολών';
   @override
   String get paletteNoResults => 'Κανένα αποτέλεσμα';
   @override

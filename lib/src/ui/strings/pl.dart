@@ -2721,7 +2721,17 @@ final class PolishStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Gdy oba edytory są włączone';
   @override
-  String get paletteHint => 'Szukaj poleceń i notatek';
+  String get paletteAll => 'Wszystko';
+  @override
+  String get paletteShowAllBeside => 'Pokaż wszystkie wyniki obok';
+  @override
+  String get paletteShowAll => 'Pokaż wszystkie wyniki';
+  @override
+  String paletteNewNote(String text) => 'Nowa notatka „$text”';
+  @override
+  String get paletteFilterFooter => 'tab filtruje';
+  @override
+  String get paletteHint => 'Szukaj notatek, zadań i poleceń';
   @override
   String get paletteNoResults => 'Brak wyników';
   @override

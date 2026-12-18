@@ -2652,7 +2652,17 @@ final class SlovenianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Z obema vklopljenima urejevalnikoma';
   @override
-  String get paletteHint => 'Išči ukaze in zapiske';
+  String get paletteAll => 'Vse';
+  @override
+  String get paletteShowAllBeside => 'Pokaži vse rezultate ob strani';
+  @override
+  String get paletteShowAll => 'Pokaži vse rezultate';
+  @override
+  String paletteNewNote(String text) => 'Nova opomba »$text«';
+  @override
+  String get paletteFilterFooter => 'tab filtrira';
+  @override
+  String get paletteHint => 'Išči zapiske, naloge in ukaze';
   @override
   String get paletteNoResults => 'Ni zadetkov';
   @override

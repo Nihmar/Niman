@@ -2659,7 +2659,17 @@ final class IcelandicStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Með báða ritla virka';
   @override
-  String get paletteHint => 'Leita í skipunum og minnispunktum';
+  String get paletteAll => 'Allt';
+  @override
+  String get paletteShowAllBeside => 'Sýna allar niðurstöður til hliðar';
+  @override
+  String get paletteShowAll => 'Sýna allar niðurstöður';
+  @override
+  String paletteNewNote(String text) => 'Nýtt minnisblað „$text“';
+  @override
+  String get paletteFilterFooter => 'tab til að sía';
+  @override
+  String get paletteHint => 'Leita í minnispunktum, verkefnum og skipunum';
   @override
   String get paletteNoResults => 'Ekkert fannst';
   @override

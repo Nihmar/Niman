@@ -2430,7 +2430,17 @@ final class JapaneseStrings extends Strings {
   @override
   String get commandNeedTwoEditors => '両方のエディターが有効なとき';
   @override
-  String get paletteHint => 'コマンドとノートを検索';
+  String get paletteAll => 'すべて';
+  @override
+  String get paletteShowAllBeside => '検索結果をすべて横に表示';
+  @override
+  String get paletteShowAll => '検索結果をすべて表示';
+  @override
+  String paletteNewNote(String text) => '新しいノート「$text」';
+  @override
+  String get paletteFilterFooter => 'tab で絞り込み';
+  @override
+  String get paletteHint => 'ノート、タスク、コマンドを検索';
   @override
   String get paletteNoResults => '一致するものがありません';
   @override

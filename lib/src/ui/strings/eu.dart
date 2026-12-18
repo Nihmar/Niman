@@ -2664,7 +2664,17 @@ final class BasqueStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Bi editoreak gaituta';
   @override
-  String get paletteHint => 'Bilatu komandoak eta oharrak';
+  String get paletteAll => 'Denak';
+  @override
+  String get paletteShowAllBeside => 'Erakutsi emaitza guztiak alboan';
+  @override
+  String get paletteShowAll => 'Erakutsi emaitza guztiak';
+  @override
+  String paletteNewNote(String text) => 'Ohar berria «$text»';
+  @override
+  String get paletteFilterFooter => 'tab iragazteko';
+  @override
+  String get paletteHint => 'Bilatu oharrak, zereginak eta komandoak';
   @override
   String get paletteNoResults => 'Ez dago bat datorrenik';
   @override
