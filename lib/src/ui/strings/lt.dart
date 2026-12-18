@@ -5054,6 +5054,13 @@ final class LithuanianStrings extends Strings {
   String get navigationScopeDevice => 'Tik šiame įrenginyje';
 
   @override
+  String get tabMore => 'Daugiau';
+  @override
+  String get navigationPhoneBar => 'Telefono juosta';
+  @override
+  String get navigationPhoneBarHint =>
+      'Juostoje telpa iki keturių vietų, kitos yra skiltyje „Daugiau“.';
+  @override
   String get navigationAlwaysShown => 'Visada rodoma';
   @override
   String get featuresTitle => 'Funkcijos';

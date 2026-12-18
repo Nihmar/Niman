@@ -5014,6 +5014,13 @@ final class AlbanianStrings extends Strings {
   String get navigationScopeDevice => 'Vetëm në këtë pajisje';
 
   @override
+  String get tabMore => 'Më shumë';
+  @override
+  String get navigationPhoneBar => 'Shiriti i telefonit';
+  @override
+  String get navigationPhoneBarHint =>
+      'Deri në katër vende qëndrojnë në shirit, të tjerat janë te «Më shumë».';
+  @override
   String get navigationAlwaysShown => 'Gjithmonë i dukshëm';
   @override
   String get featuresTitle => 'Veçoritë';

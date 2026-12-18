@@ -108,4 +108,23 @@ void main() {
     expect(layout.withStart(null), isNot(layout));
     expect(NavigationLayout.fromJson(const {'start': 3}).start, isNull);
   });
+
+  test('the phone bar is kept by name, written only when set', () {
+    const layout = NavigationLayout(order: defaults, bar: ['files', 'x']);
+    expect(NavigationLayout.fromJson(layout.toJson()), layout);
+    expect(const NavigationLayout().toJson().containsKey('bar'), isFalse);
+    expect(layout.keep(layout.place(defaults)).bar, ['files', 'x']);
+    expect(layout.withStart('todo').bar, ['files', 'x']);
+    expect(layout.withBar(null).bar, isNull);
+    expect(layout.withBar(null), isNot(layout));
+    expect(layout.hashCode, isNot(layout.withBar(['files']).hashCode));
+    expect(NavigationLayout.fromJson(const {'bar': 'files'}).bar, isNull);
+    expect(NavigationLayout.fromJson(const {'bar': <Object>[]}).bar, isEmpty);
+    expect(
+      NavigationLayout.fromJson(const {
+        'bar': ['files', 3],
+      }).bar,
+      ['files'],
+    );
+  });
 }

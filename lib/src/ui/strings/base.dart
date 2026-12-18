@@ -2741,6 +2741,9 @@ abstract base class Strings {
   String get navigationIntro;
   String get navigationScopeLibrary;
   String get navigationScopeDevice;
+  String get tabMore;
+  String get navigationPhoneBar;
+  String get navigationPhoneBarHint;
   String get navigationAlwaysShown;
   String get featuresTitle;
   String get featureOffInFeatures;

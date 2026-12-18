@@ -5016,6 +5016,13 @@ final class FinnishStrings extends Strings {
   String get navigationScopeDevice => 'Vain tällä laitteella';
 
   @override
+  String get tabMore => 'Lisää';
+  @override
+  String get navigationPhoneBar => 'Puhelimen palkki';
+  @override
+  String get navigationPhoneBarHint =>
+      'Palkissa on enintään neljä paikkaa, loput ovat kohdassa Lisää.';
+  @override
   String get navigationAlwaysShown => 'Aina näkyvissä';
   @override
   String get featuresTitle => 'Ominaisuudet';

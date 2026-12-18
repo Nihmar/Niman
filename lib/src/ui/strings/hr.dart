@@ -5064,6 +5064,13 @@ final class CroatianStrings extends Strings {
   String get navigationScopeDevice => 'Samo na ovom uređaju';
 
   @override
+  String get tabMore => 'Više';
+  @override
+  String get navigationPhoneBar => 'Traka telefona';
+  @override
+  String get navigationPhoneBarHint =>
+      'U traci je najviše četiri mjesta, ostala su pod „Više“.';
+  @override
   String get navigationAlwaysShown => 'Uvijek prikazano';
   @override
   String get featuresTitle => 'Značajke';

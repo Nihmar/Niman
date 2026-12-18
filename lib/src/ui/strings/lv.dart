@@ -4952,6 +4952,13 @@ final class LatvianStrings extends Strings {
   String get navigationScopeDevice => 'Tikai šajā ierīcē';
 
   @override
+  String get tabMore => 'Vairāk';
+  @override
+  String get navigationPhoneBar => 'Tālruņa josla';
+  @override
+  String get navigationPhoneBarHint =>
+      'Joslā ir līdz četrām vietām, pārējās ir sadaļā „Vairāk“.';
+  @override
   String get navigationAlwaysShown => 'Vienmēr redzams';
   @override
   String get featuresTitle => 'Funkcijas';

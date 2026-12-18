@@ -5096,6 +5096,14 @@ final class PolishStrings extends Strings {
   String get navigationScopeDevice => 'Tylko na tym urządzeniu';
 
   @override
+  String get tabMore => 'Więcej';
+  @override
+  String get navigationPhoneBar => 'Pasek telefonu';
+  @override
+  String get navigationPhoneBarHint =>
+      'Na pasku jest miejsce na cztery pozycje, pozostałe są w sekcji '
+      '„Więcej”.';
+  @override
   String get navigationAlwaysShown => 'Zawsze widoczne';
   @override
   String get featuresTitle => 'Funkcje';

@@ -4922,6 +4922,13 @@ final class EstonianStrings extends Strings {
   String get navigationScopeDevice => 'Ainult selles seadmes';
 
   @override
+  String get tabMore => 'Veel';
+  @override
+  String get navigationPhoneBar => 'Telefoni riba';
+  @override
+  String get navigationPhoneBarHint =>
+      'Ribal on kuni neli kohta, ülejäänud on jaotises „Veel“.';
+  @override
   String get navigationAlwaysShown => 'Alati nähtav';
   @override
   String get featuresTitle => 'Funktsioonid';

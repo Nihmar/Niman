@@ -5071,6 +5071,13 @@ final class UkrainianStrings extends Strings {
   String get navigationScopeDevice => 'Лише на цьому пристрої';
 
   @override
+  String get tabMore => 'Ще';
+  @override
+  String get navigationPhoneBar => 'Панель телефона';
+  @override
+  String get navigationPhoneBarHint =>
+      'На панелі до чотирьох місць, решта — у «Ще».';
+  @override
   String get navigationAlwaysShown => 'Завжди показано';
   @override
   String get featuresTitle => 'Функції';

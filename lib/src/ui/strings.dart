@@ -2491,6 +2491,9 @@ final class AppStrings {
   static String get navigationIntro => _s.navigationIntro;
   static String get navigationScopeLibrary => _s.navigationScopeLibrary;
   static String get navigationScopeDevice => _s.navigationScopeDevice;
+  static String get tabMore => _s.tabMore;
+  static String get navigationPhoneBar => _s.navigationPhoneBar;
+  static String get navigationPhoneBarHint => _s.navigationPhoneBarHint;
   static String get navigationAlwaysShown => _s.navigationAlwaysShown;
   static String get featuresTitle => _s.featuresTitle;
   static String get featureOffInFeatures => _s.featureOffInFeatures;

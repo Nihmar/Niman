@@ -5015,6 +5015,13 @@ final class SlovenianStrings extends Strings {
   String get navigationScopeDevice => 'Samo v tej napravi';
 
   @override
+  String get tabMore => 'Več';
+  @override
+  String get navigationPhoneBar => 'Vrstica telefona';
+  @override
+  String get navigationPhoneBarHint =>
+      'V vrstici so največ štiri mesta, druga so pod »Več«.';
+  @override
   String get navigationAlwaysShown => 'Vedno prikazano';
   @override
   String get featuresTitle => 'Funkcije';

@@ -4437,6 +4437,12 @@ final class ChineseStrings extends Strings {
   String get navigationScopeDevice => '仅限此设备';
 
   @override
+  String get tabMore => '更多';
+  @override
+  String get navigationPhoneBar => '手机栏';
+  @override
+  String get navigationPhoneBarHint => '栏中最多放四个位置，其余的在“更多”里。';
+  @override
   String get navigationAlwaysShown => '始终显示';
   @override
   String get featuresTitle => '功能';

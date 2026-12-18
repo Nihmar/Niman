@@ -5035,6 +5035,14 @@ final class BasqueStrings extends Strings {
   String get navigationScopeDevice => 'Gailu honetan soilik';
 
   @override
+  String get tabMore => 'Gehiago';
+  @override
+  String get navigationPhoneBar => 'Telefonoaren barra';
+  @override
+  String get navigationPhoneBarHint =>
+      'Gehienez lau toki geratzen dira barran, gainerakoak «Gehiago» atalean '
+      'daude.';
+  @override
   String get navigationAlwaysShown => 'Beti ikusgai';
   @override
   String get featuresTitle => 'Eginbideak';

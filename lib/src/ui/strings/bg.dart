@@ -5010,6 +5010,13 @@ final class BulgarianStrings extends Strings {
   String get navigationScopeDevice => 'Само на това устройство';
 
   @override
+  String get tabMore => 'Още';
+  @override
+  String get navigationPhoneBar => 'Лента на телефона';
+  @override
+  String get navigationPhoneBarHint =>
+      'В лентата има до четири места, останалите са в „Още“.';
+  @override
   String get navigationAlwaysShown => 'Винаги показано';
   @override
   String get featuresTitle => 'Функции';

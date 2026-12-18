@@ -5141,6 +5141,14 @@ final class FrenchStrings extends Strings {
   String get navigationScopeDevice => 'Seulement sur cet appareil';
 
   @override
+  String get tabMore => 'Plus';
+  @override
+  String get navigationPhoneBar => 'Barre du téléphone';
+  @override
+  String get navigationPhoneBarHint =>
+      'Jusqu’à quatre lieux restent dans la barre, les autres sont sous « '
+      'Plus ».';
+  @override
   String get navigationAlwaysShown => 'Toujours affiché';
   @override
   String get featuresTitle => 'Fonctions';

@@ -5101,6 +5101,13 @@ final class GermanStrings extends Strings {
   String get navigationScopeDevice => 'Nur auf diesem Gerät';
 
   @override
+  String get tabMore => 'Mehr';
+  @override
+  String get navigationPhoneBar => 'Leiste auf dem Telefon';
+  @override
+  String get navigationPhoneBarHint =>
+      'Bis zu vier Orte stehen in der Leiste, die übrigen unter „Mehr“.';
+  @override
   String get navigationAlwaysShown => 'Immer sichtbar';
   @override
   String get featuresTitle => 'Funktionen';

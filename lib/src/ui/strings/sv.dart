@@ -5008,6 +5008,13 @@ final class SwedishStrings extends Strings {
   String get navigationScopeDevice => 'Bara på den här enheten';
 
   @override
+  String get tabMore => 'Mer';
+  @override
+  String get navigationPhoneBar => 'Telefonens fält';
+  @override
+  String get navigationPhoneBarHint =>
+      'Upp till fyra platser ligger i fältet, resten finns under Mer.';
+  @override
   String get navigationAlwaysShown => 'Visas alltid';
   @override
   String get featuresTitle => 'Funktioner';

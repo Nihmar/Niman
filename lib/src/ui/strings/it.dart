@@ -5037,6 +5037,13 @@ final class ItalianStrings extends Strings {
   String get navigationScopeDevice => 'Solo su questo dispositivo';
 
   @override
+  String get tabMore => 'Altro';
+  @override
+  String get navigationPhoneBar => 'Barra del telefono';
+  @override
+  String get navigationPhoneBarHint =>
+      'Fino a quattro luoghi restano nella barra, gli altri sono sotto Altro.';
+  @override
   String get navigationAlwaysShown => 'Sempre visibile';
   @override
   String get featuresTitle => 'Funzionalità';

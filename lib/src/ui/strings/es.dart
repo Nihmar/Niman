@@ -5051,6 +5051,13 @@ final class SpanishStrings extends Strings {
   String get navigationScopeDevice => 'Solo en este dispositivo';
 
   @override
+  String get tabMore => 'Más';
+  @override
+  String get navigationPhoneBar => 'Barra del teléfono';
+  @override
+  String get navigationPhoneBarHint =>
+      'Hasta cuatro lugares están en la barra; los demás están en «Más».';
+  @override
   String get navigationAlwaysShown => 'Siempre visible';
   @override
   String get featuresTitle => 'Funciones';

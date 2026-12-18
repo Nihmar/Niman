@@ -5150,6 +5150,14 @@ final class GreekStrings extends Strings {
   String get navigationScopeDevice => 'Μόνο σε αυτή τη συσκευή';
 
   @override
+  String get tabMore => 'Περισσότερα';
+  @override
+  String get navigationPhoneBar => 'Γραμμή τηλεφώνου';
+  @override
+  String get navigationPhoneBarHint =>
+      'Έως τέσσερα μέρη μένουν στη γραμμή, τα υπόλοιπα είναι στο '
+      '«Περισσότερα».';
+  @override
   String get navigationAlwaysShown => 'Πάντα ορατό';
   @override
   String get featuresTitle => 'Λειτουργίες';

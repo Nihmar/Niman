@@ -5092,6 +5092,13 @@ final class RomanianStrings extends Strings {
   String get navigationScopeDevice => 'Doar pe acest dispozitiv';
 
   @override
+  String get tabMore => 'Mai mult';
+  @override
+  String get navigationPhoneBar => 'Bara telefonului';
+  @override
+  String get navigationPhoneBarHint =>
+      'În bară rămân până la patru locuri, celelalte sunt la „Mai mult”.';
+  @override
   String get navigationAlwaysShown => 'Mereu vizibil';
   @override
   String get featuresTitle => 'Funcții';

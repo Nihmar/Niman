@@ -4998,6 +4998,13 @@ final class CzechStrings extends Strings {
   String get navigationScopeDevice => 'Jen na tomto zařízení';
 
   @override
+  String get tabMore => 'Více';
+  @override
+  String get navigationPhoneBar => 'Lišta telefonu';
+  @override
+  String get navigationPhoneBarHint =>
+      'V liště je nejvýše čtyři místa, ostatní jsou pod „Více“.';
+  @override
   String get navigationAlwaysShown => 'Vždy zobrazeno';
   @override
   String get featuresTitle => 'Funkce';

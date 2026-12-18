@@ -5016,6 +5016,13 @@ final class SlovakStrings extends Strings {
   String get navigationScopeDevice => 'Len na tomto zariadení';
 
   @override
+  String get tabMore => 'Viac';
+  @override
+  String get navigationPhoneBar => 'Lišta telefónu';
+  @override
+  String get navigationPhoneBarHint =>
+      'V lište sú najviac štyri miesta, ostatné sú pod položkou „Viac“.';
+  @override
   String get navigationAlwaysShown => 'Vždy zobrazené';
   @override
   String get featuresTitle => 'Funkcie';

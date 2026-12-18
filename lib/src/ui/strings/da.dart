@@ -4953,6 +4953,13 @@ final class DanishStrings extends Strings {
   String get navigationScopeDevice => 'Kun på denne enhed';
 
   @override
+  String get tabMore => 'Mere';
+  @override
+  String get navigationPhoneBar => 'Telefonens bjælke';
+  @override
+  String get navigationPhoneBarHint =>
+      'Op til fire steder i bjælken, resten ligger under Mere.';
+  @override
   String get navigationAlwaysShown => 'Altid vist';
   @override
   String get featuresTitle => 'Funktioner';

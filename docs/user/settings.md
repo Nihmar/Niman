@@ -103,6 +103,16 @@ A destination whose feature is switched off in
 with **Off in Features ›** where its switch was; nothing is written to the
 layout for it, so turning the feature on restores what you had.
 
+**Phone bar** is the group of switches under the list: it chooses which places
+stand in the phone's bottom bar, four at most, and the others are under **More**
+([platforms](platforms.md#the-phones-bar)). Every place can be put in or out, and so
+can the quick note, which is not in the bar until you put it there. The bar
+shows them in the order of the list above; a place you hide is not in it, and
+not filled in by another one you did not choose. One place at least stays in the bar,
+and a fifth cannot go in until one is out. The group is on every window, since
+the choice is the library's (or this device's, with **Only on this device**),
+and a desktop can make it for the phone; the preview under the list shows the phone's bar on a phone.
+
 A hidden destination is still in the command palette (*Go to: …*). On
 a phone it opens as a page, with a back arrow to where you were; on the
 desktop the rail simply has nothing selected.
@@ -170,7 +180,7 @@ sync) in `.niman/settings.json`.
 | `features` | none (= every feature on) | The switches that are off, by id: `{"todo": false}` (**Settings → Features**); an absent id reads as on, so a feature a later build adds is born on, and an id this build does not know is kept. Written only once a switch has been flipped (see [features](features.md)) |
 | `savedSearches` | [] (key absent) | The searches saved in Search (#1462), in the order they are listed: `[{"query": "#work in:Projects", "name": "Work"}]`, the `name` optional. The query is the text of the search box. An entry may be written as the bare query text; an entry this build cannot read (no query) is dropped, and the keys of an entry it does not know are kept. Written only once there is one (see [search](search.md#recent-and-saved-searches)) |
 | `featuresReviewed` | false | Whether the Features introduction has been through its screen: written when the screen is left, never when it opens, and synced with the library |
-| `navigation` | none (= every destination, in the shipped order) | The bar's and the rail's order, hidden destinations and start (**Settings → Navigation**): `{"order": [names], "hidden": [names], "start": name}` with `files`, `todo`, `search`, `home`, `shelf`, `quicknote`, `study`, `settings`, where `study` and `shelf` start hidden and `start` (**Opens on**) is absent for Files; a destination a later build adds goes in after its default neighbour, shown, and a name this build does not know is kept |
+| `navigation` | none (= every destination, in the shipped order) | The bar's and the rail's order, hidden destinations and start (**Settings → Navigation**): `{"order": [names], "hidden": [names], "start": name, "bar": [names]}`, where `bar` (**Phone bar**) is absent for the first four places in the order, with `files`, `todo`, `search`, `home`, `shelf`, `quicknote`, `study`, `settings`, where `study` and `shelf` start hidden and `start` (**Opens on**) is absent for Files; a destination a later build adds goes in after its default neighbour, shown, and a name this build does not know is kept |
 
 The **Diagnostics and info** area also carries the first run again
 (#266): *What Niman can do* reopens the welcome deck read-only, and

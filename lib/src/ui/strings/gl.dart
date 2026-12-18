@@ -5014,6 +5014,13 @@ final class GalicianStrings extends Strings {
   String get navigationScopeDevice => 'Só neste dispositivo';
 
   @override
+  String get tabMore => 'Máis';
+  @override
+  String get navigationPhoneBar => 'Barra do teléfono';
+  @override
+  String get navigationPhoneBarHint =>
+      'Ata catro lugares quedan na barra; os demais están en «Máis».';
+  @override
   String get navigationAlwaysShown => 'Sempre visible';
   @override
   String get featuresTitle => 'Funcións';

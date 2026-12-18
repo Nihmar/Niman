@@ -4909,6 +4909,13 @@ final class TurkishStrings extends Strings {
   String get navigationScopeDevice => 'Yalnızca bu cihazda';
 
   @override
+  String get tabMore => 'Daha fazla';
+  @override
+  String get navigationPhoneBar => 'Telefon çubuğu';
+  @override
+  String get navigationPhoneBarHint =>
+      'Çubukta en fazla dört yer durur, diğerleri Daha fazla altındadır.';
+  @override
   String get navigationAlwaysShown => 'Her zaman gösterilir';
   @override
   String get featuresTitle => 'Özellikler';

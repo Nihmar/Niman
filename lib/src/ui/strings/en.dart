@@ -4926,6 +4926,13 @@ final class EnglishStrings extends Strings {
   String get navigationScopeDevice => 'Only on this device';
 
   @override
+  String get tabMore => 'More';
+  @override
+  String get navigationPhoneBar => 'Phone bar';
+  @override
+  String get navigationPhoneBarHint =>
+      'Up to four places stay in the bar, the others are under More.';
+  @override
   String get navigationAlwaysShown => 'Always shown';
   @override
   String get featuresTitle => 'Features';
