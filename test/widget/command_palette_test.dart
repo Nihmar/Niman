@@ -292,6 +292,25 @@ void main() {
       expect(find.textContaining(AppStrings.splitRight), findsOne);
     });
 
+    testWidgets('the text of the notes is read one at a time, and after a '
+        'slow reading only for what is typed by then', (tester) async {
+      await openAll(tester);
+      for (final text in ['quo', 'quot', 'quote']) {
+        await type(tester, text);
+        namesFor(text).complete(const []);
+        await tester.pump();
+      }
+      Iterable<String> read() => asked.where((a) => a.startsWith('text:'));
+      expect(read(), ['text:quo']);
+      hitsFor('quo').complete(['Notes/Old.md']);
+      await tester.pump();
+      expect(read(), ['text:quo', 'text:quote']);
+      expect(find.byType(PaletteNoteLine), findsNothing);
+      hitsFor('quote').complete(['Notes/Held.md']);
+      await tester.pumpAndSettle();
+      expect(find.byType(PaletteNoteLine), findsOne);
+    });
+
     testWidgets('a chip is a tap, and keeps the list to its group', (
       tester,
     ) async {

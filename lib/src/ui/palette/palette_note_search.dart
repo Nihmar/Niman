@@ -43,6 +43,12 @@ final class PaletteNoteSearch {
   bool get pending => _pending;
   bool _pending = false;
 
+  /// The notes' text is being read, and the text to read it for next: one
+  /// reading at a time, so a slow one is never queued behind by the texts of a
+  /// fast typist, of which only the last counts.
+  bool _reading = false;
+  (String, int, Set<String>)? _next;
+
   /// Looks [text] up, voiding what was asked before it. Nothing typed asks
   /// nothing.
   void ask(String text) {
@@ -71,16 +77,29 @@ final class PaletteNoteSearch {
     if (token != _token) return;
     _pending = false;
     onNames(names);
-    final inText = this.inText;
     if (inText == null || names.length >= fewNames) return;
-    final held = await _safe(inText, text);
-    if (token != _token) return;
-    final seen = names.toSet();
-    final late = [
-      for (final path in held)
-        if (!seen.contains(path)) path,
-    ];
-    if (late.isNotEmpty) onText(late);
+    _next = (text, token, names.toSet());
+    if (!_reading) await _readText(inText!);
+  }
+
+  /// Reads the notes' text for what is asked last, until nothing is.
+  Future<void> _readText(
+    Future<List<String>> Function(String text) inText,
+  ) async {
+    _reading = true;
+    while (_next != null) {
+      final (text, token, named) = _next!;
+      _next = null;
+      if (token != _token) continue;
+      final held = await _safe(inText, text);
+      if (token != _token) continue;
+      final late = [
+        for (final path in held)
+          if (!named.contains(path)) path,
+      ];
+      if (late.isNotEmpty) onText(late);
+    }
+    _reading = false;
   }
 
   Future<List<String>> _safe(
