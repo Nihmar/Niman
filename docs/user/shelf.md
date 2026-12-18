@@ -19,13 +19,23 @@ It follows the **PDF, EPUB and comic readers** switch of
 
 ## The shape of it
 
-- **On a computer, and on a tablet in landscape**, a column stands beside the
-  page: **In the library**, and under **Catalogs** each catalog of the
-  library with **Add catalog**. The tree steps aside, as it does for Home.
-- **On a phone, and on a tablet held upright**, there is no column: the
-  library's page is the tab, with a **Catalogs** button in its title row. The button
-  opens the list of catalogs (with **Add catalog**), and a catalog opens on a
-  page of its own.
+- **On a computer, and on a tablet**, Books is a page in the pane, with its own
+  column in the left island in place of the tree: **All**, **Reading**,
+  **Unread** and **Read**, each with how many books it holds, and under
+  **Catalogs** each catalog of the library with **Add catalog**. A row shows
+  exactly that — a read state clears the search and the other filters — and
+  the page's title names the read state. The selected row is the one the page shows; when
+  the filters in the page's header make another mix, no row is selected, and
+  while a catalog is open its row is. The sidebar's toggle (`F9`) hides the
+  column and pressing **Books** again does too; a tablet's column lies over
+  the page and closes when a row is picked.
+- **With the column hidden, or lying over the page**, the page's header has
+  the read states as chips and a **Catalogs** button, which opens the list of
+  catalogs (with **Add catalog**); a catalog opens on a page of its own.
+- **On a phone**, there is no column: the library's page is the tab, with
+  the same **Catalogs** button in its title row, and the filters that do not
+  fit open from **Filters**. It is the same on a tablet held upright, where
+  the column is there to lay over the page.
 
 ### In the library
 
@@ -50,7 +60,8 @@ in any order, and capitals and accents do not matter.
 
 **Filters** narrow the grid, and work together:
 
-- **Reading**, **Unread** and **Read**, each with how many there are. A book is
+- **Reading**, **Unread** and **Read**, each with how many there are, in the
+  column or, where the column is not beside the page, as chips. A book is
   *Read* when its note says you finished it, whatever page it is at; *Reading*
   when you opened it and are not at its end; *Unread* otherwise.
 - **EPUB**, **PDF** or **Comics**.
@@ -66,15 +77,15 @@ title), title, author, rating or date added. The date added is the file's date o
 creation; on Linux and Android, which do not report one, it is its last change
 (see [platforms](platforms.md#date-created)).
 
-On a computer and on a tablet in landscape the filters are above the grid. On a
-tablet held upright and on a phone the reading states are there, and
-**Filters** opens the others. The filters go with the other pages of Books: they
+On a computer and on a tablet the filters are above the grid. On a tablet held
+upright and on a phone the reading states are there, and **Filters** opens the
+others. The filters go with the other pages of Books: they
 stay while you visit a catalog, and start again with the app.
 
 ### A book's page
 
-Beside the column on a computer and on a tablet in landscape, and on a page of
-its own elsewhere:
+In the pane, where the library's page was, on a computer and on a tablet in
+landscape, and on a page of its own on a phone and on a tablet held upright:
 
 - **Open**, or **Continue reading** for a book you are in the middle of. **Read
   again from the start** forgets the place you were at, on this device and on
@@ -112,7 +123,7 @@ the palette has no **Add catalog**.
 
 ### Adding one
 
-**Add catalog** is in the Books column or Catalogs page, in
+**Add catalog** is in the Books column or on the Catalogs page, in
 **Settings → Catalogs**, and in
 the command palette.
 

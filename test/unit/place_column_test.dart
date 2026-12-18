@@ -11,13 +11,19 @@ void main() {
     expect(placeColumnOf(ShellTab.search), PlaceColumn.search);
     expect(placeColumnOf(ShellTab.study), PlaceColumn.study);
     expect(placeColumnOf(ShellTab.todo), PlaceColumn.todo);
+    expect(placeColumnOf(ShellTab.shelf), PlaceColumn.books);
   });
 
-  test('the Journal has its own column, and the Books their own slot, '
-      'until they have one', () {
-    expect(placeColumnOf(ShellTab.journal), PlaceColumn.journal);
-    expect(placeColumnOf(ShellTab.shelf), isNull);
-  });
+  test(
+    'the Journal and the Books are pages in a pane, as Home and Todo are',
+    () {
+      expect(placeColumnOf(ShellTab.journal), PlaceColumn.journal);
+      for (final tab in [ShellTab.journal, ShellTab.shelf]) {
+        expect(contentTabs, contains(tab));
+        expect(opensItsColumn(tab), isFalse);
+      }
+    },
+  );
 
   test('the notes, the search and the decks are their column', () {
     expect([

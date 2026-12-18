@@ -710,15 +710,16 @@ tree, **Study** the decks, **Todo** the task views — **All dates**, **Overdue*
 **Today**, **Next 7 days** and **No date**, then the projects, contexts and
 tags of the open tasks, each with how many it opens ([tasks](tasks.md#the-todo-column)),
 **Journal** its month, **Today** and the latest entries
-([journal](journal.md#the-journal-on-a-wide-window)). **Home** has none: its page takes the island's width, and the
-sidebar's toggle (and `F9`) stays where it is, disabled. A place's column is
+([journal](journal.md#the-journal-on-a-wide-window)), **Books** what is being
+read, unread and read, and the catalogs ([shelf](shelf.md#the-shape-of-it)).
+**Home** has none: its page takes the island's width, and the sidebar's toggle (and `F9`) stays where it is, disabled. A place's column is
 built on its first visit and kept, hidden, behind the others: the tree keeps
 its scroll and its open folders, the search its query, the task views their
 place. The width and the divider are one for all of them.
 
 Notes, Search, Study and the tag tree swap what the left column shows and
-leave the open notes, the panes and the right panel where they are. Home, Todo
-and the Journal are content destinations: they open as a pinned tab in the
+leave the open notes, the panes and the right panel where they are. Home, Todo,
+the Journal and Books are content destinations: they open as a pinned tab in the
 focused pane — the chip at the far end of its tab row, so opening or closing
 it moves no note tab. Every one opened stays mounted behind the notes, its
 filter, its scroll and its place kept, and going from one to another builds
@@ -741,7 +742,7 @@ other pane still has its notes, and the panel stays. A command for the panel
 meanwhile — `Ctrl+Shift+B`, an outline or links button, the status row's
 counts — brings the notes back first, and then does what it says.
 
-On a tablet Home, Todo and the Journal are pages that want the width (#1266):
+On a tablet Home, Todo, the Journal and Books are pages that want the width (#1266):
 the column steps aside while one shows, the sidebar's toggle lays it over the
 page — the Journal's month included, and a day or an entry picked in it closes
 it again — and a note opened from the tree takes the pane back with the tree
@@ -751,12 +752,18 @@ and the Search sidebar's tag tree is the two-level list there
 ([settings](settings.md#navigation)).
 A flashcard review opens as a tab of its own beside its deck on a wide
 window and full screen on a phone ([flashcards](flashcards.md#studying)).
-[Books](shelf.md) is a destination that takes the window's whole island,
-with its own column (**In the library**, **Catalogs**) in place of the tree;
-on a phone, and on a tablet held upright, it has no column and a
-**Catalogs** button instead, and the filters that do not fit open from a
-**Filters** button. A book's page stands beside the column, and is pushed over
-the app where there is none. It is the same on every platform.
+[Books](shelf.md) is a page in the pane, with its own column in the left
+island in place of the tree: the read states (**All**, **Reading**,
+**Unread**, **Read**, each with how many books), then **Catalogs**, each
+catalog and **Add catalog**. A row shows exactly that and nothing else. While
+the column stands beside the page the page's header leaves out what the column
+offers; with the column hidden, or lying over the page on a tablet, the header
+has the read-state chips and a **Catalogs** button again. A phone has no
+column: its page has the **Catalogs** button, and the filters that do not fit
+open from a **Filters** button. On a tablet held upright the page is the same
+and the column lies over it. A book's page stands in the pane, and is pushed
+over the app on a phone and on a tablet held upright. It is the same on every
+platform.
 
 ## Date created
 

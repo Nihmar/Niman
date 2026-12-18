@@ -56,6 +56,7 @@ final class ShellWideLayout {
     required this.context,
   }) {
     _bindReaderColumn();
+    bodies.shelf.columnBeside = () => columnDocked;
   }
 
   /// Where the shell is: the tab on screen.
@@ -301,13 +302,15 @@ final class ShellWideLayout {
   /// shows Home, Todo or the Journal — pages that want the width — or whose
   /// note is being written in. The dock is not counted: where the island
   /// leaves it no room, it lies over the note by its own rule.
-  TreeShape get treeShape {
+  TreeShape get treeShape => _shapeFor(page: tabs.contentTabShows);
+
+  TreeShape _shapeFor({required bool page}) {
     final theme = Theme.of(context());
     final size = MediaQuery.sizeOf(context());
     return treeShapeFor(
       touch: thumbDense(theme),
       portrait: size.height > size.width,
-      page: tabs.contentTabShows,
+      page: page,
       writing: wideBody().writing,
       panesBeside:
           size.width -
@@ -325,6 +328,17 @@ final class ShellWideLayout {
       (treeShape == TreeShape.beside
           ? selection.sidebarVisible
           : selection.treeOver);
+
+  /// Whether a content place's column stands docked beside its page: what a
+  /// page that offers what its column offers leaves out. One lying over the
+  /// panes is not: it closes on a pick and the page has all it needs. It does
+  /// not ask which place is on screen: a page is built while another shows,
+  /// and is not built again when its own does.
+  bool get columnDocked =>
+      wide() &&
+      selection.sidebarVisible &&
+      _shapeFor(page: true) == TreeShape.beside &&
+      !immersive.inZen;
 
   /// The sidebar's toggle: the docked column's, or the one over the panes.
   /// It does nothing where the place has no column — the controls show it

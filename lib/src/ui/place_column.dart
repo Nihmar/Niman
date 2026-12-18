@@ -5,10 +5,8 @@
 /// active place shows or hides its column all ask [placeColumnOf]; none keeps
 /// an answer of its own.
 ///
-/// A place whose column is not here yet keeps what it had: the Books their
-/// own slot. Giving one its column is a new
-/// [PlaceColumn] value and an entry in [placeColumnOf] and in the wide
-/// body's list of columns (`ShellWideBody`).
+/// Giving a place its column is a new [PlaceColumn] value and an entry in
+/// [placeColumnOf] and in the wide body's list of columns (`ShellWideBody`).
 library;
 
 import 'package:niman/src/ui/shell_navigation.dart';
@@ -29,6 +27,9 @@ enum PlaceColumn {
 
   /// The journal's month, with today and the latest entries.
   journal,
+
+  /// The Shelf's: the read states, the catalogs.
+  books,
 }
 
 /// Whether [tab] is its column: the notes, the search and the decks are the
@@ -45,7 +46,7 @@ PlaceColumn? placeColumnOf(ShellTab tab) => switch (tab) {
   ShellTab.study => PlaceColumn.study,
   ShellTab.todo => PlaceColumn.todo,
   ShellTab.journal => PlaceColumn.journal,
-  // Home is a page of its own; the Books have a slot of their own, which
-  // covers the island; Settings floats over the shell.
-  ShellTab.home || ShellTab.shelf || ShellTab.settings => null,
+  ShellTab.shelf => PlaceColumn.books,
+  // Home is a page of its own; Settings floats over the shell.
+  ShellTab.home || ShellTab.settings => null,
 };

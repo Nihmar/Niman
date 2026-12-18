@@ -21,13 +21,12 @@ import 'package:niman/src/ui/shelf/book/local_book_page.dart';
 import 'package:niman/src/ui/shelf/book/shelf_book_host.dart';
 import 'package:niman/src/ui/shelf/shelf_back.dart';
 import 'package:niman/src/ui/shelf/shelf_library_page.dart';
-import 'package:niman/src/ui/shelf/shelf_view.dart';
-import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/epub_builder.dart';
 import '../fakes/shelf_fixture.dart';
+import '../fakes/shelf_place_host.dart';
 
 const _wide = Size(1400, 900);
 const _phone = Size(400, 800);
@@ -130,7 +129,8 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          body: ShelfView(
+          body: ShelfPlaceHost(
+            column: size == _wide,
             session: fx.session,
             openFile: opened.add,
             back: back,
@@ -179,12 +179,7 @@ void main() {
       expect(back.take(), isFalse);
 
       await openPage(tester, 'Zeno.epub');
-      await tester.tap(
-        find.descendant(
-          of: find.byKey(const Key('shelf-column')),
-          matching: find.text(AppStrings.shelfInLibrary),
-        ),
-      );
+      await tester.tap(find.byKey(const Key('shelf-column-all')));
       await tester.pumpAndSettle();
       expect(page, findsNothing);
     },

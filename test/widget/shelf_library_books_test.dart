@@ -15,12 +15,12 @@ import 'package:niman/src/shelf/covers/book_covers.dart';
 import 'package:niman/src/shelf/library_shelf.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_book_tile.dart';
 import 'package:niman/src/ui/shelf/shelf_library_books.dart';
-import 'package:niman/src/ui/shelf/shelf_view.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/cover_pictures.dart';
 import '../fakes/epub_builder.dart';
 import '../fakes/shelf_fixture.dart';
+import '../fakes/shelf_place_host.dart';
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -100,7 +100,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          body: ShelfView(session: fx.session, openFile: (_) {}),
+          body: ShelfPlaceHost(session: fx.session, openFile: (_) {}),
         ),
       ),
     );

@@ -7,9 +7,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/todo/todo_controller.dart';
 import 'package:niman/src/todo/todo_filter.dart';
 import 'package:niman/src/todo/todo_list_view.dart';
+import 'package:niman/src/ui/column_row.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/todo_column/todo_column.dart';
-import 'package:niman/src/ui/todo_column/todo_column_row.dart';
 import 'package:niman/src/ui/todo_tab.dart';
 
 import '../fakes/fake_library_session.dart';
@@ -88,8 +88,8 @@ void main() {
   }
 
   Finder row(String key) => find.byKey(Key('todo-column-$key'));
-  TodoColumnRow rowOf(WidgetTester tester, String key) =>
-      tester.widget<TodoColumnRow>(row(key));
+  ColumnRow rowOf(WidgetTester tester, String key) =>
+      tester.widget<ColumnRow>(row(key));
   Finder countIn(String key) =>
       find.descendant(of: row(key), matching: find.byType(Text));
 
@@ -108,7 +108,7 @@ void main() {
       tester.widget<Text>(find.byKey(const Key('todo-header-title'))).data,
       AppStrings.todoTitle,
     );
-    String label(String key) => tester.widget<TodoColumnRow>(row(key)).label;
+    String label(String key) => tester.widget<ColumnRow>(row(key)).label;
     expect(label('all'), AppStrings.todoAllDates);
     expect(label('overdue'), AppStrings.todoDueOverdue);
     expect(label('today'), AppStrings.todoDueToday);
