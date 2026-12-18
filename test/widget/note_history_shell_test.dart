@@ -11,7 +11,8 @@ import 'package:niman/src/app.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/note_history_arrows.dart';
-import 'package:niman/src/ui/title_bar.dart';
+import 'package:niman/src/ui/shell_note_history.dart';
+import 'package:niman/src/ui/shell_workspace.dart';
 import 'package:niman/src/ui/window_controller.dart';
 
 import '../fakes/fake_library_session.dart';
@@ -217,24 +218,61 @@ void main() {
       expect(tester.widget<IconButton>(forward).tooltip, contains('Alt+Right'));
     });
 
-    testWidgets('follow the history on their own, the bar not built again', (
+    testWidgets('stay where they are as the history moves, state and all', (
       tester,
     ) async {
       await pumpShell(tester);
       await show(tester, 'alpha.md');
       await show(tester, 'beta.md');
       final arrows = tester.state(find.byType(NoteHistoryArrows));
-      final bar = tester.widget<AppTitleBar>(find.byType(AppTitleBar));
 
-      // The history moves under a keystroke, and the arrows follow it.
       await alt(tester, LogicalKeyboardKey.arrowLeft);
       expect(enabled(tester, forward), isTrue);
+      expect(enabled(tester, back), isFalse);
       expect(tester.state(find.byType(NoteHistoryArrows)), same(arrows));
+    });
 
-      // Only the arrows listen: a change that leaves the history as it is
-      // builds nothing of theirs.
+    testWidgets('follow the history by themselves: nothing above them is built '
+        'again', (tester) async {
+      final workspace = ShellWorkspace(FakeLibrarySession());
+      addTearDown(workspace.dispose);
+      final history = NoteHistoryNavigator(
+        workspace: workspace,
+        missing: (_) async => const {},
+        show: workspace.show,
+      );
+      var builds = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Builder(
+              builder: (context) {
+                builds++;
+                return NoteHistoryArrows(
+                  workspace: workspace,
+                  history: history,
+                );
+              },
+            ),
+          ),
+        ),
+      );
+      expect(enabled(tester, back), isFalse);
+      expect(builds, 1);
+
+      workspace
+        ..show('a.md')
+        ..show('b.md');
       await tester.pump();
-      expect(tester.widget<AppTitleBar>(find.byType(AppTitleBar)), same(bar));
+      expect(enabled(tester, back), isTrue);
+      expect(enabled(tester, forward), isFalse);
+
+      await tester.tap(back);
+      await tester.pump();
+      expect(enabled(tester, forward), isTrue);
+      expect(builds, 1, reason: 'only the arrows were built again');
+      // The workspace saves after its own debounce, on the fake clock.
+      await tester.pump(const Duration(seconds: 1));
     });
   });
 }
