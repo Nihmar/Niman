@@ -185,7 +185,8 @@ review at 1 a.m. still counts for the day before (see
 
 ## Study, the decks
 
-**Study** is a destination of the rail and of the bottom bar; hide it in
+**Study** is a destination of the rail and, on a phone, of the bar or of
+[More](platforms.md#the-phones-bar); hide it in
 **Settings → Navigation** (see [settings](settings.md#navigation)) if you
 have no use for it. `Ctrl+6` and the palette's *Go to: Study* reach it
 either way.

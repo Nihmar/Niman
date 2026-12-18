@@ -5043,6 +5043,15 @@ final class BasqueStrings extends Strings {
       'Gehienez lau toki geratzen dira barran, gainerakoak «Gehiago» atalean '
       'daude.';
   @override
+  String backToPlace(String place) => 'itzuli hona: $place';
+  @override
+  String get morePlaces => 'Lekuak';
+  @override
+  String get moreImportConvert => 'Inportatu eta bihurtu';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? 'gatazka 1' : '$count gatazka';
+  @override
   String get navigationAlwaysShown => 'Beti ikusgai';
   @override
   String get featuresTitle => 'Eginbideak';

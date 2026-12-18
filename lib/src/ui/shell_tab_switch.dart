@@ -276,9 +276,9 @@ final class ShellTabSwitch {
     // instances and Element.update skips their subtrees, instead of a
     // shell-wide rebuild re-running every mounted body's build (12-24 ms of
     // `build` per switch in the device log). A fullscreen note to close, a
-    // first mount, or the open FAB all still fall to the full setState.
-    // A hidden tab on either side of the switch changes the back key's
-    // meaning (#536), which only a rebuild hands the layout.
+    // first mount, or the open FAB all still fall to the full setState. A
+    // page on either side of the switch is no exception: the layout asks the
+    // phone's navigation which one is on screen.
     final narrow = !wide();
     // A wide window whose place is mounted already moves only the place:
     // what shows or hides listens to it, and nothing is built again.
@@ -299,9 +299,7 @@ final class ShellTabSwitch {
     } else if (narrow &&
         selection.treeVisible &&
         !fab.expanded &&
-        nav.visited.contains(tab) &&
-        nav.shown(nav.tab) &&
-        nav.shown(tab)) {
+        nav.visited.contains(tab)) {
       noteFade.closed();
       nav.tab = tab;
     } else {

@@ -23,6 +23,7 @@ import 'package:niman/src/ui/journal/journal_browser.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/note_tab_bar.dart';
 import 'package:niman/src/ui/note_view.dart';
+import 'package:niman/src/ui/phone/phone_bar_view.dart';
 import 'package:niman/src/ui/quick_note_tab.dart';
 import 'package:niman/src/ui/rail/rail_metrics.dart';
 import 'package:niman/src/ui/rail/shell_rail.dart';
@@ -77,7 +78,7 @@ void main() {
     await pumpWide(tester);
 
     expect(find.byKey(const Key('shell-rail')), findsOne);
-    expect(find.byType(NavigationBar), findsNothing);
+    expect(find.byType(PhoneBarView), findsNothing);
     for (final name in ['files', 'todo', 'search', 'quicknote', 'settings']) {
       expect(railDest(name), findsOne);
     }
@@ -527,7 +528,7 @@ void main() {
     expect(find.byKey(const Key('shell-rail')), findsOne);
     expect(noteRow('alpha.md'), findsOne);
     expect(find.byType(NoteView), findsOne);
-    expect(find.byType(NavigationBar), findsNothing);
+    expect(find.byType(PhoneBarView), findsNothing);
   });
 
   testWidgets('wide: dragging the tree divider resizes and persists', (

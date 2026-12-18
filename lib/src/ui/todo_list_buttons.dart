@@ -1,5 +1,5 @@
 /// The todo list's three icon controls -- Filter, Sort and help -- and the
-/// group the phone's app bar carries (#1003).
+/// menu the phone's app bar carries them in (#1003).
 ///
 /// Outline icons: a filled one would say a state is on. The one state the
 /// Filter shows is "something narrows the list", which it says with the
@@ -18,9 +18,13 @@ import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/todo_help.dart';
 import 'package:niman/src/ui/todo_list_actions.dart';
 
-/// The phone's app bar actions on the Todo tab: help, Filter, Sort.
+/// The phone's own control on the Todo place's app bar: one menu, the filter,
+/// the sort and the format help in it. The three used to be buttons of their
+/// own; the bar keeps one slot for a place's controls so that Search and the
+/// open notes stay where they are from a place to the next. A dot on it says a
+/// filter narrows the list.
 final class TodoAppBarActions extends StatelessWidget {
-  /// Creates the actions over [controller] and the shared [view].
+  /// Creates the menu over [controller] and the shared [view].
   ///
   /// [clock] fixes the day the due ranges are read on (default: now).
   const new({
@@ -39,15 +43,84 @@ final class TodoAppBarActions extends StatelessWidget {
   /// The wall-clock source for "today".
   final DateTime Function()? clock;
 
+  Future<void> _open(BuildContext context) async {
+    final count = view.activeFilterCount;
+    final choice = await showActionSheet<String>(
+      context,
+      sheetKey: const Key('todo-menu-sheet'),
+      anchor: menuAnchorOf(context),
+      items: (_) => [
+        _row(
+          'todo-menu-filter',
+          Icons.filter_alt_outlined,
+          count > 0
+              ? AppStrings.todoFilterActive(count)
+              : AppStrings.todoFilter,
+          'filter',
+        ),
+        _row(
+          'todo-menu-sort',
+          Icons.sort_outlined,
+          AppStrings.todoSortTooltip,
+          'sort',
+        ),
+        _row(
+          'todo-menu-help',
+          Icons.help_outline,
+          AppStrings.todoHelpTooltip,
+          'help',
+        ),
+      ],
+    );
+    if (!context.mounted) return;
+    switch (choice) {
+      case 'filter':
+        await showTodoFilter(
+          context,
+          controller: controller,
+          view: view,
+          clock: clock,
+          anchor: menuAnchorOf(context),
+        );
+      case 'sort':
+        await showTodoSort(context, view: view, anchor: menuAnchorOf(context));
+      case 'help':
+        await showTodoHelp(context);
+    }
+  }
+
+  Widget _row(String key, IconData icon, String label, String value) => Builder(
+    builder: (context) => ListTile(
+      key: Key(key),
+      leading: Icon(icon),
+      title: Text(label),
+      onTap: () => Navigator.pop(context, value),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        const TodoHelpButton(),
-        TodoFilterButton(controller: controller, view: view, clock: clock),
-        TodoSortButton(view: view),
-      ],
+    final scheme = Theme.of(context).colorScheme;
+    return ListenableBuilder(
+      listenable: view,
+      builder: (context, _) {
+        final active = view.activeFilterCount > 0;
+        return Builder(
+          builder: (context) => IconButton(
+            key: const Key('todo-menu'),
+            tooltip: MaterialLocalizations.of(context).showMenuTooltip,
+            // The dot's slot is always there, so the icon never moves.
+            icon: Badge(
+              key: const Key('todo-filter-dot'),
+              isLabelVisible: active,
+              smallSize: 8,
+              backgroundColor: scheme.primary,
+              child: const Icon(Icons.more_vert),
+            ),
+            onPressed: () => unawaited(_open(context)),
+          ),
+        );
+      },
     );
   }
 }

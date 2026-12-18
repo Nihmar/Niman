@@ -4959,6 +4959,15 @@ final class LatvianStrings extends Strings {
   String get navigationPhoneBarHint =>
       'Joslā ir līdz četrām vietām, pārējās ir sadaļā „Vairāk“.';
   @override
+  String backToPlace(String place) => 'atpakaļ uz $place';
+  @override
+  String get morePlaces => 'Vietas';
+  @override
+  String get moreImportConvert => 'Importēt un pārvērst';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 konflikts' : '$count konflikti';
+  @override
   String get navigationAlwaysShown => 'Vienmēr redzams';
   @override
   String get featuresTitle => 'Funkcijas';

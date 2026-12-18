@@ -5005,6 +5005,15 @@ final class CzechStrings extends Strings {
   String get navigationPhoneBarHint =>
       'V liště je nejvýše čtyři místa, ostatní jsou pod „Více“.';
   @override
+  String backToPlace(String place) => 'zpět na $place';
+  @override
+  String get morePlaces => 'Místa';
+  @override
+  String get moreImportConvert => 'Import a převod';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 konflikt' : '$count konfliktů';
+  @override
   String get navigationAlwaysShown => 'Vždy zobrazeno';
   @override
   String get featuresTitle => 'Funkce';

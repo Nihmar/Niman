@@ -4933,6 +4933,15 @@ final class EnglishStrings extends Strings {
   String get navigationPhoneBarHint =>
       'Up to four places stay in the bar, the others are under More.';
   @override
+  String backToPlace(String place) => 'back to $place';
+  @override
+  String get morePlaces => 'Places';
+  @override
+  String get moreImportConvert => 'Import and convert';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 conflict' : '$count conflicts';
+  @override
   String get navigationAlwaysShown => 'Always shown';
   @override
   String get featuresTitle => 'Features';

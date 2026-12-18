@@ -5108,6 +5108,15 @@ final class GermanStrings extends Strings {
   String get navigationPhoneBarHint =>
       'Bis zu vier Orte stehen in der Leiste, die übrigen unter „Mehr“.';
   @override
+  String backToPlace(String place) => 'zurück zu $place';
+  @override
+  String get morePlaces => 'Orte';
+  @override
+  String get moreImportConvert => 'Importieren und konvertieren';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 Konflikt' : '$count Konflikte';
+  @override
   String get navigationAlwaysShown => 'Immer sichtbar';
   @override
   String get featuresTitle => 'Funktionen';

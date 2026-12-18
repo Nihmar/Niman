@@ -1528,8 +1528,8 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       tab: _nav.tabListenable,
       destinations: _nav.destinations,
       onDestinationSelected: _wideLayout.destinationSelected,
-      hiddenTab: !_nav.shown(_tab),
-      onLeaveHiddenTab: _tabs.leaveHiddenTab,
+      phone: _phoneChrome.phone,
+      bottom: _phoneChrome.bottom(controller),
       // Back walks up one folder before it leaves the Files tab, while the
       // grid is inside one (#727).
       backStepAvailable:
@@ -1598,20 +1598,17 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   /// bar, the bodies' stack (issue #100 moved it into [ShellPhoneChrome]).
   late final ShellPhoneChrome _phoneChrome = ShellPhoneChrome(
     nav: _nav,
-    onDestinationSelected: _tabs.destinationSelected,
-    onLeaveHiddenTab: _tabs.leaveHiddenTab,
+    selection: _selection,
+    tabs: _tabs,
+    bodies: _bodies,
     fab: _fab,
     menus: _treeMenus,
-    addTodo: _tasks.add,
-    todo: _tasks.todo,
-    todoView: _tasks.view,
+    tasks: _tasks,
     palette: _palette,
-    journalUi: _journalUi,
     syncActions: _syncActions,
     selecting: _selecting,
     workspace: _workspace,
-    openNotesButton: _openNotes.button,
-    sortToggle: _bodies.sortToggle,
+    openNotes: _openNotes,
     features: () => _features,
     ocrQueue: widget.ocrQueue,
   );

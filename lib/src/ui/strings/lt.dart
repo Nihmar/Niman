@@ -5061,6 +5061,15 @@ final class LithuanianStrings extends Strings {
   String get navigationPhoneBarHint =>
       'Juostoje telpa iki keturių vietų, kitos yra skiltyje „Daugiau“.';
   @override
+  String backToPlace(String place) => 'atgal į $place';
+  @override
+  String get morePlaces => 'Vietos';
+  @override
+  String get moreImportConvert => 'Importuoti ir konvertuoti';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 konfliktas' : '$count konfliktai';
+  @override
   String get navigationAlwaysShown => 'Visada rodoma';
   @override
   String get featuresTitle => 'Funkcijos';

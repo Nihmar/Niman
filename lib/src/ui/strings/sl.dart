@@ -5022,6 +5022,15 @@ final class SlovenianStrings extends Strings {
   String get navigationPhoneBarHint =>
       'V vrstici so največ štiri mesta, druga so pod »Več«.';
   @override
+  String backToPlace(String place) => 'nazaj na $place';
+  @override
+  String get morePlaces => 'Mesta';
+  @override
+  String get moreImportConvert => 'Uvozi in pretvori';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 konflikt' : '$count konfliktov';
+  @override
   String get navigationAlwaysShown => 'Vedno prikazano';
   @override
   String get featuresTitle => 'Funkcije';

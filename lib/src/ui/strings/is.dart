@@ -5003,6 +5003,15 @@ final class IcelandicStrings extends Strings {
   String get navigationPhoneBarHint =>
       'Allt að fjórir staðir eru í stikunni, hinir eru undir Meira.';
   @override
+  String backToPlace(String place) => 'aftur í $place';
+  @override
+  String get morePlaces => 'Staðir';
+  @override
+  String get moreImportConvert => 'Flytja inn og umbreyta';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 árekstur' : '$count árekstrar';
+  @override
   String get navigationAlwaysShown => 'Alltaf sýnt';
   @override
   String get featuresTitle => 'Eiginleikar';

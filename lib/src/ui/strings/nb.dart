@@ -4975,6 +4975,15 @@ final class NorwegianStrings extends Strings {
   String get navigationPhoneBarHint =>
       'Opptil fire steder blir værende i linjen, resten ligger under Mer.';
   @override
+  String backToPlace(String place) => 'tilbake til $place';
+  @override
+  String get morePlaces => 'Steder';
+  @override
+  String get moreImportConvert => 'Importer og konverter';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 konflikt' : '$count konflikter';
+  @override
   String get navigationAlwaysShown => 'Alltid vist';
   @override
   String get featuresTitle => 'Funksjoner';

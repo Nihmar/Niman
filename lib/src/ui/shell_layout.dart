@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/marquee_text.dart';
 import 'package:niman/src/ui/palette/palette_swipe.dart';
+import 'package:niman/src/ui/phone/phone_navigation.dart';
 import 'package:niman/src/ui/rail/rail_actions.dart';
 import 'package:niman/src/ui/rail/rail_metrics.dart';
 import 'package:niman/src/ui/rail/shell_rail.dart';
@@ -53,8 +54,8 @@ final class ShellLayoutProps {
     required this.tab,
     required this.destinations,
     required this.onDestinationSelected,
-    required this.hiddenTab,
-    required this.onLeaveHiddenTab,
+    required this.phone,
+    required this.bottom,
     required this.backStepAvailable,
     required this.onBackStep,
     required this.selecting,
@@ -158,12 +159,12 @@ final class ShellLayoutProps {
   /// A tap on the bar or the rail; the shell decides what it means.
   final ValueChanged<ShellTab> onDestinationSelected;
 
-  /// Whether [tab] is one the navigation hides, opened anyway: on a phone
-  /// it is a page, and back leaves it (#536).
-  final bool hiddenTab;
+  /// Phone only: where the phone is among its bar, More and its pages, which
+  /// Back leaves in turn.
+  final PhoneNavigation phone;
 
-  /// Leaves that hidden tab for the one it was opened from.
-  final VoidCallback onLeaveHiddenTab;
+  /// Phone only: what sits under the pages and the open note, the bar.
+  final Widget bottom;
 
   /// Phone only: whether Back takes a step inside the tab first — the
   /// grid's folder, when the Files tab shows the grid inside one (#727).
@@ -267,15 +268,23 @@ final class NarrowShellLayout extends StatelessWidget {
             ),
           ),
         MarqueeText(text: p.basename(path)),
-        if (folder != '.')
+        if (_secondLine(folder) case final line?)
           Text(
-            folder,
+            line,
             style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
       ],
     );
+  }
+
+  /// The line under the title: where Back goes, or the folder of a note
+  /// opened from Notes, which says more.
+  String? _secondLine(String folder) {
+    final back = props.phone.backTo;
+    if (back.tab == ShellTab.files && folder != '.') return folder;
+    return AppStrings.backToPlace(back.label);
   }
 
   @override
@@ -286,32 +295,44 @@ final class NarrowShellLayout extends StatelessWidget {
     // claim: a field keeps the software keyboard (T-PP-10).
     return CallbackShortcuts(
       bindings: props.shortcutBindings,
-      child: ValueListenableBuilder<bool>(
-        valueListenable: props.selecting,
+      child: ListenableBuilder(
+        listenable: Listenable.merge([
+          props.selecting,
+          props.tab,
+          props.phone.more,
+        ]),
         // Back leaves the selection first (#1549), before anything else.
-        builder: (context, selecting, child) => PopScope(
-          canPop:
-              !selecting &&
-              !fullNote &&
-              !props.hiddenTab &&
-              !props.backStepAvailable,
-          onPopInvokedWithResult: (didPop, _) {
-            if (didPop) return;
-            if (selecting) {
-              props.onLeaveSelection();
-            } else if (fullNote) {
-              if (props.noteTakesBack?.call() ?? false) return;
-              props.onCloseFullScreenNote();
-            } else if (props.tabTakesBack?.call() ?? false) {
-              return;
-            } else if (props.hiddenTab) {
-              props.onLeaveHiddenTab();
-            } else if (props.backStepAvailable) {
-              props.onBackStep();
-            }
-          },
-          child: child!,
-        ),
+        builder: (context, child) {
+          final selecting = props.selecting.value;
+          final more = props.phone.more.value;
+          final page = props.phone.pageOnScreen;
+          return PopScope(
+            canPop:
+                !selecting &&
+                !fullNote &&
+                !more &&
+                !page &&
+                !props.backStepAvailable,
+            onPopInvokedWithResult: (didPop, _) {
+              if (didPop) return;
+              if (selecting) {
+                props.onLeaveSelection();
+              } else if (fullNote) {
+                if (props.noteTakesBack?.call() ?? false) return;
+                props.onCloseFullScreenNote();
+              } else if (more) {
+                props.phone.closeMore();
+              } else if (props.tabTakesBack?.call() ?? false) {
+                return;
+              } else if (page) {
+                props.phone.leavePage();
+              } else if (props.backStepAvailable) {
+                props.onBackStep();
+              }
+            },
+            child: child!,
+          );
+        },
         child: PaletteSwipe(
           // Two fingers down open the palette, over the tabs and over an
           // open note alike (#206).
@@ -321,47 +342,55 @@ final class NarrowShellLayout extends StatelessWidget {
             // full-note fade starts from transparent, and without this the
             // first frames expose the black Android window instead.
             color: Theme.of(context).scaffoldBackgroundColor,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                // The tab shell never unmounts: hidden it skips layout,
-                // paint and tickers, and the fullscreen note above is
-                // opaque. The hiding waits out the open fade (issue #4):
-                // the note fades in over the tabs instead of over the
-                // window background.
-                Offstage(
-                  key: const ValueKey('tab-shell-offstage'),
-                  offstage: fullNote && props.noteHidingTabs,
-                  child: TickerMode(
-                    enabled: !fullNote,
-                    child: KeyedSubtree(
-                      key: const ValueKey('tab-shell'),
-                      child: props.buildTabShell(),
+            // The one bar is this Scaffold's, under the tab shell and under
+            // the note alike: neither page has a bottom bar of its own, so
+            // opening or closing a note moves, fades and rebuilds nothing of
+            // it. The Scaffold lays the bar out under the keyboard and the
+            // pages above both.
+            child: Scaffold(
+              bottomNavigationBar: props.bottom,
+              body: Stack(
+                fit: StackFit.expand,
+                children: [
+                  // The tab shell never unmounts: hidden it skips layout,
+                  // paint and tickers, and the fullscreen note above is
+                  // opaque. The hiding waits out the open fade (issue #4):
+                  // the note fades in over the tabs instead of over the
+                  // window background.
+                  Offstage(
+                    key: const ValueKey('tab-shell-offstage'),
+                    offstage: fullNote && props.noteHidingTabs,
+                    child: TickerMode(
+                      enabled: !fullNote,
+                      child: KeyedSubtree(
+                        key: const ValueKey('tab-shell'),
+                        child: props.buildTabShell(),
+                      ),
                     ),
                   ),
-                ),
-                AnimatedSwitcher(
-                  duration: props.noteFade,
-                  switchInCurve: Curves.easeOutCubic,
-                  transitionBuilder: (child, animation) =>
-                      FadeTransition(opacity: animation, child: child),
-                  child: fullNote && selectedPath != null
-                      ? KeyedSubtree(
-                          key: const ValueKey('full-note'),
-                          child: Scaffold(
-                            appBar: AppBar(
-                              leading: BackButton(
-                                onPressed: props.onCloseFullScreenNote,
+                  AnimatedSwitcher(
+                    duration: props.noteFade,
+                    switchInCurve: Curves.easeOutCubic,
+                    transitionBuilder: (child, animation) =>
+                        FadeTransition(opacity: animation, child: child),
+                    child: fullNote && selectedPath != null
+                        ? KeyedSubtree(
+                            key: const ValueKey('full-note'),
+                            child: Scaffold(
+                              appBar: AppBar(
+                                leading: BackButton(
+                                  onPressed: props.onCloseFullScreenNote,
+                                ),
+                                title: _noteTitle(context, selectedPath),
+                                actions: props.noteBarActions,
                               ),
-                              title: _noteTitle(context, selectedPath),
-                              actions: props.noteBarActions,
+                              body: props.buildFullNote(selectedPath),
                             ),
-                            body: props.buildFullNote(selectedPath),
-                          ),
-                        )
-                      : null,
-                ),
-              ],
+                          )
+                        : null,
+                  ),
+                ],
+              ),
             ),
           ),
         ),

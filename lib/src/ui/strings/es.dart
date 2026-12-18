@@ -5058,6 +5058,15 @@ final class SpanishStrings extends Strings {
   String get navigationPhoneBarHint =>
       'Hasta cuatro lugares están en la barra; los demás están en «Más».';
   @override
+  String backToPlace(String place) => 'volver a $place';
+  @override
+  String get morePlaces => 'Lugares';
+  @override
+  String get moreImportConvert => 'Importar y convertir';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 conflicto' : '$count conflictos';
+  @override
   String get navigationAlwaysShown => 'Siempre visible';
   @override
   String get featuresTitle => 'Funciones';

@@ -404,7 +404,7 @@ the app's commands and your notes by name at once:
 Some commands have no key at all, such as renaming the note on screen or
 re-indexing the library: the palette is how you reach them.
 
-On a phone the **Search** tab is the palette: whatever you type lists
+On a phone the **Search** page is the palette: whatever you type lists
 the matching commands above the notes found, and a tap runs one.
 
 In the file tree, `Ctrl+click` a note (or middle-click its tab to close

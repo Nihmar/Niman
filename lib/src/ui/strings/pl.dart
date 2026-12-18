@@ -5104,6 +5104,15 @@ final class PolishStrings extends Strings {
       'Na pasku jest miejsce na cztery pozycje, pozostałe są w sekcji '
       '„Więcej”.';
   @override
+  String backToPlace(String place) => 'wróć do: $place';
+  @override
+  String get morePlaces => 'Miejsca';
+  @override
+  String get moreImportConvert => 'Importuj i konwertuj';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 konflikt' : '$count konfliktów';
+  @override
   String get navigationAlwaysShown => 'Zawsze widoczne';
   @override
   String get featuresTitle => 'Funkcje';

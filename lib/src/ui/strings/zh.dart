@@ -4443,6 +4443,14 @@ final class ChineseStrings extends Strings {
   @override
   String get navigationPhoneBarHint => '栏中最多放四个位置，其余的在“更多”里。';
   @override
+  String backToPlace(String place) => '返回$place';
+  @override
+  String get morePlaces => '位置';
+  @override
+  String get moreImportConvert => '导入与转换';
+  @override
+  String moreSyncConflicts(int count) => count == 1 ? '1 个冲突' : '$count 个冲突';
+  @override
   String get navigationAlwaysShown => '始终显示';
   @override
   String get featuresTitle => '功能';

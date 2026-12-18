@@ -1,15 +1,10 @@
-/// The shell's tab navigation (issue #100, split out of `shell.dart`):
-/// the same destinations in the two shapes the layouts need — a bar
-/// along the bottom of a phone, a rail down the side of a wide window —
-/// in the order and with the ones hidden the library's
-/// [NavigationLayout] says (#536), and without the ones whose feature the
-/// library has off (#1109).
+/// The shell's destinations (issue #100, split out of `shell.dart`): the
+/// one list the phone's bar and More and the wide window's rail read, in the
+/// order and with the ones hidden the library's [NavigationLayout] says
+/// (#536), and without the ones whose feature the library has off (#1109).
 ///
-/// Both live here, against the one-class-per-file habit, precisely
-/// because they are one thing said twice: a destination added to one and
-/// forgotten in the other is the bug this file exists to make obvious.
-/// [shellDestinations] goes further and makes it impossible — one list,
-/// read by both.
+/// What the phone makes of the list — the four places of its bar, the rest
+/// under More — is `phone/phone_plan.dart`'s.
 library;
 
 import 'package:flutter/material.dart';
@@ -43,8 +38,8 @@ String railTooltip(ShellDestination destination) {
   );
 }
 
-/// The app tabs: the bottom navigation bar on the narrow layout, the
-/// fixed left rail on the wide layout (T-PP-14).
+/// The app tabs: the bar and More on the narrow layout, the fixed left rail
+/// on the wide layout (T-PP-14).
 ///
 /// The enum's order is the bodies' slots, which never move; where a tab
 /// sits in the bar is the [NavigationLayout]'s business.
@@ -292,50 +287,4 @@ String? startLabel(
     if (d.tab == start) return d.label;
   }
   return null;
-}
-
-/// The bottom tab bar.
-///
-/// Shown by the tab shell only: an open note is a page, not a tab
-/// (issue #73, item 1), so the bar no longer sits under it — going
-/// anywhere else is back, and back lands where the note was opened
-/// from.
-final class ShellTabBar extends StatelessWidget {
-  /// Creates the bar over [destinations] with [current] selected.
-  const new({
-    required this.destinations,
-    required this.current,
-    required this.onDestinationSelected,
-    super.key,
-  });
-
-  /// The destinations shown, in order ([visibleDestinations]).
-  final List<ShellDestination> destinations;
-
-  /// The current tab. The shell does not show the bar while it is a
-  /// hidden one (it is a page then); should it be, nothing is current
-  /// and the first destination takes the selection the bar must have.
-  final ShellTab current;
-
-  /// Reports a tap; the shell decides what it means.
-  final ValueChanged<ShellTab> onDestinationSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    final index = destinations.indexWhere((d) => d.tab == current);
-    return NavigationBar(
-      key: const Key('shell-tabs'),
-      selectedIndex: index < 0 ? 0 : index,
-      onDestinationSelected: (i) => onDestinationSelected(destinations[i].tab),
-      destinations: [
-        for (final destination in destinations)
-          NavigationDestination(
-            key: Key('tab-${destination.name}'),
-            icon: Icon(destination.icon),
-            selectedIcon: Icon(destination.selectedIcon),
-            label: destination.label,
-          ),
-      ],
-    );
-  }
 }

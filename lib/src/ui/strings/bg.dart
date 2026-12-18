@@ -5017,6 +5017,15 @@ final class BulgarianStrings extends Strings {
   String get navigationPhoneBarHint =>
       'В лентата има до четири места, останалите са в „Още“.';
   @override
+  String backToPlace(String place) => 'назад към $place';
+  @override
+  String get morePlaces => 'Места';
+  @override
+  String get moreImportConvert => 'Внос и преобразуване';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 конфликт' : '$count конфликта';
+  @override
   String get navigationAlwaysShown => 'Винаги показано';
   @override
   String get featuresTitle => 'Функции';

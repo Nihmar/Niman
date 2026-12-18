@@ -5021,6 +5021,15 @@ final class AlbanianStrings extends Strings {
   String get navigationPhoneBarHint =>
       'Deri në katër vende qëndrojnë në shirit, të tjerat janë te «Më shumë».';
   @override
+  String backToPlace(String place) => 'kthehu te $place';
+  @override
+  String get morePlaces => 'Vende';
+  @override
+  String get moreImportConvert => 'Importo dhe konverto';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 konflikt' : '$count konflikte';
+  @override
   String get navigationAlwaysShown => 'Gjithmonë i dukshëm';
   @override
   String get featuresTitle => 'Veçoritë';

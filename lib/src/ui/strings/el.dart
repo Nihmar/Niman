@@ -5158,6 +5158,15 @@ final class GreekStrings extends Strings {
       'Έως τέσσερα μέρη μένουν στη γραμμή, τα υπόλοιπα είναι στο '
       '«Περισσότερα».';
   @override
+  String backToPlace(String place) => 'πίσω στο $place';
+  @override
+  String get morePlaces => 'Μέρη';
+  @override
+  String get moreImportConvert => 'Εισαγωγή και μετατροπή';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 σύγκρουση' : '$count συγκρούσεις';
+  @override
   String get navigationAlwaysShown => 'Πάντα ορατό';
   @override
   String get featuresTitle => 'Λειτουργίες';

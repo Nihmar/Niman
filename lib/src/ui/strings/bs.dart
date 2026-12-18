@@ -5058,6 +5058,15 @@ final class BosnianStrings extends Strings {
   String get navigationPhoneBarHint =>
       'U traci je najviše četiri mjesta, ostala su pod „Više“.';
   @override
+  String backToPlace(String place) => 'nazad na $place';
+  @override
+  String get morePlaces => 'Mjesta';
+  @override
+  String get moreImportConvert => 'Uvoz i pretvaranje';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 konflikt' : '$count konflikata';
+  @override
   String get navigationAlwaysShown => 'Uvijek prikazano';
   @override
   String get featuresTitle => 'Funkcije';

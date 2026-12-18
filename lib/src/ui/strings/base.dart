@@ -2744,6 +2744,10 @@ abstract base class Strings {
   String get tabMore;
   String get navigationPhoneBar;
   String get navigationPhoneBarHint;
+  String backToPlace(String place);
+  String get morePlaces;
+  String get moreImportConvert;
+  String moreSyncConflicts(int count);
   String get navigationAlwaysShown;
   String get featuresTitle;
   String get featureOffInFeatures;

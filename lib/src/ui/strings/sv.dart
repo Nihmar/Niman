@@ -5015,6 +5015,15 @@ final class SwedishStrings extends Strings {
   String get navigationPhoneBarHint =>
       'Upp till fyra platser ligger i fältet, resten finns under Mer.';
   @override
+  String backToPlace(String place) => 'tillbaka till $place';
+  @override
+  String get morePlaces => 'Platser';
+  @override
+  String get moreImportConvert => 'Importera och konvertera';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 konflikt' : '$count konflikter';
+  @override
   String get navigationAlwaysShown => 'Visas alltid';
   @override
   String get featuresTitle => 'Funktioner';

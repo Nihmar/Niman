@@ -4916,6 +4916,15 @@ final class TurkishStrings extends Strings {
   String get navigationPhoneBarHint =>
       'Çubukta en fazla dört yer durur, diğerleri Daha fazla altındadır.';
   @override
+  String backToPlace(String place) => '$place sayfasına dön';
+  @override
+  String get morePlaces => 'Yerler';
+  @override
+  String get moreImportConvert => 'İçe aktar ve dönüştür';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 çakışma' : '$count çakışma';
+  @override
   String get navigationAlwaysShown => 'Her zaman gösterilir';
   @override
   String get featuresTitle => 'Özellikler';

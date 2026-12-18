@@ -44,18 +44,36 @@ enum LibraryMenuAction {
 /// One row's choice: the action, and for a switch the path of the library.
 typedef LibraryMenuChoice = ({LibraryMenuAction action, String? path});
 
+/// What part of the menu a [LibraryMenuBody] draws: the rail's popover has
+/// all of it, and the phone's More page asks for the two parts it holds
+/// behind rows of its own.
+enum LibraryMenuPart {
+  /// The whole menu.
+  all,
+
+  /// The import and the conversions.
+  tools,
+
+  /// The other libraries, and the ways to open another or close this one.
+  libraries,
+}
+
 /// The menu's rows, keyed `library-menu-*`.
 final class LibraryMenuBody extends StatelessWidget {
   /// The menu of the library called [name] at [root]; [offered] are the
-  /// import and conversion rows to show.
+  /// import and conversion rows to show, of [part].
   const new({
     required this.name,
     required this.root,
     required this.sync,
     required this.known,
     required this.offered,
+    this.part = LibraryMenuPart.all,
     super.key,
   });
+
+  /// The rows to draw.
+  final LibraryMenuPart part;
 
   /// The open library's name.
   final String name;
@@ -87,15 +105,16 @@ final class LibraryMenuBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sync = this.sync;
+    final all = part == LibraryMenuPart.all;
     return Column(
       key: const Key('library-menu'),
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _header(context),
-        if (sync != null) _SyncRows(sync: sync),
-        if (offered.isNotEmpty) ...[
-          const Divider(height: 1),
+        if (all) _header(context),
+        if (all && sync != null) _SyncRows(sync: sync),
+        if (part != LibraryMenuPart.libraries && offered.isNotEmpty) ...[
+          if (all) const Divider(height: 1),
           for (final action in offered)
             _row(
               key: Key('library-menu-${action.name}'),
@@ -104,20 +123,22 @@ final class LibraryMenuBody extends StatelessWidget {
               action: action,
             ),
         ],
-        const Divider(height: 1),
-        _OtherLibraries(root: root, known: known),
-        _row(
-          key: const Key('library-menu-open'),
-          icon: Icons.create_new_folder_outlined,
-          label: AppStrings.switchLibraryTitle,
-          action: LibraryMenuAction.openOrCreate,
-        ),
-        _row(
-          key: const Key('library-menu-close'),
-          icon: Icons.link_off_outlined,
-          label: AppStrings.closeLibraryTitle,
-          action: LibraryMenuAction.closeLibrary,
-        ),
+        if (part != LibraryMenuPart.tools) ...[
+          if (all) const Divider(height: 1),
+          _OtherLibraries(root: root, known: known, divider: all),
+          _row(
+            key: const Key('library-menu-open'),
+            icon: Icons.create_new_folder_outlined,
+            label: AppStrings.switchLibraryTitle,
+            action: LibraryMenuAction.openOrCreate,
+          ),
+          _row(
+            key: const Key('library-menu-close'),
+            icon: Icons.link_off_outlined,
+            label: AppStrings.closeLibraryTitle,
+            action: LibraryMenuAction.closeLibrary,
+          ),
+        ],
       ],
     );
   }
@@ -245,10 +266,13 @@ final class _SyncRows extends StatelessWidget {
 
 /// The known libraries but the open one, a row each.
 final class _OtherLibraries extends StatelessWidget {
-  const new({required this.root, required this.known});
+  const new({required this.root, required this.known, required this.divider});
 
   final String? root;
   final KnownLibrariesCache known;
+
+  /// Whether a line closes the list, before what follows it.
+  final bool divider;
 
   @override
   Widget build(BuildContext context) {
@@ -275,7 +299,7 @@ final class _OtherLibraries extends StatelessWidget {
               ),
             ),
             for (final entry in others) _known(entry),
-            const Divider(height: 1),
+            if (divider) const Divider(height: 1),
           ],
         );
       },

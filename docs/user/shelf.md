@@ -3,7 +3,8 @@
 **Books** is the place for a library's books: the EPUBs, PDFs and comics
 in it, and the OPDS **catalogs** (a Calibre-Web, a Kavita, a Komga, a
 Jellyfin library) a library can browse. It is one of the destinations of the
-rail and the bottom bar, between Journal and Study.
+rail, and on a phone of [More](platforms.md#the-phones-bar) unless it is put
+in the bar, between Journal and Study.
 
 It shows all the library's books with their covers, the ones you are reading
 first, with a search, filters and an order; and it browses the catalogs and
@@ -32,8 +33,9 @@ It follows the **PDF, EPUB and comic readers** switch of
 - **With the column hidden, or lying over the page**, the page's header has
   the read states as chips and a **Catalogs** button, which opens the list of
   catalogs (with **Add catalog**); a catalog opens on a page of its own.
-- **On a phone**, there is no column: the library's page is the tab, with
-  the same **Catalogs** button in its title row, and the filters that do not
+- **On a phone**, there is no column: the library's page opens with a back
+  arrow (from More, unless Books is in the bar), with the same **Catalogs**
+  button in its title row, and the filters that do not
   fit open from **Filters**. It is the same on a tablet held upright, where
   the column is there to lay over the page.
 

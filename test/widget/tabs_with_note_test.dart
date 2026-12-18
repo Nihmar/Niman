@@ -1,6 +1,6 @@
 // The note opens as a page, not a tab: on a phone the full-screen note
-// takes the whole page — the tab bar does not sit under it — and back
-// lands where the note was opened from.
+// takes the page, the one bar stays under it marked on the place the note
+// was opened from, and back lands there.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,10 +8,13 @@ import 'package:niman/src/app.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/ui/note_view.dart';
+import 'package:niman/src/ui/phone/phone_bar_view.dart';
+import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/todo_tab.dart';
 
 import '../fakes/fake_library_session.dart';
+import '../fakes/phone_nav.dart';
 import '../fakes/shell_harness.dart';
 
 void main() {
@@ -40,14 +43,19 @@ void main() {
     await settle(tester);
   }
 
-  // Issue #73: on a phone the note is a page, not a tab — the tab bar
-  // does not sit under it, and the way back is the app bar's arrow.
-  testWidgets('an open note takes the whole page: no tab bar under it', (
+  // Issue #73: on a phone the note is a page, not a tab — the way back is
+  // the app bar's arrow — and the bar under it is the one of the tabs,
+  // marked on the place the note came from.
+  testWidgets('an open note keeps the bar under it, marked on its place', (
     tester,
   ) async {
     await pumpWithNote(tester);
     expect(find.byType(NoteView), findsOneWidget);
-    expect(find.byKey(const Key('shell-tabs')), findsNothing);
+    expect(find.byKey(const Key('shell-tabs')), findsOneWidget);
+    expect(
+      tester.widget<PhoneBarView>(find.byType(PhoneBarView)).selected,
+      ShellTab.files,
+    );
     expect(find.byTooltip('Back'), findsOneWidget);
 
     await controller.close();
@@ -81,19 +89,13 @@ void main() {
 
     // Search opens the note from its result row: that is where it comes
     // from.
-    await tester.tap(
-      find.descendant(
-        of: find.byType(NavigationBar),
-        matching: find.byIcon(Icons.search),
-      ),
-    );
-    await settle(tester);
+    await openPlace(tester, 'search');
     await tester.enterText(find.byKey(const Key('search-query')), 'first');
     await settle(tester);
     await tester.tap(find.byKey(const Key('search-hit-Note.md')));
     await settle(tester);
     expect(find.byType(NoteView), findsOneWidget);
-    expect(find.byKey(const Key('shell-tabs')), findsNothing);
+    expect(find.byKey(const Key('shell-tabs')), findsOneWidget);
 
     // Back leaves the note for Search, where the result was tapped.
     await tester.tap(find.byType(BackButton));
@@ -131,12 +133,8 @@ void main() {
 
     // On the Files tab, nothing open.
     expect(noteRow('Scratch.md'), findsOneWidget);
-    await tester.tap(
-      find.descendant(
-        of: find.byType(NavigationBar),
-        matching: find.text('Quick note'),
-      ),
-    );
+    await quickNoteInBar(tester, controller);
+    await tester.tap(find.byKey(const Key('tab-quicknote')));
     await tester.pump(); // the tile's async open lands.
     await tester.pump(); // first fade frame, clock held: fade just started.
     expect(find.byType(NoteView), findsOneWidget);
@@ -180,12 +178,8 @@ void main() {
     await controller.ops!.setQuickNotePath(path: 'Scratch.md');
 
     Future<void> tapQuickNoteTile() async {
-      await tester.tap(
-        find.descendant(
-          of: find.byType(NavigationBar),
-          matching: find.text('Quick note'),
-        ),
-      );
+      await quickNoteInBar(tester, controller);
+      await openPlace(tester, 'quicknote');
       await settle(tester);
     }
 
@@ -224,20 +218,20 @@ void main() {
 
     await tester.tap(
       find.descendant(
-        of: find.byType(NavigationBar),
+        of: find.byType(PhoneBarView),
         matching: find.byIcon(Icons.check_box_outlined),
       ),
     );
     await settle(tester);
-    await tester.tap(
-      find.descendant(
-        of: find.byType(NavigationBar),
-        matching: find.text('Quick note'),
-      ),
-    );
+    await quickNoteInBar(tester, controller);
+    await openPlace(tester, 'quicknote');
     await settle(tester);
     expect(find.byType(NoteView), findsOneWidget);
-    expect(find.byKey(const Key('shell-tabs')), findsNothing);
+    // The quick note is in the bar, so the bar marks it.
+    expect(
+      tester.widget<PhoneBarView>(find.byType(PhoneBarView)).selected,
+      ShellTab.quickNote,
+    );
 
     // Back lands on the Todo tab, where the tile was tapped.
     await tester.tap(find.byType(BackButton));
@@ -283,13 +277,10 @@ void main() {
     await tester.tap(find.byType(BackButton));
     await settle(tester);
 
-    // The same note from the tile: the same bar.
-    await tester.tap(
-      find.descendant(
-        of: find.byType(NavigationBar),
-        matching: find.text('Quick note'),
-      ),
-    );
+    // The same note from the tile: the same bar, and under the name where
+    // Back goes — Notes shows the folder, which says more.
+    await quickNoteInBar(tester, controller);
+    await openPlace(tester, 'quicknote');
     await settle(tester);
     expect(find.text(AppStrings.quickNoteTitle.toUpperCase()), findsOneWidget);
     expect(find.text('Scratch.md'), findsOneWidget);

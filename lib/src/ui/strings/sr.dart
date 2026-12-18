@@ -5051,6 +5051,15 @@ final class SerbianStrings extends Strings {
   String get navigationPhoneBarHint =>
       'У траци је највише четири места, остала су под „Више“.';
   @override
+  String backToPlace(String place) => 'назад на $place';
+  @override
+  String get morePlaces => 'Места';
+  @override
+  String get moreImportConvert => 'Увоз и претварање';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 сукоб' : '$count сукоба';
+  @override
   String get navigationAlwaysShown => 'Увек приказано';
   @override
   String get featuresTitle => 'Функције';
