@@ -24,7 +24,7 @@ It follows the **PDF, EPUB and comic readers** switch of
   **Unread** and **Read**, each with how many books it holds, and under
   **Catalogs** each catalog of the library with **Add catalog**. A row shows
   exactly that — a read state clears the search and the other filters — and
-  the page's title names it. The selected row is the one the page shows; when
+  the page's title names the read state. The selected row is the one the page shows; when
   the filters in the page's header make another mix, no row is selected, and
   while a catalog is open its row is. The sidebar's toggle (`F9`) hides the
   column and pressing **Books** again does too; a tablet's column lies over

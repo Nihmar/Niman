@@ -191,7 +191,7 @@ void main() {
           expect(find.byKey(const Key('shelf-grid-heading')), findsOneWidget);
           expect(
             tester.widget<Text>(find.byKey(const Key('shelf-title'))).data,
-            AppStrings.shelfAll,
+            AppStrings.tabShelf,
           );
         },
         variant: variant ?? TargetPlatformVariant.only(TargetPlatform.android),
