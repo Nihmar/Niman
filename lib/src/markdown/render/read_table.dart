@@ -73,6 +73,7 @@ final class _ReadTableState extends State<ReadTable> {
   List<List<ReadInline>>? _rows;
   MarkdownTheme? _theme;
   TextScaler? _scaler;
+  TextStyle? _ambient;
   Map<String, int>? _footnotes;
   bool? _head;
   _Asks? _asks;
@@ -152,7 +153,12 @@ final class _ReadTableState extends State<ReadTable> {
   ) {
     final budget = widget.availableWidth;
     if (budget == null) return null;
-    final asks = _asksOf(MediaQuery.textScalerOf(context), spans, columns);
+    final asks = _asksOf(
+      MediaQuery.textScalerOf(context),
+      DefaultTextStyle.of(context).style,
+      spans,
+      columns,
+    );
     final pad = widget.theme.tableCellPadding.left;
     final total =
         asks.natural.fold<double>(0, (sum, width) => sum + width) +
@@ -174,13 +180,19 @@ final class _ReadTableState extends State<ReadTable> {
 
   /// What each column asks for, measured from [spans] — once, until what
   /// they were measured from changes.
-  _Asks _asksOf(TextScaler scaler, List<List<TextSpan>> spans, int columns) {
+  _Asks _asksOf(
+    TextScaler scaler,
+    TextStyle ambient,
+    List<List<TextSpan>> spans,
+    int columns,
+  ) {
     final kept = _asks;
     if (kept != null &&
         identical(_rows, widget.rows) &&
         identical(_theme, widget.theme) &&
         identical(_footnotes, widget.footnoteNumbers) &&
         _head == widget.head &&
+        _ambient == ambient &&
         _scaler == scaler) {
       return kept;
     }
@@ -189,7 +201,7 @@ final class _ReadTableState extends State<ReadTable> {
     final holds = List<bool>.filled(columns, false);
     for (final row in spans) {
       for (var at = 0; at < row.length; at++) {
-        final cell = measureTableCell(row[at], scaler);
+        final cell = measureTableCell(row[at], scaler, ambient: ambient);
         natural[at] = math.max(natural[at], cell.natural);
         least[at] = math.max(least[at], cell.least);
         holds[at] = holds[at] || cell.widget;
@@ -200,6 +212,7 @@ final class _ReadTableState extends State<ReadTable> {
     _footnotes = widget.footnoteNumbers;
     _head = widget.head;
     _scaler = scaler;
+    _ambient = ambient;
     return _asks = (natural: natural, least: least, widget: holds);
   }
 

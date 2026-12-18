@@ -1022,7 +1022,7 @@ window at least 1000 px wide: desktops and tablets. A narrower wide
 window keeps the panel's button and opens the
 panel over the note instead (see [editing](editing.md#open-notes-and-tabs)). A phone,
 upright or turned, has no room for a note and a panel side by side, so
-this is a decision rather than an omission: the note's status row keeps
+this is a decision rather than an omission (and a reader's own panel is a sheet there, never a column): the note's status row keeps
 its outline and spelling buttons there — both open as sheets — and the
 ⋮ menu opens the outline, the tags, *Links to this note* and *Tasks for
 this note* as sheets, the history as its screen. On a wide window the

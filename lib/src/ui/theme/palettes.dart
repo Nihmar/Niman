@@ -21,6 +21,7 @@ import 'package:niman/src/ui/theme/catppuccin.dart';
 import 'package:niman/src/ui/theme/gruvbox.dart';
 import 'package:niman/src/ui/theme/niman.dart';
 import 'package:niman/src/ui/theme/scheme.dart';
+import 'package:niman/src/ui/theme/selection_themes.dart';
 import 'package:niman/src/ui/theme/sepia.dart';
 import 'package:niman/src/ui/theme/solarized.dart';
 
@@ -81,6 +82,16 @@ ThemeData buildAppTheme(AppTheme theme, Brightness brightness) {
     brightness: brightness,
     colorScheme: colors.scheme,
     extensions: [colors.syntax],
+  );
+  // The scheme's selected fill is a dialog's own colour: the accent carries
+  // a chosen chip or segment instead.
+  data = data.copyWith(
+    chipTheme: selectionChipTheme(
+      colors.tokens,
+      colors.scheme,
+      data.textTheme.labelLarge,
+    ),
+    segmentedButtonTheme: selectionSegmentedTheme(colors.tokens),
   );
   // A snackbar over a desktop window is a toast, not a bar across the
   // whole bottom edge (#712): floating and capped where a pointer aims,

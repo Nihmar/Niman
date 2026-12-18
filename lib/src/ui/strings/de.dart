@@ -472,9 +472,6 @@ final class GermanStrings extends Strings {
   String get epubEditFromHere => 'Ab hier bearbeiten';
 
   @override
-  String get epubEditBack => 'Zurück zum Lesen';
-
-  @override
   String get epubEditPreviousChapter => 'Vorheriges Kapitel';
 
   @override
@@ -591,6 +588,43 @@ final class GermanStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Neuer Absatz';
+
+  @override
+  String get epubEditLeaveTitle =>
+      'Mit nicht gespeicherten Änderungen verlassen?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Deine Änderungen sind noch nicht im Buch gespeichert. Behalte sie als '
+      'Entwurf auf diesem Gerät, um später weiterzumachen, oder verwirf sie: '
+      'Das lässt sich nicht rückgängig machen.';
+
+  @override
+  String get epubEditLeaveKeep => 'Entwurf behalten und verlassen';
+
+  @override
+  String get epubEditPreviousChange => 'Vorherige Änderung';
+
+  @override
+  String get epubEditNextChange => 'Nächste Änderung';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Im Text gibt es nichts zu zeigen: Die übrigen Änderungen sind Absätze, '
+      'die du entfernt hast.';
+
+  @override
+  String get epubEditReadTooltip =>
+      'Zurück zum Lesen. Deine Änderungen bleiben als Entwurf auf diesem '
+      'Gerät.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Änderungen prüfen und dann im Buch speichern';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Editor verlassen. Bei Änderungen entscheidest du, was damit geschieht.';
 
   @override
   String get epubLockBytes =>

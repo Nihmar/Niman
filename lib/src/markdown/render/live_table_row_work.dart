@@ -1,6 +1,12 @@
 /// One line of a table as `live` measured it.
 library;
 
+import 'package:flutter/painting.dart';
+
+/// The styles a table's rows are set in: the header's and a cell's, over the
+/// ambient text style they are drawn under.
+typedef LiveTableFaces = ({TextStyle header, TextStyle cell});
+
 /// A cell's text as it is drawn: how wide its glyphs are, how wide its widest
 /// unbreakable run is (the floor a fitted column keeps), how many characters
 /// of hidden marks it has, and how many of them come before its first glyph.

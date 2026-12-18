@@ -14,12 +14,19 @@ import 'package:flutter/widgets.dart';
 /// widget itself for its width (`FittedColumnWidth`).
 typedef TableCellWidths = ({double natural, double least, bool widget});
 
-/// The widths [text] asks for, drawn at [scaler].
+/// The widths [text] asks for, drawn at [scaler] under [ambient], the text
+/// style the table's `Text`s inherit (`DefaultTextStyle`): its letter spacing,
+/// its font and its features move every advance, so a cell is measured in the
+/// style it is drawn in, the one it is laid over.
 ///
 /// One layout answers both: the engine works out the widest unbreakable run
 /// while it lays the line out, so the floor costs no layout of its own — and
 /// no word is measured one by one.
-TableCellWidths measureTableCell(InlineSpan text, TextScaler scaler) {
+TableCellWidths measureTableCell(
+  InlineSpan text,
+  TextScaler scaler, {
+  TextStyle ambient = const TextStyle(),
+}) {
   var widget = false;
   text.visitChildren((span) {
     if (span is WidgetSpan) widget = true;
@@ -28,7 +35,10 @@ TableCellWidths measureTableCell(InlineSpan text, TextScaler scaler) {
   final painter = TextPainter(
     // A widget has no widget tree under it here: it is left out, and the
     // column asks it for its width when the table is laid out.
-    text: widget ? _withoutWidgets(text) : text,
+    text: TextSpan(
+      style: ambient,
+      children: [if (widget) _withoutWidgets(text) else text],
+    ),
     textDirection: TextDirection.ltr,
     textScaler: scaler,
   )..layout();

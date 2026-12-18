@@ -435,11 +435,17 @@ The code is in `lib/src/ui/reader_contents/`, and knows neither format:
 
 - `reader_contents.dart` — `ReaderContents`, one for each pane that reads:
   the entries (`ReaderContentsEntry`: title, depth, where it begins), the one
-  being read (`current`), and where the panel is. `fit` is told the pane's
-  width as it is laid out: from 780 (`width` + `minTextWidth`) the panel is
-  `beside` the text; under it, `press` shows it `over` the text for a pointer
-  and opens the sheet for a thumb. A phone has the sheet at any width. Being
-  open is kept in memory for the next file, never on disk.
+  being read (`current`), the pages (`ReaderPages`, with the page being read
+  in `page`), and where the panel is. `fit` is told the pane's width as it is
+  laid out: from 780 (`width` + `minTextWidth`) the panel is `beside` the
+  text; under it, `press` shows it `over` the text for a pointer and opens
+  the sheet for a thumb. A phone has the sheet at any width. Being open, and
+  with which part, is kept in memory for the next file, never on disk.
+  The panel has two parts (`ReaderPanelPart`), the contents and the pages, and
+  one shape logic: `press(part)` shows the panel with that part, swaps to it
+  when the other shows, and puts the panel away when it is what shows, so the
+  two buttons of a row are one code path and each is lit by
+  `ReaderContentsScope.partOf`.
 - `reader_contents_pane.dart` — `ReaderContentsScope`, around the whole pane,
   measures it and tells the row's button whether the panel shows;
   `ReaderContentsHost`, around the text, lays the panel out. The text keeps
@@ -451,6 +457,17 @@ The code is in `lib/src/ui/reader_contents/`, and knows neither format:
   The keys are the input method's while it composes a word. With less than
   160 pixels of height, as a phone on its side leaves over its keyboard, the
   header goes and the filter and the list have the room.
+- `reader_pages_view.dart`, `reader_pages.dart`, `reader_pages_sheet.dart` —
+  the pages: a grid of thumbnails, lazy (`GridView.builder`), with as many
+  columns as fit at least 120 pixels each, so that 300 pixels of panel give
+  two. It opens with the page being read in the middle, outlines it, and
+  follows it when it has left the view and no pointer is over the grid, as
+  the list does. A PDF gives it `pdfReaderPages` (`pdf_pages.dart`) and a comic
+  `comicReaderPages` (`comic_pages.dart`); `reader_panel_header.dart` is the
+  header both parts share, and `reader_panel_body.dart` the panel's surface
+  around either. Beside the text the pages take no keyboard (the reader keeps
+  its arrows and Page Down, and a swap from the contents, whose filter had the
+  keys, hands them back); over the text they take it, for Esc.
 - `reader_contents_list.dart`, `reader_contents_row.dart`,
   `reader_contents_place.dart` — the rows, built as they come into view. Two
   lines make a row higher than one, so where the thousandth is cannot be
@@ -460,6 +477,39 @@ The code is in `lib/src/ui/reader_contents/`, and knows neither format:
   height as the reading reaches it. The list is put anew at the current row
   only when that row has left the view, and never under a pointer: what the
   reading did meanwhile is followed once the pointer has left.
+
+- `reader_column.dart`, `reader_column_panel.dart` — the right column of the
+  notes' window, which the panel shares with the side panel (decided
+  2026-12-17, [the design](../design/reader-contents/README.md)). `ReaderColumn`
+  belongs to the shell's `ShellDock`, and `ShellWideLayout` binds what only it
+  knows: whether a panel can take the column (wide, one pane, no Zen, no book
+  over the shell, nothing laid over the deck), the width the panes would have
+  with the column free (`across`), and the path of the file on stage. A
+  reader's `ReaderContentsScope` claims the column for its file
+  (`ReaderColumnFile`, put around each attachment tab by `ShellDetailPane`),
+  and `held` answers the last claim of the file on stage whose panel is
+  beside the text. A claim is kept current in one place, `ReaderColumn.update`
+  (its path, which follows a file renamed or moved while its tab stays open,
+  its device and its look), and `owns(claim)` says whether the column is the
+  claim's to draw in: the reader draws its own panel beside the text whenever
+  it is not, so a panel it says is shown always has a place. `ShellDock.shown` and `on` are false while one is held, so
+  the title bar's tab row, the divider and the dock follow it, `toggleOpen`
+  and `showPanel` put the panel away first, and `ShellWideBody` draws
+  `ReaderColumnPanel` — the panel on an `Island` — where the dock would be.
+  The pane's own `ReaderContentsHost` then draws no panel beside the text, and
+  still draws the one over it. The editor's scope, nested in the book's, is a
+  later claim of the same file, so it holds the column over the book it hides.
+  Nothing below the shell is told in a build: a claim made or let go of, and
+  contents loaded, are announced after the frame.
+  **What decides the room** is `across`, from the window alone (its width, less
+  where the panes start and the two gaps), and `held` fits the panel to it
+  before answering; the reader's own layout uses the same number when the
+  column is enabled. The pane's width as laid out is never read: it is wider
+  once the dock gives way, so a decision made from it would flip the dock and
+  the panel at each frame near the threshold. `test/widget/shell_reader_column_test.dart`
+  sweeps the window's width across each threshold, up and down, with the dock
+  open or shut, and asks that the next frames change nothing and that the
+  same width is the same screen however it was reached.
 
 A book gives it `epubContents` (`epub_contents.dart`: the share of the
 characters before each entry) and follows `EpubProgressHere.entry`; the width
@@ -474,8 +524,9 @@ the chapter before's. `ReadJumps.topAnchor` counts a line within the half
 pixel a move lands in as the one at the top, for the same reason.
 
 Tests: `test/unit/reader_contents_place_test.dart`,
-`test/widget/reader_contents_test.dart`, `test/widget/epub_contents_test.dart`,
-`test/widget/pdf_contents_test.dart`.
+`test/widget/reader_contents_test.dart`, `test/widget/reader_pages_panel_test.dart`,
+`test/widget/reader_column_test.dart`, `test/widget/shell_reader_column_test.dart`,
+`test/widget/epub_contents_test.dart`, `test/widget/pdf_contents_test.dart`.
 
 ## The book's row and its controls
 
@@ -611,6 +662,37 @@ books' look. Mockups: `docs/design/epub-edit/` (`sp.png` the phone,
   menu. Only the formats the write-back can store are offered: bold,
   italic, a heading, a quote, and a line break inside the paragraph.
   There is no wikilink suggester, no context menu of inserts.
+- **The bar** (`EpubEditBar`): Read | Edit, the toolbar on a desktop, what is
+  said of the changes, Cancel and Save. Read keeps the draft, as Esc and
+  Back do. **Cancel** (`EpubEditorState._cancel`): with nothing unsaved
+  (`EpubEditSession.hasUnsavedChanges`, which also looks at the open
+  chapters' text, since the counts trail an edit by the draft's rest) it
+  leaves at once; else `askEpubEditLeave` offers keep-and-leave, discard
+  (`EpubEditHost.discard`, which says whether it did: not while another
+  pane edits the book) or go on; a dismissed question is going on. On a
+  phone the close button is the Cancel, a button of its own having no room.
+  Save's tooltip says a review comes first; Read's that the changes stay as
+  a draft. Below `EpubEditBar.roomyWidth` — scaled by the text size, as the
+  status line and the changes' buttons need more room with it — nothing
+  more is added to the row, and a phone's pill is scaled down (`FittedBox`)
+  rather than overflow a large text. `test/widget/epub_edit_bar_test.dart`
+  lays the bar out at 360, 480, 600, 860 and 1280 px, in every language,
+  at text 1 and 1.3.
+- **Previous and next change**: `EpubEditSession.changeFrom` finds the
+  paragraph of the chapter, then of the next chapter in the book's order
+  that has changes (counted, or opened), round to the start. A paragraph is
+  a run of lines between blank ones (`ChangedParagraphs`), changed when one
+  of its lines is not a line of the chapter as it was
+  (`ChapterMarks.isChangedLine`, the test `changedIn` starts from, which
+  also holds for a line that only lost words): the marks are not computed a
+  second time, and only the lines between the caret and the change are
+  read, on a press, never per keystroke. Paragraphs taken out leave nothing
+  in the text: they are counted, and not reachable (a notice says so). No
+  shortcut yet: a key is an `AppCommand` of the remappable map, with its
+  strings, its entry in Settings and its line in `shortcuts.md`, and the
+  alt-arrows and the find's keys are taken; to be added if the buttons
+  prove too far. No `n / m` either: it would need the whole chapter
+  scanned after every edit.
 - **Enter is a paragraph** (`SourceBehaviour.paragraphKeys`, off for
   notes): a line break inside a paragraph is only a space in a book, so
   Enter writes a blank line; Shift+Enter (the ⋮ menu's *Line break* on a

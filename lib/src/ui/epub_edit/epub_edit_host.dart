@@ -354,20 +354,22 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
     }
   }
 
-  /// Throws the draft away, from the strip: not while another pane edits the
-  /// book, and not what this session only thinks the draft is.
-  Future<void> discard() async {
+  /// Throws the draft away, from the strip or the editor's Cancel: not while
+  /// another pane edits the book, and not what this session only thinks the
+  /// draft is. Whether it did.
+  Future<bool> discard() async {
     final session = _session;
     final key = positions?.keyOf(path);
-    if (session == null || key == null) return;
+    if (session == null || key == null) return false;
     if (EpubEditSession.editedElsewhere(positions!.root, key, mine: session)) {
-      return;
+      return false;
     }
     if (await session.isBehind()) {
       await _refreshIfBehind();
-      return;
+      return false;
     }
     await session.discard();
+    return true;
   }
 
   /// Back to the reader, at [line] of [file].
@@ -595,6 +597,7 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
             spellCheck: pane().spellCheck,
             onLeave: leave,
             onSave: (context) => unawaited(save(context)),
+            onDiscard: discard,
           ),
         ),
       ],

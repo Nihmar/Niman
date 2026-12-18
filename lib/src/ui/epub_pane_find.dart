@@ -24,6 +24,9 @@ final class EpubPaneFind extends ChangeNotifier {
   EpubFind? _find;
   bool _finding = false;
 
+  /// Where the bar's field is asked for the keyboard.
+  final ReaderFindFocus _focus = ReaderFindFocus();
+
   /// The words of the last hit of the library search the bar was opened on.
   List<String>? _taken;
 
@@ -53,10 +56,12 @@ final class EpubPaneFind extends ChangeNotifier {
     _finding = false;
   }
 
-  /// Opens the bar.
+  /// Opens the bar, or — when it is open — takes the keyboard back to its
+  /// field, with its text selected.
   void open() {
     if (_find == null) return;
     _finding = true;
+    _focus.raise();
     notifyListeners();
   }
 
@@ -90,6 +95,7 @@ final class EpubPaneFind extends ChangeNotifier {
     final find? when _finding => ReaderFindBar(
       source: find,
       onClose: close,
+      focus: _focus,
       onList: () => unawaited(_showResults(context, find)),
     ),
     _ => null,
@@ -103,6 +109,7 @@ final class EpubPaneFind extends ChangeNotifier {
   @override
   void dispose() {
     detach();
+    _focus.dispose();
     super.dispose();
   }
 }

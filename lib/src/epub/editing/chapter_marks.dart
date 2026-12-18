@@ -69,6 +69,15 @@ final class ChapterMarks {
     return _ranges[line] ??= _compare(line);
   }
 
+  /// Whether [line] is not one of the chapter's lines as it was: it has
+  /// words, and they are written nowhere in the chapter as it was. The line
+  /// of a changed word is one, and so is one that only lost words.
+  bool isChangedLine(int line) {
+    if (line < 0 || line >= buffer.lineCount) return false;
+    final text = buffer.lineAt(line);
+    return text.trim().isNotEmpty && !_bySame.containsKey(text);
+  }
+
   /// The line of the chapter as it was that [line] came from: its own, or
   /// the nearest above it that came from one; 0 when none did.
   int originOf(int line) {

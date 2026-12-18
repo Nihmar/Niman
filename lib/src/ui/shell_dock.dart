@@ -4,6 +4,10 @@
 /// gets instead of the docked panel, and the sheet a phone gets instead
 /// of it.
 ///
+/// A reader's panel (`reader_column.dart`) stands in the dock's place while it
+/// shows beside the text: the dock is not drawn then, and asking for it puts
+/// the panel away.
+///
 /// The shell keeps the width it takes on screen (`_dockWidth` and the
 /// divider that drags it): that is the library's `dockWidth` setting,
 /// which the tree's own divider shares.
@@ -25,6 +29,7 @@ import 'package:niman/src/ui/dock/tasks_dock_pane.dart';
 import 'package:niman/src/ui/note_tasks_host.dart';
 import 'package:niman/src/ui/note_view_handle.dart';
 import 'package:niman/src/ui/outline_panel.dart';
+import 'package:niman/src/ui/reader_contents/reader_column.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/workspace/workspace.dart';
@@ -49,7 +54,9 @@ final class ShellDock {
     required this.onChanged,
     this.unsaved,
     this.onOpenVersion,
-  });
+  }) {
+    column.addListener(onChanged);
+  }
 
   /// The notes that are open, whose active one the dock follows.
   final ShellWorkspace workspace;
@@ -98,21 +105,28 @@ final class ShellDock {
   /// The buttons on screen, which the overlay keeps clear.
   final DockToggles toggles = DockToggles();
 
+  /// The column a reader's panel takes in the dock's place.
+  final ReaderColumn column = ReaderColumn();
+
+  /// Whether a reader's panel stands in the dock's place: the docked state
+  /// is as it was left, and shows again when the panel goes.
+  bool get displaced => column.held != null;
+
   /// Whether the window has room for the right dock beside a note (#175):
   /// a desktop, a tablet, a phone in landscape — on the same rule.
   bool get room => windowWidth() >= RightDock.minWindowWidth;
 
-  /// Whether the dock shows beside the note: there is room, and it was
-  /// not closed.
-  bool get shown => room && workspace.value.dockOpen;
+  /// Whether the dock shows beside the note: there is room, it was not
+  /// closed, and no reader's panel has its place.
+  bool get shown => room && workspace.value.dockOpen && !displaced;
 
   /// Whether the panel shows over the note instead: a wide layout
   /// without room for the dock, and the panel asked for.
   bool get overlayShown => wide() && !room && _overlay;
 
   /// Whether the toggle reads as on: the dock open where it docks, the
-  /// overlay where it does not.
-  bool get on => room ? workspace.value.dockOpen : _overlay;
+  /// overlay where it does not. Off while a reader's panel is in its place.
+  bool get on => room ? workspace.value.dockOpen && !displaced : _overlay;
 
   /// Drops an overlay request once the window has room again, so that
   /// narrowing it later does not bring the panel back by itself: the
@@ -215,13 +229,19 @@ final class ShellDock {
   };
 
   /// Shows or hides the dock (the note row's button, Ctrl+Shift+B): the
-  /// docked panel where there is room, the overlay where there is not.
+  /// docked panel where there is room, the overlay where there is not. With
+  /// a reader's panel in its place it puts that away and shows the dock:
+  /// one at a time, the last asked for.
   void toggleOpen() {
+    final instead = displaced;
+    column.closePanel();
     if (room) {
-      workspace.controller.update((w) => w.withDock(open: !w.dockOpen));
+      workspace.controller.update(
+        (w) => w.withDock(open: instead || !w.dockOpen),
+      );
       return;
     }
-    _overlay = !_overlay;
+    _overlay = instead || !_overlay;
     onChanged();
   }
 
@@ -240,6 +260,7 @@ final class ShellDock {
     Rect? anchor,
   }) async {
     if (wide() && room) {
+      column.closePanel();
       workspace.controller.update((w) => w.withDock(open: true, pane: pane));
       return;
     }

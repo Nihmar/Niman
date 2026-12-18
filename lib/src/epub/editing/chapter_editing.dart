@@ -3,6 +3,7 @@
 library;
 
 import 'package:niman/src/epub/edit/chapter_lock.dart';
+import 'package:niman/src/epub/editing/changed_paragraphs.dart';
 import 'package:niman/src/epub/editing/chapter_load.dart';
 import 'package:niman/src/epub/editing/chapter_marks.dart';
 import 'package:niman/src/epub/editing/locked_lines.dart';
@@ -125,6 +126,13 @@ final class ChapterEditing {
 
   /// The words of line [line] changed since the chapter was read, local.
   List<(int, int)> changedIn(int line) => marks.changedIn(line);
+
+  /// The paragraphs changed since the chapter was read, as the text is now.
+  ChangedParagraphs get changes => ChangedParagraphs(
+    lineCount: buffer.lineCount,
+    lineAt: buffer.lineAt,
+    isChanged: marks.isChangedLine,
+  );
 
   /// Why line [line] is locked.
   ChapterLock? lockOf(int line) => guard.lockOf(line);

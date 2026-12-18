@@ -464,9 +464,6 @@ final class NorwegianStrings extends Strings {
   String get epubEditFromHere => 'Rediger herfra';
 
   @override
-  String get epubEditBack => 'Tilbake til lesing';
-
-  @override
   String get epubEditPreviousChapter => 'Forrige kapittel';
 
   @override
@@ -573,6 +570,43 @@ final class NorwegianStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Nytt avsnitt';
+
+  @override
+  String get epubEditLeaveTitle => 'Forlate med endringer som ikke er lagret?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Endringene dine er ikke lagret i boken ennå. Behold dem som en kladd på '
+      'denne enheten for å fortsette senere, eller forkast dem: Det kan ikke '
+      'angres.';
+
+  @override
+  String get epubEditLeaveKeep => 'Behold kladden og forlat';
+
+  @override
+  String get epubEditPreviousChange => 'Forrige endring';
+
+  @override
+  String get epubEditNextChange => 'Neste endring';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Det er ingenting å vise i teksten: endringene som er igjen er avsnitt '
+      'du fjernet.';
+
+  @override
+  String get epubEditReadTooltip =>
+      'Tilbake til lesing. Endringene dine blir liggende som en kladd på denne '
+      'enheten.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Gå gjennom endringene, og lagre dem så i boken';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Forlat redigeringen. Hvis det er endringer, velger du hva som skjer med '
+      'dem.';
 
   @override
   String get epubLockBytes => 'teksten kan ikke skrives tilbake byte for byte';

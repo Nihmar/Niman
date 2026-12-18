@@ -5,11 +5,11 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:niman/src/editor/highlight_style.dart';
 import 'package:niman/src/editor/highlighting.dart';
 import 'package:niman/src/markdown/block_parser.dart';
 import 'package:niman/src/markdown/render/live_decorations.dart';
 import 'package:niman/src/markdown/render/live_inline_math.dart';
+import 'package:niman/src/markdown/render/live_token_style.dart';
 import 'package:niman/src/markdown/render/source_line.dart';
 import 'package:niman/src/markdown/render/source_line_layout.dart';
 import 'package:niman/src/preview/code_highlight.dart';
@@ -185,15 +185,13 @@ extension SourceLineSpans on SourceLine {
   /// The style [token] is drawn in: its kind's, and the muted colour of a
   /// link that is not there yet when it is part of a dead one (#847).
   TextStyle? _styleOf(Token token) {
-    var style = nestedTokenStyle(token, syntax, dark: dark);
-    // Inline code is monospace in `live`, as the read view draws it (#1497):
-    // the source pane is monospace whole.
-    if (hideMarkers && token.kind == TokenKind.codeInline) {
-      style = (style ?? const TextStyle()).copyWith(
-        fontFamily: theme.code.fontFamily,
-        fontFamilyFallback: theme.code.fontFamilyFallback,
-      );
-    }
+    final style = liveTokenStyle(
+      token,
+      syntax,
+      dark: dark,
+      live: hideMarkers,
+      theme: theme,
+    );
     if (deadLinks.isEmpty) return style;
     if (token.kind != TokenKind.wikilink && token.kind != TokenKind.link) {
       return style;
@@ -234,13 +232,7 @@ extension SourceLineSpans on SourceLine {
         if (token.start >= marks) break;
         if (token.start > at) _add(spans, at, token.start, null, concealed);
         final end = token.end > marks ? marks : token.end;
-        _add(
-          spans,
-          token.start,
-          end,
-          nestedTokenStyle(token, syntax, dark: dark),
-          concealed,
-        );
+        _add(spans, token.start, end, _styleOf(token), concealed);
         at = end;
       }
       if (at < marks) _add(spans, at, marks, null, concealed);

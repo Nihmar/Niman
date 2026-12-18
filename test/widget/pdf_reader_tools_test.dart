@@ -2,9 +2,10 @@
 // search, its outline as contents, the pages grid shared with the comic's.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:niman/src/ui/pages_sheet.dart';
 import 'package:niman/src/ui/pdf_contents.dart';
 import 'package:niman/src/ui/pdf_reader_buttons.dart';
+import 'package:niman/src/ui/reader_contents/reader_pages.dart';
+import 'package:niman/src/ui/reader_contents/reader_pages_view.dart';
 import 'package:niman/src/ui/reader_find_bar.dart';
 
 /// A search that records what the bar asks of it.
@@ -50,7 +51,13 @@ void main() {
       final search = _Search();
       var closed = false;
       await tester.pumpWidget(
-        app(ReaderFindBar(source: search, onClose: () => closed = true)),
+        app(
+          ReaderFindBar(
+            source: search,
+            onClose: () => closed = true,
+            focus: ReaderFindFocus(),
+          ),
+        ),
       );
       await tester.enterText(
         find.byKey(const Key('reader-find-field')),
@@ -85,12 +92,22 @@ void main() {
         'word (#1510)', (tester) async {
       final search = _Search()..query = 'spice';
       await tester.pumpWidget(
-        app(ReaderFindBar(source: search, onClose: () {})),
+        app(
+          ReaderFindBar(
+            source: search,
+            onClose: () {},
+            focus: ReaderFindFocus(),
+          ),
+        ),
       );
       TextField field() =>
           tester.widget<TextField>(find.byKey(const Key('reader-find-field')));
       expect(field().controller!.text, 'spice');
-      expect(field().autofocus, isFalse, reason: 'no keyboard is raised');
+      expect(
+        field().focusNode!.hasFocus,
+        isFalse,
+        reason: 'no keyboard is raised',
+      );
 
       search.update(() => search.query = 'silk');
       await tester.pump();
@@ -99,7 +116,13 @@ void main() {
 
       final other = _Search()..query = 'salt';
       await tester.pumpWidget(
-        app(ReaderFindBar(source: other, onClose: () {})),
+        app(
+          ReaderFindBar(
+            source: other,
+            onClose: () {},
+            focus: ReaderFindFocus(),
+          ),
+        ),
       );
       expect(field().controller!.text, 'salt');
       search.update(() => search.query = 'pepper');
@@ -108,20 +131,27 @@ void main() {
     });
 
     testWidgets('opened by hand, it takes the keyboard', (tester) async {
+      final focus = ReaderFindFocus()..raise();
       await tester.pumpWidget(
-        app(ReaderFindBar(source: _Search(), onClose: () {})),
+        app(ReaderFindBar(source: _Search(), onClose: () {}, focus: focus)),
       );
       final field = tester.widget<TextField>(
         find.byKey(const Key('reader-find-field')),
       );
       expect(field.controller!.text, isEmpty);
-      expect(field.autofocus, isTrue);
+      expect(field.focusNode!.hasFocus, isTrue);
     });
 
     testWidgets('says so while the document is still searched', (tester) async {
       final search = _Search();
       await tester.pumpWidget(
-        app(ReaderFindBar(source: search, onClose: () {})),
+        app(
+          ReaderFindBar(
+            source: search,
+            onClose: () {},
+            focus: ReaderFindFocus(),
+          ),
+        ),
       );
       await tester.enterText(find.byKey(const Key('reader-find-field')), 'x');
       search.update(() => search.searching = true);
@@ -161,27 +191,23 @@ void main() {
       int? picked;
       await tester.pumpWidget(
         app(
-          Builder(
-            builder: (context) => TextButton(
-              onPressed: () async => picked = await showPagesSheet(
-                context,
-                title: 'Pages',
-                pageCount: 30,
-                current: 4,
-                sheetKey: 'pdf-pages-sheet',
-                cellKey: 'pdf-page-',
-                thumbnail: (context, page, box) => SizedBox.fromSize(size: box),
-              ),
-              child: const Text('open'),
+          ReaderPagesView(
+            pages: ReaderPages(
+              count: 30,
+              onPick: (page) => picked = page,
+              cellKey: 'pdf-page-',
+              sheetKey: 'pdf-pages-sheet',
+              thumbnail: (context, page, box) => SizedBox.fromSize(size: box),
             ),
+            current: ValueNotifier<int>(4),
+            onPick: (page) => picked = page,
+            onLeave: () {},
           ),
         ),
       );
-      await tester.tap(find.text('open'));
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('pdf-pages-sheet')), findsOneWidget);
       // Opens near the page being read, not at the top.
       expect(find.byKey(const Key('pdf-page-4')), findsOneWidget);
+      expect(find.byKey(const Key('pdf-page-29')), findsNothing);
       await tester.tap(find.byKey(const Key('pdf-page-4')));
       await tester.pumpAndSettle();
       expect(picked, 4);

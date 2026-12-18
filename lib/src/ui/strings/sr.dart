@@ -466,9 +466,6 @@ final class SerbianStrings extends Strings {
   String get epubEditFromHere => 'Уреди одавде';
 
   @override
-  String get epubEditBack => 'Назад на читање';
-
-  @override
   String get epubEditPreviousChapter => 'Претходно поглавље';
 
   @override
@@ -585,6 +582,41 @@ final class SerbianStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Нов пасус';
+
+  @override
+  String get epubEditLeaveTitle => 'Изаћи са несачуваним изменама?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Ваше измене још нису сачуване у књизи. Задржите их као нацрт на овом '
+      'уређају да бисте наставили касније или их одбаците: то не може да се '
+      'поништи.';
+
+  @override
+  String get epubEditLeaveKeep => 'Задржи нацрт и изађи';
+
+  @override
+  String get epubEditPreviousChange => 'Претходна измена';
+
+  @override
+  String get epubEditNextChange => 'Следећа измена';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'У тексту нема шта да се прикаже: преостале измене су пасуси које сте '
+      'уклонили.';
+
+  @override
+  String get epubEditReadTooltip =>
+      'Назад на читање. Ваше измене остају као нацрт на овом уређају.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Прегледајте измене, па их сачувајте у књизи';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Изађите из уређивача. Ако има измена, ви бирате шта ће бити с њима.';
 
   @override
   String get epubLockBytes =>

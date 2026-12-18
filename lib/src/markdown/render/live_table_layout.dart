@@ -33,6 +33,7 @@ abstract final class LiveTableLayout {
     bool Function(int line, Token token) hidden,
     TextStyle? Function(Token token) styleOf,
     MarkdownTheme theme,
+    LiveTableFaces faces,
     TextScaler scaler,
     double budget,
   ) {
@@ -99,7 +100,7 @@ abstract final class LiveTableLayout {
         ? before
         : null;
     table.fits = fits;
-    late final tiny = LiveTableGaps.tinyAdvance(scaler);
+    late final tiny = LiveTableGaps.tinyAdvance(faces.cell, scaler);
     // A space's advance in a row's face, measured once a face: the spaces a
     // cell is written with are drawn as wide as a space where the room lets
     // them (`LiveTableGaps.gaps`).
@@ -115,7 +116,7 @@ abstract final class LiveTableLayout {
         : const <TableAlign>[];
     LiveTableRow build(int row) {
       LiveTableCounts.rowsLaid++;
-      final style = row == 0 ? theme.tableHeader : theme.tableCell;
+      final style = row == 0 ? faces.header : faces.cell;
       return LiveTableRow(
         // The row's pieces are worked out the first time a frame draws it:
         // a row scrolled out of view is drawn by no frame, and is measured

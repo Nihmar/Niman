@@ -468,9 +468,6 @@ final class MacedonianStrings extends Strings {
   String get epubEditFromHere => 'Уреди од овде';
 
   @override
-  String get epubEditBack => 'Назад кон читање';
-
-  @override
   String get epubEditPreviousChapter => 'Претходно поглавје';
 
   @override
@@ -582,6 +579,42 @@ final class MacedonianStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Нов пасус';
+
+  @override
+  String get epubEditLeaveTitle => 'Да излезете со незачувани промени?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Вашите промени сè уште не се зачувани во книгата. Задржете ги како '
+      'нацрт на овој уред за да продолжите подоцна или отфрлете ги: тоа не '
+      'може да се врати.';
+
+  @override
+  String get epubEditLeaveKeep => 'Задржи го нацртот и излези';
+
+  @override
+  String get epubEditPreviousChange => 'Претходна промена';
+
+  @override
+  String get epubEditNextChange => 'Следна промена';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Во текстот нема што да се покаже: преостанатите промени се параграфи '
+      'што сте ги отстраниле.';
+
+  @override
+  String get epubEditReadTooltip =>
+      'Назад кон читањето. Вашите промени остануваат како нацрт на овој уред.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Прегледајте ги промените, па зачувајте ги во книгата';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Излези од уредникот. Ако има промени, вие одлучувате што ќе се случи со '
+      'нив.';
 
   @override
   String get epubLockBytes =>

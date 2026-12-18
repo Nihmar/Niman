@@ -21,6 +21,8 @@ import 'package:niman/src/ui/epub_progress_line.dart'
     show EpubProgressBuilder, EpubProgressShape;
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/place_link_button.dart';
+import 'package:niman/src/ui/reader_contents/reader_contents.dart';
+import 'package:niman/src/ui/reader_contents/reader_contents_pane.dart';
 import 'package:niman/src/ui/row_group_divider.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
@@ -77,8 +79,8 @@ final class ComicBar extends StatelessWidget {
   /// row, disabled.
   final ValueChanged<Rect?>? onEditLook;
 
-  /// Opens the grid of the comic's pages, from the button's place; null
-  /// while the comic is opened.
+  /// Shows the grid of the comic's pages, or puts it away, from the button's
+  /// place; null while the comic is opened.
   final ValueChanged<Rect?>? onPages;
 
   /// Annotates the page being read (#1420); with a pair on screen it asks
@@ -225,6 +227,8 @@ final class ComicBar extends StatelessWidget {
       key: const Key('comic-pages-button'),
       tooltip: AppStrings.ocrPagesTitle,
       icon: const Icon(Icons.grid_view_outlined),
+      selectedIcon: const Icon(Icons.grid_view),
+      isSelected: ReaderContentsScope.partOf(context) == ReaderPanelPart.pages,
       visualDensity: density,
       onPressed: switch (onPages) {
         final open? => () => open(menuAnchorOf(context)),

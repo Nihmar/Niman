@@ -245,6 +245,16 @@ remembered: the window starts, and is resized, with the panel shut over
 the note, while the docked state you left (open or shut) comes back as
 soon as the window has room again.
 
+A PDF, a book or a comic read in a window with one pane can show its own
+panel (the contents or the pages) beside it. It takes the side panel's
+place, as an island of the same size and shape, and the side panel is
+not shown meanwhile: one column at a time, whichever was asked for last. The
+button, `Ctrl+Shift+B` or a command that opens a pane of the side panel puts
+the reader's panel away and shows the side panel as you left it, and the
+button reads as off while the reader's panel is in its place. With the window
+split, the side panel stays as it is. See
+[the reader's panel](organization.md#the-contents-of-a-book-or-a-pdf).
+
 Each tab keeps its own way of showing its note: the source editor or the
 WYSIWYG one, the preview or not. A note opens in the editor the library
 last used on this device (`editorKind`); **Settings → Editor** has a

@@ -352,7 +352,6 @@ final class AppStrings {
   // Books: editing the text (#1535).
   static String get epubEditAction => _s.epubEditAction;
   static String get epubEditFromHere => _s.epubEditFromHere;
-  static String get epubEditBack => _s.epubEditBack;
   static String get epubEditPreviousChapter => _s.epubEditPreviousChapter;
   static String get epubEditNextChapter => _s.epubEditNextChapter;
   static String get epubEditChecking => _s.epubEditChecking;
@@ -386,6 +385,15 @@ final class AppStrings {
       _s.epubEditEditorLabel(chapter);
   static String get epubEditLineBreak => _s.epubEditLineBreak;
   static String get epubEditNewParagraph => _s.epubEditNewParagraph;
+  static String get epubEditLeaveTitle => _s.epubEditLeaveTitle;
+  static String get epubEditLeaveBody => _s.epubEditLeaveBody;
+  static String get epubEditLeaveKeep => _s.epubEditLeaveKeep;
+  static String get epubEditPreviousChange => _s.epubEditPreviousChange;
+  static String get epubEditNextChange => _s.epubEditNextChange;
+  static String get epubEditNoChangeToShow => _s.epubEditNoChangeToShow;
+  static String get epubEditReadTooltip => _s.epubEditReadTooltip;
+  static String get epubEditSaveTooltip => _s.epubEditSaveTooltip;
+  static String get epubEditCancelTooltip => _s.epubEditCancelTooltip;
   static String get epubLockBytes => _s.epubLockBytes;
   static String get epubLockNotXml => _s.epubLockNotXml;
   static String get epubLockNoBody => _s.epubLockNoBody;

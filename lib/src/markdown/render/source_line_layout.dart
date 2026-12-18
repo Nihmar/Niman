@@ -6,11 +6,11 @@ library;
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:niman/src/editor/highlight_style.dart';
 import 'package:niman/src/editor/highlighting.dart';
 import 'package:niman/src/markdown/block_parser.dart';
 import 'package:niman/src/markdown/line_syntax.dart';
 import 'package:niman/src/markdown/render/live_decorations.dart';
+import 'package:niman/src/markdown/render/live_token_style.dart';
 import 'package:niman/src/markdown/render/source_line.dart';
 
 /// The line's style, its prefix and its indent.
@@ -213,7 +213,13 @@ extension SourceLineLayout on SourceLine {
       spans.add(
         TextSpan(
           text: text.substring(token.start, token.end),
-          style: nestedTokenStyle(token, syntax, dark: dark),
+          style: liveTokenStyle(
+            token,
+            syntax,
+            dark: dark,
+            live: hideMarkers,
+            theme: theme,
+          ),
         ),
       );
       at = token.end;

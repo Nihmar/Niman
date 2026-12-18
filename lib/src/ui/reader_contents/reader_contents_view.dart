@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:niman/src/core/name_sort_key.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents_list.dart';
+import 'package:niman/src/ui/reader_contents/reader_panel_header.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The contents [entries], the one being read being [current].
@@ -211,48 +212,16 @@ final class _ReaderContentsViewState extends State<ReaderContentsView> {
     ],
   );
 
-  Widget _header(BuildContext context) {
-    final theme = Theme.of(context);
-    return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 48),
-      child: Padding(
-        padding: const EdgeInsetsDirectional.only(start: 16, end: 4),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                AppStrings.outlineTooltip,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.titleSmall,
-              ),
-            ),
-            const SizedBox(width: 8),
-            ValueListenableBuilder(
-              valueListenable: widget.current,
-              builder: (context, current, _) => Text(
-                _count(current),
-                key: const Key('reader-contents-count'),
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ),
-            if (widget.onClose case final close?)
-              IconButton(
-                key: const Key('reader-contents-close'),
-                tooltip: AppStrings.closeMenuTooltip,
-                icon: const Icon(Icons.close),
-                visualDensity: VisualDensity.compact,
-                onPressed: close,
-              )
-            else
-              const SizedBox(width: 12),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget _header(BuildContext context) => ReaderPanelHeader(
+    title: AppStrings.outlineTooltip,
+    closeKey: const Key('reader-contents-close'),
+    onClose: widget.onClose,
+    count: ValueListenableBuilder(
+      valueListenable: widget.current,
+      builder: (context, current, _) =>
+          Text(_count(current), key: const Key('reader-contents-count')),
+    ),
+  );
 
   /// How many entries the filter leaves, or which one is being read, of all.
   String _count(int current) {

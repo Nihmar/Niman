@@ -34,6 +34,7 @@ void main() {
       hidden: (line, token) => false,
       styleOf: (token) => null,
       theme: theme,
+      ambient: const TextStyle(),
       scaler: TextScaler.noScaling,
       budget: 2000,
     )!;
@@ -58,6 +59,7 @@ void main() {
       hidden: (line, token) => false,
       styleOf: (token) => null,
       theme: theme,
+      ambient: const TextStyle(),
       scaler: TextScaler.noScaling,
       budget: budget,
     )!;
@@ -103,6 +105,7 @@ void main() {
       hidden: (line, token) => false,
       styleOf: (token) => null,
       theme: theme,
+      ambient: const TextStyle(),
       scaler: TextScaler.noScaling,
       budget: 320,
     )!;
@@ -170,6 +173,7 @@ void main() {
         hidden: (line, token) => token.marker,
         styleOf: (token) => null,
         theme: theme,
+        ambient: const TextStyle(),
         scaler: TextScaler.noScaling,
         budget: budget,
       )!;
@@ -244,6 +248,7 @@ void main() {
             token.marker && (reveal == null || line != revealed),
         styleOf: (token) => null,
         theme: theme,
+        ambient: const TextStyle(),
         scaler: TextScaler.noScaling,
         budget: 2000,
         reveal: reveal,
@@ -331,6 +336,7 @@ void main() {
         hidden: (line, token) => false,
         styleOf: (token) => null,
         theme: theme,
+        ambient: const TextStyle(),
         scaler: TextScaler.noScaling,
         budget: budget,
         reveal: reveal,
@@ -397,6 +403,7 @@ void main() {
         hidden: (line, token) => token.marker,
         styleOf: (token) => null,
         theme: theme,
+        ambient: const TextStyle(),
         scaler: TextScaler.noScaling,
         budget: budget,
         tokensFrom: landed,
@@ -453,6 +460,7 @@ void main() {
         hidden: (line, token) => false,
         styleOf: (token) => null,
         theme: theme,
+        ambient: const TextStyle(),
         scaler: TextScaler.noScaling,
         budget: budget,
       );
@@ -522,6 +530,7 @@ void main() {
             hidden: (line, token) => false,
             styleOf: (token) => null,
             theme: theme,
+            ambient: const TextStyle(),
             scaler: TextScaler.noScaling,
             budget: budget,
             reveal: reveal,
@@ -600,6 +609,7 @@ void main() {
               token.marker && (reveal == null || line != revealed),
           styleOf: (token) => null,
           theme: theme,
+          ambient: const TextStyle(),
           scaler: TextScaler.noScaling,
           budget: budget,
           reveal: reveal,
@@ -661,6 +671,7 @@ void main() {
       hidden: (line, token) => false,
       styleOf: (token) => null,
       theme: theme,
+      ambient: const TextStyle(),
       scaler: TextScaler.noScaling,
       budget: 160,
     );

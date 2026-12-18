@@ -253,7 +253,6 @@ abstract base class Strings {
 
   String get epubEditAction;
   String get epubEditFromHere;
-  String get epubEditBack;
   String get epubEditPreviousChapter;
   String get epubEditNextChapter;
   String get epubEditChecking;
@@ -284,6 +283,15 @@ abstract base class Strings {
   String epubEditEditorLabel(String chapter);
   String get epubEditLineBreak;
   String get epubEditNewParagraph;
+  String get epubEditLeaveTitle;
+  String get epubEditLeaveBody;
+  String get epubEditLeaveKeep;
+  String get epubEditPreviousChange;
+  String get epubEditNextChange;
+  String get epubEditNoChangeToShow;
+  String get epubEditReadTooltip;
+  String get epubEditSaveTooltip;
+  String get epubEditCancelTooltip;
 
   String get epubLockBytes;
   String get epubLockNotXml;

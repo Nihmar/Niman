@@ -474,9 +474,6 @@ final class RomanianStrings extends Strings {
   String get epubEditFromHere => 'Editează de aici';
 
   @override
-  String get epubEditBack => 'Înapoi la citit';
-
-  @override
   String get epubEditPreviousChapter => 'Capitolul anterior';
 
   @override
@@ -595,6 +592,43 @@ final class RomanianStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Paragraf nou';
+
+  @override
+  String get epubEditLeaveTitle => 'Ieși cu modificări nesalvate?';
+
+  @override
+  String get epubEditLeaveBody =>
+      'Modificările tale nu sunt încă salvate în carte. Păstrează-le ca ciornă '
+      'pe acest dispozitiv pentru a continua mai târziu sau renunță la ele: '
+      'acțiunea nu poate fi anulată.';
+
+  @override
+  String get epubEditLeaveKeep => 'Păstrează ciorna și ieși';
+
+  @override
+  String get epubEditPreviousChange => 'Modificarea anterioară';
+
+  @override
+  String get epubEditNextChange => 'Modificarea următoare';
+
+  @override
+  String get epubEditNoChangeToShow =>
+      'Nu e nimic de arătat în text: modificările rămase sunt paragrafe pe '
+      'care le-ai șters.';
+
+  @override
+  String get epubEditReadTooltip =>
+      'Înapoi la citire. Modificările tale rămân ca ciornă pe acest '
+      'dispozitiv.';
+
+  @override
+  String get epubEditSaveTooltip =>
+      'Verifică modificările, apoi salvează-le în carte';
+
+  @override
+  String get epubEditCancelTooltip =>
+      'Ieși din editor. Dacă există modificări, tu alegi ce se întâmplă cu '
+      'ele.';
 
   @override
   String get epubLockBytes =>

@@ -19,6 +19,7 @@ import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/note_view_handle.dart';
 import 'package:niman/src/ui/ocr/ocr_file_actions.dart';
+import 'package:niman/src/ui/reader_contents/reader_column.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/workspace/note_memento.dart';
 import 'package:niman/src/workspace/workspace.dart';
@@ -268,27 +269,30 @@ final class ShellDetailPane extends StatelessWidget {
   Widget _view(String root, DetailTab tab) =>
       isShownAttachment(tab.path, services.features?.value ?? const Features())
       // A picture, a PDF or a book, shown rather than read as a note.
-      ? AttachmentView(
-          key: tab.key,
+      ? ReaderColumnFile(
           path: p.join(root, tab.path),
-          column: options.noteColumn,
-          onEditEpubLook: onEditEpubLook,
-          onEditComicLook: onEditComicLook,
-          onEpubTextScale: onEpubTextScale,
-          onEpubProgressView: onEpubProgressView,
-          positions: ReadingPositions(root),
-          anchor: tab.anchor,
-          find: tab.find,
-          reloadToken: linksFollowed,
-          linkType: options.linkType,
-          onAnnotate: onAnnotate,
-          onConvertBook: onConvertBook,
-          ocr: ocr,
-          marks: marks,
-          fullScreen: epubFullScreen,
-          spellCheck: services.spellCheck,
-          saveSeams: epubSave,
-          fileChanges: externalChanges,
+          child: AttachmentView(
+            key: tab.key,
+            path: p.join(root, tab.path),
+            column: options.noteColumn,
+            onEditEpubLook: onEditEpubLook,
+            onEditComicLook: onEditComicLook,
+            onEpubTextScale: onEpubTextScale,
+            onEpubProgressView: onEpubProgressView,
+            positions: ReadingPositions(root),
+            anchor: tab.anchor,
+            find: tab.find,
+            reloadToken: linksFollowed,
+            linkType: options.linkType,
+            onAnnotate: onAnnotate,
+            onConvertBook: onConvertBook,
+            ocr: ocr,
+            marks: marks,
+            fullScreen: epubFullScreen,
+            spellCheck: services.spellCheck,
+            saveSeams: epubSave,
+            fileChanges: externalChanges,
+          ),
         )
       : _noteView(root, tab);
 
