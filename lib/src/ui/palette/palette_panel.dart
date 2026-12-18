@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:niman/src/ui/palette/command_palette.dart';
+import 'package:niman/src/ui/palette/palette_surface.dart';
 
 /// The palette's panel (#155) around a mode of its own — Go to heading, Go to
 /// line (#1395): the field on top, what it lists below, the footer's line
@@ -20,7 +21,6 @@ final class PalettePanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     return SafeArea(
       child: Align(
         alignment: Alignment.topCenter,
@@ -36,19 +36,12 @@ final class PalettePanel extends StatelessWidget {
                 const SingleActivator(LogicalKeyboardKey.escape): () =>
                     Navigator.of(context).maybePop(),
               },
-              child: Material(
-                elevation: 8,
-                borderRadius: BorderRadius.circular(10),
-                clipBehavior: Clip.antiAlias,
-                color: scheme.surfaceContainerHigh,
+              child: PaletteSurface(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    ColoredBox(
-                      color: scheme.surfaceContainerHighest,
-                      child: field,
-                    ),
+                    field,
                     const Divider(height: 1),
                     Flexible(child: body),
                     if (footer case final footer?) ...[

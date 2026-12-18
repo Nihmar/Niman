@@ -38,6 +38,7 @@ import 'package:niman/src/ui/palette/palette_row.dart';
 import 'package:niman/src/ui/palette/palette_setting.dart';
 import 'package:niman/src/ui/palette/palette_setting_line.dart';
 import 'package:niman/src/ui/palette/palette_show_all_line.dart';
+import 'package:niman/src/ui/palette/palette_surface.dart';
 import 'package:niman/src/ui/palette/palette_task_line.dart';
 import 'package:niman/src/ui/palette/palette_tasks.dart';
 import 'package:niman/src/ui/palette/pinned_commands.dart';
@@ -677,28 +678,21 @@ final class _CommandPaletteState extends State<CommandPalette> {
               // as it had before it.
               maxHeight: 520,
             ),
-            child: Material(
+            child: PaletteSurface(
               key: const Key('command-palette'),
-              elevation: 8,
-              borderRadius: BorderRadius.circular(10),
-              clipBehavior: Clip.antiAlias,
-              color: scheme.surfaceContainerHigh,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  ColoredBox(
-                    color: scheme.surfaceContainerHighest,
-                    child: Focus(
-                      onKeyEvent: _onKey,
-                      child: PaletteField(
-                        controller: _query,
-                        onChanged: _refresh,
-                        onSubmitted: _choose,
-                        chips: _chips,
-                        selected: _filter,
-                        onSelected: _setFilter,
-                      ),
+                  Focus(
+                    onKeyEvent: _onKey,
+                    child: PaletteField(
+                      controller: _query,
+                      onChanged: _refresh,
+                      onSubmitted: _choose,
+                      chips: _chips,
+                      selected: _filter,
+                      onSelected: _setFilter,
                     ),
                   ),
                   const Divider(height: 1),

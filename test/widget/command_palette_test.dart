@@ -5,6 +5,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/core/app_theme.dart';
+import 'package:niman/src/core/theme.dart';
 import 'package:niman/src/search/task_events.dart';
 import 'package:niman/src/todo/parser.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
@@ -20,8 +22,10 @@ import 'package:niman/src/ui/palette/palette_setting.dart';
 import 'package:niman/src/ui/palette/palette_setting_line.dart';
 import 'package:niman/src/ui/palette/palette_task_line.dart';
 import 'package:niman/src/ui/palette/palette_tasks.dart';
+import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/theme/palettes.dart';
 import 'package:niman/src/ui/todo_row_timing.dart';
 
 void main() {
@@ -173,6 +177,7 @@ void main() {
       bool withText = true,
       bool beside = true,
       bool showAll = true,
+      ThemeData? theme,
     }) async {
       picked = null;
       closed = false;
@@ -182,6 +187,7 @@ void main() {
       inTexts = {};
       await tester.pumpWidget(
         MaterialApp(
+          theme: theme,
           home: Builder(
             builder: (context) => ElevatedButton(
               onPressed: () async {
@@ -309,6 +315,47 @@ void main() {
       hitsFor('quote').complete(['Notes/Held.md']);
       await tester.pumpAndSettle();
       expect(find.byType(PaletteNoteLine), findsOne);
+    });
+
+    for (final brightness in Brightness.values) {
+      testWidgets('the row selected and the lines stand out of the panel, '
+          '${brightness.name}', (tester) async {
+        final theme = buildAppTheme(
+          const BuiltinAppTheme(AppPalette.niman),
+          brightness,
+        );
+        await openAll(tester, theme: theme);
+        await type(tester, 'quote');
+        Color? colorOf(String key) => tester
+            .widget<Material>(
+              find
+                  .descendant(
+                    of: find.byKey(Key(key)),
+                    matching: find.byType(Material),
+                  )
+                  .first,
+            )
+            .color;
+        final panel = colorOf('command-palette');
+        expect(colorOf('palette-item-0'), isNot(panel));
+        expect(theme.colorScheme.outlineVariant, isNot(panel));
+      });
+    }
+
+    testWidgets("a row is a thumb's target on touch", (tester) async {
+      await openAll(
+        tester,
+        theme: ThemeData(visualDensity: VisualDensity.standard),
+      );
+      await type(tester, 'quote');
+      for (final row in tester.widgetList<PaletteRow>(
+        find.byType(PaletteRow),
+      )) {
+        expect(
+          tester.getSize(find.byWidget(row)).height,
+          greaterThanOrEqualTo(thumbTarget),
+        );
+      }
     });
 
     testWidgets('a chip is a tap, and keeps the list to its group', (

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:niman/src/ui/palette/command_palette.dart';
 import 'package:niman/src/ui/palette/palette_reveal.dart';
+import 'package:niman/src/ui/palette/palette_surface.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Asks for one of [items], each shown as its label; null when given up.
@@ -109,32 +110,25 @@ final class _QuickPickState<T> extends State<_QuickPick<T>> {
               maxWidth: CommandPalette.width,
               maxHeight: 480,
             ),
-            child: Material(
-              elevation: 8,
-              borderRadius: BorderRadius.circular(10),
-              clipBehavior: Clip.antiAlias,
-              color: scheme.surfaceContainerHigh,
+            child: PaletteSurface(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  ColoredBox(
-                    color: scheme.surfaceContainerHighest,
-                    child: Focus(
-                      onKeyEvent: _onKey,
-                      child: TextField(
-                        key: const Key('quick-pick-field'),
-                        controller: _query,
-                        autofocus: true,
-                        onChanged: _filter,
-                        onSubmitted: (_) => _choose(),
-                        decoration: InputDecoration(
-                          hintText: widget.hint,
-                          prefixIcon: const Icon(Icons.search),
-                          border: InputBorder.none,
-                          contentPadding: const EdgeInsets.symmetric(
-                            vertical: 16,
-                          ),
+                  Focus(
+                    onKeyEvent: _onKey,
+                    child: TextField(
+                      key: const Key('quick-pick-field'),
+                      controller: _query,
+                      autofocus: true,
+                      onChanged: _filter,
+                      onSubmitted: (_) => _choose(),
+                      decoration: InputDecoration(
+                        hintText: widget.hint,
+                        prefixIcon: const Icon(Icons.search),
+                        border: InputBorder.none,
+                        contentPadding: const EdgeInsets.symmetric(
+                          vertical: 16,
                         ),
                       ),
                     ),

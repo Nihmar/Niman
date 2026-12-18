@@ -194,7 +194,7 @@ void main() {
       // The whole library: its folder is the library's own.
       expect(key('convert-what'), findsOneWidget);
       await dismiss(tester);
-    });
+    }, variant: _linux);
 
     testWidgets('Settings → Export converts the note on screen', (
       tester,

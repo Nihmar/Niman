@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/rail/rail_item.dart' show railTint;
 
 /// One row of the palette's list: highlighted while selected.
 final class PaletteRow extends StatelessWidget {
@@ -29,12 +31,12 @@ final class PaletteRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
     return Padding(
       key: anchor,
       padding: const EdgeInsets.symmetric(horizontal: 6),
       child: Material(
-        color: selected ? scheme.surfaceContainerHighest : Colors.transparent,
+        color: selected ? railTint(theme.colorScheme) : Colors.transparent,
         borderRadius: BorderRadius.circular(6),
         child: InkWell(
           borderRadius: BorderRadius.circular(6),
@@ -45,9 +47,18 @@ final class PaletteRow extends StatelessWidget {
             if (over) onHover();
           },
           onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-            child: child,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: thumbDense(theme) ? thumbTarget : 0,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                heightFactor: 1,
+                child: child,
+              ),
+            ),
           ),
         ),
       ),
