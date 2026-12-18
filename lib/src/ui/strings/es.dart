@@ -2022,6 +2022,12 @@ final class SpanishStrings extends Strings {
   String get todoAddContext => '@ Contexto';
   @override
   String get todoAddHashtag => '# Etiqueta';
+  @override
+  String get todoColumnProjects => 'Proyectos';
+  @override
+  String get todoColumnContexts => 'Contextos';
+  @override
+  String get todoColumnTags => 'Etiquetas';
 
   // Task reminders (T-TD-07).
   @override

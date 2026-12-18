@@ -21,9 +21,14 @@ import 'package:niman/src/ui/dock/history_dock_pane.dart';
 import 'package:niman/src/ui/dock/outline_dock_pane.dart';
 import 'package:niman/src/ui/dock/right_dock.dart';
 import 'package:niman/src/ui/history/note_version_screen.dart';
+import 'package:niman/src/ui/home/home_screen.dart';
+import 'package:niman/src/ui/journal/journal_browser.dart';
 import 'package:niman/src/ui/kinds/flashcards/deck_review_source.dart';
 import 'package:niman/src/ui/kinds/flashcards/review_run.dart';
 import 'package:niman/src/ui/kinds/flashcards/review_tab.dart';
+import 'package:niman/src/ui/rail/shell_rail.dart';
+import 'package:niman/src/ui/shell_navigation.dart';
+import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/ui/window_controller.dart';
 import 'package:niman/src/workspace/workspace.dart';
@@ -211,6 +216,115 @@ void main() {
     await settle(tester);
     expect(find.byKey(const Key('content-tab-todo')), findsOne);
     expect(find.byType(NoteVersionScreen), findsNothing);
+  });
+
+  // The dock belongs to the notes: a place over the window's one pane takes
+  // its room, and gives it back as it was.
+  group('under a place that covers the pane', () {
+    Future<void> press(WidgetTester tester, LogicalKeyboardKey key) async {
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.sendKeyEvent(key);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await settle(tester);
+    }
+
+    testWidgets('the dock gives up its room, and comes back as it was with '
+        'the notes', (tester) async {
+      await pumpAt(tester, const Size(1400, 900));
+      await tester.tap(find.byKey(const Key('dock-pane-history')));
+      await settle(tester);
+      final withDock = tester.getRect(find.byKey(const Key('panes-island')));
+
+      for (final place in ['home', 'todo', 'journal']) {
+        await tester.tap(find.byKey(Key('rail-$place')));
+        await settle(tester);
+        expect(dock, findsNothing, reason: place);
+        expect(
+          tester.getRect(find.byKey(const Key('panes-island'))).right,
+          greaterThan(withDock.right),
+          reason: '$place: the page takes the room the dock had',
+        );
+        expect(controller.workspace.dockOpen, isTrue, reason: 'kept');
+      }
+
+      await tester.tap(find.byKey(const Key('rail-files')));
+      await settle(tester);
+      expect(dock, findsOne);
+      expect(controller.workspace.dockPane, DockPane.history);
+      expect(tester.getRect(find.byKey(const Key('panes-island'))), withDock);
+    });
+
+    testWidgets('a split keeps its dock under a place', (tester) async {
+      await pumpAt(tester, const Size(2400, 900));
+      await tester.tapAt(
+        tester.getCenter(noteRow('beta.md')),
+        buttons: kSecondaryButton,
+      );
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('menu-open-beside')));
+      await settle(tester);
+      expect(find.byKey(const Key('pane-divider')), findsOne);
+
+      await tester.tap(find.byKey(const Key('rail-home')));
+      await settle(tester);
+      expect(dock, findsOne);
+    });
+
+    testWidgets(
+      'the calendar asked for from under a page is the Journal place, '
+      'not a dock pane nobody sees',
+      (tester) async {
+        await pumpAt(tester, const Size(1400, 900));
+        await tester.tap(find.byKey(const Key('rail-home')));
+        await settle(tester);
+        await press(tester, LogicalKeyboardKey.keyP);
+        await tester.enterText(
+          find.byKey(const Key('palette-field')),
+          AppStrings.journalShowCalendar,
+        );
+        await tester.pump(const Duration(milliseconds: 300));
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await settle(tester);
+
+        expect(find.byType(JournalBrowser), findsOne);
+        expect(
+          tester.widget<ShellRail>(find.byType(ShellRail)).current,
+          ShellTab.journal,
+        );
+        expect(controller.workspace.dockPane, isNot(DockPane.journal));
+      },
+    );
+
+    testWidgets('a command for the dock brings the notes back to it', (
+      tester,
+    ) async {
+      await pumpAt(tester, const Size(1400, 900));
+      await tester.tap(find.byKey(const Key('rail-home')));
+      await settle(tester);
+      expect(dock, findsNothing);
+
+      // Open, it stays so: the command shows it, not flips it shut.
+      await press(tester, LogicalKeyboardKey.keyB);
+      expect(find.byKey(const Key('rail-files')), findsOne);
+      expect(dock, findsOne);
+      expect(controller.workspace.dockOpen, isTrue);
+      expect(find.byType(HomeScreen), findsNothing);
+      expect(
+        tester.widget<ShellRail>(find.byType(ShellRail)).current,
+        ShellTab.files,
+      );
+
+      // Shut, the same command from under a place opens it.
+      await press(tester, LogicalKeyboardKey.keyB);
+      expect(dock, findsNothing);
+      await tester.tap(find.byKey(const Key('rail-home')));
+      await settle(tester);
+      await press(tester, LogicalKeyboardKey.keyB);
+      expect(dock, findsOne);
+      expect(controller.workspace.dockOpen, isTrue);
+    });
   });
 
   testWidgets('another note from the tree takes the pane from the compare '

@@ -2003,6 +2003,12 @@ final class AlbanianStrings extends Strings {
   String get todoAddContext => '@ Kontekst';
   @override
   String get todoAddHashtag => '# Etiketë';
+  @override
+  String get todoColumnProjects => 'Projekte';
+  @override
+  String get todoColumnContexts => 'Kontekste';
+  @override
+  String get todoColumnTags => 'Etiketa';
 
   // Task reminders (T-TD-07).
   @override

@@ -35,8 +35,9 @@ The Mac's menu bar holds the same commands, each with its key:
   its field (see [search](search.md))
 - `F4` / `Shift+F4` — the next / previous hit of the search sidebar,
   opening it in the pane (see [search](search.md))
-- `F9` — show or hide the sidebar, in the editor too; `Ctrl/⌘+B` does the
-  same where no editor has the focus (it is bold inside one)
+- `F9` — show or hide the sidebar — the column of the place on screen — in the
+  editor too; `Ctrl/⌘+B` does the same where no editor has the focus (it is
+  bold inside one). On Home, which has no column, it does nothing
 - `Ctrl/⌘+Shift+R` — reveal the note on screen in the tree, with the
   keyboard on it (see [organization](organization.md#the-tree))
 - `Ctrl/⌘+W` — close the note on screen (its tab)

@@ -2025,6 +2025,12 @@ final class SlovakStrings extends Strings {
   String get todoAddContext => '@ Kontext';
   @override
   String get todoAddHashtag => '# Značka';
+  @override
+  String get todoColumnProjects => 'Projekty';
+  @override
+  String get todoColumnContexts => 'Kontexty';
+  @override
+  String get todoColumnTags => 'Značky';
 
   // Task reminders (T-TD-07).
   @override

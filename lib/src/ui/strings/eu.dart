@@ -2015,6 +2015,12 @@ final class BasqueStrings extends Strings {
   String get todoAddContext => '@ Testuingurua';
   @override
   String get todoAddHashtag => '# Etiketa';
+  @override
+  String get todoColumnProjects => 'Proiektuak';
+  @override
+  String get todoColumnContexts => 'Testuinguruak';
+  @override
+  String get todoColumnTags => 'Etiketak';
 
   // Task reminders (T-TD-07).
   @override

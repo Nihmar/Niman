@@ -35,6 +35,7 @@ final class TodoPointerList extends StatefulWidget {
     required this.onRewrite,
     required this.onToggleSection,
     this.links,
+    this.scroll,
     super.key,
   });
 
@@ -66,6 +67,10 @@ final class TodoPointerList extends StatefulWidget {
   /// The links of the tasks, drawn as chips (#1152); null draws them dead.
   final TodoLinkHost? links;
 
+  /// The list's scroll position, when the tab keeps it (to start over from
+  /// the top); the list makes its own without one.
+  final ScrollController? scroll;
+
   @override
   State<TodoPointerList> createState() => _TodoPointerListState();
 }
@@ -94,7 +99,8 @@ final class _TodoPointerListState extends State<TodoPointerList> {
   late final FocusNode _listFocus = FocusNode(debugLabel: 'todo-list');
 
   /// The list's scroll position, to bring the selected row into view.
-  final ScrollController _scroll = ScrollController();
+  late final ScrollController _scroll = widget.scroll ?? _own;
+  final ScrollController _own = ScrollController();
 
   /// Brings an item into view (#909): the reveal policy, apart.
   late final TodoListReveal _reveal = TodoListReveal(
@@ -143,7 +149,7 @@ final class _TodoPointerListState extends State<TodoPointerList> {
 
   @override
   void dispose() {
-    _scroll.dispose();
+    _own.dispose();
     _listFocus.dispose();
     super.dispose();
   }

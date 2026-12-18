@@ -32,8 +32,8 @@ final class TabRowLead extends StatelessWidget {
   /// Whether the sidebar shows: its icon is filled then.
   final bool sidebarVisible;
 
-  /// Shows or hides the sidebar.
-  final VoidCallback onToggleSidebar;
+  /// Shows or hides the sidebar; null disables the button where it is.
+  final VoidCallback? onToggleSidebar;
 
   /// Shows the note before; null with none.
   final VoidCallback? onBack;

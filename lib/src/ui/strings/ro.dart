@@ -2057,6 +2057,12 @@ final class RomanianStrings extends Strings {
   String get todoAddContext => '@ Context';
   @override
   String get todoAddHashtag => '# Etichetă';
+  @override
+  String get todoColumnProjects => 'Proiecte';
+  @override
+  String get todoColumnContexts => 'Contexte';
+  @override
+  String get todoColumnTags => 'Etichete';
 
   // Task reminders (T-TD-07).
   @override

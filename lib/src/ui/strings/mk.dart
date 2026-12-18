@@ -2025,6 +2025,12 @@ final class MacedonianStrings extends Strings {
   String get todoAddContext => '@ Контекст';
   @override
   String get todoAddHashtag => '# Ознака';
+  @override
+  String get todoColumnProjects => 'Проекти';
+  @override
+  String get todoColumnContexts => 'Контексти';
+  @override
+  String get todoColumnTags => 'Ознаки';
 
   // Task reminders (T-TD-07).
   @override

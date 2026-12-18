@@ -1985,6 +1985,12 @@ final class DanishStrings extends Strings {
   String get todoAddContext => '@ Kontekst';
   @override
   String get todoAddHashtag => '# Tag';
+  @override
+  String get todoColumnProjects => 'Projekter';
+  @override
+  String get todoColumnContexts => 'Kontekster';
+  @override
+  String get todoColumnTags => 'Tags';
 
   // Task reminders (T-TD-07).
   @override

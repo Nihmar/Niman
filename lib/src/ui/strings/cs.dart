@@ -2016,6 +2016,12 @@ final class CzechStrings extends Strings {
   String get todoAddContext => '@ Kontext';
   @override
   String get todoAddHashtag => '# Štítek';
+  @override
+  String get todoColumnProjects => 'Projekty';
+  @override
+  String get todoColumnContexts => 'Kontexty';
+  @override
+  String get todoColumnTags => 'Štítky';
 
   // Task reminders (T-TD-07).
   @override

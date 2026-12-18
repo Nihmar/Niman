@@ -1990,6 +1990,12 @@ final class HungarianStrings extends Strings {
   String get todoAddContext => '@ Kontextus';
   @override
   String get todoAddHashtag => '# Címke';
+  @override
+  String get todoColumnProjects => 'Projektek';
+  @override
+  String get todoColumnContexts => 'Kontextusok';
+  @override
+  String get todoColumnTags => 'Címkék';
 
   // Task reminders (T-TD-07).
   @override

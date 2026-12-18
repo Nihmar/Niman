@@ -1985,6 +1985,12 @@ final class EstonianStrings extends Strings {
   String get todoAddContext => '@ Kontekst';
   @override
   String get todoAddHashtag => '# Sild';
+  @override
+  String get todoColumnProjects => 'Projektid';
+  @override
+  String get todoColumnContexts => 'Kontekstid';
+  @override
+  String get todoColumnTags => 'Sildid';
 
   // Task reminders (T-TD-07).
   @override

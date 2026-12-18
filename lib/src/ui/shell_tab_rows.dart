@@ -75,8 +75,9 @@ final class ShellTabRows {
   /// Whether the tree's island shows.
   final bool Function() sidebarVisible;
 
-  /// Shows or hides the tree's island.
-  final VoidCallback onToggleSidebar;
+  /// What shows or hides the left island, or null where the place on screen
+  /// has no column: the toggle stays, disabled.
+  final VoidCallback? Function() onToggleSidebar;
 
   /// The dock's button.
   final Widget Function() dockToggle;
@@ -126,7 +127,7 @@ final class ShellTabRows {
           if (index == 0)
             TabRowLead(
               sidebarVisible: sidebarVisible(),
-              onToggleSidebar: onToggleSidebar,
+              onToggleSidebar: onToggleSidebar(),
               arrows: constraints.maxWidth >= TabRowLead.arrowsRoom,
               onBack: history.backTarget == null
                   ? null

@@ -259,25 +259,30 @@ void main() {
     expect(tester.getRect(panes).left, greaterThan(gap));
   });
 
-  // #712: Todo is a content destination now, not an island of its own:
-  // it opens in the panes, and the tree and the dock stay where Files
-  // has them.
-  testWidgets('a content tab keeps the tree, the panes and the dock', (
-    tester,
-  ) async {
+  // #712: Todo is a content destination now, not an island of its own: it
+  // opens in the panes, with its own column in the left island. The dock
+  // belongs to the notes: it gives up its room while the page covers the
+  // pane, and has it again with the notes.
+  testWidgets('a content tab keeps the island and the panes, the dock gives '
+      'way', (tester) async {
     await pumpAt(tester, size);
     await tester.tap(find.byKey(const Key('rail-todo')));
     await settle(tester);
 
     expect(tree.hitTestable(), findsOne);
+    expect(find.byKey(const Key('todo-header')), findsOne);
     expect(panes.hitTestable(), findsOne);
-    expect(dock.hitTestable(), findsOne);
+    expect(dock.hitTestable(), findsNothing);
     expect(
       tester
           .widget<HiddenSlot>(find.byKey(const Key('content-pane-todo')))
           .hidden,
       isFalse,
     );
+
+    await tester.tap(find.byKey(const Key('rail-files')));
+    await settle(tester);
+    expect(dock.hitTestable(), findsOne);
     // A desktop's: a tablet lays the tree over a page (#1266).
   }, variant: desktopDensity);
 

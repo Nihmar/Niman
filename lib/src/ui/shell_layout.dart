@@ -61,13 +61,13 @@ final class ShellLayoutProps {
     required this.onLeaveSelection,
     required this.rail,
     required this.buildWideSlots,
-    this.wideBackAvailable = false,
+    this.wideBackAvailable = _never,
     this.onWideBack,
     this.noteTakesBack,
     this.tabTakesBack,
     this.onOpenPalette,
     this.buildTabs,
-    this.tabsStart = 0,
+    this.tabsStart = _zero,
     this.menu,
     this.zen = false,
     this.zenTitle = '',
@@ -76,6 +76,9 @@ final class ShellLayoutProps {
     this.zenPreviewVisible = false,
     this.onZenTogglePreview,
   });
+
+  static bool _never() => false;
+  static double _zero() => 0;
 
   /// The open library.
   final LibrarySession controller;
@@ -129,23 +132,25 @@ final class ShellLayoutProps {
   /// they leave; null for none.
   final Widget Function(Widget dragArea)? buildTabs;
 
-  /// Where the tabs start in the bar: the tree's right edge.
-  final double tabsStart;
+  /// Where the tabs start in the bar: the column's right edge.
+  final double Function() tabsStart;
 
   /// The app's menu in the title bar (#712), or null.
   final Widget? menu;
 
-  /// Whether the wide layout's tree pane shows (the rail always stays).
-  final bool sidebarVisible;
+  /// Whether the wide layout's column shows (the rail always stays).
+  final bool Function() sidebarVisible;
 
-  /// Shows/hides that tree pane.
-  final VoidCallback onToggleSidebar;
+  /// What shows or hides that column, or null where the place on screen has
+  /// none: the toggle stays, disabled.
+  final VoidCallback? Function() onToggleSidebar;
 
   /// Carries focus for the accelerators when nothing else wants it.
   final FocusNode shellFocus;
 
-  /// The current tab.
-  final ShellTab tab;
+  /// The current tab: what the rail marks, and what the wide layout's parts
+  /// that depend on the place are built again by.
+  final ValueListenable<ShellTab> tab;
 
   /// The destinations the rail shows, in order (#536).
   final List<ShellDestination> destinations;
@@ -187,7 +192,7 @@ final class ShellLayoutProps {
   /// the app — a book out of full screen, a pinned Home or Todo, the
   /// search sidebar, the open note, the grid's folder (#849). Without
   /// one Back leaves the app, as it does from the phone's start screen.
-  final bool wideBackAvailable;
+  final bool Function() wideBackAvailable;
 
   /// Takes that step.
   final VoidCallback? onWideBack;
@@ -382,23 +387,26 @@ final class WideShellLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     // A tablet is touch (#849): the system Back steps inside the app as the
     // phone's does, and the palette has its swipe, there being no key.
-    return ValueListenableBuilder<bool>(
-      valueListenable: props.selecting,
+    return ListenableBuilder(
+      listenable: Listenable.merge([props.selecting, props.tab]),
       // Back leaves the selection first (#1549), before anything else.
-      builder: (context, selecting, child) => PopScope(
-        canPop: !selecting && !props.wideBackAvailable,
-        onPopInvokedWithResult: (didPop, _) {
-          if (didPop) return;
-          if (selecting) {
-            props.onLeaveSelection();
-          } else if (props.tabTakesBack?.call() ?? false) {
-            return;
-          } else if (!(props.noteTakesBack?.call() ?? false)) {
-            props.onWideBack?.call();
-          }
-        },
-        child: child!,
-      ),
+      builder: (context, child) {
+        final selecting = props.selecting.value;
+        return PopScope(
+          canPop: !selecting && !props.wideBackAvailable(),
+          onPopInvokedWithResult: (didPop, _) {
+            if (didPop) return;
+            if (selecting) {
+              props.onLeaveSelection();
+            } else if (props.tabTakesBack?.call() ?? false) {
+              return;
+            } else if (!(props.noteTakesBack?.call() ?? false)) {
+              props.onWideBack?.call();
+            }
+          },
+          child: child!,
+        );
+      },
       child: _scaffold(context),
     );
   }
@@ -450,15 +458,20 @@ final class WideShellLayout extends StatelessWidget {
                   onTogglePreview: props.onZenTogglePreview,
                 )
               else if (props.window.customTitleBar)
-                AppTitleBar(
-                  title: props.windowTitle,
-                  sidebarVisible: props.sidebarVisible,
-                  onToggleSidebar: props.onToggleSidebar,
-                  rail: metrics,
-                  window: props.window,
-                  tabs: props.buildTabs,
-                  tabsStart: props.tabsStart,
-                  menu: props.menu,
+                // The toggle, the tabs' place and the chips follow the
+                // place: this and the rail are what a switch builds again.
+                ListenableBuilder(
+                  listenable: props.tab,
+                  builder: (context, _) => AppTitleBar(
+                    title: props.windowTitle,
+                    sidebarVisible: props.sidebarVisible(),
+                    onToggleSidebar: props.onToggleSidebar(),
+                    rail: metrics,
+                    window: props.window,
+                    tabs: props.buildTabs,
+                    tabsStart: props.tabsStart(),
+                    menu: props.menu,
+                  ),
                 ),
               Expanded(
                 child: Row(
@@ -466,13 +479,16 @@ final class WideShellLayout extends StatelessWidget {
                     if (!props.zen) ...[
                       TourTarget(
                         id: TourTargets.nav,
-                        child: ShellRail(
-                          destinations: props.destinations,
-                          current: props.tab,
-                          onDestinationSelected: props.onDestinationSelected,
-                          actions: props.rail,
-                          library: props.windowTitle,
-                          sync: props.controller.sync,
+                        child: ValueListenableBuilder<ShellTab>(
+                          valueListenable: props.tab,
+                          builder: (context, tab, _) => ShellRail(
+                            destinations: props.destinations,
+                            current: tab,
+                            onDestinationSelected: props.onDestinationSelected,
+                            actions: props.rail,
+                            library: props.windowTitle,
+                            sync: props.controller.sync,
+                          ),
                         ),
                       ),
                     ],

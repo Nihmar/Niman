@@ -1991,6 +1991,12 @@ final class NorwegianStrings extends Strings {
   String get todoAddContext => '@ Kontekst';
   @override
   String get todoAddHashtag => '# Tag';
+  @override
+  String get todoColumnProjects => 'Prosjekter';
+  @override
+  String get todoColumnContexts => 'Kontekster';
+  @override
+  String get todoColumnTags => 'Tagger';
 
   // Task reminders (T-TD-07).
   @override

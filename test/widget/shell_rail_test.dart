@@ -253,6 +253,10 @@ void main() {
     tester,
   ) async {
     await pumpWide(tester);
+    await controller.createNote(parentPath: '', name: 'alpha');
+    await settle(tester);
+    await tester.tap(noteRow('alpha.md'));
+    await settle(tester);
 
     await tester.tap(railDest('home'));
     await settle(tester);
@@ -262,17 +266,17 @@ void main() {
 
     expect(find.byType(HomeScreen), findsOne);
     expect(contentPane('home').hidden, isFalse);
-    expect(find.byKey(const Key('tree-island')), findsOne);
+    // Home is a page of its own, with no column: the island is not there.
+    expect(find.byKey(const Key('tree-island')), findsNothing);
     expect(find.byKey(const Key('panes-island')), findsOne);
     expect(find.byKey(const Key('content-tab-home')), findsOne);
     expect(railIndex(tester), ShellTab.home);
 
-    // A note opened under the content tab takes the pane back: the
-    // content hides, its chip stays.
-    await controller.createNote(parentPath: '', name: 'alpha');
+    // A note's tab takes the pane back: the content hides, its chip stays,
+    // and the column is there again.
+    await tester.tap(find.byKey(const Key('note-tab-0')));
     await settle(tester);
-    await tester.tap(noteRow('alpha.md'));
-    await settle(tester);
+    expect(find.byKey(const Key('tree-island')), findsOne);
     expect(contentPane('home').hidden, isTrue);
     expect(find.byType(NoteView), findsOne);
     expect(find.byKey(const Key('content-tab-home')), findsOne);
@@ -384,11 +388,13 @@ void main() {
     tester,
   ) async {
     await pumpWide(tester);
-    await tester.tap(railDest('home'));
-    await settle(tester);
     await controller.createNote(parentPath: '', name: 'alpha');
     await settle(tester);
     await tester.tap(noteRow('alpha.md'));
+    await settle(tester);
+    await tester.tap(railDest('home'));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('note-tab-0')));
     await settle(tester);
     // A control inside the note takes the focus, as the editor does when
     // it is typed in (the fake library has no file for the editor to
@@ -876,7 +882,8 @@ void main() {
     expect(column, findsOne);
     expect(find.byType(SearchScreen), findsOne);
 
-    // A place that is not of the column leaves it as it is.
+    // A place with a column of its own shows it as the choice was left:
+    // hidden here, so hidden there.
     await tester.tap(railDest('search'));
     await settle(tester);
     expect(column, findsNothing);
@@ -890,8 +897,6 @@ void main() {
   ) async {
     await pumpWide(tester);
     await controller.createNote(parentPath: '', name: 'alpha');
-    await settle(tester);
-    await tester.tap(railDest('home'));
     await settle(tester);
     await tester.tap(noteRow('alpha.md'));
     await settle(tester);

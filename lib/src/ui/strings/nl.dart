@@ -2032,6 +2032,12 @@ final class DutchStrings extends Strings {
   String get todoAddContext => '@ Context';
   @override
   String get todoAddHashtag => '# Tag';
+  @override
+  String get todoColumnProjects => 'Projecten';
+  @override
+  String get todoColumnContexts => 'Contexten';
+  @override
+  String get todoColumnTags => 'Tags';
 
   // Task reminders (T-TD-07).
   @override

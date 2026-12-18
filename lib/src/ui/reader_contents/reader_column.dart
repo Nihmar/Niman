@@ -168,6 +168,13 @@ final class ReaderColumn extends ChangeNotifier {
       ..ensureVisualUpdate();
   }
 
+  /// What [enabled] answers may have changed: a place came over the pane or
+  /// went. The shell hears of it only where a reader's panel could change
+  /// with it; with no reader open there is nothing to tell.
+  void enabledChanged() {
+    if (_claims.isNotEmpty) changedLater();
+  }
+
   @override
   void dispose() {
     _disposed = true;

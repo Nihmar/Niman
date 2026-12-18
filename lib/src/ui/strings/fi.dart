@@ -2013,6 +2013,12 @@ final class FinnishStrings extends Strings {
   String get todoAddContext => '@ Konteksti';
   @override
   String get todoAddHashtag => '# Tunniste';
+  @override
+  String get todoColumnProjects => 'Projektit';
+  @override
+  String get todoColumnContexts => 'Kontekstit';
+  @override
+  String get todoColumnTags => 'Tunnisteet';
 
   // Task reminders (T-TD-07).
   @override

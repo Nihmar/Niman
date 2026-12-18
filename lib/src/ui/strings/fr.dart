@@ -2059,6 +2059,12 @@ final class FrenchStrings extends Strings {
   String get todoAddContext => '@ Contexte';
   @override
   String get todoAddHashtag => '# Étiquette';
+  @override
+  String get todoColumnProjects => 'Projets';
+  @override
+  String get todoColumnContexts => 'Contextes';
+  @override
+  String get todoColumnTags => 'Étiquettes';
 
   // Task reminders (T-TD-07).
   @override

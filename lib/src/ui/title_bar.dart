@@ -60,8 +60,9 @@ final class AppTitleBar extends StatelessWidget {
   /// Whether the tree pane is showing (drives the button and its tooltip).
   final bool sidebarVisible;
 
-  /// Shows/hides the tree pane (the rail stays).
-  final VoidCallback onToggleSidebar;
+  /// Shows/hides the tree pane (the rail stays); null where the place has
+  /// no column: the button stays, disabled.
+  final VoidCallback? onToggleSidebar;
 
   /// The window seam the buttons act through.
   final WindowController window;

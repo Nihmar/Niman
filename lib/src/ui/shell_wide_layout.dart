@@ -7,6 +7,7 @@ import 'package:niman/src/ui/dock/right_dock.dart';
 import 'package:niman/src/ui/hidden_slot.dart';
 import 'package:niman/src/ui/island.dart';
 import 'package:niman/src/ui/kinds/flashcards/review_tab.dart';
+import 'package:niman/src/ui/place_column.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/rail/rail_metrics.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
@@ -135,6 +136,9 @@ final class ShellWideLayout {
       },
     );
     immersive.fullScreen.addListener(dock.column.changedLater);
+    // A place that covers the pane takes the column from a reader's panel,
+    // and gives it back.
+    nav.tabListenable.addListener(dock.column.enabledChanged);
   }
 
   /// The wide layout's tab slots: the tree + detail split for Files (and
@@ -150,7 +154,7 @@ final class ShellWideLayout {
   List<Widget> slots(LibrarySession controller) {
     return [
       _slot(
-        visible: filesSlotVisible,
+        visible: () => filesSlotVisible,
         child: wideBody().build(context(), controller),
       ),
       // One slot per remaining tab, in tab order so a slot's identity
@@ -167,14 +171,14 @@ final class ShellWideLayout {
             // window (#712): they live in a pane, not in a slot of their own.
             !(wide() && contentTabs.contains(tab)))
           _slot(
-            visible: nav.tab == tab,
+            visible: () => nav.tab == tab,
             retainLayout: tab == ShellTab.search,
             child: _islandSlot(bodies.bodyFor(tab, controller)),
           ),
       // The quick-note chooser: empty while its note is open in the slot
       // above, the choose/create screen otherwise.
       _slot(
-        visible: nav.tab == ShellTab.quickNote && quickNote.choosing,
+        visible: () => nav.tab == ShellTab.quickNote && quickNote.choosing,
         child: _islandSlot(bodies.bodyFor(ShellTab.quickNote, controller)),
       ),
     ];
@@ -215,23 +219,31 @@ final class ShellWideLayout {
   /// One kept-alive wide-layout slot. Hidden slots skip layout, paint and
   /// tickers (see [TabBodyStack], [HiddenSlot]); [retainLayout] keeps an
   /// expensive one laid out, so showing it is paint-only.
+  ///
+  /// [visible] is asked again when the place changes, and only the slot's own
+  /// wrapper is built again: [child] is the instance the shell made, so its
+  /// subtree is skipped.
   Widget _slot({
-    required bool visible,
+    required bool Function() visible,
     required Widget child,
     bool retainLayout = false,
-  }) {
-    final slot = TickerMode(enabled: visible, child: child);
-    if (retainLayout) {
-      return Visibility(
-        visible: visible,
-        maintainState: true,
-        maintainAnimation: true,
-        maintainSize: true,
-        child: ExcludeFocus(excluding: !visible, child: slot),
-      );
-    }
-    return HiddenSlot(hidden: !visible, child: slot);
-  }
+  }) => ListenableBuilder(
+    listenable: nav.tabListenable,
+    builder: (context, _) {
+      final shown = visible();
+      final slot = TickerMode(enabled: shown, child: child);
+      if (retainLayout) {
+        return Visibility(
+          visible: shown,
+          maintainState: true,
+          maintainAnimation: true,
+          maintainSize: true,
+          child: ExcludeFocus(excluding: !shown, child: slot),
+        );
+      }
+      return HiddenSlot(hidden: !shown, child: slot);
+    },
+  );
 
   /// The tabs in the title bar (#23), with the unsaved dot of every note
   /// whose editor holds edits the disk does not have yet.
@@ -261,19 +273,28 @@ final class ShellWideLayout {
     destinations: nav.destinationCount,
   );
 
+  /// The place's column: which list the left island holds for the place on
+  /// screen, null for a place with none. The island, the toggle, the rail's
+  /// active-place rule and the tabs' start all read this.
+  PlaceColumn? get column => wide() ? placeColumnOf(nav.tab) : null;
+
   /// Where the tabs start in the title bar: the panes' island's left
-  /// edge, past the base and the tree's island when it stands beside them.
+  /// edge, past the base and the column's island when it stands beside them.
+  /// A page with no column takes the island's room but leaves the notes'
+  /// tabs where they are: they are the way back to the notes.
   double get tabsStart =>
       railMetrics.panelStart +
-      (treeShape == TreeShape.beside && selection.sidebarVisible
+      ((column != null || tabs.pageCoversNotes) &&
+              treeShape == TreeShape.beside &&
+              selection.sidebarVisible
           ? settings.editor.treeWidth + ResizeDivider.width
           : 0);
 
-  /// Where the tree's island stands (#1266): beside the panes, or over
+  /// Where the left island stands (#1266): beside the panes, or over
   /// them on a tablet whose panes would be too narrow beside it, that
-  /// shows Home or Todo, or whose note is being written in. The dock
-  /// is not counted: where the tree leaves it no room, it lies over the
-  /// note by its own rule.
+  /// shows Home, Todo or the Journal — pages that want the width — or whose
+  /// note is being written in. The dock is not counted: where the island
+  /// leaves it no room, it lies over the note by its own rule.
   TreeShape get treeShape {
     final theme = Theme.of(context());
     final size = MediaQuery.sizeOf(context());
@@ -291,47 +312,58 @@ final class ShellWideLayout {
     );
   }
 
-  /// Whether the tree shows, beside the panes or over them.
-  bool get treeShown => treeShape == TreeShape.beside
-      ? selection.sidebarVisible
-      : selection.treeOver;
+  /// Whether the column shows, beside the panes or over them. A place
+  /// without a column has none, whatever was chosen for the others.
+  bool get treeShown =>
+      column != null &&
+      (treeShape == TreeShape.beside
+          ? selection.sidebarVisible
+          : selection.treeOver);
 
-  /// The sidebar's toggle: the docked tree's, or the one over the panes.
-  void toggleTree() => treeShape == TreeShape.beside
-      ? selection.toggleSidebar()
-      : selection.toggleTreeOver();
+  /// The sidebar's toggle: the docked column's, or the one over the panes.
+  /// It does nothing where the place has no column — the controls show it
+  /// disabled — and the choice made for the others is kept.
+  void toggleTree() {
+    if (column == null) return;
+    if (treeShape == TreeShape.beside) {
+      selection.toggleSidebar();
+    } else {
+      selection.toggleTreeOver();
+    }
+  }
+
+  /// Whether the notes' tree is on screen, to be renamed in: the place on
+  /// screen has the notes' column, and it shows.
+  bool get notesTreeShown =>
+      column == PlaceColumn.notes && treeShown && filesSlotVisible;
+
+  /// What the toggle runs, or null where the place has no column: the
+  /// controls show it disabled, in its place.
+  VoidCallback? get sidebarToggle => column == null ? null : toggleTree;
 
   /// The tree's place, whether it shows, and how the one over the panes
   /// closes: what the wide body draws it by.
   ({TreeShape shape, bool shown, VoidCallback close}) get tree =>
       (shape: treeShape, shown: treeShown, close: selection.closeTreeOver);
 
-  /// The places whose list is the left column: the tree, the search and the
-  /// decks.
-  static const Set<ShellTab> _columnTabs = {
-    ShellTab.files,
-    ShellTab.search,
-    ShellTab.study,
-  };
-
-  /// A destination picked in the rail: the place whose list is the left
-  /// column shows it, and the active one shows or hides it, as the title
-  /// bar's toggle does. Where the tree lies over the panes, a place
-  /// of the column opens it and any other destination closes it.
+  /// A destination picked in the rail: the active place with a column shows
+  /// or hides it, as the title bar's toggle does. A place with a column
+  /// shows it as the user left it — Home between them takes none and keeps
+  /// the choice — except Search and the decks, which are their column.
+  /// Where the column lies over the panes, a place that is its column opens
+  /// it and any other destination — a page, with a column or not — closes it.
   void destinationSelected(ShellTab tab) {
-    final ofColumn = _columnTabs.contains(tab);
+    final ofColumn = placeColumnOf(tab) != null;
     // Only the column moves: the tabs would close the note, as the phone's
     // bar does.
     if (wide() && ofColumn && nav.tab == tab) return toggleTree();
     tabs.destinationSelected(tab);
     if (!wide()) return;
-    final over = treeShape == TreeShape.over;
-    if (!ofColumn) {
-      if (over) selection.closeTreeOver();
-    } else if (over) {
+    if (treeShape != TreeShape.over) return;
+    if (opensItsColumn(tab)) {
       selection.openTreeOver();
     } else {
-      selection.showSidebar();
+      selection.closeTreeOver();
     }
   }
 

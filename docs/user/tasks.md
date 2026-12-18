@@ -44,6 +44,29 @@ desktop they are a toolbar over the list — **Filter** (`Filter · 2` with
 two filters on) and **Sort** as pills, then **Add task** and help — or
 four icons in a pane too narrow for the pills.
 
+## The Todo column
+
+On a wide window the Todo place has its own column in the left island,
+headed **Todo**: the five due ranges — **All dates** (the open tasks),
+**Overdue**, **Today**, **Next 7 days** and **No date** — then, each only when
+there is one, the **Projects**, **Contexts** and **Tags** of the open tasks,
+one row each, named without its `+`, `@` or `#`, in alphabetical order. Each
+row has the number of open tasks it opens at its right; a zero shows none. The
+counts follow the tasks as they are ticked, added and edited, and are the
+list's own: a row opens exactly the tasks its count says.
+
+A row sets the list's filter and starts the list from its top: a due range
+clears the tokens, a project, context or tag is the only token selected, at
+every date; the sort is left as it is. The selected row is the one the filter
+is exactly: with the toolbar's Filter on a combination no row is — a range with
+a project, two projects — none is selected. The list keeps its toolbar, its
+filter strip and its quick-add field. The column is there before the files are
+read, its counts and groups arriving without moving a row; a project or tag an
+edit adds or takes away does not scroll it. Pressing **Todo** on the rail again,
+or `F9`, hides it ([platforms](platforms.md#destinations)). A phone has the
+Filter sheet instead, and a tablet's column lies over the page, closing as a
+row is picked.
+
 ## Line anatomy
 
 - `x ` marks completion; `(A)`…`(Z)` is priority; dates are

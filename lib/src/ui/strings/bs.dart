@@ -2050,6 +2050,12 @@ final class BosnianStrings extends Strings {
   String get todoAddContext => '@ Kontekst';
   @override
   String get todoAddHashtag => '# Oznaka';
+  @override
+  String get todoColumnProjects => 'Projekti';
+  @override
+  String get todoColumnContexts => 'Konteksti';
+  @override
+  String get todoColumnTags => 'Oznake';
 
   // Task reminders (T-TD-07).
   @override

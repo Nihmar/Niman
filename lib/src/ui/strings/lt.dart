@@ -2029,6 +2029,12 @@ final class LithuanianStrings extends Strings {
   String get todoAddContext => '@ Kontekstas';
   @override
   String get todoAddHashtag => '# Žyma';
+  @override
+  String get todoColumnProjects => 'Projektai';
+  @override
+  String get todoColumnContexts => 'Kontekstai';
+  @override
+  String get todoColumnTags => 'Žymos';
 
   // Task reminders (T-TD-07).
   @override

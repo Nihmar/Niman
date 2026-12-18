@@ -125,7 +125,7 @@ final class TodoFilter {
 Set<String> snapshotTokens(TodoSnapshot snapshot) {
   return <String>{
     for (final entry in [...snapshot.todo, ...snapshot.done])
-      ..._taskTokens(entry.task),
+      ...taskTokens(entry.task),
   };
 }
 
@@ -157,7 +157,7 @@ List<({String token, int count})> tokenCountsFor(
     if (!probe.matches(task, today)) {
       continue;
     }
-    for (final token in _taskTokens(task)) {
+    for (final token in taskTokens(task)) {
       counts[token] = (counts[token] ?? 0) + 1;
     }
   }
@@ -172,7 +172,7 @@ List<({String token, int count})> tokenCountsFor(
 }
 
 /// All token refs of [task] (deduped per task for counting).
-Set<String> _taskTokens(TodoTask task) {
+Set<String> taskTokens(TodoTask task) {
   return <String>{
     for (final value in task.projects) '+$value',
     for (final value in task.contexts) '@$value',

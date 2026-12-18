@@ -2014,6 +2014,12 @@ final class BulgarianStrings extends Strings {
   String get todoAddContext => '@ Контекст';
   @override
   String get todoAddHashtag => '# Етикет';
+  @override
+  String get todoColumnProjects => 'Проекти';
+  @override
+  String get todoColumnContexts => 'Контексти';
+  @override
+  String get todoColumnTags => 'Етикети';
 
   // Task reminders (T-TD-07).
   @override

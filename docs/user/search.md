@@ -5,8 +5,8 @@ Full-text search across titles, aliases, headings, tags and text, with filters o
 Search is one of the [Features](features.md). Switched off, there is no search screen or command; the index is still kept, so switching it on again is instant. The PDFs and books are not read either while it is off.
 
 On a wide window Search is a **sidebar view** beside the note: picking it
-shows the field and the results in the left island, with the tree, the
-panes and the dock where they were, and opening a result keeps the
+shows the field and the results in the left island in place of the tree,
+with the panes and the dock where they were, and opening a result keeps the
 results on screen while the note takes the pane (#712). The result you
 opened stays highlighted in the list, and `F4` / `Shift+F4` step to the
 next / previous one from wherever the keyboard is, wrapping at either

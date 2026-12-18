@@ -2018,6 +2018,12 @@ final class IcelandicStrings extends Strings {
   String get todoAddContext => '@ Aðstæður';
   @override
   String get todoAddHashtag => '# Merki';
+  @override
+  String get todoColumnProjects => 'Verkefni';
+  @override
+  String get todoColumnContexts => 'Aðstæður';
+  @override
+  String get todoColumnTags => 'Merki';
 
   // Task reminders (T-TD-07).
   @override

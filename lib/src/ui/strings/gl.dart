@@ -2010,6 +2010,12 @@ final class GalicianStrings extends Strings {
   String get todoAddContext => '@ Contexto';
   @override
   String get todoAddHashtag => '# Etiqueta';
+  @override
+  String get todoColumnProjects => 'Proxectos';
+  @override
+  String get todoColumnContexts => 'Contextos';
+  @override
+  String get todoColumnTags => 'Etiquetas';
 
   // Task reminders (T-TD-07).
   @override

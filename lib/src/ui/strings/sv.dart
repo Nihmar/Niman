@@ -2013,6 +2013,12 @@ final class SwedishStrings extends Strings {
   String get todoAddContext => '@ Kontext';
   @override
   String get todoAddHashtag => '# Tagg';
+  @override
+  String get todoColumnProjects => 'Projekt';
+  @override
+  String get todoColumnContexts => 'Kontexter';
+  @override
+  String get todoColumnTags => 'Taggar';
 
   // Task reminders (T-TD-07).
   @override

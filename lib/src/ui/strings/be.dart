@@ -2048,6 +2048,12 @@ final class BelarusianStrings extends Strings {
   String get todoAddContext => '@ Кантэкст';
   @override
   String get todoAddHashtag => '# Метка';
+  @override
+  String get todoColumnProjects => 'Праекты';
+  @override
+  String get todoColumnContexts => 'Кантэксты';
+  @override
+  String get todoColumnTags => 'Метки';
 
   // Task reminders (T-TD-07).
   @override

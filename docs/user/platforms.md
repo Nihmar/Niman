@@ -686,42 +686,64 @@ title bar's toggle move with that width — nothing else on screen shifts. The
 **New** is filled with the accent.
 
 On a tablet held upright, or in landscape where the tree beside the note
-would leave the note less than 360 dp, the tree **lies over the note**
-instead (#1266):
-closed until the sidebar's toggle, **Notes**, **Search** or **Study**
-opens it from the rail's edge, a scrim over the rest; pressing the one that
-is already active opens or closes it. A tap outside it
-closes it, and so do a note opened from it and Back; the search in it
-keeps its query while it is closed. Turned back to landscape, the tree is
-beside the note again if it was there. Writing is the note and the
-keyboard: while the keyboard is up in a note, the tree steps aside the
-same way, and comes back when the keyboard goes — typing in the tree's
-own search leaves it where it is. A desktop's tree is always beside the
-note.
+would leave the note less than 360 dp, the left column **lies over the
+note** instead (#1266), whichever place's it is — the notes' tree, the
+search, the decks, the task views: closed until the sidebar's toggle, or
+**Notes**, **Search** or **Study** on the rail, opens it from the rail's
+edge, a scrim over the rest; pressing the one that is already active opens or
+closes it. A tap outside it closes it, and so do a note opened from it, a row
+picked in the task views, and Back; the search in it keeps its query while it
+is closed. Turned back to landscape, the column is beside the note again if
+it was there. Writing is the note and the keyboard: while the keyboard is up
+in a note, the column steps aside the same way, and comes back when the
+keyboard goes — typing in the tree's own search leaves it where it is. A
+desktop's column is always beside the note.
 
 ## Destinations
 
 On a wide window (the desktops and an Android tablet; a phone is never
 one, [turned or not](#window-size)) the rail's destinations are not all
 the same shape.
-Notes, Search, the tag tree and Study are sidebar views: they swap what the left
-panel shows and leave the open notes, the panes and the right panel where
-they are. Home, Todo and the Journal are content destinations: they open as a pinned
-tab in the focused pane — the chip at the far end of its tab row, so
-opening or closing it moves no note tab — and the tree stays beside them,
-so a note is one click away while the list or the grid is up. On a tablet
-they are pages that want the width (#1266): the tree steps aside while one
-shows, the sidebar's toggle lays it over the page, and a note opened from
-it takes the pane back with the tree beside it again. Closing the
-tab (its ✕) leaves the notes.
-**Notes**, **Search** and **Study** also own the left column: pressing the
-one that is active shows or hides the column, as the sidebar's toggle does
-(`F9`), and pressing another place of the column while it is hidden shows it.
-Hiding the column mounts nothing again: the tree keeps its scroll, its open
-folders and the search its query, and the notes stay as they were. One of them on screen when a window grows
-from narrow to wide becomes that pinned tab. A phone keeps its
-one-screen-per-destination model, and the Search sidebar's tag tree is
-the two-level list there ([settings](settings.md#navigation)).
+Every place has the left column that suits it, in the one island beside the
+panes: **Notes** the tree (or the grid), **Search** the search with its tag
+tree, **Study** the decks, **Todo** the task views — **All dates**, **Overdue**,
+**Today**, **Next 7 days** and **No date**, then the projects, contexts and
+tags of the open tasks, each with how many it opens ([tasks](tasks.md#the-todo-column)).
+The **Journal** has no column of its own yet and keeps the notes' tree beside
+its calendar. **Home** has none: its page takes the island's width, and the
+sidebar's toggle (and `F9`) stays where it is, disabled. A place's column is
+built on its first visit and kept, hidden, behind the others: the tree keeps
+its scroll and its open folders, the search its query, the task views their
+place. The width and the divider are one for all of them.
+
+Notes, Search, Study and the tag tree swap what the left column shows and
+leave the open notes, the panes and the right panel where they are. Home, Todo
+and the Journal are content destinations: they open as a pinned tab in the
+focused pane — the chip at the far end of its tab row, so opening or closing
+it moves no note tab. Every one opened stays mounted behind the notes, its
+filter, its scroll and its place kept, and going from one to another builds
+none of them, nor the notes, again; the chip's ✕ lets its page go.
+
+The sidebar's choice — column shown or hidden — is one, kept across places: hide
+it on Notes and it is hidden on Todo, and Home, which has none, does not change
+it. Pressing the place that is active shows or hides its column, as the toggle
+does (`F9`); pressing **Search** or **Study** shows theirs, which is the
+place. Hiding the column mounts nothing again: the notes stay as they were.
+
+The right panel (outline, links, history…) belongs to the open note: while a
+content destination covers the window's one pane the panel gives its room to the
+page, and comes back as it was with the notes. With the window split the
+other pane still has its notes, and the panel stays. A command for the panel
+meanwhile — `Ctrl+Shift+B`, an outline or links button, the status row's
+counts — brings the notes back first, and then does what it says.
+
+On a tablet Home, Todo and the Journal are pages that want the width (#1266):
+the column steps aside while one shows, the sidebar's toggle lays it over the
+page, and a note opened from the tree takes the pane back with the tree beside
+it again. One of them on screen when a window grows from narrow to wide
+becomes that pinned tab. A phone keeps its one-screen-per-destination model,
+and the Search sidebar's tag tree is the two-level list there
+([settings](settings.md#navigation)).
 A flashcard review opens as a tab of its own beside its deck on a wide
 window and full screen on a phone ([flashcards](flashcards.md#studying)).
 [Books](shelf.md) is a destination that takes the window's whole island,

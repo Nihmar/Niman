@@ -1828,6 +1828,12 @@ final class JapaneseStrings extends Strings {
   String get todoAddContext => '@ コンテキスト';
   @override
   String get todoAddHashtag => '# タグ';
+  @override
+  String get todoColumnProjects => 'プロジェクト';
+  @override
+  String get todoColumnContexts => 'コンテキスト';
+  @override
+  String get todoColumnTags => 'タグ';
 
   // Task reminders (T-TD-07).
   @override

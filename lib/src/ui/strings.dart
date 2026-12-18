@@ -1127,6 +1127,9 @@ final class AppStrings {
   // The "N open" / "N done" count (T-TDM-03).
   static String get todoEmptyOpen => _s.todoEmptyOpen;
   static String get todoEmptyFiltered => _s.todoEmptyFiltered;
+  static String get todoColumnProjects => _s.todoColumnProjects;
+  static String get todoColumnContexts => _s.todoColumnContexts;
+  static String get todoColumnTags => _s.todoColumnTags;
   static String get todoTitle => _s.todoTitle;
   static String get todoAddTooltip => _s.todoAddTooltip;
 

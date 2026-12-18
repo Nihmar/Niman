@@ -83,8 +83,9 @@ its handle to move it, flip its switch to hide it. The same entries mean
 different things on a wide window: Notes, Search (and the tag tree behind
 it) and [Study](flashcards.md#study-the-decks) are **sidebar views** — they swap what the left panel shows while the
 open notes and the right panel stay — and Home, Todo and the Journal are **content
-destinations**, opening as a tab in the focused pane with the tree still
-beside them ([platforms](platforms.md#destinations)). Settings cannot be
+destinations**, opening as a tab in the focused pane; each has the left column
+that suits it — Todo its task views, the Journal the tree for now, Home none —
+([platforms](platforms.md#destinations)). Settings cannot be
 hidden (it shows a lock), but it can be moved; the rail keeps it at its
 foot, under the trash, either way, and the library, **New** and the trash
 are on the rail whatever the list says. At least one destination

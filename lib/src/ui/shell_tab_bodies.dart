@@ -47,6 +47,7 @@ import 'package:niman/src/ui/shell_template_flow.dart';
 import 'package:niman/src/ui/shell_tree_menus.dart';
 import 'package:niman/src/ui/shell_windows.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
+import 'package:niman/src/ui/todo_column/todo_column.dart';
 import 'package:niman/src/ui/todo_tab.dart';
 import 'package:niman/src/ui/trash.dart';
 import 'package:niman/src/ui/tree_sort_toggle.dart';
@@ -494,6 +495,18 @@ final class ShellTabBodies {
     openTrash: (session) => unawaited(openTrash(context(), session)),
     context: context,
     mounted: mounted,
+  );
+
+  /// The Todo place's column: its due ranges and its tokens, setting the
+  /// list's filter; [onPicked] hears a row pressed.
+  Widget todoColumn({
+    required double headerHeight,
+    required VoidCallback onPicked,
+  }) => TodoColumn(
+    controller: tasks.todo,
+    view: tasks.view,
+    headerHeight: headerHeight,
+    onPicked: onPicked,
   );
 
   /// The notes column's tools, at the right of its header: the list/grid

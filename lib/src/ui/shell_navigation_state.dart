@@ -116,10 +116,11 @@ final class ShellNavigationState {
   /// Query, results, and scroll therefore survive a switch, by choice.
   final Set<ShellTab> visited = <ShellTab>{ShellTab.files};
 
-  /// Makes [tab] the one on screen, and mounts its body.
+  /// Makes [tab] the one on screen, and mounts its body. Mounted first: what
+  /// listens to the tab finds the body there when it is told.
   void visit(ShellTab tab) {
-    this.tab = tab;
     visited.add(tab);
+    this.tab = tab;
   }
 
   /// The tab active when the full-screen note opened (back returns there).
@@ -134,15 +135,24 @@ final class ShellNavigationState {
   /// Which pane holds [contentTab]: the focused one when it opened.
   int contentPane = 0;
 
-  /// Shows [tab] pinned in [pane] (#712).
+  /// The content places whose page is mounted in [contentPane]'s pane: each
+  /// stays, hidden, once opened, so its scroll and its state are there when
+  /// the place comes back; its chip's close lets it go.
+  final Set<ShellTab> pages = <ShellTab>{};
+
+  /// Shows [tab] pinned in [pane] (#712). The pane and the pinned tab are set
+  /// before the tab, which is what the layout listens to.
   void pin(ShellTab tab, int pane) {
-    visit(tab);
     contentTab = tab;
     contentPane = pane;
+    pages.add(tab);
+    visit(tab);
   }
 
-  /// Closes the pinned content tab (#712): the tree keeps the rail.
+  /// Closes the pinned content tab (#712): the page goes with its chip, the
+  /// tree keeps the rail.
   void closeContent() {
+    if (contentTab case final closed?) pages.remove(closed);
     contentTab = null;
     if (contentTabs.contains(tab)) tab = ShellTab.files;
   }

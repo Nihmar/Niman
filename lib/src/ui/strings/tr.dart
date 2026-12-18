@@ -1958,6 +1958,12 @@ final class TurkishStrings extends Strings {
   String get todoAddContext => '@ Bağlam';
   @override
   String get todoAddHashtag => '# Etiket';
+  @override
+  String get todoColumnProjects => 'Projeler';
+  @override
+  String get todoColumnContexts => 'Bağlamlar';
+  @override
+  String get todoColumnTags => 'Etiketler';
 
   // Task reminders (T-TD-07).
   @override

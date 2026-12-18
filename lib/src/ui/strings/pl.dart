@@ -2068,6 +2068,12 @@ final class PolishStrings extends Strings {
   String get todoAddContext => '@ Kontekst';
   @override
   String get todoAddHashtag => '# Tag';
+  @override
+  String get todoColumnProjects => 'Projekty';
+  @override
+  String get todoColumnContexts => 'Konteksty';
+  @override
+  String get todoColumnTags => 'Tagi';
 
   // Task reminders (T-TD-07).
   @override

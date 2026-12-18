@@ -1,4 +1,4 @@
-// A line over the notes column names the place and carries the view
+// A line over a place's column names the place and carries the view
 // pair and the sort control at its right — what is left of the footer the
 // column had, New, the sync and the trash being on the rail. It is as tall as
 // the panes' tab row beside it (#1134), so the rules under them line up.
@@ -8,9 +8,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
+import 'package:niman/src/ui/column_header.dart';
 import 'package:niman/src/ui/note_tab_bar.dart';
 import 'package:niman/src/ui/strings.dart';
-import 'package:niman/src/ui/tree_column_header.dart';
 import 'package:niman/src/ui/window_controller.dart';
 
 import '../fakes/fake_library_session.dart';
@@ -94,7 +94,8 @@ void main() {
               children: [
                 SizedBox(
                   width: 160,
-                  child: TreeColumnHeader(
+                  child: ColumnHeader(
+                    name: 'tree',
                     title: 'A place with a long name',
                     height: 56,
                     tools: SizedBox(width: 96, height: 40),

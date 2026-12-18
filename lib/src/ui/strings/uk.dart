@@ -2052,6 +2052,12 @@ final class UkrainianStrings extends Strings {
   String get todoAddContext => '@ Контекст';
   @override
   String get todoAddHashtag => '# Мітка';
+  @override
+  String get todoColumnProjects => 'Проєкти';
+  @override
+  String get todoColumnContexts => 'Контексти';
+  @override
+  String get todoColumnTags => 'Мітки';
 
   // Task reminders (T-TD-07).
   @override

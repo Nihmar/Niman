@@ -2011,6 +2011,12 @@ final class PortugueseStrings extends Strings {
   String get todoAddContext => '@ Contexto';
   @override
   String get todoAddHashtag => '# Tag';
+  @override
+  String get todoColumnProjects => 'Projetos';
+  @override
+  String get todoColumnContexts => 'Contextos';
+  @override
+  String get todoColumnTags => 'Tags';
 
   // Task reminders (T-TD-07).
   @override

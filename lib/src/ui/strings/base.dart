@@ -1159,6 +1159,9 @@ abstract base class Strings {
   String get todoAddProject;
   String get todoAddContext;
   String get todoAddHashtag;
+  String get todoColumnProjects;
+  String get todoColumnContexts;
+  String get todoColumnTags;
 
   // Task reminders (T-TD-07).
   String get todoReminderChannel;

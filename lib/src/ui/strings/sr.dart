@@ -2048,6 +2048,12 @@ final class SerbianStrings extends Strings {
   String get todoAddContext => '@ Контекст';
   @override
   String get todoAddHashtag => '# Ознака';
+  @override
+  String get todoColumnProjects => 'Пројекти';
+  @override
+  String get todoColumnContexts => 'Контексти';
+  @override
+  String get todoColumnTags => 'Ознаке';
 
   // Task reminders (T-TD-07).
   @override

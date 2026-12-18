@@ -2044,6 +2044,12 @@ final class GermanStrings extends Strings {
   String get todoAddContext => '@ Kontext';
   @override
   String get todoAddHashtag => '# Tag';
+  @override
+  String get todoColumnProjects => 'Projekte';
+  @override
+  String get todoColumnContexts => 'Kontexte';
+  @override
+  String get todoColumnTags => 'Tags';
 
   // Task reminders (T-TD-07).
   @override

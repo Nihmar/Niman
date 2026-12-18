@@ -372,15 +372,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
         mounted: () => mounted,
       );
 
-  /// Shows the todo list, wherever this layout keeps it.
-  ///
-  /// The narrow bottom bar and the wide rail both own a Todo tab, so this
-  /// only selects it. Reminder taps land here, so a tap opens the app on
-  /// the list with no hint missing of why.
-  void _openTodo() {
-    _tabs.select(ShellTab.todo);
-  }
-
   /// The sync surfaces: the status button and the screens behind it
   /// (issue #100 moved the how of them into [ShellSyncActions]).
   late final ShellSyncActions _syncActions = ShellSyncActions(
@@ -413,7 +404,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     creates: _createFlow,
     journal: _journalFlow,
     journalUi: _journalUi,
-    openTodo: _openTodo,
+    openTodo: _tabs.openTodo,
     addTodo: _tasks.add,
     openQuickNote: _quickNote.openFromTile,
     openRecognizedText: _opener.open,
@@ -433,7 +424,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       final catalog? when catalog.loaded => catalog.summaries,
       _ => null,
     },
-    openTodo: _openTodo,
+    openTodo: _tabs.openTodo,
     openStudy: () => _tabs.destinationSelected(ShellTab.study),
     openFeatures: _openFeaturesFromWidget,
     onRequest: _featuresIntro.requested,
@@ -539,12 +530,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   /// issue #100 moved them into [ShellTreeEditing]).
   late final ShellTreeEditing _treeEditing = ShellTreeEditing(
     expanded: _expanded,
-    paneOnScreen: () =>
-        _desktop &&
-        _wide &&
-        _selection.sidebarVisible &&
-        _wideLayout.filesSlotVisible &&
-        !_wideLayout.sidebarShowsView,
+    paneOnScreen: () => _desktop && _wide && _wideLayout.notesTreeShown,
     gridFolder: () => _files.gridOn ? _files.gridStart : null,
     renameTo: (path, name) => _rowActions.renameTo(path, name),
     update: setState,
@@ -886,7 +872,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     window: widget.window,
     ocrQueue: widget.ocrQueue,
     shellFocus: _shellFocus,
-    dockToggle: _dockToggle,
+    dockToggle: _dock.toggle,
     createFlow: _createFlow,
     templateFlow: _templateFlow,
     palette: _palette,
@@ -930,7 +916,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     openSearchNote: _opener.fromSearch,
     openSearchHit: _opener.fromSearch,
     showNote: _opener.open,
-    openTodo: _openTodo,
+    openTodo: _tabs.openTodo,
     revealInTree: _revealInTree,
     noteMenu: _noteMenu,
     setTreeView: _setTreeView,
@@ -965,6 +951,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     rows: _rowActions,
     windows: _windows,
     dock: _dock,
+    sidebarToggle: () => _wideLayout.sidebarToggle,
     compare: _compare,
     reviewTab: _reviewTab,
     palette: () => _palette,
@@ -972,7 +959,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     treeFocus: _treeFocus,
     ref: ref,
     guard: _guard,
-    openTodo: _openTodo,
+    openTodo: _tabs.openTodo,
     recognize: _ocr.recognize,
     openHistory: _openHistory,
     openPath: _openPath,
@@ -1046,6 +1033,8 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     onOpenNoteFromLink: _opener.fromLink,
     onOpenVersion: (path, version) => unawaited(_compare.open(path, version)),
     onChanged: _rebuild,
+    covered: () => _tabs.pageCoversNotes,
+    uncover: _tabs.showNotes,
     unsaved: widget.unsavedTracker,
   );
 
@@ -1143,8 +1132,8 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     onTabAction: (path, action, anchor) => _tabActions.run(path, action),
     noteMenu: _noteMenu,
     sidebarVisible: () => _wideLayout.treeShown,
-    onToggleSidebar: () => _wideLayout.toggleTree(),
-    dockToggle: _dockToggle,
+    onToggleSidebar: () => _wideLayout.sidebarToggle,
+    dockToggle: _dock.toggle,
   );
 
   /// A tab menu's own actions (#712).
@@ -1462,7 +1451,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   /// the note (#712); any other note's, and a phone's, open the history
   /// page.
   Future<void> _openHistory(String path) async {
-    if (_wide && _dockRoom && path == _workspace.value.activePath) {
+    if (_wide && _dock.roomNow && path == _workspace.value.activePath) {
       _workspace.controller.update(
         (w) => w.withDock(open: true, pane: DockPane.history),
       );
@@ -1525,7 +1514,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       window: widget.window,
       windowTitle: narrow ? _windowTitle : _libraryName,
       buildTabs: narrow ? null : _wideLayout.tabsRow,
-      tabsStart: _wideLayout.tabsStart,
+      tabsStart: () => _wideLayout.tabsStart,
       // A Mac's commands are in the system's menu bar ([MacMenuBar]).
       menu: narrow || systemMenuBar
           ? null
@@ -1533,10 +1522,10 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
               handlers: _commands.handlers,
               features: () => _features,
             ),
-      sidebarVisible: _selection.sidebarVisible,
-      onToggleSidebar: _selection.toggleSidebar,
+      sidebarVisible: () => _wideLayout.treeShown,
+      onToggleSidebar: () => _wideLayout.sidebarToggle,
       shellFocus: _shellFocus,
-      tab: _tab,
+      tab: _nav.tabListenable,
       destinations: _nav.destinations,
       onDestinationSelected: _wideLayout.destinationSelected,
       hiddenTab: !_nav.shown(_tab),
@@ -1556,7 +1545,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       onOpenPalette: _paletteByTouch
           ? () => unawaited(_palette.open(context))
           : null,
-      wideBackAvailable: _wideLayout.backAvailable,
+      wideBackAvailable: () => _wideLayout.backAvailable,
       onWideBack: _wideLayout.back,
       noteTakesBack: _shown.takesBack,
       tabTakesBack: _bodies.tabTakesBack,
@@ -1717,12 +1706,12 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     addTask: (day) => unawaited(_tasks.add(due: day)),
     knownTokens: () => _tasks.knownTokens,
     calendarFile: () => _tasks.calendar.snapshot?.file,
-    dockRoom: () => _dockRoom,
+    dockRoom: () => _dock.roomNow,
     openDockJournal: () => _workspace.controller.update(
       (w) => w.withDock(open: true, pane: DockPane.journal),
     ),
     openTab: () => _tabs.destinationSelected(ShellTab.journal),
-    openTasks: _openTodo,
+    openTasks: _tabs.openTodo,
     showRowMenuAt: (note, position) =>
         _treeMenus.rowMenuAt(context, note, position),
   );
@@ -1769,23 +1758,15 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     customTitleBar: () => widget.window.customTitleBar,
     treeTools: _bodies.treeTools,
     nav: _nav,
-    sidebarShowsSearch: () => _wideLayout.sidebarShowsSearch,
-    sidebarShowsStudy: () => _wideLayout.sidebarShowsStudy,
+    column: () => _wideLayout.column,
     searchSlot: (controller) => _bodies.searchSlot(controller, tree: true),
     study: () => _study,
+    todoColumn: _bodies.todoColumn,
     panes: _notePanes.panes,
     zenPanes: _notePanes.zenPanes,
     treeDivider: _wideLayout.treeDivider,
     dockDivider: _wideLayout.dockDivider,
   );
-
-  /// Whether the window has room for the right dock beside a note (#175):
-  /// a desktop, a tablet, a phone in landscape — on the same rule.
-  bool get _dockRoom => _dock.room;
-
-  /// The dock's button: on the note row under a title bar of the app's
-  /// own, at the end of the panes' tab row without one (#1134).
-  Widget _dockToggle() => _dock.toggle();
 
   /// Opens [pane] for the note: in the dock where it fits, else as a
   /// sheet (the phone's way to the same three, #175).

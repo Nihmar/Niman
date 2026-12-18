@@ -95,6 +95,21 @@ final class ShellTabSwitch {
   /// screen.
   int get contentPaneShown => workspace.value.isSplit ? nav.contentPane : 0;
 
+  /// Whether a content place covers the window's one pane: the notes, and
+  /// the side dock that belongs to them, are not on screen. In a split the
+  /// other pane still has its notes, and the dock stays.
+  bool get pageCoversNotes => contentTabShows && !workspace.value.isSplit;
+
+  /// Shows the todo list, wherever this layout keeps it: the narrow bottom bar
+  /// and the wide rail both own a Todo tab, so this only selects it. Reminder
+  /// taps land here, so a tap opens the app on the list with no hint missing
+  /// of why.
+  void openTodo() => select(ShellTab.todo);
+
+  /// Brings the notes back over a place that covers them: what a command on
+  /// a note, or on its dock, does first.
+  void showNotes() => destinationSelected(ShellTab.files);
+
   /// Takes [layout] as the navigation (#536). The first one read opens
   /// the shell on its start destination ([openOnStart]). A tab it hides
   /// from under the user — the tab on screen when another device hides
@@ -174,7 +189,8 @@ final class ShellTabSwitch {
     if (contentTabs.contains(tab) && nav.contentTab != tab) {
       nav
         ..contentTab = tab
-        ..contentPane = workspace.value.focused;
+        ..contentPane = workspace.value.focused
+        ..pages.add(tab);
     }
   }
 
@@ -207,6 +223,37 @@ final class ShellTabSwitch {
     select(tab);
   }
 
+  /// Whether the wide window already has [tab]'s body and column mounted, in
+  /// the pane that would show it: the switch changes nothing but which of the
+  /// mounted ones shows.
+  bool _staysMounted(ShellTab tab) {
+    if (!nav.visited.contains(tab) || !nav.shown(nav.tab) || !nav.shown(tab)) {
+      return false;
+    }
+    if (!contentTabs.contains(tab)) return true;
+    final w = workspace.value;
+    return nav.pages.contains(tab) &&
+        (!w.isSplit || nav.contentPane == w.focused);
+  }
+
+  /// The switch to a place that is mounted: the same moves as the others,
+  /// but outside the shell's `setState`, the tab last — it is what the
+  /// layout listens to, and by then everything it reads is in place.
+  void _moveToMounted(ShellTab tab) {
+    if (contentTabs.contains(tab)) {
+      reviewTab.show(on: false);
+      compare.hide();
+      nav.pin(tab, workspace.value.focused);
+    } else {
+      selection.showTree();
+      if (tab == ShellTab.search || tab == ShellTab.study) {
+        selection.showSidebar();
+      }
+      nav.visit(tab);
+    }
+    noteFade.closed();
+  }
+
   /// Selects [tab]; a full-screen note closes to its tree (the selected
   /// note stays highlighted).
   void select(ShellTab tab) {
@@ -233,10 +280,14 @@ final class ShellTabSwitch {
     // A hidden tab on either side of the switch changes the back key's
     // meaning (#536), which only a rebuild hands the layout.
     final narrow = !wide();
-    // Home, Todo and the Journal are content destinations on a wide window
-    // (#712): they open as a pinned tab in the focused pane and the tree,
-    // the panes and the dock stay, instead of taking a whole slot.
-    if (!narrow && contentTabs.contains(tab)) {
+    // A wide window whose place is mounted already moves only the place:
+    // what shows or hides listens to it, and nothing is built again.
+    if (!narrow && _staysMounted(tab)) {
+      _moveToMounted(tab);
+    } else if (!narrow && contentTabs.contains(tab)) {
+      // Home, Todo and the Journal are content destinations on a wide window
+      // (#712): they open as a pinned tab in the focused pane and the tree,
+      // the panes and the dock stay, instead of taking a whole slot.
       reviewTab.show(on: false);
       update(() {
         // The page it shows covers the compare tab's: that tab stays on

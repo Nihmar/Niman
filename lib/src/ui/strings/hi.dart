@@ -1966,6 +1966,12 @@ final class HindiStrings extends Strings {
   String get todoAddContext => '@ संदर्भ';
   @override
   String get todoAddHashtag => '# टैग';
+  @override
+  String get todoColumnProjects => 'प्रोजेक्ट';
+  @override
+  String get todoColumnContexts => 'संदर्भ';
+  @override
+  String get todoColumnTags => 'टैग';
 
   // Task reminders (T-TD-07).
   @override

@@ -2030,6 +2030,12 @@ final class CatalanStrings extends Strings {
   String get todoAddContext => '@ Contexte';
   @override
   String get todoAddHashtag => '# Etiqueta';
+  @override
+  String get todoColumnProjects => 'Projectes';
+  @override
+  String get todoColumnContexts => 'Contextos';
+  @override
+  String get todoColumnTags => 'Etiquetes';
 
   // Task reminders (T-TD-07).
   @override

@@ -1980,6 +1980,12 @@ final class LatvianStrings extends Strings {
   String get todoAddContext => '@ Konteksts';
   @override
   String get todoAddHashtag => '# Cilpe';
+  @override
+  String get todoColumnProjects => 'Projekti';
+  @override
+  String get todoColumnContexts => 'Konteksti';
+  @override
+  String get todoColumnTags => 'Birkas';
 
   // Task reminders (T-TD-07).
   @override

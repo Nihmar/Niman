@@ -183,10 +183,12 @@ void main() {
     expect(sizeOf(tester, 'note-tab-0').height, 30);
     expect(sizeOf(tester, 'note-tab-close-0'), const Size(20, 20));
     expect(sizeOf(tester, 'tree-header').height, 38);
+    expect(sizeOf(tester, 'view-list-toggle'), const Size(28, 26));
     await pinHome(tester);
     expect(sizeOf(tester, 'content-tab-home').height, 30);
     expect(sizeOf(tester, 'content-tab-close-home'), const Size(20, 20));
-    expect(sizeOf(tester, 'view-list-toggle'), const Size(28, 26));
+    await tester.tap(find.byKey(const Key('rail-files')));
+    await settle(tester);
     expect(
       tester.getSize(find.byKey(const Key('tree-divider'))).width,
       ResizeDivider.grabWidth,

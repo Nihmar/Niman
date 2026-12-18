@@ -2028,6 +2028,12 @@ final class ItalianStrings extends Strings {
   String get todoAddContext => '@ Contesto';
   @override
   String get todoAddHashtag => '# Tag';
+  @override
+  String get todoColumnProjects => 'Progetti';
+  @override
+  String get todoColumnContexts => 'Contesti';
+  @override
+  String get todoColumnTags => 'Tag';
 
   // Task reminders (T-TD-07).
   @override

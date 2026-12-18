@@ -1804,6 +1804,12 @@ final class ChineseStrings extends Strings {
   String get todoAddContext => '@ 上下文';
   @override
   String get todoAddHashtag => '# 标签';
+  @override
+  String get todoColumnProjects => '项目';
+  @override
+  String get todoColumnContexts => '上下文';
+  @override
+  String get todoColumnTags => '标签';
 
   // Task reminders (T-TD-07).
   @override

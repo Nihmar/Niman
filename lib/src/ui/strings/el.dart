@@ -2065,6 +2065,12 @@ final class GreekStrings extends Strings {
   String get todoAddContext => '@ Πλαίσιο';
   @override
   String get todoAddHashtag => '# Ετικέτα';
+  @override
+  String get todoColumnProjects => 'Έργα';
+  @override
+  String get todoColumnContexts => 'Πλαίσια';
+  @override
+  String get todoColumnTags => 'Ετικέτες';
 
   // Task reminders (T-TD-07).
   @override

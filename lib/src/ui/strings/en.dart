@@ -1984,6 +1984,12 @@ final class EnglishStrings extends Strings {
   String get todoAddContext => '@ Context';
   @override
   String get todoAddHashtag => '# Tag';
+  @override
+  String get todoColumnProjects => 'Projects';
+  @override
+  String get todoColumnContexts => 'Contexts';
+  @override
+  String get todoColumnTags => 'Tags';
 
   // Task reminders (T-TD-07).
   @override

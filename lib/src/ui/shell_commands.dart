@@ -82,6 +82,7 @@ final class ShellCommands {
     required this.rows,
     required this.windows,
     required this.dock,
+    required this.sidebarToggle,
     required this.compare,
     required this.reviewTab,
     required this.palette,
@@ -166,6 +167,9 @@ final class ShellCommands {
 
   /// The right dock.
   final ShellDock dock;
+
+  /// What shows or hides the left column, or null where the place has none.
+  final VoidCallback? Function() sidebarToggle;
 
   /// A version beside the note.
   final ShellCompareTab compare;
@@ -396,7 +400,7 @@ final class ShellCommands {
           unawaited(noteActions.openCheatsheet()),
       AppCommand.welcomeTour: () => unawaited(resumeTour(context(), ref)),
       AppCommand.welcomeDeck: () => unawaited(showWelcomeDeck(context())),
-      AppCommand.toggleSidebar: selection.toggleSidebar,
+      AppCommand.toggleSidebar: () => sidebarToggle()?.call(),
       // The tabs are the wide layout's (#23); a phone has one note.
       AppCommand.closeTab: _closeShownTab,
       AppCommand.reopenClosedTab: () => unawaited(workspace.reopenClosed()),
