@@ -2699,6 +2699,8 @@ final class CroatianStrings extends Strings {
   @override
   String get searchBoxLabel => 'Traži ili pokreni';
   @override
+  String get searchCloseTooltip => 'Zatvori pretragu';
+  @override
   String get paletteAll => 'Sve';
   @override
   String get paletteShowAllBeside => 'Prikaži sve rezultate sa strane';

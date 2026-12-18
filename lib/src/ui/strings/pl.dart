@@ -2723,6 +2723,8 @@ final class PolishStrings extends Strings {
   @override
   String get searchBoxLabel => 'Szukaj lub uruchom';
   @override
+  String get searchCloseTooltip => 'Zamknij wyszukiwanie';
+  @override
   String get paletteAll => 'Wszystko';
   @override
   String get paletteShowAllBeside => 'Pokaż wszystkie wyniki obok';

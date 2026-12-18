@@ -104,8 +104,13 @@ final class ShellWideBody {
   /// The column of the place on screen, null for a place without one.
   final PlaceColumn? Function() column;
 
-  /// The search, as the left island holds it.
-  final Widget Function(LibrarySession controller) searchSlot;
+  /// The search column, as the left island holds it, under a header
+  /// `headerHeight` tall.
+  final Widget Function(
+    LibrarySession controller, {
+    required double headerHeight,
+  })
+  searchSlot;
 
   /// The decks and the Study tree.
   final ShellStudy Function() study;
@@ -327,7 +332,10 @@ final class ShellWideBody {
           nav.visited.any((tab) => placeColumnOf(tab) == column))
         column: switch (column) {
           PlaceColumn.notes => _notesColumn(context, controller, headerHeight),
-          PlaceColumn.search => searchSlot(controller),
+          PlaceColumn.search => searchSlot(
+            controller,
+            headerHeight: headerHeight,
+          ),
           PlaceColumn.study => study().view(context),
           PlaceColumn.todo ||
           PlaceColumn.journal ||

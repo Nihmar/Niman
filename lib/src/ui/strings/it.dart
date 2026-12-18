@@ -2686,6 +2686,8 @@ final class ItalianStrings extends Strings {
   @override
   String get searchBoxLabel => 'Cerca o esegui';
   @override
+  String get searchCloseTooltip => 'Chiudi la ricerca';
+  @override
   String get paletteAll => 'Tutto';
   @override
   String get paletteShowAllBeside => 'Mostra tutti i risultati a lato';

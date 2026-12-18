@@ -2620,6 +2620,8 @@ final class EstonianStrings extends Strings {
   @override
   String get searchBoxLabel => 'Otsi või käivita';
   @override
+  String get searchCloseTooltip => 'Sulge otsing';
+  @override
   String get paletteAll => 'Kõik';
   @override
   String get paletteShowAllBeside => 'Näita kõiki tulemusi kõrval';

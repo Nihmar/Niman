@@ -2667,6 +2667,8 @@ final class SlovakStrings extends Strings {
   @override
   String get searchBoxLabel => 'Hľadať alebo spustiť';
   @override
+  String get searchCloseTooltip => 'Zavrieť vyhľadávanie';
+  @override
   String get paletteAll => 'Všetko';
   @override
   String get paletteShowAllBeside => 'Zobraziť všetky výsledky vedľa';

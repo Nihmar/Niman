@@ -1582,6 +1582,7 @@ final class AppStrings {
   static String get commandNeedPreview => _s.commandNeedPreview;
   static String get commandNeedTwoEditors => _s.commandNeedTwoEditors;
   static String get searchBoxLabel => _s.searchBoxLabel;
+  static String get searchCloseTooltip => _s.searchCloseTooltip;
   static String get paletteAll => _s.paletteAll;
   static String get paletteShowAllBeside => _s.paletteShowAllBeside;
   static String get paletteShowAll => _s.paletteShowAll;

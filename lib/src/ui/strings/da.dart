@@ -2627,6 +2627,8 @@ final class DanishStrings extends Strings {
   @override
   String get searchBoxLabel => 'Søg eller kør';
   @override
+  String get searchCloseTooltip => 'Luk søgningen';
+  @override
   String get paletteAll => 'Alle';
   @override
   String get paletteShowAllBeside => 'Vis alle resultater ved siden af';

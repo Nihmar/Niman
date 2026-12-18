@@ -2662,6 +2662,8 @@ final class GalicianStrings extends Strings {
   @override
   String get searchBoxLabel => 'Buscar ou executar';
   @override
+  String get searchCloseTooltip => 'Pechar a busca';
+  @override
   String get paletteAll => 'Todo';
   @override
   String get paletteShowAllBeside => 'Amosar todos os resultados ao lado';

@@ -2703,6 +2703,8 @@ final class RomanianStrings extends Strings {
   @override
   String get searchBoxLabel => 'Caută sau rulează';
   @override
+  String get searchCloseTooltip => 'Închide căutarea';
+  @override
   String get paletteAll => 'Tot';
   @override
   String get paletteShowAllBeside => 'Arată toate rezultatele alături';

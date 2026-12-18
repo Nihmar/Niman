@@ -2644,6 +2644,8 @@ final class HungarianStrings extends Strings {
   @override
   String get searchBoxLabel => 'Keresés vagy futtatás';
   @override
+  String get searchCloseTooltip => 'Keresés bezárása';
+  @override
   String get paletteAll => 'Mind';
   @override
   String get paletteShowAllBeside => 'Összes találat megjelenítése oldalt';

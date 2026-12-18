@@ -202,12 +202,6 @@ final class ShellWideLayout {
   /// the dock stay beside it. A phone keeps Search as a destination.
   bool get sidebarShowsSearch => wide() && nav.tab == ShellTab.search;
 
-  /// Closes the search column: the left island goes back to the place the
-  /// column covered, which the rail has been marking.
-  void closeSearch() {
-    if (sidebarShowsSearch) tabs.destinationSelected(nav.searchFrom);
-  }
-
   /// Whether the left island shows the Study tree in place of the tree
   /// (#533), as it shows the search.
   bool get sidebarShowsStudy => wide() && nav.tab == ShellTab.study;
@@ -494,7 +488,7 @@ final class ShellWideLayout {
     } else if (tabs.contentTabShows) {
       tabs.closeContentTab();
     } else if (sidebarShowsSearch) {
-      closeSearch();
+      tabs.closeSearch();
     } else if (sidebarShowsStudy) {
       tabs.destinationSelected(ShellTab.files);
     } else if (!workspace.value.focusedPane.isEmpty) {

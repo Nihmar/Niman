@@ -35,6 +35,7 @@ final class SearchSlot extends StatefulWidget {
     this.hitOpens,
     this.noteMenu,
     this.unsavedTracker,
+    this.column,
     super.key,
   });
 
@@ -74,6 +75,9 @@ final class SearchSlot extends StatefulWidget {
 
   /// See [SearchScreen.unsavedTracker].
   final UnsavedTracker? unsavedTracker;
+
+  /// See [SearchScreen.column].
+  final ({double headerHeight, VoidCallback onClose})? column;
 
   /// Whether Tags draws the wide sidebar's collapsible tree (#712);
   /// false keeps the phone's drill-down.
@@ -149,6 +153,7 @@ final class _SearchSlotState extends State<SearchSlot> {
               hitOpens: widget.hitOpens,
               noteMenu: widget.noteMenu,
               unsavedTracker: widget.unsavedTracker,
+              column: widget.column,
               onOpenTags: () => setState(() {
                 _showTags = true;
                 _tagsVisited = true;

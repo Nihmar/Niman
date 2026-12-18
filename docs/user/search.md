@@ -39,15 +39,21 @@ the overlay offers what was used lately. `Ctrl/⌘+O` opens it on **All**,
 upper middle where there is none, and on a phone it is full width, and the last
 row, *Show all results*, opens the Search page.
 
-On a wide window Search is a **sidebar view** beside the note: picking it
-shows the field and the results in the left island in place of the tree,
-with the panes and the dock where they were, and opening a result keeps the
-results on screen while the note takes the pane (#712). The result you
-opened stays highlighted in the list, and `F4` / `Shift+F4` step to the
-next / previous one from wherever the keyboard is, wrapping at either
-end. `Ctrl/⌘+Shift+F` shows the sidebar and puts the cursor in the field,
-from any destination. Choosing *Files* brings the tree back. A phone
-keeps Search as a tab of its own.
+On a wide window Search is a **sidebar view** beside the note: showing it
+puts the field and the results in the left island in place of whatever column
+was there, with the panes and the dock where they were, and opening a result
+keeps the results on screen while the note takes the pane (#712). The column
+has its header, **Search**, at the height of the tab row, with the **Replace**
+and the **saved searches** bookmark in it and a **✕** that closes it and gives
+the left column back to the place it covered; `Esc` in the field does the same
+once the field is empty (with text in it, it clears the text first). Search
+has no item in the rail unless you turn it on in
+[Settings → Navigation](settings.md#navigation): while its column shows, the
+rail marks the place it covers. The result you opened stays highlighted in the
+list, and `F4` / `Shift+F4` step to the next / previous one from wherever the
+keyboard is, wrapping at either end. `Ctrl/⌘+Shift+F` shows the column and
+puts the cursor in the field, from any destination. Choosing *Files* brings
+the tree back. A phone keeps Search as a page of its own.
 
 In the field, `↓` / `↑` move through the results without opening them and
 `Enter` opens the one marked, or the first when none is (the search key of

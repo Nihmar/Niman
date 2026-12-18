@@ -718,7 +718,13 @@ its scroll and its open folders, the search its query, the task views their
 place. The width and the divider are one for all of them.
 
 Notes, Search, Study and the tag tree swap what the left column shows and
-leave the open notes, the panes and the right panel where they are. Home, Todo,
+leave the open notes, the panes and the right panel where they are. Search
+and the quick note have no item in the rail until they are turned on in
+[Settings → Navigation](settings.md#navigation): `Ctrl+Shift+F` (or the
+overlay's last row) shows the search column with its own header, **Search**,
+and a ✕ that closes it and gives the column back to the place it replaced —
+the rail marks that place meanwhile, and Back closes it too — and **New**
+offers the quick note. Home, Todo,
 the Journal and Books are content destinations: they open as a pinned tab in the
 focused pane — the chip at the far end of its tab row, so opening or closing
 it moves no note tab. Every one opened stays mounted behind the notes, its

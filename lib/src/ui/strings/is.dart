@@ -2661,6 +2661,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get searchBoxLabel => 'Leita eða keyra';
   @override
+  String get searchCloseTooltip => 'Loka leit';
+  @override
   String get paletteAll => 'Allt';
   @override
   String get paletteShowAllBeside => 'Sýna allar niðurstöður til hliðar';

@@ -2666,6 +2666,8 @@ final class BasqueStrings extends Strings {
   @override
   String get searchBoxLabel => 'Bilatu edo exekutatu';
   @override
+  String get searchCloseTooltip => 'Itxi bilaketa';
+  @override
   String get paletteAll => 'Denak';
   @override
   String get paletteShowAllBeside => 'Erakutsi emaitza guztiak alboan';

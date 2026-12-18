@@ -2693,6 +2693,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get searchBoxLabel => 'Шукаць або выканаць';
   @override
+  String get searchCloseTooltip => 'Закрыць пошук';
+  @override
   String get paletteAll => 'Усе';
   @override
   String get paletteShowAllBeside => 'Паказаць усе вынікі збоку';

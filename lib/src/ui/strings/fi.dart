@@ -2668,6 +2668,8 @@ final class FinnishStrings extends Strings {
   @override
   String get searchBoxLabel => 'Hae tai suorita';
   @override
+  String get searchCloseTooltip => 'Sulje haku';
+  @override
   String get paletteAll => 'Kaikki';
   @override
   String get paletteShowAllBeside => 'Näytä kaikki tulokset vieressä';

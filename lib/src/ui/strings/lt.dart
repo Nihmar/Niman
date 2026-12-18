@@ -2676,6 +2676,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get searchBoxLabel => 'Ieškoti arba vykdyti';
   @override
+  String get searchCloseTooltip => 'Uždaryti paiešką';
+  @override
   String get paletteAll => 'Viskas';
   @override
   String get paletteShowAllBeside => 'Rodyti visus rezultatus šone';

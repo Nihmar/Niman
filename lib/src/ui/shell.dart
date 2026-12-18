@@ -1759,7 +1759,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     treeTools: _bodies.treeTools,
     nav: _nav,
     column: () => _wideLayout.column,
-    searchSlot: (controller) => _bodies.searchSlot(controller, tree: true),
+    searchSlot: _bodies.searchColumn,
     study: () => _study,
     placeColumn: _bodies.placeColumn,
     panes: _notePanes.panes,

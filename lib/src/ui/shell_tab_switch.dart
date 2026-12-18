@@ -110,6 +110,12 @@ final class ShellTabSwitch {
   /// of why.
   void openTodo() => select(ShellTab.todo);
 
+  /// Closes the search column: the left island goes back to the place it
+  /// covered.
+  void closeSearch() {
+    if (nav.tab == ShellTab.search) destinationSelected(nav.searchFrom);
+  }
+
   /// Brings the notes back over a place that covers them: what a command on
   /// a note, or on its dock, does first.
   void showNotes() => destinationSelected(ShellTab.files);

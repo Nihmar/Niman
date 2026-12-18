@@ -2695,6 +2695,8 @@ final class SerbianStrings extends Strings {
   @override
   String get searchBoxLabel => 'Тражи или покрени';
   @override
+  String get searchCloseTooltip => 'Затвори претрагу';
+  @override
   String get paletteAll => 'Све';
   @override
   String get paletteShowAllBeside => 'Прикажи све резултате са стране';

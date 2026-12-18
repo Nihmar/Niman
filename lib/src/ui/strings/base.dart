@@ -1486,6 +1486,7 @@ abstract base class Strings {
   String get commandNeedPreview;
   String get commandNeedTwoEditors;
   String get searchBoxLabel;
+  String get searchCloseTooltip;
   String get paletteAll;
   String get paletteShowAllBeside;
   String get paletteShowAll;

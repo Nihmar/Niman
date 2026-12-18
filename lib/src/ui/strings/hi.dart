@@ -2600,6 +2600,8 @@ final class HindiStrings extends Strings {
   @override
   String get searchBoxLabel => 'खोजें या चलाएँ';
   @override
+  String get searchCloseTooltip => 'खोज बंद करें';
+  @override
   String get paletteAll => 'सभी';
   @override
   String get paletteShowAllBeside => 'सभी परिणाम बगल में दिखाएँ';

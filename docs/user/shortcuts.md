@@ -84,7 +84,9 @@ The Mac's menu bar holds the same commands, each with its key:
 - `Ctrl/⌘+1…8` — [Home](home.md), Notes, Todo, [Journal](journal.md),
   [Books](shelf.md), [Study](flashcards.md#study-the-decks), Search and
   Quick note, the order of the navigation as shipped; a destination hidden
-  from it opens all the same
+  from it opens all the same — Search and Quick note are off the rail by
+  default, and `Ctrl/⌘+7` and `Ctrl/⌘+8` still open them (the search is also
+  `Ctrl/⌘+Shift+F`)
 - `Ctrl/⌘+,` — Settings (on a wide window, a floating one)
 
 Formatting, in both editors, on the note's selection:

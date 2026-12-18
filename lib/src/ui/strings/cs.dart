@@ -2654,6 +2654,8 @@ final class CzechStrings extends Strings {
   @override
   String get searchBoxLabel => 'Hledat nebo spustit';
   @override
+  String get searchCloseTooltip => 'Zavřít hledání';
+  @override
   String get paletteAll => 'Vše';
   @override
   String get paletteShowAllBeside => 'Zobrazit všechny výsledky vedle';

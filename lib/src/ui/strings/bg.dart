@@ -2667,6 +2667,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get searchBoxLabel => 'Търсене или изпълнение';
   @override
+  String get searchCloseTooltip => 'Затваряне на търсенето';
+  @override
   String get paletteAll => 'Всичко';
   @override
   String get paletteShowAllBeside => 'Показване на всички резултати отстрани';

@@ -2658,6 +2658,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get searchBoxLabel => 'Kërko ose ekzekuto';
   @override
+  String get searchCloseTooltip => 'Mbyll kërkimin';
+  @override
   String get paletteAll => 'Të gjitha';
   @override
   String get paletteShowAllBeside => 'Shfaq të gjitha rezultatet anash';

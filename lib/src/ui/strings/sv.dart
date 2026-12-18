@@ -2661,6 +2661,8 @@ final class SwedishStrings extends Strings {
   @override
   String get searchBoxLabel => 'Sök eller kör';
   @override
+  String get searchCloseTooltip => 'Stäng sökningen';
+  @override
   String get paletteAll => 'Alla';
   @override
   String get paletteShowAllBeside => 'Visa alla resultat bredvid';

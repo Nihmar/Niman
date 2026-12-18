@@ -2728,6 +2728,8 @@ final class FrenchStrings extends Strings {
   @override
   String get searchBoxLabel => 'Chercher ou exécuter';
   @override
+  String get searchCloseTooltip => 'Fermer la recherche';
+  @override
   String get paletteAll => 'Tout';
   @override
   String get paletteShowAllBeside => 'Afficher tous les résultats à côté';

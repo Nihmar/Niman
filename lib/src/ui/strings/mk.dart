@@ -2675,6 +2675,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get searchBoxLabel => 'Барај или изврши';
   @override
+  String get searchCloseTooltip => 'Затвори го пребарувањето';
+  @override
   String get paletteAll => 'Сè';
   @override
   String get paletteShowAllBeside => 'Прикажи ги сите резултати настрана';

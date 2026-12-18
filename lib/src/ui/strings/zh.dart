@@ -2380,6 +2380,8 @@ final class ChineseStrings extends Strings {
   @override
   String get searchBoxLabel => '搜索或运行';
   @override
+  String get searchCloseTooltip => '关闭搜索';
+  @override
   String get paletteAll => '全部';
   @override
   String get paletteShowAllBeside => '在旁边显示所有结果';

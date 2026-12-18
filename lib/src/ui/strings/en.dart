@@ -2623,6 +2623,8 @@ final class EnglishStrings extends Strings {
   @override
   String get searchBoxLabel => 'Search or run';
   @override
+  String get searchCloseTooltip => 'Close search';
+  @override
   String get paletteAll => 'All';
   @override
   String get paletteShowAllBeside => 'Show all results beside';

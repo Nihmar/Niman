@@ -2632,6 +2632,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get searchBoxLabel => 'Søk eller kjør';
   @override
+  String get searchCloseTooltip => 'Lukk søket';
+  @override
   String get paletteAll => 'Alle';
   @override
   String get paletteShowAllBeside => 'Vis alle resultater ved siden av';

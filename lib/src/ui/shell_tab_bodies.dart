@@ -331,8 +331,13 @@ final class ShellTabBodies {
 
   /// The Search tab's body; the slot owns which of the two shows
   /// (issue #100 moved it into [SearchSlot]).
-  Widget searchSlot(LibrarySession controller, {bool tree = false}) {
+  Widget searchSlot(
+    LibrarySession controller, {
+    bool tree = false,
+    ({double headerHeight, VoidCallback onClose})? column,
+  }) {
     return SearchSlot(
+      column: column,
       controller: controller,
       unsavedTracker: unsaved,
       onOpenNote: openSearchNote,
@@ -354,6 +359,17 @@ final class ShellTabBodies {
           : null,
     );
   }
+
+  /// The Search column of a wide window, [headerHeight] tall at its head,
+  /// whose ✕ gives the left island back to the place it covered.
+  Widget searchColumn(
+    LibrarySession controller, {
+    required double headerHeight,
+  }) => searchSlot(
+    controller,
+    tree: true,
+    column: (headerHeight: headerHeight, onClose: tabs.closeSearch),
+  );
 
   /// What the shell asks Search to do besides showing (#712): the field's
   /// focus and the step through the hits.
@@ -380,6 +396,18 @@ final class ShellTabBodies {
     });
   }
 
+  /// Shows the Search column on [text], typed into its box, which takes the
+  /// keyboard: the palette's last row, and what its Search page does on a
+  /// phone.
+  void showSearchFor(String text) {
+    _showSearch(SearchRequest.forText(text, focus: true));
+    if (wide()) selection.showSidebar();
+  }
+
+  /// Makes the note called [name], as the palette's **New note** does.
+  Future<void> createNoteNamed(String name) =>
+      treeMenus.rows.creates.createNoteNamed(name);
+
   /// Shows Search with the `in:` of [folder] typed in and the caret after
   /// it (#1462): a folder menu's *Search in this folder*. A wide window
   /// shows the sidebar the search lives in.
@@ -396,18 +424,6 @@ final class ShellTabBodies {
     _searchRequests.value = request;
     tabs.select(ShellTab.search);
   }
-  /// Shows the Search column on [text], typed into its box, which takes the
-  /// keyboard: the palette's last row, and what its Search page does on a
-  /// phone.
-  void showSearchFor(String text) {
-    _showSearch(SearchRequest.forText(text, focus: true));
-    if (wide()) selection.showSidebar();
-  }
-
-  /// Makes the note called [name], as the palette's **New note** does.
-  Future<void> createNoteNamed(String name) =>
-      treeMenus.rows.creates.createNoteNamed(name);
-
 
   /// The Home's way into the shell (#535). A note opens the way a search
   /// result does: over the tab on a phone, in the panes on a wide window.

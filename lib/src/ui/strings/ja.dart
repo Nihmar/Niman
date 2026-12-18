@@ -2432,6 +2432,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get searchBoxLabel => '検索または実行';
   @override
+  String get searchCloseTooltip => '検索を閉じる';
+  @override
   String get paletteAll => 'すべて';
   @override
   String get paletteShowAllBeside => '検索結果をすべて横に表示';

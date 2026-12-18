@@ -2739,6 +2739,8 @@ final class GreekStrings extends Strings {
   @override
   String get searchBoxLabel => 'Αναζήτηση ή εκτέλεση';
   @override
+  String get searchCloseTooltip => 'Κλείσιμο αναζήτησης';
+  @override
   String get paletteAll => 'Όλα';
   @override
   String get paletteShowAllBeside => 'Εμφάνιση όλων των αποτελεσμάτων στο πλάι';

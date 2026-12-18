@@ -2625,6 +2625,8 @@ final class LatvianStrings extends Strings {
   @override
   String get searchBoxLabel => 'Meklēt vai izpildīt';
   @override
+  String get searchCloseTooltip => 'Aizvērt meklēšanu';
+  @override
   String get paletteAll => 'Viss';
   @override
   String get paletteShowAllBeside => 'Rādīt visus rezultātus blakus';

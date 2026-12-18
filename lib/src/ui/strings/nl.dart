@@ -2689,6 +2689,8 @@ final class DutchStrings extends Strings {
   @override
   String get searchBoxLabel => 'Zoeken of uitvoeren';
   @override
+  String get searchCloseTooltip => 'Zoeken sluiten';
+  @override
   String get paletteAll => 'Alles';
   @override
   String get paletteShowAllBeside => 'Alle resultaten ernaast tonen';
