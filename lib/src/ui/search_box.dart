@@ -40,10 +40,10 @@ final class SearchBox extends StatelessWidget {
   static const double paneRowWidth = 150;
 
   /// What the tab row of the title bar keeps beside the whole box: two tabs
-  /// at the width they have, a pinned chip and the row's two buttons. That is
-  /// nearly twice the box's own width, so the tabs always have the larger part
-  /// and the box shrinks to its magnifier before they give.
-  static const double tabsRoom = 480;
+  /// at the width they have and the row's two buttons. The tabs always have the
+  /// larger part, the box shrinks to its magnifier before they give, and a
+  /// 1280 px window still shows it whole beside the tree.
+  static const double tabsRoom = 360;
 
   /// What a tab row has to keep, whatever the box: its two buttons and the
   /// least of the filler. A row with less shows no box at all.
@@ -137,7 +137,7 @@ final class SearchBox extends StatelessWidget {
                         ),
                         if (!compact) ...[
                           const SizedBox(width: 8),
-                          Flexible(
+                          Expanded(
                             child: Text(
                               label,
                               maxLines: 1,

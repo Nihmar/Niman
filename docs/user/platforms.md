@@ -921,7 +921,7 @@ the same overlay on its **All** chip, the one search for notes, open tasks,
 commands and settings ([search](search.md#one-search)). The *Search or run* box
 at the top of the window opens it too: in the window's own title bar, at the end
 of the last pane's tab row and before the menu — about 250 px wide, shrinking to
-its magnifier when that row would have less than 480 px beside it, so that the
+its magnifier when that row would have less than 360 px beside it, so that the
 notes' tabs always have the larger part, and leaving the row altogether, in a
 split window or a narrow one, rather than take what the tabs need — and, where the window has no title bar of the app's own
 (an Android tablet, a window with the system's decorations), at the end of the

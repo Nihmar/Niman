@@ -349,7 +349,7 @@ void main() {
     testWidgets('is in the bar, whole where the tabs keep their room', (
       tester,
     ) async {
-      await pumpShell(tester, const Size(1600, 900));
+      await pumpShell(tester, const Size(1280, 800));
       expect(find.descendant(of: bar, matching: box), findsOne);
       expect(tester.getSize(box).width, SearchBox.fullWidth - 8);
       expect(find.text(AppStrings.searchBoxLabel), findsOne);
