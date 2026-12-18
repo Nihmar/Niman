@@ -3,10 +3,12 @@
 // style, whose letter spacing the Material theme sets. What is drawn in a
 // column stays inside it, with code in the cell or without.
 //
-// The test font gives every glyph the same width, so the faces are loaded
-// from the Flutter cache: a narrow one for the note and a heavy, wider one for
-// the code. The app's own theme is the ambient one.
+// The test font gives every glyph the same width, so real faces are loaded:
+// for the note Roboto, which every host's Flutter cache has (the rest of it
+// differs from one host to another), and for the code the app's own bold
+// serif, a good deal wider. The app's own theme is the ambient one.
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -38,16 +40,28 @@ const String _prose =
     '| editor | keep | one set of editing parts, written by us, and kept on '
     'the one list of everything we own and ship |\n';
 
-/// The note's face, and the code's: a narrow face, and a heavy one a good
-/// deal wider, so a cell measured in the first and drawn in the second spills.
-const String _noteFace = 'RobotoCondensed';
-const String _codeFace = 'RobotoBlack';
+/// The note's face, and the code's: a narrow face, and a bold one a good
+/// deal wider, so a cell measured in the first and drawn in the second
+/// spills.
+const String _noteFace = 'TableNote';
+const String _codeFace = 'TableCode';
 
-/// The face files, by family, in the Flutter cache.
-const Map<String, String> _faces = <String, String>{
-  _noteFace: 'robotocondensed-regular.ttf',
-  _codeFace: 'roboto-black.ttf',
+/// The face files, by family: in the Flutter cache, and in the app's assets.
+Map<String, String> _faces() => <String, String>{
+  _noteFace: p.join(
+    Platform.environment['FLUTTER_ROOT'] ?? '',
+    'bin',
+    'cache',
+    'artifacts',
+    'material_fonts',
+    'Roboto-Regular.ttf',
+  ),
+  _codeFace: p.join('assets', 'fonts', 'literata', 'Literata-Bold.ttf'),
 };
+
+/// How much wider the code face sets the cell than the note face, at least:
+/// less, and a cell measured in the wrong one would not spill.
+const double _wider = 1.15;
 
 MarkdownTheme _theme({String? code}) {
   TextStyle style(double size) =>
@@ -121,10 +135,16 @@ Future<void> _pump(
   expect(find.byType(MarkdownSourceView), findsOneWidget);
 }
 
-/// The pieces drawn in each grid row, with the width of the column each is
-/// in, as the room its text has.
+/// The pieces drawn in each grid row: each one's text, how far it is drawn
+/// and the width of the column it is in, as the room its text has.
 List<(String, double, double)> _pieces(WidgetTester tester, EdgeInsets pad) {
   final out = <(String, double, double)>[];
+  // No run of a cell sets a letter spacing of its own: the ambient one holds.
+  final spacing =
+      DefaultTextStyle.of(tester.element(find.byType(MarkdownSourceView)))
+          .style
+          .letterSpacing ??
+      0;
   final grids = find.byWidgetPredicate(
     (widget) => widget is CustomPaint && widget.painter is LiveTableGridPainter,
   );
@@ -150,7 +170,16 @@ List<(String, double, double)> _pieces(WidgetTester tester, EdgeInsets pad) {
         column++;
       }
       final room = edges[column + 1] - edges[column] - pad.horizontal;
-      out.add((paragraph.text.toPlainText(), paragraph.size.width, room));
+      // What is drawn ends at the last letter: a space the row wrapped after
+      // hangs past the column's edge, and so does the half of the letter
+      // spacing the engine sets after a glyph; neither draws anything.
+      final text = paragraph.text.toPlainText();
+      final drawn = paragraph
+          .getBoxesForSelection(
+            TextSelection(baseOffset: 0, extentOffset: text.trimRight().length),
+          )
+          .fold<double>(0, (right, box) => math.max(right, box.right));
+      out.add((text, drawn - spacing / 2, room));
     }
   }
   return out;
@@ -178,25 +207,39 @@ List<int> _breaks(WidgetTester tester) => [
 
 void main() {
   setUpAll(() async {
-    final root = Platform.environment['FLUTTER_ROOT'] ?? '';
-    final dir = p.join(root, 'bin', 'cache', 'artifacts', 'material_fonts');
-    for (final MapEntry(key: family, value: name) in _faces.entries) {
-      // The cache spells its files in lower case on one host and in title
+    for (final MapEntry(key: family, value: path) in _faces().entries) {
+      // The cache spells its files in title case on one host and in lower
       // case on another.
       final file =
-          <String>[name, '${name[0].toUpperCase()}${name.substring(1)}']
-              .map((candidate) => File(p.join(dir, candidate)))
-              .where((file) => file.existsSync())
-              .firstOrNull;
-      if (file == null) {
-        throw StateError('$name is not in the Flutter cache ($dir)');
-      }
+          [path, p.join(p.dirname(path), p.basename(path).toLowerCase())]
+              .map(File.new)
+              .firstWhere(
+                (file) => file.existsSync(),
+                orElse: () => File(path),
+              );
       final loader = FontLoader(family)
         ..addFont(
           file.readAsBytes().then((bytes) => ByteData.view(bytes.buffer)),
         );
       await loader.load();
     }
+  });
+
+  test('the code face sets the cell a good deal wider than the note face', () {
+    double width(String family) {
+      final painter = TextPainter(
+        text: TextSpan(
+          text: _cell,
+          style: TextStyle(fontSize: 14, fontFamily: family),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      final out = painter.width;
+      painter.dispose();
+      return out;
+    }
+
+    expect(width(_codeFace), greaterThan(width(_noteFace) * _wider));
   });
 
   void expectInside(WidgetTester tester) {
