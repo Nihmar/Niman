@@ -64,6 +64,8 @@ final class ShellNavigationState {
     if (value == ShellTab.search && tabListenable.value != ShellTab.search) {
       searchFrom = switch (tabListenable.value) {
         ShellTab.quickNote || ShellTab.settings => ShellTab.files,
+        // An entry is on screen, not the Journal's page: its close leaves it.
+        ShellTab.journal when journalEntryOpen => ShellTab.files,
         final from => from,
       };
     }
@@ -76,7 +78,8 @@ final class ShellNavigationState {
   }
 
   /// The place the search column was opened over: what its close gives the
-  /// left island back to.
+  /// left island back to. A note opened or chosen from there makes it Files,
+  /// when the place has a page of its own that would cover the note.
   ShellTab searchFrom = ShellTab.files;
 
   /// The place the rail marks while [tab] is on screen: the place itself,
@@ -107,6 +110,7 @@ final class ShellNavigationState {
   /// takes the panes from its page — or any other, which ends the Journal
   /// for Files, where the note lives.
   void openedNote(String path, {required bool inJournal}) {
+    _searchShowsNote();
     if (inJournal) {
       _journalEntries.add(path);
       _setEntry(path);
@@ -125,6 +129,7 @@ final class ShellNavigationState {
   /// when the entry's own tab was [closed], and gives way to Files for any
   /// other.
   void shownNote(String? path, {bool closed = false}) {
+    if (path != null && !closed) _searchShowsNote();
     if (!journalEntryOpen) return;
     if (path == null || closed) {
       _setEntry(null);
@@ -133,6 +138,13 @@ final class ShellNavigationState {
     } else {
       visit(ShellTab.files);
     }
+  }
+
+  void _searchShowsNote() {
+    if (tab != ShellTab.search || !contentTabs.contains(searchFrom)) return;
+    searchFrom = ShellTab.files;
+    // The rail marks the place covered.
+    _place.changed();
   }
 
   /// Shows the Journal's day page again, over the entry it was showing.

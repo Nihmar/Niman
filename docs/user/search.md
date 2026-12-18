@@ -48,7 +48,8 @@ was there, with the panes and the dock where they were, and opening a result
 keeps the results on screen while the note takes the pane (#712). The column
 has its header, **Search**, at the height of the tab row, with the **Replace**
 and the **saved searches** bookmark in it and a **✕** that closes it and gives
-the left column back to the place it covered; `Esc` in the field does the same
+the left column back to the place it covered — to Files once you opened a
+result from it, so that no page covers the note; `Esc` in the field does the same
 once the field is empty (with text in it, it clears the text first). Search
 has no item in the rail unless you turn it on in
 [Settings → Navigation](settings.md#navigation): while its column shows, the

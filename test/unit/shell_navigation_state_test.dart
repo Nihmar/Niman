@@ -135,6 +135,30 @@ void main() {
       expect(nav.searchFrom, ShellTab.files);
     });
 
+    test('a note opened from it is not covered again by the place', () {
+      nav
+        ..tab = ShellTab.todo
+        ..tab = ShellTab.search;
+      told = 0;
+      nav.openedNote('notes/found.md', inJournal: false);
+      expect(nav.searchFrom, ShellTab.files);
+      expect(told, 1, reason: 'the rail marks the notes');
+      // The decks have no page over the notes.
+      nav
+        ..tab = ShellTab.study
+        ..tab = ShellTab.search
+        ..openedNote('notes/found.md', inJournal: false);
+      expect(nav.searchFrom, ShellTab.study);
+    });
+
+    test("over an entry of the Journal's, leaves the entry on screen", () {
+      nav
+        ..tab = ShellTab.journal
+        ..openedNote('Journal/a.md', inJournal: true)
+        ..tab = ShellTab.search;
+      expect(nav.searchFrom, ShellTab.files);
+    });
+
     test('opened again from the search itself, keeps the place', () {
       nav
         ..tab = ShellTab.study
