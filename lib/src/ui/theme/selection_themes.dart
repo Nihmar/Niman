@@ -100,10 +100,17 @@ Color selectedFill(PaletteTokens tokens) =>
 
 /// The chip theme: a chosen chip is tinted and outlined in the accent.
 ///
-/// An unchosen chip keeps Material's look. The chosen one's outline is as
-/// thick as the unchosen one's (a chip's side is one logical pixel in both),
-/// so choosing a chip moves nothing.
-ChipThemeData selectionChipTheme(PaletteTokens tokens, TextStyle? label) {
+/// An unchosen chip keeps Material's look, which [scheme] gives. The chosen
+/// one's outline is as thick as the unchosen one's (a chip's side is one
+/// logical pixel in both), so choosing a chip moves nothing.
+///
+/// The side is given for every state, Material's own included: a theme that
+/// changes lerps the sides it resolves with no state, and fails on two nulls.
+ChipThemeData selectionChipTheme(
+  PaletteTokens tokens,
+  ColorScheme scheme,
+  TextStyle? label,
+) {
   final look = selectionLookOf(tokens);
   final fill = tokens.accent.withValues(alpha: look.tint);
   return ChipThemeData(
@@ -115,11 +122,13 @@ ChipThemeData selectionChipTheme(PaletteTokens tokens, TextStyle? label) {
       return fill;
     }),
     side: WidgetStateBorderSide.resolveWith((states) {
-      if (!states.contains(WidgetState.selected) ||
-          states.contains(WidgetState.disabled)) {
-        return null;
+      final chosen = states.contains(WidgetState.selected);
+      if (states.contains(WidgetState.disabled)) {
+        return chosen
+            ? const BorderSide(color: Colors.transparent)
+            : BorderSide(color: scheme.onSurface.withValues(alpha: 0.12));
       }
-      return BorderSide(color: tokens.accent);
+      return BorderSide(color: chosen ? tokens.accent : scheme.outlineVariant);
     }),
     // Material's own label colours, but for a chosen chip's.
     labelStyle: label?.copyWith(

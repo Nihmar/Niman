@@ -179,6 +179,53 @@ void main() {
         expect(style.backgroundColor!.resolve({}), isNull);
         expect(style.foregroundColor!.resolve({}), tokens.text);
       });
+
+      test("an unchosen chip keeps Material's outline: $name, "
+          '${brightness.name}', () {
+        final data = buildAppTheme(theme, brightness);
+        final side = data.chipTheme.side! as WidgetStateBorderSide;
+        expect(side.resolve({})!.color, data.colorScheme.outlineVariant);
+        expect(
+          side.resolve({WidgetState.disabled})!.color,
+          data.colorScheme.onSurface.withValues(alpha: 0.12),
+        );
+      });
     }
   }
+
+  // The app boots in one theme and animates to the platform's: every frame
+  // between them lerps the chip theme, which resolves its side with no state.
+  testWidgets('a chip is drawn while the theme changes', (tester) async {
+    Widget app(Brightness brightness) => MaterialApp(
+      theme: buildAppTheme(_themes.values.first, brightness),
+      home: Scaffold(
+        body: Center(
+          child: ChoiceChip(
+            label: const Text('Markdown'),
+            selected: false,
+            onSelected: (_) {},
+          ),
+        ),
+      ),
+    );
+    await tester.pumpWidget(app(Brightness.light));
+    await tester.pumpWidget(app(Brightness.dark));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(tester.takeException(), isNull);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
+  test('every theme lerps into every other', () {
+    final all = [
+      for (final theme in _themes.values)
+        for (final brightness in Brightness.values)
+          buildAppTheme(theme, brightness),
+    ];
+    for (final from in all) {
+      for (final to in all) {
+        expect(() => ThemeData.lerp(from, to, 0.5), returnsNormally);
+      }
+    }
+  });
 }
