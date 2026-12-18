@@ -4,7 +4,7 @@ A **deck** is a note whose frontmatter says `type: flashcard`: questions
 with their answers, studied with spaced repetition (SM-2), each card
 coming back when it is about to be forgotten. It is still an ordinary
 `.md` file — the cards are the note's own tables, lines and highlights,
-and the pencil beside the ⋮ opens the raw editor where they are written.
+and the pencil beside the ⋮ (on a phone, the first entry of the ⋮) opens the raw editor where they are written.
 
 Flashcards and Study are one of the [Features](features.md). Switched off, a deck opens as plain Markdown with its `type:` kept, and `.niman/review.json` is left as it is.
 

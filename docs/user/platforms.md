@@ -597,7 +597,9 @@ most, in the order of the list above it — and More is always the last.
   for Search, which the magnifier on every place's bar opens.
 - **An open note keeps the bar.** It is the same bar the places have, marked
   on the place the note came from, and the line under the note's name says
-  where Back goes (*back to Notes*; Notes shows the folder instead).
+  where Back goes (*back to Notes*; Notes shows the folder instead). Its own
+  bar has the eye, the notes' button and the ⋮, which holds the rest, a kind's
+  pencil included.
   A press on a place goes to it, the note staying among the open notes; a
   press on the marked one closes the note. The keyboard hides the bar and the
   format panel takes the keyboard's place, so the editor's toolbar stands where
@@ -608,8 +610,8 @@ most, in the order of the list above it — and More is always the last.
   how many are open) and the place's own control — Notes' sort, Todo's menu with
   the filter, the sort and the help — in a slot of its own, so that none of them
   moves from one place to the next.
-- In **landscape** the bar is lower, with each name beside its icon, and the
-  app bar is compact.
+- In **landscape** the bar is lower (48), with each name beside its icon, and
+  the app bars are as low.
 - **One +** stands in the same corner of Home, Notes, Todo and the Journal, and
   nowhere else — not on a page, on More or under a note. It opens **New**, a
   bottom sheet: six tiles (*Note*, *From template*, *Task*, *Event*, *Today's

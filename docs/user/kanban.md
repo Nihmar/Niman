@@ -3,7 +3,7 @@
 A **board** is a note whose frontmatter says `type: kanban`. The app shows
 it as columns of cards instead of a document: you move a card by dragging
 it (or from a menu), tick it, edit it and add the next one. It is still an
-ordinary `.md` file — the pencil beside the ⋮ opens the raw editor — and
+ordinary `.md` file — the pencil beside the ⋮ (on a phone, the first entry of the ⋮) opens the raw editor — and
 everything the board writes is plain Markdown, so the same file reads as
 sections and tasks in any other editor.
 

@@ -236,17 +236,35 @@ void main() {
       find.descendant(of: key('tab-home'), matching: find.text('Home')),
     );
     expect(name.dy, closeTo(icon.dy, 2));
+
+    // The app bars above it are low too, a place's and a note's.
+    expect(tester.getSize(find.byType(AppBar).first).height, 48);
+    await tester.tap(noteRow('Note.md'));
+    await settle(tester);
+    expect(find.byType(NoteView), findsOneWidget);
+    expect(tester.getSize(find.byType(AppBar).last).height, 48);
+    expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a narrow phone with large text overflows nothing', (
-    tester,
-  ) async {
+  testWidgets('a narrow phone with large text overflows nothing, on every '
+      'place and under a note', (tester) async {
     tester.platformDispatcher.textScaleFactorTestValue = 1.3;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await boot(tester, size: const Size(320, 640));
-    expect(tester.takeException(), isNull);
-    await tester.tap(key('tab-more'));
+    for (final place in [
+      'tab-home',
+      'tab-todo',
+      'tab-journal',
+      'tab-more',
+      'tab-files',
+    ]) {
+      await tester.tap(key(place));
+      await settle(tester);
+      expect(tester.takeException(), isNull, reason: place);
+    }
+    await tester.tap(noteRow('Note.md'));
     await settle(tester);
-    expect(tester.takeException(), isNull);
+    expect(find.byType(NoteView), findsOneWidget);
+    expect(tester.takeException(), isNull, reason: 'a note');
   });
 }

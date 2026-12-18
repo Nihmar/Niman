@@ -4,7 +4,7 @@ A **list note** is a note whose frontmatter says `type: list`. The app
 shows it as a checklist instead of a document: every task line of the
 note becomes a row you can tick, nest, drag, edit and delete, and a
 field at the bottom adds the next one. The note is still an ordinary
-`.md` file — the raw editor (the pencil beside the ⋮) always has it, and
+`.md` file — the raw editor (the pencil beside the ⋮; on a phone, the first entry of the ⋮) always has it, and
 everything the GUI writes is plain Markdown.
 
 Lists and Shopping lists are [Features](features.md). Switched off, these notes open as plain Markdown with their `type:` kept.

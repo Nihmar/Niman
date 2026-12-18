@@ -16,6 +16,7 @@ import 'package:niman/src/ui/new_sheet/new_fab.dart';
 import 'package:niman/src/ui/new_sheet/new_sheet_flow.dart';
 import 'package:niman/src/ui/ocr/ocr_job_status.dart';
 import 'package:niman/src/ui/phone/phone_app_bar_actions.dart';
+import 'package:niman/src/ui/phone/phone_bar_view.dart';
 import 'package:niman/src/ui/phone/phone_bottom.dart';
 import 'package:niman/src/ui/phone/phone_navigation.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
@@ -210,7 +211,9 @@ final class ShellPhoneChrome {
       // The Shelf's page has its own title row, with its search in it
       // (#1523): the bar is there for the status bar alone, and for the way
       // back of a page.
-      toolbarHeight: tab == ShellTab.shelf && !page && !more ? 0 : null,
+      toolbarHeight: tab == ShellTab.shelf && !page && !more
+          ? 0
+          : PhoneBarView.appBarHeightOf(context),
       leading: page
           ? BackButton(
               key: const Key('hidden-tab-back'),

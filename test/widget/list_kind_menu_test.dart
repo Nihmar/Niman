@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
+import 'package:niman/src/ui/kinds/list_note.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/window_controller.dart';
 import 'package:path/path.dart' as p;
@@ -47,8 +48,12 @@ void main() {
     );
   }
 
-  Future<void> openNote(WidgetTester tester, String content) async {
-    setSurfaceSize(tester, const Size(1200, 900));
+  Future<void> openNote(
+    WidgetTester tester,
+    String content, {
+    Size size = const Size(1200, 900),
+  }) async {
+    setSurfaceSize(tester, size);
     await controller.open(dir.path, create: true);
     File(p.join(dir.path, 'Spesa.md')).writeAsStringSync(content);
     await controller.createNote(
@@ -67,7 +72,10 @@ void main() {
         () => Future<void>.delayed(const Duration(milliseconds: 100)),
       );
       await tester.pump();
-      if (find.byKey(const Key('kind-edit-raw')).evaluate().isNotEmpty) break;
+      if (find.byKey(const Key('kind-edit-raw')).evaluate().isNotEmpty ||
+          find.byType(ListNoteView).evaluate().isNotEmpty) {
+        break;
+      }
     }
     await settle(tester);
   }
@@ -107,5 +115,34 @@ void main() {
     await tester.tap(find.byKey(const Key('note-menu')));
     await settle(tester);
     expect(find.byKey(const Key('note-menu-kindSwitch')), findsNothing);
+  });
+
+  testWidgets('on a phone the kind toggle is in the ⋮: the note bar keeps the '
+      'eye, the notes and the menu', (tester) async {
+    await openNote(
+      tester,
+      '---\ntype: list\n---\n- [ ] Pane\n',
+      size: const Size(390, 844),
+    );
+    expect(find.byKey(const Key('kind-edit-raw')), findsNothing);
+    expect(find.byKey(const Key('kind-show-list')), findsNothing);
+    expect(find.byKey(const Key('open-notes')), findsOneWidget);
+    expect(find.byKey(const Key('note-menu')), findsOneWidget);
+
+    // The pencil is an entry of the ⋮, and goes to the raw editor...
+    await tester.tap(find.byKey(const Key('note-menu')));
+    await settle(tester);
+    expect(find.text(AppStrings.editRawTooltip), findsOneWidget);
+    await tester.tap(find.byKey(const Key('note-menu-kindToggle')));
+    await settle(tester);
+    expect(find.byType(ListNoteView), findsNothing);
+
+    // ...and in raw mode the same entry brings the list back.
+    await tester.tap(find.byKey(const Key('note-menu')));
+    await settle(tester);
+    expect(find.text(AppStrings.showListTooltip), findsOneWidget);
+    await tester.tap(find.byKey(const Key('note-menu-kindToggle')));
+    await settle(tester);
+    expect(find.byType(ListNoteView), findsOneWidget);
   });
 }

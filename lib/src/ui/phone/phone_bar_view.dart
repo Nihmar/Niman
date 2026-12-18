@@ -35,6 +35,13 @@ final class PhoneBarView extends StatelessWidget {
       ? compactHeight
       : height;
 
+  /// The height of the app bars above it in landscape: lower, as the bar is,
+  /// or null for the usual one.
+  static double? appBarHeightOf(BuildContext context) =>
+      MediaQuery.orientationOf(context) == Orientation.landscape
+      ? compactHeight
+      : null;
+
   /// The places, in order.
   final List<ShellDestination> places;
 

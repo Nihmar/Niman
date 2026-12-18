@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/marquee_text.dart';
 import 'package:niman/src/ui/palette/palette_swipe.dart';
+import 'package:niman/src/ui/phone/phone_bar_view.dart';
 import 'package:niman/src/ui/phone/phone_navigation.dart';
 import 'package:niman/src/ui/rail/rail_actions.dart';
 import 'package:niman/src/ui/rail/rail_metrics.dart';
@@ -378,6 +379,9 @@ final class NarrowShellLayout extends StatelessWidget {
                             key: const ValueKey('full-note'),
                             child: Scaffold(
                               appBar: AppBar(
+                                toolbarHeight: PhoneBarView.appBarHeightOf(
+                                  context,
+                                ),
                                 leading: BackButton(
                                   onPressed: props.onCloseFullScreenNote,
                                 ),
