@@ -2623,6 +2623,8 @@ final class LatvianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Ar abiem redaktoriem ieslēgtiem';
   @override
+  String get searchBoxLabel => 'Meklēt vai izpildīt';
+  @override
   String get paletteAll => 'Viss';
   @override
   String get paletteShowAllBeside => 'Rādīt visus rezultātus blakus';

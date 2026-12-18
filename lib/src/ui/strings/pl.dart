@@ -2721,6 +2721,8 @@ final class PolishStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Gdy oba edytory są włączone';
   @override
+  String get searchBoxLabel => 'Szukaj lub uruchom';
+  @override
   String get paletteAll => 'Wszystko';
   @override
   String get paletteShowAllBeside => 'Pokaż wszystkie wyniki obok';

@@ -8,10 +8,12 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/ui/note_history_arrows.dart';
 import 'package:niman/src/ui/note_menu_source.dart';
 import 'package:niman/src/ui/note_tab_bar.dart';
 import 'package:niman/src/ui/pane_split.dart';
 import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/search_box.dart';
 import 'package:niman/src/ui/shell_note_history.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
 import 'package:niman/src/ui/tab_drag.dart';
@@ -38,6 +40,7 @@ final class ShellTabRows {
     required this.sidebarVisible,
     required this.onToggleSidebar,
     required this.dockToggle,
+    required this.openSearch,
   });
 
   /// The panes and their tabs.
@@ -81,6 +84,15 @@ final class ShellTabRows {
 
   /// The dock's button.
   final Widget Function() dockToggle;
+
+  /// Opens the palette under the box at the rectangle: the search box of the
+  /// title bar, or the one at the end of a pane's row.
+  final OpenSearch openSearch;
+
+  /// Back and forward through the notes, for the title bar: the two arrows
+  /// follow the history on their own.
+  Widget historyArrows() =>
+      NoteHistoryArrows(workspace: workspace, history: history);
 
   /// The open notes' tabs over panes [panesWidth] wide, with [filler]
   /// past them. Split right, the row divides at the same x as the panes
@@ -137,6 +149,14 @@ final class ShellTabRows {
                   : () => unawaited(history.forward()),
             ),
           Expanded(child: tabs),
+          // A window without a title bar of the app's own has the search box
+          // here, at the row's end, whole where the row has the room.
+          if (index == last)
+            SearchBox(
+              onOpen: openSearch,
+              width: SearchBox.rowWidth,
+              compact: constraints.maxWidth < SearchBox.rowRoom,
+            ),
           if (index == last) dockToggle(),
         ],
       ),

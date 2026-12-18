@@ -2430,6 +2430,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get commandNeedTwoEditors => '両方のエディターが有効なとき';
   @override
+  String get searchBoxLabel => '検索または実行';
+  @override
   String get paletteAll => 'すべて';
   @override
   String get paletteShowAllBeside => '検索結果をすべて横に表示';

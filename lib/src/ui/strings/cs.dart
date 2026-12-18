@@ -2652,6 +2652,8 @@ final class CzechStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Se zapnutými oběma editory';
   @override
+  String get searchBoxLabel => 'Hledat nebo spustit';
+  @override
   String get paletteAll => 'Vše';
   @override
   String get paletteShowAllBeside => 'Zobrazit všechny výsledky vedle';

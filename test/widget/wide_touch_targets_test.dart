@@ -71,6 +71,8 @@ void main() {
     'note-tab-close-0',
     'tab-new',
     'tab-list',
+    // The palette's box, at the row's end (the magnifier in a row this narrow).
+    'search-box',
     // The panes' own row heads with the sidebar's toggle and ends with
     // the dock's (#1134).
     'tabs-toggle-sidebar',

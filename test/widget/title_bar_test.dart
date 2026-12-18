@@ -18,6 +18,8 @@ import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/marquee_text.dart';
 import 'package:niman/src/ui/rail/rail_metrics.dart';
+import 'package:niman/src/ui/search_box.dart';
+import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/title_bar.dart';
 
 import '../fakes/fake_window_controller.dart';
@@ -27,6 +29,10 @@ Widget _host(
   bool sidebarVisible = true,
   VoidCallback? onToggle,
   RailMetrics rail = const RailMetrics(touch: false, labelled: true),
+  Widget? history,
+  OpenSearch? onOpenSearch,
+  double tabsStart = 0,
+  Widget? menu,
 }) {
   return MaterialApp(
     home: Scaffold(
@@ -36,6 +42,16 @@ Widget _host(
         onToggleSidebar: onToggle ?? () {},
         rail: rail,
         window: window,
+        history: history,
+        onOpenSearch: onOpenSearch,
+        tabsStart: tabsStart,
+        menu: menu,
+        tabs: (drag) => Row(
+          children: [
+            const SizedBox(key: Key('first-tab'), width: 100, height: 30),
+            Expanded(child: drag),
+          ],
+        ),
       ),
     ),
   );
@@ -179,6 +195,121 @@ void main() {
     } finally {
       debugDefaultTargetPlatformOverride = null;
     }
+  });
+
+  // The box that stands for the palette, before the menu.
+  group('the search box', () {
+    final box = find.byKey(const Key('search-box'));
+    const history = SizedBox(
+      key: Key('arrows'),
+      width: AppTitleBar.historyWidth,
+      height: 30,
+    );
+    const menu = SizedBox(key: Key('menu'), width: 44, height: 38);
+
+    Future<void> pumpAt(
+      WidgetTester tester,
+      double width, {
+      OpenSearch? open,
+      double tabsStart = 340,
+    }) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = Size(width, 600);
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        _host(
+          FakeWindowController(),
+          history: history,
+          menu: menu,
+          onOpenSearch: open ?? (_) {},
+          tabsStart: tabsStart,
+        ),
+      );
+    }
+
+    testWidgets('is 250 wide, outlined, before the menu', (tester) async {
+      await pumpAt(tester, 1400);
+      final rect = tester.getRect(box);
+      // The box and the 4 px either side of it that keep it off its neighbours.
+      expect(rect.width, SearchBox.fullWidth - 8);
+      expect(
+        rect.right + 4,
+        tester.getRect(find.byKey(const Key('menu'))).left,
+      );
+      expect(find.text(AppStrings.searchBoxLabel), findsOne);
+      expect(find.text('Ctrl+O'), findsOne);
+    });
+
+    testWidgets('opens the palette under its rectangle, and is no field', (
+      tester,
+    ) async {
+      Rect? opened;
+      await pumpAt(tester, 1400, open: (rect) => opened = rect);
+      expect(find.byType(TextField), findsNothing);
+      await tester.tap(box);
+      expect(opened, tester.getRect(box));
+    });
+
+    testWidgets('shrinks to the magnifier where the tabs would give', (
+      tester,
+    ) async {
+      // The tabs keep 480 px beside the whole box, and more than it.
+      await pumpAt(tester, 1200);
+      expect(tester.getSize(box).width, SearchBox.compactWidth - 8);
+      expect(find.text(AppStrings.searchBoxLabel), findsNothing);
+      expect(find.byIcon(Icons.search), findsOne);
+      final tabs = tester.getRect(find.byKey(const Key('first-tab')));
+      expect(tabs.left, 340, reason: 'the tabs start where the panes do');
+
+      await pumpAt(tester, 1500);
+      expect(tester.getSize(box).width, SearchBox.fullWidth - 8);
+    });
+
+    testWidgets('leaves the tabs the larger part, at any width', (
+      tester,
+    ) async {
+      for (final width in [900.0, 1100.0, 1230.0, 1260.0, 1500.0, 1920.0]) {
+        await pumpAt(tester, width);
+        final size = tester.getSize(box);
+        // From where the panes start to the box's own padding.
+        final tabs = tester.getRect(box).left - 4 - 340;
+        expect(tabs, greaterThan(size.width), reason: '$width');
+        if (size.width > SearchBox.compactWidth) {
+          expect(tabs, greaterThanOrEqualTo(480), reason: '$width');
+        }
+      }
+    });
+
+    testWidgets('shows the key of Go to note read from the map in force', (
+      tester,
+    ) async {
+      final previous = AppKeyMap.current.value;
+      addTearDown(() => AppKeyMap.current.value = previous);
+      await pumpAt(tester, 1400);
+      AppKeyMap.current.value = previous.withBinding(
+        AppCommand.goToNote,
+        const SingleActivator(LogicalKeyboardKey.keyK, control: true),
+      );
+      await tester.pump();
+      expect(find.text('Ctrl+K'), findsOne);
+      expect(find.text('Ctrl+O'), findsNothing);
+    });
+
+    testWidgets('is not drawn where nothing opens', (tester) async {
+      await tester.pumpWidget(_host(FakeWindowController()));
+      expect(box, findsNothing);
+    });
+
+    testWidgets('keeps the tabs where the panes start, the arrows beside the '
+        'toggle', (tester) async {
+      await pumpAt(tester, 1400);
+      final toggle = tester.getRect(find.byKey(const Key('toggle-sidebar')));
+      expect(tester.getTopLeft(find.byKey(const Key('first-tab'))).dx, 340);
+      expect(
+        tester.getRect(find.byKey(const Key('arrows'))).left,
+        toggle.right,
+      );
+    });
   });
 }
 

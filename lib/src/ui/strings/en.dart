@@ -2621,6 +2621,8 @@ final class EnglishStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'With both editors enabled';
   @override
+  String get searchBoxLabel => 'Search or run';
+  @override
   String get paletteAll => 'All';
   @override
   String get paletteShowAllBeside => 'Show all results beside';

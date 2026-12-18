@@ -2659,6 +2659,8 @@ final class SwedishStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Med båda redigerarna aktiverade';
   @override
+  String get searchBoxLabel => 'Sök eller kör';
+  @override
   String get paletteAll => 'Alla';
   @override
   String get paletteShowAllBeside => 'Visa alla resultat bredvid';

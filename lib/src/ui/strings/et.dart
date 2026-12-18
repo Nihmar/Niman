@@ -2618,6 +2618,8 @@ final class EstonianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Kui mõlemad redaktorid on lubatud';
   @override
+  String get searchBoxLabel => 'Otsi või käivita';
+  @override
   String get paletteAll => 'Kõik';
   @override
   String get paletteShowAllBeside => 'Näita kõiki tulemusi kõrval';

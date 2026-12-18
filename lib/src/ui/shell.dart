@@ -1134,6 +1134,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     sidebarVisible: () => _wideLayout.treeShown,
     onToggleSidebar: () => _wideLayout.sidebarToggle,
     dockToggle: _dock.toggle,
+    openSearch: (box) => unawaited(_palette.open(context, below: box)),
   );
 
   /// A tab menu's own actions (#712).
@@ -1515,6 +1516,8 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       windowTitle: narrow ? _windowTitle : _libraryName,
       buildTabs: narrow ? null : _wideLayout.tabsRow,
       tabsStart: () => _wideLayout.tabsStart,
+      historyArrows: narrow ? null : _tabRows.historyArrows(),
+      onOpenSearch: narrow ? null : _tabRows.openSearch,
       // A Mac's commands are in the system's menu bar ([MacMenuBar]).
       menu: narrow || systemMenuBar
           ? null

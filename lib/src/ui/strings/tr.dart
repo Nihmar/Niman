@@ -2595,6 +2595,8 @@ final class TurkishStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Her iki düzenleyici de etkinken';
   @override
+  String get searchBoxLabel => 'Ara veya çalıştır';
+  @override
   String get paletteAll => 'Tümü';
   @override
   String get paletteShowAllBeside => 'Tüm sonuçları yanda göster';

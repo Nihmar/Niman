@@ -2697,6 +2697,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'З обома увімкненими редакторами';
   @override
+  String get searchBoxLabel => 'Шукати або виконати';
+  @override
   String get paletteAll => 'Усе';
   @override
   String get paletteShowAllBeside => 'Показати всі результати збоку';

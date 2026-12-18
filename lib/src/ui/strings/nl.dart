@@ -2687,6 +2687,8 @@ final class DutchStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Met beide editors ingeschakeld';
   @override
+  String get searchBoxLabel => 'Zoeken of uitvoeren';
+  @override
   String get paletteAll => 'Alles';
   @override
   String get paletteShowAllBeside => 'Alle resultaten ernaast tonen';

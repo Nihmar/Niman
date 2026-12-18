@@ -2701,6 +2701,8 @@ final class RomanianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Cu ambele editoare activate';
   @override
+  String get searchBoxLabel => 'Caută sau rulează';
+  @override
   String get paletteAll => 'Tot';
   @override
   String get paletteShowAllBeside => 'Arată toate rezultatele alături';

@@ -2598,6 +2598,8 @@ final class HindiStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'दोनों एडिटर चालू होने पर';
   @override
+  String get searchBoxLabel => 'खोजें या चलाएँ';
+  @override
   String get paletteAll => 'सभी';
   @override
   String get paletteShowAllBeside => 'सभी परिणाम बगल में दिखाएँ';

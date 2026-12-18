@@ -2656,6 +2656,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Me të dy redaktuesit aktivë';
   @override
+  String get searchBoxLabel => 'Kërko ose ekzekuto';
+  @override
   String get paletteAll => 'Të gjitha';
   @override
   String get paletteShowAllBeside => 'Shfaq të gjitha rezultatet anash';

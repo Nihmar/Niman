@@ -2673,6 +2673,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Со двата вклучени уредувачи';
   @override
+  String get searchBoxLabel => 'Барај или изврши';
+  @override
   String get paletteAll => 'Сè';
   @override
   String get paletteShowAllBeside => 'Прикажи ги сите резултати настрана';

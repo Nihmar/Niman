@@ -2692,6 +2692,8 @@ final class BosnianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'S oba uključena uređivača';
   @override
+  String get searchBoxLabel => 'Traži ili pokreni';
+  @override
   String get paletteAll => 'Sve';
   @override
   String get paletteShowAllBeside => 'Prikaži sve rezultate sa strane';

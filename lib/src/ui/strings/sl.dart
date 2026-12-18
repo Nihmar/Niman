@@ -2652,6 +2652,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Z obema vklopljenima urejevalnikoma';
   @override
+  String get searchBoxLabel => 'Išči ali zaženi';
+  @override
   String get paletteAll => 'Vse';
   @override
   String get paletteShowAllBeside => 'Pokaži vse rezultate ob strani';

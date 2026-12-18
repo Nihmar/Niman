@@ -2642,6 +2642,8 @@ final class HungarianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Mindkét szerkesztő bekapcsolásával';
   @override
+  String get searchBoxLabel => 'Keresés vagy futtatás';
+  @override
   String get paletteAll => 'Mind';
   @override
   String get paletteShowAllBeside => 'Összes találat megjelenítése oldalt';

@@ -2693,6 +2693,8 @@ final class SerbianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Са оба укључена уређивача';
   @override
+  String get searchBoxLabel => 'Тражи или покрени';
+  @override
   String get paletteAll => 'Све';
   @override
   String get paletteShowAllBeside => 'Прикажи све резултате са стране';

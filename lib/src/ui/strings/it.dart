@@ -2684,6 +2684,8 @@ final class ItalianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Con entrambi gli editor abilitati';
   @override
+  String get searchBoxLabel => 'Cerca o esegui';
+  @override
   String get paletteAll => 'Tutto';
   @override
   String get paletteShowAllBeside => 'Mostra tutti i risultati a lato';

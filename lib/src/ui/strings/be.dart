@@ -2691,6 +2691,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'З абодвума ўключанымі рэдактарамі';
   @override
+  String get searchBoxLabel => 'Шукаць або выканаць';
+  @override
   String get paletteAll => 'Усе';
   @override
   String get paletteShowAllBeside => 'Паказаць усе вынікі збоку';

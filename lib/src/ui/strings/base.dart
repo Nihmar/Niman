@@ -1485,6 +1485,7 @@ abstract base class Strings {
   String get commandNeedZenRoom;
   String get commandNeedPreview;
   String get commandNeedTwoEditors;
+  String get searchBoxLabel;
   String get paletteAll;
   String get paletteShowAllBeside;
   String get paletteShowAll;

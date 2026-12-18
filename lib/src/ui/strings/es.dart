@@ -2683,6 +2683,8 @@ final class SpanishStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Con ambos editores activados';
   @override
+  String get searchBoxLabel => 'Buscar o ejecutar';
+  @override
   String get paletteAll => 'Todo';
   @override
   String get paletteShowAllBeside => 'Mostrar todos los resultados al lado';

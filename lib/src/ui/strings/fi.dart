@@ -2666,6 +2666,8 @@ final class FinnishStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Kun molemmat editorit ovat käytössä';
   @override
+  String get searchBoxLabel => 'Hae tai suorita';
+  @override
   String get paletteAll => 'Kaikki';
   @override
   String get paletteShowAllBeside => 'Näytä kaikki tulokset vieressä';

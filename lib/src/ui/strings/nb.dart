@@ -2630,6 +2630,8 @@ final class NorwegianStrings extends Strings {
   String get commandNeedTwoEditors =>
       'Med begge redigeringsprogrammene slått på';
   @override
+  String get searchBoxLabel => 'Søk eller kjør';
+  @override
   String get paletteAll => 'Alle';
   @override
   String get paletteShowAllBeside => 'Vis alle resultater ved siden av';

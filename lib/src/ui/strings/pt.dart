@@ -2659,6 +2659,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Com os dois editores ativados';
   @override
+  String get searchBoxLabel => 'Procurar ou executar';
+  @override
   String get paletteAll => 'Tudo';
   @override
   String get paletteShowAllBeside => 'Mostrar todos os resultados ao lado';

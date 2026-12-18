@@ -2665,6 +2665,8 @@ final class SlovakStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'So zapnutými oboma editormi';
   @override
+  String get searchBoxLabel => 'Hľadať alebo spustiť';
+  @override
   String get paletteAll => 'Všetko';
   @override
   String get paletteShowAllBeside => 'Zobraziť všetky výsledky vedľa';

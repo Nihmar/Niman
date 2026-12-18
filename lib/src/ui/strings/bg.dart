@@ -2665,6 +2665,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'С двата включени редактора';
   @override
+  String get searchBoxLabel => 'Търсене или изпълнение';
+  @override
   String get paletteAll => 'Всичко';
   @override
   String get paletteShowAllBeside => 'Показване на всички резултати отстрани';

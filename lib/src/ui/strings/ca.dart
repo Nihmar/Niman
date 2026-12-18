@@ -2690,6 +2690,8 @@ final class CatalanStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Amb tots dos editors activats';
   @override
+  String get searchBoxLabel => 'Cerca o executa';
+  @override
   String get paletteAll => 'Tot';
   @override
   String get paletteShowAllBeside => 'Mostra tots els resultats al costat';

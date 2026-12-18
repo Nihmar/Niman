@@ -2378,6 +2378,8 @@ final class ChineseStrings extends Strings {
   @override
   String get commandNeedTwoEditors => '两个编辑器均已启用';
   @override
+  String get searchBoxLabel => '搜索或运行';
+  @override
   String get paletteAll => '全部';
   @override
   String get paletteShowAllBeside => '在旁边显示所有结果';

@@ -2701,6 +2701,8 @@ final class GermanStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Wenn beide Editoren aktiviert sind';
   @override
+  String get searchBoxLabel => 'Suchen oder ausführen';
+  @override
   String get paletteAll => 'Alle';
   @override
   String get paletteShowAllBeside => 'Alle Ergebnisse daneben anzeigen';

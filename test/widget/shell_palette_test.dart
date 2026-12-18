@@ -346,6 +346,18 @@ void main() {
     expect(find.byKey(const Key('tree-island')), findsOne);
   });
 
+  testWidgets('it hangs under the box of the title bar where there is one', (
+    tester,
+  ) async {
+    await pumpAt(tester, const Size(1400, 900));
+    final box = tester.getRect(find.byKey(const Key('search-box')));
+    await tester.tap(find.byKey(const Key('search-box')));
+    await settle(tester);
+    final panel = tester.getRect(find.byKey(const Key('command-palette')));
+    expect(panel.top, closeTo(box.bottom + 6, 1));
+    expect(chipOn(tester), PaletteFilter.all);
+  });
+
   // #206 moved the phone's commands out of the Search tab and into a
   // palette of its own; phone_palette_test covers the ways in.
 }

@@ -6,9 +6,11 @@ Search is one of the [Features](features.md). Switched off, there is no search s
 
 ## One search
 
-`Ctrl/⌘+O` (**Go to note**) and `Ctrl/⌘+Shift+P` (the command palette) open
-one overlay for everything that can be found. It has a field and, at the
-field's right, a chip to keep to one kind (**All**, **Notes**, **Tasks**,
+The box at the top of the window — *Search or run*, with the key of **Go to
+note**, `Ctrl/⌘+O` — is the way to everything that can be found. It is not a
+field: it opens one overlay under it, where the typing is, and so do
+`Ctrl/⌘+O` (**Go to note**) and `Ctrl/⌘+Shift+P` (the command palette). The
+overlay has a field and, at the field's right, a chip to keep to one kind (**All**, **Notes**, **Tasks**,
 **Commands**; `Tab` and `Shift+Tab` move between them, and the line at the foot
 says so). It lists, in this order:
 
@@ -33,8 +35,9 @@ The last row, set apart under the list and always there once something is
 typed, is **Show all results beside** (`Ctrl/⌘+Shift+F`): it shows the Search
 column on the text typed and puts the cursor in its field. With nothing typed
 the overlay offers what was used lately. `Ctrl/⌘+O` opens it on **All**,
-`Ctrl/⌘+Shift+P` on **Commands**, in the window's upper middle; on a phone it
-is full width, and the last row, *Show all results*, opens the Search page.
+`Ctrl/⌘+Shift+P` on **Commands**; it hangs under the box, or in the window's
+upper middle where there is none, and on a phone it is full width, and the last
+row, *Show all results*, opens the Search page.
 
 On a wide window Search is a **sidebar view** beside the note: picking it
 shows the field and the results in the left island in place of the tree,

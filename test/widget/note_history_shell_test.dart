@@ -10,6 +10,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
+import 'package:niman/src/ui/note_history_arrows.dart';
+import 'package:niman/src/ui/title_bar.dart';
 import 'package:niman/src/ui/window_controller.dart';
 
 import '../fakes/fake_library_session.dart';
@@ -161,5 +163,78 @@ void main() {
 
     await alt(tester, LogicalKeyboardKey.arrowLeft);
     expect(shown(), 'alpha.md');
+  });
+
+  // The arrows of the title bar, beside the sidebar's toggle.
+  group('the title bar arrows', () {
+    final back = find.byKey(const Key('title-back'));
+    final forward = find.byKey(const Key('title-forward'));
+    bool enabled(WidgetTester tester, Finder arrow) =>
+        tester.widget<IconButton>(arrow).onPressed != null;
+
+    testWidgets('step through the notes and say where there is nowhere to go', (
+      tester,
+    ) async {
+      await pumpShell(tester);
+      expect(enabled(tester, back), isFalse);
+      expect(enabled(tester, forward), isFalse);
+
+      await show(tester, 'alpha.md');
+      await show(tester, 'beta.md');
+      expect(enabled(tester, back), isTrue);
+      expect(enabled(tester, forward), isFalse);
+
+      await tester.tap(back);
+      await settle(tester);
+      expect(shown(), 'alpha.md');
+      expect(enabled(tester, back), isFalse);
+      expect(enabled(tester, forward), isTrue);
+
+      await tester.tap(forward);
+      await settle(tester);
+      expect(shown(), 'beta.md');
+    });
+
+    testWidgets('sit beside the toggle and keep their place as notes open', (
+      tester,
+    ) async {
+      await pumpShell(tester);
+      final toggle = tester.getRect(find.byKey(const Key('toggle-sidebar')));
+      final before = tester.getRect(back);
+      expect(before.left, closeTo(toggle.right, 0.5));
+      expect(tester.getRect(forward).left, closeTo(before.right, 0.5));
+
+      await show(tester, 'alpha.md');
+      await show(tester, 'beta.md');
+      await show(tester, 'gamma.md');
+      expect(tester.getRect(back), before);
+      expect(tester.getRect(forward).left, closeTo(before.right, 0.5));
+    });
+
+    testWidgets('carry the keys they run on in their tooltips', (tester) async {
+      await pumpShell(tester);
+      expect(tester.widget<IconButton>(back).tooltip, contains('Alt+Left'));
+      expect(tester.widget<IconButton>(forward).tooltip, contains('Alt+Right'));
+    });
+
+    testWidgets('follow the history on their own, the bar not built again', (
+      tester,
+    ) async {
+      await pumpShell(tester);
+      await show(tester, 'alpha.md');
+      await show(tester, 'beta.md');
+      final arrows = tester.state(find.byType(NoteHistoryArrows));
+      final bar = tester.widget<AppTitleBar>(find.byType(AppTitleBar));
+
+      // The history moves under a keystroke, and the arrows follow it.
+      await alt(tester, LogicalKeyboardKey.arrowLeft);
+      expect(enabled(tester, forward), isTrue);
+      expect(tester.state(find.byType(NoteHistoryArrows)), same(arrows));
+
+      // Only the arrows listen: a change that leaves the history as it is
+      // builds nothing of theirs.
+      await tester.pump();
+      expect(tester.widget<AppTitleBar>(find.byType(AppTitleBar)), same(bar));
+    });
   });
 }

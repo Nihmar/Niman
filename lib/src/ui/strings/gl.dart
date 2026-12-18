@@ -2660,6 +2660,8 @@ final class GalicianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Cos dous editores activados';
   @override
+  String get searchBoxLabel => 'Buscar ou executar';
+  @override
   String get paletteAll => 'Todo';
   @override
   String get paletteShowAllBeside => 'Amosar todos os resultados ao lado';

@@ -2625,6 +2625,8 @@ final class DanishStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Med begge editorer slået til';
   @override
+  String get searchBoxLabel => 'Søg eller kør';
+  @override
   String get paletteAll => 'Alle';
   @override
   String get paletteShowAllBeside => 'Vis alle resultater ved siden af';

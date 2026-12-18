@@ -2664,6 +2664,8 @@ final class BasqueStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Bi editoreak gaituta';
   @override
+  String get searchBoxLabel => 'Bilatu edo exekutatu';
+  @override
   String get paletteAll => 'Denak';
   @override
   String get paletteShowAllBeside => 'Erakutsi emaitza guztiak alboan';
