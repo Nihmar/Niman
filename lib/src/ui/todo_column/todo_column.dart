@@ -14,9 +14,9 @@ import 'package:niman/src/todo/todo_controller.dart';
 import 'package:niman/src/todo/todo_filter.dart';
 import 'package:niman/src/todo/todo_list_view.dart';
 import 'package:niman/src/ui/column_header.dart';
+import 'package:niman/src/ui/column_row.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/strings.dart';
-import 'package:niman/src/ui/todo_column/todo_column_row.dart';
 import 'package:niman/src/ui/todo_filter_labels.dart';
 import 'package:niman/src/ui/todo_list_actions.dart';
 
@@ -138,7 +138,7 @@ final class _TodoColumnState extends State<TodoColumn> {
       final MapEntry(key: range, value: icon) = _ranges.entries.elementAt(
         index,
       );
-      return TodoColumnRow(
+      return ColumnRow(
         key: Key('todo-column-${range.name}'),
         icon: icon,
         label: todoDueRangeLabel(range),
@@ -154,7 +154,7 @@ final class _TodoColumnState extends State<TodoColumn> {
       at--;
       if (at < tokens.length) {
         final token = tokens[at];
-        return TodoColumnRow(
+        return ColumnRow(
           key: Key('todo-column-${token.token}'),
           icon: Icons.label_outline,
           label: token.name,

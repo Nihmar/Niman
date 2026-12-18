@@ -1,23 +1,30 @@
 // The wide shell's places each have the column that suits them in the left
-// island: the notes' tree, the search, the decks, the task views. Home has
-// none, and the island gives up its width. Every page and column opened
-// stays mounted, and a move from one place to the next builds none of them
-// again.
+// island: the notes' tree, the search, the decks, the task views, the
+// books' read states and catalogs. Home has none, and the island gives up
+// its width. Every page and column opened stays mounted, and a move from one
+// place to the next builds none of them again.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/library/library_state.dart';
+import 'package:niman/src/shelf/grid/shelf_read_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
+import 'package:niman/src/ui/column_row.dart';
 import 'package:niman/src/ui/hidden_slot.dart';
 import 'package:niman/src/ui/home/home_screen.dart';
 import 'package:niman/src/ui/journal/journal_browser.dart';
 import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/rail/shell_rail.dart';
 import 'package:niman/src/ui/search_screen.dart';
+import 'package:niman/src/ui/shelf/shelf_column.dart';
+import 'package:niman/src/ui/shelf/shelf_library_page.dart';
+import 'package:niman/src/ui/shelf/shelf_place.dart';
+import 'package:niman/src/ui/shelf/shelf_view.dart';
 import 'package:niman/src/ui/shell_detail_pane.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
+import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/todo_column/todo_column.dart';
 import 'package:niman/src/ui/todo_tab.dart';
 import 'package:niman/src/ui/tree.dart';
@@ -69,6 +76,7 @@ void main() {
   final toggle = find.byKey(const Key('toggle-sidebar'));
   final treeHeader = find.byKey(const Key('tree-header'));
   final todoHeader = find.byKey(const Key('todo-header'));
+  final shelfHeader = find.byKey(const Key('shelf-header'));
   final island = find.byKey(const Key('tree-island'));
   final panes = find.byKey(const Key('panes-island'));
 
@@ -90,6 +98,12 @@ void main() {
     await go(tester, 'search');
     expect(find.byType(SearchScreen).hitTestable(), findsOne);
     expect(todoHeader, findsNothing);
+
+    await go(tester, 'shelf');
+    expect(shelfHeader, findsOne);
+    expect(find.byKey(const Key('shelf-column-all')), findsOne);
+    expect(find.byType(ShelfView), findsOne);
+    expect(treeHeader, findsNothing);
 
     // The Journal has no column of its own yet: the tree stays by it.
     await go(tester, 'journal');
@@ -198,6 +212,89 @@ void main() {
     expect(find.textContaining('call the bank'), findsOne);
   }, variant: desktopDensity);
 
+  testWidgets("the Books are a page in the pane with a chip, the notes' tabs "
+      'where they were, and no slot of their own', (tester) async {
+    await pumpWide(tester);
+    await tester.tap(noteRow('alpha.md'));
+    await settle(tester);
+    final add = find.byKey(const Key('tab-new'));
+    final at = tester.getTopLeft(add);
+    final note = tester.state(find.byType(NoteView));
+
+    await go(tester, 'shelf');
+    expect(find.byKey(const Key('content-tab-shelf')), findsOne);
+    expect(find.byKey(const Key('content-pane-shelf')), findsOne);
+    expect(
+      tester.getRect(find.byType(ShelfView)).left,
+      tester.getRect(panes).left,
+      reason: 'in the pane, beside the column and not over it',
+    );
+    expect(tester.getTopLeft(add), at);
+
+    await go(tester, 'files');
+    expect(tester.state(find.byType(NoteView)), same(note));
+  }, variant: desktopDensity);
+
+  testWidgets('the Books column shows or hides as the others do, and the '
+      'page gives its header what the column does not offer', (tester) async {
+    await pumpWide(tester);
+    await go(tester, 'shelf');
+    expect(find.byKey(const Key('shelf-state-all')), findsNothing);
+    expect(find.byKey(const Key('shelf-catalogs')), findsNothing);
+    final title = find.byKey(const Key('shelf-title'));
+    final page = tester.getRect(find.byType(ShelfView));
+
+    await go(tester, 'shelf');
+    expect(shelfHeader, findsNothing);
+    expect(place(tester), ShellTab.shelf, reason: 'still on the Books');
+    for (final state in ['all', 'reading', 'unread', 'read']) {
+      expect(find.byKey(Key('shelf-state-$state')), findsOne);
+    }
+    expect(find.byKey(const Key('shelf-catalogs')), findsOne);
+    expect(tester.getRect(find.byType(ShelfView)).left, lessThan(page.left));
+    expect(title, findsOne);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.f9);
+    await settle(tester);
+    expect(shelfHeader, findsOne);
+    expect(find.byKey(const Key('shelf-state-all')), findsNothing);
+    expect(find.byKey(const Key('shelf-catalogs')), findsNothing);
+    expect(tester.getRect(find.byType(ShelfView)), page);
+  }, variant: desktopDensity);
+
+  testWidgets('a row of the Books column sets what the page shows, and the '
+      'selected row is the one the page matches', (tester) async {
+    await pumpWide(tester);
+    await go(tester, 'shelf');
+    ColumnRow row(String state) =>
+        tester.widget<ColumnRow>(find.byKey(Key('shelf-column-$state')));
+    ShelfPlace placeOfShelf() => tester
+        .widget<ShelfColumn>(find.byType(ShelfColumn, skipOffstage: false))
+        .place;
+    expect(row('all').selected, isTrue);
+
+    await tester.tap(find.byKey(const Key('shelf-column-unread')));
+    await settle(tester);
+    expect(placeOfShelf().grid.filter.state, ShelfReadState.unread);
+    expect(row('unread').selected, isTrue);
+    expect(row('all').selected, isFalse);
+    expect(
+      tester.widget<Text>(find.byKey(const Key('shelf-title'))).data,
+      AppStrings.shelfUnread,
+    );
+  }, variant: desktopDensity);
+
+  testWidgets('Back leaves the Books page for the notes', (tester) async {
+    await pumpWide(tester);
+    await tester.tap(noteRow('alpha.md'));
+    await settle(tester);
+    await go(tester, 'shelf');
+    expect(await tester.binding.handlePopRoute(), isTrue);
+    await settle(tester);
+    expect(place(tester), ShellTab.files);
+    expect(find.byType(NoteView), findsOne);
+  }, variant: desktopDensity);
+
   group('going round every place', () {
     /// The widgets whose instance and State a move must keep.
     final kept = <String, Finder>{
@@ -205,6 +302,9 @@ void main() {
       'the notes': find.byType(ShellDetailPane, skipOffstage: false),
       'the Todo column': find.byType(TodoColumn, skipOffstage: false),
       'the Todo page': find.byType(TodoTab, skipOffstage: false),
+      'the Books column': find.byType(ShelfColumn, skipOffstage: false),
+      'the Books page': find.byType(ShelfView, skipOffstage: false),
+      'the Books grid': find.byType(ShelfLibraryPage, skipOffstage: false),
       'Home': find.byType(HomeScreen, skipOffstage: false),
       'the Journal': find.byType(JournalBrowser, skipOffstage: false),
       'the search': find.byType(SearchScreen, skipOffstage: false),
@@ -213,7 +313,14 @@ void main() {
     Future<void> visitAll(WidgetTester tester) async {
       await tester.tap(noteRow('alpha.md'));
       await settle(tester);
-      for (final name in ['search', 'todo', 'home', 'journal', 'files']) {
+      for (final name in [
+        'search',
+        'todo',
+        'shelf',
+        'home',
+        'journal',
+        'files',
+      ]) {
         await go(tester, name);
       }
     }
@@ -233,7 +340,14 @@ void main() {
       final note = tester.state(find.byType(NoteView, skipOffstage: false));
       final tabs = tester.getRect(find.byKey(const Key('note-tab-0')));
 
-      for (final name in ['todo', 'home', 'journal', 'search', 'files']) {
+      for (final name in [
+        'todo',
+        'shelf',
+        'home',
+        'journal',
+        'search',
+        'files',
+      ]) {
         await go(tester, name);
         for (final MapEntry(:key, value: finder) in kept.entries) {
           expect(finder, findsOne, reason: '$name: $key');
@@ -259,7 +373,14 @@ void main() {
           key: tester.widget(finder),
       };
 
-      for (final name in ['todo', 'home', 'journal', 'search', 'files']) {
+      for (final name in [
+        'todo',
+        'shelf',
+        'home',
+        'journal',
+        'search',
+        'files',
+      ]) {
         await go(tester, name);
         for (final MapEntry(:key, value: finder) in kept.entries) {
           expect(
@@ -282,6 +403,10 @@ void main() {
       expect(hidden('todo'), isFalse);
       expect(hidden('home'), isTrue);
       expect(hidden('journal'), isTrue);
+      expect(hidden('shelf'), isTrue);
+      await go(tester, 'shelf');
+      expect(hidden('shelf'), isFalse);
+      expect(hidden('todo'), isTrue);
       await go(tester, 'journal');
       expect(hidden('todo'), isTrue);
       expect(hidden('journal'), isFalse);
@@ -290,6 +415,7 @@ void main() {
         hidden('todo'),
         hidden('home'),
         hidden('journal'),
+        hidden('shelf'),
       ], everyElement(isTrue));
       // A page out of sight is not on a ticker either.
       expect(

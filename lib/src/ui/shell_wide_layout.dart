@@ -56,6 +56,7 @@ final class ShellWideLayout {
     required this.context,
   }) {
     _bindReaderColumn();
+    bodies.shelf.columnBeside = () => columnBeside;
   }
 
   /// Where the shell is: the tab on screen.
@@ -319,6 +320,12 @@ final class ShellWideLayout {
       (treeShape == TreeShape.beside
           ? selection.sidebarVisible
           : selection.treeOver);
+
+  /// Whether the column stands docked beside the panes, on screen: what a
+  /// page that offers what its column offers leaves out. One lying over the
+  /// panes is not: it closes on a pick and the page has all it needs.
+  bool get columnBeside =>
+      treeShown && treeShape == TreeShape.beside && !immersive.inZen;
 
   /// The sidebar's toggle: the docked column's, or the one over the panes.
   /// It does nothing where the place has no column — the controls show it

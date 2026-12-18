@@ -78,13 +78,14 @@ enum ShellTab {
 }
 
 /// The destinations that are content, not a place of their own on a wide
-/// window (#712): Home, Todo and the Journal are pinned in a pane, with the
-/// tree, the panes and the dock beside them. A phone keeps each as a whole
-/// destination.
+/// window (#712): Home, Todo, the Journal and the Books are pinned in a pane,
+/// with the tree, the panes and the dock beside them. A phone keeps each as a
+/// whole destination.
 const Set<ShellTab> contentTabs = {
   ShellTab.home,
   ShellTab.todo,
   ShellTab.journal,
+  ShellTab.shelf,
 };
 
 /// The feature [tab] belongs to (#1109), or null for a destination that is

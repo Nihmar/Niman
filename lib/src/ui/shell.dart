@@ -1761,7 +1761,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     column: () => _wideLayout.column,
     searchSlot: (controller) => _bodies.searchSlot(controller, tree: true),
     study: () => _study,
-    todoColumn: _bodies.todoColumn,
+    placeColumn: _bodies.placeColumn,
     panes: _notePanes.panes,
     zenPanes: _notePanes.zenPanes,
     treeDivider: _wideLayout.treeDivider,

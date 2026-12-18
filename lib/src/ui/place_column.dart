@@ -6,9 +6,9 @@
 /// an answer of its own.
 ///
 /// A place whose column is not here yet keeps what it had: the Journal the
-/// notes' tree, the Books their own slot. Giving one its column is a new
-/// [PlaceColumn] value and an entry in [placeColumnOf] and in the wide
-/// body's list of columns (`ShellWideBody`).
+/// notes' tree. Giving one its column is a new [PlaceColumn] value and an
+/// entry in [placeColumnOf] and in the wide body's list of columns
+/// (`ShellWideBody`).
 library;
 
 import 'package:niman/src/ui/shell_navigation.dart';
@@ -26,6 +26,9 @@ enum PlaceColumn {
 
   /// The task list's own views: due ranges, projects, contexts and tags.
   todo,
+
+  /// The Shelf's: the read states, the catalogs.
+  books,
 }
 
 /// Whether [tab] is its column: the notes, the search and the decks are the
@@ -44,7 +47,7 @@ PlaceColumn? placeColumnOf(ShellTab tab) => switch (tab) {
   ShellTab.search => PlaceColumn.search,
   ShellTab.study => PlaceColumn.study,
   ShellTab.todo => PlaceColumn.todo,
-  // Home is a page of its own; the Books have a slot of their own, which
-  // covers the island; Settings floats over the shell.
-  ShellTab.home || ShellTab.shelf || ShellTab.settings => null,
+  ShellTab.shelf => PlaceColumn.books,
+  // Home is a page of its own; Settings floats over the shell.
+  ShellTab.home || ShellTab.settings => null,
 };

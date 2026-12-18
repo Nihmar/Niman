@@ -65,6 +65,9 @@ final class FakeShelfGridSource implements ShelfGridSource {
   List<ShelfItem> books;
   bool hold;
   Object? failWith;
+
+  /// What [counts] answers; the books by kind when null.
+  ShelfCounts? counted;
   final List<FakePageCall> calls = [];
   int countCalls = 0;
 
@@ -114,7 +117,7 @@ final class FakeShelfGridSource implements ShelfGridSource {
   @override
   Future<ShelfCounts> counts() async {
     countCalls++;
-    return ShelfCounts(kinds: {BookKind.epub: books.length});
+    return counted ?? ShelfCounts(kinds: {BookKind.epub: books.length});
   }
 
   @override

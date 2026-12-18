@@ -61,7 +61,7 @@ final class ShellWideBody {
     required this.column,
     required this.searchSlot,
     required this.study,
-    required this.todoColumn,
+    required this.placeColumn,
     required this.panes,
     required this.zenPanes,
     required this.treeDivider,
@@ -110,13 +110,14 @@ final class ShellWideBody {
   /// The decks and the Study tree.
   final ShellStudy Function() study;
 
-  /// The Todo place's column, under a header `headerHeight` tall; `onPicked`
-  /// hears a row pressed.
-  final Widget Function({
+  /// The column of a place with a page of its own — Todo, the Books — under
+  /// a header `headerHeight` tall; `onPicked` hears a row pressed.
+  final Widget Function(
+    PlaceColumn column, {
     required double headerHeight,
     required VoidCallback onPicked,
   })
-  todoColumn;
+  placeColumn;
 
   /// The panes of the wide layout (#23).
   final Widget Function(LibrarySession controller) panes;
@@ -327,7 +328,8 @@ final class ShellWideBody {
           PlaceColumn.notes => _notesColumn(context, controller, headerHeight),
           PlaceColumn.search => searchSlot(controller),
           PlaceColumn.study => study().view(context),
-          PlaceColumn.todo => todoColumn(
+          PlaceColumn.todo || PlaceColumn.books => placeColumn(
+            column,
             headerHeight: headerHeight,
             onPicked: _closeOver,
           ),

@@ -1,6 +1,7 @@
 // #1523: the Shelf in the shell — a destination of the rail and of the
-// phone's bar, reached by its key, and gone with the readers; and in
-// Settings, the way to the first catalog that needs no Shelf.
+// phone's bar, reached by its key, and gone with the readers; a page in the
+// pane on a tablet, with its column lying over it; and in Settings, the way
+// to the first catalog that needs no Shelf.
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -16,12 +17,15 @@ import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
 import 'package:niman/src/opds/library_books.dart';
 import 'package:niman/src/shelf/grid/shelf_filter.dart';
+import 'package:niman/src/shelf/grid/shelf_read_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/settings_area_features.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_header.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_search_field.dart';
 import 'package:niman/src/ui/shelf/settings_catalogs.dart';
+import 'package:niman/src/ui/shelf/shelf_library_page.dart';
+import 'package:niman/src/ui/shelf/shelf_shape.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/window_controller.dart';
 import 'package:path/path.dart' as p;
@@ -94,12 +98,12 @@ void main() {
 
       await shelfKey(tester);
       expect(find.byKey(const Key('shelf-view')), findsOneWidget);
-      expect(find.byKey(const Key('shelf-column')), findsOneWidget);
       expect(
         find.byKey(const PageStorageKey<String>('shelf-library-page')),
         findsOneWidget,
       );
       expect(find.byKey(const Key('rail-shelf')), findsOneWidget);
+      expect(find.byKey(const Key('shelf-column')), findsNothing);
 
       // It sits between Home and Study in the rail's order.
       final order = [
@@ -129,9 +133,46 @@ void main() {
       expect(find.byKey(const Key('rail-shelf')), findsOneWidget);
     }, variant: tabletPlatform);
 
-    testWidgets('upright, the page has no column and a Catalogs button', (
+    testWidgets('the column lies over the page, and closes on a pick', (
       tester,
     ) async {
+      await pumpTabletShell(
+        tester,
+        controller: controller,
+        filePicker: filePicker,
+      );
+      await tester.tap(find.byKey(const Key('rail-shelf')));
+      await settle(tester);
+      final toggle = find.byKey(const Key('tabs-toggle-sidebar'));
+      final scrim = find.byKey(const Key('tree-scrim'));
+      // The page has what the column, closed, does not offer.
+      expect(find.byKey(const Key('shelf-column')), findsNothing);
+      expect(find.byKey(const Key('shelf-state-reading')), findsOneWidget);
+      expect(find.byKey(const Key('shelf-catalogs')), findsOneWidget);
+
+      await tester.tap(toggle);
+      await settle(tester);
+      expect(find.byKey(const Key('shelf-column')).hitTestable(), findsOne);
+      expect(scrim, findsOne);
+      // Opening it moves nothing on the page: its chips stay under it.
+      expect(find.byKey(const Key('shelf-state-reading')), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('shelf-column-reading')));
+      await settle(tester);
+      expect(find.byKey(const Key('shelf-column')).hitTestable(), findsNothing);
+      expect(scrim, findsNothing);
+      final page = tester.widget<ShelfLibraryPage>(
+        find.byType(ShelfLibraryPage),
+      );
+      expect(page.controller.filter.state, ShelfReadState.reading);
+      expect(
+        tester.widget<Text>(find.byKey(const Key('shelf-title'))).data,
+        AppStrings.shelfReading,
+      );
+    }, variant: tabletPlatform);
+
+    testWidgets('upright, the page has a Catalogs button and its column over '
+        'it', (tester) async {
       await pumpTabletShell(
         tester,
         controller: controller,
@@ -147,6 +188,52 @@ void main() {
       );
       expect(find.byKey(const Key('shelf-column')), findsNothing);
       expect(find.byKey(const Key('shelf-catalogs')), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('tabs-toggle-sidebar')));
+      await settle(tester);
+      expect(find.byKey(const Key('shelf-column')).hitTestable(), findsOne);
+      expect(find.byKey(const Key('shelf-catalogs')), findsOneWidget);
+    }, variant: tabletPlatform);
+
+    testWidgets("a book's page is pushed when the tablet is held upright, "
+        "whatever the pane's width", (tester) async {
+      await pumpTabletShell(
+        tester,
+        controller: controller,
+        filePicker: filePicker,
+        size: tabletPortrait,
+      );
+      await tester.tap(find.byKey(const Key('rail-shelf')));
+      await settle(tester);
+      final context = tester.element(find.byType(ShelfLibraryPage));
+      expect(ShelfShape.inPane(context), isFalse);
+      expect(
+        ShelfShape.bookPage(context, 800),
+        BookPageShape.pushed,
+        reason: 'held upright, whatever the pane holds',
+      );
+    }, variant: tabletPlatform);
+
+    testWidgets("a book's page stands in the pane in landscape, by the "
+        "pane's own width", (tester) async {
+      await pumpTabletShell(
+        tester,
+        controller: controller,
+        filePicker: filePicker,
+      );
+      await tester.tap(find.byKey(const Key('rail-shelf')));
+      await settle(tester);
+      final landscape = tester.element(find.byType(ShelfLibraryPage));
+      expect(ShelfShape.inPane(landscape), isTrue);
+      expect(
+        ShelfShape.bookPage(landscape, ShelfShape.besideMinWidth),
+        BookPageShape.beside,
+      );
+      expect(
+        ShelfShape.bookPage(landscape, ShelfShape.besideMinWidth - 1),
+        BookPageShape.pushed,
+        reason: "the width is the pane's own",
+      );
     }, variant: tabletPlatform);
   });
 

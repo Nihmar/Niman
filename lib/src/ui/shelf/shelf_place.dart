@@ -1,0 +1,376 @@
+/// What the Shelf holds, in one object that outlives its column and its
+/// page: the catalogs, the books and the grid over them, the downloads and
+/// the thumbnails, the pages it pushed, the catalog on screen and the book
+/// open in the pane.
+///
+/// The shell makes it on the first visit to the Books and disposes it with
+/// the shell. The column in the left island and the page in the pane are
+/// drawn from it, so neither is the place a State lives in: the grid, its
+/// scroll and the covers already read stay across a move to another place,
+/// a column hidden and shown, or the window changing shape.
+library;
+
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:niman/src/library/session.dart';
+import 'package:niman/src/opds/catalog/catalog.dart';
+import 'package:niman/src/opds/opds_entry.dart';
+import 'package:niman/src/opds/opds_link.dart';
+import 'package:niman/src/opds/thumbnails/thumbnail_request.dart';
+import 'package:niman/src/shelf/grid/shelf_filter.dart';
+import 'package:niman/src/shelf/grid/shelf_grid_source.dart';
+import 'package:niman/src/shelf/grid/shelf_name.dart';
+import 'package:niman/src/shelf/grid/shelf_read_state.dart';
+import 'package:niman/src/shelf/shelf_book.dart';
+import 'package:niman/src/ui/shelf/book/shelf_book_host.dart';
+import 'package:niman/src/ui/shelf/book/shelf_book_pages.dart';
+import 'package:niman/src/ui/shelf/catalog_actions.dart';
+import 'package:niman/src/ui/shelf/catalog_browser_page.dart';
+import 'package:niman/src/ui/shelf/catalog_downloads.dart';
+import 'package:niman/src/ui/shelf/catalog_feeds.dart';
+import 'package:niman/src/ui/shelf/catalog_probe_fn.dart';
+import 'package:niman/src/ui/shelf/catalog_thumbnail.dart';
+import 'package:niman/src/ui/shelf/grid/shelf_grid_controller.dart';
+import 'package:niman/src/ui/shelf/library_catalog_downloads.dart';
+import 'package:niman/src/ui/shelf/online_comic_screen.dart';
+import 'package:niman/src/ui/shelf/shelf_back.dart';
+import 'package:niman/src/ui/shelf/shelf_catalogs.dart';
+import 'package:niman/src/ui/shelf/shelf_catalogs_page.dart';
+import 'package:niman/src/ui/shelf/shelf_library_books.dart';
+import 'package:niman/src/ui/shelf/shelf_page_closing.dart';
+import 'package:niman/src/ui/shelf/shelf_routes.dart';
+import 'package:niman/src/ui/shelf/shelf_shape.dart';
+import 'package:niman/src/ui/strings.dart';
+
+/// The Shelf's state (#1523). It notifies when the catalogs change, and when
+/// the catalog or the book on screen does; the grid has its own notifier.
+final class ShelfPlace extends ChangeNotifier {
+  /// The Shelf of [session]'s library; [openFile] opens a book, comic or PDF
+  /// at its library-relative path in its reader, as the tree does.
+  ///
+  /// [context] is where the pages and the dialogs it opens go, the shell's,
+  /// and [mounted] whether that is still there.
+  ///
+  /// [opener], [downloads] and [thumbnail] are the seams of the catalogs'
+  /// browsing: the feeds, the answers about downloads and the thumbnails.
+  /// Left out, the library's own engine answers (`LibraryCatalogDownloads`,
+  /// its thumbnails); a test hands in fakes. [grid] answers for the library's
+  /// books, the library's own when null, [back] is where the shell offers the
+  /// system's Back to the Shelf first, and [host] what a library book's page
+  /// needs of the shell.
+  new({
+    required this.session,
+    required this.openFile,
+    required this.context,
+    required this.mounted,
+    this.opener = openCatalogFeeds,
+    this.probe,
+    CatalogDownloadsFactory? downloads,
+    CatalogThumbnailBuilder? thumbnail,
+    ShelfGridSourceFn? grid,
+    this.back,
+    this.host,
+  }) {
+    catalogs = ShelfCatalogs(session);
+    actions = CatalogActions(catalogs: catalogs, probe: probe);
+    books = ShelfLibraryBooks(session);
+    _source = grid ?? books.grid;
+    this.grid = ShelfGridController(source: _source, changed: books);
+    this.downloads = (downloads ?? _engine)(catalogs, _open, _readOnline);
+    this.thumbnail = thumbnail ?? thumbnailsFrom(_thumbnailOf);
+    pages = ShelfBookPages(
+      books: books,
+      host: host,
+      open: _open,
+      leave: routes.closeAll,
+      catalogName: (id) => catalogs.byId(id)?.name,
+      onAuthor: (name) => unawaited(_showAuthor(name)),
+    );
+    catalogs.addListener(_notify);
+  }
+
+  /// The open library.
+  final LibrarySession session;
+
+  /// Opens a file in its reader.
+  final ValueChanged<String> openFile;
+
+  /// The context pages and dialogs open from.
+  final BuildContext Function() context;
+
+  /// Whether [context] is still there.
+  final bool Function() mounted;
+
+  /// Opens a catalog's feeds.
+  final CatalogFeedsOpener opener;
+
+  /// What tries a catalog's address, when it is not the service's own.
+  final CatalogProbeFn? probe;
+
+  /// Where the shell offers the system's Back to the Shelf first.
+  final ShelfBack? back;
+
+  /// What a library book's page needs of the shell.
+  final ShelfBookHost? host;
+
+  /// The library's catalogs.
+  late final ShelfCatalogs catalogs;
+
+  /// What adds, edits and removes a catalog.
+  late final CatalogActions actions;
+
+  /// The library's books, followed.
+  late final ShelfLibraryBooks books;
+
+  /// The books of the grid, under the filter and the order chosen.
+  late final ShelfGridController grid;
+
+  /// What the catalogs' rows say about downloads.
+  late final CatalogDownloads downloads;
+
+  /// Draws the catalogs' thumbnails.
+  late final CatalogThumbnailBuilder thumbnail;
+
+  /// The pages of the library's books.
+  late final ShelfBookPages pages;
+
+  /// The pages the Shelf pushed over the shell.
+  final ShelfRoutes routes = ShelfRoutes();
+
+  late final ShelfGridSourceFn _source;
+  String? _selected;
+  ShelfBook? _book;
+  bool _disposed = false;
+
+  /// The catalog on screen: the one the column picked, while the library has
+  /// the catalogs on and it is still there. Null is the library's books.
+  Catalog? get openCatalog =>
+      catalogs.enabled ? catalogs.byId(_selected) : null;
+
+  /// The library book whose page stands in the pane, if one does.
+  ShelfBook? get book => _book;
+
+  /// Whether the page shows exactly [state] and nothing else — all the books
+  /// for null — and no catalog: the column's row for it is the selected one.
+  bool showsState(ShelfReadState? state) =>
+      openCatalog == null &&
+      grid.filter ==
+          (state == null ? ShelfFilter.none : ShelfFilter(state: state));
+
+  void _notify() {
+    if (!_disposed) notifyListeners();
+  }
+
+  /// A row of the column: the library's books in [state], or all of them for
+  /// null, and no other filter. The order stays.
+  void showState(ShelfReadState? state) {
+    _selected = null;
+    _book = null;
+    grid.filter = state == null ? ShelfFilter.none : ShelfFilter(state: state);
+    _notify();
+  }
+
+  /// A row of the column: [catalog], browsed in the pane.
+  void showCatalog(Catalog catalog) => _select(catalog.id);
+
+  void _select(String id) {
+    _selected = id;
+    _book = null;
+    _notify();
+  }
+
+  /// Opens a book: the pages the Shelf pushed over the shell go first, or the
+  /// reader would open behind them.
+  void _open(String path) {
+    routes.closeAll();
+    openFile(path);
+  }
+
+  /// The library's answers about downloads: its engine, in the language of
+  /// the moment.
+  static CatalogDownloads _engine(
+    ShelfCatalogs catalogs,
+    ValueChanged<String> open,
+    void Function(Catalog catalog, OpdsEntry entry) readOnline,
+  ) => LibraryCatalogDownloads(
+    catalogs: catalogs,
+    open: open,
+    readOnline: readOnline,
+    defaultFolder: () => AppStrings.booksFolderDefault,
+    unknownAuthor: () => AppStrings.unknownAuthorFolder,
+  );
+
+  /// A thumbnail from the library's engine; none while no library is open.
+  ThumbnailRequest _thumbnailOf(Catalog catalog, OpdsLink link) {
+    final books = catalogs.books;
+    return books == null
+        ? ThumbnailRequest.answered(null)
+        : books.thumbnail(catalog, link);
+  }
+
+  /// Reads a comic the catalog serves page by page, on a page of its own over
+  /// the shell: one the Shelf pushed, so that opening a book of the library
+  /// takes it away with the others.
+  void _readOnline(Catalog catalog, OpdsEntry entry) {
+    final books = catalogs.books;
+    if (books == null || _disposed || !mounted()) return;
+    unawaited(
+      routes.push(
+        context(),
+        MaterialPageRoute<void>(
+          builder: (context) => OnlineComicScreen(
+            session: session,
+            books: books,
+            catalog: catalog,
+            entry: entry,
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Opens the page of [book]: in the pane, or over the shell.
+  void openBook(ShelfBook book) {
+    if (_disposed || !mounted()) return;
+    final context = this.context();
+    if (ShelfShape.inPane(context)) {
+      _book = book;
+      return _notify();
+    }
+    unawaited(
+      routes.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (context) =>
+              pages.page(
+                book,
+                pushed: true,
+                onClose: () => closeShelfPage(context),
+              ) ??
+              const Scaffold(),
+        ),
+      ),
+    );
+  }
+
+  /// The page of the book opened in the pane, if one is.
+  Widget? bookPage() => switch (_book) {
+    final book? => pages.page(
+      book,
+      pushed: false,
+      back: back,
+      onClose: () {
+        _book = null;
+        _notify();
+      },
+    ),
+    null => null,
+  };
+
+  /// Shows the books of the author called [name] in the grid: those the index
+  /// files under that name, or, where it spells the name another way, those
+  /// that have its words.
+  Future<void> _showAuthor(String name) async {
+    final names = await authors(name);
+    if (_disposed) return;
+    final author = names.where((author) => author.name == name).firstOrNull;
+    routes.closeAll();
+    _selected = null;
+    _book = null;
+    grid.filter = author == null
+        ? ShelfFilter(text: name)
+        : ShelfFilter(author: author);
+    _notify();
+  }
+
+  /// The authors whose names contain [matching].
+  Future<List<ShelfName>> authors(String matching) =>
+      _names((source) => source.authors(matching: matching));
+
+  /// The series whose names contain [matching].
+  Future<List<ShelfName>> series(String matching) =>
+      _names((source) => source.series(matching: matching));
+
+  Future<List<ShelfName>> _names(
+    Future<List<ShelfName>> Function(ShelfGridSource source) ask,
+  ) async {
+    final source = await _source();
+    return source == null || _disposed ? const [] : await ask(source);
+  }
+
+  /// **Add catalog**: the dialog, and the catalog it added on screen.
+  /// Whether one was added.
+  Future<bool> add() async {
+    if (_disposed || !mounted()) return false;
+    final added = await actions.add(context());
+    if (added == null || _disposed) return false;
+    _select(added.id);
+    return true;
+  }
+
+  /// A catalog's **Edit**.
+  Future<void> edit(Catalog catalog) async {
+    if (_disposed || !mounted()) return;
+    await actions.edit(context(), catalog);
+  }
+
+  /// A catalog's **Remove**: the library's books are what shows once it is
+  /// gone.
+  Future<void> remove(Catalog catalog) async {
+    if (_disposed || !mounted()) return;
+    final removed = await actions.remove(context(), catalog);
+    if (removed && !_disposed && _selected == catalog.id) {
+      _selected = null;
+      _notify();
+    }
+  }
+
+  /// Opens [catalog] on a page of its own.
+  void _push(Catalog catalog) {
+    unawaited(
+      routes.push(
+        context(),
+        MaterialPageRoute<void>(
+          builder: (context) => CatalogBrowserPage(
+            catalogs: catalogs,
+            catalogId: catalog.id,
+            actions: actions,
+            opener: opener,
+            downloads: downloads,
+            thumbnail: thumbnail,
+            routes: routes,
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// The **Catalogs** button: the page that lists them, over the shell.
+  void openCatalogs() {
+    if (_disposed || !mounted()) return;
+    unawaited(
+      routes.push(
+        context(),
+        MaterialPageRoute<void>(
+          builder: (context) => ShelfCatalogsPage(
+            catalogs: catalogs,
+            actions: actions,
+            onOpen: _push,
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    catalogs.removeListener(_notify);
+    grid.dispose();
+    books.dispose();
+    if (downloads case final ChangeNotifier notifier) notifier.dispose();
+    catalogs.dispose();
+    super.dispose();
+  }
+}

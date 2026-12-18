@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/shelf/book_kind.dart';
 import 'package:niman/src/shelf/grid/shelf_filter.dart';
+import 'package:niman/src/shelf/grid/shelf_read_state.dart';
 import 'package:niman/src/shelf/grid/shelf_sort.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_compact_row.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_header.dart';
@@ -28,6 +29,7 @@ final class _Page {
     this.tickers = true,
     this.onCatalogs = true,
     this.catalogsOn = true,
+    this.columnBeside = false,
   }) : filter = ValueNotifier(filter),
        sort = ValueNotifier(ShelfSort.lastRead),
        log = ShelfHeaderLog();
@@ -40,6 +42,7 @@ final class _Page {
   final bool tickers;
   final bool onCatalogs;
   final bool catalogsOn;
+  final bool columnBeside;
 
   Future<void> open(Size size, {double textScale = 1}) => pumpShelfFilters(
     tester,
@@ -52,6 +55,7 @@ final class _Page {
         back: back,
         onCatalogs: onCatalogs,
         catalogsOn: catalogsOn,
+        columnBeside: columnBeside,
       ),
     ),
     size: size,
@@ -76,12 +80,18 @@ bool _canPop(WidgetTester tester) => tester
     .canPop;
 
 void main() {
-  group('where the Shelf has its column', () {
+  Finder title() => _key('shelf-title');
+
+  group('in a wide pane, the column beside it', () {
     testWidgets('the title, the search and the sort share a row', (
       tester,
     ) async {
-      await _Page(tester).open(_desktop);
-      expect(find.text(AppStrings.shelfInLibrary), findsOneWidget);
+      await _Page(tester, columnBeside: true).open(_desktop);
+      expect(
+        tester.widget<Text>(title()).data,
+        AppStrings.shelfAll,
+        reason: 'what the column chose',
+      );
       expect(_key('shelf-search'), findsOneWidget);
       expect(_key('shelf-sort'), findsOneWidget);
       expect(_key('shelf-search-open'), findsNothing);
@@ -89,7 +99,7 @@ void main() {
       expect(_key('shelf-catalogs'), findsNothing);
       expect(
         tester.getCenter(_key('shelf-sort')).dy,
-        closeTo(tester.getCenter(find.text(AppStrings.shelfInLibrary)).dy, 30),
+        closeTo(tester.getCenter(title()).dy, 30),
       );
       // The order ends where the page does.
       expect(
@@ -97,7 +107,6 @@ void main() {
         closeTo(tester.getRect(find.byType(ShelfHeader)).right, 8),
       );
       for (final key in [
-        'shelf-state-all',
         'shelf-kind-epub',
         'shelf-rating',
         'shelf-reviewed',
@@ -108,13 +117,43 @@ void main() {
       ]) {
         expect(_key(key), findsOneWidget, reason: key);
       }
+      // The read states are the column's.
+      for (final state in ['all', 'reading', 'unread', 'read']) {
+        expect(_key('shelf-state-$state'), findsNothing, reason: state);
+      }
     }, variant: shelfPointer);
 
     testWidgets('a thumb in landscape has it too', (tester) async {
-      await _Page(tester).open(_landscape);
-      expect(find.text(AppStrings.shelfInLibrary), findsOneWidget);
+      await _Page(tester, columnBeside: true).open(_landscape);
+      expect(title(), findsOneWidget);
       expect(_key('shelf-kind-pdf'), findsOneWidget);
     }, variant: shelfThumb);
+
+    testWidgets('the title names the row the filters match, and no other mix', (
+      tester,
+    ) async {
+      final page = _Page(
+        tester,
+        filter: const ShelfFilter(state: ShelfReadState.reading),
+        columnBeside: true,
+      );
+      await page.open(_desktop);
+      String text() => tester.widget<Text>(title()).data!;
+      expect(text(), AppStrings.shelfReading);
+
+      page.filter.value = const ShelfFilter(text: 'dune');
+      await tester.pump();
+      expect(text(), AppStrings.tabShelf);
+      page.filter.value = const ShelfFilter(
+        state: ShelfReadState.read,
+        kind: BookKind.pdf,
+      );
+      await tester.pump();
+      expect(text(), AppStrings.tabShelf);
+      page.filter.value = ShelfFilter.none;
+      await tester.pump();
+      expect(text(), AppStrings.shelfAll);
+    }, variant: shelfPointer);
 
     testWidgets('the chips wrap in a narrow page', (tester) async {
       await _Page(tester).open(const Size(640, 900));
@@ -148,6 +187,53 @@ void main() {
         expect(tester.getRect(_key(key)), places[key], reason: key);
       }
       expect(find.text('Italo Svevo'), findsOneWidget);
+    }, variant: shelfPointer);
+  });
+
+  group('in a wide pane, the column out of sight', () {
+    testWidgets("the read states and Catalogs are the header's again", (
+      tester,
+    ) async {
+      final page = _Page(tester);
+      await page.open(_desktop);
+      for (final state in ['all', 'reading', 'unread', 'read']) {
+        expect(_key('shelf-state-$state'), findsOneWidget, reason: state);
+      }
+      expect(
+        find.descendant(
+          of: _key('shelf-catalogs'),
+          matching: find.text(AppStrings.shelfCatalogs),
+        ),
+        findsOneWidget,
+      );
+      await page.tap('shelf-catalogs');
+      expect(page.log.catalogsOpened, 1);
+    }, variant: shelfPointer);
+
+    testWidgets('the header is as tall with the column beside as without it', (
+      tester,
+    ) async {
+      await _Page(tester, columnBeside: true).open(_desktop);
+      final beside = tester.getSize(find.byType(ShelfHeader)).height;
+      await _Page(tester).open(_desktop);
+      expect(tester.getSize(find.byType(ShelfHeader)).height, beside);
+    }, variant: shelfPointer);
+
+    testWidgets('no Catalogs button without one to open or when off', (
+      tester,
+    ) async {
+      await _Page(tester, onCatalogs: false).open(_desktop);
+      expect(_key('shelf-catalogs'), findsNothing);
+      await _Page(tester, catalogsOn: false).open(_desktop);
+      expect(_key('shelf-catalogs'), findsNothing);
+    }, variant: shelfPointer);
+
+    testWidgets('a narrow pane keeps the button on the search row', (
+      tester,
+    ) async {
+      await _Page(tester).open(const Size(520, 900));
+      expect(tester.takeException(), isNull);
+      expect(_key('shelf-catalogs'), findsOneWidget);
     }, variant: shelfPointer);
   });
 

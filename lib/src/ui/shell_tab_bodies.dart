@@ -19,6 +19,7 @@ import 'package:niman/src/ui/home/home_note_action.dart';
 import 'package:niman/src/ui/home/home_screen.dart';
 import 'package:niman/src/ui/journal/journal_flow.dart';
 import 'package:niman/src/ui/note_menu_source.dart';
+import 'package:niman/src/ui/place_column.dart';
 import 'package:niman/src/ui/quick_note_tab.dart';
 import 'package:niman/src/ui/search_request.dart';
 import 'package:niman/src/ui/settings_areas.dart';
@@ -26,8 +27,6 @@ import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/settings_tab.dart';
 import 'package:niman/src/ui/shelf/book/shelf_book_host.dart';
 import 'package:niman/src/ui/shelf/download_notices.dart';
-import 'package:niman/src/ui/shelf/shelf_back.dart';
-import 'package:niman/src/ui/shelf/shelf_view.dart';
 import 'package:niman/src/ui/shell_fab.dart';
 import 'package:niman/src/ui/shell_files_pane.dart';
 import 'package:niman/src/ui/shell_journal_ui.dart';
@@ -39,6 +38,7 @@ import 'package:niman/src/ui/shell_quick_note.dart';
 import 'package:niman/src/ui/shell_search_slot.dart';
 import 'package:niman/src/ui/shell_selection.dart';
 import 'package:niman/src/ui/shell_settings.dart';
+import 'package:niman/src/ui/shell_shelf.dart';
 import 'package:niman/src/ui/shell_study.dart';
 import 'package:niman/src/ui/shell_sync_actions.dart';
 import 'package:niman/src/ui/shell_tab_switch.dart';
@@ -255,10 +255,21 @@ final class ShellTabBodies {
     for (final tab in ShellTab.values) bodyFor(tab, controller),
   ];
 
-  final ShelfBack _shelfBack = ShelfBack();
+  /// The Books: the Shelf's state, and the page and the column drawn from it.
+  late final ShellShelf shelf = ShellShelf(
+    session: controller,
+    openFile: openSearchNote,
+    host: ShelfBookHost(
+      openPlace: (path, fragment) =>
+          showNote(path, anchor: fragment, followsLink: true),
+      unsaved: unsaved,
+    ),
+    context: context,
+    mounted: mounted,
+  );
 
   /// Offers Back to the tab on screen; true when it closed something.
-  bool tabTakesBack() => nav.tab == ShellTab.shelf && _shelfBack.take();
+  bool tabTakesBack() => nav.tab == ShellTab.shelf && shelf.takeBack();
 
   /// The body for [tab], or a placeholder until its first visit (lazy so
   /// opening a library does not inflate all five tabs up front).
@@ -297,16 +308,7 @@ final class ShellTabBodies {
         shownChanges: nav.tabListenable,
       ),
       ShellTab.study => study().view(context()),
-      ShellTab.shelf => ShelfView(
-        session: controller,
-        openFile: openSearchNote,
-        back: _shelfBack,
-        host: ShelfBookHost(
-          openPlace: (path, fragment) =>
-              showNote(path, anchor: fragment, followsLink: true),
-          unsaved: unsaved,
-        ),
-      ),
+      ShellTab.shelf => shelf.page(),
       ShellTab.settings => SettingsTab(
         // A palette pick opens the tab where it points, once (#229).
         key: ValueKey(_settingsTarget),
@@ -497,17 +499,29 @@ final class ShellTabBodies {
     mounted: mounted,
   );
 
-  /// The Todo place's column: its due ranges and its tokens, setting the
-  /// list's filter; [onPicked] hears a row pressed.
-  Widget todoColumn({
+  /// The column of [column], a place with a page of its own, under a header
+  /// [headerHeight] tall; [onPicked] hears a row pressed. The Todo's has its
+  /// due ranges and its tokens, setting the list's filter; the Books' their
+  /// read states and catalogs.
+  Widget placeColumn(
+    PlaceColumn column, {
     required double headerHeight,
     required VoidCallback onPicked,
-  }) => TodoColumn(
-    controller: tasks.todo,
-    view: tasks.view,
-    headerHeight: headerHeight,
-    onPicked: onPicked,
-  );
+  }) => switch (column) {
+    PlaceColumn.todo => TodoColumn(
+      controller: tasks.todo,
+      view: tasks.view,
+      headerHeight: headerHeight,
+      onPicked: onPicked,
+    ),
+    PlaceColumn.books => shelf.column(
+      headerHeight: headerHeight,
+      onPicked: onPicked,
+    ),
+    PlaceColumn.notes ||
+    PlaceColumn.search ||
+    PlaceColumn.study => throw ArgumentError.value(column, 'column'),
+  };
 
   /// The notes column's tools, at the right of its header: the list/grid
   /// pair and the sort control — what is left of the footer the column had
@@ -540,6 +554,7 @@ final class ShellTabBodies {
 
   /// Lets go of what Search was asked.
   void dispose() {
+    shelf.dispose();
     _downloadNotices.dispose();
     _searchRequests.dispose();
     _searchCommands.dispose();

@@ -25,6 +25,18 @@ abstract final class ShelfLabels {
     ShelfReadState.read => AppStrings.shelfRead,
   };
 
+  /// The title of the library's page under [filter]: the name of the row of
+  /// the column that shows exactly it, and the Shelf's own name for any other
+  /// mix of filters.
+  static String title(ShelfFilter filter) {
+    if (filter.isNone) return AppStrings.shelfAll;
+    final state = filter.state;
+    if (state != null && filter == ShelfFilter(state: state)) {
+      return ShelfLabels.state(state);
+    }
+    return AppStrings.tabShelf;
+  }
+
   /// A kind of file; the formats' names are the same in every language.
   static String kind(BookKind kind) => switch (kind) {
     BookKind.epub => 'EPUB',

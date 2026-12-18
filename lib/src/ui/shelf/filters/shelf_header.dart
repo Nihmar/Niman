@@ -13,19 +13,22 @@ import 'package:niman/src/ui/shelf/shelf_shape.dart';
 /// filters and the order (#1523).
 ///
 /// It knows no controller, session or index: it is handed the filters and the
-/// order and says what the user changes. Where the Shelf has its column it
-/// lays everything out as chips; on a phone and on a tablet held upright the
-/// search opens over the title's row and the rest is behind the **Filters**
-/// button. The platform's Back closes an open search first.
+/// order and says what the user changes. In a wide pane it lays everything
+/// out as chips, leaving out the read states and the **Catalogs** button
+/// while the column beside the page offers them; on a phone and on a tablet
+/// held upright the search opens over the title's row and the rest is behind
+/// the **Filters** button. The platform's Back closes an open search first.
 final class ShelfHeader extends StatefulWidget {
   /// The header over [filter] and [sort], their changes reported by
-  /// [onFilter] and [onSort]; [counts] are the numbers on the chips.
+  /// [onFilter] and [onSort]; [counts] are the numbers on the chips, and
+  /// [title] names what the page shows, in a wide pane.
   ///
   /// [catalogs] feed the origin menu. [catalogsOn] says the library's
   /// catalogs are on; [onCatalogs] opens them and is set where the column
-  /// is not there to do so. [authors] and [series] find the names the
-  /// pickers list.
+  /// is not there to do so. [columnBeside] says the column stands beside the
+  /// page. [authors] and [series] find the names the pickers list.
   const new({
+    required this.title,
     required this.filter,
     required this.onFilter,
     required this.sort,
@@ -35,10 +38,18 @@ final class ShelfHeader extends StatefulWidget {
     required this.catalogsOn,
     required this.authors,
     required this.series,
+    this.columnBeside = false,
     this.onCatalogs,
     this.back,
     super.key,
   });
+
+  /// What the page shows, as the column names it.
+  final String title;
+
+  /// Whether the column stands beside the page, offering the read states and
+  /// the catalogs.
+  final bool columnBeside;
 
   /// The filters now.
   final ShelfFilter filter;
@@ -100,7 +111,7 @@ final class _ShelfHeaderState extends State<ShelfHeader> {
 
   // Back on an open search does what its close button does.
   bool _take() {
-    if (!_searching || ShelfShape.column(context) || !_shown) return false;
+    if (!_searching || ShelfShape.inPane(context) || !_shown) return false;
     _close();
     return true;
   }
@@ -143,7 +154,14 @@ final class _ShelfHeaderState extends State<ShelfHeader> {
       authors: widget.authors,
       series: widget.series,
     );
-    if (ShelfShape.column(context)) return ShelfWideHeader(controls: controls);
+    if (ShelfShape.inPane(context)) {
+      return ShelfWideHeader(
+        title: widget.title,
+        controls: controls,
+        columnBeside: widget.columnBeside,
+        onCatalogs: widget.onCatalogs,
+      );
+    }
     return PopScope(
       canPop: !_searching || !_shown,
       onPopInvokedWithResult: (didPop, _) {

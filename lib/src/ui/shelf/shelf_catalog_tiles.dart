@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/ui/pointer_density.dart';
-import 'package:niman/src/ui/pointer_menu.dart';
+import 'package:niman/src/ui/shelf/catalog_menu_button.dart';
 import 'package:niman/src/ui/strings.dart';
 
-/// A catalog's own menu choices.
-enum _CatalogChoice { edit, remove }
-
 /// The library's catalogs as rows, and **Add catalog** under them (#1523):
-/// the Shelf's column on a wide window and its Catalogs page on a phone.
-/// A catalog's own menu edits or removes it.
+/// the Catalogs page of a phone, and of a wide window whose column is out of
+/// sight. A catalog's own menu edits or removes it.
 final class ShelfCatalogTiles extends StatelessWidget {
   /// The rows of [catalogs], [selectedId] being the one shown.
   const new({
@@ -64,27 +61,10 @@ final class ShelfCatalogTiles extends StatelessWidget {
             leading: const Icon(Icons.cloud_outlined),
             title: Text(catalog.name, maxLines: 1),
             onTap: () => onOpen(catalog),
-            trailing: PopupMenuButton<_CatalogChoice>(
-              key: Key('catalog-menu-${catalog.id}'),
-              icon: const Icon(Icons.more_vert),
-              onSelected: (choice) => switch (choice) {
-                _CatalogChoice.edit => onEdit(catalog),
-                _CatalogChoice.remove => onRemove(catalog),
-              },
-              itemBuilder: (context) => [
-                menuItem<_CatalogChoice>(
-                  context,
-                  key: const Key('catalog-edit'),
-                  value: _CatalogChoice.edit,
-                  child: Text(AppStrings.catalogEdit),
-                ),
-                menuItem<_CatalogChoice>(
-                  context,
-                  key: const Key('catalog-remove'),
-                  value: _CatalogChoice.remove,
-                  child: Text(AppStrings.catalogRemove),
-                ),
-              ],
+            trailing: CatalogMenuButton(
+              catalog: catalog,
+              onEdit: onEdit,
+              onRemove: onRemove,
             ),
           ),
         ListTile(
