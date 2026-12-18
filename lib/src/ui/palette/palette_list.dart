@@ -10,9 +10,10 @@ import 'package:niman/src/ui/strings.dart';
 /// Settings.
 ///
 /// A group with no row has no heading, and the heading of Notes, Tasks and
-/// Commands is left out when theirs is the only group: the Pinned and Settings
-/// ones always say what they are.
+/// Commands is left out when theirs is the only group, or — under a chip, which
+/// names it — the first: the Pinned and Settings ones always say what they are.
 List<Object> paletteList({
+  required bool chip,
   required List<String> notes,
   required List<TaskEventHit> tasks,
   required List<PaletteCommand> commands,
@@ -61,8 +62,8 @@ List<Object> paletteList({
       if (group.$2.isNotEmpty) group,
   ];
   return [
-    for (final (heading, rows, :headed) in shown) ...[
-      if (headed || shown.length > 1) heading,
+    for (final (at, (heading, rows, :headed)) in shown.indexed) ...[
+      if (headed || (shown.length > 1 && !(chip && at == 0))) heading,
       ...rows,
     ],
   ];

@@ -396,6 +396,7 @@ final class _CommandPaletteState extends State<CommandPalette> {
   /// Rebuilds the list and the rows ↑↓ walk from what is held.
   void _rebuildList() {
     _entries = paletteList(
+      chip: _filter != PaletteFilter.all,
       notes: _filter.showsNotes ? [..._notes, ..._inText] : const [],
       tasks: _tasks,
       commands: _commands,
@@ -663,7 +664,9 @@ final class _CommandPaletteState extends State<CommandPalette> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(
               maxWidth: CommandPalette.width,
-              maxHeight: 480,
+              // The list has what the row set apart under it leaves, as tall
+              // as it had before it.
+              maxHeight: 520,
             ),
             child: Material(
               key: const Key('command-palette'),
