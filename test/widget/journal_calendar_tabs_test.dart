@@ -14,9 +14,9 @@ import 'package:niman/src/home/home_tile.dart';
 import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
+import 'package:niman/src/ui/journal/journal_browser.dart';
 import 'package:niman/src/ui/journal/journal_calendar.dart';
 import 'package:niman/src/ui/journal/journal_flow.dart';
-import 'package:niman/src/ui/journal/journal_screen.dart';
 import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/window_controller.dart';
 
@@ -271,22 +271,21 @@ void main() {
     }
   });
 
-  group("the phone's Journal screen", () {
+  group("the phone's Journal tab", () {
     for (final newTab in [false, true]) {
       testWidgets('joins the open notes with the setting '
           '${newTab ? 'on' : 'off'}', (tester) async {
         await pumpShell(tester, newTab: newTab, size: _phone);
         await tester.tap(find.byType(BackButton));
         await settle(tester);
-        await tester.tap(find.byKey(const Key('open-journal')));
+        await tester.tap(find.byKey(const Key('tab-journal')));
         await settle(tester);
-        expect(find.byType(JournalScreen), findsOne);
+        expect(find.byType(JournalBrowser), findsOne);
         final (made, _) = otherDays(tester);
         await tapDay(tester, made);
         await tester.tap(find.byKey(const Key('journal-day-open')));
         await settle(tester);
 
-        expect(find.byType(JournalScreen), findsNothing);
         expect(tabs(), ['alpha.md', pathOf(made)]);
         expect(controller.workspace.activePath, pathOf(made));
       });

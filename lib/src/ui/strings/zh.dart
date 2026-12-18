@@ -1894,7 +1894,7 @@ final class ChineseStrings extends Strings {
   @override
   String get windowCloseTooltip => '关闭';
   @override
-  String get tabFiles => '文件';
+  String get tabFiles => '笔记';
   @override
   String get tabSearch => '搜索';
   @override
@@ -3658,7 +3658,7 @@ final class ChineseStrings extends Strings {
   @override
   String get tourTabsTitle => '一切都是标签页';
   @override
-  String get tourTabsBody => '文件、任务、搜索、快速笔记、设置。命令面板用键盘就能到达每一个，以及每一条命令。';
+  String get tourTabsBody => '笔记、任务、搜索、快速笔记、设置。命令面板用键盘就能到达每一个，以及每一条命令。';
   @override
   String get tourDockTitle => '大纲、标签、历史';
   @override
@@ -5025,10 +5025,6 @@ final class ChineseStrings extends Strings {
   @override
   String get studyStatsToday => '今天';
   @override
-  String get studyOfferBody => '学习会列出你的牌组。要在导航中显示吗？';
-  @override
-  String get studyOfferAction => '显示';
-  @override
   String get settingsNewCardsPerDay => '每日新卡片';
   @override
   String get settingsNewCardsPerDayHint => '每个牌组。0 表示不显示新卡片。';
@@ -5833,13 +5829,11 @@ final class ChineseStrings extends Strings {
   @override
   String get shelfCatalogs => '目录';
   @override
-  String get featureOffCatalogs => '没有目录:书架只保留资料库自己的书。';
+  String get featureOffCatalogs => '没有目录:只有资料库自己的书。';
   @override
   String get shelfAddCatalog => '添加目录';
   @override
   String get shelfNoCatalogs => '还没有目录。添加一个即可浏览其中的书。';
-  @override
-  String get shelfOfferBody => '书架收纳你的目录和书籍。要在导航中显示吗?';
   @override
   String get catalogEdit => '编辑';
   @override
@@ -5917,7 +5911,7 @@ final class ChineseStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => '下载到资料库';
   @override
-  String get tabShelf => '书架';
+  String get tabShelf => '书籍';
   @override
   String get shelfInLibrary => '资料库中';
   @override

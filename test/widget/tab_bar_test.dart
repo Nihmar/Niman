@@ -14,6 +14,7 @@ import 'package:niman/src/todo/reminders.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/settings_folders_paths.dart';
+import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tree.dart';
 
@@ -38,7 +39,7 @@ void main() {
     );
   }
 
-  testWidgets('phone: 5 destinations show and switching preserves state', (
+  testWidgets('phone: every destination shows and switching preserves state', (
     tester,
   ) async {
     setSurfaceSize(tester, const Size(390, 844));
@@ -70,15 +71,16 @@ void main() {
     await tester.tap(find.byTooltip('Back'));
     await settle(tester);
 
-    // The bottom navigation bar is there with the 5 mockup destinations.
+    // The bottom navigation bar is there with every destination.
     expect(find.byType(NavigationBar), findsOne);
-    for (final label in ['Files', 'Todo', 'Search', 'Quick note', 'Settings']) {
+    for (final destination in shellDestinations()) {
       expect(
         find.descendant(
           of: find.byType(NavigationBar),
-          matching: find.text(label),
+          matching: find.text(destination.label),
         ),
         findsOne,
+        reason: destination.name,
       );
     }
 

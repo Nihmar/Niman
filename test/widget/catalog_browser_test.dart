@@ -165,11 +165,7 @@ void main() {
     fx.secrets.gate = gate;
     final catalogs = ShelfCatalogs(fx.session);
     addTearDown(catalogs.dispose);
-    actions = CatalogActions(
-      session: fx.session,
-      catalogs: catalogs,
-      probe: probe.call,
-    );
+    actions = CatalogActions(catalogs: catalogs, probe: probe.call);
     shown = (
       downloads: downloads ?? FakeCatalogDownloads(),
       scale: textScale,

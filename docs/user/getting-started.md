@@ -54,7 +54,7 @@ any step; nothing of it is left in your library.
 ## First steps
 
 1. Open (or create) a folder as a library.
-2. Create a note with the Files FAB: **New note** or **New list note**
+2. Create a note with the Notes FAB: **New note** or **New list note**
    (see [list notes](lists.md)).
 3. Write in the source editor or the live (WYSIWYG) editor — switch per
    note or per library, and read the note in the read view (see
@@ -76,7 +76,7 @@ any step; nothing of it is left in your library.
   `::` lines and highlights, studied with spaced repetition.
 - [Kanban boards](kanban.md) — a note as columns of cards, dragged on a
   computer, moved from a sheet on a phone.
-- [Shelf](shelf.md) — the library's books, and OPDS catalogs to browse.
+- [Books](shelf.md) — the library's books, and OPDS catalogs to browse.
 - [Organization](organization.md) — trash, history, templates, tags — and
   reading pictures, PDFs and books.
 - [Convert](export.md) — notes out as Markdown, HTML, PDF or EPUB, a book or a

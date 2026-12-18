@@ -2162,7 +2162,7 @@ final class FrenchStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Fermer';
   @override
-  String get tabFiles => 'Fichiers';
+  String get tabFiles => 'Notes';
   @override
   String get tabSearch => 'Recherche';
   @override
@@ -4283,7 +4283,7 @@ final class FrenchStrings extends Strings {
   String get tourTabsTitle => 'Tout est un onglet';
   @override
   String get tourTabsBody =>
-      'Fichiers, tâches, recherche, la note rapide, paramètres. La '
+      'Notes, tâches, recherche, la note rapide, paramètres. La '
       'palette de commandes les atteint tous, et chaque commande, '
       'au clavier.';
   @override
@@ -5783,11 +5783,6 @@ final class FrenchStrings extends Strings {
   @override
   String get studyStatsToday => "Aujourd'hui";
   @override
-  String get studyOfferBody =>
-      'Révision liste vos paquets. L’afficher dans la navigation ?';
-  @override
-  String get studyOfferAction => 'Afficher';
-  @override
   String get settingsNewCardsPerDay => 'Nouvelles cartes par jour';
   @override
   String get settingsNewCardsPerDayHint =>
@@ -6694,18 +6689,13 @@ final class FrenchStrings extends Strings {
   String get shelfCatalogs => 'Catalogues';
   @override
   String get featureOffCatalogs =>
-      "Pas de catalogues : l'Étagère ne garde que les livres de la "
-      'bibliothèque elle-même.';
+      'Pas de catalogues : seulement les livres de la bibliothèque elle-même.';
   @override
   String get shelfAddCatalog => 'Ajouter un catalogue';
   @override
   String get shelfNoCatalogs =>
       "Aucun catalogue pour l'instant. Ajoutez-en un pour parcourir ses "
       'livres.';
-  @override
-  String get shelfOfferBody =>
-      "L'Étagère réunit vos catalogues et vos livres. L'afficher dans la "
-      'navigation ?';
   @override
   String get catalogEdit => 'Modifier';
   @override
@@ -6799,7 +6789,7 @@ final class FrenchStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Télécharger dans la bibliothèque';
   @override
-  String get tabShelf => 'Étagère';
+  String get tabShelf => 'Livres';
   @override
   String get shelfInLibrary => 'Dans la bibliothèque';
   @override

@@ -1,16 +1,17 @@
-// #7: where the journal is reached — the phone's + button and File bar,
-// the desktop's dock, the strip's day.
+// #7: where the journal is reached — the phone's + button and its
+// destination, the desktop's dock, the strip's day.
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
+import 'package:niman/src/core/settings/navigation_layout.dart';
 import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/templates/engine.dart';
 import 'package:niman/src/ui/journal/journal_browser.dart';
-import 'package:niman/src/ui/journal/journal_screen.dart';
+import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/strings.dart';
 
 import '../fakes/fake_library_session.dart';
@@ -56,28 +57,76 @@ void main() {
     await controller.dispose();
   });
 
-  testWidgets('phone: the File bar opens the Journal screen', (tester) async {
+  Finder body() => find.byKey(const Key('journal-day-open'));
+
+  ShellTab current(WidgetTester tester) =>
+      tester.widget<ShellTabBar>(find.byType(ShellTabBar)).current;
+
+  testWidgets('phone: the Journal destination is the calendar, in the bar', (
+    tester,
+  ) async {
     await pumpAt(tester, const Size(390, 844));
-    await tester.tap(find.byKey(const Key('open-journal')));
+    // The destination is there: the File bar's button is not.
+    expect(find.byKey(const Key('open-journal')), findsNothing);
+    await tester.tap(find.byKey(const Key('tab-journal')));
     await settle(tester);
-    expect(find.byType(JournalScreen), findsOne);
-    // Today, picked by default, is made from its card and opened in the
-    // shell, the screen gone.
-    await tester.tap(find.byKey(const Key('journal-day-open')));
-    await settle(tester);
-    expect(find.byType(JournalScreen), findsNothing);
-    expect(controller.contentOf(todayPath()), startsWith('# '));
+    expect(find.byType(JournalBrowser), findsOne);
+    expect(
+      find.descendant(
+        of: find.byType(AppBar),
+        matching: find.text(AppStrings.paletteGroupJournal),
+      ),
+      findsOne,
+    );
+    expect(find.byKey(const Key('shell-tab-fab')), findsNothing);
     await controller.close();
     await controller.dispose();
   });
 
-  testWidgets('phone: Add task opens over the Journal screen, which stays', (
+  testWidgets('phone: a day opened from the Journal tab comes back to it', (
     tester,
   ) async {
     await pumpAt(tester, const Size(390, 844));
-    await tester.tap(find.byKey(const Key('open-journal')));
+    await tester.tap(find.byKey(const Key('tab-journal')));
     await settle(tester);
-    expect(find.byType(JournalScreen), findsOne);
+    // Today, picked by default, is made from its card and opened in the
+    // shell.
+    await tester.tap(body());
+    await settle(tester);
+    expect(controller.contentOf(todayPath()), startsWith('# '));
+    expect(find.byKey(const Key('journal-strip')), findsOne);
+    expect(body(), findsNothing, reason: 'the note is on screen');
+
+    // Back is the tab it was opened from, not Files.
+    await tester.binding.handlePopRoute();
+    await settle(tester);
+    expect(body(), findsOne);
+    expect(current(tester), ShellTab.journal);
+    await controller.close();
+    await controller.dispose();
+  });
+
+  testWidgets("phone: the strip's day goes to the Journal tab", (tester) async {
+    await pumpAt(tester, const Size(390, 844));
+    await tester.tap(find.byKey(const Key('new-note-fab')));
+    await settleFabMenu(tester);
+    await tester.tap(find.byKey(const Key('journal-today-action')));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('journal-day')));
+    await settle(tester);
+    expect(current(tester), ShellTab.journal);
+    expect(body(), findsOne);
+    expect(find.byKey(const Key('journal-strip')), findsNothing);
+    await controller.close();
+    await controller.dispose();
+  });
+
+  testWidgets('phone: Add task opens over the Journal tab, which stays', (
+    tester,
+  ) async {
+    await pumpAt(tester, const Size(390, 844));
+    await tester.tap(find.byKey(const Key('tab-journal')));
+    await settle(tester);
 
     await tester.ensureVisible(find.byKey(const Key('journal-add-task')));
     await tester.pump();
@@ -86,11 +135,33 @@ void main() {
 
     // The dialog is over the calendar, which is still there: creating the
     // task does not take the day it came from off screen.
-    expect(find.byType(JournalScreen), findsOne);
+    expect(find.byType(JournalBrowser), findsOne);
     expect(find.byKey(const Key('todo-dialog-field')), findsOne);
     await tester.tap(find.text(AppStrings.todoCancel));
     await settle(tester);
-    expect(find.byType(JournalScreen), findsOne);
+    expect(find.byType(JournalBrowser), findsOne);
+    await controller.close();
+    await controller.dispose();
+  });
+
+  testWidgets('phone: a hidden Journal keeps the File bar button, as a page', (
+    tester,
+  ) async {
+    await controller.setNavigation(
+      const NavigationLayout(hidden: {'journal'}),
+      onDevice: false,
+    );
+    await pumpAt(tester, const Size(390, 844));
+    expect(find.byKey(const Key('tab-journal')), findsNothing);
+    await tester.tap(find.byKey(const Key('open-journal')));
+    await settle(tester);
+    expect(find.byType(JournalBrowser), findsOne);
+    expect(find.byType(NavigationBar), findsNothing);
+
+    await tester.tap(find.byKey(const Key('hidden-tab-back')));
+    await settle(tester);
+    expect(current(tester), ShellTab.files);
+    expect(find.byKey(const Key('open-journal')), findsOne);
     await controller.close();
     await controller.dispose();
   });
@@ -110,7 +181,6 @@ void main() {
     await settle(tester);
     expect(find.byType(JournalBrowser), findsOne);
     expect(find.byKey(const Key('right-dock')), findsOne);
-    expect(find.byType(JournalScreen), findsNothing);
     await controller.close();
     await controller.dispose();
   });

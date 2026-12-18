@@ -26,7 +26,6 @@ import 'package:niman/src/ui/settings_tab.dart';
 import 'package:niman/src/ui/shelf/book/shelf_book_host.dart';
 import 'package:niman/src/ui/shelf/download_notices.dart';
 import 'package:niman/src/ui/shelf/shelf_back.dart';
-import 'package:niman/src/ui/shelf/shelf_first_book.dart';
 import 'package:niman/src/ui/shelf/shelf_view.dart';
 import 'package:niman/src/ui/shell_fab.dart';
 import 'package:niman/src/ui/shell_files_pane.dart';
@@ -102,11 +101,6 @@ final class ShellTabBodies {
     // Listening from the start: a download goes on when the Shelf is out of
     // sight, and its failure is said wherever the user is.
     _downloadNotices = DownloadNotices(
-      session: controller,
-      context: context,
-      mounted: mounted,
-    );
-    _firstBook = ShelfFirstBook(
       session: controller,
       context: context,
       mounted: mounted,
@@ -232,9 +226,6 @@ final class ShellTabBodies {
   /// Says the downloads that failed (#1521).
   late final DownloadNotices _downloadNotices;
 
-  /// Offers the Shelf when the library has a book (#1523).
-  late final ShelfFirstBook _firstBook;
-
   /// Whether the shell is still up.
   final bool Function() mounted;
 
@@ -286,6 +277,12 @@ final class ShellTabBodies {
       ShellTab.home => HomeScreen(
         host: _homeHost(controller),
         tab: nav.tabListenable,
+      ),
+      ShellTab.journal => journalUi().browser(
+        context(),
+        large: true,
+        isShown: () => nav.tab == ShellTab.journal,
+        shownChanges: nav.tabListenable,
       ),
       ShellTab.study => study().view(context()),
       ShellTab.shelf => ShelfView(
@@ -391,7 +388,7 @@ final class ShellTabBodies {
     journal: journalFlow,
     clockEventTimes: () => settings.journal.clockTimes,
     openEvent: openCalendarEvent,
-    openJournal: () => journalUi().showCalendar(context()),
+    openJournal: () => journalUi().showCalendar(),
     openNote: openSearchNote,
     openSearch: (query) => _showSearch(SearchRequest.forText(query)),
     openTag: (tag) => _showSearch(SearchRequest.forTag(tag)),
@@ -511,7 +508,6 @@ final class ShellTabBodies {
   /// Lets go of what Search was asked.
   void dispose() {
     _downloadNotices.dispose();
-    _firstBook.dispose();
     _searchRequests.dispose();
     _searchCommands.dispose();
   }

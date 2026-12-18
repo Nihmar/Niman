@@ -2116,7 +2116,7 @@ final class CzechStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Zavřít';
   @override
-  String get tabFiles => 'Soubory';
+  String get tabFiles => 'Poznámky';
   @override
   String get tabSearch => 'Hledat';
   @override
@@ -4160,7 +4160,7 @@ final class CzechStrings extends Strings {
   String get tourTabsTitle => 'Všechno je karta';
   @override
   String get tourTabsBody =>
-      'Soubory, úkoly, hledání, rychlá poznámka, nastavení. Paleta '
+      'Poznámky, úkoly, hledání, rychlá poznámka, nastavení. Paleta '
       'příkazů dosáhne na všechny a na každý příkaz z klávesnice.';
   @override
   String get tourDockTitle => 'Osnova, štítky, historie';
@@ -5622,11 +5622,6 @@ final class CzechStrings extends Strings {
   @override
   String get studyStatsToday => 'Dnes';
   @override
-  String get studyOfferBody =>
-      'Studium zobrazuje vaše balíčky. Zobrazit ho v navigaci?';
-  @override
-  String get studyOfferAction => 'Zobrazit';
-  @override
   String get settingsNewCardsPerDay => 'Nových karet denně';
   @override
   String get settingsNewCardsPerDayHint =>
@@ -6517,16 +6512,12 @@ final class CzechStrings extends Strings {
   @override
   String get shelfCatalogs => 'Katalogy';
   @override
-  String get featureOffCatalogs =>
-      'Bez katalogů: Police drží jen knihy samotné knihovny.';
+  String get featureOffCatalogs => 'Bez katalogů: jen knihy samotné knihovny.';
   @override
   String get shelfAddCatalog => 'Přidat katalog';
   @override
   String get shelfNoCatalogs =>
       'Zatím žádné katalogy. Přidejte jeden a procházejte jeho knihy.';
-  @override
-  String get shelfOfferBody =>
-      'Police obsahuje vaše katalogy a knihy. Zobrazit ji v navigaci?';
   @override
   String get catalogEdit => 'Upravit';
   @override
@@ -6615,7 +6606,7 @@ final class CzechStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Stáhnout do knihovny';
   @override
-  String get tabShelf => 'Police';
+  String get tabShelf => 'Knihy';
   @override
   String get shelfInLibrary => 'V knihovně';
   @override

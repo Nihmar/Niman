@@ -19,6 +19,7 @@ import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/hidden_slot.dart';
 import 'package:niman/src/ui/home/home_screen.dart';
+import 'package:niman/src/ui/journal/journal_browser.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/note_tab_bar.dart';
 import 'package:niman/src/ui/note_view.dart';
@@ -112,7 +113,7 @@ void main() {
     await pumpWide(tester);
 
     IconButton files() => tester.widget<IconButton>(railDest('files'));
-    expect(files().tooltip, contains('Ctrl+1'));
+    expect(files().tooltip, contains('Ctrl+2'));
 
     AppKeyMap.current.value = previous.withBinding(
       AppCommand.tabFiles,
@@ -275,6 +276,40 @@ void main() {
     expect(railIndex(tester), ShellTab.files);
   }, variant: desktopDensity);
 
+  testWidgets('wide: the rail journal pins the calendar in a pane, as Home '
+      'and Todo are', (tester) async {
+    await pumpWide(tester);
+
+    await tester.tap(railDest('journal'));
+    await settle(tester);
+
+    expect(find.byType(JournalBrowser), findsOne);
+    expect(
+      tester
+          .widget<HiddenSlot>(find.byKey(const Key('content-pane-journal')))
+          .hidden,
+      isFalse,
+    );
+    expect(find.byKey(const Key('tree-island')), findsOne);
+    expect(find.byKey(const Key('panes-island')), findsOne);
+    final chip = find.byKey(const Key('content-tab-journal'));
+    expect(chip, findsOne);
+    expect(
+      find.descendant(
+        of: chip,
+        matching: find.text(AppStrings.paletteGroupJournal),
+      ),
+      findsOne,
+    );
+    expect(railIndex(tester), ShellTab.journal);
+
+    // The ✕ closes it: no chip, Files on the rail.
+    await tester.tap(find.byKey(const Key('content-tab-close-journal')));
+    await settle(tester);
+    expect(find.byKey(const Key('content-tab-journal')), findsNothing);
+    expect(railIndex(tester), ShellTab.files);
+  }, variant: desktopDensity);
+
   // #770: a phone keeps Home and Todo as whole destinations; widening the
   // window shows the one on screen as the pinned tab, not an empty pane.
   testWidgets('narrow to wide: Home or Todo on screen stays on screen (#770)', (
@@ -314,6 +349,29 @@ void main() {
     setSurfaceSize(tester, const Size(1200, 900));
     await settle(tester);
     expectTodoShows();
+  });
+
+  testWidgets('narrow to wide: the Journal on screen stays on screen', (
+    tester,
+  ) async {
+    setSurfaceSize(tester, const Size(400, 800));
+    await tester.pumpWidget(buildApp());
+    await tester.pump();
+    await openLibrary(tester, filePicker);
+
+    await tester.tap(find.byKey(const Key('tab-journal')));
+    await settle(tester);
+    setSurfaceSize(tester, const Size(1200, 900));
+    await settle(tester);
+
+    expect(railIndex(tester), ShellTab.journal);
+    expect(
+      tester
+          .widget<HiddenSlot>(find.byKey(const Key('content-pane-journal')))
+          .hidden,
+      isFalse,
+    );
+    expect(find.byType(JournalBrowser), findsOne);
   });
 
   // #770: the chip shows the content over a note that stays mounted

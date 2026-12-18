@@ -2749,8 +2749,6 @@ final class AppStrings {
       _s.studyStatsRetention(percent);
   static String studyStatsStreak(int days) => _s.studyStatsStreak(days);
   static String get studyStatsToday => _s.studyStatsToday;
-  static String get studyOfferBody => _s.studyOfferBody;
-  static String get studyOfferAction => _s.studyOfferAction;
   static String get settingsNewCardsPerDay => _s.settingsNewCardsPerDay;
   static String get settingsNewCardsPerDayHint => _s.settingsNewCardsPerDayHint;
   static String get settingsSuspendLeeches => _s.settingsSuspendLeeches;
@@ -3165,7 +3163,6 @@ final class AppStrings {
   static String get featureOffCatalogs => _s.featureOffCatalogs;
   static String get shelfAddCatalog => _s.shelfAddCatalog;
   static String get shelfNoCatalogs => _s.shelfNoCatalogs;
-  static String get shelfOfferBody => _s.shelfOfferBody;
   static String get catalogEdit => _s.catalogEdit;
   static String get catalogEditTitle => _s.catalogEditTitle;
   static String get catalogRemove => _s.catalogRemove;

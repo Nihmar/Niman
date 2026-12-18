@@ -2084,7 +2084,7 @@ final class EstonianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Sulge';
   @override
-  String get tabFiles => 'Failid';
+  String get tabFiles => 'Märkmed';
   @override
   String get tabSearch => 'Otsing';
   @override
@@ -4093,7 +4093,7 @@ final class EstonianStrings extends Strings {
   String get tourTabsTitle => 'Kõik on vaheleht';
   @override
   String get tourTabsBody =>
-      'Failid, ülesanded, otsing, kiirmärge, seaded. Käsukataloog '
+      'Märkmed, ülesanded, otsing, kiirmärge, seaded. Käsukataloog '
       'jõuab kõigini ja iga käsuni klaviatuurilt.';
   @override
   String get tourDockTitle => 'Liigendus, sildid, ajalugu';
@@ -5552,11 +5552,6 @@ final class EstonianStrings extends Strings {
   @override
   String get studyStatsToday => 'Täna';
   @override
-  String get studyOfferBody =>
-      'Õppimine näitab su pakke. Kas näidata seda navigeerimises?';
-  @override
-  String get studyOfferAction => 'Näita';
-  @override
   String get settingsNewCardsPerDay => 'Uusi kaarte päevas';
   @override
   String get settingsNewCardsPerDayHint =>
@@ -6430,16 +6425,12 @@ final class EstonianStrings extends Strings {
   String get shelfCatalogs => 'Kataloogid';
   @override
   String get featureOffCatalogs =>
-      'Katalooge pole: riiulis on ainult raamatukogu enda raamatud.';
+      'Katalooge pole: ainult raamatukogu enda raamatud.';
   @override
   String get shelfAddCatalog => 'Lisa kataloog';
   @override
   String get shelfNoCatalogs =>
       'Katalooge veel pole. Lisa üks, et selle raamatuid sirvida.';
-  @override
-  String get shelfOfferBody =>
-      'Riiulis on teie kataloogid ja raamatud. Kas näidata seda '
-      'navigeerimises?';
   @override
   String get catalogEdit => 'Muuda';
   @override
@@ -6529,7 +6520,7 @@ final class EstonianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Laadi raamatukokku alla';
   @override
-  String get tabShelf => 'Riiul';
+  String get tabShelf => 'Raamatud';
   @override
   String get shelfInLibrary => 'Raamatukogus';
   @override

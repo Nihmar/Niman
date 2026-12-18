@@ -345,6 +345,9 @@ enum AppCommand {
   /// Select the Shelf tab (#1523).
   tabShelf,
 
+  /// Select the Journal tab: the calendar.
+  tabJournal,
+
   /// Add an OPDS catalog to the library (#1520).
   addCatalog,
 
@@ -385,7 +388,8 @@ final class AppShortcut {
 /// them. What runs is [AppKeyMap.current]: these, changed where the user
 /// changed them (#159).
 ///
-/// Tab order matches the rail (T-PP-14), so Ctrl+1..5 select the five tabs.
+/// Tab order matches the rail (T-PP-14), so Ctrl+1..8 select the
+/// destinations in their default order, and Ctrl+, Settings.
 final List<AppShortcut>
 nimanAppShortcuts = List<AppShortcut>.unmodifiable(const <AppShortcut>[
   AppShortcut(
@@ -636,38 +640,40 @@ nimanAppShortcuts = List<AppShortcut>.unmodifiable(const <AppShortcut>[
     SingleActivator(LogicalKeyboardKey.keyO, control: true),
   ),
   AppShortcut(
-    AppCommand.tabFiles,
+    AppCommand.tabHome,
     SingleActivator(LogicalKeyboardKey.digit1, control: true),
   ),
   AppShortcut(
-    AppCommand.tabTodo,
+    AppCommand.tabFiles,
     SingleActivator(LogicalKeyboardKey.digit2, control: true),
   ),
   AppShortcut(
-    AppCommand.tabSearch,
+    AppCommand.tabTodo,
     SingleActivator(LogicalKeyboardKey.digit3, control: true),
   ),
   AppShortcut(
-    AppCommand.tabQuickNote,
+    AppCommand.tabJournal,
     SingleActivator(LogicalKeyboardKey.digit4, control: true),
   ),
   AppShortcut(
-    AppCommand.tabSettings,
+    AppCommand.tabShelf,
     SingleActivator(LogicalKeyboardKey.digit5, control: true),
-    // Every Mac app's settings are ⌘, (the menu bar's Niman menu).
-    apple: SingleActivator(LogicalKeyboardKey.comma, meta: true),
-  ),
-  AppShortcut(
-    AppCommand.tabHome,
-    SingleActivator(LogicalKeyboardKey.digit6, control: true),
   ),
   AppShortcut(
     AppCommand.tabStudy,
+    SingleActivator(LogicalKeyboardKey.digit6, control: true),
+  ),
+  AppShortcut(
+    AppCommand.tabSearch,
     SingleActivator(LogicalKeyboardKey.digit7, control: true),
   ),
   AppShortcut(
-    AppCommand.tabShelf,
+    AppCommand.tabQuickNote,
     SingleActivator(LogicalKeyboardKey.digit8, control: true),
+  ),
+  AppShortcut(
+    AppCommand.tabSettings,
+    SingleActivator(LogicalKeyboardKey.comma, control: true),
   ),
   // F4/Shift+F4, the key every editor's "find next" sits on (#712).
   AppShortcut(AppCommand.searchNextHit, SingleActivator(LogicalKeyboardKey.f4)),

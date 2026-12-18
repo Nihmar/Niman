@@ -136,7 +136,7 @@ final class ShellOutsideRoutes {
     // A reminder the calendar's switch outlived says so (#1109).
     if (!intents.allows(featureOfReminderPayload(payload))) return;
     const AppLogger(name: 'calendar').debug('event reminder tap: $payload');
-    journalUi.showCalendar(context);
+    journalUi.showCalendar();
     await journal.openDay(context, day);
   }
 

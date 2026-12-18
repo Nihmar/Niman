@@ -2113,7 +2113,7 @@ final class GalicianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Pechar';
   @override
-  String get tabFiles => 'Ficheiros';
+  String get tabFiles => 'Notas';
   @override
   String get tabSearch => 'Buscar';
   @override
@@ -4167,7 +4167,7 @@ final class GalicianStrings extends Strings {
   String get tourTabsTitle => 'Todo é unha lapela';
   @override
   String get tourTabsBody =>
-      'Ficheiros, tarefas, busca, a nota rápida, axustes. A paleta '
+      'Notas, tarefas, busca, a nota rápida, axustes. A paleta '
       'de ordes chega a todas, e a cada orde, desde o teclado.';
   @override
   String get tourDockTitle => 'Esquema, etiquetas, historial';
@@ -5652,11 +5652,6 @@ final class GalicianStrings extends Strings {
   @override
   String get studyStatsToday => 'Hoxe';
   @override
-  String get studyOfferBody =>
-      'Estudo mostra os teus mazos. Amosalo na navegación?';
-  @override
-  String get studyOfferAction => 'Amosar';
-  @override
   String get settingsNewCardsPerDay => 'Tarxetas novas ao día';
   @override
   String get settingsNewCardsPerDayHint =>
@@ -6542,16 +6537,12 @@ final class GalicianStrings extends Strings {
   String get shelfCatalogs => 'Catálogos';
   @override
   String get featureOffCatalogs =>
-      'Sen catálogos: a Andel só garda os libros da propia biblioteca.';
+      'Sen catálogos: só os libros da propia biblioteca.';
   @override
   String get shelfAddCatalog => 'Engadir catálogo';
   @override
   String get shelfNoCatalogs =>
       'Aínda non hai catálogos. Engade un para explorar os seus libros.';
-  @override
-  String get shelfOfferBody =>
-      'A Andel reúne os teus catálogos e os teus libros. Mostrala na '
-      'navegación?';
   @override
   String get catalogEdit => 'Editar';
   @override
@@ -6643,7 +6634,7 @@ final class GalicianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Descargar na biblioteca';
   @override
-  String get tabShelf => 'Andel';
+  String get tabShelf => 'Libros';
   @override
   String get shelfInLibrary => 'Na biblioteca';
   @override

@@ -2153,7 +2153,7 @@ final class UkrainianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Закрити';
   @override
-  String get tabFiles => 'Файли';
+  String get tabFiles => 'Нотатки';
   @override
   String get tabSearch => 'Пошук';
   @override
@@ -4223,7 +4223,7 @@ final class UkrainianStrings extends Strings {
   String get tourTabsTitle => 'Усе — це вкладка';
   @override
   String get tourTabsBody =>
-      'Файли, завдання, пошук, швидка нотатка, налаштування. '
+      'Нотатки, завдання, пошук, швидка нотатка, налаштування. '
       'Палітра команд дістає до всіх, і до кожної команди, з '
       'клавіатури.';
   @override
@@ -5697,11 +5697,6 @@ final class UkrainianStrings extends Strings {
   @override
   String get studyStatsToday => 'Сьогодні';
   @override
-  String get studyOfferBody =>
-      'Навчання показує ваші колоди. Показати його в навігації?';
-  @override
-  String get studyOfferAction => 'Показати';
-  @override
   String get settingsNewCardsPerDay => 'Нових карток на день';
   @override
   String get settingsNewCardsPerDayHint => 'На колоду. 0 — без нових карток.';
@@ -6604,15 +6599,12 @@ final class UkrainianStrings extends Strings {
   String get shelfCatalogs => 'Каталоги';
   @override
   String get featureOffCatalogs =>
-      'Без каталогів: на полиці лишаються тільки власні книги бібліотеки.';
+      'Без каталогів: тільки власні книги бібліотеки.';
   @override
   String get shelfAddCatalog => 'Додати каталог';
   @override
   String get shelfNoCatalogs =>
       'Каталогів ще немає. Додайте один, щоб переглядати його книги.';
-  @override
-  String get shelfOfferBody =>
-      'Полиця містить ваші каталоги й книги. Показати її в навігації?';
   @override
   String get catalogEdit => 'Редагувати';
   @override
@@ -6701,7 +6693,7 @@ final class UkrainianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Завантажити до бібліотеки';
   @override
-  String get tabShelf => 'Полиця';
+  String get tabShelf => 'Книги';
   @override
   String get shelfInLibrary => 'У бібліотеці';
   @override

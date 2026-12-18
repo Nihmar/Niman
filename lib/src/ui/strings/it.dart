@@ -2131,7 +2131,7 @@ final class ItalianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Chiudi';
   @override
-  String get tabFiles => 'File';
+  String get tabFiles => 'Note';
   @override
   String get tabSearch => 'Cerca';
   @override
@@ -4191,7 +4191,7 @@ final class ItalianStrings extends Strings {
   String get tourTabsTitle => 'Tutto è una scheda';
   @override
   String get tourTabsBody =>
-      'File, attività, ricerca, la nota rapida, impostazioni. La '
+      'Note, attività, ricerca, la nota rapida, impostazioni. La '
       'palette dei comandi le raggiunge tutte, e ogni comando, '
       'dalla tastiera.';
   @override
@@ -5670,11 +5670,6 @@ final class ItalianStrings extends Strings {
   @override
   String get studyStatsToday => 'Oggi';
   @override
-  String get studyOfferBody =>
-      'Studio elenca i tuoi mazzi. Mostrarlo nella navigazione?';
-  @override
-  String get studyOfferAction => 'Mostra';
-  @override
   String get settingsNewCardsPerDay => 'Nuove carte al giorno';
   @override
   String get settingsNewCardsPerDayHint =>
@@ -6570,16 +6565,12 @@ final class ItalianStrings extends Strings {
   String get shelfCatalogs => 'Cataloghi';
   @override
   String get featureOffCatalogs =>
-      'Nessun catalogo: lo Scaffale tiene solo i libri della libreria stessa.';
+      'Nessun catalogo: solo i libri della libreria stessa.';
   @override
   String get shelfAddCatalog => 'Aggiungi catalogo';
   @override
   String get shelfNoCatalogs =>
       'Ancora nessun catalogo. Aggiungine uno per sfogliarne i libri.';
-  @override
-  String get shelfOfferBody =>
-      'Lo Scaffale raccoglie i tuoi cataloghi e i tuoi libri. Mostrarlo nella '
-      'navigazione?';
   @override
   String get catalogEdit => 'Modifica';
   @override
@@ -6669,7 +6660,7 @@ final class ItalianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Scarica nella libreria';
   @override
-  String get tabShelf => 'Scaffale';
+  String get tabShelf => 'Libri';
   @override
   String get shelfInLibrary => 'Nella libreria';
   @override

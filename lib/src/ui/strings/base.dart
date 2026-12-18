@@ -2999,8 +2999,6 @@ abstract base class Strings {
   String studyStatsRetention(int percent);
   String studyStatsStreak(int days);
   String get studyStatsToday;
-  String get studyOfferBody;
-  String get studyOfferAction;
   String get settingsNewCardsPerDay;
   String get settingsNewCardsPerDayHint;
   String get settingsSuspendLeeches;
@@ -3369,7 +3367,6 @@ abstract base class Strings {
   String get featureOffCatalogs;
   String get shelfAddCatalog;
   String get shelfNoCatalogs;
-  String get shelfOfferBody;
   String get catalogEdit;
   String get catalogEditTitle;
   String get catalogRemove;

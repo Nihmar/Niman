@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
+import 'package:niman/src/core/settings/navigation_layout.dart';
 import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
@@ -188,7 +189,22 @@ void main() {
       expect(find.byKey(const Key('new-folder-action')), findsOne);
     });
 
-    testWidgets('the File bar drops the journal with it', (tester) async {
+    testWidgets('the bar drops the Journal with it', (tester) async {
+      await pumpAt(tester, const Size(390, 844));
+      expect(find.byKey(const Key('tab-journal')), findsOne);
+      controller.features.value = offFeatures([LibraryFeature.journal]);
+      await settle(tester);
+      expect(find.byKey(const Key('tab-journal')), findsNothing);
+      expect(find.byKey(const Key('open-journal')), findsNothing);
+    });
+
+    testWidgets('the File bar drops its journal button with it', (
+      tester,
+    ) async {
+      await controller.setNavigation(
+        const NavigationLayout(hidden: {'journal'}),
+        onDevice: false,
+      );
       await pumpAt(tester, const Size(390, 844));
       expect(find.byKey(const Key('open-journal')), findsOne);
       controller.features.value = offFeatures([LibraryFeature.journal]);

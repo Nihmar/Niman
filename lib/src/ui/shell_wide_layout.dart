@@ -162,9 +162,9 @@ final class ShellWideLayout {
             !(tab == ShellTab.search && wide()) &&
             // So has Study (#533).
             !(tab == ShellTab.study && wide()) &&
-            // Home and Todo are content destinations on a wide window
-            // (#712): they live in a pane, not in a slot of their own.
-            !(wide() && (tab == ShellTab.home || tab == ShellTab.todo)))
+            // Home, Todo and the Journal are content destinations on a wide
+            // window (#712): they live in a pane, not in a slot of their own.
+            !(wide() && contentTabs.contains(tab)))
           _slot(
             visible: nav.tab == tab,
             retainLayout: tab == ShellTab.search,

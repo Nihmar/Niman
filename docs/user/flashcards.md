@@ -27,11 +27,11 @@ The past of *to tread* is ==trod==.
 
 ## Making a deck
 
-- **New flashcards** — in the Files FAB, the desktop's **New** menu under
+- **New flashcards** — in the Notes FAB, the desktop's **New** menu under
   the tree, or the command palette: a note with `type: flashcard`, an
   empty `deck:` and a two-column table ready for the first card. The
   **New flashcards here** entry of a folder's right-click menu makes it
-  in that folder; the Files FAB and the **New** menu make it in the
+  in that folder; the Notes FAB and the **New** menu make it in the
   library root, and the command palette where the library's setting for
   new notes puts it (see
   [organization](organization.md#where-new-notes-and-folders-go)).
@@ -185,10 +185,10 @@ review at 1 a.m. still counts for the day before (see
 
 ## Study, the decks
 
-**Study** is a destination of the rail and of the bottom bar, hidden until
-asked for: show it from the offer the first deck makes, or in
-**Settings → Navigation** (see [settings](settings.md#navigation)).
-`Ctrl+7` and the palette's *Go to: Study* reach it either way.
+**Study** is a destination of the rail and of the bottom bar; hide it in
+**Settings → Navigation** (see [settings](settings.md#navigation)) if you
+have no use for it. `Ctrl+6` and the palette's *Go to: Study* reach it
+either way.
 
 It is the Study tree: the decks' tags as chips that filter, the categories
 from `deck:` — folding at a click, *No category* last — and the decks,

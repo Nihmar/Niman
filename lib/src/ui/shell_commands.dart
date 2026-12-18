@@ -327,7 +327,7 @@ final class ShellCommands {
           unawaited(journalFlow.openPrevious(context(), shown.journalDay!)),
       AppCommand.journalNext: () =>
           unawaited(journalFlow.openNext(context(), shown.journalDay!)),
-      AppCommand.journalCalendar: () => journalUi().showCalendar(context()),
+      AppCommand.journalCalendar: () => journalUi().showCalendar(),
       AppCommand.zenMode: _toggleZen,
       // Not among what Zen leaves out: in Zen the status row and its
       // switch are hidden, and this is the way to it (#70).
@@ -416,6 +416,7 @@ final class ShellCommands {
       AppCommand.tabHome: () => tabs.destinationSelected(ShellTab.home),
       AppCommand.tabStudy: () => tabs.destinationSelected(ShellTab.study),
       AppCommand.tabShelf: () => tabs.destinationSelected(ShellTab.shelf),
+      AppCommand.tabJournal: () => tabs.destinationSelected(ShellTab.journal),
       AppCommand.addCatalog: () =>
           unawaited(addCatalogFlow(context(), controller)),
       AppCommand.togglePreview: shown.togglePreview,

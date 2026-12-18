@@ -62,12 +62,10 @@ final class NavigationLayout {
   ///
   /// Names in [order] come first, in that order; a default it does not
   /// name (one added since the layout was saved) goes in after its
-  /// default predecessor, with its visibility from [defaultHidden]. A
-  /// name in [locked] is never hidden. Names [defaults] does not hold are
-  /// left out.
+  /// default predecessor, shown. A name in [locked] is never hidden. Names
+  /// [defaults] does not hold are left out.
   List<PlacedDestination> place(
     List<String> defaults, {
-    Set<String> defaultHidden = const {},
     Set<String> locked = const {},
   }) {
     final known = defaults.toSet();
@@ -81,17 +79,9 @@ final class NavigationLayout {
       final before = i == 0 ? -1 : names.indexOf(defaults[i - 1]);
       names.insert(before + 1, name);
     }
-    final named = order.toSet();
     return [
       for (final name in names)
-        (
-          name: name,
-          hidden:
-              !locked.contains(name) &&
-              (named.contains(name)
-                  ? hidden.contains(name)
-                  : defaultHidden.contains(name)),
-        ),
+        (name: name, hidden: !locked.contains(name) && hidden.contains(name)),
     ];
   }
 

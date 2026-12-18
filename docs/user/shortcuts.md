@@ -77,11 +77,11 @@ The Mac's menu bar holds the same commands, each with its key:
   the same keys, pinch, wheel and commands zoom the book's text instead, the
   books' own text size (see
   [organization](organization.md#files-that-are-not-notes))
-- `Ctrl/⌘+1…8` — Files, Todo, Search, Quick note, Settings,
-  [Home](home.md), [Study](flashcards.md#study-the-decks) and
-  [Shelf](shelf.md) tabs (on a wide window Settings opens as a floating
-  window; Study and the Shelf open even while they are hidden from the
-  navigation); on a Mac Settings is `⌘,`, as in every Mac app
+- `Ctrl/⌘+1…8` — [Home](home.md), Notes, Todo, [Journal](journal.md),
+  [Books](shelf.md), [Study](flashcards.md#study-the-decks), Search and
+  Quick note, the order of the navigation as shipped; a destination hidden
+  from it opens all the same
+- `Ctrl/⌘+,` — Settings (on a wide window, a floating one)
 
 Formatting, in both editors, on the note's selection:
 
@@ -242,7 +242,7 @@ Reading a book or a PDF, with a selection:
   have given `Ctrl+D` to one in Settings → Keyboard shortcuts, which also lists
   it, under *Reading books and PDFs*.
 
-The Files pane — the tree or the grid, whichever view is on — takes the
+The Notes pane — the tree or the grid, whichever view is on — takes the
 keyboard when you click a folder's row or tile, or with `Tab`. A click on
 a note (or `Enter` on it) opens it and puts the caret in it, ready to
 write, on a desktop; a phone's keyboard follows its own **Keyboard on
@@ -417,10 +417,10 @@ published at startup; on iOS they are the icon's quick actions):
 - **Today's journal entry** — opens today's [journal](journal.md) entry,
   made first when there is none
 - **New todo** — opens the Todo tab's add-task dialog
-- **New note** — the Files FAB's "New note" flow
-- **New list** — the Files FAB's "New list note" flow (desktop tray
+- **New note** — the Notes FAB's "New note" flow
+- **New list** — the Notes FAB's "New list note" flow (desktop tray
   and Linux launcher; Android launchers and iOS show the first four)
-- **New voice note** — the Files FAB's "New voice note" flow (likewise)
+- **New voice note** — the Notes FAB's "New voice note" flow (likewise)
 
 Each shortcut runs the same flow as its in-app button, so the two can
 never drift. Only the folder differs: the FAB makes its note in the

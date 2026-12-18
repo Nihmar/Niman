@@ -2066,7 +2066,7 @@ final class HindiStrings extends Strings {
   @override
   String get windowCloseTooltip => 'बंद करें';
   @override
-  String get tabFiles => 'फ़ाइलें';
+  String get tabFiles => 'नोट';
   @override
   String get tabSearch => 'खोज';
   @override
@@ -4078,7 +4078,7 @@ final class HindiStrings extends Strings {
   String get tourTabsTitle => 'सब कुछ एक टैब है';
   @override
   String get tourTabsBody =>
-      'फ़ाइलें, काम, खोज, क्विक नोट, सेटिंग्स। कमांड पैलेट कीबोर्ड '
+      'नोट, काम, खोज, क्विक नोट, सेटिंग्स। कमांड पैलेट कीबोर्ड '
       'से हर एक तक, और हर कमांड तक पहुँचता है।';
   @override
   String get tourDockTitle => 'रूपरेखा, टैग, इतिहास';
@@ -5543,11 +5543,6 @@ final class HindiStrings extends Strings {
   @override
   String get studyStatsToday => 'आज';
   @override
-  String get studyOfferBody =>
-      'अध्ययन आपके डेक दिखाता है। क्या इसे नेविगेशन में दिखाएँ?';
-  @override
-  String get studyOfferAction => 'दिखाएँ';
-  @override
   String get settingsNewCardsPerDay => 'प्रतिदिन नए कार्ड';
   @override
   String get settingsNewCardsPerDayHint =>
@@ -6419,15 +6414,12 @@ final class HindiStrings extends Strings {
   String get shelfCatalogs => 'कैटलॉग';
   @override
   String get featureOffCatalogs =>
-      'कैटलॉग नहीं: शेल्फ़ में केवल लाइब्रेरी की अपनी किताबें रहती हैं।';
+      'कैटलॉग नहीं: केवल लाइब्रेरी की अपनी किताबें।';
   @override
   String get shelfAddCatalog => 'कैटलॉग जोड़ें';
   @override
   String get shelfNoCatalogs =>
       'अभी कोई कैटलॉग नहीं है। उसकी किताबें देखने के लिए एक जोड़ें।';
-  @override
-  String get shelfOfferBody =>
-      'शेल्फ़ में आपके कैटलॉग और किताबें रहती हैं। इसे नेविगेशन में दिखाएँ?';
   @override
   String get catalogEdit => 'संपादित करें';
   @override
@@ -6518,7 +6510,7 @@ final class HindiStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'लाइब्रेरी में डाउनलोड करें';
   @override
-  String get tabShelf => 'शेल्फ़';
+  String get tabShelf => 'किताबें';
   @override
   String get shelfInLibrary => 'लाइब्रेरी में';
   @override

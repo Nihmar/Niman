@@ -58,7 +58,7 @@ it listed then; on a big library a quiet run is one request instead of one
 per folder. A server that does not give them is walked folder by folder,
 as before. Transfers go four at a time.
 
-You can also sync by hand at any time: the **sync icon** in the Files bar
+You can also sync by hand at any time: the **sync icon** in the Notes bar
 (phone) or at the bottom of the file tree (desktop), or **Sync now** in
 Settings → Sync → WebDAV. A manual sync shows a progress bar under the
 tree; an automatic one only turns the icon. You can keep writing either

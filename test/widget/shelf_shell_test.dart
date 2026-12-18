@@ -1,34 +1,27 @@
-// #1523: the Shelf in the shell — hidden until a catalog offers it, reached
-// by its key while hidden, a destination of the rail and of the phone's bar
-// once shown, and gone with the readers; and in Settings, the way to the
-// first catalog that needs no Shelf.
-import 'dart:async';
+// #1523: the Shelf in the shell — a destination of the rail and of the
+// phone's bar, reached by its key, and gone with the readers; and in
+// Settings, the way to the first catalog that needs no Shelf.
 import 'dart:io';
 
-import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
-import 'package:niman/src/core/name_sort_key.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/core/settings/library_features.dart';
-import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
 import 'package:niman/src/opds/library_books.dart';
 import 'package:niman/src/shelf/grid/shelf_filter.dart';
-import 'package:niman/src/shelf/library_shelf.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/settings_area_features.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_header.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_search_field.dart';
 import 'package:niman/src/ui/shelf/settings_catalogs.dart';
-import 'package:niman/src/ui/shelf/shelf_offer.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/window_controller.dart';
 import 'package:path/path.dart' as p;
@@ -65,14 +58,8 @@ void main() {
     await tester.tap(noteRow('alpha.md'));
     await settle(tester);
     await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
-    await tester.sendKeyEvent(LogicalKeyboardKey.digit8);
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit5);
     await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
-    await settle(tester);
-  }
-
-  Future<void> offer(WidgetTester tester) async {
-    final context = tester.element(find.byType(Scaffold).first);
-    await offerShelf(context, controller);
     await settle(tester);
   }
 
@@ -95,45 +82,33 @@ void main() {
   }
 
   group('a tablet in landscape', () {
-    testWidgets(
-      'the Shelf is hidden, Ctrl+8 opens it, and the offer shows it',
-      (tester) async {
-        await pumpTabletShell(
-          tester,
-          controller: controller,
-          filePicker: filePicker,
-        );
-        expect(find.byKey(const Key('rail-shelf')), findsNothing);
+    testWidgets('the Shelf is in the rail, and Ctrl+5 opens it', (
+      tester,
+    ) async {
+      await pumpTabletShell(
+        tester,
+        controller: controller,
+        filePicker: filePicker,
+      );
+      expect(find.byKey(const Key('rail-shelf')), findsOneWidget);
 
-        await shelfKey(tester);
-        expect(find.byKey(const Key('shelf-view')), findsOneWidget);
-        expect(find.byKey(const Key('shelf-column')), findsOneWidget);
-        expect(
-          find.byKey(const PageStorageKey<String>('shelf-library-page')),
-          findsOneWidget,
-        );
-        expect(find.byKey(const Key('rail-shelf')), findsNothing);
+      await shelfKey(tester);
+      expect(find.byKey(const Key('shelf-view')), findsOneWidget);
+      expect(find.byKey(const Key('shelf-column')), findsOneWidget);
+      expect(
+        find.byKey(const PageStorageKey<String>('shelf-library-page')),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('rail-shelf')), findsOneWidget);
 
-        await offer(tester);
-        expect(find.byKey(const Key('shelf-offer')), findsOneWidget);
-        await tester.tap(find.byKey(const Key('shelf-offer-show')));
-        await settle(tester);
-        expect(find.byKey(const Key('rail-shelf')), findsOneWidget);
-        expect(
-          (await controller.navigation).library?.hidden,
-          isNot(contains('shelf')),
-        );
-
-        // It sits between Home and Study in the rail's order.
-        final order = [
-          for (final name in ['home', 'shelf', 'study', 'settings'])
-            if (find.byKey(Key('rail-$name')).evaluate().isNotEmpty)
-              tester.getTopLeft(find.byKey(Key('rail-$name'))).dy,
-        ];
-        expect(order, [...order]..sort());
-      },
-      variant: tabletPlatform,
-    );
+      // It sits between Home and Study in the rail's order.
+      final order = [
+        for (final name in ['home', 'shelf', 'study', 'settings'])
+          if (find.byKey(Key('rail-$name')).evaluate().isNotEmpty)
+            tester.getTopLeft(find.byKey(Key('rail-$name'))).dy,
+      ];
+      expect(order, [...order]..sort());
+    }, variant: tabletPlatform);
 
     testWidgets('with the readers off there is no Shelf, shown or not', (
       tester,
@@ -143,9 +118,6 @@ void main() {
         controller: controller,
         filePicker: filePicker,
       );
-      await offer(tester);
-      await tester.tap(find.byKey(const Key('shelf-offer-show')));
-      await settle(tester);
       expect(find.byKey(const Key('rail-shelf')), findsOneWidget);
 
       controller.features.value = _off(LibraryFeature.readers);
@@ -167,9 +139,6 @@ void main() {
         size: tabletPortrait,
       );
       // The tree lies closed over the page in portrait: the rail it is.
-      await offer(tester);
-      await tester.tap(find.byKey(const Key('shelf-offer-show')));
-      await settle(tester);
       await tester.tap(find.byKey(const Key('rail-shelf')));
       await settle(tester);
       expect(
@@ -253,15 +222,8 @@ void main() {
   });
 
   group('a phone', () {
-    testWidgets('the bar has the Shelf once it is shown, and its title', (
-      tester,
-    ) async {
+    testWidgets('the bar has the Shelf, and its title', (tester) async {
       await bootPhone(tester);
-      expect(find.byKey(const Key('tab-shelf')), findsNothing);
-
-      await offer(tester);
-      await tester.tap(find.byKey(const Key('shelf-offer-show')));
-      await settle(tester);
       expect(find.byKey(const Key('tab-shelf')), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('tab-shelf')));
@@ -286,9 +248,6 @@ void main() {
 
   group('Back with the search of the Shelf open', () {
     Future<void> showShelf(WidgetTester tester, String destination) async {
-      await offer(tester);
-      await tester.tap(find.byKey(const Key('shelf-offer-show')));
-      await settle(tester);
       await tester.tap(find.byKey(Key('$destination-shelf')));
       await settle(tester);
       await tester.tap(find.byKey(const Key('shelf-search-open')));
@@ -339,64 +298,6 @@ void main() {
       await tester.tap(find.byKey(const Key('tab-shelf')));
       await settle(tester);
       expect(filter(tester).text, 'dune');
-    }, variant: tabletPlatform);
-  });
-
-  group('the first book', () {
-    testWidgets('offers the Shelf, once', (tester) async {
-      final db = IndexDatabase(NativeDatabase.memory());
-      final index = StreamController<void>.broadcast();
-      await pumpTabletShell(
-        tester,
-        controller: controller,
-        filePicker: filePicker,
-      );
-      final shelf = LibraryShelf(
-        root: 'library',
-        db: db,
-        indexChanges: index.stream,
-      );
-      controller.shelf = shelf;
-
-      Future<void> change() async {
-        controller.notify();
-        await settle(tester);
-      }
-
-      await change();
-      expect(find.byKey(const Key('shelf-offer')), findsNothing);
-
-      // The index answers in the test's own zone, as the app's asks it.
-      unawaited(
-        db
-            .into(db.notes)
-            .insert(
-              NotesCompanion.insert(
-                path: 'Dune.epub',
-                parent: 0,
-                name: 'Dune.epub',
-                nameKey: nameSortKey('Dune.epub'),
-                isDir: false,
-                size: 1,
-                modified: DateTime(2026),
-                created: DateTime(2026),
-              ),
-            ),
-      );
-      await settle(tester);
-      await change();
-      expect(find.byKey(const Key('shelf-offer')), findsOneWidget);
-      // Left alone it goes, and does not come back.
-      ScaffoldMessenger.of(tester.element(find.byType(Scaffold).first))
-          .removeCurrentSnackBar();
-      await settle(tester);
-      await change();
-      expect(find.byKey(const Key('shelf-offer')), findsNothing);
-      expect((await controller.navigation).library?.hidden, contains('shelf'));
-      shelf.dispose();
-      unawaited(index.close());
-      unawaited(db.close());
-      await settle(tester);
     }, variant: tabletPlatform);
   });
 

@@ -2169,7 +2169,7 @@ final class GreekStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Κλείσιμο';
   @override
-  String get tabFiles => 'Αρχεία';
+  String get tabFiles => 'Σημειώσεις';
   @override
   String get tabSearch => 'Αναζήτηση';
   @override
@@ -4293,7 +4293,7 @@ final class GreekStrings extends Strings {
   String get tourTabsTitle => 'Όλα είναι καρτέλα';
   @override
   String get tourTabsBody =>
-      'Αρχεία, εργασίες, αναζήτηση, η γρήγορη σημείωση, ρυθμίσεις. '
+      'Σημειώσεις, εργασίες, αναζήτηση, η γρήγορη σημείωση, ρυθμίσεις. '
       'Η παλέτα εντολών τα φτάνει όλα, και κάθε εντολή, από το '
       'πληκτρολόγιο.';
   @override
@@ -5796,11 +5796,6 @@ final class GreekStrings extends Strings {
   @override
   String get studyStatsToday => 'Σήμερα';
   @override
-  String get studyOfferBody =>
-      'Η Μελέτη δείχνει τις τράπουλές σας. Να εμφανίζεται στην πλοήγηση;';
-  @override
-  String get studyOfferAction => 'Εμφάνιση';
-  @override
   String get settingsNewCardsPerDay => 'Νέες κάρτες ανά ημέρα';
   @override
   String get settingsNewCardsPerDayHint =>
@@ -6705,18 +6700,13 @@ final class GreekStrings extends Strings {
   String get shelfCatalogs => 'Κατάλογοι';
   @override
   String get featureOffCatalogs =>
-      'Χωρίς καταλόγους: το Ράφι κρατά μόνο τα βιβλία της ίδιας της '
-      'βιβλιοθήκης.';
+      'Χωρίς καταλόγους: μόνο τα βιβλία της ίδιας της βιβλιοθήκης.';
   @override
   String get shelfAddCatalog => 'Προσθήκη καταλόγου';
   @override
   String get shelfNoCatalogs =>
       'Δεν υπάρχουν ακόμη κατάλογοι. Προσθέστε έναν για να περιηγηθείτε στα '
       'βιβλία του.';
-  @override
-  String get shelfOfferBody =>
-      'Το Ράφι περιέχει τους καταλόγους και τα βιβλία σας. Να εμφανιστεί στην '
-      'πλοήγηση;';
   @override
   String get catalogEdit => 'Επεξεργασία';
   @override
@@ -6808,7 +6798,7 @@ final class GreekStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Λήψη στη βιβλιοθήκη';
   @override
-  String get tabShelf => 'Ράφι';
+  String get tabShelf => 'Βιβλία';
   @override
   String get shelfInLibrary => 'Στη βιβλιοθήκη';
   @override

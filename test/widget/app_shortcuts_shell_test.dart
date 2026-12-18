@@ -51,18 +51,18 @@ void main() {
   ShellTab railIndex(WidgetTester tester) =>
       tester.widget<ShellRail>(find.byType(ShellRail)).current;
 
-  testWidgets('Ctrl+2 selects the Todo tab and Ctrl+1 returns', (tester) async {
+  testWidgets('Ctrl+3 selects the Todo tab and Ctrl+2 returns', (tester) async {
     await tester.pumpWidget(buildApp());
     await tester.pump();
     await openLibrary(tester, filePicker);
     expect(railIndex(tester), ShellTab.files);
 
-    await press(tester, LogicalKeyboardKey.digit2);
+    await press(tester, LogicalKeyboardKey.digit3);
     expect(railIndex(tester), ShellTab.todo);
 
     // The tab switch unfocuses the search field; the shell has to be
     // focusable again or this second accelerator would go nowhere.
-    await press(tester, LogicalKeyboardKey.digit1);
+    await press(tester, LogicalKeyboardKey.digit2);
     expect(railIndex(tester), ShellTab.files);
     await close();
   });

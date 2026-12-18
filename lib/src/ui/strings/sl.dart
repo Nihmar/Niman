@@ -2115,7 +2115,7 @@ final class SlovenianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Zapri';
   @override
-  String get tabFiles => 'Datoteke';
+  String get tabFiles => 'Zapiski';
   @override
   String get tabSearch => 'Iskanje';
   @override
@@ -4178,7 +4178,7 @@ final class SlovenianStrings extends Strings {
   String get tourTabsTitle => 'Vse je zavihek';
   @override
   String get tourTabsBody =>
-      'Datoteke, naloge, iskanje, hitra opomba, nastavitve. Paleta '
+      'Zapiski, naloge, iskanje, hitra opomba, nastavitve. Paleta '
       'ukazov doseže vse, in vsak ukaz, s tipkovnice.';
   @override
   String get tourDockTitle => 'Oris, oznake, zgodovina';
@@ -5640,11 +5640,6 @@ final class SlovenianStrings extends Strings {
   @override
   String get studyStatsToday => 'Danes';
   @override
-  String get studyOfferBody =>
-      'Učenje prikaže vaše kupčke. Ga prikažem v navigaciji?';
-  @override
-  String get studyOfferAction => 'Prikaži';
-  @override
   String get settingsNewCardsPerDay => 'Novih kartic na dan';
   @override
   String get settingsNewCardsPerDayHint =>
@@ -6556,15 +6551,12 @@ final class SlovenianStrings extends Strings {
   String get shelfCatalogs => 'Katalogi';
   @override
   String get featureOffCatalogs =>
-      'Brez katalogov: Polica hrani samo knjige same knjižnice.';
+      'Brez katalogov: samo knjige same knjižnice.';
   @override
   String get shelfAddCatalog => 'Dodaj katalog';
   @override
   String get shelfNoCatalogs =>
       'Še ni katalogov. Dodajte enega in prebirajte njegove knjige.';
-  @override
-  String get shelfOfferBody =>
-      'Polica vsebuje vaše kataloge in knjige. Jo prikažem v navigaciji?';
   @override
   String get catalogEdit => 'Uredi';
   @override
@@ -6653,7 +6645,7 @@ final class SlovenianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Prenesi v knjižnico';
   @override
-  String get tabShelf => 'Polica';
+  String get tabShelf => 'Knjige';
   @override
   String get shelfInLibrary => 'V knjižnici';
   @override

@@ -505,9 +505,7 @@ void main() {
   });
 
   group('adding, changing and removing', () {
-    testWidgets('Add catalog adds, selects, and offers the Shelf once', (
-      tester,
-    ) async {
+    testWidgets('Add catalog adds and selects', (tester) async {
       await boot(tester, catalogs: const []);
       expect(find.byKey(const Key('shelf-no-catalogs')), findsOneWidget);
 
@@ -522,42 +520,6 @@ void main() {
 
       expect(tile('calibre-web'), findsOneWidget);
       expect(tester.widget<ListTile>(tile('calibre-web')).selected, isTrue);
-      expect(find.byKey(const Key('shelf-offer')), findsOneWidget);
-      expect(find.text(AppStrings.shelfOfferBody), findsOneWidget);
-
-      // Placed, hidden, until Show.
-      var layout = (await fx.session.navigation).library!;
-      expect(layout.order, contains('shelf'));
-      expect(layout.hidden, contains('shelf'));
-      await tester.tap(find.byKey(const Key('shelf-offer-show')));
-      await tester.pumpAndSettle();
-      layout = (await fx.session.navigation).library!;
-      expect(layout.hidden, isNot(contains('shelf')));
-    });
-
-    testWidgets('a second catalog offers nothing again', (tester) async {
-      await boot(tester, catalogs: const ['Home']);
-      await tester.tap(find.byKey(const Key('shelf-add-catalog')));
-      await tester.pumpAndSettle();
-      await tester.enterText(
-        find.byKey(const Key('catalog-address')),
-        'https://books.test/opds',
-      );
-      await tester.tap(find.byKey(const Key('catalog-submit')));
-      await pumpUntil(tester, () => tile('calibre-web').evaluate().isNotEmpty);
-      expect(find.byKey(const Key('shelf-offer')), findsOneWidget);
-      await tester.tap(find.byKey(const Key('shelf-offer-show')));
-      await tester.pumpAndSettle();
-
-      await tester.tap(find.byKey(const Key('shelf-add-catalog')));
-      await tester.pumpAndSettle();
-      await tester.enterText(
-        find.byKey(const Key('catalog-address')),
-        'https://more.test/opds',
-      );
-      await tester.tap(find.byKey(const Key('catalog-submit')));
-      await pumpUntil(tester, () => tile('calibre-web').evaluate().isNotEmpty);
-      expect(find.byKey(const Key('shelf-offer')), findsNothing);
     });
 
     testWidgets('a catalog tried and not found is not added', (tester) async {

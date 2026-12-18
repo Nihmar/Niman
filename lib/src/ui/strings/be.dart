@@ -2149,7 +2149,7 @@ final class BelarusianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Зачыніць';
   @override
-  String get tabFiles => 'Файлы';
+  String get tabFiles => 'Нататкі';
   @override
   String get tabSearch => 'Пошук';
   @override
@@ -4221,7 +4221,7 @@ final class BelarusianStrings extends Strings {
   String get tourTabsTitle => 'Усё — гэта ўкладка';
   @override
   String get tourTabsBody =>
-      'Файлы, задачы, пошук, хуткая заўвага, налады. Палітра каманд '
+      'Нататкі, задачы, пошук, хуткая заўвага, налады. Палітра каманд '
       'дастае да ўсіх, і да кожнай каманды, з клавіятуры.';
   @override
   String get tourDockTitle => 'Структура, мэткі, гісторыя';
@@ -5698,11 +5698,6 @@ final class BelarusianStrings extends Strings {
   @override
   String get studyStatsToday => 'Сёння';
   @override
-  String get studyOfferBody =>
-      'Вывучэнне паказвае вашы калоды. Паказаць яго ў навігацыі?';
-  @override
-  String get studyOfferAction => 'Паказаць';
-  @override
   String get settingsNewCardsPerDay => 'Новых картак у дзень';
   @override
   String get settingsNewCardsPerDayHint => 'На калоду. 0 — без новых картак.';
@@ -6610,15 +6605,12 @@ final class BelarusianStrings extends Strings {
   String get shelfCatalogs => 'Каталогі';
   @override
   String get featureOffCatalogs =>
-      'Без каталогаў: на паліцы толькі ўласныя кнігі бібліятэкі.';
+      'Без каталогаў: толькі ўласныя кнігі бібліятэкі.';
   @override
   String get shelfAddCatalog => 'Дадаць каталог';
   @override
   String get shelfNoCatalogs =>
       'Каталогаў пакуль няма. Дадайце адзін, каб праглядаць яго кнігі.';
-  @override
-  String get shelfOfferBody =>
-      'Паліца змяшчае вашы каталогі і кнігі. Паказаць яе ў навігацыі?';
   @override
   String get catalogEdit => 'Рэдагаваць';
   @override
@@ -6709,7 +6701,7 @@ final class BelarusianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Спампаваць у бібліятэку';
   @override
-  String get tabShelf => 'Паліца';
+  String get tabShelf => 'Кнігі';
   @override
   String get shelfInLibrary => 'У бібліятэцы';
   @override

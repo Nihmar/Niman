@@ -100,7 +100,6 @@ final class ShelfView extends StatefulWidget {
 final class _ShelfViewState extends State<ShelfView> {
   late final ShelfCatalogs _catalogs = ShelfCatalogs(widget.session);
   late final CatalogActions _actions = CatalogActions(
-    session: widget.session,
     catalogs: _catalogs,
     probe: widget.probe,
   );

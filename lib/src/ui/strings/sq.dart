@@ -2104,7 +2104,7 @@ final class AlbanianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Mbyll';
   @override
-  String get tabFiles => 'Skedarët';
+  String get tabFiles => 'Shënimet';
   @override
   String get tabSearch => 'Kërko';
   @override
@@ -4168,7 +4168,7 @@ final class AlbanianStrings extends Strings {
   String get tourTabsTitle => 'Gjithçka është një skedë';
   @override
   String get tourTabsBody =>
-      'Skedarë, detyra, kërkim, shënimi i shpejtë, cilësimet. '
+      'Shënime, detyra, kërkim, shënimi i shpejtë, cilësimet. '
       'Paleta e komandave i arrin të gjitha, dhe çdo komandë, nga '
       'tastiera.';
   @override
@@ -5649,11 +5649,6 @@ final class AlbanianStrings extends Strings {
   @override
   String get studyStatsToday => 'Sot';
   @override
-  String get studyOfferBody =>
-      'Studimi tregon pakot e tua. Ta shfaq në navigim?';
-  @override
-  String get studyOfferAction => 'Shfaq';
-  @override
   String get settingsNewCardsPerDay => 'Karta të reja në ditë';
   @override
   String get settingsNewCardsPerDayHint =>
@@ -6548,15 +6543,12 @@ final class AlbanianStrings extends Strings {
   String get shelfCatalogs => 'Katalogët';
   @override
   String get featureOffCatalogs =>
-      'Pa katalogë: Rafti mban vetëm librat e vetë bibliotekës.';
+      'Pa katalogë: vetëm librat e vetë bibliotekës.';
   @override
   String get shelfAddCatalog => 'Shto katalog';
   @override
   String get shelfNoCatalogs =>
       'Ende pa katalogë. Shto një për të shfletuar librat e tij.';
-  @override
-  String get shelfOfferBody =>
-      'Rafti përmban katalogët dhe librat e tua. Ta shfaq te navigimi?';
   @override
   String get catalogEdit => 'Ndrysho';
   @override
@@ -6647,7 +6639,7 @@ final class AlbanianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Shkarko në bibliotekë';
   @override
-  String get tabShelf => 'Rafti';
+  String get tabShelf => 'Libra';
   @override
   String get shelfInLibrary => 'Në bibliotekë';
   @override

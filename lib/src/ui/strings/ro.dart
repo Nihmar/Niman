@@ -2157,7 +2157,7 @@ final class RomanianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Închide';
   @override
-  String get tabFiles => 'Fișiere';
+  String get tabFiles => 'Note';
   @override
   String get tabSearch => 'Căutare';
   @override
@@ -4240,7 +4240,7 @@ final class RomanianStrings extends Strings {
   String get tourTabsTitle => 'Totul este o filă';
   @override
   String get tourTabsBody =>
-      'Fișiere, sarcini, căutare, nota rapidă, setări. Paleta de '
+      'Note, sarcini, căutare, nota rapidă, setări. Paleta de '
       'comenzi ajunge la toate, și la fiecare comandă, de la '
       'tastatură.';
   @override
@@ -5729,11 +5729,6 @@ final class RomanianStrings extends Strings {
   @override
   String get studyStatsToday => 'Astăzi';
   @override
-  String get studyOfferBody =>
-      'Studiu îți arată pachetele. Îl afișezi în navigare?';
-  @override
-  String get studyOfferAction => 'Afișează';
-  @override
   String get settingsNewCardsPerDay => 'Cărți noi pe zi';
   @override
   String get settingsNewCardsPerDayHint => 'Pe pachet. 0 nu arată cărți noi.';
@@ -6627,15 +6622,12 @@ final class RomanianStrings extends Strings {
   String get shelfCatalogs => 'Cataloage';
   @override
   String get featureOffCatalogs =>
-      'Fără cataloage: Raftul păstrează doar cărțile bibliotecii înseși.';
+      'Fără cataloage: doar cărțile bibliotecii înseși.';
   @override
   String get shelfAddCatalog => 'Adaugă catalog';
   @override
   String get shelfNoCatalogs =>
       'Încă nu există cataloage. Adaugă unul ca să-i răsfoiești cărțile.';
-  @override
-  String get shelfOfferBody =>
-      'Raftul cuprinde cataloagele și cărțile tale. Îl afișez în navigare?';
   @override
   String get catalogEdit => 'Editează';
   @override
@@ -6725,7 +6717,7 @@ final class RomanianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Descarcă în bibliotecă';
   @override
-  String get tabShelf => 'Raft';
+  String get tabShelf => 'Cărți';
   @override
   String get shelfInLibrary => 'În bibliotecă';
   @override

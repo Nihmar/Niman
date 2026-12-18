@@ -2112,7 +2112,7 @@ final class PortugueseStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Fechar';
   @override
-  String get tabFiles => 'Arquivos';
+  String get tabFiles => 'Notas';
   @override
   String get tabSearch => 'Procurar';
   @override
@@ -4169,7 +4169,7 @@ final class PortugueseStrings extends Strings {
   String get tourTabsTitle => 'Tudo é um separador';
   @override
   String get tourTabsBody =>
-      'Ficheiros, tarefas, pesquisa, a nota rápida, definições. A '
+      'Notas, tarefas, pesquisa, a nota rápida, definições. A '
       'paleta de comandos chega a todos, e a cada comando, pelo '
       'teclado.';
   @override
@@ -5650,11 +5650,6 @@ final class PortugueseStrings extends Strings {
   @override
   String get studyStatsToday => 'Hoje';
   @override
-  String get studyOfferBody =>
-      'Estudo mostra os seus baralhos. Mostrá-lo na navegação?';
-  @override
-  String get studyOfferAction => 'Mostrar';
-  @override
   String get settingsNewCardsPerDay => 'Cartas novas por dia';
   @override
   String get settingsNewCardsPerDayHint =>
@@ -6543,15 +6538,12 @@ final class PortugueseStrings extends Strings {
   String get shelfCatalogs => 'Catálogos';
   @override
   String get featureOffCatalogs =>
-      'Sem catálogos: a Estante guarda apenas os livros da própria biblioteca.';
+      'Sem catálogos: apenas os livros da própria biblioteca.';
   @override
   String get shelfAddCatalog => 'Adicionar catálogo';
   @override
   String get shelfNoCatalogs =>
       'Ainda não há catálogos. Adicione um para explorar os livros dele.';
-  @override
-  String get shelfOfferBody =>
-      'A Estante reúne seus catálogos e seus livros. Mostrá-la na navegação?';
   @override
   String get catalogEdit => 'Editar';
   @override
@@ -6642,7 +6634,7 @@ final class PortugueseStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Baixar para a biblioteca';
   @override
-  String get tabShelf => 'Estante';
+  String get tabShelf => 'Livros';
   @override
   String get shelfInLibrary => 'Na biblioteca';
   @override

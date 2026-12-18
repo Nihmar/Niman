@@ -1,8 +1,7 @@
 /// The journal at a glance (#7): a month with its entries dotted, a way
 /// back to today, the day picked, the open tasks due on it (from
 /// `todo.txt`), and the latest entries with their first words. The
-/// desktop's dock pane and the phone's Journal screen are this, in two
-/// sizes.
+/// desktop's dock pane and the Journal destination are this, in two sizes.
 library;
 
 import 'dart:async';
@@ -24,7 +23,7 @@ import 'package:niman/src/ui/journal/journal_event_actions.dart';
 import 'package:niman/src/ui/journal/journal_event_editor.dart';
 import 'package:niman/src/ui/journal/journal_event_runner.dart';
 import 'package:niman/src/ui/journal/journal_insights.dart';
-import 'package:niman/src/ui/journal/journal_never_listenable.dart';
+import 'package:niman/src/ui/journal/journal_live.dart';
 import 'package:niman/src/ui/journal/journal_recent_entry.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -56,15 +55,25 @@ final class JournalBrowser extends StatefulWidget {
     this.doneOn,
     this.tasksChanged,
     this.onOpenTasks,
-    this.knownTokens = const <String>{},
+    this.knownTokens = _noTokens,
     this.eventTimesClock = false,
     this.calendarFile,
     this.onAddEvent,
     this.onAddTask,
     this.focusDay,
     this.onEntryMenu,
+    this.isShown,
+    this.shownChanges,
     super.key,
   });
+
+  /// Whether the journal is on screen; null for one that always is (the
+  /// dock's). Hidden, it reads nothing and rebuilds nothing: a change waits
+  /// for the moment it is shown.
+  final bool Function()? isShown;
+
+  /// Fires when [isShown] may have changed.
+  final Listenable? shownChanges;
 
   /// Opens a recent entry's menu at a right click's global position (#619):
   /// the tree's own menu for that note. Null offers none.
@@ -127,8 +136,8 @@ final class JournalBrowser extends StatefulWidget {
   final bool eventTimesClock;
 
   /// The `+`/`@`/`#` tokens the two files already use, for the Add event
-  /// form's suggestions (#730).
-  final Set<String> knownTokens;
+  /// form's suggestions (#730): read when the form opens, not on a build.
+  final Set<String> Function() knownTokens;
 
   /// The calendar file as it is now: the Add event form previews the line
   /// the writer would make of it.
@@ -169,6 +178,8 @@ final class JournalBrowser extends StatefulWidget {
   State<JournalBrowser> createState() => _JournalBrowserState();
 }
 
+Set<String> _noTokens() => const <String>{};
+
 final class _JournalBrowserState extends State<JournalBrowser> {
   late DateTime _month = DateTime(widget.today.year, widget.today.month);
   late DateTime _selected = widget.today;
@@ -188,25 +199,67 @@ final class _JournalBrowserState extends State<JournalBrowser> {
   CalendarOccurrenceScope? _editingScope;
 
   List<DateTime> _days = const [];
+
+  /// Whether the days with an entry have been read. Until then only the
+  /// calendar shows: what is under it would be drawn for a journal with no
+  /// entries, and move when they arrive.
+  bool _loaded = false;
+
   Map<DateTime, String> _summaries = const {};
 
   /// How many of the latest entries the list shows.
   static const _recent = 5;
 
+  /// The entries changed while the journal was out of sight.
+  bool _stale = false;
+
+  bool get _shown => widget.isShown?.call() ?? true;
+
   @override
   void initState() {
     super.initState();
-    unawaited(_load());
+    widget.shownChanges?.addListener(_shownChanged);
+    _reload();
   }
 
   @override
   void didUpdateWidget(covariant JournalBrowser oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.revision != widget.revision) unawaited(_load());
+    if (oldWidget.shownChanges != widget.shownChanges) {
+      oldWidget.shownChanges?.removeListener(_shownChanged);
+      widget.shownChanges?.addListener(_shownChanged);
+    }
+    if (oldWidget.revision != widget.revision) _reload();
+  }
+
+  @override
+  void dispose() {
+    widget.shownChanges?.removeListener(_shownChanged);
+    super.dispose();
+  }
+
+  /// Reads the entries again, once the journal is on screen.
+  void _reload() {
+    if (!_shown) {
+      _stale = true;
+      return;
+    }
+    _stale = false;
+    unawaited(_load());
+  }
+
+  void _shownChanged() {
+    if (_stale && _shown) _reload();
   }
 
   Future<void> _load() async {
-    final days = await widget.entryDays();
+    List<DateTime>? read;
+    try {
+      read = await widget.entryDays();
+    } finally {
+      if (mounted && !_loaded) setState(() => _loaded = true);
+    }
+    final days = read;
     if (!mounted || days == null) return;
     setState(() => _days = days);
     final latest = days.reversed.take(_recent).toList();
@@ -281,9 +334,11 @@ final class _JournalBrowserState extends State<JournalBrowser> {
       key: const Key('journal-browser'),
       padding: EdgeInsets.all(widget.large ? 18 : 12),
       children: [
-        ListenableBuilder(
-          listenable: widget.calendarChanged ?? const NeverListenable(),
-          builder: (context, _) => JournalCalendar(
+        JournalLive(
+          listenable: widget.calendarChanged,
+          isShown: widget.isShown,
+          shownChanges: widget.shownChanges,
+          builder: (context) => JournalCalendar(
             month: _month,
             entries: entries,
             daysWithEvents:
@@ -302,121 +357,128 @@ final class _JournalBrowserState extends State<JournalBrowser> {
             onMonth: _showMonth,
           ),
         ),
-        const SizedBox(height: 8),
-        // A wrap, not a row: the dock's island is narrow and a phone's
-        // card narrower still, and a control that cannot be reached is
-        // worse than one on the next line.
-        Wrap(
-          spacing: 4,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            OutlinedButton.icon(
-              key: const Key('journal-to-today'),
-              onPressed: _toToday,
-              icon: const Icon(Icons.today_outlined, size: 18),
-              label: Text(words.currentDateLabel),
-            ),
-            // Beside Today in the dock; a phone gets them in the day card's
-            // own second row, where the thumb already is (#730).
-            if (!widget.large)
-              ..._dayActions(context, hasEntry: entries.contains(_selected)),
-          ],
-        ),
-        if (widget.large) ...[
-          const SizedBox(height: 14),
-          JournalDayCard(
-            day: _selected,
-            hasEntry: entries.contains(_selected),
-            onOpen: () => widget.onOpenDay(_selected, confirmed: true),
-            actions: _dayActions(
-              context,
-              hasEntry: entries.contains(_selected),
-            ),
+        if (_loaded) ...[
+          const SizedBox(height: 8),
+          // A wrap, not a row: the dock's island is narrow and a phone's
+          // card narrower still, and a control that cannot be reached is
+          // worse than one on the next line.
+          Wrap(
+            spacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              OutlinedButton.icon(
+                key: const Key('journal-to-today'),
+                onPressed: _toToday,
+                icon: const Icon(Icons.today_outlined, size: 18),
+                label: Text(words.currentDateLabel),
+              ),
+              // Beside Today in the dock; a phone gets them in the day card's
+              // own second row, where the thumb already is (#730).
+              if (!widget.large)
+                ..._dayActions(context, hasEntry: entries.contains(_selected)),
+            ],
           ),
-        ] else ...[
-          if (_picked && !entries.contains(_selected)) ...[
-            const SizedBox(height: 12),
-            JournalDockCreateRow(
+          if (widget.large) ...[
+            const SizedBox(height: 14),
+            JournalDayCard(
               day: _selected,
-              onCreate: () => widget.onOpenDay(_selected, confirmed: true),
+              hasEntry: entries.contains(_selected),
+              onOpen: () => widget.onOpenDay(_selected, confirmed: true),
+              actions: _dayActions(
+                context,
+                hasEntry: entries.contains(_selected),
+              ),
             ),
+          ] else ...[
+            if (_picked && !entries.contains(_selected)) ...[
+              const SizedBox(height: 12),
+              JournalDockCreateRow(
+                day: _selected,
+                onCreate: () => widget.onOpenDay(_selected, confirmed: true),
+              ),
+            ],
+            // The form sits where the calendar is, under it: a dialog would
+            // go over the very thing the day was picked on (#712).
+            if (_addingEvent case final day?) ...[
+              const SizedBox(height: 12),
+              _eventForm(context, day, _editingEvent, _editingScope),
+            ],
           ],
-          // The form sits where the calendar is, under it: a dialog would
-          // go over the very thing the day was picked on (#712).
-          if (_addingEvent case final day?) ...[
-            const SizedBox(height: 12),
-            _eventForm(context, day, _editingEvent, _editingScope),
-          ],
-        ],
-        if (widget.eventsOn case final eventsOn?)
-          ListenableBuilder(
-            listenable: widget.calendarChanged ?? const NeverListenable(),
-            builder: (context, _) {
-              final day = widget.large
-                  ? _selected
-                  : widget.focusDay ?? widget.today;
-              return JournalDayEvents(
-                goals: widget.goalsOn?.call(day) ?? const <CalendarLine>[],
-                events: eventsOn(day),
-                heading: heading,
-                eventTimesClock: widget.eventTimesClock,
-                // A phone taps through to the sheet (Edit, Delete, the
-                // file); a window goes straight to the file, which is where
-                // it is edited (#730).
-                onTapEvent: widget.large && _sheetOffered
-                    ? (entry) =>
-                          unawaited(_eventRunner.showSheet(this.context, entry))
-                    : widget.onOpenEvent,
-                // The dock has no sheet: its events have a menu (#1191).
-                onEventMenu: widget.large || !_offered.any
-                    ? null
-                    : (entry, position) => unawaited(
-                        _eventRunner.showMenu(this.context, entry, position),
-                      ),
-              );
-            },
-          ),
-        if (widget.dueOn case final dueOn?)
-          ListenableBuilder(
-            listenable: widget.tasksChanged ?? const NeverListenable(),
-            builder: (context, _) {
-              final day = widget.large
-                  ? _selected
-                  : widget.focusDay ?? widget.today;
-              return JournalDueTasks(
-                day: day,
-                tasks: dueOn(day),
-                heading: heading,
-                onOpenTasks: widget.onOpenTasks,
-              );
-            },
-          ),
-        JournalInsights(
-          days: _days,
-          today: widget.today,
-          readEntry: widget.readEntry,
-          onOpenDay: _open,
-          heading: heading,
-          eventsOn: widget.eventsOn,
-          doneOn: widget.doneOn,
-          eventTimesClock: widget.eventTimesClock,
-        ),
-        if (latest.isNotEmpty) ...[
-          const SizedBox(height: 16),
-          Text(AppStrings.journalRecent.toUpperCase(), style: heading),
-          const SizedBox(height: 4),
-          for (final day in latest)
-            JournalRecentEntry(
-              day: day,
-              summary: _summaries[day],
-              heading: heading,
-              dense: !widget.large,
-              onOpen: () => _open(day),
-              onMenu: switch (widget.onEntryMenu) {
-                final menu? => (position) => menu(day, position),
-                null => null,
+          if (widget.eventsOn case final eventsOn?)
+            JournalLive(
+              listenable: widget.calendarChanged,
+              isShown: widget.isShown,
+              shownChanges: widget.shownChanges,
+              builder: (context) {
+                final day = widget.large
+                    ? _selected
+                    : widget.focusDay ?? widget.today;
+                return JournalDayEvents(
+                  goals: widget.goalsOn?.call(day) ?? const <CalendarLine>[],
+                  events: eventsOn(day),
+                  heading: heading,
+                  eventTimesClock: widget.eventTimesClock,
+                  // A phone taps through to the sheet (Edit, Delete, the
+                  // file); a window goes straight to the file, which is where
+                  // it is edited (#730).
+                  onTapEvent: widget.large && _sheetOffered
+                      ? (entry) => unawaited(
+                          _eventRunner.showSheet(this.context, entry),
+                        )
+                      : widget.onOpenEvent,
+                  // The dock has no sheet: its events have a menu (#1191).
+                  onEventMenu: widget.large || !_offered.any
+                      ? null
+                      : (entry, position) => unawaited(
+                          _eventRunner.showMenu(this.context, entry, position),
+                        ),
+                );
               },
             ),
+          if (widget.dueOn case final dueOn?)
+            JournalLive(
+              listenable: widget.tasksChanged,
+              isShown: widget.isShown,
+              shownChanges: widget.shownChanges,
+              builder: (context) {
+                final day = widget.large
+                    ? _selected
+                    : widget.focusDay ?? widget.today;
+                return JournalDueTasks(
+                  day: day,
+                  tasks: dueOn(day),
+                  heading: heading,
+                  onOpenTasks: widget.onOpenTasks,
+                );
+              },
+            ),
+          JournalInsights(
+            days: _days,
+            today: widget.today,
+            readEntry: widget.readEntry,
+            onOpenDay: _open,
+            heading: heading,
+            eventsOn: widget.eventsOn,
+            doneOn: widget.doneOn,
+            eventTimesClock: widget.eventTimesClock,
+          ),
+          if (latest.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            Text(AppStrings.journalRecent.toUpperCase(), style: heading),
+            const SizedBox(height: 4),
+            for (final day in latest)
+              JournalRecentEntry(
+                day: day,
+                summary: _summaries[day],
+                heading: heading,
+                dense: !widget.large,
+                onOpen: () => _open(day),
+                onMenu: switch (widget.onEntryMenu) {
+                  final menu? => (position) => menu(day, position),
+                  null => null,
+                },
+              ),
+          ],
         ],
       ],
     );
@@ -537,7 +599,7 @@ final class _JournalBrowserState extends State<JournalBrowser> {
       day: day,
       editing: editing,
       scope: scope,
-      knownTokens: widget.knownTokens,
+      knownTokens: widget.knownTokens(),
       calendarFile: widget.calendarFile,
       onAddEvent: widget.onAddEvent,
       onEditEvent: widget.onEditEvent,

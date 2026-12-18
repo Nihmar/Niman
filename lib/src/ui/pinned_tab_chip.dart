@@ -4,8 +4,8 @@ import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The chip of something pinned in a pane, at the end of its row (#712) —
-/// Home or Todo, a version compared with its note: the rectangle the note
-/// tabs wear, a click shows it again, the ✕ closes it.
+/// Home, Todo or the Journal, a version compared with its note: the
+/// rectangle the note tabs wear, a click shows it again, the ✕ closes it.
 final class PinnedTabChip extends StatelessWidget {
   /// The chip that reads [label] beside [icon].
   const new({

@@ -2113,7 +2113,7 @@ final class SwedishStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Stäng';
   @override
-  String get tabFiles => 'Filer';
+  String get tabFiles => 'Anteckningar';
   @override
   String get tabSearch => 'Sök';
   @override
@@ -4165,7 +4165,7 @@ final class SwedishStrings extends Strings {
   String get tourTabsTitle => 'Allt är en flik';
   @override
   String get tourTabsBody =>
-      'Filer, uppgifter, sökning, snabbanteckningen, inställningar. '
+      'Anteckningar, uppgifter, sökning, snabbanteckningen, inställningar. '
       'Kommandopaletten når alla, och varje kommando, från '
       'tangentbordet.';
   @override
@@ -5637,11 +5637,6 @@ final class SwedishStrings extends Strings {
   @override
   String get studyStatsToday => 'Idag';
   @override
-  String get studyOfferBody =>
-      'Studera visar dina kortlekar. Visa det i navigeringen?';
-  @override
-  String get studyOfferAction => 'Visa';
-  @override
   String get settingsNewCardsPerDay => 'Nya kort per dag';
   @override
   String get settingsNewCardsPerDayHint =>
@@ -6538,15 +6533,12 @@ final class SwedishStrings extends Strings {
   String get shelfCatalogs => 'Kataloger';
   @override
   String get featureOffCatalogs =>
-      'Inga kataloger: Hyllan behåller bara bibliotekets egna böcker.';
+      'Inga kataloger: bara bibliotekets egna böcker.';
   @override
   String get shelfAddCatalog => 'Lägg till katalog';
   @override
   String get shelfNoCatalogs =>
       'Inga kataloger ännu. Lägg till en för att bläddra bland dess böcker.';
-  @override
-  String get shelfOfferBody =>
-      'Hyllan samlar dina kataloger och böcker. Visa den i navigeringen?';
   @override
   String get catalogEdit => 'Redigera';
   @override
@@ -6636,7 +6628,7 @@ final class SwedishStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Ladda ned till biblioteket';
   @override
-  String get tabShelf => 'Hylla';
+  String get tabShelf => 'Böcker';
   @override
   String get shelfInLibrary => 'I biblioteket';
   @override

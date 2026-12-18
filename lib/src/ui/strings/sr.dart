@@ -2149,7 +2149,7 @@ final class SerbianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Затвори';
   @override
-  String get tabFiles => 'Датотеке';
+  String get tabFiles => 'Белешке';
   @override
   String get tabSearch => 'Претрага';
   @override
@@ -4212,7 +4212,7 @@ final class SerbianStrings extends Strings {
   String get tourTabsTitle => 'Све је картица';
   @override
   String get tourTabsBody =>
-      'Датотеке, задаци, претрага, брза белешка, подешавања. Палета '
+      'Белешке, задаци, претрага, брза белешка, подешавања. Палета '
       'наредби достиже сваку, и сваку наредбу, са тастатуре.';
   @override
   String get tourDockTitle => 'Структура, означења, историја';
@@ -5670,11 +5670,6 @@ final class SerbianStrings extends Strings {
   @override
   String get studyStatsToday => 'Данас';
   @override
-  String get studyOfferBody =>
-      'Учење приказује ваше шпилове. Приказати га у навигацији?';
-  @override
-  String get studyOfferAction => 'Прикажи';
-  @override
   String get settingsNewCardsPerDay => 'Нових картица дневно';
   @override
   String get settingsNewCardsPerDayHint =>
@@ -6562,16 +6557,12 @@ final class SerbianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Каталози';
   @override
-  String get featureOffCatalogs =>
-      'Без каталога: Полица чува само књиге саме библиотеке.';
+  String get featureOffCatalogs => 'Без каталога: само књиге саме библиотеке.';
   @override
   String get shelfAddCatalog => 'Додај каталог';
   @override
   String get shelfNoCatalogs =>
       'Још нема каталога. Додајте један да бисте прегледали његове књиге.';
-  @override
-  String get shelfOfferBody =>
-      'Полица садржи ваше каталоге и књиге. Приказати је у навигацији?';
   @override
   String get catalogEdit => 'Уреди';
   @override
@@ -6660,7 +6651,7 @@ final class SerbianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Преузми у библиотеку';
   @override
-  String get tabShelf => 'Полица';
+  String get tabShelf => 'Књиге';
   @override
   String get shelfInLibrary => 'У библиотеци';
   @override

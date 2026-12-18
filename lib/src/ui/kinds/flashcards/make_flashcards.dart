@@ -8,7 +8,6 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/kinds/flashcards/deck_columns_dialog.dart';
 import 'package:niman/src/ui/note_view_handle.dart';
 import 'package:niman/src/ui/strings.dart';
-import 'package:niman/src/ui/study/study_offer.dart';
 
 /// **Make flashcards** (#533, mockup D6): turns the plain note [note] into
 /// a deck without touching its text. The cards it already holds — table
@@ -46,7 +45,6 @@ Future<void> makeFlashcards(
       back: made.back,
     ),
   );
-  await offerStudy(context, session);
 }
 
 typedef _Made = ({String deck, String? front, String? back});

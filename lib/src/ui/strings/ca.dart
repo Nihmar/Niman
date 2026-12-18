@@ -2134,7 +2134,7 @@ final class CatalanStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Tanca';
   @override
-  String get tabFiles => 'Fitxers';
+  String get tabFiles => 'Notes';
   @override
   String get tabSearch => 'Cerca';
   @override
@@ -4212,7 +4212,7 @@ final class CatalanStrings extends Strings {
   String get tourTabsTitle => 'Tot és una pestanya';
   @override
   String get tourTabsBody =>
-      'Fitxers, tasques, cerca, la nota ràpida, configuració. La '
+      'Notes, tasques, cerca, la nota ràpida, configuració. La '
       'paleta d’ordres arriba a totes, i a cada ordre, des del '
       'teclat.';
   @override
@@ -5706,11 +5706,6 @@ final class CatalanStrings extends Strings {
   @override
   String get studyStatsToday => 'Avui';
   @override
-  String get studyOfferBody =>
-      'Estudi mostra les teves baralles. Vols mostrar-lo a la navegació?';
-  @override
-  String get studyOfferAction => 'Mostra';
-  @override
   String get settingsNewCardsPerDay => 'Targetes noves al dia';
   @override
   String get settingsNewCardsPerDayHint =>
@@ -6599,17 +6594,12 @@ final class CatalanStrings extends Strings {
   String get shelfCatalogs => 'Catàlegs';
   @override
   String get featureOffCatalogs =>
-      'Sense catàlegs: el Prestatge només guarda els llibres de la mateixa '
-      'biblioteca.';
+      'Sense catàlegs: només els llibres de la mateixa biblioteca.';
   @override
   String get shelfAddCatalog => 'Afegeix un catàleg';
   @override
   String get shelfNoCatalogs =>
       'Encara no hi ha cap catàleg. Afegiu-ne un per explorar-ne els llibres.';
-  @override
-  String get shelfOfferBody =>
-      'El Prestatge conté els vostres catàlegs i llibres. El mostro a la '
-      'navegació?';
   @override
   String get catalogEdit => 'Edita';
   @override
@@ -6701,7 +6691,7 @@ final class CatalanStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Baixa a la biblioteca';
   @override
-  String get tabShelf => 'Prestatge';
+  String get tabShelf => 'Llibres';
   @override
   String get shelfInLibrary => 'A la biblioteca';
   @override

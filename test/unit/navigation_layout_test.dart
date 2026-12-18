@@ -29,19 +29,23 @@ void main() {
     ]);
   });
 
-  test('a destination added since goes after its predecessor, hidden', () {
+  test('a destination added since goes after its predecessor, shown', () {
     const layout = NavigationLayout(
       order: ['search', 'files', 'todo', 'quicknote', 'settings'],
     );
-    final placed = layout.place(
-      ['files', 'todo', 'search', 'home', 'quicknote', 'settings'],
-      defaultHidden: {'home'},
-    );
+    final placed = layout.place([
+      'files',
+      'todo',
+      'search',
+      'home',
+      'quicknote',
+      'settings',
+    ]);
     expect(
       [for (final d in placed) d.name],
       ['search', 'home', 'files', 'todo', 'quicknote', 'settings'],
     );
-    expect(placed[1].hidden, isTrue);
+    expect(placed[1].hidden, isFalse);
   });
 
   test('an unknown name is left out, and kept for the build that knows it', () {

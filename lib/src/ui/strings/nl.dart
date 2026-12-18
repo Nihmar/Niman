@@ -2132,7 +2132,7 @@ final class DutchStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Sluiten';
   @override
-  String get tabFiles => 'Bestanden';
+  String get tabFiles => 'Notities';
   @override
   String get tabSearch => 'Zoeken';
   @override
@@ -4214,7 +4214,7 @@ final class DutchStrings extends Strings {
   String get tourTabsTitle => 'Alles is een tabblad';
   @override
   String get tourTabsBody =>
-      'Bestanden, taken, zoeken, de snelnotitie, instellingen. Het '
+      'Notities, taken, zoeken, de snelnotitie, instellingen. Het '
       'opdrachtpalet bereikt ze allemaal, en elke opdracht, vanaf '
       'het toetsenbord.';
   @override
@@ -5692,11 +5692,6 @@ final class DutchStrings extends Strings {
   @override
   String get studyStatsToday => 'Vandaag';
   @override
-  String get studyOfferBody =>
-      'Studeren toont je stapels. Tonen in de navigatie?';
-  @override
-  String get studyOfferAction => 'Tonen';
-  @override
   String get settingsNewCardsPerDay => 'Nieuwe kaarten per dag';
   @override
   String get settingsNewCardsPerDayHint =>
@@ -6591,16 +6586,12 @@ final class DutchStrings extends Strings {
   String get shelfCatalogs => 'Catalogi';
   @override
   String get featureOffCatalogs =>
-      'Geen catalogi: de Plank bewaart alleen de eigen boeken van de '
-      'bibliotheek.';
+      'Geen catalogi: alleen de eigen boeken van de bibliotheek.';
   @override
   String get shelfAddCatalog => 'Catalogus toevoegen';
   @override
   String get shelfNoCatalogs =>
       'Nog geen catalogi. Voeg er een toe om de boeken te bekijken.';
-  @override
-  String get shelfOfferBody =>
-      'De Plank bevat je catalogi en boeken. In de navigatie tonen?';
   @override
   String get catalogEdit => 'Bewerken';
   @override
@@ -6692,7 +6683,7 @@ final class DutchStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Downloaden naar de bibliotheek';
   @override
-  String get tabShelf => 'Plank';
+  String get tabShelf => 'Boeken';
   @override
   String get shelfInLibrary => 'In de bibliotheek';
   @override

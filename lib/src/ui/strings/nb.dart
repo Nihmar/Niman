@@ -2091,7 +2091,7 @@ final class NorwegianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Lukk';
   @override
-  String get tabFiles => 'Filer';
+  String get tabFiles => 'Notater';
   @override
   String get tabSearch => 'Søk';
   @override
@@ -4126,7 +4126,7 @@ final class NorwegianStrings extends Strings {
   String get tourTabsTitle => 'Alt er en fane';
   @override
   String get tourTabsBody =>
-      'Filer, oppgaver, søk, hurtignotatet, innstillinger. '
+      'Notater, oppgaver, søk, hurtignotatet, innstillinger. '
       'Kommandopaletten når alle, og hver kommando, fra tastaturet.';
   @override
   String get tourDockTitle => 'Disposisjon, tags, historikk';
@@ -5592,11 +5592,6 @@ final class NorwegianStrings extends Strings {
   @override
   String get studyStatsToday => 'I dag';
   @override
-  String get studyOfferBody =>
-      'Studer viser kortstokkene dine. Vise det i navigasjonen?';
-  @override
-  String get studyOfferAction => 'Vis';
-  @override
   String get settingsNewCardsPerDay => 'Nye kort per dag';
   @override
   String get settingsNewCardsPerDayHint =>
@@ -6477,15 +6472,12 @@ final class NorwegianStrings extends Strings {
   String get shelfCatalogs => 'Kataloger';
   @override
   String get featureOffCatalogs =>
-      'Ingen kataloger: Hyllen beholder bare bibliotekets egne bøker.';
+      'Ingen kataloger: bare bibliotekets egne bøker.';
   @override
   String get shelfAddCatalog => 'Legg til katalog';
   @override
   String get shelfNoCatalogs =>
       'Ingen kataloger ennå. Legg til en for å bla gjennom bøkene.';
-  @override
-  String get shelfOfferBody =>
-      'Hyllen samler katalogene og bøkene dine. Vis den i navigasjonen?';
   @override
   String get catalogEdit => 'Rediger';
   @override
@@ -6574,7 +6566,7 @@ final class NorwegianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Last ned til biblioteket';
   @override
-  String get tabShelf => 'Hylle';
+  String get tabShelf => 'Bøker';
   @override
   String get shelfInLibrary => 'I biblioteket';
   @override

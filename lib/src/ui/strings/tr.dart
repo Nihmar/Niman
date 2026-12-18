@@ -2058,7 +2058,7 @@ final class TurkishStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Kapat';
   @override
-  String get tabFiles => 'Dosyalar';
+  String get tabFiles => 'Notlar';
   @override
   String get tabSearch => 'Ara';
   @override
@@ -4074,7 +4074,7 @@ final class TurkishStrings extends Strings {
   String get tourTabsTitle => 'Her şey bir sekme';
   @override
   String get tourTabsBody =>
-      'Dosyalar, görevler, arama, hızlı not, ayarlar. Komut paleti '
+      'Notlar, görevler, arama, hızlı not, ayarlar. Komut paleti '
       'hepsine ve her komuta klavyeden ulaşır.';
   @override
   String get tourDockTitle => 'Ana hat, etiketler, geçmiş';
@@ -5540,11 +5540,6 @@ final class TurkishStrings extends Strings {
   @override
   String get studyStatsToday => 'Bugün';
   @override
-  String get studyOfferBody =>
-      'Çalışma destelerini gösterir. Gezinmede gösterilsin mi?';
-  @override
-  String get studyOfferAction => 'Göster';
-  @override
   String get settingsNewCardsPerDay => 'Günlük yeni kart';
   @override
   String get settingsNewCardsPerDayHint =>
@@ -6427,16 +6422,12 @@ final class TurkishStrings extends Strings {
   String get shelfCatalogs => 'Kataloglar';
   @override
   String get featureOffCatalogs =>
-      'Katalog yok: Raf yalnızca kitaplığın kendi kitaplarını tutar.';
+      'Katalog yok: yalnızca kitaplığın kendi kitapları.';
   @override
   String get shelfAddCatalog => 'Katalog ekle';
   @override
   String get shelfNoCatalogs =>
       'Henüz katalog yok. Kitaplarına göz atmak için bir tane ekleyin.';
-  @override
-  String get shelfOfferBody =>
-      'Raf, kataloglarınızı ve kitaplarınızı barındırır. Gezinmede '
-      'gösterilsin mi?';
   @override
   String get catalogEdit => 'Düzenle';
   @override
@@ -6526,7 +6517,7 @@ final class TurkishStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Kitaplığa indir';
   @override
-  String get tabShelf => 'Raf';
+  String get tabShelf => 'Kitaplar';
   @override
   String get shelfInLibrary => 'Kitaplıkta';
   @override

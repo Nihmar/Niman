@@ -2085,7 +2085,7 @@ final class DanishStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Luk';
   @override
-  String get tabFiles => 'Filer';
+  String get tabFiles => 'Noter';
   @override
   String get tabSearch => 'Søg';
   @override
@@ -4118,7 +4118,7 @@ final class DanishStrings extends Strings {
   String get tourTabsTitle => 'Alt er en fane';
   @override
   String get tourTabsBody =>
-      'Filer, opgaver, søgning, hurtignoten, indstillinger. '
+      'Noter, opgaver, søgning, hurtignoten, indstillinger. '
       'Kommandopaletten når dem alle, og hver kommando, fra '
       'tastaturet.';
   @override
@@ -5580,11 +5580,6 @@ final class DanishStrings extends Strings {
   @override
   String get studyStatsToday => 'I dag';
   @override
-  String get studyOfferBody =>
-      'Studér viser dine kortspil. Vis det i navigationen?';
-  @override
-  String get studyOfferAction => 'Vis';
-  @override
   String get settingsNewCardsPerDay => 'Nye kort pr. dag';
   @override
   String get settingsNewCardsPerDayHint =>
@@ -6462,15 +6457,12 @@ final class DanishStrings extends Strings {
   String get shelfCatalogs => 'Kataloger';
   @override
   String get featureOffCatalogs =>
-      'Ingen kataloger: Hylden rummer kun bibliotekets egne bøger.';
+      'Ingen kataloger: kun bibliotekets egne bøger.';
   @override
   String get shelfAddCatalog => 'Tilføj katalog';
   @override
   String get shelfNoCatalogs =>
       'Ingen kataloger endnu. Tilføj et for at gennemse dets bøger.';
-  @override
-  String get shelfOfferBody =>
-      'Hylden rummer dine kataloger og bøger. Vis den i navigationen?';
   @override
   String get catalogEdit => 'Rediger';
   @override
@@ -6560,7 +6552,7 @@ final class DanishStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Hent til biblioteket';
   @override
-  String get tabShelf => 'Hylde';
+  String get tabShelf => 'Bøger';
   @override
   String get shelfInLibrary => 'I biblioteket';
   @override

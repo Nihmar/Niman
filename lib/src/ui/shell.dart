@@ -357,8 +357,9 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   bool get _panesShowNotes =>
       _wideLayout.filesSlotVisible && !_tabs.contentTabShows;
 
-  /// Whether something pinned — Home or Todo, a version, a study — covers
-  /// the notes of [pane]: the chip, not a note tab, is what it shows.
+  /// Whether something pinned — Home, Todo or the Journal, a version, a
+  /// study — covers the notes of [pane]: the chip, not a note tab, is what
+  /// it shows.
   bool _chipCovers(int pane) =>
       (_tabs.contentTabShows && pane == _tabs.contentPaneShown) ||
       _compare.shownIn(pane) ||
@@ -1162,12 +1163,11 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   /// rectangle the note tabs wear, a click shows it again, the ✕ closes it.
   Widget _contentTabChip(ShellTab tab, int pane) {
     final w = _workspace.value;
-    final home = tab == ShellTab.home;
     return PinnedTabChip(
       tabKey: Key('content-tab-${tab.name}'),
       closeKey: Key('content-tab-close-${tab.name}'),
-      icon: home ? Icons.home_outlined : Icons.check_box_outlined,
-      label: home ? AppStrings.tabHome : AppStrings.todoTitle,
+      icon: destinationOf(tab).icon,
+      label: destinationOf(tab).label,
       selected: _tab == tab,
       focused: !w.isSplit || w.focused == pane,
       onTap: () => _tabs.showContentTab(tab, pane),
@@ -1720,6 +1720,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     openDockJournal: () => _workspace.controller.update(
       (w) => w.withDock(open: true, pane: DockPane.journal),
     ),
+    openTab: () => _tabs.destinationSelected(ShellTab.journal),
     openTasks: _openTodo,
     showRowMenuAt: (note, position) =>
         _treeMenus.rowMenuAt(context, note, position),

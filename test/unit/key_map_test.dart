@@ -19,6 +19,38 @@ const _ctrlShiftT = SingleActivator(
 );
 
 void main() {
+  // The destinations' keys moved with the Journal and the new default order:
+  // a key the user bound stays theirs.
+  group('the keys the destinations moved to', () {
+    const ctrl2 = SingleActivator(LogicalKeyboardKey.digit2, control: true);
+    const ctrlComma = SingleActivator(LogicalKeyboardKey.comma, control: true);
+
+    for (final (command, keys) in [
+      (AppCommand.newNote, ctrl2),
+      (AppCommand.newNote, ctrlComma),
+    ]) {
+      test('${keys.trigger.keyLabel} bound to ${command.name} is kept', () {
+        final map = KeyMap.fromJson(
+          KeyMap.defaults.withBinding(command, keys).toJson(),
+        );
+
+        expect(KeyMap.sameKeys(map.bindingOf(command)!, keys), isTrue);
+        expect(map.commandsOn(keys), [command]);
+      });
+    }
+
+    test('a key bound before the move still wins over the shipped one', () {
+      // Ctrl+2 was Todo's; the new build ships it to Files.
+      final map = KeyMap.fromJson(
+        KeyMap.defaults.withBinding(AppCommand.tabTodo, ctrl2).toJson(),
+      );
+
+      expect(KeyMap.sameKeys(map.bindingOf(AppCommand.tabTodo)!, ctrl2), true);
+      expect(map.bindingOf(AppCommand.tabFiles), isNull);
+      expect(map.commandsOn(ctrl2), [AppCommand.tabTodo]);
+    });
+  });
+
   // #1452: Ctrl+Shift+T moved from typewriter mode to Reopen closed tab.
   group('the key typewriter mode gave up', () {
     test('a typewriter key the user chose is kept', () {

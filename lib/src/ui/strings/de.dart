@@ -2148,7 +2148,7 @@ final class GermanStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Schließen';
   @override
-  String get tabFiles => 'Dateien';
+  String get tabFiles => 'Notizen';
   @override
   String get tabSearch => 'Suche';
   @override
@@ -4251,7 +4251,7 @@ final class GermanStrings extends Strings {
   String get tourTabsTitle => 'Alles ist ein Tab';
   @override
   String get tourTabsBody =>
-      'Dateien, Aufgaben, Suche, die Schnellnotiz, Einstellungen. '
+      'Notizen, Aufgaben, Suche, die Schnellnotiz, Einstellungen. '
       'Die Befehlspalette erreicht sie alle, und jeden Befehl, über '
       'die Tastatur.';
   @override
@@ -5738,11 +5738,6 @@ final class GermanStrings extends Strings {
   @override
   String get studyStatsToday => 'Heute';
   @override
-  String get studyOfferBody =>
-      'Lernen zeigt deine Stapel. In der Navigation anzeigen?';
-  @override
-  String get studyOfferAction => 'Anzeigen';
-  @override
   String get settingsNewCardsPerDay => 'Neue Karten pro Tag';
   @override
   String get settingsNewCardsPerDayHint =>
@@ -6642,16 +6637,12 @@ final class GermanStrings extends Strings {
   String get shelfCatalogs => 'Kataloge';
   @override
   String get featureOffCatalogs =>
-      'Keine Kataloge: Das Regal zeigt nur die Bücher der Bibliothek selbst.';
+      'Keine Kataloge: nur die Bücher der Bibliothek selbst.';
   @override
   String get shelfAddCatalog => 'Katalog hinzufügen';
   @override
   String get shelfNoCatalogs =>
       'Noch keine Kataloge. Füge einen hinzu, um seine Bücher zu durchsuchen.';
-  @override
-  String get shelfOfferBody =>
-      'Das Regal enthält deine Kataloge und Bücher. In der Navigation '
-      'anzeigen?';
   @override
   String get catalogEdit => 'Bearbeiten';
   @override
@@ -6744,7 +6735,7 @@ final class GermanStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'In die Bibliothek herunterladen';
   @override
-  String get tabShelf => 'Regal';
+  String get tabShelf => 'Bücher';
   @override
   String get shelfInLibrary => 'In der Bibliothek';
   @override

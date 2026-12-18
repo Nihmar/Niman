@@ -267,7 +267,7 @@ long note keeps its editor only while it is on screen.
 
 **On a phone** (upright or turned: one note on one screen, never panes or
 tabs) the notes you open stay open after you go back to the
-tree. The note bar and the Files bar show how many there are. Tapping
+tree. The note bar and the Notes bar show how many there are. Tapping
 that count opens the list of open notes: the one on screen is marked,
 and each note has its folder, the orange dot while it has unsaved
 edits, and a close. From the list you can switch to a note, close one

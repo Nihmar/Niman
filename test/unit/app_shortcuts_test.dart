@@ -19,6 +19,51 @@ void main() {
     expect(commands.toSet().length, commands.length);
   });
 
+  test('Ctrl+1..8 select the destinations in order, Ctrl+, Settings', () {
+    const order = [
+      AppCommand.tabHome,
+      AppCommand.tabFiles,
+      AppCommand.tabTodo,
+      AppCommand.tabJournal,
+      AppCommand.tabShelf,
+      AppCommand.tabStudy,
+      AppCommand.tabSearch,
+      AppCommand.tabQuickNote,
+    ];
+    const digits = [
+      LogicalKeyboardKey.digit1,
+      LogicalKeyboardKey.digit2,
+      LogicalKeyboardKey.digit3,
+      LogicalKeyboardKey.digit4,
+      LogicalKeyboardKey.digit5,
+      LogicalKeyboardKey.digit6,
+      LogicalKeyboardKey.digit7,
+      LogicalKeyboardKey.digit8,
+    ];
+    for (var i = 0; i < order.length; i++) {
+      expect(
+        KeyMap.sameKeys(
+          KeyMap.defaults.bindingOf(order[i])!,
+          SingleActivator(digits[i], control: true),
+        ),
+        isTrue,
+        reason: order[i].name,
+      );
+    }
+    expect(
+      KeyMap.sameKeys(
+        KeyMap.defaults.bindingOf(AppCommand.tabSettings)!,
+        const SingleActivator(LogicalKeyboardKey.comma, control: true),
+      ),
+      isTrue,
+    );
+    // A Mac swaps Ctrl for ⌘, which is its Settings key.
+    final settings = nimanAppShortcuts.singleWhere(
+      (s) => s.command == AppCommand.tabSettings,
+    );
+    expect(settings.apple, isNull);
+  });
+
   test('the palette and Go to note have their keys', () {
     final bound = nimanAppShortcuts.map((s) => s.command).toSet();
     expect(bound, containsAll([AppCommand.openPalette, AppCommand.goToNote]));

@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/logging.dart';
-import 'package:niman/src/library/session.dart';
 import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/catalog/catalog_access.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
@@ -10,7 +9,6 @@ import 'package:niman/src/ui/shelf/catalog_dialog.dart';
 import 'package:niman/src/ui/shelf/catalog_password_dialog.dart';
 import 'package:niman/src/ui/shelf/catalog_probe_fn.dart';
 import 'package:niman/src/ui/shelf/shelf_catalogs.dart';
-import 'package:niman/src/ui/shelf/shelf_offer.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/sync/sync_settings_dialogs.dart';
 
@@ -19,17 +17,14 @@ import 'package:niman/src/ui/sync/sync_settings_dialogs.dart';
 /// certificate its server presents. Each opens the dialog it needs and
 /// writes through the [ShelfCatalogs]' service.
 final class CatalogActions {
-  /// The actions over [catalogs], in [session]'s library.
+  /// The actions over [catalogs].
   ///
   /// [probe] stands in for the service's when given: a test answers each
   /// result of trying an address.
-  new({required this.session, required this.catalogs, this.probe});
+  new({required this.catalogs, this.probe});
 
   /// What tries an address, when it is not the service's own.
   final CatalogProbeFn? probe;
-
-  /// The open library: where the Shelf is offered once a catalog is added.
-  final LibrarySession session;
 
   /// The catalogs, read again after each change.
   final ShelfCatalogs catalogs;
@@ -58,10 +53,6 @@ final class CatalogActions {
         password: result.password,
       );
       await catalogs.reload();
-      if (context.mounted) {
-        // The seam for the first book (#1522) is the same call.
-        unawaited(offerShelf(context, session));
-      }
       return catalog;
     } on Object catch (error) {
       if (context.mounted) _failed(context, error);

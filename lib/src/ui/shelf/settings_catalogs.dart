@@ -31,10 +31,7 @@ final class SettingsCatalogsScreen extends StatefulWidget {
 
 final class _SettingsCatalogsScreenState extends State<SettingsCatalogsScreen> {
   late final ShelfCatalogs _catalogs = ShelfCatalogs(widget.controller);
-  late final CatalogActions _actions = CatalogActions(
-    session: widget.controller,
-    catalogs: _catalogs,
-  );
+  late final CatalogActions _actions = CatalogActions(catalogs: _catalogs);
 
   /// The folder the books go in; empty until a download names it.
   String _folder = '';

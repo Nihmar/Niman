@@ -248,6 +248,7 @@ final class ShellPhoneChrome {
     ShellTab.home => AppStrings.tabHome,
     ShellTab.study => AppStrings.tabStudy,
     ShellTab.shelf => AppStrings.tabShelf,
+    ShellTab.journal => AppStrings.paletteGroupJournal,
   };
 
   /// The bottom tab bar.
@@ -287,7 +288,8 @@ final class ShellPhoneChrome {
       ShellTab.settings ||
       ShellTab.home ||
       ShellTab.study ||
-      ShellTab.shelf => null,
+      ShellTab.shelf ||
+      ShellTab.journal => null,
     };
     if (fab == null) return null;
     return KeyedSubtree(key: const Key('shell-tab-fab'), child: fab);
@@ -339,13 +341,15 @@ final class ShellPhoneChrome {
       // the buttons a thumb already knows stay where they were.
       if (workspace.value.tabs.isNotEmpty) openNotesButton(),
       // The journal's calendar is the command's too, and goes with its
-      // feature (#1109): a setting, not a state, so the row closes up.
-      if (commandFeatureOn(AppCommand.journalCalendar, features()))
+      // feature (#1109): a setting, not a state, so the row closes up. The
+      // Journal destination replaces it where the bar shows that.
+      if (commandFeatureOn(AppCommand.journalCalendar, features()) &&
+          !nav.shown(ShellTab.journal))
         IconButton(
           key: const Key('open-journal'),
           tooltip: AppStrings.paletteGroupJournal,
           icon: const Icon(Icons.calendar_today_outlined),
-          onPressed: () => journalUi.showCalendar(context),
+          onPressed: journalUi.showCalendar,
         ),
       syncActions.button(context, controller),
       IconButton(

@@ -85,7 +85,8 @@ final class ShellTabSwitch {
   /// The tab the shell opens on and falls back to (#706).
   ShellTab get startTab => nav.startTab(wide: wide());
 
-  /// Whether a content tab (Home or Todo) is what the panes show (#712).
+  /// Whether a content tab (Home, Todo or the Journal) is what the panes
+  /// show (#712).
   bool get contentTabShows =>
       wide() && nav.contentTab != null && nav.tab == nav.contentTab;
 
@@ -170,8 +171,7 @@ final class ShellTabSwitch {
   /// the panes would show neither it nor the notes.
   void becameWide() {
     final tab = nav.tab;
-    if ((tab == ShellTab.home || tab == ShellTab.todo) &&
-        nav.contentTab != tab) {
+    if (contentTabs.contains(tab) && nav.contentTab != tab) {
       nav
         ..contentTab = tab
         ..contentPane = workspace.value.focused;
@@ -233,10 +233,10 @@ final class ShellTabSwitch {
     // A hidden tab on either side of the switch changes the back key's
     // meaning (#536), which only a rebuild hands the layout.
     final narrow = !wide();
-    // Home and Todo are content destinations on a wide window (#712):
-    // they open as a pinned tab in the focused pane and the tree, the
-    // panes and the dock stay, instead of taking a whole slot.
-    if (!narrow && (tab == ShellTab.home || tab == ShellTab.todo)) {
+    // Home, Todo and the Journal are content destinations on a wide window
+    // (#712): they open as a pinned tab in the focused pane and the tree,
+    // the panes and the dock stay, instead of taking a whole slot.
+    if (!narrow && contentTabs.contains(tab)) {
       reviewTab.show(on: false);
       update(() {
         // The page it shows covers the compare tab's: that tab stays on

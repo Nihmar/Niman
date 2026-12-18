@@ -2129,7 +2129,7 @@ final class LithuanianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Uždaryti';
   @override
-  String get tabFiles => 'Failai';
+  String get tabFiles => 'Užrašai';
   @override
   String get tabSearch => 'Paieška';
   @override
@@ -4201,7 +4201,7 @@ final class LithuanianStrings extends Strings {
   String get tourTabsTitle => 'Viskas yra kortelė';
   @override
   String get tourTabsBody =>
-      'Failai, užduotys, paieška, greitoji pastaba, nustatymai. '
+      'Užrašai, užduotys, paieška, greitoji pastaba, nustatymai. '
       'Komandų paletė pasiekia juos visus, ir kiekvieną komandą, iš '
       'klaviatūros.';
   @override
@@ -5681,11 +5681,6 @@ final class LithuanianStrings extends Strings {
   @override
   String get studyStatsToday => 'Šiandien';
   @override
-  String get studyOfferBody =>
-      'Mokymasis rodo jūsų kaladės. Rodyti jį naršymo juostoje?';
-  @override
-  String get studyOfferAction => 'Rodyti';
-  @override
   String get settingsNewCardsPerDay => 'Naujų kortelių per dieną';
   @override
   String get settingsNewCardsPerDayHint => 'Kaladei. 0 nerodo naujų kortelių.';
@@ -6601,15 +6596,12 @@ final class LithuanianStrings extends Strings {
   String get shelfCatalogs => 'Katalogai';
   @override
   String get featureOffCatalogs =>
-      'Be katalogų: lentynoje lieka tik pačios bibliotekos knygos.';
+      'Be katalogų: tik pačios bibliotekos knygos.';
   @override
   String get shelfAddCatalog => 'Pridėti katalogą';
   @override
   String get shelfNoCatalogs =>
       'Katalogų dar nėra. Pridėkite vieną, kad galėtumėte naršyti jo knygas.';
-  @override
-  String get shelfOfferBody =>
-      'Lentynoje yra jūsų katalogai ir knygos. Rodyti ją naršymo juostoje?';
   @override
   String get catalogEdit => 'Redaguoti';
   @override
@@ -6701,7 +6693,7 @@ final class LithuanianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Atsisiųsti į biblioteką';
   @override
-  String get tabShelf => 'Lentyna';
+  String get tabShelf => 'Knygos';
   @override
   String get shelfInLibrary => 'Bibliotekoje';
   @override

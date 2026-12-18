@@ -155,9 +155,10 @@ void main() {
     await open(tester, const Size(390, 844));
 
     expect(find.byKey(const Key('hidden-tab-back')), findsNothing);
+    // The Home is no layout's: it is placed first, shown.
     expect(
       tester.widget<ShellTabBar>(find.byType(ShellTabBar)).current,
-      ShellTab.todo,
+      ShellTab.home,
     );
   });
 
@@ -172,7 +173,7 @@ void main() {
     expect(top('rail-files'), lessThan(top('rail-quicknote')));
     expect(top('rail-quicknote'), lessThan(top('rail-settings')));
 
-    await ctrl(tester, LogicalKeyboardKey.digit2);
+    await ctrl(tester, LogicalKeyboardKey.digit3);
     expect(find.byType(TodoTab), findsOne);
     expect(
       tester.widget<ShellRail>(find.byType(ShellRail)).current,

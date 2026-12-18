@@ -122,10 +122,10 @@ final class ShellNavigationState {
   /// The tab active when the full-screen note opened (back returns there).
   ShellTab noteFrom = ShellTab.files;
 
-  /// The content destination pinned in a pane (#712): Home or Todo on a
-  /// wide window, shown in [contentPane] with the tree, the panes and
-  /// the dock beside it. Null when none is open; a phone keeps both as
-  /// full-screen destinations.
+  /// The content destination pinned in a pane (#712): Home, Todo or the
+  /// Journal on a wide window, shown in [contentPane] with the tree, the
+  /// panes and the dock beside it. Null when none is open; a phone keeps
+  /// each as a full-screen destination.
   ShellTab? contentTab;
 
   /// Which pane holds [contentTab]: the focused one when it opened.
@@ -141,7 +141,7 @@ final class ShellNavigationState {
   /// Closes the pinned content tab (#712): the tree keeps the rail.
   void closeContent() {
     contentTab = null;
-    if (tab == ShellTab.home || tab == ShellTab.todo) tab = ShellTab.files;
+    if (contentTabs.contains(tab)) tab = ShellTab.files;
   }
 
   /// Lets go of the tab's notifier.

@@ -55,13 +55,15 @@ void main() {
     await tester.pumpAndSettle();
 
     final saved = await session.navigation;
-    // Study starts hidden (#533), and the saved layout says so.
-    expect(saved.library?.hidden, {'todo', 'study', 'shelf'});
+    expect(saved.library?.hidden, {'todo'});
     expect(saved.device, isNull);
     expect(previewed(tester), [
-      'files',
-      'search',
       'home',
+      'files',
+      'journal',
+      'shelf',
+      'study',
+      'search',
       'quicknote',
       'settings',
     ]);
@@ -82,9 +84,7 @@ void main() {
   testWidgets('the last destination shown besides Settings keeps its switch '
       'on (#667)', (tester) async {
     await pump(tester);
-    // A destination hidden from the start (Study, #533) is off already.
     for (final name in hideable.skip(1)) {
-      if (defaultHiddenDestinations.contains(name)) continue;
       await tester.tap(find.byKey(Key('navigation-switch-$name')));
       await tester.pumpAndSettle();
     }
@@ -119,8 +119,8 @@ void main() {
     );
     final gesture = await tester.startGesture(tester.getCenter(handle));
     await tester.pump();
-    for (var i = 0; i < 8; i++) {
-      await gesture.moveBy(const Offset(0, -20));
+    for (var i = 0; i < 14; i++) {
+      await gesture.moveBy(const Offset(0, -30));
       await tester.pump(const Duration(milliseconds: 50));
     }
     await gesture.up();
@@ -146,16 +146,19 @@ void main() {
 
     var saved = await session.navigation;
     expect(saved.library?.hidden, {'todo'}, reason: 'the library untouched');
-    expect(saved.device?.hidden, {'todo', 'search', 'study', 'shelf'});
+    expect(saved.device?.hidden, {'todo', 'search'});
 
     await tester.tap(find.text('This library'));
     await tester.pumpAndSettle();
     saved = await session.navigation;
     expect(saved.device, isNull);
     expect(previewed(tester), [
-      'files',
-      'search',
       'home',
+      'files',
+      'journal',
+      'shelf',
+      'study',
+      'search',
       'quicknote',
       'settings',
     ]);
@@ -185,7 +188,7 @@ void main() {
     await tester.pumpAndSettle();
     final saved = (await session.navigation).library!;
     expect(saved.start, 'home', reason: 'kept, to come back with Home');
-    expect(saved.hidden, {'home', 'study', 'shelf'});
+    expect(saved.hidden, {'home'});
     expect(
       find.text(
         AppStrings.navigationStartHidden(

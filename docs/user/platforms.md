@@ -619,7 +619,7 @@ as it does in the tree.
 
 The touch selection (#1549, see [organization](organization.md#the-tree))
 ships on every platform; the shape adapts to the surface. On an Android or
-iOS phone the bars take the places of the Files app bar and of the bottom
+iOS phone the bars take the places of the Notes app bar and of the bottom
 navigation, at their heights, and the **+** button leaves. On a tablet, and on
 any window wide enough for the tree beside the note, there is no bottom
 navigation: the header and the action bar lie over the tree's header and
@@ -683,7 +683,7 @@ in the tooltips.
 On a tablet held upright, or in landscape where the tree beside the note
 would leave the note less than 360 dp, the tree **lies over the note**
 instead (#1266):
-closed until the sidebar's toggle, **Files**, **Search** or **Study**
+closed until the sidebar's toggle, **Notes**, **Search** or **Study**
 opens it from the rail's edge, a scrim over the rest. A tap outside it
 closes it, and so do a note opened from it and Back; the search in it
 keeps its query while it is closed. Turned back to landscape, the tree is
@@ -698,22 +698,22 @@ note.
 On a wide window (the desktops and an Android tablet; a phone is never
 one, [turned or not](#window-size)) the rail's destinations are not all
 the same shape.
-Files, Search, the tag tree and Study are sidebar views: they swap what the left
+Notes, Search, the tag tree and Study are sidebar views: they swap what the left
 panel shows and leave the open notes, the panes and the right panel where
-they are. Home and Todo are content destinations: they open as a pinned
+they are. Home, Todo and the Journal are content destinations: they open as a pinned
 tab in the focused pane — the chip at the far end of its tab row, so
 opening or closing it moves no note tab — and the tree stays beside them,
 so a note is one click away while the list or the grid is up. On a tablet
 they are pages that want the width (#1266): the tree steps aside while one
 shows, the sidebar's toggle lays it over the page, and a note opened from
 it takes the pane back with the tree beside it again. Closing the
-tab (its ✕) leaves the notes. Home or Todo on screen when a window grows
+tab (its ✕) leaves the notes. One of them on screen when a window grows
 from narrow to wide becomes that pinned tab. A phone keeps its
 one-screen-per-destination model, and the Search sidebar's tag tree is
 the two-level list there ([settings](settings.md#navigation)).
 A flashcard review opens as a tab of its own beside its deck on a wide
 window and full screen on a phone ([flashcards](flashcards.md#studying)).
-The [Shelf](shelf.md) is a destination that takes the window's whole island,
+[Books](shelf.md) is a destination that takes the window's whole island,
 with its own column (**In the library**, **Catalogs**) in place of the tree;
 on a phone, and on a tablet held upright, it has no column and a
 **Catalogs** button instead, and the filters that do not fit open from a

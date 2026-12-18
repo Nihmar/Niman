@@ -2081,7 +2081,7 @@ final class LatvianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Aizvērt';
   @override
-  String get tabFiles => 'Faili';
+  String get tabFiles => 'Piezīmes';
   @override
   String get tabSearch => 'Meklēšana';
   @override
@@ -4112,7 +4112,7 @@ final class LatvianStrings extends Strings {
   String get tourTabsTitle => 'Viss ir cilne';
   @override
   String get tourTabsBody =>
-      'Faili, uzdevumi, meklēšana, ātrā piezīme, iestatījumi. '
+      'Piezīmes, uzdevumi, meklēšana, ātrā piezīme, iestatījumi. '
       'Komandu palete sasniedz visus, un katru komandu, no '
       'tastatūras.';
   @override
@@ -5580,11 +5580,6 @@ final class LatvianStrings extends Strings {
   @override
   String get studyStatsToday => 'Šodien';
   @override
-  String get studyOfferBody =>
-      'Mācības rāda jūsu komplektus. Vai rādīt tās navigācijā?';
-  @override
-  String get studyOfferAction => 'Rādīt';
-  @override
   String get settingsNewCardsPerDay => 'Jaunas kartītes dienā';
   @override
   String get settingsNewCardsPerDayHint =>
@@ -6487,15 +6482,12 @@ final class LatvianStrings extends Strings {
   String get shelfCatalogs => 'Katalogi';
   @override
   String get featureOffCatalogs =>
-      'Bez katalogiem: plauktā paliek tikai pašas bibliotēkas grāmatas.';
+      'Bez katalogiem: tikai pašas bibliotēkas grāmatas.';
   @override
   String get shelfAddCatalog => 'Pievienot katalogu';
   @override
   String get shelfNoCatalogs =>
       'Katalogu vēl nav. Pievienojiet vienu, lai pārlūkotu tā grāmatas.';
-  @override
-  String get shelfOfferBody =>
-      'Plauktā ir jūsu katalogi un grāmatas. Vai rādīt to navigācijā?';
   @override
   String get catalogEdit => 'Rediģēt';
   @override
@@ -6583,7 +6575,7 @@ final class LatvianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Lejupielādēt bibliotēkā';
   @override
-  String get tabShelf => 'Plaukts';
+  String get tabShelf => 'Grāmatas';
   @override
   String get shelfInLibrary => 'Bibliotēkā';
   @override

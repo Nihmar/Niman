@@ -2093,7 +2093,7 @@ final class HungarianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Bezárás';
   @override
-  String get tabFiles => 'Fájlok';
+  String get tabFiles => 'Jegyzetek';
   @override
   String get tabSearch => 'Keresés';
   @override
@@ -4145,7 +4145,7 @@ final class HungarianStrings extends Strings {
   String get tourTabsTitle => 'Minden egy lap';
   @override
   String get tourTabsBody =>
-      'Fájlok, feladatok, keresés, a gyorsjegyzet, beállítások. A '
+      'Jegyzetek, feladatok, keresés, a gyorsjegyzet, beállítások. A '
       'parancspaletta mindegyiket eléri, és minden parancsot, a '
       'billentyűzetről.';
   @override
@@ -5621,11 +5621,6 @@ final class HungarianStrings extends Strings {
   @override
   String get studyStatsToday => 'Ma';
   @override
-  String get studyOfferBody =>
-      'A Tanulás a paklijaidat mutatja. Megjelenjen a navigációban?';
-  @override
-  String get studyOfferAction => 'Megjelenítés';
-  @override
   String get settingsNewCardsPerDay => 'Új kártya naponta';
   @override
   String get settingsNewCardsPerDayHint =>
@@ -6517,16 +6512,12 @@ final class HungarianStrings extends Strings {
   String get shelfCatalogs => 'Katalógusok';
   @override
   String get featureOffCatalogs =>
-      'Nincs katalógus: a Polc csak a könyvtár saját könyveit tartja.';
+      'Nincs katalógus: csak a könyvtár saját könyvei.';
   @override
   String get shelfAddCatalog => 'Katalógus hozzáadása';
   @override
   String get shelfNoCatalogs =>
       'Még nincs katalógus. Adj hozzá egyet, hogy böngészhesd a könyveit.';
-  @override
-  String get shelfOfferBody =>
-      'A Polc a katalógusaidat és a könyveidet tartalmazza. Megjelenítsem a '
-      'navigációban?';
   @override
   String get catalogEdit => 'Szerkesztés';
   @override
@@ -6617,7 +6608,7 @@ final class HungarianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Letöltés a könyvtárba';
   @override
-  String get tabShelf => 'Polc';
+  String get tabShelf => 'Könyvek';
   @override
   String get shelfInLibrary => 'A könyvtárban';
   @override

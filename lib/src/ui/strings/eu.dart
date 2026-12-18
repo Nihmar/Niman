@@ -2117,7 +2117,7 @@ final class BasqueStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Itxi';
   @override
-  String get tabFiles => 'Fitxategiak';
+  String get tabFiles => 'Oharrak';
   @override
   String get tabSearch => 'Bilatu';
   @override
@@ -4188,7 +4188,7 @@ final class BasqueStrings extends Strings {
   String get tourTabsTitle => 'Dena fitxa bat da';
   @override
   String get tourTabsBody =>
-      'Fitxategiak, zereginak, bilaketa, ohar azkarra, ezarpenak. '
+      'Oharrak, zereginak, bilaketa, ohar azkarra, ezarpenak. '
       'Komando paletak denak eta komando bakoitza lortzen ditu '
       'teklatutik.';
   @override
@@ -5680,11 +5680,6 @@ final class BasqueStrings extends Strings {
   @override
   String get studyStatsToday => 'Gaur';
   @override
-  String get studyOfferBody =>
-      'Ikasketak zure mazoak erakusten ditu. Nabigazioan erakutsi?';
-  @override
-  String get studyOfferAction => 'Erakutsi';
-  @override
   String get settingsNewCardsPerDay => 'Txartel berriak eguneko';
   @override
   String get settingsNewCardsPerDayHint =>
@@ -6578,16 +6573,12 @@ final class BasqueStrings extends Strings {
   String get shelfCatalogs => 'Katalogoak';
   @override
   String get featureOffCatalogs =>
-      'Katalogorik ez: apalak liburutegiaren beraren liburuak bakarrik '
-      'gordetzen ditu.';
+      'Katalogorik ez: liburutegiaren beraren liburuak bakarrik.';
   @override
   String get shelfAddCatalog => 'Gehitu katalogoa';
   @override
   String get shelfNoCatalogs =>
       'Oraindik ez dago katalogorik. Gehitu bat bere liburuak arakatzeko.';
-  @override
-  String get shelfOfferBody =>
-      'Apalak zure katalogoak eta liburuak biltzen ditu. Nabigazioan erakutsi?';
   @override
   String get catalogEdit => 'Editatu';
   @override
@@ -6678,7 +6669,7 @@ final class BasqueStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Deskargatu liburutegira';
   @override
-  String get tabShelf => 'Apala';
+  String get tabShelf => 'Liburuak';
   @override
   String get shelfInLibrary => 'Liburutegian';
   @override

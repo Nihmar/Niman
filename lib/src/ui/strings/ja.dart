@@ -1924,7 +1924,7 @@ final class JapaneseStrings extends Strings {
   @override
   String get windowCloseTooltip => '閉じる';
   @override
-  String get tabFiles => 'ファイル';
+  String get tabFiles => 'ノート';
   @override
   String get tabSearch => '検索';
   @override
@@ -3760,7 +3760,7 @@ final class JapaneseStrings extends Strings {
   String get tourTabsTitle => 'すべてがタブ';
   @override
   String get tourTabsBody =>
-      'ファイル、タスク、検索、クイックノート、設定。コマンドパレットはどれにも、すべてのコマンドにも、キーボードから届きます。';
+      'ノート、タスク、検索、クイックノート、設定。コマンドパレットはどれにも、すべてのコマンドにも、キーボードから届きます。';
   @override
   String get tourDockTitle => 'アウトライン、タグ、履歴';
   @override
@@ -5141,10 +5141,6 @@ final class JapaneseStrings extends Strings {
   @override
   String get studyStatsToday => '今日';
   @override
-  String get studyOfferBody => '学習にはデッキが一覧表示されます。ナビゲーションに表示しますか？';
-  @override
-  String get studyOfferAction => '表示';
-  @override
   String get settingsNewCardsPerDay => '1 日の新規カード数';
   @override
   String get settingsNewCardsPerDayHint => 'デッキごと。0 で新規カードを表示しません。';
@@ -5961,13 +5957,11 @@ final class JapaneseStrings extends Strings {
   @override
   String get shelfCatalogs => 'カタログ';
   @override
-  String get featureOffCatalogs => 'カタログなし: 本棚にはライブラリ自身の本だけが残ります。';
+  String get featureOffCatalogs => 'カタログなし: ライブラリ自身の本だけです。';
   @override
   String get shelfAddCatalog => 'カタログを追加';
   @override
   String get shelfNoCatalogs => 'カタログはまだありません。追加すると、その本を閲覧できます。';
-  @override
-  String get shelfOfferBody => '本棚にはカタログと本がまとまっています。ナビゲーションに表示しますか?';
   @override
   String get catalogEdit => '編集';
   @override
@@ -6049,7 +6043,7 @@ final class JapaneseStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'ライブラリにダウンロード';
   @override
-  String get tabShelf => '本棚';
+  String get tabShelf => '本';
   @override
   String get shelfInLibrary => 'ライブラリ内';
   @override

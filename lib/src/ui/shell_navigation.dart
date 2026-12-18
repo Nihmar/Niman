@@ -34,6 +34,7 @@ AppCommand? _tabCommand(ShellTab tab) => switch (tab) {
   ShellTab.home => AppCommand.tabHome,
   ShellTab.study => AppCommand.tabStudy,
   ShellTab.shelf => AppCommand.tabShelf,
+  ShellTab.journal => AppCommand.tabJournal,
 };
 
 /// [destination]'s label, with the key that selects it when a keyboard is
@@ -67,19 +68,28 @@ enum ShellTab {
   /// The library settings (the pushed SettingsScreen on wide screens).
   settings,
 
-  /// The library's Home (#535): its tiles and action buttons. The bar
-  /// puts it after Search.
+  /// The library's Home (#535): its tiles and action buttons.
   home,
 
-  /// The decks to study (#533). Hidden until asked for
-  /// ([defaultHiddenDestinations]).
+  /// The decks to study (#533).
   study,
 
-  /// The Shelf (#1523): the library's books and the OPDS catalogs. Last in
-  /// the enum, which is the bodies' slots; hidden until asked for
-  /// ([defaultHiddenDestinations]).
+  /// The Shelf (#1523): the library's books and the OPDS catalogs.
   shelf,
+
+  /// The journal's calendar. Last in the enum, which is the bodies' slots.
+  journal,
 }
+
+/// The destinations that are content, not a place of their own on a wide
+/// window (#712): Home, Todo and the Journal are pinned in a pane, with the
+/// tree, the panes and the dock beside them. A phone keeps each as a whole
+/// destination.
+const Set<ShellTab> contentTabs = {
+  ShellTab.home,
+  ShellTab.todo,
+  ShellTab.journal,
+};
 
 /// The feature [tab] belongs to (#1109), or null for a destination that is
 /// core: Files, and Settings, the way back to the switch that turned the
@@ -92,6 +102,7 @@ LibraryFeature? featureOfTab(ShellTab tab) => switch (tab) {
   ShellTab.home => LibraryFeature.home,
   ShellTab.study => LibraryFeature.kindFlashcards,
   ShellTab.shelf => LibraryFeature.readers,
+  ShellTab.journal => LibraryFeature.journal,
 };
 
 /// One destination, as both shapes draw it.
@@ -114,6 +125,13 @@ typedef ShellDestination = ({
 /// the current language, which changes under a running app.
 List<ShellDestination> shellDestinations() => <ShellDestination>[
   (
+    tab: ShellTab.home,
+    name: 'home',
+    icon: Icons.home_outlined,
+    selectedIcon: Icons.home,
+    label: AppStrings.tabHome,
+  ),
+  (
     tab: ShellTab.files,
     name: 'files',
     icon: Icons.folder_outlined,
@@ -128,18 +146,11 @@ List<ShellDestination> shellDestinations() => <ShellDestination>[
     label: AppStrings.todoTitle,
   ),
   (
-    tab: ShellTab.search,
-    name: 'search',
-    icon: Icons.search,
-    selectedIcon: Icons.search,
-    label: AppStrings.tabSearch,
-  ),
-  (
-    tab: ShellTab.home,
-    name: 'home',
-    icon: Icons.home_outlined,
-    selectedIcon: Icons.home,
-    label: AppStrings.tabHome,
+    tab: ShellTab.journal,
+    name: 'journal',
+    icon: Icons.calendar_today_outlined,
+    selectedIcon: Icons.calendar_today,
+    label: AppStrings.paletteGroupJournal,
   ),
   (
     tab: ShellTab.shelf,
@@ -154,6 +165,13 @@ List<ShellDestination> shellDestinations() => <ShellDestination>[
     icon: Icons.style_outlined,
     selectedIcon: Icons.style,
     label: AppStrings.tabStudy,
+  ),
+  (
+    tab: ShellTab.search,
+    name: 'search',
+    icon: Icons.search,
+    selectedIcon: Icons.search,
+    label: AppStrings.tabSearch,
   ),
   (
     tab: ShellTab.quickNote,
@@ -171,15 +189,13 @@ List<ShellDestination> shellDestinations() => <ShellDestination>[
   ),
 ];
 
+/// The destination [tab] is, for its icon and its label.
+ShellDestination destinationOf(ShellTab tab) =>
+    shellDestinations().firstWhere((d) => d.tab == tab);
+
 /// Settings cannot be hidden: it is the way back to the switch that
 /// hid the rest.
 const Set<String> lockedDestinations = {'settings'};
-
-/// The destinations a library starts without (#533): a library with no
-/// deck does not grow a Study it has no use for; the first deck made
-/// offers it. The Shelf (#1523) is the same: a library with no catalog does
-/// not grow one; the first catalog added offers it.
-const Set<String> defaultHiddenDestinations = {'study', 'shelf'};
 
 /// One destination as [placedDestinations] places it.
 ///
@@ -201,11 +217,7 @@ List<PlacedShellDestination> placedDestinations(
   Features features = const Features(),
 }) {
   final all = {for (final d in shellDestinations()) d.name: d};
-  final placed = layout.place(
-    all.keys.toList(),
-    defaultHidden: defaultHiddenDestinations,
-    locked: lockedDestinations,
-  );
+  final placed = layout.place(all.keys.toList(), locked: lockedDestinations);
   bool off(String name) => switch (featureOfTab(all[name]!.tab)) {
     final feature? => !features.isOn(feature),
     null => false,

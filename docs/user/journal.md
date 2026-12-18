@@ -51,7 +51,7 @@ A month with a dot under each day that has an entry, today ringed, a
 **Today** button, the open [tasks](tasks.md) due on the day (from
 `todo.txt`: tap one for the task list), and the latest entries with
 their first words. In the side panel the day is the entry on screen's,
-or today; on the phone's screen, the day picked.
+or today; on the Journal page, the day picked.
 
 The week starts on the system's first day — the one its region uses,
 whatever language the app or the system speaks (English set for Germany
@@ -68,12 +68,15 @@ and the date picker follow the same day.
   Right-clicking one of the latest
   entries opens the same menu as its row in the file tree: open it in
   a new tab or beside the note, rename it, move it, and the rest.
-- **Phone**: the calendar icon in the Files bar opens the Journal
-  screen. Tap a day to pick it; its card opens the entry or makes it.
+- **Journal**, a destination of the rail and of the bottom bar (`Ctrl+4`):
+  the same calendar on a page of its own. On a phone tap a day to pick it;
+  its card opens the entry or makes it, and Back returns to the calendar.
+  Hidden from the navigation, a calendar icon in the phone's Notes bar opens
+  it.
 - Everywhere: the day in the strip over an entry, or *Journal: Show the
   calendar* in the command palette.
 
-The **+** button on the phone's Files tab starts with *Today's journal
+The **+** button on the phone's Notes tab starts with *Today's journal
 entry*.
 
 ### Which tab an entry opens in
@@ -83,7 +86,7 @@ current tab. With **Settings → Journal → Calendar → Open entries in a new
 tab** on, it gets a tab of its own in the focused pane and the note stays
 open in its tab. The setting belongs to the library and travels with it.
 
-- It holds for every calendar — the side panel's, the Journal screen's and
+- It holds for every calendar — the side panel's, the Journal page's and
   the [Home](home.md)'s — and for all they list: a day, **Today**, *On this
   day*, the weekly review, the latest entries. An entry just made follows it
   like one that was there.

@@ -2158,7 +2158,7 @@ final class CroatianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Zatvori';
   @override
-  String get tabFiles => 'Datoteke';
+  String get tabFiles => 'Bilješke';
   @override
   String get tabSearch => 'Pretraga';
   @override
@@ -4230,7 +4230,7 @@ final class CroatianStrings extends Strings {
   String get tourTabsTitle => 'Sve je kartica';
   @override
   String get tourTabsBody =>
-      'Datoteke, zadaci, pretraga, brza bilješka, postavke. Paleta '
+      'Bilješke, zadaci, pretraga, brza bilješka, postavke. Paleta '
       'naredbi doseže svaku, i svaku naredbu, s tipkovnice.';
   @override
   String get tourDockTitle => 'Obris, oznake, povijest';
@@ -5690,11 +5690,6 @@ final class CroatianStrings extends Strings {
   @override
   String get studyStatsToday => 'Danas';
   @override
-  String get studyOfferBody =>
-      'Učenje prikazuje vaše špilove. Prikazati ga u navigaciji?';
-  @override
-  String get studyOfferAction => 'Prikaži';
-  @override
   String get settingsNewCardsPerDay => 'Novih kartica dnevno';
   @override
   String get settingsNewCardsPerDayHint =>
@@ -6582,16 +6577,12 @@ final class CroatianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Katalozi';
   @override
-  String get featureOffCatalogs =>
-      'Bez kataloga: Polica čuva samo knjige same knjižnice.';
+  String get featureOffCatalogs => 'Bez kataloga: samo knjige same knjižnice.';
   @override
   String get shelfAddCatalog => 'Dodaj katalog';
   @override
   String get shelfNoCatalogs =>
       'Još nema kataloga. Dodajte jedan da biste pregledali njegove knjige.';
-  @override
-  String get shelfOfferBody =>
-      'Polica sadrži vaše kataloge i knjige. Prikazati je u navigaciji?';
   @override
   String get catalogEdit => 'Uredi';
   @override
@@ -6681,7 +6672,7 @@ final class CroatianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Preuzmi u knjižnicu';
   @override
-  String get tabShelf => 'Polica';
+  String get tabShelf => 'Knjige';
   @override
   String get shelfInLibrary => 'U knjižnici';
   @override

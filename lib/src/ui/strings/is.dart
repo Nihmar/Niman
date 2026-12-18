@@ -2118,7 +2118,7 @@ final class IcelandicStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Loka';
   @override
-  String get tabFiles => 'Skjal';
+  String get tabFiles => 'Minnispunktar';
   @override
   String get tabSearch => 'Leita';
   @override
@@ -4160,7 +4160,7 @@ final class IcelandicStrings extends Strings {
   String get tourTabsTitle => 'Allt er flipi';
   @override
   String get tourTabsBody =>
-      'Skrár, verk, leit, flýtiminnisblaðið, stillingar. '
+      'Minnispunktar, verk, leit, flýtiminnisblaðið, stillingar. '
       'Skipanapallettin nær til þeirra allra, og hverrar skipunar, '
       'frá lyklaborðinu.';
   @override
@@ -5628,11 +5628,6 @@ final class IcelandicStrings extends Strings {
   @override
   String get studyStatsToday => 'Í dag';
   @override
-  String get studyOfferBody =>
-      'Nám sýnir stokkana þína. Sýna það í leiðsögninni?';
-  @override
-  String get studyOfferAction => 'Sýna';
-  @override
   String get settingsNewCardsPerDay => 'Ný spjöld á dag';
   @override
   String get settingsNewCardsPerDayHint => 'Á stokk. 0 sýnir engin ný spjöld.';
@@ -6513,15 +6508,12 @@ final class IcelandicStrings extends Strings {
   String get shelfCatalogs => 'Bókaskrár';
   @override
   String get featureOffCatalogs =>
-      'Engar bókaskrár: Hillan geymir aðeins bækur safnsins sjálfs.';
+      'Engar bókaskrár: aðeins bækur safnsins sjálfs.';
   @override
   String get shelfAddCatalog => 'Bæta við bókaskrá';
   @override
   String get shelfNoCatalogs =>
       'Engar bókaskrár ennþá. Bættu einni við til að skoða bækur hennar.';
-  @override
-  String get shelfOfferBody =>
-      'Hillan geymir bókaskrárnar þínar og bækurnar. Sýna hana í leiðsögninni?';
   @override
   String get catalogEdit => 'Breyta';
   @override
@@ -6611,7 +6603,7 @@ final class IcelandicStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Sækja í safnið';
   @override
-  String get tabShelf => 'Hilla';
+  String get tabShelf => 'Bækur';
   @override
   String get shelfInLibrary => 'Í safninu';
   @override

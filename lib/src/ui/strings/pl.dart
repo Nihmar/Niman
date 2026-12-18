@@ -2171,7 +2171,7 @@ final class PolishStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Zamknij';
   @override
-  String get tabFiles => 'Pliki';
+  String get tabFiles => 'Notatki';
   @override
   String get tabSearch => 'Szukaj';
   @override
@@ -4250,7 +4250,7 @@ final class PolishStrings extends Strings {
   String get tourTabsTitle => 'Wszystko to karta';
   @override
   String get tourTabsBody =>
-      'Pliki, zadania, wyszukiwanie, szybka notatka, ustawienia. '
+      'Notatki, zadania, wyszukiwanie, szybka notatka, ustawienia. '
       'Paleta poleceń dociera do każdej z nich, i do każdego '
       'polecenia, z klawiatury.';
   @override
@@ -5729,11 +5729,6 @@ final class PolishStrings extends Strings {
   @override
   String get studyStatsToday => 'Dzisiaj';
   @override
-  String get studyOfferBody =>
-      'Nauka pokazuje twoje talie. Pokazać ją w nawigacji?';
-  @override
-  String get studyOfferAction => 'Pokaż';
-  @override
   String get settingsNewCardsPerDay => 'Nowych fiszek dziennie';
   @override
   String get settingsNewCardsPerDayHint =>
@@ -6638,15 +6633,12 @@ final class PolishStrings extends Strings {
   String get shelfCatalogs => 'Katalogi';
   @override
   String get featureOffCatalogs =>
-      'Bez katalogów: Półka zachowuje tylko książki samej biblioteki.';
+      'Bez katalogów: tylko książki samej biblioteki.';
   @override
   String get shelfAddCatalog => 'Dodaj katalog';
   @override
   String get shelfNoCatalogs =>
       'Brak katalogów. Dodaj jeden, aby przeglądać jego książki.';
-  @override
-  String get shelfOfferBody =>
-      'Półka zawiera Twoje katalogi i książki. Pokazać ją w nawigacji?';
   @override
   String get catalogEdit => 'Edytuj';
   @override
@@ -6736,7 +6728,7 @@ final class PolishStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Pobierz do biblioteki';
   @override
-  String get tabShelf => 'Półka';
+  String get tabShelf => 'Książki';
   @override
   String get shelfInLibrary => 'W bibliotece';
   @override

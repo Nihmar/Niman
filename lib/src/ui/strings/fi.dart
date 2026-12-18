@@ -2113,7 +2113,7 @@ final class FinnishStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Sulje';
   @override
-  String get tabFiles => 'Tiedostot';
+  String get tabFiles => 'Muistiinpanot';
   @override
   String get tabSearch => 'Haku';
   @override
@@ -4170,7 +4170,7 @@ final class FinnishStrings extends Strings {
   String get tourTabsTitle => 'Kaikki on välilehti';
   @override
   String get tourTabsBody =>
-      'Tiedostot, tehtävät, haku, pikamuistiinpano, asetukset. '
+      'Muistiinpanot, tehtävät, haku, pikamuistiinpano, asetukset. '
       'Komentopaletti tavoittaa ne kaikki, ja jokaisen komennon, '
       'näppäimistöltä.';
   @override
@@ -5651,11 +5651,6 @@ final class FinnishStrings extends Strings {
   @override
   String get studyStatsToday => 'Tänään';
   @override
-  String get studyOfferBody =>
-      'Opiskelu näyttää pakkasi. Näytetäänkö se navigoinnissa?';
-  @override
-  String get studyOfferAction => 'Näytä';
-  @override
   String get settingsNewCardsPerDay => 'Uusia kortteja päivässä';
   @override
   String get settingsNewCardsPerDayHint =>
@@ -6541,15 +6536,12 @@ final class FinnishStrings extends Strings {
   String get shelfCatalogs => 'Luettelot';
   @override
   String get featureOffCatalogs =>
-      'Ei luetteloita: Hylly pitää vain kirjaston omat kirjat.';
+      'Ei luetteloita: vain kirjaston omat kirjat.';
   @override
   String get shelfAddCatalog => 'Lisää luettelo';
   @override
   String get shelfNoCatalogs =>
       'Ei vielä luetteloita. Lisää yksi selataksesi sen kirjoja.';
-  @override
-  String get shelfOfferBody =>
-      'Hyllyssä ovat luettelosi ja kirjasi. Näytetäänkö se navigoinnissa?';
   @override
   String get catalogEdit => 'Muokkaa';
   @override
@@ -6640,7 +6632,7 @@ final class FinnishStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Lataa kirjastoon';
   @override
-  String get tabShelf => 'Hylly';
+  String get tabShelf => 'Kirjat';
   @override
   String get shelfInLibrary => 'Kirjastossa';
   @override
