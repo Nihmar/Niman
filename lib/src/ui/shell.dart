@@ -1517,7 +1517,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       buildTabs: narrow ? null : _wideLayout.tabsRow,
       tabsStart: () => _wideLayout.tabsStart,
       historyArrows: narrow ? null : _tabRows.historyArrows(),
-      onOpenSearch: narrow ? null : _tabRows.openSearch,
       // A Mac's commands are in the system's menu bar ([MacMenuBar]).
       menu: narrow || systemMenuBar
           ? null

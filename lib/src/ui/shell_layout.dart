@@ -19,7 +19,6 @@ import 'package:niman/src/ui/palette/palette_swipe.dart';
 import 'package:niman/src/ui/rail/rail_actions.dart';
 import 'package:niman/src/ui/rail/rail_metrics.dart';
 import 'package:niman/src/ui/rail/shell_rail.dart';
-import 'package:niman/src/ui/search_box.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/title_bar.dart';
@@ -72,7 +71,6 @@ final class ShellLayoutProps {
     this.tabsStart = _zero,
     this.menu,
     this.historyArrows,
-    this.onOpenSearch,
     this.zen = false,
     this.zenTitle = '',
     this.onLeaveZen,
@@ -143,12 +141,9 @@ final class ShellLayoutProps {
   /// The app's menu in the title bar (#712), or null.
   final Widget? menu;
 
-  /// Back and forward through the notes, beside the title bar's toggle, and
-  /// what its search box opens the palette with; null for neither.
+  /// Back and forward through the notes, beside the title bar's toggle, or
+  /// null.
   final Widget? historyArrows;
-
-  /// Opens the palette under the box at a rectangle.
-  final OpenSearch? onOpenSearch;
 
   /// Whether the wide layout's column shows (the rail always stays).
   final bool Function() sidebarVisible;
@@ -488,7 +483,6 @@ final class WideShellLayout extends StatelessWidget {
                     tabsStart: props.tabsStart(),
                     menu: props.menu,
                     history: props.historyArrows,
-                    onOpenSearch: props.onOpenSearch,
                   ),
                 ),
               Expanded(

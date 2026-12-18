@@ -151,16 +151,21 @@ void main() {
   }, variant: desktopDensity);
 
   testWidgets(
-    'the tabs start at the panes island, with the tree and without',
+    'the tabs start at the panes island with the tree, and past the history '
+    'arrows without it',
     (tester) async {
       await pumpAt(tester, size);
       Rect tab() => tester.getRect(find.byKey(const Key('note-tab-0')));
       expect(tab().left, tester.getRect(panes).left);
 
+      // The tree gone, the panes start under the toggle and the arrows beside
+      // it, which have the bar's left: the tabs follow them.
       await tester.tap(find.byKey(const Key('toggle-sidebar')));
       await settle(tester);
       expect(tree, findsNothing);
-      expect(tab().left, tester.getRect(panes).left);
+      final arrows = tester.getRect(find.byKey(const Key('title-forward')));
+      expect(tab().left, greaterThan(arrows.right));
+      expect(tab().left, lessThan(arrows.right + 8));
     },
     // A desktop draws the bar's toggle at its own density: on a phone's
     // the tabs lined up while a desktop put them 6 px left. A Mac's bar
@@ -172,8 +177,8 @@ void main() {
   );
 
   testWidgets(
-    "the bar's toggle stands over the rail's glyphs, its name over the "
-    "tree's edge",
+    "the bar's toggle stands over the rail's glyphs, its name after the "
+    'history arrows beside it',
     (tester) async {
       // #708: the toggle stood 3 px left of the column of icons under it,
       // the library's name 6 px left of the panel.
@@ -187,7 +192,11 @@ void main() {
             matching: find.byType(MarqueeText),
           )
           .first;
-      expect(tester.getRect(title).left, tester.getRect(tree).left);
+      // The history's arrows are beside the toggle, over the tree's edge: the
+      // name starts after them.
+      final arrows = tester.getRect(find.byKey(const Key('title-forward')));
+      expect(arrows.left, greaterThan(toggle.right));
+      expect(tester.getRect(title).left, arrows.right + 8);
     },
     variant: const TargetPlatformVariant({
       TargetPlatform.linux,
@@ -208,12 +217,14 @@ void main() {
       expect(tab().left, tester.getRect(panes).left);
 
       // With the tree gone the island starts under the lights: the tabs
-      // follow the toggle instead.
+      // follow the toggle and the history's arrows instead.
       await tester.tap(find.byKey(const Key('toggle-sidebar')));
       await settle(tester);
       expect(tree, findsNothing);
-      expect(tab().left, greaterThan(toggle().right));
-      expect(tab().left, lessThan(toggle().right + 8));
+      final arrows = tester.getRect(find.byKey(const Key('title-forward')));
+      expect(arrows.left, greaterThan(toggle().right));
+      expect(tab().left, greaterThan(arrows.right));
+      expect(tab().left, lessThan(arrows.right + 8));
     },
     variant: TargetPlatformVariant.only(TargetPlatform.macOS),
   );

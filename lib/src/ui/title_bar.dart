@@ -20,7 +20,6 @@ import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/marquee_text.dart';
 import 'package:niman/src/ui/note_history_arrows.dart';
 import 'package:niman/src/ui/rail/rail_metrics.dart';
-import 'package:niman/src/ui/search_box.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/window_controller.dart';
 import 'package:window_manager/window_manager.dart' show DragToMoveArea;
@@ -38,7 +37,6 @@ final class AppTitleBar extends StatelessWidget {
     this.tabsStart = 0,
     this.menu,
     this.history,
-    this.onOpenSearch,
     super.key,
   });
 
@@ -46,17 +44,17 @@ final class AppTitleBar extends StatelessWidget {
   /// and whose panel the title stands over.
   final RailMetrics rail;
 
+  /// The app's menu (#712), before the window's buttons, as a browser's
+  /// is; null draws none.
+  final Widget? menu;
+
   /// Back and forward through the notes, [historyWidth] wide, beside the
   /// toggle; null draws none.
   final Widget? history;
 
-  /// Opens the palette under the search box before the menu; null draws no
-  /// box.
-  final OpenSearch? onOpenSearch;
-
-  /// The app's menu (#712), before the window's buttons, as a browser's
-  /// is; null draws none.
-  final Widget? menu;
+  /// What the two history arrows take: they stand between the toggle and the
+  /// title, which gives way, and the tabs keep where they start.
+  static const double historyWidth = 2 * NoteHistoryArrows.side;
 
   /// The open notes' tabs (#23), in the bar's middle, built around the
   /// drag area they leave free; null leaves the whole middle to the
@@ -79,22 +77,6 @@ final class AppTitleBar extends StatelessWidget {
 
   /// The window seam the buttons act through.
   final WindowController window;
-
-  /// What the two history arrows take: they stand between the toggle and the
-  /// title, which gives way, and the tabs keep where they start.
-  static const double historyWidth = 2 * NoteHistoryArrows.side;
-
-  /// The menu button's width, and the window's three buttons', which the
-  /// tabs and the search box share the rest of the bar beside.
-  static const double _menuWidth = 44;
-  static const double _windowButtonsWidth = 3 * 44;
-
-  /// What the tab row keeps, whatever the box: two tabs at the width they
-  /// have, a pinned chip and the row's two buttons. The box is whole only
-  /// where it leaves this much, which is nearly twice its own width: the tabs
-  /// always have the larger part of the bar, and the box shrinks to its
-  /// magnifier before they give.
-  static const double _tabsRoom = 480;
 
   Widget _title(ThemeData theme, double inset) => Align(
     alignment: Alignment.centerLeft,
@@ -119,10 +101,10 @@ final class AppTitleBar extends StatelessWidget {
     // panel's edge past it (#708).
     final toggleGap = rail.glyphCentre - _toggleSize / 2;
     final gap = _systemWindowButtons ? _trafficLights : toggleGap;
-    final lead = history == null ? 0.0 : historyWidth;
-    final leading = gap + _toggleSize + lead;
+    final leading = gap + _toggleSize + (history == null ? 0 : historyWidth);
     // Past the lights the panel's edge is behind the toggle: the name
-    // simply follows it.
+    // simply follows it. With the history's arrows between, it starts past
+    // them.
     final titleInset = _systemWindowButtons
         ? 8.0
         : math.max(history == null ? 0.0 : 8.0, rail.panelStart - leading);
@@ -131,93 +113,63 @@ final class AppTitleBar extends StatelessWidget {
       color: theme.colorScheme.surfaceContainer,
       child: SizedBox(
         height: 38,
-        child: LayoutBuilder(
-          builder: (context, constraints) => _bar(
-            context,
-            theme,
-            leading: leading,
-            gap: gap,
-            titleInset: titleInset,
-            // What the tabs and the box share: after the title's place, before
-            // the menu and the window's buttons.
-            room:
-                constraints.maxWidth -
-                math.max(tabsStart, leading + _tabsGap) -
-                (menu == null ? 0 : _menuWidth) -
-                (_systemWindowButtons ? 0 : _windowButtonsWidth),
-          ),
+        child: Row(
+          children: [
+            SizedBox(width: gap),
+            ValueListenableBuilder<KeyMap>(
+              // The keys are remappable (#159), so the tooltip is built
+              // from the map in force instead of a hard-coded pair (#498):
+              // the label and the key that runs the command cannot drift.
+              valueListenable: AppKeyMap.current,
+              builder: (context, keyMap, _) {
+                final keys = keyMap.bindingOf(AppCommand.toggleSidebar);
+                final label = sidebarVisible
+                    ? AppStrings.hideSidebarTooltip
+                    : AppStrings.showSidebarTooltip;
+                // Its width fixed, not left to the platform's density: the
+                // tabs are placed past the toggle, and a desktop drew the
+                // button 6 px narrower than a phone (34 against 40), which
+                // put them that far left of the panes under them.
+                return SizedBox.square(
+                  dimension: _toggleSize,
+                  child: IconButton(
+                    key: const Key('toggle-sidebar'),
+                    tooltip: tooltipWithKeys(label, keys),
+                    icon: Icon(
+                      sidebarVisible
+                          ? Icons.vertical_split
+                          : Icons.chrome_reader_mode_outlined,
+                    ),
+                    iconSize: 18,
+                    visualDensity: VisualDensity.compact,
+                    onPressed: onToggleSidebar,
+                  ),
+                );
+              },
+            ),
+            ?history,
+            if (tabs case final tabs?) ...[
+              // The title keeps the tree's width; the tabs start at its
+              // edge. Everything that is not a tab still drags.
+              SizedBox(
+                width: (tabsStart - leading).clamp(_tabsGap, double.infinity),
+                child: DragToMoveArea(child: _title(theme, titleInset)),
+              ),
+              Expanded(
+                child: tabs(const DragToMoveArea(child: SizedBox.expand())),
+              ),
+            ] else
+              Expanded(
+                // The whole middle is the drag area (double-click
+                // maximizes, handled by the widget); the title rides at
+                // its left.
+                child: DragToMoveArea(child: _title(theme, titleInset)),
+              ),
+            ?menu,
+            if (!_systemWindowButtons) _WindowButtons(window: window),
+          ],
         ),
       ),
-    );
-  }
-
-  Widget _bar(
-    BuildContext context,
-    ThemeData theme, {
-    required double leading,
-    required double gap,
-    required double titleInset,
-    required double room,
-  }) {
-    final open = onOpenSearch;
-    return Row(
-      children: [
-        SizedBox(width: gap),
-        ValueListenableBuilder<KeyMap>(
-          // The keys are remappable (#159), so the tooltip is built
-          // from the map in force instead of a hard-coded pair (#498):
-          // the label and the key that runs the command cannot drift.
-          valueListenable: AppKeyMap.current,
-          builder: (context, keyMap, _) {
-            final keys = keyMap.bindingOf(AppCommand.toggleSidebar);
-            final label = sidebarVisible
-                ? AppStrings.hideSidebarTooltip
-                : AppStrings.showSidebarTooltip;
-            // Its width fixed, not left to the platform's density: the
-            // tabs are placed past the toggle, and a desktop drew the
-            // button 6 px narrower than a phone (34 against 40), which
-            // put them that far left of the panes under them.
-            return SizedBox.square(
-              dimension: _toggleSize,
-              child: IconButton(
-                key: const Key('toggle-sidebar'),
-                tooltip: tooltipWithKeys(label, keys),
-                icon: Icon(
-                  sidebarVisible
-                      ? Icons.vertical_split
-                      : Icons.chrome_reader_mode_outlined,
-                ),
-                iconSize: 18,
-                visualDensity: VisualDensity.compact,
-                onPressed: onToggleSidebar,
-              ),
-            );
-          },
-        ),
-        ?history,
-        if (tabs case final tabs?) ...[
-          // The title keeps the tree's width; the tabs start at its
-          // edge. Everything that is not a tab still drags.
-          SizedBox(
-            width: (tabsStart - leading).clamp(_tabsGap, double.infinity),
-            child: DragToMoveArea(child: _title(theme, titleInset)),
-          ),
-          Expanded(child: tabs(const DragToMoveArea(child: SizedBox.expand()))),
-        ] else
-          Expanded(
-            // The whole middle is the drag area (double-click
-            // maximizes, handled by the widget); the title rides at
-            // its left.
-            child: DragToMoveArea(child: _title(theme, titleInset)),
-          ),
-        if (open != null)
-          SearchBox(
-            onOpen: open,
-            compact: room - SearchBox.fullWidth < _tabsRoom,
-          ),
-        ?menu,
-        if (!_systemWindowButtons) _WindowButtons(window: window),
-      ],
     );
   }
 }

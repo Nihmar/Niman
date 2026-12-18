@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/keyboard_presence.dart';
+import 'package:niman/src/ui/note_tab_bar.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -33,10 +34,39 @@ final class SearchBox extends StatelessWidget {
 
   /// How wide a panes' tab row has to be for the box there to be whole: a
   /// narrower one leaves the tabs the room and the box the magnifier.
-  static const double rowRoom = 720;
+  static const double paneRowRoom = 720;
 
   /// The box's width in a panes' tab row, where the key is not shown.
-  static const double rowWidth = 150;
+  static const double paneRowWidth = 150;
+
+  /// What the tab row of the title bar keeps beside the whole box: two tabs
+  /// at the width they have, a pinned chip and the row's two buttons. That is
+  /// nearly twice the box's own width, so the tabs always have the larger part
+  /// and the box shrinks to its magnifier before they give.
+  static const double tabsRoom = 480;
+
+  /// What a tab row has to keep, whatever the box: its two buttons and the
+  /// least of the filler. A row with less shows no box at all.
+  static double leastRow({required bool touch}) =>
+      NoteTabBar.minWidth(touch: touch) + NoteTabBar.minFiller;
+
+  /// Which box a tab row [rowWidth] wide is given, or null for none: whole in
+  /// the title bar where it leaves the tabs [tabsRoom], and in a row of the
+  /// panes from [paneRowRoom]; the magnifier where the tabs would have less;
+  /// none where it would take what the tab row itself needs. [chrome] is the
+  /// panes' row, [touch] a thumb's.
+  static ({bool compact, double width})? fit(
+    double rowWidth, {
+    required bool chrome,
+    required bool touch,
+  }) {
+    final magnifier = touch ? thumbTarget + 8 : compactWidth;
+    if (rowWidth - magnifier < leastRow(touch: touch)) return null;
+    final whole = chrome
+        ? rowWidth >= paneRowRoom
+        : rowWidth - fullWidth >= tabsRoom;
+    return (compact: !whole, width: chrome ? paneRowWidth : fullWidth);
+  }
 
   /// Opens the palette under the box.
   final OpenSearch onOpen;

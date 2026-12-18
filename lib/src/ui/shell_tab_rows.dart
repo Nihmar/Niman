@@ -126,40 +126,47 @@ final class ShellTabRows {
   /// [index]'s tab row, headed — with [chrome] — by the sidebar's toggle
   /// and the history's arrows on the first pane, and ended by the dock's
   /// toggle on the row's last pane (#1134): where Obsidian has them, and
-  /// where a thumb finds them with a note open or not.
+  /// where a thumb finds them with a note open or not. The last pane's row
+  /// ends with the search box, in the title bar as in a row of the panes: it
+  /// takes what that row can spare, so a split window gives it none the right
+  /// pane's tabs need.
   Widget pane(int index, Widget filler, {bool chrome = false}) {
     final tabs = _paneTabsOnly(index, filler);
-    if (!chrome) return tabs;
     final w = workspace.value;
     final shown = workspace.history;
     final last = w.isSplit && w.axis == SplitAxis.right ? 1 : 0;
+    if (!chrome && index != last) return tabs;
     return LayoutBuilder(
-      builder: (context, constraints) => Row(
-        children: [
-          if (index == 0)
-            TabRowLead(
-              sidebarVisible: sidebarVisible(),
-              onToggleSidebar: onToggleSidebar(),
-              arrows: constraints.maxWidth >= TabRowLead.arrowsRoom,
-              onBack: history.backTarget == null
-                  ? null
-                  : () => unawaited(history.back()),
-              onForward: shown.next == null
-                  ? null
-                  : () => unawaited(history.forward()),
-            ),
-          Expanded(child: tabs),
-          // A window without a title bar of the app's own has the search box
-          // here, at the row's end, whole where the row has the room.
-          if (index == last)
-            SearchBox(
-              onOpen: openSearch,
-              width: SearchBox.rowWidth,
-              compact: constraints.maxWidth < SearchBox.rowRoom,
-            ),
-          if (index == last) dockToggle(),
-        ],
-      ),
+      builder: (context, constraints) {
+        final touch = thumbDense(Theme.of(context));
+        final box = index != last
+            ? null
+            : SearchBox.fit(constraints.maxWidth, chrome: chrome, touch: touch);
+        return Row(
+          children: [
+            if (chrome && index == 0)
+              TabRowLead(
+                sidebarVisible: sidebarVisible(),
+                onToggleSidebar: onToggleSidebar(),
+                arrows: constraints.maxWidth >= TabRowLead.arrowsRoom,
+                onBack: history.backTarget == null
+                    ? null
+                    : () => unawaited(history.back()),
+                onForward: shown.next == null
+                    ? null
+                    : () => unawaited(history.forward()),
+              ),
+            Expanded(child: tabs),
+            if (box != null)
+              SearchBox(
+                onOpen: openSearch,
+                width: box.width,
+                compact: box.compact,
+              ),
+            if (chrome && index == last) dockToggle(),
+          ],
+        );
+      },
     );
   }
 

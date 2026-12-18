@@ -919,17 +919,20 @@ last the grid's folder. With none of them left Back leaves the app.
 The **command palette** is `Ctrl+Shift+P` on the desktop, and `Ctrl+O` opens
 the same overlay on its **All** chip, the one search for notes, open tasks,
 commands and settings ([search](search.md#one-search)). The *Search or run* box
-at the top of the window opens it too: in the window's own title bar, after the
-tabs and before the menu — about 250 px wide, shrinking to its magnifier when
-the tabs would have less than 480 px beside it, so that the notes' tabs always
-have the larger part — and, where the window has no title bar of the app's own
+at the top of the window opens it too: in the window's own title bar, at the end
+of the last pane's tab row and before the menu — about 250 px wide, shrinking to
+its magnifier when that row would have less than 480 px beside it, so that the
+notes' tabs always have the larger part, and leaving the row altogether, in a
+split window or a narrow one, rather than take what the tabs need — and, where the window has no title bar of the app's own
 (an Android tablet, a window with the system's decorations), at the end of the
 panes' tab row, a thumb's target on touch, whole where that row is at least
 720 px wide and with its key left out where there is no keyboard; Zen mode has
 none. Beside the sidebar's toggle the title bar has the two arrows that go
 **back and forward** through the notes (the tablet's are the first ones of the
 tab row, after the toggle), disabled in place when there is nowhere to go,
-their tooltips naming their keys. On a phone or a tablet it is its own thing,
+their tooltips naming their keys; with the tree hidden the tabs start past the
+arrows, which the panes would otherwise be under. On a phone or a tablet it is
+its own thing,
 apart from the library's search page: **two
 fingers dragged down** anywhere open it, and so does *Command palette* in
 an open note's ⋮ menu, and on a phone the ⚡ on the Search tab's bar. Either
