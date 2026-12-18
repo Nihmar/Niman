@@ -15,6 +15,7 @@ import 'package:niman/src/ui/shelf/catalog_feeds.dart';
 import 'package:niman/src/ui/shelf/catalog_level.dart';
 import 'package:niman/src/ui/shelf/catalog_search_facets.dart';
 import 'package:niman/src/ui/shelf/catalog_thumbnail.dart';
+import 'package:niman/src/ui/shelf/shelf_back.dart';
 import 'package:niman/src/ui/shelf/shelf_routes.dart';
 import 'package:niman/src/ui/shelf/shelf_shape.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -30,7 +31,8 @@ import 'package:niman/src/ui/strings.dart';
 final class CatalogBrowser extends StatefulWidget {
   /// A browser of [catalog], opened through [opener]. [pushed] when it is
   /// the page of a route of its own, whose system Back goes up a step
-  /// before it leaves.
+  /// before it leaves. In a pane [onLeave] is where its **Back** goes from
+  /// the catalog's first page, and [back] hands it the system's.
   const new({
     required this.catalog,
     required this.actions,
@@ -39,6 +41,8 @@ final class CatalogBrowser extends StatefulWidget {
     required this.thumbnail,
     required this.routes,
     this.pushed = false,
+    this.onLeave,
+    this.back,
     super.key,
   });
 
@@ -63,6 +67,13 @@ final class CatalogBrowser extends StatefulWidget {
   /// Whether this is the page of a pushed route.
   final bool pushed;
 
+  /// Leaves the catalog for the library's books; null where a route's own
+  /// Back does.
+  final VoidCallback? onLeave;
+
+  /// Where the shell offers the system's Back to the Shelf first.
+  final ShelfBack? back;
+
   @override
   State<CatalogBrowser> createState() => _CatalogBrowserState();
 }
@@ -83,12 +94,17 @@ final class _CatalogBrowserState extends State<CatalogBrowser> {
   @override
   void initState() {
     super.initState();
+    widget.back?.taker = _take;
     unawaited(_open());
   }
 
   @override
   void didUpdateWidget(CatalogBrowser oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.back != widget.back) {
+      _release(oldWidget.back);
+      widget.back?.taker = _take;
+    }
     if (oldWidget.catalog != widget.catalog) {
       _controller?.dispose();
       _controller = null;
@@ -99,6 +115,7 @@ final class _CatalogBrowserState extends State<CatalogBrowser> {
 
   @override
   void dispose() {
+    _release(widget.back);
     _opens++;
     _controller?.dispose();
     super.dispose();
@@ -206,7 +223,19 @@ final class _CatalogBrowserState extends State<CatalogBrowser> {
   Widget build(BuildContext context) {
     final controller = _controller;
     if (controller == null) {
-      return _denied ? _denial() : _loading();
+      final waiting = _denied ? _denial() : _loading();
+      final onLeave = widget.onLeave;
+      if (onLeave == null) return waiting;
+      return Column(
+        children: [
+          CatalogBreadcrumb(
+            titles: [widget.catalog.name],
+            onBack: onLeave,
+            onGoTo: (_) {},
+          ),
+          Expanded(child: waiting),
+        ],
+      );
     }
     return ListenableBuilder(
       listenable: controller,
@@ -260,11 +289,29 @@ final class _CatalogBrowserState extends State<CatalogBrowser> {
     ),
   );
 
+  void _release(ShelfBack? back) {
+    if (back != null && back.taker == _take) back.taker = null;
+  }
+
+  /// The system's Back in a pane does what the trail's does. A page kept
+  /// mounted out of sight, under a disabled [TickerMode], takes none.
+  bool _take() {
+    final onLeave = widget.onLeave;
+    if (onLeave == null || !TickerMode.valuesOf(context).enabled) return false;
+    final controller = _controller;
+    controller == null ? onLeave() : _back(controller);
+    return true;
+  }
+
   /// **Back**: out of a book's page that took the list's place, else up a
-  /// feed.
+  /// feed, else out of the catalog.
   void _back(CatalogBrowseController controller) {
     if (_shape == BookPageShape.inPlace && _selected != null) {
       setState(() => _selected = null);
+      return;
+    }
+    if (controller.atRoot) {
+      widget.onLeave?.call();
       return;
     }
     setState(() => _selected = null);
@@ -290,7 +337,8 @@ final class _CatalogBrowserState extends State<CatalogBrowser> {
             CatalogBreadcrumb(
               titles: titles,
               showBack: !widget.pushed,
-              onBack: controller.atRoot && !bookInPlace
+              onBack:
+                  controller.atRoot && !bookInPlace && widget.onLeave == null
                   ? null
                   : () => _back(controller),
               onGoTo: (i) {

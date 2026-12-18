@@ -86,6 +86,8 @@ final class ShelfView extends StatelessWidget {
                 downloads: place.downloads,
                 thumbnail: place.thumbnail,
                 routes: place.routes,
+                onLeave: place.closeCatalog,
+                back: place.back,
               ),
       );
     },

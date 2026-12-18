@@ -23,6 +23,7 @@ import 'package:niman/src/ui/shelf/catalog_downloads.dart';
 import 'package:niman/src/ui/shelf/catalog_row_state.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_search_field.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_grid_controller.dart';
+import 'package:niman/src/ui/shelf/shelf_back.dart';
 import 'package:niman/src/ui/shelf/shelf_library_page.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
@@ -92,6 +93,7 @@ void main() {
     bool? column,
     ValueNotifier<bool>? shown,
     VoidCallback? onPicked,
+    ShelfBack? back,
   }) async {
     fx = (await tester.runAsync(ShelfFixture.open))!;
     addTearDown(() => tester.runAsync(fx.dispose));
@@ -119,6 +121,7 @@ void main() {
             column: column ?? (size == _desktop || size == _landscape),
             shown: shown,
             onPicked: onPicked,
+            back: back,
           ),
         ),
       ),
@@ -221,6 +224,41 @@ void main() {
         findsOneWidget,
       );
       expect(tester.widget<ColumnRow>(row(AppStrings.shelfAll)).selected, true);
+    });
+
+    testWidgets('a catalog goes back to the books without the column, under '
+        'the filter they had', (tester) async {
+      final shown = ValueNotifier(true);
+      addTearDown(shown.dispose);
+      final back = ShelfBack();
+      await boot(tester, shown: shown, back: back);
+      final library = find.byKey(
+        const PageStorageKey<String>('shelf-library-page'),
+      );
+      await tester.tap(row(AppStrings.shelfReading));
+      await tester.pumpAndSettle();
+
+      for (final leave in <Future<void> Function()>[
+        () => tester.tap(find.byKey(const Key('catalog-back'))),
+        () async => expect(back.take(), isTrue),
+      ]) {
+        shown.value = true;
+        await tester.pumpAndSettle();
+        await tester.tap(row('Home'));
+        await tester.pumpAndSettle();
+        shown.value = false;
+        await tester.pumpAndSettle();
+        expect(library, findsNothing);
+
+        await leave();
+        await tester.pumpAndSettle();
+        expect(library, findsOneWidget);
+        expect(
+          tester.widget<Text>(find.byKey(const Key('shelf-title'))).data,
+          AppStrings.shelfReading,
+        );
+      }
+      expect(back.take(), isFalse, reason: 'the books have nothing to close');
     });
 
     testWidgets("the tablet keeps a thumb's targets in the column", (

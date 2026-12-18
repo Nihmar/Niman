@@ -262,6 +262,19 @@ void main() {
     expect(tester.getRect(find.byType(ShelfView)), page);
   }, variant: desktopDensity);
 
+  testWidgets('the Books header knows its column, the page built again while '
+      'Home shows', (tester) async {
+    await pumpWide(tester);
+    await go(tester, 'shelf');
+    await go(tester, 'home');
+    tester.view.physicalSize = tester.view.physicalSize + const Offset(40, 0);
+    await settle(tester);
+    await go(tester, 'shelf');
+    expect(shelfHeader, findsOne);
+    expect(find.byKey(const Key('shelf-state-all')), findsNothing);
+    expect(find.byKey(const Key('shelf-catalogs')), findsNothing);
+  }, variant: desktopDensity);
+
   testWidgets('a row of the Books column sets what the page shows, and the '
       'selected row is the one the page matches', (tester) async {
     await pumpWide(tester);
