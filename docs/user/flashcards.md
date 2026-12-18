@@ -27,11 +27,11 @@ The past of *to tread* is ==trod==.
 
 ## Making a deck
 
-- **New flashcards** — in the Notes FAB, the desktop's **New** menu under
+- **New flashcards** — in the phone's **New** sheet, the desktop's **New** menu under
   the tree, or the command palette: a note with `type: flashcard`, an
   empty `deck:` and a two-column table ready for the first card. The
   **New flashcards here** entry of a folder's right-click menu makes it
-  in that folder; the Notes FAB and the **New** menu make it in the
+  in that folder; the phone's **New** sheet and the **New** menu make it in the
   library root, and the command palette where the library's setting for
   new notes puts it (see
   [organization](organization.md#where-new-notes-and-folders-go)).

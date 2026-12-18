@@ -75,8 +75,8 @@ and the date picker follow the same day.
 - Everywhere: the day in the strip over an entry, or *Journal: Show the
   calendar* in the command palette.
 
-The **+** button on the phone's Notes tab starts with *Today's journal
-entry*.
+The phone's **New** sheet has *Today's journal entry* among its six tiles,
+and a long press on the **+** in the Journal adds an event.
 
 ### Which tab an entry opens in
 

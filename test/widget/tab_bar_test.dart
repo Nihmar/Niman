@@ -570,7 +570,8 @@ void main() {
     await settle(tester);
     expect(find.text('No open tasks yet'), findsOne);
 
-    await tester.tap(find.byKey(const Key('todo-add')));
+    // The `+` is the same on Todo; held, it adds a task.
+    await tester.longPress(find.byKey(const Key('new-note-fab')));
     await settle(tester);
     await tester.enterText(
       find.byKey(const Key('todo-dialog-field')),
@@ -592,9 +593,7 @@ void main() {
   // corner, so scaling one out and the next one in read as a flicker on a
   // button that never moved. Scaffold decides by comparing the FAB's key,
   // so one shared key is what keeps the slot still.
-  testWidgets('the Files and Todo FABs share one Scaffold slot', (
-    tester,
-  ) async {
+  testWidgets('the places share one + in one Scaffold slot', (tester) async {
     setSurfaceSize(tester, const Size(390, 844));
     await tester.pumpWidget(buildApp());
     await tester.pump();
@@ -616,14 +615,12 @@ void main() {
     await tester.tap(find.byIcon(Icons.check_box_outlined));
     await settle(tester);
 
-    // Same slot key, different button inside it.
+    // Same slot key, the same button inside it.
     expect(fabSlotKey(), onFiles);
-    expect(find.byKey(const Key('todo-add')), findsOne);
-    expect(find.byKey(const Key('new-note-fab')), findsNothing);
+    expect(find.byKey(const Key('new-note-fab')), findsOne);
 
-    // Search has no FAB at all, and there the slot really does empty.
-    await tester.tap(find.byIcon(Icons.search));
-    await settle(tester);
+    // Search is a page and has no `+` at all: the slot really does empty.
+    await openPlace(tester, 'search');
     expect(fabSlotKey(), isNull);
   });
 

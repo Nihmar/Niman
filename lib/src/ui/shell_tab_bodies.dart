@@ -27,7 +27,6 @@ import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/settings_tab.dart';
 import 'package:niman/src/ui/shelf/book/shelf_book_host.dart';
 import 'package:niman/src/ui/shelf/download_notices.dart';
-import 'package:niman/src/ui/shell_fab.dart';
 import 'package:niman/src/ui/shell_files_pane.dart';
 import 'package:niman/src/ui/shell_journal_ui.dart';
 import 'package:niman/src/ui/shell_library_menu.dart';
@@ -71,7 +70,6 @@ final class ShellTabBodies {
     required this.workspace,
     required this.settings,
     required this.tasks,
-    required this.fab,
     required this.files,
     required this.quickNote,
     required this.newItemRule,
@@ -134,9 +132,6 @@ final class ShellTabBodies {
 
   /// The tasks and the calendar.
   final ShellTasks tasks;
-
-  /// The phone's expandable +, whose scrim covers the Files body.
-  final ShellFab fab;
 
   /// The Files pane.
   final ShellFilesPane files;
@@ -276,8 +271,7 @@ final class ShellTabBodies {
   Widget bodyFor(ShellTab tab, LibrarySession controller) {
     if (!nav.visited.contains(tab)) return const SizedBox.shrink();
     return switch (tab) {
-      // Always scrim-wrapped (never toggled): see [ShellFab.withScrim].
-      ShellTab.files => fab.withScrim(files.build(context(), controller)),
+      ShellTab.files => files.build(context(), controller),
       ShellTab.todo => TodoTab(
         controller: tasks.todo,
         view: tasks.view,

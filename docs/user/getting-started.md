@@ -57,7 +57,7 @@ any step; nothing of it is left in your library.
 ## First steps
 
 1. Open (or create) a folder as a library.
-2. Create a note with the Notes FAB: **New note** or **New list note**
+2. Create a note with the **+** button: **Note** or **List** in the **New** sheet
    (see [list notes](lists.md)).
 3. Write in the source editor or the live (WYSIWYG) editor — switch per
    note or per library, and read the note in the read view (see

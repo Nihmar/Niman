@@ -18,7 +18,7 @@ type: list
   - [ ] quello intero
 ```
 
-Create one with **New list note** in the Notes FAB (or
+Create one with **List** in the phone's **New** sheet (or
 `Ctrl/⌘+Shift+N`), which puts it in the library's list folder
 (`listNoteFolder`, default `Lists` — see [settings](settings.md)).
 

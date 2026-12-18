@@ -79,7 +79,8 @@ void main() {
       ),
       findsOne,
     );
-    expect(find.byKey(const Key('shell-tab-fab')), findsNothing);
+    // The Journal has the `+` the places have; a long press makes an event.
+    expect(find.byKey(const Key('shell-tab-fab')), findsOne);
     await controller.close();
     await controller.dispose();
   });

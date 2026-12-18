@@ -1,5 +1,5 @@
 /// The narrow shell's chrome around its tab bodies (issue #100 moved it
-/// out of the shell): the app bar of the place, its FAB and the stack that
+/// out of the shell): the app bar of the place, its `+` and the stack that
 /// keeps the bodies, and More, mounted. The bar under them is
 /// `phone/phone_bottom.dart`'s, one for the places, the pages and the note.
 library;
@@ -12,12 +12,12 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ocr/ocr_queue.dart';
 import 'package:niman/src/ui/more/more_host.dart';
 import 'package:niman/src/ui/more/more_page.dart';
-import 'package:niman/src/ui/new_shell_items.dart';
+import 'package:niman/src/ui/new_sheet/new_fab.dart';
+import 'package:niman/src/ui/new_sheet/new_sheet_flow.dart';
 import 'package:niman/src/ui/ocr/ocr_job_status.dart';
 import 'package:niman/src/ui/phone/phone_app_bar_actions.dart';
 import 'package:niman/src/ui/phone/phone_bottom.dart';
 import 'package:niman/src/ui/phone/phone_navigation.dart';
-import 'package:niman/src/ui/shell_fab.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/shell_navigation_state.dart';
 import 'package:niman/src/ui/shell_open_notes.dart';
@@ -41,16 +41,15 @@ import 'package:niman/src/ui/tree_selection_header.dart';
 
 /// The phone's tab chrome, drawn from the shell's tab state.
 final class ShellPhoneChrome {
-  /// The chrome of [nav]'s tabs, moving through [tabs] and [selection]. Files'
-  /// `+` opens [fab]'s menu, whose entries [menus] runs; Todo's adds a task
-  /// through [tasks]. [bodies] hold the sort control, Search and the library's
-  /// menu; the rest is what the app bars and More carry.
+  /// The chrome of [nav]'s tabs, moving through [tabs] and [selection]. The
+  /// `+` opens the New sheet, whose entries [menus] and [tasks] run. [bodies]
+  /// hold the sort control, Search and the library's menu; the rest is what
+  /// the app bars and More carry.
   new({
     required this.nav,
     required this.selection,
     required this.tabs,
     required this.bodies,
-    required this.fab,
     required this.menus,
     required this.tasks,
     required this.palette,
@@ -74,10 +73,7 @@ final class ShellPhoneChrome {
   /// The tabs' bodies, the sort control and the library's menu.
   final ShellTabBodies bodies;
 
-  /// The expandable "+" and its menu (T-UI-05).
-  final ShellFab fab;
-
-  /// What the "+" menu's entries make.
+  /// What the New sheet's entries make.
   final ShellTreeMenus menus;
 
   /// The tasks, for the Todo tab's app bar and its add button.
@@ -166,7 +162,7 @@ final class ShellPhoneChrome {
           // and remounts every body, defeating the keep-alive. Only its
           // currentIndex changes here; [bodies] are the same instances across
           // a switch, so no body re-inflates.
-          body: fab.measuring(switch (ocrQueue) {
+          body: switch (ocrQueue) {
             final queue? => Column(
               children: [
                 OcrJobStatus(queue: queue),
@@ -174,7 +170,7 @@ final class ShellPhoneChrome {
               ],
             ),
             null => stack,
-          }),
+          },
           floatingActionButton: picking || more ? null : _tabFab(shellContext),
         );
       },
@@ -292,65 +288,42 @@ final class ShellPhoneChrome {
     ShellTab.journal => AppStrings.paletteGroupJournal,
   };
 
-  /// The current tab's FAB, or null for the tabs that have none.
+  /// What the `+` does: opens the New sheet, or makes a place's own thing.
+  late final NewSheetFlow _new = NewSheetFlow(
+    menus: menus,
+    tasks: tasks,
+    bodies: bodies,
+    features: features,
+  );
+
+  /// The `+` of the four places, or null on a page and on More.
   ///
-  /// Files and Todo both put a `+` in the same corner, so scaling one out
-  /// and the next one in reads as a flicker on a button that never moved
-  /// (2026-09-08 user feedback). `Scaffold` decides whether to animate by
-  /// comparing the old and new FAB's key, so one shared key here is the
-  /// whole fix: the slot rebuilds in place between those two tabs and
-  /// still animates on the way to a tab that has no FAB, which is right —
-  /// there the button really is leaving.
-  ///
-  /// The inner keys stay as they were: they identify which `+` this is,
-  /// to the tests and to `Scaffold`'s hero.
+  /// One widget under one key on every place that has it: the Scaffold
+  /// animates a button in or out by comparing keys, so a move from Notes to
+  /// the tasks changes it in place and nothing flickers on a button that never
+  /// moved, and the animation is kept for the way to a page, where the button
+  /// really leaves.
   Widget? _tabFab(BuildContext context) {
-    final fab = switch (nav.tab) {
-      ShellTab.files => _newItemFab(context),
-      ShellTab.todo => _todoAddFab(),
-      ShellTab.search ||
-      ShellTab.quickNote ||
-      ShellTab.settings ||
-      ShellTab.home ||
-      ShellTab.study ||
-      ShellTab.shelf ||
-      ShellTab.journal => null,
-    };
-    if (fab == null) return null;
-    return KeyedSubtree(key: const Key('shell-tab-fab'), child: fab);
-  }
-
-  /// The Todo tab's add FAB (2026-09-07 user feedback: the app-bar `+`
-  /// moved to the standard add position).
-  Widget _todoAddFab() {
-    return FloatingActionButton(
-      key: const Key('todo-add'),
-      heroTag: 'todo-add',
-      tooltip: AppStrings.todoAddTooltip,
-      onPressed: tasks.add,
-      child: const Icon(Icons.add),
-    );
-  }
-
-  /// The expandable "+" FAB (bottom-right, above the bar): reveals New note
-  /// / New folder mini FABs; each creates in the library root, whatever the
-  /// tree has selected (T-UI-05).
-  Widget _newItemFab(BuildContext context) {
-    void make(NewShellItem item) => menus.newItemInFiles(context, item);
-    return TourTarget(
-      id: TourTargets.create,
-      child: fab.button(
-        onNewNote: () => make(NewShellItem.note),
-        onJournalToday: () => make(NewShellItem.journal),
-        onNewListNote: () => make(NewShellItem.listNote),
-        onNewAudioNote: () => make(NewShellItem.audioNote),
-        onNewSlides: () => make(NewShellItem.slides),
-        onNewFlashcards: () => make(NewShellItem.flashcards),
-        onNewKanban: () => make(NewShellItem.kanban),
-        onNewFromTemplate: () => make(NewShellItem.template),
-        onNewFolder: () => make(NewShellItem.folder),
-        onCaptureWebPage: () => make(NewShellItem.captureWebPage),
-        features: features(),
+    final tab = nav.tab;
+    if (!{
+          ShellTab.home,
+          ShellTab.files,
+          ShellTab.todo,
+          ShellTab.journal,
+        }.contains(tab) ||
+        phone.pageOnScreen) {
+      return null;
+    }
+    final own = _new.ownOf(tab);
+    return KeyedSubtree(
+      key: const Key('shell-tab-fab'),
+      child: TourTarget(
+        id: TourTargets.create,
+        child: NewFab(
+          onNew: () => unawaited(_new.open(context)),
+          onOwn: () => unawaited(_new.make(context, own)),
+          ownLabel: _new.labelOf(own),
+        ),
       ),
     );
   }

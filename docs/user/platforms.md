@@ -610,6 +610,15 @@ most, in the order of the list above it — and More is always the last.
   moves from one place to the next.
 - In **landscape** the bar is lower, with each name beside its icon, and the
   app bar is compact.
+- **One +** stands in the same corner of Home, Notes, Todo and the Journal, and
+  nowhere else — not on a page, on More or under a note. It opens **New**, a
+  bottom sheet: six tiles (*Note*, *From template*, *Task*, *Event*, *Today's
+  entry*, *Quick note*), then smaller rows in two columns (*List*, *Voice note*,
+  *Board*, *Flashcards*, *Slides*, *Web page*, *Folder*). What a feature that
+  is off makes is left out and the rest close up. Held, the **+** makes the
+  place's own thing at once: a note in Notes and Home, a task in Todo, an event
+  in the Journal. A note, a folder and the kinds go in the library root, as the
+  Notes view's **New** does.
 - The **quick note** is not in the bar unless it is put there; it opens as a
   page from **New** ([the quick note](organization.md#folders-quick-note-list-notes-voice-notes)),
   the launcher shortcut, the widget and the command, and Back leaves it.

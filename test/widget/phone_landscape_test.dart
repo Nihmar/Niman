@@ -398,31 +398,26 @@ void main() {
       expect(fullNote, findsOne);
     }, variant: _android);
 
-    testWidgets('and so does the new item menu, opened with it up', (
-      tester,
-    ) async {
+    testWidgets('and so does the New sheet, opened with it up', (tester) async {
       await pumpApp(tester, _phoneLandscape);
       await raiseKeyboard(tester, 230);
       await tester.tap(find.byKey(const Key('new-note-fab')));
       await settleFabMenu(tester);
       expect(tester.takeException(), isNull);
-      expect(find.byKey(const Key('new-item-menu-scroll')), findsOne);
+      expect(find.byKey(const Key('new-sheet-scroll')), findsOne);
     }, variant: _android);
 
-    testWidgets('the new item menu in landscape reaches its first entry', (
+    testWidgets('the New sheet in landscape reaches its first entry', (
       tester,
     ) async {
       await pumpApp(tester, _phoneLandscape);
       await tester.tap(find.byKey(const Key('new-note-fab')));
       await settleFabMenu(tester);
       expect(tester.takeException(), isNull);
-      final scroll = find.byKey(const Key('new-item-menu-scroll'));
+      final scroll = find.byKey(const Key('new-sheet-scroll'));
       await tester.drag(scroll, const Offset(0, 2000));
       await settleFabMenu(tester);
-      expect(
-        find.byKey(const Key('journal-today-action')).hitTestable(),
-        findsOne,
-      );
+      expect(find.byKey(const Key('new-note-action')).hitTestable(), findsOne);
     }, variant: _android);
   });
 

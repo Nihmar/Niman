@@ -55,7 +55,6 @@ import 'package:niman/src/ui/shell_compare_tab.dart';
 import 'package:niman/src/ui/shell_convert_flows.dart';
 import 'package:niman/src/ui/shell_create_flow.dart';
 import 'package:niman/src/ui/shell_dock.dart';
-import 'package:niman/src/ui/shell_fab.dart';
 import 'package:niman/src/ui/shell_features_intro.dart';
 import 'package:niman/src/ui/shell_files_pane.dart';
 import 'package:niman/src/ui/shell_guard.dart';
@@ -310,7 +309,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     reviewTab: _reviewTab,
     compare: _compare,
     noteFade: _noteFade,
-    fab: _fab,
     fullScreen: _immersive.fullScreen,
     shellFocus: _shellFocus,
     wide: () => _wide,
@@ -895,7 +893,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     workspace: _workspace,
     settings: _settings,
     tasks: _tasks,
-    fab: _fab,
     files: _files,
     quickNote: _quickNote,
     newItemRule: _newItemRule,
@@ -1355,7 +1352,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     _tasks.todo.removeListener(_homeWidgets.pushTodos);
     _tasks.dispose();
     _personalDictionary.dispose();
-    _fab.dispose();
     _shellFocus.dispose();
     _nav.dispose();
     _settings.dispose();
@@ -1601,7 +1597,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     selection: _selection,
     tabs: _tabs,
     bodies: _bodies,
-    fab: _fab,
     menus: _treeMenus,
     tasks: _tasks,
     palette: _palette,
@@ -1674,14 +1669,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       EditorOnlyDocument(path),
     );
   }
-
-  /// The phone's expandable "+" and the scrim its menu draws (T-UI-05):
-  /// the shell rebuilds as it opens and closes, for the FAB slot and the
-  /// body under the scrim are both the shell's.
-  late final ShellFab _fab = ShellFab(
-    listFolder: () async =>
-        await widget.controller.ops?.listNoteFolder ?? defaultListFolder,
-  )..addListener(_rebuild);
 
   /// The journal's calendar, strip and recent entries (#7).
   late final ShellJournalUi _journalUi = ShellJournalUi(
