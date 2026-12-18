@@ -27,11 +27,11 @@ Note: Partire dal primo punto.
 Ricordare che il PDF esce in 16:9.
 ```
 
-Create one with **New slides** in the Notes FAB, the desktop's **New**
-menu under the tree, the **New slides here** entry of a folder's
+Create one with **New slides** in the Notes FAB, the **New** menu on
+the wide layout's rail, the **New slides here** entry of a folder's
 right-click menu, or the command palette. It asks for a name and
 starts with two slides, the second with a point and a speaker note. A new
-presentation made from the Notes FAB or the menu under the tree goes in
+presentation made from the Notes FAB or the rail's **New** goes in
 the library root; from the command palette, where the library's setting
 for new notes puts it (**Settings → Editor → New notes and folders go
 to**: the library root, or the folder of the open note; see

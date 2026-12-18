@@ -6,8 +6,8 @@ Deletes go to `.trash/` (soft delete) or remove the file permanently
 (hard delete), depending on the library's `trashEnabled` setting
 (default true).
 
-**The Trash screen.** It opens from the trash button in the tree's
-footer (on a phone, in the top bar) and from *Settings → Trash and
+**The Trash screen.** It opens from the trash item at the foot of the
+rail (on a phone, the button in the top bar) and from *Settings → Trash and
 history → Trash*. Each item shows its name, the folder it was deleted
 from (*was at …*, or *was in the library root*) and the day it went.
 **Restore** puts it back where it was; **Delete permanently** removes it
@@ -320,11 +320,12 @@ folder's own size is 0, and the folders keep the lead whichever field is
 chosen. Ties fall back to the name. The order and the way are one setting
 of this device, kept like the tree's width (see [settings](settings.md#library-settings-kept-on-this-device)).
 
-On a wide window with no title bar of Niman's own — a tablet — nothing
-else says which library the tree shows, so a header tops it: the
-library's name, the folder the selection is in under it (nothing under
-it at the root), and a **Switch library** button. The desktops have a
-title bar of Niman's own, and the tree has no header there.
+On a wide window a header tops the notes column, on a desktop and on a
+tablet: the place's name — **Notes** — with the sort control and the
+list/grid pair at its right. The library's name is on the rail, with the
+library's menu behind it; **New**, the sync's state and the trash are on
+the rail too, so the column has no footer. Under the tree are only the
+lines that say the notes are being read and the sync is running.
 
 The folders you have open stay open: they are kept with the library's open
 notes on this device, so a restart or a switch of library finds the tree as
@@ -397,10 +398,9 @@ While it is on:
   What does not apply to what is marked (nothing to pin among folders, no file
   to duplicate) is grey where it stands, not left out. The **+** button leaves
   while the selection is on. On a tablet, or a window wide enough for the
-  tree beside the note, there is no bottom navigation: the header and the
-  bar lie over the tree's own header and over its footer (*New*, sync, trash,
-  sort), at their heights, and a window with no header of its own — a
-  desktop's — has the bar carry the close button and the count as well. In
+  tree beside the note, there is no bottom navigation: the header lies over
+  the column's own header and the bar stands at the column's foot, taking its
+  height from the list above it. In
   every layout the list does not move under a thumb as the selection starts
   or ends.
 - An action that is carried out ends the selection — a conversion ends it as
@@ -506,8 +506,8 @@ Changing the setting moves all of them at once.
 
 What does not ask the rule, because it already says where:
 
-- The Notes view's own **New** — the Notes FAB on a phone, the tree
-  footer's menu on the desktop, the rail's **New** on a tablet: what it
+- The Notes view's own **New** — the Notes FAB on a phone, the rail's
+  **New** on a desktop and on a tablet: what it
   makes (a note, a folder, a voice note, slides, flashcards, a kanban
   board, a note from a template) goes in the **library root**, whatever
   note is open or selected in the tree.

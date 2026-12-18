@@ -15,7 +15,7 @@ import 'package:niman/src/ui/note_tab_bar.dart';
 import 'package:niman/src/ui/note_top_bar.dart';
 import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/note_view_chrome.dart';
-import 'package:niman/src/ui/shell_navigation.dart';
+import 'package:niman/src/ui/rail/shell_rail.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/window_controller.dart';
 

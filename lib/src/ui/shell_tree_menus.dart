@@ -16,9 +16,9 @@ import 'package:niman/src/ui/capture/capture_flow.dart';
 import 'package:niman/src/ui/convert/convert_flow.dart';
 import 'package:niman/src/ui/create_kinds.dart';
 import 'package:niman/src/ui/journal/journal_flow.dart';
+import 'package:niman/src/ui/new_shell_items.dart';
 import 'package:niman/src/ui/shell_row_actions.dart';
 import 'package:niman/src/ui/shell_row_menu.dart';
-import 'package:niman/src/ui/shell_tree_footer.dart';
 
 /// The menus over the Files pane, run through the shell's row actions.
 final class ShellTreeMenus {

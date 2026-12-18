@@ -598,10 +598,10 @@ thumb-sized rows and the long-press sheet. The choice follows the
 platform's own density (compact on a desktop), not the window's width,
 so a tablet in landscape keeps the touch sizes. That holds for the wide
 layout's own chrome too (#849): on a tablet the rail's destinations, the open
-notes' tab row and its buttons, the tree footer's buttons and the grab
-strip of the dividers between the panels are at least 48 px, where a
-mouse has them smaller (the rail's at 38, the divider's strip at 8). In the
-narrowest tree the footer's buttons scroll rather than shrink.
+notes' tab row and its buttons, the notes column's header buttons and the
+grab strip of the dividers between the panels are at least 48 px, where a
+mouse has them smaller (the rail's items at 76 by 48, the divider's strip
+at 8).
 
 ## The folder grid
 
@@ -622,11 +622,12 @@ ships on every platform; the shape adapts to the surface. On an Android or
 iOS phone the bars take the places of the Notes app bar and of the bottom
 navigation, at their heights, and the **+** button leaves. On a tablet, and on
 any window wide enough for the tree beside the note, there is no bottom
-navigation: the header and the action bar lie over the tree's header and
-footer, so the rows keep their places. A desktop starts it from the row's
-right-click menu — **Select**, first — beside its own marking by `Shift`+click,
-`Space` and the arrows, and a touch screen on a desktop uses the same entry;
-there the bar carries the count too, the desktop's tree having no header.
+navigation: the header lies over the column's header, and the action bar
+stands at the column's foot, under the lines about indexing and sync; it takes
+its height from the list above it, so the rows keep their places. A desktop
+starts it from the row's right-click menu — **Select**, first — beside its own
+marking by `Shift`+click, `Space` and the arrows, and a touch screen on a
+desktop uses the same entry.
 
 - **Android:** the system's Back, and the gesture that stands for it, leave
   the selection before they do anything else.
@@ -669,22 +670,27 @@ it: nothing under the status bar, the gesture bar or a camera cutout;
 the system Back stepping inside the app (below); and the command palette
 by two fingers, there being no key for it.
 
-Its rail is a tablet's (#1266, the [mockups](../design/tablet/README.md)):
-each destination shows its **name under its icon**, there being no hover
-to read a tooltip by; the **library** sits at the rail's top, its initial
-on the accent, with **New** under it — the tree footer's create menu,
-where a thumb on the left edge finds it — and Settings at the foot. With
-the keyboard up, or wherever the rail is too short for them, the names
-go and the icons stay, the rail keeping its width so the note beside it
-does not move; what still does not fit scrolls, so Settings and the
-library stay within reach. A desktop's rail is icons only, their names
-in the tooltips.
+Its rail is the desktop's rail at a thumb's size (#1266, the
+[mockups](../design/tablet/README.md)): one rail on every wide window, the
+**library** at its top, **New** under it, the places, and the **trash** and
+Settings at the foot. Each item shows its **name under its icon**, there
+being no hover to read a tooltip by; a tablet's library item is its initial
+on the accent. With the keyboard up, or wherever the rail is too short for
+the names, they go and the icons stay, the rail keeping its width so the
+note beside it does not move; what still does not fit scrolls, so the trash
+and Settings stay within reach. A desktop's rail is 80 px wide with the
+names under its icons; in a window too short for them it shows icons alone,
+42 px wide, their names in the tooltips, and the panels, the tabs and the
+title bar's toggle move with that width — nothing else on screen shifts. The
+**active** place is the one with the accent-tinted fill and the filled icon;
+**New** is filled with the accent.
 
 On a tablet held upright, or in landscape where the tree beside the note
 would leave the note less than 360 dp, the tree **lies over the note**
 instead (#1266):
 closed until the sidebar's toggle, **Notes**, **Search** or **Study**
-opens it from the rail's edge, a scrim over the rest. A tap outside it
+opens it from the rail's edge, a scrim over the rest; pressing the one that
+is already active opens or closes it. A tap outside it
 closes it, and so do a note opened from it and Back; the search in it
 keeps its query while it is closed. Turned back to landscape, the tree is
 beside the note again if it was there. Writing is the note and the
@@ -707,7 +713,12 @@ so a note is one click away while the list or the grid is up. On a tablet
 they are pages that want the width (#1266): the tree steps aside while one
 shows, the sidebar's toggle lays it over the page, and a note opened from
 it takes the pane back with the tree beside it again. Closing the
-tab (its ✕) leaves the notes. One of them on screen when a window grows
+tab (its ✕) leaves the notes.
+**Notes**, **Search** and **Study** also own the left column: pressing the
+one that is active shows or hides the column, as the sidebar's toggle does
+(`F9`), and pressing another place of the column while it is hidden shows it.
+Hiding the column mounts nothing again: the tree keeps its scroll, its open
+folders and the search its query, and the notes stay as they were. One of them on screen when a window grows
 from narrow to wide becomes that pinned tab. A phone keeps its
 one-screen-per-destination model, and the Search sidebar's tag tree is
 the two-level list there ([settings](settings.md#navigation)).
@@ -835,9 +846,10 @@ desktop: it starts with the **sidebar's toggle** and the **back** and
 note open or none, each a thumb's size, filled while its panel shows.
 The arrows are greyed at the ends of the history rather than hidden; a
 row too narrow for them and the tabs (a small tablet with the tree and
-the side panel open) leaves them out until there is room. A line over the
-tree names the **library** and the folder the selection is in, with the
-library switch beside it; on Linux and Windows the title bar says it.
+the side panel open) leaves them out until there is room. The library's
+name is on the rail's first item, on every wide window, and a line over
+the notes column names the place — **Notes** — with the sort control and the
+list/grid pair at its right; it stands as tall as the tab row beside it.
 The row at the top of each note — its ⋮, and on a tablet its **Edit |
 Read** pair in the place of the status row's eye — is a thumb's height
 there too (#1266).

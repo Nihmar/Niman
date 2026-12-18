@@ -1,16 +1,17 @@
-// #1134: on a window with no title bar of the app's own, a line over the
-// tree says which library it is and which folder the selection is in. It
-// is as tall as the panes' tab row, and the tree's footer meets the note's
-// status row, so the rules on either side line up.
+// A line over the notes column names the place and carries the view
+// pair and the sort control at its right — what is left of the footer the
+// column had, New, the sync and the trash being on the rail. It is as tall as
+// the panes' tab row beside it (#1134), so the rules under them line up.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
-import 'package:niman/src/ui/tree_header.dart';
+import 'package:niman/src/ui/note_tab_bar.dart';
+import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/tree_column_header.dart';
 import 'package:niman/src/ui/window_controller.dart';
-import 'package:path/path.dart' as p;
 
 import '../fakes/fake_library_session.dart';
 import '../fakes/fake_todo_source.dart';
@@ -49,63 +50,55 @@ void main() {
   }
 
   final header = find.byKey(const Key('tree-header'));
-  final folder = find.byKey(const Key('tree-header-folder'));
 
-  testWidgets('it names the library, and the folder of the selection', (
-    tester,
-  ) async {
+  testWidgets('it names the place, the tools at its right', (tester) async {
     await pumpShell(tester);
     expect(header, findsOne);
-    final library = tester.widget<Text>(
-      find.byKey(const Key('tree-header-library')),
+    expect(
+      tester.widget<Text>(find.byKey(const Key('tree-header-title'))).data,
+      AppStrings.tabFiles,
     );
-    expect(library.data, p.basename(controller.root!));
-    // The root says nothing more.
-    expect(folder, findsNothing);
-
-    await tester.tap(noteRow('Inbox'));
-    await settle(tester);
-    expect(tester.widget<Text>(folder).data, 'Inbox');
-
-    await tester.tap(noteRow('alpha.md'));
-    await settle(tester);
-    expect(folder, findsNothing);
+    final title = tester.getRect(find.byKey(const Key('tree-header-title')));
+    final view = tester.getRect(find.byKey(const Key('view-list-toggle')));
+    final sort = tester.getRect(find.byKey(const Key('toggle-sort')));
+    expect(view.left, greaterThanOrEqualTo(title.right));
+    expect(sort.left, greaterThanOrEqualTo(view.right));
+    expect(sort.right, lessThanOrEqualTo(tester.getRect(header).right));
+    // Nothing of the old footer is left at the foot.
+    expect(find.byKey(const Key('tree-footer')), findsNothing);
+    expect(find.byKey(const Key('new-item-menu')), findsNothing);
+    expect(find.byKey(const Key('open-trash')), findsNothing);
   });
 
-  testWidgets("its rule meets the tab row's, the footer the status row", (
-    tester,
-  ) async {
+  testWidgets("a title bar of the app's own keeps it", (tester) async {
+    await pumpShell(tester, ownBar: true);
+    expect(header, findsOne);
+    expect(tester.getSize(header).height, NoteTabBar.rowHeight(touch: false));
+  }, variant: desktopDensity);
+
+  testWidgets("its rule meets the tab row's", (tester) async {
     await pumpShell(tester);
     await tester.tap(noteRow('alpha.md'));
     await settle(tester);
     final row = find.byKey(const Key('pane-tab-row'));
     expect(tester.getRect(header).bottom, tester.getRect(row).bottom);
-    expect(
-      tester.getRect(find.byKey(const Key('tree-footer'))).top,
-      tester.getRect(find.byKey(const Key('status-row'))).top,
-    );
   }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
-  testWidgets("a title bar of the app's own says it instead", (tester) async {
-    await pumpShell(tester, ownBar: true);
-    expect(header, findsNothing);
-  });
-
-  testWidgets('a large text scale cuts the folder line, not the row', (
-    tester,
-  ) async {
+  testWidgets('a large text scale cuts the title, not the row', (tester) async {
     await tester.pumpWidget(
-      MaterialApp(
+      const MaterialApp(
         home: MediaQuery(
-          data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+          data: MediaQueryData(textScaler: TextScaler.linear(2)),
           child: Material(
             child: Column(
               children: [
-                TreeHeader(
-                  library: 'Notes',
-                  folder: 'projects/2026',
-                  height: 56,
-                  onSwitchLibrary: () {},
+                SizedBox(
+                  width: 160,
+                  child: TreeColumnHeader(
+                    title: 'A place with a long name',
+                    height: 56,
+                    tools: SizedBox(width: 96, height: 40),
+                  ),
                 ),
               ],
             ),

@@ -145,14 +145,15 @@ void main() {
     expect(gridFolder(tester), '');
   });
 
-  testWidgets('the footer drops the New label in a narrow pane', (
+  testWidgets("a narrow column keeps the header's pair and sort control", (
     tester,
   ) async {
     await session.setTreeWidth(200);
     await openShell(tester);
 
-    expect(find.byKey(const Key('new-item-menu')), findsOne);
-    expect(find.text('New'), findsNothing);
+    expect(find.byKey(const Key('view-list-toggle')), findsOne);
+    expect(find.byKey(const Key('toggle-sort')), findsOne);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('F2 renames a tile in place, as a tree row', (tester) async {

@@ -175,7 +175,7 @@ void main() {
     expect((await controller.ops!.trashItems()).length, 1);
 
     // Restore it from the trash screen.
-    await tapTreeFooterAction(tester, find.byKey(const Key('open-trash')));
+    await tapTreeFooterAction(tester, find.byKey(const Key('rail-trash')));
     await settle(tester);
     expect(
       find.descendant(
@@ -211,7 +211,7 @@ void main() {
     await settle(tester);
     expect(noteRow('Sacrifice.md', offstage: true), findsNothing);
 
-    await tapTreeFooterAction(tester, find.byKey(const Key('open-trash')));
+    await tapTreeFooterAction(tester, find.byKey(const Key('rail-trash')));
     await settle(tester);
     await tester.tap(find.byTooltip('Delete permanently'));
     await tester.pump();
@@ -227,7 +227,10 @@ void main() {
 
     // Switch the trash toggle off in settings, a window on a wide one
     // (#202), where the Trash area shows beside the list rather than
-    // over it (#172): nothing to go back from.
+    // over it (#172): nothing to go back from. The rail of this short window
+    // scrolls: Settings is brought into view first.
+    await tester.ensureVisible(find.byKey(const Key('rail-settings')));
+    await tester.pump();
     await tester.tap(find.byKey(const Key('rail-settings')));
     await settle(tester);
     final trashArea = find.byKey(const Key('settings-area-trash-history'));
@@ -427,7 +430,7 @@ void main() {
     await tester.tap(find.byKey(const Key('menu-delete')));
     await settle(tester);
 
-    await tapTreeFooterAction(tester, find.byKey(const Key('open-trash')));
+    await tapTreeFooterAction(tester, find.byKey(const Key('rail-trash')));
     await settle(tester);
     await tester.tap(find.byTooltip('Empty trash'));
     await tester.pump();

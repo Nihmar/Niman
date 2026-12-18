@@ -390,7 +390,7 @@ void main() {
 
   testWidgets('the wide create menu offers New flashcards', (tester) async {
     await openDeck(tester);
-    await tester.tap(find.byKey(const Key('new-item-menu')));
+    await tester.tap(find.byKey(const Key('rail-new')));
     await settle(tester);
     expect(find.byKey(const Key('new-flashcards-action')), findsOneWidget);
     await tester.tap(find.byKey(const Key('new-flashcards-action')));

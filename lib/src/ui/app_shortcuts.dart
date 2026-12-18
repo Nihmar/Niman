@@ -428,10 +428,9 @@ nimanAppShortcuts = List<AppShortcut>.unmodifiable(const <AppShortcut>[
     AppCommand.journalNext,
     SingleActivator(LogicalKeyboardKey.pageDown, control: true, shift: true),
   ),
-  AppShortcut(
-    AppCommand.toggleSidebar,
-    SingleActivator(LogicalKeyboardKey.keyB, control: true),
-  ),
+  // F9, which no editor takes: Ctrl+B is the editor's bold. The old key
+  // still answers where the editor does not take it, see [_alsoShipped].
+  AppShortcut(AppCommand.toggleSidebar, SingleActivator(LogicalKeyboardKey.f9)),
   AppShortcut(
     AppCommand.revealInTree,
     SingleActivator(LogicalKeyboardKey.keyR, control: true, shift: true),
@@ -796,6 +795,9 @@ String keyName(LogicalKeyboardKey key) {
 /// own key on Italian and German keyboards, Shift and `=` on a US one —
 /// and the numpad's `+` and `-`.
 const Map<AppCommand, List<SingleActivator>> _alsoShipped = {
+  AppCommand.toggleSidebar: [
+    SingleActivator(LogicalKeyboardKey.keyB, control: true),
+  ],
   AppCommand.zoomIn: [
     SingleActivator(LogicalKeyboardKey.add, control: true),
     SingleActivator(LogicalKeyboardKey.equal, control: true, shift: true),
@@ -830,12 +832,16 @@ Map<ShortcutActivator, VoidCallback> appShortcutBindings(
   // them (#159).
   for (final shortcut in map.shortcuts) {
     final handler = handlers[shortcut.command];
-    if (handler == null) continue;
-    bindings[shortcut.activation] = handler;
-    if (map.isChanged(shortcut.command)) continue;
+    if (handler != null) bindings[shortcut.activation] = handler;
+  }
+  // The other keys a command ships with come second, and give way to a key
+  // any command is bound to: the user's own choice of one of them wins.
+  for (final shortcut in map.shortcuts) {
+    final handler = handlers[shortcut.command];
+    if (handler == null || map.isChanged(shortcut.command)) continue;
     for (final keys
         in _alsoShipped[shortcut.command] ?? const <SingleActivator>[]) {
-      bindings[hostKeys(keys)] = handler;
+      bindings.putIfAbsent(hostKeys(keys), () => handler);
     }
   }
   return bindings;

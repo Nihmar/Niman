@@ -11,6 +11,8 @@ import 'package:niman/src/ui/dock/dock_handle_reach.dart';
 import 'package:niman/src/ui/dock/dock_overlay.dart';
 import 'package:niman/src/ui/dock/dock_toggles.dart';
 import 'package:niman/src/ui/format_panel_presence.dart';
+import 'package:niman/src/ui/hidden_slot.dart';
+import 'package:niman/src/ui/indexing_notice.dart';
 import 'package:niman/src/ui/island.dart';
 import 'package:niman/src/ui/note_tab_bar.dart';
 import 'package:niman/src/ui/pointer_density.dart';
@@ -25,10 +27,12 @@ import 'package:niman/src/ui/shell_navigation_state.dart';
 import 'package:niman/src/ui/shell_study.dart';
 import 'package:niman/src/ui/shell_tab_rows.dart';
 import 'package:niman/src/ui/soft_keyboard_watch.dart';
+import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/sync/sync_status.dart';
 import 'package:niman/src/ui/tour/tour_steps.dart';
 import 'package:niman/src/ui/tour/tour_targets.dart';
-import 'package:niman/src/ui/tree_header.dart';
+import 'package:niman/src/ui/tree_column.dart';
+import 'package:niman/src/ui/tree_column_header.dart';
 import 'package:niman/src/ui/tree_overlay.dart';
 import 'package:niman/src/ui/tree_shape.dart';
 
@@ -46,10 +50,7 @@ final class ShellWideBody {
     required this.tree,
     required this.dockWidth,
     required this.customTitleBar,
-    required this.libraryName,
-    required this.treeFolder,
-    required this.onSwitchLibrary,
-    required this.treeFooter,
+    required this.treeTools,
     required this.nav,
     required this.sidebarShowsSearch,
     required this.sidebarShowsStudy,
@@ -86,17 +87,9 @@ final class ShellWideBody {
   /// Whether the window has a title bar of the app's own.
   final bool Function() customTitleBar;
 
-  /// The library's name, over the tree without a title bar (#1134).
-  final String Function() libraryName;
-
-  /// The folder the tree is on.
-  final String Function() treeFolder;
-
-  /// The tree header's switch of library.
-  final VoidCallback onSwitchLibrary;
-
-  /// The tree's controls at the base of its column (T-PP-22).
-  final Widget Function(LibrarySession controller) treeFooter;
+  /// The notes column's tools, at the right of its header: the list/grid
+  /// pair and the sort control.
+  final Widget Function() treeTools;
 
   /// The tabs visited: the search and the decks are built on their first.
   final ShellNavigationState nav;
@@ -138,7 +131,7 @@ final class ShellWideBody {
   /// The wide-layout body: the tree pane and the split detail pane, in
   /// [context], the shell's.
   ///
-  /// The tree keeps its own controls at the base (T-PP-22), and an open
+  /// The tree's column has a header with its tools, and an open
   /// note gets a header inside the detail pane carrying its name and the
   /// note controls the window app bar used to hold. Hiding the tree (the
   /// title bar's toggle) gives its width to the detail pane.
@@ -239,7 +232,8 @@ final class ShellWideBody {
     required bool touch,
     required ({TreeShape shape, bool shown, VoidCallback close}) tree,
   }) {
-    final beside = tree.shape == TreeShape.beside && tree.shown;
+    final docked = tree.shape == TreeShape.beside;
+    final beside = docked && tree.shown;
     return Padding(
       padding: EdgeInsets.fromLTRB(
         zen ? 0 : Island.gap,
@@ -257,6 +251,7 @@ final class ShellWideBody {
             context,
             controller,
             zen: zen,
+            treeDocked: docked,
             treeBeside: beside,
             dockHandleReach: dock.shown && !zen && touch
                 ? ResizeDivider.touchOverhang
@@ -305,32 +300,23 @@ final class ShellWideBody {
           children: [
             Offstage(
               offstage: showsSearch || showsStudy,
-              child: Column(
-                children: [
-                  // Without a title bar of the app's own, nothing
-                  // else says which library this is (#1134).
-                  if (!customTitleBar()) ...[
-                    files.selecting.overHeader(
-                      TreeHeader(
-                        library: libraryName(),
-                        folder: treeFolder(),
-                        height: headerHeight,
-                        onSwitchLibrary: onSwitchLibrary,
-                      ),
-                      height: headerHeight,
-                    ),
-                    const Divider(height: 1),
+              child: TreeColumn(
+                selection: files.selecting,
+                headerHeight: headerHeight,
+                header: TreeColumnHeader(
+                  title: AppStrings.tabFiles,
+                  height: headerHeight,
+                  tools: treeTools(),
+                ),
+                pane: files.build(context, controller),
+                foot: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IndexingFooterLine(controller: controller),
+                    if (controller.sync case final sync?)
+                      SyncProgressStrip(sync: sync),
                   ],
-                  Expanded(child: files.build(context, controller)),
-                  if (controller.sync case final sync?)
-                    SyncProgressStrip(sync: sync),
-                  // The selection's bar covers the footer (#1549), carrying
-                  // the count too where no header does.
-                  files.selecting.overFooter(
-                    treeFooter(controller),
-                    withCount: customTitleBar(),
-                  ),
-                ],
+                ),
               ),
             ),
             // Built on the first visit, as its slot was: the
@@ -359,6 +345,7 @@ final class ShellWideBody {
     BuildContext context,
     LibrarySession controller, {
     required bool zen,
+    required bool treeDocked,
     required bool treeBeside,
     required double dockHandleReach,
   }) {
@@ -366,12 +353,21 @@ final class ShellWideBody {
     final held = zen ? null : dock.column.held;
     return Row(
       children: [
-        if (treeBeside && !zen) ...[
+        // The docked tree stays mounted while the column is hidden:
+        // its scroll, its open folders and the search's query are there when
+        // it comes back, and nothing else moves but the width it gives up.
+        if (treeDocked && !zen) ...[
           SizedBox(
-            width: settings().treeWidth,
-            child: _treeIsland(context, controller),
+            width: treeBeside ? settings().treeWidth : 0,
+            child: TickerMode(
+              enabled: treeBeside,
+              child: HiddenSlot(
+                hidden: !treeBeside,
+                child: _treeIsland(context, controller),
+              ),
+            ),
           ),
-          const SizedBox(width: ResizeDivider.width),
+          SizedBox(width: treeBeside ? ResizeDivider.width : 0),
         ],
         Expanded(
           // Keyed: the tree and the dock come and go on either side of

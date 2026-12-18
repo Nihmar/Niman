@@ -1,11 +1,16 @@
-// The tree footer's two menus with a pointer (#747, #785): the dense menu
-// padding the tree's row menu has, a sort button with a name, and the
-// sort order's check said to a screen reader.
+// The create menu on the rail and the sort menu on the column's header, with
+// a pointer (#747, #785): the dense menu padding the tree's row menu has, a
+// sort button with a name, and the sort order's check said to a screen
+// reader.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
+import 'package:niman/src/ui/new_shell_items.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
-import 'package:niman/src/ui/shell_tree_footer.dart';
+import 'package:niman/src/ui/rail/rail_actions.dart';
+import 'package:niman/src/ui/rail/shell_rail.dart';
+import 'package:niman/src/ui/shell_navigation.dart';
+import 'package:niman/src/ui/tree_sort_toggle.dart';
 
 import '../fakes/fake_library_session.dart';
 
@@ -29,20 +34,27 @@ void main() {
           ThemeData(visualDensity: VisualDensity.compact),
         ),
         home: Scaffold(
-          body: Align(
-            alignment: Alignment.bottomLeft,
-            child: SizedBox(
-              width: 320,
-              child: TreeFooterBar(
-                controller: session,
-                onNewItem: (_) {},
-                syncButton: const SizedBox.shrink(),
-                sortToggle: TreeSortToggle(
-                  sort: TreeSort.nameAsc,
-                  onSort: (_) {},
+          body: Row(
+            children: [
+              ShellRail(
+                destinations: shellDestinations(),
+                current: ShellTab.files,
+                onDestinationSelected: (_) {},
+                actions: RailActions(
+                  newItems: (context) => newShellItemEntries(
+                    context,
+                    session.librarySettings.features.value,
+                  ),
+                  onNewItem: (_) {},
+                  onOpenTrash: () {},
+                  onLibraryMenu: (_) {},
                 ),
               ),
-            ),
+              Align(
+                alignment: Alignment.topLeft,
+                child: TreeSortToggle(sort: TreeSort.nameAsc, onSort: (_) {}),
+              ),
+            ],
           ),
         ),
       ),
@@ -60,13 +72,13 @@ void main() {
   testWidgets('both menus keep the dense 4 px padding', (tester) async {
     await pump(tester);
 
-    await tester.tap(find.byKey(const Key('new-item-menu')));
+    await tester.tap(find.byKey(const Key('rail-new')));
     await tester.pumpAndSettle();
     expect(
       topPadding(tester, find.byKey(const Key('journal-today-action'))),
       pointerDenseMenuPadding.top,
     );
-    await tester.tapAt(const Offset(780, 20));
+    await tester.tapAt(const Offset(780, 880));
     await tester.pumpAndSettle();
 
     await tester.tap(find.byKey(const Key('toggle-sort')));

@@ -14,7 +14,6 @@ import 'package:niman/src/ui/hidden_slot.dart';
 import 'package:niman/src/ui/island.dart';
 import 'package:niman/src/ui/marquee_text.dart';
 import 'package:niman/src/ui/resize_divider.dart';
-import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/window_controller.dart';
 
 import '../fakes/fake_library_session.dart';
@@ -64,6 +63,10 @@ void main() {
   const size = Size(1400, 900);
   const gap = Island.gap;
 
+  /// Where the panels start: past the rail and the base's gap.
+  double panelStart(WidgetTester tester) =>
+      tester.getSize(find.byKey(const Key('shell-rail'))).width + gap;
+
   /// The clip [island] puts around what it holds.
   ClipRRect clipOf(WidgetTester tester, Finder island) => tester.widget(
     find.descendant(of: island, matching: find.byType(ClipRRect)).first,
@@ -83,7 +86,7 @@ void main() {
       expect(rect.top, bar.bottom);
       expect(rect.bottom, size.height - gap);
     }
-    expect(treeRect.left, ShellRail.panelStart);
+    expect(treeRect.left, panelStart(tester));
     expect(dockRect.right, size.width - gap);
     // The rail's buttons stand off the tree by the islands' gap, the same
     // they keep from the window's left edge: the glyph sits in the middle
@@ -224,7 +227,7 @@ void main() {
     await settle(tester);
     expect(tree, findsNothing);
     final noTree = tester.getRect(panes);
-    expect(noTree.left, ShellRail.panelStart);
+    expect(noTree.left, panelStart(tester));
     expect(noTree.top, before.top);
     expect(noTree.right, before.right);
     expect(noTree.bottom, before.bottom);

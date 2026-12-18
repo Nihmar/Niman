@@ -17,7 +17,7 @@ the open **Library** (features, folders, journal, study, catalogs, navigation, s
 transcription, reminders), and **Maintenance** (re-index, rebuild the index, import a Notion
 export or a folder, import or export the calendar's events as `.ics` (see [journal](journal.md#import-and-export-ics)), convert a book or a saved web page picked there (**Convert a book…**, **Convert a web page…**), switch
 or close the library; in the settings window only the two library rows,
-switch and close, are left out, since the rail's library window switches
+switch and close, are left out, since the rail's library menu switches
 and closes).
 Rebuilding deletes the library's index file and reads every note into a
 fresh one — the repair for an index a full disk or an interrupted update
@@ -86,7 +86,8 @@ open notes and the right panel stay — and Home, Todo and the Journal are **con
 destinations**, opening as a tab in the focused pane with the tree still
 beside them ([platforms](platforms.md#destinations)). Settings cannot be
 hidden (it shows a lock), but it can be moved; the rail keeps it at its
-foot with the library switcher either way. At least one destination
+foot, under the trash, either way, and the library, **New** and the trash
+are on the rail whatever the list says. At least one destination
 besides Settings stays shown: its switch is off-limits while it is the
 last one. The bar or the rail under or
 beside the list is a preview of the result.
@@ -145,7 +146,7 @@ sync) in `.niman/settings.json`.
 | `exportFolder` | `system` | Where an export's save dialog opens (**Settings → Folders and paths → Export folder**, #1286): `system` (wherever the system opens it) or `library` (this library's folder); see [export](export.md#where-it-lands) for what each platform's dialog takes |
 | `linkUpdate` | `automatic` | What a rename or a move does to the links other notes hold to what moved (**Settings → Editor → Update links after rename or move**): `automatic` rewrites them, `ask` asks once per move how many notes would change and rewrites on a yes, `never` leaves them as written. History, reading positions, settings and the Home follow the move whichever it is (see [links](links.md)) |
 | `weekStart` | `system` | The day every calendar starts the week on (**Settings → Appearance → First day of the week**): `system` — the system's region's first day, not the app language's (on Linux `LC_ALL`, `LC_TIME`, `LANG`; on Windows the region settings' first day) — or `monday`, `saturday`, `sunday`, the same on every device of the library |
-| `newItemLocation` | `openNoteFolder` | Where new notes and folders go (**Settings → Editor → New notes and folders go to**): `libraryRoot`, or `openNoteFolder` — the folder of the note open at the time, the library root while none is open. One rule for a new note, a new folder, new slides, a voice note, the quick note's *create*, a note from a template, the note a dead link creates and a shared text file imported as a note; the Notes view's own *New* (the Notes FAB, the tree footer's menu: always the library root), the tree's *Create … here*, a link that names a path, the journal's folder, list notes (`listNoteFolder`) and web captures (`captureFolder`) do not ask it (see [organization](organization.md#where-new-notes-and-folders-go)). It replaced `missingNoteLocation` (`currentFolder` reads as `openNoteFolder`), which is read when `newItemLocation` is absent and no longer written |
+| `newItemLocation` | `openNoteFolder` | Where new notes and folders go (**Settings → Editor → New notes and folders go to**): `libraryRoot`, or `openNoteFolder` — the folder of the note open at the time, the library root while none is open. One rule for a new note, a new folder, new slides, a voice note, the quick note's *create*, a note from a template, the note a dead link creates and a shared text file imported as a note; the Notes view's own *New* (the Notes FAB, the rail's **New**: always the library root), the tree's *Create … here*, a link that names a path, the journal's folder, list notes (`listNoteFolder`) and web captures (`captureFolder`) do not ask it (see [organization](organization.md#where-new-notes-and-folders-go)). It replaced `missingNoteLocation` (`currentFolder` reads as `openNoteFolder`), which is read when `newItemLocation` is absent and no longer written |
 | `indentWidth` | 2 | Spaces per indent (2–8, clamped) |
 | `newCardsPerDay` | 20 | New flashcards each deck shows per day (**Settings → Study → New cards per day**; 0 = none, up to 1000, clamped). **Reset all reviews** there makes every card of every deck new again; no note changes |
 | `suspendLeeches` | off | Whether a card marked a leech (graded Again eight times after being remembered) is also suspended (**Settings → Study → Suspend leeches**) |

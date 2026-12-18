@@ -1,5 +1,5 @@
 /// The Files pane's List | Grid switch (#727), split out of
-/// `shell_tree_footer.dart`: one class per file.
+/// `tree_sort_toggle.dart`: one class per file.
 library;
 
 import 'package:flutter/material.dart';

@@ -1,7 +1,8 @@
 // #1549: several rows of the files tree selected on a phone and a tablet — the
 // row menu's Select starts it, a tap marks, the bars take the places of the
-// app bar and the bottom navigation (the footer, on a tablet) at their
-// heights, Back leaves it, and its actions go through the desktop menu's.
+// app bar and the bottom navigation (the column's header and foot, on a
+// tablet) at their heights, Back leaves it, and its actions go through the
+// desktop menu's.
 import 'dart:async';
 
 import 'package:flutter/gestures.dart';
@@ -526,11 +527,11 @@ void main() {
   });
 
   group('on a tablet', () {
-    testWidgets("the header and the bar cover the pane's own, and no row "
-        'moves', (tester) async {
+    testWidgets("the header covers the pane's own, the bar stands at the foot, "
+        'and no row moves', (tester) async {
       await openShell(tester, _tablet);
       final header = tester.getRect(key('tree-header'));
-      final footer = tester.getRect(key('tree-footer'));
+      final island = tester.getRect(key('tree-island'));
       final first = tester.getTopLeft(noteRow('Zulu'));
       final tree = tester.getRect(noteTree());
       expect(key('selection-bar'), findsNothing);
@@ -538,9 +539,14 @@ void main() {
       await startOn(tester, 'alpha.md');
 
       expect(tester.getRect(key('selection-header')), header);
-      expect(tester.getRect(key('selection-bar')), footer);
+      final bar = tester.getRect(key('selection-bar'));
+      expect(bar.bottom, island.bottom, reason: 'the foot of the column');
+      expect(bar.width, island.width);
       expect(tester.getTopLeft(noteRow('Zulu')), first);
-      expect(tester.getRect(noteTree()), tree);
+      // The pane gives the bar its height from its bottom edge: nothing
+      // above moves.
+      expect(tester.getTopLeft(noteTree()), tree.topLeft);
+      expect(tester.getRect(noteTree()).bottom, bar.top);
       expect(find.text('Selected: 1'), findsOne);
       // The bar holds the actions only: the header has the count.
       expect(
@@ -620,36 +626,41 @@ void main() {
   group('on a desktop', () {
     final linux = TargetPlatformVariant.only(TargetPlatform.linux);
 
-    testWidgets('the right-click menu starts it, the bar carries the count', (
-      tester,
-    ) async {
-      await openShell(tester, const Size(1400, 900), ownBar: true);
-      final footer = tester.getRect(key('tree-footer'));
-      final first = tester.getTopLeft(noteRow('Zulu'));
+    testWidgets(
+      'the right-click menu starts it, the header carries the count',
+      (tester) async {
+        await openShell(tester, const Size(1400, 900), ownBar: true);
+        final header = tester.getRect(key('tree-header'));
+        final island = tester.getRect(key('tree-island'));
+        final first = tester.getTopLeft(noteRow('Zulu'));
 
-      await tester.tap(noteRow('alpha.md'), buttons: kSecondaryButton);
-      await settle(tester);
-      await tester.tap(key('menu-select'));
-      await settle(tester);
+        await tester.tap(noteRow('alpha.md'), buttons: kSecondaryButton);
+        await settle(tester);
+        await tester.tap(key('menu-select'));
+        await settle(tester);
 
-      expect(find.text('Selected: 1'), findsOne);
-      expect(tester.getRect(key('selection-bar')), footer);
-      expect(
-        find.descendant(
-          of: key('selection-bar'),
-          matching: key('selection-count'),
-        ),
-        findsOne,
-      );
-      expect(tester.getTopLeft(noteRow('Zulu')), first);
-      // A click marks, as a tap does.
-      await tapRow(tester, 'bravo.md');
-      expect(find.text('Selected: 2'), findsOne);
+        expect(find.text('Selected: 1'), findsOne);
+        expect(tester.getRect(key('selection-header')), header);
+        expect(tester.getRect(key('selection-bar')).bottom, island.bottom);
+        // The header has the count, the bar the actions.
+        expect(
+          find.descendant(
+            of: key('selection-header'),
+            matching: key('selection-count'),
+          ),
+          findsOne,
+        );
+        expect(tester.getTopLeft(noteRow('Zulu')), first);
+        // A click marks, as a tap does.
+        await tapRow(tester, 'bravo.md');
+        expect(find.text('Selected: 2'), findsOne);
 
-      await tester.tap(key('selection-close'));
-      await settle(tester);
-      expect(key('selection-bar'), findsNothing);
-    }, variant: linux);
+        await tester.tap(key('selection-close'));
+        await settle(tester);
+        expect(key('selection-bar'), findsNothing);
+      },
+      variant: linux,
+    );
     testWidgets('a mark under a folder folded stays in the selection and goes '
         "in the desktop's own marks (#979)", (tester) async {
       await openShell(tester, const Size(1400, 900), ownBar: true);

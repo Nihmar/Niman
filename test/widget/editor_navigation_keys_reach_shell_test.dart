@@ -1,6 +1,7 @@
 // The keys that go through a note and fold it (#1395, #1396) bound above the
 // note, as the shell binds them: the source editor must let them through, and
-// the handle the shell calls must do the work in the note.
+// the handle the shell calls must do the work in the note. F9, the sidebar's
+// key, is one of them; Ctrl+B, the editor's bold, is not.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -34,6 +35,7 @@ void main() {
     asked = [];
     NoteViewHandle note() => key.currentState! as NoteViewHandle;
     final handlers = <AppCommand, VoidCallback>{
+      AppCommand.toggleSidebar: () => asked.add('sidebar'),
       AppCommand.nextHeading: () => note().stepHeading(1),
       AppCommand.previousHeading: () => note().stepHeading(-1),
       // The palette's two modes are the shell's: here they say they ran.
@@ -134,6 +136,17 @@ void main() {
       shift: true,
     );
     expect(state.isFolded(6), isFalse);
+    await tester.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('F9 reaches the sidebar from the editor, Ctrl+B stays bold', (
+    tester,
+  ) async {
+    await pumpNote(tester);
+    await chord(tester, LogicalKeyboardKey.f9);
+    expect(asked, ['sidebar']);
+    await chord(tester, LogicalKeyboardKey.keyB, control: true);
+    expect(asked, ['sidebar'], reason: 'the editor took Ctrl+B for bold');
     await tester.pump(const Duration(seconds: 1));
   });
 }

@@ -11,6 +11,7 @@ import 'package:niman/src/search/task_events.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/todo/reminders.dart';
 import 'package:niman/src/transcription/transcription_models.dart';
+import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/capture/capture_flow.dart';
 import 'package:niman/src/ui/home/action_runner.dart';
 import 'package:niman/src/ui/home/home_host.dart';
@@ -30,6 +31,7 @@ import 'package:niman/src/ui/shelf/shelf_view.dart';
 import 'package:niman/src/ui/shell_fab.dart';
 import 'package:niman/src/ui/shell_files_pane.dart';
 import 'package:niman/src/ui/shell_journal_ui.dart';
+import 'package:niman/src/ui/shell_library_menu.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/shell_navigation_state.dart';
 import 'package:niman/src/ui/shell_phone_chrome.dart';
@@ -42,20 +44,20 @@ import 'package:niman/src/ui/shell_sync_actions.dart';
 import 'package:niman/src/ui/shell_tab_switch.dart';
 import 'package:niman/src/ui/shell_tasks.dart';
 import 'package:niman/src/ui/shell_template_flow.dart';
-import 'package:niman/src/ui/shell_tree_footer.dart';
 import 'package:niman/src/ui/shell_tree_menus.dart';
 import 'package:niman/src/ui/shell_windows.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
 import 'package:niman/src/ui/todo_tab.dart';
-import 'package:niman/src/ui/tour/tour_steps.dart';
-import 'package:niman/src/ui/tour/tour_targets.dart';
+import 'package:niman/src/ui/trash.dart';
+import 'package:niman/src/ui/tree_sort_toggle.dart';
 import 'package:niman/src/ui/tree_view_toggle.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/workspace/workspace.dart';
 
 /// The tabs' bodies (#1256): Files, Todo, Search, the quick note's
 /// chooser, Home, Study, the Shelf and Settings, each made on its first
-/// visit and kept; the tree's footer; and what Home and Search ask of the
+/// visit and kept; the library's menu and the column's tools; and what Home and
+/// Search ask of the
 /// shell — a search shown, a hit stepped, an event or a task opened,
 /// Settings opened where it points.
 final class ShellTabBodies {
@@ -93,6 +95,8 @@ final class ShellTabBodies {
     required this.revealInTree,
     required this.noteMenu,
     required this.setTreeView,
+    required this.commands,
+    required this.importFolder,
     required this.wide,
     required this.context,
     required this.update,
@@ -157,10 +161,10 @@ final class ShellTabBodies {
   /// Web pages captured as notes, a Home action's.
   final CaptureFlow captureFlow;
 
-  /// The tree footer's New menu.
+  /// The tree's menus: the rail's New runs its create flow.
   final ShellTreeMenus treeMenus;
 
-  /// The sync button in the tree's footer.
+  /// The sync's panel and run, which the library's menu opens.
   final ShellSyncActions syncActions;
 
   /// The floating Settings window.
@@ -213,6 +217,13 @@ final class ShellTabBodies {
 
   /// Switches the Files pane between the tree and the grid.
   final Future<void> Function(TreeView view) setTreeView;
+
+  /// The commands that can run here and now, which the library menu's
+  /// conversions are.
+  final Map<AppCommand, VoidCallback> Function() commands;
+
+  /// Picks a folder from outside the library and imports it.
+  final Future<void> Function(BuildContext context) importFolder;
 
   /// Whether the shell is the wide one.
   final bool Function() wide;
@@ -470,25 +481,34 @@ final class ShellTabBodies {
   /// Where the Settings tab opens next, once (#229).
   SettingsTarget? _settingsTarget;
 
-  /// The desktop tree's controls at the base of its column (T-PP-22):
-  /// creation, the trash and the sort order — the app-bar actions the
-  /// wide layout used to carry, where the tree is the thing they act on
-  /// (issue #100 moved the bar itself into [TreeFooterBar]).
-  Widget treeFooter(LibrarySession controller) {
-    return TourTarget(
-      id: TourTargets.create,
-      child: TreeFooterBar(
-        controller: controller,
-        onNewItem: (item) => treeMenus.newItemInFiles(context(), item),
-        syncButton: syncActions.button(context(), controller),
-        viewToggle: TreeViewToggle(
-          view: settings.editor.treeView,
-          onView: (view) => unawaited(setTreeView(view)),
-        ),
-        sortToggle: sortToggle(),
+  /// The library's menu on the wide rail, and what the rail's own items do
+  ///
+  late final ShellLibraryMenu libraryMenu = ShellLibraryMenu(
+    controller: controller,
+    unsaved: unsaved,
+    windows: windows,
+    syncActions: syncActions,
+    commands: commands,
+    importFolder: importFolder,
+    newItem: treeMenus.newItemInFiles,
+    openTrash: (session) => unawaited(openTrash(context(), session)),
+    context: context,
+    mounted: mounted,
+  );
+
+  /// The notes column's tools, at the right of its header: the list/grid
+  /// pair and the sort control — what is left of the footer the column had
+  /// (T-PP-22) now that the rail has New, the sync and the trash.
+  Widget treeTools() => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      TreeViewToggle(
+        view: settings.editor.treeView,
+        onView: (view) => unawaited(setTreeView(view)),
       ),
-    );
-  }
+      sortToggle(),
+    ],
+  );
 
   /// The tree's sort control (T-UI-03, #726): the mockup's `unfold_more`
   /// chevrons open the menu of orders, the icon saying the direction.

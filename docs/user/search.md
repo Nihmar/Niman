@@ -87,14 +87,14 @@ small, whatever the size of your notes. The text shown under a result is
 read from the note itself, when its row comes on screen.
 
 A library opened for the first time shows its tree at once and reads its
-notes behind it. While it does, the tree's footer counts the notes read
+notes behind it. While it does, a line at the tree's foot counts the notes read
 (*Indexing… 412 of 10000 notes*), and Search, Tags and a note's *Links to this
 note* say that what they list may be incomplete. The tree's titles and pins
 fill in as the notes are read.
 
 An update that changes what the index keeps — the weighted columns below were
 one — has the library read once more on its first start, the same way and with
-the same footer line; the library is usable meanwhile, and Search answers from
+the same line at the tree's foot; the library is usable meanwhile, and Search answers from
 what has been read.
 
 ## The search box
@@ -246,7 +246,7 @@ library is found by the forms of its English words.
 
 The forms are made when a note is read into the index, so a change of the
 spell-check dictionaries that changes the languages with forms has every note
-read again, in the background: the tree's footer counts them as it does for a
+read again, in the background: the line at the tree's foot counts them as it does for a
 first index, and Search keeps answering, with the forms of the notes read so
 far. Closed or interrupted, it goes on at the next start. Adding a language
 with no forms (Russian) changes nothing. A note of more than 8 MB is found by

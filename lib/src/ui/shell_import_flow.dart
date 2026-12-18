@@ -264,6 +264,10 @@ final class ShellImportFlow {
     return true;
   }
 
+  /// Asks for a folder outside the library and imports it (#1295): the
+  /// library menu's **Import a folder**.
+  Future<void> pickFolder(BuildContext context) => _folders.pickAndRun(context);
+
   /// A folder dropped on the window (#75). One of this library's own is
   /// shown in the tree; any other is offered for import — its Markdown
   /// copied and its web pages converted into a new folder here (#1295) —

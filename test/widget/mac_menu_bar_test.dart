@@ -67,12 +67,21 @@ void main() {
   }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
 
   testWidgets("a key the note needs first is not the menu's", (tester) async {
-    await tester.pumpWidget(host({AppCommand.toggleSidebar: () {}}));
+    await tester.pumpWidget(
+      host({AppCommand.toggleSidebar: () {}, AppCommand.moveLineUp: () {}}),
+    );
 
-    // ⌘B is bold in the note: the sidebar keeps its key, the menu shows none.
+    // Alt+Up moves the line in the note: the command keeps its key, the menu
+    // shows none. The sidebar's F9 is no key the note takes, and the
+    // menu shows it.
+    final line = itemLabelled(appMenuLabel(AppCommand.moveLineUp));
+    expect(line['shortcutTrigger'], isNull);
+    expect(line['shortcutCharacter'], isNull);
     final sidebar = itemLabelled(appMenuLabel(AppCommand.toggleSidebar));
-    expect(sidebar['shortcutTrigger'], isNull);
-    expect(sidebar['shortcutCharacter'], isNull);
+    expect(
+      sidebar['shortcutCharacter'] ?? sidebar['shortcutTrigger'],
+      isNotNull,
+    );
   }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
 
   testWidgets('the menus go to the system again only when they change', (

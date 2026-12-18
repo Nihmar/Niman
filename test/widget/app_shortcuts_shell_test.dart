@@ -8,6 +8,7 @@ import 'package:niman/src/app.dart';
 import 'package:niman/src/core/shortcuts.dart';
 import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/library/library_state.dart';
+import 'package:niman/src/ui/rail/shell_rail.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 
 import '../fakes/fake_library_session.dart';

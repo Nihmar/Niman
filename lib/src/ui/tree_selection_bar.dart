@@ -15,7 +15,7 @@ enum TreeSelectionBarShape {
   /// The phone's: the navigation bar's height, an icon over a label.
   phone,
 
-  /// The wide layout's, over the tree footer: icons, the footer's height.
+  /// The wide layout's, at the foot of the notes column: icons.
   wide,
 }
 
@@ -205,7 +205,7 @@ final class _TreeSelectionBarState extends State<TreeSelectionBar> {
   Widget _wide(BuildContext context, List<MarkedEntry> entries) {
     final theme = Theme.of(context);
     final touch = thumbDense(theme);
-    // The tree footer's own height: it is covered, not pushed.
+    // A thumb's 48 and the room around it, or a mouse's.
     final height = touch ? 54.0 : 44.0;
     return Material(
       key: const Key('selection-bar'),

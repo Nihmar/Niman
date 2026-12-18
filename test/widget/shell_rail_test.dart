@@ -4,8 +4,8 @@
 // opening a search result flips the rail back to Files with the note in
 // the detail pane. Sizes are explicit per test (wide = 1200x900).
 //
-// Since #170 the rail is 48 px and icons only, so the destinations are
-// found by key: their labels are tooltips, not text on screen.
+// The rail has the names under its icons where the window is tall
+// enough for them; the destinations are found by key all the same.
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -24,11 +24,14 @@ import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/note_tab_bar.dart';
 import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/quick_note_tab.dart';
+import 'package:niman/src/ui/rail/rail_metrics.dart';
+import 'package:niman/src/ui/rail/shell_rail.dart';
 import 'package:niman/src/ui/search_screen.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/switch_library_screen.dart';
 import 'package:niman/src/ui/todo_tab.dart';
+import 'package:niman/src/ui/tree.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/fake_library_session.dart';
@@ -61,8 +64,8 @@ void main() {
     await openLibrary(tester, filePicker);
   }
 
-  // The rail is icons only now (#170): the label is the tooltip, so the
-  // destinations are found by key rather than by text on screen.
+  // The destinations are found by key: the names are on screen, but a short
+  // window drops them.
   Finder railDest(String name) => find.byKey(Key('rail-$name'));
 
   ShellTab railIndex(WidgetTester tester) =>
@@ -78,25 +81,23 @@ void main() {
     for (final name in ['files', 'todo', 'search', 'quicknote', 'settings']) {
       expect(railDest(name), findsOne);
     }
-    // No labels on screen: the rail is 48 px of icons, and the names
-    // live in the tooltips.
+    // The names are under the icons, and the rail is 80 px wide.
     expect(
       find.descendant(
         of: find.byKey(const Key('shell-rail')),
         matching: find.text(AppStrings.tabFiles),
       ),
-      findsNothing,
+      findsOne,
     );
-    expect(
-      tester.getSize(find.byKey(const Key('shell-rail'))).width,
-      ShellRail.width,
-    );
-    // The library switcher sits at its foot, below the destinations.
-    expect(railDest('library'), findsOne);
-    expect(
-      tester.getCenter(railDest('library')).dy,
-      greaterThan(tester.getCenter(railDest('quicknote')).dy),
-    );
+    expect(tester.getSize(find.byKey(const Key('shell-rail'))).width, 80);
+    // From the top: the library, New, the places; at the foot the trash and
+    // Settings.
+    double top(String name) => tester.getTopLeft(railDest(name)).dy;
+    expect(top('library'), lessThan(top('new')));
+    expect(top('new'), lessThan(top('home')));
+    expect(top('home'), lessThan(top('quicknote')));
+    expect(top('quicknote'), lessThan(top('trash')));
+    expect(top('trash'), lessThan(top('settings')));
     // Files is selected and the tree is showing.
     expect(railIndex(tester), ShellTab.files);
     expect(find.text('No notes yet'), findsOne);
@@ -112,24 +113,29 @@ void main() {
     addTearDown(() => AppKeyMap.current.value = previous);
     await pumpWide(tester);
 
-    IconButton files() => tester.widget<IconButton>(railDest('files'));
-    expect(files().tooltip, contains('Ctrl+2'));
+    String files() => tester
+        .widget<Tooltip>(
+          find.ancestor(of: railDest('files'), matching: find.byType(Tooltip)),
+        )
+        .message!;
+    expect(files(), contains('Ctrl+2'));
 
     AppKeyMap.current.value = previous.withBinding(
       AppCommand.tabFiles,
       const SingleActivator(LogicalKeyboardKey.keyB, alt: true),
     );
     await tester.pump();
-    expect(files().tooltip, contains('Alt+B'));
+    expect(files(), contains('Alt+B'));
   }, variant: desktopDensity);
 
   // #203: a floating window, like Settings, and not a destination: the
-  // selection stays where it was.
-  testWidgets('wide: the rail foot opens the library window', (tester) async {
+  // selection stays where it was. The library's menu leads to it.
+  testWidgets('wide: the library menu opens the library window', (
+    tester,
+  ) async {
     await pumpWide(tester);
 
-    await tester.tap(railDest('library'));
-    await settle(tester);
+    await openLibraryWindow(tester);
     final window = find.byKey(const Key('library-window'));
     expect(window, findsOne);
     expect(find.byType(SwitchLibraryScreen), findsNothing);
@@ -151,8 +157,7 @@ void main() {
   testWidgets('wide: Close library from the library window goes back to '
       'the opening screen, window and all', (tester) async {
     await pumpWide(tester);
-    await tester.tap(railDest('library'));
-    await settle(tester);
+    await openLibraryWindow(tester);
     await tester.tap(find.byKey(const Key('library-window-close-library')));
     await settle(tester);
     expect(find.byType(ShellRail), findsNothing, reason: 'the library closed');
@@ -164,8 +169,7 @@ void main() {
     tester,
   ) async {
     await pumpWide(tester);
-    await tester.tap(railDest('library'));
-    await settle(tester);
+    await openLibraryWindow(tester);
     filePicker.directory = '/elsewhere';
     await tester.tap(find.byKey(const Key('library-window-create')));
     await settle(tester);
@@ -182,8 +186,7 @@ void main() {
   testWidgets('wide: a library opened from disk in the library window is '
       'switched to', (tester) async {
     await pumpWide(tester);
-    await tester.tap(railDest('library'));
-    await settle(tester);
+    await openLibraryWindow(tester);
     filePicker.directory = '/other';
     await tester.tap(find.byKey(const Key('library-window-open')));
     await settle(tester);
@@ -706,12 +709,12 @@ void main() {
     await tester.tap(railDest('search'));
     await settle(tester);
     expect(find.byType(SearchScreen), findsOne);
-    expect(find.byKey(const Key('tree-footer')), findsNothing);
+    expect(find.byKey(const Key('tree-header')), findsNothing);
 
     await tester.tap(railDest('files'));
     await settle(tester);
     expect(find.byType(SearchScreen).hitTestable(), findsNothing);
-    expect(find.byKey(const Key('tree-footer')), findsOne);
+    expect(find.byKey(const Key('tree-header')), findsOne);
   });
 
   // #712: F4/Shift+F4 step the sidebar's hits while the note is on screen,
@@ -806,7 +809,7 @@ void main() {
     expect(controller.workspace.activePath, 'alpha.md');
     expect(railIndex(tester), ShellTab.search);
     expect(find.byType(SearchScreen).hitTestable(), findsOne);
-    expect(find.byKey(const Key('tree-footer')), findsNothing);
+    expect(find.byKey(const Key('tree-header')), findsNothing);
 
     // The steps continue from the hit last opened, beta.
     await tester.sendKeyEvent(LogicalKeyboardKey.f4);
@@ -846,4 +849,181 @@ void main() {
       isTrue,
     );
   });
+
+  // The place whose list is the left column shows and hides it when
+  // it is pressed again, as the title bar's toggle does.
+  testWidgets('wide: the active place shows and hides its column', (
+    tester,
+  ) async {
+    await pumpWide(tester);
+    final column = find.byKey(const Key('tree-island'));
+    expect(column, findsOne);
+
+    await tester.tap(railDest('files'));
+    await settle(tester);
+    expect(column, findsNothing, reason: 'the active place hides its column');
+    expect(railIndex(tester), ShellTab.files);
+
+    await tester.tap(railDest('files'));
+    await settle(tester);
+    expect(column, findsOne);
+
+    // Hidden, another place of the column brings it back with its own list.
+    await tester.tap(railDest('files'));
+    await settle(tester);
+    await tester.tap(railDest('search'));
+    await settle(tester);
+    expect(column, findsOne);
+    expect(find.byType(SearchScreen), findsOne);
+
+    // A place that is not of the column leaves it as it is.
+    await tester.tap(railDest('search'));
+    await settle(tester);
+    expect(column, findsNothing);
+    await tester.tap(railDest('todo'));
+    await settle(tester);
+    expect(column, findsNothing);
+  }, variant: desktopDensity);
+
+  testWidgets('wide: the active place hides its column and leaves the note', (
+    tester,
+  ) async {
+    await pumpWide(tester);
+    await controller.createNote(parentPath: '', name: 'alpha');
+    await settle(tester);
+    await tester.tap(railDest('home'));
+    await settle(tester);
+    await tester.tap(noteRow('alpha.md'));
+    await settle(tester);
+    expect(railIndex(tester), ShellTab.files);
+
+    await tester.tap(railDest('files'));
+    await settle(tester);
+    expect(find.byKey(const Key('tree-island')), findsNothing);
+    expect(railIndex(tester), ShellTab.files, reason: 'not back on Home');
+    expect(controller.workspace.activePath, 'alpha.md');
+  }, variant: desktopDensity);
+
+  testWidgets('wide: a screen reader can press a place of the rail', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await pumpWide(tester);
+    tester.semantics.tap(find.semantics.byLabel(AppStrings.todoTitle).first);
+    await settle(tester);
+    expect(railIndex(tester), ShellTab.todo);
+    handle.dispose();
+  }, variant: desktopDensity);
+
+  // Hiding the column mounts nothing again: the tree's State and the
+  // open note's are the ones that were there.
+  testWidgets('wide: hiding the column keeps the tree and the note mounted', (
+    tester,
+  ) async {
+    await pumpWide(tester);
+    await controller.createNote(parentPath: '', name: 'alpha');
+    await settle(tester);
+    await tester.tap(noteRow('alpha.md'));
+    await settle(tester);
+    final tree = tester.state(find.byType(NoteTree));
+    final note = tester.state(find.byType(NoteView));
+
+    await tester.tap(railDest('files'));
+    await settle(tester);
+    expect(find.byType(NoteTree), findsNothing, reason: 'hidden');
+    expect(
+      tester.state(find.byType(NoteTree, skipOffstage: false)),
+      same(tree),
+    );
+    expect(tester.state(find.byType(NoteView)), same(note));
+
+    await tester.tap(railDest('files'));
+    await settle(tester);
+    expect(tester.state(find.byType(NoteTree)), same(tree));
+    expect(tester.state(find.byType(NoteView)), same(note));
+  }, variant: desktopDensity);
+
+  // The rail's width is the one the panels start at, with the names
+  // and without them.
+  testWidgets('wide: a short window drops the names and narrows the rail', (
+    tester,
+  ) async {
+    final railWidth = find.byKey(const Key('shell-rail'));
+    setSurfaceSize(tester, const Size(1200, 900));
+    await tester.pumpWidget(buildApp());
+    await tester.pump();
+    await openLibrary(tester, filePicker);
+    expect(tester.getSize(railWidth).width, 80);
+    expect(find.text(AppStrings.tabFiles), findsWidgets);
+    expect(
+      tester.getTopLeft(find.byKey(const Key('tree-island'))).dx,
+      80 + 4,
+      reason: 'the rail, and the base between it and the islands',
+    );
+
+    final short = RailMetrics.labelledHeight(9) - 1;
+    setSurfaceSize(tester, Size(1200, short));
+    await tester.pumpAndSettle();
+    expect(tester.getSize(railWidth).width, 42);
+    expect(
+      find.descendant(of: railWidth, matching: find.text(AppStrings.tabFiles)),
+      findsNothing,
+    );
+    expect(tester.getTopLeft(find.byKey(const Key('tree-island'))).dx, 42 + 4);
+    // Everything is still reachable: the foot scrolls into view.
+    expect(railDest('settings'), findsOne);
+    expect(tester.takeException(), isNull);
+  }, variant: desktopDensity);
+
+  // A name is cut with an ellipsis as the last resort, never an
+  // overflow — long in some languages, and larger under a big text scale.
+  testWidgets('long names and a large text scale overflow nothing', (
+    tester,
+  ) async {
+    setSurfaceSize(tester, const Size(400, 900));
+    const long = 'Organizzazione delle annotazioni';
+    final destinations = [
+      for (final d in shellDestinations().take(4))
+        (
+          tab: d.tab,
+          name: d.name,
+          icon: d.icon,
+          selectedIcon: d.selectedIcon,
+          label: long,
+        ),
+      ...shellDestinations().where((d) => d.tab == ShellTab.settings),
+    ];
+    for (final scale in [1.0, 2.0]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(visualDensity: VisualDensity.compact),
+          home: Builder(
+            builder: (context) => MediaQuery(
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: TextScaler.linear(scale)),
+              child: Scaffold(
+                body: Row(
+                  children: [
+                    ShellRail(
+                      destinations: destinations,
+                      current: ShellTab.files,
+                      onDestinationSelected: (_) {},
+                      library: 'A library with a rather long name',
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(tester.takeException(), isNull, reason: 'scale $scale');
+      final rail = tester.getRect(find.byKey(const Key('shell-rail')));
+      expect(rail.width, 80);
+      for (final item in tester.widgetList<InkWell>(find.byType(InkWell))) {
+        final box = tester.getRect(find.byWidget(item));
+        expect(box.width, lessThanOrEqualTo(76), reason: 'scale $scale');
+      }
+    }
+  }, variant: desktopDensity);
 }

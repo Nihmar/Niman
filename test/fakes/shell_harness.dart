@@ -154,8 +154,8 @@ Future<void> settleFabMenu(WidgetTester tester) async {
   await tester.pump(const Duration(milliseconds: 200));
 }
 
-/// Taps a control in the desktop tree footer (T-PP-22), dismissing any
-/// snackbar first: the footer sits in the strip a fixed snackbar covers.
+/// Taps a control at the foot of the screen, dismissing any snackbar first:
+/// a fixed snackbar covers the strip under it.
 Future<void> tapTreeFooterAction(WidgetTester tester, Finder finder) async {
   final messenger = find.byType(ScaffoldMessenger);
   if (messenger.evaluate().isNotEmpty) {
@@ -168,10 +168,8 @@ Future<void> tapTreeFooterAction(WidgetTester tester, Finder finder) async {
 }
 
 /// Opens the create affordance of whichever layout is up: the phone's
-/// expandable FAB menu, the desktop tree footer's "+ New" menu (T-PP-22),
-/// or — the tree closed over the note of a tablet held upright — the
-/// rail's New (#1266). The individual actions share their keys across
-/// layouts.
+/// expandable FAB menu, or the wide layout's rail's New (#1266). The
+/// individual actions share their keys across layouts.
 Future<void> openNewItemMenu(WidgetTester tester) async {
   final fab = find.byKey(const Key('new-note-fab'));
   if (fab.evaluate().isNotEmpty) {
@@ -179,10 +177,7 @@ Future<void> openNewItemMenu(WidgetTester tester) async {
     await settleFabMenu(tester);
     return;
   }
-  final footer = find.byKey(const Key('new-item-menu')).hitTestable();
-  await tester.tap(
-    footer.evaluate().isNotEmpty ? footer : find.byKey(const Key('rail-new')),
-  );
+  await tester.tap(find.byKey(const Key('rail-new')));
   await settle(tester);
 }
 
@@ -211,8 +206,18 @@ void setSurfaceSize(WidgetTester tester, Size size) {
 }
 
 /// Runs a test as on a desktop: the pointer's density, the wide chrome at
-/// its drawn sizes -- the 38 px rail, the 8 px divider strip. A test that
+/// its drawn sizes -- the rail of 80 px with its names, 42 without, the 8 px
+/// divider strip. A test that
 /// pins those numbers says so with `variant: desktopDensity`: the test
 /// binding's default platform is Android, whose density is a thumb's
 /// (#849), and the wide chrome follows it.
 final desktopDensity = TargetPlatformVariant.only(TargetPlatform.windows);
+
+/// Opens the library window from the rail's menu: a tap on the
+/// library item, then **Switch library**.
+Future<void> openLibraryWindow(WidgetTester tester) async {
+  await tester.tap(find.byKey(const Key('rail-library')));
+  await settle(tester);
+  await tester.tap(find.byKey(const Key('library-menu-open')));
+  await settle(tester);
+}

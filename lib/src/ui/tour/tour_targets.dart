@@ -15,6 +15,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/ui/hidden_slot.dart';
 
 /// The registered keys, by target id, in mount order.
 final Map<String, List<GlobalKey>> _targets = <String, List<GlobalKey>>{};
@@ -67,8 +68,17 @@ final class _TourTargetState extends State<TourTarget> {
 Rect? tourTargetRect(String id) {
   for (final key in _targets[id] ?? const <GlobalKey>[]) {
     final object = key.currentContext?.findRenderObject();
-    if (object is! RenderBox || !object.hasSize) continue;
+    if (object is! RenderBox || !object.hasSize || _hidden(object)) continue;
     return object.localToGlobal(Offset.zero) & object.size;
   }
   return null;
+}
+
+/// Whether [object] is kept mounted out of sight, in a hidden slot: laid out
+/// once, and showing nothing now (the notes column while it is hidden).
+bool _hidden(RenderObject object) {
+  for (RenderObject? up = object; up != null; up = up.parent) {
+    if (up is RenderHiddenSlot && up.hidden) return true;
+  }
+  return false;
 }

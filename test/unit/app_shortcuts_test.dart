@@ -294,6 +294,47 @@ void main() {
     expect(zoomKeys(), {'Z', '-', 'Numpad Subtract'});
   });
 
+  // F9 is the sidebar's key, and works in an editor, which Ctrl+B
+  // does not (it is bold there). The old key still answers where the editor
+  // does not take it, and gives way to anything the user chose.
+  test('the sidebar ships F9, and Ctrl+B as a second key that gives way', () {
+    addTearDown(() => AppKeyMap.current.value = KeyMap.defaults);
+    expect(
+      KeyMap.defaults.bindingOf(AppCommand.toggleSidebar),
+      const SingleActivator(LogicalKeyboardKey.f9),
+    );
+    var toggled = 0;
+    var created = 0;
+    Map<ShortcutActivator, VoidCallback> bindings() => appShortcutBindings({
+      AppCommand.toggleSidebar: () => toggled++,
+      AppCommand.newNote: () => created++,
+    });
+    const ctrlB = SingleActivator(LogicalKeyboardKey.keyB, control: true);
+    const f9 = SingleActivator(LogicalKeyboardKey.f9);
+    bindings()[ctrlB]!();
+    bindings()[f9]!();
+    expect(toggled, 2);
+
+    // A key the user gave another command is theirs.
+    AppKeyMap.current.value = KeyMap.defaults.withBinding(
+      AppCommand.newNote,
+      ctrlB,
+    );
+    bindings()[ctrlB]!();
+    expect(created, 1);
+    expect(toggled, 2);
+    bindings()[f9]!();
+    expect(toggled, 3);
+
+    // A key the user chose for the sidebar replaces both.
+    AppKeyMap.current.value = KeyMap.defaults.withBinding(
+      AppCommand.toggleSidebar,
+      const SingleActivator(LogicalKeyboardKey.f8),
+    );
+    expect(bindings().containsKey(ctrlB), isFalse);
+    expect(bindings().containsKey(f9), isFalse);
+  });
+
   group('on a Mac or an iPad', () {
     /// [actual] is [expected]: an activator has no `==` of its own.
     void expectKeys(SingleActivator? actual, SingleActivator expected) {

@@ -524,7 +524,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     context: () => context,
   );
 
-  /// Making new things in the library: the FAB, the tree footer's menu
+  /// Making new things in the library: the FAB, the rail's New
   /// and the row menu all run these (issue #100 moved the how of them
   /// into [ShellCreateFlow]).
   late final ShellCreateFlow _createFlow = ShellCreateFlow(
@@ -642,7 +642,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   );
 
   /// The tree's and the grid's menus: a row's, the empty space's, and the
-  /// footer's New menu (issue #100 moved them into [ShellTreeMenus]).
+  /// New menu (issue #100 moved them into [ShellTreeMenus]).
   late final ShellTreeMenus _treeMenus = ShellTreeMenus(
     rows: _rowActions,
     convert: _flows.convert,
@@ -899,7 +899,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     mounted: () => mounted,
   );
 
-  /// The tabs' bodies, the tree's footer, and what Home and Search ask of
+  /// The tabs' bodies, the library's menu, and what Home and Search ask of
   /// the shell (#1256).
   late final ShellTabBodies _bodies = ShellTabBodies(
     controller: widget.controller,
@@ -934,6 +934,8 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     revealInTree: _revealInTree,
     noteMenu: _noteMenu,
     setTreeView: _setTreeView,
+    commands: () => _commands.handlers(),
+    importFolder: (context) => _imports.pickFolder(context),
     wide: () => _wide,
     context: () => context,
     update: setState,
@@ -1549,8 +1551,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       onBackStep: _files.gridUp,
       selecting: _marks.selectingListenable,
       onLeaveSelection: _selecting.end,
-      onSwitchLibrary: () => _windows.switchLibrary(context),
-      onNewItem: (item) => _treeMenus.newItemInFiles(context, item),
+      rail: _bodies.libraryMenu.railActions,
       // The touch way into the palette (#206); the desktop has a key.
       onOpenPalette: _paletteByTouch
           ? () => unawaited(_palette.open(context))
@@ -1766,10 +1767,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     tree: () => _wideLayout.tree,
     dockWidth: () => _wideLayout.dockWidth,
     customTitleBar: () => widget.window.customTitleBar,
-    libraryName: () => _libraryName,
-    treeFolder: () => _treeFolder,
-    onSwitchLibrary: () => _windows.switchLibrary(context),
-    treeFooter: _bodies.treeFooter,
+    treeTools: _bodies.treeTools,
     nav: _nav,
     sidebarShowsSearch: () => _wideLayout.sidebarShowsSearch,
     sidebarShowsStudy: () => _wideLayout.sidebarShowsStudy,

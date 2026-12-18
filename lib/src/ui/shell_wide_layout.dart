@@ -8,6 +8,7 @@ import 'package:niman/src/ui/hidden_slot.dart';
 import 'package:niman/src/ui/island.dart';
 import 'package:niman/src/ui/kinds/flashcards/review_tab.dart';
 import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/rail/rail_metrics.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/resize_divider.dart';
 import 'package:niman/src/ui/shell_compare_tab.dart';
@@ -252,10 +253,18 @@ final class ShellWideLayout {
     return dock.displaced ? ReaderContents.width + ResizeDivider.width : 0;
   }
 
+  /// The rail's size in this window: the one answer the rail, the title bar
+  /// and the panels' start all take their width from.
+  RailMetrics get railMetrics => RailMetrics.of(
+    Theme.of(context()),
+    windowHeight: MediaQuery.sizeOf(context()).height,
+    destinations: nav.destinationCount,
+  );
+
   /// Where the tabs start in the title bar: the panes' island's left
   /// edge, past the base and the tree's island when it stands beside them.
   double get tabsStart =>
-      ShellRail.panelStartFor(Theme.of(context())) +
+      railMetrics.panelStart +
       (treeShape == TreeShape.beside && selection.sidebarVisible
           ? settings.editor.treeWidth + ResizeDivider.width
           : 0);
@@ -275,7 +284,7 @@ final class ShellWideLayout {
       writing: wideBody().writing,
       panesBeside:
           size.width -
-          ShellRail.panelStartFor(theme) -
+          railMetrics.panelStart -
           settings.editor.treeWidth -
           ResizeDivider.width -
           Island.gap,
@@ -297,18 +306,32 @@ final class ShellWideLayout {
   ({TreeShape shape, bool shown, VoidCallback close}) get tree =>
       (shape: treeShape, shown: treeShown, close: selection.closeTreeOver);
 
-  /// A destination picked in the rail: where the tree lies over the panes,
-  /// a sidebar view opens it (Files, Search, Study are in it) and any
-  /// other destination closes it.
+  /// The places whose list is the left column: the tree, the search and the
+  /// decks.
+  static const Set<ShellTab> _columnTabs = {
+    ShellTab.files,
+    ShellTab.search,
+    ShellTab.study,
+  };
+
+  /// A destination picked in the rail: the place whose list is the left
+  /// column shows it, and the active one shows or hides it, as the title
+  /// bar's toggle does. Where the tree lies over the panes, a place
+  /// of the column opens it and any other destination closes it.
   void destinationSelected(ShellTab tab) {
+    final ofColumn = _columnTabs.contains(tab);
+    // Only the column moves: the tabs would close the note, as the phone's
+    // bar does.
+    if (wide() && ofColumn && nav.tab == tab) return toggleTree();
     tabs.destinationSelected(tab);
-    if (!wide() || treeShape != TreeShape.over) return;
-    if (tab == ShellTab.files ||
-        tab == ShellTab.search ||
-        tab == ShellTab.study) {
+    if (!wide()) return;
+    final over = treeShape == TreeShape.over;
+    if (!ofColumn) {
+      if (over) selection.closeTreeOver();
+    } else if (over) {
       selection.openTreeOver();
     } else {
-      selection.closeTreeOver();
+      selection.showSidebar();
     }
   }
 

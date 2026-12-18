@@ -8,6 +8,7 @@ import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/navigation_layout.dart';
 import 'package:niman/src/ui/app_switch.dart';
 import 'package:niman/src/ui/menu_choice_button.dart';
+import 'package:niman/src/ui/rail/shell_rail.dart';
 import 'package:niman/src/ui/settings_navigation_layout.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/strings.dart';

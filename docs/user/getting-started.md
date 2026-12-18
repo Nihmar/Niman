@@ -19,9 +19,12 @@ disk; the app's SQLite database is only a rebuildable index.
   note as UTF-8, so its words stay and its encoding becomes the app's.
 - **Multiple libraries:** open several folders from a remembered list and
   switch anytime. Each library has its own settings. On a wide window the
-  layers button at the foot of the rail opens the library window: the
-  known libraries to switch to, **Open existing**, **Create new** and
-  **Close library**, which goes back to the opening screen. Open notes
+  library item at the head of the rail, with the library's name under its
+  `layers` icon, opens the library's menu: its name and folder, its sync,
+  *Import a folder* and the conversions, the other known libraries to switch
+  to in one tap, **Switch library** — the library window, with **Open
+  existing** and **Create new** — and **Close library**, which goes back to
+  the opening screen. Open notes
   are saved first; a note that cannot be saved keeps the library open
   and says why. On a phone the same actions are in Settings →
   Maintenance, and they save the open notes the same way.

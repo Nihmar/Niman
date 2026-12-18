@@ -72,6 +72,9 @@ final class ShellNavigationState {
     return [for (final tab in _shownTabs) all[tab]!];
   }
 
+  /// How many destinations the bar and the rail show.
+  int get destinationCount => _shownTabs.length;
+
   /// Whether [tab] has a place in the bar and the rail.
   bool shown(ShellTab tab) => _shownTabs.contains(tab);
 

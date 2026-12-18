@@ -59,16 +59,20 @@ per folder. A server that does not give them is walked folder by folder,
 as before. Transfers go four at a time.
 
 You can also sync by hand at any time: the **sync icon** in the Notes bar
-(phone) or at the bottom of the file tree (desktop), or **Sync now** in
-Settings → Sync → WebDAV. A manual sync shows a progress bar under the
+(phone), **Sync now** in the library's menu on a wide window (the library
+item at the head of the rail), or **Sync now** in Settings → Sync → WebDAV. A manual sync shows a progress bar under the
 tree; an automatic one only turns the icon. You can keep writing either
 way. Open notes are saved before a manual sync, and a note that sync
 updated is reloaded.
 
 The icon's **panel** — the status, what is queued or failed, the
 conflicts, *Sync now* and the settings — opens with a long press, or by
-itself when the last sync left something to look at. On a desktop it is
-a pop-up at the icon, and a right click opens it without syncing.
+itself when the last sync left something to look at. On a phone a right
+click opens it without syncing. On a wide window the library item of the
+rail carries the sync's state on its corner: a dot in the status' color when
+the last run left something to look at, a small turning glyph while one runs.
+Its menu has the status line, with **Resolve** (or **Show**) opening the panel
+as a pop-up, and **Sync now**.
 
 On a desktop the sync settings open as a floating window over the note,
 so the tree and the open note stay where they are; on a phone they are a
@@ -144,7 +148,8 @@ asked anything. The note's [history](organization.md#history) keeps the
 text the merge replaced.
 
 Only edits to the **same lines** need you. Those files stay untouched on
-both sides, the sync icon gets a dot, and **Resolve** opens the merge:
+both sides, the sync icon (the library item's corner, on a wide window) gets
+a dot, and **Resolve** opens the merge:
 
 - everything that merged by itself is already there, marked with where it
   came from;

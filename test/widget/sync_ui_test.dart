@@ -3,7 +3,8 @@
 // settings entry points.
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show PlatformException;
+import 'package:flutter/services.dart'
+    show LogicalKeyboardKey, PlatformException;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
@@ -1026,9 +1027,8 @@ void main() {
       expect(find.text(AppStrings.syncScreenSubtitle('Notes')), findsOne);
     });
 
-    testWidgets('the files bar shows the icon once a destination exists', (
-      tester,
-    ) async {
+    testWidgets("the rail's library menu has the sync once a destination "
+        'exists', (tester) async {
       final picker = useFakeFilePicker();
       await tester.pumpWidget(
         ProviderScope(
@@ -1038,14 +1038,21 @@ void main() {
       );
       await tester.pump();
       await openLibrary(tester, picker);
-      expect(find.byKey(const Key('sync-status-button')), findsNothing);
+      await tester.tap(find.byKey(const Key('rail-library')));
+      await settle(tester);
+      expect(find.byKey(const Key('library-menu')), findsOneWidget);
+      expect(find.byKey(const Key('library-menu-sync')), findsNothing);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await settle(tester);
 
       sync.status = SyncStatus(
         destination: FakeSyncService.destination(lastSyncAtMs: 1),
       );
       await settle(tester);
-      expect(find.byKey(const Key('sync-status-button')), findsOneWidget);
-      await tester.tap(find.byKey(const Key('sync-status-button')));
+      await tester.tap(find.byKey(const Key('rail-library')));
+      await settle(tester);
+      expect(find.byKey(const Key('library-menu-sync')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('library-menu-sync-now')));
       await settle(tester);
       expect(sync.calls, ['sync']);
 

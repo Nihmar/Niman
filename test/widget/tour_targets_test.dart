@@ -34,6 +34,22 @@ void main() {
     child: const NimanApp(),
   );
 
+  // A hidden column stays mounted, and points at nothing.
+  testWidgets('a hidden column is not a target', (tester) async {
+    await tester.pumpWidget(buildApp());
+    await tester.pump();
+    await openLibrary(tester, picker);
+    expect(tourTargetRect(TourTargets.tree), isNotNull);
+
+    await tester.tap(find.byKey(const Key('rail-files')));
+    await settle(tester);
+    expect(tourTargetRect(TourTargets.tree), isNull);
+
+    await tester.tap(find.byKey(const Key('rail-files')));
+    await settle(tester);
+    expect(tourTargetRect(TourTargets.tree), isNotNull);
+  });
+
   testWidgets('the wide shell claims the targets it shows', (tester) async {
     await tester.pumpWidget(buildApp());
     await tester.pump();
@@ -42,6 +58,11 @@ void main() {
     for (final id in [TourTargets.tree, TourTargets.create, TourTargets.nav]) {
       expect(tourTargetRect(id), isNotNull, reason: '$id is not claimed');
     }
+    // The step that points at New points at the rail's.
+    expect(
+      tourTargetRect(TourTargets.create),
+      tester.getRect(find.byKey(const Key('rail-new'))),
+    );
 
     // A note open in the pane claims the pane; the chrome it builds —
     // the editor switch and the toolbar — is the note chrome's own test.

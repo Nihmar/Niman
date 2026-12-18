@@ -1,13 +1,15 @@
 // #1266: the rail of a tablet's wide shell says what its buttons are —
 // each destination's label under its icon — and holds the library at its
-// top with New under it; the labels go where the rail is too short for
-// them, and its width stays. A desktop keeps its icons.
+// top with New under it and the trash at its foot; the labels go where the
+// rail is too short for them, and its width stays. A desktop's is the same
+// rail at a pointer's size.
 import 'dart:ui' show Tristate;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/ui/rail/rail_metrics.dart';
+import 'package:niman/src/ui/rail/shell_rail.dart';
 import 'package:niman/src/ui/strings.dart';
-import 'package:niman/src/ui/touch_rail.dart';
 
 import '../fakes/fake_library_session.dart';
 import '../fakes/shell_harness.dart';
@@ -34,25 +36,62 @@ void main() {
       controller: controller,
       filePicker: filePicker,
     );
-    expect(find.byType(TouchRail), findsOne);
-    expect(tester.getSize(rail).width, TouchRail.width);
+    expect(find.byType(ShellRail), findsOne);
+    expect(tester.getSize(rail).width, RailMetrics.touchWidth);
     for (final label in [AppStrings.tabFiles, AppStrings.tabSettings]) {
       expect(inRail(label), findsOne, reason: label);
     }
     final library = tester.getRect(find.byKey(const Key('rail-library')));
     final add = tester.getRect(find.byKey(const Key('rail-new')));
     final files = tester.getRect(find.byKey(const Key('rail-files')));
+    final trash = tester.getRect(find.byKey(const Key('rail-trash')));
     final settings = tester.getRect(find.byKey(const Key('rail-settings')));
     expect(library.bottom, lessThanOrEqualTo(add.top));
     expect(add.bottom, lessThanOrEqualTo(files.top));
-    expect(settings.top, greaterThan(files.bottom));
-    for (final rect in [library, add, files, settings]) {
+    expect(trash.top, greaterThan(files.bottom));
+    expect(settings.top, greaterThanOrEqualTo(trash.bottom));
+    for (final rect in [library, add, files, trash, settings]) {
       expect(rect.height, greaterThanOrEqualTo(kMinInteractiveDimension));
     }
     expect(tester.takeException(), isNull);
   }, variant: tabletPlatform);
 
-  testWidgets("New opens the tree footer's create menu", (tester) async {
+  // 1280 by 800 less the status bar and the gesture bar.
+  testWidgets('a common tablet has the names of all nine places', (
+    tester,
+  ) async {
+    await pumpTabletShell(
+      tester,
+      controller: controller,
+      filePicker: filePicker,
+    );
+    setSurfaceSize(tester, const Size(1280, 752));
+    await tester.pumpAndSettle();
+    for (final name in [AppStrings.tabHome, AppStrings.trashTitle]) {
+      expect(inRail(name), findsOne, reason: name);
+    }
+    expect(
+      tester.getRect(find.byKey(const Key('rail-settings'))).bottom,
+      lessThanOrEqualTo(752),
+      reason: 'nothing to scroll to',
+    );
+  }, variant: tabletPlatform);
+
+  testWidgets('the library menu opens past the rail', (tester) async {
+    await pumpTabletShell(
+      tester,
+      controller: controller,
+      filePicker: filePicker,
+    );
+    await tester.tap(find.byKey(const Key('rail-library')));
+    await tester.pumpAndSettle();
+    expect(
+      tester.getTopLeft(find.byKey(const Key('library-menu'))).dx,
+      greaterThanOrEqualTo(tester.getRect(rail).right),
+    );
+  }, variant: tabletPlatform);
+
+  testWidgets('New opens the create menu', (tester) async {
     await pumpTabletShell(
       tester,
       controller: controller,
@@ -97,7 +136,7 @@ void main() {
     );
     await raiseTabletKeyboard(tester, 360);
     expect(inRail(AppStrings.tabFiles), findsNothing);
-    expect(tester.getSize(rail).width, TouchRail.width);
+    expect(tester.getSize(rail).width, RailMetrics.touchWidth);
     final settings = find.byKey(const Key('rail-settings'));
     await tester.ensureVisible(settings);
     await tester.pump();
@@ -105,7 +144,7 @@ void main() {
     expect(tester.takeException(), isNull);
   }, variant: tabletPlatform);
 
-  testWidgets('a desktop keeps the icons, their names in tooltips', (
+  testWidgets("a desktop has the same rail at a pointer's size", (
     tester,
   ) async {
     await pumpTabletShell(
@@ -113,8 +152,11 @@ void main() {
       controller: controller,
       filePicker: filePicker,
     );
-    expect(find.byType(TouchRail), findsNothing);
-    expect(inRail(AppStrings.tabFiles), findsNothing);
-    expect(find.byKey(const Key('rail-new')), findsNothing);
+    expect(find.byType(ShellRail), findsOne);
+    expect(inRail(AppStrings.tabFiles), findsOne);
+    expect(tester.getSize(rail).width, 80);
+    for (final key in ['library', 'new', 'files', 'trash', 'settings']) {
+      expect(find.byKey(Key('rail-$key')), findsOne, reason: key);
+    }
   }, variant: desktopDensity);
 }

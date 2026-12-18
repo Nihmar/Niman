@@ -35,7 +35,8 @@ The Mac's menu bar holds the same commands, each with its key:
   its field (see [search](search.md))
 - `F4` / `Shift+F4` — the next / previous hit of the search sidebar,
   opening it in the pane (see [search](search.md))
-- `Ctrl/⌘+B` — show or hide the sidebar
+- `F9` — show or hide the sidebar, in the editor too; `Ctrl/⌘+B` does the
+  same where no editor has the focus (it is bold inside one)
 - `Ctrl/⌘+Shift+R` — reveal the note on screen in the tree, with the
   keyboard on it (see [organization](organization.md#the-tree))
 - `Ctrl/⌘+W` — close the note on screen (its tab)
@@ -107,9 +108,10 @@ Formatting, in both editors, on the note's selection:
 These do exactly what the toolbar's buttons do, and they are
 changeable like the rest (Settings → Keyboard shortcuts →
 **Formatting**). They apply while an editor has the focus, and the app's
-own commands keep off them, so a combination means one thing: `Ctrl/⌘+B`
-is bold inside an editor and the side panel outside one, the one overlap
-the two have always shared.
+own commands keep off them, so a combination means one thing. The sidebar's
+shipped key is `F9`, which works everywhere; `Ctrl/⌘+B`, bold inside an
+editor, also shows or hides the sidebar outside one, as it always did, until
+you change the command's key.
 
 Lines, in the editor, source or live (see [editing](editing.md#line-commands)):
 

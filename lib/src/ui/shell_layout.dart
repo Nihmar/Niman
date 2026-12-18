@@ -15,8 +15,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/marquee_text.dart';
-import 'package:niman/src/ui/new_shell_items.dart';
 import 'package:niman/src/ui/palette/palette_swipe.dart';
+import 'package:niman/src/ui/rail/rail_actions.dart';
+import 'package:niman/src/ui/rail/rail_metrics.dart';
+import 'package:niman/src/ui/rail/shell_rail.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/title_bar.dart';
@@ -57,8 +59,7 @@ final class ShellLayoutProps {
     required this.onBackStep,
     required this.selecting,
     required this.onLeaveSelection,
-    required this.onSwitchLibrary,
-    required this.onNewItem,
+    required this.rail,
     required this.buildWideSlots,
     this.wideBackAvailable = false,
     this.onWideBack,
@@ -173,11 +174,9 @@ final class ShellLayoutProps {
   /// Ends the selection.
   final VoidCallback onLeaveSelection;
 
-  /// The rail's library button (#170): the library window (#203).
-  final VoidCallback onSwitchLibrary;
-
-  /// Runs a create action from the touch rail's **New** (#1266).
-  final ValueChanged<NewShellItem> onNewItem;
+  /// What the rail's own items do: the library's menu, **New**, the trash
+  ///
+  final RailActions rail;
 
   /// Opens the command palette from the two-finger swipe (#206): on every
   /// touch device, the phone's and the tablet's wide shell alike (#849);
@@ -414,12 +413,19 @@ final class WideShellLayout extends StatelessWidget {
       // a camera cutout. A desktop has none of them, and this is nothing.
       body: PaletteSwipe(
         onOpen: props.onOpenPalette,
-        child: SafeArea(child: _body()),
+        child: SafeArea(child: _body(context)),
       ),
     );
   }
 
-  Widget _body() {
+  Widget _body(BuildContext context) {
+    // The rail's width, asked once for the title bar above it: the rail asks
+    // the same of the same window for its own.
+    final metrics = RailMetrics.of(
+      Theme.of(context),
+      windowHeight: MediaQuery.sizeOf(context).height,
+      destinations: props.destinations.length,
+    );
     return Actions(
       // Under the Scaffold, whose own Esc (the drawer's, off without one)
       // would otherwise be the nearest and keep the key (#69).
@@ -448,6 +454,7 @@ final class WideShellLayout extends StatelessWidget {
                   title: props.windowTitle,
                   sidebarVisible: props.sidebarVisible,
                   onToggleSidebar: props.onToggleSidebar,
+                  rail: metrics,
                   window: props.window,
                   tabs: props.buildTabs,
                   tabsStart: props.tabsStart,
@@ -463,13 +470,9 @@ final class WideShellLayout extends StatelessWidget {
                           destinations: props.destinations,
                           current: props.tab,
                           onDestinationSelected: props.onDestinationSelected,
-                          onSwitchLibrary: props.onSwitchLibrary,
+                          actions: props.rail,
                           library: props.windowTitle,
-                          newItems: (context) => newShellItemEntries(
-                            context,
-                            props.controller.librarySettings.features.value,
-                          ),
-                          onNewItem: props.onNewItem,
+                          sync: props.controller.sync,
                         ),
                       ),
                     ],

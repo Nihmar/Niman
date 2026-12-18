@@ -17,7 +17,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/marquee_text.dart';
-import 'package:niman/src/ui/shell_navigation.dart';
+import 'package:niman/src/ui/rail/rail_metrics.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/window_controller.dart';
 import 'package:window_manager/window_manager.dart' show DragToMoveArea;
@@ -30,11 +30,16 @@ final class AppTitleBar extends StatelessWidget {
     required this.sidebarVisible,
     required this.onToggleSidebar,
     required this.window,
+    required this.rail,
     this.tabs,
     this.tabsStart = 0,
     this.menu,
     super.key,
   });
+
+  /// The rail under the bar, whose glyphs the sidebar toggle is centred on
+  /// and whose panel the title stands over.
+  final RailMetrics rail;
 
   /// The app's menu (#712), before the window's buttons, as a browser's
   /// is; null draws none.
@@ -80,11 +85,16 @@ final class AppTitleBar extends StatelessWidget {
     final theme = Theme.of(context);
     // On a Mac the toggle comes after the traffic lights rather than over
     // the rail's glyphs; the tabs still start at the tree's edge.
-    final gap = _systemWindowButtons ? _trafficLights : _toggleGap;
+    // The toggle is centred on the rail's glyphs, the name starts at the
+    // panel's edge past it (#708).
+    final toggleGap = rail.glyphCentre - _toggleSize / 2;
+    final gap = _systemWindowButtons ? _trafficLights : toggleGap;
     final leading = gap + _toggleSize;
     // Past the lights the panel's edge is behind the toggle: the name
     // simply follows it.
-    final titleInset = _systemWindowButtons ? 8.0 : _titleInset;
+    final titleInset = _systemWindowButtons
+        ? 8.0
+        : rail.panelStart - (toggleGap + _toggleSize);
     return Material(
       key: const Key('title-bar'),
       color: theme.colorScheme.surfaceContainer,
@@ -270,14 +280,6 @@ final class ZenTitleBar extends StatelessWidget {
 
 /// The sidebar toggle's side: what a desktop draws it at.
 const double _toggleSize = 34;
-
-/// The gap before the sidebar toggle: what centres its glyph on the
-/// rail's glyphs under it (#708).
-const double _toggleGap = ShellRail.glyphCentre - _toggleSize / 2;
-
-/// The title's room before the name: what puts it at the panel's left
-/// edge, past the toggle (#708).
-const double _titleInset = ShellRail.panelStart - (_toggleGap + _toggleSize);
 
 /// Whether the system draws the window's buttons: macOS's traffic lights,
 /// at the bar's left over a transparent title bar
