@@ -1,0 +1,87 @@
+/// One section of the journal's day page: its heading, with its action at
+/// the right, and what it holds under them.
+library;
+
+import 'package:flutter/material.dart';
+
+/// A heading line as tall with its action as without, so a section whose
+/// action comes and goes with the library's features keeps its place.
+final class JournalDaySection extends StatelessWidget {
+  /// The section called [title], holding [child], with [action] at the
+  /// right of its heading when there is one.
+  const new({required this.title, required this.child, this.action, super.key});
+
+  /// The heading's least height.
+  static const double headingHeight = 40;
+
+  /// The section's name.
+  final String title;
+
+  /// What the section holds.
+  final Widget child;
+
+  /// The section's own action, at the right of its heading.
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: 16),
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: headingHeight),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              ?action,
+            ],
+          ),
+        ),
+        child,
+      ],
+    );
+  }
+}
+
+/// The small button a section's heading carries: an outline icon and a
+/// word, in the tonal fill.
+final class JournalSectionButton extends StatelessWidget {
+  /// A button with [icon] and [label].
+  const new({
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+    super.key,
+  });
+
+  /// The outline icon.
+  final IconData icon;
+
+  /// What the button does, in a word.
+  final String label;
+
+  /// Called when it is pressed.
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) => FilledButton.tonalIcon(
+    onPressed: onPressed,
+    icon: Icon(icon, size: 18),
+    label: Text(label),
+    style: FilledButton.styleFrom(
+      visualDensity: VisualDensity.compact,
+      shape: const StadiumBorder(),
+    ),
+  );
+}

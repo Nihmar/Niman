@@ -2610,6 +2610,10 @@ final class SwedishStrings extends Strings {
   @override
   String get journalEvents => 'Händelser';
   @override
+  String get journalDayEntry => 'Dagens anteckning';
+  @override
+  String get journalDayTasks => 'Dagens uppgifter';
+  @override
   String journalWeek(int week) => 'Vecka $week';
   @override
   String journalDueOn(String day) => 'Förfaller $day';

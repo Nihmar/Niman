@@ -2643,6 +2643,10 @@ final class BosnianStrings extends Strings {
   @override
   String get journalEvents => 'Događaji';
   @override
+  String get journalDayEntry => 'Unos dana';
+  @override
+  String get journalDayTasks => 'Zadaci dana';
+  @override
   String journalWeek(int week) => 'Sedmica $week';
   @override
   String journalDueOn(String day) => 'Rok $day';

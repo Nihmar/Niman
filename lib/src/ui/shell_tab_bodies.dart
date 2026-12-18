@@ -290,6 +290,8 @@ final class ShellTabBodies {
         host: _homeHost(controller),
         tab: nav.tabListenable,
       ),
+      // A wide window has the Journal's day page, beside its column.
+      ShellTab.journal when wide() => journalUi().page(context()),
       ShellTab.journal => journalUi().browser(
         context(),
         large: true,
@@ -509,6 +511,17 @@ final class ShellTabBodies {
     onPicked: onPicked,
   );
 
+  /// The Journal place's column: its month, today and the latest entries;
+  /// [onPicked] hears a day or an entry picked.
+  Widget journalColumn({
+    required double headerHeight,
+    required VoidCallback onPicked,
+  }) => journalUi().column(
+    context(),
+    headerHeight: headerHeight,
+    onPicked: onPicked,
+  );
+
   /// The notes column's tools, at the right of its header: the list/grid
   /// pair and the sort control — what is left of the footer the column had
   /// (T-PP-22) now that the rail has New, the sync and the trash.
@@ -538,8 +551,9 @@ final class ShellTabBodies {
     );
   }
 
-  /// Lets go of what Search was asked.
+  /// Lets go of what Search was asked, and of what the Journal's views share.
   void dispose() {
+    journalUi().dispose();
     _downloadNotices.dispose();
     _searchRequests.dispose();
     _searchCommands.dispose();

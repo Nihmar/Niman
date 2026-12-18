@@ -2611,6 +2611,10 @@ final class PortugueseStrings extends Strings {
   @override
   String get journalEvents => 'Eventos';
   @override
+  String get journalDayEntry => 'Entrada do dia';
+  @override
+  String get journalDayTasks => 'Tarefas do dia';
+  @override
   String journalWeek(int week) => 'Semana $week';
   @override
   String journalDueOn(String day) => 'Vence a $day';

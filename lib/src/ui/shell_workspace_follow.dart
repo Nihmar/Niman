@@ -118,7 +118,15 @@ final class ShellWorkspaceFollow {
     update(() {
       if (compareCovered) compare.hide();
       if (!wide()) return;
-      if (moved) kind.reset();
+      if (moved) {
+        kind.reset();
+        // The Journal stays the place only for the entries it opened.
+        final entry = selection.nav.journalEntry;
+        selection.nav.shownNote(
+          shown,
+          closed: panes.every((pane) => pane.indexOf(entry ?? '') < 0),
+        );
+      }
       selection.follow(shown);
     });
   }

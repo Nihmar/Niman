@@ -2641,6 +2641,10 @@ final class CatalanStrings extends Strings {
   @override
   String get journalEvents => 'Esdeveniments';
   @override
+  String get journalDayEntry => 'Entrada del dia';
+  @override
+  String get journalDayTasks => 'Tasques del dia';
+  @override
   String journalWeek(int week) => 'Setmana $week';
   @override
   String journalDueOn(String day) => 'Venç el $day';

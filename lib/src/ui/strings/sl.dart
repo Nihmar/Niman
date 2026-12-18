@@ -2605,6 +2605,10 @@ final class SlovenianStrings extends Strings {
   @override
   String get journalEvents => 'Dogodki';
   @override
+  String get journalDayEntry => 'Vnos dneva';
+  @override
+  String get journalDayTasks => 'Naloge dneva';
+  @override
   String journalWeek(int week) => 'Teden $week';
   @override
   String journalDueOn(String day) => 'Rok $day';

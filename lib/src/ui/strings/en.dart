@@ -2575,6 +2575,10 @@ final class EnglishStrings extends Strings {
   @override
   String get journalEvents => 'Events';
   @override
+  String get journalDayEntry => "Day's entry";
+  @override
+  String get journalDayTasks => 'Tasks of the day';
+  @override
   String journalWeek(int week) => 'Week $week';
   @override
   String journalDueOn(String day) => 'Due on $day';

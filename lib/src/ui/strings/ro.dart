@@ -2654,6 +2654,10 @@ final class RomanianStrings extends Strings {
   @override
   String get journalEvents => 'Evenimente';
   @override
+  String get journalDayEntry => 'Intrarea zilei';
+  @override
+  String get journalDayTasks => 'Sarcinile zilei';
+  @override
   String journalWeek(int week) => 'Săptămâna $week';
   @override
   String journalDueOn(String day) => 'Scadent $day';

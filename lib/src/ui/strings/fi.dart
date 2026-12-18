@@ -2617,6 +2617,10 @@ final class FinnishStrings extends Strings {
   @override
   String get journalEvents => 'Tapahtumat';
   @override
+  String get journalDayEntry => 'Päivän merkintä';
+  @override
+  String get journalDayTasks => 'Päivän tehtävät';
+  @override
   String journalWeek(int week) => 'Viikko $week';
   @override
   String journalDueOn(String day) => 'Erääntyy $day';

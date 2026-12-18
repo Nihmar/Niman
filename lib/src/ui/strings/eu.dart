@@ -2615,6 +2615,10 @@ final class BasqueStrings extends Strings {
   @override
   String get journalEvents => 'Gertaerak';
   @override
+  String get journalDayEntry => 'Eguneko sarrera';
+  @override
+  String get journalDayTasks => 'Eguneko zereginak';
+  @override
   String journalWeek(int week) => '$week. astea';
   @override
   String journalDueOn(String day) => 'Epea: $day';

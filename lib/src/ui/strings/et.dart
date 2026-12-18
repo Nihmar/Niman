@@ -2570,6 +2570,10 @@ final class EstonianStrings extends Strings {
   @override
   String get journalEvents => 'Sündmused';
   @override
+  String get journalDayEntry => 'Päeva sissekanne';
+  @override
+  String get journalDayTasks => 'Päeva ülesanded';
+  @override
   String journalWeek(int week) => 'Nädal $week';
   @override
   String journalDueOn(String day) => 'Tähtaeg $day';

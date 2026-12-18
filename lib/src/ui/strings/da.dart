@@ -2578,6 +2578,10 @@ final class DanishStrings extends Strings {
   @override
   String get journalEvents => 'Begivenheder';
   @override
+  String get journalDayEntry => 'Dagens indlæg';
+  @override
+  String get journalDayTasks => 'Dagens opgaver';
+  @override
   String journalWeek(int week) => 'Uge $week';
   @override
   String journalDueOn(String day) => 'Forfalder $day';

@@ -2648,6 +2648,10 @@ final class UkrainianStrings extends Strings {
   @override
   String get journalEvents => 'Події';
   @override
+  String get journalDayEntry => 'Запис дня';
+  @override
+  String get journalDayTasks => 'Завдання дня';
+  @override
   String journalWeek(int week) => 'Тиждень $week';
   @override
   String journalDueOn(String day) => 'Термін $day';

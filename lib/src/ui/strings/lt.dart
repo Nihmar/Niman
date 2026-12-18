@@ -2626,6 +2626,10 @@ final class LithuanianStrings extends Strings {
   @override
   String get journalEvents => 'Įvykiai';
   @override
+  String get journalDayEntry => 'Dienos įrašas';
+  @override
+  String get journalDayTasks => 'Dienos užduotys';
+  @override
   String journalWeek(int week) => 'Savaitė $week';
   @override
   String journalDueOn(String day) => 'Terminas $day';

@@ -1561,6 +1561,8 @@ final class AppStrings {
   static String get journalFabToday => _s.journalFabToday;
   static String journalDueOn(String day) => _s.journalDueOn(day);
   static String get journalEvents => _s.journalEvents;
+  static String get journalDayEntry => _s.journalDayEntry;
+  static String get journalDayTasks => _s.journalDayTasks;
   static String journalWeek(int week) => _s.journalWeek(week);
   static String get commandsTitle => _s.commandsTitle;
   static String get commandsIntro => _s.commandsIntro;

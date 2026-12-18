@@ -2547,6 +2547,10 @@ final class TurkishStrings extends Strings {
   @override
   String get journalEvents => 'Etkinlikler';
   @override
+  String get journalDayEntry => 'Günün girdisi';
+  @override
+  String get journalDayTasks => 'Günün görevleri';
+  @override
   String journalWeek(int week) => 'Hafta $week';
   @override
   String journalDueOn(String day) => 'Son tarih $day';

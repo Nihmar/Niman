@@ -72,12 +72,61 @@ and the date picker follow the same day.
   the same calendar on a page of its own. On a phone tap a day to pick it;
   its card opens the entry or makes it, and Back returns to the calendar.
   Hidden from the navigation, a calendar icon in the phone's Notes bar opens
-  it.
+  it. On a wide window the Journal is a place of its own, with a column and a
+  day page: [below](#the-journal-on-a-wide-window).
 - Everywhere: the day in the strip over an entry, or *Journal: Show the
   calendar* in the command palette.
 
 The **+** button on the phone's Notes tab starts with *Today's journal
 entry*.
+
+### The Journal on a wide window
+
+On a desktop or a tablet the Journal is a place like Notes and Todo: the
+rail's **Journal** shows its own column beside a page for the day picked.
+
+- **The column**: the month — its name and the arrows to the month before and
+  after, at the height of the tabs beside it — with a dot under each day that
+  has an entry and an amber one under each day with an event, a **Today**
+  button, and **Recent**: the latest entries, a book, the day and the entry's
+  first words if they fit. The month is always six rows tall, so Today and the
+  entries stay where they are from one month to the next. A tap on a day shows
+  that day's page; a row opens the entry, and a right click on it opens the
+  tree's menu for it, as the dock's list does. The row of the entry on screen
+  is tinted, and the calendar follows it.
+- **The day page**: the day as a title ("Friday 18 December", *Today* beside it
+  when it is), then **Day's entry** — its first words, with **Open**, or *No
+  entry for this day* with **Create** — **Events**, with **Add event**, and
+  **Tasks of the day**, with **Add task**; under them the streak, the
+  **Weekly review** and *On this day*, which show once the entries are read,
+  so nothing moves as they are. The page reads about 660 px wide and scrolls.
+  A day is worked out when the day, the calendar file or the task list
+  changes, not while you scroll. A library with the Calendar feature off has
+  no Events section, one with Todo off no tasks.
+- **The rail, F9 and the column**: pressing **Journal** while it is the active
+  place shows or hides the column, as `F9` does; the choice is the one every
+  place shares.
+
+### An entry inside the Journal
+
+An entry opened from the Journal's page, its column or its calendar opens as it
+does everywhere (in the current tab, or in a tab of its own with the
+[setting](#which-tab-an-entry-opens-in)), but the Journal stays the place: the
+rail still marks it, the column is still the journal's with that entry's day
+chosen, and the note has the pane, with its right panel beside it. The strip
+over the entry keeps its arrows — they stay in the Journal — and its day goes
+to that day's page.
+
+- **Back to the day**: Back and the rail's **Journal** (`Ctrl/⌘+4`) show the
+  entry's day page again; the entry stays open in its tab. A day chosen in the
+  column does the same, and so does closing the entry's tab.
+- **What the day holds**: at the right of the strip, how many events and tasks
+  the day has; either goes to its page. A pane too narrow for them leaves them
+  out.
+- **It ends** when the note on screen is not one of those entries: a note
+  opened from the tree, the search or a link, a tab of another note, or
+  another place pressed. Notes then is the place, with its tree. An entry opened
+  from Notes — the tree, the search, `Ctrl/⌘+Shift+J` — stays in Notes.
 
 ### Which tab an entry opens in
 
@@ -100,7 +149,7 @@ open in its tab. The setting belongs to the library and travels with it.
 
 ## Streak, on this day and the weekly review
 
-Under the calendar the journal says three things of the entries you have,
+Under the calendar — on a wide window, under the day's page — the journal says three things of the entries you have,
 and keeps nothing new for them — they are read from the entries, the
 calendar file and `done.txt`:
 
@@ -127,8 +176,8 @@ what it shows leaves the day, and the files stay as they are.
 
 A `calendar.txt` at the library root (the plain-text calendar
 [terokarvinen.com/2021/calendar-txt](https://terokarvinen.com/2021/calendar-txt/))
-has its events shown where the day is read: in the dock's journal pane and
-in the phone's day card, in an **Events** section above **Due**, with the
+has its events shown where the day is read: in the dock's journal pane, on
+the Journal's day page and in the phone's day card, in an **Events** section above **Due**, with the
 day's goals — the week's, the month's, the year's — as a header over them
 (`Week 42`, `October`, `2026`), in the goal green a goal's head wears in
 `calendar.txt`. **Settings → Journal → Calendar → Event times** reads an

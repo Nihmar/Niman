@@ -22,7 +22,7 @@ import 'package:niman/src/ui/dock/outline_dock_pane.dart';
 import 'package:niman/src/ui/dock/right_dock.dart';
 import 'package:niman/src/ui/history/note_version_screen.dart';
 import 'package:niman/src/ui/home/home_screen.dart';
-import 'package:niman/src/ui/journal/journal_browser.dart';
+import 'package:niman/src/ui/journal/journal_day_page.dart';
 import 'package:niman/src/ui/kinds/flashcards/deck_review_source.dart';
 import 'package:niman/src/ui/kinds/flashcards/review_run.dart';
 import 'package:niman/src/ui/kinds/flashcards/review_tab.dart';
@@ -288,7 +288,7 @@ void main() {
         await tester.sendKeyEvent(LogicalKeyboardKey.enter);
         await settle(tester);
 
-        expect(find.byType(JournalBrowser), findsOne);
+        expect(find.byType(JournalDayPage), findsOne);
         expect(
           tester.widget<ShellRail>(find.byType(ShellRail)).current,
           ShellTab.journal,

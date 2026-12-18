@@ -13,9 +13,9 @@ void main() {
     expect(placeColumnOf(ShellTab.todo), PlaceColumn.todo);
   });
 
-  test('the Journal keeps the notes tree and the Books their own slot, '
-      'until each has a column', () {
-    expect(placeColumnOf(ShellTab.journal), PlaceColumn.notes);
+  test('the Journal has its own column, and the Books their own slot, '
+      'until they have one', () {
+    expect(placeColumnOf(ShellTab.journal), PlaceColumn.journal);
     expect(placeColumnOf(ShellTab.shelf), isNull);
   });
 

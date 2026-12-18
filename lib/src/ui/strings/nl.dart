@@ -2637,6 +2637,10 @@ final class DutchStrings extends Strings {
   @override
   String get journalEvents => 'Gebeurtenissen';
   @override
+  String get journalDayEntry => 'Notitie van de dag';
+  @override
+  String get journalDayTasks => 'Taken van de dag';
+  @override
   String journalWeek(int week) => 'Week $week';
   @override
   String journalDueOn(String day) => 'Vervalt op $day';

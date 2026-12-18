@@ -2676,6 +2676,10 @@ final class FrenchStrings extends Strings {
   @override
   String get journalEvents => 'Événements';
   @override
+  String get journalDayEntry => 'Entrée du jour';
+  @override
+  String get journalDayTasks => 'Tâches du jour';
+  @override
   String journalWeek(int week) => 'Semaine $week';
   @override
   String journalDueOn(String day) => 'À faire pour le $day';

@@ -2613,6 +2613,10 @@ final class IcelandicStrings extends Strings {
   @override
   String get journalEvents => 'Viðburðir';
   @override
+  String get journalDayEntry => 'Færsla dagsins';
+  @override
+  String get journalDayTasks => 'Verkefni dagsins';
+  @override
   String journalWeek(int week) => 'Vika $week';
   @override
   String journalDueOn(String day) => 'Á gjalddaga $day';

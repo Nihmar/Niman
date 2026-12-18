@@ -2643,6 +2643,10 @@ final class BelarusianStrings extends Strings {
   @override
   String get journalEvents => 'Падзеі';
   @override
+  String get journalDayEntry => 'Запіс дня';
+  @override
+  String get journalDayTasks => 'Заданні дня';
+  @override
   String journalWeek(int week) => 'Тыдзень $week';
   @override
   String journalDueOn(String day) => 'Тэрмін $day';

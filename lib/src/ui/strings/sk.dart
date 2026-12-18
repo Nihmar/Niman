@@ -2617,6 +2617,10 @@ final class SlovakStrings extends Strings {
   @override
   String get journalEvents => 'Udalosti';
   @override
+  String get journalDayEntry => 'Záznam dňa';
+  @override
+  String get journalDayTasks => 'Úlohy dňa';
+  @override
   String journalWeek(int week) => 'Týždeň $week';
   @override
   String journalDueOn(String day) => 'Termín $day';

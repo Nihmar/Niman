@@ -2607,6 +2607,10 @@ final class AlbanianStrings extends Strings {
   @override
   String get journalEvents => 'Ngjarjet';
   @override
+  String get journalDayEntry => 'Hyrja e ditës';
+  @override
+  String get journalDayTasks => 'Detyrat e ditës';
+  @override
   String journalWeek(int week) => 'Java $week';
   @override
   String journalDueOn(String day) => 'Afati $day';

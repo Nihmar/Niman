@@ -2653,6 +2653,10 @@ final class GermanStrings extends Strings {
   @override
   String get journalEvents => 'Termine';
   @override
+  String get journalDayEntry => 'Eintrag des Tages';
+  @override
+  String get journalDayTasks => 'Aufgaben des Tages';
+  @override
   String journalWeek(int week) => 'Woche $week';
   @override
   String journalDueOn(String day) => 'Fällig am $day';

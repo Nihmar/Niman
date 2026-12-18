@@ -2612,6 +2612,10 @@ final class GalicianStrings extends Strings {
   @override
   String get journalEvents => 'Eventos';
   @override
+  String get journalDayEntry => 'Entrada do día';
+  @override
+  String get journalDayTasks => 'Tarefas do día';
+  @override
   String journalWeek(int week) => 'Semana $week';
   @override
   String journalDueOn(String day) => 'Vence o $day';

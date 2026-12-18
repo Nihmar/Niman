@@ -13,8 +13,8 @@ import 'package:niman/src/calendar/calendar_store.dart';
 import 'package:niman/src/calendar/calendar_writer.dart';
 import 'package:niman/src/calendar/parser.dart';
 import 'package:niman/src/core/theme_tokens.dart';
-import 'package:niman/src/journal/journal_summary.dart';
 import 'package:niman/src/ui/journal/journal_calendar.dart';
+import 'package:niman/src/ui/journal/journal_controller.dart';
 import 'package:niman/src/ui/journal/journal_day_card.dart';
 import 'package:niman/src/ui/journal/journal_day_events.dart';
 import 'package:niman/src/ui/journal/journal_dock_create_row.dart';
@@ -181,10 +181,16 @@ final class JournalBrowser extends StatefulWidget {
 Set<String> _noTokens() => const <String>{};
 
 final class _JournalBrowserState extends State<JournalBrowser> {
-  late DateTime _month = DateTime(widget.today.year, widget.today.month);
-  late DateTime _selected = widget.today;
+  late final JournalController _journal = JournalController(
+    entryDays: widget.entryDays,
+    readEntry: widget.readEntry,
+    today: widget.today,
+    revision: widget.revision,
+    isShown: widget.isShown,
+    shownChanges: widget.shownChanges,
+  )..addListener(_changed);
 
-  /// Whether the dock picked [_selected] itself (#712): an empty day is
+  /// Whether the dock picked the selected day itself (#712): an empty day is
   /// picked, not opened, and the offer to make it sits under the calendar.
   bool _picked = false;
 
@@ -198,98 +204,44 @@ final class _JournalBrowserState extends State<JournalBrowser> {
   /// The occurrences the open edit covers, when the event repeats.
   CalendarOccurrenceScope? _editingScope;
 
-  List<DateTime> _days = const [];
-
-  /// Whether the days with an entry have been read. Until then only the
-  /// calendar shows: what is under it would be drawn for a journal with no
-  /// entries, and move when they arrive.
-  bool _loaded = false;
-
-  Map<DateTime, String> _summaries = const {};
-
-  /// How many of the latest entries the list shows.
-  static const _recent = 5;
-
-  /// The entries changed while the journal was out of sight.
-  bool _stale = false;
-
-  bool get _shown => widget.isShown?.call() ?? true;
+  /// The journal's state changed: the browser is drawn from it.
+  void _changed() => setState(() {});
 
   @override
   void initState() {
     super.initState();
-    widget.shownChanges?.addListener(_shownChanged);
-    _reload();
+    _journal.refresh();
   }
 
   @override
   void didUpdateWidget(covariant JournalBrowser oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.shownChanges != widget.shownChanges) {
-      oldWidget.shownChanges?.removeListener(_shownChanged);
-      widget.shownChanges?.addListener(_shownChanged);
-    }
-    if (oldWidget.revision != widget.revision) _reload();
+    _journal
+      ..today = widget.today
+      ..watch(isShown: widget.isShown, shownChanges: widget.shownChanges)
+      ..revision = widget.revision;
   }
 
   @override
   void dispose() {
-    widget.shownChanges?.removeListener(_shownChanged);
+    _journal.dispose();
     super.dispose();
-  }
-
-  /// Reads the entries again, once the journal is on screen.
-  void _reload() {
-    if (!_shown) {
-      _stale = true;
-      return;
-    }
-    _stale = false;
-    unawaited(_load());
-  }
-
-  void _shownChanged() {
-    if (_stale && _shown) _reload();
-  }
-
-  Future<void> _load() async {
-    List<DateTime>? read;
-    try {
-      read = await widget.entryDays();
-    } finally {
-      if (mounted && !_loaded) setState(() => _loaded = true);
-    }
-    final days = read;
-    if (!mounted || days == null) return;
-    setState(() => _days = days);
-    final latest = days.reversed.take(_recent).toList();
-    final summaries = <DateTime, String>{};
-    for (final day in latest) {
-      try {
-        summaries[day] = journalSummary(await widget.readEntry(day));
-      } on Object {
-        summaries[day] = '';
-      }
-    }
-    if (mounted) setState(() => _summaries = summaries);
   }
 
   void _tap(DateTime day) {
     if (widget.large) {
-      setState(() => _selected = day);
+      _journal.select(day);
       return;
     }
-    if (day == widget.today || _days.contains(day)) {
+    if (day == widget.today || _journal.daySet.contains(day)) {
       _open(day);
       return;
     }
     // A dock tap on an empty day picks it instead of opening it: the
     // question the phone answers with a dialog is answered here under the
     // calendar (#712).
-    setState(() {
-      _selected = day;
-      _picked = true;
-    });
+    setState(() => _picked = true);
+    _journal.select(day);
   }
 
   /// Opens [day], letting go of an empty day the dock picked before
@@ -304,18 +256,14 @@ final class _JournalBrowserState extends State<JournalBrowser> {
   /// with it (#788): the Create row would speak for a day no longer on
   /// screen.
   void _showMonth(DateTime month) {
-    setState(() {
-      _month = month;
-      if (!widget.large) _picked = false;
-    });
+    if (!widget.large) _picked = false;
+    _journal.showMonth(month);
+    setState(() {});
   }
 
   void _toToday() {
-    setState(() {
-      _month = DateTime(widget.today.year, widget.today.month);
-      _selected = widget.today;
-      _picked = false;
-    });
+    _picked = false;
+    _journal.toToday();
     if (!widget.large) widget.onOpenDay(widget.today);
   }
 
@@ -324,12 +272,12 @@ final class _JournalBrowserState extends State<JournalBrowser> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final words = MaterialLocalizations.of(context);
-    final entries = _days.toSet();
+    final entries = _journal.daySet;
     final heading = theme.textTheme.labelSmall?.copyWith(
       color: scheme.onSurfaceVariant,
       letterSpacing: 0.6,
     );
-    final latest = _days.reversed.take(_recent).toList();
+    final latest = _journal.latest;
     return ListView(
       key: const Key('journal-browser'),
       padding: EdgeInsets.all(widget.large ? 18 : 12),
@@ -339,25 +287,25 @@ final class _JournalBrowserState extends State<JournalBrowser> {
           isShown: widget.isShown,
           shownChanges: widget.shownChanges,
           builder: (context) => JournalCalendar(
-            month: _month,
+            month: _journal.month,
             entries: entries,
             daysWithEvents:
                 widget.eventDaysIn?.call(
-                  _month,
-                  DateTime(_month.year, _month.month + 1, 0),
+                  _journal.month,
+                  DateTime(_journal.month.year, _journal.month.month + 1, 0),
                 ) ??
                 const <DateTime>{},
             eventColour: Theme.of(context)
                 .extension<SyntaxColors>()
                 ?.calendarTime,
             today: widget.today,
-            selected: widget.large || _picked ? _selected : null,
+            selected: widget.large || _picked ? _journal.selected : null,
             cell: widget.large ? 44 : 34,
             onDay: _tap,
             onMonth: _showMonth,
           ),
         ),
-        if (_loaded) ...[
+        if (_journal.loaded) ...[
           const SizedBox(height: 8),
           // A wrap, not a row: the dock's island is narrow and a phone's
           // card narrower still, and a control that cannot be reached is
@@ -375,26 +323,31 @@ final class _JournalBrowserState extends State<JournalBrowser> {
               // Beside Today in the dock; a phone gets them in the day card's
               // own second row, where the thumb already is (#730).
               if (!widget.large)
-                ..._dayActions(context, hasEntry: entries.contains(_selected)),
+                ..._dayActions(
+                  context,
+                  hasEntry: entries.contains(_journal.selected),
+                ),
             ],
           ),
           if (widget.large) ...[
             const SizedBox(height: 14),
             JournalDayCard(
-              day: _selected,
-              hasEntry: entries.contains(_selected),
-              onOpen: () => widget.onOpenDay(_selected, confirmed: true),
+              day: _journal.selected,
+              hasEntry: entries.contains(_journal.selected),
+              onOpen: () =>
+                  widget.onOpenDay(_journal.selected, confirmed: true),
               actions: _dayActions(
                 context,
-                hasEntry: entries.contains(_selected),
+                hasEntry: entries.contains(_journal.selected),
               ),
             ),
           ] else ...[
-            if (_picked && !entries.contains(_selected)) ...[
+            if (_picked && !entries.contains(_journal.selected)) ...[
               const SizedBox(height: 12),
               JournalDockCreateRow(
-                day: _selected,
-                onCreate: () => widget.onOpenDay(_selected, confirmed: true),
+                day: _journal.selected,
+                onCreate: () =>
+                    widget.onOpenDay(_journal.selected, confirmed: true),
               ),
             ],
             // The form sits where the calendar is, under it: a dialog would
@@ -411,7 +364,7 @@ final class _JournalBrowserState extends State<JournalBrowser> {
               shownChanges: widget.shownChanges,
               builder: (context) {
                 final day = widget.large
-                    ? _selected
+                    ? _journal.selected
                     : widget.focusDay ?? widget.today;
                 return JournalDayEvents(
                   goals: widget.goalsOn?.call(day) ?? const <CalendarLine>[],
@@ -442,7 +395,7 @@ final class _JournalBrowserState extends State<JournalBrowser> {
               shownChanges: widget.shownChanges,
               builder: (context) {
                 final day = widget.large
-                    ? _selected
+                    ? _journal.selected
                     : widget.focusDay ?? widget.today;
                 return JournalDueTasks(
                   day: day,
@@ -453,7 +406,7 @@ final class _JournalBrowserState extends State<JournalBrowser> {
               },
             ),
           JournalInsights(
-            days: _days,
+            days: _journal.days,
             today: widget.today,
             readEntry: widget.readEntry,
             onOpenDay: _open,
@@ -469,7 +422,7 @@ final class _JournalBrowserState extends State<JournalBrowser> {
             for (final day in latest)
               JournalRecentEntry(
                 day: day,
-                summary: _summaries[day],
+                summary: _journal.summaryOf(day),
                 heading: heading,
                 dense: !widget.large,
                 onOpen: () => _open(day),
@@ -503,7 +456,8 @@ final class _JournalBrowserState extends State<JournalBrowser> {
   /// read from the widget when the action is carried out.
   JournalEventRunner get _eventRunner => JournalEventRunner(
     offered: _offered,
-    paneDay: () => widget.large ? _selected : widget.focusDay ?? widget.today,
+    paneDay: () =>
+        widget.large ? _journal.selected : widget.focusDay ?? widget.today,
     onEdit: (day, entry, scope) =>
         _openForm(day: day, editing: entry, scope: scope),
     onSkip: (entry) => widget.onSkipEvent?.call(entry),
@@ -521,21 +475,21 @@ final class _JournalBrowserState extends State<JournalBrowser> {
       if (widget.onAddEvent != null)
         TextButton.icon(
           key: const Key('journal-add-event'),
-          onPressed: () => _openForm(day: _selected),
+          onPressed: () => _openForm(day: _journal.selected),
           icon: const Icon(Icons.event_outlined, size: 18),
           label: Text(AppStrings.calendarAddEvent),
         ),
       if (widget.onAddTask != null)
         TextButton.icon(
           key: const Key('journal-add-task'),
-          onPressed: () => widget.onAddTask!(_selected),
+          onPressed: () => widget.onAddTask!(_journal.selected),
           icon: const Icon(Icons.check_box_outlined, size: 18),
           label: Text(AppStrings.todoAddTooltip),
         ),
       if (!hasEntry)
         TextButton.icon(
           key: const Key('journal-new-entry'),
-          onPressed: () => widget.onOpenDay(_selected, confirmed: true),
+          onPressed: () => widget.onOpenDay(_journal.selected, confirmed: true),
           icon: const Icon(Icons.note_add_outlined, size: 18),
           label: Text(AppStrings.journalNewEntry),
         ),

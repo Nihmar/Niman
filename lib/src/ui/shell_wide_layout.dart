@@ -193,6 +193,7 @@ final class ShellWideLayout {
       (wide() && nav.tab == ShellTab.search) ||
       sidebarShowsStudy ||
       tabs.contentTabShows ||
+      (wide() && nav.journalEntryOpen) ||
       (nav.tab == ShellTab.quickNote && !quickNote.choosing);
 
   /// Whether the left island shows the search in place of the tree
@@ -206,6 +207,11 @@ final class ShellWideLayout {
 
   /// Whether a sidebar view holds the left island instead of the tree.
   bool get sidebarShowsView => sidebarShowsSearch || sidebarShowsStudy;
+
+  /// Whether the place on screen holds its own notes: a tab of one of them
+  /// shown leaves it where it is, a sidebar view or the Journal on an entry
+  /// (`ShellNavigationState.shownNote` decides which tabs stay).
+  bool get keepsPlace => sidebarShowsView || nav.journalEntryOpen;
 
   /// A tab's screen on the wide layout: one island on the base, as the
   /// tree, the panes and the dock are on Files. No band above it: the
@@ -355,8 +361,10 @@ final class ShellWideLayout {
   void destinationSelected(ShellTab tab) {
     final ofColumn = placeColumnOf(tab) != null;
     // Only the column moves: the tabs would close the note, as the phone's
-    // bar does.
-    if (wide() && ofColumn && nav.tab == tab) return toggleTree();
+    // bar does. The Journal on one of its entries is shown its page first.
+    if (wide() && ofColumn && nav.tab == tab && !nav.journalEntryOpen) {
+      return toggleTree();
+    }
     tabs.destinationSelected(tab);
     if (!wide()) return;
     if (treeShape != TreeShape.over) return;
@@ -435,6 +443,7 @@ final class ShellWideLayout {
       wide() &&
       (dock.overlayShown ||
           _treeOverShown ||
+          nav.journalEntryOpen ||
           tabs.contentTabShows ||
           sidebarShowsView ||
           compare.shows ||
@@ -459,6 +468,9 @@ final class ShellWideLayout {
     } else if (compare.shows) {
       // The compare page covers the note: it goes before the note (#906).
       compare.close();
+    } else if (nav.journalEntryOpen) {
+      // An entry opened in the Journal: back to its day.
+      nav.showJournalPage();
     } else if (tabs.contentTabShows) {
       tabs.closeContentTab();
     } else if (sidebarShowsView) {

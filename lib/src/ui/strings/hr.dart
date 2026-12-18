@@ -2648,6 +2648,10 @@ final class CroatianStrings extends Strings {
   @override
   String get journalEvents => 'Događaji';
   @override
+  String get journalDayEntry => 'Unos dana';
+  @override
+  String get journalDayTasks => 'Zadaće dana';
+  @override
   String journalWeek(int week) => 'Tjedan $week';
   @override
   String journalDueOn(String day) => 'Rok $day';

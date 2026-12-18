@@ -2635,6 +2635,10 @@ final class ItalianStrings extends Strings {
   @override
   String get journalEvents => 'Eventi';
   @override
+  String get journalDayEntry => 'Voce del giorno';
+  @override
+  String get journalDayTasks => 'Attività del giorno';
+  @override
   String journalWeek(int week) => 'Settimana $week';
   @override
   String journalDueOn(String day) => 'In scadenza $day';

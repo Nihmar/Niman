@@ -2605,6 +2605,10 @@ final class CzechStrings extends Strings {
   @override
   String get journalEvents => 'Události';
   @override
+  String get journalDayEntry => 'Záznam dne';
+  @override
+  String get journalDayTasks => 'Úkoly dne';
+  @override
   String journalWeek(int week) => 'Týden $week';
   @override
   String journalDueOn(String day) => 'Termín $day';

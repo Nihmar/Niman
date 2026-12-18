@@ -1097,7 +1097,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     workspace: _workspace,
     missing: widget.controller.tree.missingPaths,
     show: (path) {
-      if (mounted) _opener.fromSearch(path);
+      if (mounted) _opener.fromHistory(path);
     },
   );
 
@@ -1159,7 +1159,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       closeKey: Key('content-tab-close-${tab.name}'),
       icon: destinationOf(tab).icon,
       label: destinationOf(tab).label,
-      selected: _tab == tab,
+      selected: _tabs.contentTabShows && _tab == tab,
       focused: !w.isSplit || w.focused == pane,
       onTap: () => _tabs.showContentTab(tab, pane),
       onClose: _tabs.closeContentTab,
@@ -1203,7 +1203,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     // stays open beside the note being edited in the other one (#975).
     if (_compare.shownIn(pane)) setState(_compare.hide);
     if (pane == _reviewPaneShown) _reviewTab.show(on: false);
-    if (_tab != ShellTab.files && !_wideLayout.sidebarShowsView) {
+    if (_tab != ShellTab.files && !_wideLayout.keepsPlace) {
       _tabs.destinationSelected(ShellTab.files);
     }
   }
@@ -1257,9 +1257,9 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       templates: _templateFlow,
       guard: _guard,
       onOpen: (path, {required newTab}) =>
-          _opener.open(path, followsLink: true, newTab: newTab),
+          _opener.entry(path, newTab: newTab, followsLink: true),
       onCreated: (path, caret, {required newTab}) =>
-          _opener.open(path, caret: caret, newTab: newTab),
+          _opener.entry(path, caret: caret, newTab: newTab),
     );
     _tasks.open();
     _annotations.watchReading();
@@ -1689,6 +1689,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   /// The journal's calendar, strip and recent entries (#7).
   late final ShellJournalUi _journalUi = ShellJournalUi(
     controller: widget.controller,
+    nav: _nav,
     journal: () => _settings.journal,
     flow: _journalFlow,
     tasks: _tasks.todo,
@@ -1762,6 +1763,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     searchSlot: (controller) => _bodies.searchSlot(controller, tree: true),
     study: () => _study,
     todoColumn: _bodies.todoColumn,
+    journalColumn: _bodies.journalColumn,
     panes: _notePanes.panes,
     zenPanes: _notePanes.zenPanes,
     treeDivider: _wideLayout.treeDivider,

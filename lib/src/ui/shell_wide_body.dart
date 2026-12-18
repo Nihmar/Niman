@@ -62,6 +62,7 @@ final class ShellWideBody {
     required this.searchSlot,
     required this.study,
     required this.todoColumn,
+    required this.journalColumn,
     required this.panes,
     required this.zenPanes,
     required this.treeDivider,
@@ -117,6 +118,13 @@ final class ShellWideBody {
     required VoidCallback onPicked,
   })
   todoColumn;
+
+  /// The Journal place's column, asked as the Todo's is.
+  final Widget Function({
+    required double headerHeight,
+    required VoidCallback onPicked,
+  })
+  journalColumn;
 
   /// The panes of the wide layout (#23).
   final Widget Function(LibrarySession controller) panes;
@@ -328,6 +336,10 @@ final class ShellWideBody {
           PlaceColumn.search => searchSlot(controller),
           PlaceColumn.study => study().view(context),
           PlaceColumn.todo => todoColumn(
+            headerHeight: headerHeight,
+            onPicked: _closeOver,
+          ),
+          PlaceColumn.journal => journalColumn(
             headerHeight: headerHeight,
             onPicked: _closeOver,
           ),

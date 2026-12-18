@@ -2336,6 +2336,10 @@ final class ChineseStrings extends Strings {
   @override
   String get journalEvents => '事件';
   @override
+  String get journalDayEntry => '当天的条目';
+  @override
+  String get journalDayTasks => '当天的任务';
+  @override
   String journalWeek(int week) => '第 $week 周';
   @override
   String journalDueOn(String day) => '$day 到期';

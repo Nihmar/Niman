@@ -1460,6 +1460,12 @@ abstract base class Strings {
   /// The journal's own heading over a day's events (#730).
   String get journalEvents;
 
+  /// The day page's heading over the day's entry.
+  String get journalDayEntry;
+
+  /// The day page's heading over the tasks due that day.
+  String get journalDayTasks;
+
   /// The week a goal covers: `Week 42` (#730).
   String journalWeek(int week);
   String get commandsTitle;

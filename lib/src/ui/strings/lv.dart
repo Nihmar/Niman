@@ -2574,6 +2574,10 @@ final class LatvianStrings extends Strings {
   @override
   String get journalEvents => 'Notikumi';
   @override
+  String get journalDayEntry => 'Dienas ieraksts';
+  @override
+  String get journalDayTasks => 'Dienas uzdevumi';
+  @override
   String journalWeek(int week) => 'Nedēļa $week';
   @override
   String journalDueOn(String day) => 'Termiņš $day';

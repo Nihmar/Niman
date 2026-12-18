@@ -2617,6 +2617,10 @@ final class BulgarianStrings extends Strings {
   @override
   String get journalEvents => 'Събития';
   @override
+  String get journalDayEntry => 'Запис за деня';
+  @override
+  String get journalDayTasks => 'Задачи за деня';
+  @override
   String journalWeek(int week) => 'Седмица $week';
   @override
   String journalDueOn(String day) => 'Срок $day';

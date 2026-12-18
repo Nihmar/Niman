@@ -19,7 +19,7 @@ import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/hidden_slot.dart';
 import 'package:niman/src/ui/home/home_screen.dart';
-import 'package:niman/src/ui/journal/journal_browser.dart';
+import 'package:niman/src/ui/journal/journal_day_page.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/note_tab_bar.dart';
 import 'package:niman/src/ui/note_view.dart';
@@ -290,7 +290,7 @@ void main() {
     await tester.tap(railDest('journal'));
     await settle(tester);
 
-    expect(find.byType(JournalBrowser), findsOne);
+    expect(find.byType(JournalDayPage), findsOne);
     expect(
       tester
           .widget<HiddenSlot>(find.byKey(const Key('content-pane-journal')))
@@ -378,7 +378,7 @@ void main() {
           .hidden,
       isFalse,
     );
-    expect(find.byType(JournalBrowser), findsOne);
+    expect(find.byType(JournalDayPage), findsOne);
   });
 
   // #770: the chip shows the content over a note that stays mounted

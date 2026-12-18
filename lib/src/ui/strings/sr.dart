@@ -2644,6 +2644,10 @@ final class SerbianStrings extends Strings {
   @override
   String get journalEvents => 'Догађаји';
   @override
+  String get journalDayEntry => 'Унос дана';
+  @override
+  String get journalDayTasks => 'Задаци дана';
+  @override
   String journalWeek(int week) => 'Недеља $week';
   @override
   String journalDueOn(String day) => 'Рок $day';

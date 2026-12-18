@@ -15,6 +15,7 @@ final class JournalDueTasks extends StatelessWidget {
     required this.tasks,
     required this.heading,
     this.onOpenTasks,
+    this.headed = true,
     super.key,
   });
 
@@ -30,6 +31,10 @@ final class JournalDueTasks extends StatelessWidget {
   /// Opens the task list, from a task's tap.
   final VoidCallback? onOpenTasks;
 
+  /// Whether the list carries its own label. A page that heads the section
+  /// itself says no.
+  final bool headed;
+
   @override
   Widget build(BuildContext context) {
     if (tasks.isEmpty) return const SizedBox.shrink();
@@ -38,11 +43,13 @@ final class JournalDueTasks extends StatelessWidget {
       key: const Key('journal-due'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: 16),
-        Text(
-          AppStrings.journalDueOn(formatDateTime(day, 'ddd D')).toUpperCase(),
-          style: heading,
-        ),
+        if (headed) ...[
+          const SizedBox(height: 16),
+          Text(
+            AppStrings.journalDueOn(formatDateTime(day, 'ddd D')).toUpperCase(),
+            style: heading,
+          ),
+        ],
         for (final task in tasks)
           ListTile(
             dense: true,

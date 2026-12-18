@@ -86,9 +86,13 @@ final class ShellTabSwitch {
   ShellTab get startTab => nav.startTab(wide: wide());
 
   /// Whether a content tab (Home, Todo or the Journal) is what the panes
-  /// show (#712).
+  /// show (#712). The Journal showing one of its entries is not: the panes
+  /// show the note.
   bool get contentTabShows =>
-      wide() && nav.contentTab != null && nav.tab == nav.contentTab;
+      wide() &&
+      nav.contentTab != null &&
+      nav.tab == nav.contentTab &&
+      !nav.journalEntryOpen;
 
   /// Which pane draws [ShellNavigationState.contentTab]: the one it opened
   /// in, or pane 0 when the window is not split and that pane is not on
@@ -171,7 +175,9 @@ final class ShellTabSwitch {
     reviewTab.show(on: false);
     update(() {
       compare.hide();
-      nav.pin(tab, pane);
+      nav
+        ..showJournalPage()
+        ..pin(tab, pane);
       workspace.focus(pane);
       noteFade.closed();
     });
@@ -217,6 +223,10 @@ final class ShellTabSwitch {
     // A wide window opens Settings over the note instead of in its place
     // (#202); the phone keeps it as a tab.
     if (tab == ShellTab.settings && wide()) return openSettings();
+    // The Journal on one of its entries: its button shows its day page.
+    if (tab == ShellTab.journal && wide() && nav.journalEntryOpen) {
+      return nav.showJournalPage();
+    }
     // Tapping the tab a note was opened from closes the note: the tab is
     // already selected, so nothing else would happen.
     if (tab == nav.tab && !selection.treeVisible) return closeNote();

@@ -2592,6 +2592,10 @@ final class HungarianStrings extends Strings {
   @override
   String get journalEvents => 'Események';
   @override
+  String get journalDayEntry => 'A nap bejegyzése';
+  @override
+  String get journalDayTasks => 'A nap feladatai';
+  @override
   String journalWeek(int week) => 'Hét $week';
   @override
   String journalDueOn(String day) => 'Határidő: $day';

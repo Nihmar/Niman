@@ -12,7 +12,8 @@ import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/hidden_slot.dart';
 import 'package:niman/src/ui/home/home_screen.dart';
-import 'package:niman/src/ui/journal/journal_browser.dart';
+import 'package:niman/src/ui/journal/journal_column.dart';
+import 'package:niman/src/ui/journal/journal_day_page.dart';
 import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/rail/shell_rail.dart';
 import 'package:niman/src/ui/search_screen.dart';
@@ -91,10 +92,10 @@ void main() {
     expect(find.byType(SearchScreen).hitTestable(), findsOne);
     expect(todoHeader, findsNothing);
 
-    // The Journal has no column of its own yet: the tree stays by it.
     await go(tester, 'journal');
-    expect(treeHeader, findsOne);
-    expect(find.byType(JournalBrowser), findsOne);
+    expect(find.byKey(const Key('journal-header')), findsOne);
+    expect(treeHeader, findsNothing);
+    expect(find.byType(JournalDayPage), findsOne);
 
     await go(tester, 'files');
     expect(treeHeader, findsOne);
@@ -206,7 +207,8 @@ void main() {
       'the Todo column': find.byType(TodoColumn, skipOffstage: false),
       'the Todo page': find.byType(TodoTab, skipOffstage: false),
       'Home': find.byType(HomeScreen, skipOffstage: false),
-      'the Journal': find.byType(JournalBrowser, skipOffstage: false),
+      'the Journal column': find.byType(JournalColumn, skipOffstage: false),
+      'the Journal page': find.byType(JournalDayPage, skipOffstage: false),
       'the search': find.byType(SearchScreen, skipOffstage: false),
     };
 
@@ -310,7 +312,7 @@ void main() {
       await settle(tester);
       expect(kept['the Todo page'], findsNothing);
       expect(kept['Home'], findsOne);
-      expect(kept['the Journal'], findsOne);
+      expect(kept['the Journal page'], findsOne);
       expect(place(tester), ShellTab.files);
     }, variant: desktopDensity);
   });

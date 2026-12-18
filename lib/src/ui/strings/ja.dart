@@ -2386,6 +2386,10 @@ final class JapaneseStrings extends Strings {
   @override
   String get journalEvents => 'イベント';
   @override
+  String get journalDayEntry => 'その日のエントリ';
+  @override
+  String get journalDayTasks => 'その日のタスク';
+  @override
   String journalWeek(int week) => '第$week週';
   @override
   String journalDueOn(String day) => '$day が期限';

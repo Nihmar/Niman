@@ -2674,6 +2674,10 @@ final class PolishStrings extends Strings {
   @override
   String get journalEvents => 'Wydarzenia';
   @override
+  String get journalDayEntry => 'Wpis z tego dnia';
+  @override
+  String get journalDayTasks => 'Zadania na ten dzień';
+  @override
   String journalWeek(int week) => 'Tydzień $week';
   @override
   String journalDueOn(String day) => 'Termin: $day';

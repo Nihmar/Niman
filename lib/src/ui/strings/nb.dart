@@ -2583,6 +2583,10 @@ final class NorwegianStrings extends Strings {
   @override
   String get journalEvents => 'Hendelser';
   @override
+  String get journalDayEntry => 'Dagens innlegg';
+  @override
+  String get journalDayTasks => 'Dagens oppgaver';
+  @override
   String journalWeek(int week) => 'Uke $week';
   @override
   String journalDueOn(String day) => 'Forfaller $day';

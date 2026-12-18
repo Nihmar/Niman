@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/core/frame_log.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/shell_selection.dart';
 import 'package:niman/src/ui/shell_shown_note.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
@@ -45,7 +46,10 @@ final class ShellNoteOpener {
   /// opens the note in its preview (a template's `open` directive, #51).
   /// [followsLink] counts a link followed: a PDF or a book goes back to the
   /// link's place (#282). [newTab] gives it a tab of its own on a wide
-  /// window; a phone's notes all stay open as it is.
+  /// window; a phone's notes all stay open as it is. [fromJournal] is an
+  /// entry the journal's flow opens: with the Journal the place on a wide
+  /// window, it opens in the Journal, which stays the place; any other note
+  /// ends that.
   void open(
     String path, {
     String? anchor,
@@ -54,12 +58,16 @@ final class ShellNoteOpener {
     bool preview = false,
     bool followsLink = false,
     bool newTab = false,
+    bool fromJournal = false,
   }) {
     // A note opened right now shows only its preview: the IME has no
     // target and must go before the transition, or its resize lands
     // mid-fade.
     if (shown.preview) FocusManager.instance.primaryFocus?.unfocus();
     final wide = this.wide();
+    final nav = selection.nav;
+    final inJournal = fromJournal && wide && nav.tab == ShellTab.journal;
+    if (wide) nav.openedNote(path, inJournal: inJournal);
     selection.open(
       path,
       request: OpenRequest(anchor: anchor, caret: caret, find: find),
@@ -69,8 +77,28 @@ final class ShellNoteOpener {
     );
     // After the selection, which would otherwise take the note for one
     // reopened and read it twice.
-    if (newTab && wide) workspace.show(path, newTab: true);
+    if (wide && (newTab || inJournal)) workspace.show(path, newTab: newTab);
   }
+
+  /// Opens the note a step through the history goes to: in the Journal when
+  /// it is one of the entries opened there.
+  void fromHistory(String path) =>
+      selection.nav.holdsEntry(path) ? entry(path) : fromSearch(path);
+
+  /// Opens the entry the journal's flow asks for: in the Journal when it is
+  /// the place on a wide window ([open]'s `fromJournal`).
+  void entry(
+    String path, {
+    int? caret,
+    bool newTab = false,
+    bool followsLink = false,
+  }) => open(
+    path,
+    caret: caret,
+    newTab: newTab,
+    followsLink: followsLink,
+    fromJournal: true,
+  );
 
   /// Opens the note a link leads to, at [anchor] when it names a heading.
   void fromLink(String path, [String? anchor]) {

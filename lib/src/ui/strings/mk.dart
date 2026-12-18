@@ -2623,6 +2623,10 @@ final class MacedonianStrings extends Strings {
   @override
   String get journalEvents => 'Настани';
   @override
+  String get journalDayEntry => 'Запис за денот';
+  @override
+  String get journalDayTasks => 'Задачи за денот';
+  @override
   String journalWeek(int week) => 'Недела $week';
   @override
   String journalDueOn(String day) => 'Рок $day';

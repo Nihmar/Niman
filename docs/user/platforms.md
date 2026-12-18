@@ -708,9 +708,9 @@ Every place has the left column that suits it, in the one island beside the
 panes: **Notes** the tree (or the grid), **Search** the search with its tag
 tree, **Study** the decks, **Todo** the task views — **All dates**, **Overdue**,
 **Today**, **Next 7 days** and **No date**, then the projects, contexts and
-tags of the open tasks, each with how many it opens ([tasks](tasks.md#the-todo-column)).
-The **Journal** has no column of its own yet and keeps the notes' tree beside
-its calendar. **Home** has none: its page takes the island's width, and the
+tags of the open tasks, each with how many it opens ([tasks](tasks.md#the-todo-column)),
+**Journal** its month, **Today** and the latest entries
+([journal](journal.md#the-journal-on-a-wide-window)). **Home** has none: its page takes the island's width, and the
 sidebar's toggle (and `F9`) stays where it is, disabled. A place's column is
 built on its first visit and kept, hidden, behind the others: the tree keeps
 its scroll and its open folders, the search its query, the task views their
@@ -722,7 +722,11 @@ and the Journal are content destinations: they open as a pinned tab in the
 focused pane — the chip at the far end of its tab row, so opening or closing
 it moves no note tab. Every one opened stays mounted behind the notes, its
 filter, its scroll and its place kept, and going from one to another builds
-none of them, nor the notes, again; the chip's ✕ lets its page go.
+none of them, nor the notes, again; the chip's ✕ lets its page go. A note
+opened from the Journal's own page, column or calendar is the exception that
+keeps the place: the Journal stays the destination while that entry is on
+screen, with its column and the note's right panel
+([journal](journal.md#an-entry-inside-the-journal)).
 
 The sidebar's choice — column shown or hidden — is one, kept across places: hide
 it on Notes and it is hidden on Todo, and Home, which has none, does not change
@@ -739,8 +743,9 @@ counts — brings the notes back first, and then does what it says.
 
 On a tablet Home, Todo and the Journal are pages that want the width (#1266):
 the column steps aside while one shows, the sidebar's toggle lays it over the
-page, and a note opened from the tree takes the pane back with the tree beside
-it again. One of them on screen when a window grows from narrow to wide
+page — the Journal's month included, and a day or an entry picked in it closes
+it again — and a note opened from the tree takes the pane back with the tree
+beside it again. One of them on screen when a window grows from narrow to wide
 becomes that pinned tab. A phone keeps its one-screen-per-destination model,
 and the Search sidebar's tag tree is the two-level list there
 ([settings](settings.md#navigation)).

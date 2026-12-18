@@ -28,7 +28,8 @@ The Mac's menu bar holds the same commands, each with its key:
   [web capture](web-capture.md#paste-as-markdown)); `Ctrl/⌘+V` still
   pastes the plain text
 - `Ctrl/⌘+Shift+J` — today's [journal](journal.md) entry, made first when
-  there is none
+  there is none; from the Journal place it opens there, and Back (or
+  `Ctrl/⌘+4`) returns to its [day page](journal.md#an-entry-inside-the-journal)
 - `Ctrl/⌘+Shift+Page Up` / `Page Down` — the journal entry before / after
   the one on screen
 - `Ctrl/⌘+Shift+F` — the search sidebar: show it and put the cursor in

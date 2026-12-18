@@ -2686,6 +2686,10 @@ final class GreekStrings extends Strings {
   @override
   String get journalEvents => 'Συμβάντα';
   @override
+  String get journalDayEntry => 'Καταχώριση της ημέρας';
+  @override
+  String get journalDayTasks => 'Καθήκοντα της ημέρας';
+  @override
   String journalWeek(int week) => 'Εβδομάδα $week';
   @override
   String journalDueOn(String day) => 'Προθεσμία $day';

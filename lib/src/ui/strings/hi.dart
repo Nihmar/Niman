@@ -2552,6 +2552,10 @@ final class HindiStrings extends Strings {
   @override
   String get journalEvents => 'ईवेंट';
   @override
+  String get journalDayEntry => 'दिन की प्रविष्टि';
+  @override
+  String get journalDayTasks => 'दिन के कार्य';
+  @override
   String journalWeek(int week) => 'सप्ताह $week';
   @override
   String journalDueOn(String day) => 'नियत तिथि $day';
