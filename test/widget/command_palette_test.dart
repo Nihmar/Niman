@@ -172,6 +172,7 @@ void main() {
       bool withTasks = true,
       bool withText = true,
       bool beside = true,
+      bool showAll = true,
     }) async {
       picked = null;
       closed = false;
@@ -188,6 +189,7 @@ void main() {
                   context,
                   filter: filter,
                   beside: beside,
+                  showAll: showAll,
                   tasks: withTasks ? tasks : null,
                   commands: [
                     PaletteCommand.of(AppCommand.newNote),
@@ -403,6 +405,15 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await tester.pumpAndSettle();
       expect((picked! as PaletteShowAllChoice).text, 'quote');
+    });
+
+    testWidgets('has no last row where there is no column to list the results '
+        'in', (tester) async {
+      await openAll(tester, showAll: false);
+      await type(tester, 'quote');
+      namesFor('quote').complete(const []);
+      await tester.pump();
+      expect(find.byKey(const Key('palette-show-all')), findsNothing);
     });
 
     testWidgets('where the results do not open beside, the row says so', (

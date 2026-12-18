@@ -314,6 +314,30 @@ void main() {
     expect(find.byType(PaletteTaskLine), findsNothing);
   });
 
+  testWidgets('with Search off the text of the notes is not read, and no row '
+      'lists the results', (tester) async {
+    await pumpAt(tester, const Size(1400, 900));
+    controller.searchHits = const [
+      SearchHit(noteId: 0, path: 'beta.md', title: 'beta', snippet: ''),
+    ];
+    controller.features.value = const Features().withSwitch(
+      LibraryFeature.search,
+      on: false,
+    );
+    await settle(tester);
+    await keys(tester, LogicalKeyboardKey.keyO);
+    await type(tester, 'alp');
+    await tester.pump(const Duration(milliseconds: 300));
+    final paths = [
+      for (final line in tester.widgetList<PaletteNoteLine>(
+        find.byType(PaletteNoteLine),
+      ))
+        line.path,
+    ];
+    expect(paths, ['alpha.md'], reason: 'by name only');
+    expect(find.byKey(const Key('palette-show-all')), findsNothing);
+  });
+
   testWidgets('New note makes the note called what was typed, and opens it', (
     tester,
   ) async {

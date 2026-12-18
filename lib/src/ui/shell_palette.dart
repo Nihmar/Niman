@@ -100,6 +100,10 @@ final class ShellPalette {
     final handlers = shellCommands.handlers();
     final commands = _paletteCommands(handlers);
     final ops = controller.ops;
+    // The notes' text and the column that lists it are Search's, off with it.
+    final searchOn = controller.librarySettings.features.value.isOn(
+      LibraryFeature.search,
+    );
     final top = below == null
         ? CommandPalette.defaultTop
         : below.bottom + 6 - MediaQuery.paddingOf(context).top;
@@ -124,13 +128,14 @@ final class ShellPalette {
       settings: () => context.mounted ? _paletteSettings(context) : const [],
       homeActions: _homeActionsOffered,
       tasks: _paletteTasks(),
+      showAll: searchOn,
       beside: wide(),
       top: top,
       onTogglePin: (command) =>
           unawaited(PinnedCommands.toggle(controller, command)),
       searchNotes: (query) async =>
           ops == null ? const [] : await ops.notesNamed(query),
-      searchText: _notesWith,
+      searchText: searchOn ? _notesWith : null,
     );
     if (!context.mounted || choice == null) return;
     switch (choice) {

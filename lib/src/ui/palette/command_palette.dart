@@ -55,8 +55,9 @@ List<PaletteSetting> _noSettings() => const [];
 /// command (#208); null leaves the pins out. [offCommands] are the commands
 /// whose feature is off: never listed, they only let the palette say so when a
 /// query matches nothing else of the commands. [top] is how far under the
-/// window's top the panel hangs, and [beside] whether the last row's results
-/// open beside the open note.
+/// window's top the panel hangs, [showAll] whether there is a last row, with
+/// the Search column to list the results in, and [beside] whether they open
+/// beside the open note.
 Future<PaletteChoice?> showCommandPalette(
   BuildContext context, {
   required List<PaletteCommand> commands,
@@ -71,6 +72,7 @@ Future<PaletteChoice?> showCommandPalette(
   PaletteFilter filter = PaletteFilter.all,
   void Function(AppCommand command)? onTogglePin,
   bool beside = true,
+  bool showAll = true,
   double top = CommandPalette.defaultTop,
 }) {
   return showGeneralDialog<PaletteChoice>(
@@ -92,6 +94,7 @@ Future<PaletteChoice?> showCommandPalette(
       onTogglePin: onTogglePin,
       filter: filter,
       beside: beside,
+      showAll: showAll,
       top: top,
     ),
   );
@@ -113,6 +116,7 @@ final class CommandPalette extends StatefulWidget {
     this.onTogglePin,
     this.filter = PaletteFilter.all,
     this.beside = true,
+    this.showAll = true,
     this.top = defaultTop,
     super.key,
   });
@@ -158,6 +162,10 @@ final class CommandPalette extends StatefulWidget {
   /// Whether the last row's results open beside the open note: a phone's
   /// open as its page.
   final bool beside;
+
+  /// Whether a text typed has the last row, which lists every result: not
+  /// with the search switched off.
+  final bool showAll;
 
   /// How far under the window's top the panel hangs.
   final double top;
@@ -408,7 +416,8 @@ final class _CommandPaletteState extends State<CommandPalette> {
     _items = [
       for (final entry in _entries)
         if (entry is PaletteChoice) entry,
-      if (_query.text.trim().isNotEmpty) PaletteShowAllChoice(_query.text),
+      if (widget.showAll && _query.text.trim().isNotEmpty)
+        PaletteShowAllChoice(_query.text),
     ];
   }
 

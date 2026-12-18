@@ -31,6 +31,9 @@ says so). It lists, in this order:
   with that name, and opens it.
 - **Settings** — the rows of the settings that hold the words.
 
+With [Search switched off](features.md) the overlay finds notes by their name
+alone, and has no last row.
+
 The last row, set apart under the list and always there once something is
 typed, is **Show all results beside** (`Ctrl/⌘+Shift+F`): it shows the Search
 column on the text typed and puts the cursor in its field. With nothing typed
