@@ -13,8 +13,9 @@ void main() {
   late FakeLibrarySession controller;
   late FakeFilePicker filePicker;
 
-  setUp(() {
+  setUp(() async {
     controller = FakeLibrarySession();
+    await controller.showEveryPlace();
     filePicker = useFakeFilePicker();
   });
 

@@ -266,15 +266,15 @@ void main() {
     ) async {
       await pumpAt(tester, const Size(1200, 900));
       expect(find.byKey(const Key('rail-todo')), findsOne);
-      expect(find.byKey(const Key('rail-search')), findsOne);
+      expect(find.byKey(const Key('rail-journal')), findsOne);
 
       controller.features.value = offFeatures([
         LibraryFeature.todo,
-        LibraryFeature.search,
+        LibraryFeature.journal,
       ]);
       await settle(tester);
       expect(find.byKey(const Key('rail-todo')), findsNothing);
-      expect(find.byKey(const Key('rail-search')), findsNothing);
+      expect(find.byKey(const Key('rail-journal')), findsNothing);
       // The layout is where it was left.
       final saved = await controller.navigation;
       expect(saved.library, isNull);
@@ -283,7 +283,7 @@ void main() {
       controller.features.value = const Features();
       await settle(tester);
       expect(find.byKey(const Key('rail-todo')), findsOne);
-      expect(find.byKey(const Key('rail-search')), findsOne);
+      expect(find.byKey(const Key('rail-journal')), findsOne);
     });
 
     testWidgets('the phone: the bar follows, and the tab on screen gives way', (

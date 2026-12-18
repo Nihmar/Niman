@@ -89,6 +89,7 @@ void main() {
   testWidgets('the Search tab answers with notes, and offers the palette', (
     tester,
   ) async {
+    await controller.showEveryPlace();
     await pumpPhone(tester);
     await tester.tap(find.byKey(const Key('tab-search')));
     await settle(tester);

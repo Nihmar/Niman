@@ -56,7 +56,8 @@ void main() {
     await tester.pumpAndSettle();
 
     final saved = await session.navigation;
-    expect(saved.library?.hidden, {'todo'});
+    // What was never placed is placed now, Search and the quick note off.
+    expect(saved.library?.hidden, {'todo', 'search', 'quicknote'});
     expect(saved.device, isNull);
     expect(previewed(tester), [
       'home',
@@ -64,10 +65,25 @@ void main() {
       'journal',
       'shelf',
       'study',
-      'search',
-      'quicknote',
       'settings',
     ]);
+  });
+
+  testWidgets('Search and the quick note are off, to turn on', (tester) async {
+    await pump(tester);
+    for (final name in hiddenByDefault) {
+      final row = find.byKey(Key('navigation-switch-$name'));
+      expect(tester.widget<AppSwitch>(row).value, isFalse, reason: name);
+    }
+    expect(previewed(tester), isNot(contains('search')));
+
+    await tester.tap(find.byKey(const Key('navigation-switch-search')));
+    await tester.pumpAndSettle();
+
+    final saved = (await session.navigation).library!;
+    expect(saved.hidden, {'quicknote'});
+    expect(previewed(tester), contains('search'));
+    expect(previewed(tester), isNot(contains('quicknote')));
   });
 
   // Derived, not listed: a destination added later (the Home, #535) must
@@ -85,7 +101,11 @@ void main() {
   testWidgets('the last destination shown besides Settings keeps its switch '
       'on (#667)', (tester) async {
     await pump(tester);
-    for (final name in hideable.skip(1)) {
+    final shown = [
+      for (final name in hideable)
+        if (!hiddenByDefault.contains(name)) name,
+    ];
+    for (final name in shown.skip(1)) {
       await tester.tap(find.byKey(Key('navigation-switch-$name')));
       await tester.pumpAndSettle();
     }
@@ -115,7 +135,7 @@ void main() {
   testWidgets('dragging a row moves the destination', (tester) async {
     await pump(tester);
     final handle = find.descendant(
-      of: find.byKey(const Key('navigation-row-search')),
+      of: find.byKey(const Key('navigation-row-todo')),
       matching: find.byIcon(Icons.drag_handle),
     );
     final gesture = await tester.startGesture(tester.getCenter(handle));
@@ -127,8 +147,8 @@ void main() {
     await gesture.up();
     await tester.pumpAndSettle();
 
-    expect(previewed(tester).first, 'search');
-    expect((await session.navigation).library?.order.first, 'search');
+    expect(previewed(tester).first, 'todo');
+    expect((await session.navigation).library?.order.first, 'todo');
   });
 
   testWidgets('only on this device keeps the layout on the device', (
@@ -142,12 +162,12 @@ void main() {
 
     await tester.tap(find.text('Only on this device'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('navigation-switch-search')));
+    await tester.tap(find.byKey(const Key('navigation-switch-journal')));
     await tester.pumpAndSettle();
 
     var saved = await session.navigation;
     expect(saved.library?.hidden, {'todo'}, reason: 'the library untouched');
-    expect(saved.device?.hidden, {'todo', 'search'});
+    expect(saved.device?.hidden, {'todo', 'journal', 'search', 'quicknote'});
 
     await tester.tap(find.text('This library'));
     await tester.pumpAndSettle();
@@ -159,8 +179,6 @@ void main() {
       'journal',
       'shelf',
       'study',
-      'search',
-      'quicknote',
       'settings',
     ]);
   });
@@ -189,7 +207,7 @@ void main() {
     await tester.pumpAndSettle();
     final saved = (await session.navigation).library!;
     expect(saved.start, 'home', reason: 'kept, to come back with Home');
-    expect(saved.hidden, {'home'});
+    expect(saved.hidden, {'home', 'search', 'quicknote'});
     expect(
       find.text(
         AppStrings.navigationStartHidden(

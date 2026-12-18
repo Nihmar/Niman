@@ -57,7 +57,10 @@ void main() {
     );
   }
 
-  Future<void> pumpWide(WidgetTester tester) async {
+  // Every place shown unless told otherwise: the rail's behaviours are
+  // proved on the one that has all of them; the default is its own test.
+  Future<void> pumpWide(WidgetTester tester, {bool everyPlace = true}) async {
+    if (everyPlace) await controller.showEveryPlace();
     setSurfaceSize(tester, const Size(1200, 900));
     await tester.pumpWidget(buildApp());
     await tester.pump();
@@ -70,6 +73,20 @@ void main() {
 
   ShellTab railIndex(WidgetTester tester) =>
       tester.widget<ShellRail>(find.byType(ShellRail)).current;
+
+  testWidgets(
+    'wide: the rail has no Search and no quick note until asked for',
+    (tester) async {
+      await pumpWide(tester, everyPlace: false);
+
+      for (final name in ['home', 'files', 'todo', 'settings']) {
+        expect(railDest(name), findsOne);
+      }
+      expect(railDest('search'), findsNothing);
+      expect(railDest('quicknote'), findsNothing);
+    },
+    variant: desktopDensity,
+  );
 
   testWidgets('wide: the fixed rail shows the same 5 tabs, no bottom bar', (
     tester,
@@ -856,6 +873,71 @@ void main() {
     );
   });
 
+  Future<void> pressCtrlShift(
+    WidgetTester tester,
+    LogicalKeyboardKey key,
+  ) async {
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.sendKeyEvent(key);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await settle(tester);
+  }
+
+  // Search is off the rail by default; its key still opens the column, and
+  // the rail marks the place the column covers.
+  testWidgets('wide: with Search off the rail, its column marks the place it '
+      'covers', (tester) async {
+    await pumpWide(tester, everyPlace: false);
+    await tester.tap(railDest('todo'));
+    await settle(tester);
+    expect(railIndex(tester), ShellTab.todo);
+
+    await pressCtrlShift(tester, LogicalKeyboardKey.keyF);
+    expect(find.byKey(const Key('search-query')).hitTestable(), findsOne);
+    expect(railIndex(tester), ShellTab.todo);
+
+    await tester.tap(railDest('files'));
+    await settle(tester);
+    expect(railIndex(tester), ShellTab.files);
+    expect(find.byType(SearchScreen).hitTestable(), findsNothing);
+  }, variant: desktopDensity);
+
+  testWidgets('wide: the keys of the places off the rail still open them', (
+    tester,
+  ) async {
+    await pumpWide(tester, everyPlace: false);
+    expect(railDest('search'), findsNothing);
+    expect(railDest('quicknote'), findsNothing);
+
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit7);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await settle(tester);
+    expect(find.byKey(const Key('search-query')).hitTestable(), findsOne);
+
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit8);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await settle(tester);
+    expect(find.byType(QuickNoteTab), findsOne);
+  }, variant: desktopDensity);
+
+  testWidgets(
+    'wide: New offers the quick note when the rail has no item for it',
+    (tester) async {
+      await pumpWide(tester, everyPlace: false);
+      await tester.tap(railDest('new'));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('quick-note-action')));
+      await settle(tester);
+
+      expect(find.byType(QuickNoteTab), findsOne);
+    },
+    variant: desktopDensity,
+  );
+
   // The place whose list is the left column shows and hides it when
   // it is pressed again, as the title bar's toggle does.
   testWidgets('wide: the active place shows and hides its column', (
@@ -966,7 +1048,9 @@ void main() {
       reason: 'the rail, and the base between it and the islands',
     );
 
-    final short = RailMetrics.labelledHeight(9) - 1;
+    // The rail has every place but the two that are off by default.
+    final shown = shellDestinations().length - hiddenByDefault.length;
+    final short = RailMetrics.labelledHeight(shown) - 1;
     setSurfaceSize(tester, Size(1200, short));
     await tester.pumpAndSettle();
     expect(tester.getSize(railWidth).width, 42);

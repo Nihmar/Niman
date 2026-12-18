@@ -59,6 +59,14 @@ final class ShellNavigationState {
     if (shown(tabListenable.value) && !shown(value)) {
       hiddenReturn = tabListenable.value;
     }
+    // The search column takes the left island from the place on screen, and
+    // gives it back to it.
+    if (value == ShellTab.search && tabListenable.value != ShellTab.search) {
+      searchFrom = switch (tabListenable.value) {
+        ShellTab.quickNote || ShellTab.settings => ShellTab.files,
+        final from => from,
+      };
+    }
     // The Journal's own notes end with its place.
     if (value != ShellTab.journal) {
       _journalEntries.clear();
@@ -66,6 +74,16 @@ final class ShellNavigationState {
     }
     _place.value = value;
   }
+
+  /// The place the search column was opened over: what its close gives the
+  /// left island back to.
+  ShellTab searchFrom = ShellTab.files;
+
+  /// The place the rail marks while [tab] is on screen: the place itself,
+  /// except for a search column the rail has no item for, which marks the
+  /// place it was opened over.
+  ShellTab railPlace(ShellTab tab) =>
+      tab == ShellTab.search && !shown(ShellTab.search) ? searchFrom : tab;
 
   /// The note on screen while the Journal is the place and the note is one of
   /// its entries, null while it shows its day page (or another place is on

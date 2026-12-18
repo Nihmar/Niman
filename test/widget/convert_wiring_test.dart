@@ -217,6 +217,7 @@ void main() {
 
   group('on a phone', () {
     testWidgets("a search hit's menu converts the note", (tester) async {
+      await session.showEveryPlace();
       await openShell(tester, _phone);
       session.searchHits = const [
         SearchHit(noteId: 0, path: 'alpha.md', title: 'alpha', snippet: 'a'),

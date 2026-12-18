@@ -93,19 +93,24 @@ besides Settings stays shown: its switch is off-limits while it is the
 last one. The bar or the rail under or
 beside the list is a preview of the result.
 
-They start in this order, all shown: Home, Notes, Todo, Journal,
-[Books](shelf.md), Study, Search, Quick note, Settings. An order you made is
-kept: a destination it does not know yet shows after the one that comes before
-it here.
+They start in this order: Home, Notes, Todo, Journal, [Books](shelf.md),
+Study, Search, Quick note, Settings. Search and Quick note start **off**:
+the [search box](search.md#one-search) in the title bar and **New** are the
+way to them (Search is also `Ctrl+Shift+F`, Quick note `Ctrl+8`), and their
+switches here are off, to turn on. A layout you saved keeps what you chose for
+them; a destination it does not know yet takes the default and shows after
+the one that comes before it here.
 
 A destination whose feature is switched off in
 [Features](features.md) stays in this list, greyed, *Off in this library*,
 with **Off in Features ›** where its switch was; nothing is written to the
 layout for it, so turning the feature on restores what you had.
 
-A hidden destination is still in the command palette (*Go to: …*). On
-a phone it opens as a page, with a back arrow to where you were; on the
-desktop the rail simply has nothing selected.
+A hidden destination is still in the command palette (*Go to: …*) and
+keeps its key. On a phone it opens as a page, with a back arrow to where you
+were; on the desktop the rail simply has nothing selected — except for the
+search column with Search off the rail, which marks the place it covers, and
+whose ✕ gives the left column back to it.
 
 **Opens on** picks the destination the app opens on: where a library
 opens, and where the app comes back to after a restart. Any destination

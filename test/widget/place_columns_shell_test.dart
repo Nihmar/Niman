@@ -46,6 +46,7 @@ void main() {
   });
 
   Future<void> pumpWide(WidgetTester tester) async {
+    await controller.showEveryPlace();
     setSurfaceSize(tester, const Size(1400, 900));
     await tester.pumpWidget(
       ProviderScope(

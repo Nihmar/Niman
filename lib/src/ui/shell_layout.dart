@@ -63,6 +63,7 @@ final class ShellLayoutProps {
     required this.buildWideSlots,
     this.wideBackAvailable = _never,
     this.onWideBack,
+    this.railPlace = _same,
     this.noteTakesBack,
     this.tabTakesBack,
     this.onOpenPalette,
@@ -79,6 +80,7 @@ final class ShellLayoutProps {
 
   static bool _never() => false;
   static double _zero() => 0;
+  static ShellTab _same(ShellTab tab) => tab;
 
   /// The open library.
   final LibrarySession controller;
@@ -154,6 +156,10 @@ final class ShellLayoutProps {
 
   /// The destinations the rail shows, in order (#536).
   final List<ShellDestination> destinations;
+
+  /// The place the rail marks while [tab] is on screen: the search column,
+  /// which the rail may have no item for, marks the place it covers.
+  final ShellTab Function(ShellTab tab) railPlace;
 
   /// A tap on the bar or the rail; the shell decides what it means.
   final ValueChanged<ShellTab> onDestinationSelected;
@@ -483,7 +489,7 @@ final class WideShellLayout extends StatelessWidget {
                           valueListenable: props.tab,
                           builder: (context, tab, _) => ShellRail(
                             destinations: props.destinations,
-                            current: tab,
+                            current: props.railPlace(tab),
                             onDestinationSelected: props.onDestinationSelected,
                             actions: props.rail,
                             library: props.windowTitle,

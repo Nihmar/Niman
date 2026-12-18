@@ -1527,6 +1527,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       shellFocus: _shellFocus,
       tab: _nav.tabListenable,
       destinations: _nav.destinations,
+      railPlace: _nav.railPlace,
       onDestinationSelected: _wideLayout.destinationSelected,
       hiddenTab: !_nav.shown(_tab),
       onLeaveHiddenTab: _tabs.leaveHiddenTab,

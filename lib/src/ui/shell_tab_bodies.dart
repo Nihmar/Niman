@@ -111,7 +111,9 @@ final class ShellTabBodies {
       mounted: mounted,
     );
     // The folder menus ask the tab that holds Search to search in a folder.
-    treeMenus.searchInFolder = searchInFolder;
+    treeMenus
+      ..searchInFolder = searchInFolder
+      ..openQuickNote = () => unawaited(quickNote.openFromTile());
   }
 
   /// The open library.

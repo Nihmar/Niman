@@ -16,6 +16,7 @@ import 'package:niman/src/home/home_tile.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/kinds/flashcards/deck_review_source.dart';
+import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/window_controller.dart';
 import 'package:path/path.dart' as p;
 
@@ -216,7 +217,10 @@ void main() {
     tester,
   ) async {
     await controller.setNavigation(
-      const NavigationLayout(hidden: {'study'}),
+      NavigationLayout(
+        order: [for (final d in shellDestinations()) d.name],
+        hidden: const {'study'},
+      ),
       onDevice: false,
     );
     await boot(tester, size: const Size(400, 800));

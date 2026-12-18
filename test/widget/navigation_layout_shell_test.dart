@@ -238,13 +238,13 @@ void main() {
         onDevice: false,
       );
       await controller.setNavigation(
-        const NavigationLayout(start: 'search'),
+        const NavigationLayout(start: 'study'),
         onDevice: true,
       );
       await open(tester, const Size(390, 844));
       expect(
         tester.widget<ShellTabBar>(find.byType(ShellTabBar)).current,
-        ShellTab.search,
+        ShellTab.study,
       );
     });
   });

@@ -19,6 +19,9 @@ enum NewShellItem {
   /// A plain Markdown note.
   note,
 
+  /// The library's quick note, or the screen that picks it.
+  quickNote,
+
   /// A list note (frontmatter type: list) in the list folder.
   listNote,
 
@@ -71,6 +74,14 @@ List<PopupMenuEntry<NewShellItem>> newShellItemEntries(
       AppStrings.newNoteTitle,
       key: const Key('new-note-action'),
     ),
+    if (offers(AppCommand.quickNote))
+      _item(
+        context,
+        NewShellItem.quickNote,
+        Icons.edit_outlined,
+        AppStrings.quickNoteTitle,
+        key: const Key('quick-note-action'),
+      ),
     if (offers(AppCommand.newListNote))
       _item(
         context,

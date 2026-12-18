@@ -62,7 +62,7 @@ void main() {
   const targets = [
     'rail-home',
     'rail-files',
-    'rail-search',
+    'rail-todo',
     'rail-library',
     'rail-new',
     'rail-trash',
@@ -167,7 +167,7 @@ void main() {
     const pointer = {
       'rail-home': Size(76, 48),
       'rail-files': Size(76, 48),
-      'rail-search': Size(76, 48),
+      'rail-todo': Size(76, 48),
       'rail-library': Size(76, 48),
       'rail-new': Size(76, 48),
       'rail-trash': Size(76, 48),

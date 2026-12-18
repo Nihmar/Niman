@@ -2,6 +2,7 @@
 // one rule, in the navigation's own state.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/settings/features.dart';
+import 'package:niman/src/core/settings/navigation_layout.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/shell_navigation_state.dart';
 
@@ -107,5 +108,39 @@ void main() {
     nav.openedNote('notes/other.md', inJournal: false);
     expect(nav.tab, ShellTab.journal);
     expect(told, 0);
+  });
+
+  group('the search column', () {
+    test('remembers the place it covers, and the rail marks it', () {
+      nav
+        ..tab = ShellTab.todo
+        ..tab = ShellTab.search;
+      expect(nav.searchFrom, ShellTab.todo);
+      // Search has no item in the default rail.
+      expect(nav.railPlace(ShellTab.search), ShellTab.todo);
+      expect(nav.railPlace(ShellTab.files), ShellTab.files);
+    });
+
+    test('a rail that has the search item marks the search', () {
+      nav
+        ..place(const NavigationLayout(order: ['files', 'search', 'settings']))
+        ..tab = ShellTab.search;
+      expect(nav.railPlace(ShellTab.search), ShellTab.search);
+    });
+
+    test('the quick note and settings stand for the notes', () {
+      nav
+        ..tab = ShellTab.quickNote
+        ..tab = ShellTab.search;
+      expect(nav.searchFrom, ShellTab.files);
+    });
+
+    test('opened again from the search itself, keeps the place', () {
+      nav
+        ..tab = ShellTab.study
+        ..tab = ShellTab.search
+        ..tab = ShellTab.search;
+      expect(nav.searchFrom, ShellTab.study);
+    });
   });
 }
