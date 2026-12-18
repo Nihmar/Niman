@@ -18,8 +18,11 @@ void main() {
   late FakeLibrarySession controller;
   late FakeFilePicker filePicker;
 
-  setUp(() {
+  setUp(() async {
     controller = FakeLibrarySession();
+    // The phone's bar with every destination, as a layout saved before Search
+    // and the quick note were off by default has it.
+    await controller.showEveryPlace();
     filePicker = useFakeFilePicker();
   });
 
