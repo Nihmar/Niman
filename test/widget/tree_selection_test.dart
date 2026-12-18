@@ -593,7 +593,7 @@ void main() {
       await openShell(tester, _tablet);
       await startOn(tester, 'alpha.md');
 
-      await tester.tap(key('rail-search'));
+      await tester.tap(key('rail-todo'));
       await settle(tester);
       await tester.tap(key('rail-files'));
       await settle(tester);

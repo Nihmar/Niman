@@ -2578,6 +2578,10 @@ final class DanishStrings extends Strings {
   @override
   String get journalEvents => 'Begivenheder';
   @override
+  String get journalDayEntry => 'Dagens indlæg';
+  @override
+  String get journalDayTasks => 'Dagens opgaver';
+  @override
   String journalWeek(int week) => 'Uge $week';
   @override
   String journalDueOn(String day) => 'Forfalder $day';
@@ -2621,7 +2625,21 @@ final class DanishStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Med begge editorer slået til';
   @override
-  String get paletteHint => 'Søg i kommandoer og noter';
+  String get searchBoxLabel => 'Søg eller kør';
+  @override
+  String get searchCloseTooltip => 'Luk søgningen';
+  @override
+  String get paletteAll => 'Alle';
+  @override
+  String get paletteShowAllBeside => 'Vis alle resultater ved siden af';
+  @override
+  String get paletteShowAll => 'Vis alle resultater';
+  @override
+  String paletteNewNote(String text) => 'Ny note »$text«';
+  @override
+  String get paletteFilterFooter => 'tab for at filtrere';
+  @override
+  String get paletteHint => 'Søg i noter, opgaver og kommandoer';
   @override
   String get paletteNoResults => 'Intet passer';
   @override

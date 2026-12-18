@@ -2336,6 +2336,10 @@ final class ChineseStrings extends Strings {
   @override
   String get journalEvents => '事件';
   @override
+  String get journalDayEntry => '当天的条目';
+  @override
+  String get journalDayTasks => '当天的任务';
+  @override
   String journalWeek(int week) => '第 $week 周';
   @override
   String journalDueOn(String day) => '$day 到期';
@@ -2374,7 +2378,21 @@ final class ChineseStrings extends Strings {
   @override
   String get commandNeedTwoEditors => '两个编辑器均已启用';
   @override
-  String get paletteHint => '搜索命令和笔记';
+  String get searchBoxLabel => '搜索或运行';
+  @override
+  String get searchCloseTooltip => '关闭搜索';
+  @override
+  String get paletteAll => '全部';
+  @override
+  String get paletteShowAllBeside => '在旁边显示所有结果';
+  @override
+  String get paletteShowAll => '显示所有结果';
+  @override
+  String paletteNewNote(String text) => '新建笔记“$text”';
+  @override
+  String get paletteFilterFooter => 'tab 筛选';
+  @override
+  String get paletteHint => '搜索笔记、待办和命令';
   @override
   String get paletteNoResults => '没有匹配项';
   @override

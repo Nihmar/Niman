@@ -14,7 +14,9 @@ import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/column_row.dart';
 import 'package:niman/src/ui/hidden_slot.dart';
 import 'package:niman/src/ui/home/home_screen.dart';
-import 'package:niman/src/ui/journal/journal_browser.dart';
+import 'package:niman/src/ui/journal/journal_column.dart';
+import 'package:niman/src/ui/journal/journal_day_page.dart';
+import 'package:niman/src/ui/note_tab_bar.dart';
 import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/rail/shell_rail.dart';
 import 'package:niman/src/ui/search_screen.dart';
@@ -44,7 +46,8 @@ void main() {
     filePicker = useFakeFilePicker();
   });
 
-  Future<void> pumpWide(WidgetTester tester) async {
+  Future<void> pumpWide(WidgetTester tester, {bool everyPlace = true}) async {
+    if (everyPlace) await controller.showEveryPlace();
     setSurfaceSize(tester, const Size(1400, 900));
     await tester.pumpWidget(
       ProviderScope(
@@ -105,10 +108,10 @@ void main() {
     expect(find.byType(ShelfView), findsOne);
     expect(treeHeader, findsNothing);
 
-    // The Journal has no column of its own yet: the tree stays by it.
     await go(tester, 'journal');
-    expect(treeHeader, findsOne);
-    expect(find.byType(JournalBrowser), findsOne);
+    expect(find.byKey(const Key('journal-header')), findsOne);
+    expect(treeHeader, findsNothing);
+    expect(find.byType(JournalDayPage), findsOne);
 
     await go(tester, 'files');
     expect(treeHeader, findsOne);
@@ -262,6 +265,19 @@ void main() {
     expect(tester.getRect(find.byType(ShelfView)), page);
   }, variant: desktopDensity);
 
+  testWidgets('the Books header knows its column, the page built again while '
+      'Home shows', (tester) async {
+    await pumpWide(tester);
+    await go(tester, 'shelf');
+    await go(tester, 'home');
+    tester.view.physicalSize = tester.view.physicalSize + const Offset(40, 0);
+    await settle(tester);
+    await go(tester, 'shelf');
+    expect(shelfHeader, findsOne);
+    expect(find.byKey(const Key('shelf-state-all')), findsNothing);
+    expect(find.byKey(const Key('shelf-catalogs')), findsNothing);
+  }, variant: desktopDensity);
+
   testWidgets('a row of the Books column sets what the page shows, and the '
       'selected row is the one the page matches', (tester) async {
     await pumpWide(tester);
@@ -306,7 +322,8 @@ void main() {
       'the Books page': find.byType(ShelfView, skipOffstage: false),
       'the Books grid': find.byType(ShelfLibraryPage, skipOffstage: false),
       'Home': find.byType(HomeScreen, skipOffstage: false),
-      'the Journal': find.byType(JournalBrowser, skipOffstage: false),
+      'the Journal column': find.byType(JournalColumn, skipOffstage: false),
+      'the Journal page': find.byType(JournalDayPage, skipOffstage: false),
       'the search': find.byType(SearchScreen, skipOffstage: false),
     };
 
@@ -436,8 +453,120 @@ void main() {
       await settle(tester);
       expect(kept['the Todo page'], findsNothing);
       expect(kept['Home'], findsOne);
-      expect(kept['the Journal'], findsOne);
+      expect(kept['the Journal page'], findsOne);
       expect(place(tester), ShellTab.files);
+    }, variant: desktopDensity);
+  });
+
+  // The search column heads itself like the other places' columns, and its
+  // ✕ — or Esc in the field once it is empty — gives the island back to the
+  // place it covered.
+  group('the search column', () {
+    // The column stays mounted, out of sight: what is on screen is what a hit
+    // reaches.
+    final header = find.byKey(const Key('search-header')).hitTestable();
+    final close = find.byKey(const Key('search-close')).hitTestable();
+    final field = find.byKey(const Key('search-query')).hitTestable();
+
+    Future<void> openOver(WidgetTester tester, String place) async {
+      await go(tester, place);
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyF);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await settle(tester);
+    }
+
+    testWidgets("has its header at the tab row's height, with its tools", (
+      tester,
+    ) async {
+      await pumpWide(tester, everyPlace: false);
+      await openOver(tester, 'files');
+      expect(header, findsOne);
+      expect(
+        find.descendant(of: header, matching: find.text(AppStrings.tabSearch)),
+        findsOne,
+      );
+      expect(tester.getSize(header).height, NoteTabBar.rowHeight(touch: false));
+      // The replace and the bookmark are in it, and only there.
+      for (final tool in ['search-replace', 'search-save', 'search-close']) {
+        expect(find.byKey(Key(tool)), findsOne, reason: tool);
+        expect(
+          find.descendant(of: header, matching: find.byKey(Key(tool))),
+          findsOne,
+          reason: tool,
+        );
+      }
+      // The filters, the tags and the order stay reachable in the bar.
+      expect(find.byKey(const Key('open-tags')), findsOne);
+      expect(find.byKey(const Key('search-filters')), findsOne);
+    }, variant: desktopDensity);
+
+    testWidgets('its ✕ gives the left column back to the place it covered', (
+      tester,
+    ) async {
+      await pumpWide(tester, everyPlace: false);
+      for (final covered in [ShellTab.files, ShellTab.todo, ShellTab.journal]) {
+        await openOver(tester, covered.name);
+        expect(close, findsOne);
+        expect(place(tester), covered, reason: 'the rail marks it');
+        await tester.tap(close);
+        await settle(tester);
+        expect(place(tester), covered);
+        expect(header, findsNothing);
+        expect(find.byType(SearchScreen).hitTestable(), findsNothing);
+      }
+      expect(treeHeader, findsNothing);
+      expect(find.byKey(const Key('journal-header')), findsOne);
+    }, variant: desktopDensity);
+
+    testWidgets('Esc in its field clears the text, and closes it once empty', (
+      tester,
+    ) async {
+      await pumpWide(tester, everyPlace: false);
+      await openOver(tester, 'todo');
+      await tester.enterText(field, 'budget');
+      await tester.pump();
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pump();
+      expect(tester.widget<TextField>(field).controller?.text, isEmpty);
+      expect(header, findsOne);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await settle(tester);
+      expect(header, findsNothing);
+      expect(todoHeader, findsOne);
+      expect(place(tester), ShellTab.todo);
+    }, variant: desktopDensity);
+
+    testWidgets('is mounted once and kept: away and back builds neither it nor '
+        'the notes', (tester) async {
+      await pumpWide(tester, everyPlace: false);
+      await openOver(tester, 'files');
+      final screen = tester.state(find.byType(SearchScreen));
+      await tester.enterText(field, 'budget');
+      await tester.pump();
+      final tree = tester.state(find.byType(NoteTree, skipOffstage: false));
+
+      await go(tester, 'files');
+      await openOver(tester, 'files');
+      expect(tester.state(find.byType(SearchScreen)), same(screen));
+      expect(tester.widget<TextField>(field).controller?.text, 'budget');
+      expect(
+        tester.state(find.byType(NoteTree, skipOffstage: false)),
+        same(tree),
+      );
+    }, variant: desktopDensity);
+
+    testWidgets('Back on the column closes it too', (tester) async {
+      await pumpWide(tester, everyPlace: false);
+      await openOver(tester, 'todo');
+      expect(await tester.binding.handlePopRoute(), isTrue);
+      await settle(tester);
+      expect(header, findsNothing);
+      expect(place(tester), ShellTab.todo);
     }, variant: desktopDensity);
   });
 }

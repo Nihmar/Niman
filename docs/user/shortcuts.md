@@ -9,11 +9,12 @@ or iPhone with a hardware keyboard — `⌘` stands for
 would take a key macOS keeps, the Mac has a key of its own, named below.
 The Mac's menu bar holds the same commands, each with its key:
 
-- `Ctrl/⌘+Shift+P` — the command palette: commands and notes in one
-  search
-- `Ctrl/⌘+O` — go to a note (the palette, on notes alone): by its name,
-  an alias or a word of its title, from two characters; the name you
-  typed in full comes first
+- `Ctrl/⌘+Shift+P` — the command palette: commands, with the notes, the
+  tasks and the settings, in one search, opened on **Commands**
+- `Ctrl/⌘+O` — go to a note, and the same search opened on **All**: the notes
+  by their name, an alias or a word of their title, from two characters (the
+  name you typed in full comes first), then the ones that hold the words, the
+  open tasks and the commands (see [search](search.md#one-search))
 - `Ctrl/⌘+Shift+O` — open a Markdown file outside any library (see
   [organization](organization.md#opening-a-file-outside-any-library))
 - `Ctrl/⌘+N` — new note
@@ -28,7 +29,8 @@ The Mac's menu bar holds the same commands, each with its key:
   [web capture](web-capture.md#paste-as-markdown)); `Ctrl/⌘+V` still
   pastes the plain text
 - `Ctrl/⌘+Shift+J` — today's [journal](journal.md) entry, made first when
-  there is none
+  there is none; from the Journal place it opens there, and Back (or
+  `Ctrl/⌘+4`) returns to its [day page](journal.md#an-entry-inside-the-journal)
 - `Ctrl/⌘+Shift+Page Up` / `Page Down` — the journal entry before / after
   the one on screen
 - `Ctrl/⌘+Shift+F` — the search sidebar: show it and put the cursor in
@@ -82,7 +84,9 @@ The Mac's menu bar holds the same commands, each with its key:
 - `Ctrl/⌘+1…8` — [Home](home.md), Notes, Todo, [Journal](journal.md),
   [Books](shelf.md), [Study](flashcards.md#study-the-decks), Search and
   Quick note, the order of the navigation as shipped; a destination hidden
-  from it opens all the same
+  from it opens all the same — Search and Quick note are off the rail by
+  default, and `Ctrl/⌘+7` and `Ctrl/⌘+8` still open them (the search is also
+  `Ctrl/⌘+Shift+F`)
 - `Ctrl/⌘+,` — Settings (on a wide window, a floating one)
 
 Formatting, in both editors, on the note's selection:
@@ -385,27 +389,33 @@ never fires.
 
 ## The command palette
 
-`Ctrl+Shift+P` opens one field over whatever is on screen. It searches
-the app's commands and your notes by name at once:
+`Ctrl+Shift+P` opens one field over whatever is on screen, on the
+**Commands** chip; `Ctrl+O` opens the same on **All**. It searches the app's
+commands, your notes, your open tasks and the settings at once, in this order:
+Notes, Tasks, Commands, Settings (see [search](search.md#one-search)):
 
 - **Names.** Commands are named `Group: Verb`, such as *Editor: Switch to
   the WYSIWYG editor* or *Library: Re-index now*. A trailing `…` means
   the command will ask you something before it acts (*Note: Move…*).
 - **Keys.** A command that has a key shows it beside its name.
 - **Moving and choosing.** `↑`/`↓` move through the list, `↵` runs the
-  command or opens the note, and `Esc` closes the palette. The line at
-  its foot says so.
-- **Order.** Before you type, it offers the commands you used last and
-  the notes you had open. Once you type, what you used lately still
-  comes first.
+  command or opens the note or the task, `Tab` and `Shift+Tab` move between
+  the chips (*All*, *Notes*, *Tasks*, *Commands*) and `Esc` closes the palette.
+  The line at its foot says so. The last row, *Show all results beside*
+  (`Ctrl+Shift+F`), lists every result in the Search column.
+- **Order.** Before you type, it offers the notes you had open and the
+  commands you used last, the pinned ones first. Once you type, what you used
+  lately still comes first among the commands; the notes that have the words
+  in their name come before the ones that hold them.
 - **Only what works here.** It lists the commands that can run where you
   are: nothing about the note when none is open, no panes on a phone.
 
 Some commands have no key at all, such as renaming the note on screen or
 re-indexing the library: the palette is how you reach them.
 
-On a phone the **Search** page is the palette: whatever you type lists
-the matching commands above the notes found, and a tap runs one.
+On a phone the palette is its own thing (two fingers dragged down, or the ⚡ on
+the Search page), full width, with the same chips and groups; its last row,
+*Show all results*, opens the Search page on what was typed.
 
 In the file tree, `Ctrl+click` a note (or middle-click its tab to close
 it) to open it in a tab of its own — see

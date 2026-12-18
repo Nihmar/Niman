@@ -27,8 +27,12 @@ Widget _host(
   bool sidebarVisible = true,
   VoidCallback? onToggle,
   RailMetrics rail = const RailMetrics(touch: false, labelled: true),
+  Widget? history,
+  double tabsStart = 0,
 }) {
+  // A desktop's own bar: its density is a pointer's.
   return MaterialApp(
+    theme: ThemeData(visualDensity: VisualDensity.compact),
     home: Scaffold(
       body: AppTitleBar(
         title: 'Niman — note.md',
@@ -36,6 +40,14 @@ Widget _host(
         onToggleSidebar: onToggle ?? () {},
         rail: rail,
         window: window,
+        history: history,
+        tabsStart: tabsStart,
+        tabs: (drag) => Row(
+          children: [
+            const SizedBox(key: Key('first-tab'), width: 100, height: 30),
+            Expanded(child: drag),
+          ],
+        ),
       ),
     ),
   );
@@ -179,6 +191,74 @@ void main() {
     } finally {
       debugDefaultTargetPlatformOverride = null;
     }
+  });
+
+  // The history's arrows stand beside the toggle, and the tabs keep where the
+  // panes start.
+  group('the history arrows', () {
+    const arrows = SizedBox(
+      key: Key('arrows'),
+      width: AppTitleBar.historyWidth,
+      height: 30,
+    );
+
+    Future<void> pumpAt(WidgetTester tester, {double tabsStart = 340}) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(1400, 600);
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        _host(FakeWindowController(), history: arrows, tabsStart: tabsStart),
+      );
+    }
+
+    testWidgets('keep the tabs where the panes start, beside the toggle', (
+      tester,
+    ) async {
+      await pumpAt(tester);
+      final toggle = tester.getRect(find.byKey(const Key('toggle-sidebar')));
+      expect(tester.getTopLeft(find.byKey(const Key('first-tab'))).dx, 340);
+      expect(
+        tester.getRect(find.byKey(const Key('arrows'))).left,
+        toggle.right,
+      );
+    });
+
+    testWidgets('push the tabs only where the panes would start under them', (
+      tester,
+    ) async {
+      // The tree hidden: the panes start at the rail, under the arrows.
+      await pumpAt(tester, tabsStart: 90);
+      final arrowsRight = tester.getRect(find.byKey(const Key('arrows'))).right;
+      expect(
+        tester.getTopLeft(find.byKey(const Key('first-tab'))).dx,
+        greaterThan(arrowsRight),
+      );
+    });
+
+    testWidgets('give the name the room that is left, after them', (
+      tester,
+    ) async {
+      await pumpAt(tester);
+      final arrowsRight = tester.getRect(find.byKey(const Key('arrows'))).right;
+      final title = tester.getTopLeft(find.byType(MarqueeText).first);
+      expect(title.dx, greaterThanOrEqualTo(arrowsRight));
+    });
+
+    testWidgets('on a Mac follow the toggle past the lights', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+      try {
+        await pumpAt(tester, tabsStart: 400);
+        final toggle = tester.getRect(find.byKey(const Key('toggle-sidebar')));
+        expect(toggle.left, greaterThanOrEqualTo(70));
+        expect(
+          tester.getRect(find.byKey(const Key('arrows'))).left,
+          toggle.right,
+        );
+        expect(tester.getTopLeft(find.byKey(const Key('first-tab'))).dx, 400);
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
   });
 }
 

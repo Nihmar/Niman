@@ -2653,6 +2653,10 @@ final class GermanStrings extends Strings {
   @override
   String get journalEvents => 'Termine';
   @override
+  String get journalDayEntry => 'Eintrag des Tages';
+  @override
+  String get journalDayTasks => 'Aufgaben des Tages';
+  @override
   String journalWeek(int week) => 'Woche $week';
   @override
   String journalDueOn(String day) => 'Fällig am $day';
@@ -2697,7 +2701,21 @@ final class GermanStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Wenn beide Editoren aktiviert sind';
   @override
-  String get paletteHint => 'Befehle und Notizen suchen';
+  String get searchBoxLabel => 'Suchen oder ausführen';
+  @override
+  String get searchCloseTooltip => 'Suche schließen';
+  @override
+  String get paletteAll => 'Alle';
+  @override
+  String get paletteShowAllBeside => 'Alle Ergebnisse daneben anzeigen';
+  @override
+  String get paletteShowAll => 'Alle Ergebnisse anzeigen';
+  @override
+  String paletteNewNote(String text) => 'Neue Notiz „$text“';
+  @override
+  String get paletteFilterFooter => 'Tab zum Filtern';
+  @override
+  String get paletteHint => 'Notizen, Aufgaben und Befehle suchen';
   @override
   String get paletteNoResults => 'Keine Treffer';
   @override

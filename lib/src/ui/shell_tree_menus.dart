@@ -65,6 +65,9 @@ final class ShellTreeMenus {
   /// set by the tab bodies, which own the Search tab's requests.
   void Function(String folder)? searchInFolder;
 
+  /// Opens the quick note, which the New menu offers; set by the tab bodies.
+  VoidCallback? openQuickNote;
+
   /// The tree's right-click menus, which one opened and when: a row's and
   /// the background's were both seen on one click (0.0.9 test round).
   static const AppLogger _treeMenuLog = AppLogger(name: 'tree.menu');
@@ -220,6 +223,8 @@ final class ShellTreeMenus {
         unawaited(journal.openToday(context));
       case NewShellItem.note:
         unawaited(creates.createNote(context, parent: root));
+      case NewShellItem.quickNote:
+        openQuickNote?.call();
       case NewShellItem.listNote:
         unawaited(creates.createListNote(context));
       case NewShellItem.audioNote:

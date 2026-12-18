@@ -21,6 +21,7 @@ import 'package:niman/src/ui/ocr/ocr_file_actions.dart';
 import 'package:niman/src/ui/outside_files.dart';
 import 'package:niman/src/ui/palette/command_features.dart';
 import 'package:niman/src/ui/palette/command_needs.dart';
+import 'package:niman/src/ui/palette/palette_filter.dart';
 import 'package:niman/src/ui/shelf/add_catalog_flow.dart';
 import 'package:niman/src/ui/shell_annotation_flow.dart';
 import 'package:niman/src/ui/shell_compare_tab.dart';
@@ -295,9 +296,9 @@ final class ShellCommands {
   Map<AppCommand, VoidCallback> _all() {
     final note = shown.path;
     return {
-      AppCommand.openPalette: () => unawaited(palette().open(context())),
-      AppCommand.goToNote: () =>
-          unawaited(palette().open(context(), notesOnly: true)),
+      AppCommand.openPalette: () =>
+          unawaited(palette().open(context(), filter: PaletteFilter.commands)),
+      AppCommand.goToNote: () => unawaited(palette().open(context())),
       AppCommand.newNote: () => unawaited(createFlow.createNote(context())),
       AppCommand.captureWebPage: () =>
           unawaited(captureFlow.capture(context())),

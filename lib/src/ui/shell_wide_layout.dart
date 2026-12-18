@@ -56,7 +56,7 @@ final class ShellWideLayout {
     required this.context,
   }) {
     _bindReaderColumn();
-    bodies.shelf.columnBeside = () => columnBeside;
+    bodies.shelf.columnBeside = () => columnDocked;
   }
 
   /// Where the shell is: the tab on screen.
@@ -194,6 +194,7 @@ final class ShellWideLayout {
       (wide() && nav.tab == ShellTab.search) ||
       sidebarShowsStudy ||
       tabs.contentTabShows ||
+      (wide() && nav.journalEntryOpen) ||
       (nav.tab == ShellTab.quickNote && !quickNote.choosing);
 
   /// Whether the left island shows the search in place of the tree
@@ -207,6 +208,11 @@ final class ShellWideLayout {
 
   /// Whether a sidebar view holds the left island instead of the tree.
   bool get sidebarShowsView => sidebarShowsSearch || sidebarShowsStudy;
+
+  /// Whether the place on screen holds its own notes: a tab of one of them
+  /// shown leaves it where it is, a sidebar view or the Journal on an entry
+  /// (`ShellNavigationState.shownNote` decides which tabs stay).
+  bool get keepsPlace => sidebarShowsView || nav.journalEntryOpen;
 
   /// A tab's screen on the wide layout: one island on the base, as the
   /// tree, the panes and the dock are on Files. No band above it: the
@@ -296,13 +302,15 @@ final class ShellWideLayout {
   /// shows Home, Todo or the Journal — pages that want the width — or whose
   /// note is being written in. The dock is not counted: where the island
   /// leaves it no room, it lies over the note by its own rule.
-  TreeShape get treeShape {
+  TreeShape get treeShape => _shapeFor(page: tabs.contentTabShows);
+
+  TreeShape _shapeFor({required bool page}) {
     final theme = Theme.of(context());
     final size = MediaQuery.sizeOf(context());
     return treeShapeFor(
       touch: thumbDense(theme),
       portrait: size.height > size.width,
-      page: tabs.contentTabShows,
+      page: page,
       writing: wideBody().writing,
       panesBeside:
           size.width -
@@ -321,11 +329,16 @@ final class ShellWideLayout {
           ? selection.sidebarVisible
           : selection.treeOver);
 
-  /// Whether the column stands docked beside the panes, on screen: what a
+  /// Whether a content place's column stands docked beside its page: what a
   /// page that offers what its column offers leaves out. One lying over the
-  /// panes is not: it closes on a pick and the page has all it needs.
-  bool get columnBeside =>
-      treeShown && treeShape == TreeShape.beside && !immersive.inZen;
+  /// panes is not: it closes on a pick and the page has all it needs. It does
+  /// not ask which place is on screen: a page is built while another shows,
+  /// and is not built again when its own does.
+  bool get columnDocked =>
+      wide() &&
+      selection.sidebarVisible &&
+      _shapeFor(page: true) == TreeShape.beside &&
+      !immersive.inZen;
 
   /// The sidebar's toggle: the docked column's, or the one over the panes.
   /// It does nothing where the place has no column — the controls show it
@@ -362,8 +375,10 @@ final class ShellWideLayout {
   void destinationSelected(ShellTab tab) {
     final ofColumn = placeColumnOf(tab) != null;
     // Only the column moves: the tabs would close the note, as the phone's
-    // bar does.
-    if (wide() && ofColumn && nav.tab == tab) return toggleTree();
+    // bar does. The Journal on one of its entries is shown its page first.
+    if (wide() && ofColumn && nav.tab == tab && !nav.journalEntryOpen) {
+      return toggleTree();
+    }
     tabs.destinationSelected(tab);
     if (!wide()) return;
     if (treeShape != TreeShape.over) return;
@@ -442,6 +457,7 @@ final class ShellWideLayout {
       wide() &&
       (dock.overlayShown ||
           _treeOverShown ||
+          nav.journalEntryOpen ||
           tabs.contentTabShows ||
           sidebarShowsView ||
           compare.shows ||
@@ -466,9 +482,14 @@ final class ShellWideLayout {
     } else if (compare.shows) {
       // The compare page covers the note: it goes before the note (#906).
       compare.close();
+    } else if (nav.journalEntryOpen) {
+      // An entry opened in the Journal: back to its day.
+      nav.showJournalPage();
     } else if (tabs.contentTabShows) {
       tabs.closeContentTab();
-    } else if (sidebarShowsView) {
+    } else if (sidebarShowsSearch) {
+      tabs.closeSearch();
+    } else if (sidebarShowsStudy) {
       tabs.destinationSelected(ShellTab.files);
     } else if (!workspace.value.focusedPane.isEmpty) {
       // A new tab too: it goes as a note's tab does.

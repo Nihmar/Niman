@@ -2637,6 +2637,10 @@ final class DutchStrings extends Strings {
   @override
   String get journalEvents => 'Gebeurtenissen';
   @override
+  String get journalDayEntry => 'Notitie van de dag';
+  @override
+  String get journalDayTasks => 'Taken van de dag';
+  @override
   String journalWeek(int week) => 'Week $week';
   @override
   String journalDueOn(String day) => 'Vervalt op $day';
@@ -2683,7 +2687,21 @@ final class DutchStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Met beide editors ingeschakeld';
   @override
-  String get paletteHint => 'Opdrachten en notities zoeken';
+  String get searchBoxLabel => 'Zoeken of uitvoeren';
+  @override
+  String get searchCloseTooltip => 'Zoeken sluiten';
+  @override
+  String get paletteAll => 'Alles';
+  @override
+  String get paletteShowAllBeside => 'Alle resultaten ernaast tonen';
+  @override
+  String get paletteShowAll => 'Alle resultaten tonen';
+  @override
+  String paletteNewNote(String text) => 'Nieuwe notitie “$text”';
+  @override
+  String get paletteFilterFooter => 'tab om te filteren';
+  @override
+  String get paletteHint => 'Notities, taken en opdrachten zoeken';
   @override
   String get paletteNoResults => 'Niets gevonden';
   @override

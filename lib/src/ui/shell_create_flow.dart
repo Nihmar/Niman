@@ -96,6 +96,16 @@ final class ShellCreateFlow {
     });
   }
 
+  /// A plain Markdown note called [name], made where the library's rule puts
+  /// new notes and asking nothing: the palette's **New note «name»**.
+  Future<void> createNoteNamed(String name) => guard(() async {
+    final row = await controller.ops!.createNote(
+      parentPath: newItemRule.folder,
+      name: name,
+    );
+    onCreated((path: row.path, isDir: false, hasKind: false));
+  });
+
   /// A list note (T-TK-06): a note with `type: list` frontmatter in the
   /// configured list folder (default `Lists`), whatever is selected.
   Future<void> createListNote(BuildContext context) async {

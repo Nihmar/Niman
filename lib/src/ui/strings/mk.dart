@@ -2623,6 +2623,10 @@ final class MacedonianStrings extends Strings {
   @override
   String get journalEvents => 'Настани';
   @override
+  String get journalDayEntry => 'Запис за денот';
+  @override
+  String get journalDayTasks => 'Задачи за денот';
+  @override
   String journalWeek(int week) => 'Недела $week';
   @override
   String journalDueOn(String day) => 'Рок $day';
@@ -2669,7 +2673,21 @@ final class MacedonianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Со двата вклучени уредувачи';
   @override
-  String get paletteHint => 'Барај команди и белешки';
+  String get searchBoxLabel => 'Барај или изврши';
+  @override
+  String get searchCloseTooltip => 'Затвори го пребарувањето';
+  @override
+  String get paletteAll => 'Сè';
+  @override
+  String get paletteShowAllBeside => 'Прикажи ги сите резултати настрана';
+  @override
+  String get paletteShowAll => 'Прикажи ги сите резултати';
+  @override
+  String paletteNewNote(String text) => 'Нова белешка „$text“';
+  @override
+  String get paletteFilterFooter => 'tab за филтрирање';
+  @override
+  String get paletteHint => 'Барај белешки, задачи и команди';
   @override
   String get paletteNoResults => 'Нема совпаѓања';
   @override

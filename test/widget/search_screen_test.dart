@@ -1286,6 +1286,90 @@ void main() {
     expect(find.textContaining('one xy two', findRichText: true), findsOne);
     expect(tester.getSize(row).height, before);
   });
+  // The Search column of a wide window heads itself: the replace and the
+  // bookmark are in its header, with a ✕, and the query bar leaves them out.
+  group('as the column', () {
+    var closed = 0;
+
+    Widget column() => MaterialApp(
+      home: Scaffold(
+        body: SearchScreen(
+          controller: session,
+          onOpenNote: opened.add,
+          source: source,
+          replaceSource: FakeReplaceSource(),
+          column: (headerHeight: 38, onClose: () => closed++),
+        ),
+      ),
+    );
+
+    setUp(() => closed = 0);
+
+    testWidgets('the replace is in the header, disabled until there is '
+        'something to replace', (tester) async {
+      source.hits = [_hit('a.md')];
+      await tester.pumpWidget(column());
+      final header = find.byKey(const Key('search-header'));
+      final replace = find.byKey(const Key('search-replace'));
+      expect(find.descendant(of: header, matching: replace), findsOne);
+      expect(tester.widget<IconButton>(replace).onPressed, isNull);
+
+      await tester.enterText(find.byKey(const Key('search-query')), 'alpha');
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(tester.widget<IconButton>(replace).onPressed, isNotNull);
+      // One button, in its place whether it works or not.
+      expect(replace, findsOne);
+    });
+
+    testWidgets('the bookmark is in the header too, and the ✕ closes', (
+      tester,
+    ) async {
+      await tester.pumpWidget(column());
+      final header = find.byKey(const Key('search-header'));
+      expect(
+        find.descendant(
+          of: header,
+          matching: find.byKey(const Key('search-save')),
+        ),
+        findsOne,
+      );
+      await tester.tap(find.byKey(const Key('search-close')));
+      expect(closed, 1);
+    });
+
+    testWidgets('Esc clears the text, and with none left closes the column', (
+      tester,
+    ) async {
+      await tester.pumpWidget(column());
+      final field = find.byKey(const Key('search-query'));
+      await tester.enterText(field, 'alpha');
+      await tester.pump();
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pump();
+      expect(tester.widget<TextField>(field).controller?.text, isEmpty);
+      expect(closed, 0);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      expect(closed, 1);
+    });
+
+    testWidgets('a screen that is no column has no header, and Esc is left '
+        'alone', (tester) async {
+      await tester.pumpWidget(buildApp(source));
+      expect(find.byKey(const Key('search-header')), findsNothing);
+      await tester.enterText(find.byKey(const Key('search-query')), 'alpha');
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pump();
+      expect(
+        tester
+            .widget<TextField>(find.byKey(const Key('search-query')))
+            .controller
+            ?.text,
+        'alpha',
+      );
+      expect(find.byKey(const Key('search-save')), findsOne);
+    });
+  });
 }
 
 /// A source whose searches complete only after a microtask — for the

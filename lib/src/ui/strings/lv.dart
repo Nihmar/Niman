@@ -2574,6 +2574,10 @@ final class LatvianStrings extends Strings {
   @override
   String get journalEvents => 'Notikumi';
   @override
+  String get journalDayEntry => 'Dienas ieraksts';
+  @override
+  String get journalDayTasks => 'Dienas uzdevumi';
+  @override
   String journalWeek(int week) => 'Nedēļa $week';
   @override
   String journalDueOn(String day) => 'Termiņš $day';
@@ -2619,7 +2623,21 @@ final class LatvianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Ar abiem redaktoriem ieslēgtiem';
   @override
-  String get paletteHint => 'Meklēt komandas un piezīmes';
+  String get searchBoxLabel => 'Meklēt vai izpildīt';
+  @override
+  String get searchCloseTooltip => 'Aizvērt meklēšanu';
+  @override
+  String get paletteAll => 'Viss';
+  @override
+  String get paletteShowAllBeside => 'Rādīt visus rezultātus blakus';
+  @override
+  String get paletteShowAll => 'Rādīt visus rezultātus';
+  @override
+  String paletteNewNote(String text) => 'Jauna piezīme „$text“';
+  @override
+  String get paletteFilterFooter => 'tab filtrē';
+  @override
+  String get paletteHint => 'Meklēt piezīmes, uzdevumus un komandas';
   @override
   String get paletteNoResults => 'Nekas neatbilst';
   @override

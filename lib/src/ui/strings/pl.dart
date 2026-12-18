@@ -2674,6 +2674,10 @@ final class PolishStrings extends Strings {
   @override
   String get journalEvents => 'Wydarzenia';
   @override
+  String get journalDayEntry => 'Wpis z tego dnia';
+  @override
+  String get journalDayTasks => 'Zadania na ten dzień';
+  @override
   String journalWeek(int week) => 'Tydzień $week';
   @override
   String journalDueOn(String day) => 'Termin: $day';
@@ -2717,7 +2721,21 @@ final class PolishStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Gdy oba edytory są włączone';
   @override
-  String get paletteHint => 'Szukaj poleceń i notatek';
+  String get searchBoxLabel => 'Szukaj lub uruchom';
+  @override
+  String get searchCloseTooltip => 'Zamknij wyszukiwanie';
+  @override
+  String get paletteAll => 'Wszystko';
+  @override
+  String get paletteShowAllBeside => 'Pokaż wszystkie wyniki obok';
+  @override
+  String get paletteShowAll => 'Pokaż wszystkie wyniki';
+  @override
+  String paletteNewNote(String text) => 'Nowa notatka „$text”';
+  @override
+  String get paletteFilterFooter => 'tab filtruje';
+  @override
+  String get paletteHint => 'Szukaj notatek, zadań i poleceń';
   @override
   String get paletteNoResults => 'Brak wyników';
   @override

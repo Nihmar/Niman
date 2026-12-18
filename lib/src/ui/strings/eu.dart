@@ -2615,6 +2615,10 @@ final class BasqueStrings extends Strings {
   @override
   String get journalEvents => 'Gertaerak';
   @override
+  String get journalDayEntry => 'Eguneko sarrera';
+  @override
+  String get journalDayTasks => 'Eguneko zereginak';
+  @override
   String journalWeek(int week) => '$week. astea';
   @override
   String journalDueOn(String day) => 'Epea: $day';
@@ -2660,7 +2664,21 @@ final class BasqueStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Bi editoreak gaituta';
   @override
-  String get paletteHint => 'Bilatu komandoak eta oharrak';
+  String get searchBoxLabel => 'Bilatu edo exekutatu';
+  @override
+  String get searchCloseTooltip => 'Itxi bilaketa';
+  @override
+  String get paletteAll => 'Denak';
+  @override
+  String get paletteShowAllBeside => 'Erakutsi emaitza guztiak alboan';
+  @override
+  String get paletteShowAll => 'Erakutsi emaitza guztiak';
+  @override
+  String paletteNewNote(String text) => 'Ohar berria «$text»';
+  @override
+  String get paletteFilterFooter => 'tab iragazteko';
+  @override
+  String get paletteHint => 'Bilatu oharrak, zereginak eta komandoak';
   @override
   String get paletteNoResults => 'Ez dago bat datorrenik';
   @override

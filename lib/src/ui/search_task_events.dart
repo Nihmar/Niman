@@ -30,11 +30,21 @@ import 'package:niman/src/ui/todo_row_timing.dart' show TodoDueLabel;
 @immutable
 final class TaskEvents {
   /// Creates the source.
-  const new({required this.hits, required this.changes});
+  const new({
+    required this.hits,
+    required this.changes,
+    this.openTasks = _none,
+  });
+
+  static List<TaskEventHit> _none(String text) => const [];
 
   /// The rows a lone `+project`/`@context` token (`+thesis`, `@phone`)
   /// answers with.
   final List<TaskEventHit> Function(String token) hits;
+
+  /// The open tasks whose text holds the words typed (the palette's Tasks),
+  /// read from the snapshot in memory.
+  final List<TaskEventHit> Function(String text) openTasks;
 
   /// Notifies when the tasks or the calendar moved (the two controllers,
   /// merged).

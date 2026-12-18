@@ -2641,6 +2641,10 @@ final class CatalanStrings extends Strings {
   @override
   String get journalEvents => 'Esdeveniments';
   @override
+  String get journalDayEntry => 'Entrada del dia';
+  @override
+  String get journalDayTasks => 'Tasques del dia';
+  @override
   String journalWeek(int week) => 'Setmana $week';
   @override
   String journalDueOn(String day) => 'Venç el $day';
@@ -2686,7 +2690,21 @@ final class CatalanStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Amb tots dos editors activats';
   @override
-  String get paletteHint => 'Cerca ordres i notes';
+  String get searchBoxLabel => 'Cerca o executa';
+  @override
+  String get searchCloseTooltip => 'Tanca la cerca';
+  @override
+  String get paletteAll => 'Tot';
+  @override
+  String get paletteShowAllBeside => 'Mostra tots els resultats al costat';
+  @override
+  String get paletteShowAll => 'Mostra tots els resultats';
+  @override
+  String paletteNewNote(String text) => 'Nota nova «$text»';
+  @override
+  String get paletteFilterFooter => 'tab per filtrar';
+  @override
+  String get paletteHint => 'Cerca notes, tasques i ordres';
   @override
   String get paletteNoResults => 'Cap coincidència';
   @override

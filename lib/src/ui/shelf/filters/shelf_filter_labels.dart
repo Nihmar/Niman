@@ -25,11 +25,9 @@ abstract final class ShelfLabels {
     ShelfReadState.read => AppStrings.shelfRead,
   };
 
-  /// The title of the library's page under [filter]: the name of the row of
-  /// the column that shows exactly it, and the Shelf's own name for any other
-  /// mix of filters.
+  /// The title of the library's page under [filter]: the read state, when it
+  /// is all the filter there is, and the Shelf's own name otherwise.
   static String title(ShelfFilter filter) {
-    if (filter.isNone) return AppStrings.shelfAll;
     final state = filter.state;
     if (state != null && filter == ShelfFilter(state: state)) {
       return ShelfLabels.state(state);

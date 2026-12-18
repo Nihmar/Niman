@@ -2626,6 +2626,10 @@ final class LithuanianStrings extends Strings {
   @override
   String get journalEvents => 'Įvykiai';
   @override
+  String get journalDayEntry => 'Dienos įrašas';
+  @override
+  String get journalDayTasks => 'Dienos užduotys';
+  @override
   String journalWeek(int week) => 'Savaitė $week';
   @override
   String journalDueOn(String day) => 'Terminas $day';
@@ -2670,7 +2674,21 @@ final class LithuanianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Įjungus abu redaktorius';
   @override
-  String get paletteHint => 'Ieškoti komandų ir užrašų';
+  String get searchBoxLabel => 'Ieškoti arba vykdyti';
+  @override
+  String get searchCloseTooltip => 'Uždaryti paiešką';
+  @override
+  String get paletteAll => 'Viskas';
+  @override
+  String get paletteShowAllBeside => 'Rodyti visus rezultatus šone';
+  @override
+  String get paletteShowAll => 'Rodyti visus rezultatus';
+  @override
+  String paletteNewNote(String text) => 'Nauja pastaba „$text“';
+  @override
+  String get paletteFilterFooter => 'tab filtruoti';
+  @override
+  String get paletteHint => 'Ieškoti užrašų, užduočių ir komandų';
   @override
   String get paletteNoResults => 'Nieko nerasta';
   @override

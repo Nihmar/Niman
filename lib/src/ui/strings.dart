@@ -1561,6 +1561,8 @@ final class AppStrings {
   static String get journalFabToday => _s.journalFabToday;
   static String journalDueOn(String day) => _s.journalDueOn(day);
   static String get journalEvents => _s.journalEvents;
+  static String get journalDayEntry => _s.journalDayEntry;
+  static String get journalDayTasks => _s.journalDayTasks;
   static String journalWeek(int week) => _s.journalWeek(week);
   static String get commandsTitle => _s.commandsTitle;
   static String get commandsIntro => _s.commandsIntro;
@@ -1579,6 +1581,13 @@ final class AppStrings {
   static String get commandNeedZenRoom => _s.commandNeedZenRoom;
   static String get commandNeedPreview => _s.commandNeedPreview;
   static String get commandNeedTwoEditors => _s.commandNeedTwoEditors;
+  static String get searchBoxLabel => _s.searchBoxLabel;
+  static String get searchCloseTooltip => _s.searchCloseTooltip;
+  static String get paletteAll => _s.paletteAll;
+  static String get paletteShowAllBeside => _s.paletteShowAllBeside;
+  static String get paletteShowAll => _s.paletteShowAll;
+  static String paletteNewNote(String text) => _s.paletteNewNote(text);
+  static String get paletteFilterFooter => _s.paletteFilterFooter;
   static String get paletteHint => _s.paletteHint;
   static String get paletteNoResults => _s.paletteNoResults;
   static String get paletteCommands => _s.paletteCommands;

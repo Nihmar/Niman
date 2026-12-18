@@ -11,12 +11,14 @@
 // `close()` as a close request instead of closing).
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/marquee_text.dart';
+import 'package:niman/src/ui/note_history_arrows.dart';
 import 'package:niman/src/ui/rail/rail_metrics.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/window_controller.dart';
@@ -34,6 +36,7 @@ final class AppTitleBar extends StatelessWidget {
     this.tabs,
     this.tabsStart = 0,
     this.menu,
+    this.history,
     super.key,
   });
 
@@ -44,6 +47,14 @@ final class AppTitleBar extends StatelessWidget {
   /// The app's menu (#712), before the window's buttons, as a browser's
   /// is; null draws none.
   final Widget? menu;
+
+  /// Back and forward through the notes, [historyWidth] wide, beside the
+  /// toggle; null draws none.
+  final Widget? history;
+
+  /// What the two history arrows take: they stand between the toggle and the
+  /// title, which gives way, and the tabs keep where they start.
+  static const double historyWidth = 2 * NoteHistoryArrows.side;
 
   /// The open notes' tabs (#23), in the bar's middle, built around the
   /// drag area they leave free; null leaves the whole middle to the
@@ -90,12 +101,13 @@ final class AppTitleBar extends StatelessWidget {
     // panel's edge past it (#708).
     final toggleGap = rail.glyphCentre - _toggleSize / 2;
     final gap = _systemWindowButtons ? _trafficLights : toggleGap;
-    final leading = gap + _toggleSize;
+    final leading = gap + _toggleSize + (history == null ? 0 : historyWidth);
     // Past the lights the panel's edge is behind the toggle: the name
-    // simply follows it.
+    // simply follows it. With the history's arrows between, it starts past
+    // them.
     final titleInset = _systemWindowButtons
         ? 8.0
-        : rail.panelStart - (toggleGap + _toggleSize);
+        : math.max(history == null ? 0.0 : 8.0, rail.panelStart - leading);
     return Material(
       key: const Key('title-bar'),
       color: theme.colorScheme.surfaceContainer,
@@ -135,6 +147,7 @@ final class AppTitleBar extends StatelessWidget {
                 );
               },
             ),
+            ?history,
             if (tabs case final tabs?) ...[
               // The title keeps the tree's width; the tabs start at its
               // edge. Everything that is not a tab still drags.

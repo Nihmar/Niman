@@ -1,4 +1,4 @@
-// What the phone's bar, More and the pages get from a navigation layout.
+// What the phone's bar and More get from a navigation layout.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
@@ -15,7 +15,6 @@ void main() {
     final plan = phonePlan(const NavigationLayout());
     expect(names(plan.bar), ['home', 'files', 'todo', 'journal']);
     expect(names(plan.more), ['shelf', 'study']);
-    expect(names(plan.pages), ['search', 'quicknote', 'settings']);
   });
 
   test("the default bar follows the layout's order and what is shown", () {
@@ -68,7 +67,13 @@ void main() {
     const layout = NavigationLayout(bar: ['files', 'quicknote']);
     final plan = phonePlan(layout);
     expect(names(plan.bar), ['files', 'quicknote']);
-    expect(names(plan.pages), ['search', 'settings']);
+    // The rail's own switch for it says nothing of the bar.
+    const hidden = NavigationLayout(
+      hidden: {'quicknote'},
+      bar: ['files', 'quicknote'],
+    );
+    expect(names(phonePlan(hidden).bar), ['files', 'quicknote']);
+    expect(names(barChoices(hidden)), contains('quicknote'));
     // Search and Settings are never in the bar, whatever the file says.
     final other = phonePlan(const NavigationLayout(bar: ['search', 'files']));
     expect(names(other.bar), ['files']);

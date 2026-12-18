@@ -2607,6 +2607,10 @@ final class AlbanianStrings extends Strings {
   @override
   String get journalEvents => 'Ngjarjet';
   @override
+  String get journalDayEntry => 'Hyrja e ditës';
+  @override
+  String get journalDayTasks => 'Detyrat e ditës';
+  @override
   String journalWeek(int week) => 'Java $week';
   @override
   String journalDueOn(String day) => 'Afati $day';
@@ -2652,7 +2656,21 @@ final class AlbanianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Me të dy redaktuesit aktivë';
   @override
-  String get paletteHint => 'Kërko komanda dhe shënime';
+  String get searchBoxLabel => 'Kërko ose ekzekuto';
+  @override
+  String get searchCloseTooltip => 'Mbyll kërkimin';
+  @override
+  String get paletteAll => 'Të gjitha';
+  @override
+  String get paletteShowAllBeside => 'Shfaq të gjitha rezultatet anash';
+  @override
+  String get paletteShowAll => 'Shfaq të gjitha rezultatet';
+  @override
+  String paletteNewNote(String text) => 'Shënim i ri «$text»';
+  @override
+  String get paletteFilterFooter => 'tab për të filtruar';
+  @override
+  String get paletteHint => 'Kërko shënime, detyra dhe komanda';
   @override
   String get paletteNoResults => 'Asnjë përputhje';
   @override

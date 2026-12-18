@@ -2612,6 +2612,10 @@ final class GalicianStrings extends Strings {
   @override
   String get journalEvents => 'Eventos';
   @override
+  String get journalDayEntry => 'Entrada do día';
+  @override
+  String get journalDayTasks => 'Tarefas do día';
+  @override
   String journalWeek(int week) => 'Semana $week';
   @override
   String journalDueOn(String day) => 'Vence o $day';
@@ -2656,7 +2660,21 @@ final class GalicianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Cos dous editores activados';
   @override
-  String get paletteHint => 'Buscar ordes e notas';
+  String get searchBoxLabel => 'Buscar ou executar';
+  @override
+  String get searchCloseTooltip => 'Pechar a busca';
+  @override
+  String get paletteAll => 'Todo';
+  @override
+  String get paletteShowAllBeside => 'Amosar todos os resultados ao lado';
+  @override
+  String get paletteShowAll => 'Amosar todos os resultados';
+  @override
+  String paletteNewNote(String text) => 'Nota nova «$text»';
+  @override
+  String get paletteFilterFooter => 'tab para filtrar';
+  @override
+  String get paletteHint => 'Buscar notas, tarefas e ordes';
   @override
   String get paletteNoResults => 'Sen coincidencias';
   @override

@@ -2547,6 +2547,10 @@ final class TurkishStrings extends Strings {
   @override
   String get journalEvents => 'Etkinlikler';
   @override
+  String get journalDayEntry => 'Günün girdisi';
+  @override
+  String get journalDayTasks => 'Günün görevleri';
+  @override
   String journalWeek(int week) => 'Hafta $week';
   @override
   String journalDueOn(String day) => 'Son tarih $day';
@@ -2591,7 +2595,21 @@ final class TurkishStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Her iki düzenleyici de etkinken';
   @override
-  String get paletteHint => 'Komut ve not ara';
+  String get searchBoxLabel => 'Ara veya çalıştır';
+  @override
+  String get searchCloseTooltip => 'Aramayı kapat';
+  @override
+  String get paletteAll => 'Tümü';
+  @override
+  String get paletteShowAllBeside => 'Tüm sonuçları yanda göster';
+  @override
+  String get paletteShowAll => 'Tüm sonuçları göster';
+  @override
+  String paletteNewNote(String text) => 'Yeni not “$text”';
+  @override
+  String get paletteFilterFooter => 'filtrelemek için tab';
+  @override
+  String get paletteHint => 'Not, görev ve komut ara';
   @override
   String get paletteNoResults => 'Eşleşen yok';
   @override

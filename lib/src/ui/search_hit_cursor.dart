@@ -16,7 +16,10 @@ final class SearchHitCursor {
     required this.blocked,
     required this.mark,
     required this.open,
+    this.escape = _never,
   });
+
+  static bool _never() => false;
 
   /// The note hits held.
   final List<SearchHit> Function() hits;
@@ -32,6 +35,9 @@ final class SearchHitCursor {
 
   /// Opens the hit at an index.
   final void Function(int index) open;
+
+  /// Escape in the query field: true when it did something with it.
+  final bool Function() escape;
 
   /// The path of the hit last opened or stepped to: its row stays
   /// highlighted and the steps continue from it.
@@ -77,6 +83,11 @@ final class SearchHitCursor {
   /// `↓`/`↑` in the query field move through the hits and `Enter` opens the
   /// one marked; the field keeps the cursor.
   KeyEventResult onKey(FocusNode node, KeyEvent event) {
+    if (event is KeyDownEvent &&
+        event.logicalKey == LogicalKeyboardKey.escape &&
+        escape()) {
+      return KeyEventResult.handled;
+    }
     if (event is KeyUpEvent || blocked() || (hits().isEmpty && !stale())) {
       return KeyEventResult.ignored;
     }

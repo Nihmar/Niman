@@ -89,8 +89,8 @@ void main() {
       await _Page(tester, columnBeside: true).open(_desktop);
       expect(
         tester.widget<Text>(title()).data,
-        AppStrings.shelfAll,
-        reason: 'what the column chose',
+        AppStrings.tabShelf,
+        reason: 'no filter: the place itself',
       );
       expect(_key('shelf-search'), findsOneWidget);
       expect(_key('shelf-sort'), findsOneWidget);
@@ -129,31 +129,33 @@ void main() {
       expect(_key('shelf-kind-pdf'), findsOneWidget);
     }, variant: shelfThumb);
 
-    testWidgets('the title names the row the filters match, and no other mix', (
-      tester,
-    ) async {
-      final page = _Page(
-        tester,
-        filter: const ShelfFilter(state: ShelfReadState.reading),
-        columnBeside: true,
-      );
-      await page.open(_desktop);
-      String text() => tester.widget<Text>(title()).data!;
-      expect(text(), AppStrings.shelfReading);
+    testWidgets(
+      'the title names the read state chosen, and the Books otherwise',
+      (tester) async {
+        final page = _Page(
+          tester,
+          filter: const ShelfFilter(state: ShelfReadState.reading),
+          columnBeside: true,
+        );
+        await page.open(_desktop);
+        String text() => tester.widget<Text>(title()).data!;
+        expect(text(), AppStrings.shelfReading);
 
-      page.filter.value = const ShelfFilter(text: 'dune');
-      await tester.pump();
-      expect(text(), AppStrings.tabShelf);
-      page.filter.value = const ShelfFilter(
-        state: ShelfReadState.read,
-        kind: BookKind.pdf,
-      );
-      await tester.pump();
-      expect(text(), AppStrings.tabShelf);
-      page.filter.value = ShelfFilter.none;
-      await tester.pump();
-      expect(text(), AppStrings.shelfAll);
-    }, variant: shelfPointer);
+        page.filter.value = const ShelfFilter(text: 'dune');
+        await tester.pump();
+        expect(text(), AppStrings.tabShelf);
+        page.filter.value = const ShelfFilter(
+          state: ShelfReadState.read,
+          kind: BookKind.pdf,
+        );
+        await tester.pump();
+        expect(text(), AppStrings.tabShelf);
+        page.filter.value = ShelfFilter.none;
+        await tester.pump();
+        expect(text(), AppStrings.tabShelf);
+      },
+      variant: shelfPointer,
+    );
 
     testWidgets('the chips wrap in a narrow page', (tester) async {
       await _Page(tester).open(const Size(640, 900));

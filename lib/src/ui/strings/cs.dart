@@ -2605,6 +2605,10 @@ final class CzechStrings extends Strings {
   @override
   String get journalEvents => 'Události';
   @override
+  String get journalDayEntry => 'Záznam dne';
+  @override
+  String get journalDayTasks => 'Úkoly dne';
+  @override
   String journalWeek(int week) => 'Týden $week';
   @override
   String journalDueOn(String day) => 'Termín $day';
@@ -2648,7 +2652,21 @@ final class CzechStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Se zapnutými oběma editory';
   @override
-  String get paletteHint => 'Hledat příkazy a poznámky';
+  String get searchBoxLabel => 'Hledat nebo spustit';
+  @override
+  String get searchCloseTooltip => 'Zavřít hledání';
+  @override
+  String get paletteAll => 'Vše';
+  @override
+  String get paletteShowAllBeside => 'Zobrazit všechny výsledky vedle';
+  @override
+  String get paletteShowAll => 'Zobrazit všechny výsledky';
+  @override
+  String paletteNewNote(String text) => 'Nová poznámka „$text“';
+  @override
+  String get paletteFilterFooter => 'tab filtruje';
+  @override
+  String get paletteHint => 'Hledat poznámky, úkoly a příkazy';
   @override
   String get paletteNoResults => 'Nic neodpovídá';
   @override

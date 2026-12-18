@@ -16,6 +16,66 @@ void main() {
     expect(visible(const NavigationLayout().place(defaults)), defaults);
   });
 
+  group('hidden by default', () {
+    const off = {'search', 'quicknote'};
+
+    test('a layout that never placed them takes the default', () {
+      expect(
+        visible(const NavigationLayout().place(defaults, hiddenByDefault: off)),
+        ['files', 'todo', 'settings'],
+      );
+      // One that placed others and not these has not seen them either.
+      const layout = NavigationLayout(order: ['todo', 'files', 'settings']);
+      expect(visible(layout.place(defaults, hiddenByDefault: off)), [
+        'todo',
+        'files',
+        'settings',
+      ]);
+    });
+
+    test('a layout that placed them keeps what the user chose', () {
+      const layout = NavigationLayout(order: defaults, hidden: {'quicknote'});
+      expect(visible(layout.place(defaults, hiddenByDefault: off)), [
+        'files',
+        'todo',
+        'search',
+        'settings',
+      ]);
+    });
+
+    test('keeping what is shown records them, so turning one on sticks', () {
+      final placed = const NavigationLayout().place(
+        defaults,
+        hiddenByDefault: off,
+      );
+      final turnedOn = [
+        for (final d in placed)
+          (name: d.name, hidden: !(d.name == 'search') && d.hidden),
+      ];
+      final kept = const NavigationLayout().keep(turnedOn);
+      expect(kept.hidden, {'quicknote'});
+      expect(visible(kept.place(defaults, hiddenByDefault: off)), [
+        'files',
+        'todo',
+        'search',
+        'settings',
+      ]);
+    });
+
+    test('a locked destination is shown whatever the default', () {
+      expect(
+        visible(
+          const NavigationLayout().place(
+            defaults,
+            locked: {'settings'},
+            hiddenByDefault: {'settings'},
+          ),
+        ),
+        ['files', 'todo', 'search', 'quicknote', 'settings'],
+      );
+    });
+  });
+
   test('a saved order and hidden set are kept', () {
     const layout = NavigationLayout(
       order: ['search', 'files', 'todo', 'settings', 'quicknote'],

@@ -62,7 +62,7 @@ void main() {
   const targets = [
     'rail-home',
     'rail-files',
-    'rail-search',
+    'rail-todo',
     'rail-library',
     'rail-new',
     'rail-trash',
@@ -71,6 +71,8 @@ void main() {
     'note-tab-close-0',
     'tab-new',
     'tab-list',
+    // The palette's box, at the row's end (the magnifier in a row this narrow).
+    'search-box',
     // The panes' own row heads with the sidebar's toggle and ends with
     // the dock's (#1134).
     'tabs-toggle-sidebar',
@@ -167,7 +169,7 @@ void main() {
     const pointer = {
       'rail-home': Size(76, 48),
       'rail-files': Size(76, 48),
-      'rail-search': Size(76, 48),
+      'rail-todo': Size(76, 48),
       'rail-library': Size(76, 48),
       'rail-new': Size(76, 48),
       'rail-trash': Size(76, 48),

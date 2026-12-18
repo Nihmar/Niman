@@ -15,6 +15,7 @@ import 'package:meta/meta.dart';
 import 'package:niman/src/calendar/calendar_store.dart';
 import 'package:niman/src/calendar/parser.dart';
 import 'package:niman/src/todo/parser.dart';
+import 'package:niman/src/todo/task_link_label.dart';
 import 'package:niman/src/todo/todo_store.dart';
 
 /// The lone `+project`/`@context` token [userText] is, or null.
@@ -159,6 +160,39 @@ List<TaskEventHit> taskEventHits(
         task: task,
       ),
     );
+  }
+  return hits;
+}
+
+/// The open tasks of [tasks] whose plain text holds every word of [text], any
+/// case, in file order and at most [limit]: what the palette lists under
+/// Tasks. The words are looked for in the line as written first, which holds
+/// at least what the plain text does, so a library of thousands of tasks is
+/// read for the few that pass it.
+List<TaskEventHit> openTasksWith(
+  String text, {
+  required List<TodoEntry> tasks,
+  int limit = 8,
+}) {
+  final words = [
+    for (final word in text.toLowerCase().split(RegExp(r'\s+')))
+      if (word.isNotEmpty) word,
+  ];
+  if (words.isEmpty) return const [];
+  bool holds(String line) => words.every(line.contains);
+  final hits = <TaskEventHit>[];
+  for (final entry in tasks) {
+    final task = entry.task;
+    if (task.completed || !holds(task.description.toLowerCase())) continue;
+    if (!holds(taskPlainText(task.description).toLowerCase())) continue;
+    hits.add(
+      TaskEventHit(
+        kind: TaskEventKind.task,
+        lineIndex: entry.lineIndex,
+        task: task,
+      ),
+    );
+    if (hits.length == limit) break;
   }
   return hits;
 }

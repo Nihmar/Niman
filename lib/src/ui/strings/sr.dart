@@ -2644,6 +2644,10 @@ final class SerbianStrings extends Strings {
   @override
   String get journalEvents => 'Догађаји';
   @override
+  String get journalDayEntry => 'Унос дана';
+  @override
+  String get journalDayTasks => 'Задаци дана';
+  @override
   String journalWeek(int week) => 'Недеља $week';
   @override
   String journalDueOn(String day) => 'Рок $day';
@@ -2689,7 +2693,21 @@ final class SerbianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Са оба укључена уређивача';
   @override
-  String get paletteHint => 'Тражи команде и белешке';
+  String get searchBoxLabel => 'Тражи или покрени';
+  @override
+  String get searchCloseTooltip => 'Затвори претрагу';
+  @override
+  String get paletteAll => 'Све';
+  @override
+  String get paletteShowAllBeside => 'Прикажи све резултате са стране';
+  @override
+  String get paletteShowAll => 'Прикажи све резултате';
+  @override
+  String paletteNewNote(String text) => 'Нова белешка „$text“';
+  @override
+  String get paletteFilterFooter => 'tab филтрира';
+  @override
+  String get paletteHint => 'Тражи белешке, задатке и команде';
   @override
   String get paletteNoResults => 'Нема резултата';
   @override

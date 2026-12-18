@@ -2611,6 +2611,10 @@ final class PortugueseStrings extends Strings {
   @override
   String get journalEvents => 'Eventos';
   @override
+  String get journalDayEntry => 'Entrada do dia';
+  @override
+  String get journalDayTasks => 'Tarefas do dia';
+  @override
   String journalWeek(int week) => 'Semana $week';
   @override
   String journalDueOn(String day) => 'Vence a $day';
@@ -2655,7 +2659,21 @@ final class PortugueseStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Com os dois editores ativados';
   @override
-  String get paletteHint => 'Procurar comandos e notas';
+  String get searchBoxLabel => 'Procurar ou executar';
+  @override
+  String get searchCloseTooltip => 'Fechar a busca';
+  @override
+  String get paletteAll => 'Tudo';
+  @override
+  String get paletteShowAllBeside => 'Mostrar todos os resultados ao lado';
+  @override
+  String get paletteShowAll => 'Mostrar todos os resultados';
+  @override
+  String paletteNewNote(String text) => 'Nova nota “$text”';
+  @override
+  String get paletteFilterFooter => 'tab para filtrar';
+  @override
+  String get paletteHint => 'Procurar notas, tarefas e comandos';
   @override
   String get paletteNoResults => 'Sem resultados';
   @override

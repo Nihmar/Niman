@@ -2686,6 +2686,10 @@ final class GreekStrings extends Strings {
   @override
   String get journalEvents => 'Συμβάντα';
   @override
+  String get journalDayEntry => 'Καταχώριση της ημέρας';
+  @override
+  String get journalDayTasks => 'Καθήκοντα της ημέρας';
+  @override
   String journalWeek(int week) => 'Εβδομάδα $week';
   @override
   String journalDueOn(String day) => 'Προθεσμία $day';
@@ -2733,7 +2737,21 @@ final class GreekStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Με ενεργούς και τους δύο επεξεργαστές';
   @override
-  String get paletteHint => 'Αναζήτηση εντολών και σημειώσεων';
+  String get searchBoxLabel => 'Αναζήτηση ή εκτέλεση';
+  @override
+  String get searchCloseTooltip => 'Κλείσιμο αναζήτησης';
+  @override
+  String get paletteAll => 'Όλα';
+  @override
+  String get paletteShowAllBeside => 'Εμφάνιση όλων των αποτελεσμάτων στο πλάι';
+  @override
+  String get paletteShowAll => 'Εμφάνιση όλων των αποτελεσμάτων';
+  @override
+  String paletteNewNote(String text) => 'Νέα σημείωση «$text»';
+  @override
+  String get paletteFilterFooter => 'tab για φιλτράρισμα';
+  @override
+  String get paletteHint => 'Αναζήτηση σημειώσεων, καθηκόντων και εντολών';
   @override
   String get paletteNoResults => 'Κανένα αποτέλεσμα';
   @override

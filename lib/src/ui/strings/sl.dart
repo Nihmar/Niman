@@ -2605,6 +2605,10 @@ final class SlovenianStrings extends Strings {
   @override
   String get journalEvents => 'Dogodki';
   @override
+  String get journalDayEntry => 'Vnos dneva';
+  @override
+  String get journalDayTasks => 'Naloge dneva';
+  @override
   String journalWeek(int week) => 'Teden $week';
   @override
   String journalDueOn(String day) => 'Rok $day';
@@ -2648,7 +2652,21 @@ final class SlovenianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Z obema vklopljenima urejevalnikoma';
   @override
-  String get paletteHint => 'Išči ukaze in zapiske';
+  String get searchBoxLabel => 'Išči ali zaženi';
+  @override
+  String get searchCloseTooltip => 'Zapri iskanje';
+  @override
+  String get paletteAll => 'Vse';
+  @override
+  String get paletteShowAllBeside => 'Pokaži vse rezultate ob strani';
+  @override
+  String get paletteShowAll => 'Pokaži vse rezultate';
+  @override
+  String paletteNewNote(String text) => 'Nova opomba »$text«';
+  @override
+  String get paletteFilterFooter => 'tab filtrira';
+  @override
+  String get paletteHint => 'Išči zapiske, naloge in ukaze';
   @override
   String get paletteNoResults => 'Ni zadetkov';
   @override

@@ -1,6 +1,5 @@
-/// What the phone's bar, its More page and its pages get from a layout: one
-/// pure function, read by the bar, by More and by the settings that choose
-/// the bar.
+/// What the phone's bar and its More page get from a layout: one pure
+/// function, read by the bar, by More and by the settings that choose the bar.
 library;
 
 import 'package:niman/src/core/settings/features.dart';
@@ -24,12 +23,8 @@ const String quickNoteName = 'quicknote';
 /// The most places the bar holds, More not counted.
 const int maxBarPlaces = 4;
 
-/// The phone's destinations, shared out.
-typedef PhonePlan = ({
-  List<ShellDestination> bar,
-  List<ShellDestination> more,
-  List<ShellDestination> pages,
-});
+/// The phone's places, shared out.
+typedef PhonePlan = ({List<ShellDestination> bar, List<ShellDestination> more});
 
 /// The destinations [layout] shows, as the phone gets them, in its order.
 ///
@@ -38,13 +33,14 @@ typedef PhonePlan = ({
 ///   shown places. Files when that leaves nothing, so the bar is never only
 ///   More.
 /// - `more`: the shown places the bar does not hold.
-/// - `pages`: the rest — Search, Settings and the quick note — which open as a
-///   page with a back arrow.
+///
+/// What is in neither — Search, Settings, the quick note, a hidden place —
+/// opens as a page with a back arrow.
 PhonePlan phonePlan(
   NavigationLayout layout, {
   Features features = const Features(),
 }) {
-  final shown = visibleDestinations(layout, features: features);
+  final shown = _offered(layout, features);
   final chosen = layout.bar;
   var bar = [
     for (final d in shown)
@@ -61,10 +57,6 @@ PhonePlan phonePlan(
       for (final d in shown)
         if (barPlaces.contains(d.name) && !bar.contains(d)) d,
     ],
-    pages: [
-      for (final d in shown)
-        if (!barPlaces.contains(d.name) && !bar.contains(d)) d,
-    ],
   );
 }
 
@@ -74,8 +66,18 @@ List<ShellDestination> barChoices(
   NavigationLayout layout, {
   Features features = const Features(),
 }) => [
-  for (final d in visibleDestinations(layout, features: features))
+  for (final d in _offered(layout, features))
     if (barPlaces.contains(d.name) || d.name == quickNoteName) d,
+];
+
+/// The shown destinations, and the quick note whether it is shown or not: the
+/// rail leaves it out until it is turned on, and the bar has a choice of its
+/// own for it.
+List<ShellDestination> _offered(NavigationLayout layout, Features features) => [
+  for (final placed in placedDestinations(layout, features: features))
+    if (!placed.off &&
+        (!placed.hidden || placed.destination.name == quickNoteName))
+      placed.destination,
 ];
 
 /// [layout] with [name] in the phone's bar, or out of it. Putting a fifth in

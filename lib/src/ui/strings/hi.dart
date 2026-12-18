@@ -2552,6 +2552,10 @@ final class HindiStrings extends Strings {
   @override
   String get journalEvents => 'ईवेंट';
   @override
+  String get journalDayEntry => 'दिन की प्रविष्टि';
+  @override
+  String get journalDayTasks => 'दिन के कार्य';
+  @override
   String journalWeek(int week) => 'सप्ताह $week';
   @override
   String journalDueOn(String day) => 'नियत तिथि $day';
@@ -2594,7 +2598,21 @@ final class HindiStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'दोनों एडिटर चालू होने पर';
   @override
-  String get paletteHint => 'कमांड और नोट खोजें';
+  String get searchBoxLabel => 'खोजें या चलाएँ';
+  @override
+  String get searchCloseTooltip => 'खोज बंद करें';
+  @override
+  String get paletteAll => 'सभी';
+  @override
+  String get paletteShowAllBeside => 'सभी परिणाम बगल में दिखाएँ';
+  @override
+  String get paletteShowAll => 'सभी परिणाम दिखाएँ';
+  @override
+  String paletteNewNote(String text) => 'नया नोट “$text”';
+  @override
+  String get paletteFilterFooter => 'फ़िल्टर के लिए tab';
+  @override
+  String get paletteHint => 'नोट, कार्य और कमांड खोजें';
   @override
   String get paletteNoResults => 'कुछ नहीं मिला';
   @override

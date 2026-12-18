@@ -197,4 +197,38 @@ void main() {
       ]);
     });
   });
+
+  group('the open tasks with the words typed', () {
+    List<int> lines(String text, {int limit = 8}) => [
+      for (final hit in openTasksWith(text, tasks: _todos, limit: limit))
+        hit.lineIndex,
+    ];
+
+    test('are the open ones whose text holds every word, any case', () {
+      expect(lines('chapter'), [0]);
+      expect(lines('SUPERVISOR chapter'), [0]);
+      expect(lines('defence room'), [1]);
+      expect(lines('draft'), isEmpty, reason: 'that one is done');
+      expect(lines('nothing'), [4]);
+      expect(lines('   '), isEmpty);
+    });
+
+    test('read the text as shown: a tag is no word of it', () {
+      // `due:2026-10-12` and `@phone` are tags; the plain text has neither.
+      expect(lines('due:2026'), isEmpty);
+      expect(lines('phone'), isEmpty);
+      expect(lines('book'), [1]);
+    });
+
+    test('keep file order and stop at the limit', () {
+      expect(lines('e', limit: 2), [0, 1]);
+    });
+
+    test('carry the task and its line', () {
+      final hit = openTasksWith('defence', tasks: _todos).single;
+      expect(hit.kind, TaskEventKind.task);
+      expect(hit.task?.projects, ['thesis']);
+      expect(hit.day, isNull);
+    });
+  });
 }

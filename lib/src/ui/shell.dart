@@ -1094,7 +1094,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     workspace: _workspace,
     missing: widget.controller.tree.missingPaths,
     show: (path) {
-      if (mounted) _opener.fromSearch(path);
+      if (mounted) _opener.fromHistory(path);
     },
   );
 
@@ -1131,6 +1131,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     sidebarVisible: () => _wideLayout.treeShown,
     onToggleSidebar: () => _wideLayout.sidebarToggle,
     dockToggle: _dock.toggle,
+    openSearch: (box) => unawaited(_palette.open(context, below: box)),
   );
 
   /// A tab menu's own actions (#712).
@@ -1156,7 +1157,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       closeKey: Key('content-tab-close-${tab.name}'),
       icon: destinationOf(tab).icon,
       label: destinationOf(tab).label,
-      selected: _tab == tab,
+      selected: _tabs.contentTabShows && _tab == tab,
       focused: !w.isSplit || w.focused == pane,
       onTap: () => _tabs.showContentTab(tab, pane),
       onClose: _tabs.closeContentTab,
@@ -1200,7 +1201,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     // stays open beside the note being edited in the other one (#975).
     if (_compare.shownIn(pane)) setState(_compare.hide);
     if (pane == _reviewPaneShown) _reviewTab.show(on: false);
-    if (_tab != ShellTab.files && !_wideLayout.sidebarShowsView) {
+    if (_tab != ShellTab.files && !_wideLayout.keepsPlace) {
       _tabs.destinationSelected(ShellTab.files);
     }
   }
@@ -1254,9 +1255,9 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       templates: _templateFlow,
       guard: _guard,
       onOpen: (path, {required newTab}) =>
-          _opener.open(path, followsLink: true, newTab: newTab),
+          _opener.entry(path, newTab: newTab, followsLink: true),
       onCreated: (path, caret, {required newTab}) =>
-          _opener.open(path, caret: caret, newTab: newTab),
+          _opener.entry(path, caret: caret, newTab: newTab),
     );
     _tasks.open();
     _annotations.watchReading();
@@ -1511,6 +1512,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       windowTitle: narrow ? _windowTitle : _libraryName,
       buildTabs: narrow ? null : _wideLayout.tabsRow,
       tabsStart: () => _wideLayout.tabsStart,
+      historyArrows: narrow ? null : _tabRows.historyArrows(),
       // A Mac's commands are in the system's menu bar ([MacMenuBar]).
       menu: narrow || systemMenuBar
           ? null
@@ -1523,6 +1525,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       shellFocus: _shellFocus,
       tab: _nav.tabListenable,
       destinations: _nav.destinations,
+      railPlace: _nav.railPlace,
       onDestinationSelected: _wideLayout.destinationSelected,
       phone: _phoneChrome.phone,
       bottom: _phoneChrome.bottom(controller),
@@ -1673,6 +1676,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   /// The journal's calendar, strip and recent entries (#7).
   late final ShellJournalUi _journalUi = ShellJournalUi(
     controller: widget.controller,
+    nav: _nav,
     journal: () => _settings.journal,
     flow: _journalFlow,
     tasks: _tasks.todo,
@@ -1717,16 +1721,11 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     transcription: widget.transcription,
     ocr: widget.ocr,
     spellCheck: widget.spellCheck,
-    commandHandlers: _commands.handlers,
-    commandsOffByFeature: _commands.offByFeature,
-    labelOf: _commands.labelOf,
+    shellCommands: _commands,
     recentNotes: () => _workspace.recentNotes,
     wide: () => _wide,
     openNote: _opener.fromLink,
-    openSettingsAt: _bodies.openSettingsAt,
-    runHomeAction: (action) =>
-        unawaited(_bodies.homeActions.run(context, action)),
-    openFeatures: () => _bodies.openSettingsAt(featuresTarget),
+    bodies: _bodies,
   );
 
   /// The wide shell's body: the islands, their dividers and the dock's
@@ -1743,7 +1742,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     treeTools: _bodies.treeTools,
     nav: _nav,
     column: () => _wideLayout.column,
-    searchSlot: (controller) => _bodies.searchSlot(controller, tree: true),
+    searchSlot: _bodies.searchColumn,
     study: () => _study,
     placeColumn: _bodies.placeColumn,
     panes: _notePanes.panes,

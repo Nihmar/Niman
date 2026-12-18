@@ -189,6 +189,11 @@ ShellDestination destinationOf(ShellTab tab) =>
 /// hid the rest.
 const Set<String> lockedDestinations = {'settings'};
 
+/// The destinations a layout that never placed them hides: the box in the
+/// title bar and **New** are the way to Search and to the quick note, and
+/// Settings → Navigation shows them off, to turn on.
+const Set<String> hiddenByDefault = {'search', 'quicknote'};
+
 /// One destination as [placedDestinations] places it.
 ///
 /// A destination is shown when it is neither `hidden` — what Navigation
@@ -209,7 +214,11 @@ List<PlacedShellDestination> placedDestinations(
   Features features = const Features(),
 }) {
   final all = {for (final d in shellDestinations()) d.name: d};
-  final placed = layout.place(all.keys.toList(), locked: lockedDestinations);
+  final placed = layout.place(
+    all.keys.toList(),
+    locked: lockedDestinations,
+    hiddenByDefault: hiddenByDefault,
+  );
   bool off(String name) => switch (featureOfTab(all[name]!.tab)) {
     final feature? => !features.isOn(feature),
     null => false,

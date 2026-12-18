@@ -757,21 +757,32 @@ Every place has the left column that suits it, in the one island beside the
 panes: **Notes** the tree (or the grid), **Search** the search with its tag
 tree, **Study** the decks, **Todo** the task views — **All dates**, **Overdue**,
 **Today**, **Next 7 days** and **No date**, then the projects, contexts and
-tags of the open tasks, each with how many it opens ([tasks](tasks.md#the-todo-column)).
-The **Journal** has no column of its own yet and keeps the notes' tree beside
-its calendar. **Home** has none: its page takes the island's width, and the
-sidebar's toggle (and `F9`) stays where it is, disabled. A place's column is
+tags of the open tasks, each with how many it opens ([tasks](tasks.md#the-todo-column)),
+**Journal** its month, **Today** and the latest entries
+([journal](journal.md#the-journal-on-a-wide-window)), **Books** what is being
+read, unread and read, and the catalogs ([shelf](shelf.md#the-shape-of-it)).
+**Home** has none: its page takes the island's width, and the sidebar's toggle (and `F9`) stays where it is, disabled. A place's column is
 built on its first visit and kept, hidden, behind the others: the tree keeps
 its scroll and its open folders, the search its query, the task views their
 place. The width and the divider are one for all of them.
 
 Notes, Search, Study and the tag tree swap what the left column shows and
-leave the open notes, the panes and the right panel where they are. Home, Todo,
+leave the open notes, the panes and the right panel where they are. Search
+and the quick note have no item in the rail until they are turned on in
+[Settings → Navigation](settings.md#navigation): `Ctrl+Shift+F` (or the
+overlay's last row) shows the search column with its own header, **Search**,
+and a ✕ that closes it and gives the column back to the place it replaced —
+the rail marks that place meanwhile, and Back closes it too — and **New**
+offers the quick note. Home, Todo,
 the Journal and Books are content destinations: they open as a pinned tab in the
 focused pane — the chip at the far end of its tab row, so opening or closing
 it moves no note tab. Every one opened stays mounted behind the notes, its
 filter, its scroll and its place kept, and going from one to another builds
-none of them, nor the notes, again; the chip's ✕ lets its page go.
+none of them, nor the notes, again; the chip's ✕ lets its page go. A note
+opened from the Journal's own page, column or calendar is the exception that
+keeps the place: the Journal stays the destination while that entry is on
+screen, with its column and the note's right panel
+([journal](journal.md#an-entry-inside-the-journal)).
 
 The sidebar's choice — column shown or hidden — is one, kept across places: hide
 it on Notes and it is hidden on Todo, and Home, which has none, does not change
@@ -788,8 +799,9 @@ counts — brings the notes back first, and then does what it says.
 
 On a tablet Home, Todo, the Journal and Books are pages that want the width (#1266):
 the column steps aside while one shows, the sidebar's toggle lays it over the
-page, and a note opened from the tree takes the pane back with the tree beside
-it again. One of them on screen when a window grows from narrow to wide
+page — the Journal's month included, and a day or an entry picked in it closes
+it again — and a note opened from the tree takes the pane back with the tree
+beside it again. One of them on screen when a window grows from narrow to wide
 becomes that pinned tab. A phone keeps its one-screen-per-destination model,
 and the Search sidebar's tag tree is the two-level list there
 ([settings](settings.md#navigation)).
@@ -953,26 +965,42 @@ its controls hidden), a pinned Home or
 Todo, the search in the sidebar, the open note (the focused tab), and
 last the grid's folder. With none of them left Back leaves the app.
 
-The **command palette** is `Ctrl+Shift+P` on the desktop. On a phone or a
-tablet it is its own thing, apart from the library's search: **two
+The **command palette** is `Ctrl+Shift+P` on the desktop, and `Ctrl+O` opens
+the same overlay on its **All** chip, the one search for notes, open tasks,
+commands and settings ([search](search.md#one-search)). The *Search or run* box
+at the top of the window opens it too: in the window's own title bar, at the end
+of the last pane's tab row and before the menu — about 250 px wide, shrinking to
+its magnifier when that row would have less than 480 px beside it, so that the
+notes' tabs always have the larger part, and leaving the row altogether, in a
+split window or a narrow one, rather than take what the tabs need — and, where the window has no title bar of the app's own
+(an Android tablet, a window with the system's decorations), at the end of the
+panes' tab row, a thumb's target on touch, whole where that row is at least
+720 px wide and with its key left out where there is no keyboard; Zen mode has
+none. Beside the sidebar's toggle the title bar has the two arrows that go
+**back and forward** through the notes (the tablet's are the first ones of the
+tab row, after the toggle), disabled in place when there is nowhere to go,
+their tooltips naming their keys; with the tree hidden the tabs start past the
+arrows, which the panes would otherwise be under. On a phone or a tablet it is
+its own thing,
+apart from the library's search page: **two
 fingers dragged down** anywhere open it, and so does *Command palette* in
-an open note's ⋮ menu, and on a phone the ⚡ on the Search tab's bar. The
-Search tab searches notes. Either way the palette offers only the
-commands that can run where you are; Settings → **Commands** lists them
-all, with their keys and what each one needs to show (an open note, a
-wide window, the desktop, and so on).
+an open note's ⋮ menu, and on a phone the ⚡ on the Search tab's bar. Either
+way the palette offers only the commands that can run where you are; Settings
+→ **Commands** lists them all, with their keys and what each one needs to show
+(an open note, a wide window, the desktop, and so on).
 
 On a device that has never had a hardware keyboard, nothing mentions
 keys you cannot press: the palette's rows and Settings → Commands drop
 the key column (what a command needs is still there), and the palette's
 footer says the pin is a tap. Plug a keyboard in and they come back.
 
-Typing in the palette also finds **settings**, listed after the commands
-and the notes: pick one and the settings open on that row. The rows of
+Typing in the palette also finds **settings**, listed last: pick one and the
+settings open on that row; they are read once, the first time something is
+typed. The rows of
 the keyboard and Commands pages are left out, since the palette already
 lists those commands itself.
 
-**Pinned commands** head the palette before anything is typed, above the
+**Pinned commands** head the commands before anything is typed, above the
 ones used lately. The pin on a command's row pins and unpins it, and
 `Alt+P` does the same to the selected row. Pins belong to the device,
 like the shortcuts, and a pinned command still shows only where it can

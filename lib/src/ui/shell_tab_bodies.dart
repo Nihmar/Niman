@@ -109,7 +109,9 @@ final class ShellTabBodies {
       mounted: mounted,
     );
     // The folder menus ask the tab that holds Search to search in a folder.
-    treeMenus.searchInFolder = searchInFolder;
+    treeMenus
+      ..searchInFolder = searchInFolder
+      ..openQuickNote = () => unawaited(quickNote.openFromTile());
   }
 
   /// The open library.
@@ -295,6 +297,8 @@ final class ShellTabBodies {
         host: _homeHost(controller),
         tab: nav.tabListenable,
       ),
+      // A wide window has the Journal's day page, beside its column.
+      ShellTab.journal when wide() => journalUi().page(context()),
       ShellTab.journal => journalUi().browser(
         context(),
         large: true,
@@ -321,8 +325,13 @@ final class ShellTabBodies {
 
   /// The Search tab's body; the slot owns which of the two shows
   /// (issue #100 moved it into [SearchSlot]).
-  Widget searchSlot(LibrarySession controller, {bool tree = false}) {
+  Widget searchSlot(
+    LibrarySession controller, {
+    bool tree = false,
+    ({double headerHeight, VoidCallback onClose})? column,
+  }) {
     return SearchSlot(
+      column: column,
       controller: controller,
       unsavedTracker: unsaved,
       onOpenNote: openSearchNote,
@@ -344,6 +353,17 @@ final class ShellTabBodies {
           : null,
     );
   }
+
+  /// The Search column of a wide window, [headerHeight] tall at its head,
+  /// whose ✕ gives the left island back to the place it covered.
+  Widget searchColumn(
+    LibrarySession controller, {
+    required double headerHeight,
+  }) => searchSlot(
+    controller,
+    tree: true,
+    column: (headerHeight: headerHeight, onClose: tabs.closeSearch),
+  );
 
   /// What the shell asks Search to do besides showing (#712): the field's
   /// focus and the step through the hits.
@@ -369,6 +389,18 @@ final class ShellTabBodies {
       if (mounted()) _searchCommands.focus();
     });
   }
+
+  /// Shows the Search column on [text], typed into its box, which takes the
+  /// keyboard: the palette's last row, and what its Search page does on a
+  /// phone.
+  void showSearchFor(String text) {
+    _showSearch(SearchRequest.forText(text, focus: true));
+    if (wide()) selection.showSidebar();
+  }
+
+  /// Makes the note called [name], as the palette's **New note** does.
+  Future<void> createNoteNamed(String name) =>
+      treeMenus.rows.creates.createNoteNamed(name);
 
   /// Shows Search with the `in:` of [folder] typed in and the caret after
   /// it (#1462): a folder menu's *Search in this folder*. A wide window
@@ -496,7 +528,7 @@ final class ShellTabBodies {
   /// The column of [column], a place with a page of its own, under a header
   /// [headerHeight] tall; [onPicked] hears a row pressed. The Todo's has its
   /// due ranges and its tokens, setting the list's filter; the Books' their
-  /// read states and catalogs.
+  /// read states and catalogs, the Journal's its month and latest entries.
   Widget placeColumn(
     PlaceColumn column, {
     required double headerHeight,
@@ -509,6 +541,11 @@ final class ShellTabBodies {
       onPicked: onPicked,
     ),
     PlaceColumn.books => shelf.column(
+      headerHeight: headerHeight,
+      onPicked: onPicked,
+    ),
+    PlaceColumn.journal => journalUi().column(
+      context(),
       headerHeight: headerHeight,
       onPicked: onPicked,
     ),
@@ -546,8 +583,9 @@ final class ShellTabBodies {
     );
   }
 
-  /// Lets go of what Search was asked.
+  /// Lets go of what Search was asked, and of what the Journal's views share.
   void dispose() {
+    journalUi().dispose();
     shelf.dispose();
     _downloadNotices.dispose();
     _searchRequests.dispose();

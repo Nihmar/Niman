@@ -2570,6 +2570,10 @@ final class EstonianStrings extends Strings {
   @override
   String get journalEvents => 'Sündmused';
   @override
+  String get journalDayEntry => 'Päeva sissekanne';
+  @override
+  String get journalDayTasks => 'Päeva ülesanded';
+  @override
   String journalWeek(int week) => 'Nädal $week';
   @override
   String journalDueOn(String day) => 'Tähtaeg $day';
@@ -2614,7 +2618,21 @@ final class EstonianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Kui mõlemad redaktorid on lubatud';
   @override
-  String get paletteHint => 'Otsi käske ja märkmeid';
+  String get searchBoxLabel => 'Otsi või käivita';
+  @override
+  String get searchCloseTooltip => 'Sulge otsing';
+  @override
+  String get paletteAll => 'Kõik';
+  @override
+  String get paletteShowAllBeside => 'Näita kõiki tulemusi kõrval';
+  @override
+  String get paletteShowAll => 'Näita kõiki tulemusi';
+  @override
+  String paletteNewNote(String text) => 'Uus märge „$text“';
+  @override
+  String get paletteFilterFooter => 'tab filtreerimiseks';
+  @override
+  String get paletteHint => 'Otsi märkmeid, ülesandeid ja käske';
   @override
   String get paletteNoResults => 'Midagi ei leitud';
   @override

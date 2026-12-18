@@ -10,6 +10,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
+import 'package:niman/src/ui/note_history_arrows.dart';
+import 'package:niman/src/ui/shell_note_history.dart';
+import 'package:niman/src/ui/shell_workspace.dart';
 import 'package:niman/src/ui/window_controller.dart';
 
 import '../fakes/fake_library_session.dart';
@@ -161,5 +164,115 @@ void main() {
 
     await alt(tester, LogicalKeyboardKey.arrowLeft);
     expect(shown(), 'alpha.md');
+  });
+
+  // The arrows of the title bar, beside the sidebar's toggle.
+  group('the title bar arrows', () {
+    final back = find.byKey(const Key('title-back'));
+    final forward = find.byKey(const Key('title-forward'));
+    bool enabled(WidgetTester tester, Finder arrow) =>
+        tester.widget<IconButton>(arrow).onPressed != null;
+
+    testWidgets('step through the notes and say where there is nowhere to go', (
+      tester,
+    ) async {
+      await pumpShell(tester);
+      expect(enabled(tester, back), isFalse);
+      expect(enabled(tester, forward), isFalse);
+
+      await show(tester, 'alpha.md');
+      await show(tester, 'beta.md');
+      expect(enabled(tester, back), isTrue);
+      expect(enabled(tester, forward), isFalse);
+
+      await tester.tap(back);
+      await settle(tester);
+      expect(shown(), 'alpha.md');
+      expect(enabled(tester, back), isFalse);
+      expect(enabled(tester, forward), isTrue);
+
+      await tester.tap(forward);
+      await settle(tester);
+      expect(shown(), 'beta.md');
+    });
+
+    testWidgets('sit beside the toggle and keep their place as notes open', (
+      tester,
+    ) async {
+      await pumpShell(tester);
+      final toggle = tester.getRect(find.byKey(const Key('toggle-sidebar')));
+      final before = tester.getRect(back);
+      expect(before.left, closeTo(toggle.right, 0.5));
+      expect(tester.getRect(forward).left, closeTo(before.right, 0.5));
+
+      await show(tester, 'alpha.md');
+      await show(tester, 'beta.md');
+      await show(tester, 'gamma.md');
+      expect(tester.getRect(back), before);
+      expect(tester.getRect(forward).left, closeTo(before.right, 0.5));
+    });
+
+    testWidgets('carry the keys they run on in their tooltips', (tester) async {
+      await pumpShell(tester);
+      expect(tester.widget<IconButton>(back).tooltip, contains('Alt+Left'));
+      expect(tester.widget<IconButton>(forward).tooltip, contains('Alt+Right'));
+    });
+
+    testWidgets('stay where they are as the history moves, state and all', (
+      tester,
+    ) async {
+      await pumpShell(tester);
+      await show(tester, 'alpha.md');
+      await show(tester, 'beta.md');
+      final arrows = tester.state(find.byType(NoteHistoryArrows));
+
+      await alt(tester, LogicalKeyboardKey.arrowLeft);
+      expect(enabled(tester, forward), isTrue);
+      expect(enabled(tester, back), isFalse);
+      expect(tester.state(find.byType(NoteHistoryArrows)), same(arrows));
+    });
+
+    testWidgets('follow the history by themselves: nothing above them is built '
+        'again', (tester) async {
+      final workspace = ShellWorkspace(FakeLibrarySession());
+      addTearDown(workspace.dispose);
+      final history = NoteHistoryNavigator(
+        workspace: workspace,
+        missing: (_) async => const {},
+        show: workspace.show,
+      );
+      var builds = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Builder(
+              builder: (context) {
+                builds++;
+                return NoteHistoryArrows(
+                  workspace: workspace,
+                  history: history,
+                );
+              },
+            ),
+          ),
+        ),
+      );
+      expect(enabled(tester, back), isFalse);
+      expect(builds, 1);
+
+      workspace
+        ..show('a.md')
+        ..show('b.md');
+      await tester.pump();
+      expect(enabled(tester, back), isTrue);
+      expect(enabled(tester, forward), isFalse);
+
+      await tester.tap(back);
+      await tester.pump();
+      expect(enabled(tester, forward), isTrue);
+      expect(builds, 1, reason: 'only the arrows were built again');
+      // The workspace saves after its own debounce, on the fake clock.
+      await tester.pump(const Duration(seconds: 1));
+    });
   });
 }

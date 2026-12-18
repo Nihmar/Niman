@@ -4,15 +4,60 @@ Full-text search across titles, aliases, headings, tags and text, with filters o
 
 Search is one of the [Features](features.md). Switched off, there is no search screen or command; the index is still kept, so switching it on again is instant. The PDFs and books are not read either while it is off.
 
-On a wide window Search is a **sidebar view** beside the note: picking it
-shows the field and the results in the left island in place of the tree,
-with the panes and the dock where they were, and opening a result keeps the
-results on screen while the note takes the pane (#712). The result you
-opened stays highlighted in the list, and `F4` / `Shift+F4` step to the
-next / previous one from wherever the keyboard is, wrapping at either
-end. `Ctrl/⌘+Shift+F` shows the sidebar and puts the cursor in the field,
-from any destination. Choosing *Files* brings the tree back. A phone
-keeps Search as a tab of its own.
+## One search
+
+The box at the top of the window — *Search or run*, with the key of **Go to
+note**, `Ctrl/⌘+O` — is the way to everything that can be found. It is not a
+field: it opens one overlay under it, where the typing is, and so do
+`Ctrl/⌘+O` (**Go to note**) and `Ctrl/⌘+Shift+P` (the command palette). The
+overlay has a field and, at the field's right, a chip to keep to one kind (**All**, **Notes**, **Tasks**,
+**Commands**; `Tab` and `Shift+Tab` move between them, and the line at the foot
+says so). It lists, in this order:
+
+- **Notes** — those that have the words in their *name* first, and, when only
+  a few do, those that *hold* them in their text, found by the same search as
+  the Search column below. The text comes in a moment after the names and is
+  added under them: it never moves the row you have selected, and, when you
+  have put the arrows or the pointer on a row below the notes, it waits and
+  joins when you come back to them. `Enter` on the first row opens the note, as
+  Go to note always did.
+- **Tasks** — the open tasks of the Todo list whose text holds the words, with
+  the due date at the right. One opens the Todo list, as a task found by
+  `+project` does in the column. There is no chip and no group with the
+  [Todo feature](features.md) off.
+- **Commands** — as in the [command palette](shortcuts.md#the-command-palette),
+  with their keys, pins and recents, the Home's actions, and **New note «text»**
+  when no note has that name: one `Enter` makes it, where **New note** would,
+  with that name, and opens it.
+- **Settings** — the rows of the settings that hold the words.
+
+With [Search switched off](features.md) the overlay finds notes by their name
+alone, and has no last row.
+
+The last row, set apart under the list and always there once something is
+typed, is **Show all results beside** (`Ctrl/⌘+Shift+F`): it shows the Search
+column on the text typed and puts the cursor in its field. With nothing typed
+the overlay offers what was used lately. `Ctrl/⌘+O` opens it on **All**,
+`Ctrl/⌘+Shift+P` on **Commands**; it hangs under the box, or in the window's
+upper middle where there is none, and on a phone it is full width, and the last
+row, *Show all results*, opens the Search page.
+
+On a wide window Search is a **sidebar view** beside the note: showing it
+puts the field and the results in the left island in place of whatever column
+was there, with the panes and the dock where they were, and opening a result
+keeps the results on screen while the note takes the pane (#712). The column
+has its header, **Search**, at the height of the tab row, with the **Replace**
+and the **saved searches** bookmark in it and a **✕** that closes it and gives
+the left column back to the place it covered — to Files once you opened a
+result from it, so that no page covers the note; `Esc` in the field does the same
+once the field is empty (with text in it, it clears the text first). Search
+has no item in the rail unless you turn it on in
+[Settings → Navigation](settings.md#navigation): while its column shows, the
+rail marks the place it covers. The result you opened stays highlighted in the
+list, and `F4` / `Shift+F4` step to the next / previous one from wherever the
+keyboard is, wrapping at either end. `Ctrl/⌘+Shift+F` shows the column and
+puts the cursor in the field, from any destination. Choosing *Files* brings
+the tree back. A phone keeps Search as a page of its own.
 
 In the field, `↓` / `↑` move through the results without opening them and
 `Enter` opens the one marked, or the first when none is (the search key of

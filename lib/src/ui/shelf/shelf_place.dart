@@ -174,6 +174,13 @@ final class ShelfPlace extends ChangeNotifier {
   /// A row of the column: [catalog], browsed in the pane.
   void showCatalog(Catalog catalog) => _select(catalog.id);
 
+  /// Leaves the catalog on screen for the library's books, under the filter
+  /// they had.
+  void closeCatalog() {
+    _selected = null;
+    _notify();
+  }
+
   void _select(String id) {
     _selected = id;
     _book = null;

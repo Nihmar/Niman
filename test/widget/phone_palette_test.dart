@@ -8,6 +8,7 @@ import 'package:niman/src/app.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/palette/palette_swipe.dart';
+import 'package:niman/src/ui/strings.dart';
 
 import '../fakes/fake_library_session.dart';
 import '../fakes/fake_todo_source.dart';
@@ -73,6 +74,30 @@ void main() {
     expect(palette, findsOne);
   });
 
+  testWidgets('full width, with the chips under the field and a last row '
+      'that opens the page', (tester) async {
+    await pumpPhone(tester);
+    await swipeDown(tester);
+    final panel = tester.getRect(palette);
+    expect(panel.width, 400 - 32, reason: 'full width, as it was');
+
+    final field = tester.getRect(find.byKey(const Key('palette-field')));
+    final chip = tester.getRect(find.byKey(const Key('palette-chip-all')));
+    expect(chip.top, greaterThanOrEqualTo(field.bottom - 1));
+    expect(chip.right, lessThanOrEqualTo(panel.right));
+    expect(find.byKey(const Key('palette-chip-commands')), findsOne);
+
+    await tester.enterText(find.byKey(const Key('palette-field')), 'settings');
+    await tester.pump(const Duration(milliseconds: 300));
+    // Where there is no column beside, the row says what it shows.
+    expect(find.text(AppStrings.paletteShowAll), findsOne);
+    await tester.tap(find.byKey(const Key('palette-show-all')));
+    await settle(tester);
+    expect(palette, findsNothing);
+    final query = find.byKey(const Key('search-query'));
+    expect(tester.widget<TextField>(query).controller?.text, 'settings');
+  });
+
   testWidgets('one finger, a short drag or a sideways one do not', (
     tester,
   ) async {
@@ -90,6 +115,7 @@ void main() {
   testWidgets('the Search tab answers with notes, and offers the palette', (
     tester,
   ) async {
+    await controller.showEveryPlace();
     await pumpPhone(tester);
     await openPlace(tester, 'search');
     await settle(tester);

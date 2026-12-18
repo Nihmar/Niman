@@ -2643,6 +2643,10 @@ final class BosnianStrings extends Strings {
   @override
   String get journalEvents => 'Događaji';
   @override
+  String get journalDayEntry => 'Unos dana';
+  @override
+  String get journalDayTasks => 'Zadaci dana';
+  @override
   String journalWeek(int week) => 'Sedmica $week';
   @override
   String journalDueOn(String day) => 'Rok $day';
@@ -2688,7 +2692,21 @@ final class BosnianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'S oba uključena uređivača';
   @override
-  String get paletteHint => 'Traži naredbe i bilješke';
+  String get searchBoxLabel => 'Traži ili pokreni';
+  @override
+  String get searchCloseTooltip => 'Zatvori pretragu';
+  @override
+  String get paletteAll => 'Sve';
+  @override
+  String get paletteShowAllBeside => 'Prikaži sve rezultate sa strane';
+  @override
+  String get paletteShowAll => 'Prikaži sve rezultate';
+  @override
+  String paletteNewNote(String text) => 'Nova bilješka „$text“';
+  @override
+  String get paletteFilterFooter => 'tab za filtriranje';
+  @override
+  String get paletteHint => 'Traži bilješke, zadatke i naredbe';
   @override
   String get paletteNoResults => 'Nema rezultata';
   @override

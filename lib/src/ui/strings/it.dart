@@ -2635,6 +2635,10 @@ final class ItalianStrings extends Strings {
   @override
   String get journalEvents => 'Eventi';
   @override
+  String get journalDayEntry => 'Voce del giorno';
+  @override
+  String get journalDayTasks => 'Attività del giorno';
+  @override
   String journalWeek(int week) => 'Settimana $week';
   @override
   String journalDueOn(String day) => 'In scadenza $day';
@@ -2680,7 +2684,21 @@ final class ItalianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Con entrambi gli editor abilitati';
   @override
-  String get paletteHint => 'Cerca comandi e note';
+  String get searchBoxLabel => 'Cerca o esegui';
+  @override
+  String get searchCloseTooltip => 'Chiudi la ricerca';
+  @override
+  String get paletteAll => 'Tutto';
+  @override
+  String get paletteShowAllBeside => 'Mostra tutti i risultati a lato';
+  @override
+  String get paletteShowAll => 'Mostra tutti i risultati';
+  @override
+  String paletteNewNote(String text) => 'Nuova nota «$text»';
+  @override
+  String get paletteFilterFooter => 'tab per filtrare';
+  @override
+  String get paletteHint => 'Cerca note, attività e comandi';
   @override
   String get paletteNoResults => 'Nessun risultato';
   @override

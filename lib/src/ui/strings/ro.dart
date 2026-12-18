@@ -2654,6 +2654,10 @@ final class RomanianStrings extends Strings {
   @override
   String get journalEvents => 'Evenimente';
   @override
+  String get journalDayEntry => 'Intrarea zilei';
+  @override
+  String get journalDayTasks => 'Sarcinile zilei';
+  @override
   String journalWeek(int week) => 'Săptămâna $week';
   @override
   String journalDueOn(String day) => 'Scadent $day';
@@ -2697,7 +2701,21 @@ final class RomanianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Cu ambele editoare activate';
   @override
-  String get paletteHint => 'Caută comenzi și note';
+  String get searchBoxLabel => 'Caută sau rulează';
+  @override
+  String get searchCloseTooltip => 'Închide căutarea';
+  @override
+  String get paletteAll => 'Tot';
+  @override
+  String get paletteShowAllBeside => 'Arată toate rezultatele alături';
+  @override
+  String get paletteShowAll => 'Arată toate rezultatele';
+  @override
+  String paletteNewNote(String text) => 'Notă nouă „$text”';
+  @override
+  String get paletteFilterFooter => 'tab pentru filtrare';
+  @override
+  String get paletteHint => 'Caută note, sarcini și comenzi';
   @override
   String get paletteNoResults => 'Nimic nu se potrivește';
   @override

@@ -17,6 +17,42 @@ Widget _dot({required Key key, required Color color}) => Container(
   decoration: BoxDecoration(shape: BoxShape.circle, color: color),
 );
 
+/// The arrows to the month before and the month after [month].
+final class JournalMonthButtons extends StatelessWidget {
+  /// The arrows of [month]; [onMonth] hears the first day of the one picked.
+  const new({required this.month, required this.onMonth, super.key});
+
+  /// A day of the month shown.
+  final DateTime month;
+
+  /// Called with the first day of the month to show instead.
+  final ValueChanged<DateTime> onMonth;
+
+  @override
+  Widget build(BuildContext context) {
+    final words = MaterialLocalizations.of(context);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        IconButton(
+          key: const Key('journal-month-previous'),
+          tooltip: words.previousMonthTooltip,
+          visualDensity: VisualDensity.compact,
+          icon: const Icon(Icons.chevron_left),
+          onPressed: () => onMonth(DateTime(month.year, month.month - 1)),
+        ),
+        IconButton(
+          key: const Key('journal-month-next'),
+          tooltip: words.nextMonthTooltip,
+          visualDensity: VisualDensity.compact,
+          icon: const Icon(Icons.chevron_right),
+          onPressed: () => onMonth(DateTime(month.year, month.month + 1)),
+        ),
+      ],
+    );
+  }
+}
+
 /// One month's grid.
 final class JournalCalendar extends StatelessWidget {
   /// [month] (any day in it), with [entries] dotted, [today] ringed and
@@ -30,6 +66,8 @@ final class JournalCalendar extends StatelessWidget {
     required this.onMonth,
     this.selected,
     this.cell = 34,
+    this.header = true,
+    this.fixedRows = false,
     this.daysWithEvents = const <DateTime>{},
     this.eventColour,
     super.key,
@@ -66,6 +104,14 @@ final class JournalCalendar extends StatelessWidget {
   /// days so that seven of them still fit.
   final double cell;
 
+  /// Whether the grid carries its own month name and arrows. A column that
+  /// heads itself with them says no.
+  final bool header;
+
+  /// Whether every month is six rows tall, so what is under the grid stays
+  /// where it is from one month to the next.
+  final bool fixedRows;
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) => _grid(
@@ -92,7 +138,7 @@ final class JournalCalendar extends StatelessWidget {
       for (var i = 0; i < lead; i++) null,
       for (var d = 1; d <= length; d++) DateTime(month.year, month.month, d),
     ];
-    while (days.length % 7 != 0) {
+    while (days.length % 7 != 0 || (fixedRows && days.length < 42)) {
       days.add(null);
     }
     Widget day(DateTime? date) {
@@ -176,32 +222,21 @@ final class JournalCalendar extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                words.formatMonthYear(first),
-                key: const Key('journal-month'),
-                style: theme.textTheme.titleSmall,
+        if (header) ...[
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  words.formatMonthYear(first),
+                  key: const Key('journal-month'),
+                  style: theme.textTheme.titleSmall,
+                ),
               ),
-            ),
-            IconButton(
-              key: const Key('journal-month-previous'),
-              tooltip: words.previousMonthTooltip,
-              visualDensity: VisualDensity.compact,
-              icon: const Icon(Icons.chevron_left),
-              onPressed: () => onMonth(DateTime(month.year, month.month - 1)),
-            ),
-            IconButton(
-              key: const Key('journal-month-next'),
-              tooltip: words.nextMonthTooltip,
-              visualDensity: VisualDensity.compact,
-              icon: const Icon(Icons.chevron_right),
-              onPressed: () => onMonth(DateTime(month.year, month.month + 1)),
-            ),
-          ],
-        ),
-        const SizedBox(height: 4),
+              JournalMonthButtons(month: month, onMonth: onMonth),
+            ],
+          ),
+          const SizedBox(height: 4),
+        ],
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [

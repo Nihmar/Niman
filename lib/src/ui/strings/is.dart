@@ -2613,6 +2613,10 @@ final class IcelandicStrings extends Strings {
   @override
   String get journalEvents => 'Viðburðir';
   @override
+  String get journalDayEntry => 'Færsla dagsins';
+  @override
+  String get journalDayTasks => 'Verkefni dagsins';
+  @override
   String journalWeek(int week) => 'Vika $week';
   @override
   String journalDueOn(String day) => 'Á gjalddaga $day';
@@ -2655,7 +2659,21 @@ final class IcelandicStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Með báða ritla virka';
   @override
-  String get paletteHint => 'Leita í skipunum og minnispunktum';
+  String get searchBoxLabel => 'Leita eða keyra';
+  @override
+  String get searchCloseTooltip => 'Loka leit';
+  @override
+  String get paletteAll => 'Allt';
+  @override
+  String get paletteShowAllBeside => 'Sýna allar niðurstöður til hliðar';
+  @override
+  String get paletteShowAll => 'Sýna allar niðurstöður';
+  @override
+  String paletteNewNote(String text) => 'Nýtt minnisblað „$text“';
+  @override
+  String get paletteFilterFooter => 'tab til að sía';
+  @override
+  String get paletteHint => 'Leita í minnispunktum, verkefnum og skipunum';
   @override
   String get paletteNoResults => 'Ekkert fannst';
   @override

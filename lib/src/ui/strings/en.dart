@@ -2575,6 +2575,10 @@ final class EnglishStrings extends Strings {
   @override
   String get journalEvents => 'Events';
   @override
+  String get journalDayEntry => "Day's entry";
+  @override
+  String get journalDayTasks => 'Tasks of the day';
+  @override
   String journalWeek(int week) => 'Week $week';
   @override
   String journalDueOn(String day) => 'Due on $day';
@@ -2617,7 +2621,21 @@ final class EnglishStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'With both editors enabled';
   @override
-  String get paletteHint => 'Search commands and notes';
+  String get searchBoxLabel => 'Search or run';
+  @override
+  String get searchCloseTooltip => 'Close search';
+  @override
+  String get paletteAll => 'All';
+  @override
+  String get paletteShowAllBeside => 'Show all results beside';
+  @override
+  String get paletteShowAll => 'Show all results';
+  @override
+  String paletteNewNote(String text) => 'New note “$text”';
+  @override
+  String get paletteFilterFooter => 'tab to filter';
+  @override
+  String get paletteHint => 'Search notes, tasks and commands';
   @override
   String get paletteNoResults => 'Nothing matches';
   @override

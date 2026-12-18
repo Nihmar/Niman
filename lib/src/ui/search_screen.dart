@@ -15,8 +15,10 @@ import 'package:niman/src/search/task_events.dart';
 import 'package:niman/src/ui/indexing_notice.dart';
 import 'package:niman/src/ui/note_menu_source.dart';
 import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/search_asks.dart';
 import 'package:niman/src/ui/search_book_results.dart';
 import 'package:niman/src/ui/search_box_query.dart';
+import 'package:niman/src/ui/search_column_header.dart';
 import 'package:niman/src/ui/search_hit_actions.dart';
 import 'package:niman/src/ui/search_hit_cursor.dart';
 import 'package:niman/src/ui/search_hit_menu.dart';
@@ -84,6 +86,7 @@ final class SearchScreen extends StatefulWidget {
     this.hitOpens,
     this.noteMenu,
     this.unsavedTracker,
+    this.column,
     super.key,
   });
 
@@ -140,6 +143,12 @@ final class SearchScreen extends StatefulWidget {
   /// null leaves a hit's menu to the search's own entries.
   final NoteMenuSource? noteMenu;
 
+  /// Set where the screen is the Search column of a wide window: it heads
+  /// itself, `headerHeight` tall, with the replace and the bookmark that the
+  /// query bar then leaves out and a ✕ that calls `onClose`, as Esc does in
+  /// a field already empty.
+  final ({double headerHeight, VoidCallback onClose})? column;
+
   /// The open notes' unsaved edits (#1042): a Replace all saves them first,
   /// so the run rewrites what is on screen, and tells the editors afterwards
   /// to adopt the rewritten files. Null — a test — runs the replace alone.
@@ -167,7 +176,16 @@ final class _SearchScreenState extends State<SearchScreen> {
     blocked: () => _replace.active,
     mark: _markHit,
     open: _openHit,
+    escape: _escape,
   );
+
+  /// Esc in the field of the column: the text goes first, then the column.
+  bool _escape() {
+    final close = widget.column?.onClose;
+    if (close == null) return false;
+    _query.text.isEmpty ? close() : _clearQuery();
+    return true;
+  }
 
   /// The results list's scroll, to bring a row that is not built yet into
   /// range by its index (#768).
@@ -263,23 +281,7 @@ final class _SearchScreenState extends State<SearchScreen> {
     // milliseconds, while the cost of building and painting the screen
     // shows up as slow frames after a mount that took no time at all.
     final started = DateTime.now();
-    // A request made before the first visit mounted this screen: typed in
-    // before the box listens, and searched once the source is ready.
-    _requested();
-    widget.requests?.addListener(_requested);
-    widget.commands?.addListener(_commanded);
-    // Asked before this screen mounted (Ctrl+Shift+F as the sidebar built
-    // it): take the focus once there is a frame to give it in. The ask is
-    // taken, so a later remount does not answer it again (#768); a step
-    // asked of no screen has no hits to step and is dropped.
-    if (widget.commands case final commands?) {
-      commands.takeStep();
-      if (commands.takeFocus()) {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) _queryFocus.requestFocus();
-        });
-      }
-    }
+    _asks.start();
     _query.addListener(_onQueryChanged);
     // The box may hold a query from the start, whose bookmark is to be right.
     unawaited(_memory.load());
@@ -293,7 +295,7 @@ final class _SearchScreenState extends State<SearchScreen> {
   @override
   void dispose() {
     const AppLogger(name: 'search.ui').debug('dispose');
-    widget.commands?.removeListener(_commanded);
+    _asks.dispose();
     _queryFocus.dispose();
     _resultsScroll.dispose();
     _keys.dispose();
@@ -303,7 +305,6 @@ final class _SearchScreenState extends State<SearchScreen> {
     _suggestions.dispose();
     _memory.dispose();
     _replaceRefresh?.cancel();
-    widget.requests?.removeListener(_requested);
     _query.removeListener(_onQueryChanged);
     _replace
       ..removeListener(_replaceChanged)
@@ -312,12 +313,15 @@ final class _SearchScreenState extends State<SearchScreen> {
     super.dispose();
   }
 
-  /// Types a requested query into the box; a tag is the Tags screen's.
-  void _requested() {
-    if (widget.requests?.value case final request? when request.tag == null) {
-      request.typeInto(_query, _queryFocus, alive: () => mounted);
-    }
-  }
+  /// What the rest of the app asks of the screen.
+  late final SearchAsks _asks = SearchAsks(
+    requests: widget.requests,
+    commands: widget.commands,
+    query: _query,
+    focus: _queryFocus,
+    step: _cursor.step,
+    alive: () => mounted,
+  );
 
   /// Resolves the search source once; a failed load leaves [_source] null
   /// and [_runSearch] retries on the next query — a transient startup
@@ -368,6 +372,13 @@ final class _SearchScreenState extends State<SearchScreen> {
 
   /// What a replace puts its replacement in place of: the words of the box.
   String? get _replaceTerm => _box.replaceTerm(contains: _contains);
+
+  /// Whether there is a replace to offer: words, found, not retried inside
+  /// them.
+  bool get _canReplace =>
+      _replaceTerm != null &&
+      _hits.isNotEmpty &&
+      _insideWords == InsideWords.off;
 
   void _onQueryChanged() {
     _debounceTimer?.cancel();
@@ -564,16 +575,6 @@ final class _SearchScreenState extends State<SearchScreen> {
     if (open) _cursor.openMarkedOrFirst();
   }
 
-  /// The shell's `F4`/`Shift+F4` and `Ctrl+Shift+F` land here (#712): the
-  /// screen owns the hits and the field, so it acts on the ask.
-  void _commanded() {
-    final commands = widget.commands;
-    if (commands == null) return;
-    if (commands.takeFocus()) _queryFocus.requestFocus();
-    final step = commands.takeStep();
-    if (step != 0) _cursor.step(step);
-  }
-
   /// Opens the hit at [index] in the shell (#712) and makes it the
   /// current one: the list keeps it highlighted, and the steps continue
   /// from it. A hit under the page's cut is listed first.
@@ -652,6 +653,13 @@ final class _SearchScreenState extends State<SearchScreen> {
         final dense = pointerDense(theme) || constraints.maxWidth < 360;
         final child = Column(
           children: [
+            if (widget.column case final column?)
+              SearchColumnHeader(
+                height: column.headerHeight,
+                onReplace: _canReplace ? _openReplaceAll : null,
+                save: SearchSaveButton(query: _query, memory: _memory),
+                onClose: column.onClose,
+              ),
             const IndexingNotice(),
             SearchQueryBar(
               query: _query,
@@ -664,12 +672,11 @@ final class _SearchScreenState extends State<SearchScreen> {
               filters: _parsed.filters,
               onAddFilter: _box.add,
               onRemoveFilter: _box.remove,
-              canReplace:
-                  _replaceTerm != null &&
-                  _hits.isNotEmpty &&
-                  _insideWords == InsideWords.off,
+              canReplace: widget.column == null && _canReplace,
               onSubmitted: _submitted,
-              save: SearchSaveButton(query: _query, memory: _memory),
+              save: widget.column != null
+                  ? null
+                  : SearchSaveButton(query: _query, memory: _memory),
               onClear: _clearQuery,
               onContainsChanged: _setContains,
               onReplace: _openReplaceAll,
