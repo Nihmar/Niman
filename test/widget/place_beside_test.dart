@@ -247,6 +247,37 @@ void main() {
     );
   }, variant: desktopDensity);
 
+  testWidgets('a place pinned in the second pane gives it up to one opened '
+      'beside, and the notes take the rail when it was on screen', (
+    tester,
+  ) async {
+    await pumpWide(tester);
+    await tester.tapAt(
+      tester.getCenter(noteRow('beta.md')),
+      buttons: kSecondaryButton,
+    );
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('menu-open-beside')));
+    await settle(tester);
+    expect(w().isSplit, isTrue);
+    expect(w().focused, 1);
+    await tester.tap(find.byKey(const Key('rail-todo')));
+    await settle(tester);
+    expect(railPlace(tester), ShellTab.todo);
+
+    await openBeside(tester, 'home');
+
+    expect(find.byType(HomeScreen).hitTestable(), findsOne);
+    expect(todoPage.hitTestable(), findsNothing);
+    expect(find.byKey(const Key('content-tab-todo')), findsNothing);
+    expect(railPlace(tester), ShellTab.files);
+    expect(
+      w().panes[0].active,
+      isNotNull,
+      reason: 'the first pane keeps a note',
+    );
+  }, variant: desktopDensity);
+
   testWidgets('two places beside: the last replaces the former', (
     tester,
   ) async {

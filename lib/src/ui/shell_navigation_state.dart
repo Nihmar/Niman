@@ -299,7 +299,10 @@ final class ShellNavigationState {
 
   /// Opens [place], a content place, beside the notes: its page and its chip
   /// stand in the second pane, and nothing else moves — the place on screen,
-  /// the rail's mark, the column, the notes.
+  /// the rail's mark, the column, the notes — but for one case. A pane holds
+  /// one page, so another place pinned in the second pane closes, as its
+  /// chip's close would: when that place was the one on screen, the notes
+  /// take the rail, since a place of the wide window is its page.
   void openBeside(ShellTab place) {
     assert(contentTabs.contains(place), '$place has no page to open beside');
     // Another place's page in that pane gives way: a pane holds one page.
