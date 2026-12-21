@@ -6710,6 +6710,8 @@ final class RomanianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Cataloage';
   @override
+  String get shelfYourLibrary => 'biblioteca ta';
+  @override
   String get featureOffCatalogs =>
       'Fără cataloage: doar cărțile bibliotecii înseși.';
   @override
@@ -6810,6 +6812,10 @@ final class RomanianStrings extends Strings {
   @override
   String get shelfInLibrary => 'În bibliotecă';
   @override
+  String shelfFromCatalog(String name) => 'din $name';
+  @override
+  String get shelfFromACatalog => 'dintr-un catalog';
+  @override
   String get shelfReading => 'În lectură';
   @override
   String get shelfAll => 'Toate';
@@ -6842,11 +6848,11 @@ final class RomanianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Cu evidențieri';
   @override
-  String get shelfOrigin => 'Catalog';
+  String get shelfOrigin => 'Origine';
   @override
   String get shelfOriginAny => 'Orice origine';
   @override
-  String get shelfByHand => 'Adăugate manual';
+  String get shelfInFolderOnly => 'Doar în dosar';
   @override
   String get shelfAuthor => 'Autor';
   @override

@@ -6721,6 +6721,8 @@ final class PolishStrings extends Strings {
   @override
   String get shelfCatalogs => 'Katalogi';
   @override
+  String get shelfYourLibrary => 'twoja biblioteka';
+  @override
   String get featureOffCatalogs =>
       'Bez katalogów: tylko książki samej biblioteki.';
   @override
@@ -6821,6 +6823,10 @@ final class PolishStrings extends Strings {
   @override
   String get shelfInLibrary => 'W bibliotece';
   @override
+  String shelfFromCatalog(String name) => 'z $name';
+  @override
+  String get shelfFromACatalog => 'z katalogu';
+  @override
   String get shelfReading => 'W trakcie czytania';
   @override
   String get shelfAll => 'Wszystkie';
@@ -6853,11 +6859,11 @@ final class PolishStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Z zaznaczeniami';
   @override
-  String get shelfOrigin => 'Katalog';
+  String get shelfOrigin => 'Pochodzenie';
   @override
   String get shelfOriginAny => 'Dowolne pochodzenie';
   @override
-  String get shelfByHand => 'Dodane ręcznie';
+  String get shelfInFolderOnly => 'Tylko w folderze';
   @override
   String get shelfAuthor => 'Autor';
   @override

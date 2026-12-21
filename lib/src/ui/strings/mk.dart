@@ -6635,6 +6635,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Каталози';
   @override
+  String get shelfYourLibrary => 'вашата библиотека';
+  @override
   String get featureOffCatalogs =>
       'Без каталози: само книгите на самата библиотека.';
   @override
@@ -6735,6 +6737,10 @@ final class MacedonianStrings extends Strings {
   @override
   String get shelfInLibrary => 'Во библиотеката';
   @override
+  String shelfFromCatalog(String name) => 'од $name';
+  @override
+  String get shelfFromACatalog => 'од каталог';
+  @override
   String get shelfReading => 'Во читање';
   @override
   String get shelfAll => 'Сите';
@@ -6767,11 +6773,11 @@ final class MacedonianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Со истакнувања';
   @override
-  String get shelfOrigin => 'Каталог';
+  String get shelfOrigin => 'Потекло';
   @override
   String get shelfOriginAny => 'Било кое потекло';
   @override
-  String get shelfByHand => 'Додадени рачно';
+  String get shelfInFolderOnly => 'Само во папката';
   @override
   String get shelfAuthor => 'Автор';
   @override

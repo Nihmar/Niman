@@ -22,6 +22,7 @@ import 'package:niman/src/ui/column_row.dart';
 import 'package:niman/src/ui/shelf/catalog_downloads.dart';
 import 'package:niman/src/ui/shelf/catalog_row_state.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_search_field.dart';
+import 'package:niman/src/ui/shelf/grid/shelf_book_tile.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_grid_controller.dart';
 import 'package:niman/src/ui/shelf/shelf_back.dart';
 import 'package:niman/src/ui/shelf/shelf_library_page.dart';
@@ -279,6 +280,47 @@ void main() {
       expect(tester.getSize(row('Home')).height, 34);
     }, variant: _windows);
 
+    testWidgets('the read states stand under a heading with the library', (
+      tester,
+    ) async {
+      await boot(tester);
+      final name = p.basename(fx.dir.path);
+      final heading = find.byKey(const Key('shelf-library-heading'));
+      expect(
+        find.descendant(of: heading, matching: find.text(name)),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: heading,
+          matching: find.text(AppStrings.shelfYourLibrary),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: heading,
+          matching: find.byIcon(Icons.folder_outlined),
+        ),
+        findsOneWidget,
+      );
+      // The heading comes first, the views under it, the catalogs after.
+      final top = tester.getTopLeft(heading).dy;
+      final all = tester.getTopLeft(find.byKey(const Key('shelf-column-all')));
+      expect(top, lessThan(all.dy));
+      expect(
+        tester.getTopLeft(find.text(AppStrings.shelfCatalogs)).dy,
+        greaterThan(
+          tester.getBottomLeft(find.byKey(const Key('shelf-column-read'))).dy,
+        ),
+      );
+      // A view's icon stands further in than the heading's.
+      expect(
+        tester.getTopLeft(find.byIcon(Icons.collections_bookmark_outlined)).dx,
+        greaterThan(tester.getTopLeft(find.byIcon(Icons.folder_outlined)).dx),
+      );
+    });
+
     testWidgets('a read state row shows exactly that state and nothing else', (
       tester,
     ) async {
@@ -497,6 +539,29 @@ void main() {
       });
     }
 
+    for (final (name, size) in [('phone', _phone), ('tablet', _portrait)]) {
+      testWidgets('the $name has the same heading over the state chips', (
+        tester,
+      ) async {
+        await boot(tester, size: size);
+        final heading = find.byKey(const Key('shelf-library-heading'));
+        expect(
+          find.descendant(
+            of: heading,
+            matching: find.text(p.basename(fx.dir.path)),
+          ),
+          findsOneWidget,
+        );
+        expect(find.text(AppStrings.shelfYourLibrary), findsOneWidget);
+        expect(
+          tester.getTopLeft(heading).dy,
+          lessThan(
+            tester.getTopLeft(find.byKey(const Key('shelf-state-all'))).dy,
+          ),
+        );
+      });
+    }
+
     testWidgets('the button opens the catalogs, and a catalog its page', (
       tester,
     ) async {
@@ -702,6 +767,71 @@ void main() {
     );
   });
 
+  group('where a book came from', () {
+    Finder lines(String text) => find.descendant(
+      of: find.byType(ShelfBookTile),
+      matching: find.text(text),
+    );
+
+    Future<void> shelve(WidgetTester tester, List<ShelfItem> books) async {
+      gridSource!.books = books;
+      // A new order reads the books again.
+      controllerOf(tester).sort = ShelfSort.title;
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('a tile names its catalog, and a catalog gone is only said', (
+      tester,
+    ) async {
+      await boot(tester);
+      final home = await _idOf(tester, 'Home');
+      await shelve(tester, [
+        fakeShelfItem(0, catalogId: home),
+        fakeShelfItem(1, catalogId: 'gone'),
+        fakeShelfItem(2),
+      ]);
+      expect(lines(AppStrings.shelfFromCatalog('Home')), findsOneWidget);
+      expect(lines(AppStrings.shelfFromACatalog), findsOneWidget);
+      expect(find.byKey(const Key('shelf-origin-line')), findsNWidgets(2));
+    });
+
+    testWidgets('the Reading row says it too', (tester) async {
+      await boot(tester);
+      final home = await _idOf(tester, 'Home');
+      await shelve(tester, [
+        fakeShelfItem(
+          0,
+          catalogId: home,
+          state: ShelfReadState.reading,
+          progress: 0.5,
+        ),
+      ]);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('shelf-reading')),
+          matching: find.text(AppStrings.shelfFromCatalog('Home')),
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('a catalog removed turns its name into the plain words', (
+      tester,
+    ) async {
+      await boot(tester);
+      final home = await _idOf(tester, 'Home');
+      await shelve(tester, [fakeShelfItem(0, catalogId: home)]);
+      expect(lines(AppStrings.shelfFromCatalog('Home')), findsOneWidget);
+
+      await tester.runAsync(() => fx.service.remove(home));
+      await pumpUntil(
+        tester,
+        () => lines(AppStrings.shelfFromACatalog).evaluate().isNotEmpty,
+      );
+      expect(lines(AppStrings.shelfFromCatalog('Home')), findsNothing);
+    });
+  });
+
   group('the Reading row', () {
     testWidgets('lists what is being read, and a tap opens it', (tester) async {
       await boot(tester);
@@ -740,6 +870,7 @@ void main() {
       expect(find.text(AppStrings.shelfCatalogs), findsNothing);
       expect(row('Home'), findsNothing);
       expect(find.byKey(const Key('shelf-add-catalog')), findsNothing);
+      expect(find.byKey(const Key('shelf-library-heading')), findsNothing);
 
       fx.session.features.value = const Features();
       await tester.pumpAndSettle();

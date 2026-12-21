@@ -5905,6 +5905,8 @@ final class ChineseStrings extends Strings {
   @override
   String get shelfCatalogs => '目录';
   @override
+  String get shelfYourLibrary => '你的资料库';
+  @override
   String get featureOffCatalogs => '没有目录:只有资料库自己的书。';
   @override
   String get shelfAddCatalog => '添加目录';
@@ -5991,6 +5993,10 @@ final class ChineseStrings extends Strings {
   @override
   String get shelfInLibrary => '资料库中';
   @override
+  String shelfFromCatalog(String name) => '来自 $name';
+  @override
+  String get shelfFromACatalog => '来自某个目录';
+  @override
   String get shelfReading => '在读';
   @override
   String get shelfAll => '全部';
@@ -6023,11 +6029,11 @@ final class ChineseStrings extends Strings {
   @override
   String get shelfWithHighlights => '有高亮';
   @override
-  String get shelfOrigin => '目录';
+  String get shelfOrigin => '来源';
   @override
   String get shelfOriginAny => '任意来源';
   @override
-  String get shelfByHand => '手动添加';
+  String get shelfInFolderOnly => '仅在文件夹中';
   @override
   String get shelfAuthor => '作者';
   @override

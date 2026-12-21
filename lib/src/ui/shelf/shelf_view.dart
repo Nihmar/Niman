@@ -57,6 +57,7 @@ final class ShelfView extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
         child: ShelfHeader(
           title: ShelfLabels.title(grid.filter),
+          libraryName: place.libraryName,
           filter: grid.filter,
           onFilter: (filter) => grid.filter = filter,
           sort: grid.sort,
@@ -89,6 +90,7 @@ final class ShelfView extends StatelessWidget {
                     onOpen: place.openFile,
                     onBook: place.openBook,
                     covers: place.books.cover,
+                    origin: place.originOf,
                     header: _header(context),
                   )
             : CatalogBrowser(

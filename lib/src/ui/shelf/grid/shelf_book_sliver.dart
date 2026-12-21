@@ -6,6 +6,7 @@ import 'package:niman/src/shelf/covers/cover_request.dart';
 import 'package:niman/src/shelf/grid/shelf_item.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_book_tile.dart';
+import 'package:niman/src/ui/shelf/grid/shelf_origin_line.dart';
 
 /// The Shelf's books as a grid in a `CustomScrollView` (#1523): tiles built
 /// as they come near the screen, as many across as the width holds, and
@@ -20,6 +21,7 @@ final class ShelfBookSliver extends StatelessWidget {
     required this.onOpen,
     this.onNearEnd,
     this.covers,
+    this.origin,
     super.key,
   });
 
@@ -35,6 +37,9 @@ final class ShelfBookSliver extends StatelessWidget {
 
   /// Where the covers are asked for.
   final BookCoverSource? covers;
+
+  /// What each tile's line of origin says.
+  final ShelfOriginLabel? origin;
 
   /// The side margin of the grid.
   static const double margin = 16;
@@ -81,6 +86,7 @@ final class ShelfBookSliver extends StatelessWidget {
                   item: item,
                   onOpen: onOpen,
                   covers: covers,
+                  origin: origin,
                 );
               },
               childCount: items.length,

@@ -6684,6 +6684,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Каталоги';
   @override
+  String get shelfYourLibrary => 'ваша бібліотека';
+  @override
   String get featureOffCatalogs =>
       'Без каталогів: тільки власні книги бібліотеки.';
   @override
@@ -6783,6 +6785,10 @@ final class UkrainianStrings extends Strings {
   @override
   String get shelfInLibrary => 'У бібліотеці';
   @override
+  String shelfFromCatalog(String name) => 'з $name';
+  @override
+  String get shelfFromACatalog => 'з каталогу';
+  @override
   String get shelfReading => 'Читаю';
   @override
   String get shelfAll => 'Усі';
@@ -6815,11 +6821,11 @@ final class UkrainianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'З виділеннями';
   @override
-  String get shelfOrigin => 'Каталог';
+  String get shelfOrigin => 'Джерело';
   @override
   String get shelfOriginAny => 'Будь-яке джерело';
   @override
-  String get shelfByHand => 'Додані вручну';
+  String get shelfInFolderOnly => 'Лише в теці';
   @override
   String get shelfAuthor => 'Автор';
   @override

@@ -6664,6 +6664,8 @@ final class CroatianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Katalozi';
   @override
+  String get shelfYourLibrary => 'vaša knjižnica';
+  @override
   String get featureOffCatalogs => 'Bez kataloga: samo knjige same knjižnice.';
   @override
   String get shelfAddCatalog => 'Dodaj katalog';
@@ -6763,6 +6765,10 @@ final class CroatianStrings extends Strings {
   @override
   String get shelfInLibrary => 'U knjižnici';
   @override
+  String shelfFromCatalog(String name) => 'iz $name';
+  @override
+  String get shelfFromACatalog => 'iz kataloga';
+  @override
   String get shelfReading => 'U čitanju';
   @override
   String get shelfAll => 'Sve';
@@ -6795,11 +6801,11 @@ final class CroatianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'S istaknutim dijelovima';
   @override
-  String get shelfOrigin => 'Katalog';
+  String get shelfOrigin => 'Podrijetlo';
   @override
   String get shelfOriginAny => 'Bilo koje podrijetlo';
   @override
-  String get shelfByHand => 'Dodane ručno';
+  String get shelfInFolderOnly => 'Samo u mapi';
   @override
   String get shelfAuthor => 'Autor';
   @override

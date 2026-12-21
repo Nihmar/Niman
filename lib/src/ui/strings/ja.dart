@@ -6037,6 +6037,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get shelfCatalogs => 'カタログ';
   @override
+  String get shelfYourLibrary => 'あなたのライブラリ';
+  @override
   String get featureOffCatalogs => 'カタログなし: ライブラリ自身の本だけです。';
   @override
   String get shelfAddCatalog => 'カタログを追加';
@@ -6127,6 +6129,10 @@ final class JapaneseStrings extends Strings {
   @override
   String get shelfInLibrary => 'ライブラリ内';
   @override
+  String shelfFromCatalog(String name) => '$name より';
+  @override
+  String get shelfFromACatalog => 'カタログより';
+  @override
   String get shelfReading => '読書中';
   @override
   String get shelfAll => 'すべて';
@@ -6159,11 +6165,11 @@ final class JapaneseStrings extends Strings {
   @override
   String get shelfWithHighlights => 'ハイライトあり';
   @override
-  String get shelfOrigin => 'カタログ';
+  String get shelfOrigin => '入手元';
   @override
   String get shelfOriginAny => 'すべての入手元';
   @override
-  String get shelfByHand => '手動で追加';
+  String get shelfInFolderOnly => 'フォルダ内のみ';
   @override
   String get shelfAuthor => '著者';
   @override

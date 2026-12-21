@@ -218,13 +218,22 @@ void main() {
   });
 
   group('the origin menu', () {
-    testWidgets('lists the catalogs and what was added by hand', (
+    testWidgets('lists the catalogs and what is only in the folder', (
       tester,
     ) async {
       final log = await _open(tester);
+      expect(
+        find.descendant(
+          of: _key('shelf-origin'),
+          matching: find.text('Origin'),
+        ),
+        findsOneWidget,
+      );
       await _tap(tester, 'shelf-origin');
+      expect(find.text('Any origin'), findsOneWidget);
+      expect(find.text('In the folder only'), findsOneWidget);
       expect(find.text('Home Calibre'), findsOneWidget);
-      expect(find.text(AppStrings.shelfByHand), findsOneWidget);
+      expect(find.text(AppStrings.shelfInFolderOnly), findsOneWidget);
       await _tap(tester, 'shelf-origin-1');
       expect(log.filters.last.origin, const ShelfOrigin.catalog('c1'));
       await _tap(tester, 'shelf-origin');
@@ -233,7 +242,7 @@ void main() {
       expect(
         find.descendant(
           of: _key('shelf-origin'),
-          matching: find.text(AppStrings.shelfByHand),
+          matching: find.text(AppStrings.shelfInFolderOnly),
         ),
         findsOneWidget,
       );

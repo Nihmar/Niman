@@ -6593,6 +6593,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get shelfCatalogs => 'Bókaskrár';
   @override
+  String get shelfYourLibrary => 'safnið þitt';
+  @override
   String get featureOffCatalogs =>
       'Engar bókaskrár: aðeins bækur safnsins sjálfs.';
   @override
@@ -6693,6 +6695,10 @@ final class IcelandicStrings extends Strings {
   @override
   String get shelfInLibrary => 'Í safninu';
   @override
+  String shelfFromCatalog(String name) => 'úr $name';
+  @override
+  String get shelfFromACatalog => 'úr bókaskrá';
+  @override
   String get shelfReading => 'Í lestri';
   @override
   String get shelfAll => 'Allar';
@@ -6725,11 +6731,11 @@ final class IcelandicStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Með áherslum';
   @override
-  String get shelfOrigin => 'Bókaskrá';
+  String get shelfOrigin => 'Uppruni';
   @override
   String get shelfOriginAny => 'Hvaða uppruni sem er';
   @override
-  String get shelfByHand => 'Bættar við handvirkt';
+  String get shelfInFolderOnly => 'Aðeins í möppunni';
   @override
   String get shelfAuthor => 'Höfundur';
   @override

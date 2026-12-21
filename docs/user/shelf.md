@@ -21,9 +21,12 @@ It follows the **PDF, EPUB and comic readers** switch of
 ## The shape of it
 
 - **On a computer, and on a tablet**, Books is a page in the pane, with its own
-  column in the left island in place of the tree: **All**, **Reading**,
-  **Unread** and **Read**, each with how many books it holds, and under
-  **Catalogs** each catalog of the library with **Add catalog**. A row shows
+  column in the left island in place of the tree: a heading with a folder
+  icon, the library's name and *your library* at its right, and under it
+  **All**, **Reading**, **Unread** and **Read**, each with how many books it
+  holds; then, under **Catalogs**, each catalog of the library with **Add
+  catalog**. The library's own books are a collection of their own, next to
+  the catalogs. With the catalogs off the heading is not there. A row shows
   exactly that — a read state clears the search and the other filters — and
   the page's title names the read state. The selected row is the one the page shows; when
   the filters in the page's header make another mix, no row is selected, and
@@ -35,15 +38,15 @@ It follows the **PDF, EPUB and comic readers** switch of
   catalogs (with **Add catalog**); a catalog opens on a page of its own.
 - **On a phone**, there is no column: the library's page opens with a back
   arrow (from More, unless Books is in the bar), with the same **Catalogs**
-  button in its title row, and the filters that do not
-  fit open from **Filters**. It is the same on a tablet held upright, where
+  button in its title row, the library's heading over the read-state chips,
+  and the filters that do not fit open from **Filters**. It is the same on a tablet held upright, where
   the column is there to lay over the page.
 
 ### In the library
 
 The **Reading** row lists the books, comics and PDFs you have begun and not
-finished, the latest first, each with its cover, its title and how far you
-got. A tap opens the file in its reader, and its **About the book** button the
+finished, the latest first, each with its cover, its title, how far you
+got and, for a book a catalog gave you, where it came from. A tap opens the file in its reader, and its **About the book** button the
 book's [own page](#a-books-page).
 
 The title is the one the book gives itself; a file that gives none, as many
@@ -56,6 +59,11 @@ are not in the library and do not sync.
 Under the row are **all the books**, as a grid: the cover with its format, the
 title, the author, your stars and how far you got. More load as you scroll. A
 tap opens the book's [own page](#a-books-page).
+
+A book you downloaded from a catalog says so under its author, in the accent
+colour: *from* and the catalog's name, or only *from a catalog* once that
+catalog has been taken off. A book you put in the folder yourself has no such
+line.
 
 **Search** finds books by title or author: every word you type has to be there,
 in any order, and capitals and accents do not matter.
@@ -70,7 +78,9 @@ in any order, and capitals and accents do not matter.
 - **Rating**: rated, not rated, or a number of stars and more.
 - **With a review** and **With highlights**, from the book's
   [companion note](organization.md#annotating-a-pdf-a-book-or-a-comic).
-- **Catalog**: the one a book was downloaded from, or *Added by hand*.
+- **Origin**: *Any origin*, one of the catalogs a book was downloaded from, by
+  name, or *In the folder only* for the books that came from no catalog. It is
+  there while the library has a catalog.
 - **Author** and **Series**, found by name in a list. A series shows its volumes
   in their order.
 
@@ -196,7 +206,8 @@ Opening a catalog shows its feeds:
 - A long feed loads its **next page** as the list reaches its end.
 - Each book is a row with its picture, title, authors and formats, and a
   state: **Download**; **Downloading n%** with **Cancel**; **In the library**
-  with **Open**; **Read online** for a comic the catalog serves only page by
+  (a check, the words and **Open**, together in one rounded control);
+  **Read online** for a comic the catalog serves only page by
   page; or **Protected by DRM** (Adobe or LCP) with the reason, which Niman
   cannot open, or *No format that Niman can open* for a book offered only as
   an AZW3, say.

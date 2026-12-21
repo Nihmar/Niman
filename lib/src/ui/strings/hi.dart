@@ -6502,6 +6502,8 @@ final class HindiStrings extends Strings {
   @override
   String get shelfCatalogs => 'कैटलॉग';
   @override
+  String get shelfYourLibrary => 'आपकी लाइब्रेरी';
+  @override
   String get featureOffCatalogs =>
       'कैटलॉग नहीं: केवल लाइब्रेरी की अपनी किताबें।';
   @override
@@ -6603,6 +6605,10 @@ final class HindiStrings extends Strings {
   @override
   String get shelfInLibrary => 'लाइब्रेरी में';
   @override
+  String shelfFromCatalog(String name) => '$name से';
+  @override
+  String get shelfFromACatalog => 'किसी कैटलॉग से';
+  @override
   String get shelfReading => 'पढ़ रहे हैं';
   @override
   String get shelfAll => 'सभी';
@@ -6635,11 +6641,11 @@ final class HindiStrings extends Strings {
   @override
   String get shelfWithHighlights => 'हाइलाइट के साथ';
   @override
-  String get shelfOrigin => 'कैटलॉग';
+  String get shelfOrigin => 'स्रोत';
   @override
   String get shelfOriginAny => 'कोई भी स्रोत';
   @override
-  String get shelfByHand => 'हाथ से जोड़ी गईं';
+  String get shelfInFolderOnly => 'केवल फ़ोल्डर में';
   @override
   String get shelfAuthor => 'लेखक';
   @override

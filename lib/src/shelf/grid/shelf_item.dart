@@ -14,6 +14,7 @@ final class ShelfItem {
     this.state = ShelfReadState.unread,
     this.rating,
     this.progress,
+    this.catalogId,
   });
 
   /// The book.
@@ -28,6 +29,10 @@ final class ShelfItem {
   /// How far through it the reader is, 0 to 1; null when it was not opened or
   /// the reader did not say.
   final double? progress;
+
+  /// The catalog the book was downloaded from (`Catalog.id`); null for a book
+  /// put in the folder by hand.
+  final String? catalogId;
 
   /// What the tile's bar shows, 0 to 1, or null for no bar: a book that was
   /// read is full, wherever it was left.

@@ -6788,6 +6788,8 @@ final class GreekStrings extends Strings {
   @override
   String get shelfCatalogs => 'Κατάλογοι';
   @override
+  String get shelfYourLibrary => 'η βιβλιοθήκη σας';
+  @override
   String get featureOffCatalogs =>
       'Χωρίς καταλόγους: μόνο τα βιβλία της ίδιας της βιβλιοθήκης.';
   @override
@@ -6891,6 +6893,10 @@ final class GreekStrings extends Strings {
   @override
   String get shelfInLibrary => 'Στη βιβλιοθήκη';
   @override
+  String shelfFromCatalog(String name) => 'από $name';
+  @override
+  String get shelfFromACatalog => 'από κατάλογο';
+  @override
   String get shelfReading => 'Διαβάζω';
   @override
   String get shelfAll => 'Όλα';
@@ -6923,11 +6929,11 @@ final class GreekStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Με επισημάνσεις';
   @override
-  String get shelfOrigin => 'Κατάλογος';
+  String get shelfOrigin => 'Προέλευση';
   @override
   String get shelfOriginAny => 'Οποιαδήποτε προέλευση';
   @override
-  String get shelfByHand => 'Προστέθηκαν χειροκίνητα';
+  String get shelfInFolderOnly => 'Μόνο στον φάκελο';
   @override
   String get shelfAuthor => 'Συγγραφέας';
   @override

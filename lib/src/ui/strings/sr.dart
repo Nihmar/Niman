@@ -6644,6 +6644,8 @@ final class SerbianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Каталози';
   @override
+  String get shelfYourLibrary => 'ваша библиотека';
+  @override
   String get featureOffCatalogs => 'Без каталога: само књиге саме библиотеке.';
   @override
   String get shelfAddCatalog => 'Додај каталог';
@@ -6742,6 +6744,10 @@ final class SerbianStrings extends Strings {
   @override
   String get shelfInLibrary => 'У библиотеци';
   @override
+  String shelfFromCatalog(String name) => 'из $name';
+  @override
+  String get shelfFromACatalog => 'из каталога';
+  @override
   String get shelfReading => 'У читању';
   @override
   String get shelfAll => 'Све';
@@ -6774,11 +6780,11 @@ final class SerbianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Са истакнутим деловима';
   @override
-  String get shelfOrigin => 'Каталог';
+  String get shelfOrigin => 'Порекло';
   @override
   String get shelfOriginAny => 'Било које порекло';
   @override
-  String get shelfByHand => 'Додате ручно';
+  String get shelfInFolderOnly => 'Само у фолдеру';
   @override
   String get shelfAuthor => 'Аутор';
   @override

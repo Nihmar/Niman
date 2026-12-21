@@ -6634,6 +6634,8 @@ final class SlovakStrings extends Strings {
   @override
   String get shelfCatalogs => 'Katalógy';
   @override
+  String get shelfYourLibrary => 'vaša knižnica';
+  @override
   String get featureOffCatalogs =>
       'Bez katalógov: len knihy samotnej knižnice.';
   @override
@@ -6733,6 +6735,10 @@ final class SlovakStrings extends Strings {
   @override
   String get shelfInLibrary => 'V knižnici';
   @override
+  String shelfFromCatalog(String name) => 'z $name';
+  @override
+  String get shelfFromACatalog => 'z katalógu';
+  @override
   String get shelfReading => 'Rozčítané';
   @override
   String get shelfAll => 'Všetky';
@@ -6765,11 +6771,11 @@ final class SlovakStrings extends Strings {
   @override
   String get shelfWithHighlights => 'So zvýrazneniami';
   @override
-  String get shelfOrigin => 'Katalóg';
+  String get shelfOrigin => 'Pôvod';
   @override
   String get shelfOriginAny => 'Akýkoľvek pôvod';
   @override
-  String get shelfByHand => 'Pridané ručne';
+  String get shelfInFolderOnly => 'Iba v priečinku';
   @override
   String get shelfAuthor => 'Autor';
   @override

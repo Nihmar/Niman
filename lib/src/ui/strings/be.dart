@@ -6691,6 +6691,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Каталогі';
   @override
+  String get shelfYourLibrary => 'ваша бібліятэка';
+  @override
   String get featureOffCatalogs =>
       'Без каталогаў: толькі ўласныя кнігі бібліятэкі.';
   @override
@@ -6792,6 +6794,10 @@ final class BelarusianStrings extends Strings {
   @override
   String get shelfInLibrary => 'У бібліятэцы';
   @override
+  String shelfFromCatalog(String name) => 'з $name';
+  @override
+  String get shelfFromACatalog => 'з каталога';
+  @override
   String get shelfReading => 'Чытаю';
   @override
   String get shelfAll => 'Усе';
@@ -6824,11 +6830,11 @@ final class BelarusianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'З вылучэннямі';
   @override
-  String get shelfOrigin => 'Каталог';
+  String get shelfOrigin => 'Паходжанне';
   @override
   String get shelfOriginAny => 'Любое паходжанне';
   @override
-  String get shelfByHand => 'Дададзеныя ўручную';
+  String get shelfInFolderOnly => 'Толькі ў папцы';
   @override
   String get shelfAuthor => 'Аўтар';
   @override

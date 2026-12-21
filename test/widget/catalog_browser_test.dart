@@ -18,6 +18,7 @@ import 'package:niman/src/opds/opds_page_stream.dart';
 import 'package:niman/src/ui/shelf/catalog_actions.dart';
 import 'package:niman/src/ui/shelf/catalog_browser.dart';
 import 'package:niman/src/ui/shelf/catalog_format_list.dart';
+import 'package:niman/src/ui/shelf/catalog_in_library_control.dart';
 import 'package:niman/src/ui/shelf/catalog_row_state.dart';
 import 'package:niman/src/ui/shelf/catalog_thumbnail.dart';
 import 'package:niman/src/ui/shelf/shelf_catalogs.dart';
@@ -421,6 +422,16 @@ void main() {
           inRow('senilita', find.byKey(const Key('catalog-in-library'))),
           findsOneWidget,
         );
+        // The check, the words and Open are one control.
+        final control = inRow('senilita', find.byType(CatalogInLibraryControl));
+        expect(control, findsOneWidget);
+        for (final part in [
+          find.byIcon(Icons.check_circle_outline),
+          find.byKey(const Key('catalog-in-library')),
+          find.byKey(const Key('catalog-read')),
+        ]) {
+          expect(find.descendant(of: control, matching: part), findsOneWidget);
+        }
         expect(
           inRow('racconti', find.text(AppStrings.catalogDownloading('42'))),
           findsOneWidget,
@@ -840,6 +851,25 @@ void main() {
       expect(find.byKey(const Key('catalog-book-page')), findsOneWidget);
     });
   });
+  testWidgets('a book in the library keeps its control within a narrow row', (
+    tester,
+  ) async {
+    final downloads = FakeCatalogDownloads();
+    await boot(
+      tester,
+      size: const Size(320, 640),
+      textScale: 2,
+      downloads: downloads,
+    );
+    await walkToSvevo(tester);
+    downloads
+      ..states['senilita'] = const CatalogInLibrary('Libri/Senilita.epub')
+      ..changed();
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.byType(CatalogInLibraryControl), findsOneWidget);
+  });
+
   group('a comic the catalog serves page by page (#1526)', () {
     OpdsPageStream pages() => OpdsPageTemplate(
       template: '/pages/{pageNumber}',

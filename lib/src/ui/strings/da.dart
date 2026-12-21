@@ -6543,6 +6543,8 @@ final class DanishStrings extends Strings {
   @override
   String get shelfCatalogs => 'Kataloger';
   @override
+  String get shelfYourLibrary => 'dit bibliotek';
+  @override
   String get featureOffCatalogs =>
       'Ingen kataloger: kun bibliotekets egne bøger.';
   @override
@@ -6643,6 +6645,10 @@ final class DanishStrings extends Strings {
   @override
   String get shelfInLibrary => 'I biblioteket';
   @override
+  String shelfFromCatalog(String name) => 'fra $name';
+  @override
+  String get shelfFromACatalog => 'fra et katalog';
+  @override
   String get shelfReading => 'I gang med at læse';
   @override
   String get shelfAll => 'Alle';
@@ -6675,11 +6681,11 @@ final class DanishStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Med fremhævninger';
   @override
-  String get shelfOrigin => 'Katalog';
+  String get shelfOrigin => 'Oprindelse';
   @override
   String get shelfOriginAny => 'Enhver oprindelse';
   @override
-  String get shelfByHand => 'Tilføjet manuelt';
+  String get shelfInFolderOnly => 'Kun i mappen';
   @override
   String get shelfAuthor => 'Forfatter';
   @override

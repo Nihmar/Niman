@@ -6682,6 +6682,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Katalogai';
   @override
+  String get shelfYourLibrary => 'jūsų biblioteka';
+  @override
   String get featureOffCatalogs =>
       'Be katalogų: tik pačios bibliotekos knygos.';
   @override
@@ -6784,6 +6786,10 @@ final class LithuanianStrings extends Strings {
   @override
   String get shelfInLibrary => 'Bibliotekoje';
   @override
+  String shelfFromCatalog(String name) => 'iš $name';
+  @override
+  String get shelfFromACatalog => 'iš katalogo';
+  @override
   String get shelfReading => 'Skaitoma';
   @override
   String get shelfAll => 'Visos';
@@ -6816,11 +6822,11 @@ final class LithuanianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Su paryškinimais';
   @override
-  String get shelfOrigin => 'Katalogas';
+  String get shelfOrigin => 'Kilmė';
   @override
   String get shelfOriginAny => 'Bet kokia kilmė';
   @override
-  String get shelfByHand => 'Pridėtos rankiniu būdu';
+  String get shelfInFolderOnly => 'Tik aplanke';
   @override
   String get shelfAuthor => 'Autorius';
   @override

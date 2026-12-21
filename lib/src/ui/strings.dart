@@ -3196,6 +3196,7 @@ final class AppStrings {
       number.replaceAll('.', _s.decimalSeparator);
 
   static String get shelfCatalogs => _s.shelfCatalogs;
+  static String get shelfYourLibrary => _s.shelfYourLibrary;
   static String get featureOffCatalogs => _s.featureOffCatalogs;
   static String get shelfAddCatalog => _s.shelfAddCatalog;
   static String get shelfNoCatalogs => _s.shelfNoCatalogs;
@@ -3242,6 +3243,8 @@ final class AppStrings {
   static String get catalogDownloadIntoLibrary => _s.catalogDownloadIntoLibrary;
   static String get tabShelf => _s.tabShelf;
   static String get shelfInLibrary => _s.shelfInLibrary;
+  static String shelfFromCatalog(String name) => _s.shelfFromCatalog(name);
+  static String get shelfFromACatalog => _s.shelfFromACatalog;
   static String get shelfReading => _s.shelfReading;
   static String get shelfAll => _s.shelfAll;
   static String get shelfFound => _s.shelfFound;
@@ -3260,7 +3263,7 @@ final class AppStrings {
   static String get shelfWithHighlights => _s.shelfWithHighlights;
   static String get shelfOrigin => _s.shelfOrigin;
   static String get shelfOriginAny => _s.shelfOriginAny;
-  static String get shelfByHand => _s.shelfByHand;
+  static String get shelfInFolderOnly => _s.shelfInFolderOnly;
   static String get shelfAuthor => _s.shelfAuthor;
   static String get shelfAuthorAny => _s.shelfAuthorAny;
   static String get shelfSeries => _s.shelfSeries;

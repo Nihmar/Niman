@@ -6509,6 +6509,8 @@ final class TurkishStrings extends Strings {
   @override
   String get shelfCatalogs => 'Kataloglar';
   @override
+  String get shelfYourLibrary => 'kitaplığınız';
+  @override
   String get featureOffCatalogs =>
       'Katalog yok: yalnızca kitaplığın kendi kitapları.';
   @override
@@ -6609,6 +6611,10 @@ final class TurkishStrings extends Strings {
   @override
   String get shelfInLibrary => 'Kitaplıkta';
   @override
+  String shelfFromCatalog(String name) => '$name kataloğundan';
+  @override
+  String get shelfFromACatalog => 'bir kataloğdan';
+  @override
   String get shelfReading => 'Okunuyor';
   @override
   String get shelfAll => 'Tümü';
@@ -6641,11 +6647,11 @@ final class TurkishStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Vurgulu';
   @override
-  String get shelfOrigin => 'Katalog';
+  String get shelfOrigin => 'Kaynak';
   @override
   String get shelfOriginAny => 'Herhangi bir kaynak';
   @override
-  String get shelfByHand => 'Elle eklenenler';
+  String get shelfInFolderOnly => 'Yalnızca klasörde';
   @override
   String get shelfAuthor => 'Yazar';
   @override

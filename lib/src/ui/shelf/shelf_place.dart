@@ -42,6 +42,7 @@ import 'package:niman/src/ui/shelf/shelf_page_closing.dart';
 import 'package:niman/src/ui/shelf/shelf_routes.dart';
 import 'package:niman/src/ui/shelf/shelf_shape.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:path/path.dart' as p;
 
 /// The Shelf's state (#1523). It notifies when the catalogs change, and when
 /// the catalog or the book on screen does; the grid has its own notifier.
@@ -113,6 +114,23 @@ final class ShelfPlace extends ChangeNotifier {
 
   /// What a library book's page needs of the shell.
   final ShelfBookHost? host;
+
+  /// The library's name: its folder's.
+  String get libraryName {
+    final root = session.root;
+    return root == null ? AppStrings.appTitle : p.basename(root);
+  }
+
+  /// The line of origin of a book of the catalog [id]: its name, or only that
+  /// it came from a catalog once that is gone. Null until the catalogs are
+  /// read, so that no name is first put wrong.
+  String? originOf(String id) {
+    if (!catalogs.loaded) return null;
+    final catalog = catalogs.byId(id);
+    return catalog == null
+        ? AppStrings.shelfFromACatalog
+        : AppStrings.shelfFromCatalog(catalog.name);
+  }
 
   /// The library's catalogs.
   late final ShelfCatalogs catalogs;

@@ -6569,6 +6569,8 @@ final class LatvianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Katalogi';
   @override
+  String get shelfYourLibrary => 'jūsu bibliotēka';
+  @override
   String get featureOffCatalogs =>
       'Bez katalogiem: tikai pašas bibliotēkas grāmatas.';
   @override
@@ -6667,6 +6669,10 @@ final class LatvianStrings extends Strings {
   @override
   String get shelfInLibrary => 'Bibliotēkā';
   @override
+  String shelfFromCatalog(String name) => 'no $name';
+  @override
+  String get shelfFromACatalog => 'no kataloga';
+  @override
   String get shelfReading => 'Lasāmās';
   @override
   String get shelfAll => 'Visas';
@@ -6699,11 +6705,11 @@ final class LatvianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Ar izcēlumiem';
   @override
-  String get shelfOrigin => 'Katalogs';
+  String get shelfOrigin => 'Izcelsme';
   @override
   String get shelfOriginAny => 'Jebkāda izcelsme';
   @override
-  String get shelfByHand => 'Pievienotas ar roku';
+  String get shelfInFolderOnly => 'Tikai mapē';
   @override
   String get shelfAuthor => 'Autors';
   @override

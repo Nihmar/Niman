@@ -6649,6 +6649,8 @@ final class BosnianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Katalozi';
   @override
+  String get shelfYourLibrary => 'vaša biblioteka';
+  @override
   String get featureOffCatalogs => 'Bez kataloga: samo knjige same biblioteke.';
   @override
   String get shelfAddCatalog => 'Dodaj katalog';
@@ -6748,6 +6750,10 @@ final class BosnianStrings extends Strings {
   @override
   String get shelfInLibrary => 'U biblioteci';
   @override
+  String shelfFromCatalog(String name) => 'iz $name';
+  @override
+  String get shelfFromACatalog => 'iz kataloga';
+  @override
   String get shelfReading => 'U čitanju';
   @override
   String get shelfAll => 'Sve';
@@ -6780,11 +6786,11 @@ final class BosnianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'S istaknutim dijelovima';
   @override
-  String get shelfOrigin => 'Katalog';
+  String get shelfOrigin => 'Porijeklo';
   @override
   String get shelfOriginAny => 'Bilo koje porijeklo';
   @override
-  String get shelfByHand => 'Dodane ručno';
+  String get shelfInFolderOnly => 'Samo u folderu';
   @override
   String get shelfAuthor => 'Autor';
   @override

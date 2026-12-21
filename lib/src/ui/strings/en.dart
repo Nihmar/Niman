@@ -6503,6 +6503,8 @@ final class EnglishStrings extends Strings {
   @override
   String get shelfCatalogs => 'Catalogs';
   @override
+  String get shelfYourLibrary => 'your library';
+  @override
   String get featureOffCatalogs => "No catalogs: only the library's own books.";
   @override
   String get shelfAddCatalog => 'Add catalog';
@@ -6603,6 +6605,10 @@ final class EnglishStrings extends Strings {
   @override
   String get shelfInLibrary => 'In the library';
   @override
+  String shelfFromCatalog(String name) => 'from $name';
+  @override
+  String get shelfFromACatalog => 'from a catalog';
+  @override
   String get shelfReading => 'Reading';
   @override
   String get shelfAll => 'All';
@@ -6635,11 +6641,11 @@ final class EnglishStrings extends Strings {
   @override
   String get shelfWithHighlights => 'With highlights';
   @override
-  String get shelfOrigin => 'Catalog';
+  String get shelfOrigin => 'Origin';
   @override
   String get shelfOriginAny => 'Any origin';
   @override
-  String get shelfByHand => 'Added by hand';
+  String get shelfInFolderOnly => 'In the folder only';
   @override
   String get shelfAuthor => 'Author';
   @override

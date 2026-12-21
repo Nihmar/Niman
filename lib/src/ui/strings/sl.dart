@@ -6638,6 +6638,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Katalogi';
   @override
+  String get shelfYourLibrary => 'vaša knjižnica';
+  @override
   String get featureOffCatalogs =>
       'Brez katalogov: samo knjige same knjižnice.';
   @override
@@ -6737,6 +6739,10 @@ final class SlovenianStrings extends Strings {
   @override
   String get shelfInLibrary => 'V knjižnici';
   @override
+  String shelfFromCatalog(String name) => 'iz $name';
+  @override
+  String get shelfFromACatalog => 'iz kataloga';
+  @override
   String get shelfReading => 'V branju';
   @override
   String get shelfAll => 'Vse';
@@ -6770,11 +6776,11 @@ final class SlovenianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Z označbami';
   @override
-  String get shelfOrigin => 'Katalog';
+  String get shelfOrigin => 'Izvor';
   @override
   String get shelfOriginAny => 'Kateri koli izvor';
   @override
-  String get shelfByHand => 'Dodane ročno';
+  String get shelfInFolderOnly => 'Samo v mapi';
   @override
   String get shelfAuthor => 'Avtor';
   @override

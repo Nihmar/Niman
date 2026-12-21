@@ -6681,6 +6681,8 @@ final class CatalanStrings extends Strings {
   @override
   String get shelfCatalogs => 'Catàlegs';
   @override
+  String get shelfYourLibrary => 'la teva biblioteca';
+  @override
   String get featureOffCatalogs =>
       'Sense catàlegs: només els llibres de la mateixa biblioteca.';
   @override
@@ -6783,6 +6785,10 @@ final class CatalanStrings extends Strings {
   @override
   String get shelfInLibrary => 'A la biblioteca';
   @override
+  String shelfFromCatalog(String name) => 'de $name';
+  @override
+  String get shelfFromACatalog => "d'un catàleg";
+  @override
   String get shelfReading => 'Llegint';
   @override
   String get shelfAll => 'Tots';
@@ -6815,11 +6821,11 @@ final class CatalanStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Amb ressaltats';
   @override
-  String get shelfOrigin => 'Catàleg';
+  String get shelfOrigin => 'Origen';
   @override
   String get shelfOriginAny => 'Qualsevol origen';
   @override
-  String get shelfByHand => 'Afegits a mà';
+  String get shelfInFolderOnly => 'Només a la carpeta';
   @override
   String get shelfAuthor => 'Autor';
   @override

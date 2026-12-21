@@ -6673,6 +6673,8 @@ final class DutchStrings extends Strings {
   @override
   String get shelfCatalogs => 'Catalogi';
   @override
+  String get shelfYourLibrary => 'jouw bibliotheek';
+  @override
   String get featureOffCatalogs =>
       'Geen catalogi: alleen de eigen boeken van de bibliotheek.';
   @override
@@ -6775,6 +6777,10 @@ final class DutchStrings extends Strings {
   @override
   String get shelfInLibrary => 'In de bibliotheek';
   @override
+  String shelfFromCatalog(String name) => 'uit $name';
+  @override
+  String get shelfFromACatalog => 'uit een catalogus';
+  @override
   String get shelfReading => 'Aan het lezen';
   @override
   String get shelfAll => 'Alles';
@@ -6807,11 +6813,11 @@ final class DutchStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Met markeringen';
   @override
-  String get shelfOrigin => 'Catalogus';
+  String get shelfOrigin => 'Herkomst';
   @override
   String get shelfOriginAny => 'Elke herkomst';
   @override
-  String get shelfByHand => 'Handmatig toegevoegd';
+  String get shelfInFolderOnly => 'Alleen in de map';
   @override
   String get shelfAuthor => 'Auteur';
   @override

@@ -6625,6 +6625,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get shelfCatalogs => 'Catálogos';
   @override
+  String get shelfYourLibrary => 'a sua biblioteca';
+  @override
   String get featureOffCatalogs =>
       'Sem catálogos: apenas os livros da própria biblioteca.';
   @override
@@ -6726,6 +6728,10 @@ final class PortugueseStrings extends Strings {
   @override
   String get shelfInLibrary => 'Na biblioteca';
   @override
+  String shelfFromCatalog(String name) => 'de $name';
+  @override
+  String get shelfFromACatalog => 'de um catálogo';
+  @override
   String get shelfReading => 'Lendo';
   @override
   String get shelfAll => 'Todos';
@@ -6758,11 +6764,11 @@ final class PortugueseStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Com destaques';
   @override
-  String get shelfOrigin => 'Catálogo';
+  String get shelfOrigin => 'Origem';
   @override
   String get shelfOriginAny => 'Qualquer origem';
   @override
-  String get shelfByHand => 'Adicionados manualmente';
+  String get shelfInFolderOnly => 'Só na pasta';
   @override
   String get shelfAuthor => 'Autor';
   @override

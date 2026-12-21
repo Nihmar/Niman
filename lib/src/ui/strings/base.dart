@@ -3402,6 +3402,7 @@ abstract base class Strings {
 
   // Shelf and catalogs (#1523).
   String get shelfCatalogs;
+  String get shelfYourLibrary;
   String get featureOffCatalogs;
   String get shelfAddCatalog;
   String get shelfNoCatalogs;
@@ -3444,6 +3445,8 @@ abstract base class Strings {
   String get catalogDownloadIntoLibrary;
   String get tabShelf;
   String get shelfInLibrary;
+  String shelfFromCatalog(String name);
+  String get shelfFromACatalog;
   String get shelfReading;
   String get shelfAll;
   String get shelfFound;
@@ -3462,7 +3465,7 @@ abstract base class Strings {
   String get shelfWithHighlights;
   String get shelfOrigin;
   String get shelfOriginAny;
-  String get shelfByHand;
+  String get shelfInFolderOnly;
   String get shelfAuthor;
   String get shelfAuthorAny;
   String get shelfSeries;

@@ -6724,6 +6724,8 @@ final class GermanStrings extends Strings {
   @override
   String get shelfCatalogs => 'Kataloge';
   @override
+  String get shelfYourLibrary => 'deine Bibliothek';
+  @override
   String get featureOffCatalogs =>
       'Keine Kataloge: nur die Bücher der Bibliothek selbst.';
   @override
@@ -6827,6 +6829,10 @@ final class GermanStrings extends Strings {
   @override
   String get shelfInLibrary => 'In der Bibliothek';
   @override
+  String shelfFromCatalog(String name) => 'aus $name';
+  @override
+  String get shelfFromACatalog => 'aus einem Katalog';
+  @override
   String get shelfReading => 'Wird gelesen';
   @override
   String get shelfAll => 'Alle';
@@ -6859,11 +6865,11 @@ final class GermanStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Mit Markierungen';
   @override
-  String get shelfOrigin => 'Katalog';
+  String get shelfOrigin => 'Herkunft';
   @override
   String get shelfOriginAny => 'Beliebige Herkunft';
   @override
-  String get shelfByHand => 'Von Hand hinzugefügt';
+  String get shelfInFolderOnly => 'Nur im Ordner';
   @override
   String get shelfAuthor => 'Autor';
   @override

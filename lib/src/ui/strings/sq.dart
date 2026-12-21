@@ -6629,6 +6629,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Katalogët';
   @override
+  String get shelfYourLibrary => 'biblioteka juaj';
+  @override
   String get featureOffCatalogs =>
       'Pa katalogë: vetëm librat e vetë bibliotekës.';
   @override
@@ -6730,6 +6732,10 @@ final class AlbanianStrings extends Strings {
   @override
   String get shelfInLibrary => 'Në bibliotekë';
   @override
+  String shelfFromCatalog(String name) => 'nga $name';
+  @override
+  String get shelfFromACatalog => 'nga një katalog';
+  @override
   String get shelfReading => 'Duke lexuar';
   @override
   String get shelfAll => 'Të gjitha';
@@ -6762,11 +6768,11 @@ final class AlbanianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Me theksime';
   @override
-  String get shelfOrigin => 'Katalogu';
+  String get shelfOrigin => 'Burimi';
   @override
   String get shelfOriginAny => 'Çdo burim';
   @override
-  String get shelfByHand => 'Shtuar me dorë';
+  String get shelfInFolderOnly => 'Vetëm në dosje';
   @override
   String get shelfAuthor => 'Autori';
   @override

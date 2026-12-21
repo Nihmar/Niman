@@ -6560,6 +6560,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Kataloger';
   @override
+  String get shelfYourLibrary => 'ditt bibliotek';
+  @override
   String get featureOffCatalogs =>
       'Ingen kataloger: bare bibliotekets egne bøker.';
   @override
@@ -6659,6 +6661,10 @@ final class NorwegianStrings extends Strings {
   @override
   String get shelfInLibrary => 'I biblioteket';
   @override
+  String shelfFromCatalog(String name) => 'fra $name';
+  @override
+  String get shelfFromACatalog => 'fra en katalog';
+  @override
   String get shelfReading => 'Under lesing';
   @override
   String get shelfAll => 'Alle';
@@ -6691,11 +6697,11 @@ final class NorwegianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Med uthevinger';
   @override
-  String get shelfOrigin => 'Katalog';
+  String get shelfOrigin => 'Opprinnelse';
   @override
   String get shelfOriginAny => 'Enhver opprinnelse';
   @override
-  String get shelfByHand => 'Lagt til manuelt';
+  String get shelfInFolderOnly => 'Bare i mappen';
   @override
   String get shelfAuthor => 'Forfatter';
   @override

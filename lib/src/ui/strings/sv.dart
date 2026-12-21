@@ -6621,6 +6621,8 @@ final class SwedishStrings extends Strings {
   @override
   String get shelfCatalogs => 'Kataloger';
   @override
+  String get shelfYourLibrary => 'ditt bibliotek';
+  @override
   String get featureOffCatalogs =>
       'Inga kataloger: bara bibliotekets egna böcker.';
   @override
@@ -6721,6 +6723,10 @@ final class SwedishStrings extends Strings {
   @override
   String get shelfInLibrary => 'I biblioteket';
   @override
+  String shelfFromCatalog(String name) => 'från $name';
+  @override
+  String get shelfFromACatalog => 'från en katalog';
+  @override
   String get shelfReading => 'Läser nu';
   @override
   String get shelfAll => 'Alla';
@@ -6753,11 +6759,11 @@ final class SwedishStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Med markeringar';
   @override
-  String get shelfOrigin => 'Katalog';
+  String get shelfOrigin => 'Ursprung';
   @override
   String get shelfOriginAny => 'Valfritt ursprung';
   @override
-  String get shelfByHand => 'Tillagda för hand';
+  String get shelfInFolderOnly => 'Bara i mappen';
   @override
   String get shelfAuthor => 'Författare';
   @override

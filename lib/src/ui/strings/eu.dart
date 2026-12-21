@@ -6662,6 +6662,8 @@ final class BasqueStrings extends Strings {
   @override
   String get shelfCatalogs => 'Katalogoak';
   @override
+  String get shelfYourLibrary => 'zure liburutegia';
+  @override
   String get featureOffCatalogs =>
       'Katalogorik ez: liburutegiaren beraren liburuak bakarrik.';
   @override
@@ -6763,6 +6765,10 @@ final class BasqueStrings extends Strings {
   @override
   String get shelfInLibrary => 'Liburutegian';
   @override
+  String shelfFromCatalog(String name) => '$name katalogotik';
+  @override
+  String get shelfFromACatalog => 'katalogo batetik';
+  @override
   String get shelfReading => 'Irakurtzen';
   @override
   String get shelfAll => 'Denak';
@@ -6795,11 +6801,11 @@ final class BasqueStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Nabarmenduekin';
   @override
-  String get shelfOrigin => 'Katalogoa';
+  String get shelfOrigin => 'Jatorria';
   @override
   String get shelfOriginAny => 'Edozein jatorri';
   @override
-  String get shelfByHand => 'Eskuz gehituak';
+  String get shelfInFolderOnly => 'Karpetan soilik';
   @override
   String get shelfAuthor => 'Egilea';
   @override

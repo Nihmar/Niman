@@ -9,7 +9,7 @@ final class ShelfOrigin {
   /// The books downloaded from the catalog [catalogId] (`Catalog.id`).
   const new catalog(String this.catalogId);
 
-  /// The books that came from no catalog: added by hand.
+  /// The books that came from no catalog: only in the folder.
   const new byHand() : catalogId = null;
 
   /// The catalog; null for the books added by hand.

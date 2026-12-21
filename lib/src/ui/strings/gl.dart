@@ -6625,6 +6625,8 @@ final class GalicianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Catálogos';
   @override
+  String get shelfYourLibrary => 'a túa biblioteca';
+  @override
   String get featureOffCatalogs =>
       'Sen catálogos: só os libros da propia biblioteca.';
   @override
@@ -6727,6 +6729,10 @@ final class GalicianStrings extends Strings {
   @override
   String get shelfInLibrary => 'Na biblioteca';
   @override
+  String shelfFromCatalog(String name) => 'de $name';
+  @override
+  String get shelfFromACatalog => 'dun catálogo';
+  @override
   String get shelfReading => 'Lendo';
   @override
   String get shelfAll => 'Todos';
@@ -6759,11 +6765,11 @@ final class GalicianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Con resaltados';
   @override
-  String get shelfOrigin => 'Catálogo';
+  String get shelfOrigin => 'Orixe';
   @override
   String get shelfOriginAny => 'Calquera orixe';
   @override
-  String get shelfByHand => 'Engadidos a man';
+  String get shelfInFolderOnly => 'Só no cartafol';
   @override
   String get shelfAuthor => 'Autor';
   @override

@@ -6599,6 +6599,8 @@ final class HungarianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Katalógusok';
   @override
+  String get shelfYourLibrary => 'a könyvtárad';
+  @override
   String get featureOffCatalogs =>
       'Nincs katalógus: csak a könyvtár saját könyvei.';
   @override
@@ -6700,6 +6702,10 @@ final class HungarianStrings extends Strings {
   @override
   String get shelfInLibrary => 'A könyvtárban';
   @override
+  String shelfFromCatalog(String name) => '$name katalógusból';
+  @override
+  String get shelfFromACatalog => 'egy katalógusból';
+  @override
   String get shelfReading => 'Olvasás alatt';
   @override
   String get shelfAll => 'Mind';
@@ -6732,11 +6738,11 @@ final class HungarianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Kiemelésekkel';
   @override
-  String get shelfOrigin => 'Katalógus';
+  String get shelfOrigin => 'Forrás';
   @override
   String get shelfOriginAny => 'Bármilyen forrás';
   @override
-  String get shelfByHand => 'Kézzel hozzáadott';
+  String get shelfInFolderOnly => 'Csak a mappában';
   @override
   String get shelfAuthor => 'Szerző';
   @override

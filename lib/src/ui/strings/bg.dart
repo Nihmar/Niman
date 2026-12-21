@@ -6616,6 +6616,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Каталози';
   @override
+  String get shelfYourLibrary => 'вашата библиотека';
+  @override
   String get featureOffCatalogs =>
       'Без каталози: само книгите на самата библиотека.';
   @override
@@ -6715,6 +6717,10 @@ final class BulgarianStrings extends Strings {
   @override
   String get shelfInLibrary => 'В библиотеката';
   @override
+  String shelfFromCatalog(String name) => 'от $name';
+  @override
+  String get shelfFromACatalog => 'от каталог';
+  @override
   String get shelfReading => 'Чета в момента';
   @override
   String get shelfAll => 'Всички';
@@ -6747,11 +6753,11 @@ final class BulgarianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'С маркирания';
   @override
-  String get shelfOrigin => 'Каталог';
+  String get shelfOrigin => 'Произход';
   @override
   String get shelfOriginAny => 'Всякакъв произход';
   @override
-  String get shelfByHand => 'Добавени ръчно';
+  String get shelfInFolderOnly => 'Само в папката';
   @override
   String get shelfAuthor => 'Автор';
   @override

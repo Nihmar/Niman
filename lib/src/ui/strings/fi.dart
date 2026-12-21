@@ -6622,6 +6622,8 @@ final class FinnishStrings extends Strings {
   @override
   String get shelfCatalogs => 'Luettelot';
   @override
+  String get shelfYourLibrary => 'kirjastosi';
+  @override
   String get featureOffCatalogs =>
       'Ei luetteloita: vain kirjaston omat kirjat.';
   @override
@@ -6723,6 +6725,10 @@ final class FinnishStrings extends Strings {
   @override
   String get shelfInLibrary => 'Kirjastossa';
   @override
+  String shelfFromCatalog(String name) => 'luettelosta $name';
+  @override
+  String get shelfFromACatalog => 'luettelosta';
+  @override
   String get shelfReading => 'Luettavana';
   @override
   String get shelfAll => 'Kaikki';
@@ -6756,11 +6762,11 @@ final class FinnishStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Korostuksilla';
   @override
-  String get shelfOrigin => 'Luettelo';
+  String get shelfOrigin => 'Alkuperä';
   @override
   String get shelfOriginAny => 'Mikä tahansa alkuperä';
   @override
-  String get shelfByHand => 'Lisätty käsin';
+  String get shelfInFolderOnly => 'Vain kansiossa';
   @override
   String get shelfAuthor => 'Kirjoittaja';
   @override

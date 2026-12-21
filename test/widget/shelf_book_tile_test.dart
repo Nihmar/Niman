@@ -8,6 +8,7 @@ import 'package:niman/src/shelf/grid/shelf_item.dart';
 import 'package:niman/src/shelf/grid/shelf_read_state.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_book_tile.dart';
+import 'package:niman/src/ui/shelf/grid/shelf_origin_line.dart';
 import 'package:niman/src/ui/strings.dart';
 
 import '../fakes/fake_shelf_grid_source.dart';
@@ -18,6 +19,7 @@ Widget _app(
   double textScale = 1,
   ValueChanged<ShelfBook>? onOpen,
   Brightness brightness = Brightness.light,
+  ShelfOriginLabel? origin,
 }) => MaterialApp(
   theme: ThemeData(
     brightness: brightness,
@@ -32,7 +34,11 @@ Widget _app(
         body: Center(
           child: SizedBox(
             width: width,
-            child: ShelfBookTile(item: item, onOpen: onOpen ?? (_) {}),
+            child: ShelfBookTile(
+              item: item,
+              onOpen: onOpen ?? (_) {},
+              origin: origin,
+            ),
           ),
         ),
       ),
@@ -84,6 +90,13 @@ void main() {
       'read': fakeShelfItem(1, state: ShelfReadState.read),
       'no author': fakeShelfItem(1, authors: const []),
       'long title': fakeShelfItem(1, title: 'A title ' * 20),
+      'from a catalog': fakeShelfItem(1, catalogId: 'home'),
+      'from a catalog, stars and bar': fakeShelfItem(
+        1,
+        catalogId: 'home',
+        rating: 3,
+        progress: 0.4,
+      ),
     };
     for (final scale in [1.0, 2.0]) {
       for (final width in [100.0, 140.0]) {
@@ -92,7 +105,12 @@ void main() {
           final covers = <String, Offset>{};
           for (final MapEntry(:key, :value) in variants.entries) {
             await tester.pumpWidget(
-              _app(value, width: width, textScale: scale),
+              _app(
+                value,
+                width: width,
+                textScale: scale,
+                origin: (id) => 'from a very long name of a catalog',
+              ),
             );
             expect(tester.takeException(), isNull, reason: key);
             sizes[key] = _size(tester);
@@ -110,6 +128,66 @@ void main() {
         });
       }
     }
+  });
+
+  group('the line of origin', () {
+    String? label(String id) => id == 'home' ? 'from Home' : 'from a catalog';
+
+    testWidgets('names the catalog, in the primary colour', (tester) async {
+      await tester.pumpWidget(
+        _app(fakeShelfItem(1, catalogId: 'home'), origin: label),
+      );
+      final line = find.byKey(const Key('shelf-origin-line'));
+      expect(find.text('from Home'), findsOneWidget);
+      expect(
+        tester.widget<Text>(line).style?.color,
+        Theme.of(tester.element(line)).colorScheme.primary,
+      );
+      // Under the cover and inside the tile.
+      expect(
+        tester.getTopLeft(line).dy,
+        greaterThan(
+          tester.getBottomLeft(find.byKey(const Key('book-cover'))).dy,
+        ),
+      );
+      expect(
+        tester.getBottomLeft(line).dy,
+        lessThanOrEqualTo(tester.getBottomLeft(find.byType(ShelfBookTile)).dy),
+      );
+    });
+
+    testWidgets('is said of a book whose catalog is gone, too', (tester) async {
+      await tester.pumpWidget(
+        _app(fakeShelfItem(1, catalogId: 'gone'), origin: label),
+      );
+      expect(find.text('from a catalog'), findsOneWidget);
+    });
+
+    testWidgets('is not there for a book put in the folder, or unasked', (
+      tester,
+    ) async {
+      await tester.pumpWidget(_app(fakeShelfItem(1), origin: label));
+      expect(find.byKey(const Key('shelf-origin-line')), findsNothing);
+      await tester.pumpWidget(_app(fakeShelfItem(1, catalogId: 'home')));
+      expect(find.byKey(const Key('shelf-origin-line')), findsNothing);
+      // Until the catalogs are read there is nothing to say.
+      await tester.pumpWidget(
+        _app(fakeShelfItem(1, catalogId: 'home'), origin: (_) => null),
+      );
+      expect(find.byKey(const Key('shelf-origin-line')), findsNothing);
+    });
+
+    testWidgets('is read out with the book', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(
+        _app(fakeShelfItem(1, catalogId: 'home'), origin: label),
+      );
+      expect(
+        find.bySemanticsLabel(RegExp('Book 001, Author 1, from Home')),
+        findsOneWidget,
+      );
+      handle.dispose();
+    });
   });
 
   testWidgets('stars: the ones it has are filled, the others outlined', (

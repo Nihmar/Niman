@@ -6778,6 +6778,8 @@ final class FrenchStrings extends Strings {
   @override
   String get shelfCatalogs => 'Catalogues';
   @override
+  String get shelfYourLibrary => 'votre bibliothèque';
+  @override
   String get featureOffCatalogs =>
       'Pas de catalogues : seulement les livres de la bibliothèque elle-même.';
   @override
@@ -6883,6 +6885,10 @@ final class FrenchStrings extends Strings {
   @override
   String get shelfInLibrary => 'Dans la bibliothèque';
   @override
+  String shelfFromCatalog(String name) => 'depuis $name';
+  @override
+  String get shelfFromACatalog => "d'un catalogue";
+  @override
   String get shelfReading => 'En cours de lecture';
   @override
   String get shelfAll => 'Tous';
@@ -6916,11 +6922,11 @@ final class FrenchStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Avec des surlignages';
   @override
-  String get shelfOrigin => 'Catalogue';
+  String get shelfOrigin => 'Origine';
   @override
   String get shelfOriginAny => 'Toute origine';
   @override
-  String get shelfByHand => 'Ajoutés à la main';
+  String get shelfInFolderOnly => 'Dans le dossier seulement';
   @override
   String get shelfAuthor => 'Auteur';
   @override
