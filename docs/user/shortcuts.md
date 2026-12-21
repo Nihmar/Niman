@@ -312,7 +312,7 @@ there, greyed.
 
 In the palette itself, `Alt+P` pins or unpins the selected command;
 pinned ones head it before anything is typed. On a phone the palette
-opens with two fingers dragged down, with the ⚡ on the Search tab's
+opens with two fingers dragged down, with the ⚡ on the Search page's
 bar, or from an open note's ⋮ menu.
 
 Settings → **Keyboard shortcuts** lists every command, with its keys or
@@ -431,7 +431,7 @@ published at startup; on iOS they are the icon's quick actions):
 - **Quick note** — opens the quick note
 - **Today's journal entry** — opens today's [journal](journal.md) entry,
   made first when there is none
-- **New todo** — opens the Todo tab's add-task dialog
+- **New todo** — opens Todo's add-task dialog
 - **New note** — the **New** sheet's *Note* flow
 - **New list** — the **New** sheet's *List* flow (desktop tray
   and Linux launcher; Android launchers and iOS show the first four)

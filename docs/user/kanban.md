@@ -35,8 +35,8 @@ so Obsidian shows it as a plain note until that key is added there.
 Obsidian's `%% kanban:settings %%` footer is kept untouched at the end of
 the file.
 
-Create one with **Board** in the phone's **New** sheet, the New menu of the
-tree, **New Kanban board here** on a folder, or the command palette. A new
+Create one with **Board** in the phone's **New** sheet, the **New** menu on the
+wide layout's rail, **New Kanban board here** on a folder, or the command palette. A new
 board has three empty columns: *To do*, *Doing* and *Done*.
 
 ## How the file is read

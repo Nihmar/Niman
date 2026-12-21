@@ -576,6 +576,44 @@ Still missing on iOS:
 
 - a release: TestFlight first, then the App Store.
 
+## Navigation on each platform
+
+The navigation is one piece of code on every platform, with no platform's own
+parts in it: the places (Home, Notes, Todo, the Journal, Books, Study, then
+Search, the quick note and Settings), the one search, **New**, the empty
+library's invitation and the [guided tour](getting-started.md#the-first-run)
+are on all five. What differs is the shape the window gives it
+([Window size](#window-size)) and what the hardware has:
+
+- **Android phone and iPhone** — the phone's layout: a bar of four places and
+  **More**, the other places as pages with a back arrow, one **+** that opens
+  the **New** sheet, the magnifier of every app bar that opens the Search page,
+  and the command palette by two fingers dragged down or the ⚡ of the Search
+  page ([below](#the-phones-bar)). There is no rail, no place menu and no
+  column beside the note. The keys (`Ctrl+1…8`, `F9`) answer where a keyboard
+  is attached.
+- **Android tablet and iPad** — the wide layout, a window whose shortest side
+  is 600 dp or more: the rail at a thumb's size with the names under its icons,
+  the library item shown as its initial, and **New** as the rail's menu. A long
+  press on a place opens its menu (**Open**, **Open beside**, **Hide from the
+  rail**). The place's column is beside the note, or lies over it where the
+  note would have less than 360 dp. The **Search or run** box ends the tab row,
+  as the magnifier alone where the row is short; the palette is also on two
+  fingers. A tablet's window that is split down to a phone's size gets the
+  phone's layout.
+- **Linux and Windows** — the wide layout at any window the system allows,
+  none narrower than 600 px, so never the phone's bar: the rail 80 px wide with
+  the names (icons alone in a window too short for them), a right click on a
+  place for its menu, the **Search or run** box in the title bar with the key
+  of *Go to note* in it, `Ctrl+1…8`, `Ctrl+Shift+P` and `F9`.
+- **macOS** (preview) — the desktops' layout with `⌘` where they have `Ctrl`.
+  Nothing of the navigation is left out on a Mac; the preview's other gaps are
+  listed [there](#macos).
+- **iOS and iPadOS** (not released) — the layouts of the Android phone and
+  tablet, by the same rule: the window's shortest side decides, not the device.
+  A gap that the Apple platforms have is stated in their own section
+  ([iOS](#ios)), not here.
+
 ## The phone's bar
 
 A phone has one screen at a time and a bar along its foot with **four
@@ -592,7 +630,9 @@ most, in the order of the list above it — and More is always the last.
   **Settings** at its foot, apart by a line. A dot on More says the sync
   needs a look, as the corner of the rail's library item does.
 - **Books, Study, Search and Settings** are *pages*: they open with a back arrow
-  that returns to where they were opened from, and the bar stays under them —
+  that returns to where they were opened from (Books carry it in the first
+  row of their own header, the title's, not in a bar above it), and the bar
+  stays under them —
   with More marked for what lives in More, and the place they came from marked
   for Search, which the magnifier on every place's bar opens.
 - **An open note keeps the bar.** It is the same bar the places have, marked
@@ -662,8 +702,8 @@ at 8).
 The grid of a folder ships on every platform; the shape adapts to the
 surface. A wide window shows the breadcrumb where the tree's first row
 would be, three or four columns in the sidebar — two at its 200 px
-minimum — and the **List | Grid** pair at the foot, beside the sort
-chevron. A phone fills the screen with the same tiles, three or four
+minimum — and the **List | Grid** pair in the column's header, beside the
+sort control. A phone fills the screen with the same tiles, three or four
 columns, puts the breadcrumb under the app bar, keeps the switch at the
 top of the sort menu, walks up one folder with the system Back, and
 opens the row sheet on a long press — renaming stays the dialog there,
@@ -818,7 +858,7 @@ phone has no rail, so no menu: its destinations are whole screens.
 
 A library with nothing in it shows its
 [invitation](getting-started.md#an-empty-library) in the pane with no note
-open on a wide window, and in the Files page on a phone, where the tree would
+open on a wide window, and on the Notes page on a phone, where the tree would
 only say there are no notes; it scrolls where the window is low and wraps at
 large text sizes.
 
@@ -1022,7 +1062,7 @@ arrows, which the panes would otherwise be under. On a phone or a tablet it is
 its own thing,
 apart from the library's search page: **two
 fingers dragged down** anywhere open it, and so does *Command palette* in
-an open note's ⋮ menu, and on a phone the ⚡ on the Search tab's bar. Either
+an open note's ⋮ menu, and on a phone the ⚡ on the Search page's bar. Either
 way the palette offers only the commands that can run where you are; Settings
 → **Commands** lists them all, with their keys and what each one needs to show
 (an open note, a wide window, the desktop, and so on).

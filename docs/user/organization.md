@@ -7,7 +7,7 @@ Deletes go to `.trash/` (soft delete) or remove the file permanently
 (default true).
 
 **The Trash screen.** It opens from the trash item at the foot of the
-rail (on a phone, the button in the top bar) and from *Settings → Trash and
+rail (on a phone, the **Trash** row of More) and from *Settings → Trash and
 history → Trash*. Each item shows its name, the folder it was deleted
 from (*was at …*, or *was in the library root*) and the day it went.
 **Restore** puts it back where it was; **Delete permanently** removes it
@@ -308,9 +308,10 @@ the rename and left as it was; the others go on.
 
 ## The tree
 
-The tree — the left column on a wide window, the Notes tab on a phone —
-shows one row per note and folder, **folders first**. The chevron at its
-foot (in the Notes app bar on a phone) opens what it is ordered by:
+The tree — the left column on a wide window, the Notes page on a phone —
+shows one row per note and folder, **folders first**. The sort control, the
+double chevron in the column's header (in the Notes app bar on a phone),
+opens what it is ordered by:
 **Name**, **Last modified**, **Date created** or **Size**, and the way:
 **Ascending** or **Descending**. Choosing an order keeps the way that is
 on; the two entries under the divider turn it over, and the chevron tips
@@ -410,7 +411,7 @@ While it is on:
   conversion — leaves it where it is.
 - The system's **Back** leaves the selection first, before anything else
   Back does. So does the close button; the selection also ends when you
-  switch to another tab or destination, and when a note is opened any other
+  switch to another place, and when a note is opened any other
   way (the search, a link, the palette).
 - The marks are one set for the list and for the grid: switching between
   them keeps the selection. A mark under a folder you fold **stays** — the
@@ -446,8 +447,8 @@ shortcuts can change it.
 ### The grid
 
 The Notes pane has a second shape: a **grid** of one folder's children,
-as a file manager's main pane shows them. The **List | Grid** pair at the
-tree's foot, beside the sort chevron, switches in place — the icon of the
+as a file manager's main pane shows them. The **List | Grid** pair in the
+column's header, beside the sort control, switches in place — the icon of the
 view that is on is filled. On a phone, where the app bar has no room for
 the pair, the switch rides at the top of the sort menu. The view is
 remembered on this device, like the sort order.
