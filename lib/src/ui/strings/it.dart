@@ -3890,8 +3890,6 @@ final class ItalianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Elimina dal server';
   @override
-  String get syncTooltip => 'Sincronizza';
-  @override
   String get syncStageConnecting => 'Connessione al server…';
   @override
   String get syncStageComparing => 'Confronto con il server…';

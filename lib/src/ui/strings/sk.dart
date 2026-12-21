@@ -3870,8 +3870,6 @@ final class SlovakStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Vymazať zo servera';
   @override
-  String get syncTooltip => 'Synchronizácia';
-  @override
   String get syncStageConnecting => 'Pripája sa k serveru…';
   @override
   String get syncStageComparing => 'Porovnáva sa so serverom…';

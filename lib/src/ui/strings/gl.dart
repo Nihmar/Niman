@@ -3867,8 +3867,6 @@ final class GalicianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Borrar do servidor';
   @override
-  String get syncTooltip => 'Sincronizar';
-  @override
   String get syncStageConnecting => 'Conectando co servidor…';
   @override
   String get syncStageComparing => 'Comparando co servidor…';

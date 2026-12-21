@@ -3433,8 +3433,6 @@ final class ChineseStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => '从服务器删除';
   @override
-  String get syncTooltip => '同步';
-  @override
   String get syncStageConnecting => '正在连接服务器…';
   @override
   String get syncStageComparing => '正在与服务器比较…';

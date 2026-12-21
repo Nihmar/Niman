@@ -3880,8 +3880,6 @@ final class MacedonianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Избриши од серверот';
   @override
-  String get syncTooltip => 'Синхронизирај';
-  @override
   String get syncStageConnecting => 'Поврзување со серверот…';
   @override
   String get syncStageComparing => 'Споредување со серверот…';

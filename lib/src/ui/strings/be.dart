@@ -3909,8 +3909,6 @@ final class BelarusianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Выдаліць з сервера';
   @override
-  String get syncTooltip => 'Сінхранізаваць';
-  @override
   String get syncStageConnecting => 'Злучэнне з серверам…';
   @override
   String get syncStageComparing => 'Параўнанне з серверам…';

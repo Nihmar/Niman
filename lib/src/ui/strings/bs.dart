@@ -3905,8 +3905,6 @@ final class BosnianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Obriši sa servera';
   @override
-  String get syncTooltip => 'Sinhronizuj';
-  @override
   String get syncStageConnecting => 'Povezivanje sa serverom…';
   @override
   String get syncStageComparing => 'Poređenje sa serverom…';

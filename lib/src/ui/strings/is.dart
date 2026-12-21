@@ -3859,8 +3859,6 @@ final class IcelandicStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Eyða af netþjóni';
   @override
-  String get syncTooltip => 'Samstilla';
-  @override
   String get syncStageConnecting => 'Tengist netþjóninum…';
   @override
   String get syncStageComparing => 'Ber saman við netþjóninn…';

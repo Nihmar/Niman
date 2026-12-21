@@ -3878,8 +3878,6 @@ final class LithuanianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Ištrinti iš serverio';
   @override
-  String get syncTooltip => 'Sinchronizuoti';
-  @override
   String get syncStageConnecting => 'Jungiamasi prie serverio…';
   @override
   String get syncStageComparing => 'Lyginama su serveriu…';

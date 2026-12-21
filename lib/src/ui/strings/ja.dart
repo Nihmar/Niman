@@ -3517,8 +3517,6 @@ final class JapaneseStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'サーバーから削除';
   @override
-  String get syncTooltip => '同期';
-  @override
   String get syncStageConnecting => 'サーバーに接続中…';
   @override
   String get syncStageComparing => 'サーバーと比較中…';

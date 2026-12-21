@@ -3804,8 +3804,6 @@ final class EnglishStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Delete from server';
   @override
-  String get syncTooltip => 'Sync';
-  @override
   String get syncStageConnecting => 'Connecting to the server…';
   @override
   String get syncStageComparing => 'Comparing with the server…';

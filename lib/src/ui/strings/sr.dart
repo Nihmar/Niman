@@ -3902,8 +3902,6 @@ final class SerbianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Обриши са сервера';
   @override
-  String get syncTooltip => 'Синхронизуј';
-  @override
   String get syncStageConnecting => 'Повезивање са сервером…';
   @override
   String get syncStageComparing => 'Поређење са сервером…';

@@ -3801,8 +3801,6 @@ final class EstonianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Kustuta serverist';
   @override
-  String get syncTooltip => 'Sünkrooni';
-  @override
   String get syncStageConnecting => 'Serveriga ühendamine…';
   @override
   String get syncStageComparing => 'Serveriga võrdlemine…';

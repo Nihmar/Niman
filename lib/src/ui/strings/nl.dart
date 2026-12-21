@@ -3909,8 +3909,6 @@ final class DutchStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Van server verwijderen';
   @override
-  String get syncTooltip => 'Synchroniseren';
-  @override
   String get syncStageConnecting => 'Verbinden met de server…';
   @override
   String get syncStageComparing => 'Vergelijken met de server…';

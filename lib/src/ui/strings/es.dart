@@ -3898,8 +3898,6 @@ final class SpanishStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Eliminar del servidor';
   @override
-  String get syncTooltip => 'Sincronizar';
-  @override
   String get syncStageConnecting => 'Conectando con el servidor…';
   @override
   String get syncStageComparing => 'Comparando con el servidor…';

@@ -3875,8 +3875,6 @@ final class BulgarianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Изтрий от сървъра';
   @override
-  String get syncTooltip => 'Синхронизирай';
-  @override
   String get syncStageConnecting => 'Свързване със сървъра…';
   @override
   String get syncStageComparing => 'Сравняване със сървъра…';

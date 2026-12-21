@@ -3930,8 +3930,6 @@ final class RomanianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Șterge de pe server';
   @override
-  String get syncTooltip => 'Sincronizează';
-  @override
   String get syncStageConnecting => 'Conectare la server…';
   @override
   String get syncStageComparing => 'Comparare cu serverul…';

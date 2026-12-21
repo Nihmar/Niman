@@ -3782,8 +3782,6 @@ final class TurkishStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Sunucudan sil';
   @override
-  String get syncTooltip => 'Eşitle';
-  @override
   String get syncStageConnecting => 'Sunucuya bağlanılıyor…';
   @override
   String get syncStageComparing => 'Sunucuyla karşılaştırılıyor…';

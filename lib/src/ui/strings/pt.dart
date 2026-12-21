@@ -3870,8 +3870,6 @@ final class PortugueseStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Excluir do servidor';
   @override
-  String get syncTooltip => 'Sincronizar';
-  @override
   String get syncStageConnecting => 'Conectando ao servidor…';
   @override
   String get syncStageComparing => 'Comparando com o servidor…';

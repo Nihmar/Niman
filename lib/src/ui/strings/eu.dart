@@ -3880,8 +3880,6 @@ final class BasqueStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Ezabatu zerbitzaritik';
   @override
-  String get syncTooltip => 'Sinkronizatu';
-  @override
   String get syncStageConnecting => 'Zerbitzarira konektatzen…';
   @override
   String get syncStageComparing => 'Zerbitzariarekin alderatzen…';

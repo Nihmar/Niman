@@ -3971,8 +3971,6 @@ final class FrenchStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Supprimer du serveur';
   @override
-  String get syncTooltip => 'Synchroniser';
-  @override
   String get syncStageConnecting => 'Connexion au serveur…';
   @override
   String get syncStageComparing => 'Comparaison avec le serveur…';

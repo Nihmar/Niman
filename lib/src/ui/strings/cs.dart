@@ -3855,8 +3855,6 @@ final class CzechStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Smazat ze serveru';
   @override
-  String get syncTooltip => 'Synchronizovat';
-  @override
   String get syncStageConnecting => 'Připojování k serveru…';
   @override
   String get syncStageComparing => 'Porovnávání se serverem…';

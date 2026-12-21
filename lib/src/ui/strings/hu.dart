@@ -3848,8 +3848,6 @@ final class HungarianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Törlés a szerverről';
   @override
-  String get syncTooltip => 'Szinkronizálás';
-  @override
   String get syncStageConnecting => 'Csatlakozás a szerverhez…';
   @override
   String get syncStageComparing => 'Összehasonlítás a szerverrel…';

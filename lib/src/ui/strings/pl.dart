@@ -3931,8 +3931,6 @@ final class PolishStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Usuń z serwera';
   @override
-  String get syncTooltip => 'Synchronizuj';
-  @override
   String get syncStageConnecting => 'Łączenie z serwerem…';
   @override
   String get syncStageComparing => 'Porównywanie z serwerem…';

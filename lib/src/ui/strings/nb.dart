@@ -3829,8 +3829,6 @@ final class NorwegianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Slett fra serveren';
   @override
-  String get syncTooltip => 'Synkroniser';
-  @override
   String get syncStageConnecting => 'Kobler til serveren…';
   @override
   String get syncStageComparing => 'Sammenligner med serveren…';

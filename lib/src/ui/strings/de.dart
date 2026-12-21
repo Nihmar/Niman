@@ -3940,8 +3940,6 @@ final class GermanStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Vom Server löschen';
   @override
-  String get syncTooltip => 'Synchronisieren';
-  @override
   String get syncStageConnecting => 'Verbindung zum Server…';
   @override
   String get syncStageComparing => 'Vergleich mit dem Server…';

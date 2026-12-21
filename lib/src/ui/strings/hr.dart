@@ -3919,8 +3919,6 @@ final class CroatianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Obriši s poslužitelja';
   @override
-  String get syncTooltip => 'Sinkroniziraj';
-  @override
   String get syncStageConnecting => 'Povezivanje s poslužiteljem…';
   @override
   String get syncStageComparing => 'Usporedba s poslužiteljem…';

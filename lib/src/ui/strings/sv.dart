@@ -3870,8 +3870,6 @@ final class SwedishStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Ta bort från servern';
   @override
-  String get syncTooltip => 'Synka';
-  @override
   String get syncStageConnecting => 'Ansluter till servern…';
   @override
   String get syncStageComparing => 'Jämför med servern…';

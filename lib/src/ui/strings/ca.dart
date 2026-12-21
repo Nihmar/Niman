@@ -3907,8 +3907,6 @@ final class CatalanStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Esborra del servidor';
   @override
-  String get syncTooltip => 'Sincronitza';
-  @override
   String get syncStageConnecting => 'Connectant amb el servidor…';
   @override
   String get syncStageComparing => 'Comparant amb el servidor…';

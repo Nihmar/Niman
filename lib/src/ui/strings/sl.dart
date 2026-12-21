@@ -3862,8 +3862,6 @@ final class SlovenianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Izbriši s strežnika';
   @override
-  String get syncTooltip => 'Sinhronizacija';
-  @override
   String get syncStageConnecting => 'Povezovanje s strežnikom…';
   @override
   String get syncStageComparing => 'Primerjanje s strežnikom…';

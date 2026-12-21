@@ -2216,7 +2216,6 @@ final class AppStrings {
   static String syncMassDeleteBody(int count, int total) =>
       _s.syncMassDeleteBody(count, total);
   static String get syncMassDeleteConfirm => _s.syncMassDeleteConfirm;
-  static String get syncTooltip => _s.syncTooltip;
   static String get syncStageConnecting => _s.syncStageConnecting;
   static String get syncStageComparing => _s.syncStageComparing;
   static String syncStageApplying(int done, int total) =>

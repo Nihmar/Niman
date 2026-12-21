@@ -3866,8 +3866,6 @@ final class FinnishStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Poista palvelimelta';
   @override
-  String get syncTooltip => 'Synkronoi';
-  @override
   String get syncStageConnecting => 'Yhdistetään palvelimeen…';
   @override
   String get syncStageComparing => 'Verrataan palvelimeen…';

@@ -3912,8 +3912,6 @@ final class UkrainianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Видалити із сервера';
   @override
-  String get syncTooltip => 'Синхронізувати';
-  @override
   String get syncStageConnecting => 'Підключення до сервера…';
   @override
   String get syncStageComparing => 'Порівняння із сервером…';

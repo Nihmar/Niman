@@ -3814,8 +3814,6 @@ final class LatvianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Dzēst no servera';
   @override
-  String get syncTooltip => 'Sinhronizēt';
-  @override
   String get syncStageConnecting => 'Savienojas ar serveri…';
   @override
   String get syncStageComparing => 'Salīdzina ar serveri…';

@@ -3789,8 +3789,6 @@ final class HindiStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'सर्वर से हटाएँ';
   @override
-  String get syncTooltip => 'सिंक करें';
-  @override
   String get syncStageConnecting => 'सर्वर से जुड़ रहा है…';
   @override
   String get syncStageComparing => 'सर्वर से तुलना हो रही है…';

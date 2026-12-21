@@ -3982,8 +3982,6 @@ final class GreekStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Διαγραφή από τον διακομιστή';
   @override
-  String get syncTooltip => 'Συγχρονισμός';
-  @override
   String get syncStageConnecting => 'Σύνδεση με τον διακομιστή…';
   @override
   String get syncStageComparing => 'Σύγκριση με τον διακομιστή…';

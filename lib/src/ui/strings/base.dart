@@ -2116,7 +2116,6 @@ abstract base class Strings {
   String syncMassDeleteTitle(int count);
   String syncMassDeleteBody(int count, int total);
   String get syncMassDeleteConfirm;
-  String get syncTooltip;
   String get syncStageConnecting;
   String get syncStageComparing;
   String syncStageApplying(int done, int total);

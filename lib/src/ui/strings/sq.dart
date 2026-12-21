@@ -3868,8 +3868,6 @@ final class AlbanianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Fshi nga serveri';
   @override
-  String get syncTooltip => 'Sinkronizo';
-  @override
   String get syncStageConnecting => 'Po lidhet me serverin…';
   @override
   String get syncStageComparing => 'Po krahasohet me serverin…';

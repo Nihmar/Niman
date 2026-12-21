@@ -3821,8 +3821,6 @@ final class DanishStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Slet fra serveren';
   @override
-  String get syncTooltip => 'Synkronisér';
-  @override
   String get syncStageConnecting => 'Forbinder til serveren…';
   @override
   String get syncStageComparing => 'Sammenligner med serveren…';
