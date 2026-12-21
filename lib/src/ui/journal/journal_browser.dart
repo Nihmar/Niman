@@ -64,8 +64,14 @@ final class JournalBrowser extends StatefulWidget {
     this.onEntryMenu,
     this.isShown,
     this.shownChanges,
+    this.controller,
     super.key,
   });
+
+  /// The state to draw from, its owner's: then [today], [entryDays],
+  /// [readEntry], [revision], [isShown] and [shownChanges] are the owner's to
+  /// give it. Null makes one of the browser's own, let go with it.
+  final JournalController? controller;
 
   /// Whether the journal is on screen; null for one that always is (the
   /// dock's). Hidden, it reads nothing and rebuilds nothing: a change waits
@@ -181,14 +187,19 @@ final class JournalBrowser extends StatefulWidget {
 Set<String> _noTokens() => const <String>{};
 
 final class _JournalBrowserState extends State<JournalBrowser> {
-  late final JournalController _journal = JournalController(
+  late final JournalController _journal =
+      widget.controller ?? (_own = _ownController());
+
+  JournalController? _own;
+
+  JournalController _ownController() => JournalController(
     entryDays: widget.entryDays,
     readEntry: widget.readEntry,
     today: widget.today,
     revision: widget.revision,
     isShown: widget.isShown,
     shownChanges: widget.shownChanges,
-  )..addListener(_changed);
+  );
 
   /// Whether the dock picked the selected day itself (#712): an empty day is
   /// picked, not opened, and the offer to make it sits under the calendar.
@@ -210,21 +221,23 @@ final class _JournalBrowserState extends State<JournalBrowser> {
   @override
   void initState() {
     super.initState();
-    _journal.refresh();
+    _journal.addListener(_changed);
+    _own?.refresh();
   }
 
   @override
   void didUpdateWidget(covariant JournalBrowser oldWidget) {
     super.didUpdateWidget(oldWidget);
-    _journal
-      ..today = widget.today
+    _own
+      ?..today = widget.today
       ..watch(isShown: widget.isShown, shownChanges: widget.shownChanges)
       ..revision = widget.revision;
   }
 
   @override
   void dispose() {
-    _journal.dispose();
+    _journal.removeListener(_changed);
+    _own?.dispose();
     super.dispose();
   }
 

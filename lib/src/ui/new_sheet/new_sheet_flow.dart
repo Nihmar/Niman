@@ -37,7 +37,7 @@ final class NewSheetFlow {
   final Features Function() features;
 
   /// What a long press on the `+` of [tab] makes: a task in Todo, an event in
-  /// the Journal, a note anywhere else.
+  /// the Journal (on the day it shows), a note anywhere else.
   NewSheetItem ownOf(ShellTab tab) => switch (tab) {
     ShellTab.todo when features().isOn(LibraryFeature.todo) =>
       NewSheetItem.task,
@@ -87,7 +87,8 @@ final class NewSheetFlow {
       case NewSheetItem.task:
         await tasks.add();
       case NewSheetItem.event:
-        await showNewEventSheet(context, bodies.journalUi());
+        final journal = bodies.journalUi();
+        await showNewEventSheet(context, journal, day: journal.dayShown);
       case NewSheetItem.quickNote:
         await bodies.quickNote.openFromTile();
     }

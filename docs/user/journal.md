@@ -78,7 +78,8 @@ and the date picker follow the same day.
   calendar* in the command palette.
 
 The phone's **New** sheet has *Today's journal entry* among its six tiles,
-and a long press on the **+** in the Journal adds an event.
+and a long press on the **+** in the Journal adds an event on the day it
+shows.
 
 ### The Journal on a wide window
 

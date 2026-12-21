@@ -212,6 +212,24 @@ void main() {
       expect(find.byType(CalendarEventForm), findsOneWidget);
     });
 
+    testWidgets('an event on the day the Journal shows, not today', (
+      tester,
+    ) async {
+      await boot(tester);
+      await tester.tap(key('tab-journal'));
+      await settle(tester);
+      final now = DateTime.now();
+      final other = now.day == 1 ? 2 : 1;
+      await tester.tap(key('journal-day-$other'));
+      await settle(tester);
+      await tester.longPress(key('new-note-fab'));
+      await settle(tester);
+      expect(
+        tester.widget<CalendarEventForm>(find.byType(CalendarEventForm)).day,
+        DateTime(now.year, now.month, other),
+      );
+    });
+
     testWidgets('and says so, to a screen reader', (tester) async {
       await boot(tester);
       Iterable<String?> hints() => [

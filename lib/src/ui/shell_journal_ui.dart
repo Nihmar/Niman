@@ -181,6 +181,9 @@ final class ShellJournalUi {
 
   bool _onJournal() => nav.tab == ShellTab.journal;
 
+  /// The day the Journal on screen speaks for; null when it is not on screen.
+  DateTime? get dayShown => _onJournal() ? _sharedMade?.selected : null;
+
   /// The Journal's page is what the panes show.
   bool _onPage() => _onJournal() && !nav.journalEntryOpen;
 
@@ -236,9 +239,11 @@ final class ShellJournalUi {
     BuildContext context, {
     DateTime? focusDay,
     bool large = false,
+    bool shared = false,
     bool Function()? isShown,
     Listenable? shownChanges,
   }) => JournalBrowser(
+    controller: shared ? _shared : null,
     large: large,
     isShown: isShown,
     shownChanges: shownChanges,

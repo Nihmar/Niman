@@ -302,8 +302,7 @@ final class ShellTabBodies {
       ShellTab.journal => journalUi().browser(
         context(),
         large: true,
-        isShown: () => nav.tab == ShellTab.journal,
-        shownChanges: nav.tabListenable,
+        shared: true,
       ),
       ShellTab.study => study().view(context()),
       ShellTab.shelf => shelf.page(),
