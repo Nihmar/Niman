@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/search/passage_set.dart';
 import 'package:niman/src/ui/search_excerpt_slot.dart';
 import 'package:niman/src/ui/search_hit_path.dart';
+import 'package:niman/src/ui/search_passage_group.dart';
 import 'package:niman/src/ui/search_snippet.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -65,16 +66,21 @@ final class _SearchPassagesState extends State<SearchPassages> {
           widget.path,
           trailing: present ? _count(Theme.of(context), set) : null,
         ),
-        SearchExcerptSlot(
-          snippet: present ? set.best : null,
-          loading: widget.loading,
-        ),
-        if (present && _expanded)
-          for (final passage in set.passages.skip(1))
-            Padding(
-              padding: const EdgeInsets.only(top: 4, bottom: 4),
-              child: SearchSnippet(passage),
+        SearchPassageGroup(
+          open: present && _expanded && set.passages.length > 1,
+          children: [
+            SearchExcerptSlot(
+              snippet: present ? set.best : null,
+              loading: widget.loading,
             ),
+            if (present && _expanded)
+              for (final passage in set.passages.skip(1))
+                Padding(
+                  padding: const EdgeInsets.only(top: 4, bottom: 4),
+                  child: SearchSnippet(passage),
+                ),
+          ],
+        ),
       ],
     );
   }

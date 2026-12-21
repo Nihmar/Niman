@@ -3,6 +3,7 @@ import 'package:niman/src/search/books/book_search.dart';
 import 'package:niman/src/ui/search_book_results.dart';
 import 'package:niman/src/ui/search_excerpt_slot.dart';
 import 'package:niman/src/ui/search_hit_path.dart';
+import 'package:niman/src/ui/search_passage_group.dart';
 import 'package:niman/src/ui/search_snippet.dart';
 import 'package:niman/src/ui/search_task_events.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -71,20 +72,26 @@ final class SearchBookRow extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SearchHitPath(hit.path, trailing: _count(context, open)),
-              SearchExcerptSlot(
-                snippet: first == null ? null : _line(first),
-                loading: found.connectionState != ConnectionState.done,
-              ),
-              if (open)
-                for (final place in places.skip(1))
-                  InkWell(
-                    key: Key('search-book-place-${place.place}'),
-                    onTap: () => onOpen(hit, place.place),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 4),
-                      child: SearchSnippet(_line(place)),
-                    ),
+              SearchPassageGroup(
+                key: const Key('search-book-passages'),
+                open: open && places.length > 1,
+                children: [
+                  SearchExcerptSlot(
+                    snippet: first == null ? null : _line(first),
+                    loading: found.connectionState != ConnectionState.done,
                   ),
+                  if (open)
+                    for (final place in places.skip(1))
+                      InkWell(
+                        key: Key('search-book-place-${place.place}'),
+                        onTap: () => onOpen(hit, place.place),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 4),
+                          child: SearchSnippet(_line(place)),
+                        ),
+                      ),
+                ],
+              ),
             ],
           ),
           onTap: () => onOpen(hit, hit.place),

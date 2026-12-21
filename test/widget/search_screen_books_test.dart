@@ -103,6 +103,52 @@ void main() {
     expect(find.textContaining('Page 90', findRichText: true), findsOne);
   });
 
+  testWidgets("a book's places hang under its title, set off by a rule that "
+      'is coloured while they are open', (tester) async {
+    books.placesOf['Docs/Dune.pdf'] = const [
+      BookPlace(place: 'page=34', label: '34', passage: '<mark>spice</mark>'),
+      BookPlace(place: 'page=90', label: '90', passage: '<mark>spice</mark>'),
+    ];
+    await type(tester, 'spice');
+    final group = find.byKey(const Key('search-book-passages'));
+    Color rule() =>
+        ((tester
+                            .widget<DecoratedBox>(
+                              find
+                                  .descendant(
+                                    of: group,
+                                    matching: find.byType(DecoratedBox),
+                                  )
+                                  .first,
+                            )
+                            .decoration
+                        as BoxDecoration)
+                    .border!
+                as Border)
+            .left
+            .color;
+    final scheme = Theme.of(tester.element(group)).colorScheme;
+    expect(rule(), scheme.outlineVariant);
+    final title = find.text('Dune');
+    expect(
+      tester.getTopLeft(group).dx,
+      greaterThanOrEqualTo(tester.getTopLeft(title).dx),
+      reason: 'under the title, not out at the edge',
+    );
+
+    await tester.tap(find.byKey(const Key('search-book-toggle')));
+    await tester.pump();
+    expect(
+      find.descendant(
+        of: group,
+        matching: find.byKey(const Key('search-book-place-page=90')),
+      ),
+      findsOne,
+      reason: 'the other places are in the group of their book',
+    );
+    expect(rule(), isNot(scheme.outlineVariant));
+  });
+
   testWidgets('a tap opens the book at its place, the find on the word found '
       'there', (tester) async {
     books.placesOf['Docs/Dune.pdf'] = const [
