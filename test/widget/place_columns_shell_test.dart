@@ -9,6 +9,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
+import 'package:niman/src/core/language.dart';
+import 'package:niman/src/core/settings/library_features.dart';
+import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/shelf/grid/shelf_read_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
@@ -462,6 +465,11 @@ void main() {
         expect(controller.workspace.activePath, 'beta.md');
         expectKept(tester, built, 'a note opened');
         expect(find.byType(NoteView), findsOne, reason: 'the note shows');
+        expect(
+          tester.widget<NoteTree>(kept['the tree']!).selectedPath,
+          'beta.md',
+          reason: 'the tree selects it, drawn by the selection alone',
+        );
       }, variant: desktopDensity);
 
       testWidgets('the sidebar toggled builds none of the places, and the '
@@ -471,6 +479,8 @@ void main() {
         // offers: its own view follows the column, in the State it was.
         const follows = {'the Books page', 'the Books grid'};
         final grid = tester.state(kept['the Books grid']!);
+        final tree = tester.widget(kept['the tree']!);
+        final panes = tester.widget(kept['the notes']!);
         await tester.tap(toggle);
         await settle(tester);
         expect(island, findsNothing);
@@ -480,11 +490,15 @@ void main() {
         expect(island, findsOne);
         expectKept(tester, built, 'the sidebar shown', except: follows);
         expect(tester.state(kept['the Books grid']!), same(grid));
+        // The shell did not build: not the tree, not the notes' panes.
+        expect(tester.widget(kept['the tree']!), same(tree));
+        expect(tester.widget(kept['the notes']!), same(panes));
       }, variant: desktopDensity);
 
       testWidgets('the dock toggled builds none of the places', (tester) async {
         final built = await visited(tester);
         final dock = find.byKey(const Key('dock-toggle'));
+        final tree = tester.widget(kept['the tree']!);
         final open = controller.workspace.dockOpen;
         await tester.tap(dock);
         await settle(tester);
@@ -494,7 +508,72 @@ void main() {
         await settle(tester);
         expect(controller.workspace.dockOpen, open);
         expectKept(tester, built, 'the dock toggled back');
+        expect(tester.widget(kept['the tree']!), same(tree));
       }, variant: desktopDensity);
+
+      /// The places whose widget is not the one built before.
+      Set<String> rebuilt(WidgetTester tester, Map<String, Widget> built) => {
+        for (final MapEntry(:key, value: finder) in places.entries)
+          if (!identical(tester.widget(finder), built[key])) key,
+      };
+
+      testWidgets('a feature switched off builds the places again', (
+        tester,
+      ) async {
+        final built = await visited(tester);
+        await controller.setFeatures(
+          controller.features.value.withSwitch(
+            LibraryFeature.calendar,
+            on: false,
+          ),
+        );
+        await settle(tester);
+        expect(rebuilt(tester, built), places.keys.toSet());
+      }, variant: desktopDensity);
+
+      testWidgets('a language chosen builds the places again', (tester) async {
+        addTearDown(AppLanguages.reset);
+        final built = await visited(tester);
+        AppLanguages.choice = AppLanguage.italian;
+        await settle(tester);
+        expect(rebuilt(tester, built), places.keys.toSet());
+      }, variant: desktopDensity);
+
+      testWidgets('a setting the Todo page draws from builds it, and not '
+          'the others', (tester) async {
+        final built = await visited(tester);
+        await controller.setNoteColumnWidth(640);
+        controller.notify();
+        await settle(tester);
+        // The Journal is drawn from the library's revision, which the
+        // settings' notice moves too.
+        expect(rebuilt(tester, built), {
+          'the Todo page',
+          'the Journal column',
+          'the Journal page',
+        });
+      }, variant: desktopDensity);
+
+      testWidgets(
+        'the tree sorted builds the tree again, and no place of its own',
+        (tester) async {
+          final built = await visited(tester);
+          final tree = tester.widget<NoteTree>(kept['the tree']!);
+          await controller.setTreeSort(TreeSort.nameDesc);
+          controller.notify();
+          await settle(tester);
+          expect(
+            tester.widget<NoteTree>(kept['the tree']!).sort,
+            TreeSort.nameDesc,
+          );
+          expect(tree.sort, TreeSort.nameAsc);
+          expect(rebuilt(tester, built), {
+            'the Journal column',
+            'the Journal page',
+          });
+        },
+        variant: desktopDensity,
+      );
 
       testWidgets('a switch between two notes builds none of the places', (
         tester,
@@ -509,6 +588,11 @@ void main() {
           expectKept(tester, built, tab);
         }
         expect(controller.workspace.activePath, 'alpha.md');
+        expect(
+          tester.widget<NoteTree>(kept['the tree']!).selectedPath,
+          'alpha.md',
+          reason: 'the tree follows the tab',
+        );
       }, variant: desktopDensity);
     });
 

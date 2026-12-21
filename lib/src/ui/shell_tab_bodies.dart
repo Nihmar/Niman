@@ -293,7 +293,7 @@ final class ShellTabBodies {
   Widget bodyFor(ShellTab tab, LibrarySession controller) {
     if (!nav.visited.contains(tab)) return const SizedBox.shrink();
     return switch (tab) {
-      ShellTab.files => files.build(context(), controller),
+      ShellTab.files => files.pane(controller),
       ShellTab.todo => TodoTab(
         controller: tasks.todo,
         view: tasks.view,

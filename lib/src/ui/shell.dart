@@ -1790,6 +1790,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     marked: _markedActions,
     selecting: _selecting,
     editing: _treeEditing,
+    drawnBy: Listenable.merge([_selection, _expanded, _treeEditing]),
     onToggle: _selection.toggleFolder,
     onSelect: _treeOpen.fromPane,
     onOpenInNewTab: (note) => _treeOpen.pick(note, newTab: true),

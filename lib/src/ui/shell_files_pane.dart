@@ -25,7 +25,7 @@ import 'package:niman/src/ui/tree.dart';
 import 'package:niman/src/ui/tree_selection_flow.dart';
 
 /// The Files pane: the tree or the grid, and where the grid is.
-final class ShellFilesPane {
+final class ShellFilesPane extends ChangeNotifier {
   /// The pane of the library, drawn from the shell's [settings]
   /// (the order, the view) and [selected] path, with the tree's [expanded]
   /// folders and [focusNode]. A row's press goes to [onSelect] or
@@ -48,6 +48,7 @@ final class ShellFilesPane {
     required this.marked,
     required this.selecting,
     required this.editing,
+    required this.drawnBy,
     required this.onToggle,
     required this.onSelect,
     required this.onOpenInNewTab,
@@ -98,6 +99,11 @@ final class ShellFilesPane {
   /// The rows renamed and made in place (#707, #712).
   final ShellTreeEditing editing;
 
+  /// What the pane is drawn from besides the grid's folder, which this tells
+  /// itself: the selection, the expanded folders, the rows in edit. [pane]
+  /// is drawn again by them and by it.
+  final Listenable drawnBy;
+
   /// A folder's chevron: expands or collapses `path`.
   final void Function(String path) onToggle;
 
@@ -121,6 +127,14 @@ final class ShellFilesPane {
 
   /// The shell's `setState`: the pane is drawn from the grid's folder.
   final void Function(VoidCallback change) update;
+
+  /// Makes the change in the shell's `setState`, and tells [pane].
+  void _update(VoidCallback change) {
+    update(change);
+    notifyListeners();
+  }
+
+  late final Listenable _changes = Listenable.merge([drawnBy, this]);
 
   /// The folder the grid shows (#727): library-relative, `''` the root.
   ///
@@ -158,7 +172,7 @@ final class ShellFilesPane {
   void moved(String from, String to) {
     final grid = _gridFolder;
     if (grid != null && (grid == from || grid.startsWith('$from/'))) {
-      update(() => _gridFolder = to + grid.substring(from.length));
+      _update(() => _gridFolder = to + grid.substring(from.length));
     }
   }
 
@@ -170,7 +184,7 @@ final class ShellFilesPane {
   /// rather than selecting the path `''`, which every command reading the
   /// selection — F2's rename first — would take for a row of its own.
   void gridGoTo(String path) {
-    update(() {
+    _update(() {
       _gridFolder = path;
       selectFolder(path);
     });
@@ -179,7 +193,7 @@ final class ShellFilesPane {
   /// Activates a tile: a folder is entered, a note opens as a tree row
   /// does — and takes the caret (#727).
   void _gridOpen(Note note) {
-    if (note.isDir) update(() => _gridFolder = note.path);
+    if (note.isDir) _update(() => _gridFolder = note.path);
     onSelect(note);
   }
 
@@ -190,6 +204,14 @@ final class ShellFilesPane {
     if (at.isEmpty) return;
     gridGoTo(parentOf(at));
   }
+
+  /// [build] drawn again when what it is drawn from changes, and only then:
+  /// a shell that builds again leaves it as it is. The pane's menus open on
+  /// the context it is built in.
+  Widget pane(LibrarySession controller) => ListenableBuilder(
+    listenable: _changes,
+    builder: (context, _) => build(context, controller),
+  );
 
   /// The tree pane: the action bar and the note tree — the whole body on
   /// phones, the left column on wide screens. Switched to the grid (#727),
@@ -282,7 +304,7 @@ final class ShellFilesPane {
                   onOpen: _gridOpen,
                   onGoTo: gridGoTo,
                   onUp: gridUp,
-                  onFolderResolved: (path) => update(() => _gridFolder = path),
+                  onFolderResolved: (path) => _update(() => _gridFolder = path),
                   onLongPress: (note, anchor) =>
                       menus.rowMenu(context, note, anchor),
                   onSecondaryTapDown: (note, details) =>

@@ -354,7 +354,7 @@ final class ShellWideBody {
     return {
       for (final column in built)
         column: column == PlaceColumn.notes
-            ? _notesColumn(context, controller, headerHeight)
+            ? _notesColumn(controller, headerHeight)
             : _kept.keep(column, (
                 controller,
                 headerHeight,
@@ -370,7 +370,7 @@ final class ShellWideBody {
     double headerHeight,
   ) => switch (column) {
     PlaceColumn.search => searchSlot(controller, headerHeight: headerHeight),
-    PlaceColumn.study => study().view(context),
+    PlaceColumn.study => Builder(builder: (context) => study().view(context)),
     PlaceColumn.todo || PlaceColumn.journal || PlaceColumn.books => placeColumn(
       column,
       headerHeight: headerHeight,
@@ -388,25 +388,28 @@ final class ShellWideBody {
   /// The notes' column: its header with the view and the sort, the tree or
   /// the grid, and the lines at its foot.
   Widget _notesColumn(
-    BuildContext context,
     LibrarySession controller,
     double headerHeight,
-  ) => TreeColumn(
-    selection: files.selecting,
-    headerHeight: headerHeight,
-    header: ColumnHeader(
-      name: 'tree',
-      title: AppStrings.tabFiles,
-      height: headerHeight,
-      tools: treeTools(),
-    ),
-    pane: files.build(context, controller),
-    foot: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        IndexingFooterLine(controller: controller),
-        if (controller.sync case final sync?) SyncProgressStrip(sync: sync),
-      ],
+  ) => _kept.keep(
+    PlaceColumn.notes,
+    (controller, headerHeight, inputs(PlaceColumn.notes), files.treeActive()),
+    () => TreeColumn(
+      selection: files.selecting,
+      headerHeight: headerHeight,
+      header: ColumnHeader(
+        name: 'tree',
+        title: AppStrings.tabFiles,
+        height: headerHeight,
+        tools: treeTools(),
+      ),
+      pane: files.pane(controller),
+      foot: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IndexingFooterLine(controller: controller),
+          if (controller.sync case final sync?) SyncProgressStrip(sync: sync),
+        ],
+      ),
     ),
   );
 
