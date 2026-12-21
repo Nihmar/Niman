@@ -60,7 +60,7 @@ final class MoreSyncRow extends StatelessWidget {
                     ),
                   ),
                 ),
-          onTap: () => host.openSync(context),
+          onTap: () => host.openSyncPanel(context),
         );
       },
     );

@@ -11,13 +11,13 @@ import 'package:niman/src/ui/shell_library_menu.dart';
 final class MoreHost {
   /// The page's way into [controller]'s library: [phone] says what is under
   /// More and opens the places and pages, [libraryMenu] holds what it shares
-  /// with the rail's menu, [openSync] and [openTrash] open the sync panel and
-  /// the trash, and [decks] the decks as far as they have been read.
+  /// with the rail's menu, [openSyncPanel] and [openTrash] open the sync panel
+  /// and the trash, and [decks] the decks as far as they have been read.
   const new({
     required this.controller,
     required this.phone,
     required this.libraryMenu,
-    required this.openSync,
+    required this.openSyncPanel,
     required this.openTrash,
     required this.decks,
     required this.context,
@@ -34,7 +34,7 @@ final class MoreHost {
   final ShellLibraryMenu libraryMenu;
 
   /// Opens the sync panel.
-  final void Function(BuildContext context) openSync;
+  final void Function(BuildContext context) openSyncPanel;
 
   /// Opens the trash.
   final void Function(BuildContext context) openTrash;

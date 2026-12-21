@@ -198,7 +198,7 @@ final class ShellPhoneChrome {
       controller: controller,
       phone: phone,
       libraryMenu: bodies.libraryMenu,
-      openSync: (context) =>
+      openSyncPanel: (context) =>
           unawaited(syncActions.openPanel(context, controller)),
       openTrash: (context) => unawaited(openTrash(context, controller)),
       decks: () => bodies.study().decksIfRead,
