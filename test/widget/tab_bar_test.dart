@@ -50,7 +50,8 @@ void main() {
     await tester.pumpWidget(buildApp());
     await tester.pump();
     await openLibrary(tester, filePicker);
-    expect(find.text('No notes yet'), findsOne);
+    // An empty library's Files page invites to fill it.
+    expect(find.byKey(const Key('empty-library')), findsOne);
 
     // Create a folder, expand it, and create a note inside it.
     await controller.createFolder(parentPath: '', name: 'Docs');
@@ -520,7 +521,7 @@ void main() {
     );
     await tester.pump();
     await openLibrary(tester, filePicker);
-    expect(find.text('No notes yet'), findsOne);
+    expect(find.byKey(const Key('empty-library')), findsOne);
 
     reminders.tap(todoReminderPayload);
     await settle(tester);
@@ -636,7 +637,9 @@ void main() {
 
     // No bottom navigation on the wide split layout.
     expect(find.byType(PhoneBarView), findsNothing);
-    // An empty pane offers the ways in (#1134).
-    expect(find.byKey(const Key('launcher-new-note')), findsOne);
+    // The pane of an empty library invites to fill it, in the launcher's
+    // place.
+    expect(find.byKey(const Key('empty-library')), findsOne);
+    expect(find.byKey(const Key('empty-library-write')), findsOne);
   });
 }
