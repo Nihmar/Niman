@@ -1,7 +1,8 @@
 /// The narrow shell's chrome around its tab bodies (issue #100 moved it
-/// out of the shell): the app bar of the place, its `+` and the stack that
-/// keeps the bodies, and More, mounted. The bar under them is
-/// `phone/phone_bottom.dart`'s, one for the places, the pages and the note.
+/// out of the shell): the app bar of the place, its `+`, the stack that
+/// keeps the bodies, and the More sheet presented over them. The bar under
+/// them is `phone/phone_bottom.dart`'s, one for the places, the pages and
+/// the note.
 library;
 
 import 'dart:async';
@@ -11,7 +12,7 @@ import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ocr/ocr_queue.dart';
 import 'package:niman/src/ui/more/more_host.dart';
-import 'package:niman/src/ui/more/more_page.dart';
+import 'package:niman/src/ui/more/more_sheet_presenter.dart';
 import 'package:niman/src/ui/new_sheet/new_fab.dart';
 import 'package:niman/src/ui/new_sheet/new_sheet_flow.dart';
 import 'package:niman/src/ui/ocr/ocr_job_status.dart';
@@ -125,14 +126,15 @@ final class ShellPhoneChrome {
   );
 
   /// The narrow shell's place: its app bar over [bodies], in [context], the
-  /// shell's. What sits under it is [bottom], in the layout.
+  /// shell's, with the More sheet over it while More is up. What sits under
+  /// it is [bottom], in the layout.
   ///
   /// The tab-dependent chrome (title, actions, FAB and the stack's visible
-  /// index) rebuilds through a [ListenableBuilder] on the tab and on More, so
-  /// a plain switch refreshes it without a shell-wide `setState` (#46).
-  /// [bodies] are built once by the caller and reused by identity: the
-  /// kept-alive bodies do not depend on the current tab, so a switch keeps
-  /// their instances and their subtrees are skipped.
+  /// index) rebuilds through a [ListenableBuilder] on the tab, so a plain
+  /// switch refreshes it without a shell-wide `setState` (#46). [bodies] are
+  /// built once by the caller and reused by identity: the kept-alive bodies
+  /// do not depend on the current tab, so a switch keeps their instances and
+  /// their subtrees are skipped.
   Widget scaffold(
     BuildContext context, {
     required LibrarySession controller,
@@ -142,68 +144,61 @@ final class ShellPhoneChrome {
     return ListenableBuilder(
       listenable: Listenable.merge([
         nav.tabListenable,
-        phone.more,
         selecting.marks.selectingListenable,
       ]),
       builder: (context, _) {
         final tab = nav.tab;
-        final more = phone.more.value;
         // The selection's bar takes the place of the app bar and of the
         // bottom, at their heights, and the FAB leaves: no row moves under a
         // thumb as it starts or ends.
         final picking = selecting.marks.selecting && tab == ShellTab.files;
-        final index = more ? ShellTab.values.length : tab.index;
-        final children = [
-          ...bodies,
-          if (phone.moreVisited)
-            _morePage(controller)
-          else
-            const SizedBox.shrink(),
-        ];
         final stack = TabBodyStack(
-          currentIndex: index,
+          currentIndex: tab.index,
           retainLayout: <int>{ShellTab.search.index},
-          children: children,
+          children: bodies,
         );
-        return Scaffold(
-          appBar: picking && !more
-              ? _selectionAppBar(context)
-              : _appBar(shellContext, tab, more: more),
-          // Bodies stay mounted once visited (see TabBodyStack): the switch
-          // only flips visibility and fades the incoming body in, instead of
-          // rebuilding two transparency layers mid-animation. The stack itself
-          // stays the direct body child on every tab: wrapping it in anything
-          // conditional (like the FAB scrim was) reparents the whole subtree
-          // and remounts every body, defeating the keep-alive. Only its
-          // currentIndex changes here; [bodies] are the same instances across
-          // a switch, so no body re-inflates.
-          body: switch (ocrQueue) {
-            final queue? => Column(
-              children: [
-                OcrJobStatus(queue: queue),
-                Expanded(child: stack),
-              ],
-            ),
-            null => stack,
-          },
-          floatingActionButton: picking || more ? null : _tabFab(shellContext),
+        return MoreSheetPresenter(
+          phone: phone,
+          host: _moreHost(controller),
+          child: Scaffold(
+            appBar: picking
+                ? _selectionAppBar(context)
+                : _appBar(shellContext, tab),
+            // Bodies stay mounted once visited (see TabBodyStack): the switch
+            // only flips visibility and fades the incoming body in, instead of
+            // rebuilding two transparency layers mid-animation. The stack
+            // itself stays the direct body child on every tab: wrapping it in
+            // anything
+            // conditional (like the FAB scrim was) reparents the whole subtree
+            // and remounts every body, defeating the keep-alive. Only its
+            // currentIndex changes here; [bodies] are the same instances across
+            // a switch, so no body re-inflates.
+            body: switch (ocrQueue) {
+              final queue? => Column(
+                children: [
+                  OcrJobStatus(queue: queue),
+                  Expanded(child: stack),
+                ],
+              ),
+              null => stack,
+            },
+            floatingActionButton: picking ? null : _tabFab(shellContext),
+          ),
         );
       },
     );
   }
 
-  /// The More page, made when it is first shown.
-  Widget _morePage(LibrarySession controller) => MorePage(
-    host: MoreHost(
-      controller: controller,
-      phone: phone,
-      libraryMenu: bodies.libraryMenu,
-      openSyncPanel: (context) =>
-          unawaited(syncActions.openPanel(context, controller)),
-      openTrash: (context) => unawaited(openTrash(context, controller)),
-      decks: () => bodies.study().decksIfRead,
-      context: bodies.context,
-    ),
+  /// The shell's side of the More sheet.
+  MoreHost _moreHost(LibrarySession controller) => MoreHost(
+    controller: controller,
+    phone: phone,
+    libraryMenu: bodies.libraryMenu,
+    openSyncPanel: (context) =>
+        unawaited(syncActions.openPanel(context, controller)),
+    openTrash: (context) => unawaited(openTrash(context, controller)),
+    decks: () => bodies.study().decksIfRead,
+    context: bodies.context,
   );
 
   /// What sits under the pages: the bar, or the selection's bar in its place.
@@ -215,17 +210,16 @@ final class ShellPhoneChrome {
     sync: controller.sync,
   );
 
-  /// The app bar of [tab], or of More: the place's name, Search and the open
-  /// notes, then its own control; a page has a back arrow instead and little
-  /// else.
-  AppBar _appBar(BuildContext context, ShellTab tab, {required bool more}) {
-    final page = !more && phone.pageOnScreen;
+  /// The app bar of [tab]: the place's name, Search and the open notes, then
+  /// its own control; a page has a back arrow instead and little else.
+  AppBar _appBar(BuildContext context, ShellTab tab) {
+    final page = phone.pageOnScreen;
     return AppBar(
       automaticallyImplyLeading: false,
       // The Shelf's page has its own title row, with its search and, as a
       // page, its way back in it (#1523): the bar is there for the status
       // bar alone.
-      toolbarHeight: tab == ShellTab.shelf && !more
+      toolbarHeight: tab == ShellTab.shelf
           ? 0
           : PhoneBarView.appBarHeightOf(context),
       leading: page && tab != ShellTab.shelf
@@ -234,24 +228,19 @@ final class ShellPhoneChrome {
               onPressed: phone.leavePage,
             )
           : null,
-      title: more
-          ? Text(AppStrings.tabMore)
-          : tab == ShellTab.shelf
-          ? null
-          : Text(_tabTitle(tab)),
-      actions: _actions(context, tab, more: more, page: page),
+      title: tab == ShellTab.shelf ? null : Text(_tabTitle(tab)),
+      actions: _actions(context, tab, page: page),
     );
   }
 
   List<Widget> _actions(
     BuildContext context,
     ShellTab tab, {
-    required bool more,
     required bool page,
   }) {
     // The palette is not the library's search (#206): its own way in, on the
     // bar of the page whose results it used to sit above.
-    if (!more && tab == ShellTab.search) {
+    if (tab == ShellTab.search) {
       return [
         SearchPhoneActions(
           toolbar: searchPhone.toolbar,
@@ -260,16 +249,14 @@ final class ShellPhoneChrome {
       ];
     }
     if (page) return const [];
-    final own = more
-        ? null
-        : switch (tab) {
-            ShellTab.files => bodies.sortToggle(withView: true),
-            ShellTab.todo => TodoAppBarActions(
-              controller: tasks.todo,
-              view: tasks.view,
-            ),
-            _ => null,
-          };
+    final own = switch (tab) {
+      ShellTab.files => bodies.sortToggle(withView: true),
+      ShellTab.todo => TodoAppBarActions(
+        controller: tasks.todo,
+        view: tasks.view,
+      ),
+      _ => null,
+    };
     return [
       PhoneAppBarActions(
         onSearch: bodies.focusSearchField,
@@ -311,7 +298,7 @@ final class ShellPhoneChrome {
     features: features,
   );
 
-  /// The `+` of the four places, or null on a page and on More.
+  /// The `+` of the four places, or null on a page.
   ///
   /// One widget under one key on every place that has it: the Scaffold
   /// animates a button in or out by comparing keys, so a move from Notes to

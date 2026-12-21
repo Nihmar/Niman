@@ -1,7 +1,7 @@
-// The phone's More page: the places the bar does not hold, the library's own
-// rows — sync, another library, import and convert, the trash — and Settings
-// at the foot, in view without scrolling. The sync row says its state at the
-// right, and the bar's dot says it needs a look, as the rail's corner does.
+// The phone's More sheet: the New sheet's panel over the place on screen —
+// the places the bar does not hold and Settings as tiles, the library's own
+// rows as smaller rows. Back and a tap outside put it away; Back from a place
+// opened under More brings it back over the place it came from.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -15,7 +15,10 @@ import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/known_library_list.dart';
 import 'package:niman/src/ui/phone/phone_bar_view.dart';
 import 'package:niman/src/ui/rail/rail_sync_badge.dart';
+import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/trash.dart';
+import 'package:niman/src/ui/tree.dart';
 
 import '../fakes/fake_library_session.dart';
 import '../fakes/fake_sync_service.dart';
@@ -41,8 +44,11 @@ void main() {
     await controller.dispose();
   });
 
-  Future<void> boot(WidgetTester tester) async {
-    setSurfaceSize(tester, const Size(390, 844));
+  Future<void> boot(
+    WidgetTester tester, {
+    Size size = const Size(390, 844),
+  }) async {
+    setSurfaceSize(tester, size);
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -63,28 +69,47 @@ void main() {
     await settle(tester);
   }
 
-  testWidgets('lists the places the bar leaves, then the library, then '
-      'Settings', (tester) async {
+  PhoneBarView bar(WidgetTester tester) =>
+      tester.widget<PhoneBarView>(find.byType(PhoneBarView));
+
+  testWidgets("is the New sheet's panel: tiles for the places and Settings, "
+      'then the library rows', (tester) async {
     await boot(tester);
     await openMore(tester);
 
-    expect(find.text(AppStrings.morePlaces), findsOneWidget);
+    // A bottom sheet, as the New sheet is.
+    expect(
+      find.ancestor(of: key('more-sheet'), matching: find.byType(BottomSheet)),
+      findsOneWidget,
+    );
+    expect(find.text(AppStrings.tabMore), findsWidgets);
     for (final name in ['shelf', 'study']) {
       expect(key('more-place-$name'), findsOneWidget, reason: name);
     }
     for (final name in ['home', 'files', 'todo', 'journal']) {
       expect(key('more-place-$name'), findsNothing, reason: name);
     }
+    expect(key('more-settings'), findsOneWidget);
     expect(key('more-library'), findsOneWidget);
     expect(key('more-import'), findsOneWidget);
     expect(key('more-trash'), findsOneWidget);
     expect(key('more-sync'), findsNothing, reason: 'no sync set up');
 
-    // Settings is at the foot, in view, above the bar, apart by a line.
+    // Three tiles across, the same shape as the New sheet's; the library
+    // rows below them.
+    final shelf = tester.getRect(key('more-place-shelf'));
+    final study = tester.getRect(key('more-place-study'));
     final settings = tester.getRect(key('more-settings'));
-    final bar = tester.getRect(key('shell-tabs'));
-    expect(settings.bottom, lessThanOrEqualTo(bar.top));
-    expect(settings.top, greaterThan(tester.getRect(key('more-trash')).bottom));
+    expect(shelf.width, closeTo(study.width, 0.1));
+    expect(study.width, closeTo(settings.width, 0.1));
+    expect(shelf.top, closeTo(study.top, 0.1));
+    expect(study.top, closeTo(settings.top, 0.1));
+    expect(settings.left, greaterThan(study.left));
+    expect(tester.getRect(key('more-library')).top, greaterThan(study.bottom));
+
+    // The tab stays underneath, with its own title, not a More page.
+    expect(find.byType(NoteTree), findsOneWidget);
+    expect(find.text(AppStrings.tabFiles), findsWidgets);
   });
 
   testWidgets('a place put out of the bar is listed, and opens as a page', (
@@ -105,11 +130,46 @@ void main() {
 
     await tester.tap(key('more-place-todo'));
     await settle(tester);
+    expect(key('more-sheet'), findsNothing);
     expect(key('hidden-tab-back'), findsOneWidget);
-    expect(
-      tester.widget<PhoneBarView>(find.byType(PhoneBarView)).moreSelected,
-      isTrue,
-    );
+    expect(bar(tester).moreSelected, isTrue);
+
+    await tester.tap(key('hidden-tab-back'));
+    await settle(tester);
+    expect(key('more-sheet'), findsOneWidget);
+    expect(bar(tester).moreSelected, isTrue);
+  });
+
+  testWidgets('Back and a tap outside put it away, leaving the tab it was '
+      'opened over', (tester) async {
+    await boot(tester);
+    await tester.tap(key('tab-todo'));
+    await settle(tester);
+    await openMore(tester);
+    expect(bar(tester).moreSelected, isTrue);
+
+    expect(await tester.binding.handlePopRoute(), isTrue);
+    await settle(tester);
+    expect(key('more-sheet'), findsNothing);
+    expect(bar(tester).selected, ShellTab.todo);
+
+    await openMore(tester);
+    await tester.tapAt(const Offset(195, 80));
+    await settle(tester);
+    expect(key('more-sheet'), findsNothing);
+    expect(bar(tester).selected, ShellTab.todo);
+  });
+
+  testWidgets('the sheet scrolls on a short screen, reaching the last row', (
+    tester,
+  ) async {
+    await boot(tester, size: const Size(640, 360));
+    await openMore(tester);
+    expect(tester.takeException(), isNull);
+    final scroll = key('more-sheet-scroll');
+    await tester.drag(scroll, const Offset(0, -2000));
+    await settle(tester);
+    expect(key('more-trash').hitTestable(), findsOneWidget);
   });
 
   testWidgets('Switch library and Import and convert open the library '
@@ -120,16 +180,38 @@ void main() {
 
     await tester.tap(key('more-library'));
     await settle(tester);
+    expect(key('more-sheet'), findsNothing);
     expect(key('library-menu-known-/elsewhere/Work'), findsOneWidget);
     expect(key('library-menu-open'), findsOneWidget);
     expect(key('library-menu-importFolder'), findsNothing);
     await tester.binding.handlePopRoute();
     await settle(tester);
 
+    await openMore(tester);
     await tester.tap(key('more-import'));
     await settle(tester);
     expect(key('library-menu-importFolder'), findsOneWidget);
     expect(key('library-menu-open'), findsNothing);
+  });
+
+  testWidgets('the Settings tile opens Settings as a page, closing the '
+      'sheet', (tester) async {
+    await boot(tester);
+    await openMore(tester);
+    await tester.tap(key('more-settings'));
+    await settle(tester);
+    expect(key('more-sheet'), findsNothing);
+    expect(key('hidden-tab-back'), findsOneWidget);
+    expect(find.text(AppStrings.settingsSectionAppearance), findsOneWidget);
+  });
+
+  testWidgets('Trash opens the trash page, closing the sheet', (tester) async {
+    await boot(tester);
+    await openMore(tester);
+    await tester.tap(key('more-trash'));
+    await settle(tester);
+    expect(key('more-sheet'), findsNothing);
+    expect(find.byType(TrashScreen), findsOneWidget);
   });
 
   group('the sync', () {
@@ -166,6 +248,7 @@ void main() {
 
       await tester.tap(key('more-sync'));
       await settle(tester);
+      expect(key('more-sheet'), findsNothing);
       expect(key('sync-panel'), findsOneWidget);
     });
 

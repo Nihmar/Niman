@@ -81,7 +81,7 @@ void main() {
     for (final name in ['home', 'files', 'todo', 'journal', 'more']) {
       expect(find.byKey(Key('tab-$name')), findsOne, reason: name);
     }
-    // The other places are under More, and Settings at its foot.
+    // The other places and Settings are the More sheet's tiles.
     await tester.tap(find.byKey(const Key('tab-more')));
     await settle(tester);
     for (final name in ['shelf', 'study']) {

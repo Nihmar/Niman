@@ -45,7 +45,7 @@ enum LibraryMenuAction {
 typedef LibraryMenuChoice = ({LibraryMenuAction action, String? path});
 
 /// What part of the menu a [LibraryMenuBody] draws: the rail's popover has
-/// all of it, and the phone's More page asks for the two parts it holds
+/// all of it, and the phone's More sheet asks for the two parts it holds
 /// behind rows of its own.
 enum LibraryMenuPart {
   /// The whole menu.

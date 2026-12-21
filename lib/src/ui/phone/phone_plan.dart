@@ -1,4 +1,4 @@
-/// What the phone's bar and its More page get from a layout: one pure
+/// What the phone's bar and its More sheet get from a layout: one pure
 /// function, read by the bar, by More and by the settings that choose the bar.
 library;
 

@@ -17,8 +17,10 @@ Future<void> openPlace(WidgetTester tester, String name) async {
   } else if (name == 'search') {
     await tester.tap(find.byKey(const Key('phone-search')));
   } else {
-    await tester.tap(find.byKey(const Key('tab-more')));
-    await settle(tester);
+    if (find.byKey(const Key('more-sheet')).evaluate().isEmpty) {
+      await tester.tap(find.byKey(const Key('tab-more')));
+      await settle(tester);
+    }
     await tester.tap(
       find.byKey(
         Key(name == 'settings' ? 'more-settings' : 'more-place-$name'),

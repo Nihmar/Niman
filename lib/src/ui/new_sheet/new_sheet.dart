@@ -6,6 +6,8 @@ library;
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/ui/new_sheet/new_sheet_item.dart';
+import 'package:niman/src/ui/sheet_row.dart';
+import 'package:niman/src/ui/sheet_tile.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Shows the sheet over [context] and answers what was chosen, or null when
@@ -73,7 +75,12 @@ final class NewSheet extends StatelessWidget {
                       for (final e in tiles)
                         SizedBox(
                           width: width,
-                          child: _Tile(entry: e),
+                          child: SheetTile(
+                            actionKey: Key(e.key),
+                            icon: e.icon,
+                            label: e.label,
+                            onTap: () => _choose(context, e.item),
+                          ),
                         ),
                     ],
                   );
@@ -86,7 +93,16 @@ final class NewSheet extends StatelessWidget {
                     for (final e in rows)
                       SizedBox(
                         width: box.maxWidth / 2,
-                        child: _Row(entry: e),
+                        child: SheetRow(
+                          actionKey: Key(e.key),
+                          leading: Icon(
+                            e.icon,
+                            size: 20,
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                          label: e.label,
+                          onTap: () => _choose(context, e.item),
+                        ),
                       ),
                   ],
                 ),
@@ -101,82 +117,3 @@ final class NewSheet extends StatelessWidget {
 
 void _choose(BuildContext context, NewSheetItem item) =>
     Navigator.pop<NewSheetItem>(context, item);
-
-/// One of the six tiles: the icon over its name.
-final class _Tile extends StatelessWidget {
-  const new({required this.entry});
-
-  final NewSheetEntry entry;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Material(
-      color: theme.colorScheme.surfaceContainerHighest,
-      borderRadius: BorderRadius.circular(14),
-      child: InkWell(
-        key: Key(entry.key),
-        borderRadius: BorderRadius.circular(14),
-        onTap: () => _choose(context, entry.item),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 14),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(entry.icon, color: theme.colorScheme.primary),
-              const SizedBox(height: 8),
-              Text(
-                entry.label,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.labelMedium,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// One of the smaller rows: the icon beside its name.
-final class _Row extends StatelessWidget {
-  const new({required this.entry});
-
-  final NewSheetEntry entry;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return InkWell(
-      key: Key(entry.key),
-      borderRadius: BorderRadius.circular(10),
-      onTap: () => _choose(context, entry.item),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 44),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-          child: Row(
-            children: [
-              Icon(
-                entry.icon,
-                size: 20,
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  entry.label,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodyMedium,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
