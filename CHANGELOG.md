@@ -6,6 +6,135 @@ This file ships inside the build and feeds the in-app changelog (the
 launch dialog after an update and the screen under Settings → Diagnostics
 and info). Update it in the release commit, before the tag.
 
+## [0.5.0] - 2026-12-21
+
+Places, Books and a new search.
+
+The way you move about Niman is rebuilt around **places**. On a desktop or a
+tablet one rail with names (Home, Notes, Todo, Journal, Books, Study) reaches
+every part of the app, and each place has its own column and its own page; on
+a phone a bar of four places and a **More** page does the same, with one +
+for everything new. One "Search or run" box finds notes, tasks, commands and
+settings in a single list.
+
+**Books** is a place of its own: every EPUB, PDF and comic of the library as
+a grid of covers, with a search, filters and an order, and a page for each
+book where you give it stars, write a review and say you have read it. A
+library can also browse **OPDS catalogs** (Calibre-Web, Kavita, Komga,
+Project Gutenberg and others), download their books into the library, and
+read a catalog's comics page by page without downloading them.
+
+The **search** speaks one query language, shows the best passage of each
+note, ranks what you most likely want first, finds other forms of a word and
+Chinese, Japanese and Korean text, and can look inside PDFs and books. The
+first start after the update reads every note again in the background to
+build the new index; nothing in your notes is touched, and the library is
+usable meanwhile.
+
+Also new: the text of an EPUB can be edited a chapter at a time and saved
+into the book, **Convert…** is the one way to turn notes, books and web pages
+into other formats, many at a time, and a book's contents (and a PDF's) are a
+panel beside the text.
+
+### Added
+- **Navigation** (#1563):
+  - on a desktop or a tablet, one rail with names — Home, Notes, Todo, Journal, Books, Study — with the library's own item at its head (switch, sync, import, convert, close); pressing the place on screen shows or hides its column, and `F9` does it for the list;
+  - each place has its column in the left island and its page in the pane: Todo's views, the Journal's month and entries with a day page, the Books' shelves, the Study's decks;
+  - a place's menu on the rail (right click or long press) opens it, opens it **beside the notes** in a second pane, or hides it;
+  - a "Search or run" box in the title bar with the history's back and forward arrows; the command palette finds notes, tasks, commands and settings in one list, and the Search column heads itself and closes back to the place it covered;
+  - on a phone, a bar of four places and **More**, chosen in **Settings → Navigation**; More has the other places, the sync, the library, import, the trash and Settings, and a place opened from it is a page with its way back;
+  - on a phone, one + that opens a **New** sheet, and a long press that makes what the place on screen makes (a task in Todo, an event on the day the Journal shows); a Search page with Notes, Tasks, Commands and Filters chips; the bar stays while a note is open and hides under the keyboard;
+  - an empty library invites you to write or import, and the guided tour walks the new navigation.
+- **Books** (#1530, #1540, #1543, #1545, #1546, #1552, #1565):
+  - every EPUB, PDF and comic of the library as a grid: cover with its format, title, author, stars and how far you got, with a search by title or author, and filters (Reading, Unread, Read; format; rating; with a review; with highlights; origin; author; series) and an order (last read, title, author, rating, date added);
+  - a **Reading** row of the books you have begun and not finished;
+  - each book's own page: **Open** or **Continue reading**, **Mark as read / unread**, one to five stars, a review that saves itself into the book's companion note, its highlights and annotations (a tap opens the book there), and **Read again from the start**, also on the devices the library syncs with;
+  - a book downloaded from a catalog says where it came from under its author, and the **Origin** filter finds the books of one catalog or the ones only in the folder;
+  - Books offers itself once, when the library has its first book or a catalog is added, and follows the readers switch of **Features**.
+- **Catalogs** (#1530, #1540, #1543, #1565):
+  - **Add catalog** (in Books, **Settings → Library → Catalogs** and the palette) takes an OPDS 1.2 or 2.0 address, tries it, and says what it found or why it could not; a catalog's name and address sync with the library, its password stays in the device's secure storage, and a synced catalog asks for its password the first time it is opened;
+  - Project Gutenberg, textos.info (Spanish) and Wolne Lektury (Polish) are one tap away under the fields of Add catalog;
+  - browsing with a trail, a search, the catalog's own facets and the next page as the list scrolls;
+  - downloading in the background into a folder per author under Books, going on if you leave the page; a failure is said wherever you are, with **Retry** when the network was the cause; a book already in the library shows a check and **Open**;
+  - a comic that a catalog serves page by page (Kavita, Komga, or an OPDS 2.0 manifest) is read online, the page you are on first, with a place kept and the pages read kept on the device;
+  - a **Catalogs** switch under the readers in **Features** turns them off.
+- **Search** (#1531, #1541, #1560):
+  - one query language in one box: words, `"phrases"`, `-word`, `OR`, `#tag`, `status:draft`, `in:`, `modified:`, `created:`, `has:link`, `type:` and `linksto:[[Note]]`, in any combination; recognised filters show as chips, a **Filters** menu writes them and **?** shows the grammar;
+  - each result shows the part of the note that answers best and how many places match, and opens to the others;
+  - a note whose whole title, file name or alias is the query goes first, then words close together, recent notes and linked notes; **Sort** by last modified or by name;
+  - a word found nowhere is searched again inside words, from the index and without reading notes, and says so; **Did you mean…** offers the nearest word the notes hold when fewer than three results come back;
+  - a word counts by where it stands (title, alias, heading, tag, text), and other forms of it are found in Italian, English, French, German, Spanish and Portuguese — `casa` finds `case`, `running` finds `runs` — with the notes holding the word itself first; phrases, `-words` and Replace stay exact;
+  - Chinese, Japanese and Korean words are found inside a sentence written without spaces, from one character, in Search, Contains, the `[[` and Go to note panels and the unlinked mentions;
+  - **Search in this folder**, the last 20 searches on the device, and saved searches in the library;
+  - **Search inside PDFs and books** (a switch per library in Settings, off by default) reads the text of PDFs and EPUBs in the background and lists them under the notes as **In books**, each with its best passage; a hit opens the book at that place with the reader's find bar on the word. Scanned PDFs have no text to find, and comics are not read.
+- **EPUB editing** (#1555): **Edit text** in a book's ⋮ sheet, or **Edit from here** on a selection, opens a chapter in the editor and saves it into the book itself, changing only the paragraphs you touched.
+  - What is not saved yet stays on the device and survives closing the app; if the book changed meanwhile, the draft is applied to its new text.
+  - **Save** lists every paragraph changed, before and after, each with its own Undo; the new book is written beside the old one and checked, and the old one goes to the trash.
+  - Highlights, annotations, links and the reading position follow the text. A book with DRM, a signed one, or one that cannot be rewritten safely is refused, with the reason.
+  - **Cancel** leaves with nothing changed or asks whether to discard, go on or keep the draft; previous and next change walk the chapters that have any.
+- **Convert…** (#1547, #1548, #1549): one command in place of Export and the separate conversions of books and web pages. It asks the format, how (a file per note, one book, one zip) and where (outside the app, a library folder, beside the originals), each only when there is a choice.
+  - Notes become HTML, PDF, EPUB or Markdown; a book becomes notes; a web page becomes a note, an EPUB or a PDF.
+  - It is in the note's, row's, tab's and search hit's menus, the marked rows, the palette, Settings and the reader's sheet.
+  - One progress with **Stop**; a file that fails does not stop the others, the report says which and why, and **Retry** runs those alone. Originals stay and nothing is overwritten.
+  - On a phone, long press then **Select** marks several files; on a desktop, optional checkboxes at the end of the rows (**Settings → Appearance**, off by default) join the Ctrl and Shift marks.
+- **Readers** (#1472, #1473, #1474, #1498, #1481, #1554):
+  - find in a PDF, with the hits painted, and in an EPUB, searching the whole book with next, previous and a list grouped by chapter; a PDF's outline as a sheet and a page grid shared with comics;
+  - how far through a file you are: a ring on its row in the tree, a check once finished, and **Continue reading** on Home;
+  - a file's highlights gathered by chapter or page, to copy or to keep in its companion note;
+  - **Page width** in the comics' look sheet — *Automatic*, *Custom* (400 to 1600 px) or *Whole window*, for one comic or all — which `Ctrl` and the wheel set too;
+  - a long EPUB reopens fast, as its converted copy is kept on the device.
+- **Pictures, audio and speech** (#1475, #1476, #1477, #1478, #1479, #1480):
+  - rotate and crop a picture, saved as a copy or in place of the original, which goes to the trash;
+  - OCR of an area of a picture, a PDF page or a comic page, offering the engine or language download when missing;
+  - a transcript with a `[m:ss]` stamp on each paragraph, where a tap on a line seeks, and **Save the transcript as a note**;
+  - a waveform to seek by, a playback speed, and trimming of WAV clips as a copy or in place;
+  - read a book aloud on iOS, macOS, Windows and Linux, and read a note aloud from the ⋮ menu and the palette, in the language of its `lang:` property.
+- **Editor** (#1464, #1466, #1468, #1469, #1470, #1471):
+  - find and replace across line breaks, with `\n` in regular expression mode (Ctrl+Enter types a break in the fields);
+  - **Insert template** into the open note, from the palette and the Insert menu, with `{{title}}`, `{{folder}}`, `{{selection}}` and the caret at `{{cursor}}`;
+  - a **Markdown check** pane listing what tidy would change, with **Fix** and **Fix all**;
+  - smart typography, a library setting off by default: quotes by language, `–`, `—` and `…`, never in code, maths, properties, links or HTML;
+  - `lang:` picks the spelling dictionary of one note, with a **Language of this note** menu in the spelling pane (on Android the keyboard does the spelling);
+  - a `goal:` property shows progress toward a word goal beside the word count.
+- **Tags, links and history** (#1459, #1460, #1461, #1463, #1467):
+  - rename or merge a tag across the library, from a tag's menu, the pencil beside an open tag, or the palette;
+  - a renamed heading offers **Update links**, rewriting the links that point at it, when you close or leave the note;
+  - **Unlinked mentions** under *Links to this note*, each with **Link it**;
+  - library replace in *Contains* mode and with a regular expression, with a preview;
+  - **Keep this version…** pins a version under a name so history never drops it, and any two versions can be compared.
+- **Tree, tabs and trash** (#1449, #1450, #1451, #1452, #1453, #1454, #1455, #1456, #1458):
+  - **Show in file manager** and **Open in default app** on folders, on the desktops;
+  - **Copy path** and **Copy as wikilink** on a tree row, a tab and a search hit, which gain move, delete, duplicate, pin, reveal and open with, as marked rows gain **Export**, **Pin** and **Duplicate**;
+  - **Reopen closed tab** (`Ctrl/Cmd+Shift+T`) brings back one of the last 20 closed tabs at its caret and scroll, and **Reveal in tree** is `Ctrl/Cmd+Shift+R`;
+  - in the trash, several rows can be marked and restored or deleted together, with a name filter;
+  - the right dock's panes are switched from a vertical rail of icons on its edge.
+- **Kanban** (#1489): card limits (the count turns red, a move is never refused) and collapsed columns in the board note's properties; a board over a tag query (`query: #tag`), columns by a property, where moving a card rewrites that property in its note.
+- **Flashcards** (#1483, #1484, #1485): statistics (streak, share remembered, due and reviewed per day); suspend, bury and leeches (a card that lapses 8 times, with an optional *Suspend leeches*); cards made from a book's highlights, one deck per book, from the highlight menu and the palette.
+- **Journal and calendar** (#1486, #1491, #1551): a streak, *On this day* and a weekly review; `.ics` import and export in **Settings → Maintenance**; **Settings → Journal → Calendar → Open entries in a new tab** opens a calendar's entry in a tab of its own (off by default; a phone has no tabs).
+- **Reminders and widgets** (#1487, #1488, #1490, #1495, #1496): reminders are topped up in the background on Android and iOS, so they keep coming without opening the app; the Todos widget can be filtered by project, context or tag, and a placed widget on Android is reconfigured in place; Todos, Note and Study widgets on iOS and macOS, and **Share to Niman** on iOS (both untried on a device; Mac widgets may not appear on an ad hoc signed build).
+- **Sync** (#1493): a second backend, **Local folder** — a folder on this device, picked in **Settings → Sync** beside WebDAV.
+
+### Changed
+- **Books**: the Shelf of earlier builds is now the Books place, and a tap on a book in the grid opens its page rather than the reader (the Reading row still opens the reader at once).
+- **Reader panels** (#1553, #1562): a book's contents are a panel beside the text instead of a menu over it, and so are a PDF's and a comic's pages. The panel marks where you are, filters by title and says where each entry begins; with the room missing, a mouse has it over the text and a phone has a sheet. While it is beside the text the notes' side panel gives way to it and comes back as it was left.
+- **Comic reader**: a comic opened from outside a library or read from a catalog opens in a 700 px column instead of filling the window (#1554).
+- **Tree**: the tree's footer is gone; its sort and List | Grid choice are in the column's header, and New, the sync and the trash are on the rail (#1563).
+- **Shortcuts**: Typewriter mode moves to `Ctrl/Cmd+Shift+Y` to leave `Ctrl/Cmd+Shift+T` to Reopen closed tab; a key you rebound keeps winning (#1452).
+- **Toasts**: on the desktops a message is 520 px wide, kept inside the window, so an export's *Show in file manager* no longer wraps on five lines (#1501).
+- **Diagrams**: flowchart subgraph boxes grow until their titles fit, and edge labels find a place clear of the nodes (#1482).
+- **Sync**: a full sync skips the remote folders that did not change, and on Linux the notes are written out when the session ends or the app is told to quit (#1492, #1494).
+
+### Fixed
+- **Library**: closing a library while it was being indexed could leave its index file open (the *file in use* error and the `library.db-journal` left behind on Windows); a close now waits for the indexing to stop (#1544).
+- **Reading**: scrolling back in a book just opened no longer makes the page jump, in the read view and the editor alike (#1561); after a page further, the place kept is the one on screen, and after a jump to a chapter the progress line names that chapter (#1553, #1561).
+- **Live view**: text in a table no longer runs over the next column (#1562); a paragraph, code, quote, table or HTML block inside a list item after a blank line stands on the item's column as in the read view, a `1. 1. 1.` list counts on past an item's own content, and inline code is monospace (#1497).
+- **Search**: a result's passages hang under its title in a group with a rule at its left, instead of running into the next result's title (#1564).
+- **Interface**: the chosen chip or segment, as the format in *Convert*, can be seen in a dialog in every theme (#1562).
+- **Readers**: `Ctrl+F` in a book or a PDF puts the keyboard in the find field, and pressing it again selects the text; moving an open file with the contents panel showing no longer errors (#1562).
+- **EPUB editor**: its bar fits at 360 px with large text (#1562).
+- **Comic reader**: closing a comic with a page still loading no longer reports an error, and a page no longer goes blank while it is decoded at another size (#1530, #1554).
+- **Sync settings**: on a phone the keyboard no longer hides the result of **Test connection** (#1530).
+
 ## [0.4.3] - 2026-12-10
 
 The clock and the battery in the status bar's band.
