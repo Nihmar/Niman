@@ -14,6 +14,8 @@ import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/shelf/grid/shelf_read_state.dart';
+import 'package:niman/src/sync/sync_engine.dart';
+import 'package:niman/src/sync/sync_status.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/column_row.dart';
 import 'package:niman/src/ui/hidden_slot.dart';
@@ -37,6 +39,7 @@ import 'package:niman/src/ui/tree.dart';
 import 'package:niman/src/ui/window_controller.dart';
 
 import '../fakes/fake_library_session.dart';
+import '../fakes/fake_sync_service.dart';
 import '../fakes/fake_todo_source.dart';
 import '../fakes/fake_window_controller.dart';
 import '../fakes/shell_harness.dart';
@@ -537,6 +540,23 @@ void main() {
         AppLanguages.choice = AppLanguage.italian;
         await settle(tester);
         expect(rebuilt(tester, built), places.keys.toSet());
+      }, variant: desktopDensity);
+
+      testWidgets('a sync wired after the notes column was made gets its '
+          'strip at the foot', (tester) async {
+        await pumpWide(tester);
+        expect(find.byKey(const Key('sync-progress-strip')), findsNothing);
+        controller.syncService = FakeSyncService()
+          ..status = SyncStatus(
+            destination: FakeSyncService.destination(),
+            running: true,
+            stage: SyncStage.applying,
+            done: 1,
+            total: 4,
+          );
+        await tester.tap(noteRow('beta.md'));
+        await settle(tester);
+        expect(find.byKey(const Key('sync-progress-strip')), findsOne);
       }, variant: desktopDensity);
 
       testWidgets('a setting the Todo page draws from builds it, and not '

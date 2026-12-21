@@ -387,31 +387,38 @@ final class ShellWideBody {
 
   /// The notes' column: its header with the view and the sort, the tree or
   /// the grid, and the lines at its foot.
-  Widget _notesColumn(
-    LibrarySession controller,
-    double headerHeight,
-  ) => _kept.keep(
-    PlaceColumn.notes,
-    (controller, headerHeight, inputs(PlaceColumn.notes), files.treeActive()),
-    () => TreeColumn(
-      selection: files.selecting,
-      headerHeight: headerHeight,
-      header: ColumnHeader(
-        name: 'tree',
-        title: AppStrings.tabFiles,
-        height: headerHeight,
-        tools: treeTools(),
-      ),
-      pane: files.pane(controller),
-      foot: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          IndexingFooterLine(controller: controller),
-          if (controller.sync case final sync?) SyncProgressStrip(sync: sync),
-        ],
-      ),
-    ),
-  );
+  Widget _notesColumn(LibrarySession controller, double headerHeight) =>
+      _kept.keep(
+        PlaceColumn.notes,
+        // The sync is read once, for the strip at the foot: a library whose
+        // sync is wired after the column was made still gets it.
+        (
+          controller,
+          headerHeight,
+          inputs(PlaceColumn.notes),
+          files.treeActive(),
+          controller.sync,
+        ),
+        () => TreeColumn(
+          selection: files.selecting,
+          headerHeight: headerHeight,
+          header: ColumnHeader(
+            name: 'tree',
+            title: AppStrings.tabFiles,
+            height: headerHeight,
+            tools: treeTools(),
+          ),
+          pane: files.pane(controller),
+          foot: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              IndexingFooterLine(controller: controller),
+              if (controller.sync case final sync?)
+                SyncProgressStrip(sync: sync),
+            ],
+          ),
+        ),
+      );
 
   /// The left island: the column of the place on screen, the others kept
   /// mounted behind it. Keyed, so it keeps its state where it moves (#1266).
