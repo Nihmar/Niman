@@ -430,13 +430,13 @@ published at startup; on iOS they are the icon's quick actions):
 - **Today's journal entry** — opens today's [journal](journal.md) entry,
   made first when there is none
 - **New todo** — opens the Todo tab's add-task dialog
-- **New note** — the Notes FAB's "New note" flow
-- **New list** — the Notes FAB's "New list note" flow (desktop tray
+- **New note** — the **New** sheet's *Note* flow
+- **New list** — the **New** sheet's *List* flow (desktop tray
   and Linux launcher; Android launchers and iOS show the first four)
-- **New voice note** — the Notes FAB's "New voice note" flow (likewise)
+- **New voice note** — the **New** sheet's *Voice note* flow (likewise)
 
 Each shortcut runs the same flow as its in-app button, so the two can
-never drift. Only the folder differs: the FAB makes its note in the
+never drift. Only the folder differs: the sheet makes its note in the
 library root, a shortcut where the library's setting for
 [new notes](organization.md#where-new-notes-and-folders-go) puts it.
 

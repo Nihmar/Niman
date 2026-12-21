@@ -18,6 +18,7 @@ import 'package:niman/src/ui/window_controller.dart';
 import '../fakes/fake_library_session.dart';
 import '../fakes/fake_todo_source.dart';
 import '../fakes/fake_window_controller.dart';
+import '../fakes/phone_nav.dart';
 import '../fakes/shell_harness.dart';
 
 const _desktop = Size(1400, 900);
@@ -222,8 +223,7 @@ void main() {
       session.searchHits = const [
         SearchHit(noteId: 0, path: 'alpha.md', title: 'alpha', snippet: 'a'),
       ];
-      await tester.tap(key('tab-search'));
-      await settle(tester);
+      await openPlace(tester, 'search');
       await tester.enterText(key('search-query'), 'al');
       await settle(tester);
       await tester.longPress(key('search-hit-alpha.md'));

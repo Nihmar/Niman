@@ -2500,6 +2500,13 @@ final class AppStrings {
   static String get navigationIntro => _s.navigationIntro;
   static String get navigationScopeLibrary => _s.navigationScopeLibrary;
   static String get navigationScopeDevice => _s.navigationScopeDevice;
+  static String get tabMore => _s.tabMore;
+  static String get navigationPhoneBar => _s.navigationPhoneBar;
+  static String get navigationPhoneBarHint => _s.navigationPhoneBarHint;
+  static String backToPlace(String place) => _s.backToPlace(place);
+  static String get morePlaces => _s.morePlaces;
+  static String get moreImportConvert => _s.moreImportConvert;
+  static String moreSyncConflicts(int count) => _s.moreSyncConflicts(count);
   static String get navigationAlwaysShown => _s.navigationAlwaysShown;
   static String get featuresTitle => _s.featuresTitle;
   static String get featureOffInFeatures => _s.featureOffInFeatures;

@@ -16,6 +16,7 @@ import '../fakes/fake_calendar_source.dart';
 import '../fakes/fake_library_session.dart';
 import '../fakes/fake_reminder_service.dart';
 import '../fakes/fake_todo_source.dart';
+import '../fakes/phone_nav.dart';
 import '../fakes/shell_harness.dart';
 
 void main() {
@@ -139,8 +140,7 @@ void main() {
     await pumpShell(tester, const Size(390, 844));
     reminders.tap(todoReminderPayload);
     await settle(tester);
-    await tester.tap(find.byKey(const Key('todo-help')));
-    await settle(tester);
+    await todoMenuItem(tester, 'help');
     expect(find.text('The todo.txt format'), findsOne);
   });
 

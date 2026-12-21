@@ -7,7 +7,6 @@ import 'package:niman/src/core/settings/navigation_layout.dart';
 import 'package:niman/src/ui/full_screen.dart';
 import 'package:niman/src/ui/kinds/flashcards/review_tab.dart';
 import 'package:niman/src/ui/shell_compare_tab.dart';
-import 'package:niman/src/ui/shell_fab.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/shell_navigation_state.dart';
 import 'package:niman/src/ui/shell_note_fade.dart';
@@ -30,7 +29,6 @@ final class ShellTabSwitch {
     required this.reviewTab,
     required this.compare,
     required this.noteFade,
-    required this.fab,
     required this.fullScreen,
     required this.shellFocus,
     required this.wide,
@@ -57,9 +55,6 @@ final class ShellTabSwitch {
 
   /// The phone's note fading in over the tabs.
   final ShellNoteFade noteFade;
-
-  /// The phone's new-item button, whose open menu takes a rebuild to close.
-  final ShellFab fab;
 
   /// A book read in full screen (#621): Back steps out of it first.
   final ValueNotifier<BookScreen?> fullScreen;
@@ -285,15 +280,14 @@ final class ShellTabSwitch {
     // bindings (T-PP-10).
     shellFocus.requestFocus();
     // #46 fast path: on the phone, a plain switch (no fullscreen note in the
-    // way, the FAB menu closed, the target already mounted) changes nothing
-    // the kept-alive bodies read, so it only moves the visible-tab notifier
-    // the chrome and the body stack listen to. The bodies keep their
-    // instances and Element.update skips their subtrees, instead of a
-    // shell-wide rebuild re-running every mounted body's build (12-24 ms of
-    // `build` per switch in the device log). A fullscreen note to close, a
-    // first mount, or the open FAB all still fall to the full setState.
-    // A hidden tab on either side of the switch changes the back key's
-    // meaning (#536), which only a rebuild hands the layout.
+    // way, the target already mounted) changes nothing the kept-alive bodies
+    // read, so it only moves the visible-tab notifier the chrome and the body
+    // stack listen to. The bodies keep their instances and Element.update
+    // skips their subtrees, instead of a shell-wide rebuild re-running every
+    // mounted body's build (12-24 ms of `build` per switch in the device
+    // log). A fullscreen note to close or a first mount still falls to the
+    // full setState. A page on either side of the switch is no exception: the
+    // layout asks the phone's navigation which one is on screen.
     final narrow = !wide();
     // A wide window whose place is mounted already moves only the place:
     // what shows or hides listens to it, and nothing is built again.
@@ -311,19 +305,13 @@ final class ShellTabSwitch {
         nav.pin(tab, workspace.value.focused);
         noteFade.closed();
       });
-    } else if (narrow &&
-        selection.treeVisible &&
-        !fab.expanded &&
-        nav.visited.contains(tab) &&
-        nav.shown(nav.tab) &&
-        nav.shown(tab)) {
+    } else if (narrow && selection.treeVisible && nav.visited.contains(tab)) {
       noteFade.closed();
       nav.tab = tab;
     } else {
       update(() {
         nav.visit(tab);
         selection.showTree();
-        fab.collapse();
         // A sidebar view has no island of its own: picking Search shows
         // the sidebar island it lives in (#712).
         if (!narrow && (tab == ShellTab.search || tab == ShellTab.study)) {

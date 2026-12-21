@@ -55,7 +55,6 @@ import 'package:niman/src/ui/shell_compare_tab.dart';
 import 'package:niman/src/ui/shell_convert_flows.dart';
 import 'package:niman/src/ui/shell_create_flow.dart';
 import 'package:niman/src/ui/shell_dock.dart';
-import 'package:niman/src/ui/shell_fab.dart';
 import 'package:niman/src/ui/shell_features_intro.dart';
 import 'package:niman/src/ui/shell_files_pane.dart';
 import 'package:niman/src/ui/shell_guard.dart';
@@ -310,7 +309,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     reviewTab: _reviewTab,
     compare: _compare,
     noteFade: _noteFade,
-    fab: _fab,
     fullScreen: _immersive.fullScreen,
     shellFocus: _shellFocus,
     wide: () => _wide,
@@ -895,7 +893,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     workspace: _workspace,
     settings: _settings,
     tasks: _tasks,
-    fab: _fab,
     files: _files,
     quickNote: _quickNote,
     newItemRule: _newItemRule,
@@ -1356,7 +1353,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     _tasks.todo.removeListener(_homeWidgets.pushTodos);
     _tasks.dispose();
     _personalDictionary.dispose();
-    _fab.dispose();
     _shellFocus.dispose();
     _nav.dispose();
     _settings.dispose();
@@ -1531,8 +1527,8 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       destinations: _nav.destinations,
       railPlace: _nav.railPlace,
       onDestinationSelected: _wideLayout.destinationSelected,
-      hiddenTab: !_nav.shown(_tab),
-      onLeaveHiddenTab: _tabs.leaveHiddenTab,
+      phone: _phoneChrome.phone,
+      bottom: _phoneChrome.bottom(controller),
       // Back walks up one folder before it leaves the Files tab, while the
       // grid is inside one (#727).
       backStepAvailable:
@@ -1601,20 +1597,16 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   /// bar, the bodies' stack (issue #100 moved it into [ShellPhoneChrome]).
   late final ShellPhoneChrome _phoneChrome = ShellPhoneChrome(
     nav: _nav,
-    onDestinationSelected: _tabs.destinationSelected,
-    onLeaveHiddenTab: _tabs.leaveHiddenTab,
-    fab: _fab,
+    selection: _selection,
+    tabs: _tabs,
+    bodies: _bodies,
     menus: _treeMenus,
-    addTodo: _tasks.add,
-    todo: _tasks.todo,
-    todoView: _tasks.view,
+    tasks: _tasks,
     palette: _palette,
-    journalUi: _journalUi,
     syncActions: _syncActions,
     selecting: _selecting,
     workspace: _workspace,
-    openNotesButton: _openNotes.button,
-    sortToggle: _bodies.sortToggle,
+    openNotes: _openNotes,
     features: () => _features,
     ocrQueue: widget.ocrQueue,
   );
@@ -1680,14 +1672,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       EditorOnlyDocument(path),
     );
   }
-
-  /// The phone's expandable "+" and the scrim its menu draws (T-UI-05):
-  /// the shell rebuilds as it opens and closes, for the FAB slot and the
-  /// body under the scrim are both the shell's.
-  late final ShellFab _fab = ShellFab(
-    listFolder: () async =>
-        await widget.controller.ops?.listNoteFolder ?? defaultListFolder,
-  )..addListener(_rebuild);
 
   /// The journal's calendar, strip and recent entries (#7).
   late final ShellJournalUi _journalUi = ShellJournalUi(

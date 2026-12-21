@@ -5110,6 +5110,22 @@ final class RomanianStrings extends Strings {
   String get navigationScopeDevice => 'Doar pe acest dispozitiv';
 
   @override
+  String get tabMore => 'Mai mult';
+  @override
+  String get navigationPhoneBar => 'Bara telefonului';
+  @override
+  String get navigationPhoneBarHint =>
+      'În bară rămân până la patru locuri, celelalte sunt la „Mai mult”.';
+  @override
+  String backToPlace(String place) => 'înapoi la $place';
+  @override
+  String get morePlaces => 'Locuri';
+  @override
+  String get moreImportConvert => 'Importă și convertește';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 conflict' : '$count conflicte';
+  @override
   String get navigationAlwaysShown => 'Mereu vizibil';
   @override
   String get featuresTitle => 'Funcții';

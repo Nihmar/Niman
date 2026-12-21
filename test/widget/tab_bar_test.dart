@@ -1,4 +1,4 @@
-// T-UI-02 AC: the phone/narrow layout shows the 5-tab bottom NavigationBar;
+// T-UI-02 AC: the phone/narrow layout shows the bottom bar of four places and More;
 // switching tabs preserves the library state (expanded folders, selected
 // note); the wide layout shows the same 5 tabs in a fixed left
 // NavigationRail (T-PP-14, covered in shell_rail_test.dart).
@@ -13,14 +13,15 @@ import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/reminders.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/note_view.dart';
+import 'package:niman/src/ui/phone/phone_bar_view.dart';
 import 'package:niman/src/ui/settings_folders_paths.dart';
-import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tree.dart';
 
 import '../fakes/fake_library_session.dart';
 import '../fakes/fake_reminder_service.dart';
 import '../fakes/fake_todo_source.dart';
+import '../fakes/phone_nav.dart';
 import '../fakes/shell_harness.dart';
 
 void main() {
@@ -74,21 +75,21 @@ void main() {
     await tester.tap(find.byTooltip('Back'));
     await settle(tester);
 
-    // The bottom navigation bar is there with every destination.
-    expect(find.byType(NavigationBar), findsOne);
-    for (final destination in shellDestinations()) {
-      expect(
-        find.descendant(
-          of: find.byType(NavigationBar),
-          matching: find.text(destination.label),
-        ),
-        findsOne,
-        reason: destination.name,
-      );
+    // The bar holds the first four places, and More.
+    expect(find.byType(PhoneBarView), findsOne);
+    for (final name in ['home', 'files', 'todo', 'journal', 'more']) {
+      expect(find.byKey(Key('tab-$name')), findsOne, reason: name);
     }
+    // The other places are under More, and Settings at its foot.
+    await tester.tap(find.byKey(const Key('tab-more')));
+    await settle(tester);
+    for (final name in ['shelf', 'study']) {
+      expect(find.byKey(Key('more-place-$name')), findsOne, reason: name);
+    }
+    expect(find.byKey(const Key('more-settings')), findsOne);
 
     // Go to the Settings tab and back: the tree keeps its expansion.
-    await tester.tap(find.byKey(const Key('tab-settings')));
+    await openPlace(tester, 'settings');
     await settle(tester);
     // The first section heading: what the settings list opens on.
     expect(find.text(AppStrings.settingsSectionAppearance), findsOne);
@@ -148,12 +149,8 @@ void main() {
     await tester.pump();
     await openLibrary(tester, filePicker);
 
-    await tester.tap(
-      find.descendant(
-        of: find.byType(NavigationBar),
-        matching: find.text('Quick note'),
-      ),
-    );
+    await quickNoteInBar(tester, controller);
+    await openPlace(tester, 'quicknote');
     await settle(tester);
 
     // No note is opened or created on entering the tab.
@@ -187,7 +184,7 @@ void main() {
     // Back returns to the Files tab (arrow behaves like any note-open).
     await tester.tap(find.byTooltip('Back'));
     await settle(tester);
-    expect(find.byType(NavigationBar), findsOne);
+    expect(find.byType(PhoneBarView), findsOne);
     expect(noteRow('Scratch pad.md'), findsOne);
   });
 
@@ -203,12 +200,8 @@ void main() {
     await controller.createNote(parentPath: '', name: 'Other');
     await settle(tester);
 
-    await tester.tap(
-      find.descendant(
-        of: find.byType(NavigationBar),
-        matching: find.text('Quick note'),
-      ),
-    );
+    await quickNoteInBar(tester, controller);
+    await openPlace(tester, 'quicknote');
     await settle(tester);
     await tester.tap(find.byKey(const Key('quick-note-choose')));
     await settle(tester);
@@ -244,12 +237,8 @@ void main() {
     await controller.ops!.setQuickNotePath(path: 'Scratch.md');
     await settle(tester);
 
-    await tester.tap(
-      find.descendant(
-        of: find.byType(NavigationBar),
-        matching: find.text('Quick note'),
-      ),
-    );
+    await quickNoteInBar(tester, controller);
+    await openPlace(tester, 'quicknote');
     // Mid-fade: the shell is still painted under the note.
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
@@ -274,12 +263,8 @@ void main() {
     await controller.delete('Scratch.md');
     await settle(tester);
 
-    await tester.tap(
-      find.descendant(
-        of: find.byType(NavigationBar),
-        matching: find.text('Quick note'),
-      ),
-    );
+    await quickNoteInBar(tester, controller);
+    await openPlace(tester, 'quicknote');
     await settle(tester);
 
     expect(find.byKey(const Key('quick-note-choose')), findsOneWidget);
@@ -296,7 +281,7 @@ void main() {
     expect(find.widgetWithText(AppBar, AppStrings.tabFiles), findsOne);
     expect(find.widgetWithText(AppBar, AppStrings.appTitle), findsNothing);
 
-    await tester.tap(find.byKey(const Key('tab-settings')));
+    await openPlace(tester, 'settings');
     await settle(tester);
     expect(find.widgetWithText(AppBar, AppStrings.tabSettings), findsOne);
   });
@@ -314,7 +299,7 @@ void main() {
 
     // Choose "Scratch.md" in Settings: the tile shows it after the pick.
     // The row sits in the pushed Folders area (issue #104).
-    await tester.tap(find.byKey(const Key('tab-settings')));
+    await openPlace(tester, 'settings');
     await settle(tester);
     // The areas list is longer than the window; the row is built as it
     // scrolls in.
@@ -367,12 +352,8 @@ void main() {
 
     // The bottom-nav tile now opens the chosen note directly (no detour
     // through the tab body).
-    await tester.tap(
-      find.descendant(
-        of: find.byType(NavigationBar),
-        matching: find.text('Quick note'),
-      ),
-    );
+    await quickNoteInBar(tester, controller);
+    await openPlace(tester, 'quicknote');
     await settle(tester);
     expect(find.byType(NoteView), findsOneWidget);
     expect(find.text('Scratch.md'), findsOneWidget); // app bar title.
@@ -381,7 +362,7 @@ void main() {
     // from — not back to a Quick note tab (there is none).
     await tester.tap(find.byTooltip('Back'));
     await settle(tester);
-    expect(find.byType(NavigationBar), findsOne);
+    expect(find.byType(PhoneBarView), findsOne);
     expect(find.byType(NoteTree), findsNothing);
   });
 
@@ -509,13 +490,7 @@ void main() {
     await tester.pump();
     await openLibrary(tester, filePicker);
 
-    await tester.tap(
-      find.descendant(
-        of: find.byType(NavigationBar),
-        matching: find.text('Search'),
-      ),
-    );
-    await settle(tester);
+    await openPlace(tester, 'search');
     expect(find.byKey(const Key('search-query')), findsOne);
     expect(find.textContaining('Type to search the library'), findsOne);
 
@@ -591,14 +566,15 @@ void main() {
     await openLibrary(tester, filePicker);
     await tester.tap(
       find.descendant(
-        of: find.byType(NavigationBar),
+        of: find.byType(PhoneBarView),
         matching: find.text('Todo'),
       ),
     );
     await settle(tester);
     expect(find.text('No open tasks yet'), findsOne);
 
-    await tester.tap(find.byKey(const Key('todo-add')));
+    // The `+` is the same on Todo; held, it adds a task.
+    await tester.longPress(find.byKey(const Key('new-note-fab')));
     await settle(tester);
     await tester.enterText(
       find.byKey(const Key('todo-dialog-field')),
@@ -620,9 +596,7 @@ void main() {
   // corner, so scaling one out and the next one in read as a flicker on a
   // button that never moved. Scaffold decides by comparing the FAB's key,
   // so one shared key is what keeps the slot still.
-  testWidgets('the Files and Todo FABs share one Scaffold slot', (
-    tester,
-  ) async {
+  testWidgets('the places share one + in one Scaffold slot', (tester) async {
     setSurfaceSize(tester, const Size(390, 844));
     await tester.pumpWidget(buildApp());
     await tester.pump();
@@ -644,14 +618,12 @@ void main() {
     await tester.tap(find.byIcon(Icons.check_box_outlined));
     await settle(tester);
 
-    // Same slot key, different button inside it.
+    // Same slot key, the same button inside it.
     expect(fabSlotKey(), onFiles);
-    expect(find.byKey(const Key('todo-add')), findsOne);
-    expect(find.byKey(const Key('new-note-fab')), findsNothing);
+    expect(find.byKey(const Key('new-note-fab')), findsOne);
 
-    // Search has no FAB at all, and there the slot really does empty.
-    await tester.tap(find.byIcon(Icons.search));
-    await settle(tester);
+    // Search is a page and has no `+` at all: the slot really does empty.
+    await openPlace(tester, 'search');
     expect(fabSlotKey(), isNull);
   });
 
@@ -661,7 +633,7 @@ void main() {
     await openLibrary(tester, filePicker);
 
     // No bottom navigation on the wide split layout.
-    expect(find.byType(NavigationBar), findsNothing);
+    expect(find.byType(PhoneBarView), findsNothing);
     // An empty pane offers the ways in (#1134).
     expect(find.byKey(const Key('launcher-new-note')), findsOne);
   });

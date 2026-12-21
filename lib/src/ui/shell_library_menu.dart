@@ -87,6 +87,14 @@ final class ShellLibraryMenu {
     );
   }
 
+  /// The import and the conversions the library offers, in the order the
+  /// rows have them: the rail's menu and the phone's More page both show them.
+  List<LibraryMenuAction> offered(Map<AppCommand, VoidCallback> available) => [
+    LibraryMenuAction.importFolder,
+    for (final (command, action) in _converts)
+      if (available.containsKey(command)) action,
+  ];
+
   /// The conversions the menu offers, in the order the rows have them.
   static const List<(AppCommand, LibraryMenuAction)> _converts = [
     (AppCommand.convertEpub, LibraryMenuAction.convertBook),
@@ -113,17 +121,17 @@ final class ShellLibraryMenu {
           root: root,
           sync: controller.sync,
           known: known,
-          offered: [
-            LibraryMenuAction.importFolder,
-            for (final (command, action) in _converts)
-              if (available.containsKey(command)) action,
-          ],
+          offered: offered(available),
         ),
       ],
     );
     if (choice == null || !mounted()) return;
     await _run(choice, available, anchor);
   }
+
+  /// Carries out a row chosen from a part of the menu drawn elsewhere: the
+  /// phone's More page.
+  Future<void> run(LibraryMenuChoice choice) => _run(choice, commands(), null);
 
   Future<void> _run(
     LibraryMenuChoice choice,

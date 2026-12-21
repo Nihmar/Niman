@@ -576,6 +576,55 @@ Still missing on iOS:
 
 - a release: TestFlight first, then the App Store.
 
+## The phone's bar
+
+A phone has one screen at a time and a bar along its foot with **four
+places and More**: by default Home, Notes, Todo and the Journal. The four
+are the library's to choose — [Settings → Navigation → Phone
+bar](settings.md#navigation) puts each place in the bar or out of it, four at
+most, in the order of the list above it — and More is always the last.
+
+- **More** is a page of its own. Under *Places* it lists the places the bar
+  does not hold — Books and Study by default, with how many cards are due
+  once the decks have been read. Under the library's name it has **Sync**,
+  its state at the right (a conflict in the warning colour; it opens the sync
+  panel), **Switch library**, **Import and convert** and the **Trash**; and
+  **Settings** at its foot, apart by a line. A dot on More says the sync
+  needs a look, as the corner of the rail's library item does.
+- **Books, Study, Search and Settings** are *pages*: they open with a back arrow
+  that returns to where they were opened from, and the bar stays under them —
+  with More marked for what lives in More, and the place they came from marked
+  for Search, which the magnifier on every place's bar opens.
+- **An open note keeps the bar.** It is the same bar the places have, marked
+  on the place the note came from, and the line under the note's name says
+  where Back goes (*back to Notes*; Notes shows the folder instead). Its own
+  bar has the eye, the notes' button and the ⋮, which holds the rest, a kind's
+  pencil included.
+  A press on a place goes to it, the note staying among the open notes; a
+  press on the marked one closes the note. The keyboard hides the bar and the
+  format panel takes the keyboard's place, so the editor's toolbar stands where
+  it did; a book, a PDF or a comic whose controls are hidden, full screen and
+  a slideshow cover it. Marking rows in Notes puts the selection's bar in its
+  place.
+- **Every place's app bar** has its name, then Search, the notes' button (with
+  how many are open) and the place's own control — Notes' sort, Todo's menu with
+  the filter, the sort and the help — in a slot of its own, so that none of them
+  moves from one place to the next.
+- In **landscape** the bar is lower (48), with each name beside its icon, and
+  the app bars are as low.
+- **One +** stands in the same corner of Home, Notes, Todo and the Journal, and
+  nowhere else — not on a page, on More or under a note. It opens **New**, a
+  bottom sheet: six tiles (*Note*, *From template*, *Task*, *Event*, *Today's
+  entry*, *Quick note*), then smaller rows in two columns (*List*, *Voice note*,
+  *Board*, *Flashcards*, *Slides*, *Web page*, *Folder*). What a feature that
+  is off makes is left out and the rest close up. Held, the **+** makes the
+  place's own thing at once: a note in Notes and Home, a task in Todo, an event
+  in the Journal. A note, a folder and the kinds go in the library root, as the
+  Notes view's **New** does.
+- The **quick note** is not in the bar unless it is put there; it opens as a
+  page from **New** ([the quick note](organization.md#folders-quick-note-list-notes-voice-notes)),
+  the launcher shortcut, the widget and the command, and Back leaves it.
+
 ## Home
 
 On Linux, Windows and an Android tablet the [Home](home.md) is a grid
@@ -651,9 +700,9 @@ any display scale.
 
 On Android the layout follows what the device is, not how wide it is
 turned (#849). A window whose **shortest side is under 600 dp** is a
-phone, and has the phone's layout on both orientations: the bottom bar,
-one destination on screen at a time, a note as a page whose Back closes
-it, and Settings as a tab. Turned to landscape it is that same layout
+phone, and has the phone's layout on both orientations: the bottom bar
+([above](#the-phones-bar)), one destination on screen at a time, a note as
+a page whose Back closes it, and Settings as a page under More. Turned to landscape it is that same layout
 with more width for the note — there is no third layout, and turning the
 phone keeps the open note, its undo, the find bar and the search where
 they are. A window whose shortest side is 600 dp or more — a tablet, a

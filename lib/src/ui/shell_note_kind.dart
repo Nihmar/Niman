@@ -109,14 +109,6 @@ final class ShellNoteKind {
     required VoidCallback onEditRaw,
   }) {
     if (gui == null) return const [];
-    final icon = switch (type) {
-      'audio' => Icons.mic_outlined,
-      'slides' => Icons.slideshow_outlined,
-      'flashcard' => Icons.style_outlined,
-      'kanban' => Icons.view_kanban_outlined,
-      'shopping-list' => Icons.shopping_cart_outlined,
-      _ => Icons.checklist,
-    };
     return [
       // The phone presents from the button under its slides, or by
       // turning: its bar keeps to the pencil and the ⋮.
@@ -133,26 +125,41 @@ final class ShellNoteKind {
           icon: const Icon(Icons.present_to_all_outlined),
           onPressed: onPresent,
         ),
-      if (raw)
+      if (toggle case final toggle?)
         IconButton(
-          key: const Key('kind-show-list'),
-          tooltip: switch (type) {
-            'audio' => AppStrings.showAudioTooltip,
-            'slides' => AppStrings.showSlidesTooltip,
-            'flashcard' => AppStrings.showFlashcardsTooltip,
-            'kanban' => AppStrings.showKanbanTooltip,
-            _ => AppStrings.showListTooltip,
-          },
-          icon: Icon(icon),
-          onPressed: () => update(() => raw = false),
-        )
-      else
-        IconButton(
-          key: const Key('kind-edit-raw'),
-          tooltip: AppStrings.editRawTooltip,
-          icon: const Icon(Icons.edit_outlined),
-          onPressed: onEditRaw,
+          key: Key(raw ? 'kind-show-list' : 'kind-edit-raw'),
+          tooltip: toggle.label,
+          icon: Icon(toggle.icon),
+          onPressed: raw ? () => update(() => raw = false) : onEditRaw,
         ),
     ];
+  }
+
+  /// The kind's toggle as a name and an icon: the pencil to the raw editor,
+  /// and in raw mode the kind's own view back. Null when the open note has
+  /// no kind GUI. The phone's note bar keeps only the eye and the notes'
+  /// button, so the toggle is an entry of its ⋮ there.
+  ({IconData icon, String label})? get toggle {
+    if (gui == null) return null;
+    if (!raw) {
+      return (icon: Icons.edit_outlined, label: AppStrings.editRawTooltip);
+    }
+    return (
+      icon: switch (type) {
+        'audio' => Icons.mic_outlined,
+        'slides' => Icons.slideshow_outlined,
+        'flashcard' => Icons.style_outlined,
+        'kanban' => Icons.view_kanban_outlined,
+        'shopping-list' => Icons.shopping_cart_outlined,
+        _ => Icons.checklist,
+      },
+      label: switch (type) {
+        'audio' => AppStrings.showAudioTooltip,
+        'slides' => AppStrings.showSlidesTooltip,
+        'flashcard' => AppStrings.showFlashcardsTooltip,
+        'kanban' => AppStrings.showKanbanTooltip,
+        _ => AppStrings.showListTooltip,
+      },
+    );
   }
 }

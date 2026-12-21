@@ -5002,6 +5002,22 @@ final class HungarianStrings extends Strings {
   String get navigationScopeDevice => 'Csak ezen az eszközön';
 
   @override
+  String get tabMore => 'Továbbiak';
+  @override
+  String get navigationPhoneBar => 'Telefon sávja';
+  @override
+  String get navigationPhoneBarHint =>
+      'A sávban legfeljebb négy hely marad, a többi a Továbbiak alatt van.';
+  @override
+  String backToPlace(String place) => 'vissza: $place';
+  @override
+  String get morePlaces => 'Helyek';
+  @override
+  String get moreImportConvert => 'Importálás és átalakítás';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 ütközés' : '$count ütközés';
+  @override
   String get navigationAlwaysShown => 'Mindig látható';
   @override
   String get featuresTitle => 'Funkciók';

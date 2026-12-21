@@ -4568,6 +4568,20 @@ final class JapaneseStrings extends Strings {
   String get navigationScopeDevice => 'このデバイスのみ';
 
   @override
+  String get tabMore => 'その他';
+  @override
+  String get navigationPhoneBar => 'スマートフォンのバー';
+  @override
+  String get navigationPhoneBarHint => 'バーに置けるのは4か所までで、残りは「その他」にあります。';
+  @override
+  String backToPlace(String place) => '$placeに戻る';
+  @override
+  String get morePlaces => '場所';
+  @override
+  String get moreImportConvert => 'インポートと変換';
+  @override
+  String moreSyncConflicts(int count) => count == 1 ? '競合 1 件' : '競合 $count 件';
+  @override
   String get navigationAlwaysShown => '常に表示';
   @override
   String get featuresTitle => '機能';

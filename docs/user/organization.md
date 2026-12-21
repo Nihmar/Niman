@@ -506,7 +506,7 @@ Changing the setting moves all of them at once.
 
 What does not ask the rule, because it already says where:
 
-- The Notes view's own **New** — the Notes FAB on a phone, the rail's
+- The Notes view's own **New** — the phone's **New** sheet, the rail's
   **New** on a desktop and on a tablet: what it
   makes (a note, a folder, a voice note, slides, flashcards, a kanban
   board, a note from a template) goes in the **library root**, whatever
@@ -1856,7 +1856,10 @@ else in it that is not Markdown is kept as a file.
 ## Folders, quick note, list notes, voice notes
 
 - Notes live in plain folders inside the library.
-- **Quick note:** one tap target for scratch text. Defaults to
+- **Quick note:** one tap target for scratch text. On a phone it is not a
+  place of the bar unless you put it there ([Phone
+  bar](settings.md#navigation)): it opens from **New**, the launcher shortcut,
+  the widget and the command, as a page that Back leaves. Defaults to
   `Quick note.md` at the library root; `quickNotePath` overrides it, and
   the note its **create** button makes goes where
   [new notes go](#where-new-notes-and-folders-go). Text
@@ -1867,7 +1870,7 @@ else in it that is not Markdown is kept as a file.
   shown as a checklist: tick, nest, drag, edit, delete, add. A list note
   can be turned into a **shopping list** (a quantity per item) from its
   ⋮ menu, and back. See [list notes](lists.md).
-- **Voice notes:** made with **New voice note** in the Notes FAB, or
+- **Voice notes:** made with **Voice note** in the phone's **New** sheet, or
   **New voice note here** in a folder's right-click menu; a note with
   `type: audio` frontmatter shows a chat
   instead of the editor — vocals on the left, written notes on the

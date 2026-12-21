@@ -5082,6 +5082,22 @@ final class CroatianStrings extends Strings {
   String get navigationScopeDevice => 'Samo na ovom uređaju';
 
   @override
+  String get tabMore => 'Više';
+  @override
+  String get navigationPhoneBar => 'Traka telefona';
+  @override
+  String get navigationPhoneBarHint =>
+      'U traci je najviše četiri mjesta, ostala su pod „Više“.';
+  @override
+  String backToPlace(String place) => 'natrag na $place';
+  @override
+  String get morePlaces => 'Mjesta';
+  @override
+  String get moreImportConvert => 'Uvoz i pretvorba';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 sukob' : '$count sukoba';
+  @override
   String get navigationAlwaysShown => 'Uvijek prikazano';
   @override
   String get featuresTitle => 'Značajke';

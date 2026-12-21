@@ -8,8 +8,11 @@ import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/navigation_layout.dart';
 import 'package:niman/src/ui/app_switch.dart';
 import 'package:niman/src/ui/menu_choice_button.dart';
+import 'package:niman/src/ui/phone/phone_bar_view.dart';
 import 'package:niman/src/ui/rail/shell_rail.dart';
+import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_navigation_layout.dart';
+import 'package:niman/src/ui/settings_tab.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -27,8 +30,9 @@ void main() {
 
   Future<void> pump(
     WidgetTester tester, {
-    // Tall enough for every destination's row and the preview after them.
-    Size size = const Size(400, 1200),
+    // Tall enough for every destination's row, the phone bar's and the
+    // preview after them.
+    Size size = const Size(400, 2200),
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -39,9 +43,10 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  // The phone's preview is its bar: the places, then More.
   List<String> previewed(WidgetTester tester) => [
     for (final d
-        in tester.widget<ShellTabBar>(find.byType(ShellTabBar)).destinations)
+        in tester.widget<PhoneBarView>(find.byType(PhoneBarView)).places)
       d.name,
   ];
 
@@ -59,14 +64,7 @@ void main() {
     // What was never placed is placed now, Search and the quick note off.
     expect(saved.library?.hidden, {'todo', 'search', 'quicknote'});
     expect(saved.device, isNull);
-    expect(previewed(tester), [
-      'home',
-      'files',
-      'journal',
-      'shelf',
-      'study',
-      'settings',
-    ]);
+    expect(previewed(tester), ['home', 'files', 'journal', 'shelf']);
   });
 
   testWidgets('Search and the quick note are off, to turn on', (tester) async {
@@ -75,15 +73,12 @@ void main() {
       final row = find.byKey(Key('navigation-switch-$name'));
       expect(tester.widget<AppSwitch>(row).value, isFalse, reason: name);
     }
-    expect(previewed(tester), isNot(contains('search')));
 
     await tester.tap(find.byKey(const Key('navigation-switch-search')));
     await tester.pumpAndSettle();
 
     final saved = (await session.navigation).library!;
     expect(saved.hidden, {'quicknote'});
-    expect(previewed(tester), contains('search'));
-    expect(previewed(tester), isNot(contains('quicknote')));
   });
 
   // Derived, not listed: a destination added later (the Home, #535) must
@@ -97,6 +92,8 @@ void main() {
     for (final n in names)
       if (n == hideable.first || lockedDestinations.contains(n)) n,
   ];
+  // Settings is not a place of the bar: it holds the one place left.
+  final lastPlace = [hideable.first];
 
   testWidgets('the last destination shown besides Settings keeps its switch '
       'on (#667)', (tester) async {
@@ -122,7 +119,7 @@ void main() {
     await tester.tap(last);
     await tester.pumpAndSettle();
 
-    expect(previewed(tester), lastShown);
+    expect(previewed(tester), lastPlace);
     expect(tester.takeException(), isNull);
   });
 
@@ -173,21 +170,14 @@ void main() {
     await tester.pumpAndSettle();
     saved = await session.navigation;
     expect(saved.device, isNull);
-    expect(previewed(tester), [
-      'home',
-      'files',
-      'journal',
-      'shelf',
-      'study',
-      'settings',
-    ]);
+    expect(previewed(tester), ['home', 'files', 'journal', 'shelf']);
   });
 
   testWidgets('a wide window previews the rail beside the list', (
     tester,
   ) async {
     await pump(tester, size: const Size(1200, 800));
-    expect(find.byType(ShellTabBar), findsNothing);
+    expect(find.byType(PhoneBarView), findsNothing);
     expect(find.byType(ShellRail), findsOne);
   });
 
@@ -336,6 +326,114 @@ void main() {
             .value,
         ShellTab.files,
       );
+    });
+  });
+
+  group('Phone bar', () {
+    bool inBar(WidgetTester tester, String name) => tester
+        .widget<AppSwitch>(find.byKey(Key('phone-bar-switch-$name')))
+        .value;
+
+    Future<void> flip(WidgetTester tester, String name) async {
+      await tester.ensureVisible(find.byKey(Key('phone-bar-switch-$name')));
+      await tester.tap(find.byKey(Key('phone-bar-switch-$name')));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('lists the places and the quick note, the first four in', (
+      tester,
+    ) async {
+      await pump(tester);
+      expect(find.text(AppStrings.navigationPhoneBar), findsOne);
+      for (final name in ['home', 'files', 'todo', 'journal']) {
+        expect(inBar(tester, name), isTrue, reason: name);
+      }
+      for (final name in ['shelf', 'study', 'quicknote']) {
+        expect(inBar(tester, name), isFalse, reason: name);
+      }
+      // Search and Settings are never a place of the bar.
+      expect(find.byKey(const Key('phone-bar-switch-search')), findsNothing);
+      expect(find.byKey(const Key('phone-bar-switch-settings')), findsNothing);
+    });
+
+    testWidgets('a fifth cannot go in until one is out; it is kept by name', (
+      tester,
+    ) async {
+      await pump(tester);
+      expect(
+        tester
+            .widget<AppSwitch>(find.byKey(const Key('phone-bar-switch-study')))
+            .onChanged,
+        isNull,
+      );
+      await flip(tester, 'journal');
+      await flip(tester, 'study');
+
+      final saved = (await session.navigation).library;
+      expect(saved?.bar, ['home', 'files', 'todo', 'study']);
+      expect(previewed(tester), ['home', 'files', 'todo', 'study']);
+    });
+
+    testWidgets('the quick note goes in the bar when it is put there', (
+      tester,
+    ) async {
+      await pump(tester);
+      await flip(tester, 'todo');
+      await flip(tester, 'quicknote');
+      expect(previewed(tester), ['home', 'files', 'journal', 'quicknote']);
+    });
+
+    testWidgets('the last place in the bar keeps its switch on', (
+      tester,
+    ) async {
+      await session.setNavigation(
+        const NavigationLayout(bar: ['files']),
+        onDevice: false,
+      );
+      await pump(tester);
+      expect(
+        tester
+            .widget<AppSwitch>(find.byKey(const Key('phone-bar-switch-files')))
+            .onChanged,
+        isNull,
+      );
+    });
+
+    testWidgets('the settings search finds it', (tester) async {
+      tester.view.physicalSize = const Size(1200, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SettingsTab(controller: session)),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const Key('settings-search-field')),
+        AppStrings.navigationPhoneBar,
+      );
+      await tester.pump(const Duration(milliseconds: 250));
+      await tester.pumpAndSettle();
+      final found = find.byKey(
+        const Key('settings-search-navigation-phone-bar-setting'),
+      );
+      expect(found, findsOne);
+      await tester.tap(found);
+      await tester.pumpAndSettle();
+      expect(find.byKey(SettingsKeys.navigationPhoneBar), findsOne);
+    });
+
+    testWidgets("goes in the device copy when the layout is the device's", (
+      tester,
+    ) async {
+      await pump(tester);
+      await tester.tap(find.text(AppStrings.navigationScopeDevice));
+      await tester.pumpAndSettle();
+      await flip(tester, 'journal');
+      final saved = await session.navigation;
+      expect(saved.device?.bar, ['home', 'files', 'todo']);
+      expect(saved.library?.bar, isNull);
     });
   });
 }

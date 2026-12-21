@@ -4934,6 +4934,22 @@ final class HindiStrings extends Strings {
   String get navigationScopeDevice => 'केवल इस डिवाइस पर';
 
   @override
+  String get tabMore => 'और';
+  @override
+  String get navigationPhoneBar => 'फ़ोन बार';
+  @override
+  String get navigationPhoneBarHint =>
+      'बार में चार तक जगहें रहती हैं, बाकी ‘और’ में हैं।';
+  @override
+  String backToPlace(String place) => '$place पर वापस';
+  @override
+  String get morePlaces => 'जगहें';
+  @override
+  String get moreImportConvert => 'आयात और रूपांतरण';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 टकराव' : '$count टकराव';
+  @override
   String get navigationAlwaysShown => 'हमेशा दिखाया गया';
   @override
   String get featuresTitle => 'सुविधाएँ';

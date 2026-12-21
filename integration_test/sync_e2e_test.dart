@@ -36,6 +36,7 @@ import 'package:path/path.dart' as p;
 
 import '../test/fakes/fake_sync_secret_store.dart';
 import '../test/fakes/fake_webdav_server.dart';
+import '../test/fakes/phone_nav.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -188,7 +189,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // --- Settings → Sync → WebDAV: address, test, save, first sync ----
-    await tester.tap(find.byKey(const Key('tab-settings')));
+    await openPlace(tester, 'settings');
     await tester.pumpAndSettle();
     // Through the settings search rather than by scrolling the list:
     // the search is the app's own way in, and a list that grows does not

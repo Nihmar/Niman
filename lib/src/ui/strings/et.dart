@@ -4940,6 +4940,22 @@ final class EstonianStrings extends Strings {
   String get navigationScopeDevice => 'Ainult selles seadmes';
 
   @override
+  String get tabMore => 'Veel';
+  @override
+  String get navigationPhoneBar => 'Telefoni riba';
+  @override
+  String get navigationPhoneBarHint =>
+      'Ribal on kuni neli kohta, ülejäänud on jaotises „Veel“.';
+  @override
+  String backToPlace(String place) => 'tagasi: $place';
+  @override
+  String get morePlaces => 'Kohad';
+  @override
+  String get moreImportConvert => 'Import ja teisendus';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 konflikt' : '$count konflikti';
+  @override
   String get navigationAlwaysShown => 'Alati nähtav';
   @override
   String get featuresTitle => 'Funktsioonid';

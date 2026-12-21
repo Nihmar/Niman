@@ -3,7 +3,7 @@
 A **board** is a note whose frontmatter says `type: kanban`. The app shows
 it as columns of cards instead of a document: you move a card by dragging
 it (or from a menu), tick it, edit it and add the next one. It is still an
-ordinary `.md` file — the pencil beside the ⋮ opens the raw editor — and
+ordinary `.md` file — the pencil beside the ⋮ (on a phone, the first entry of the ⋮) opens the raw editor — and
 everything the board writes is plain Markdown, so the same file reads as
 sections and tasks in any other editor.
 
@@ -35,7 +35,7 @@ so Obsidian shows it as a plain note until that key is added there.
 Obsidian's `%% kanban:settings %%` footer is kept untouched at the end of
 the file.
 
-Create one with **New Kanban board** in the Notes FAB, the New menu of the
+Create one with **Board** in the phone's **New** sheet, the New menu of the
 tree, **New Kanban board here** on a folder, or the command palette. A new
 board has three empty columns: *To do*, *Doing* and *Done*.
 

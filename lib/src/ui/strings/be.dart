@@ -5087,6 +5087,22 @@ final class BelarusianStrings extends Strings {
   String get navigationScopeDevice => 'Толькі на гэтай прыладзе';
 
   @override
+  String get tabMore => 'Яшчэ';
+  @override
+  String get navigationPhoneBar => 'Панэль тэлефона';
+  @override
+  String get navigationPhoneBarHint =>
+      'У панэлі да чатырох месцаў, астатнія — у «Яшчэ».';
+  @override
+  String backToPlace(String place) => 'назад да $place';
+  @override
+  String get morePlaces => 'Месцы';
+  @override
+  String get moreImportConvert => 'Імпарт і пераўтварэнне';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 канфлікт' : '$count канфліктаў';
+  @override
   String get navigationAlwaysShown => 'Заўсёды паказана';
   @override
   String get featuresTitle => 'Функцыі';

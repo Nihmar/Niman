@@ -5034,6 +5034,22 @@ final class FinnishStrings extends Strings {
   String get navigationScopeDevice => 'Vain tällä laitteella';
 
   @override
+  String get tabMore => 'Lisää';
+  @override
+  String get navigationPhoneBar => 'Puhelimen palkki';
+  @override
+  String get navigationPhoneBarHint =>
+      'Palkissa on enintään neljä paikkaa, loput ovat kohdassa Lisää.';
+  @override
+  String backToPlace(String place) => 'takaisin: $place';
+  @override
+  String get morePlaces => 'Paikat';
+  @override
+  String get moreImportConvert => 'Tuo ja muunna';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 ristiriita' : '$count ristiriitaa';
+  @override
   String get navigationAlwaysShown => 'Aina näkyvissä';
   @override
   String get featuresTitle => 'Ominaisuudet';

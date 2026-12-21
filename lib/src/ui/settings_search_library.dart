@@ -126,6 +126,14 @@ List<SettingsSearchEntry> librarySearchEntries(SettingsSearchScope scope) {
       areaId: SettingsAreaId.navigation,
       open: () => pushNavigation(SettingsKeys.navigationStart),
     ),
+    SettingsSearchEntry(
+      title: AppStrings.navigationPhoneBar,
+      area: navigation,
+      rowKey: SettingsKeys.navigationPhoneBar,
+      value: scope.noValue,
+      areaId: SettingsAreaId.navigation,
+      open: () => pushNavigation(SettingsKeys.navigationPhoneBar),
+    ),
     // The switches of Features (#1109): found by their names, and opened
     // with their row flashed. The value is what the library does, so a
     // child whose parent is off reads Off.

@@ -1,6 +1,6 @@
 /// The sync controls of the shell (issue #100, split out of
-/// `shell.dart`; mockups S6–S11): the status button and the four screens
-/// behind it — run, panel, settings, conflict.
+/// `shell.dart`; mockups S6–S11): the four screens behind the library menu's
+/// Sync rows and More's — run, panel, settings, conflict.
 ///
 /// Every one of them starts the same way, by asking the session for a
 /// sync service and doing nothing without one, which is why they belong
@@ -30,19 +30,6 @@ final class ShellSyncActions {
 
   /// Opens the trash screen of the session it is handed.
   final void Function(LibrarySession controller) onShowTrash;
-
-  /// The sync icon for the tree's bar; nothing without a sync service
-  /// (the button itself hides while no destination is configured).
-  Widget button(BuildContext context, LibrarySession controller) {
-    final sync = controller.sync;
-    if (sync == null) return const SizedBox.shrink();
-    return SyncStatusButton(
-      sync: sync,
-      onSync: () => unawaited(run(context, controller)),
-      onOpenPanel: (anchor) =>
-          unawaited(openPanel(context, controller, anchor: anchor)),
-    );
-  }
 
   /// Syncs now, reporting through the shell's messenger.
   Future<void> run(BuildContext context, LibrarySession controller) async {

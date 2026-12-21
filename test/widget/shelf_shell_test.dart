@@ -19,6 +19,7 @@ import 'package:niman/src/opds/library_books.dart';
 import 'package:niman/src/shelf/grid/shelf_filter.dart';
 import 'package:niman/src/shelf/grid/shelf_read_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
+import 'package:niman/src/ui/phone/phone_bar_view.dart';
 import 'package:niman/src/ui/settings_area_features.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_header.dart';
@@ -36,6 +37,7 @@ import '../fakes/fake_opds_server.dart';
 import '../fakes/fake_todo_source.dart';
 import '../fakes/fake_window_controller.dart';
 import '../fakes/opds_samples.dart';
+import '../fakes/phone_nav.dart';
 import '../fakes/shelf_fixture.dart';
 import '../fakes/shell_harness.dart';
 import '../fakes/tablet_shell.dart';
@@ -309,19 +311,24 @@ void main() {
   });
 
   group('a phone', () {
-    testWidgets('the bar has the Shelf, and its title', (tester) async {
+    testWidgets('More has the Shelf, a page with its title', (tester) async {
       await bootPhone(tester);
-      expect(find.byKey(const Key('tab-shelf')), findsOneWidget);
+      expect(find.byKey(const Key('tab-shelf')), findsNothing);
 
-      await tester.tap(find.byKey(const Key('tab-shelf')));
+      await openPlace(tester, 'shelf');
       await settle(tester);
       expect(
         find.byKey(const PageStorageKey<String>('shelf-library-page')),
         findsOneWidget,
       );
       expect(find.byKey(const Key('shelf-column')), findsNothing);
-      // One title, the page's own: the bar is the status bar's room.
-      expect(tester.getSize(find.byType(AppBar)).height, 0);
+      // One title, the page's own: the bar holds the way back, and More
+      // stays marked under the page.
+      expect(find.byKey(const Key('hidden-tab-back')), findsOneWidget);
+      expect(
+        tester.widget<PhoneBarView>(find.byType(PhoneBarView)).moreSelected,
+        isTrue,
+      );
       expect(
         find.descendant(
           of: find.byType(ShelfHeader),
@@ -335,8 +342,12 @@ void main() {
 
   group('Back with the search of the Shelf open', () {
     Future<void> showShelf(WidgetTester tester, String destination) async {
-      await tester.tap(find.byKey(Key('$destination-shelf')));
-      await settle(tester);
+      if (destination == 'tab') {
+        await openPlace(tester, 'shelf');
+      } else {
+        await tester.tap(find.byKey(Key('$destination-shelf')));
+        await settle(tester);
+      }
       await tester.tap(find.byKey(const Key('shelf-search-open')));
       await settle(tester);
       await tester.enterText(find.byKey(const Key('shelf-search')), 'dune');
@@ -382,7 +393,7 @@ void main() {
       await settle(tester);
       // Nothing to step back from: the app is left.
       expect(await tester.binding.handlePopRoute(), isFalse);
-      await tester.tap(find.byKey(const Key('tab-shelf')));
+      await openPlace(tester, 'shelf');
       await settle(tester);
       expect(filter(tester).text, 'dune');
     }, variant: tabletPlatform);

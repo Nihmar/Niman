@@ -5055,6 +5055,22 @@ final class ItalianStrings extends Strings {
   String get navigationScopeDevice => 'Solo su questo dispositivo';
 
   @override
+  String get tabMore => 'Altro';
+  @override
+  String get navigationPhoneBar => 'Barra del telefono';
+  @override
+  String get navigationPhoneBarHint =>
+      'Fino a quattro luoghi restano nella barra, gli altri sono sotto Altro.';
+  @override
+  String backToPlace(String place) => 'torna a $place';
+  @override
+  String get morePlaces => 'Luoghi';
+  @override
+  String get moreImportConvert => 'Importa e converti';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 conflitto' : '$count conflitti';
+  @override
   String get navigationAlwaysShown => 'Sempre visibile';
   @override
   String get featuresTitle => 'Funzionalità';

@@ -131,12 +131,12 @@ Future<void> runScenario(
     print('>> big note open after ${sec(started)}s');
   }
 
-  // FAB (or the tree footer's "+ New" on wide layouts) → template.
+  // The phone's `+` (or the wide layout's rail New) → template.
   final fab = find.byKey(const Key('new-note-fab'));
   if (fab.evaluate().isNotEmpty) {
     await tester.tap(fab);
   } else {
-    await tester.tap(find.byKey(const Key('new-item-menu')));
+    await tester.tap(find.byKey(const Key('rail-new')));
   }
   await tester.pump(const Duration(milliseconds: 400));
   await tester.tap(find.byKey(const Key('new-from-template-action')));

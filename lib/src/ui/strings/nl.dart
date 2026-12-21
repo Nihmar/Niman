@@ -5077,6 +5077,22 @@ final class DutchStrings extends Strings {
   String get navigationScopeDevice => 'Alleen op dit apparaat';
 
   @override
+  String get tabMore => 'Meer';
+  @override
+  String get navigationPhoneBar => 'Telefoonbalk';
+  @override
+  String get navigationPhoneBarHint =>
+      'Maximaal vier plaatsen staan in de balk, de rest staat onder Meer.';
+  @override
+  String backToPlace(String place) => 'terug naar $place';
+  @override
+  String get morePlaces => 'Plaatsen';
+  @override
+  String get moreImportConvert => 'Importeren en converteren';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 conflict' : '$count conflicten';
+  @override
   String get navigationAlwaysShown => 'Altijd zichtbaar';
   @override
   String get featuresTitle => 'Functies';

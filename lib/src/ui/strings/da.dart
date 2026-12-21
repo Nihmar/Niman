@@ -4971,6 +4971,22 @@ final class DanishStrings extends Strings {
   String get navigationScopeDevice => 'Kun på denne enhed';
 
   @override
+  String get tabMore => 'Mere';
+  @override
+  String get navigationPhoneBar => 'Telefonens bjælke';
+  @override
+  String get navigationPhoneBarHint =>
+      'Op til fire steder i bjælken, resten ligger under Mere.';
+  @override
+  String backToPlace(String place) => 'tilbage til $place';
+  @override
+  String get morePlaces => 'Steder';
+  @override
+  String get moreImportConvert => 'Importér og konvertér';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 konflikt' : '$count konflikter';
+  @override
   String get navigationAlwaysShown => 'Altid vist';
   @override
   String get featuresTitle => 'Funktioner';

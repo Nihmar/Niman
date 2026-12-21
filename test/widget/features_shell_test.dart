@@ -16,6 +16,7 @@ import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/palette/command_palette.dart';
+import 'package:niman/src/ui/phone/phone_bar_view.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/window_controller.dart';
@@ -198,18 +199,20 @@ void main() {
       expect(find.byKey(const Key('open-journal')), findsNothing);
     });
 
-    testWidgets('the File bar drops its journal button with it', (
+    testWidgets('More drops the Journal with it, out of the bar', (
       tester,
     ) async {
       await controller.setNavigation(
-        const NavigationLayout(hidden: {'journal'}),
+        const NavigationLayout(bar: ['home', 'files', 'todo']),
         onDevice: false,
       );
       await pumpAt(tester, const Size(390, 844));
-      expect(find.byKey(const Key('open-journal')), findsOne);
+      await tester.tap(find.byKey(const Key('tab-more')));
+      await settle(tester);
+      expect(find.byKey(const Key('more-place-journal')), findsOne);
       controller.features.value = offFeatures([LibraryFeature.journal]);
       await settle(tester);
-      expect(find.byKey(const Key('open-journal')), findsNothing);
+      expect(find.byKey(const Key('more-place-journal')), findsNothing);
     });
   });
 
@@ -293,7 +296,7 @@ void main() {
       await tester.tap(find.byKey(const Key('tab-todo')));
       await settle(tester);
       expect(
-        tester.widget<ShellTabBar>(find.byType(ShellTabBar)).current,
+        tester.widget<PhoneBarView>(find.byType(PhoneBarView)).selected,
         ShellTab.todo,
       );
 
@@ -301,7 +304,7 @@ void main() {
       await settle(tester);
       expect(find.byKey(const Key('tab-todo')), findsNothing);
       expect(
-        tester.widget<ShellTabBar>(find.byType(ShellTabBar)).current,
+        tester.widget<PhoneBarView>(find.byType(PhoneBarView)).selected,
         isNot(ShellTab.todo),
       );
     });

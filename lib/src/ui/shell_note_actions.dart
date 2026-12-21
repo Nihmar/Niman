@@ -230,9 +230,14 @@ final class ShellNoteActions {
   /// The open note's ⋮ menu (mockup H2), on the phone's note bar and in
   /// the wide layout's editor header. A choice that asks more — the
   /// outline, the export's format — grows its menu from the ⋮ button.
-  Widget menu() => Builder(builder: _menuButton);
+  Widget menu({bool phone = false}) =>
+      Builder(builder: (button) => _menuButton(button, phone: phone));
 
-  Widget _menuButton(BuildContext button) => NoteMenuButton(
+  Widget _menuButton(
+    BuildContext button, {
+    required bool phone,
+  }) => NoteMenuButton(
+    kindToggle: phone && !kind.showsDeck ? kind.toggle : null,
     typewriter: settings.editor.typewriter,
     textNote: !shown.isAttachment,
     // An audio note's body is the clip document, not prose (#840).
@@ -294,6 +299,9 @@ final class ShellNoteActions {
         NoteMenuAction.studyDeck => studyDeck(),
         NoteMenuAction.makeFlashcards => flashcardsFromNote(),
         NoteMenuAction.editMarkdown => Future<void>.sync(editRaw),
+        NoteMenuAction.kindToggle => Future<void>.sync(
+          () => kind.raw ? update(() => kind.raw = false) : editRaw(),
+        ),
         NoteMenuAction.deckColumns => chooseDeckColumns(),
         NoteMenuAction.deckReset => resetDeckReview(),
         NoteMenuAction.present => present(),
@@ -392,14 +400,14 @@ final class ShellNoteActions {
     note.setNoteKind(kind.shown == 'list' ? 'shopping-list' : 'list');
   }
 
-  /// The open note's actions on the phone's note bar: the kind toggles,
-  /// the editor/preview eye, and the ⋮ menu.
+  /// The open note's actions on the phone's note bar: the editor/preview eye,
+  /// the notes' button and the ⋮ menu, which holds the rest — the kind's
+  /// toggle among it.
   List<Widget> barActions(Widget openNotes) {
     return [
-      ...kindActions,
       if (previewToggleVisible) previewToggle(),
       openNotes,
-      menu(),
+      menu(phone: true),
     ];
   }
 

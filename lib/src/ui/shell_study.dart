@@ -58,6 +58,11 @@ final class ShellStudy {
 
   DeckCatalogController? _catalog;
 
+  /// The decks as far as they have been read: null until something asked for
+  /// them, which this does not do. What a surface that only shows a count
+  /// reads, so that it never starts the scan.
+  DeckCatalogController? get decksIfRead => _catalog;
+
   /// The decks of the library, counted: read on Study's first visit, kept
   /// while the shell lives.
   DeckCatalogController? get decks {

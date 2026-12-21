@@ -12,6 +12,7 @@ import 'package:niman/src/ui/strings.dart';
 
 import '../fakes/fake_library_session.dart';
 import '../fakes/fake_todo_source.dart';
+import '../fakes/phone_nav.dart';
 import '../fakes/shell_harness.dart';
 
 void main() {
@@ -116,7 +117,7 @@ void main() {
   ) async {
     await controller.showEveryPlace();
     await pumpPhone(tester);
-    await tester.tap(find.byKey(const Key('tab-search')));
+    await openPlace(tester, 'search');
     await settle(tester);
     await tester.enterText(find.byType(TextField).first, 'settings');
     await settle(tester);

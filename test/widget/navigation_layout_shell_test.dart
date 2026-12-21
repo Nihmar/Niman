@@ -1,6 +1,7 @@
 // #536: the bar and the rail follow the library's navigation layout — its
-// order, its hidden destinations — and a hidden one opened anyway is a
-// page on the phone, with back to where it was opened from.
+// order, its hidden destinations — and a place the bar does not hold, or one
+// that is hidden, opened anyway, is a page on the phone, with back to where it
+// was opened from and the bar still under it.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,12 +9,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/core/settings/navigation_layout.dart';
 import 'package:niman/src/library/library_state.dart';
+import 'package:niman/src/ui/phone/phone_bar_view.dart';
 import 'package:niman/src/ui/rail/shell_rail.dart';
 import 'package:niman/src/ui/shell_layout.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/todo_tab.dart';
 
 import '../fakes/fake_library_session.dart';
+import '../fakes/phone_nav.dart';
 import '../fakes/shell_harness.dart';
 
 void main() {
@@ -74,41 +77,49 @@ void main() {
   ) async {
     await open(tester, const Size(390, 844));
 
+    // The first four places shown, in the layout's order; More last.
     expect(find.byKey(const Key('tab-todo')), findsNothing);
-    expect(left(tester, 'tab-search'), lessThan(left(tester, 'tab-files')));
-    expect(left(tester, 'tab-files'), lessThan(left(tester, 'tab-settings')));
-    expect(
-      left(tester, 'tab-settings'),
-      lessThan(left(tester, 'tab-quicknote')),
-    );
+    for (final gone in ['search', 'settings', 'quicknote', 'study']) {
+      expect(find.byKey(Key('tab-$gone')), findsNothing, reason: gone);
+    }
+    expect(left(tester, 'tab-home'), lessThan(left(tester, 'tab-files')));
+    expect(left(tester, 'tab-files'), lessThan(left(tester, 'tab-journal')));
+    expect(left(tester, 'tab-journal'), lessThan(left(tester, 'tab-shelf')));
+    expect(left(tester, 'tab-shelf'), lessThan(left(tester, 'tab-more')));
   });
 
   testWidgets('phone: a hidden tab opened anyway is a page, back leaves it', (
     tester,
   ) async {
     await open(tester, const Size(390, 844));
-    await tester.tap(find.byKey(const Key('tab-search')));
+    await openPlace(tester, 'search');
     await settle(tester);
 
     await goToTodo(tester);
     expect(find.byType(TodoTab), findsOne);
-    expect(find.byType(NavigationBar), findsNothing);
+    // The bar stays under the page, marking where it came from.
+    expect(find.byType(PhoneBarView), findsOne);
 
+    // Back goes where Search was opened from: Notes.
     await tester.tap(find.byKey(const Key('hidden-tab-back')));
     await settle(tester);
-    expect(find.byType(NavigationBar), findsOne);
+    expect(find.byType(TodoTab), findsNothing);
     expect(
-      tester.widget<ShellTabBar>(find.byType(ShellTabBar)).current,
-      ShellTab.search,
+      tester.widget<PhoneBarView>(find.byType(PhoneBarView)).selected,
+      ShellTab.files,
     );
 
     // The system back leaves it the same way.
+    await openPlace(tester, 'search');
     await goToTodo(tester);
-    expect(find.byType(NavigationBar), findsNothing);
+    expect(find.byType(TodoTab), findsOne);
     await tester.binding.handlePopRoute();
     await settle(tester);
-    expect(find.byType(NavigationBar), findsOne);
     expect(find.byType(TodoTab), findsNothing);
+    expect(
+      tester.widget<PhoneBarView>(find.byType(PhoneBarView)).selected,
+      ShellTab.files,
+    );
   });
 
   testWidgets('phone: back follows a switch to and from a visited hidden tab', (
@@ -128,13 +139,14 @@ void main() {
         )
         .canPop;
     await open(tester, const Size(390, 844));
-    await tester.tap(find.byKey(const Key('tab-search')));
+    await openPlace(tester, 'search');
     await settle(tester);
     await goToTodo(tester);
     await tester.tap(find.byKey(const Key('hidden-tab-back')));
     await settle(tester);
     expect(canPop(), isTrue);
 
+    await openPlace(tester, 'search');
     await goToTodo(tester);
     expect(canPop(), isFalse);
     await tester.binding.handlePopRoute();
@@ -158,7 +170,7 @@ void main() {
     expect(find.byKey(const Key('hidden-tab-back')), findsNothing);
     // The Home is no layout's: it is placed first, shown.
     expect(
-      tester.widget<ShellTabBar>(find.byType(ShellTabBar)).current,
+      tester.widget<PhoneBarView>(find.byType(PhoneBarView)).selected,
       ShellTab.home,
     );
   });
@@ -210,7 +222,7 @@ void main() {
         );
         await open(tester, size);
         final current = size.width < 600
-            ? tester.widget<ShellTabBar>(find.byType(ShellTabBar)).current
+            ? tester.widget<PhoneBarView>(find.byType(PhoneBarView)).selected
             : tester.widget<ShellRail>(find.byType(ShellRail)).current;
         expect(current, ShellTab.home);
       });
@@ -227,7 +239,7 @@ void main() {
       );
       await open(tester, const Size(390, 844));
       expect(
-        tester.widget<ShellTabBar>(find.byType(ShellTabBar)).current,
+        tester.widget<PhoneBarView>(find.byType(PhoneBarView)).selected,
         ShellTab.files,
       );
     });
@@ -238,13 +250,13 @@ void main() {
         onDevice: false,
       );
       await controller.setNavigation(
-        const NavigationLayout(start: 'study'),
+        const NavigationLayout(start: 'journal'),
         onDevice: true,
       );
       await open(tester, const Size(390, 844));
       expect(
-        tester.widget<ShellTabBar>(find.byType(ShellTabBar)).current,
-        ShellTab.study,
+        tester.widget<PhoneBarView>(find.byType(PhoneBarView)).selected,
+        ShellTab.journal,
       );
     });
   });

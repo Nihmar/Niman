@@ -68,17 +68,17 @@ and the date picker follow the same day.
   Right-clicking one of the latest
   entries opens the same menu as its row in the file tree: open it in
   a new tab or beside the note, rename it, move it, and the rest.
-- **Journal**, a destination of the rail and of the bottom bar (`Ctrl+4`):
+- **Journal**, a destination of the rail and of the phone's bar (`Ctrl+4`):
   the same calendar on a page of its own. On a phone tap a day to pick it;
   its card opens the entry or makes it, and Back returns to the calendar.
-  Hidden from the navigation, a calendar icon in the phone's Notes bar opens
-  it. On a wide window the Journal is a place of its own, with a column and a
-  day page: [below](#the-journal-on-a-wide-window).
+  Out of the phone's bar, it is a place under More. On a wide window the
+  Journal is a place of its own, with a column and a day page:
+  [below](#the-journal-on-a-wide-window).
 - Everywhere: the day in the strip over an entry, or *Journal: Show the
   calendar* in the command palette.
 
-The **+** button on the phone's Notes tab starts with *Today's journal
-entry*.
+The phone's **New** sheet has *Today's journal entry* among its six tiles,
+and a long press on the **+** in the Journal adds an event.
 
 ### The Journal on a wide window
 

@@ -5033,6 +5033,22 @@ final class PortugueseStrings extends Strings {
   String get navigationScopeDevice => 'Só neste dispositivo';
 
   @override
+  String get tabMore => 'Mais';
+  @override
+  String get navigationPhoneBar => 'Barra do telefone';
+  @override
+  String get navigationPhoneBarHint =>
+      'Até quatro lugares ficam na barra; os outros estão em «Mais».';
+  @override
+  String backToPlace(String place) => 'voltar a $place';
+  @override
+  String get morePlaces => 'Lugares';
+  @override
+  String get moreImportConvert => 'Importar e converter';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 conflito' : '$count conflitos';
+  @override
   String get navigationAlwaysShown => 'Sempre visível';
   @override
   String get featuresTitle => 'Funcionalidades';

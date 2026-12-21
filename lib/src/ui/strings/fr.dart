@@ -5159,6 +5159,23 @@ final class FrenchStrings extends Strings {
   String get navigationScopeDevice => 'Seulement sur cet appareil';
 
   @override
+  String get tabMore => 'Plus';
+  @override
+  String get navigationPhoneBar => 'Barre du téléphone';
+  @override
+  String get navigationPhoneBarHint =>
+      'Jusqu’à quatre lieux restent dans la barre, les autres sont sous « '
+      'Plus ».';
+  @override
+  String backToPlace(String place) => 'retour à $place';
+  @override
+  String get morePlaces => 'Lieux';
+  @override
+  String get moreImportConvert => 'Importer et convertir';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 conflit' : '$count conflits';
+  @override
   String get navigationAlwaysShown => 'Toujours affiché';
   @override
   String get featuresTitle => 'Fonctions';

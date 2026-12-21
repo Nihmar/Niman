@@ -5086,6 +5086,22 @@ final class CatalanStrings extends Strings {
   String get navigationScopeDevice => 'Només en aquest dispositiu';
 
   @override
+  String get tabMore => 'Més';
+  @override
+  String get navigationPhoneBar => 'Barra del telèfon';
+  @override
+  String get navigationPhoneBarHint =>
+      'A la barra hi caben fins a quatre llocs; la resta són a «Més».';
+  @override
+  String backToPlace(String place) => 'torna a $place';
+  @override
+  String get morePlaces => 'Llocs';
+  @override
+  String get moreImportConvert => 'Importa i converteix';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 conflicte' : '$count conflictes';
+  @override
   String get navigationAlwaysShown => 'Sempre visible';
   @override
   String get featuresTitle => 'Funcions';

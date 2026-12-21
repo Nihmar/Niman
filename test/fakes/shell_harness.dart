@@ -148,10 +148,11 @@ Future<void> sendWithModifiers(
   await tester.pump();
 }
 
-/// Animates the FAB menu to its resting state (the minis take 150 ms).
+/// Animates the New sheet to its resting state: Material's bottom sheet
+/// takes 250 ms to come up.
 Future<void> settleFabMenu(WidgetTester tester) async {
   await tester.pump();
-  await tester.pump(const Duration(milliseconds: 200));
+  await tester.pump(const Duration(milliseconds: 400));
 }
 
 /// Taps a control at the foot of the screen, dismissing any snackbar first:
@@ -167,8 +168,8 @@ Future<void> tapTreeFooterAction(WidgetTester tester, Finder finder) async {
   await tester.tap(finder);
 }
 
-/// Opens the create affordance of whichever layout is up: the phone's
-/// expandable FAB menu, or the wide layout's rail's New (#1266). The
+/// Opens the create affordance of whichever layout is up: the phone's New
+/// sheet, or the wide layout's rail's New (#1266). The
 /// individual actions share their keys across layouts.
 Future<void> openNewItemMenu(WidgetTester tester) async {
   final fab = find.byKey(const Key('new-note-fab'));

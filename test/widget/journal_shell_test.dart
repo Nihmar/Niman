@@ -11,6 +11,7 @@ import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/templates/engine.dart';
 import 'package:niman/src/ui/journal/journal_browser.dart';
+import 'package:niman/src/ui/phone/phone_bar_view.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -59,8 +60,8 @@ void main() {
 
   Finder body() => find.byKey(const Key('journal-day-open'));
 
-  ShellTab current(WidgetTester tester) =>
-      tester.widget<ShellTabBar>(find.byType(ShellTabBar)).current;
+  ShellTab? current(WidgetTester tester) =>
+      tester.widget<PhoneBarView>(find.byType(PhoneBarView)).selected;
 
   testWidgets('phone: the Journal destination is the calendar, in the bar', (
     tester,
@@ -78,7 +79,8 @@ void main() {
       ),
       findsOne,
     );
-    expect(find.byKey(const Key('shell-tab-fab')), findsNothing);
+    // The Journal has the `+` the places have; a long press makes an event.
+    expect(find.byKey(const Key('shell-tab-fab')), findsOne);
     await controller.close();
     await controller.dispose();
   });
@@ -144,24 +146,32 @@ void main() {
     await controller.dispose();
   });
 
-  testWidgets('phone: a hidden Journal keeps the File bar button, as a page', (
+  testWidgets('phone: a Journal out of the bar is a page under More', (
     tester,
   ) async {
     await controller.setNavigation(
-      const NavigationLayout(hidden: {'journal'}),
+      const NavigationLayout(bar: ['home', 'files', 'todo']),
       onDevice: false,
     );
     await pumpAt(tester, const Size(390, 844));
     expect(find.byKey(const Key('tab-journal')), findsNothing);
-    await tester.tap(find.byKey(const Key('open-journal')));
+    await tester.tap(find.byKey(const Key('tab-more')));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('more-place-journal')));
     await settle(tester);
     expect(find.byType(JournalBrowser), findsOne);
-    expect(find.byType(NavigationBar), findsNothing);
+    // The bar stays under the page, with More marked.
+    expect(find.byType(PhoneBarView), findsOne);
+    expect(
+      tester.widget<PhoneBarView>(find.byType(PhoneBarView)).moreSelected,
+      isTrue,
+    );
 
+    // Back returns to More.
     await tester.tap(find.byKey(const Key('hidden-tab-back')));
     await settle(tester);
-    expect(current(tester), ShellTab.files);
-    expect(find.byKey(const Key('open-journal')), findsOne);
+    expect(find.byKey(const Key('more-page')), findsOne);
+    expect(find.byKey(const Key('more-place-journal')), findsOne);
     await controller.close();
     await controller.dispose();
   });

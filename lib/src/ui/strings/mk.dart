@@ -5044,6 +5044,22 @@ final class MacedonianStrings extends Strings {
   String get navigationScopeDevice => 'Само на овој уред';
 
   @override
+  String get tabMore => 'Повеќе';
+  @override
+  String get navigationPhoneBar => 'Лента на телефонот';
+  @override
+  String get navigationPhoneBarHint =>
+      'Во лентата има најмногу четири места, другите се под „Повеќе“.';
+  @override
+  String backToPlace(String place) => 'назад кон $place';
+  @override
+  String get morePlaces => 'Места';
+  @override
+  String get moreImportConvert => 'Увоз и претворање';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 конфликт' : '$count конфликти';
+  @override
   String get navigationAlwaysShown => 'Секогаш прикажано';
   @override
   String get featuresTitle => 'Функции';
