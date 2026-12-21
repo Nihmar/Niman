@@ -101,6 +101,40 @@ void main() {
       expect(_row(w), '[a.md]');
     });
 
+    test('a pane left empty on purpose closes with withoutEmptyPane', () {
+      final w = _opened(['a.md']).split(SplitAxis.right).focus(0);
+      expect(w.isSplit, isTrue);
+      final closed = w.withoutEmptyPane();
+      expect(closed.isSplit, isFalse);
+      expect(closed.focused, 0);
+      expect(_row(closed), '[a.md]');
+      expect(identical(closed.withoutEmptyPane(), closed), isTrue);
+    });
+
+    test('a split with notes in both panes is not touched by it', () {
+      final w = _opened(['a.md']).split(SplitAxis.right).open('b.md');
+      expect(identical(w.withoutEmptyPane(), w), isTrue);
+    });
+
+    test('an empty pane is not stored, and the focus is where it was', () {
+      final w = _opened(['a.md']).split(SplitAxis.right);
+      expect(w.focused, 1);
+      final json = w.toJson();
+      expect((json['panes']! as List).length, 1);
+      expect(json['focused'], 0);
+      final back = Workspace.fromJson(jsonDecode(jsonEncode(json)));
+      expect(back.isSplit, isFalse);
+      expect(_row(back), '[a.md]');
+    });
+
+    test('an empty first pane is not stored either', () {
+      final w = _opened(['a.md', 'b.md'])
+          .splitWith(0, 1, SplitAxis.right)
+          .closePath('a.md');
+      final json = w.toJson();
+      expect((json['panes']! as List).length, 1);
+    });
+
     test('emptying the first pane keeps the second, as the only one', () {
       final w = _opened(['a.md'])
           .split(SplitAxis.right)
