@@ -6,6 +6,9 @@ import 'package:niman/src/ui/search_filter_chips.dart';
 import 'package:niman/src/ui/search_filters_button.dart';
 import 'package:niman/src/ui/search_help_dialog.dart';
 import 'package:niman/src/ui/search_order_button.dart';
+import 'package:niman/src/ui/search_phone/search_phone_field.dart';
+import 'package:niman/src/ui/search_phone/search_phone_options.dart';
+import 'package:niman/src/ui/search_replace_button.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The top of the Search screen: the query box with its Clear and, where
@@ -34,6 +37,7 @@ final class SearchQueryBar extends StatelessWidget {
     required this.order,
     required this.onOrder,
     this.save,
+    this.phone = false,
     super.key,
   });
 
@@ -94,8 +98,31 @@ final class SearchQueryBar extends StatelessWidget {
   /// wherever they are; null shows none.
   final Widget? save;
 
+  /// Whether this is the phone's page: the field alone, its ⋮ menu holding
+  /// the order, the mode, Tags and the help, and Replace, the bookmark and
+  /// Filters left to the app bar and the chips.
+  final bool phone;
+
   @override
   Widget build(BuildContext context) {
+    if (phone) {
+      return SearchPhoneField(
+        query: query,
+        focusNode: focusNode,
+        filters: filters,
+        onRemoveFilter: onRemoveFilter,
+        onSubmitted: onSubmitted,
+        onClear: onClear,
+        panel: panel,
+        options: SearchPhoneOptions(
+          order: order,
+          onOrder: onOrder,
+          contains: contains,
+          onContainsChanged: onContainsChanged,
+          onOpenTags: onOpenTags,
+        ),
+      );
+    }
     // The Filters menu, the help and the bookmark of a saved search (#1462):
     // in the row after Replace where a pointer aims, in the field itself on a
     // phone, where the row has no room — and the help is in the Filters menu,
@@ -167,16 +194,7 @@ final class SearchQueryBar extends StatelessWidget {
                       ),
               ),
               SearchOrderButton(order: order, onChanged: onOrder),
-              if (canReplace)
-                IconButton(
-                  key: const Key('search-replace'),
-                  tooltip: AppStrings.replaceTooltip,
-                  icon: const Icon(Icons.find_replace),
-                  style: const ButtonStyle(
-                    visualDensity: VisualDensity.compact,
-                  ),
-                  onPressed: onReplace,
-                ),
+              if (canReplace) SearchReplaceButton(onPressed: onReplace),
               if (dense) ...tools,
               if (onOpenTags != null)
                 IconButton(

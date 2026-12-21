@@ -2,13 +2,16 @@
 // at the base of its column, and the open note's controls in the detail
 // pane header; the phone keeps its app bar and FAB.
 import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
+import 'package:niman/src/ui/search_box.dart';
 import 'package:niman/src/ui/shell_detail_pane.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/trash.dart';
@@ -42,7 +45,7 @@ void main() {
     );
   }
 
-  // Icons only since #170: by key, not by the label on screen.
+  // By key: a short window drops the names under the icons.
   Finder railDest(String name) => find.byKey(Key('rail-$name'));
 
   Future<void> pumpShell(WidgetTester tester, Size size) async {
@@ -52,15 +55,15 @@ void main() {
     await openLibrary(tester, filePicker);
   }
 
-  testWidgets('wide: no window app bar, no note FAB, footer holds the tree', (
-    tester,
-  ) async {
+  testWidgets('wide: no window app bar, no note FAB, the rail has New and the '
+      'trash, the column its header', (tester) async {
     await pumpShell(tester, const Size(1200, 900));
 
     expect(find.byType(AppBar), findsNothing);
-    expect(find.byKey(const Key('tree-footer')), findsOne);
-    expect(find.byKey(const Key('new-item-menu')), findsOne);
-    expect(find.byKey(const Key('open-trash')), findsOne);
+    expect(find.byKey(const Key('tree-header')), findsOne);
+    expect(find.byKey(const Key('tree-footer')), findsNothing);
+    expect(find.byKey(const Key('rail-new')), findsOne);
+    expect(find.byKey(const Key('rail-trash')), findsOne);
     expect(find.byKey(const Key('toggle-sort')), findsOne);
     expect(find.byKey(const Key('new-note-fab')), findsNothing);
     // No note is open, so there is no row of note chrome.
@@ -77,7 +80,7 @@ void main() {
       try {
         await pumpShell(tester, const Size(1200, 900));
 
-        await tester.tap(find.byKey(const Key('open-trash')));
+        await tester.tap(find.byKey(const Key('rail-trash')));
         await settle(tester);
 
         expect(find.byKey(const Key('trash-window')), findsOne);
@@ -96,7 +99,7 @@ void main() {
   ) async {
     await pumpShell(tester, const Size(1200, 900));
 
-    await tester.tap(find.byKey(const Key('new-item-menu')));
+    await tester.tap(find.byKey(const Key('rail-new')));
     await settle(tester);
     expect(find.byKey(const Key('journal-today-action')), findsOne);
     expect(find.byKey(const Key('new-note-action')), findsOne);
@@ -113,10 +116,10 @@ void main() {
     expect(await controller.ops!.find('from the footer.md'), isNotNull);
   });
 
-  // The footer is the Files view's New: it starts at the library root,
+  // The rail's New is the Files view's: it starts at the library root,
   // not beside the note open in a folder (which the palette and the
   // shortcuts still follow, by the library's rule).
-  testWidgets("wide: the footer's New note goes in the root, whatever is "
+  testWidgets("wide: the rail's New note goes in the root, whatever is "
       'open', (tester) async {
     await pumpShell(tester, const Size(1200, 900));
     await controller.createFolder(parentPath: '', name: 'Docs');
@@ -127,7 +130,7 @@ void main() {
     await tester.tap(noteRow('Plan.md'));
     await settle(tester);
 
-    await tester.tap(find.byKey(const Key('new-item-menu')));
+    await tester.tap(find.byKey(const Key('rail-new')));
     await settle(tester);
     await tester.tap(find.byKey(const Key('new-note-action')));
     await settle(tester);
@@ -138,10 +141,10 @@ void main() {
     expect(await controller.ops!.find('Docs/At root.md'), isNull);
   });
 
-  // #747: the footer's menus are the tree's own — a pointer's 32 px rows on
-  // a pointer-dense theme (#296), not Material's 48 — the create menu and
-  // the sort chevron both.
-  testWidgets("wide: the footer's menus run the tree's dense rows", (
+  // #747: the rail's create menu and the header's sort chevron are the
+  // tree's own — a pointer's 32 px rows on a pointer-dense theme (#296), not
+  // Material's 48.
+  testWidgets("wide: the create and sort menus run the tree's dense rows", (
     tester,
   ) async {
     // A desktop's theme is pointer-dense; the platform is overridden so the
@@ -151,7 +154,7 @@ void main() {
     try {
       await pumpShell(tester, const Size(1200, 900));
 
-      await tester.tap(find.byKey(const Key('new-item-menu')));
+      await tester.tap(find.byKey(const Key('rail-new')));
       await settle(tester);
       expect(
         tester.getSize(find.byKey(const Key('new-note-action'))).height,
@@ -159,7 +162,7 @@ void main() {
       );
 
       // Away from the menu closes it; the sort chevron opens its own.
-      await tester.tapAt(const Offset(20, 400));
+      await tester.tapAt(const Offset(1100, 700));
       await settle(tester);
       await tester.tap(find.byKey(const Key('toggle-sort')));
       await settle(tester);
@@ -275,16 +278,16 @@ void main() {
     await pumpShell(tester, const Size(1200, 900));
 
     expect(find.byKey(const Key('title-bar')), findsOne);
-    expect(find.byKey(const Key('tree-footer')), findsOne);
+    expect(find.byKey(const Key('tree-header')), findsOne);
 
     await tester.tap(find.byKey(const Key('toggle-sidebar')));
     await settle(tester);
-    expect(find.byKey(const Key('tree-footer')), findsNothing);
+    expect(find.byKey(const Key('tree-header')), findsNothing);
     expect(find.byKey(const Key('shell-rail')), findsOne);
 
     await tester.tap(find.byKey(const Key('toggle-sidebar')));
     await settle(tester);
-    expect(find.byKey(const Key('tree-footer')), findsOne);
+    expect(find.byKey(const Key('tree-header')), findsOne);
     expect(find.byKey(const Key('shell-rail')), findsOne);
   });
 
@@ -320,5 +323,96 @@ void main() {
     expect(narrow.minimize, Rect.zero);
     expect(narrow.maximize, Rect.zero);
     expect(narrow.close, Rect.zero);
+  });
+
+  // The box that stands for the palette, in the title bar before the menu: in
+  // the row of the last pane's tabs, taking what that row can spare.
+  group('the search box', () {
+    final bar = find.byKey(const Key('title-bar'));
+    final box = find.byKey(const Key('search-box'));
+
+    Future<void> splitRight(WidgetTester tester) async {
+      await controller.createNote(parentPath: '', name: 'alpha');
+      await controller.createNote(parentPath: '', name: 'beta');
+      await settle(tester);
+      await tester.tap(noteRow('alpha.md'));
+      await settle(tester);
+      await tester.tapAt(
+        tester.getCenter(noteRow('beta.md')),
+        buttons: kSecondaryButton,
+      );
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('menu-open-beside')));
+      await settle(tester);
+    }
+
+    testWidgets('is in the bar, whole where the tabs keep their room', (
+      tester,
+    ) async {
+      await pumpShell(tester, const Size(1280, 800));
+      expect(find.descendant(of: bar, matching: box), findsOne);
+      expect(tester.getSize(box).width, SearchBox.fullWidth - 8);
+      expect(find.text(AppStrings.searchBoxLabel), findsOne);
+      expect(find.text('Ctrl+O'), findsOne);
+      // Before the window's buttons and the menu.
+      final close = tester.getRect(find.byKey(const Key('window-close')));
+      expect(tester.getRect(box).right, lessThan(close.left));
+    }, variant: desktopDensity);
+
+    testWidgets('shrinks to the magnifier before the tabs give room', (
+      tester,
+    ) async {
+      await pumpShell(tester, const Size(1100, 900));
+      expect(tester.getSize(box).width, SearchBox.compactWidth - 8);
+      expect(find.text(AppStrings.searchBoxLabel), findsNothing);
+      final tabs = tester.getRect(find.byKey(const Key('note-tab-bar')));
+      expect(tabs.width, greaterThan(tester.getSize(box).width));
+    }, variant: desktopDensity);
+
+    for (final width in [1000.0, 1200.0, 1500.0, 1700.0, 2000.0]) {
+      testWidgets('the tabs keep the larger part of a ${width.round()} px '
+          'window', (tester) async {
+        await pumpShell(tester, Size(width, 900));
+        final tabs = tester.getRect(find.byKey(const Key('note-tab-bar')));
+        expect(tabs.width, greaterThan(tester.getSize(box).width));
+        expect(tester.takeException(), isNull);
+      }, variant: desktopDensity);
+    }
+
+    testWidgets('splits with the right pane: the box is in its row and takes '
+        'none the tabs there need', (tester) async {
+      await pumpShell(tester, const Size(1600, 900));
+      await splitRight(tester);
+      expect(box, findsOne);
+      expect(tester.takeException(), isNull);
+      final right = tester.getRect(find.byKey(const Key('note-tab-bar')).last);
+      expect(tester.getRect(box).left, greaterThanOrEqualTo(right.right));
+    }, variant: desktopDensity);
+
+    testWidgets('a narrow split gives it up rather than squeeze the tabs', (
+      tester,
+    ) async {
+      await pumpShell(tester, const Size(960, 900));
+      await splitRight(tester);
+      expect(tester.takeException(), isNull);
+    }, variant: desktopDensity);
+
+    testWidgets('opens the palette, and Zen has none', (tester) async {
+      await pumpShell(tester, const Size(1600, 900));
+      await tester.tap(box);
+      await settle(tester);
+      expect(find.byKey(const Key('command-palette')), findsOne);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await settle(tester);
+
+      await controller.createNote(parentPath: '', name: 'alpha');
+      await settle(tester);
+      await tester.tap(noteRow('alpha.md'));
+      await settle(tester);
+      await tester.sendKeyEvent(LogicalKeyboardKey.f11);
+      await settle(tester);
+      expect(find.byKey(const Key('zen-title-bar')), findsOne);
+      expect(box, findsNothing);
+    }, variant: desktopDensity);
   });
 }

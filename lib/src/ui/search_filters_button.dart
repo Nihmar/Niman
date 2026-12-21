@@ -38,6 +38,7 @@ final class SearchFiltersButton extends StatelessWidget {
     required this.session,
     required this.onAdd,
     this.help = false,
+    this.child,
     super.key,
   });
 
@@ -50,13 +51,18 @@ final class SearchFiltersButton extends StatelessWidget {
   /// Whether the menu ends with the help, for a bar that has no `?`.
   final bool help;
 
+  /// What opens the menu in place of the button's icon: the phone's Filters
+  /// chip.
+  final Widget? child;
+
   @override
   Widget build(BuildContext context) {
     return PopupMenuButton<_Entry>(
       key: const Key('search-filters'),
       tooltip: AppStrings.searchFiltersTooltip,
-      icon: const Icon(Icons.filter_list),
+      icon: child == null ? const Icon(Icons.filter_list) : null,
       style: const ButtonStyle(visualDensity: VisualDensity.compact),
+      child: child,
       onSelected: (entry) => _choose(context, entry),
       itemBuilder: (context) => [
         for (final entry in _Entry.values)

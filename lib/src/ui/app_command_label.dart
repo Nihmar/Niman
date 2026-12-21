@@ -108,6 +108,7 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.tabHome => AppStrings.tabHome,
   AppCommand.tabStudy => AppStrings.tabStudy,
   AppCommand.tabShelf => AppStrings.tabShelf,
+  AppCommand.tabJournal => AppStrings.paletteGroupJournal,
   AppCommand.addCatalog => AppStrings.shelfAddCatalog,
   // The find bar's own words: the same step, through the hits.
   AppCommand.searchNextHit => AppStrings.editorFindNextTooltip,

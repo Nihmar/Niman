@@ -10,11 +10,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
+import 'package:niman/src/core/settings/navigation_layout.dart';
 import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/palette/command_palette.dart';
+import 'package:niman/src/ui/phone/phone_bar_view.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/window_controller.dart';
@@ -188,12 +190,29 @@ void main() {
       expect(find.byKey(const Key('new-folder-action')), findsOne);
     });
 
-    testWidgets('the File bar drops the journal with it', (tester) async {
+    testWidgets('the bar drops the Journal with it', (tester) async {
       await pumpAt(tester, const Size(390, 844));
-      expect(find.byKey(const Key('open-journal')), findsOne);
+      expect(find.byKey(const Key('tab-journal')), findsOne);
       controller.features.value = offFeatures([LibraryFeature.journal]);
       await settle(tester);
+      expect(find.byKey(const Key('tab-journal')), findsNothing);
       expect(find.byKey(const Key('open-journal')), findsNothing);
+    });
+
+    testWidgets('More drops the Journal with it, out of the bar', (
+      tester,
+    ) async {
+      await controller.setNavigation(
+        const NavigationLayout(bar: ['home', 'files', 'todo']),
+        onDevice: false,
+      );
+      await pumpAt(tester, const Size(390, 844));
+      await tester.tap(find.byKey(const Key('tab-more')));
+      await settle(tester);
+      expect(find.byKey(const Key('more-place-journal')), findsOne);
+      controller.features.value = offFeatures([LibraryFeature.journal]);
+      await settle(tester);
+      expect(find.byKey(const Key('more-place-journal')), findsNothing);
     });
   });
 
@@ -250,15 +269,15 @@ void main() {
     ) async {
       await pumpAt(tester, const Size(1200, 900));
       expect(find.byKey(const Key('rail-todo')), findsOne);
-      expect(find.byKey(const Key('rail-search')), findsOne);
+      expect(find.byKey(const Key('rail-journal')), findsOne);
 
       controller.features.value = offFeatures([
         LibraryFeature.todo,
-        LibraryFeature.search,
+        LibraryFeature.journal,
       ]);
       await settle(tester);
       expect(find.byKey(const Key('rail-todo')), findsNothing);
-      expect(find.byKey(const Key('rail-search')), findsNothing);
+      expect(find.byKey(const Key('rail-journal')), findsNothing);
       // The layout is where it was left.
       final saved = await controller.navigation;
       expect(saved.library, isNull);
@@ -267,7 +286,7 @@ void main() {
       controller.features.value = const Features();
       await settle(tester);
       expect(find.byKey(const Key('rail-todo')), findsOne);
-      expect(find.byKey(const Key('rail-search')), findsOne);
+      expect(find.byKey(const Key('rail-journal')), findsOne);
     });
 
     testWidgets('the phone: the bar follows, and the tab on screen gives way', (
@@ -277,7 +296,7 @@ void main() {
       await tester.tap(find.byKey(const Key('tab-todo')));
       await settle(tester);
       expect(
-        tester.widget<ShellTabBar>(find.byType(ShellTabBar)).current,
+        tester.widget<PhoneBarView>(find.byType(PhoneBarView)).selected,
         ShellTab.todo,
       );
 
@@ -285,7 +304,7 @@ void main() {
       await settle(tester);
       expect(find.byKey(const Key('tab-todo')), findsNothing);
       expect(
-        tester.widget<ShellTabBar>(find.byType(ShellTabBar)).current,
+        tester.widget<PhoneBarView>(find.byType(PhoneBarView)).selected,
         isNot(ShellTab.todo),
       );
     });

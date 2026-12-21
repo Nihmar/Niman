@@ -1804,6 +1804,12 @@ final class ChineseStrings extends Strings {
   String get todoAddContext => '@ 上下文';
   @override
   String get todoAddHashtag => '# 标签';
+  @override
+  String get todoColumnProjects => '项目';
+  @override
+  String get todoColumnContexts => '上下文';
+  @override
+  String get todoColumnTags => '标签';
 
   // Task reminders (T-TD-07).
   @override
@@ -1894,7 +1900,7 @@ final class ChineseStrings extends Strings {
   @override
   String get windowCloseTooltip => '关闭';
   @override
-  String get tabFiles => '文件';
+  String get tabFiles => '笔记';
   @override
   String get tabSearch => '搜索';
   @override
@@ -1903,6 +1909,22 @@ final class ChineseStrings extends Strings {
   String get quickNoteTitle => '快速笔记';
   @override
   String get treeEmpty => '还没有笔记';
+  @override
+  String get railHidePlace => '从侧栏隐藏';
+  @override
+  String get emptyLibraryTitle => '这里还什么都没有';
+  @override
+  String get emptyLibraryBody => '每篇笔记都是你所选文件夹中的一个 Markdown 文件。';
+  @override
+  String get emptyLibraryWrite => '写下第一篇笔记';
+  @override
+  String get emptyLibraryWriteHint => '起个名字，开始写作';
+  @override
+  String get emptyLibraryImportFolderHint => '也可以是 Obsidian 库';
+  @override
+  String get emptyLibraryImportNotion => '从 Notion 导入';
+  @override
+  String get emptyLibraryImportNotionHint => '从导出的文件';
   @override
   String get selectANote => '选择一篇笔记';
   @override
@@ -2330,6 +2352,10 @@ final class ChineseStrings extends Strings {
   @override
   String get journalEvents => '事件';
   @override
+  String get journalDayEntry => '当天的条目';
+  @override
+  String get journalDayTasks => '当天的任务';
+  @override
   String journalWeek(int week) => '第 $week 周';
   @override
   String journalDueOn(String day) => '$day 到期';
@@ -2368,7 +2394,21 @@ final class ChineseStrings extends Strings {
   @override
   String get commandNeedTwoEditors => '两个编辑器均已启用';
   @override
-  String get paletteHint => '搜索命令和笔记';
+  String get searchBoxLabel => '搜索或运行';
+  @override
+  String get searchCloseTooltip => '关闭搜索';
+  @override
+  String get paletteAll => '全部';
+  @override
+  String get paletteShowAllBeside => '在旁边显示所有结果';
+  @override
+  String get paletteShowAll => '显示所有结果';
+  @override
+  String paletteNewNote(String text) => '新建笔记“$text”';
+  @override
+  String get paletteFilterFooter => 'tab 筛选';
+  @override
+  String get paletteHint => '搜索笔记、待办和命令';
   @override
   String get paletteNoResults => '没有匹配项';
   @override
@@ -3393,8 +3433,6 @@ final class ChineseStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => '从服务器删除';
   @override
-  String get syncTooltip => '同步';
-  @override
   String get syncStageConnecting => '正在连接服务器…';
   @override
   String get syncStageComparing => '正在与服务器比较…';
@@ -3635,7 +3673,7 @@ final class ChineseStrings extends Strings {
   @override
   String get tourCreateTitle => '新建一条笔记';
   @override
-  String get tourCreateBody => '笔记、清单、语音笔记、模板和文件夹都从这里开始。手机上同一个菜单就是那个圆形按钮。';
+  String get tourCreateBody => '笔记、列表、语音笔记、模板、文件夹和快速笔记都从这里开始。';
   @override
   String get tourNoteTitle => '一次一条笔记';
   @override
@@ -3656,13 +3694,37 @@ final class ChineseStrings extends Strings {
   @override
   String get tourCheatsheetOpen => '打开它';
   @override
-  String get tourTabsTitle => '一切都是标签页';
-  @override
-  String get tourTabsBody => '文件、任务、搜索、快速笔记、设置。命令面板用键盘就能到达每一个，以及每一条命令。';
-  @override
   String get tourDockTitle => '大纲、标签、历史';
   @override
   String get tourDockBody => '笔记的大纲、标签和过去的版本，就在旁边。手机上笔记菜单会打开同样这三样。';
+  @override
+  String get tourLibraryTitle => '文库菜单';
+  @override
+  String get tourLibraryBody =>
+      '你的文库名称显示在侧栏最上方。它的菜单可以打开另一个文库、查看同步、'
+      '导入文件夹，或关闭当前文库。';
+  @override
+  String get tourPlacesBody =>
+      '主页、笔记、待办、日记、书籍和学习，各有各的名字。右键点击其中一个会'
+      '打开它的菜单：在笔记旁边打开，或从侧栏隐藏。';
+  @override
+  String get tourBarBody => '你最常用的四个位置，在“设置 → 导航”中选择。其余的在“更多”里。';
+  @override
+  String get tourColumnTitle => '每个位置一列';
+  @override
+  String get tourColumnBody =>
+      '笔记旁边，每个位置都有自己的一列：笔记的树、待办的视图、日记的月份、'
+      '书籍的书架、学习的牌组。点按当前所在的位置，可显示或隐藏这一列。';
+  @override
+  String get tourSearchBody => '笔记、任务、命令和设置合在一个搜索里：输入即可跳转到其中一项，或运行它。';
+  @override
+  String get tourCreatePhoneBody =>
+      '“+”会打开“新建”面板：笔记、任务、事件、今天的日记条目等。长按则'
+      '立即创建这个位置本身的内容。';
+  @override
+  String get tourMoreBody => '底栏放不下的位置，然后是文库——切换、同步、导入、回收站——和设置。';
+  @override
+  String get tourNotePhoneBody => '屏幕上的笔记。你打开的笔记保持打开：底栏里的数字会打开它们的列表。';
   @override
   String welcomePageOf(int page, int of) => '第 $page / $of 页';
 
@@ -4431,6 +4493,20 @@ final class ChineseStrings extends Strings {
   String get navigationScopeDevice => '仅限此设备';
 
   @override
+  String get tabMore => '更多';
+  @override
+  String get navigationPhoneBar => '手机栏';
+  @override
+  String get navigationPhoneBarHint => '栏中最多放四个位置，其余的在“更多”里。';
+  @override
+  String backToPlace(String place) => '返回$place';
+  @override
+  String get morePlaces => '位置';
+  @override
+  String get moreImportConvert => '导入与转换';
+  @override
+  String moreSyncConflicts(int count) => count == 1 ? '1 个冲突' : '$count 个冲突';
+  @override
   String get navigationAlwaysShown => '始终显示';
   @override
   String get featuresTitle => '功能';
@@ -5024,10 +5100,6 @@ final class ChineseStrings extends Strings {
   String studyStatsStreak(int days) => '连续天数：$days';
   @override
   String get studyStatsToday => '今天';
-  @override
-  String get studyOfferBody => '学习会列出你的牌组。要在导航中显示吗？';
-  @override
-  String get studyOfferAction => '显示';
   @override
   String get settingsNewCardsPerDay => '每日新卡片';
   @override
@@ -5833,13 +5905,11 @@ final class ChineseStrings extends Strings {
   @override
   String get shelfCatalogs => '目录';
   @override
-  String get featureOffCatalogs => '没有目录:书架只保留资料库自己的书。';
+  String get featureOffCatalogs => '没有目录:只有资料库自己的书。';
   @override
   String get shelfAddCatalog => '添加目录';
   @override
   String get shelfNoCatalogs => '还没有目录。添加一个即可浏览其中的书。';
-  @override
-  String get shelfOfferBody => '书架收纳你的目录和书籍。要在导航中显示吗?';
   @override
   String get catalogEdit => '编辑';
   @override
@@ -5917,7 +5987,7 @@ final class ChineseStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => '下载到资料库';
   @override
-  String get tabShelf => '书架';
+  String get tabShelf => '书籍';
   @override
   String get shelfInLibrary => '资料库中';
   @override

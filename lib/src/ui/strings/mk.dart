@@ -2025,6 +2025,12 @@ final class MacedonianStrings extends Strings {
   String get todoAddContext => '@ Контекст';
   @override
   String get todoAddHashtag => '# Ознака';
+  @override
+  String get todoColumnProjects => 'Проекти';
+  @override
+  String get todoColumnContexts => 'Контексти';
+  @override
+  String get todoColumnTags => 'Ознаки';
 
   // Task reminders (T-TD-07).
   @override
@@ -2125,7 +2131,7 @@ final class MacedonianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Затвори';
   @override
-  String get tabFiles => 'Датотеки';
+  String get tabFiles => 'Белешки';
   @override
   String get tabSearch => 'Барај';
   @override
@@ -2134,6 +2140,23 @@ final class MacedonianStrings extends Strings {
   String get quickNoteTitle => 'Брзо белешко';
   @override
   String get treeEmpty => 'Сè уште нема белешки';
+  @override
+  String get railHidePlace => 'Скриј од лентата';
+  @override
+  String get emptyLibraryTitle => 'Овде сè уште нема ништо';
+  @override
+  String get emptyLibraryBody =>
+      'Секоја белешка е Markdown датотека во папката што ја избравте.';
+  @override
+  String get emptyLibraryWrite => 'Напишете ја првата белешка';
+  @override
+  String get emptyLibraryWriteHint => 'Дајте ѝ име и почнете да пишувате';
+  @override
+  String get emptyLibraryImportFolderHint => 'Исто така и Obsidian сеф';
+  @override
+  String get emptyLibraryImportNotion => 'Увези од Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Од извезената датотека';
   @override
   String get selectANote => 'Одбери белешка';
   @override
@@ -2617,6 +2640,10 @@ final class MacedonianStrings extends Strings {
   @override
   String get journalEvents => 'Настани';
   @override
+  String get journalDayEntry => 'Запис за денот';
+  @override
+  String get journalDayTasks => 'Задачи за денот';
+  @override
   String journalWeek(int week) => 'Недела $week';
   @override
   String journalDueOn(String day) => 'Рок $day';
@@ -2663,7 +2690,21 @@ final class MacedonianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Со двата вклучени уредувачи';
   @override
-  String get paletteHint => 'Барај команди и белешки';
+  String get searchBoxLabel => 'Барај или изврши';
+  @override
+  String get searchCloseTooltip => 'Затвори го пребарувањето';
+  @override
+  String get paletteAll => 'Сè';
+  @override
+  String get paletteShowAllBeside => 'Прикажи ги сите резултати настрана';
+  @override
+  String get paletteShowAll => 'Прикажи ги сите резултати';
+  @override
+  String paletteNewNote(String text) => 'Нова белешка „$text“';
+  @override
+  String get paletteFilterFooter => 'tab за филтрирање';
+  @override
+  String get paletteHint => 'Барај белешки, задачи и команди';
   @override
   String get paletteNoResults => 'Нема совпаѓања';
   @override
@@ -3839,8 +3880,6 @@ final class MacedonianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Избриши од серверот';
   @override
-  String get syncTooltip => 'Синхронизирај';
-  @override
   String get syncStageConnecting => 'Поврзување со серверот…';
   @override
   String get syncStageComparing => 'Споредување со серверот…';
@@ -4148,9 +4187,8 @@ final class MacedonianStrings extends Strings {
   String get tourCreateTitle => 'Создај белешка';
   @override
   String get tourCreateBody =>
-      'Белешки, списоци, гласовни белешки, шаблони и папки сите '
-      'почнуваат тука. Истото мени на телефон се појавува како '
-      'тркалезно копче.';
+      'Белешки, списоци, гласовни белешки, шаблони, папки и брзата '
+      'белешка сите почнуваат тука.';
   @override
   String get tourNoteTitle => 'Една белешка истовремено';
   @override
@@ -4181,19 +4219,53 @@ final class MacedonianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Отвори го';
   @override
-  String get tourTabsTitle => 'Сè е картичка';
-  @override
-  String get tourTabsBody =>
-      'Датотеки, задачи, пребарување, брзата белешка, поставки. '
-      'Палетата со команди стигнува до сите, и до секоја команда, '
-      'од тастатурата.';
-  @override
   String get tourDockTitle => 'Структура, ознаки, историја';
   @override
   String get tourDockBody =>
       'Структурата на белешката, нејзините ознаки и нејзините '
       'минати верзии, покрај. На телефон менито на белешката ги '
       'отвора истите три.';
+  @override
+  String get tourLibraryTitle => 'Мени на библиотеката';
+  @override
+  String get tourLibraryBody =>
+      'Твојата библиотека е именувана на почетокот на лентата. Нејзиното '
+      'мени отвора друга библиотека, ја прикажува синхронизацијата, '
+      'увезува папка и ја затвора оваа.';
+  @override
+  String get tourPlacesBody =>
+      'Почетна, Белешки, Задачи, Дневник, Книги и Учење, секое со свое '
+      'име. Десен клик на едно го отвора неговото мени: отвори го покрај '
+      'белешките или скриј го од лентата.';
+  @override
+  String get tourBarBody =>
+      'Четирите места што најчесто ги користиш; ги избираш во Поставки → '
+      'Навигација. Останатите се под Повеќе.';
+  @override
+  String get tourColumnTitle => 'Колона за секое место';
+  @override
+  String get tourColumnBody =>
+      'Покрај белешките, секое место има своја колона: дрвото на Белешки, '
+      'прегледите на Задачи, месецот на Дневник, полиците на Книги, '
+      'шпиловите на Учење. Притисокот на местото на кое си ја прикажува '
+      'или ја крие.';
+  @override
+  String get tourSearchBody =>
+      'Белешки, задачи, команди и поставки во едно пребарување: напиши за '
+      'да скокнеш на едно од нив или да го извршиш.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Плусот го отвора листот Ново: белешка, задача, настан, денешен '
+      'запис во дневникот и друго. Задржан, го прави она за што е '
+      'местото.';
+  @override
+  String get tourMoreBody =>
+      'Местата што лентата ги изоставува, потоа библиотеката — менување, '
+      'синхронизација, увоз, корпа — и Поставки.';
+  @override
+  String get tourNotePhoneBody =>
+      'Белешката на екранот. Отворените белешки остануваат отворени: '
+      'бројот на нејзината лента го отвора нивниот список.';
   @override
   String welcomePageOf(int page, int of) => '$page од $of';
 
@@ -5020,6 +5092,22 @@ final class MacedonianStrings extends Strings {
   String get navigationScopeDevice => 'Само на овој уред';
 
   @override
+  String get tabMore => 'Повеќе';
+  @override
+  String get navigationPhoneBar => 'Лента на телефонот';
+  @override
+  String get navigationPhoneBarHint =>
+      'Во лентата има најмногу четири места, другите се под „Повеќе“.';
+  @override
+  String backToPlace(String place) => 'назад кон $place';
+  @override
+  String get morePlaces => 'Места';
+  @override
+  String get moreImportConvert => 'Увоз и претворање';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 конфликт' : '$count конфликти';
+  @override
   String get navigationAlwaysShown => 'Секогаш прикажано';
   @override
   String get featuresTitle => 'Функции';
@@ -5656,11 +5744,6 @@ final class MacedonianStrings extends Strings {
   String studyStatsStreak(int days) => 'Серија во денови: $days';
   @override
   String get studyStatsToday => 'Денес';
-  @override
-  String get studyOfferBody =>
-      'Учење ги прикажува вашите шпилови. Да се прикаже во навигацијата?';
-  @override
-  String get studyOfferAction => 'Прикажи';
   @override
   String get settingsNewCardsPerDay => 'Нови картички дневно';
   @override
@@ -6553,17 +6636,13 @@ final class MacedonianStrings extends Strings {
   String get shelfCatalogs => 'Каталози';
   @override
   String get featureOffCatalogs =>
-      'Без каталози: полицата ги чува само книгите на самата библиотека.';
+      'Без каталози: само книгите на самата библиотека.';
   @override
   String get shelfAddCatalog => 'Додај каталог';
   @override
   String get shelfNoCatalogs =>
       'Сè уште нема каталози. Додајте еден за да ги прелистувате неговите '
       'книги.';
-  @override
-  String get shelfOfferBody =>
-      'Полицата ги содржи вашите каталози и книги. Да се прикаже во '
-      'навигацијата?';
   @override
   String get catalogEdit => 'Уреди';
   @override
@@ -6652,7 +6731,7 @@ final class MacedonianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Преземи во библиотеката';
   @override
-  String get tabShelf => 'Полица';
+  String get tabShelf => 'Книги';
   @override
   String get shelfInLibrary => 'Во библиотеката';
   @override

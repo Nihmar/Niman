@@ -2048,6 +2048,12 @@ final class BelarusianStrings extends Strings {
   String get todoAddContext => '@ Кантэкст';
   @override
   String get todoAddHashtag => '# Метка';
+  @override
+  String get todoColumnProjects => 'Праекты';
+  @override
+  String get todoColumnContexts => 'Кантэксты';
+  @override
+  String get todoColumnTags => 'Метки';
 
   // Task reminders (T-TD-07).
   @override
@@ -2149,7 +2155,7 @@ final class BelarusianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Зачыніць';
   @override
-  String get tabFiles => 'Файлы';
+  String get tabFiles => 'Нататкі';
   @override
   String get tabSearch => 'Пошук';
   @override
@@ -2158,6 +2164,23 @@ final class BelarusianStrings extends Strings {
   String get quickNoteTitle => 'Хуткая заўвага';
   @override
   String get treeEmpty => 'Заўваг яшчэ няма';
+  @override
+  String get railHidePlace => 'Схаваць з панэлі';
+  @override
+  String get emptyLibraryTitle => 'Тут пакуль нічога няма';
+  @override
+  String get emptyLibraryBody =>
+      'Кожная заўвага — гэта файл Markdown у выбранай вамі папцы.';
+  @override
+  String get emptyLibraryWrite => 'Напісаць першую заўвагу';
+  @override
+  String get emptyLibraryWriteHint => 'Назавіце яе і пачніце пісаць';
+  @override
+  String get emptyLibraryImportFolderHint => 'Таксама сховішча Obsidian';
+  @override
+  String get emptyLibraryImportNotion => 'Імпартаваць з Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'З экспартаванага файла';
   @override
   String get selectANote => 'Абярыце заўвагу';
   @override
@@ -2637,6 +2660,10 @@ final class BelarusianStrings extends Strings {
   @override
   String get journalEvents => 'Падзеі';
   @override
+  String get journalDayEntry => 'Запіс дня';
+  @override
+  String get journalDayTasks => 'Заданні дня';
+  @override
   String journalWeek(int week) => 'Тыдзень $week';
   @override
   String journalDueOn(String day) => 'Тэрмін $day';
@@ -2681,7 +2708,21 @@ final class BelarusianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'З абодвума ўключанымі рэдактарамі';
   @override
-  String get paletteHint => 'Шукаць каманды і нататкі';
+  String get searchBoxLabel => 'Шукаць або выканаць';
+  @override
+  String get searchCloseTooltip => 'Закрыць пошук';
+  @override
+  String get paletteAll => 'Усе';
+  @override
+  String get paletteShowAllBeside => 'Паказаць усе вынікі збоку';
+  @override
+  String get paletteShowAll => 'Паказаць усе вынікі';
+  @override
+  String paletteNewNote(String text) => 'Новая заўвага «$text»';
+  @override
+  String get paletteFilterFooter => 'tab фільтраваць';
+  @override
+  String get paletteHint => 'Шукаць нататкі, заданні і каманды';
   @override
   String get paletteNoResults => 'Нічога не знойдзена';
   @override
@@ -3868,8 +3909,6 @@ final class BelarusianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Выдаліць з сервера';
   @override
-  String get syncTooltip => 'Сінхранізаваць';
-  @override
   String get syncStageConnecting => 'Злучэнне з серверам…';
   @override
   String get syncStageComparing => 'Параўнанне з серверам…';
@@ -4186,9 +4225,8 @@ final class BelarusianStrings extends Strings {
   String get tourCreateTitle => 'Ствары заўвагу';
   @override
   String get tourCreateBody =>
-      'Заўвагі, спісы, галасавыя заўвагі, шаблоны і папкі '
-      'пачынаюцца ўсе тут. Тое ж меню з’яўляецца на тэлефоне як '
-      'круглая кнопка.';
+      'Нататкі, спісы, галасавыя нататкі, шаблоны, тэчкі і хуткая нататка '
+      'пачынаюцца ўсе тут.';
   @override
   String get tourNoteTitle => 'Адна заўвага за раз';
   @override
@@ -4218,17 +4256,50 @@ final class BelarusianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Адкрый яе';
   @override
-  String get tourTabsTitle => 'Усё — гэта ўкладка';
-  @override
-  String get tourTabsBody =>
-      'Файлы, задачы, пошук, хуткая заўвага, налады. Палітра каманд '
-      'дастае да ўсіх, і да кожнай каманды, з клавіятуры.';
-  @override
   String get tourDockTitle => 'Структура, мэткі, гісторыя';
   @override
   String get tourDockBody =>
       'Структура заўвагі, яе мэткі і яе мінулыя версіі, побач. На '
       'тэлефоне меню заўвагі адкрывае тыя ж тры.';
+  @override
+  String get tourLibraryTitle => 'Меню бібліятэкі';
+  @override
+  String get tourLibraryBody =>
+      'Твая бібліятэка названа ў пачатку панэлі. Яе меню адкрывае іншую '
+      'бібліятэку, паказвае сінхранізацыю, імпартуе тэчку і закрывае '
+      'гэтую.';
+  @override
+  String get tourPlacesBody =>
+      'Галоўная, Нататкі, Заданні, Дзённік, Кнігі і Вывучэнне, кожнае са '
+      'сваёй назвай. Правы клік на адным адкрывае яго меню: адкрыць яго '
+      'побач з нататкамі або схаваць з панэлі.';
+  @override
+  String get tourBarBody =>
+      'Чатыры месцы, якімі ты карыстаешся найчасцей; іх выбіраюць Налады '
+      '→ Навігацыя. Астатнія пад Яшчэ.';
+  @override
+  String get tourColumnTitle => 'Калонка для кожнага месца';
+  @override
+  String get tourColumnBody =>
+      'Побач з нататкамі ў кожнага месца свая калонка: дрэва Нататак, '
+      'віды Заданняў, месяц Дзённіка, паліцы Кніг, калоды Вывучэння. '
+      'Націск на месца, дзе ты знаходзішся, паказвае або хавае яе.';
+  @override
+  String get tourSearchBody =>
+      'Нататкі, заданні, каманды і налады ў адным пошуку: пішы, каб '
+      'перайсці да аднаго з іх або выканаць яго.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Плюс адкрывае ліст Новы: нататку, заданне, падзею, сённяшні запіс '
+      'дзённіка і астатняе. Утрыманы, ён робіць тое, для чаго месца.';
+  @override
+  String get tourMoreBody =>
+      'Месцы, якія панэль прапускае, потым бібліятэка — змена, '
+      'сінхранізацыя, імпарт, кошык — і Налады.';
+  @override
+  String get tourNotePhoneBody =>
+      'Нататка на экране. Адкрытыя нататкі застаюцца адкрытымі: лічба на '
+      'яе панэлі адкрывае іх спіс.';
   @override
   String welcomePageOf(int page, int of) => '$page з $of';
 
@@ -5063,6 +5134,22 @@ final class BelarusianStrings extends Strings {
   String get navigationScopeDevice => 'Толькі на гэтай прыладзе';
 
   @override
+  String get tabMore => 'Яшчэ';
+  @override
+  String get navigationPhoneBar => 'Панэль тэлефона';
+  @override
+  String get navigationPhoneBarHint =>
+      'У панэлі да чатырох месцаў, астатнія — у «Яшчэ».';
+  @override
+  String backToPlace(String place) => 'назад да $place';
+  @override
+  String get morePlaces => 'Месцы';
+  @override
+  String get moreImportConvert => 'Імпарт і пераўтварэнне';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 канфлікт' : '$count канфліктаў';
+  @override
   String get navigationAlwaysShown => 'Заўсёды паказана';
   @override
   String get featuresTitle => 'Функцыі';
@@ -5697,11 +5784,6 @@ final class BelarusianStrings extends Strings {
   String studyStatsStreak(int days) => 'Серыя ў днях: $days';
   @override
   String get studyStatsToday => 'Сёння';
-  @override
-  String get studyOfferBody =>
-      'Вывучэнне паказвае вашы калоды. Паказаць яго ў навігацыі?';
-  @override
-  String get studyOfferAction => 'Паказаць';
   @override
   String get settingsNewCardsPerDay => 'Новых картак у дзень';
   @override
@@ -6610,15 +6692,12 @@ final class BelarusianStrings extends Strings {
   String get shelfCatalogs => 'Каталогі';
   @override
   String get featureOffCatalogs =>
-      'Без каталогаў: на паліцы толькі ўласныя кнігі бібліятэкі.';
+      'Без каталогаў: толькі ўласныя кнігі бібліятэкі.';
   @override
   String get shelfAddCatalog => 'Дадаць каталог';
   @override
   String get shelfNoCatalogs =>
       'Каталогаў пакуль няма. Дадайце адзін, каб праглядаць яго кнігі.';
-  @override
-  String get shelfOfferBody =>
-      'Паліца змяшчае вашы каталогі і кнігі. Паказаць яе ў навігацыі?';
   @override
   String get catalogEdit => 'Рэдагаваць';
   @override
@@ -6709,7 +6788,7 @@ final class BelarusianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Спампаваць у бібліятэку';
   @override
-  String get tabShelf => 'Паліца';
+  String get tabShelf => 'Кнігі';
   @override
   String get shelfInLibrary => 'У бібліятэцы';
   @override

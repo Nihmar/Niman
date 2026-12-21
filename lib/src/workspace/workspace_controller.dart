@@ -34,6 +34,11 @@ final class WorkspaceController extends ChangeNotifier {
   /// What is open now.
   Workspace get value => _value;
 
+  /// Whether something other than a note stands in the second pane — a page
+  /// beside the notes — and keeps the split open: a change that would close
+  /// it, a last tab closed or moved away, leaves the pane empty instead.
+  bool Function()? holdsSplit;
+
   /// Whether anything has changed it since it was made.
   bool get touched => _touched;
   bool _touched = false;
@@ -50,8 +55,11 @@ final class WorkspaceController extends ChangeNotifier {
 
   /// Applies [change]; a change that changes nothing is not one.
   void update(Workspace Function(Workspace workspace) change) {
-    final next = change(_value);
+    var next = change(_value);
     if (next == _value) return;
+    if (_value.isSplit && !next.isSplit && (holdsSplit?.call() ?? false)) {
+      next = next.split(_value.axis).focus(0);
+    }
     _touched = true;
     _value = next;
     if (_disposed) {

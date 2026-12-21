@@ -1980,6 +1980,12 @@ final class LatvianStrings extends Strings {
   String get todoAddContext => '@ Konteksts';
   @override
   String get todoAddHashtag => '# Cilpe';
+  @override
+  String get todoColumnProjects => 'Projekti';
+  @override
+  String get todoColumnContexts => 'Konteksti';
+  @override
+  String get todoColumnTags => 'Birkas';
 
   // Task reminders (T-TD-07).
   @override
@@ -2081,7 +2087,7 @@ final class LatvianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Aizvērt';
   @override
-  String get tabFiles => 'Faili';
+  String get tabFiles => 'Piezīmes';
   @override
   String get tabSearch => 'Meklēšana';
   @override
@@ -2090,6 +2096,23 @@ final class LatvianStrings extends Strings {
   String get quickNoteTitle => 'Ātrā piezīme';
   @override
   String get treeEmpty => 'Vēl nav piezīmes';
+  @override
+  String get railHidePlace => 'Paslēpt no joslas';
+  @override
+  String get emptyLibraryTitle => 'Šeit vēl nekā nav';
+  @override
+  String get emptyLibraryBody =>
+      'Katra piezīme ir Markdown fails jūsu izvēlētajā mapē.';
+  @override
+  String get emptyLibraryWrite => 'Uzrakstīt pirmo piezīmi';
+  @override
+  String get emptyLibraryWriteHint => 'Nosauciet to un sāciet rakstīt';
+  @override
+  String get emptyLibraryImportFolderHint => 'Arī Obsidian glabātava';
+  @override
+  String get emptyLibraryImportNotion => 'Importēt no Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'No eksportētā faila';
   @override
   String get selectANote => 'Izvēlieties piezīmi';
   @override
@@ -2568,6 +2591,10 @@ final class LatvianStrings extends Strings {
   @override
   String get journalEvents => 'Notikumi';
   @override
+  String get journalDayEntry => 'Dienas ieraksts';
+  @override
+  String get journalDayTasks => 'Dienas uzdevumi';
+  @override
   String journalWeek(int week) => 'Nedēļa $week';
   @override
   String journalDueOn(String day) => 'Termiņš $day';
@@ -2613,7 +2640,21 @@ final class LatvianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Ar abiem redaktoriem ieslēgtiem';
   @override
-  String get paletteHint => 'Meklēt komandas un piezīmes';
+  String get searchBoxLabel => 'Meklēt vai izpildīt';
+  @override
+  String get searchCloseTooltip => 'Aizvērt meklēšanu';
+  @override
+  String get paletteAll => 'Viss';
+  @override
+  String get paletteShowAllBeside => 'Rādīt visus rezultātus blakus';
+  @override
+  String get paletteShowAll => 'Rādīt visus rezultātus';
+  @override
+  String paletteNewNote(String text) => 'Jauna piezīme „$text“';
+  @override
+  String get paletteFilterFooter => 'tab filtrē';
+  @override
+  String get paletteHint => 'Meklēt piezīmes, uzdevumus un komandas';
   @override
   String get paletteNoResults => 'Nekas neatbilst';
   @override
@@ -3773,8 +3814,6 @@ final class LatvianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Dzēst no servera';
   @override
-  String get syncTooltip => 'Sinhronizēt';
-  @override
   String get syncStageConnecting => 'Savienojas ar serveri…';
   @override
   String get syncStageComparing => 'Salīdzina ar serveri…';
@@ -4079,8 +4118,8 @@ final class LatvianStrings extends Strings {
   String get tourCreateTitle => 'Izveido piezīmi';
   @override
   String get tourCreateBody =>
-      'Piezīmes, saraksti, balss piezīmes, veidnes un mapes visas '
-      'sākas šeit. Tā pati izvēlne tālrunī parādās kā apaļā poga.';
+      'Piezīmes, saraksti, balss piezīmes, veidnes, mapes un ātrā piezīme '
+      'sākas visas šeit.';
   @override
   String get tourNoteTitle => 'Viena piezīme vienlaikus';
   @override
@@ -4109,18 +4148,51 @@ final class LatvianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Atver to';
   @override
-  String get tourTabsTitle => 'Viss ir cilne';
-  @override
-  String get tourTabsBody =>
-      'Faili, uzdevumi, meklēšana, ātrā piezīme, iestatījumi. '
-      'Komandu palete sasniedz visus, un katru komandu, no '
-      'tastatūras.';
-  @override
   String get tourDockTitle => 'Struktūra, cilpes, vēsture';
   @override
   String get tourDockBody =>
       'Piezīmes struktūra, tās cilpes un iepriekšējās versijas, '
       'blakus. Tālrunī piezīmes izvēlne atver tos pašus trīs.';
+  @override
+  String get tourLibraryTitle => 'Bibliotēkas izvēlne';
+  @override
+  String get tourLibraryBody =>
+      'Tava bibliotēka ir nosaukta joslas sākumā. Tās izvēlne atver citu '
+      'bibliotēku, parāda sinhronizāciju, importē mapi un aizver šo.';
+  @override
+  String get tourPlacesBody =>
+      'Sākums, Piezīmes, Uzdevumi, Dienasgrāmata, Grāmatas un Mācības, '
+      'katrs ar savu nosaukumu. Labais klikšķis uz viena atver tā '
+      'izvēlni: atver to blakus piezīmēm vai paslēp no joslas.';
+  @override
+  String get tourBarBody =>
+      'Četras vietas, ko lieto visvairāk; tās izvēlas Iestatījumi → '
+      'Navigācija. Pārējās ir sadaļā Vairāk.';
+  @override
+  String get tourColumnTitle => 'Sleja katrai vietai';
+  @override
+  String get tourColumnBody =>
+      'Blakus piezīmēm katrai vietai ir sava sleja: Piezīmju koks, '
+      'Uzdevumu skati, Dienasgrāmatas mēnesis, Grāmatu plaukti, Mācību '
+      'komplekti. Nospiežot vietu, kurā esi, sleja tiek parādīta vai '
+      'paslēpta.';
+  @override
+  String get tourSearchBody =>
+      'Piezīmes, uzdevumi, komandas un iestatījumi vienā meklēšanā: '
+      'raksti, lai pārietu uz vienu no tiem vai to izpildītu.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Pluss atver lapu Jauns: piezīmi, uzdevumu, notikumu, šodienas '
+      'dienasgrāmatas ierakstu un citu. Turot nospiestu, tas veido to, '
+      'kam vieta paredzēta.';
+  @override
+  String get tourMoreBody =>
+      'Vietas, ko josla izlaiž, pēc tam bibliotēka — pārslēgšana, '
+      'sinhronizācija, imports, konteiners — un Iestatījumi.';
+  @override
+  String get tourNotePhoneBody =>
+      'Piezīme ekrānā. Atvērtās piezīmes paliek atvērtas: skaitlis tās '
+      'joslā atver to sarakstu.';
   @override
   String welcomePageOf(int page, int of) => '$page / $of';
 
@@ -4946,6 +5018,22 @@ final class LatvianStrings extends Strings {
   String get navigationScopeDevice => 'Tikai šajā ierīcē';
 
   @override
+  String get tabMore => 'Vairāk';
+  @override
+  String get navigationPhoneBar => 'Tālruņa josla';
+  @override
+  String get navigationPhoneBarHint =>
+      'Joslā ir līdz četrām vietām, pārējās ir sadaļā „Vairāk“.';
+  @override
+  String backToPlace(String place) => 'atpakaļ uz $place';
+  @override
+  String get morePlaces => 'Vietas';
+  @override
+  String get moreImportConvert => 'Importēt un pārvērst';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 konflikts' : '$count konflikti';
+  @override
   String get navigationAlwaysShown => 'Vienmēr redzams';
   @override
   String get featuresTitle => 'Funkcijas';
@@ -5579,11 +5667,6 @@ final class LatvianStrings extends Strings {
   String studyStatsStreak(int days) => 'Sērija dienās: $days';
   @override
   String get studyStatsToday => 'Šodien';
-  @override
-  String get studyOfferBody =>
-      'Mācības rāda jūsu komplektus. Vai rādīt tās navigācijā?';
-  @override
-  String get studyOfferAction => 'Rādīt';
   @override
   String get settingsNewCardsPerDay => 'Jaunas kartītes dienā';
   @override
@@ -6487,15 +6570,12 @@ final class LatvianStrings extends Strings {
   String get shelfCatalogs => 'Katalogi';
   @override
   String get featureOffCatalogs =>
-      'Bez katalogiem: plauktā paliek tikai pašas bibliotēkas grāmatas.';
+      'Bez katalogiem: tikai pašas bibliotēkas grāmatas.';
   @override
   String get shelfAddCatalog => 'Pievienot katalogu';
   @override
   String get shelfNoCatalogs =>
       'Katalogu vēl nav. Pievienojiet vienu, lai pārlūkotu tā grāmatas.';
-  @override
-  String get shelfOfferBody =>
-      'Plauktā ir jūsu katalogi un grāmatas. Vai rādīt to navigācijā?';
   @override
   String get catalogEdit => 'Rediģēt';
   @override
@@ -6583,7 +6663,7 @@ final class LatvianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Lejupielādēt bibliotēkā';
   @override
-  String get tabShelf => 'Plaukts';
+  String get tabShelf => 'Grāmatas';
   @override
   String get shelfInLibrary => 'Bibliotēkā';
   @override

@@ -1828,6 +1828,12 @@ final class JapaneseStrings extends Strings {
   String get todoAddContext => '@ コンテキスト';
   @override
   String get todoAddHashtag => '# タグ';
+  @override
+  String get todoColumnProjects => 'プロジェクト';
+  @override
+  String get todoColumnContexts => 'コンテキスト';
+  @override
+  String get todoColumnTags => 'タグ';
 
   // Task reminders (T-TD-07).
   @override
@@ -1924,7 +1930,7 @@ final class JapaneseStrings extends Strings {
   @override
   String get windowCloseTooltip => '閉じる';
   @override
-  String get tabFiles => 'ファイル';
+  String get tabFiles => 'ノート';
   @override
   String get tabSearch => '検索';
   @override
@@ -1933,6 +1939,22 @@ final class JapaneseStrings extends Strings {
   String get quickNoteTitle => 'クイックノート';
   @override
   String get treeEmpty => 'まだノートがありません';
+  @override
+  String get railHidePlace => 'バーから非表示にする';
+  @override
+  String get emptyLibraryTitle => 'ここにはまだ何もありません';
+  @override
+  String get emptyLibraryBody => 'ノートはすべて、選んだフォルダー内の Markdown ファイルです。';
+  @override
+  String get emptyLibraryWrite => '最初のノートを書く';
+  @override
+  String get emptyLibraryWriteHint => '名前を付けて書き始める';
+  @override
+  String get emptyLibraryImportFolderHint => 'Obsidian の保管庫も読み込めます';
+  @override
+  String get emptyLibraryImportNotion => 'Notion から読み込む';
+  @override
+  String get emptyLibraryImportNotionHint => 'エクスポートしたファイルから';
   @override
   String get selectANote => 'ノートを選択してください';
   @override
@@ -2380,6 +2402,10 @@ final class JapaneseStrings extends Strings {
   @override
   String get journalEvents => 'イベント';
   @override
+  String get journalDayEntry => 'その日のエントリ';
+  @override
+  String get journalDayTasks => 'その日のタスク';
+  @override
   String journalWeek(int week) => '第$week週';
   @override
   String journalDueOn(String day) => '$day が期限';
@@ -2420,7 +2446,21 @@ final class JapaneseStrings extends Strings {
   @override
   String get commandNeedTwoEditors => '両方のエディターが有効なとき';
   @override
-  String get paletteHint => 'コマンドとノートを検索';
+  String get searchBoxLabel => '検索または実行';
+  @override
+  String get searchCloseTooltip => '検索を閉じる';
+  @override
+  String get paletteAll => 'すべて';
+  @override
+  String get paletteShowAllBeside => '検索結果をすべて横に表示';
+  @override
+  String get paletteShowAll => '検索結果をすべて表示';
+  @override
+  String paletteNewNote(String text) => '新しいノート「$text」';
+  @override
+  String get paletteFilterFooter => 'tab で絞り込み';
+  @override
+  String get paletteHint => 'ノート、タスク、コマンドを検索';
   @override
   String get paletteNoResults => '一致するものがありません';
   @override
@@ -3477,8 +3517,6 @@ final class JapaneseStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'サーバーから削除';
   @override
-  String get syncTooltip => '同期';
-  @override
   String get syncStageConnecting => 'サーバーに接続中…';
   @override
   String get syncStageComparing => 'サーバーと比較中…';
@@ -3732,7 +3770,8 @@ final class JapaneseStrings extends Strings {
   String get tourCreateTitle => 'ノートを作る';
   @override
   String get tourCreateBody =>
-      'ノート、リスト、音声ノート、テンプレート、フォルダはすべてここから始まります。スマホでも同じメニューが丸いボタンとして出ます。';
+      'ノート、リスト、音声ノート、テンプレート、フォルダ、クイックノートは'
+      'すべてここから始まります。';
   @override
   String get tourNoteTitle => '一度に 1 つのノート';
   @override
@@ -3757,15 +3796,42 @@ final class JapaneseStrings extends Strings {
   @override
   String get tourCheatsheetOpen => '開く';
   @override
-  String get tourTabsTitle => 'すべてがタブ';
-  @override
-  String get tourTabsBody =>
-      'ファイル、タスク、検索、クイックノート、設定。コマンドパレットはどれにも、すべてのコマンドにも、キーボードから届きます。';
-  @override
   String get tourDockTitle => 'アウトライン、タグ、履歴';
   @override
   String get tourDockBody =>
       'ノートのアウトライン、タグ、過去のバージョンがとなりに。スマホではノートのメニューが同じ 3 つを開きます。';
+  @override
+  String get tourLibraryTitle => 'ライブラリのメニュー';
+  @override
+  String get tourLibraryBody =>
+      'ライブラリの名前はバーの先頭に出ます。そのメニューでは、別のライブラ'
+      'リを開く、同期を見る、フォルダを取り込む、このライブラリを閉じる、が'
+      'できます。';
+  @override
+  String get tourPlacesBody =>
+      'ホーム、ノート、タスク、日記、本、学習が、それぞれの名前で並びます。'
+      'どれかを右クリックするとメニューが開き、ノートの横に開くか、バーから'
+      '非表示にできます。';
+  @override
+  String get tourBarBody => 'よく使う 4 つの場所は、設定 → ナビゲーションで選べます。残りは「その他」の中にあります。';
+  @override
+  String get tourColumnTitle => '場所ごとに 1 つの列';
+  @override
+  String get tourColumnBody =>
+      'ノートの横には、場所ごとに専用の列があります。ノートのツリー、タスク'
+      'のビュー、日記の月、本の棚、学習のデッキです。今いる場所を押すと、列'
+      'が表示されたり隠れたりします。';
+  @override
+  String get tourSearchBody =>
+      'ノート、タスク、コマンド、設定を 1 つの検索で。入力すると、そこへ移動したり実行したりできます。';
+  @override
+  String get tourCreatePhoneBody =>
+      '＋で「新規」シートが開きます。ノート、タスク、予定、今日の日記エント'
+      'リなどです。長押しすると、その場所らしいものをすぐ作ります。';
+  @override
+  String get tourMoreBody => 'バーに入らなかった場所、続いてライブラリ（切り替え、同期、取り込み、ごみ箱）と設定です。';
+  @override
+  String get tourNotePhoneBody => '画面のノートです。開いたノートは開いたままで、バーの数をタップすると一覧が開きます。';
   @override
   String welcomePageOf(int page, int of) => '$page / $of';
 
@@ -4544,6 +4610,20 @@ final class JapaneseStrings extends Strings {
   String get navigationScopeDevice => 'このデバイスのみ';
 
   @override
+  String get tabMore => 'その他';
+  @override
+  String get navigationPhoneBar => 'スマートフォンのバー';
+  @override
+  String get navigationPhoneBarHint => 'バーに置けるのは4か所までで、残りは「その他」にあります。';
+  @override
+  String backToPlace(String place) => '$placeに戻る';
+  @override
+  String get morePlaces => '場所';
+  @override
+  String get moreImportConvert => 'インポートと変換';
+  @override
+  String moreSyncConflicts(int count) => count == 1 ? '競合 1 件' : '競合 $count 件';
+  @override
   String get navigationAlwaysShown => '常に表示';
   @override
   String get featuresTitle => '機能';
@@ -5140,10 +5220,6 @@ final class JapaneseStrings extends Strings {
   String studyStatsStreak(int days) => '連続日数: $days';
   @override
   String get studyStatsToday => '今日';
-  @override
-  String get studyOfferBody => '学習にはデッキが一覧表示されます。ナビゲーションに表示しますか？';
-  @override
-  String get studyOfferAction => '表示';
   @override
   String get settingsNewCardsPerDay => '1 日の新規カード数';
   @override
@@ -5961,13 +6037,11 @@ final class JapaneseStrings extends Strings {
   @override
   String get shelfCatalogs => 'カタログ';
   @override
-  String get featureOffCatalogs => 'カタログなし: 本棚にはライブラリ自身の本だけが残ります。';
+  String get featureOffCatalogs => 'カタログなし: ライブラリ自身の本だけです。';
   @override
   String get shelfAddCatalog => 'カタログを追加';
   @override
   String get shelfNoCatalogs => 'カタログはまだありません。追加すると、その本を閲覧できます。';
-  @override
-  String get shelfOfferBody => '本棚にはカタログと本がまとまっています。ナビゲーションに表示しますか?';
   @override
   String get catalogEdit => '編集';
   @override
@@ -6049,7 +6123,7 @@ final class JapaneseStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'ライブラリにダウンロード';
   @override
-  String get tabShelf => '本棚';
+  String get tabShelf => '本';
   @override
   String get shelfInLibrary => 'ライブラリ内';
   @override

@@ -375,6 +375,15 @@ final class Workspace {
       ? this
       : _copy(panes: [...panes, WorkspacePane.empty], focused: 1, axis: axis);
 
+  /// Closes the split when a pane of it is empty, the focus on what is left:
+  /// what a pane its last tab left gets from [close], for a pane that was
+  /// held open by something else and is let go.
+  Workspace withoutEmptyPane() {
+    if (!isSplit || !panes.any((pane) => pane.isEmpty)) return this;
+    final left = panes[0].isEmpty ? panes[1] : panes[0];
+    return _copy(panes: [left], focused: 0);
+  }
+
   /// Moves the tab at [index] of [from] to the end of [to], showing it
   /// there.
   Workspace moveTab(int from, int index, int to, {int? at}) {
@@ -535,26 +544,37 @@ final class Workspace {
   static const int formatVersion = 1;
 
   /// The stored form. Missing flags are not written: they are found again.
-  Map<String, Object> toJson() => {
-    'version': formatVersion,
-    'focused': focused,
-    'axis': axis.name,
-    'fraction': fraction,
-    'dock': {'open': dockOpen, 'pane': dockPane.name},
-    if (places.length > 0) 'places': places.toJson(),
-    if (!closedTabs.isEmpty) 'closed': closedTabs.toJson(),
-    if (expanded.isNotEmpty) 'expanded': expanded,
-    'panes': [
-      for (final pane in panes)
+  ///
+  /// A pane with nothing open is not written: what holds one open, a page
+  /// beside the notes, does not outlive the window, and the form read back
+  /// closes an empty pane anyway.
+  Map<String, Object> toJson() {
+    final kept = [
+      for (var i = 0; i < panes.length; i++)
+        if (!panes[i].isEmpty) i,
+    ];
+    if (kept.isEmpty) kept.add(0);
+    final focus = kept.indexOf(focused);
+    return {
+      'version': formatVersion,
+      'focused': focus < 0 ? 0 : focus,
+      'axis': axis.name,
+      'fraction': fraction,
+      'dock': {'open': dockOpen, 'pane': dockPane.name},
+      if (places.length > 0) 'places': places.toJson(),
+      if (!closedTabs.isEmpty) 'closed': closedTabs.toJson(),
+      if (expanded.isNotEmpty) 'expanded': expanded,
+      'panes': [for (final index in kept) _paneJson(panes[index])],
+    };
+  }
+
+  static Map<String, Object> _paneJson(WorkspacePane pane) => {
+    'active': pane.active,
+    'tabs': [
+      for (final tab in pane.tabs)
         {
-          'active': pane.active,
-          'tabs': [
-            for (final tab in pane.tabs)
-              {
-                'path': tab.path,
-                if (!tab.memento.isEmpty) 'memento': tab.memento.toJson(),
-              },
-          ],
+          'path': tab.path,
+          if (!tab.memento.isEmpty) 'memento': tab.memento.toJson(),
         },
     ],
   };

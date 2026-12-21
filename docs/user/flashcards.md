@@ -4,7 +4,7 @@ A **deck** is a note whose frontmatter says `type: flashcard`: questions
 with their answers, studied with spaced repetition (SM-2), each card
 coming back when it is about to be forgotten. It is still an ordinary
 `.md` file — the cards are the note's own tables, lines and highlights,
-and the pencil beside the ⋮ opens the raw editor where they are written.
+and the pencil beside the ⋮ (on a phone, the first entry of the ⋮) opens the raw editor where they are written.
 
 Flashcards and Study are one of the [Features](features.md). Switched off, a deck opens as plain Markdown with its `type:` kept, and `.niman/review.json` is left as it is.
 
@@ -27,11 +27,11 @@ The past of *to tread* is ==trod==.
 
 ## Making a deck
 
-- **New flashcards** — in the Files FAB, the desktop's **New** menu under
-  the tree, or the command palette: a note with `type: flashcard`, an
+- **New flashcards** — in the phone's **New** sheet, the wide layout's **New** on the
+  rail, or the command palette: a note with `type: flashcard`, an
   empty `deck:` and a two-column table ready for the first card. The
   **New flashcards here** entry of a folder's right-click menu makes it
-  in that folder; the Files FAB and the **New** menu make it in the
+  in that folder; the phone's **New** sheet and the **New** menu make it in the
   library root, and the command palette where the library's setting for
   new notes puts it (see
   [organization](organization.md#where-new-notes-and-folders-go)).
@@ -185,10 +185,11 @@ review at 1 a.m. still counts for the day before (see
 
 ## Study, the decks
 
-**Study** is a destination of the rail and of the bottom bar, hidden until
-asked for: show it from the offer the first deck makes, or in
-**Settings → Navigation** (see [settings](settings.md#navigation)).
-`Ctrl+7` and the palette's *Go to: Study* reach it either way.
+**Study** is a destination of the rail and, on a phone, of the bar or of
+[More](platforms.md#the-phones-bar); hide it in
+**Settings → Navigation** (see [settings](settings.md#navigation)) if you
+have no use for it. `Ctrl+6` and the palette's *Go to: Study* reach it
+either way.
 
 It is the Study tree: the decks' tags as chips that filter, the categories
 from `deck:` — folding at a click, *No category* last — and the decks,

@@ -2013,6 +2013,12 @@ final class SwedishStrings extends Strings {
   String get todoAddContext => '@ Kontext';
   @override
   String get todoAddHashtag => '# Tagg';
+  @override
+  String get todoColumnProjects => 'Projekt';
+  @override
+  String get todoColumnContexts => 'Kontexter';
+  @override
+  String get todoColumnTags => 'Taggar';
 
   // Task reminders (T-TD-07).
   @override
@@ -2113,7 +2119,7 @@ final class SwedishStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Stäng';
   @override
-  String get tabFiles => 'Filer';
+  String get tabFiles => 'Anteckningar';
   @override
   String get tabSearch => 'Sök';
   @override
@@ -2122,6 +2128,23 @@ final class SwedishStrings extends Strings {
   String get quickNoteTitle => 'Snabbanteckning';
   @override
   String get treeEmpty => 'Inga anteckningar ännu';
+  @override
+  String get railHidePlace => 'Dölj från fältet';
+  @override
+  String get emptyLibraryTitle => 'Det finns inget här än';
+  @override
+  String get emptyLibraryBody =>
+      'Varje anteckning är en Markdown-fil i den mapp du valde.';
+  @override
+  String get emptyLibraryWrite => 'Skriv den första anteckningen';
+  @override
+  String get emptyLibraryWriteHint => 'Ge den ett namn och börja skriva';
+  @override
+  String get emptyLibraryImportFolderHint => 'Även ett Obsidian-valv';
+  @override
+  String get emptyLibraryImportNotion => 'Importera från Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Från den exporterade filen';
   @override
   String get selectANote => 'Välj en anteckning';
   @override
@@ -2604,6 +2627,10 @@ final class SwedishStrings extends Strings {
   @override
   String get journalEvents => 'Händelser';
   @override
+  String get journalDayEntry => 'Dagens anteckning';
+  @override
+  String get journalDayTasks => 'Dagens uppgifter';
+  @override
   String journalWeek(int week) => 'Vecka $week';
   @override
   String journalDueOn(String day) => 'Förfaller $day';
@@ -2649,7 +2676,21 @@ final class SwedishStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Med båda redigerarna aktiverade';
   @override
-  String get paletteHint => 'Sök kommandon och anteckningar';
+  String get searchBoxLabel => 'Sök eller kör';
+  @override
+  String get searchCloseTooltip => 'Stäng sökningen';
+  @override
+  String get paletteAll => 'Alla';
+  @override
+  String get paletteShowAllBeside => 'Visa alla resultat bredvid';
+  @override
+  String get paletteShowAll => 'Visa alla resultat';
+  @override
+  String paletteNewNote(String text) => 'Ny anteckning ”$text”';
+  @override
+  String get paletteFilterFooter => 'tab för att filtrera';
+  @override
+  String get paletteHint => 'Sök anteckningar, uppgifter och kommandon';
   @override
   String get paletteNoResults => 'Inga träffar';
   @override
@@ -3829,8 +3870,6 @@ final class SwedishStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Ta bort från servern';
   @override
-  String get syncTooltip => 'Synka';
-  @override
   String get syncStageConnecting => 'Ansluter till servern…';
   @override
   String get syncStageComparing => 'Jämför med servern…';
@@ -4129,9 +4168,8 @@ final class SwedishStrings extends Strings {
   String get tourCreateTitle => 'Skapa en anteckning';
   @override
   String get tourCreateBody =>
-      'Anteckningar, listor, röstanteckningar, mallar och mappar '
-      'börjar alla här. Samma meny visas i telefonen som den runda '
-      'knappen.';
+      'Anteckningar, listor, röstanteckningar, mallar, mappar och '
+      'snabbanteckningen börjar alla här.';
   @override
   String get tourNoteTitle => 'En anteckning i taget';
   @override
@@ -4162,19 +4200,54 @@ final class SwedishStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Öppna den';
   @override
-  String get tourTabsTitle => 'Allt är en flik';
-  @override
-  String get tourTabsBody =>
-      'Filer, uppgifter, sökning, snabbanteckningen, inställningar. '
-      'Kommandopaletten når alla, och varje kommando, från '
-      'tangentbordet.';
-  @override
   String get tourDockTitle => 'Disposition, taggar, historik';
   @override
   String get tourDockBody =>
       'Anteckningens disposition, dess taggar och tidigare '
       'versioner, bredvid. I telefonen öppnar anteckningsmenyn '
       'samma tre.';
+  @override
+  String get tourLibraryTitle => 'Biblioteksmenyn';
+  @override
+  String get tourLibraryBody =>
+      'Ditt bibliotek står med sitt namn överst i fältet. Dess meny '
+      'öppnar ett annat bibliotek, visar synkroniseringen, importerar en '
+      'mapp och stänger det här.';
+  @override
+  String get tourPlacesBody =>
+      'Hem, Anteckningar, Att göra, Dagbok, Böcker och Studera, var och '
+      'en med sitt namn. Ett högerklick på en plats öppnar dess meny: '
+      'öppna den vid sidan av dina anteckningar, eller dölj den från '
+      'fältet.';
+  @override
+  String get tourBarBody =>
+      'De fyra platser du använder mest; Inställningar → Navigering '
+      'väljer dem. De andra finns under Mer.';
+  @override
+  String get tourColumnTitle => 'En kolumn för varje plats';
+  @override
+  String get tourColumnBody =>
+      'Bredvid anteckningarna har varje plats sin egen kolumn: trädet i '
+      'Anteckningar, vyerna i Att göra, månaden i Dagbok, hyllorna i '
+      'Böcker, högarna i Studera. Ett tryck på platsen du är på visar '
+      'eller döljer den.';
+  @override
+  String get tourSearchBody =>
+      'Anteckningar, uppgifter, kommandon och inställningar i en sökning: '
+      'skriv för att hoppa till en av dem eller köra den.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Plustecknet öppnar bladet Ny: en anteckning, en uppgift, en '
+      'händelse, dagens dagboksanteckning och resten. Hållet nedtryckt '
+      'gör det det platsen är till för.';
+  @override
+  String get tourMoreBody =>
+      'Platserna som fältet lämnar utanför, sedan biblioteket — byt, '
+      'synkronisering, import, papperskorg — och Inställningar.';
+  @override
+  String get tourNotePhoneBody =>
+      'Anteckningen på skärmen. Anteckningarna du öppnat förblir öppna: '
+      'talet i dess fält öppnar listan.';
   @override
   String welcomePageOf(int page, int of) => '$page av $of';
 
@@ -5002,6 +5075,22 @@ final class SwedishStrings extends Strings {
   String get navigationScopeDevice => 'Bara på den här enheten';
 
   @override
+  String get tabMore => 'Mer';
+  @override
+  String get navigationPhoneBar => 'Telefonens fält';
+  @override
+  String get navigationPhoneBarHint =>
+      'Upp till fyra platser ligger i fältet, resten finns under Mer.';
+  @override
+  String backToPlace(String place) => 'tillbaka till $place';
+  @override
+  String get morePlaces => 'Platser';
+  @override
+  String get moreImportConvert => 'Importera och konvertera';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 konflikt' : '$count konflikter';
+  @override
   String get navigationAlwaysShown => 'Visas alltid';
   @override
   String get featuresTitle => 'Funktioner';
@@ -5636,11 +5725,6 @@ final class SwedishStrings extends Strings {
   String studyStatsStreak(int days) => 'Svit i dagar: $days';
   @override
   String get studyStatsToday => 'Idag';
-  @override
-  String get studyOfferBody =>
-      'Studera visar dina kortlekar. Visa det i navigeringen?';
-  @override
-  String get studyOfferAction => 'Visa';
   @override
   String get settingsNewCardsPerDay => 'Nya kort per dag';
   @override
@@ -6538,15 +6622,12 @@ final class SwedishStrings extends Strings {
   String get shelfCatalogs => 'Kataloger';
   @override
   String get featureOffCatalogs =>
-      'Inga kataloger: Hyllan behåller bara bibliotekets egna böcker.';
+      'Inga kataloger: bara bibliotekets egna böcker.';
   @override
   String get shelfAddCatalog => 'Lägg till katalog';
   @override
   String get shelfNoCatalogs =>
       'Inga kataloger ännu. Lägg till en för att bläddra bland dess böcker.';
-  @override
-  String get shelfOfferBody =>
-      'Hyllan samlar dina kataloger och böcker. Visa den i navigeringen?';
   @override
   String get catalogEdit => 'Redigera';
   @override
@@ -6636,7 +6717,7 @@ final class SwedishStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Ladda ned till biblioteket';
   @override
-  String get tabShelf => 'Hylla';
+  String get tabShelf => 'Böcker';
   @override
   String get shelfInLibrary => 'I biblioteket';
   @override

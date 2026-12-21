@@ -8,6 +8,11 @@
 /// shows beside the text: the dock is not drawn then, and asking for it puts
 /// the panel away.
 ///
+/// The dock belongs to the notes: while a place covers the window's one pane
+/// (Home, Todo, the Journal) it gives up its room, and shows again, as it
+/// was, with the notes. A command that wants it meanwhile brings the notes
+/// back first.
+///
 /// The shell keeps the width it takes on screen (`_dockWidth` and the
 /// divider that drags it): that is the library's `dockWidth` setting,
 /// which the tree's own divider shares.
@@ -52,6 +57,8 @@ final class ShellDock {
     required this.onOpenHistory,
     required this.onOpenNoteFromLink,
     required this.onChanged,
+    required this.covered,
+    required this.uncover,
     this.unsaved,
     this.onOpenVersion,
   }) {
@@ -96,6 +103,12 @@ final class ShellDock {
   /// told of it afterwards (#1461).
   final UnsavedTracker? unsaved;
 
+  /// Whether a place covers the notes, and with them the dock.
+  final bool Function() covered;
+
+  /// Brings the notes back over the place that covers them.
+  final VoidCallback uncover;
+
   /// Whether the panel was asked for over the note, on a window without
   /// room for it beside the note. Not remembered: it is never part of
   /// the saved workspace, so a narrow window at startup (or after a
@@ -116,13 +129,24 @@ final class ShellDock {
   /// a desktop, a tablet, a phone in landscape — on the same rule.
   bool get room => windowWidth() >= RightDock.minWindowWidth;
 
-  /// Whether the dock shows beside the note: there is room, it was not
-  /// closed, and no reader's panel has its place.
-  bool get shown => room && workspace.value.dockOpen && !displaced;
+  /// Whether the dock can be shown at once where a note is: there is room
+  /// for it and the notes are on screen. What writes the dock's state
+  /// itself, without [showPanel], asks this: under a place the state would
+  /// change with nothing to see, and the way in goes another way.
+  bool get roomNow => room && !covered();
+
+  /// Whether the dock is open where it docks: there is room, it was not
+  /// closed, and no reader's panel has its place. A place over the notes may
+  /// still hide it.
+  bool get wouldShow => room && workspace.value.dockOpen && !displaced;
+
+  /// Whether the dock shows beside the note: [wouldShow], and the notes are
+  /// on screen.
+  bool get shown => wouldShow && !covered();
 
   /// Whether the panel shows over the note instead: a wide layout
-  /// without room for the dock, and the panel asked for.
-  bool get overlayShown => wide() && !room && _overlay;
+  /// without room for the dock, the panel asked for, and the notes on screen.
+  bool get overlayShown => wide() && !room && _overlay && !covered();
 
   /// Whether the toggle reads as on: the dock open where it docks, the
   /// overlay where it does not. Off while a reader's panel is in its place.
@@ -233,7 +257,11 @@ final class ShellDock {
   /// a reader's panel in its place it puts that away and shows the dock:
   /// one at a time, the last asked for.
   void toggleOpen() {
-    final instead = displaced;
+    // Under a place the dock is not on screen: the command brings the notes
+    // back with the dock open, not flip a state nobody sees.
+    final covering = covered();
+    if (covering) uncover();
+    final instead = displaced || covering;
     column.closePanel();
     if (room) {
       workspace.controller.update(
@@ -259,6 +287,7 @@ final class ShellDock {
     DockPane pane, {
     Rect? anchor,
   }) async {
+    if (covered()) uncover();
     if (wide() && room) {
       column.closePanel();
       workspace.controller.update((w) => w.withDock(open: true, pane: pane));

@@ -78,41 +78,31 @@ final class TreeSelectionFlow {
 
   /// [header] with the selection's header over it while the selection is on
   /// (#1549), at its height: the pane below does not move.
-  Widget overHeader(Widget header, {required double height}) => _over(
-    header,
-    top: true,
-    overlay: () => TreeSelectionHeader(marks: marks, height: height),
-  );
+  Widget overHeader(Widget header, {required double height}) =>
+      ListenableBuilder(
+        listenable: marks.selectingListenable,
+        builder: (context, _) => Stack(
+          children: [
+            header,
+            if (marks.selecting)
+              Positioned(
+                left: 0,
+                right: 0,
+                top: 0,
+                child: TreeSelectionHeader(marks: marks, height: height),
+              ),
+          ],
+        ),
+      );
 
-  /// [footer] with the bar over its foot while the selection is on: the
-  /// footer's own buttons are covered, not pushed down, and the pane above
-  /// does not move. A pane with no header [withCount] has the bar carry the
-  /// count too.
-  Widget overFooter(Widget footer, {required bool withCount}) => _over(
-    footer,
-    top: false,
-    overlay: () => bar(TreeSelectionBarShape.wide, withCount: withCount),
-  );
-
-  Widget _over(
-    Widget under, {
-    required bool top,
-    required Widget Function() overlay,
-  }) => ListenableBuilder(
+  /// The selection's bar, at the foot of the column while the selection is
+  /// on and nothing while it is not (#1549). It takes its height from the
+  /// pane above it, which keeps every row where it was.
+  Widget atFoot() => ListenableBuilder(
     listenable: marks.selectingListenable,
-    builder: (context, _) => Stack(
-      children: [
-        under,
-        if (marks.selecting)
-          Positioned(
-            left: 0,
-            right: 0,
-            top: top ? 0 : null,
-            bottom: top ? null : 0,
-            child: overlay(),
-          ),
-      ],
-    ),
+    builder: (context, _) => marks.selecting
+        ? bar(TreeSelectionBarShape.wide)
+        : const SizedBox.shrink(),
   );
 
   /// The bar of the marked rows' actions, [withCount] when it also carries

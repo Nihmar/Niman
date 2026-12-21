@@ -24,6 +24,7 @@ final class JournalDayEvents extends StatelessWidget {
     required this.events,
     required this.heading,
     this.eventTimesClock = false,
+    this.headed = true,
     this.onTapEvent,
     this.onEventMenu,
     super.key,
@@ -42,6 +43,10 @@ final class JournalDayEvents extends StatelessWidget {
   /// than as the file writes it (`9-12`) (#730).
   final bool eventTimesClock;
 
+  /// Whether the list carries its own label and room above it. A page that
+  /// heads the section itself says no.
+  final bool headed;
+
   /// An event's tap; null leaves the rows without one.
   final void Function(CalendarEntryEvent entry)? onTapEvent;
 
@@ -57,11 +62,13 @@ final class JournalDayEvents extends StatelessWidget {
       key: const Key('journal-events'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: 12),
+        if (headed) const SizedBox(height: 12),
         for (final goal in goals) _goalRow(context, goal, heading),
         if (events.isNotEmpty) ...[
-          const SizedBox(height: 8),
-          Text(AppStrings.journalEvents.toUpperCase(), style: heading),
+          if (headed) ...[
+            const SizedBox(height: 8),
+            Text(AppStrings.journalEvents.toUpperCase(), style: heading),
+          ],
           for (final event in events) _eventRow(context, event),
         ],
       ],

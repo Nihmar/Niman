@@ -2022,6 +2022,12 @@ final class SpanishStrings extends Strings {
   String get todoAddContext => '@ Contexto';
   @override
   String get todoAddHashtag => '# Etiqueta';
+  @override
+  String get todoColumnProjects => 'Proyectos';
+  @override
+  String get todoColumnContexts => 'Contextos';
+  @override
+  String get todoColumnTags => 'Etiquetas';
 
   // Task reminders (T-TD-07).
   @override
@@ -2126,7 +2132,7 @@ final class SpanishStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Cerrar';
   @override
-  String get tabFiles => 'Archivos';
+  String get tabFiles => 'Notas';
   @override
   String get tabSearch => 'Buscar';
   @override
@@ -2135,6 +2141,23 @@ final class SpanishStrings extends Strings {
   String get quickNoteTitle => 'Nota rápida';
   @override
   String get treeEmpty => 'Aún no hay notas';
+  @override
+  String get railHidePlace => 'Ocultar de la barra';
+  @override
+  String get emptyLibraryTitle => 'Aún no hay nada aquí';
+  @override
+  String get emptyLibraryBody =>
+      'Cada nota es un archivo Markdown en la carpeta que elegiste.';
+  @override
+  String get emptyLibraryWrite => 'Escribir la primera nota';
+  @override
+  String get emptyLibraryWriteHint => 'Ponle nombre y empieza a escribir';
+  @override
+  String get emptyLibraryImportFolderHint => 'También un vault de Obsidian';
+  @override
+  String get emptyLibraryImportNotion => 'Importar desde Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Desde el archivo exportado';
   @override
   String get selectANote => 'Selecciona una nota';
   @override
@@ -2628,6 +2651,10 @@ final class SpanishStrings extends Strings {
   @override
   String get journalEvents => 'Eventos';
   @override
+  String get journalDayEntry => 'Entrada del día';
+  @override
+  String get journalDayTasks => 'Tareas del día';
+  @override
   String journalWeek(int week) => 'Semana $week';
   @override
   String journalDueOn(String day) => 'Vence el $day';
@@ -2673,7 +2700,21 @@ final class SpanishStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Con ambos editores activados';
   @override
-  String get paletteHint => 'Buscar comandos y notas';
+  String get searchBoxLabel => 'Buscar o ejecutar';
+  @override
+  String get searchCloseTooltip => 'Cerrar la búsqueda';
+  @override
+  String get paletteAll => 'Todo';
+  @override
+  String get paletteShowAllBeside => 'Mostrar todos los resultados al lado';
+  @override
+  String get paletteShowAll => 'Mostrar todos los resultados';
+  @override
+  String paletteNewNote(String text) => 'Nueva nota «$text»';
+  @override
+  String get paletteFilterFooter => 'tab para filtrar';
+  @override
+  String get paletteHint => 'Buscar notas, tareas y comandos';
   @override
   String get paletteNoResults => 'Sin coincidencias';
   @override
@@ -3857,8 +3898,6 @@ final class SpanishStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Eliminar del servidor';
   @override
-  String get syncTooltip => 'Sincronizar';
-  @override
   String get syncStageConnecting => 'Conectando con el servidor…';
   @override
   String get syncStageComparing => 'Comparando con el servidor…';
@@ -4165,9 +4204,8 @@ final class SpanishStrings extends Strings {
   String get tourCreateTitle => 'Crear una nota';
   @override
   String get tourCreateBody =>
-      'Notas, listas, notas de voz, plantillas y carpetas empiezan '
-      'todas aquí. El mismo menú aparece en el móvil como el botón '
-      'redondo.';
+      'Notas, listas, notas de voz, plantillas, carpetas y la nota rápida '
+      'empiezan todas aquí.';
   @override
   String get tourNoteTitle => 'Una nota a la vez';
   @override
@@ -4198,19 +4236,53 @@ final class SpanishStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Abrirla';
   @override
-  String get tourTabsTitle => 'Todo es una pestaña';
-  @override
-  String get tourTabsBody =>
-      'Archivos, tareas, búsqueda, la nota rápida, ajustes. La '
-      'paleta de comandos llega a todas, y a cada comando, desde el '
-      'teclado.';
-  @override
   String get tourDockTitle => 'Esquema, etiquetas, historial';
   @override
   String get tourDockBody =>
       'El esquema de la nota, sus etiquetas y sus versiones '
       'pasadas, al lado. En el móvil el menú de la nota abre los '
       'mismos tres.';
+  @override
+  String get tourLibraryTitle => 'El menú de la biblioteca';
+  @override
+  String get tourLibraryBody =>
+      'Tu biblioteca aparece con su nombre al principio de la barra. Su '
+      'menú abre otra biblioteca, muestra la sincronización, importa una '
+      'carpeta y cierra esta.';
+  @override
+  String get tourPlacesBody =>
+      'Inicio, Notas, Tareas, Diario, Libros y Estudio, cada uno con su '
+      'nombre. Un clic derecho en uno abre su menú: abrirlo al lado de '
+      'tus notas, o ocultarlo de la barra.';
+  @override
+  String get tourBarBody =>
+      'Los cuatro lugares que más usas; Ajustes → Navegación los elige. '
+      'Los demás están en Más.';
+  @override
+  String get tourColumnTitle => 'Una columna para cada lugar';
+  @override
+  String get tourColumnBody =>
+      'Junto a las notas, cada lugar tiene su propia columna: el árbol de '
+      'Notas, las vistas de Tareas, el mes del Diario, las estanterías de '
+      'Libros, los mazos de Estudio. Pulsar el lugar en el que estás la '
+      'muestra o la oculta.';
+  @override
+  String get tourSearchBody =>
+      'Notas, tareas, comandos y ajustes en una sola búsqueda: escribe '
+      'para saltar a uno, o para ejecutarlo.';
+  @override
+  String get tourCreatePhoneBody =>
+      'El + abre la hoja Nuevo: una nota, una tarea, un evento, la '
+      'entrada de hoy del diario y el resto. Mantenido pulsado, hace lo '
+      'propio del lugar.';
+  @override
+  String get tourMoreBody =>
+      'Los lugares que la barra deja fuera, luego la biblioteca — '
+      'cambiar, sincronización, importar, papelera — y los Ajustes.';
+  @override
+  String get tourNotePhoneBody =>
+      'La nota en pantalla. Las notas que abriste siguen abiertas: el '
+      'número de su barra abre la lista.';
   @override
   String welcomePageOf(int page, int of) => '$page de $of';
 
@@ -5045,6 +5117,22 @@ final class SpanishStrings extends Strings {
   String get navigationScopeDevice => 'Solo en este dispositivo';
 
   @override
+  String get tabMore => 'Más';
+  @override
+  String get navigationPhoneBar => 'Barra del teléfono';
+  @override
+  String get navigationPhoneBarHint =>
+      'Hasta cuatro lugares están en la barra; los demás están en «Más».';
+  @override
+  String backToPlace(String place) => 'volver a $place';
+  @override
+  String get morePlaces => 'Lugares';
+  @override
+  String get moreImportConvert => 'Importar y convertir';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 conflicto' : '$count conflictos';
+  @override
   String get navigationAlwaysShown => 'Siempre visible';
   @override
   String get featuresTitle => 'Funciones';
@@ -5690,11 +5778,6 @@ final class SpanishStrings extends Strings {
   String studyStatsStreak(int days) => 'Racha en días: $days';
   @override
   String get studyStatsToday => 'Hoy';
-  @override
-  String get studyOfferBody =>
-      'Estudio muestra tus mazos. ¿Mostrarlo en la navegación?';
-  @override
-  String get studyOfferAction => 'Mostrar';
   @override
   String get settingsNewCardsPerDay => 'Tarjetas nuevas al día';
   @override
@@ -6583,17 +6666,12 @@ final class SpanishStrings extends Strings {
   String get shelfCatalogs => 'Catálogos';
   @override
   String get featureOffCatalogs =>
-      'Sin catálogos: la Estantería solo guarda los libros de la propia '
-      'biblioteca.';
+      'Sin catálogos: solo los libros de la propia biblioteca.';
   @override
   String get shelfAddCatalog => 'Añadir catálogo';
   @override
   String get shelfNoCatalogs =>
       'Aún no hay catálogos. Añade uno para explorar sus libros.';
-  @override
-  String get shelfOfferBody =>
-      'La Estantería reúne tus catálogos y tus libros. ¿Mostrarla en la '
-      'navegación?';
   @override
   String get catalogEdit => 'Editar';
   @override
@@ -6686,7 +6764,7 @@ final class SpanishStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Descargar a la biblioteca';
   @override
-  String get tabShelf => 'Estantería';
+  String get tabShelf => 'Libros';
   @override
   String get shelfInLibrary => 'En la biblioteca';
   @override

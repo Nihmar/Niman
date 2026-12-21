@@ -2065,6 +2065,12 @@ final class GreekStrings extends Strings {
   String get todoAddContext => '@ Πλαίσιο';
   @override
   String get todoAddHashtag => '# Ετικέτα';
+  @override
+  String get todoColumnProjects => 'Έργα';
+  @override
+  String get todoColumnContexts => 'Πλαίσια';
+  @override
+  String get todoColumnTags => 'Ετικέτες';
 
   // Task reminders (T-TD-07).
   @override
@@ -2169,7 +2175,7 @@ final class GreekStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Κλείσιμο';
   @override
-  String get tabFiles => 'Αρχεία';
+  String get tabFiles => 'Σημειώσεις';
   @override
   String get tabSearch => 'Αναζήτηση';
   @override
@@ -2178,6 +2184,23 @@ final class GreekStrings extends Strings {
   String get quickNoteTitle => 'Γρήγορη σημείωση';
   @override
   String get treeEmpty => 'Δεν υπάρχουν ακόμα σημειώσεις';
+  @override
+  String get railHidePlace => 'Απόκρυψη από τη γραμμή';
+  @override
+  String get emptyLibraryTitle => 'Δεν υπάρχει τίποτα εδώ ακόμη';
+  @override
+  String get emptyLibraryBody =>
+      'Κάθε σημείωση είναι ένα αρχείο Markdown στον φάκελο που επιλέξατε.';
+  @override
+  String get emptyLibraryWrite => 'Γράψτε την πρώτη σημείωση';
+  @override
+  String get emptyLibraryWriteHint => 'Δώστε της όνομα και αρχίστε να γράφετε';
+  @override
+  String get emptyLibraryImportFolderHint => 'Ακόμη και ένα vault του Obsidian';
+  @override
+  String get emptyLibraryImportNotion => 'Εισαγωγή από το Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Από το αρχείο εξαγωγής';
   @override
   String get selectANote => 'Επιλέξτε σημείωση';
   @override
@@ -2680,6 +2703,10 @@ final class GreekStrings extends Strings {
   @override
   String get journalEvents => 'Συμβάντα';
   @override
+  String get journalDayEntry => 'Καταχώριση της ημέρας';
+  @override
+  String get journalDayTasks => 'Καθήκοντα της ημέρας';
+  @override
   String journalWeek(int week) => 'Εβδομάδα $week';
   @override
   String journalDueOn(String day) => 'Προθεσμία $day';
@@ -2727,7 +2754,21 @@ final class GreekStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Με ενεργούς και τους δύο επεξεργαστές';
   @override
-  String get paletteHint => 'Αναζήτηση εντολών και σημειώσεων';
+  String get searchBoxLabel => 'Αναζήτηση ή εκτέλεση';
+  @override
+  String get searchCloseTooltip => 'Κλείσιμο αναζήτησης';
+  @override
+  String get paletteAll => 'Όλα';
+  @override
+  String get paletteShowAllBeside => 'Εμφάνιση όλων των αποτελεσμάτων στο πλάι';
+  @override
+  String get paletteShowAll => 'Εμφάνιση όλων των αποτελεσμάτων';
+  @override
+  String paletteNewNote(String text) => 'Νέα σημείωση «$text»';
+  @override
+  String get paletteFilterFooter => 'tab για φιλτράρισμα';
+  @override
+  String get paletteHint => 'Αναζήτηση σημειώσεων, καθηκόντων και εντολών';
   @override
   String get paletteNoResults => 'Κανένα αποτέλεσμα';
   @override
@@ -3941,8 +3982,6 @@ final class GreekStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Διαγραφή από τον διακομιστή';
   @override
-  String get syncTooltip => 'Συγχρονισμός';
-  @override
   String get syncStageConnecting => 'Σύνδεση με τον διακομιστή…';
   @override
   String get syncStageComparing => 'Σύγκριση με τον διακομιστή…';
@@ -4257,9 +4296,8 @@ final class GreekStrings extends Strings {
   String get tourCreateTitle => 'Φτιάξε μια σημείωση';
   @override
   String get tourCreateBody =>
-      'Σημειώσεις, λίστες, φωνητικές σημειώσεις, πρότυπα και '
-      'φάκελοι ξεκινούν όλα εδώ. Το ίδιο μενού εμφανίζεται στο '
-      'τηλέφωνο ως το στρογγυλό κουμπί.';
+      'Σημειώσεις, λίστες, φωνητικές σημειώσεις, πρότυπα, φάκελοι και η '
+      'γρήγορη σημείωση ξεκινούν όλα εδώ.';
   @override
   String get tourNoteTitle => 'Μία σημείωση τη φορά';
   @override
@@ -4290,19 +4328,53 @@ final class GreekStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Άνοιξέ το';
   @override
-  String get tourTabsTitle => 'Όλα είναι καρτέλα';
-  @override
-  String get tourTabsBody =>
-      'Αρχεία, εργασίες, αναζήτηση, η γρήγορη σημείωση, ρυθμίσεις. '
-      'Η παλέτα εντολών τα φτάνει όλα, και κάθε εντολή, από το '
-      'πληκτρολόγιο.';
-  @override
   String get tourDockTitle => 'Διάρθρωση, ετικέτες, ιστορικό';
   @override
   String get tourDockBody =>
       'Η διάρθρωση της σημείωσης, οι ετικέτες και οι περασμένες '
       'εκδόσεις της, δίπλα. Στο τηλέφωνο το μενού της σημείωσης '
       'ανοίγει τα ίδια τρία.';
+  @override
+  String get tourLibraryTitle => 'Το μενού της βιβλιοθήκης';
+  @override
+  String get tourLibraryBody =>
+      'Η βιβλιοθήκη σου αναγράφεται στην κορυφή της γραμμής. Το μενού της '
+      'ανοίγει άλλη βιβλιοθήκη, δείχνει τον συγχρονισμό, εισάγει έναν '
+      'φάκελο και κλείνει αυτή.';
+  @override
+  String get tourPlacesBody =>
+      'Αρχική, Σημειώσεις, Καθήκοντα, Ημερολόγιο, Βιβλία και Μελέτη, το '
+      'καθένα με το όνομά του. Δεξί κλικ σε ένα ανοίγει το μενού του: '
+      'άνοιξέ το δίπλα στις σημειώσεις σου ή απόκρυψέ το από τη γραμμή.';
+  @override
+  String get tourBarBody =>
+      'Τα τέσσερα μέρη που χρησιμοποιείς περισσότερο· τα επιλέγουν οι '
+      'Ρυθμίσεις → Πλοήγηση. Τα υπόλοιπα είναι στο Περισσότερα.';
+  @override
+  String get tourColumnTitle => 'Μια στήλη για κάθε μέρος';
+  @override
+  String get tourColumnBody =>
+      'Δίπλα στις σημειώσεις, κάθε μέρος έχει τη δική του στήλη: το '
+      'δέντρο των Σημειώσεων, τις προβολές των Καθηκόντων, τον μήνα του '
+      'Ημερολογίου, τα ράφια των Βιβλίων, τις τράπουλες της Μελέτης. Αν '
+      'πατήσεις το μέρος όπου βρίσκεσαι, εμφανίζεται ή κρύβεται.';
+  @override
+  String get tourSearchBody =>
+      'Σημειώσεις, καθήκοντα, εντολές και ρυθμίσεις σε μία αναζήτηση: '
+      'πληκτρολόγησε για να πας σε ένα ή να το εκτελέσεις.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Το + ανοίγει το φύλλο Νέο: μια σημείωση, ένα καθήκον, ένα συμβάν, '
+      'τη σημερινή καταχώριση ημερολογίου και τα υπόλοιπα. Με '
+      'παρατεταμένο πάτημα κάνει αυτό για το οποίο είναι το μέρος.';
+  @override
+  String get tourMoreBody =>
+      'Τα μέρη που αφήνει η γραμμή, μετά η βιβλιοθήκη — αλλαγή, '
+      'συγχρονισμός, εισαγωγή, σκουπιδιέρα — και οι Ρυθμίσεις.';
+  @override
+  String get tourNotePhoneBody =>
+      'Η σημείωση στην οθόνη. Οι σημειώσεις που άνοιξες μένουν ανοιχτές: '
+      'ο αριθμός στη γραμμή της ανοίγει τη λίστα τους.';
   @override
   String welcomePageOf(int page, int of) => '$page από $of';
 
@@ -5144,6 +5216,23 @@ final class GreekStrings extends Strings {
   String get navigationScopeDevice => 'Μόνο σε αυτή τη συσκευή';
 
   @override
+  String get tabMore => 'Περισσότερα';
+  @override
+  String get navigationPhoneBar => 'Γραμμή τηλεφώνου';
+  @override
+  String get navigationPhoneBarHint =>
+      'Έως τέσσερα μέρη μένουν στη γραμμή, τα υπόλοιπα είναι στο '
+      '«Περισσότερα».';
+  @override
+  String backToPlace(String place) => 'πίσω στο $place';
+  @override
+  String get morePlaces => 'Μέρη';
+  @override
+  String get moreImportConvert => 'Εισαγωγή και μετατροπή';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 σύγκρουση' : '$count συγκρούσεις';
+  @override
   String get navigationAlwaysShown => 'Πάντα ορατό';
   @override
   String get featuresTitle => 'Λειτουργίες';
@@ -5795,11 +5884,6 @@ final class GreekStrings extends Strings {
   String studyStatsStreak(int days) => 'Σερί σε ημέρες: $days';
   @override
   String get studyStatsToday => 'Σήμερα';
-  @override
-  String get studyOfferBody =>
-      'Η Μελέτη δείχνει τις τράπουλές σας. Να εμφανίζεται στην πλοήγηση;';
-  @override
-  String get studyOfferAction => 'Εμφάνιση';
   @override
   String get settingsNewCardsPerDay => 'Νέες κάρτες ανά ημέρα';
   @override
@@ -6705,18 +6789,13 @@ final class GreekStrings extends Strings {
   String get shelfCatalogs => 'Κατάλογοι';
   @override
   String get featureOffCatalogs =>
-      'Χωρίς καταλόγους: το Ράφι κρατά μόνο τα βιβλία της ίδιας της '
-      'βιβλιοθήκης.';
+      'Χωρίς καταλόγους: μόνο τα βιβλία της ίδιας της βιβλιοθήκης.';
   @override
   String get shelfAddCatalog => 'Προσθήκη καταλόγου';
   @override
   String get shelfNoCatalogs =>
       'Δεν υπάρχουν ακόμη κατάλογοι. Προσθέστε έναν για να περιηγηθείτε στα '
       'βιβλία του.';
-  @override
-  String get shelfOfferBody =>
-      'Το Ράφι περιέχει τους καταλόγους και τα βιβλία σας. Να εμφανιστεί στην '
-      'πλοήγηση;';
   @override
   String get catalogEdit => 'Επεξεργασία';
   @override
@@ -6808,7 +6887,7 @@ final class GreekStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Λήψη στη βιβλιοθήκη';
   @override
-  String get tabShelf => 'Ράφι';
+  String get tabShelf => 'Βιβλία';
   @override
   String get shelfInLibrary => 'Στη βιβλιοθήκη';
   @override

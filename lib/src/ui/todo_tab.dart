@@ -102,6 +102,13 @@ final class _TodoTabState extends State<TodoTab> {
   /// not published yet.
   final TodoModelCache _cache = TodoModelCache();
 
+  /// The list's scroll position: a row of the Todo column starts the list
+  /// over from the top, the list itself staying where it is.
+  final ScrollController _scroll = ScrollController();
+
+  /// How many times the column had asked for the top when last drawn.
+  late int _seenTop = widget.view.topRequests;
+
   /// The task shown beside the list on a tablet (#1266), or null.
   TodoRowItem? _panel;
 
@@ -131,6 +138,7 @@ final class _TodoTabState extends State<TodoTab> {
   @override
   void dispose() {
     widget.controller.removeListener(_onPublished);
+    _scroll.dispose();
     super.dispose();
   }
 
@@ -146,6 +154,15 @@ final class _TodoTabState extends State<TodoTab> {
   }
 
   DateTime get _today => todoDayOf(widget.clock);
+
+  /// A row of the Todo column asked for the list from its top.
+  void _startOverIfAsked() {
+    if (_seenTop == widget.view.topRequests) return;
+    _seenTop = widget.view.topRequests;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _scroll.hasClients) _scroll.jumpTo(0);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -173,6 +190,7 @@ final class _TodoTabState extends State<TodoTab> {
             final snapshot = controller.snapshot;
             final reminders = widget.reminders;
             final model = snapshot == null ? null : _modelOf(snapshot);
+            _startOverIfAsked();
             return Column(
               children: [
                 if (reminders != null) ReminderHealthBanner(service: reminders),
@@ -280,6 +298,7 @@ final class _TodoTabState extends State<TodoTab> {
                   onRewrite: _rewrite,
                   onToggleSection: _toggleSection,
                   links: widget.links,
+                  scroll: _scroll,
                 )
               : TodoPhoneList(
                   items: _itemsOf(model),
@@ -291,6 +310,7 @@ final class _TodoTabState extends State<TodoTab> {
                   onSwipeDelete: _swipeDelete,
                   onToggleSection: _toggleSection,
                   links: widget.links,
+                  scroll: _scroll,
                 ),
         ),
       ],

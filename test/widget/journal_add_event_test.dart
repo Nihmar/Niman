@@ -61,7 +61,7 @@ void main() {
           onOpenDay: (day, {confirmed = false}) =>
               openedDays.add((day, confirmed)),
           eventsOn: at.eventsFor,
-          knownTokens: const {'+thesis'},
+          knownTokens: () => const {'+thesis'},
           calendarFile: at.file,
           onAddEvent: (day, event) => added.add((day, event)),
           onAddTask: addedTasks.add,

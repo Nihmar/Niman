@@ -1,35 +1,43 @@
-# Shelf
+# Books
 
-The **Shelf** is the place for a library's books: the EPUBs, PDFs and comics
+**Books** is the place for a library's books: the EPUBs, PDFs and comics
 in it, and the OPDS **catalogs** (a Calibre-Web, a Kavita, a Komga, a
 Jellyfin library) a library can browse. It is one of the destinations of the
-rail and the bottom bar, between Home and Study.
+rail, and on a phone of [More](platforms.md#the-phones-bar) unless it is put
+in the bar, between Journal and Study.
 
 It shows all the library's books with their covers, the ones you are reading
 first, with a search, filters and an order; and it browses the catalogs and
 **downloads** their books into the library.
 
-## The tab starts hidden
+## Opening it
 
-A library with no books and no catalog has no use for a Shelf, so it starts
-hidden, as [Study](flashcards.md#study-the-decks) does. It is offered once, when
-the library has its first book or a catalog is added: a note at the bottom says
-*The Shelf holds your catalogs and your books*, with **Show**. You can also show it any time from
-**Settings → Navigation**, and `Ctrl+8` or the palette's **Go to: Shelf**
-reach it while it is hidden.
+`Ctrl+5`, or the palette's **Go to: Books**. A library with no use for it can
+hide it in **Settings → Navigation**; the key and the palette still reach it.
 
 It follows the **PDF, EPUB and comic readers** switch of
-[Features](features.md): with the readers off there is no Shelf at all.
+[Features](features.md): with the readers off it is not there at all.
 
 ## The shape of it
 
-- **On a computer, and on a tablet in landscape**, a column stands beside the
-  page: **In the library**, and under **Catalogs** each catalog of the
-  library with **Add catalog**. The tree steps aside, as it does for Home.
-- **On a phone, and on a tablet held upright**, there is no column: the
-  library's page is the tab, with a **Catalogs** button in its title row. The button
-  opens the list of catalogs (with **Add catalog**), and a catalog opens on a
-  page of its own.
+- **On a computer, and on a tablet**, Books is a page in the pane, with its own
+  column in the left island in place of the tree: **All**, **Reading**,
+  **Unread** and **Read**, each with how many books it holds, and under
+  **Catalogs** each catalog of the library with **Add catalog**. A row shows
+  exactly that — a read state clears the search and the other filters — and
+  the page's title names the read state. The selected row is the one the page shows; when
+  the filters in the page's header make another mix, no row is selected, and
+  while a catalog is open its row is. The sidebar's toggle (`F9`) hides the
+  column and pressing **Books** again does too; a tablet's column lies over
+  the page and closes when a row is picked.
+- **With the column hidden, or lying over the page**, the page's header has
+  the read states as chips and a **Catalogs** button, which opens the list of
+  catalogs (with **Add catalog**); a catalog opens on a page of its own.
+- **On a phone**, there is no column: the library's page opens with a back
+  arrow (from More, unless Books is in the bar), with the same **Catalogs**
+  button in its title row, and the filters that do not
+  fit open from **Filters**. It is the same on a tablet held upright, where
+  the column is there to lay over the page.
 
 ### In the library
 
@@ -41,7 +49,7 @@ book's [own page](#a-books-page).
 The title is the one the book gives itself; a file that gives none, as many
 PDFs do, shows its name. The cover is the book's own, the first page of a
 comic or of a PDF, or a plain tile with the title. Niman starts reading the
-books the first time you open the Shelf, in the background, so in a large
+books the first time you open Books, in the background, so in a large
 library titles fill in little by little. Covers are kept on the device: they
 are not in the library and do not sync.
 
@@ -54,7 +62,8 @@ in any order, and capitals and accents do not matter.
 
 **Filters** narrow the grid, and work together:
 
-- **Reading**, **Unread** and **Read**, each with how many there are. A book is
+- **Reading**, **Unread** and **Read**, each with how many there are, in the
+  column or, where the column is not beside the page, as chips. A book is
   *Read* when its note says you finished it, whatever page it is at; *Reading*
   when you opened it and are not at its end; *Unread* otherwise.
 - **EPUB**, **PDF** or **Comics**.
@@ -70,15 +79,15 @@ title), title, author, rating or date added. The date added is the file's date o
 creation; on Linux and Android, which do not report one, it is its last change
 (see [platforms](platforms.md#date-created)).
 
-On a computer and on a tablet in landscape the filters are above the grid. On a
-tablet held upright and on a phone the reading states are there, and
-**Filters** opens the others. The filters go with the Shelf's other pages: they
+On a computer and on a tablet the filters are above the grid. On a tablet held
+upright and on a phone the reading states are there, and **Filters** opens the
+others. The filters go with the other pages of Books: they
 stay while you visit a catalog, and start again with the app.
 
 ### A book's page
 
-Beside the column on a computer and on a tablet in landscape, and on a page of
-its own elsewhere:
+In the pane, where the library's page was, on a computer and on a tablet in
+landscape, and on a page of its own on a phone and on a tablet held upright:
 
 - **Open**, or **Continue reading** for a book you are in the middle of. **Read
   again from the start** forgets the place you were at, on this device and on
@@ -111,13 +120,13 @@ On another device the catalog is there and asks for its password the first
 time it is opened.
 
 Catalogs follow their own switch in [Features](features.md), **Catalogs**
-(under the readers): off, the Shelf shows only the library's own books and
+(under the readers): off, Books shows only the library's own books and
 the palette has no **Add catalog**.
 
 ### Adding one
 
-**Add catalog** is in the Shelf's column or Catalogs page, in
-**Settings → Catalogs** (the way in while the Shelf is still hidden), and in
+**Add catalog** is in the Books column or on the Catalogs page, in
+**Settings → Catalogs**, and in
 the command palette.
 
 - **Address** of the catalog's root feed. With no scheme, `https://` is
@@ -218,7 +227,7 @@ the library.
 - **While it goes.** The book is written under a hidden name and put in its
   place only when it is whole, so the library, the search and the sync never
   see half a book. **Cancel** stops it and leaves nothing behind.
-- **It goes on without the page.** Leave the Shelf, close the page, turn the
+- **It goes on without the page.** Leave Books, close the page, turn the
   tablet or resize the window: the download is the library's, not the
   screen's. It stops when the library is closed.
 - **When it fails**, a note says which book and why — no room left on the
@@ -230,7 +239,7 @@ the library.
   on this device and on every device the library syncs to, with **Open**. An
   entry stays *In the library* only while its file does: delete it and the
   row offers **Download** again.
-- **Open** closes the pages the Shelf pushed over the app (on a phone) and
+- **Open** closes the pages Books pushed over the app (on a phone) and
   opens the book in its reader.
 - **DRM.** A protected book is shown and never downloaded; a format Niman
   does not open is listed and disabled.
@@ -282,7 +291,7 @@ before.
   address or another user for the catalog, and the comic closes: what it read
   is not that catalog's any more. A new password or a new trusted certificate
   does not close it; it reads on with them. Opening a book of the library
-  takes the comic away with the Shelf's other pages.
+  takes the comic away with the other pages of Books.
 - What needs a file or a note — *Open in default app*, a link to a page,
   annotating, text recognition — is greyed, as for a comic opened from outside
   a library.
@@ -299,6 +308,6 @@ or removing it, lets go of what was fetched with the old one.
 
 ## Platforms
 
-The Shelf is the same on Android, Linux, Windows, macOS and iOS; only its
+Books is the same on Android, Linux, Windows, macOS and iOS; only its
 shape follows the window, as above. The password is kept in each system's
 own secure storage (see [platforms](platforms.md)).

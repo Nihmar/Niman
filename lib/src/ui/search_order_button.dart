@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/search/query/search_order.dart';
 import 'package:niman/src/ui/menu_choice_item.dart';
-import 'package:niman/src/ui/shell_tree_footer.dart' show sortOrderLabel;
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/tree_sort_toggle.dart' show sortOrderLabel;
 
 /// The order of the search results (#1462, #1506): relevance, last modified
 /// or name, in a menu that checks the one in use.
@@ -33,14 +33,15 @@ final class SearchOrderButton extends StatelessWidget {
           key: Key('search-order-${choice.name}'),
           value: choice,
           checked: choice == order,
-          label: _label(choice),
+          label: searchOrderLabel(choice),
         ),
     ],
   );
-
-  static String _label(SearchOrder order) => switch (order) {
-    SearchOrder.relevance => AppStrings.searchOrderRelevance,
-    SearchOrder.modified => sortOrderLabel(TreeOrder.modified),
-    SearchOrder.name => sortOrderLabel(TreeOrder.name),
-  };
 }
+
+/// What a menu calls [order].
+String searchOrderLabel(SearchOrder order) => switch (order) {
+  SearchOrder.relevance => AppStrings.searchOrderRelevance,
+  SearchOrder.modified => sortOrderLabel(TreeOrder.modified),
+  SearchOrder.name => sortOrderLabel(TreeOrder.name),
+};

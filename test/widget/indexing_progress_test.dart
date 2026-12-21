@@ -1,12 +1,12 @@
 // A library indexed for the first time opens on its tree and reads its notes
-// behind it (#1073, #1068). While it does, the tree's footer counts the notes
-// read, and Search and Tags say what they list may be partial.
+// behind it (#1073, #1068). While it does, the line at the tree column's foot
+// counts the notes read, and Search and Tags say what they list may be partial.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/db/index_scan.dart';
 import 'package:niman/src/library/indexing_status.dart';
+import 'package:niman/src/ui/indexing_notice.dart';
 import 'package:niman/src/ui/search_screen.dart';
-import 'package:niman/src/ui/shell_tree_footer.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tags_screen.dart';
 
@@ -31,13 +31,8 @@ void main() {
       home: Scaffold(
         body: Column(
           children: [
-            const Spacer(),
-            TreeFooterBar(
-              controller: session,
-              onNewItem: (_) {},
-              syncButton: const SizedBox.shrink(),
-              sortToggle: const SizedBox.shrink(),
-            ),
+            const Expanded(child: SizedBox.expand(key: Key('pane'))),
+            IndexingFooterLine(controller: session),
           ],
         ),
       ),
@@ -60,11 +55,11 @@ void main() {
     );
   });
 
-  testWidgets('the footer line goes with the pass and moves no button', (
+  testWidgets('the foot line goes with the pass and moves nothing above it', (
     tester,
   ) async {
     await pumpFooter(tester);
-    final before = tester.getTopLeft(find.byKey(const Key('new-item-menu')));
+    final before = tester.getTopLeft(find.byKey(const Key('pane')));
     expect(find.byKey(const Key('indexing-footer')), findsNothing);
 
     session
@@ -73,9 +68,9 @@ void main() {
     await tester.pump();
     expect(find.byKey(const Key('indexing-footer')), findsOne);
     expect(
-      tester.getTopLeft(find.byKey(const Key('new-item-menu'))),
+      tester.getTopLeft(find.byKey(const Key('pane'))),
       before,
-      reason: 'the line comes in above the bar',
+      reason: 'the line comes in under the pane',
     );
 
     session

@@ -1,7 +1,9 @@
 // #7: the strip over a journal entry — its day, and the entries around it.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/ui/journal/journal_sources.dart';
 import 'package:niman/src/ui/journal/journal_strip.dart';
+import 'package:niman/src/ui/journal/journal_strip_tallies.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 
 import '../fakes/detail_pane_harness.dart';
@@ -13,6 +15,7 @@ void main() {
     WidgetTester tester, {
     required DateTime day,
     List<DateTime> days = const [],
+    JournalSources? sources,
   }) async {
     final calls = <String>[];
     await tester.pumpWidget(
@@ -24,6 +27,13 @@ void main() {
             entryDays: () async => days,
             onPrevious: () => calls.add('previous'),
             onNext: () => calls.add('next'),
+            tallies: sources == null
+                ? null
+                : JournalStripTallies(
+                    day: day,
+                    sources: sources,
+                    onPressed: () => calls.add('day'),
+                  ),
           ),
         ),
       ),
@@ -31,6 +41,44 @@ void main() {
     await tester.pumpAndSettle();
     return calls;
   }
+
+  testWidgets('the tasks of the day are counted at its right, and follow the '
+      'list; a library without the calendar has no events', (tester) async {
+    final list = ValueNotifier(const ['Call', 'Pay']);
+    addTearDown(list.dispose);
+    final calls = await pump(
+      tester,
+      day: today,
+      sources: JournalSources(dueOn: (_) => list.value, tasksChanged: list),
+    );
+    final tasks = find.byKey(const Key('journal-strip-tasks'));
+    expect(find.descendant(of: tasks, matching: find.text('2')), findsOne);
+    expect(find.byKey(const Key('journal-strip-events')), findsNothing);
+    final at = tester.getRect(tasks);
+
+    list.value = const [];
+    await tester.pump();
+    expect(find.descendant(of: tasks, matching: find.text('0')), findsOne);
+    expect(tester.getRect(tasks), at, reason: 'nothing moves at zero');
+    await tester.tap(tasks);
+    expect(calls, ['day']);
+  });
+
+  testWidgets('a narrow pane keeps the days and drops the counts', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(420, 700);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pump(
+      tester,
+      day: today,
+      sources: JournalSources(dueOn: (_) => const ['Call']),
+    );
+    expect(tester.takeException(), isNull);
+    expect(find.byKey(const Key('journal-strip-tasks')), findsNothing);
+    expect(find.byKey(const Key('journal-next')), findsOne);
+  });
 
   testWidgets('today: its date, the badge, and nowhere further', (
     tester,

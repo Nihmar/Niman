@@ -2057,6 +2057,12 @@ final class RomanianStrings extends Strings {
   String get todoAddContext => '@ Context';
   @override
   String get todoAddHashtag => '# Etichetă';
+  @override
+  String get todoColumnProjects => 'Proiecte';
+  @override
+  String get todoColumnContexts => 'Contexte';
+  @override
+  String get todoColumnTags => 'Etichete';
 
   // Task reminders (T-TD-07).
   @override
@@ -2157,7 +2163,7 @@ final class RomanianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Închide';
   @override
-  String get tabFiles => 'Fișiere';
+  String get tabFiles => 'Note';
   @override
   String get tabSearch => 'Căutare';
   @override
@@ -2166,6 +2172,23 @@ final class RomanianStrings extends Strings {
   String get quickNoteTitle => 'Notă rapidă';
   @override
   String get treeEmpty => 'Nicio notă încă';
+  @override
+  String get railHidePlace => 'Ascunde din bară';
+  @override
+  String get emptyLibraryTitle => 'Nu este încă nimic aici';
+  @override
+  String get emptyLibraryBody =>
+      'Fiecare notă este un fișier Markdown din dosarul pe care l-ai ales.';
+  @override
+  String get emptyLibraryWrite => 'Scrie prima notă';
+  @override
+  String get emptyLibraryWriteHint => 'Dă-i un nume și începe să scrii';
+  @override
+  String get emptyLibraryImportFolderHint => 'Și un seif Obsidian';
+  @override
+  String get emptyLibraryImportNotion => 'Importă din Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Din fișierul exportat';
   @override
   String get selectANote => 'Alege o notă';
   @override
@@ -2648,6 +2671,10 @@ final class RomanianStrings extends Strings {
   @override
   String get journalEvents => 'Evenimente';
   @override
+  String get journalDayEntry => 'Intrarea zilei';
+  @override
+  String get journalDayTasks => 'Sarcinile zilei';
+  @override
   String journalWeek(int week) => 'Săptămâna $week';
   @override
   String journalDueOn(String day) => 'Scadent $day';
@@ -2691,7 +2718,21 @@ final class RomanianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Cu ambele editoare activate';
   @override
-  String get paletteHint => 'Caută comenzi și note';
+  String get searchBoxLabel => 'Caută sau rulează';
+  @override
+  String get searchCloseTooltip => 'Închide căutarea';
+  @override
+  String get paletteAll => 'Tot';
+  @override
+  String get paletteShowAllBeside => 'Arată toate rezultatele alături';
+  @override
+  String get paletteShowAll => 'Arată toate rezultatele';
+  @override
+  String paletteNewNote(String text) => 'Notă nouă „$text”';
+  @override
+  String get paletteFilterFooter => 'tab pentru filtrare';
+  @override
+  String get paletteHint => 'Caută note, sarcini și comenzi';
   @override
   String get paletteNoResults => 'Nimic nu se potrivește';
   @override
@@ -3889,8 +3930,6 @@ final class RomanianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Șterge de pe server';
   @override
-  String get syncTooltip => 'Sincronizează';
-  @override
   String get syncStageConnecting => 'Conectare la server…';
   @override
   String get syncStageComparing => 'Comparare cu serverul…';
@@ -4205,8 +4244,8 @@ final class RomanianStrings extends Strings {
   String get tourCreateTitle => 'Creează o notă';
   @override
   String get tourCreateBody =>
-      'Notițe, liste, note vocale, șabloane și dosare încep toate '
-      'de aici. Același meniu apare pe telefon ca butonul rotund.';
+      'Notele, listele, notele vocale, șabloanele, dosarele și nota '
+      'rapidă încep toate de aici.';
   @override
   String get tourNoteTitle => 'O notă odată';
   @override
@@ -4237,18 +4276,52 @@ final class RomanianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Deschide-o';
   @override
-  String get tourTabsTitle => 'Totul este o filă';
-  @override
-  String get tourTabsBody =>
-      'Fișiere, sarcini, căutare, nota rapidă, setări. Paleta de '
-      'comenzi ajunge la toate, și la fiecare comandă, de la '
-      'tastatură.';
-  @override
   String get tourDockTitle => 'Structură, etichete, istoric';
   @override
   String get tourDockBody =>
       'Structura notei, etichetele și versiunile ei trecute, '
       'alături. Pe telefon meniul notei deschide aceleași trei.';
+  @override
+  String get tourLibraryTitle => 'Meniul bibliotecii';
+  @override
+  String get tourLibraryBody =>
+      'Biblioteca ta are numele în capul barei. Meniul ei deschide altă '
+      'bibliotecă, arată sincronizarea, importă un dosar și o închide pe '
+      'aceasta.';
+  @override
+  String get tourPlacesBody =>
+      'Acasă, Note, De făcut, Jurnal, Cărți și Studiu, fiecare cu numele '
+      'lui. Un clic dreapta pe unul deschide meniul lui: deschide-l lângă '
+      'notele tale sau ascunde-l din bară.';
+  @override
+  String get tourBarBody =>
+      'Cele patru locuri pe care le folosești cel mai mult; le alege '
+      'Setări → Navigare. Celelalte sunt sub Mai mult.';
+  @override
+  String get tourColumnTitle => 'O coloană pentru fiecare loc';
+  @override
+  String get tourColumnBody =>
+      'Lângă note, fiecare loc are propria coloană: arborele Notelor, '
+      'vederile din De făcut, luna Jurnalului, rafturile Cărților, '
+      'pachetele din Studiu. Apăsarea locului în care ești o arată sau o '
+      'ascunde.';
+  @override
+  String get tourSearchBody =>
+      'Note, sarcini, comenzi și setări într-o singură căutare: scrie ca '
+      'să sari la una sau ca s-o rulezi.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Plusul deschide foaia Nou: o notă, o sarcină, un eveniment, '
+      'intrarea de azi din jurnal și restul. Ținut apăsat, face ceea ce e '
+      'locul menit să facă.';
+  @override
+  String get tourMoreBody =>
+      'Locurile pe care bara le lasă deoparte, apoi biblioteca — '
+      'schimbare, sincronizare, import, coș — și Setările.';
+  @override
+  String get tourNotePhoneBody =>
+      'Nota de pe ecran. Notele pe care le-ai deschis rămân deschise: '
+      'numărul din bara ei deschide lista lor.';
   @override
   String welcomePageOf(int page, int of) => '$page din $of';
 
@@ -5086,6 +5159,22 @@ final class RomanianStrings extends Strings {
   String get navigationScopeDevice => 'Doar pe acest dispozitiv';
 
   @override
+  String get tabMore => 'Mai mult';
+  @override
+  String get navigationPhoneBar => 'Bara telefonului';
+  @override
+  String get navigationPhoneBarHint =>
+      'În bară rămân până la patru locuri, celelalte sunt la „Mai mult”.';
+  @override
+  String backToPlace(String place) => 'înapoi la $place';
+  @override
+  String get morePlaces => 'Locuri';
+  @override
+  String get moreImportConvert => 'Importă și convertește';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 conflict' : '$count conflicte';
+  @override
   String get navigationAlwaysShown => 'Mereu vizibil';
   @override
   String get featuresTitle => 'Funcții';
@@ -5728,11 +5817,6 @@ final class RomanianStrings extends Strings {
   String studyStatsStreak(int days) => 'Serie în zile: $days';
   @override
   String get studyStatsToday => 'Astăzi';
-  @override
-  String get studyOfferBody =>
-      'Studiu îți arată pachetele. Îl afișezi în navigare?';
-  @override
-  String get studyOfferAction => 'Afișează';
   @override
   String get settingsNewCardsPerDay => 'Cărți noi pe zi';
   @override
@@ -6627,15 +6711,12 @@ final class RomanianStrings extends Strings {
   String get shelfCatalogs => 'Cataloage';
   @override
   String get featureOffCatalogs =>
-      'Fără cataloage: Raftul păstrează doar cărțile bibliotecii înseși.';
+      'Fără cataloage: doar cărțile bibliotecii înseși.';
   @override
   String get shelfAddCatalog => 'Adaugă catalog';
   @override
   String get shelfNoCatalogs =>
       'Încă nu există cataloage. Adaugă unul ca să-i răsfoiești cărțile.';
-  @override
-  String get shelfOfferBody =>
-      'Raftul cuprinde cataloagele și cărțile tale. Îl afișez în navigare?';
   @override
   String get catalogEdit => 'Editează';
   @override
@@ -6725,7 +6806,7 @@ final class RomanianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Descarcă în bibliotecă';
   @override
-  String get tabShelf => 'Raft';
+  String get tabShelf => 'Cărți';
   @override
   String get shelfInLibrary => 'În bibliotecă';
   @override

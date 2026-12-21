@@ -106,7 +106,12 @@ void main() {
     tester,
   ) async {
     await pump(tester);
-    await record(tester, AppCommand.newNote, LogicalKeyboardKey.keyB);
+    await record(
+      tester,
+      AppCommand.newNote,
+      LogicalKeyboardKey.f9,
+      control: false,
+    );
     final dialog = find.byKey(const Key('shortcut-conflict'));
     expect(dialog, findsOne);
     expect(
@@ -120,8 +125,24 @@ void main() {
     );
     await tester.tap(find.byKey(const Key('shortcut-conflict-yes')));
     await tester.pumpAndSettle();
-    // Ctrl+B is Bold in the editors since #205: taking it is allowed,
-    // after the warning that says so.
+    final map = AppKeyMap.current.value;
+    expect(map.commandsOn(const SingleActivator(LogicalKeyboardKey.f9)), [
+      AppCommand.newNote,
+    ]);
+    expect(map.bindingOf(AppCommand.toggleSidebar), isNull);
+  });
+
+  // The sidebar ships F9, and Ctrl+B only as a second key that gives
+  // way: the editors' bold is a warning, not a conflict with the sidebar.
+  testWidgets("Ctrl+B is the editors' bold: taking it asks once, and the "
+      'sidebar does not stand in the way', (tester) async {
+    await pump(tester);
+    expect(
+      KeyMap.defaults.bindingOf(AppCommand.toggleSidebar),
+      const SingleActivator(LogicalKeyboardKey.f9),
+    );
+    await record(tester, AppCommand.newNote, LogicalKeyboardKey.keyB);
+    expect(find.byKey(const Key('shortcut-conflict')), findsNothing);
     await tester.tap(find.byKey(const Key('shortcut-editor-key-yes')));
     await tester.pumpAndSettle();
     final map = AppKeyMap.current.value;
@@ -131,7 +152,10 @@ void main() {
       ),
       [AppCommand.newNote],
     );
-    expect(map.bindingOf(AppCommand.toggleSidebar), isNull);
+    expect(
+      map.bindingOf(AppCommand.toggleSidebar),
+      const SingleActivator(LogicalKeyboardKey.f9),
+    );
   });
 
   testWidgets('a key two commands ship on names both, and moving frees both', (

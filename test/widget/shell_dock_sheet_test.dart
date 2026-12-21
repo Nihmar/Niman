@@ -64,6 +64,8 @@ void main() {
       onOpenHistory: (_) {},
       onOpenNoteFromLink: (_) {},
       onChanged: () {},
+      covered: () => false,
+      uncover: () {},
     );
   });
 

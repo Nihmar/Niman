@@ -19,8 +19,13 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/app_switch.dart';
 import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/menu_choice_button.dart';
+import 'package:niman/src/ui/phone/phone_bar_view.dart';
+import 'package:niman/src/ui/phone/phone_plan.dart';
+import 'package:niman/src/ui/rail/rail_metrics.dart';
+import 'package:niman/src/ui/rail/shell_rail.dart';
 import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_keys.dart';
+import 'package:niman/src/ui/settings_phone_bar.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -164,6 +169,13 @@ final class _SettingsNavigationLayoutScreenState
             ),
           ),
           _startRow(theme),
+          // Shown on every window: the layout is the library's, and a desktop
+          // can choose the bar the library's phone has.
+          SettingsPhoneBar(
+            layout: _layout,
+            features: _features,
+            onChanged: (next) => unawaited(_save(next, onDevice: _onDevice)),
+          ),
         ],
       ),
       footer: wide
@@ -238,9 +250,12 @@ final class _SettingsNavigationLayoutScreenState
                 Padding(
                   padding: const EdgeInsets.all(16),
                   child: SizedBox(
-                    // Room for every destination the rail can hold, the
-                    // library switch and Settings: a rail button is 50 high.
-                    height: 460,
+                    // Room for every item the rail holds: each destination,
+                    // the library, New and the trash, 52 high with the names.
+                    height:
+                        (visible.length + 3) *
+                            (RailMetrics.itemHeight + RailMetrics.gap) +
+                        12,
                     child: _preview(visible, wide: true),
                   ),
                 ),
@@ -301,6 +316,18 @@ final class _SettingsNavigationLayoutScreenState
     );
   }
 
+  /// The phone's bar as the layout makes it, with More.
+  Widget _phonePreview() {
+    final bar = phonePlan(_layout, features: _features).bar;
+    return PhoneBarView(
+      places: bar,
+      selected: bar.first.tab,
+      moreSelected: false,
+      onSelected: (_) {},
+      onMore: () {},
+    );
+  }
+
   /// The bar or the rail as [visible] makes it, for looking at only.
   Widget _preview(List<ShellDestination> visible, {required bool wide}) =>
       ExcludeFocus(
@@ -311,13 +338,8 @@ final class _SettingsNavigationLayoutScreenState
                   destinations: visible,
                   current: visible.first.tab,
                   onDestinationSelected: (_) {},
-                  onSwitchLibrary: () {},
                 )
-              : ShellTabBar(
-                  destinations: visible,
-                  current: visible.first.tab,
-                  onDestinationSelected: (_) {},
-                ),
+              : _phonePreview(),
         ),
       );
 }

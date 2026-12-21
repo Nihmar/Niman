@@ -2,6 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:path/path.dart' as p;
 
+/// A note's name as the palette says it: its file name, the `.md` off.
+String paletteNoteName(String path) {
+  final name = p.posix.basename(path);
+  return isMarkdownNote(name) ? name.substring(0, name.length - 3) : name;
+}
+
 /// One note in the palette: its name, and the folder it is in.
 final class PaletteNoteLine extends StatelessWidget {
   /// The line of the note at library-relative [path].
@@ -13,7 +19,6 @@ final class PaletteNoteLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final name = p.posix.basename(path);
     final folder = p.posix.dirname(path);
     return Row(
       children: [
@@ -25,7 +30,7 @@ final class PaletteNoteLine extends StatelessWidget {
         const SizedBox(width: 10),
         Flexible(
           child: Text(
-            isMarkdownNote(name) ? name.substring(0, name.length - 3) : name,
+            paletteNoteName(path),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.bodyMedium,

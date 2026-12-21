@@ -1,4 +1,5 @@
 import 'package:niman/src/search/search_repo.dart';
+import 'package:niman/src/ui/search_phone/search_phone_chip.dart';
 import 'package:niman/src/ui/search_query_pager.dart';
 
 /// The note hits the Search screen holds and how many of it lists: a
@@ -30,6 +31,12 @@ final class SearchPages {
   /// Whether the list ends in its Show more row: notes held and not shown,
   /// or a filter with pages left to read.
   bool get hasMore => _shown < _hits.length || (_pager?.hasMore ?? false);
+
+  /// The notes' count as the phone's Notes chip writes it, with a `+` while the
+  /// filter has pages left to read; null while the results are not [known].
+  String? countLabel({required bool known}) => known
+      ? searchCountLabel(_hits.length, more: _pager?.hasMore ?? false)
+      : null;
 
   /// Drops the hits; the filter's pages stay as they were.
   void clear() {

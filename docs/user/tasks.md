@@ -1,6 +1,6 @@
 # Tasks and reminders
 
-The Todo tab reads `todo.txt` files (todo.txt grammar: `x (A)
+The Todo place reads `todo.txt` files (todo.txt grammar: `x (A)
 2016-05-20 2016-04-30 description +project @context #tag key:value`).
 
 Todo and Calendar are [Features](features.md). Switched off, `todo.txt` and `calendar.txt` stay plain files, the reminders already scheduled are cancelled, and none is scheduled until it is switched on again.
@@ -43,6 +43,29 @@ icon takes the accent color and a dot while a filter is on. On a
 desktop they are a toolbar over the list — **Filter** (`Filter · 2` with
 two filters on) and **Sort** as pills, then **Add task** and help — or
 four icons in a pane too narrow for the pills.
+
+## The Todo column
+
+On a wide window the Todo place has its own column in the left island,
+headed **Todo**: the five due ranges — **All dates** (the open tasks),
+**Overdue**, **Today**, **Next 7 days** and **No date** — then, each only when
+there is one, the **Projects**, **Contexts** and **Tags** of the open tasks,
+one row each, named without its `+`, `@` or `#`, in alphabetical order. Each
+row has the number of open tasks it opens at its right; a zero shows none. The
+counts follow the tasks as they are ticked, added and edited, and are the
+list's own: a row opens exactly the tasks its count says.
+
+A row sets the list's filter and starts the list from its top: a due range
+clears the tokens, a project, context or tag is the only token selected, at
+every date; the sort is left as it is. The selected row is the one the filter
+is exactly: with the toolbar's Filter on a combination no row is — a range with
+a project, two projects — none is selected. The list keeps its toolbar, its
+filter strip and its quick-add field. The column is there before the files are
+read, its counts and groups arriving without moving a row; a project or tag an
+edit adds or takes away does not scroll it. Pressing **Todo** on the rail again,
+or `F9`, hides it ([platforms](platforms.md#destinations)). A phone has the
+Filter sheet instead, and a tablet's column lies over the page, closing as a
+row is picked.
 
 ## Line anatomy
 
@@ -145,7 +168,7 @@ note, which is what the list is about. A heading or block that link names
 stays, as a small `§ Boiler` chip. The checkbox ticks the task (a ticked one
 goes to *Done*, and unticking it there reopens it); a tap on the text opens
 the task dialog, to change it, give it a date or delete it. The list follows
-`todo.txt`: a task edited in the Todo tab, in a text editor or by sync shows
+`todo.txt`: a task edited in Todo, in a text editor or by sync shows
 at once, and a renamed note keeps its tasks (their links are rewritten).
 
 **Add task** opens the dialog with `[[Note]]` already in the description — the
@@ -161,7 +184,7 @@ choose *New task* to get `Order the filter cartridges [[Repairs]]`.
 
 A checkbox item in a note can become a task. **Move to tasks** turns the
 item into a line of `todo.txt`, links it to the note, and takes it out of the
-note. It is for the list you wrote as notes and now want in the Todo tab, with
+note. It is for the list you wrote as notes and now want in Todo, with
 a date, a priority or a reminder.
 
 Put the caret on a `- [ ]` or `- [x]` line (any list marker, any indent) and
@@ -244,7 +267,7 @@ except `link`, `done` and `sort`, which have defaults.
 | `due` | `today`, `overdue`, `<=+7d`, `2026-11-02`, `2026-11-01..2026-11-07` | Tasks due then. `<=+7d` is today, the next seven days **and everything overdue**. A task with no due date matches none of them. |
 | `priority` | `A`, `A-C` | Tasks with that priority, or one in that range. |
 | `done` | `no` (default), `yes`, `all` | The open tasks of `todo.txt`; the completed ones of `done.txt`; both, the open ones first. |
-| `sort` | `due` (default), `priority`, `file` | The soonest due first, undated last; `(A)` first; or the file's own order. As in the Todo tab, ties are broken by priority and creation date. |
+| `sort` | `due` (default), `priority`, `file` | The soonest due first, undated last; `(A)` first; or the file's own order. As in Todo, ties are broken by priority and creation date. |
 
 **An empty block is the tasks that link this note**, the list *Tasks for this
 note* has. `link` stays `this` whatever else the block filters by, so a block
@@ -451,7 +474,7 @@ does not repeat there, and nothing else about the line changes.
 - the priority, the text, the links to notes and every other tag stay as
   they were, and a creation date becomes the day you completed it.
 
-This is the same wherever the task is completed: the Todo tab, a note's
+This is the same wherever the task is completed: Todo, a note's
 tasks, a task list in a note, the Home tile and the home-screen widget.
 
 **Month ends.** A step of months or years that lands past the end of a
@@ -500,7 +523,7 @@ one line of `todo.txt`, so Enter saves and a pasted line break becomes a
 space. On a wide window the dialog is wider.
 
 The **New todo** command opens the add-task dialog from anywhere: it goes
-to the Todo tab first. It is in the command palette, on `Ctrl+T` (`⌘T` on
+to Todo first. It is in the command palette, on `Ctrl+T` (`⌘T` on
 a Mac) and, on Android and iOS, among the launcher's quick actions (see
 [shortcuts](shortcuts.md)).
 

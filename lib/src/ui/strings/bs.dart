@@ -2050,6 +2050,12 @@ final class BosnianStrings extends Strings {
   String get todoAddContext => '@ Kontekst';
   @override
   String get todoAddHashtag => '# Oznaka';
+  @override
+  String get todoColumnProjects => 'Projekti';
+  @override
+  String get todoColumnContexts => 'Konteksti';
+  @override
+  String get todoColumnTags => 'Oznake';
 
   // Task reminders (T-TD-07).
   @override
@@ -2151,7 +2157,7 @@ final class BosnianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Zatvori';
   @override
-  String get tabFiles => 'Datoteke';
+  String get tabFiles => 'Bilješke';
   @override
   String get tabSearch => 'Pretraga';
   @override
@@ -2160,6 +2166,23 @@ final class BosnianStrings extends Strings {
   String get quickNoteTitle => 'Brza bilješka';
   @override
   String get treeEmpty => 'Još nema bilješki';
+  @override
+  String get railHidePlace => 'Sakrij iz trake';
+  @override
+  String get emptyLibraryTitle => 'Ovdje još nema ničega';
+  @override
+  String get emptyLibraryBody =>
+      'Svaka bilješka je Markdown datoteka u mapi koju ste odabrali.';
+  @override
+  String get emptyLibraryWrite => 'Napiši prvu bilješku';
+  @override
+  String get emptyLibraryWriteHint => 'Daj joj ime i počni pisati';
+  @override
+  String get emptyLibraryImportFolderHint => 'Može i Obsidian trezor';
+  @override
+  String get emptyLibraryImportNotion => 'Uvezi iz Notiona';
+  @override
+  String get emptyLibraryImportNotionHint => 'Iz izvezene datoteke';
   @override
   String get selectANote => 'Odaberi bilješku';
   @override
@@ -2637,6 +2660,10 @@ final class BosnianStrings extends Strings {
   @override
   String get journalEvents => 'Događaji';
   @override
+  String get journalDayEntry => 'Unos dana';
+  @override
+  String get journalDayTasks => 'Zadaci dana';
+  @override
   String journalWeek(int week) => 'Sedmica $week';
   @override
   String journalDueOn(String day) => 'Rok $day';
@@ -2682,7 +2709,21 @@ final class BosnianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'S oba uključena uređivača';
   @override
-  String get paletteHint => 'Traži naredbe i bilješke';
+  String get searchBoxLabel => 'Traži ili pokreni';
+  @override
+  String get searchCloseTooltip => 'Zatvori pretragu';
+  @override
+  String get paletteAll => 'Sve';
+  @override
+  String get paletteShowAllBeside => 'Prikaži sve rezultate sa strane';
+  @override
+  String get paletteShowAll => 'Prikaži sve rezultate';
+  @override
+  String paletteNewNote(String text) => 'Nova bilješka „$text“';
+  @override
+  String get paletteFilterFooter => 'tab za filtriranje';
+  @override
+  String get paletteHint => 'Traži bilješke, zadatke i naredbe';
   @override
   String get paletteNoResults => 'Nema rezultata';
   @override
@@ -3864,8 +3905,6 @@ final class BosnianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Obriši sa servera';
   @override
-  String get syncTooltip => 'Sinhronizuj';
-  @override
   String get syncStageConnecting => 'Povezivanje sa serverom…';
   @override
   String get syncStageComparing => 'Poređenje sa serverom…';
@@ -4183,9 +4222,8 @@ final class BosnianStrings extends Strings {
   String get tourCreateTitle => 'Stvori bilješku';
   @override
   String get tourCreateBody =>
-      'Bilješke, liste, glasovne bilješke, predlošci i mape svi '
-      'počinju ovdje. Isti se meni na telefonu pojavljuje kao '
-      'okruglo dugme.';
+      'Bilješke, liste, glasovne bilješke, predlošci, mape i brza '
+      'bilješka počinju ovdje.';
   @override
   String get tourNoteTitle => 'Jedna bilješka odjednom';
   @override
@@ -4215,17 +4253,49 @@ final class BosnianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Otvori ga';
   @override
-  String get tourTabsTitle => 'Sve je kartica';
-  @override
-  String get tourTabsBody =>
-      'Datoteke, zadaci, pretraga, brza bilješka, postavke. Paleta '
-      'naredbi doseže svaku, i svaku naredbu, s tastature.';
-  @override
   String get tourDockTitle => 'Struktura, oznake, historija';
   @override
   String get tourDockBody =>
       'Struktura bilješke, njene oznake i njene prošle verzije, '
       'pored. Na telefonu meni bilješke otvara ista tri.';
+  @override
+  String get tourLibraryTitle => 'Meni biblioteke';
+  @override
+  String get tourLibraryBody =>
+      'Tvoja biblioteka ima ime na vrhu trake. Njen meni otvara drugu '
+      'biblioteku, prikazuje sinhronizaciju, uvozi mapu i zatvara ovu.';
+  @override
+  String get tourPlacesBody =>
+      'Početna, Bilješke, Zadaci, Dnevnik, Knjige i Učenje, svako sa '
+      'svojim imenom. Desni klik na jedno otvara njegov meni: otvori ga '
+      'uz bilješke ili ga sakrij iz trake.';
+  @override
+  String get tourBarBody =>
+      'Četiri mjesta koja najviše koristiš; biraju se u Podešavanja → '
+      'Navigacija. Ostala su pod Više.';
+  @override
+  String get tourColumnTitle => 'Kolona za svako mjesto';
+  @override
+  String get tourColumnBody =>
+      'Uz bilješke svako mjesto ima svoju kolonu: stablo Bilješki, '
+      'prikaze Zadataka, mjesec Dnevnika, police Knjiga, špilove Učenja. '
+      'Pritisak na mjesto na kojem si prikazuje je ili skriva.';
+  @override
+  String get tourSearchBody =>
+      'Bilješke, zadaci, naredbe i podešavanja u jednoj pretrazi: upiši '
+      'da skočiš na jedno od njih ili ga pokreneš.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Plus otvara list Novo: bilješku, zadatak, događaj, današnji unos u '
+      'dnevnik i ostalo. Zadržan radi ono čemu je mjesto namijenjeno.';
+  @override
+  String get tourMoreBody =>
+      'Mjesta koja traka izostavlja, zatim biblioteka — promjena, '
+      'sinhronizacija, uvoz, korpa — i Podešavanja.';
+  @override
+  String get tourNotePhoneBody =>
+      'Bilješka na ekranu. Otvorene bilješke ostaju otvorene: broj na '
+      'njenoj traci otvara njihovu listu.';
   @override
   String welcomePageOf(int page, int of) => '$page od $of';
 
@@ -5045,6 +5115,22 @@ final class BosnianStrings extends Strings {
   String get navigationScopeDevice => 'Samo na ovom uređaju';
 
   @override
+  String get tabMore => 'Više';
+  @override
+  String get navigationPhoneBar => 'Traka telefona';
+  @override
+  String get navigationPhoneBarHint =>
+      'U traci je najviše četiri mjesta, ostala su pod „Više“.';
+  @override
+  String backToPlace(String place) => 'nazad na $place';
+  @override
+  String get morePlaces => 'Mjesta';
+  @override
+  String get moreImportConvert => 'Uvoz i pretvaranje';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 konflikt' : '$count konflikata';
+  @override
   String get navigationAlwaysShown => 'Uvijek prikazano';
   @override
   String get featuresTitle => 'Funkcije';
@@ -5676,11 +5762,6 @@ final class BosnianStrings extends Strings {
   String studyStatsStreak(int days) => 'Niz u danima: $days';
   @override
   String get studyStatsToday => 'Danas';
-  @override
-  String get studyOfferBody =>
-      'Učenje prikazuje vaše špilove. Prikazati ga u navigaciji?';
-  @override
-  String get studyOfferAction => 'Prikaži';
   @override
   String get settingsNewCardsPerDay => 'Novih kartica dnevno';
   @override
@@ -6568,16 +6649,12 @@ final class BosnianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Katalozi';
   @override
-  String get featureOffCatalogs =>
-      'Bez kataloga: polica čuva samo knjige same biblioteke.';
+  String get featureOffCatalogs => 'Bez kataloga: samo knjige same biblioteke.';
   @override
   String get shelfAddCatalog => 'Dodaj katalog';
   @override
   String get shelfNoCatalogs =>
       'Još nema kataloga. Dodajte jedan da biste pregledali njegove knjige.';
-  @override
-  String get shelfOfferBody =>
-      'Polica sadrži vaše kataloge i knjige. Prikazati je u navigaciji?';
   @override
   String get catalogEdit => 'Uredi';
   @override
@@ -6667,7 +6744,7 @@ final class BosnianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Preuzmi u biblioteku';
   @override
-  String get tabShelf => 'Polica';
+  String get tabShelf => 'Knjige';
   @override
   String get shelfInLibrary => 'U biblioteci';
   @override

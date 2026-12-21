@@ -97,8 +97,9 @@ On a wide window the tree, the notes and the side panel are each a
 rounded island on the color of the title bar and the rail, with a thin
 margin of it around and between them; the margin between two islands is
 what drags to make one wider. Split panes share one island, divided by
-their own line. The other places of the rail (tasks, search) are an
-island each too. A phone keeps its screens edge to edge, turned to
+their own line. The left island holds the column of the place on screen —
+the notes' tree, the task views, the journal's month, the Books', the search
+— and is the same island whichever it is. A phone keeps its screens edge to edge, turned to
 landscape as well: it is the same layout with more width for the note.
 
 A name too long for its room — a tree row, a tab, the window title, or
@@ -267,7 +268,7 @@ long note keeps its editor only while it is on screen.
 
 **On a phone** (upright or turned: one note on one screen, never panes or
 tabs) the notes you open stay open after you go back to the
-tree. The note bar and the Files bar show how many there are. Tapping
+tree. The note bar and the Notes bar show how many there are. Tapping
 that count opens the list of open notes: the one on screen is marked,
 and each note has its folder, the orange dot while it has unsaved
 edits, and a close. From the list you can switch to a note, close one
@@ -387,7 +388,7 @@ typewriter mode on* in the command palette switch it from anywhere
 on the desktop a button in the note's status row shows it and switches
 it. The phone's status row has no room for one more button: there the
 note's ⋮ menu has *Turn typewriter mode on/off*, as do the setting and
-the commands under the Search tab.
+the commands on the Search page.
 
 It is independent of [Zen mode](#zen-mode): either can be on without
 the other, and entering or leaving Zen leaves typewriter mode as it
@@ -1894,7 +1895,7 @@ all moved by the same number of lines are put back a line each.
 ### Move to tasks
 
 Turns the checkbox items under the cursor or the selection into tasks of the
-Todo tab and takes them out of the note. It is also on the context menu and in
+Todo place and takes them out of the note. It is also on the context menu and in
 the command palette, and is described with the tasks:
 [Move to tasks](tasks.md#move-to-tasks). Listed greyed with the reason where
 the cursor is on an item with sub-items or on no checkbox item, and not

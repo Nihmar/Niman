@@ -17,8 +17,9 @@ import 'package:niman/src/ui/tour/tour_steps.dart';
 /// Starts the tour for the window in front of us.
 ///
 /// What the steps may point at is decided here: the source switch only
-/// when the library offers both editors, the dock only on a window wide
-/// enough to have one. [from] is where a resumed tour picks up.
+/// when the library offers both editors, and the walk itself — the rail
+/// and the dock, or the phone's bar — by the shell the window has. [from]
+/// is where a resumed tour picks up.
 ///
 /// [openCheatsheet] is how the last step hands over; the shell passes
 /// its own (which can insert into the open note), and a caller without
@@ -34,7 +35,7 @@ Future<void> startTour(
   final session = ref.read(librarySessionProvider);
   final editors = await session.librarySettings.enabledEditors;
   if (!context.mounted) return;
-  final steps = tourSteps(canSwitchEditor: editors.length > 1, hasDock: wide);
+  final steps = tourSteps(canSwitchEditor: editors.length > 1, wide: wide);
   final index = from.clamp(0, steps.length - 1);
   await showTour(
     context,

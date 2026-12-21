@@ -12,7 +12,7 @@ Future<void> addCatalogFlow(
 ) async {
   final catalogs = ShelfCatalogs(session);
   try {
-    await CatalogActions(session: session, catalogs: catalogs).add(context);
+    await CatalogActions(catalogs: catalogs).add(context);
   } finally {
     catalogs.dispose();
   }

@@ -2003,6 +2003,12 @@ final class AlbanianStrings extends Strings {
   String get todoAddContext => '@ Kontekst';
   @override
   String get todoAddHashtag => '# Etiketë';
+  @override
+  String get todoColumnProjects => 'Projekte';
+  @override
+  String get todoColumnContexts => 'Kontekste';
+  @override
+  String get todoColumnTags => 'Etiketa';
 
   // Task reminders (T-TD-07).
   @override
@@ -2104,7 +2110,7 @@ final class AlbanianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Mbyll';
   @override
-  String get tabFiles => 'Skedarët';
+  String get tabFiles => 'Shënimet';
   @override
   String get tabSearch => 'Kërko';
   @override
@@ -2113,6 +2119,23 @@ final class AlbanianStrings extends Strings {
   String get quickNoteTitle => 'Shënim i shpejtë';
   @override
   String get treeEmpty => "Ende s'ka shënime";
+  @override
+  String get railHidePlace => 'Fshih nga shiriti';
+  @override
+  String get emptyLibraryTitle => 'Këtu nuk ka ende asgjë';
+  @override
+  String get emptyLibraryBody =>
+      'Çdo shënim është një skedar Markdown në dosjen që zgjodhe.';
+  @override
+  String get emptyLibraryWrite => 'Shkruaj shënimin e parë';
+  @override
+  String get emptyLibraryWriteHint => 'Jepi një emër dhe fillo të shkruash';
+  @override
+  String get emptyLibraryImportFolderHint => 'Edhe një vault i Obsidian';
+  @override
+  String get emptyLibraryImportNotion => 'Importo nga Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Nga skedari i eksportuar';
   @override
   String get selectANote => 'Zgjidh një shënim';
   @override
@@ -2601,6 +2624,10 @@ final class AlbanianStrings extends Strings {
   @override
   String get journalEvents => 'Ngjarjet';
   @override
+  String get journalDayEntry => 'Hyrja e ditës';
+  @override
+  String get journalDayTasks => 'Detyrat e ditës';
+  @override
   String journalWeek(int week) => 'Java $week';
   @override
   String journalDueOn(String day) => 'Afati $day';
@@ -2646,7 +2673,21 @@ final class AlbanianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Me të dy redaktuesit aktivë';
   @override
-  String get paletteHint => 'Kërko komanda dhe shënime';
+  String get searchBoxLabel => 'Kërko ose ekzekuto';
+  @override
+  String get searchCloseTooltip => 'Mbyll kërkimin';
+  @override
+  String get paletteAll => 'Të gjitha';
+  @override
+  String get paletteShowAllBeside => 'Shfaq të gjitha rezultatet anash';
+  @override
+  String get paletteShowAll => 'Shfaq të gjitha rezultatet';
+  @override
+  String paletteNewNote(String text) => 'Shënim i ri «$text»';
+  @override
+  String get paletteFilterFooter => 'tab për të filtruar';
+  @override
+  String get paletteHint => 'Kërko shënime, detyra dhe komanda';
   @override
   String get paletteNoResults => 'Asnjë përputhje';
   @override
@@ -3827,8 +3868,6 @@ final class AlbanianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Fshi nga serveri';
   @override
-  String get syncTooltip => 'Sinkronizo';
-  @override
   String get syncStageConnecting => 'Po lidhet me serverin…';
   @override
   String get syncStageComparing => 'Po krahasohet me serverin…';
@@ -4132,9 +4171,8 @@ final class AlbanianStrings extends Strings {
   String get tourCreateTitle => 'Krijo një shënim';
   @override
   String get tourCreateBody =>
-      'Shënimet, listat, shënimet zanore, shabllonët dhe dosjet '
-      'nisin të gjitha këtu. I njëjti menu shfaqet në telefon si '
-      'butoni i rrumbullakët.';
+      'Shënimet, listat, shënimet zanore, shabllonët, dosjet dhe shënimi '
+      'i shpejtë nisin të gjitha këtu.';
   @override
   String get tourNoteTitle => 'Një shënim në një herë';
   @override
@@ -4165,19 +4203,52 @@ final class AlbanianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Hape';
   @override
-  String get tourTabsTitle => 'Gjithçka është një skedë';
-  @override
-  String get tourTabsBody =>
-      'Skedarë, detyra, kërkim, shënimi i shpejtë, cilësimet. '
-      'Paleta e komandave i arrin të gjitha, dhe çdo komandë, nga '
-      'tastiera.';
-  @override
   String get tourDockTitle => 'Struktura, etiketat, historia';
   @override
   String get tourDockBody =>
       'Struktura e shënimit, etiketat dhe versionet e tij të '
       'kaluara, pranë. Në telefon menuja e shënimit hap të njëjtat '
       'tre.';
+  @override
+  String get tourLibraryTitle => 'Menuja e bibliotekës';
+  @override
+  String get tourLibraryBody =>
+      'Biblioteka jote ka emrin në krye të shiritit. Menuja e saj hap një '
+      'bibliotekë tjetër, tregon sinkronizimin, importon një dosje dhe e '
+      'mbyll këtë.';
+  @override
+  String get tourPlacesBody =>
+      'Kreu, Shënimet, Detyrat, Ditari, Libra dhe Studim, secili me emrin '
+      'e vet. Një klikim i djathtë mbi njërin hap menunë e tij: hapeni '
+      'pranë shënimeve të tua, ose fshihe nga shiriti.';
+  @override
+  String get tourBarBody =>
+      'Katër vendet që përdor më shumë; i zgjedh Vendosjet → Navigimi. Të '
+      'tjerët janë te Më shumë.';
+  @override
+  String get tourColumnTitle => 'Një kolonë për çdo vend';
+  @override
+  String get tourColumnBody =>
+      'Pranë shënimeve, çdo vend ka kolonën e vet: pema e Shënimeve, '
+      'pamjet e Detyrave, muaji i Ditarit, raftet e Librave, pako e '
+      'Studimit. Shtypja e vendit ku je e shfaq ose e fsheh.';
+  @override
+  String get tourSearchBody =>
+      'Shënime, detyra, komanda dhe vendosje në një kërkim të vetëm: '
+      'shkruaj për të kaluar te njëri ose për ta ekzekutuar.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Plusi hap fletën E re: një shënim, një detyrë, një ngjarje, hyrjen '
+      'e sotme të ditarit dhe të tjerat. I mbajtur shtypur, bën atë për '
+      'të cilën është vendi.';
+  @override
+  String get tourMoreBody =>
+      'Vendet që shiriti i lë jashtë, pastaj biblioteka — ndërrimi, '
+      'sinkronizimi, importimi, koshi — dhe Vendosjet.';
+  @override
+  String get tourNotePhoneBody =>
+      'Shënimi në ekran. Shënimet që ke hapur mbeten të hapura: numri në '
+      'shiritin e tij hap listën e tyre.';
   @override
   String welcomePageOf(int page, int of) => '$page nga $of';
 
@@ -5008,6 +5079,22 @@ final class AlbanianStrings extends Strings {
   String get navigationScopeDevice => 'Vetëm në këtë pajisje';
 
   @override
+  String get tabMore => 'Më shumë';
+  @override
+  String get navigationPhoneBar => 'Shiriti i telefonit';
+  @override
+  String get navigationPhoneBarHint =>
+      'Deri në katër vende qëndrojnë në shirit, të tjerat janë te «Më shumë».';
+  @override
+  String backToPlace(String place) => 'kthehu te $place';
+  @override
+  String get morePlaces => 'Vende';
+  @override
+  String get moreImportConvert => 'Importo dhe konverto';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 konflikt' : '$count konflikte';
+  @override
   String get navigationAlwaysShown => 'Gjithmonë i dukshëm';
   @override
   String get featuresTitle => 'Veçoritë';
@@ -5648,11 +5735,6 @@ final class AlbanianStrings extends Strings {
   String studyStatsStreak(int days) => 'Seri në ditë: $days';
   @override
   String get studyStatsToday => 'Sot';
-  @override
-  String get studyOfferBody =>
-      'Studimi tregon pakot e tua. Ta shfaq në navigim?';
-  @override
-  String get studyOfferAction => 'Shfaq';
   @override
   String get settingsNewCardsPerDay => 'Karta të reja në ditë';
   @override
@@ -6548,15 +6630,12 @@ final class AlbanianStrings extends Strings {
   String get shelfCatalogs => 'Katalogët';
   @override
   String get featureOffCatalogs =>
-      'Pa katalogë: Rafti mban vetëm librat e vetë bibliotekës.';
+      'Pa katalogë: vetëm librat e vetë bibliotekës.';
   @override
   String get shelfAddCatalog => 'Shto katalog';
   @override
   String get shelfNoCatalogs =>
       'Ende pa katalogë. Shto një për të shfletuar librat e tij.';
-  @override
-  String get shelfOfferBody =>
-      'Rafti përmban katalogët dhe librat e tua. Ta shfaq te navigimi?';
   @override
   String get catalogEdit => 'Ndrysho';
   @override
@@ -6647,7 +6726,7 @@ final class AlbanianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Shkarko në bibliotekë';
   @override
-  String get tabShelf => 'Rafti';
+  String get tabShelf => 'Libra';
   @override
   String get shelfInLibrary => 'Në bibliotekë';
   @override

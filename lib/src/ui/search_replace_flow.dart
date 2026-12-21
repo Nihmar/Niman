@@ -20,7 +20,7 @@ final class SearchReplaceFlow extends ChangeNotifier {
   /// [replaceSource] is the screen's override (widget tests inject a fake)
   /// and [session] the library it resolves the source from otherwise;
   /// [unsavedTracker] the open notes' unsaved edits; [snack] shows a
-  /// message; [onReplaced] is told the term a run rewrote.
+  /// message; [onReplaced] re-runs the query once a run's rewrite is indexed.
   new({
     required this.term,
     required this.scope,
@@ -57,12 +57,14 @@ final class SearchReplaceFlow extends ChangeNotifier {
   /// Shows a message to the reader.
   final void Function(String message) snack;
 
-  /// Called after a run rewrote the notes for the term given.
-  final void Function(String term) onReplaced;
+  /// Called once the watcher has indexed what a run rewrote, if the query is
+  /// still for the same term, so the results reflect the new content.
+  final VoidCallback onReplaced;
 
   /// The replacement text's field.
   final TextEditingController replacement = TextEditingController();
 
+  Timer? _refresh;
   bool _active = false;
   bool _caseSensitive = false;
   bool _regex = false;
@@ -324,7 +326,10 @@ final class SearchReplaceFlow extends ChangeNotifier {
         : AppStrings.replaceWriteFailed(failed.length);
     snack('$message$skipped$failures');
     leave();
-    onReplaced(term);
+    _refresh?.cancel();
+    _refresh = Timer(const Duration(milliseconds: 900), () {
+      if (!_disposed && this.term() == term && !contains()) onReplaced();
+    });
   }
 
   /// Resolves the replace source (seam first, then the session).
@@ -343,6 +348,7 @@ final class SearchReplaceFlow extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _refresh?.cancel();
     _endRead();
     replacement
       ..removeListener(_onReplacementChanged)

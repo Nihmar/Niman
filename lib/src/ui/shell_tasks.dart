@@ -148,6 +148,13 @@ final class ShellTasks {
       tasks: todo.snapshot?.todo ?? const <TodoEntry>[],
       calendar: calendar.snapshot?.entries ?? const <CalendarEntry>[],
     ),
+    openTasks: (text) =>
+        openTasksWith(text, tasks: todo.snapshot?.todo ?? const <TodoEntry>[]),
+    allOpenTasks: (text) => openTasksWith(
+      text,
+      tasks: todo.snapshot?.todo ?? const <TodoEntry>[],
+      limit: null,
+    ),
     changes: Listenable.merge([todo, calendar]),
   );
 

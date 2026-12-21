@@ -58,6 +58,17 @@ final class ShellWorkspace {
   /// five of them mounted at once is not.
   static const int largeNote = 200000;
 
+  /// The pane a page covers, or null: a note opens in the other one instead,
+  /// and is never hidden under the page the moment it opens.
+  int? Function() coveredPane = _noPane;
+
+  static int? _noPane() => null;
+
+  Workspace _clear(Workspace w) {
+    final covered = coveredPane();
+    return covered != null && w.focused == covered ? w.focus(1 - covered) : w;
+  }
+
   /// The note last followed, so an unchanged build changes nothing.
   String? _following;
   bool _followed = false;
@@ -133,7 +144,8 @@ final class ShellWorkspace {
     _following = notePath;
     _followed = true;
     controller.update(
-      (w) => newTab ? w.open(notePath) : w.replaceActive(notePath),
+      (w) =>
+          newTab ? _clear(w).open(notePath) : _clear(w).replaceActive(notePath),
     );
   }
 
@@ -144,7 +156,7 @@ final class ShellWorkspace {
     if (anchor != null && value.locate(notePath) == null) {
       _behindAnchors[notePath] = anchor;
     }
-    controller.update((w) => w.openBehind(notePath));
+    controller.update((w) => _clear(w).openBehind(notePath));
   }
 
   /// The heading a tab opened behind lands on when it first shows, by path:
@@ -159,7 +171,7 @@ final class ShellWorkspace {
   /// showing note, which keeps its own tab: a double-click is "open it
   /// alongside", and the note already there stays put (#1076).
   void reopenBeforeShowing(String path) =>
-      controller.update((w) => w.openBeforeActive(path));
+      controller.update((w) => _clear(w).openBeforeActive(path));
 
   /// Shows the focused pane's new tab, its launcher in it (#1134): what
   /// the tab bar's `+` does. The note opened next fills it.
@@ -188,7 +200,7 @@ final class ShellWorkspace {
         controller.update(
           (w) => alongside
               ? _capped(w.open(notePath), notePath)
-              : w.replaceActive(notePath),
+              : _clear(w).replaceActive(notePath),
         );
       } else if (previous != null && !keepOnNone) {
         controller.update((w) => w.closePath(previous));

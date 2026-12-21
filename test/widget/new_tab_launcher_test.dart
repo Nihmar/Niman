@@ -82,6 +82,9 @@ void main() {
     await pumpShell(tester);
     await tester.tap(find.byKey(const Key('tab-new')));
     await settle(tester);
+    // A row this narrow scrolls to the new tab.
+    await tester.ensureVisible(find.byKey(const Key('note-tab-0')));
+    await settle(tester);
     await tester.tap(find.byKey(const Key('note-tab-0')));
     await settle(tester);
     expect(launcher, findsNothing);

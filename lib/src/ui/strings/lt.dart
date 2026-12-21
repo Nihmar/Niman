@@ -2029,6 +2029,12 @@ final class LithuanianStrings extends Strings {
   String get todoAddContext => '@ Kontekstas';
   @override
   String get todoAddHashtag => '# Žyma';
+  @override
+  String get todoColumnProjects => 'Projektai';
+  @override
+  String get todoColumnContexts => 'Kontekstai';
+  @override
+  String get todoColumnTags => 'Žymos';
 
   // Task reminders (T-TD-07).
   @override
@@ -2129,7 +2135,7 @@ final class LithuanianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Uždaryti';
   @override
-  String get tabFiles => 'Failai';
+  String get tabFiles => 'Užrašai';
   @override
   String get tabSearch => 'Paieška';
   @override
@@ -2138,6 +2144,23 @@ final class LithuanianStrings extends Strings {
   String get quickNoteTitle => 'Greita pastaba';
   @override
   String get treeEmpty => 'Pastabų dar nėra';
+  @override
+  String get railHidePlace => 'Slėpti iš juostos';
+  @override
+  String get emptyLibraryTitle => 'Čia dar nieko nėra';
+  @override
+  String get emptyLibraryBody =>
+      'Kiekviena pastaba yra Markdown failas jūsų pasirinktame aplanke.';
+  @override
+  String get emptyLibraryWrite => 'Parašyti pirmąją pastabą';
+  @override
+  String get emptyLibraryWriteHint => 'Pavadinkite ją ir pradėkite rašyti';
+  @override
+  String get emptyLibraryImportFolderHint => 'Taip pat ir „Obsidian“ saugykla';
+  @override
+  String get emptyLibraryImportNotion => 'Importuoti iš „Notion“';
+  @override
+  String get emptyLibraryImportNotionHint => 'Iš eksportuoto failo';
   @override
   String get selectANote => 'Pasirinkite pastabą';
   @override
@@ -2620,6 +2643,10 @@ final class LithuanianStrings extends Strings {
   @override
   String get journalEvents => 'Įvykiai';
   @override
+  String get journalDayEntry => 'Dienos įrašas';
+  @override
+  String get journalDayTasks => 'Dienos užduotys';
+  @override
   String journalWeek(int week) => 'Savaitė $week';
   @override
   String journalDueOn(String day) => 'Terminas $day';
@@ -2664,7 +2691,21 @@ final class LithuanianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Įjungus abu redaktorius';
   @override
-  String get paletteHint => 'Ieškoti komandų ir užrašų';
+  String get searchBoxLabel => 'Ieškoti arba vykdyti';
+  @override
+  String get searchCloseTooltip => 'Uždaryti paiešką';
+  @override
+  String get paletteAll => 'Viskas';
+  @override
+  String get paletteShowAllBeside => 'Rodyti visus rezultatus šone';
+  @override
+  String get paletteShowAll => 'Rodyti visus rezultatus';
+  @override
+  String paletteNewNote(String text) => 'Nauja pastaba „$text“';
+  @override
+  String get paletteFilterFooter => 'tab filtruoti';
+  @override
+  String get paletteHint => 'Ieškoti užrašų, užduočių ir komandų';
   @override
   String get paletteNoResults => 'Nieko nerasta';
   @override
@@ -3837,8 +3878,6 @@ final class LithuanianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Ištrinti iš serverio';
   @override
-  String get syncTooltip => 'Sinchronizuoti';
-  @override
   String get syncStageConnecting => 'Jungiamasi prie serverio…';
   @override
   String get syncStageComparing => 'Lyginama su serveriu…';
@@ -4166,9 +4205,8 @@ final class LithuanianStrings extends Strings {
   String get tourCreateTitle => 'Sukurk pastabą';
   @override
   String get tourCreateBody =>
-      'Pastabos, sąrašai, balso pastabos, šablonai ir katalogai '
-      'visi prasideda čia. Tas pats meniu telefone pasirodo kaip '
-      'apvalus mygtukas.';
+      'Užrašai, sąrašai, balso pastabos, šablonai, katalogai ir greita '
+      'pastaba visi prasideda čia.';
   @override
   String get tourNoteTitle => 'Viena pastaba vienu metu';
   @override
@@ -4198,18 +4236,51 @@ final class LithuanianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Atidaryk jį';
   @override
-  String get tourTabsTitle => 'Viskas yra kortelė';
-  @override
-  String get tourTabsBody =>
-      'Failai, užduotys, paieška, greitoji pastaba, nustatymai. '
-      'Komandų paletė pasiekia juos visus, ir kiekvieną komandą, iš '
-      'klaviatūros.';
-  @override
   String get tourDockTitle => 'Struktūra, žymos, istorija';
   @override
   String get tourDockBody =>
       'Pastabos struktūra, jos žymos ir ankstesnės versijos, šalia. '
       'Telefone pastabos meniu atidaro tuos pačius tris.';
+  @override
+  String get tourLibraryTitle => 'Bibliotekos meniu';
+  @override
+  String get tourLibraryBody =>
+      'Tavo biblioteka įvardyta juostos pradžioje. Jos meniu atveria kitą '
+      'biblioteką, parodo sinchronizavimą, importuoja katalogą ir uždaro '
+      'šią.';
+  @override
+  String get tourPlacesBody =>
+      'Pradžia, Užrašai, Užduotys, Dienoraštis, Knygos ir Mokymasis, '
+      'kiekvienas su savo pavadinimu. Dešinysis paspaudimas ant vieno '
+      'atveria jo meniu: atverk jį šalia užrašų arba paslėpk iš juostos.';
+  @override
+  String get tourBarBody =>
+      'Keturios vietos, kurias naudoji dažniausiai; jas parenka '
+      'Nustatymai → Naršymas. Likusios yra skiltyje Daugiau.';
+  @override
+  String get tourColumnTitle => 'Stulpelis kiekvienai vietai';
+  @override
+  String get tourColumnBody =>
+      'Šalia užrašų kiekviena vieta turi savo stulpelį: Užrašų medį, '
+      'Užduočių rodinius, Dienoraščio mėnesį, Knygų lentynas, Mokymosi '
+      'kaladės. Paspaudus vietą, kurioje esi, stulpelis parodomas arba '
+      'paslepiamas.';
+  @override
+  String get tourSearchBody =>
+      'Užrašai, užduotys, komandos ir nustatymai vienoje paieškoje: '
+      'rašyk, kad peršoktum prie vieno iš jų arba jį paleistum.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Pliusas atveria lapą Naujas: užrašą, užduotį, įvykį, šiandienos '
+      'dienoraščio įrašą ir kita. Palaikytas daro tai, kam skirta vieta.';
+  @override
+  String get tourMoreBody =>
+      'Vietos, kurių juosta nerodo, tada biblioteka — perjungimas, '
+      'sinchronizavimas, importas, šiukšlinė — ir Nustatymai.';
+  @override
+  String get tourNotePhoneBody =>
+      'Užrašas ekrane. Atverti užrašai lieka atverti: skaičius jo '
+      'juostoje atveria jų sąrašą.';
   @override
   String welcomePageOf(int page, int of) => '$page iš $of';
 
@@ -5048,6 +5119,22 @@ final class LithuanianStrings extends Strings {
   String get navigationScopeDevice => 'Tik šiame įrenginyje';
 
   @override
+  String get tabMore => 'Daugiau';
+  @override
+  String get navigationPhoneBar => 'Telefono juosta';
+  @override
+  String get navigationPhoneBarHint =>
+      'Juostoje telpa iki keturių vietų, kitos yra skiltyje „Daugiau“.';
+  @override
+  String backToPlace(String place) => 'atgal į $place';
+  @override
+  String get morePlaces => 'Vietos';
+  @override
+  String get moreImportConvert => 'Importuoti ir konvertuoti';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 konfliktas' : '$count konfliktai';
+  @override
   String get navigationAlwaysShown => 'Visada rodoma';
   @override
   String get featuresTitle => 'Funkcijos';
@@ -5680,11 +5767,6 @@ final class LithuanianStrings extends Strings {
   String studyStatsStreak(int days) => 'Serija dienomis: $days';
   @override
   String get studyStatsToday => 'Šiandien';
-  @override
-  String get studyOfferBody =>
-      'Mokymasis rodo jūsų kaladės. Rodyti jį naršymo juostoje?';
-  @override
-  String get studyOfferAction => 'Rodyti';
   @override
   String get settingsNewCardsPerDay => 'Naujų kortelių per dieną';
   @override
@@ -6601,15 +6683,12 @@ final class LithuanianStrings extends Strings {
   String get shelfCatalogs => 'Katalogai';
   @override
   String get featureOffCatalogs =>
-      'Be katalogų: lentynoje lieka tik pačios bibliotekos knygos.';
+      'Be katalogų: tik pačios bibliotekos knygos.';
   @override
   String get shelfAddCatalog => 'Pridėti katalogą';
   @override
   String get shelfNoCatalogs =>
       'Katalogų dar nėra. Pridėkite vieną, kad galėtumėte naršyti jo knygas.';
-  @override
-  String get shelfOfferBody =>
-      'Lentynoje yra jūsų katalogai ir knygos. Rodyti ją naršymo juostoje?';
   @override
   String get catalogEdit => 'Redaguoti';
   @override
@@ -6701,7 +6780,7 @@ final class LithuanianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Atsisiųsti į biblioteką';
   @override
-  String get tabShelf => 'Lentyna';
+  String get tabShelf => 'Knygos';
   @override
   String get shelfInLibrary => 'Bibliotekoje';
   @override

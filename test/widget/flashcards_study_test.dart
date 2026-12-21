@@ -9,18 +9,21 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
+import 'package:niman/src/core/settings/navigation_layout.dart';
 import 'package:niman/src/flashcards/review_state.dart';
 import 'package:niman/src/home/home_layout.dart';
 import 'package:niman/src/home/home_tile.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/kinds/flashcards/deck_review_source.dart';
+import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/window_controller.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/fake_library_session.dart';
 import '../fakes/fake_todo_source.dart';
 import '../fakes/fake_window_controller.dart';
+import '../fakes/phone_nav.dart';
 import '../fakes/shell_harness.dart';
 
 final class _Reviews implements DeckReviewSource {
@@ -126,16 +129,14 @@ void main() {
     await tester.tap(noteRow('Loose.md'));
     await wait(tester, find.byKey(const Key('deck-name')));
     await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
-    await tester.sendKeyEvent(LogicalKeyboardKey.digit7);
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit6);
     await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
     await wait(tester, find.byKey(const Key('study-deck-Verbs.md')));
   }
 
-  testWidgets('Study is hidden from the rail; Ctrl+7 shows the decks', (
-    tester,
-  ) async {
+  testWidgets('Study is in the rail; Ctrl+6 shows the decks', (tester) async {
     await boot(tester);
-    expect(find.byKey(const Key('rail-study')), findsNothing);
+    expect(find.byKey(const Key('rail-study')), findsOneWidget);
     await openStudy(tester);
 
     // The categories from deck:, the decks as leaves, No category last.
@@ -216,9 +217,16 @@ void main() {
   testWidgets('a phone reaches the hidden Study from the palette', (
     tester,
   ) async {
+    await controller.setNavigation(
+      NavigationLayout(
+        order: [for (final d in shellDestinations()) d.name],
+        hidden: const {'study'},
+      ),
+      onDevice: false,
+    );
     await boot(tester, size: const Size(400, 800));
     expect(find.byKey(const Key('tab-study')), findsNothing);
-    await tester.tap(find.byKey(const Key('tab-search')));
+    await openPlace(tester, 'search');
     await settle(tester);
     await tester.tap(find.byKey(const Key('search-open-palette')));
     await settle(tester);

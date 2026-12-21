@@ -10,6 +10,7 @@ import 'package:niman/src/shelf/grid/shelf_name.dart';
 import 'package:niman/src/shelf/grid/shelf_read_state.dart';
 import 'package:niman/src/shelf/grid/shelf_sort.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_controls.dart';
+import 'package:niman/src/ui/shelf/filters/shelf_filter_labels.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_header.dart';
 import 'package:niman/src/ui/shelf/shelf_back.dart';
 
@@ -52,6 +53,7 @@ final class ShelfHeaderHost extends StatelessWidget {
     this.catalogs = const [shelfTestCatalog],
     this.catalogsOn = true,
     this.onCatalogs = true,
+    this.columnBeside = false,
     this.authors,
     this.series,
     this.back,
@@ -65,6 +67,7 @@ final class ShelfHeaderHost extends StatelessWidget {
   final List<Catalog> catalogs;
   final bool catalogsOn;
   final bool onCatalogs;
+  final bool columnBeside;
   final ShelfNameLoader? authors;
   final ShelfNameLoader? series;
   final ShelfBack? back;
@@ -73,6 +76,8 @@ final class ShelfHeaderHost extends StatelessWidget {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: Listenable.merge([filter, sort]),
     builder: (context, _) => ShelfHeader(
+      title: ShelfLabels.title(filter.value),
+      columnBeside: columnBeside,
       filter: filter.value,
       onFilter: (value) {
         log.filters.add(value);

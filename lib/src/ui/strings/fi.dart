@@ -2013,6 +2013,12 @@ final class FinnishStrings extends Strings {
   String get todoAddContext => '@ Konteksti';
   @override
   String get todoAddHashtag => '# Tunniste';
+  @override
+  String get todoColumnProjects => 'Projektit';
+  @override
+  String get todoColumnContexts => 'Kontekstit';
+  @override
+  String get todoColumnTags => 'Tunnisteet';
 
   // Task reminders (T-TD-07).
   @override
@@ -2113,7 +2119,7 @@ final class FinnishStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Sulje';
   @override
-  String get tabFiles => 'Tiedostot';
+  String get tabFiles => 'Muistiinpanot';
   @override
   String get tabSearch => 'Haku';
   @override
@@ -2122,6 +2128,23 @@ final class FinnishStrings extends Strings {
   String get quickNoteTitle => 'Pikamuistiinpano';
   @override
   String get treeEmpty => 'Ei vielä muistiinpanoja';
+  @override
+  String get railHidePlace => 'Piilota palkista';
+  @override
+  String get emptyLibraryTitle => 'Täällä ei ole vielä mitään';
+  @override
+  String get emptyLibraryBody =>
+      'Jokainen muistiinpano on Markdown-tiedosto valitsemassasi kansiossa.';
+  @override
+  String get emptyLibraryWrite => 'Kirjoita ensimmäinen muistiinpano';
+  @override
+  String get emptyLibraryWriteHint => 'Nimeä se ja aloita kirjoittaminen';
+  @override
+  String get emptyLibraryImportFolderHint => 'Myös Obsidian-holvi';
+  @override
+  String get emptyLibraryImportNotion => 'Tuo Notionista';
+  @override
+  String get emptyLibraryImportNotionHint => 'Viedystä tiedostosta';
   @override
   String get selectANote => 'Valitse muistiinpano';
   @override
@@ -2611,6 +2634,10 @@ final class FinnishStrings extends Strings {
   @override
   String get journalEvents => 'Tapahtumat';
   @override
+  String get journalDayEntry => 'Päivän merkintä';
+  @override
+  String get journalDayTasks => 'Päivän tehtävät';
+  @override
   String journalWeek(int week) => 'Viikko $week';
   @override
   String journalDueOn(String day) => 'Erääntyy $day';
@@ -2656,7 +2683,21 @@ final class FinnishStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Kun molemmat editorit ovat käytössä';
   @override
-  String get paletteHint => 'Hae komentoja ja muistiinpanoja';
+  String get searchBoxLabel => 'Hae tai suorita';
+  @override
+  String get searchCloseTooltip => 'Sulje haku';
+  @override
+  String get paletteAll => 'Kaikki';
+  @override
+  String get paletteShowAllBeside => 'Näytä kaikki tulokset vieressä';
+  @override
+  String get paletteShowAll => 'Näytä kaikki tulokset';
+  @override
+  String paletteNewNote(String text) => 'Uusi muistiinpano ”$text”';
+  @override
+  String get paletteFilterFooter => 'tab suodattaa';
+  @override
+  String get paletteHint => 'Hae muistiinpanoja, tehtäviä ja komentoja';
   @override
   String get paletteNoResults => 'Ei osumia';
   @override
@@ -3825,8 +3866,6 @@ final class FinnishStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Poista palvelimelta';
   @override
-  String get syncTooltip => 'Synkronoi';
-  @override
   String get syncStageConnecting => 'Yhdistetään palvelimeen…';
   @override
   String get syncStageComparing => 'Verrataan palvelimeen…';
@@ -4134,9 +4173,8 @@ final class FinnishStrings extends Strings {
   String get tourCreateTitle => 'Tee muistiinpano';
   @override
   String get tourCreateBody =>
-      'Muistiinpanot, listat, äänimuistiinpanot, mallineet ja '
-      'kansiot alkavat kaikki täältä. Sama valikko näkyy '
-      'puhelimessa pyöreänä painikkeena.';
+      'Muistiinpanot, listat, äänimuistiinpanot, mallineet, kansiot ja '
+      'pikamuistiinpano alkavat kaikki täältä.';
   @override
   String get tourNoteTitle => 'Yksi muistiinpano kerrallaan';
   @override
@@ -4167,19 +4205,52 @@ final class FinnishStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Avaa se';
   @override
-  String get tourTabsTitle => 'Kaikki on välilehti';
-  @override
-  String get tourTabsBody =>
-      'Tiedostot, tehtävät, haku, pikamuistiinpano, asetukset. '
-      'Komentopaletti tavoittaa ne kaikki, ja jokaisen komennon, '
-      'näppäimistöltä.';
-  @override
   String get tourDockTitle => 'Jäsennys, tunnisteet, historia';
   @override
   String get tourDockBody =>
       'Muistiinpanon jäsennys, sen tunnisteet ja aiemmat versiot, '
       'vieressä. Puhelimessa muistiinpanon valikko avaa samat '
       'kolme.';
+  @override
+  String get tourLibraryTitle => 'Kirjastovalikko';
+  @override
+  String get tourLibraryBody =>
+      'Kirjastosi nimi on palkin kärjessä. Sen valikko avaa toisen '
+      'kirjaston, näyttää synkronoinnin, tuo kansion ja sulkee tämän.';
+  @override
+  String get tourPlacesBody =>
+      'Koti, Muistiinpanot, Tehtävät, Päiväkirja, Kirjat ja Opiskelu, '
+      'kukin omalla nimellään. Hiiren kakkospainike avaa paikan valikon: '
+      'avaa se muistiinpanojesi viereen tai piilota se palkista.';
+  @override
+  String get tourBarBody =>
+      'Neljä eniten käyttämääsi paikkaa; Asetukset → Navigointi valitsee '
+      'ne. Muut ovat kohdassa Lisää.';
+  @override
+  String get tourColumnTitle => 'Sarake jokaiselle paikalle';
+  @override
+  String get tourColumnBody =>
+      'Muistiinpanojen vieressä jokaisella paikalla on oma sarakkeensa: '
+      'Muistiinpanojen puu, Tehtävien näkymät, Päiväkirjan kuukausi, '
+      'Kirjojen hyllyt, Opiskelun pakat. Painaminen paikkaa, jossa olet, '
+      'näyttää tai piilottaa sen.';
+  @override
+  String get tourSearchBody =>
+      'Muistiinpanot, tehtävät, komennot ja asetukset yhdessä haussa: '
+      'kirjoita hypätäksesi johonkin tai suorittaaksesi sen.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Plus avaa Uusi-arkin: muistiinpano, tehtävä, tapahtuma, tämän '
+      'päivän päiväkirjamerkintä ja muut. Pitkään painettuna se tekee '
+      'sen, mihin paikka on tarkoitettu.';
+  @override
+  String get tourMoreBody =>
+      'Paikat, jotka palkki jättää pois, sitten kirjasto — vaihda, '
+      'synkronointi, tuonti, roskakori — ja Asetukset.';
+  @override
+  String get tourNotePhoneBody =>
+      'Näytön muistiinpano. Avaamasi muistiinpanot pysyvät auki: palkin '
+      'luku avaa luettelon.';
   @override
   String welcomePageOf(int page, int of) => '$page / $of';
 
@@ -5010,6 +5081,22 @@ final class FinnishStrings extends Strings {
   String get navigationScopeDevice => 'Vain tällä laitteella';
 
   @override
+  String get tabMore => 'Lisää';
+  @override
+  String get navigationPhoneBar => 'Puhelimen palkki';
+  @override
+  String get navigationPhoneBarHint =>
+      'Palkissa on enintään neljä paikkaa, loput ovat kohdassa Lisää.';
+  @override
+  String backToPlace(String place) => 'takaisin: $place';
+  @override
+  String get morePlaces => 'Paikat';
+  @override
+  String get moreImportConvert => 'Tuo ja muunna';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 ristiriita' : '$count ristiriitaa';
+  @override
   String get navigationAlwaysShown => 'Aina näkyvissä';
   @override
   String get featuresTitle => 'Ominaisuudet';
@@ -5650,11 +5737,6 @@ final class FinnishStrings extends Strings {
   String studyStatsStreak(int days) => 'Putki päivinä: $days';
   @override
   String get studyStatsToday => 'Tänään';
-  @override
-  String get studyOfferBody =>
-      'Opiskelu näyttää pakkasi. Näytetäänkö se navigoinnissa?';
-  @override
-  String get studyOfferAction => 'Näytä';
   @override
   String get settingsNewCardsPerDay => 'Uusia kortteja päivässä';
   @override
@@ -6541,15 +6623,12 @@ final class FinnishStrings extends Strings {
   String get shelfCatalogs => 'Luettelot';
   @override
   String get featureOffCatalogs =>
-      'Ei luetteloita: Hylly pitää vain kirjaston omat kirjat.';
+      'Ei luetteloita: vain kirjaston omat kirjat.';
   @override
   String get shelfAddCatalog => 'Lisää luettelo';
   @override
   String get shelfNoCatalogs =>
       'Ei vielä luetteloita. Lisää yksi selataksesi sen kirjoja.';
-  @override
-  String get shelfOfferBody =>
-      'Hyllyssä ovat luettelosi ja kirjasi. Näytetäänkö se navigoinnissa?';
   @override
   String get catalogEdit => 'Muokkaa';
   @override
@@ -6640,7 +6719,7 @@ final class FinnishStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Lataa kirjastoon';
   @override
-  String get tabShelf => 'Hylly';
+  String get tabShelf => 'Kirjat';
   @override
   String get shelfInLibrary => 'Kirjastossa';
   @override

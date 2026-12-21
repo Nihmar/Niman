@@ -3,7 +3,7 @@
 A **slides note** is a note whose frontmatter says `type: slides`. The app
 shows it as a deck: one slide per part of the note, presented full screen
 and exported as a PDF of slides. It is still an ordinary `.md` file — the
-pencil beside the ⋮ opens the raw editor, where the slides are written.
+pencil beside the ⋮ (on a phone, the first entry of the ⋮) opens the raw editor, where the slides are written.
 
 Slides are one of the [Features](features.md). Switched off, a slides note opens as plain Markdown with its `type:` kept.
 
@@ -27,11 +27,11 @@ Note: Partire dal primo punto.
 Ricordare che il PDF esce in 16:9.
 ```
 
-Create one with **New slides** in the Files FAB, the desktop's **New**
-menu under the tree, the **New slides here** entry of a folder's
+Create one with **Slides** in the phone's **New** sheet, the **New** menu on
+the wide layout's rail, the **New slides here** entry of a folder's
 right-click menu, or the command palette. It asks for a name and
 starts with two slides, the second with a point and a speaker note. A new
-presentation made from the Files FAB or the menu under the tree goes in
+presentation made from the phone's **New** sheet or the rail's **New** goes in
 the library root; from the command palette, where the library's setting
 for new notes puts it (**Settings → Editor → New notes and folders go
 to**: the library root, or the folder of the open note; see

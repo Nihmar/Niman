@@ -11,52 +11,58 @@ import 'package:niman/src/search/task_events.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/todo/reminders.dart';
 import 'package:niman/src/transcription/transcription_models.dart';
+import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/capture/capture_flow.dart';
 import 'package:niman/src/ui/home/action_runner.dart';
 import 'package:niman/src/ui/home/home_host.dart';
 import 'package:niman/src/ui/home/home_note_action.dart';
 import 'package:niman/src/ui/home/home_screen.dart';
 import 'package:niman/src/ui/journal/journal_flow.dart';
+import 'package:niman/src/ui/kept_builds.dart';
+import 'package:niman/src/ui/new_shell_items.dart';
 import 'package:niman/src/ui/note_menu_source.dart';
+import 'package:niman/src/ui/place_column.dart';
 import 'package:niman/src/ui/quick_note_tab.dart';
+import 'package:niman/src/ui/search_phone/search_phone_host.dart';
 import 'package:niman/src/ui/search_request.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/settings_tab.dart';
 import 'package:niman/src/ui/shelf/book/shelf_book_host.dart';
 import 'package:niman/src/ui/shelf/download_notices.dart';
-import 'package:niman/src/ui/shelf/shelf_back.dart';
-import 'package:niman/src/ui/shelf/shelf_first_book.dart';
-import 'package:niman/src/ui/shelf/shelf_view.dart';
-import 'package:niman/src/ui/shell_fab.dart';
+import 'package:niman/src/ui/shell_empty_library.dart';
 import 'package:niman/src/ui/shell_files_pane.dart';
 import 'package:niman/src/ui/shell_journal_ui.dart';
+import 'package:niman/src/ui/shell_library_menu.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/shell_navigation_state.dart';
 import 'package:niman/src/ui/shell_phone_chrome.dart';
+import 'package:niman/src/ui/shell_place_menu.dart';
 import 'package:niman/src/ui/shell_quick_note.dart';
 import 'package:niman/src/ui/shell_search_slot.dart';
 import 'package:niman/src/ui/shell_selection.dart';
 import 'package:niman/src/ui/shell_settings.dart';
+import 'package:niman/src/ui/shell_shelf.dart';
 import 'package:niman/src/ui/shell_study.dart';
 import 'package:niman/src/ui/shell_sync_actions.dart';
 import 'package:niman/src/ui/shell_tab_switch.dart';
 import 'package:niman/src/ui/shell_tasks.dart';
 import 'package:niman/src/ui/shell_template_flow.dart';
-import 'package:niman/src/ui/shell_tree_footer.dart';
 import 'package:niman/src/ui/shell_tree_menus.dart';
 import 'package:niman/src/ui/shell_windows.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
+import 'package:niman/src/ui/todo_column/todo_column.dart';
 import 'package:niman/src/ui/todo_tab.dart';
-import 'package:niman/src/ui/tour/tour_steps.dart';
-import 'package:niman/src/ui/tour/tour_targets.dart';
+import 'package:niman/src/ui/trash.dart';
+import 'package:niman/src/ui/tree_sort_toggle.dart';
 import 'package:niman/src/ui/tree_view_toggle.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/workspace/workspace.dart';
 
 /// The tabs' bodies (#1256): Files, Todo, Search, the quick note's
 /// chooser, Home, Study, the Shelf and Settings, each made on its first
-/// visit and kept; the tree's footer; and what Home and Search ask of the
+/// visit and kept; the library's menu and the column's tools; and what Home and
+/// Search ask of the
 /// shell — a search shown, a hit stepped, an event or a task opened,
 /// Settings opened where it points.
 final class ShellTabBodies {
@@ -69,11 +75,11 @@ final class ShellTabBodies {
     required this.workspace,
     required this.settings,
     required this.tasks,
-    required this.fab,
     required this.files,
     required this.quickNote,
     required this.newItemRule,
     required this.study,
+    required this.inputs,
     required this.journalFlow,
     required this.journalUi,
     required this.templateFlow,
@@ -94,6 +100,12 @@ final class ShellTabBodies {
     required this.revealInTree,
     required this.noteMenu,
     required this.setTreeView,
+    required this.commands,
+    required this.importFolder,
+    required this.importNotion,
+    required this.openPlace,
+    required this.roomBeside,
+    required this.refreshLayout,
     required this.wide,
     required this.context,
     required this.update,
@@ -106,13 +118,10 @@ final class ShellTabBodies {
       context: context,
       mounted: mounted,
     );
-    _firstBook = ShelfFirstBook(
-      session: controller,
-      context: context,
-      mounted: mounted,
-    );
     // The folder menus ask the tab that holds Search to search in a folder.
-    treeMenus.searchInFolder = searchInFolder;
+    treeMenus
+      ..searchInFolder = searchInFolder
+      ..openQuickNote = () => unawaited(quickNote.openFromTile());
   }
 
   /// The open library.
@@ -136,9 +145,6 @@ final class ShellTabBodies {
   /// The tasks and the calendar.
   final ShellTasks tasks;
 
-  /// The phone's expandable +, whose scrim covers the Files body.
-  final ShellFab fab;
-
   /// The Files pane.
   final ShellFilesPane files;
 
@@ -150,6 +156,11 @@ final class ShellTabBodies {
 
   /// The decks and the Study tree (#533).
   final ShellStudy Function() study;
+
+  /// What a tab's body is drawn from besides what it listens to itself.
+  final Object Function(ShellTab tab) inputs;
+
+  final KeptBuilds _kept = KeptBuilds();
 
   /// Opens and makes journal entries (#7).
   final JournalFlow journalFlow;
@@ -163,10 +174,10 @@ final class ShellTabBodies {
   /// Web pages captured as notes, a Home action's.
   final CaptureFlow captureFlow;
 
-  /// The tree footer's New menu.
+  /// The tree's menus: the rail's New runs its create flow.
   final ShellTreeMenus treeMenus;
 
-  /// The sync button in the tree's footer.
+  /// The sync's panel and run, which the library's menu opens.
   final ShellSyncActions syncActions;
 
   /// The floating Settings window.
@@ -220,6 +231,25 @@ final class ShellTabBodies {
   /// Switches the Files pane between the tree and the grid.
   final Future<void> Function(TreeView view) setTreeView;
 
+  /// The commands that can run here and now, which the library menu's
+  /// conversions are.
+  final Map<AppCommand, VoidCallback> Function() commands;
+
+  /// Picks a folder from outside the library and imports it.
+  final Future<void> Function(BuildContext context) importFolder;
+
+  /// Picks a Notion export and imports it.
+  final Future<void> Function(BuildContext context) importNotion;
+
+  /// What a tap on a place's rail item does.
+  final void Function(ShellTab tab) openPlace;
+
+  /// Whether the window has room for a place beside the notes.
+  final bool Function() roomBeside;
+
+  /// Reads the navigation layout again and places it.
+  final Future<void> Function() refreshLayout;
+
   /// Whether the shell is the wide one.
   final bool Function() wide;
 
@@ -231,9 +261,6 @@ final class ShellTabBodies {
 
   /// Says the downloads that failed (#1521).
   late final DownloadNotices _downloadNotices;
-
-  /// Offers the Shelf when the library has a book (#1523).
-  late final ShelfFirstBook _firstBook;
 
   /// Whether the shell is still up.
   final bool Function() mounted;
@@ -249,21 +276,57 @@ final class ShellTabBodies {
   /// while hidden (T-TS-10): it is the one whose show-layout costs frames;
   /// the plain lists relayout cheaply.
   List<Widget> children(LibrarySession controller) => [
-    for (final tab in ShellTab.values) bodyFor(tab, controller),
+    for (final tab in ShellTab.values)
+      _kept.keep(
+        tab,
+        _drawnFrom(tab, controller),
+        () => bodyFor(tab, controller),
+      ),
   ];
 
-  final ShelfBack _shelfBack = ShelfBack();
+  /// What [tab]'s body is drawn from: nothing until its first visit, which
+  /// builds a placeholder.
+  Object? _drawnFrom(ShellTab tab, LibrarySession controller) =>
+      nav.visited.contains(tab)
+      ? (controller, wide(), inputs(tab), _own(tab))
+      : null;
+
+  /// What a tab's body reads at build besides [inputs]: its pane's view, the
+  /// quick note's chooser, where Settings opens.
+  Object? _own(ShellTab tab) => switch (tab) {
+    ShellTab.files => (
+      settings.editor.treeView,
+      settings.editor.treeSort,
+      settings.editor.treeBoxes,
+      files.treeActive(),
+    ),
+    ShellTab.quickNote => quickNote.choosing,
+    ShellTab.settings => _settingsTarget,
+    _ => null,
+  };
+
+  /// The Books: the Shelf's state, and the page and the column drawn from it.
+  late final ShellShelf shelf = ShellShelf(
+    session: controller,
+    openFile: openSearchNote,
+    host: ShelfBookHost(
+      openPlace: (path, fragment) =>
+          showNote(path, anchor: fragment, followsLink: true),
+      unsaved: unsaved,
+    ),
+    context: context,
+    mounted: mounted,
+  );
 
   /// Offers Back to the tab on screen; true when it closed something.
-  bool tabTakesBack() => nav.tab == ShellTab.shelf && _shelfBack.take();
+  bool tabTakesBack() => nav.tab == ShellTab.shelf && shelf.takeBack();
 
   /// The body for [tab], or a placeholder until its first visit (lazy so
   /// opening a library does not inflate all five tabs up front).
   Widget bodyFor(ShellTab tab, LibrarySession controller) {
     if (!nav.visited.contains(tab)) return const SizedBox.shrink();
     return switch (tab) {
-      // Always scrim-wrapped (never toggled): see [ShellFab.withScrim].
-      ShellTab.files => fab.withScrim(files.build(context(), controller)),
+      ShellTab.files => files.pane(controller),
       ShellTab.todo => TodoTab(
         controller: tasks.todo,
         view: tasks.view,
@@ -272,7 +335,10 @@ final class ShellTabBodies {
         column: settings.editor.noteColumn,
         links: tasks.todoLinks,
       ),
-      ShellTab.search => searchSlot(controller),
+      ShellTab.search => searchSlot(
+        controller,
+        phone: wide() ? null : searchPhone,
+      ),
       // Empty unless the shell actually sent the user here to choose: an
       // open quick note leaves this body painted under the opening note.
       ShellTab.quickNote =>
@@ -286,18 +352,17 @@ final class ShellTabBodies {
       ShellTab.home => HomeScreen(
         host: _homeHost(controller),
         tab: nav.tabListenable,
+        isShown: () => tabs.pageOn(ShellTab.home),
+      ),
+      // A wide window has the Journal's day page, beside its column.
+      ShellTab.journal when wide() => journalUi().page(context()),
+      ShellTab.journal => journalUi().browser(
+        context(),
+        large: true,
+        shared: true,
       ),
       ShellTab.study => study().view(context()),
-      ShellTab.shelf => ShelfView(
-        session: controller,
-        openFile: openSearchNote,
-        back: _shelfBack,
-        host: ShelfBookHost(
-          openPlace: (path, fragment) =>
-              showNote(path, anchor: fragment, followsLink: true),
-          unsaved: unsaved,
-        ),
-      ),
+      ShellTab.shelf => shelf.page(),
       ShellTab.settings => SettingsTab(
         // A palette pick opens the tab where it points, once (#229).
         key: ValueKey(_settingsTarget),
@@ -316,8 +381,15 @@ final class ShellTabBodies {
 
   /// The Search tab's body; the slot owns which of the two shows
   /// (issue #100 moved it into [SearchSlot]).
-  Widget searchSlot(LibrarySession controller, {bool tree = false}) {
+  Widget searchSlot(
+    LibrarySession controller, {
+    bool tree = false,
+    ({double headerHeight, VoidCallback onClose})? column,
+    SearchPhoneHost? phone,
+  }) {
     return SearchSlot(
+      column: column,
+      phone: phone,
       controller: controller,
       unsavedTracker: unsaved,
       onOpenNote: openSearchNote,
@@ -339,6 +411,21 @@ final class ShellTabBodies {
           : null,
     );
   }
+
+  /// The Search column of a wide window, [headerHeight] tall at its head,
+  /// whose ✕ gives the left island back to the place it covered.
+  Widget searchColumn(
+    LibrarySession controller, {
+    required double headerHeight,
+  }) => searchSlot(
+    controller,
+    tree: true,
+    column: (headerHeight: headerHeight, onClose: tabs.closeSearch),
+  );
+
+  /// What the phone's chrome lends the Search page: its app bar's tools and
+  /// the palette's commands. Set by the chrome, which is the phone's alone.
+  SearchPhoneHost? searchPhone;
 
   /// What the shell asks Search to do besides showing (#712): the field's
   /// focus and the step through the hits.
@@ -364,6 +451,18 @@ final class ShellTabBodies {
       if (mounted()) _searchCommands.focus();
     });
   }
+
+  /// Shows the Search column on [text], typed into its box, which takes the
+  /// keyboard: the palette's last row, and what its Search page does on a
+  /// phone.
+  void showSearchFor(String text) {
+    _showSearch(SearchRequest.forText(text, focus: true));
+    if (wide()) selection.showSidebar();
+  }
+
+  /// Makes the note called [name], as the palette's **New note** does.
+  Future<void> createNoteNamed(String name) =>
+      treeMenus.rows.creates.createNoteNamed(name);
 
   /// Shows Search with the `in:` of [folder] typed in and the caret after
   /// it (#1462): a folder menu's *Search in this folder*. A wide window
@@ -391,7 +490,7 @@ final class ShellTabBodies {
     journal: journalFlow,
     clockEventTimes: () => settings.journal.clockTimes,
     openEvent: openCalendarEvent,
-    openJournal: () => journalUi().showCalendar(context()),
+    openJournal: () => journalUi().showCalendar(),
     openNote: openSearchNote,
     openSearch: (query) => _showSearch(SearchRequest.forText(query)),
     openTag: (tag) => _showSearch(SearchRequest.forTag(tag)),
@@ -473,25 +572,86 @@ final class ShellTabBodies {
   /// Where the Settings tab opens next, once (#229).
   SettingsTarget? _settingsTarget;
 
-  /// The desktop tree's controls at the base of its column (T-PP-22):
-  /// creation, the trash and the sort order — the app-bar actions the
-  /// wide layout used to carry, where the tree is the thing they act on
-  /// (issue #100 moved the bar itself into [TreeFooterBar]).
-  Widget treeFooter(LibrarySession controller) {
-    return TourTarget(
-      id: TourTargets.create,
-      child: TreeFooterBar(
-        controller: controller,
-        onNewItem: (item) => treeMenus.newItemInFiles(context(), item),
-        syncButton: syncActions.button(context(), controller),
-        viewToggle: TreeViewToggle(
-          view: settings.editor.treeView,
-          onView: (view) => unawaited(setTreeView(view)),
-        ),
-        sortToggle: sortToggle(),
+  /// The library's menu on the wide rail, and what the rail's own items do
+  ///
+  late final ShellLibraryMenu libraryMenu = ShellLibraryMenu(
+    controller: controller,
+    unsaved: unsaved,
+    windows: windows,
+    syncActions: syncActions,
+    commands: commands,
+    importFolder: importFolder,
+    newItem: treeMenus.newItemInFiles,
+    openTrash: (session) => unawaited(openTrash(context(), session)),
+    placeMenu: placeMenu.open,
+    context: context,
+    mounted: mounted,
+  );
+
+  /// The invitation of an empty library: its first note is the tree's **New
+  /// note** at the root, its imports the library menu's.
+  late final ShellEmptyLibrary emptyLibrary = ShellEmptyLibrary(
+    controller: controller,
+    write: (context) async =>
+        treeMenus.newItemInFiles(context, NewShellItem.note),
+    importFolder: importFolder,
+    importNotion: importNotion,
+    context: context,
+  );
+
+  /// The menu of a place on the rail.
+  late final ShellPlaceMenu placeMenu = ShellPlaceMenu(
+    controller: controller,
+    nav: nav,
+    tabs: tabs,
+    openPlace: openPlace,
+    room: roomBeside,
+    refresh: refreshLayout,
+    mounted: mounted,
+  );
+
+  /// The column of [column], a place with a page of its own, under a header
+  /// [headerHeight] tall; [onPicked] hears a row pressed. The Todo's has its
+  /// due ranges and its tokens, setting the list's filter; the Books' their
+  /// read states and catalogs, the Journal's its month and latest entries.
+  Widget placeColumn(
+    PlaceColumn column, {
+    required double headerHeight,
+    required VoidCallback onPicked,
+  }) => switch (column) {
+    PlaceColumn.todo => TodoColumn(
+      controller: tasks.todo,
+      view: tasks.view,
+      headerHeight: headerHeight,
+      onPicked: onPicked,
+    ),
+    PlaceColumn.books => shelf.column(
+      headerHeight: headerHeight,
+      onPicked: onPicked,
+    ),
+    PlaceColumn.journal => journalUi().column(
+      context(),
+      headerHeight: headerHeight,
+      onPicked: onPicked,
+    ),
+    PlaceColumn.notes ||
+    PlaceColumn.search ||
+    PlaceColumn.study => throw ArgumentError.value(column, 'column'),
+  };
+
+  /// The notes column's tools, at the right of its header: the list/grid
+  /// pair and the sort control — what is left of the footer the column had
+  /// (T-PP-22) now that the rail has New, the sync and the trash.
+  Widget treeTools() => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      TreeViewToggle(
+        view: settings.editor.treeView,
+        onView: (view) => unawaited(setTreeView(view)),
       ),
-    );
-  }
+      sortToggle(),
+    ],
+  );
 
   /// The tree's sort control (T-UI-03, #726): the mockup's `unfold_more`
   /// chevrons open the menu of orders, the icon saying the direction.
@@ -508,10 +668,11 @@ final class ShellTabBodies {
     );
   }
 
-  /// Lets go of what Search was asked.
+  /// Lets go of what Search was asked, and of what the Journal's views share.
   void dispose() {
+    journalUi().dispose();
+    shelf.dispose();
     _downloadNotices.dispose();
-    _firstBook.dispose();
     _searchRequests.dispose();
     _searchCommands.dispose();
   }

@@ -1,8 +1,8 @@
-// #1523: the Shelf — its column beside the page on a desktop and a tablet in
-// landscape, a Catalogs button heading the page on a phone and a tablet held
-// upright; the Reading row; the catalogs added, changed, removed and
-// followed (the switch, the library, a sync); and the first catalog offering
-// the tab it can be reached from.
+// #1523: the Shelf — its column, which the shell holds in the left island and
+// this test holds beside the page, and the page, which has a Catalogs button
+// heading it where no column stands beside it; the Reading row; the catalogs
+// added, changed, removed and followed (the switch, the library, a sync); and
+// the Shelf's state outliving its page and its column.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,14 +12,19 @@ import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/opds/catalog/catalog_address.dart';
 import 'package:niman/src/opds/catalog/catalog_probe_result.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
+import 'package:niman/src/shelf/book_kind.dart';
+import 'package:niman/src/shelf/grid/shelf_counts.dart';
+import 'package:niman/src/shelf/grid/shelf_filter.dart';
 import 'package:niman/src/shelf/grid/shelf_item.dart';
 import 'package:niman/src/shelf/grid/shelf_read_state.dart';
+import 'package:niman/src/shelf/grid/shelf_sort.dart';
+import 'package:niman/src/ui/column_row.dart';
 import 'package:niman/src/ui/shelf/catalog_downloads.dart';
 import 'package:niman/src/ui/shelf/catalog_row_state.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_search_field.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_grid_controller.dart';
+import 'package:niman/src/ui/shelf/shelf_back.dart';
 import 'package:niman/src/ui/shelf/shelf_library_page.dart';
-import 'package:niman/src/ui/shelf/shelf_view.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -29,6 +34,7 @@ import '../fakes/fake_catalog_probe.dart';
 import '../fakes/fake_catalog_secret_store.dart';
 import '../fakes/fake_shelf_grid_source.dart';
 import '../fakes/shelf_fixture.dart';
+import '../fakes/shelf_place_host.dart';
 
 const _desktop = Size(1400, 900);
 const _landscape = Size(1194, 834);
@@ -84,6 +90,10 @@ void main() {
     double textScale = 1,
     List<String> catalogs = const ['Home', 'Comics'],
     CatalogDownloadsFactory? downloads,
+    bool? column,
+    ValueNotifier<bool>? shown,
+    VoidCallback? onPicked,
+    ShelfBack? back,
   }) async {
     fx = (await tester.runAsync(ShelfFixture.open))!;
     addTearDown(() => tester.runAsync(fx.dispose));
@@ -101,13 +111,17 @@ void main() {
           child: child!,
         ),
         home: Scaffold(
-          body: ShelfView(
+          body: ShelfPlaceHost(
             session: fx.session,
             openFile: opened.add,
             opener: (catalog, access) => feeds,
             probe: probe.call,
             grid: () async => gridSource ??= FakeShelfGridSource(reading),
             downloads: downloads,
+            column: column ?? (size == _desktop || size == _landscape),
+            shown: shown,
+            onPicked: onPicked,
+            back: back,
           ),
         ),
       ),
@@ -133,28 +147,41 @@ void main() {
   ShelfGridController controllerOf(WidgetTester tester) =>
       tester.widget<ShelfLibraryPage>(find.byType(ShelfLibraryPage)).controller;
 
+  /// A catalog's row on the Catalogs page of a phone.
   Finder tile(String name) => find.widgetWithText(ListTile, name);
 
-  group('a desktop and a tablet in landscape: the column', () {
+  /// A row of the column.
+  Finder row(String name) => find.widgetWithText(ColumnRow, name);
+
+  group('the column beside the page', () {
     for (final (name, size, variant) in [
       ('desktop', _desktop, _windows),
       ('tablet', _landscape, null),
     ]) {
       testWidgets(
-        'on a $name: In the library, the catalogs and Add catalog',
+        'on a $name: the read states, the catalogs and Add catalog',
         (tester) async {
           await boot(tester, size: size);
           expect(find.byKey(const Key('shelf-column')), findsOneWidget);
-          expect(find.byKey(const Key('shelf-catalogs')), findsNothing);
-          expect(tile(AppStrings.shelfInLibrary), findsOneWidget);
+          for (final key in ['all', 'reading', 'unread', 'read']) {
+            expect(find.byKey(Key('shelf-column-$key')), findsOneWidget);
+          }
+          expect(row(AppStrings.shelfAll), findsOneWidget);
+          expect(row(AppStrings.shelfReading), findsOneWidget);
+          expect(row(AppStrings.shelfUnread), findsOneWidget);
+          expect(row(AppStrings.shelfRead), findsOneWidget);
           expect(find.text(AppStrings.shelfCatalogs), findsOneWidget);
-          expect(tile('Home'), findsOneWidget);
-          expect(tile('Comics'), findsOneWidget);
+          expect(row('Home'), findsOneWidget);
+          expect(row('Comics'), findsOneWidget);
           expect(find.byKey(const Key('shelf-add-catalog')), findsOneWidget);
 
-          // The library's page is the first.
+          // What the column offers is not the header's.
+          expect(find.byKey(const Key('shelf-catalogs')), findsNothing);
+          expect(find.byKey(const Key('shelf-state-all')), findsNothing);
+
+          // The library's books are the first.
           expect(
-            tester.widget<ListTile>(tile(AppStrings.shelfInLibrary)).selected,
+            tester.widget<ColumnRow>(row(AppStrings.shelfAll)).selected,
             isTrue,
           );
           expect(
@@ -162,6 +189,10 @@ void main() {
             findsOneWidget,
           );
           expect(find.byKey(const Key('shelf-grid-heading')), findsOneWidget);
+          expect(
+            tester.widget<Text>(find.byKey(const Key('shelf-title'))).data,
+            AppStrings.tabShelf,
+          );
         },
         variant: variant ?? TargetPlatformVariant.only(TargetPlatform.android),
       );
@@ -171,9 +202,14 @@ void main() {
       tester,
     ) async {
       await boot(tester);
-      await tester.tap(tile('Home'));
+      await tester.tap(row('Home'));
       await tester.pumpAndSettle();
-      expect(tester.widget<ListTile>(tile('Home')).selected, isTrue);
+      expect(tester.widget<ColumnRow>(row('Home')).selected, isTrue);
+      expect(
+        tester.widget<ColumnRow>(row(AppStrings.shelfAll)).selected,
+        isFalse,
+        reason: 'while a catalog is open its row is the selected one',
+      );
       expect(
         find.byKey(const PageStorageKey<String>('shelf-library-page')),
         findsNothing,
@@ -181,24 +217,261 @@ void main() {
       expect(entry('b0'), findsOneWidget);
       expect(find.byKey(const Key('shelf-column')), findsOneWidget);
 
-      await tester.tap(tile(AppStrings.shelfInLibrary));
+      await tester.tap(row(AppStrings.shelfAll));
       await tester.pumpAndSettle();
       expect(
         find.byKey(const PageStorageKey<String>('shelf-library-page')),
         findsOneWidget,
       );
+      expect(tester.widget<ColumnRow>(row(AppStrings.shelfAll)).selected, true);
+    });
+
+    testWidgets('a catalog goes back to the books without the column, under '
+        'the filter they had', (tester) async {
+      final shown = ValueNotifier(true);
+      addTearDown(shown.dispose);
+      final back = ShelfBack();
+      await boot(tester, shown: shown, back: back);
+      final library = find.byKey(
+        const PageStorageKey<String>('shelf-library-page'),
+      );
+      await tester.tap(row(AppStrings.shelfReading));
+      await tester.pumpAndSettle();
+
+      for (final leave in <Future<void> Function()>[
+        () => tester.tap(find.byKey(const Key('catalog-back'))),
+        () async => expect(back.take(), isTrue),
+      ]) {
+        shown.value = true;
+        await tester.pumpAndSettle();
+        await tester.tap(row('Home'));
+        await tester.pumpAndSettle();
+        shown.value = false;
+        await tester.pumpAndSettle();
+        expect(library, findsNothing);
+
+        await leave();
+        await tester.pumpAndSettle();
+        expect(library, findsOneWidget);
+        expect(
+          tester.widget<Text>(find.byKey(const Key('shelf-title'))).data,
+          AppStrings.shelfReading,
+        );
+      }
+      expect(back.take(), isFalse, reason: 'the books have nothing to close');
     });
 
     testWidgets("the tablet keeps a thumb's targets in the column", (
       tester,
     ) async {
       await boot(tester);
-      for (final name in ['Home', AppStrings.shelfInLibrary]) {
+      for (final name in ['Home', AppStrings.shelfAll]) {
         expect(
-          tester.getSize(tile(name)).height,
+          tester.getSize(row(name)).height,
           greaterThanOrEqualTo(kMinInteractiveDimension),
         );
       }
+    });
+
+    testWidgets("a pointer's rows are 34 tall", (tester) async {
+      await boot(tester, size: _desktop);
+      expect(tester.getSize(row(AppStrings.shelfAll)).height, 34);
+      expect(tester.getSize(row('Home')).height, 34);
+    }, variant: _windows);
+
+    testWidgets('a read state row shows exactly that state and nothing else', (
+      tester,
+    ) async {
+      await boot(tester);
+      final grid = controllerOf(tester);
+      await tester.enterText(find.byKey(const Key('shelf-search')), 'Zeno');
+      await tester.pump(ShelfSearchField.pause);
+      await tester.pumpAndSettle();
+      expect(grid.filter.text, 'Zeno');
+      expect(
+        [
+          for (final state in ['all', 'reading', 'unread', 'read'])
+            tester
+                .widget<ColumnRow>(find.byKey(Key('shelf-column-$state')))
+                .selected,
+        ],
+        everyElement(isFalse),
+        reason: 'a text typed in the header matches no row',
+      );
+
+      await tester.tap(find.byKey(const Key('shelf-column-reading')));
+      await tester.pumpAndSettle();
+      expect(grid.filter, const ShelfFilter(state: ShelfReadState.reading));
+      expect(
+        tester.widget<ColumnRow>(row(AppStrings.shelfReading)).selected,
+        isTrue,
+      );
+      expect(
+        tester.widget<Text>(find.byKey(const Key('shelf-title'))).data,
+        AppStrings.shelfReading,
+      );
+
+      await tester.tap(find.byKey(const Key('shelf-column-all')));
+      await tester.pumpAndSettle();
+      expect(grid.filter.isNone, isTrue);
+      expect(tester.widget<ColumnRow>(row(AppStrings.shelfAll)).selected, true);
+    });
+
+    testWidgets(
+      'the header chips that make another mix leave no row selected',
+      (tester) async {
+        await boot(tester);
+        controllerOf(tester).filter = const ShelfFilter(
+          state: ShelfReadState.read,
+          kind: BookKind.pdf,
+        );
+        await tester.pumpAndSettle();
+        expect([
+          for (final state in ['all', 'reading', 'unread', 'read'])
+            tester
+                .widget<ColumnRow>(find.byKey(Key('shelf-column-$state')))
+                .selected,
+        ], everyElement(isFalse));
+        expect(
+          tester.widget<Text>(find.byKey(const Key('shelf-title'))).data,
+          AppStrings.tabShelf,
+        );
+      },
+    );
+
+    testWidgets('the counts arrive without moving a row', (tester) async {
+      await boot(tester);
+      final before = {
+        for (final key in ['all', 'reading', 'unread', 'read'])
+          key: tester.getRect(find.byKey(Key('shelf-column-$key'))),
+        'Home': tester.getRect(row('Home')),
+        'add': tester.getRect(find.byKey(const Key('shelf-add-catalog'))),
+      };
+      String countOf(String key) => tester
+          .widget<ColumnRow>(find.byKey(Key('shelf-column-$key')))
+          .count
+          .toString();
+      expect(countOf('reading'), 'null');
+
+      gridSource!.counted = const ShelfCounts(
+        kinds: {BookKind.epub: 9},
+        states: {
+          ShelfReadState.reading: 2,
+          ShelfReadState.unread: 6,
+          ShelfReadState.read: 1,
+        },
+      );
+      controllerOf(tester).sort = ShelfSort.title;
+      await tester.pumpAndSettle();
+      expect(countOf('all'), '9');
+      expect(countOf('reading'), '2');
+      expect(countOf('unread'), '6');
+      expect(countOf('read'), '1');
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('shelf-column-reading')),
+          matching: find.text('2'),
+        ),
+        findsOneWidget,
+      );
+      for (final MapEntry(:key, value: rect) in before.entries) {
+        final now = key == 'Home'
+            ? tester.getRect(row('Home'))
+            : key == 'add'
+            ? tester.getRect(find.byKey(const Key('shelf-add-catalog')))
+            : tester.getRect(find.byKey(Key('shelf-column-$key')));
+        expect(now, rect, reason: key);
+      }
+    });
+
+    testWidgets('a row says nothing for 0 books, and keeps its room', (
+      tester,
+    ) async {
+      await boot(tester);
+      gridSource!.counted = const ShelfCounts(
+        kinds: {BookKind.epub: 3},
+        states: {ShelfReadState.unread: 3},
+      );
+      controllerOf(tester).sort = ShelfSort.title;
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('shelf-column-read')),
+          matching: find.text('0'),
+        ),
+        findsNothing,
+      );
+      expect(
+        tester.getSize(find.byKey(const Key('shelf-column-read'))),
+        tester.getSize(find.byKey(const Key('shelf-column-unread'))),
+      );
+    });
+
+    testWidgets('a pick tells the shell, so that a column over the page '
+        'closes', (tester) async {
+      var picked = 0;
+      await boot(tester, onPicked: () => picked++);
+      await tester.tap(find.byKey(const Key('shelf-column-read')));
+      await tester.pumpAndSettle();
+      expect(picked, 1);
+      await tester.tap(row('Home'));
+      await tester.pumpAndSettle();
+      expect(picked, 2);
+    });
+  });
+
+  group('the column out of sight', () {
+    testWidgets('the header has the read states and the Catalogs button, and '
+        'the page keeps its State and its scroll', (tester) async {
+      reading = [for (var i = 0; i < 120; i++) fakeShelfItem(i)];
+      final shown = ValueNotifier(true);
+      addTearDown(shown.dispose);
+      await boot(tester, shown: shown);
+      final page = tester.state(find.byType(ShelfLibraryPage));
+      final scroll = find.byType(CustomScrollView);
+      await tester.drag(scroll, const Offset(0, -700));
+      await tester.pumpAndSettle();
+      double offset() => tester
+          .state<ScrollableState>(
+            find
+                .descendant(of: scroll, matching: find.byType(Scrollable))
+                .first,
+          )
+          .position
+          .pixels;
+      final before = offset();
+      expect(before, greaterThan(0));
+
+      shown.value = false;
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('shelf-column')), findsNothing);
+      expect(tester.state(find.byType(ShelfLibraryPage)), same(page));
+      expect(offset(), before);
+      // The header is at the top of the page.
+      await tester.drag(scroll, const Offset(0, 2000));
+      await tester.pumpAndSettle();
+      for (final state in ['all', 'reading', 'unread', 'read']) {
+        expect(find.byKey(Key('shelf-state-$state')), findsOneWidget);
+      }
+      expect(find.byKey(const Key('shelf-catalogs')), findsOneWidget);
+
+      shown.value = true;
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('shelf-state-all')), findsNothing);
+      expect(find.byKey(const Key('shelf-catalogs')), findsNothing);
+      expect(tester.state(find.byType(ShelfLibraryPage)), same(page));
+    });
+
+    testWidgets('the Catalogs button opens the page that lists them', (
+      tester,
+    ) async {
+      final shown = ValueNotifier(false);
+      addTearDown(shown.dispose);
+      await boot(tester, shown: shown);
+      await tester.tap(find.byKey(const Key('shelf-catalogs')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('shelf-catalogs-page')), findsOneWidget);
+      expect(tile('Home'), findsOneWidget);
     });
   });
 
@@ -358,25 +631,22 @@ void main() {
   });
 
   group('the grid', () {
-    testWidgets('keeps its filter, books and place across a catalog', (
-      tester,
-    ) async {
+    testWidgets('keeps its books and place across a catalog', (tester) async {
       reading = [for (var i = 0; i < 120; i++) fakeShelfItem(i)];
       await boot(tester);
       final grid = controllerOf(tester);
       expect(grid.items, hasLength(60));
       // The column says how many books there are, whatever the filter.
+      gridSource!.counted = const ShelfCounts(kinds: {BookKind.epub: 120});
+      grid.sort = ShelfSort.title;
+      await tester.pumpAndSettle();
       expect(
         find.descendant(
-          of: find.byKey(const Key('shelf-library')),
+          of: find.byKey(const Key('shelf-column-all')),
           matching: find.text('120'),
         ),
         findsOneWidget,
       );
-      await tester.enterText(find.byKey(const Key('shelf-search')), 'Book 0');
-      await tester.pump(ShelfSearchField.pause);
-      await tester.pumpAndSettle();
-      expect(find.text(AppStrings.shelfFound), findsOneWidget);
       await tester.drag(find.byType(CustomScrollView), const Offset(0, -700));
       await tester.pumpAndSettle();
       double offset() => tester
@@ -394,23 +664,42 @@ void main() {
       expect(before, greaterThan(0));
       final items = grid.items;
 
-      await tester.tap(tile('Home'));
+      await tester.tap(row('Home'));
       await tester.pumpAndSettle();
       expect(find.byType(CustomScrollView), findsNothing);
-      await tester.tap(tile(AppStrings.shelfInLibrary));
+      await tester.tap(row(AppStrings.shelfAll));
       await tester.pumpAndSettle();
 
-      expect(grid.filter.text, 'Book 0');
+      expect(grid.filter.isNone, isTrue);
       expect(grid.items, items);
       expect(offset(), before);
     });
 
-    testWidgets('is made with the view and gone with it', (tester) async {
+    testWidgets('is made with the Shelf and gone with it', (tester) async {
       await boot(tester);
       final grid = controllerOf(tester);
       await tester.pumpWidget(const SizedBox());
       expect(() => grid.addListener(() {}), throwsFlutterError);
     });
+
+    testWidgets(
+      'an answer that comes after the Shelf is gone changes nothing',
+      (tester) async {
+        await boot(tester);
+        gridSource!.hold = true;
+        controllerOf(tester).sort = ShelfSort.title;
+        await tester.pump();
+        final asked = gridSource!.calls.where((c) => !c.completer.isCompleted);
+        expect(asked, isNotEmpty);
+
+        await tester.pumpWidget(const SizedBox());
+        for (final call in asked.toList()) {
+          call.completer.complete(gridSource!.answerFor(call));
+        }
+        await tester.pump();
+        expect(tester.takeException(), isNull);
+      },
+    );
   });
 
   group('the Reading row', () {
@@ -443,25 +732,25 @@ void main() {
     Features off() =>
         const Features().withSwitch(LibraryFeature.catalogs, on: false);
 
-    testWidgets('off, the column keeps only the library', (tester) async {
+    testWidgets('off, the column keeps only the read states', (tester) async {
       await boot(tester);
       fx.session.features.value = off();
       await tester.pumpAndSettle();
-      expect(tile(AppStrings.shelfInLibrary), findsOneWidget);
+      expect(row(AppStrings.shelfAll), findsOneWidget);
       expect(find.text(AppStrings.shelfCatalogs), findsNothing);
-      expect(tile('Home'), findsNothing);
+      expect(row('Home'), findsNothing);
       expect(find.byKey(const Key('shelf-add-catalog')), findsNothing);
 
       fx.session.features.value = const Features();
       await tester.pumpAndSettle();
-      expect(tile('Home'), findsOneWidget);
+      expect(row('Home'), findsOneWidget);
     });
 
     testWidgets('off while a catalog is open, the page falls back', (
       tester,
     ) async {
       await boot(tester);
-      await tester.tap(tile('Home'));
+      await tester.tap(row('Home'));
       await tester.pumpAndSettle();
       expect(entry('b0'), findsOneWidget);
 
@@ -505,9 +794,7 @@ void main() {
   });
 
   group('adding, changing and removing', () {
-    testWidgets('Add catalog adds, selects, and offers the Shelf once', (
-      tester,
-    ) async {
+    testWidgets('Add catalog adds and selects', (tester) async {
       await boot(tester, catalogs: const []);
       expect(find.byKey(const Key('shelf-no-catalogs')), findsOneWidget);
 
@@ -518,46 +805,10 @@ void main() {
         'https://books.test/opds',
       );
       await tester.tap(find.byKey(const Key('catalog-submit')));
-      await pumpUntil(tester, () => tile('calibre-web').evaluate().isNotEmpty);
+      await pumpUntil(tester, () => row('calibre-web').evaluate().isNotEmpty);
 
-      expect(tile('calibre-web'), findsOneWidget);
-      expect(tester.widget<ListTile>(tile('calibre-web')).selected, isTrue);
-      expect(find.byKey(const Key('shelf-offer')), findsOneWidget);
-      expect(find.text(AppStrings.shelfOfferBody), findsOneWidget);
-
-      // Placed, hidden, until Show.
-      var layout = (await fx.session.navigation).library!;
-      expect(layout.order, contains('shelf'));
-      expect(layout.hidden, contains('shelf'));
-      await tester.tap(find.byKey(const Key('shelf-offer-show')));
-      await tester.pumpAndSettle();
-      layout = (await fx.session.navigation).library!;
-      expect(layout.hidden, isNot(contains('shelf')));
-    });
-
-    testWidgets('a second catalog offers nothing again', (tester) async {
-      await boot(tester, catalogs: const ['Home']);
-      await tester.tap(find.byKey(const Key('shelf-add-catalog')));
-      await tester.pumpAndSettle();
-      await tester.enterText(
-        find.byKey(const Key('catalog-address')),
-        'https://books.test/opds',
-      );
-      await tester.tap(find.byKey(const Key('catalog-submit')));
-      await pumpUntil(tester, () => tile('calibre-web').evaluate().isNotEmpty);
-      expect(find.byKey(const Key('shelf-offer')), findsOneWidget);
-      await tester.tap(find.byKey(const Key('shelf-offer-show')));
-      await tester.pumpAndSettle();
-
-      await tester.tap(find.byKey(const Key('shelf-add-catalog')));
-      await tester.pumpAndSettle();
-      await tester.enterText(
-        find.byKey(const Key('catalog-address')),
-        'https://more.test/opds',
-      );
-      await tester.tap(find.byKey(const Key('catalog-submit')));
-      await pumpUntil(tester, () => tile('calibre-web').evaluate().isNotEmpty);
-      expect(find.byKey(const Key('shelf-offer')), findsNothing);
+      expect(row('calibre-web'), findsOneWidget);
+      expect(tester.widget<ColumnRow>(row('calibre-web')).selected, isTrue);
     });
 
     testWidgets('a catalog tried and not found is not added', (tester) async {
@@ -586,9 +837,9 @@ void main() {
       await tester.pumpAndSettle();
       await tester.enterText(find.byKey(const Key('catalog-name')), 'Mine');
       await tester.tap(find.byKey(const Key('catalog-submit')));
-      await pumpUntil(tester, () => tile('Mine').evaluate().isNotEmpty);
-      expect(tile('Mine'), findsOneWidget);
-      expect(tile('Home'), findsNothing);
+      await pumpUntil(tester, () => row('Mine').evaluate().isNotEmpty);
+      expect(row('Mine'), findsOneWidget);
+      expect(row('Home'), findsNothing);
     });
 
     testWidgets('Remove asks, then takes the catalog and its secret away', (
@@ -611,10 +862,34 @@ void main() {
       await tester.tap(find.byKey(const Key('catalog-remove-confirm')));
       await pumpUntil(
         tester,
-        () => tile('Home').evaluate().isEmpty && fx.secrets.secrets.isEmpty,
+        () => row('Home').evaluate().isEmpty && fx.secrets.secrets.isEmpty,
       );
-      expect(tile('Home'), findsNothing);
+      expect(row('Home'), findsNothing);
       expect(fx.secrets.secrets, isEmpty);
+    });
+
+    testWidgets('Remove on the catalog on screen shows the books again', (
+      tester,
+    ) async {
+      await boot(tester, catalogs: const ['Home']);
+      await tester.tap(row('Home'));
+      await tester.pumpAndSettle();
+      expect(entry('b0'), findsOneWidget);
+
+      await tester.tap(
+        find.byKey(Key('catalog-menu-${await _idOf(tester, 'Home')}')),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('catalog-remove')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('catalog-remove-confirm')));
+      await pumpUntil(tester, () => row('Home').evaluate().isEmpty);
+      expect(entry('b0'), findsNothing);
+      expect(
+        find.byKey(const PageStorageKey<String>('shelf-library-page')),
+        findsOneWidget,
+      );
+      expect(tester.widget<ColumnRow>(row(AppStrings.shelfAll)).selected, true);
     });
 
     testWidgets('Remove cancelled leaves it', (tester) async {
@@ -627,7 +902,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text(AppStrings.actionCancel));
       await tester.pumpAndSettle();
-      expect(tile('Home'), findsOneWidget);
+      expect(row('Home'), findsOneWidget);
     });
   });
 
@@ -636,7 +911,7 @@ void main() {
       tester,
     ) async {
       await boot(tester, catalogs: const ['Home']);
-      expect(tile('Kavita'), findsNothing);
+      expect(row('Kavita'), findsNothing);
 
       // Another device added a catalog; the sync wrote the file and the
       // library read it again.
@@ -650,8 +925,8 @@ void main() {
         await fx.repo.reload();
       });
       await tester.pumpAndSettle();
-      expect(tile('Kavita'), findsOneWidget);
-      expect(tile('Home'), findsOneWidget);
+      expect(row('Kavita'), findsOneWidget);
+      expect(row('Home'), findsOneWidget);
     });
 
     testWidgets("another library has its own list, never the old one's", (
@@ -666,13 +941,13 @@ void main() {
       fx.session.catalogs = other.service;
       fx.session.notify();
       await realTurn(tester);
-      expect(tile('Elsewhere'), findsOneWidget);
-      expect(tile('Home'), findsNothing);
+      expect(row('Elsewhere'), findsOneWidget);
+      expect(row('Home'), findsNothing);
 
       fx.session.catalogs = null;
       fx.session.notify();
       await realTurn(tester);
-      expect(tile('Elsewhere'), findsNothing);
+      expect(row('Elsewhere'), findsNothing);
       expect(find.byKey(const Key('shelf-no-catalogs')), findsOneWidget);
     });
   });
@@ -709,7 +984,7 @@ Finder entry(String id) => find.byKey(Key('catalog-entry-$id'));
 
 Future<String> _idOf(WidgetTester tester, String name) async {
   // The tile's key carries the id; read it off the tile.
-  final tile = find.widgetWithText(ListTile, name).evaluate().single.widget;
+  final tile = find.widgetWithText(ColumnRow, name).evaluate().single.widget;
   final key = tile.key! as ValueKey<String>;
   return key.value.substring('catalog-'.length);
 }

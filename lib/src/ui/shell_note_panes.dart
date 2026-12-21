@@ -22,6 +22,7 @@ import 'package:niman/src/ui/epub_progress_line.dart';
 import 'package:niman/src/ui/epub_text_zoom.dart';
 import 'package:niman/src/ui/export_seams.dart';
 import 'package:niman/src/ui/hidden_slot.dart';
+import 'package:niman/src/ui/kept_builds.dart';
 import 'package:niman/src/ui/library_folder_tile.dart';
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/note_tab_bar.dart';
@@ -35,6 +36,7 @@ import 'package:niman/src/ui/shell_annotation_flow.dart';
 import 'package:niman/src/ui/shell_compare_tab.dart';
 import 'package:niman/src/ui/shell_create_flow.dart';
 import 'package:niman/src/ui/shell_detail_pane.dart';
+import 'package:niman/src/ui/shell_empty_library.dart';
 import 'package:niman/src/ui/shell_journal_ui.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/shell_navigation_state.dart';
@@ -103,6 +105,8 @@ final class ShellNotePanes {
     required this.openSearchNote,
     required this.openNote,
     required this.tabBodyFor,
+    required this.pageInputs,
+    required this.emptyLibrary,
     required this.wide,
     required this.exports,
     required this.context,
@@ -207,6 +211,14 @@ final class ShellNotePanes {
 
   /// The body of a tab, which a pinned content tab shows in a pane.
   final Widget Function(ShellTab tab, LibrarySession controller) tabBodyFor;
+
+  /// The invitation of an empty library, in place of the launcher.
+  final ShellEmptyLibrary Function() emptyLibrary;
+
+  /// What a content page is drawn from besides what it listens to itself:
+  /// while it is equal to what it was, the page is not built again by the
+  /// shell building around it.
+  final Object Function(ShellTab tab) pageInputs;
 
   /// Whether the shell is the wide one.
   final bool Function() wide;
@@ -389,13 +401,14 @@ final class ShellNotePanes {
   /// it the focus, so the tree's next note opens there.
   Widget panes(LibrarySession controller) {
     final w = workspace.value;
-    if (!w.isSplit) return _pane(controller, 0);
+    final pages = _pages(controller);
+    if (!w.isSplit) return _pane(controller, 0, pages);
     final down = w.axis == SplitAxis.down;
     return PaneSplit(
       axis: w.axis,
       fraction: w.fraction,
       onFraction: workspace.setFraction,
-      first: _pane(controller, 0),
+      first: _pane(controller, 0, pages),
       // Split down, the lower pane's tabs head the pane itself: the title
       // bar has no x to divide at.
       second: down
@@ -408,17 +421,48 @@ final class ShellNotePanes {
                   child: tabRows.pane(1, const SizedBox.shrink()),
                 ),
                 const Divider(height: 1),
-                Expanded(child: _pane(controller, 1)),
+                Expanded(child: _pane(controller, 1, pages)),
               ],
             )
-          : _pane(controller, 1),
+          : _pane(controller, 1, pages),
     );
   }
+
+  /// The pages of the content places opened, in the order of
+  /// [contentTabs]: each under a key of its own, so that the one pane that
+  /// shows them is the only place they are in, and their state goes with
+  /// them if the pane that shows them changes.
+  ///
+  /// A page is made again only when what it is drawn from has changed
+  /// ([pageInputs]): the shell building around it, for a note switched or a
+  /// tab moved, leaves it as it is.
+  Map<ShellTab, Widget> _pages(LibrarySession controller) {
+    _places.retain(nav.pages);
+    return {
+      for (final tab in contentTabs)
+        if (nav.pages.contains(tab))
+          tab: _places.keep(
+            tab,
+            (controller, pageInputs(tab)),
+            () => KeyedSubtree(
+              key: _pageKeys.putIfAbsent(
+                tab,
+                () => GlobalKey(debugLabel: 'content page ${tab.name}'),
+              ),
+              child: tabBodyFor(tab, controller),
+            ),
+          ),
+    };
+  }
+
+  final Map<ShellTab, GlobalKey> _pageKeys = {};
+  final KeptBuilds _places = KeptBuilds();
 
   /// Zen's panes: the focused one alone. The other stays mounted behind
   /// it, so its notes keep their undo and their place for the way back.
   Widget zenPanes(LibrarySession controller) {
     final w = workspace.value;
+    final pages = _pages(controller);
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -427,7 +471,7 @@ final class ShellNotePanes {
             hidden: pane != w.focused,
             child: TickerMode(
               enabled: pane == w.focused,
-              child: _pane(controller, pane),
+              child: _pane(controller, pane, pages),
             ),
           ),
       ],
@@ -439,16 +483,16 @@ final class ShellNotePanes {
   /// A pane showing a note claims the tour's note target; an empty pane
   /// claims nothing, so the step is skipped rather than pointing at a
   /// blank.
-  Widget _pane(LibrarySession controller, int pane) {
-    final review = reviewIn(pane);
-    final comparing = compare.shownIn(pane) && !review;
-    final content =
-        tabs.contentTabShows &&
-            pane == tabs.contentPaneShown &&
-            !comparing &&
-            !review
-        ? nav.contentTab
-        : null;
+  ///
+  /// The deck is made here, once; what covers it and what is hidden under
+  /// the place on screen is the layer around it, built again when the place
+  /// changes.
+  Widget _pane(
+    LibrarySession controller,
+    int pane,
+    Map<ShellTab, Widget> pages,
+  ) {
+    final deck = _detailPane(controller, pane);
     final listener = Listener(
       behavior: HitTestBehavior.translucent,
       onPointerDown: (_) => workspace.focus(pane),
@@ -460,129 +504,9 @@ final class ShellNotePanes {
           enabled: !_zoomsItself(
             workspace.value.panes[pane].activeTab?.path ?? '',
           ),
-          // A pinned content tab (#712) paints over the deck, which stays
-          // mounted and laid out behind it: the notes keep their undo and
-          // their place for the way back.
-          Stack(
-            fit: StackFit.expand,
-            children: [
-              HiddenSlot(
-                hidden: content != null || comparing || review,
-                child: TickerMode(
-                  enabled: content == null && !comparing && !review,
-                  child: ShellDetailPane(
-                    shellFocus: shellFocus,
-                    root: controller.root,
-                    epubSave: epubSaveSeamsOf(controller, unsaved.saveAll),
-                    externalChanges: controller.externalChanges,
-                    tabs: _deck(pane),
-                    launcher: _launcher(pane),
-                    onMemento: workspace.remember,
-                    zen: immersive.inZen,
-                    // The panel holds the note's outline and spelling
-                    // wherever the wide layout can show it — docked beside
-                    // the note, or over it on a window without room for
-                    // both — so the status row leaves both its buttons
-                    // out (#1002). A phone keeps them: there they open
-                    // their sheets.
-                    outlineInDock: wide() && !immersive.inZen,
-                    spellCheckInDock: wide() && !immersive.inZen,
-                    // The wide layout counts the notes and tasks that link
-                    // the note in its status row, and a tap opens the pane
-                    // (#1296); the phone has the ⋮ menu's sheets.
-                    onShowRelated: wide() && !immersive.inZen
-                        ? (pane) => unawaited(noteActions.showPanel(pane))
-                        : null,
-                    options: settings.editor.noteOptions,
-                    onToggleTypewriter: settings.toggleTypewriter,
-                    onLoaded: (path, length, text) {
-                      workspace.noteLoaded(path, length);
-                      noteActions.headingRenames.loaded(path, length, text);
-                    },
-                    onEditedNoteClosed: noteActions.tidyClosed,
-                    onShowEditor: shown.showEditorOf,
-                    // The kind toggles and ⋮ sit at the end of the note's
-                    // one row of chrome (#173); there is no header above.
-                    // Where the panes head their own tab row, the dock's
-                    // toggle ends that row instead (#1134).
-                    barActions: [
-                      ...noteActions.kindActions,
-                      // A tablet's Edit | Read, where the status row's
-                      // eye was (#1266).
-                      ...noteActions.modeToggleFor(pane),
-                      if (window.customTitleBar) dockToggle(),
-                      noteActions.menu(),
-                    ],
-                    // The Files pane opened a note (#727): that tab's own
-                    // view is asked for the caret, and no other.
-                    caretPath: selection.caretPath,
-                    caretRequest: selection.caretRequest,
-                    // A single enabled editor has nowhere to switch to:
-                    // the note hides its switch instead of offering a
-                    // dead toggle.
-                    onEditorKindChanged:
-                        settings.editor.editorsEnabled.length > 1
-                        ? noteActions.setEditorKind
-                        : null,
-                    services: _services(controller),
-                    kindMode: !kind.raw,
-                    onNoteKindChanged: kind.reported,
-                    onTabKind: kind.tabReported,
-                    onPasteAsMarkdown: noteActions.pasteAsMarkdownOffer,
-                    onMoveToTasks: noteActions.moveToTasksOffer,
-                    onInsertTemplate: noteActions.insertTemplateOffer,
-                    reloadToken: selection.reloadToken,
-                    linksFollowed: selection.linksFollowed,
-                    onAnnotate: annotating() ? annotate : null,
-                    onConvertBook: convertBook,
-                    ocr: ocrActions(),
-                    marks: annotating() ? annotations : null,
-                    statusActions: noteActions.statusActionsFor(pane),
-                    header: (path) => journalUi.header(context(), path),
-                    onEditEpubLook: (anchor) =>
-                        _editEpubLook(controller, anchor),
-                    onEditComicLook: (anchor, comic) =>
-                        _editComicLook(controller, anchor, comic),
-                    onEpubTextScale: (scale) =>
-                        unawaited(keepEpubTextScale(controller, scale)),
-                    onEpubProgressView: (view) =>
-                        unawaited(keepEpubProgressView(controller, view)),
-                    epubFullScreen: immersive.fullScreen,
-                  ),
-                ),
-              ),
-              // The content tab stays mounted while a note shows: its
-              // filter, its scroll and its place are kept, as a note
-              // tab's are.
-              if (nav.contentTab case final tab?
-                  when pane == tabs.contentPaneShown)
-                HiddenSlot(
-                  key: Key('content-pane-${tab.name}'),
-                  hidden: content == null || review,
-                  child: TickerMode(
-                    enabled: content != null,
-                    child: tabBodyFor(tab, controller),
-                  ),
-                ),
-              // A version beside the note (#712): over the deck, which
-              // keeps its notes as they were.
-              if (comparing)
-                compare.page(
-                  context(),
-                  controller,
-                  onRestored: () {
-                    final path = selection.path;
-                    final root = controller.root;
-                    if (!mounted()) return;
-                    if (path != null && root != null) {
-                      unsaved.restored(p.join(root, path));
-                    }
-                    selection.reload();
-                  },
-                ),
-              // A study beside the deck (#533): over the pane's notes too.
-              if (review) study().page(),
-            ],
+          ListenableBuilder(
+            listenable: nav.tabListenable,
+            builder: (context, _) => _layers(controller, pane, deck, pages),
           ),
         ),
       ),
@@ -591,6 +515,136 @@ final class ShellNotePanes {
         ? listener
         : TourTarget(id: TourTargets.note, child: listener);
   }
+
+  /// What [pane] shows: a pinned content place (#712) paints over the deck,
+  /// which stays mounted and laid out behind it — the notes keep their undo
+  /// and their place for the way back — and every place opened stays
+  /// mounted too, hidden, with its filter, its scroll and its place.
+  Widget _layers(
+    LibrarySession controller,
+    int pane,
+    Widget deck,
+    Map<ShellTab, Widget> pages,
+  ) {
+    final review = reviewIn(pane);
+    final comparing = compare.shownIn(pane) && !review;
+    final content = comparing || review ? null : tabs.pageIn(pane);
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        HiddenSlot(
+          hidden: content != null || comparing || review,
+          child: TickerMode(
+            enabled: content == null && !comparing && !review,
+            child: deck,
+          ),
+        ),
+        for (final MapEntry(key: tab, value: page) in pages.entries)
+          if (tabs.paneOfPage(tab) == pane)
+            HiddenSlot(
+              key: Key('content-pane-${tab.name}'),
+              hidden: tab != content,
+              child: TickerMode(enabled: tab == content, child: page),
+            ),
+        // A version beside the note (#712): over the deck, which keeps its
+        // notes as they were.
+        if (comparing)
+          compare.page(
+            context(),
+            controller,
+            onRestored: () {
+              final path = selection.path;
+              final root = controller.root;
+              if (!mounted()) return;
+              if (path != null && root != null) {
+                unsaved.restored(p.join(root, path));
+              }
+              selection.reload();
+            },
+          ),
+        // A study beside the deck (#533): over the pane's notes too.
+        if (review) study().page(),
+      ],
+    );
+  }
+
+  /// [pane]'s deck of notes, with the chrome around them.
+  Widget _detailPane(LibrarySession controller, int pane) => ShellDetailPane(
+    shellFocus: shellFocus,
+    root: controller.root,
+    epubSave: epubSaveSeamsOf(controller, unsaved.saveAll),
+    externalChanges: controller.externalChanges,
+    tabs: _deck(pane),
+    launcher: _launcher(pane),
+    onMemento: workspace.remember,
+    zen: immersive.inZen,
+    // The panel holds the note's outline and spelling
+    // wherever the wide layout can show it — docked beside
+    // the note, or over it on a window without room for
+    // both — so the status row leaves both its buttons
+    // out (#1002). A phone keeps them: there they open
+    // their sheets.
+    outlineInDock: wide() && !immersive.inZen,
+    spellCheckInDock: wide() && !immersive.inZen,
+    // The wide layout counts the notes and tasks that link
+    // the note in its status row, and a tap opens the pane
+    // (#1296); the phone has the ⋮ menu's sheets.
+    onShowRelated: wide() && !immersive.inZen
+        ? (pane) => unawaited(noteActions.showPanel(pane))
+        : null,
+    options: settings.editor.noteOptions,
+    onToggleTypewriter: settings.toggleTypewriter,
+    onLoaded: (path, length, text) {
+      workspace.noteLoaded(path, length);
+      noteActions.headingRenames.loaded(path, length, text);
+    },
+    onEditedNoteClosed: noteActions.tidyClosed,
+    onShowEditor: shown.showEditorOf,
+    // The kind toggles and ⋮ sit at the end of the note's
+    // one row of chrome (#173); there is no header above.
+    // Where the panes head their own tab row, the dock's
+    // toggle ends that row instead (#1134).
+    barActions: [
+      ...noteActions.kindActions,
+      // A tablet's Edit | Read, where the status row's
+      // eye was (#1266).
+      ...noteActions.modeToggleFor(pane),
+      if (window.customTitleBar) dockToggle(),
+      noteActions.menu(),
+    ],
+    // The Files pane opened a note (#727): that tab's own
+    // view is asked for the caret, and no other.
+    caretPath: selection.caretPath,
+    caretRequest: selection.caretRequest,
+    // A single enabled editor has nowhere to switch to:
+    // the note hides its switch instead of offering a
+    // dead toggle.
+    onEditorKindChanged: settings.editor.editorsEnabled.length > 1
+        ? noteActions.setEditorKind
+        : null,
+    services: _services(controller),
+    kindMode: !kind.raw,
+    onNoteKindChanged: kind.reported,
+    onTabKind: kind.tabReported,
+    onPasteAsMarkdown: noteActions.pasteAsMarkdownOffer,
+    onMoveToTasks: noteActions.moveToTasksOffer,
+    onInsertTemplate: noteActions.insertTemplateOffer,
+    reloadToken: selection.reloadToken,
+    linksFollowed: selection.linksFollowed,
+    onAnnotate: annotating() ? annotate : null,
+    onConvertBook: convertBook,
+    ocr: ocrActions(),
+    marks: annotating() ? annotations : null,
+    statusActions: noteActions.statusActionsFor(pane),
+    header: (path) => journalUi.header(context(), path),
+    onEditEpubLook: (anchor) => _editEpubLook(controller, anchor),
+    onEditComicLook: (anchor, comic) =>
+        _editComicLook(controller, anchor, comic),
+    onEpubTextScale: (scale) => unawaited(keepEpubTextScale(controller, scale)),
+    onEpubProgressView: (view) =>
+        unawaited(keepEpubProgressView(controller, view)),
+    epubFullScreen: immersive.fullScreen,
+  );
 
   /// Opens the sheet that sets how the books look (#280); a pointer's menu
   /// grows from [anchor], the book's Aa button.
@@ -663,15 +717,18 @@ final class ShellNotePanes {
       action();
     }
 
-    return PaneLauncher(
-      onNewNote: () =>
-          inPane(() => unawaited(createFlow.createNote(context()))),
-      onNewFromTemplate: () =>
-          inPane(() => unawaited(templateFlow.createFromTemplate(context()))),
-      onGoToNote: () =>
-          inPane(() => unawaited(palette.open(context(), notesOnly: true))),
-      recent: workspace.history.recent(5),
-      onOpen: (path) => inPane(() => openSearchNote(path)),
+    return emptyLibrary().gate(
+      PaneLauncher(
+        onNewNote: () =>
+            inPane(() => unawaited(createFlow.createNote(context()))),
+        onNewFromTemplate: () =>
+            inPane(() => unawaited(templateFlow.createFromTemplate(context()))),
+        onGoToNote: () =>
+            inPane(() => unawaited(palette.open(context(), notesOnly: true))),
+        recent: workspace.history.recent(5),
+        onOpen: (path) => inPane(() => openSearchNote(path)),
+      ),
+      before: () => workspace.focus(pane),
     );
   }
 }

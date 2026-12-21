@@ -92,6 +92,7 @@ abstract final class SettingsKeys {
   static const resetAllReviews = Key('reset-all-reviews-setting');
   static const navigationScope = Key('navigation-scope-setting');
   static const navigationStart = Key('navigation-start-setting');
+  static const navigationPhoneBar = Key('navigation-phone-bar-setting');
 
   // Features (#1109): one row per switch, by the id it is stored under.
   static Key featureRow(LibraryFeature feature) =>

@@ -63,6 +63,45 @@ final class TodoListView extends ChangeNotifier {
     setFilter(_filter.copyWith(tokens: tokens));
   }
 
+  /// How many times the Todo column asked for the list from its top: the
+  /// list starts over when the number moves, whether the filter did or not.
+  int get topRequests => _topRequests;
+  int _topRequests = 0;
+
+  /// A row of the Todo column: [range] alone, the tokens cleared and the
+  /// sort kept; the list starts from the top.
+  void showRange(TodoDueRange range) {
+    _show(_filter.copyWith(dueRange: range, tokens: <String>{}));
+  }
+
+  /// A row of the Todo column: [token] alone, at every date, the sort kept;
+  /// the list starts from the top.
+  void showToken(String token) {
+    _show(
+      _filter.copyWith(dueRange: TodoDueRange.all, tokens: <String>{token}),
+    );
+  }
+
+  void _show(TodoFilter value) {
+    _topRequests++;
+    if (value == _filter) {
+      notifyListeners();
+      return;
+    }
+    setFilter(value);
+  }
+
+  /// Whether the filter is exactly [range] alone: the column's row for it
+  /// is the selected one.
+  bool showsRange(TodoDueRange range) =>
+      _filter.tokens.isEmpty && _filter.dueRange == range;
+
+  /// Whether the filter is exactly [token] alone, at every date.
+  bool showsToken(String token) =>
+      _filter.dueRange == TodoDueRange.all &&
+      _filter.tokens.length == 1 &&
+      _filter.tokens.contains(token);
+
   /// Sorts the list by [sort]; the sections follow it.
   void setSort(TodoSort sort) {
     setFilter(_filter.copyWith(sort: sort));

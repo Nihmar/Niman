@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/ui/action_sheet.dart';
+import 'package:niman/src/ui/phone/phone_bar_view.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/shell_marked_batch.dart';
 import 'package:niman/src/ui/shell_marked_entries.dart';
@@ -12,10 +13,10 @@ import 'package:niman/src/ui/tree_selection_header.dart';
 /// Where the selection's bar is: in the phone's bottom navigation's place, or
 /// at the foot of the wide layout's Files pane.
 enum TreeSelectionBarShape {
-  /// The phone's: the navigation bar's height, an icon over a label.
+  /// The phone's: the bar's height, an icon over a label.
   phone,
 
-  /// The wide layout's, over the tree footer: icons, the footer's height.
+  /// The wide layout's, at the foot of the notes column: icons.
   wide,
 }
 
@@ -146,8 +147,8 @@ final class _TreeSelectionBarState extends State<TreeSelectionBar> {
         child: SafeArea(
           top: false,
           child: SizedBox(
-            // The navigation bar's own height: nothing above it moves.
-            height: NavigationBarTheme.of(context).height ?? 80,
+            // The phone bar's own height: nothing above it moves.
+            height: PhoneBarView.heightOf(context),
             child: Row(
               children: [
                 for (final entry in entries)
@@ -205,7 +206,7 @@ final class _TreeSelectionBarState extends State<TreeSelectionBar> {
   Widget _wide(BuildContext context, List<MarkedEntry> entries) {
     final theme = Theme.of(context);
     final touch = thumbDense(theme);
-    // The tree footer's own height: it is covered, not pushed.
+    // A thumb's 48 and the room around it, or a mouse's.
     final height = touch ? 54.0 : 44.0;
     return Material(
       key: const Key('selection-bar'),

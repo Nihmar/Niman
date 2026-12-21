@@ -121,6 +121,77 @@ void main() {
     });
   });
 
+  group('the Todo column', () {
+    test('a range row sets the range and clears the tokens, the sort kept', () {
+      view
+        ..toggleToken('+a')
+        ..toggleToken('@b')
+        ..setSort(TodoSort.priority)
+        ..showRange(TodoDueRange.today);
+      expect(
+        view.filter,
+        const TodoFilter(dueRange: TodoDueRange.today, sort: TodoSort.priority),
+      );
+    });
+
+    test('a token row selects that token alone, at every date', () {
+      view
+        ..setDueRange(TodoDueRange.overdue)
+        ..toggleToken('+a')
+        ..setSort(TodoSort.creation)
+        ..showToken('#x');
+      expect(
+        view.filter,
+        const TodoFilter(tokens: {'#x'}, sort: TodoSort.creation),
+      );
+    });
+
+    test('the selected row is the one the filter matches exactly', () {
+      expect(view.showsRange(TodoDueRange.all), isTrue);
+      expect(view.showsRange(TodoDueRange.today), isFalse);
+      view.showRange(TodoDueRange.overdue);
+      expect(view.showsRange(TodoDueRange.overdue), isTrue);
+      expect(view.showsRange(TodoDueRange.all), isFalse);
+      view.showToken('+home');
+      expect(view.showsToken('+home'), isTrue);
+      expect(view.showsToken('@home'), isFalse);
+      expect(view.showsRange(TodoDueRange.all), isFalse);
+      // The sort is not part of what a row means.
+      view.setSort(TodoSort.priority);
+      expect(view.showsToken('+home'), isTrue);
+    });
+
+    test('a combination of the toolbar is no row', () {
+      view
+        ..setDueRange(TodoDueRange.today)
+        ..toggleToken('+home');
+      expect(view.showsRange(TodoDueRange.today), isFalse);
+      expect(view.showsToken('+home'), isFalse);
+      view
+        ..clearFilters()
+        ..toggleToken('+home')
+        ..toggleToken('@phone');
+      expect(view.showsToken('+home'), isFalse, reason: 'two tokens');
+      view
+        ..clearFilters()
+        ..toggleToken('+home')
+        ..setDueRange(TodoDueRange.overdue);
+      expect(view.showsToken('+home'), isFalse, reason: 'a range too');
+    });
+
+    test('a row asks for the top, even when it changes nothing', () {
+      expect(view.topRequests, 0);
+      view.showRange(TodoDueRange.today);
+      expect(view.topRequests, 1);
+      notifications = 0;
+      view.showRange(TodoDueRange.today);
+      expect(view.topRequests, 2);
+      expect(notifications, 1, reason: 'the list is told to start over');
+      view.setDueRange(TodoDueRange.noDate);
+      expect(view.topRequests, 2, reason: 'the toolbar does not ask');
+    });
+  });
+
   group('collapsed sections', () {
     test('the fresh start is the settings default, and it folds Done '
         '(#1014)', () {

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/capture/shared_page.dart';
 import 'package:niman/src/convert/convert_options.dart';
@@ -262,6 +263,24 @@ final class ShellImportFlow {
       canAttach: canAttachDropped,
     ).run(context, paths);
     return true;
+  }
+
+  /// Asks for a folder outside the library and imports it (#1295): the
+  /// library menu's **Import a folder**.
+  Future<void> pickFolder(BuildContext context) => _folders.pickAndRun(context);
+
+  /// Asks for a Notion export — the `.zip` of its "Markdown & CSV" export —
+  /// and imports it (#25): what Settings' **Import Notion export** does, from
+  /// the empty library's invitation.
+  Future<void> pickNotion(BuildContext context) async {
+    final picked = await FilePicker.pickFile(
+      dialogTitle: AppStrings.notionImportTitle,
+      type: FileType.custom,
+      allowedExtensions: const ['zip'],
+    );
+    final path = picked?.path;
+    if (path == null || !context.mounted) return;
+    await _importNotionArchive(context, File(path), p.basename(path));
   }
 
   /// A folder dropped on the window (#75). One of this library's own is

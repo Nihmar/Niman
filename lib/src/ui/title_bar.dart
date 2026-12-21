@@ -11,13 +11,15 @@
 // `close()` as a close request instead of closing).
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/marquee_text.dart';
-import 'package:niman/src/ui/shell_navigation.dart';
+import 'package:niman/src/ui/note_history_arrows.dart';
+import 'package:niman/src/ui/rail/rail_metrics.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/window_controller.dart';
 import 'package:window_manager/window_manager.dart' show DragToMoveArea;
@@ -30,15 +32,29 @@ final class AppTitleBar extends StatelessWidget {
     required this.sidebarVisible,
     required this.onToggleSidebar,
     required this.window,
+    required this.rail,
     this.tabs,
     this.tabsStart = 0,
     this.menu,
+    this.history,
     super.key,
   });
+
+  /// The rail under the bar, whose glyphs the sidebar toggle is centred on
+  /// and whose panel the title stands over.
+  final RailMetrics rail;
 
   /// The app's menu (#712), before the window's buttons, as a browser's
   /// is; null draws none.
   final Widget? menu;
+
+  /// Back and forward through the notes, [historyWidth] wide, beside the
+  /// toggle; null draws none.
+  final Widget? history;
+
+  /// What the two history arrows take: they stand between the toggle and the
+  /// title, which gives way, and the tabs keep where they start.
+  static const double historyWidth = 2 * NoteHistoryArrows.side;
 
   /// The open notes' tabs (#23), in the bar's middle, built around the
   /// drag area they leave free; null leaves the whole middle to the
@@ -55,8 +71,9 @@ final class AppTitleBar extends StatelessWidget {
   /// Whether the tree pane is showing (drives the button and its tooltip).
   final bool sidebarVisible;
 
-  /// Shows/hides the tree pane (the rail stays).
-  final VoidCallback onToggleSidebar;
+  /// Shows/hides the tree pane (the rail stays); null where the place has
+  /// no column: the button stays, disabled.
+  final VoidCallback? onToggleSidebar;
 
   /// The window seam the buttons act through.
   final WindowController window;
@@ -80,11 +97,17 @@ final class AppTitleBar extends StatelessWidget {
     final theme = Theme.of(context);
     // On a Mac the toggle comes after the traffic lights rather than over
     // the rail's glyphs; the tabs still start at the tree's edge.
-    final gap = _systemWindowButtons ? _trafficLights : _toggleGap;
-    final leading = gap + _toggleSize;
+    // The toggle is centred on the rail's glyphs, the name starts at the
+    // panel's edge past it (#708).
+    final toggleGap = rail.glyphCentre - _toggleSize / 2;
+    final gap = _systemWindowButtons ? _trafficLights : toggleGap;
+    final leading = gap + _toggleSize + (history == null ? 0 : historyWidth);
     // Past the lights the panel's edge is behind the toggle: the name
-    // simply follows it.
-    final titleInset = _systemWindowButtons ? 8.0 : _titleInset;
+    // simply follows it. With the history's arrows between, it starts past
+    // them.
+    final titleInset = _systemWindowButtons
+        ? 8.0
+        : math.max(history == null ? 0.0 : 8.0, rail.panelStart - leading);
     return Material(
       key: const Key('title-bar'),
       color: theme.colorScheme.surfaceContainer,
@@ -124,6 +147,7 @@ final class AppTitleBar extends StatelessWidget {
                 );
               },
             ),
+            ?history,
             if (tabs case final tabs?) ...[
               // The title keeps the tree's width; the tabs start at its
               // edge. Everything that is not a tab still drags.
@@ -270,14 +294,6 @@ final class ZenTitleBar extends StatelessWidget {
 
 /// The sidebar toggle's side: what a desktop draws it at.
 const double _toggleSize = 34;
-
-/// The gap before the sidebar toggle: what centres its glyph on the
-/// rail's glyphs under it (#708).
-const double _toggleGap = ShellRail.glyphCentre - _toggleSize / 2;
-
-/// The title's room before the name: what puts it at the panel's left
-/// edge, past the toggle (#708).
-const double _titleInset = ShellRail.panelStart - (_toggleGap + _toggleSize);
 
 /// Whether the system draws the window's buttons: macOS's traffic lights,
 /// at the bar's left over a transparent title bar

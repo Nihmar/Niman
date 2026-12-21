@@ -2030,6 +2030,12 @@ final class CatalanStrings extends Strings {
   String get todoAddContext => '@ Contexte';
   @override
   String get todoAddHashtag => '# Etiqueta';
+  @override
+  String get todoColumnProjects => 'Projectes';
+  @override
+  String get todoColumnContexts => 'Contextos';
+  @override
+  String get todoColumnTags => 'Etiquetes';
 
   // Task reminders (T-TD-07).
   @override
@@ -2134,7 +2140,7 @@ final class CatalanStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Tanca';
   @override
-  String get tabFiles => 'Fitxers';
+  String get tabFiles => 'Notes';
   @override
   String get tabSearch => 'Cerca';
   @override
@@ -2143,6 +2149,23 @@ final class CatalanStrings extends Strings {
   String get quickNoteTitle => 'Nota ràpida';
   @override
   String get treeEmpty => 'Encara no hi ha notes';
+  @override
+  String get railHidePlace => 'Amaga de la barra';
+  @override
+  String get emptyLibraryTitle => 'Encara no hi ha res aquí';
+  @override
+  String get emptyLibraryBody =>
+      'Cada nota és un fitxer Markdown a la carpeta que has triat.';
+  @override
+  String get emptyLibraryWrite => 'Escriu la primera nota';
+  @override
+  String get emptyLibraryWriteHint => 'Posa-li nom i comença a escriure';
+  @override
+  String get emptyLibraryImportFolderHint => 'També un vault d’Obsidian';
+  @override
+  String get emptyLibraryImportNotion => 'Importa de Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Del fitxer exportat';
   @override
   String get selectANote => 'Tria una nota';
   @override
@@ -2635,6 +2658,10 @@ final class CatalanStrings extends Strings {
   @override
   String get journalEvents => 'Esdeveniments';
   @override
+  String get journalDayEntry => 'Entrada del dia';
+  @override
+  String get journalDayTasks => 'Tasques del dia';
+  @override
   String journalWeek(int week) => 'Setmana $week';
   @override
   String journalDueOn(String day) => 'Venç el $day';
@@ -2680,7 +2707,21 @@ final class CatalanStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Amb tots dos editors activats';
   @override
-  String get paletteHint => 'Cerca ordres i notes';
+  String get searchBoxLabel => 'Cerca o executa';
+  @override
+  String get searchCloseTooltip => 'Tanca la cerca';
+  @override
+  String get paletteAll => 'Tot';
+  @override
+  String get paletteShowAllBeside => 'Mostra tots els resultats al costat';
+  @override
+  String get paletteShowAll => 'Mostra tots els resultats';
+  @override
+  String paletteNewNote(String text) => 'Nota nova «$text»';
+  @override
+  String get paletteFilterFooter => 'tab per filtrar';
+  @override
+  String get paletteHint => 'Cerca notes, tasques i ordres';
   @override
   String get paletteNoResults => 'Cap coincidència';
   @override
@@ -3866,8 +3907,6 @@ final class CatalanStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Esborra del servidor';
   @override
-  String get syncTooltip => 'Sincronitza';
-  @override
   String get syncStageConnecting => 'Connectant amb el servidor…';
   @override
   String get syncStageComparing => 'Comparant amb el servidor…';
@@ -4177,9 +4216,8 @@ final class CatalanStrings extends Strings {
   String get tourCreateTitle => 'Crea una nota';
   @override
   String get tourCreateBody =>
-      'Notes, llistes, notes de veu, plantilles i carpetes comencen '
-      'totes aquí. El mateix menú apareix al mòbil com el botó '
-      'rodó.';
+      'Notes, llistes, notes de veu, plantilles, carpetes i la nota '
+      'ràpida comencen totes aquí.';
   @override
   String get tourNoteTitle => 'Una nota alhora';
   @override
@@ -4209,19 +4247,53 @@ final class CatalanStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Obre-la';
   @override
-  String get tourTabsTitle => 'Tot és una pestanya';
-  @override
-  String get tourTabsBody =>
-      'Fitxers, tasques, cerca, la nota ràpida, configuració. La '
-      'paleta d’ordres arriba a totes, i a cada ordre, des del '
-      'teclat.';
-  @override
   String get tourDockTitle => 'Esquema, etiquetes, historial';
   @override
   String get tourDockBody =>
       'L’esquema de la nota, les seves etiquetes i les seves '
       'versions passades, al costat. Al mòbil el menú de la nota '
       'obre els mateixos tres.';
+  @override
+  String get tourLibraryTitle => 'El menú de la biblioteca';
+  @override
+  String get tourLibraryBody =>
+      'La teva biblioteca té el nom al cap de la barra. El seu menú obre '
+      'una altra biblioteca, mostra la sincronització, importa una '
+      'carpeta i tanca aquesta.';
+  @override
+  String get tourPlacesBody =>
+      'Inici, Notes, Per fer, Diari, Llibres i Estudi, cadascun amb el '
+      'seu nom. Un clic dret en un d’ells obre el seu menú: obrir-lo al '
+      'costat de les teves notes, o amagar-lo de la barra.';
+  @override
+  String get tourBarBody =>
+      'Els quatre llocs que més fas servir; Configuració → Navegació els '
+      'tria. Els altres són a Més.';
+  @override
+  String get tourColumnTitle => 'Una columna per a cada lloc';
+  @override
+  String get tourColumnBody =>
+      'Al costat de les notes, cada lloc té la seva pròpia columna: '
+      'l’arbre de Notes, les vistes de Per fer, el mes del Diari, els '
+      'prestatges de Llibres, les baralles d’Estudi. Prémer el lloc on '
+      'ets la mostra o l’amaga.';
+  @override
+  String get tourSearchBody =>
+      'Notes, tasques, ordres i configuració en una sola cerca: escriu '
+      'per saltar a una, o per executar-la.';
+  @override
+  String get tourCreatePhoneBody =>
+      'El + obre el full Nou: una nota, una tasca, un esdeveniment, '
+      'l’entrada d’avui del diari i la resta. Mantingut premut, fa el que '
+      'és propi del lloc.';
+  @override
+  String get tourMoreBody =>
+      'Els llocs que la barra deixa fora, després la biblioteca — '
+      'canviar, sincronització, importar, paperera — i la Configuració.';
+  @override
+  String get tourNotePhoneBody =>
+      'La nota a la pantalla. Les notes que has obert continuen obertes: '
+      'el nombre de la seva barra n’obre la llista.';
   @override
   String welcomePageOf(int page, int of) => '$page de $of';
 
@@ -5062,6 +5134,22 @@ final class CatalanStrings extends Strings {
   String get navigationScopeDevice => 'Només en aquest dispositiu';
 
   @override
+  String get tabMore => 'Més';
+  @override
+  String get navigationPhoneBar => 'Barra del telèfon';
+  @override
+  String get navigationPhoneBarHint =>
+      'A la barra hi caben fins a quatre llocs; la resta són a «Més».';
+  @override
+  String backToPlace(String place) => 'torna a $place';
+  @override
+  String get morePlaces => 'Llocs';
+  @override
+  String get moreImportConvert => 'Importa i converteix';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 conflicte' : '$count conflictes';
+  @override
   String get navigationAlwaysShown => 'Sempre visible';
   @override
   String get featuresTitle => 'Funcions';
@@ -5705,11 +5793,6 @@ final class CatalanStrings extends Strings {
   String studyStatsStreak(int days) => 'Ratxa en dies: $days';
   @override
   String get studyStatsToday => 'Avui';
-  @override
-  String get studyOfferBody =>
-      'Estudi mostra les teves baralles. Vols mostrar-lo a la navegació?';
-  @override
-  String get studyOfferAction => 'Mostra';
   @override
   String get settingsNewCardsPerDay => 'Targetes noves al dia';
   @override
@@ -6599,17 +6682,12 @@ final class CatalanStrings extends Strings {
   String get shelfCatalogs => 'Catàlegs';
   @override
   String get featureOffCatalogs =>
-      'Sense catàlegs: el Prestatge només guarda els llibres de la mateixa '
-      'biblioteca.';
+      'Sense catàlegs: només els llibres de la mateixa biblioteca.';
   @override
   String get shelfAddCatalog => 'Afegeix un catàleg';
   @override
   String get shelfNoCatalogs =>
       'Encara no hi ha cap catàleg. Afegiu-ne un per explorar-ne els llibres.';
-  @override
-  String get shelfOfferBody =>
-      'El Prestatge conté els vostres catàlegs i llibres. El mostro a la '
-      'navegació?';
   @override
   String get catalogEdit => 'Edita';
   @override
@@ -6701,7 +6779,7 @@ final class CatalanStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Baixa a la biblioteca';
   @override
-  String get tabShelf => 'Prestatge';
+  String get tabShelf => 'Llibres';
   @override
   String get shelfInLibrary => 'A la biblioteca';
   @override

@@ -47,7 +47,6 @@ import 'package:niman/src/ui/links_progress_notice.dart';
 import 'package:niman/src/ui/mac_menu_bar.dart';
 import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/outside_files.dart';
-import 'package:niman/src/ui/pinned_tab_chip.dart';
 import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/shell_annotation_flow.dart';
 import 'package:niman/src/ui/shell_commands.dart';
@@ -55,7 +54,6 @@ import 'package:niman/src/ui/shell_compare_tab.dart';
 import 'package:niman/src/ui/shell_convert_flows.dart';
 import 'package:niman/src/ui/shell_create_flow.dart';
 import 'package:niman/src/ui/shell_dock.dart';
-import 'package:niman/src/ui/shell_fab.dart';
 import 'package:niman/src/ui/shell_features_intro.dart';
 import 'package:niman/src/ui/shell_files_pane.dart';
 import 'package:niman/src/ui/shell_guard.dart';
@@ -81,9 +79,11 @@ import 'package:niman/src/ui/shell_ocr.dart';
 import 'package:niman/src/ui/shell_ocr_flow.dart';
 import 'package:niman/src/ui/shell_open_notes.dart';
 import 'package:niman/src/ui/shell_outside_routes.dart';
+import 'package:niman/src/ui/shell_page_chips.dart';
 import 'package:niman/src/ui/shell_palette.dart';
 import 'package:niman/src/ui/shell_personal_dictionary.dart';
 import 'package:niman/src/ui/shell_phone_chrome.dart';
+import 'package:niman/src/ui/shell_place_inputs.dart';
 import 'package:niman/src/ui/shell_quick_note.dart';
 import 'package:niman/src/ui/shell_row_actions.dart';
 import 'package:niman/src/ui/shell_selection.dart';
@@ -310,7 +310,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     reviewTab: _reviewTab,
     compare: _compare,
     noteFade: _noteFade,
-    fab: _fab,
     fullScreen: _immersive.fullScreen,
     shellFocus: _shellFocus,
     wide: () => _wide,
@@ -357,12 +356,11 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   bool get _panesShowNotes =>
       _wideLayout.filesSlotVisible && !_tabs.contentTabShows;
 
-  /// Whether something pinned — Home or Todo, a version, a study — covers
-  /// the notes of [pane]: the chip, not a note tab, is what it shows.
+  /// Whether something pinned — Home, Todo or the Journal, a version, a
+  /// study — covers the notes of [pane]: the chip, not a note tab, is what
+  /// it shows.
   bool _chipCovers(int pane) =>
-      (_tabs.contentTabShows && pane == _tabs.contentPaneShown) ||
-      _compare.shownIn(pane) ||
-      _reviewIn(pane);
+      _tabs.pageIn(pane) != null || _compare.shownIn(pane) || _reviewIn(pane);
 
   /// The open library's personal dictionary (issue #60).
   late final ShellPersonalDictionary _personalDictionary =
@@ -370,15 +368,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
         spellCheck: widget.spellCheck,
         mounted: () => mounted,
       );
-
-  /// Shows the todo list, wherever this layout keeps it.
-  ///
-  /// The narrow bottom bar and the wide rail both own a Todo tab, so this
-  /// only selects it. Reminder taps land here, so a tap opens the app on
-  /// the list with no hint missing of why.
-  void _openTodo() {
-    _tabs.select(ShellTab.todo);
-  }
 
   /// The sync surfaces: the status button and the screens behind it
   /// (issue #100 moved the how of them into [ShellSyncActions]).
@@ -412,7 +401,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     creates: _createFlow,
     journal: _journalFlow,
     journalUi: _journalUi,
-    openTodo: _openTodo,
+    openTodo: _tabs.openTodo,
     addTodo: _tasks.add,
     openQuickNote: _quickNote.openFromTile,
     openRecognizedText: _opener.open,
@@ -432,7 +421,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       final catalog? when catalog.loaded => catalog.summaries,
       _ => null,
     },
-    openTodo: _openTodo,
+    openTodo: _tabs.openTodo,
     openStudy: () => _tabs.destinationSelected(ShellTab.study),
     openFeatures: _openFeaturesFromWidget,
     onRequest: _featuresIntro.requested,
@@ -523,7 +512,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     context: () => context,
   );
 
-  /// Making new things in the library: the FAB, the tree footer's menu
+  /// Making new things in the library: the FAB, the rail's New
   /// and the row menu all run these (issue #100 moved the how of them
   /// into [ShellCreateFlow]).
   late final ShellCreateFlow _createFlow = ShellCreateFlow(
@@ -538,12 +527,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   /// issue #100 moved them into [ShellTreeEditing]).
   late final ShellTreeEditing _treeEditing = ShellTreeEditing(
     expanded: _expanded,
-    paneOnScreen: () =>
-        _desktop &&
-        _wide &&
-        _selection.sidebarVisible &&
-        _wideLayout.filesSlotVisible &&
-        !_wideLayout.sidebarShowsView,
+    paneOnScreen: () => _desktop && _wide && _wideLayout.notesTreeShown,
     gridFolder: () => _files.gridOn ? _files.gridStart : null,
     renameTo: (path, name) => _rowActions.renameTo(path, name),
     update: setState,
@@ -641,7 +625,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   );
 
   /// The tree's and the grid's menus: a row's, the empty space's, and the
-  /// footer's New menu (issue #100 moved them into [ShellTreeMenus]).
+  /// New menu (issue #100 moved them into [ShellTreeMenus]).
   late final ShellTreeMenus _treeMenus = ShellTreeMenus(
     rows: _rowActions,
     convert: _flows.convert,
@@ -885,20 +869,22 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     window: widget.window,
     ocrQueue: widget.ocrQueue,
     shellFocus: _shellFocus,
-    dockToggle: _dockToggle,
+    dockToggle: _dock.toggle,
     createFlow: _createFlow,
     templateFlow: _templateFlow,
     palette: _palette,
     openSearchNote: _opener.fromSearch,
     openNote: _opener.fromLink,
     tabBodyFor: _bodies.bodyFor,
+    emptyLibrary: () => _bodies.emptyLibrary,
+    pageInputs: _placeInputs.page,
     wide: () => _wide,
     exports: _flows.seams,
     context: () => context,
     mounted: () => mounted,
   );
 
-  /// The tabs' bodies, the tree's footer, and what Home and Search ask of
+  /// The tabs' bodies, the library's menu, and what Home and Search ask of
   /// the shell (#1256).
   late final ShellTabBodies _bodies = ShellTabBodies(
     controller: widget.controller,
@@ -908,11 +894,11 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     workspace: _workspace,
     settings: _settings,
     tasks: _tasks,
-    fab: _fab,
     files: _files,
     quickNote: _quickNote,
     newItemRule: _newItemRule,
     study: () => _study,
+    inputs: _placeInputs.page,
     journalFlow: _journalFlow,
     journalUi: () => _journalUi,
     templateFlow: _templateFlow,
@@ -929,10 +915,18 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     openSearchNote: _opener.fromSearch,
     openSearchHit: _opener.fromSearch,
     showNote: _opener.open,
-    openTodo: _openTodo,
+    openTodo: _tabs.openTodo,
     revealInTree: _revealInTree,
     noteMenu: _noteMenu,
     setTreeView: _setTreeView,
+    commands: () => _commands.handlers(),
+    importFolder: (context) => _imports.pickFolder(context),
+    importNotion: (context) => _imports.pickNotion(context),
+    openPlace: (tab) => _wideLayout.destinationSelected(tab),
+    roomBeside: () =>
+        _workspace.value.isSplit ||
+        _wideLayout.roomForTwoPanes(each: ShellWideLayout.minBesidePane),
+    refreshLayout: _refreshEditorSettings,
     wide: () => _wide,
     context: () => context,
     update: setState,
@@ -962,6 +956,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     rows: _rowActions,
     windows: _windows,
     dock: _dock,
+    sidebarToggle: () => _wideLayout.sidebarToggle,
     compare: _compare,
     reviewTab: _reviewTab,
     palette: () => _palette,
@@ -969,7 +964,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     treeFocus: _treeFocus,
     ref: ref,
     guard: _guard,
-    openTodo: _openTodo,
+    openTodo: _tabs.openTodo,
     recognize: _ocr.recognize,
     openHistory: _openHistory,
     openPath: _openPath,
@@ -1043,6 +1038,8 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     onOpenNoteFromLink: _opener.fromLink,
     onOpenVersion: (path, version) => unawaited(_compare.open(path, version)),
     onChanged: _rebuild,
+    covered: () => _tabs.pageCoversNotes,
+    uncover: _tabs.showNotes,
     unsaved: widget.unsavedTracker,
   );
 
@@ -1105,7 +1102,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     workspace: _workspace,
     missing: widget.controller.tree.missingPaths,
     show: (path) {
-      if (mounted) _opener.fromSearch(path);
+      if (mounted) _opener.fromHistory(path);
     },
   );
 
@@ -1122,9 +1119,14 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     if (_reviewTab.run != null && pane == _reviewPaneShown)
       _study.chip(pane, selected: _reviewIn(pane)),
     if (_compare.heldIn(pane)) _compare.chip(pane),
-    if (_nav.contentTab case final content? when pane == _tabs.contentPaneShown)
-      _contentTabChip(content, pane),
+    ..._pageChips.chips(pane),
   ];
+
+  late final ShellPageChips _pageChips = ShellPageChips(
+    nav: _nav,
+    tabs: _tabs,
+    workspace: _workspace,
+  );
 
   /// The rows of note tabs, in the title bar or heading the panes (issue
   /// #100 moved them into [ShellTabRows]).
@@ -1140,8 +1142,9 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     onTabAction: (path, action, anchor) => _tabActions.run(path, action),
     noteMenu: _noteMenu,
     sidebarVisible: () => _wideLayout.treeShown,
-    onToggleSidebar: () => _wideLayout.toggleTree(),
-    dockToggle: _dockToggle,
+    onToggleSidebar: () => _wideLayout.sidebarToggle,
+    dockToggle: _dock.toggle,
+    openSearch: (box) => unawaited(_palette.open(context, below: box)),
   );
 
   /// A tab menu's own actions (#712).
@@ -1157,23 +1160,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     features: () => _features,
     offersOcr: () => _ocr.offers,
   );
-
-  /// The pinned content tab's chip (#712), at the end of [pane]'s row: the
-  /// rectangle the note tabs wear, a click shows it again, the ✕ closes it.
-  Widget _contentTabChip(ShellTab tab, int pane) {
-    final w = _workspace.value;
-    final home = tab == ShellTab.home;
-    return PinnedTabChip(
-      tabKey: Key('content-tab-${tab.name}'),
-      closeKey: Key('content-tab-close-${tab.name}'),
-      icon: home ? Icons.home_outlined : Icons.check_box_outlined,
-      label: home ? AppStrings.tabHome : AppStrings.todoTitle,
-      selected: _tab == tab,
-      focused: !w.isSplit || w.focused == pane,
-      onTap: () => _tabs.showContentTab(tab, pane),
-      onClose: _tabs.closeContentTab,
-    );
-  }
 
   /// What the tabs redraw on: the workspace, and — moved out of any build
   /// it lands in — the unsaved tracker.
@@ -1212,7 +1198,8 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     // stays open beside the note being edited in the other one (#975).
     if (_compare.shownIn(pane)) setState(_compare.hide);
     if (pane == _reviewPaneShown) _reviewTab.show(on: false);
-    if (_tab != ShellTab.files && !_wideLayout.sidebarShowsView) {
+    _tabs.yieldPane(pane);
+    if (_tab != ShellTab.files && !_wideLayout.keepsPlace) {
       _tabs.destinationSelected(ShellTab.files);
     }
   }
@@ -1266,9 +1253,9 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       templates: _templateFlow,
       guard: _guard,
       onOpen: (path, {required newTab}) =>
-          _opener.open(path, followsLink: true, newTab: newTab),
+          _opener.entry(path, newTab: newTab, followsLink: true),
       onCreated: (path, caret, {required newTab}) =>
-          _opener.open(path, caret: caret, newTab: newTab),
+          _opener.entry(path, caret: caret, newTab: newTab),
     );
     _tasks.open();
     _annotations.watchReading();
@@ -1364,7 +1351,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     _tasks.todo.removeListener(_homeWidgets.pushTodos);
     _tasks.dispose();
     _personalDictionary.dispose();
-    _fab.dispose();
     _shellFocus.dispose();
     _nav.dispose();
     _settings.dispose();
@@ -1460,7 +1446,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   /// the note (#712); any other note's, and a phone's, open the history
   /// page.
   Future<void> _openHistory(String path) async {
-    if (_wide && _dockRoom && path == _workspace.value.activePath) {
+    if (_wide && _dock.roomNow && path == _workspace.value.activePath) {
       _workspace.controller.update(
         (w) => w.withDock(open: true, pane: DockPane.history),
       );
@@ -1523,7 +1509,8 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       window: widget.window,
       windowTitle: narrow ? _windowTitle : _libraryName,
       buildTabs: narrow ? null : _wideLayout.tabsRow,
-      tabsStart: _wideLayout.tabsStart,
+      tabsStart: () => _wideLayout.tabsStart,
+      historyArrows: narrow ? null : _tabRows.historyArrows(),
       // A Mac's commands are in the system's menu bar ([MacMenuBar]).
       menu: narrow || systemMenuBar
           ? null
@@ -1531,14 +1518,16 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
               handlers: _commands.handlers,
               features: () => _features,
             ),
-      sidebarVisible: _selection.sidebarVisible,
-      onToggleSidebar: _selection.toggleSidebar,
+      sidebarVisible: () => _wideLayout.treeShown,
+      onToggleSidebar: () => _wideLayout.sidebarToggle,
+      sidebarChanges: _selection.layout,
       shellFocus: _shellFocus,
-      tab: _tab,
+      tab: _nav.tabListenable,
       destinations: _nav.destinations,
+      railPlace: _nav.railPlace,
       onDestinationSelected: _wideLayout.destinationSelected,
-      hiddenTab: !_nav.shown(_tab),
-      onLeaveHiddenTab: _tabs.leaveHiddenTab,
+      phone: _phoneChrome.phone,
+      bottom: _phoneChrome.bottom(controller),
       // Back walks up one folder before it leaves the Files tab, while the
       // grid is inside one (#727).
       backStepAvailable:
@@ -1549,13 +1538,12 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       onBackStep: _files.gridUp,
       selecting: _marks.selectingListenable,
       onLeaveSelection: _selecting.end,
-      onSwitchLibrary: () => _windows.switchLibrary(context),
-      onNewItem: (item) => _treeMenus.newItemInFiles(context, item),
+      rail: _bodies.libraryMenu.railActions,
       // The touch way into the palette (#206); the desktop has a key.
       onOpenPalette: _paletteByTouch
           ? () => unawaited(_palette.open(context))
           : null,
-      wideBackAvailable: _wideLayout.backAvailable,
+      wideBackAvailable: () => _wideLayout.backAvailable,
       onWideBack: _wideLayout.back,
       noteTakesBack: _shown.takesBack,
       tabTakesBack: _bodies.tabTakesBack,
@@ -1608,20 +1596,16 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   /// bar, the bodies' stack (issue #100 moved it into [ShellPhoneChrome]).
   late final ShellPhoneChrome _phoneChrome = ShellPhoneChrome(
     nav: _nav,
-    onDestinationSelected: _tabs.destinationSelected,
-    onLeaveHiddenTab: _tabs.leaveHiddenTab,
-    fab: _fab,
+    selection: _selection,
+    tabs: _tabs,
+    bodies: _bodies,
     menus: _treeMenus,
-    addTodo: _tasks.add,
-    todo: _tasks.todo,
-    todoView: _tasks.view,
+    tasks: _tasks,
     palette: _palette,
-    journalUi: _journalUi,
     syncActions: _syncActions,
     selecting: _selecting,
     workspace: _workspace,
-    openNotesButton: _openNotes.button,
-    sortToggle: _bodies.sortToggle,
+    openNotes: _openNotes,
     features: () => _features,
     ocrQueue: widget.ocrQueue,
   );
@@ -1688,17 +1672,10 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     );
   }
 
-  /// The phone's expandable "+" and the scrim its menu draws (T-UI-05):
-  /// the shell rebuilds as it opens and closes, for the FAB slot and the
-  /// body under the scrim are both the shell's.
-  late final ShellFab _fab = ShellFab(
-    listFolder: () async =>
-        await widget.controller.ops?.listNoteFolder ?? defaultListFolder,
-  )..addListener(_rebuild);
-
   /// The journal's calendar, strip and recent entries (#7).
   late final ShellJournalUi _journalUi = ShellJournalUi(
     controller: widget.controller,
+    nav: _nav,
     journal: () => _settings.journal,
     flow: _journalFlow,
     tasks: _tasks.todo,
@@ -1716,11 +1693,13 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     addTask: (day) => unawaited(_tasks.add(due: day)),
     knownTokens: () => _tasks.knownTokens,
     calendarFile: () => _tasks.calendar.snapshot?.file,
-    dockRoom: () => _dockRoom,
+    dockRoom: () => _dock.roomNow,
     openDockJournal: () => _workspace.controller.update(
       (w) => w.withDock(open: true, pane: DockPane.journal),
     ),
-    openTasks: _openTodo,
+    openTab: () => _tabs.destinationSelected(ShellTab.journal),
+    pageOn: _tabs.pageOn,
+    openTasks: _tabs.openTodo,
     showRowMenuAt: (note, position) =>
         _treeMenus.rowMenuAt(context, note, position),
   );
@@ -1742,16 +1721,11 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     transcription: widget.transcription,
     ocr: widget.ocr,
     spellCheck: widget.spellCheck,
-    commandHandlers: _commands.handlers,
-    commandsOffByFeature: _commands.offByFeature,
-    labelOf: _commands.labelOf,
+    shellCommands: _commands,
     recentNotes: () => _workspace.recentNotes,
     wide: () => _wide,
     openNote: _opener.fromLink,
-    openSettingsAt: _bodies.openSettingsAt,
-    runHomeAction: (action) =>
-        unawaited(_bodies.homeActions.run(context, action)),
-    openFeatures: () => _bodies.openSettingsAt(featuresTarget),
+    bodies: _bodies,
   );
 
   /// The wide shell's body: the islands, their dividers and the dock's
@@ -1765,28 +1739,28 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     tree: () => _wideLayout.tree,
     dockWidth: () => _wideLayout.dockWidth,
     customTitleBar: () => widget.window.customTitleBar,
-    libraryName: () => _libraryName,
-    treeFolder: () => _treeFolder,
-    onSwitchLibrary: () => _windows.switchLibrary(context),
-    treeFooter: _bodies.treeFooter,
+    treeTools: _bodies.treeTools,
     nav: _nav,
-    sidebarShowsSearch: () => _wideLayout.sidebarShowsSearch,
-    sidebarShowsStudy: () => _wideLayout.sidebarShowsStudy,
-    searchSlot: (controller) => _bodies.searchSlot(controller, tree: true),
+    column: () => _wideLayout.column,
+    searchSlot: _bodies.searchColumn,
     study: () => _study,
+    placeColumn: _bodies.placeColumn,
     panes: _notePanes.panes,
     zenPanes: _notePanes.zenPanes,
     treeDivider: _wideLayout.treeDivider,
     dockDivider: _wideLayout.dockDivider,
+    layout: _selection.layout,
+    inputs: _placeInputs.column,
   );
 
-  /// Whether the window has room for the right dock beside a note (#175):
-  /// a desktop, a tablet, a phone in landscape — on the same rule.
-  bool get _dockRoom => _dock.room;
-
-  /// The dock's button: on the note row under a title bar of the app's
-  /// own, at the end of the panes' tab row without one (#1134).
-  Widget _dockToggle() => _dock.toggle();
+  /// What the places' columns and pages are drawn from.
+  late final ShellPlaceInputs _placeInputs = ShellPlaceInputs(
+    controller: widget.controller,
+    settings: _settings,
+    features: () => _features,
+    journal: () => _journalUi,
+    study: () => _study,
+  );
 
   /// Opens [pane] for the note: in the dock where it fits, else as a
   /// sheet (the phone's way to the same three, #175).
@@ -1817,10 +1791,13 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     marked: _markedActions,
     selecting: _selecting,
     editing: _treeEditing,
+    drawnBy: Listenable.merge([_selection, _expanded, _treeEditing]),
     onToggle: _selection.toggleFolder,
     onSelect: _treeOpen.fromPane,
     onOpenInNewTab: (note) => _treeOpen.pick(note, newTab: true),
     selectFolder: _selection.selectFolder,
+    emptyLibrary: () => _bodies.emptyLibrary,
+    invites: () => !_wide,
     update: setState,
   );
 

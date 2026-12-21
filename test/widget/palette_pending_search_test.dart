@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/ui/palette/command_palette.dart';
 import 'package:niman/src/ui/palette/palette_choice.dart';
+import 'package:niman/src/ui/palette/palette_filter.dart';
 
 void main() {
   late Completer<List<String>> search;
@@ -25,7 +26,7 @@ void main() {
               onPressed: () async {
                 picked = await showCommandPalette(
                   context,
-                  notesOnly: true,
+                  filter: PaletteFilter.notes,
                   commands: const [],
                   recentNotes: const ['old.md'],
                   searchNotes: (_) => search.future,

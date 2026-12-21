@@ -6,8 +6,8 @@ Deletes go to `.trash/` (soft delete) or remove the file permanently
 (hard delete), depending on the library's `trashEnabled` setting
 (default true).
 
-**The Trash screen.** It opens from the trash button in the tree's
-footer (on a phone, in the top bar) and from *Settings → Trash and
+**The Trash screen.** It opens from the trash item at the foot of the
+rail (on a phone, the **Trash** row of More) and from *Settings → Trash and
 history → Trash*. Each item shows its name, the folder it was deleted
 from (*was at …*, or *was in the library root*) and the day it went.
 **Restore** puts it back where it was; **Delete permanently** removes it
@@ -308,9 +308,10 @@ the rename and left as it was; the others go on.
 
 ## The tree
 
-The tree — the left column on a wide window, the Files tab on a phone —
-shows one row per note and folder, **folders first**. The chevron at its
-foot (in the Files app bar on a phone) opens what it is ordered by:
+The tree — the left column on a wide window, the Notes page on a phone —
+shows one row per note and folder, **folders first**. The sort control, the
+double chevron in the column's header (in the Notes app bar on a phone),
+opens what it is ordered by:
 **Name**, **Last modified**, **Date created** or **Size**, and the way:
 **Ascending** or **Descending**. Choosing an order keeps the way that is
 on; the two entries under the divider turn it over, and the chevron tips
@@ -320,11 +321,12 @@ folder's own size is 0, and the folders keep the lead whichever field is
 chosen. Ties fall back to the name. The order and the way are one setting
 of this device, kept like the tree's width (see [settings](settings.md#library-settings-kept-on-this-device)).
 
-On a wide window with no title bar of Niman's own — a tablet — nothing
-else says which library the tree shows, so a header tops it: the
-library's name, the folder the selection is in under it (nothing under
-it at the root), and a **Switch library** button. The desktops have a
-title bar of Niman's own, and the tree has no header there.
+On a wide window a header tops the notes column, on a desktop and on a
+tablet: the place's name — **Notes** — with the sort control and the
+list/grid pair at its right. The library's name is on the rail, with the
+library's menu behind it; **New**, the sync's state and the trash are on
+the rail too, so the column has no footer. Under the tree are only the
+lines that say the notes are being read and the sync is running.
 
 The folders you have open stay open: they are kept with the library's open
 notes on this device, so a restart or a switch of library finds the tree as
@@ -391,16 +393,15 @@ While it is on:
   the room they have; a marked row has the selected background too, and a
   screen reader hears the row as checked. A pinned note's copy has none.
 - The top bar says **Selected: N** with a close button, in the place and at
-  the height of the Files bar, and the bottom bar — **Convert…**, **Move…**,
+  the height of the Notes bar, and the bottom bar — **Convert…**, **Move…**,
   **Pin**/**Unpin**, **Duplicate**, **Delete**, the desktop menu's actions
   and the same code — takes the place of the navigation bar, at its height.
   What does not apply to what is marked (nothing to pin among folders, no file
   to duplicate) is grey where it stands, not left out. The **+** button leaves
   while the selection is on. On a tablet, or a window wide enough for the
-  tree beside the note, there is no bottom navigation: the header and the
-  bar lie over the tree's own header and over its footer (*New*, sync, trash,
-  sort), at their heights, and a window with no header of its own — a
-  desktop's — has the bar carry the close button and the count as well. In
+  tree beside the note, there is no bottom navigation: the header lies over
+  the column's own header and the bar stands at the column's foot, taking its
+  height from the list above it. In
   every layout the list does not move under a thumb as the selection starts
   or ends.
 - An action that is carried out ends the selection — a conversion ends it as
@@ -410,7 +411,7 @@ While it is on:
   conversion — leaves it where it is.
 - The system's **Back** leaves the selection first, before anything else
   Back does. So does the close button; the selection also ends when you
-  switch to another tab or destination, and when a note is opened any other
+  switch to another place, and when a note is opened any other
   way (the search, a link, the palette).
 - The marks are one set for the list and for the grid: switching between
   them keeps the selection. A mark under a folder you fold **stays** — the
@@ -419,7 +420,7 @@ While it is on:
 
 **Checkboxes always visible (desktops).** **Settings → Appearance →
 Checkboxes always visible** (off by default, kept on this device) puts a check
-box at the end of every row of the Files list, in a slot of its own, and of
+box at the end of every row of the Notes list, in a slot of its own, and of
 every tile of the grid. A click on the box marks or unmarks the row; a plain
 click on the row opens the note as ever and **keeps** the marks (with the
 setting off, a plain click lets them go). `Shift`+click, `Space` and
@@ -445,9 +446,9 @@ shortcuts can change it.
 
 ### The grid
 
-The Files pane has a second shape: a **grid** of one folder's children,
-as a file manager's main pane shows them. The **List | Grid** pair at the
-tree's foot, beside the sort chevron, switches in place — the icon of the
+The Notes pane has a second shape: a **grid** of one folder's children,
+as a file manager's main pane shows them. The **List | Grid** pair in the
+column's header, beside the sort control, switches in place — the icon of the
 view that is on is filled. On a phone, where the app bar has no room for
 the pair, the switch rides at the top of the sort menu. The view is
 remembered on this device, like the sort order.
@@ -506,8 +507,8 @@ Changing the setting moves all of them at once.
 
 What does not ask the rule, because it already says where:
 
-- The Files view's own **New** — the Files FAB on a phone, the tree
-  footer's menu on the desktop, the rail's **New** on a tablet: what it
+- The Notes view's own **New** — the phone's **New** sheet, the rail's
+  **New** on a desktop and on a tablet: what it
   makes (a note, a folder, a voice note, slides, flashcards, a kanban
   board, a note from a template) goes in the **library root**, whatever
   note is open or selected in the tree.
@@ -1171,7 +1172,7 @@ file: `Dune - Annotation.md`. Later ones are added at its end. A file with
 several companions gets its annotations in the first, by path.
 
 The companion also keeps what you think of the file (#1524), from its page in
-the [Shelf](shelf.md#a-books-page) or written by hand, in plain text:
+[Books](shelf.md#a-books-page) or written by hand, in plain text:
 
 - `rating: 4` in its frontmatter, whole stars from 1 to 5;
 - `finished: 2026-12-02` in its frontmatter, the day you read it through.
@@ -1439,7 +1440,7 @@ place and its choices with it.
 ### A comic read from a catalog
 
 A catalog that serves a comic **page by page** (Kavita, Komga and the other
-servers of OPDS-PSE; see [the Shelf](shelf.md#reading-a-comic-without-downloading-it))
+servers of OPDS-PSE; see [Books](shelf.md#reading-a-comic-without-downloading-it))
 lets you read it without downloading the file. It reads on a screen of its
 own, over the app, as a comic opened from outside a library does: in the look
 kept on this device for those comics, with the same row, full screen and
@@ -1856,7 +1857,10 @@ else in it that is not Markdown is kept as a file.
 ## Folders, quick note, list notes, voice notes
 
 - Notes live in plain folders inside the library.
-- **Quick note:** one tap target for scratch text. Defaults to
+- **Quick note:** one tap target for scratch text. On a phone it is not a
+  place of the bar unless you put it there ([Phone
+  bar](settings.md#navigation)): it opens from **New**, the launcher shortcut,
+  the widget and the command, as a page that Back leaves. Defaults to
   `Quick note.md` at the library root; `quickNotePath` overrides it, and
   the note its **create** button makes goes where
   [new notes go](#where-new-notes-and-folders-go). Text
@@ -1867,7 +1871,7 @@ else in it that is not Markdown is kept as a file.
   shown as a checklist: tick, nest, drag, edit, delete, add. A list note
   can be turned into a **shopping list** (a quantity per item) from its
   ⋮ menu, and back. See [list notes](lists.md).
-- **Voice notes:** made with **New voice note** in the Files FAB, or
+- **Voice notes:** made with **Voice note** in the phone's **New** sheet, or
   **New voice note here** in a folder's right-click menu; a note with
   `type: audio` frontmatter shows a chat
   instead of the editor — vocals on the left, written notes on the

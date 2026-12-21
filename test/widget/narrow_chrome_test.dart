@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/ui/note_tab_bar.dart';
 import 'package:niman/src/ui/note_view_chrome.dart';
-import 'package:niman/src/ui/shell_navigation.dart';
+import 'package:niman/src/ui/rail/rail_metrics.dart';
 import 'package:niman/src/ui/title_bar.dart';
 import 'package:niman/src/workspace/workspace_tab.dart';
 
@@ -102,6 +102,7 @@ void main() {
             title: 'Niman',
             sidebarVisible: false,
             onToggleSidebar: () {},
+            rail: _rail,
             window: FakeWindowController(customTitleBar: true),
             // The panes' island with the tree hidden: the rail, the base's
             // pixel and the islands' gap.
@@ -125,5 +126,8 @@ void main() {
   });
 }
 
+/// The rail with its names, under the title bar.
+const RailMetrics _rail = RailMetrics(touch: false, labelled: true);
+
 /// Where the panes' island starts with the tree hidden.
-const double _panesStart = ShellRail.panelStart;
+final double _panesStart = _rail.panelStart;

@@ -91,13 +91,18 @@ final class ShellWorkspaceFollow {
   /// tab, and a newly shown note is asked its kind afresh.
   void changed() {
     if (!mounted()) return;
+    final panes = workspace.value.panes;
+    if (wide()) {
+      selection.nav.workspaceMoved(
+        panes.length > 1 ? panes[1].activeTab?.path : null,
+      );
+    }
     final shown = workspace.value.activePath;
     final moved = shown != _lastShown;
     _lastShown = shown;
     // A note shown in the pane the compare tab covers takes the pane back
     // (#906); the same for the study beside the deck (#533).
     final compareCovered = compare.coveredByWorkspace();
-    final panes = workspace.value.panes;
     final review = reviewPane();
     final reviewNow = (
       pane: review,
@@ -118,7 +123,15 @@ final class ShellWorkspaceFollow {
     update(() {
       if (compareCovered) compare.hide();
       if (!wide()) return;
-      if (moved) kind.reset();
+      if (moved) {
+        kind.reset();
+        // The Journal stays the place only for the entries it opened.
+        final entry = selection.nav.journalEntry;
+        selection.nav.shownNote(
+          shown,
+          closed: panes.every((pane) => pane.indexOf(entry ?? '') < 0),
+        );
+      }
       selection.follow(shown);
     });
   }

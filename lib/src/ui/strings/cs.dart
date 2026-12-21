@@ -2016,6 +2016,12 @@ final class CzechStrings extends Strings {
   String get todoAddContext => '@ Kontext';
   @override
   String get todoAddHashtag => '# Štítek';
+  @override
+  String get todoColumnProjects => 'Projekty';
+  @override
+  String get todoColumnContexts => 'Kontexty';
+  @override
+  String get todoColumnTags => 'Štítky';
 
   // Task reminders (T-TD-07).
   @override
@@ -2116,7 +2122,7 @@ final class CzechStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Zavřít';
   @override
-  String get tabFiles => 'Soubory';
+  String get tabFiles => 'Poznámky';
   @override
   String get tabSearch => 'Hledat';
   @override
@@ -2125,6 +2131,23 @@ final class CzechStrings extends Strings {
   String get quickNoteTitle => 'Rychlá poznámka';
   @override
   String get treeEmpty => 'Zatím žádné poznámky';
+  @override
+  String get railHidePlace => 'Skrýt z lišty';
+  @override
+  String get emptyLibraryTitle => 'Zatím tu nic není';
+  @override
+  String get emptyLibraryBody =>
+      'Každá poznámka je soubor Markdown ve složce, kterou jste vybrali.';
+  @override
+  String get emptyLibraryWrite => 'Napsat první poznámku';
+  @override
+  String get emptyLibraryWriteHint => 'Pojmenujte ji a začněte psát';
+  @override
+  String get emptyLibraryImportFolderHint => 'I trezor Obsidianu';
+  @override
+  String get emptyLibraryImportNotion => 'Importovat z Notionu';
+  @override
+  String get emptyLibraryImportNotionHint => 'Z exportovaného souboru';
   @override
   String get selectANote => 'Vybrat poznámku';
   @override
@@ -2599,6 +2622,10 @@ final class CzechStrings extends Strings {
   @override
   String get journalEvents => 'Události';
   @override
+  String get journalDayEntry => 'Záznam dne';
+  @override
+  String get journalDayTasks => 'Úkoly dne';
+  @override
   String journalWeek(int week) => 'Týden $week';
   @override
   String journalDueOn(String day) => 'Termín $day';
@@ -2642,7 +2669,21 @@ final class CzechStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Se zapnutými oběma editory';
   @override
-  String get paletteHint => 'Hledat příkazy a poznámky';
+  String get searchBoxLabel => 'Hledat nebo spustit';
+  @override
+  String get searchCloseTooltip => 'Zavřít hledání';
+  @override
+  String get paletteAll => 'Vše';
+  @override
+  String get paletteShowAllBeside => 'Zobrazit všechny výsledky vedle';
+  @override
+  String get paletteShowAll => 'Zobrazit všechny výsledky';
+  @override
+  String paletteNewNote(String text) => 'Nová poznámka „$text“';
+  @override
+  String get paletteFilterFooter => 'tab filtruje';
+  @override
+  String get paletteHint => 'Hledat poznámky, úkoly a příkazy';
   @override
   String get paletteNoResults => 'Nic neodpovídá';
   @override
@@ -3814,8 +3855,6 @@ final class CzechStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Smazat ze serveru';
   @override
-  String get syncTooltip => 'Synchronizovat';
-  @override
   String get syncStageConnecting => 'Připojování k serveru…';
   @override
   String get syncStageComparing => 'Porovnávání se serverem…';
@@ -4124,9 +4163,8 @@ final class CzechStrings extends Strings {
   String get tourCreateTitle => 'Vytvoř poznámku';
   @override
   String get tourCreateBody =>
-      'Poznámky, seznamy, hlasové poznámky, šablony a složky '
-      'začínají všechny tady. Stejná nabídka se v telefonu objeví '
-      'jako kulaté tlačítko.';
+      'Poznámky, seznamy, hlasové poznámky, šablony, složky a rychlá '
+      'poznámka začínají tady.';
   @override
   String get tourNoteTitle => 'Jedna poznámka naráz';
   @override
@@ -4157,17 +4195,50 @@ final class CzechStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Otevřít ho';
   @override
-  String get tourTabsTitle => 'Všechno je karta';
-  @override
-  String get tourTabsBody =>
-      'Soubory, úkoly, hledání, rychlá poznámka, nastavení. Paleta '
-      'příkazů dosáhne na všechny a na každý příkaz z klávesnice.';
-  @override
   String get tourDockTitle => 'Osnova, štítky, historie';
   @override
   String get tourDockBody =>
       'Osnova poznámky, její štítky a její minulé verze, vedle. V '
       'telefonu nabídka poznámky otevře stejné tři.';
+  @override
+  String get tourLibraryTitle => 'Nabídka knihovny';
+  @override
+  String get tourLibraryBody =>
+      'Tvoje knihovna je pojmenována na začátku lišty. Její nabídka '
+      'otevře jinou knihovnu, ukáže synchronizaci, naimportuje složku a '
+      'zavře tuto.';
+  @override
+  String get tourPlacesBody =>
+      'Domů, Poznámky, K udělání, Deník, Knihy a Studium, každé se svým '
+      'názvem. Pravé kliknutí na jedno otevře jeho nabídku: otevřít ho '
+      'vedle poznámek, nebo ho skrýt z lišty.';
+  @override
+  String get tourBarBody =>
+      'Čtyři místa, která používáš nejvíc; vybírá je Nastavení → '
+      'Navigace. Ostatní jsou pod Více.';
+  @override
+  String get tourColumnTitle => 'Sloupec pro každé místo';
+  @override
+  String get tourColumnBody =>
+      'Vedle poznámek má každé místo svůj sloupec: strom Poznámek, '
+      'pohledy K udělání, měsíc Deníku, police Knih, balíčky Studia. '
+      'Stisknutí místa, na kterém jsi, ho ukáže nebo skryje.';
+  @override
+  String get tourSearchBody =>
+      'Poznámky, úkoly, příkazy a nastavení v jednom hledání: piš, a '
+      'skočíš na jedno z nich nebo ho spustíš.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Plus otevře list Nová: poznámku, úkol, událost, dnešní záznam '
+      'deníku a další. Podržené udělá to, k čemu místo slouží.';
+  @override
+  String get tourMoreBody =>
+      'Místa, která lišta vynechá, pak knihovna — přepnutí, '
+      'synchronizace, import, koš — a Nastavení.';
+  @override
+  String get tourNotePhoneBody =>
+      'Poznámka na obrazovce. Otevřené poznámky zůstávají otevřené: číslo '
+      'v její liště otevře jejich seznam.';
   @override
   String welcomePageOf(int page, int of) => '$page z $of';
 
@@ -4992,6 +5063,22 @@ final class CzechStrings extends Strings {
   String get navigationScopeDevice => 'Jen na tomto zařízení';
 
   @override
+  String get tabMore => 'Více';
+  @override
+  String get navigationPhoneBar => 'Lišta telefonu';
+  @override
+  String get navigationPhoneBarHint =>
+      'V liště je nejvýše čtyři místa, ostatní jsou pod „Více“.';
+  @override
+  String backToPlace(String place) => 'zpět na $place';
+  @override
+  String get morePlaces => 'Místa';
+  @override
+  String get moreImportConvert => 'Import a převod';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 konflikt' : '$count konfliktů';
+  @override
   String get navigationAlwaysShown => 'Vždy zobrazeno';
   @override
   String get featuresTitle => 'Funkce';
@@ -5621,11 +5708,6 @@ final class CzechStrings extends Strings {
   String studyStatsStreak(int days) => 'Série ve dnech: $days';
   @override
   String get studyStatsToday => 'Dnes';
-  @override
-  String get studyOfferBody =>
-      'Studium zobrazuje vaše balíčky. Zobrazit ho v navigaci?';
-  @override
-  String get studyOfferAction => 'Zobrazit';
   @override
   String get settingsNewCardsPerDay => 'Nových karet denně';
   @override
@@ -6517,16 +6599,12 @@ final class CzechStrings extends Strings {
   @override
   String get shelfCatalogs => 'Katalogy';
   @override
-  String get featureOffCatalogs =>
-      'Bez katalogů: Police drží jen knihy samotné knihovny.';
+  String get featureOffCatalogs => 'Bez katalogů: jen knihy samotné knihovny.';
   @override
   String get shelfAddCatalog => 'Přidat katalog';
   @override
   String get shelfNoCatalogs =>
       'Zatím žádné katalogy. Přidejte jeden a procházejte jeho knihy.';
-  @override
-  String get shelfOfferBody =>
-      'Police obsahuje vaše katalogy a knihy. Zobrazit ji v navigaci?';
   @override
   String get catalogEdit => 'Upravit';
   @override
@@ -6615,7 +6693,7 @@ final class CzechStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Stáhnout do knihovny';
   @override
-  String get tabShelf => 'Police';
+  String get tabShelf => 'Knihy';
   @override
   String get shelfInLibrary => 'V knihovně';
   @override

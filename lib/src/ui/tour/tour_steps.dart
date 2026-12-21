@@ -38,13 +38,73 @@ final class TourStep {
 /// The steps for this window, in order.
 ///
 /// [canSwitchEditor] drops the modes step when the source editor is off
-/// (a library that only writes live has no switch to point at);
-/// [hasDock] drops the dock step on a phone, where the note's menu opens
-/// the same three panes.
-List<TourStep> tourSteps({
-  required bool canSwitchEditor,
-  required bool hasDock,
-}) {
+/// (a library that only writes live has no switch to point at); [wide] picks
+/// the wide window's walk — the rail, a column for each place, the search
+/// box, the dock — or the phone's: the bar, More, the `+` and its New
+/// sheet, Search.
+List<TourStep> tourSteps({required bool canSwitchEditor, required bool wide}) {
+  final modes = TourStep(
+    target: TourTargets.modeSwitch,
+    title: AppStrings.tourModesTitle,
+    body: AppStrings.tourModesBody,
+  );
+  final toolbar = TourStep(
+    target: TourTargets.toolbar,
+    title: AppStrings.tourToolbarTitle,
+    body: AppStrings.tourToolbarBody,
+  );
+  // Last: the tour hands over to the cheatsheet (#265) — the playground
+  // the issue asked for, with nothing of ours left in the library.
+  final cheatsheet = TourStep(
+    target: TourTargets.cheatsheet,
+    title: AppStrings.tourCheatsheetTitle,
+    body: AppStrings.tourCheatsheetBody,
+    action: TourAction.cheatsheet,
+  );
+  final places = TourStep(
+    target: TourTargets.nav,
+    title: AppStrings.morePlaces,
+    body: wide ? AppStrings.tourPlacesBody : AppStrings.tourBarBody,
+  );
+  final search = TourStep(
+    target: TourTargets.search,
+    title: wide ? AppStrings.searchBoxLabel : AppStrings.tabSearch,
+    body: AppStrings.tourSearchBody,
+  );
+  if (wide) {
+    return [
+      TourStep(
+        target: TourTargets.library,
+        title: AppStrings.tourLibraryTitle,
+        body: AppStrings.tourLibraryBody,
+      ),
+      places,
+      TourStep(
+        target: TourTargets.column,
+        title: AppStrings.tourColumnTitle,
+        body: AppStrings.tourColumnBody,
+      ),
+      search,
+      TourStep(
+        target: TourTargets.create,
+        title: AppStrings.tourCreateTitle,
+        body: AppStrings.tourCreateBody,
+      ),
+      TourStep(
+        target: TourTargets.note,
+        title: AppStrings.tourNoteTitle,
+        body: AppStrings.tourNoteBody,
+      ),
+      if (canSwitchEditor) modes,
+      toolbar,
+      TourStep(
+        target: TourTargets.dock,
+        title: AppStrings.tourDockTitle,
+        body: AppStrings.tourDockBody,
+      ),
+      cheatsheet,
+    ];
+  }
   return [
     TourStep(
       target: TourTargets.tree,
@@ -54,53 +114,42 @@ List<TourStep> tourSteps({
     TourStep(
       target: TourTargets.create,
       title: AppStrings.tourCreateTitle,
-      body: AppStrings.tourCreateBody,
+      body: AppStrings.tourCreatePhoneBody,
+    ),
+    search,
+    places,
+    TourStep(
+      target: TourTargets.more,
+      title: AppStrings.tabMore,
+      body: AppStrings.tourMoreBody,
     ),
     TourStep(
       target: TourTargets.note,
       title: AppStrings.tourNoteTitle,
-      body: AppStrings.tourNoteBody,
+      body: AppStrings.tourNotePhoneBody,
     ),
-    if (canSwitchEditor)
-      TourStep(
-        target: TourTargets.modeSwitch,
-        title: AppStrings.tourModesTitle,
-        body: AppStrings.tourModesBody,
-      ),
-    TourStep(
-      target: TourTargets.toolbar,
-      title: AppStrings.tourToolbarTitle,
-      body: AppStrings.tourToolbarBody,
-    ),
-    TourStep(
-      target: TourTargets.nav,
-      title: AppStrings.tourTabsTitle,
-      body: AppStrings.tourTabsBody,
-    ),
-    if (hasDock)
-      TourStep(
-        target: TourTargets.dock,
-        title: AppStrings.tourDockTitle,
-        body: AppStrings.tourDockBody,
-      ),
-    // Last: the tour hands over to the cheatsheet (#265) — the playground
-    // the issue asked for, with nothing of ours left in the library.
-    TourStep(
-      target: TourTargets.cheatsheet,
-      title: AppStrings.tourCheatsheetTitle,
-      body: AppStrings.tourCheatsheetBody,
-      action: TourAction.cheatsheet,
-    ),
+    if (canSwitchEditor) modes,
+    toolbar,
+    cheatsheet,
   ];
 }
 
 /// The ids the steps point at.
 abstract final class TourTargets {
-  /// The tree pane (either layout).
+  /// The notes' tree: the phone's Files page.
   static const String tree = 'tree';
 
-  /// The new-note affordance: the footer's + on a desktop, the FAB on a
-  /// phone.
+  /// The library's item at the head of the rail.
+  static const String library = 'library';
+
+  /// The left island, which holds the column of the place on screen.
+  static const String column = 'column';
+
+  /// The search: the box in the title bar, or the magnifier on a phone's
+  /// app bar.
+  static const String search = 'search';
+
+  /// The new-note affordance: **New** on the rail, the `+` on a phone.
   static const String create = 'create';
 
   /// The note pane.
@@ -116,6 +165,9 @@ abstract final class TourTargets {
   /// phone.
   static const String nav = 'nav';
 
+  /// More, in the phone's bar.
+  static const String more = 'more';
+
   /// The right dock.
   static const String dock = 'dock';
 
@@ -126,11 +178,15 @@ abstract final class TourTargets {
   /// pointing at a target no widget registers.
   static const Set<String> all = {
     tree,
+    library,
+    column,
+    search,
     create,
     note,
     modeSwitch,
     toolbar,
     nav,
+    more,
     dock,
     cheatsheet,
   };

@@ -69,6 +69,11 @@ enum NoteMenuAction {
   /// Turn a plain note into a flashcard deck (#533).
   makeFlashcards,
 
+  /// The kind's toggle: the raw editor, or in raw mode the kind's own view
+  /// back — the pencil of the note bar on a window with room for it, and on
+  /// the phone, whose bar keeps only the eye and the notes' button, this entry.
+  kindToggle,
+
   /// Write the note out as a file (#24).
   convert,
 
@@ -127,8 +132,12 @@ final class NoteMenuButton extends StatelessWidget {
     this.makeFlashcards = false,
     this.tasks = false,
     this.readsAloud = false,
+    this.kindToggle,
     super.key,
   });
+
+  /// The kind's toggle as an entry at the head of the menu, or null.
+  final ({IconData icon, String label})? kindToggle;
 
   /// Whether the platform reads aloud, so the menu offers it (#1476).
   final bool readsAloud;
@@ -203,6 +212,8 @@ final class NoteMenuButton extends StatelessWidget {
       icon: const Icon(Icons.more_vert),
       onSelected: onSelected,
       itemBuilder: (context) => [
+        if (kindToggle case final toggle?)
+          _item(context, NoteMenuAction.kindToggle, toggle.icon, toggle.label),
         if (slides) ...[
           _item(
             context,

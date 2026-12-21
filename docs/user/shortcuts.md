@@ -9,11 +9,12 @@ or iPhone with a hardware keyboard — `⌘` stands for
 would take a key macOS keeps, the Mac has a key of its own, named below.
 The Mac's menu bar holds the same commands, each with its key:
 
-- `Ctrl/⌘+Shift+P` — the command palette: commands and notes in one
-  search
-- `Ctrl/⌘+O` — go to a note (the palette, on notes alone): by its name,
-  an alias or a word of its title, from two characters; the name you
-  typed in full comes first
+- `Ctrl/⌘+Shift+P` — the command palette: commands, with the notes, the
+  tasks and the settings, in one search, opened on **Commands**
+- `Ctrl/⌘+O` — go to a note, and the same search opened on **All**: the notes
+  by their name, an alias or a word of their title, from two characters (the
+  name you typed in full comes first), then the ones that hold the words, the
+  open tasks and the commands (see [search](search.md#one-search))
 - `Ctrl/⌘+Shift+O` — open a Markdown file outside any library (see
   [organization](organization.md#opening-a-file-outside-any-library))
 - `Ctrl/⌘+N` — new note
@@ -28,14 +29,17 @@ The Mac's menu bar holds the same commands, each with its key:
   [web capture](web-capture.md#paste-as-markdown)); `Ctrl/⌘+V` still
   pastes the plain text
 - `Ctrl/⌘+Shift+J` — today's [journal](journal.md) entry, made first when
-  there is none
+  there is none; from the Journal place it opens there, and Back (or
+  `Ctrl/⌘+4`) returns to its [day page](journal.md#an-entry-inside-the-journal)
 - `Ctrl/⌘+Shift+Page Up` / `Page Down` — the journal entry before / after
   the one on screen
 - `Ctrl/⌘+Shift+F` — the search sidebar: show it and put the cursor in
   its field (see [search](search.md))
 - `F4` / `Shift+F4` — the next / previous hit of the search sidebar,
   opening it in the pane (see [search](search.md))
-- `Ctrl/⌘+B` — show or hide the sidebar
+- `F9` — show or hide the sidebar — the column of the place on screen — in the
+  editor too; `Ctrl/⌘+B` does the same where no editor has the focus (it is
+  bold inside one). On Home, which has no column, it does nothing
 - `Ctrl/⌘+Shift+R` — reveal the note on screen in the tree, with the
   keyboard on it (see [organization](organization.md#the-tree))
 - `Ctrl/⌘+W` — close the note on screen (its tab)
@@ -77,11 +81,13 @@ The Mac's menu bar holds the same commands, each with its key:
   the same keys, pinch, wheel and commands zoom the book's text instead, the
   books' own text size (see
   [organization](organization.md#files-that-are-not-notes))
-- `Ctrl/⌘+1…8` — Files, Todo, Search, Quick note, Settings,
-  [Home](home.md), [Study](flashcards.md#study-the-decks) and
-  [Shelf](shelf.md) tabs (on a wide window Settings opens as a floating
-  window; Study and the Shelf open even while they are hidden from the
-  navigation); on a Mac Settings is `⌘,`, as in every Mac app
+- `Ctrl/⌘+1…8` — [Home](home.md), Notes, Todo, [Journal](journal.md),
+  [Books](shelf.md), [Study](flashcards.md#study-the-decks), Search and
+  Quick note, the order of the navigation as shipped; a destination hidden
+  from it opens all the same — Search and Quick note are off the rail by
+  default, and `Ctrl/⌘+7` and `Ctrl/⌘+8` still open them (the search is also
+  `Ctrl/⌘+Shift+F`)
+- `Ctrl/⌘+,` — Settings (on a wide window, a floating one)
 
 Formatting, in both editors, on the note's selection:
 
@@ -107,9 +113,10 @@ Formatting, in both editors, on the note's selection:
 These do exactly what the toolbar's buttons do, and they are
 changeable like the rest (Settings → Keyboard shortcuts →
 **Formatting**). They apply while an editor has the focus, and the app's
-own commands keep off them, so a combination means one thing: `Ctrl/⌘+B`
-is bold inside an editor and the side panel outside one, the one overlap
-the two have always shared.
+own commands keep off them, so a combination means one thing. The sidebar's
+shipped key is `F9`, which works everywhere; `Ctrl/⌘+B`, bold inside an
+editor, also shows or hides the sidebar outside one, as it always did, until
+you change the command's key.
 
 Lines, in the editor, source or live (see [editing](editing.md#line-commands)):
 
@@ -242,7 +249,7 @@ Reading a book or a PDF, with a selection:
   have given `Ctrl+D` to one in Settings → Keyboard shortcuts, which also lists
   it, under *Reading books and PDFs*.
 
-The Files pane — the tree or the grid, whichever view is on — takes the
+The Notes pane — the tree or the grid, whichever view is on — takes the
 keyboard when you click a folder's row or tile, or with `Tab`. A click on
 a note (or `Enter` on it) opens it and puts the caret in it, ready to
 write, on a desktop; a phone's keyboard follows its own **Keyboard on
@@ -305,7 +312,7 @@ there, greyed.
 
 In the palette itself, `Alt+P` pins or unpins the selected command;
 pinned ones head it before anything is typed. On a phone the palette
-opens with two fingers dragged down, with the ⚡ on the Search tab's
+opens with two fingers dragged down, with the ⚡ on the Search page's
 bar, or from an open note's ⋮ menu.
 
 Settings → **Keyboard shortcuts** lists every command, with its keys or
@@ -382,27 +389,35 @@ never fires.
 
 ## The command palette
 
-`Ctrl+Shift+P` opens one field over whatever is on screen. It searches
-the app's commands and your notes by name at once:
+`Ctrl+Shift+P` opens one field over whatever is on screen, on the
+**Commands** chip; `Ctrl+O` opens the same on **All**. It searches the app's
+commands, your notes, your open tasks and the settings at once, in this order:
+Notes, Tasks, Commands, Settings (see [search](search.md#one-search)):
 
 - **Names.** Commands are named `Group: Verb`, such as *Editor: Switch to
   the WYSIWYG editor* or *Library: Re-index now*. A trailing `…` means
   the command will ask you something before it acts (*Note: Move…*).
 - **Keys.** A command that has a key shows it beside its name.
 - **Moving and choosing.** `↑`/`↓` move through the list, `↵` runs the
-  command or opens the note, and `Esc` closes the palette. The line at
-  its foot says so.
-- **Order.** Before you type, it offers the commands you used last and
-  the notes you had open. Once you type, what you used lately still
-  comes first.
+  command or opens the note or the task, `Tab` and `Shift+Tab` move between
+  the chips (*All*, *Notes*, *Tasks*, *Commands*) and `Esc` closes the palette.
+  The line at its foot says so. The last row, *Show all results beside*
+  (`Ctrl+Shift+F`), lists every result in the Search column.
+- **Order.** Before you type, it offers the notes you had open and the
+  commands you used last, the pinned ones first. Once you type, what you used
+  lately still comes first among the commands; the notes that have the words
+  in their name come before the ones that hold them.
 - **Only what works here.** It lists the commands that can run where you
   are: nothing about the note when none is open, no panes on a phone.
 
 Some commands have no key at all, such as renaming the note on screen or
 re-indexing the library: the palette is how you reach them.
 
-On a phone the **Search** tab is the palette: whatever you type lists
-the matching commands above the notes found, and a tap runs one.
+On a phone the palette is its own thing (two fingers dragged down, or the ⚡ on
+the Search page), full width, with the same chips and groups; its last row,
+*Show all results*, opens the Search page on what was typed. That page lists
+the same commands and settings itself, under its **Commands** chip, ranked as
+the palette ranks them and run through it ([search](search.md#search-on-a-phone)).
 
 In the file tree, `Ctrl+click` a note (or middle-click its tab to close
 it) to open it in a tab of its own — see
@@ -416,14 +431,14 @@ published at startup; on iOS they are the icon's quick actions):
 - **Quick note** — opens the quick note
 - **Today's journal entry** — opens today's [journal](journal.md) entry,
   made first when there is none
-- **New todo** — opens the Todo tab's add-task dialog
-- **New note** — the Files FAB's "New note" flow
-- **New list** — the Files FAB's "New list note" flow (desktop tray
+- **New todo** — opens Todo's add-task dialog
+- **New note** — the **New** sheet's *Note* flow
+- **New list** — the **New** sheet's *List* flow (desktop tray
   and Linux launcher; Android launchers and iOS show the first four)
-- **New voice note** — the Files FAB's "New voice note" flow (likewise)
+- **New voice note** — the **New** sheet's *Voice note* flow (likewise)
 
 Each shortcut runs the same flow as its in-app button, so the two can
-never drift. Only the folder differs: the FAB makes its note in the
+never drift. Only the folder differs: the sheet makes its note in the
 library root, a shortcut where the library's setting for
 [new notes](organization.md#where-new-notes-and-folders-go) puts it.
 

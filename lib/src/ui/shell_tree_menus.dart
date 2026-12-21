@@ -16,9 +16,9 @@ import 'package:niman/src/ui/capture/capture_flow.dart';
 import 'package:niman/src/ui/convert/convert_flow.dart';
 import 'package:niman/src/ui/create_kinds.dart';
 import 'package:niman/src/ui/journal/journal_flow.dart';
+import 'package:niman/src/ui/new_shell_items.dart';
 import 'package:niman/src/ui/shell_row_actions.dart';
 import 'package:niman/src/ui/shell_row_menu.dart';
-import 'package:niman/src/ui/shell_tree_footer.dart';
 
 /// The menus over the Files pane, run through the shell's row actions.
 final class ShellTreeMenus {
@@ -64,6 +64,9 @@ final class ShellTreeMenus {
   /// Shows Search scoped to a folder (#1462), which a folder's menu offers;
   /// set by the tab bodies, which own the Search tab's requests.
   void Function(String folder)? searchInFolder;
+
+  /// Opens the quick note, which the New menu offers; set by the tab bodies.
+  VoidCallback? openQuickNote;
 
   /// The tree's right-click menus, which one opened and when: a row's and
   /// the background's were both seen on one click (0.0.9 test round).
@@ -220,6 +223,8 @@ final class ShellTreeMenus {
         unawaited(journal.openToday(context));
       case NewShellItem.note:
         unawaited(creates.createNote(context, parent: root));
+      case NewShellItem.quickNote:
+        openQuickNote?.call();
       case NewShellItem.listNote:
         unawaited(creates.createListNote(context));
       case NewShellItem.audioNote:

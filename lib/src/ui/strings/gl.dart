@@ -2010,6 +2010,12 @@ final class GalicianStrings extends Strings {
   String get todoAddContext => '@ Contexto';
   @override
   String get todoAddHashtag => '# Etiqueta';
+  @override
+  String get todoColumnProjects => 'Proxectos';
+  @override
+  String get todoColumnContexts => 'Contextos';
+  @override
+  String get todoColumnTags => 'Etiquetas';
 
   // Task reminders (T-TD-07).
   @override
@@ -2113,7 +2119,7 @@ final class GalicianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Pechar';
   @override
-  String get tabFiles => 'Ficheiros';
+  String get tabFiles => 'Notas';
   @override
   String get tabSearch => 'Buscar';
   @override
@@ -2122,6 +2128,23 @@ final class GalicianStrings extends Strings {
   String get quickNoteTitle => 'Nota rápida';
   @override
   String get treeEmpty => 'Aínda non hai notas';
+  @override
+  String get railHidePlace => 'Agochar da barra';
+  @override
+  String get emptyLibraryTitle => 'Aquí aínda non hai nada';
+  @override
+  String get emptyLibraryBody =>
+      'Cada nota é un ficheiro Markdown no cartafol que escolliches.';
+  @override
+  String get emptyLibraryWrite => 'Escribir a primeira nota';
+  @override
+  String get emptyLibraryWriteHint => 'Ponlle nome e comeza a escribir';
+  @override
+  String get emptyLibraryImportFolderHint => 'Tamén un vault de Obsidian';
+  @override
+  String get emptyLibraryImportNotion => 'Importar desde Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Desde o ficheiro exportado';
   @override
   String get selectANote => 'Escoller unha nota';
   @override
@@ -2606,6 +2629,10 @@ final class GalicianStrings extends Strings {
   @override
   String get journalEvents => 'Eventos';
   @override
+  String get journalDayEntry => 'Entrada do día';
+  @override
+  String get journalDayTasks => 'Tarefas do día';
+  @override
   String journalWeek(int week) => 'Semana $week';
   @override
   String journalDueOn(String day) => 'Vence o $day';
@@ -2650,7 +2677,21 @@ final class GalicianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Cos dous editores activados';
   @override
-  String get paletteHint => 'Buscar ordes e notas';
+  String get searchBoxLabel => 'Buscar ou executar';
+  @override
+  String get searchCloseTooltip => 'Pechar a busca';
+  @override
+  String get paletteAll => 'Todo';
+  @override
+  String get paletteShowAllBeside => 'Amosar todos os resultados ao lado';
+  @override
+  String get paletteShowAll => 'Amosar todos os resultados';
+  @override
+  String paletteNewNote(String text) => 'Nota nova «$text»';
+  @override
+  String get paletteFilterFooter => 'tab para filtrar';
+  @override
+  String get paletteHint => 'Buscar notas, tarefas e ordes';
   @override
   String get paletteNoResults => 'Sen coincidencias';
   @override
@@ -3826,8 +3867,6 @@ final class GalicianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Borrar do servidor';
   @override
-  String get syncTooltip => 'Sincronizar';
-  @override
   String get syncStageConnecting => 'Conectando co servidor…';
   @override
   String get syncStageComparing => 'Comparando co servidor…';
@@ -4132,9 +4171,8 @@ final class GalicianStrings extends Strings {
   String get tourCreateTitle => 'Crea unha nota';
   @override
   String get tourCreateBody =>
-      'Notas, listas, notas de voz, modelos e cartafoles comezan '
-      'todos aquí. O mesmo menú aparece no móbil como o botón '
-      'redondo.';
+      'Notas, listas, notas de voz, modelos, cartafoles e a nota rápida '
+      'comezan todos aquí.';
   @override
   String get tourNoteTitle => 'Unha nota á vez';
   @override
@@ -4164,18 +4202,53 @@ final class GalicianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Abrila';
   @override
-  String get tourTabsTitle => 'Todo é unha lapela';
-  @override
-  String get tourTabsBody =>
-      'Ficheiros, tarefas, busca, a nota rápida, axustes. A paleta '
-      'de ordes chega a todas, e a cada orde, desde o teclado.';
-  @override
   String get tourDockTitle => 'Esquema, etiquetas, historial';
   @override
   String get tourDockBody =>
       'O esquema da nota, as súas etiquetas e as súas versións '
       'pasadas, ao lado. No móbil o menú da nota abre os mesmos '
       'tres.';
+  @override
+  String get tourLibraryTitle => 'O menú da biblioteca';
+  @override
+  String get tourLibraryBody =>
+      'A túa biblioteca ten o nome á cabeza da barra. O seu menú abre '
+      'outra biblioteca, mostra a sincronización, importa un cartafol e '
+      'pecha esta.';
+  @override
+  String get tourPlacesBody =>
+      'Inicio, Notas, Por facer, Diario, Libros e Estudo, cada un co seu '
+      'nome. Un clic dereito nun deles abre o seu menú: abrilo ao lado '
+      'das túas notas, ou agochalo da barra.';
+  @override
+  String get tourBarBody =>
+      'Os catro lugares que máis usas; Configuración → Navegación '
+      'escóllenos. Os outros están en Máis.';
+  @override
+  String get tourColumnTitle => 'Unha columna para cada lugar';
+  @override
+  String get tourColumnBody =>
+      'Xunto ás notas, cada lugar ten a súa propia columna: a árbore de '
+      'Notas, as vistas de Por facer, o mes do Diario, as estantes de '
+      'Libros, os mazos de Estudo. Premer o lugar no que estás móstraa ou '
+      'agóchaa.';
+  @override
+  String get tourSearchBody =>
+      'Notas, tarefas, ordes e configuración nunha soa busca: escribe '
+      'para saltar a unha, ou para executala.';
+  @override
+  String get tourCreatePhoneBody =>
+      'O + abre a folla Nova: unha nota, unha tarefa, un evento, a '
+      'entrada de hoxe do diario e o resto. Mantido premido, fai o propio '
+      'do lugar.';
+  @override
+  String get tourMoreBody =>
+      'Os lugares que a barra deixa fóra, despois a biblioteca — cambiar, '
+      'sincronización, importar, paperilleiro — e a Configuración.';
+  @override
+  String get tourNotePhoneBody =>
+      'A nota na pantalla. As notas que abriches seguen abertas: o número '
+      'da súa barra abre a lista.';
   @override
   String welcomePageOf(int page, int of) => '$page de $of';
 
@@ -5008,6 +5081,22 @@ final class GalicianStrings extends Strings {
   String get navigationScopeDevice => 'Só neste dispositivo';
 
   @override
+  String get tabMore => 'Máis';
+  @override
+  String get navigationPhoneBar => 'Barra do teléfono';
+  @override
+  String get navigationPhoneBarHint =>
+      'Ata catro lugares quedan na barra; os demais están en «Máis».';
+  @override
+  String backToPlace(String place) => 'volver a $place';
+  @override
+  String get morePlaces => 'Lugares';
+  @override
+  String get moreImportConvert => 'Importar e converter';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 conflito' : '$count conflitos';
+  @override
   String get navigationAlwaysShown => 'Sempre visible';
   @override
   String get featuresTitle => 'Funcións';
@@ -5651,11 +5740,6 @@ final class GalicianStrings extends Strings {
   String studyStatsStreak(int days) => 'Serie en días: $days';
   @override
   String get studyStatsToday => 'Hoxe';
-  @override
-  String get studyOfferBody =>
-      'Estudo mostra os teus mazos. Amosalo na navegación?';
-  @override
-  String get studyOfferAction => 'Amosar';
   @override
   String get settingsNewCardsPerDay => 'Tarxetas novas ao día';
   @override
@@ -6542,16 +6626,12 @@ final class GalicianStrings extends Strings {
   String get shelfCatalogs => 'Catálogos';
   @override
   String get featureOffCatalogs =>
-      'Sen catálogos: a Andel só garda os libros da propia biblioteca.';
+      'Sen catálogos: só os libros da propia biblioteca.';
   @override
   String get shelfAddCatalog => 'Engadir catálogo';
   @override
   String get shelfNoCatalogs =>
       'Aínda non hai catálogos. Engade un para explorar os seus libros.';
-  @override
-  String get shelfOfferBody =>
-      'A Andel reúne os teus catálogos e os teus libros. Mostrala na '
-      'navegación?';
   @override
   String get catalogEdit => 'Editar';
   @override
@@ -6643,7 +6723,7 @@ final class GalicianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Descargar na biblioteca';
   @override
-  String get tabShelf => 'Andel';
+  String get tabShelf => 'Libros';
   @override
   String get shelfInLibrary => 'Na biblioteca';
   @override

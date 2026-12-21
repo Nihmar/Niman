@@ -19,6 +19,51 @@ void main() {
     expect(commands.toSet().length, commands.length);
   });
 
+  test('Ctrl+1..8 select the destinations in order, Ctrl+, Settings', () {
+    const order = [
+      AppCommand.tabHome,
+      AppCommand.tabFiles,
+      AppCommand.tabTodo,
+      AppCommand.tabJournal,
+      AppCommand.tabShelf,
+      AppCommand.tabStudy,
+      AppCommand.tabSearch,
+      AppCommand.tabQuickNote,
+    ];
+    const digits = [
+      LogicalKeyboardKey.digit1,
+      LogicalKeyboardKey.digit2,
+      LogicalKeyboardKey.digit3,
+      LogicalKeyboardKey.digit4,
+      LogicalKeyboardKey.digit5,
+      LogicalKeyboardKey.digit6,
+      LogicalKeyboardKey.digit7,
+      LogicalKeyboardKey.digit8,
+    ];
+    for (var i = 0; i < order.length; i++) {
+      expect(
+        KeyMap.sameKeys(
+          KeyMap.defaults.bindingOf(order[i])!,
+          SingleActivator(digits[i], control: true),
+        ),
+        isTrue,
+        reason: order[i].name,
+      );
+    }
+    expect(
+      KeyMap.sameKeys(
+        KeyMap.defaults.bindingOf(AppCommand.tabSettings)!,
+        const SingleActivator(LogicalKeyboardKey.comma, control: true),
+      ),
+      isTrue,
+    );
+    // A Mac swaps Ctrl for ⌘, which is its Settings key.
+    final settings = nimanAppShortcuts.singleWhere(
+      (s) => s.command == AppCommand.tabSettings,
+    );
+    expect(settings.apple, isNull);
+  });
+
   test('the palette and Go to note have their keys', () {
     final bound = nimanAppShortcuts.map((s) => s.command).toSet();
     expect(bound, containsAll([AppCommand.openPalette, AppCommand.goToNote]));
@@ -247,6 +292,47 @@ void main() {
       ),
     });
     expect(zoomKeys(), {'Z', '-', 'Numpad Subtract'});
+  });
+
+  // F9 is the sidebar's key, and works in an editor, which Ctrl+B
+  // does not (it is bold there). The old key still answers where the editor
+  // does not take it, and gives way to anything the user chose.
+  test('the sidebar ships F9, and Ctrl+B as a second key that gives way', () {
+    addTearDown(() => AppKeyMap.current.value = KeyMap.defaults);
+    expect(
+      KeyMap.defaults.bindingOf(AppCommand.toggleSidebar),
+      const SingleActivator(LogicalKeyboardKey.f9),
+    );
+    var toggled = 0;
+    var created = 0;
+    Map<ShortcutActivator, VoidCallback> bindings() => appShortcutBindings({
+      AppCommand.toggleSidebar: () => toggled++,
+      AppCommand.newNote: () => created++,
+    });
+    const ctrlB = SingleActivator(LogicalKeyboardKey.keyB, control: true);
+    const f9 = SingleActivator(LogicalKeyboardKey.f9);
+    bindings()[ctrlB]!();
+    bindings()[f9]!();
+    expect(toggled, 2);
+
+    // A key the user gave another command is theirs.
+    AppKeyMap.current.value = KeyMap.defaults.withBinding(
+      AppCommand.newNote,
+      ctrlB,
+    );
+    bindings()[ctrlB]!();
+    expect(created, 1);
+    expect(toggled, 2);
+    bindings()[f9]!();
+    expect(toggled, 3);
+
+    // A key the user chose for the sidebar replaces both.
+    AppKeyMap.current.value = KeyMap.defaults.withBinding(
+      AppCommand.toggleSidebar,
+      const SingleActivator(LogicalKeyboardKey.f8),
+    );
+    expect(bindings().containsKey(ctrlB), isFalse);
+    expect(bindings().containsKey(f9), isFalse);
   });
 
   group('on a Mac or an iPad', () {

@@ -1,18 +1,29 @@
-/// The wide shell's body (issue #100 moved it out of the shell): the
-/// tree's island, the panes' and the dock's, the dividers over the gaps
-/// between them, and the dock laid over the note where it has no room. A
-/// reader's panel is an island in the dock's place while it shows beside
-/// the text.
+/// The wide shell's body (issue #100 moved it out of the shell): the left
+/// island with the column of the place on screen, the panes' and the dock's,
+/// the dividers over the gaps between them, and the dock laid over the note
+/// where it has no room. A reader's panel is an island in the dock's place
+/// while it shows beside the text.
+///
+/// What the shell builds once — the columns, the panes, the dock — is built
+/// outside the layer that listens to the place, and that layer only decides
+/// which of them shows and how wide: moving to another place builds the
+/// layer again and not them.
 library;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/ui/column_header.dart';
 import 'package:niman/src/ui/dock/dock_handle_reach.dart';
 import 'package:niman/src/ui/dock/dock_overlay.dart';
 import 'package:niman/src/ui/dock/dock_toggles.dart';
 import 'package:niman/src/ui/format_panel_presence.dart';
+import 'package:niman/src/ui/hidden_slot.dart';
+import 'package:niman/src/ui/indexing_notice.dart';
 import 'package:niman/src/ui/island.dart';
+import 'package:niman/src/ui/kept_builds.dart';
 import 'package:niman/src/ui/note_tab_bar.dart';
+import 'package:niman/src/ui/place_column.dart';
+import 'package:niman/src/ui/place_column_slot.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/reader_contents/reader_column.dart';
 import 'package:niman/src/ui/reader_contents/reader_column_panel.dart';
@@ -20,15 +31,15 @@ import 'package:niman/src/ui/resize_divider.dart';
 import 'package:niman/src/ui/shell_dock.dart';
 import 'package:niman/src/ui/shell_editor_settings.dart';
 import 'package:niman/src/ui/shell_files_pane.dart';
-import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/shell_navigation_state.dart';
 import 'package:niman/src/ui/shell_study.dart';
 import 'package:niman/src/ui/shell_tab_rows.dart';
 import 'package:niman/src/ui/soft_keyboard_watch.dart';
+import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/sync/sync_status.dart';
 import 'package:niman/src/ui/tour/tour_steps.dart';
 import 'package:niman/src/ui/tour/tour_targets.dart';
-import 'package:niman/src/ui/tree_header.dart';
+import 'package:niman/src/ui/tree_column.dart';
 import 'package:niman/src/ui/tree_overlay.dart';
 import 'package:niman/src/ui/tree_shape.dart';
 
@@ -46,19 +57,18 @@ final class ShellWideBody {
     required this.tree,
     required this.dockWidth,
     required this.customTitleBar,
-    required this.libraryName,
-    required this.treeFolder,
-    required this.onSwitchLibrary,
-    required this.treeFooter,
+    required this.treeTools,
     required this.nav,
-    required this.sidebarShowsSearch,
-    required this.sidebarShowsStudy,
+    required this.column,
     required this.searchSlot,
     required this.study,
+    required this.placeColumn,
     required this.panes,
     required this.zenPanes,
     required this.treeDivider,
     required this.dockDivider,
+    required this.layout,
+    required this.inputs,
   });
 
   /// The right dock and its overlay (#175).
@@ -86,34 +96,37 @@ final class ShellWideBody {
   /// Whether the window has a title bar of the app's own.
   final bool Function() customTitleBar;
 
-  /// The library's name, over the tree without a title bar (#1134).
-  final String Function() libraryName;
+  /// The notes column's tools, at the right of its header: the list/grid
+  /// pair and the sort control.
+  final Widget Function() treeTools;
 
-  /// The folder the tree is on.
-  final String Function() treeFolder;
-
-  /// The tree header's switch of library.
-  final VoidCallback onSwitchLibrary;
-
-  /// The tree's controls at the base of its column (T-PP-22).
-  final Widget Function(LibrarySession controller) treeFooter;
-
-  /// The tabs visited: the search and the decks are built on their first.
+  /// The places visited, and the place on screen, which the layer around
+  /// the islands listens to: a column is built on its place's first visit.
   final ShellNavigationState nav;
 
-  /// Whether the tree's island shows the search in place of the tree
-  /// (#712).
-  final bool Function() sidebarShowsSearch;
+  /// The column of the place on screen, null for a place without one.
+  final PlaceColumn? Function() column;
 
-  /// Whether the tree's island shows the Study tree in place of the tree
-  /// (#533).
-  final bool Function() sidebarShowsStudy;
-
-  /// The search, as the tree's island holds it.
-  final Widget Function(LibrarySession controller) searchSlot;
+  /// The search column, as the left island holds it, under a header
+  /// `headerHeight` tall.
+  final Widget Function(
+    LibrarySession controller, {
+    required double headerHeight,
+  })
+  searchSlot;
 
   /// The decks and the Study tree.
   final ShellStudy Function() study;
+
+  /// The column of a place with a page of its own (Todo, the Journal, the
+  /// Books), under a header `headerHeight` tall; `onPicked` hears a row
+  /// pressed.
+  final Widget Function(
+    PlaceColumn column, {
+    required double headerHeight,
+    required VoidCallback onPicked,
+  })
+  placeColumn;
 
   /// The panes of the wide layout (#23).
   final Widget Function(LibrarySession controller) panes;
@@ -127,10 +140,21 @@ final class ShellWideBody {
   /// The draggable panes/dock divider (#297).
   final Widget Function({required bool touch}) dockDivider;
 
+  /// Told when the column shows or hides, which the layer around the islands
+  /// follows without the shell building again.
+  final Listenable layout;
+
+  /// What the column of a place is drawn from, besides what it listens to:
+  /// while it is equal to what it was, the column is the instance made
+  /// before.
+  final Object Function(PlaceColumn column) inputs;
+
+  final KeptBuilds _kept = KeptBuilds();
+
   /// The wide body, to measure the note row against.
   final GlobalKey _wideBodyKey = GlobalKey(debugLabel: 'wide body');
 
-  /// The tree's island, which moves between its place beside the panes and
+  /// The left island, which moves between its place beside the panes and
   /// its place over them (#1266) with its state: the tree's scroll, the
   /// search's query and results.
   final GlobalKey _treeIslandKey = GlobalKey(debugLabel: 'tree island');
@@ -138,7 +162,7 @@ final class ShellWideBody {
   /// The wide-layout body: the tree pane and the split detail pane, in
   /// [context], the shell's.
   ///
-  /// The tree keeps its own controls at the base (T-PP-22), and an open
+  /// The tree's column has a header with its tools, and an open
   /// note gets a header inside the detail pane carrying its name and the
   /// note controls the window app bar used to hold. Hiding the tree (the
   /// title bar's toggle) gives its width to the detail pane.
@@ -175,6 +199,9 @@ final class ShellWideBody {
   /// Whether a note is being written in (#1266): the keyboard up with the
   /// focus in the panes. A tablet's tree steps aside for it.
   bool get writing => _writing.value;
+
+  /// Told when [writing] changes.
+  Listenable get writingChanges => _writing;
   final ValueNotifier<bool> _writing = ValueNotifier(false);
   bool _keyboardUp = false;
   bool _panesFocused = false;
@@ -184,62 +211,85 @@ final class ShellWideBody {
   Widget _body(BuildContext context, LibrarySession controller) {
     final zen = inZen();
     final touch = thumbDense(Theme.of(context));
-    final tree = this.tree();
     dock.settle();
+    final headerHeight = NoteTabBar.rowHeight(touch: touch);
+    // What stays across a change of place, made here once: the shell does
+    // not build again for one, so these are the same instances after it.
+    final columns = _columns(context, controller, headerHeight);
+    final panesBody = zen ? zenPanes(controller) : panes(controller);
+    final dockBody = zen || !dock.wouldShow ? null : dock.build(context);
     // A stack always, the overlay or not: the islands below keep their
     // place in the tree, and so their editors their state.
-    return Stack(
-      key: _wideBodyKey,
-      fit: StackFit.expand,
-      children: [
-        _wideIslands(context, controller, zen: zen, touch: touch, tree: tree),
-        // A tablet without the room for the tree beside the note lays it
-        // over the panes, from the rail's edge (#1266).
-        if (tree.shape == TreeShape.over && !zen)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              Island.gap,
-              0,
-              Island.gap,
-              Island.gap,
+    return ListenableBuilder(
+      listenable: Listenable.merge([nav.tabListenable, layout]),
+      builder: (context, _) {
+        final tree = this.tree();
+        return Stack(
+          key: _wideBodyKey,
+          fit: StackFit.expand,
+          children: [
+            _wideIslands(
+              context,
+              zen: zen,
+              touch: touch,
+              tree: tree,
+              columns: columns,
+              panesBody: panesBody,
+              dockBody: dockBody,
             ),
-            child: TreeOverlay(
-              open: tree.shown,
-              width: settings().treeWidth,
-              onDismiss: tree.close,
-              island: _treeIsland(context, controller),
-            ),
-          ),
-        // A window without room for the dock beside the note lays it over
-        // the note instead, under the title bar and the rail — and under
-        // the note's row, whose button stays in reach to shut it again.
-        if (dock.overlayShown && !zen)
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            top: dock.toggles.rowBottom(
-              within: _wideBodyKey.currentContext?.findRenderObject(),
-            ),
-            child: DockOverlay(
-              width: settings().dockWidth,
-              onDismiss: dock.closeOverlay,
-              dock: dock.build(context, overlay: true),
-            ),
-          ),
-      ],
+            // A tablet without the room for the tree beside the note lays it
+            // over the panes, from the rail's edge (#1266).
+            if (tree.shape == TreeShape.over && !zen)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  Island.gap,
+                  0,
+                  Island.gap,
+                  Island.gap,
+                ),
+                child: TreeOverlay(
+                  open: tree.shown,
+                  width: settings().treeWidth,
+                  onDismiss: tree.close,
+                  island: _treeIsland(columns),
+                ),
+              ),
+            // A window without room for the dock beside the note lays it
+            // over the note instead, under the title bar and the rail — and
+            // under the note's row, whose button stays in reach to shut it
+            // again.
+            if (dock.overlayShown && !zen)
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                top: dock.toggles.rowBottom(
+                  within: _wideBodyKey.currentContext?.findRenderObject(),
+                ),
+                child: DockOverlay(
+                  width: settings().dockWidth,
+                  onDismiss: dock.closeOverlay,
+                  dock: dock.build(context, overlay: true),
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 
   /// The wide body's islands and the dividers over their gaps.
   Widget _wideIslands(
-    BuildContext context,
-    LibrarySession controller, {
+    BuildContext context, {
     required bool zen,
     required bool touch,
     required ({TreeShape shape, bool shown, VoidCallback close}) tree,
+    required Map<PlaceColumn, Widget> columns,
+    required Widget panesBody,
+    required Widget? dockBody,
   }) {
-    final beside = tree.shape == TreeShape.beside && tree.shown;
+    final docked = tree.shape == TreeShape.beside;
+    final beside = docked && tree.shown;
     return Padding(
       padding: EdgeInsets.fromLTRB(
         zen ? 0 : Island.gap,
@@ -255,12 +305,15 @@ final class ShellWideBody {
         children: [
           _wideRow(
             context,
-            controller,
             zen: zen,
+            treeDocked: docked,
             treeBeside: beside,
             dockHandleReach: dock.shown && !zen && touch
                 ? ResizeDivider.touchOverhang
                 : 0,
+            columns: columns,
+            panesBody: panesBody,
+            dockBody: dockBody,
           ),
           if (beside && !zen)
             Positioned(
@@ -283,71 +336,116 @@ final class ShellWideBody {
     );
   }
 
-  /// The tree's island: the tree, or the sidebar view in its place
-  /// (#712). Keyed, so it keeps its state where it moves (#1266).
-  Widget _treeIsland(BuildContext context, LibrarySession controller) {
-    final showsSearch = sidebarShowsSearch();
-    final showsStudy = sidebarShowsStudy();
-    final headerHeight = NoteTabBar.rowHeight(
-      touch: thumbDense(Theme.of(context)),
-    );
+  /// The columns built so far, one per kind of place: the notes' always, the
+  /// others on the first visit of a place that has one (the search is not
+  /// opened for a library no one searched in).
+  Map<PlaceColumn, Widget> _columns(
+    BuildContext context,
+    LibrarySession controller,
+    double headerHeight,
+  ) {
+    final built = [
+      for (final column in PlaceColumn.values)
+        if (column == PlaceColumn.notes ||
+            nav.visited.any((tab) => placeColumnOf(tab) == column))
+          column,
+    ];
+    _kept.retain(built.toSet());
+    return {
+      for (final column in built)
+        column: column == PlaceColumn.notes
+            ? _notesColumn(controller, headerHeight)
+            : _kept.keep(column, (
+                controller,
+                headerHeight,
+                inputs(column),
+              ), () => _placeColumn(context, column, controller, headerHeight)),
+    };
+  }
+
+  Widget _placeColumn(
+    BuildContext context,
+    PlaceColumn column,
+    LibrarySession controller,
+    double headerHeight,
+  ) => switch (column) {
+    PlaceColumn.search => searchSlot(controller, headerHeight: headerHeight),
+    PlaceColumn.study => Builder(builder: (context) => study().view(context)),
+    PlaceColumn.todo || PlaceColumn.journal || PlaceColumn.books => placeColumn(
+      column,
+      headerHeight: headerHeight,
+      onPicked: _closeOver,
+    ),
+    PlaceColumn.notes => throw ArgumentError.value(column, 'column'),
+  };
+
+  /// A row picked in a column that lies over the panes closes it.
+  void _closeOver() {
+    final tree = this.tree();
+    if (tree.shape == TreeShape.over) tree.close();
+  }
+
+  /// The notes' column: its header with the view and the sort, the tree or
+  /// the grid, and the lines at its foot.
+  Widget _notesColumn(LibrarySession controller, double headerHeight) =>
+      _kept.keep(
+        PlaceColumn.notes,
+        // The sync is read once, for the strip at the foot: a library whose
+        // sync is wired after the column was made still gets it.
+        (
+          controller,
+          headerHeight,
+          inputs(PlaceColumn.notes),
+          files.treeActive(),
+          controller.sync,
+        ),
+        () => TreeColumn(
+          selection: files.selecting,
+          headerHeight: headerHeight,
+          header: ColumnHeader(
+            name: 'tree',
+            title: AppStrings.tabFiles,
+            height: headerHeight,
+            tools: treeTools(),
+          ),
+          pane: files.pane(controller),
+          foot: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              IndexingFooterLine(controller: controller),
+              if (controller.sync case final sync?)
+                SyncProgressStrip(sync: sync),
+            ],
+          ),
+        ),
+      );
+
+  /// The left island: the column of the place on screen, the others kept
+  /// mounted behind it. Keyed, so it keeps its state where it moves (#1266).
+  Widget _treeIsland(Map<PlaceColumn, Widget> columns) {
+    final shown = column();
     return KeyedSubtree(
       key: _treeIslandKey,
-      child: Island(
-        key: const Key('tree-island'),
-        // Both stay mounted across a sidebar switch (#712): the
-        // search keeps its query and results, and the tree its
-        // expansion and scroll, as they did when each had a slot
-        // of its own. The search keeps its layout too — it is the
-        // one whose show-layout costs frames (T-TS-10).
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Offstage(
-              offstage: showsSearch || showsStudy,
-              child: Column(
-                children: [
-                  // Without a title bar of the app's own, nothing
-                  // else says which library this is (#1134).
-                  if (!customTitleBar()) ...[
-                    files.selecting.overHeader(
-                      TreeHeader(
-                        library: libraryName(),
-                        folder: treeFolder(),
-                        height: headerHeight,
-                        onSwitchLibrary: onSwitchLibrary,
-                      ),
-                      height: headerHeight,
-                    ),
-                    const Divider(height: 1),
-                  ],
-                  Expanded(child: files.build(context, controller)),
-                  if (controller.sync case final sync?)
-                    SyncProgressStrip(sync: sync),
-                  // The selection's bar covers the footer (#1549), carrying
-                  // the count too where no header does.
-                  files.selecting.overFooter(
-                    treeFooter(controller),
-                    withCount: customTitleBar(),
-                  ),
-                ],
-              ),
-            ),
-            // Built on the first visit, as its slot was: the
-            // search source (a background connection) is not
-            // opened for a library no one searched in.
-            if (nav.visited.contains(ShellTab.search))
-              Visibility(
-                visible: showsSearch,
-                maintainState: true,
-                maintainAnimation: true,
-                maintainSize: true,
-                child: searchSlot(controller),
-              ),
-            // The decks (#533): built on the first visit too.
-            if (nav.visited.contains(ShellTab.study))
-              Offstage(offstage: !showsStudy, child: study().view(context)),
-          ],
+      child: TourTarget(
+        id: TourTargets.column,
+        child: Island(
+          key: const Key('tree-island'),
+          // Every column stays mounted across a change of place (#712): the
+          // search keeps its query and results, and the tree its expansion
+          // and scroll. The search keeps its layout too — it is the one
+          // whose show-layout costs frames (T-TS-10).
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              for (final MapEntry(key: column, value: body) in columns.entries)
+                PlaceColumnSlot(
+                  key: ValueKey(column),
+                  shown: column == shown,
+                  retainLayout: column == PlaceColumn.search,
+                  child: body,
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -356,22 +454,35 @@ final class ShellWideBody {
   /// The wide body's row: the islands, [Island.gap] apart, the gaps where
   /// the dividers lie.
   Widget _wideRow(
-    BuildContext context,
-    LibrarySession controller, {
+    BuildContext context, {
     required bool zen,
+    required bool treeDocked,
     required bool treeBeside,
     required double dockHandleReach,
+    required Map<PlaceColumn, Widget> columns,
+    required Widget panesBody,
+    required Widget? dockBody,
   }) {
     // The reader's panel standing in the dock's place, when there is one.
     final held = zen ? null : dock.column.held;
     return Row(
       children: [
-        if (treeBeside && !zen) ...[
+        // The docked island stays mounted while it is hidden — the column
+        // hidden, or a place without one: its scroll, its open folders and
+        // the search's query are there when it comes back, and nothing else
+        // moves but the width it gives up.
+        if (treeDocked && !zen) ...[
           SizedBox(
-            width: settings().treeWidth,
-            child: _treeIsland(context, controller),
+            width: treeBeside ? settings().treeWidth : 0,
+            child: TickerMode(
+              enabled: treeBeside,
+              child: HiddenSlot(
+                hidden: !treeBeside,
+                child: _treeIsland(columns),
+              ),
+            ),
           ),
-          const SizedBox(width: ResizeDivider.width),
+          SizedBox(width: treeBeside ? ResizeDivider.width : 0),
         ],
         Expanded(
           // Keyed: the tree and the dock come and go on either side of
@@ -423,9 +534,7 @@ final class ShellWideBody {
                         ),
                         const Divider(height: 1),
                       ],
-                      Expanded(
-                        child: zen ? zenPanes(controller) : panes(controller),
-                      ),
+                      Expanded(child: panesBody),
                     ],
                   ),
                 ),
@@ -433,16 +542,13 @@ final class ShellWideBody {
             ),
           ),
         ),
-        if (dock.shown && !zen) ...[
+        if (dock.shown && !zen && dockBody != null) ...[
           const SizedBox(width: ResizeDivider.width),
           TourTarget(
             id: TourTargets.dock,
             child: SizedBox(
               width: dockWidth(),
-              child: Island(
-                key: const Key('dock-island'),
-                child: dock.build(context),
-              ),
+              child: Island(key: const Key('dock-island'), child: dockBody),
             ),
           ),
         ] else if (held != null) ...[

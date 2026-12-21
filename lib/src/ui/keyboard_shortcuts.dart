@@ -33,9 +33,10 @@ import 'package:niman/src/ui/strings.dart';
 /// own — they apply while an editor has the focus — and the shipped app
 /// commands keep off them (#370): the two formatting keys that had landed
 /// on *Open file* and *Toggle side panel* moved. `Ctrl+B` is the one the
-/// editor has always shared with the shell, bold inside it and the side
-/// panel outside; what the warning does is say so instead of leaving it
-/// to be discovered.
+/// editor shared with the shell, bold inside it and the side panel outside:
+/// the side panel ships `F9` now, which works in the editor too, and keeps
+/// `Ctrl+B` only where the editor does not take it. The warning says
+/// so for a key a user chooses, instead of leaving it to be discovered.
 ///
 /// The cursor's own keys (#1404) are not among them: they are settled
 /// against the commands and the formatting keys as a group of their own,

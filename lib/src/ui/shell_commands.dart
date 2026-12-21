@@ -21,6 +21,7 @@ import 'package:niman/src/ui/ocr/ocr_file_actions.dart';
 import 'package:niman/src/ui/outside_files.dart';
 import 'package:niman/src/ui/palette/command_features.dart';
 import 'package:niman/src/ui/palette/command_needs.dart';
+import 'package:niman/src/ui/palette/palette_filter.dart';
 import 'package:niman/src/ui/shelf/add_catalog_flow.dart';
 import 'package:niman/src/ui/shell_annotation_flow.dart';
 import 'package:niman/src/ui/shell_compare_tab.dart';
@@ -82,6 +83,7 @@ final class ShellCommands {
     required this.rows,
     required this.windows,
     required this.dock,
+    required this.sidebarToggle,
     required this.compare,
     required this.reviewTab,
     required this.palette,
@@ -166,6 +168,9 @@ final class ShellCommands {
 
   /// The right dock.
   final ShellDock dock;
+
+  /// What shows or hides the left column, or null where the place has none.
+  final VoidCallback? Function() sidebarToggle;
 
   /// A version beside the note.
   final ShellCompareTab compare;
@@ -291,9 +296,9 @@ final class ShellCommands {
   Map<AppCommand, VoidCallback> _all() {
     final note = shown.path;
     return {
-      AppCommand.openPalette: () => unawaited(palette().open(context())),
-      AppCommand.goToNote: () =>
-          unawaited(palette().open(context(), notesOnly: true)),
+      AppCommand.openPalette: () =>
+          unawaited(palette().open(context(), filter: PaletteFilter.commands)),
+      AppCommand.goToNote: () => unawaited(palette().open(context())),
       AppCommand.newNote: () => unawaited(createFlow.createNote(context())),
       AppCommand.captureWebPage: () =>
           unawaited(captureFlow.capture(context())),
@@ -327,7 +332,7 @@ final class ShellCommands {
           unawaited(journalFlow.openPrevious(context(), shown.journalDay!)),
       AppCommand.journalNext: () =>
           unawaited(journalFlow.openNext(context(), shown.journalDay!)),
-      AppCommand.journalCalendar: () => journalUi().showCalendar(context()),
+      AppCommand.journalCalendar: () => journalUi().showCalendar(),
       AppCommand.zenMode: _toggleZen,
       // Not among what Zen leaves out: in Zen the status row and its
       // switch are hidden, and this is the way to it (#70).
@@ -396,7 +401,7 @@ final class ShellCommands {
           unawaited(noteActions.openCheatsheet()),
       AppCommand.welcomeTour: () => unawaited(resumeTour(context(), ref)),
       AppCommand.welcomeDeck: () => unawaited(showWelcomeDeck(context())),
-      AppCommand.toggleSidebar: selection.toggleSidebar,
+      AppCommand.toggleSidebar: () => sidebarToggle()?.call(),
       // The tabs are the wide layout's (#23); a phone has one note.
       AppCommand.closeTab: _closeShownTab,
       AppCommand.reopenClosedTab: () => unawaited(workspace.reopenClosed()),
@@ -416,6 +421,7 @@ final class ShellCommands {
       AppCommand.tabHome: () => tabs.destinationSelected(ShellTab.home),
       AppCommand.tabStudy: () => tabs.destinationSelected(ShellTab.study),
       AppCommand.tabShelf: () => tabs.destinationSelected(ShellTab.shelf),
+      AppCommand.tabJournal: () => tabs.destinationSelected(ShellTab.journal),
       AppCommand.addCatalog: () =>
           unawaited(addCatalogFlow(context(), controller)),
       AppCommand.togglePreview: shown.togglePreview,
@@ -492,8 +498,8 @@ final class ShellCommands {
       reviewTab.close();
     } else if (compare.shownIn(pane)) {
       compare.close();
-    } else if (tabs.contentTabShows && pane == tabs.contentPaneShown) {
-      tabs.closeContentTab();
+    } else if (tabs.pageIn(pane) != null) {
+      tabs.closePageIn(pane);
     } else {
       workspace.closeActive();
     }

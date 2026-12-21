@@ -1,5 +1,5 @@
 // #849, item 7: the wide shell's chrome was drawn for a mouse -- a rail of
-// 38 px buttons, a 38 px tab row, a 44 px footer, an 8 px divider -- and
+// 76 by 48 items, a 38 px tab row and header, an 8 px divider -- and
 // an Android tablet shows it to a thumb. On the touch density (the
 // platform's own, the one the tree's rows and menus already follow) every
 // one of those targets is at least Material's 48 px; with a mouse's
@@ -58,23 +58,25 @@ void main() {
     return tester.getSize(find.byKey(Key(key)));
   }
 
-  /// The railed buttons, the tab row's, the footer's.
+  /// The railed buttons, the tab row's, the header's.
   const targets = [
     'rail-home',
     'rail-files',
-    'rail-search',
+    'rail-todo',
     'rail-library',
+    'rail-new',
+    'rail-trash',
     'rail-settings',
     'note-tab-0',
     'note-tab-close-0',
     'tab-new',
     'tab-list',
+    // The palette's box, at the row's end (the magnifier in a row this narrow).
+    'search-box',
     // The panes' own row heads with the sidebar's toggle and ends with
     // the dock's (#1134).
     'tabs-toggle-sidebar',
     'dock-toggle',
-    'new-item-menu',
-    'open-trash',
     'toggle-sort',
     'view-list-toggle',
     'view-grid-toggle',
@@ -103,7 +105,7 @@ void main() {
       greaterThanOrEqualTo(kMinInteractiveDimension),
     );
     expect(
-      sizeOf(tester, 'tree-footer').height,
+      sizeOf(tester, 'tree-header').height,
       greaterThanOrEqualTo(kMinInteractiveDimension),
     );
     expect(
@@ -146,43 +148,49 @@ void main() {
     expect(tester.getRect(noteTree()).width, closeTo(before + 40, 0.5));
   }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
-  testWidgets('the footer keeps its buttons in the narrowest tree', (
+  testWidgets('the header keeps its tools in the narrowest tree', (
     tester,
   ) async {
     await controller.setTreeWidth(200);
     await pumpTablet(tester);
     expect(tester.takeException(), isNull);
-    final footer = tester.getRect(find.byKey(const Key('tree-footer')));
-    expect(footer.width, closeTo(200, 1));
-    // The row scrolls from its end: the sort button, last, is in view.
+    final header = tester.getRect(find.byKey(const Key('tree-header')));
+    expect(header.width, closeTo(200, 1));
+    // The pair and the sort button stay in view, the name giving way.
     final sort = tester.getRect(find.byKey(const Key('toggle-sort')));
-    expect(sort.right, lessThanOrEqualTo(footer.right));
+    expect(sort.right, lessThanOrEqualTo(header.right));
     expect(sort.width, greaterThanOrEqualTo(kMinInteractiveDimension));
+    final view = tester.getRect(find.byKey(const Key('view-grid-toggle')));
+    expect(view.right, lessThanOrEqualTo(sort.left));
   }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
   testWidgets('with a mouse the chrome is as it was drawn', (tester) async {
     await pumpTablet(tester);
     const pointer = {
-      'rail-home': Size(38, 38),
-      'rail-files': Size(38, 38),
-      'rail-search': Size(38, 38),
-      'rail-library': Size(38, 38),
-      'rail-settings': Size(38, 38),
+      'rail-home': Size(76, 48),
+      'rail-files': Size(76, 48),
+      'rail-todo': Size(76, 48),
+      'rail-library': Size(76, 48),
+      'rail-new': Size(76, 48),
+      'rail-trash': Size(76, 48),
+      'rail-settings': Size(76, 48),
       'tab-new': Size(34, 32),
       'tab-list': Size(34, 32),
     };
     for (final MapEntry(:key, value: size) in pointer.entries) {
       expect(sizeOf(tester, key), size, reason: key);
     }
-    expect(sizeOf(tester, 'shell-rail').width, 42);
+    expect(sizeOf(tester, 'shell-rail').width, 80);
     expect(sizeOf(tester, 'pane-tab-row').height, 38);
     expect(sizeOf(tester, 'note-tab-0').height, 30);
     expect(sizeOf(tester, 'note-tab-close-0'), const Size(20, 20));
-    expect(sizeOf(tester, 'tree-footer').height, 44);
+    expect(sizeOf(tester, 'tree-header').height, 38);
+    expect(sizeOf(tester, 'view-list-toggle'), const Size(28, 26));
     await pinHome(tester);
     expect(sizeOf(tester, 'content-tab-home').height, 30);
     expect(sizeOf(tester, 'content-tab-close-home'), const Size(20, 20));
-    expect(sizeOf(tester, 'view-list-toggle'), const Size(28, 26));
+    await tester.tap(find.byKey(const Key('rail-files')));
+    await settle(tester);
     expect(
       tester.getSize(find.byKey(const Key('tree-divider'))).width,
       ResizeDivider.grabWidth,

@@ -1127,6 +1127,9 @@ final class AppStrings {
   // The "N open" / "N done" count (T-TDM-03).
   static String get todoEmptyOpen => _s.todoEmptyOpen;
   static String get todoEmptyFiltered => _s.todoEmptyFiltered;
+  static String get todoColumnProjects => _s.todoColumnProjects;
+  static String get todoColumnContexts => _s.todoColumnContexts;
+  static String get todoColumnTags => _s.todoColumnTags;
   static String get todoTitle => _s.todoTitle;
   static String get todoAddTooltip => _s.todoAddTooltip;
 
@@ -1273,6 +1276,16 @@ final class AppStrings {
   static String get tabSettings => _s.tabSettings;
   static String get quickNoteTitle => _s.quickNoteTitle;
   static String get treeEmpty => _s.treeEmpty;
+  static String get railHidePlace => _s.railHidePlace;
+  static String get emptyLibraryTitle => _s.emptyLibraryTitle;
+  static String get emptyLibraryBody => _s.emptyLibraryBody;
+  static String get emptyLibraryWrite => _s.emptyLibraryWrite;
+  static String get emptyLibraryWriteHint => _s.emptyLibraryWriteHint;
+  static String get emptyLibraryImportFolderHint =>
+      _s.emptyLibraryImportFolderHint;
+  static String get emptyLibraryImportNotion => _s.emptyLibraryImportNotion;
+  static String get emptyLibraryImportNotionHint =>
+      _s.emptyLibraryImportNotionHint;
   static String get selectANote => _s.selectANote;
   static String get showListTooltip => _s.showListTooltip;
   static String get editRawTooltip => _s.editRawTooltip;
@@ -1558,6 +1571,8 @@ final class AppStrings {
   static String get journalFabToday => _s.journalFabToday;
   static String journalDueOn(String day) => _s.journalDueOn(day);
   static String get journalEvents => _s.journalEvents;
+  static String get journalDayEntry => _s.journalDayEntry;
+  static String get journalDayTasks => _s.journalDayTasks;
   static String journalWeek(int week) => _s.journalWeek(week);
   static String get commandsTitle => _s.commandsTitle;
   static String get commandsIntro => _s.commandsIntro;
@@ -1576,6 +1591,13 @@ final class AppStrings {
   static String get commandNeedZenRoom => _s.commandNeedZenRoom;
   static String get commandNeedPreview => _s.commandNeedPreview;
   static String get commandNeedTwoEditors => _s.commandNeedTwoEditors;
+  static String get searchBoxLabel => _s.searchBoxLabel;
+  static String get searchCloseTooltip => _s.searchCloseTooltip;
+  static String get paletteAll => _s.paletteAll;
+  static String get paletteShowAllBeside => _s.paletteShowAllBeside;
+  static String get paletteShowAll => _s.paletteShowAll;
+  static String paletteNewNote(String text) => _s.paletteNewNote(text);
+  static String get paletteFilterFooter => _s.paletteFilterFooter;
   static String get paletteHint => _s.paletteHint;
   static String get paletteNoResults => _s.paletteNoResults;
   static String get paletteCommands => _s.paletteCommands;
@@ -2194,7 +2216,6 @@ final class AppStrings {
   static String syncMassDeleteBody(int count, int total) =>
       _s.syncMassDeleteBody(count, total);
   static String get syncMassDeleteConfirm => _s.syncMassDeleteConfirm;
-  static String get syncTooltip => _s.syncTooltip;
   static String get syncStageConnecting => _s.syncStageConnecting;
   static String get syncStageComparing => _s.syncStageComparing;
   static String syncStageApplying(int done, int total) =>
@@ -2322,8 +2343,16 @@ final class AppStrings {
   static String get tourCheatsheetTitle => _s.tourCheatsheetTitle;
   static String get tourCheatsheetBody => _s.tourCheatsheetBody;
   static String get tourCheatsheetOpen => _s.tourCheatsheetOpen;
-  static String get tourTabsTitle => _s.tourTabsTitle;
-  static String get tourTabsBody => _s.tourTabsBody;
+  static String get tourLibraryTitle => _s.tourLibraryTitle;
+  static String get tourLibraryBody => _s.tourLibraryBody;
+  static String get tourPlacesBody => _s.tourPlacesBody;
+  static String get tourBarBody => _s.tourBarBody;
+  static String get tourColumnTitle => _s.tourColumnTitle;
+  static String get tourColumnBody => _s.tourColumnBody;
+  static String get tourSearchBody => _s.tourSearchBody;
+  static String get tourCreatePhoneBody => _s.tourCreatePhoneBody;
+  static String get tourMoreBody => _s.tourMoreBody;
+  static String get tourNotePhoneBody => _s.tourNotePhoneBody;
   static String get tourDockTitle => _s.tourDockTitle;
   static String get tourDockBody => _s.tourDockBody;
   static String welcomePageOf(int page, int of) => _s.welcomePageOf(page, of);
@@ -2488,6 +2517,13 @@ final class AppStrings {
   static String get navigationIntro => _s.navigationIntro;
   static String get navigationScopeLibrary => _s.navigationScopeLibrary;
   static String get navigationScopeDevice => _s.navigationScopeDevice;
+  static String get tabMore => _s.tabMore;
+  static String get navigationPhoneBar => _s.navigationPhoneBar;
+  static String get navigationPhoneBarHint => _s.navigationPhoneBarHint;
+  static String backToPlace(String place) => _s.backToPlace(place);
+  static String get morePlaces => _s.morePlaces;
+  static String get moreImportConvert => _s.moreImportConvert;
+  static String moreSyncConflicts(int count) => _s.moreSyncConflicts(count);
   static String get navigationAlwaysShown => _s.navigationAlwaysShown;
   static String get featuresTitle => _s.featuresTitle;
   static String get featureOffInFeatures => _s.featureOffInFeatures;
@@ -2749,8 +2785,6 @@ final class AppStrings {
       _s.studyStatsRetention(percent);
   static String studyStatsStreak(int days) => _s.studyStatsStreak(days);
   static String get studyStatsToday => _s.studyStatsToday;
-  static String get studyOfferBody => _s.studyOfferBody;
-  static String get studyOfferAction => _s.studyOfferAction;
   static String get settingsNewCardsPerDay => _s.settingsNewCardsPerDay;
   static String get settingsNewCardsPerDayHint => _s.settingsNewCardsPerDayHint;
   static String get settingsSuspendLeeches => _s.settingsSuspendLeeches;
@@ -3165,7 +3199,6 @@ final class AppStrings {
   static String get featureOffCatalogs => _s.featureOffCatalogs;
   static String get shelfAddCatalog => _s.shelfAddCatalog;
   static String get shelfNoCatalogs => _s.shelfNoCatalogs;
-  static String get shelfOfferBody => _s.shelfOfferBody;
   static String get catalogEdit => _s.catalogEdit;
   static String get catalogEditTitle => _s.catalogEditTitle;
   static String get catalogRemove => _s.catalogRemove;

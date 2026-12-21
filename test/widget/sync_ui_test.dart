@@ -1,9 +1,9 @@
 // WebDAV sync UI (mockups S1–S11): the settings screen with its test and
 // first sync, the status icon and panel, conflicts, and the shell and
 // settings entry points.
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show PlatformException;
+import 'package:flutter/services.dart'
+    show LogicalKeyboardKey, PlatformException;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
@@ -15,11 +15,13 @@ import 'package:niman/src/sync/sync_failure.dart';
 import 'package:niman/src/sync/sync_report.dart';
 import 'package:niman/src/sync/sync_service.dart';
 import 'package:niman/src/sync/webdav/webdav_probe.dart';
+import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/settings.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/sync/sync_conflict_screen.dart';
 import 'package:niman/src/ui/sync/sync_flow.dart';
+import 'package:niman/src/ui/sync/sync_labels.dart';
 import 'package:niman/src/ui/sync/sync_settings_screen.dart';
 import 'package:niman/src/ui/sync/sync_status.dart';
 
@@ -524,22 +526,31 @@ void main() {
       theme: pointer ? ThemeData(visualDensity: VisualDensity.compact) : null,
       home: Builder(
         builder: (context) => Scaffold(
+          // The ways in the app has (the rail's library menu, More's row)
+          // run these two: a sync, and the panel at the control's place.
           appBar: AppBar(
             actions: [
-              SyncStatusButton(
-                sync: sync,
-                onSync: () => runSyncFromUi(context, sync),
-                onOpenPanel: (anchor) => showSyncPanel(
-                  context,
-                  sync: sync,
-                  anchor: anchor,
-                  onSyncNow: () => runSyncFromUi(context, sync),
-                  onOpenSettings: () {},
-                  onResolve: (path) => Navigator.push(
-                    context,
-                    MaterialPageRoute<void>(
-                      builder: (_) =>
-                          SyncConflictScreen(sync: sync, path: path),
+              IconButton(
+                key: const Key('test-sync-now'),
+                icon: const Icon(Icons.sync),
+                onPressed: () => runSyncFromUi(context, sync),
+              ),
+              Builder(
+                builder: (button) => IconButton(
+                  key: const Key('test-sync-panel'),
+                  icon: const Icon(Icons.cloud_outlined),
+                  onPressed: () => showSyncPanel(
+                    button,
+                    sync: sync,
+                    anchor: menuAnchorOf(button),
+                    onSyncNow: () => runSyncFromUi(button, sync),
+                    onOpenSettings: () {},
+                    onResolve: (path) => Navigator.push(
+                      button,
+                      MaterialPageRoute<void>(
+                        builder: (_) =>
+                            SyncConflictScreen(sync: sync, path: path),
+                      ),
                     ),
                   ),
                 ),
@@ -550,19 +561,6 @@ void main() {
         ),
       ),
     );
-
-    testWidgets('hidden without a destination; a tap syncs', (tester) async {
-      await tester.pumpWidget(harness());
-      expect(find.byKey(const Key('sync-status-button')), findsNothing);
-
-      sync.status = SyncStatus(
-        destination: FakeSyncService.destination(lastSyncAtMs: 1),
-      );
-      await tester.pump();
-      await tester.tap(find.byKey(const Key('sync-status-button')));
-      await tester.pumpAndSettle();
-      expect(sync.calls, ['sync']);
-    });
 
     testWidgets('a running sync shows its progress', (tester) async {
       sync.status = SyncStatus(
@@ -577,18 +575,16 @@ void main() {
       expect(find.byKey(const Key('sync-progress-strip')), findsOneWidget);
       expect(find.text('Syncing · 12 of 38'), findsOneWidget);
 
-      // An automatic one only turns the icon.
+      // An automatic one has no strip.
       sync.status = sync.status.copyWith(background: true);
       await tester.pump();
       expect(find.byKey(const Key('sync-progress-strip')), findsNothing);
-      expect(find.byKey(const Key('sync-status-button')), findsOneWidget);
     });
 
-    /// Opens the panel with a long press, which always opens it (a tap
-    /// only does when there is something to look at). It animates in, and
-    /// the retry countdown keeps a timer, so no pumpAndSettle.
+    /// Opens the panel. It animates in, and the retry countdown keeps a
+    /// timer, so no pumpAndSettle.
     Future<void> openPanel(WidgetTester tester) async {
-      await tester.longPress(find.byKey(const Key('sync-status-button')));
+      await tester.tap(find.byKey(const Key('test-sync-panel')));
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
       expect(find.byKey(const Key('sync-panel')), findsOneWidget);
@@ -639,13 +635,7 @@ void main() {
         network: SyncNetwork.mobile,
       );
       await tester.pumpWidget(harness());
-      final icon = tester.widget<Icon>(
-        find.descendant(
-          of: find.byKey(const Key('sync-status-button')),
-          matching: find.byType(Icon),
-        ),
-      );
-      expect(icon.icon, Icons.cloud_queue);
+      expect(syncStatusIcon(sync.status), Icons.cloud_queue);
       await openPanel(tester);
       expect(find.text('Waiting for Wi-Fi'), findsOneWidget);
       expect(find.text('2 changes waiting'), findsOneWidget);
@@ -664,7 +654,7 @@ void main() {
         autoPaused: SyncPause.authentication,
       );
       await tester.pumpWidget(harness());
-      await tester.tap(find.byKey(const Key('sync-status-button')));
+      await tester.tap(find.byKey(const Key('test-sync-panel')));
       await tester.pumpAndSettle();
       expect(find.text('Automatic sync paused · 5 changes waiting'), findsOne);
       expect(
@@ -691,9 +681,9 @@ void main() {
         lastReport: report,
       );
       await tester.pumpWidget(harness());
-      await tester.tap(find.byKey(const Key('sync-status-button')));
+      await tester.tap(find.byKey(const Key('test-sync-panel')));
       await tester.pumpAndSettle();
-      expect(sync.calls, isEmpty, reason: 'attention opens the panel');
+      expect(sync.calls, isEmpty, reason: 'the panel syncs nothing by itself');
       expect(find.byKey(const Key('sync-panel')), findsOneWidget);
       expect(find.text('Changed here and on the server · 1'), findsOneWidget);
       expect(find.text('Not synced · 1'), findsOneWidget);
@@ -711,14 +701,13 @@ void main() {
       expect(sync.status.conflicts, isEmpty);
     });
 
-    testWidgets('a pointer gets the panel at the button; a right click '
-        'opens it without syncing (#712)', (tester) async {
+    testWidgets('a pointer gets the panel at its control, not centred '
+        '(#712)', (tester) async {
       sync.status = SyncStatus(
         destination: FakeSyncService.destination(lastSyncAtMs: 1),
       );
       await tester.pumpWidget(harness(pointer: true));
-      final button = find.byKey(const Key('sync-status-button'));
-      await tester.tap(button, buttons: kSecondaryButton);
+      await tester.tap(find.byKey(const Key('test-sync-panel')));
       await tester.pumpAndSettle();
       expect(sync.calls, isEmpty);
       final panel = find.byKey(const Key('sync-panel'));
@@ -742,7 +731,7 @@ void main() {
             _decision('n$i.md', SyncActionKind.trashLocal),
         ], rowCount: 14);
       await tester.pumpWidget(harness());
-      await tester.tap(find.byKey(const Key('sync-status-button')));
+      await tester.tap(find.byKey(const Key('test-sync-now')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('sync-mass-dialog')), findsOneWidget);
       expect(find.text('Move 12 files to the trash?'), findsOneWidget);
@@ -1026,9 +1015,8 @@ void main() {
       expect(find.text(AppStrings.syncScreenSubtitle('Notes')), findsOne);
     });
 
-    testWidgets('the files bar shows the icon once a destination exists', (
-      tester,
-    ) async {
+    testWidgets("the rail's library menu has the sync once a destination "
+        'exists', (tester) async {
       final picker = useFakeFilePicker();
       await tester.pumpWidget(
         ProviderScope(
@@ -1038,14 +1026,21 @@ void main() {
       );
       await tester.pump();
       await openLibrary(tester, picker);
-      expect(find.byKey(const Key('sync-status-button')), findsNothing);
+      await tester.tap(find.byKey(const Key('rail-library')));
+      await settle(tester);
+      expect(find.byKey(const Key('library-menu')), findsOneWidget);
+      expect(find.byKey(const Key('library-menu-sync')), findsNothing);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await settle(tester);
 
       sync.status = SyncStatus(
         destination: FakeSyncService.destination(lastSyncAtMs: 1),
       );
       await settle(tester);
-      expect(find.byKey(const Key('sync-status-button')), findsOneWidget);
-      await tester.tap(find.byKey(const Key('sync-status-button')));
+      await tester.tap(find.byKey(const Key('rail-library')));
+      await settle(tester);
+      expect(find.byKey(const Key('library-menu-sync')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('library-menu-sync-now')));
       await settle(tester);
       expect(sync.calls, ['sync']);
 

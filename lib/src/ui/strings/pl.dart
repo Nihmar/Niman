@@ -2068,6 +2068,12 @@ final class PolishStrings extends Strings {
   String get todoAddContext => '@ Kontekst';
   @override
   String get todoAddHashtag => '# Tag';
+  @override
+  String get todoColumnProjects => 'Projekty';
+  @override
+  String get todoColumnContexts => 'Konteksty';
+  @override
+  String get todoColumnTags => 'Tagi';
 
   // Task reminders (T-TD-07).
   @override
@@ -2171,7 +2177,7 @@ final class PolishStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Zamknij';
   @override
-  String get tabFiles => 'Pliki';
+  String get tabFiles => 'Notatki';
   @override
   String get tabSearch => 'Szukaj';
   @override
@@ -2180,6 +2186,23 @@ final class PolishStrings extends Strings {
   String get quickNoteTitle => 'Szybka notatka';
   @override
   String get treeEmpty => 'Nie ma jeszcze notatek';
+  @override
+  String get railHidePlace => 'Ukryj z paska';
+  @override
+  String get emptyLibraryTitle => 'Nic tu jeszcze nie ma';
+  @override
+  String get emptyLibraryBody =>
+      'Każda notatka to plik Markdown w wybranym przez Ciebie folderze.';
+  @override
+  String get emptyLibraryWrite => 'Napisz pierwszą notatkę';
+  @override
+  String get emptyLibraryWriteHint => 'Nadaj jej nazwę i zacznij pisać';
+  @override
+  String get emptyLibraryImportFolderHint => 'Także skarbiec Obsidiana';
+  @override
+  String get emptyLibraryImportNotion => 'Importuj z Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Z wyeksportowanego pliku';
   @override
   String get selectANote => 'Wybierz notatkę';
   @override
@@ -2668,6 +2691,10 @@ final class PolishStrings extends Strings {
   @override
   String get journalEvents => 'Wydarzenia';
   @override
+  String get journalDayEntry => 'Wpis z tego dnia';
+  @override
+  String get journalDayTasks => 'Zadania na ten dzień';
+  @override
   String journalWeek(int week) => 'Tydzień $week';
   @override
   String journalDueOn(String day) => 'Termin: $day';
@@ -2711,7 +2738,21 @@ final class PolishStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Gdy oba edytory są włączone';
   @override
-  String get paletteHint => 'Szukaj poleceń i notatek';
+  String get searchBoxLabel => 'Szukaj lub uruchom';
+  @override
+  String get searchCloseTooltip => 'Zamknij wyszukiwanie';
+  @override
+  String get paletteAll => 'Wszystko';
+  @override
+  String get paletteShowAllBeside => 'Pokaż wszystkie wyniki obok';
+  @override
+  String get paletteShowAll => 'Pokaż wszystkie wyniki';
+  @override
+  String paletteNewNote(String text) => 'Nowa notatka „$text”';
+  @override
+  String get paletteFilterFooter => 'tab filtruje';
+  @override
+  String get paletteHint => 'Szukaj notatek, zadań i poleceń';
   @override
   String get paletteNoResults => 'Brak wyników';
   @override
@@ -3890,8 +3931,6 @@ final class PolishStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Usuń z serwera';
   @override
-  String get syncTooltip => 'Synchronizuj';
-  @override
   String get syncStageConnecting => 'Łączenie z serwerem…';
   @override
   String get syncStageComparing => 'Porównywanie z serwerem…';
@@ -4215,9 +4254,8 @@ final class PolishStrings extends Strings {
   String get tourCreateTitle => 'Utwórz notatkę';
   @override
   String get tourCreateBody =>
-      'Notatki, listy, notatki głosowe, szablony i katalogi '
-      'zaczynają się tutaj. To samo menu pojawia się w telefonie '
-      'jako okrągły przycisk.';
+      'Notatki, listy, notatki głosowe, szablony, katalogi i szybka '
+      'notatka zaczynają się tutaj.';
   @override
   String get tourNoteTitle => 'Jedna notatka naraz';
   @override
@@ -4247,18 +4285,52 @@ final class PolishStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Otwórz ją';
   @override
-  String get tourTabsTitle => 'Wszystko to karta';
-  @override
-  String get tourTabsBody =>
-      'Pliki, zadania, wyszukiwanie, szybka notatka, ustawienia. '
-      'Paleta poleceń dociera do każdej z nich, i do każdego '
-      'polecenia, z klawiatury.';
-  @override
   String get tourDockTitle => 'Konspekt, tagi, historia';
   @override
   String get tourDockBody =>
       'Konspekt notatki, jej tagi i poprzednie wersje, obok. W '
       'telefonie menu notatki otwiera te same trzy.';
+  @override
+  String get tourLibraryTitle => 'Menu biblioteki';
+  @override
+  String get tourLibraryBody =>
+      'Twoja biblioteka ma swoją nazwę na początku paska. Jej menu '
+      'otwiera inną bibliotekę, pokazuje synchronizację, importuje '
+      'katalog i zamyka tę.';
+  @override
+  String get tourPlacesBody =>
+      'Start, Notatki, Do zrobienia, Dziennik, Książki i Nauka, każde z '
+      'własną nazwą. Prawy klik na jednym otwiera jego menu: otwórz je '
+      'obok notatek albo ukryj z paska.';
+  @override
+  String get tourBarBody =>
+      'Cztery miejsca, których używasz najczęściej; wybierają je '
+      'Ustawienia → Nawigacja. Pozostałe są pod Więcej.';
+  @override
+  String get tourColumnTitle => 'Kolumna dla każdego miejsca';
+  @override
+  String get tourColumnBody =>
+      'Obok notatek każde miejsce ma własną kolumnę: drzewo Notatek, '
+      'widoki Do zrobienia, miesiąc Dziennika, półki Książek, talie '
+      'Nauki. Naciśnięcie miejsca, w którym jesteś, pokazuje ją lub '
+      'ukrywa.';
+  @override
+  String get tourSearchBody =>
+      'Notatki, zadania, polecenia i ustawienia w jednym wyszukiwaniu: '
+      'wpisz, aby przejść do jednego z nich lub go uruchomić.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Plus otwiera arkusz Nowa: notatkę, zadanie, wydarzenie, dzisiejszy '
+      'wpis w dzienniku i resztę. Przytrzymany robi to, do czego służy '
+      'miejsce.';
+  @override
+  String get tourMoreBody =>
+      'Miejsca, które pasek pomija, potem biblioteka — zmiana, '
+      'synchronizacja, import, kosz — i Ustawienia.';
+  @override
+  String get tourNotePhoneBody =>
+      'Notatka na ekranie. Otwarte notatki zostają otwarte: liczba na jej '
+      'pasku otwiera ich listę.';
   @override
   String welcomePageOf(int page, int of) => '$page z $of';
 
@@ -5090,6 +5162,23 @@ final class PolishStrings extends Strings {
   String get navigationScopeDevice => 'Tylko na tym urządzeniu';
 
   @override
+  String get tabMore => 'Więcej';
+  @override
+  String get navigationPhoneBar => 'Pasek telefonu';
+  @override
+  String get navigationPhoneBarHint =>
+      'Na pasku jest miejsce na cztery pozycje, pozostałe są w sekcji '
+      '„Więcej”.';
+  @override
+  String backToPlace(String place) => 'wróć do: $place';
+  @override
+  String get morePlaces => 'Miejsca';
+  @override
+  String get moreImportConvert => 'Importuj i konwertuj';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 konflikt' : '$count konfliktów';
+  @override
   String get navigationAlwaysShown => 'Zawsze widoczne';
   @override
   String get featuresTitle => 'Funkcje';
@@ -5728,11 +5817,6 @@ final class PolishStrings extends Strings {
   String studyStatsStreak(int days) => 'Seria w dniach: $days';
   @override
   String get studyStatsToday => 'Dzisiaj';
-  @override
-  String get studyOfferBody =>
-      'Nauka pokazuje twoje talie. Pokazać ją w nawigacji?';
-  @override
-  String get studyOfferAction => 'Pokaż';
   @override
   String get settingsNewCardsPerDay => 'Nowych fiszek dziennie';
   @override
@@ -6638,15 +6722,12 @@ final class PolishStrings extends Strings {
   String get shelfCatalogs => 'Katalogi';
   @override
   String get featureOffCatalogs =>
-      'Bez katalogów: Półka zachowuje tylko książki samej biblioteki.';
+      'Bez katalogów: tylko książki samej biblioteki.';
   @override
   String get shelfAddCatalog => 'Dodaj katalog';
   @override
   String get shelfNoCatalogs =>
       'Brak katalogów. Dodaj jeden, aby przeglądać jego książki.';
-  @override
-  String get shelfOfferBody =>
-      'Półka zawiera Twoje katalogi i książki. Pokazać ją w nawigacji?';
   @override
   String get catalogEdit => 'Edytuj';
   @override
@@ -6736,7 +6817,7 @@ final class PolishStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Pobierz do biblioteki';
   @override
-  String get tabShelf => 'Półka';
+  String get tabShelf => 'Książki';
   @override
   String get shelfInLibrary => 'W bibliotece';
   @override

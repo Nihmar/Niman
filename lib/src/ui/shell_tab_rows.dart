@@ -8,14 +8,18 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/ui/note_history_arrows.dart';
 import 'package:niman/src/ui/note_menu_source.dart';
 import 'package:niman/src/ui/note_tab_bar.dart';
 import 'package:niman/src/ui/pane_split.dart';
 import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/search_box.dart';
 import 'package:niman/src/ui/shell_note_history.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
 import 'package:niman/src/ui/tab_drag.dart';
 import 'package:niman/src/ui/tab_row_lead.dart';
+import 'package:niman/src/ui/tour/tour_steps.dart';
+import 'package:niman/src/ui/tour/tour_targets.dart';
 import 'package:niman/src/workspace/workspace.dart';
 
 /// The tab rows over [workspace]'s panes.
@@ -38,6 +42,7 @@ final class ShellTabRows {
     required this.sidebarVisible,
     required this.onToggleSidebar,
     required this.dockToggle,
+    required this.openSearch,
   });
 
   /// The panes and their tabs.
@@ -75,11 +80,21 @@ final class ShellTabRows {
   /// Whether the tree's island shows.
   final bool Function() sidebarVisible;
 
-  /// Shows or hides the tree's island.
-  final VoidCallback onToggleSidebar;
+  /// What shows or hides the left island, or null where the place on screen
+  /// has no column: the toggle stays, disabled.
+  final VoidCallback? Function() onToggleSidebar;
 
   /// The dock's button.
   final Widget Function() dockToggle;
+
+  /// Opens the palette under the box at the rectangle: the search box of the
+  /// title bar, or the one at the end of a pane's row.
+  final OpenSearch openSearch;
+
+  /// Back and forward through the notes, for the title bar: the two arrows
+  /// follow the history on their own.
+  Widget historyArrows() =>
+      NoteHistoryArrows(workspace: workspace, history: history);
 
   /// The open notes' tabs over panes [panesWidth] wide, with [filler]
   /// past them. Split right, the row divides at the same x as the panes
@@ -113,32 +128,50 @@ final class ShellTabRows {
   /// [index]'s tab row, headed — with [chrome] — by the sidebar's toggle
   /// and the history's arrows on the first pane, and ended by the dock's
   /// toggle on the row's last pane (#1134): where Obsidian has them, and
-  /// where a thumb finds them with a note open or not.
+  /// where a thumb finds them with a note open or not. The last pane's row
+  /// ends with the search box, in the title bar as in a row of the panes: it
+  /// takes what that row can spare, so a split window gives it none the right
+  /// pane's tabs need.
   Widget pane(int index, Widget filler, {bool chrome = false}) {
     final tabs = _paneTabsOnly(index, filler);
-    if (!chrome) return tabs;
     final w = workspace.value;
     final shown = workspace.history;
     final last = w.isSplit && w.axis == SplitAxis.right ? 1 : 0;
+    if (!chrome && index != last) return tabs;
     return LayoutBuilder(
-      builder: (context, constraints) => Row(
-        children: [
-          if (index == 0)
-            TabRowLead(
-              sidebarVisible: sidebarVisible(),
-              onToggleSidebar: onToggleSidebar,
-              arrows: constraints.maxWidth >= TabRowLead.arrowsRoom,
-              onBack: history.backTarget == null
-                  ? null
-                  : () => unawaited(history.back()),
-              onForward: shown.next == null
-                  ? null
-                  : () => unawaited(history.forward()),
-            ),
-          Expanded(child: tabs),
-          if (index == last) dockToggle(),
-        ],
-      ),
+      builder: (context, constraints) {
+        final touch = thumbDense(Theme.of(context));
+        final box = index != last
+            ? null
+            : SearchBox.fit(constraints.maxWidth, chrome: chrome, touch: touch);
+        return Row(
+          children: [
+            if (chrome && index == 0)
+              TabRowLead(
+                sidebarVisible: sidebarVisible(),
+                onToggleSidebar: onToggleSidebar(),
+                arrows: constraints.maxWidth >= TabRowLead.arrowsRoom,
+                onBack: history.backTarget == null
+                    ? null
+                    : () => unawaited(history.back()),
+                onForward: shown.next == null
+                    ? null
+                    : () => unawaited(history.forward()),
+              ),
+            Expanded(child: tabs),
+            if (box != null)
+              TourTarget(
+                id: TourTargets.search,
+                child: SearchBox(
+                  onOpen: openSearch,
+                  width: box.width,
+                  compact: box.compact,
+                ),
+              ),
+            if (chrome && index == last) dockToggle(),
+          ],
+        );
+      },
     );
   }
 

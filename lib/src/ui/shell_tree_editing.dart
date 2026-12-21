@@ -12,7 +12,7 @@ import 'package:niman/src/ui/tree_create_row.dart';
 import 'package:niman/src/ui/tree_row_tile.dart';
 
 /// The Files pane's rows in edit: one renamed, one being made.
-final class ShellTreeEditing {
+final class ShellTreeEditing extends ChangeNotifier {
   /// Edits in place while [paneOnScreen] says the pane's own rows are on
   /// screen; [gridFolder] is the folder the grid shows, null while the
   /// pane is the tree. A row revealed opens its folders in [expanded], a
@@ -48,6 +48,12 @@ final class ShellTreeEditing {
   /// Whether the shell is still up.
   final bool Function() mounted;
 
+  /// Makes the change in the shell's `setState`, and tells the tree.
+  void _update(VoidCallback change) {
+    update(change);
+    notifyListeners();
+  }
+
   /// The row being made in the tree, and the name it waits for (#712).
   ({String folder, bool isDir, String initial, Completer<String?> name})?
   _creating;
@@ -66,7 +72,7 @@ final class ShellTreeEditing {
     if (!paneOnScreen() || gridFolder() != null) return null;
     _creating?.name.complete(null);
     final name = Completer<String?>();
-    update(() {
+    _update(() {
       expanded.addWithAncestors(folder);
       _creating = (folder: folder, isDir: isDir, initial: initial, name: name);
     });
@@ -91,7 +97,7 @@ final class ShellTreeEditing {
   void _endCreating(String? name) {
     final creating = _creating;
     if (creating == null) return;
-    if (mounted()) update(() => _creating = null);
+    if (mounted()) _update(() => _creating = null);
     if (!creating.name.isCompleted) creating.name.complete(name);
   }
 
@@ -108,10 +114,10 @@ final class ShellTreeEditing {
       // The tile has to be in the folder shown; the folder itself has no
       // tile, so renaming it stays a dialog (#727).
       if (parentOf(path) != grid) return false;
-      update(() => _renaming = path);
+      _update(() => _renaming = path);
       return true;
     }
-    update(() {
+    _update(() {
       expanded.addWithAncestors(parentOf(path));
       _renaming = path;
     });
@@ -124,11 +130,11 @@ final class ShellTreeEditing {
       path: path,
       submit: (name) async {
         final problem = await renameTo(path, name);
-        if (problem == null && mounted()) update(() => _renaming = null);
+        if (problem == null && mounted()) _update(() => _renaming = null);
         return problem;
       },
       cancel: () {
-        if (mounted()) update(() => _renaming = null);
+        if (mounted()) _update(() => _renaming = null);
       },
     ),
     null => null,

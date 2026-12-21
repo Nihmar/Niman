@@ -15,8 +15,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/marquee_text.dart';
-import 'package:niman/src/ui/new_shell_items.dart';
 import 'package:niman/src/ui/palette/palette_swipe.dart';
+import 'package:niman/src/ui/phone/phone_bar_view.dart';
+import 'package:niman/src/ui/phone/phone_navigation.dart';
+import 'package:niman/src/ui/rail/rail_actions.dart';
+import 'package:niman/src/ui/rail/rail_metrics.dart';
+import 'package:niman/src/ui/rail/shell_rail.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/title_bar.dart';
@@ -47,27 +51,29 @@ final class ShellLayoutProps {
     required this.windowTitle,
     required this.sidebarVisible,
     required this.onToggleSidebar,
+    required this.sidebarChanges,
     required this.shellFocus,
     required this.tab,
     required this.destinations,
     required this.onDestinationSelected,
-    required this.hiddenTab,
-    required this.onLeaveHiddenTab,
+    required this.phone,
+    required this.bottom,
     required this.backStepAvailable,
     required this.onBackStep,
     required this.selecting,
     required this.onLeaveSelection,
-    required this.onSwitchLibrary,
-    required this.onNewItem,
+    required this.rail,
     required this.buildWideSlots,
-    this.wideBackAvailable = false,
+    this.wideBackAvailable = _never,
     this.onWideBack,
+    this.railPlace = _same,
     this.noteTakesBack,
     this.tabTakesBack,
     this.onOpenPalette,
     this.buildTabs,
-    this.tabsStart = 0,
+    this.tabsStart = _zero,
     this.menu,
+    this.historyArrows,
     this.zen = false,
     this.zenTitle = '',
     this.onLeaveZen,
@@ -75,6 +81,10 @@ final class ShellLayoutProps {
     this.zenPreviewVisible = false,
     this.onZenTogglePreview,
   });
+
+  static bool _never() => false;
+  static double _zero() => 0;
+  static ShellTab _same(ShellTab tab) => tab;
 
   /// The open library.
   final LibrarySession controller;
@@ -128,36 +138,50 @@ final class ShellLayoutProps {
   /// they leave; null for none.
   final Widget Function(Widget dragArea)? buildTabs;
 
-  /// Where the tabs start in the bar: the tree's right edge.
-  final double tabsStart;
+  /// Where the tabs start in the bar: the column's right edge.
+  final double Function() tabsStart;
 
   /// The app's menu in the title bar (#712), or null.
   final Widget? menu;
 
-  /// Whether the wide layout's tree pane shows (the rail always stays).
-  final bool sidebarVisible;
+  /// Back and forward through the notes, beside the title bar's toggle, or
+  /// null.
+  final Widget? historyArrows;
 
-  /// Shows/hides that tree pane.
-  final VoidCallback onToggleSidebar;
+  /// Whether the wide layout's column shows (the rail always stays).
+  final bool Function() sidebarVisible;
+
+  /// What shows or hides that column, or null where the place on screen has
+  /// none: the toggle stays, disabled.
+  final VoidCallback? Function() onToggleSidebar;
+
+  /// Told when the column shows or hides: the title bar's toggle follows it,
+  /// as it follows the place.
+  final Listenable sidebarChanges;
 
   /// Carries focus for the accelerators when nothing else wants it.
   final FocusNode shellFocus;
 
-  /// The current tab.
-  final ShellTab tab;
+  /// The current tab: what the rail marks, and what the wide layout's parts
+  /// that depend on the place are built again by.
+  final ValueListenable<ShellTab> tab;
 
   /// The destinations the rail shows, in order (#536).
   final List<ShellDestination> destinations;
 
+  /// The place the rail marks while [tab] is on screen: the search column,
+  /// which the rail may have no item for, marks the place it covers.
+  final ShellTab Function(ShellTab tab) railPlace;
+
   /// A tap on the bar or the rail; the shell decides what it means.
   final ValueChanged<ShellTab> onDestinationSelected;
 
-  /// Whether [tab] is one the navigation hides, opened anyway: on a phone
-  /// it is a page, and back leaves it (#536).
-  final bool hiddenTab;
+  /// Phone only: where the phone is among its bar, More and its pages, which
+  /// Back leaves in turn.
+  final PhoneNavigation phone;
 
-  /// Leaves that hidden tab for the one it was opened from.
-  final VoidCallback onLeaveHiddenTab;
+  /// Phone only: what sits under the pages and the open note, the bar.
+  final Widget bottom;
 
   /// Phone only: whether Back takes a step inside the tab first — the
   /// grid's folder, when the Files tab shows the grid inside one (#727).
@@ -173,11 +197,9 @@ final class ShellLayoutProps {
   /// Ends the selection.
   final VoidCallback onLeaveSelection;
 
-  /// The rail's library button (#170): the library window (#203).
-  final VoidCallback onSwitchLibrary;
-
-  /// Runs a create action from the touch rail's **New** (#1266).
-  final ValueChanged<NewShellItem> onNewItem;
+  /// What the rail's own items do: the library's menu, **New**, the trash
+  ///
+  final RailActions rail;
 
   /// Opens the command palette from the two-finger swipe (#206): on every
   /// touch device, the phone's and the tablet's wide shell alike (#849);
@@ -188,7 +210,7 @@ final class ShellLayoutProps {
   /// the app — a book out of full screen, a pinned Home or Todo, the
   /// search sidebar, the open note, the grid's folder (#849). Without
   /// one Back leaves the app, as it does from the phone's start screen.
-  final bool wideBackAvailable;
+  final bool Function() wideBackAvailable;
 
   /// Takes that step.
   final VoidCallback? onWideBack;
@@ -263,15 +285,23 @@ final class NarrowShellLayout extends StatelessWidget {
             ),
           ),
         MarqueeText(text: p.basename(path)),
-        if (folder != '.')
+        if (_secondLine(folder) case final line?)
           Text(
-            folder,
+            line,
             style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
       ],
     );
+  }
+
+  /// The line under the title: where Back goes, or the folder of a note
+  /// opened from Notes, which says more.
+  String? _secondLine(String folder) {
+    final back = props.phone.backTo;
+    if (back.tab == ShellTab.files && folder != '.') return folder;
+    return AppStrings.backToPlace(back.label);
   }
 
   @override
@@ -282,32 +312,44 @@ final class NarrowShellLayout extends StatelessWidget {
     // claim: a field keeps the software keyboard (T-PP-10).
     return CallbackShortcuts(
       bindings: props.shortcutBindings,
-      child: ValueListenableBuilder<bool>(
-        valueListenable: props.selecting,
+      child: ListenableBuilder(
+        listenable: Listenable.merge([
+          props.selecting,
+          props.tab,
+          props.phone.more,
+        ]),
         // Back leaves the selection first (#1549), before anything else.
-        builder: (context, selecting, child) => PopScope(
-          canPop:
-              !selecting &&
-              !fullNote &&
-              !props.hiddenTab &&
-              !props.backStepAvailable,
-          onPopInvokedWithResult: (didPop, _) {
-            if (didPop) return;
-            if (selecting) {
-              props.onLeaveSelection();
-            } else if (fullNote) {
-              if (props.noteTakesBack?.call() ?? false) return;
-              props.onCloseFullScreenNote();
-            } else if (props.tabTakesBack?.call() ?? false) {
-              return;
-            } else if (props.hiddenTab) {
-              props.onLeaveHiddenTab();
-            } else if (props.backStepAvailable) {
-              props.onBackStep();
-            }
-          },
-          child: child!,
-        ),
+        builder: (context, child) {
+          final selecting = props.selecting.value;
+          final more = props.phone.more.value;
+          final page = props.phone.pageOnScreen;
+          return PopScope(
+            canPop:
+                !selecting &&
+                !fullNote &&
+                !more &&
+                !page &&
+                !props.backStepAvailable,
+            onPopInvokedWithResult: (didPop, _) {
+              if (didPop) return;
+              if (selecting) {
+                props.onLeaveSelection();
+              } else if (fullNote) {
+                if (props.noteTakesBack?.call() ?? false) return;
+                props.onCloseFullScreenNote();
+              } else if (more) {
+                props.phone.closeMore();
+              } else if (props.tabTakesBack?.call() ?? false) {
+                return;
+              } else if (page) {
+                props.phone.leavePage();
+              } else if (props.backStepAvailable) {
+                props.onBackStep();
+              }
+            },
+            child: child!,
+          );
+        },
         child: PaletteSwipe(
           // Two fingers down open the palette, over the tabs and over an
           // open note alike (#206).
@@ -317,47 +359,58 @@ final class NarrowShellLayout extends StatelessWidget {
             // full-note fade starts from transparent, and without this the
             // first frames expose the black Android window instead.
             color: Theme.of(context).scaffoldBackgroundColor,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                // The tab shell never unmounts: hidden it skips layout,
-                // paint and tickers, and the fullscreen note above is
-                // opaque. The hiding waits out the open fade (issue #4):
-                // the note fades in over the tabs instead of over the
-                // window background.
-                Offstage(
-                  key: const ValueKey('tab-shell-offstage'),
-                  offstage: fullNote && props.noteHidingTabs,
-                  child: TickerMode(
-                    enabled: !fullNote,
-                    child: KeyedSubtree(
-                      key: const ValueKey('tab-shell'),
-                      child: props.buildTabShell(),
+            // The one bar is this Scaffold's, under the tab shell and under
+            // the note alike: neither page has a bottom bar of its own, so
+            // opening or closing a note moves, fades and rebuilds nothing of
+            // it. The Scaffold lays the bar out under the keyboard and the
+            // pages above both.
+            child: Scaffold(
+              bottomNavigationBar: props.bottom,
+              body: Stack(
+                fit: StackFit.expand,
+                children: [
+                  // The tab shell never unmounts: hidden it skips layout,
+                  // paint and tickers, and the fullscreen note above is
+                  // opaque. The hiding waits out the open fade (issue #4):
+                  // the note fades in over the tabs instead of over the
+                  // window background.
+                  Offstage(
+                    key: const ValueKey('tab-shell-offstage'),
+                    offstage: fullNote && props.noteHidingTabs,
+                    child: TickerMode(
+                      enabled: !fullNote,
+                      child: KeyedSubtree(
+                        key: const ValueKey('tab-shell'),
+                        child: props.buildTabShell(),
+                      ),
                     ),
                   ),
-                ),
-                AnimatedSwitcher(
-                  duration: props.noteFade,
-                  switchInCurve: Curves.easeOutCubic,
-                  transitionBuilder: (child, animation) =>
-                      FadeTransition(opacity: animation, child: child),
-                  child: fullNote && selectedPath != null
-                      ? KeyedSubtree(
-                          key: const ValueKey('full-note'),
-                          child: Scaffold(
-                            appBar: AppBar(
-                              leading: BackButton(
-                                onPressed: props.onCloseFullScreenNote,
+                  AnimatedSwitcher(
+                    duration: props.noteFade,
+                    switchInCurve: Curves.easeOutCubic,
+                    transitionBuilder: (child, animation) =>
+                        FadeTransition(opacity: animation, child: child),
+                    child: fullNote && selectedPath != null
+                        ? KeyedSubtree(
+                            key: const ValueKey('full-note'),
+                            child: Scaffold(
+                              appBar: AppBar(
+                                toolbarHeight: PhoneBarView.appBarHeightOf(
+                                  context,
+                                ),
+                                leading: BackButton(
+                                  onPressed: props.onCloseFullScreenNote,
+                                ),
+                                title: _noteTitle(context, selectedPath),
+                                actions: props.noteBarActions,
                               ),
-                              title: _noteTitle(context, selectedPath),
-                              actions: props.noteBarActions,
+                              body: props.buildFullNote(selectedPath),
                             ),
-                            body: props.buildFullNote(selectedPath),
-                          ),
-                        )
-                      : null,
-                ),
-              ],
+                          )
+                        : null,
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -383,23 +436,30 @@ final class WideShellLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     // A tablet is touch (#849): the system Back steps inside the app as the
     // phone's does, and the palette has its swipe, there being no key.
-    return ValueListenableBuilder<bool>(
-      valueListenable: props.selecting,
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        props.selecting,
+        props.tab,
+        props.sidebarChanges,
+      ]),
       // Back leaves the selection first (#1549), before anything else.
-      builder: (context, selecting, child) => PopScope(
-        canPop: !selecting && !props.wideBackAvailable,
-        onPopInvokedWithResult: (didPop, _) {
-          if (didPop) return;
-          if (selecting) {
-            props.onLeaveSelection();
-          } else if (props.tabTakesBack?.call() ?? false) {
-            return;
-          } else if (!(props.noteTakesBack?.call() ?? false)) {
-            props.onWideBack?.call();
-          }
-        },
-        child: child!,
-      ),
+      builder: (context, child) {
+        final selecting = props.selecting.value;
+        return PopScope(
+          canPop: !selecting && !props.wideBackAvailable(),
+          onPopInvokedWithResult: (didPop, _) {
+            if (didPop) return;
+            if (selecting) {
+              props.onLeaveSelection();
+            } else if (props.tabTakesBack?.call() ?? false) {
+              return;
+            } else if (!(props.noteTakesBack?.call() ?? false)) {
+              props.onWideBack?.call();
+            }
+          },
+          child: child!,
+        );
+      },
       child: _scaffold(context),
     );
   }
@@ -414,12 +474,19 @@ final class WideShellLayout extends StatelessWidget {
       // a camera cutout. A desktop has none of them, and this is nothing.
       body: PaletteSwipe(
         onOpen: props.onOpenPalette,
-        child: SafeArea(child: _body()),
+        child: SafeArea(child: _body(context)),
       ),
     );
   }
 
-  Widget _body() {
+  Widget _body(BuildContext context) {
+    // The rail's width, asked once for the title bar above it: the rail asks
+    // the same of the same window for its own.
+    final metrics = RailMetrics.of(
+      Theme.of(context),
+      windowHeight: MediaQuery.sizeOf(context).height,
+      destinations: props.destinations.length,
+    );
     return Actions(
       // Under the Scaffold, whose own Esc (the drawer's, off without one)
       // would otherwise be the nearest and keep the key (#69).
@@ -444,14 +511,24 @@ final class WideShellLayout extends StatelessWidget {
                   onTogglePreview: props.onZenTogglePreview,
                 )
               else if (props.window.customTitleBar)
-                AppTitleBar(
-                  title: props.windowTitle,
-                  sidebarVisible: props.sidebarVisible,
-                  onToggleSidebar: props.onToggleSidebar,
-                  window: props.window,
-                  tabs: props.buildTabs,
-                  tabsStart: props.tabsStart,
-                  menu: props.menu,
+                // The toggle, the tabs' place and the chips follow the
+                // place: this and the rail are what a switch builds again.
+                ListenableBuilder(
+                  listenable: Listenable.merge([
+                    props.tab,
+                    props.sidebarChanges,
+                  ]),
+                  builder: (context, _) => AppTitleBar(
+                    title: props.windowTitle,
+                    sidebarVisible: props.sidebarVisible(),
+                    onToggleSidebar: props.onToggleSidebar(),
+                    rail: metrics,
+                    window: props.window,
+                    tabs: props.buildTabs,
+                    tabsStart: props.tabsStart(),
+                    menu: props.menu,
+                    history: props.historyArrows,
+                  ),
                 ),
               Expanded(
                 child: Row(
@@ -459,17 +536,16 @@ final class WideShellLayout extends StatelessWidget {
                     if (!props.zen) ...[
                       TourTarget(
                         id: TourTargets.nav,
-                        child: ShellRail(
-                          destinations: props.destinations,
-                          current: props.tab,
-                          onDestinationSelected: props.onDestinationSelected,
-                          onSwitchLibrary: props.onSwitchLibrary,
-                          library: props.windowTitle,
-                          newItems: (context) => newShellItemEntries(
-                            context,
-                            props.controller.librarySettings.features.value,
+                        child: ValueListenableBuilder<ShellTab>(
+                          valueListenable: props.tab,
+                          builder: (context, tab, _) => ShellRail(
+                            destinations: props.destinations,
+                            current: props.railPlace(tab),
+                            onDestinationSelected: props.onDestinationSelected,
+                            actions: props.rail,
+                            library: props.windowTitle,
+                            sync: props.controller.sync,
                           ),
-                          onNewItem: props.onNewItem,
                         ),
                       ),
                     ],

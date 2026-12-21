@@ -2018,6 +2018,12 @@ final class IcelandicStrings extends Strings {
   String get todoAddContext => '@ Aðstæður';
   @override
   String get todoAddHashtag => '# Merki';
+  @override
+  String get todoColumnProjects => 'Verkefni';
+  @override
+  String get todoColumnContexts => 'Aðstæður';
+  @override
+  String get todoColumnTags => 'Merki';
 
   // Task reminders (T-TD-07).
   @override
@@ -2118,7 +2124,7 @@ final class IcelandicStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Loka';
   @override
-  String get tabFiles => 'Skjal';
+  String get tabFiles => 'Minnispunktar';
   @override
   String get tabSearch => 'Leita';
   @override
@@ -2127,6 +2133,23 @@ final class IcelandicStrings extends Strings {
   String get quickNoteTitle => 'Hraðminnisblað';
   @override
   String get treeEmpty => 'Engin minnisblöð enn';
+  @override
+  String get railHidePlace => 'Fela úr stikunni';
+  @override
+  String get emptyLibraryTitle => 'Hér er ekkert ennþá';
+  @override
+  String get emptyLibraryBody =>
+      'Hvert minnisblað er Markdown-skrá í möppunni sem þú valdir.';
+  @override
+  String get emptyLibraryWrite => 'Skrifaðu fyrsta minnisblaðið';
+  @override
+  String get emptyLibraryWriteHint => 'Gefðu því nafn og byrjaðu að skrifa';
+  @override
+  String get emptyLibraryImportFolderHint => 'Líka Obsidian-hirsla';
+  @override
+  String get emptyLibraryImportNotion => 'Flytja inn úr Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Úr útfluttu skránni';
   @override
   String get selectANote => 'Velja minnisblað';
   @override
@@ -2607,6 +2630,10 @@ final class IcelandicStrings extends Strings {
   @override
   String get journalEvents => 'Viðburðir';
   @override
+  String get journalDayEntry => 'Færsla dagsins';
+  @override
+  String get journalDayTasks => 'Verkefni dagsins';
+  @override
   String journalWeek(int week) => 'Vika $week';
   @override
   String journalDueOn(String day) => 'Á gjalddaga $day';
@@ -2649,7 +2676,21 @@ final class IcelandicStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Með báða ritla virka';
   @override
-  String get paletteHint => 'Leita í skipunum og minnispunktum';
+  String get searchBoxLabel => 'Leita eða keyra';
+  @override
+  String get searchCloseTooltip => 'Loka leit';
+  @override
+  String get paletteAll => 'Allt';
+  @override
+  String get paletteShowAllBeside => 'Sýna allar niðurstöður til hliðar';
+  @override
+  String get paletteShowAll => 'Sýna allar niðurstöður';
+  @override
+  String paletteNewNote(String text) => 'Nýtt minnisblað „$text“';
+  @override
+  String get paletteFilterFooter => 'tab til að sía';
+  @override
+  String get paletteHint => 'Leita í minnispunktum, verkefnum og skipunum';
   @override
   String get paletteNoResults => 'Ekkert fannst';
   @override
@@ -3818,8 +3859,6 @@ final class IcelandicStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Eyða af netþjóni';
   @override
-  String get syncTooltip => 'Samstilla';
-  @override
   String get syncStageConnecting => 'Tengist netþjóninum…';
   @override
   String get syncStageComparing => 'Ber saman við netþjóninn…';
@@ -4125,9 +4164,8 @@ final class IcelandicStrings extends Strings {
   String get tourCreateTitle => 'Búðu til minnisblað';
   @override
   String get tourCreateBody =>
-      'Minnisblöð, listar, raddminnisblöð, sniðmát og möppur byrja '
-      'öll hér. Sami valmynd birtist í símanum sem hringlaga '
-      'hnappurinn.';
+      'Minnispunktar, listar, raddminnisblöð, sniðmát, möppur og '
+      'hraðminnisblaðið byrja öll hér.';
   @override
   String get tourNoteTitle => 'Eitt minnisblað í einu';
   @override
@@ -4157,18 +4195,50 @@ final class IcelandicStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Opnaðu það';
   @override
-  String get tourTabsTitle => 'Allt er flipi';
-  @override
-  String get tourTabsBody =>
-      'Skrár, verk, leit, flýtiminnisblaðið, stillingar. '
-      'Skipanapallettin nær til þeirra allra, og hverrar skipunar, '
-      'frá lyklaborðinu.';
-  @override
   String get tourDockTitle => 'Uppbygging, merki, saga';
   @override
   String get tourDockBody =>
       'Uppbygging minnisblaðsins, merkin þess og fyrri útgáfur, við '
       'hliðina. Í símanum opnar valmynd minnisblaðsins sömu þrjú.';
+  @override
+  String get tourLibraryTitle => 'Bókasafnsvalmyndin';
+  @override
+  String get tourLibraryBody =>
+      'Bókasafnið þitt er nefnt efst í stikunni. Valmynd þess opnar annað '
+      'bókasafn, sýnir samstillinguna, flytur inn möppu og lokar þessu.';
+  @override
+  String get tourPlacesBody =>
+      'Heim, Minnispunktar, Verkefni, Dagbók, Bækur og Nám, hvert með '
+      'sínu nafni. Hægrismellur á einn opnar valmynd hans: opna hann til '
+      'hliðar við minnispunktana þína eða fela hann úr stikunni.';
+  @override
+  String get tourBarBody =>
+      'Staðirnir fjórir sem þú notar mest; Stillingar → Leiðsögn velur '
+      'þá. Hinir eru undir Meira.';
+  @override
+  String get tourColumnTitle => 'Dálkur fyrir hvern stað';
+  @override
+  String get tourColumnBody =>
+      'Við hlið minnispunktanna hefur hver staður sinn eigin dálk: tréð í '
+      'Minnispunktum, sýnin í Verkefnum, mánuður Dagbókar, hillur Bóka, '
+      'bunkar Náms. Að ýta á staðinn sem þú ert á sýnir hann eða felur.';
+  @override
+  String get tourSearchBody =>
+      'Minnispunktar, verkefni, skipanir og stillingar í einni leit: '
+      'skrifaðu til að stökkva á eitt þeirra eða keyra það.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Plúsinn opnar blaðið Nýtt: minnispunkt, verkefni, viðburð, '
+      'dagbókarfærslu dagsins og fleira. Haldið niðri gerir hann það sem '
+      'staðurinn er til fyrir.';
+  @override
+  String get tourMoreBody =>
+      'Staðirnir sem stikan sleppir, svo bókasafnið — skipta, '
+      'samstilling, innflutningur, korpur — og Stillingar.';
+  @override
+  String get tourNotePhoneBody =>
+      'Minnispunkturinn á skjánum. Minnispunktarnir sem þú opnaðir '
+      'haldast opnir: talan í stikunni opnar listann.';
   @override
   String welcomePageOf(int page, int of) => '$page af $of';
 
@@ -4990,6 +5060,22 @@ final class IcelandicStrings extends Strings {
   String get navigationScopeDevice => 'Aðeins á þessu tæki';
 
   @override
+  String get tabMore => 'Meira';
+  @override
+  String get navigationPhoneBar => 'Stika á símanum';
+  @override
+  String get navigationPhoneBarHint =>
+      'Allt að fjórir staðir eru í stikunni, hinir eru undir Meira.';
+  @override
+  String backToPlace(String place) => 'aftur í $place';
+  @override
+  String get morePlaces => 'Staðir';
+  @override
+  String get moreImportConvert => 'Flytja inn og umbreyta';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 árekstur' : '$count árekstrar';
+  @override
   String get navigationAlwaysShown => 'Alltaf sýnt';
   @override
   String get featuresTitle => 'Eiginleikar';
@@ -5627,11 +5713,6 @@ final class IcelandicStrings extends Strings {
   String studyStatsStreak(int days) => 'Röð í dögum: $days';
   @override
   String get studyStatsToday => 'Í dag';
-  @override
-  String get studyOfferBody =>
-      'Nám sýnir stokkana þína. Sýna það í leiðsögninni?';
-  @override
-  String get studyOfferAction => 'Sýna';
   @override
   String get settingsNewCardsPerDay => 'Ný spjöld á dag';
   @override
@@ -6513,15 +6594,12 @@ final class IcelandicStrings extends Strings {
   String get shelfCatalogs => 'Bókaskrár';
   @override
   String get featureOffCatalogs =>
-      'Engar bókaskrár: Hillan geymir aðeins bækur safnsins sjálfs.';
+      'Engar bókaskrár: aðeins bækur safnsins sjálfs.';
   @override
   String get shelfAddCatalog => 'Bæta við bókaskrá';
   @override
   String get shelfNoCatalogs =>
       'Engar bókaskrár ennþá. Bættu einni við til að skoða bækur hennar.';
-  @override
-  String get shelfOfferBody =>
-      'Hillan geymir bókaskrárnar þínar og bækurnar. Sýna hana í leiðsögninni?';
   @override
   String get catalogEdit => 'Breyta';
   @override
@@ -6611,7 +6689,7 @@ final class IcelandicStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Sækja í safnið';
   @override
-  String get tabShelf => 'Hilla';
+  String get tabShelf => 'Bækur';
   @override
   String get shelfInLibrary => 'Í safninu';
   @override

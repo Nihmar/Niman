@@ -1,6 +1,6 @@
 /// The journal as the shell shows it (#7; split out of `shell.dart` for
 /// #710): the calendar — the dock's pane where the window has room, the
-/// Journal screen elsewhere — the strip over an entry, and what the
+/// Journal destination elsewhere — the strip over an entry, and what the
 /// calendar reads: an entry's text, the tasks due on a day, an entry's
 /// right-click menu.
 library;
@@ -22,15 +22,22 @@ import 'package:niman/src/todo/task_link_label.dart';
 import 'package:niman/src/todo/todo_controller.dart';
 import 'package:niman/src/todo/todo_store.dart';
 import 'package:niman/src/ui/journal/journal_browser.dart';
+import 'package:niman/src/ui/journal/journal_column.dart';
+import 'package:niman/src/ui/journal/journal_controller.dart';
+import 'package:niman/src/ui/journal/journal_day_page.dart';
 import 'package:niman/src/ui/journal/journal_flow.dart';
-import 'package:niman/src/ui/journal/journal_screen.dart';
+import 'package:niman/src/ui/journal/journal_sources.dart';
 import 'package:niman/src/ui/journal/journal_strip.dart';
+import 'package:niman/src/ui/journal/journal_strip_tallies.dart';
+import 'package:niman/src/ui/shell_navigation.dart';
+import 'package:niman/src/ui/shell_navigation_state.dart';
 
 /// Builds and opens the shell's journal views.
 final class ShellJournalUi {
   /// Creates the views over [controller]'s library.
   new({
     required this.controller,
+    required this.nav,
     required this.journal,
     required this.flow,
     required this.tasks,
@@ -45,12 +52,18 @@ final class ShellJournalUi {
     required this.calendarFile,
     required this.dockRoom,
     required this.openDockJournal,
+    required this.openTab,
+    required this.pageOn,
     required this.openTasks,
     required this.showRowMenuAt,
   });
 
   /// The open library's session.
   final LibrarySession controller;
+
+  /// Where the shell is: whether the Journal is the place, and on a day or on
+  /// one of its entries.
+  final ShellNavigationState nav;
 
   /// The journal's settings as they stand.
   final JournalSettings Function() journal;
@@ -104,6 +117,13 @@ final class ShellJournalUi {
   /// Shows the dock on its journal pane.
   final VoidCallback openDockJournal;
 
+  /// Goes to the Journal destination, as a tap on it does.
+  final VoidCallback openTab;
+
+  /// Whether the page of a place is on screen: the Journal's may stand beside
+  /// the notes while another place is the tab.
+  final bool Function(ShellTab place) pageOn;
+
   /// Opens the task list.
   final VoidCallback openTasks;
 
@@ -119,8 +139,125 @@ final class ShellJournalUi {
   bool get _showsTasks =>
       controller.librarySettings.features.value.isOn(LibraryFeature.todo);
 
-  /// The dock's journal pane, on [focusDay] when an entry is on screen.
-  Widget browser(BuildContext context, {DateTime? focusDay}) => JournalBrowser(
+  /// What the Journal's column and day page read, besides the entries.
+  JournalSources get _sources => JournalSources(
+    eventsOn: _showsEvents ? _eventsOn : null,
+    goalsOn: _showsEvents ? _goalsOn : null,
+    eventDaysIn: _showsEvents ? _eventDaysIn : null,
+    calendarChanged: _showsEvents ? calendar : null,
+    onOpenEvent: _showsEvents ? openEvent : null,
+    onEditEvent: _showsEvents ? editEvent : null,
+    onSkipEvent: _showsEvents ? skipEvent : null,
+    onDeleteEvent: _showsEvents ? deleteEvent : null,
+    onAddEvent: _showsEvents ? writeEvent : null,
+    calendarFile: _showsEvents ? calendarFile : null,
+    dueOn: _showsTasks ? _tasksDueOn : null,
+    doneOn: _showsTasks ? _tasksDoneOn : null,
+    tasksChanged: _showsTasks ? tasks : null,
+    onOpenTasks: _showsTasks ? openTasks : null,
+    onAddTask: _showsTasks ? addTask : null,
+    onEntryMenu: (day, position) => unawaited(_entryMenuAt(day, position)),
+    knownTokens: knownTokens,
+    eventTimesClock: journal().clockTimes,
+  );
+
+  /// The state the Journal's column and its day page share, made on first
+  /// use and kept: a day chosen in the one is the other's at once.
+  JournalController get _shared {
+    final made = _sharedMade ??= _makeShared();
+    return made
+      ..today = journal().today(DateTime.now())
+      ..revision = controller.revision;
+  }
+
+  JournalController? _sharedMade;
+
+  JournalController _makeShared() {
+    nav.tabListenable.addListener(_followEntry);
+    return JournalController(
+      entryDays: flow.entryDays,
+      readEntry: _readEntry,
+      today: journal().today(DateTime.now()),
+      revision: controller.revision,
+      isShown: _onJournal,
+      shownChanges: nav.tabListenable,
+    )..refresh();
+  }
+
+  /// What the Journal's column and page are drawn from besides the
+  /// settings: the entries' revision and the day today is, which
+  /// [_shared] hands the state each time a widget is made.
+  (int, DateTime) get drawnFrom =>
+      (controller.revision, journal().today(DateTime.now()));
+
+  bool _onJournal() => nav.tab == ShellTab.journal || pageOn(ShellTab.journal);
+
+  /// The day the Journal on screen speaks for; null when it is not on screen.
+  DateTime? get dayShown => _onJournal() ? _sharedMade?.selected : null;
+
+  /// The Journal's page is what the panes show.
+  bool _onPage() => pageOn(ShellTab.journal);
+
+  /// The day of the entry on screen is the day the Journal speaks for.
+  void _followEntry() {
+    final path = nav.journalEntry;
+    final day = path == null ? null : journal().dayOfPath(path);
+    if (day != null) _sharedMade?.select(day, showMonth: true);
+  }
+
+  /// The Journal place's column on a wide window, [headerHeight] tall at its
+  /// head; [onPicked] hears a day or an entry picked in it.
+  Widget column(
+    BuildContext context, {
+    required double headerHeight,
+    required VoidCallback onPicked,
+  }) => JournalColumn(
+    controller: _shared,
+    sources: _sources,
+    headerHeight: headerHeight,
+    isShown: _onJournal,
+    shownChanges: nav.tabListenable,
+    onPickDay: () {
+      nav.showJournalPage();
+      onPicked();
+    },
+    onOpenEntry: (day) {
+      _shared.select(day);
+      unawaited(flow.openFromCalendar(context, day));
+      onPicked();
+    },
+  );
+
+  /// The Journal place's page on a wide window: the day its column picked.
+  Widget page(BuildContext context) => JournalDayPage(
+    controller: _shared,
+    sources: _sources,
+    isShown: _onPage,
+    shownChanges: nav.tabListenable,
+    onOpenDay: (day, {confirmed = false}) =>
+        unawaited(flow.openFromCalendar(context, day, confirmed: confirmed)),
+  );
+
+  /// Lets go of what the Journal's views share.
+  void dispose() {
+    nav.tabListenable.removeListener(_followEntry);
+    _sharedMade?.dispose();
+  }
+
+  /// The calendar: the dock's pane, on [focusDay] when an entry is on
+  /// screen, or the Journal destination's body when [large].
+  Widget browser(
+    BuildContext context, {
+    DateTime? focusDay,
+    bool large = false,
+    bool shared = false,
+    bool Function()? isShown,
+    Listenable? shownChanges,
+  }) => JournalBrowser(
+    controller: shared ? _shared : null,
+    large: large,
+    isShown: isShown,
+    shownChanges: shownChanges,
     today: journal().today(DateTime.now()),
     entryDays: flow.entryDays,
     readEntry: _readEntry,
@@ -136,7 +273,7 @@ final class ShellJournalUi {
     doneOn: _showsTasks ? _tasksDoneOn : null,
     tasksChanged: _showsTasks ? tasks : null,
     onOpenTasks: _showsTasks ? openTasks : null,
-    knownTokens: knownTokens(),
+    knownTokens: knownTokens,
     eventTimesClock: journal().clockTimes,
     calendarFile: _showsEvents ? calendarFile() : null,
     onAddEvent: _showsEvents ? writeEvent : null,
@@ -197,57 +334,23 @@ final class ShellJournalUi {
   }
 
   /// The journal's calendar (#7): the dock's pane where the window has
-  /// room for the dock, the Journal screen everywhere else.
-  void showCalendar(BuildContext context) {
+  /// room for the dock, the Journal destination everywhere else.
+  void showCalendar() {
     if (dockRoom()) {
       openDockJournal();
       return;
     }
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (screen) => JournalScreen(
-          today: journal().today(DateTime.now()),
-          entryDays: flow.entryDays,
-          readEntry: _readEntry,
-          revision: controller.revision,
-          eventsOn: _showsEvents ? _eventsOn : null,
-          goalsOn: _showsEvents ? _goalsOn : null,
-          eventDaysIn: _showsEvents ? _eventDaysIn : null,
-          calendarChanged: _showsEvents ? calendar : null,
-          onOpenEvent: _showsEvents
-              ? (event) {
-                  // The screen goes first: the file opens in the shell.
-                  Navigator.of(screen).pop();
-                  openEvent(event);
-                }
-              : null,
-          dueOn: _showsTasks ? _tasksDueOn : null,
-          doneOn: _showsTasks ? _tasksDoneOn : null,
-          tasksChanged: _showsTasks ? tasks : null,
-          onOpenTasks: _showsTasks
-              ? () {
-                  Navigator.of(screen).pop();
-                  openTasks();
-                }
-              : null,
-          knownTokens: knownTokens(),
-          eventTimesClock: journal().clockTimes,
-          calendarFile: _showsEvents ? calendarFile() : null,
-          onAddEvent: _showsEvents ? writeEvent : null,
-          onAddTask: _showsTasks ? addTask : null,
-          onEditEvent: _showsEvents ? editEvent : null,
-          onSkipEvent: _showsEvents ? skipEvent : null,
-          onDeleteEvent: _showsEvents ? deleteEvent : null,
-          onOpenDay: (day, {confirmed = false}) {
-            // The screen goes first: the entry opens in the shell.
-            Navigator.of(screen).pop();
-            unawaited(
-              flow.openFromCalendar(context, day, confirmed: confirmed),
-            );
-          },
-        ),
-      ),
-    );
+    openTab();
+  }
+
+  /// The strip's day: the Journal's page while one of its entries is on
+  /// screen, else the calendar.
+  void _stripDay() {
+    if (nav.journalEntryOpen) {
+      nav.showJournalPage();
+    } else {
+      showCalendar();
+    }
   }
 
   /// The journal's strip over [path] when it is an entry (#7), else null.
@@ -264,7 +367,15 @@ final class ShellJournalUi {
       entryDays: flow.entryDays,
       onPrevious: () => unawaited(flow.openPrevious(context, day)),
       onNext: () => unawaited(flow.openNext(context, day)),
-      onDay: () => showCalendar(context),
+      onDay: _stripDay,
+      // The phone's strip has no room for them, and its page is one tab away.
+      tallies: compact
+          ? null
+          : JournalStripTallies(
+              day: day,
+              sources: _sources,
+              onPressed: _stripDay,
+            ),
       revision: controller.revision,
       compact: compact,
     );

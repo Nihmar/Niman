@@ -2015,6 +2015,12 @@ final class BasqueStrings extends Strings {
   String get todoAddContext => '@ Testuingurua';
   @override
   String get todoAddHashtag => '# Etiketa';
+  @override
+  String get todoColumnProjects => 'Proiektuak';
+  @override
+  String get todoColumnContexts => 'Testuinguruak';
+  @override
+  String get todoColumnTags => 'Etiketak';
 
   // Task reminders (T-TD-07).
   @override
@@ -2117,7 +2123,7 @@ final class BasqueStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Itxi';
   @override
-  String get tabFiles => 'Fitxategiak';
+  String get tabFiles => 'Oharrak';
   @override
   String get tabSearch => 'Bilatu';
   @override
@@ -2126,6 +2132,24 @@ final class BasqueStrings extends Strings {
   String get quickNoteTitle => 'Ohar azkarra';
   @override
   String get treeEmpty => 'Oraindik ez dago oharrik';
+  @override
+  String get railHidePlace => 'Ezkutatu barratik';
+  @override
+  String get emptyLibraryTitle => 'Oraindik ez dago ezer hemen';
+  @override
+  String get emptyLibraryBody =>
+      'Ohar bakoitza Markdown fitxategi bat da aukeratu duzun karpetan.';
+  @override
+  String get emptyLibraryWrite => 'Idatzi lehen oharra';
+  @override
+  String get emptyLibraryWriteHint => 'Eman izena eta hasi idazten';
+  @override
+  String get emptyLibraryImportFolderHint =>
+      'Baita Obsidian-en gordailu bat ere';
+  @override
+  String get emptyLibraryImportNotion => 'Inportatu Notion-etik';
+  @override
+  String get emptyLibraryImportNotionHint => 'Esportatutako fitxategitik';
   @override
   String get selectANote => 'Hautatu ohar bat';
   @override
@@ -2609,6 +2633,10 @@ final class BasqueStrings extends Strings {
   @override
   String get journalEvents => 'Gertaerak';
   @override
+  String get journalDayEntry => 'Eguneko sarrera';
+  @override
+  String get journalDayTasks => 'Eguneko zereginak';
+  @override
   String journalWeek(int week) => '$week. astea';
   @override
   String journalDueOn(String day) => 'Epea: $day';
@@ -2654,7 +2682,21 @@ final class BasqueStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Bi editoreak gaituta';
   @override
-  String get paletteHint => 'Bilatu komandoak eta oharrak';
+  String get searchBoxLabel => 'Bilatu edo exekutatu';
+  @override
+  String get searchCloseTooltip => 'Itxi bilaketa';
+  @override
+  String get paletteAll => 'Denak';
+  @override
+  String get paletteShowAllBeside => 'Erakutsi emaitza guztiak alboan';
+  @override
+  String get paletteShowAll => 'Erakutsi emaitza guztiak';
+  @override
+  String paletteNewNote(String text) => 'Ohar berria «$text»';
+  @override
+  String get paletteFilterFooter => 'tab iragazteko';
+  @override
+  String get paletteHint => 'Bilatu oharrak, zereginak eta komandoak';
   @override
   String get paletteNoResults => 'Ez dago bat datorrenik';
   @override
@@ -3838,8 +3880,6 @@ final class BasqueStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Ezabatu zerbitzaritik';
   @override
-  String get syncTooltip => 'Sinkronizatu';
-  @override
   String get syncStageConnecting => 'Zerbitzarira konektatzen…';
   @override
   String get syncStageComparing => 'Zerbitzariarekin alderatzen…';
@@ -4152,9 +4192,8 @@ final class BasqueStrings extends Strings {
   String get tourCreateTitle => 'Sortu ohar bat';
   @override
   String get tourCreateBody =>
-      'Oharrak, zerrendak, ahots oharrak, txantiloiak eta karpetak '
-      'denak hemen hasten dira. Menu bera telefonoan botoi biribil '
-      'gisa agertzen da.';
+      'Oharrak, zerrendak, ahots oharrak, txantiloiak, karpetak eta ohar '
+      'azkarra hemen hasten dira denak.';
   @override
   String get tourNoteTitle => 'Ohar bat aldiko';
   @override
@@ -4185,19 +4224,53 @@ final class BasqueStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Ireki';
   @override
-  String get tourTabsTitle => 'Dena fitxa bat da';
-  @override
-  String get tourTabsBody =>
-      'Fitxategiak, zereginak, bilaketa, ohar azkarra, ezarpenak. '
-      'Komando paletak denak eta komando bakoitza lortzen ditu '
-      'teklatutik.';
-  @override
   String get tourDockTitle => 'Egitura, etiketak, historia';
   @override
   String get tourDockBody =>
       'Oharraren egitura, bere etiketak eta iraganeko bertsioak, '
       'alboan. Telefonoan oharraren menuak hiru berak irekitzen '
       'ditu.';
+  @override
+  String get tourLibraryTitle => 'Bibliotekaren menua';
+  @override
+  String get tourLibraryBody =>
+      'Zure bibliotekaren izena barraren hasieran agertzen da. Bere '
+      'menuak beste biblioteka bat irekitzen du, sinkronizazioa erakusten '
+      'du, karpeta bat inportatzen du eta hau ixten du.';
+  @override
+  String get tourPlacesBody =>
+      'Hasiera, Oharrak, Egin beharrekoa, Egunkaria, Liburuak eta '
+      'Ikasketa, bakoitza bere izenarekin. Eskuineko klikak bat irekitzen '
+      'du bere menua: ireki zure oharren alboan, edo ezkutatu barratik.';
+  @override
+  String get tourBarBody =>
+      'Gehien erabiltzen dituzun lau lekuak; Ezarpenak → Nabigazioa '
+      'atalak aukeratzen ditu. Gainerakoak Gehiago atalean daude.';
+  @override
+  String get tourColumnTitle => 'Zutabe bat leku bakoitzarentzat';
+  @override
+  String get tourColumnBody =>
+      'Oharren alboan, leku bakoitzak bere zutabea du: Oharren zuhaitza, '
+      'Egin beharrekoaren ikuspegiak, Egunkariaren hilabetea, Liburuen '
+      'apalak, Ikasketaren sortak. Zauden lekua sakatzeak erakutsi edo '
+      'ezkutatu egiten du.';
+  @override
+  String get tourSearchBody =>
+      'Oharrak, zereginak, aginduak eta ezarpenak bilaketa bakar batean: '
+      'idatzi horietako batera jauzi egiteko edo exekutatzeko.';
+  @override
+  String get tourCreatePhoneBody =>
+      '+ botoiak Berria orria irekitzen du: ohar bat, zeregin bat, '
+      'gertaera bat, gaurko egunkari sarrera eta gainerakoa. Sakatuta '
+      'mantenduz, lekuak egiteko duena egiten du.';
+  @override
+  String get tourMoreBody =>
+      'Barrak uzten dituen lekuak, gero liburutegia — aldatu, '
+      'sinkronizazioa, inportatu, zakarrontzia — eta Ezarpenak.';
+  @override
+  String get tourNotePhoneBody =>
+      'Pantailako oharra. Ireki dituzun oharrak irekita geratzen dira: '
+      'bere barrako zenbakiak zerrenda irekitzen du.';
   @override
   String welcomePageOf(int page, int of) => '$page / $of';
 
@@ -5029,6 +5102,23 @@ final class BasqueStrings extends Strings {
   String get navigationScopeDevice => 'Gailu honetan soilik';
 
   @override
+  String get tabMore => 'Gehiago';
+  @override
+  String get navigationPhoneBar => 'Telefonoaren barra';
+  @override
+  String get navigationPhoneBarHint =>
+      'Gehienez lau toki geratzen dira barran, gainerakoak «Gehiago» atalean '
+      'daude.';
+  @override
+  String backToPlace(String place) => 'itzuli hona: $place';
+  @override
+  String get morePlaces => 'Lekuak';
+  @override
+  String get moreImportConvert => 'Inportatu eta bihurtu';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? 'gatazka 1' : '$count gatazka';
+  @override
   String get navigationAlwaysShown => 'Beti ikusgai';
   @override
   String get featuresTitle => 'Eginbideak';
@@ -5679,11 +5769,6 @@ final class BasqueStrings extends Strings {
   String studyStatsStreak(int days) => 'Segida egunetan: $days';
   @override
   String get studyStatsToday => 'Gaur';
-  @override
-  String get studyOfferBody =>
-      'Ikasketak zure mazoak erakusten ditu. Nabigazioan erakutsi?';
-  @override
-  String get studyOfferAction => 'Erakutsi';
   @override
   String get settingsNewCardsPerDay => 'Txartel berriak eguneko';
   @override
@@ -6578,16 +6663,12 @@ final class BasqueStrings extends Strings {
   String get shelfCatalogs => 'Katalogoak';
   @override
   String get featureOffCatalogs =>
-      'Katalogorik ez: apalak liburutegiaren beraren liburuak bakarrik '
-      'gordetzen ditu.';
+      'Katalogorik ez: liburutegiaren beraren liburuak bakarrik.';
   @override
   String get shelfAddCatalog => 'Gehitu katalogoa';
   @override
   String get shelfNoCatalogs =>
       'Oraindik ez dago katalogorik. Gehitu bat bere liburuak arakatzeko.';
-  @override
-  String get shelfOfferBody =>
-      'Apalak zure katalogoak eta liburuak biltzen ditu. Nabigazioan erakutsi?';
   @override
   String get catalogEdit => 'Editatu';
   @override
@@ -6678,7 +6759,7 @@ final class BasqueStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Deskargatu liburutegira';
   @override
-  String get tabShelf => 'Apala';
+  String get tabShelf => 'Liburuak';
   @override
   String get shelfInLibrary => 'Liburutegian';
   @override

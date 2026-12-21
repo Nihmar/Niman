@@ -2014,6 +2014,12 @@ final class BulgarianStrings extends Strings {
   String get todoAddContext => '@ Контекст';
   @override
   String get todoAddHashtag => '# Етикет';
+  @override
+  String get todoColumnProjects => 'Проекти';
+  @override
+  String get todoColumnContexts => 'Контексти';
+  @override
+  String get todoColumnTags => 'Етикети';
 
   // Task reminders (T-TD-07).
   @override
@@ -2118,7 +2124,7 @@ final class BulgarianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Затвори';
   @override
-  String get tabFiles => 'Файлове';
+  String get tabFiles => 'Бележки';
   @override
   String get tabSearch => 'Търсене';
   @override
@@ -2127,6 +2133,23 @@ final class BulgarianStrings extends Strings {
   String get quickNoteTitle => 'Бърза бележка';
   @override
   String get treeEmpty => 'Все още няма бележки';
+  @override
+  String get railHidePlace => 'Скриване от лентата';
+  @override
+  String get emptyLibraryTitle => 'Тук още няма нищо';
+  @override
+  String get emptyLibraryBody =>
+      'Всяка бележка е файл Markdown в избраната от вас папка.';
+  @override
+  String get emptyLibraryWrite => 'Напишете първата бележка';
+  @override
+  String get emptyLibraryWriteHint => 'Дайте ѝ име и започнете да пишете';
+  @override
+  String get emptyLibraryImportFolderHint => 'Също и хранилище на Obsidian';
+  @override
+  String get emptyLibraryImportNotion => 'Импортиране от Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'От експортирания файл';
   @override
   String get selectANote => 'Изберете бележка';
   @override
@@ -2611,6 +2634,10 @@ final class BulgarianStrings extends Strings {
   @override
   String get journalEvents => 'Събития';
   @override
+  String get journalDayEntry => 'Запис за деня';
+  @override
+  String get journalDayTasks => 'Задачи за деня';
+  @override
   String journalWeek(int week) => 'Седмица $week';
   @override
   String journalDueOn(String day) => 'Срок $day';
@@ -2655,7 +2682,21 @@ final class BulgarianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'С двата включени редактора';
   @override
-  String get paletteHint => 'Търсене на команди и бележки';
+  String get searchBoxLabel => 'Търсене или изпълнение';
+  @override
+  String get searchCloseTooltip => 'Затваряне на търсенето';
+  @override
+  String get paletteAll => 'Всичко';
+  @override
+  String get paletteShowAllBeside => 'Показване на всички резултати отстрани';
+  @override
+  String get paletteShowAll => 'Показване на всички резултати';
+  @override
+  String paletteNewNote(String text) => 'Нова бележка „$text“';
+  @override
+  String get paletteFilterFooter => 'tab за филтриране';
+  @override
+  String get paletteHint => 'Търсене на бележки, задачи и команди';
   @override
   String get paletteNoResults => 'Няма съвпадения';
   @override
@@ -3834,8 +3875,6 @@ final class BulgarianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Изтрий от сървъра';
   @override
-  String get syncTooltip => 'Синхронизирай';
-  @override
   String get syncStageConnecting => 'Свързване със сървъра…';
   @override
   String get syncStageComparing => 'Сравняване със сървъра…';
@@ -4138,9 +4177,8 @@ final class BulgarianStrings extends Strings {
   String get tourCreateTitle => 'Създай бележка';
   @override
   String get tourCreateBody =>
-      'Бележки, списъци, гласови бележки, шаблони и папки започват '
-      'всички оттук. Същото меню се появява на телефона като кръгъл '
-      'бутон.';
+      'Бележки, списъци, гласови бележки, шаблони, папки и бързата '
+      'бележка започват всички оттук.';
   @override
   String get tourNoteTitle => 'Една бележка наведнъж';
   @override
@@ -4169,18 +4207,51 @@ final class BulgarianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Отвори го';
   @override
-  String get tourTabsTitle => 'Всичко е раздел';
-  @override
-  String get tourTabsBody =>
-      'Файлове, задачи, търсене, бързата бележка, настройки. '
-      'Палитрата с команди достига до всички, и до всяка команда, '
-      'от клавиатурата.';
-  @override
   String get tourDockTitle => 'Структура, етикети, история';
   @override
   String get tourDockBody =>
       'Структурата на бележката, етикетите и предишните ѝ версии, '
       'отстрани. На телефона менюто на бележката отваря същите три.';
+  @override
+  String get tourLibraryTitle => 'Менюто на библиотеката';
+  @override
+  String get tourLibraryBody =>
+      'Твоята библиотека е наименувана в началото на лентата. Менюто ѝ '
+      'отваря друга библиотека, показва синхронизацията, внася папка и '
+      'затваря тази.';
+  @override
+  String get tourPlacesBody =>
+      'Начало, Бележки, Задачи, Дневник, Книги и Учене, всяко със своето '
+      'име. Десен клик върху едно отваря менюто му: отвори го до '
+      'бележките или го скрий от лентата.';
+  @override
+  String get tourBarBody =>
+      'Четирите места, които използваш най-много; избираш ги в Настройки '
+      '→ Навигация. Останалите са под Още.';
+  @override
+  String get tourColumnTitle => 'Колона за всяко място';
+  @override
+  String get tourColumnBody =>
+      'До бележките всяко място има своя колона: дървото на Бележки, '
+      'изгледите на Задачи, месеца на Дневника, рафтовете на Книги, '
+      'тестетата на Учене. Натискането на мястото, на което си, я показва '
+      'или скрива.';
+  @override
+  String get tourSearchBody =>
+      'Бележки, задачи, команди и настройки в едно търсене: пиши, за да '
+      'скочиш до едно от тях или да го изпълниш.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Плюсът отваря листа Нов: бележка, задача, събитие, днешния запис в '
+      'дневника и друго. Задържан, прави онова, за което е мястото.';
+  @override
+  String get tourMoreBody =>
+      'Местата, които лентата пропуска, после библиотеката — смяна, '
+      'синхронизация, внасяне, кошът — и Настройки.';
+  @override
+  String get tourNotePhoneBody =>
+      'Бележката на екрана. Отворените бележки остават отворени: числото '
+      'в лентата ѝ отваря списъка им.';
   @override
   String welcomePageOf(int page, int of) => '$page от $of';
 
@@ -5004,6 +5075,22 @@ final class BulgarianStrings extends Strings {
   String get navigationScopeDevice => 'Само на това устройство';
 
   @override
+  String get tabMore => 'Още';
+  @override
+  String get navigationPhoneBar => 'Лента на телефона';
+  @override
+  String get navigationPhoneBarHint =>
+      'В лентата има до четири места, останалите са в „Още“.';
+  @override
+  String backToPlace(String place) => 'назад към $place';
+  @override
+  String get morePlaces => 'Места';
+  @override
+  String get moreImportConvert => 'Внос и преобразуване';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 конфликт' : '$count конфликта';
+  @override
   String get navigationAlwaysShown => 'Винаги показано';
   @override
   String get featuresTitle => 'Функции';
@@ -5648,11 +5735,6 @@ final class BulgarianStrings extends Strings {
   String studyStatsStreak(int days) => 'Серия в дни: $days';
   @override
   String get studyStatsToday => 'Днес';
-  @override
-  String get studyOfferBody =>
-      'Учене показва тестетата ви. Да се покаже ли в навигацията?';
-  @override
-  String get studyOfferAction => 'Покажи';
   @override
   String get settingsNewCardsPerDay => 'Нови карти на ден';
   @override
@@ -6535,15 +6617,12 @@ final class BulgarianStrings extends Strings {
   String get shelfCatalogs => 'Каталози';
   @override
   String get featureOffCatalogs =>
-      'Без каталози: рафтът показва само книгите на самата библиотека.';
+      'Без каталози: само книгите на самата библиотека.';
   @override
   String get shelfAddCatalog => 'Добавяне на каталог';
   @override
   String get shelfNoCatalogs =>
       'Още няма каталози. Добавете един, за да разглеждате книгите му.';
-  @override
-  String get shelfOfferBody =>
-      'Рафтът съдържа вашите каталози и книги. Да се покаже ли в навигацията?';
   @override
   String get catalogEdit => 'Редактиране';
   @override
@@ -6632,7 +6711,7 @@ final class BulgarianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Изтегли в библиотеката';
   @override
-  String get tabShelf => 'Рафт';
+  String get tabShelf => 'Книги';
   @override
   String get shelfInLibrary => 'В библиотеката';
   @override

@@ -33,7 +33,8 @@ Future<void> openOutside(
 ///
 /// The [actions] sit to the left of that last button, on the side the row
 /// grows from: the name gives them its room, and nothing already on the
-/// row moves.
+/// row moves. In a pane narrower than the buttons they scroll, from their
+/// end.
 final class AttachmentBar extends StatelessWidget {
   /// The row for the attachment at [path].
   const new({
@@ -59,30 +60,47 @@ final class AttachmentBar extends StatelessWidget {
       top: false,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                p.basename(path),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
+        child: LayoutBuilder(
+          builder: (context, constraints) => Row(
+            children: [
+              Expanded(
+                child: Text(
+                  p.basename(path),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
                 ),
               ),
-            ),
-            ...actions,
-            if (supportsOpenInDefaultApp)
-              IconButton(
-                key: const Key('attachment-open-outside'),
-                tooltip: AppStrings.openInDefaultApp,
-                icon: const Icon(Icons.open_in_new),
-                visualDensity: VisualDensity.compact,
-                onPressed: () => unawaited(
-                  openOutside(context, path: path, launcher: launcher),
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: constraints.maxWidth),
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  reverse: true,
+                  child: Row(
+                    children: [
+                      ...actions,
+                      if (supportsOpenInDefaultApp)
+                        IconButton(
+                          key: const Key('attachment-open-outside'),
+                          tooltip: AppStrings.openInDefaultApp,
+                          icon: const Icon(Icons.open_in_new),
+                          visualDensity: VisualDensity.compact,
+                          onPressed: () => unawaited(
+                            openOutside(
+                              context,
+                              path: path,
+                              launcher: launcher,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
               ),
-          ],
+            ],
+          ),
         ),
       ),
     );

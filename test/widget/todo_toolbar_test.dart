@@ -108,21 +108,40 @@ void main() {
   Badge dot(WidgetTester tester) =>
       tester.widget<Badge>(key('todo-filter-dot'));
 
+  /// The phone's control: one menu, and what it holds opens from it.
+  Future<void> inMenu(WidgetTester tester, String item) async {
+    await tester.tap(key('todo-menu'));
+    await settle(tester);
+    await tester.tap(key('todo-menu-$item'));
+    await settle(tester);
+  }
+
   group('the phone app bar', () {
-    testWidgets('has help, Filter and Sort as outline icons, in that order', (
+    testWidgets('has one menu with Filter, Sort and help, as outline icons', (
       tester,
     ) async {
       await pumpPhone(tester, ['a']);
       expect(
         find.byType(TodoToolbar),
         findsNothing,
-        reason: 'the bar has them',
+        reason: 'the bar has the menu',
       );
-      final help = tester.getCenter(key('todo-help')).dx;
-      final filter = tester.getCenter(key('todo-filter-button')).dx;
-      final sort = tester.getCenter(key('todo-sort-button')).dx;
-      expect(help, lessThan(filter));
+      // One slot in the bar, not three buttons: Search and the open notes
+      // stay where they are from a place to the next.
+      for (final gone in [
+        'todo-help',
+        'todo-filter-button',
+        'todo-sort-button',
+      ]) {
+        expect(key(gone), findsNothing, reason: gone);
+      }
+      await tester.tap(key('todo-menu'));
+      await settle(tester);
+      final filter = tester.getCenter(key('todo-menu-filter')).dy;
+      final sort = tester.getCenter(key('todo-menu-sort')).dy;
+      final help = tester.getCenter(key('todo-menu-help')).dy;
       expect(filter, lessThan(sort));
+      expect(sort, lessThan(help));
       expect(find.byIcon(Icons.help_outline), findsOneWidget);
       expect(find.byIcon(Icons.filter_alt_outlined), findsOneWidget);
       expect(find.byIcon(Icons.sort_outlined), findsOneWidget);
@@ -133,25 +152,19 @@ void main() {
       expect(key('todo-count'), findsNothing);
     });
 
-    testWidgets('the Filter icon takes the accent and a dot while a filter is '
-        'active', (tester) async {
+    testWidgets('the menu takes a dot while a filter is active', (
+      tester,
+    ) async {
       await pumpPhone(tester, ['a +p']);
-      final scheme = Theme.of(tester.element(key('todo-filter-button')))
-          .colorScheme;
-      Color? iconColor() =>
-          tester.widget<Icon>(find.byIcon(Icons.filter_alt_outlined)).color;
-
       expect(dot(tester).isLabelVisible, isFalse);
-      expect(iconColor(), isNull);
-      final idle = tester.getRect(find.byIcon(Icons.filter_alt_outlined));
+      final idle = tester.getRect(find.byIcon(Icons.more_vert));
 
       view.toggleToken('+p');
       await tester.pump();
       expect(dot(tester).isLabelVisible, isTrue);
       expect(dot(tester).label, isNull, reason: 'a dot, not a count');
-      expect(iconColor(), scheme.primary);
       expect(
-        tester.getRect(find.byIcon(Icons.filter_alt_outlined)),
+        tester.getRect(find.byIcon(Icons.more_vert)),
         idle,
         reason: 'nothing moves',
       );
@@ -167,8 +180,7 @@ void main() {
       tester,
     ) async {
       await pumpPhone(tester, ['a +p due:2026-09-01', 'b +q']);
-      await tester.tap(key('todo-filter-button'));
-      await settle(tester);
+      await inMenu(tester, 'filter');
       for (final range in TodoDueRange.values) {
         expect(key('todo-due-${range.name}'), findsOneWidget);
       }
@@ -199,8 +211,7 @@ void main() {
     testWidgets('Sort opens a menu of the three keys, the current one '
         'checked', (tester) async {
       await pumpPhone(tester, ['(B) bee', '(A) aye']);
-      await tester.tap(key('todo-sort-button'));
-      await settle(tester);
+      await inMenu(tester, 'sort');
       for (final sort in TodoSort.values) {
         expect(key('todo-sort-${sort.name}'), findsOneWidget);
       }
@@ -218,8 +229,7 @@ void main() {
       expect(view.filter.sort, TodoSort.priority);
       expect(find.text('Priority A'), findsOneWidget);
 
-      await tester.tap(key('todo-sort-button'));
-      await settle(tester);
+      await inMenu(tester, 'sort');
       expect(
         find.descendant(
           of: key('todo-sort-priority'),
@@ -231,8 +241,7 @@ void main() {
 
     testWidgets('help opens the todo.txt reference', (tester) async {
       await pumpPhone(tester, ['a']);
-      await tester.tap(key('todo-help'));
-      await settle(tester);
+      await inMenu(tester, 'help');
       expect(find.text('The todo.txt format'), findsOneWidget);
     });
   });

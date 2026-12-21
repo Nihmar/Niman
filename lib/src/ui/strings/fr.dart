@@ -2059,6 +2059,12 @@ final class FrenchStrings extends Strings {
   String get todoAddContext => '@ Contexte';
   @override
   String get todoAddHashtag => '# Étiquette';
+  @override
+  String get todoColumnProjects => 'Projets';
+  @override
+  String get todoColumnContexts => 'Contextes';
+  @override
+  String get todoColumnTags => 'Étiquettes';
 
   // Task reminders (T-TD-07).
   @override
@@ -2162,7 +2168,7 @@ final class FrenchStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Fermer';
   @override
-  String get tabFiles => 'Fichiers';
+  String get tabFiles => 'Notes';
   @override
   String get tabSearch => 'Recherche';
   @override
@@ -2171,6 +2177,24 @@ final class FrenchStrings extends Strings {
   String get quickNoteTitle => 'Note rapide';
   @override
   String get treeEmpty => 'Aucune note pour l’instant';
+  @override
+  String get railHidePlace => 'Masquer de la barre';
+  @override
+  String get emptyLibraryTitle => 'Il n’y a encore rien ici';
+  @override
+  String get emptyLibraryBody =>
+      'Chaque note est un fichier Markdown dans le dossier que vous avez '
+      'choisi.';
+  @override
+  String get emptyLibraryWrite => 'Écrire la première note';
+  @override
+  String get emptyLibraryWriteHint => 'Donnez-lui un nom et commencez à écrire';
+  @override
+  String get emptyLibraryImportFolderHint => 'Un coffre Obsidian aussi';
+  @override
+  String get emptyLibraryImportNotion => 'Importer depuis Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'À partir du fichier exporté';
   @override
   String get selectANote => 'Sélectionnez une note';
   @override
@@ -2670,6 +2694,10 @@ final class FrenchStrings extends Strings {
   @override
   String get journalEvents => 'Événements';
   @override
+  String get journalDayEntry => 'Entrée du jour';
+  @override
+  String get journalDayTasks => 'Tâches du jour';
+  @override
   String journalWeek(int week) => 'Semaine $week';
   @override
   String journalDueOn(String day) => 'À faire pour le $day';
@@ -2716,7 +2744,21 @@ final class FrenchStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Avec les deux éditeurs activés';
   @override
-  String get paletteHint => 'Chercher des commandes et des notes';
+  String get searchBoxLabel => 'Chercher ou exécuter';
+  @override
+  String get searchCloseTooltip => 'Fermer la recherche';
+  @override
+  String get paletteAll => 'Tout';
+  @override
+  String get paletteShowAllBeside => 'Afficher tous les résultats à côté';
+  @override
+  String get paletteShowAll => 'Afficher tous les résultats';
+  @override
+  String paletteNewNote(String text) => 'Nouvelle note «\u00A0$text\u00A0»';
+  @override
+  String get paletteFilterFooter => 'tab pour filtrer';
+  @override
+  String get paletteHint => 'Chercher des notes, des tâches et des commandes';
   @override
   String get paletteNoResults => 'Aucun résultat';
   @override
@@ -3929,8 +3971,6 @@ final class FrenchStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Supprimer du serveur';
   @override
-  String get syncTooltip => 'Synchroniser';
-  @override
   String get syncStageConnecting => 'Connexion au serveur…';
   @override
   String get syncStageComparing => 'Comparaison avec le serveur…';
@@ -4247,9 +4287,8 @@ final class FrenchStrings extends Strings {
   String get tourCreateTitle => 'Créer une note';
   @override
   String get tourCreateBody =>
-      'Notes, listes, notes vocales, modèles et dossiers commencent '
-      'tous ici. Le même menu apparaît sur téléphone comme le '
-      'bouton rond.';
+      'Notes, listes, notes vocales, modèles, dossiers et la note rapide '
+      'commencent tous ici.';
   @override
   String get tourNoteTitle => 'Une note à la fois';
   @override
@@ -4280,19 +4319,53 @@ final class FrenchStrings extends Strings {
   @override
   String get tourCheatsheetOpen => "L'ouvrir";
   @override
-  String get tourTabsTitle => 'Tout est un onglet';
-  @override
-  String get tourTabsBody =>
-      'Fichiers, tâches, recherche, la note rapide, paramètres. La '
-      'palette de commandes les atteint tous, et chaque commande, '
-      'au clavier.';
-  @override
   String get tourDockTitle => 'Plan, étiquettes, historique';
   @override
   String get tourDockBody =>
       'Le plan de la note, ses étiquettes et ses versions passées, '
       'à côté. Sur téléphone, le menu de la note ouvre les mêmes '
       'trois.';
+  @override
+  String get tourLibraryTitle => 'Le menu de la bibliothèque';
+  @override
+  String get tourLibraryBody =>
+      'Votre bibliothèque est nommée en tête de la barre. Son menu ouvre '
+      'une autre bibliothèque, montre la synchronisation, importe un '
+      'dossier et ferme celle-ci.';
+  @override
+  String get tourPlacesBody =>
+      'Accueil, Notes, Tâches, Journal, Livres et Révision, chacun avec '
+      "son nom. Un clic droit sur l'un d'eux ouvre son menu : l'afficher "
+      'à côté de vos notes, ou le masquer de la barre.';
+  @override
+  String get tourBarBody =>
+      'Les quatre lieux que vous utilisez le plus ; Paramètres → '
+      'Navigation les choisit. Les autres sont sous Plus.';
+  @override
+  String get tourColumnTitle => 'Une colonne pour chaque lieu';
+  @override
+  String get tourColumnBody =>
+      "À côté des notes, chaque lieu a sa propre colonne : l'arborescence "
+      'de Notes, les vues de Tâches, le mois du Journal, les étagères de '
+      "Livres, les paquets de Révision. Appuyer sur le lieu où l'on est "
+      "l'affiche ou la masque.";
+  @override
+  String get tourSearchBody =>
+      'Notes, tâches, commandes et paramètres dans une seule recherche : '
+      "tapez pour sauter à l'un d'eux, ou pour l'exécuter.";
+  @override
+  String get tourCreatePhoneBody =>
+      'Le + ouvre la feuille Nouveau : une note, une tâche, un événement, '
+      "l'entrée du journal d'aujourd'hui et le reste. Maintenu appuyé, il "
+      'fait ce pour quoi le lieu existe.';
+  @override
+  String get tourMoreBody =>
+      'Les lieux que la barre laisse de côté, puis la bibliothèque — '
+      'changer, synchronisation, import, corbeille — et les Paramètres.';
+  @override
+  String get tourNotePhoneBody =>
+      "La note à l'écran. Les notes que vous avez ouvertes restent "
+      'ouvertes : le nombre dans sa barre ouvre la liste.';
   @override
   String welcomePageOf(int page, int of) => '$page sur $of';
 
@@ -5135,6 +5208,23 @@ final class FrenchStrings extends Strings {
   String get navigationScopeDevice => 'Seulement sur cet appareil';
 
   @override
+  String get tabMore => 'Plus';
+  @override
+  String get navigationPhoneBar => 'Barre du téléphone';
+  @override
+  String get navigationPhoneBarHint =>
+      'Jusqu’à quatre lieux restent dans la barre, les autres sont sous « '
+      'Plus ».';
+  @override
+  String backToPlace(String place) => 'retour à $place';
+  @override
+  String get morePlaces => 'Lieux';
+  @override
+  String get moreImportConvert => 'Importer et convertir';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 conflit' : '$count conflits';
+  @override
   String get navigationAlwaysShown => 'Toujours affiché';
   @override
   String get featuresTitle => 'Fonctions';
@@ -5782,11 +5872,6 @@ final class FrenchStrings extends Strings {
   String studyStatsStreak(int days) => 'Série en jours : $days';
   @override
   String get studyStatsToday => "Aujourd'hui";
-  @override
-  String get studyOfferBody =>
-      'Révision liste vos paquets. L’afficher dans la navigation ?';
-  @override
-  String get studyOfferAction => 'Afficher';
   @override
   String get settingsNewCardsPerDay => 'Nouvelles cartes par jour';
   @override
@@ -6694,18 +6779,13 @@ final class FrenchStrings extends Strings {
   String get shelfCatalogs => 'Catalogues';
   @override
   String get featureOffCatalogs =>
-      "Pas de catalogues : l'Étagère ne garde que les livres de la "
-      'bibliothèque elle-même.';
+      'Pas de catalogues : seulement les livres de la bibliothèque elle-même.';
   @override
   String get shelfAddCatalog => 'Ajouter un catalogue';
   @override
   String get shelfNoCatalogs =>
       "Aucun catalogue pour l'instant. Ajoutez-en un pour parcourir ses "
       'livres.';
-  @override
-  String get shelfOfferBody =>
-      "L'Étagère réunit vos catalogues et vos livres. L'afficher dans la "
-      'navigation ?';
   @override
   String get catalogEdit => 'Modifier';
   @override
@@ -6799,7 +6879,7 @@ final class FrenchStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Télécharger dans la bibliothèque';
   @override
-  String get tabShelf => 'Étagère';
+  String get tabShelf => 'Livres';
   @override
   String get shelfInLibrary => 'Dans la bibliothèque';
   @override

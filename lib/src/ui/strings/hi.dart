@@ -1966,6 +1966,12 @@ final class HindiStrings extends Strings {
   String get todoAddContext => '@ संदर्भ';
   @override
   String get todoAddHashtag => '# टैग';
+  @override
+  String get todoColumnProjects => 'प्रोजेक्ट';
+  @override
+  String get todoColumnContexts => 'संदर्भ';
+  @override
+  String get todoColumnTags => 'टैग';
 
   // Task reminders (T-TD-07).
   @override
@@ -2066,7 +2072,7 @@ final class HindiStrings extends Strings {
   @override
   String get windowCloseTooltip => 'बंद करें';
   @override
-  String get tabFiles => 'फ़ाइलें';
+  String get tabFiles => 'नोट';
   @override
   String get tabSearch => 'खोज';
   @override
@@ -2075,6 +2081,23 @@ final class HindiStrings extends Strings {
   String get quickNoteTitle => 'क्विक नोट';
   @override
   String get treeEmpty => 'अभी कोई नोट नहीं';
+  @override
+  String get railHidePlace => 'बार से छिपाएँ';
+  @override
+  String get emptyLibraryTitle => 'यहाँ अभी कुछ नहीं है';
+  @override
+  String get emptyLibraryBody =>
+      'हर नोट आपके चुने फ़ोल्डर में एक Markdown फ़ाइल है।';
+  @override
+  String get emptyLibraryWrite => 'पहला नोट लिखें';
+  @override
+  String get emptyLibraryWriteHint => 'नाम दें और लिखना शुरू करें';
+  @override
+  String get emptyLibraryImportFolderHint => 'Obsidian वॉल्ट भी';
+  @override
+  String get emptyLibraryImportNotion => 'Notion से आयात करें';
+  @override
+  String get emptyLibraryImportNotionHint => 'निर्यात की गई फ़ाइल से';
   @override
   String get selectANote => 'एक नोट चुनें';
   @override
@@ -2546,6 +2569,10 @@ final class HindiStrings extends Strings {
   @override
   String get journalEvents => 'ईवेंट';
   @override
+  String get journalDayEntry => 'दिन की प्रविष्टि';
+  @override
+  String get journalDayTasks => 'दिन के कार्य';
+  @override
   String journalWeek(int week) => 'सप्ताह $week';
   @override
   String journalDueOn(String day) => 'नियत तिथि $day';
@@ -2588,7 +2615,21 @@ final class HindiStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'दोनों एडिटर चालू होने पर';
   @override
-  String get paletteHint => 'कमांड और नोट खोजें';
+  String get searchBoxLabel => 'खोजें या चलाएँ';
+  @override
+  String get searchCloseTooltip => 'खोज बंद करें';
+  @override
+  String get paletteAll => 'सभी';
+  @override
+  String get paletteShowAllBeside => 'सभी परिणाम बगल में दिखाएँ';
+  @override
+  String get paletteShowAll => 'सभी परिणाम दिखाएँ';
+  @override
+  String paletteNewNote(String text) => 'नया नोट “$text”';
+  @override
+  String get paletteFilterFooter => 'फ़िल्टर के लिए tab';
+  @override
+  String get paletteHint => 'नोट, कार्य और कमांड खोजें';
   @override
   String get paletteNoResults => 'कुछ नहीं मिला';
   @override
@@ -3748,8 +3789,6 @@ final class HindiStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'सर्वर से हटाएँ';
   @override
-  String get syncTooltip => 'सिंक करें';
-  @override
   String get syncStageConnecting => 'सर्वर से जुड़ रहा है…';
   @override
   String get syncStageComparing => 'सर्वर से तुलना हो रही है…';
@@ -4045,8 +4084,8 @@ final class HindiStrings extends Strings {
   String get tourCreateTitle => 'नोट बनाएँ';
   @override
   String get tourCreateBody =>
-      'नोट, सूचियाँ, वॉइस नोट, टेम्पलेट और फ़ोल्डर सब यहीं से शुरू '
-      'होते हैं। फ़ोन पर वही मेन्यू गोल बटन के रूप में दिखता है।';
+      'नोट, सूचियाँ, वॉइस नोट, टेम्पलेट, फ़ोल्डर और क्विक नोट सब यहीं से '
+      'शुरू होते हैं।';
   @override
   String get tourNoteTitle => 'एक बार में एक नोट';
   @override
@@ -4075,17 +4114,51 @@ final class HindiStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'इसे खोलें';
   @override
-  String get tourTabsTitle => 'सब कुछ एक टैब है';
-  @override
-  String get tourTabsBody =>
-      'फ़ाइलें, काम, खोज, क्विक नोट, सेटिंग्स। कमांड पैलेट कीबोर्ड '
-      'से हर एक तक, और हर कमांड तक पहुँचता है।';
-  @override
   String get tourDockTitle => 'रूपरेखा, टैग, इतिहास';
   @override
   String get tourDockBody =>
       'नोट की रूपरेखा, उसके टैग और उसके पुराने संस्करण, बगल में। '
       'फ़ोन पर नोट का मेन्यू वही तीन खोलता है।';
+  @override
+  String get tourLibraryTitle => 'लाइब्रेरी का मेन्यू';
+  @override
+  String get tourLibraryBody =>
+      'आपकी लाइब्रेरी का नाम बार के सिरे पर दिखता है। उसका मेन्यू दूसरी '
+      'लाइब्रेरी खोलता है, सिंक दिखाता है, फ़ोल्डर इम्पोर्ट करता है और '
+      'इसे बंद करता है।';
+  @override
+  String get tourPlacesBody =>
+      'होम, नोट, कार्य, डायरी, किताबें और अध्ययन, हर एक अपने नाम के साथ। '
+      'किसी पर राइट-क्लिक करने से उसका मेन्यू खुलता है: उसे अपने नोट के '
+      'बगल में खोलें, या बार से छिपाएँ।';
+  @override
+  String get tourBarBody =>
+      'चार जगहें जो आप सबसे ज़्यादा इस्तेमाल करते हैं; इन्हें सेटिंग → '
+      'नेविगेशन चुनती है। बाकी और के नीचे हैं।';
+  @override
+  String get tourColumnTitle => 'हर जगह का अपना कॉलम';
+  @override
+  String get tourColumnBody =>
+      'नोट के बगल में हर जगह का अपना कॉलम है: नोट का ट्री, कार्य के व्यू, '
+      'डायरी का महीना, किताबों की शेल्फ़, अध्ययन के डेक। जिस जगह पर हैं '
+      'उसे दबाने से कॉलम दिखता या छिपता है।';
+  @override
+  String get tourSearchBody =>
+      'नोट, कार्य, कमांड और सेटिंग एक ही खोज में: किसी एक पर कूदने या उसे '
+      'चलाने के लिए टाइप करें।';
+  @override
+  String get tourCreatePhoneBody =>
+      '+ नया शीट खोलता है: एक नोट, एक कार्य, एक ईवेंट, आज की डायरी '
+      'प्रविष्टि और बाकी। दबाए रखने पर वह वही बनाता है जिसके लिए वह जगह '
+      'है।';
+  @override
+  String get tourMoreBody =>
+      'वे जगहें जिन्हें बार छोड़ देता है, फिर लाइब्रेरी — बदलना, सिंक, '
+      'इम्पोर्ट, ट्रैश — और सेटिंग।';
+  @override
+  String get tourNotePhoneBody =>
+      'स्क्रीन पर नोट। जो नोट आपने खोले वे खुले रहते हैं: उसके बार की '
+      'गिनती उनकी सूची खोलती है।';
   @override
   String welcomePageOf(int page, int of) => '$page / $of';
 
@@ -4910,6 +4983,22 @@ final class HindiStrings extends Strings {
   String get navigationScopeDevice => 'केवल इस डिवाइस पर';
 
   @override
+  String get tabMore => 'और';
+  @override
+  String get navigationPhoneBar => 'फ़ोन बार';
+  @override
+  String get navigationPhoneBarHint =>
+      'बार में चार तक जगहें रहती हैं, बाकी ‘और’ में हैं।';
+  @override
+  String backToPlace(String place) => '$place पर वापस';
+  @override
+  String get morePlaces => 'जगहें';
+  @override
+  String get moreImportConvert => 'आयात और रूपांतरण';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 टकराव' : '$count टकराव';
+  @override
   String get navigationAlwaysShown => 'हमेशा दिखाया गया';
   @override
   String get featuresTitle => 'सुविधाएँ';
@@ -5542,11 +5631,6 @@ final class HindiStrings extends Strings {
   String studyStatsStreak(int days) => 'दिनों में लगातार क्रम: $days';
   @override
   String get studyStatsToday => 'आज';
-  @override
-  String get studyOfferBody =>
-      'अध्ययन आपके डेक दिखाता है। क्या इसे नेविगेशन में दिखाएँ?';
-  @override
-  String get studyOfferAction => 'दिखाएँ';
   @override
   String get settingsNewCardsPerDay => 'प्रतिदिन नए कार्ड';
   @override
@@ -6419,15 +6503,12 @@ final class HindiStrings extends Strings {
   String get shelfCatalogs => 'कैटलॉग';
   @override
   String get featureOffCatalogs =>
-      'कैटलॉग नहीं: शेल्फ़ में केवल लाइब्रेरी की अपनी किताबें रहती हैं।';
+      'कैटलॉग नहीं: केवल लाइब्रेरी की अपनी किताबें।';
   @override
   String get shelfAddCatalog => 'कैटलॉग जोड़ें';
   @override
   String get shelfNoCatalogs =>
       'अभी कोई कैटलॉग नहीं है। उसकी किताबें देखने के लिए एक जोड़ें।';
-  @override
-  String get shelfOfferBody =>
-      'शेल्फ़ में आपके कैटलॉग और किताबें रहती हैं। इसे नेविगेशन में दिखाएँ?';
   @override
   String get catalogEdit => 'संपादित करें';
   @override
@@ -6518,7 +6599,7 @@ final class HindiStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'लाइब्रेरी में डाउनलोड करें';
   @override
-  String get tabShelf => 'शेल्फ़';
+  String get tabShelf => 'किताबें';
   @override
   String get shelfInLibrary => 'लाइब्रेरी में';
   @override

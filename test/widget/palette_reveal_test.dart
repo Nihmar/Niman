@@ -136,6 +136,14 @@ void main() {
       tester,
     ) async {
       await openPalette(tester);
+      // The last row is the one set apart, under the list: all the results.
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+      await tester.pumpAndSettle();
+      final showAll = find.byKey(const Key('palette-show-all'));
+      expect(showAll, findsOne);
+      expect(tester.getRect(showAll).bottom, lessThan(600));
+
+      // One more up is the last row of the list, brought into view.
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
       await tester.pumpAndSettle();
       // The list is lazy: the rows built are the ones near the end.
@@ -143,7 +151,7 @@ void main() {
         for (var i = 0; i < 300; i++)
           if (find.byKey(Key('palette-item-$i')).evaluate().isNotEmpty) i,
       ];
-      final last = built.last;
+      final last = built.where((i) => i < built.last).last;
       expect(last, greaterThan(20));
       expect(inView(tester, find.byKey(Key('palette-item-$last'))), isTrue);
     });

@@ -1985,6 +1985,12 @@ final class EstonianStrings extends Strings {
   String get todoAddContext => '@ Kontekst';
   @override
   String get todoAddHashtag => '# Sild';
+  @override
+  String get todoColumnProjects => 'Projektid';
+  @override
+  String get todoColumnContexts => 'Kontekstid';
+  @override
+  String get todoColumnTags => 'Sildid';
 
   // Task reminders (T-TD-07).
   @override
@@ -2084,7 +2090,7 @@ final class EstonianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Sulge';
   @override
-  String get tabFiles => 'Failid';
+  String get tabFiles => 'Märkmed';
   @override
   String get tabSearch => 'Otsing';
   @override
@@ -2093,6 +2099,23 @@ final class EstonianStrings extends Strings {
   String get quickNoteTitle => 'Kiirmärge';
   @override
   String get treeEmpty => 'Märgist ei ole veel';
+  @override
+  String get railHidePlace => 'Peida ribalt';
+  @override
+  String get emptyLibraryTitle => 'Siin pole veel midagi';
+  @override
+  String get emptyLibraryBody =>
+      'Iga märge on Markdown-fail sinu valitud kaustas.';
+  @override
+  String get emptyLibraryWrite => 'Kirjuta esimene märge';
+  @override
+  String get emptyLibraryWriteHint => 'Pane sellele nimi ja alusta kirjutamist';
+  @override
+  String get emptyLibraryImportFolderHint => 'Ka Obsidiani hoidla';
+  @override
+  String get emptyLibraryImportNotion => 'Impordi Notionist';
+  @override
+  String get emptyLibraryImportNotionHint => 'Eksporditud failist';
   @override
   String get selectANote => 'Vali märge';
   @override
@@ -2564,6 +2587,10 @@ final class EstonianStrings extends Strings {
   @override
   String get journalEvents => 'Sündmused';
   @override
+  String get journalDayEntry => 'Päeva sissekanne';
+  @override
+  String get journalDayTasks => 'Päeva ülesanded';
+  @override
   String journalWeek(int week) => 'Nädal $week';
   @override
   String journalDueOn(String day) => 'Tähtaeg $day';
@@ -2608,7 +2635,21 @@ final class EstonianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Kui mõlemad redaktorid on lubatud';
   @override
-  String get paletteHint => 'Otsi käske ja märkmeid';
+  String get searchBoxLabel => 'Otsi või käivita';
+  @override
+  String get searchCloseTooltip => 'Sulge otsing';
+  @override
+  String get paletteAll => 'Kõik';
+  @override
+  String get paletteShowAllBeside => 'Näita kõiki tulemusi kõrval';
+  @override
+  String get paletteShowAll => 'Näita kõiki tulemusi';
+  @override
+  String paletteNewNote(String text) => 'Uus märge „$text“';
+  @override
+  String get paletteFilterFooter => 'tab filtreerimiseks';
+  @override
+  String get paletteHint => 'Otsi märkmeid, ülesandeid ja käske';
   @override
   String get paletteNoResults => 'Midagi ei leitud';
   @override
@@ -3760,8 +3801,6 @@ final class EstonianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Kustuta serverist';
   @override
-  String get syncTooltip => 'Sünkrooni';
-  @override
   String get syncStageConnecting => 'Serveriga ühendamine…';
   @override
   String get syncStageComparing => 'Serveriga võrdlemine…';
@@ -4060,8 +4099,8 @@ final class EstonianStrings extends Strings {
   String get tourCreateTitle => 'Loo märge';
   @override
   String get tourCreateBody =>
-      'Märkmed, nimekirjad, häälemärkmed, mallid ja kaustad algavad '
-      'kõik siit. Sama menüü ilmub telefonis ümmarguse nupuna.';
+      'Märkmed, nimekirjad, häälemärkmed, mallid, kaustad ja kiirmärge '
+      'algavad kõik siit.';
   @override
   String get tourNoteTitle => 'Üks märge korraga';
   @override
@@ -4090,17 +4129,50 @@ final class EstonianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Ava see';
   @override
-  String get tourTabsTitle => 'Kõik on vaheleht';
-  @override
-  String get tourTabsBody =>
-      'Failid, ülesanded, otsing, kiirmärge, seaded. Käsukataloog '
-      'jõuab kõigini ja iga käsuni klaviatuurilt.';
-  @override
   String get tourDockTitle => 'Liigendus, sildid, ajalugu';
   @override
   String get tourDockBody =>
       'Märkme liigendus, selle sildid ja varasemad versioonid, '
       'kõrval. Telefonis avab märkme menüü samad kolm.';
+  @override
+  String get tourLibraryTitle => 'Kogu menüü';
+  @override
+  String get tourLibraryBody =>
+      'Sinu kogu nimi on ribal esimesena. Selle menüü avab teise kogu, '
+      'näitab sünkroonimist, impordib kausta ja sulgeb selle.';
+  @override
+  String get tourPlacesBody =>
+      'Avaleht, Märkmed, Ülesanded, Päevik, Raamatud ja Õppimine, igaüks '
+      'oma nimega. Paremklõps ühel avab selle menüü: ava see märkmete '
+      'kõrval või peida see ribalt.';
+  @override
+  String get tourBarBody =>
+      'Neli kohta, mida kasutad kõige rohkem; need valib Seaded → '
+      'Navigeerimine. Ülejäänud on jaotises Veel.';
+  @override
+  String get tourColumnTitle => 'Veerg igale kohale';
+  @override
+  String get tourColumnBody =>
+      'Märkmete kõrval on igal kohal oma veerg: Märkmete puu, Ülesannete '
+      'vaated, Päeviku kuu, Raamatute riiulid, Õppimise pakid. Koha '
+      'vajutamine, kus oled, näitab või peidab selle.';
+  @override
+  String get tourSearchBody =>
+      'Märkmed, ülesanded, käsud ja seaded ühes otsingus: kirjuta, et '
+      'hüpata ühe juurde või see käivitada.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Plussmärk avab lehe Uus: märke, ülesande, sündmuse, tänase päeviku '
+      'sissekande ja muu. Pikalt all hoides teeb see seda, milleks koht '
+      'on.';
+  @override
+  String get tourMoreBody =>
+      'Kohad, mille riba välja jätab, siis kogu — vaheta, sünkroonimine, '
+      'import, prügikast — ja Seaded.';
+  @override
+  String get tourNotePhoneBody =>
+      'Märge ekraanil. Avatud märked jäävad lahti: ribal olev arv avab '
+      'nende loendi.';
   @override
   String welcomePageOf(int page, int of) => '$page / $of';
 
@@ -4916,6 +4988,22 @@ final class EstonianStrings extends Strings {
   String get navigationScopeDevice => 'Ainult selles seadmes';
 
   @override
+  String get tabMore => 'Veel';
+  @override
+  String get navigationPhoneBar => 'Telefoni riba';
+  @override
+  String get navigationPhoneBarHint =>
+      'Ribal on kuni neli kohta, ülejäänud on jaotises „Veel“.';
+  @override
+  String backToPlace(String place) => 'tagasi: $place';
+  @override
+  String get morePlaces => 'Kohad';
+  @override
+  String get moreImportConvert => 'Import ja teisendus';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 konflikt' : '$count konflikti';
+  @override
   String get navigationAlwaysShown => 'Alati nähtav';
   @override
   String get featuresTitle => 'Funktsioonid';
@@ -5551,11 +5639,6 @@ final class EstonianStrings extends Strings {
   String studyStatsStreak(int days) => 'Seeria päevades: $days';
   @override
   String get studyStatsToday => 'Täna';
-  @override
-  String get studyOfferBody =>
-      'Õppimine näitab su pakke. Kas näidata seda navigeerimises?';
-  @override
-  String get studyOfferAction => 'Näita';
   @override
   String get settingsNewCardsPerDay => 'Uusi kaarte päevas';
   @override
@@ -6430,16 +6513,12 @@ final class EstonianStrings extends Strings {
   String get shelfCatalogs => 'Kataloogid';
   @override
   String get featureOffCatalogs =>
-      'Katalooge pole: riiulis on ainult raamatukogu enda raamatud.';
+      'Katalooge pole: ainult raamatukogu enda raamatud.';
   @override
   String get shelfAddCatalog => 'Lisa kataloog';
   @override
   String get shelfNoCatalogs =>
       'Katalooge veel pole. Lisa üks, et selle raamatuid sirvida.';
-  @override
-  String get shelfOfferBody =>
-      'Riiulis on teie kataloogid ja raamatud. Kas näidata seda '
-      'navigeerimises?';
   @override
   String get catalogEdit => 'Muuda';
   @override
@@ -6529,7 +6608,7 @@ final class EstonianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Laadi raamatukokku alla';
   @override
-  String get tabShelf => 'Riiul';
+  String get tabShelf => 'Raamatud';
   @override
   String get shelfInLibrary => 'Raamatukogus';
   @override

@@ -1990,6 +1990,12 @@ final class HungarianStrings extends Strings {
   String get todoAddContext => '@ Kontextus';
   @override
   String get todoAddHashtag => '# Címke';
+  @override
+  String get todoColumnProjects => 'Projektek';
+  @override
+  String get todoColumnContexts => 'Kontextusok';
+  @override
+  String get todoColumnTags => 'Címkék';
 
   // Task reminders (T-TD-07).
   @override
@@ -2093,7 +2099,7 @@ final class HungarianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Bezárás';
   @override
-  String get tabFiles => 'Fájlok';
+  String get tabFiles => 'Jegyzetek';
   @override
   String get tabSearch => 'Keresés';
   @override
@@ -2102,6 +2108,23 @@ final class HungarianStrings extends Strings {
   String get quickNoteTitle => 'Gyorsjegyzet';
   @override
   String get treeEmpty => 'Még nincs jegyzet';
+  @override
+  String get railHidePlace => 'Elrejtés a sávból';
+  @override
+  String get emptyLibraryTitle => 'Itt még nincs semmi';
+  @override
+  String get emptyLibraryBody =>
+      'Minden jegyzet egy Markdown-fájl a kiválasztott mappában.';
+  @override
+  String get emptyLibraryWrite => 'Írd meg az első jegyzetet';
+  @override
+  String get emptyLibraryWriteHint => 'Adj neki nevet, és kezdj írni';
+  @override
+  String get emptyLibraryImportFolderHint => 'Obsidian-széf is lehet';
+  @override
+  String get emptyLibraryImportNotion => 'Importálás a Notionból';
+  @override
+  String get emptyLibraryImportNotionHint => 'Az exportált fájlból';
   @override
   String get selectANote => 'Jegyzet kiválasztása';
   @override
@@ -2586,6 +2609,10 @@ final class HungarianStrings extends Strings {
   @override
   String get journalEvents => 'Események';
   @override
+  String get journalDayEntry => 'A nap bejegyzése';
+  @override
+  String get journalDayTasks => 'A nap feladatai';
+  @override
   String journalWeek(int week) => 'Hét $week';
   @override
   String journalDueOn(String day) => 'Határidő: $day';
@@ -2632,7 +2659,21 @@ final class HungarianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Mindkét szerkesztő bekapcsolásával';
   @override
-  String get paletteHint => 'Parancsok és jegyzetek keresése';
+  String get searchBoxLabel => 'Keresés vagy futtatás';
+  @override
+  String get searchCloseTooltip => 'Keresés bezárása';
+  @override
+  String get paletteAll => 'Mind';
+  @override
+  String get paletteShowAllBeside => 'Összes találat megjelenítése oldalt';
+  @override
+  String get paletteShowAll => 'Összes találat megjelenítése';
+  @override
+  String paletteNewNote(String text) => 'Új jegyzet „$text”';
+  @override
+  String get paletteFilterFooter => 'tab a szűréshez';
+  @override
+  String get paletteHint => 'Jegyzetek, teendők és parancsok keresése';
   @override
   String get paletteNoResults => 'Nincs találat';
   @override
@@ -3807,8 +3848,6 @@ final class HungarianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Törlés a szerverről';
   @override
-  String get syncTooltip => 'Szinkronizálás';
-  @override
   String get syncStageConnecting => 'Csatlakozás a szerverhez…';
   @override
   String get syncStageComparing => 'Összehasonlítás a szerverrel…';
@@ -4109,9 +4148,8 @@ final class HungarianStrings extends Strings {
   String get tourCreateTitle => 'Készíts jegyzetet';
   @override
   String get tourCreateBody =>
-      'Jegyzetek, listák, hangjegyzetek, sablonok és mappák mind '
-      'innen indulnak. Ugyanez a menü jelenik meg a telefonon kerek '
-      'gombként.';
+      'Jegyzetek, listák, hangjegyzetek, sablonok, mappák és a '
+      'gyorsjegyzet mind innen indulnak.';
   @override
   String get tourNoteTitle => 'Egyszerre egy jegyzet';
   @override
@@ -4142,18 +4180,52 @@ final class HungarianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Nyisd meg';
   @override
-  String get tourTabsTitle => 'Minden egy lap';
-  @override
-  String get tourTabsBody =>
-      'Fájlok, feladatok, keresés, a gyorsjegyzet, beállítások. A '
-      'parancspaletta mindegyiket eléri, és minden parancsot, a '
-      'billentyűzetről.';
-  @override
   String get tourDockTitle => 'Vázlat, címkék, előzmények';
   @override
   String get tourDockBody =>
       'A jegyzet vázlata, címkéi és korábbi verziói, mellette. '
       'Telefonon a jegyzet menüje nyitja ugyanezt a hármat.';
+  @override
+  String get tourLibraryTitle => 'A könyvtár menüje';
+  @override
+  String get tourLibraryBody =>
+      'A könyvtárad neve a sáv elején áll. A menüje megnyit egy másik '
+      'könyvtárat, megmutatja a szinkronizálást, importál egy mappát, és '
+      'bezárja ezt.';
+  @override
+  String get tourPlacesBody =>
+      'Kezdőlap, Jegyzetek, Teendők, Napló, Könyvek és Tanulás, mind a '
+      'saját nevével. Jobb kattintás az egyiken megnyitja a menüjét: '
+      'nyisd meg a jegyzeteid mellett, vagy rejtsd el a sávból.';
+  @override
+  String get tourBarBody =>
+      'A négy hely, amelyet a leggyakrabban használsz; a Beállítások → '
+      'Navigáció választja ki őket. A többi a Továbbiak alatt van.';
+  @override
+  String get tourColumnTitle => 'Minden helynek saját oszlop';
+  @override
+  String get tourColumnBody =>
+      'A jegyzetek mellett minden helynek saját oszlopa van: a Jegyzetek '
+      'fája, a Teendők nézetei, a Napló hónapja, a Könyvek polcai, a '
+      'Tanulás paklijai. Az aktuális hely megnyomása megmutatja vagy '
+      'elrejti.';
+  @override
+  String get tourSearchBody =>
+      'Jegyzetek, feladatok, parancsok és beállítások egyetlen '
+      'keresésben: gépelj, hogy odaugorj valamelyikhez, vagy lefuttasd.';
+  @override
+  String get tourCreatePhoneBody =>
+      'A plusz megnyitja az Új lapot: jegyzetet, feladatot, eseményt, a '
+      'mai naplóbejegyzést és a többit. Nyomva tartva azt hozza létre, '
+      'amire a hely való.';
+  @override
+  String get tourMoreBody =>
+      'A helyek, amelyeket a sáv kihagy, aztán a könyvtár — váltás, '
+      'szinkronizálás, import, kuka — és a Beállítások.';
+  @override
+  String get tourNotePhoneBody =>
+      'A jegyzet a képernyőn. A megnyitott jegyzetek nyitva maradnak: a '
+      'sávjában lévő szám megnyitja a listájukat.';
   @override
   String welcomePageOf(int page, int of) => '$page / $of';
 
@@ -4978,6 +5050,22 @@ final class HungarianStrings extends Strings {
   String get navigationScopeDevice => 'Csak ezen az eszközön';
 
   @override
+  String get tabMore => 'Továbbiak';
+  @override
+  String get navigationPhoneBar => 'Telefon sávja';
+  @override
+  String get navigationPhoneBarHint =>
+      'A sávban legfeljebb négy hely marad, a többi a Továbbiak alatt van.';
+  @override
+  String backToPlace(String place) => 'vissza: $place';
+  @override
+  String get morePlaces => 'Helyek';
+  @override
+  String get moreImportConvert => 'Importálás és átalakítás';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 ütközés' : '$count ütközés';
+  @override
   String get navigationAlwaysShown => 'Mindig látható';
   @override
   String get featuresTitle => 'Funkciók';
@@ -5620,11 +5708,6 @@ final class HungarianStrings extends Strings {
   String studyStatsStreak(int days) => 'Sorozat napokban: $days';
   @override
   String get studyStatsToday => 'Ma';
-  @override
-  String get studyOfferBody =>
-      'A Tanulás a paklijaidat mutatja. Megjelenjen a navigációban?';
-  @override
-  String get studyOfferAction => 'Megjelenítés';
   @override
   String get settingsNewCardsPerDay => 'Új kártya naponta';
   @override
@@ -6517,16 +6600,12 @@ final class HungarianStrings extends Strings {
   String get shelfCatalogs => 'Katalógusok';
   @override
   String get featureOffCatalogs =>
-      'Nincs katalógus: a Polc csak a könyvtár saját könyveit tartja.';
+      'Nincs katalógus: csak a könyvtár saját könyvei.';
   @override
   String get shelfAddCatalog => 'Katalógus hozzáadása';
   @override
   String get shelfNoCatalogs =>
       'Még nincs katalógus. Adj hozzá egyet, hogy böngészhesd a könyveit.';
-  @override
-  String get shelfOfferBody =>
-      'A Polc a katalógusaidat és a könyveidet tartalmazza. Megjelenítsem a '
-      'navigációban?';
   @override
   String get catalogEdit => 'Szerkesztés';
   @override
@@ -6617,7 +6696,7 @@ final class HungarianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Letöltés a könyvtárba';
   @override
-  String get tabShelf => 'Polc';
+  String get tabShelf => 'Könyvek';
   @override
   String get shelfInLibrary => 'A könyvtárban';
   @override

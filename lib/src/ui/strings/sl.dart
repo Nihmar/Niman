@@ -2015,6 +2015,12 @@ final class SlovenianStrings extends Strings {
   String get todoAddContext => '@ Kontekst';
   @override
   String get todoAddHashtag => '# Oznaka';
+  @override
+  String get todoColumnProjects => 'Projekti';
+  @override
+  String get todoColumnContexts => 'Konteksti';
+  @override
+  String get todoColumnTags => 'Oznake';
 
   // Task reminders (T-TD-07).
   @override
@@ -2115,7 +2121,7 @@ final class SlovenianStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Zapri';
   @override
-  String get tabFiles => 'Datoteke';
+  String get tabFiles => 'Zapiski';
   @override
   String get tabSearch => 'Iskanje';
   @override
@@ -2124,6 +2130,23 @@ final class SlovenianStrings extends Strings {
   String get quickNoteTitle => 'Hitra opomba';
   @override
   String get treeEmpty => 'Ni še opomb';
+  @override
+  String get railHidePlace => 'Skrij iz vrstice';
+  @override
+  String get emptyLibraryTitle => 'Tukaj še ni ničesar';
+  @override
+  String get emptyLibraryBody =>
+      'Vsaka opomba je datoteka Markdown v mapi, ki ste jo izbrali.';
+  @override
+  String get emptyLibraryWrite => 'Napišite prvo opombo';
+  @override
+  String get emptyLibraryWriteHint => 'Poimenujte jo in začnite pisati';
+  @override
+  String get emptyLibraryImportFolderHint => 'Tudi trezor Obsidian';
+  @override
+  String get emptyLibraryImportNotion => 'Uvozi iz Notiona';
+  @override
+  String get emptyLibraryImportNotionHint => 'Iz izvožene datoteke';
   @override
   String get selectANote => 'Izberite opombo';
   @override
@@ -2599,6 +2622,10 @@ final class SlovenianStrings extends Strings {
   @override
   String get journalEvents => 'Dogodki';
   @override
+  String get journalDayEntry => 'Vnos dneva';
+  @override
+  String get journalDayTasks => 'Naloge dneva';
+  @override
   String journalWeek(int week) => 'Teden $week';
   @override
   String journalDueOn(String day) => 'Rok $day';
@@ -2642,7 +2669,21 @@ final class SlovenianStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Z obema vklopljenima urejevalnikoma';
   @override
-  String get paletteHint => 'Išči ukaze in zapiske';
+  String get searchBoxLabel => 'Išči ali zaženi';
+  @override
+  String get searchCloseTooltip => 'Zapri iskanje';
+  @override
+  String get paletteAll => 'Vse';
+  @override
+  String get paletteShowAllBeside => 'Pokaži vse rezultate ob strani';
+  @override
+  String get paletteShowAll => 'Pokaži vse rezultate';
+  @override
+  String paletteNewNote(String text) => 'Nova opomba »$text«';
+  @override
+  String get paletteFilterFooter => 'tab filtrira';
+  @override
+  String get paletteHint => 'Išči zapiske, naloge in ukaze';
   @override
   String get paletteNoResults => 'Ni zadetkov';
   @override
@@ -3821,8 +3862,6 @@ final class SlovenianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Izbriši s strežnika';
   @override
-  String get syncTooltip => 'Sinhronizacija';
-  @override
   String get syncStageConnecting => 'Povezovanje s strežnikom…';
   @override
   String get syncStageComparing => 'Primerjanje s strežnikom…';
@@ -4143,8 +4182,8 @@ final class SlovenianStrings extends Strings {
   String get tourCreateTitle => 'Ustvari opombo';
   @override
   String get tourCreateBody =>
-      'Opombe, seznami, glasovne opombe, predloge in mape se vse '
-      'začnejo tu. Isti meni se v telefonu pojavi kot okrogel gumb.';
+      'Zapiski, seznami, glasovne opombe, predloge, mape in hitra opomba '
+      'se vsi začnejo tu.';
   @override
   String get tourNoteTitle => 'Ena opomba naenkrat';
   @override
@@ -4175,17 +4214,50 @@ final class SlovenianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Odpri ga';
   @override
-  String get tourTabsTitle => 'Vse je zavihek';
-  @override
-  String get tourTabsBody =>
-      'Datoteke, naloge, iskanje, hitra opomba, nastavitve. Paleta '
-      'ukazov doseže vse, in vsak ukaz, s tipkovnice.';
-  @override
   String get tourDockTitle => 'Oris, oznake, zgodovina';
   @override
   String get tourDockBody =>
       'Oris opombe, njene oznake in prejšnje različice, ob strani. '
       'V telefonu meni opombe odpre iste tri.';
+  @override
+  String get tourLibraryTitle => 'Meni knjižnice';
+  @override
+  String get tourLibraryBody =>
+      'Tvoja knjižnica je poimenovana na začetku vrstice. Njen meni odpre '
+      'drugo knjižnico, pokaže sinhronizacijo, uvozi mapo in zapre to.';
+  @override
+  String get tourPlacesBody =>
+      'Domov, Zapiski, Naloge, Dnevnik, Knjige in Učenje, vsako s svojim '
+      'imenom. Desni klik na eno odpre njen meni: odpri jo ob zapiskih '
+      'ali jo skrij iz vrstice.';
+  @override
+  String get tourBarBody =>
+      'Štiri mesta, ki jih uporabljaš največ; izbereš jih v Nastavitve → '
+      'Krmarjenje. Ostala so pod Več.';
+  @override
+  String get tourColumnTitle => 'Stolpec za vsako mesto';
+  @override
+  String get tourColumnBody =>
+      'Ob zapiskih ima vsako mesto svoj stolpec: drevo Zapiskov, poglede '
+      'Nalog, mesec Dnevnika, police Knjig, kupe Učenja. Pritisk na '
+      'mesto, na katerem si, ga pokaže ali skrije.';
+  @override
+  String get tourSearchBody =>
+      'Zapiski, naloge, ukazi in nastavitve v enem iskanju: tipkaj, da '
+      'skočiš na enega ali ga zaženeš.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Plus odpre list Novo: zapisek, nalogo, dogodek, današnji vnos v '
+      'dnevnik in drugo. Dolgo pridržan naredi to, čemur je mesto '
+      'namenjeno.';
+  @override
+  String get tourMoreBody =>
+      'Mesta, ki jih vrstica izpusti, nato knjižnica — preklop, '
+      'sinhronizacija, uvoz, koš — in Nastavitve.';
+  @override
+  String get tourNotePhoneBody =>
+      'Zapisek na zaslonu. Odprti zapiski ostanejo odprti: število v '
+      'njegovi vrstici odpre njihov seznam.';
   @override
   String welcomePageOf(int page, int of) => '$page od $of';
 
@@ -5009,6 +5081,22 @@ final class SlovenianStrings extends Strings {
   String get navigationScopeDevice => 'Samo v tej napravi';
 
   @override
+  String get tabMore => 'Več';
+  @override
+  String get navigationPhoneBar => 'Vrstica telefona';
+  @override
+  String get navigationPhoneBarHint =>
+      'V vrstici so največ štiri mesta, druga so pod »Več«.';
+  @override
+  String backToPlace(String place) => 'nazaj na $place';
+  @override
+  String get morePlaces => 'Mesta';
+  @override
+  String get moreImportConvert => 'Uvozi in pretvori';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 konflikt' : '$count konfliktov';
+  @override
   String get navigationAlwaysShown => 'Vedno prikazano';
   @override
   String get featuresTitle => 'Funkcije';
@@ -5639,11 +5727,6 @@ final class SlovenianStrings extends Strings {
   String studyStatsStreak(int days) => 'Niz v dneh: $days';
   @override
   String get studyStatsToday => 'Danes';
-  @override
-  String get studyOfferBody =>
-      'Učenje prikaže vaše kupčke. Ga prikažem v navigaciji?';
-  @override
-  String get studyOfferAction => 'Prikaži';
   @override
   String get settingsNewCardsPerDay => 'Novih kartic na dan';
   @override
@@ -6556,15 +6639,12 @@ final class SlovenianStrings extends Strings {
   String get shelfCatalogs => 'Katalogi';
   @override
   String get featureOffCatalogs =>
-      'Brez katalogov: Polica hrani samo knjige same knjižnice.';
+      'Brez katalogov: samo knjige same knjižnice.';
   @override
   String get shelfAddCatalog => 'Dodaj katalog';
   @override
   String get shelfNoCatalogs =>
       'Še ni katalogov. Dodajte enega in prebirajte njegove knjige.';
-  @override
-  String get shelfOfferBody =>
-      'Polica vsebuje vaše kataloge in knjige. Jo prikažem v navigaciji?';
   @override
   String get catalogEdit => 'Uredi';
   @override
@@ -6653,7 +6733,7 @@ final class SlovenianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Prenesi v knjižnico';
   @override
-  String get tabShelf => 'Polica';
+  String get tabShelf => 'Knjige';
   @override
   String get shelfInLibrary => 'V knjižnici';
   @override

@@ -576,6 +576,100 @@ Still missing on iOS:
 
 - a release: TestFlight first, then the App Store.
 
+## Navigation on each platform
+
+The navigation is one piece of code on every platform, with no platform's own
+parts in it: the places (Home, Notes, Todo, the Journal, Books, Study, then
+Search, the quick note and Settings), the one search, **New**, the empty
+library's invitation and the [guided tour](getting-started.md#the-first-run)
+are on all five. What differs is the shape the window gives it
+([Window size](#window-size)) and what the hardware has:
+
+- **Android phone and iPhone** — the phone's layout: a bar of four places and
+  **More**, the other places as pages with a back arrow, one **+** that opens
+  the **New** sheet, the magnifier of every app bar that opens the Search page,
+  and the command palette by two fingers dragged down or the ⚡ of the Search
+  page ([below](#the-phones-bar)). There is no rail, no place menu and no
+  column beside the note. The keys (`Ctrl+1…8`, `F9`) answer where a keyboard
+  is attached.
+- **Android tablet and iPad** — the wide layout, a window whose shortest side
+  is 600 dp or more: the rail at a thumb's size with the names under its icons,
+  the library item shown as its initial, and **New** as the rail's menu. A long
+  press on a place opens its menu (**Open**, **Open beside**, **Hide from the
+  rail**). The place's column is beside the note, or lies over it where the
+  note would have less than 360 dp. The **Search or run** box ends the tab row,
+  as the magnifier alone where the row is short; the palette is also on two
+  fingers. A tablet's window that is split down to a phone's size gets the
+  phone's layout.
+- **Linux and Windows** — the wide layout at any window the system allows,
+  none narrower than 600 px, so never the phone's bar: the rail 80 px wide with
+  the names (icons alone in a window too short for them), a right click on a
+  place for its menu, the **Search or run** box in the title bar with the key
+  of *Go to note* in it, `Ctrl+1…8`, `Ctrl+Shift+P` and `F9`.
+- **macOS** (preview) — the desktops' layout with `⌘` where they have `Ctrl`.
+  Nothing of the navigation is left out on a Mac; the preview's other gaps are
+  listed [there](#macos).
+- **iOS and iPadOS** (not released) — the layouts of the Android phone and
+  tablet, by the same rule: the window's shortest side decides, not the device.
+  A gap that the Apple platforms have is stated in their own section
+  ([iOS](#ios)), not here.
+
+## The phone's bar
+
+A phone has one screen at a time and a bar along its foot with **four
+places and More**: by default Home, Notes, Todo and the Journal. The four
+are the library's to choose — [Settings → Navigation → Phone
+bar](settings.md#navigation) puts each place in the bar or out of it, four at
+most, in the order of the list above it — and More is always the last.
+
+- **More** is a page of its own. Under *Places* it lists the places the bar
+  does not hold — Books and Study by default, with how many cards are due
+  once the decks have been read. Under the library's name it has **Sync**,
+  its state at the right (a conflict in the warning colour; it opens the sync
+  panel), **Switch library**, **Import and convert** and the **Trash**; and
+  **Settings** at its foot, apart by a line. A dot on More says the sync
+  needs a look, as the corner of the rail's library item does.
+- **Books, Study, Search and Settings** are *pages*: they open with a back arrow
+  that returns to where they were opened from (Books carry it in the first
+  row of their own header, the title's, not in a bar above it), and the bar
+  stays under them —
+  with More marked for what lives in More, and the place they came from marked
+  for Search, which the magnifier on every place's bar opens.
+- **An open note keeps the bar.** It is the same bar the places have, marked
+  on the place the note came from, and the line under the note's name says
+  where Back goes (*back to Notes*; Notes shows the folder instead). Its own
+  bar has the eye, the notes' button and the ⋮, which holds the rest, a kind's
+  pencil included.
+  A press on a place goes to it, the note staying among the open notes; a
+  press on the marked one closes the note. The keyboard hides the bar and the
+  format panel takes the keyboard's place, so the editor's toolbar stands where
+  it did; a book, a PDF or a comic whose controls are hidden, full screen and
+  a slideshow cover it. Marking rows in Notes puts the selection's bar in its
+  place.
+- **The Search page** has a back arrow, its name, **Replace** and the
+  bookmark of a saved search on its app bar, then the ⚡ of the palette; under
+  its box the chips **Notes**, **Tasks**, **Commands** and **Filters** choose
+  what it lists ([search](search.md#search-on-a-phone)). Desktop and tablet
+  keep the Search column as it was.
+- **Every place's app bar** has its name, then Search, the notes' button (with
+  how many are open) and the place's own control — Notes' sort, Todo's menu with
+  the filter, the sort and the help — in a slot of its own, so that none of them
+  moves from one place to the next.
+- In **landscape** the bar is lower (48), with each name beside its icon, and
+  the app bars are as low.
+- **One +** stands in the same corner of Home, Notes, Todo and the Journal, and
+  nowhere else — not on a page, on More or under a note. It opens **New**, a
+  bottom sheet: six tiles (*Note*, *From template*, *Task*, *Event*, *Today's
+  entry*, *Quick note*), then smaller rows in two columns (*List*, *Voice note*,
+  *Board*, *Flashcards*, *Slides*, *Web page*, *Folder*). What a feature that
+  is off makes is left out and the rest close up. Held, the **+** makes the
+  place's own thing at once: a note in Notes and Home, a task in Todo, an event
+  in the Journal. A note, a folder and the kinds go in the library root, as the
+  Notes view's **New** does.
+- The **quick note** is not in the bar unless it is put there; it opens as a
+  page from **New** ([the quick note](organization.md#folders-quick-note-list-notes-voice-notes)),
+  the launcher shortcut, the widget and the command, and Back leaves it.
+
 ## Home
 
 On Linux, Windows and an Android tablet the [Home](home.md) is a grid
@@ -598,18 +692,18 @@ thumb-sized rows and the long-press sheet. The choice follows the
 platform's own density (compact on a desktop), not the window's width,
 so a tablet in landscape keeps the touch sizes. That holds for the wide
 layout's own chrome too (#849): on a tablet the rail's destinations, the open
-notes' tab row and its buttons, the tree footer's buttons and the grab
-strip of the dividers between the panels are at least 48 px, where a
-mouse has them smaller (the rail's at 38, the divider's strip at 8). In the
-narrowest tree the footer's buttons scroll rather than shrink.
+notes' tab row and its buttons, the notes column's header buttons and the
+grab strip of the dividers between the panels are at least 48 px, where a
+mouse has them smaller (the rail's items at 76 by 48, the divider's strip
+at 8).
 
 ## The folder grid
 
 The grid of a folder ships on every platform; the shape adapts to the
 surface. A wide window shows the breadcrumb where the tree's first row
 would be, three or four columns in the sidebar — two at its 200 px
-minimum — and the **List | Grid** pair at the foot, beside the sort
-chevron. A phone fills the screen with the same tiles, three or four
+minimum — and the **List | Grid** pair in the column's header, beside the
+sort control. A phone fills the screen with the same tiles, three or four
 columns, puts the breadcrumb under the app bar, keeps the switch at the
 top of the sort menu, walks up one folder with the system Back, and
 opens the row sheet on a long press — renaming stays the dialog there,
@@ -619,14 +713,15 @@ as it does in the tree.
 
 The touch selection (#1549, see [organization](organization.md#the-tree))
 ships on every platform; the shape adapts to the surface. On an Android or
-iOS phone the bars take the places of the Files app bar and of the bottom
+iOS phone the bars take the places of the Notes app bar and of the bottom
 navigation, at their heights, and the **+** button leaves. On a tablet, and on
 any window wide enough for the tree beside the note, there is no bottom
-navigation: the header and the action bar lie over the tree's header and
-footer, so the rows keep their places. A desktop starts it from the row's
-right-click menu — **Select**, first — beside its own marking by `Shift`+click,
-`Space` and the arrows, and a touch screen on a desktop uses the same entry;
-there the bar carries the count too, the desktop's tree having no header.
+navigation: the header lies over the column's header, and the action bar
+stands at the column's foot, under the lines about indexing and sync; it takes
+its height from the list above it, so the rows keep their places. A desktop
+starts it from the row's right-click menu — **Select**, first — beside its own
+marking by `Shift`+click, `Space` and the arrows, and a touch screen on a
+desktop uses the same entry.
 
 - **Android:** the system's Back, and the gesture that stands for it, leave
   the selection before they do anything else.
@@ -650,9 +745,9 @@ any display scale.
 
 On Android the layout follows what the device is, not how wide it is
 turned (#849). A window whose **shortest side is under 600 dp** is a
-phone, and has the phone's layout on both orientations: the bottom bar,
-one destination on screen at a time, a note as a page whose Back closes
-it, and Settings as a tab. Turned to landscape it is that same layout
+phone, and has the phone's layout on both orientations: the bottom bar
+([above](#the-phones-bar)), one destination on screen at a time, a note as
+a page whose Back closes it, and Settings as a page under More. Turned to landscape it is that same layout
 with more width for the note — there is no third layout, and turning the
 phone keeps the open note, its undo, the find bar and the search where
 they are. A window whose shortest side is 600 dp or more — a tablet, a
@@ -669,56 +764,139 @@ it: nothing under the status bar, the gesture bar or a camera cutout;
 the system Back stepping inside the app (below); and the command palette
 by two fingers, there being no key for it.
 
-Its rail is a tablet's (#1266, the [mockups](../design/tablet/README.md)):
-each destination shows its **name under its icon**, there being no hover
-to read a tooltip by; the **library** sits at the rail's top, its initial
-on the accent, with **New** under it — the tree footer's create menu,
-where a thumb on the left edge finds it — and Settings at the foot. With
-the keyboard up, or wherever the rail is too short for them, the names
-go and the icons stay, the rail keeping its width so the note beside it
-does not move; what still does not fit scrolls, so Settings and the
-library stay within reach. A desktop's rail is icons only, their names
-in the tooltips.
+Its rail is the desktop's rail at a thumb's size (#1266, the
+[mockups](../design/tablet/README.md)): one rail on every wide window, the
+**library** at its top, **New** under it, the places, and the **trash** and
+Settings at the foot. Each item shows its **name under its icon**, there
+being no hover to read a tooltip by; a tablet's library item is its initial
+on the accent. With the keyboard up, or wherever the rail is too short for
+the names, they go and the icons stay, the rail keeping its width so the
+note beside it does not move; what still does not fit scrolls, so the trash
+and Settings stay within reach. A desktop's rail is 80 px wide with the
+names under its icons; in a window too short for them it shows icons alone,
+42 px wide, their names in the tooltips, and the panels, the tabs and the
+title bar's toggle move with that width — nothing else on screen shifts. The
+**active** place is the one with the accent-tinted fill and the filled icon;
+**New** is filled with the accent.
 
 On a tablet held upright, or in landscape where the tree beside the note
-would leave the note less than 360 dp, the tree **lies over the note**
-instead (#1266):
-closed until the sidebar's toggle, **Files**, **Search** or **Study**
-opens it from the rail's edge, a scrim over the rest. A tap outside it
-closes it, and so do a note opened from it and Back; the search in it
-keeps its query while it is closed. Turned back to landscape, the tree is
-beside the note again if it was there. Writing is the note and the
-keyboard: while the keyboard is up in a note, the tree steps aside the
-same way, and comes back when the keyboard goes — typing in the tree's
-own search leaves it where it is. A desktop's tree is always beside the
-note.
+would leave the note less than 360 dp, the left column **lies over the
+note** instead (#1266), whichever place's it is — the notes' tree, the
+search, the decks, the task views: closed until the sidebar's toggle, or
+**Notes**, **Search** or **Study** on the rail, opens it from the rail's
+edge, a scrim over the rest; pressing the one that is already active opens or
+closes it. A tap outside it closes it, and so do a note opened from it, a row
+picked in the task views, and Back; the search in it keeps its query while it
+is closed. Turned back to landscape, the column is beside the note again if
+it was there. Writing is the note and the keyboard: while the keyboard is up
+in a note, the column steps aside the same way, and comes back when the
+keyboard goes — typing in the tree's own search leaves it where it is. A
+desktop's column is always beside the note.
 
 ## Destinations
 
 On a wide window (the desktops and an Android tablet; a phone is never
 one, [turned or not](#window-size)) the rail's destinations are not all
 the same shape.
-Files, Search, the tag tree and Study are sidebar views: they swap what the left
-panel shows and leave the open notes, the panes and the right panel where
-they are. Home and Todo are content destinations: they open as a pinned
-tab in the focused pane — the chip at the far end of its tab row, so
-opening or closing it moves no note tab — and the tree stays beside them,
-so a note is one click away while the list or the grid is up. On a tablet
-they are pages that want the width (#1266): the tree steps aside while one
-shows, the sidebar's toggle lays it over the page, and a note opened from
-it takes the pane back with the tree beside it again. Closing the
-tab (its ✕) leaves the notes. Home or Todo on screen when a window grows
-from narrow to wide becomes that pinned tab. A phone keeps its
-one-screen-per-destination model, and the Search sidebar's tag tree is
-the two-level list there ([settings](settings.md#navigation)).
+Every place has the left column that suits it, in the one island beside the
+panes: **Notes** the tree (or the grid), **Search** the search with its tag
+tree, **Study** the decks, **Todo** the task views — **All dates**, **Overdue**,
+**Today**, **Next 7 days** and **No date**, then the projects, contexts and
+tags of the open tasks, each with how many it opens ([tasks](tasks.md#the-todo-column)),
+**Journal** its month, **Today** and the latest entries
+([journal](journal.md#the-journal-on-a-wide-window)), **Books** what is being
+read, unread and read, and the catalogs ([shelf](shelf.md#the-shape-of-it)).
+**Home** has none: its page takes the island's width, and the sidebar's toggle (and `F9`) stays where it is, disabled. A place's column is
+built on its first visit and kept, hidden, behind the others: the tree keeps
+its scroll and its open folders, the search its query, the task views their
+place. The width and the divider are one for all of them.
+
+Notes, Search, Study and the tag tree swap what the left column shows and
+leave the open notes, the panes and the right panel where they are. Search
+and the quick note have no item in the rail until they are turned on in
+[Settings → Navigation](settings.md#navigation): `Ctrl+Shift+F` (or the
+overlay's last row) shows the search column with its own header, **Search**,
+and a ✕ that closes it and gives the column back to the place it replaced —
+the rail marks that place meanwhile, and Back closes it too — and **New**
+offers the quick note. Home, Todo,
+the Journal and Books are content destinations: they open as a pinned tab in the
+focused pane — the chip at the far end of its tab row, so opening or closing
+it moves no note tab. Every one opened stays mounted behind the notes, its
+filter, its scroll and its place kept, and going from one to another builds
+none of them, nor the notes, again; the chip's ✕ lets its page go. A note
+opened from the Journal's own page, column or calendar is the exception that
+keeps the place: the Journal stays the destination while that entry is on
+screen, with its column and the note's right panel
+([journal](journal.md#an-entry-inside-the-journal)).
+
+**A place beside the notes.** A right click on a place of the rail — a long
+press on a touch screen — opens its menu: **Open**, with the key that goes to
+it; **Open beside**, for Home, Todo, the Journal and Books; and **Hide from
+the rail**, which does what the switch in
+[Settings → Navigation](settings.md#navigation) does (Settings itself and the
+trash have no menu). *Open beside* puts the place's page in the **second
+pane** — the window splits to the right when it is not split — with its chip
+at the end of that pane's tab row, and changes nothing else: the rail keeps
+its mark, the left column stays the notes', and the first pane keeps its note
+and its focus. Unlike a pinned place, whose page shows only while it is the
+place on screen, a page beside **stays** while you move about the rail, until
+its chip's ✕ (or `Ctrl+W` in that pane, or Back with that pane focused) lets
+it go; the split closes with it unless the pane holds notes. Pressing the
+place's own rail item makes it the place — its column shows — and the page
+stays where it is, mounted once; another place opened with the first pane
+focused covers that pane and leaves this one, and opened with the second pane
+focused takes its place. A note opened while the second pane is focused opens
+in the first, so the page is never hidden under it, and a note that comes into
+the second pane by other ways (a tab moved there) takes the pane from the page,
+whose chip stays and shows it again. A page beside is the same page — its
+scroll, its filter — wherever it moves, is not built again while the notes
+change, and does no work while another covers it. The window needs room for
+two panes (300 dp each, beside the tree and the right panel): without it the
+entry is shown disabled. A narrow window or the phone's layout does not draw
+it and does not lose it, and a restart brings back no empty second pane. The
+phone has no rail, so no menu: its destinations are whole screens.
+
+A library with nothing in it shows its
+[invitation](getting-started.md#an-empty-library) in the pane with no note
+open on a wide window, and on the Notes page on a phone, where the tree would
+only say there are no notes; it scrolls where the window is low and wraps at
+large text sizes.
+
+The sidebar's choice — column shown or hidden — is one, kept across places: hide
+it on Notes and it is hidden on Todo, and Home, which has none, does not change
+it. Pressing the place that is active shows or hides its column, as the toggle
+does (`F9`); pressing **Search** or **Study** shows theirs, which is the
+place. Hiding the column mounts nothing again: the notes stay as they were.
+
+The right panel (outline, links, history…) belongs to the open note: while a
+content destination covers the window's one pane the panel gives its room to the
+page, and comes back as it was with the notes. With the window split the
+other pane still has its notes, and the panel stays. A command for the panel
+meanwhile — `Ctrl+Shift+B`, an outline or links button, the status row's
+counts — brings the notes back first, and then does what it says.
+
+On a tablet Home, Todo, the Journal and Books are pages that want the width (#1266):
+the column steps aside while one shows, the sidebar's toggle lays it over the
+page — the Journal's month included, and a day or an entry picked in it closes
+it again — and a note opened from the tree takes the pane back with the tree
+beside it again. One of them on screen when a window grows from narrow to wide
+becomes that pinned tab. A phone keeps its one-screen-per-destination model,
+and the Search sidebar's tag tree is the two-level list there
+([settings](settings.md#navigation)).
 A flashcard review opens as a tab of its own beside its deck on a wide
 window and full screen on a phone ([flashcards](flashcards.md#studying)).
-The [Shelf](shelf.md) is a destination that takes the window's whole island,
-with its own column (**In the library**, **Catalogs**) in place of the tree;
-on a phone, and on a tablet held upright, it has no column and a
-**Catalogs** button instead, and the filters that do not fit open from a
-**Filters** button. A book's page stands beside the column, and is pushed over
-the app where there is none. It is the same on every platform.
+[Books](shelf.md) is a page in the pane, with its own column in the left
+island in place of the tree: the read states (**All**, **Reading**,
+**Unread**, **Read**, each with how many books), then **Catalogs**, each
+catalog and **Add catalog**. A row shows exactly that and nothing else. While
+the column stands beside the page the page's header leaves out what the column
+offers; with the column hidden, or lying over the page on a tablet, the header
+has the read-state chips and a **Catalogs** button again. A phone has no
+column: its page has the **Catalogs** button, and the filters that do not fit
+open from a **Filters** button. On a tablet held upright the page is the same
+and the column lies over it. A book's page stands in the pane, and is pushed
+over the app on a phone and on a tablet held upright. It is the same on every
+platform.
 
 ## Date created
 
@@ -835,9 +1013,10 @@ desktop: it starts with the **sidebar's toggle** and the **back** and
 note open or none, each a thumb's size, filled while its panel shows.
 The arrows are greyed at the ends of the history rather than hidden; a
 row too narrow for them and the tabs (a small tablet with the tree and
-the side panel open) leaves them out until there is room. A line over the
-tree names the **library** and the folder the selection is in, with the
-library switch beside it; on Linux and Windows the title bar says it.
+the side panel open) leaves them out until there is room. The library's
+name is on the rail's first item, on every wide window, and a line over
+the notes column names the place — **Notes** — with the sort control and the
+list/grid pair at its right; it stands as tall as the tab row beside it.
 The row at the top of each note — its ⋮, and on a tablet its **Edit |
 Read** pair in the place of the status row's eye — is a thumb's height
 there too (#1266).
@@ -864,26 +1043,42 @@ its controls hidden), a pinned Home or
 Todo, the search in the sidebar, the open note (the focused tab), and
 last the grid's folder. With none of them left Back leaves the app.
 
-The **command palette** is `Ctrl+Shift+P` on the desktop. On a phone or a
-tablet it is its own thing, apart from the library's search: **two
+The **command palette** is `Ctrl+Shift+P` on the desktop, and `Ctrl+O` opens
+the same overlay on its **All** chip, the one search for notes, open tasks,
+commands and settings ([search](search.md#one-search)). The *Search or run* box
+at the top of the window opens it too: in the window's own title bar, at the end
+of the last pane's tab row and before the menu — about 250 px wide, shrinking to
+its magnifier when that row would have less than 360 px beside it, so that the
+notes' tabs always have the larger part, and leaving the row altogether, in a
+split window or a narrow one, rather than take what the tabs need — and, where the window has no title bar of the app's own
+(an Android tablet, a window with the system's decorations), at the end of the
+panes' tab row, a thumb's target on touch, whole where that row is at least
+720 px wide and with its key left out where there is no keyboard; Zen mode has
+none. Beside the sidebar's toggle the title bar has the two arrows that go
+**back and forward** through the notes (the tablet's are the first ones of the
+tab row, after the toggle), disabled in place when there is nowhere to go,
+their tooltips naming their keys; with the tree hidden the tabs start past the
+arrows, which the panes would otherwise be under. On a phone or a tablet it is
+its own thing,
+apart from the library's search page: **two
 fingers dragged down** anywhere open it, and so does *Command palette* in
-an open note's ⋮ menu, and on a phone the ⚡ on the Search tab's bar. The
-Search tab searches notes. Either way the palette offers only the
-commands that can run where you are; Settings → **Commands** lists them
-all, with their keys and what each one needs to show (an open note, a
-wide window, the desktop, and so on).
+an open note's ⋮ menu, and on a phone the ⚡ on the Search page's bar. Either
+way the palette offers only the commands that can run where you are; Settings
+→ **Commands** lists them all, with their keys and what each one needs to show
+(an open note, a wide window, the desktop, and so on).
 
 On a device that has never had a hardware keyboard, nothing mentions
 keys you cannot press: the palette's rows and Settings → Commands drop
 the key column (what a command needs is still there), and the palette's
 footer says the pin is a tap. Plug a keyboard in and they come back.
 
-Typing in the palette also finds **settings**, listed after the commands
-and the notes: pick one and the settings open on that row. The rows of
+Typing in the palette also finds **settings**, listed last: pick one and the
+settings open on that row; they are read once, the first time something is
+typed. The rows of
 the keyboard and Commands pages are left out, since the palette already
 lists those commands itself.
 
-**Pinned commands** head the palette before anything is typed, above the
+**Pinned commands** head the commands before anything is typed, above the
 ones used lately. The pin on a command's row pins and unpins it, and
 `Alt+P` does the same to the selected row. Pins belong to the device,
 like the shortcuts, and a pinned command still shows only where it can

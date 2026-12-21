@@ -1985,6 +1985,12 @@ final class DanishStrings extends Strings {
   String get todoAddContext => '@ Kontekst';
   @override
   String get todoAddHashtag => '# Tag';
+  @override
+  String get todoColumnProjects => 'Projekter';
+  @override
+  String get todoColumnContexts => 'Kontekster';
+  @override
+  String get todoColumnTags => 'Tags';
 
   // Task reminders (T-TD-07).
   @override
@@ -2085,7 +2091,7 @@ final class DanishStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Luk';
   @override
-  String get tabFiles => 'Filer';
+  String get tabFiles => 'Noter';
   @override
   String get tabSearch => 'Søg';
   @override
@@ -2094,6 +2100,23 @@ final class DanishStrings extends Strings {
   String get quickNoteTitle => 'Kviknote';
   @override
   String get treeEmpty => 'Ingen noter endnu';
+  @override
+  String get railHidePlace => 'Skjul fra bjælken';
+  @override
+  String get emptyLibraryTitle => 'Der er endnu ikke noget her';
+  @override
+  String get emptyLibraryBody =>
+      'Hver note er en Markdown-fil i den mappe, du valgte.';
+  @override
+  String get emptyLibraryWrite => 'Skriv den første note';
+  @override
+  String get emptyLibraryWriteHint => 'Giv den et navn og begynd at skrive';
+  @override
+  String get emptyLibraryImportFolderHint => 'Også en Obsidian-vault';
+  @override
+  String get emptyLibraryImportNotion => 'Importér fra Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Fra den eksporterede fil';
   @override
   String get selectANote => 'Vælg en note';
   @override
@@ -2572,6 +2595,10 @@ final class DanishStrings extends Strings {
   @override
   String get journalEvents => 'Begivenheder';
   @override
+  String get journalDayEntry => 'Dagens indlæg';
+  @override
+  String get journalDayTasks => 'Dagens opgaver';
+  @override
   String journalWeek(int week) => 'Uge $week';
   @override
   String journalDueOn(String day) => 'Forfalder $day';
@@ -2615,7 +2642,21 @@ final class DanishStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Med begge editorer slået til';
   @override
-  String get paletteHint => 'Søg i kommandoer og noter';
+  String get searchBoxLabel => 'Søg eller kør';
+  @override
+  String get searchCloseTooltip => 'Luk søgningen';
+  @override
+  String get paletteAll => 'Alle';
+  @override
+  String get paletteShowAllBeside => 'Vis alle resultater ved siden af';
+  @override
+  String get paletteShowAll => 'Vis alle resultater';
+  @override
+  String paletteNewNote(String text) => 'Ny note »$text«';
+  @override
+  String get paletteFilterFooter => 'tab for at filtrere';
+  @override
+  String get paletteHint => 'Søg i noter, opgaver og kommandoer';
   @override
   String get paletteNoResults => 'Intet passer';
   @override
@@ -3780,8 +3821,6 @@ final class DanishStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Slet fra serveren';
   @override
-  String get syncTooltip => 'Synkronisér';
-  @override
   String get syncStageConnecting => 'Forbinder til serveren…';
   @override
   String get syncStageComparing => 'Sammenligner med serveren…';
@@ -4083,9 +4122,8 @@ final class DanishStrings extends Strings {
   String get tourCreateTitle => 'Lav en note';
   @override
   String get tourCreateBody =>
-      'Noter, lister, stemmenoter, skabeloner og mapper starter '
-      'alle her. Den samme menu vises på en telefon som den runde '
-      'knap.';
+      'Noter, lister, stemmenoter, skabeloner, mapper og kviknoten '
+      'starter alle her.';
   @override
   String get tourNoteTitle => 'En note ad gangen';
   @override
@@ -4115,18 +4153,51 @@ final class DanishStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Åbn det';
   @override
-  String get tourTabsTitle => 'Alt er en fane';
-  @override
-  String get tourTabsBody =>
-      'Filer, opgaver, søgning, hurtignoten, indstillinger. '
-      'Kommandopaletten når dem alle, og hver kommando, fra '
-      'tastaturet.';
-  @override
   String get tourDockTitle => 'Disposition, tags, historik';
   @override
   String get tourDockBody =>
       'Notens disposition, dens tags og dens tidligere versioner, '
       'ved siden af. På en telefon åbner notemenuen de samme tre.';
+  @override
+  String get tourLibraryTitle => 'Biblioteksmenuen';
+  @override
+  String get tourLibraryBody =>
+      'Dit bibliotek står med sit navn øverst i bjælken. Dets menu åbner '
+      'et andet bibliotek, viser synkroniseringen, importerer en mappe og '
+      'lukker dette.';
+  @override
+  String get tourPlacesBody =>
+      'Hjem, Noter, At gøre, Dagbog, Bøger og Studér, hver med sit navn. '
+      'Et højreklik på et sted åbner dets menu: åbn det ved siden af dine '
+      'noter, eller skjul det fra bjælken.';
+  @override
+  String get tourBarBody =>
+      'De fire steder du bruger mest; Indstillinger → Navigation vælger '
+      'dem. De andre ligger under Mere.';
+  @override
+  String get tourColumnTitle => 'En kolonne for hvert sted';
+  @override
+  String get tourColumnBody =>
+      'Ved siden af noterne har hvert sted sin egen kolonne: træet i '
+      'Noter, visningerne i At gøre, måneden i Dagbog, hylderne i Bøger, '
+      'bunkerne i Studér. Et tryk på det sted, du er på, viser eller '
+      'skjuler den.';
+  @override
+  String get tourSearchBody =>
+      'Noter, opgaver, kommandoer og indstillinger i én søgning: skriv '
+      'for at springe til en af dem eller køre den.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Plusset åbner arket Ny: en note, en opgave, en begivenhed, dagens '
+      'dagbogsindlæg og resten. Holdt nede laver det det, stedet er til.';
+  @override
+  String get tourMoreBody =>
+      'De steder bjælken lader ude, så biblioteket — skift, '
+      'synkronisering, import, affald — og Indstillinger.';
+  @override
+  String get tourNotePhoneBody =>
+      'Noten på skærmen. De noter, du har åbnet, bliver åbne: tallet i '
+      'dens bjælke åbner listen.';
   @override
   String welcomePageOf(int page, int of) => '$page af $of';
 
@@ -4947,6 +5018,22 @@ final class DanishStrings extends Strings {
   String get navigationScopeDevice => 'Kun på denne enhed';
 
   @override
+  String get tabMore => 'Mere';
+  @override
+  String get navigationPhoneBar => 'Telefonens bjælke';
+  @override
+  String get navigationPhoneBarHint =>
+      'Op til fire steder i bjælken, resten ligger under Mere.';
+  @override
+  String backToPlace(String place) => 'tilbage til $place';
+  @override
+  String get morePlaces => 'Steder';
+  @override
+  String get moreImportConvert => 'Importér og konvertér';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 konflikt' : '$count konflikter';
+  @override
   String get navigationAlwaysShown => 'Altid vist';
   @override
   String get featuresTitle => 'Funktioner';
@@ -5579,11 +5666,6 @@ final class DanishStrings extends Strings {
   String studyStatsStreak(int days) => 'Stime i dage: $days';
   @override
   String get studyStatsToday => 'I dag';
-  @override
-  String get studyOfferBody =>
-      'Studér viser dine kortspil. Vis det i navigationen?';
-  @override
-  String get studyOfferAction => 'Vis';
   @override
   String get settingsNewCardsPerDay => 'Nye kort pr. dag';
   @override
@@ -6462,15 +6544,12 @@ final class DanishStrings extends Strings {
   String get shelfCatalogs => 'Kataloger';
   @override
   String get featureOffCatalogs =>
-      'Ingen kataloger: Hylden rummer kun bibliotekets egne bøger.';
+      'Ingen kataloger: kun bibliotekets egne bøger.';
   @override
   String get shelfAddCatalog => 'Tilføj katalog';
   @override
   String get shelfNoCatalogs =>
       'Ingen kataloger endnu. Tilføj et for at gennemse dets bøger.';
-  @override
-  String get shelfOfferBody =>
-      'Hylden rummer dine kataloger og bøger. Vis den i navigationen?';
   @override
   String get catalogEdit => 'Rediger';
   @override
@@ -6560,7 +6639,7 @@ final class DanishStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Hent til biblioteket';
   @override
-  String get tabShelf => 'Hylde';
+  String get tabShelf => 'Bøger';
   @override
   String get shelfInLibrary => 'I biblioteket';
   @override

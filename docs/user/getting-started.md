@@ -19,12 +19,17 @@ disk; the app's SQLite database is only a rebuildable index.
   note as UTF-8, so its words stay and its encoding becomes the app's.
 - **Multiple libraries:** open several folders from a remembered list and
   switch anytime. Each library has its own settings. On a wide window the
-  layers button at the foot of the rail opens the library window: the
-  known libraries to switch to, **Open existing**, **Create new** and
-  **Close library**, which goes back to the opening screen. Open notes
+  library item at the head of the rail, with the library's name under its
+  `layers` icon, opens the library's menu: its name and folder, its sync,
+  *Import a folder* and the conversions, the other known libraries to switch
+  to in one tap, **Switch library** — the library window, with **Open
+  existing** and **Create new** — and **Close library**, which goes back to
+  the opening screen. Open notes
   are saved first; a note that cannot be saved keeps the library open
-  and says why. On a phone the same actions are in Settings →
-  Maintenance, and they save the open notes the same way.
+  and says why. On a phone **More** has them — **Switch library**, with the
+  other known libraries, **Open existing**, **Create new** and **Close
+  library**, and **Import and convert** — and so does Settings →
+  Maintenance; both save the open notes the same way.
 - **Forgetting a library** takes it off that list; the folder, its notes
   and its settings stay where they are, and opening it again brings it
   back. It is in the row's own menu (⋯, right-click on a desktop, or a
@@ -45,17 +50,38 @@ deck is shown once: it lives under Settings → Diagnostics and info as
 
 The last page can ask for a **tour** instead (*Show me around*), and so
 can the command palette later (*Take the tour*, which resumes a tour left
-halfway and starts a finished one over). It points at the real controls —
-the tree, the create menu, the note and its three modes, the toolbar,
-the tabs, the dock — and ends by opening the **Markdown cheatsheet**
-(#265), every construct written beside how a note shows it. Stop it at
-any step; nothing of it is left in your library.
+halfway and starts a finished one over). It points at the real controls
+and ends by opening the **Markdown cheatsheet** (#265), every construct
+written beside how a note shows it. On a wide window the walk is the
+library's item at the head of the rail, the places, the column each place
+has beside the notes, the **Search or run** box, **New**, the note and its
+three modes, the toolbar and the dock; on a phone it is the Notes page, the
+**+** and its New sheet, Search, the bar, **More**, then the note, its modes
+and the toolbar. A step whose control is not on screen — a note that is not
+open, a hidden rail — is skipped. Stop it at any step; nothing of it is
+left in your library.
+
+## An empty library
+
+A library with no note and no folder shows an **invitation** where its notes
+would be: on a wide window the pane with no note open, beside a tree that says
+there are none; on a phone the Notes page. It says what the folder holds —
+*every note is a Markdown file in the folder you chose* — and offers three
+large buttons: **Write the first note** (the *New note* flow, named in the
+tree on a desktop), **Import a folder** (an Obsidian vault too) and
+**Import from Notion** (the `.zip` of its Markdown & CSV export), the same
+imports as *Import a folder* in the library's menu and *Import Notion export*
+in Settings → Maintenance. It shows only once the library has been read and
+is empty, never while the index is still reading it, and goes as soon as the
+first note or folder exists. A library with notes, none of them open, shows
+the pane's launcher as before.
 
 ## First steps
 
 1. Open (or create) a folder as a library.
-2. Create a note with the Files FAB: **New note** or **New list note**
-   (see [list notes](lists.md)).
+2. Create a note with **New** — on the rail, or the **+** of a phone, which
+   opens the **New** sheet: **Note** or **List**, and the rest (see
+   [list notes](lists.md)).
 3. Write in the source editor or the live (WYSIWYG) editor — switch per
    note or per library, and read the note in the read view (see
    [editing](editing.md)).
@@ -76,7 +102,7 @@ any step; nothing of it is left in your library.
   `::` lines and highlights, studied with spaced repetition.
 - [Kanban boards](kanban.md) — a note as columns of cards, dragged on a
   computer, moved from a sheet on a phone.
-- [Shelf](shelf.md) — the library's books, and OPDS catalogs to browse.
+- [Books](shelf.md) — the library's books, and OPDS catalogs to browse.
 - [Organization](organization.md) — trash, history, templates, tags — and
   reading pictures, PDFs and books.
 - [Convert](export.md) — notes out as Markdown, HTML, PDF or EPUB, a book or a

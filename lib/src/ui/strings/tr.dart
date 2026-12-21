@@ -1958,6 +1958,12 @@ final class TurkishStrings extends Strings {
   String get todoAddContext => '@ Bağlam';
   @override
   String get todoAddHashtag => '# Etiket';
+  @override
+  String get todoColumnProjects => 'Projeler';
+  @override
+  String get todoColumnContexts => 'Bağlamlar';
+  @override
+  String get todoColumnTags => 'Etiketler';
 
   // Task reminders (T-TD-07).
   @override
@@ -2058,7 +2064,7 @@ final class TurkishStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Kapat';
   @override
-  String get tabFiles => 'Dosyalar';
+  String get tabFiles => 'Notlar';
   @override
   String get tabSearch => 'Ara';
   @override
@@ -2067,6 +2073,23 @@ final class TurkishStrings extends Strings {
   String get quickNoteTitle => 'Hızlı not';
   @override
   String get treeEmpty => 'Henüz not yok';
+  @override
+  String get railHidePlace => 'Çubuktan gizle';
+  @override
+  String get emptyLibraryTitle => 'Burada henüz hiçbir şey yok';
+  @override
+  String get emptyLibraryBody =>
+      'Her not, seçtiğiniz klasördeki bir Markdown dosyasıdır.';
+  @override
+  String get emptyLibraryWrite => 'İlk notu yaz';
+  @override
+  String get emptyLibraryWriteHint => 'Ona bir ad ver ve yazmaya başla';
+  @override
+  String get emptyLibraryImportFolderHint => 'Bir Obsidian kasası da olur';
+  @override
+  String get emptyLibraryImportNotion => 'Notion’dan içe aktar';
+  @override
+  String get emptyLibraryImportNotionHint => 'Dışa aktarılan dosyadan';
   @override
   String get selectANote => 'Not seçin';
   @override
@@ -2541,6 +2564,10 @@ final class TurkishStrings extends Strings {
   @override
   String get journalEvents => 'Etkinlikler';
   @override
+  String get journalDayEntry => 'Günün girdisi';
+  @override
+  String get journalDayTasks => 'Günün görevleri';
+  @override
   String journalWeek(int week) => 'Hafta $week';
   @override
   String journalDueOn(String day) => 'Son tarih $day';
@@ -2585,7 +2612,21 @@ final class TurkishStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Her iki düzenleyici de etkinken';
   @override
-  String get paletteHint => 'Komut ve not ara';
+  String get searchBoxLabel => 'Ara veya çalıştır';
+  @override
+  String get searchCloseTooltip => 'Aramayı kapat';
+  @override
+  String get paletteAll => 'Tümü';
+  @override
+  String get paletteShowAllBeside => 'Tüm sonuçları yanda göster';
+  @override
+  String get paletteShowAll => 'Tüm sonuçları göster';
+  @override
+  String paletteNewNote(String text) => 'Yeni not “$text”';
+  @override
+  String get paletteFilterFooter => 'filtrelemek için tab';
+  @override
+  String get paletteHint => 'Not, görev ve komut ara';
   @override
   String get paletteNoResults => 'Eşleşen yok';
   @override
@@ -3741,8 +3782,6 @@ final class TurkishStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Sunucudan sil';
   @override
-  String get syncTooltip => 'Eşitle';
-  @override
   String get syncStageConnecting => 'Sunucuya bağlanılıyor…';
   @override
   String get syncStageComparing => 'Sunucuyla karşılaştırılıyor…';
@@ -4040,9 +4079,8 @@ final class TurkishStrings extends Strings {
   String get tourCreateTitle => 'Not oluştur';
   @override
   String get tourCreateBody =>
-      'Notlar, listeler, sesli notlar, şablonlar ve klasörler hepsi '
-      'buradan başlar. Aynı menü telefonda yuvarlak düğme olarak '
-      'görünür.';
+      'Notlar, listeler, sesli notlar, şablonlar, klasörler ve hızlı not '
+      'hepsi buradan başlar.';
   @override
   String get tourNoteTitle => 'Bir seferde bir not';
   @override
@@ -4071,17 +4109,51 @@ final class TurkishStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Aç';
   @override
-  String get tourTabsTitle => 'Her şey bir sekme';
-  @override
-  String get tourTabsBody =>
-      'Dosyalar, görevler, arama, hızlı not, ayarlar. Komut paleti '
-      'hepsine ve her komuta klavyeden ulaşır.';
-  @override
   String get tourDockTitle => 'Ana hat, etiketler, geçmiş';
   @override
   String get tourDockBody =>
       'Notun ana hattı, etiketleri ve geçmiş sürümleri, yanında. '
       'Telefonda not menüsü aynı üçünü açar.';
+  @override
+  String get tourLibraryTitle => 'Kütüphane menüsü';
+  @override
+  String get tourLibraryBody =>
+      'Kütüphanenin adı çubuğun başında yazar. Menüsü başka bir kütüphane '
+      'açar, eşitlemeyi gösterir, bir klasör içe aktarır ve bunu kapatır.';
+  @override
+  String get tourPlacesBody =>
+      'Ana sayfa, Notlar, Görevler, Günlük, Kitaplar ve Çalışma, her biri '
+      'kendi adıyla. Birine sağ tıklamak menüsünü açar: notlarının '
+      'yanında aç ya da çubuktan gizle.';
+  @override
+  String get tourBarBody =>
+      'En çok kullandığın dört yer; bunları Ayarlar → Gezinme seçer. '
+      'Diğerleri Daha fazla altındadır.';
+  @override
+  String get tourColumnTitle => 'Her yer için bir sütun';
+  @override
+  String get tourColumnBody =>
+      'Notların yanında her yerin kendi sütunu vardır: Notlar’ın ağacı, '
+      'Görevler’in görünümleri, Günlük’ün ayı, Kitaplar’ın rafları, '
+      'Çalışma’nın desteleri. Bulunduğun yere basmak sütunu gösterir ya '
+      'da gizler.';
+  @override
+  String get tourSearchBody =>
+      'Notlar, görevler, komutlar ve ayarlar tek bir aramada: birine '
+      'atlamak ya da çalıştırmak için yaz.';
+  @override
+  String get tourCreatePhoneBody =>
+      '+ Yeni sayfasını açar: bir not, bir görev, bir etkinlik, bugünün '
+      'günlük girdisi ve gerisi. Basılı tutulunca yerin amacı olanı '
+      'yapar.';
+  @override
+  String get tourMoreBody =>
+      'Çubuğun dışarıda bıraktığı yerler, sonra kütüphane — değiştir, '
+      'eşitleme, içe aktar, çöp kutusu — ve Ayarlar.';
+  @override
+  String get tourNotePhoneBody =>
+      'Ekrandaki not. Açtığın notlar açık kalır: çubuğundaki sayı '
+      'listesini açar.';
   @override
   String welcomePageOf(int page, int of) => '$page / $of';
 
@@ -4903,6 +4975,22 @@ final class TurkishStrings extends Strings {
   String get navigationScopeDevice => 'Yalnızca bu cihazda';
 
   @override
+  String get tabMore => 'Daha fazla';
+  @override
+  String get navigationPhoneBar => 'Telefon çubuğu';
+  @override
+  String get navigationPhoneBarHint =>
+      'Çubukta en fazla dört yer durur, diğerleri Daha fazla altındadır.';
+  @override
+  String backToPlace(String place) => '$place sayfasına dön';
+  @override
+  String get morePlaces => 'Yerler';
+  @override
+  String get moreImportConvert => 'İçe aktar ve dönüştür';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 çakışma' : '$count çakışma';
+  @override
   String get navigationAlwaysShown => 'Her zaman gösterilir';
   @override
   String get featuresTitle => 'Özellikler';
@@ -5539,11 +5627,6 @@ final class TurkishStrings extends Strings {
   String studyStatsStreak(int days) => 'Gün olarak seri: $days';
   @override
   String get studyStatsToday => 'Bugün';
-  @override
-  String get studyOfferBody =>
-      'Çalışma destelerini gösterir. Gezinmede gösterilsin mi?';
-  @override
-  String get studyOfferAction => 'Göster';
   @override
   String get settingsNewCardsPerDay => 'Günlük yeni kart';
   @override
@@ -6427,16 +6510,12 @@ final class TurkishStrings extends Strings {
   String get shelfCatalogs => 'Kataloglar';
   @override
   String get featureOffCatalogs =>
-      'Katalog yok: Raf yalnızca kitaplığın kendi kitaplarını tutar.';
+      'Katalog yok: yalnızca kitaplığın kendi kitapları.';
   @override
   String get shelfAddCatalog => 'Katalog ekle';
   @override
   String get shelfNoCatalogs =>
       'Henüz katalog yok. Kitaplarına göz atmak için bir tane ekleyin.';
-  @override
-  String get shelfOfferBody =>
-      'Raf, kataloglarınızı ve kitaplarınızı barındırır. Gezinmede '
-      'gösterilsin mi?';
   @override
   String get catalogEdit => 'Düzenle';
   @override
@@ -6526,7 +6605,7 @@ final class TurkishStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Kitaplığa indir';
   @override
-  String get tabShelf => 'Raf';
+  String get tabShelf => 'Kitaplar';
   @override
   String get shelfInLibrary => 'Kitaplıkta';
   @override

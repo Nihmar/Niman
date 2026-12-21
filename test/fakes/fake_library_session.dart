@@ -66,6 +66,7 @@ import 'package:niman/src/shelf/library_shelf.dart';
 import 'package:niman/src/sync/sync_service.dart';
 import 'package:niman/src/templates/repo.dart';
 import 'package:niman/src/todo/task_link_rewrites.dart';
+import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/update/update_check.dart';
 import 'package:niman/src/widget/widget_configs.dart';
 import 'package:niman/src/workspace/workspace.dart';
@@ -1539,6 +1540,13 @@ final class FakeLibrarySession
       _deviceNavigation = null;
     }
   }
+
+  /// The navigation of a library saved before Search and the quick note were
+  /// hidden by default: every destination placed, so shown.
+  Future<void> showEveryPlace() => setNavigation(
+    NavigationLayout(order: [for (final d in shellDestinations()) d.name]),
+    onDevice: false,
+  );
 
   /// The library's Home file, as a test seeds or reads it; null for none.
   HomeLayout? libraryHome;

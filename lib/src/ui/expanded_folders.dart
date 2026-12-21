@@ -1,16 +1,18 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:niman/src/workspace/workspace.dart';
 
 /// The tree's expanded folders (#1069): the set the tree reads, kept right
 /// as folders are renamed, moved and deleted, and handed on to be saved with
 /// the library's workspace, so a restart or a switch of library finds the
-/// tree as it was left.
+/// tree as it was left. It tells its listeners when the set changed: the tree
+/// reads the set itself, and is drawn again by that.
 ///
 /// The paths are library-relative and `/`-separated, as every path the
 /// library hands out. The set keeps the order they were opened in and holds
 /// [Workspace.maxExpanded] at most, the oldest going first.
-final class ExpandedFolders {
+final class ExpandedFolders extends ChangeNotifier {
   /// The folders the tree draws open; the tree reads this set itself, so it
   /// is changed here and not by whoever has it.
   final Set<String> folders = <String>{};
@@ -96,13 +98,18 @@ final class ExpandedFolders {
   /// once now: what was restored, with what was opened since the library did.
   void persistTo(void Function(List<String> folders) persist) {
     _persist = persist;
-    _changed();
+    _schedule();
   }
 
   void _changed() {
     while (folders.length > Workspace.maxExpanded) {
       folders.remove(folders.first);
     }
+    notifyListeners();
+    _schedule();
+  }
+
+  void _schedule() {
     if (_persist == null || _scheduled) return;
     // Coalesced and deferred: a click expands a folder inside a setState,
     // and a rename can remap several in a row.
@@ -115,5 +122,9 @@ final class ExpandedFolders {
 
   /// Stops handing the folders on: the library the shell was made for is
   /// closed.
-  void dispose() => _persist = null;
+  @override
+  void dispose() {
+    _persist = null;
+    super.dispose();
+  }
 }

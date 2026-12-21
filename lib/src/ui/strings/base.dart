@@ -1159,6 +1159,9 @@ abstract base class Strings {
   String get todoAddProject;
   String get todoAddContext;
   String get todoAddHashtag;
+  String get todoColumnProjects;
+  String get todoColumnContexts;
+  String get todoColumnTags;
 
   // Task reminders (T-TD-07).
   String get todoReminderChannel;
@@ -1212,6 +1215,14 @@ abstract base class Strings {
   String get tabSettings;
   String get quickNoteTitle;
   String get treeEmpty;
+  String get railHidePlace;
+  String get emptyLibraryTitle;
+  String get emptyLibraryBody;
+  String get emptyLibraryWrite;
+  String get emptyLibraryWriteHint;
+  String get emptyLibraryImportFolderHint;
+  String get emptyLibraryImportNotion;
+  String get emptyLibraryImportNotionHint;
   String get selectANote;
   String get showListTooltip;
   String get editRawTooltip;
@@ -1457,6 +1468,12 @@ abstract base class Strings {
   /// The journal's own heading over a day's events (#730).
   String get journalEvents;
 
+  /// The day page's heading over the day's entry.
+  String get journalDayEntry;
+
+  /// The day page's heading over the tasks due that day.
+  String get journalDayTasks;
+
   /// The week a goal covers: `Week 42` (#730).
   String journalWeek(int week);
   String get commandsTitle;
@@ -1476,6 +1493,13 @@ abstract base class Strings {
   String get commandNeedZenRoom;
   String get commandNeedPreview;
   String get commandNeedTwoEditors;
+  String get searchBoxLabel;
+  String get searchCloseTooltip;
+  String get paletteAll;
+  String get paletteShowAllBeside;
+  String get paletteShowAll;
+  String paletteNewNote(String text);
+  String get paletteFilterFooter;
   String get paletteHint;
   String get paletteNoResults;
   String get paletteCommands;
@@ -2092,7 +2116,6 @@ abstract base class Strings {
   String syncMassDeleteTitle(int count);
   String syncMassDeleteBody(int count, int total);
   String get syncMassDeleteConfirm;
-  String get syncTooltip;
   String get syncStageConnecting;
   String get syncStageComparing;
   String syncStageApplying(int done, int total);
@@ -2218,8 +2241,16 @@ abstract base class Strings {
   String get tourCheatsheetTitle;
   String get tourCheatsheetBody;
   String get tourCheatsheetOpen;
-  String get tourTabsTitle;
-  String get tourTabsBody;
+  String get tourLibraryTitle;
+  String get tourLibraryBody;
+  String get tourPlacesBody;
+  String get tourBarBody;
+  String get tourColumnTitle;
+  String get tourColumnBody;
+  String get tourSearchBody;
+  String get tourCreatePhoneBody;
+  String get tourMoreBody;
+  String get tourNotePhoneBody;
   String get tourDockTitle;
   String get tourDockBody;
   String welcomePageOf(int page, int of);
@@ -2738,6 +2769,13 @@ abstract base class Strings {
   String get navigationIntro;
   String get navigationScopeLibrary;
   String get navigationScopeDevice;
+  String get tabMore;
+  String get navigationPhoneBar;
+  String get navigationPhoneBarHint;
+  String backToPlace(String place);
+  String get morePlaces;
+  String get moreImportConvert;
+  String moreSyncConflicts(int count);
   String get navigationAlwaysShown;
   String get featuresTitle;
   String get featureOffInFeatures;
@@ -2999,8 +3037,6 @@ abstract base class Strings {
   String studyStatsRetention(int percent);
   String studyStatsStreak(int days);
   String get studyStatsToday;
-  String get studyOfferBody;
-  String get studyOfferAction;
   String get settingsNewCardsPerDay;
   String get settingsNewCardsPerDayHint;
   String get settingsSuspendLeeches;
@@ -3369,7 +3405,6 @@ abstract base class Strings {
   String get featureOffCatalogs;
   String get shelfAddCatalog;
   String get shelfNoCatalogs;
-  String get shelfOfferBody;
   String get catalogEdit;
   String get catalogEditTitle;
   String get catalogRemove;

@@ -5,9 +5,17 @@ import 'package:drift/drift.dart'
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/name_sort_key.dart';
+import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/home/home_action.dart';
 import 'package:niman/src/links/note_finder.dart';
+import 'package:niman/src/ui/app_shortcuts.dart';
+import 'package:niman/src/ui/palette/palette_command.dart';
 import 'package:niman/src/ui/palette/palette_match.dart';
+import 'package:niman/src/ui/palette/palette_off_command.dart';
+import 'package:niman/src/ui/palette/palette_ranking.dart';
+import 'package:niman/src/ui/palette/palette_setting.dart';
+import 'package:niman/src/ui/settings_areas.dart';
 
 void main() {
   group('notes by name', () {
@@ -169,6 +177,87 @@ void main() {
         recent: ['View: Split down'],
       );
       expect(ranked, ['View: Split down', 'View: Split right']);
+    });
+  });
+
+  group('the ranking of the commands, the settings and the actions', () {
+    var settingsRead = 0;
+
+    PaletteRanking ranking({
+      List<AppCommand> recent = const [],
+      Future<List<HomeAction>> Function()? actions,
+      List<PaletteOffCommand> off = const [],
+    }) => PaletteRanking(
+      commands: [
+        PaletteCommand.of(AppCommand.newNote),
+        PaletteCommand.of(AppCommand.quickNote),
+        PaletteCommand.of(AppCommand.newTodo),
+      ],
+      settings: () {
+        settingsRead++;
+        return const [
+          PaletteSetting(
+            title: 'Note folder',
+            area: 'Library',
+            keywords: 'where new notes go',
+            target: (area: SettingsAreaId.editor, row: null),
+          ),
+        ];
+      },
+      recentCommands: recent,
+      homeActions: actions,
+      offCommands: off,
+    );
+    setUp(() => settingsRead = 0);
+
+    test('the commands every word is in, what was used lately first', () {
+      expect([
+        for (final c in ranking().rankCommands('new')) c.command,
+      ], containsAll([AppCommand.newNote, AppCommand.newTodo]));
+      expect(
+        ranking(recent: [AppCommand.newTodo]).rankCommands('new').first.command,
+        AppCommand.newTodo,
+      );
+      expect(ranking().rankCommands('zebra'), isEmpty);
+    });
+
+    test('the settings are read once, at the first text, and not for '
+        'none', () {
+      final ranked = ranking();
+      expect(ranked.rankSettings('  '), isEmpty);
+      expect(settingsRead, 0);
+      expect(ranked.rankSettings('folder').single.title, 'Note folder');
+      expect(ranked.rankSettings('where go').single.title, 'Note folder');
+      expect(settingsRead, 1);
+    });
+
+    test('the actions are those loaded, once they are', () async {
+      final ranked = ranking(
+        actions: () async => const [
+          HomeAction(
+            id: 'meeting',
+            kind: HomeActionKind.newNote,
+            label: 'Meeting',
+          ),
+        ],
+      );
+      expect(ranked.rankActions('meeting'), isEmpty);
+      await ranked.loadActions();
+      expect(ranked.rankActions('meeting'), hasLength(1));
+      expect(ranked.rankActions(''), isEmpty);
+    });
+
+    test('a text that finds no command may find one whose feature is off', () {
+      final off = [
+        (
+          command: PaletteCommand.of(AppCommand.newTodo),
+          feature: LibraryFeature.todo,
+        ),
+      ];
+      final ranked = ranking(off: off);
+      expect(ranked.offFeatureFor('todo', found: false), LibraryFeature.todo);
+      expect(ranked.offFeatureFor('todo', found: true), isNull);
+      expect(ranked.offFeatureFor('', found: false), isNull);
     });
   });
 }

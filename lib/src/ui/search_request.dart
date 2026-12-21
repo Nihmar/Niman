@@ -8,8 +8,9 @@ import 'package:niman/src/search/query/folder_scope.dart';
 /// into the box, or a tag's notes in Tags. A new request is a new object,
 /// so asking for the same thing twice is heard twice.
 final class SearchRequest {
-  /// The words (or `key = value`) [text], typed in.
-  new forText(this.text) : tag = null, focus = false;
+  /// The words (or `key = value`) [text], typed in; with [focus] the box takes
+  /// the keyboard once they are in it.
+  new forText(this.text, {this.focus = false}) : tag = null;
 
   /// The search in the library-relative [folder] (#1462): its `in:` typed
   /// into the box, the caret after it, ready for the words.

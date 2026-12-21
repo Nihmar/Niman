@@ -1,6 +1,6 @@
 /// The order of the navigation, which of its destinations are hidden
-/// (#536) and the one the app opens on (#706): the phone's bottom bar and
-/// the desktop's rail, per library.
+/// (#536), the one the app opens on (#706) and the places in the phone's
+/// bar: the phone's bottom bar and the desktop's rail, per library.
 ///
 /// Kept by name, never by position: a destination's place is the user's,
 /// its identity is the app's, and a build that adds one (Home #535, Study
@@ -12,12 +12,18 @@ import 'package:meta/meta.dart';
 /// One destination as a layout places it.
 typedef PlacedDestination = ({String name, bool hidden});
 
-/// The navigation's order, its hidden destinations and its start.
+/// The navigation's order, its hidden destinations, its start and the
+/// phone's bar.
 @immutable
 final class NavigationLayout {
-  /// A layout with [order], [hidden] and [start]; the empty one is the
+  /// A layout with [order], [hidden], [start] and [bar]; the empty one is the
   /// defaults.
-  const new({this.order = const [], this.hidden = const {}, this.start});
+  const new({
+    this.order = const [],
+    this.hidden = const {},
+    this.start,
+    this.bar,
+  });
 
   /// Reads the `settings.json` value; anything else than the object
   /// [toJson] writes reads as the defaults, the settings file's rule.
@@ -26,6 +32,7 @@ final class NavigationLayout {
     final order = json['order'];
     final hidden = json['hidden'];
     final start = json['start'];
+    final bar = json['bar'];
     return NavigationLayout(
       order: [
         if (order is List)
@@ -38,6 +45,12 @@ final class NavigationLayout {
             if (name is String) name,
       },
       start: start is String && start.isNotEmpty ? start : null,
+      bar: bar is List
+          ? [
+              for (final name in bar)
+                if (name is String) name,
+            ]
+          : null,
     );
   }
 
@@ -54,21 +67,32 @@ final class NavigationLayout {
   /// destination is hidden: showing it again brings the start back.
   final String? start;
 
+  /// The names chosen for the phone's bar, at most four of them shown; null
+  /// for the default, the first four places in [order]. Kept by name as the
+  /// rest is: a name this build does not know survives, and one that is
+  /// hidden or off keeps its choice for when it is shown again.
+  final List<String>? bar;
+
   /// This layout opening on [name] (null: the default).
   NavigationLayout withStart(String? name) =>
-      NavigationLayout(order: order, hidden: hidden, start: name);
+      NavigationLayout(order: order, hidden: hidden, start: name, bar: bar);
+
+  /// This layout with [names] in the phone's bar (null: the default).
+  NavigationLayout withBar(List<String>? names) =>
+      NavigationLayout(order: order, hidden: hidden, start: start, bar: names);
 
   /// [defaults], in their default order, placed by this layout.
   ///
   /// Names in [order] come first, in that order; a default it does not
   /// name (one added since the layout was saved) goes in after its
-  /// default predecessor, with its visibility from [defaultHidden]. A
-  /// name in [locked] is never hidden. Names [defaults] does not hold are
-  /// left out.
+  /// default predecessor, shown — hidden when it is in [hiddenByDefault]:
+  /// a name the layout never saw takes the default, one it placed keeps
+  /// what was chosen. A name in [locked] is never hidden. Names [defaults]
+  /// does not hold are left out.
   List<PlacedDestination> place(
     List<String> defaults, {
-    Set<String> defaultHidden = const {},
     Set<String> locked = const {},
+    Set<String> hiddenByDefault = const {},
   }) {
     final known = defaults.toSet();
     final names = <String>[
@@ -81,17 +105,13 @@ final class NavigationLayout {
       final before = i == 0 ? -1 : names.indexOf(defaults[i - 1]);
       names.insert(before + 1, name);
     }
-    final named = order.toSet();
+    final placed = order.toSet();
+    bool isHidden(String name) =>
+        hidden.contains(name) ||
+        (!placed.contains(name) && hiddenByDefault.contains(name));
     return [
       for (final name in names)
-        (
-          name: name,
-          hidden:
-              !locked.contains(name) &&
-              (named.contains(name)
-                  ? hidden.contains(name)
-                  : defaultHidden.contains(name)),
-        ),
+        (name: name, hidden: !locked.contains(name) && isHidden(name)),
     ];
   }
 
@@ -112,6 +132,7 @@ final class NavigationLayout {
           if (!known.contains(name)) name,
       },
       start: start,
+      bar: bar,
     );
   }
 
@@ -123,6 +144,7 @@ final class NavigationLayout {
         if (hidden.contains(name)) name,
     ],
     if (start != null) 'start': start,
+    if (bar != null) 'bar': bar,
   };
 
   @override
@@ -131,15 +153,20 @@ final class NavigationLayout {
       _sameList(order, other.order) &&
       hidden.length == other.hidden.length &&
       hidden.containsAll(other.hidden) &&
-      start == other.start;
+      start == other.start &&
+      _sameBar(bar, other.bar);
 
   @override
   int get hashCode => Object.hash(
     Object.hashAll(order),
     Object.hashAllUnordered(hidden),
     start,
+    bar == null ? null : Object.hashAll(bar!),
   );
 }
+
+bool _sameBar(List<String>? a, List<String>? b) =>
+    a == null || b == null ? a == b : _sameList(a, b);
 
 bool _sameList(List<String> a, List<String> b) {
   if (a.length != b.length) return false;

@@ -17,7 +17,7 @@ the open **Library** (features, folders, journal, study, catalogs, navigation, s
 transcription, reminders), and **Maintenance** (re-index, rebuild the index, import a Notion
 export or a folder, import or export the calendar's events as `.ics` (see [journal](journal.md#import-and-export-ics)), convert a book or a saved web page picked there (**Convert a book…**, **Convert a web page…**), switch
 or close the library; in the settings window only the two library rows,
-switch and close, are left out, since the rail's library window switches
+switch and close, are left out, since the rail's library menu switches
 and closes).
 Rebuilding deletes the library's index file and reads every note into a
 fresh one — the repair for an index a full disk or an interrupted update
@@ -68,8 +68,8 @@ switch. The whole story is in [features.md](features.md).
 it, and **Remove** takes it away. Above them, **Download folder** shows where
 the books go (the default name, in the language of the app, until the first
 download names it) and picks another folder of the library, as the other
-folder settings do; it is in the settings search too. It is the way to the first catalog that
-needs no [Shelf](shelf.md), which starts hidden; the list lives in
+folder settings do; it is in the settings search too. It works with
+[Books](shelf.md) hidden too; the list lives in
 `settings.json` (`catalogs`, an object keyed by each catalog's id, with its
 name, address and user) and travels with the library, while the password and
 a trusted certificate stay on the device. It follows the **Catalogs** switch
@@ -80,36 +80,59 @@ in [Features](features.md): off, the area is not listed.
 **Settings → Navigation** orders the phone's bottom bar and the
 desktop's rail, and hides the destinations you do not use: drag a row by
 its handle to move it, flip its switch to hide it. The same entries mean
-different things on a wide window: Files, Search (and the tag tree behind
+different things on a wide window: Notes, Search (and the tag tree behind
 it) and [Study](flashcards.md#study-the-decks) are **sidebar views** — they swap what the left panel shows while the
-open notes and the right panel stay — and Home and Todo are **content
-destinations**, opening as a tab in the focused pane with the tree still
-beside them ([platforms](platforms.md#destinations)). Settings cannot be
+open notes and the right panel stay — and Home, Todo, the Journal and Books are **content
+destinations**, opening as a pinned tab in the focused pane; each has the left
+column that suits it — Todo its task views, the Journal its month and its latest
+entries, Books the read states and the catalogs, Home none —
+([platforms](platforms.md#destinations)). Settings cannot be
 hidden (it shows a lock), but it can be moved; the rail keeps it at its
-foot with the library switcher either way. At least one destination
+foot, under the trash, either way, and the library, **New** and the trash
+are on the rail whatever the list says. At least one destination
 besides Settings stays shown: its switch is off-limits while it is the
 last one. The bar or the rail under or
-beside the list is a preview of the result.
+beside the list is a preview of the result. On a wide window the rail's
+own menu — a right click, or a long press, on a place — has **Hide from the
+rail**, which writes the same layout (this device's when it has one, else the
+library's): the place on screen gives way as it does here, and the entry is
+shown disabled while only two destinations are left
+([platforms](platforms.md#destinations)).
 
-**Study** starts hidden: a library with no flashcards has no use for it.
-The first deck made offers to show it, once; its switch here shows it any
-time. The [Shelf](shelf.md) starts hidden too, and is offered the first time
-a catalog is added.
+They start in this order: Home, Notes, Todo, Journal, [Books](shelf.md),
+Study, Search, Quick note, Settings. Search and Quick note start **off**:
+the [search box](search.md#one-search) in the title bar and **New** are the
+way to them (Search is also `Ctrl+Shift+F`, Quick note `Ctrl+8`), and their
+switches here are off, to turn on. A layout you saved keeps what you chose for
+them; a destination it does not know yet takes the default and shows after
+the one that comes before it here.
 
 A destination whose feature is switched off in
 [Features](features.md) stays in this list, greyed, *Off in this library*,
 with **Off in Features ›** where its switch was; nothing is written to the
 layout for it, so turning the feature on restores what you had.
 
-A hidden destination is still in the command palette (*Go to: …*). On
-a phone it opens as a page, with a back arrow to where you were; on the
-desktop the rail simply has nothing selected.
+**Phone bar** is the group of switches under the list: it chooses which places
+stand in the phone's bottom bar, four at most, and the others are under **More**
+([platforms](platforms.md#the-phones-bar)). Every place can be put in or out, and so
+can the quick note, which is not in the bar until you put it there. The bar
+shows them in the order of the list above; a place you hide is not in it, and
+not filled in by another one you did not choose. One place at least stays in the bar,
+and a fifth cannot go in until one is out. The group is on every window, since
+the choice is the library's (or this device's, with **Only on this device**),
+and a desktop can make it for the phone; the preview under the list shows the phone's bar on a phone.
+
+A hidden destination is still in the command palette (*Go to: …*) and
+keeps its key. On a phone it opens as a page, with a back arrow to where you
+were; on the desktop the rail simply has nothing selected — except for the
+search column with Search off the rail, which marks the place it covers, and
+whose ✕ gives the left column back to it.
 
 **Opens on** picks the destination the app opens on: where a library
 opens, and where the app comes back to after a restart. Any destination
 shown can be it but Settings and the quick note (a note, not a place);
-without a choice it is Files. Hiding it makes the app open on Files
-again — or, with Files hidden too, on the first destination shown — and
+without a choice it is Notes. Hiding it makes the app open on Notes
+again — or, with Notes hidden too, on the first destination shown — and
 the row says which; showing it again brings the choice back. Something
 that names a destination of its own still wins: a widget, a
 notification, a shared item, a reminder, the palette. The back arrow of
@@ -145,7 +168,7 @@ sync) in `.niman/settings.json`.
 | `exportFolder` | `system` | Where an export's save dialog opens (**Settings → Folders and paths → Export folder**, #1286): `system` (wherever the system opens it) or `library` (this library's folder); see [export](export.md#where-it-lands) for what each platform's dialog takes |
 | `linkUpdate` | `automatic` | What a rename or a move does to the links other notes hold to what moved (**Settings → Editor → Update links after rename or move**): `automatic` rewrites them, `ask` asks once per move how many notes would change and rewrites on a yes, `never` leaves them as written. History, reading positions, settings and the Home follow the move whichever it is (see [links](links.md)) |
 | `weekStart` | `system` | The day every calendar starts the week on (**Settings → Appearance → First day of the week**): `system` — the system's region's first day, not the app language's (on Linux `LC_ALL`, `LC_TIME`, `LANG`; on Windows the region settings' first day) — or `monday`, `saturday`, `sunday`, the same on every device of the library |
-| `newItemLocation` | `openNoteFolder` | Where new notes and folders go (**Settings → Editor → New notes and folders go to**): `libraryRoot`, or `openNoteFolder` — the folder of the note open at the time, the library root while none is open. One rule for a new note, a new folder, new slides, a voice note, the quick note's *create*, a note from a template, the note a dead link creates and a shared text file imported as a note; the Files view's own *New* (the Files FAB, the tree footer's menu: always the library root), the tree's *Create … here*, a link that names a path, the journal's folder, list notes (`listNoteFolder`) and web captures (`captureFolder`) do not ask it (see [organization](organization.md#where-new-notes-and-folders-go)). It replaced `missingNoteLocation` (`currentFolder` reads as `openNoteFolder`), which is read when `newItemLocation` is absent and no longer written |
+| `newItemLocation` | `openNoteFolder` | Where new notes and folders go (**Settings → Editor → New notes and folders go to**): `libraryRoot`, or `openNoteFolder` — the folder of the note open at the time, the library root while none is open. One rule for a new note, a new folder, new slides, a voice note, the quick note's *create*, a note from a template, the note a dead link creates and a shared text file imported as a note; the Notes view's own *New* (the phone's **New** sheet, the rail's **New**: always the library root), the tree's *Create … here*, a link that names a path, the journal's folder, list notes (`listNoteFolder`) and web captures (`captureFolder`) do not ask it (see [organization](organization.md#where-new-notes-and-folders-go)). It replaced `missingNoteLocation` (`currentFolder` reads as `openNoteFolder`), which is read when `newItemLocation` is absent and no longer written |
 | `indentWidth` | 2 | Spaces per indent (2–8, clamped) |
 | `newCardsPerDay` | 20 | New flashcards each deck shows per day (**Settings → Study → New cards per day**; 0 = none, up to 1000, clamped). **Reset all reviews** there makes every card of every deck new again; no note changes |
 | `suspendLeeches` | off | Whether a card marked a leech (graded Again eight times after being remembered) is also suspended (**Settings → Study → Suspend leeches**) |
@@ -168,7 +191,7 @@ sync) in `.niman/settings.json`.
 | `features` | none (= every feature on) | The switches that are off, by id: `{"todo": false}` (**Settings → Features**); an absent id reads as on, so a feature a later build adds is born on, and an id this build does not know is kept. Written only once a switch has been flipped (see [features](features.md)) |
 | `savedSearches` | [] (key absent) | The searches saved in Search (#1462), in the order they are listed: `[{"query": "#work in:Projects", "name": "Work"}]`, the `name` optional. The query is the text of the search box. An entry may be written as the bare query text; an entry this build cannot read (no query) is dropped, and the keys of an entry it does not know are kept. Written only once there is one (see [search](search.md#recent-and-saved-searches)) |
 | `featuresReviewed` | false | Whether the Features introduction has been through its screen: written when the screen is left, never when it opens, and synced with the library |
-| `navigation` | none (= every destination, in the shipped order) | The bar's and the rail's order, hidden destinations and start (**Settings → Navigation**): `{"order": [names], "hidden": [names], "start": name}` with `files`, `todo`, `search`, `home`, `shelf`, `quicknote`, `study`, `settings`, where `study` and `shelf` start hidden and `start` (**Opens on**) is absent for Files; a destination a later build adds goes in after its default neighbour, shown, and a name this build does not know is kept |
+| `navigation` | none (= every destination, in the shipped order) | The bar's and the rail's order, hidden destinations and start (**Settings → Navigation**): `{"order": [names], "hidden": [names], "start": name, "bar": [names]}`, where `bar` (**Phone bar**) is absent for the first four places in the order, with the names, as shipped, `home`, `files`, `todo`, `journal`, `shelf`, `study`, `search`, `quicknote` and `settings`, where `search` and `quicknote` start hidden and `start` (**Opens on**) is absent for Notes (`files`); a destination a later build adds goes in after its default neighbour, shown, and a name this build does not know is kept |
 
 The **Diagnostics and info** area also carries the first run again
 (#266): *What Niman can do* reopens the welcome deck read-only, and
@@ -191,8 +214,8 @@ leave the file at its next write.
 | `treeSort` | `nameAsc` | Tree order and the way (`nameAsc`, `nameDesc`, `modifiedAsc`, `modifiedDesc`, `createdAsc`, `createdDesc`, `sizeAsc`, `sizeDesc`). Names order without regard to case or accents, and numbers by value: `note 2` before `note 10`, `apple` before `Zebra`, `Émile` among the e's |
 | `recentSearches` | [] (key absent) | The last 20 searches meant on this device (#1462), newest first, as the text of the box: never in the library file (see [search](search.md#recent-and-saved-searches)) |
 | `todoCollapsedSections` | `{done}` | The todo list's sections folded on this device, by section id (#1003): Done starts folded, and an empty set leaves every section open |
-| `treeView` | `list` | How the Files pane shows a folder: `list` (the tree) or `grid` |
-| `treeBoxes` | false | A check box at the end of every row of the Files list, on a desktop (**Settings → Appearance → Checkboxes always visible**, #1549); kept on the device, and not offered on a phone or a tablet, which have the selection (see [organization](organization.md#the-tree)) |
+| `treeView` | `list` | How the Notes pane shows a folder: `list` (the tree) or `grid` |
+| `treeBoxes` | false | A check box at the end of every row of the Notes list, on a desktop (**Settings → Appearance → Checkboxes always visible**, #1549); kept on the device, and not offered on a phone or a tablet, which have the selection (see [organization](organization.md#the-tree)) |
 | `pinnedCollapsed` | false | Tree's pinned section rolled up |
 | `lineNumbers` | true | Editor row-number column |
 | `readableLineLength` | true | Keep a note's text in a centred column |

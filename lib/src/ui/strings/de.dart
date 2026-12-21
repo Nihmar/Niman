@@ -2044,6 +2044,12 @@ final class GermanStrings extends Strings {
   String get todoAddContext => '@ Kontext';
   @override
   String get todoAddHashtag => '# Tag';
+  @override
+  String get todoColumnProjects => 'Projekte';
+  @override
+  String get todoColumnContexts => 'Kontexte';
+  @override
+  String get todoColumnTags => 'Tags';
 
   // Task reminders (T-TD-07).
   @override
@@ -2148,7 +2154,7 @@ final class GermanStrings extends Strings {
   @override
   String get windowCloseTooltip => 'Schließen';
   @override
-  String get tabFiles => 'Dateien';
+  String get tabFiles => 'Notizen';
   @override
   String get tabSearch => 'Suche';
   @override
@@ -2157,6 +2163,23 @@ final class GermanStrings extends Strings {
   String get quickNoteTitle => 'Schnellnotiz';
   @override
   String get treeEmpty => 'Noch keine Notizen';
+  @override
+  String get railHidePlace => 'In der Leiste ausblenden';
+  @override
+  String get emptyLibraryTitle => 'Hier ist noch nichts';
+  @override
+  String get emptyLibraryBody =>
+      'Jede Notiz ist eine Markdown-Datei in dem Ordner, den du gewählt hast.';
+  @override
+  String get emptyLibraryWrite => 'Erste Notiz schreiben';
+  @override
+  String get emptyLibraryWriteHint => 'Benennen und losschreiben';
+  @override
+  String get emptyLibraryImportFolderHint => 'Auch ein Obsidian-Vault';
+  @override
+  String get emptyLibraryImportNotion => 'Aus Notion importieren';
+  @override
+  String get emptyLibraryImportNotionHint => 'Aus der exportierten Datei';
   @override
   String get selectANote => 'Notiz auswählen';
   @override
@@ -2647,6 +2670,10 @@ final class GermanStrings extends Strings {
   @override
   String get journalEvents => 'Termine';
   @override
+  String get journalDayEntry => 'Eintrag des Tages';
+  @override
+  String get journalDayTasks => 'Aufgaben des Tages';
+  @override
   String journalWeek(int week) => 'Woche $week';
   @override
   String journalDueOn(String day) => 'Fällig am $day';
@@ -2691,7 +2718,21 @@ final class GermanStrings extends Strings {
   @override
   String get commandNeedTwoEditors => 'Wenn beide Editoren aktiviert sind';
   @override
-  String get paletteHint => 'Befehle und Notizen suchen';
+  String get searchBoxLabel => 'Suchen oder ausführen';
+  @override
+  String get searchCloseTooltip => 'Suche schließen';
+  @override
+  String get paletteAll => 'Alle';
+  @override
+  String get paletteShowAllBeside => 'Alle Ergebnisse daneben anzeigen';
+  @override
+  String get paletteShowAll => 'Alle Ergebnisse anzeigen';
+  @override
+  String paletteNewNote(String text) => 'Neue Notiz „$text“';
+  @override
+  String get paletteFilterFooter => 'Tab zum Filtern';
+  @override
+  String get paletteHint => 'Notizen, Aufgaben und Befehle suchen';
   @override
   String get paletteNoResults => 'Keine Treffer';
   @override
@@ -3899,8 +3940,6 @@ final class GermanStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Vom Server löschen';
   @override
-  String get syncTooltip => 'Synchronisieren';
-  @override
   String get syncStageConnecting => 'Verbindung zum Server…';
   @override
   String get syncStageComparing => 'Vergleich mit dem Server…';
@@ -4215,9 +4254,8 @@ final class GermanStrings extends Strings {
   String get tourCreateTitle => 'Eine Notiz anlegen';
   @override
   String get tourCreateBody =>
-      'Notizen, Listen, Sprachnotizen, Vorlagen und Ordner beginnen '
-      'alle hier. Dasselbe Menü erscheint auf dem Handy als runder '
-      'Knopf.';
+      'Notizen, Listen, Sprachnotizen, Vorlagen, Ordner und die '
+      'Schnellnotiz beginnen alle hier.';
   @override
   String get tourNoteTitle => 'Eine Notiz nach der anderen';
   @override
@@ -4248,19 +4286,53 @@ final class GermanStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Öffnen';
   @override
-  String get tourTabsTitle => 'Alles ist ein Tab';
-  @override
-  String get tourTabsBody =>
-      'Dateien, Aufgaben, Suche, die Schnellnotiz, Einstellungen. '
-      'Die Befehlspalette erreicht sie alle, und jeden Befehl, über '
-      'die Tastatur.';
-  @override
   String get tourDockTitle => 'Gliederung, Tags, Verlauf';
   @override
   String get tourDockBody =>
       'Die Gliederung der Notiz, ihre Tags und ihre früheren '
       'Versionen, daneben. Auf dem Handy öffnet das Notizmenü '
       'dieselben drei.';
+  @override
+  String get tourLibraryTitle => 'Das Bibliotheksmenü';
+  @override
+  String get tourLibraryBody =>
+      'Deine Bibliothek steht oben in der Leiste. Ihr Menü öffnet eine '
+      'andere Bibliothek, zeigt die Synchronisierung, importiert einen '
+      'Ordner und schließt diese.';
+  @override
+  String get tourPlacesBody =>
+      'Start, Notizen, Aufgaben, Tagebuch, Bücher und Lernen, jeweils mit '
+      'Namen. Ein Rechtsklick auf einen öffnet sein Menü: neben deinen '
+      'Notizen zeigen oder aus der Leiste ausblenden.';
+  @override
+  String get tourBarBody =>
+      'Die vier Orte, die du am meisten nutzt; Einstellungen → Navigation '
+      'wählt sie aus. Die übrigen findest du unter Mehr.';
+  @override
+  String get tourColumnTitle => 'Eine Spalte für jeden Ort';
+  @override
+  String get tourColumnBody =>
+      'Neben den Notizen hat jeder Ort seine eigene Spalte: den Baum von '
+      'Notizen, die Ansichten von Aufgaben, den Monat des Tagebuchs, die '
+      'Regale von Bücher, die Stapel von Lernen. Ein Klick auf den '
+      'aktiven Ort zeigt oder verbirgt sie.';
+  @override
+  String get tourSearchBody =>
+      'Notizen, Aufgaben, Befehle und Einstellungen in einer Suche: '
+      'tippe, um zu einem zu springen oder ihn auszuführen.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Das + öffnet das Blatt Neu: eine Notiz, eine Aufgabe, ein Termin, '
+      'der heutige Tagebucheintrag und mehr. Gedrückt gehalten, macht es '
+      'das, wofür der Ort da ist.';
+  @override
+  String get tourMoreBody =>
+      'Die Orte, die die Leiste auslässt, dann die Bibliothek — wechseln, '
+      'Synchronisierung, Import, Papierkorb — und die Einstellungen.';
+  @override
+  String get tourNotePhoneBody =>
+      'Die Notiz auf dem Bildschirm. Die geöffneten Notizen bleiben '
+      'offen: die Zahl in ihrer Leiste öffnet die Liste.';
   @override
   String welcomePageOf(int page, int of) => '$page von $of';
 
@@ -5095,6 +5167,22 @@ final class GermanStrings extends Strings {
   String get navigationScopeDevice => 'Nur auf diesem Gerät';
 
   @override
+  String get tabMore => 'Mehr';
+  @override
+  String get navigationPhoneBar => 'Leiste auf dem Telefon';
+  @override
+  String get navigationPhoneBarHint =>
+      'Bis zu vier Orte stehen in der Leiste, die übrigen unter „Mehr“.';
+  @override
+  String backToPlace(String place) => 'zurück zu $place';
+  @override
+  String get morePlaces => 'Orte';
+  @override
+  String get moreImportConvert => 'Importieren und konvertieren';
+  @override
+  String moreSyncConflicts(int count) =>
+      count == 1 ? '1 Konflikt' : '$count Konflikte';
+  @override
   String get navigationAlwaysShown => 'Immer sichtbar';
   @override
   String get featuresTitle => 'Funktionen';
@@ -5737,11 +5825,6 @@ final class GermanStrings extends Strings {
   String studyStatsStreak(int days) => 'Serie in Tagen: $days';
   @override
   String get studyStatsToday => 'Heute';
-  @override
-  String get studyOfferBody =>
-      'Lernen zeigt deine Stapel. In der Navigation anzeigen?';
-  @override
-  String get studyOfferAction => 'Anzeigen';
   @override
   String get settingsNewCardsPerDay => 'Neue Karten pro Tag';
   @override
@@ -6642,16 +6725,12 @@ final class GermanStrings extends Strings {
   String get shelfCatalogs => 'Kataloge';
   @override
   String get featureOffCatalogs =>
-      'Keine Kataloge: Das Regal zeigt nur die Bücher der Bibliothek selbst.';
+      'Keine Kataloge: nur die Bücher der Bibliothek selbst.';
   @override
   String get shelfAddCatalog => 'Katalog hinzufügen';
   @override
   String get shelfNoCatalogs =>
       'Noch keine Kataloge. Füge einen hinzu, um seine Bücher zu durchsuchen.';
-  @override
-  String get shelfOfferBody =>
-      'Das Regal enthält deine Kataloge und Bücher. In der Navigation '
-      'anzeigen?';
   @override
   String get catalogEdit => 'Bearbeiten';
   @override
@@ -6744,7 +6823,7 @@ final class GermanStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'In die Bibliothek herunterladen';
   @override
-  String get tabShelf => 'Regal';
+  String get tabShelf => 'Bücher';
   @override
   String get shelfInLibrary => 'In der Bibliothek';
   @override

@@ -4,15 +4,89 @@ Full-text search across titles, aliases, headings, tags and text, with filters o
 
 Search is one of the [Features](features.md). Switched off, there is no search screen or command; the index is still kept, so switching it on again is instant. The PDFs and books are not read either while it is off.
 
-On a wide window Search is a **sidebar view** beside the note: picking it
-shows the field and the results in the left island, with the tree, the
-panes and the dock where they were, and opening a result keeps the
-results on screen while the note takes the pane (#712). The result you
-opened stays highlighted in the list, and `F4` / `Shift+F4` step to the
-next / previous one from wherever the keyboard is, wrapping at either
-end. `Ctrl/⌘+Shift+F` shows the sidebar and puts the cursor in the field,
-from any destination. Choosing *Files* brings the tree back. A phone
-keeps Search as a tab of its own.
+## One search
+
+The box at the top of the window — *Search or run*, with the key of **Go to
+note**, `Ctrl/⌘+O` — is the way to everything that can be found. It is not a
+field: it opens one overlay under it, where the typing is, and so do
+`Ctrl/⌘+O` (**Go to note**) and `Ctrl/⌘+Shift+P` (the command palette). The
+overlay has a field and, at the field's right, a chip to keep to one kind (**All**, **Notes**, **Tasks**,
+**Commands**; `Tab` and `Shift+Tab` move between them, and the line at the foot
+says so). It lists, in this order:
+
+- **Notes** — those that have the words in their *name* first, and, when only
+  a few do, those that *hold* them in their text, found by the same search as
+  the Search column below. The text comes in a moment after the names and is
+  added under them: it never moves the row you have selected, and, when you
+  have put the arrows or the pointer on a row below the notes, it waits and
+  joins when you come back to them. `Enter` on the first row opens the note, as
+  Go to note always did.
+- **Tasks** — the open tasks of the Todo list whose text holds the words, with
+  the due date at the right. One opens the Todo list, as a task found by
+  `+project` does in the column. There is no chip and no group with the
+  [Todo feature](features.md) off.
+- **Commands** — as in the [command palette](shortcuts.md#the-command-palette),
+  with their keys, pins and recents, the Home's actions, and **New note «text»**
+  when no note has that name: one `Enter` makes it, where **New note** would,
+  with that name, and opens it.
+- **Settings** — the rows of the settings that hold the words.
+
+With [Search switched off](features.md) the overlay finds notes by their name
+alone, and has no last row.
+
+The last row, set apart under the list and always there once something is
+typed, is **Show all results beside** (`Ctrl/⌘+Shift+F`): it shows the Search
+column on the text typed and puts the cursor in its field. With nothing typed
+the overlay offers what was used lately. `Ctrl/⌘+O` opens it on **All**,
+`Ctrl/⌘+Shift+P` on **Commands**; it hangs under the box, or in the window's
+upper middle where there is none, and on a phone it is full width, and the last
+row, *Show all results*, opens the Search page.
+
+On a wide window Search is a **sidebar view** beside the note: showing it
+puts the field and the results in the left island in place of whatever column
+was there, with the panes and the dock where they were, and opening a result
+keeps the results on screen while the note takes the pane (#712). The column
+has its header, **Search**, at the height of the tab row, with the **Replace**
+and the **saved searches** bookmark in it and a **✕** that closes it and gives
+the left column back to the place it covered — to Notes once you opened a
+result from it, so that no page covers the note; `Esc` in the field does the same
+once the field is empty (with text in it, it clears the text first). Search
+has no item in the rail unless you turn it on in
+[Settings → Navigation](settings.md#navigation): while its column shows, the
+rail marks the place it covers. The result you opened stays highlighted in the
+list, and `F4` / `Shift+F4` step to the next / previous one from wherever the
+keyboard is, wrapping at either end. `Ctrl/⌘+Shift+F` shows the column and
+puts the cursor in the field, from any destination. Choosing *Notes* brings
+the tree back. A phone keeps Search as a page of its own, described next.
+
+### Search on a phone
+
+The page has a back arrow, **Search**, then **Replace** (dimmed in place while
+there is nothing to replace), the **bookmark** of a saved search and the ⚡ that
+opens the command palette. The box has a **✕** to clear it and a **⋮** menu: the
+order of the notes, **Words** or **Contains**, **Tags** and the search syntax.
+Under the box one row of chips, which scrolls sideways when the screen is
+narrow or the text large, chooses what is listed:
+
+- **Notes** is the list of results described here, books and everything else
+  it shows included, with the number of notes found;
+- **Tasks** lists the open tasks that hold the words typed, with their number.
+  They are read from the task list already in memory, so they are there as you
+  type, and a tap opens the task as a task among the results does. The chip is
+  not there with the [Todo feature](features.md) off;
+- **Commands** lists the commands, the settings and the Home's actions that
+  match, ranked as the command palette ranks them, and a tap runs one as the
+  palette does;
+- **Filters** is not a list: it opens the menu that writes a filter into the
+  box, and wears the accent colour while the box holds one.
+
+A count shows once it is known, and the chip keeps room for it, so nothing
+moves while a late result fills it in. The chip stays chosen as you change the
+text, and a Search page opened afresh starts on **Notes**. Under another chip
+the notes are kept as they were, with their scroll. With the box empty the page
+lists the saved and the recent searches whatever the chip. With a query in
+the box the saved searches are not listed: the bookmark in the bar saves it,
+or takes it out of them.
 
 In the field, `↓` / `↑` move through the results without opening them and
 `Enter` opens the one marked, or the first when none is (the search key of
@@ -32,7 +106,7 @@ note), *Rename…*, *Move…*, *Duplicate* and *Delete*; a middle click or
 in this note…* and those note actions.
 
 **Replace.** The **Replace…** button at the right of the search bar's
-mode row opens a panel under the field: a **Replace with** field, a
+mode row (on a phone, on the app bar) opens a panel under the field: a **Replace with** field, a
 **Case-sensitive** toggle (off by default), a **Regular expression** toggle,
 a preview of how many notes the replace reaches (*in 12 notes*) and a
 **Replace** button that counts the occurrences it will change. Each note is
@@ -87,22 +161,22 @@ small, whatever the size of your notes. The text shown under a result is
 read from the note itself, when its row comes on screen.
 
 A library opened for the first time shows its tree at once and reads its
-notes behind it. While it does, the tree's footer counts the notes read
+notes behind it. While it does, a line at the tree's foot counts the notes read
 (*Indexing… 412 of 10000 notes*), and Search, Tags and a note's *Links to this
 note* say that what they list may be incomplete. The tree's titles and pins
 fill in as the notes are read.
 
 An update that changes what the index keeps — the weighted columns below were
 one — has the library read once more on its first start, the same way and with
-the same footer line; the library is usable meanwhile, and Search answers from
+the same line at the tree's foot; the library is usable meanwhile, and Search answers from
 what has been read.
 
 ## The search box
 
 One box takes words and filters together. Type words and they are looked for;
 add a filter and it narrows them; a filter alone lists the notes it names. The
-**Filters** button under the box (in the box, on a phone) adds a filter
-without the typing, and **?** (on a phone, the last entry of that menu) shows
+**Filters** button under the box (a chip under the box, on a phone) adds a
+filter without the typing, and **?** (on a phone, in the box's ⋮ menu) shows
 this grammar. Every filter you type
 appears as a **chip** under the box, with a cross that takes it out of the
 text.
@@ -246,7 +320,7 @@ library is found by the forms of its English words.
 
 The forms are made when a note is read into the index, so a change of the
 spell-check dictionaries that changes the languages with forms has every note
-read again, in the background: the tree's footer counts them as it does for a
+read again, in the background: the line at the tree's foot counts them as it does for a
 first index, and Search keeps answering, with the forms of the notes read so
 far. Closed or interrupted, it goes on at the next start. Adding a language
 with no forms (Russian) changes nothing. A note of more than 8 MB is found by
@@ -312,8 +386,8 @@ heading empties the list.
 **Saved searches** are kept in the library, in `.niman/settings.json` (the
 `savedSearches` key, see [settings](settings.md)), so they travel with the
 folder and the sync and are the same on every device. The **bookmark** button
-saves the query in the box (in the row under the box on a pointer, in the box
-itself on a phone): outline when the query is not saved,
+saves the query in the box (in the row under the box on a pointer, on the app
+bar on a phone): outline when the query is not saved,
 filled when it is, and a tap on a filled one takes it out. It is dimmed while
 the box is empty, and never moves. A saved search is the query text, with an
 optional name that is shown in its place (the query is shown under it). The
@@ -353,9 +427,10 @@ a filter and Contains all stay a note search.
 
 ## Contains
 
-On a phone, **Words** and **Contains** are the two halves of the switch
-under the search field. On a desktop, and wherever the search pane is
-narrow, the switch is the **abc** button at the right end of the field:
+On a phone, **Words** and **Contains** are two entries of the ⋮ menu at the
+end of the search field, the one in use checked. On a desktop, and wherever
+the search pane is narrow, the switch is the **abc** button at the right end of
+the field:
 lit means *Contains*, and its tooltip names the mode it is in. The field's
 clear button appears to its left once something is typed, so the switch
 never moves under the pointer.
@@ -422,7 +497,8 @@ With words in the box the best match comes first. What counts, from the most:
 - between notes about as good, the one with your words close together, the
   one modified lately and the one many notes link to come a little higher.
 
-The **Sort** button under the box puts the results by **Last modified** or by
+The **Sort** button under the box (the top of the ⋮ menu, on a phone) puts the
+results by **Last modified** or by
 **Name** instead, as the tree orders names. A query of filters alone has no
 best match: *Relevance* lists it in path order. While Contains reads the notes
 themselves the button is off, because the hits come as they are found.

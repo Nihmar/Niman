@@ -20,9 +20,13 @@ import '../fakes/fake_todo_source.dart';
 import '../fakes/fake_window_controller.dart';
 import '../fakes/shell_harness.dart';
 
-/// The palette's row for Move to tasks (the search field also reads that).
+/// The palette's row for Move to tasks: not the row that offers to make a note
+/// of the same name, which the text typed also gets.
 final Finder _paletteRow = find.byWidgetPredicate(
-  (widget) => widget is Text && (widget.data ?? '').contains('Move to tasks'),
+  (widget) =>
+      widget is Text &&
+      (widget.data ?? '').contains('Move to tasks') &&
+      widget.data != AppStrings.paletteNewNote('Move to tasks'),
 );
 
 void main() {

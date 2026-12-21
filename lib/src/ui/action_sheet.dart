@@ -32,8 +32,9 @@ Future<T?> showActionSheet<T>(
   double maxHeightFraction = 0.7,
   Rect? anchor,
   double menuMaxWidth = 400,
+  bool anchored = false,
 }) {
-  if (pointerDense(Theme.of(context))) {
+  if (anchored || pointerDense(Theme.of(context))) {
     return _showActionSheetMenu<T>(
       context,
       items: items,

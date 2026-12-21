@@ -37,6 +37,7 @@ final class TodoPhoneList extends StatelessWidget {
     required this.onSwipeDelete,
     required this.onToggleSection,
     this.links,
+    this.scroll,
     super.key,
   });
 
@@ -69,12 +70,16 @@ final class TodoPhoneList extends StatelessWidget {
   /// The links of the tasks, drawn as chips (#1152); null draws them dead.
   final TodoLinkHost? links;
 
+  /// The list's scroll position, when the tab keeps it.
+  final ScrollController? scroll;
+
   static const AppLogger _log = AppLogger(name: 'todo');
 
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
       key: const Key('todo-list'),
+      controller: scroll,
       itemCount: items.length,
       itemBuilder: (context, index) {
         switch (items[index]) {
