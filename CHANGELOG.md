@@ -6,6 +6,22 @@ This file ships inside the build and feeds the in-app changelog (the
 launch dialog after an update and the screen under Settings → Diagnostics
 and info). Update it in the release commit, before the tag.
 
+## [0.5.1] - 2026-12-21
+
+More, in the New sheet's shape.
+
+On a phone, **More** is now a bottom sheet over the place on screen, drawn
+like the **New** sheet: the places the bar leaves out and **Settings** as
+tiles, the library's own rows — sync, switch library, import and convert,
+the trash — as the smaller rows below. The library's name heads its rows,
+the sync's state stays at the right, and the due count of Study sits under
+its tile. Back or a tap outside closes the sheet; choosing a place opens it,
+keeping More marked in the bar and bringing the sheet back when Back leaves
+the page.
+
+### Changed
+- **Phone's More** (#1566): More is a bottom sheet, the shape of the New sheet, instead of a page of its own; Books and Study take the tiles with Settings, and the library reaches Sync, Switch library, Import and convert and Trash in the rows below, with the sync state at the right and the due count under Study. A tap outside or Back puts it away; Back from a place opened under More brings the sheet back over the place it came from.
+
 ## [0.5.0] - 2026-12-21
 
 Places, Books and a new search.
