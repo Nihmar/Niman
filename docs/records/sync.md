@@ -819,10 +819,11 @@ re-reads the open note.
   Configured, an overview: status, **Sync now**, edit, **Test the server
   again**, **Disconnect** (removes the rows and the password, touches no
   file).
-- **Status icon** (`SyncStatusButton`) in the Files app bar (phone) and
-  the tree footer (desktop), only with a destination: a tap syncs, or
-  opens the panel when the last run left conflicts, failures or an
-  abort; a long press always opens it. A progress strip sits under the
+- **Status**, only with a destination: on a wide window a dot on the
+  rail's library item and the sync rows of its menu (**Sync now**, the
+  panel); on a phone the Sync row of More, which says the state and opens
+  the panel. (Until the navigation redesign it was an icon,
+  `SyncStatusButton`, in the Files app bar and the tree footer.) A progress strip sits under the
   tree while a run goes.
 - **Panel** (`showSyncPanel`): the last result, conflicts with
   **Resolve**, failed paths, **Sync now** / **Try again**, and

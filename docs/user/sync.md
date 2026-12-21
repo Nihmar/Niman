@@ -58,10 +58,12 @@ it listed then; on a big library a quiet run is one request instead of one
 per folder. A server that does not give them is walked folder by folder,
 as before. Transfers go four at a time.
 
-You can also sync by hand at any time: the **sync icon** in the Notes bar
-(phone), **Sync now** in the library's menu on a wide window (the library
-item at the head of the rail), or **Sync now** in Settings → Sync → WebDAV. A manual sync shows a progress bar under the
-tree; an automatic one only turns the icon. You can keep writing either
+You can also sync by hand at any time: **Sync now** in the library's menu
+on a wide window (the library item at the head of the rail), the **Sync**
+row of **More** on a phone, which opens the sync's panel with its **Sync
+now**, or **Sync now** in Settings → Sync → WebDAV. A manual sync shows a
+progress bar under the tree; an automatic one only turns the glyph on the
+library item. You can keep writing either
 way. Open notes are saved before a manual sync, and a note that sync
 updated is reloaded.
 
@@ -148,8 +150,9 @@ asked anything. The note's [history](organization.md#history) keeps the
 text the merge replaced.
 
 Only edits to the **same lines** need you. Those files stay untouched on
-both sides, the sync icon (the library item's corner, on a wide window) gets
-a dot, and **Resolve** opens the merge:
+both sides, the library item at the head of the rail (on a wide window) and
+the **Sync** row of **More** (on a phone) get a dot, and **Resolve** in the
+sync's panel opens the merge:
 
 - everything that merged by itself is already there, marked with where it
   came from;
@@ -208,7 +211,7 @@ words as soon as they arrive.
 
 ### When something goes wrong
 
-The sync icon and its panel say what stopped a sync, and nothing is
+The sync's panel says what stopped a sync, and nothing is
 touched when it stops:
 
 | Message | What to do |
