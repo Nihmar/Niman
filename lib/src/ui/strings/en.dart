@@ -6641,11 +6641,11 @@ final class EnglishStrings extends Strings {
   @override
   String get shelfWithHighlights => 'With highlights';
   @override
-  String get shelfOrigin => 'Catalog';
+  String get shelfOrigin => 'Origin';
   @override
   String get shelfOriginAny => 'Any origin';
   @override
-  String get shelfByHand => 'Added by hand';
+  String get shelfInFolderOnly => 'In the folder only';
   @override
   String get shelfAuthor => 'Author';
   @override

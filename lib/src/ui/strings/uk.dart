@@ -6821,11 +6821,11 @@ final class UkrainianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'З виділеннями';
   @override
-  String get shelfOrigin => 'Каталог';
+  String get shelfOrigin => 'Джерело';
   @override
   String get shelfOriginAny => 'Будь-яке джерело';
   @override
-  String get shelfByHand => 'Додані вручну';
+  String get shelfInFolderOnly => 'Лише в теці';
   @override
   String get shelfAuthor => 'Автор';
   @override

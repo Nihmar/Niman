@@ -6697,11 +6697,11 @@ final class NorwegianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Med uthevinger';
   @override
-  String get shelfOrigin => 'Katalog';
+  String get shelfOrigin => 'Opprinnelse';
   @override
   String get shelfOriginAny => 'Enhver opprinnelse';
   @override
-  String get shelfByHand => 'Lagt til manuelt';
+  String get shelfInFolderOnly => 'Bare i mappen';
   @override
   String get shelfAuthor => 'Forfatter';
   @override

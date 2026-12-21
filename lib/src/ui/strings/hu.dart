@@ -6738,11 +6738,11 @@ final class HungarianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Kiemelésekkel';
   @override
-  String get shelfOrigin => 'Katalógus';
+  String get shelfOrigin => 'Forrás';
   @override
   String get shelfOriginAny => 'Bármilyen forrás';
   @override
-  String get shelfByHand => 'Kézzel hozzáadott';
+  String get shelfInFolderOnly => 'Csak a mappában';
   @override
   String get shelfAuthor => 'Szerző';
   @override

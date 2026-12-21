@@ -6759,11 +6759,11 @@ final class SwedishStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Med markeringar';
   @override
-  String get shelfOrigin => 'Katalog';
+  String get shelfOrigin => 'Ursprung';
   @override
   String get shelfOriginAny => 'Valfritt ursprung';
   @override
-  String get shelfByHand => 'Tillagda för hand';
+  String get shelfInFolderOnly => 'Bara i mappen';
   @override
   String get shelfAuthor => 'Författare';
   @override

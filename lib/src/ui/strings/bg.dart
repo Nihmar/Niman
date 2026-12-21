@@ -6753,11 +6753,11 @@ final class BulgarianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'С маркирания';
   @override
-  String get shelfOrigin => 'Каталог';
+  String get shelfOrigin => 'Произход';
   @override
   String get shelfOriginAny => 'Всякакъв произход';
   @override
-  String get shelfByHand => 'Добавени ръчно';
+  String get shelfInFolderOnly => 'Само в папката';
   @override
   String get shelfAuthor => 'Автор';
   @override

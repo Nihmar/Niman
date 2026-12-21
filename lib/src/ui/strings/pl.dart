@@ -6859,11 +6859,11 @@ final class PolishStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Z zaznaczeniami';
   @override
-  String get shelfOrigin => 'Katalog';
+  String get shelfOrigin => 'Pochodzenie';
   @override
   String get shelfOriginAny => 'Dowolne pochodzenie';
   @override
-  String get shelfByHand => 'Dodane ręcznie';
+  String get shelfInFolderOnly => 'Tylko w folderze';
   @override
   String get shelfAuthor => 'Autor';
   @override

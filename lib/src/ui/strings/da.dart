@@ -6681,11 +6681,11 @@ final class DanishStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Med fremhævninger';
   @override
-  String get shelfOrigin => 'Katalog';
+  String get shelfOrigin => 'Oprindelse';
   @override
   String get shelfOriginAny => 'Enhver oprindelse';
   @override
-  String get shelfByHand => 'Tilføjet manuelt';
+  String get shelfInFolderOnly => 'Kun i mappen';
   @override
   String get shelfAuthor => 'Forfatter';
   @override

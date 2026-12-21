@@ -6773,11 +6773,11 @@ final class MacedonianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Со истакнувања';
   @override
-  String get shelfOrigin => 'Каталог';
+  String get shelfOrigin => 'Потекло';
   @override
   String get shelfOriginAny => 'Било кое потекло';
   @override
-  String get shelfByHand => 'Додадени рачно';
+  String get shelfInFolderOnly => 'Само во папката';
   @override
   String get shelfAuthor => 'Автор';
   @override

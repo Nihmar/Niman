@@ -6029,11 +6029,11 @@ final class ChineseStrings extends Strings {
   @override
   String get shelfWithHighlights => '有高亮';
   @override
-  String get shelfOrigin => '目录';
+  String get shelfOrigin => '来源';
   @override
   String get shelfOriginAny => '任意来源';
   @override
-  String get shelfByHand => '手动添加';
+  String get shelfInFolderOnly => '仅在文件夹中';
   @override
   String get shelfAuthor => '作者';
   @override

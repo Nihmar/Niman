@@ -6848,11 +6848,11 @@ final class RomanianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Cu evidențieri';
   @override
-  String get shelfOrigin => 'Catalog';
+  String get shelfOrigin => 'Origine';
   @override
   String get shelfOriginAny => 'Orice origine';
   @override
-  String get shelfByHand => 'Adăugate manual';
+  String get shelfInFolderOnly => 'Doar în dosar';
   @override
   String get shelfAuthor => 'Autor';
   @override

@@ -6731,11 +6731,11 @@ final class IcelandicStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Með áherslum';
   @override
-  String get shelfOrigin => 'Bókaskrá';
+  String get shelfOrigin => 'Uppruni';
   @override
   String get shelfOriginAny => 'Hvaða uppruni sem er';
   @override
-  String get shelfByHand => 'Bættar við handvirkt';
+  String get shelfInFolderOnly => 'Aðeins í möppunni';
   @override
   String get shelfAuthor => 'Höfundur';
   @override

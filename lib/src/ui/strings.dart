@@ -3263,7 +3263,7 @@ final class AppStrings {
   static String get shelfWithHighlights => _s.shelfWithHighlights;
   static String get shelfOrigin => _s.shelfOrigin;
   static String get shelfOriginAny => _s.shelfOriginAny;
-  static String get shelfByHand => _s.shelfByHand;
+  static String get shelfInFolderOnly => _s.shelfInFolderOnly;
   static String get shelfAuthor => _s.shelfAuthor;
   static String get shelfAuthorAny => _s.shelfAuthorAny;
   static String get shelfSeries => _s.shelfSeries;

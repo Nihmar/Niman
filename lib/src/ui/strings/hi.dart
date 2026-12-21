@@ -6641,11 +6641,11 @@ final class HindiStrings extends Strings {
   @override
   String get shelfWithHighlights => 'हाइलाइट के साथ';
   @override
-  String get shelfOrigin => 'कैटलॉग';
+  String get shelfOrigin => 'स्रोत';
   @override
   String get shelfOriginAny => 'कोई भी स्रोत';
   @override
-  String get shelfByHand => 'हाथ से जोड़ी गईं';
+  String get shelfInFolderOnly => 'केवल फ़ोल्डर में';
   @override
   String get shelfAuthor => 'लेखक';
   @override

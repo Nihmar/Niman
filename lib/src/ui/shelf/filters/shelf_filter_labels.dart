@@ -63,7 +63,7 @@ abstract final class ShelfLabels {
   /// as the word for the filter.
   static String origin(ShelfOrigin origin, List<Catalog> catalogs) {
     final id = origin.catalogId;
-    if (id == null) return AppStrings.shelfByHand;
+    if (id == null) return AppStrings.shelfInFolderOnly;
     for (final catalog in catalogs) {
       if (catalog.id == id) return catalog.name;
     }

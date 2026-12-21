@@ -6865,11 +6865,11 @@ final class GermanStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Mit Markierungen';
   @override
-  String get shelfOrigin => 'Katalog';
+  String get shelfOrigin => 'Herkunft';
   @override
   String get shelfOriginAny => 'Beliebige Herkunft';
   @override
-  String get shelfByHand => 'Von Hand hinzugefügt';
+  String get shelfInFolderOnly => 'Nur im Ordner';
   @override
   String get shelfAuthor => 'Autor';
   @override

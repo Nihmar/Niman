@@ -6768,11 +6768,11 @@ final class AlbanianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Me theksime';
   @override
-  String get shelfOrigin => 'Katalogu';
+  String get shelfOrigin => 'Burimi';
   @override
   String get shelfOriginAny => 'Çdo burim';
   @override
-  String get shelfByHand => 'Shtuar me dorë';
+  String get shelfInFolderOnly => 'Vetëm në dosje';
   @override
   String get shelfAuthor => 'Autori';
   @override

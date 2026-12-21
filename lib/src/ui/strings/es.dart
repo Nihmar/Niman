@@ -6806,11 +6806,11 @@ final class SpanishStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Con resaltados';
   @override
-  String get shelfOrigin => 'Catálogo';
+  String get shelfOrigin => 'Origen';
   @override
   String get shelfOriginAny => 'Cualquier origen';
   @override
-  String get shelfByHand => 'Añadidos a mano';
+  String get shelfInFolderOnly => 'Solo en la carpeta';
   @override
   String get shelfAuthor => 'Autor';
   @override

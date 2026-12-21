@@ -6922,11 +6922,11 @@ final class FrenchStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Avec des surlignages';
   @override
-  String get shelfOrigin => 'Catalogue';
+  String get shelfOrigin => 'Origine';
   @override
   String get shelfOriginAny => 'Toute origine';
   @override
-  String get shelfByHand => 'Ajoutés à la main';
+  String get shelfInFolderOnly => 'Dans le dossier seulement';
   @override
   String get shelfAuthor => 'Auteur';
   @override

@@ -6801,11 +6801,11 @@ final class CroatianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'S istaknutim dijelovima';
   @override
-  String get shelfOrigin => 'Katalog';
+  String get shelfOrigin => 'Podrijetlo';
   @override
   String get shelfOriginAny => 'Bilo koje podrijetlo';
   @override
-  String get shelfByHand => 'Dodane ručno';
+  String get shelfInFolderOnly => 'Samo u mapi';
   @override
   String get shelfAuthor => 'Autor';
   @override

@@ -6647,11 +6647,11 @@ final class TurkishStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Vurgulu';
   @override
-  String get shelfOrigin => 'Katalog';
+  String get shelfOrigin => 'Kaynak';
   @override
   String get shelfOriginAny => 'Herhangi bir kaynak';
   @override
-  String get shelfByHand => 'Elle eklenenler';
+  String get shelfInFolderOnly => 'Yalnızca klasörde';
   @override
   String get shelfAuthor => 'Yazar';
   @override

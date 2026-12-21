@@ -6790,11 +6790,11 @@ final class ItalianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Con evidenziazioni';
   @override
-  String get shelfOrigin => 'Catalogo';
+  String get shelfOrigin => 'Origine';
   @override
   String get shelfOriginAny => 'Qualsiasi origine';
   @override
-  String get shelfByHand => 'Aggiunti a mano';
+  String get shelfInFolderOnly => 'Solo nella cartella';
   @override
   String get shelfAuthor => 'Autore';
   @override

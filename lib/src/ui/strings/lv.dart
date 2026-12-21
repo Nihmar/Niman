@@ -6705,11 +6705,11 @@ final class LatvianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Ar izcēlumiem';
   @override
-  String get shelfOrigin => 'Katalogs';
+  String get shelfOrigin => 'Izcelsme';
   @override
   String get shelfOriginAny => 'Jebkāda izcelsme';
   @override
-  String get shelfByHand => 'Pievienotas ar roku';
+  String get shelfInFolderOnly => 'Tikai mapē';
   @override
   String get shelfAuthor => 'Autors';
   @override

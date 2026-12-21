@@ -6813,11 +6813,11 @@ final class DutchStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Met markeringen';
   @override
-  String get shelfOrigin => 'Catalogus';
+  String get shelfOrigin => 'Herkomst';
   @override
   String get shelfOriginAny => 'Elke herkomst';
   @override
-  String get shelfByHand => 'Handmatig toegevoegd';
+  String get shelfInFolderOnly => 'Alleen in de map';
   @override
   String get shelfAuthor => 'Auteur';
   @override

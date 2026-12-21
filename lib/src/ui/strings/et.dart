@@ -6650,11 +6650,11 @@ final class EstonianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Esiletõstetega';
   @override
-  String get shelfOrigin => 'Kataloog';
+  String get shelfOrigin => 'Päritolu';
   @override
   String get shelfOriginAny => 'Mis tahes päritolu';
   @override
-  String get shelfByHand => 'Käsitsi lisatud';
+  String get shelfInFolderOnly => 'Ainult kaustas';
   @override
   String get shelfAuthor => 'Autor';
   @override

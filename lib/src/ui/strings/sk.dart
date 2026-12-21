@@ -6771,11 +6771,11 @@ final class SlovakStrings extends Strings {
   @override
   String get shelfWithHighlights => 'So zvýrazneniami';
   @override
-  String get shelfOrigin => 'Katalóg';
+  String get shelfOrigin => 'Pôvod';
   @override
   String get shelfOriginAny => 'Akýkoľvek pôvod';
   @override
-  String get shelfByHand => 'Pridané ručne';
+  String get shelfInFolderOnly => 'Iba v priečinku';
   @override
   String get shelfAuthor => 'Autor';
   @override

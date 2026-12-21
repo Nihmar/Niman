@@ -6735,11 +6735,11 @@ final class CzechStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Se zvýrazněními';
   @override
-  String get shelfOrigin => 'Katalog';
+  String get shelfOrigin => 'Původ';
   @override
   String get shelfOriginAny => 'Jakýkoli původ';
   @override
-  String get shelfByHand => 'Přidané ručně';
+  String get shelfInFolderOnly => 'Jen ve složce';
   @override
   String get shelfAuthor => 'Autor';
   @override

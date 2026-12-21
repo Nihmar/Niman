@@ -6764,11 +6764,11 @@ final class PortugueseStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Com destaques';
   @override
-  String get shelfOrigin => 'Catálogo';
+  String get shelfOrigin => 'Origem';
   @override
   String get shelfOriginAny => 'Qualquer origem';
   @override
-  String get shelfByHand => 'Adicionados manualmente';
+  String get shelfInFolderOnly => 'Só na pasta';
   @override
   String get shelfAuthor => 'Autor';
   @override

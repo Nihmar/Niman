@@ -6801,11 +6801,11 @@ final class BasqueStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Nabarmenduekin';
   @override
-  String get shelfOrigin => 'Katalogoa';
+  String get shelfOrigin => 'Jatorria';
   @override
   String get shelfOriginAny => 'Edozein jatorri';
   @override
-  String get shelfByHand => 'Eskuz gehituak';
+  String get shelfInFolderOnly => 'Karpetan soilik';
   @override
   String get shelfAuthor => 'Egilea';
   @override

@@ -6786,11 +6786,11 @@ final class BosnianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'S istaknutim dijelovima';
   @override
-  String get shelfOrigin => 'Katalog';
+  String get shelfOrigin => 'Porijeklo';
   @override
   String get shelfOriginAny => 'Bilo koje porijeklo';
   @override
-  String get shelfByHand => 'Dodane ručno';
+  String get shelfInFolderOnly => 'Samo u folderu';
   @override
   String get shelfAuthor => 'Autor';
   @override

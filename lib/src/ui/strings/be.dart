@@ -6830,11 +6830,11 @@ final class BelarusianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'З вылучэннямі';
   @override
-  String get shelfOrigin => 'Каталог';
+  String get shelfOrigin => 'Паходжанне';
   @override
   String get shelfOriginAny => 'Любое паходжанне';
   @override
-  String get shelfByHand => 'Дададзеныя ўручную';
+  String get shelfInFolderOnly => 'Толькі ў папцы';
   @override
   String get shelfAuthor => 'Аўтар';
   @override

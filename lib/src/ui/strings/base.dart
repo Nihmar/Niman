@@ -3465,7 +3465,7 @@ abstract base class Strings {
   String get shelfWithHighlights;
   String get shelfOrigin;
   String get shelfOriginAny;
-  String get shelfByHand;
+  String get shelfInFolderOnly;
   String get shelfAuthor;
   String get shelfAuthorAny;
   String get shelfSeries;

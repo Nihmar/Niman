@@ -6765,11 +6765,11 @@ final class GalicianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Con resaltados';
   @override
-  String get shelfOrigin => 'Catálogo';
+  String get shelfOrigin => 'Orixe';
   @override
   String get shelfOriginAny => 'Calquera orixe';
   @override
-  String get shelfByHand => 'Engadidos a man';
+  String get shelfInFolderOnly => 'Só no cartafol';
   @override
   String get shelfAuthor => 'Autor';
   @override

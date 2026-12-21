@@ -6776,11 +6776,11 @@ final class SlovenianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Z označbami';
   @override
-  String get shelfOrigin => 'Katalog';
+  String get shelfOrigin => 'Izvor';
   @override
   String get shelfOriginAny => 'Kateri koli izvor';
   @override
-  String get shelfByHand => 'Dodane ročno';
+  String get shelfInFolderOnly => 'Samo v mapi';
   @override
   String get shelfAuthor => 'Avtor';
   @override

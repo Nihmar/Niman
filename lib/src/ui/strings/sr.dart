@@ -6780,11 +6780,11 @@ final class SerbianStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Са истакнутим деловима';
   @override
-  String get shelfOrigin => 'Каталог';
+  String get shelfOrigin => 'Порекло';
   @override
   String get shelfOriginAny => 'Било које порекло';
   @override
-  String get shelfByHand => 'Додате ручно';
+  String get shelfInFolderOnly => 'Само у фолдеру';
   @override
   String get shelfAuthor => 'Аутор';
   @override

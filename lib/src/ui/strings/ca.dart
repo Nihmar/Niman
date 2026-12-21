@@ -6821,11 +6821,11 @@ final class CatalanStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Amb ressaltats';
   @override
-  String get shelfOrigin => 'Catàleg';
+  String get shelfOrigin => 'Origen';
   @override
   String get shelfOriginAny => 'Qualsevol origen';
   @override
-  String get shelfByHand => 'Afegits a mà';
+  String get shelfInFolderOnly => 'Només a la carpeta';
   @override
   String get shelfAuthor => 'Autor';
   @override

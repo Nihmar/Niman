@@ -6762,11 +6762,11 @@ final class FinnishStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Korostuksilla';
   @override
-  String get shelfOrigin => 'Luettelo';
+  String get shelfOrigin => 'Alkuperä';
   @override
   String get shelfOriginAny => 'Mikä tahansa alkuperä';
   @override
-  String get shelfByHand => 'Lisätty käsin';
+  String get shelfInFolderOnly => 'Vain kansiossa';
   @override
   String get shelfAuthor => 'Kirjoittaja';
   @override

@@ -78,7 +78,9 @@ in any order, and capitals and accents do not matter.
 - **Rating**: rated, not rated, or a number of stars and more.
 - **With a review** and **With highlights**, from the book's
   [companion note](organization.md#annotating-a-pdf-a-book-or-a-comic).
-- **Catalog**: the one a book was downloaded from, or *Added by hand*.
+- **Origin**: *Any origin*, one of the catalogs a book was downloaded from, by
+  name, or *In the folder only* for the books that came from no catalog. It is
+  there while the library has a catalog.
 - **Author** and **Series**, found by name in a list. A series shows its volumes
   in their order.
 

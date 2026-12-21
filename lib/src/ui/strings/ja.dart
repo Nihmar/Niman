@@ -6165,11 +6165,11 @@ final class JapaneseStrings extends Strings {
   @override
   String get shelfWithHighlights => 'ハイライトあり';
   @override
-  String get shelfOrigin => 'カタログ';
+  String get shelfOrigin => '入手元';
   @override
   String get shelfOriginAny => 'すべての入手元';
   @override
-  String get shelfByHand => '手動で追加';
+  String get shelfInFolderOnly => 'フォルダ内のみ';
   @override
   String get shelfAuthor => '著者';
   @override

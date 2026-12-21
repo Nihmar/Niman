@@ -6929,11 +6929,11 @@ final class GreekStrings extends Strings {
   @override
   String get shelfWithHighlights => 'Με επισημάνσεις';
   @override
-  String get shelfOrigin => 'Κατάλογος';
+  String get shelfOrigin => 'Προέλευση';
   @override
   String get shelfOriginAny => 'Οποιαδήποτε προέλευση';
   @override
-  String get shelfByHand => 'Προστέθηκαν χειροκίνητα';
+  String get shelfInFolderOnly => 'Μόνο στον φάκελο';
   @override
   String get shelfAuthor => 'Συγγραφέας';
   @override
