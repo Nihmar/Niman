@@ -31,6 +31,9 @@ final class PhoneNavigation {
   }) {
     _last = nav.tab;
     nav.tabListenable.addListener(_onTab);
+    nav.tabListenable.addListener(_refreshWayBack);
+    more.addListener(_refreshWayBack);
+    _refreshWayBack();
   }
 
   /// Where the shell is.
@@ -50,6 +53,11 @@ final class PhoneNavigation {
 
   /// Whether More has been shown: its page is made on the first time.
   bool moreVisited = false;
+
+  /// What a page's own header calls to go back, or null while no page is on
+  /// screen. The bodies are built once and kept, so one that carries the way
+  /// back in its header listens to this rather than being built again.
+  final ValueNotifier<VoidCallback?> wayBack = ValueNotifier(null);
 
   NavigationLayout? _layout;
   Features? _features;
@@ -98,6 +106,8 @@ final class PhoneNavigation {
   /// Where Back from the open note lands: the place it was opened from, or
   /// the page that opened it, as the bar or More names it.
   ShellDestination get backTo => destinationOf(nav.noteFrom);
+
+  void _refreshWayBack() => wayBack.value = pageOnScreen ? leavePage : null;
 
   void _onTab() {
     final tab = nav.tab;
@@ -175,6 +185,9 @@ final class PhoneNavigation {
   /// Lets go of what it listens to.
   void dispose() {
     nav.tabListenable.removeListener(_onTab);
+    nav.tabListenable.removeListener(_refreshWayBack);
+    more.removeListener(_refreshWayBack);
+    wayBack.dispose();
     more.dispose();
   }
 }

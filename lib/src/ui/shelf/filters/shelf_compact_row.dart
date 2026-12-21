@@ -11,6 +11,7 @@ final class ShelfCompactRow extends StatelessWidget {
   const new({
     required this.title,
     required this.actions,
+    required this.onBack,
     required this.searching,
     required this.text,
     required this.onText,
@@ -23,6 +24,10 @@ final class ShelfCompactRow extends StatelessWidget {
 
   /// The buttons at the row's end.
   final List<Widget> actions;
+
+  /// Goes back from the page: its arrow starts the row, while the title
+  /// shows.
+  final VoidCallback? onBack;
 
   /// Whether the search box is in place of the title.
   final bool searching;
@@ -53,6 +58,11 @@ final class ShelfCompactRow extends StatelessWidget {
             )
           : Row(
               children: [
+                if (onBack != null)
+                  BackButton(
+                    key: const Key('hidden-tab-back'),
+                    onPressed: onBack,
+                  ),
                 Expanded(
                   child: Text(
                     title,

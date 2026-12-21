@@ -65,6 +65,7 @@ final class ShellPhoneChrome {
     required this.ocrQueue,
   }) {
     bodies.searchPhone = searchPhone;
+    bodies.shelf.wayBack = phone.wayBack;
   }
 
   /// The tab on screen and the tabs placed.
@@ -221,13 +222,13 @@ final class ShellPhoneChrome {
     final page = !more && phone.pageOnScreen;
     return AppBar(
       automaticallyImplyLeading: false,
-      // The Shelf's page has its own title row, with its search in it
-      // (#1523): the bar is there for the status bar alone, and for the way
-      // back of a page.
-      toolbarHeight: tab == ShellTab.shelf && !page && !more
+      // The Shelf's page has its own title row, with its search and, as a
+      // page, its way back in it (#1523): the bar is there for the status
+      // bar alone.
+      toolbarHeight: tab == ShellTab.shelf && !more
           ? 0
           : PhoneBarView.appBarHeightOf(context),
-      leading: page
+      leading: page && tab != ShellTab.shelf
           ? BackButton(
               key: const Key('hidden-tab-back'),
               onPressed: phone.leavePage,

@@ -3,6 +3,7 @@
 /// pane, the column in the left island, the Back the tab takes first.
 library;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/shelf/book/shelf_book_host.dart';
@@ -48,6 +49,10 @@ final class ShellShelf {
 
   static bool _never() => false;
 
+  /// What the phone's page goes back by, while the Books are a page: the
+  /// header carries the way back in its title row. Set by the phone's chrome.
+  ValueListenable<VoidCallback?>? wayBack;
+
   /// Told when [columnBeside] may answer otherwise without the shell
   /// building: the column shown or hidden. Set with it, by the wide layout.
   Listenable Function() columnBesideChanges = _neverChanges;
@@ -75,7 +80,11 @@ final class ShellShelf {
       // What [columnBeside] answers from is the window and its theme.
       MediaQuery.sizeOf(context);
       Theme.of(context);
-      return ShelfView(place: place, columnBeside: columnBeside());
+      return ShelfView(
+        place: place,
+        columnBeside: columnBeside(),
+        wayBack: wayBack,
+      );
     },
   );
 

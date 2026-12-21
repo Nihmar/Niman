@@ -338,6 +338,33 @@ void main() {
       );
       expect(find.byKey(const Key('shelf-catalogs')), findsOneWidget);
     });
+
+    testWidgets('the Shelf as a page has one row, with the way back in it', (
+      tester,
+    ) async {
+      await bootPhone(tester);
+      await openPlace(tester, 'shelf');
+
+      final back = find.byKey(const Key('hidden-tab-back'));
+      expect(
+        find.descendant(of: find.byType(ShelfHeader), matching: back),
+        findsOneWidget,
+      );
+      // The bar above the page is the status bar's alone, and the arrow
+      // shares the title's row.
+      expect(tester.getSize(find.byType(AppBar)).height, 0);
+      final title = find.descendant(
+        of: find.byType(ShelfHeader),
+        matching: find.text(AppStrings.tabShelf),
+      );
+      expect(tester.getCenter(back).dy, closeTo(tester.getCenter(title).dy, 1));
+      expect(tester.getTopLeft(back).dy, lessThan(80));
+
+      await tester.tap(back);
+      await settle(tester);
+      expect(find.byKey(const Key('more-page')), findsOneWidget);
+      expect(back, findsNothing);
+    });
   });
 
   group('Back with the search of the Shelf open', () {
