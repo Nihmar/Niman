@@ -224,6 +224,15 @@ void main() {
       expect(lines('e', limit: 2), [0, 1]);
     });
 
+    test('are all of them with no limit', () {
+      final all = openTasksWith('e', tasks: _todos, limit: null);
+      expect(all.length, greaterThan(2));
+      expect(
+        [for (final hit in all) hit.lineIndex].take(2),
+        lines('e', limit: 2),
+      );
+    });
+
     test('carry the task and its line', () {
       final hit = openTasksWith('defence', tasks: _todos).single;
       expect(hit.kind, TaskEventKind.task);

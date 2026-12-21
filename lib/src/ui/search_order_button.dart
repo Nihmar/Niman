@@ -33,14 +33,15 @@ final class SearchOrderButton extends StatelessWidget {
           key: Key('search-order-${choice.name}'),
           value: choice,
           checked: choice == order,
-          label: _label(choice),
+          label: searchOrderLabel(choice),
         ),
     ],
   );
-
-  static String _label(SearchOrder order) => switch (order) {
-    SearchOrder.relevance => AppStrings.searchOrderRelevance,
-    SearchOrder.modified => sortOrderLabel(TreeOrder.modified),
-    SearchOrder.name => sortOrderLabel(TreeOrder.name),
-  };
 }
+
+/// What a menu calls [order].
+String searchOrderLabel(SearchOrder order) => switch (order) {
+  SearchOrder.relevance => AppStrings.searchOrderRelevance,
+  SearchOrder.modified => sortOrderLabel(TreeOrder.modified),
+  SearchOrder.name => sortOrderLabel(TreeOrder.name),
+};

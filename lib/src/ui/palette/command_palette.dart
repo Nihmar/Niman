@@ -18,7 +18,6 @@ import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/home/home_action.dart';
 import 'package:niman/src/search/task_events.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
-import 'package:niman/src/ui/home/home_icons.dart';
 import 'package:niman/src/ui/keyboard_presence.dart';
 import 'package:niman/src/ui/palette/palette_action_line.dart';
 import 'package:niman/src/ui/palette/palette_choice.dart';
@@ -29,10 +28,10 @@ import 'package:niman/src/ui/palette/palette_filter.dart';
 import 'package:niman/src/ui/palette/palette_footer.dart';
 import 'package:niman/src/ui/palette/palette_heading.dart';
 import 'package:niman/src/ui/palette/palette_list.dart';
-import 'package:niman/src/ui/palette/palette_match.dart';
 import 'package:niman/src/ui/palette/palette_note_line.dart';
 import 'package:niman/src/ui/palette/palette_note_search.dart';
 import 'package:niman/src/ui/palette/palette_off_command.dart';
+import 'package:niman/src/ui/palette/palette_ranking.dart';
 import 'package:niman/src/ui/palette/palette_reveal.dart';
 import 'package:niman/src/ui/palette/palette_row.dart';
 import 'package:niman/src/ui/palette/palette_setting.dart';
@@ -200,6 +199,13 @@ final class _CommandPaletteState extends State<CommandPalette> {
   late final Map<AppCommand, PaletteCommand> _byCommand = {
     for (final command in widget.commands) command.command: command,
   };
+  late final PaletteRanking _ranking = PaletteRanking(
+    commands: widget.commands,
+    settings: widget.settings,
+    offCommands: widget.offCommands,
+    recentCommands: widget.recentCommands,
+    homeActions: widget.homeActions,
+  );
   late final List<PaletteFilter> _chips = [
     PaletteFilter.all,
     PaletteFilter.notes,
@@ -220,9 +226,7 @@ final class _CommandPaletteState extends State<CommandPalette> {
   List<String> _inText = const [];
   List<String>? _heldInText;
   List<TaskEventHit> _tasks = const [];
-  List<PaletteSetting>? _allSettings;
   List<PaletteSetting> _settings = const [];
-  List<HomeAction> _allActions = const [];
   List<HomeAction> _actions = const [];
 
   /// The feature the typed text found commands of, none of them on offer
@@ -272,33 +276,18 @@ final class _CommandPaletteState extends State<CommandPalette> {
   }
 
   Future<void> _loadActions() async {
-    final load = widget.homeActions;
-    if (load == null) return;
-    final actions = await load();
+    await _ranking.loadActions();
     if (!mounted) return;
     setState(() {
-      _allActions = actions;
       _actions = _rankActions(_query.text);
       _rebuildList();
     });
   }
 
-  /// An action's name in the palette: `Home: Meeting…`, like a command.
-  static String _actionName(HomeAction action) =>
-      '${AppStrings.tabHome}: ${homeActionLabel(action)}'
-      '${action.asks ? '…' : ''}';
-
   /// The actions [query] finds; nothing with nothing typed, so the
   /// palette still opens on what was used.
-  List<HomeAction> _rankActions(String query) {
-    if (query.trim().isEmpty || !_filter.showsCommands) return const [];
-    return paletteRank(
-      _allActions,
-      query,
-      name: _actionName,
-      id: (a) => a.id,
-    ).take(6).toList();
-  }
+  List<HomeAction> _rankActions(String query) =>
+      _filter.showsCommands ? _ranking.rankActions(query) : const [];
 
   void _onPins() {
     if (!mounted) return;
@@ -308,43 +297,13 @@ final class _CommandPaletteState extends State<CommandPalette> {
     });
   }
 
-  List<PaletteCommand> _rankCommands(String query) {
-    if (!_filter.showsCommands) return const [];
-    final ranked = paletteRank(
-      widget.commands,
-      query,
-      name: (c) => '${c.name} ${c.keywords}',
-      id: (c) => c.command,
-      recent: widget.recentCommands,
-    );
-    if (query.trim().isEmpty) {
-      // Pinned first, in pinning order, then what was used lately (#208).
-      // A pinned command that cannot run here is not among [commands],
-      // so it is not listed: the palette offers only what can run.
-      final pinned = [
-        for (final command in PinnedCommands.current.value)
-          ?ranked.where((c) => c.command == command).firstOrNull,
-      ];
-      return [
-        ...pinned,
-        ...ranked.where((c) => !pinned.contains(c)),
-      ].take(8 + pinned.length).toList();
-    }
-    return ranked.take(12).toList();
-  }
+  List<PaletteCommand> _rankCommands(String query) =>
+      _filter.showsCommands ? _ranking.rankCommands(query) : const [];
 
   /// The settings rows [query] finds; nothing with nothing typed, since
-  /// the palette opens on what was used, and a setting never was. The rows
-  /// are gathered here, once, the first time they are asked for.
-  List<PaletteSetting> _rankSettings(String query) {
-    if (query.trim().isEmpty || !_filter.showsCommands) return const [];
-    return paletteRank(
-      _allSettings ??= widget.settings(),
-      query,
-      name: (s) => '${s.area} ${s.title} ${s.keywords}',
-      id: (s) => s.title,
-    ).take(5).toList();
-  }
+  /// the palette opens on what was used, and a setting never was.
+  List<PaletteSetting> _rankSettings(String query) =>
+      _filter.showsCommands ? _ranking.rankSettings(query) : const [];
 
   /// The open tasks whose text holds [query]'s words: read from memory.
   List<TaskEventHit> _rankTasks(String query) {
@@ -357,16 +316,9 @@ final class _CommandPaletteState extends State<CommandPalette> {
 
   /// The feature [query] found commands of when none is on offer: the
   /// quiet line's, so a list with no command says why (#1109).
-  LibraryFeature? _offFeatureFor(String query) {
-    if (query.trim().isEmpty || _commands.isNotEmpty) return null;
-    if (!_filter.showsCommands) return null;
-    return paletteRank(
-      widget.offCommands,
-      query,
-      name: (o) => o.command.name,
-      id: (o) => o.command.command,
-    ).firstOrNull?.feature;
-  }
+  LibraryFeature? _offFeatureFor(String query) => _filter.showsCommands
+      ? _ranking.offFeatureFor(query, found: _commands.isNotEmpty)
+      : null;
 
   /// What the text answers on the spot: everything but the notes.
   void _computeNow(String query) {
@@ -612,7 +564,7 @@ final class _CommandPaletteState extends State<CommandPalette> {
     ),
     PaletteActionChoice(:final action) => PaletteActionLine(
       action: action,
-      name: _actionName(action),
+      name: PaletteRanking.actionName(action),
     ),
     // Dimmed while the search for the typed text is out: they are not its
     // hits yet.

@@ -415,7 +415,9 @@ re-indexing the library: the palette is how you reach them.
 
 On a phone the palette is its own thing (two fingers dragged down, or the ⚡ on
 the Search page), full width, with the same chips and groups; its last row,
-*Show all results*, opens the Search page on what was typed.
+*Show all results*, opens the Search page on what was typed. That page lists
+the same commands and settings itself, under its **Commands** chip, ranked as
+the palette ranks them and run through it ([search](search.md#search-on-a-phone)).
 
 In the file tree, `Ctrl+click` a note (or middle-click its tab to close
 it) to open it in a tab of its own — see

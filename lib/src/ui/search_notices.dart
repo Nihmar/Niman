@@ -11,6 +11,7 @@ import 'package:niman/src/ui/search_suggestions.dart';
 final class SearchNotices extends StatelessWidget {
   /// Creates the lines of the query on screen.
   const new({
+    required this.hidden,
     required this.insideWords,
     required this.hasHits,
     required this.scan,
@@ -21,6 +22,10 @@ final class SearchNotices extends StatelessWidget {
     required this.onMean,
     super.key,
   });
+
+  /// Whether the lines are left out, as in replace mode, which has a panel of
+  /// its own.
+  final bool hidden;
 
   /// Whether the results are a word search's retry, or the offer of one.
   final InsideWords insideWords;
@@ -47,19 +52,26 @@ final class SearchNotices extends StatelessWidget {
   final ValueChanged<String> onMean;
 
   @override
-  Widget build(BuildContext context) => Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      if (insideWords != InsideWords.off &&
-          (scan != null || hasHits || insideWords == InsideWords.offer))
-        SearchInsideWordsNotice(
-          offer: insideWords == InsideWords.offer,
-          onSearch: onContains,
-        ),
-      if (scan case final scan?) SearchScanBar(scan: scan, onStop: onStop),
-      if (mean case final mean?) SearchDidYouMean(mean: mean, onTap: onMean),
-      if (busy)
-        const LinearProgressIndicator(key: Key('search-busy'), minHeight: 2),
-    ],
-  );
+  Widget build(BuildContext context) => hidden
+      ? const SizedBox.shrink()
+      : Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (insideWords != InsideWords.off &&
+                (scan != null || hasHits || insideWords == InsideWords.offer))
+              SearchInsideWordsNotice(
+                offer: insideWords == InsideWords.offer,
+                onSearch: onContains,
+              ),
+            if (scan case final scan?)
+              SearchScanBar(scan: scan, onStop: onStop),
+            if (mean case final mean?)
+              SearchDidYouMean(mean: mean, onTap: onMean),
+            if (busy)
+              const LinearProgressIndicator(
+                key: Key('search-busy'),
+                minHeight: 2,
+              ),
+          ],
+        );
 }

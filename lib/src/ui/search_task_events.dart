@@ -34,6 +34,7 @@ final class TaskEvents {
     required this.hits,
     required this.changes,
     this.openTasks = _none,
+    this.allOpenTasks = _none,
   });
 
   static List<TaskEventHit> _none(String text) => const [];
@@ -45,6 +46,10 @@ final class TaskEvents {
   /// The open tasks whose text holds the words typed (the palette's Tasks),
   /// read from the snapshot in memory.
   final List<TaskEventHit> Function(String text) openTasks;
+
+  /// The same open tasks without the palette's cut: what the phone's Search
+  /// page counts and lists.
+  final List<TaskEventHit> Function(String text) allOpenTasks;
 
   /// Notifies when the tasks or the calendar moved (the two controllers,
   /// merged).

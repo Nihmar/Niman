@@ -27,6 +27,8 @@ import 'package:niman/src/ui/palette/line_palette.dart';
 import 'package:niman/src/ui/palette/palette_choice.dart';
 import 'package:niman/src/ui/palette/palette_command.dart';
 import 'package:niman/src/ui/palette/palette_filter.dart';
+import 'package:niman/src/ui/palette/palette_off_command.dart';
+import 'package:niman/src/ui/palette/palette_ranking.dart';
 import 'package:niman/src/ui/palette/palette_setting.dart';
 import 'package:niman/src/ui/palette/palette_tasks.dart';
 import 'package:niman/src/ui/palette/pinned_commands.dart';
@@ -110,17 +112,7 @@ final class ShellPalette {
     final choice = await showCommandPalette(
       context,
       commands: commands,
-      offCommands: [
-        for (final MapEntry(key: command, value: feature)
-            in shellCommands.offByFeature().entries)
-          (
-            command: PaletteCommand.of(
-              command,
-              label: shellCommands.labelOf(command),
-            ),
-            feature: feature,
-          ),
-      ],
+      offCommands: _offCommands(),
       filter: notesOnly ? PaletteFilter.notes : filter,
       recentCommands: _recentCommands,
       recentNotes: recentNotes(),
@@ -138,6 +130,41 @@ final class ShellPalette {
       searchText: searchOn ? _notesWith : null,
     );
     if (!context.mounted || choice == null) return;
+    _choose(context, choice, handlers);
+  }
+
+  /// Runs what a row of the palette's lists picked, wherever it is listed: the
+  /// phone's Search page lists the commands and the settings too.
+  void run(BuildContext context, PaletteChoice choice) =>
+      _choose(context, choice, shellCommands.handlers());
+
+  /// What ranks the commands, the settings and the Home's actions for the
+  /// words typed, over what can run now.
+  PaletteRanking ranking(BuildContext context) => PaletteRanking(
+    commands: _paletteCommands(),
+    offCommands: _offCommands(),
+    recentCommands: _recentCommands,
+    settings: () => context.mounted ? _paletteSettings(context) : const [],
+    homeActions: _homeActionsOffered,
+  );
+
+  List<PaletteOffCommand> _offCommands() => [
+    for (final MapEntry(key: command, value: feature)
+        in shellCommands.offByFeature().entries)
+      (
+        command: PaletteCommand.of(
+          command,
+          label: shellCommands.labelOf(command),
+        ),
+        feature: feature,
+      ),
+  ];
+
+  void _choose(
+    BuildContext context,
+    PaletteChoice choice,
+    Map<AppCommand, VoidCallback> handlers,
+  ) {
     switch (choice) {
       case PaletteCommandChoice(:final command):
         _runCommand(handlers, command);

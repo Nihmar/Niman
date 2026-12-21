@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/search/task_events.dart';
 import 'package:niman/src/ui/note_menu_source.dart';
+import 'package:niman/src/ui/search_phone/search_phone_host.dart';
 import 'package:niman/src/ui/search_request.dart';
 import 'package:niman/src/ui/search_screen.dart';
 import 'package:niman/src/ui/search_task_events.dart';
@@ -36,6 +37,7 @@ final class SearchSlot extends StatefulWidget {
     this.noteMenu,
     this.unsavedTracker,
     this.column,
+    this.phone,
     super.key,
   });
 
@@ -78,6 +80,9 @@ final class SearchSlot extends StatefulWidget {
 
   /// See [SearchScreen.column].
   final ({double headerHeight, VoidCallback onClose})? column;
+
+  /// See [SearchScreen.phone].
+  final SearchPhoneHost? phone;
 
   /// Whether Tags draws the wide sidebar's collapsible tree (#712);
   /// false keeps the phone's drill-down.
@@ -154,6 +159,7 @@ final class _SearchSlotState extends State<SearchSlot> {
               noteMenu: widget.noteMenu,
               unsavedTracker: widget.unsavedTracker,
               column: widget.column,
+              phone: widget.phone,
               onOpenTags: () => setState(() {
                 _showTags = true;
                 _tagsVisited = true;

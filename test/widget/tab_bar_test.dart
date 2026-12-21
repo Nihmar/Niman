@@ -494,7 +494,9 @@ void main() {
     expect(find.byKey(const Key('search-query')), findsOne);
     expect(find.textContaining('Type to search the library'), findsOne);
 
-    // The tags button flips to the Tags screen and back (T-M3-06).
+    // Tags, in the box's ⋮ menu, flips to the Tags screen and back (T-M3-06).
+    await tester.tap(find.byKey(const Key('search-options')));
+    await settle(tester);
     await tester.tap(find.byKey(const Key('open-tags')));
     await settle(tester);
     expect(find.text('No tags yet — add a #tag or frontmatter tags'), findsOne);

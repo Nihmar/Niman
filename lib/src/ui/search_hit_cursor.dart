@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:niman/src/search/search_repo.dart';
+import 'package:niman/src/ui/search_row_reveal.dart';
 
 /// Which hit is the current one and how the keys move it (#712): the hit
 /// last opened or stepped to, the arrows of the query field that walk the
@@ -49,6 +50,34 @@ final class SearchHitCursor {
   /// Enter was pressed while the results were stale: the first hit of the
   /// fresh ones opens when they land.
   bool openWhenFresh = false;
+
+  /// How long a step takes to scroll its row into view.
+  static const Duration _scrollTime = Duration(milliseconds: 150);
+
+  /// Brings the hit at [index] into view (#768), by [revealSearchRow], in the
+  /// results list [scroll] drives: it sits [lead] rows down for what is above
+  /// the notes, among [listed] rows under that. [alive] says the list is still
+  /// there.
+  Future<void> reveal(
+    int index, {
+    required ScrollController scroll,
+    required bool Function() alive,
+    required int Function() lead,
+    required int Function() listed,
+  }) => revealSearchRow(
+    rowKey: key,
+    scroll: scroll,
+    duration: _scrollTime,
+    target: () {
+      // Another step or a new search since: that one reveals its own.
+      final held = hits();
+      if (!alive() || index >= held.length || current != held[index].path) {
+        return null;
+      }
+      final above = lead();
+      return (index: index + above, rows: above + listed());
+    },
+  );
 
   /// Opens the next ([direction] 1) or previous (-1) hit, wrapping at
   /// either end; with no current hit the first (`F4`) or the last

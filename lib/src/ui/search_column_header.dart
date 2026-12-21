@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/column_header.dart';
+import 'package:niman/src/ui/search_replace_button.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The line over the Search column, as tall as the panes' tab row beside it:
@@ -39,13 +40,7 @@ final class SearchColumnHeader extends StatelessWidget {
       tools: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          IconButton(
-            key: const Key('search-replace'),
-            tooltip: AppStrings.replaceTooltip,
-            icon: const Icon(Icons.find_replace),
-            style: compact,
-            onPressed: onReplace,
-          ),
+          SearchReplaceButton(onPressed: onReplace),
           save,
           IconButton(
             key: const Key('search-close'),

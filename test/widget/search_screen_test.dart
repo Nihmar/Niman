@@ -7,6 +7,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/core/settings/features.dart';
+import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/search/passage_needle.dart';
 import 'package:niman/src/search/passage_set.dart';
 import 'package:niman/src/search/query/query_parser.dart';
@@ -14,10 +16,25 @@ import 'package:niman/src/search/query/search_order.dart';
 import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/replace.dart';
 import 'package:niman/src/search/search_repo.dart';
+import 'package:niman/src/search/task_events.dart';
 import 'package:niman/src/search/vocab/suggestion.dart';
+import 'package:niman/src/todo/parser.dart';
+import 'package:niman/src/todo/todo_store.dart';
+import 'package:niman/src/ui/app_shortcuts.dart';
+import 'package:niman/src/ui/palette/palette_choice.dart';
+import 'package:niman/src/ui/palette/palette_command.dart';
+import 'package:niman/src/ui/palette/palette_ranking.dart';
+import 'package:niman/src/ui/palette/palette_setting.dart';
 import 'package:niman/src/ui/search_passage_reads.dart';
+import 'package:niman/src/ui/search_phone/search_phone_actions.dart';
+import 'package:niman/src/ui/search_phone/search_phone_host.dart';
+import 'package:niman/src/ui/search_phone/search_phone_toolbar.dart';
+import 'package:niman/src/ui/search_query_bar.dart';
 import 'package:niman/src/ui/search_request.dart';
+import 'package:niman/src/ui/search_results_list.dart';
 import 'package:niman/src/ui/search_screen.dart';
+import 'package:niman/src/ui/search_task_events.dart';
+import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/strings.dart';
 
 import '../fakes/fake_library_session.dart';
@@ -1368,6 +1385,520 @@ void main() {
         'alpha',
       );
       expect(find.byKey(const Key('search-save')), findsOne);
+    });
+  });
+
+  group('as the phone page', () {
+    late SearchPhoneToolbar toolbar;
+    late SearchPhoneHost host;
+    late ChangeNotifier changes;
+    late List<TodoEntry> entries;
+    final asked = <String>[];
+    final choices = <PaletteChoice>[];
+    final openedTasks = <TaskEventHit>[];
+    var rankings = 0;
+    var tags = 0;
+
+    setUp(() {
+      toolbar = SearchPhoneToolbar();
+      changes = ChangeNotifier();
+      entries = [
+        TodoEntry(lineIndex: 0, task: parseTodoLine('Pay the budget invoice')),
+        TodoEntry(
+          lineIndex: 1,
+          task: parseTodoLine('Budget review with Ann +work'),
+        ),
+        TodoEntry(lineIndex: 2, task: parseTodoLine('Buy milk')),
+      ];
+      asked.clear();
+      choices.clear();
+      openedTasks.clear();
+      rankings = 0;
+      tags = 0;
+      host = SearchPhoneHost(
+        toolbar: toolbar,
+        ranking: (_) {
+          rankings++;
+          return PaletteRanking(
+            commands: [
+              PaletteCommand.of(AppCommand.newNote),
+              PaletteCommand.of(AppCommand.quickNote),
+            ],
+            settings: () => [
+              const PaletteSetting(
+                title: 'New note folder',
+                area: 'Library',
+                target: (area: SettingsAreaId.editor, row: null),
+              ),
+            ],
+          );
+        },
+        run: (_, choice) => choices.add(choice),
+      );
+    });
+
+    tearDown(() => toolbar.dispose());
+
+    Widget phone({
+      bool shown = true,
+      double scale = 1,
+      double keyboard = 0,
+      double barHeight = kToolbarHeight,
+      List<TaskEventHit> group = const [],
+    }) => MaterialApp(
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(
+          textScaler: TextScaler.linear(scale),
+          viewInsets: EdgeInsets.only(bottom: keyboard),
+        ),
+        child: child!,
+      ),
+      home: TickerMode(
+        enabled: shown,
+        child: Scaffold(
+          appBar: AppBar(
+            toolbarHeight: barHeight,
+            actions: [SearchPhoneActions(toolbar: toolbar, onPalette: () {})],
+          ),
+          body: SearchScreen(
+            controller: session,
+            onOpenNote: opened.add,
+            onOpenTags: () => tags++,
+            source: source,
+            replaceSource: FakeReplaceSource(),
+            taskEvents: TaskEvents(
+              hits: (_) => group,
+              allOpenTasks: (text) {
+                asked.add(text);
+                return openTasksWith(text, tasks: entries, limit: null);
+              },
+              changes: changes,
+            ),
+            onOpenTaskEvent: openedTasks.add,
+            phone: host,
+          ),
+        ),
+      ),
+    );
+
+    Future<void> type(WidgetTester tester, String text) async {
+      await tester.enterText(find.byKey(const Key('search-query')), text);
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.pump();
+    }
+
+    Finder chip(String name) => find.byKey(Key('search-phone-chip-$name'));
+    Finder counted(String name, String count) =>
+        find.descendant(of: chip(name), matching: find.text(count));
+    Future<void> choose(WidgetTester tester, String name) async {
+      await tester.ensureVisible(chip(name));
+      await tester.tap(chip(name));
+      await tester.pump();
+    }
+
+    void narrow(WidgetTester tester, Size size) {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+    }
+
+    testWidgets('the chips, with the notes and the tasks counted once '
+        'they are known, the notes chosen', (tester) async {
+      source.hits = [_hit('a.md'), _hit('b.md')];
+      await tester.pumpWidget(phone());
+      await tester.pump();
+      for (final name in ['notes', 'tasks', 'commands', 'filters']) {
+        expect(chip(name), findsOne, reason: name);
+      }
+      expect(tester.widget<ChoiceChip>(chip('notes')).selected, isTrue);
+      expect(counted('notes', '2'), findsNothing);
+
+      await type(tester, 'budget');
+      expect(counted('notes', '2'), findsOne);
+      expect(counted('tasks', '2'), findsOne);
+      expect(find.byKey(const Key('search-hit-a.md')), findsOne);
+    });
+
+    testWidgets('a chip keeps its place while the counts arrive', (
+      tester,
+    ) async {
+      source.hits = [_hit('a.md'), _hit('b.md')];
+      await tester.pumpWidget(phone());
+      await tester.pump();
+      Map<String, Rect> places() => {
+        for (final name in ['notes', 'tasks', 'commands', 'filters'])
+          name: tester.getRect(chip(name)),
+      };
+      final empty = places();
+
+      source.searchGate = Completer<void>();
+      await tester.enterText(find.byKey(const Key('search-query')), 'budget');
+      await tester.pump(const Duration(milliseconds: 200));
+      // The tasks are known, the notes are not.
+      expect(counted('tasks', '2'), findsOne);
+      expect(counted('notes', '2'), findsNothing);
+      expect(places(), empty);
+
+      source.searchGate!.complete();
+      await tester.pump();
+      await tester.pump();
+      expect(counted('notes', '2'), findsOne);
+      expect(places(), empty);
+    });
+
+    testWidgets('Tasks lists the open tasks holding the words, and a tap '
+        'opens one', (tester) async {
+      await tester.pumpWidget(phone());
+      await tester.pump();
+      await type(tester, 'budget');
+      await choose(tester, 'tasks');
+
+      expect(find.text('Pay the budget invoice'), findsOne);
+      expect(find.text('Budget review with Ann +work'), findsOne);
+      expect(find.text('Buy milk'), findsNothing);
+      // The notes are put away, not gone.
+      expect(find.byType(SearchResultsList), findsNothing);
+
+      await tester.tap(find.byKey(const Key('search-task-event-task-1')));
+      expect(openedTasks.single.lineIndex, 1);
+
+      // The tasks follow the words typed and the file as it changes.
+      await type(tester, 'milk');
+      expect(find.text('Buy milk'), findsOne);
+      expect(find.text('Pay the budget invoice'), findsNothing);
+      entries.add(
+        TodoEntry(lineIndex: 3, task: parseTodoLine('Oat milk order')),
+      );
+      changes.notifyListeners();
+      await tester.pump();
+      expect(find.text('Oat milk order'), findsOne);
+      expect(counted('tasks', '2'), findsOne);
+    });
+
+    testWidgets('Tasks says so when none holds the words', (tester) async {
+      await tester.pumpWidget(phone());
+      await tester.pump();
+      await type(tester, 'zebra');
+      await choose(tester, 'tasks');
+      expect(find.text(AppStrings.paletteNoResults), findsOne);
+      expect(counted('tasks', '0'), findsOne);
+    });
+
+    testWidgets('Commands lists what the palette ranks, and a press runs it '
+        'through the palette', (tester) async {
+      await tester.pumpWidget(phone());
+      await tester.pump();
+      await type(tester, 'new');
+      await choose(tester, 'commands');
+
+      expect(find.byKey(const Key('search-phone-command-newNote')), findsOne);
+      expect(
+        find.byKey(const Key('search-phone-command-quickNote')),
+        findsNothing,
+      );
+      expect(find.text('New note folder'), findsOne);
+      expect(find.text(AppStrings.tabSettings.toUpperCase()), findsOne);
+
+      await tester.tap(find.byKey(const Key('search-phone-command-newNote')));
+      await tester.tap(
+        find.byKey(const Key('search-phone-setting-New note folder')),
+      );
+      expect(choices, hasLength(2));
+      expect(
+        (choices.first as PaletteCommandChoice).command,
+        AppCommand.newNote,
+      );
+      expect(choices.last, isA<PaletteSettingChoice>());
+    });
+
+    testWidgets('a chip of Commands with nothing matching says so', (
+      tester,
+    ) async {
+      await tester.pumpWidget(phone());
+      await tester.pump();
+      await type(tester, 'zebra');
+      await choose(tester, 'commands');
+      expect(find.text(AppStrings.paletteNoResults), findsOne);
+    });
+
+    testWidgets('a press on a chip builds none of the notes again: the list '
+        'is the same widget, at the same place', (tester) async {
+      source.hits = [for (var i = 0; i < 40; i++) _hit('n$i.md')];
+      await tester.pumpWidget(phone());
+      await tester.pump();
+      await type(tester, 'budget');
+
+      Finder scrollable() => find.descendant(
+        of: find.byType(SearchResultsList),
+        matching: find.byType(Scrollable),
+      );
+      await tester.drag(scrollable(), const Offset(0, -600));
+      await tester.pump();
+      final list = tester.widget(find.byType(SearchResultsList));
+      final offset = tester
+          .state<ScrollableState>(scrollable())
+          .position
+          .pixels;
+      expect(offset, greaterThan(0));
+
+      for (final name in ['tasks', 'commands', 'notes']) {
+        await choose(tester, name);
+        expect(
+          tester.widget(find.byType(SearchResultsList, skipOffstage: false)),
+          same(list),
+          reason: name,
+        );
+      }
+      expect(
+        tester.state<ScrollableState>(scrollable()).position.pixels,
+        offset,
+      );
+    });
+
+    testWidgets('nothing is ranked for a chip that is not chosen, and the '
+        'tasks are read once for a text', (tester) async {
+      source.hits = [_hit('a.md')];
+      await tester.pumpWidget(phone());
+      await tester.pump();
+      await type(tester, 'budget');
+      await type(tester, 'budget invoice');
+      expect(rankings, 0);
+      // The count of the chip, once for each text.
+      expect(asked, ['budget', 'budget invoice']);
+
+      final searched = source.queries.length;
+      await choose(tester, 'tasks');
+      expect(asked, hasLength(2), reason: 'the list is the count');
+      await choose(tester, 'commands');
+      expect(rankings, 1);
+      await type(tester, 'budget invoice now');
+      expect(rankings, 1, reason: 'asked when its chip appears');
+      await choose(tester, 'notes');
+      expect(source.queries.length, searched + 1, reason: 'the typed text');
+      await choose(tester, 'commands');
+      expect(rankings, 2);
+    });
+
+    testWidgets('without the Todo feature there is no Tasks chip', (
+      tester,
+    ) async {
+      session.features.value = const Features().withSwitch(
+        LibraryFeature.todo,
+        on: false,
+      );
+      await tester.pumpWidget(phone());
+      await tester.pump();
+      await type(tester, 'budget');
+      expect(chip('tasks'), findsNothing);
+      expect(chip('commands'), findsOne);
+
+      // A chip chosen when its feature goes off gives way to the notes.
+      session.features.value = const Features();
+      await tester.pump();
+      await choose(tester, 'tasks');
+      session.features.value = const Features().withSwitch(
+        LibraryFeature.todo,
+        on: false,
+      );
+      await tester.pump();
+      expect(find.byType(SearchResultsList), findsOne);
+      expect(tester.widget<ChoiceChip>(chip('notes')).selected, isTrue);
+    });
+
+    testWidgets('the chip stays while the text changes, and a page shown '
+        'again starts on the notes', (tester) async {
+      await tester.pumpWidget(phone());
+      await tester.pump();
+      await type(tester, 'budget');
+      await choose(tester, 'tasks');
+      await type(tester, 'milk');
+      expect(tester.widget<ChoiceChip>(chip('tasks')).selected, isTrue);
+      expect(find.text('Buy milk'), findsOne);
+
+      await tester.pumpWidget(phone(shown: false));
+      await tester.pumpWidget(phone());
+      await tester.pump();
+      expect(tester.widget<ChoiceChip>(chip('notes')).selected, isTrue);
+      expect(tester.widget<ChoiceChip>(chip('tasks')).selected, isFalse);
+    });
+
+    testWidgets('with the box empty the page lists the searches '
+        'remembered, whatever the chip', (tester) async {
+      await session.editRecentSearches((_) => ['older words']);
+      await tester.pumpWidget(phone());
+      await tester.pump();
+      await choose(tester, 'commands');
+      await tester.pump();
+      expect(find.byKey(const Key('search-recent-older words')), findsOne);
+      expect(find.byKey(const Key('search-phone-commands')), findsNothing);
+      await type(tester, 'new');
+      expect(find.byKey(const Key('search-phone-commands')), findsOne);
+    });
+
+    testWidgets('a lone +project keeps its group above the notes', (
+      tester,
+    ) async {
+      source.hits = [_hit('a.md')];
+      final group = taskEventHits('+work', tasks: entries, calendar: const []);
+      await tester.pumpWidget(phone(group: group));
+      await tester.pump();
+      await type(tester, '+work');
+      expect(find.byKey(const Key('search-task-event-task-1')), findsOne);
+      expect(find.byKey(const Key('search-hit-a.md')), findsOne);
+    });
+
+    testWidgets('Filters opens the filter choice, and the accent says there '
+        'is one in the box', (tester) async {
+      await tester.pumpWidget(phone());
+      await tester.pump();
+      final scheme = Theme.of(tester.element(chip('filters'))).colorScheme;
+      expect(
+        tester.widget<Chip>(chip('filters')).side?.color,
+        isNot(scheme.primary),
+      );
+
+      await type(tester, '#work budget');
+      expect(tester.widget<Chip>(chip('filters')).side?.color, scheme.primary);
+
+      await tester.tap(chip('filters'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('search-filter-hasLinks')));
+      await tester.pumpAndSettle();
+      final field = tester.widget<TextField>(
+        find.byKey(const Key('search-query')),
+      );
+      expect(field.controller!.text, contains('has:link'));
+      // Not twice on the page.
+      expect(find.byKey(const Key('search-filters')), findsOne);
+    });
+
+    testWidgets('the box leaves out what the bar and the chips have, and its '
+        '⋮ holds the order, the mode, Tags and the help', (tester) async {
+      source.hits = [_hit('hello.md', title: 'hello'), _hit('other.md')];
+      await tester.pumpWidget(phone());
+      await tester.pump();
+      await type(tester, 'ell');
+      expect(find.byKey(const Key('search-mode')), findsNothing);
+      expect(find.byKey(const Key('search-order')), findsNothing);
+      expect(find.byKey(const Key('open-tags')), findsNothing);
+      expect(find.byKey(const Key('search-replace')), findsOne);
+      expect(find.byKey(const Key('search-save')), findsOne);
+      expect(counted('notes', '2'), findsOne);
+
+      await tester.tap(find.byKey(const Key('search-options')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('search-order-name')));
+      await tester.pumpAndSettle();
+      expect(source.orders.last, SearchOrder.name);
+
+      await tester.tap(find.byKey(const Key('search-options')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('search-options-contains')));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(counted('notes', '1'), findsOne, reason: 'Contains');
+
+      await tester.tap(find.byKey(const Key('search-options')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('open-tags')));
+      await tester.pumpAndSettle();
+      expect(tags, 1);
+
+      await tester.tap(find.byKey(const Key('search-options')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('search-help')));
+      await tester.pumpAndSettle();
+      expect(find.text(AppStrings.searchHelpTitle), findsWidgets);
+    });
+
+    testWidgets('Replace and the bookmark are the app bar’s, in their place '
+        'whether they work or not', (tester) async {
+      source.hits = [_hit('a.md')];
+      await tester.pumpWidget(phone());
+      await tester.pump();
+      final replace = find.byKey(const Key('search-replace'));
+      final save = find.byKey(const Key('search-save'));
+      final inBar = find.descendant(of: find.byType(AppBar), matching: replace);
+      expect(inBar, findsOne);
+      expect(tester.widget<IconButton>(replace).onPressed, isNull);
+      expect(tester.widget<IconButton>(save).onPressed, isNull);
+      final places = (tester.getRect(replace), tester.getRect(save));
+
+      await type(tester, 'budget');
+      expect(tester.widget<IconButton>(replace).onPressed, isNotNull);
+      expect(tester.widget<IconButton>(save).onPressed, isNotNull);
+      expect((tester.getRect(replace), tester.getRect(save)), places);
+
+      await tester.tap(save);
+      await tester.pump();
+      expect(tester.widget<IconButton>(save).isSelected, isTrue);
+      expect(await session.savedSearches, hasLength(1));
+
+      // Replace mode takes the page: the chips make way for the panel.
+      await tester.tap(replace);
+      await tester.pump();
+      await tester.pump();
+      expect(find.byKey(const Key('replace-panel')), findsOne);
+      expect(chip('notes'), findsNothing);
+    });
+
+    testWidgets('a chip rebuilds the body alone: the page is not built '
+        'again, so it makes no new query bar', (tester) async {
+      source.hits = [_hit('a.md')];
+      await tester.pumpWidget(phone());
+      await tester.pump();
+      await type(tester, 'budget');
+      // Each build of the page makes a new query bar.
+      final bar = tester.widget(find.byType(SearchQueryBar));
+
+      for (final name in ['tasks', 'commands', 'notes']) {
+        await choose(tester, name);
+        expect(
+          tester.widget(find.byType(SearchQueryBar)),
+          same(bar),
+          reason: name,
+        );
+      }
+      // Typing, which is the page's, makes one.
+      await type(tester, 'budget now');
+      expect(tester.widget(find.byType(SearchQueryBar)), isNot(same(bar)));
+    });
+
+    testWidgets('thumb-sized, and whole at 320 px wide with the text twice '
+        'as big and the keyboard up', (tester) async {
+      source.hits = [_hit('a.md', snippet: 'a long line of text about it')];
+      narrow(tester, const Size(320, 640));
+      await tester.pumpWidget(phone(scale: 2, keyboard: 260));
+      await tester.pump();
+      await type(tester, 'budget');
+      for (final name in ['notes', 'tasks', 'commands', 'filters']) {
+        expect(
+          tester.getSize(chip(name)).height,
+          greaterThanOrEqualTo(48),
+          reason: name,
+        );
+        await tester.ensureVisible(chip(name));
+      }
+      for (final key in ['search-options', 'search-save', 'search-replace']) {
+        final size = tester.getSize(find.byKey(Key(key)));
+        expect(size.shortestSide, greaterThanOrEqualTo(48), reason: key);
+      }
+      for (final name in ['tasks', 'commands', 'notes']) {
+        await choose(tester, name);
+      }
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('and in landscape, under bars 48 high', (tester) async {
+      source.hits = [_hit('a.md')];
+      narrow(tester, const Size(800, 360));
+      await tester.pumpWidget(phone(barHeight: 48));
+      await tester.pump();
+      await type(tester, 'budget');
+      await choose(tester, 'tasks');
+      await choose(tester, 'notes');
+      expect(tester.takeException(), isNull);
+      expect(find.byKey(const Key('search-hit-a.md')), findsOne);
     });
   });
 }

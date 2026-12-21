@@ -165,14 +165,14 @@ List<TaskEventHit> taskEventHits(
 }
 
 /// The open tasks of [tasks] whose plain text holds every word of [text], any
-/// case, in file order and at most [limit]: what the palette lists under
-/// Tasks. The words are looked for in the line as written first, which holds
-/// at least what the plain text does, so a library of thousands of tasks is
-/// read for the few that pass it.
+/// case, in file order and at most [limit], all of them when it is null: what
+/// the palette lists under Tasks. The words are looked for in the line as
+/// written first, which holds at least what the plain text does, so a library
+/// of thousands of tasks is read for the few that pass it.
 List<TaskEventHit> openTasksWith(
   String text, {
   required List<TodoEntry> tasks,
-  int limit = 8,
+  int? limit = 8,
 }) {
   final words = [
     for (final word in text.toLowerCase().split(RegExp(r'\s+')))
