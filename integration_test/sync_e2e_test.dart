@@ -281,9 +281,10 @@ void main() {
       await tester.tap(find.backButton().first);
       await pumpFor(tester);
     }
-    await tester.tap(find.byKey(const Key('tab-files')));
+    // On a phone the sync's panel is under More, on its Sync row.
+    await tester.tap(find.byKey(const Key('tab-more')));
     await pumpFor(tester);
-    await tester.tap(find.byKey(const Key('sync-status-button')));
+    await tester.tap(find.byKey(const Key('more-sync')));
     await pumpFor(tester);
     expect(find.byKey(const Key('sync-panel')), findsOneWidget);
     await tester.tap(find.byKey(const Key('sync-conflict-Plan.md')));
