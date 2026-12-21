@@ -560,6 +560,43 @@ void main() {
       );
     }, variant: desktopDensity);
 
+    testWidgets('off the rail, opening and closing it builds none of the '
+        'places again', (tester) async {
+      await pumpWide(tester, everyPlace: false);
+      for (final name in ['todo', 'journal', 'files']) {
+        await go(tester, name);
+      }
+      await openOver(tester, 'files');
+      await tester.tap(close);
+      await settle(tester);
+      final parts = <String, Finder>{
+        'the tree': find.byType(NoteTree, skipOffstage: false),
+        'the notes': find.byType(ShellDetailPane, skipOffstage: false),
+        'the Todo column': find.byType(TodoColumn, skipOffstage: false),
+        'the Todo page': find.byType(TodoTab, skipOffstage: false),
+        'the Journal column': find.byType(JournalColumn, skipOffstage: false),
+        'the Journal page': find.byType(JournalDayPage, skipOffstage: false),
+        'the search': find.byType(SearchScreen, skipOffstage: false),
+      };
+      final built = {
+        for (final MapEntry(:key, value: finder) in parts.entries)
+          key: tester.widget(finder),
+      };
+
+      for (final covered in ['todo', 'files', 'journal']) {
+        await openOver(tester, covered);
+        await tester.tap(close);
+        await settle(tester);
+        for (final MapEntry(:key, value: widget) in built.entries) {
+          expect(
+            tester.widget(parts[key]!),
+            same(widget),
+            reason: 'over $covered: $key was built again',
+          );
+        }
+      }
+    }, variant: desktopDensity);
+
     testWidgets('Back on the column closes it too', (tester) async {
       await pumpWide(tester, everyPlace: false);
       await openOver(tester, 'todo');

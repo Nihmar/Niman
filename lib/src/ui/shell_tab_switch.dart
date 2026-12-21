@@ -241,11 +241,10 @@ final class ShellTabSwitch {
 
   /// Whether the wide window already has [tab]'s body and column mounted, in
   /// the pane that would show it: the switch changes nothing but which of the
-  /// mounted ones shows.
+  /// mounted ones shows. A place off the rail is no different here: only the
+  /// phone's Back reads whether the place on screen is hidden.
   bool _staysMounted(ShellTab tab) {
-    if (!nav.visited.contains(tab) || !nav.shown(nav.tab) || !nav.shown(tab)) {
-      return false;
-    }
+    if (!nav.visited.contains(tab)) return false;
     if (!contentTabs.contains(tab)) return true;
     final w = workspace.value;
     return nav.pages.contains(tab) &&
