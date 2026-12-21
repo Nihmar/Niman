@@ -227,6 +227,11 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
+      # flutter-action unpacks the SDK with `unzip`, which the Windows image
+      # stopped carrying in its 2026-12-13 release.
+      - name: Install unzip
+        run: choco install unzip --no-progress -y
+
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
