@@ -2097,6 +2097,8 @@ final class LatvianStrings extends Strings {
   @override
   String get treeEmpty => 'Vēl nav piezīmes';
   @override
+  String get railHidePlace => 'Paslēpt no joslas';
+  @override
   String get selectANote => 'Izvēlieties piezīmi';
   @override
   String get showListTooltip => 'Rādīt sarakstu';

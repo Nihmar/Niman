@@ -2178,6 +2178,8 @@ final class FrenchStrings extends Strings {
   @override
   String get treeEmpty => 'Aucune note pour l’instant';
   @override
+  String get railHidePlace => 'Masquer de la barre';
+  @override
   String get selectANote => 'Sélectionnez une note';
   @override
   String get showListTooltip => 'Afficher la liste';

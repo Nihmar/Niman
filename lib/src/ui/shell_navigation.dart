@@ -21,7 +21,7 @@ import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The command a destination runs on a key, if any.
-AppCommand? _tabCommand(ShellTab tab) => switch (tab) {
+AppCommand? tabCommandOf(ShellTab tab) => switch (tab) {
   ShellTab.files => AppCommand.tabFiles,
   ShellTab.todo => AppCommand.tabTodo,
   ShellTab.search => AppCommand.tabSearch,
@@ -36,7 +36,7 @@ AppCommand? _tabCommand(ShellTab tab) => switch (tab) {
 /// [destination]'s label, with the key that selects it when a keyboard is
 /// there to press it (#712): the rail's tooltip.
 String railTooltip(ShellDestination destination) {
-  final command = _tabCommand(destination.tab);
+  final command = tabCommandOf(destination.tab);
   return tooltipWithKeys(
     destination.label,
     command == null ? null : AppKeyMap.current.value.bindingOf(command),
@@ -245,6 +245,21 @@ List<PlacedShellDestination> placedDestinations(
       ),
   ];
 }
+
+/// [layout] with the destination called [name] hidden, the others as they
+/// are: what Settings → Navigation's switch writes, and the rail's *Hide from
+/// the rail*.
+NavigationLayout hidingDestination(
+  NavigationLayout layout,
+  String name, {
+  Features features = const Features(),
+}) => layout.keep([
+  for (final placed in placedDestinations(layout, features: features))
+    (
+      name: placed.destination.name,
+      hidden: placed.hidden || placed.destination.name == name,
+    ),
+]);
 
 /// The fewest destinations the bar and the rail show.
 const int minShownDestinations = 2;

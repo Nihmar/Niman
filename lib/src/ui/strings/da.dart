@@ -2101,6 +2101,8 @@ final class DanishStrings extends Strings {
   @override
   String get treeEmpty => 'Ingen noter endnu';
   @override
+  String get railHidePlace => 'Skjul fra bjælken';
+  @override
   String get selectANote => 'Vælg en note';
   @override
   String get showListTooltip => 'Vis liste';

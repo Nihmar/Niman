@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/ui/new_shell_items.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/rail/rail_metrics.dart';
+import 'package:niman/src/ui/shell_navigation.dart';
 
 /// What the rail's own items do, apart from going to a place: the shell
 /// hands them over, the rail draws and calls them.
@@ -13,6 +14,7 @@ final class RailActions {
     required this.onNewItem,
     required this.onOpenTrash,
     required this.onLibraryMenu,
+    this.onPlaceMenu,
   });
 
   /// Actions that do nothing: a rail drawn only to be looked at.
@@ -38,6 +40,10 @@ final class RailActions {
 
   /// Opens the library's menu, from the library item's context.
   final void Function(BuildContext context) onLibraryMenu;
+
+  /// Opens the menu of a place, from its item's context; null where the
+  /// places have none.
+  final void Function(BuildContext context, ShellTab tab)? onPlaceMenu;
 
   static List<PopupMenuEntry<NewShellItem>> _noItems(BuildContext _) =>
       const [];

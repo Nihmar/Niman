@@ -2132,6 +2132,8 @@ final class CzechStrings extends Strings {
   @override
   String get treeEmpty => 'Zatím žádné poznámky';
   @override
+  String get railHidePlace => 'Skrýt z lišty';
+  @override
   String get selectANote => 'Vybrat poznámku';
   @override
   String get showListTooltip => 'Zobrazit seznam';

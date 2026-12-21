@@ -2109,6 +2109,8 @@ final class HungarianStrings extends Strings {
   @override
   String get treeEmpty => 'Még nincs jegyzet';
   @override
+  String get railHidePlace => 'Elrejtés a sávból';
+  @override
   String get selectANote => 'Jegyzet kiválasztása';
   @override
   String get showListTooltip => 'Lista megjelenítése';

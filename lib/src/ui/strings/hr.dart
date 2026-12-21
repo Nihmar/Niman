@@ -2174,6 +2174,8 @@ final class CroatianStrings extends Strings {
   @override
   String get treeEmpty => 'Još nema napomena';
   @override
+  String get railHidePlace => 'Sakrij iz trake';
+  @override
   String get selectANote => 'Odaberi napomenu';
   @override
   String get showListTooltip => 'Prikaži popis';

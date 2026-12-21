@@ -2129,6 +2129,8 @@ final class FinnishStrings extends Strings {
   @override
   String get treeEmpty => 'Ei vielä muistiinpanoja';
   @override
+  String get railHidePlace => 'Piilota palkista';
+  @override
   String get selectANote => 'Valitse muistiinpano';
   @override
   String get showListTooltip => 'Näytä lista';

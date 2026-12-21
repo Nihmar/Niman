@@ -2147,6 +2147,8 @@ final class ItalianStrings extends Strings {
   @override
   String get treeEmpty => 'Nessuna nota';
   @override
+  String get railHidePlace => 'Nascondi dalla barra';
+  @override
   String get selectANote => 'Seleziona una nota';
   @override
   String get showListTooltip => 'Mostra elenco';

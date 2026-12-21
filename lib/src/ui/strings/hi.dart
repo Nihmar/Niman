@@ -2082,6 +2082,8 @@ final class HindiStrings extends Strings {
   @override
   String get treeEmpty => 'अभी कोई नोट नहीं';
   @override
+  String get railHidePlace => 'बार से छिपाएँ';
+  @override
   String get selectANote => 'एक नोट चुनें';
   @override
   String get showListTooltip => 'सूची दिखाएँ';

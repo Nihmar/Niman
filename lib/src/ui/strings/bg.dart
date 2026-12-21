@@ -2134,6 +2134,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get treeEmpty => 'Все още няма бележки';
   @override
+  String get railHidePlace => 'Скриване от лентата';
+  @override
   String get selectANote => 'Изберете бележка';
   @override
   String get showListTooltip => 'Покажи списъка';

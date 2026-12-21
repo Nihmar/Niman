@@ -2141,6 +2141,8 @@ final class SlovakStrings extends Strings {
   @override
   String get treeEmpty => 'Zatiaľ žiadna poznámka';
   @override
+  String get railHidePlace => 'Skryť z panela';
+  @override
   String get selectANote => 'Vybrať poznámku';
   @override
   String get showListTooltip => 'Zobraziť zoznam';

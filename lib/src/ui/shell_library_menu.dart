@@ -13,6 +13,7 @@ import 'package:niman/src/ui/new_shell_items.dart';
 import 'package:niman/src/ui/rail/known_libraries_cache.dart';
 import 'package:niman/src/ui/rail/library_menu.dart';
 import 'package:niman/src/ui/rail/rail_actions.dart';
+import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/shell_sync_actions.dart';
 import 'package:niman/src/ui/shell_windows.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -31,6 +32,7 @@ final class ShellLibraryMenu {
     required this.importFolder,
     required this.newItem,
     required this.openTrash,
+    required this.placeMenu,
     required this.context,
     required this.mounted,
   });
@@ -69,6 +71,9 @@ final class ShellLibraryMenu {
   /// The known libraries, at hand when the menu opens.
   final KnownLibrariesCache known = KnownLibrariesCache();
 
+  /// Opens the menu of a place from its rail item.
+  final void Function(BuildContext item, ShellTab tab) placeMenu;
+
   /// What the rail's items do. Built once, when the shell first draws the
   /// rail, which is also when the list of libraries is first read: the menu
   /// then opens with it already there.
@@ -84,6 +89,7 @@ final class ShellLibraryMenu {
       onNewItem: (item) => newItem(context(), item),
       onOpenTrash: () => openTrash(controller),
       onLibraryMenu: (item) => unawaited(open(item)),
+      onPlaceMenu: placeMenu,
     );
   }
 

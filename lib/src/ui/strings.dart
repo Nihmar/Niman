@@ -1276,6 +1276,7 @@ final class AppStrings {
   static String get tabSettings => _s.tabSettings;
   static String get quickNoteTitle => _s.quickNoteTitle;
   static String get treeEmpty => _s.treeEmpty;
+  static String get railHidePlace => _s.railHidePlace;
   static String get selectANote => _s.selectANote;
   static String get showListTooltip => _s.showListTooltip;
   static String get editRawTooltip => _s.editRawTooltip;

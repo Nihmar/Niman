@@ -2129,6 +2129,8 @@ final class SwedishStrings extends Strings {
   @override
   String get treeEmpty => 'Inga anteckningar ännu';
   @override
+  String get railHidePlace => 'Dölj från fältet';
+  @override
   String get selectANote => 'Välj en anteckning';
   @override
   String get showListTooltip => 'Visa lista';

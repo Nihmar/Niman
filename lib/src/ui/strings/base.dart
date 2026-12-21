@@ -1215,6 +1215,7 @@ abstract base class Strings {
   String get tabSettings;
   String get quickNoteTitle;
   String get treeEmpty;
+  String get railHidePlace;
   String get selectANote;
   String get showListTooltip;
   String get editRawTooltip;

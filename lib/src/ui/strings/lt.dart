@@ -2145,6 +2145,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get treeEmpty => 'Pastabų dar nėra';
   @override
+  String get railHidePlace => 'Slėpti iš juostos';
+  @override
   String get selectANote => 'Pasirinkite pastabą';
   @override
   String get showListTooltip => 'Rodyti sąrašą';

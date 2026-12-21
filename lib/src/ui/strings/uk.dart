@@ -2169,6 +2169,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get treeEmpty => 'Нотаток ще немає';
   @override
+  String get railHidePlace => 'Приховати з панелі';
+  @override
   String get selectANote => 'Оберіть нотатку';
   @override
   String get showListTooltip => 'Показати список';

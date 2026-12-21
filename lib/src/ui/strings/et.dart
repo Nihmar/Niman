@@ -2100,6 +2100,8 @@ final class EstonianStrings extends Strings {
   @override
   String get treeEmpty => 'Märgist ei ole veel';
   @override
+  String get railHidePlace => 'Peida ribalt';
+  @override
   String get selectANote => 'Vali märge';
   @override
   String get showListTooltip => 'Kuva loetelu';

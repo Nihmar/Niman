@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/core/settings/library_config.dart';
+import 'package:niman/src/core/settings/navigation_layout.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/todo/todo_source.dart';
@@ -1115,4 +1116,102 @@ void main() {
       }
     }
   }, variant: desktopDensity);
+
+  // The menu of a place: right click or long press.
+  group("a place's menu", () {
+    Future<void> menu(WidgetTester tester, String place) async {
+      await tester.tapAt(
+        tester.getCenter(railDest(place)),
+        buttons: kSecondaryMouseButton,
+      );
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+    }
+
+    testWidgets('Open goes to the place, with its key beside it', (
+      tester,
+    ) async {
+      await pumpWide(tester);
+      await menu(tester, 'todo');
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('rail-menu-open')),
+          matching: find.text('Ctrl+3'),
+        ),
+        findsOne,
+      );
+      await tester.tap(find.byKey(const Key('rail-menu-open')));
+      await settle(tester);
+      expect(railIndex(tester), ShellTab.todo);
+    }, variant: desktopDensity);
+
+    testWidgets('Hide from the rail takes the place off it, through the '
+        'layout Settings writes, and leaves the others where they were', (
+      tester,
+    ) async {
+      await pumpWide(tester);
+      await menu(tester, 'shelf');
+      await tester.tap(find.byKey(const Key('rail-menu-hide')));
+      await settle(tester);
+
+      expect(railDest('shelf'), findsNothing);
+      for (final name in ['home', 'files', 'todo', 'journal', 'study']) {
+        expect(railDest(name), findsOne, reason: name);
+      }
+      final saved = await controller.navigation;
+      expect(saved.library?.hidden, contains('shelf'));
+      expect(saved.device, isNull);
+    }, variant: desktopDensity);
+
+    testWidgets("writes this device's layout when it has one", (tester) async {
+      await controller.setNavigation(
+        NavigationLayout(order: [for (final d in shellDestinations()) d.name]),
+        onDevice: true,
+      );
+      await pumpWide(tester, everyPlace: false);
+      await menu(tester, 'todo');
+      await tester.tap(find.byKey(const Key('rail-menu-hide')));
+      await settle(tester);
+      final saved = await controller.navigation;
+      expect(saved.device?.hidden, contains('todo'));
+      expect(saved.library, isNull);
+    }, variant: desktopDensity);
+
+    testWidgets('hiding the place on screen gives way to the start place', (
+      tester,
+    ) async {
+      await pumpWide(tester);
+      await tester.tap(railDest('todo'));
+      await settle(tester);
+      expect(railIndex(tester), ShellTab.todo);
+
+      await menu(tester, 'todo');
+      await tester.tap(find.byKey(const Key('rail-menu-hide')));
+      await settle(tester);
+
+      expect(railDest('todo'), findsNothing);
+      expect(railIndex(tester), isNot(ShellTab.todo));
+    }, variant: desktopDensity);
+
+    testWidgets('keeps the row where it is, disabled, when only two places '
+        'are left', (tester) async {
+      final names = [for (final d in shellDestinations()) d.name];
+      await controller.setNavigation(
+        NavigationLayout(
+          order: names,
+          hidden: {
+            for (final name in names)
+              if (name != 'files' && name != 'settings') name,
+          },
+        ),
+        onDevice: false,
+      );
+      await pumpWide(tester, everyPlace: false);
+      await menu(tester, 'files');
+      final hide = tester.widget<PopupMenuItem<dynamic>>(
+        find.byKey(const Key('rail-menu-hide')),
+      );
+      expect(hide.enabled, isFalse);
+    }, variant: desktopDensity);
+  });
 }

@@ -2131,6 +2131,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get treeEmpty => 'Ni še opomb';
   @override
+  String get railHidePlace => 'Skrij iz vrstice';
+  @override
   String get selectANote => 'Izberite opombo';
   @override
   String get showListTooltip => 'Prikaži seznam';

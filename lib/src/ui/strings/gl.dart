@@ -2129,6 +2129,8 @@ final class GalicianStrings extends Strings {
   @override
   String get treeEmpty => 'Aínda non hai notas';
   @override
+  String get railHidePlace => 'Agochar da barra';
+  @override
   String get selectANote => 'Escoller unha nota';
   @override
   String get showListTooltip => 'Mostrar a lista';

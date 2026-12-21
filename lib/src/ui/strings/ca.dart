@@ -2150,6 +2150,8 @@ final class CatalanStrings extends Strings {
   @override
   String get treeEmpty => 'Encara no hi ha notes';
   @override
+  String get railHidePlace => 'Amaga de la barra';
+  @override
   String get selectANote => 'Tria una nota';
   @override
   String get showListTooltip => 'Mostra la llista';

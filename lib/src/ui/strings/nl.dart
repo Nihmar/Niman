@@ -2148,6 +2148,8 @@ final class DutchStrings extends Strings {
   @override
   String get treeEmpty => 'Nog geen notities';
   @override
+  String get railHidePlace => 'Verbergen in de balk';
+  @override
   String get selectANote => 'Kies een notitie';
   @override
   String get showListTooltip => 'Lijst tonen';

@@ -14,6 +14,7 @@ import 'package:niman/src/ui/shell_note_fade.dart';
 import 'package:niman/src/ui/shell_selection.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
 import 'package:niman/src/ui/tab_body_stack.dart';
+import 'package:niman/src/workspace/workspace.dart';
 
 /// The shell's moves between its destinations (#1256): a tab picked, the
 /// layout placed again, the start destination, a content tab pinned in a
@@ -38,7 +39,13 @@ final class ShellTabSwitch {
     required this.openSettings,
     required this.update,
     required this.mounted,
-  });
+  }) {
+    // A place beside the notes keeps its pane open, and no note opens under
+    // its page.
+    workspace
+      ..controller.holdsSplit = (() => wide() && nav.beside != null)
+      ..coveredPane = (() => wide() ? nav.coveredPane(split: _split) : null);
+  }
 
   /// Where the shell is.
   final ShellNavigationState nav;
@@ -94,10 +101,24 @@ final class ShellTabSwitch {
       nav.tab == nav.contentTab &&
       !nav.journalEntryOpen;
 
+  bool get _split => workspace.value.isSplit;
+
   /// Which pane draws [ShellNavigationState.contentTab]: the one it opened
   /// in, or pane 0 when the window is not split and that pane is not on
   /// screen.
-  int get contentPaneShown => workspace.value.isSplit ? nav.contentPane : 0;
+  int get contentPaneShown => _split ? nav.contentPane : 0;
+
+  /// The place whose page [pane] draws, or null when it draws its notes: the
+  /// place pinned there while it is the place on screen, or the one opened
+  /// beside the notes.
+  ShellTab? pageIn(int pane) => wide() ? nav.pageIn(pane, split: _split) : null;
+
+  /// The pane [place]'s page is mounted in.
+  int paneOfPage(ShellTab place) => nav.paneOfPage(place, split: _split);
+
+  /// Whether [place]'s page is on screen, wherever it stands.
+  bool pageOn(ShellTab place) =>
+      wide() ? nav.pageOn(place, split: _split) : nav.tab == place;
 
   /// Whether a content place covers the window's one pane: the notes, and
   /// the side dock that belongs to them, are not on screen. In a split the
@@ -192,6 +213,51 @@ final class ShellTabSwitch {
   /// Closes the pinned content tab (#712): the tree keeps the rail.
   void closeContentTab() => update(nav.closeContent);
 
+  /// Closes the page [pane] draws: the place beside the notes, which gives
+  /// the pane back, or the pinned content tab.
+  void closePageIn(int pane) {
+    if (nav.beside == null ||
+        !_split ||
+        pane != ShellNavigationState.besidePane) {
+      return closeContentTab();
+    }
+    closeBeside();
+  }
+
+  /// Opens [place] beside the notes (the rail's menu): its page and its chip
+  /// go to the second pane, the window splitting to the right when it is not
+  /// split, and the place on screen, its column and the notes stay as they
+  /// are. A place already beside is shown again.
+  void openBeside(ShellTab place) {
+    if (!wide() || !contentTabs.contains(place)) return;
+    update(() {
+      nav.openBeside(place);
+      workspace.controller.update(
+        (w) => w.isSplit ? w : w.split(SplitAxis.right).focus(w.focused),
+      );
+    });
+  }
+
+  /// Shows the page beside the notes again, over its pane's notes: a click on
+  /// its chip. The place on screen does not change.
+  void showBeside() {
+    update(nav.showBeside);
+    workspace.focus(ShellNavigationState.besidePane);
+  }
+
+  /// Lets the place beside the notes go; the second pane goes with it when it
+  /// holds no note.
+  void closeBeside() {
+    update(nav.closeBeside);
+    workspace.controller.update((w) => w.withoutEmptyPane());
+  }
+
+  /// [pane] is about to show one of its own notes: the page beside the notes
+  /// that covers it gives it up.
+  void yieldPane(int pane) {
+    if (pane == ShellNavigationState.besidePane) update(nav.yieldBeside);
+  }
+
   /// The window crossed from narrow to wide (#770). A phone keeps the
   /// Home and the Todo list as whole destinations, where a wide window
   /// pins them in a pane: the one on screen becomes that pinned tab, or
@@ -203,6 +269,15 @@ final class ShellTabSwitch {
         ..contentTab = tab
         ..contentPane = workspace.value.focused
         ..pages.add(tab);
+    }
+    // The page beside the notes comes back with the second pane it left.
+    if (nav.beside != null) {
+      scheduleMicrotask(() {
+        if (!mounted() || nav.beside == null) return;
+        workspace.controller.update(
+          (w) => w.isSplit ? w : w.split(SplitAxis.right).focus(0),
+        );
+      });
     }
   }
 
@@ -248,8 +323,13 @@ final class ShellTabSwitch {
     }
     if (!contentTabs.contains(tab)) return true;
     final w = workspace.value;
+    // The pane that would show it: where it is beside the notes, else the
+    // one with the focus.
+    final target = tab == nav.beside
+        ? ShellNavigationState.besidePane
+        : w.focused;
     return nav.pages.contains(tab) &&
-        (!w.isSplit || nav.contentPane == w.focused);
+        (!w.isSplit || nav.paneOfPage(tab, split: true) == target);
   }
 
   /// The switch to a place that is mounted: the same moves as the others,

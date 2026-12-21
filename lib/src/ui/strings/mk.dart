@@ -2141,6 +2141,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get treeEmpty => 'Сè уште нема белешки';
   @override
+  String get railHidePlace => 'Скриј од лентата';
+  @override
   String get selectANote => 'Одбери белешка';
   @override
   String get showListTooltip => 'Прикажи листа';

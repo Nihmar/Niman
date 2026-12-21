@@ -2128,6 +2128,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get treeEmpty => 'Ainda não há notas';
   @override
+  String get railHidePlace => 'Ocultar da barra';
+  @override
   String get selectANote => 'Selecione uma nota';
   @override
   String get showListTooltip => 'Mostrar lista';

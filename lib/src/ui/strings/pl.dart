@@ -2187,6 +2187,8 @@ final class PolishStrings extends Strings {
   @override
   String get treeEmpty => 'Nie ma jeszcze notatek';
   @override
+  String get railHidePlace => 'Ukryj z paska';
+  @override
   String get selectANote => 'Wybierz notatkę';
   @override
   String get showListTooltip => 'Pokaż listę';

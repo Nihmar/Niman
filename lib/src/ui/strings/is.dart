@@ -2134,6 +2134,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get treeEmpty => 'Engin minnisblöð enn';
   @override
+  String get railHidePlace => 'Fela úr stikunni';
+  @override
   String get selectANote => 'Velja minnisblað';
   @override
   String get showListTooltip => 'Sýna list';

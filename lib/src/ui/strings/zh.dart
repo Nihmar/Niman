@@ -1910,6 +1910,8 @@ final class ChineseStrings extends Strings {
   @override
   String get treeEmpty => '还没有笔记';
   @override
+  String get railHidePlace => '从侧栏隐藏';
+  @override
   String get selectANote => '选择一篇笔记';
   @override
   String get showListTooltip => '显示列表';

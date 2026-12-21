@@ -1940,6 +1940,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get treeEmpty => 'まだノートがありません';
   @override
+  String get railHidePlace => 'バーから非表示にする';
+  @override
   String get selectANote => 'ノートを選択してください';
   @override
   String get showListTooltip => 'リストを表示';

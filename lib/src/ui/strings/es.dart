@@ -2142,6 +2142,8 @@ final class SpanishStrings extends Strings {
   @override
   String get treeEmpty => 'Aún no hay notas';
   @override
+  String get railHidePlace => 'Ocultar de la barra';
+  @override
   String get selectANote => 'Selecciona una nota';
   @override
   String get showListTooltip => 'Mostrar lista';

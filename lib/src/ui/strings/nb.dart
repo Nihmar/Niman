@@ -2107,6 +2107,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get treeEmpty => 'Ingen notater ennå';
   @override
+  String get railHidePlace => 'Skjul fra linjen';
+  @override
   String get selectANote => 'Velg et notat';
   @override
   String get showListTooltip => 'Vis liste';

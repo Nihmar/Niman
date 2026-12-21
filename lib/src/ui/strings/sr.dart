@@ -2165,6 +2165,8 @@ final class SerbianStrings extends Strings {
   @override
   String get treeEmpty => 'Још нема белешки';
   @override
+  String get railHidePlace => 'Сакриј са траке';
+  @override
   String get selectANote => 'Изабери белешку';
   @override
   String get showListTooltip => 'Прикажи списак';

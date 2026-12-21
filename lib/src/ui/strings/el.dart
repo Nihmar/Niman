@@ -2185,6 +2185,8 @@ final class GreekStrings extends Strings {
   @override
   String get treeEmpty => 'Δεν υπάρχουν ακόμα σημειώσεις';
   @override
+  String get railHidePlace => 'Απόκρυψη από τη γραμμή';
+  @override
   String get selectANote => 'Επιλέξτε σημείωση';
   @override
   String get showListTooltip => 'Εμφάνιση λίστας';

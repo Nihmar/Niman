@@ -2173,6 +2173,8 @@ final class RomanianStrings extends Strings {
   @override
   String get treeEmpty => 'Nicio notă încă';
   @override
+  String get railHidePlace => 'Ascunde din bară';
+  @override
   String get selectANote => 'Alege o notă';
   @override
   String get showListTooltip => 'Afișează lista';

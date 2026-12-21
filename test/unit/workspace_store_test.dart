@@ -94,15 +94,16 @@ void main() {
     test('a split kept open only by a page is held, and not written', () async {
       final saved = <Workspace>[];
       var held = true;
-      final controller = WorkspaceController(
-        save: (w) async => saved.add(w),
-        debounce: Duration.zero,
-      )..holdsSplit = (() => held);
-      controller
-        ..update((w) => w.open('a.md').split(SplitAxis.right).focus(0))
-        // The last note of the first pane goes: the pane held by the page
-        // stays, and the first one is the one left empty.
-        ..update((w) => w.closePath('a.md'));
+      final controller =
+          WorkspaceController(
+              save: (w) async => saved.add(w),
+              debounce: Duration.zero,
+            )
+            ..holdsSplit = (() => held)
+            ..update((w) => w.open('a.md').split(SplitAxis.right).focus(0))
+            // The last note of the first pane goes: the pane held by the page
+            // stays, and the first one is the one left empty.
+            ..update((w) => w.closePath('a.md'));
       expect(controller.value.isSplit, isTrue);
       expect(controller.value.focused, 0);
       controller

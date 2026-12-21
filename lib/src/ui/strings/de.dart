@@ -2164,6 +2164,8 @@ final class GermanStrings extends Strings {
   @override
   String get treeEmpty => 'Noch keine Notizen';
   @override
+  String get railHidePlace => 'In der Leiste ausblenden';
+  @override
   String get selectANote => 'Notiz auswählen';
   @override
   String get showListTooltip => 'Liste anzeigen';

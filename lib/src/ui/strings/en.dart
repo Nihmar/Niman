@@ -2101,6 +2101,8 @@ final class EnglishStrings extends Strings {
   @override
   String get treeEmpty => 'No notes yet';
   @override
+  String get railHidePlace => 'Hide from the rail';
+  @override
   String get selectANote => 'Select a note';
   @override
   String get showListTooltip => 'Show list';

@@ -2074,6 +2074,8 @@ final class TurkishStrings extends Strings {
   @override
   String get treeEmpty => 'Henüz not yok';
   @override
+  String get railHidePlace => 'Çubuktan gizle';
+  @override
   String get selectANote => 'Not seçin';
   @override
   String get showListTooltip => 'Listeyi göster';

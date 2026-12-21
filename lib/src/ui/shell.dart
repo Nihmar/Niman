@@ -8,6 +8,7 @@ import 'package:niman/src/annotations/annotation.dart';
 import 'package:niman/src/calendar/calendar_source.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/frame_cost.dart';
+import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/launch_requests.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
@@ -47,7 +48,6 @@ import 'package:niman/src/ui/links_progress_notice.dart';
 import 'package:niman/src/ui/mac_menu_bar.dart';
 import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/outside_files.dart';
-import 'package:niman/src/ui/pinned_tab_chip.dart';
 import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/shell_annotation_flow.dart';
 import 'package:niman/src/ui/shell_commands.dart';
@@ -81,6 +81,7 @@ import 'package:niman/src/ui/shell_ocr.dart';
 import 'package:niman/src/ui/shell_ocr_flow.dart';
 import 'package:niman/src/ui/shell_open_notes.dart';
 import 'package:niman/src/ui/shell_outside_routes.dart';
+import 'package:niman/src/ui/shell_page_chips.dart';
 import 'package:niman/src/ui/shell_palette.dart';
 import 'package:niman/src/ui/shell_personal_dictionary.dart';
 import 'package:niman/src/ui/shell_phone_chrome.dart';
@@ -361,9 +362,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   /// study — covers the notes of [pane]: the chip, not a note tab, is what
   /// it shows.
   bool _chipCovers(int pane) =>
-      (_tabs.contentTabShows && pane == _tabs.contentPaneShown) ||
-      _compare.shownIn(pane) ||
-      _reviewIn(pane);
+      _tabs.pageIn(pane) != null || _compare.shownIn(pane) || _reviewIn(pane);
 
   /// The open library's personal dictionary (issue #60).
   late final ShellPersonalDictionary _personalDictionary =
@@ -879,6 +878,11 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     openSearchNote: _opener.fromSearch,
     openNote: _opener.fromLink,
     tabBodyFor: _bodies.bodyFor,
+    pageInputs: () => (
+      _settings.editor,
+      AppLanguages.revision.value,
+      _wideLayout.columnDocked,
+    ),
     wide: () => _wide,
     exports: _flows.seams,
     context: () => context,
@@ -922,6 +926,11 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     setTreeView: _setTreeView,
     commands: () => _commands.handlers(),
     importFolder: (context) => _imports.pickFolder(context),
+    openPlace: (tab) => _wideLayout.destinationSelected(tab),
+    roomBeside: () =>
+        _workspace.value.isSplit ||
+        _wideLayout.roomForTwoPanes(each: ShellWideLayout.minBesidePane),
+    refreshLayout: _refreshEditorSettings,
     wide: () => _wide,
     context: () => context,
     update: setState,
@@ -1114,9 +1123,14 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     if (_reviewTab.run != null && pane == _reviewPaneShown)
       _study.chip(pane, selected: _reviewIn(pane)),
     if (_compare.heldIn(pane)) _compare.chip(pane),
-    if (_nav.contentTab case final content? when pane == _tabs.contentPaneShown)
-      _contentTabChip(content, pane),
+    ..._pageChips.chips(pane),
   ];
+
+  late final ShellPageChips _pageChips = ShellPageChips(
+    nav: _nav,
+    tabs: _tabs,
+    workspace: _workspace,
+  );
 
   /// The rows of note tabs, in the title bar or heading the panes (issue
   /// #100 moved them into [ShellTabRows]).
@@ -1150,22 +1164,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     features: () => _features,
     offersOcr: () => _ocr.offers,
   );
-
-  /// The pinned content tab's chip (#712), at the end of [pane]'s row: the
-  /// rectangle the note tabs wear, a click shows it again, the ✕ closes it.
-  Widget _contentTabChip(ShellTab tab, int pane) {
-    final w = _workspace.value;
-    return PinnedTabChip(
-      tabKey: Key('content-tab-${tab.name}'),
-      closeKey: Key('content-tab-close-${tab.name}'),
-      icon: destinationOf(tab).icon,
-      label: destinationOf(tab).label,
-      selected: _tabs.contentTabShows && _tab == tab,
-      focused: !w.isSplit || w.focused == pane,
-      onTap: () => _tabs.showContentTab(tab, pane),
-      onClose: _tabs.closeContentTab,
-    );
-  }
 
   /// What the tabs redraw on: the workspace, and — moved out of any build
   /// it lands in — the unsaved tracker.
@@ -1204,6 +1202,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     // stays open beside the note being edited in the other one (#975).
     if (_compare.shownIn(pane)) setState(_compare.hide);
     if (pane == _reviewPaneShown) _reviewTab.show(on: false);
+    _tabs.yieldPane(pane);
     if (_tab != ShellTab.files && !_wideLayout.keepsPlace) {
       _tabs.destinationSelected(ShellTab.files);
     }
@@ -1715,6 +1714,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       (w) => w.withDock(open: true, pane: DockPane.journal),
     ),
     openTab: () => _tabs.destinationSelected(ShellTab.journal),
+    pageOn: _tabs.pageOn,
     openTasks: _tabs.openTodo,
     showRowMenuAt: (note, position) =>
         _treeMenus.rowMenuAt(context, note, position),

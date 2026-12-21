@@ -2165,6 +2165,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get treeEmpty => 'Заўваг яшчэ няма';
   @override
+  String get railHidePlace => 'Схаваць з панэлі';
+  @override
   String get selectANote => 'Абярыце заўвагу';
   @override
   String get showListTooltip => 'Паказаць спіс';

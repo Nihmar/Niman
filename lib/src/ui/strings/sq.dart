@@ -2120,6 +2120,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get treeEmpty => "Ende s'ka shënime";
   @override
+  String get railHidePlace => 'Fshih nga shiriti';
+  @override
   String get selectANote => 'Zgjidh një shënim';
   @override
   String get showListTooltip => 'Shfaq listën';

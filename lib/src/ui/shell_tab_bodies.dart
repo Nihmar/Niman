@@ -34,6 +34,7 @@ import 'package:niman/src/ui/shell_library_menu.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/shell_navigation_state.dart';
 import 'package:niman/src/ui/shell_phone_chrome.dart';
+import 'package:niman/src/ui/shell_place_menu.dart';
 import 'package:niman/src/ui/shell_quick_note.dart';
 import 'package:niman/src/ui/shell_search_slot.dart';
 import 'package:niman/src/ui/shell_selection.dart';
@@ -98,6 +99,9 @@ final class ShellTabBodies {
     required this.setTreeView,
     required this.commands,
     required this.importFolder,
+    required this.openPlace,
+    required this.roomBeside,
+    required this.refreshLayout,
     required this.wide,
     required this.context,
     required this.update,
@@ -228,6 +232,15 @@ final class ShellTabBodies {
   /// Picks a folder from outside the library and imports it.
   final Future<void> Function(BuildContext context) importFolder;
 
+  /// What a tap on a place's rail item does.
+  final void Function(ShellTab tab) openPlace;
+
+  /// Whether the window has room for a place beside the notes.
+  final bool Function() roomBeside;
+
+  /// Reads the navigation layout again and places it.
+  final Future<void> Function() refreshLayout;
+
   /// Whether the shell is the wide one.
   final bool Function() wide;
 
@@ -302,6 +315,7 @@ final class ShellTabBodies {
       ShellTab.home => HomeScreen(
         host: _homeHost(controller),
         tab: nav.tabListenable,
+        isShown: () => tabs.pageOn(ShellTab.home),
       ),
       // A wide window has the Journal's day page, beside its column.
       ShellTab.journal when wide() => journalUi().page(context()),
@@ -527,7 +541,19 @@ final class ShellTabBodies {
     importFolder: importFolder,
     newItem: treeMenus.newItemInFiles,
     openTrash: (session) => unawaited(openTrash(context(), session)),
+    placeMenu: placeMenu.open,
     context: context,
+    mounted: mounted,
+  );
+
+  /// The menu of a place on the rail.
+  late final ShellPlaceMenu placeMenu = ShellPlaceMenu(
+    controller: controller,
+    nav: nav,
+    tabs: tabs,
+    openPlace: openPlace,
+    room: roomBeside,
+    refresh: refreshLayout,
     mounted: mounted,
   );
 

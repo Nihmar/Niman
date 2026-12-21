@@ -389,6 +389,12 @@ final class ShellWideLayout {
     }
   }
 
+  /// Whether the page beside the notes is what the focused pane shows.
+  bool get _besideFocused =>
+      nav.beside != null &&
+      workspace.value.focused == ShellNavigationState.besidePane &&
+      tabs.pageIn(ShellNavigationState.besidePane) != null;
+
   /// Whether the tree lies open over the panes: Back closes it first.
   bool get _treeOverShown => treeShape == TreeShape.over && selection.treeOver;
 
@@ -397,12 +403,9 @@ final class ShellWideLayout {
   /// the deck where it has not, as the compare tab opens.
   void placeReview() {
     final w = workspace.value;
-    final docked = _rightColumn;
-    final panes =
-        MediaQuery.sizeOf(context()).width - tabsStart - docked - Island.gap;
     if (w.isSplit) {
       reviewTab.pane = 1 - w.focused;
-    } else if (panes >= 2 * RightDock.minPanesWidth) {
+    } else if (roomForTwoPanes()) {
       // Placed first: the split that follows is no note shown over it.
       reviewTab.pane = 1;
       workspace.controller.update(
@@ -412,6 +415,21 @@ final class ShellWideLayout {
       reviewTab.pane = w.focused;
     }
   }
+
+  /// Whether the window has the room to split into two panes, each [each]
+  /// wide beside the tree and the dock: a study beside its deck wants the
+  /// dock's own minimum, a place opened beside the notes less.
+  bool roomForTwoPanes({double each = RightDock.minPanesWidth}) {
+    final panes =
+        MediaQuery.sizeOf(context()).width -
+        tabsStart -
+        _rightColumn -
+        Island.gap;
+    return panes >= 2 * each;
+  }
+
+  /// The least a pane of a place beside the notes is wide.
+  static const double minBesidePane = 300;
 
   /// The draggable tree/detail divider (T-PP-21). Moves apply live; the
   /// lift persists the width to the library.
@@ -457,6 +475,7 @@ final class ShellWideLayout {
       wide() &&
       (dock.overlayShown ||
           _treeOverShown ||
+          _besideFocused ||
           nav.journalEntryOpen ||
           tabs.contentTabShows ||
           sidebarShowsView ||
@@ -482,6 +501,9 @@ final class ShellWideLayout {
     } else if (compare.shows) {
       // The compare page covers the note: it goes before the note (#906).
       compare.close();
+    } else if (_besideFocused) {
+      // The page beside the notes, with the focus: it goes before any note.
+      tabs.closeBeside();
     } else if (nav.journalEntryOpen) {
       // An entry opened in the Journal: back to its day.
       nav.showJournalPage();

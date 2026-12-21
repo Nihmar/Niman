@@ -2167,6 +2167,8 @@ final class BosnianStrings extends Strings {
   @override
   String get treeEmpty => 'Još nema bilješki';
   @override
+  String get railHidePlace => 'Sakrij iz trake';
+  @override
   String get selectANote => 'Odaberi bilješku';
   @override
   String get showListTooltip => 'Prikaži popis';

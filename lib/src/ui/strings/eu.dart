@@ -2133,6 +2133,8 @@ final class BasqueStrings extends Strings {
   @override
   String get treeEmpty => 'Oraindik ez dago oharrik';
   @override
+  String get railHidePlace => 'Ezkutatu barratik';
+  @override
   String get selectANote => 'Hautatu ohar bat';
   @override
   String get showListTooltip => 'Erakutsi zerrenda';
