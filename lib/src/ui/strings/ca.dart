@@ -6681,6 +6681,8 @@ final class CatalanStrings extends Strings {
   @override
   String get shelfCatalogs => 'Catàlegs';
   @override
+  String get shelfYourLibrary => 'la teva biblioteca';
+  @override
   String get featureOffCatalogs =>
       'Sense catàlegs: només els llibres de la mateixa biblioteca.';
   @override

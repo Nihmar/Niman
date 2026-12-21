@@ -18,6 +18,7 @@ final class ColumnRow extends StatelessWidget {
     required this.selected,
     required this.onPressed,
     this.trailing,
+    this.inset = 0,
     super.key,
   });
 
@@ -51,6 +52,9 @@ final class ColumnRow extends StatelessWidget {
   /// What stands at the row's end, over the count's place: a menu.
   final Widget? trailing;
 
+  /// How far the row's icon is moved in, under a heading that owns it.
+  final double inset;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -77,7 +81,7 @@ final class ColumnRow extends StatelessWidget {
               height: height,
               child: Row(
                 children: [
-                  const SizedBox(width: 10),
+                  SizedBox(width: 10 + inset),
                   Icon(
                     icon,
                     size: 18,

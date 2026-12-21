@@ -6543,6 +6543,8 @@ final class DanishStrings extends Strings {
   @override
   String get shelfCatalogs => 'Kataloger';
   @override
+  String get shelfYourLibrary => 'dit bibliotek';
+  @override
   String get featureOffCatalogs =>
       'Ingen kataloger: kun bibliotekets egne bøger.';
   @override

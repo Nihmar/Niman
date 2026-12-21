@@ -5905,6 +5905,8 @@ final class ChineseStrings extends Strings {
   @override
   String get shelfCatalogs => '目录';
   @override
+  String get shelfYourLibrary => '你的资料库';
+  @override
   String get featureOffCatalogs => '没有目录:只有资料库自己的书。';
   @override
   String get shelfAddCatalog => '添加目录';

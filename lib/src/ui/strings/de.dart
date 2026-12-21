@@ -6724,6 +6724,8 @@ final class GermanStrings extends Strings {
   @override
   String get shelfCatalogs => 'Kataloge';
   @override
+  String get shelfYourLibrary => 'deine Bibliothek';
+  @override
   String get featureOffCatalogs =>
       'Keine Kataloge: nur die Bücher der Bibliothek selbst.';
   @override

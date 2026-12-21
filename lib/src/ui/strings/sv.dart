@@ -6621,6 +6621,8 @@ final class SwedishStrings extends Strings {
   @override
   String get shelfCatalogs => 'Kataloger';
   @override
+  String get shelfYourLibrary => 'ditt bibliotek';
+  @override
   String get featureOffCatalogs =>
       'Inga kataloger: bara bibliotekets egna böcker.';
   @override

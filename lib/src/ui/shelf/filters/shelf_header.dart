@@ -27,6 +27,8 @@ final class ShelfHeader extends StatefulWidget {
   /// catalogs are on; [onCatalogs] opens them and is set where the column
   /// is not there to do so. [columnBeside] says the column stands beside the
   /// page. [authors] and [series] find the names the pickers list.
+  /// [libraryName] heads the read states of a phone's header, where the
+  /// catalogs are on; empty, it has none.
   const new({
     required this.title,
     required this.filter,
@@ -38,6 +40,7 @@ final class ShelfHeader extends StatefulWidget {
     required this.catalogsOn,
     required this.authors,
     required this.series,
+    this.libraryName = '',
     this.columnBeside = false,
     this.onCatalogs,
     this.back,
@@ -47,6 +50,9 @@ final class ShelfHeader extends StatefulWidget {
 
   /// What the page shows, as the column names it.
   final String title;
+
+  /// The library's name.
+  final String libraryName;
 
   /// Whether the column stands beside the page, offering the read states and
   /// the catalogs.
@@ -176,6 +182,7 @@ final class _ShelfHeaderState extends State<ShelfHeader> {
       },
       child: ShelfCompactHeader(
         controls: controls,
+        libraryName: widget.libraryName,
         onCatalogs: widget.onCatalogs,
         onBack: widget.onBack,
         searching: _searching,

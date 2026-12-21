@@ -6710,6 +6710,8 @@ final class RomanianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Cataloage';
   @override
+  String get shelfYourLibrary => 'biblioteca ta';
+  @override
   String get featureOffCatalogs =>
       'Fără cataloage: doar cărțile bibliotecii înseși.';
   @override

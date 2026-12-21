@@ -6502,6 +6502,8 @@ final class HindiStrings extends Strings {
   @override
   String get shelfCatalogs => 'कैटलॉग';
   @override
+  String get shelfYourLibrary => 'आपकी लाइब्रेरी';
+  @override
   String get featureOffCatalogs =>
       'कैटलॉग नहीं: केवल लाइब्रेरी की अपनी किताबें।';
   @override

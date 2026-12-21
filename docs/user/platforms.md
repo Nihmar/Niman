@@ -886,13 +886,15 @@ and the Search sidebar's tag tree is the two-level list there
 A flashcard review opens as a tab of its own beside its deck on a wide
 window and full screen on a phone ([flashcards](flashcards.md#studying)).
 [Books](shelf.md) is a page in the pane, with its own column in the left
-island in place of the tree: the read states (**All**, **Reading**,
+island in place of the tree: a heading with the library's name, and under it
+the read states (**All**, **Reading**,
 **Unread**, **Read**, each with how many books), then **Catalogs**, each
 catalog and **Add catalog**. A row shows exactly that and nothing else. While
 the column stands beside the page the page's header leaves out what the column
 offers; with the column hidden, or lying over the page on a tablet, the header
 has the read-state chips and a **Catalogs** button again. A phone has no
-column: its page has the **Catalogs** button, and the filters that do not fit
+column: its page has the library's heading over the read-state chips, the
+**Catalogs** button, and the filters that do not fit
 open from a **Filters** button. On a tablet held upright the page is the same
 and the column lies over it. A book's page stands in the pane, and is pushed
 over the app on a phone and on a tablet held upright. It is the same on every

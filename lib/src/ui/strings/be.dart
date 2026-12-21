@@ -6691,6 +6691,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Каталогі';
   @override
+  String get shelfYourLibrary => 'ваша бібліятэка';
+  @override
   String get featureOffCatalogs =>
       'Без каталогаў: толькі ўласныя кнігі бібліятэкі.';
   @override

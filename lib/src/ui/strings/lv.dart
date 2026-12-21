@@ -6569,6 +6569,8 @@ final class LatvianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Katalogi';
   @override
+  String get shelfYourLibrary => 'jūsu bibliotēka';
+  @override
   String get featureOffCatalogs =>
       'Bez katalogiem: tikai pašas bibliotēkas grāmatas.';
   @override

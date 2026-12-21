@@ -6682,6 +6682,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Katalogai';
   @override
+  String get shelfYourLibrary => 'jūsų biblioteka';
+  @override
   String get featureOffCatalogs =>
       'Be katalogų: tik pačios bibliotekos knygos.';
   @override

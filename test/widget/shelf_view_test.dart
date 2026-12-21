@@ -279,6 +279,47 @@ void main() {
       expect(tester.getSize(row('Home')).height, 34);
     }, variant: _windows);
 
+    testWidgets('the read states stand under a heading with the library', (
+      tester,
+    ) async {
+      await boot(tester);
+      final name = p.basename(fx.dir.path);
+      final heading = find.byKey(const Key('shelf-library-heading'));
+      expect(
+        find.descendant(of: heading, matching: find.text(name)),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: heading,
+          matching: find.text(AppStrings.shelfYourLibrary),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: heading,
+          matching: find.byIcon(Icons.folder_outlined),
+        ),
+        findsOneWidget,
+      );
+      // The heading comes first, the views under it, the catalogs after.
+      final top = tester.getTopLeft(heading).dy;
+      final all = tester.getTopLeft(find.byKey(const Key('shelf-column-all')));
+      expect(top, lessThan(all.dy));
+      expect(
+        tester.getTopLeft(find.text(AppStrings.shelfCatalogs)).dy,
+        greaterThan(
+          tester.getBottomLeft(find.byKey(const Key('shelf-column-read'))).dy,
+        ),
+      );
+      // A view's icon stands further in than the heading's.
+      expect(
+        tester.getTopLeft(find.byIcon(Icons.collections_bookmark_outlined)).dx,
+        greaterThan(tester.getTopLeft(find.byIcon(Icons.folder_outlined)).dx),
+      );
+    });
+
     testWidgets('a read state row shows exactly that state and nothing else', (
       tester,
     ) async {
@@ -493,6 +534,29 @@ void main() {
               ? find.byTooltip(AppStrings.shelfCatalogs)
               : find.text(AppStrings.shelfCatalogs),
           findsOneWidget,
+        );
+      });
+    }
+
+    for (final (name, size) in [('phone', _phone), ('tablet', _portrait)]) {
+      testWidgets('the $name has the same heading over the state chips', (
+        tester,
+      ) async {
+        await boot(tester, size: size);
+        final heading = find.byKey(const Key('shelf-library-heading'));
+        expect(
+          find.descendant(
+            of: heading,
+            matching: find.text(p.basename(fx.dir.path)),
+          ),
+          findsOneWidget,
+        );
+        expect(find.text(AppStrings.shelfYourLibrary), findsOneWidget);
+        expect(
+          tester.getTopLeft(heading).dy,
+          lessThan(
+            tester.getTopLeft(find.byKey(const Key('shelf-state-all'))).dy,
+          ),
         );
       });
     }
@@ -740,6 +804,7 @@ void main() {
       expect(find.text(AppStrings.shelfCatalogs), findsNothing);
       expect(row('Home'), findsNothing);
       expect(find.byKey(const Key('shelf-add-catalog')), findsNothing);
+      expect(find.byKey(const Key('shelf-library-heading')), findsNothing);
 
       fx.session.features.value = const Features();
       await tester.pumpAndSettle();

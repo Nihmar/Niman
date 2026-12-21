@@ -6635,6 +6635,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Каталози';
   @override
+  String get shelfYourLibrary => 'вашата библиотека';
+  @override
   String get featureOffCatalogs =>
       'Без каталози: само книгите на самата библиотека.';
   @override

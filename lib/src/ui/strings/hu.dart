@@ -6599,6 +6599,8 @@ final class HungarianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Katalógusok';
   @override
+  String get shelfYourLibrary => 'a könyvtárad';
+  @override
   String get featureOffCatalogs =>
       'Nincs katalógus: csak a könyvtár saját könyvei.';
   @override

@@ -6788,6 +6788,8 @@ final class GreekStrings extends Strings {
   @override
   String get shelfCatalogs => 'Κατάλογοι';
   @override
+  String get shelfYourLibrary => 'η βιβλιοθήκη σας';
+  @override
   String get featureOffCatalogs =>
       'Χωρίς καταλόγους: μόνο τα βιβλία της ίδιας της βιβλιοθήκης.';
   @override

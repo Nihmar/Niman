@@ -6778,6 +6778,8 @@ final class FrenchStrings extends Strings {
   @override
   String get shelfCatalogs => 'Catalogues';
   @override
+  String get shelfYourLibrary => 'votre bibliothèque';
+  @override
   String get featureOffCatalogs =>
       'Pas de catalogues : seulement les livres de la bibliothèque elle-même.';
   @override

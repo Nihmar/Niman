@@ -6625,6 +6625,8 @@ final class GalicianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Catálogos';
   @override
+  String get shelfYourLibrary => 'a túa biblioteca';
+  @override
   String get featureOffCatalogs =>
       'Sen catálogos: só os libros da propia biblioteca.';
   @override

@@ -6652,6 +6652,8 @@ final class ItalianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Cataloghi';
   @override
+  String get shelfYourLibrary => 'la tua libreria';
+  @override
   String get featureOffCatalogs =>
       'Nessun catalogo: solo i libri della libreria stessa.';
   @override

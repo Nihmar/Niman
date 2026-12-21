@@ -21,9 +21,12 @@ It follows the **PDF, EPUB and comic readers** switch of
 ## The shape of it
 
 - **On a computer, and on a tablet**, Books is a page in the pane, with its own
-  column in the left island in place of the tree: **All**, **Reading**,
-  **Unread** and **Read**, each with how many books it holds, and under
-  **Catalogs** each catalog of the library with **Add catalog**. A row shows
+  column in the left island in place of the tree: a heading with a folder
+  icon, the library's name and *your library* at its right, and under it
+  **All**, **Reading**, **Unread** and **Read**, each with how many books it
+  holds; then, under **Catalogs**, each catalog of the library with **Add
+  catalog**. The library's own books are a collection of their own, next to
+  the catalogs. With the catalogs off the heading is not there. A row shows
   exactly that — a read state clears the search and the other filters — and
   the page's title names the read state. The selected row is the one the page shows; when
   the filters in the page's header make another mix, no row is selected, and
@@ -35,8 +38,8 @@ It follows the **PDF, EPUB and comic readers** switch of
   catalogs (with **Add catalog**); a catalog opens on a page of its own.
 - **On a phone**, there is no column: the library's page opens with a back
   arrow (from More, unless Books is in the bar), with the same **Catalogs**
-  button in its title row, and the filters that do not
-  fit open from **Filters**. It is the same on a tablet held upright, where
+  button in its title row, the library's heading over the read-state chips,
+  and the filters that do not fit open from **Filters**. It is the same on a tablet held upright, where
   the column is there to lay over the page.
 
 ### In the library

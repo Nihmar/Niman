@@ -6649,6 +6649,8 @@ final class BosnianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Katalozi';
   @override
+  String get shelfYourLibrary => 'vaša biblioteka';
+  @override
   String get featureOffCatalogs => 'Bez kataloga: samo knjige same biblioteke.';
   @override
   String get shelfAddCatalog => 'Dodaj katalog';

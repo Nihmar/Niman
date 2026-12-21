@@ -6593,6 +6593,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get shelfCatalogs => 'Bókaskrár';
   @override
+  String get shelfYourLibrary => 'safnið þitt';
+  @override
   String get featureOffCatalogs =>
       'Engar bókaskrár: aðeins bækur safnsins sjálfs.';
   @override

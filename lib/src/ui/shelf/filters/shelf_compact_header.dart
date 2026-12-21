@@ -6,6 +6,7 @@ import 'package:niman/src/ui/shelf/filters/shelf_filters_button.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_filters_sheet.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_sort_menu.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_state_chips.dart';
+import 'package:niman/src/ui/shelf/shelf_library_heading.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The Shelf's header where it has no column (#1523): on a phone the title
@@ -18,6 +19,7 @@ final class ShelfCompactHeader extends StatelessWidget {
   /// of the phone's has its way back, [onBack], before the title.
   const new({
     required this.controls,
+    required this.libraryName,
     required this.onCatalogs,
     required this.onBack,
     required this.searching,
@@ -28,6 +30,10 @@ final class ShelfCompactHeader extends StatelessWidget {
 
   /// What the header shows and changes.
   final ShelfControls controls;
+
+  /// The library's name, over the state chips while the catalogs are on;
+  /// empty for none.
+  final String libraryName;
 
   /// Opens the catalogs.
   final VoidCallback? onCatalogs;
@@ -88,6 +94,11 @@ final class ShelfCompactHeader extends StatelessWidget {
             if (!tablet) filters,
           ],
         ),
+        if (controls.catalogsOn && libraryName.isNotEmpty)
+          ShelfLibraryHeading(
+            name: libraryName,
+            padding: const EdgeInsets.fromLTRB(4, 4, 4, 2),
+          ),
         if (tablet)
           Row(
             children: [

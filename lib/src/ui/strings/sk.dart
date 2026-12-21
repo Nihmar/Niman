@@ -6634,6 +6634,8 @@ final class SlovakStrings extends Strings {
   @override
   String get shelfCatalogs => 'Katalógy';
   @override
+  String get shelfYourLibrary => 'vaša knižnica';
+  @override
   String get featureOffCatalogs =>
       'Bez katalógov: len knihy samotnej knižnice.';
   @override

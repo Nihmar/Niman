@@ -3196,6 +3196,7 @@ final class AppStrings {
       number.replaceAll('.', _s.decimalSeparator);
 
   static String get shelfCatalogs => _s.shelfCatalogs;
+  static String get shelfYourLibrary => _s.shelfYourLibrary;
   static String get featureOffCatalogs => _s.featureOffCatalogs;
   static String get shelfAddCatalog => _s.shelfAddCatalog;
   static String get shelfNoCatalogs => _s.shelfNoCatalogs;

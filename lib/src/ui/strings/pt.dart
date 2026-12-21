@@ -6625,6 +6625,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get shelfCatalogs => 'Catálogos';
   @override
+  String get shelfYourLibrary => 'a sua biblioteca';
+  @override
   String get featureOffCatalogs =>
       'Sem catálogos: apenas os livros da própria biblioteca.';
   @override

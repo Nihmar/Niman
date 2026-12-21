@@ -6512,6 +6512,8 @@ final class EstonianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Kataloogid';
   @override
+  String get shelfYourLibrary => 'sinu raamatukogu';
+  @override
   String get featureOffCatalogs =>
       'Katalooge pole: ainult raamatukogu enda raamatud.';
   @override

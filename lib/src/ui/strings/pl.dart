@@ -6721,6 +6721,8 @@ final class PolishStrings extends Strings {
   @override
   String get shelfCatalogs => 'Katalogi';
   @override
+  String get shelfYourLibrary => 'twoja biblioteka';
+  @override
   String get featureOffCatalogs =>
       'Bez katalogów: tylko książki samej biblioteki.';
   @override

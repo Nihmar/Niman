@@ -6673,6 +6673,8 @@ final class DutchStrings extends Strings {
   @override
   String get shelfCatalogs => 'Catalogi';
   @override
+  String get shelfYourLibrary => 'jouw bibliotheek';
+  @override
   String get featureOffCatalogs =>
       'Geen catalogi: alleen de eigen boeken van de bibliotheek.';
   @override

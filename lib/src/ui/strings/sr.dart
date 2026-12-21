@@ -6644,6 +6644,8 @@ final class SerbianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Каталози';
   @override
+  String get shelfYourLibrary => 'ваша библиотека';
+  @override
   String get featureOffCatalogs => 'Без каталога: само књиге саме библиотеке.';
   @override
   String get shelfAddCatalog => 'Додај каталог';

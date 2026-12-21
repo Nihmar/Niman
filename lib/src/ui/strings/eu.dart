@@ -6662,6 +6662,8 @@ final class BasqueStrings extends Strings {
   @override
   String get shelfCatalogs => 'Katalogoak';
   @override
+  String get shelfYourLibrary => 'zure liburutegia';
+  @override
   String get featureOffCatalogs =>
       'Katalogorik ez: liburutegiaren beraren liburuak bakarrik.';
   @override

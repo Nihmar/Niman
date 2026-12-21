@@ -6509,6 +6509,8 @@ final class TurkishStrings extends Strings {
   @override
   String get shelfCatalogs => 'Kataloglar';
   @override
+  String get shelfYourLibrary => 'kitaplığınız';
+  @override
   String get featureOffCatalogs =>
       'Katalog yok: yalnızca kitaplığın kendi kitapları.';
   @override

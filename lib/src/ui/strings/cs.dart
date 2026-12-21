@@ -6599,6 +6599,8 @@ final class CzechStrings extends Strings {
   @override
   String get shelfCatalogs => 'Katalogy';
   @override
+  String get shelfYourLibrary => 'vaše knihovna';
+  @override
   String get featureOffCatalogs => 'Bez katalogů: jen knihy samotné knihovny.';
   @override
   String get shelfAddCatalog => 'Přidat katalog';

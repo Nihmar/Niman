@@ -6622,6 +6622,8 @@ final class FinnishStrings extends Strings {
   @override
   String get shelfCatalogs => 'Luettelot';
   @override
+  String get shelfYourLibrary => 'kirjastosi';
+  @override
   String get featureOffCatalogs =>
       'Ei luetteloita: vain kirjaston omat kirjat.';
   @override

@@ -1,7 +1,8 @@
-/// The Books place's left column: the read states of the library's books,
-/// each with how many it holds, then the catalogs and **Add catalog**. A row
-/// sets what the page beside it shows; the selected one is the row the page
-/// shows exactly, and none is when the header's chips make another mix.
+/// The Books place's left column: the library's own books under a heading
+/// that names the library, their read states each with how many it holds,
+/// then the catalogs under theirs and **Add catalog**. A row sets what the
+/// page beside it shows; the selected one is the row the page shows exactly,
+/// and none is when the header's chips make another mix.
 ///
 /// The four states stand before the books are counted, their counts' places
 /// reserved; the counts arrive under them without moving a row.
@@ -16,6 +17,7 @@ import 'package:niman/src/ui/column_row.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/shelf/catalog_menu_button.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_filter_labels.dart';
+import 'package:niman/src/ui/shelf/shelf_library_heading.dart';
 import 'package:niman/src/ui/shelf/shelf_place.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -66,10 +68,13 @@ final class ShelfColumn extends StatelessWidget {
     final counts = place.grid.counts;
     final catalogs = place.catalogs;
     final open = place.openCatalog;
+    // With no catalogs there is one collection and nothing to tell apart.
+    final inset = catalogs.enabled ? 14.0 : 0.0;
     return ListView(
       key: const Key('shelf-column'),
       padding: const EdgeInsets.symmetric(vertical: 6),
       children: [
+        if (catalogs.enabled) ShelfLibraryHeading(name: place.libraryName),
         for (final state in <ShelfReadState?>[null, ...ShelfReadState.values])
           ColumnRow(
             key: Key('shelf-column-${state?.name ?? 'all'}'),
@@ -79,6 +84,7 @@ final class ShelfColumn extends StatelessWidget {
                 : ShelfLabels.state(state),
             count: state == null ? counts.all : counts.states[state],
             height: height,
+            inset: inset,
             selected: place.showsState(state),
             onPressed: () => _show(() => place.showState(state)),
           ),

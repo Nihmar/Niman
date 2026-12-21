@@ -6037,6 +6037,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get shelfCatalogs => 'カタログ';
   @override
+  String get shelfYourLibrary => 'あなたのライブラリ';
+  @override
   String get featureOffCatalogs => 'カタログなし: ライブラリ自身の本だけです。';
   @override
   String get shelfAddCatalog => 'カタログを追加';

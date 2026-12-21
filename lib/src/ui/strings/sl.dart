@@ -6638,6 +6638,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Katalogi';
   @override
+  String get shelfYourLibrary => 'vaša knjižnica';
+  @override
   String get featureOffCatalogs =>
       'Brez katalogov: samo knjige same knjižnice.';
   @override

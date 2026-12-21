@@ -6503,6 +6503,8 @@ final class EnglishStrings extends Strings {
   @override
   String get shelfCatalogs => 'Catalogs';
   @override
+  String get shelfYourLibrary => 'your library';
+  @override
   String get featureOffCatalogs => "No catalogs: only the library's own books.";
   @override
   String get shelfAddCatalog => 'Add catalog';

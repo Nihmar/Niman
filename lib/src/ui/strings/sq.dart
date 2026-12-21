@@ -6629,6 +6629,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Katalogët';
   @override
+  String get shelfYourLibrary => 'biblioteka juaj';
+  @override
   String get featureOffCatalogs =>
       'Pa katalogë: vetëm librat e vetë bibliotekës.';
   @override

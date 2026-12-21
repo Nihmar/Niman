@@ -6684,6 +6684,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Каталоги';
   @override
+  String get shelfYourLibrary => 'ваша бібліотека';
+  @override
   String get featureOffCatalogs =>
       'Без каталогів: тільки власні книги бібліотеки.';
   @override

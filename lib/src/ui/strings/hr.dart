@@ -6664,6 +6664,8 @@ final class CroatianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Katalozi';
   @override
+  String get shelfYourLibrary => 'vaša knjižnica';
+  @override
   String get featureOffCatalogs => 'Bez kataloga: samo knjige same knjižnice.';
   @override
   String get shelfAddCatalog => 'Dodaj katalog';

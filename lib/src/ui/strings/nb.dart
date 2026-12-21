@@ -6560,6 +6560,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get shelfCatalogs => 'Kataloger';
   @override
+  String get shelfYourLibrary => 'ditt bibliotek';
+  @override
   String get featureOffCatalogs =>
       'Ingen kataloger: bare bibliotekets egne bøker.';
   @override
