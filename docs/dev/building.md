@@ -130,13 +130,14 @@ The fifth, `ios`, builds the iOS beta app for a device, unsigned, and runs
 `scripts/ios-sim-test.sh`.
 
 The whole suite runs on a Mac in `mac-suite`
-(`.github/workflows/mac-suite.yml`): every night `main` has commits its last
-green night did not see, before a release is published, and by hand
-(`gh workflow run mac-suite.yml`). On a pull request it took 90 minutes of
-the 100 the checks did, and in 150 runs (November–December 2026) failed there
-alone three times, each on one test that lost a race, none on how a Mac
-works; one of the races was the app's (#1526). What only a Mac would show in
-the rest of the suite is therefore seen the night after a merge.
+(`.github/workflows/mac-suite.yml`), in three parts at once on every pull
+request and by hand (`gh workflow run mac-suite.yml`). It runs beside
+`check.yml`'s Mac job, which runs the tests a Mac can answer differently
+(with the live OCR case against the engine it builds), builds the beta app
+and runs the integration files; the three shards run the whole of
+`flutter test` there too, so a Mac answers for the entire suite before a
+merge. A release tag does not call it: a release waits on the platform builds
+and publishes what the pull requests passed.
 
 ## The Apple builds (macOS and iOS)
 

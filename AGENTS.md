@@ -59,13 +59,15 @@ Pending work is tracked in [GitHub Issues](https://github.com/Nihmar/Niman/issue
     plus `./scripts/niman.sh integration` for `integration_test/`
   - Windows: `scripts\niman.bat check` (logs: `%TEMP%\niman\`),
     plus `scripts\niman.bat integration` for the headless files there
-- **The whole suite runs on a Mac every night and before a release**
-  (`.github/workflows/mac-suite.yml`), not on a PR: there it took 90 minutes
-  and found nothing of the Mac's own. A PR's Mac runs the files that name
-  macOS or Apple, or read `Platform.operatingSystem`, and the ones with a line
-  `// On a Mac: <why>` before the imports. Give that line to a test of real
-  file system, watcher or native-library behaviour. A red night is looked at
-  like a red `main`.
+- **The whole suite also runs on a Mac, in three parts at once, on every PR**
+  (`.github/workflows/mac-suite.yml`), not on a release tag: a release waits
+  on the platform builds and publishes what the PRs passed. A PR's Mac job in
+  `check.yml` runs the files that name macOS or Apple, or read
+  `Platform.operatingSystem`, and the ones with a line `// On a Mac: <why>`
+  before the imports, with the live OCR case against the engine it builds,
+  and builds and runs the integration files; the three shards run the whole
+  of `flutter test`. Give that line to a test of real file system, watcher or
+  native-library behaviour.
 - A second workflow (`.github/workflows/site.yml`) builds the documentation
   site on every PR, with the deploy's own Jekyll steps and read-only (issue
   #470): a change to `_config.yml`, `_layouts/`, `_includes/`, `assets/css/` or

@@ -25,13 +25,13 @@ release that points at it.
 2. Tag: `git tag vX.Y.Z`.
 3. Push: `git push origin vX.Y.Z`.
 
-The workflow builds all platforms, runs the whole suite on a Mac
-(`mac-suite.yml`: pull requests run only part of it there) and, when all of
-it is green, publishes artifacts on the tag's
-GitHub Release page. A failure that is not the code's — a runner that never
-came, a test that timed out — needs no new tag: *Re-run failed jobs* on the
-run. To re-run from a fix: delete the tag locally and remotely,
-fix, tag again.
+The workflow builds all platforms on the tag and, when all of them are
+built, publishes artifacts on the tag's GitHub Release page. The whole suite
+on a Mac runs on pull requests (`.github/workflows/mac-suite.yml`), not on
+the release tag, so a release waits only on the platform builds. A failure
+that is not the code's — a runner that never came, a build that timed out —
+needs no new tag: *Re-run failed jobs* on the run. To re-run from a fix:
+delete the tag locally and remotely, fix, tag again.
 
 ### The release title
 

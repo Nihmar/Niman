@@ -8,9 +8,10 @@ name: check
 # hand-seeded library and skips without it (issue #363).
 #
 # The whole suite runs here on Linux, cut in parts that run at the same time.
-# A Mac runs only the tests it can answer differently: the suite took it 90
-# minutes of a pull request's 100, and runs there every night and before a
-# release instead (mac-suite.yml).
+# A Mac runs the tests it can answer differently in its macOS job here (with
+# the live OCR case against the engine it builds), a beta build and the
+# integration files; the whole suite runs on the Mac too, in three parts at
+# once (mac-suite.yml), on every pull request.
 on:
   pull_request:
   push:

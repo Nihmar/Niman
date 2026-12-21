@@ -1,54 +1,32 @@
 name: mac-suite
 
-# The whole suite on a Mac: every night there is something new on main,
-# before a release (release.yml calls it), and by hand. A pull request runs
-# there only the tests a Mac can answer differently (check.yml).
+# The whole suite on a Mac, in three parts at once: on every pull request,
+# and by hand. check.yml's Mac job runs the tests a Mac can answer differently
+# (with the live OCR case against the engine it builds), builds the app and
+# runs the integration files; this runs the rest of the suite too, so a Mac
+# answers for all of it before a merge. A release tag does not run it: a
+# release publishes what the pull requests passed.
 on:
-  schedule:
-    - cron: '17 1 * * *'
-  workflow_call:
+  pull_request:
   workflow_dispatch:
+
+# A push to a pull request cancels the run of the commit it replaces, as in
+# check.yml, so two full suites do not hold three Macs each.
+concurrency:
+  group: mac-suite-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 
 env:
   FLUTTER_VERSION: '3.47.2'
 
 jobs:
-  # A night after a day without commits has nothing to say. The last green
-  # night is asked for, not the last one: a red one runs again.
-  changed:
-    name: Anything new since the last green night
-    runs-on: ubuntu-latest
-    permissions:
-      actions: read
-    outputs:
-      run: ${{ steps.compare.outputs.run }}
-    steps:
-      - id: compare
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          last=
-          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
-            last="$(gh run list --workflow mac-suite.yml --branch main \
-              --status success --limit 1 --json headSha --jq '.[].headSha')"
-          fi
-          echo "last green: ${last:-not asked}, now: $GITHUB_SHA"
-          if [ "$last" = "$GITHUB_SHA" ]; then
-            echo "run=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          fi
-
   suite:
     name: macOS tests (${{ matrix.part }} of 3)
-    needs: changed
-    if: needs.changed.outputs.run == 'true'
     runs-on: macos-26
     strategy:
       fail-fast: false
-      # Five Macs at once is what the repository gets: three leave two for
-      # the pull requests.
+      # Five Macs at once is what the repository gets: three shards leave the
+      # two Macs of check.yml's macos and ios jobs inside that budget.
       matrix:
         part: [1, 2, 3]
     permissions:

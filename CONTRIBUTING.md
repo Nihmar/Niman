@@ -107,8 +107,8 @@ formatting gate, analyze and the integration files, the WebDAV flow included;
 the unit, widget and perf suites, in four parts; the Android module's Kotlin
 unit tests and API-level lint; the tests a Mac can answer differently, a beta
 build and the integration files on a Mac; and an iOS beta build with the
-integration files in a simulator. The whole suite runs on a Mac every night and
-before a release (`.github/workflows/mac-suite.yml`).
+integration files in a simulator. The whole suite also runs on a Mac, in three
+parts at once, on every pull request (`.github/workflows/mac-suite.yml`).
 
 ## How a change is proposed
 
