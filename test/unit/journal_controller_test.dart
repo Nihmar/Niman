@@ -2,6 +2,7 @@
 // entry and the latest entries' first words — read when the journal is on
 // screen, and again when the library changes.
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -137,6 +138,54 @@ void main() {
     gate.complete(days);
     await pumpEventQueue();
     expect(told, 0);
+  });
+
+  test(
+    'a reading overtaken by a later one is dropped, whenever it ends',
+    () async {
+      final answers = <Completer<List<DateTime>?>>[];
+      final slow = JournalController(
+        entryDays: () {
+          final answer = Completer<List<DateTime>?>();
+          answers.add(answer);
+          return answer.future;
+        },
+        readEntry: (day) async => '',
+        today: today,
+      );
+      addTearDown(slow.dispose);
+      slow.refresh();
+      slow.revision = 1;
+      expect(answers, hasLength(2));
+
+      final newer = [DateTime(2026, 5, 9), today];
+      answers[1].complete(newer);
+      await pumpEventQueue();
+      answers[0].complete([DateTime(2026, 5)]);
+      await pumpEventQueue();
+      expect(slow.days, newer);
+      expect(slow.version, 1);
+    },
+  );
+
+  test('a reading that fails leaves the days as they were, loaded', () async {
+    var fail = false;
+    final failing = JournalController(
+      entryDays: () async {
+        if (fail) throw const FileSystemException('gone');
+        return days;
+      },
+      readEntry: (day) async => '',
+      today: today,
+    );
+    addTearDown(failing.dispose);
+    failing.refresh();
+    await pumpEventQueue();
+    fail = true;
+    failing.revision = 1;
+    await pumpEventQueue();
+    expect(failing.loaded, isTrue);
+    expect(failing.days, days);
   });
 
   test('a library with none open is read as no entries', () async {

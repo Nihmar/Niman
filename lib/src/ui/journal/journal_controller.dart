@@ -9,6 +9,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/journal/journal_summary.dart';
 
 /// The journal's state, apart from how it is drawn.
@@ -56,6 +57,7 @@ final class JournalController extends ChangeNotifier {
   bool _stale = false;
   bool _disposed = false;
   int _version = 0;
+  int _reading = 0;
 
   /// The journal's day now. The owner sets it as it builds: it is an input,
   /// and moves nothing by itself.
@@ -148,18 +150,30 @@ final class JournalController extends ChangeNotifier {
     if (_stale && _shown) refresh();
   }
 
+  /// Reads the entries. Only the latest reading asked for counts: one
+  /// overtaken by a later library change is dropped whenever it ends, and one
+  /// that fails keeps what was read before.
   Future<void> _load() async {
-    List<DateTime>? read;
+    final reading = ++_reading;
+    bool current() => !_disposed && reading == _reading;
+    List<DateTime>? days;
     try {
-      read = await entryDays();
-    } finally {
-      if (!_disposed && !_loaded) {
+      days = await entryDays();
+    } on Object catch (e) {
+      const AppLogger(name: 'journal').warning('entry days not read: $e');
+      if (!current()) return;
+      if (!_loaded) {
         _loaded = true;
         notifyListeners();
       }
+      return;
     }
-    final days = read;
-    if (_disposed || days == null) return;
+    if (!current()) return;
+    if (!_loaded) {
+      _loaded = true;
+      if (days == null) notifyListeners();
+    }
+    if (days == null) return;
     _days = days;
     _daySet = days.toSet();
     _latest = days.reversed.take(recent).toList();
@@ -173,7 +187,7 @@ final class JournalController extends ChangeNotifier {
         summaries[day] = '';
       }
     }
-    if (_disposed) return;
+    if (!current()) return;
     _summaries = summaries;
     notifyListeners();
   }
