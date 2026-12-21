@@ -53,6 +53,7 @@ final class ShellJournalUi {
     required this.dockRoom,
     required this.openDockJournal,
     required this.openTab,
+    required this.pageOn,
     required this.openTasks,
     required this.showRowMenuAt,
   });
@@ -119,6 +120,10 @@ final class ShellJournalUi {
   /// Goes to the Journal destination, as a tap on it does.
   final VoidCallback openTab;
 
+  /// Whether the page of a place is on screen: the Journal's may stand beside
+  /// the notes while another place is the tab.
+  final bool Function(ShellTab place) pageOn;
+
   /// Opens the task list.
   final VoidCallback openTasks;
 
@@ -179,13 +184,13 @@ final class ShellJournalUi {
     )..refresh();
   }
 
-  bool _onJournal() => nav.tab == ShellTab.journal;
+  bool _onJournal() => nav.tab == ShellTab.journal || pageOn(ShellTab.journal);
 
   /// The day the Journal on screen speaks for; null when it is not on screen.
   DateTime? get dayShown => _onJournal() ? _sharedMade?.selected : null;
 
   /// The Journal's page is what the panes show.
-  bool _onPage() => _onJournal() && !nav.journalEntryOpen;
+  bool _onPage() => pageOn(ShellTab.journal);
 
   /// The day of the entry on screen is the day the Journal speaks for.
   void _followEntry() {

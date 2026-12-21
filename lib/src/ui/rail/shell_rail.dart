@@ -125,7 +125,7 @@ final class ShellRail extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: RailMetrics.gap),
             child: item,
           );
-    Widget place(ShellDestination destination) => spaced(
+    Widget place(ShellDestination destination, {bool menu = true}) => spaced(
       RailItem(
         metrics: metrics,
         buttonKey: Key('rail-${destination.name}'),
@@ -135,6 +135,10 @@ final class ShellRail extends StatelessWidget {
         tooltip: railTooltip(destination),
         selected: current == destination.tab,
         onPressed: (_) => onDestinationSelected(destination.tab),
+        onMenu: switch (actions.onPlaceMenu) {
+          final open? when menu => (context) => open(context, destination.tab),
+          _ => null,
+        },
       ),
     );
     final column = Column(
@@ -167,7 +171,7 @@ final class ShellRail extends StatelessWidget {
             onPressed: (_) => actions.onOpenTrash(),
           ),
         ),
-        place(settings),
+        place(settings, menu: false),
         SizedBox(height: touch ? 8 : 2),
       ],
     );

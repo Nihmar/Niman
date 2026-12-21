@@ -1910,6 +1910,22 @@ final class ChineseStrings extends Strings {
   @override
   String get treeEmpty => '还没有笔记';
   @override
+  String get railHidePlace => '从侧栏隐藏';
+  @override
+  String get emptyLibraryTitle => '这里还什么都没有';
+  @override
+  String get emptyLibraryBody => '每篇笔记都是你所选文件夹中的一个 Markdown 文件。';
+  @override
+  String get emptyLibraryWrite => '写下第一篇笔记';
+  @override
+  String get emptyLibraryWriteHint => '起个名字，开始写作';
+  @override
+  String get emptyLibraryImportFolderHint => '也可以是 Obsidian 库';
+  @override
+  String get emptyLibraryImportNotion => '从 Notion 导入';
+  @override
+  String get emptyLibraryImportNotionHint => '从导出的文件';
+  @override
   String get selectANote => '选择一篇笔记';
   @override
   String get showListTooltip => '显示列表';

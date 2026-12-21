@@ -2165,6 +2165,23 @@ final class BelarusianStrings extends Strings {
   @override
   String get treeEmpty => 'Заўваг яшчэ няма';
   @override
+  String get railHidePlace => 'Схаваць з панэлі';
+  @override
+  String get emptyLibraryTitle => 'Тут пакуль нічога няма';
+  @override
+  String get emptyLibraryBody =>
+      'Кожная заўвага — гэта файл Markdown у выбранай вамі папцы.';
+  @override
+  String get emptyLibraryWrite => 'Напісаць першую заўвагу';
+  @override
+  String get emptyLibraryWriteHint => 'Назавіце яе і пачніце пісаць';
+  @override
+  String get emptyLibraryImportFolderHint => 'Таксама сховішча Obsidian';
+  @override
+  String get emptyLibraryImportNotion => 'Імпартаваць з Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'З экспартаванага файла';
+  @override
   String get selectANote => 'Абярыце заўвагу';
   @override
   String get showListTooltip => 'Паказаць спіс';

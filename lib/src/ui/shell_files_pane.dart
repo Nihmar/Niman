@@ -14,6 +14,7 @@ import 'package:niman/src/ui/expanded_folders.dart';
 import 'package:niman/src/ui/folder_grid.dart';
 import 'package:niman/src/ui/reading_progress_scope.dart';
 import 'package:niman/src/ui/shell_editor_settings.dart';
+import 'package:niman/src/ui/shell_empty_library.dart';
 import 'package:niman/src/ui/shell_marked_actions.dart';
 import 'package:niman/src/ui/shell_row_actions.dart';
 import 'package:niman/src/ui/shell_tree_editing.dart';
@@ -51,6 +52,8 @@ final class ShellFilesPane {
     required this.onSelect,
     required this.onOpenInNewTab,
     required this.selectFolder,
+    required this.emptyLibrary,
+    required this.invites,
     required this.update,
   });
 
@@ -107,6 +110,14 @@ final class ShellFilesPane {
   /// Selects the folder at `path` in the tree, and expands it: `''` the
   /// root, which has no row and clears the selection.
   final void Function(String path) selectFolder;
+
+  /// The invitation of an empty library, and what the tree tells it.
+  final ShellEmptyLibrary Function() emptyLibrary;
+
+  /// Whether the pane itself holds the invitation of an empty library, as a
+  /// phone's Files page does; a wide window's notes pane holds it, and the
+  /// tree says there is nothing.
+  final bool Function() invites;
 
   /// The shell's `setState`: the pane is drawn from the grid's folder.
   final void Function(VoidCallback change) update;
@@ -254,6 +265,8 @@ final class ShellFilesPane {
                 focusNode: focusNode,
                 renaming: editing.renaming,
                 creating: editing.creating,
+                emptiness: emptyLibrary().emptiness,
+                emptyView: invites() ? emptyLibrary().invitation : null,
               ),
             ),
             if (showGrid)
@@ -286,6 +299,7 @@ final class ShellFilesPane {
                   onRename: (path) => unawaited(rows.rename(context, path)),
                   onDelete: (path) => unawaited(rows.delete(context, path)),
                   renaming: editing.renaming,
+                  emptyRoot: invites() ? emptyLibrary().invitation : null,
                   marks: selecting.marks,
                   // Several tiles at once (#712): a pointer's, with keys.
                   onMarkedMenu: desktop()

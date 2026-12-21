@@ -2120,6 +2120,23 @@ final class AlbanianStrings extends Strings {
   @override
   String get treeEmpty => "Ende s'ka shënime";
   @override
+  String get railHidePlace => 'Fshih nga shiriti';
+  @override
+  String get emptyLibraryTitle => 'Këtu nuk ka ende asgjë';
+  @override
+  String get emptyLibraryBody =>
+      'Çdo shënim është një skedar Markdown në dosjen që zgjodhe.';
+  @override
+  String get emptyLibraryWrite => 'Shkruaj shënimin e parë';
+  @override
+  String get emptyLibraryWriteHint => 'Jepi një emër dhe fillo të shkruash';
+  @override
+  String get emptyLibraryImportFolderHint => 'Edhe një vault i Obsidian';
+  @override
+  String get emptyLibraryImportNotion => 'Importo nga Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Nga skedari i eksportuar';
+  @override
   String get selectANote => 'Zgjidh një shënim';
   @override
   String get showListTooltip => 'Shfaq listën';

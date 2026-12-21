@@ -2129,6 +2129,23 @@ final class GalicianStrings extends Strings {
   @override
   String get treeEmpty => 'Aínda non hai notas';
   @override
+  String get railHidePlace => 'Agochar da barra';
+  @override
+  String get emptyLibraryTitle => 'Aquí aínda non hai nada';
+  @override
+  String get emptyLibraryBody =>
+      'Cada nota é un ficheiro Markdown no cartafol que escolliches.';
+  @override
+  String get emptyLibraryWrite => 'Escribir a primeira nota';
+  @override
+  String get emptyLibraryWriteHint => 'Ponlle nome e comeza a escribir';
+  @override
+  String get emptyLibraryImportFolderHint => 'Tamén un vault de Obsidian';
+  @override
+  String get emptyLibraryImportNotion => 'Importar desde Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Desde o ficheiro exportado';
+  @override
   String get selectANote => 'Escoller unha nota';
   @override
   String get showListTooltip => 'Mostrar a lista';

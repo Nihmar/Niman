@@ -2167,6 +2167,23 @@ final class BosnianStrings extends Strings {
   @override
   String get treeEmpty => 'Još nema bilješki';
   @override
+  String get railHidePlace => 'Sakrij iz trake';
+  @override
+  String get emptyLibraryTitle => 'Ovdje još nema ničega';
+  @override
+  String get emptyLibraryBody =>
+      'Svaka bilješka je Markdown datoteka u mapi koju ste odabrali.';
+  @override
+  String get emptyLibraryWrite => 'Napiši prvu bilješku';
+  @override
+  String get emptyLibraryWriteHint => 'Daj joj ime i počni pisati';
+  @override
+  String get emptyLibraryImportFolderHint => 'Može i Obsidian trezor';
+  @override
+  String get emptyLibraryImportNotion => 'Uvezi iz Notiona';
+  @override
+  String get emptyLibraryImportNotionHint => 'Iz izvezene datoteke';
+  @override
   String get selectANote => 'Odaberi bilješku';
   @override
   String get showListTooltip => 'Prikaži popis';

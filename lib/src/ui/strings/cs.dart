@@ -2132,6 +2132,23 @@ final class CzechStrings extends Strings {
   @override
   String get treeEmpty => 'Zatím žádné poznámky';
   @override
+  String get railHidePlace => 'Skrýt z lišty';
+  @override
+  String get emptyLibraryTitle => 'Zatím tu nic není';
+  @override
+  String get emptyLibraryBody =>
+      'Každá poznámka je soubor Markdown ve složce, kterou jste vybrali.';
+  @override
+  String get emptyLibraryWrite => 'Napsat první poznámku';
+  @override
+  String get emptyLibraryWriteHint => 'Pojmenujte ji a začněte psát';
+  @override
+  String get emptyLibraryImportFolderHint => 'I trezor Obsidianu';
+  @override
+  String get emptyLibraryImportNotion => 'Importovat z Notionu';
+  @override
+  String get emptyLibraryImportNotionHint => 'Z exportovaného souboru';
+  @override
   String get selectANote => 'Vybrat poznámku';
   @override
   String get showListTooltip => 'Zobrazit seznam';

@@ -2165,6 +2165,23 @@ final class SerbianStrings extends Strings {
   @override
   String get treeEmpty => 'Још нема белешки';
   @override
+  String get railHidePlace => 'Сакриј са траке';
+  @override
+  String get emptyLibraryTitle => 'Овде још нема ништа';
+  @override
+  String get emptyLibraryBody =>
+      'Свака белешка је Markdown датотека у фасцикли коју сте изабрали.';
+  @override
+  String get emptyLibraryWrite => 'Напишите прву белешку';
+  @override
+  String get emptyLibraryWriteHint => 'Дајте јој име и почните да пишете';
+  @override
+  String get emptyLibraryImportFolderHint => 'Може и Obsidian трезор';
+  @override
+  String get emptyLibraryImportNotion => 'Увези из Notion-а';
+  @override
+  String get emptyLibraryImportNotionHint => 'Из извезене датотеке';
+  @override
   String get selectANote => 'Изабери белешку';
   @override
   String get showListTooltip => 'Прикажи списак';

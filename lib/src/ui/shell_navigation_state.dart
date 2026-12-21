@@ -1,7 +1,8 @@
 /// Where the shell is (issue #100 moved it out of the shell): the tab on
 /// screen, the tabs the bar and the rail show, the ones visited, where Back
-/// goes from a note or a hidden tab, and the content tab pinned in a pane.
-/// The bar and the rail themselves are `shell_navigation.dart`'s.
+/// goes from a note or a hidden tab, the content tab pinned in a pane and the
+/// place opened beside the notes. The bar and the rail themselves are
+/// `shell_navigation.dart`'s.
 library;
 
 import 'package:flutter/foundation.dart';
@@ -254,9 +255,17 @@ final class ShellNavigationState {
 
   /// Shows [tab] pinned in [pane] (#712). The pane and the pinned tab are set
   /// before the tab, which is what the layout listens to.
+  ///
+  /// A place that is beside the notes stays in its pane, and any place pinned
+  /// into that pane takes its place there: a pane holds one page.
   void pin(ShellTab tab, int pane) {
+    final inBeside = tab == beside || (beside != null && pane == besidePane);
+    if (inBeside) {
+      beside = tab;
+      besideShown = true;
+    }
     contentTab = tab;
-    contentPane = pane;
+    contentPane = inBeside ? besidePane : pane;
     pages.add(tab);
     visit(tab);
   }
@@ -264,10 +273,126 @@ final class ShellNavigationState {
   /// Closes the pinned content tab (#712): the page goes with its chip, the
   /// tree keeps the rail.
   void closeContent() {
-    if (contentTab case final closed?) pages.remove(closed);
+    if (contentTab case final closed?) {
+      pages.remove(closed);
+      if (closed == beside) _letBesideGo();
+    }
     contentTab = null;
     if (contentTabs.contains(tab)) tab = ShellTab.files;
   }
+
+  /// The second pane a place opened beside the notes stands in.
+  static const int besidePane = 1;
+
+  /// The place whose page stands in the window's second pane, whatever the
+  /// place on screen is: opened beside the notes, it stays there until its
+  /// chip's close lets it go. It lives next to [contentTab], which is the
+  /// place the rail marks: a place can be both, and is then one page.
+  ShellTab? beside;
+
+  /// Whether [beside]'s page is what its pane shows, rather than one of the
+  /// pane's note tabs.
+  bool besideShown = false;
+
+  /// The note the second pane showed when [workspaceMoved] last looked.
+  String? _besideNote;
+
+  /// Opens [place], a content place, beside the notes: its page and its chip
+  /// stand in the second pane, and nothing else moves — the place on screen,
+  /// the rail's mark, the column, the notes.
+  void openBeside(ShellTab place) {
+    assert(contentTabs.contains(place), '$place has no page to open beside');
+    // Another place's page in that pane gives way: a pane holds one page.
+    if (contentTab != null &&
+        contentTab != place &&
+        contentPane == besidePane &&
+        beside == null) {
+      closeContent();
+    }
+    beside = place;
+    besideShown = true;
+    pages.add(place);
+    visited.add(place);
+    // The place the rail marks has its page here from now on.
+    if (contentTab == place) contentPane = besidePane;
+    _place.changed();
+  }
+
+  /// Shows [beside]'s page again, over the notes of its pane.
+  void showBeside() {
+    if (beside == null) return;
+    besideShown = true;
+    _place.changed();
+  }
+
+  /// A note of the second pane is about to show: the page gives it the pane.
+  void yieldBeside() {
+    if (!besideShown) return;
+    besideShown = false;
+    _place.changed();
+  }
+
+  /// Lets [beside] go, page and chip. When it is also the place on screen the
+  /// tree keeps the rail, as when any pinned page is closed.
+  void closeBeside() {
+    final closed = beside;
+    if (closed == null) return;
+    if (contentTab == closed) {
+      closeContent();
+    } else {
+      pages.remove(closed);
+      _letBesideGo();
+    }
+    _place.changed();
+  }
+
+  void _letBesideGo() {
+    beside = null;
+    besideShown = false;
+  }
+
+  /// The workspace moved, the second pane showing [besideNote] (null when it
+  /// shows none, or there is none): a note that has become the one it shows
+  /// takes the pane back from the page, whichever way it came. The page keeps
+  /// its chip, and gives the place on screen up when it was that too.
+  void workspaceMoved(String? besideNote) {
+    final taken = besideShown && besideNote != _besideNote;
+    _besideNote = besideNote;
+    if (!taken) return;
+    final place = tab == beside;
+    yieldBeside();
+    if (place) tab = ShellTab.files;
+  }
+
+  /// The place whose page [pane] draws, or null when it draws its notes:
+  /// the one beside, in the second pane of a [split] window, else the place
+  /// on screen where it was pinned.
+  ShellTab? pageIn(int pane, {required bool split}) {
+    if (split && beside != null && pane == besidePane) {
+      return besideShown ? beside : null;
+    }
+    final place = contentTab;
+    if (place == null || tab != place || journalEntryOpen) return null;
+    return pane == (split ? contentPane : 0) ? place : null;
+  }
+
+  /// The pane [place]'s page is mounted in: the second one while it is beside
+  /// the notes in a [split] window, else the one it was pinned in.
+  int paneOfPage(ShellTab place, {required bool split}) {
+    if (!split) return 0;
+    return place == beside ? besidePane : contentPane;
+  }
+
+  /// Whether the page of [place] is on screen in a [split] window or not.
+  bool pageOn(ShellTab place, {required bool split}) {
+    if (split && place == beside) return besideShown;
+    return tab == place && !(place == ShellTab.journal && journalEntryOpen);
+  }
+
+  /// The pane a page covers, or null: where a note opened must not land,
+  /// being hidden under it.
+  int? coveredPane({required bool split}) =>
+      split && beside != null && besideShown ? besidePane : null;
 
   /// Lets go of the tab's notifier.
   void dispose() => _place.dispose();

@@ -2109,6 +2109,23 @@ final class HungarianStrings extends Strings {
   @override
   String get treeEmpty => 'Még nincs jegyzet';
   @override
+  String get railHidePlace => 'Elrejtés a sávból';
+  @override
+  String get emptyLibraryTitle => 'Itt még nincs semmi';
+  @override
+  String get emptyLibraryBody =>
+      'Minden jegyzet egy Markdown-fájl a kiválasztott mappában.';
+  @override
+  String get emptyLibraryWrite => 'Írd meg az első jegyzetet';
+  @override
+  String get emptyLibraryWriteHint => 'Adj neki nevet, és kezdj írni';
+  @override
+  String get emptyLibraryImportFolderHint => 'Obsidian-széf is lehet';
+  @override
+  String get emptyLibraryImportNotion => 'Importálás a Notionból';
+  @override
+  String get emptyLibraryImportNotionHint => 'Az exportált fájlból';
+  @override
   String get selectANote => 'Jegyzet kiválasztása';
   @override
   String get showListTooltip => 'Lista megjelenítése';

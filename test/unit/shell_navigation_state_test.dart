@@ -167,4 +167,187 @@ void main() {
       expect(nav.searchFrom, ShellTab.study);
     });
   });
+
+  // A place opened beside the notes keeps its page in the second pane
+  // whatever the place on screen is: one rule, here.
+  group('a place beside the notes', () {
+    setUp(() {
+      nav.visit(ShellTab.files);
+      told = 0;
+    });
+
+    ShellTab? page(int pane, {bool split = true}) =>
+        nav.pageIn(pane, split: split);
+
+    test('shows its page in the second pane and moves nothing else', () {
+      nav.openBeside(ShellTab.todo);
+      expect(nav.tab, ShellTab.files, reason: 'the rail keeps its mark');
+      expect(nav.contentTab, isNull);
+      expect(page(1), ShellTab.todo);
+      expect(page(0), isNull, reason: 'the first pane keeps its notes');
+      expect(nav.pages, contains(ShellTab.todo));
+      expect(nav.visited, contains(ShellTab.todo));
+      expect(told, 1, reason: 'what listens to the place hears it');
+    });
+
+    test('stays while the place on screen changes', () {
+      nav
+        ..openBeside(ShellTab.todo)
+        ..visit(ShellTab.search)
+        ..visit(ShellTab.files);
+      expect(page(1), ShellTab.todo);
+      expect(nav.pageOn(ShellTab.todo, split: true), isTrue);
+    });
+
+    test('pressed on the rail it becomes the place and stays in its pane', () {
+      // The focused pane is the first one, where a place would be pinned.
+      nav
+        ..openBeside(ShellTab.todo)
+        ..pin(ShellTab.todo, 0);
+      expect(nav.tab, ShellTab.todo);
+      expect(nav.contentTab, ShellTab.todo);
+      expect(nav.contentPane, ShellNavigationState.besidePane);
+      expect(page(1), ShellTab.todo);
+      expect(page(0), isNull);
+      expect(
+        nav.paneOfPage(ShellTab.todo, split: true),
+        ShellNavigationState.besidePane,
+        reason: 'one page, in one pane',
+      );
+    });
+
+    test('opened beside while it is the place, moves from the first pane', () {
+      nav.pin(ShellTab.todo, 0);
+      expect(page(0), ShellTab.todo);
+      nav.openBeside(ShellTab.todo);
+      expect(nav.tab, ShellTab.todo);
+      expect(page(0), isNull);
+      expect(page(1), ShellTab.todo);
+    });
+
+    test('another place pinned in the first pane stands beside it', () {
+      nav
+        ..openBeside(ShellTab.todo)
+        ..pin(ShellTab.home, 0);
+      expect(page(0), ShellTab.home);
+      expect(page(1), ShellTab.todo);
+      expect(nav.beside, ShellTab.todo);
+    });
+
+    test('another place pinned in the second pane takes its place there', () {
+      nav
+        ..openBeside(ShellTab.todo)
+        ..pin(ShellTab.home, ShellNavigationState.besidePane);
+      expect(nav.beside, ShellTab.home);
+      expect(page(1), ShellTab.home);
+      expect(page(0), isNull);
+    });
+
+    test('a second place beside replaces the first', () {
+      nav
+        ..openBeside(ShellTab.todo)
+        ..openBeside(ShellTab.shelf);
+      expect(nav.beside, ShellTab.shelf);
+      expect(page(1), ShellTab.shelf);
+    });
+
+    test('a place with another page in that pane takes the pane from it', () {
+      nav
+        ..pin(ShellTab.home, ShellNavigationState.besidePane)
+        ..openBeside(ShellTab.todo);
+      expect(nav.contentTab, isNull);
+      expect(nav.tab, ShellTab.files, reason: 'Home gave the place up');
+      expect(page(1), ShellTab.todo);
+    });
+
+    test('closed, gives the pane back and keeps the place on screen', () {
+      nav
+        ..openBeside(ShellTab.todo)
+        ..closeBeside();
+      expect(nav.beside, isNull);
+      expect(page(1), isNull);
+      expect(nav.pages, isNot(contains(ShellTab.todo)));
+      expect(nav.tab, ShellTab.files);
+    });
+
+    test('closed while it is the place, the tree keeps the rail', () {
+      nav
+        ..openBeside(ShellTab.todo)
+        ..pin(ShellTab.todo, 0)
+        ..closeBeside();
+      expect(nav.beside, isNull);
+      expect(nav.contentTab, isNull);
+      expect(nav.tab, ShellTab.files);
+    });
+
+    test('a note that takes the second pane takes it from the page', () {
+      nav
+        ..openBeside(ShellTab.todo)
+        ..workspaceMoved(null);
+      expect(nav.besideShown, isTrue, reason: 'nothing came into the pane');
+      nav.workspaceMoved('a.md');
+      expect(nav.besideShown, isFalse);
+      expect(page(1), isNull);
+      expect(nav.beside, ShellTab.todo, reason: 'its chip stays');
+      nav.showBeside();
+      expect(page(1), ShellTab.todo);
+      nav.workspaceMoved('a.md');
+      expect(nav.besideShown, isTrue, reason: 'the same note is no new one');
+    });
+
+    test('a note that takes the pane from the place on screen ends it', () {
+      nav
+        ..openBeside(ShellTab.todo)
+        ..pin(ShellTab.todo, 0)
+        ..workspaceMoved('a.md');
+      expect(nav.tab, ShellTab.files);
+      expect(page(1), isNull);
+    });
+
+    test('the notes of the first pane moving leave it alone', () {
+      nav
+        ..openBeside(ShellTab.todo)
+        ..workspaceMoved(null)
+        ..workspaceMoved(null);
+      expect(nav.besideShown, isTrue);
+    });
+
+    test('is covered only while its page shows, in a split window', () {
+      expect(nav.coveredPane(split: true), isNull);
+      nav.openBeside(ShellTab.todo);
+      expect(nav.coveredPane(split: true), ShellNavigationState.besidePane);
+      expect(nav.coveredPane(split: false), isNull);
+      nav.yieldBeside();
+      expect(nav.coveredPane(split: true), isNull);
+    });
+
+    test('without a split it is not drawn, and nothing is lost', () {
+      nav.openBeside(ShellTab.todo);
+      expect(page(1, split: false), isNull);
+      expect(nav.paneOfPage(ShellTab.todo, split: false), 0);
+      expect(page(1), ShellTab.todo, reason: 'it is back with the split');
+    });
+
+    test('the Journal beside shows with its entries open in the notes', () {
+      nav
+        ..openBeside(ShellTab.journal)
+        ..openedNote('Journal/a.md', inJournal: false);
+      expect(nav.journalEntryOpen, isFalse);
+      expect(page(1), ShellTab.journal);
+      expect(nav.pageOn(ShellTab.journal, split: true), isTrue);
+    });
+
+    test('the Journal beside and the place keeps its page beside an entry', () {
+      nav
+        ..openBeside(ShellTab.journal)
+        ..pin(ShellTab.journal, 0)
+        ..openedNote('Journal/a.md', inJournal: true);
+      expect(nav.journalEntryOpen, isTrue);
+      expect(page(1), ShellTab.journal);
+    });
+
+    test('a place with no page cannot be opened beside', () {
+      expect(() => nav.openBeside(ShellTab.search), throwsAssertionError);
+    });
+  });
 }

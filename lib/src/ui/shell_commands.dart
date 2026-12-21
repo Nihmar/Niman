@@ -498,8 +498,8 @@ final class ShellCommands {
       reviewTab.close();
     } else if (compare.shownIn(pane)) {
       compare.close();
-    } else if (tabs.contentTabShows && pane == tabs.contentPaneShown) {
-      tabs.closeContentTab();
+    } else if (tabs.pageIn(pane) != null) {
+      tabs.closePageIn(pane);
     } else {
       workspace.closeActive();
     }

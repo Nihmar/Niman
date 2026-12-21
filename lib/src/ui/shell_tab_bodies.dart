@@ -18,6 +18,7 @@ import 'package:niman/src/ui/home/home_host.dart';
 import 'package:niman/src/ui/home/home_note_action.dart';
 import 'package:niman/src/ui/home/home_screen.dart';
 import 'package:niman/src/ui/journal/journal_flow.dart';
+import 'package:niman/src/ui/new_shell_items.dart';
 import 'package:niman/src/ui/note_menu_source.dart';
 import 'package:niman/src/ui/place_column.dart';
 import 'package:niman/src/ui/quick_note_tab.dart';
@@ -28,12 +29,14 @@ import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/settings_tab.dart';
 import 'package:niman/src/ui/shelf/book/shelf_book_host.dart';
 import 'package:niman/src/ui/shelf/download_notices.dart';
+import 'package:niman/src/ui/shell_empty_library.dart';
 import 'package:niman/src/ui/shell_files_pane.dart';
 import 'package:niman/src/ui/shell_journal_ui.dart';
 import 'package:niman/src/ui/shell_library_menu.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/shell_navigation_state.dart';
 import 'package:niman/src/ui/shell_phone_chrome.dart';
+import 'package:niman/src/ui/shell_place_menu.dart';
 import 'package:niman/src/ui/shell_quick_note.dart';
 import 'package:niman/src/ui/shell_search_slot.dart';
 import 'package:niman/src/ui/shell_selection.dart';
@@ -97,6 +100,10 @@ final class ShellTabBodies {
     required this.setTreeView,
     required this.commands,
     required this.importFolder,
+    required this.importNotion,
+    required this.openPlace,
+    required this.roomBeside,
+    required this.refreshLayout,
     required this.wide,
     required this.context,
     required this.update,
@@ -224,6 +231,18 @@ final class ShellTabBodies {
   /// Picks a folder from outside the library and imports it.
   final Future<void> Function(BuildContext context) importFolder;
 
+  /// Picks a Notion export and imports it.
+  final Future<void> Function(BuildContext context) importNotion;
+
+  /// What a tap on a place's rail item does.
+  final void Function(ShellTab tab) openPlace;
+
+  /// Whether the window has room for a place beside the notes.
+  final bool Function() roomBeside;
+
+  /// Reads the navigation layout again and places it.
+  final Future<void> Function() refreshLayout;
+
   /// Whether the shell is the wide one.
   final bool Function() wide;
 
@@ -300,6 +319,7 @@ final class ShellTabBodies {
       ShellTab.home => HomeScreen(
         host: _homeHost(controller),
         tab: nav.tabListenable,
+        isShown: () => tabs.pageOn(ShellTab.home),
       ),
       // A wide window has the Journal's day page, beside its column.
       ShellTab.journal when wide() => journalUi().page(context()),
@@ -530,7 +550,30 @@ final class ShellTabBodies {
     importFolder: importFolder,
     newItem: treeMenus.newItemInFiles,
     openTrash: (session) => unawaited(openTrash(context(), session)),
+    placeMenu: placeMenu.open,
     context: context,
+    mounted: mounted,
+  );
+
+  /// The invitation of an empty library: its first note is the tree's **New
+  /// note** at the root, its imports the library menu's.
+  late final ShellEmptyLibrary emptyLibrary = ShellEmptyLibrary(
+    controller: controller,
+    write: (context) async =>
+        treeMenus.newItemInFiles(context, NewShellItem.note),
+    importFolder: importFolder,
+    importNotion: importNotion,
+    context: context,
+  );
+
+  /// The menu of a place on the rail.
+  late final ShellPlaceMenu placeMenu = ShellPlaceMenu(
+    controller: controller,
+    nav: nav,
+    tabs: tabs,
+    openPlace: openPlace,
+    room: roomBeside,
+    refresh: refreshLayout,
     mounted: mounted,
   );
 

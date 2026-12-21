@@ -91,6 +91,33 @@ void main() {
       controller.dispose();
     });
 
+    test('a split kept open only by a page is held, and not written', () async {
+      final saved = <Workspace>[];
+      var held = true;
+      final controller =
+          WorkspaceController(
+              save: (w) async => saved.add(w),
+              debounce: Duration.zero,
+            )
+            ..holdsSplit = (() => held)
+            ..update((w) => w.open('a.md').split(SplitAxis.right).focus(0))
+            // The last note of the first pane goes: the pane held by the page
+            // stays, and the first one is the one left empty.
+            ..update((w) => w.closePath('a.md'));
+      expect(controller.value.isSplit, isTrue);
+      expect(controller.value.focused, 0);
+      controller
+        ..update((w) => w.open('b.md'))
+        ..update((w) => w.moveTab(0, 0, 1));
+      expect(controller.value.isSplit, isTrue, reason: 'the pane is held');
+      held = false;
+      controller.update((w) => w.withoutEmptyPane());
+      expect(controller.value.isSplit, isFalse);
+      await controller.flush();
+      expect(saved.last.isSplit, isFalse);
+      controller.dispose();
+    });
+
     test('a failed write loses the layout, never throws', () async {
       final controller = WorkspaceController(
         save: (_) async => throw StateError('disk full'),

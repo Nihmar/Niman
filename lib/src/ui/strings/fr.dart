@@ -2178,6 +2178,24 @@ final class FrenchStrings extends Strings {
   @override
   String get treeEmpty => 'Aucune note pour l’instant';
   @override
+  String get railHidePlace => 'Masquer de la barre';
+  @override
+  String get emptyLibraryTitle => 'Il n’y a encore rien ici';
+  @override
+  String get emptyLibraryBody =>
+      'Chaque note est un fichier Markdown dans le dossier que vous avez '
+      'choisi.';
+  @override
+  String get emptyLibraryWrite => 'Écrire la première note';
+  @override
+  String get emptyLibraryWriteHint => 'Donnez-lui un nom et commencez à écrire';
+  @override
+  String get emptyLibraryImportFolderHint => 'Un coffre Obsidian aussi';
+  @override
+  String get emptyLibraryImportNotion => 'Importer depuis Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'À partir du fichier exporté';
+  @override
   String get selectANote => 'Sélectionnez une note';
   @override
   String get showListTooltip => 'Afficher la liste';

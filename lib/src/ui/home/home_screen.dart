@@ -33,8 +33,10 @@ import 'package:niman/src/ui/strings.dart';
 
 /// The Home tab's body.
 final class HomeScreen extends StatefulWidget {
-  /// The Home of [host]'s library; [tab] says which tab is on screen.
-  const new({required this.host, required this.tab, super.key});
+  /// The Home of [host]'s library; [tab] says which tab is on screen, and
+  /// [isShown], when given, whether the Home is on screen: it may stand beside
+  /// the notes while another place is the tab.
+  const new({required this.host, required this.tab, this.isShown, super.key});
 
   /// The shell's side of the Home.
   final HomeHost host;
@@ -42,6 +44,10 @@ final class HomeScreen extends StatefulWidget {
   /// The tab on screen: the phone keeps its bodies built across a switch,
   /// so the Home hears of one here rather than through a rebuild.
   final ValueListenable<ShellTab> tab;
+
+  /// Whether the Home is on screen, asked when [tab] says it may have
+  /// changed; its own tab being the one on screen when null.
+  final bool Function()? isShown;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -126,7 +132,8 @@ final class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  bool get _visible => widget.tab.value == ShellTab.home;
+  bool get _visible =>
+      widget.isShown?.call() ?? widget.tab.value == ShellTab.home;
 
   void _tabChanged() {
     if (_visible && _stale) {

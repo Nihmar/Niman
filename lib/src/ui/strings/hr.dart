@@ -2174,6 +2174,23 @@ final class CroatianStrings extends Strings {
   @override
   String get treeEmpty => 'Još nema napomena';
   @override
+  String get railHidePlace => 'Sakrij iz trake';
+  @override
+  String get emptyLibraryTitle => 'Ovdje još nema ničega';
+  @override
+  String get emptyLibraryBody =>
+      'Svaka napomena je Markdown datoteka u mapi koju ste odabrali.';
+  @override
+  String get emptyLibraryWrite => 'Napiši prvu napomenu';
+  @override
+  String get emptyLibraryWriteHint => 'Daj joj ime i počni pisati';
+  @override
+  String get emptyLibraryImportFolderHint => 'Može i Obsidian trezor';
+  @override
+  String get emptyLibraryImportNotion => 'Uvezi iz Notiona';
+  @override
+  String get emptyLibraryImportNotionHint => 'Iz izvezene datoteke';
+  @override
   String get selectANote => 'Odaberi napomenu';
   @override
   String get showListTooltip => 'Prikaži popis';

@@ -35,6 +35,7 @@ import 'package:niman/src/ui/shell_annotation_flow.dart';
 import 'package:niman/src/ui/shell_compare_tab.dart';
 import 'package:niman/src/ui/shell_create_flow.dart';
 import 'package:niman/src/ui/shell_detail_pane.dart';
+import 'package:niman/src/ui/shell_empty_library.dart';
 import 'package:niman/src/ui/shell_journal_ui.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/shell_navigation_state.dart';
@@ -103,6 +104,8 @@ final class ShellNotePanes {
     required this.openSearchNote,
     required this.openNote,
     required this.tabBodyFor,
+    required this.pageInputs,
+    required this.emptyLibrary,
     required this.wide,
     required this.exports,
     required this.context,
@@ -207,6 +210,14 @@ final class ShellNotePanes {
 
   /// The body of a tab, which a pinned content tab shows in a pane.
   final Widget Function(ShellTab tab, LibrarySession controller) tabBodyFor;
+
+  /// The invitation of an empty library, in place of the launcher.
+  final ShellEmptyLibrary Function() emptyLibrary;
+
+  /// What the content pages are drawn from besides what they listen to
+  /// themselves: while it is equal to what it was, a page is not built again
+  /// by the shell building around it.
+  final Object? Function() pageInputs;
 
   /// Whether the shell is the wide one.
   final bool Function() wide;
@@ -420,19 +431,34 @@ final class ShellNotePanes {
   /// [contentTabs]: each under a key of its own, so that the one pane that
   /// shows them is the only place they are in, and their state goes with
   /// them if the pane that shows them changes.
-  Map<ShellTab, Widget> _pages(LibrarySession controller) => {
-    for (final tab in contentTabs)
-      if (nav.pages.contains(tab))
-        tab: KeyedSubtree(
-          key: _pageKeys.putIfAbsent(
-            tab,
-            () => GlobalKey(debugLabel: 'content page ${tab.name}'),
-          ),
-          child: tabBodyFor(tab, controller),
-        ),
-  };
+  ///
+  /// A page is made again only when what it is drawn from has changed
+  /// ([pageInputs]): the shell building around it, for a note switched or a
+  /// tab moved, leaves it as it is.
+  Map<ShellTab, Widget> _pages(LibrarySession controller) {
+    final inputs = (controller, pageInputs());
+    _kept.removeWhere((tab, _) => !nav.pages.contains(tab));
+    return {
+      for (final tab in contentTabs)
+        if (nav.pages.contains(tab))
+          tab: switch (_kept[tab]) {
+            final kept? when kept.inputs == inputs => kept.page,
+            _ => (_kept[tab] = (
+              inputs: inputs,
+              page: KeyedSubtree(
+                key: _pageKeys.putIfAbsent(
+                  tab,
+                  () => GlobalKey(debugLabel: 'content page ${tab.name}'),
+                ),
+                child: tabBodyFor(tab, controller),
+              ),
+            )).page,
+          },
+    };
+  }
 
   final Map<ShellTab, GlobalKey> _pageKeys = {};
+  final Map<ShellTab, ({Object? inputs, Widget page})> _kept = {};
 
   /// Zen's panes: the focused one alone. The other stays mounted behind
   /// it, so its notes keep their undo and their place for the way back.
@@ -504,13 +530,7 @@ final class ShellNotePanes {
   ) {
     final review = reviewIn(pane);
     final comparing = compare.shownIn(pane) && !review;
-    final content =
-        tabs.contentTabShows &&
-            pane == tabs.contentPaneShown &&
-            !comparing &&
-            !review
-        ? nav.contentTab
-        : null;
+    final content = comparing || review ? null : tabs.pageIn(pane);
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -521,8 +541,8 @@ final class ShellNotePanes {
             child: deck,
           ),
         ),
-        if (pane == tabs.contentPaneShown)
-          for (final MapEntry(key: tab, value: page) in pages.entries)
+        for (final MapEntry(key: tab, value: page) in pages.entries)
+          if (tabs.paneOfPage(tab) == pane)
             HiddenSlot(
               key: Key('content-pane-${tab.name}'),
               hidden: tab != content,
@@ -699,15 +719,18 @@ final class ShellNotePanes {
       action();
     }
 
-    return PaneLauncher(
-      onNewNote: () =>
-          inPane(() => unawaited(createFlow.createNote(context()))),
-      onNewFromTemplate: () =>
-          inPane(() => unawaited(templateFlow.createFromTemplate(context()))),
-      onGoToNote: () =>
-          inPane(() => unawaited(palette.open(context(), notesOnly: true))),
-      recent: workspace.history.recent(5),
-      onOpen: (path) => inPane(() => openSearchNote(path)),
+    return emptyLibrary().gate(
+      PaneLauncher(
+        onNewNote: () =>
+            inPane(() => unawaited(createFlow.createNote(context()))),
+        onNewFromTemplate: () =>
+            inPane(() => unawaited(templateFlow.createFromTemplate(context()))),
+        onGoToNote: () =>
+            inPane(() => unawaited(palette.open(context(), notesOnly: true))),
+        recent: workspace.history.recent(5),
+        onOpen: (path) => inPane(() => openSearchNote(path)),
+      ),
+      before: () => workspace.focus(pane),
     );
   }
 }

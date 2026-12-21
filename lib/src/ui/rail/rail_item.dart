@@ -37,6 +37,7 @@ final class RailItem extends StatelessWidget {
     this.tone = RailItemTone.plain,
     this.badge,
     this.semanticLabel,
+    this.onMenu,
     super.key,
   });
 
@@ -75,6 +76,10 @@ final class RailItem extends StatelessWidget {
   /// What a screen reader says; [label] when null.
   final String? semanticLabel;
 
+  /// Opens the item's menu, from its own context: a right click, a long
+  /// press. Null for an item with none.
+  final void Function(BuildContext context)? onMenu;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -104,6 +109,7 @@ final class RailItem extends StatelessWidget {
         excludeSemantics: true,
         // Excluding the item's own semantics takes its tap with them.
         onTap: () => onPressed(context),
+        onLongPress: onMenu == null ? null : () => onMenu!(context),
         child: metrics.touch
             ? _thumb(theme, fill: fill, ink: ink, glyph: glyph, named: named)
             : _pointer(theme, fill: fill, ink: ink, glyph: glyph, named: named),
@@ -147,6 +153,8 @@ final class RailItem extends StatelessWidget {
           key: buttonKey,
           borderRadius: radius,
           onTap: () => onPressed(context),
+          onSecondaryTap: onMenu == null ? null : () => onMenu!(context),
+          onLongPress: onMenu == null ? null : () => onMenu!(context),
           child: named
               ? ConstrainedBox(
                   // At least its height, taller under a large text scale: the
@@ -183,6 +191,8 @@ final class RailItem extends StatelessWidget {
       builder: (context) => InkWell(
         key: buttonKey,
         onTap: () => onPressed(context),
+        onSecondaryTap: onMenu == null ? null : () => onMenu!(context),
+        onLongPress: onMenu == null ? null : () => onMenu!(context),
         child: ConstrainedBox(
           constraints: BoxConstraints(
             minWidth: RailMetrics.touchWidth,

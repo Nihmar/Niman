@@ -607,7 +607,9 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('Create'));
     await settle(tester);
-    expect(find.text('No notes yet'), findsOne);
+    // A phone's empty Files page is the invitation, not the tree's line.
+    expect(find.byKey(const Key('empty-library')), findsOne);
+    expect(find.text('No notes yet'), findsNothing);
 
     // Creating a note opens it full-screen.
     await openNewItemMenu(tester);

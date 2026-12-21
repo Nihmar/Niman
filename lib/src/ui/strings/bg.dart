@@ -2134,6 +2134,23 @@ final class BulgarianStrings extends Strings {
   @override
   String get treeEmpty => 'Все още няма бележки';
   @override
+  String get railHidePlace => 'Скриване от лентата';
+  @override
+  String get emptyLibraryTitle => 'Тук още няма нищо';
+  @override
+  String get emptyLibraryBody =>
+      'Всяка бележка е файл Markdown в избраната от вас папка.';
+  @override
+  String get emptyLibraryWrite => 'Напишете първата бележка';
+  @override
+  String get emptyLibraryWriteHint => 'Дайте ѝ име и започнете да пишете';
+  @override
+  String get emptyLibraryImportFolderHint => 'Също и хранилище на Obsidian';
+  @override
+  String get emptyLibraryImportNotion => 'Импортиране от Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'От експортирания файл';
+  @override
   String get selectANote => 'Изберете бележка';
   @override
   String get showListTooltip => 'Покажи списъка';

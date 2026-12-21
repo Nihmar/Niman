@@ -2141,6 +2141,23 @@ final class SlovakStrings extends Strings {
   @override
   String get treeEmpty => 'Zatiaľ žiadna poznámka';
   @override
+  String get railHidePlace => 'Skryť z panela';
+  @override
+  String get emptyLibraryTitle => 'Zatiaľ tu nič nie je';
+  @override
+  String get emptyLibraryBody =>
+      'Každá poznámka je súbor Markdown v priečinku, ktorý ste vybrali.';
+  @override
+  String get emptyLibraryWrite => 'Napísať prvú poznámku';
+  @override
+  String get emptyLibraryWriteHint => 'Pomenujte ju a začnite písať';
+  @override
+  String get emptyLibraryImportFolderHint => 'Aj trezor Obsidianu';
+  @override
+  String get emptyLibraryImportNotion => 'Importovať z Notionu';
+  @override
+  String get emptyLibraryImportNotionHint => 'Z exportovaného súboru';
+  @override
   String get selectANote => 'Vybrať poznámku';
   @override
   String get showListTooltip => 'Zobraziť zoznam';

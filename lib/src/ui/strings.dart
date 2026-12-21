@@ -1276,6 +1276,16 @@ final class AppStrings {
   static String get tabSettings => _s.tabSettings;
   static String get quickNoteTitle => _s.quickNoteTitle;
   static String get treeEmpty => _s.treeEmpty;
+  static String get railHidePlace => _s.railHidePlace;
+  static String get emptyLibraryTitle => _s.emptyLibraryTitle;
+  static String get emptyLibraryBody => _s.emptyLibraryBody;
+  static String get emptyLibraryWrite => _s.emptyLibraryWrite;
+  static String get emptyLibraryWriteHint => _s.emptyLibraryWriteHint;
+  static String get emptyLibraryImportFolderHint =>
+      _s.emptyLibraryImportFolderHint;
+  static String get emptyLibraryImportNotion => _s.emptyLibraryImportNotion;
+  static String get emptyLibraryImportNotionHint =>
+      _s.emptyLibraryImportNotionHint;
   static String get selectANote => _s.selectANote;
   static String get showListTooltip => _s.showListTooltip;
   static String get editRawTooltip => _s.editRawTooltip;

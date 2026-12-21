@@ -2082,6 +2082,23 @@ final class HindiStrings extends Strings {
   @override
   String get treeEmpty => 'अभी कोई नोट नहीं';
   @override
+  String get railHidePlace => 'बार से छिपाएँ';
+  @override
+  String get emptyLibraryTitle => 'यहाँ अभी कुछ नहीं है';
+  @override
+  String get emptyLibraryBody =>
+      'हर नोट आपके चुने फ़ोल्डर में एक Markdown फ़ाइल है।';
+  @override
+  String get emptyLibraryWrite => 'पहला नोट लिखें';
+  @override
+  String get emptyLibraryWriteHint => 'नाम दें और लिखना शुरू करें';
+  @override
+  String get emptyLibraryImportFolderHint => 'Obsidian वॉल्ट भी';
+  @override
+  String get emptyLibraryImportNotion => 'Notion से आयात करें';
+  @override
+  String get emptyLibraryImportNotionHint => 'निर्यात की गई फ़ाइल से';
+  @override
   String get selectANote => 'एक नोट चुनें';
   @override
   String get showListTooltip => 'सूची दिखाएँ';

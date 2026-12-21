@@ -2101,6 +2101,23 @@ final class EnglishStrings extends Strings {
   @override
   String get treeEmpty => 'No notes yet';
   @override
+  String get railHidePlace => 'Hide from the rail';
+  @override
+  String get emptyLibraryTitle => 'There is nothing here yet';
+  @override
+  String get emptyLibraryBody =>
+      'Every note is a Markdown file in the folder you chose.';
+  @override
+  String get emptyLibraryWrite => 'Write the first note';
+  @override
+  String get emptyLibraryWriteHint => 'Name it and start writing';
+  @override
+  String get emptyLibraryImportFolderHint => 'An Obsidian vault too';
+  @override
+  String get emptyLibraryImportNotion => 'Import from Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'From the exported file';
+  @override
   String get selectANote => 'Select a note';
   @override
   String get showListTooltip => 'Show list';

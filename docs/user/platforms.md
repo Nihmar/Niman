@@ -789,6 +789,39 @@ keeps the place: the Journal stays the destination while that entry is on
 screen, with its column and the note's right panel
 ([journal](journal.md#an-entry-inside-the-journal)).
 
+**A place beside the notes.** A right click on a place of the rail — a long
+press on a touch screen — opens its menu: **Open**, with the key that goes to
+it; **Open beside**, for Home, Todo, the Journal and Books; and **Hide from
+the rail**, which does what the switch in
+[Settings → Navigation](settings.md#navigation) does (Settings itself and the
+trash have no menu). *Open beside* puts the place's page in the **second
+pane** — the window splits to the right when it is not split — with its chip
+at the end of that pane's tab row, and changes nothing else: the rail keeps
+its mark, the left column stays the notes', and the first pane keeps its note
+and its focus. Unlike a pinned place, whose page shows only while it is the
+place on screen, a page beside **stays** while you move about the rail, until
+its chip's ✕ (or `Ctrl+W` in that pane, or Back with that pane focused) lets
+it go; the split closes with it unless the pane holds notes. Pressing the
+place's own rail item makes it the place — its column shows — and the page
+stays where it is, mounted once; another place opened with the first pane
+focused covers that pane and leaves this one, and opened with the second pane
+focused takes its place. A note opened while the second pane is focused opens
+in the first, so the page is never hidden under it, and a note that comes into
+the second pane by other ways (a tab moved there) takes the pane from the page,
+whose chip stays and shows it again. A page beside is the same page — its
+scroll, its filter — wherever it moves, is not built again while the notes
+change, and does no work while another covers it. The window needs room for
+two panes (300 dp each, beside the tree and the right panel): without it the
+entry is shown disabled. A narrow window or the phone's layout does not draw
+it and does not lose it, and a restart brings back no empty second pane. The
+phone has no rail, so no menu: its destinations are whole screens.
+
+A library with nothing in it shows its
+[invitation](getting-started.md#an-empty-library) in the pane with no note
+open on a wide window, and in the Files page on a phone, where the tree would
+only say there are no notes; it scrolls where the window is low and wraps at
+large text sizes.
+
 The sidebar's choice — column shown or hidden — is one, kept across places: hide
 it on Notes and it is hidden on Todo, and Home, which has none, does not change
 it. Pressing the place that is active shows or hides its column, as the toggle

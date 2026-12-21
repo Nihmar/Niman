@@ -91,7 +91,12 @@ foot, under the trash, either way, and the library, **New** and the trash
 are on the rail whatever the list says. At least one destination
 besides Settings stays shown: its switch is off-limits while it is the
 last one. The bar or the rail under or
-beside the list is a preview of the result.
+beside the list is a preview of the result. On a wide window the rail's
+own menu — a right click, or a long press, on a place — has **Hide from the
+rail**, which writes the same layout (this device's when it has one, else the
+library's): the place on screen gives way as it does here, and the entry is
+shown disabled while only two destinations are left
+([platforms](platforms.md#destinations)).
 
 They start in this order: Home, Notes, Todo, Journal, [Books](shelf.md),
 Study, Search, Quick note, Settings. Search and Quick note start **off**:

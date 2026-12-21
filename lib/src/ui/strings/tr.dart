@@ -2074,6 +2074,23 @@ final class TurkishStrings extends Strings {
   @override
   String get treeEmpty => 'Henüz not yok';
   @override
+  String get railHidePlace => 'Çubuktan gizle';
+  @override
+  String get emptyLibraryTitle => 'Burada henüz hiçbir şey yok';
+  @override
+  String get emptyLibraryBody =>
+      'Her not, seçtiğiniz klasördeki bir Markdown dosyasıdır.';
+  @override
+  String get emptyLibraryWrite => 'İlk notu yaz';
+  @override
+  String get emptyLibraryWriteHint => 'Ona bir ad ver ve yazmaya başla';
+  @override
+  String get emptyLibraryImportFolderHint => 'Bir Obsidian kasası da olur';
+  @override
+  String get emptyLibraryImportNotion => 'Notion’dan içe aktar';
+  @override
+  String get emptyLibraryImportNotionHint => 'Dışa aktarılan dosyadan';
+  @override
   String get selectANote => 'Not seçin';
   @override
   String get showListTooltip => 'Listeyi göster';
