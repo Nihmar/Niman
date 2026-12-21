@@ -3870,8 +3870,6 @@ final class SlovakStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Vymazať zo servera';
   @override
-  String get syncTooltip => 'Synchronizácia';
-  @override
   String get syncStageConnecting => 'Pripája sa k serveru…';
   @override
   String get syncStageComparing => 'Porovnáva sa so serverom…';
@@ -4179,9 +4177,8 @@ final class SlovakStrings extends Strings {
   String get tourCreateTitle => 'Vytvor poznámku';
   @override
   String get tourCreateBody =>
-      'Poznámky, zoznamy, hlasové poznámky, šablóny a priečinky '
-      'začínajú všetky tu. Rovnaká ponuka sa v telefóne objaví ako '
-      'okrúhle tlačidlo.';
+      'Poznámky, zoznamy, hlasové poznámky, šablóny, priečinky a rýchla '
+      'poznámka začínajú tu.';
   @override
   String get tourNoteTitle => 'Jedna poznámka naraz';
   @override
@@ -4212,17 +4209,50 @@ final class SlovakStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Otvoriť ho';
   @override
-  String get tourTabsTitle => 'Všetko je karta';
-  @override
-  String get tourTabsBody =>
-      'Poznámky, úlohy, hľadanie, rýchla poznámka, nastavenia. Paleta '
-      'príkazov dosiahne na všetky a na každý príkaz z klávesnice.';
-  @override
   String get tourDockTitle => 'Osnova, značky, história';
   @override
   String get tourDockBody =>
       'Osnova poznámky, jej značky a jej minulé verzie, vedľa. V '
       'telefóne ponuka poznámky otvorí tie isté tri.';
+  @override
+  String get tourLibraryTitle => 'Ponuka knižnice';
+  @override
+  String get tourLibraryBody =>
+      'Tvoja knižnica je pomenovaná na začiatku panela. Jej ponuka otvorí '
+      'inú knižnicu, ukáže synchronizáciu, naimportuje priečinok a zavrie '
+      'túto.';
+  @override
+  String get tourPlacesBody =>
+      'Domov, Poznámky, Úlohy, Denník, Knihy a Štúdium, každé so svojím '
+      'názvom. Pravý klik na jedno otvorí jeho ponuku: otvoriť ho vedľa '
+      'poznámok, alebo ho skryť z panela.';
+  @override
+  String get tourBarBody =>
+      'Štyri miesta, ktoré používaš najviac; vyberajú ich Nastavenia → '
+      'Navigácia. Ostatné sú pod Viac.';
+  @override
+  String get tourColumnTitle => 'Stĺpec pre každé miesto';
+  @override
+  String get tourColumnBody =>
+      'Vedľa poznámok má každé miesto vlastný stĺpec: strom Poznámok, '
+      'pohľady Úloh, mesiac Denníka, police Kníh, balíčky Štúdia. '
+      'Stlačenie miesta, na ktorom si, ho ukáže alebo skryje.';
+  @override
+  String get tourSearchBody =>
+      'Poznámky, úlohy, príkazy a nastavenia v jednom vyhľadávaní: píš, a '
+      'skočíš na jedno z nich alebo ho spustíš.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Plus otvorí list Nové: poznámku, úlohu, udalosť, dnešný záznam '
+      'denníka a ďalšie. Podržané urobí to, na čo miesto slúži.';
+  @override
+  String get tourMoreBody =>
+      'Miesta, ktoré panel vynecháva, potom knižnica — prepnutie, '
+      'synchronizácia, import, kôš — a Nastavenia.';
+  @override
+  String get tourNotePhoneBody =>
+      'Poznámka na obrazovke. Otvorené poznámky zostávajú otvorené: číslo '
+      'v jej paneli otvorí ich zoznam.';
   @override
   String welcomePageOf(int page, int of) => '$page z $of';
 

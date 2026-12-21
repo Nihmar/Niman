@@ -3866,8 +3866,6 @@ final class FinnishStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Poista palvelimelta';
   @override
-  String get syncTooltip => 'Synkronoi';
-  @override
   String get syncStageConnecting => 'Yhdistetään palvelimeen…';
   @override
   String get syncStageComparing => 'Verrataan palvelimeen…';
@@ -4175,9 +4173,8 @@ final class FinnishStrings extends Strings {
   String get tourCreateTitle => 'Tee muistiinpano';
   @override
   String get tourCreateBody =>
-      'Muistiinpanot, listat, äänimuistiinpanot, mallineet ja '
-      'kansiot alkavat kaikki täältä. Sama valikko näkyy '
-      'puhelimessa pyöreänä painikkeena.';
+      'Muistiinpanot, listat, äänimuistiinpanot, mallineet, kansiot ja '
+      'pikamuistiinpano alkavat kaikki täältä.';
   @override
   String get tourNoteTitle => 'Yksi muistiinpano kerrallaan';
   @override
@@ -4208,19 +4205,52 @@ final class FinnishStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Avaa se';
   @override
-  String get tourTabsTitle => 'Kaikki on välilehti';
-  @override
-  String get tourTabsBody =>
-      'Muistiinpanot, tehtävät, haku, pikamuistiinpano, asetukset. '
-      'Komentopaletti tavoittaa ne kaikki, ja jokaisen komennon, '
-      'näppäimistöltä.';
-  @override
   String get tourDockTitle => 'Jäsennys, tunnisteet, historia';
   @override
   String get tourDockBody =>
       'Muistiinpanon jäsennys, sen tunnisteet ja aiemmat versiot, '
       'vieressä. Puhelimessa muistiinpanon valikko avaa samat '
       'kolme.';
+  @override
+  String get tourLibraryTitle => 'Kirjastovalikko';
+  @override
+  String get tourLibraryBody =>
+      'Kirjastosi nimi on palkin kärjessä. Sen valikko avaa toisen '
+      'kirjaston, näyttää synkronoinnin, tuo kansion ja sulkee tämän.';
+  @override
+  String get tourPlacesBody =>
+      'Koti, Muistiinpanot, Tehtävät, Päiväkirja, Kirjat ja Opiskelu, '
+      'kukin omalla nimellään. Hiiren kakkospainike avaa paikan valikon: '
+      'avaa se muistiinpanojesi viereen tai piilota se palkista.';
+  @override
+  String get tourBarBody =>
+      'Neljä eniten käyttämääsi paikkaa; Asetukset → Navigointi valitsee '
+      'ne. Muut ovat kohdassa Lisää.';
+  @override
+  String get tourColumnTitle => 'Sarake jokaiselle paikalle';
+  @override
+  String get tourColumnBody =>
+      'Muistiinpanojen vieressä jokaisella paikalla on oma sarakkeensa: '
+      'Muistiinpanojen puu, Tehtävien näkymät, Päiväkirjan kuukausi, '
+      'Kirjojen hyllyt, Opiskelun pakat. Painaminen paikkaa, jossa olet, '
+      'näyttää tai piilottaa sen.';
+  @override
+  String get tourSearchBody =>
+      'Muistiinpanot, tehtävät, komennot ja asetukset yhdessä haussa: '
+      'kirjoita hypätäksesi johonkin tai suorittaaksesi sen.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Plus avaa Uusi-arkin: muistiinpano, tehtävä, tapahtuma, tämän '
+      'päivän päiväkirjamerkintä ja muut. Pitkään painettuna se tekee '
+      'sen, mihin paikka on tarkoitettu.';
+  @override
+  String get tourMoreBody =>
+      'Paikat, jotka palkki jättää pois, sitten kirjasto — vaihda, '
+      'synkronointi, tuonti, roskakori — ja Asetukset.';
+  @override
+  String get tourNotePhoneBody =>
+      'Näytön muistiinpano. Avaamasi muistiinpanot pysyvät auki: palkin '
+      'luku avaa luettelon.';
   @override
   String welcomePageOf(int page, int of) => '$page / $of';
 

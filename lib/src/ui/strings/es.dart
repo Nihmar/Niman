@@ -3898,8 +3898,6 @@ final class SpanishStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Eliminar del servidor';
   @override
-  String get syncTooltip => 'Sincronizar';
-  @override
   String get syncStageConnecting => 'Conectando con el servidor…';
   @override
   String get syncStageComparing => 'Comparando con el servidor…';
@@ -4206,9 +4204,8 @@ final class SpanishStrings extends Strings {
   String get tourCreateTitle => 'Crear una nota';
   @override
   String get tourCreateBody =>
-      'Notas, listas, notas de voz, plantillas y carpetas empiezan '
-      'todas aquí. El mismo menú aparece en el móvil como el botón '
-      'redondo.';
+      'Notas, listas, notas de voz, plantillas, carpetas y la nota rápida '
+      'empiezan todas aquí.';
   @override
   String get tourNoteTitle => 'Una nota a la vez';
   @override
@@ -4239,19 +4236,53 @@ final class SpanishStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Abrirla';
   @override
-  String get tourTabsTitle => 'Todo es una pestaña';
-  @override
-  String get tourTabsBody =>
-      'Notas, tareas, búsqueda, la nota rápida, ajustes. La '
-      'paleta de comandos llega a todas, y a cada comando, desde el '
-      'teclado.';
-  @override
   String get tourDockTitle => 'Esquema, etiquetas, historial';
   @override
   String get tourDockBody =>
       'El esquema de la nota, sus etiquetas y sus versiones '
       'pasadas, al lado. En el móvil el menú de la nota abre los '
       'mismos tres.';
+  @override
+  String get tourLibraryTitle => 'El menú de la biblioteca';
+  @override
+  String get tourLibraryBody =>
+      'Tu biblioteca aparece con su nombre al principio de la barra. Su '
+      'menú abre otra biblioteca, muestra la sincronización, importa una '
+      'carpeta y cierra esta.';
+  @override
+  String get tourPlacesBody =>
+      'Inicio, Notas, Tareas, Diario, Libros y Estudio, cada uno con su '
+      'nombre. Un clic derecho en uno abre su menú: abrirlo al lado de '
+      'tus notas, o ocultarlo de la barra.';
+  @override
+  String get tourBarBody =>
+      'Los cuatro lugares que más usas; Ajustes → Navegación los elige. '
+      'Los demás están en Más.';
+  @override
+  String get tourColumnTitle => 'Una columna para cada lugar';
+  @override
+  String get tourColumnBody =>
+      'Junto a las notas, cada lugar tiene su propia columna: el árbol de '
+      'Notas, las vistas de Tareas, el mes del Diario, las estanterías de '
+      'Libros, los mazos de Estudio. Pulsar el lugar en el que estás la '
+      'muestra o la oculta.';
+  @override
+  String get tourSearchBody =>
+      'Notas, tareas, comandos y ajustes en una sola búsqueda: escribe '
+      'para saltar a uno, o para ejecutarlo.';
+  @override
+  String get tourCreatePhoneBody =>
+      'El + abre la hoja Nuevo: una nota, una tarea, un evento, la '
+      'entrada de hoy del diario y el resto. Mantenido pulsado, hace lo '
+      'propio del lugar.';
+  @override
+  String get tourMoreBody =>
+      'Los lugares que la barra deja fuera, luego la biblioteca — '
+      'cambiar, sincronización, importar, papelera — y los Ajustes.';
+  @override
+  String get tourNotePhoneBody =>
+      'La nota en pantalla. Las notas que abriste siguen abiertas: el '
+      'número de su barra abre la lista.';
   @override
   String welcomePageOf(int page, int of) => '$page de $of';
 

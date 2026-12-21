@@ -148,11 +148,14 @@ final class ShellRail extends StatelessWidget {
       children: [
         SizedBox(height: touch ? (metrics.labelled ? 12 : 8) : 6),
         spaced(
-          RailLibraryItem(
-            metrics: metrics,
-            library: library,
-            sync: sync,
-            onPressed: actions.onLibraryMenu,
+          TourTarget(
+            id: TourTargets.library,
+            child: RailLibraryItem(
+              metrics: metrics,
+              library: library,
+              sync: sync,
+              onPressed: actions.onLibraryMenu,
+            ),
           ),
         ),
         if (touch) SizedBox(height: metrics.labelled ? 8 : 6),

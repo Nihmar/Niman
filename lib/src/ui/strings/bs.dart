@@ -3905,8 +3905,6 @@ final class BosnianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Obriši sa servera';
   @override
-  String get syncTooltip => 'Sinhronizuj';
-  @override
   String get syncStageConnecting => 'Povezivanje sa serverom…';
   @override
   String get syncStageComparing => 'Poređenje sa serverom…';
@@ -4224,9 +4222,8 @@ final class BosnianStrings extends Strings {
   String get tourCreateTitle => 'Stvori bilješku';
   @override
   String get tourCreateBody =>
-      'Bilješke, liste, glasovne bilješke, predlošci i mape svi '
-      'počinju ovdje. Isti se meni na telefonu pojavljuje kao '
-      'okruglo dugme.';
+      'Bilješke, liste, glasovne bilješke, predlošci, mape i brza '
+      'bilješka počinju ovdje.';
   @override
   String get tourNoteTitle => 'Jedna bilješka odjednom';
   @override
@@ -4256,17 +4253,49 @@ final class BosnianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Otvori ga';
   @override
-  String get tourTabsTitle => 'Sve je kartica';
-  @override
-  String get tourTabsBody =>
-      'Bilješke, zadaci, pretraga, brza bilješka, postavke. Paleta '
-      'naredbi doseže svaku, i svaku naredbu, s tastature.';
-  @override
   String get tourDockTitle => 'Struktura, oznake, historija';
   @override
   String get tourDockBody =>
       'Struktura bilješke, njene oznake i njene prošle verzije, '
       'pored. Na telefonu meni bilješke otvara ista tri.';
+  @override
+  String get tourLibraryTitle => 'Meni biblioteke';
+  @override
+  String get tourLibraryBody =>
+      'Tvoja biblioteka ima ime na vrhu trake. Njen meni otvara drugu '
+      'biblioteku, prikazuje sinhronizaciju, uvozi mapu i zatvara ovu.';
+  @override
+  String get tourPlacesBody =>
+      'Početna, Bilješke, Zadaci, Dnevnik, Knjige i Učenje, svako sa '
+      'svojim imenom. Desni klik na jedno otvara njegov meni: otvori ga '
+      'uz bilješke ili ga sakrij iz trake.';
+  @override
+  String get tourBarBody =>
+      'Četiri mjesta koja najviše koristiš; biraju se u Podešavanja → '
+      'Navigacija. Ostala su pod Više.';
+  @override
+  String get tourColumnTitle => 'Kolona za svako mjesto';
+  @override
+  String get tourColumnBody =>
+      'Uz bilješke svako mjesto ima svoju kolonu: stablo Bilješki, '
+      'prikaze Zadataka, mjesec Dnevnika, police Knjiga, špilove Učenja. '
+      'Pritisak na mjesto na kojem si prikazuje je ili skriva.';
+  @override
+  String get tourSearchBody =>
+      'Bilješke, zadaci, naredbe i podešavanja u jednoj pretrazi: upiši '
+      'da skočiš na jedno od njih ili ga pokreneš.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Plus otvara list Novo: bilješku, zadatak, događaj, današnji unos u '
+      'dnevnik i ostalo. Zadržan radi ono čemu je mjesto namijenjeno.';
+  @override
+  String get tourMoreBody =>
+      'Mjesta koja traka izostavlja, zatim biblioteka — promjena, '
+      'sinhronizacija, uvoz, korpa — i Podešavanja.';
+  @override
+  String get tourNotePhoneBody =>
+      'Bilješka na ekranu. Otvorene bilješke ostaju otvorene: broj na '
+      'njenoj traci otvara njihovu listu.';
   @override
   String welcomePageOf(int page, int of) => '$page od $of';
 

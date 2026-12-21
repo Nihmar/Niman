@@ -3940,8 +3940,6 @@ final class GermanStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Vom Server löschen';
   @override
-  String get syncTooltip => 'Synchronisieren';
-  @override
   String get syncStageConnecting => 'Verbindung zum Server…';
   @override
   String get syncStageComparing => 'Vergleich mit dem Server…';
@@ -4256,9 +4254,8 @@ final class GermanStrings extends Strings {
   String get tourCreateTitle => 'Eine Notiz anlegen';
   @override
   String get tourCreateBody =>
-      'Notizen, Listen, Sprachnotizen, Vorlagen und Ordner beginnen '
-      'alle hier. Dasselbe Menü erscheint auf dem Handy als runder '
-      'Knopf.';
+      'Notizen, Listen, Sprachnotizen, Vorlagen, Ordner und die '
+      'Schnellnotiz beginnen alle hier.';
   @override
   String get tourNoteTitle => 'Eine Notiz nach der anderen';
   @override
@@ -4289,19 +4286,53 @@ final class GermanStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Öffnen';
   @override
-  String get tourTabsTitle => 'Alles ist ein Tab';
-  @override
-  String get tourTabsBody =>
-      'Notizen, Aufgaben, Suche, die Schnellnotiz, Einstellungen. '
-      'Die Befehlspalette erreicht sie alle, und jeden Befehl, über '
-      'die Tastatur.';
-  @override
   String get tourDockTitle => 'Gliederung, Tags, Verlauf';
   @override
   String get tourDockBody =>
       'Die Gliederung der Notiz, ihre Tags und ihre früheren '
       'Versionen, daneben. Auf dem Handy öffnet das Notizmenü '
       'dieselben drei.';
+  @override
+  String get tourLibraryTitle => 'Das Bibliotheksmenü';
+  @override
+  String get tourLibraryBody =>
+      'Deine Bibliothek steht oben in der Leiste. Ihr Menü öffnet eine '
+      'andere Bibliothek, zeigt die Synchronisierung, importiert einen '
+      'Ordner und schließt diese.';
+  @override
+  String get tourPlacesBody =>
+      'Start, Notizen, Aufgaben, Tagebuch, Bücher und Lernen, jeweils mit '
+      'Namen. Ein Rechtsklick auf einen öffnet sein Menü: neben deinen '
+      'Notizen zeigen oder aus der Leiste ausblenden.';
+  @override
+  String get tourBarBody =>
+      'Die vier Orte, die du am meisten nutzt; Einstellungen → Navigation '
+      'wählt sie aus. Die übrigen findest du unter Mehr.';
+  @override
+  String get tourColumnTitle => 'Eine Spalte für jeden Ort';
+  @override
+  String get tourColumnBody =>
+      'Neben den Notizen hat jeder Ort seine eigene Spalte: den Baum von '
+      'Notizen, die Ansichten von Aufgaben, den Monat des Tagebuchs, die '
+      'Regale von Bücher, die Stapel von Lernen. Ein Klick auf den '
+      'aktiven Ort zeigt oder verbirgt sie.';
+  @override
+  String get tourSearchBody =>
+      'Notizen, Aufgaben, Befehle und Einstellungen in einer Suche: '
+      'tippe, um zu einem zu springen oder ihn auszuführen.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Das + öffnet das Blatt Neu: eine Notiz, eine Aufgabe, ein Termin, '
+      'der heutige Tagebucheintrag und mehr. Gedrückt gehalten, macht es '
+      'das, wofür der Ort da ist.';
+  @override
+  String get tourMoreBody =>
+      'Die Orte, die die Leiste auslässt, dann die Bibliothek — wechseln, '
+      'Synchronisierung, Import, Papierkorb — und die Einstellungen.';
+  @override
+  String get tourNotePhoneBody =>
+      'Die Notiz auf dem Bildschirm. Die geöffneten Notizen bleiben '
+      'offen: die Zahl in ihrer Leiste öffnet die Liste.';
   @override
   String welcomePageOf(int page, int of) => '$page von $of';
 

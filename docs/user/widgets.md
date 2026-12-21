@@ -22,7 +22,7 @@ short setup dialog: pick the library from the ones you have open
   ticking one in the widget keeps the filter. Reconfigure the widget (see
   below) to change it; the setup dialog shows the filter it has. A saved
   filter, a due range and a sort are not offered yet.
-- **Sections:** the open tasks are grouped as the Todo tab does when
+- **Sections:** the open tasks are grouped as Todo does when
   sorted by due date — **Overdue**, **Today**, **Next 7 days**,
   **Later**, **No date** — each heading with its count. A section with no
   task is not shown. Within a section the order is the tab's: due date,
@@ -104,7 +104,7 @@ Todos**, **Niman Note**, **Niman Study**, in a small, a medium or a large size.
 What is the same as on Android: the rows, the sections and their counts, the
 meta line, the app's colours (they follow the app, not the system), the
 sentence a widget gives when its feature is off in [Features](features.md),
-and a tap that opens the app on the library's Todo tab, on Study, on the note
+and a tap that opens the app on the library's Todo, on Study, on the note
 or on Settings → Features.
 
 What differs:

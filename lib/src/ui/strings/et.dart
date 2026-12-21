@@ -3801,8 +3801,6 @@ final class EstonianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Kustuta serverist';
   @override
-  String get syncTooltip => 'Sünkrooni';
-  @override
   String get syncStageConnecting => 'Serveriga ühendamine…';
   @override
   String get syncStageComparing => 'Serveriga võrdlemine…';
@@ -4101,8 +4099,8 @@ final class EstonianStrings extends Strings {
   String get tourCreateTitle => 'Loo märge';
   @override
   String get tourCreateBody =>
-      'Märkmed, nimekirjad, häälemärkmed, mallid ja kaustad algavad '
-      'kõik siit. Sama menüü ilmub telefonis ümmarguse nupuna.';
+      'Märkmed, nimekirjad, häälemärkmed, mallid, kaustad ja kiirmärge '
+      'algavad kõik siit.';
   @override
   String get tourNoteTitle => 'Üks märge korraga';
   @override
@@ -4131,17 +4129,50 @@ final class EstonianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Ava see';
   @override
-  String get tourTabsTitle => 'Kõik on vaheleht';
-  @override
-  String get tourTabsBody =>
-      'Märkmed, ülesanded, otsing, kiirmärge, seaded. Käsukataloog '
-      'jõuab kõigini ja iga käsuni klaviatuurilt.';
-  @override
   String get tourDockTitle => 'Liigendus, sildid, ajalugu';
   @override
   String get tourDockBody =>
       'Märkme liigendus, selle sildid ja varasemad versioonid, '
       'kõrval. Telefonis avab märkme menüü samad kolm.';
+  @override
+  String get tourLibraryTitle => 'Kogu menüü';
+  @override
+  String get tourLibraryBody =>
+      'Sinu kogu nimi on ribal esimesena. Selle menüü avab teise kogu, '
+      'näitab sünkroonimist, impordib kausta ja sulgeb selle.';
+  @override
+  String get tourPlacesBody =>
+      'Avaleht, Märkmed, Ülesanded, Päevik, Raamatud ja Õppimine, igaüks '
+      'oma nimega. Paremklõps ühel avab selle menüü: ava see märkmete '
+      'kõrval või peida see ribalt.';
+  @override
+  String get tourBarBody =>
+      'Neli kohta, mida kasutad kõige rohkem; need valib Seaded → '
+      'Navigeerimine. Ülejäänud on jaotises Veel.';
+  @override
+  String get tourColumnTitle => 'Veerg igale kohale';
+  @override
+  String get tourColumnBody =>
+      'Märkmete kõrval on igal kohal oma veerg: Märkmete puu, Ülesannete '
+      'vaated, Päeviku kuu, Raamatute riiulid, Õppimise pakid. Koha '
+      'vajutamine, kus oled, näitab või peidab selle.';
+  @override
+  String get tourSearchBody =>
+      'Märkmed, ülesanded, käsud ja seaded ühes otsingus: kirjuta, et '
+      'hüpata ühe juurde või see käivitada.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Plussmärk avab lehe Uus: märke, ülesande, sündmuse, tänase päeviku '
+      'sissekande ja muu. Pikalt all hoides teeb see seda, milleks koht '
+      'on.';
+  @override
+  String get tourMoreBody =>
+      'Kohad, mille riba välja jätab, siis kogu — vaheta, sünkroonimine, '
+      'import, prügikast — ja Seaded.';
+  @override
+  String get tourNotePhoneBody =>
+      'Märge ekraanil. Avatud märked jäävad lahti: ribal olev arv avab '
+      'nende loendi.';
   @override
   String welcomePageOf(int page, int of) => '$page / $of';
 

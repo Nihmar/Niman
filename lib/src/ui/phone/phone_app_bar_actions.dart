@@ -7,6 +7,8 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/tour/tour_steps.dart';
+import 'package:niman/src/ui/tour/tour_targets.dart';
 
 /// The right of a place's app bar.
 final class PhoneAppBarActions extends StatelessWidget {
@@ -31,11 +33,14 @@ final class PhoneAppBarActions extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        IconButton(
-          key: const Key('phone-search'),
-          tooltip: AppStrings.tabSearch,
-          icon: const Icon(Icons.search),
-          onPressed: onSearch,
+        TourTarget(
+          id: TourTargets.search,
+          child: IconButton(
+            key: const Key('phone-search'),
+            tooltip: AppStrings.tabSearch,
+            icon: const Icon(Icons.search),
+            onPressed: onSearch,
+          ),
         ),
         ?openNotes,
         SizedBox(width: slot, child: own),

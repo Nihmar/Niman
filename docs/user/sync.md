@@ -67,14 +67,14 @@ library item. You can keep writing either
 way. Open notes are saved before a manual sync, and a note that sync
 updated is reloaded.
 
-The icon's **panel** — the status, what is queued or failed, the
-conflicts, *Sync now* and the settings — opens with a long press, or by
-itself when the last sync left something to look at. On a phone a right
-click opens it without syncing. On a wide window the library item of the
-rail carries the sync's state on its corner: a dot in the status' color when
-the last run left something to look at, a small turning glyph while one runs.
-Its menu has the status line, with **Resolve** (or **Show**) opening the panel
-as a pop-up, and **Sync now**.
+The **panel** — the status, what is queued or failed, the conflicts, *Sync
+now* and the settings — is opened from the **Sync** row of **More** on a
+phone, which says the state at its right (a conflict in the warning color).
+On a wide window the library item of the rail carries the sync's state on its
+corner: a dot in the status' color when the last run left something to look
+at, a small turning glyph while one runs. Its menu has the status line, with
+**Resolve** (or **Show**) opening the panel as a pop-up, and **Sync now**.
+More carries the same dot on its bar item.
 
 On a desktop the sync settings open as a floating window over the note,
 so the tree and the open note stay where they are; on a phone they are a

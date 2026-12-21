@@ -3814,8 +3814,6 @@ final class LatvianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Dzēst no servera';
   @override
-  String get syncTooltip => 'Sinhronizēt';
-  @override
   String get syncStageConnecting => 'Savienojas ar serveri…';
   @override
   String get syncStageComparing => 'Salīdzina ar serveri…';
@@ -4120,8 +4118,8 @@ final class LatvianStrings extends Strings {
   String get tourCreateTitle => 'Izveido piezīmi';
   @override
   String get tourCreateBody =>
-      'Piezīmes, saraksti, balss piezīmes, veidnes un mapes visas '
-      'sākas šeit. Tā pati izvēlne tālrunī parādās kā apaļā poga.';
+      'Piezīmes, saraksti, balss piezīmes, veidnes, mapes un ātrā piezīme '
+      'sākas visas šeit.';
   @override
   String get tourNoteTitle => 'Viena piezīme vienlaikus';
   @override
@@ -4150,18 +4148,51 @@ final class LatvianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Atver to';
   @override
-  String get tourTabsTitle => 'Viss ir cilne';
-  @override
-  String get tourTabsBody =>
-      'Piezīmes, uzdevumi, meklēšana, ātrā piezīme, iestatījumi. '
-      'Komandu palete sasniedz visus, un katru komandu, no '
-      'tastatūras.';
-  @override
   String get tourDockTitle => 'Struktūra, cilpes, vēsture';
   @override
   String get tourDockBody =>
       'Piezīmes struktūra, tās cilpes un iepriekšējās versijas, '
       'blakus. Tālrunī piezīmes izvēlne atver tos pašus trīs.';
+  @override
+  String get tourLibraryTitle => 'Bibliotēkas izvēlne';
+  @override
+  String get tourLibraryBody =>
+      'Tava bibliotēka ir nosaukta joslas sākumā. Tās izvēlne atver citu '
+      'bibliotēku, parāda sinhronizāciju, importē mapi un aizver šo.';
+  @override
+  String get tourPlacesBody =>
+      'Sākums, Piezīmes, Uzdevumi, Dienasgrāmata, Grāmatas un Mācības, '
+      'katrs ar savu nosaukumu. Labais klikšķis uz viena atver tā '
+      'izvēlni: atver to blakus piezīmēm vai paslēp no joslas.';
+  @override
+  String get tourBarBody =>
+      'Četras vietas, ko lieto visvairāk; tās izvēlas Iestatījumi → '
+      'Navigācija. Pārējās ir sadaļā Vairāk.';
+  @override
+  String get tourColumnTitle => 'Sleja katrai vietai';
+  @override
+  String get tourColumnBody =>
+      'Blakus piezīmēm katrai vietai ir sava sleja: Piezīmju koks, '
+      'Uzdevumu skati, Dienasgrāmatas mēnesis, Grāmatu plaukti, Mācību '
+      'komplekti. Nospiežot vietu, kurā esi, sleja tiek parādīta vai '
+      'paslēpta.';
+  @override
+  String get tourSearchBody =>
+      'Piezīmes, uzdevumi, komandas un iestatījumi vienā meklēšanā: '
+      'raksti, lai pārietu uz vienu no tiem vai to izpildītu.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Pluss atver lapu Jauns: piezīmi, uzdevumu, notikumu, šodienas '
+      'dienasgrāmatas ierakstu un citu. Turot nospiestu, tas veido to, '
+      'kam vieta paredzēta.';
+  @override
+  String get tourMoreBody =>
+      'Vietas, ko josla izlaiž, pēc tam bibliotēka — pārslēgšana, '
+      'sinhronizācija, imports, konteiners — un Iestatījumi.';
+  @override
+  String get tourNotePhoneBody =>
+      'Piezīme ekrānā. Atvērtās piezīmes paliek atvērtas: skaitlis tās '
+      'joslā atver to sarakstu.';
   @override
   String welcomePageOf(int page, int of) => '$page / $of';
 

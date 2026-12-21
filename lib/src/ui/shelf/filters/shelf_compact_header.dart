@@ -14,10 +14,12 @@ import 'package:niman/src/ui/strings.dart';
 /// button, and the state chips with the order and the filters.
 final class ShelfCompactHeader extends StatelessWidget {
   /// The header over [controls]; [onCatalogs] opens the catalogs, and the
-  /// button is left out while it is null or the catalogs are off.
+  /// button is left out while it is null or the catalogs are off. A page
+  /// of the phone's has its way back, [onBack], before the title.
   const new({
     required this.controls,
     required this.onCatalogs,
+    required this.onBack,
     required this.searching,
     required this.onSearch,
     required this.onClose,
@@ -29,6 +31,9 @@ final class ShelfCompactHeader extends StatelessWidget {
 
   /// Opens the catalogs.
   final VoidCallback? onCatalogs;
+
+  /// Goes back from the page, or null where the header is not a page's.
+  final VoidCallback? onBack;
 
   /// Whether the search box is open.
   final bool searching;
@@ -58,6 +63,7 @@ final class ShelfCompactHeader extends StatelessWidget {
       children: [
         ShelfCompactRow(
           title: AppStrings.tabShelf,
+          onBack: onBack,
           searching: searching,
           text: controls.filter.text,
           onText: (text) =>

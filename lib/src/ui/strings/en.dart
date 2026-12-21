@@ -3804,8 +3804,6 @@ final class EnglishStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Delete from server';
   @override
-  String get syncTooltip => 'Sync';
-  @override
   String get syncStageConnecting => 'Connecting to the server…';
   @override
   String get syncStageComparing => 'Comparing with the server…';
@@ -4100,9 +4098,8 @@ final class EnglishStrings extends Strings {
   String get tourCreateTitle => 'Make a note';
   @override
   String get tourCreateBody =>
-      'Notes, list notes, voice notes, templates and folders all '
-      'start here. The same menu appears on a phone as the round '
-      'button.';
+      'Notes, list notes, voice notes, templates, folders and the quick '
+      'note all start here.';
   @override
   String get tourNoteTitle => 'One note at a time';
   @override
@@ -4132,18 +4129,52 @@ final class EnglishStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Open it';
   @override
-  String get tourTabsTitle => 'Everything is a tab';
-  @override
-  String get tourTabsBody =>
-      'Notes, tasks, search, the quick note, settings. The command '
-      'palette reaches every one of them, and every command, from '
-      'the keyboard.';
-  @override
   String get tourDockTitle => 'Outline, tags, history';
   @override
   String get tourDockBody =>
       'The outline of the note, its tags and its past versions, '
       'beside it. On a phone the note menu opens the same three.';
+  @override
+  String get tourLibraryTitle => 'The library menu';
+  @override
+  String get tourLibraryBody =>
+      'Your library is named at the head of the rail. Its menu opens '
+      'another library, shows the sync, imports a folder and closes this '
+      'one.';
+  @override
+  String get tourPlacesBody =>
+      'Home, Notes, Todo, Journal, Books and Study, each with its name. A '
+      'right click on one opens its menu: show it beside your notes, or '
+      'hide it from the rail.';
+  @override
+  String get tourBarBody =>
+      'The four places you use most; Settings → Navigation chooses them. '
+      'The others are under More.';
+  @override
+  String get tourColumnTitle => 'A column for each place';
+  @override
+  String get tourColumnBody =>
+      'Beside the notes, each place has its own column: the tree of '
+      'Notes, the views of Todo, the month of the Journal, the shelves of '
+      'Books, the decks of Study. Pressing the place you are on shows or '
+      'hides it.';
+  @override
+  String get tourSearchBody =>
+      'Notes, tasks, commands and settings in one search: type to jump to '
+      'one, or to run it.';
+  @override
+  String get tourCreatePhoneBody =>
+      "The + opens the New sheet: a note, a task, an event, today's "
+      'journal entry and the rest. Held down, it makes what the place is '
+      'for.';
+  @override
+  String get tourMoreBody =>
+      'The places the bar leaves out, then the library — switch, sync, '
+      'import, trash — and Settings.';
+  @override
+  String get tourNotePhoneBody =>
+      'The note on screen. The notes you opened stay open: the count in '
+      'its bar opens the list of them.';
   @override
   String welcomePageOf(int page, int of) => '$page of $of';
 

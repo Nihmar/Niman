@@ -41,6 +41,7 @@ final class ShelfHeader extends StatefulWidget {
     this.columnBeside = false,
     this.onCatalogs,
     this.back,
+    this.onBack,
     super.key,
   });
 
@@ -79,6 +80,10 @@ final class ShelfHeader extends StatefulWidget {
   /// open it closes and empties it. Without one, the header's own pop
   /// handler does, which is right only where no other one shares the route.
   final ShelfBack? back;
+
+  /// Goes back from the page, where the header's title row holds the way
+  /// back (a phone's page); null where it does not.
+  final VoidCallback? onBack;
 
   /// Finds the authors.
   final ShelfNameLoader authors;
@@ -172,6 +177,7 @@ final class _ShelfHeaderState extends State<ShelfHeader> {
       child: ShelfCompactHeader(
         controls: controls,
         onCatalogs: widget.onCatalogs,
+        onBack: widget.onBack,
         searching: _searching,
         onSearch: () => setState(() => _searching = true),
         onClose: _closeBox,

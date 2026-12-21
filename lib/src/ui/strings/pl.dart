@@ -3931,8 +3931,6 @@ final class PolishStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Usuń z serwera';
   @override
-  String get syncTooltip => 'Synchronizuj';
-  @override
   String get syncStageConnecting => 'Łączenie z serwerem…';
   @override
   String get syncStageComparing => 'Porównywanie z serwerem…';
@@ -4256,9 +4254,8 @@ final class PolishStrings extends Strings {
   String get tourCreateTitle => 'Utwórz notatkę';
   @override
   String get tourCreateBody =>
-      'Notatki, listy, notatki głosowe, szablony i katalogi '
-      'zaczynają się tutaj. To samo menu pojawia się w telefonie '
-      'jako okrągły przycisk.';
+      'Notatki, listy, notatki głosowe, szablony, katalogi i szybka '
+      'notatka zaczynają się tutaj.';
   @override
   String get tourNoteTitle => 'Jedna notatka naraz';
   @override
@@ -4288,18 +4285,52 @@ final class PolishStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Otwórz ją';
   @override
-  String get tourTabsTitle => 'Wszystko to karta';
-  @override
-  String get tourTabsBody =>
-      'Notatki, zadania, wyszukiwanie, szybka notatka, ustawienia. '
-      'Paleta poleceń dociera do każdej z nich, i do każdego '
-      'polecenia, z klawiatury.';
-  @override
   String get tourDockTitle => 'Konspekt, tagi, historia';
   @override
   String get tourDockBody =>
       'Konspekt notatki, jej tagi i poprzednie wersje, obok. W '
       'telefonie menu notatki otwiera te same trzy.';
+  @override
+  String get tourLibraryTitle => 'Menu biblioteki';
+  @override
+  String get tourLibraryBody =>
+      'Twoja biblioteka ma swoją nazwę na początku paska. Jej menu '
+      'otwiera inną bibliotekę, pokazuje synchronizację, importuje '
+      'katalog i zamyka tę.';
+  @override
+  String get tourPlacesBody =>
+      'Start, Notatki, Do zrobienia, Dziennik, Książki i Nauka, każde z '
+      'własną nazwą. Prawy klik na jednym otwiera jego menu: otwórz je '
+      'obok notatek albo ukryj z paska.';
+  @override
+  String get tourBarBody =>
+      'Cztery miejsca, których używasz najczęściej; wybierają je '
+      'Ustawienia → Nawigacja. Pozostałe są pod Więcej.';
+  @override
+  String get tourColumnTitle => 'Kolumna dla każdego miejsca';
+  @override
+  String get tourColumnBody =>
+      'Obok notatek każde miejsce ma własną kolumnę: drzewo Notatek, '
+      'widoki Do zrobienia, miesiąc Dziennika, półki Książek, talie '
+      'Nauki. Naciśnięcie miejsca, w którym jesteś, pokazuje ją lub '
+      'ukrywa.';
+  @override
+  String get tourSearchBody =>
+      'Notatki, zadania, polecenia i ustawienia w jednym wyszukiwaniu: '
+      'wpisz, aby przejść do jednego z nich lub go uruchomić.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Plus otwiera arkusz Nowa: notatkę, zadanie, wydarzenie, dzisiejszy '
+      'wpis w dzienniku i resztę. Przytrzymany robi to, do czego służy '
+      'miejsce.';
+  @override
+  String get tourMoreBody =>
+      'Miejsca, które pasek pomija, potem biblioteka — zmiana, '
+      'synchronizacja, import, kosz — i Ustawienia.';
+  @override
+  String get tourNotePhoneBody =>
+      'Notatka na ekranie. Otwarte notatki zostają otwarte: liczba na jej '
+      'pasku otwiera ich listę.';
   @override
   String welcomePageOf(int page, int of) => '$page z $of';
 

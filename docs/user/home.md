@@ -9,7 +9,7 @@ Home is one of the [Features](features.md): switched off there, the library has 
 ## Where it is
 
 Home is one of the destinations of the navigation: in the phone's bottom
-bar, and in the desktop's rail (`Ctrl/⌘+6`, or *Go to: Home* in the
+bar, and in the desktop's rail (`Ctrl/⌘+1`, or *Go to: Home* in the
 command palette). Move or hide it in **Settings → Navigation**, like any
 other destination (see [settings](settings.md#navigation)). A library
 still opens where it always did.
@@ -32,8 +32,8 @@ the tiles use the width.
   entry; a tap opens it. With no entry yet, *Write today's entry* makes
   it.
 - **Tasks due** — the open tasks of `todo.txt`, due soonest first, in the
-  order the Todo tab and the home-screen widget use. Check one off right
-  there; a tap on a task opens the Todo tab.
+  order the Todo place and the home-screen widget use. Check one off right
+  there; a tap on a task opens Todo.
 - **Events today** — today's events from the library's `calendar.txt`,
   with the goals that cover the day over them (see
   [journal](journal.md#the-days-events)); a repeating event
@@ -115,7 +115,7 @@ bin to remove, a tap to edit one, *Add action* for another.
 
 Every action of the Home on show is also in the [command
 palette](shortcuts.md): type its name, and *Home: Meeting…* runs it from
-anywhere, the Home's tab hidden or not. An action has no keyboard
+anywhere, Home hidden from the rail or not. An action has no keyboard
 shortcut of its own.
 
 ## Editing the Home

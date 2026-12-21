@@ -3870,8 +3870,6 @@ final class SwedishStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Ta bort från servern';
   @override
-  String get syncTooltip => 'Synka';
-  @override
   String get syncStageConnecting => 'Ansluter till servern…';
   @override
   String get syncStageComparing => 'Jämför med servern…';
@@ -4170,9 +4168,8 @@ final class SwedishStrings extends Strings {
   String get tourCreateTitle => 'Skapa en anteckning';
   @override
   String get tourCreateBody =>
-      'Anteckningar, listor, röstanteckningar, mallar och mappar '
-      'börjar alla här. Samma meny visas i telefonen som den runda '
-      'knappen.';
+      'Anteckningar, listor, röstanteckningar, mallar, mappar och '
+      'snabbanteckningen börjar alla här.';
   @override
   String get tourNoteTitle => 'En anteckning i taget';
   @override
@@ -4203,19 +4200,54 @@ final class SwedishStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Öppna den';
   @override
-  String get tourTabsTitle => 'Allt är en flik';
-  @override
-  String get tourTabsBody =>
-      'Anteckningar, uppgifter, sökning, snabbanteckningen, inställningar. '
-      'Kommandopaletten når alla, och varje kommando, från '
-      'tangentbordet.';
-  @override
   String get tourDockTitle => 'Disposition, taggar, historik';
   @override
   String get tourDockBody =>
       'Anteckningens disposition, dess taggar och tidigare '
       'versioner, bredvid. I telefonen öppnar anteckningsmenyn '
       'samma tre.';
+  @override
+  String get tourLibraryTitle => 'Biblioteksmenyn';
+  @override
+  String get tourLibraryBody =>
+      'Ditt bibliotek står med sitt namn överst i fältet. Dess meny '
+      'öppnar ett annat bibliotek, visar synkroniseringen, importerar en '
+      'mapp och stänger det här.';
+  @override
+  String get tourPlacesBody =>
+      'Hem, Anteckningar, Att göra, Dagbok, Böcker och Studera, var och '
+      'en med sitt namn. Ett högerklick på en plats öppnar dess meny: '
+      'öppna den vid sidan av dina anteckningar, eller dölj den från '
+      'fältet.';
+  @override
+  String get tourBarBody =>
+      'De fyra platser du använder mest; Inställningar → Navigering '
+      'väljer dem. De andra finns under Mer.';
+  @override
+  String get tourColumnTitle => 'En kolumn för varje plats';
+  @override
+  String get tourColumnBody =>
+      'Bredvid anteckningarna har varje plats sin egen kolumn: trädet i '
+      'Anteckningar, vyerna i Att göra, månaden i Dagbok, hyllorna i '
+      'Böcker, högarna i Studera. Ett tryck på platsen du är på visar '
+      'eller döljer den.';
+  @override
+  String get tourSearchBody =>
+      'Anteckningar, uppgifter, kommandon och inställningar i en sökning: '
+      'skriv för att hoppa till en av dem eller köra den.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Plustecknet öppnar bladet Ny: en anteckning, en uppgift, en '
+      'händelse, dagens dagboksanteckning och resten. Hållet nedtryckt '
+      'gör det det platsen är till för.';
+  @override
+  String get tourMoreBody =>
+      'Platserna som fältet lämnar utanför, sedan biblioteket — byt, '
+      'synkronisering, import, papperskorg — och Inställningar.';
+  @override
+  String get tourNotePhoneBody =>
+      'Anteckningen på skärmen. Anteckningarna du öppnat förblir öppna: '
+      'talet i dess fält öppnar listan.';
   @override
   String welcomePageOf(int page, int of) => '$page av $of';
 

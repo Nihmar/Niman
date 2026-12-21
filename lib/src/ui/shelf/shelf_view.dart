@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/shelf/catalog_browser.dart';
@@ -26,7 +27,15 @@ import 'package:niman/src/ui/shelf/shelf_shape.dart';
 final class ShelfView extends StatelessWidget {
   /// The page of [place]; [columnBeside] says its column stands beside it,
   /// where the header leaves out what the column offers.
-  const new({required this.place, this.columnBeside = false, super.key});
+  ///
+  /// [wayBack] holds what a phone's page goes back by, null while the Books
+  /// are not a page: the header's title row then starts with the back arrow.
+  const new({
+    required this.place,
+    this.columnBeside = false,
+    this.wayBack,
+    super.key,
+  });
 
   /// The Shelf's state.
   final ShelfPlace place;
@@ -34,11 +43,14 @@ final class ShelfView extends StatelessWidget {
   /// Whether the column is on screen beside the page.
   final bool columnBeside;
 
+  /// The way back of the phone's page, once there is one.
+  final ValueListenable<VoidCallback?>? wayBack;
+
   /// The library page's header: the search, the filters and the order, with
   /// the read states and the **Catalogs** button where no column beside the
   /// page offers them.
   Widget _header(BuildContext context) => ListenableBuilder(
-    listenable: place.grid,
+    listenable: Listenable.merge([place.grid, wayBack]),
     builder: (context, _) {
       final grid = place.grid;
       return Padding(
@@ -57,6 +69,7 @@ final class ShelfView extends StatelessWidget {
           authors: place.authors,
           series: place.series,
           back: place.back,
+          onBack: isWideShell(context) ? null : wayBack?.value,
         ),
       );
     },

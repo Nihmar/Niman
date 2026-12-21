@@ -2116,7 +2116,6 @@ abstract base class Strings {
   String syncMassDeleteTitle(int count);
   String syncMassDeleteBody(int count, int total);
   String get syncMassDeleteConfirm;
-  String get syncTooltip;
   String get syncStageConnecting;
   String get syncStageComparing;
   String syncStageApplying(int done, int total);
@@ -2242,8 +2241,16 @@ abstract base class Strings {
   String get tourCheatsheetTitle;
   String get tourCheatsheetBody;
   String get tourCheatsheetOpen;
-  String get tourTabsTitle;
-  String get tourTabsBody;
+  String get tourLibraryTitle;
+  String get tourLibraryBody;
+  String get tourPlacesBody;
+  String get tourBarBody;
+  String get tourColumnTitle;
+  String get tourColumnBody;
+  String get tourSearchBody;
+  String get tourCreatePhoneBody;
+  String get tourMoreBody;
+  String get tourNotePhoneBody;
   String get tourDockTitle;
   String get tourDockBody;
   String welcomePageOf(int page, int of);

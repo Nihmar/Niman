@@ -3433,8 +3433,6 @@ final class ChineseStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => '从服务器删除';
   @override
-  String get syncTooltip => '同步';
-  @override
   String get syncStageConnecting => '正在连接服务器…';
   @override
   String get syncStageComparing => '正在与服务器比较…';
@@ -3675,7 +3673,7 @@ final class ChineseStrings extends Strings {
   @override
   String get tourCreateTitle => '新建一条笔记';
   @override
-  String get tourCreateBody => '笔记、清单、语音笔记、模板和文件夹都从这里开始。手机上同一个菜单就是那个圆形按钮。';
+  String get tourCreateBody => '笔记、列表、语音笔记、模板、文件夹和快速笔记都从这里开始。';
   @override
   String get tourNoteTitle => '一次一条笔记';
   @override
@@ -3696,13 +3694,37 @@ final class ChineseStrings extends Strings {
   @override
   String get tourCheatsheetOpen => '打开它';
   @override
-  String get tourTabsTitle => '一切都是标签页';
-  @override
-  String get tourTabsBody => '笔记、任务、搜索、快速笔记、设置。命令面板用键盘就能到达每一个，以及每一条命令。';
-  @override
   String get tourDockTitle => '大纲、标签、历史';
   @override
   String get tourDockBody => '笔记的大纲、标签和过去的版本，就在旁边。手机上笔记菜单会打开同样这三样。';
+  @override
+  String get tourLibraryTitle => '文库菜单';
+  @override
+  String get tourLibraryBody =>
+      '你的文库名称显示在侧栏最上方。它的菜单可以打开另一个文库、查看同步、'
+      '导入文件夹，或关闭当前文库。';
+  @override
+  String get tourPlacesBody =>
+      '主页、笔记、待办、日记、书籍和学习，各有各的名字。右键点击其中一个会'
+      '打开它的菜单：在笔记旁边打开，或从侧栏隐藏。';
+  @override
+  String get tourBarBody => '你最常用的四个位置，在“设置 → 导航”中选择。其余的在“更多”里。';
+  @override
+  String get tourColumnTitle => '每个位置一列';
+  @override
+  String get tourColumnBody =>
+      '笔记旁边，每个位置都有自己的一列：笔记的树、待办的视图、日记的月份、'
+      '书籍的书架、学习的牌组。点按当前所在的位置，可显示或隐藏这一列。';
+  @override
+  String get tourSearchBody => '笔记、任务、命令和设置合在一个搜索里：输入即可跳转到其中一项，或运行它。';
+  @override
+  String get tourCreatePhoneBody =>
+      '“+”会打开“新建”面板：笔记、任务、事件、今天的日记条目等。长按则'
+      '立即创建这个位置本身的内容。';
+  @override
+  String get tourMoreBody => '底栏放不下的位置，然后是文库——切换、同步、导入、回收站——和设置。';
+  @override
+  String get tourNotePhoneBody => '屏幕上的笔记。你打开的笔记保持打开：底栏里的数字会打开它们的列表。';
   @override
   String welcomePageOf(int page, int of) => '第 $page / $of 页';
 

@@ -3909,8 +3909,6 @@ final class DutchStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Van server verwijderen';
   @override
-  String get syncTooltip => 'Synchroniseren';
-  @override
   String get syncStageConnecting => 'Verbinden met de server…';
   @override
   String get syncStageComparing => 'Vergelijken met de server…';
@@ -4218,9 +4216,8 @@ final class DutchStrings extends Strings {
   String get tourCreateTitle => 'Een notitie maken';
   @override
   String get tourCreateBody =>
-      'Notities, lijsten, spraaknotities, sjablonen en mappen '
-      'beginnen allemaal hier. Hetzelfde menu verschijnt op een '
-      'telefoon als de ronde knop.';
+      'Notities, lijsten, spraaknotities, sjablonen, mappen en de '
+      'snelnotitie beginnen allemaal hier.';
   @override
   String get tourNoteTitle => 'Eén notitie tegelijk';
   @override
@@ -4252,19 +4249,53 @@ final class DutchStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Openen';
   @override
-  String get tourTabsTitle => 'Alles is een tabblad';
-  @override
-  String get tourTabsBody =>
-      'Notities, taken, zoeken, de snelnotitie, instellingen. Het '
-      'opdrachtpalet bereikt ze allemaal, en elke opdracht, vanaf '
-      'het toetsenbord.';
-  @override
   String get tourDockTitle => 'Structuur, tags, geschiedenis';
   @override
   String get tourDockBody =>
       'De structuur van de notitie, haar tags en haar eerdere '
       'versies, ernaast. Op een telefoon opent het notitiemenu '
       'dezelfde drie.';
+  @override
+  String get tourLibraryTitle => 'Het bibliotheekmenu';
+  @override
+  String get tourLibraryBody =>
+      'Je bibliotheek staat met haar naam bovenaan de balk. Het menu '
+      'opent een andere bibliotheek, toont de synchronisatie, importeert '
+      'een map en sluit deze.';
+  @override
+  String get tourPlacesBody =>
+      'Start, Notities, Te doen, Dagboek, Boeken en Studeren, elk met '
+      'zijn naam. Een rechtsklik op een plaats opent het menu: ernaast '
+      'openen bij je notities, of verbergen in de balk.';
+  @override
+  String get tourBarBody =>
+      'De vier plaatsen die je het meest gebruikt; Instellingen → '
+      'Navigatie kiest ze. De rest staat onder Meer.';
+  @override
+  String get tourColumnTitle => 'Een kolom voor elke plaats';
+  @override
+  String get tourColumnBody =>
+      'Naast de notities heeft elke plaats een eigen kolom: de boom van '
+      'Notities, de weergaven van Te doen, de maand van het Dagboek, de '
+      'planken van Boeken, de stapels van Studeren. Op de plaats waar je '
+      'bent drukken toont of verbergt hem.';
+  @override
+  String get tourSearchBody =>
+      'Notities, taken, opdrachten en instellingen in één zoekactie: typ '
+      'om naar een ervan te springen, of om hem uit te voeren.';
+  @override
+  String get tourCreatePhoneBody =>
+      'De + opent het blad Nieuw: een notitie, een taak, een gebeurtenis, '
+      'de dagboeknotitie van vandaag en de rest. Ingedrukt gehouden maakt '
+      'hij wat bij de plaats hoort.';
+  @override
+  String get tourMoreBody =>
+      'De plaatsen die de balk weglaat, dan de bibliotheek — wisselen, '
+      'synchronisatie, importeren, prullenbak — en de Instellingen.';
+  @override
+  String get tourNotePhoneBody =>
+      'De notitie op het scherm. De notities die je opende blijven open: '
+      'het getal in de balk opent de lijst.';
   @override
   String welcomePageOf(int page, int of) => '$page van $of';
 

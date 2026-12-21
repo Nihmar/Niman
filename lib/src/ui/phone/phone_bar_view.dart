@@ -6,6 +6,8 @@ library;
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/tour/tour_steps.dart';
+import 'package:niman/src/ui/tour/tour_targets.dart';
 
 /// The bar: a place is an icon over its name, and in landscape the two side
 /// by side in a lower bar.
@@ -88,15 +90,18 @@ final class PhoneBarView extends StatelessWidget {
                   ),
                 ),
               Expanded(
-                child: _Item(
-                  key: const Key('tab-more'),
-                  icon: Icons.more_horiz,
-                  selectedIcon: Icons.more_horiz,
-                  label: AppStrings.tabMore,
-                  selected: moreSelected,
-                  compact: compact,
-                  badge: moreBadge,
-                  onPressed: onMore,
+                child: TourTarget(
+                  id: TourTargets.more,
+                  child: _Item(
+                    key: const Key('tab-more'),
+                    icon: Icons.more_horiz,
+                    selectedIcon: Icons.more_horiz,
+                    label: AppStrings.tabMore,
+                    selected: moreSelected,
+                    compact: compact,
+                    badge: moreBadge,
+                    onPressed: onMore,
+                  ),
                 ),
               ),
             ],

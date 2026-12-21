@@ -82,9 +82,10 @@ desktop's rail, and hides the destinations you do not use: drag a row by
 its handle to move it, flip its switch to hide it. The same entries mean
 different things on a wide window: Notes, Search (and the tag tree behind
 it) and [Study](flashcards.md#study-the-decks) are **sidebar views** — they swap what the left panel shows while the
-open notes and the right panel stay — and Home, Todo and the Journal are **content
-destinations**, opening as a tab in the focused pane; each has the left column
-that suits it — Todo its task views, the Journal the tree for now, Home none —
+open notes and the right panel stay — and Home, Todo, the Journal and Books are **content
+destinations**, opening as a pinned tab in the focused pane; each has the left
+column that suits it — Todo its task views, the Journal its month and its latest
+entries, Books the read states and the catalogs, Home none —
 ([platforms](platforms.md#destinations)). Settings cannot be
 hidden (it shows a lock), but it can be moved; the rail keeps it at its
 foot, under the trash, either way, and the library, **New** and the trash
@@ -130,8 +131,8 @@ whose ✕ gives the left column back to it.
 **Opens on** picks the destination the app opens on: where a library
 opens, and where the app comes back to after a restart. Any destination
 shown can be it but Settings and the quick note (a note, not a place);
-without a choice it is Files. Hiding it makes the app open on Files
-again — or, with Files hidden too, on the first destination shown — and
+without a choice it is Notes. Hiding it makes the app open on Notes
+again — or, with Notes hidden too, on the first destination shown — and
 the row says which; showing it again brings the choice back. Something
 that names a destination of its own still wins: a widget, a
 notification, a shared item, a reminder, the palette. The back arrow of
@@ -190,7 +191,7 @@ sync) in `.niman/settings.json`.
 | `features` | none (= every feature on) | The switches that are off, by id: `{"todo": false}` (**Settings → Features**); an absent id reads as on, so a feature a later build adds is born on, and an id this build does not know is kept. Written only once a switch has been flipped (see [features](features.md)) |
 | `savedSearches` | [] (key absent) | The searches saved in Search (#1462), in the order they are listed: `[{"query": "#work in:Projects", "name": "Work"}]`, the `name` optional. The query is the text of the search box. An entry may be written as the bare query text; an entry this build cannot read (no query) is dropped, and the keys of an entry it does not know are kept. Written only once there is one (see [search](search.md#recent-and-saved-searches)) |
 | `featuresReviewed` | false | Whether the Features introduction has been through its screen: written when the screen is left, never when it opens, and synced with the library |
-| `navigation` | none (= every destination, in the shipped order) | The bar's and the rail's order, hidden destinations and start (**Settings → Navigation**): `{"order": [names], "hidden": [names], "start": name, "bar": [names]}`, where `bar` (**Phone bar**) is absent for the first four places in the order, with `files`, `todo`, `search`, `home`, `shelf`, `quicknote`, `study`, `settings`, where `study` and `shelf` start hidden and `start` (**Opens on**) is absent for Files; a destination a later build adds goes in after its default neighbour, shown, and a name this build does not know is kept |
+| `navigation` | none (= every destination, in the shipped order) | The bar's and the rail's order, hidden destinations and start (**Settings → Navigation**): `{"order": [names], "hidden": [names], "start": name, "bar": [names]}`, where `bar` (**Phone bar**) is absent for the first four places in the order, with the names, as shipped, `home`, `files`, `todo`, `journal`, `shelf`, `study`, `search`, `quicknote` and `settings`, where `search` and `quicknote` start hidden and `start` (**Opens on**) is absent for Notes (`files`); a destination a later build adds goes in after its default neighbour, shown, and a name this build does not know is kept |
 
 The **Diagnostics and info** area also carries the first run again
 (#266): *What Niman can do* reopens the welcome deck read-only, and

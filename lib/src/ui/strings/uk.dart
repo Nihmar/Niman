@@ -3912,8 +3912,6 @@ final class UkrainianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Видалити із сервера';
   @override
-  String get syncTooltip => 'Синхронізувати';
-  @override
   String get syncStageConnecting => 'Підключення до сервера…';
   @override
   String get syncStageComparing => 'Порівняння із сервером…';
@@ -4230,9 +4228,8 @@ final class UkrainianStrings extends Strings {
   String get tourCreateTitle => 'Створи нотатку';
   @override
   String get tourCreateBody =>
-      'Нотатки, списки, голосові нотатки, шаблони й папки '
-      'починаються всі тут. Те саме меню з’являється на телефоні як '
-      'кругла кнопка.';
+      'Нотатки, списки, голосові нотатки, шаблони, папки й швидка нотатка '
+      'починаються всі тут.';
   @override
   String get tourNoteTitle => 'Одна нотатка за раз';
   @override
@@ -4261,18 +4258,50 @@ final class UkrainianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Відкрий її';
   @override
-  String get tourTabsTitle => 'Усе — це вкладка';
-  @override
-  String get tourTabsBody =>
-      'Нотатки, завдання, пошук, швидка нотатка, налаштування. '
-      'Палітра команд дістає до всіх, і до кожної команди, з '
-      'клавіатури.';
-  @override
   String get tourDockTitle => 'Структура, мітки, історія';
   @override
   String get tourDockBody =>
       'Структура нотатки, її мітки та її минулі версії, поруч. На '
       'телефоні меню нотатки відкриває ті самі три.';
+  @override
+  String get tourLibraryTitle => 'Меню бібліотеки';
+  @override
+  String get tourLibraryBody =>
+      'Твоя бібліотека названа на початку панелі. Її меню відкриває іншу '
+      'бібліотеку, показує синхронізацію, імпортує папку й закриває цю.';
+  @override
+  String get tourPlacesBody =>
+      'Головна, Нотатки, Завдання, Щоденник, Книги й Навчання, кожне зі '
+      'своєю назвою. Правий клік на одному відкриває його меню: відкрити '
+      'його поруч із нотатками або сховати з панелі.';
+  @override
+  String get tourBarBody =>
+      'Чотири місця, якими ти користуєшся найчастіше; їх обирають '
+      'Налаштування → Навігація. Решта під Ще.';
+  @override
+  String get tourColumnTitle => 'Колонка для кожного місця';
+  @override
+  String get tourColumnBody =>
+      'Поруч із нотатками кожне місце має свою колонку: дерево Нотаток, '
+      'подання Завдань, місяць Щоденника, полиці Книг, колоди Навчання. '
+      'Натискання місця, де ти є, показує або ховає її.';
+  @override
+  String get tourSearchBody =>
+      'Нотатки, завдання, команди й налаштування в одному пошуку: пиши, '
+      'щоб перейти до одного з них або виконати його.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Плюс відкриває аркуш Новий: нотатку, завдання, подію, сьогоднішній '
+      'запис щоденника й решту. Утримуваний, він робить те, для чого '
+      'місце.';
+  @override
+  String get tourMoreBody =>
+      'Місця, які панель пропускає, потім бібліотека — зміна, '
+      'синхронізація, імпорт, кошик — і Налаштування.';
+  @override
+  String get tourNotePhoneBody =>
+      'Нотатка на екрані. Відкриті нотатки лишаються відкритими: число на '
+      'її панелі відкриває їхній список.';
   @override
   String welcomePageOf(int page, int of) => '$page з $of';
 

@@ -3829,8 +3829,6 @@ final class NorwegianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Slett fra serveren';
   @override
-  String get syncTooltip => 'Synkroniser';
-  @override
   String get syncStageConnecting => 'Kobler til serveren…';
   @override
   String get syncStageComparing => 'Sammenligner med serveren…';
@@ -4132,9 +4130,8 @@ final class NorwegianStrings extends Strings {
   String get tourCreateTitle => 'Lag et notat';
   @override
   String get tourCreateBody =>
-      'Notater, lister, talenotater, maler og mapper starter alle '
-      'her. Den samme menyen vises på en telefon som den runde '
-      'knappen.';
+      'Notater, lister, talenotater, maler, mapper og hurtignotatet '
+      'starter alle her.';
   @override
   String get tourNoteTitle => 'Ett notat om gangen';
   @override
@@ -4164,17 +4161,52 @@ final class NorwegianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Åpne det';
   @override
-  String get tourTabsTitle => 'Alt er en fane';
-  @override
-  String get tourTabsBody =>
-      'Notater, oppgaver, søk, hurtignotatet, innstillinger. '
-      'Kommandopaletten når alle, og hver kommando, fra tastaturet.';
-  @override
   String get tourDockTitle => 'Disposisjon, tags, historikk';
   @override
   String get tourDockBody =>
       'Notatets disposisjon, taggene og de tidligere versjonene, '
       'ved siden av. På en telefon åpner notatmenyen de samme tre.';
+  @override
+  String get tourLibraryTitle => 'Bibliotekmenyen';
+  @override
+  String get tourLibraryBody =>
+      'Biblioteket ditt står med navnet øverst i linjen. Menyen åpner et '
+      'annet bibliotek, viser synkroniseringen, importerer en mappe og '
+      'lukker dette.';
+  @override
+  String get tourPlacesBody =>
+      'Hjem, Notater, Å gjøre, Dagbok, Bøker og Studer, hver med sitt '
+      'navn. Et høyreklikk på et sted åpner menyen: åpne det ved siden av '
+      'notatene dine, eller skjul det fra linjen.';
+  @override
+  String get tourBarBody =>
+      'De fire stedene du bruker mest; Innstillinger → Navigasjon velger '
+      'dem. De andre ligger under Mer.';
+  @override
+  String get tourColumnTitle => 'En kolonne for hvert sted';
+  @override
+  String get tourColumnBody =>
+      'Ved siden av notatene har hvert sted sin egen kolonne: treet i '
+      'Notater, visningene i Å gjøre, måneden i Dagbok, hyllene i Bøker, '
+      'bunkene i Studer. Å trykke på stedet du er på viser eller skjuler '
+      'den.';
+  @override
+  String get tourSearchBody =>
+      'Notater, oppgaver, kommandoer og innstillinger i ett søk: skriv '
+      'for å hoppe til en av dem eller kjøre den.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Pluss-tegnet åpner arket Ny: et notat, en oppgave, en hendelse, '
+      'dagens dagbokinnlegg og resten. Holdt inne lager det det stedet er '
+      'til for.';
+  @override
+  String get tourMoreBody =>
+      'Stedene linjen lar ligge, så biblioteket — bytt, synkronisering, '
+      'import, papirkurv — og Innstillinger.';
+  @override
+  String get tourNotePhoneBody =>
+      'Notatet på skjermen. Notatene du har åpnet, blir åpne: tallet i '
+      'linjen åpner listen.';
   @override
   String welcomePageOf(int page, int of) => '$page av $of';
 

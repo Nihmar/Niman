@@ -3909,8 +3909,6 @@ final class BelarusianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Выдаліць з сервера';
   @override
-  String get syncTooltip => 'Сінхранізаваць';
-  @override
   String get syncStageConnecting => 'Злучэнне з серверам…';
   @override
   String get syncStageComparing => 'Параўнанне з серверам…';
@@ -4227,9 +4225,8 @@ final class BelarusianStrings extends Strings {
   String get tourCreateTitle => 'Ствары заўвагу';
   @override
   String get tourCreateBody =>
-      'Заўвагі, спісы, галасавыя заўвагі, шаблоны і папкі '
-      'пачынаюцца ўсе тут. Тое ж меню з’яўляецца на тэлефоне як '
-      'круглая кнопка.';
+      'Нататкі, спісы, галасавыя нататкі, шаблоны, тэчкі і хуткая нататка '
+      'пачынаюцца ўсе тут.';
   @override
   String get tourNoteTitle => 'Адна заўвага за раз';
   @override
@@ -4259,17 +4256,50 @@ final class BelarusianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Адкрый яе';
   @override
-  String get tourTabsTitle => 'Усё — гэта ўкладка';
-  @override
-  String get tourTabsBody =>
-      'Нататкі, задачы, пошук, хуткая заўвага, налады. Палітра каманд '
-      'дастае да ўсіх, і да кожнай каманды, з клавіятуры.';
-  @override
   String get tourDockTitle => 'Структура, мэткі, гісторыя';
   @override
   String get tourDockBody =>
       'Структура заўвагі, яе мэткі і яе мінулыя версіі, побач. На '
       'тэлефоне меню заўвагі адкрывае тыя ж тры.';
+  @override
+  String get tourLibraryTitle => 'Меню бібліятэкі';
+  @override
+  String get tourLibraryBody =>
+      'Твая бібліятэка названа ў пачатку панэлі. Яе меню адкрывае іншую '
+      'бібліятэку, паказвае сінхранізацыю, імпартуе тэчку і закрывае '
+      'гэтую.';
+  @override
+  String get tourPlacesBody =>
+      'Галоўная, Нататкі, Заданні, Дзённік, Кнігі і Вывучэнне, кожнае са '
+      'сваёй назвай. Правы клік на адным адкрывае яго меню: адкрыць яго '
+      'побач з нататкамі або схаваць з панэлі.';
+  @override
+  String get tourBarBody =>
+      'Чатыры месцы, якімі ты карыстаешся найчасцей; іх выбіраюць Налады '
+      '→ Навігацыя. Астатнія пад Яшчэ.';
+  @override
+  String get tourColumnTitle => 'Калонка для кожнага месца';
+  @override
+  String get tourColumnBody =>
+      'Побач з нататкамі ў кожнага месца свая калонка: дрэва Нататак, '
+      'віды Заданняў, месяц Дзённіка, паліцы Кніг, калоды Вывучэння. '
+      'Націск на месца, дзе ты знаходзішся, паказвае або хавае яе.';
+  @override
+  String get tourSearchBody =>
+      'Нататкі, заданні, каманды і налады ў адным пошуку: пішы, каб '
+      'перайсці да аднаго з іх або выканаць яго.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Плюс адкрывае ліст Новы: нататку, заданне, падзею, сённяшні запіс '
+      'дзённіка і астатняе. Утрыманы, ён робіць тое, для чаго месца.';
+  @override
+  String get tourMoreBody =>
+      'Месцы, якія панэль прапускае, потым бібліятэка — змена, '
+      'сінхранізацыя, імпарт, кошык — і Налады.';
+  @override
+  String get tourNotePhoneBody =>
+      'Нататка на экране. Адкрытыя нататкі застаюцца адкрытымі: лічба на '
+      'яе панэлі адкрывае іх спіс.';
   @override
   String welcomePageOf(int page, int of) => '$page з $of';
 

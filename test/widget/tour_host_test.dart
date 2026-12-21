@@ -11,6 +11,7 @@ import 'package:niman/src/ui/tour/tour_steps.dart';
 import 'package:niman/src/ui/tour/tour_targets.dart';
 
 import '../fakes/fake_library_session.dart';
+import '../fakes/shell_harness.dart';
 
 void main() {
   late MemoryWelcomeStore store;
@@ -41,15 +42,19 @@ void main() {
         home: Scaffold(
           body: Column(
             children: [
-              for (final id in TourTargets.all)
-                TourTarget(
-                  id: id,
-                  child: SizedBox(
-                    key: Key('target-$id'),
-                    width: 160,
-                    height: 40,
-                  ),
-                ),
+              Wrap(
+                children: [
+                  for (final id in TourTargets.all)
+                    TourTarget(
+                      id: id,
+                      child: SizedBox(
+                        key: Key('target-$id'),
+                        width: 160,
+                        height: 40,
+                      ),
+                    ),
+                ],
+              ),
               Consumer(
                 builder: (context, ref, _) => Column(
                   children: [
@@ -84,14 +89,14 @@ void main() {
   testWidgets('an unfinished tour resumes where it stopped', (tester) async {
     store
       ..tourSeen = false
-      ..tourStep = 3;
+      ..tourStep = 6;
     await pumpHarness(tester);
 
     await tester.tap(find.byKey(const Key('start-tour')));
     await tester.pumpAndSettle();
 
-    // Step 4 of 8: the wide window's steps, the modes switch fourth.
-    expect(find.text('4 of 8'), findsOne);
+    // Step 7 of 10: the wide window's steps, the modes switch seventh.
+    expect(find.text('7 of 10'), findsOne);
     expect(find.text('Three ways to write'), findsOne);
   });
 
@@ -104,8 +109,8 @@ void main() {
     await tester.tap(find.byKey(const Key('start-tour')));
     await tester.pumpAndSettle();
 
-    expect(find.text('1 of 8'), findsOne);
-    expect(find.text('Your library'), findsOne);
+    expect(find.text('1 of 10'), findsOne);
+    expect(find.text('The library menu'), findsOne);
   });
 
   testWidgets('the cheatsheet hand-over marks the tour seen and resets it', (
@@ -124,7 +129,7 @@ void main() {
     // Next to the last step, whose button hands over to the cheatsheet.
     for (
       var i = 0;
-      i < 8 && find.byKey(const Key('tour-action')).evaluate().isEmpty;
+      i < 10 && find.byKey(const Key('tour-action')).evaluate().isEmpty;
       i++
     ) {
       await tester.tap(find.byKey(const Key('tour-next')));
@@ -167,6 +172,23 @@ void main() {
     expect(find.byKey(const Key('tour-offer')), findsNothing);
   });
 
+  testWidgets("a phone's window walks the bar, More and the +", (tester) async {
+    setSurfaceSize(tester, const Size(390, 844));
+    await pumpHarness(tester);
+
+    await tester.tap(find.byKey(const Key('start-tour')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('1 of 9'), findsOne);
+    expect(find.text('Your library'), findsOne);
+    for (var i = 0; i < 4; i++) {
+      await tester.tap(find.byKey(const Key('tour-next')));
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('5 of 9'), findsOne);
+    expect(find.text('More'), findsOne);
+  });
+
   testWidgets('a library that offers one editor has no modes step', (
     tester,
   ) async {
@@ -176,11 +198,11 @@ void main() {
     await tester.tap(find.byKey(const Key('start-tour')));
     await tester.pumpAndSettle();
 
-    // Seven steps, none of them the modes switch.
-    expect(find.text('1 of 7'), findsOne);
+    // Nine steps, none of them the modes switch.
+    expect(find.text('1 of 9'), findsOne);
     for (
       var i = 0;
-      i < 7 && find.byKey(const Key('tour-action')).evaluate().isEmpty;
+      i < 9 && find.byKey(const Key('tour-action')).evaluate().isEmpty;
       i++
     ) {
       expect(find.text('Three ways to write'), findsNothing);

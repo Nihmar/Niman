@@ -3878,8 +3878,6 @@ final class LithuanianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Ištrinti iš serverio';
   @override
-  String get syncTooltip => 'Sinchronizuoti';
-  @override
   String get syncStageConnecting => 'Jungiamasi prie serverio…';
   @override
   String get syncStageComparing => 'Lyginama su serveriu…';
@@ -4207,9 +4205,8 @@ final class LithuanianStrings extends Strings {
   String get tourCreateTitle => 'Sukurk pastabą';
   @override
   String get tourCreateBody =>
-      'Pastabos, sąrašai, balso pastabos, šablonai ir katalogai '
-      'visi prasideda čia. Tas pats meniu telefone pasirodo kaip '
-      'apvalus mygtukas.';
+      'Užrašai, sąrašai, balso pastabos, šablonai, katalogai ir greita '
+      'pastaba visi prasideda čia.';
   @override
   String get tourNoteTitle => 'Viena pastaba vienu metu';
   @override
@@ -4239,18 +4236,51 @@ final class LithuanianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Atidaryk jį';
   @override
-  String get tourTabsTitle => 'Viskas yra kortelė';
-  @override
-  String get tourTabsBody =>
-      'Užrašai, užduotys, paieška, greitoji pastaba, nustatymai. '
-      'Komandų paletė pasiekia juos visus, ir kiekvieną komandą, iš '
-      'klaviatūros.';
-  @override
   String get tourDockTitle => 'Struktūra, žymos, istorija';
   @override
   String get tourDockBody =>
       'Pastabos struktūra, jos žymos ir ankstesnės versijos, šalia. '
       'Telefone pastabos meniu atidaro tuos pačius tris.';
+  @override
+  String get tourLibraryTitle => 'Bibliotekos meniu';
+  @override
+  String get tourLibraryBody =>
+      'Tavo biblioteka įvardyta juostos pradžioje. Jos meniu atveria kitą '
+      'biblioteką, parodo sinchronizavimą, importuoja katalogą ir uždaro '
+      'šią.';
+  @override
+  String get tourPlacesBody =>
+      'Pradžia, Užrašai, Užduotys, Dienoraštis, Knygos ir Mokymasis, '
+      'kiekvienas su savo pavadinimu. Dešinysis paspaudimas ant vieno '
+      'atveria jo meniu: atverk jį šalia užrašų arba paslėpk iš juostos.';
+  @override
+  String get tourBarBody =>
+      'Keturios vietos, kurias naudoji dažniausiai; jas parenka '
+      'Nustatymai → Naršymas. Likusios yra skiltyje Daugiau.';
+  @override
+  String get tourColumnTitle => 'Stulpelis kiekvienai vietai';
+  @override
+  String get tourColumnBody =>
+      'Šalia užrašų kiekviena vieta turi savo stulpelį: Užrašų medį, '
+      'Užduočių rodinius, Dienoraščio mėnesį, Knygų lentynas, Mokymosi '
+      'kaladės. Paspaudus vietą, kurioje esi, stulpelis parodomas arba '
+      'paslepiamas.';
+  @override
+  String get tourSearchBody =>
+      'Užrašai, užduotys, komandos ir nustatymai vienoje paieškoje: '
+      'rašyk, kad peršoktum prie vieno iš jų arba jį paleistum.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Pliusas atveria lapą Naujas: užrašą, užduotį, įvykį, šiandienos '
+      'dienoraščio įrašą ir kita. Palaikytas daro tai, kam skirta vieta.';
+  @override
+  String get tourMoreBody =>
+      'Vietos, kurių juosta nerodo, tada biblioteka — perjungimas, '
+      'sinchronizavimas, importas, šiukšlinė — ir Nustatymai.';
+  @override
+  String get tourNotePhoneBody =>
+      'Užrašas ekrane. Atverti užrašai lieka atverti: skaičius jo '
+      'juostoje atveria jų sąrašą.';
   @override
   String welcomePageOf(int page, int of) => '$page iš $of';
 

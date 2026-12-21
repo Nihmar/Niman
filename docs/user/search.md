@@ -48,7 +48,7 @@ was there, with the panes and the dock where they were, and opening a result
 keeps the results on screen while the note takes the pane (#712). The column
 has its header, **Search**, at the height of the tab row, with the **Replace**
 and the **saved searches** bookmark in it and a **✕** that closes it and gives
-the left column back to the place it covered — to Files once you opened a
+the left column back to the place it covered — to Notes once you opened a
 result from it, so that no page covers the note; `Esc` in the field does the same
 once the field is empty (with text in it, it clears the text first). Search
 has no item in the rail unless you turn it on in
@@ -56,7 +56,7 @@ has no item in the rail unless you turn it on in
 rail marks the place it covers. The result you opened stays highlighted in the
 list, and `F4` / `Shift+F4` step to the next / previous one from wherever the
 keyboard is, wrapping at either end. `Ctrl/⌘+Shift+F` shows the column and
-puts the cursor in the field, from any destination. Choosing *Files* brings
+puts the cursor in the field, from any destination. Choosing *Notes* brings
 the tree back. A phone keeps Search as a page of its own, described next.
 
 ### Search on a phone

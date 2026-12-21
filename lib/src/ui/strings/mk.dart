@@ -3880,8 +3880,6 @@ final class MacedonianStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'Избриши од серверот';
   @override
-  String get syncTooltip => 'Синхронизирај';
-  @override
   String get syncStageConnecting => 'Поврзување со серверот…';
   @override
   String get syncStageComparing => 'Споредување со серверот…';
@@ -4189,9 +4187,8 @@ final class MacedonianStrings extends Strings {
   String get tourCreateTitle => 'Создај белешка';
   @override
   String get tourCreateBody =>
-      'Белешки, списоци, гласовни белешки, шаблони и папки сите '
-      'почнуваат тука. Истото мени на телефон се појавува како '
-      'тркалезно копче.';
+      'Белешки, списоци, гласовни белешки, шаблони, папки и брзата '
+      'белешка сите почнуваат тука.';
   @override
   String get tourNoteTitle => 'Една белешка истовремено';
   @override
@@ -4222,19 +4219,53 @@ final class MacedonianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Отвори го';
   @override
-  String get tourTabsTitle => 'Сè е картичка';
-  @override
-  String get tourTabsBody =>
-      'Белешки, задачи, пребарување, брзата белешка, поставки. '
-      'Палетата со команди стигнува до сите, и до секоја команда, '
-      'од тастатурата.';
-  @override
   String get tourDockTitle => 'Структура, ознаки, историја';
   @override
   String get tourDockBody =>
       'Структурата на белешката, нејзините ознаки и нејзините '
       'минати верзии, покрај. На телефон менито на белешката ги '
       'отвора истите три.';
+  @override
+  String get tourLibraryTitle => 'Мени на библиотеката';
+  @override
+  String get tourLibraryBody =>
+      'Твојата библиотека е именувана на почетокот на лентата. Нејзиното '
+      'мени отвора друга библиотека, ја прикажува синхронизацијата, '
+      'увезува папка и ја затвора оваа.';
+  @override
+  String get tourPlacesBody =>
+      'Почетна, Белешки, Задачи, Дневник, Книги и Учење, секое со свое '
+      'име. Десен клик на едно го отвора неговото мени: отвори го покрај '
+      'белешките или скриј го од лентата.';
+  @override
+  String get tourBarBody =>
+      'Четирите места што најчесто ги користиш; ги избираш во Поставки → '
+      'Навигација. Останатите се под Повеќе.';
+  @override
+  String get tourColumnTitle => 'Колона за секое место';
+  @override
+  String get tourColumnBody =>
+      'Покрај белешките, секое место има своја колона: дрвото на Белешки, '
+      'прегледите на Задачи, месецот на Дневник, полиците на Книги, '
+      'шпиловите на Учење. Притисокот на местото на кое си ја прикажува '
+      'или ја крие.';
+  @override
+  String get tourSearchBody =>
+      'Белешки, задачи, команди и поставки во едно пребарување: напиши за '
+      'да скокнеш на едно од нив или да го извршиш.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Плусот го отвора листот Ново: белешка, задача, настан, денешен '
+      'запис во дневникот и друго. Задржан, го прави она за што е '
+      'местото.';
+  @override
+  String get tourMoreBody =>
+      'Местата што лентата ги изоставува, потоа библиотеката — менување, '
+      'синхронизација, увоз, корпа — и Поставки.';
+  @override
+  String get tourNotePhoneBody =>
+      'Белешката на екранот. Отворените белешки остануваат отворени: '
+      'бројот на нејзината лента го отвора нивниот список.';
   @override
   String welcomePageOf(int page, int of) => '$page од $of';
 

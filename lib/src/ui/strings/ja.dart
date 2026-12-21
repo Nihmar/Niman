@@ -3517,8 +3517,6 @@ final class JapaneseStrings extends Strings {
   @override
   String get syncMassDeleteConfirm => 'サーバーから削除';
   @override
-  String get syncTooltip => '同期';
-  @override
   String get syncStageConnecting => 'サーバーに接続中…';
   @override
   String get syncStageComparing => 'サーバーと比較中…';
@@ -3772,7 +3770,8 @@ final class JapaneseStrings extends Strings {
   String get tourCreateTitle => 'ノートを作る';
   @override
   String get tourCreateBody =>
-      'ノート、リスト、音声ノート、テンプレート、フォルダはすべてここから始まります。スマホでも同じメニューが丸いボタンとして出ます。';
+      'ノート、リスト、音声ノート、テンプレート、フォルダ、クイックノートは'
+      'すべてここから始まります。';
   @override
   String get tourNoteTitle => '一度に 1 つのノート';
   @override
@@ -3797,15 +3796,42 @@ final class JapaneseStrings extends Strings {
   @override
   String get tourCheatsheetOpen => '開く';
   @override
-  String get tourTabsTitle => 'すべてがタブ';
-  @override
-  String get tourTabsBody =>
-      'ノート、タスク、検索、クイックノート、設定。コマンドパレットはどれにも、すべてのコマンドにも、キーボードから届きます。';
-  @override
   String get tourDockTitle => 'アウトライン、タグ、履歴';
   @override
   String get tourDockBody =>
       'ノートのアウトライン、タグ、過去のバージョンがとなりに。スマホではノートのメニューが同じ 3 つを開きます。';
+  @override
+  String get tourLibraryTitle => 'ライブラリのメニュー';
+  @override
+  String get tourLibraryBody =>
+      'ライブラリの名前はバーの先頭に出ます。そのメニューでは、別のライブラ'
+      'リを開く、同期を見る、フォルダを取り込む、このライブラリを閉じる、が'
+      'できます。';
+  @override
+  String get tourPlacesBody =>
+      'ホーム、ノート、タスク、日記、本、学習が、それぞれの名前で並びます。'
+      'どれかを右クリックするとメニューが開き、ノートの横に開くか、バーから'
+      '非表示にできます。';
+  @override
+  String get tourBarBody => 'よく使う 4 つの場所は、設定 → ナビゲーションで選べます。残りは「その他」の中にあります。';
+  @override
+  String get tourColumnTitle => '場所ごとに 1 つの列';
+  @override
+  String get tourColumnBody =>
+      'ノートの横には、場所ごとに専用の列があります。ノートのツリー、タスク'
+      'のビュー、日記の月、本の棚、学習のデッキです。今いる場所を押すと、列'
+      'が表示されたり隠れたりします。';
+  @override
+  String get tourSearchBody =>
+      'ノート、タスク、コマンド、設定を 1 つの検索で。入力すると、そこへ移動したり実行したりできます。';
+  @override
+  String get tourCreatePhoneBody =>
+      '＋で「新規」シートが開きます。ノート、タスク、予定、今日の日記エント'
+      'リなどです。長押しすると、その場所らしいものをすぐ作ります。';
+  @override
+  String get tourMoreBody => 'バーに入らなかった場所、続いてライブラリ（切り替え、同期、取り込み、ごみ箱）と設定です。';
+  @override
+  String get tourNotePhoneBody => '画面のノートです。開いたノートは開いたままで、バーの数をタップすると一覧が開きます。';
   @override
   String welcomePageOf(int page, int of) => '$page / $of';
 
