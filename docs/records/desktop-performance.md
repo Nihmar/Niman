@@ -286,6 +286,44 @@ asks which interactions should animate and which should stay instant:
   abrupt, are questions about a person's hand, not about a frame log. The
   numbers here constrain the answer; they do not give it.
 
+## The navigation redesign: main against the branch (2026-12-21)
+
+The places, the phone's bar and the one search (branch
+`feat/navigation-places`) were measured against `main` at `bed2a898b`, on
+Windows 11, in a **profile** build with `NIMAN_FRAMES=true`, the same
+scripted run for both. The script (`flutter drive --profile -d windows`, an
+integration test kept out of the tree) seeds a library of 2,000 notes in 40
+folders, one note of 4,000 lines, 400 tasks and 90 journal entries, waits
+until the first scan is over (two seconds without a slow frame), then
+taps through: each place five times on the rail, ten notes and the long
+one, the places again with a note open, three flings of the tree, Search
+typed letter by letter, and the sidebar and the dock toggled four times
+each. Each tap is followed by 1.7 s of quiet, so the engine's batched
+timings belong to it. The numbers are the **build** time of the slowest
+frame each tap caused (raster stayed under 12 ms everywhere, on both).
+
+| tap | `main` | branch |
+|---|---|---|
+| Home, every visit | 113–136 ms | 122 ms the first, then 2–5 ms |
+| Todo, every visit | 139–144 ms | 184 ms the first, then 2–3 ms |
+| Journal, Books (places only on the branch) | — | 2–16 ms |
+| Notes | 10–17 ms | 4–9 ms |
+| a note opened from the tree | 141 ms the first, then 13–20 ms | 136 ms the first, then 3–17 ms |
+| the sidebar shown or hidden | 13–18 ms | 4–15 ms |
+| the dock shown or hidden | 11–29 ms | 8–14 ms |
+| Search, typed | at most 16.5 ms | at most 12.2 ms |
+| the tree flung | at most 1.2 ms | at most 1.0 ms |
+| frames over 16 ms in the whole run | 34 | 7 |
+
+What is left over 16 ms is a first time: the first visit of a place builds
+its column and its page once (they stay mounted, hidden, afterwards), and
+the first note opened builds the editor. On `main` Home and Todo paid it on
+every visit. A trial run on the branch before its last fix had the sidebar
+and dock toggles at 200–270 ms and a note open at 170–250 ms: a shell
+rebuild then made every mounted place again, which `KeptBuilds`
+(`lib/src/ui/kept_builds.dart`) now avoids by handing back the same widgets
+while their inputs (`shell_place_inputs.dart`) are equal.
+
 ## The follow-up (what this pass does not have)
 
 **A per-scenario driver.** One scripted run, on a real desktop device, that
