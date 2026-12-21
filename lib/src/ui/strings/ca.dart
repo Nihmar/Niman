@@ -2152,6 +2152,21 @@ final class CatalanStrings extends Strings {
   @override
   String get railHidePlace => 'Amaga de la barra';
   @override
+  String get emptyLibraryTitle => 'Encara no hi ha res aquí';
+  @override
+  String get emptyLibraryBody =>
+      'Cada nota és un fitxer Markdown a la carpeta que has triat.';
+  @override
+  String get emptyLibraryWrite => 'Escriu la primera nota';
+  @override
+  String get emptyLibraryWriteHint => 'Posa-li nom i comença a escriure';
+  @override
+  String get emptyLibraryImportFolderHint => 'També un vault d’Obsidian';
+  @override
+  String get emptyLibraryImportNotion => 'Importa de Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Del fitxer exportat';
+  @override
   String get selectANote => 'Tria una nota';
   @override
   String get showListTooltip => 'Mostra la llista';

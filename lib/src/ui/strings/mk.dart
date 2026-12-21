@@ -2143,6 +2143,21 @@ final class MacedonianStrings extends Strings {
   @override
   String get railHidePlace => 'Скриј од лентата';
   @override
+  String get emptyLibraryTitle => 'Овде сè уште нема ништо';
+  @override
+  String get emptyLibraryBody =>
+      'Секоја белешка е Markdown датотека во папката што ја избравте.';
+  @override
+  String get emptyLibraryWrite => 'Напишете ја првата белешка';
+  @override
+  String get emptyLibraryWriteHint => 'Дајте ѝ име и почнете да пишувате';
+  @override
+  String get emptyLibraryImportFolderHint => 'Исто така и Obsidian сеф';
+  @override
+  String get emptyLibraryImportNotion => 'Увези од Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Од извезената датотека';
+  @override
   String get selectANote => 'Одбери белешка';
   @override
   String get showListTooltip => 'Прикажи листа';

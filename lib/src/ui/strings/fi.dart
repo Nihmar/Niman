@@ -2131,6 +2131,21 @@ final class FinnishStrings extends Strings {
   @override
   String get railHidePlace => 'Piilota palkista';
   @override
+  String get emptyLibraryTitle => 'Täällä ei ole vielä mitään';
+  @override
+  String get emptyLibraryBody =>
+      'Jokainen muistiinpano on Markdown-tiedosto valitsemassasi kansiossa.';
+  @override
+  String get emptyLibraryWrite => 'Kirjoita ensimmäinen muistiinpano';
+  @override
+  String get emptyLibraryWriteHint => 'Nimeä se ja aloita kirjoittaminen';
+  @override
+  String get emptyLibraryImportFolderHint => 'Myös Obsidian-holvi';
+  @override
+  String get emptyLibraryImportNotion => 'Tuo Notionista';
+  @override
+  String get emptyLibraryImportNotionHint => 'Viedystä tiedostosta';
+  @override
   String get selectANote => 'Valitse muistiinpano';
   @override
   String get showListTooltip => 'Näytä lista';

@@ -9,12 +9,13 @@ import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ocr/ocr_queue.dart';
 import 'package:niman/src/ui/action_sheet.dart';
-import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/empty_library_invitation.dart';
 import 'package:niman/src/ui/tree_create_placement.dart';
 import 'package:niman/src/ui/tree_create_row.dart';
 import 'package:niman/src/ui/tree_cursor.dart';
 import 'package:niman/src/ui/tree_drag.dart';
 import 'package:niman/src/ui/tree_drag_scroll.dart';
+import 'package:niman/src/ui/tree_empty_view.dart';
 import 'package:niman/src/ui/tree_key_walk.dart';
 import 'package:niman/src/ui/tree_listing.dart';
 import 'package:niman/src/ui/tree_marks.dart';
@@ -70,6 +71,8 @@ final class NoteTree extends StatefulWidget {
     this.renaming,
     this.pageSize = defaultPageSize,
     this.pages,
+    this.emptiness,
+    this.emptyView,
     super.key,
   });
 
@@ -78,6 +81,15 @@ final class NoteTree extends StatefulWidget {
   /// held as the list scrolls; its page size is the tree's.
   @visibleForTesting
   final TreePages? pages;
+
+  /// Told whether the tree has no row at all, as it reads its rows: what the
+  /// places that would show the notes ask before inviting to fill the
+  /// library.
+  final LibraryEmptiness? emptiness;
+
+  /// What an empty tree shows once the library is read, in place of its
+  /// line: the invitation of a phone's Files page. Null keeps the line.
+  final Widget? Function()? emptyView;
 
   /// How many children of a folder one page holds: the pages around the
   /// viewport are read, and the rest are read as the list scrolls to them
@@ -573,6 +585,16 @@ final class _NoteTreeState extends State<NoteTree> {
     super.dispose();
   }
 
+  /// Tells [LibraryEmptiness] what the rows read are, once the frame is built:
+  /// it is heard by widgets that are built in this very frame.
+  void _reportEmptiness(bool empty) {
+    final emptiness = widget.emptiness;
+    if (emptiness == null || emptiness.value == empty) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) emptiness.value = empty;
+    });
+  }
+
   /// The ring follows the focus, so the pane redraws as it comes and goes.
   void _onFocusChanged() {
     if (mounted) setState(() {});
@@ -655,9 +677,14 @@ final class _NoteTreeState extends State<NoteTree> {
               return const Center(child: CircularProgressIndicator());
             }
             final rows = snap.data!;
+            _reportEmptiness(rows.isEmpty);
             if (rows.isEmpty) {
               _walk.clear();
-              return Center(child: Text(AppStrings.treeEmpty));
+              return TreeEmptyView(
+                controller: widget.controller,
+                creating: widget.creating,
+                invitation: widget.emptyView,
+              );
             }
             // The pinned notes sit above the tree with a heading of their
             // own; below the divider the tree is unchanged, so a pinned

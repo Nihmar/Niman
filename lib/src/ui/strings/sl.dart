@@ -2133,6 +2133,21 @@ final class SlovenianStrings extends Strings {
   @override
   String get railHidePlace => 'Skrij iz vrstice';
   @override
+  String get emptyLibraryTitle => 'Tukaj še ni ničesar';
+  @override
+  String get emptyLibraryBody =>
+      'Vsaka opomba je datoteka Markdown v mapi, ki ste jo izbrali.';
+  @override
+  String get emptyLibraryWrite => 'Napišite prvo opombo';
+  @override
+  String get emptyLibraryWriteHint => 'Poimenujte jo in začnite pisati';
+  @override
+  String get emptyLibraryImportFolderHint => 'Tudi trezor Obsidian';
+  @override
+  String get emptyLibraryImportNotion => 'Uvozi iz Notiona';
+  @override
+  String get emptyLibraryImportNotionHint => 'Iz izvožene datoteke';
+  @override
   String get selectANote => 'Izberite opombo';
   @override
   String get showListTooltip => 'Prikaži seznam';

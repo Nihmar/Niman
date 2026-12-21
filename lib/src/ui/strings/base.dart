@@ -1216,6 +1216,13 @@ abstract base class Strings {
   String get quickNoteTitle;
   String get treeEmpty;
   String get railHidePlace;
+  String get emptyLibraryTitle;
+  String get emptyLibraryBody;
+  String get emptyLibraryWrite;
+  String get emptyLibraryWriteHint;
+  String get emptyLibraryImportFolderHint;
+  String get emptyLibraryImportNotion;
+  String get emptyLibraryImportNotionHint;
   String get selectANote;
   String get showListTooltip;
   String get editRawTooltip;

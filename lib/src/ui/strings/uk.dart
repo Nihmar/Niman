@@ -2171,6 +2171,21 @@ final class UkrainianStrings extends Strings {
   @override
   String get railHidePlace => 'Приховати з панелі';
   @override
+  String get emptyLibraryTitle => 'Тут поки що нічого немає';
+  @override
+  String get emptyLibraryBody =>
+      'Кожна нотатка — це файл Markdown у вибраній вами теці.';
+  @override
+  String get emptyLibraryWrite => 'Написати першу нотатку';
+  @override
+  String get emptyLibraryWriteHint => 'Дайте їй назву й починайте писати';
+  @override
+  String get emptyLibraryImportFolderHint => 'Також сховище Obsidian';
+  @override
+  String get emptyLibraryImportNotion => 'Імпортувати з Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'З експортованого файлу';
+  @override
   String get selectANote => 'Оберіть нотатку';
   @override
   String get showListTooltip => 'Показати список';

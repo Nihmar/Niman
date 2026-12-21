@@ -2103,6 +2103,21 @@ final class DanishStrings extends Strings {
   @override
   String get railHidePlace => 'Skjul fra bjælken';
   @override
+  String get emptyLibraryTitle => 'Der er endnu ikke noget her';
+  @override
+  String get emptyLibraryBody =>
+      'Hver note er en Markdown-fil i den mappe, du valgte.';
+  @override
+  String get emptyLibraryWrite => 'Skriv den første note';
+  @override
+  String get emptyLibraryWriteHint => 'Giv den et navn og begynd at skrive';
+  @override
+  String get emptyLibraryImportFolderHint => 'Også en Obsidian-vault';
+  @override
+  String get emptyLibraryImportNotion => 'Importér fra Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Fra den eksporterede fil';
+  @override
   String get selectANote => 'Vælg en note';
   @override
   String get showListTooltip => 'Vis liste';

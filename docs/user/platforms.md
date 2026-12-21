@@ -762,6 +762,12 @@ entry is shown disabled. A narrow window or the phone's layout does not draw
 it and does not lose it, and a restart brings back no empty second pane. The
 phone has no rail, so no menu: its destinations are whole screens.
 
+A library with nothing in it shows its
+[invitation](getting-started.md#an-empty-library) in the pane with no note
+open on a wide window, and in the Files page on a phone, where the tree would
+only say there are no notes; it scrolls where the window is low and wraps at
+large text sizes.
+
 The sidebar's choice — column shown or hidden — is one, kept across places: hide
 it on Notes and it is hidden on Todo, and Home, which has none, does not change
 it. Pressing the place that is active shows or hides its column, as the toggle

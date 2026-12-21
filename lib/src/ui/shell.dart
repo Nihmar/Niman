@@ -878,6 +878,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     openSearchNote: _opener.fromSearch,
     openNote: _opener.fromLink,
     tabBodyFor: _bodies.bodyFor,
+    emptyLibrary: () => _bodies.emptyLibrary,
     pageInputs: () => (
       _settings.editor,
       AppLanguages.revision.value,
@@ -926,6 +927,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     setTreeView: _setTreeView,
     commands: () => _commands.handlers(),
     importFolder: (context) => _imports.pickFolder(context),
+    importNotion: (context) => _imports.pickNotion(context),
     openPlace: (tab) => _wideLayout.destinationSelected(tab),
     roomBeside: () =>
         _workspace.value.isSplit ||
@@ -1800,6 +1802,8 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     onSelect: _treeOpen.fromPane,
     onOpenInNewTab: (note) => _treeOpen.pick(note, newTab: true),
     selectFolder: _selection.selectFolder,
+    emptyLibrary: () => _bodies.emptyLibrary,
+    invites: () => !_wide,
     update: setState,
   );
 

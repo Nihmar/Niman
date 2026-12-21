@@ -2175,6 +2175,21 @@ final class RomanianStrings extends Strings {
   @override
   String get railHidePlace => 'Ascunde din bară';
   @override
+  String get emptyLibraryTitle => 'Nu este încă nimic aici';
+  @override
+  String get emptyLibraryBody =>
+      'Fiecare notă este un fișier Markdown din dosarul pe care l-ai ales.';
+  @override
+  String get emptyLibraryWrite => 'Scrie prima notă';
+  @override
+  String get emptyLibraryWriteHint => 'Dă-i un nume și începe să scrii';
+  @override
+  String get emptyLibraryImportFolderHint => 'Și un seif Obsidian';
+  @override
+  String get emptyLibraryImportNotion => 'Importă din Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Din fișierul exportat';
+  @override
   String get selectANote => 'Alege o notă';
   @override
   String get showListTooltip => 'Afișează lista';

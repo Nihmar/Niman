@@ -2136,6 +2136,21 @@ final class IcelandicStrings extends Strings {
   @override
   String get railHidePlace => 'Fela úr stikunni';
   @override
+  String get emptyLibraryTitle => 'Hér er ekkert ennþá';
+  @override
+  String get emptyLibraryBody =>
+      'Hvert minnisblað er Markdown-skrá í möppunni sem þú valdir.';
+  @override
+  String get emptyLibraryWrite => 'Skrifaðu fyrsta minnisblaðið';
+  @override
+  String get emptyLibraryWriteHint => 'Gefðu því nafn og byrjaðu að skrifa';
+  @override
+  String get emptyLibraryImportFolderHint => 'Líka Obsidian-hirsla';
+  @override
+  String get emptyLibraryImportNotion => 'Flytja inn úr Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Úr útfluttu skránni';
+  @override
   String get selectANote => 'Velja minnisblað';
   @override
   String get showListTooltip => 'Sýna list';

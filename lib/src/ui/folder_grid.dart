@@ -25,6 +25,7 @@ import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ocr/ocr_queue.dart';
+import 'package:niman/src/ui/empty_library_invitation.dart';
 import 'package:niman/src/ui/folder_crumbs.dart';
 import 'package:niman/src/ui/folder_grid_empty.dart';
 import 'package:niman/src/ui/folder_grid_marked.dart';
@@ -78,8 +79,14 @@ final class FolderGrid extends StatefulWidget {
     this.marks,
     this.onMarkedMenu,
     this.onDeleteMarked,
+    this.emptyRoot,
     super.key,
   });
+
+  /// What an empty library shows at the root, once it is read, in place of
+  /// the grid's line: the invitation of a phone's Files page. Null keeps
+  /// the line.
+  final Widget? Function()? emptyRoot;
 
   /// The menu of several marked tiles (#712, #1549): a right click or the
   /// menu key on one of them, with their paths and where it was asked. Null
@@ -368,6 +375,12 @@ final class _FolderGridState extends State<FolderGrid> {
                   }
                   _current = rows;
                   if (rows.rows.isEmpty) {
+                    final invite =
+                        rows.folder.isEmpty &&
+                            EmptyLibraryGate.settled(controller)
+                        ? widget.emptyRoot?.call()
+                        : null;
+                    if (invite != null) return invite;
                     return FolderGridEmpty(folder: rows.folder);
                   }
                   return _grid(context, rows);

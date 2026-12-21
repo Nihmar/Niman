@@ -2189,6 +2189,21 @@ final class PolishStrings extends Strings {
   @override
   String get railHidePlace => 'Ukryj z paska';
   @override
+  String get emptyLibraryTitle => 'Nic tu jeszcze nie ma';
+  @override
+  String get emptyLibraryBody =>
+      'Każda notatka to plik Markdown w wybranym przez Ciebie folderze.';
+  @override
+  String get emptyLibraryWrite => 'Napisz pierwszą notatkę';
+  @override
+  String get emptyLibraryWriteHint => 'Nadaj jej nazwę i zacznij pisać';
+  @override
+  String get emptyLibraryImportFolderHint => 'Także skarbiec Obsidiana';
+  @override
+  String get emptyLibraryImportNotion => 'Importuj z Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Z wyeksportowanego pliku';
+  @override
   String get selectANote => 'Wybierz notatkę';
   @override
   String get showListTooltip => 'Pokaż listę';

@@ -2135,6 +2135,22 @@ final class BasqueStrings extends Strings {
   @override
   String get railHidePlace => 'Ezkutatu barratik';
   @override
+  String get emptyLibraryTitle => 'Oraindik ez dago ezer hemen';
+  @override
+  String get emptyLibraryBody =>
+      'Ohar bakoitza Markdown fitxategi bat da aukeratu duzun karpetan.';
+  @override
+  String get emptyLibraryWrite => 'Idatzi lehen oharra';
+  @override
+  String get emptyLibraryWriteHint => 'Eman izena eta hasi idazten';
+  @override
+  String get emptyLibraryImportFolderHint =>
+      'Baita Obsidian-en gordailu bat ere';
+  @override
+  String get emptyLibraryImportNotion => 'Inportatu Notion-etik';
+  @override
+  String get emptyLibraryImportNotionHint => 'Esportatutako fitxategitik';
+  @override
   String get selectANote => 'Hautatu ohar bat';
   @override
   String get showListTooltip => 'Erakutsi zerrenda';

@@ -2149,6 +2149,21 @@ final class ItalianStrings extends Strings {
   @override
   String get railHidePlace => 'Nascondi dalla barra';
   @override
+  String get emptyLibraryTitle => 'Qui non c’è ancora nulla';
+  @override
+  String get emptyLibraryBody =>
+      'Ogni nota è un file Markdown nella cartella che hai scelto.';
+  @override
+  String get emptyLibraryWrite => 'Scrivi la prima nota';
+  @override
+  String get emptyLibraryWriteHint => 'Dalle un nome e comincia a scrivere';
+  @override
+  String get emptyLibraryImportFolderHint => 'Anche un vault di Obsidian';
+  @override
+  String get emptyLibraryImportNotion => 'Importa da Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Dal file esportato';
+  @override
   String get selectANote => 'Seleziona una nota';
   @override
   String get showListTooltip => 'Mostra elenco';

@@ -2166,6 +2166,21 @@ final class GermanStrings extends Strings {
   @override
   String get railHidePlace => 'In der Leiste ausblenden';
   @override
+  String get emptyLibraryTitle => 'Hier ist noch nichts';
+  @override
+  String get emptyLibraryBody =>
+      'Jede Notiz ist eine Markdown-Datei in dem Ordner, den du gewählt hast.';
+  @override
+  String get emptyLibraryWrite => 'Erste Notiz schreiben';
+  @override
+  String get emptyLibraryWriteHint => 'Benennen und losschreiben';
+  @override
+  String get emptyLibraryImportFolderHint => 'Auch ein Obsidian-Vault';
+  @override
+  String get emptyLibraryImportNotion => 'Aus Notion importieren';
+  @override
+  String get emptyLibraryImportNotionHint => 'Aus der exportierten Datei';
+  @override
   String get selectANote => 'Notiz auswählen';
   @override
   String get showListTooltip => 'Liste anzeigen';

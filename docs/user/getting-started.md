@@ -54,6 +54,21 @@ the tabs, the dock — and ends by opening the **Markdown cheatsheet**
 (#265), every construct written beside how a note shows it. Stop it at
 any step; nothing of it is left in your library.
 
+## An empty library
+
+A library with no note and no folder shows an **invitation** where its notes
+would be: on a wide window the pane with no note open, beside a tree that says
+there are none; on a phone the Files page. It says what the folder holds —
+*every note is a Markdown file in the folder you chose* — and offers three
+large buttons: **Write the first note** (the *New note* flow, named in the
+tree on a desktop), **Import a folder** (an Obsidian vault too) and
+**Import from Notion** (the `.zip` of its Markdown & CSV export), the same
+imports as *Import a folder* in the library's menu and *Import Notion export*
+in Settings → Maintenance. It shows only once the library has been read and
+is empty, never while the index is still reading it, and goes as soon as the
+first note or folder exists. A library with notes, none of them open, shows
+the pane's launcher as before.
+
 ## First steps
 
 1. Open (or create) a folder as a library.

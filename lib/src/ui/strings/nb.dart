@@ -2109,6 +2109,21 @@ final class NorwegianStrings extends Strings {
   @override
   String get railHidePlace => 'Skjul fra linjen';
   @override
+  String get emptyLibraryTitle => 'Her er det ingenting ennå';
+  @override
+  String get emptyLibraryBody =>
+      'Hvert notat er en Markdown-fil i mappen du valgte.';
+  @override
+  String get emptyLibraryWrite => 'Skriv det første notatet';
+  @override
+  String get emptyLibraryWriteHint => 'Gi det et navn og begynn å skrive';
+  @override
+  String get emptyLibraryImportFolderHint => 'Også en Obsidian-vault';
+  @override
+  String get emptyLibraryImportNotion => 'Importer fra Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Fra den eksporterte filen';
+  @override
   String get selectANote => 'Velg et notat';
   @override
   String get showListTooltip => 'Vis liste';

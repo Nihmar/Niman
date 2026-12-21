@@ -35,6 +35,7 @@ import 'package:niman/src/ui/shell_annotation_flow.dart';
 import 'package:niman/src/ui/shell_compare_tab.dart';
 import 'package:niman/src/ui/shell_create_flow.dart';
 import 'package:niman/src/ui/shell_detail_pane.dart';
+import 'package:niman/src/ui/shell_empty_library.dart';
 import 'package:niman/src/ui/shell_journal_ui.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/shell_navigation_state.dart';
@@ -104,6 +105,7 @@ final class ShellNotePanes {
     required this.openNote,
     required this.tabBodyFor,
     required this.pageInputs,
+    required this.emptyLibrary,
     required this.wide,
     required this.exports,
     required this.context,
@@ -208,6 +210,9 @@ final class ShellNotePanes {
 
   /// The body of a tab, which a pinned content tab shows in a pane.
   final Widget Function(ShellTab tab, LibrarySession controller) tabBodyFor;
+
+  /// The invitation of an empty library, in place of the launcher.
+  final ShellEmptyLibrary Function() emptyLibrary;
 
   /// What the content pages are drawn from besides what they listen to
   /// themselves: while it is equal to what it was, a page is not built again
@@ -714,15 +719,18 @@ final class ShellNotePanes {
       action();
     }
 
-    return PaneLauncher(
-      onNewNote: () =>
-          inPane(() => unawaited(createFlow.createNote(context()))),
-      onNewFromTemplate: () =>
-          inPane(() => unawaited(templateFlow.createFromTemplate(context()))),
-      onGoToNote: () =>
-          inPane(() => unawaited(palette.open(context(), notesOnly: true))),
-      recent: workspace.history.recent(5),
-      onOpen: (path) => inPane(() => openSearchNote(path)),
+    return emptyLibrary().gate(
+      PaneLauncher(
+        onNewNote: () =>
+            inPane(() => unawaited(createFlow.createNote(context()))),
+        onNewFromTemplate: () =>
+            inPane(() => unawaited(templateFlow.createFromTemplate(context()))),
+        onGoToNote: () =>
+            inPane(() => unawaited(palette.open(context(), notesOnly: true))),
+        recent: workspace.history.recent(5),
+        onOpen: (path) => inPane(() => openSearchNote(path)),
+      ),
+      before: () => workspace.focus(pane),
     );
   }
 }

@@ -2102,6 +2102,21 @@ final class EstonianStrings extends Strings {
   @override
   String get railHidePlace => 'Peida ribalt';
   @override
+  String get emptyLibraryTitle => 'Siin pole veel midagi';
+  @override
+  String get emptyLibraryBody =>
+      'Iga märge on Markdown-fail sinu valitud kaustas.';
+  @override
+  String get emptyLibraryWrite => 'Kirjuta esimene märge';
+  @override
+  String get emptyLibraryWriteHint => 'Pane sellele nimi ja alusta kirjutamist';
+  @override
+  String get emptyLibraryImportFolderHint => 'Ka Obsidiani hoidla';
+  @override
+  String get emptyLibraryImportNotion => 'Impordi Notionist';
+  @override
+  String get emptyLibraryImportNotionHint => 'Eksporditud failist';
+  @override
   String get selectANote => 'Vali märge';
   @override
   String get showListTooltip => 'Kuva loetelu';

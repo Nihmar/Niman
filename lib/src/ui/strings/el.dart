@@ -2187,6 +2187,21 @@ final class GreekStrings extends Strings {
   @override
   String get railHidePlace => 'Απόκρυψη από τη γραμμή';
   @override
+  String get emptyLibraryTitle => 'Δεν υπάρχει τίποτα εδώ ακόμη';
+  @override
+  String get emptyLibraryBody =>
+      'Κάθε σημείωση είναι ένα αρχείο Markdown στον φάκελο που επιλέξατε.';
+  @override
+  String get emptyLibraryWrite => 'Γράψτε την πρώτη σημείωση';
+  @override
+  String get emptyLibraryWriteHint => 'Δώστε της όνομα και αρχίστε να γράφετε';
+  @override
+  String get emptyLibraryImportFolderHint => 'Ακόμη και ένα vault του Obsidian';
+  @override
+  String get emptyLibraryImportNotion => 'Εισαγωγή από το Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Από το αρχείο εξαγωγής';
+  @override
   String get selectANote => 'Επιλέξτε σημείωση';
   @override
   String get showListTooltip => 'Εμφάνιση λίστας';

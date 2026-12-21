@@ -2144,6 +2144,21 @@ final class SpanishStrings extends Strings {
   @override
   String get railHidePlace => 'Ocultar de la barra';
   @override
+  String get emptyLibraryTitle => 'Aún no hay nada aquí';
+  @override
+  String get emptyLibraryBody =>
+      'Cada nota es un archivo Markdown en la carpeta que elegiste.';
+  @override
+  String get emptyLibraryWrite => 'Escribir la primera nota';
+  @override
+  String get emptyLibraryWriteHint => 'Ponle nombre y empieza a escribir';
+  @override
+  String get emptyLibraryImportFolderHint => 'También un vault de Obsidian';
+  @override
+  String get emptyLibraryImportNotion => 'Importar desde Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Desde el archivo exportado';
+  @override
   String get selectANote => 'Selecciona una nota';
   @override
   String get showListTooltip => 'Mostrar lista';

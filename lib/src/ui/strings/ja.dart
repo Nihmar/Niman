@@ -1942,6 +1942,20 @@ final class JapaneseStrings extends Strings {
   @override
   String get railHidePlace => 'バーから非表示にする';
   @override
+  String get emptyLibraryTitle => 'ここにはまだ何もありません';
+  @override
+  String get emptyLibraryBody => 'ノートはすべて、選んだフォルダー内の Markdown ファイルです。';
+  @override
+  String get emptyLibraryWrite => '最初のノートを書く';
+  @override
+  String get emptyLibraryWriteHint => '名前を付けて書き始める';
+  @override
+  String get emptyLibraryImportFolderHint => 'Obsidian の保管庫も読み込めます';
+  @override
+  String get emptyLibraryImportNotion => 'Notion から読み込む';
+  @override
+  String get emptyLibraryImportNotionHint => 'エクスポートしたファイルから';
+  @override
   String get selectANote => 'ノートを選択してください';
   @override
   String get showListTooltip => 'リストを表示';

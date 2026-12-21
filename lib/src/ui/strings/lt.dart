@@ -2147,6 +2147,21 @@ final class LithuanianStrings extends Strings {
   @override
   String get railHidePlace => 'Slėpti iš juostos';
   @override
+  String get emptyLibraryTitle => 'Čia dar nieko nėra';
+  @override
+  String get emptyLibraryBody =>
+      'Kiekviena pastaba yra Markdown failas jūsų pasirinktame aplanke.';
+  @override
+  String get emptyLibraryWrite => 'Parašyti pirmąją pastabą';
+  @override
+  String get emptyLibraryWriteHint => 'Pavadinkite ją ir pradėkite rašyti';
+  @override
+  String get emptyLibraryImportFolderHint => 'Taip pat ir „Obsidian“ saugykla';
+  @override
+  String get emptyLibraryImportNotion => 'Importuoti iš „Notion“';
+  @override
+  String get emptyLibraryImportNotionHint => 'Iš eksportuoto failo';
+  @override
   String get selectANote => 'Pasirinkite pastabą';
   @override
   String get showListTooltip => 'Rodyti sąrašą';

@@ -2131,6 +2131,21 @@ final class SwedishStrings extends Strings {
   @override
   String get railHidePlace => 'Dölj från fältet';
   @override
+  String get emptyLibraryTitle => 'Det finns inget här än';
+  @override
+  String get emptyLibraryBody =>
+      'Varje anteckning är en Markdown-fil i den mapp du valde.';
+  @override
+  String get emptyLibraryWrite => 'Skriv den första anteckningen';
+  @override
+  String get emptyLibraryWriteHint => 'Ge den ett namn och börja skriva';
+  @override
+  String get emptyLibraryImportFolderHint => 'Även ett Obsidian-valv';
+  @override
+  String get emptyLibraryImportNotion => 'Importera från Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Från den exporterade filen';
+  @override
   String get selectANote => 'Välj en anteckning';
   @override
   String get showListTooltip => 'Visa lista';

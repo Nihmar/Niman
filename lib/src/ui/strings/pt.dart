@@ -2130,6 +2130,21 @@ final class PortugueseStrings extends Strings {
   @override
   String get railHidePlace => 'Ocultar da barra';
   @override
+  String get emptyLibraryTitle => 'Ainda não há nada aqui';
+  @override
+  String get emptyLibraryBody =>
+      'Cada nota é um arquivo Markdown na pasta que você escolheu.';
+  @override
+  String get emptyLibraryWrite => 'Escrever a primeira nota';
+  @override
+  String get emptyLibraryWriteHint => 'Dê um nome e comece a escrever';
+  @override
+  String get emptyLibraryImportFolderHint => 'Também um cofre do Obsidian';
+  @override
+  String get emptyLibraryImportNotion => 'Importar do Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Do arquivo exportado';
+  @override
   String get selectANote => 'Selecione uma nota';
   @override
   String get showListTooltip => 'Mostrar lista';

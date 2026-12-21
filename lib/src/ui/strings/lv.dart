@@ -2099,6 +2099,21 @@ final class LatvianStrings extends Strings {
   @override
   String get railHidePlace => 'Paslēpt no joslas';
   @override
+  String get emptyLibraryTitle => 'Šeit vēl nekā nav';
+  @override
+  String get emptyLibraryBody =>
+      'Katra piezīme ir Markdown fails jūsu izvēlētajā mapē.';
+  @override
+  String get emptyLibraryWrite => 'Uzrakstīt pirmo piezīmi';
+  @override
+  String get emptyLibraryWriteHint => 'Nosauciet to un sāciet rakstīt';
+  @override
+  String get emptyLibraryImportFolderHint => 'Arī Obsidian glabātava';
+  @override
+  String get emptyLibraryImportNotion => 'Importēt no Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'No eksportētā faila';
+  @override
   String get selectANote => 'Izvēlieties piezīmi';
   @override
   String get showListTooltip => 'Rādīt sarakstu';

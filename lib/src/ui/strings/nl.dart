@@ -2150,6 +2150,21 @@ final class DutchStrings extends Strings {
   @override
   String get railHidePlace => 'Verbergen in de balk';
   @override
+  String get emptyLibraryTitle => 'Er is hier nog niets';
+  @override
+  String get emptyLibraryBody =>
+      'Elke notitie is een Markdown-bestand in de map die je hebt gekozen.';
+  @override
+  String get emptyLibraryWrite => 'Schrijf de eerste notitie';
+  @override
+  String get emptyLibraryWriteHint => 'Geef een naam en begin met schrijven';
+  @override
+  String get emptyLibraryImportFolderHint => 'Ook een Obsidian-vault';
+  @override
+  String get emptyLibraryImportNotion => 'Importeren uit Notion';
+  @override
+  String get emptyLibraryImportNotionHint => 'Uit het geëxporteerde bestand';
+  @override
   String get selectANote => 'Kies een notitie';
   @override
   String get showListTooltip => 'Lijst tonen';
