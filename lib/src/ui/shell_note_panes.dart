@@ -22,6 +22,7 @@ import 'package:niman/src/ui/epub_progress_line.dart';
 import 'package:niman/src/ui/epub_text_zoom.dart';
 import 'package:niman/src/ui/export_seams.dart';
 import 'package:niman/src/ui/hidden_slot.dart';
+import 'package:niman/src/ui/kept_builds.dart';
 import 'package:niman/src/ui/library_folder_tile.dart';
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/note_tab_bar.dart';
@@ -214,10 +215,10 @@ final class ShellNotePanes {
   /// The invitation of an empty library, in place of the launcher.
   final ShellEmptyLibrary Function() emptyLibrary;
 
-  /// What the content pages are drawn from besides what they listen to
-  /// themselves: while it is equal to what it was, a page is not built again
-  /// by the shell building around it.
-  final Object? Function() pageInputs;
+  /// What a content page is drawn from besides what it listens to itself:
+  /// while it is equal to what it was, the page is not built again by the
+  /// shell building around it.
+  final Object Function(ShellTab tab) pageInputs;
 
   /// Whether the shell is the wide one.
   final bool Function() wide;
@@ -436,29 +437,26 @@ final class ShellNotePanes {
   /// ([pageInputs]): the shell building around it, for a note switched or a
   /// tab moved, leaves it as it is.
   Map<ShellTab, Widget> _pages(LibrarySession controller) {
-    final inputs = (controller, pageInputs());
-    _kept.removeWhere((tab, _) => !nav.pages.contains(tab));
+    _places.retain(nav.pages);
     return {
       for (final tab in contentTabs)
         if (nav.pages.contains(tab))
-          tab: switch (_kept[tab]) {
-            final kept? when kept.inputs == inputs => kept.page,
-            _ => (_kept[tab] = (
-              inputs: inputs,
-              page: KeyedSubtree(
-                key: _pageKeys.putIfAbsent(
-                  tab,
-                  () => GlobalKey(debugLabel: 'content page ${tab.name}'),
-                ),
-                child: tabBodyFor(tab, controller),
+          tab: _places.keep(
+            tab,
+            (controller, pageInputs(tab)),
+            () => KeyedSubtree(
+              key: _pageKeys.putIfAbsent(
+                tab,
+                () => GlobalKey(debugLabel: 'content page ${tab.name}'),
               ),
-            )).page,
-          },
+              child: tabBodyFor(tab, controller),
+            ),
+          ),
     };
   }
 
   final Map<ShellTab, GlobalKey> _pageKeys = {};
-  final Map<ShellTab, ({Object? inputs, Widget page})> _kept = {};
+  final KeptBuilds _places = KeptBuilds();
 
   /// Zen's panes: the focused one alone. The other stays mounted behind
   /// it, so its notes keep their undo and their place for the way back.

@@ -184,6 +184,12 @@ final class ShellJournalUi {
     )..refresh();
   }
 
+  /// What the Journal's column and page are drawn from besides the
+  /// settings: the entries' revision and the day today is, which
+  /// [_shared] hands the state each time a widget is made.
+  (int, DateTime) get drawnFrom =>
+      (controller.revision, journal().today(DateTime.now()));
+
   bool _onJournal() => nav.tab == ShellTab.journal || pageOn(ShellTab.journal);
 
   /// The day the Journal on screen speaks for; null when it is not on screen.

@@ -8,7 +8,6 @@ import 'package:niman/src/annotations/annotation.dart';
 import 'package:niman/src/calendar/calendar_source.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/frame_cost.dart';
-import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/launch_requests.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
@@ -84,6 +83,7 @@ import 'package:niman/src/ui/shell_page_chips.dart';
 import 'package:niman/src/ui/shell_palette.dart';
 import 'package:niman/src/ui/shell_personal_dictionary.dart';
 import 'package:niman/src/ui/shell_phone_chrome.dart';
+import 'package:niman/src/ui/shell_place_inputs.dart';
 import 'package:niman/src/ui/shell_quick_note.dart';
 import 'package:niman/src/ui/shell_row_actions.dart';
 import 'package:niman/src/ui/shell_selection.dart';
@@ -877,11 +877,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     openNote: _opener.fromLink,
     tabBodyFor: _bodies.bodyFor,
     emptyLibrary: () => _bodies.emptyLibrary,
-    pageInputs: () => (
-      _settings.editor,
-      AppLanguages.revision.value,
-      _wideLayout.columnDocked,
-    ),
+    pageInputs: _placeInputs.page,
     wide: () => _wide,
     exports: _flows.seams,
     context: () => context,
@@ -1523,6 +1519,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
             ),
       sidebarVisible: () => _wideLayout.treeShown,
       onToggleSidebar: () => _wideLayout.sidebarToggle,
+      sidebarChanges: _selection.layout,
       shellFocus: _shellFocus,
       tab: _nav.tabListenable,
       destinations: _nav.destinations,
@@ -1751,6 +1748,17 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     zenPanes: _notePanes.zenPanes,
     treeDivider: _wideLayout.treeDivider,
     dockDivider: _wideLayout.dockDivider,
+    layout: _selection.layout,
+    inputs: _placeInputs.column,
+  );
+
+  /// What the places' columns and pages are drawn from.
+  late final ShellPlaceInputs _placeInputs = ShellPlaceInputs(
+    controller: widget.controller,
+    settings: _settings,
+    features: () => _features,
+    journal: () => _journalUi,
+    study: () => _study,
   );
 
   /// Opens [pane] for the note: in the dock where it fits, else as a

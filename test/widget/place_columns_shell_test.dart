@@ -3,6 +3,7 @@
 // books' read states and catalogs. Home has none, and the island gives up
 // its width. Every page and column opened stays mounted, and a move from one
 // place to the next builds none of them again.
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -408,6 +409,108 @@ void main() {
         }
       }
     }, variant: desktopDensity);
+
+    group('a shell that builds again', () {
+      /// The places' columns and pages: the notes' own panes are not among
+      /// them, which a note opened or a tab switched do make again.
+      final places = {
+        for (final key in [
+          'the Todo column',
+          'the Todo page',
+          'the Books column',
+          'the Books page',
+          'the Books grid',
+          'Home',
+          'the Journal column',
+          'the Journal page',
+          'the search',
+        ])
+          key: kept[key]!,
+      };
+
+      Future<Map<String, Widget>> visited(WidgetTester tester) async {
+        await pumpWide(tester);
+        await visitAll(tester);
+        return {
+          for (final MapEntry(:key, value: finder) in places.entries)
+            key: tester.widget(finder),
+        };
+      }
+
+      void expectKept(
+        WidgetTester tester,
+        Map<String, Widget> built,
+        String by, {
+        Set<String> except = const {},
+      }) {
+        for (final MapEntry(:key, value: finder) in places.entries) {
+          if (except.contains(key)) continue;
+          expect(
+            tester.widget(finder),
+            same(built[key]),
+            reason: '$by: $key was built again',
+          );
+        }
+      }
+
+      testWidgets('a note opened from the tree builds none of the places', (
+        tester,
+      ) async {
+        final built = await visited(tester);
+        await tester.tap(noteRow('beta.md'));
+        await settle(tester);
+        expect(controller.workspace.activePath, 'beta.md');
+        expectKept(tester, built, 'a note opened');
+        expect(find.byType(NoteView), findsOne, reason: 'the note shows');
+      }, variant: desktopDensity);
+
+      testWidgets('the sidebar toggled builds none of the places, and the '
+          'column goes and comes back', (tester) async {
+        final built = await visited(tester);
+        // The Books' page is the one that leaves out what its column
+        // offers: its own view follows the column, in the State it was.
+        const follows = {'the Books page', 'the Books grid'};
+        final grid = tester.state(kept['the Books grid']!);
+        await tester.tap(toggle);
+        await settle(tester);
+        expect(island, findsNothing);
+        expectKept(tester, built, 'the sidebar hidden', except: follows);
+        await tester.tap(toggle);
+        await settle(tester);
+        expect(island, findsOne);
+        expectKept(tester, built, 'the sidebar shown', except: follows);
+        expect(tester.state(kept['the Books grid']!), same(grid));
+      }, variant: desktopDensity);
+
+      testWidgets('the dock toggled builds none of the places', (tester) async {
+        final built = await visited(tester);
+        final dock = find.byKey(const Key('dock-toggle'));
+        final open = controller.workspace.dockOpen;
+        await tester.tap(dock);
+        await settle(tester);
+        expect(controller.workspace.dockOpen, !open);
+        expectKept(tester, built, 'the dock toggled');
+        await tester.tap(dock);
+        await settle(tester);
+        expect(controller.workspace.dockOpen, open);
+        expectKept(tester, built, 'the dock toggled back');
+      }, variant: desktopDensity);
+
+      testWidgets('a switch between two notes builds none of the places', (
+        tester,
+      ) async {
+        final built = await visited(tester);
+        await tester.tap(noteRow('beta.md'), buttons: kMiddleMouseButton);
+        await settle(tester);
+        expect(find.byKey(const Key('note-tab-1')), findsOne);
+        for (final tab in ['note-tab-0', 'note-tab-1', 'note-tab-0']) {
+          await tester.tap(find.byKey(Key(tab)));
+          await settle(tester);
+          expectKept(tester, built, tab);
+        }
+        expect(controller.workspace.activePath, 'alpha.md');
+      }, variant: desktopDensity);
+    });
 
     testWidgets('shows one page, the others hidden and still', (tester) async {
       await pumpWide(tester);

@@ -20,6 +20,7 @@ import 'package:niman/src/ui/format_panel_presence.dart';
 import 'package:niman/src/ui/hidden_slot.dart';
 import 'package:niman/src/ui/indexing_notice.dart';
 import 'package:niman/src/ui/island.dart';
+import 'package:niman/src/ui/kept_builds.dart';
 import 'package:niman/src/ui/note_tab_bar.dart';
 import 'package:niman/src/ui/place_column.dart';
 import 'package:niman/src/ui/place_column_slot.dart';
@@ -66,6 +67,8 @@ final class ShellWideBody {
     required this.zenPanes,
     required this.treeDivider,
     required this.dockDivider,
+    required this.layout,
+    required this.inputs,
   });
 
   /// The right dock and its overlay (#175).
@@ -137,6 +140,17 @@ final class ShellWideBody {
   /// The draggable panes/dock divider (#297).
   final Widget Function({required bool touch}) dockDivider;
 
+  /// Told when the column shows or hides, which the layer around the islands
+  /// follows without the shell building again.
+  final Listenable layout;
+
+  /// What the column of a place is drawn from, besides what it listens to:
+  /// while it is equal to what it was, the column is the instance made
+  /// before.
+  final Object Function(PlaceColumn column) inputs;
+
+  final KeptBuilds _kept = KeptBuilds();
+
   /// The wide body, to measure the note row against.
   final GlobalKey _wideBodyKey = GlobalKey(debugLabel: 'wide body');
 
@@ -185,6 +199,9 @@ final class ShellWideBody {
   /// Whether a note is being written in (#1266): the keyboard up with the
   /// focus in the panes. A tablet's tree steps aside for it.
   bool get writing => _writing.value;
+
+  /// Told when [writing] changes.
+  Listenable get writingChanges => _writing;
   final ValueNotifier<bool> _writing = ValueNotifier(false);
   bool _keyboardUp = false;
   bool _panesFocused = false;
@@ -204,7 +221,7 @@ final class ShellWideBody {
     // A stack always, the overlay or not: the islands below keep their
     // place in the tree, and so their editors their state.
     return ListenableBuilder(
-      listenable: nav.tabListenable,
+      listenable: Listenable.merge([nav.tabListenable, layout]),
       builder: (context, _) {
         final tree = this.tree();
         return Stack(
@@ -326,25 +343,40 @@ final class ShellWideBody {
     BuildContext context,
     LibrarySession controller,
     double headerHeight,
-  ) => {
-    for (final column in PlaceColumn.values)
-      if (column == PlaceColumn.notes ||
-          nav.visited.any((tab) => placeColumnOf(tab) == column))
-        column: switch (column) {
-          PlaceColumn.notes => _notesColumn(context, controller, headerHeight),
-          PlaceColumn.search => searchSlot(
-            controller,
-            headerHeight: headerHeight,
-          ),
-          PlaceColumn.study => study().view(context),
-          PlaceColumn.todo ||
-          PlaceColumn.journal ||
-          PlaceColumn.books => placeColumn(
-            column,
-            headerHeight: headerHeight,
-            onPicked: _closeOver,
-          ),
-        },
+  ) {
+    final built = [
+      for (final column in PlaceColumn.values)
+        if (column == PlaceColumn.notes ||
+            nav.visited.any((tab) => placeColumnOf(tab) == column))
+          column,
+    ];
+    _kept.retain(built.toSet());
+    return {
+      for (final column in built)
+        column: column == PlaceColumn.notes
+            ? _notesColumn(context, controller, headerHeight)
+            : _kept.keep(column, (
+                controller,
+                headerHeight,
+                inputs(column),
+              ), () => _placeColumn(context, column, controller, headerHeight)),
+    };
+  }
+
+  Widget _placeColumn(
+    BuildContext context,
+    PlaceColumn column,
+    LibrarySession controller,
+    double headerHeight,
+  ) => switch (column) {
+    PlaceColumn.search => searchSlot(controller, headerHeight: headerHeight),
+    PlaceColumn.study => study().view(context),
+    PlaceColumn.todo || PlaceColumn.journal || PlaceColumn.books => placeColumn(
+      column,
+      headerHeight: headerHeight,
+      onPicked: _closeOver,
+    ),
+    PlaceColumn.notes => throw ArgumentError.value(column, 'column'),
   };
 
   /// A row picked in a column that lies over the panes closes it.

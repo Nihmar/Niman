@@ -51,6 +51,7 @@ final class ShellLayoutProps {
     required this.windowTitle,
     required this.sidebarVisible,
     required this.onToggleSidebar,
+    required this.sidebarChanges,
     required this.shellFocus,
     required this.tab,
     required this.destinations,
@@ -153,6 +154,10 @@ final class ShellLayoutProps {
   /// What shows or hides that column, or null where the place on screen has
   /// none: the toggle stays, disabled.
   final VoidCallback? Function() onToggleSidebar;
+
+  /// Told when the column shows or hides: the title bar's toggle follows it,
+  /// as it follows the place.
+  final Listenable sidebarChanges;
 
   /// Carries focus for the accelerators when nothing else wants it.
   final FocusNode shellFocus;
@@ -505,7 +510,10 @@ final class WideShellLayout extends StatelessWidget {
                 // The toggle, the tabs' place and the chips follow the
                 // place: this and the rail are what a switch builds again.
                 ListenableBuilder(
-                  listenable: props.tab,
+                  listenable: Listenable.merge([
+                    props.tab,
+                    props.sidebarChanges,
+                  ]),
                   builder: (context, _) => AppTitleBar(
                     title: props.windowTitle,
                     sidebarVisible: props.sidebarVisible(),

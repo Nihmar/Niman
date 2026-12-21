@@ -56,11 +56,21 @@ final class ShellWideLayout {
     required this.context,
   }) {
     _bindReaderColumn();
-    bodies.shelf.columnBeside = () => columnDocked;
+    bodies.shelf
+      ..columnBeside = (() => columnDocked)
+      ..columnBesideChanges = (() => _columnChanges);
   }
 
   /// Where the shell is: the tab on screen.
   final ShellNavigationState nav;
+
+  /// Told when [columnDocked] may answer otherwise without the shell
+  /// building: the column shown or hidden, Zen, the keyboard up in a note.
+  late final Listenable _columnChanges = Listenable.merge([
+    selection.layout,
+    immersive,
+    wideBody().writingChanges,
+  ]);
 
   /// The moves between destinations, and the content tab pinned.
   final ShellTabSwitch tabs;

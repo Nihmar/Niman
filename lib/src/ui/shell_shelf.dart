@@ -3,7 +3,7 @@
 /// pane, the column in the left island, the Back the tab takes first.
 library;
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/shelf/book/shelf_book_host.dart';
 import 'package:niman/src/ui/shelf/shelf_back.dart';
@@ -48,6 +48,12 @@ final class ShellShelf {
 
   static bool _never() => false;
 
+  /// Told when [columnBeside] may answer otherwise without the shell
+  /// building: the column shown or hidden. Set with it, by the wide layout.
+  Listenable Function() columnBesideChanges = _neverChanges;
+
+  static Listenable _neverChanges() => const _Never();
+
   /// The Shelf's state: made when first asked for, which is the first visit
   /// to the Books, by the page or the column, whichever is built first.
   ShelfPlace get place => _place ??= ShelfPlace(
@@ -60,7 +66,18 @@ final class ShellShelf {
   );
 
   /// The page of the Books, in the pane or as the phone's tab.
-  Widget page() => ShelfView(place: place, columnBeside: columnBeside());
+  ///
+  /// It follows the column beside it itself: the page the shell kept is the
+  /// one that shows or hides what the column offers.
+  Widget page() => ListenableBuilder(
+    listenable: columnBesideChanges(),
+    builder: (context, _) {
+      // What [columnBeside] answers from is the window and its theme.
+      MediaQuery.sizeOf(context);
+      Theme.of(context);
+      return ShelfView(place: place, columnBeside: columnBeside());
+    },
+  );
 
   /// The column of the Books, under a header `headerHeight` tall; `onPicked`
   /// hears a row pressed.
@@ -75,4 +92,15 @@ final class ShellShelf {
 
   /// Lets go of the Shelf.
   void dispose() => _place?.dispose();
+}
+
+/// A listenable that never tells.
+final class _Never implements Listenable {
+  const new();
+
+  @override
+  void addListener(VoidCallback listener) {}
+
+  @override
+  void removeListener(VoidCallback listener) {}
 }

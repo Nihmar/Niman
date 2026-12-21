@@ -84,6 +84,12 @@ final class ShellSelection extends ChangeNotifier {
   bool get treeOver => _treeOver;
   bool _treeOver = false;
 
+  /// Told when the column shows or hides, beside the panes or over them,
+  /// and nothing else changed: the frame around the islands and the title
+  /// bar's toggle follow it, and the shell does not build again.
+  Listenable get layout => _layout;
+  final _LayoutChanges _layout = _LayoutChanges();
+
   /// What the note about to open is asked to land on.
   OpenRequest get request => _request;
   OpenRequest _request = OpenRequest.none;
@@ -265,33 +271,33 @@ final class ShellSelection extends ChangeNotifier {
   void showSidebar() {
     if (_sidebarVisible) return;
     _sidebarVisible = true;
-    _notify(NoteShift.none);
+    _layout.changed();
   }
 
   /// Shows or hides the wide tree pane; the rail stays (T-PP-22).
   void toggleSidebar() {
     _sidebarVisible = !_sidebarVisible;
-    _notify(NoteShift.none);
+    _layout.changed();
   }
 
   /// Opens the tree over the panes (#1266).
   void openTreeOver() {
     if (_treeOver) return;
     _treeOver = true;
-    _notify(NoteShift.none);
+    _layout.changed();
   }
 
   /// Closes the tree lying over the panes (#1266).
   void closeTreeOver() {
     if (!_treeOver) return;
     _treeOver = false;
-    _notify(NoteShift.none);
+    _layout.changed();
   }
 
   /// Opens or closes the tree over the panes (#1266).
   void toggleTreeOver() {
     _treeOver = !_treeOver;
-    _notify(NoteShift.none);
+    _layout.changed();
   }
 
   /// Opens or closes the tree's folder at [path].
@@ -384,6 +390,12 @@ final class ShellSelection extends ChangeNotifier {
     return path;
   }
 
+  @override
+  void dispose() {
+    _layout.dispose();
+    super.dispose();
+  }
+
   void _notify(NoteShift shift) {
     // A note opened from the tree lying over the panes takes its place.
     if (shift == NoteShift.opened) _treeOver = false;
@@ -394,4 +406,9 @@ final class ShellSelection extends ChangeNotifier {
       _shift = NoteShift.none;
     }
   }
+}
+
+/// What [ShellSelection.layout] tells from.
+final class _LayoutChanges extends ChangeNotifier {
+  void changed() => notifyListeners();
 }
