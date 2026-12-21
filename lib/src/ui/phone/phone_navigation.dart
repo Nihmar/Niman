@@ -3,7 +3,7 @@
 ///
 /// The tab on screen is [ShellNavigationState]'s. What this adds is the
 /// phone's own: a place the bar does not hold is a *page*, opened over the one
-/// it came from, and More is a layer over the tab on screen rather than a tab
+/// it came from, and More is a sheet over the tab on screen rather than a tab
 /// of its own, so that nothing of the tabs and their bodies has to know it.
 library;
 
@@ -48,11 +48,8 @@ final class PhoneNavigation {
   /// The library's features.
   final Features Function() features;
 
-  /// Whether the More page is up, over the tab on screen.
+  /// Whether the More sheet is up, over the tab on screen.
   final ValueNotifier<bool> more = ValueNotifier(false);
-
-  /// Whether More has been shown: its page is made on the first time.
-  bool moreVisited = false;
 
   /// What a page's own header calls to go back, or null while no page is on
   /// screen. The bodies are built once and kept, so one that carries the way
@@ -91,7 +88,7 @@ final class PhoneNavigation {
 
   /// Whether a page is on screen: a place the bar does not hold, with its
   /// back arrow.
-  bool get pageOnScreen => !more.value && !inBar(nav.tab);
+  bool get pageOnScreen => !inBar(nav.tab);
 
   /// What the bar marks now.
   PhoneSelection get selected {
@@ -142,7 +139,6 @@ final class PhoneNavigation {
     // A note open is put away, as a press on a place does; it stays open.
     if (!selection.treeVisible) tabs.closeNote();
     _underMore = nav.tab;
-    moreVisited = true;
     more.value = true;
   }
 

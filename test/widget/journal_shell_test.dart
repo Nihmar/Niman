@@ -170,7 +170,7 @@ void main() {
     // Back returns to More.
     await tester.tap(find.byKey(const Key('hidden-tab-back')));
     await settle(tester);
-    expect(find.byKey(const Key('more-page')), findsOne);
+    expect(find.byKey(const Key('more-sheet')), findsOne);
     expect(find.byKey(const Key('more-place-journal')), findsOne);
     await controller.close();
     await controller.dispose();

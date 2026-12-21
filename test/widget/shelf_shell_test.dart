@@ -362,7 +362,7 @@ void main() {
 
       await tester.tap(back);
       await settle(tester);
-      expect(find.byKey(const Key('more-page')), findsOneWidget);
+      expect(find.byKey(const Key('more-sheet')), findsOneWidget);
       expect(back, findsNothing);
     });
   });

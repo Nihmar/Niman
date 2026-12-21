@@ -622,19 +622,22 @@ are the library's to choose — [Settings → Navigation → Phone
 bar](settings.md#navigation) puts each place in the bar or out of it, four at
 most, in the order of the list above it — and More is always the last.
 
-- **More** is a page of its own. Under *Places* it lists the places the bar
-  does not hold — Books and Study by default, with how many cards are due
-  once the decks have been read. Under the library's name it has **Sync**,
-  its state at the right (a conflict in the warning colour; it opens the sync
-  panel), **Switch library**, **Import and convert** and the **Trash**; and
-  **Settings** at its foot, apart by a line. A dot on More says the sync
-  needs a look, as the corner of the rail's library item does.
+- **More** is a sheet, the shape of the **New** sheet: a bottom sheet over the
+  place on screen. Its tiles hold the places the bar does not hold — Books
+  and Study by default, with how many cards are due under Study once the
+  decks have been read — and **Settings**; under the library's name are its
+  rows: **Sync**, its state at the right (a conflict in the warning colour;
+  it opens the sync panel), **Switch library**, **Import and convert** and the
+  **Trash**. A dot on More says the sync needs a look, as the corner of the
+  rail's library item does. Back or a tap outside puts the sheet away;
+  opening a row closes it first.
 - **Books, Study, Search and Settings** are *pages*: they open with a back arrow
   that returns to where they were opened from (Books carry it in the first
   row of their own header, the title's, not in a bar above it), and the bar
   stays under them —
   with More marked for what lives in More, and the place they came from marked
-  for Search, which the magnifier on every place's bar opens.
+  for Search, which the magnifier on every place's bar opens. Back from a page
+  opened under More brings the sheet back over the place More was opened over.
 - **An open note keeps the bar.** It is the same bar the places have, marked
   on the place the note came from, and the line under the note's name says
   where Back goes (*back to Notes*; Notes shows the folder instead). Its own
@@ -658,7 +661,8 @@ most, in the order of the list above it — and More is always the last.
 - In **landscape** the bar is lower (48), with each name beside its icon, and
   the app bars are as low.
 - **One +** stands in the same corner of Home, Notes, Todo and the Journal, and
-  nowhere else — not on a page, on More or under a note. It opens **New**, a
+  nowhere else — not on a page or under a note (the More sheet covers it while
+  open). It opens **New**, a
   bottom sheet: six tiles (*Note*, *From template*, *Task*, *Event*, *Today's
   entry*, *Quick note*), then smaller rows in two columns (*List*, *Voice note*,
   *Board*, *Flashcards*, *Slides*, *Web page*, *Folder*). What a feature that
@@ -747,7 +751,7 @@ On Android the layout follows what the device is, not how wide it is
 turned (#849). A window whose **shortest side is under 600 dp** is a
 phone, and has the phone's layout on both orientations: the bottom bar
 ([above](#the-phones-bar)), one destination on screen at a time, a note as
-a page whose Back closes it, and Settings as a page under More. Turned to landscape it is that same layout
+a page whose Back closes it, and Settings as a page from More. Turned to landscape it is that same layout
 with more width for the note — there is no third layout, and turning the
 phone keeps the open note, its undo, the find bar and the search where
 they are. A window whose shortest side is 600 dp or more — a tablet, a

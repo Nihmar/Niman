@@ -94,7 +94,7 @@ final class ShellLibraryMenu {
   }
 
   /// The import and the conversions the library offers, in the order the
-  /// rows have them: the rail's menu and the phone's More page both show them.
+  /// rows have them: the rail's menu and the phone's More sheet both show them.
   List<LibraryMenuAction> offered(Map<AppCommand, VoidCallback> available) => [
     LibraryMenuAction.importFolder,
     for (final (command, action) in _converts)
@@ -136,7 +136,7 @@ final class ShellLibraryMenu {
   }
 
   /// Carries out a row chosen from a part of the menu drawn elsewhere: the
-  /// phone's More page.
+  /// phone's More sheet.
   Future<void> run(LibraryMenuChoice choice) => _run(choice, commands(), null);
 
   Future<void> _run(

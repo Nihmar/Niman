@@ -153,31 +153,40 @@ void main() {
     }
   });
 
-  testWidgets('More is a page kept mounted: the places keep their state', (
-    tester,
-  ) async {
+  testWidgets('More is a sheet over the place: Back puts it away and the '
+      'places keep their state', (tester) async {
     await boot(tester);
     final tree = tester.state(find.byType(NoteTree));
+
+    for (final place in ['tab-home', 'tab-todo', 'tab-journal', 'tab-files']) {
+      await tester.tap(key(place));
+      await settle(tester);
+    }
+    final places = {
+      'Home': find.byType(HomeScreen, skipOffstage: false),
+      'Todo': find.byType(TodoTab, skipOffstage: false),
+      'Journal': find.byType(JournalBrowser, skipOffstage: false),
+    };
+    final built = {
+      for (final MapEntry(:key, :value) in places.entries)
+        key: tester.widget(value),
+    };
 
     await tester.tap(key('tab-more'));
     await settle(tester);
     expect(bar(tester).moreSelected, isTrue);
-    expect(key('more-page'), findsOneWidget);
-
-    await tester.tap(key('tab-todo'));
-    await settle(tester);
-    expect(key('more-page').hitTestable(), findsNothing);
-    await tester.tap(key('tab-more'));
-    await settle(tester);
-    expect(key('more-page'), findsOneWidget);
+    expect(key('more-sheet'), findsOneWidget);
+    // The tab stays under the sheet, with its note tree mounted.
+    expect(find.byType(NoteTree), findsOneWidget);
 
     // Back puts More away, over the place it was opened over.
     expect(await tester.binding.handlePopRoute(), isTrue);
     await settle(tester);
-    expect(key('more-page').hitTestable(), findsNothing);
-    expect(bar(tester).selected, ShellTab.todo);
-    await tester.tap(key('tab-files'));
-    await settle(tester);
+    expect(key('more-sheet'), findsNothing);
+    expect(bar(tester).selected, ShellTab.files);
+    for (final MapEntry(:key, :value) in places.entries) {
+      expect(tester.widget(value), same(built[key]), reason: '$key was built');
+    }
     expect(identical(tester.state(find.byType(NoteTree)), tree), isTrue);
   });
 
@@ -191,16 +200,17 @@ void main() {
 
     expect(key('hidden-tab-back'), findsOneWidget);
     expect(bar(tester).moreSelected, isTrue);
-    expect(key('more-page').hitTestable(), findsNothing);
+    expect(key('more-sheet'), findsNothing);
 
     await tester.tap(key('hidden-tab-back'));
     await settle(tester);
-    expect(key('more-page'), findsOneWidget);
+    expect(key('more-sheet'), findsOneWidget);
     expect(bar(tester).moreSelected, isTrue);
 
     // Back from More lands on the place More was opened over.
     expect(await tester.binding.handlePopRoute(), isTrue);
     await settle(tester);
+    expect(key('more-sheet'), findsNothing);
     expect(bar(tester).selected, ShellTab.files);
   });
 
@@ -293,17 +303,17 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = 1.3;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await boot(tester, size: const Size(320, 640));
-    for (final place in [
-      'tab-home',
-      'tab-todo',
-      'tab-journal',
-      'tab-more',
-      'tab-files',
-    ]) {
+    for (final place in ['tab-home', 'tab-todo', 'tab-journal', 'tab-files']) {
       await tester.tap(key(place));
       await settle(tester);
       expect(tester.takeException(), isNull, reason: place);
     }
+    await tester.tap(key('tab-more'));
+    await settle(tester);
+    expect(tester.takeException(), isNull, reason: 'More');
+    expect(await tester.binding.handlePopRoute(), isTrue);
+    await settle(tester);
+    expect(key('more-sheet'), findsNothing);
     await tester.tap(noteRow('Note.md'));
     await settle(tester);
     expect(find.byType(NoteView), findsOneWidget);

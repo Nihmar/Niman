@@ -99,7 +99,8 @@ void main() {
 
     await tester.tap(key('tab-more'));
     await settle(tester);
-    expect(key('new-note-fab'), findsNothing);
+    expect(key('more-sheet'), findsOneWidget);
+    expect(key('new-note-fab').hitTestable(), findsNothing);
     await tester.tap(key('more-settings'));
     await settle(tester);
     expect(key('new-note-fab'), findsNothing, reason: 'a page');
