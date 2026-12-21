@@ -437,7 +437,11 @@ final class WideShellLayout extends StatelessWidget {
     // A tablet is touch (#849): the system Back steps inside the app as the
     // phone's does, and the palette has its swipe, there being no key.
     return ListenableBuilder(
-      listenable: Listenable.merge([props.selecting, props.tab]),
+      listenable: Listenable.merge([
+        props.selecting,
+        props.tab,
+        props.sidebarChanges,
+      ]),
       // Back leaves the selection first (#1549), before anything else.
       builder: (context, child) {
         final selecting = props.selecting.value;
