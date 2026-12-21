@@ -15,12 +15,14 @@ PopupMenuItem<T> menuChoiceItem<T>(
   required T value,
   required bool checked,
   required String label,
+  bool enabled = true,
 }) {
   final theme = Theme.of(context);
   return menuItem<T>(
     context,
     key: key,
     value: value,
+    enabled: enabled,
     child: Semantics(
       checked: checked,
       child: Row(

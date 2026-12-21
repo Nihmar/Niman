@@ -21,6 +21,7 @@ import 'package:niman/src/ui/journal/journal_flow.dart';
 import 'package:niman/src/ui/note_menu_source.dart';
 import 'package:niman/src/ui/place_column.dart';
 import 'package:niman/src/ui/quick_note_tab.dart';
+import 'package:niman/src/ui/search_phone/search_phone_host.dart';
 import 'package:niman/src/ui/search_request.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/settings_host.dart';
@@ -282,7 +283,10 @@ final class ShellTabBodies {
         column: settings.editor.noteColumn,
         links: tasks.todoLinks,
       ),
-      ShellTab.search => searchSlot(controller),
+      ShellTab.search => searchSlot(
+        controller,
+        phone: wide() ? null : searchPhone,
+      ),
       // Empty unless the shell actually sent the user here to choose: an
       // open quick note leaves this body painted under the opening note.
       ShellTab.quickNote =>
@@ -329,9 +333,11 @@ final class ShellTabBodies {
     LibrarySession controller, {
     bool tree = false,
     ({double headerHeight, VoidCallback onClose})? column,
+    SearchPhoneHost? phone,
   }) {
     return SearchSlot(
       column: column,
+      phone: phone,
       controller: controller,
       unsavedTracker: unsaved,
       onOpenNote: openSearchNote,
@@ -364,6 +370,10 @@ final class ShellTabBodies {
     tree: true,
     column: (headerHeight: headerHeight, onClose: tabs.closeSearch),
   );
+
+  /// What the phone's chrome lends the Search page: its app bar's tools and
+  /// the palette's commands. Set by the chrome, which is the phone's alone.
+  SearchPhoneHost? searchPhone;
 
   /// What the shell asks Search to do besides showing (#712): the field's
   /// focus and the step through the hits.

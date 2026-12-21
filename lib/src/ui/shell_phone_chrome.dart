@@ -19,6 +19,9 @@ import 'package:niman/src/ui/phone/phone_app_bar_actions.dart';
 import 'package:niman/src/ui/phone/phone_bar_view.dart';
 import 'package:niman/src/ui/phone/phone_bottom.dart';
 import 'package:niman/src/ui/phone/phone_navigation.dart';
+import 'package:niman/src/ui/search_phone/search_phone_actions.dart';
+import 'package:niman/src/ui/search_phone/search_phone_host.dart';
+import 'package:niman/src/ui/search_phone/search_phone_toolbar.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/shell_navigation_state.dart';
 import 'package:niman/src/ui/shell_open_notes.dart';
@@ -60,7 +63,9 @@ final class ShellPhoneChrome {
     required this.openNotes,
     required this.features,
     required this.ocrQueue,
-  });
+  }) {
+    bodies.searchPhone = searchPhone;
+  }
 
   /// The tab on screen and the tabs placed.
   final ShellNavigationState nav;
@@ -101,6 +106,14 @@ final class ShellPhoneChrome {
 
   /// The recognitions under way, shown above the bodies (#594).
   final OcrQueue? ocrQueue;
+
+  /// What the Search page lends this chrome and the palette lends it: the
+  /// page's tools for its app bar, and the commands it lists.
+  late final SearchPhoneHost searchPhone = SearchPhoneHost(
+    toolbar: SearchPhoneToolbar(),
+    ranking: palette.ranking,
+    run: palette.run,
+  );
 
   /// Where the phone is among its bar, More and its pages.
   late final PhoneNavigation phone = PhoneNavigation(
@@ -239,11 +252,9 @@ final class ShellPhoneChrome {
     // bar of the page whose results it used to sit above.
     if (!more && tab == ShellTab.search) {
       return [
-        IconButton(
-          key: const Key('search-open-palette'),
-          tooltip: AppStrings.commandPaletteTitle,
-          icon: const Icon(Icons.bolt_outlined),
-          onPressed: () => unawaited(palette.open(context)),
+        SearchPhoneActions(
+          toolbar: searchPhone.toolbar,
+          onPalette: () => unawaited(palette.open(context)),
         ),
       ];
     }

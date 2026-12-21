@@ -606,6 +606,11 @@ most, in the order of the list above it — and More is always the last.
   it did; a book, a PDF or a comic whose controls are hidden, full screen and
   a slideshow cover it. Marking rows in Notes puts the selection's bar in its
   place.
+- **The Search page** has a back arrow, its name, **Replace** and the
+  bookmark of a saved search on its app bar, then the ⚡ of the palette; under
+  its box the chips **Notes**, **Tasks**, **Commands** and **Filters** choose
+  what it lists ([search](search.md#search-on-a-phone)). Desktop and tablet
+  keep the Search column as it was.
 - **Every place's app bar** has its name, then Search, the notes' button (with
   how many are open) and the place's own control — Notes' sort, Todo's menu with
   the filter, the sort and the help — in a slot of its own, so that none of them

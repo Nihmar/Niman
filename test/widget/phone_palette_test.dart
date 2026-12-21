@@ -8,6 +8,8 @@ import 'package:niman/src/app.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/palette/palette_swipe.dart';
+import 'package:niman/src/ui/settings_tab.dart';
+import 'package:niman/src/ui/shell_search_slot.dart';
 import 'package:niman/src/ui/strings.dart';
 
 import '../fakes/fake_library_session.dart';
@@ -128,6 +130,95 @@ void main() {
     await tester.tap(find.byKey(const Key('search-open-palette')));
     await settle(tester);
     expect(palette, findsOne);
+  });
+
+  testWidgets('the Search page has its tools on the app bar, and the '
+      'chips under its box', (tester) async {
+    await controller.showEveryPlace();
+    await pumpPhone(tester);
+    await openPlace(tester, 'search');
+    final bar = find.byType(AppBar);
+    for (final key in [
+      'hidden-tab-back',
+      'search-replace',
+      'search-save',
+      'search-open-palette',
+    ]) {
+      expect(
+        find.descendant(of: bar, matching: find.byKey(Key(key))),
+        findsOne,
+        reason: key,
+      );
+    }
+    expect(
+      find.descendant(of: bar, matching: find.text(AppStrings.tabSearch)),
+      findsOne,
+    );
+    expect(
+      tester
+          .widget<IconButton>(find.byKey(const Key('search-replace')))
+          .onPressed,
+      isNull,
+    );
+    expect(
+      tester.widget<IconButton>(find.byKey(const Key('search-save'))).onPressed,
+      isNull,
+    );
+
+    await tester.enterText(find.byType(TextField).first, 'settings');
+    await settle(tester);
+    expect(
+      tester.widget<IconButton>(find.byKey(const Key('search-save'))).onPressed,
+      isNotNull,
+    );
+    for (final chip in ['notes', 'tasks', 'commands', 'filters']) {
+      expect(
+        find.byKey(Key('search-phone-chip-$chip')),
+        findsOne,
+        reason: chip,
+      );
+    }
+  });
+
+  testWidgets('the Commands chip lists what the palette ranks, and a press '
+      'runs it the way the palette does', (tester) async {
+    await controller.showEveryPlace();
+    await pumpPhone(tester);
+    await openPlace(tester, 'search');
+    await tester.enterText(find.byType(TextField).first, 'settings');
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('search-phone-chip-commands')));
+    await settle(tester);
+
+    final rows = find.byWidgetPredicate((widget) {
+      final key = widget.key;
+      return key is ValueKey<String> &&
+          key.value.startsWith('search-phone-command-');
+    });
+    expect(rows, findsWidgets);
+    await tester.tap(rows.first);
+    await settle(tester);
+    expect(find.byType(SettingsTab), findsOne);
+  });
+
+  testWidgets('typing and the chips build the page alone: the shell and its '
+      'bar are the same widgets', (tester) async {
+    await controller.showEveryPlace();
+    await pumpPhone(tester);
+    await openPlace(tester, 'search');
+    final slot = tester.widget(find.byType(SearchSlot));
+    final bottom = tester.widget(find.byKey(const Key('phone-bottom')));
+
+    await tester.enterText(find.byType(TextField).first, 'settings');
+    await settle(tester);
+    for (final chip in ['commands', 'tasks', 'notes']) {
+      await tester.tap(find.byKey(Key('search-phone-chip-$chip')));
+      await settle(tester);
+    }
+    await tester.enterText(find.byType(TextField).first, 'settings notes');
+    await settle(tester);
+    expect(tester.widget(find.byType(SearchSlot)), same(slot));
+    expect(tester.widget(find.byKey(const Key('phone-bottom'))), same(bottom));
   });
 
   testWidgets('the open note offers it in its ⋮ menu', (tester) async {
