@@ -70,6 +70,7 @@ final class ShellPlaceInputs {
     switch (tab) {
       ShellTab.todo => settings.editor.noteColumn,
       ShellTab.journal => journal().drawnFrom,
+      ShellTab.study => study().decks,
       _ => null,
     },
   );

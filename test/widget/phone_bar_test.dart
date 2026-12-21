@@ -8,9 +8,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
+import 'package:niman/src/ui/home/home_screen.dart';
+import 'package:niman/src/ui/journal/journal_browser.dart';
 import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/phone/phone_bar_view.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
+import 'package:niman/src/ui/todo_tab.dart';
 import 'package:niman/src/ui/tree.dart';
 
 import '../fakes/fake_library_session.dart';
@@ -109,6 +112,45 @@ void main() {
     await settle(tester);
     expect(find.byType(NoteView), findsNothing);
     expect(bar(tester).selected, ShellTab.files);
+  });
+
+  testWidgets('a note opened, and the way back, build no place again', (
+    tester,
+  ) async {
+    await boot(tester);
+    for (final name in ['home', 'todo', 'journal', 'files']) {
+      await tester.tap(key('tab-$name'));
+      await settle(tester);
+    }
+    final places = {
+      'Home': find.byType(HomeScreen, skipOffstage: false),
+      'Todo': find.byType(TodoTab, skipOffstage: false),
+      'the Journal': find.byType(JournalBrowser, skipOffstage: false),
+    };
+    final built = {
+      for (final MapEntry(:key, value: finder) in places.entries)
+        key: tester.widget(finder),
+    };
+    final tree = tester.state(find.byType(NoteTree));
+
+    await tester.tap(noteRow('Note.md'));
+    await settle(tester);
+    expect(find.byType(NoteView), findsOneWidget);
+    await tester.tap(find.byTooltip('Back'));
+    await settle(tester);
+    expect(tester.state(find.byType(NoteTree)), same(tree));
+    expect(
+      tester.widget<NoteTree>(find.byType(NoteTree)).selectedPath,
+      'Note.md',
+      reason: 'the tree is drawn by the selection alone',
+    );
+    for (final MapEntry(:key, value: finder) in places.entries) {
+      expect(
+        tester.widget(finder),
+        same(built[key]),
+        reason: '$key was built again',
+      );
+    }
   });
 
   testWidgets('More is a page kept mounted: the places keep their state', (

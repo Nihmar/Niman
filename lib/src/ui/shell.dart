@@ -898,6 +898,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     quickNote: _quickNote,
     newItemRule: _newItemRule,
     study: () => _study,
+    inputs: _placeInputs.page,
     journalFlow: _journalFlow,
     journalUi: () => _journalUi,
     templateFlow: _templateFlow,

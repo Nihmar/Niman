@@ -18,6 +18,7 @@ import 'package:niman/src/ui/home/home_host.dart';
 import 'package:niman/src/ui/home/home_note_action.dart';
 import 'package:niman/src/ui/home/home_screen.dart';
 import 'package:niman/src/ui/journal/journal_flow.dart';
+import 'package:niman/src/ui/kept_builds.dart';
 import 'package:niman/src/ui/new_shell_items.dart';
 import 'package:niman/src/ui/note_menu_source.dart';
 import 'package:niman/src/ui/place_column.dart';
@@ -78,6 +79,7 @@ final class ShellTabBodies {
     required this.quickNote,
     required this.newItemRule,
     required this.study,
+    required this.inputs,
     required this.journalFlow,
     required this.journalUi,
     required this.templateFlow,
@@ -154,6 +156,11 @@ final class ShellTabBodies {
 
   /// The decks and the Study tree (#533).
   final ShellStudy Function() study;
+
+  /// What a tab's body is drawn from besides what it listens to itself.
+  final Object Function(ShellTab tab) inputs;
+
+  final KeptBuilds _kept = KeptBuilds();
 
   /// Opens and makes journal entries (#7).
   final JournalFlow journalFlow;
@@ -269,8 +276,34 @@ final class ShellTabBodies {
   /// while hidden (T-TS-10): it is the one whose show-layout costs frames;
   /// the plain lists relayout cheaply.
   List<Widget> children(LibrarySession controller) => [
-    for (final tab in ShellTab.values) bodyFor(tab, controller),
+    for (final tab in ShellTab.values)
+      _kept.keep(
+        tab,
+        _drawnFrom(tab, controller),
+        () => bodyFor(tab, controller),
+      ),
   ];
+
+  /// What [tab]'s body is drawn from: nothing until its first visit, which
+  /// builds a placeholder.
+  Object? _drawnFrom(ShellTab tab, LibrarySession controller) =>
+      nav.visited.contains(tab)
+      ? (controller, wide(), inputs(tab), _own(tab))
+      : null;
+
+  /// What a tab's body reads at build besides [inputs]: its pane's view, the
+  /// quick note's chooser, where Settings opens.
+  Object? _own(ShellTab tab) => switch (tab) {
+    ShellTab.files => (
+      settings.editor.treeView,
+      settings.editor.treeSort,
+      settings.editor.treeBoxes,
+      files.treeActive(),
+    ),
+    ShellTab.quickNote => quickNote.choosing,
+    ShellTab.settings => _settingsTarget,
+    _ => null,
+  };
 
   /// The Books: the Shelf's state, and the page and the column drawn from it.
   late final ShellShelf shelf = ShellShelf(
