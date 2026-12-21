@@ -6611,6 +6611,10 @@ final class TurkishStrings extends Strings {
   @override
   String get shelfInLibrary => 'Kitaplıkta';
   @override
+  String shelfFromCatalog(String name) => '$name kataloğundan';
+  @override
+  String get shelfFromACatalog => 'bir kataloğdan';
+  @override
   String get shelfReading => 'Okunuyor';
   @override
   String get shelfAll => 'Tümü';

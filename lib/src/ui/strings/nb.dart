@@ -6661,6 +6661,10 @@ final class NorwegianStrings extends Strings {
   @override
   String get shelfInLibrary => 'I biblioteket';
   @override
+  String shelfFromCatalog(String name) => 'fra $name';
+  @override
+  String get shelfFromACatalog => 'fra en katalog';
+  @override
   String get shelfReading => 'Under lesing';
   @override
   String get shelfAll => 'Alle';

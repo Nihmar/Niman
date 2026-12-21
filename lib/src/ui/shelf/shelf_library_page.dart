@@ -6,6 +6,7 @@ import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_book_sliver.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_grid_controller.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_grid_states.dart';
+import 'package:niman/src/ui/shelf/grid/shelf_origin_line.dart';
 import 'package:niman/src/ui/shelf/shelf_reading_row.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -26,6 +27,7 @@ final class ShelfLibraryPage extends StatefulWidget {
     required this.onBook,
     this.header,
     this.covers,
+    this.origin,
     super.key,
   });
 
@@ -43,6 +45,9 @@ final class ShelfLibraryPage extends StatefulWidget {
 
   /// Where the covers are asked for.
   final BookCoverSource? covers;
+
+  /// What the line of origin of a book of a catalog says.
+  final ShelfOriginLabel? origin;
 
   @override
   State<ShelfLibraryPage> createState() => _ShelfLibraryPageState();
@@ -91,6 +96,7 @@ final class _ShelfLibraryPageState extends State<ShelfLibraryPage> {
     final onOpen = widget.onOpen;
     final onBook = widget.onBook;
     final covers = widget.covers;
+    final origin = widget.origin;
     return ListenableBuilder(
       listenable: controller,
       builder: (context, _) {
@@ -109,6 +115,7 @@ final class _ShelfLibraryPageState extends State<ShelfLibraryPage> {
                   onOpen: onOpen,
                   onBook: onBook,
                   covers: covers,
+                  origin: origin,
                   loading: c.isLoading,
                 ),
               ),
@@ -127,6 +134,7 @@ final class _ShelfLibraryPageState extends State<ShelfLibraryPage> {
                 items: c.items,
                 onOpen: onBook,
                 covers: covers,
+                origin: origin,
                 onNearEnd: c.hasMore ? () => unawaited(c.loadMore()) : null,
               ),
             if (c.items.isEmpty || c.hasFailed) ShelfGridStates(controller: c),

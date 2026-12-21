@@ -6605,6 +6605,10 @@ final class HindiStrings extends Strings {
   @override
   String get shelfInLibrary => 'लाइब्रेरी में';
   @override
+  String shelfFromCatalog(String name) => '$name से';
+  @override
+  String get shelfFromACatalog => 'किसी कैटलॉग से';
+  @override
   String get shelfReading => 'पढ़ रहे हैं';
   @override
   String get shelfAll => 'सभी';

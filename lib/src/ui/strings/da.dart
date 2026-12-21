@@ -6645,6 +6645,10 @@ final class DanishStrings extends Strings {
   @override
   String get shelfInLibrary => 'I biblioteket';
   @override
+  String shelfFromCatalog(String name) => 'fra $name';
+  @override
+  String get shelfFromACatalog => 'fra et katalog';
+  @override
   String get shelfReading => 'I gang med at læse';
   @override
   String get shelfAll => 'Alle';

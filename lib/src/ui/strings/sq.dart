@@ -6732,6 +6732,10 @@ final class AlbanianStrings extends Strings {
   @override
   String get shelfInLibrary => 'Në bibliotekë';
   @override
+  String shelfFromCatalog(String name) => 'nga $name';
+  @override
+  String get shelfFromACatalog => 'nga një katalog';
+  @override
   String get shelfReading => 'Duke lexuar';
   @override
   String get shelfAll => 'Të gjitha';

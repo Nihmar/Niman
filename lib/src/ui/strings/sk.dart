@@ -6735,6 +6735,10 @@ final class SlovakStrings extends Strings {
   @override
   String get shelfInLibrary => 'V knižnici';
   @override
+  String shelfFromCatalog(String name) => 'z $name';
+  @override
+  String get shelfFromACatalog => 'z katalógu';
+  @override
   String get shelfReading => 'Rozčítané';
   @override
   String get shelfAll => 'Všetky';

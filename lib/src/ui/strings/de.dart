@@ -6829,6 +6829,10 @@ final class GermanStrings extends Strings {
   @override
   String get shelfInLibrary => 'In der Bibliothek';
   @override
+  String shelfFromCatalog(String name) => 'aus $name';
+  @override
+  String get shelfFromACatalog => 'aus einem Katalog';
+  @override
   String get shelfReading => 'Wird gelesen';
   @override
   String get shelfAll => 'Alle';

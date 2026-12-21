@@ -6728,6 +6728,10 @@ final class PortugueseStrings extends Strings {
   @override
   String get shelfInLibrary => 'Na biblioteca';
   @override
+  String shelfFromCatalog(String name) => 'de $name';
+  @override
+  String get shelfFromACatalog => 'de um catálogo';
+  @override
   String get shelfReading => 'Lendo';
   @override
   String get shelfAll => 'Todos';

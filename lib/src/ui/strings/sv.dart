@@ -6723,6 +6723,10 @@ final class SwedishStrings extends Strings {
   @override
   String get shelfInLibrary => 'I biblioteket';
   @override
+  String shelfFromCatalog(String name) => 'från $name';
+  @override
+  String get shelfFromACatalog => 'från en katalog';
+  @override
   String get shelfReading => 'Läser nu';
   @override
   String get shelfAll => 'Alla';

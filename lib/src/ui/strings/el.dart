@@ -6893,6 +6893,10 @@ final class GreekStrings extends Strings {
   @override
   String get shelfInLibrary => 'Στη βιβλιοθήκη';
   @override
+  String shelfFromCatalog(String name) => 'από $name';
+  @override
+  String get shelfFromACatalog => 'από κατάλογο';
+  @override
   String get shelfReading => 'Διαβάζω';
   @override
   String get shelfAll => 'Όλα';

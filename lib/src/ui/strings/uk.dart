@@ -6785,6 +6785,10 @@ final class UkrainianStrings extends Strings {
   @override
   String get shelfInLibrary => 'У бібліотеці';
   @override
+  String shelfFromCatalog(String name) => 'з $name';
+  @override
+  String get shelfFromACatalog => 'з каталогу';
+  @override
   String get shelfReading => 'Читаю';
   @override
   String get shelfAll => 'Усі';

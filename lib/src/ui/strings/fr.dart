@@ -6885,6 +6885,10 @@ final class FrenchStrings extends Strings {
   @override
   String get shelfInLibrary => 'Dans la bibliothèque';
   @override
+  String shelfFromCatalog(String name) => 'depuis $name';
+  @override
+  String get shelfFromACatalog => "d'un catalogue";
+  @override
   String get shelfReading => 'En cours de lecture';
   @override
   String get shelfAll => 'Tous';

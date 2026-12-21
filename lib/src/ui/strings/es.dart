@@ -6770,6 +6770,10 @@ final class SpanishStrings extends Strings {
   @override
   String get shelfInLibrary => 'En la biblioteca';
   @override
+  String shelfFromCatalog(String name) => 'de $name';
+  @override
+  String get shelfFromACatalog => 'de un catálogo';
+  @override
   String get shelfReading => 'Leyendo';
   @override
   String get shelfAll => 'Todos';

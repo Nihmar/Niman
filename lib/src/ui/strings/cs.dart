@@ -6699,6 +6699,10 @@ final class CzechStrings extends Strings {
   @override
   String get shelfInLibrary => 'V knihovně';
   @override
+  String shelfFromCatalog(String name) => 'z $name';
+  @override
+  String get shelfFromACatalog => 'z katalogu';
+  @override
   String get shelfReading => 'Rozečtené';
   @override
   String get shelfAll => 'Vše';

@@ -64,6 +64,7 @@ final class ShelfFacts {
         : ShelfReadState.unread,
     rating: ratings[book.id],
     progress: places[book.id],
+    catalogId: catalogs[book.id],
   );
 
   /// The books the facts' filters of [filter] keep (null for any) and the

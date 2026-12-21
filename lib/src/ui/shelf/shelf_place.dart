@@ -121,6 +121,17 @@ final class ShelfPlace extends ChangeNotifier {
     return root == null ? AppStrings.appTitle : p.basename(root);
   }
 
+  /// The line of origin of a book of the catalog [id]: its name, or only that
+  /// it came from a catalog once that is gone. Null until the catalogs are
+  /// read, so that no name is first put wrong.
+  String? originOf(String id) {
+    if (!catalogs.loaded) return null;
+    final catalog = catalogs.byId(id);
+    return catalog == null
+        ? AppStrings.shelfFromACatalog
+        : AppStrings.shelfFromCatalog(catalog.name);
+  }
+
   /// The library's catalogs.
   late final ShelfCatalogs catalogs;
 

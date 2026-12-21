@@ -6695,6 +6695,10 @@ final class IcelandicStrings extends Strings {
   @override
   String get shelfInLibrary => 'Í safninu';
   @override
+  String shelfFromCatalog(String name) => 'úr $name';
+  @override
+  String get shelfFromACatalog => 'úr bókaskrá';
+  @override
   String get shelfReading => 'Í lestri';
   @override
   String get shelfAll => 'Allar';

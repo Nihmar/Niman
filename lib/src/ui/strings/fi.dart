@@ -6725,6 +6725,10 @@ final class FinnishStrings extends Strings {
   @override
   String get shelfInLibrary => 'Kirjastossa';
   @override
+  String shelfFromCatalog(String name) => 'luettelosta $name';
+  @override
+  String get shelfFromACatalog => 'luettelosta';
+  @override
   String get shelfReading => 'Luettavana';
   @override
   String get shelfAll => 'Kaikki';

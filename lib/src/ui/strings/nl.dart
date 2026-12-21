@@ -6777,6 +6777,10 @@ final class DutchStrings extends Strings {
   @override
   String get shelfInLibrary => 'In de bibliotheek';
   @override
+  String shelfFromCatalog(String name) => 'uit $name';
+  @override
+  String get shelfFromACatalog => 'uit een catalogus';
+  @override
   String get shelfReading => 'Aan het lezen';
   @override
   String get shelfAll => 'Alles';

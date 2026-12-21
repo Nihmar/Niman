@@ -5993,6 +5993,10 @@ final class ChineseStrings extends Strings {
   @override
   String get shelfInLibrary => '资料库中';
   @override
+  String shelfFromCatalog(String name) => '来自 $name';
+  @override
+  String get shelfFromACatalog => '来自某个目录';
+  @override
   String get shelfReading => '在读';
   @override
   String get shelfAll => '全部';

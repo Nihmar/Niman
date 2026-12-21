@@ -3243,6 +3243,8 @@ final class AppStrings {
   static String get catalogDownloadIntoLibrary => _s.catalogDownloadIntoLibrary;
   static String get tabShelf => _s.tabShelf;
   static String get shelfInLibrary => _s.shelfInLibrary;
+  static String shelfFromCatalog(String name) => _s.shelfFromCatalog(name);
+  static String get shelfFromACatalog => _s.shelfFromACatalog;
   static String get shelfReading => _s.shelfReading;
   static String get shelfAll => _s.shelfAll;
   static String get shelfFound => _s.shelfFound;

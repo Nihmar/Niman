@@ -6129,6 +6129,10 @@ final class JapaneseStrings extends Strings {
   @override
   String get shelfInLibrary => 'ライブラリ内';
   @override
+  String shelfFromCatalog(String name) => '$name より';
+  @override
+  String get shelfFromACatalog => 'カタログより';
+  @override
   String get shelfReading => '読書中';
   @override
   String get shelfAll => 'すべて';

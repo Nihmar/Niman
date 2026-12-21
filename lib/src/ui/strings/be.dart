@@ -6794,6 +6794,10 @@ final class BelarusianStrings extends Strings {
   @override
   String get shelfInLibrary => 'У бібліятэцы';
   @override
+  String shelfFromCatalog(String name) => 'з $name';
+  @override
+  String get shelfFromACatalog => 'з каталога';
+  @override
   String get shelfReading => 'Чытаю';
   @override
   String get shelfAll => 'Усе';

@@ -21,6 +21,7 @@ ShelfItem fakeShelfItem(
   List<String>? authors,
   String? ext,
   String? path,
+  String? catalogId,
 }) {
   final n = i.toString().padLeft(3, '0');
   final extension =
@@ -42,6 +43,7 @@ ShelfItem fakeShelfItem(
     state: state,
     rating: rating,
     progress: progress,
+    catalogId: catalogId,
   );
 }
 

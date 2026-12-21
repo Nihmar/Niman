@@ -6702,6 +6702,10 @@ final class HungarianStrings extends Strings {
   @override
   String get shelfInLibrary => 'A könyvtárban';
   @override
+  String shelfFromCatalog(String name) => '$name katalógusból';
+  @override
+  String get shelfFromACatalog => 'egy katalógusból';
+  @override
   String get shelfReading => 'Olvasás alatt';
   @override
   String get shelfAll => 'Mind';

@@ -22,6 +22,7 @@ import 'package:niman/src/ui/column_row.dart';
 import 'package:niman/src/ui/shelf/catalog_downloads.dart';
 import 'package:niman/src/ui/shelf/catalog_row_state.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_search_field.dart';
+import 'package:niman/src/ui/shelf/grid/shelf_book_tile.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_grid_controller.dart';
 import 'package:niman/src/ui/shelf/shelf_back.dart';
 import 'package:niman/src/ui/shelf/shelf_library_page.dart';
@@ -764,6 +765,71 @@ void main() {
         expect(tester.takeException(), isNull);
       },
     );
+  });
+
+  group('where a book came from', () {
+    Finder lines(String text) => find.descendant(
+      of: find.byType(ShelfBookTile),
+      matching: find.text(text),
+    );
+
+    Future<void> shelve(WidgetTester tester, List<ShelfItem> books) async {
+      gridSource!.books = books;
+      // A new order reads the books again.
+      controllerOf(tester).sort = ShelfSort.title;
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('a tile names its catalog, and a catalog gone is only said', (
+      tester,
+    ) async {
+      await boot(tester);
+      final home = await _idOf(tester, 'Home');
+      await shelve(tester, [
+        fakeShelfItem(0, catalogId: home),
+        fakeShelfItem(1, catalogId: 'gone'),
+        fakeShelfItem(2),
+      ]);
+      expect(lines(AppStrings.shelfFromCatalog('Home')), findsOneWidget);
+      expect(lines(AppStrings.shelfFromACatalog), findsOneWidget);
+      expect(find.byKey(const Key('shelf-origin-line')), findsNWidgets(2));
+    });
+
+    testWidgets('the Reading row says it too', (tester) async {
+      await boot(tester);
+      final home = await _idOf(tester, 'Home');
+      await shelve(tester, [
+        fakeShelfItem(
+          0,
+          catalogId: home,
+          state: ShelfReadState.reading,
+          progress: 0.5,
+        ),
+      ]);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('shelf-reading')),
+          matching: find.text(AppStrings.shelfFromCatalog('Home')),
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('a catalog removed turns its name into the plain words', (
+      tester,
+    ) async {
+      await boot(tester);
+      final home = await _idOf(tester, 'Home');
+      await shelve(tester, [fakeShelfItem(0, catalogId: home)]);
+      expect(lines(AppStrings.shelfFromCatalog('Home')), findsOneWidget);
+
+      await tester.runAsync(() => fx.service.remove(home));
+      await pumpUntil(
+        tester,
+        () => lines(AppStrings.shelfFromACatalog).evaluate().isNotEmpty,
+      );
+      expect(lines(AppStrings.shelfFromCatalog('Home')), findsNothing);
+    });
   });
 
   group('the Reading row', () {

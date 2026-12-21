@@ -6754,6 +6754,10 @@ final class ItalianStrings extends Strings {
   @override
   String get shelfInLibrary => 'Nella libreria';
   @override
+  String shelfFromCatalog(String name) => 'da $name';
+  @override
+  String get shelfFromACatalog => 'da un catalogo';
+  @override
   String get shelfReading => 'In lettura';
   @override
   String get shelfAll => 'Tutti';

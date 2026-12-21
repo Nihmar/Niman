@@ -5,20 +5,28 @@ import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/shelf/book_cover.dart';
 import 'package:niman/src/ui/shelf/book_cover_tile.dart';
+import 'package:niman/src/ui/shelf/grid/shelf_origin_line.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_stars.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
 /// A book of the Shelf's grid (#1523): its cover with the format's badge, the
-/// title, the first author, and the stars and the progress bar when it has
-/// them. A tap opens the book's page.
+/// title, the first author, where it came from when a catalog gave it, and
+/// the stars and the progress bar when it has them. A tap opens the book's
+/// page.
 ///
 /// The tile is as tall as [extentFor] says at a given width and text scale,
-/// with or without stars and bar: their place is kept, so nothing moves when
-/// a rating or a position comes.
+/// with or without origin, stars and bar: their place is kept, so nothing
+/// moves when a rating or a position comes.
 final class ShelfBookTile extends StatelessWidget {
   /// The tile of [item], opened through [onOpen]; [covers] asks for its cover.
-  const new({required this.item, required this.onOpen, this.covers, super.key});
+  const new({
+    required this.item,
+    required this.onOpen,
+    this.covers,
+    this.origin,
+    super.key,
+  });
 
   /// The book and what its reader made of it.
   final ShelfItem item;
@@ -29,9 +37,13 @@ final class ShelfBookTile extends StatelessWidget {
   /// Where the cover is asked for.
   final BookCoverSource? covers;
 
+  /// What the line of origin says for the book's catalog.
+  final ShelfOriginLabel? origin;
+
   static const double _gap = 6;
   static const double _titleFont = 13;
   static const double _authorFont = 12;
+  static const double _originFont = 11;
   static const double _lineHeight = 1.3;
   static const double _starsPlace = 16;
   static const double _barHeight = 3;
@@ -43,6 +55,7 @@ final class ShelfBookTile extends StatelessWidget {
         _gap +
         scaler.scale(_titleFont) * _lineHeight +
         scaler.scale(_authorFont) * _lineHeight +
+        scaler.scale(_originFont) * _lineHeight +
         _gap / 2 +
         _starsPlace +
         _barHeight +
@@ -57,12 +70,15 @@ final class ShelfBookTile extends StatelessWidget {
         : item.book.kind.name.toUpperCase();
   }
 
+  String? get _origin => ShelfOriginLine.textOf(item.catalogId, origin);
+
   String _label() {
     final book = item.book;
     final bar = item.bar;
     return [
       book.name,
       ?book.authors.isEmpty ? null : book.authors.first,
+      ?_origin,
       format(item),
       ?item.rating == null ? null : AppStrings.shelfStars(item.rating!),
       ?bar == null ? null : '${(bar * 100).floor()}%',
@@ -76,6 +92,7 @@ final class ShelfBookTile extends StatelessWidget {
     final bar = item.bar;
     final rating = item.rating;
     final authors = book.authors;
+    final origin = _origin;
     const strut = StrutStyle(
       fontSize: _titleFont,
       height: _lineHeight,
@@ -137,6 +154,18 @@ final class ShelfBookTile extends StatelessWidget {
                         height: _lineHeight,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
+                    ),
+                    SizedBox(
+                      height:
+                          MediaQuery.textScalerOf(context).scale(_originFont) *
+                          _lineHeight,
+                      child: origin == null
+                          ? null
+                          : ShelfOriginLine(
+                              text: origin,
+                              fontSize: _originFont,
+                              height: _lineHeight,
+                            ),
                     ),
                     const SizedBox(height: _gap / 2),
                     SizedBox(

@@ -6605,6 +6605,10 @@ final class EnglishStrings extends Strings {
   @override
   String get shelfInLibrary => 'In the library';
   @override
+  String shelfFromCatalog(String name) => 'from $name';
+  @override
+  String get shelfFromACatalog => 'from a catalog';
+  @override
   String get shelfReading => 'Reading';
   @override
   String get shelfAll => 'All';

@@ -6737,6 +6737,10 @@ final class MacedonianStrings extends Strings {
   @override
   String get shelfInLibrary => 'Во библиотеката';
   @override
+  String shelfFromCatalog(String name) => 'од $name';
+  @override
+  String get shelfFromACatalog => 'од каталог';
+  @override
   String get shelfReading => 'Во читање';
   @override
   String get shelfAll => 'Сите';

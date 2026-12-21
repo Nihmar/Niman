@@ -3445,6 +3445,8 @@ abstract base class Strings {
   String get catalogDownloadIntoLibrary;
   String get tabShelf;
   String get shelfInLibrary;
+  String shelfFromCatalog(String name);
+  String get shelfFromACatalog;
   String get shelfReading;
   String get shelfAll;
   String get shelfFound;

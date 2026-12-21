@@ -6812,6 +6812,10 @@ final class RomanianStrings extends Strings {
   @override
   String get shelfInLibrary => 'În bibliotecă';
   @override
+  String shelfFromCatalog(String name) => 'din $name';
+  @override
+  String get shelfFromACatalog => 'dintr-un catalog';
+  @override
   String get shelfReading => 'În lectură';
   @override
   String get shelfAll => 'Toate';

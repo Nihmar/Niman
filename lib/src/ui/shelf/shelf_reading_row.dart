@@ -4,6 +4,7 @@ import 'package:niman/src/shelf/grid/shelf_item.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/shelf/book_cover.dart';
+import 'package:niman/src/ui/shelf/grid/shelf_origin_line.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The Shelf's **Reading** row (#1523): the books begun and not read, the
@@ -21,6 +22,7 @@ final class ShelfReadingRow extends StatelessWidget {
     required this.onOpen,
     required this.onBook,
     this.covers,
+    this.origin,
     this.loading = false,
     super.key,
   });
@@ -37,6 +39,9 @@ final class ShelfReadingRow extends StatelessWidget {
   /// Where the covers are asked for.
   final BookCoverSource? covers;
 
+  /// What a card's line of origin says for its book's catalog.
+  final ShelfOriginLabel? origin;
+
   /// Whether the books are still being read for the first time.
   final bool loading;
 
@@ -47,6 +52,7 @@ final class ShelfReadingRow extends StatelessWidget {
   static const double _gap = 12;
   static const double _titleFont = 14;
   static const double _smallFont = 12;
+  static const double _originFont = 11;
   static const double _lineHeight = 1.3;
 
   /// The height of a card: the cover, or the text when it is taller.
@@ -55,6 +61,7 @@ final class ShelfReadingRow extends StatelessWidget {
     final text =
         scaler.scale(_titleFont) * _lineHeight * 2 +
         scaler.scale(_smallFont) * _lineHeight * 2 +
+        scaler.scale(_originFont) * _lineHeight +
         6;
     final cover = coverHeight(Theme.of(context));
     return (cover > text ? cover : text) + _padding * 2;
@@ -102,6 +109,7 @@ final class ShelfReadingRow extends StatelessWidget {
                 onOpen: onOpen,
                 onBook: onBook,
                 covers: covers,
+                origin: origin,
               ),
             ),
           ),
@@ -116,6 +124,7 @@ final class _ReadingCard extends StatelessWidget {
     required this.onOpen,
     required this.onBook,
     required this.covers,
+    required this.origin,
     super.key,
   });
 
@@ -123,12 +132,14 @@ final class _ReadingCard extends StatelessWidget {
   final ValueChanged<String> onOpen;
   final ValueChanged<ShelfBook> onBook;
   final BookCoverSource? covers;
+  final ShelfOriginLabel? origin;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final book = item.book;
     final bar = item.bar;
+    final from = ShelfOriginLine.textOf(item.catalogId, origin);
     final muted = theme.colorScheme.onSurfaceVariant;
     return SizedBox(
       width: pointerDense(theme) ? 320 : 280,
@@ -173,6 +184,12 @@ final class _ReadingCard extends StatelessWidget {
                             height: ShelfReadingRow._lineHeight,
                             color: muted,
                           ),
+                        ),
+                      if (from != null)
+                        ShelfOriginLine(
+                          text: from,
+                          fontSize: ShelfReadingRow._originFont,
+                          height: ShelfReadingRow._lineHeight,
                         ),
                       if (bar != null) ...[
                         const SizedBox(height: 6),

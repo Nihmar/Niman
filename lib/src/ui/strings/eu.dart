@@ -6765,6 +6765,10 @@ final class BasqueStrings extends Strings {
   @override
   String get shelfInLibrary => 'Liburutegian';
   @override
+  String shelfFromCatalog(String name) => '$name katalogotik';
+  @override
+  String get shelfFromACatalog => 'katalogo batetik';
+  @override
   String get shelfReading => 'Irakurtzen';
   @override
   String get shelfAll => 'Denak';

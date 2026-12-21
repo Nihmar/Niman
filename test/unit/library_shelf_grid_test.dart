@@ -263,6 +263,14 @@ void main() {
       expect(items[messiah]!.rating, isNull);
     });
 
+    test('a tile has the catalog its book came from', () async {
+      final items = {for (final item in await all()) item.book.name: item};
+      expect(items[omens]!.catalogId, 'home');
+      expect(items[zola]!.catalogId, 'other');
+      expect(items[dune]!.catalogId, isNull);
+      expect(items[messiah]!.catalogId, isNull);
+    });
+
     test('filters by stars', () async {
       expect(await names(const ShelfFilter(stars: ShelfFilter.rated)), [
         dune,

@@ -6744,6 +6744,10 @@ final class SerbianStrings extends Strings {
   @override
   String get shelfInLibrary => 'У библиотеци';
   @override
+  String shelfFromCatalog(String name) => 'из $name';
+  @override
+  String get shelfFromACatalog => 'из каталога';
+  @override
   String get shelfReading => 'У читању';
   @override
   String get shelfAll => 'Све';

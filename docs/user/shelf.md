@@ -45,8 +45,8 @@ It follows the **PDF, EPUB and comic readers** switch of
 ### In the library
 
 The **Reading** row lists the books, comics and PDFs you have begun and not
-finished, the latest first, each with its cover, its title and how far you
-got. A tap opens the file in its reader, and its **About the book** button the
+finished, the latest first, each with its cover, its title, how far you
+got and, for a book a catalog gave you, where it came from. A tap opens the file in its reader, and its **About the book** button the
 book's [own page](#a-books-page).
 
 The title is the one the book gives itself; a file that gives none, as many
@@ -59,6 +59,11 @@ are not in the library and do not sync.
 Under the row are **all the books**, as a grid: the cover with its format, the
 title, the author, your stars and how far you got. More load as you scroll. A
 tap opens the book's [own page](#a-books-page).
+
+A book you downloaded from a catalog says so under its author, in the accent
+colour: *from* and the catalog's name, or only *from a catalog* once that
+catalog has been taken off. A book you put in the folder yourself has no such
+line.
 
 **Search** finds books by title or author: every word you type has to be there,
 in any order, and capitals and accents do not matter.

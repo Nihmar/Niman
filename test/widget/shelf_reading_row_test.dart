@@ -157,6 +157,35 @@ void main() {
     );
   });
 
+  testWidgets('a card of a downloaded book says where it came from', (
+    tester,
+  ) async {
+    final home = fakeShelfItem(
+      1,
+      state: ShelfReadState.reading,
+      progress: 0.5,
+      catalogId: 'home',
+    );
+    await tester.pumpWidget(
+      _app(
+        ShelfReadingRow(
+          items: [_reading(0, 0.3), home],
+          onOpen: (_) {},
+          onBook: (_) {},
+          origin: (id) => 'from $id',
+        ),
+        textScale: 2,
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    expect(find.text('from home'), findsOneWidget);
+    expect(find.byKey(const Key('shelf-origin-line')), findsOneWidget);
+    expect(
+      tester.getSize(_card(items[0].book.path)).height,
+      tester.getSize(_card(home.book.path)).height,
+    );
+  });
+
   testWidgets('the order is the order of the items, a tap opens the file', (
     tester,
   ) async {

@@ -6823,6 +6823,10 @@ final class PolishStrings extends Strings {
   @override
   String get shelfInLibrary => 'W bibliotece';
   @override
+  String shelfFromCatalog(String name) => 'z $name';
+  @override
+  String get shelfFromACatalog => 'z katalogu';
+  @override
   String get shelfReading => 'W trakcie czytania';
   @override
   String get shelfAll => 'Wszystkie';

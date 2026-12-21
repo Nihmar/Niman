@@ -90,6 +90,7 @@ final class ShelfView extends StatelessWidget {
                     onOpen: place.openFile,
                     onBook: place.openBook,
                     covers: place.books.cover,
+                    origin: place.originOf,
                     header: _header(context),
                   )
             : CatalogBrowser(

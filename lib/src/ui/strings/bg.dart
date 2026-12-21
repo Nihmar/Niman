@@ -6717,6 +6717,10 @@ final class BulgarianStrings extends Strings {
   @override
   String get shelfInLibrary => 'В библиотеката';
   @override
+  String shelfFromCatalog(String name) => 'от $name';
+  @override
+  String get shelfFromACatalog => 'от каталог';
+  @override
   String get shelfReading => 'Чета в момента';
   @override
   String get shelfAll => 'Всички';

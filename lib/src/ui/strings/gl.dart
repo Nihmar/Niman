@@ -6729,6 +6729,10 @@ final class GalicianStrings extends Strings {
   @override
   String get shelfInLibrary => 'Na biblioteca';
   @override
+  String shelfFromCatalog(String name) => 'de $name';
+  @override
+  String get shelfFromACatalog => 'dun catálogo';
+  @override
   String get shelfReading => 'Lendo';
   @override
   String get shelfAll => 'Todos';

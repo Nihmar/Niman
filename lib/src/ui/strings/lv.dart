@@ -6669,6 +6669,10 @@ final class LatvianStrings extends Strings {
   @override
   String get shelfInLibrary => 'Bibliotēkā';
   @override
+  String shelfFromCatalog(String name) => 'no $name';
+  @override
+  String get shelfFromACatalog => 'no kataloga';
+  @override
   String get shelfReading => 'Lasāmās';
   @override
   String get shelfAll => 'Visas';

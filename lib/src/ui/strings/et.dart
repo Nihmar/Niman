@@ -6614,6 +6614,10 @@ final class EstonianStrings extends Strings {
   @override
   String get shelfInLibrary => 'Raamatukogus';
   @override
+  String shelfFromCatalog(String name) => 'kataloogist $name';
+  @override
+  String get shelfFromACatalog => 'kataloogist';
+  @override
   String get shelfReading => 'Pooleli';
   @override
   String get shelfAll => 'Kõik';

@@ -6786,6 +6786,10 @@ final class LithuanianStrings extends Strings {
   @override
   String get shelfInLibrary => 'Bibliotekoje';
   @override
+  String shelfFromCatalog(String name) => 'iš $name';
+  @override
+  String get shelfFromACatalog => 'iš katalogo';
+  @override
   String get shelfReading => 'Skaitoma';
   @override
   String get shelfAll => 'Visos';

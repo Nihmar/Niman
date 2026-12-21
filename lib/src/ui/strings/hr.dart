@@ -6765,6 +6765,10 @@ final class CroatianStrings extends Strings {
   @override
   String get shelfInLibrary => 'U knjižnici';
   @override
+  String shelfFromCatalog(String name) => 'iz $name';
+  @override
+  String get shelfFromACatalog => 'iz kataloga';
+  @override
   String get shelfReading => 'U čitanju';
   @override
   String get shelfAll => 'Sve';

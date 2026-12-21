@@ -6750,6 +6750,10 @@ final class BosnianStrings extends Strings {
   @override
   String get shelfInLibrary => 'U biblioteci';
   @override
+  String shelfFromCatalog(String name) => 'iz $name';
+  @override
+  String get shelfFromACatalog => 'iz kataloga';
+  @override
   String get shelfReading => 'U čitanju';
   @override
   String get shelfAll => 'Sve';

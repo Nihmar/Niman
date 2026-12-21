@@ -6785,6 +6785,10 @@ final class CatalanStrings extends Strings {
   @override
   String get shelfInLibrary => 'A la biblioteca';
   @override
+  String shelfFromCatalog(String name) => 'de $name';
+  @override
+  String get shelfFromACatalog => "d'un catàleg";
+  @override
   String get shelfReading => 'Llegint';
   @override
   String get shelfAll => 'Tots';
