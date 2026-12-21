@@ -4218,9 +4218,8 @@ final class SerbianStrings extends Strings {
   String get tourCreateTitle => 'Створи белешку';
   @override
   String get tourCreateBody =>
-      'Белешке, спискови, гласовне белешке, шаблони и фасцикле сви '
-      'почињу овде. Исти се изборник на телефону појављује као '
-      'округло дугме.';
+      'Белешке, спискови, гласовне белешке, шаблони, фасцикле и брза '
+      'белешка почињу овде.';
   @override
   String get tourNoteTitle => 'Једна белешка одједном';
   @override
@@ -4250,17 +4249,50 @@ final class SerbianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Отвори га';
   @override
-  String get tourTabsTitle => 'Све је картица';
-  @override
-  String get tourTabsBody =>
-      'Белешке, задаци, претрага, брза белешка, подешавања. Палета '
-      'наредби достиже сваку, и сваку наредбу, са тастатуре.';
-  @override
   String get tourDockTitle => 'Структура, означења, историја';
   @override
   String get tourDockBody =>
       'Структура белешке, њена означења и њене прошле верзије, '
       'поред. На телефону изборник белешке отвара иста три.';
+  @override
+  String get tourLibraryTitle => 'Мени библиотеке';
+  @override
+  String get tourLibraryBody =>
+      'Твоја библиотека има име на врху траке. Њен мени отвара другу '
+      'библиотеку, приказује синхронизацију, увози фасциклу и затвара '
+      'ову.';
+  @override
+  String get tourPlacesBody =>
+      'Почетна, Белешке, Задаци, Дневник, Књиге и Учење, свако са својим '
+      'именом. Десни клик на једно отвара његов мени: отвори га уз '
+      'белешке или га сакриј са траке.';
+  @override
+  String get tourBarBody =>
+      'Четири места која највише користиш; бирају се у Подешавања → '
+      'Навигација. Остала су под Више.';
+  @override
+  String get tourColumnTitle => 'Колона за свако место';
+  @override
+  String get tourColumnBody =>
+      'Уз белешке свако место има своју колону: стабло Белешки, приказе '
+      'Задатака, месец Дневника, полице Књига, шпилове Учења. Притисак на '
+      'место на коме си приказује је или скрива.';
+  @override
+  String get tourSearchBody =>
+      'Белешке, задаци, наредбе и подешавања у једној претрази: упиши да '
+      'скочиш на једно од њих или га покренеш.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Плус отвара лист Ново: белешку, задатак, догађај, данашњи унос у '
+      'дневник и остало. Задржан ради оно чему је место намењено.';
+  @override
+  String get tourMoreBody =>
+      'Места која трака изоставља, затим библиотека — промена, '
+      'синхронизација, увоз, кош — и Подешавања.';
+  @override
+  String get tourNotePhoneBody =>
+      'Белешка на екрану. Отворене белешке остају отворене: број на њеној '
+      'траци отвара њихов списак.';
   @override
   String welcomePageOf(int page, int of) => '$page од $of';
 

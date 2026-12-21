@@ -4086,8 +4086,8 @@ final class HindiStrings extends Strings {
   String get tourCreateTitle => 'नोट बनाएँ';
   @override
   String get tourCreateBody =>
-      'नोट, सूचियाँ, वॉइस नोट, टेम्पलेट और फ़ोल्डर सब यहीं से शुरू '
-      'होते हैं। फ़ोन पर वही मेन्यू गोल बटन के रूप में दिखता है।';
+      'नोट, सूचियाँ, वॉइस नोट, टेम्पलेट, फ़ोल्डर और क्विक नोट सब यहीं से '
+      'शुरू होते हैं।';
   @override
   String get tourNoteTitle => 'एक बार में एक नोट';
   @override
@@ -4116,17 +4116,51 @@ final class HindiStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'इसे खोलें';
   @override
-  String get tourTabsTitle => 'सब कुछ एक टैब है';
-  @override
-  String get tourTabsBody =>
-      'नोट, काम, खोज, क्विक नोट, सेटिंग्स। कमांड पैलेट कीबोर्ड '
-      'से हर एक तक, और हर कमांड तक पहुँचता है।';
-  @override
   String get tourDockTitle => 'रूपरेखा, टैग, इतिहास';
   @override
   String get tourDockBody =>
       'नोट की रूपरेखा, उसके टैग और उसके पुराने संस्करण, बगल में। '
       'फ़ोन पर नोट का मेन्यू वही तीन खोलता है।';
+  @override
+  String get tourLibraryTitle => 'लाइब्रेरी का मेन्यू';
+  @override
+  String get tourLibraryBody =>
+      'आपकी लाइब्रेरी का नाम बार के सिरे पर दिखता है। उसका मेन्यू दूसरी '
+      'लाइब्रेरी खोलता है, सिंक दिखाता है, फ़ोल्डर इम्पोर्ट करता है और '
+      'इसे बंद करता है।';
+  @override
+  String get tourPlacesBody =>
+      'होम, नोट, कार्य, डायरी, किताबें और अध्ययन, हर एक अपने नाम के साथ। '
+      'किसी पर राइट-क्लिक करने से उसका मेन्यू खुलता है: उसे अपने नोट के '
+      'बगल में खोलें, या बार से छिपाएँ।';
+  @override
+  String get tourBarBody =>
+      'चार जगहें जो आप सबसे ज़्यादा इस्तेमाल करते हैं; इन्हें सेटिंग → '
+      'नेविगेशन चुनती है। बाकी और के नीचे हैं।';
+  @override
+  String get tourColumnTitle => 'हर जगह का अपना कॉलम';
+  @override
+  String get tourColumnBody =>
+      'नोट के बगल में हर जगह का अपना कॉलम है: नोट का ट्री, कार्य के व्यू, '
+      'डायरी का महीना, किताबों की शेल्फ़, अध्ययन के डेक। जिस जगह पर हैं '
+      'उसे दबाने से कॉलम दिखता या छिपता है।';
+  @override
+  String get tourSearchBody =>
+      'नोट, कार्य, कमांड और सेटिंग एक ही खोज में: किसी एक पर कूदने या उसे '
+      'चलाने के लिए टाइप करें।';
+  @override
+  String get tourCreatePhoneBody =>
+      '+ नया शीट खोलता है: एक नोट, एक कार्य, एक ईवेंट, आज की डायरी '
+      'प्रविष्टि और बाकी। दबाए रखने पर वह वही बनाता है जिसके लिए वह जगह '
+      'है।';
+  @override
+  String get tourMoreBody =>
+      'वे जगहें जिन्हें बार छोड़ देता है, फिर लाइब्रेरी — बदलना, सिंक, '
+      'इम्पोर्ट, ट्रैश — और सेटिंग।';
+  @override
+  String get tourNotePhoneBody =>
+      'स्क्रीन पर नोट। जो नोट आपने खोले वे खुले रहते हैं: उसके बार की '
+      'गिनती उनकी सूची खोलती है।';
   @override
   String welcomePageOf(int page, int of) => '$page / $of';
 

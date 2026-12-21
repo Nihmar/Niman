@@ -4150,9 +4150,8 @@ final class HungarianStrings extends Strings {
   String get tourCreateTitle => 'Készíts jegyzetet';
   @override
   String get tourCreateBody =>
-      'Jegyzetek, listák, hangjegyzetek, sablonok és mappák mind '
-      'innen indulnak. Ugyanez a menü jelenik meg a telefonon kerek '
-      'gombként.';
+      'Jegyzetek, listák, hangjegyzetek, sablonok, mappák és a '
+      'gyorsjegyzet mind innen indulnak.';
   @override
   String get tourNoteTitle => 'Egyszerre egy jegyzet';
   @override
@@ -4183,18 +4182,52 @@ final class HungarianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Nyisd meg';
   @override
-  String get tourTabsTitle => 'Minden egy lap';
-  @override
-  String get tourTabsBody =>
-      'Jegyzetek, feladatok, keresés, a gyorsjegyzet, beállítások. A '
-      'parancspaletta mindegyiket eléri, és minden parancsot, a '
-      'billentyűzetről.';
-  @override
   String get tourDockTitle => 'Vázlat, címkék, előzmények';
   @override
   String get tourDockBody =>
       'A jegyzet vázlata, címkéi és korábbi verziói, mellette. '
       'Telefonon a jegyzet menüje nyitja ugyanezt a hármat.';
+  @override
+  String get tourLibraryTitle => 'A könyvtár menüje';
+  @override
+  String get tourLibraryBody =>
+      'A könyvtárad neve a sáv elején áll. A menüje megnyit egy másik '
+      'könyvtárat, megmutatja a szinkronizálást, importál egy mappát, és '
+      'bezárja ezt.';
+  @override
+  String get tourPlacesBody =>
+      'Kezdőlap, Jegyzetek, Teendők, Napló, Könyvek és Tanulás, mind a '
+      'saját nevével. Jobb kattintás az egyiken megnyitja a menüjét: '
+      'nyisd meg a jegyzeteid mellett, vagy rejtsd el a sávból.';
+  @override
+  String get tourBarBody =>
+      'A négy hely, amelyet a leggyakrabban használsz; a Beállítások → '
+      'Navigáció választja ki őket. A többi a Továbbiak alatt van.';
+  @override
+  String get tourColumnTitle => 'Minden helynek saját oszlop';
+  @override
+  String get tourColumnBody =>
+      'A jegyzetek mellett minden helynek saját oszlopa van: a Jegyzetek '
+      'fája, a Teendők nézetei, a Napló hónapja, a Könyvek polcai, a '
+      'Tanulás paklijai. Az aktuális hely megnyomása megmutatja vagy '
+      'elrejti.';
+  @override
+  String get tourSearchBody =>
+      'Jegyzetek, feladatok, parancsok és beállítások egyetlen '
+      'keresésben: gépelj, hogy odaugorj valamelyikhez, vagy lefuttasd.';
+  @override
+  String get tourCreatePhoneBody =>
+      'A plusz megnyitja az Új lapot: jegyzetet, feladatot, eseményt, a '
+      'mai naplóbejegyzést és a többit. Nyomva tartva azt hozza létre, '
+      'amire a hely való.';
+  @override
+  String get tourMoreBody =>
+      'A helyek, amelyeket a sáv kihagy, aztán a könyvtár — váltás, '
+      'szinkronizálás, import, kuka — és a Beállítások.';
+  @override
+  String get tourNotePhoneBody =>
+      'A jegyzet a képernyőn. A megnyitott jegyzetek nyitva maradnak: a '
+      'sávjában lévő szám megnyitja a listájukat.';
   @override
   String welcomePageOf(int page, int of) => '$page / $of';
 

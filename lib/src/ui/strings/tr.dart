@@ -4081,9 +4081,8 @@ final class TurkishStrings extends Strings {
   String get tourCreateTitle => 'Not oluştur';
   @override
   String get tourCreateBody =>
-      'Notlar, listeler, sesli notlar, şablonlar ve klasörler hepsi '
-      'buradan başlar. Aynı menü telefonda yuvarlak düğme olarak '
-      'görünür.';
+      'Notlar, listeler, sesli notlar, şablonlar, klasörler ve hızlı not '
+      'hepsi buradan başlar.';
   @override
   String get tourNoteTitle => 'Bir seferde bir not';
   @override
@@ -4112,17 +4111,51 @@ final class TurkishStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Aç';
   @override
-  String get tourTabsTitle => 'Her şey bir sekme';
-  @override
-  String get tourTabsBody =>
-      'Notlar, görevler, arama, hızlı not, ayarlar. Komut paleti '
-      'hepsine ve her komuta klavyeden ulaşır.';
-  @override
   String get tourDockTitle => 'Ana hat, etiketler, geçmiş';
   @override
   String get tourDockBody =>
       'Notun ana hattı, etiketleri ve geçmiş sürümleri, yanında. '
       'Telefonda not menüsü aynı üçünü açar.';
+  @override
+  String get tourLibraryTitle => 'Kütüphane menüsü';
+  @override
+  String get tourLibraryBody =>
+      'Kütüphanenin adı çubuğun başında yazar. Menüsü başka bir kütüphane '
+      'açar, eşitlemeyi gösterir, bir klasör içe aktarır ve bunu kapatır.';
+  @override
+  String get tourPlacesBody =>
+      'Ana sayfa, Notlar, Görevler, Günlük, Kitaplar ve Çalışma, her biri '
+      'kendi adıyla. Birine sağ tıklamak menüsünü açar: notlarının '
+      'yanında aç ya da çubuktan gizle.';
+  @override
+  String get tourBarBody =>
+      'En çok kullandığın dört yer; bunları Ayarlar → Gezinme seçer. '
+      'Diğerleri Daha fazla altındadır.';
+  @override
+  String get tourColumnTitle => 'Her yer için bir sütun';
+  @override
+  String get tourColumnBody =>
+      'Notların yanında her yerin kendi sütunu vardır: Notlar’ın ağacı, '
+      'Görevler’in görünümleri, Günlük’ün ayı, Kitaplar’ın rafları, '
+      'Çalışma’nın desteleri. Bulunduğun yere basmak sütunu gösterir ya '
+      'da gizler.';
+  @override
+  String get tourSearchBody =>
+      'Notlar, görevler, komutlar ve ayarlar tek bir aramada: birine '
+      'atlamak ya da çalıştırmak için yaz.';
+  @override
+  String get tourCreatePhoneBody =>
+      '+ Yeni sayfasını açar: bir not, bir görev, bir etkinlik, bugünün '
+      'günlük girdisi ve gerisi. Basılı tutulunca yerin amacı olanı '
+      'yapar.';
+  @override
+  String get tourMoreBody =>
+      'Çubuğun dışarıda bıraktığı yerler, sonra kütüphane — değiştir, '
+      'eşitleme, içe aktar, çöp kutusu — ve Ayarlar.';
+  @override
+  String get tourNotePhoneBody =>
+      'Ekrandaki not. Açtığın notlar açık kalır: çubuğundaki sayı '
+      'listesini açar.';
   @override
   String welcomePageOf(int page, int of) => '$page / $of';
 

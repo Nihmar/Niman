@@ -40,24 +40,46 @@ void main() {
     await tester.pump();
     await openLibrary(tester, picker);
     expect(tourTargetRect(TourTargets.tree), isNotNull);
+    expect(tourTargetRect(TourTargets.column), isNotNull);
 
     await tester.tap(find.byKey(const Key('rail-files')));
     await settle(tester);
     expect(tourTargetRect(TourTargets.tree), isNull);
+    expect(tourTargetRect(TourTargets.column), isNull);
 
     await tester.tap(find.byKey(const Key('rail-files')));
     await settle(tester);
     expect(tourTargetRect(TourTargets.tree), isNotNull);
+    expect(tourTargetRect(TourTargets.column), isNotNull);
   });
 
   testWidgets('the wide shell claims the targets it shows', (tester) async {
+    setSurfaceSize(tester, const Size(1280, 800));
     await tester.pumpWidget(buildApp());
     await tester.pump();
     await openLibrary(tester, picker);
 
-    for (final id in [TourTargets.tree, TourTargets.create, TourTargets.nav]) {
+    for (final id in [
+      TourTargets.library,
+      TourTargets.nav,
+      TourTargets.column,
+      TourTargets.search,
+      TourTargets.create,
+    ]) {
       expect(tourTargetRect(id), isNotNull, reason: '$id is not claimed');
     }
+    // The library step points at the rail's head, the search step at the
+    // box in the title bar.
+    expect(
+      tourTargetRect(TourTargets.library)!
+          .contains(tester.getCenter(find.byKey(const Key('rail-library')))),
+      isTrue,
+    );
+    expect(
+      tourTargetRect(TourTargets.search)!
+          .contains(tester.getCenter(find.byKey(const Key('search-box')))),
+      isTrue,
+    );
     // The step that points at New points at the rail's.
     expect(
       tourTargetRect(TourTargets.create),
@@ -117,15 +139,34 @@ void main() {
     }
   });
 
-  testWidgets('the phone shell claims its FAB and tab bar', (tester) async {
+  testWidgets('the phone shell claims its bar, More, + and Search', (
+    tester,
+  ) async {
     setSurfaceSize(tester, const Size(390, 844));
     await tester.pumpWidget(buildApp());
     await tester.pump();
     await openLibrary(tester, picker);
 
-    for (final id in [TourTargets.create, TourTargets.nav]) {
+    for (final id in [
+      TourTargets.tree,
+      TourTargets.create,
+      TourTargets.search,
+      TourTargets.nav,
+      TourTargets.more,
+    ]) {
       expect(tourTargetRect(id), isNotNull, reason: '$id is not claimed');
     }
+    expect(
+      tourTargetRect(TourTargets.more),
+      tester.getRect(find.byKey(const Key('tab-more'))),
+    );
+    expect(
+      tourTargetRect(TourTargets.search),
+      tester.getRect(find.byKey(const Key('phone-search'))),
+    );
+    // The rail's targets are not here, and the column is the page's.
+    expect(tourTargetRect(TourTargets.library), isNull);
+    expect(tourTargetRect(TourTargets.column), isNull);
 
     await controller.close();
     await controller.dispose();

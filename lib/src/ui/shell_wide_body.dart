@@ -419,23 +419,26 @@ final class ShellWideBody {
     final shown = column();
     return KeyedSubtree(
       key: _treeIslandKey,
-      child: Island(
-        key: const Key('tree-island'),
-        // Every column stays mounted across a change of place (#712): the
-        // search keeps its query and results, and the tree its expansion and
-        // scroll. The search keeps its layout too — it is the one whose
-        // show-layout costs frames (T-TS-10).
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            for (final MapEntry(key: column, value: body) in columns.entries)
-              PlaceColumnSlot(
-                key: ValueKey(column),
-                shown: column == shown,
-                retainLayout: column == PlaceColumn.search,
-                child: body,
-              ),
-          ],
+      child: TourTarget(
+        id: TourTargets.column,
+        child: Island(
+          key: const Key('tree-island'),
+          // Every column stays mounted across a change of place (#712): the
+          // search keeps its query and results, and the tree its expansion
+          // and scroll. The search keeps its layout too — it is the one
+          // whose show-layout costs frames (T-TS-10).
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              for (final MapEntry(key: column, value: body) in columns.entries)
+                PlaceColumnSlot(
+                  key: ValueKey(column),
+                  shown: column == shown,
+                  retainLayout: column == PlaceColumn.search,
+                  child: body,
+                ),
+            ],
+          ),
         ),
       ),
     );

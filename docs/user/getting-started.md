@@ -48,11 +48,16 @@ deck is shown once: it lives under Settings → Diagnostics and info as
 
 The last page can ask for a **tour** instead (*Show me around*), and so
 can the command palette later (*Take the tour*, which resumes a tour left
-halfway and starts a finished one over). It points at the real controls —
-the tree, the create menu, the note and its three modes, the toolbar,
-the tabs, the dock — and ends by opening the **Markdown cheatsheet**
-(#265), every construct written beside how a note shows it. Stop it at
-any step; nothing of it is left in your library.
+halfway and starts a finished one over). It points at the real controls
+and ends by opening the **Markdown cheatsheet** (#265), every construct
+written beside how a note shows it. On a wide window the walk is the
+library's item at the head of the rail, the places, the column each place
+has beside the notes, the **Search or run** box, **New**, the note and its
+three modes, the toolbar and the dock; on a phone it is the Files page, the
+**+** and its New sheet, Search, the bar, **More**, then the note, its modes
+and the toolbar. A step whose control is not on screen — a note that is not
+open, a hidden rail — is skipped. Stop it at any step; nothing of it is
+left in your library.
 
 ## An empty library
 

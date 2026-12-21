@@ -4236,9 +4236,8 @@ final class CroatianStrings extends Strings {
   String get tourCreateTitle => 'Stvori bilješku';
   @override
   String get tourCreateBody =>
-      'Bilješke, popisi, glasovne bilješke, predlošci i mape svi '
-      'počinju ovdje. Isti se izbornik na telefonu pojavljuje kao '
-      'okrugli gumb.';
+      'Bilješke, popisi, glasovne bilješke, predlošci, direktoriji i brza '
+      'napomena počinju ovdje.';
   @override
   String get tourNoteTitle => 'Jedna bilješka odjednom';
   @override
@@ -4268,17 +4267,50 @@ final class CroatianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Otvori ga';
   @override
-  String get tourTabsTitle => 'Sve je kartica';
-  @override
-  String get tourTabsBody =>
-      'Bilješke, zadaci, pretraga, brza bilješka, postavke. Paleta '
-      'naredbi doseže svaku, i svaku naredbu, s tipkovnice.';
-  @override
   String get tourDockTitle => 'Obris, oznake, povijest';
   @override
   String get tourDockBody =>
       'Obris bilješke, njezine oznake i prošle verzije, pokraj. Na '
       'telefonu izbornik bilješke otvara iste tri.';
+  @override
+  String get tourLibraryTitle => 'Izbornik biblioteke';
+  @override
+  String get tourLibraryBody =>
+      'Tvoja biblioteka ima ime na vrhu trake. Njezin izbornik otvara '
+      'drugu biblioteku, prikazuje sinkronizaciju, uvozi direktorij i '
+      'zatvara ovu.';
+  @override
+  String get tourPlacesBody =>
+      'Početna, Bilješke, Zadaci, Dnevnik, Knjige i Učenje, svako sa '
+      'svojim imenom. Desni klik na jedno otvara njegov izbornik: otvori '
+      'ga uz bilješke ili ga sakrij iz trake.';
+  @override
+  String get tourBarBody =>
+      'Četiri mjesta koja najviše koristiš; biraju se u Postavke → '
+      'Navigacija. Ostala su pod Više.';
+  @override
+  String get tourColumnTitle => 'Stupac za svako mjesto';
+  @override
+  String get tourColumnBody =>
+      'Uz bilješke svako mjesto ima svoj stupac: stablo Bilješki, prikaze '
+      'Zadataka, mjesec Dnevnika, police Knjiga, špilove Učenja. Pritisak '
+      'na mjesto na kojem si prikazuje ga ili skriva.';
+  @override
+  String get tourSearchBody =>
+      'Bilješke, zadaci, naredbe i postavke u jednoj pretrazi: upiši da '
+      'skočiš na jedno od njih ili ga pokreneš.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Plus otvara list Novo: bilješku, zadatak, događaj, današnji unos u '
+      'dnevnik i ostalo. Zadržan radi ono čemu je mjesto namijenjeno.';
+  @override
+  String get tourMoreBody =>
+      'Mjesta koja traka izostavlja, zatim biblioteka — promjena, '
+      'sinkronizacija, uvoz, korpa — i Postavke.';
+  @override
+  String get tourNotePhoneBody =>
+      'Bilješka na zaslonu. Otvorene bilješke ostaju otvorene: broj na '
+      'njezinoj traci otvara njihov popis.';
   @override
   String welcomePageOf(int page, int of) => '$page od $of';
 

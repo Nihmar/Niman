@@ -4194,9 +4194,8 @@ final class BasqueStrings extends Strings {
   String get tourCreateTitle => 'Sortu ohar bat';
   @override
   String get tourCreateBody =>
-      'Oharrak, zerrendak, ahots oharrak, txantiloiak eta karpetak '
-      'denak hemen hasten dira. Menu bera telefonoan botoi biribil '
-      'gisa agertzen da.';
+      'Oharrak, zerrendak, ahots oharrak, txantiloiak, karpetak eta ohar '
+      'azkarra hemen hasten dira denak.';
   @override
   String get tourNoteTitle => 'Ohar bat aldiko';
   @override
@@ -4227,19 +4226,53 @@ final class BasqueStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Ireki';
   @override
-  String get tourTabsTitle => 'Dena fitxa bat da';
-  @override
-  String get tourTabsBody =>
-      'Oharrak, zereginak, bilaketa, ohar azkarra, ezarpenak. '
-      'Komando paletak denak eta komando bakoitza lortzen ditu '
-      'teklatutik.';
-  @override
   String get tourDockTitle => 'Egitura, etiketak, historia';
   @override
   String get tourDockBody =>
       'Oharraren egitura, bere etiketak eta iraganeko bertsioak, '
       'alboan. Telefonoan oharraren menuak hiru berak irekitzen '
       'ditu.';
+  @override
+  String get tourLibraryTitle => 'Bibliotekaren menua';
+  @override
+  String get tourLibraryBody =>
+      'Zure bibliotekaren izena barraren hasieran agertzen da. Bere '
+      'menuak beste biblioteka bat irekitzen du, sinkronizazioa erakusten '
+      'du, karpeta bat inportatzen du eta hau ixten du.';
+  @override
+  String get tourPlacesBody =>
+      'Hasiera, Oharrak, Egin beharrekoa, Egunkaria, Liburuak eta '
+      'Ikasketa, bakoitza bere izenarekin. Eskuineko klikak bat irekitzen '
+      'du bere menua: ireki zure oharren alboan, edo ezkutatu barratik.';
+  @override
+  String get tourBarBody =>
+      'Gehien erabiltzen dituzun lau lekuak; Ezarpenak → Nabigazioa '
+      'atalak aukeratzen ditu. Gainerakoak Gehiago atalean daude.';
+  @override
+  String get tourColumnTitle => 'Zutabe bat leku bakoitzarentzat';
+  @override
+  String get tourColumnBody =>
+      'Oharren alboan, leku bakoitzak bere zutabea du: Oharren zuhaitza, '
+      'Egin beharrekoaren ikuspegiak, Egunkariaren hilabetea, Liburuen '
+      'apalak, Ikasketaren sortak. Zauden lekua sakatzeak erakutsi edo '
+      'ezkutatu egiten du.';
+  @override
+  String get tourSearchBody =>
+      'Oharrak, zereginak, aginduak eta ezarpenak bilaketa bakar batean: '
+      'idatzi horietako batera jauzi egiteko edo exekutatzeko.';
+  @override
+  String get tourCreatePhoneBody =>
+      '+ botoiak Berria orria irekitzen du: ohar bat, zeregin bat, '
+      'gertaera bat, gaurko egunkari sarrera eta gainerakoa. Sakatuta '
+      'mantenduz, lekuak egiteko duena egiten du.';
+  @override
+  String get tourMoreBody =>
+      'Barrak uzten dituen lekuak, gero liburutegia — aldatu, '
+      'sinkronizazioa, inportatu, zakarrontzia — eta Ezarpenak.';
+  @override
+  String get tourNotePhoneBody =>
+      'Pantailako oharra. Ireki dituzun oharrak irekita geratzen dira: '
+      'bere barrako zenbakiak zerrenda irekitzen du.';
   @override
   String welcomePageOf(int page, int of) => '$page / $of';
 

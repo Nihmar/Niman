@@ -4124,9 +4124,8 @@ final class DanishStrings extends Strings {
   String get tourCreateTitle => 'Lav en note';
   @override
   String get tourCreateBody =>
-      'Noter, lister, stemmenoter, skabeloner og mapper starter '
-      'alle her. Den samme menu vises på en telefon som den runde '
-      'knap.';
+      'Noter, lister, stemmenoter, skabeloner, mapper og kviknoten '
+      'starter alle her.';
   @override
   String get tourNoteTitle => 'En note ad gangen';
   @override
@@ -4156,18 +4155,51 @@ final class DanishStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Åbn det';
   @override
-  String get tourTabsTitle => 'Alt er en fane';
-  @override
-  String get tourTabsBody =>
-      'Noter, opgaver, søgning, hurtignoten, indstillinger. '
-      'Kommandopaletten når dem alle, og hver kommando, fra '
-      'tastaturet.';
-  @override
   String get tourDockTitle => 'Disposition, tags, historik';
   @override
   String get tourDockBody =>
       'Notens disposition, dens tags og dens tidligere versioner, '
       'ved siden af. På en telefon åbner notemenuen de samme tre.';
+  @override
+  String get tourLibraryTitle => 'Biblioteksmenuen';
+  @override
+  String get tourLibraryBody =>
+      'Dit bibliotek står med sit navn øverst i bjælken. Dets menu åbner '
+      'et andet bibliotek, viser synkroniseringen, importerer en mappe og '
+      'lukker dette.';
+  @override
+  String get tourPlacesBody =>
+      'Hjem, Noter, At gøre, Dagbog, Bøger og Studér, hver med sit navn. '
+      'Et højreklik på et sted åbner dets menu: åbn det ved siden af dine '
+      'noter, eller skjul det fra bjælken.';
+  @override
+  String get tourBarBody =>
+      'De fire steder du bruger mest; Indstillinger → Navigation vælger '
+      'dem. De andre ligger under Mere.';
+  @override
+  String get tourColumnTitle => 'En kolonne for hvert sted';
+  @override
+  String get tourColumnBody =>
+      'Ved siden af noterne har hvert sted sin egen kolonne: træet i '
+      'Noter, visningerne i At gøre, måneden i Dagbog, hylderne i Bøger, '
+      'bunkerne i Studér. Et tryk på det sted, du er på, viser eller '
+      'skjuler den.';
+  @override
+  String get tourSearchBody =>
+      'Noter, opgaver, kommandoer og indstillinger i én søgning: skriv '
+      'for at springe til en af dem eller køre den.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Plusset åbner arket Ny: en note, en opgave, en begivenhed, dagens '
+      'dagbogsindlæg og resten. Holdt nede laver det det, stedet er til.';
+  @override
+  String get tourMoreBody =>
+      'De steder bjælken lader ude, så biblioteket — skift, '
+      'synkronisering, import, affald — og Indstillinger.';
+  @override
+  String get tourNotePhoneBody =>
+      'Noten på skærmen. De noter, du har åbnet, bliver åbne: tallet i '
+      'dens bjælke åbner listen.';
   @override
   String welcomePageOf(int page, int of) => '$page af $of';
 

@@ -184,8 +184,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('tour-card')), findsOne);
-    // The first step is the tree, which the wide layout is showing.
-    expect(find.text('Your library'), findsOne);
+    // The first step is the library's item on the rail, which the wide
+    // layout is showing.
+    expect(find.text('The library menu'), findsOne);
     expect(
       store.tourOffer,
       isFalse,

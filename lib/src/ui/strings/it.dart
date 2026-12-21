@@ -4196,9 +4196,8 @@ final class ItalianStrings extends Strings {
   String get tourCreateTitle => 'Crea una nota';
   @override
   String get tourCreateBody =>
-      'Note, liste, note vocali, modelli e cartelle partono tutti '
-      'da qui. Lo stesso menu compare sul telefono come il pulsante '
-      'rotondo.';
+      'Note, liste, note vocali, modelli, cartelle e la nota rapida '
+      'partono tutti da qui.';
   @override
   String get tourNoteTitle => 'Una nota alla volta';
   @override
@@ -4229,19 +4228,53 @@ final class ItalianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Aprilo';
   @override
-  String get tourTabsTitle => 'Tutto è una scheda';
-  @override
-  String get tourTabsBody =>
-      'Note, attività, ricerca, la nota rapida, impostazioni. La '
-      'palette dei comandi le raggiunge tutte, e ogni comando, '
-      'dalla tastiera.';
-  @override
   String get tourDockTitle => 'Struttura, tag, cronologia';
   @override
   String get tourDockBody =>
       'La struttura della nota, i suoi tag e le sue versioni '
       'passate, di fianco. Sul telefono il menu della nota apre gli '
       'stessi tre.';
+  @override
+  String get tourLibraryTitle => 'Il menu della libreria';
+  @override
+  String get tourLibraryBody =>
+      'La tua libreria ha il suo nome in cima alla barra. Il suo menu '
+      'apre un’altra libreria, mostra la sincronizzazione, importa una '
+      'cartella e chiude questa.';
+  @override
+  String get tourPlacesBody =>
+      'Home, Note, Attività, Diario, Libri e Studio, ognuno con il suo '
+      'nome. Un clic destro su uno apre il suo menu: aprirlo di lato alle '
+      'tue note, o nasconderlo dalla barra.';
+  @override
+  String get tourBarBody =>
+      'I quattro luoghi che usi di più; Impostazioni → Navigazione li '
+      'sceglie. Gli altri sono sotto Altro.';
+  @override
+  String get tourColumnTitle => 'Una colonna per ogni luogo';
+  @override
+  String get tourColumnBody =>
+      'Accanto alle note, ogni luogo ha la sua colonna: l’albero di Note, '
+      'le viste di Attività, il mese del Diario, gli scaffali di Libri, i '
+      'mazzi di Studio. Premere il luogo in cui sei la mostra o la '
+      'nasconde.';
+  @override
+  String get tourSearchBody =>
+      'Note, attività, comandi e impostazioni in un’unica ricerca: scrivi '
+      'per saltare a uno, o per eseguirlo.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Il + apre il foglio Nuovo: una nota, un’attività, un evento, la '
+      'voce di oggi del diario e il resto. Tenuto premuto, fa ciò per cui '
+      'il luogo è fatto.';
+  @override
+  String get tourMoreBody =>
+      'I luoghi che la barra lascia fuori, poi la libreria — cambio, '
+      'sincronizzazione, importazione, cestino — e le Impostazioni.';
+  @override
+  String get tourNotePhoneBody =>
+      'La nota sullo schermo. Le note che hai aperto restano aperte: il '
+      'conteggio nella sua barra apre l’elenco.';
   @override
   String welcomePageOf(int page, int of) => '$page di $of';
 

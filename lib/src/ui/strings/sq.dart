@@ -4173,9 +4173,8 @@ final class AlbanianStrings extends Strings {
   String get tourCreateTitle => 'Krijo një shënim';
   @override
   String get tourCreateBody =>
-      'Shënimet, listat, shënimet zanore, shabllonët dhe dosjet '
-      'nisin të gjitha këtu. I njëjti menu shfaqet në telefon si '
-      'butoni i rrumbullakët.';
+      'Shënimet, listat, shënimet zanore, shabllonët, dosjet dhe shënimi '
+      'i shpejtë nisin të gjitha këtu.';
   @override
   String get tourNoteTitle => 'Një shënim në një herë';
   @override
@@ -4206,19 +4205,52 @@ final class AlbanianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Hape';
   @override
-  String get tourTabsTitle => 'Gjithçka është një skedë';
-  @override
-  String get tourTabsBody =>
-      'Shënime, detyra, kërkim, shënimi i shpejtë, cilësimet. '
-      'Paleta e komandave i arrin të gjitha, dhe çdo komandë, nga '
-      'tastiera.';
-  @override
   String get tourDockTitle => 'Struktura, etiketat, historia';
   @override
   String get tourDockBody =>
       'Struktura e shënimit, etiketat dhe versionet e tij të '
       'kaluara, pranë. Në telefon menuja e shënimit hap të njëjtat '
       'tre.';
+  @override
+  String get tourLibraryTitle => 'Menuja e bibliotekës';
+  @override
+  String get tourLibraryBody =>
+      'Biblioteka jote ka emrin në krye të shiritit. Menuja e saj hap një '
+      'bibliotekë tjetër, tregon sinkronizimin, importon një dosje dhe e '
+      'mbyll këtë.';
+  @override
+  String get tourPlacesBody =>
+      'Kreu, Shënimet, Detyrat, Ditari, Libra dhe Studim, secili me emrin '
+      'e vet. Një klikim i djathtë mbi njërin hap menunë e tij: hapeni '
+      'pranë shënimeve të tua, ose fshihe nga shiriti.';
+  @override
+  String get tourBarBody =>
+      'Katër vendet që përdor më shumë; i zgjedh Vendosjet → Navigimi. Të '
+      'tjerët janë te Më shumë.';
+  @override
+  String get tourColumnTitle => 'Një kolonë për çdo vend';
+  @override
+  String get tourColumnBody =>
+      'Pranë shënimeve, çdo vend ka kolonën e vet: pema e Shënimeve, '
+      'pamjet e Detyrave, muaji i Ditarit, raftet e Librave, pako e '
+      'Studimit. Shtypja e vendit ku je e shfaq ose e fsheh.';
+  @override
+  String get tourSearchBody =>
+      'Shënime, detyra, komanda dhe vendosje në një kërkim të vetëm: '
+      'shkruaj për të kaluar te njëri ose për ta ekzekutuar.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Plusi hap fletën E re: një shënim, një detyrë, një ngjarje, hyrjen '
+      'e sotme të ditarit dhe të tjerat. I mbajtur shtypur, bën atë për '
+      'të cilën është vendi.';
+  @override
+  String get tourMoreBody =>
+      'Vendet që shiriti i lë jashtë, pastaj biblioteka — ndërrimi, '
+      'sinkronizimi, importimi, koshi — dhe Vendosjet.';
+  @override
+  String get tourNotePhoneBody =>
+      'Shënimi në ekran. Shënimet që ke hapur mbeten të hapura: numri në '
+      'shiritin e tij hap listën e tyre.';
   @override
   String welcomePageOf(int page, int of) => '$page nga $of';
 

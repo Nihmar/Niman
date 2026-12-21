@@ -4246,8 +4246,8 @@ final class RomanianStrings extends Strings {
   String get tourCreateTitle => 'Creează o notă';
   @override
   String get tourCreateBody =>
-      'Notițe, liste, note vocale, șabloane și dosare încep toate '
-      'de aici. Același meniu apare pe telefon ca butonul rotund.';
+      'Notele, listele, notele vocale, șabloanele, dosarele și nota '
+      'rapidă încep toate de aici.';
   @override
   String get tourNoteTitle => 'O notă odată';
   @override
@@ -4278,18 +4278,52 @@ final class RomanianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Deschide-o';
   @override
-  String get tourTabsTitle => 'Totul este o filă';
-  @override
-  String get tourTabsBody =>
-      'Note, sarcini, căutare, nota rapidă, setări. Paleta de '
-      'comenzi ajunge la toate, și la fiecare comandă, de la '
-      'tastatură.';
-  @override
   String get tourDockTitle => 'Structură, etichete, istoric';
   @override
   String get tourDockBody =>
       'Structura notei, etichetele și versiunile ei trecute, '
       'alături. Pe telefon meniul notei deschide aceleași trei.';
+  @override
+  String get tourLibraryTitle => 'Meniul bibliotecii';
+  @override
+  String get tourLibraryBody =>
+      'Biblioteca ta are numele în capul barei. Meniul ei deschide altă '
+      'bibliotecă, arată sincronizarea, importă un dosar și o închide pe '
+      'aceasta.';
+  @override
+  String get tourPlacesBody =>
+      'Acasă, Note, De făcut, Jurnal, Cărți și Studiu, fiecare cu numele '
+      'lui. Un clic dreapta pe unul deschide meniul lui: deschide-l lângă '
+      'notele tale sau ascunde-l din bară.';
+  @override
+  String get tourBarBody =>
+      'Cele patru locuri pe care le folosești cel mai mult; le alege '
+      'Setări → Navigare. Celelalte sunt sub Mai mult.';
+  @override
+  String get tourColumnTitle => 'O coloană pentru fiecare loc';
+  @override
+  String get tourColumnBody =>
+      'Lângă note, fiecare loc are propria coloană: arborele Notelor, '
+      'vederile din De făcut, luna Jurnalului, rafturile Cărților, '
+      'pachetele din Studiu. Apăsarea locului în care ești o arată sau o '
+      'ascunde.';
+  @override
+  String get tourSearchBody =>
+      'Note, sarcini, comenzi și setări într-o singură căutare: scrie ca '
+      'să sari la una sau ca s-o rulezi.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Plusul deschide foaia Nou: o notă, o sarcină, un eveniment, '
+      'intrarea de azi din jurnal și restul. Ținut apăsat, face ceea ce e '
+      'locul menit să facă.';
+  @override
+  String get tourMoreBody =>
+      'Locurile pe care bara le lasă deoparte, apoi biblioteca — '
+      'schimbare, sincronizare, import, coș — și Setările.';
+  @override
+  String get tourNotePhoneBody =>
+      'Nota de pe ecran. Notele pe care le-ai deschis rămân deschise: '
+      'numărul din bara ei deschide lista lor.';
   @override
   String welcomePageOf(int page, int of) => '$page din $of';
 

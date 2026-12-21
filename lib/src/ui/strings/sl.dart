@@ -4184,8 +4184,8 @@ final class SlovenianStrings extends Strings {
   String get tourCreateTitle => 'Ustvari opombo';
   @override
   String get tourCreateBody =>
-      'Opombe, seznami, glasovne opombe, predloge in mape se vse '
-      'začnejo tu. Isti meni se v telefonu pojavi kot okrogel gumb.';
+      'Zapiski, seznami, glasovne opombe, predloge, mape in hitra opomba '
+      'se vsi začnejo tu.';
   @override
   String get tourNoteTitle => 'Ena opomba naenkrat';
   @override
@@ -4216,17 +4216,50 @@ final class SlovenianStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Odpri ga';
   @override
-  String get tourTabsTitle => 'Vse je zavihek';
-  @override
-  String get tourTabsBody =>
-      'Zapiski, naloge, iskanje, hitra opomba, nastavitve. Paleta '
-      'ukazov doseže vse, in vsak ukaz, s tipkovnice.';
-  @override
   String get tourDockTitle => 'Oris, oznake, zgodovina';
   @override
   String get tourDockBody =>
       'Oris opombe, njene oznake in prejšnje različice, ob strani. '
       'V telefonu meni opombe odpre iste tri.';
+  @override
+  String get tourLibraryTitle => 'Meni knjižnice';
+  @override
+  String get tourLibraryBody =>
+      'Tvoja knjižnica je poimenovana na začetku vrstice. Njen meni odpre '
+      'drugo knjižnico, pokaže sinhronizacijo, uvozi mapo in zapre to.';
+  @override
+  String get tourPlacesBody =>
+      'Domov, Zapiski, Naloge, Dnevnik, Knjige in Učenje, vsako s svojim '
+      'imenom. Desni klik na eno odpre njen meni: odpri jo ob zapiskih '
+      'ali jo skrij iz vrstice.';
+  @override
+  String get tourBarBody =>
+      'Štiri mesta, ki jih uporabljaš največ; izbereš jih v Nastavitve → '
+      'Krmarjenje. Ostala so pod Več.';
+  @override
+  String get tourColumnTitle => 'Stolpec za vsako mesto';
+  @override
+  String get tourColumnBody =>
+      'Ob zapiskih ima vsako mesto svoj stolpec: drevo Zapiskov, poglede '
+      'Nalog, mesec Dnevnika, police Knjig, kupe Učenja. Pritisk na '
+      'mesto, na katerem si, ga pokaže ali skrije.';
+  @override
+  String get tourSearchBody =>
+      'Zapiski, naloge, ukazi in nastavitve v enem iskanju: tipkaj, da '
+      'skočiš na enega ali ga zaženeš.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Plus odpre list Novo: zapisek, nalogo, dogodek, današnji vnos v '
+      'dnevnik in drugo. Dolgo pridržan naredi to, čemur je mesto '
+      'namenjeno.';
+  @override
+  String get tourMoreBody =>
+      'Mesta, ki jih vrstica izpusti, nato knjižnica — preklop, '
+      'sinhronizacija, uvoz, koš — in Nastavitve.';
+  @override
+  String get tourNotePhoneBody =>
+      'Zapisek na zaslonu. Odprti zapiski ostanejo odprti: število v '
+      'njegovi vrstici odpre njihov seznam.';
   @override
   String welcomePageOf(int page, int of) => '$page od $of';
 

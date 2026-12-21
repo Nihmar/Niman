@@ -4165,9 +4165,8 @@ final class CzechStrings extends Strings {
   String get tourCreateTitle => 'Vytvoř poznámku';
   @override
   String get tourCreateBody =>
-      'Poznámky, seznamy, hlasové poznámky, šablony a složky '
-      'začínají všechny tady. Stejná nabídka se v telefonu objeví '
-      'jako kulaté tlačítko.';
+      'Poznámky, seznamy, hlasové poznámky, šablony, složky a rychlá '
+      'poznámka začínají tady.';
   @override
   String get tourNoteTitle => 'Jedna poznámka naráz';
   @override
@@ -4198,17 +4197,50 @@ final class CzechStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Otevřít ho';
   @override
-  String get tourTabsTitle => 'Všechno je karta';
-  @override
-  String get tourTabsBody =>
-      'Poznámky, úkoly, hledání, rychlá poznámka, nastavení. Paleta '
-      'příkazů dosáhne na všechny a na každý příkaz z klávesnice.';
-  @override
   String get tourDockTitle => 'Osnova, štítky, historie';
   @override
   String get tourDockBody =>
       'Osnova poznámky, její štítky a její minulé verze, vedle. V '
       'telefonu nabídka poznámky otevře stejné tři.';
+  @override
+  String get tourLibraryTitle => 'Nabídka knihovny';
+  @override
+  String get tourLibraryBody =>
+      'Tvoje knihovna je pojmenována na začátku lišty. Její nabídka '
+      'otevře jinou knihovnu, ukáže synchronizaci, naimportuje složku a '
+      'zavře tuto.';
+  @override
+  String get tourPlacesBody =>
+      'Domů, Poznámky, K udělání, Deník, Knihy a Studium, každé se svým '
+      'názvem. Pravé kliknutí na jedno otevře jeho nabídku: otevřít ho '
+      'vedle poznámek, nebo ho skrýt z lišty.';
+  @override
+  String get tourBarBody =>
+      'Čtyři místa, která používáš nejvíc; vybírá je Nastavení → '
+      'Navigace. Ostatní jsou pod Více.';
+  @override
+  String get tourColumnTitle => 'Sloupec pro každé místo';
+  @override
+  String get tourColumnBody =>
+      'Vedle poznámek má každé místo svůj sloupec: strom Poznámek, '
+      'pohledy K udělání, měsíc Deníku, police Knih, balíčky Studia. '
+      'Stisknutí místa, na kterém jsi, ho ukáže nebo skryje.';
+  @override
+  String get tourSearchBody =>
+      'Poznámky, úkoly, příkazy a nastavení v jednom hledání: piš, a '
+      'skočíš na jedno z nich nebo ho spustíš.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Plus otevře list Nová: poznámku, úkol, událost, dnešní záznam '
+      'deníku a další. Podržené udělá to, k čemu místo slouží.';
+  @override
+  String get tourMoreBody =>
+      'Místa, která lišta vynechá, pak knihovna — přepnutí, '
+      'synchronizace, import, koš — a Nastavení.';
+  @override
+  String get tourNotePhoneBody =>
+      'Poznámka na obrazovce. Otevřené poznámky zůstávají otevřené: číslo '
+      'v její liště otevře jejich seznam.';
   @override
   String welcomePageOf(int page, int of) => '$page z $of';
 

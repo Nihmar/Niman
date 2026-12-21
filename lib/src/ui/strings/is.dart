@@ -4166,9 +4166,8 @@ final class IcelandicStrings extends Strings {
   String get tourCreateTitle => 'Búðu til minnisblað';
   @override
   String get tourCreateBody =>
-      'Minnisblöð, listar, raddminnisblöð, sniðmát og möppur byrja '
-      'öll hér. Sami valmynd birtist í símanum sem hringlaga '
-      'hnappurinn.';
+      'Minnispunktar, listar, raddminnisblöð, sniðmát, möppur og '
+      'hraðminnisblaðið byrja öll hér.';
   @override
   String get tourNoteTitle => 'Eitt minnisblað í einu';
   @override
@@ -4198,18 +4197,50 @@ final class IcelandicStrings extends Strings {
   @override
   String get tourCheatsheetOpen => 'Opnaðu það';
   @override
-  String get tourTabsTitle => 'Allt er flipi';
-  @override
-  String get tourTabsBody =>
-      'Minnispunktar, verk, leit, flýtiminnisblaðið, stillingar. '
-      'Skipanapallettin nær til þeirra allra, og hverrar skipunar, '
-      'frá lyklaborðinu.';
-  @override
   String get tourDockTitle => 'Uppbygging, merki, saga';
   @override
   String get tourDockBody =>
       'Uppbygging minnisblaðsins, merkin þess og fyrri útgáfur, við '
       'hliðina. Í símanum opnar valmynd minnisblaðsins sömu þrjú.';
+  @override
+  String get tourLibraryTitle => 'Bókasafnsvalmyndin';
+  @override
+  String get tourLibraryBody =>
+      'Bókasafnið þitt er nefnt efst í stikunni. Valmynd þess opnar annað '
+      'bókasafn, sýnir samstillinguna, flytur inn möppu og lokar þessu.';
+  @override
+  String get tourPlacesBody =>
+      'Heim, Minnispunktar, Verkefni, Dagbók, Bækur og Nám, hvert með '
+      'sínu nafni. Hægrismellur á einn opnar valmynd hans: opna hann til '
+      'hliðar við minnispunktana þína eða fela hann úr stikunni.';
+  @override
+  String get tourBarBody =>
+      'Staðirnir fjórir sem þú notar mest; Stillingar → Leiðsögn velur '
+      'þá. Hinir eru undir Meira.';
+  @override
+  String get tourColumnTitle => 'Dálkur fyrir hvern stað';
+  @override
+  String get tourColumnBody =>
+      'Við hlið minnispunktanna hefur hver staður sinn eigin dálk: tréð í '
+      'Minnispunktum, sýnin í Verkefnum, mánuður Dagbókar, hillur Bóka, '
+      'bunkar Náms. Að ýta á staðinn sem þú ert á sýnir hann eða felur.';
+  @override
+  String get tourSearchBody =>
+      'Minnispunktar, verkefni, skipanir og stillingar í einni leit: '
+      'skrifaðu til að stökkva á eitt þeirra eða keyra það.';
+  @override
+  String get tourCreatePhoneBody =>
+      'Plúsinn opnar blaðið Nýtt: minnispunkt, verkefni, viðburð, '
+      'dagbókarfærslu dagsins og fleira. Haldið niðri gerir hann það sem '
+      'staðurinn er til fyrir.';
+  @override
+  String get tourMoreBody =>
+      'Staðirnir sem stikan sleppir, svo bókasafnið — skipta, '
+      'samstilling, innflutningur, korpur — og Stillingar.';
+  @override
+  String get tourNotePhoneBody =>
+      'Minnispunkturinn á skjánum. Minnispunktarnir sem þú opnaðir '
+      'haldast opnir: talan í stikunni opnar listann.';
   @override
   String welcomePageOf(int page, int of) => '$page af $of';
 

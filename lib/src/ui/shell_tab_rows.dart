@@ -18,6 +18,8 @@ import 'package:niman/src/ui/shell_note_history.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
 import 'package:niman/src/ui/tab_drag.dart';
 import 'package:niman/src/ui/tab_row_lead.dart';
+import 'package:niman/src/ui/tour/tour_steps.dart';
+import 'package:niman/src/ui/tour/tour_targets.dart';
 import 'package:niman/src/workspace/workspace.dart';
 
 /// The tab rows over [workspace]'s panes.
@@ -158,10 +160,13 @@ final class ShellTabRows {
               ),
             Expanded(child: tabs),
             if (box != null)
-              SearchBox(
-                onOpen: openSearch,
-                width: box.width,
-                compact: box.compact,
+              TourTarget(
+                id: TourTargets.search,
+                child: SearchBox(
+                  onOpen: openSearch,
+                  width: box.width,
+                  compact: box.compact,
+                ),
               ),
             if (chrome && index == last) dockToggle(),
           ],
