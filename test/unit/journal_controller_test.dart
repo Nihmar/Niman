@@ -154,8 +154,9 @@ void main() {
         today: today,
       );
       addTearDown(slow.dispose);
-      slow.refresh();
-      slow.revision = 1;
+      slow
+        ..refresh()
+        ..revision = 1;
       expect(answers, hasLength(2));
 
       final newer = [DateTime(2026, 5, 9), today];
