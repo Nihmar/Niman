@@ -206,7 +206,8 @@ Opening a catalog shows its feeds:
 - A long feed loads its **next page** as the list reaches its end.
 - Each book is a row with its picture, title, authors and formats, and a
   state: **Download**; **Downloading n%** with **Cancel**; **In the library**
-  with **Open**; **Read online** for a comic the catalog serves only page by
+  (a check, the words and **Open**, together in one rounded control);
+  **Read online** for a comic the catalog serves only page by
   page; or **Protected by DRM** (Adobe or LCP) with the reason, which Niman
   cannot open, or *No format that Niman can open* for a book offered only as
   an AZW3, say.

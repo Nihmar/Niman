@@ -3,6 +3,7 @@ import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/opds_entry.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/shelf/catalog_format_text.dart';
+import 'package:niman/src/ui/shelf/catalog_in_library_control.dart';
 import 'package:niman/src/ui/shelf/catalog_row_state.dart';
 import 'package:niman/src/ui/shelf/catalog_thumbnail.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -177,21 +178,7 @@ final class CatalogEntryRow extends StatelessWidget {
     final theme = Theme.of(context);
     final compact = pointerDense(theme);
     return switch (state) {
-      CatalogInLibrary() => Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          Text(
-            AppStrings.shelfInLibrary,
-            key: const Key('catalog-in-library'),
-            style: theme.textTheme.labelMedium,
-          ),
-          TextButton(
-            key: const Key('catalog-read'),
-            onPressed: onRead,
-            child: Text(AppStrings.actionOpen),
-          ),
-        ],
-      ),
+      CatalogInLibrary() => CatalogInLibraryControl(onRead: onRead),
       CatalogDownloading(:final progress) => Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
