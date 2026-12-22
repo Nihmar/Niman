@@ -334,7 +334,17 @@ final class ShellTabBodies {
   );
 
   /// Offers Back to the tab on screen; true when it closed something.
-  bool tabTakesBack() => nav.tab == ShellTab.shelf && shelf.takeBack();
+  bool tabTakesBack() {
+    if (homeEditing.value && tabs.pageOn(ShellTab.home)) {
+      homeEditing.value = false;
+      return true;
+    }
+    return nav.tab == ShellTab.shelf && shelf.takeBack();
+  }
+
+  /// Whether the Home is being edited: Back ends that before anything else,
+  /// and the phone's `+` leaves the corners to the tiles.
+  final ValueNotifier<bool> homeEditing = ValueNotifier(false);
 
   /// The body for [tab], or a placeholder until its first visit (lazy so
   /// opening a library does not inflate all five tabs up front).
@@ -368,6 +378,7 @@ final class ShellTabBodies {
         host: _homeHost(controller),
         tab: nav.tabListenable,
         isShown: () => tabs.pageOn(ShellTab.home),
+        editing: homeEditing,
       ),
       // A wide window has the Journal's day page, beside its column.
       ShellTab.journal when wide() => journalUi().page(context()),

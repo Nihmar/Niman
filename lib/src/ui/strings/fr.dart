@@ -5652,8 +5652,8 @@ final class FrenchStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Faites glisser une poignée pour réordonner. Un interrupteur affiche '
-      'ou masque une tuile sur chaque appareil.';
+      'Maintenez une tuile appuyée, puis faites-la glisser pour la '
+      'déplacer. Faites glisser son coin pour la redimensionner.';
 
   @override
   String get homeActionAdd => 'Ajouter une action';

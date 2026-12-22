@@ -5599,8 +5599,8 @@ final class RomanianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Trage un mâner pentru a reordona. Un comutator afișează sau ascunde o '
-      'placă pe fiecare dispozitiv.';
+      'Ține apăsată o placă, apoi trage pentru a o muta. Trage colțul ei '
+      'pentru a o redimensiona.';
 
   @override
   String get homeActionAdd => 'Adaugă acțiune';

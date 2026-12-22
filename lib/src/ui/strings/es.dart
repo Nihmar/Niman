@@ -5561,8 +5561,8 @@ final class SpanishStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Arrastra un asa para reordenar. Un interruptor muestra u oculta un '
-      'mosaico en todos los dispositivos.';
+      'Mantén pulsado un mosaico y arrástralo para moverlo. Arrastra su '
+      'esquina para cambiar su tamaño.';
 
   @override
   String get homeActionAdd => 'Añadir acción';

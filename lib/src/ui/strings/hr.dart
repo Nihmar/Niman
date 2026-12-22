@@ -5565,8 +5565,8 @@ final class CroatianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Povucite ručicu za promjenu redoslijeda. Prekidač prikazuje ili '
-      'skriva pločicu na svakom uređaju.';
+      'Zadržite pločicu, pa je povucite da je pomaknete. Povucite njezin '
+      'kut da promijenite veličinu.';
 
   @override
   String get homeActionAdd => 'Dodaj radnju';

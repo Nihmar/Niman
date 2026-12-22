@@ -5517,8 +5517,8 @@ final class SlovenianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Povlecite ročico, da spremenite vrstni red. Stikalo prikaže ali '
-      'skrije ploščico na vseh napravah.';
+      'Pridržite ploščico in jo povlecite, da jo premaknete. Povlecite '
+      'njen kot, da ji spremenite velikost.';
 
   @override
   String get homeActionAdd => 'Dodaj dejanje';

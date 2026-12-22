@@ -5411,8 +5411,8 @@ final class TurkishStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Sıralamak için bir tutamacı sürükleyin. Bir anahtar, kutucuğu her '
-      'cihazda gösterir veya gizler.';
+      'Bir kutucuğu taşımak için basılı tutup sürükleyin. Boyutlandırmak '
+      'için köşesini sürükleyin.';
 
   @override
   String get homeActionAdd => 'Eylem ekle';

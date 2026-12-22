@@ -5544,8 +5544,8 @@ final class SerbianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Превуците ручицу да промените редослед. Прекидач приказује или скрива '
-      'плочицу на сваком уређају.';
+      'Задржите плочицу, па је превуците да бисте је померили. Превуците '
+      'њен угао да бисте променили величину.';
 
   @override
   String get homeActionAdd => 'Додај радњу';

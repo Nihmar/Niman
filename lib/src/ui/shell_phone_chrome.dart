@@ -145,6 +145,7 @@ final class ShellPhoneChrome {
       listenable: Listenable.merge([
         nav.tabListenable,
         selecting.marks.selectingListenable,
+        this.bodies.homeEditing,
       ]),
       builder: (context, _) {
         final tab = nav.tab;
@@ -152,6 +153,8 @@ final class ShellPhoneChrome {
         // bottom, at their heights, and the FAB leaves: no row moves under a
         // thumb as it starts or ends.
         final picking = selecting.marks.selecting && tab == ShellTab.files;
+        // Over a tile's corner, the FAB would take the drag that sizes it.
+        final sizing = this.bodies.homeEditing.value && tab == ShellTab.home;
         final stack = TabBodyStack(
           currentIndex: tab.index,
           retainLayout: <int>{ShellTab.search.index},
@@ -182,7 +185,9 @@ final class ShellPhoneChrome {
               ),
               null => stack,
             },
-            floatingActionButton: picking ? null : _tabFab(shellContext),
+            floatingActionButton: picking || sizing
+                ? null
+                : _tabFab(shellContext),
           ),
         );
       },

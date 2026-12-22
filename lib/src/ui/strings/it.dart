@@ -5538,8 +5538,8 @@ final class ItalianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Trascina una maniglia per riordinare. Un interruttore mostra o '
-      'nasconde un riquadro su ogni dispositivo.';
+      'Tieni premuto un riquadro e trascinalo per spostarlo. Trascina il '
+      'suo angolo per ridimensionarlo.';
 
   @override
   String get homeActionAdd => 'Aggiungi azione';

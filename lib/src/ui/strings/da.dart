@@ -5450,8 +5450,8 @@ final class DanishStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Træk i et håndtag for at ændre rækkefølgen. En kontakt viser eller '
-      'skjuler et felt på alle enheder.';
+      'Hold på et felt, og træk for at flytte det. Træk i hjørnet for at '
+      'ændre størrelsen.';
 
   @override
   String get homeActionAdd => 'Tilføj handling';

@@ -5532,8 +5532,8 @@ final class MacedonianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Повлечете рачка за да го промените редоследот. Прекинувачот прикажува '
-      'или скрива плочка на секој уред.';
+      'Задржете плочка, па повлечете за да ја преместите. Повлечете го '
+      'нејзиниот агол за да ја промените големината.';
 
   @override
   String get homeActionAdd => 'Додај дејство';

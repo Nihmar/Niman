@@ -5415,8 +5415,8 @@ final class HindiStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'क्रम बदलने के लिए हैंडल खींचें। स्विच हर डिवाइस पर टाइल दिखाता या '
-      'छिपाता है।';
+      'टाइल को खिसकाने के लिए उसे दबाकर रखें, फिर खींचें। आकार बदलने के '
+      'लिए उसका कोना खींचें।';
 
   @override
   String get homeActionAdd => 'क्रिया जोड़ें';

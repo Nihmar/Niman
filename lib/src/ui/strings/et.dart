@@ -5422,8 +5422,8 @@ final class EstonianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Järjestuse muutmiseks lohista pidet. Lüliti näitab või peidab paani '
-      'igas seadmes.';
+      'Hoia paani all ja lohista seda liigutamiseks. Suuruse muutmiseks '
+      'lohista selle nurka.';
 
   @override
   String get homeActionAdd => 'Lisa toiming';

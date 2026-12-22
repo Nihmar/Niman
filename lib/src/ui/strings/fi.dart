@@ -5519,8 +5519,8 @@ final class FinnishStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Järjestä vetämällä kahvasta. Kytkin näyttää tai piilottaa ruudun '
-      'kaikilla laitteilla.';
+      'Siirrä ruutua pitämällä sitä painettuna ja vetämällä. Muuta kokoa '
+      'vetämällä kulmasta.';
 
   @override
   String get homeActionAdd => 'Lisää toiminto';

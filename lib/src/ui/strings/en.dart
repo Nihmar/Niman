@@ -5417,8 +5417,7 @@ final class EnglishStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Drag a handle to reorder. A switch shows or hides a tile on every '
-      'device.';
+      'Hold a tile, then drag it to move it. Drag its corner to resize it.';
 
   @override
   String get homeActionAdd => 'Add action';

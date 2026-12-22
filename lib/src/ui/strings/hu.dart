@@ -5492,8 +5492,8 @@ final class HungarianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Húzz egy fogantyút az átrendezéshez. A kapcsoló minden eszközön '
-      'megjeleníti vagy elrejti a csempét.';
+      'Az áthelyezéshez tartsd nyomva a csempét, majd húzd el. Az '
+      'átméretezéshez húzd a sarkát.';
 
   @override
   String get homeActionAdd => 'Művelet hozzáadása';

@@ -5520,8 +5520,8 @@ final class PortugueseStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Arraste uma alça para reordenar. Um interruptor mostra ou oculta um '
-      'bloco em todos os dispositivos.';
+      'Segure um bloco e arraste para movê-lo. Arraste o canto dele para '
+      'redimensionar.';
 
   @override
   String get homeActionAdd => 'Adicionar ação';

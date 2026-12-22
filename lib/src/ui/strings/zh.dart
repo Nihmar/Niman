@@ -4897,7 +4897,7 @@ final class ChineseStrings extends Strings {
   String get homeGridHint => '拖动磁贴可移动它，拖动它的角可调整大小。';
 
   @override
-  String get homeColumnHint => '拖动手柄可重新排序。开关会在所有设备上显示或隐藏磁贴。';
+  String get homeColumnHint => '按住磁贴再拖动即可移动它，拖动它的角可调整大小。';
 
   @override
   String get homeActionAdd => '添加操作';

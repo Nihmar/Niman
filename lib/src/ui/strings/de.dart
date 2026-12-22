@@ -5605,8 +5605,8 @@ final class GermanStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Ziehe einen Griff, um die Reihenfolge zu ändern. Ein Schalter blendet '
-      'eine Kachel auf jedem Gerät ein oder aus.';
+      'Halte eine Kachel gedrückt und ziehe sie, um sie zu verschieben. '
+      'Ziehe ihre Ecke, um die Größe zu ändern.';
 
   @override
   String get homeActionAdd => 'Aktion hinzufügen';

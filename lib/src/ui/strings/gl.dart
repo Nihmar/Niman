@@ -5524,8 +5524,8 @@ final class GalicianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Arrastra un asa para reordenar. Un interruptor amosa ou agocha un '
-      'mosaico en todos os dispositivos.';
+      'Mantén premido un mosaico e arrástrao para movelo. Arrastra a súa '
+      'esquina para cambiar o tamaño.';
 
   @override
   String get homeActionAdd => 'Engadir acción';
