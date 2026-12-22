@@ -6,6 +6,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:niman/src/annotations/annotation.dart';
 import 'package:niman/src/annotations/annotation_mark.dart';
+import 'package:niman/src/markdown/render/mark_highlight.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/reading/reading_tracker.dart';
@@ -29,6 +30,7 @@ import 'package:niman/src/ui/pdf_look_up.dart';
 import 'package:niman/src/ui/pdf_mark_layer.dart';
 import 'package:niman/src/ui/pdf_pages.dart';
 import 'package:niman/src/ui/pdf_reader_buttons.dart';
+import 'package:niman/src/ui/pdf_selection_bar.dart';
 import 'package:niman/src/ui/pdf_selection_menu.dart';
 import 'package:niman/src/ui/place_link_button.dart';
 import 'package:niman/src/ui/pointer_density.dart';
@@ -437,12 +439,41 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
   /// Highlights the passage [selection] holds, in the colour last chosen
   /// (#626); a highlight that cannot be written says so.
   Future<void> _highlightSelection(PdfTextSelection selection) async {
-    final source = widget.marks;
     final annotation = await _selected(selection);
-    if (source == null || annotation == null || !mounted) return;
+    if (annotation != null) await _highlight(annotation);
+  }
+
+  /// Highlights [passage] in [colour], or in the one last chosen.
+  Future<void> _highlight(Annotation passage, [HighlightColour? colour]) async {
+    final source = widget.marks;
+    if (source == null || !mounted) return;
     final following = _marks;
-    await highlightPassage(context, source, annotation);
+    await highlightPassage(context, source, passage, colour: colour);
     await following?.refresh();
+  }
+
+  /// What a thumb's bar does with a passage ([pdfSelectionBar]).
+  PdfPassageActions get _passageActions {
+    final source = _annotates ? widget.marks : null;
+    return (
+      passage: _selected,
+      annotate: _annotates ? widget.onAnnotate : null,
+      copyLink: widget.positions == null
+          ? null
+          : (passage) {
+              if (!mounted) return;
+              final place = (
+                path: passage.path,
+                place: passage.place,
+                label: passage.label,
+              );
+              unawaited(copyPlaceLink(context, place, widget.linkType));
+            },
+      highlight: source == null
+          ? null
+          : (passage, colour) => unawaited(_highlight(passage, colour)),
+      lastColour: source == null ? null : () => source.colour,
+    );
   }
 
   /// Annotates the passage selected, else the page being read.
@@ -464,8 +495,8 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     );
   }
 
-  /// A selection's menu, with the passage's highlight and annotation, and
-  /// looking it up.
+  /// A pointer's menu of a selection, with the passage's highlight and
+  /// annotation, and looking it up.
   @visibleForTesting
   void selectionMenu(
     PdfViewerContextMenuBuilderParams params,
@@ -545,8 +576,8 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
       textSelectionParams: PdfTextSelectionParams(
         onTextSelectionChange: (selection) => _selection = selection,
       ),
-      customizeContextMenuItems: selectionMenu,
-      // A pointer's menu is the app's compact one (`pointer_menu.dart`).
+      // A pointer's menu is the app's compact one (`pointer_menu.dart`), a
+      // thumb's the bar a book has.
       buildContextMenu: pointerDense(Theme.of(context))
           ? (context, params) => pdfSelectionMenu(
               context,
@@ -554,7 +585,12 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
               customize: selectionMenu,
               shortcuts: _lookUp.shortcuts,
             )
-          : null,
+          : (context, params) => pdfSelectionBar(
+              context,
+              params,
+              actions: _passageActions,
+              lookUp: _lookUp,
+            ),
     ),
   );
 

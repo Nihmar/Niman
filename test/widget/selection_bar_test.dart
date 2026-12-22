@@ -1,16 +1,21 @@
 // The thumb's bar over a selection (docs/design/selection-bar): what it
 // offers with and without a library, where it stands, its More sheet, the
-// other apps and their pins.
+// other apps and their pins, and the PDF viewer's.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/annotations/annotation.dart';
 import 'package:niman/src/markdown/render/mark_highlight.dart';
+import 'package:niman/src/reading/book_location.dart';
+import 'package:niman/src/ui/pdf_look_up.dart';
+import 'package:niman/src/ui/pdf_selection_bar.dart';
 import 'package:niman/src/ui/selection_bar/selection_bar.dart';
 import 'package:niman/src/ui/selection_bar/selection_command.dart';
 import 'package:niman/src/ui/selection_bar/selection_offer.dart';
 import 'package:niman/src/ui/selection_bar/text_apps.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:pdfrx/pdfrx.dart';
 
 import '../fakes/fake_text_apps.dart';
 
@@ -417,4 +422,133 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   });
+
+  group("a PDF's", () {
+    late _Selection selection;
+    late List<String> did;
+    var dismissed = 0;
+    setUp(() {
+      selection = _Selection('lantern');
+      did = [];
+      dismissed = 0;
+    });
+
+    const passage = Annotation(
+      path: 'a.pdf',
+      place: PdfLocation(page: 1),
+      label: 'a',
+      quote: 'lantern',
+    );
+
+    Future<void> pump(WidgetTester tester, {bool library = true}) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: _PdfHost(
+              builder: (context, owner) => pdfSelectionBar(
+                context,
+                PdfViewerContextMenuBuilderParams(
+                  isTextSelectionEnabled: true,
+                  anchorA: const Offset(300, 300),
+                  anchorB: const Offset(340, 360),
+                  textSelectionDelegate: selection,
+                  dismissContextMenu: () => dismissed++,
+                  contextMenuFor: PdfViewerPart.selectedText,
+                ),
+                actions: (
+                  passage: (_) async => selection.cleared ? null : passage,
+                  annotate: library ? (_) => did.add('annotate') : null,
+                  copyLink: library ? (_) => did.add('link') : null,
+                  highlight: library
+                      ? (_, colour) => did.add('highlight ${colour.id}')
+                      : null,
+                  lastColour: library
+                      ? () async => HighlightColour.yellow
+                      : null,
+                ),
+                lookUp: PdfLookUp(
+                  owner: owner,
+                  path: 'a.pdf',
+                  positions: null,
+                  passage: (_) async => passage,
+                  annotate: (_) {},
+                ),
+              )!,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('has the colours: the passage is read, then let go', (
+      tester,
+    ) async {
+      await pump(tester);
+      final bar = tester.getRect(find.byKey(_bar));
+      expect(bar.bottom, 300 - 8, reason: 'over the first handle');
+      expect(bar.center.dx, 320);
+      expect(find.byKey(const Key('selection-bar-listen')), findsNothing);
+      await tester.tap(find.byKey(const Key('selection-colour-blue')));
+      await tester.pumpAndSettle();
+      expect(did, ['highlight blue']);
+      expect(selection.cleared, isTrue);
+      expect(dismissed, 1);
+    });
+
+    testWidgets('outside a library has looking up and copying, and no link', (
+      tester,
+    ) async {
+      await pump(tester, library: false);
+      expect(find.byKey(const Key('selection-colour-blue')), findsNothing);
+      expect(find.byKey(const Key('selection-bar-annotate')), findsNothing);
+      expect(find.byKey(const Key('selection-bar-lookUp')), findsOneWidget);
+      expect(find.byKey(const Key('selection-bar-copy')), findsOneWidget);
+      await _more(tester);
+      expect(find.text(AppStrings.copyPlaceLink), findsNothing);
+      expect(find.byKey(const Key('selection-more-selectAll')), findsOneWidget);
+    });
+  });
+}
+
+/// A selection of [text] in a PDF, as the viewer would hand it.
+final class _Selection implements PdfTextSelectionDelegate {
+  new(this.text);
+
+  final String text;
+  bool cleared = false;
+
+  @override
+  bool get hasSelectedText => text.isNotEmpty;
+
+  @override
+  bool get isCopyAllowed => true;
+
+  @override
+  bool get isSelectingAllText => false;
+
+  @override
+  Future<String> getSelectedText() async => text;
+
+  @override
+  Future<void> clearTextSelection() async => cleared = true;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+/// A widget whose state owns the look-up, as the PDF's does.
+final class _PdfHost extends StatefulWidget {
+  const new({required this.builder});
+
+  final Widget Function(BuildContext context, State owner) builder;
+
+  @override
+  State<_PdfHost> createState() => _PdfHostState();
+}
+
+final class _PdfHostState extends State<_PdfHost> {
+  @override
+  Widget build(BuildContext context) =>
+      Stack(children: [widget.builder(context, this)]);
 }
