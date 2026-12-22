@@ -5668,8 +5668,8 @@ final class PolishStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Przeciągnij uchwyt, aby zmienić kolejność. Przełącznik pokazuje lub '
-      'ukrywa kafelek na każdym urządzeniu.';
+      'Przytrzymaj kafelek i przeciągnij, aby go przenieść. Przeciągnij '
+      'jego róg, aby zmienić rozmiar.';
 
   @override
   String get homeActionAdd => 'Dodaj akcję';

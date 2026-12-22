@@ -5516,8 +5516,8 @@ final class LatvianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Velciet turi, lai mainītu secību. Slēdzis rāda vai paslēpj flīzi '
-      'visās ierīcēs.';
+      'Turiet flīzi nospiestu un velciet, lai to pārvietotu. Velciet tās '
+      'stūri, lai mainītu izmēru.';
 
   @override
   String get homeActionAdd => 'Pievienot darbību';

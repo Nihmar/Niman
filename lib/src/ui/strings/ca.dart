@@ -5641,8 +5641,8 @@ final class CatalanStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Arrossega una nansa per reordenar. Un interruptor mostra o amaga una '
-      'rajola a tots els dispositius.';
+      "Mantén premuda una rajola i arrossega-la per moure-la. Arrossega'n "
+      'la cantonada per canviar-ne la mida.';
 
   @override
   String get homeActionAdd => 'Afegeix una acció';

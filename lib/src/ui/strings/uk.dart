@@ -5636,8 +5636,8 @@ final class UkrainianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Перетягніть ручку, щоб змінити порядок. Перемикач показує або '
-      'приховує плитку на всіх пристроях.';
+      'Утримуйте плитку, а потім перетягніть, щоб перемістити її. '
+      'Перетягніть її кут, щоб змінити розмір.';
 
   @override
   String get homeActionAdd => 'Додати дію';

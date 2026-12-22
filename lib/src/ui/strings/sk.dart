@@ -5581,8 +5581,8 @@ final class SlovakStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Potiahnutím úchytu zmeníte poradie. Prepínač zobrazí alebo skryje '
-      'dlaždicu na všetkých zariadeniach.';
+      'Podržte dlaždicu a potiahnutím ju presuňte. Potiahnutím za roh '
+      'zmeníte jej veľkosť.';
 
   @override
   String get homeActionAdd => 'Pridať akciu';

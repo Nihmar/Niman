@@ -18,8 +18,10 @@ still opens where it always did.
 On a wide window the tiles sit on a grid of four columns, each tile one
 to four cells wide and tall. That grid needs the room: Home opens as a
 tab in the focused pane there (#712), and a pane narrower than the grid
-falls back to the column. On a phone the tiles stand one under the other,
-in an order of their own. A tablet, and a phone turned to landscape, get
+falls back to the column. On a phone the tiles stand in a column, in an
+order and at sizes of their own: each as wide as the page or half of it,
+and one to four rows tall. Two halves in a row stand side by side; a half
+with none beside it leaves the other half empty. A tablet, and a phone turned to landscape, get
 the grid — when the content area is wide enough (640 px): the shape
 follows the room, not the system. A phone in landscape keeps the phone's
 layout around it (the bottom bar, the Home as a screen of its own); only
@@ -144,10 +146,30 @@ editor, with the tiles to add on the right:
   ⋯, and Hide.
 - **Reset** puts the default Home back, after asking.
 
-On a phone, the ✎ beside the date opens the same Home as a list: a handle
-to drag each tile up or down, a switch to show or hide it, ⚙ for a saved
-search's or an actions tile's settings, and the tiles to add at the foot. Every change is kept
-as you make it.
+On a phone, and in a pane too narrow for the grid, the ✎ beside the date
+turns the column itself into its editor; the ✓ in its place, or Back, ends
+it:
+
+- **Resize** a tile by dragging its corner: half the page or all of it, one
+  to four rows. An outline shows the size it will have when you let go. A
+  tile in the right half has its corner on the left, the side it grows to.
+- **Move** a tile by pressing it a moment and dragging: up, down, or to the
+  other half; at the top and at the foot the page scrolls with it. A plain
+  swipe scrolls as always. With a mouse there is no need to wait.
+- **⋯** has the same steps without a drag: *Wider*, *Narrower*, *Taller*,
+  *Shorter*, *Move up*, *Move down*. A screen reader finds them on the tile.
+  A step there is no room for is greyed out.
+- **✕** hides a tile and **⚙** opens its settings, as on the grid. The tiles
+  to add, and the hidden ones, are under the column.
+
+A phone's sizes are its own: they never move or size a tile of the grid. A
+tile you have not made taller or shorter on the phone is as tall as on the
+grid. An *Actions* tile is as tall as its buttons and never less; the
+*Journal calendar* needs the whole width and two rows. In a small tile, or
+with large text, what matters least goes first: the dates beside the notes,
+the words of a button, whose icon stays.
+
+Every change is kept as you make it.
 
 A tile hidden here is hidden on every device. A phone that should show
 fewer tiles than the desktop uses **Only on this device**, at the top of
@@ -161,7 +183,10 @@ The Home belongs to the library: `.niman/home.json`, one entry per tile,
 so it is the same on every device and travels with
 [sync](sync.md). A library whose Home you never changed shows the default
 one and keeps no file. A device's own Home (*Only on this device*) is
-kept on the device, with its other device settings.
+kept on the device, with its other device settings. The phone's sizes are
+in the same entry as the grid's cell. A version of Niman from before them
+drops them when it changes the Home: the tiles are then as wide as the page
+again, and nothing else is lost.
 
 A `home.json` that does not read — a hand edit with a stray comma — shows
 the default Home, and is not lost: the next change you make sets it aside

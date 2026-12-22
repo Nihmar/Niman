@@ -9,6 +9,7 @@ import 'package:niman/src/home/note_preview.dart';
 import 'package:niman/src/ui/home/home_host.dart';
 import 'package:niman/src/ui/home/home_tile_frame.dart';
 import 'package:niman/src/ui/home/home_tile_loader.dart';
+import 'package:niman/src/ui/home/home_tile_room.dart';
 import 'package:niman/src/ui/journal/journal_flow.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -54,25 +55,17 @@ final class JournalTodayTile extends StatelessWidget {
         );
         final path = today.path;
         if (path == null) {
-          // Clipped rather than squeezed: a tile made short cuts the
-          // button off instead of overflowing.
-          return SingleChildScrollView(
-            physics: const NeverScrollableScrollPhysics(),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                date,
-                const SizedBox(height: 4),
-                HomeTileEmpty(AppStrings.homeJournalEmpty),
-                const SizedBox(height: 8),
-                FilledButton.icon(
-                  key: const Key('home-journal-write'),
-                  style: homeTileButtonStyle(context),
-                  onPressed: () => unawaited(host.journal.openToday(context)),
-                  icon: const Icon(Icons.edit_outlined, size: 18),
-                  label: Text(AppStrings.homeJournalWrite),
-                ),
-              ],
+          return LayoutBuilder(
+            builder: (context, box) => HomeTileStack(
+              head: date,
+              body: Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: HomeTileEmpty(AppStrings.homeJournalEmpty, fit: true),
+              ),
+              foot: _writeButton(
+                context,
+                named: homeTileHolds(context, box.maxWidth, 180),
+              ),
             ),
           );
         }
@@ -80,26 +73,44 @@ final class JournalTodayTile extends StatelessWidget {
           key: const Key('home-journal-open'),
           borderRadius: BorderRadius.circular(6),
           onTap: () => host.openNote(path),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              date,
-              const SizedBox(height: 4),
-              Expanded(
-                child: ClipRect(
-                  child: Text(
-                    today.preview,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                    overflow: TextOverflow.fade,
-                  ),
+          child: HomeTileStack(
+            fill: true,
+            head: date,
+            body: ClipRect(
+              child: Text(
+                today.preview,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
                 ),
+                overflow: TextOverflow.fade,
               ),
-            ],
+            ),
           ),
         );
       },
     );
+  }
+
+  /// The way to write the entry: a pencil alone where its name has no room.
+  Widget _writeButton(BuildContext context, {required bool named}) {
+    void write() => unawaited(host.journal.openToday(context));
+    const key = Key('home-journal-write');
+    const icon = Icon(Icons.edit_outlined, size: 18);
+    final style = homeTileButtonStyle(context);
+    return named
+        ? FilledButton.icon(
+            key: key,
+            style: style,
+            onPressed: write,
+            icon: icon,
+            label: Text(AppStrings.homeJournalWrite),
+          )
+        : IconButton.filled(
+            key: key,
+            style: style,
+            tooltip: AppStrings.homeJournalWrite,
+            onPressed: write,
+            icon: icon,
+          );
   }
 }

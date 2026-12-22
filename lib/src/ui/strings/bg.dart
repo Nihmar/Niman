@@ -5583,8 +5583,8 @@ final class BulgarianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Плъзнете дръжката, за да пренаредите. Превключвателят показва или '
-      'скрива плочката на всяко устройство.';
+      'Задръжте плочка, после я плъзнете, за да я преместите. Плъзнете '
+      'ъгъла ѝ, за да промените размера.';
 
   @override
   String get homeActionAdd => 'Добавяне на действие';

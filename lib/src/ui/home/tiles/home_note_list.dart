@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/ui/file_icon.dart';
 import 'package:niman/src/ui/home/home_tile_frame.dart';
+import 'package:niman/src/ui/home/home_tile_room.dart';
 import 'package:path/path.dart' as p;
 
 /// One row: the note's path, what it is called, and a short text at the
@@ -28,11 +29,16 @@ final class HomeNoteList extends StatelessWidget {
     required this.onOpen,
     required this.empty,
     this.icon,
+    this.endFrom = narrowHomeTile,
     super.key,
   });
 
   /// The notes, in order.
   final List<HomeNoteRow> rows;
+
+  /// The width from which a row has room for its `end`: under it
+  /// the title takes the whole row.
+  final double endFrom;
 
   /// Opens a note by path.
   final void Function(String path) onOpen;
@@ -53,6 +59,16 @@ final class HomeNoteList extends StatelessWidget {
     );
     // Not scrollable: a tile shows what its height holds, and a scroll
     // inside the phone's scrolling column would fight it.
+    return LayoutBuilder(
+      builder: (context, box) => _list(
+        theme,
+        muted,
+        ends: homeTileHolds(context, box.maxWidth, endFrom),
+      ),
+    );
+  }
+
+  Widget _list(ThemeData theme, TextStyle? muted, {required bool ends}) {
     return ListView(
       padding: EdgeInsets.zero,
       physics: const NeverScrollableScrollPhysics(),
@@ -79,7 +95,7 @@ final class HomeNoteList extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  if (row.end case final text?) ...[
+                  if (row.end case final text? when ends) ...[
                     const SizedBox(width: 8),
                     Text(text, style: muted),
                   ],

@@ -199,6 +199,19 @@ final class HomeLayout {
     ]);
   }
 
+  /// This layout with the shown tile [id] made the [to]th of [column]. The
+  /// hidden tiles keep their place among the others.
+  HomeLayout moved(String id, int to) {
+    final shown = [for (final t in column) t.id];
+    if (!shown.remove(id)) return this;
+    shown.insert(to.clamp(0, shown.length), id);
+    final next = shown.iterator;
+    return ordered([
+      for (final t in editable)
+        if (t.shown && next.moveNext()) next.current else t.id,
+    ]);
+  }
+
   /// The grid with no two shown tiles on the same cell: in reading order —
   /// [first] before the rest, it being the one the user just placed — each
   /// moves down past whatever it overlaps. A tile with no place yet goes

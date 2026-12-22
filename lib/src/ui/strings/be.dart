@@ -5635,8 +5635,8 @@ final class BelarusianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Цягніце за ручку, каб змяніць парадак. Пераключальнік паказвае ці '
-      'хавае плітку на ўсіх прыладах.';
+      'Утрымлівайце плітку, потым цягніце, каб перамясціць яе. Цягніце яе '
+      'вугал, каб змяніць памер.';
 
   @override
   String get homeActionAdd => 'Дадаць дзеянне';

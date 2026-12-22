@@ -50,11 +50,22 @@ final class _JournalCalendarTileState extends State<JournalCalendarTile> {
           builder: (context, box) {
             // Seven columns, and up to eight rows with the month's name
             // and the weekdays: the cell the tile's room allows.
-            final cell = min(box.maxWidth / 7, box.maxHeight / 8.5);
+            // Never so tall that the last week is cut off: a month of six
+            // weeks, or large text over the days, leaves less for each.
+            final month = _month ?? days.today;
+            final (:weeks, lead: _) = JournalCalendar.shapeOf(
+              month,
+              MaterialLocalizations.of(context).firstDayOfWeekIndex,
+            );
+            final cell = [
+              box.maxWidth / 7,
+              box.maxHeight / 8.5,
+              (box.maxHeight - JournalCalendar.headHeight(context)) / weeks,
+            ].reduce(min);
             return SingleChildScrollView(
               physics: const NeverScrollableScrollPhysics(),
               child: JournalCalendar(
-                month: _month ?? days.today,
+                month: month,
                 entries: days.entries,
                 today: days.today,
                 cell: max(cell, 16),

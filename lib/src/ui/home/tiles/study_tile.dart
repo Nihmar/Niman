@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/flashcards/deck_summary.dart';
 import 'package:niman/src/ui/home/home_host.dart';
 import 'package:niman/src/ui/home/home_tile_frame.dart';
+import 'package:niman/src/ui/home/home_tile_room.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The decks to study today.
@@ -44,71 +45,77 @@ final class StudyTile extends StatelessWidget {
         final due = decks.fold(0, (sum, deck) => sum + deck.due);
         final fresh = decks.fold(0, (sum, deck) => sum + deck.newAvailable);
         final first = decks.first;
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
+        return LayoutBuilder(
+          builder: (context, box) => HomeTileStack(
+            fill: true,
+            head: Text(
               [
                 AppStrings.flashcardsDueCount(due),
                 AppStrings.flashcardsNewCount(fresh),
               ].join(' · '),
               key: const Key('home-study-counts'),
               style: muted,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
-            const SizedBox(height: 4),
-            Expanded(
-              // Not scrollable: a tile shows what its height holds.
-              child: ListView(
-                padding: EdgeInsets.zero,
-                physics: const NeverScrollableScrollPhysics(),
-                children: [
-                  for (final deck in decks)
-                    InkWell(
-                      key: Key('home-study-${deck.path}'),
-                      borderRadius: BorderRadius.circular(6),
-                      onTap: () => host.openNote(deck.path),
-                      child: SizedBox(
-                        height: 32,
-                        child: Row(
-                          children: [
-                            Icon(
-                              Icons.style_outlined,
-                              size: 16,
-                              color: theme.colorScheme.outline,
+            // Not scrollable: a tile shows what its height holds.
+            body: ListView(
+              padding: EdgeInsets.zero,
+              physics: const NeverScrollableScrollPhysics(),
+              children: [
+                for (final deck in decks)
+                  InkWell(
+                    key: Key('home-study-${deck.path}'),
+                    borderRadius: BorderRadius.circular(6),
+                    onTap: () => host.openNote(deck.path),
+                    child: SizedBox(
+                      height: 32,
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.style_outlined,
+                            size: 16,
+                            color: theme.colorScheme.outline,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              deck.name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                deck.name,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Text('${deck.toStudy}', style: muted),
-                          ],
-                        ),
+                          ),
+                          const SizedBox(width: 8),
+                          Text('${deck.toStudy}', style: muted),
+                        ],
                       ),
                     ),
-                ],
-              ),
+                  ),
+              ],
             ),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: FilledButton.tonalIcon(
-                key: const Key('home-study-first'),
-                onPressed: () => host.study([first.path], first.name),
-                icon: const Icon(Icons.play_arrow_outlined),
-                label: Text(
-                  '${AppStrings.flashcardsStudyCount(first.toStudy)} · '
-                  '${first.name}',
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
+            foot: _studyButton(
+              first,
+              named: homeTileHolds(context, box.maxWidth, 180),
             ),
-          ],
+          ),
         );
       },
     );
+  }
+
+  /// Study on [deck]: its cards and its name, or its cards alone.
+  Widget _studyButton(DeckSummary deck, {required bool named}) {
+    final name =
+        '${AppStrings.flashcardsStudyCount(deck.toStudy)} · '
+        '${deck.name}';
+    final button = FilledButton.tonalIcon(
+      key: const Key('home-study-first'),
+      onPressed: () => host.study([deck.path], deck.name),
+      icon: const Icon(Icons.play_arrow_outlined),
+      label: named
+          ? Text(name, overflow: TextOverflow.ellipsis)
+          : Text('${deck.toStudy}', semanticsLabel: name, maxLines: 1),
+    );
+    return named ? button : Tooltip(message: name, child: button);
   }
 }

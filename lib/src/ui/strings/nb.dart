@@ -5530,8 +5530,8 @@ final class NorwegianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Dra i et håndtak for å endre rekkefølgen. En bryter viser eller '
-      'skjuler et felt på alle enheter.';
+      'Hold på et felt og dra for å flytte det. Dra i hjørnet for å endre '
+      'størrelsen.';
 
   @override
   String get homeActionAdd => 'Legg til handling';

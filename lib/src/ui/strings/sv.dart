@@ -5570,8 +5570,8 @@ final class SwedishStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Dra i ett handtag för att ändra ordningen. En brytare visar eller '
-      'döljer en ruta på alla enheter.';
+      'Håll in en ruta och dra för att flytta den. Dra i dess hörn för att '
+      'ändra storlek.';
 
   @override
   String get homeActionAdd => 'Lägg till åtgärd';

@@ -5625,8 +5625,8 @@ final class DutchStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Sleep een greep om de volgorde te wijzigen. Een schakelaar toont of '
-      'verbergt een tegel op elk apparaat.';
+      'Houd een tegel ingedrukt en sleep om hem te verplaatsen. Sleep zijn '
+      'hoek om het formaat te wijzigen.';
 
   @override
   String get homeActionAdd => 'Actie toevoegen';

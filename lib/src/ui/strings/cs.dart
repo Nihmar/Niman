@@ -5560,8 +5560,8 @@ final class CzechStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Přetažením úchytu změníte pořadí. Přepínač zobrazí nebo skryje '
-      'dlaždici na všech zařízeních.';
+      'Podržte dlaždici a tažením ji přesuňte. Tažením za roh změníte její '
+      'velikost.';
 
   @override
   String get homeActionAdd => 'Přidat akci';

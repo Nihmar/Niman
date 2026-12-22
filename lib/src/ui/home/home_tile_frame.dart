@@ -94,8 +94,11 @@ ButtonStyle homeTileButtonStyle(BuildContext context) {
 
 /// The line a tile shows when it has nothing to list.
 final class HomeTileEmpty extends StatelessWidget {
-  /// Says [text].
-  const new(this.text, {super.key});
+  /// Says [text]; with [fit] it is as tall as that takes, not as the tile.
+  const new(this.text, {this.fit = false, super.key});
+
+  /// Whether it takes its text's height.
+  final bool fit;
 
   /// What there is not.
   final String text;
@@ -105,6 +108,7 @@ final class HomeTileEmpty extends StatelessWidget {
     final theme = Theme.of(context);
     return Align(
       alignment: Alignment.topLeft,
+      heightFactor: fit ? 1 : null,
       child: Text(
         text,
         style: theme.textTheme.bodyMedium?.copyWith(

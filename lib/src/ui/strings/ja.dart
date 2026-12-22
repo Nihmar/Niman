@@ -5077,8 +5077,7 @@ final class JapaneseStrings extends Strings {
   String get homeGridHint => 'タイルをドラッグして移動、角をドラッグしてサイズを変更します。';
 
   @override
-  String get homeColumnHint =>
-      'ハンドルをドラッグして並べ替えます。スイッチはすべてのデバイスでタイルを表示または非表示にします。';
+  String get homeColumnHint => 'タイルを長押ししてからドラッグすると移動できます。角をドラッグするとサイズを変更できます。';
 
   @override
   String get homeActionAdd => 'アクションを追加';

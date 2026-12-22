@@ -5617,8 +5617,8 @@ final class BasqueStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Arrastatu helduleku bat ordena aldatzeko. Etengailu batek lauza bat '
-      'erakusten edo ezkutatzen du gailu guztietan.';
+      'Eduki sakatuta lauza bat eta arrastatu mugitzeko. Arrastatu haren '
+      'izkina tamaina aldatzeko.';
 
   @override
   String get homeActionAdd => 'Gehitu ekintza';

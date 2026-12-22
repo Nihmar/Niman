@@ -5617,8 +5617,8 @@ final class LithuanianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Vilkite rankenėlę, kad pakeistumėte tvarką. Jungiklis rodo arba '
-      'slepia plytelę visuose įrenginiuose.';
+      'Palaikykite plytelę nuspaudę ir vilkite, kad ją perkeltumėte. '
+      'Vilkite jos kampą, kad pakeistumėte dydį.';
 
   @override
   String get homeActionAdd => 'Pridėti veiksmą';

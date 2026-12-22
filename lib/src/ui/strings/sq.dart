@@ -5584,8 +5584,8 @@ final class AlbanianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Tërhiqni një dorezë për të rirenditur. Një çelës shfaq ose fsheh një '
-      'pllakë në çdo pajisje.';
+      'Mbani shtypur një pllakë dhe tërhiqeni për ta lëvizur. Tërhiqni '
+      'këndin e saj për ta ndryshuar madhësinë.';
 
   @override
   String get homeActionAdd => 'Shto veprim';

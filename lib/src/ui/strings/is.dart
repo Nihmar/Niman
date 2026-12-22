@@ -5559,8 +5559,8 @@ final class IcelandicStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Dragðu handfang til að endurraða. Rofi sýnir eða felur reit á öllum '
-      'tækjum.';
+      'Haltu reit inni og dragðu hann til að færa hann. Dragðu horn hans '
+      'til að breyta stærðinni.';
 
   @override
   String get homeActionAdd => 'Bæta við aðgerð';
