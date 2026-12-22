@@ -18,8 +18,12 @@ abstract interface class AnnotationMarkSource {
   /// Opens the note [mark] is in, at the annotation.
   void open(AnnotationMark mark);
 
-  /// Highlights [annotation]'s passage in the colour last chosen.
-  Future<void> highlight(Annotation annotation);
+  /// The colour last chosen to highlight in.
+  Future<HighlightColour> get colour;
+
+  /// Highlights [annotation]'s passage in [colour], which becomes the one
+  /// last chosen; without it, in the one last chosen.
+  Future<void> highlight(Annotation annotation, {HighlightColour? colour});
 
   /// Gives the highlight [mark] [colour], which becomes the one last
   /// chosen.

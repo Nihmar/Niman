@@ -107,19 +107,23 @@ final class ShellAnnotationFlow
   void open(AnnotationMark mark) => onOpen(mark.note, mark.offset);
 
   @override
-  Future<void> highlight(Annotation annotation) => _write((companions) async {
-    final ops = controller.ops!;
-    final colour =
-        HighlightColour.fromId(await ops.highlightColour) ??
-        HighlightColour.yellow;
-    final written = await companions.write(
-      annotation.highlighted(colour),
-      folder: await ops.annotationsFolder,
-      suffix: AppStrings.annotationNoteSuffix,
-      linkType: linkType(),
-    );
-    _log.info('highlighted ${annotation.path} in ${written.path}');
-  });
+  Future<HighlightColour> get colour async =>
+      HighlightColour.fromId(await controller.ops?.highlightColour) ??
+      HighlightColour.yellow;
+
+  @override
+  Future<void> highlight(Annotation annotation, {HighlightColour? colour}) =>
+      _write((companions) async {
+        final ops = controller.ops!;
+        final written = await companions.write(
+          annotation.highlighted(colour ?? await this.colour),
+          folder: await ops.annotationsFolder,
+          suffix: AppStrings.annotationNoteSuffix,
+          linkType: linkType(),
+        );
+        if (colour != null) await ops.setHighlightColour(colour.id);
+        _log.info('highlighted ${annotation.path} in ${written.path}');
+      });
 
   @override
   Future<void> recolour(AnnotationMark mark, HighlightColour colour) =>

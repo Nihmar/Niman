@@ -10,6 +10,7 @@ import 'package:niman/src/markdown/render/read_selection.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/dictionary_lookup_flow.dart';
 import 'package:niman/src/ui/key_map.dart';
+import 'package:niman/src/ui/selection_bar/selection_command.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The key *Look up* runs on while a selection exists: `Ctrl+D`, `⌘D` on a
@@ -48,6 +49,7 @@ ReadSelectionAction lookUpReadAction(
   DictionaryAnnotate? Function(ReadSelection selection)? annotate,
   ValueChanged<String>? onLanguage,
 }) => ReadSelectionAction(
+  kind: SelectionCommandKind.lookUp,
   label: AppStrings.lookUpAction,
   shortcut: lookUpShortcut(),
   onPressed: (selection) => unawaited(
