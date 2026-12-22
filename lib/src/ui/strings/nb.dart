@@ -881,12 +881,12 @@ final class NorwegianStrings extends Strings {
   String get epubCoverTooLarge => 'Bildet er for stort.';
 
   @override
-  String get epubCoverUnsaved =>
-      'Boken er under redigering eller har endringer som ikke er lagret. Lagre '
-      'eller forkast dem, og angi så omslaget.';
+  String get epubRewriteUnsaved =>
+      'Boken er under redigering eller har endringer som ikke er lagret. '
+      'Lagre eller forkast dem, og prøv så igjen.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Boken ble endret på disken i mellomtiden, og ingenting ble skrevet. '
       'Prøv igjen.';
 

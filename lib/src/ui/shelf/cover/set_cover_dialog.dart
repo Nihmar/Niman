@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/epub/cover/epub_cover_picture.dart';
-import 'package:niman/src/epub/cover/epub_cover_result.dart';
+import 'package:niman/src/epub/rewrite/epub_rewrite_result.dart';
 import 'package:niman/src/shelf/covers/cover_request.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/ui/capture/capture_flow.dart' show webAddressIn;
@@ -17,10 +17,10 @@ import 'package:niman/src/ui/strings.dart';
 ///
 /// A sheet from the bottom on a phone ([sheet]), a dialog elsewhere. [trash]
 /// says whether the book as it is will be in the trash.
-Future<EpubCoverSet?> showSetCoverDialog(
+Future<EpubRewritten?> showSetCoverDialog(
   BuildContext context, {
   required ShelfBook book,
-  required Future<EpubCoverResult> Function(EpubCoverPicture picture) apply,
+  required Future<EpubRewriteResult> Function(EpubCoverPicture picture) apply,
   required bool trash,
   required bool sheet,
   BookCoverSource? covers,
@@ -35,9 +35,9 @@ Future<EpubCoverSet?> showSetCoverDialog(
     seams: seams,
   );
   if (!sheet) {
-    return showDialog<EpubCoverSet>(context: context, builder: dialog);
+    return showDialog<EpubRewritten>(context: context, builder: dialog);
   }
-  return showModalBottomSheet<EpubCoverSet>(
+  return showModalBottomSheet<EpubRewritten>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
@@ -63,7 +63,7 @@ final class SetCoverDialog extends StatefulWidget {
   final ShelfBook book;
 
   /// Writes the picture into the book.
-  final Future<EpubCoverResult> Function(EpubCoverPicture picture) apply;
+  final Future<EpubRewriteResult> Function(EpubCoverPicture picture) apply;
 
   /// Whether the book as it is goes to the trash.
   final bool trash;

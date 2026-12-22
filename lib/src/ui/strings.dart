@@ -480,8 +480,8 @@ final class AppStrings {
   static String get epubCoverClipboardEmpty => _s.epubCoverClipboardEmpty;
   static String get epubCoverNotAPicture => _s.epubCoverNotAPicture;
   static String get epubCoverTooLarge => _s.epubCoverTooLarge;
-  static String get epubCoverUnsaved => _s.epubCoverUnsaved;
-  static String get epubCoverChangedOnDisk => _s.epubCoverChangedOnDisk;
+  static String get epubRewriteUnsaved => _s.epubRewriteUnsaved;
+  static String get epubRewriteChangedOnDisk => _s.epubRewriteChangedOnDisk;
   static String get epubCoverSet => _s.epubCoverSet;
   static String get epubCoverSetTrash => _s.epubCoverSetTrash;
   static String get epubReviewUnplacedNote => _s.epubReviewUnplacedNote;

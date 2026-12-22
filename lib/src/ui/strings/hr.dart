@@ -945,12 +945,12 @@ final class CroatianStrings extends Strings {
   String get epubCoverTooLarge => 'Ova je slika prevelika.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Ova se knjiga uređuje ili ima nespremljene izmjene. Spremite ih ili '
-      'odbacite, a zatim postavite naslovnicu.';
+      'odbacite, a zatim pokušajte ponovno.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Knjiga se u međuvremenu promijenila na disku i ništa nije zapisano. '
       'Pokušajte ponovno.';
 

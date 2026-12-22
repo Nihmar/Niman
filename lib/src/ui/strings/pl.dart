@@ -942,12 +942,12 @@ final class PolishStrings extends Strings {
   String get epubCoverTooLarge => 'Ten obraz jest za duży.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Ta książka jest edytowana lub ma niezapisane zmiany. Zapisz je lub '
-      'odrzuć, a potem ustaw okładkę.';
+      'odrzuć, a potem spróbuj ponownie.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'W międzyczasie książka zmieniła się na dysku i nic nie zapisano. '
       'Spróbuj ponownie.';
 

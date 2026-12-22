@@ -879,12 +879,12 @@ final class EstonianStrings extends Strings {
   String get epubCoverTooLarge => 'See pilt on liiga suur.';
 
   @override
-  String get epubCoverUnsaved =>
-      'Seda raamatut muudetakse või on selles salvestamata muudatusi. Salvesta '
-      'need või loobu neist ja määra siis kaas.';
+  String get epubRewriteUnsaved =>
+      'Seda raamatut muudetakse või on selles salvestamata muudatusi. '
+      'Salvesta need või loobu neist ja proovi siis uuesti.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Raamat muutus vahepeal kettal ja midagi ei kirjutatud. Proovi uuesti.';
 
   @override

@@ -899,12 +899,12 @@ final class MacedonianStrings extends Strings {
   String get epubCoverTooLarge => 'Оваа слика е преголема.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Оваа книга се уредува или има незачувани промени. Зачувајте ги или '
-      'отфрлете ги, а потоа поставете ја корицата.';
+      'отфрлете ги, а потоа обидете се повторно.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Во меѓувреме книгата се промени на дискот и ништо не е запишано. '
       'Обидете се повторно.';
 

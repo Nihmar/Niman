@@ -870,12 +870,12 @@ final class LatvianStrings extends Strings {
   String get epubCoverTooLarge => 'Šis attēls ir pārāk liels.';
 
   @override
-  String get epubCoverUnsaved =>
-      'Šī grāmata tiek rediģēta vai tajā ir nesaglabātas izmaiņas. Saglabājiet '
-      'vai atmetiet tās un pēc tam iestatiet vāku.';
+  String get epubRewriteUnsaved =>
+      'Šī grāmata tiek rediģēta vai tajā ir nesaglabātas izmaiņas. '
+      'Saglabājiet vai atmetiet tās un pēc tam mēģiniet vēlreiz.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Pa to laiku grāmata diskā mainījās, un nekas netika ierakstīts. '
       'Mēģiniet vēlreiz.';
 

@@ -898,12 +898,12 @@ final class CatalanStrings extends Strings {
   String get epubCoverTooLarge => 'Aquesta imatge és massa gran.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Aquest llibre s’està editant o té canvis sense desar. Deseu-los o '
-      'descarteu-los i després definiu la coberta.';
+      'descarteu-los i torneu-ho a provar.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Mentrestant, el llibre ha canviat al disc i no s’hi ha escrit res. '
       'Torneu-ho a provar.';
 

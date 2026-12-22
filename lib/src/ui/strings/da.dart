@@ -882,12 +882,12 @@ final class DanishStrings extends Strings {
   String get epubCoverTooLarge => 'Billedet er for stort.';
 
   @override
-  String get epubCoverUnsaved =>
-      'Bogen er ved at blive redigeret eller har ændringer, der ikke er gemt. '
-      'Gem eller kassér dem, og angiv så forsiden.';
+  String get epubRewriteUnsaved =>
+      'Bogen er ved at blive redigeret eller har ændringer, der ikke er '
+      'gemt. Gem eller kassér dem, og prøv så igen.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Bogen blev ændret på disken i mellemtiden, og intet blev skrevet. Prøv '
       'igen.';
 

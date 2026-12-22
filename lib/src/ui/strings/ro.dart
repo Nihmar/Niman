@@ -926,12 +926,12 @@ final class RomanianStrings extends Strings {
   String get epubCoverTooLarge => 'Această imagine este prea mare.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Cartea este în curs de editare sau are modificări nesalvate. '
-      'Salvează-le sau renunță la ele, apoi setează coperta.';
+      'Salvează-le sau renunță la ele, apoi încearcă din nou.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Între timp, cartea s-a schimbat pe disc și nu s-a scris nimic. Încearcă '
       'din nou.';
 

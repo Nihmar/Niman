@@ -915,12 +915,12 @@ final class GreekStrings extends Strings {
   String get epubCoverTooLarge => 'Αυτή η εικόνα είναι πολύ μεγάλη.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Το βιβλίο βρίσκεται υπό επεξεργασία ή έχει αλλαγές που δεν έχουν '
-      'αποθηκευτεί. Αποθηκεύστε ή απορρίψτε τις και μετά ορίστε το εξώφυλλο.';
+      'αποθηκευτεί. Αποθηκεύστε ή απορρίψτε τις και μετά δοκιμάστε ξανά.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Στο μεταξύ το βιβλίο άλλαξε στον δίσκο και δεν γράφτηκε τίποτα. '
       'Δοκιμάστε ξανά.';
 

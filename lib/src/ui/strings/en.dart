@@ -878,12 +878,12 @@ final class EnglishStrings extends Strings {
   String get epubCoverTooLarge => 'This picture is too large.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'This book is being edited, or has changes that are not saved. Save or '
-      'discard them, then set the cover.';
+      'discard them, then try again.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'The book changed on disk in the meantime, and nothing was written. Try '
       'again.';
 

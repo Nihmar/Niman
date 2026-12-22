@@ -889,12 +889,12 @@ final class BasqueStrings extends Strings {
   String get epubCoverTooLarge => 'Irudi hau handiegia da.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Liburu hau editatzen ari dira edo gorde gabeko aldaketak ditu. Gorde '
-      'edo baztertu itzazu, eta gero ezarri azala.';
+      'edo baztertu itzazu, eta gero saiatu berriro.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Bitartean liburua aldatu egin da diskoan, eta ez da ezer idatzi. Saiatu '
       'berriro.';
 

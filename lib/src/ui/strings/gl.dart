@@ -892,12 +892,12 @@ final class GalicianStrings extends Strings {
   String get epubCoverTooLarge => 'Esta imaxe é grande de máis.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Este libro estase a editar ou ten cambios sen gardar. Gárdaos ou '
-      'descártaos e despois establece a portada.';
+      'descártaos e téntao de novo.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Mentres tanto, o libro cambiou no disco e non se escribiu nada. Téntao '
       'de novo.';
 

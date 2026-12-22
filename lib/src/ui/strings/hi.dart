@@ -866,12 +866,12 @@ final class HindiStrings extends Strings {
   String get epubCoverTooLarge => 'यह तस्वीर बहुत बड़ी है।';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'यह किताब संपादित की जा रही है या इसमें बिना सहेजे बदलाव हैं। उन्हें '
-      'सहेजें या छोड़ें, फिर कवर सेट करें।';
+      'सहेजें या छोड़ें, फिर दोबारा कोशिश करें।';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'इस बीच डिस्क पर किताब बदल गई और कुछ नहीं लिखा गया। फिर से कोशिश करें।';
 
   @override

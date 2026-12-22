@@ -933,12 +933,12 @@ final class BelarusianStrings extends Strings {
   String get epubCoverTooLarge => 'Гэты малюнак занадта вялікі.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Гэтая кніга рэдагуецца або мае незахаваныя змены. Захавайце або '
-      'адмяніце іх, а потым задайце вокладку.';
+      'адмяніце іх, а потым паўтарыце спробу.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Тым часам кніга змянілася на дыску, і нічога не было запісана. '
       'Паспрабуйце яшчэ раз.';
 

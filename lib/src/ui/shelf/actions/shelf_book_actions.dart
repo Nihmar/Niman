@@ -15,7 +15,7 @@ import 'package:niman/src/ui/shelf/actions/shelf_book_saver.dart';
 import 'package:niman/src/ui/shelf/actions/shelf_selection.dart';
 import 'package:niman/src/ui/shelf/actions/shelf_selection_bar.dart';
 import 'package:niman/src/ui/shelf/book/shelf_book_host.dart';
-import 'package:niman/src/ui/shelf/cover/set_cover_flow.dart';
+import 'package:niman/src/ui/shelf/rewrite/book_rewrite_flow.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// What is done to the books of the Shelf from the page that lists them: the
@@ -145,7 +145,7 @@ final class ShelfBookActions {
               title: item.book.name,
               rating: item.rating,
               read: item.state == ShelfReadState.read,
-              takesCover: canSetCover(item.book),
+              takesCover: canRewriteBook(item.book),
               annotates: annotates,
               trash: trash,
             ),

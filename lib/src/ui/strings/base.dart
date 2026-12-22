@@ -372,8 +372,8 @@ abstract base class Strings {
   String get epubCoverClipboardEmpty;
   String get epubCoverNotAPicture;
   String get epubCoverTooLarge;
-  String get epubCoverUnsaved;
-  String get epubCoverChangedOnDisk;
+  String get epubRewriteUnsaved;
+  String get epubRewriteChangedOnDisk;
   String get epubCoverSet;
   String get epubCoverSetTrash;
   String get epubReviewUnplacedNote;

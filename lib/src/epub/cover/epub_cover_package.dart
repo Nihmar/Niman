@@ -1,87 +1,51 @@
 import 'dart:typed_data';
 
 import 'package:niman/src/epub/cover/epub_cover_markup.dart';
-import 'package:niman/src/epub/cover/package_item.dart';
-import 'package:niman/src/epub/edit/chapter_encoding.dart';
 import 'package:niman/src/epub/edit/chapter_markup.dart';
-import 'package:niman/src/epub/edit/chapter_markup_parser.dart';
 import 'package:niman/src/epub/edit/chapter_splice.dart';
 import 'package:niman/src/epub/epub_archive.dart';
 import 'package:niman/src/epub/epub_path.dart';
-import 'package:niman/src/epub/epub_text_bytes.dart';
-import 'package:path/path.dart' as p;
+import 'package:niman/src/epub/package/markup_edits.dart';
+import 'package:niman/src/epub/package/package_document.dart';
+import 'package:niman/src/epub/package/package_item.dart';
 
-/// A book's package document as text to edit in place: where its items, its
-/// cover and its guide stand, and the edits made so far.
+/// A book's package document as its cover is changed in it: where its items,
+/// its cover and its guide stand.
 final class CoverPackage {
-  new _(
-    this.path,
-    this._encoding,
-    this._document,
-    this._metadata,
-    this._manifest,
-    this.items,
-  );
+  new _(this._package)
+    : items = [
+        for (final element in _package.manifest.descendants)
+          if (localNameOf(element) == 'item')
+            if (element.attr('href') case final href?)
+              PackageItem(element, epubPathOf(_package.dir, href)),
+      ];
 
   /// The package document at [path] of the zip, whose file is [bytes].
   ///
   /// Throws an [EpubRefused] when it is not one.
-  factory read(String path, Uint8List bytes) {
-    final XDoc document;
-    try {
-      document = parseChapterMarkup(decodeEpubText(bytes));
-    } on ChapterMarkupError catch (error) {
-      throw EpubRefused(EpubRefusal.notABook, '"$path" is not XML: $error');
-    }
-    XEl? named(String name) =>
-        document.elements.where((e) => localNameOf(e) == name).firstOrNull;
-    final metadata = named('metadata');
-    final manifest = named('manifest');
-    if (metadata == null ||
-        metadata.selfClosed ||
-        manifest == null ||
-        manifest.selfClosed) {
-      throw EpubRefused(EpubRefusal.notABook, '"$path" lists no files');
-    }
-    final dir = p.posix.dirname(path);
-    return CoverPackage._(
-      path,
-      ChapterEncoding.of(bytes),
-      document,
-      metadata,
-      manifest,
-      [
-        for (final element in manifest.descendants)
-          if (localNameOf(element) == 'item')
-            if (element.attr('href') case final href?)
-              PackageItem(element, epubPathOf(dir, href)),
-      ],
-    );
-  }
+  factory read(String path, Uint8List bytes) =>
+      CoverPackage._(PackageDocument.read(path, bytes));
+
+  final PackageDocument _package;
 
   /// Its path in the zip.
-  final String path;
+  String get path => _package.path;
 
-  final ChapterEncoding _encoding;
-  final XDoc _document;
-  final XEl _metadata;
-  final XEl _manifest;
-  final Splices _edits = Splices();
+  XDoc get _document => _package.document;
+  XEl get _metadata => _package.metadata;
+  XEl get _manifest => _package.manifest;
+  Splices get _edits => _package.edits;
   final Set<PackageItem> _dropped = {};
 
   /// The files it lists.
   final List<PackageItem> items;
 
   /// The folder its hrefs start from.
-  String get dir => p.posix.dirname(path);
+  String get dir => _package.dir;
 
   /// Whether it is EPUB 3, whose manifest names the cover; EPUB 2 has only
   /// the `<meta name="cover">`, and knows no `properties`.
-  late final bool isEpub3 = () {
-    final root = _document.elements.first;
-    final major = (root.attr('version') ?? '').trim().split('.').first;
-    return (int.tryParse(major) ?? 2) >= 3;
-  }();
+  bool get isEpub3 => _package.isEpub3;
 
   late final List<XEl> _coverMetas = [
     for (final element in _metadata.descendants)
@@ -151,19 +115,22 @@ final class CoverPackage {
       setAttribute(_edits, item.element, 'href', hrefTo(path, dir));
     }
     setAttribute(_edits, item.element, 'media-type', mediaType);
-    _name(item.element, item.id.isEmpty ? _freeId() : item.id);
+    _name(
+      item.element,
+      item.id.isEmpty ? _package.freeId('cover-image') : item.id,
+    );
   }
 
   /// Lists the cover at [path], a [mediaType], as a new item.
   void add(String path, String mediaType) {
-    final id = _freeId();
+    final id = _package.freeId('cover-image');
     final last = items.isEmpty ? null : items.last.element;
     final at = last?.end ?? _manifest.openEnd;
     final properties = isEpub3 ? ' properties="cover-image"' : '';
     final item =
         '<${prefixOf(last ?? _manifest)}item id="$id" '
         'href="${hrefTo(path, dir)}" media-type="$mediaType"$properties/>';
-    _edits.insert(at, '${_indentOf(last)}$item');
+    _edits.insert(at, '${_package.indentOf(last)}$item');
     _name(null, id);
   }
 
@@ -194,9 +161,7 @@ final class CoverPackage {
 
   /// The document with its edits, as its file's bytes; null when there is
   /// none.
-  Uint8List? get written => _edits.isEmpty
-      ? null
-      : _encoding.encode(_edits.applyTo(_document.source));
+  Uint8List? get written => _package.written;
 
   /// Says that the item with [id] is the cover, in the way each version has:
   /// the item's `cover-image`, in EPUB 3 and on no other, and the `<meta>`,
@@ -230,7 +195,7 @@ final class CoverPackage {
       final last = _metadata.children.whereType<XEl>().lastOrNull;
       _edits.insert(
         last?.end ?? _metadata.openEnd,
-        '${_indentOf(last)}'
+        '${_package.indentOf(last)}'
         '<${prefixOf(_metadata)}meta name="cover" content="$id"/>',
       );
     } else {
@@ -238,32 +203,5 @@ final class CoverPackage {
         setAttribute(_edits, meta, 'content', id);
       }
     }
-  }
-
-  /// The line break and the blanks before [element], when it starts a line.
-  String _indentOf(XEl? element) {
-    if (element == null) return '';
-    final source = _document.source;
-    var from = element.start;
-    while (from > 0 && source[from - 1].trim().isEmpty) {
-      from--;
-    }
-    final blank = source.substring(from, element.start);
-    final line = blank.lastIndexOf('\n');
-    if (line < 0) return '';
-    final start = line > 0 && blank[line - 1] == '\r' ? line - 1 : line;
-    return blank.substring(start);
-  }
-
-  String _freeId() {
-    final ids = {
-      for (final element in _document.elements)
-        if (element.id.isNotEmpty) element.id,
-    };
-    var id = 'cover-image';
-    for (var n = 2; ids.contains(id); n++) {
-      id = 'cover-image-$n';
-    }
-    return id;
   }
 }

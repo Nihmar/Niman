@@ -902,12 +902,12 @@ final class BulgarianStrings extends Strings {
   String get epubCoverTooLarge => 'Това изображение е твърде голямо.';
 
   @override
-  String get epubCoverUnsaved =>
-      'Тази книга се редактира или има незапазени промени. Запазете ги или ги '
-      'откажете, след което задайте корицата.';
+  String get epubRewriteUnsaved =>
+      'Тази книга се редактира или има незапазени промени. Запазете ги или '
+      'ги откажете, след което опитайте отново.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Междувременно книгата е променена на диска и нищо не е записано. '
       'Опитайте отново.';
 

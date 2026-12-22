@@ -847,12 +847,12 @@ final class TurkishStrings extends Strings {
   String get epubCoverTooLarge => 'Bu resim çok büyük.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Bu kitap düzenleniyor veya kaydedilmemiş değişiklikleri var. Onları '
-      'kaydedin veya geri alın, sonra kapağı ayarlayın.';
+      'kaydedin veya geri alın, sonra yeniden deneyin.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Bu arada kitap diskte değişti ve hiçbir şey yazılmadı. Yeniden deneyin.';
 
   @override

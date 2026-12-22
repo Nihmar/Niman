@@ -897,12 +897,12 @@ final class IcelandicStrings extends Strings {
   String get epubCoverTooLarge => 'Þessi mynd er of stór.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Verið er að breyta þessari bók eða hún er með óvistaðar breytingar. '
-      'Vistaðu þær eða hentu þeim og settu svo kápuna.';
+      'Vistaðu þær eða hentu þeim og reyndu svo aftur.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Bókin breyttist á diskinum á meðan og ekkert var skrifað. Reyndu aftur.';
 
   @override

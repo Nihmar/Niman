@@ -887,12 +887,12 @@ final class FinnishStrings extends Strings {
   String get epubCoverTooLarge => 'Tämä kuva on liian suuri.';
 
   @override
-  String get epubCoverUnsaved =>
-      'Tätä kirjaa muokataan tai siinä on tallentamattomia muutoksia. Tallenna '
-      'tai hylkää ne ja aseta kansi sitten.';
+  String get epubRewriteUnsaved =>
+      'Tätä kirjaa muokataan tai siinä on tallentamattomia muutoksia. '
+      'Tallenna tai hylkää ne ja yritä sitten uudelleen.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Kirja muuttui levyllä sillä välin, eikä mitään kirjoitettu. Yritä '
       'uudelleen.';
 

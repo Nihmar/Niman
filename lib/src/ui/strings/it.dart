@@ -904,12 +904,12 @@ final class ItalianStrings extends Strings {
   String get epubCoverTooLarge => 'Questa immagine è troppo grande.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Questo libro è in modifica o ha modifiche non salvate. Salvale o '
-      'scartale, poi imposta la copertina.';
+      'scartale, poi riprova.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Nel frattempo il libro è cambiato sul disco e non è stato scritto '
       'nulla. Riprova.';
 

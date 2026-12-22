@@ -1,8 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/epub/cover/epub_cover_picture.dart';
-import 'package:niman/src/epub/cover/epub_cover_result.dart';
+import 'package:niman/src/epub/rewrite/epub_rewrite_result.dart';
 import 'package:niman/src/ui/shelf/cover/set_cover_words.dart';
+import 'package:niman/src/ui/shelf/rewrite/book_rewrite_words.dart';
 
 /// What the Set cover dialog holds: the picture chosen, what is under way and
 /// what went wrong.
@@ -14,7 +15,7 @@ final class SetCoverController extends ChangeNotifier {
   static const AppLogger _log = AppLogger(name: 'epub-cover');
 
   final Future<EpubCoverPicture> Function(Uint8List bytes) _prepare;
-  final Future<EpubCoverResult> Function(EpubCoverPicture picture) _apply;
+  final Future<EpubRewriteResult> Function(EpubCoverPicture picture) _apply;
 
   EpubCoverPicture? _picture;
   String? _error;
@@ -64,7 +65,7 @@ final class SetCoverController extends ChangeNotifier {
 
   /// Writes the picture into the book; what it came to when the book has it,
   /// and null when it has not, with the reason in [error].
-  Future<EpubCoverSet?> set() async {
+  Future<EpubRewritten?> set() async {
     final picture = _picture;
     if (picture == null || isBusy) return null;
     _setting = true;
@@ -72,12 +73,12 @@ final class SetCoverController extends ChangeNotifier {
     notifyListeners();
     final result = await _apply(picture);
     _setting = false;
-    if (result is EpubCoverFailed) {
+    if (result is EpubNotRewritten) {
       _log.warning('no cover set: ${result.problem.name}');
-      _error = epubCoverFailureWords(result);
+      _error = bookRewriteFailureWords(result);
     }
     if (!_disposed) notifyListeners();
-    return result is EpubCoverSet ? result : null;
+    return result is EpubRewritten ? result : null;
   }
 
   @override

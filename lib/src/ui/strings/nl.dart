@@ -909,12 +909,12 @@ final class DutchStrings extends Strings {
   String get epubCoverTooLarge => 'Deze afbeelding is te groot.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Dit boek wordt bewerkt of heeft wijzigingen die niet zijn opgeslagen. '
-      'Sla ze op of verwerp ze en stel daarna de omslag in.';
+      'Sla ze op of verwerp ze en probeer het daarna opnieuw.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Het boek is intussen op schijf gewijzigd en er is niets geschreven. '
       'Probeer het opnieuw.';
 

@@ -885,12 +885,12 @@ final class AlbanianStrings extends Strings {
   String get epubCoverTooLarge => 'Ky imazh është tepër i madh.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Ky libër po redaktohet ose ka ndryshime të paruajtura. Ruajini ose '
-      'hiqini dhe pastaj vendosni kopertinën.';
+      'hiqini dhe pastaj provoni përsëri.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Ndërkohë libri ndryshoi në disk dhe nuk u shkrua asgjë. Provoni sërish.';
 
   @override

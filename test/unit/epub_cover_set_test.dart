@@ -11,11 +11,11 @@ import 'package:niman/src/comic/picture_size.dart';
 import 'package:niman/src/core/disk_stamp.dart';
 import 'package:niman/src/epub/cover/epub_cover_picture.dart';
 import 'package:niman/src/epub/cover/epub_cover_prepare.dart';
-import 'package:niman/src/epub/cover/epub_cover_result.dart';
 import 'package:niman/src/epub/cover/epub_cover_save.dart';
 import 'package:niman/src/epub/draft/epub_draft.dart';
 import 'package:niman/src/epub/edit/epub_edit_refusal.dart';
 import 'package:niman/src/epub/editing/epub_edit_session.dart';
+import 'package:niman/src/epub/rewrite/epub_rewrite_result.dart';
 import 'package:niman/src/library/note_op_seams.dart' show FileReplacement;
 import 'package:niman/src/library/session.dart' show NoteOperations;
 import 'package:niman/src/reading/book_location.dart';
@@ -160,7 +160,7 @@ void main() {
     });
     tearDown(() => lib.dispose());
 
-    Future<EpubCoverResult> set({NoteOperations? ops}) => setEpubCover(
+    Future<EpubRewriteResult> set({NoteOperations? ops}) => setEpubCover(
       root: lib.root.path,
       relativePath: epubTestRel,
       picture: cover,
@@ -181,8 +181,8 @@ void main() {
       );
     }
 
-    Matcher failsFor(EpubCoverProblem problem, [EpubEditRefusal? refusal]) =>
-        isA<EpubCoverFailed>()
+    Matcher failsFor(EpubRewriteProblem problem, [EpubEditRefusal? refusal]) =>
+        isA<EpubNotRewritten>()
             .having((r) => r.problem, 'problem', problem)
             .having((r) => r.refusal, 'refusal', refusal);
 
@@ -190,7 +190,7 @@ void main() {
       final before = File(lib.bookPath).readAsBytesSync();
       expect(
         await set(),
-        isA<EpubCoverSet>().having((r) => r.trashed, 'trashed', isTrue),
+        isA<EpubRewritten>().having((r) => r.trashed, 'trashed', isTrue),
       );
       expect(await epubCoverPicture(lib.bookPath), cover.bytes);
       final trash = Directory(p.join(lib.root.path, '.trash'))
@@ -216,7 +216,7 @@ void main() {
           '[Dune](Books/Dune.epub#${place.toFragment()})\n',
         );
       final text = note.readAsStringSync();
-      expect(await set(), isA<EpubCoverSet>());
+      expect(await set(), isA<EpubRewritten>());
       expect(await lib.positions.read(epubTestRel), place);
       expect(note.readAsStringSync(), text);
     });
@@ -232,7 +232,7 @@ void main() {
       )..editing = true;
       addTearDown(() => session.editing = false);
       await expectUntouched(() async {
-        expect(await set(), failsFor(EpubCoverProblem.unsavedChanges));
+        expect(await set(), failsFor(EpubRewriteProblem.unsavedChanges));
       });
     });
 
@@ -250,7 +250,7 @@ void main() {
         ),
       );
       await expectUntouched(() async {
-        expect(await set(), failsFor(EpubCoverProblem.unsavedChanges));
+        expect(await set(), failsFor(EpubRewriteProblem.unsavedChanges));
       });
     });
 
@@ -267,7 +267,7 @@ void main() {
       await expectUntouched(() async {
         expect(
           await set(),
-          failsFor(EpubCoverProblem.refused, EpubEditRefusal.protected),
+          failsFor(EpubRewriteProblem.refused, EpubEditRefusal.protected),
         );
       });
     });
@@ -278,7 +278,7 @@ void main() {
       await expectUntouched(() async {
         expect(
           await set(),
-          failsFor(EpubCoverProblem.refused, EpubEditRefusal.notABook),
+          failsFor(EpubRewriteProblem.refused, EpubEditRefusal.notABook),
         );
       });
     });
@@ -287,7 +287,7 @@ void main() {
       await expectUntouched(() async {
         expect(
           await set(ops: _FullDisk()),
-          failsFor(EpubCoverProblem.unwritable),
+          failsFor(EpubRewriteProblem.unwritable),
         );
       });
     });

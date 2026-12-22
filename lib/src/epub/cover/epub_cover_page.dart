@@ -8,6 +8,7 @@ import 'package:niman/src/epub/edit/chapter_markup.dart';
 import 'package:niman/src/epub/edit/chapter_markup_parser.dart';
 import 'package:niman/src/epub/edit/chapter_splice.dart';
 import 'package:niman/src/epub/epub_text_bytes.dart';
+import 'package:niman/src/epub/package/markup_edits.dart';
 import 'package:path/path.dart' as p;
 
 /// A page of a book that may be the one its cover is shown on, and the

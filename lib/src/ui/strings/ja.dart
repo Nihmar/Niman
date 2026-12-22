@@ -784,11 +784,11 @@ final class JapaneseStrings extends Strings {
   String get epubCoverTooLarge => 'この画像は大きすぎます。';
 
   @override
-  String get epubCoverUnsaved =>
-      'この本は編集中か、未保存の変更があります。保存または破棄してから、表紙を設定してください。';
+  String get epubRewriteUnsaved =>
+      'この本は編集中か、未保存の変更があります。保存または破棄してから、もう一度お試しください。';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'その間に本がディスク上で変更されたため、何も書き込まれませんでした。もう一度お試しください。';
 
   @override

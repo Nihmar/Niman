@@ -937,12 +937,12 @@ final class UkrainianStrings extends Strings {
   String get epubCoverTooLarge => 'Це зображення завелике.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Цю книгу редагують, або вона має незбережені зміни. Збережіть чи '
-      'скасуйте їх, а потім установіть обкладинку.';
+      'скасуйте їх, а потім спробуйте ще раз.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Тим часом книга змінилася на диску, і нічого не було записано. '
       'Спробуйте ще раз.';
 

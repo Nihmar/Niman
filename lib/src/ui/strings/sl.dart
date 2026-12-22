@@ -904,12 +904,12 @@ final class SlovenianStrings extends Strings {
   String get epubCoverTooLarge => 'Ta slika je prevelika.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Ta knjiga se ureja ali ima neshranjene spremembe. Shranite jih ali '
-      'zavrzite in nato nastavite naslovnico.';
+      'zavrzite in nato poskusite znova.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Knjiga se je medtem na disku spremenila in nič ni bilo zapisano. '
       'Poskusite znova.';
 

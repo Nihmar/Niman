@@ -910,12 +910,12 @@ final class SlovakStrings extends Strings {
   String get epubCoverTooLarge => 'Tento obrázok je príliš veľký.';
 
   @override
-  String get epubCoverUnsaved =>
-      'Táto kniha sa práve upravuje alebo má neuložené zmeny. Uložte ich alebo '
-      'zahoďte a potom nastavte obálku.';
+  String get epubRewriteUnsaved =>
+      'Táto kniha sa práve upravuje alebo má neuložené zmeny. Uložte ich '
+      'alebo zahoďte a potom to skúste znova.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Kniha sa medzitým na disku zmenila a nič sa nezapísalo. Skúste to '
       'znova.';
 

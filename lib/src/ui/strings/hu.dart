@@ -869,12 +869,12 @@ final class HungarianStrings extends Strings {
   String get epubCoverTooLarge => 'Ez a kép túl nagy.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Ezt a könyvet éppen szerkeszted, vagy nem mentett módosításai vannak. '
-      'Mentsd vagy vesd el őket, majd állítsd be a borítót.';
+      'Mentsd vagy vesd el őket, majd próbáld újra.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'A könyv közben megváltozott a lemezen, és semmi sem lett kiírva. '
       'Próbáld újra.';
 

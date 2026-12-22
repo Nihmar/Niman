@@ -908,12 +908,12 @@ final class GermanStrings extends Strings {
   String get epubCoverTooLarge => 'Dieses Bild ist zu groß.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Dieses Buch wird gerade bearbeitet oder hat nicht gespeicherte '
-      'Änderungen. Speichere oder verwirf sie und lege dann das Cover fest.';
+      'Änderungen. Speichere oder verwirf sie und versuche es dann erneut.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Das Buch hat sich inzwischen auf dem Datenträger geändert, und es wurde '
       'nichts geschrieben. Versuche es erneut.';
 

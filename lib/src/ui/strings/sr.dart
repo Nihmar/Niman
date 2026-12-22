@@ -935,12 +935,12 @@ final class SerbianStrings extends Strings {
   String get epubCoverTooLarge => 'Ова слика је превелика.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Ова књига се уређује или има несачуване измене. Сачувајте их или '
-      'одбаците, па поставите насловну страну.';
+      'одбаците, па покушајте поново.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Књига се у међувремену променила на диску и ништа није уписано. '
       'Покушајте поново.';
 

@@ -937,12 +937,12 @@ final class BosnianStrings extends Strings {
   String get epubCoverTooLarge => 'Ova slika je prevelika.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Ova knjiga se uređuje ili ima nespremljene izmjene. Spremite ih ili '
-      'odbacite, a zatim postavite naslovnicu.';
+      'odbacite, a zatim pokušajte ponovo.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Knjiga se u međuvremenu promijenila na disku i ništa nije zapisano. '
       'Pokušajte ponovo.';
 

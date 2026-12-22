@@ -777,10 +777,10 @@ final class ChineseStrings extends Strings {
   String get epubCoverTooLarge => '这张图片太大。';
 
   @override
-  String get epubCoverUnsaved => '这本书正在编辑，或有尚未保存的更改。请先保存或放弃更改，再设置封面。';
+  String get epubRewriteUnsaved => '这本书正在编辑，或有尚未保存的更改。请先保存或放弃更改，然后重试。';
 
   @override
-  String get epubCoverChangedOnDisk => '这本书在此期间在磁盘上发生了变化，没有写入任何内容。请重试。';
+  String get epubRewriteChangedOnDisk => '这本书在此期间在磁盘上发生了变化，没有写入任何内容。请重试。';
 
   @override
   String get epubCoverSet => '封面已设置。';

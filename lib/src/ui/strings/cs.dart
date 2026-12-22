@@ -904,12 +904,12 @@ final class CzechStrings extends Strings {
   String get epubCoverTooLarge => 'Tento obrázek je příliš velký.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Tato kniha se právě upravuje nebo má neuložené změny. Uložte je nebo '
-      'zahoďte a pak nastavte obálku.';
+      'zahoďte a zkuste to znovu.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Kniha se mezitím na disku změnila a nic nebylo zapsáno. Zkuste to '
       'znovu.';
 

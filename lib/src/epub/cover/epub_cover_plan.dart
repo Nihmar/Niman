@@ -9,30 +9,21 @@ import 'package:niman/src/epub/cover/epub_cover_page.dart';
 import 'package:niman/src/epub/cover/epub_cover_picture.dart';
 import 'package:niman/src/epub/cover/epub_cover_uses.dart';
 import 'package:niman/src/epub/epub_archive.dart';
+import 'package:niman/src/epub/rewrite/epub_rewrite_plan.dart';
 import 'package:path/path.dart' as p;
 
 /// The files of a book a new cover changes, by their paths in the zip.
-final class EpubCoverPlan {
-  /// The files [replaced] and [added], with what they hold, and those
-  /// [removed]; the cover is at [cover].
+final class EpubCoverPlan extends EpubRewritePlan {
+  /// The files changed for the picture at [cover].
   const new({
     required this.cover,
-    required this.replaced,
-    required this.added,
-    required this.removed,
+    required super.replaced,
+    required super.added,
+    required super.removed,
   });
 
   /// Where the cover is.
   final String cover;
-
-  /// The files written again.
-  final Map<String, Uint8List> replaced;
-
-  /// The files put in.
-  final Map<String, Uint8List> added;
-
-  /// The files taken out.
-  final Set<String> removed;
 }
 
 /// Plans [picture] as the cover of the book at [path] (absolute).

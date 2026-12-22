@@ -893,12 +893,12 @@ final class SwedishStrings extends Strings {
   String get epubCoverTooLarge => 'Bilden är för stor.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Boken redigeras eller har ändringar som inte är sparade. Spara eller '
-      'kasta dem och ange sedan omslaget.';
+      'kasta dem och försök sedan igen.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Boken ändrades på disken under tiden och inget skrevs. Försök igen.';
 
   @override

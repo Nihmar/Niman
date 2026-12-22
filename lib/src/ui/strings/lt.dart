@@ -914,12 +914,12 @@ final class LithuanianStrings extends Strings {
   String get epubCoverTooLarge => 'Šis paveikslėlis per didelis.';
 
   @override
-  String get epubCoverUnsaved =>
-      'Ši knyga redaguojama arba turi neišsaugotų pakeitimų. Išsaugokite arba '
-      'atmeskite juos, tada nustatykite viršelį.';
+  String get epubRewriteUnsaved =>
+      'Ši knyga redaguojama arba turi neišsaugotų pakeitimų. Išsaugokite '
+      'arba atmeskite juos, tada bandykite dar kartą.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Tuo metu knyga diske pasikeitė ir nieko neįrašyta. Bandykite dar kartą.';
 
   @override
