@@ -400,7 +400,9 @@ same changelog appears as a dialog on the first launch after an update,
 listing only what is new since the version you last saw. Beside them, the **Markdown
 cheatsheet**: every construct Niman reads, written and shown (see
 [editing](editing.md#markdown-support)); from here its examples are
-copied, since no note is open to insert them in.
+copied, since no note is open to insert them in. A test (beta) build lists
+one more row, *Text input probe*: a tool of the developers, in English only,
+that shows what a keyboard sends.
 
 An exported debug log starts by naming what it came from: the version and
 build number, the channel (release or test), the build mode and the commit

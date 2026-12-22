@@ -7,6 +7,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:niman/src/core/app_channel.dart';
 import 'package:niman/src/core/build_identity.dart';
 import 'package:niman/src/core/changelog.dart';
 import 'package:niman/src/core/logging.dart';
@@ -25,13 +26,21 @@ import 'package:niman/src/ui/welcome/welcome_gate.dart';
 /// debug switch and the log export, plus what the installation is.
 final class SettingsDiagnosticsScreen extends StatefulWidget {
   /// Creates the screen for [controller]'s library session.
-  const new({required this.controller, this.highlight, super.key});
+  const new({
+    required this.controller,
+    this.highlight,
+    this.developerTools = offersDeveloperTools,
+    super.key,
+  });
 
   /// The session holding the settings.
   final LibrarySession controller;
 
   /// The row the settings search landed on, flashed once.
   final Key? highlight;
+
+  /// Whether the developers' tools are listed: not in a release.
+  final bool developerTools;
 
   @override
   State<SettingsDiagnosticsScreen> createState() =>
@@ -331,19 +340,20 @@ final class _SettingsDiagnosticsScreenState
           ),
           // The phase-3 spike (§8.7.1): a bare `TextInputConnection` that
           // writes down what the keyboard sends. Not a setting and not
-          // searchable — a maintainer's instrument, kept where a device
-          // can reach it.
-          SettingsActionRow(
-            key: const Key('text-input-probe'),
-            title: 'Text input probe',
-            description: 'What the keyboard sends, for the IME gate',
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute<void>(
-                builder: (context) => const TextInputProbeScreen(),
+          // searchable, nor translated — a maintainer's instrument, kept
+          // where a device can reach it and out of a release.
+          if (widget.developerTools)
+            SettingsActionRow(
+              key: const Key('text-input-probe'),
+              title: 'Text input probe',
+              description: 'What the keyboard sends, for the IME gate',
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (context) => const TextInputProbeScreen(),
+                ),
               ),
             ),
-          ),
         ],
       ),
     );

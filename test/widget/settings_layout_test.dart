@@ -17,7 +17,9 @@ import 'package:niman/src/ui/keyboard_shortcuts.dart';
 import 'package:niman/src/ui/settings.dart';
 import 'package:niman/src/ui/settings_area_rows.dart';
 import 'package:niman/src/ui/settings_areas.dart';
+import 'package:niman/src/ui/settings_diagnostics.dart';
 import 'package:niman/src/ui/settings_folders_paths.dart';
+import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/settings_search.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -321,6 +323,30 @@ void main() {
     await openArea(tester, const Key('settings-area-diagnostics'));
     expect(find.byKey(const Key('welcome-deck-setting')), findsOneWidget);
     expect(find.byKey(const Key('welcome-tour-setting')), findsOneWidget);
+  });
+
+  testWidgets("a release does not list the developers' text input probe", (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(900, 2800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final probe = find.byKey(const Key('text-input-probe'));
+    for (final (tools, found) in [(true, findsOne), (false, findsNothing)]) {
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            home: SettingsDiagnosticsScreen(
+              controller: controller,
+              developerTools: tools,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(SettingsKeys.debugLogs), findsOne);
+      expect(probe, found);
+    }
   });
 
   testWidgets('a folder the library does not hold says so', (tester) async {
