@@ -116,6 +116,9 @@ final class IcelandicStrings extends Strings {
   @override
   String get editorKindWysiwygSubtitle => 'Forsniðinn texti, breytt á staðnum';
   @override
+  String get editorKindLastOn =>
+      'Að minnsta kosti einn ritill þarf að vera virkur';
+  @override
   String get settingsFolderToCreate => 'búa til';
   @override
   String get settingsFolderOnUse =>
@@ -133,6 +136,8 @@ final class IcelandicStrings extends Strings {
   String get settingsToggleOn => 'Kveikt';
   @override
   String get settingsToggleOff => 'Slökkt';
+  @override
+  String settingTurnOnFirst(String setting) => 'Kveiktu fyrst á „$setting“';
   @override
   String get switchToWysiwygTooltip => 'Skipta yfir í WYSIWYG ritara';
   @override
@@ -185,6 +190,8 @@ final class IcelandicStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Niman $version er fáanlegt';
   @override
   String get updateUpToDate => 'Niman er uppfært';
+  @override
+  String get updateNoneFound => 'Engin ný útgáfa hefur fundist enn';
   @override
   String get updateCheckFailed => 'Ekki tókst að leita að uppfærslum';
   @override
@@ -3518,6 +3525,8 @@ final class IcelandicStrings extends Strings {
   String get historyIntervalSubtitle =>
       'Meðan þú skrifar; alltaf er ein geymd þegar byrjað er að breyta '
       'minnisblaði';
+  @override
+  String get historyIntervalOff => 'Engar útgáfur eru geymdar';
   @override
   String historyIntervalValue(int minutes) => '$minutes mín';
   @override

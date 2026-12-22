@@ -119,6 +119,8 @@ final class GalicianStrings extends Strings {
   String get editorKindWysiwygSubtitle =>
       'Texto con formato, editado directamente';
   @override
+  String get editorKindLastOn => 'Polo menos un editor ten que quedar activado';
+  @override
   String get settingsFolderToCreate => 'por crear';
   @override
   String get settingsFolderOnUse =>
@@ -136,6 +138,8 @@ final class GalicianStrings extends Strings {
   String get settingsToggleOn => 'Activado';
   @override
   String get settingsToggleOff => 'Desactivado';
+  @override
+  String settingTurnOnFirst(String setting) => 'Activa antes “$setting”';
   @override
   String get switchToWysiwygTooltip => 'Cambiar ao editor WYSIWYG';
   @override
@@ -189,6 +193,8 @@ final class GalicianStrings extends Strings {
       'Niman $version está dispoñible';
   @override
   String get updateUpToDate => 'Niman está actualizado';
+  @override
+  String get updateNoneFound => 'Aínda non se atopou ningunha versión nova';
   @override
   String get updateCheckFailed => 'Non se puideron comprobar as actualizacións';
   @override
@@ -3525,6 +3531,8 @@ final class GalicianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Mentres escribes; comezar a editar unha nota sempre garda unha';
+  @override
+  String get historyIntervalOff => 'Non se conserva ningunha versión';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override

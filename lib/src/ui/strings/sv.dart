@@ -117,6 +117,8 @@ final class SwedishStrings extends Strings {
   @override
   String get editorKindWysiwygSubtitle => 'Formaterad text, redigeras direkt';
   @override
+  String get editorKindLastOn => 'Minst en redigerare måste vara på';
+  @override
   String get settingsFolderToCreate => 'skapas';
   @override
   String get settingsFolderOnUse =>
@@ -134,6 +136,8 @@ final class SwedishStrings extends Strings {
   String get settingsToggleOn => 'På';
   @override
   String get settingsToggleOff => 'Av';
+  @override
+  String settingTurnOnFirst(String setting) => 'Slå på ”$setting” först';
   @override
   String get switchToWysiwygTooltip => 'Byt till WYSIWYG-editorn';
   @override
@@ -187,6 +191,8 @@ final class SwedishStrings extends Strings {
       'Niman $version finns tillgänglig';
   @override
   String get updateUpToDate => 'Niman är uppdaterad';
+  @override
+  String get updateNoneFound => 'Ingen ny version har hittats än';
   @override
   String get updateCheckFailed => 'Det gick inte att söka efter uppdateringar';
   @override
@@ -3522,6 +3528,8 @@ final class SwedishStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Medan du skriver; när du börjar redigera en anteckning sparas alltid en';
+  @override
+  String get historyIntervalOff => 'Inga versioner sparas';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override

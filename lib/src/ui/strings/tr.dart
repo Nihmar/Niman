@@ -113,6 +113,8 @@ final class TurkishStrings extends Strings {
   String get editorKindWysiwygSubtitle =>
       'Biçimlendirilmiş metin, yerinde düzenlenir';
   @override
+  String get editorKindLastOn => 'En az bir düzenleyici açık kalmalı';
+  @override
   String get settingsFolderToCreate => 'oluşturulacak';
   @override
   String get settingsFolderOnUse =>
@@ -130,6 +132,8 @@ final class TurkishStrings extends Strings {
   String get settingsToggleOn => 'Açık';
   @override
   String get settingsToggleOff => 'Kapalı';
+  @override
+  String settingTurnOnFirst(String setting) => 'Önce “$setting” ayarını açın';
   @override
   String get switchToWysiwygTooltip => 'WYSIWYG düzenleyicisine geç';
   @override
@@ -182,6 +186,8 @@ final class TurkishStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Niman $version mevcut';
   @override
   String get updateUpToDate => 'Niman güncel';
+  @override
+  String get updateNoneFound => 'Henüz yeni sürüm bulunmadı';
   @override
   String get updateCheckFailed => 'Güncelleme kontrolü başarısız';
   @override
@@ -3444,6 +3450,8 @@ final class TurkishStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Yazarken; bir notu düzenlemeye başlamak her zaman bir sürüm saklar';
+  @override
+  String get historyIntervalOff => 'Hiçbir sürüm saklanmıyor';
   @override
   String historyIntervalValue(int minutes) => '$minutes dk';
   @override

@@ -118,6 +118,9 @@ final class GreekStrings extends Strings {
   String get editorKindWysiwygSubtitle =>
       'Μορφοποιημένο κείμενο, επεξεργασία επιτόπου';
   @override
+  String get editorKindLastOn =>
+      'Τουλάχιστον ένας επεξεργαστής πρέπει να μείνει ενεργός';
+  @override
   String get settingsFolderToCreate => 'για δημιουργία';
   @override
   String get settingsFolderOnUse =>
@@ -135,6 +138,9 @@ final class GreekStrings extends Strings {
   String get settingsToggleOn => 'Ενεργό';
   @override
   String get settingsToggleOff => 'Ανενεργό';
+  @override
+  String settingTurnOnFirst(String setting) =>
+      'Ενεργοποιήστε πρώτα το «$setting»';
   @override
   String get switchToWysiwygTooltip => 'Μετάβαση στον επεξεργαστή WYSIWYG';
   @override
@@ -188,6 +194,8 @@ final class GreekStrings extends Strings {
       'Το Niman $version είναι διαθέσιμο';
   @override
   String get updateUpToDate => 'Το Niman είναι ενημερωμένο';
+  @override
+  String get updateNoneFound => 'Δεν έχει βρεθεί ακόμη νέα έκδοση';
   @override
   String get updateCheckFailed => 'Ο έλεγχος ενημερώσεων απέτυχε';
   @override
@@ -3625,6 +3633,8 @@ final class GreekStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Όσο γράφετε· η έναρξη επεξεργασίας μιας σημείωσης κρατά πάντα μία';
+  @override
+  String get historyIntervalOff => 'Δεν διατηρείται καμία έκδοση';
   @override
   String historyIntervalValue(int minutes) => '$minutes λεπ.';
   @override

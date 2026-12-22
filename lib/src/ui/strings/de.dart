@@ -118,6 +118,9 @@ final class GermanStrings extends Strings {
   String get editorKindWysiwygSubtitle =>
       'Formatierter Text, direkt bearbeitet';
   @override
+  String get editorKindLastOn =>
+      'Mindestens ein Editor muss eingeschaltet bleiben';
+  @override
   String get settingsFolderToCreate => 'zu erstellen';
   @override
   String get settingsFolderOnUse =>
@@ -136,6 +139,8 @@ final class GermanStrings extends Strings {
   String get settingsToggleOn => 'An';
   @override
   String get settingsToggleOff => 'Aus';
+  @override
+  String settingTurnOnFirst(String setting) => 'Schalte zuerst „$setting“ ein';
   @override
   String get switchToWysiwygTooltip => 'Zum WYSIWYG-Editor wechseln';
   @override
@@ -189,6 +194,8 @@ final class GermanStrings extends Strings {
       'Niman $version ist verfügbar';
   @override
   String get updateUpToDate => 'Niman ist auf dem neuesten Stand';
+  @override
+  String get updateNoneFound => 'Noch keine neue Version gefunden';
   @override
   String get updateCheckFailed => 'Update-Prüfung fehlgeschlagen';
   @override
@@ -3591,6 +3598,8 @@ final class GermanStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Beim Schreiben; zu Beginn einer Bearbeitung entsteht immer eine';
+  @override
+  String get historyIntervalOff => 'Es werden keine Versionen aufbewahrt';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override

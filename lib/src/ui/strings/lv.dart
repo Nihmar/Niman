@@ -116,6 +116,8 @@ final class LatvianStrings extends Strings {
   String get editorKindWysiwygSubtitle =>
       'Formatēts teksts, rediģēts uz vietas';
   @override
+  String get editorKindLastOn => 'Vismaz vienam redaktoram jāpaliek ieslēgtam';
+  @override
   String get settingsFolderToCreate => 'jāizveido';
   @override
   String get settingsFolderOnUse =>
@@ -133,6 +135,8 @@ final class LatvianStrings extends Strings {
   String get settingsToggleOn => 'Ieslēgts';
   @override
   String get settingsToggleOff => 'Izslēgts';
+  @override
+  String settingTurnOnFirst(String setting) => 'Vispirms ieslēdziet „$setting“';
   @override
   String get switchToWysiwygTooltip => 'Pārslēgt uz WYSIWYG redaktoru';
   @override
@@ -185,6 +189,8 @@ final class LatvianStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Pieejama Niman $version';
   @override
   String get updateUpToDate => 'Jums ir jaunākā Niman versija';
+  @override
+  String get updateNoneFound => 'Jauna versija vēl nav atrasta';
   @override
   String get updateCheckFailed => 'Neizdevās pārbaudīt atjauninājumus';
   @override
@@ -3478,6 +3484,8 @@ final class LatvianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Rakstot; sākot rediģēt piezīmi, versija tiek saglabāta vienmēr';
+  @override
+  String get historyIntervalOff => 'Netiek glabāta neviena versija';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override

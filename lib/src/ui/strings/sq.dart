@@ -116,6 +116,9 @@ final class AlbanianStrings extends Strings {
   String get editorKindWysiwygSubtitle =>
       'Tekst i formatuar, redaktohet në vend';
   @override
+  String get editorKindLastOn =>
+      'Të paktën një redaktues duhet të mbetet i aktivizuar';
+  @override
   String get settingsFolderToCreate => 'për t\u2019u krijuar';
   @override
   String get settingsFolderOnUse =>
@@ -133,6 +136,8 @@ final class AlbanianStrings extends Strings {
   String get settingsToggleOn => 'Aktiv';
   @override
   String get settingsToggleOff => 'Joaktiv';
+  @override
+  String settingTurnOnFirst(String setting) => 'Aktivizoni më parë „$setting”';
   @override
   String get switchToWysiwygTooltip => 'Kalo te redaktori WYSIWYG';
   @override
@@ -185,6 +190,8 @@ final class AlbanianStrings extends Strings {
       'Niman $version është i disponueshëm';
   @override
   String get updateUpToDate => 'Niman është i përditësuar';
+  @override
+  String get updateNoneFound => 'Ende nuk është gjetur version i ri';
   @override
   String get updateCheckFailed => 'Kontrolli i përditësimeve dështoi';
   @override
@@ -3526,6 +3533,8 @@ final class AlbanianStrings extends Strings {
   String get historyIntervalSubtitle =>
       'Ndërsa shkruani; fillimi i ndryshimit të një shënimi ruan gjithmonë '
       'një';
+  @override
+  String get historyIntervalOff => 'Nuk ruhet asnjë version';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override

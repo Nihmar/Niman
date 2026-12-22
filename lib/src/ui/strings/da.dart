@@ -117,6 +117,8 @@ final class DanishStrings extends Strings {
   @override
   String get editorKindWysiwygSubtitle => 'Formateret tekst, redigeres direkte';
   @override
+  String get editorKindLastOn => 'Mindst én editor skal være slået til';
+  @override
   String get settingsFolderToCreate => 'oprettes';
   @override
   String get settingsFolderOnUse =>
@@ -134,6 +136,8 @@ final class DanishStrings extends Strings {
   String get settingsToggleOn => 'Til';
   @override
   String get settingsToggleOff => 'Fra';
+  @override
+  String settingTurnOnFirst(String setting) => 'Slå »$setting« til først';
   @override
   String get switchToWysiwygTooltip => 'Skift til WYSIWYG-editoren';
   @override
@@ -187,6 +191,8 @@ final class DanishStrings extends Strings {
       'Niman $version er tilgængelig';
   @override
   String get updateUpToDate => 'Niman er opdateret';
+  @override
+  String get updateNoneFound => 'Ingen ny version fundet endnu';
   @override
   String get updateCheckFailed => 'Kunne ikke søge efter opdateringer';
   @override
@@ -3479,6 +3485,8 @@ final class DanishStrings extends Strings {
   String get historyIntervalSubtitle =>
       'Mens du skriver; når du begynder at redigere en note, gemmes der '
       'altid én';
+  @override
+  String get historyIntervalOff => 'Der gemmes ingen versioner';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override

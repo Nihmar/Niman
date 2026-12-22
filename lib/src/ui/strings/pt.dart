@@ -117,6 +117,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get editorKindWysiwygSubtitle => 'Texto formatado, editado no local';
   @override
+  String get editorKindLastOn => 'Pelo menos um editor tem de ficar ativado';
+  @override
   String get settingsFolderToCreate => 'por criar';
   @override
   String get settingsFolderOnUse =>
@@ -134,6 +136,8 @@ final class PortugueseStrings extends Strings {
   String get settingsToggleOn => 'Ativado';
   @override
   String get settingsToggleOff => 'Desativado';
+  @override
+  String settingTurnOnFirst(String setting) => 'Ative primeiro “$setting”';
   @override
   String get switchToWysiwygTooltip => 'Trocar para o editor WYSIWYG';
   @override
@@ -187,6 +191,8 @@ final class PortugueseStrings extends Strings {
       'Niman $version está disponível';
   @override
   String get updateUpToDate => 'Niman está atualizado';
+  @override
+  String get updateNoneFound => 'Ainda não foi encontrada nenhuma versão nova';
   @override
   String get updateCheckFailed => 'Falha ao verificar atualizações';
   @override
@@ -3524,6 +3530,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Enquanto você escreve; começar a editar uma nota sempre guarda uma';
+  @override
+  String get historyIntervalOff => 'Nenhuma versão é guardada';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override

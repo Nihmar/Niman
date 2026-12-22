@@ -167,21 +167,27 @@ final class _SettingsUpdatesScreenState extends State<SettingsUpdatesScreen> {
             ListenableBuilder(
               listenable: updateDownload,
               builder: (context, _) {
+                final update = _update;
                 final running = updateDownload.running;
+                final progress = running
+                    ? AppStrings.updateDownloading(
+                        ((updateDownload.progress ?? 0) * 100).floor(),
+                      )
+                    : null;
                 return SettingsActionRow(
                   key: const Key('settings-update-download'),
                   title: running
                       ? AppStrings.actionCancel
                       : AppStrings.actionDownload,
-                  description: running
-                      ? AppStrings.updateDownloading(
-                          ((updateDownload.progress ?? 0) * 100).floor(),
-                        )
+                  description: progress,
+                  disabledNote: update == null
+                      ? AppStrings.updateNoneFound
+                      : _checkingUpdates
+                      ? progress ??
+                            AppStrings.updateAvailableMessage(update.version)
+                      : updateDownload.cancelled
+                      ? progress
                       : null,
-                  enabled:
-                      _update != null &&
-                      !_checkingUpdates &&
-                      !(running && updateDownload.cancelled),
                   onTap: () => unawaited(_download()),
                 );
               },

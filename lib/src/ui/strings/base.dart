@@ -49,6 +49,7 @@ abstract base class Strings {
   String get editorKindWysiwyg;
   String get editorKindSourceSubtitle;
   String get editorKindWysiwygSubtitle;
+  String get editorKindLastOn;
   String get settingsFolderToCreate;
   String get settingsFolderOnUse;
   String get settingsFolderIsFile;
@@ -57,6 +58,7 @@ abstract base class Strings {
   String settingsSearchResults(int count);
   String get settingsToggleOn;
   String get settingsToggleOff;
+  String settingTurnOnFirst(String setting);
   String get switchToWysiwygTooltip;
   String get switchToSourceTooltip;
   String get switchToSourceLabel;
@@ -85,6 +87,7 @@ abstract base class Strings {
   String get checkForUpdatesTitle;
   String updateAvailableMessage(Object version);
   String get updateUpToDate;
+  String get updateNoneFound;
   String get updateCheckFailed;
   String get updateInstallerStarted;
   String updateDownloading(Object percent);
@@ -1959,6 +1962,7 @@ abstract base class Strings {
   String historyVersionsValue(int count);
   String get historyIntervalTitle;
   String get historyIntervalSubtitle;
+  String get historyIntervalOff;
   String historyIntervalValue(int minutes);
   String get settingsSectionTranscription;
   String get transcriptionModelTitle;

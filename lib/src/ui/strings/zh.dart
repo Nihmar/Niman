@@ -106,6 +106,8 @@ final class ChineseStrings extends Strings {
   @override
   String get editorKindWysiwygSubtitle => '就地编辑的格式化文本';
   @override
+  String get editorKindLastOn => '至少要保留一个编辑器';
+  @override
   String get settingsFolderToCreate => '待创建';
   @override
   String get settingsFolderOnUse => '缺少的文件夹会在首次用到时创建。';
@@ -122,6 +124,8 @@ final class ChineseStrings extends Strings {
   String get settingsToggleOn => '开';
   @override
   String get settingsToggleOff => '关';
+  @override
+  String settingTurnOnFirst(String setting) => '请先开启「$setting」';
   @override
   String get switchToWysiwygTooltip => '切换到所见即所得编辑器';
   @override
@@ -172,6 +176,8 @@ final class ChineseStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Niman $version 已发布';
   @override
   String get updateUpToDate => 'Niman 已是最新版本';
+  @override
+  String get updateNoneFound => '尚未发现新版本';
   @override
   String get updateCheckFailed => '检查更新失败';
   @override
@@ -3147,6 +3153,8 @@ final class ChineseStrings extends Strings {
   String get historyIntervalTitle => '新版本最短间隔';
   @override
   String get historyIntervalSubtitle => '书写期间生效；开始编辑笔记时总会保留一个版本';
+  @override
+  String get historyIntervalOff => '未保留任何版本';
   @override
   String historyIntervalValue(int minutes) => '$minutes 分钟';
   @override

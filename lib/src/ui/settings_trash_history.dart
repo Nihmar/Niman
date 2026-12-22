@@ -166,7 +166,9 @@ final class _SettingsTrashHistoryScreenState
               title: AppStrings.trashAutoEmptyTitle,
               subtitle: AppStrings.trashAutoEmptySubtitle,
               value: AppStrings.trashAutoEmptyValue(_trashAutoEmptyDays),
-              enabled: _trash ?? true,
+              disabledNote: _trash ?? true
+                  ? null
+                  : AppStrings.settingTurnOnFirst(AppStrings.trashUseTitle),
               onTap: _chooseTrashAutoEmpty,
             ),
           ),
@@ -186,7 +188,9 @@ final class _SettingsTrashHistoryScreenState
               title: AppStrings.historyIntervalTitle,
               subtitle: AppStrings.historyIntervalSubtitle,
               value: AppStrings.historyIntervalValue(_historyInterval),
-              enabled: _historyVersions > 0,
+              disabledNote: _historyVersions > 0
+                  ? null
+                  : AppStrings.historyIntervalOff,
               onTap: _chooseHistoryInterval,
             ),
           ),

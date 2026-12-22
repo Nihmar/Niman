@@ -116,6 +116,8 @@ final class FinnishStrings extends Strings {
   @override
   String get editorKindWysiwygSubtitle => 'Muotoiltu teksti, muokataan suoraan';
   @override
+  String get editorKindLastOn => 'Ainakin yhden editorin on oltava päällä';
+  @override
   String get settingsFolderToCreate => 'luotava';
   @override
   String get settingsFolderOnUse =>
@@ -133,6 +135,8 @@ final class FinnishStrings extends Strings {
   String get settingsToggleOn => 'Päällä';
   @override
   String get settingsToggleOff => 'Pois';
+  @override
+  String settingTurnOnFirst(String setting) => 'Kytke ensin päälle ”$setting”';
   @override
   String get switchToWysiwygTooltip => 'Vaihda WYSIWYG-muokkainniin';
   @override
@@ -186,6 +190,8 @@ final class FinnishStrings extends Strings {
       'Niman $version on saatavilla';
   @override
   String get updateUpToDate => 'Niman on ajan tasalla';
+  @override
+  String get updateNoneFound => 'Uutta versiota ei ole vielä löytynyt';
   @override
   String get updateCheckFailed => 'Päivitysten tarkistus epäonnistui';
   @override
@@ -3526,6 +3532,8 @@ final class FinnishStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Kirjoittaessa; muokkauksen aloittaminen säilyttää aina yhden version';
+  @override
+  String get historyIntervalOff => 'Versioita ei säilytetä';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override

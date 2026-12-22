@@ -119,6 +119,9 @@ final class RomanianStrings extends Strings {
   @override
   String get editorKindWysiwygSubtitle => 'Text formatat, editat pe loc';
   @override
+  String get editorKindLastOn =>
+      'Cel puțin un editor trebuie să rămână activat';
+  @override
   String get settingsFolderToCreate => 'de creat';
   @override
   String get settingsFolderOnUse =>
@@ -136,6 +139,8 @@ final class RomanianStrings extends Strings {
   String get settingsToggleOn => 'Activat';
   @override
   String get settingsToggleOff => 'Dezactivat';
+  @override
+  String settingTurnOnFirst(String setting) => 'Activează mai întâi „$setting”';
   @override
   String get switchToWysiwygTooltip => 'Comută la editorul WYSIWYG';
   @override
@@ -189,6 +194,8 @@ final class RomanianStrings extends Strings {
       'Niman $version este disponibil';
   @override
   String get updateUpToDate => 'Niman este actualizat';
+  @override
+  String get updateNoneFound => 'Încă nu s-a găsit o versiune nouă';
   @override
   String get updateCheckFailed => 'Verificarea actualizărilor a eșuat';
   @override
@@ -3581,6 +3588,8 @@ final class RomanianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Cât timp scrii; începerea editării unei note păstrează mereu una';
+  @override
+  String get historyIntervalOff => 'Nu se păstrează nicio versiune';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override

@@ -288,9 +288,9 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
 
   /// Enables or disables one of the library's editors (T-WYS-03).
   ///
-  /// The last enabled editor cannot be switched off: the callback arrives
-  /// null for it, so its switch reads as disabled rather than opening a
-  /// dead end with no editor at all.
+  /// The last enabled editor cannot be switched off: its switch reads as
+  /// disabled, and says why, rather than opening a dead end with no editor
+  /// at all.
   Future<void> _toggleEditorEnabled(EditorKind kind, bool enabled) async {
     final next = {..._enabledEditors};
     if (enabled) {

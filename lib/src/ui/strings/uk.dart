@@ -118,6 +118,9 @@ final class UkrainianStrings extends Strings {
   String get editorKindWysiwygSubtitle =>
       'Форматований текст, редагується на місці';
   @override
+  String get editorKindLastOn =>
+      'Принаймні один редактор має залишатися ввімкненим';
+  @override
   String get settingsFolderToCreate => 'створити';
   @override
   String get settingsFolderOnUse =>
@@ -135,6 +138,8 @@ final class UkrainianStrings extends Strings {
   String get settingsToggleOn => 'Увімк.';
   @override
   String get settingsToggleOff => 'Вимк.';
+  @override
+  String settingTurnOnFirst(String setting) => 'Спершу ввімкніть «$setting»';
   @override
   String get switchToWysiwygTooltip => 'Перемкнути на WYSIWYG-редактор';
   @override
@@ -189,6 +194,8 @@ final class UkrainianStrings extends Strings {
       'Доступна версія Niman $version';
   @override
   String get updateUpToDate => 'У вас остання версія Niman';
+  @override
+  String get updateNoneFound => 'Нової версії ще не знайдено';
   @override
   String get updateCheckFailed => 'Не вдалося перевірити оновлення';
   @override
@@ -3563,6 +3570,8 @@ final class UkrainianStrings extends Strings {
   String get historyIntervalSubtitle =>
       'Поки ви пишете; на початку редагування нотатки версія зберігається '
       'завжди';
+  @override
+  String get historyIntervalOff => 'Жодна версія не зберігається';
   @override
   String historyIntervalValue(int minutes) => '$minutes хв';
   @override

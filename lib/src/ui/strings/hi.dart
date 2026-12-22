@@ -109,6 +109,8 @@ final class HindiStrings extends Strings {
   @override
   String get editorKindWysiwygSubtitle => 'फ़ॉर्मेटेड टेक्स्ट, सीधे संपादित';
   @override
+  String get editorKindLastOn => 'कम से कम एक एडिटर चालू रहना चाहिए';
+  @override
   String get settingsFolderToCreate => 'बनाना है';
   @override
   String get settingsFolderOnUse =>
@@ -126,6 +128,8 @@ final class HindiStrings extends Strings {
   String get settingsToggleOn => 'चालू';
   @override
   String get settingsToggleOff => 'बंद';
+  @override
+  String settingTurnOnFirst(String setting) => 'पहले «$setting» चालू करें';
   @override
   String get switchToWysiwygTooltip => 'WYSIWYG एडिटर पर जाएँ';
   @override
@@ -178,6 +182,8 @@ final class HindiStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Niman $version उपलब्ध है';
   @override
   String get updateUpToDate => 'Niman अप-टू-डेट है';
+  @override
+  String get updateNoneFound => 'अभी तक कोई नया संस्करण नहीं मिला';
   @override
   String get updateCheckFailed => 'अपडेट की जाँच विफल';
   @override
@@ -3452,6 +3458,8 @@ final class HindiStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'लिखते समय; नोट संपादित करना शुरू करने पर एक संस्करण हमेशा रखा जाता है';
+  @override
+  String get historyIntervalOff => 'कोई संस्करण नहीं रखा जा रहा';
   @override
   String historyIntervalValue(int minutes) => '$minutes मिनट';
   @override

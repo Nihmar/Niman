@@ -28,7 +28,7 @@ final UpdateAvailable _update = UpdateAvailable(
 Finder _downloadRow() => find.byKey(const Key('settings-update-download'));
 
 bool _enabled(WidgetTester tester) =>
-    tester.widget<SettingsActionRow>(_downloadRow()).enabled;
+    tester.widget<SettingsActionRow>(_downloadRow()).disabledNote == null;
 
 void main() {
   testWidgets('the banner clears the status bar', (tester) async {
@@ -77,6 +77,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(_downloadRow(), findsOne, reason: 'there before any check');
     expect(_enabled(tester), isFalse, reason: 'nothing found yet');
+    expect(find.text(AppStrings.updateNoneFound), findsOne);
     await tester.tap(_downloadRow());
     await tester.pumpAndSettle();
     expect(downloads, 0, reason: 'off, it fetches nothing');

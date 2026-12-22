@@ -119,6 +119,8 @@ final class ItalianStrings extends Strings {
   String get editorKindWysiwygSubtitle =>
       'Testo formattato, modificato sul posto';
   @override
+  String get editorKindLastOn => 'Almeno un editor deve restare attivo';
+  @override
   String get settingsFolderToCreate => 'da creare';
   @override
   String get settingsFolderOnUse =>
@@ -136,6 +138,8 @@ final class ItalianStrings extends Strings {
   String get settingsToggleOn => 'Attivo';
   @override
   String get settingsToggleOff => 'Non attivo';
+  @override
+  String settingTurnOnFirst(String setting) => 'Prima attiva «$setting»';
   @override
   String get switchToWysiwygTooltip => 'Passa all’editor WYSIWYG';
   @override
@@ -189,6 +193,8 @@ final class ItalianStrings extends Strings {
       'Niman $version è disponibile';
   @override
   String get updateUpToDate => 'Niman è aggiornato';
+  @override
+  String get updateNoneFound => 'Ancora nessuna versione nuova trovata';
   @override
   String get updateCheckFailed => 'Controllo aggiornamenti non riuscito';
   @override
@@ -3549,6 +3555,8 @@ final class ItalianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Mentre scrivi; iniziare a modificare una nota ne conserva sempre una';
+  @override
+  String get historyIntervalOff => 'Non si conserva nessuna versione';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override

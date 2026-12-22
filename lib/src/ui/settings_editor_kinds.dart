@@ -8,8 +8,8 @@ import 'package:niman/src/ui/strings.dart';
 /// The Editor area's editor rows (T-WYS-03): which editors the library
 /// offers, both or one alone.
 ///
-/// The last one on cannot be switched off (its switch disables itself),
-/// so the choice never resolves to no editor.
+/// The last one on cannot be switched off (its switch disables itself, and
+/// says why), so the choice never resolves to no editor.
 final class SettingsEditorKinds extends StatelessWidget {
   /// Creates the rows for the [enabledEditors].
   const new({required this.enabledEditors, required this.onToggle, super.key});
@@ -32,7 +32,8 @@ final class SettingsEditorKinds extends StatelessWidget {
             title: AppStrings.editorKindSource,
             description: AppStrings.editorKindSourceSubtitle,
             value: enabledEditors.contains(EditorKind.source),
-            onChanged: _onChanged(EditorKind.source),
+            disabledNote: _lastOn(EditorKind.source),
+            onChanged: (on) => onToggle(EditorKind.source, enabled: on),
           ),
         ),
         HighlightRow(
@@ -41,17 +42,17 @@ final class SettingsEditorKinds extends StatelessWidget {
             title: AppStrings.editorKindWysiwyg,
             description: AppStrings.editorKindWysiwygSubtitle,
             value: enabledEditors.contains(EditorKind.wysiwyg),
-            onChanged: _onChanged(EditorKind.wysiwyg),
+            disabledNote: _lastOn(EditorKind.wysiwyg),
+            onChanged: (on) => onToggle(EditorKind.wysiwyg, enabled: on),
           ),
         ),
       ],
     );
   }
 
-  /// The switch's callback for [kind]: null, disabling it, when [kind] is
-  /// the last editor on.
-  ValueChanged<bool>? _onChanged(EditorKind kind) =>
+  /// Why [kind] cannot be switched off, when it is the last editor on.
+  String? _lastOn(EditorKind kind) =>
       enabledEditors.length < 2 && enabledEditors.contains(kind)
-      ? null
-      : (value) => onToggle(kind, enabled: value);
+      ? AppStrings.editorKindLastOn
+      : null;
 }

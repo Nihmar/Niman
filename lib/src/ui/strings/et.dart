@@ -114,6 +114,8 @@ final class EstonianStrings extends Strings {
   @override
   String get editorKindWysiwygSubtitle => 'Vormindatud tekst, muudetakse otse';
   @override
+  String get editorKindLastOn => 'Vähemalt üks redaktor peab sisse jääma';
+  @override
   String get settingsFolderToCreate => 'luua';
   @override
   String get settingsFolderOnUse =>
@@ -131,6 +133,8 @@ final class EstonianStrings extends Strings {
   String get settingsToggleOn => 'Sees';
   @override
   String get settingsToggleOff => 'Väljas';
+  @override
+  String settingTurnOnFirst(String setting) => 'Lülita enne sisse „$setting“';
   @override
   String get switchToWysiwygTooltip => 'Lülita WYSIWYG-redaktorile';
   @override
@@ -183,6 +187,8 @@ final class EstonianStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Niman $version on saadaval';
   @override
   String get updateUpToDate => 'Niman on ajakohane';
+  @override
+  String get updateNoneFound => 'Uut versiooni pole veel leitud';
   @override
   String get updateCheckFailed => 'Uuenduste kontroll ebaõnnestus';
   @override
@@ -3463,6 +3469,8 @@ final class EstonianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Kirjutamise ajal; märkme muutmise alustamine salvestab alati ühe';
+  @override
+  String get historyIntervalOff => 'Ühtegi versiooni ei säilitata';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override

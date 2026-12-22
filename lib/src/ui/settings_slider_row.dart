@@ -17,12 +17,12 @@ final class SettingsSliderRow extends StatefulWidget {
     this.subtitle,
     this.divisions,
     this.sliderKey,
-    this.enabled = true,
+    this.disabledNote,
     super.key,
   });
 
-  /// Whether the setting can be changed now; false greys the row out.
-  final bool enabled;
+  /// Why it cannot be changed now: see [SettingsRowFrame.disabledNote].
+  final String? disabledNote;
 
   /// The setting's name.
   final String title;
@@ -65,7 +65,7 @@ final class _SettingsSliderRowState extends State<SettingsSliderRow> {
     return SettingsRowFrame(
       title: widget.title,
       description: widget.subtitle,
-      enabled: widget.enabled,
+      disabledNote: widget.disabledNote,
       control: Row(
         children: [
           Expanded(
@@ -76,7 +76,7 @@ final class _SettingsSliderRowState extends State<SettingsSliderRow> {
               max: widget.max,
               divisions: widget.divisions,
               onChangeStart: (value) => setState(() => _dragging = value),
-              onChanged: !widget.enabled
+              onChanged: widget.disabledNote != null
                   ? null
                   : (value) {
                       if (_dragging == null) {

@@ -464,7 +464,8 @@ void main() {
         home: Scaffold(
           body: SettingsValueRow(
             title: 'Shortcuts',
-            enabled: false,
+            subtitle: 'What they do',
+            disabledNote: 'Needs a keyboard',
             onTap: () => tapped = true,
           ),
         ),
@@ -475,6 +476,62 @@ void main() {
     await tester.tap(tile, warnIfMissed: false);
     await tester.pumpAndSettle();
     expect(tapped, isFalse);
+    // Why, in place of what it does, and not greyed with the row.
+    expect(find.text('What they do'), findsNothing);
+    expect(
+      find.ancestor(
+        of: find.text('Needs a keyboard'),
+        matching: find.byType(Opacity),
+      ),
+      findsNothing,
+    );
+  });
+
+  group('a row that waits on another says so', () {
+    Finder inRow(Key row, String text) =>
+        find.descendant(of: find.byKey(row), matching: find.text(text));
+
+    testWidgets('Trash and history', (tester) async {
+      await pump(tester);
+      await openArea(tester, const Key('settings-area-trash-history'));
+      final needsTrash = AppStrings.settingTurnOnFirst(
+        AppStrings.trashUseTitle,
+      );
+      expect(inRow(SettingsKeys.trashAutoEmpty, needsTrash), findsNothing);
+      await tester.tap(find.byKey(SettingsKeys.trash));
+      await tester.pumpAndSettle();
+      expect(inRow(SettingsKeys.trashAutoEmpty, needsTrash), findsOne);
+
+      final keepsNone = AppStrings.historyIntervalOff;
+      expect(inRow(SettingsKeys.historyInterval, keepsNone), findsNothing);
+      await tester.tap(find.byKey(SettingsKeys.historyVersions));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('settings-choice-0')));
+      await tester.pumpAndSettle();
+      expect(inRow(SettingsKeys.historyInterval, keepsNone), findsOne);
+    });
+
+    testWidgets('the column width and the last editor', (tester) async {
+      await pump(tester);
+      await openArea(tester, const Key('settings-area-editor'));
+      await tester.tap(find.byKey(SettingsKeys.readableLineLength));
+      await tester.pumpAndSettle();
+      expect(
+        inRow(
+          SettingsKeys.noteColumnWidth,
+          AppStrings.settingTurnOnFirst(AppStrings.readableLineLengthTitle),
+        ),
+        findsOne,
+      );
+
+      expect(find.text(AppStrings.editorKindLastOn), findsNothing);
+      await tester.tap(find.byKey(SettingsKeys.editorWysiwyg));
+      await tester.pumpAndSettle();
+      expect(
+        inRow(SettingsKeys.editorSource, AppStrings.editorKindLastOn),
+        findsOne,
+      );
+    });
   });
 
   // #1109: the area of a feature that is off is not listed, and the search

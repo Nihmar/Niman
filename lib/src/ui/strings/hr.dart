@@ -119,6 +119,8 @@ final class CroatianStrings extends Strings {
   String get editorKindWysiwygSubtitle =>
       'Formatirani tekst, uređuje se izravno';
   @override
+  String get editorKindLastOn => 'Barem jedan uređivač mora ostati uključen';
+  @override
   String get settingsFolderToCreate => 'za stvoriti';
   @override
   String get settingsFolderOnUse =>
@@ -136,6 +138,8 @@ final class CroatianStrings extends Strings {
   String get settingsToggleOn => 'Uključeno';
   @override
   String get settingsToggleOff => 'Isključeno';
+  @override
+  String settingTurnOnFirst(String setting) => 'Najprije uključite „$setting”';
   @override
   String get switchToWysiwygTooltip => 'Prebaci na WYSIWYG uređivač';
   @override
@@ -188,6 +192,8 @@ final class CroatianStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Dostupan je Niman $version';
   @override
   String get updateUpToDate => 'Niman je ažuran';
+  @override
+  String get updateNoneFound => 'Nova verzija još nije pronađena';
   @override
   String get updateCheckFailed => 'Provjera ažuriranja nije uspjela';
   @override
@@ -3565,6 +3571,8 @@ final class CroatianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Dok pišeš; početak uređivanja napomene uvijek sprema jednu';
+  @override
+  String get historyIntervalOff => 'Ne čuva se nijedna verzija';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override

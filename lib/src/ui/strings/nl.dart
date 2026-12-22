@@ -117,6 +117,8 @@ final class DutchStrings extends Strings {
   @override
   String get editorKindWysiwygSubtitle => 'Opgemaakte tekst, direct bewerkt';
   @override
+  String get editorKindLastOn => 'Minstens één editor moet aan blijven';
+  @override
   String get settingsFolderToCreate => 'aan te maken';
   @override
   String get settingsFolderOnUse =>
@@ -134,6 +136,8 @@ final class DutchStrings extends Strings {
   String get settingsToggleOn => 'Aan';
   @override
   String get settingsToggleOff => 'Uit';
+  @override
+  String settingTurnOnFirst(String setting) => 'Zet eerst “$setting” aan';
   @override
   String get switchToWysiwygTooltip => 'Over naar de WYSIWYG-editor';
   @override
@@ -187,6 +191,8 @@ final class DutchStrings extends Strings {
       'Niman $version is beschikbaar';
   @override
   String get updateUpToDate => 'Niman is up-to-date';
+  @override
+  String get updateNoneFound => 'Nog geen nieuwe versie gevonden';
   @override
   String get updateCheckFailed => 'Controleren op updates mislukt';
   @override
@@ -3560,6 +3566,8 @@ final class DutchStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Tijdens het schrijven; beginnen met bewerken bewaart er altijd een';
+  @override
+  String get historyIntervalOff => 'Er worden geen versies bewaard';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override

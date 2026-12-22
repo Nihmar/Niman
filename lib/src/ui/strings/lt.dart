@@ -120,6 +120,8 @@ final class LithuanianStrings extends Strings {
   String get editorKindWysiwygSubtitle =>
       'Suformatuotas tekstas, redaguojamas vietoje';
   @override
+  String get editorKindLastOn => 'Bent vienas redaktorius turi likti įjungtas';
+  @override
   String get settingsFolderToCreate => 'sukurti';
   @override
   String get settingsFolderOnUse =>
@@ -137,6 +139,8 @@ final class LithuanianStrings extends Strings {
   String get settingsToggleOn => 'Įjungta';
   @override
   String get settingsToggleOff => 'Išjungta';
+  @override
+  String settingTurnOnFirst(String setting) => 'Pirmiausia įjunkite „$setting“';
   @override
   String get switchToWysiwygTooltip => 'Perjungti į WYSIWYG redaktorių';
   @override
@@ -189,6 +193,8 @@ final class LithuanianStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Pasiekiama Niman $version';
   @override
   String get updateUpToDate => 'Naudojate naujausią Niman versiją';
+  @override
+  String get updateNoneFound => 'Naujos versijos dar nerasta';
   @override
   String get updateCheckFailed => 'Nepavyko patikrinti atnaujinimų';
   @override
@@ -3538,6 +3544,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Rašant; pradėjus redaguoti pastabą, versija išsaugoma visada';
+  @override
+  String get historyIntervalOff => 'Nesaugoma jokių versijų';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override

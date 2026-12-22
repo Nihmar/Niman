@@ -85,6 +85,11 @@ final class SyncOverview extends StatelessWidget {
     final destination = status.destination!;
     final now = DateTime.now();
     final caps = status.capabilities;
+    final autoOff = destination.autoSync
+        ? null
+        : AppStrings.settingTurnOnFirst(AppStrings.syncAutoTitle);
+    // The server's own rows wait for the sync that is using it.
+    final busy = status.running ? AppStrings.syncRunning : null;
     return ListView(
       padding: const EdgeInsets.only(bottom: 24),
       children: [
@@ -102,7 +107,7 @@ final class SyncOverview extends StatelessWidget {
           title: AppStrings.syncIntervalTitle,
           subtitle: AppStrings.syncIntervalSubtitle,
           value: syncIntervalLabel(destination.intervalSeconds),
-          enabled: destination.autoSync,
+          disabledNote: autoOff,
           onTap: () => _chooseInterval(context),
         ),
         if (sync.offersWifiOnly)
@@ -111,9 +116,8 @@ final class SyncOverview extends StatelessWidget {
             title: AppStrings.syncWifiOnlyTitle,
             description: AppStrings.syncWifiOnlySubtitle,
             value: destination.wifiOnly,
-            onChanged: destination.autoSync
-                ? (on) => _setTriggers(wifiOnly: on)
-                : null,
+            disabledNote: autoOff,
+            onChanged: (on) => _setTriggers(wifiOnly: on),
           ),
         SettingsSection(AppStrings.syncSectionServer),
         SettingsValueRow(
@@ -126,11 +130,12 @@ final class SyncOverview extends StatelessWidget {
             else if (caps != null)
               AppStrings.syncModeFull,
           ].join(' · '),
-          onTap: status.running ? () {} : onEditServer,
+          disabledNote: busy,
+          onTap: onEditServer,
         ),
         SettingsActionRow(
           key: const Key('sync-retest'),
-          enabled: !status.running,
+          disabledNote: busy,
           busy: testing,
           title: AppStrings.syncRetestTitle,
           description: caps == null
@@ -143,7 +148,7 @@ final class SyncOverview extends StatelessWidget {
         if (destination.trustedCertFingerprint case final fingerprint?)
           SettingsActionRow(
             key: const Key('sync-forget-certificate'),
-            enabled: !status.running,
+            disabledNote: busy,
             title: AppStrings.syncCertTrustedTitle,
             description: AppStrings.syncCertTrustedSubtitle(fingerprint),
             onTap: onForgetCertificate,
@@ -151,7 +156,7 @@ final class SyncOverview extends StatelessWidget {
         const Divider(height: 24),
         SettingsActionRow(
           key: const Key('sync-disconnect'),
-          enabled: !status.running,
+          disabledNote: busy,
           destructive: true,
           title: AppStrings.syncDisconnectTitle,
           description: AppStrings.syncDisconnectSubtitle,

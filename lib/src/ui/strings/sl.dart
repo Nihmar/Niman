@@ -121,6 +121,8 @@ final class SlovenianStrings extends Strings {
   String get editorKindWysiwygSubtitle =>
       'Oblikovano besedilo, urejeno na mestu';
   @override
+  String get editorKindLastOn => 'Vsaj en urejevalnik mora ostati vklopljen';
+  @override
   String get settingsFolderToCreate => 'za ustvariti';
   @override
   String get settingsFolderOnUse =>
@@ -138,6 +140,8 @@ final class SlovenianStrings extends Strings {
   String get settingsToggleOn => 'Vklopljeno';
   @override
   String get settingsToggleOff => 'Izklopljeno';
+  @override
+  String settingTurnOnFirst(String setting) => 'Najprej vklopite „$setting”';
   @override
   String get switchToWysiwygTooltip => 'Preklopi na urejevalnik WYSIWYG';
   @override
@@ -190,6 +194,8 @@ final class SlovenianStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Na voljo je Niman $version';
   @override
   String get updateUpToDate => 'Niman je posodobljen';
+  @override
+  String get updateNoneFound => 'Nova različica še ni bila najdena';
   @override
   String get updateCheckFailed => 'Preverjanje posodobitev ni uspelo';
   @override
@@ -3508,6 +3514,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Med pisanjem; ob začetku urejanja opombe se ena vedno shrani';
+  @override
+  String get historyIntervalOff => 'Nobena različica se ne hrani';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override

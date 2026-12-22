@@ -119,6 +119,8 @@ final class SerbianStrings extends Strings {
   String get editorKindWysiwygSubtitle =>
       'Форматирани текст, уређује се директно';
   @override
+  String get editorKindLastOn => 'Бар један уређивач мора остати укључен';
+  @override
   String get settingsFolderToCreate => 'за прављење';
   @override
   String get settingsFolderOnUse =>
@@ -136,6 +138,8 @@ final class SerbianStrings extends Strings {
   String get settingsToggleOn => 'Укључено';
   @override
   String get settingsToggleOff => 'Искључено';
+  @override
+  String settingTurnOnFirst(String setting) => 'Прво укључите „$setting“';
   @override
   String get switchToWysiwygTooltip => 'Пређи на WYSIWYG уредитељ';
   @override
@@ -188,6 +192,8 @@ final class SerbianStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Доступан је Niman $version';
   @override
   String get updateUpToDate => 'Niman је ажуран';
+  @override
+  String get updateNoneFound => 'Још није пронађена нова верзија';
   @override
   String get updateCheckFailed => 'Провера ажурирања није успела';
   @override
@@ -3556,6 +3562,8 @@ final class SerbianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Док пишете; почетак уређивања белешке увек чува једну';
+  @override
+  String get historyIntervalOff => 'Не чува се ниједна верзија';
   @override
   String historyIntervalValue(int minutes) => '$minutes мин';
   @override

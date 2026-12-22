@@ -117,6 +117,9 @@ final class BelarusianStrings extends Strings {
   String get editorKindWysiwygSubtitle =>
       'Адфарматаваны тэкст, рэдагуецца на месцы';
   @override
+  String get editorKindLastOn =>
+      'Прынамсі адзін рэдактар павінен заставацца ўключаным';
+  @override
   String get settingsFolderToCreate => 'стварыць';
   @override
   String get settingsFolderOnUse =>
@@ -134,6 +137,8 @@ final class BelarusianStrings extends Strings {
   String get settingsToggleOn => 'Укл.';
   @override
   String get settingsToggleOff => 'Выкл.';
+  @override
+  String settingTurnOnFirst(String setting) => 'Спачатку ўключыце «$setting»';
   @override
   String get switchToWysiwygTooltip => 'Пераключыць на WYSIWYG-рэдактар';
   @override
@@ -188,6 +193,8 @@ final class BelarusianStrings extends Strings {
       'Даступная версія Niman $version';
   @override
   String get updateUpToDate => 'У вас апошняя версія Niman';
+  @override
+  String get updateNoneFound => 'Новай версіі пакуль не знойдзена';
   @override
   String get updateCheckFailed => 'Не ўдалося праверыць абнаўленні';
   @override
@@ -3556,6 +3563,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Падчас пісьма; пачатак рэдагавання заўвагі заўсёды захоўвае адну';
+  @override
+  String get historyIntervalOff => 'Версіі не захоўваюцца';
   @override
   String historyIntervalValue(int minutes) => '$minutes хв';
   @override

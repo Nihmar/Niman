@@ -151,6 +151,7 @@ final class AppStrings {
   static String get editorKindWysiwyg => _s.editorKindWysiwyg;
   static String get editorKindSourceSubtitle => _s.editorKindSourceSubtitle;
   static String get editorKindWysiwygSubtitle => _s.editorKindWysiwygSubtitle;
+  static String get editorKindLastOn => _s.editorKindLastOn;
   static String get settingsFolderToCreate => _s.settingsFolderToCreate;
   static String get settingsFolderOnUse => _s.settingsFolderOnUse;
   static String get settingsFolderIsFile => _s.settingsFolderIsFile;
@@ -160,6 +161,8 @@ final class AppStrings {
       _s.settingsSearchResults(count);
   static String get settingsToggleOn => _s.settingsToggleOn;
   static String get settingsToggleOff => _s.settingsToggleOff;
+  static String settingTurnOnFirst(String setting) =>
+      _s.settingTurnOnFirst(setting);
   static String get switchToWysiwygTooltip => _s.switchToWysiwygTooltip;
   static String get switchToSourceTooltip => _s.switchToSourceTooltip;
   static String get switchToSourceLabel => _s.switchToSourceLabel;
@@ -192,6 +195,7 @@ final class AppStrings {
   static String updateAvailableMessage(Object version) =>
       _s.updateAvailableMessage(version);
   static String get updateUpToDate => _s.updateUpToDate;
+  static String get updateNoneFound => _s.updateNoneFound;
   static String get updateCheckFailed => _s.updateCheckFailed;
   static String get updateInstallerStarted => _s.updateInstallerStarted;
   static String updateDownloading(Object percent) =>
@@ -2027,6 +2031,7 @@ final class AppStrings {
       _s.historyVersionsValue(count);
   static String get historyIntervalTitle => _s.historyIntervalTitle;
   static String get historyIntervalSubtitle => _s.historyIntervalSubtitle;
+  static String get historyIntervalOff => _s.historyIntervalOff;
   static String historyIntervalValue(int minutes) =>
       _s.historyIntervalValue(minutes);
 

@@ -118,6 +118,8 @@ final class BulgarianStrings extends Strings {
   String get editorKindWysiwygSubtitle =>
       'Форматиран текст, редактира се директно';
   @override
+  String get editorKindLastOn => 'Поне един редактор трябва да остане включен';
+  @override
   String get settingsFolderToCreate => 'за създаване';
   @override
   String get settingsFolderOnUse =>
@@ -135,6 +137,8 @@ final class BulgarianStrings extends Strings {
   String get settingsToggleOn => 'Вкл.';
   @override
   String get settingsToggleOff => 'Изкл.';
+  @override
+  String settingTurnOnFirst(String setting) => 'Първо включете „$setting“';
   @override
   String get switchToWysiwygTooltip => 'Превключване към WYSIWYG редактор';
   @override
@@ -189,6 +193,8 @@ final class BulgarianStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Niman $version е наличен';
   @override
   String get updateUpToDate => 'Niman е актуален';
+  @override
+  String get updateNoneFound => 'Все още не е намерена нова версия';
   @override
   String get updateCheckFailed => 'Проверката за актуализации е неуспешна';
   @override
@@ -3532,6 +3538,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Докато пишете; започването на редакция винаги запазва една';
+  @override
+  String get historyIntervalOff => 'Не се пазят версии';
   @override
   String historyIntervalValue(int minutes) => '$minutes мин';
   @override

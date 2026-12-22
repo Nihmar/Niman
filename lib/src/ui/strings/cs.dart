@@ -118,6 +118,8 @@ final class CzechStrings extends Strings {
   @override
   String get editorKindWysiwygSubtitle => 'Formátovaný text, upravovaný přímo';
   @override
+  String get editorKindLastOn => 'Alespoň jeden editor musí zůstat zapnutý';
+  @override
   String get settingsFolderToCreate => 'k vytvoření';
   @override
   String get settingsFolderOnUse =>
@@ -135,6 +137,8 @@ final class CzechStrings extends Strings {
   String get settingsToggleOn => 'Zapnuto';
   @override
   String get settingsToggleOff => 'Vypnuto';
+  @override
+  String settingTurnOnFirst(String setting) => 'Nejdřív zapněte „$setting“';
   @override
   String get switchToWysiwygTooltip => 'Přepnout na editor WYSIWYG';
   @override
@@ -188,6 +192,8 @@ final class CzechStrings extends Strings {
       'Je k dispozici Niman $version';
   @override
   String get updateUpToDate => 'Niman je aktuální';
+  @override
+  String get updateNoneFound => 'Zatím nebyla nalezena žádná nová verze';
   @override
   String get updateCheckFailed => 'Kontrola aktualizací selhala';
   @override
@@ -3511,6 +3517,8 @@ final class CzechStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Během psaní; začátek úprav poznámky vždy jednu uchová';
+  @override
+  String get historyIntervalOff => 'Žádné verze se neuchovávají';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override

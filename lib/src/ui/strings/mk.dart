@@ -118,6 +118,8 @@ final class MacedonianStrings extends Strings {
   String get editorKindWysiwygSubtitle =>
       'Форматиран текст, се уредува директно';
   @override
+  String get editorKindLastOn => 'Барем еден уредувач мора да остане вклучен';
+  @override
   String get settingsFolderToCreate => 'за создавање';
   @override
   String get settingsFolderOnUse =>
@@ -135,6 +137,8 @@ final class MacedonianStrings extends Strings {
   String get settingsToggleOn => 'Вклучено';
   @override
   String get settingsToggleOff => 'Исклучено';
+  @override
+  String settingTurnOnFirst(String setting) => 'Прво вклучете „$setting“';
   @override
   String get switchToWysiwygTooltip => 'Префрли на WYSIWYG уредник';
   @override
@@ -187,6 +191,8 @@ final class MacedonianStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Достапен е Niman $version';
   @override
   String get updateUpToDate => 'Niman е ажуриран';
+  @override
+  String get updateNoneFound => 'Сè уште не е најдена нова верзија';
   @override
   String get updateCheckFailed => 'Проверката за ажурирања не успеа';
   @override
@@ -3535,6 +3541,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Додека пишувате; почнувањето со уредување секогаш зачувува една';
+  @override
+  String get historyIntervalOff => 'Не се чува ниту една верзија';
   @override
   String historyIntervalValue(int minutes) => '$minutes мин';
   @override

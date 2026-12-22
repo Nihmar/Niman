@@ -116,6 +116,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get editorKindWysiwygSubtitle => 'Formatert tekst, redigeres direkte';
   @override
+  String get editorKindLastOn => 'Minst én editor må være på';
+  @override
   String get settingsFolderToCreate => 'opprettes';
   @override
   String get settingsFolderOnUse =>
@@ -133,6 +135,8 @@ final class NorwegianStrings extends Strings {
   String get settingsToggleOn => 'På';
   @override
   String get settingsToggleOff => 'Av';
+  @override
+  String settingTurnOnFirst(String setting) => 'Slå på «$setting» først';
   @override
   String get switchToWysiwygTooltip => 'Bytt til WYSIWYG-editoren';
   @override
@@ -186,6 +190,8 @@ final class NorwegianStrings extends Strings {
       'Niman $version er tilgjengelig';
   @override
   String get updateUpToDate => 'Niman er oppdatert';
+  @override
+  String get updateNoneFound => 'Ingen ny versjon funnet ennå';
   @override
   String get updateCheckFailed => 'Kunne ikke se etter oppdateringer';
   @override
@@ -3486,6 +3492,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Mens du skriver; når du begynner å redigere et notat, lagres alltid én';
+  @override
+  String get historyIntervalOff => 'Ingen versjoner tas vare på';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override

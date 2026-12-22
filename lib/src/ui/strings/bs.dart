@@ -119,6 +119,8 @@ final class BosnianStrings extends Strings {
   String get editorKindWysiwygSubtitle =>
       'Formatirani tekst, uređuje se direktno';
   @override
+  String get editorKindLastOn => 'Barem jedan uređivač mora ostati uključen';
+  @override
   String get settingsFolderToCreate => 'za napraviti';
   @override
   String get settingsFolderOnUse =>
@@ -136,6 +138,8 @@ final class BosnianStrings extends Strings {
   String get settingsToggleOn => 'Uključeno';
   @override
   String get settingsToggleOff => 'Isključeno';
+  @override
+  String settingTurnOnFirst(String setting) => 'Prvo uključite „$setting”';
   @override
   String get switchToWysiwygTooltip => 'Pređi na WYSIWYG uređivač';
   @override
@@ -188,6 +192,8 @@ final class BosnianStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Dostupan je Niman $version';
   @override
   String get updateUpToDate => 'Niman je ažuriran';
+  @override
+  String get updateNoneFound => 'Još nije pronađena nova verzija';
   @override
   String get updateCheckFailed => 'Provjera ažuriranja nije uspjela';
   @override
@@ -3556,6 +3562,8 @@ final class BosnianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Dok pišeš; početak uređivanja bilješke uvijek sprema jednu';
+  @override
+  String get historyIntervalOff => 'Ne čuva se nijedna verzija';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override

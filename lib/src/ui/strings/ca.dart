@@ -117,6 +117,8 @@ final class CatalanStrings extends Strings {
   @override
   String get editorKindWysiwygSubtitle => 'Text amb format, editat directament';
   @override
+  String get editorKindLastOn => 'Almenys un editor ha de quedar activat';
+  @override
   String get settingsFolderToCreate => 'per crear';
   @override
   String get settingsFolderOnUse =>
@@ -134,6 +136,8 @@ final class CatalanStrings extends Strings {
   String get settingsToggleOn => 'Activat';
   @override
   String get settingsToggleOff => 'Desactivat';
+  @override
+  String settingTurnOnFirst(String setting) => 'Primer activa “$setting”';
   @override
   String get switchToWysiwygTooltip => 'Canvia a l’editor WYSIWYG';
   @override
@@ -186,6 +190,8 @@ final class CatalanStrings extends Strings {
       'Niman $version està disponible';
   @override
   String get updateUpToDate => 'Niman està actualitzat';
+  @override
+  String get updateNoneFound => 'Encara no s’ha trobat cap versió nova';
   @override
   String get updateCheckFailed =>
       'No s’han pogut comprovar les actualitzacions';
@@ -3559,6 +3565,8 @@ final class CatalanStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Mentre escrius; començar a editar una nota sempre en guarda una';
+  @override
+  String get historyIntervalOff => 'No es desa cap versió';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override

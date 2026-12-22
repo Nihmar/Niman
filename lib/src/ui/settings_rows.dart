@@ -80,8 +80,11 @@ final class SettingsIntro extends StatelessWidget {
 /// [control] under that, in a column capped at [settingsRowMaxWidth].
 ///
 /// [trailing] sits at the end of the title's line (a navigation row's
-/// chevron). [onTap] makes the whole row a target; [enabled] false greys
-/// it out and drops the tap.
+/// chevron). [onTap] makes the whole row a target.
+///
+/// A row that cannot be used now says why: [disabledNote] greys it, drops
+/// the tap and takes [description]'s place. There is no way to grey a row
+/// without a reason.
 final class SettingsRowFrame extends StatelessWidget {
   /// Creates the row for [title].
   const new({
@@ -91,7 +94,7 @@ final class SettingsRowFrame extends StatelessWidget {
     this.control,
     this.trailing,
     this.onTap,
-    this.enabled = true,
+    this.disabledNote,
     this.destructive = false,
     super.key,
   });
@@ -118,16 +121,20 @@ final class SettingsRowFrame extends StatelessWidget {
   /// A tap anywhere on the row.
   final VoidCallback? onTap;
 
-  /// Whether the row can be used.
-  final bool enabled;
+  /// Why the row cannot be used now; null for a row that can.
+  final String? disabledNote;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final description = this.description;
+    final enabled = disabledNote == null;
+    final description = disabledNote ?? this.description;
     final warning = this.warning;
     final trailing = this.trailing;
     final control = this.control;
+    // The reason is what the greyed row is read for: it stays legible.
+    Widget greyed(Widget child) =>
+        enabled ? child : Opacity(opacity: 0.45, child: child);
     Widget row = Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       child: Align(
@@ -138,20 +145,22 @@ final class SettingsRowFrame extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      title,
-                      style: destructive
-                          ? theme.textTheme.titleSmall?.copyWith(
-                              color: theme.colorScheme.error,
-                            )
-                          : theme.textTheme.titleSmall,
+              greyed(
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        title,
+                        style: destructive
+                            ? theme.textTheme.titleSmall?.copyWith(
+                                color: theme.colorScheme.error,
+                              )
+                            : theme.textTheme.titleSmall,
+                      ),
                     ),
-                  ),
-                  ?trailing,
-                ],
+                    ?trailing,
+                  ],
+                ),
               ),
               if (description != null) ...[
                 const SizedBox(height: 2),
@@ -178,7 +187,10 @@ final class SettingsRowFrame extends StatelessWidget {
                   ],
                 ),
               ],
-              if (control != null) ...[const SizedBox(height: 8), control],
+              if (control != null) ...[
+                const SizedBox(height: 8),
+                greyed(control),
+              ],
             ],
           ),
         ),
@@ -187,7 +199,6 @@ final class SettingsRowFrame extends StatelessWidget {
     if (onTap != null) {
       row = InkWell(onTap: enabled ? onTap : null, child: row);
     }
-    if (!enabled) row = Opacity(opacity: 0.45, child: row);
     return MergeSemantics(child: row);
   }
 }
@@ -201,6 +212,7 @@ final class SettingsSwitchRow extends StatelessWidget {
     required this.value,
     required this.onChanged,
     this.description,
+    this.disabledNote,
     super.key,
   });
 
@@ -213,18 +225,23 @@ final class SettingsSwitchRow extends StatelessWidget {
   /// Whether it is on.
   final bool value;
 
-  /// Flips it; null disables the row (the last editor left on).
-  final ValueChanged<bool>? onChanged;
+  /// Flips it.
+  final ValueChanged<bool> onChanged;
+
+  /// Why it cannot be flipped now: see [SettingsRowFrame.disabledNote].
+  final String? disabledNote;
 
   @override
   Widget build(BuildContext context) {
-    final onChanged = this.onChanged;
     return SettingsRowFrame(
       title: title,
       description: description,
-      enabled: onChanged != null,
-      onTap: onChanged == null ? null : () => onChanged(!value),
-      control: AppSwitch(value: value, onChanged: onChanged),
+      disabledNote: disabledNote,
+      onTap: () => onChanged(!value),
+      control: AppSwitch(
+        value: value,
+        onChanged: disabledNote == null ? onChanged : null,
+      ),
     );
   }
 }
@@ -244,7 +261,7 @@ final class SettingsValueRow extends StatelessWidget {
     this.subtitle,
     this.badge,
     this.warning,
-    this.enabled = true,
+    this.disabledNote,
     super.key,
   });
 
@@ -265,8 +282,8 @@ final class SettingsValueRow extends StatelessWidget {
   /// What is wrong with the value: see [SettingsRowFrame.warning].
   final String? warning;
 
-  /// Whether the row can be used; false greys it out.
-  final bool enabled;
+  /// Why it cannot be changed now: see [SettingsRowFrame.disabledNote].
+  final String? disabledNote;
 
   /// Opens whatever changes the setting.
   final VoidCallback onTap;
@@ -289,7 +306,7 @@ final class SettingsValueRow extends StatelessWidget {
       title: title,
       description: subtitle,
       warning: warning,
-      enabled: enabled,
+      disabledNote: disabledNote,
       onTap: value == null ? onTap : tap,
       trailing: value == null ? const Icon(Icons.chevron_right) : null,
       control: value == null
@@ -300,7 +317,7 @@ final class SettingsValueRow extends StatelessWidget {
                 return _ValueField(
                   value: value,
                   badge: badge,
-                  onTap: enabled ? tap : null,
+                  onTap: disabledNote == null ? tap : null,
                 );
               },
             ),
@@ -317,7 +334,7 @@ final class SettingsActionRow extends StatelessWidget {
     required this.onTap,
     this.description,
     this.busy = false,
-    this.enabled = true,
+    this.disabledNote,
     this.destructive = false,
     super.key,
   });
@@ -331,8 +348,8 @@ final class SettingsActionRow extends StatelessWidget {
   /// Whether it is running now: a spinner, and no second tap.
   final bool busy;
 
-  /// Whether it can run now; false greys the row out.
-  final bool enabled;
+  /// Why it cannot run now: see [SettingsRowFrame.disabledNote].
+  final String? disabledNote;
 
   /// Whether it undoes something that is hard to get back (disconnecting
   /// a library from its server): the title reads in the error colour.
@@ -346,7 +363,7 @@ final class SettingsActionRow extends StatelessWidget {
     return SettingsRowFrame(
       title: title,
       description: description,
-      enabled: enabled,
+      disabledNote: disabledNote,
       destructive: destructive,
       onTap: busy ? null : onTap,
       trailing: busy

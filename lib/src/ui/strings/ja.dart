@@ -107,6 +107,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get editorKindWysiwygSubtitle => 'その場で編集する整形済みテキスト';
   @override
+  String get editorKindLastOn => '少なくとも 1 つのエディターはオンのままにします';
+  @override
   String get settingsFolderToCreate => '未作成';
   @override
   String get settingsFolderOnUse => 'ないフォルダーは、最初に必要になったときに作られます。';
@@ -123,6 +125,8 @@ final class JapaneseStrings extends Strings {
   String get settingsToggleOn => 'オン';
   @override
   String get settingsToggleOff => 'オフ';
+  @override
+  String settingTurnOnFirst(String setting) => '先に「$setting」をオンにしてください';
   @override
   String get switchToWysiwygTooltip => 'WYSIWYG エディタに切り替え';
   @override
@@ -173,6 +177,8 @@ final class JapaneseStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Niman $version が利用可能です';
   @override
   String get updateUpToDate => 'Niman は最新です';
+  @override
+  String get updateNoneFound => '新しいバージョンはまだ見つかっていません';
   @override
   String get updateCheckFailed => 'アップデートの確認に失敗しました';
   @override
@@ -3220,6 +3226,8 @@ final class JapaneseStrings extends Strings {
   String get historyIntervalTitle => '新しいバージョンの最短間隔';
   @override
   String get historyIntervalSubtitle => '入力中に適用。ノートの編集を始めたときは必ず 1 つ保存されます';
+  @override
+  String get historyIntervalOff => 'バージョンは保存されていません';
   @override
   String historyIntervalValue(int minutes) => '$minutes 分';
   @override

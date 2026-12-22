@@ -114,6 +114,9 @@ final class BasqueStrings extends Strings {
   @override
   String get editorKindWysiwygSubtitle => 'Formatodun testua, bertan editatua';
   @override
+  String get editorKindLastOn =>
+      'Gutxienez editore batek piztuta egon behar du';
+  @override
   String get settingsFolderToCreate => 'sortzeke';
   @override
   String get settingsFolderOnUse =>
@@ -131,6 +134,8 @@ final class BasqueStrings extends Strings {
   String get settingsToggleOn => 'Aktibatuta';
   @override
   String get settingsToggleOff => 'Desaktibatuta';
+  @override
+  String settingTurnOnFirst(String setting) => 'Lehenik, piztu “$setting”';
   @override
   String get switchToWysiwygTooltip => 'Pasatu WYSIWYG erreditorra';
   @override
@@ -184,6 +189,8 @@ final class BasqueStrings extends Strings {
       'Niman $version erabilgarri dago';
   @override
   String get updateUpToDate => 'Niman eguneratuta dago';
+  @override
+  String get updateNoneFound => 'Oraindik ez da bertsio berririk aurkitu';
   @override
   String get updateCheckFailed => 'Ezin izan dira eguneratzeak egiaztatu';
   @override
@@ -3534,6 +3541,8 @@ final class BasqueStrings extends Strings {
   String get historyIntervalSubtitle =>
       'Idazten duzun bitartean; ohar bat editatzen hastean beti gordetzen '
       'da bat';
+  @override
+  String get historyIntervalOff => 'Ez da bertsiorik gordetzen';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override

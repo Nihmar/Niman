@@ -118,6 +118,9 @@ final class PolishStrings extends Strings {
   String get editorKindWysiwygSubtitle =>
       'Tekst sformatowany, edytowany w miejscu';
   @override
+  String get editorKindLastOn =>
+      'Co najmniej jeden edytor musi pozostać włączony';
+  @override
   String get settingsFolderToCreate => 'do utworzenia';
   @override
   String get settingsFolderOnUse =>
@@ -135,6 +138,8 @@ final class PolishStrings extends Strings {
   String get settingsToggleOn => 'Włączone';
   @override
   String get settingsToggleOff => 'Wyłączone';
+  @override
+  String settingTurnOnFirst(String setting) => 'Najpierw włącz „$setting”';
   @override
   String get switchToWysiwygTooltip => 'Przełącz na edytor WYSIWYG';
   @override
@@ -188,6 +193,8 @@ final class PolishStrings extends Strings {
       'Dostępny jest Niman $version';
   @override
   String get updateUpToDate => 'Niman jest aktualny';
+  @override
+  String get updateNoneFound => 'Nie znaleziono jeszcze nowej wersji';
   @override
   String get updateCheckFailed => 'Nie udało się sprawdzić aktualizacji';
   @override
@@ -3590,6 +3597,8 @@ final class PolishStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Podczas pisania; rozpoczęcie edycji notatki zawsze zachowuje jedną';
+  @override
+  String get historyIntervalOff => 'Żadne wersje nie są przechowywane';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override

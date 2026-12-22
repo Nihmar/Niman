@@ -118,6 +118,8 @@ final class SlovakStrings extends Strings {
   @override
   String get editorKindWysiwygSubtitle => 'Formátovaný text, upravovaný priamo';
   @override
+  String get editorKindLastOn => 'Aspoň jeden editor musí zostať zapnutý';
+  @override
   String get settingsFolderToCreate => 'na vytvorenie';
   @override
   String get settingsFolderOnUse =>
@@ -135,6 +137,8 @@ final class SlovakStrings extends Strings {
   String get settingsToggleOn => 'Zapnuté';
   @override
   String get settingsToggleOff => 'Vypnuté';
+  @override
+  String settingTurnOnFirst(String setting) => 'Najprv zapnite „$setting”';
   @override
   String get switchToWysiwygTooltip => 'Prepnúť na WYSIWYG editor';
   @override
@@ -188,6 +192,8 @@ final class SlovakStrings extends Strings {
       'K dispozícii je Niman $version';
   @override
   String get updateUpToDate => 'Niman je aktuálny';
+  @override
+  String get updateNoneFound => 'Zatiaľ sa nenašla žiadna nová verzia';
   @override
   String get updateCheckFailed => 'Kontrola aktualizácií zlyhala';
   @override
@@ -3523,6 +3529,8 @@ final class SlovakStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Počas písania; začiatok úprav poznámky vždy jednu uchová';
+  @override
+  String get historyIntervalOff => 'Neuchovávajú sa žiadne verzie';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override

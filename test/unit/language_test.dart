@@ -589,6 +589,10 @@ void main() {
         'settingsFolderOnUse': () => AppStrings.settingsFolderOnUse,
         'settingsFolderIsFile': () => AppStrings.settingsFolderIsFile,
         'settingsFolderUnreadable': () => AppStrings.settingsFolderUnreadable,
+        'settingTurnOnFirst': () => AppStrings.settingTurnOnFirst('x'),
+        'historyIntervalOff': () => AppStrings.historyIntervalOff,
+        'editorKindLastOn': () => AppStrings.editorKindLastOn,
+        'updateNoneFound': () => AppStrings.updateNoneFound,
       };
 
       test('no language answers the English text', () {

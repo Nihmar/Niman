@@ -48,6 +48,8 @@ more than two choices shows its current value in a field that opens the
 choices: a drop-down under the field on a desktop, a dialog on a phone
 (#712). A size or a width is a slider: in the row itself on a desktop,
 the value at its end and kept when you let go; in a dialog on a phone.
+A row that cannot be used at the moment stays in its place, greyed, and says
+why where its description was: *Turn on “Readable line length” first*.
 
 ### Features
 

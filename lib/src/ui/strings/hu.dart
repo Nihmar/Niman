@@ -114,6 +114,9 @@ final class HungarianStrings extends Strings {
   String get editorKindWysiwygSubtitle =>
       'Formázott szöveg, helyben szerkesztve';
   @override
+  String get editorKindLastOn =>
+      'Legalább egy szerkesztőnek bekapcsolva kell maradnia';
+  @override
   String get settingsFolderToCreate => 'létrehozandó';
   @override
   String get settingsFolderOnUse =>
@@ -131,6 +134,9 @@ final class HungarianStrings extends Strings {
   String get settingsToggleOn => 'Be';
   @override
   String get settingsToggleOff => 'Ki';
+  @override
+  String settingTurnOnFirst(String setting) =>
+      'Először kapcsold be ezt: „$setting”';
   @override
   String get switchToWysiwygTooltip => 'Váltás WYSIWYG szerkesztőre';
   @override
@@ -183,6 +189,8 @@ final class HungarianStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Elérhető a Niman $version';
   @override
   String get updateUpToDate => 'A Niman naprakész';
+  @override
+  String get updateNoneFound => 'Még nincs új verzió';
   @override
   String get updateCheckFailed => 'A frissítések ellenőrzése nem sikerült';
   @override
@@ -3504,6 +3512,8 @@ final class HungarianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Írás közben; a szerkesztés megkezdésekor mindig készül egy';
+  @override
+  String get historyIntervalOff => 'Egyetlen verzió sincs megőrizve';
   @override
   String historyIntervalValue(int minutes) => '$minutes percenként';
   @override
