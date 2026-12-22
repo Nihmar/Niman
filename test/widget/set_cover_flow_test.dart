@@ -370,6 +370,29 @@ void main() {
     expect(find.byType(SnackBar), findsNothing);
   });
 
+  testWidgets('a sheet dragged away while the book is written says how it '
+      'ended', (tester) async {
+    await open(tester, size: const Size(400, 800));
+    picked = fileOf(solidJpeg(30, 48));
+    await tester.tap(choose);
+    await until(tester, () => picture.evaluate().isNotEmpty);
+    await tester.ensureVisible(set);
+    await tester.tap(set);
+    // The writing waits for real I/O, which these pumps do not turn.
+    await tester.pump();
+    expect(find.text(AppStrings.epubSaving), findsOneWidget);
+    await tester.fling(
+      find.text(AppStrings.epubCoverTitle).first,
+      const Offset(0, 600),
+      2000,
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('set-cover-sheet')), findsNothing);
+    expect(find.byType(SnackBar), findsNothing);
+    await until(tester, () => find.byType(SnackBar).evaluate().isNotEmpty);
+    expect(find.text(AppStrings.epubCoverSetTrash), findsOneWidget);
+  });
+
   testWidgets('a book that is no EPUB is asked nothing', (tester) async {
     await open(tester, kind: BookKind.pdf);
     expect(find.byKey(const Key('set-cover-dialog')), findsNothing);
