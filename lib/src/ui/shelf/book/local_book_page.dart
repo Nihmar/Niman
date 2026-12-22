@@ -30,7 +30,8 @@ final class LocalBookPage extends StatefulWidget {
   /// [onOpen] opens the book in the reader and [onReadAgain] at its start;
   /// [onOpenNote] opens the companion note, given its path, and [onOpenPlace]
   /// the book at a mark. A name that taps through is an author's when
-  /// [onAuthor] is given. [onClose] is Back, and is called once when the book
+  /// [onAuthor] is given, and the book can be given a cover when [onSetCover]
+  /// is. [onClose] is Back, and is called once when the book
   /// is gone from the library.
   ///
   /// A [pushed] page is a route of its own, with an app bar and its Back; one
@@ -50,6 +51,7 @@ final class LocalBookPage extends StatefulWidget {
     required this.pushed,
     this.covers,
     this.onAuthor,
+    this.onSetCover,
     this.back,
     this.reviewTimer = Timer.new,
     this.unsaved,
@@ -89,6 +91,9 @@ final class LocalBookPage extends StatefulWidget {
 
   /// Shows the books of an author.
   final ValueChanged<String>? onAuthor;
+
+  /// Asks for a cover for the book as it is now.
+  final void Function(BuildContext context, ShelfBook book)? onSetCover;
 
   /// Goes back; also asked once when the book is gone.
   final VoidCallback onClose;
@@ -234,12 +239,18 @@ final class _LocalBookPageState extends State<LocalBookPage> {
     ),
   );
 
+  VoidCallback? get _setCover {
+    final set = widget.onSetCover;
+    return set == null ? null : () => set(context, _controller.book);
+  }
+
   Widget _menu() {
     final c = _controller;
     final companion = c.annotates ? c.companion : null;
     return LocalBookMenu(
       onReadAgain: c.hasPlace ? widget.onReadAgain : null,
       onOpenNote: companion == null ? null : () => widget.onOpenNote(companion),
+      onSetCover: _setCover,
     );
   }
 
@@ -261,6 +272,7 @@ final class _LocalBookPageState extends State<LocalBookPage> {
               onReadAgain: widget.onReadAgain,
               onOpenNote: widget.onOpenNote,
               onAuthor: widget.onAuthor,
+              onSetCover: _setCover,
               timer: widget.reviewTimer,
               unsaved: widget.unsaved,
               bookPath: widget.bookPath,

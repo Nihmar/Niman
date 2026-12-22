@@ -866,6 +866,53 @@ final class IcelandicStrings extends Strings {
   String get epubReviewKeepWriting => 'Halda áfram að skrifa';
 
   @override
+  String get epubCoverMenu => 'Setja kápu…';
+
+  @override
+  String get epubCoverTitle => 'Setja kápu';
+
+  @override
+  String get epubCoverCurrent => 'Núverandi kápa';
+
+  @override
+  String get epubCoverNew => 'Ný kápa';
+
+  @override
+  String get epubCoverChoose => 'Velja mynd…';
+
+  @override
+  String get epubCoverPaste => 'Líma mynd';
+
+  @override
+  String get epubCoverLink => 'Slóð á mynd';
+
+  @override
+  String get epubCoverClipboardEmpty => 'Engin mynd er á klippiborðinu.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Þetta er ekki mynd sem Niman getur lesið.';
+
+  @override
+  String get epubCoverTooLarge => 'Þessi mynd er of stór.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Verið er að breyta þessari bók eða hún er með óvistaðar breytingar. '
+      'Vistaðu þær eða hentu þeim og settu svo kápuna.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Bókin breyttist á diskinum á meðan og ekkert var skrifað. Reyndu aftur.';
+
+  @override
+  String get epubCoverSet => 'Kápan hefur verið sett.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Kápan hefur verið sett. Bókin eins og hún var er í ruslinu.';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Ekki sett á stað: er áfram í drögunum þínum';
 

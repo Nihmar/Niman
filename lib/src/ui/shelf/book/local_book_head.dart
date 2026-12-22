@@ -38,6 +38,7 @@ final class LocalBookHead extends StatelessWidget {
     required this.onOpenNote,
     this.covers,
     this.onAuthor,
+    this.onSetCover,
     this.timer = Timer.new,
     this.unsaved,
     this.bookPath,
@@ -77,6 +78,9 @@ final class LocalBookHead extends StatelessWidget {
 
   /// Opens the book at its start.
   final VoidCallback onReadAgain;
+
+  /// Asks for a cover for the book; null when it cannot be given one.
+  final VoidCallback? onSetCover;
 
   /// Opens the companion note.
   final ValueChanged<String> onOpenNote;
@@ -146,6 +150,7 @@ final class LocalBookHead extends StatelessWidget {
       onOpen: onOpen,
       onReadAgain: onReadAgain,
       onToggleRead: () => unawaited(c.markRead(read: !c.isRead)),
+      onSetCover: onSetCover,
     );
     final rating = c.annotates
         ? LocalBookRating(

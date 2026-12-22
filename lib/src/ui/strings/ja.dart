@@ -754,6 +754,50 @@ final class JapaneseStrings extends Strings {
   String get epubReviewKeepWriting => '書き続ける';
 
   @override
+  String get epubCoverMenu => '表紙を設定…';
+
+  @override
+  String get epubCoverTitle => '表紙を設定';
+
+  @override
+  String get epubCoverCurrent => '現在の表紙';
+
+  @override
+  String get epubCoverNew => '新しい表紙';
+
+  @override
+  String get epubCoverChoose => '画像を選択…';
+
+  @override
+  String get epubCoverPaste => '画像を貼り付け';
+
+  @override
+  String get epubCoverLink => '画像のアドレス';
+
+  @override
+  String get epubCoverClipboardEmpty => 'クリップボードに画像がありません。';
+
+  @override
+  String get epubCoverNotAPicture => 'Niman で読み込める画像ではありません。';
+
+  @override
+  String get epubCoverTooLarge => 'この画像は大きすぎます。';
+
+  @override
+  String get epubCoverUnsaved =>
+      'この本は編集中か、未保存の変更があります。保存または破棄してから、表紙を設定してください。';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'その間に本がディスク上で変更されたため、何も書き込まれませんでした。もう一度お試しください。';
+
+  @override
+  String get epubCoverSet => '表紙を設定しました。';
+
+  @override
+  String get epubCoverSetTrash => '表紙を設定しました。元の本はゴミ箱にあります。';
+
+  @override
   String get epubReviewUnplacedNote => '未配置：下書きに残ります';
 
   @override

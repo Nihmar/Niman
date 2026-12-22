@@ -904,6 +904,54 @@ final class SerbianStrings extends Strings {
   String get epubReviewKeepWriting => 'Настави писање';
 
   @override
+  String get epubCoverMenu => 'Постави насловну страну…';
+
+  @override
+  String get epubCoverTitle => 'Постави насловну страну';
+
+  @override
+  String get epubCoverCurrent => 'Тренутна насловна страна';
+
+  @override
+  String get epubCoverNew => 'Нова насловна страна';
+
+  @override
+  String get epubCoverChoose => 'Изабери слику…';
+
+  @override
+  String get epubCoverPaste => 'Налепи слику';
+
+  @override
+  String get epubCoverLink => 'Адреса слике';
+
+  @override
+  String get epubCoverClipboardEmpty => 'У остави нема слике.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Ово није слика коју Niman може да прочита.';
+
+  @override
+  String get epubCoverTooLarge => 'Ова слика је превелика.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Ова књига се уређује или има несачуване измене. Сачувајте их или '
+      'одбаците, па поставите насловну страну.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Књига се у међувремену променила на диску и ништа није уписано. '
+      'Покушајте поново.';
+
+  @override
+  String get epubCoverSet => 'Насловна страна је постављена.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Насловна страна је постављена. Књига каква је била налази се у смећу.';
+
+  @override
   String get epubReviewUnplacedNote => 'Није смештено: остаје у вашем нацрту';
 
   @override

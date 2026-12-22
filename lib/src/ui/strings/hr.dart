@@ -914,6 +914,55 @@ final class CroatianStrings extends Strings {
   String get epubReviewKeepWriting => 'Nastavi pisati';
 
   @override
+  String get epubCoverMenu => 'Postavi naslovnicu…';
+
+  @override
+  String get epubCoverTitle => 'Postavi naslovnicu';
+
+  @override
+  String get epubCoverCurrent => 'Trenutačna naslovnica';
+
+  @override
+  String get epubCoverNew => 'Nova naslovnica';
+
+  @override
+  String get epubCoverChoose => 'Odaberi sliku…';
+
+  @override
+  String get epubCoverPaste => 'Zalijepi sliku';
+
+  @override
+  String get epubCoverLink => 'Adresa slike';
+
+  @override
+  String get epubCoverClipboardEmpty => 'U međuspremniku nema slike.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Ovo nije slika koju Niman može pročitati.';
+
+  @override
+  String get epubCoverTooLarge => 'Ova je slika prevelika.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Ova se knjiga uređuje ili ima nespremljene izmjene. Spremite ih ili '
+      'odbacite, a zatim postavite naslovnicu.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Knjiga se u međuvremenu promijenila na disku i ništa nije zapisano. '
+      'Pokušajte ponovno.';
+
+  @override
+  String get epubCoverSet => 'Naslovnica je postavljena.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Naslovnica je postavljena. Knjiga onakva kakva je bila nalazi se u '
+      'smeću.';
+
+  @override
   String get epubReviewUnplacedNote => 'Nije smješteno: ostaje u vašem nacrtu';
 
   @override

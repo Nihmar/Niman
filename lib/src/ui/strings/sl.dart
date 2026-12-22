@@ -873,6 +873,54 @@ final class SlovenianStrings extends Strings {
   String get epubReviewKeepWriting => 'Nadaljuj s pisanjem';
 
   @override
+  String get epubCoverMenu => 'Nastavi naslovnico…';
+
+  @override
+  String get epubCoverTitle => 'Nastavi naslovnico';
+
+  @override
+  String get epubCoverCurrent => 'Trenutna naslovnica';
+
+  @override
+  String get epubCoverNew => 'Nova naslovnica';
+
+  @override
+  String get epubCoverChoose => 'Izberi sliko…';
+
+  @override
+  String get epubCoverPaste => 'Prilepi sliko';
+
+  @override
+  String get epubCoverLink => 'Naslov slike';
+
+  @override
+  String get epubCoverClipboardEmpty => 'V odložišču ni slike.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'To ni slika, ki bi jo Niman znal prebrati.';
+
+  @override
+  String get epubCoverTooLarge => 'Ta slika je prevelika.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Ta knjiga se ureja ali ima neshranjene spremembe. Shranite jih ali '
+      'zavrzite in nato nastavite naslovnico.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Knjiga se je medtem na disku spremenila in nič ni bilo zapisano. '
+      'Poskusite znova.';
+
+  @override
+  String get epubCoverSet => 'Naslovnica je nastavljena.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Naslovnica je nastavljena. Knjiga, kakršna je bila, je v košu.';
+
+  @override
   String get epubReviewUnplacedNote => 'Ni umeščeno: ostane v vašem osnutku';
 
   @override

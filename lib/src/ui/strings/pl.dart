@@ -911,6 +911,54 @@ final class PolishStrings extends Strings {
   String get epubReviewKeepWriting => 'Pisz dalej';
 
   @override
+  String get epubCoverMenu => 'Ustaw okładkę…';
+
+  @override
+  String get epubCoverTitle => 'Ustaw okładkę';
+
+  @override
+  String get epubCoverCurrent => 'Obecna okładka';
+
+  @override
+  String get epubCoverNew => 'Nowa okładka';
+
+  @override
+  String get epubCoverChoose => 'Wybierz obraz…';
+
+  @override
+  String get epubCoverPaste => 'Wklej obraz';
+
+  @override
+  String get epubCoverLink => 'Adres obrazu';
+
+  @override
+  String get epubCoverClipboardEmpty => 'W schowku nie ma obrazu.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'To nie jest obraz, który Niman potrafi odczytać.';
+
+  @override
+  String get epubCoverTooLarge => 'Ten obraz jest za duży.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Ta książka jest edytowana lub ma niezapisane zmiany. Zapisz je lub '
+      'odrzuć, a potem ustaw okładkę.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'W międzyczasie książka zmieniła się na dysku i nic nie zapisano. '
+      'Spróbuj ponownie.';
+
+  @override
+  String get epubCoverSet => 'Okładka ustawiona.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Okładka ustawiona. Książka w dawnej postaci jest w koszu.';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Nie umieszczono: zostaje w twojej wersji roboczej';
 

@@ -14,6 +14,7 @@ import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/ui/library_verdicts.dart';
 import 'package:niman/src/ui/shelf/book/local_book_page.dart';
 import 'package:niman/src/ui/shelf/book/shelf_book_host.dart';
+import 'package:niman/src/ui/shelf/cover/set_cover_flow.dart';
 import 'package:niman/src/ui/shelf/shelf_back.dart';
 import 'package:niman/src/ui/shelf/shelf_library_books.dart';
 import 'package:path/path.dart' as p;
@@ -115,6 +116,16 @@ final class ShelfBookPages {
         openPlace(book.path, place.toFragment());
       },
       onAuthor: onAuthor,
+      onSetCover: canSetCover(book)
+          ? (context, book) => unawaited(
+              showSetCoverFlow(
+                context,
+                session: _session,
+                book: book,
+                covers: books.cover,
+              ),
+            )
+          : null,
       onClose: onClose,
       pushed: pushed,
       back: back,

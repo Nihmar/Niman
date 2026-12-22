@@ -747,6 +747,48 @@ final class ChineseStrings extends Strings {
   String get epubReviewKeepWriting => '继续写';
 
   @override
+  String get epubCoverMenu => '设置封面…';
+
+  @override
+  String get epubCoverTitle => '设置封面';
+
+  @override
+  String get epubCoverCurrent => '当前封面';
+
+  @override
+  String get epubCoverNew => '新封面';
+
+  @override
+  String get epubCoverChoose => '选择图片…';
+
+  @override
+  String get epubCoverPaste => '粘贴图片';
+
+  @override
+  String get epubCoverLink => '图片地址';
+
+  @override
+  String get epubCoverClipboardEmpty => '剪贴板中没有图片。';
+
+  @override
+  String get epubCoverNotAPicture => '这不是 Niman 能读取的图片。';
+
+  @override
+  String get epubCoverTooLarge => '这张图片太大。';
+
+  @override
+  String get epubCoverUnsaved => '这本书正在编辑，或有尚未保存的更改。请先保存或放弃更改，再设置封面。';
+
+  @override
+  String get epubCoverChangedOnDisk => '这本书在此期间在磁盘上发生了变化，没有写入任何内容。请重试。';
+
+  @override
+  String get epubCoverSet => '封面已设置。';
+
+  @override
+  String get epubCoverSetTrash => '封面已设置。原来的书在回收站中。';
+
+  @override
   String get epubReviewUnplacedNote => '未放置：保留在你的草稿中';
 
   @override

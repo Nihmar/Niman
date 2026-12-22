@@ -888,6 +888,56 @@ final class FrenchStrings extends Strings {
   String get epubReviewKeepWriting => 'Continuer à écrire';
 
   @override
+  String get epubCoverMenu => 'Définir la couverture…';
+
+  @override
+  String get epubCoverTitle => 'Définir la couverture';
+
+  @override
+  String get epubCoverCurrent => 'Couverture actuelle';
+
+  @override
+  String get epubCoverNew => 'Nouvelle couverture';
+
+  @override
+  String get epubCoverChoose => 'Choisir une image…';
+
+  @override
+  String get epubCoverPaste => 'Coller une image';
+
+  @override
+  String get epubCoverLink => 'Adresse d’une image';
+
+  @override
+  String get epubCoverClipboardEmpty =>
+      'Il n’y a pas d’image dans le presse-papiers.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Ce n’est pas une image que Niman peut lire.';
+
+  @override
+  String get epubCoverTooLarge => 'Cette image est trop grande.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Ce livre est en cours de modification ou a des modifications non '
+      'enregistrées. Enregistrez-les ou abandonnez-les, puis définissez la '
+      'couverture.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Entre-temps, le livre a changé sur le disque et rien n’a été écrit. '
+      'Réessayez.';
+
+  @override
+  String get epubCoverSet => 'Couverture définie.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Couverture définie. Le livre tel qu’il était est dans la corbeille.';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Non placé : il reste dans votre brouillon';
 

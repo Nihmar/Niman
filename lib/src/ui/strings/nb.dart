@@ -850,6 +850,54 @@ final class NorwegianStrings extends Strings {
   String get epubReviewKeepWriting => 'Fortsett å skrive';
 
   @override
+  String get epubCoverMenu => 'Angi omslag…';
+
+  @override
+  String get epubCoverTitle => 'Angi omslag';
+
+  @override
+  String get epubCoverCurrent => 'Nåværende omslag';
+
+  @override
+  String get epubCoverNew => 'Nytt omslag';
+
+  @override
+  String get epubCoverChoose => 'Velg et bilde…';
+
+  @override
+  String get epubCoverPaste => 'Lim inn et bilde';
+
+  @override
+  String get epubCoverLink => 'Adressen til et bilde';
+
+  @override
+  String get epubCoverClipboardEmpty =>
+      'Det er ikke noe bilde på utklippstavlen.';
+
+  @override
+  String get epubCoverNotAPicture => 'Dette er ikke et bilde Niman kan lese.';
+
+  @override
+  String get epubCoverTooLarge => 'Bildet er for stort.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Boken er under redigering eller har endringer som ikke er lagret. Lagre '
+      'eller forkast dem, og angi så omslaget.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Boken ble endret på disken i mellomtiden, og ingenting ble skrevet. '
+      'Prøv igjen.';
+
+  @override
+  String get epubCoverSet => 'Omslaget er angitt.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Omslaget er angitt. Boken slik den var ligger i papirkurven.';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Ikke plassert: det blir værende i kladden din';
 

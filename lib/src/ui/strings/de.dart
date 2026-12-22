@@ -878,6 +878,53 @@ final class GermanStrings extends Strings {
   String get epubReviewKeepWriting => 'Weiterschreiben';
 
   @override
+  String get epubCoverMenu => 'Cover festlegen…';
+
+  @override
+  String get epubCoverTitle => 'Cover festlegen';
+
+  @override
+  String get epubCoverCurrent => 'Aktuelles Cover';
+
+  @override
+  String get epubCoverNew => 'Neues Cover';
+
+  @override
+  String get epubCoverChoose => 'Bild auswählen…';
+
+  @override
+  String get epubCoverPaste => 'Bild einfügen';
+
+  @override
+  String get epubCoverLink => 'Adresse eines Bildes';
+
+  @override
+  String get epubCoverClipboardEmpty => 'In der Zwischenablage ist kein Bild.';
+
+  @override
+  String get epubCoverNotAPicture => 'Das ist kein Bild, das Niman lesen kann.';
+
+  @override
+  String get epubCoverTooLarge => 'Dieses Bild ist zu groß.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Dieses Buch wird gerade bearbeitet oder hat nicht gespeicherte '
+      'Änderungen. Speichere oder verwirf sie und lege dann das Cover fest.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Das Buch hat sich inzwischen auf dem Datenträger geändert, und es wurde '
+      'nichts geschrieben. Versuche es erneut.';
+
+  @override
+  String get epubCoverSet => 'Cover festgelegt.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Cover festgelegt. Das Buch, wie es war, liegt im Papierkorb.';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Nicht platziert: bleibt in deinem Entwurf';
 

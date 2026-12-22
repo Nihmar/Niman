@@ -877,6 +877,55 @@ final class DutchStrings extends Strings {
   String get epubReviewKeepWriting => 'Verder schrijven';
 
   @override
+  String get epubCoverMenu => 'Omslag instellen…';
+
+  @override
+  String get epubCoverTitle => 'Omslag instellen';
+
+  @override
+  String get epubCoverCurrent => 'Huidige omslag';
+
+  @override
+  String get epubCoverNew => 'Nieuwe omslag';
+
+  @override
+  String get epubCoverChoose => 'Een afbeelding kiezen…';
+
+  @override
+  String get epubCoverPaste => 'Een afbeelding plakken';
+
+  @override
+  String get epubCoverLink => 'Adres van een afbeelding';
+
+  @override
+  String get epubCoverClipboardEmpty =>
+      'Er staat geen afbeelding op het klembord.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Dit is geen afbeelding die Niman kan lezen.';
+
+  @override
+  String get epubCoverTooLarge => 'Deze afbeelding is te groot.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Dit boek wordt bewerkt of heeft wijzigingen die niet zijn opgeslagen. '
+      'Sla ze op of verwerp ze en stel daarna de omslag in.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Het boek is intussen op schijf gewijzigd en er is niets geschreven. '
+      'Probeer het opnieuw.';
+
+  @override
+  String get epubCoverSet => 'Omslag ingesteld.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Omslag ingesteld. Het boek zoals het was staat in de prullenbak.';
+
+  @override
   String get epubReviewUnplacedNote => 'Niet geplaatst: blijft in je concept';
 
   @override

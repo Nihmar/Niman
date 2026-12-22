@@ -865,6 +865,55 @@ final class SpanishStrings extends Strings {
   String get epubReviewKeepWriting => 'Seguir escribiendo';
 
   @override
+  String get epubCoverMenu => 'Establecer portada…';
+
+  @override
+  String get epubCoverTitle => 'Establecer portada';
+
+  @override
+  String get epubCoverCurrent => 'Portada actual';
+
+  @override
+  String get epubCoverNew => 'Portada nueva';
+
+  @override
+  String get epubCoverChoose => 'Elegir una imagen…';
+
+  @override
+  String get epubCoverPaste => 'Pegar una imagen';
+
+  @override
+  String get epubCoverLink => 'Dirección de una imagen';
+
+  @override
+  String get epubCoverClipboardEmpty =>
+      'No hay ninguna imagen en el portapapeles.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Esto no es una imagen que Niman pueda leer.';
+
+  @override
+  String get epubCoverTooLarge => 'Esta imagen es demasiado grande.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Este libro se está editando o tiene cambios sin guardar. Guárdalos o '
+      'descártalos y después establece la portada.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Mientras tanto, el libro cambió en el disco y no se escribió nada. '
+      'Inténtalo de nuevo.';
+
+  @override
+  String get epubCoverSet => 'Portada establecida.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Portada establecida. El libro tal como era está en la papelera.';
+
+  @override
   String get epubReviewUnplacedNote => 'Sin colocar: se queda en tu borrador';
 
   @override

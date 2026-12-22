@@ -853,6 +853,54 @@ final class AlbanianStrings extends Strings {
   String get epubReviewKeepWriting => 'Vazhdo të shkruash';
 
   @override
+  String get epubCoverMenu => 'Vendos kopertinën…';
+
+  @override
+  String get epubCoverTitle => 'Vendos kopertinën';
+
+  @override
+  String get epubCoverCurrent => 'Kopertina e tanishme';
+
+  @override
+  String get epubCoverNew => 'Kopertina e re';
+
+  @override
+  String get epubCoverChoose => 'Zgjidh një imazh…';
+
+  @override
+  String get epubCoverPaste => 'Ngjit një imazh';
+
+  @override
+  String get epubCoverLink => 'Adresa e një imazhi';
+
+  @override
+  String get epubCoverClipboardEmpty =>
+      'Nuk ka imazh në kujtesën e fragmenteve.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Ky nuk është një imazh që Niman mund ta lexojë.';
+
+  @override
+  String get epubCoverTooLarge => 'Ky imazh është tepër i madh.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Ky libër po redaktohet ose ka ndryshime të paruajtura. Ruajini ose '
+      'hiqini dhe pastaj vendosni kopertinën.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Ndërkohë libri ndryshoi në disk dhe nuk u shkrua asgjë. Provoni sërish.';
+
+  @override
+  String get epubCoverSet => 'Kopertina u vendos.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Kopertina u vendos. Libri siç ishte është në kosh.';
+
+  @override
   String get epubReviewUnplacedNote => 'Nuk u vendos: mbetet në skicën tuaj';
 
   @override

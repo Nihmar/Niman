@@ -868,6 +868,54 @@ final class MacedonianStrings extends Strings {
   String get epubReviewKeepWriting => 'Продолжи да пишуваш';
 
   @override
+  String get epubCoverMenu => 'Постави корица…';
+
+  @override
+  String get epubCoverTitle => 'Постави корица';
+
+  @override
+  String get epubCoverCurrent => 'Тековна корица';
+
+  @override
+  String get epubCoverNew => 'Нова корица';
+
+  @override
+  String get epubCoverChoose => 'Избери слика…';
+
+  @override
+  String get epubCoverPaste => 'Залепи слика';
+
+  @override
+  String get epubCoverLink => 'Адреса на слика';
+
+  @override
+  String get epubCoverClipboardEmpty => 'Нема слика на таблата со исечоци.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Ова не е слика што Niman може да ја прочита.';
+
+  @override
+  String get epubCoverTooLarge => 'Оваа слика е преголема.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Оваа книга се уредува или има незачувани промени. Зачувајте ги или '
+      'отфрлете ги, а потоа поставете ја корицата.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Во меѓувреме книгата се промени на дискот и ништо не е запишано. '
+      'Обидете се повторно.';
+
+  @override
+  String get epubCoverSet => 'Корицата е поставена.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Корицата е поставена. Книгата каква што беше е во ѓубрето.';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Не е сместено: останува во вашиот нацрт';
 

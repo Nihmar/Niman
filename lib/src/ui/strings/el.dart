@@ -884,6 +884,54 @@ final class GreekStrings extends Strings {
   String get epubReviewKeepWriting => 'Συνέχεια γραφής';
 
   @override
+  String get epubCoverMenu => 'Ορισμός εξωφύλλου…';
+
+  @override
+  String get epubCoverTitle => 'Ορισμός εξωφύλλου';
+
+  @override
+  String get epubCoverCurrent => 'Τρέχον εξώφυλλο';
+
+  @override
+  String get epubCoverNew => 'Νέο εξώφυλλο';
+
+  @override
+  String get epubCoverChoose => 'Επιλογή εικόνας…';
+
+  @override
+  String get epubCoverPaste => 'Επικόλληση εικόνας';
+
+  @override
+  String get epubCoverLink => 'Διεύθυνση εικόνας';
+
+  @override
+  String get epubCoverClipboardEmpty => 'Δεν υπάρχει εικόνα στο πρόχειρο.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Αυτή δεν είναι εικόνα που μπορεί να διαβάσει το Niman.';
+
+  @override
+  String get epubCoverTooLarge => 'Αυτή η εικόνα είναι πολύ μεγάλη.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Το βιβλίο βρίσκεται υπό επεξεργασία ή έχει αλλαγές που δεν έχουν '
+      'αποθηκευτεί. Αποθηκεύστε ή απορρίψτε τις και μετά ορίστε το εξώφυλλο.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Στο μεταξύ το βιβλίο άλλαξε στον δίσκο και δεν γράφτηκε τίποτα. '
+      'Δοκιμάστε ξανά.';
+
+  @override
+  String get epubCoverSet => 'Το εξώφυλλο ορίστηκε.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Το εξώφυλλο ορίστηκε. Το βιβλίο όπως ήταν βρίσκεται στον κάδο.';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Δεν τοποθετήθηκε: μένει στο πρόχειρό σας';
 

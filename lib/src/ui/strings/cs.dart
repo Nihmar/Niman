@@ -873,6 +873,54 @@ final class CzechStrings extends Strings {
   String get epubReviewKeepWriting => 'Psát dál';
 
   @override
+  String get epubCoverMenu => 'Nastavit obálku…';
+
+  @override
+  String get epubCoverTitle => 'Nastavit obálku';
+
+  @override
+  String get epubCoverCurrent => 'Současná obálka';
+
+  @override
+  String get epubCoverNew => 'Nová obálka';
+
+  @override
+  String get epubCoverChoose => 'Vybrat obrázek…';
+
+  @override
+  String get epubCoverPaste => 'Vložit obrázek';
+
+  @override
+  String get epubCoverLink => 'Adresa obrázku';
+
+  @override
+  String get epubCoverClipboardEmpty => 'Ve schránce není žádný obrázek.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Tohle není obrázek, který Niman umí přečíst.';
+
+  @override
+  String get epubCoverTooLarge => 'Tento obrázek je příliš velký.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Tato kniha se právě upravuje nebo má neuložené změny. Uložte je nebo '
+      'zahoďte a pak nastavte obálku.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Kniha se mezitím na disku změnila a nic nebylo zapsáno. Zkuste to '
+      'znovu.';
+
+  @override
+  String get epubCoverSet => 'Obálka nastavena.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Obálka nastavena. Kniha, jaká byla, je v koši.';
+
+  @override
   String get epubReviewUnplacedNote => 'Neumístěno: zůstává ve vašem konceptu';
 
   @override

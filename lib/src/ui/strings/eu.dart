@@ -858,6 +858,54 @@ final class BasqueStrings extends Strings {
   String get epubReviewKeepWriting => 'Jarraitu idazten';
 
   @override
+  String get epubCoverMenu => 'Ezarri azala…';
+
+  @override
+  String get epubCoverTitle => 'Ezarri azala';
+
+  @override
+  String get epubCoverCurrent => 'Uneko azala';
+
+  @override
+  String get epubCoverNew => 'Azal berria';
+
+  @override
+  String get epubCoverChoose => 'Aukeratu irudi bat…';
+
+  @override
+  String get epubCoverPaste => 'Itsatsi irudi bat';
+
+  @override
+  String get epubCoverLink => 'Irudi baten helbidea';
+
+  @override
+  String get epubCoverClipboardEmpty => 'Ez dago irudirik arbelean.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Hau ez da Nimanek irakur dezakeen irudi bat.';
+
+  @override
+  String get epubCoverTooLarge => 'Irudi hau handiegia da.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Liburu hau editatzen ari dira edo gorde gabeko aldaketak ditu. Gorde '
+      'edo baztertu itzazu, eta gero ezarri azala.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Bitartean liburua aldatu egin da diskoan, eta ez da ezer idatzi. Saiatu '
+      'berriro.';
+
+  @override
+  String get epubCoverSet => 'Azala ezarri da.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Azala ezarri da. Liburua zegoen bezala zakarrontzian dago.';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Kokatu gabe: zure zirriborroan geratzen da';
 
