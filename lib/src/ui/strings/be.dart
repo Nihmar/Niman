@@ -5209,8 +5209,9 @@ final class BelarusianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Парадак навігацыі і пункты, якія яна паказвае. Схаваны пункт застаецца '
-      'ў палітры каманд.';
+      'Перацягніце месца туды, дзе яно вам патрэбна; схаванае застаецца ў '
+      'палітры каманд. На камп’ютары слупок злева паказвае ўсе, акрамя '
+      'схаваных, у гэтым парадку.';
 
   @override
   String get navigationScopeLibrary => 'Гэтая бібліятэка';
@@ -5223,8 +5224,24 @@ final class BelarusianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Панэль тэлефона';
   @override
-  String get navigationPhoneBarHint =>
-      'У панэлі да чатырох месцаў, астатнія — у «Яшчэ».';
+  String get navigationSectionBar => 'У панэлі';
+  @override
+  String get navigationSectionMore => 'У «Яшчэ»';
+  @override
+  String get navigationSectionHidden => 'Схаваныя';
+  @override
+  String get navigationNothingHidden => 'Нічога не схавана';
+  @override
+  String get navigationMoveToBar => 'Перамясціць у панэль';
+  @override
+  String get navigationMoveUnderMore => 'Перамясціць у «Яшчэ»';
+  @override
+  String get navigationBarFull =>
+      'У панэль змяшчаецца чатыры месцы: спачатку прыбярыце адно';
+  @override
+  String get navigationLastInBar => 'Адно месца заўсёды застаецца ў панэлі';
+  @override
+  String navigationNotInBar(String place) => '$place не можа быць у панэлі';
   @override
   String backToPlace(String place) => 'назад да $place';
   @override

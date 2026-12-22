@@ -1,5 +1,5 @@
-/// The phone's More sheet: the places the bar does not hold and Settings as
-/// the New sheet's tiles, then the library's own rows — sync, another
+/// The phone's More sheet: what Settings → Navigation has under More, in its
+/// order, as the New sheet's tiles, then the library's own rows — sync, another
 /// library, import and convert, trash — as its smaller rows. One tap on the
 /// bar's More and one on a choice.
 library;
@@ -74,7 +74,11 @@ final class MoreSheet extends StatelessWidget {
                         SizedBox(
                           width: width,
                           child: SheetTile(
-                            actionKey: Key('more-place-${place.name}'),
+                            actionKey: Key(
+                              place.tab == ShellTab.settings
+                                  ? 'more-settings'
+                                  : 'more-place-${place.name}',
+                            ),
                             icon: place.icon,
                             label: place.label,
                             subtitle: place.tab == ShellTab.study
@@ -84,18 +88,6 @@ final class MoreSheet extends StatelessWidget {
                                 _choose(context, MorePlaceChoice(place.tab)),
                           ),
                         ),
-                      SizedBox(
-                        width: width,
-                        child: SheetTile(
-                          actionKey: const Key('more-settings'),
-                          icon: Icons.settings_outlined,
-                          label: AppStrings.tabSettings,
-                          onTap: () => _choose(
-                            context,
-                            const MorePlaceChoice(ShellTab.settings),
-                          ),
-                        ),
-                      ),
                     ],
                   );
                 },

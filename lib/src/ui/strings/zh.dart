@@ -4562,7 +4562,8 @@ final class ChineseStrings extends Strings {
   String get settingsAreaNavigation => '导航';
 
   @override
-  String get navigationIntro => '导航的顺序以及显示的目标。隐藏的目标仍可在命令面板中找到。';
+  String get navigationIntro =>
+      '把位置拖到你想要的地方；隐藏的位置仍可在命令面板中找到。在电脑上，左侧栏按此顺序显示除隐藏项以外的所有位置。';
 
   @override
   String get navigationScopeLibrary => '此资料库';
@@ -4575,7 +4576,23 @@ final class ChineseStrings extends Strings {
   @override
   String get navigationPhoneBar => '手机栏';
   @override
-  String get navigationPhoneBarHint => '栏中最多放四个位置，其余的在“更多”里。';
+  String get navigationSectionBar => '在栏中';
+  @override
+  String get navigationSectionMore => '在“更多”中';
+  @override
+  String get navigationSectionHidden => '已隐藏';
+  @override
+  String get navigationNothingHidden => '没有隐藏任何位置';
+  @override
+  String get navigationMoveToBar => '移到栏中';
+  @override
+  String get navigationMoveUnderMore => '移到“更多”';
+  @override
+  String get navigationBarFull => '栏中最多放四个位置：请先移出一个';
+  @override
+  String get navigationLastInBar => '栏中始终保留一个位置';
+  @override
+  String navigationNotInBar(String place) => '$place不能放在栏中';
   @override
   String backToPlace(String place) => '返回$place';
   @override

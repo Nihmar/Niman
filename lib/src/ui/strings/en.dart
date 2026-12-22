@@ -5068,8 +5068,9 @@ final class EnglishStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'The order of the navigation and the destinations it shows. A hidden '
-      'one stays in the command palette.';
+      'Drag a place where you want it; a hidden one stays in the command '
+      'palette. On a computer the column on the left shows all but the hidden '
+      'ones, in this order.';
 
   @override
   String get navigationScopeLibrary => 'This library';
@@ -5082,8 +5083,24 @@ final class EnglishStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Phone bar';
   @override
-  String get navigationPhoneBarHint =>
-      'Up to four places stay in the bar, the others are under More.';
+  String get navigationSectionBar => 'In the bar';
+  @override
+  String get navigationSectionMore => 'Under More';
+  @override
+  String get navigationSectionHidden => 'Hidden';
+  @override
+  String get navigationNothingHidden => 'Nothing is hidden';
+  @override
+  String get navigationMoveToBar => 'Move to the bar';
+  @override
+  String get navigationMoveUnderMore => 'Move under More';
+  @override
+  String get navigationBarFull =>
+      'The bar holds four places: take one out first';
+  @override
+  String get navigationLastInBar => 'One place stays in the bar';
+  @override
+  String navigationNotInBar(String place) => '$place cannot stand in the bar';
   @override
   String backToPlace(String place) => 'back to $place';
   @override

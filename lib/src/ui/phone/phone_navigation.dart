@@ -83,8 +83,11 @@ final class PhoneNavigation {
   /// Whether [tab] is a place of the bar.
   bool inBar(ShellTab tab) => plan.bar.any((d) => d.tab == tab);
 
-  /// Whether [tab] is a place under More.
-  bool inMore(ShellTab tab) => plan.more.any((d) => d.tab == tab);
+  /// Whether [tab] is a place that lives under More, which More is marked for
+  /// however it was opened. Search, the quick note and Settings have ways in
+  /// of their own on every place, so they mark More only when opened from it.
+  bool _livesInMore(ShellTab tab) =>
+      plan.more.any((d) => d.tab == tab && barPlaces.contains(d.name));
 
   /// Whether a page is on screen: a place the bar does not hold, with its
   /// back arrow.
@@ -95,7 +98,7 @@ final class PhoneNavigation {
     if (more.value) return (tab: null, more: true);
     final tab = nav.tab;
     if (inBar(tab)) return (tab: tab, more: false);
-    if (inMore(tab) || _originMore) return (tab: null, more: true);
+    if (_livesInMore(tab) || _originMore) return (tab: null, more: true);
     final origin = _originTab;
     return (tab: origin != null && inBar(origin) ? origin : null, more: false);
   }
@@ -103,6 +106,11 @@ final class PhoneNavigation {
   /// Where Back from the open note lands: the place it was opened from, or
   /// the page that opened it, as the bar or More names it.
   ShellDestination get backTo => destinationOf(nav.noteFrom);
+
+  /// Whether Back from the open note lands on More: the quick note, opened
+  /// from there. It is a note rather than a place, so its own close is the
+  /// way back that [leavePage] is for the others.
+  bool get backToMore => _originMore && nav.tab == ShellTab.quickNote;
 
   void _refreshWayBack() => wayBack.value = pageOnScreen ? leavePage : null;
 
@@ -173,6 +181,14 @@ final class PhoneNavigation {
       final start = tabs.startTab;
       tabs.destinationSelected(inBar(start) ? start : plan.bar.first.tab);
     }
+  }
+
+  /// Back from the open note: to where [backTo] and [backToMore] say. A book
+  /// in full screen only leaves full screen, and stays.
+  void closeNote() {
+    final toMore = backToMore;
+    tabs.closeNote();
+    if (toMore && nav.tab != ShellTab.quickNote) openMore();
   }
 
   /// Back from More: the tab it is over comes back.

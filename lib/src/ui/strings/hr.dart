@@ -5206,8 +5206,9 @@ final class CroatianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Redoslijed navigacije i odredišta koja prikazuje. Skriveno odredište '
-      'ostaje u paleti naredbi.';
+      'Povucite mjesto kamo želite; skriveno ostaje u paleti naredbi. Na '
+      'računalu stupac slijeva prikazuje sva osim skrivenih, ovim '
+      'redoslijedom.';
 
   @override
   String get navigationScopeLibrary => 'Ova knjižnica';
@@ -5220,8 +5221,24 @@ final class CroatianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Traka telefona';
   @override
-  String get navigationPhoneBarHint =>
-      'U traci je najviše četiri mjesta, ostala su pod „Više“.';
+  String get navigationSectionBar => 'U traci';
+  @override
+  String get navigationSectionMore => 'Pod „Više“';
+  @override
+  String get navigationSectionHidden => 'Skrivena';
+  @override
+  String get navigationNothingHidden => 'Ništa nije skriveno';
+  @override
+  String get navigationMoveToBar => 'Premjesti u traku';
+  @override
+  String get navigationMoveUnderMore => 'Premjesti pod „Više“';
+  @override
+  String get navigationBarFull =>
+      'U traku stanu četiri mjesta: prvo jedno izvadite';
+  @override
+  String get navigationLastInBar => 'Jedno mjesto uvijek ostaje u traci';
+  @override
+  String navigationNotInBar(String place) => '$place ne može biti u traci';
   @override
   String backToPlace(String place) => 'natrag na $place';
   @override

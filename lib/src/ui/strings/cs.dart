@@ -5138,8 +5138,9 @@ final class CzechStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Pořadí navigace a cíle, které zobrazuje. Skrytý cíl zůstává v paletě '
-      'příkazů.';
+      'Přetáhněte místo tam, kde ho chcete mít; skryté zůstává v paletě '
+      'příkazů. Na počítači sloupec vlevo ukazuje všechna kromě skrytých, v '
+      'tomto pořadí.';
 
   @override
   String get navigationScopeLibrary => 'Tato knihovna';
@@ -5152,8 +5153,24 @@ final class CzechStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Lišta telefonu';
   @override
-  String get navigationPhoneBarHint =>
-      'V liště je nejvýše čtyři místa, ostatní jsou pod „Více“.';
+  String get navigationSectionBar => 'V liště';
+  @override
+  String get navigationSectionMore => 'Pod „Více“';
+  @override
+  String get navigationSectionHidden => 'Skrytá';
+  @override
+  String get navigationNothingHidden => 'Nic není skryté';
+  @override
+  String get navigationMoveToBar => 'Přesunout do lišty';
+  @override
+  String get navigationMoveUnderMore => 'Přesunout pod „Více“';
+  @override
+  String get navigationBarFull =>
+      'Do lišty se vejdou čtyři místa: nejdřív jedno vyjměte';
+  @override
+  String get navigationLastInBar => 'Jedno místo v liště vždy zůstává';
+  @override
+  String navigationNotInBar(String place) => '$place nemůže být v liště';
   @override
   String backToPlace(String place) => 'zpět na $place';
   @override

@@ -5152,8 +5152,9 @@ final class BulgarianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Редът на навигацията и местата, които показва. Скритото място остава в '
-      'палитрата с команди.';
+      'Плъзнете място там, където го искате; скритото остава в палитрата с '
+      'команди. На компютър колоната вляво показва всички без скритите, в '
+      'този ред.';
 
   @override
   String get navigationScopeLibrary => 'Тази библиотека';
@@ -5166,8 +5167,24 @@ final class BulgarianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Лента на телефона';
   @override
-  String get navigationPhoneBarHint =>
-      'В лентата има до четири места, останалите са в „Още“.';
+  String get navigationSectionBar => 'В лентата';
+  @override
+  String get navigationSectionMore => 'В „Още“';
+  @override
+  String get navigationSectionHidden => 'Скрити';
+  @override
+  String get navigationNothingHidden => 'Нищо не е скрито';
+  @override
+  String get navigationMoveToBar => 'Преместване в лентата';
+  @override
+  String get navigationMoveUnderMore => 'Преместване в „Още“';
+  @override
+  String get navigationBarFull =>
+      'В лентата се събират четири места: първо извадете едно';
+  @override
+  String get navigationLastInBar => 'Едно място винаги остава в лентата';
+  @override
+  String navigationNotInBar(String place) => '$place не може да бъде в лентата';
   @override
   String backToPlace(String place) => 'назад към $place';
   @override

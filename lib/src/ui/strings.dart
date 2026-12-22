@@ -2547,7 +2547,16 @@ final class AppStrings {
   static String get navigationScopeDevice => _s.navigationScopeDevice;
   static String get tabMore => _s.tabMore;
   static String get navigationPhoneBar => _s.navigationPhoneBar;
-  static String get navigationPhoneBarHint => _s.navigationPhoneBarHint;
+  static String get navigationSectionBar => _s.navigationSectionBar;
+  static String get navigationSectionMore => _s.navigationSectionMore;
+  static String get navigationSectionHidden => _s.navigationSectionHidden;
+  static String get navigationNothingHidden => _s.navigationNothingHidden;
+  static String get navigationMoveToBar => _s.navigationMoveToBar;
+  static String get navigationMoveUnderMore => _s.navigationMoveUnderMore;
+  static String get navigationBarFull => _s.navigationBarFull;
+  static String get navigationLastInBar => _s.navigationLastInBar;
+  static String navigationNotInBar(String place) =>
+      _s.navigationNotInBar(place);
   static String backToPlace(String place) => _s.backToPlace(place);
   static String get morePlaces => _s.morePlaces;
   static String get moreImportConvert => _s.moreImportConvert;

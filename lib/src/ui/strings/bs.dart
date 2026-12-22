@@ -5191,8 +5191,9 @@ final class BosnianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Redoslijed navigacije i odredišta koja prikazuje. Skriveno odredište '
-      'ostaje u paleti komandi.';
+      'Prevucite mjesto gdje želite; skriveno ostaje u paleti komandi. Na '
+      'računaru kolona slijeva prikazuje sva osim skrivenih, ovim '
+      'redoslijedom.';
 
   @override
   String get navigationScopeLibrary => 'Ova biblioteka';
@@ -5205,8 +5206,24 @@ final class BosnianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Traka telefona';
   @override
-  String get navigationPhoneBarHint =>
-      'U traci je najviše četiri mjesta, ostala su pod „Više“.';
+  String get navigationSectionBar => 'U traci';
+  @override
+  String get navigationSectionMore => 'Pod „Više“';
+  @override
+  String get navigationSectionHidden => 'Skrivena';
+  @override
+  String get navigationNothingHidden => 'Ništa nije skriveno';
+  @override
+  String get navigationMoveToBar => 'Premjesti u traku';
+  @override
+  String get navigationMoveUnderMore => 'Premjesti pod „Više“';
+  @override
+  String get navigationBarFull =>
+      'U traku stanu četiri mjesta: prvo jedno izvadite';
+  @override
+  String get navigationLastInBar => 'Jedno mjesto uvijek ostaje u traci';
+  @override
+  String navigationNotInBar(String place) => '$place ne može biti u traci';
   @override
   String backToPlace(String place) => 'nazad na $place';
   @override

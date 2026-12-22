@@ -5057,8 +5057,9 @@ final class HindiStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'नेविगेशन का क्रम और वह जो गंतव्य दिखाता है। छिपा हुआ गंतव्य कमांड '
-      'पैलेट में बना रहता है।';
+      'किसी जगह को जहाँ चाहें वहाँ खींचें; छिपी हुई जगह कमांड पैलेट में बनी '
+      'रहती है। कंप्यूटर पर बाईं ओर का कॉलम छिपी हुई जगहों को छोड़कर सभी को '
+      'इसी क्रम में दिखाता है।';
 
   @override
   String get navigationScopeLibrary => 'यह लाइब्रेरी';
@@ -5071,8 +5072,23 @@ final class HindiStrings extends Strings {
   @override
   String get navigationPhoneBar => 'फ़ोन बार';
   @override
-  String get navigationPhoneBarHint =>
-      'बार में चार तक जगहें रहती हैं, बाकी ‘और’ में हैं।';
+  String get navigationSectionBar => 'बार में';
+  @override
+  String get navigationSectionMore => '‘और’ में';
+  @override
+  String get navigationSectionHidden => 'छिपी हुई';
+  @override
+  String get navigationNothingHidden => 'कुछ भी छिपा नहीं है';
+  @override
+  String get navigationMoveToBar => 'बार में ले जाएँ';
+  @override
+  String get navigationMoveUnderMore => '‘और’ में ले जाएँ';
+  @override
+  String get navigationBarFull => 'बार में चार जगहें आती हैं: पहले एक हटाएँ';
+  @override
+  String get navigationLastInBar => 'एक जगह हमेशा बार में रहती है';
+  @override
+  String navigationNotInBar(String place) => '$place बार में नहीं रह सकता';
   @override
   String backToPlace(String place) => '$place पर वापस';
   @override

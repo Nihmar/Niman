@@ -1162,6 +1162,15 @@ void main() {
       final saved = await controller.navigation;
       expect(saved.library?.hidden, contains('shelf'));
       expect(saved.device, isNull);
+
+      // One of the phone's bar goes to Hidden there too, and no other place
+      // takes its room.
+      await menu(tester, 'todo');
+      await tester.tap(find.byKey(const Key('rail-menu-hide')));
+      await settle(tester);
+      final layout = (await controller.navigation).library!;
+      expect(layout.bar, ['home', 'files', 'journal']);
+      expect(layout.hidden, containsAll(['shelf', 'todo']));
     }, variant: desktopDensity);
 
     testWidgets("writes this device's layout when it has one", (tester) async {

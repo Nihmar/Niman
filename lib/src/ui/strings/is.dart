@@ -5134,8 +5134,9 @@ final class IcelandicStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Röð leiðsagnarinnar og áfangastaðirnir sem hún sýnir. Falinn '
-      'áfangastaður er áfram í skipanaspjaldinu.';
+      'Dragðu stað þangað sem þú vilt hafa hann; falinn staður er áfram í '
+      'skipanaspjaldinu. Í tölvu sýnir dálkurinn til vinstri alla nema þá '
+      'földu, í þessari röð.';
 
   @override
   String get navigationScopeLibrary => 'Þetta safn';
@@ -5148,8 +5149,25 @@ final class IcelandicStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Stika á símanum';
   @override
-  String get navigationPhoneBarHint =>
-      'Allt að fjórir staðir eru í stikunni, hinir eru undir Meira.';
+  String get navigationSectionBar => 'Í stikunni';
+  @override
+  String get navigationSectionMore => 'Undir Meira';
+  @override
+  String get navigationSectionHidden => 'Faldir';
+  @override
+  String get navigationNothingHidden => 'Ekkert er falið';
+  @override
+  String get navigationMoveToBar => 'Færa í stikuna';
+  @override
+  String get navigationMoveUnderMore => 'Færa undir Meira';
+  @override
+  String get navigationBarFull =>
+      'Stikan rúmar fjóra staði: taktu einn út fyrst';
+  @override
+  String get navigationLastInBar => 'Einn staður er alltaf í stikunni';
+  @override
+  String navigationNotInBar(String place) =>
+      '$place getur ekki verið í stikunni';
   @override
   String backToPlace(String place) => 'aftur í $place';
   @override

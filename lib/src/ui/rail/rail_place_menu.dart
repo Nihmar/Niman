@@ -23,7 +23,8 @@ enum RailPlaceChoice {
   hide,
 }
 
-/// Which rows a place's menu holds, and which of them can be used now.
+/// Which rows a place's menu holds, and which of them can be used now:
+/// `hideRefused` is why the place cannot be hidden, null when it can.
 ///
 /// A row that cannot be used stays where it is, disabled: the others do not
 /// move under a pointer already on them.
@@ -31,7 +32,7 @@ typedef RailPlaceOffer = ({
   bool beside,
   bool canBeside,
   bool hide,
-  bool canHide,
+  String? hideRefused,
 });
 
 /// Shows the menu of [destination] at its rail item, and answers the row
@@ -83,8 +84,12 @@ Future<RailPlaceChoice?> showRailPlaceMenu(
           item,
           key: const Key('rail-menu-hide'),
           value: RailPlaceChoice.hide,
-          enabled: offer.canHide,
-          child: MenuRow(icon: Icons.close, label: AppStrings.railHidePlace),
+          enabled: offer.hideRefused == null,
+          child: MenuRow(
+            icon: Icons.close,
+            label: AppStrings.railHidePlace,
+            subtitle: offer.hideRefused,
+          ),
         ),
     ],
   );

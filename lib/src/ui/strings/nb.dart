@@ -5112,8 +5112,9 @@ final class NorwegianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Rekkefølgen i navigasjonen og målene den viser. Et skjult mål finnes '
-      'fortsatt i kommandopaletten.';
+      'Dra et sted dit du vil ha det; et skjult sted finnes fortsatt i '
+      'kommandopaletten. På en datamaskin viser kolonnen til venstre alle '
+      'unntatt de skjulte, i denne rekkefølgen.';
 
   @override
   String get navigationScopeLibrary => 'Dette biblioteket';
@@ -5126,8 +5127,24 @@ final class NorwegianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Telefonlinjen';
   @override
-  String get navigationPhoneBarHint =>
-      'Opptil fire steder blir værende i linjen, resten ligger under Mer.';
+  String get navigationSectionBar => 'I linjen';
+  @override
+  String get navigationSectionMore => 'Under Mer';
+  @override
+  String get navigationSectionHidden => 'Skjult';
+  @override
+  String get navigationNothingHidden => 'Ingenting er skjult';
+  @override
+  String get navigationMoveToBar => 'Flytt til linjen';
+  @override
+  String get navigationMoveUnderMore => 'Flytt under Mer';
+  @override
+  String get navigationBarFull =>
+      'Linjen har plass til fire steder: ta ut ett først';
+  @override
+  String get navigationLastInBar => 'Ett sted blir alltid værende i linjen';
+  @override
+  String navigationNotInBar(String place) => '$place kan ikke stå i linjen';
   @override
   String backToPlace(String place) => 'tilbake til $place';
   @override

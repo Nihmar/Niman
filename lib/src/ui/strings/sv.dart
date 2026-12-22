@@ -5151,8 +5151,9 @@ final class SwedishStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Navigeringens ordning och de mål den visar. Ett dolt mål finns kvar i '
-      'kommandopaletten.';
+      'Dra en plats dit du vill ha den; en dold finns kvar i '
+      'kommandopaletten. På en dator visar kolumnen till vänster alla utom de '
+      'dolda, i den här ordningen.';
 
   @override
   String get navigationScopeLibrary => 'Det här biblioteket';
@@ -5165,8 +5166,24 @@ final class SwedishStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Telefonens fält';
   @override
-  String get navigationPhoneBarHint =>
-      'Upp till fyra platser ligger i fältet, resten finns under Mer.';
+  String get navigationSectionBar => 'I fältet';
+  @override
+  String get navigationSectionMore => 'Under Mer';
+  @override
+  String get navigationSectionHidden => 'Dolda';
+  @override
+  String get navigationNothingHidden => 'Inget är dolt';
+  @override
+  String get navigationMoveToBar => 'Flytta till fältet';
+  @override
+  String get navigationMoveUnderMore => 'Flytta under Mer';
+  @override
+  String get navigationBarFull =>
+      'Fältet rymmer fyra platser: ta bort en först';
+  @override
+  String get navigationLastInBar => 'En plats finns alltid kvar i fältet';
+  @override
+  String navigationNotInBar(String place) => '$place kan inte ligga i fältet';
   @override
   String backToPlace(String place) => 'tillbaka till $place';
   @override

@@ -5092,8 +5092,8 @@ final class LatvianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Navigācijas secība un galamērķi, ko tā rāda. Paslēpts galamērķis '
-      'paliek komandu paletē.';
+      'Velc vietu tur, kur to vēlies; paslēpta vieta paliek komandu paletē. '
+      'Datorā kolonna pa kreisi rāda visas, izņemot paslēptās, šādā secībā.';
 
   @override
   String get navigationScopeLibrary => 'Šī bibliotēka';
@@ -5106,8 +5106,24 @@ final class LatvianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Tālruņa josla';
   @override
-  String get navigationPhoneBarHint =>
-      'Joslā ir līdz četrām vietām, pārējās ir sadaļā „Vairāk“.';
+  String get navigationSectionBar => 'Joslā';
+  @override
+  String get navigationSectionMore => 'Sadaļā „Vairāk“';
+  @override
+  String get navigationSectionHidden => 'Paslēptās';
+  @override
+  String get navigationNothingHidden => 'Nekas nav paslēpts';
+  @override
+  String get navigationMoveToBar => 'Pārvietot uz joslu';
+  @override
+  String get navigationMoveUnderMore => 'Pārvietot uz „Vairāk“';
+  @override
+  String get navigationBarFull =>
+      'Joslā ietilpst četras vietas: vispirms izņem vienu';
+  @override
+  String get navigationLastInBar => 'Viena vieta vienmēr paliek joslā';
+  @override
+  String navigationNotInBar(String place) => '$place nevar atrasties joslā';
   @override
   String backToPlace(String place) => 'atpakaļ uz $place';
   @override

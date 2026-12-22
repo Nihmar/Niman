@@ -5212,8 +5212,9 @@ final class CatalanStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      "L'ordre de la navegació i les destinacions que mostra. Una d'amagada "
-      "continua a la paleta d'ordres.";
+      'Arrossega un lloc on el vulguis; un d’amagat continua a la paleta '
+      'd’ordres. En un ordinador, la columna de l’esquerra els mostra tots '
+      'menys els amagats, en aquest ordre.';
 
   @override
   String get navigationScopeLibrary => 'Aquesta biblioteca';
@@ -5226,8 +5227,24 @@ final class CatalanStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Barra del telèfon';
   @override
-  String get navigationPhoneBarHint =>
-      'A la barra hi caben fins a quatre llocs; la resta són a «Més».';
+  String get navigationSectionBar => 'A la barra';
+  @override
+  String get navigationSectionMore => 'A «Més»';
+  @override
+  String get navigationSectionHidden => 'Amagats';
+  @override
+  String get navigationNothingHidden => 'No hi ha res amagat';
+  @override
+  String get navigationMoveToBar => 'Mou a la barra';
+  @override
+  String get navigationMoveUnderMore => 'Mou a «Més»';
+  @override
+  String get navigationBarFull =>
+      'A la barra hi caben quatre llocs: treu-ne un primer';
+  @override
+  String get navigationLastInBar => 'Un lloc es queda sempre a la barra';
+  @override
+  String navigationNotInBar(String place) => '$place no pot estar a la barra';
   @override
   String backToPlace(String place) => 'torna a $place';
   @override

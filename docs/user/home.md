@@ -10,8 +10,9 @@ Home is one of the [Features](features.md): switched off there, the library has 
 
 Home is one of the destinations of the navigation: in the phone's bottom
 bar, and in the desktop's rail (`Ctrl/⌘+1`, or *Go to: Home* in the
-command palette). Move or hide it in **Settings → Navigation**, like any
-other destination (see [settings](settings.md#navigation)). A library
+command palette). **Settings → Navigation** says where it is — in the bar,
+under **More** or hidden — and is where to move it, like any other destination
+(see [settings](settings.md#navigation)). A library
 still opens where it always did.
 
 On a wide window the tiles sit on a grid of four columns, each tile one

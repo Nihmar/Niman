@@ -5193,8 +5193,9 @@ final class LithuanianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Naršymo tvarka ir rodomos paskirties vietos. Paslėpta lieka komandų '
-      'paletėje.';
+      'Nutempkite vietą ten, kur norite; paslėpta lieka komandų paletėje. '
+      'Kompiuteryje kairysis stulpelis rodo visas, išskyrus paslėptas, šia '
+      'tvarka.';
 
   @override
   String get navigationScopeLibrary => 'Ši biblioteka';
@@ -5207,8 +5208,24 @@ final class LithuanianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Telefono juosta';
   @override
-  String get navigationPhoneBarHint =>
-      'Juostoje telpa iki keturių vietų, kitos yra skiltyje „Daugiau“.';
+  String get navigationSectionBar => 'Juostoje';
+  @override
+  String get navigationSectionMore => 'Skiltyje „Daugiau“';
+  @override
+  String get navigationSectionHidden => 'Paslėptos';
+  @override
+  String get navigationNothingHidden => 'Nieko nepaslėpta';
+  @override
+  String get navigationMoveToBar => 'Perkelti į juostą';
+  @override
+  String get navigationMoveUnderMore => 'Perkelti į „Daugiau“';
+  @override
+  String get navigationBarFull =>
+      'Juostoje telpa keturios vietos: pirmiausia vieną išimkite';
+  @override
+  String get navigationLastInBar => 'Viena vieta visada lieka juostoje';
+  @override
+  String navigationNotInBar(String place) => '$place negali būti juostoje';
   @override
   String backToPlace(String place) => 'atgal į $place';
   @override

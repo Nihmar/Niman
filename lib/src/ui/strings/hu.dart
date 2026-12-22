@@ -5128,8 +5128,9 @@ final class HungarianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'A navigáció sorrendje és a megjelenített célok. Egy elrejtett cél a '
-      'parancspalettán marad.';
+      'Húzz egy helyet oda, ahol látni szeretnéd; az elrejtett a '
+      'parancspalettán marad. Számítógépen a bal oldali oszlop az elrejtettek '
+      'kivételével mindet mutatja, ebben a sorrendben.';
 
   @override
   String get navigationScopeLibrary => 'Ez a könyvtár';
@@ -5142,8 +5143,24 @@ final class HungarianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Telefon sávja';
   @override
-  String get navigationPhoneBarHint =>
-      'A sávban legfeljebb négy hely marad, a többi a Továbbiak alatt van.';
+  String get navigationSectionBar => 'A sávban';
+  @override
+  String get navigationSectionMore => 'A Továbbiak alatt';
+  @override
+  String get navigationSectionHidden => 'Elrejtett';
+  @override
+  String get navigationNothingHidden => 'Semmi sincs elrejtve';
+  @override
+  String get navigationMoveToBar => 'Áthelyezés a sávba';
+  @override
+  String get navigationMoveUnderMore => 'Áthelyezés a Továbbiak alá';
+  @override
+  String get navigationBarFull =>
+      'A sávban négy hely fér el: előbb vegyél ki egyet';
+  @override
+  String get navigationLastInBar => 'Egy hely mindig a sávban marad';
+  @override
+  String navigationNotInBar(String place) => '$place nem lehet a sávban';
   @override
   String backToPlace(String place) => 'vissza: $place';
   @override
