@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_config.dart';
 import 'package:niman/src/core/settings/library_features.dart';
@@ -12,6 +13,7 @@ import 'package:niman/src/dictionary/dictionary_providers.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/ui/keyboard_shortcuts.dart';
 import 'package:niman/src/ui/settings.dart';
+import 'package:niman/src/ui/settings_area_rows.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/settings_search.dart';
@@ -389,6 +391,104 @@ void main() {
     await tester.tap(row);
     await tester.pumpAndSettle();
     expect(find.byType(KeyboardShortcutsScreen), findsOneWidget);
+  });
+
+  // The sentence saying why the shortcuts cannot be opened sat where the
+  // chevron is and took the row: 892 px tall in German at 360 wide, and an
+  // assertion of the framework at larger text.
+  group('an area that cannot be opened', () {
+    tearDown(() => AppLanguages.choice = AppLanguage.system);
+
+    SettingsArea shortcuts() => settingsAreas(
+      controller: controller,
+      spellCheck: null,
+      transcription: null,
+      keyboardAttached: false,
+    ).firstWhere((area) => area.id == SettingsAreaId.shortcuts);
+
+    Future<void> pumpRow(
+      WidgetTester tester,
+      Widget row, {
+      required double width,
+      required double textScale,
+    }) async {
+      tester.view.physicalSize = Size(width, 1200);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(textScale)),
+            child: child!,
+          ),
+          home: Scaffold(body: ListView(children: [row])),
+        ),
+      );
+    }
+
+    for (final width in [320.0, 360.0]) {
+      for (final textScale in [1.0, 1.6, 2.0]) {
+        testWidgets('says why under its title, in every language '
+            '($width wide, text at $textScale)', (tester) async {
+          for (final language in AppLanguages.supported) {
+            AppLanguages.choice = language;
+            var opened = false;
+            final area = shortcuts();
+            await pumpRow(
+              tester,
+              SettingsAreaRow.of(area, onTap: () => opened = true),
+              width: width,
+              textScale: textScale,
+            );
+            expect(tester.takeException(), isNull, reason: language.id);
+            final title = tester.getRect(find.text(area.title));
+            final note = tester.getRect(find.text(area.disabledNote!));
+            expect(title.width, greaterThan(width / 2), reason: language.id);
+            expect(
+              note.top,
+              greaterThanOrEqualTo(title.bottom),
+              reason: language.id,
+            );
+            // The chevron keeps its place, disabled.
+            expect(find.byIcon(Icons.chevron_right), findsOne);
+            await tester.tap(find.byType(ListTile), warnIfMissed: false);
+            expect(opened, isFalse, reason: language.id);
+          }
+        });
+      }
+    }
+
+    for (final textScale in [1.0, 2.0]) {
+      testWidgets('says why under its name in the left column too '
+          '(text at $textScale)', (tester) async {
+        for (final language in AppLanguages.supported) {
+          AppLanguages.choice = language;
+          final area = shortcuts();
+          await pumpRow(
+            tester,
+            SettingsNavItem(area: area, selected: false, onTap: () {}),
+            width: 280,
+            textScale: textScale,
+          );
+          expect(tester.takeException(), isNull, reason: language.id);
+          final title = tester.getRect(find.text(area.title));
+          final note = tester.getRect(find.text(area.disabledNote!));
+          expect(
+            note.top,
+            greaterThanOrEqualTo(title.bottom),
+            reason: language.id,
+          );
+          expect(
+            note.bottom,
+            lessThanOrEqualTo(
+              tester.getRect(find.byType(SettingsNavItem)).bottom,
+            ),
+            reason: language.id,
+          );
+        }
+      });
+    }
   });
 
   testWidgets('a disabled row cannot be tapped', (tester) async {

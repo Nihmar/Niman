@@ -40,7 +40,8 @@ the area names, and takes you to the row it found.
   stay, one click from the next. The window is at most 960 × 680 and
   shrinks with a small window.
 - **Phones**, upright or turned: the list of areas, each opening a screen
-  of its own.
+  of its own. **Keyboard shortcuts** opens once a physical keyboard has
+  been seen; until then its row is greyed and says so under its name.
 
 Every setting reads the same on both: its name, a line saying what it
 does, and the control under that. A switch flips in place; anything with

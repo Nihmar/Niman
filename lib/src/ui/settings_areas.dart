@@ -165,7 +165,7 @@ final class SettingsArea {
   /// keyboard to press.
   final bool enabled;
 
-  /// Why it cannot, shown in place of the way in.
+  /// Why it cannot, shown under its name.
   final String? disabledNote;
 
   /// Builds its screen, with the highlight as the row the search landed on.
