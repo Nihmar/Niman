@@ -3658,8 +3658,6 @@ final class FinnishStrings extends Strings {
   @override
   String get settingsSectionSync => 'Synkronointi';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Ei määritetty tälle kirjastolle';
   @override
   String get syncNeverSynced => 'Ei koskaan synkronoitu';

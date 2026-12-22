@@ -3686,8 +3686,6 @@ final class SerbianStrings extends Strings {
   @override
   String get settingsSectionSync => 'Синхронизација';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Није подешена за ову библиотеку';
   @override
   String get syncNeverSynced => 'Још није синхронизована';

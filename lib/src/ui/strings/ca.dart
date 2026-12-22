@@ -3695,8 +3695,6 @@ final class CatalanStrings extends Strings {
   @override
   String get settingsSectionSync => 'Sincronització';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Sense configurar per a aquesta biblioteca';
   @override
   String get syncNeverSynced => 'Mai sincronitzada';

@@ -3695,8 +3695,6 @@ final class CroatianStrings extends Strings {
   @override
   String get settingsSectionSync => 'Sinkronizacija';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Nije postavljeno za ovu biblioteku';
   @override
   String get syncNeverSynced => 'Nikad sinkronizirano';

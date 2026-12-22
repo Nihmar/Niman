@@ -3664,8 +3664,6 @@ final class BulgarianStrings extends Strings {
   @override
   String get settingsSectionSync => 'Синхронизация';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Не е настроена за тази библиотека';
   @override
   String get syncNeverSynced => 'Никога не е синхронизирана';

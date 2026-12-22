@@ -3658,8 +3658,6 @@ final class GalicianStrings extends Strings {
   @override
   String get settingsSectionSync => 'Sincronización';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Non configurada para esta biblioteca';
   @override
   String get syncNeverSynced => 'Nunca sincronizada';

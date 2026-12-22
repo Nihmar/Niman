@@ -811,7 +811,7 @@ count, the session's last `SyncReport`), notifies on every change, and
 streams the local paths a run or a resolution changed, so the shell
 re-reads the open note.
 
-- **Settings → Sync → WebDAV** (`SyncSettingsScreen`): unconfigured or
+- **Settings → Sync** (`SyncSettingsScreen`): unconfigured or
   editing, a form (one URL field, user, password) whose **Save** is
   enabled only for the exact fields a successful **Test connection**
   measured; a password left empty while editing keeps the stored one.

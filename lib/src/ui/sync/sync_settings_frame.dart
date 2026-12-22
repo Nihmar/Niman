@@ -47,7 +47,7 @@ final class SyncSettingsFrame extends StatelessWidget {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(AppStrings.syncWebDavTitle),
+            Text(AppStrings.settingsSectionSync),
             Text(
               AppStrings.syncScreenSubtitle(libraryName),
               style: theme.textTheme.bodySmall?.copyWith(

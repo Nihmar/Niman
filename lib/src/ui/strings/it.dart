@@ -3685,8 +3685,6 @@ final class ItalianStrings extends Strings {
   @override
   String get settingsSectionSync => 'Sincronizzazione';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Non configurata per questa libreria';
   @override
   String get syncNeverSynced => 'Mai sincronizzata';

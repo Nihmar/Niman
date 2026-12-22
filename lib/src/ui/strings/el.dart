@@ -3766,8 +3766,6 @@ final class GreekStrings extends Strings {
   @override
   String get settingsSectionSync => 'Συγχρονισμός';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Δεν έχει ρυθμιστεί για αυτή τη βιβλιοθήκη';
   @override
   String get syncNeverSynced => 'Δεν έχει συγχρονιστεί ποτέ';

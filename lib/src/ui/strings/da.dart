@@ -3614,8 +3614,6 @@ final class DanishStrings extends Strings {
   @override
   String get settingsSectionSync => 'Synkronisering';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Ikke sat op for dette bibliotek';
   @override
   String get syncNeverSynced => 'Aldrig synkroniseret';

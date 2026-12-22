@@ -3599,8 +3599,6 @@ final class EnglishStrings extends Strings {
   @override
   String get settingsSectionSync => 'Sync';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Not set up for this library';
   @override
   String get syncNeverSynced => 'Never synced';

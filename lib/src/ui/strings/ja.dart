@@ -3342,8 +3342,6 @@ final class JapaneseStrings extends Strings {
   @override
   String get settingsSectionSync => '同期';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'このライブラリでは未設定';
   @override
   String get syncNeverSynced => 'まだ同期していません';

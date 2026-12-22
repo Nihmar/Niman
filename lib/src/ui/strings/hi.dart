@@ -3583,8 +3583,6 @@ final class HindiStrings extends Strings {
   @override
   String get settingsSectionSync => 'सिंक';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'इस लाइब्रेरी के लिए सेट नहीं है';
   @override
   String get syncNeverSynced => 'कभी सिंक नहीं हुआ';

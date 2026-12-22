@@ -3668,8 +3668,6 @@ final class MacedonianStrings extends Strings {
   @override
   String get settingsSectionSync => 'Синхронизација';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Не е поставена за оваа библиотека';
   @override
   String get syncNeverSynced => 'Никогаш не е синхронизирана';

@@ -3642,8 +3642,6 @@ final class CzechStrings extends Strings {
   @override
   String get settingsSectionSync => 'Synchronizace';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Pro tuto knihovnu není nastaveno';
   @override
   String get syncNeverSynced => 'Dosud nesynchronizováno';

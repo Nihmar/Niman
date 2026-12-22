@@ -3621,8 +3621,6 @@ final class NorwegianStrings extends Strings {
   @override
   String get settingsSectionSync => 'Synkronisering';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Ikke satt opp for dette biblioteket';
   @override
   String get syncNeverSynced => 'Aldri synkronisert';

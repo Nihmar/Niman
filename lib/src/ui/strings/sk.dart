@@ -3655,8 +3655,6 @@ final class SlovakStrings extends Strings {
   @override
   String get settingsSectionSync => 'Synchronizácia';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Pre túto knižnicu nie je nastavená';
   @override
   String get syncNeverSynced => 'Ešte nesynchronizovaná';

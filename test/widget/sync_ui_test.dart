@@ -171,6 +171,8 @@ void main() {
       tester,
     ) async {
       await pumpScreen(tester);
+      // The page is the area's, whichever the destination.
+      expect(find.widgetWithText(AppBar, 'Sync'), findsOneWidget);
       expect(find.byKey(const Key('sync-url')), findsOneWidget);
 
       await tester.tap(find.text('Local folder'));

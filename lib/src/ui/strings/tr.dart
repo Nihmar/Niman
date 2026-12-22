@@ -3575,8 +3575,6 @@ final class TurkishStrings extends Strings {
   @override
   String get settingsSectionSync => 'Eşitleme';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Bu kütüphane için ayarlanmadı';
   @override
   String get syncNeverSynced => 'Hiç eşitlenmedi';

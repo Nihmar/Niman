@@ -3719,8 +3719,6 @@ final class RomanianStrings extends Strings {
   @override
   String get settingsSectionSync => 'Sincronizare';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Neconfigurată pentru această bibliotecă';
   @override
   String get syncNeverSynced => 'Nesincronizată niciodată';

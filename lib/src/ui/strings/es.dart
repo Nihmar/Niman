@@ -3684,8 +3684,6 @@ final class SpanishStrings extends Strings {
   @override
   String get settingsSectionSync => 'Sincronización';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Sin configurar en esta biblioteca';
   @override
   String get syncNeverSynced => 'Nunca sincronizada';

@@ -3660,8 +3660,6 @@ final class SwedishStrings extends Strings {
   @override
   String get settingsSectionSync => 'Synkronisering';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Inte konfigurerad för det här biblioteket';
   @override
   String get syncNeverSynced => 'Aldrig synkat';

@@ -3265,8 +3265,6 @@ final class ChineseStrings extends Strings {
   @override
   String get settingsSectionSync => '同步';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => '此文库尚未设置同步';
   @override
   String get syncNeverSynced => '从未同步';

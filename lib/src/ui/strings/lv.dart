@@ -3609,8 +3609,6 @@ final class LatvianStrings extends Strings {
   @override
   String get settingsSectionSync => 'Sinhronizācija';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Šai bibliotēkai nav iestatīta';
   @override
   String get syncNeverSynced => 'Vēl nav sinhronizēta';

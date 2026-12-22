@@ -3662,8 +3662,6 @@ final class AlbanianStrings extends Strings {
   @override
   String get settingsSectionSync => 'Sinkronizimi';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Nuk është konfiguruar për këtë bibliotekë';
   @override
   String get syncNeverSynced => 'Ende e pasinkronizuar';

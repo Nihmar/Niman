@@ -3597,8 +3597,6 @@ final class EstonianStrings extends Strings {
   @override
   String get settingsSectionSync => 'Sünkroonimine';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Selle kogu jaoks pole seadistatud';
   @override
   String get syncNeverSynced => 'Pole kunagi sünkroonitud';

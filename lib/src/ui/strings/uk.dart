@@ -3695,8 +3695,6 @@ final class UkrainianStrings extends Strings {
   @override
   String get settingsSectionSync => 'Синхронізація';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Не налаштовано для цієї бібліотеки';
   @override
   String get syncNeverSynced => 'Ще не синхронізовано';

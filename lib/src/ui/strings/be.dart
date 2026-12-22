@@ -3691,8 +3691,6 @@ final class BelarusianStrings extends Strings {
   @override
   String get settingsSectionSync => 'Сінхранізацыя';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Не наладжана для гэтай бібліятэкі';
   @override
   String get syncNeverSynced => 'Яшчэ не сінхранізавалася';

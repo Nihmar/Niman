@@ -3697,8 +3697,6 @@ final class DutchStrings extends Strings {
   @override
   String get settingsSectionSync => 'Synchronisatie';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Niet ingesteld voor deze bibliotheek';
   @override
   String get syncNeverSynced => 'Nog nooit gesynchroniseerd';

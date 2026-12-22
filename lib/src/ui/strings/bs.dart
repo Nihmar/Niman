@@ -3686,8 +3686,6 @@ final class BosnianStrings extends Strings {
   @override
   String get settingsSectionSync => 'Sinhronizacija';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Nije podešeno za ovu biblioteku';
   @override
   String get syncNeverSynced => 'Nikad sinhronizovano';

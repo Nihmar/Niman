@@ -2132,7 +2132,6 @@ final class AppStrings {
   }
 
   static String get settingsSectionSync => _s.settingsSectionSync;
-  static String get syncWebDavTitle => _s.syncWebDavTitle;
   static String get syncNotConfigured => _s.syncNotConfigured;
   static String get syncNeverSynced => _s.syncNeverSynced;
   static String syncLastSynced(String when) => _s.syncLastSynced(when);

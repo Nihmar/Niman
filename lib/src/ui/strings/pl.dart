@@ -3725,8 +3725,6 @@ final class PolishStrings extends Strings {
   @override
   String get settingsSectionSync => 'Synchronizacja';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Nieskonfigurowana dla tej biblioteki';
   @override
   String get syncNeverSynced => 'Jeszcze nie zsynchronizowano';

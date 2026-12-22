@@ -3648,8 +3648,6 @@ final class IcelandicStrings extends Strings {
   @override
   String get settingsSectionSync => 'Samstilling';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Ekki sett upp fyrir þetta bókasafn';
   @override
   String get syncNeverSynced => 'Aldrei samstillt';

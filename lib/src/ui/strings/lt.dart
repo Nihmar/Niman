@@ -3669,8 +3669,6 @@ final class LithuanianStrings extends Strings {
   @override
   String get settingsSectionSync => 'Sinchronizavimas';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Šiai bibliotekai nenustatyta';
   @override
   String get syncNeverSynced => 'Dar nesinchronizuota';

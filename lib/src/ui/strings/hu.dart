@@ -3640,8 +3640,6 @@ final class HungarianStrings extends Strings {
   @override
   String get settingsSectionSync => 'Szinkronizálás';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Ehhez a könyvtárhoz nincs beállítva';
   @override
   String get syncNeverSynced => 'Még sosem szinkronizált';

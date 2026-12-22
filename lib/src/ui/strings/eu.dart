@@ -3669,8 +3669,6 @@ final class BasqueStrings extends Strings {
   @override
   String get settingsSectionSync => 'Sinkronizazioa';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Ez dago konfiguratuta biblioteka honetarako';
   @override
   String get syncNeverSynced => 'Inoiz ez da sinkronizatu';

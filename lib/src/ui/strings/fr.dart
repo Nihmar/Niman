@@ -3758,8 +3758,6 @@ final class FrenchStrings extends Strings {
   @override
   String get settingsSectionSync => 'Synchronisation';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Non configurée pour cette bibliothèque';
   @override
   String get syncNeverSynced => 'Jamais synchronisée';

@@ -3658,8 +3658,6 @@ final class PortugueseStrings extends Strings {
   @override
   String get settingsSectionSync => 'Sincronização';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Não configurada para esta biblioteca';
   @override
   String get syncNeverSynced => 'Nunca sincronizada';

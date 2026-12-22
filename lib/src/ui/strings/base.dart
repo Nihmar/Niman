@@ -2033,7 +2033,6 @@ abstract base class Strings {
   /// The decimal separator of the language's numbers (`1.5` / `1,5`).
   String get decimalSeparator;
   String get settingsSectionSync;
-  String get syncWebDavTitle;
   String get syncNotConfigured;
   String get syncNeverSynced;
   String syncLastSynced(String when);

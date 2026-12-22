@@ -3728,8 +3728,6 @@ final class GermanStrings extends Strings {
   @override
   String get settingsSectionSync => 'Synchronisierung';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Für diese Bibliothek nicht eingerichtet';
   @override
   String get syncNeverSynced => 'Noch nie synchronisiert';

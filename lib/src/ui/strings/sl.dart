@@ -3642,8 +3642,6 @@ final class SlovenianStrings extends Strings {
   @override
   String get settingsSectionSync => 'Sinhronizacija';
   @override
-  String get syncWebDavTitle => 'WebDAV';
-  @override
   String get syncNotConfigured => 'Za to knjižnico ni nastavljena';
   @override
   String get syncNeverSynced => 'Še ni sinhronizirana';
