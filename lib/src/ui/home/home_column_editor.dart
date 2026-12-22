@@ -148,10 +148,14 @@ final class _HomeColumnEditorState extends State<HomeColumnEditor> {
     if (drop && target != layout) unawaited(_editing.change(target));
   }
 
-  /// One step of the menu.
-  void _step(HomeTile tile, HomeTileMove move) {
+  /// One step of the menu, on the tile [id] as it is now: a sync may have
+  /// changed it, or taken it away, while the menu was open.
+  void _step(String id, HomeTileMove move) {
     final layout = _editing.layout;
-    final index = _indexOf(layout, tile.id);
+    final index = _indexOf(layout, id);
+    if (index < 0) return;
+    final tile = layout.column[index];
+    if (!(_moves(tile, index, layout.column.length)[move] ?? false)) return;
     final next = switch (move) {
       HomeTileMove.up => layout.moved(tile.id, index - 1),
       HomeTileMove.down => layout.moved(tile.id, index + 1),
@@ -242,7 +246,7 @@ final class _HomeColumnEditorState extends State<HomeColumnEditor> {
       onStart: (at) => _start(tile.id, at, resize: false),
       onUpdate: _update,
       onEnd: _end,
-      onMove: (move) => _step(tile, move),
+      onMove: (move) => _step(tile.id, move),
       onHide: hide,
       onSettings: hasTileSettings(tile) ? settings : null,
       onMenuAt: (at) => unawaited(
@@ -251,7 +255,7 @@ final class _HomeColumnEditorState extends State<HomeColumnEditor> {
           tile,
           at,
           moves: moves,
-          onMove: (move) => _step(tile, move),
+          onMove: (move) => _step(tile.id, move),
           onHide: hide,
           onSettings: settings,
         ),

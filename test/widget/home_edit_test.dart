@@ -544,6 +544,36 @@ void main() {
       expect(controller.libraryHome, synced, reason: 'nothing written');
     });
 
+    testWidgets('a step of the menu is made on the tile as a sync left it', (
+      tester,
+    ) async {
+      await open(tester, _phone);
+      Future<void> choose(String id, HomeLayout synced) async {
+        await reveal(tester, find.byKey(Key('home-move-$id')));
+        await tester.tap(find.byKey(Key('home-move-$id')));
+        await settle(tester);
+        controller
+          ..libraryHome = synced
+          ..notify();
+        await settle(tester);
+        await tester.tap(find.byKey(const Key('home-menu-taller')));
+        await settle(tester);
+      }
+
+      // Made half as wide elsewhere: it stays so, a row taller.
+      final tasks = HomeLayout.defaults['tasksDue']!;
+      await choose(
+        'tasksDue',
+        HomeLayout.defaults.put(tasks.sizedOnPhone((columns: 1, rows: 1))),
+      );
+      expect(saved('tasksDue').phoneSize, (columns: 1, rows: 2));
+
+      // Hidden elsewhere: it is not put back.
+      final hidden = controller.libraryHome!.hide('actions');
+      await choose('actions', hidden);
+      expect(controller.libraryHome, hidden);
+    });
+
     testWidgets('a second finger does not take over a drag', (tester) async {
       await open(tester, _phone);
       final first = await finger(

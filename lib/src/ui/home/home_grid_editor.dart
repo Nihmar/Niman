@@ -123,6 +123,15 @@ final class _HomeGridEditorState extends State<HomeGridEditor> {
     _editing.layout.put(tile.copyWith(cell: cell)).settled(first: tile.id),
   );
 
+  /// One step of the menu, on the tile [id] as it is now: a sync may have
+  /// changed it, or taken it away, while the menu was open.
+  void _step(String id, HomeTileMove move) {
+    final tile = _editing.layout.settled()[id];
+    if (tile == null || tile.hidden) return;
+    if (!(_moves(tile)[move] ?? false)) return;
+    unawaited(_place(tile, move.apply(tile.cell)));
+  }
+
   /// Where the dragged tile would land, as the pointer has moved it.
   HomeCell _targetFor(HomeTile tile) {
     const columns = HomeTile.columns;
@@ -233,9 +242,9 @@ final class _HomeGridEditorState extends State<HomeGridEditor> {
   }
 
   Widget _editTile(HomeTile tile, HomeLayout layout) {
-    void hide() => unawaited(_editing.change(layout.hide(tile.id).settled()));
-    void move(HomeTileMove move) =>
-        unawaited(_place(tile, move.apply(tile.cell)));
+    void hide() =>
+        unawaited(_editing.change(_editing.layout.hide(tile.id).settled()));
+    void move(HomeTileMove move) => _step(tile.id, move);
     return Stack(
       fit: StackFit.expand,
       children: [
