@@ -617,15 +617,18 @@ are on all five. What differs is the shape the window gives it
 ## The phone's bar
 
 A phone has one screen at a time and a bar along its foot with **four
-places and More**: by default Home, Notes, Todo and the Journal. The four
-are the library's to choose — [Settings → Navigation → Phone
-bar](settings.md#navigation) puts each place in the bar or out of it, four at
-most, in the order of the list above it — and More is always the last.
+places and More**: by default Home, Notes, Todo and the Journal. Which
+ones, and in which order, is the library's to choose, four at most: the
+section **In the bar** of [Settings → Navigation](settings.md#navigation). More
+is always the last.
 
 - **More** is a sheet, the shape of the **New** sheet: a bottom sheet over the
-  place on screen. Its tiles hold the places the bar does not hold — Books
-  and Study by default, with how many cards are due under Study once the
-  decks have been read — and **Settings**; under the library's name are its
+  place on screen. Its tiles are the section **Under More** of
+  [Settings → Navigation](settings.md#navigation), in its order — Books, Study
+  and **Settings** by default, with how many cards are due under Study once the
+  decks have been read; Search and the quick note too when they are put there.
+  A place in neither the bar nor More is **Hidden** there. Under the library's
+  name are the library's own
   rows: **Sync**, its state at the right (a conflict in the warning colour;
   it opens the sync panel), **Switch library**, **Import and convert** and the
   **Trash**. A dot on More says the sync needs a look, as the corner of the
@@ -637,7 +640,8 @@ most, in the order of the list above it — and More is always the last.
   stays under them —
   with More marked for what lives in More, and the place they came from marked
   for Search, which the magnifier on every place's bar opens. Back from a page
-  opened under More brings the sheet back over the place More was opened over.
+  opened under More brings the sheet back over the place More was opened over,
+  and so does Back from the quick note opened there.
 - **An open note keeps the bar.** It is the same bar the places have, marked
   on the place the note came from, and the line under the note's name says
   where Back goes (*back to Notes*; Notes shows the folder instead). Its own
@@ -670,8 +674,8 @@ most, in the order of the list above it — and More is always the last.
   place's own thing at once: a note in Notes and Home, a task in Todo, an event
   in the Journal. A note, a folder and the kinds go in the library root, as the
   Notes view's **New** does.
-- The **quick note** is not in the bar unless it is put there; it opens as a
-  page from **New** ([the quick note](organization.md#folders-quick-note-list-notes-voice-notes)),
+- The **quick note** is in neither the bar nor More unless it is put there; it
+  opens as a page from **New** ([the quick note](organization.md#folders-quick-note-list-notes-voice-notes)),
   the launcher shortcut, the widget and the command, and Back leaves it.
 
 ## Home
@@ -817,8 +821,8 @@ place. The width and the divider are one for all of them.
 
 Notes, Search, Study and the tag tree swap what the left column shows and
 leave the open notes, the panes and the right panel where they are. Search
-and the quick note have no item in the rail until they are turned on in
-[Settings → Navigation](settings.md#navigation): `Ctrl+Shift+F` (or the
+and the quick note have no item in the rail until they are taken out of
+**Hidden** in [Settings → Navigation](settings.md#navigation): `Ctrl+Shift+F` (or the
 overlay's last row) shows the search column with its own header, **Search**,
 and a ✕ that closes it and gives the column back to the place it replaced —
 the rail marks that place meanwhile, and Back closes it too — and **New**
@@ -836,7 +840,7 @@ screen, with its column and the note's right panel
 **A place beside the notes.** A right click on a place of the rail — a long
 press on a touch screen — opens its menu: **Open**, with the key that goes to
 it; **Open beside**, for Home, Todo, the Journal and Books; and **Hide from
-the rail**, which does what the switch in
+the rail**, which does what *Hide* in
 [Settings → Navigation](settings.md#navigation) does (Settings itself and the
 trash have no menu). *Open beside* puts the place's page in the **second
 pane** — the window splits to the right when it is not split — with its chip

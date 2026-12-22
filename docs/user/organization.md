@@ -1901,8 +1901,8 @@ else in it that is not Markdown is kept as a file.
 
 - Notes live in plain folders inside the library.
 - **Quick note:** one tap target for scratch text. On a phone it is not a
-  place of the bar unless you put it there ([Phone
-  bar](settings.md#navigation)): it opens from **New**, the launcher shortcut,
+  place of the bar, or under More, unless you put it there ([Settings →
+  Navigation](settings.md#navigation)): it opens from **New**, the launcher shortcut,
   the widget and the command, as a page that Back leaves. Defaults to
   `Quick note.md` at the library root; `quickNotePath` overrides it, and
   the note its **create** button makes goes where
