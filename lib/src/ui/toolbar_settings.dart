@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/editor/toolbar_item.dart';
 import 'package:niman/src/editor/toolbar_layout.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/ui/diagram_builder/row_drag_handle.dart';
+import 'package:niman/src/ui/settings_area.dart';
+import 'package:niman/src/ui/settings_restore_row.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The editor-toolbar settings (T-TB-05): the buttons as a reorderable
@@ -51,43 +54,38 @@ final class _ToolbarSettingsScreenState extends State<ToolbarSettingsScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(AppStrings.toolbarSettingsTitle),
-        actions: [
-          TextButton(
-            key: const Key('toolbar-reset'),
-            onPressed: _loaded
-                ? () => unawaited(_save(ToolbarLayout.defaults))
-                : null,
-            child: Text(AppStrings.toolbarResetOrder),
-          ),
-        ],
-      ),
+    return SettingsAreaShell(
+      title: AppStrings.toolbarSettingsTitle,
+      controller: widget.controller,
       body: !_loaded
           ? const Center(child: CircularProgressIndicator())
-          : Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-                  child: Text(
-                    AppStrings.toolbarSettingsHint,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
+          : ReorderableListView.builder(
+              // Each row has its own handle: the list's would lie over it.
+              buildDefaultDragHandles: false,
+              header: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SettingsRestoreRow(
+                    key: const Key('toolbar-reset'),
+                    title: AppStrings.toolbarResetOrder,
+                    onTap: () => unawaited(_save(ToolbarLayout.defaults)),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+                    child: Text(
+                      AppStrings.toolbarSettingsHint,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   ),
-                ),
-                Expanded(
-                  child: ReorderableListView.builder(
-                    itemCount: _layout.order.length,
-                    onReorderItem: (oldIndex, newIndex) => unawaited(
-                      _save(_layout.reorderedItem(oldIndex, newIndex)),
-                    ),
-                    itemBuilder: (context, index) =>
-                        _row(theme, _layout.order[index], index),
-                  ),
-                ),
-              ],
+                ],
+              ),
+              itemCount: _layout.order.length,
+              onReorderItem: (oldIndex, newIndex) =>
+                  unawaited(_save(_layout.reorderedItem(oldIndex, newIndex))),
+              itemBuilder: (context, index) =>
+                  _row(theme, _layout.order[index], index),
             ),
     );
   }
@@ -99,13 +97,13 @@ final class _ToolbarSettingsScreenState extends State<ToolbarSettingsScreen> {
     final color = visible
         ? theme.colorScheme.onSurface
         : theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.6);
-    return ListTile(
-      key: ValueKey(item.id),
+    final row = ListTile(
+      // The controls are as high as the row: they need no more around them.
+      minVerticalPadding: 4,
       leading: Icon(item.icon, color: color),
-      title: Text(item.label, style: TextStyle(color: color)),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
+      title: _NameAndControls(
+        name: Text(item.label, style: TextStyle(color: color)),
+        controls: [
           IconButton(
             key: Key('toolbar-visibility-${item.id}'),
             tooltip: visible
@@ -120,15 +118,61 @@ final class _ToolbarSettingsScreenState extends State<ToolbarSettingsScreen> {
             onPressed: () =>
                 unawaited(_save(_layout.withVisible(item, visible: !visible))),
           ),
-          ReorderableDragStartListener(
-            index: index,
-            child: Icon(
-              Icons.drag_indicator,
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
+          RowDragHandle(index: index, width: 48),
         ],
       ),
+    );
+    final key = ValueKey(item.id);
+    return switch (theme.platform) {
+      // A long press anywhere on the row drags it too, as the platform's
+      // lists do; a pointer has the handle.
+      TargetPlatform.android || TargetPlatform.iOS || TargetPlatform.fuchsia =>
+        ReorderableDelayedDragStartListener(key: key, index: index, child: row),
+      _ => KeyedSubtree(key: key, child: row),
+    };
+  }
+}
+
+/// A row's [name] with its [controls] at the end of the line, or under it
+/// where they would leave the name less than its longest word.
+final class _NameAndControls extends StatelessWidget {
+  const new({required this.name, required this.controls});
+
+  final Text name;
+
+  /// Each as wide as a touch target.
+  final List<Widget> controls;
+
+  @override
+  Widget build(BuildContext context) {
+    final painter = TextPainter(
+      text: TextSpan(
+        text: name.data,
+        style: DefaultTextStyle.of(context).style.merge(name.style),
+      ),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout();
+    final longestWord = painter.minIntrinsicWidth;
+    painter.dispose();
+    final controlsWidth = kMinInteractiveDimension * controls.length;
+    final end = Row(mainAxisSize: MainAxisSize.min, children: controls);
+    return LayoutBuilder(
+      builder: (context, constraints) =>
+          longestWord + controlsWidth <= constraints.maxWidth
+          ? Row(
+              children: [
+                Expanded(child: name),
+                end,
+              ],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                name,
+                Align(alignment: AlignmentDirectional.centerEnd, child: end),
+              ],
+            ),
     );
   }
 }

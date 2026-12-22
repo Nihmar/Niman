@@ -178,14 +178,30 @@ final class _CommandRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final needs = commandNeeds(command);
     final keys = this.keys;
-    final name = appCommandLabel(command);
+    final label = appCommandLabel(command);
+    final name = paletteAsks(command) ? '$label…' : label;
     return HighlightRow(
       key: commandRowKey(command),
       child: ListTile(
         dense: true,
         // Off in Features: kept in its place, greyed, and said so.
         enabled: featureOn,
-        title: Text(paletteAsks(command) ? '$name…' : name),
+        title: keys == null
+            ? Text(name)
+            : ShortcutNameAndKeys(
+                name,
+                onKeys == null
+                    ? ShortcutKeys(describeActivator(keys))
+                    : Tooltip(
+                        message: AppStrings.commandsChangeKeyTooltip,
+                        child: InkWell(
+                          key: Key('command-keys-${command.name}'),
+                          borderRadius: BorderRadius.circular(5),
+                          onTap: onKeys,
+                          child: ShortcutKeys(describeActivator(keys)),
+                        ),
+                      ),
+              ),
         subtitle: Text(
           !featureOn
               ? AppStrings.featureOffInFeatures
@@ -193,19 +209,6 @@ final class _CommandRow extends StatelessWidget {
               ? AppStrings.commandNeedNone
               : [for (final need in needs) commandNeedLabel(need)].join(' · '),
         ),
-        trailing: keys == null
-            ? null
-            : onKeys == null
-            ? ShortcutKeys(describeActivator(keys))
-            : Tooltip(
-                message: AppStrings.commandsChangeKeyTooltip,
-                child: InkWell(
-                  key: Key('command-keys-${command.name}'),
-                  borderRadius: BorderRadius.circular(5),
-                  onTap: onKeys,
-                  child: ShortcutKeys(describeActivator(keys)),
-                ),
-              ),
       ),
     );
   }

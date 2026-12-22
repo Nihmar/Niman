@@ -146,13 +146,20 @@ final class SettingsAreaShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final library = this.library;
     final theme = Theme.of(context);
+    // Whole at any size of text: a title cut to its first letters does not
+    // say where one is.
+    final name = FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: AlignmentDirectional.centerStart,
+      child: Text(title),
+    );
     return Scaffold(
       appBar: AppBar(
         title: library == true
             ? Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title),
+                  name,
                   Text(
                     AppStrings.settingsGroupLibrary(
                       p.basename(controller.root ?? ''),
@@ -163,7 +170,7 @@ final class SettingsAreaShell extends StatelessWidget {
                   ),
                 ],
               )
-            : Text(title),
+            : name,
       ),
       body: SettingsRowFeatures(
         features: controller.librarySettings.features,

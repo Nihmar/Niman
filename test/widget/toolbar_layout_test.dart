@@ -1,17 +1,22 @@
 // T-TB-04/05: the editor renders the toolbar the user arranged, and the
 // settings screen is where they arrange it.
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/core/language.dart';
 import 'package:niman/src/editor/toolbar.dart';
 import 'package:niman/src/editor/toolbar_item.dart';
 import 'package:niman/src/editor/toolbar_layout.dart';
 import 'package:niman/src/markdown/render/source_view.dart';
+import 'package:niman/src/ui/diagram_builder/row_drag_handle.dart';
 import 'package:niman/src/ui/note_editor_options.dart';
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/toolbar_settings.dart';
 
+import '../fakes/app_font.dart';
 import '../fakes/fake_library_session.dart';
 
 const String _doc = 'hello world';
@@ -206,11 +211,15 @@ void main() {
       await pump(tester);
       final handle = find
           .descendant(
-            of: find.byType(ReorderableDragStartListener),
+            of: find.byType(RowDragHandle),
             matching: find.byIcon(Icons.drag_indicator),
           )
           .first;
-      final rowHeight = tester.getSize(find.byType(ListTile).first).height;
+      final rowHeight = tester
+          .getSize(
+            find.ancestor(of: handle, matching: find.byType(ListTile)).first,
+          )
+          .height;
 
       final gesture = await tester.startGesture(tester.getCenter(handle));
       await tester.pump(const Duration(milliseconds: 200));
@@ -234,6 +243,156 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(await controller.editorToolbar, ToolbarLayout.defaults.encode());
+    });
+
+    /// The screen as [platform] draws it, [width] wide.
+    Future<void> pumpOn(
+      WidgetTester tester,
+      TargetPlatform platform, {
+      double width = 1000,
+      double textScale = 1,
+    }) async {
+      tester.view.physicalSize = Size(width, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          key: UniqueKey(),
+          theme: ThemeData(platform: platform),
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(textScale)),
+            child: child!,
+          ),
+          home: ToolbarSettingsScreen(controller: controller),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    // The list adds a handle of its own on a desktop, drawn over the row's.
+    testWidgets('a row has one handle, on every platform', (tester) async {
+      for (final platform in TargetPlatform.values) {
+        await pumpOn(tester, platform);
+        expect(find.byIcon(Icons.drag_handle), findsNothing);
+        final row = find.byKey(ValueKey(ToolbarItem.bold.id));
+        expect(
+          find.descendant(of: row, matching: find.byIcon(Icons.drag_indicator)),
+          findsOne,
+          reason: platform.name,
+        );
+        final handle = tester.getSize(
+          find.descendant(of: row, matching: find.byType(RowDragHandle)),
+        );
+        expect(handle.width, greaterThanOrEqualTo(48));
+        expect(handle.height, greaterThanOrEqualTo(48));
+      }
+    });
+
+    testWidgets('on a phone a long press anywhere on the row drags it', (
+      tester,
+    ) async {
+      await pumpOn(tester, TargetPlatform.android, width: 360);
+      final row = find.byKey(ValueKey(ToolbarItem.bold.id));
+      final gesture = await tester.startGesture(
+        tester.getCenter(find.text(ToolbarItem.bold.label)),
+      );
+      await tester.pump(kLongPressTimeout + kPressTimeout);
+      // As a finger goes, not in one jump: the list looks at each step.
+      final step = Offset(0, tester.getSize(row).height / 4);
+      for (var moved = 0; moved < 6; moved++) {
+        await gesture.moveBy(step);
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      await gesture.up();
+      await tester.pumpAndSettle();
+      final stored = ToolbarLayout.parse(await controller.editorToolbar);
+      expect(stored.order.first, isNot(ToolbarItem.bold));
+    });
+
+    testWidgets('the words over the rows start where the rows do', (
+      tester,
+    ) async {
+      await pumpOn(tester, TargetPlatform.windows, width: 1600);
+      final hint = tester.getRect(find.text(AppStrings.toolbarSettingsHint));
+      final icon = tester.getRect(find.byIcon(ToolbarItem.bold.icon));
+      expect(hint.left, icon.left);
+    });
+
+    group('in the font of the app', () {
+      setUpAll(loadAppFont);
+      tearDown(() => AppLanguages.choice = AppLanguage.system);
+
+      testWidgets('the title is whole at 360 wide, in every language, and '
+          'nothing overflows with larger text', (tester) async {
+        for (final language in AppLanguages.supported) {
+          AppLanguages.choice = language;
+          await pumpOn(tester, TargetPlatform.android, width: 360);
+          final title = find.descendant(
+            of: find.byType(AppBar),
+            matching: find.text(AppStrings.toolbarSettingsTitle),
+          );
+          final text = tester.renderObject<RenderParagraph>(
+            find.descendant(
+              of: title,
+              matching: find.byType(RichText),
+              matchRoot: true,
+            ),
+          );
+          expect(text.didExceedMaxLines, isFalse, reason: language.id);
+          expect(
+            text.size.width + 0.5,
+            greaterThanOrEqualTo(text.getMaxIntrinsicWidth(double.infinity)),
+            reason: language.id,
+          );
+          expect(
+            tester.getRect(title).right,
+            lessThanOrEqualTo(360),
+            reason: language.id,
+          );
+          await pumpOn(
+            tester,
+            TargetPlatform.android,
+            width: 320,
+            textScale: 2,
+          );
+          expect(tester.takeException(), isNull, reason: language.id);
+          for (final name in tester.widgetList<Text>(
+            find.descendant(
+              of: find.byType(ListTile),
+              matching: find.byWidgetPredicate(
+                (w) =>
+                    w is Text &&
+                    ToolbarItem.values.any((i) => i.label == w.data),
+              ),
+            ),
+          )) {
+            final shownName = find.byWidget(name);
+            final eye = find.descendant(
+              of: find
+                  .ancestor(of: shownName, matching: find.byType(ListTile))
+                  .first,
+              matching: find.byType(IconButton),
+            );
+            final words = tester.renderObject<RenderParagraph>(
+              find.descendant(
+                of: shownName,
+                matching: find.byType(RichText),
+                matchRoot: true,
+              ),
+            );
+            // A word may still be wider than the whole row, not than what
+            // the controls leave of it.
+            if (tester.getRect(eye).top < tester.getRect(shownName).bottom) {
+              expect(
+                words.getMinIntrinsicWidth(double.infinity),
+                lessThanOrEqualTo(words.constraints.maxWidth),
+                reason: '${language.id}: ${name.data}',
+              );
+            }
+          }
+        }
+      });
     });
   });
 

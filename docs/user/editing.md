@@ -1196,7 +1196,9 @@ fit one row, and a page that is taller than the panel scrolls.
 
 The toolbar row is 48 dp tall on a phone and a tablet, in every state. Its
 quick actions are the ones you pick: **Settings → Editor → Editor toolbar**
-puts them in order and shows or hides each, and the list now holds every
+puts them in order, by the handle at the end of a row, and shows or hides
+each (**Restore defaults**, first on the page, puts the shipped row back), and
+the list now holds every
 command of the panel too — each heading level and Body, subscript, inline code,
 inline math, embed a note, Eisenhower matrix, math block, footnote and
 horizontal rule. These start hidden, so the row reads as it did until you show

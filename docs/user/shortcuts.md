@@ -371,8 +371,9 @@ there.
 - **Remove and restore.** **×** removes a command's shortcut (or a cursor
   key's, which then does nothing). A command with none is still one
   `Ctrl+Shift+P` away in the command palette.
-  **↺** puts back the key Niman ships, and **Restore defaults** puts back
-  every one.
+  **↺** puts back the key Niman ships, and **Restore defaults**, first on the
+  page, puts back every one. On a narrow screen, or with larger text, the key
+  is under the name rather than beside it.
 
 A key you chose wins everywhere, both editors included: Niman looks for
 it before the editor hears the key. The keys as shipped are chosen not

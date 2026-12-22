@@ -24,6 +24,7 @@ import 'package:niman/src/ui/key_capture_dialog.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/palette/palette_command.dart';
 import 'package:niman/src/ui/settings_area.dart';
+import 'package:niman/src/ui/settings_restore_row.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The combinations the text fields and the editors already mean, with
@@ -249,146 +250,147 @@ final class KeyboardShortcutsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(AppStrings.keyboardShortcutsTitle),
-        actions: [
-          TextButton(
-            key: const Key('shortcuts-restore-defaults'),
-            onPressed: () => unawaited(_restoreDefaults(context)),
-            child: Text(AppStrings.shortcutRestoreDefaults),
-          ),
-          const SizedBox(width: 8),
-        ],
-      ),
-      body: SettingsHighlight(
-        target: highlight,
-        child: ValueListenableBuilder<KeyMap>(
-          valueListenable: AppKeyMap.current,
-          builder: (context, map, _) {
-            final groups = <PaletteGroup?, List<AppCommand>>{};
-            for (final command in AppCommand.values) {
-              (groups[paletteGroup(command)] ??= []).add(command);
-            }
-            // Every row built, not a lazy list: the settings search lands
-            // on a row that has to exist to scroll itself into view, and
-            // there are only a few dozen of them.
-            return SingleChildScrollView(
-              padding: const EdgeInsets.only(bottom: 24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final group in [null, ...PaletteGroup.values])
-                    if (groups[group] case final commands?) ...[
-                      SettingsListHeading(_groupName(group)),
-                      for (final command in commands)
-                        _KeysRow(
-                          rowKey: shortcutRowKey(command),
-                          name: appCommandLabel(command),
-                          id: command.name,
-                          keys: map.bindingOf(command),
-                          changed: map.isChanged(command),
-                          onChange: () => unawaited(
-                            changeShortcut(context, command, controller),
-                          ),
-                          onClear: () => unawaited(
-                            _keep(controller, map.withBinding(command, null)),
-                          ),
-                          onRevert: () => unawaited(
-                            _keep(controller, map.reverted(command)),
-                          ),
-                        ),
-                    ],
-                  SettingsListHeading(AppStrings.shortcutFormatSection),
-                  for (final item in ToolbarItem.values)
-                    if (item != ToolbarItem.tools)
+    return SettingsAreaShell(
+      title: AppStrings.keyboardShortcutsTitle,
+      controller: controller,
+      highlight: highlight,
+      body: ValueListenableBuilder<KeyMap>(
+        valueListenable: AppKeyMap.current,
+        builder: (context, map, _) {
+          final groups = <PaletteGroup?, List<AppCommand>>{};
+          for (final command in AppCommand.values) {
+            (groups[paletteGroup(command)] ??= []).add(command);
+          }
+          // Every row built, not a lazy list: the settings search lands
+          // on a row that has to exist to scroll itself into view, and
+          // there are only a few dozen of them.
+          return SingleChildScrollView(
+            padding: const EdgeInsets.only(bottom: 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SettingsRestoreRow(
+                  key: const Key('shortcuts-restore-defaults'),
+                  title: AppStrings.shortcutRestoreDefaults,
+                  onTap: () => unawaited(_restoreDefaults(context)),
+                ),
+                for (final group in [null, ...PaletteGroup.values])
+                  if (groups[group] case final commands?) ...[
+                    SettingsListHeading(_groupName(group)),
+                    for (final command in commands)
                       _KeysRow(
-                        rowKey: editorShortcutRowKey(item),
-                        name: item.label,
-                        id: item.id,
-                        keys: map.editorBindingOf(item),
-                        changed: map.isEditorChanged(item),
+                        rowKey: shortcutRowKey(command),
+                        name: appCommandLabel(command),
+                        id: command.name,
+                        keys: map.bindingOf(command),
+                        changed: map.isChanged(command),
                         onChange: () => unawaited(
-                          changeEditorShortcut(context, item, controller),
+                          changeShortcut(context, command, controller),
                         ),
                         onClear: () => unawaited(
-                          _keep(controller, map.withEditorBinding(item, null)),
+                          _keep(controller, map.withBinding(command, null)),
                         ),
-                        onRevert: () => unawaited(
-                          _keep(controller, map.editorReverted(item)),
-                        ),
+                        onRevert: () =>
+                            unawaited(_keep(controller, map.reverted(command))),
                       ),
-                  SettingsListHeading(AppStrings.shortcutCursorSection),
-                  for (final key in CursorKey.values)
+                  ],
+                SettingsListHeading(AppStrings.shortcutFormatSection),
+                for (final item in ToolbarItem.values)
+                  if (item != ToolbarItem.tools)
                     _KeysRow(
-                      rowKey: cursorShortcutRowKey(key),
-                      name: cursorKeyLabel(key),
-                      id: 'cursor-${key.id}',
-                      keys: map.cursorBindingOf(key),
-                      changed: map.isCursorChanged(key),
+                      rowKey: editorShortcutRowKey(item),
+                      name: item.label,
+                      id: item.id,
+                      keys: map.editorBindingOf(item),
+                      changed: map.isEditorChanged(item),
                       onChange: () => unawaited(
-                        changeCursorShortcut(context, key, controller),
+                        changeEditorShortcut(context, item, controller),
                       ),
                       onClear: () => unawaited(
-                        _keep(controller, map.withCursorBinding(key, null)),
+                        _keep(controller, map.withEditorBinding(item, null)),
                       ),
-                      onRevert: () =>
-                          unawaited(_keep(controller, map.cursorReverted(key))),
+                      onRevert: () => unawaited(
+                        _keep(controller, map.editorReverted(item)),
+                      ),
                     ),
-                  SettingsListHeading(AppStrings.shortcutEditorSection),
-                  // The editors' own find keys, built from the chords the
-                  // editors bind (issue #381): `Ctrl+H` is not the key on
-                  // macOS, so the row cannot be a literal.
-                  ListTile(
-                    dense: true,
-                    key: const Key('shortcut-editor-find'),
-                    title: Text(AppStrings.shortcutFind),
-                    trailing: ShortcutKeys(describeActivator(findInNoteKey())),
+                SettingsListHeading(AppStrings.shortcutCursorSection),
+                for (final key in CursorKey.values)
+                  _KeysRow(
+                    rowKey: cursorShortcutRowKey(key),
+                    name: cursorKeyLabel(key),
+                    id: 'cursor-${key.id}',
+                    keys: map.cursorBindingOf(key),
+                    changed: map.isCursorChanged(key),
+                    onChange: () => unawaited(
+                      changeCursorShortcut(context, key, controller),
+                    ),
+                    onClear: () => unawaited(
+                      _keep(controller, map.withCursorBinding(key, null)),
+                    ),
+                    onRevert: () =>
+                        unawaited(_keep(controller, map.cursorReverted(key))),
                   ),
-                  ListTile(
-                    dense: true,
-                    key: const Key('shortcut-editor-replace'),
-                    title: Text(AppStrings.shortcutReplace),
-                    trailing: ShortcutKeys(
+                SettingsListHeading(AppStrings.shortcutEditorSection),
+                // The editors' own find keys, built from the chords the
+                // editors bind (issue #381): `Ctrl+H` is not the key on
+                // macOS, so the row cannot be a literal.
+                ListTile(
+                  dense: true,
+                  key: const Key('shortcut-editor-find'),
+                  title: ShortcutNameAndKeys(
+                    AppStrings.shortcutFind,
+                    ShortcutKeys(describeActivator(findInNoteKey())),
+                  ),
+                ),
+                ListTile(
+                  dense: true,
+                  key: const Key('shortcut-editor-replace'),
+                  title: ShortcutNameAndKeys(
+                    AppStrings.shortcutReplace,
+                    ShortcutKeys(
                       describeActivator(
                         ctrlHReplaceKey() ?? replaceInNoteKey(),
                       ),
                     ),
                   ),
-                  // Look up in the editor (#1385): the readers' key, left out
-                  // while a command or a formatting action holds it.
-                  if (editorLookUpShortcut() case final keys?)
-                    ListTile(
-                      dense: true,
-                      key: const Key('shortcut-editor-look-up'),
-                      title: Text(AppStrings.lookUpAction),
-                      trailing: ShortcutKeys(describeActivator(keys)),
+                ),
+                // Look up in the editor (#1385): the readers' key, left out
+                // while a command or a formatting action holds it.
+                if (editorLookUpShortcut() case final keys?)
+                  ListTile(
+                    dense: true,
+                    key: const Key('shortcut-editor-look-up'),
+                    title: ShortcutNameAndKeys(
+                      AppStrings.lookUpAction,
+                      ShortcutKeys(describeActivator(keys)),
                     ),
-                  // The readers' own key (#1383): not a command, so not a row
-                  // to change, and left out while a command holds it.
-                  if (lookUpShortcut() case final keys?) ...[
-                    SettingsListHeading(AppStrings.shortcutReaderSection),
-                    ListTile(
-                      dense: true,
-                      key: const Key('shortcut-reader-look-up'),
-                      title: Text(AppStrings.lookUpAction),
-                      trailing: ShortcutKeys(describeActivator(keys)),
-                    ),
-                  ],
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                    child: Text(
-                      AppStrings.shortcutSavingNote,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
+                  ),
+                // The readers' own key (#1383): not a command, so not a row
+                // to change, and left out while a command holds it.
+                if (lookUpShortcut() case final keys?) ...[
+                  SettingsListHeading(AppStrings.shortcutReaderSection),
+                  ListTile(
+                    dense: true,
+                    key: const Key('shortcut-reader-look-up'),
+                    title: ShortcutNameAndKeys(
+                      AppStrings.lookUpAction,
+                      ShortcutKeys(describeActivator(keys)),
                     ),
                   ),
                 ],
-              ),
-            );
-          },
-        ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                  child: Text(
+                    AppStrings.shortcutSavingNote,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
@@ -462,21 +464,23 @@ final class _KeysRow extends StatelessWidget {
       key: rowKey,
       child: ListTile(
         dense: true,
-        title: Text(name),
+        horizontalTitleGap: 0,
+        title: ShortcutNameAndKeys(
+          name,
+          keys == null
+              ? Text(
+                  AppStrings.shortcutNone,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    fontStyle: FontStyle.italic,
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                )
+              : ShortcutKeys(describeActivator(keys)),
+        ),
         onTap: onChange,
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (keys == null)
-              Text(
-                AppStrings.shortcutNone,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  fontStyle: FontStyle.italic,
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              )
-            else
-              ShortcutKeys(describeActivator(keys)),
             // Always the same two slots, so the keys never shift under the
             // pointer as they come and go.
             SizedBox.square(
@@ -508,6 +512,29 @@ final class _KeysRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A row's [name] with its [keys] at the end of the line, or under the name
+/// where the two do not fit on one: the name is what the row is read by, and
+/// beside the keys it was left a letter a line.
+final class ShortcutNameAndKeys extends StatelessWidget {
+  /// The line of [name] and [keys].
+  const new(this.name, this.keys, {super.key});
+
+  /// What the keys run.
+  final String name;
+
+  /// The keycap, or the words saying there is none.
+  final Widget keys;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    alignment: WrapAlignment.spaceBetween,
+    crossAxisAlignment: WrapCrossAlignment.center,
+    spacing: 12,
+    runSpacing: 4,
+    children: [Text(name), keys],
+  );
 }
 
 /// A key combination drawn as a keycap.
