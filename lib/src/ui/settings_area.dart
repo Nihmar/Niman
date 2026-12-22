@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/library/session.dart';
@@ -8,19 +9,133 @@ import 'package:path/path.dart' as p;
 /// Which row the settings search landed on (issue #104): a result opens
 /// its screen and the row flashes there, so the eye lands where the tap
 /// pointed.
-final class SettingsHighlight extends InheritedWidget {
-  /// Provides the highlighted row's [target] key to the rows below.
-  const new({required this.target, required super.child, super.key});
+///
+/// The row flashes itself once it is built, and a list builds only what is
+/// near the screen: a row further down is looked for by scrolling the list
+/// under this widget until it is there.
+final class SettingsHighlight extends StatefulWidget {
+  /// Provides the highlighted row's [target] key to the rows of [child].
+  const new({required this.target, required this.child, super.key});
 
   /// The row to flash, or null for no highlight.
   final Key? target;
 
+  /// The rows, in a list or not.
+  final Widget child;
+
   /// The highlighted row's key, or null.
-  static Key? of(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<SettingsHighlight>()?.target;
+  static Key? of(BuildContext context) => context
+      .dependOnInheritedWidgetOfExactType<_SettingsHighlightScope>()
+      ?.target;
+
+  /// Says that the highlighted row is built, at [context].
+  static void _found(BuildContext context) => context
+      .getInheritedWidgetOfExactType<_SettingsHighlightScope>()
+      ?.onFound();
 
   @override
-  bool updateShouldNotify(SettingsHighlight old) => old.target != target;
+  State<SettingsHighlight> createState() => _SettingsHighlightState();
+}
+
+final class _SettingsHighlightState extends State<SettingsHighlight> {
+  /// Whether the row was built, or the whole list looked through without it.
+  bool _done = false;
+
+  /// Whether a look is waiting for its frame.
+  bool _looking = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _seek();
+  }
+
+  @override
+  void didUpdateWidget(SettingsHighlight old) {
+    super.didUpdateWidget(old);
+    if (old.target != widget.target) _seek();
+  }
+
+  void _seek() {
+    _done = widget.target == null;
+    _look();
+  }
+
+  /// Scrolls one screen further after each frame that did not build the row,
+  /// and back to where the list was, [from], when it has no such row.
+  void _look({double? from}) {
+    if (_done || _looking) return;
+    _looking = true;
+    WidgetsBinding.instance
+      ..addPostFrameCallback((_) {
+        _looking = false;
+        if (!mounted || _done) return;
+        // A page still reading its settings has no list yet: the list's first
+        // layout looks again.
+        final position = _list()?.position;
+        if (position == null || !position.hasContentDimensions) return;
+        final start = from ?? position.pixels;
+        if (position.pixels >= position.maxScrollExtent) {
+          _done = true;
+          position.jumpTo(start);
+          return;
+        }
+        position.jumpTo(
+          math.min(
+            position.pixels + position.viewportDimension,
+            position.maxScrollExtent,
+          ),
+        );
+        _look(from: start);
+      })
+      ..ensureVisualUpdate();
+  }
+
+  bool _onMetrics(ScrollMetricsNotification notification) {
+    _look();
+    return false;
+  }
+
+  /// The list the rows are in: the first thing below that scrolls down.
+  ScrollableState? _list() {
+    ScrollableState? found;
+    void visit(Element element) {
+      if (found != null) return;
+      if (element case StatefulElement(:final ScrollableState state)
+          when state.position.axis == Axis.vertical) {
+        found = state;
+        return;
+      }
+      element.visitChildren(visit);
+    }
+
+    context.visitChildElements(visit);
+    return found;
+  }
+
+  @override
+  Widget build(BuildContext context) => _SettingsHighlightScope(
+    target: widget.target,
+    onFound: () => _done = true,
+    child: NotificationListener<ScrollMetricsNotification>(
+      onNotification: _onMetrics,
+      child: widget.child,
+    ),
+  );
+}
+
+final class _SettingsHighlightScope extends InheritedWidget {
+  const new({
+    required this.target,
+    required this.onFound,
+    required super.child,
+  });
+
+  final Key? target;
+  final VoidCallback onFound;
+
+  @override
+  bool updateShouldNotify(_SettingsHighlightScope old) => old.target != target;
 }
 
 /// A settings row that flashes when the search lands on it.
@@ -71,6 +186,7 @@ final class _HighlightRowState extends State<HighlightRow> {
   void _maybeFlash() {
     if (_shown || _scheduled || !mounted) return;
     if (SettingsHighlight.of(context) != widget.key) return;
+    SettingsHighlight._found(context);
     _scheduled = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _scheduled = false;

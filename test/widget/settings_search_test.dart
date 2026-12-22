@@ -215,6 +215,41 @@ void main() {
     }, home);
   });
 
+  // A page builds only what is near the screen, so a row further down was
+  // neither scrolled to nor flashed: the page just opened at its top.
+  testWidgets('a result opens its page with the row in view', (tester) async {
+    final pages = {for (final area in areas(keyboard: false)) area.id: area};
+    // The last row of each page: the ones above it are nearer.
+    final last = {
+      for (final entry in entries(keyboard: false)) entry.areaId: entry,
+    };
+    final missing = <String>[];
+    for (final entry in last.values) {
+      await pump(
+        tester,
+        KeyedSubtree(
+          key: UniqueKey(),
+          child:
+              pages[entry.areaId]?.build(entry.rowKey) ??
+              Scaffold(
+                body: SettingsBody(
+                  controller: controller,
+                  spellCheck: spell,
+                  transcription: transcription,
+                  ocr: ocr,
+                  target: entry.target,
+                ),
+              ),
+        ),
+        size: const Size(360, 640),
+      );
+      if (find.byKey(entry.rowKey).hitTestable().evaluate().isEmpty) {
+        missing.add('${entry.areaId?.name}: ${entry.title}');
+      }
+    }
+    expect(missing, isEmpty);
+  });
+
   test('with a feature off, no row of its area is found', () {
     expect(
       entries().map((entry) => entry.areaId),
