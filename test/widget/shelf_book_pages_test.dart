@@ -169,6 +169,49 @@ void main() {
     );
   }
 
+  /// Where this device's files are, for the drafts of the books.
+  void deviceFolder(WidgetTester tester) {
+    const channel = MethodChannel('plugins.flutter.io/path_provider');
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      channel,
+      (call) async => p.join(fx.dir.path, '.device'),
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        channel,
+        null,
+      ),
+    );
+  }
+
+  /// Has the index see the book [name] as it is now.
+  Future<void> indexTold(WidgetTester tester, String name) async {
+    // What the library's index does with the book it is told of. Not under
+    // runAsync alone: a query of the page may be before it in the queue.
+    final stat = File(p.join(fx.dir.path, name)).statSync();
+    var indexed = false;
+    unawaited(
+      (db.update(db.notes)..where((note) => note.path.equals(name)))
+          .write(
+            NotesCompanion(
+              size: Value(stat.size),
+              modified: Value(stat.modified),
+            ),
+          )
+          .then((_) => indexed = true),
+    );
+    await until(tester, () => indexed);
+    index.add(null);
+  }
+
+  /// Ends a test whose books changed: one may still be being read, or about to
+  /// be told of on a timer, which is not to outlive it.
+  Future<void> close(WidgetTester tester) async {
+    await tester.pumpWidget(const SizedBox());
+    fx.session.shelf!.dispose();
+    await tester.pump();
+  }
+
   testWidgets(
     'a book of the grid opens beside the column, and Back closes it',
     (tester) async {
@@ -192,20 +235,58 @@ void main() {
   );
 
   for (final size in [_wide, _phone]) {
+    testWidgets('a book edited from its page says so there and in the grid, '
+        '${size.width.round()} wide', (tester) async {
+      await boot(tester, size);
+      deviceFolder(tester);
+      await openPage(tester, 'Zeno.epub');
+      if (size == _phone) {
+        await tester.tap(find.byKey(const Key('local-book-menu')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('local-book-menu-edit')));
+      } else {
+        await tester.tap(find.byKey(const Key('local-book-edit-details')));
+      }
+      final title = find.byKey(const Key('details-title'));
+      await until(tester, () => title.evaluate().isNotEmpty);
+      await tester.enterText(title, 'The Conscience');
+      final year = find.byKey(const Key('details-year'));
+      await tester.ensureVisible(year);
+      await tester.enterText(year, '1923');
+      final about = find.byKey(const Key('details-description'));
+      await tester.ensureVisible(about);
+      await tester.enterText(about, 'He quits smoking.');
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('details-save')));
+      await until(tester, () => find.byType(SnackBar).evaluate().isNotEmpty);
+
+      await indexTold(tester, 'Zeno.epub');
+      Finder onPage(String text) =>
+          find.descendant(of: page, matching: find.textContaining(text));
+      await until(
+        tester,
+        () =>
+            onPage('The Conscience').evaluate().isNotEmpty &&
+            onPage('1923').evaluate().isNotEmpty &&
+            onPage('He quits smoking.').evaluate().isNotEmpty,
+      );
+      expect(back.take() || size == _phone, isTrue);
+      if (size == _phone) await tester.pageBack();
+      await tester.pumpAndSettle();
+      await until(
+        tester,
+        () => find
+            .descendant(of: grid, matching: find.text('The Conscience'))
+            .evaluate()
+            .isNotEmpty,
+      );
+      await close(tester);
+    });
+
     testWidgets('a cover set from the page is the one of the grid, '
         '${size.width.round()} wide', (tester) async {
       await boot(tester, size);
-      const channel = MethodChannel('plugins.flutter.io/path_provider');
-      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-        channel,
-        (call) async => p.join(fx.dir.path, '.device'),
-      );
-      addTearDown(
-        () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-          channel,
-          null,
-        ),
-      );
+      deviceFolder(tester);
       final picture = File(p.join(fx.dir.path, 'photo.jpg'))
         ..writeAsBytesSync(solidJpeg(30, 48));
       useFakeFilePicker().file = picture.path;
@@ -229,22 +310,7 @@ void main() {
       await tester.tap(find.byKey(const Key('set-cover-set')));
       await until(tester, () => find.byType(SnackBar).evaluate().isNotEmpty);
 
-      // What the library's index does with the book it is told of. Not under
-      // runAsync alone: a query of the page may be before it in the queue.
-      final stat = File(p.join(fx.dir.path, 'Zeno.epub')).statSync();
-      var indexed = false;
-      unawaited(
-        (db.update(db.notes)..where((note) => note.path.equals('Zeno.epub')))
-            .write(
-              NotesCompanion(
-                size: Value(stat.size),
-                modified: Value(stat.modified),
-              ),
-            )
-            .then((_) => indexed = true),
-      );
-      await until(tester, () => indexed);
-      index.add(null);
+      await indexTold(tester, 'Zeno.epub');
       await until(
         tester,
         () => find.descendant(of: page, matching: image).evaluate().isNotEmpty,
@@ -257,6 +323,7 @@ void main() {
         tester,
         () => find.descendant(of: grid, matching: image).evaluate().isNotEmpty,
       );
+      await close(tester);
     });
   }
 

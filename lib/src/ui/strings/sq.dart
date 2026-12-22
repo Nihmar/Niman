@@ -901,6 +901,62 @@ final class AlbanianStrings extends Strings {
       'Kopertina u vendos. Libri siç ishte është në kosh.';
 
   @override
+  String get epubDetailsMenu => 'Redakto hollësitë…';
+
+  @override
+  String get epubDetailsTitle => 'Redakto hollësitë';
+
+  @override
+  String get epubDetailsTitleMissing => 'Një libër ka nevojë për titull.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Shto autor';
+
+  @override
+  String get epubDetailsSortedAs => 'Renditur si';
+
+  @override
+  String get epubDetailsNumber => 'Numri';
+
+  @override
+  String get epubDetailsNumberWrong =>
+      'Shkruani një numër, për shembull 3 ose 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Viti';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Shkruani vitin me shifra, për shembull 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Botuesi';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Shkruani një kod gjuhe, për shembull sq, en ose pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Temat';
+
+  @override
+  String get epubDetailsAddSubject => 'Shto një temë';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Ky përshkrim ka formatim, i cili humbet nëse e ndryshoni.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'U ruajt në libër. Libri siç ishte është në kosh.';
+
+  @override
+  String get shelfDescriptionMore => 'Shfaq më shumë';
+
+  @override
+  String get shelfDescriptionLess => 'Shfaq më pak';
+
+  @override
   String get epubReviewUnplacedNote => 'Nuk u vendos: mbetet në skicën tuaj';
 
   @override

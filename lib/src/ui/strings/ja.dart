@@ -798,6 +798,57 @@ final class JapaneseStrings extends Strings {
   String get epubCoverSetTrash => '表紙を設定しました。元の本はゴミ箱にあります。';
 
   @override
+  String get epubDetailsMenu => '詳細を編集…';
+
+  @override
+  String get epubDetailsTitle => '詳細を編集';
+
+  @override
+  String get epubDetailsTitleMissing => '本にはタイトルが必要です。';
+
+  @override
+  String get epubDetailsAddAuthor => '著者を追加';
+
+  @override
+  String get epubDetailsSortedAs => '並べ替え用の名前';
+
+  @override
+  String get epubDetailsNumber => '巻数';
+
+  @override
+  String get epubDetailsNumberWrong => '3 や 2.5 のような数字を入力してください。';
+
+  @override
+  String get epubDetailsYear => '出版年';
+
+  @override
+  String get epubDetailsYearWrong => '1923 のように年を数字で入力してください。';
+
+  @override
+  String get epubDetailsPublisher => '出版社';
+
+  @override
+  String get epubDetailsLanguageWrong => 'ja、en、pt-BR のような言語コードを入力してください。';
+
+  @override
+  String get epubDetailsSubjects => '件名';
+
+  @override
+  String get epubDetailsAddSubject => '件名を追加';
+
+  @override
+  String get epubDetailsDescriptionNote => 'この説明には書式があり、変更すると失われます。';
+
+  @override
+  String get epubDetailsSavedTrash => '本に保存しました。元の本はゴミ箱にあります。';
+
+  @override
+  String get shelfDescriptionMore => 'もっと見る';
+
+  @override
+  String get shelfDescriptionLess => '折りたたむ';
+
+  @override
   String get epubReviewUnplacedNote => '未配置：下書きに残ります';
 
   @override

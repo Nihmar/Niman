@@ -921,6 +921,61 @@ final class SlovenianStrings extends Strings {
       'Naslovnica je nastavljena. Knjiga, kakršna je bila, je v košu.';
 
   @override
+  String get epubDetailsMenu => 'Uredi podrobnosti…';
+
+  @override
+  String get epubDetailsTitle => 'Uredi podrobnosti';
+
+  @override
+  String get epubDetailsTitleMissing => 'Knjiga potrebuje naslov.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Dodaj avtorja';
+
+  @override
+  String get epubDetailsSortedAs => 'Razvrščeno kot';
+
+  @override
+  String get epubDetailsNumber => 'Številka';
+
+  @override
+  String get epubDetailsNumberWrong => 'Vpišite število, na primer 3 ali 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Leto';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Vpišite leto s številkami, na primer 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Založba';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Vpišite kodo jezika, na primer sl, en ali pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Teme';
+
+  @override
+  String get epubDetailsAddSubject => 'Dodaj temo';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Ta opis je oblikovan; če ga spremenite, se oblikovanje izgubi.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Shranjeno v knjigo. Knjiga, kakršna je bila, je v košu.';
+
+  @override
+  String get shelfDescriptionMore => 'Pokaži več';
+
+  @override
+  String get shelfDescriptionLess => 'Pokaži manj';
+
+  @override
   String get epubReviewUnplacedNote => 'Ni umeščeno: ostane v vašem osnutku';
 
   @override

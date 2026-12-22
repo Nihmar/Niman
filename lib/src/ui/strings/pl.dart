@@ -959,6 +959,60 @@ final class PolishStrings extends Strings {
       'Okładka ustawiona. Książka w dawnej postaci jest w koszu.';
 
   @override
+  String get epubDetailsMenu => 'Edytuj szczegóły…';
+
+  @override
+  String get epubDetailsTitle => 'Edytuj szczegóły';
+
+  @override
+  String get epubDetailsTitleMissing => 'Książka musi mieć tytuł.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Dodaj autora';
+
+  @override
+  String get epubDetailsSortedAs => 'Sortuj jako';
+
+  @override
+  String get epubDetailsNumber => 'Numer';
+
+  @override
+  String get epubDetailsNumberWrong => 'Wpisz liczbę, na przykład 3 lub 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Rok';
+
+  @override
+  String get epubDetailsYearWrong => 'Wpisz rok cyframi, na przykład 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Wydawca';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Wpisz kod języka, na przykład pl, en lub pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Tematy';
+
+  @override
+  String get epubDetailsAddSubject => 'Dodaj temat';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Ten opis ma formatowanie, które przepadnie, jeśli go zmienisz.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Zapisano w książce. Książka w dawnej postaci jest w koszu.';
+
+  @override
+  String get shelfDescriptionMore => 'Pokaż więcej';
+
+  @override
+  String get shelfDescriptionLess => 'Pokaż mniej';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Nie umieszczono: zostaje w twojej wersji roboczej';
 

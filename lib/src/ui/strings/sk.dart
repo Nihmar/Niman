@@ -927,6 +927,60 @@ final class SlovakStrings extends Strings {
       'Obálka nastavená. Kniha v pôvodnej podobe je v koši.';
 
   @override
+  String get epubDetailsMenu => 'Upraviť podrobnosti…';
+
+  @override
+  String get epubDetailsTitle => 'Upraviť podrobnosti';
+
+  @override
+  String get epubDetailsTitleMissing => 'Kniha potrebuje názov.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Pridať autora';
+
+  @override
+  String get epubDetailsSortedAs => 'Zoradiť ako';
+
+  @override
+  String get epubDetailsNumber => 'Číslo';
+
+  @override
+  String get epubDetailsNumberWrong => 'Napíšte číslo, napríklad 3 alebo 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Rok';
+
+  @override
+  String get epubDetailsYearWrong => 'Napíšte rok číslicami, napríklad 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Vydavateľ';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Napíšte kód jazyka, napríklad sk, en alebo pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Témy';
+
+  @override
+  String get epubDetailsAddSubject => 'Pridať tému';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Tento popis má formátovanie, ktoré sa stratí, ak ho zmeníte.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Uložené do knihy. Kniha v pôvodnej podobe je v koši.';
+
+  @override
+  String get shelfDescriptionMore => 'Zobraziť viac';
+
+  @override
+  String get shelfDescriptionLess => 'Zobraziť menej';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Neumiestnené: zostáva vo vašom koncepte';
 

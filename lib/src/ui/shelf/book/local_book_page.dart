@@ -30,9 +30,9 @@ final class LocalBookPage extends StatefulWidget {
   /// [onOpen] opens the book in the reader and [onReadAgain] at its start;
   /// [onOpenNote] opens the companion note, given its path, and [onOpenPlace]
   /// the book at a mark. A name that taps through is an author's when
-  /// [onAuthor] is given, and the book can be given a cover when [onSetCover]
-  /// is. [onClose] is Back, and is called once when the book
-  /// is gone from the library.
+  /// [onAuthor] is given; what the book says of itself can be changed when
+  /// [onEditDetails] is, and its cover when [onSetCover] is. [onClose] is Back,
+  /// and is called once when the book is gone from the library.
   ///
   /// A [pushed] page is a route of its own, with an app bar and its Back; one
   /// that is not stands in the Shelf's column, with a breadcrumb of its own,
@@ -51,6 +51,7 @@ final class LocalBookPage extends StatefulWidget {
     required this.pushed,
     this.covers,
     this.onAuthor,
+    this.onEditDetails,
     this.onSetCover,
     this.back,
     this.reviewTimer = Timer.new,
@@ -91,6 +92,9 @@ final class LocalBookPage extends StatefulWidget {
 
   /// Shows the books of an author.
   final ValueChanged<String>? onAuthor;
+
+  /// Asks what the book as it is now is to say of itself.
+  final void Function(BuildContext context, ShelfBook book)? onEditDetails;
 
   /// Asks for a cover for the book as it is now.
   final void Function(BuildContext context, ShelfBook book)? onSetCover;
@@ -239,6 +243,11 @@ final class _LocalBookPageState extends State<LocalBookPage> {
     ),
   );
 
+  VoidCallback? get _editDetails {
+    final edit = widget.onEditDetails;
+    return edit == null ? null : () => edit(context, _controller.book);
+  }
+
   VoidCallback? get _setCover {
     final set = widget.onSetCover;
     return set == null ? null : () => set(context, _controller.book);
@@ -250,6 +259,7 @@ final class _LocalBookPageState extends State<LocalBookPage> {
     return LocalBookMenu(
       onReadAgain: c.hasPlace ? widget.onReadAgain : null,
       onOpenNote: companion == null ? null : () => widget.onOpenNote(companion),
+      onEditDetails: _editDetails,
       onSetCover: _setCover,
     );
   }
@@ -272,6 +282,7 @@ final class _LocalBookPageState extends State<LocalBookPage> {
               onReadAgain: widget.onReadAgain,
               onOpenNote: widget.onOpenNote,
               onAuthor: widget.onAuthor,
+              onEditDetails: _editDetails,
               onSetCover: _setCover,
               timer: widget.reviewTimer,
               unsaved: widget.unsaved,

@@ -863,6 +863,60 @@ final class TurkishStrings extends Strings {
       'Kapak ayarlandı. Kitabın eski hâli çöp kutusunda.';
 
   @override
+  String get epubDetailsMenu => 'Ayrıntıları düzenle…';
+
+  @override
+  String get epubDetailsTitle => 'Ayrıntıları düzenle';
+
+  @override
+  String get epubDetailsTitleMissing => 'Bir kitabın adı olmalı.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Yazar ekle';
+
+  @override
+  String get epubDetailsSortedAs => 'Sıralama adı';
+
+  @override
+  String get epubDetailsNumber => 'Numara';
+
+  @override
+  String get epubDetailsNumberWrong => '3 veya 2.5 gibi bir sayı yazın.';
+
+  @override
+  String get epubDetailsYear => 'Yıl';
+
+  @override
+  String get epubDetailsYearWrong => 'Yılı rakamla yazın, örneğin 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Yayınevi';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'tr, en veya pt-BR gibi bir dil kodu yazın.';
+
+  @override
+  String get epubDetailsSubjects => 'Konular';
+
+  @override
+  String get epubDetailsAddSubject => 'Konu ekle';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Bu açıklamada biçimlendirme var; değiştirirseniz kaybolur.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Kitaba kaydedildi. Kitabın eski hâli çöp kutusunda.';
+
+  @override
+  String get shelfDescriptionMore => 'Daha fazla göster';
+
+  @override
+  String get shelfDescriptionLess => 'Daha az göster';
+
+  @override
   String get epubReviewUnplacedNote => 'Yerleştirilmedi: taslağınızda kalıyor';
 
   @override

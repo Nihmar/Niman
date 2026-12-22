@@ -913,6 +913,61 @@ final class IcelandicStrings extends Strings {
       'Kápan hefur verið sett. Bókin eins og hún var er í ruslinu.';
 
   @override
+  String get epubDetailsMenu => 'Breyta upplýsingum…';
+
+  @override
+  String get epubDetailsTitle => 'Breyta upplýsingum';
+
+  @override
+  String get epubDetailsTitleMissing => 'Bók þarf að hafa titil.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Bæta við höfundi';
+
+  @override
+  String get epubDetailsSortedAs => 'Raðað sem';
+
+  @override
+  String get epubDetailsNumber => 'Númer';
+
+  @override
+  String get epubDetailsNumberWrong => 'Skrifaðu tölu, til dæmis 3 eða 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Ár';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Skrifaðu árið með tölustöfum, til dæmis 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Útgefandi';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Skrifaðu tungumálakóða, til dæmis is, en eða pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Efnisorð';
+
+  @override
+  String get epubDetailsAddSubject => 'Bæta við efnisorði';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Þessi lýsing er með sniði sem glatast ef þú breytir henni.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Vistað í bókinni. Bókin eins og hún var er í ruslinu.';
+
+  @override
+  String get shelfDescriptionMore => 'Sýna meira';
+
+  @override
+  String get shelfDescriptionLess => 'Sýna minna';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Ekki sett á stað: er áfram í drögunum þínum';
 

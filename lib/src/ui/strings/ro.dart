@@ -943,6 +943,60 @@ final class RomanianStrings extends Strings {
       'Coperta a fost setată. Cartea așa cum era este în coș.';
 
   @override
+  String get epubDetailsMenu => 'Editează detaliile…';
+
+  @override
+  String get epubDetailsTitle => 'Editează detaliile';
+
+  @override
+  String get epubDetailsTitleMissing => 'O carte are nevoie de un titlu.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Adaugă autor';
+
+  @override
+  String get epubDetailsSortedAs => 'Ordonat ca';
+
+  @override
+  String get epubDetailsNumber => 'Număr';
+
+  @override
+  String get epubDetailsNumberWrong => 'Scrie un număr, de exemplu 3 sau 2.5.';
+
+  @override
+  String get epubDetailsYear => 'An';
+
+  @override
+  String get epubDetailsYearWrong => 'Scrie anul în cifre, de exemplu 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Editură';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Scrie un cod de limbă, de exemplu ro, en sau pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Subiecte';
+
+  @override
+  String get epubDetailsAddSubject => 'Adaugă un subiect';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Această descriere are formatare, care se pierde dacă o modifici.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Salvat în carte. Cartea așa cum era este în coș.';
+
+  @override
+  String get shelfDescriptionMore => 'Arată mai mult';
+
+  @override
+  String get shelfDescriptionLess => 'Arată mai puțin';
+
+  @override
   String get epubReviewUnplacedNote => 'Neplasat: rămâne în ciorna ta';
 
   @override

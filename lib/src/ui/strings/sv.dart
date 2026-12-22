@@ -909,6 +909,62 @@ final class SwedishStrings extends Strings {
       'Omslaget har angetts. Boken som den var ligger i papperskorgen.';
 
   @override
+  String get epubDetailsMenu => 'Redigera detaljer…';
+
+  @override
+  String get epubDetailsTitle => 'Redigera detaljer';
+
+  @override
+  String get epubDetailsTitleMissing => 'En bok behöver en titel.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Lägg till författare';
+
+  @override
+  String get epubDetailsSortedAs => 'Sorteras som';
+
+  @override
+  String get epubDetailsNumber => 'Nummer';
+
+  @override
+  String get epubDetailsNumberWrong =>
+      'Skriv ett tal, till exempel 3 eller 2.5.';
+
+  @override
+  String get epubDetailsYear => 'År';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Skriv året med siffror, till exempel 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Förlag';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Skriv en språkkod, till exempel sv, en eller pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Ämnen';
+
+  @override
+  String get epubDetailsAddSubject => 'Lägg till ett ämne';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Beskrivningen har formatering, som försvinner om du ändrar den.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Sparad i boken. Boken som den var ligger i papperskorgen.';
+
+  @override
+  String get shelfDescriptionMore => 'Visa mer';
+
+  @override
+  String get shelfDescriptionLess => 'Visa mindre';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Inte placerad: den blir kvar i ditt utkast';
 

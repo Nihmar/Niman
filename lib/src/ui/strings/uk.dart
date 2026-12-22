@@ -954,6 +954,60 @@ final class UkrainianStrings extends Strings {
       'Обкладинку встановлено. Книга в колишньому вигляді в кошику.';
 
   @override
+  String get epubDetailsMenu => 'Змінити відомості…';
+
+  @override
+  String get epubDetailsTitle => 'Змінити відомості';
+
+  @override
+  String get epubDetailsTitleMissing => 'Книзі потрібна назва.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Додати автора';
+
+  @override
+  String get epubDetailsSortedAs => 'Упорядкувати як';
+
+  @override
+  String get epubDetailsNumber => 'Номер';
+
+  @override
+  String get epubDetailsNumberWrong => 'Напишіть число, наприклад 3 або 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Рік';
+
+  @override
+  String get epubDetailsYearWrong => 'Напишіть рік цифрами, наприклад 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Видавець';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Напишіть код мови, наприклад uk, en або pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Теми';
+
+  @override
+  String get epubDetailsAddSubject => 'Додати тему';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Цей опис має форматування, яке зникне, якщо його змінити.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Збережено в книзі. Книга в колишньому вигляді в кошику.';
+
+  @override
+  String get shelfDescriptionMore => 'Показати більше';
+
+  @override
+  String get shelfDescriptionLess => 'Показати менше';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Не розміщено: залишається у вашій чернетці';
 

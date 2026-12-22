@@ -915,6 +915,62 @@ final class CatalanStrings extends Strings {
       'S’ha definit la coberta. El llibre tal com era és a la paperera.';
 
   @override
+  String get epubDetailsMenu => 'Edita els detalls…';
+
+  @override
+  String get epubDetailsTitle => 'Edita els detalls';
+
+  @override
+  String get epubDetailsTitleMissing => 'Un llibre necessita un títol.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Afegeix un autor';
+
+  @override
+  String get epubDetailsSortedAs => 'Ordenat com';
+
+  @override
+  String get epubDetailsNumber => 'Número';
+
+  @override
+  String get epubDetailsNumberWrong =>
+      'Escriviu un número, per exemple 3 o 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Any';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Escriviu l’any en xifres, per exemple 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Editorial';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Escriviu un codi de llengua, per exemple ca, en o pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Temes';
+
+  @override
+  String get epubDetailsAddSubject => 'Afegeix un tema';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Aquesta descripció té format, que es perd si la canvieu.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Desat al llibre. El llibre tal com era és a la paperera.';
+
+  @override
+  String get shelfDescriptionMore => 'Mostra’n més';
+
+  @override
+  String get shelfDescriptionLess => 'Mostra’n menys';
+
+  @override
   String get epubReviewUnplacedNote => 'No col·locat: es queda a l’esborrany';
 
   @override

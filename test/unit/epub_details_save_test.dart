@@ -6,6 +6,7 @@
 // ignore_for_file: missing_whitespace_between_adjacent_strings
 import 'dart:io';
 
+import 'package:drift/drift.dart' show TableUpdateQuery;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/disk_stamp.dart';
 import 'package:niman/src/epub/details/epub_author.dart';
@@ -19,6 +20,8 @@ import 'package:niman/src/epub/rewrite/epub_rewrite_result.dart';
 import 'package:niman/src/library/note_op_seams.dart' show FileReplacement;
 import 'package:niman/src/library/session.dart' show NoteOperations;
 import 'package:niman/src/reading/book_location.dart';
+import 'package:niman/src/shelf/library_shelf.dart';
+import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/epub_builder.dart';
@@ -158,6 +161,32 @@ void main() {
         .where((file) => file.path.endsWith('.epub'))
         .single;
     expect(trash.readAsBytesSync(), before);
+  });
+
+  test('the library has it as it says now, once it is read again', () async {
+    await book();
+    final books = LibraryShelf(
+      root: lib.root.path,
+      db: lib.db,
+      indexChanges: lib.db.tableUpdates(TableUpdateQuery.onTable(lib.db.notes)),
+    );
+    addTearDown(books.dispose);
+    Future<void> until(bool Function(ShelfBook book) says) async {
+      while (true) {
+        final found = await books.queries.byPaths([epubTestRel]);
+        if (found[epubTestRel] case final book? when says(book)) return;
+        await Future<void>.delayed(Duration.zero);
+      }
+    }
+
+    await books.want();
+    await until((book) => book.title == 'Zeno' && book.year == 1923);
+    final was = await load();
+    const now = EpubDetails(title: 'La coscienza di Zeno', year: 1924);
+    await save(was, was.taking(now, {...title, EpubDetailsField.year}));
+    await until(
+      (book) => book.title == 'La coscienza di Zeno' && book.year == 1924,
+    );
   });
 
   test('where the reader is and the highlights stay', () async {

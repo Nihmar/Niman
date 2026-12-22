@@ -914,6 +914,62 @@ final class SpanishStrings extends Strings {
       'Portada establecida. El libro tal como era está en la papelera.';
 
   @override
+  String get epubDetailsMenu => 'Editar detalles…';
+
+  @override
+  String get epubDetailsTitle => 'Editar detalles';
+
+  @override
+  String get epubDetailsTitleMissing => 'Un libro necesita un título.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Añadir autor';
+
+  @override
+  String get epubDetailsSortedAs => 'Ordenado como';
+
+  @override
+  String get epubDetailsNumber => 'Número';
+
+  @override
+  String get epubDetailsNumberWrong =>
+      'Escribe un número, por ejemplo 3 o 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Año';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Escribe el año en cifras, por ejemplo 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Editorial';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Escribe un código de idioma, por ejemplo es, en o pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Temas';
+
+  @override
+  String get epubDetailsAddSubject => 'Añadir un tema';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Esta descripción tiene formato, que se pierde si la cambias.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Guardado en el libro. El libro tal como era está en la papelera.';
+
+  @override
+  String get shelfDescriptionMore => 'Mostrar más';
+
+  @override
+  String get shelfDescriptionLess => 'Mostrar menos';
+
+  @override
   String get epubReviewUnplacedNote => 'Sin colocar: se queda en tu borrador';
 
   @override

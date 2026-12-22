@@ -895,6 +895,60 @@ final class EnglishStrings extends Strings {
       'Cover set. The book as it was is in the trash.';
 
   @override
+  String get epubDetailsMenu => 'Edit details…';
+
+  @override
+  String get epubDetailsTitle => 'Edit details';
+
+  @override
+  String get epubDetailsTitleMissing => 'A book needs a title.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Add author';
+
+  @override
+  String get epubDetailsSortedAs => 'Sorted as';
+
+  @override
+  String get epubDetailsNumber => 'Number';
+
+  @override
+  String get epubDetailsNumberWrong => 'Write a number, such as 3 or 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Year';
+
+  @override
+  String get epubDetailsYearWrong => 'Write a year in digits, such as 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Publisher';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Write a language code, such as en, it or pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Subjects';
+
+  @override
+  String get epubDetailsAddSubject => 'Add a subject';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'This description has formatting, which is lost if you change it.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Saved to the book. The book as it was is in the trash.';
+
+  @override
+  String get shelfDescriptionMore => 'Show more';
+
+  @override
+  String get shelfDescriptionLess => 'Show less';
+
+  @override
   String get epubReviewUnplacedNote => 'Not placed: it stays in your draft';
 
   @override

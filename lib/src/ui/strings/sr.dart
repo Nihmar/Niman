@@ -952,6 +952,60 @@ final class SerbianStrings extends Strings {
       'Насловна страна је постављена. Књига каква је била налази се у смећу.';
 
   @override
+  String get epubDetailsMenu => 'Уреди детаље…';
+
+  @override
+  String get epubDetailsTitle => 'Уреди детаље';
+
+  @override
+  String get epubDetailsTitleMissing => 'Књига мора имати наслов.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Додај аутора';
+
+  @override
+  String get epubDetailsSortedAs => 'Сортирано као';
+
+  @override
+  String get epubDetailsNumber => 'Број';
+
+  @override
+  String get epubDetailsNumberWrong => 'Упишите број, на пример 3 или 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Година';
+
+  @override
+  String get epubDetailsYearWrong => 'Упишите годину цифрама, на пример 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Издавач';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Упишите код језика, на пример sr, en или pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Теме';
+
+  @override
+  String get epubDetailsAddSubject => 'Додај тему';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Овај опис има обликовање које се губи ако га промените.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Сачувано у књизи. Књига каква је била налази се у смећу.';
+
+  @override
+  String get shelfDescriptionMore => 'Прикажи више';
+
+  @override
+  String get shelfDescriptionLess => 'Прикажи мање';
+
+  @override
   String get epubReviewUnplacedNote => 'Није смештено: остаје у вашем нацрту';
 
   @override

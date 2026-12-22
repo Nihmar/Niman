@@ -899,6 +899,61 @@ final class DanishStrings extends Strings {
       'Forsiden er angivet. Bogen, som den var, ligger i papirkurven.';
 
   @override
+  String get epubDetailsMenu => 'Rediger detaljer…';
+
+  @override
+  String get epubDetailsTitle => 'Rediger detaljer';
+
+  @override
+  String get epubDetailsTitleMissing => 'En bog skal have en titel.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Tilføj forfatter';
+
+  @override
+  String get epubDetailsSortedAs => 'Sorteres som';
+
+  @override
+  String get epubDetailsNumber => 'Nummer';
+
+  @override
+  String get epubDetailsNumberWrong =>
+      'Skriv et tal, for eksempel 3 eller 2.5.';
+
+  @override
+  String get epubDetailsYear => 'År';
+
+  @override
+  String get epubDetailsYearWrong => 'Skriv året med cifre, for eksempel 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Forlag';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Skriv en sprogkode, for eksempel da, en eller pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Emner';
+
+  @override
+  String get epubDetailsAddSubject => 'Tilføj et emne';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Beskrivelsen har formatering, som går tabt, hvis du ændrer den.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Gemt i bogen. Bogen, som den var, ligger i papirkurven.';
+
+  @override
+  String get shelfDescriptionMore => 'Vis mere';
+
+  @override
+  String get shelfDescriptionLess => 'Vis mindre';
+
+  @override
   String get epubReviewUnplacedNote => 'Ikke placeret: det bliver i din kladde';
 
   @override

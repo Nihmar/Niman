@@ -143,6 +143,47 @@ void main() {
       expect(mark.width, closeTo(open.width, 0.5));
     });
 
+    testWidgets('has a description after the review, folded when it is long', (
+      tester,
+    ) async {
+      final source = FakeLocalBookSource(book: fakeLocalBook())
+        ..description = 'A desert planet, and what grows on it. ' * 20;
+      final h = LocalBookHarness(tester, source: source);
+      await h.open(size: _phone);
+      final text = h.key('local-book-description');
+      final fold = h.key('local-book-description-fold');
+      expect(text, findsOneWidget);
+      expect(
+        tester.getTopLeft(text).dy,
+        greaterThan(tester.getBottomLeft(h.key('local-book-review')).dy),
+      );
+      final folded = tester.getSize(text).height;
+      await tester.ensureVisible(fold);
+      await tester.pumpAndSettle();
+      await tester.tap(fold);
+      await tester.pumpAndSettle();
+      expect(tester.getSize(text).height, greaterThan(folded * 2));
+      expect(find.text(AppStrings.shelfDescriptionLess), findsOneWidget);
+      await tester.ensureVisible(fold);
+      await tester.pumpAndSettle();
+      await tester.tap(fold);
+      await tester.pumpAndSettle();
+      expect(tester.getSize(text).height, folded);
+      // Asked of the file once, whatever the page is built again for.
+      expect(source.described, 1);
+    });
+
+    testWidgets('has a short description whole, and none without one', (
+      tester,
+    ) async {
+      final source = FakeLocalBookSource(book: fakeLocalBook())
+        ..description = 'A desert planet.';
+      final h = LocalBookHarness(tester, source: source);
+      await h.open(size: _phone);
+      expect(find.text('A desert planet.'), findsOneWidget);
+      expect(h.key('local-book-description-fold'), findsNothing);
+    });
+
     testWidgets('leaves the path out of the facts', (tester) async {
       final h = LocalBookHarness(tester);
       await h.open(size: _phone);
@@ -207,6 +248,36 @@ void main() {
   });
 
   group('the facts', () {
+    testWidgets(
+      'say the year, the publisher and the language in its own name',
+      (tester) async {
+        final h = LocalBookHarness(
+          tester,
+          source: FakeLocalBookSource(
+            book: fakeLocalBook(
+              year: 1965,
+              publisher: 'Chilton',
+              language: 'fr-CA',
+            ),
+          ),
+        );
+        await h.open(size: _phone);
+        expect(
+          tester.widget<Text>(h.key('local-book-facts')).data,
+          'EPUB \u00b7 1965 \u00b7 Chilton \u00b7 Fran\u00e7ais',
+        );
+      },
+    );
+
+    testWidgets('leave out a language that has no name here', (tester) async {
+      final h = LocalBookHarness(
+        tester,
+        source: FakeLocalBookSource(book: fakeLocalBook(language: 'qaa')),
+      );
+      await h.open(size: _phone);
+      expect(tester.widget<Text>(h.key('local-book-facts')).data, 'EPUB');
+    });
+
     testWidgets('leave out the origin of a book added by hand', (tester) async {
       final h = LocalBookHarness(tester, catalogs: {'c1': 'Home'});
       await h.open();

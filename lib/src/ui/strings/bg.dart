@@ -919,6 +919,61 @@ final class BulgarianStrings extends Strings {
       'Корицата е зададена. Книгата във вида, в който беше, е в кошчето.';
 
   @override
+  String get epubDetailsMenu => 'Редактиране на данните…';
+
+  @override
+  String get epubDetailsTitle => 'Редактиране на данните';
+
+  @override
+  String get epubDetailsTitleMissing => 'Книгата трябва да има заглавие.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Добавяне на автор';
+
+  @override
+  String get epubDetailsSortedAs => 'Подредено като';
+
+  @override
+  String get epubDetailsNumber => 'Номер';
+
+  @override
+  String get epubDetailsNumberWrong => 'Напишете число, например 3 или 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Година';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Напишете годината с цифри, например 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Издател';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Напишете код на език, например bg, en или pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Теми';
+
+  @override
+  String get epubDetailsAddSubject => 'Добавяне на тема';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Това описание има форматиране, което се губи, ако го промените.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Запазено в книгата. Книгата във вида, в който беше, е в кошчето.';
+
+  @override
+  String get shelfDescriptionMore => 'Показване на още';
+
+  @override
+  String get shelfDescriptionLess => 'Показване на по-малко';
+
+  @override
   String get epubReviewUnplacedNote => 'Не е поставен: остава в черновата ви';
 
   @override

@@ -789,6 +789,57 @@ final class ChineseStrings extends Strings {
   String get epubCoverSetTrash => '封面已设置。原来的书在回收站中。';
 
   @override
+  String get epubDetailsMenu => '编辑详情…';
+
+  @override
+  String get epubDetailsTitle => '编辑详情';
+
+  @override
+  String get epubDetailsTitleMissing => '书必须有书名。';
+
+  @override
+  String get epubDetailsAddAuthor => '添加作者';
+
+  @override
+  String get epubDetailsSortedAs => '排序名称';
+
+  @override
+  String get epubDetailsNumber => '编号';
+
+  @override
+  String get epubDetailsNumberWrong => '请输入数字，例如 3 或 2.5。';
+
+  @override
+  String get epubDetailsYear => '年份';
+
+  @override
+  String get epubDetailsYearWrong => '请用数字输入年份，例如 1923。';
+
+  @override
+  String get epubDetailsPublisher => '出版社';
+
+  @override
+  String get epubDetailsLanguageWrong => '请输入语言代码，例如 zh、en 或 pt-BR。';
+
+  @override
+  String get epubDetailsSubjects => '主题';
+
+  @override
+  String get epubDetailsAddSubject => '添加主题';
+
+  @override
+  String get epubDetailsDescriptionNote => '这段简介带有格式，修改后格式会丢失。';
+
+  @override
+  String get epubDetailsSavedTrash => '已保存到书中。原来的书在回收站中。';
+
+  @override
+  String get shelfDescriptionMore => '展开';
+
+  @override
+  String get shelfDescriptionLess => '收起';
+
+  @override
   String get epubReviewUnplacedNote => '未放置：保留在你的草稿中';
 
   @override

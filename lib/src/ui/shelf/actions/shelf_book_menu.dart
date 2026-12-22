@@ -28,6 +28,9 @@ enum ShelfBookAction {
   /// Puts a copy of it somewhere else.
   save,
 
+  /// Asks what it is to say of itself, and writes it into it.
+  edit,
+
   /// Asks for a picture and writes it into it as its cover.
   cover,
 
@@ -49,7 +52,7 @@ final class ShelfBookMenuSubject {
     required this.title,
     required this.rating,
     required bool read,
-    required this.takesCover,
+    required this.isRewritable,
     required this.annotates,
     required this.trash,
   }) : single = true,
@@ -63,7 +66,7 @@ final class ShelfBookMenuSubject {
     required this.annotates,
     required this.trash,
   }) : single = false,
-       takesCover = false,
+       isRewritable = false,
        rating = null,
        offersRead = true,
        offersUnread = true;
@@ -83,8 +86,9 @@ final class ShelfBookMenuSubject {
   /// Whether **Mark as unread** is.
   final bool offersUnread;
 
-  /// Whether **Set cover…** is there: for a book that can hold one.
-  final bool takesCover;
+  /// Whether **Edit details…** and **Set cover…** are there: for a book that
+  /// can be written again with a change.
+  final bool isRewritable;
 
   /// Whether the library annotates: without it a book has neither stars nor a
   /// read mark to give.
@@ -187,12 +191,18 @@ List<Widget> _entries(BuildContext context, ShelfBookMenuSubject subject) {
         Icons.save_alt_outlined,
         AppStrings.shelfSaveCopy,
       ),
-      if (subject.takesCover)
+      if (subject.isRewritable) ...[
+        entry(
+          ShelfBookAction.edit,
+          Icons.edit_outlined,
+          AppStrings.epubDetailsMenu,
+        ),
         entry(
           ShelfBookAction.cover,
           Icons.image_outlined,
           AppStrings.epubCoverMenu,
         ),
+      ],
       if (subject.single)
         entry(
           ShelfBookAction.select,

@@ -34,6 +34,7 @@ import 'package:niman/src/ui/shelf/catalog_feeds.dart';
 import 'package:niman/src/ui/shelf/catalog_probe_fn.dart';
 import 'package:niman/src/ui/shelf/catalog_thumbnail.dart';
 import 'package:niman/src/ui/shelf/cover/set_cover_flow.dart';
+import 'package:niman/src/ui/shelf/details/edit_details_flow.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_grid_controller.dart';
 import 'package:niman/src/ui/shelf/library_catalog_downloads.dart';
 import 'package:niman/src/ui/shelf/online_comic_screen.dart';
@@ -98,6 +99,9 @@ final class ShelfPlace extends ChangeNotifier {
       batch: () => pages.batch,
       open: _open,
       details: openBook,
+      editDetails: (book) => unawaited(
+        showEditDetailsFlow(context(), session: session, book: book),
+      ),
       setCover: (book) => unawaited(
         showSetCoverFlow(
           context(),

@@ -950,6 +950,60 @@ final class BelarusianStrings extends Strings {
       'Вокладка зададзена. Кніга ў ранейшым выглядзе ў кошыку.';
 
   @override
+  String get epubDetailsMenu => 'Змяніць звесткі…';
+
+  @override
+  String get epubDetailsTitle => 'Змяніць звесткі';
+
+  @override
+  String get epubDetailsTitleMissing => 'Кнізе патрэбна назва.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Дадаць аўтара';
+
+  @override
+  String get epubDetailsSortedAs => 'Упарадкаваць як';
+
+  @override
+  String get epubDetailsNumber => 'Нумар';
+
+  @override
+  String get epubDetailsNumberWrong => 'Напішыце лік, напрыклад 3 або 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Год';
+
+  @override
+  String get epubDetailsYearWrong => 'Напішыце год лічбамі, напрыклад 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Выдавец';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Напішыце код мовы, напрыклад be, en або pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Тэмы';
+
+  @override
+  String get epubDetailsAddSubject => 'Дадаць тэму';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Гэтае апісанне мае фарматаванне, якое знікне, калі яго змяніць.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Захавана ў кнізе. Кніга ў ранейшым выглядзе ў кошыку.';
+
+  @override
+  String get shelfDescriptionMore => 'Паказаць больш';
+
+  @override
+  String get shelfDescriptionLess => 'Паказаць менш';
+
+  @override
   String get epubReviewUnplacedNote => 'Не размешчана: застаецца ў чарнавіку';
 
   @override

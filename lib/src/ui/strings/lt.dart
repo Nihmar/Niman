@@ -930,6 +930,62 @@ final class LithuanianStrings extends Strings {
       'Viršelis nustatytas. Knyga tokia, kokia buvo, yra šiukšlinėje.';
 
   @override
+  String get epubDetailsMenu => 'Redaguoti informaciją…';
+
+  @override
+  String get epubDetailsTitle => 'Redaguoti informaciją';
+
+  @override
+  String get epubDetailsTitleMissing => 'Knygai reikia pavadinimo.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Pridėti autorių';
+
+  @override
+  String get epubDetailsSortedAs => 'Rikiuojama kaip';
+
+  @override
+  String get epubDetailsNumber => 'Numeris';
+
+  @override
+  String get epubDetailsNumberWrong =>
+      'Įrašykite skaičių, pavyzdžiui, 3 arba 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Metai';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Įrašykite metus skaitmenimis, pavyzdžiui, 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Leidykla';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Įrašykite kalbos kodą, pavyzdžiui, lt, en arba pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Temos';
+
+  @override
+  String get epubDetailsAddSubject => 'Pridėti temą';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Šis aprašymas turi formatavimą, kuris dings, jei jį pakeisite.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Išsaugota knygoje. Knyga tokia, kokia buvo, yra šiukšlinėje.';
+
+  @override
+  String get shelfDescriptionMore => 'Rodyti daugiau';
+
+  @override
+  String get shelfDescriptionLess => 'Rodyti mažiau';
+
+  @override
   String get epubReviewUnplacedNote => 'Nepadėta: lieka jūsų juodraštyje';
 
   @override

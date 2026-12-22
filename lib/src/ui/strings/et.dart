@@ -895,6 +895,61 @@ final class EstonianStrings extends Strings {
       'Kaas on määratud. Raamat sellisena, nagu see oli, on prügikastis.';
 
   @override
+  String get epubDetailsMenu => 'Muuda andmeid…';
+
+  @override
+  String get epubDetailsTitle => 'Muuda andmeid';
+
+  @override
+  String get epubDetailsTitleMissing => 'Raamatul peab olema pealkiri.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Lisa autor';
+
+  @override
+  String get epubDetailsSortedAs => 'Järjestatakse kui';
+
+  @override
+  String get epubDetailsNumber => 'Number';
+
+  @override
+  String get epubDetailsNumberWrong => 'Kirjuta arv, näiteks 3 või 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Aasta';
+
+  @override
+  String get epubDetailsYearWrong => 'Kirjuta aasta numbritega, näiteks 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Kirjastus';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Kirjuta keelekood, näiteks et, en või pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Teemad';
+
+  @override
+  String get epubDetailsAddSubject => 'Lisa teema';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Sellel kirjeldusel on vormindus, mis läheb muutmisel kaotsi.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Raamatusse salvestatud. Raamat sellisena, nagu see oli, on '
+      'prügikastis.';
+
+  @override
+  String get shelfDescriptionMore => 'Näita rohkem';
+
+  @override
+  String get shelfDescriptionLess => 'Näita vähem';
+
+  @override
   String get epubReviewUnplacedNote => 'Paigutamata: jääb sinu mustandisse';
 
   @override

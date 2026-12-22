@@ -904,6 +904,61 @@ final class FinnishStrings extends Strings {
       'Kansi asetettu. Kirja entisessä muodossaan on roskakorissa.';
 
   @override
+  String get epubDetailsMenu => 'Muokkaa tietoja…';
+
+  @override
+  String get epubDetailsTitle => 'Muokkaa tietoja';
+
+  @override
+  String get epubDetailsTitleMissing => 'Kirja tarvitsee nimen.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Lisää tekijä';
+
+  @override
+  String get epubDetailsSortedAs => 'Lajitellaan nimellä';
+
+  @override
+  String get epubDetailsNumber => 'Numero';
+
+  @override
+  String get epubDetailsNumberWrong => 'Kirjoita luku, esimerkiksi 3 tai 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Vuosi';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Kirjoita vuosi numeroin, esimerkiksi 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Kustantaja';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Kirjoita kielikoodi, esimerkiksi fi, en tai pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Aiheet';
+
+  @override
+  String get epubDetailsAddSubject => 'Lisää aihe';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Kuvauksessa on muotoiluja, jotka häviävät, jos muutat sitä.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Tallennettu kirjaan. Kirja entisessä muodossaan on roskakorissa.';
+
+  @override
+  String get shelfDescriptionMore => 'Näytä enemmän';
+
+  @override
+  String get shelfDescriptionLess => 'Näytä vähemmän';
+
+  @override
   String get epubReviewUnplacedNote => 'Ei sijoitettu: jää luonnokseesi';
 
   @override
