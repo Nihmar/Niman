@@ -5076,6 +5076,44 @@ final class BosnianStrings extends Strings {
   String get highlightPink => 'Ružičasta';
 
   @override
+  String get selectionListen => 'Slušaj';
+
+  @override
+  String get highlightInYellow => 'Istakni žutom';
+
+  @override
+  String get highlightInGreen => 'Istakni zelenom';
+
+  @override
+  String get highlightInBlue => 'Istakni plavom';
+
+  @override
+  String get highlightInPink => 'Istakni ružičastom';
+
+  @override
+  String get otherApps => 'Druge aplikacije';
+
+  @override
+  String otherAppsCount(int count) =>
+      'Prevodioci, asistenti, pretraga · $count';
+
+  @override
+  String get otherAppsPinned => 'Prikačene';
+
+  @override
+  String get otherAppsAll => 'Sve';
+
+  @override
+  String get otherAppsPinHint =>
+      'Čioda stavlja aplikaciju na prvi list, iznad „Druge aplikacije“.';
+
+  @override
+  String otherAppsFailed(String app) => '$app nije mogla preuzeti tekst';
+
+  @override
+  String get otherAppsBack => 'Nazad na Više';
+
+  @override
   String get highlightCopy => 'Kopiraj';
 
   @override

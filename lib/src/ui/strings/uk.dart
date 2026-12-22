@@ -5096,6 +5096,43 @@ final class UkrainianStrings extends Strings {
   String get highlightPink => 'Рожевий';
 
   @override
+  String get selectionListen => 'Слухати';
+
+  @override
+  String get highlightInYellow => 'Виділити жовтим';
+
+  @override
+  String get highlightInGreen => 'Виділити зеленим';
+
+  @override
+  String get highlightInBlue => 'Виділити синім';
+
+  @override
+  String get highlightInPink => 'Виділити рожевим';
+
+  @override
+  String get otherApps => 'Інші застосунки';
+
+  @override
+  String otherAppsCount(int count) => 'Перекладачі, помічники, пошук · $count';
+
+  @override
+  String get otherAppsPinned => 'Закріплені';
+
+  @override
+  String get otherAppsAll => 'Усі';
+
+  @override
+  String get otherAppsPinHint =>
+      'Шпилька ставить застосунок на перший аркуш, над «Іншими застосунками».';
+
+  @override
+  String otherAppsFailed(String app) => '$app не зміг прийняти текст';
+
+  @override
+  String get otherAppsBack => 'Назад до «Ще»';
+
+  @override
   String get highlightCopy => 'Копіювати';
 
   @override

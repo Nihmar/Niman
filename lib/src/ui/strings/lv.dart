@@ -4979,6 +4979,43 @@ final class LatvianStrings extends Strings {
   String get highlightPink => 'Rozā';
 
   @override
+  String get selectionListen => 'Klausīties';
+
+  @override
+  String get highlightInYellow => 'Izcelt dzeltenā krāsā';
+
+  @override
+  String get highlightInGreen => 'Izcelt zaļā krāsā';
+
+  @override
+  String get highlightInBlue => 'Izcelt zilā krāsā';
+
+  @override
+  String get highlightInPink => 'Izcelt rozā krāsā';
+
+  @override
+  String get otherApps => 'Citas lietotnes';
+
+  @override
+  String otherAppsCount(int count) => 'Tulkotāji, palīgi, meklēšana · $count';
+
+  @override
+  String get otherAppsPinned => 'Piespraustās';
+
+  @override
+  String get otherAppsAll => 'Visas';
+
+  @override
+  String get otherAppsPinHint =>
+      'Kniepadata novieto lietotni pirmajā lapā, virs “Citas lietotnes”.';
+
+  @override
+  String otherAppsFailed(String app) => '$app nevarēja saņemt tekstu';
+
+  @override
+  String get otherAppsBack => 'Atpakaļ uz Vairāk';
+
+  @override
   String get highlightCopy => 'Kopēt';
 
   @override

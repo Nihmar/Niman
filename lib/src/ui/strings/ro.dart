@@ -5120,6 +5120,44 @@ final class RomanianStrings extends Strings {
   String get highlightPink => 'Roz';
 
   @override
+  String get selectionListen => 'Ascultă';
+
+  @override
+  String get highlightInYellow => 'Evidențiază cu galben';
+
+  @override
+  String get highlightInGreen => 'Evidențiază cu verde';
+
+  @override
+  String get highlightInBlue => 'Evidențiază cu albastru';
+
+  @override
+  String get highlightInPink => 'Evidențiază cu roz';
+
+  @override
+  String get otherApps => 'Alte aplicații';
+
+  @override
+  String otherAppsCount(int count) =>
+      'Traducători, asistenți, căutare · $count';
+
+  @override
+  String get otherAppsPinned => 'Fixate';
+
+  @override
+  String get otherAppsAll => 'Toate';
+
+  @override
+  String get otherAppsPinHint =>
+      'Pioneza pune o aplicație pe prima foaie, deasupra „Alte aplicații”.';
+
+  @override
+  String otherAppsFailed(String app) => '$app nu a putut prelua textul';
+
+  @override
+  String get otherAppsBack => 'Înapoi la Mai mult';
+
+  @override
   String get highlightCopy => 'Copiază';
 
   @override

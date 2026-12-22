@@ -5064,6 +5064,44 @@ final class ItalianStrings extends Strings {
   String get highlightPink => 'Rosa';
 
   @override
+  String get selectionListen => 'Ascolta';
+
+  @override
+  String get highlightInYellow => 'Evidenzia in giallo';
+
+  @override
+  String get highlightInGreen => 'Evidenzia in verde';
+
+  @override
+  String get highlightInBlue => 'Evidenzia in blu';
+
+  @override
+  String get highlightInPink => 'Evidenzia in rosa';
+
+  @override
+  String get otherApps => 'Altre app';
+
+  @override
+  String otherAppsCount(int count) =>
+      'Traduttori, assistenti, ricerca: $count app';
+
+  @override
+  String get otherAppsPinned => 'In primo piano';
+
+  @override
+  String get otherAppsAll => 'Tutte';
+
+  @override
+  String get otherAppsPinHint =>
+      'La puntina porta un’app nel primo foglio, sopra «Altre app».';
+
+  @override
+  String otherAppsFailed(String app) => '$app non ha potuto prendere il testo';
+
+  @override
+  String get otherAppsBack => 'Torna ad Altro';
+
+  @override
   String get highlightCopy => 'Copia';
 
   @override

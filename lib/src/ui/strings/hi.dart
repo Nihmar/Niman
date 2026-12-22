@@ -4944,6 +4944,43 @@ final class HindiStrings extends Strings {
   String get highlightPink => 'गुलाबी';
 
   @override
+  String get selectionListen => 'सुनें';
+
+  @override
+  String get highlightInYellow => 'पीले रंग से हाइलाइट करें';
+
+  @override
+  String get highlightInGreen => 'हरे रंग से हाइलाइट करें';
+
+  @override
+  String get highlightInBlue => 'नीले रंग से हाइलाइट करें';
+
+  @override
+  String get highlightInPink => 'गुलाबी रंग से हाइलाइट करें';
+
+  @override
+  String get otherApps => 'अन्य ऐप';
+
+  @override
+  String otherAppsCount(int count) => 'अनुवादक, सहायक, खोज: $count ऐप';
+
+  @override
+  String get otherAppsPinned => 'पिन किए गए';
+
+  @override
+  String get otherAppsAll => 'सभी';
+
+  @override
+  String get otherAppsPinHint =>
+      'पिन ऐप को पहली शीट पर, “अन्य ऐप” के ऊपर रखता है।';
+
+  @override
+  String otherAppsFailed(String app) => '$app यह टेक्स्ट नहीं ले सका';
+
+  @override
+  String get otherAppsBack => '“और” पर वापस';
+
+  @override
   String get highlightCopy => 'कॉपी करें';
 
   @override

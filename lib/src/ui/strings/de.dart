@@ -5128,6 +5128,45 @@ final class GermanStrings extends Strings {
   String get highlightPink => 'Rosa';
 
   @override
+  String get selectionListen => 'Anhören';
+
+  @override
+  String get highlightInYellow => 'Gelb markieren';
+
+  @override
+  String get highlightInGreen => 'Grün markieren';
+
+  @override
+  String get highlightInBlue => 'Blau markieren';
+
+  @override
+  String get highlightInPink => 'Rosa markieren';
+
+  @override
+  String get otherApps => 'Andere Apps';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Übersetzer, Assistenten, Suche: 1 App'
+      : 'Übersetzer, Assistenten, Suche: $count Apps';
+
+  @override
+  String get otherAppsPinned => 'Angepinnt';
+
+  @override
+  String get otherAppsAll => 'Alle';
+
+  @override
+  String get otherAppsPinHint =>
+      'Die Pinnnadel setzt eine App auf das erste Blatt, über „Andere Apps“.';
+
+  @override
+  String otherAppsFailed(String app) => '$app konnte den Text nicht übernehmen';
+
+  @override
+  String get otherAppsBack => 'Zurück zu Mehr';
+
+  @override
   String get highlightCopy => 'Kopieren';
 
   @override

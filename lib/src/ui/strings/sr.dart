@@ -5070,6 +5070,44 @@ final class SerbianStrings extends Strings {
   String get highlightPink => 'Розе';
 
   @override
+  String get selectionListen => 'Слушај';
+
+  @override
+  String get highlightInYellow => 'Истакни жутом';
+
+  @override
+  String get highlightInGreen => 'Истакни зеленом';
+
+  @override
+  String get highlightInBlue => 'Истакни плавом';
+
+  @override
+  String get highlightInPink => 'Истакни розом';
+
+  @override
+  String get otherApps => 'Друге апликације';
+
+  @override
+  String otherAppsCount(int count) =>
+      'Преводиоци, асистенти, претрага · $count';
+
+  @override
+  String get otherAppsPinned => 'Закачене';
+
+  @override
+  String get otherAppsAll => 'Све';
+
+  @override
+  String get otherAppsPinHint =>
+      'Чиода ставља апликацију на први лист, изнад „Друге апликације“.';
+
+  @override
+  String otherAppsFailed(String app) => '$app није могла да преузме текст';
+
+  @override
+  String get otherAppsBack => 'Назад на Више';
+
+  @override
   String get highlightCopy => 'Копирај';
 
   @override

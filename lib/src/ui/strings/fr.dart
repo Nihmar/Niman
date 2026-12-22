@@ -5169,6 +5169,46 @@ final class FrenchStrings extends Strings {
   String get highlightPink => 'Rose';
 
   @override
+  String get selectionListen => 'Écouter';
+
+  @override
+  String get highlightInYellow => 'Surligner en jaune';
+
+  @override
+  String get highlightInGreen => 'Surligner en vert';
+
+  @override
+  String get highlightInBlue => 'Surligner en bleu';
+
+  @override
+  String get highlightInPink => 'Surligner en rose';
+
+  @override
+  String get otherApps => 'Autres applis';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Traducteurs, assistants, recherche : 1 appli'
+      : 'Traducteurs, assistants, recherche : $count applis';
+
+  @override
+  String get otherAppsPinned => 'Épinglées';
+
+  @override
+  String get otherAppsAll => 'Toutes';
+
+  @override
+  String get otherAppsPinHint =>
+      'L’épingle place une appli sur la première feuille, au-dessus de « '
+      'Autres applis ».';
+
+  @override
+  String otherAppsFailed(String app) => '$app n’a pas pu recevoir le texte';
+
+  @override
+  String get otherAppsBack => 'Retour à Plus';
+
+  @override
   String get highlightCopy => 'Copier';
 
   @override

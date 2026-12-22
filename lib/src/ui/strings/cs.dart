@@ -5024,6 +5024,43 @@ final class CzechStrings extends Strings {
   String get highlightPink => 'Růžová';
 
   @override
+  String get selectionListen => 'Poslouchat';
+
+  @override
+  String get highlightInYellow => 'Zvýraznit žlutě';
+
+  @override
+  String get highlightInGreen => 'Zvýraznit zeleně';
+
+  @override
+  String get highlightInBlue => 'Zvýraznit modře';
+
+  @override
+  String get highlightInPink => 'Zvýraznit růžově';
+
+  @override
+  String get otherApps => 'Další aplikace';
+
+  @override
+  String otherAppsCount(int count) => 'Překladače, asistenti, hledání · $count';
+
+  @override
+  String get otherAppsPinned => 'Připnuté';
+
+  @override
+  String get otherAppsAll => 'Všechny';
+
+  @override
+  String get otherAppsPinHint =>
+      'Špendlík dá aplikaci na první list, nad „Další aplikace“.';
+
+  @override
+  String otherAppsFailed(String app) => 'Aplikace $app text nepřevzala';
+
+  @override
+  String get otherAppsBack => 'Zpět na Více';
+
+  @override
   String get highlightCopy => 'Kopírovat';
 
   @override

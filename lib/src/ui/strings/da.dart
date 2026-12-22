@@ -4979,6 +4979,45 @@ final class DanishStrings extends Strings {
   String get highlightPink => 'Lyserød';
 
   @override
+  String get selectionListen => 'Lyt';
+
+  @override
+  String get highlightInYellow => 'Fremhæv med gult';
+
+  @override
+  String get highlightInGreen => 'Fremhæv med grønt';
+
+  @override
+  String get highlightInBlue => 'Fremhæv med blåt';
+
+  @override
+  String get highlightInPink => 'Fremhæv med lyserødt';
+
+  @override
+  String get otherApps => 'Andre apps';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Oversættere, assistenter, søgning: 1 app'
+      : 'Oversættere, assistenter, søgning: $count apps';
+
+  @override
+  String get otherAppsPinned => 'Fastgjorte';
+
+  @override
+  String get otherAppsAll => 'Alle';
+
+  @override
+  String get otherAppsPinHint =>
+      'Nålen sætter en app på det første ark, over »Andre apps«.';
+
+  @override
+  String otherAppsFailed(String app) => '$app kunne ikke tage imod teksten';
+
+  @override
+  String get otherAppsBack => 'Tilbage til Mere';
+
+  @override
   String get highlightCopy => 'Kopiér';
 
   @override

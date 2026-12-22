@@ -2736,6 +2736,42 @@ abstract base class Strings {
   /// A highlight colour, as a swatch is named.
   String get highlightPink;
 
+  /// The selection bar's button that reads aloud from the selection.
+  String get selectionListen;
+
+  /// The selection bar's dot that highlights the passage in a colour.
+  String get highlightInYellow;
+
+  /// The selection bar's dot that highlights the passage in a colour.
+  String get highlightInGreen;
+
+  /// The selection bar's dot that highlights the passage in a colour.
+  String get highlightInBlue;
+
+  /// The selection bar's dot that highlights the passage in a colour.
+  String get highlightInPink;
+
+  /// The Android apps that take a selection's text: the row and its sheet.
+  String get otherApps;
+
+  /// Under [otherApps]: what they are, and [count] of them.
+  String otherAppsCount(int count);
+
+  /// Over the pinned ones, in the sheet of [otherApps].
+  String get otherAppsPinned;
+
+  /// Over the others, in the sheet of [otherApps].
+  String get otherAppsAll;
+
+  /// At the foot of the sheet of [otherApps]: what its pins do.
+  String get otherAppsPinHint;
+
+  /// [app], a name, is gone or did not take the text handed to it.
+  String otherAppsFailed(String app);
+
+  /// The arrow from [otherApps] to the sheet of [tabMore].
+  String get otherAppsBack;
+
   /// A highlight's action: copies its passage.
   String get highlightCopy;
 

@@ -5177,6 +5177,47 @@ final class GreekStrings extends Strings {
   String get highlightPink => 'Ροζ';
 
   @override
+  String get selectionListen => 'Ακρόαση';
+
+  @override
+  String get highlightInYellow => 'Επισήμανση με κίτρινο';
+
+  @override
+  String get highlightInGreen => 'Επισήμανση με πράσινο';
+
+  @override
+  String get highlightInBlue => 'Επισήμανση με μπλε';
+
+  @override
+  String get highlightInPink => 'Επισήμανση με ροζ';
+
+  @override
+  String get otherApps => 'Άλλες εφαρμογές';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Μεταφραστές, βοηθοί, αναζήτηση: 1 εφαρμογή'
+      : 'Μεταφραστές, βοηθοί, αναζήτηση: $count εφαρμογές';
+
+  @override
+  String get otherAppsPinned => 'Καρφιτσωμένες';
+
+  @override
+  String get otherAppsAll => 'Όλες';
+
+  @override
+  String get otherAppsPinHint =>
+      'Η πινέζα βάζει μια εφαρμογή στο πρώτο φύλλο, πάνω από τις «Άλλες '
+      'εφαρμογές».';
+
+  @override
+  String otherAppsFailed(String app) =>
+      'Η εφαρμογή $app δεν μπόρεσε να λάβει το κείμενο';
+
+  @override
+  String get otherAppsBack => 'Πίσω στα Περισσότερα';
+
+  @override
   String get highlightCopy => 'Αντιγραφή';
 
   @override

@@ -5040,6 +5040,46 @@ final class AlbanianStrings extends Strings {
   String get highlightPink => 'Rozë';
 
   @override
+  String get selectionListen => 'Dëgjo';
+
+  @override
+  String get highlightInYellow => 'Thekso me të verdhë';
+
+  @override
+  String get highlightInGreen => 'Thekso me të gjelbër';
+
+  @override
+  String get highlightInBlue => 'Thekso me blu';
+
+  @override
+  String get highlightInPink => 'Thekso me rozë';
+
+  @override
+  String get otherApps => 'Aplikacione të tjera';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Përkthyes, asistentë, kërkim: 1 aplikacion'
+      : 'Përkthyes, asistentë, kërkim: $count aplikacione';
+
+  @override
+  String get otherAppsPinned => 'Të fiksuara';
+
+  @override
+  String get otherAppsAll => 'Të gjitha';
+
+  @override
+  String get otherAppsPinHint =>
+      'Gjilpëra e vendos një aplikacion në fletën e parë, mbi «Aplikacione të '
+      'tjera».';
+
+  @override
+  String otherAppsFailed(String app) => '$app nuk mundi ta merrte tekstin';
+
+  @override
+  String get otherAppsBack => 'Kthehu te Më shumë';
+
+  @override
   String get highlightCopy => 'Kopjo';
 
   @override

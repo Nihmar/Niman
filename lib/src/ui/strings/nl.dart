@@ -5086,6 +5086,45 @@ final class DutchStrings extends Strings {
   String get highlightPink => 'Roze';
 
   @override
+  String get selectionListen => 'Luisteren';
+
+  @override
+  String get highlightInYellow => 'Geel markeren';
+
+  @override
+  String get highlightInGreen => 'Groen markeren';
+
+  @override
+  String get highlightInBlue => 'Blauw markeren';
+
+  @override
+  String get highlightInPink => 'Roze markeren';
+
+  @override
+  String get otherApps => 'Andere apps';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Vertalers, assistenten, zoeken: 1 app'
+      : 'Vertalers, assistenten, zoeken: $count apps';
+
+  @override
+  String get otherAppsPinned => 'Vastgezet';
+
+  @override
+  String get otherAppsAll => 'Alle';
+
+  @override
+  String get otherAppsPinHint =>
+      'De punaise zet een app op het eerste blad, boven ‘Andere apps’.';
+
+  @override
+  String otherAppsFailed(String app) => '$app kon de tekst niet overnemen';
+
+  @override
+  String get otherAppsBack => 'Terug naar Meer';
+
+  @override
   String get highlightCopy => 'Kopiëren';
 
   @override

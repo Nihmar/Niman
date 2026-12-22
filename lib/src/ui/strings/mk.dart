@@ -5053,6 +5053,45 @@ final class MacedonianStrings extends Strings {
   String get highlightPink => 'Розова';
 
   @override
+  String get selectionListen => 'Слушај';
+
+  @override
+  String get highlightInYellow => 'Истакни со жолта';
+
+  @override
+  String get highlightInGreen => 'Истакни со зелена';
+
+  @override
+  String get highlightInBlue => 'Истакни со сина';
+
+  @override
+  String get highlightInPink => 'Истакни со розова';
+
+  @override
+  String get otherApps => 'Други апликации';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Преведувачи, асистенти, пребарување: 1 апликација'
+      : 'Преведувачи, асистенти, пребарување: $count апликации';
+
+  @override
+  String get otherAppsPinned => 'Прикачени';
+
+  @override
+  String get otherAppsAll => 'Сите';
+
+  @override
+  String get otherAppsPinHint =>
+      'Шпенадлата ја става апликацијата на првиот лист, над „Други апликации“.';
+
+  @override
+  String otherAppsFailed(String app) => '$app не можеше да го преземе текстот';
+
+  @override
+  String get otherAppsBack => 'Назад на Повеќе';
+
+  @override
   String get highlightCopy => 'Копирај';
 
   @override

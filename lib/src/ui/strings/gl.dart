@@ -5042,6 +5042,46 @@ final class GalicianStrings extends Strings {
   String get highlightPink => 'Rosa';
 
   @override
+  String get selectionListen => 'Escoitar';
+
+  @override
+  String get highlightInYellow => 'Destacar en amarelo';
+
+  @override
+  String get highlightInGreen => 'Destacar en verde';
+
+  @override
+  String get highlightInBlue => 'Destacar en azul';
+
+  @override
+  String get highlightInPink => 'Destacar en rosa';
+
+  @override
+  String get otherApps => 'Outras aplicacións';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Tradutores, asistentes, busca: 1 aplicación'
+      : 'Tradutores, asistentes, busca: $count aplicacións';
+
+  @override
+  String get otherAppsPinned => 'Fixadas';
+
+  @override
+  String get otherAppsAll => 'Todas';
+
+  @override
+  String get otherAppsPinHint =>
+      'A chincheta pon unha aplicación na primeira folla, enriba de «Outras '
+      'aplicacións».';
+
+  @override
+  String otherAppsFailed(String app) => '$app non puido recibir o texto';
+
+  @override
+  String get otherAppsBack => 'Volver a Máis';
+
+  @override
   String get highlightCopy => 'Copiar';
 
   @override

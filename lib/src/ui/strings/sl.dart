@@ -5042,6 +5042,44 @@ final class SlovenianStrings extends Strings {
   String get highlightPink => 'Roza';
 
   @override
+  String get selectionListen => 'Poslušaj';
+
+  @override
+  String get highlightInYellow => 'Označi z rumeno';
+
+  @override
+  String get highlightInGreen => 'Označi z zeleno';
+
+  @override
+  String get highlightInBlue => 'Označi z modro';
+
+  @override
+  String get highlightInPink => 'Označi z roza';
+
+  @override
+  String get otherApps => 'Druge aplikacije';
+
+  @override
+  String otherAppsCount(int count) =>
+      'Prevajalniki, pomočniki, iskanje · $count';
+
+  @override
+  String get otherAppsPinned => 'Pripete';
+
+  @override
+  String get otherAppsAll => 'Vse';
+
+  @override
+  String get otherAppsPinHint =>
+      'Bucika postavi aplikacijo na prvi list, nad »Druge aplikacije«.';
+
+  @override
+  String otherAppsFailed(String app) => '$app ni mogla prevzeti besedila';
+
+  @override
+  String get otherAppsBack => 'Nazaj na Več';
+
+  @override
   String get highlightCopy => 'Kopiraj';
 
   @override

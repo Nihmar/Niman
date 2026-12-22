@@ -5095,6 +5095,46 @@ final class CatalanStrings extends Strings {
   String get highlightPink => 'Rosa';
 
   @override
+  String get selectionListen => 'Escolta';
+
+  @override
+  String get highlightInYellow => 'Ressalta en groc';
+
+  @override
+  String get highlightInGreen => 'Ressalta en verd';
+
+  @override
+  String get highlightInBlue => 'Ressalta en blau';
+
+  @override
+  String get highlightInPink => 'Ressalta en rosa';
+
+  @override
+  String get otherApps => 'Altres aplicacions';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Traductors, assistents, cerca: 1 aplicació'
+      : 'Traductors, assistents, cerca: $count aplicacions';
+
+  @override
+  String get otherAppsPinned => 'Fixades';
+
+  @override
+  String get otherAppsAll => 'Totes';
+
+  @override
+  String get otherAppsPinHint =>
+      'La xinxeta posa una aplicació al primer full, damunt d’«Altres '
+      'aplicacions».';
+
+  @override
+  String otherAppsFailed(String app) => '$app no ha pogut rebre el text';
+
+  @override
+  String get otherAppsBack => 'Torna a Més';
+
+  @override
   String get highlightCopy => 'Copia';
 
   @override

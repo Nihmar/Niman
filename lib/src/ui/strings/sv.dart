@@ -5036,6 +5036,45 @@ final class SwedishStrings extends Strings {
   String get highlightPink => 'Rosa';
 
   @override
+  String get selectionListen => 'Lyssna';
+
+  @override
+  String get highlightInYellow => 'Markera i gult';
+
+  @override
+  String get highlightInGreen => 'Markera i grönt';
+
+  @override
+  String get highlightInBlue => 'Markera i blått';
+
+  @override
+  String get highlightInPink => 'Markera i rosa';
+
+  @override
+  String get otherApps => 'Andra appar';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Översättare, assistenter, sökning: 1 app'
+      : 'Översättare, assistenter, sökning: $count appar';
+
+  @override
+  String get otherAppsPinned => 'Fästa';
+
+  @override
+  String get otherAppsAll => 'Alla';
+
+  @override
+  String get otherAppsPinHint =>
+      'Nålen sätter en app på det första bladet, ovanför ”Andra appar”.';
+
+  @override
+  String otherAppsFailed(String app) => '$app kunde inte ta emot texten';
+
+  @override
+  String get otherAppsBack => 'Tillbaka till Mer';
+
+  @override
   String get highlightCopy => 'Kopiera';
 
   @override
