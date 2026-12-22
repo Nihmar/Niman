@@ -83,8 +83,11 @@ final class PhoneNavigation {
   /// Whether [tab] is a place of the bar.
   bool inBar(ShellTab tab) => plan.bar.any((d) => d.tab == tab);
 
-  /// Whether [tab] is a place under More.
-  bool inMore(ShellTab tab) => plan.more.any((d) => d.tab == tab);
+  /// Whether [tab] is a place that lives under More, which More is marked for
+  /// however it was opened. Search, the quick note and Settings have ways in
+  /// of their own on every place, so they mark More only when opened from it.
+  bool _livesInMore(ShellTab tab) =>
+      plan.more.any((d) => d.tab == tab && barPlaces.contains(d.name));
 
   /// Whether a page is on screen: a place the bar does not hold, with its
   /// back arrow.
@@ -95,7 +98,7 @@ final class PhoneNavigation {
     if (more.value) return (tab: null, more: true);
     final tab = nav.tab;
     if (inBar(tab)) return (tab: tab, more: false);
-    if (inMore(tab) || _originMore) return (tab: null, more: true);
+    if (_livesInMore(tab) || _originMore) return (tab: null, more: true);
     final origin = _originTab;
     return (tab: origin != null && inBar(origin) ? origin : null, more: false);
   }

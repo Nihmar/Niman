@@ -4681,7 +4681,9 @@ final class JapaneseStrings extends Strings {
   String get settingsAreaNavigation => 'ナビゲーション';
 
   @override
-  String get navigationIntro => 'ナビゲーションの並び順と表示する項目。非表示にした項目もコマンドパレットから開けます。';
+  String get navigationIntro =>
+      '場所を好きなところへドラッグします。非表示にした場所もコマンドパレットから開けます。'
+      'パソコンでは、左の列に非表示以外のすべてがこの順で並びます。';
 
   @override
   String get navigationScopeLibrary => 'このライブラリ';
@@ -4694,7 +4696,23 @@ final class JapaneseStrings extends Strings {
   @override
   String get navigationPhoneBar => 'スマートフォンのバー';
   @override
-  String get navigationPhoneBarHint => 'バーに置けるのは4か所までで、残りは「その他」にあります。';
+  String get navigationSectionBar => 'バーの中';
+  @override
+  String get navigationSectionMore => '「その他」の中';
+  @override
+  String get navigationSectionHidden => '非表示';
+  @override
+  String get navigationNothingHidden => '非表示の場所はありません';
+  @override
+  String get navigationMoveToBar => 'バーへ移動';
+  @override
+  String get navigationMoveUnderMore => '「その他」へ移動';
+  @override
+  String get navigationBarFull => 'バーに置けるのは4か所までです。先に1つ外してください';
+  @override
+  String get navigationLastInBar => 'バーには必ず1か所残ります';
+  @override
+  String navigationNotInBar(String place) => '$placeはバーに置けません';
   @override
   String backToPlace(String place) => '$placeに戻る';
   @override

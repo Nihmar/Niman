@@ -1,6 +1,6 @@
 // The phone's More sheet: the New sheet's panel over the place on screen —
-// the places the bar does not hold and Settings as tiles, the library's own
-// rows as smaller rows. Back and a tap outside put it away; Back from a place
+// what Settings → Navigation has under More as tiles, the library's own rows
+// as smaller rows. Back and a tap outside put it away; Back from a place
 // opened under More brings it back over the place it came from.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -138,6 +138,93 @@ void main() {
     await settle(tester);
     expect(key('more-sheet'), findsOneWidget);
     expect(bar(tester).moreSelected, isTrue);
+  });
+
+  /// The tiles, in the order they are drawn: a row at a time.
+  List<String> tiles(WidgetTester tester) {
+    final found = [
+      for (final d in shellDestinations())
+        (
+          name: d.name,
+          at: key(
+            d.name == 'settings' ? 'more-settings' : 'more-place-${d.name}',
+          ),
+        ),
+    ].where((tile) => tile.at.evaluate().isNotEmpty).toList();
+    Offset at(Finder finder) => tester.getTopLeft(finder);
+    found.sort((a, b) {
+      final (one, two) = (at(a.at), at(b.at));
+      return one.dy == two.dy
+          ? one.dx.compareTo(two.dx)
+          : one.dy.compareTo(two.dy);
+    });
+    return [for (final tile in found) tile.name];
+  }
+
+  /// What Settings writes with Search and the quick note put under More, and
+  /// Settings first.
+  Future<void> allUnderMore(WidgetTester tester) async {
+    await controller.ops!.setNavigation(
+      const NavigationLayout(
+        order: [
+          'home',
+          'files',
+          'todo',
+          'journal',
+          'settings',
+          'search',
+          'quicknote',
+          'study',
+          'shelf',
+        ],
+      ),
+      onDevice: false,
+    );
+    controller.notify();
+    await settle(tester);
+  }
+
+  testWidgets('draws what Navigation has under More, in its order', (
+    tester,
+  ) async {
+    await boot(tester);
+    await openMore(tester);
+    expect(tiles(tester), ['shelf', 'study', 'settings']);
+    await tester.binding.handlePopRoute();
+    await settle(tester);
+
+    await allUnderMore(tester);
+    await openMore(tester);
+    expect(tiles(tester), [
+      'settings',
+      'search',
+      'quicknote',
+      'study',
+      'shelf',
+    ]);
+  });
+
+  testWidgets('Search from More is a page of More; from the magnifier it is '
+      "the place's", (tester) async {
+    await boot(tester);
+    await allUnderMore(tester);
+    await openMore(tester);
+    await tester.tap(key('more-place-search'));
+    await settle(tester);
+    expect(key('more-sheet'), findsNothing);
+    expect(key('hidden-tab-back'), findsOneWidget);
+    expect(bar(tester).moreSelected, isTrue);
+    await tester.tap(key('hidden-tab-back'));
+    await settle(tester);
+    expect(key('more-sheet'), findsOneWidget);
+    expect(bar(tester).moreSelected, isTrue);
+
+    await tester.binding.handlePopRoute();
+    await settle(tester);
+    await tester.tap(key('phone-search'));
+    await settle(tester);
+    expect(bar(tester).moreSelected, isFalse);
+    expect(bar(tester).selected, ShellTab.files);
   });
 
   testWidgets('Back and a tap outside put it away, leaving the tab it was '

@@ -5159,8 +5159,9 @@ final class FinnishStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Navigoinnin järjestys ja sen näyttämät kohteet. Piilotettu kohde '
-      'löytyy yhä komentopaletista.';
+      'Vedä paikka sinne, minne haluat sen; piilotettu löytyy yhä '
+      'komentopaletista. Tietokoneella vasen sarake näyttää kaikki paitsi '
+      'piilotetut tässä järjestyksessä.';
 
   @override
   String get navigationScopeLibrary => 'Tämä kirjasto';
@@ -5173,8 +5174,24 @@ final class FinnishStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Puhelimen palkki';
   @override
-  String get navigationPhoneBarHint =>
-      'Palkissa on enintään neljä paikkaa, loput ovat kohdassa Lisää.';
+  String get navigationSectionBar => 'Palkissa';
+  @override
+  String get navigationSectionMore => 'Kohdassa Lisää';
+  @override
+  String get navigationSectionHidden => 'Piilotetut';
+  @override
+  String get navigationNothingHidden => 'Mitään ei ole piilotettu';
+  @override
+  String get navigationMoveToBar => 'Siirrä palkkiin';
+  @override
+  String get navigationMoveUnderMore => 'Siirrä kohtaan Lisää';
+  @override
+  String get navigationBarFull =>
+      'Palkkiin mahtuu neljä paikkaa: ota ensin yksi pois';
+  @override
+  String get navigationLastInBar => 'Yksi paikka jää aina palkkiin';
+  @override
+  String navigationNotInBar(String place) => '$place ei voi olla palkissa';
   @override
   String backToPlace(String place) => 'takaisin: $place';
   @override

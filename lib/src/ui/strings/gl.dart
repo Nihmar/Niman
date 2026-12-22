@@ -5160,8 +5160,9 @@ final class GalicianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'A orde da navegación e os destinos que mostra. Un oculto segue na '
-      'paleta de comandos.';
+      'Arrastra un lugar a onde o queiras; un oculto segue na paleta de '
+      'comandos. Nun ordenador, a columna da esquerda mostra todos agás os '
+      'ocultos, nesta orde.';
 
   @override
   String get navigationScopeLibrary => 'Esta biblioteca';
@@ -5174,8 +5175,24 @@ final class GalicianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Barra do teléfono';
   @override
-  String get navigationPhoneBarHint =>
-      'Ata catro lugares quedan na barra; os demais están en «Máis».';
+  String get navigationSectionBar => 'Na barra';
+  @override
+  String get navigationSectionMore => 'En «Máis»';
+  @override
+  String get navigationSectionHidden => 'Agochados';
+  @override
+  String get navigationNothingHidden => 'Non hai nada agochado';
+  @override
+  String get navigationMoveToBar => 'Mover á barra';
+  @override
+  String get navigationMoveUnderMore => 'Mover a «Máis»';
+  @override
+  String get navigationBarFull =>
+      'Na barra caben catro lugares: quita un primeiro';
+  @override
+  String get navigationLastInBar => 'Un lugar queda sempre na barra';
+  @override
+  String navigationNotInBar(String place) => '$place non pode estar na barra';
   @override
   String backToPlace(String place) => 'volver a $place';
   @override

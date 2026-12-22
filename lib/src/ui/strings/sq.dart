@@ -5157,8 +5157,9 @@ final class AlbanianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Renditja e navigimit dhe destinacionet që shfaq. Një i fshehur mbetet '
-      'në paletën e komandave.';
+      'Tërhiqni një vend ku e doni; një i fshehur mbetet në paletën e '
+      'komandave. Në kompjuter, shtylla majtas i shfaq të gjitha përveç të '
+      'fshehurave, në këtë renditje.';
 
   @override
   String get navigationScopeLibrary => 'Kjo bibliotekë';
@@ -5171,8 +5172,24 @@ final class AlbanianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Shiriti i telefonit';
   @override
-  String get navigationPhoneBarHint =>
-      'Deri në katër vende qëndrojnë në shirit, të tjerat janë te «Më shumë».';
+  String get navigationSectionBar => 'Në shirit';
+  @override
+  String get navigationSectionMore => 'Te «Më shumë»';
+  @override
+  String get navigationSectionHidden => 'Të fshehura';
+  @override
+  String get navigationNothingHidden => 'Asgjë nuk është fshehur';
+  @override
+  String get navigationMoveToBar => 'Zhvendos në shirit';
+  @override
+  String get navigationMoveUnderMore => 'Zhvendos te «Më shumë»';
+  @override
+  String get navigationBarFull => 'Shiriti mban katër vende: hiqni një më parë';
+  @override
+  String get navigationLastInBar => 'Një vend mbetet gjithmonë në shirit';
+  @override
+  String navigationNotInBar(String place) =>
+      '$place nuk mund të rrijë në shirit';
   @override
   String backToPlace(String place) => 'kthehu te $place';
   @override

@@ -5064,8 +5064,8 @@ final class EstonianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Navigeerimise järjekord ja sihtkohad, mida see näitab. Peidetud '
-      'sihtkoht jääb käsupaletti.';
+      'Lohista koht sinna, kuhu soovid; peidetud koht jääb käsupaletti. '
+      'Arvutis näitab vasak veerg selles järjekorras kõiki peale peidetute.';
 
   @override
   String get navigationScopeLibrary => 'See teek';
@@ -5078,8 +5078,23 @@ final class EstonianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Telefoni riba';
   @override
-  String get navigationPhoneBarHint =>
-      'Ribal on kuni neli kohta, ülejäänud on jaotises „Veel“.';
+  String get navigationSectionBar => 'Ribal';
+  @override
+  String get navigationSectionMore => 'Jaotises „Veel“';
+  @override
+  String get navigationSectionHidden => 'Peidetud';
+  @override
+  String get navigationNothingHidden => 'Midagi pole peidetud';
+  @override
+  String get navigationMoveToBar => 'Teisalda ribale';
+  @override
+  String get navigationMoveUnderMore => 'Teisalda jaotisse „Veel“';
+  @override
+  String get navigationBarFull => 'Ribale mahub neli kohta: võta enne üks ära';
+  @override
+  String get navigationLastInBar => 'Üks koht jääb alati ribale';
+  @override
+  String navigationNotInBar(String place) => '$place ei saa ribal olla';
   @override
   String backToPlace(String place) => 'tagasi: $place';
   @override

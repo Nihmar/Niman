@@ -5096,8 +5096,9 @@ final class DanishStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Navigationens rækkefølge og de destinationer, den viser. En skjult '
-      'forbliver i kommandopaletten.';
+      'Træk et sted derhen, hvor du vil have det; et skjult bliver i '
+      'kommandopaletten. På en computer viser kolonnen til venstre alle '
+      'undtagen de skjulte, i denne rækkefølge.';
 
   @override
   String get navigationScopeLibrary => 'Dette bibliotek';
@@ -5110,8 +5111,24 @@ final class DanishStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Telefonens bjælke';
   @override
-  String get navigationPhoneBarHint =>
-      'Op til fire steder i bjælken, resten ligger under Mere.';
+  String get navigationSectionBar => 'I bjælken';
+  @override
+  String get navigationSectionMore => 'Under Mere';
+  @override
+  String get navigationSectionHidden => 'Skjult';
+  @override
+  String get navigationNothingHidden => 'Intet er skjult';
+  @override
+  String get navigationMoveToBar => 'Flyt til bjælken';
+  @override
+  String get navigationMoveUnderMore => 'Flyt under Mere';
+  @override
+  String get navigationBarFull =>
+      'Bjælken har plads til fire steder: tag først et ud';
+  @override
+  String get navigationLastInBar => 'Ét sted bliver altid i bjælken';
+  @override
+  String navigationNotInBar(String place) => '$place kan ikke stå i bjælken';
   @override
   String backToPlace(String place) => 'tilbage til $place';
   @override

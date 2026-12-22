@@ -5295,8 +5295,9 @@ final class GreekStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Η σειρά της πλοήγησης και οι προορισμοί που δείχνει. Ένας κρυμμένος '
-      'μένει στην παλέτα εντολών.';
+      'Σύρετε ένα μέρος εκεί που το θέλετε· ένα κρυφό μένει στην παλέτα '
+      'εντολών. Σε υπολογιστή η στήλη αριστερά τα δείχνει όλα εκτός από τα '
+      'κρυφά, με αυτή τη σειρά.';
 
   @override
   String get navigationScopeLibrary => 'Αυτή η βιβλιοθήκη';
@@ -5309,9 +5310,24 @@ final class GreekStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Γραμμή τηλεφώνου';
   @override
-  String get navigationPhoneBarHint =>
-      'Έως τέσσερα μέρη μένουν στη γραμμή, τα υπόλοιπα είναι στο '
-      '«Περισσότερα».';
+  String get navigationSectionBar => 'Στη γραμμή';
+  @override
+  String get navigationSectionMore => 'Στο «Περισσότερα»';
+  @override
+  String get navigationSectionHidden => 'Κρυφά';
+  @override
+  String get navigationNothingHidden => 'Τίποτα δεν είναι κρυφό';
+  @override
+  String get navigationMoveToBar => 'Μετακίνηση στη γραμμή';
+  @override
+  String get navigationMoveUnderMore => 'Μετακίνηση στο «Περισσότερα»';
+  @override
+  String get navigationBarFull =>
+      'Η γραμμή χωράει τέσσερα μέρη: βγάλτε πρώτα ένα';
+  @override
+  String get navigationLastInBar => 'Ένα μέρος μένει πάντα στη γραμμή';
+  @override
+  String navigationNotInBar(String place) => 'Δεν μπαίνει στη γραμμή: $place';
   @override
   String backToPlace(String place) => 'πίσω στο $place';
   @override

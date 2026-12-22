@@ -6,6 +6,8 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/core/settings/navigation_layout.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/ui/navigation_refusal_text.dart';
+import 'package:niman/src/ui/navigation_sections.dart';
 import 'package:niman/src/ui/rail/rail_place_menu.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/shell_navigation_state.dart';
@@ -60,7 +62,10 @@ final class ShellPlaceMenu {
         beside: contentTabs.contains(tab),
         canBeside: nav.beside == tab || room(),
         hide: !lockedDestinations.contains(destination.name),
-        canHide: nav.destinationCount > minShownDestinations,
+        hideRefused: switch (_hidden(_layout, destination.name).refused) {
+          final refusal? => navigationRefusalText(refusal, destination.label),
+          null => null,
+        },
       ),
     );
     if (choice == null || !mounted()) return;
@@ -74,8 +79,20 @@ final class ShellPlaceMenu {
     }
   }
 
-  /// Takes [name] off the rail, through the write Settings → Navigation's
-  /// switch makes: this device's layout when it has one, else the library's.
+  /// The layout the rail was placed by.
+  NavigationLayout get _layout => nav.layout ?? const NavigationLayout();
+
+  /// [layout] with [name] hidden, as Settings → Navigation hides it.
+  NavigationMove _hidden(NavigationLayout layout, String name) =>
+      moveDestination(
+        layout,
+        name,
+        to: NavigationSection.hidden,
+        features: controller.librarySettings.features.value,
+      );
+
+  /// Takes [name] off the rail, through the write Settings → Navigation
+  /// makes: this device's layout when it has one, else the library's.
   Future<void> _hide(String name) async {
     final ops = controller.ops;
     if (ops == null) return;
@@ -83,11 +100,7 @@ final class ShellPlaceMenu {
     final layout =
         navigation.device ?? navigation.library ?? const NavigationLayout();
     await ops.setNavigation(
-      hidingDestination(
-        layout,
-        name,
-        features: controller.librarySettings.features.value,
-      ),
+      _hidden(layout, name).layout,
       onDevice: navigation.device != null,
     );
     controller.notify();

@@ -5157,8 +5157,9 @@ final class SlovakStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Poradie navigácie a ciele, ktoré zobrazuje. Skrytý cieľ zostáva v '
-      'palete príkazov.';
+      'Presuňte miesto tam, kde ho chcete mať; skryté zostáva v palete '
+      'príkazov. Na počítači stĺpec vľavo ukazuje všetky okrem skrytých, v '
+      'tomto poradí.';
 
   @override
   String get navigationScopeLibrary => 'Táto knižnica';
@@ -5171,8 +5172,24 @@ final class SlovakStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Lišta telefónu';
   @override
-  String get navigationPhoneBarHint =>
-      'V lište sú najviac štyri miesta, ostatné sú pod položkou „Viac“.';
+  String get navigationSectionBar => 'V lište';
+  @override
+  String get navigationSectionMore => 'Pod „Viac“';
+  @override
+  String get navigationSectionHidden => 'Skryté';
+  @override
+  String get navigationNothingHidden => 'Nič nie je skryté';
+  @override
+  String get navigationMoveToBar => 'Presunúť do lišty';
+  @override
+  String get navigationMoveUnderMore => 'Presunúť pod „Viac“';
+  @override
+  String get navigationBarFull =>
+      'Do lišty sa zmestia štyri miesta: najprv jedno vyberte';
+  @override
+  String get navigationLastInBar => 'Jedno miesto v lište vždy zostáva';
+  @override
+  String navigationNotInBar(String place) => '$place nemôže byť v lište';
   @override
   String backToPlace(String place) => 'späť na $place';
   @override

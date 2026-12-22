@@ -2823,7 +2823,18 @@ abstract base class Strings {
   String get navigationScopeDevice;
   String get tabMore;
   String get navigationPhoneBar;
-  String get navigationPhoneBarHint;
+
+  /// The sections of Settings → Navigation, the moves of a place's menu, and
+  /// why one is refused.
+  String get navigationSectionBar;
+  String get navigationSectionMore;
+  String get navigationSectionHidden;
+  String get navigationNothingHidden;
+  String get navigationMoveToBar;
+  String get navigationMoveUnderMore;
+  String get navigationBarFull;
+  String get navigationLastInBar;
+  String navigationNotInBar(String place);
   String backToPlace(String place);
   String get morePlaces;
   String get moreImportConvert;

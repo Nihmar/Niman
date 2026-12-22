@@ -5210,8 +5210,9 @@ final class UkrainianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Порядок навігації та пункти, які вона показує. Прихований пункт '
-      'лишається в палітрі команд.';
+      'Перетягніть місце туди, де воно має бути; приховане лишається в '
+      'палітрі команд. На комп’ютері стовпець ліворуч показує всі, крім '
+      'прихованих, у цьому порядку.';
 
   @override
   String get navigationScopeLibrary => 'Ця бібліотека';
@@ -5224,8 +5225,24 @@ final class UkrainianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Панель телефона';
   @override
-  String get navigationPhoneBarHint =>
-      'На панелі до чотирьох місць, решта — у «Ще».';
+  String get navigationSectionBar => 'На панелі';
+  @override
+  String get navigationSectionMore => 'У «Ще»';
+  @override
+  String get navigationSectionHidden => 'Приховані';
+  @override
+  String get navigationNothingHidden => 'Нічого не приховано';
+  @override
+  String get navigationMoveToBar => 'Перемістити на панель';
+  @override
+  String get navigationMoveUnderMore => 'Перемістити в «Ще»';
+  @override
+  String get navigationBarFull =>
+      'На панелі вміщається чотири місця: спершу заберіть одне';
+  @override
+  String get navigationLastInBar => 'Одне місце завжди лишається на панелі';
+  @override
+  String navigationNotInBar(String place) => '$place не може бути на панелі';
   @override
   String backToPlace(String place) => 'назад до $place';
   @override

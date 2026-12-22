@@ -5240,8 +5240,9 @@ final class PolishStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Kolejność nawigacji i miejsca, które pokazuje. Ukryte miejsce zostaje '
-      'w palecie poleceń.';
+      'Przeciągnij miejsce tam, gdzie chcesz; ukryte zostaje w palecie '
+      'poleceń. Na komputerze kolumna po lewej pokazuje wszystkie poza '
+      'ukrytymi, w tej kolejności.';
 
   @override
   String get navigationScopeLibrary => 'Ta biblioteka';
@@ -5254,9 +5255,24 @@ final class PolishStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Pasek telefonu';
   @override
-  String get navigationPhoneBarHint =>
-      'Na pasku jest miejsce na cztery pozycje, pozostałe są w sekcji '
-      '„Więcej”.';
+  String get navigationSectionBar => 'Na pasku';
+  @override
+  String get navigationSectionMore => 'W sekcji „Więcej”';
+  @override
+  String get navigationSectionHidden => 'Ukryte';
+  @override
+  String get navigationNothingHidden => 'Nic nie jest ukryte';
+  @override
+  String get navigationMoveToBar => 'Przenieś na pasek';
+  @override
+  String get navigationMoveUnderMore => 'Przenieś do „Więcej”';
+  @override
+  String get navigationBarFull =>
+      'Na pasku mieszczą się cztery miejsca: najpierw zdejmij jedno';
+  @override
+  String get navigationLastInBar => 'Jedno miejsce zawsze zostaje na pasku';
+  @override
+  String navigationNotInBar(String place) => '$place nie może być na pasku';
   @override
   String backToPlace(String place) => 'wróć do: $place';
   @override

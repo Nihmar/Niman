@@ -5157,8 +5157,9 @@ final class SlovenianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Vrstni red krmarjenja in cilji, ki jih prikazuje. Skrit cilj ostane v '
-      'paleti ukazov.';
+      'Povlecite mesto tja, kjer ga želite; skrito ostane v paleti ukazov. Na '
+      'računalniku stolpec na levi prikazuje vsa razen skritih, v tem vrstnem '
+      'redu.';
 
   @override
   String get navigationScopeLibrary => 'Ta knjižnica';
@@ -5171,8 +5172,24 @@ final class SlovenianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Vrstica telefona';
   @override
-  String get navigationPhoneBarHint =>
-      'V vrstici so največ štiri mesta, druga so pod »Več«.';
+  String get navigationSectionBar => 'V vrstici';
+  @override
+  String get navigationSectionMore => 'Pod »Več«';
+  @override
+  String get navigationSectionHidden => 'Skrita';
+  @override
+  String get navigationNothingHidden => 'Nič ni skrito';
+  @override
+  String get navigationMoveToBar => 'Premakni v vrstico';
+  @override
+  String get navigationMoveUnderMore => 'Premakni pod »Več«';
+  @override
+  String get navigationBarFull =>
+      'V vrstico gredo štiri mesta: najprej eno odstranite';
+  @override
+  String get navigationLastInBar => 'Eno mesto vedno ostane v vrstici';
+  @override
+  String navigationNotInBar(String place) => '$place ne more biti v vrstici';
   @override
   String backToPlace(String place) => 'nazaj na $place';
   @override

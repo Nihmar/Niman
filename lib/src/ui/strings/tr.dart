@@ -5050,8 +5050,9 @@ final class TurkishStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Gezinmenin sırası ve gösterdiği hedefler. Gizlenen bir hedef komut '
-      'paletinde kalır.';
+      'Bir yeri istediğiniz yere sürükleyin; gizlenen bir yer komut paletinde '
+      'kalır. Bilgisayarda soldaki sütun, gizliler dışında hepsini bu sırayla '
+      'gösterir.';
 
   @override
   String get navigationScopeLibrary => 'Bu kitaplık';
@@ -5064,8 +5065,23 @@ final class TurkishStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Telefon çubuğu';
   @override
-  String get navigationPhoneBarHint =>
-      'Çubukta en fazla dört yer durur, diğerleri Daha fazla altındadır.';
+  String get navigationSectionBar => 'Çubukta';
+  @override
+  String get navigationSectionMore => 'Daha fazla altında';
+  @override
+  String get navigationSectionHidden => 'Gizli';
+  @override
+  String get navigationNothingHidden => 'Gizli bir şey yok';
+  @override
+  String get navigationMoveToBar => 'Çubuğa taşı';
+  @override
+  String get navigationMoveUnderMore => 'Daha fazla altına taşı';
+  @override
+  String get navigationBarFull => 'Çubuk dört yer alır: önce birini çıkarın';
+  @override
+  String get navigationLastInBar => 'Çubukta her zaman bir yer kalır';
+  @override
+  String navigationNotInBar(String place) => '$place çubukta duramaz';
   @override
   String backToPlace(String place) => '$place sayfasına dön';
   @override

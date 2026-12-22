@@ -5243,8 +5243,9 @@ final class GermanStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Die Reihenfolge der Navigation und die Ziele, die sie zeigt. Ein '
-      'ausgeblendetes bleibt in der Befehlspalette.';
+      'Zieh einen Ort dorthin, wo du ihn haben willst; ein ausgeblendeter '
+      'bleibt in der Befehlspalette. Am Computer zeigt die Spalte links alle '
+      'außer den ausgeblendeten, in dieser Reihenfolge.';
 
   @override
   String get navigationScopeLibrary => 'Diese Bibliothek';
@@ -5257,8 +5258,25 @@ final class GermanStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Leiste auf dem Telefon';
   @override
-  String get navigationPhoneBarHint =>
-      'Bis zu vier Orte stehen in der Leiste, die übrigen unter „Mehr“.';
+  String get navigationSectionBar => 'In der Leiste';
+  @override
+  String get navigationSectionMore => 'Unter „Mehr“';
+  @override
+  String get navigationSectionHidden => 'Ausgeblendet';
+  @override
+  String get navigationNothingHidden => 'Nichts ist ausgeblendet';
+  @override
+  String get navigationMoveToBar => 'In die Leiste verschieben';
+  @override
+  String get navigationMoveUnderMore => 'Unter „Mehr“ verschieben';
+  @override
+  String get navigationBarFull =>
+      'In die Leiste passen vier Orte: Nimm zuerst einen heraus';
+  @override
+  String get navigationLastInBar => 'Ein Ort bleibt immer in der Leiste';
+  @override
+  String navigationNotInBar(String place) =>
+      '$place kann nicht in der Leiste stehen';
   @override
   String backToPlace(String place) => 'zurück zu $place';
   @override

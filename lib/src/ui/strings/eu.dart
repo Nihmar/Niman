@@ -5181,8 +5181,9 @@ final class BasqueStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Nabigazioaren ordena eta erakusten dituen helmugak. Ezkutatutako bat '
-      'komando-paletan geratzen da.';
+      'Arrastatu leku bat nahi duzun tokira; ezkutatutakoa komando-paletan '
+      'geratzen da. Ordenagailuan, ezkerreko zutabeak guztiak erakusten ditu, '
+      'ezkutukoak izan ezik, ordena honetan.';
 
   @override
   String get navigationScopeLibrary => 'Liburutegi hau';
@@ -5195,9 +5196,24 @@ final class BasqueStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Telefonoaren barra';
   @override
-  String get navigationPhoneBarHint =>
-      'Gehienez lau toki geratzen dira barran, gainerakoak «Gehiago» atalean '
-      'daude.';
+  String get navigationSectionBar => 'Barran';
+  @override
+  String get navigationSectionMore => '«Gehiago» atalean';
+  @override
+  String get navigationSectionHidden => 'Ezkutuak';
+  @override
+  String get navigationNothingHidden => 'Ez dago ezer ezkutatuta';
+  @override
+  String get navigationMoveToBar => 'Eraman barrara';
+  @override
+  String get navigationMoveUnderMore => 'Eraman «Gehiago» atalera';
+  @override
+  String get navigationBarFull =>
+      'Barran lau leku sartzen dira: kendu bat lehenik';
+  @override
+  String get navigationLastInBar => 'Leku bat beti geratzen da barran';
+  @override
+  String navigationNotInBar(String place) => '$place ezin da barran egon';
   @override
   String backToPlace(String place) => 'itzuli hona: $place';
   @override

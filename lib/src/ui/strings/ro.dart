@@ -5235,8 +5235,9 @@ final class RomanianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Ordinea navigării și destinațiile pe care le arată. Una ascunsă rămâne '
-      'în paleta de comenzi.';
+      'Trage un loc acolo unde îl vrei; unul ascuns rămâne în paleta de '
+      'comenzi. Pe un computer, coloana din stânga le arată pe toate în afară '
+      'de cele ascunse, în această ordine.';
 
   @override
   String get navigationScopeLibrary => 'Această bibliotecă';
@@ -5249,8 +5250,24 @@ final class RomanianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Bara telefonului';
   @override
-  String get navigationPhoneBarHint =>
-      'În bară rămân până la patru locuri, celelalte sunt la „Mai mult”.';
+  String get navigationSectionBar => 'În bară';
+  @override
+  String get navigationSectionMore => 'La „Mai mult”';
+  @override
+  String get navigationSectionHidden => 'Ascunse';
+  @override
+  String get navigationNothingHidden => 'Nimic nu este ascuns';
+  @override
+  String get navigationMoveToBar => 'Mută în bară';
+  @override
+  String get navigationMoveUnderMore => 'Mută la „Mai mult”';
+  @override
+  String get navigationBarFull =>
+      'În bară încap patru locuri: scoate mai întâi unul';
+  @override
+  String get navigationLastInBar => 'Un loc rămâne mereu în bară';
+  @override
+  String navigationNotInBar(String place) => '$place nu poate sta în bară';
   @override
   String backToPlace(String place) => 'înapoi la $place';
   @override

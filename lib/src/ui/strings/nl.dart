@@ -5203,8 +5203,9 @@ final class DutchStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'De volgorde van de navigatie en de bestemmingen die ze toont. Een '
-      'verborgen bestemming blijft in het opdrachtenpalet.';
+      'Sleep een plaats waar je haar wilt; een verborgen plaats blijft in het '
+      'opdrachtenpalet. Op een computer toont de kolom links alles behalve de '
+      'verborgen plaatsen, in deze volgorde.';
 
   @override
   String get navigationScopeLibrary => 'Deze bibliotheek';
@@ -5217,8 +5218,24 @@ final class DutchStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Telefoonbalk';
   @override
-  String get navigationPhoneBarHint =>
-      'Maximaal vier plaatsen staan in de balk, de rest staat onder Meer.';
+  String get navigationSectionBar => 'In de balk';
+  @override
+  String get navigationSectionMore => 'Onder Meer';
+  @override
+  String get navigationSectionHidden => 'Verborgen';
+  @override
+  String get navigationNothingHidden => 'Er is niets verborgen';
+  @override
+  String get navigationMoveToBar => 'Naar de balk verplaatsen';
+  @override
+  String get navigationMoveUnderMore => 'Onder Meer verplaatsen';
+  @override
+  String get navigationBarFull =>
+      'In de balk passen vier plaatsen: haal er eerst een uit';
+  @override
+  String get navigationLastInBar => 'Eén plaats blijft altijd in de balk';
+  @override
+  String navigationNotInBar(String place) => '$place kan niet in de balk staan';
   @override
   String backToPlace(String place) => 'terug naar $place';
   @override

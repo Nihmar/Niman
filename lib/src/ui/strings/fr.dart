@@ -5288,8 +5288,9 @@ final class FrenchStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      "L'ordre de la navigation et les destinations qu'elle affiche. Une "
-      'destination masquée reste dans la palette de commandes.';
+      'Faites glisser un lieu là où vous le voulez ; un lieu masqué reste '
+      'dans la palette de commandes. Sur un ordinateur, la colonne de gauche '
+      'les affiche tous sauf les masqués, dans cet ordre.';
 
   @override
   String get navigationScopeLibrary => 'Cette bibliothèque';
@@ -5302,9 +5303,25 @@ final class FrenchStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Barre du téléphone';
   @override
-  String get navigationPhoneBarHint =>
-      'Jusqu’à quatre lieux restent dans la barre, les autres sont sous « '
-      'Plus ».';
+  String get navigationSectionBar => 'Dans la barre';
+  @override
+  String get navigationSectionMore => 'Sous « Plus »';
+  @override
+  String get navigationSectionHidden => 'Masqués';
+  @override
+  String get navigationNothingHidden => 'Rien n’est masqué';
+  @override
+  String get navigationMoveToBar => 'Déplacer dans la barre';
+  @override
+  String get navigationMoveUnderMore => 'Déplacer sous « Plus »';
+  @override
+  String get navigationBarFull =>
+      'La barre contient quatre lieux : retirez-en un d’abord';
+  @override
+  String get navigationLastInBar => 'Un lieu reste toujours dans la barre';
+  @override
+  String navigationNotInBar(String place) =>
+      '$place ne peut pas être dans la barre';
   @override
   String backToPlace(String place) => 'retour à $place';
   @override

@@ -5159,8 +5159,9 @@ final class PortugueseStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'A ordem da navegação e os destinos que ela mostra. Um destino oculto '
-      'continua na paleta de comandos.';
+      'Arraste um lugar para onde o quiser; um oculto continua na paleta de '
+      'comandos. No computador, a coluna da esquerda mostra todos menos os '
+      'ocultos, nesta ordem.';
 
   @override
   String get navigationScopeLibrary => 'Esta biblioteca';
@@ -5173,8 +5174,24 @@ final class PortugueseStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Barra do telefone';
   @override
-  String get navigationPhoneBarHint =>
-      'Até quatro lugares ficam na barra; os outros estão em «Mais».';
+  String get navigationSectionBar => 'Na barra';
+  @override
+  String get navigationSectionMore => 'Em «Mais»';
+  @override
+  String get navigationSectionHidden => 'Ocultos';
+  @override
+  String get navigationNothingHidden => 'Nada está oculto';
+  @override
+  String get navigationMoveToBar => 'Mover para a barra';
+  @override
+  String get navigationMoveUnderMore => 'Mover para «Mais»';
+  @override
+  String get navigationBarFull =>
+      'A barra tem quatro lugares: retire um primeiro';
+  @override
+  String get navigationLastInBar => 'Um lugar fica sempre na barra';
+  @override
+  String navigationNotInBar(String place) => '$place não pode ficar na barra';
   @override
   String backToPlace(String place) => 'voltar a $place';
   @override

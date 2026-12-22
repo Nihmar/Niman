@@ -5169,8 +5169,9 @@ final class MacedonianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Редоследот на навигацијата и одредиштата што ги прикажува. Скриеното '
-      'одредиште останува во палетата со команди.';
+      'Повлечете место таму каде што го сакате; скриеното останува во '
+      'палетата со команди. На компјутер колоната лево ги прикажува сите '
+      'освен скриените, по овој редослед.';
 
   @override
   String get navigationScopeLibrary => 'Оваа библиотека';
@@ -5183,8 +5184,25 @@ final class MacedonianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Лента на телефонот';
   @override
-  String get navigationPhoneBarHint =>
-      'Во лентата има најмногу четири места, другите се под „Повеќе“.';
+  String get navigationSectionBar => 'Во лентата';
+  @override
+  String get navigationSectionMore => 'Под „Повеќе“';
+  @override
+  String get navigationSectionHidden => 'Скриени';
+  @override
+  String get navigationNothingHidden => 'Ништо не е скриено';
+  @override
+  String get navigationMoveToBar => 'Премести во лентата';
+  @override
+  String get navigationMoveUnderMore => 'Премести под „Повеќе“';
+  @override
+  String get navigationBarFull =>
+      'Во лентата има четири места: прво извадете едно';
+  @override
+  String get navigationLastInBar => 'Едно место секогаш останува во лентата';
+  @override
+  String navigationNotInBar(String place) =>
+      '$place не може да биде во лентата';
   @override
   String backToPlace(String place) => 'назад кон $place';
   @override
