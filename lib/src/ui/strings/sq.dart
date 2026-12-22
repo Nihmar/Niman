@@ -65,9 +65,12 @@ final class AlbanianStrings extends Strings {
   @override
   String get trashTitle => 'Koshi';
   @override
+  String get trashOpenTitle => 'Hap koshin';
+  @override
+  String get trashUseTitle => 'Përdor koshin';
+  @override
   String get trashSubtitle =>
-      'Elementët e fshirë shkojnë në .trash/ (jo aktiv = fshirje '
-      'përfundimtare)';
+      'Kur është çaktivizuar, fshirja është përfundimtare';
   @override
   String get trashAutoEmptyTitle => 'Zbrazje automatike e koshit';
   @override
@@ -100,19 +103,30 @@ final class AlbanianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Tastatura te hapja';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Tregon tastaturën sapo hapet shënima (jo aktiv = me prekje e parë)';
+      'Shfaq tastierën sapo hapet një shënim. Kur është çaktivizuar, me '
+      'prekjen e parë.';
   @override
   String get editorKindSource => 'Burimi Markdown';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
   String get editorKindSourceSubtitle =>
-      'Burimi Markdown, ashtu siç është shkruar';
+      'Teksti me simbolet e tij, si # dhe **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Tekst i formatuar, redaktohet në vend';
   @override
+  String get editorKindLastOn =>
+      'Të paktën një redaktues duhet të mbetet i aktivizuar';
+  @override
   String get settingsFolderToCreate => 'për t\u2019u krijuar';
+  @override
+  String get settingsFolderOnUse =>
+      'Një dosje që mungon krijohet herën e parë që duhet.';
+  @override
+  String get settingsFolderIsFile => 'Ka një skedar me këtë emër';
+  @override
+  String get settingsFolderUnreadable => 'Nuk mund të lexohet';
   @override
   String get settingsSearchHint => 'Kërko në cilësimet';
   @override
@@ -179,6 +193,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get settingsToggleOff => 'Joaktiv';
   @override
+  String settingTurnOnFirst(String setting) => 'Aktivizoni më parë „$setting”';
+  @override
   String get switchToWysiwygTooltip => 'Kalo te redaktori WYSIWYG';
   @override
   String get switchToSourceTooltip => 'Kalo te burimi Markdown';
@@ -230,6 +246,8 @@ final class AlbanianStrings extends Strings {
       'Niman $version është i disponueshëm';
   @override
   String get updateUpToDate => 'Niman është i përditësuar';
+  @override
+  String get updateNoneFound => 'Ende nuk është gjetur version i ri';
   @override
   String get updateCheckFailed => 'Kontrolli i përditësimeve dështoi';
   @override
@@ -969,6 +987,9 @@ final class AlbanianStrings extends Strings {
   String get epubStatusClockTitle => 'Ora në ekran të plotë';
   @override
   String get epubStatusBatteryTitle => 'Bateria në ekran të plotë';
+  @override
+  String get epubStatusSubtitle =>
+      'Gjatë leximit të një libri në ekran të plotë';
 
   // Books: read aloud (#1276).
   @override
@@ -2092,8 +2113,8 @@ final class AlbanianStrings extends Strings {
   String get reminderShowTokensTitle => 'Etiketa në njoftimet e kujtesave';
   @override
   String get reminderShowTokensSubtitle =>
-      'Ruan +projekt, @kontekst dhe #etiketë në tekstin e njoftimit. '
-      'Jo aktiv shfaq vetëm detyrën që e keni vendosur.';
+      'Mban +projekt, @kontekst dhe #etiketë te njoftimi. Kur është '
+      'çaktivizuar, vetëm tekstin e detyrës.';
   @override
   String get todoReminderFixAction => 'Hap vendosjet';
   @override
@@ -3562,7 +3583,7 @@ final class AlbanianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Versionet që ruhen';
   @override
-  String get historyVersionsSubtitle => 'Për çdo shënim, në .history/';
+  String get historyVersionsSubtitle => 'Për çdo shënim';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Asnjë' : '$count';
   @override
@@ -3571,6 +3592,8 @@ final class AlbanianStrings extends Strings {
   String get historyIntervalSubtitle =>
       'Ndërsa shkruani; fillimi i ndryshimit të një shënimi ruan gjithmonë '
       'një';
+  @override
+  String get historyIntervalOff => 'Nuk ruhet asnjë version';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override
@@ -3697,8 +3720,6 @@ final class AlbanianStrings extends Strings {
   String get transcriptionReplace => 'Zëvendëso';
   @override
   String get settingsSectionSync => 'Sinkronizimi';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Nuk është konfiguruar për këtë bibliotekë';
   @override
@@ -4767,7 +4788,7 @@ final class AlbanianStrings extends Strings {
   String get ocrLanguageTitle => 'Gjuha e parazgjedhur';
 
   @override
-  String get ocrAlsoTitle => 'Gjithashtu';
+  String get ocrAlsoTitle => 'Gjuha e dytë';
 
   @override
   String get ocrAlsoSubtitle => 'Për faqe që përziejnë dy gjuhë';
@@ -5199,9 +5220,8 @@ final class AlbanianStrings extends Strings {
   String get featureNameWidgets => 'Widget-et e ekranit kryesor';
   @override
   String get featuresDescription =>
-      'Çfarë përdor kjo bibliotekë. Kur çaktivizohet, fshihet kudo dhe puna e '
-      'saj në sfond ndalon; në skedarët tuaj nuk ndryshohet e nuk fshihet '
-      'asgjë.';
+      'Çfarë përdor kjo bibliotekë. Çaktivizimi nuk fshin asgjë nga skedarët '
+      'tuaj.';
   @override
   String get featuresPresetLabel => 'Paravendosje';
   @override
@@ -5235,8 +5255,54 @@ final class AlbanianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Kërkon: $feature';
   @override
-  String get featureOffSearch =>
-      'Çaktivizuar: pa ekran e komanda kërkimi; indeksi vazhdon të mbahet';
+  String get featureAboutSearch => 'Gjen fjalë në të gjitha shënimet';
+  @override
+  String get featureAboutQuickNote => 'Një shënim gjithmonë pranë jush';
+  @override
+  String get featureAboutTemplates =>
+      'Shënime të reja që nisin tashmë të plotësuara';
+  @override
+  String get featureAboutCapture => 'Ruan faqe uebi dhe citime si shënime';
+  @override
+  String get featureAboutTodo => 'Gjëra për të bërë në todo.txt, me kujtesa';
+  @override
+  String get featureAboutJournal => 'Një shënim në ditë';
+  @override
+  String get featureAboutCalendar => 'Ngjarje në calendar.txt, me kujtesa';
+  @override
+  String get featureAboutLists => 'Shënime me zëra për t’u shënuar si të kryer';
+  @override
+  String get featureAboutShopping => 'Çfarë të blini dhe sa';
+  @override
+  String get featureAboutAudio => 'Regjistrime zanore brenda një shënimi';
+  @override
+  String get featureAboutTranscription =>
+      'I kthen regjistrimet zanore në tekst';
+  @override
+  String get featureAboutSlides => 'Shënime të shfaqura si prezantim';
+  @override
+  String get featureAboutFlashcards =>
+      'Karta me pyetje dhe përgjigje, për të mësuar përmendësh';
+  @override
+  String get featureAboutKanban =>
+      'Karta që kalojnë nga një kolonë në tjetrën ndërsa puna ecën përpara';
+  @override
+  String get featureAboutReaders => 'Hap PDF, libra dhe komike brenda Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Theksime dhe komente për atë që lexoni';
+  @override
+  String get featureAboutCatalogs =>
+      'Gjen dhe shkarkon libra nga katalogë në internet';
+  @override
+  String get featureAboutOcr => 'Lexon tekstin në figura dhe skanime';
+  @override
+  String get featureAboutHome => 'Një faqe fillestare me pllakat që zgjidhni';
+  @override
+  String get featureAboutWidgets =>
+      'Detyrat dhe shënimet tuaja në ekranin kryesor të telefonit';
+  @override
+  String get featureOffSearch => 'Çaktivizuar: pa ekran e komanda kërkimi';
   @override
   String get featureOffQuickNote =>
       'Çaktivizuar: teksti i ndarë shkon te Importo';
@@ -5258,8 +5324,7 @@ final class AlbanianStrings extends Strings {
       'Çaktivizuar: calendar.txt mbetet skedar i zakonshëm; pa kujtesa për '
       'ngjarje';
   @override
-  String get featureOffKind =>
-      'Çaktivizuar: këto shënime hapen si Markdown i thjeshtë; type: ruhet';
+  String get featureOffKind => 'Çaktivizuar: hapen si shënime të zakonshme';
   @override
   String get featureOffTranscription =>
       'Çaktivizuar: pa veprim transkriptimi; shënimet zanore regjistrohen e '
@@ -5696,7 +5761,7 @@ final class AlbanianStrings extends Strings {
   @override
   String get flashcardsBuried => 'E shtyrë';
   @override
-  String get flashcardsLeech => 'Shushunjë';
+  String get flashcardsLeech => 'E vështirë';
   @override
   String get flashcardsSentence => 'Fjali';
   @override
@@ -5797,11 +5862,12 @@ final class AlbanianStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Për pako. 0 nuk shfaq karta të reja.';
   @override
-  String get settingsSuspendLeeches => 'Pezullo shushunjat';
+  String get settingsSuspendLeeches => 'Pezullo kartat e vështira';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Një kartë e harruar $lapses herë shënohet si shushunjë; kjo mundësi e '
-      'pezullon gjithashtu.';
+      'Një kartë që e keni harruar $lapses herë nuk shfaqet më.';
+  @override
+  String get settingsStudyStartOver => 'Fillo nga e para';
   @override
   String get settingsResetAllReviews => 'Rivendos të gjitha përsëritjet';
   @override
@@ -6688,7 +6754,7 @@ final class AlbanianStrings extends Strings {
   String get shelfYourLibrary => 'biblioteka juaj';
   @override
   String get featureOffCatalogs =>
-      'Pa katalogë: vetëm librat e vetë bibliotekës.';
+      'Çaktivizuar: vetëm librat e vetë bibliotekës';
   @override
   String get shelfAddCatalog => 'Shto katalog';
   @override

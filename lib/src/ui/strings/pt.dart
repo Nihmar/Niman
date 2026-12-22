@@ -65,8 +65,11 @@ final class PortugueseStrings extends Strings {
   @override
   String get trashTitle => 'Lixeira';
   @override
-  String get trashSubtitle =>
-      'Os itens excluídos vão para .trash/ (off = exclusão definitiva)';
+  String get trashOpenTitle => 'Abrir a lixeira';
+  @override
+  String get trashUseTitle => 'Usar a lixeira';
+  @override
+  String get trashSubtitle => 'Se estiver desativado, apagar é definitivo';
   @override
   String get trashAutoEmptyTitle => 'Esvaziamento automático da lixeira';
   @override
@@ -103,17 +106,28 @@ final class PortugueseStrings extends Strings {
   String get keyboardOnOpenTitle => 'Teclado ao abrir';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Mostra o teclado assim que uma nota abre (off = no primeiro toque)';
+      'Mostra o teclado assim que uma nota abre. Se estiver desativado, ao '
+      'primeiro toque.';
   @override
   String get editorKindSource => 'Fonte Markdown';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Fonte Markdown, tal como escrita';
+  String get editorKindSourceSubtitle =>
+      'O texto com os seus símbolos, como # e **';
   @override
   String get editorKindWysiwygSubtitle => 'Texto formatado, editado no local';
   @override
+  String get editorKindLastOn => 'Pelo menos um editor tem de ficar ativado';
+  @override
   String get settingsFolderToCreate => 'por criar';
+  @override
+  String get settingsFolderOnUse =>
+      'Uma pasta em falta é criada na primeira vez que for necessária.';
+  @override
+  String get settingsFolderIsFile => 'Há um ficheiro com este nome';
+  @override
+  String get settingsFolderUnreadable => 'Não é possível ler';
   @override
   String get settingsSearchHint => 'Pesquisar definições';
   @override
@@ -182,6 +196,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get settingsToggleOff => 'Desativado';
   @override
+  String settingTurnOnFirst(String setting) => 'Ative primeiro “$setting”';
+  @override
   String get switchToWysiwygTooltip => 'Trocar para o editor WYSIWYG';
   @override
   String get switchToSourceTooltip => 'Trocar para a fonte Markdown';
@@ -234,6 +250,8 @@ final class PortugueseStrings extends Strings {
       'Niman $version está disponível';
   @override
   String get updateUpToDate => 'Niman está atualizado';
+  @override
+  String get updateNoneFound => 'Ainda não foi encontrada nenhuma versão nova';
   @override
   String get updateCheckFailed => 'Falha ao verificar atualizações';
   @override
@@ -981,6 +999,8 @@ final class PortugueseStrings extends Strings {
   String get epubStatusClockTitle => 'Hora em ecrã inteiro';
   @override
   String get epubStatusBatteryTitle => 'Bateria em ecrã inteiro';
+  @override
+  String get epubStatusSubtitle => 'Ao ler um livro em ecrã inteiro';
 
   // Books: read aloud (#1276).
   @override
@@ -2101,8 +2121,8 @@ final class PortugueseStrings extends Strings {
   String get reminderShowTokensTitle => 'Tags nas notificações de lembrete';
   @override
   String get reminderShowTokensSubtitle =>
-      'Mantém +projeto, @contexto e #tag no texto da notificação. Off '
-      'mostra só a tarefa que você digitou.';
+      'Mantém +projeto, @contexto e #tag na notificação. Se estiver '
+      'desativado, só o texto da tarefa.';
   @override
   String get todoReminderFixAction => 'Abrir configurações';
   @override
@@ -3563,7 +3583,7 @@ final class PortugueseStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Versões a manter';
   @override
-  String get historyVersionsSubtitle => 'Por nota, em .history/';
+  String get historyVersionsSubtitle => 'Para cada nota';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Nenhuma' : '$count';
   @override
@@ -3571,6 +3591,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Enquanto você escreve; começar a editar uma nota sempre guarda uma';
+  @override
+  String get historyIntervalOff => 'Nenhuma versão é guardada';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override
@@ -3696,8 +3718,6 @@ final class PortugueseStrings extends Strings {
   String get transcriptionReplace => 'Substituir';
   @override
   String get settingsSectionSync => 'Sincronização';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Não configurada para esta biblioteca';
   @override
@@ -4769,7 +4789,7 @@ final class PortugueseStrings extends Strings {
   String get ocrLanguageTitle => 'Idioma padrão';
 
   @override
-  String get ocrAlsoTitle => 'Também';
+  String get ocrAlsoTitle => 'Segundo idioma';
 
   @override
   String get ocrAlsoSubtitle => 'Para páginas que misturam dois idiomas';
@@ -5203,9 +5223,7 @@ final class PortugueseStrings extends Strings {
   String get featureNameWidgets => 'Widgets da tela inicial';
   @override
   String get featuresDescription =>
-      'O que esta biblioteca usa. Desativado, desaparece em todo o lado e o '
-      'trabalho em segundo plano para; nos seus ficheiros nada é alterado nem '
-      'apagado.';
+      'O que esta biblioteca usa. Desativar não apaga nada dos seus ficheiros.';
   @override
   String get featuresPresetLabel => 'Predefinição';
   @override
@@ -5239,9 +5257,56 @@ final class PortugueseStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Precisa de $feature';
   @override
+  String get featureAboutSearch => 'Encontra palavras em todas as notas';
+  @override
+  String get featureAboutQuickNote => 'Uma nota sempre à mão';
+  @override
+  String get featureAboutTemplates => 'Notas novas que já começam preenchidas';
+  @override
+  String get featureAboutCapture => 'Guarda páginas web e citações como notas';
+  @override
+  String get featureAboutTodo => 'Coisas a fazer em todo.txt, com lembretes';
+  @override
+  String get featureAboutJournal => 'Uma nota por dia';
+  @override
+  String get featureAboutCalendar => 'Eventos em calendar.txt, com lembretes';
+  @override
+  String get featureAboutLists => 'Notas com itens para assinalar';
+  @override
+  String get featureAboutShopping => 'O que comprar, e quanto';
+  @override
+  String get featureAboutAudio => 'Gravações de voz dentro de uma nota';
+  @override
+  String get featureAboutTranscription =>
+      'Transforma as gravações de voz em texto';
+  @override
+  String get featureAboutSlides => 'Notas mostradas como apresentação';
+  @override
+  String get featureAboutFlashcards =>
+      'Cartões com pergunta e resposta, para aprender de cor';
+  @override
+  String get featureAboutKanban =>
+      'Cartões que passam de coluna em coluna à medida que o trabalho avança';
+  @override
+  String get featureAboutReaders =>
+      'Abre PDF, livros e banda desenhada no Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Destaques e comentários sobre o que lê';
+  @override
+  String get featureAboutCatalogs =>
+      'Encontra e descarrega livros de catálogos online';
+  @override
+  String get featureAboutOcr => 'Lê o texto de imagens e digitalizações';
+  @override
+  String get featureAboutHome =>
+      'Uma página inicial com os blocos que escolher';
+  @override
+  String get featureAboutWidgets =>
+      'As suas tarefas e notas no ecrã inicial do telemóvel';
+  @override
   String get featureOffSearch =>
-      'Desativado: sem ecrã nem comandos de pesquisa; o índice continua a ser '
-      'mantido';
+      'Desativado: sem ecrã nem comandos de pesquisa';
   @override
   String get featureOffQuickNote =>
       'Desativado: o texto partilhado vai para Importar';
@@ -5263,8 +5328,7 @@ final class PortugueseStrings extends Strings {
       'Desativado: calendar.txt fica um ficheiro simples; sem lembretes de '
       'eventos';
   @override
-  String get featureOffKind =>
-      'Desativado: estas notas abrem-se como Markdown simples; type: é mantido';
+  String get featureOffKind => 'Desativado: abrem-se como notas normais';
   @override
   String get featureOffTranscription =>
       'Desativado: sem ação de transcrever; as notas de voz continuam a '
@@ -5699,7 +5763,7 @@ final class PortugueseStrings extends Strings {
   @override
   String get flashcardsBuried => 'Adiado';
   @override
-  String get flashcardsLeech => 'Sanguessuga';
+  String get flashcardsLeech => 'Difícil';
   @override
   String get flashcardsSentence => 'Frase';
   @override
@@ -5801,11 +5865,12 @@ final class PortugueseStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Por baralho. 0 não mostra cartas novas.';
   @override
-  String get settingsSuspendLeeches => 'Suspender sanguessugas';
+  String get settingsSuspendLeeches => 'Suspender os cartões difíceis';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Um cartão esquecido $lapses vezes é marcado como sanguessuga; esta '
-      'opção também o suspende.';
+      'Um cartão que esqueceu $lapses vezes deixa de aparecer.';
+  @override
+  String get settingsStudyStartOver => 'Recomeçar';
   @override
   String get settingsResetAllReviews => 'Repor todas as revisões';
   @override
@@ -6686,7 +6751,7 @@ final class PortugueseStrings extends Strings {
   String get shelfYourLibrary => 'a sua biblioteca';
   @override
   String get featureOffCatalogs =>
-      'Sem catálogos: apenas os livros da própria biblioteca.';
+      'Desativado: apenas os livros da própria biblioteca';
   @override
   String get shelfAddCatalog => 'Adicionar catálogo';
   @override

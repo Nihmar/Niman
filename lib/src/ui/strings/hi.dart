@@ -65,8 +65,11 @@ final class HindiStrings extends Strings {
   @override
   String get trashTitle => 'ट्रैश';
   @override
-  String get trashSubtitle =>
-      'हटाए गए चीज़ें .trash/ में जाती हैं (बंद = हमेशा के लिए हटाएँ)';
+  String get trashOpenTitle => 'ट्रैश खोलें';
+  @override
+  String get trashUseTitle => 'ट्रैश इस्तेमाल करें';
+  @override
+  String get trashSubtitle => 'बंद होने पर हटाना हमेशा के लिए होता है';
   @override
   String get trashAutoEmptyTitle => 'ट्रैश अपने आप खाली करें';
   @override
@@ -96,17 +99,27 @@ final class HindiStrings extends Strings {
   String get keyboardOnOpenTitle => 'खोलने पर कीबोर्ड';
   @override
   String get keyboardOnOpenSubtitle =>
-      'नोट खोलते ही कीबोर्ड दिखाएँ (बंद = पहली टैप पर)';
+      'नोट खुलते ही कीबोर्ड दिखाता है। बंद होने पर पहले टैप पर।';
   @override
   String get editorKindSource => 'Markdown स्रोत';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdown स्रोत, जैसा लिखा है';
+  String get editorKindSourceSubtitle =>
+      'टेक्स्ट अपने चिह्नों के साथ, जैसे # और **';
   @override
   String get editorKindWysiwygSubtitle => 'फ़ॉर्मेटेड टेक्स्ट, सीधे संपादित';
   @override
+  String get editorKindLastOn => 'कम से कम एक एडिटर चालू रहना चाहिए';
+  @override
   String get settingsFolderToCreate => 'बनाना है';
+  @override
+  String get settingsFolderOnUse =>
+      'जो फ़ोल्डर मौजूद नहीं है, वह पहली बार ज़रूरत पड़ने पर बन जाता है।';
+  @override
+  String get settingsFolderIsFile => 'इस नाम की फ़ाइल मौजूद है';
+  @override
+  String get settingsFolderUnreadable => 'पढ़ा नहीं जा सकता';
   @override
   String get settingsSearchHint => 'सेटिंग खोजें';
   @override
@@ -166,6 +179,8 @@ final class HindiStrings extends Strings {
   @override
   String get settingsToggleOff => 'बंद';
   @override
+  String settingTurnOnFirst(String setting) => 'पहले «$setting» चालू करें';
+  @override
   String get switchToWysiwygTooltip => 'WYSIWYG एडिटर पर जाएँ';
   @override
   String get switchToSourceTooltip => 'Markdown स्रोत पर जाएँ';
@@ -217,6 +232,8 @@ final class HindiStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Niman $version उपलब्ध है';
   @override
   String get updateUpToDate => 'Niman अप-टू-डेट है';
+  @override
+  String get updateNoneFound => 'अभी तक कोई नया संस्करण नहीं मिला';
   @override
   String get updateCheckFailed => 'अपडेट की जाँच विफल';
   @override
@@ -942,6 +959,8 @@ final class HindiStrings extends Strings {
   String get epubStatusClockTitle => 'पूर्ण स्क्रीन में समय';
   @override
   String get epubStatusBatteryTitle => 'पूर्ण स्क्रीन में बैटरी';
+  @override
+  String get epubStatusSubtitle => 'पूर्ण स्क्रीन में किताब पढ़ते समय';
 
   // Books: read aloud (#1276).
   @override
@@ -2047,8 +2066,8 @@ final class HindiStrings extends Strings {
   String get reminderShowTokensTitle => 'रिमाइंडर नोटिफ़िकेशन में टैग';
   @override
   String get reminderShowTokensSubtitle =>
-      '+प्रोजेक्ट, @संदर्भ और #tag को नोटिफ़िकेशन-पाठ में रखें। बंद करने '
-      'पर सिर्फ़ वही कार्य दिखता है जो आपने टाइप किया।';
+      'सूचना में +प्रोजेक्ट, @संदर्भ और #टैग रखता है। बंद होने पर केवल कार्य '
+      'का टेक्स्ट।';
   @override
   String get todoReminderFixAction => 'सेटिंग खोलें';
   @override
@@ -3483,7 +3502,7 @@ final class HindiStrings extends Strings {
   @override
   String get historyVersionsTitle => 'कितने संस्करण रखें';
   @override
-  String get historyVersionsSubtitle => 'प्रति नोट, .history/ में';
+  String get historyVersionsSubtitle => 'हर नोट के लिए';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'कोई नहीं' : '$count';
   @override
@@ -3491,6 +3510,8 @@ final class HindiStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'लिखते समय; नोट संपादित करना शुरू करने पर एक संस्करण हमेशा रखा जाता है';
+  @override
+  String get historyIntervalOff => 'कोई संस्करण नहीं रखा जा रहा';
   @override
   String historyIntervalValue(int minutes) => '$minutes मिनट';
   @override
@@ -3613,8 +3634,6 @@ final class HindiStrings extends Strings {
   String get transcriptionReplace => 'बदलें';
   @override
   String get settingsSectionSync => 'सिंक';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'इस लाइब्रेरी के लिए सेट नहीं है';
   @override
@@ -4665,7 +4684,7 @@ final class HindiStrings extends Strings {
   String get ocrLanguageTitle => 'डिफ़ॉल्ट भाषा';
 
   @override
-  String get ocrAlsoTitle => 'साथ में';
+  String get ocrAlsoTitle => 'दूसरी भाषा';
 
   @override
   String get ocrAlsoSubtitle => 'दो भाषाओं वाले पन्नों के लिए';
@@ -5096,9 +5115,8 @@ final class HindiStrings extends Strings {
   String get featureNameWidgets => 'होम स्क्रीन विजेट';
   @override
   String get featuresDescription =>
-      'यह लाइब्रेरी क्या इस्तेमाल करती है। बंद करने पर वह हर जगह छिप जाता है '
-      'और उसका बैकग्राउंड काम रुक जाता है; आपकी फ़ाइलों में कुछ भी बदला या '
-      'मिटाया नहीं जाता।';
+      'यह लाइब्रेरी क्या इस्तेमाल करती है। कुछ बंद करने से आपकी फ़ाइलों से '
+      'कुछ नहीं मिटता।';
   @override
   String get featuresPresetLabel => 'प्रीसेट';
   @override
@@ -5132,8 +5150,53 @@ final class HindiStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'इसके लिए ज़रूरी: $feature';
   @override
-  String get featureOffSearch =>
-      'बंद: कोई खोज स्क्रीन या कमांड नहीं; इंडेक्स फिर भी बना रहता है';
+  String get featureAboutSearch => 'आपके सभी नोट में शब्द ढूँढता है';
+  @override
+  String get featureAboutQuickNote => 'एक नोट जो हमेशा हाथ में रहे';
+  @override
+  String get featureAboutTemplates => 'नए नोट जो पहले से भरे हुए शुरू होते हैं';
+  @override
+  String get featureAboutCapture =>
+      'वेब पेज और उद्धरण नोट के रूप में सहेजता है';
+  @override
+  String get featureAboutTodo => 'todo.txt में करने के काम, रिमाइंडर के साथ';
+  @override
+  String get featureAboutJournal => 'हर दिन एक नोट';
+  @override
+  String get featureAboutCalendar => 'calendar.txt में इवेंट, रिमाइंडर के साथ';
+  @override
+  String get featureAboutLists => 'ऐसे नोट जिनकी चीज़ों पर टिक लगा सकें';
+  @override
+  String get featureAboutShopping => 'क्या खरीदना है, और कितना';
+  @override
+  String get featureAboutAudio => 'नोट के अंदर रखी आवाज़ की रिकॉर्डिंग';
+  @override
+  String get featureAboutTranscription =>
+      'आवाज़ की रिकॉर्डिंग को टेक्स्ट में बदलता है';
+  @override
+  String get featureAboutSlides => 'प्रस्तुति के रूप में दिखाए गए नोट';
+  @override
+  String get featureAboutFlashcards => 'याद करने के लिए सवाल-जवाब वाले कार्ड';
+  @override
+  String get featureAboutKanban =>
+      'काम आगे बढ़ने के साथ एक कॉलम से दूसरे में जाने वाले कार्ड';
+  @override
+  String get featureAboutReaders =>
+      'PDF, किताबें और कॉमिक Niman में ही खोलता है';
+  @override
+  String get featureAboutAnnotations =>
+      'आप जो पढ़ते हैं उस पर हाइलाइट और टिप्पणियाँ';
+  @override
+  String get featureAboutCatalogs =>
+      'ऑनलाइन कैटलॉग से किताबें ढूँढता और डाउनलोड करता है';
+  @override
+  String get featureAboutOcr => 'तस्वीरों और स्कैन में लिखा टेक्स्ट पढ़ता है';
+  @override
+  String get featureAboutHome => 'आपकी चुनी टाइलों वाला शुरुआती पेज';
+  @override
+  String get featureAboutWidgets => 'फ़ोन की होम स्क्रीन पर आपके कार्य और नोट';
+  @override
+  String get featureOffSearch => 'बंद: कोई खोज स्क्रीन या कमांड नहीं';
   @override
   String get featureOffQuickNote =>
       'बंद: साझा किया गया पाठ इसके बजाय आयात करें में जाता है';
@@ -5153,8 +5216,7 @@ final class HindiStrings extends Strings {
   String get featureOffCalendar =>
       'बंद: calendar.txt साधारण फ़ाइल ही रहती है; इवेंट के रिमाइंडर नहीं';
   @override
-  String get featureOffKind =>
-      'बंद: ये नोट साधारण Markdown की तरह खुलते हैं; type: बना रहता है';
+  String get featureOffKind => 'बंद: ये साधारण नोट की तरह खुलते हैं';
   @override
   String get featureOffTranscription =>
       'बंद: ट्रांसक्राइब करने की कार्रवाई नहीं; ऑडियो नोट फिर भी रिकॉर्ड और '
@@ -5586,7 +5648,7 @@ final class HindiStrings extends Strings {
   @override
   String get flashcardsBuried => 'टाली गई';
   @override
-  String get flashcardsLeech => 'अड़ियल कार्ड';
+  String get flashcardsLeech => 'कठिन';
   @override
   String get flashcardsSentence => 'वाक्य';
   @override
@@ -5686,11 +5748,12 @@ final class HindiStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'प्रति डेक। 0 कोई नया कार्ड नहीं दिखाता।';
   @override
-  String get settingsSuspendLeeches => 'अड़ियल कार्ड स्थगित करें';
+  String get settingsSuspendLeeches => 'कठिन कार्ड स्थगित करें';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      '$lapses बार भूला गया कार्ड अड़ियल के रूप में चिह्नित होता है; यह विकल्प '
-      'उसे स्थगित भी करता है।';
+      'जो कार्ड आप $lapses बार भूल चुके हैं, वह फिर नहीं आता।';
+  @override
+  String get settingsStudyStartOver => 'फिर से शुरू करें';
   @override
   String get settingsResetAllReviews => 'सभी दोहराव रीसेट करें';
   @override
@@ -6553,8 +6616,7 @@ final class HindiStrings extends Strings {
   @override
   String get shelfYourLibrary => 'आपकी लाइब्रेरी';
   @override
-  String get featureOffCatalogs =>
-      'कैटलॉग नहीं: केवल लाइब्रेरी की अपनी किताबें।';
+  String get featureOffCatalogs => 'बंद: केवल लाइब्रेरी की अपनी किताबें';
   @override
   String get shelfAddCatalog => 'कैटलॉग जोड़ें';
   @override

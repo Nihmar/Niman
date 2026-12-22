@@ -154,7 +154,7 @@ List<SettingsSearchRow> librarySearchRows(SettingsSearchScope scope) {
       areaId: SettingsAreaId.journal,
     ),
     SettingsSearchRow(
-      title: AppStrings.trashTitle,
+      title: AppStrings.trashUseTitle,
       rowKey: SettingsKeys.trash,
       value: () async =>
           ops == null ? null : scope.onOff(on: await ops.trashEnabled),
@@ -230,7 +230,7 @@ List<SettingsSearchRow> librarySearchRows(SettingsSearchScope scope) {
     ),
     // The way into the trash, where what is in it is deleted for good.
     SettingsSearchRow(
-      title: AppStrings.trashTitle,
+      title: AppStrings.trashOpenTitle,
       areaId: SettingsAreaId.trashHistory,
       rowKey: SettingsKeys.openTrash,
       keywords:

@@ -65,9 +65,11 @@ final class HungarianStrings extends Strings {
   @override
   String get trashTitle => 'Kuka';
   @override
-  String get trashSubtitle =>
-      'A törölt elemek a .trash/ mappába kerülnek (kikapcsolva = végleges '
-      'törlés)';
+  String get trashOpenTitle => 'Kuka megnyitása';
+  @override
+  String get trashUseTitle => 'Kuka használata';
+  @override
+  String get trashSubtitle => 'Kikapcsolva a törlés végleges';
   @override
   String get trashAutoEmptyTitle => 'Kuka automatikus ürítése';
   @override
@@ -100,19 +102,30 @@ final class HungarianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Billentyűzet megnyitáskor';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Billentyűzet megjelenítése a jegyzet megnyitásakor (kikapcsolva = '
-      'első érintésre)';
+      'Megjeleníti a billentyűzetet, amint megnyílik egy jegyzet. Kikapcsolva '
+      'csak az első érintésre.';
   @override
   String get editorKindSource => 'Markdown forrás';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdown-forrás, ahogy írva van';
+  String get editorKindSourceSubtitle =>
+      'A szöveg a jeleivel együtt, például # és **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Formázott szöveg, helyben szerkesztve';
   @override
+  String get editorKindLastOn =>
+      'Legalább egy szerkesztőnek bekapcsolva kell maradnia';
+  @override
   String get settingsFolderToCreate => 'létrehozandó';
+  @override
+  String get settingsFolderOnUse =>
+      'A hiányzó mappa akkor jön létre, amikor először szükség van rá.';
+  @override
+  String get settingsFolderIsFile => 'Van ilyen nevű fájl';
+  @override
+  String get settingsFolderUnreadable => 'Nem olvasható';
   @override
   String get settingsSearchHint => 'Keresés a beállításokban';
   @override
@@ -179,6 +192,9 @@ final class HungarianStrings extends Strings {
   @override
   String get settingsToggleOff => 'Ki';
   @override
+  String settingTurnOnFirst(String setting) =>
+      'Először kapcsold be ezt: „$setting”';
+  @override
   String get switchToWysiwygTooltip => 'Váltás WYSIWYG szerkesztőre';
   @override
   String get switchToSourceTooltip => 'Váltás Markdown forrásra';
@@ -230,6 +246,8 @@ final class HungarianStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Elérhető a Niman $version';
   @override
   String get updateUpToDate => 'A Niman naprakész';
+  @override
+  String get updateNoneFound => 'Még nincs új verzió';
   @override
   String get updateCheckFailed => 'A frissítések ellenőrzése nem sikerült';
   @override
@@ -955,6 +973,8 @@ final class HungarianStrings extends Strings {
   String get epubStatusClockTitle => 'Idő teljes képernyőn';
   @override
   String get epubStatusBatteryTitle => 'Akkumulátor teljes képernyőn';
+  @override
+  String get epubStatusSubtitle => 'Könyv olvasása közben, teljes képernyőn';
 
   // Books: read aloud (#1276).
   @override
@@ -2081,8 +2101,8 @@ final class HungarianStrings extends Strings {
   String get reminderShowTokensTitle => 'Címkék az emlékeztető értesítésekben';
   @override
   String get reminderShowTokensSubtitle =>
-      'Hagyja a +projekt, @kontextus és #címke szöveget az értesítésben. '
-      'Kikapcsolva csak a megírt feladatot jeleníti.';
+      'Megtartja a +projekt, @kontextus és #címke jelöléseket az '
+      'értesítésben. Kikapcsolva csak a teendő szövegét.';
   @override
   String get todoReminderFixAction => 'Beállítások megnyitása';
   @override
@@ -3543,7 +3563,7 @@ final class HungarianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Megőrzendő verziók';
   @override
-  String get historyVersionsSubtitle => 'Jegyzetenként, a .history/ mappában';
+  String get historyVersionsSubtitle => 'Jegyzetenként';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Nincs' : '$count';
   @override
@@ -3551,6 +3571,8 @@ final class HungarianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Írás közben; a szerkesztés megkezdésekor mindig készül egy';
+  @override
+  String get historyIntervalOff => 'Egyetlen verzió sincs megőrizve';
   @override
   String historyIntervalValue(int minutes) => '$minutes percenként';
   @override
@@ -3676,8 +3698,6 @@ final class HungarianStrings extends Strings {
   String get transcriptionReplace => 'Csere';
   @override
   String get settingsSectionSync => 'Szinkronizálás';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Ehhez a könyvtárhoz nincs beállítva';
   @override
@@ -4736,7 +4756,7 @@ final class HungarianStrings extends Strings {
   String get ocrLanguageTitle => 'Alapértelmezett nyelv';
 
   @override
-  String get ocrAlsoTitle => 'Ezen kívül';
+  String get ocrAlsoTitle => 'Második nyelv';
 
   @override
   String get ocrAlsoSubtitle => 'Két nyelvet keverő oldalakhoz';
@@ -5170,9 +5190,8 @@ final class HungarianStrings extends Strings {
   String get featureNameWidgets => 'Kezdőképernyő-widgetek';
   @override
   String get featuresDescription =>
-      'Mit használ ez a könyvtár. Kikapcsolva mindenhonnan eltűnik, és a '
-      'háttérben végzett munkája leáll; a fájljaidban semmi sem változik és '
-      'semmi sem törlődik.';
+      'Mit használ ez a könyvtár. A kikapcsolás semmit sem töröl a '
+      'fájljaidból.';
   @override
   String get featuresPresetLabel => 'Előbeállítás';
   @override
@@ -5207,9 +5226,59 @@ final class HungarianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Szükséges hozzá: $feature';
   @override
-  String get featureOffSearch =>
-      'Ki: nincs keresőképernyő és keresési parancs; az indexet továbbra is '
-      'vezeti';
+  String get featureAboutSearch => 'Szavakat keres az összes jegyzetedben';
+  @override
+  String get featureAboutQuickNote => 'Egy jegyzet, amely mindig kéznél van';
+  @override
+  String get featureAboutTemplates =>
+      'Új jegyzetek, amelyek már kitöltve indulnak';
+  @override
+  String get featureAboutCapture =>
+      'Weboldalakat és idézeteket ment jegyzetként';
+  @override
+  String get featureAboutTodo =>
+      'Tennivalók a todo.txt fájlban, emlékeztetőkkel';
+  @override
+  String get featureAboutJournal => 'Naponta egy jegyzet';
+  @override
+  String get featureAboutCalendar =>
+      'Események a calendar.txt fájlban, emlékeztetőkkel';
+  @override
+  String get featureAboutLists => 'Jegyzetek kipipálható tételekkel';
+  @override
+  String get featureAboutShopping => 'Mit kell venni, és mennyit';
+  @override
+  String get featureAboutAudio => 'Hangfelvételek egy jegyzetben';
+  @override
+  String get featureAboutTranscription =>
+      'Szöveggé alakítja a hangfelvételeket';
+  @override
+  String get featureAboutSlides => 'Bemutatóként megjelenített jegyzetek';
+  @override
+  String get featureAboutFlashcards =>
+      'Kérdés-válasz kártyák, hogy fejből megtanuld';
+  @override
+  String get featureAboutKanban =>
+      'Kártyák, amelyek a munka haladtával oszlopról oszlopra lépnek';
+  @override
+  String get featureAboutReaders =>
+      'PDF-eket, könyveket és képregényeket nyit meg a Nimanban';
+  @override
+  String get featureAboutAnnotations =>
+      'Kiemelések és megjegyzések ahhoz, amit olvasol';
+  @override
+  String get featureAboutCatalogs =>
+      'Könyveket keres és tölt le online katalógusokból';
+  @override
+  String get featureAboutOcr =>
+      'Kiolvassa a képeken és a beolvasott oldalakon lévő szöveget';
+  @override
+  String get featureAboutHome => 'Kezdőlap az általad választott csempékkel';
+  @override
+  String get featureAboutWidgets =>
+      'A teendőid és a jegyzeteid a telefon kezdőképernyőjén';
+  @override
+  String get featureOffSearch => 'Ki: nincs keresőképernyő és keresési parancs';
   @override
   String get featureOffQuickNote =>
       'Ki: a megosztott szöveg a(z) Importálás helyre kerül';
@@ -5230,8 +5299,7 @@ final class HungarianStrings extends Strings {
   String get featureOffCalendar =>
       'Ki: a calendar.txt egyszerű fájl marad; nincsenek eseményemlékeztetők';
   @override
-  String get featureOffKind =>
-      'Ki: ezek a jegyzetek sima Markdownként nyílnak meg; a type: megmarad';
+  String get featureOffKind => 'Ki: ezek sima jegyzetként nyílnak meg';
   @override
   String get featureOffTranscription =>
       'Ki: nincs átírási művelet; a hangjegyzetek továbbra is rögzíthetők és '
@@ -5669,7 +5737,7 @@ final class HungarianStrings extends Strings {
   @override
   String get flashcardsBuried => 'Elhalasztva';
   @override
-  String get flashcardsLeech => 'Pióca';
+  String get flashcardsLeech => 'Nehéz';
   @override
   String get flashcardsSentence => 'Mondat';
   @override
@@ -5770,11 +5838,12 @@ final class HungarianStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Paklinként. 0 esetén nincs új kártya.';
   @override
-  String get settingsSuspendLeeches => 'Piócák felfüggesztése';
+  String get settingsSuspendLeeches => 'Nehéz kártyák felfüggesztése';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'A $lapses alkalommal elfelejtett kártya piócának lesz jelölve; ez a '
-      'beállítás fel is függeszti.';
+      'A $lapses alkalommal elfelejtett kártya többé nem kerül elő.';
+  @override
+  String get settingsStudyStartOver => 'Újrakezdés';
   @override
   String get settingsResetAllReviews => 'Minden ismétlés visszaállítása';
   @override
@@ -6657,8 +6726,7 @@ final class HungarianStrings extends Strings {
   @override
   String get shelfYourLibrary => 'a könyvtárad';
   @override
-  String get featureOffCatalogs =>
-      'Nincs katalógus: csak a könyvtár saját könyvei.';
+  String get featureOffCatalogs => 'Ki: csak a könyvtár saját könyvei';
   @override
   String get shelfAddCatalog => 'Katalógus hozzáadása';
   @override

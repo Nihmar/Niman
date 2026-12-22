@@ -2,10 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
+import 'package:niman/src/library/folder_troubles.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/folder_picker.dart';
 import 'package:niman/src/ui/note_picker.dart';
 import 'package:niman/src/ui/settings_area.dart';
+import 'package:niman/src/ui/settings_folder_trouble.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -39,10 +41,9 @@ final class _SettingsFoldersPathsScreenState
   String? _quickNotePath;
   ExportFolder _exportFolder = ExportFolder.system;
 
-  /// The folders the library actually holds, for the "to create" badge:
-  /// a configured value outside this set names a folder that is not
-  /// there yet. Null until they are read, when nothing can be said of any.
-  Set<String>? _folderPaths;
+  /// What is wrong with the folders on disk. One that is not there yet is
+  /// not in here: the line over the rows says it is created on first use.
+  Map<String, FolderTrouble> _troubles = const {};
 
   /// Session events: a library setting changed somewhere else.
   StreamSubscription<int>? _sessionEvents;
@@ -70,7 +71,6 @@ final class _SettingsFoldersPathsScreenState
     final captureFolder = await ops.captureFolder;
     final quickNotePath = await ops.quickNotePath;
     final exportFolder = await widget.controller.librarySettings.exportFolder;
-    final folders = await widget.controller.tree.folders();
     if (!mounted) return;
     setState(() {
       _listFolder = listFolder;
@@ -80,13 +80,18 @@ final class _SettingsFoldersPathsScreenState
       _captureFolder = captureFolder;
       _quickNotePath = quickNotePath;
       _exportFolder = exportFolder;
-      _folderPaths = {for (final folder in folders) folder.path};
     });
+    final root = widget.controller.root;
+    if (root == null) return;
+    final troubles = await folderTroubles(root, [
+      listFolder,
+      templateFolder,
+      attachmentsFolder,
+      annotationsFolder,
+      captureFolder,
+    ]);
+    if (mounted) setState(() => _troubles = troubles);
   }
-
-  /// Whether [folder] is known not to be there: it wears the "to create"
-  /// badge rather than a confident value.
-  bool _missing(String folder) => !(_folderPaths?.contains(folder) ?? true);
 
   /// Opens the folder picker for a folder setting, from the library's
   /// folders rather than typed, and keeps the answer with [save]: the
@@ -208,8 +213,8 @@ final class _SettingsFoldersPathsScreenState
     }
   }
 
-  /// A folder setting's row: its [value], with the "to create" badge
-  /// while the library does not hold that folder.
+  /// A folder setting's row: its [value], with what is wrong with that
+  /// folder on disk, if anything is.
   Widget _folderRow({
     required Key key,
     required String title,
@@ -222,7 +227,7 @@ final class _SettingsFoldersPathsScreenState
       title: title,
       subtitle: subtitle,
       value: value,
-      badge: _missing(value) ? AppStrings.settingsFolderToCreate : null,
+      warning: folderTroubleText(_troubles[value]),
       onTap: onTap,
     ),
   );
@@ -243,6 +248,7 @@ final class _SettingsFoldersPathsScreenState
       body: ListView(
         padding: const EdgeInsets.only(bottom: 16),
         children: [
+          SettingsIntro(AppStrings.settingsFolderOnUse),
           _folderRow(
             key: SettingsKeys.listFolder,
             title: AppStrings.listFolderTitle,

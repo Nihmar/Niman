@@ -65,8 +65,11 @@ final class BasqueStrings extends Strings {
   @override
   String get trashTitle => 'Zakarrontzia';
   @override
-  String get trashSubtitle =>
-      'Ezabatzeak .trash/-ra joaten dira (desaktibatuta = betirako ezabatzea)';
+  String get trashOpenTitle => 'Ireki zakarrontzia';
+  @override
+  String get trashUseTitle => 'Erabili zakarrontzia';
+  @override
+  String get trashSubtitle => 'Itzalita badago, ezabatzea behin betikoa da';
   @override
   String get trashAutoEmptyTitle => 'Zakarrontzia automatikoki hustu';
   @override
@@ -99,19 +102,29 @@ final class BasqueStrings extends Strings {
   String get keyboardOnOpenTitle => 'Teklategia irekitzean';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Erakutsi teklatua oharra irekitzen denekoan (desaktibatuta = '
-      'lehen ukitzean)';
+      'Teklatua erakusten du oharra ireki bezain laster. Itzalita badago, '
+      'lehen ukituan.';
   @override
   String get editorKindSource => 'Markdown-iturria';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
   String get editorKindSourceSubtitle =>
-      'Markdown jatorria, idatzita dagoen bezala';
+      'Testua bere ikurrekin, hala nola # eta **';
   @override
   String get editorKindWysiwygSubtitle => 'Formatodun testua, bertan editatua';
   @override
+  String get editorKindLastOn =>
+      'Gutxienez editore batek piztuta egon behar du';
+  @override
   String get settingsFolderToCreate => 'sortzeke';
+  @override
+  String get settingsFolderOnUse =>
+      'Falta den karpeta bat behar den lehen aldian sortzen da.';
+  @override
+  String get settingsFolderIsFile => 'Bada izen hau duen fitxategi bat';
+  @override
+  String get settingsFolderUnreadable => 'Ezin da irakurri';
   @override
   String get settingsSearchHint => 'Bilatu ezarpenetan';
   @override
@@ -179,6 +192,8 @@ final class BasqueStrings extends Strings {
   @override
   String get settingsToggleOff => 'Desaktibatuta';
   @override
+  String settingTurnOnFirst(String setting) => 'Lehenik, piztu “$setting”';
+  @override
   String get switchToWysiwygTooltip => 'Pasatu WYSIWYG erreditorra';
   @override
   String get switchToSourceTooltip => 'Pasatu Markdown-iturrira';
@@ -231,6 +246,8 @@ final class BasqueStrings extends Strings {
       'Niman $version erabilgarri dago';
   @override
   String get updateUpToDate => 'Niman eguneratuta dago';
+  @override
+  String get updateNoneFound => 'Oraindik ez da bertsio berririk aurkitu';
   @override
   String get updateCheckFailed => 'Ezin izan dira eguneratzeak egiaztatu';
   @override
@@ -977,6 +994,8 @@ final class BasqueStrings extends Strings {
   String get epubStatusClockTitle => 'Ordua pantaila osoan';
   @override
   String get epubStatusBatteryTitle => 'Bateria pantaila osoan';
+  @override
+  String get epubStatusSubtitle => 'Liburu bat pantaila osoan irakurtzean';
 
   // Books: read aloud (#1276).
   @override
@@ -2105,8 +2124,8 @@ final class BasqueStrings extends Strings {
   String get reminderShowTokensTitle => 'Etiketak gogorapen abisuetan';
   @override
   String get reminderShowTokensSubtitle =>
-      'Mantendu +proiektua, @testuingurua eta #etiketa abisuaren testuan. '
-      'Desaktibatuta zure idatzitako zeregin bakarrik erakusten da.';
+      '+proiektua, @testuingurua eta #etiketa jakinarazpenean uzten ditu. '
+      'Itzalita badago, zereginaren testua bakarrik.';
   @override
   String get todoReminderFixAction => 'Ireki ezarpenak';
   @override
@@ -3571,7 +3590,7 @@ final class BasqueStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Gorde beharreko bertsioak';
   @override
-  String get historyVersionsSubtitle => 'Ohar bakoitzeko, .history/ karpetan';
+  String get historyVersionsSubtitle => 'Ohar bakoitzeko';
   @override
   String historyVersionsValue(int count) =>
       count == 0 ? 'Bat ere ez' : '$count';
@@ -3581,6 +3600,8 @@ final class BasqueStrings extends Strings {
   String get historyIntervalSubtitle =>
       'Idazten duzun bitartean; ohar bat editatzen hastean beti gordetzen '
       'da bat';
+  @override
+  String get historyIntervalOff => 'Ez da bertsiorik gordetzen';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override
@@ -3706,8 +3727,6 @@ final class BasqueStrings extends Strings {
   String get transcriptionReplace => 'Ordeztu';
   @override
   String get settingsSectionSync => 'Sinkronizazioa';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Ez dago konfiguratuta biblioteka honetarako';
   @override
@@ -4789,7 +4808,7 @@ final class BasqueStrings extends Strings {
   String get ocrLanguageTitle => 'Hizkuntza lehenetsia';
 
   @override
-  String get ocrAlsoTitle => 'Baita ere';
+  String get ocrAlsoTitle => 'Bigarren hizkuntza';
 
   @override
   String get ocrAlsoSubtitle => 'Bi hizkuntza nahasten dituzten orrietarako';
@@ -5224,9 +5243,8 @@ final class BasqueStrings extends Strings {
   String get featureNameWidgets => 'Hasierako pantailako widgetak';
   @override
   String get featuresDescription =>
-      'Liburutegi honek zer erabiltzen duen. Itzalita dagoenean, nonahi '
-      'ezkutatzen da eta atzeko planoko lana gelditzen da; zure fitxategietan '
-      'ez da ezer aldatzen edo ezabatzen.';
+      'Liburutegi honek zer erabiltzen duen. Itzaltzeak ez du ezer ezabatzen '
+      'zure fitxategietatik.';
   @override
   String get featuresPresetLabel => 'Aurrezarpena';
   @override
@@ -5262,9 +5280,60 @@ final class BasqueStrings extends Strings {
   @override
   String featureNeeds(String feature) => '$feature behar du';
   @override
+  String get featureAboutSearch => 'Hitzak bilatzen ditu ohar guztietan';
+  @override
+  String get featureAboutQuickNote => 'Ohar bat beti eskura';
+  @override
+  String get featureAboutTemplates => 'Ohar berriak, hasieratik beteta';
+  @override
+  String get featureAboutCapture =>
+      'Web-orriak eta aipuak ohar gisa gordetzen ditu';
+  @override
+  String get featureAboutTodo =>
+      'Egin beharrekoak todo.txt fitxategian, gogorapenekin';
+  @override
+  String get featureAboutJournal => 'Ohar bat egunean';
+  @override
+  String get featureAboutCalendar =>
+      'Gertaerak calendar.txt fitxategian, gogorapenekin';
+  @override
+  String get featureAboutLists => 'Markatzeko elementuak dituzten oharrak';
+  @override
+  String get featureAboutShopping => 'Zer erosi, eta zenbat';
+  @override
+  String get featureAboutAudio => 'Ahots-grabazioak ohar baten barruan';
+  @override
+  String get featureAboutTranscription =>
+      'Ahots-grabazioak testu bihurtzen ditu';
+  @override
+  String get featureAboutSlides => 'Oharrak aurkezpen gisa erakutsita';
+  @override
+  String get featureAboutFlashcards =>
+      'Galdera eta erantzuna dituzten fitxak, buruz ikasteko';
+  @override
+  String get featureAboutKanban =>
+      'Lanak aurrera egin ahala zutabez zutabe doazen fitxak';
+  @override
+  String get featureAboutReaders =>
+      'PDFak, liburuak eta komikiak Niman barruan irekitzen ditu';
+  @override
+  String get featureAboutAnnotations =>
+      'Irakurtzen duzunaren nabarmentzeak eta iruzkinak';
+  @override
+  String get featureAboutCatalogs =>
+      'Lineako katalogoetako liburuak aurkitu eta deskargatzen ditu';
+  @override
+  String get featureAboutOcr =>
+      'Irudietako eta eskaneatzeetako testua irakurtzen du';
+  @override
+  String get featureAboutHome =>
+      'Hasierako orri bat, zuk aukeratutako lauzekin';
+  @override
+  String get featureAboutWidgets =>
+      'Zure zereginak eta oharrak telefonoaren hasierako pantailan';
+  @override
   String get featureOffSearch =>
-      'Itzalita: bilaketa-pantailarik eta -aginduirik ez; indizea eguneratzen '
-      'jarraitzen da';
+      'Itzalita: bilaketa-pantailarik eta -aginduirik ez';
   @override
   String get featureOffQuickNote =>
       'Itzalita: partekatutako testua Inportatu atalera doa';
@@ -5288,9 +5357,7 @@ final class BasqueStrings extends Strings {
       'Itzalita: calendar.txt fitxategi arrunta izaten jarraitzen du; '
       'gertaeren gogorapenik ez';
   @override
-  String get featureOffKind =>
-      'Itzalita: ohar hauek Markdown arrunt gisa irekitzen dira; type: '
-      'gordetzen da';
+  String get featureOffKind => 'Itzalita: ohar arrunt gisa irekitzen dira';
   @override
   String get featureOffTranscription =>
       'Itzalita: transkribatzeko ekintzarik ez; ahots-oharrak grabatu eta '
@@ -5730,7 +5797,7 @@ final class BasqueStrings extends Strings {
   @override
   String get flashcardsBuried => 'Atzeratuta';
   @override
-  String get flashcardsLeech => 'Txartel arazotsua';
+  String get flashcardsLeech => 'Zaila';
   @override
   String get flashcardsSentence => 'Esaldia';
   @override
@@ -5832,11 +5899,12 @@ final class BasqueStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Mazo bakoitzeko. 0k ez du txartel berririk erakusten.';
   @override
-  String get settingsSuspendLeeches => 'Eten txartel arazotsuak';
+  String get settingsSuspendLeeches => 'Eten txartel zailak';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      '$lapses aldiz ahaztutako txartela arazotsu gisa markatzen da; aukera '
-      'honek eten ere egiten du.';
+      '$lapses aldiz ahaztu duzun txartela ez da gehiago agertzen.';
+  @override
+  String get settingsStudyStartOver => 'Hasi berriro';
   @override
   String get settingsResetAllReviews => 'Berrezarri errepaso guztiak';
   @override
@@ -6722,7 +6790,7 @@ final class BasqueStrings extends Strings {
   String get shelfYourLibrary => 'zure liburutegia';
   @override
   String get featureOffCatalogs =>
-      'Katalogorik ez: liburutegiaren beraren liburuak bakarrik.';
+      'Itzalita: liburutegiaren beraren liburuak bakarrik';
   @override
   String get shelfAddCatalog => 'Gehitu katalogoa';
   @override

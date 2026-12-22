@@ -65,9 +65,11 @@ final class SerbianStrings extends Strings {
   @override
   String get trashTitle => 'Кош';
   @override
-  String get trashSubtitle =>
-      'Обрисани елементи се премештају у .trash/ (искључено = трајно '
-      'брисање)';
+  String get trashOpenTitle => 'Отвори кош';
+  @override
+  String get trashUseTitle => 'Користи кош';
+  @override
+  String get trashSubtitle => 'Ако је искључено, брисање је трајно';
   @override
   String get trashAutoEmptyTitle => 'Аутоматско пражњење коша';
   @override
@@ -105,19 +107,29 @@ final class SerbianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Тастатура при отварању';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Приказује тастатуру чим се белешка отвори (искључено = по првом '
-      'додиром)';
+      'Приказује тастатуру чим се белешка отвори. Ако је искључено, на први '
+      'додир.';
   @override
   String get editorKindSource => 'Markdown извор';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdown извор, како је написано';
+  String get editorKindSourceSubtitle =>
+      'Текст са својим знаковима, као што су # и **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Форматирани текст, уређује се директно';
   @override
+  String get editorKindLastOn => 'Бар један уређивач мора остати укључен';
+  @override
   String get settingsFolderToCreate => 'за прављење';
+  @override
+  String get settingsFolderOnUse =>
+      'Фасцикла која недостаје прави се кад први пут затреба.';
+  @override
+  String get settingsFolderIsFile => 'Постоји датотека с тим именом';
+  @override
+  String get settingsFolderUnreadable => 'Не може да се прочита';
   @override
   String get settingsSearchHint => 'Претражи поставке';
   @override
@@ -184,6 +196,8 @@ final class SerbianStrings extends Strings {
   @override
   String get settingsToggleOff => 'Искључено';
   @override
+  String settingTurnOnFirst(String setting) => 'Прво укључите „$setting“';
+  @override
   String get switchToWysiwygTooltip => 'Пређи на WYSIWYG уредитељ';
   @override
   String get switchToSourceTooltip => 'Пређи на Markdown извор';
@@ -235,6 +249,8 @@ final class SerbianStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Доступан је Niman $version';
   @override
   String get updateUpToDate => 'Niman је ажуран';
+  @override
+  String get updateNoneFound => 'Још није пронађена нова верзија';
   @override
   String get updateCheckFailed => 'Провера ажурирања није успела';
   @override
@@ -1025,6 +1041,8 @@ final class SerbianStrings extends Strings {
   String get epubStatusClockTitle => 'Време на целом екрану';
   @override
   String get epubStatusBatteryTitle => 'Батерија на целом екрану';
+  @override
+  String get epubStatusSubtitle => 'Док читате књигу на целом екрану';
 
   // Books: read aloud (#1276).
   @override
@@ -2136,8 +2154,8 @@ final class SerbianStrings extends Strings {
   String get reminderShowTokensTitle => 'Означења у обавештењима подсећања';
   @override
   String get reminderShowTokensSubtitle =>
-      'Чува +пројекат, @контекст и #ознаку у тексту обавештења. '
-      'Искључено приказује само задатак који сте навели.';
+      'Задржава +пројекат, @контекст и #ознаку у обавештењу. Ако је '
+      'искључено, само текст задатка.';
   @override
   String get todoReminderFixAction => 'Отвори подешавања';
   @override
@@ -3595,7 +3613,7 @@ final class SerbianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Број чуваних верзија';
   @override
-  String get historyVersionsSubtitle => 'По белешци, у .history/';
+  String get historyVersionsSubtitle => 'За сваку белешку';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Ниједна' : '$count';
   @override
@@ -3603,6 +3621,8 @@ final class SerbianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Док пишете; почетак уређивања белешке увек чува једну';
+  @override
+  String get historyIntervalOff => 'Не чува се ниједна верзија';
   @override
   String historyIntervalValue(int minutes) => '$minutes мин';
   @override
@@ -3724,8 +3744,6 @@ final class SerbianStrings extends Strings {
   String get transcriptionReplace => 'Замени';
   @override
   String get settingsSectionSync => 'Синхронизација';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Није подешена за ову библиотеку';
   @override
@@ -4801,7 +4819,7 @@ final class SerbianStrings extends Strings {
   String get ocrLanguageTitle => 'Подразумевани језик';
 
   @override
-  String get ocrAlsoTitle => 'Такође';
+  String get ocrAlsoTitle => 'Други језик';
 
   @override
   String get ocrAlsoSubtitle => 'За странице на којима се мешају два језика';
@@ -5229,8 +5247,8 @@ final class SerbianStrings extends Strings {
   String get featureNameWidgets => 'Виџети почетног екрана';
   @override
   String get featuresDescription =>
-      'Шта ова библиотека користи. Искључено је свуда скривено, а његов рад у '
-      'позадини стаје; у вашим датотекама ништа се не мења нити брише.';
+      'Шта ова библиотека користи. Искључивање не брише ништа из ваших '
+      'датотека.';
   @override
   String get featuresPresetLabel => 'Шаблон';
   @override
@@ -5264,8 +5282,55 @@ final class SerbianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Захтева: $feature';
   @override
+  String get featureAboutSearch => 'Проналази речи у свим белешкама';
+  @override
+  String get featureAboutQuickNote => 'Једна белешка увек при руци';
+  @override
+  String get featureAboutTemplates => 'Нове белешке које су већ попуњене';
+  @override
+  String get featureAboutCapture => 'Чува веб-странице и цитате као белешке';
+  @override
+  String get featureAboutTodo =>
+      'Ствари које треба урадити у todo.txt, с подсећањима';
+  @override
+  String get featureAboutJournal => 'Једна белешка дневно';
+  @override
+  String get featureAboutCalendar => 'Догађаји у calendar.txt, с подсећањима';
+  @override
+  String get featureAboutLists => 'Белешке са ставкама за означавање';
+  @override
+  String get featureAboutShopping => 'Шта купити и колико';
+  @override
+  String get featureAboutAudio => 'Гласовни снимци у белешци';
+  @override
+  String get featureAboutTranscription => 'Претвара гласовне снимке у текст';
+  @override
+  String get featureAboutSlides => 'Белешке приказане као презентација';
+  @override
+  String get featureAboutFlashcards =>
+      'Картице с питањем и одговором, за учење напамет';
+  @override
+  String get featureAboutKanban =>
+      'Картице које прелазе из колоне у колону како посао напредује';
+  @override
+  String get featureAboutReaders =>
+      'Отвара PDF-ове, књиге и стрипове у Niman-у';
+  @override
+  String get featureAboutAnnotations =>
+      'Истицања и коментари на оно што читате';
+  @override
+  String get featureAboutCatalogs =>
+      'Проналази и преузима књиге из онлајн каталога';
+  @override
+  String get featureAboutOcr => 'Чита текст са слика и скенираних страница';
+  @override
+  String get featureAboutHome => 'Почетна страница с плочицама које изаберете';
+  @override
+  String get featureAboutWidgets =>
+      'Ваши задаци и белешке на почетном екрану телефона';
+  @override
   String get featureOffSearch =>
-      'Искључено: нема екрана ни наредби за претрагу; индекс се и даље води';
+      'Искључено: нема екрана ни наредби за претрагу';
   @override
   String get featureOffQuickNote =>
       'Искључено: подељени текст иде уместо тога у: Увези';
@@ -5286,8 +5351,7 @@ final class SerbianStrings extends Strings {
       'Искључено: calendar.txt остаје обична датотека; нема подсетника за '
       'догађаје';
   @override
-  String get featureOffKind =>
-      'Искључено: ове се белешке отварају као обичан Markdown; type: остаје';
+  String get featureOffKind => 'Искључено: отварају се као обичне белешке';
   @override
   String get featureOffTranscription =>
       'Искључено: нема радње транскрипције; гласовне белешке се и даље могу '
@@ -5720,7 +5784,7 @@ final class SerbianStrings extends Strings {
   @override
   String get flashcardsBuried => 'Одложена';
   @override
-  String get flashcardsLeech => 'Пијавица';
+  String get flashcardsLeech => 'Тешка';
   @override
   String get flashcardsSentence => 'Реченица';
   @override
@@ -5818,11 +5882,12 @@ final class SerbianStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'По шпилу. 0 не приказује нове картице.';
   @override
-  String get settingsSuspendLeeches => 'Суспендуј пијавице';
+  String get settingsSuspendLeeches => 'Суспендуј тешке картице';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Картица заборављена $lapses пута означава се као пијавица; ова опција '
-      'је и суспендује.';
+      'Картица коју сте заборавили $lapses пута више се не појављује.';
+  @override
+  String get settingsStudyStartOver => 'Почни испочетка';
   @override
   String get settingsResetAllReviews => 'Поништи сва понављања';
   @override
@@ -6702,7 +6767,7 @@ final class SerbianStrings extends Strings {
   @override
   String get shelfYourLibrary => 'ваша библиотека';
   @override
-  String get featureOffCatalogs => 'Без каталога: само књиге саме библиотеке.';
+  String get featureOffCatalogs => 'Искључено: само књиге саме библиотеке';
   @override
   String get shelfAddCatalog => 'Додај каталог';
   @override

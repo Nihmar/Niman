@@ -33,6 +33,45 @@ void main() {
     ),
   );
 
+  testWidgets('a value with its word, a warning and a reason hold on a '
+      'narrow phone with large text', (tester) async {
+    tester.view.physicalSize = const Size(320, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    for (final scale in [1.6, 2.0]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MediaQuery(
+            data: MediaQueryData(
+              size: const Size(320, 1600),
+              textScaler: TextScaler.linear(scale),
+            ),
+            child: Scaffold(
+              body: Column(
+                children: [
+                  SettingsValueRow(
+                    title: 'Download folder',
+                    value: 'A folder/with a long/name of its own',
+                    badge: 'to create on first use',
+                    warning: 'There is a file with this name in the library',
+                    onTap: () {},
+                  ),
+                  SettingsSwitchRow(
+                    title: 'Wi-Fi only',
+                    disabledNote: 'Turn on “Automatically” first',
+                    value: false,
+                    onChanged: (_) {},
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(tester.takeException(), isNull, reason: 'at $scale');
+    }
+  });
+
   testWidgets('a pointer picks from a drop-down under the field', (
     tester,
   ) async {

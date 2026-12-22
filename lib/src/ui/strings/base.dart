@@ -28,6 +28,8 @@ abstract base class Strings {
 
   // Settings: editor toggles.
   String get trashTitle;
+  String get trashOpenTitle;
+  String get trashUseTitle;
   String get trashSubtitle;
   String get trashAutoEmptyTitle;
   String get trashAutoEmptySubtitle;
@@ -47,7 +49,11 @@ abstract base class Strings {
   String get editorKindWysiwyg;
   String get editorKindSourceSubtitle;
   String get editorKindWysiwygSubtitle;
+  String get editorKindLastOn;
   String get settingsFolderToCreate;
+  String get settingsFolderOnUse;
+  String get settingsFolderIsFile;
+  String get settingsFolderUnreadable;
   String get settingsSearchHint;
   String settingsSearchResults(int count);
   String get settingsSearchNothing;
@@ -76,6 +82,7 @@ abstract base class Strings {
   String get settingsWordsDictionaries;
   String get settingsToggleOn;
   String get settingsToggleOff;
+  String settingTurnOnFirst(String setting);
   String get switchToWysiwygTooltip;
   String get switchToSourceTooltip;
   String get switchToSourceLabel;
@@ -104,6 +111,7 @@ abstract base class Strings {
   String get checkForUpdatesTitle;
   String updateAvailableMessage(Object version);
   String get updateUpToDate;
+  String get updateNoneFound;
   String get updateCheckFailed;
   String get updateInstallerStarted;
   String updateDownloading(Object percent);
@@ -404,6 +412,7 @@ abstract base class Strings {
   // Books: the clock and the battery in full screen (#1414).
   String get epubStatusClockTitle;
   String get epubStatusBatteryTitle;
+  String get epubStatusSubtitle;
 
   // Books: read aloud (#1276).
   String get readAloud;
@@ -1978,6 +1987,7 @@ abstract base class Strings {
   String historyVersionsValue(int count);
   String get historyIntervalTitle;
   String get historyIntervalSubtitle;
+  String get historyIntervalOff;
   String historyIntervalValue(int minutes);
   String get settingsSectionTranscription;
   String get transcriptionModelTitle;
@@ -2048,7 +2058,6 @@ abstract base class Strings {
   /// The decimal separator of the language's numbers (`1.5` / `1,5`).
   String get decimalSeparator;
   String get settingsSectionSync;
-  String get syncWebDavTitle;
   String get syncNotConfigured;
   String get syncNeverSynced;
   String syncLastSynced(String when);
@@ -2840,6 +2849,26 @@ abstract base class Strings {
   String get featuresSectionReading;
   String get featuresSectionAround;
   String featureNeeds(String feature);
+  String get featureAboutSearch;
+  String get featureAboutQuickNote;
+  String get featureAboutTemplates;
+  String get featureAboutCapture;
+  String get featureAboutTodo;
+  String get featureAboutJournal;
+  String get featureAboutCalendar;
+  String get featureAboutLists;
+  String get featureAboutShopping;
+  String get featureAboutAudio;
+  String get featureAboutTranscription;
+  String get featureAboutSlides;
+  String get featureAboutFlashcards;
+  String get featureAboutKanban;
+  String get featureAboutReaders;
+  String get featureAboutAnnotations;
+  String get featureAboutCatalogs;
+  String get featureAboutOcr;
+  String get featureAboutHome;
+  String get featureAboutWidgets;
   String get featureOffSearch;
   String get featureOffQuickNote;
   String get featureOffTemplates;
@@ -3065,6 +3094,7 @@ abstract base class Strings {
   String get settingsNewCardsPerDayHint;
   String get settingsSuspendLeeches;
   String settingsSuspendLeechesHint(int lapses);
+  String get settingsStudyStartOver;
   String get settingsResetAllReviews;
   String get resetAllReviewsTitle;
   String get resetAllReviewsBody;

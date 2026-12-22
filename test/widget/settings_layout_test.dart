@@ -1,6 +1,8 @@
 // 2026-09-08 user feedback: the settings screen read as one wall. It is
 // now grouped under headings, and every setting with more than two
 // choices is a row showing its current value, changed in a dialog.
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,12 +20,12 @@ import 'package:niman/src/ui/settings.dart';
 import 'package:niman/src/ui/settings_area_rows.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/settings_diagnostics.dart';
-import 'package:niman/src/ui/settings_folders_paths.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/settings_search.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:path/path.dart' as p;
 
 import '../fakes/fake_library_session.dart';
 import '../fakes/idle_dictionary_installation.dart';
@@ -76,6 +78,15 @@ void main() {
   Switch switchOf(WidgetTester tester, Finder row) => tester.widget<Switch>(
     find.descendant(of: row, matching: find.byType(Switch)),
   );
+
+  testWidgets('the areas wear outline icons', (tester) async {
+    await pump(tester);
+    // A filled icon says a state is on.
+    expect(find.byIcon(Icons.system_update), findsNothing);
+    expect(find.byIcon(Icons.health_and_safety), findsNothing);
+    expect(find.byIcon(Icons.system_update_outlined), findsOne);
+    expect(find.byIcon(Icons.health_and_safety_outlined), findsOne);
+  });
 
   testWidgets('the home groups the settings under its areas', (tester) async {
     await pump(tester);
@@ -289,6 +300,30 @@ void main() {
     expect(find.text(AppStrings.trashSubtitle), findsOne);
   });
 
+  testWidgets('Trash and history: two sections, and the way into the trash '
+      'and its switch do not share a name', (tester) async {
+    await pump(tester);
+    await openArea(tester, const Key('settings-area-trash-history'));
+    double top(Finder finder) => tester.getTopLeft(finder).dy;
+    // The heading alone is called Trash.
+    final heading = find.text(AppStrings.trashTitle);
+    expect(heading, findsOne);
+    final open = find.text(AppStrings.trashOpenTitle);
+    final use = find.text(AppStrings.trashUseTitle);
+    final history = find.text(AppStrings.noteHistoryTitle);
+    expect(top(open), greaterThan(top(heading)));
+    expect(top(use), greaterThan(top(open)));
+    expect(top(history), greaterThan(top(use)));
+    expect(
+      top(find.text(AppStrings.historyVersionsTitle)),
+      greaterThan(top(history)),
+    );
+    // Plain words: no folder of the library's own, no "off =".
+    expect(find.textContaining('.trash'), findsNothing);
+    expect(find.textContaining('.history'), findsNothing);
+    expect(find.textContaining('off ='), findsNothing);
+  });
+
   testWidgets('the reminders toggle flips and persists', (tester) async {
     // Restored from the single-column settings: the split dropped the
     // section with no UI at all (issue #104).
@@ -357,30 +392,49 @@ void main() {
     }
   });
 
-  testWidgets('a folder the library does not hold says so', (tester) async {
-    // A fresh library holds no folders: every configured folder (lists,
-    // templates, attachments, annotations, web captures) wears the "to
-    // create" badge rather than a confident value (issue #104).
-    await pump(tester);
-    await openArea(tester, const Key('settings-area-folders'));
-    expect(find.text(AppStrings.settingsFolderToCreate), findsNWidgets(5));
-  });
-
-  // Every folder read "to be created" for the moment the list took to load.
-  testWidgets('a folder says nothing until the folders are read', (
+  testWidgets('a folder the library does not hold yet is no warning', (
     tester,
   ) async {
-    tester.view.physicalSize = const Size(900, 2800);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    await tester.pumpWidget(
-      MaterialApp(home: SettingsFoldersPathsScreen(controller: controller)),
-    );
-    // The first frame, with nothing read yet.
-    expect(find.text(AppStrings.listFolderTitle), findsOne);
+    // A fresh library holds none of them, and nothing is wrong: one line
+    // over the rows says they are created on first use.
+    await pump(tester);
+    await openArea(tester, const Key('settings-area-folders'));
+    expect(find.text(AppStrings.settingsFolderOnUse), findsOne);
     expect(find.text(AppStrings.settingsFolderToCreate), findsNothing);
-    await tester.pumpAndSettle();
-    expect(find.text(AppStrings.settingsFolderToCreate), findsNWidgets(5));
+    expect(find.byIcon(Icons.warning_amber_outlined), findsNothing);
+  });
+
+  testWidgets('a file in the place of a folder is a warning, on its row', (
+    tester,
+  ) async {
+    final dir = (await tester.runAsync(
+      () => Directory.systemTemp.createTemp('niman_settings_folders_'),
+    ))!;
+    addTearDown(() => tester.runAsync(() => dir.delete(recursive: true)));
+    await tester.runAsync(
+      () => File(p.join(dir.path, defaultAttachmentsFolder)).writeAsString(''),
+    );
+    await controller.close();
+    await controller.open(dir.path, create: true);
+    await pump(tester);
+    await openArea(tester, const Key('settings-area-folders'));
+
+    // The disk is looked at off the main isolate, on a real clock.
+    final warning = find.text(AppStrings.settingsFolderIsFile);
+    final deadline = DateTime.now().add(const Duration(seconds: 20));
+    while (warning.evaluate().isEmpty) {
+      if (DateTime.now().isAfter(deadline)) fail('the warning never came');
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump();
+    }
+    expect(warning, findsOne);
+    expect(
+      find.descendant(
+        of: find.byKey(SettingsKeys.attachmentsFolder),
+        matching: find.byIcon(Icons.warning_amber_outlined),
+      ),
+      findsOne,
+    );
   });
 
   testWidgets('the keyboard row shows on phones only, hidden on desktop', (
@@ -590,7 +644,8 @@ void main() {
         home: Scaffold(
           body: SettingsValueRow(
             title: 'Shortcuts',
-            enabled: false,
+            subtitle: 'What they do',
+            disabledNote: 'Needs a keyboard',
             onTap: () => tapped = true,
           ),
         ),
@@ -601,6 +656,62 @@ void main() {
     await tester.tap(tile, warnIfMissed: false);
     await tester.pumpAndSettle();
     expect(tapped, isFalse);
+    // Why, in place of what it does, and not greyed with the row.
+    expect(find.text('What they do'), findsNothing);
+    expect(
+      find.ancestor(
+        of: find.text('Needs a keyboard'),
+        matching: find.byType(Opacity),
+      ),
+      findsNothing,
+    );
+  });
+
+  group('a row that waits on another says so', () {
+    Finder inRow(Key row, String text) =>
+        find.descendant(of: find.byKey(row), matching: find.text(text));
+
+    testWidgets('Trash and history', (tester) async {
+      await pump(tester);
+      await openArea(tester, const Key('settings-area-trash-history'));
+      final needsTrash = AppStrings.settingTurnOnFirst(
+        AppStrings.trashUseTitle,
+      );
+      expect(inRow(SettingsKeys.trashAutoEmpty, needsTrash), findsNothing);
+      await tester.tap(find.byKey(SettingsKeys.trash));
+      await tester.pumpAndSettle();
+      expect(inRow(SettingsKeys.trashAutoEmpty, needsTrash), findsOne);
+
+      final keepsNone = AppStrings.historyIntervalOff;
+      expect(inRow(SettingsKeys.historyInterval, keepsNone), findsNothing);
+      await tester.tap(find.byKey(SettingsKeys.historyVersions));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('settings-choice-0')));
+      await tester.pumpAndSettle();
+      expect(inRow(SettingsKeys.historyInterval, keepsNone), findsOne);
+    });
+
+    testWidgets('the column width and the last editor', (tester) async {
+      await pump(tester);
+      await openArea(tester, const Key('settings-area-editor'));
+      await tester.tap(find.byKey(SettingsKeys.readableLineLength));
+      await tester.pumpAndSettle();
+      expect(
+        inRow(
+          SettingsKeys.noteColumnWidth,
+          AppStrings.settingTurnOnFirst(AppStrings.readableLineLengthTitle),
+        ),
+        findsOne,
+      );
+
+      expect(find.text(AppStrings.editorKindLastOn), findsNothing);
+      await tester.tap(find.byKey(SettingsKeys.editorWysiwyg));
+      await tester.pumpAndSettle();
+      expect(
+        inRow(SettingsKeys.editorSource, AppStrings.editorKindLastOn),
+        findsOne,
+      );
+    });
   });
 
   // #1109: the area of a feature that is off is not listed, and the search

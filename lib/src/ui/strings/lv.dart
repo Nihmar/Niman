@@ -65,9 +65,11 @@ final class LatvianStrings extends Strings {
   @override
   String get trashTitle => 'Konteiners';
   @override
-  String get trashSubtitle =>
-      'Dzēstie elementi tiek pārvietoti uz .trash/ (izslēgts = neatgriezeniska '
-      'dzēšana)';
+  String get trashOpenTitle => 'Atvērt konteineru';
+  @override
+  String get trashUseTitle => 'Izmantot konteineru';
+  @override
+  String get trashSubtitle => 'Ja izslēgts, dzēšana ir neatgriezeniska';
   @override
   String get trashAutoEmptyTitle => 'Automātiski iztukšot konteineru';
   @override
@@ -102,18 +104,29 @@ final class LatvianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Tastatūra atverot';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Rāda tastatūru piezīmes atverot (izslēgts = pie pirmās pieskāres)';
+      'Parāda tastatūru, tiklīdz tiek atvērta piezīme. Ja izslēgts, tad pie '
+      'pirmā pieskāriena.';
   @override
   String get editorKindSource => 'Markdown avots';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdown avots, kā uzrakstīts';
+  String get editorKindSourceSubtitle =>
+      'Teksts ar tā simboliem, piemēram, # un **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Formatēts teksts, rediģēts uz vietas';
   @override
+  String get editorKindLastOn => 'Vismaz vienam redaktoram jāpaliek ieslēgtam';
+  @override
   String get settingsFolderToCreate => 'jāizveido';
+  @override
+  String get settingsFolderOnUse =>
+      'Trūkstoša mape tiek izveidota, kad tā pirmoreiz ir vajadzīga.';
+  @override
+  String get settingsFolderIsFile => 'Ir fails ar šādu nosaukumu';
+  @override
+  String get settingsFolderUnreadable => 'Nevar nolasīt';
   @override
   String get settingsSearchHint => 'Meklēt iestatījumos';
   @override
@@ -180,6 +193,8 @@ final class LatvianStrings extends Strings {
   @override
   String get settingsToggleOff => 'Izslēgts';
   @override
+  String settingTurnOnFirst(String setting) => 'Vispirms ieslēdziet „$setting“';
+  @override
   String get switchToWysiwygTooltip => 'Pārslēgt uz WYSIWYG redaktoru';
   @override
   String get switchToSourceTooltip => 'Pārslēgt uz Markdown avotu';
@@ -231,6 +246,8 @@ final class LatvianStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Pieejama Niman $version';
   @override
   String get updateUpToDate => 'Jums ir jaunākā Niman versija';
+  @override
+  String get updateNoneFound => 'Jauna versija vēl nav atrasta';
   @override
   String get updateCheckFailed => 'Neizdevās pārbaudīt atjauninājumus';
   @override
@@ -956,6 +973,8 @@ final class LatvianStrings extends Strings {
   String get epubStatusClockTitle => 'Laiks pilnekrānā';
   @override
   String get epubStatusBatteryTitle => 'Akumulators pilnekrānā';
+  @override
+  String get epubStatusSubtitle => 'Lasot grāmatu pilnekrānā';
 
   // Books: read aloud (#1276).
   @override
@@ -2068,8 +2087,8 @@ final class LatvianStrings extends Strings {
   String get reminderShowTokensTitle => 'Cilpes atgādinājumu ziņojumos';
   @override
   String get reminderShowTokensSubtitle =>
-      'Atstājiet +projekts, @konteksts un #cilpe ziņojuma tekstā. Izslēgts '
-      'rāda tikai uzdevumu, ko jūs uzrakstījāt.';
+      'Paziņojumā atstāj +projektu, @kontekstu un #tagu. Ja izslēgts, tikai '
+      'uzdevuma tekstu.';
   @override
   String get todoReminderFixAction => 'Atvērt iestatījumus';
   @override
@@ -3516,7 +3535,7 @@ final class LatvianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Cik versiju glabāt';
   @override
-  String get historyVersionsSubtitle => 'Katrai piezīmei, katalogā .history/';
+  String get historyVersionsSubtitle => 'Katrai piezīmei';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Nevienu' : '$count';
   @override
@@ -3524,6 +3543,8 @@ final class LatvianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Rakstot; sākot rediģēt piezīmi, versija tiek saglabāta vienmēr';
+  @override
+  String get historyIntervalOff => 'Netiek glabāta neviena versija';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override
@@ -3646,8 +3667,6 @@ final class LatvianStrings extends Strings {
   String get transcriptionReplace => 'Aizstāt';
   @override
   String get settingsSectionSync => 'Sinhronizācija';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Šai bibliotēkai nav iestatīta';
   @override
@@ -4710,7 +4729,7 @@ final class LatvianStrings extends Strings {
   String get ocrLanguageTitle => 'Noklusējuma valoda';
 
   @override
-  String get ocrAlsoTitle => 'Arī';
+  String get ocrAlsoTitle => 'Otrā valoda';
 
   @override
   String get ocrAlsoSubtitle => 'Lapām, kurās jaucas divas valodas';
@@ -5138,8 +5157,7 @@ final class LatvianStrings extends Strings {
   String get featureNameWidgets => 'Sākumekrāna vidžeti';
   @override
   String get featuresDescription =>
-      'Ko izmanto šī bibliotēka. Izslēgtais tiek paslēpts visur, un tā darbs '
-      'fonā apstājas; jūsu failos nekas netiek mainīts vai dzēsts.';
+      'Ko izmanto šī bibliotēka. Izslēgšana neko neizdzēš no jūsu failiem.';
   @override
   String get featuresPresetLabel => 'Sagatave';
   @override
@@ -5175,9 +5193,57 @@ final class LatvianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Nepieciešams: $feature';
   @override
-  String get featureOffSearch =>
-      'Izslēgts: nav meklēšanas ekrāna un komandu; indekss joprojām tiek '
-      'uzturēts';
+  String get featureAboutSearch => 'Atrod vārdus visās piezīmēs';
+  @override
+  String get featureAboutQuickNote => 'Viena piezīme vienmēr pa rokai';
+  @override
+  String get featureAboutTemplates =>
+      'Jaunas piezīmes, kas jau sākumā ir aizpildītas';
+  @override
+  String get featureAboutCapture =>
+      'Saglabā tīmekļa lapas un citātus kā piezīmes';
+  @override
+  String get featureAboutTodo =>
+      'Darāmie darbi failā todo.txt, ar atgādinājumiem';
+  @override
+  String get featureAboutJournal => 'Viena piezīme dienā';
+  @override
+  String get featureAboutCalendar =>
+      'Notikumi failā calendar.txt, ar atgādinājumiem';
+  @override
+  String get featureAboutLists => 'Piezīmes ar atzīmējamiem punktiem';
+  @override
+  String get featureAboutShopping => 'Ko pirkt un cik daudz';
+  @override
+  String get featureAboutAudio => 'Balss ieraksti piezīmē';
+  @override
+  String get featureAboutTranscription => 'Pārvērš balss ierakstus tekstā';
+  @override
+  String get featureAboutSlides => 'Piezīmes, kas rādītas kā prezentācija';
+  @override
+  String get featureAboutFlashcards =>
+      'Kartītes ar jautājumu un atbildi, lai iemācītos no galvas';
+  @override
+  String get featureAboutKanban =>
+      'Kartītes, kas darba gaitā pāriet no kolonnas uz kolonnu';
+  @override
+  String get featureAboutReaders =>
+      'Atver PDF, grāmatas un komiksus programmā Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Izcēlumi un komentāri par to, ko lasāt';
+  @override
+  String get featureAboutCatalogs =>
+      'Atrod un lejupielādē grāmatas no tiešsaistes katalogiem';
+  @override
+  String get featureAboutOcr => 'Nolasa tekstu attēlos un skenētās lapās';
+  @override
+  String get featureAboutHome => 'Sākumlapa ar jūsu izvēlētajiem elementiem';
+  @override
+  String get featureAboutWidgets =>
+      'Jūsu uzdevumi un piezīmes tālruņa sākumekrānā';
+  @override
+  String get featureOffSearch => 'Izslēgts: nav meklēšanas ekrāna un komandu';
   @override
   String get featureOffQuickNote =>
       'Izslēgts: kopīgotais teksts tiek nosūtīts uz: Importēt';
@@ -5199,7 +5265,7 @@ final class LatvianStrings extends Strings {
       'notikumiem nav';
   @override
   String get featureOffKind =>
-      'Izslēgts: šīs piezīmes tiek atvērtas kā parasts Markdown; type: paliek';
+      'Izslēgts: tās tiek atvērtas kā parastas piezīmes';
   @override
   String get featureOffTranscription =>
       'Izslēgts: nav atšifrēšanas darbības; audio piezīmes joprojām var '
@@ -5631,7 +5697,7 @@ final class LatvianStrings extends Strings {
   @override
   String get flashcardsBuried => 'Atlikta';
   @override
-  String get flashcardsLeech => 'Dēle';
+  String get flashcardsLeech => 'Grūta';
   @override
   String get flashcardsSentence => 'Teikums';
   @override
@@ -5729,11 +5795,12 @@ final class LatvianStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Katram komplektam. 0 nerāda jaunas kartītes.';
   @override
-  String get settingsSuspendLeeches => 'Apturēt dēles';
+  String get settingsSuspendLeeches => 'Apturēt grūtās kartītes';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Kartīte, kas aizmirsta $lapses reizes, tiek atzīmēta kā dēle; šī opcija '
-      'to arī aptur.';
+      'Kartīte, ko esat aizmirsis $lapses reizes, vairs netiek rādīta.';
+  @override
+  String get settingsStudyStartOver => 'Sākt no jauna';
   @override
   String get settingsResetAllReviews => 'Atiestatīt visu atkārtošanu';
   @override
@@ -6627,8 +6694,7 @@ final class LatvianStrings extends Strings {
   @override
   String get shelfYourLibrary => 'jūsu bibliotēka';
   @override
-  String get featureOffCatalogs =>
-      'Bez katalogiem: tikai pašas bibliotēkas grāmatas.';
+  String get featureOffCatalogs => 'Izslēgts: tikai pašas bibliotēkas grāmatas';
   @override
   String get shelfAddCatalog => 'Pievienot katalogu';
   @override

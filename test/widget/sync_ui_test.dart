@@ -17,7 +17,6 @@ import 'package:niman/src/sync/sync_service.dart';
 import 'package:niman/src/sync/webdav/webdav_probe.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/settings.dart';
-import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/sync/sync_conflict_screen.dart';
 import 'package:niman/src/ui/sync/sync_flow.dart';
@@ -172,6 +171,8 @@ void main() {
       tester,
     ) async {
       await pumpScreen(tester);
+      // The page is the area's, whichever the destination.
+      expect(find.widgetWithText(AppBar, 'Sync'), findsOneWidget);
       expect(find.byKey(const Key('sync-url')), findsOneWidget);
 
       await tester.tap(find.text('Local folder'));
@@ -497,24 +498,22 @@ void main() {
       await tester.tap(find.byKey(const Key('sync-auto')));
       await tester.pumpAndSettle();
       expect(sync.calls.last, 'triggers auto false');
-      final interval = tester.widget<SettingsValueRow>(
-        find.descendant(
-          of: find.byKey(const Key('sync-interval')),
-          matching: find.byType(SettingsValueRow),
-        ),
-      );
-      expect(interval.enabled, isFalse);
-      expect(
-        tester
-            .widget<SettingsSwitchRow>(
-              find.descendant(
-                of: find.byKey(const Key('sync-wifi-only')),
-                matching: find.byType(SettingsSwitchRow),
-              ),
-            )
-            .onChanged,
-        isNull,
-      );
+      // Both wait on the automatic sync, and say so.
+      final needsAuto = AppStrings.settingTurnOnFirst(AppStrings.syncAutoTitle);
+      final calls = sync.calls.length;
+      for (final row in ['sync-interval', 'sync-wifi-only']) {
+        expect(
+          find.descendant(
+            of: find.byKey(Key(row)),
+            matching: find.text(needsAuto),
+          ),
+          findsOneWidget,
+        );
+        await tester.tap(find.byKey(Key(row)));
+        await tester.pumpAndSettle();
+      }
+      expect(find.byKey(const Key('sync-interval-dialog')), findsNothing);
+      expect(sync.calls, hasLength(calls));
     });
 
     testWidgets('no Wi-Fi option off phones', (tester) async {

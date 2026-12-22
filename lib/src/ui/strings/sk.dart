@@ -65,8 +65,11 @@ final class SlovakStrings extends Strings {
   @override
   String get trashTitle => 'Kôš';
   @override
-  String get trashSubtitle =>
-      'Smazané prvky sa presunú do .trash/ (vypnuté = trvalé vymazanie)';
+  String get trashOpenTitle => 'Otvoriť kôš';
+  @override
+  String get trashUseTitle => 'Používať kôš';
+  @override
+  String get trashSubtitle => 'Keď je vypnuté, vymazanie je trvalé';
   @override
   String get trashAutoEmptyTitle => 'Automatické vyprázdnenie koša';
   @override
@@ -104,18 +107,28 @@ final class SlovakStrings extends Strings {
   String get keyboardOnOpenTitle => 'Klávesnica pri otvorení';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Zobraziť klávesnicu pri otvorení poznámky (vypnuté = pri prvom '
-      'dotyku)';
+      'Zobrazí klávesnicu hneď po otvorení poznámky. Keď je vypnuté, až pri '
+      'prvom dotyku.';
   @override
   String get editorKindSource => 'Markdown zdroj';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Zdroj Markdown, tak ako je napísaný';
+  String get editorKindSourceSubtitle =>
+      'Text so svojimi značkami, napríklad # a **';
   @override
   String get editorKindWysiwygSubtitle => 'Formátovaný text, upravovaný priamo';
   @override
+  String get editorKindLastOn => 'Aspoň jeden editor musí zostať zapnutý';
+  @override
   String get settingsFolderToCreate => 'na vytvorenie';
+  @override
+  String get settingsFolderOnUse =>
+      'Chýbajúci priečinok sa vytvorí, keď bude prvýkrát potrebný.';
+  @override
+  String get settingsFolderIsFile => 'Existuje súbor s týmto názvom';
+  @override
+  String get settingsFolderUnreadable => 'Nedá sa prečítať';
   @override
   String get settingsSearchHint => 'Hľadať v nastaveniach';
   @override
@@ -184,6 +197,8 @@ final class SlovakStrings extends Strings {
   @override
   String get settingsToggleOff => 'Vypnuté';
   @override
+  String settingTurnOnFirst(String setting) => 'Najprv zapnite „$setting”';
+  @override
   String get switchToWysiwygTooltip => 'Prepnúť na WYSIWYG editor';
   @override
   String get switchToSourceTooltip => 'Prepnúť na Markdown zdroj';
@@ -236,6 +251,8 @@ final class SlovakStrings extends Strings {
       'K dispozícii je Niman $version';
   @override
   String get updateUpToDate => 'Niman je aktuálny';
+  @override
+  String get updateNoneFound => 'Zatiaľ sa nenašla žiadna nová verzia';
   @override
   String get updateCheckFailed => 'Kontrola aktualizácií zlyhala';
   @override
@@ -1000,6 +1017,8 @@ final class SlovakStrings extends Strings {
   String get epubStatusClockTitle => 'Čas na celej obrazovke';
   @override
   String get epubStatusBatteryTitle => 'Batéria na celej obrazovke';
+  @override
+  String get epubStatusSubtitle => 'Pri čítaní knihy na celej obrazovke';
 
   // Books: read aloud (#1276).
   @override
@@ -2115,8 +2134,8 @@ final class SlovakStrings extends Strings {
   String get reminderShowTokensTitle => 'Značky v notifikáciách pripomienok';
   @override
   String get reminderShowTokensSubtitle =>
-      'Nechajte +projekt, @kontext a #značku v texte notifikácie. Vypnuté '
-      'zobrazí len úlohu, ktorú ste napísali.';
+      'Ponechá v oznámení +projekt, @kontext a #značku. Keď je vypnuté, len '
+      'text úlohy.';
   @override
   String get todoReminderFixAction => 'Otvoriť nastavenia';
   @override
@@ -3563,7 +3582,7 @@ final class SlovakStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Počet uchovaných verzií';
   @override
-  String get historyVersionsSubtitle => 'Pre každú poznámku, v .history/';
+  String get historyVersionsSubtitle => 'Pre každú poznámku';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Žiadne' : '$count';
   @override
@@ -3571,6 +3590,8 @@ final class SlovakStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Počas písania; začiatok úprav poznámky vždy jednu uchová';
+  @override
+  String get historyIntervalOff => 'Neuchovávajú sa žiadne verzie';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override
@@ -3694,8 +3715,6 @@ final class SlovakStrings extends Strings {
   String get transcriptionReplace => 'Nahradiť';
   @override
   String get settingsSectionSync => 'Synchronizácia';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Pre túto knižnicu nie je nastavená';
   @override
@@ -4772,7 +4791,7 @@ final class SlovakStrings extends Strings {
   String get ocrLanguageTitle => 'Predvolený jazyk';
 
   @override
-  String get ocrAlsoTitle => 'Aj';
+  String get ocrAlsoTitle => 'Druhý jazyk';
 
   @override
   String get ocrAlsoSubtitle => 'Pre stránky, kde sa miešajú dva jazyky';
@@ -5203,8 +5222,7 @@ final class SlovakStrings extends Strings {
   String get featureNameWidgets => 'Widgety na ploche';
   @override
   String get featuresDescription =>
-      'Čo táto knižnica používa. Vypnuté je všade skryté a jeho práca na '
-      'pozadí sa zastaví; vo vašich súboroch sa nič nemení ani nemaže.';
+      'Čo táto knižnica používa. Vypnutie z vašich súborov nič nevymaže.';
   @override
   String get featuresPresetLabel => 'Predvoľba';
   @override
@@ -5239,9 +5257,56 @@ final class SlovakStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Vyžaduje: $feature';
   @override
+  String get featureAboutSearch => 'Nájde slová vo všetkých poznámkach';
+  @override
+  String get featureAboutQuickNote => 'Jedna poznámka vždy po ruke';
+  @override
+  String get featureAboutTemplates =>
+      'Nové poznámky, ktoré sú hneď predvyplnené';
+  @override
+  String get featureAboutCapture =>
+      'Ukladá webové stránky a citáty ako poznámky';
+  @override
+  String get featureAboutTodo =>
+      'Veci na vybavenie v todo.txt, s pripomienkami';
+  @override
+  String get featureAboutJournal => 'Jedna poznámka na deň';
+  @override
+  String get featureAboutCalendar => 'Udalosti v calendar.txt, s pripomienkami';
+  @override
+  String get featureAboutLists => 'Poznámky s položkami na odškrtnutie';
+  @override
+  String get featureAboutShopping => 'Čo kúpiť a koľko';
+  @override
+  String get featureAboutAudio => 'Hlasové nahrávky uložené v poznámke';
+  @override
+  String get featureAboutTranscription => 'Mení hlasové nahrávky na text';
+  @override
+  String get featureAboutSlides => 'Poznámky zobrazené ako prezentácia';
+  @override
+  String get featureAboutFlashcards =>
+      'Kartičky s otázkou a odpoveďou na učenie naspamäť';
+  @override
+  String get featureAboutKanban =>
+      'Karty, ktoré s postupom práce prechádzajú zo stĺpca do stĺpca';
+  @override
+  String get featureAboutReaders =>
+      'Otvára PDF, knihy a komiksy priamo v Nimane';
+  @override
+  String get featureAboutAnnotations =>
+      'Zvýraznenia a komentáre k tomu, čo čítate';
+  @override
+  String get featureAboutCatalogs => 'Hľadá a sťahuje knihy z online katalógov';
+  @override
+  String get featureAboutOcr => 'Prečíta text na obrázkoch a skenoch';
+  @override
+  String get featureAboutHome =>
+      'Úvodná stránka s dlaždicami podľa vášho výberu';
+  @override
+  String get featureAboutWidgets => 'Vaše úlohy a poznámky na ploche telefónu';
+  @override
   String get featureOffSearch =>
-      'Vypnuté: žiadna obrazovka ani príkazy vyhľadávania; index sa stále '
-      'vedie';
+      'Vypnuté: žiadna obrazovka ani príkazy vyhľadávania';
   @override
   String get featureOffQuickNote =>
       'Vypnuté: zdieľaný text ide namiesto toho do: Importovať';
@@ -5262,9 +5327,7 @@ final class SlovakStrings extends Strings {
       'Vypnuté: calendar.txt zostáva obyčajným súborom; žiadne pripomienky '
       'udalostí';
   @override
-  String get featureOffKind =>
-      'Vypnuté: tieto poznámky sa otvárajú ako obyčajný Markdown; type: '
-      'zostáva';
+  String get featureOffKind => 'Vypnuté: otvárajú sa ako obyčajné poznámky';
   @override
   String get featureOffTranscription =>
       'Vypnuté: žiadna akcia prepisu; hlasové poznámky možno ďalej nahrávať a '
@@ -5692,7 +5755,7 @@ final class SlovakStrings extends Strings {
   @override
   String get flashcardsBuried => 'Odložená';
   @override
-  String get flashcardsLeech => 'Pijavica';
+  String get flashcardsLeech => 'Ťažká';
   @override
   String get flashcardsSentence => 'Veta';
   @override
@@ -5790,11 +5853,12 @@ final class SlovakStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Na balíček. 0 nezobrazí žiadne nové karty.';
   @override
-  String get settingsSuspendLeeches => 'Pozastavovať pijavice';
+  String get settingsSuspendLeeches => 'Pozastavovať ťažké karty';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Karta zabudnutá $lapses-krát sa označí ako pijavica; táto voľba ju aj '
-      'pozastaví.';
+      'Karta, ktorú ste zabudli $lapses-krát, sa prestane objavovať.';
+  @override
+  String get settingsStudyStartOver => 'Začať odznova';
   @override
   String get settingsResetAllReviews => 'Vynulovať všetky opakovania';
   @override
@@ -6694,8 +6758,7 @@ final class SlovakStrings extends Strings {
   @override
   String get shelfYourLibrary => 'vaša knižnica';
   @override
-  String get featureOffCatalogs =>
-      'Bez katalógov: len knihy samotnej knižnice.';
+  String get featureOffCatalogs => 'Vypnuté: len knihy samotnej knižnice';
   @override
   String get shelfAddCatalog => 'Pridať katalóg';
   @override

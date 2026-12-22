@@ -76,15 +76,15 @@ final class _SettingsExportScreenState extends State<SettingsExportScreen> {
   List<Widget> _convertRows(BuildContext context, SettingsConvert convert) {
     final shown = convert.shownNote();
     return [
-      // Kept in its place with no note on screen: disabled, and saying why.
+      // Kept in its place with no note on screen.
       HighlightRow(
         key: SettingsKeys.exportNote,
         child: SettingsActionRow(
           title: AppStrings.convertCommand,
           description: shown == null
-              ? AppStrings.exportNoteOpenOne
+              ? null
               : p.posix.basenameWithoutExtension(shown),
-          enabled: shown != null,
+          disabledNote: shown == null ? AppStrings.exportNoteOpenOne : null,
           onTap: () => unawaited(convert.convertNote(context)),
         ),
       ),

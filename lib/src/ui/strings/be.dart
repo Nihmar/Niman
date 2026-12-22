@@ -65,9 +65,11 @@ final class BelarusianStrings extends Strings {
   @override
   String get trashTitle => 'Кошык';
   @override
-  String get trashSubtitle =>
-      'Выдаленыя элементы перамяшчаюцца ў .trash/ (адключана = канчатковае '
-      'выдаленне)';
+  String get trashOpenTitle => 'Адкрыць кошык';
+  @override
+  String get trashUseTitle => 'Выкарыстоўваць кошык';
+  @override
+  String get trashSubtitle => 'Калі выключана, выдаленне канчатковае';
   @override
   String get trashAutoEmptyTitle => 'Аўтаачыстка кошыка';
   @override
@@ -103,19 +105,30 @@ final class BelarusianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Клавіятура пры адкрыцці';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Паказвае клавіятуру пры адкрыцці заўвагі (адключана = пры першым '
-      'дотыку)';
+      'Паказвае клавіятуру адразу пры адкрыцці нататкі. Калі выключана — пры '
+      'першым дотыку.';
   @override
   String get editorKindSource => 'Markdown-крэйс';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Зыходнік Markdown, як напісана';
+  String get editorKindSourceSubtitle =>
+      'Тэкст з яго сімваламі, напрыклад # і **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Адфарматаваны тэкст, рэдагуецца на месцы';
   @override
+  String get editorKindLastOn =>
+      'Прынамсі адзін рэдактар павінен заставацца ўключаным';
+  @override
   String get settingsFolderToCreate => 'стварыць';
+  @override
+  String get settingsFolderOnUse =>
+      'Папка, якой няма, ствараецца пры першым выкарыстанні.';
+  @override
+  String get settingsFolderIsFile => 'Ёсць файл з такой назвай';
+  @override
+  String get settingsFolderUnreadable => 'Немагчыма прачытаць';
   @override
   String get settingsSearchHint => 'Пошук налад';
   @override
@@ -181,6 +194,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get settingsToggleOff => 'Выкл.';
   @override
+  String settingTurnOnFirst(String setting) => 'Спачатку ўключыце «$setting»';
+  @override
   String get switchToWysiwygTooltip => 'Пераключыць на WYSIWYG-рэдактар';
   @override
   String get switchToSourceTooltip => 'Пераключыць на Markdown-крэйс';
@@ -234,6 +249,8 @@ final class BelarusianStrings extends Strings {
       'Даступная версія Niman $version';
   @override
   String get updateUpToDate => 'У вас апошняя версія Niman';
+  @override
+  String get updateNoneFound => 'Новай версіі пакуль не знойдзена';
   @override
   String get updateCheckFailed => 'Не ўдалося праверыць абнаўленні';
   @override
@@ -1021,6 +1038,8 @@ final class BelarusianStrings extends Strings {
   String get epubStatusClockTitle => 'Час на ўвесь экран';
   @override
   String get epubStatusBatteryTitle => 'Батарэя на ўвесь экран';
+  @override
+  String get epubStatusSubtitle => 'Падчас чытання кнігі на ўвесь экран';
 
   // Books: read aloud (#1276).
   @override
@@ -2135,8 +2154,8 @@ final class BelarusianStrings extends Strings {
   String get reminderShowTokensTitle => 'Мэткі ў паведамленнях напамінаў';
   @override
   String get reminderShowTokensSubtitle =>
-      'Застаўце +праект, @кантэкст і #метку ў тэксце паведамлення. '
-      'Калі адключана, паказваецца толькі заданне, якое вы напісалі.';
+      'Пакідае +праект, @кантэкст і #метку ў паведамленні. Калі выключана — '
+      'толькі тэкст задання.';
   @override
   String get todoReminderFixAction => 'Адкрыць налады';
   @override
@@ -3594,7 +3613,7 @@ final class BelarusianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Колькі версій захоўваць';
   @override
-  String get historyVersionsSubtitle => 'Для кожнай заўвагі, у .history/';
+  String get historyVersionsSubtitle => 'Для кожнай нататкі';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Няма' : '$count';
   @override
@@ -3602,6 +3621,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Падчас пісьма; пачатак рэдагавання заўвагі заўсёды захоўвае адну';
+  @override
+  String get historyIntervalOff => 'Версіі не захоўваюцца';
   @override
   String historyIntervalValue(int minutes) => '$minutes хв';
   @override
@@ -3727,8 +3748,6 @@ final class BelarusianStrings extends Strings {
   String get transcriptionReplace => 'Замяніць';
   @override
   String get settingsSectionSync => 'Сінхранізацыя';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Не наладжана для гэтай бібліятэкі';
   @override
@@ -4820,7 +4839,7 @@ final class BelarusianStrings extends Strings {
   String get ocrLanguageTitle => 'Мова па змаўчанні';
 
   @override
-  String get ocrAlsoTitle => 'Таксама';
+  String get ocrAlsoTitle => 'Другая мова';
 
   @override
   String get ocrAlsoSubtitle => 'Для старонак, дзе змешаны дзве мовы';
@@ -5253,9 +5272,8 @@ final class BelarusianStrings extends Strings {
   String get featureNameWidgets => 'Віджэты галоўнага экрана';
   @override
   String get featuresDescription =>
-      'Што выкарыстоўвае гэтая бібліятэка. Выключанае схавана ўсюды, а яго '
-      'праца ў фоне спыняецца; у вашых файлах нічога не змяняецца і не '
-      'выдаляецца.';
+      'Што выкарыстоўвае гэтая бібліятэка. Выключэнне нічога не выдаляе з '
+      'вашых файлаў.';
   @override
   String get featuresPresetLabel => 'Набор';
   @override
@@ -5289,8 +5307,51 @@ final class BelarusianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Патрабуе: $feature';
   @override
-  String get featureOffSearch =>
-      'Выключана: няма экрана і каманд пошуку; індэкс і далей вядзецца';
+  String get featureAboutSearch => 'Знаходзіць словы ва ўсіх нататках';
+  @override
+  String get featureAboutQuickNote => 'Адна нататка заўсёды пад рукой';
+  @override
+  String get featureAboutTemplates => 'Новыя нататкі, ужо часткова запоўненыя';
+  @override
+  String get featureAboutCapture => 'Захоўвае вэб-старонкі і цытаты як нататкі';
+  @override
+  String get featureAboutTodo => 'Справы ў todo.txt з напамінамі';
+  @override
+  String get featureAboutJournal => 'Адна нататка на дзень';
+  @override
+  String get featureAboutCalendar => 'Падзеі ў calendar.txt з напамінамі';
+  @override
+  String get featureAboutLists => 'Нататкі з пунктамі, якія можна адзначаць';
+  @override
+  String get featureAboutShopping => 'Што купіць і колькі';
+  @override
+  String get featureAboutAudio => 'Галасавыя запісы ўнутры нататкі';
+  @override
+  String get featureAboutTranscription => 'Ператварае галасавыя запісы ў тэкст';
+  @override
+  String get featureAboutSlides => 'Нататкі, паказаныя як прэзентацыя';
+  @override
+  String get featureAboutFlashcards =>
+      'Карткі з пытаннем і адказам, каб вучыць на памяць';
+  @override
+  String get featureAboutKanban =>
+      'Карткі, якія пераходзяць са слупка ў слупок па ходзе працы';
+  @override
+  String get featureAboutReaders => 'Адкрывае PDF, кнігі і коміксы ў Niman';
+  @override
+  String get featureAboutAnnotations => 'Вылучэнні і каментарыі да прачытанага';
+  @override
+  String get featureAboutCatalogs =>
+      'Знаходзіць і спампоўвае кнігі з анлайн-каталогаў';
+  @override
+  String get featureAboutOcr => 'Чытае тэкст на відарысах і сканах';
+  @override
+  String get featureAboutHome => 'Пачатковая старонка з пліткамі на ваш выбар';
+  @override
+  String get featureAboutWidgets =>
+      'Вашы заданні і нататкі на галоўным экране тэлефона';
+  @override
+  String get featureOffSearch => 'Выключана: няма экрана і каманд пошуку';
   @override
   String get featureOffQuickNote =>
       'Выключана: падзелены тэкст ідзе ў: Імпартаваць';
@@ -5313,9 +5374,7 @@ final class BelarusianStrings extends Strings {
       'Выключана: calendar.txt застаецца звычайным файлам; няма напамінаў пра '
       'падзеі';
   @override
-  String get featureOffKind =>
-      'Выключана: гэтыя нататкі адчыняюцца як звычайны Markdown; type: '
-      'захоўваецца';
+  String get featureOffKind => 'Выключана: яны адчыняюцца як звычайныя нататкі';
   @override
   String get featureOffTranscription =>
       'Выключана: няма дзеяння транскрыпцыі; галасавыя нататкі і далей можна '
@@ -5747,7 +5806,7 @@ final class BelarusianStrings extends Strings {
   @override
   String get flashcardsBuried => 'Адкладзена';
   @override
-  String get flashcardsLeech => "П'яўка";
+  String get flashcardsLeech => 'Складаная';
   @override
   String get flashcardsSentence => 'Сказ';
   @override
@@ -5844,11 +5903,12 @@ final class BelarusianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint => 'На калоду. 0 — без новых картак.';
   @override
-  String get settingsSuspendLeeches => "Прыпыняць п'яўкі";
+  String get settingsSuspendLeeches => 'Прыпыняць складаныя карткі';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      "Картка, забытая $lapses разоў, пазначаецца як п'яўка; тут жа яна "
-      'прыпыняецца.';
+      'Картка, забытая $lapses разоў, больш не паказваецца.';
+  @override
+  String get settingsStudyStartOver => 'Пачаць нанова';
   @override
   String get settingsResetAllReviews => 'Скінуць усе паўтарэнні';
   @override
@@ -6748,8 +6808,7 @@ final class BelarusianStrings extends Strings {
   @override
   String get shelfYourLibrary => 'ваша бібліятэка';
   @override
-  String get featureOffCatalogs =>
-      'Без каталогаў: толькі ўласныя кнігі бібліятэкі.';
+  String get featureOffCatalogs => 'Выключана: толькі ўласныя кнігі бібліятэкі';
   @override
   String get shelfAddCatalog => 'Дадаць каталог';
   @override

@@ -65,7 +65,11 @@ final class EnglishStrings extends Strings {
   @override
   String get trashTitle => 'Trash';
   @override
-  String get trashSubtitle => 'Deletions move to .trash/ (off = hard delete)';
+  String get trashOpenTitle => 'Open the trash';
+  @override
+  String get trashUseTitle => 'Use the trash';
+  @override
+  String get trashSubtitle => 'Off: deleting is permanent';
   @override
   String get trashAutoEmptyTitle => 'Auto-empty trash';
   @override
@@ -101,17 +105,27 @@ final class EnglishStrings extends Strings {
   String get keyboardOnOpenTitle => 'Keyboard on open';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Show the keyboard as soon as a note opens (off = on first tap)';
+      'Shows the keyboard as soon as a note opens. Off: at the first tap.';
   @override
   String get editorKindSource => 'Markdown source';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdown source, as written';
+  String get editorKindSourceSubtitle =>
+      'The text with its symbols, such as # and **';
   @override
   String get editorKindWysiwygSubtitle => 'Formatted text, edited in place';
   @override
+  String get editorKindLastOn => 'At least one editor has to stay on';
+  @override
   String get settingsFolderToCreate => 'to create';
+  @override
+  String get settingsFolderOnUse =>
+      'A missing folder is created the first time it is needed.';
+  @override
+  String get settingsFolderIsFile => 'A file has this name';
+  @override
+  String get settingsFolderUnreadable => 'Cannot be read';
   @override
   String get settingsSearchHint => 'Search settings';
   @override
@@ -176,6 +190,8 @@ final class EnglishStrings extends Strings {
   @override
   String get settingsToggleOff => 'Off';
   @override
+  String settingTurnOnFirst(String setting) => 'Turn on “$setting” first';
+  @override
   String get switchToWysiwygTooltip => 'Switch to the WYSIWYG editor';
   @override
   String get switchToSourceTooltip => 'Switch to the Markdown source';
@@ -228,6 +244,8 @@ final class EnglishStrings extends Strings {
       'Niman $version is available';
   @override
   String get updateUpToDate => 'Niman is up to date';
+  @override
+  String get updateNoneFound => 'No new version found yet';
   @override
   String get updateCheckFailed => 'Update check failed';
   @override
@@ -964,6 +982,8 @@ final class EnglishStrings extends Strings {
   String get epubStatusClockTitle => 'Time in full screen';
   @override
   String get epubStatusBatteryTitle => 'Battery in full screen';
+  @override
+  String get epubStatusSubtitle => 'While reading a book in full screen';
 
   // Books: read aloud (#1276).
   @override
@@ -2071,8 +2091,8 @@ final class EnglishStrings extends Strings {
   String get reminderShowTokensTitle => 'Tags in reminder notifications';
   @override
   String get reminderShowTokensSubtitle =>
-      'Keep +project, @context and #tag in the notification text. Off '
-      'shows only the task you typed.';
+      'Keeps +project, @context and #tag in the notification. Off: only the '
+      'text of the task.';
   @override
   String get todoReminderFixAction => 'Open settings';
   @override
@@ -3502,7 +3522,7 @@ final class EnglishStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Versions to keep';
   @override
-  String get historyVersionsSubtitle => 'Per note, in .history/';
+  String get historyVersionsSubtitle => 'For each note';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'None' : '$count';
   @override
@@ -3510,6 +3530,8 @@ final class EnglishStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'While you write; starting to edit a note always keeps one';
+  @override
+  String get historyIntervalOff => 'No versions are being kept';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override
@@ -3633,8 +3655,6 @@ final class EnglishStrings extends Strings {
   String get transcriptionReplace => 'Replace';
   @override
   String get settingsSectionSync => 'Sync';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Not set up for this library';
   @override
@@ -4679,7 +4699,7 @@ final class EnglishStrings extends Strings {
   String get ocrLanguageTitle => 'Default language';
 
   @override
-  String get ocrAlsoTitle => 'Also';
+  String get ocrAlsoTitle => 'Second language';
 
   @override
   String get ocrAlsoSubtitle => 'For pages that mix two languages';
@@ -5110,8 +5130,8 @@ final class EnglishStrings extends Strings {
   String get featureNameWidgets => 'Home-screen widgets';
   @override
   String get featuresDescription =>
-      'What this library uses. Off hides it everywhere and stops its '
-      'background work; nothing in your files is changed or deleted.';
+      'What this library uses. Turning something off deletes nothing from '
+      'your files.';
   @override
   String get featuresPresetLabel => 'Preset';
   @override
@@ -5145,8 +5165,52 @@ final class EnglishStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Needs $feature';
   @override
-  String get featureOffSearch =>
-      'Off: no search screen or commands; the index is still kept';
+  String get featureAboutSearch => 'Finds words in all your notes';
+  @override
+  String get featureAboutQuickNote => 'One note always at hand';
+  @override
+  String get featureAboutTemplates => 'New notes that start already filled in';
+  @override
+  String get featureAboutCapture => 'Saves web pages and quotes as notes';
+  @override
+  String get featureAboutTodo => 'Things to do in todo.txt, with reminders';
+  @override
+  String get featureAboutJournal => 'One note a day';
+  @override
+  String get featureAboutCalendar => 'Events in calendar.txt, with reminders';
+  @override
+  String get featureAboutLists => 'Notes with items to tick off';
+  @override
+  String get featureAboutShopping => 'What to buy, and how much of it';
+  @override
+  String get featureAboutAudio => 'Voice recordings kept in a note';
+  @override
+  String get featureAboutTranscription => 'Turns voice recordings into text';
+  @override
+  String get featureAboutSlides => 'Notes shown as a presentation';
+  @override
+  String get featureAboutFlashcards =>
+      'Question and answer cards, to learn by heart';
+  @override
+  String get featureAboutKanban =>
+      'Cards that move from column to column as the work goes on';
+  @override
+  String get featureAboutReaders => 'Opens PDFs, books and comics in Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Highlights and comments on what you read';
+  @override
+  String get featureAboutCatalogs =>
+      'Finds and downloads books from online catalogs';
+  @override
+  String get featureAboutOcr => 'Reads the text in pictures and scans';
+  @override
+  String get featureAboutHome => 'A start page with the tiles you choose';
+  @override
+  String get featureAboutWidgets =>
+      'Your tasks and notes on the phone’s home screen';
+  @override
+  String get featureOffSearch => 'Off: no search screen or commands';
   @override
   String get featureOffQuickNote => 'Off: shared text goes to Import instead';
   @override
@@ -5163,8 +5227,7 @@ final class EnglishStrings extends Strings {
   String get featureOffCalendar =>
       'Off: calendar.txt stays a plain file; no event reminders';
   @override
-  String get featureOffKind =>
-      'Off: these notes open as plain Markdown; type: is kept';
+  String get featureOffKind => 'Off: these open as ordinary notes';
   @override
   String get featureOffTranscription =>
       'Off: no transcribe action; audio notes still record and play';
@@ -5593,7 +5656,7 @@ final class EnglishStrings extends Strings {
   @override
   String get flashcardsBuried => 'Buried';
   @override
-  String get flashcardsLeech => 'Leech';
+  String get flashcardsLeech => 'Difficult';
   @override
   String get flashcardsSentence => 'Sentence';
   @override
@@ -5693,11 +5756,12 @@ final class EnglishStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint => 'Per deck. 0 shows no new cards.';
   @override
-  String get settingsSuspendLeeches => 'Suspend leeches';
+  String get settingsSuspendLeeches => 'Suspend difficult cards';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'A card forgotten $lapses times is marked a leech; this also suspends '
-      'it.';
+      'A card you have forgotten $lapses times stops coming up.';
+  @override
+  String get settingsStudyStartOver => 'Start over';
   @override
   String get settingsResetAllReviews => 'Reset all reviews';
   @override
@@ -6559,7 +6623,7 @@ final class EnglishStrings extends Strings {
   @override
   String get shelfYourLibrary => 'your library';
   @override
-  String get featureOffCatalogs => "No catalogs: only the library's own books.";
+  String get featureOffCatalogs => 'Off: only the library’s own books';
   @override
   String get shelfAddCatalog => 'Add catalog';
   @override

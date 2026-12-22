@@ -65,9 +65,11 @@ final class GreekStrings extends Strings {
   @override
   String get trashTitle => 'Σκουπιδιέρα';
   @override
-  String get trashSubtitle =>
-      'Τα διαγραμμένα στοιχεία πάνε στο .trash/ (ανενεργό = μόνιμη '
-      'διαγραφή)';
+  String get trashOpenTitle => 'Άνοιγμα σκουπιδιέρας';
+  @override
+  String get trashUseTitle => 'Χρήση σκουπιδιέρας';
+  @override
+  String get trashSubtitle => 'Αν είναι ανενεργό, η διαγραφή είναι οριστική';
   @override
   String get trashAutoEmptyTitle => 'Αυτόματη εκκένωση σκουπιδιέρας';
   @override
@@ -104,19 +106,30 @@ final class GreekStrings extends Strings {
   String get keyboardOnOpenTitle => 'Πληκτρολόγιο στο άνοιγμα';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Εμφανίζει το πληκτρολόγιο μόλις ανοίξει η σημείωση '
-      '(ανενεργό = στην πρώτη άγγιση)';
+      'Εμφανίζει το πληκτρολόγιο μόλις ανοίξει μια σημείωση. Αν είναι '
+      'ανενεργό, με το πρώτο άγγιγμα.';
   @override
   String get editorKindSource => 'Πηγή Markdown';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Πηγή Markdown, όπως γράφτηκε';
+  String get editorKindSourceSubtitle =>
+      'Το κείμενο με τα σύμβολά του, όπως # και **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Μορφοποιημένο κείμενο, επεξεργασία επιτόπου';
   @override
+  String get editorKindLastOn =>
+      'Τουλάχιστον ένας επεξεργαστής πρέπει να μείνει ενεργός';
+  @override
   String get settingsFolderToCreate => 'για δημιουργία';
+  @override
+  String get settingsFolderOnUse =>
+      'Ένας φάκελος που λείπει δημιουργείται την πρώτη φορά που χρειάζεται.';
+  @override
+  String get settingsFolderIsFile => 'Υπάρχει αρχείο με αυτό το όνομα';
+  @override
+  String get settingsFolderUnreadable => 'Δεν μπορεί να διαβαστεί';
   @override
   String get settingsSearchHint => 'Αναζήτηση ρυθμίσεων';
   @override
@@ -188,6 +201,9 @@ final class GreekStrings extends Strings {
   @override
   String get settingsToggleOff => 'Ανενεργό';
   @override
+  String settingTurnOnFirst(String setting) =>
+      'Ενεργοποιήστε πρώτα το «$setting»';
+  @override
   String get switchToWysiwygTooltip => 'Μετάβαση στον επεξεργαστή WYSIWYG';
   @override
   String get switchToSourceTooltip => 'Μετάβαση στην πηγή Markdown';
@@ -240,6 +256,8 @@ final class GreekStrings extends Strings {
       'Το Niman $version είναι διαθέσιμο';
   @override
   String get updateUpToDate => 'Το Niman είναι ενημερωμένο';
+  @override
+  String get updateNoneFound => 'Δεν έχει βρεθεί ακόμη νέα έκδοση';
   @override
   String get updateCheckFailed => 'Ο έλεγχος ενημερώσεων απέτυχε';
   @override
@@ -1009,6 +1027,8 @@ final class GreekStrings extends Strings {
   String get epubStatusClockTitle => 'Ώρα σε πλήρη οθόνη';
   @override
   String get epubStatusBatteryTitle => 'Μπαταρία σε πλήρη οθόνη';
+  @override
+  String get epubStatusSubtitle => 'Όταν διαβάζετε βιβλίο σε πλήρη οθόνη';
 
   // Books: read aloud (#1276).
   @override
@@ -2162,8 +2182,8 @@ final class GreekStrings extends Strings {
       'Ετικέτες στις ειδοποιήσεις υπενθύμισης';
   @override
   String get reminderShowTokensSubtitle =>
-      'Διατηρεί +πρόγραμμα, @πλαίσιο και #ετικέτα στο κείμενο της '
-      'ειδοποίησης. Ανενεργό, εμφανίζει μόνο το καθήκον που οριστήκατε.';
+      'Διατηρεί τα +έργο, @πλαίσιο και #ετικέτα στην ειδοποίηση. Αν είναι '
+      'ανενεργό, μόνο το κείμενο της εργασίας.';
   @override
   String get todoReminderFixAction => 'Ανοίξτε τις ρυθμίσεις';
   @override
@@ -3669,7 +3689,7 @@ final class GreekStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Εκδόσεις προς διατήρηση';
   @override
-  String get historyVersionsSubtitle => 'Ανά σημείωση, στο .history/';
+  String get historyVersionsSubtitle => 'Για κάθε σημείωση';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Καμία' : '$count';
   @override
@@ -3677,6 +3697,8 @@ final class GreekStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Όσο γράφετε· η έναρξη επεξεργασίας μιας σημείωσης κρατά πάντα μία';
+  @override
+  String get historyIntervalOff => 'Δεν διατηρείται καμία έκδοση';
   @override
   String historyIntervalValue(int minutes) => '$minutes λεπ.';
   @override
@@ -3807,8 +3829,6 @@ final class GreekStrings extends Strings {
   String get transcriptionReplace => 'Αντικατάσταση';
   @override
   String get settingsSectionSync => 'Συγχρονισμός';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Δεν έχει ρυθμιστεί για αυτή τη βιβλιοθήκη';
   @override
@@ -4900,7 +4920,7 @@ final class GreekStrings extends Strings {
   String get ocrLanguageTitle => 'Προεπιλεγμένη γλώσσα';
 
   @override
-  String get ocrAlsoTitle => 'Επίσης';
+  String get ocrAlsoTitle => 'Δεύτερη γλώσσα';
 
   @override
   String get ocrAlsoSubtitle => 'Για σελίδες που αναμειγνύουν δύο γλώσσες';
@@ -5342,9 +5362,8 @@ final class GreekStrings extends Strings {
   String get featureNameWidgets => 'Widget αρχικής οθόνης';
   @override
   String get featuresDescription =>
-      'Τι χρησιμοποιεί αυτή η βιβλιοθήκη. Ό,τι είναι απενεργοποιημένο '
-      'κρύβεται παντού και η εργασία του στο παρασκήνιο σταματά· στα αρχεία '
-      'σας δεν αλλάζει ούτε διαγράφεται τίποτα.';
+      'Τι χρησιμοποιεί αυτή η βιβλιοθήκη. Η απενεργοποίηση δεν διαγράφει '
+      'τίποτα από τα αρχεία σας.';
   @override
   String get featuresPresetLabel => 'Προεπιλογή';
   @override
@@ -5380,9 +5399,59 @@ final class GreekStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Απαιτεί: $feature';
   @override
-  String get featureOffSearch =>
-      'Ανενεργό: χωρίς οθόνη και εντολές αναζήτησης· το ευρετήριο εξακολουθεί '
-      'να τηρείται';
+  String get featureAboutSearch => 'Βρίσκει λέξεις σε όλες τις σημειώσεις';
+  @override
+  String get featureAboutQuickNote => 'Μια σημείωση πάντα πρόχειρη';
+  @override
+  String get featureAboutTemplates =>
+      'Νέες σημειώσεις που ξεκινούν ήδη συμπληρωμένες';
+  @override
+  String get featureAboutCapture =>
+      'Αποθηκεύει ιστοσελίδες και αποσπάσματα ως σημειώσεις';
+  @override
+  String get featureAboutTodo =>
+      'Πράγματα προς εκτέλεση στο todo.txt, με υπενθυμίσεις';
+  @override
+  String get featureAboutJournal => 'Μία σημείωση την ημέρα';
+  @override
+  String get featureAboutCalendar =>
+      'Συμβάντα στο calendar.txt, με υπενθυμίσεις';
+  @override
+  String get featureAboutLists => 'Σημειώσεις με στοιχεία που τσεκάρετε';
+  @override
+  String get featureAboutShopping => 'Τι να αγοράσετε και πόσο';
+  @override
+  String get featureAboutAudio => 'Ηχογραφήσεις φωνής μέσα σε σημείωση';
+  @override
+  String get featureAboutTranscription =>
+      'Μετατρέπει τις ηχογραφήσεις φωνής σε κείμενο';
+  @override
+  String get featureAboutSlides => 'Σημειώσεις που προβάλλονται ως παρουσίαση';
+  @override
+  String get featureAboutFlashcards =>
+      'Κάρτες με ερώτηση και απάντηση, για αποστήθιση';
+  @override
+  String get featureAboutKanban =>
+      'Κάρτες που περνούν από στήλη σε στήλη όσο προχωρά η δουλειά';
+  @override
+  String get featureAboutReaders =>
+      'Ανοίγει PDF, βιβλία και κόμικ μέσα στο Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Επισημάνσεις και σχόλια σε ό,τι διαβάζετε';
+  @override
+  String get featureAboutCatalogs =>
+      'Βρίσκει και κατεβάζει βιβλία από διαδικτυακούς καταλόγους';
+  @override
+  String get featureAboutOcr => 'Διαβάζει το κείμενο σε εικόνες και σαρώσεις';
+  @override
+  String get featureAboutHome =>
+      'Μια αρχική σελίδα με τα πλακίδια που επιλέγετε';
+  @override
+  String get featureAboutWidgets =>
+      'Τα καθήκοντα και οι σημειώσεις σας στην αρχική οθόνη του τηλεφώνου';
+  @override
+  String get featureOffSearch => 'Ανενεργό: χωρίς οθόνη και εντολές αναζήτησης';
   @override
   String get featureOffQuickNote =>
       'Ανενεργό: το κοινοποιημένο κείμενο πηγαίνει στο Εισαγωγή';
@@ -5404,9 +5473,7 @@ final class GreekStrings extends Strings {
       'Ανενεργό: το calendar.txt μένει απλό αρχείο· χωρίς υπενθυμίσεις '
       'γεγονότων';
   @override
-  String get featureOffKind =>
-      'Ανενεργό: αυτές οι σημειώσεις ανοίγουν ως απλό Markdown· το type: '
-      'διατηρείται';
+  String get featureOffKind => 'Ανενεργό: ανοίγουν ως απλές σημειώσεις';
   @override
   String get featureOffTranscription =>
       'Ανενεργό: χωρίς ενέργεια μεταγραφής· οι φωνητικές σημειώσεις '
@@ -5847,7 +5914,7 @@ final class GreekStrings extends Strings {
   @override
   String get flashcardsBuried => 'Αναβλήθηκε';
   @override
-  String get flashcardsLeech => 'Βδέλλα';
+  String get flashcardsLeech => 'Δύσκολη';
   @override
   String get flashcardsSentence => 'Πρόταση';
   @override
@@ -5951,11 +6018,12 @@ final class GreekStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Ανά τράπουλα. Το 0 δεν δείχνει νέες κάρτες.';
   @override
-  String get settingsSuspendLeeches => 'Αναστολή βδελλών';
+  String get settingsSuspendLeeches => 'Αναστολή δύσκολων καρτών';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Μια κάρτα που ξεχάστηκε $lapses φορές σημαίνεται ως βδέλλα· αυτή η '
-      'επιλογή την θέτει και σε αναστολή.';
+      'Μια κάρτα που ξεχάσατε $lapses φορές παύει να εμφανίζεται.';
+  @override
+  String get settingsStudyStartOver => 'Από την αρχή';
   @override
   String get settingsResetAllReviews => 'Επαναφορά όλων των επαναλήψεων';
   @override
@@ -6852,7 +6920,7 @@ final class GreekStrings extends Strings {
   String get shelfYourLibrary => 'η βιβλιοθήκη σας';
   @override
   String get featureOffCatalogs =>
-      'Χωρίς καταλόγους: μόνο τα βιβλία της ίδιας της βιβλιοθήκης.';
+      'Ανενεργό: μόνο τα βιβλία της ίδιας της βιβλιοθήκης';
   @override
   String get shelfAddCatalog => 'Προσθήκη καταλόγου';
   @override

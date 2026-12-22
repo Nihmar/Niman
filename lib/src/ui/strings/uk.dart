@@ -65,9 +65,11 @@ final class UkrainianStrings extends Strings {
   @override
   String get trashTitle => 'Кошик';
   @override
-  String get trashSubtitle =>
-      'Вилучені елементи переміщуються в .trash/ (вимкнено = остаточно '
-      'видалення)';
+  String get trashOpenTitle => 'Відкрити кошик';
+  @override
+  String get trashUseTitle => 'Використовувати кошик';
+  @override
+  String get trashSubtitle => 'Якщо вимкнено, видалення остаточне';
   @override
   String get trashAutoEmptyTitle => 'Автоочищення кошика';
   @override
@@ -104,19 +106,30 @@ final class UkrainianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Клавіатура при відкритті';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Показує клавіатуру при відкритті нотатки (вимкнено = при першому '
-      'дотику)';
+      'Показує клавіатуру, щойно відкривається нотатка. Якщо вимкнено — після '
+      'першого дотику.';
   @override
   String get editorKindSource => 'Markdown-джерело';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Джерело Markdown, як написано';
+  String get editorKindSourceSubtitle =>
+      'Текст із його символами, як-от # і **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Форматований текст, редагується на місці';
   @override
+  String get editorKindLastOn =>
+      'Принаймні один редактор має залишатися ввімкненим';
+  @override
   String get settingsFolderToCreate => 'створити';
+  @override
+  String get settingsFolderOnUse =>
+      'Папка, якої немає, створюється, коли вперше знадобиться.';
+  @override
+  String get settingsFolderIsFile => 'Є файл із такою назвою';
+  @override
+  String get settingsFolderUnreadable => 'Не вдається прочитати';
   @override
   String get settingsSearchHint => 'Пошук налаштувань';
   @override
@@ -184,6 +197,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get settingsToggleOff => 'Вимк.';
   @override
+  String settingTurnOnFirst(String setting) => 'Спершу ввімкніть «$setting»';
+  @override
   String get switchToWysiwygTooltip => 'Перемкнути на WYSIWYG-редактор';
   @override
   String get switchToSourceTooltip => 'Перемкнути на Markdown-джерело';
@@ -237,6 +252,8 @@ final class UkrainianStrings extends Strings {
       'Доступна версія Niman $version';
   @override
   String get updateUpToDate => 'У вас остання версія Niman';
+  @override
+  String get updateNoneFound => 'Нової версії ще не знайдено';
   @override
   String get updateCheckFailed => 'Не вдалося перевірити оновлення';
   @override
@@ -1027,6 +1044,8 @@ final class UkrainianStrings extends Strings {
   String get epubStatusClockTitle => 'Час на весь екран';
   @override
   String get epubStatusBatteryTitle => 'Батарея на весь екран';
+  @override
+  String get epubStatusSubtitle => 'Під час читання книги на весь екран';
 
   // Books: read aloud (#1276).
   @override
@@ -2141,8 +2160,8 @@ final class UkrainianStrings extends Strings {
   String get reminderShowTokensTitle => 'Мітки в повідомленнях нагадувань';
   @override
   String get reminderShowTokensSubtitle =>
-      'Залиште +проєкт, @контекст і #мітку в тексті повідомлення. '
-      'Вимкнене показує лише завдання, яке ви написали.';
+      'Залишає +проєкт, @контекст і #мітку в сповіщенні. Якщо вимкнено — лише '
+      'текст завдання.';
   @override
   String get todoReminderFixAction => 'Відкрити налаштування';
   @override
@@ -3602,7 +3621,7 @@ final class UkrainianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Скільки версій зберігати';
   @override
-  String get historyVersionsSubtitle => 'Для кожної нотатки, у .history/';
+  String get historyVersionsSubtitle => 'Для кожної нотатки';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Жодної' : '$count';
   @override
@@ -3611,6 +3630,8 @@ final class UkrainianStrings extends Strings {
   String get historyIntervalSubtitle =>
       'Поки ви пишете; на початку редагування нотатки версія зберігається '
       'завжди';
+  @override
+  String get historyIntervalOff => 'Жодна версія не зберігається';
   @override
   String historyIntervalValue(int minutes) => '$minutes хв';
   @override
@@ -3733,8 +3754,6 @@ final class UkrainianStrings extends Strings {
   String get transcriptionReplace => 'Замінити';
   @override
   String get settingsSectionSync => 'Синхронізація';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Не налаштовано для цієї бібліотеки';
   @override
@@ -4825,7 +4844,7 @@ final class UkrainianStrings extends Strings {
   String get ocrLanguageTitle => 'Мова за замовчуванням';
 
   @override
-  String get ocrAlsoTitle => 'Також';
+  String get ocrAlsoTitle => 'Друга мова';
 
   @override
   String get ocrAlsoSubtitle => 'Для сторінок, де змішано дві мови';
@@ -5256,9 +5275,8 @@ final class UkrainianStrings extends Strings {
   String get featureNameWidgets => 'Віджети головного екрана';
   @override
   String get featuresDescription =>
-      'Що використовує ця бібліотека. Вимкнене приховано всюди, а його робота '
-      'у фоні припиняється; у ваших файлах нічого не змінюється й не '
-      'видаляється.';
+      'Що використовує ця бібліотека. Вимкнення нічого не видаляє з ваших '
+      'файлів.';
   @override
   String get featuresPresetLabel => 'Набір';
   @override
@@ -5292,8 +5310,51 @@ final class UkrainianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Потребує: $feature';
   @override
-  String get featureOffSearch =>
-      'Вимкнено: немає екрана й команд пошуку; індекс і далі ведеться';
+  String get featureAboutSearch => 'Знаходить слова в усіх нотатках';
+  @override
+  String get featureAboutQuickNote => 'Одна нотатка завжди під рукою';
+  @override
+  String get featureAboutTemplates => 'Нові нотатки, які одразу вже заповнені';
+  @override
+  String get featureAboutCapture => 'Зберігає вебсторінки й цитати як нотатки';
+  @override
+  String get featureAboutTodo => 'Справи в todo.txt з нагадуваннями';
+  @override
+  String get featureAboutJournal => 'Одна нотатка на день';
+  @override
+  String get featureAboutCalendar => 'Події в calendar.txt з нагадуваннями';
+  @override
+  String get featureAboutLists => 'Нотатки з пунктами, які можна позначати';
+  @override
+  String get featureAboutShopping => 'Що купити й скільки';
+  @override
+  String get featureAboutAudio => 'Голосові записи в нотатці';
+  @override
+  String get featureAboutTranscription => 'Перетворює голосові записи на текст';
+  @override
+  String get featureAboutSlides => 'Нотатки, показані як презентація';
+  @override
+  String get featureAboutFlashcards =>
+      'Картки із запитанням і відповіддю, щоб учити напам’ять';
+  @override
+  String get featureAboutKanban =>
+      'Картки, що переходять зі стовпця в стовпець у міру роботи';
+  @override
+  String get featureAboutReaders => 'Відкриває PDF, книги й комікси в Niman';
+  @override
+  String get featureAboutAnnotations => 'Виділення й коментарі до прочитаного';
+  @override
+  String get featureAboutCatalogs =>
+      'Знаходить і завантажує книги з онлайн-каталогів';
+  @override
+  String get featureAboutOcr => 'Читає текст на зображеннях і сканах';
+  @override
+  String get featureAboutHome => 'Початкова сторінка з плитками на ваш вибір';
+  @override
+  String get featureAboutWidgets =>
+      'Ваші завдання й нотатки на головному екрані телефона';
+  @override
+  String get featureOffSearch => 'Вимкнено: немає екрана й команд пошуку';
   @override
   String get featureOffQuickNote =>
       'Вимкнено: надісланий текст іде до: Імпортувати';
@@ -5317,8 +5378,7 @@ final class UkrainianStrings extends Strings {
       'про події';
   @override
   String get featureOffKind =>
-      'Вимкнено: ці нотатки відкриваються як звичайний Markdown; type: '
-      'зберігається';
+      'Вимкнено: вони відкриваються як звичайні нотатки';
   @override
   String get featureOffTranscription =>
       'Вимкнено: немає дії транскрибування; голосові нотатки й надалі можна '
@@ -5748,7 +5808,7 @@ final class UkrainianStrings extends Strings {
   @override
   String get flashcardsBuried => 'Відкладено';
   @override
-  String get flashcardsLeech => "П'явка";
+  String get flashcardsLeech => 'Складна';
   @override
   String get flashcardsSentence => 'Речення';
   @override
@@ -5844,11 +5904,12 @@ final class UkrainianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint => 'На колоду. 0 — без нових карток.';
   @override
-  String get settingsSuspendLeeches => "Призупиняти п'явки";
+  String get settingsSuspendLeeches => 'Призупиняти складні картки';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      "Картка, забута $lapses разів, позначається як п'явка; цей параметр "
-      'також призупиняє її.';
+      'Картка, яку ви забули $lapses разів, більше не з’являється.';
+  @override
+  String get settingsStudyStartOver => 'Почати спочатку';
   @override
   String get settingsResetAllReviews => 'Скинути всі повторення';
   @override
@@ -6743,8 +6804,7 @@ final class UkrainianStrings extends Strings {
   @override
   String get shelfYourLibrary => 'ваша бібліотека';
   @override
-  String get featureOffCatalogs =>
-      'Без каталогів: тільки власні книги бібліотеки.';
+  String get featureOffCatalogs => 'Вимкнено: тільки власні книги бібліотеки';
   @override
   String get shelfAddCatalog => 'Додати каталог';
   @override

@@ -19,9 +19,9 @@ import 'package:niman/src/ui/unsaved_notes.dart';
 
 const _log = AppLogger(name: 'sync');
 
-/// The library's WebDAV settings (mockups S2–S5): the server form with its
-/// connection test while nothing is configured (or while editing), the
-/// status, "Sync now" and disconnect once it is.
+/// The library's sync settings (mockups S2–S5): the server or folder form
+/// with its connection test while nothing is configured (or while editing),
+/// the status, "Sync now" and disconnect once it is.
 final class SyncSettingsScreen extends StatefulWidget {
   /// The settings of [sync] for the library named [libraryName].
   const new({
@@ -417,7 +417,7 @@ Future<void> openSyncSettings(
   if (pointerDense(Theme.of(context))) {
     return showFloatingWindow(
       context,
-      title: AppStrings.syncWebDavTitle,
+      title: AppStrings.settingsSectionSync,
       panelKey: const Key('sync-settings-window'),
       builder: (context) => SyncSettingsScreen(
         sync: sync,

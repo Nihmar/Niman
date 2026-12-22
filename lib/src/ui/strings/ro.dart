@@ -65,9 +65,11 @@ final class RomanianStrings extends Strings {
   @override
   String get trashTitle => 'Coș';
   @override
-  String get trashSubtitle =>
-      'Elementele șterse se mută în .trash/ (dezactivat = ștergere '
-      'permanentă)';
+  String get trashOpenTitle => 'Deschide coșul';
+  @override
+  String get trashUseTitle => 'Folosește coșul';
+  @override
+  String get trashSubtitle => 'Dacă e dezactivat, ștergerea este definitivă';
   @override
   String get trashAutoEmptyTitle => 'Golire automată a coșului';
   @override
@@ -106,18 +108,29 @@ final class RomanianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Tastatura la deschidere';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Afișează tastatura la deschiderea unei note (dezactivat = la prima '
-      'atingere)';
+      'Afișează tastatura imediat ce se deschide o notă. Dacă e dezactivat, '
+      'la prima atingere.';
   @override
   String get editorKindSource => 'Sursă Markdown';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Sursă Markdown, așa cum e scrisă';
+  String get editorKindSourceSubtitle =>
+      'Textul cu simbolurile lui, precum # și **';
   @override
   String get editorKindWysiwygSubtitle => 'Text formatat, editat pe loc';
   @override
+  String get editorKindLastOn =>
+      'Cel puțin un editor trebuie să rămână activat';
+  @override
   String get settingsFolderToCreate => 'de creat';
+  @override
+  String get settingsFolderOnUse =>
+      'Un dosar care lipsește este creat prima dată când e nevoie de el.';
+  @override
+  String get settingsFolderIsFile => 'Există un fișier cu acest nume';
+  @override
+  String get settingsFolderUnreadable => 'Nu poate fi citit';
   @override
   String get settingsSearchHint => 'Caută în setări';
   @override
@@ -186,6 +199,8 @@ final class RomanianStrings extends Strings {
   @override
   String get settingsToggleOff => 'Dezactivat';
   @override
+  String settingTurnOnFirst(String setting) => 'Activează mai întâi „$setting”';
+  @override
   String get switchToWysiwygTooltip => 'Comută la editorul WYSIWYG';
   @override
   String get switchToSourceTooltip => 'Comută la sursa Markdown';
@@ -238,6 +253,8 @@ final class RomanianStrings extends Strings {
       'Niman $version este disponibil';
   @override
   String get updateUpToDate => 'Niman este actualizat';
+  @override
+  String get updateNoneFound => 'Încă nu s-a găsit o versiune nouă';
   @override
   String get updateCheckFailed => 'Verificarea actualizărilor a eșuat';
   @override
@@ -1016,6 +1033,8 @@ final class RomanianStrings extends Strings {
   String get epubStatusClockTitle => 'Ora pe tot ecranul';
   @override
   String get epubStatusBatteryTitle => 'Bateria pe tot ecranul';
+  @override
+  String get epubStatusSubtitle => 'Când citești o carte pe tot ecranul';
 
   // Books: read aloud (#1276).
   @override
@@ -2147,8 +2166,8 @@ final class RomanianStrings extends Strings {
   String get reminderShowTokensTitle => 'Etichete în notificările de mementou';
   @override
   String get reminderShowTokensSubtitle =>
-      'Păstrează +proiect, @context și #etichetă în textul notificării. '
-      'Dezactivat arată doar sarcina pe care ai scris-o.';
+      'Păstrează +proiect, @context și #etichetă în notificare. Dacă e '
+      'dezactivat, doar textul sarcinii.';
   @override
   String get todoReminderFixAction => 'Deschide setările';
   @override
@@ -3622,7 +3641,7 @@ final class RomanianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Versiuni de păstrat';
   @override
-  String get historyVersionsSubtitle => 'Pentru fiecare notă, în .history/';
+  String get historyVersionsSubtitle => 'Pentru fiecare notă';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Niciuna' : '$count';
   @override
@@ -3630,6 +3649,8 @@ final class RomanianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Cât timp scrii; începerea editării unei note păstrează mereu una';
+  @override
+  String get historyIntervalOff => 'Nu se păstrează nicio versiune';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override
@@ -3758,8 +3779,6 @@ final class RomanianStrings extends Strings {
   String get transcriptionReplace => 'Înlocuiește';
   @override
   String get settingsSectionSync => 'Sincronizare';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Neconfigurată pentru această bibliotecă';
   @override
@@ -4847,7 +4866,7 @@ final class RomanianStrings extends Strings {
   String get ocrLanguageTitle => 'Limba implicită';
 
   @override
-  String get ocrAlsoTitle => 'De asemenea';
+  String get ocrAlsoTitle => 'A doua limbă';
 
   @override
   String get ocrAlsoSubtitle => 'Pentru pagini care amestecă două limbi';
@@ -5281,9 +5300,8 @@ final class RomanianStrings extends Strings {
   String get featureNameWidgets => 'Widgeturi pentru ecranul de start';
   @override
   String get featuresDescription =>
-      'Ce folosește această bibliotecă. Dezactivat, dispare peste tot și '
-      'munca lui în fundal se oprește; în fișierele tale nu se schimbă și nu '
-      'se șterge nimic.';
+      'Ce folosește această bibliotecă. Dezactivarea nu șterge nimic din '
+      'fișierele tale.';
   @override
   String get featuresPresetLabel => 'Presetare';
   @override
@@ -5317,9 +5335,56 @@ final class RomanianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Necesită $feature';
   @override
+  String get featureAboutSearch => 'Găsește cuvinte în toate notițele';
+  @override
+  String get featureAboutQuickNote => 'O notiță mereu la îndemână';
+  @override
+  String get featureAboutTemplates => 'Notițe noi care încep deja completate';
+  @override
+  String get featureAboutCapture => 'Salvează pagini web și citate ca notițe';
+  @override
+  String get featureAboutTodo => 'Lucruri de făcut în todo.txt, cu mementouri';
+  @override
+  String get featureAboutJournal => 'O notiță pe zi';
+  @override
+  String get featureAboutCalendar =>
+      'Evenimente în calendar.txt, cu mementouri';
+  @override
+  String get featureAboutLists => 'Notițe cu elemente de bifat';
+  @override
+  String get featureAboutShopping => 'Ce să cumperi și cât';
+  @override
+  String get featureAboutAudio => 'Înregistrări vocale într-o notiță';
+  @override
+  String get featureAboutTranscription =>
+      'Transformă înregistrările vocale în text';
+  @override
+  String get featureAboutSlides => 'Notițe afișate ca prezentare';
+  @override
+  String get featureAboutFlashcards =>
+      'Carduri cu întrebare și răspuns, de învățat pe de rost';
+  @override
+  String get featureAboutKanban =>
+      'Carduri care trec dintr-o coloană în alta pe măsură ce lucrul avansează';
+  @override
+  String get featureAboutReaders =>
+      'Deschide PDF-uri, cărți și benzi desenate în Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Evidențieri și comentarii la ceea ce citești';
+  @override
+  String get featureAboutCatalogs =>
+      'Găsește și descarcă cărți din cataloage online';
+  @override
+  String get featureAboutOcr => 'Citește textul din imagini și scanări';
+  @override
+  String get featureAboutHome => 'O pagină de start cu dalele pe care le alegi';
+  @override
+  String get featureAboutWidgets =>
+      'Sarcinile și notițele tale pe ecranul de start al telefonului';
+  @override
   String get featureOffSearch =>
-      'Dezactivat: fără ecran sau comenzi de căutare; indexul rămâne '
-      'actualizat';
+      'Dezactivat: fără ecran sau comenzi de căutare';
   @override
   String get featureOffQuickNote =>
       'Dezactivat: textul partajat merge în Importă';
@@ -5341,9 +5406,7 @@ final class RomanianStrings extends Strings {
       'Dezactivat: calendar.txt rămâne un fișier simplu; fără mementouri '
       'pentru evenimente';
   @override
-  String get featureOffKind =>
-      'Dezactivat: aceste notițe se deschid ca Markdown simplu; type: se '
-      'păstrează';
+  String get featureOffKind => 'Dezactivat: se deschid ca notițe obișnuite';
   @override
   String get featureOffTranscription =>
       'Dezactivat: fără acțiunea de transcriere; notițele vocale se '
@@ -5780,7 +5843,7 @@ final class RomanianStrings extends Strings {
   @override
   String get flashcardsBuried => 'Amânat';
   @override
-  String get flashcardsLeech => 'Lipitoare';
+  String get flashcardsLeech => 'Dificil';
   @override
   String get flashcardsSentence => 'Propoziție';
   @override
@@ -5880,11 +5943,12 @@ final class RomanianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint => 'Pe pachet. 0 nu arată cărți noi.';
   @override
-  String get settingsSuspendLeeches => 'Suspendă lipitorile';
+  String get settingsSuspendLeeches => 'Suspendă cardurile dificile';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Un card uitat de $lapses ori este marcat ca lipitoare; această opțiune '
-      'îl și suspendă.';
+      'Un card uitat de $lapses ori nu mai apare.';
+  @override
+  String get settingsStudyStartOver => 'Ia-o de la capăt';
   @override
   String get settingsResetAllReviews => 'Resetează toate repetările';
   @override
@@ -6771,7 +6835,7 @@ final class RomanianStrings extends Strings {
   String get shelfYourLibrary => 'biblioteca ta';
   @override
   String get featureOffCatalogs =>
-      'Fără cataloage: doar cărțile bibliotecii înseși.';
+      'Dezactivat: doar cărțile bibliotecii înseși';
   @override
   String get shelfAddCatalog => 'Adaugă catalog';
   @override

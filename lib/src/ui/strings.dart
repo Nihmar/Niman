@@ -126,6 +126,8 @@ final class AppStrings {
 
   // Settings: editor toggles.
   static String get trashTitle => _s.trashTitle;
+  static String get trashOpenTitle => _s.trashOpenTitle;
+  static String get trashUseTitle => _s.trashUseTitle;
   static String get trashSubtitle => _s.trashSubtitle;
   static String get trashAutoEmptyTitle => _s.trashAutoEmptyTitle;
   static String get trashAutoEmptySubtitle => _s.trashAutoEmptySubtitle;
@@ -149,7 +151,11 @@ final class AppStrings {
   static String get editorKindWysiwyg => _s.editorKindWysiwyg;
   static String get editorKindSourceSubtitle => _s.editorKindSourceSubtitle;
   static String get editorKindWysiwygSubtitle => _s.editorKindWysiwygSubtitle;
+  static String get editorKindLastOn => _s.editorKindLastOn;
   static String get settingsFolderToCreate => _s.settingsFolderToCreate;
+  static String get settingsFolderOnUse => _s.settingsFolderOnUse;
+  static String get settingsFolderIsFile => _s.settingsFolderIsFile;
+  static String get settingsFolderUnreadable => _s.settingsFolderUnreadable;
   static String get settingsSearchHint => _s.settingsSearchHint;
   static String settingsSearchResults(int count) =>
       _s.settingsSearchResults(count);
@@ -176,6 +182,8 @@ final class AppStrings {
   static String get settingsWordsDictionaries => _s.settingsWordsDictionaries;
   static String get settingsToggleOn => _s.settingsToggleOn;
   static String get settingsToggleOff => _s.settingsToggleOff;
+  static String settingTurnOnFirst(String setting) =>
+      _s.settingTurnOnFirst(setting);
   static String get switchToWysiwygTooltip => _s.switchToWysiwygTooltip;
   static String get switchToSourceTooltip => _s.switchToSourceTooltip;
   static String get switchToSourceLabel => _s.switchToSourceLabel;
@@ -208,6 +216,7 @@ final class AppStrings {
   static String updateAvailableMessage(Object version) =>
       _s.updateAvailableMessage(version);
   static String get updateUpToDate => _s.updateUpToDate;
+  static String get updateNoneFound => _s.updateNoneFound;
   static String get updateCheckFailed => _s.updateCheckFailed;
   static String get updateInstallerStarted => _s.updateInstallerStarted;
   static String updateDownloading(Object percent) =>
@@ -508,6 +517,7 @@ final class AppStrings {
   /// The clock and the battery in full screen (#1414).
   static String get epubStatusClockTitle => _s.epubStatusClockTitle;
   static String get epubStatusBatteryTitle => _s.epubStatusBatteryTitle;
+  static String get epubStatusSubtitle => _s.epubStatusSubtitle;
 
   // Books: read aloud (#1276).
   static String get readAloud => _s.readAloud;
@@ -2043,6 +2053,7 @@ final class AppStrings {
       _s.historyVersionsValue(count);
   static String get historyIntervalTitle => _s.historyIntervalTitle;
   static String get historyIntervalSubtitle => _s.historyIntervalSubtitle;
+  static String get historyIntervalOff => _s.historyIntervalOff;
   static String historyIntervalValue(int minutes) =>
       _s.historyIntervalValue(minutes);
 
@@ -2143,7 +2154,6 @@ final class AppStrings {
   }
 
   static String get settingsSectionSync => _s.settingsSectionSync;
-  static String get syncWebDavTitle => _s.syncWebDavTitle;
   static String get syncNotConfigured => _s.syncNotConfigured;
   static String get syncNeverSynced => _s.syncNeverSynced;
   static String syncLastSynced(String when) => _s.syncLastSynced(when);
@@ -2587,6 +2597,26 @@ final class AppStrings {
   static String get featuresSectionReading => _s.featuresSectionReading;
   static String get featuresSectionAround => _s.featuresSectionAround;
   static String featureNeeds(String feature) => _s.featureNeeds(feature);
+  static String get featureAboutSearch => _s.featureAboutSearch;
+  static String get featureAboutQuickNote => _s.featureAboutQuickNote;
+  static String get featureAboutTemplates => _s.featureAboutTemplates;
+  static String get featureAboutCapture => _s.featureAboutCapture;
+  static String get featureAboutTodo => _s.featureAboutTodo;
+  static String get featureAboutJournal => _s.featureAboutJournal;
+  static String get featureAboutCalendar => _s.featureAboutCalendar;
+  static String get featureAboutLists => _s.featureAboutLists;
+  static String get featureAboutShopping => _s.featureAboutShopping;
+  static String get featureAboutAudio => _s.featureAboutAudio;
+  static String get featureAboutTranscription => _s.featureAboutTranscription;
+  static String get featureAboutSlides => _s.featureAboutSlides;
+  static String get featureAboutFlashcards => _s.featureAboutFlashcards;
+  static String get featureAboutKanban => _s.featureAboutKanban;
+  static String get featureAboutReaders => _s.featureAboutReaders;
+  static String get featureAboutAnnotations => _s.featureAboutAnnotations;
+  static String get featureAboutCatalogs => _s.featureAboutCatalogs;
+  static String get featureAboutOcr => _s.featureAboutOcr;
+  static String get featureAboutHome => _s.featureAboutHome;
+  static String get featureAboutWidgets => _s.featureAboutWidgets;
   static String get featureOffSearch => _s.featureOffSearch;
   static String get featureOffQuickNote => _s.featureOffQuickNote;
   static String get featureOffTemplates => _s.featureOffTemplates;
@@ -2811,6 +2841,7 @@ final class AppStrings {
   static String get settingsSuspendLeeches => _s.settingsSuspendLeeches;
   static String settingsSuspendLeechesHint(int lapses) =>
       _s.settingsSuspendLeechesHint(lapses);
+  static String get settingsStudyStartOver => _s.settingsStudyStartOver;
   static String get settingsResetAllReviews => _s.settingsResetAllReviews;
   static String get resetAllReviewsTitle => _s.resetAllReviewsTitle;
   static String get resetAllReviewsBody => _s.resetAllReviewsBody;

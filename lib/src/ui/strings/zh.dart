@@ -66,7 +66,11 @@ final class ChineseStrings extends Strings {
   @override
   String get trashTitle => '回收站';
   @override
-  String get trashSubtitle => '删除的内容移入 .trash/（关闭 = 永久删除）';
+  String get trashOpenTitle => '打开回收站';
+  @override
+  String get trashUseTitle => '使用回收站';
+  @override
+  String get trashSubtitle => '关闭后，删除即为永久删除';
   @override
   String get trashAutoEmptyTitle => '自动清空回收站';
   @override
@@ -92,17 +96,25 @@ final class ChineseStrings extends Strings {
   @override
   String get keyboardOnOpenTitle => '打开时弹出键盘';
   @override
-  String get keyboardOnOpenSubtitle => '打开笔记时立即弹出键盘（关闭 = 首次输入时弹出）';
+  String get keyboardOnOpenSubtitle => '打开笔记时立即显示键盘。关闭后，首次点按时才显示。';
   @override
   String get editorKindSource => 'Markdown 源码';
   @override
   String get editorKindWysiwyg => '所见即所得';
   @override
-  String get editorKindSourceSubtitle => '按原样显示的 Markdown 源码';
+  String get editorKindSourceSubtitle => '带有 # 和 ** 等符号的文本';
   @override
   String get editorKindWysiwygSubtitle => '就地编辑的格式化文本';
   @override
+  String get editorKindLastOn => '至少要保留一个编辑器';
+  @override
   String get settingsFolderToCreate => '待创建';
+  @override
+  String get settingsFolderOnUse => '缺少的文件夹会在首次用到时创建。';
+  @override
+  String get settingsFolderIsFile => '已有同名文件';
+  @override
+  String get settingsFolderUnreadable => '无法读取';
   @override
   String get settingsSearchHint => '搜索设置';
   @override
@@ -155,6 +167,8 @@ final class ChineseStrings extends Strings {
   @override
   String get settingsToggleOff => '关';
   @override
+  String settingTurnOnFirst(String setting) => '请先开启「$setting」';
+  @override
   String get switchToWysiwygTooltip => '切换到所见即所得编辑器';
   @override
   String get switchToSourceTooltip => '切换到 Markdown 源码';
@@ -204,6 +218,8 @@ final class ChineseStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Niman $version 已发布';
   @override
   String get updateUpToDate => 'Niman 已是最新版本';
+  @override
+  String get updateNoneFound => '尚未发现新版本';
   @override
   String get updateCheckFailed => '检查更新失败';
   @override
@@ -836,6 +852,8 @@ final class ChineseStrings extends Strings {
   String get epubStatusClockTitle => '全屏时间';
   @override
   String get epubStatusBatteryTitle => '全屏电池';
+  @override
+  String get epubStatusSubtitle => '全屏阅读图书时';
 
   // Books: read aloud (#1276).
   @override
@@ -1871,8 +1889,7 @@ final class ChineseStrings extends Strings {
   @override
   String get reminderShowTokensTitle => '提醒通知中显示标签';
   @override
-  String get reminderShowTokensSubtitle =>
-      '在通知文字中保留 +项目、@上下文 和 #标签。关闭则只显示你输入的任务。';
+  String get reminderShowTokensSubtitle => '在通知中保留 +项目、@上下文 和 #标签。关闭后，只显示任务文字。';
   @override
   String get todoReminderFixAction => '打开设置';
   @override
@@ -3173,13 +3190,15 @@ final class ChineseStrings extends Strings {
   @override
   String get historyVersionsTitle => '保留版本数';
   @override
-  String get historyVersionsSubtitle => '每篇笔记，存于 .history/';
+  String get historyVersionsSubtitle => '每篇笔记';
   @override
   String historyVersionsValue(int count) => count == 0 ? '无' : '$count';
   @override
   String get historyIntervalTitle => '新版本最短间隔';
   @override
   String get historyIntervalSubtitle => '书写期间生效；开始编辑笔记时总会保留一个版本';
+  @override
+  String get historyIntervalOff => '未保留任何版本';
   @override
   String historyIntervalValue(int minutes) => '$minutes 分钟';
   @override
@@ -3289,8 +3308,6 @@ final class ChineseStrings extends Strings {
   String get transcriptionReplace => '替换';
   @override
   String get settingsSectionSync => '同步';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => '此文库尚未设置同步';
   @override
@@ -4191,7 +4208,7 @@ final class ChineseStrings extends Strings {
   String get ocrLanguageTitle => '默认语言';
 
   @override
-  String get ocrAlsoTitle => '另加';
+  String get ocrAlsoTitle => '第二语言';
 
   @override
   String get ocrAlsoSubtitle => '用于混合两种语言的页面';
@@ -4595,8 +4612,7 @@ final class ChineseStrings extends Strings {
   @override
   String get featureNameWidgets => '主屏幕组件';
   @override
-  String get featuresDescription =>
-      '此文库使用的内容。关闭后，它会在所有位置隐藏，后台工作也会停止；你的文件不会有任何更改或删除。';
+  String get featuresDescription => '此文库使用的内容。关闭某项不会从你的文件中删除任何内容。';
   @override
   String get featuresPresetLabel => '预设';
   @override
@@ -4630,7 +4646,47 @@ final class ChineseStrings extends Strings {
   @override
   String featureNeeds(String feature) => '需要$feature';
   @override
-  String get featureOffSearch => '关闭：没有搜索界面和命令；索引仍会保留';
+  String get featureAboutSearch => '在所有笔记中查找词语';
+  @override
+  String get featureAboutQuickNote => '一篇随手可用的笔记';
+  @override
+  String get featureAboutTemplates => '一开始就填好内容的新笔记';
+  @override
+  String get featureAboutCapture => '把网页和引文保存为笔记';
+  @override
+  String get featureAboutTodo => 'todo.txt 中的待办事项，带提醒';
+  @override
+  String get featureAboutJournal => '每天一篇笔记';
+  @override
+  String get featureAboutCalendar => 'calendar.txt 中的日程，带提醒';
+  @override
+  String get featureAboutLists => '带有可勾选项目的笔记';
+  @override
+  String get featureAboutShopping => '要买什么、买多少';
+  @override
+  String get featureAboutAudio => '保存在笔记里的语音录音';
+  @override
+  String get featureAboutTranscription => '把语音录音转成文字';
+  @override
+  String get featureAboutSlides => '以演示文稿的形式展示笔记';
+  @override
+  String get featureAboutFlashcards => '一问一答的卡片，帮助记忆';
+  @override
+  String get featureAboutKanban => '随着工作推进在各列之间移动的卡片';
+  @override
+  String get featureAboutReaders => '在 Niman 中打开 PDF、图书和漫画';
+  @override
+  String get featureAboutAnnotations => '为所读内容添加高亮和评论';
+  @override
+  String get featureAboutCatalogs => '从在线目录查找并下载图书';
+  @override
+  String get featureAboutOcr => '读取图片和扫描件中的文字';
+  @override
+  String get featureAboutHome => '由你选择磁贴的起始页';
+  @override
+  String get featureAboutWidgets => '手机主屏幕上的待办和笔记';
+  @override
+  String get featureOffSearch => '关闭：没有搜索界面和命令';
   @override
   String get featureOffQuickNote => '关闭：分享的文本改为进入导入';
   @override
@@ -4644,7 +4700,7 @@ final class ChineseStrings extends Strings {
   @override
   String get featureOffCalendar => '关闭：calendar.txt 仍是普通文件；没有日程提醒';
   @override
-  String get featureOffKind => '关闭：这些笔记按普通 Markdown 打开；type: 会保留';
+  String get featureOffKind => '关闭：这些笔记按普通笔记打开';
   @override
   String get featureOffTranscription => '关闭：没有转写操作；语音笔记仍可录制和播放';
   @override
@@ -5056,7 +5112,7 @@ final class ChineseStrings extends Strings {
   @override
   String get flashcardsBuried => '已推迟';
   @override
-  String get flashcardsLeech => '难记卡片';
+  String get flashcardsLeech => '难记';
   @override
   String get flashcardsSentence => '句子';
   @override
@@ -5149,8 +5205,9 @@ final class ChineseStrings extends Strings {
   @override
   String get settingsSuspendLeeches => '暂停难记卡片';
   @override
-  String settingsSuspendLeechesHint(int lapses) =>
-      '忘记 $lapses 次的卡片会被标记为难记卡片；此选项还会将其暂停。';
+  String settingsSuspendLeechesHint(int lapses) => '忘记 $lapses 次的卡片不再出现。';
+  @override
+  String get settingsStudyStartOver => '重新开始';
   @override
   String get settingsResetAllReviews => '重置所有复习';
   @override
@@ -5949,7 +6006,7 @@ final class ChineseStrings extends Strings {
   @override
   String get shelfYourLibrary => '你的资料库';
   @override
-  String get featureOffCatalogs => '没有目录:只有资料库自己的书。';
+  String get featureOffCatalogs => '关闭：只有资料库自己的书';
   @override
   String get shelfAddCatalog => '添加目录';
   @override

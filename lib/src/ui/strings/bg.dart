@@ -65,9 +65,11 @@ final class BulgarianStrings extends Strings {
   @override
   String get trashTitle => 'Кошът';
   @override
-  String get trashSubtitle =>
-      'Изтритите елементи се преместват в .trash/ (изключено = окончателно '
-      'изтриване)';
+  String get trashOpenTitle => 'Отвори коша';
+  @override
+  String get trashUseTitle => 'Използвай коша';
+  @override
+  String get trashSubtitle => 'Ако е изключено, изтриването е окончателно';
   @override
   String get trashAutoEmptyTitle => 'Автоматично изпразване на коша';
   @override
@@ -104,19 +106,29 @@ final class BulgarianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Клавиатура при отваряне';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Показва клавиатурата при отваряне на бележка (изключено = при '
-      'първо докосване)';
+      'Показва клавиатурата веднага щом се отвори бележка. Ако е изключено — '
+      'при първото докосване.';
   @override
   String get editorKindSource => 'Изходен код на Markdown';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdown изходник, както е написан';
+  String get editorKindSourceSubtitle =>
+      'Текстът с неговите символи, например # и **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Форматиран текст, редактира се директно';
   @override
+  String get editorKindLastOn => 'Поне един редактор трябва да остане включен';
+  @override
   String get settingsFolderToCreate => 'за създаване';
+  @override
+  String get settingsFolderOnUse =>
+      'Липсваща папка се създава при първото ѝ използване.';
+  @override
+  String get settingsFolderIsFile => 'Има файл с това име';
+  @override
+  String get settingsFolderUnreadable => 'Не може да се прочете';
   @override
   String get settingsSearchHint => 'Търсене в настройките';
   @override
@@ -184,6 +196,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get settingsToggleOff => 'Изкл.';
   @override
+  String settingTurnOnFirst(String setting) => 'Първо включете „$setting“';
+  @override
   String get switchToWysiwygTooltip => 'Превключване към WYSIWYG редактор';
   @override
   String get switchToSourceTooltip =>
@@ -237,6 +251,8 @@ final class BulgarianStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Niman $version е наличен';
   @override
   String get updateUpToDate => 'Niman е актуален';
+  @override
+  String get updateNoneFound => 'Все още не е намерена нова версия';
   @override
   String get updateCheckFailed => 'Проверката за актуализации е неуспешна';
   @override
@@ -989,6 +1005,8 @@ final class BulgarianStrings extends Strings {
   String get epubStatusClockTitle => 'Час на цял екран';
   @override
   String get epubStatusBatteryTitle => 'Батерия на цял екран';
+  @override
+  String get epubStatusSubtitle => 'Докато четете книга на цял екран';
 
   // Books: read aloud (#1276).
   @override
@@ -2106,8 +2124,8 @@ final class BulgarianStrings extends Strings {
       'напомняне';
   @override
   String get reminderShowTokensSubtitle =>
-      'Оставете +проект, @контекст и #етикета в текста на известията. '
-      'Изключено показва само задачата, която написахте.';
+      'Запазва +проект, @контекст и #етикет в известието. Ако е изключено — '
+      'само текста на задачата.';
   @override
   String get todoReminderFixAction => 'Отвори настройките';
   @override
@@ -3572,7 +3590,7 @@ final class BulgarianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Брой пазени версии';
   @override
-  String get historyVersionsSubtitle => 'За всяка бележка, в .history/';
+  String get historyVersionsSubtitle => 'За всяка бележка';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Няма' : '$count';
   @override
@@ -3580,6 +3598,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Докато пишете; започването на редакция винаги запазва една';
+  @override
+  String get historyIntervalOff => 'Не се пазят версии';
   @override
   String historyIntervalValue(int minutes) => '$minutes мин';
   @override
@@ -3703,8 +3723,6 @@ final class BulgarianStrings extends Strings {
   String get transcriptionReplace => 'Замени';
   @override
   String get settingsSectionSync => 'Синхронизация';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Не е настроена за тази библиотека';
   @override
@@ -4763,7 +4781,7 @@ final class BulgarianStrings extends Strings {
   String get ocrLanguageTitle => 'Език по подразбиране';
 
   @override
-  String get ocrAlsoTitle => 'Също';
+  String get ocrAlsoTitle => 'Втори език';
 
   @override
   String get ocrAlsoSubtitle => 'За страници, в които се смесват два езика';
@@ -5196,9 +5214,8 @@ final class BulgarianStrings extends Strings {
   String get featureNameWidgets => 'Джаджи на началния екран';
   @override
   String get featuresDescription =>
-      'Какво използва тази библиотека. Изключеното е скрито навсякъде, а '
-      'работата му във фонов режим спира; във файловете ви нищо не се променя '
-      'и не се изтрива.';
+      'Какво използва тази библиотека. Изключването не изтрива нищо от '
+      'файловете ви.';
   @override
   String get featuresPresetLabel => 'Предварителна настройка';
   @override
@@ -5232,9 +5249,55 @@ final class BulgarianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Изисква: $feature';
   @override
-  String get featureOffSearch =>
-      'Изключено: няма екран и команди за търсене; индексът продължава да се '
-      'поддържа';
+  String get featureAboutSearch => 'Намира думи във всички бележки';
+  @override
+  String get featureAboutQuickNote => 'Една бележка винаги под ръка';
+  @override
+  String get featureAboutTemplates =>
+      'Нови бележки, които започват вече попълнени';
+  @override
+  String get featureAboutCapture =>
+      'Запазва уеб страници и цитати като бележки';
+  @override
+  String get featureAboutTodo => 'Неща за вършене в todo.txt, с напомняния';
+  @override
+  String get featureAboutJournal => 'По една бележка на ден';
+  @override
+  String get featureAboutCalendar => 'Събития в calendar.txt, с напомняния';
+  @override
+  String get featureAboutLists => 'Бележки с точки за отмятане';
+  @override
+  String get featureAboutShopping => 'Какво да купите и колко';
+  @override
+  String get featureAboutAudio => 'Гласови записи в бележка';
+  @override
+  String get featureAboutTranscription => 'Превръща гласовите записи в текст';
+  @override
+  String get featureAboutSlides => 'Бележки, показани като презентация';
+  @override
+  String get featureAboutFlashcards =>
+      'Карти с въпрос и отговор за учене наизуст';
+  @override
+  String get featureAboutKanban =>
+      'Карти, които се местят от колона в колона с напредъка на работата';
+  @override
+  String get featureAboutReaders => 'Отваря PDF, книги и комикси в Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Маркирания и коментари към прочетеното';
+  @override
+  String get featureAboutCatalogs =>
+      'Намира и изтегля книги от онлайн каталози';
+  @override
+  String get featureAboutOcr =>
+      'Чете текста в изображения и сканирани страници';
+  @override
+  String get featureAboutHome => 'Начална страница с плочките, които изберете';
+  @override
+  String get featureAboutWidgets =>
+      'Вашите задачи и бележки на началния екран на телефона';
+  @override
+  String get featureOffSearch => 'Изключено: няма екран и команди за търсене';
   @override
   String get featureOffQuickNote =>
       'Изключено: споделеният текст отива в: Импортиране';
@@ -5257,9 +5320,7 @@ final class BulgarianStrings extends Strings {
       'Изключено: calendar.txt остава обикновен файл; няма напомняния за '
       'събития';
   @override
-  String get featureOffKind =>
-      'Изключено: тези бележки се отварят като обикновен Markdown; type: се '
-      'запазва';
+  String get featureOffKind => 'Изключено: отварят се като обикновени бележки';
   @override
   String get featureOffTranscription =>
       'Изключено: няма действие за преписване; гласовите бележки продължават '
@@ -5697,7 +5758,7 @@ final class BulgarianStrings extends Strings {
   @override
   String get flashcardsBuried => 'Отложена';
   @override
-  String get flashcardsLeech => 'Пиявица';
+  String get flashcardsLeech => 'Трудна';
   @override
   String get flashcardsSentence => 'Изречение';
   @override
@@ -5797,11 +5858,12 @@ final class BulgarianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint => 'За тесте. 0 не показва нови карти.';
   @override
-  String get settingsSuspendLeeches => 'Спиране на пиявиците';
+  String get settingsSuspendLeeches => 'Спиране на трудните карти';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Карта, забравена $lapses пъти, се отбелязва като пиявица; тази опция я '
-      'и спира.';
+      'Карта, която сте забравили $lapses пъти, вече не се показва.';
+  @override
+  String get settingsStudyStartOver => 'Започване отначало';
   @override
   String get settingsResetAllReviews => 'Нулиране на всички прегледи';
   @override
@@ -6676,7 +6738,7 @@ final class BulgarianStrings extends Strings {
   String get shelfYourLibrary => 'вашата библиотека';
   @override
   String get featureOffCatalogs =>
-      'Без каталози: само книгите на самата библиотека.';
+      'Изключено: само книгите на самата библиотека';
   @override
   String get shelfAddCatalog => 'Добавяне на каталог';
   @override

@@ -13,7 +13,7 @@ import 'package:niman/src/ui/strings.dart';
 
 /// The engine and the choices of the Text recognition settings (#593):
 /// where the engine comes from, the models' quality, the default language
-/// and the one read "Also". The languages themselves are
+/// and the second one. The languages themselves are
 /// `OcrLanguageList`.
 final class OcrSettingsSection extends StatelessWidget {
   /// Creates the section over [installation].

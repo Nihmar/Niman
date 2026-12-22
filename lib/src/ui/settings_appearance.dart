@@ -276,6 +276,7 @@ final class _SettingsAppearanceScreenState
             key: SettingsKeys.epubStatusClock,
             child: SettingsSwitchRow(
               title: AppStrings.epubStatusClockTitle,
+              description: AppStrings.epubStatusSubtitle,
               value: _epubLook.showClock,
               onChanged: (on) =>
                   unawaited(_setEpubLook(_epubLook.copyWith(showClock: on))),
@@ -285,6 +286,7 @@ final class _SettingsAppearanceScreenState
             key: SettingsKeys.epubStatusBattery,
             child: SettingsSwitchRow(
               title: AppStrings.epubStatusBatteryTitle,
+              description: AppStrings.epubStatusSubtitle,
               value: _epubLook.showBattery,
               onChanged: (on) =>
                   unawaited(_setEpubLook(_epubLook.copyWith(showBattery: on))),

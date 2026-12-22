@@ -65,8 +65,11 @@ final class TurkishStrings extends Strings {
   @override
   String get trashTitle => 'Çöp kutusu';
   @override
-  String get trashSubtitle =>
-      'Silinen öğeler .trash/ klasörüne gider (kapalı = kalıcı silme)';
+  String get trashOpenTitle => 'Çöp kutusunu aç';
+  @override
+  String get trashUseTitle => 'Çöp kutusunu kullan';
+  @override
+  String get trashSubtitle => 'Kapalıyken silme işlemi kalıcıdır';
   @override
   String get trashAutoEmptyTitle => 'Çöp kutusunu otomatik boşalt';
   @override
@@ -99,18 +102,28 @@ final class TurkishStrings extends Strings {
   String get keyboardOnOpenTitle => 'Açılışta klavye';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Not açılır açılmaz klavyeyi gösterir (kapalı = ilk dokunuşta)';
+      'Not açılır açılmaz klavyeyi gösterir. Kapalıyken ilk dokunuşta.';
   @override
   String get editorKindSource => 'Markdown kaynağı';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Yazıldığı gibi Markdown kaynağı';
+  String get editorKindSourceSubtitle =>
+      '# ve ** gibi simgeleriyle birlikte metin';
   @override
   String get editorKindWysiwygSubtitle =>
       'Biçimlendirilmiş metin, yerinde düzenlenir';
   @override
+  String get editorKindLastOn => 'En az bir düzenleyici açık kalmalı';
+  @override
   String get settingsFolderToCreate => 'oluşturulacak';
+  @override
+  String get settingsFolderOnUse =>
+      'Eksik bir klasör, ilk kez gerektiğinde oluşturulur.';
+  @override
+  String get settingsFolderIsFile => 'Bu adda bir dosya var';
+  @override
+  String get settingsFolderUnreadable => 'Okunamıyor';
   @override
   String get settingsSearchHint => 'Ayarlarda ara';
   @override
@@ -177,6 +190,8 @@ final class TurkishStrings extends Strings {
   @override
   String get settingsToggleOff => 'Kapalı';
   @override
+  String settingTurnOnFirst(String setting) => 'Önce “$setting” ayarını açın';
+  @override
   String get switchToWysiwygTooltip => 'WYSIWYG düzenleyicisine geç';
   @override
   String get switchToSourceTooltip => 'Markdown kaynağına geç';
@@ -228,6 +243,8 @@ final class TurkishStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Niman $version mevcut';
   @override
   String get updateUpToDate => 'Niman güncel';
+  @override
+  String get updateNoneFound => 'Henüz yeni sürüm bulunmadı';
   @override
   String get updateCheckFailed => 'Güncelleme kontrolü başarısız';
   @override
@@ -929,6 +946,8 @@ final class TurkishStrings extends Strings {
   String get epubStatusClockTitle => 'Tam ekranda saat';
   @override
   String get epubStatusBatteryTitle => 'Tam ekranda pil';
+  @override
+  String get epubStatusSubtitle => 'Tam ekranda kitap okurken';
 
   // Books: read aloud (#1276).
   @override
@@ -2046,8 +2065,8 @@ final class TurkishStrings extends Strings {
   String get reminderShowTokensTitle => 'Hatırlatıcı bildirimlerinde etiketler';
   @override
   String get reminderShowTokensSubtitle =>
-      '+proje, @bağlam ve #etiketi bildirim metninde tutar. Kapalıyken '
-      'yalnızca atadığınız görevi gösterir.';
+      'Bildirimde +proje, @bağlam ve #etiket kalır. Kapalıyken yalnızca '
+      'görevin metni.';
   @override
   String get todoReminderFixAction => 'Ayarları aç';
   @override
@@ -3482,7 +3501,7 @@ final class TurkishStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Saklanacak sürüm sayısı';
   @override
-  String get historyVersionsSubtitle => 'Not başına, .history/ içinde';
+  String get historyVersionsSubtitle => 'Her not için';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Yok' : '$count';
   @override
@@ -3490,6 +3509,8 @@ final class TurkishStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Yazarken; bir notu düzenlemeye başlamak her zaman bir sürüm saklar';
+  @override
+  String get historyIntervalOff => 'Hiçbir sürüm saklanmıyor';
   @override
   String historyIntervalValue(int minutes) => '$minutes dk';
   @override
@@ -3612,8 +3633,6 @@ final class TurkishStrings extends Strings {
   String get transcriptionReplace => 'Değiştir';
   @override
   String get settingsSectionSync => 'Eşitleme';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Bu kütüphane için ayarlanmadı';
   @override
@@ -4661,7 +4680,7 @@ final class TurkishStrings extends Strings {
   String get ocrLanguageTitle => 'Varsayılan dil';
 
   @override
-  String get ocrAlsoTitle => 'Ayrıca';
+  String get ocrAlsoTitle => 'İkinci dil';
 
   @override
   String get ocrAlsoSubtitle => 'İki dilin karıştığı sayfalar için';
@@ -5095,9 +5114,8 @@ final class TurkishStrings extends Strings {
   String get featureNameWidgets => 'Ana ekran widget’ları';
   @override
   String get featuresDescription =>
-      'Bu kütüphanenin neyi kullandığı. Kapalı olan her yerden gizlenir ve '
-      'arka plandaki işi durur; dosyalarınızda hiçbir şey değiştirilmez veya '
-      'silinmez.';
+      'Bu kütüphanenin neyi kullandığı. Kapatmak dosyalarınızdan hiçbir şey '
+      'silmez.';
   @override
   String get featuresPresetLabel => 'Hazır ayar';
   @override
@@ -5131,8 +5149,57 @@ final class TurkishStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Gerektirir: $feature';
   @override
-  String get featureOffSearch =>
-      'Kapalı: arama ekranı ve komutları yok; dizin yine de tutulur';
+  String get featureAboutSearch => 'Tüm notlarınızda sözcük bulur';
+  @override
+  String get featureAboutQuickNote => 'Her zaman elinizin altında bir not';
+  @override
+  String get featureAboutTemplates =>
+      'Baştan doldurulmuş olarak açılan yeni notlar';
+  @override
+  String get featureAboutCapture =>
+      'Web sayfalarını ve alıntıları not olarak kaydeder';
+  @override
+  String get featureAboutTodo =>
+      'todo.txt içindeki yapılacaklar, hatırlatıcılarla';
+  @override
+  String get featureAboutJournal => 'Günde bir not';
+  @override
+  String get featureAboutCalendar =>
+      'calendar.txt içindeki etkinlikler, hatırlatıcılarla';
+  @override
+  String get featureAboutLists => 'İşaretlenecek maddeleri olan notlar';
+  @override
+  String get featureAboutShopping => 'Ne alınacak ve ne kadar';
+  @override
+  String get featureAboutAudio => 'Bir notun içindeki ses kayıtları';
+  @override
+  String get featureAboutTranscription => 'Ses kayıtlarını metne dönüştürür';
+  @override
+  String get featureAboutSlides => 'Sunum olarak gösterilen notlar';
+  @override
+  String get featureAboutFlashcards => 'Ezberlemek için soru ve yanıt kartları';
+  @override
+  String get featureAboutKanban =>
+      'İş ilerledikçe sütundan sütuna geçen kartlar';
+  @override
+  String get featureAboutReaders =>
+      'PDF’leri, kitapları ve çizgi romanları Niman içinde açar';
+  @override
+  String get featureAboutAnnotations =>
+      'Okuduklarınızdaki vurgular ve yorumlar';
+  @override
+  String get featureAboutCatalogs =>
+      'Çevrimiçi kataloglardan kitap bulur ve indirir';
+  @override
+  String get featureAboutOcr => 'Resimlerdeki ve taramalardaki metni okur';
+  @override
+  String get featureAboutHome =>
+      'Seçtiğiniz kutucuklarla bir başlangıç sayfası';
+  @override
+  String get featureAboutWidgets =>
+      'Görevleriniz ve notlarınız telefonun ana ekranında';
+  @override
+  String get featureOffSearch => 'Kapalı: arama ekranı ve komutları yok';
   @override
   String get featureOffQuickNote =>
       'Kapalı: paylaşılan metin bunun yerine İçe aktar bölümüne gider';
@@ -5152,8 +5219,7 @@ final class TurkishStrings extends Strings {
       'Kapalı: calendar.txt düz bir dosya olarak kalır; etkinlik '
       'hatırlatıcısı yok';
   @override
-  String get featureOffKind =>
-      'Kapalı: bu notlar düz Markdown olarak açılır; type: korunur';
+  String get featureOffKind => 'Kapalı: bunlar sıradan notlar olarak açılır';
   @override
   String get featureOffTranscription =>
       'Kapalı: yazıya dökme eylemi yok; sesli notlar yine kaydedilir ve '
@@ -5589,7 +5655,7 @@ final class TurkishStrings extends Strings {
   @override
   String get flashcardsBuried => 'Ertelendi';
   @override
-  String get flashcardsLeech => 'Sülük';
+  String get flashcardsLeech => 'Zor';
   @override
   String get flashcardsSentence => 'Cümle';
   @override
@@ -5689,11 +5755,12 @@ final class TurkishStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Deste başına. 0 yeni kart göstermez.';
   @override
-  String get settingsSuspendLeeches => 'Sülükleri askıya al';
+  String get settingsSuspendLeeches => 'Zor kartları askıya al';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      '$lapses kez unutulan kart sülük olarak işaretlenir; bu seçenek onu '
-      'ayrıca askıya alır.';
+      '$lapses kez unuttuğunuz kart artık karşınıza çıkmaz.';
+  @override
+  String get settingsStudyStartOver => 'Baştan başla';
   @override
   String get settingsResetAllReviews => 'Tüm tekrarları sıfırla';
   @override
@@ -6568,7 +6635,7 @@ final class TurkishStrings extends Strings {
   String get shelfYourLibrary => 'kitaplığınız';
   @override
   String get featureOffCatalogs =>
-      'Katalog yok: yalnızca kitaplığın kendi kitapları.';
+      'Kapalı: yalnızca kitaplığın kendi kitapları';
   @override
   String get shelfAddCatalog => 'Katalog ekle';
   @override

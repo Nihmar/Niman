@@ -65,9 +65,11 @@ final class PolishStrings extends Strings {
   @override
   String get trashTitle => 'Kosz';
   @override
-  String get trashSubtitle =>
-      'Usunięte elementy trafiają do .trash/ (wyłączone = trwałe '
-      'usunięcie)';
+  String get trashOpenTitle => 'Otwórz kosz';
+  @override
+  String get trashUseTitle => 'Używaj kosza';
+  @override
+  String get trashSubtitle => 'Gdy wyłączone, usuwanie jest nieodwracalne';
   @override
   String get trashAutoEmptyTitle => 'Automatyczne opróżnianie kosza';
   @override
@@ -104,19 +106,30 @@ final class PolishStrings extends Strings {
   String get keyboardOnOpenTitle => 'Klawiatura po otwarciu';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Pokaż klawiaturę po otwarciu notatki (wyłączone = przy pierwszym '
-      'dotknięciu)';
+      'Pokazuje klawiaturę zaraz po otwarciu notatki. Gdy wyłączone, przy '
+      'pierwszym dotknięciu.';
   @override
   String get editorKindSource => 'Źródło Markdown';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Źródło Markdown, tak jak napisane';
+  String get editorKindSourceSubtitle =>
+      'Tekst ze swoimi znakami, takimi jak # i **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Tekst sformatowany, edytowany w miejscu';
   @override
+  String get editorKindLastOn =>
+      'Co najmniej jeden edytor musi pozostać włączony';
+  @override
   String get settingsFolderToCreate => 'do utworzenia';
+  @override
+  String get settingsFolderOnUse =>
+      'Brakujący folder powstaje, gdy jest potrzebny po raz pierwszy.';
+  @override
+  String get settingsFolderIsFile => 'Istnieje plik o tej nazwie';
+  @override
+  String get settingsFolderUnreadable => 'Nie można odczytać';
   @override
   String get settingsSearchHint => 'Szukaj w ustawieniach';
   @override
@@ -185,6 +198,8 @@ final class PolishStrings extends Strings {
   @override
   String get settingsToggleOff => 'Wyłączone';
   @override
+  String settingTurnOnFirst(String setting) => 'Najpierw włącz „$setting”';
+  @override
   String get switchToWysiwygTooltip => 'Przełącz na edytor WYSIWYG';
   @override
   String get switchToSourceTooltip => 'Przełącz na źródło Markdown';
@@ -237,6 +252,8 @@ final class PolishStrings extends Strings {
       'Dostępny jest Niman $version';
   @override
   String get updateUpToDate => 'Niman jest aktualny';
+  @override
+  String get updateNoneFound => 'Nie znaleziono jeszcze nowej wersji';
   @override
   String get updateCheckFailed => 'Nie udało się sprawdzić aktualizacji';
   @override
@@ -1036,6 +1053,8 @@ final class PolishStrings extends Strings {
   String get epubStatusClockTitle => 'Godzina na pełnym ekranie';
   @override
   String get epubStatusBatteryTitle => 'Bateria na pełnym ekranie';
+  @override
+  String get epubStatusSubtitle => 'Podczas czytania książki na pełnym ekranie';
 
   // Books: read aloud (#1276).
   @override
@@ -2161,8 +2180,8 @@ final class PolishStrings extends Strings {
       'Tagi w powiadomieniach o przypomnieniach';
   @override
   String get reminderShowTokensSubtitle =>
-      'Zostaw +projekt, @kontekst i #tag w tekście powiadomienia. '
-      'Wyłączone pokaże tylko zadanie, które napisałeś.';
+      'Zostawia +projekt, @kontekst i #tag w powiadomieniu. Gdy wyłączone, '
+      'tylko treść zadania.';
   @override
   String get todoReminderFixAction => 'Otwórz ustawienia';
   @override
@@ -3631,7 +3650,7 @@ final class PolishStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Liczba wersji do zachowania';
   @override
-  String get historyVersionsSubtitle => 'Dla każdej notatki, w .history/';
+  String get historyVersionsSubtitle => 'Dla każdej notatki';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Brak' : '$count';
   @override
@@ -3639,6 +3658,8 @@ final class PolishStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Podczas pisania; rozpoczęcie edycji notatki zawsze zachowuje jedną';
+  @override
+  String get historyIntervalOff => 'Żadne wersje nie są przechowywane';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override
@@ -3764,8 +3785,6 @@ final class PolishStrings extends Strings {
   String get transcriptionReplace => 'Zastąp';
   @override
   String get settingsSectionSync => 'Synchronizacja';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Nieskonfigurowana dla tej biblioteki';
   @override
@@ -4852,7 +4871,7 @@ final class PolishStrings extends Strings {
   String get ocrLanguageTitle => 'Domyślny język';
 
   @override
-  String get ocrAlsoTitle => 'Także';
+  String get ocrAlsoTitle => 'Drugi język';
 
   @override
   String get ocrAlsoSubtitle => 'Dla stron, na których mieszają się dwa języki';
@@ -5285,9 +5304,8 @@ final class PolishStrings extends Strings {
   String get featureNameWidgets => 'Widżety ekranu głównego';
   @override
   String get featuresDescription =>
-      'Z czego korzysta ta biblioteka. Wyłączone jest ukryte wszędzie, a jego '
-      'praca w tle ustaje; w twoich plikach nic nie jest zmieniane ani '
-      'usuwane.';
+      'Z czego korzysta ta biblioteka. Wyłączenie niczego nie usuwa z twoich '
+      'plików.';
   @override
   String get featuresPresetLabel => 'Ustawienie';
   @override
@@ -5322,9 +5340,59 @@ final class PolishStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Wymaga: $feature';
   @override
+  String get featureAboutSearch => 'Znajduje słowa we wszystkich notatkach';
+  @override
+  String get featureAboutQuickNote => 'Jedna notatka zawsze pod ręką';
+  @override
+  String get featureAboutTemplates =>
+      'Nowe notatki, które od razu są wypełnione';
+  @override
+  String get featureAboutCapture =>
+      'Zapisuje strony internetowe i cytaty jako notatki';
+  @override
+  String get featureAboutTodo =>
+      'Rzeczy do zrobienia w todo.txt, z przypomnieniami';
+  @override
+  String get featureAboutJournal => 'Jedna notatka dziennie';
+  @override
+  String get featureAboutCalendar =>
+      'Wydarzenia w calendar.txt, z przypomnieniami';
+  @override
+  String get featureAboutLists => 'Notatki z pozycjami do odhaczania';
+  @override
+  String get featureAboutShopping => 'Co kupić i ile';
+  @override
+  String get featureAboutAudio => 'Nagrania głosowe w notatce';
+  @override
+  String get featureAboutTranscription => 'Zamienia nagrania głosowe na tekst';
+  @override
+  String get featureAboutSlides => 'Notatki pokazywane jako prezentacja';
+  @override
+  String get featureAboutFlashcards =>
+      'Fiszki z pytaniem i odpowiedzią, do nauki na pamięć';
+  @override
+  String get featureAboutKanban =>
+      'Karty, które przechodzą z kolumny do kolumny wraz z postępem pracy';
+  @override
+  String get featureAboutReaders =>
+      'Otwiera pliki PDF, książki i komiksy w Nimanie';
+  @override
+  String get featureAboutAnnotations =>
+      'Wyróżnienia i komentarze do tego, co czytasz';
+  @override
+  String get featureAboutCatalogs =>
+      'Znajduje i pobiera książki z katalogów internetowych';
+  @override
+  String get featureAboutOcr => 'Odczytuje tekst z obrazów i skanów';
+  @override
+  String get featureAboutHome =>
+      'Strona startowa z wybranymi przez ciebie kafelkami';
+  @override
+  String get featureAboutWidgets =>
+      'Twoje zadania i notatki na ekranie głównym telefonu';
+  @override
   String get featureOffSearch =>
-      'Wyłączone: brak ekranu i poleceń wyszukiwania; indeks nadal jest '
-      'prowadzony';
+      'Wyłączone: brak ekranu i poleceń wyszukiwania';
   @override
   String get featureOffQuickNote =>
       'Wyłączone: udostępniony tekst trafia do: Importuj';
@@ -5346,8 +5414,7 @@ final class PolishStrings extends Strings {
       'Wyłączone: calendar.txt pozostaje zwykłym plikiem; brak przypomnień o '
       'wydarzeniach';
   @override
-  String get featureOffKind =>
-      'Wyłączone: te notatki otwierają się jako zwykły Markdown; type: zostaje';
+  String get featureOffKind => 'Wyłączone: otwierają się jako zwykłe notatki';
   @override
   String get featureOffTranscription =>
       'Wyłączone: brak akcji transkrypcji; notatki głosowe nadal można '
@@ -5783,7 +5850,7 @@ final class PolishStrings extends Strings {
   @override
   String get flashcardsBuried => 'Odłożona';
   @override
-  String get flashcardsLeech => 'Pijawka';
+  String get flashcardsLeech => 'Trudna';
   @override
   String get flashcardsSentence => 'Zdanie';
   @override
@@ -5881,11 +5948,12 @@ final class PolishStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Na talię. 0 nie pokazuje nowych fiszek.';
   @override
-  String get settingsSuspendLeeches => 'Zawieszaj pijawki';
+  String get settingsSuspendLeeches => 'Zawieszaj trudne fiszki';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Fiszka zapomniana $lapses razy jest oznaczana jako pijawka; ta opcja '
-      'dodatkowo ją zawiesza.';
+      'Fiszka zapomniana $lapses razy przestaje się pojawiać.';
+  @override
+  String get settingsStudyStartOver => 'Zacznij od nowa';
   @override
   String get settingsResetAllReviews => 'Zresetuj całą naukę';
   @override
@@ -6781,8 +6849,7 @@ final class PolishStrings extends Strings {
   @override
   String get shelfYourLibrary => 'twoja biblioteka';
   @override
-  String get featureOffCatalogs =>
-      'Bez katalogów: tylko książki samej biblioteki.';
+  String get featureOffCatalogs => 'Wyłączone: tylko książki samej biblioteki';
   @override
   String get shelfAddCatalog => 'Dodaj katalog';
   @override

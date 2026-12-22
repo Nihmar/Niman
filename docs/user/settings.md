@@ -57,6 +57,8 @@ more than two choices shows its current value in a field that opens the
 choices: a drop-down under the field on a desktop, a dialog on a phone
 (#712). A size or a width is a slider: in the row itself on a desktop,
 the value at its end and kept when you let go; in a dialog on a phone.
+A row that cannot be used at the moment stays in its place, greyed, and says
+why where its description was: *Turn on “Readable line length” first*.
 
 ### Features
 
@@ -161,7 +163,7 @@ sync) in `.niman/settings.json`.
 
 | Key | Default | Meaning |
 |-----|---------|---------|
-| `trashEnabled` | true | Deletes move to `.trash/`; false = hard delete |
+| `trashEnabled` | true | Deletes move to `.trash/` (**Settings → Trash and history → Use the trash**, under the row that opens it); false = deleting is permanent |
 | `trashAutoEmptyDays` | 0 (= never) | Days an item waits in `.trash/` before the library opening deletes it for good (1–3650; anything else reads as never) |
 | `historyVersions` | 10 | Kept `.history/` versions per note (0–100, 0 = none) |
 | `historyIntervalMinutes` | 5 | Least minutes between two versions kept while editing (1–60) |
@@ -180,8 +182,8 @@ sync) in `.niman/settings.json`.
 | `weekStart` | `system` | The day every calendar starts the week on (**Settings → Appearance → First day of the week**): `system` — the system's region's first day, not the app language's (on Linux `LC_ALL`, `LC_TIME`, `LANG`; on Windows the region settings' first day) — or `monday`, `saturday`, `sunday`, the same on every device of the library |
 | `newItemLocation` | `openNoteFolder` | Where new notes and folders go (**Settings → Editor → New notes and folders go to**): `libraryRoot`, or `openNoteFolder` — the folder of the note open at the time, the library root while none is open. One rule for a new note, a new folder, new slides, a voice note, the quick note's *create*, a note from a template, the note a dead link creates and a shared text file imported as a note; the Notes view's own *New* (the phone's **New** sheet, the rail's **New**: always the library root), the tree's *Create … here*, a link that names a path, the journal's folder, list notes (`listNoteFolder`) and web captures (`captureFolder`) do not ask it (see [organization](organization.md#where-new-notes-and-folders-go)). It replaced `missingNoteLocation` (`currentFolder` reads as `openNoteFolder`), which is read when `newItemLocation` is absent and no longer written |
 | `indentWidth` | 2 | Spaces per indent (2–8, clamped) |
-| `newCardsPerDay` | 20 | New flashcards each deck shows per day (**Settings → Study → New cards per day**; 0 = none, up to 1000, clamped). **Reset all reviews** there makes every card of every deck new again; no note changes |
-| `suspendLeeches` | off | Whether a card marked a leech (graded Again eight times after being remembered) is also suspended (**Settings → Study → Suspend leeches**) |
+| `newCardsPerDay` | 20 | New flashcards each deck shows per day (**Settings → Study → New cards per day**; 0 = none, up to 1000, clamped). **Reset all reviews…** there, under **Start over**, makes every card of every deck new again; no note changes |
+| `suspendLeeches` | off | Whether a card marked difficult (graded Again eight times after being remembered) is also suspended (**Settings → Study → Suspend difficult cards**) |
 | `tidyOnClose` | true | Tidy the Markdown of a note closed after an edit (**Settings → Editor → Tidy the Markdown on close**); notes over 4 MB are left as they are, and a `type: audio` note's clip document is never tidied |
 | `deleteCarriesNotes` | true | Which answer the delete question emphasises when the file's own notes (annotations, an OCR sidecar) could go with it (#717): the last one given, so the usual choice is one Enter away. The notes are never taken without the question |
 | `cascadeChecklist` | true | Ticking a checklist item ticks the tasks nested under it (**Settings → Editor → Tick nested checkboxes**); clearing a parent leaves its children as they are |
@@ -264,7 +266,10 @@ leave the file at its next write.
 
 The five folder keys — `listNoteFolder`, `templateFolder`,
 `attachmentsFolder`, `annotationsFolder`, `captureFolder` — are paths
-under the library root, created the first time something is written there. Their picker lists the folders
+under the library root, created the first time something is written there: the
+page says so once, over the rows, and a folder that is not there yet is not
+marked. One that cannot be used is, with a warning on its row: a file has its
+name, or it cannot be read. Their picker lists the folders
 the library actually holds, so a default naming one it has never had
 (`assets`, until an image or a voice clip is copied in) starts out
 unselected: *New folder* then builds it at the library root, and only
@@ -355,7 +360,7 @@ library does not carry them.
 
 ### Sync
 
-**Sync → WebDAV** holds the open library's sync destination: folder
+**Settings → Sync** holds the open library's sync destination: folder
 address, user, the password (in the device keychain), what the server
 can do, when to sync (automatically, how often to check the server,
 Wi-Fi only on phones), and Disconnect. It is per library *and* per device — not in
