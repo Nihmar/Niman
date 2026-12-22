@@ -56,9 +56,9 @@ books the first time you open Books, in the background, so in a large
 library titles fill in little by little. Covers are kept on the device: they
 are not in the library and do not sync.
 
-Under the row are **all the books**, as a grid: the cover with its format, the
-title, the author and your stars, and right under the cover how far you got. More load as you scroll. A
-tap opens the book's [own page](#a-books-page).
+Under the row are **all the books**, as a grid: the cover with its format and,
+right under it, how far you got; the title, the author and your stars. More
+load as you scroll. A tap opens the book's [own page](#a-books-page).
 
 A book you downloaded from a catalog says so under its author, in the accent
 colour: *from* and the catalog's name, or only *from a catalog* once that
