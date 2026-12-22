@@ -65,8 +65,11 @@ final class SlovakStrings extends Strings {
   @override
   String get trashTitle => 'Kôš';
   @override
-  String get trashSubtitle =>
-      'Smazané prvky sa presunú do .trash/ (vypnuté = trvalé vymazanie)';
+  String get trashOpenTitle => 'Otvoriť kôš';
+  @override
+  String get trashUseTitle => 'Používať kôš';
+  @override
+  String get trashSubtitle => 'Keď je vypnuté, vymazanie je trvalé';
   @override
   String get trashAutoEmptyTitle => 'Automatické vyprázdnenie koša';
   @override
@@ -3505,7 +3508,7 @@ final class SlovakStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Počet uchovaných verzií';
   @override
-  String get historyVersionsSubtitle => 'Pre každú poznámku, v .history/';
+  String get historyVersionsSubtitle => 'Pre každú poznámku';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Žiadne' : '$count';
   @override

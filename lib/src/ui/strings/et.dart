@@ -65,9 +65,11 @@ final class EstonianStrings extends Strings {
   @override
   String get trashTitle => 'Prügikast';
   @override
-  String get trashSubtitle =>
-      'Kustutatud elemendid liigutatakse .trash/-i (välja lülitatud = püsiv '
-      'kustutamine)';
+  String get trashOpenTitle => 'Ava prügikast';
+  @override
+  String get trashUseTitle => 'Kasuta prügikasti';
+  @override
+  String get trashSubtitle => 'Kui see on väljas, on kustutamine jäädav';
   @override
   String get trashAutoEmptyTitle => 'Prügikasti automaatne tühjendamine';
   @override
@@ -3446,7 +3448,7 @@ final class EstonianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Säilitatavad versioonid';
   @override
-  String get historyVersionsSubtitle => 'Iga märkme kohta, kaustas .history/';
+  String get historyVersionsSubtitle => 'Iga märkme kohta';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Pole' : '$count';
   @override

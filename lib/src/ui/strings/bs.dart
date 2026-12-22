@@ -65,9 +65,11 @@ final class BosnianStrings extends Strings {
   @override
   String get trashTitle => 'Korpa';
   @override
-  String get trashSubtitle =>
-      'Brisani elementi se premještaju u .trash/ (isključeno = trajno '
-      'brisanje)';
+  String get trashOpenTitle => 'Otvori korpu';
+  @override
+  String get trashUseTitle => 'Koristi korpu';
+  @override
+  String get trashSubtitle => 'Ako je isključeno, brisanje je trajno';
   @override
   String get trashAutoEmptyTitle => 'Automatsko pražnjenje korpe';
   @override
@@ -3539,7 +3541,7 @@ final class BosnianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Broj čuvanih verzija';
   @override
-  String get historyVersionsSubtitle => 'Po bilješci, u .history/';
+  String get historyVersionsSubtitle => 'Za svaku bilješku';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Nijedna' : '$count';
   @override

@@ -65,9 +65,11 @@ final class ItalianStrings extends Strings {
   @override
   String get trashTitle => 'Cestino';
   @override
-  String get trashSubtitle =>
-      'Gli elementi eliminati vanno in .trash/ (off = eliminazione '
-      'definitiva)';
+  String get trashOpenTitle => 'Apri il cestino';
+  @override
+  String get trashUseTitle => 'Usa il cestino';
+  @override
+  String get trashSubtitle => 'Se è disattivato, eliminare è definitivo';
   @override
   String get trashAutoEmptyTitle => 'Svuotamento automatico del cestino';
   @override
@@ -3531,7 +3533,7 @@ final class ItalianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Versioni da conservare';
   @override
-  String get historyVersionsSubtitle => 'Per ogni nota, in .history/';
+  String get historyVersionsSubtitle => 'Per ogni nota';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Nessuna' : '$count';
   @override

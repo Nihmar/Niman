@@ -65,9 +65,12 @@ final class AlbanianStrings extends Strings {
   @override
   String get trashTitle => 'Koshi';
   @override
+  String get trashOpenTitle => 'Hap koshin';
+  @override
+  String get trashUseTitle => 'Përdor koshin';
+  @override
   String get trashSubtitle =>
-      'Elementët e fshirë shkojnë në .trash/ (jo aktiv = fshirje '
-      'përfundimtare)';
+      'Kur është çaktivizuar, fshirja është përfundimtare';
   @override
   String get trashAutoEmptyTitle => 'Zbrazje automatike e koshit';
   @override
@@ -3506,7 +3509,7 @@ final class AlbanianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Versionet që ruhen';
   @override
-  String get historyVersionsSubtitle => 'Për çdo shënim, në .history/';
+  String get historyVersionsSubtitle => 'Për çdo shënim';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Asnjë' : '$count';
   @override

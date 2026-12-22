@@ -65,9 +65,12 @@ final class FrenchStrings extends Strings {
   @override
   String get trashTitle => 'Corbeille';
   @override
+  String get trashOpenTitle => 'Ouvrir la corbeille';
+  @override
+  String get trashUseTitle => 'Utiliser la corbeille';
+  @override
   String get trashSubtitle =>
-      'Les éléments supprimés vont dans .trash/ (off = suppression '
-      'définitive)';
+      'Si c’est désactivé, la suppression est définitive';
   @override
   String get trashAutoEmptyTitle => 'Vidage automatique de la corbeille';
   @override
@@ -3598,7 +3601,7 @@ final class FrenchStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Versions à conserver';
   @override
-  String get historyVersionsSubtitle => 'Par note, dans .history/';
+  String get historyVersionsSubtitle => 'Pour chaque note';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Aucune' : '$count';
   @override

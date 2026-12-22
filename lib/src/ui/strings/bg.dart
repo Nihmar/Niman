@@ -65,9 +65,11 @@ final class BulgarianStrings extends Strings {
   @override
   String get trashTitle => 'Кошът';
   @override
-  String get trashSubtitle =>
-      'Изтритите елементи се преместват в .trash/ (изключено = окончателно '
-      'изтриване)';
+  String get trashOpenTitle => 'Отвори коша';
+  @override
+  String get trashUseTitle => 'Използвай коша';
+  @override
+  String get trashSubtitle => 'Ако е изключено, изтриването е окончателно';
   @override
   String get trashAutoEmptyTitle => 'Автоматично изпразване на коша';
   @override
@@ -3515,7 +3517,7 @@ final class BulgarianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Брой пазени версии';
   @override
-  String get historyVersionsSubtitle => 'За всяка бележка, в .history/';
+  String get historyVersionsSubtitle => 'За всяка бележка';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Няма' : '$count';
   @override

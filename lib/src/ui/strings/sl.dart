@@ -65,9 +65,11 @@ final class SlovenianStrings extends Strings {
   @override
   String get trashTitle => 'Koš';
   @override
-  String get trashSubtitle =>
-      'Izbrisani elementi se prenesejo v .trash/ (izklopljeno = trajno '
-      'brisanje)';
+  String get trashOpenTitle => 'Odpri koš';
+  @override
+  String get trashUseTitle => 'Uporabljaj koš';
+  @override
+  String get trashSubtitle => 'Če je izklopljeno, je brisanje dokončno';
   @override
   String get trashAutoEmptyTitle => 'Samodejno praznjenje koša';
   @override
@@ -3491,7 +3493,7 @@ final class SlovenianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Število shranjenih različic';
   @override
-  String get historyVersionsSubtitle => 'Za vsako opombo, v .history/';
+  String get historyVersionsSubtitle => 'Za vsak zapisek';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Brez' : '$count';
   @override

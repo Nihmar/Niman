@@ -65,8 +65,11 @@ final class SpanishStrings extends Strings {
   @override
   String get trashTitle => 'Papelera';
   @override
-  String get trashSubtitle =>
-      'Los elementos eliminados van a .trash/ (off = borrado definitivo)';
+  String get trashOpenTitle => 'Abrir la papelera';
+  @override
+  String get trashUseTitle => 'Usar la papelera';
+  @override
+  String get trashSubtitle => 'Si está desactivado, eliminar es definitivo';
   @override
   String get trashAutoEmptyTitle => 'Vaciado automático de la papelera';
   @override
@@ -3531,7 +3534,7 @@ final class SpanishStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Versiones que conservar';
   @override
-  String get historyVersionsSubtitle => 'Por nota, en .history/';
+  String get historyVersionsSubtitle => 'Para cada nota';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Ninguna' : '$count';
   @override

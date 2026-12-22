@@ -65,9 +65,11 @@ final class RomanianStrings extends Strings {
   @override
   String get trashTitle => 'Coș';
   @override
-  String get trashSubtitle =>
-      'Elementele șterse se mută în .trash/ (dezactivat = ștergere '
-      'permanentă)';
+  String get trashOpenTitle => 'Deschide coșul';
+  @override
+  String get trashUseTitle => 'Folosește coșul';
+  @override
+  String get trashSubtitle => 'Dacă e dezactivat, ștergerea este definitivă';
   @override
   String get trashAutoEmptyTitle => 'Golire automată a coșului';
   @override
@@ -3564,7 +3566,7 @@ final class RomanianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Versiuni de păstrat';
   @override
-  String get historyVersionsSubtitle => 'Pentru fiecare notă, în .history/';
+  String get historyVersionsSubtitle => 'Pentru fiecare notă';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Niciuna' : '$count';
   @override

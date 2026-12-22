@@ -274,6 +274,30 @@ void main() {
     expect(find.text(AppStrings.trashSubtitle), findsOne);
   });
 
+  testWidgets('Trash and history: two sections, and the way into the trash '
+      'and its switch do not share a name', (tester) async {
+    await pump(tester);
+    await openArea(tester, const Key('settings-area-trash-history'));
+    double top(Finder finder) => tester.getTopLeft(finder).dy;
+    // The heading alone is called Trash.
+    final heading = find.text(AppStrings.trashTitle);
+    expect(heading, findsOne);
+    final open = find.text(AppStrings.trashOpenTitle);
+    final use = find.text(AppStrings.trashUseTitle);
+    final history = find.text(AppStrings.noteHistoryTitle);
+    expect(top(open), greaterThan(top(heading)));
+    expect(top(use), greaterThan(top(open)));
+    expect(top(history), greaterThan(top(use)));
+    expect(
+      top(find.text(AppStrings.historyVersionsTitle)),
+      greaterThan(top(history)),
+    );
+    // Plain words: no folder of the library's own, no "off =".
+    expect(find.textContaining('.trash'), findsNothing);
+    expect(find.textContaining('.history'), findsNothing);
+    expect(find.textContaining('off ='), findsNothing);
+  });
+
   testWidgets('the reminders toggle flips and persists', (tester) async {
     // Restored from the single-column settings: the split dropped the
     // section with no UI at all (issue #104).

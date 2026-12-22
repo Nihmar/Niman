@@ -65,8 +65,11 @@ final class GalicianStrings extends Strings {
   @override
   String get trashTitle => 'Paperilleiro';
   @override
-  String get trashSubtitle =>
-      'Os borrados móvense a .trash/ (desactivado = borrado permanente)';
+  String get trashOpenTitle => 'Abrir o paperilleiro';
+  @override
+  String get trashUseTitle => 'Usar o paperilleiro';
+  @override
+  String get trashSubtitle => 'Se está desactivado, borrar é definitivo';
   @override
   String get trashAutoEmptyTitle => 'Baleirado automático do paperilleiro';
   @override
@@ -3507,7 +3510,7 @@ final class GalicianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Versións que conservar';
   @override
-  String get historyVersionsSubtitle => 'Por nota, en .history/';
+  String get historyVersionsSubtitle => 'Para cada nota';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Ningunha' : '$count';
   @override

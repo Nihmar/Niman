@@ -65,8 +65,11 @@ final class HindiStrings extends Strings {
   @override
   String get trashTitle => 'ट्रैश';
   @override
-  String get trashSubtitle =>
-      'हटाए गए चीज़ें .trash/ में जाती हैं (बंद = हमेशा के लिए हटाएँ)';
+  String get trashOpenTitle => 'ट्रैश खोलें';
+  @override
+  String get trashUseTitle => 'ट्रैश इस्तेमाल करें';
+  @override
+  String get trashSubtitle => 'बंद होने पर हटाना हमेशा के लिए होता है';
   @override
   String get trashAutoEmptyTitle => 'ट्रैश अपने आप खाली करें';
   @override
@@ -3434,7 +3437,7 @@ final class HindiStrings extends Strings {
   @override
   String get historyVersionsTitle => 'कितने संस्करण रखें';
   @override
-  String get historyVersionsSubtitle => 'प्रति नोट, .history/ में';
+  String get historyVersionsSubtitle => 'हर नोट के लिए';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'कोई नहीं' : '$count';
   @override

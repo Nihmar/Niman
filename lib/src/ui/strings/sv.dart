@@ -65,8 +65,11 @@ final class SwedishStrings extends Strings {
   @override
   String get trashTitle => 'Papperskorgen';
   @override
-  String get trashSubtitle =>
-      'Borttagningar flyttas till .trash/ (av = permanent radering)';
+  String get trashOpenTitle => 'Öppna papperskorgen';
+  @override
+  String get trashUseTitle => 'Använd papperskorgen';
+  @override
+  String get trashSubtitle => 'När detta är av tas allt bort permanent';
   @override
   String get trashAutoEmptyTitle => 'Töm papperskorgen automatiskt';
   @override
@@ -3504,7 +3507,7 @@ final class SwedishStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Versioner att spara';
   @override
-  String get historyVersionsSubtitle => 'Per anteckning, i .history/';
+  String get historyVersionsSubtitle => 'För varje anteckning';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Inga' : '$count';
   @override

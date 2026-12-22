@@ -65,9 +65,11 @@ final class BelarusianStrings extends Strings {
   @override
   String get trashTitle => 'Кошык';
   @override
-  String get trashSubtitle =>
-      'Выдаленыя элементы перамяшчаюцца ў .trash/ (адключана = канчатковае '
-      'выдаленне)';
+  String get trashOpenTitle => 'Адкрыць кошык';
+  @override
+  String get trashUseTitle => 'Выкарыстоўваць кошык';
+  @override
+  String get trashSubtitle => 'Калі выключана, выдаленне канчатковае';
   @override
   String get trashAutoEmptyTitle => 'Аўтаачыстка кошыка';
   @override
@@ -3539,7 +3541,7 @@ final class BelarusianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Колькі версій захоўваць';
   @override
-  String get historyVersionsSubtitle => 'Для кожнай заўвагі, у .history/';
+  String get historyVersionsSubtitle => 'Для кожнай нататкі';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Няма' : '$count';
   @override

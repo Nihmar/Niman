@@ -66,7 +66,11 @@ final class ChineseStrings extends Strings {
   @override
   String get trashTitle => '回收站';
   @override
-  String get trashSubtitle => '删除的内容移入 .trash/（关闭 = 永久删除）';
+  String get trashOpenTitle => '打开回收站';
+  @override
+  String get trashUseTitle => '使用回收站';
+  @override
+  String get trashSubtitle => '关闭后，删除即为永久删除';
   @override
   String get trashAutoEmptyTitle => '自动清空回收站';
   @override
@@ -3131,7 +3135,7 @@ final class ChineseStrings extends Strings {
   @override
   String get historyVersionsTitle => '保留版本数';
   @override
-  String get historyVersionsSubtitle => '每篇笔记，存于 .history/';
+  String get historyVersionsSubtitle => '每篇笔记';
   @override
   String historyVersionsValue(int count) => count == 0 ? '无' : '$count';
   @override

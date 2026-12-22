@@ -579,6 +579,10 @@ void main() {
         'featureOffKind': () => AppStrings.featureOffKind,
         'featureOffCatalogs': () => AppStrings.featureOffCatalogs,
         'featuresDescription': () => AppStrings.featuresDescription,
+        'trashOpenTitle': () => AppStrings.trashOpenTitle,
+        'trashUseTitle': () => AppStrings.trashUseTitle,
+        'trashSubtitle': () => AppStrings.trashSubtitle,
+        'historyVersionsSubtitle': () => AppStrings.historyVersionsSubtitle,
       };
 
       test('no language answers the English text', () {

@@ -65,9 +65,11 @@ final class LatvianStrings extends Strings {
   @override
   String get trashTitle => 'Konteiners';
   @override
-  String get trashSubtitle =>
-      'Dzēstie elementi tiek pārvietoti uz .trash/ (izslēgts = neatgriezeniska '
-      'dzēšana)';
+  String get trashOpenTitle => 'Atvērt konteineru';
+  @override
+  String get trashUseTitle => 'Izmantot konteineru';
+  @override
+  String get trashSubtitle => 'Ja izslēgts, dzēšana ir neatgriezeniska';
   @override
   String get trashAutoEmptyTitle => 'Automātiski iztukšot konteineru';
   @override
@@ -3460,7 +3462,7 @@ final class LatvianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Cik versiju glabāt';
   @override
-  String get historyVersionsSubtitle => 'Katrai piezīmei, katalogā .history/';
+  String get historyVersionsSubtitle => 'Katrai piezīmei';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Nevienu' : '$count';
   @override

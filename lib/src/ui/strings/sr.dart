@@ -65,9 +65,11 @@ final class SerbianStrings extends Strings {
   @override
   String get trashTitle => 'Кош';
   @override
-  String get trashSubtitle =>
-      'Обрисани елементи се премештају у .trash/ (искључено = трајно '
-      'брисање)';
+  String get trashOpenTitle => 'Отвори кош';
+  @override
+  String get trashUseTitle => 'Користи кош';
+  @override
+  String get trashSubtitle => 'Ако је искључено, брисање је трајно';
   @override
   String get trashAutoEmptyTitle => 'Аутоматско пражњење коша';
   @override
@@ -3539,7 +3541,7 @@ final class SerbianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Број чуваних верзија';
   @override
-  String get historyVersionsSubtitle => 'По белешци, у .history/';
+  String get historyVersionsSubtitle => 'За сваку белешку';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Ниједна' : '$count';
   @override

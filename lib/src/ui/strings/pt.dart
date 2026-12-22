@@ -65,8 +65,11 @@ final class PortugueseStrings extends Strings {
   @override
   String get trashTitle => 'Lixeira';
   @override
-  String get trashSubtitle =>
-      'Os itens excluídos vão para .trash/ (off = exclusão definitiva)';
+  String get trashOpenTitle => 'Abrir a lixeira';
+  @override
+  String get trashUseTitle => 'Usar a lixeira';
+  @override
+  String get trashSubtitle => 'Se estiver desativado, apagar é definitivo';
   @override
   String get trashAutoEmptyTitle => 'Esvaziamento automático da lixeira';
   @override
@@ -3505,7 +3508,7 @@ final class PortugueseStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Versões a manter';
   @override
-  String get historyVersionsSubtitle => 'Por nota, em .history/';
+  String get historyVersionsSubtitle => 'Para cada nota';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Nenhuma' : '$count';
   @override

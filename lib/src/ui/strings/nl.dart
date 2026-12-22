@@ -65,8 +65,11 @@ final class DutchStrings extends Strings {
   @override
   String get trashTitle => 'Prullenbak';
   @override
-  String get trashSubtitle =>
-      'Verwijderingen gaan naar .trash/ (uit = definitief verwijderen)';
+  String get trashOpenTitle => 'Prullenbak openen';
+  @override
+  String get trashUseTitle => 'Prullenbak gebruiken';
+  @override
+  String get trashSubtitle => 'Als dit uit staat, is verwijderen definitief';
   @override
   String get trashAutoEmptyTitle => 'Prullenbak automatisch legen';
   @override
@@ -3541,7 +3544,7 @@ final class DutchStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Te bewaren versies';
   @override
-  String get historyVersionsSubtitle => 'Per notitie, in .history/';
+  String get historyVersionsSubtitle => 'Voor elke notitie';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Geen' : '$count';
   @override

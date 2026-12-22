@@ -65,8 +65,11 @@ final class IcelandicStrings extends Strings {
   @override
   String get trashTitle => 'Korpur';
   @override
-  String get trashSubtitle =>
-      'Eyddir hlutir fara í .trash/ (óvirkt = varanleg eyðing)';
+  String get trashOpenTitle => 'Opna korpuna';
+  @override
+  String get trashUseTitle => 'Nota korpuna';
+  @override
+  String get trashSubtitle => 'Ef slökkt er á þessu er eyðing endanleg';
   @override
   String get trashAutoEmptyTitle => 'Tæma korpu sjálfkrafa';
   @override
@@ -3499,7 +3502,7 @@ final class IcelandicStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Fjöldi geymdra útgáfna';
   @override
-  String get historyVersionsSubtitle => 'Fyrir hvert minnisblað, í .history/';
+  String get historyVersionsSubtitle => 'Fyrir hvern minnismiða';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Engar' : '$count';
   @override

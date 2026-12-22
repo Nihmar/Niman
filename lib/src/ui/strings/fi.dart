@@ -65,8 +65,11 @@ final class FinnishStrings extends Strings {
   @override
   String get trashTitle => 'Korisi';
   @override
-  String get trashSubtitle =>
-      'Poistetut siirtyvät kansioon .trash/ (pois päältä = pysyvä poisto)';
+  String get trashOpenTitle => 'Avaa roskakori';
+  @override
+  String get trashUseTitle => 'Käytä roskakoria';
+  @override
+  String get trashSubtitle => 'Kun tämä on pois, poistaminen on lopullista';
   @override
   String get trashAutoEmptyTitle => 'Tyhjennä kori automaattisesti';
   @override
@@ -3508,8 +3511,7 @@ final class FinnishStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Säilytettävät versiot';
   @override
-  String get historyVersionsSubtitle =>
-      'Muistiinpanoa kohden, kansiossa .history/';
+  String get historyVersionsSubtitle => 'Jokaisesta muistiinpanosta';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Ei yhtään' : '$count';
   @override

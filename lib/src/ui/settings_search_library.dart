@@ -208,7 +208,7 @@ List<SettingsSearchEntry> librarySearchEntries(SettingsSearchScope scope) {
       open: () => pushJournal(SettingsKeys.journalEventTimes),
     ),
     SettingsSearchEntry(
-      title: AppStrings.trashTitle,
+      title: AppStrings.trashUseTitle,
       area: trashHistory,
       rowKey: SettingsKeys.trash,
       value: () async =>

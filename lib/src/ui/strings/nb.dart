@@ -65,8 +65,11 @@ final class NorwegianStrings extends Strings {
   @override
   String get trashTitle => 'Papirkorg';
   @override
-  String get trashSubtitle =>
-      'Slettinger flyttes til .trash/ (av = permanent sletting)';
+  String get trashOpenTitle => 'Åpne papirkorgen';
+  @override
+  String get trashUseTitle => 'Bruk papirkorgen';
+  @override
+  String get trashSubtitle => 'Når dette er av, er sletting permanent';
   @override
   String get trashAutoEmptyTitle => 'Tøm papirkorgen automatisk';
   @override
@@ -3467,7 +3470,7 @@ final class NorwegianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Versjoner som beholdes';
   @override
-  String get historyVersionsSubtitle => 'Per notat, i .history/';
+  String get historyVersionsSubtitle => 'For hvert notat';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Ingen' : '$count';
   @override

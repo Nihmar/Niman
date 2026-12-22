@@ -65,8 +65,11 @@ final class BasqueStrings extends Strings {
   @override
   String get trashTitle => 'Zakarrontzia';
   @override
-  String get trashSubtitle =>
-      'Ezabatzeak .trash/-ra joaten dira (desaktibatuta = betirako ezabatzea)';
+  String get trashOpenTitle => 'Ireki zakarrontzia';
+  @override
+  String get trashUseTitle => 'Erabili zakarrontzia';
+  @override
+  String get trashSubtitle => 'Itzalita badago, ezabatzea behin betikoa da';
   @override
   String get trashAutoEmptyTitle => 'Zakarrontzia automatikoki hustu';
   @override
@@ -3514,7 +3517,7 @@ final class BasqueStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Gorde beharreko bertsioak';
   @override
-  String get historyVersionsSubtitle => 'Ohar bakoitzeko, .history/ karpetan';
+  String get historyVersionsSubtitle => 'Ohar bakoitzeko';
   @override
   String historyVersionsValue(int count) =>
       count == 0 ? 'Bat ere ez' : '$count';

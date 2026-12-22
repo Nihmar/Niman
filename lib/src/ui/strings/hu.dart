@@ -65,9 +65,11 @@ final class HungarianStrings extends Strings {
   @override
   String get trashTitle => 'Kuka';
   @override
-  String get trashSubtitle =>
-      'A törölt elemek a .trash/ mappába kerülnek (kikapcsolva = végleges '
-      'törlés)';
+  String get trashOpenTitle => 'Kuka megnyitása';
+  @override
+  String get trashUseTitle => 'Kuka használata';
+  @override
+  String get trashSubtitle => 'Kikapcsolva a törlés végleges';
   @override
   String get trashAutoEmptyTitle => 'Kuka automatikus ürítése';
   @override
@@ -3487,7 +3489,7 @@ final class HungarianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Megőrzendő verziók';
   @override
-  String get historyVersionsSubtitle => 'Jegyzetenként, a .history/ mappában';
+  String get historyVersionsSubtitle => 'Jegyzetenként';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Nincs' : '$count';
   @override

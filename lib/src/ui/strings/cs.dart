@@ -65,8 +65,11 @@ final class CzechStrings extends Strings {
   @override
   String get trashTitle => 'Koš';
   @override
-  String get trashSubtitle =>
-      'Smazané položky se přesouvají do .trash/ (vypnuto = trvalé smazání)';
+  String get trashOpenTitle => 'Otevřít koš';
+  @override
+  String get trashUseTitle => 'Používat koš';
+  @override
+  String get trashSubtitle => 'Když je vypnuto, mazání je trvalé';
   @override
   String get trashAutoEmptyTitle => 'Automatické vyprázdnění koše';
   @override
@@ -3493,7 +3496,7 @@ final class CzechStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Počet uchovávaných verzí';
   @override
-  String get historyVersionsSubtitle => 'Pro každou poznámku, v .history/';
+  String get historyVersionsSubtitle => 'Pro každou poznámku';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Žádné' : '$count';
   @override

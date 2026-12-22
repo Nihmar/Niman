@@ -66,7 +66,11 @@ final class JapaneseStrings extends Strings {
   @override
   String get trashTitle => 'ごみ箱';
   @override
-  String get trashSubtitle => '削除したものを .trash/ に移動（オフ = 完全に削除）';
+  String get trashOpenTitle => 'ごみ箱を開く';
+  @override
+  String get trashUseTitle => 'ごみ箱を使う';
+  @override
+  String get trashSubtitle => 'オフにすると、削除は元に戻せません';
   @override
   String get trashAutoEmptyTitle => 'ごみ箱の自動削除';
   @override
@@ -3203,7 +3207,7 @@ final class JapaneseStrings extends Strings {
   @override
   String get historyVersionsTitle => '保持するバージョン数';
   @override
-  String get historyVersionsSubtitle => 'ノートごとに .history/ に保存';
+  String get historyVersionsSubtitle => 'ノートごと';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'なし' : '$count';
   @override

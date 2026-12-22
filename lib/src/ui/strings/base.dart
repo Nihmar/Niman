@@ -28,6 +28,8 @@ abstract base class Strings {
 
   // Settings: editor toggles.
   String get trashTitle;
+  String get trashOpenTitle;
+  String get trashUseTitle;
   String get trashSubtitle;
   String get trashAutoEmptyTitle;
   String get trashAutoEmptySubtitle;

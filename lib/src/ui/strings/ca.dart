@@ -65,9 +65,11 @@ final class CatalanStrings extends Strings {
   @override
   String get trashTitle => 'Paperera';
   @override
-  String get trashSubtitle =>
-      'Les eliminacions es mouen a .trash/ (desactivat = esborrament '
-      'permanent)';
+  String get trashOpenTitle => 'Obre la paperera';
+  @override
+  String get trashUseTitle => 'Fes servir la paperera';
+  @override
+  String get trashSubtitle => 'Si està desactivat, esborrar és definitiu';
   @override
   String get trashAutoEmptyTitle => 'Buidatge automàtic de la paperera';
   @override
@@ -3542,7 +3544,7 @@ final class CatalanStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Versions que es conserven';
   @override
-  String get historyVersionsSubtitle => 'Per nota, a .history/';
+  String get historyVersionsSubtitle => 'Per a cada nota';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Cap' : '$count';
   @override

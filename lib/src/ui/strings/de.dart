@@ -65,8 +65,11 @@ final class GermanStrings extends Strings {
   @override
   String get trashTitle => 'Papierkorb';
   @override
-  String get trashSubtitle =>
-      'Gelöschtes wird nach .trash/ verschoben (aus = endgültig löschen)';
+  String get trashOpenTitle => 'Papierkorb öffnen';
+  @override
+  String get trashUseTitle => 'Papierkorb verwenden';
+  @override
+  String get trashSubtitle => 'Wenn aus, wird endgültig gelöscht';
   @override
   String get trashAutoEmptyTitle => 'Papierkorb automatisch leeren';
   @override
@@ -3572,7 +3575,7 @@ final class GermanStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Aufbewahrte Versionen';
   @override
-  String get historyVersionsSubtitle => 'Pro Notiz, in .history/';
+  String get historyVersionsSubtitle => 'Für jede Notiz';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Keine' : '$count';
   @override

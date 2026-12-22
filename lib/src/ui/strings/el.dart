@@ -65,9 +65,11 @@ final class GreekStrings extends Strings {
   @override
   String get trashTitle => 'Σκουπιδιέρα';
   @override
-  String get trashSubtitle =>
-      'Τα διαγραμμένα στοιχεία πάνε στο .trash/ (ανενεργό = μόνιμη '
-      'διαγραφή)';
+  String get trashOpenTitle => 'Άνοιγμα σκουπιδιέρας';
+  @override
+  String get trashUseTitle => 'Χρήση σκουπιδιέρας';
+  @override
+  String get trashSubtitle => 'Αν είναι ανενεργό, η διαγραφή είναι οριστική';
   @override
   String get trashAutoEmptyTitle => 'Αυτόματη εκκένωση σκουπιδιέρας';
   @override
@@ -3608,7 +3610,7 @@ final class GreekStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Εκδόσεις προς διατήρηση';
   @override
-  String get historyVersionsSubtitle => 'Ανά σημείωση, στο .history/';
+  String get historyVersionsSubtitle => 'Για κάθε σημείωση';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Καμία' : '$count';
   @override

@@ -65,9 +65,11 @@ final class UkrainianStrings extends Strings {
   @override
   String get trashTitle => 'Кошик';
   @override
-  String get trashSubtitle =>
-      'Вилучені елементи переміщуються в .trash/ (вимкнено = остаточно '
-      'видалення)';
+  String get trashOpenTitle => 'Відкрити кошик';
+  @override
+  String get trashUseTitle => 'Використовувати кошик';
+  @override
+  String get trashSubtitle => 'Якщо вимкнено, видалення остаточне';
   @override
   String get trashAutoEmptyTitle => 'Автоочищення кошика';
   @override
@@ -3545,7 +3547,7 @@ final class UkrainianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Скільки версій зберігати';
   @override
-  String get historyVersionsSubtitle => 'Для кожної нотатки, у .history/';
+  String get historyVersionsSubtitle => 'Для кожної нотатки';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Жодної' : '$count';
   @override

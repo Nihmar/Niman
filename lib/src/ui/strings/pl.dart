@@ -65,9 +65,11 @@ final class PolishStrings extends Strings {
   @override
   String get trashTitle => 'Kosz';
   @override
-  String get trashSubtitle =>
-      'Usunięte elementy trafiają do .trash/ (wyłączone = trwałe '
-      'usunięcie)';
+  String get trashOpenTitle => 'Otwórz kosz';
+  @override
+  String get trashUseTitle => 'Używaj kosza';
+  @override
+  String get trashSubtitle => 'Gdy wyłączone, usuwanie jest nieodwracalne';
   @override
   String get trashAutoEmptyTitle => 'Automatyczne opróżnianie kosza';
   @override
@@ -3573,7 +3575,7 @@ final class PolishStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Liczba wersji do zachowania';
   @override
-  String get historyVersionsSubtitle => 'Dla każdej notatki, w .history/';
+  String get historyVersionsSubtitle => 'Dla każdej notatki';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Brak' : '$count';
   @override

@@ -8,7 +8,7 @@ Deletes go to `.trash/` (soft delete) or remove the file permanently
 
 **The Trash screen.** It opens from the trash item at the foot of the
 rail (on a phone, the **Trash** row of More) and from *Settings → Trash and
-history → Trash*. Each item shows its name, the folder it was deleted
+history → Open the trash*. Each item shows its name, the folder it was deleted
 from (*was at …*, or *was in the library root*) and the day it went.
 **Restore** puts it back where it was; **Delete permanently** removes it
 for good, after asking; **Empty** (tooltip **Empty trash**) deletes

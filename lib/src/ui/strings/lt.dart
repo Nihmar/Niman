@@ -65,9 +65,11 @@ final class LithuanianStrings extends Strings {
   @override
   String get trashTitle => 'Šiukšlinė';
   @override
-  String get trashSubtitle =>
-      'Ištrinti elementai perkeliama į .trash/ (išjungta = nevildinamas '
-      'ištrininimas)';
+  String get trashOpenTitle => 'Atidaryti šiukšlinę';
+  @override
+  String get trashUseTitle => 'Naudoti šiukšlinę';
+  @override
+  String get trashSubtitle => 'Kai išjungta, ištrinama negrįžtamai';
   @override
   String get trashAutoEmptyTitle => 'Automatiškai ištuštinti šiukšlinę';
   @override
@@ -3521,8 +3523,7 @@ final class LithuanianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Kiek versijų saugoti';
   @override
-  String get historyVersionsSubtitle =>
-      'Kiekvienai pastabai, kataloge .history/';
+  String get historyVersionsSubtitle => 'Kiekvienam užrašui';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Nė vienos' : '$count';
   @override

@@ -65,8 +65,11 @@ final class TurkishStrings extends Strings {
   @override
   String get trashTitle => 'Çöp kutusu';
   @override
-  String get trashSubtitle =>
-      'Silinen öğeler .trash/ klasörüne gider (kapalı = kalıcı silme)';
+  String get trashOpenTitle => 'Çöp kutusunu aç';
+  @override
+  String get trashUseTitle => 'Çöp kutusunu kullan';
+  @override
+  String get trashSubtitle => 'Kapalıyken silme işlemi kalıcıdır';
   @override
   String get trashAutoEmptyTitle => 'Çöp kutusunu otomatik boşalt';
   @override
@@ -3426,7 +3429,7 @@ final class TurkishStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Saklanacak sürüm sayısı';
   @override
-  String get historyVersionsSubtitle => 'Not başına, .history/ içinde';
+  String get historyVersionsSubtitle => 'Her not için';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Yok' : '$count';
   @override

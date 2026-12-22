@@ -126,6 +126,8 @@ final class AppStrings {
 
   // Settings: editor toggles.
   static String get trashTitle => _s.trashTitle;
+  static String get trashOpenTitle => _s.trashOpenTitle;
+  static String get trashUseTitle => _s.trashUseTitle;
   static String get trashSubtitle => _s.trashSubtitle;
   static String get trashAutoEmptyTitle => _s.trashAutoEmptyTitle;
   static String get trashAutoEmptySubtitle => _s.trashAutoEmptySubtitle;

@@ -65,8 +65,11 @@ final class DanishStrings extends Strings {
   @override
   String get trashTitle => 'Affald';
   @override
-  String get trashSubtitle =>
-      'Sletninger flyttes til .trash/ (fra = permanent sletning)';
+  String get trashOpenTitle => 'Åbn affaldet';
+  @override
+  String get trashUseTitle => 'Brug affaldet';
+  @override
+  String get trashSubtitle => 'Når det er slået fra, er sletning permanent';
   @override
   String get trashAutoEmptyTitle => 'Tøm affald automatisk';
   @override
@@ -3459,7 +3462,7 @@ final class DanishStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Versioner, der gemmes';
   @override
-  String get historyVersionsSubtitle => 'Pr. note, i .history/';
+  String get historyVersionsSubtitle => 'For hver note';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Ingen' : '$count';
   @override

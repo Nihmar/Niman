@@ -65,9 +65,11 @@ final class MacedonianStrings extends Strings {
   @override
   String get trashTitle => 'Корпа';
   @override
-  String get trashSubtitle =>
-      'Избришаните елементи се преместуваат во .trash/ (исклучено = '
-      'трајно брисање)';
+  String get trashOpenTitle => 'Отвори ја корпата';
+  @override
+  String get trashUseTitle => 'Користи ја корпата';
+  @override
+  String get trashSubtitle => 'Ако е исклучено, бришењето е трајно';
   @override
   String get trashAutoEmptyTitle => 'Автоматско празнење на корпата';
   @override
@@ -3518,7 +3520,7 @@ final class MacedonianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Број на зачувани верзии';
   @override
-  String get historyVersionsSubtitle => 'За секоја белешка, во .history/';
+  String get historyVersionsSubtitle => 'За секоја белешка';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Ниедна' : '$count';
   @override

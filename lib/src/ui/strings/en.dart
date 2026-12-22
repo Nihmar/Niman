@@ -65,7 +65,11 @@ final class EnglishStrings extends Strings {
   @override
   String get trashTitle => 'Trash';
   @override
-  String get trashSubtitle => 'Deletions move to .trash/ (off = hard delete)';
+  String get trashOpenTitle => 'Open the trash';
+  @override
+  String get trashUseTitle => 'Use the trash';
+  @override
+  String get trashSubtitle => 'Off: deleting is permanent';
   @override
   String get trashAutoEmptyTitle => 'Auto-empty trash';
   @override
@@ -3448,7 +3452,7 @@ final class EnglishStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Versions to keep';
   @override
-  String get historyVersionsSubtitle => 'Per note, in .history/';
+  String get historyVersionsSubtitle => 'For each note';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'None' : '$count';
   @override
