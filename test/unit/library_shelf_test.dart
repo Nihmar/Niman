@@ -171,6 +171,32 @@ void main() {
     expect(signals, hasLength(1));
   });
 
+  test('a run of changes made quietly is one signal, at its end', () async {
+    await shelf.want();
+    timers.fireAll();
+    await pumpEventQueue();
+    signals.clear();
+    final held = Completer<void>();
+    final run = shelf.quietly(() => held.future);
+    index.add(null);
+    await pumpEventQueue();
+    timers.fireAll();
+    await pumpEventQueue();
+    index.add(null);
+    await pumpEventQueue();
+    timers.fireAll();
+    await pumpEventQueue();
+    expect(signals, isEmpty);
+    held.complete();
+    await run;
+    timers.fireAll();
+    await pumpEventQueue();
+    expect(signals, hasLength(1));
+    // One in which nothing changed says nothing.
+    await shelf.quietly(() async {});
+    expect(timers.pending, isEmpty);
+  });
+
   group('what is said of the books', () {
     final origin = BookOrigin(
       catalogId: 'home',

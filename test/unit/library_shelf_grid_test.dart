@@ -140,6 +140,25 @@ void main() {
     return read[0];
   }
 
+  test('the paths are every book that passes, unpaged', () async {
+    companion('Books/zola.pdf', 'rating: 3\n', 'A cold book.\n');
+    await scan();
+    Future<Set<String>> paths([ShelfFilter filter = ShelfFilter.none]) async =>
+        (await grid.paths(filter: filter)).toSet();
+    expect(await paths(), details.keys.toSet());
+    for (final filter in [
+      const ShelfFilter(text: 'dune'),
+      const ShelfFilter(kind: BookKind.pdf),
+      const ShelfFilter(stars: ShelfFilter.unrated),
+      const ShelfFilter(reviewed: true),
+      const ShelfFilter(state: ShelfReadState.read),
+    ]) {
+      expect(await paths(filter), {
+        for (final item in await all(filter)) item.book.path,
+      }, reason: '$filter');
+    }
+  });
+
   const dune = 'Dune';
   const messiah = 'A Messiah of Dune';
   const omens = 'Good Omens';

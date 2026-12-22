@@ -45,7 +45,13 @@ typedef WrittenAnnotation = ({String path, int offset});
 final class CompanionNotes {
   /// Companions found through [fields] and [links], written through
   /// [ops].
-  const new({required this.fields, required this.links, required this.ops});
+  const new({required this.fields, required this.links, required this.ops})
+    : _known = null;
+
+  new _knowing(this._known, CompanionNotes from)
+    : fields = from.fields,
+      links = from.links,
+      ops = from.ops;
 
   /// The frontmatter key naming the annotated file.
   static const String key = 'annotates';
@@ -59,9 +65,20 @@ final class CompanionNotes {
   /// Writes the notes.
   final NoteOperations ops;
 
+  /// Every file's companions, looked up once; null asks for them each time.
+  final Map<String, List<String>>? _known;
+
+  /// These with every file's companions looked up once, now, for a run of
+  /// writes to many files: [of] resolves every declared link of the library
+  /// each time it is asked. It knows the notes it makes; let go of it when
+  /// the run ends.
+  Future<CompanionNotes> lookedUp() async =>
+      CompanionNotes._knowing(await all(), this);
+
   /// The companion notes of the file at library-relative [path], in path
   /// order.
   Future<List<String>> of(String path) async {
+    if (_known case final known?) return known[path] ?? const [];
     final out = <String>[];
     for (final (:note, :value) in await fields.fieldValues(key)) {
       if (out.contains(note.path)) continue;
@@ -244,6 +261,7 @@ final class CompanionNotes {
       name: '${p.url.basenameWithoutExtension(path)} - $suffix',
       content: content,
     );
+    _known?[path] = [created.path];
     return created.path;
   }
 

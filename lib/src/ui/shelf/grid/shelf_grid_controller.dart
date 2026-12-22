@@ -97,6 +97,14 @@ final class ShelfGridController extends ChangeNotifier {
   /// not landed.
   bool get isLoading => _loading;
 
+  /// What the books shown came from: another one is another library, whose
+  /// paths are not these.
+  Object? get library => _current;
+
+  /// The paths of every book that passes the filter, those not read yet too.
+  Future<List<String>> paths() async =>
+      await (await _source())?.paths(filter: _filter) ?? const [];
+
   /// How many times a first page has landed (a new filter, a new order,
   /// another library): the list is then at its top.
   int get firstPages => _tops;

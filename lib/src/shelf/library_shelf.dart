@@ -111,6 +111,10 @@ final class LibraryShelf {
   Timer? _announcing;
   bool _disposed = false;
 
+  // How many runs hold the signal back, and whether one was asked meanwhile.
+  int _quiet = 0;
+  bool _asked = false;
+
   static const AppLogger _log = AppLogger(name: 'shelf');
 
   /// Fires when the books may have changed: one was read for its details,
@@ -170,7 +174,25 @@ final class LibraryShelf {
     )).books.isNotEmpty;
   }
 
+  /// Runs [run], many changes to the books that are one to who looks at them:
+  /// [changes] says nothing until it ends, and then once.
+  Future<T> quietly<T>(Future<T> Function() run) async {
+    _quiet++;
+    try {
+      return await run();
+    } finally {
+      if (--_quiet == 0 && _asked) {
+        _asked = false;
+        _announce();
+      }
+    }
+  }
+
   void _announce() {
+    if (_quiet > 0) {
+      _asked = true;
+      return;
+    }
     // Before the Shelf asks there is nothing for it to look at again.
     if (_disposed || _wanting == null || _announcing != null) return;
     if (!_changes.hasListener) return;
