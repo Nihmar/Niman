@@ -185,8 +185,8 @@ void main() {
   testWidgets("today's entry opens in the pane whose launcher was asked", (
     tester,
   ) async {
-    // Wide enough for two panes that hold the strip over an entry.
-    await pumpShell(tester, size: const Size(1800, 900));
+    // Two panes beside the tree and the dock: the strip is narrow.
+    await pumpShell(tester, size: const Size(1280, 900));
     // Split right: beta goes to the second pane, which gets a new tab.
     await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
     await tester.sendKeyEvent(LogicalKeyboardKey.backslash);
