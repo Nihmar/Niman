@@ -151,7 +151,6 @@ abstract final class SettingsKeys {
   static const ocrAlso = Key('ocr-also-setting');
 
   // Dictionaries.
-  static const dictionaries = Key('dictionaries-setting');
   static const dictionaryDownload = Key('dictionary-download-setting');
   static const dictionaryPdfLanguage = Key('dictionary-pdf-language-setting');
 

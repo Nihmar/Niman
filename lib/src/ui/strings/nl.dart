@@ -120,6 +120,63 @@ final class DutchStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 instelling gevonden' : '$count instellingen gevonden';
   @override
+  String get settingsSearchNothing =>
+      'Geen instelling heet zo. Probeer een korter woord, of open:';
+  @override
+  String get settingsSearchFeaturesHint => 'Alles wat je kunt inschakelen';
+  @override
+  String get settingsWordsThemes =>
+      'donker, licht, donker thema, nachtmodus, kleuren';
+  @override
+  String get settingsWordsTextSize =>
+      'grote tekst, kleine tekst, zoom, vergroten, grote letters';
+  @override
+  String get settingsWordsSpelling =>
+      'spelling, spellingcontrole, typefouten, fouten, rode onderstreping';
+  @override
+  String get settingsWordsSync =>
+      'back-up, reservekopie, cloud, wachtwoord, account, andere apparaten';
+  @override
+  String get settingsWordsShortcuts => 'toetsen, toetscombinaties, toetsenbord';
+  @override
+  String get settingsWordsFolders => 'pad, locatie, waar bestanden staan';
+  @override
+  String get settingsWordsClock => 'klok, uur';
+  @override
+  String get settingsWordsTray =>
+      'minimaliseren, achtergrond, pictogram, sluitknop';
+  @override
+  String get settingsWordsFeatures =>
+      'voorinstelling, inschakelen, uitschakelen, verbergen, vereenvoudigen';
+  @override
+  String get settingsWordsAbout =>
+      'over, versie, informatie, hulp, probleem melden';
+  @override
+  String get settingsWordsProperties => 'metadata, kop, velden';
+  @override
+  String get settingsWordsOcr => 'scannen, foto, tekst uit afbeeldingen';
+  @override
+  String get settingsWordsTranscription =>
+      'stem, dicteren, spraak naar tekst, opname';
+  @override
+  String get settingsWordsTrash =>
+      'herstellen, terughalen, verwijderde notities, oude versies';
+  @override
+  String get settingsWordsReminders =>
+      'meldingen, waarschuwingen, alarm, wekker';
+  @override
+  String get settingsWordsNavigation =>
+      'onderste balk, tabbladen, menu, startpagina';
+  @override
+  String get settingsWordsStudy =>
+      'flashcards, gespreide herhaling, stapels, herhalen';
+  @override
+  String get settingsWordsIndex =>
+      'repareren, ontbrekende notities, zoeken vindt niets';
+  @override
+  String get settingsWordsDictionaries =>
+      'betekenis, definitie, opzoeken, woordenschat';
+  @override
   String get settingsToggleOn => 'Aan';
   @override
   String get settingsToggleOff => 'Uit';

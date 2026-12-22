@@ -120,6 +120,62 @@ final class LatvianStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 iestatījums atrasts' : '$count iestatījumi atrasti';
   @override
+  String get settingsSearchNothing =>
+      'Neviens iestatījums tā nesaucas. Mēģiniet īsāku vārdu vai atveriet:';
+  @override
+  String get settingsSearchFeaturesHint => 'Viss, ko var ieslēgt';
+  @override
+  String get settingsWordsThemes =>
+      'tumšs, gaišs, tumšais režīms, nakts, krāsas';
+  @override
+  String get settingsWordsTextSize =>
+      'liels teksts, mazs teksts, tālummaiņa, palielināt, lielāki burti';
+  @override
+  String get settingsWordsSpelling =>
+      'pareizrakstība, drukas kļūdas, kļūdas, sarkans pasvītrojums';
+  @override
+  String get settingsWordsSync =>
+      'dublējums, rezerves kopija, mākonis, parole, konts, citas ierīces';
+  @override
+  String get settingsWordsShortcuts => 'taustiņi, taustiņu kombinācijas';
+  @override
+  String get settingsWordsFolders =>
+      'ceļš, atrašanās vieta, kur glabājas faili';
+  @override
+  String get settingsWordsClock => 'pulkstenis, stunda';
+  @override
+  String get settingsWordsTray => 'minimizēt, fons, ikona, aizvēršanas poga';
+  @override
+  String get settingsWordsFeatures =>
+      'sagatave, ieslēgt, izslēgt, paslēpt, vienkāršot';
+  @override
+  String get settingsWordsAbout =>
+      'par, versija, informācija, palīdzība, ziņot par problēmu';
+  @override
+  String get settingsWordsProperties => 'metadati, galvene, lauki';
+  @override
+  String get settingsWordsOcr => 'skenēt, fotoattēls, teksts no attēliem';
+  @override
+  String get settingsWordsTranscription =>
+      'balss, diktēšana, runa uz tekstu, ieraksts';
+  @override
+  String get settingsWordsTrash =>
+      'atgūt, atjaunot, dzēstās piezīmes, vecās versijas';
+  @override
+  String get settingsWordsReminders => 'paziņojumi, brīdinājumi, modinātājs';
+  @override
+  String get settingsWordsNavigation =>
+      'apakšējā josla, cilnes, izvēlne, sākuma lapa';
+  @override
+  String get settingsWordsStudy =>
+      'mācību kartītes, atkārtošana ar intervāliem, komplekti, atkārtošana';
+  @override
+  String get settingsWordsIndex =>
+      'labot, trūkstošas piezīmes, meklēšana neatrod';
+  @override
+  String get settingsWordsDictionaries =>
+      'nozīme, definīcija, meklēt vārdu, vārdu krājums';
+  @override
   String get settingsToggleOn => 'Ieslēgts';
   @override
   String get settingsToggleOff => 'Izslēgts';

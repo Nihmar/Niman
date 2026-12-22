@@ -77,6 +77,7 @@ List<SettingsSearchRow> editorSearchRows(
     ),
     SettingsSearchRow(
       title: AppStrings.frontmatterPanelTitle,
+      keywords: 'frontmatter, YAML, ${AppStrings.settingsWordsProperties}',
       areaId: SettingsAreaId.editor,
       rowKey: SettingsKeys.frontmatterPanel,
       value: () async => scope.onOff(on: await settings.frontmatterPanel),
@@ -131,6 +132,7 @@ List<SettingsSearchRow> editorSearchRows(
     ),
     SettingsSearchRow(
       title: AppStrings.noteTextScaleTitle,
+      keywords: AppStrings.settingsWordsTextSize,
       rowKey: SettingsKeys.noteTextScale,
       value: () async =>
           AppStrings.textScaleValue(await settings.noteTextScale),
@@ -138,6 +140,12 @@ List<SettingsSearchRow> editorSearchRows(
     ),
     SettingsSearchRow(
       title: AppStrings.sourceFontTitle,
+      keywords: [
+        'font',
+        AppStrings.sourceFontMonospace,
+        AppStrings.sourceFontSansSerif,
+        AppStrings.sourceFontSerif,
+      ].join(', '),
       rowKey: SettingsKeys.sourceFont,
       value: () async => switch (await settings.sourceFont) {
         SourceFont.monospace => AppStrings.sourceFontMonospace,
@@ -161,6 +169,7 @@ List<SettingsSearchRow> editorSearchRows(
     ),
     SettingsSearchRow(
       title: AppStrings.lintRulesTitle,
+      keywords: 'lint',
       rowKey: SettingsKeys.lintRules,
       value: () async {
         final off = await settings.lintRulesOff;
@@ -174,12 +183,14 @@ List<SettingsSearchRow> editorSearchRows(
     if (spellCheck case final spell? when spell.offered) ...[
       SettingsSearchRow(
         title: AppStrings.settingsSpellCheckTitle,
+        keywords: AppStrings.settingsWordsSpelling,
         areaId: SettingsAreaId.editor,
         rowKey: SettingsKeys.spellCheck,
         value: () async => scope.onOff(on: spell.enabled),
       ),
       SettingsSearchRow(
         title: AppStrings.spellCheckDictionaryTitle,
+        keywords: AppStrings.settingsWordsSpelling,
         areaId: SettingsAreaId.editor,
         rowKey: SettingsKeys.spellDictionary,
         value: () async {

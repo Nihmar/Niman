@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:niman/src/core/theme.dart';
+import 'package:niman/src/core/week_start.dart';
 import 'package:niman/src/ui/comic_labels.dart';
 import 'package:niman/src/ui/epub_look_sheet.dart';
 import 'package:niman/src/ui/settings_areas.dart';
@@ -18,6 +19,7 @@ List<SettingsSearchRow> appearanceSearchRows(SettingsSearchScope scope) {
   return [
     SettingsSearchRow(
       title: AppStrings.languageTitle,
+      keywords: 'language',
       rowKey: SettingsKeys.language,
       value: () async =>
           AppStrings.languageName(await controller.appSettings.language),
@@ -25,6 +27,7 @@ List<SettingsSearchRow> appearanceSearchRows(SettingsSearchScope scope) {
     ),
     SettingsSearchRow(
       title: AppStrings.weekStartTitle,
+      keywords: WeekStart.values.map(AppStrings.weekStartName).join(', '),
       rowKey: SettingsKeys.weekStart,
       value: () async =>
           AppStrings.weekStartName(await controller.librarySettings.weekStart),
@@ -32,6 +35,10 @@ List<SettingsSearchRow> appearanceSearchRows(SettingsSearchScope scope) {
     ),
     SettingsSearchRow(
       title: AppStrings.themeBrightnessTitle,
+      keywords: [
+        AppStrings.themeBrightnessDay,
+        AppStrings.themeBrightnessNight,
+      ].join(', '),
       rowKey: SettingsKeys.brightness,
       value: () async => switch (await controller.appSettings.themeBrightness) {
         AppBrightness.system => AppStrings.themeBrightnessSystem,
@@ -42,12 +49,14 @@ List<SettingsSearchRow> appearanceSearchRows(SettingsSearchScope scope) {
     ),
     SettingsSearchRow(
       title: AppStrings.themeTitle,
+      keywords: '${AppStrings.themeNewTitle}, ${AppStrings.themeImport}',
       rowKey: SettingsKeys.theme,
       value: () async => themeLabel(await controller.appSettings.theme),
       areaId: SettingsAreaId.themes,
     ),
     SettingsSearchRow(
       title: AppStrings.uiTextScaleTitle,
+      keywords: AppStrings.settingsWordsTextSize,
       rowKey: SettingsKeys.uiTextScale,
       value: () async => AppStrings.textScaleValue(
         await controller.librarySettings.uiTextScale,
@@ -56,6 +65,9 @@ List<SettingsSearchRow> appearanceSearchRows(SettingsSearchScope scope) {
     ),
     SettingsSearchRow(
       title: AppStrings.epubLookTitle,
+      keywords:
+          'font, ${AppStrings.settingsWordsThemes}, '
+          '${AppStrings.settingsWordsTextSize}',
       rowKey: SettingsKeys.epubLook,
       value: () async =>
           epubLookSummary(await controller.librarySettings.epubLook),
@@ -63,6 +75,7 @@ List<SettingsSearchRow> appearanceSearchRows(SettingsSearchScope scope) {
     ),
     SettingsSearchRow(
       title: AppStrings.epubStatusClockTitle,
+      keywords: AppStrings.settingsWordsClock,
       rowKey: SettingsKeys.epubStatusClock,
       value: () async => scope.onOff(
         on: (await controller.librarySettings.epubLook).showClock,
@@ -79,6 +92,7 @@ List<SettingsSearchRow> appearanceSearchRows(SettingsSearchScope scope) {
     ),
     SettingsSearchRow(
       title: AppStrings.comicLookTitle,
+      keywords: 'CBZ, CBR',
       rowKey: SettingsKeys.comicLook,
       value: () async =>
           comicLookSummary(await controller.librarySettings.comicLook),
@@ -97,6 +111,7 @@ List<SettingsSearchRow> appearanceSearchRows(SettingsSearchScope scope) {
     if (Platform.isLinux || Platform.isWindows)
       SettingsSearchRow(
         title: AppStrings.closeToTrayTitle,
+        keywords: 'tray, ${AppStrings.settingsWordsTray}',
         rowKey: SettingsKeys.closeToTray,
         value: () async =>
             scope.onOff(on: await controller.appSettings.closeToTray),

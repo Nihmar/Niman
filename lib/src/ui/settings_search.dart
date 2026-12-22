@@ -5,6 +5,7 @@ import 'package:niman/src/transcription/transcription_models.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/settings_convert.dart';
 import 'package:niman/src/ui/settings_search_appearance.dart';
+import 'package:niman/src/ui/settings_search_areas.dart';
 import 'package:niman/src/ui/settings_search_diagnostics.dart';
 import 'package:niman/src/ui/settings_search_dictionaries.dart';
 import 'package:niman/src/ui/settings_search_editor.dart';
@@ -20,8 +21,8 @@ import 'package:niman/src/ui/settings_search_shortcuts.dart';
 export 'package:niman/src/ui/settings_search_entry.dart';
 export 'package:niman/src/ui/settings_search_match.dart';
 
-/// Everything the settings search can find (issue #104): the rows of
-/// [areas] and of the settings home.
+/// Everything the settings search can find (issue #104): the [areas], their
+/// rows and those of the settings home.
 ///
 /// [areas] are the ones the settings list here and now ([settingsAreas]): a
 /// row whose area is not among them — its feature is off (#1109), its engine
@@ -57,6 +58,12 @@ List<SettingsSearchEntry> settingsSearchEntries({
   final titles = {for (final row in rows) row.title};
   final byId = {for (final area in areas) area.id: area};
   return [
+    for (final area in areas)
+      SettingsSearchEntry.ofArea(
+        area,
+        keywords: areaSearchWords(area.id),
+        libraryName: libraryName,
+      ),
     for (final row in [
       ...rows,
       ...shortcutSearchRows(titles: titles, keyboardAttached: keyboardAttached),

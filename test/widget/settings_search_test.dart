@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/dictionary/dictionary_providers.dart';
@@ -16,6 +17,8 @@ import 'package:niman/src/spellcheck/spell_checker.dart';
 import 'package:niman/src/sync/sync_service.dart';
 import 'package:niman/src/transcription/transcription_models.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
+import 'package:niman/src/ui/comic_labels.dart';
+import 'package:niman/src/ui/features/settings_features.dart';
 import 'package:niman/src/ui/keyboard_shortcuts.dart';
 import 'package:niman/src/ui/settings.dart';
 import 'package:niman/src/ui/settings_area.dart';
@@ -24,6 +27,7 @@ import 'package:niman/src/ui/settings_commands.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/settings_search.dart';
+import 'package:niman/src/ui/settings_themes.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path/path.dart' as p;
@@ -223,7 +227,8 @@ void main() {
     final pages = {for (final area in areas(keyboard: false)) area.id: area};
     // The last row of each page: the ones above it are nearer.
     final last = {
-      for (final entry in entries(keyboard: false)) entry.areaId: entry,
+      for (final entry in entries(keyboard: false))
+        if (!entry.isArea) entry.areaId: entry,
     };
     final missing = <String>[];
     for (final entry in last.values) {
@@ -355,7 +360,197 @@ void main() {
         });
       }
     }
-    // end of a result
+
+    testWidgets('says where it is and what it is set to', (tester) async {
+      await search(tester, AppStrings.comicLookTitle);
+      expect(
+        find.descendant(
+          of: result(SettingsKeys.comicLook),
+          matching: find.text(
+            '${AppStrings.settingsSectionAppearance} · '
+            '${comicLookSummary(await controller.comicLook)}',
+            findRichText: true,
+          ),
+        ),
+        findsOne,
+      );
+    });
+
+    testWidgets('found by another word says which', (tester) async {
+      await search(tester, 'nextcloud');
+      expect(
+        find.descendant(
+          of: result(const Key('settings-area-sync')),
+          matching: find.textContaining('· Nextcloud', findRichText: true),
+        ),
+        findsOne,
+      );
+    });
+  });
+
+  testWidgets('an area is found by its name, and opens its page', (
+    tester,
+  ) async {
+    await search(tester, AppStrings.settingsSectionThemes);
+    final area = result(const Key('settings-area-themes'));
+    expect(
+      tester.getTopLeft(area).dy,
+      lessThan(tester.getTopLeft(result(SettingsKeys.brightness)).dy),
+      reason: 'the area comes before its rows',
+    );
+    await tester.tap(area);
+    await tester.pumpAndSettle();
+    expect(find.byType(SettingsThemesScreen), findsOne);
+  });
+
+  test('the shortcuts without a keyboard are found, and say why they do not '
+      'open', () {
+    final found = matchSettings(
+      entries(keyboard: false),
+      AppStrings.keyboardShortcutsTitle,
+    );
+    expect(found.first.areaId, SettingsAreaId.shortcuts);
+    expect(found.first.disabledNote, AppStrings.settingsAreaKeyboardDisabled);
+  });
+
+  testWidgets('nothing found says so and offers two ways on', (tester) async {
+    await search(tester, 'nextclod');
+    expect(find.text(AppStrings.settingsSearchNothing), findsOne);
+    expect(find.text(AppStrings.settingsSearchResults(0)), findsNothing);
+    expect(result(const Key('settings-area-diagnostics')), findsOne);
+    await tester.tap(result(const Key('settings-area-features')));
+    await tester.pumpAndSettle();
+    expect(find.byType(SettingsFeaturesScreen), findsOne);
+  });
+
+  group('what people type finds the right place', () {
+    /// The place a word should lead to: an area, or a row of one.
+    void finds(Map<String, Object> places, {required AppLanguage language}) {
+      AppLanguages.choice = language;
+      addTearDown(AppLanguages.reset);
+      final all = entries();
+      for (final MapEntry(key: query, value: place) in places.entries) {
+        // Among the first five, which is as many as the palette lists.
+        final found = matchSettings(all, query).take(5);
+        expect(
+          [
+            for (final entry in found)
+              if (entry.isArea) entry.areaId else entry.rowKey,
+          ],
+          contains(place),
+          reason:
+              '"$query" in ${language.name}: '
+              '${[for (final entry in found) entry.title]}',
+        );
+      }
+    }
+
+    // There is no tray to close into on a Mac.
+    final tray = Platform.isMacOS
+        ? const <String, Object>{}
+        : {'tray': SettingsKeys.closeToTray};
+    final same = <String, Object>{
+      ...tray,
+      'font': SettingsKeys.sourceFont,
+      'zoom': SettingsKeys.uiTextScale,
+      'webdav': SettingsAreaId.sync,
+      'nextcloud': SettingsAreaId.sync,
+      'server': SettingsAreaId.sync,
+      'backup': SettingsAreaId.sync,
+      'password': SettingsAreaId.sync,
+      'whisper': SettingsAreaId.transcription,
+      'ocr': SettingsAreaId.textRecognition,
+      'tesseract': SettingsAreaId.textRecognition,
+      'preset': SettingsAreaId.features,
+      'frontmatter': SettingsKeys.frontmatterPanel,
+      'yaml': SettingsKeys.frontmatterPanel,
+      'opds': SettingsAreaId.catalogs,
+      'ics': SettingsKeys.icsImport,
+      'log': SettingsKeys.debugLogs,
+    };
+
+    test('in Italian', () {
+      finds({
+        ...same,
+        'scuro': SettingsAreaId.themes,
+        'tema scuro': SettingsAreaId.themes,
+        'notte': SettingsAreaId.themes,
+        'colori': SettingsAreaId.themes,
+        'testo grande': SettingsKeys.uiTextScale,
+        'ortografia': SettingsKeys.spellCheck,
+        'correttore': SettingsKeys.spellCheck,
+        'tastiera': SettingsAreaId.shortcuts,
+        'scorciatoie': SettingsAreaId.shortcuts,
+        'percorso': SettingsAreaId.folders,
+        'lunedì': SettingsKeys.weekStart,
+        'lunedi': SettingsKeys.weekStart,
+        'LUNEDÌ': SettingsKeys.weekStart,
+        'orologio': SettingsKeys.epubStatusClock,
+        'solo note': SettingsAreaId.features,
+        'versione': SettingsKeys.appVersion,
+        'informazioni': SettingsAreaId.diagnostics,
+        'proprietà': SettingsKeys.frontmatterPanel,
+        'proprieta': SettingsKeys.frontmatterPanel,
+        'elimina definitivamente': SettingsKeys.openTrash,
+      }, language: AppLanguage.italian);
+    });
+
+    test('in English', () {
+      finds({
+        ...same,
+        'dark': SettingsAreaId.themes,
+        'dark theme': SettingsAreaId.themes,
+        'night': SettingsAreaId.themes,
+        'colors': SettingsAreaId.themes,
+        'large text': SettingsKeys.uiTextScale,
+        'spelling': SettingsKeys.spellCheck,
+        'spell check': SettingsKeys.spellCheck,
+        'keyboard': SettingsAreaId.shortcuts,
+        'shortcuts': SettingsAreaId.shortcuts,
+        'path': SettingsAreaId.folders,
+        'monday': SettingsKeys.weekStart,
+        'clock': SettingsKeys.epubStatusClock,
+        'notes only': SettingsAreaId.features,
+        'version': SettingsKeys.appVersion,
+        'about': SettingsAreaId.diagnostics,
+        'properties': SettingsKeys.frontmatterPanel,
+        'delete permanently': SettingsKeys.openTrash,
+      }, language: AppLanguage.english);
+    });
+
+    // A list that is empty, or that a stray mark runs together, would fail
+    // in silence in a language nobody here reads.
+    test('and so does every phrase listed for a place, in every language', () {
+      addTearDown(AppLanguages.reset);
+      for (final language in AppLanguages.supported) {
+        AppLanguages.choice = language;
+        final all = entries();
+        for (final entry in all) {
+          for (final phrase in entry.keywords.split(',')) {
+            if (phrase.trim().isEmpty) continue;
+            expect(
+              matchSettings(all, phrase),
+              contains(entry),
+              reason: '"$phrase" in ${language.name}',
+            );
+          }
+        }
+      }
+    });
+
+    test('"log" is not found inside "cronologia"', () {
+      AppLanguages.choice = AppLanguage.italian;
+      addTearDown(AppLanguages.reset);
+      expect(
+        matchSettings(entries(), 'log').map((entry) => entry.areaId),
+        isNot(
+          anyOf(
+            contains(SettingsAreaId.trashHistory),
+            contains(SettingsAreaId.catalogs),
+          ),
+        ),
+      );
+    });
   });
 }
 

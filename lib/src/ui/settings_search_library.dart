@@ -170,6 +170,7 @@ List<SettingsSearchRow> librarySearchRows(SettingsSearchScope scope) {
     ),
     SettingsSearchRow(
       title: AppStrings.searchBooksTitle,
+      keywords: 'PDF, EPUB',
       rowKey: SettingsKeys.searchBooks,
       value: () async => scope.onOff(
         on: controller.librarySettings.searchBooks.value == BooksSwitch.on,
@@ -232,7 +233,9 @@ List<SettingsSearchRow> librarySearchRows(SettingsSearchScope scope) {
       title: AppStrings.trashTitle,
       areaId: SettingsAreaId.trashHistory,
       rowKey: SettingsKeys.openTrash,
-      keywords: AppStrings.trashDeletePermanently,
+      keywords:
+          '${AppStrings.trashDeletePermanently}, '
+          '${AppStrings.trashEmptyAction}',
     ),
   ];
 }

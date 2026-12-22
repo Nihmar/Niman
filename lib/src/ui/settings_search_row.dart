@@ -38,7 +38,8 @@ final class SettingsSearchRow {
   /// Reads the row's current value for the result line; null shows none.
   final Future<String?> Function()? value;
 
-  /// Words that find the row without being its title: what the entry it
-  /// replaced was called (#1548), so that searching for them still finds it.
+  /// What finds the row without being its title, in phrases separated by
+  /// commas: the words people use for it, and what the entry it replaced was
+  /// called (#1548). A result found through one shows it.
   final String keywords;
 }

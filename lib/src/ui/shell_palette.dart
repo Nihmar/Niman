@@ -284,21 +284,25 @@ final class ShellPalette {
     // What the palette already lists as a command: the rows of the keyboard
     // and Commands pages, one per command, and the maintenance actions that
     // are commands too. A second line saying the same name would be noise.
+    // Nor an area that does not open here (the shortcuts without a keyboard).
     final commands = {
       for (final command in shellCommands.handlers().keys)
         appCommandLabel(command),
     };
-    bool listed(SettingsSearchEntry entry) => switch (entry.areaId) {
-      SettingsAreaId.shortcuts || SettingsAreaId.commands => true,
-      null => commands.contains(entry.title),
-      _ => false,
+    bool offered(SettingsSearchEntry entry) => switch (entry.areaId) {
+      _ when entry.isArea => entry.disabledNote == null,
+      SettingsAreaId.shortcuts || SettingsAreaId.commands => false,
+      null => !commands.contains(entry.title),
+      _ => true,
     };
     return [
       for (final entry in entries)
-        if (!listed(entry))
+        if (offered(entry))
           PaletteSetting(
             title: entry.title,
             area: entry.place,
+            areaTitle: entry.areaTitle,
+            isArea: entry.isArea,
             target: entry.target,
             keywords: entry.keywords,
           ),

@@ -126,6 +126,62 @@ final class SlovenianStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 najdena nastavitev' : '$count najdenih nastavitev';
   @override
+  String get settingsSearchNothing =>
+      'Nobena nastavitev nima tega imena. Poskusite s krajšo besedo ali '
+      'odprite:';
+  @override
+  String get settingsSearchFeaturesHint => 'Vse, kar lahko vklopite';
+  @override
+  String get settingsWordsThemes =>
+      'temno, svetlo, temna tema, nočni način, barve';
+  @override
+  String get settingsWordsTextSize =>
+      'veliko besedilo, majhno besedilo, povečava, zoom, večje črke';
+  @override
+  String get settingsWordsSpelling =>
+      'pravopis, črkovalnik, tipkarske napake, napake, rdeča podčrtava';
+  @override
+  String get settingsWordsSync =>
+      'varnostna kopija, oblak, geslo, račun, druge naprave';
+  @override
+  String get settingsWordsShortcuts => 'tipke, kombinacije tipk, tipkovnica';
+  @override
+  String get settingsWordsFolders => 'pot, mesto, kam se shranijo datoteke';
+  @override
+  String get settingsWordsClock => 'čas, koliko je ura';
+  @override
+  String get settingsWordsTray => 'pomanjšaj, ozadje, ikona, gumb za zapiranje';
+  @override
+  String get settingsWordsFeatures =>
+      'prednastavitev, vklopi, izklopi, skrij, poenostavi';
+  @override
+  String get settingsWordsAbout =>
+      'o programu, različica, informacije, pomoč, prijavi težavo';
+  @override
+  String get settingsWordsProperties => 'metapodatki, glava, polja';
+  @override
+  String get settingsWordsOcr => 'skeniranje, fotografija, besedilo s slik';
+  @override
+  String get settingsWordsTranscription =>
+      'glas, narekovanje, govor v besedilo, posnetek';
+  @override
+  String get settingsWordsTrash =>
+      'obnovi, povrni, izbrisani zapiski, stare različice';
+  @override
+  String get settingsWordsReminders => 'obvestila, opozorila, alarm, budilka';
+  @override
+  String get settingsWordsNavigation =>
+      'spodnja vrstica, zavihki, meni, začetna stran';
+  @override
+  String get settingsWordsStudy =>
+      'kartice, ponavljanje z razmiki, kompleti, ponavljanje';
+  @override
+  String get settingsWordsIndex =>
+      'popravi, manjkajoči zapiski, iskanje ne najde';
+  @override
+  String get settingsWordsDictionaries =>
+      'pomen, definicija, poišči besedo, besedišče';
+  @override
   String get settingsToggleOn => 'Vklopljeno';
   @override
   String get settingsToggleOff => 'Izklopljeno';

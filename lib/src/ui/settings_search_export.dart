@@ -30,6 +30,7 @@ List<SettingsSearchRow> exportSearchRows(
     ],
     SettingsSearchRow(
       title: AppStrings.pdfPaperTitle,
+      keywords: 'PDF',
       rowKey: SettingsKeys.pdfPaper,
       value: () async =>
           AppStrings.paperSizeName(await controller.appSettings.pdfPaper),
@@ -41,6 +42,6 @@ List<SettingsSearchRow> exportSearchRows(
 /// What the rows were called when they were exports, in the words of the
 /// language, and the formats they made: the search still finds them (#1548).
 String get _exportWords =>
-    '${AppStrings.exportNoteTitle} ${AppStrings.exportLibraryTitle} '
-    '${AppStrings.exportFormatMarkdown} ${AppStrings.exportFormatEpub} '
-    '${AppStrings.exportFormatPdf} ${AppStrings.exportFormatHtml} export';
+    '${AppStrings.exportNoteTitle}, ${AppStrings.exportLibraryTitle}, '
+    '${AppStrings.exportFormatMarkdown}, ${AppStrings.exportFormatEpub}, '
+    '${AppStrings.exportFormatPdf}, ${AppStrings.exportFormatHtml}, export';

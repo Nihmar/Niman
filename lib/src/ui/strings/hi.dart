@@ -113,6 +113,55 @@ final class HindiStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 सेटिंग मिली' : '$count सेटिंग मिलीं';
   @override
+  String get settingsSearchNothing =>
+      'इस नाम की कोई सेटिंग नहीं है। छोटा शब्द आज़माएँ, या खोलें:';
+  @override
+  String get settingsSearchFeaturesHint => 'वह सब जो चालू किया जा सकता है';
+  @override
+  String get settingsWordsThemes => 'डार्क, लाइट, गहरा, रात, रंग, डार्क मोड';
+  @override
+  String get settingsWordsTextSize =>
+      'बड़ा टेक्स्ट, छोटा टेक्स्ट, ज़ूम, बड़े अक्षर';
+  @override
+  String get settingsWordsSpelling => 'वर्तनी, स्पेलिंग, गलतियाँ, लाल रेखा';
+  @override
+  String get settingsWordsSync => 'बैकअप, क्लाउड, पासवर्ड, खाता, दूसरे डिवाइस';
+  @override
+  String get settingsWordsShortcuts => 'कुंजियाँ, कुंजी संयोजन, हॉटकी';
+  @override
+  String get settingsWordsFolders => 'पथ, स्थान, फ़ाइलें कहाँ सहेजें';
+  @override
+  String get settingsWordsClock => 'घड़ी, समय';
+  @override
+  String get settingsWordsTray => 'छोटा करें, बैकग्राउंड, आइकन, बंद करें बटन';
+  @override
+  String get settingsWordsFeatures =>
+      'प्रीसेट, चालू करें, बंद करें, छिपाएँ, सरल';
+  @override
+  String get settingsWordsAbout =>
+      'परिचय, संस्करण, वर्शन, जानकारी, मदद, समस्या बताएँ';
+  @override
+  String get settingsWordsProperties => 'मेटाडेटा, हेडर, फ़ील्ड';
+  @override
+  String get settingsWordsOcr => 'स्कैन, फ़ोटो, तस्वीर का टेक्स्ट';
+  @override
+  String get settingsWordsTranscription =>
+      'आवाज़, डिक्टेशन, बोली से टेक्स्ट, रिकॉर्डिंग';
+  @override
+  String get settingsWordsTrash =>
+      'वापस लाएँ, पुनर्स्थापित, हटाए गए नोट, पुराने संस्करण';
+  @override
+  String get settingsWordsReminders => 'सूचनाएँ, अलर्ट, अलार्म';
+  @override
+  String get settingsWordsNavigation =>
+      'नीचे की पट्टी, टैब, मेन्यू, शुरुआती पेज';
+  @override
+  String get settingsWordsStudy => 'फ़्लैशकार्ड, अंतराल दोहराव, डेक, दोहराना';
+  @override
+  String get settingsWordsIndex => 'मरम्मत, गायब नोट, खोज में नहीं मिलता';
+  @override
+  String get settingsWordsDictionaries => 'अर्थ, परिभाषा, शब्द खोजें, शब्दावली';
+  @override
   String get settingsToggleOn => 'चालू';
   @override
   String get settingsToggleOff => 'बंद';

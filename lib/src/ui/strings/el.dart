@@ -123,6 +123,67 @@ final class GreekStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 ρύθμιση βρέθηκε' : '$count ρυθμίσεις βρέθηκαν';
   @override
+  String get settingsSearchNothing =>
+      'Καμία ρύθμιση δεν έχει αυτό το όνομα. Δοκιμάστε μια πιο σύντομη λέξη ή '
+      'ανοίξτε:';
+  @override
+  String get settingsSearchFeaturesHint => 'Όλα όσα μπορείτε να ενεργοποιήσετε';
+  @override
+  String get settingsWordsThemes =>
+      'σκοτεινό, ανοιχτόχρωμο, σκούρο θέμα, νυχτερινή λειτουργία, νύχτα, '
+      'χρώματα';
+  @override
+  String get settingsWordsTextSize =>
+      'μεγάλο κείμενο, μικρό κείμενο, ζουμ, μεγέθυνση, μεγάλα γράμματα';
+  @override
+  String get settingsWordsSpelling =>
+      'ορθογραφία, ορθογραφικός έλεγχος, λάθη, κόκκινη υπογράμμιση';
+  @override
+  String get settingsWordsSync =>
+      'αντίγραφο ασφαλείας, σύννεφο, κωδικός, λογαριασμός, άλλες συσκευές';
+  @override
+  String get settingsWordsShortcuts =>
+      'πλήκτρα, συνδυασμοί πλήκτρων, πληκτρολόγιο';
+  @override
+  String get settingsWordsFolders =>
+      'διαδρομή, τοποθεσία, πού αποθηκεύονται τα αρχεία';
+  @override
+  String get settingsWordsClock => 'ρολόι, ώρα';
+  @override
+  String get settingsWordsTray =>
+      'ελαχιστοποίηση, παρασκήνιο, εικονίδιο, κουμπί κλεισίματος';
+  @override
+  String get settingsWordsFeatures =>
+      'έτοιμη ρύθμιση, ενεργοποίηση, απενεργοποίηση, απόκρυψη, απλοποίηση';
+  @override
+  String get settingsWordsAbout =>
+      'σχετικά, έκδοση, πληροφορίες, βοήθεια, αναφορά προβλήματος';
+  @override
+  String get settingsWordsProperties => 'μεταδεδομένα, κεφαλίδα, πεδία';
+  @override
+  String get settingsWordsOcr => 'σάρωση, φωτογραφία, κείμενο από εικόνες';
+  @override
+  String get settingsWordsTranscription =>
+      'φωνή, υπαγόρευση, ομιλία σε κείμενο, ηχογράφηση';
+  @override
+  String get settingsWordsTrash =>
+      'ανάκτηση, επαναφορά, διαγραμμένες σημειώσεις, παλιές εκδόσεις';
+  @override
+  String get settingsWordsReminders =>
+      'ειδοποιήσεις, προειδοποιήσεις, ξυπνητήρι';
+  @override
+  String get settingsWordsNavigation =>
+      'κάτω γραμμή, καρτέλες, μενού, αρχική σελίδα';
+  @override
+  String get settingsWordsStudy =>
+      'κάρτες μνήμης, επανάληψη με διαστήματα, τράπουλες, επανάληψη';
+  @override
+  String get settingsWordsIndex =>
+      'επισκευή, σημειώσεις που λείπουν, η αναζήτηση δεν βρίσκει';
+  @override
+  String get settingsWordsDictionaries =>
+      'σημασία, ορισμός, αναζήτηση λέξης, λεξιλόγιο';
+  @override
   String get settingsToggleOn => 'Ενεργό';
   @override
   String get settingsToggleOff => 'Ανενεργό';

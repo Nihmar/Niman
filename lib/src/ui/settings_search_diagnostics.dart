@@ -32,6 +32,7 @@ List<SettingsSearchRow> diagnosticsSearchRows(SettingsSearchScope scope) {
       ),
     SettingsSearchRow(
       title: AppStrings.debugLogsTitle,
+      keywords: 'log',
       rowKey: SettingsKeys.debugLogs,
       value: () async =>
           scope.onOff(on: await controller.appSettings.debugLogsEnabled),
@@ -39,6 +40,7 @@ List<SettingsSearchRow> diagnosticsSearchRows(SettingsSearchScope scope) {
     ),
     SettingsSearchRow(
       title: AppStrings.exportLogTitle,
+      keywords: 'log',
       rowKey: SettingsKeys.exportLog,
       areaId: SettingsAreaId.diagnostics,
     ),

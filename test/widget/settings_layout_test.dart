@@ -574,18 +574,15 @@ void main() {
     ) async {
       await search(tester, 'trash');
       expect(tester.takeException(), isNull);
-      final keys = tester
-          .widgetList<ListTile>(find.byType(ListTile))
-          .map((tile) => tile.key)
-          .whereType<Key>()
-          .toList();
+      final keys = [
+        for (final widget in tester.allWidgets)
+          if (widget.key case ValueKey<String>(:final value)
+              when value.startsWith('settings-search-') &&
+                  !_searchChrome.contains(value))
+            value,
+      ];
       expect(keys, isNotEmpty);
       expect(keys.toSet().length, keys.length, reason: '$keys');
-    });
-
-    testWidgets('nothing matching reads as zero', (tester) async {
-      await search(tester, 'zzz-no-such-setting');
-      expect(find.text(AppStrings.settingsSearchResults(0)), findsOne);
     });
 
     // The index and the screens name each row through `SettingsKeys`, so
@@ -614,6 +611,7 @@ void main() {
       expect(entries, isNotEmpty);
 
       for (final entry in entries) {
+        if (entry.isArea) continue;
         final area = areas.where((a) => a.id == entry.areaId).firstOrNull;
         if (area == null) {
           // Maintenance actions sit on the home itself.
@@ -631,3 +629,10 @@ void main() {
     });
   });
 }
+
+/// The keys of the search that are not results.
+const _searchChrome = {
+  'settings-search-field',
+  'settings-search-clear',
+  'settings-search-count',
+};

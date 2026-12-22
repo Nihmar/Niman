@@ -11,6 +11,7 @@ import 'package:niman/src/ui/palette/palette_match.dart';
 import 'package:niman/src/ui/palette/palette_off_command.dart';
 import 'package:niman/src/ui/palette/palette_setting.dart';
 import 'package:niman/src/ui/palette/pinned_commands.dart';
+import 'package:niman/src/ui/settings_search_match.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// What the words typed find among the commands that can run, the settings
@@ -84,15 +85,11 @@ final class PaletteRanking {
     return ranked.take(12).toList();
   }
 
-  /// The settings rows [query] finds; nothing with nothing typed.
+  /// The settings [query] finds, as the settings search ranks them; nothing
+  /// with nothing typed.
   List<PaletteSetting> rankSettings(String query) {
     if (query.trim().isEmpty) return const [];
-    return paletteRank(
-      _allSettings ??= settings(),
-      query,
-      name: (s) => '${s.area} ${s.title} ${s.keywords}',
-      id: (s) => s.title,
-    ).take(5).toList();
+    return matchSettings(_allSettings ??= settings(), query).take(5).toList();
   }
 
   /// The Home's actions [query] finds; nothing with nothing typed.

@@ -123,6 +123,63 @@ final class MacedonianStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 пронајдена поставка' : '$count пронајдени поставки';
   @override
+  String get settingsSearchNothing =>
+      'Ниедна поставка нема такво име. Пробајте со пократок збор или отворете:';
+  @override
+  String get settingsSearchFeaturesHint => 'Сѐ што може да се вклучи';
+  @override
+  String get settingsWordsThemes =>
+      'темно, светло, темна тема, ноќен режим, ноќ, бои';
+  @override
+  String get settingsWordsTextSize =>
+      'голем текст, мал текст, зум, зголемување, поголеми букви';
+  @override
+  String get settingsWordsSpelling =>
+      'правопис, печатни грешки, грешки, црвена линија';
+  @override
+  String get settingsWordsSync =>
+      'резервна копија, облак, лозинка, сметка, други уреди';
+  @override
+  String get settingsWordsShortcuts =>
+      'копчиња, комбинации од копчиња, тастатура';
+  @override
+  String get settingsWordsFolders =>
+      'патека, локација, каде се чуваат датотеките';
+  @override
+  String get settingsWordsClock => 'часовник, саат';
+  @override
+  String get settingsWordsTray => 'спушти, заднина, икона, копче за затворање';
+  @override
+  String get settingsWordsFeatures =>
+      'готов збир, вклучи, исклучи, скриј, поедностави';
+  @override
+  String get settingsWordsAbout =>
+      'за апликацијата, верзија, информации, помош, пријави проблем';
+  @override
+  String get settingsWordsProperties => 'метаподатоци, заглавие, полиња';
+  @override
+  String get settingsWordsOcr => 'скенирање, фотографија, текст од слики';
+  @override
+  String get settingsWordsTranscription =>
+      'глас, диктирање, говор во текст, снимка';
+  @override
+  String get settingsWordsTrash =>
+      'врати, избришани белешки, стари верзии, обнови';
+  @override
+  String get settingsWordsReminders => 'известувања, предупредувања, аларм';
+  @override
+  String get settingsWordsNavigation =>
+      'долна лента, јазичиња, мени, почетна страница';
+  @override
+  String get settingsWordsStudy =>
+      'картички, повторување со растојание, шпилови, повторување';
+  @override
+  String get settingsWordsIndex =>
+      'поправи, белешки што недостасуваат, пребарувањето не наоѓа';
+  @override
+  String get settingsWordsDictionaries =>
+      'значење, дефиниција, побарај збор, речник';
+  @override
   String get settingsToggleOn => 'Вклучено';
   @override
   String get settingsToggleOff => 'Исклучено';

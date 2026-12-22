@@ -15,10 +15,12 @@ List<SettingsSearchRow> maintenanceSearchRows({
     // the search and flashing the row in place.
     SettingsSearchRow.onHome(
       title: AppStrings.reindexTitle,
+      keywords: AppStrings.settingsWordsIndex,
       rowKey: SettingsKeys.reindex,
     ),
     SettingsSearchRow.onHome(
       title: AppStrings.rebuildIndexTitle,
+      keywords: AppStrings.settingsWordsIndex,
       rowKey: SettingsKeys.rebuildIndex,
     ),
     SettingsSearchRow.onHome(
@@ -27,10 +29,12 @@ List<SettingsSearchRow> maintenanceSearchRows({
     ),
     SettingsSearchRow.onHome(
       title: AppStrings.icsImportTitle,
+      keywords: 'ICS',
       rowKey: SettingsKeys.icsImport,
     ),
     SettingsSearchRow.onHome(
       title: AppStrings.icsExportTitle,
+      keywords: 'ICS',
       rowKey: SettingsKeys.icsExport,
     ),
     SettingsSearchRow.onHome(
@@ -41,15 +45,15 @@ List<SettingsSearchRow> maintenanceSearchRows({
       SettingsSearchRow.onHome(
         title: AppStrings.convertBookCommand,
         keywords:
-            '${AppStrings.epubConvertSettingsTitle} '
-            '${AppStrings.epubConvertCommand} epub markdown',
+            '${AppStrings.epubConvertSettingsTitle}, '
+            '${AppStrings.epubConvertCommand}, EPUB, Markdown',
         rowKey: SettingsKeys.epubConvert,
       ),
       SettingsSearchRow.onHome(
         title: AppStrings.convertPageCommand,
         keywords:
-            '${AppStrings.htmlConvertSettingsTitle} '
-            '${AppStrings.htmlConvertCommand} html markdown pdf epub',
+            '${AppStrings.htmlConvertSettingsTitle}, '
+            '${AppStrings.htmlConvertCommand}, HTML, Markdown, PDF, EPUB',
         rowKey: SettingsKeys.htmlConvert,
       ),
     ],

@@ -123,6 +123,63 @@ final class UkrainianStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 налаштування знайдено' : '$count налаштувань знайдено';
   @override
+  String get settingsSearchNothing =>
+      'Немає налаштування з такою назвою. Спробуйте коротше слово або '
+      'відкрийте:';
+  @override
+  String get settingsSearchFeaturesHint => 'Усе, що можна увімкнути';
+  @override
+  String get settingsWordsThemes =>
+      'темний, світлий, темна тема, нічний режим, ніч, кольори';
+  @override
+  String get settingsWordsTextSize =>
+      'великий текст, дрібний текст, масштаб, збільшити, більші літери';
+  @override
+  String get settingsWordsSpelling =>
+      'орфографія, правопис, помилки, одруки, червоне підкреслення';
+  @override
+  String get settingsWordsSync =>
+      'резервна копія, хмара, пароль, обліковий запис, інші пристрої';
+  @override
+  String get settingsWordsShortcuts =>
+      'клавіші, гарячі клавіші, сполучення клавіш, клавіатура';
+  @override
+  String get settingsWordsFolders =>
+      'шлях, розташування, де зберігаються файли';
+  @override
+  String get settingsWordsClock => 'годинник, година';
+  @override
+  String get settingsWordsTray => 'згорнути, тло, фон, значок, кнопка закриття';
+  @override
+  String get settingsWordsFeatures =>
+      'готовий набір, увімкнути, вимкнути, приховати, спростити';
+  @override
+  String get settingsWordsAbout =>
+      'про програму, версія, інформація, довідка, повідомити про проблему';
+  @override
+  String get settingsWordsProperties => 'метадані, заголовок, поля';
+  @override
+  String get settingsWordsOcr => 'сканувати, фото, текст із зображень';
+  @override
+  String get settingsWordsTranscription =>
+      'голос, диктування, мовлення в текст, запис';
+  @override
+  String get settingsWordsTrash => 'відновити, видалені нотатки, старі версії';
+  @override
+  String get settingsWordsReminders => 'сповіщення, попередження, будильник';
+  @override
+  String get settingsWordsNavigation =>
+      'нижня панель, вкладки, меню, початкова сторінка';
+  @override
+  String get settingsWordsStudy =>
+      'картки, інтервальне повторення, колоди, повторення';
+  @override
+  String get settingsWordsIndex =>
+      'виправити, відсутні нотатки, пошук не знаходить';
+  @override
+  String get settingsWordsDictionaries =>
+      'значення, визначення, знайти слово, словниковий запас';
+  @override
   String get settingsToggleOn => 'Увімк.';
   @override
   String get settingsToggleOff => 'Вимк.';

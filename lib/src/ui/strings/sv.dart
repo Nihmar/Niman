@@ -121,6 +121,61 @@ final class SwedishStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 inställning hittades' : '$count inställningar hittades';
   @override
+  String get settingsSearchNothing =>
+      'Ingen inställning heter så. Prova ett kortare ord, eller öppna:';
+  @override
+  String get settingsSearchFeaturesHint => 'Allt du kan slå på';
+  @override
+  String get settingsWordsThemes =>
+      'mörkt, ljust, mörkt tema, nattläge, färger';
+  @override
+  String get settingsWordsTextSize =>
+      'stor text, liten text, zooma, förstora, större bokstäver';
+  @override
+  String get settingsWordsSpelling =>
+      'stavning, rättstavning, stavfel, fel, röd understrykning';
+  @override
+  String get settingsWordsSync =>
+      'säkerhetskopia, backup, moln, lösenord, konto, andra enheter';
+  @override
+  String get settingsWordsShortcuts =>
+      'tangenter, tangentkombinationer, snabbtangenter';
+  @override
+  String get settingsWordsFolders => 'sökväg, plats, var filer sparas';
+  @override
+  String get settingsWordsClock => 'klocka, tid';
+  @override
+  String get settingsWordsTray => 'minimera, bakgrund, ikon, stängknapp';
+  @override
+  String get settingsWordsFeatures =>
+      'förval, slå på, stänga av, dölja, förenkla';
+  @override
+  String get settingsWordsAbout =>
+      'om, version, information, hjälp, rapportera ett problem';
+  @override
+  String get settingsWordsProperties => 'metadata, sidhuvud, fält';
+  @override
+  String get settingsWordsOcr => 'skanna, foto, text i bilder';
+  @override
+  String get settingsWordsTranscription =>
+      'röst, diktering, tal till text, inspelning';
+  @override
+  String get settingsWordsTrash =>
+      'återställa, raderade anteckningar, gamla versioner, ångra';
+  @override
+  String get settingsWordsReminders => 'aviseringar, notiser, larm';
+  @override
+  String get settingsWordsNavigation => 'nedre fältet, flikar, meny, startsida';
+  @override
+  String get settingsWordsStudy =>
+      'minneskort, spridd repetition, kortlekar, repetera';
+  @override
+  String get settingsWordsIndex =>
+      'reparera, saknade anteckningar, sökningen hittar inget';
+  @override
+  String get settingsWordsDictionaries =>
+      'betydelse, definition, slå upp, ordförråd';
+  @override
   String get settingsToggleOn => 'På';
   @override
   String get settingsToggleOff => 'Av';

@@ -24,8 +24,16 @@ fresh one — the repair for an index a full disk or an interrupted update
 left unreadable, which a re-index over the same file could not fix. The
 library itself is untouched: it stays on the list, with what was open in
 it, its settings and its sync.
-The search at the top looks through the settings themselves, not only
-the area names, and takes you to the row it found.
+The search at the top looks through the areas and the settings in them, and
+takes you to the page or the row it found. A result says under its name where
+it is and what it is set to. Capitals and accents do not count, and a word is
+found from its start; inside a longer word only from four letters on (*log*
+does not find *chronology*). The areas whose name has the word come first,
+then the settings that have it in their name, then what other words lead to:
+*dark* finds Themes, *spell check* the spelling, *webdav* or *backup* Sync,
+*monday* the start of the week, in the words of the app's language. A result
+found that way shows the word that found it. When nothing is found, two ways
+on are offered: **Features** and **Diagnostics and info**.
 
 - **Wide windows** (desktop and tablets; a phone is not one, in landscape
   or not): Settings

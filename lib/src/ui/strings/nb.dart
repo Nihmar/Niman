@@ -119,6 +119,61 @@ final class NorwegianStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 innstilling funnet' : '$count innstillinger funnet';
   @override
+  String get settingsSearchNothing =>
+      'Ingen innstilling heter dette. Prøv et kortere ord, eller åpne:';
+  @override
+  String get settingsSearchFeaturesHint => 'Alt du kan slå på';
+  @override
+  String get settingsWordsThemes => 'mørk, lys, mørkt tema, nattmodus, farger';
+  @override
+  String get settingsWordsTextSize =>
+      'stor tekst, liten tekst, zoom, forstørre, større bokstaver';
+  @override
+  String get settingsWordsSpelling =>
+      'staving, rettskriving, skrivefeil, feil, rød understreking';
+  @override
+  String get settingsWordsSync =>
+      'sikkerhetskopi, backup, sky, passord, konto, andre enheter';
+  @override
+  String get settingsWordsShortcuts =>
+      'taster, tastekombinasjoner, hurtigtaster';
+  @override
+  String get settingsWordsFolders => 'sti, plassering, hvor filer lagres';
+  @override
+  String get settingsWordsClock => 'klokke, tid';
+  @override
+  String get settingsWordsTray => 'minimere, bakgrunn, ikon, lukkeknapp';
+  @override
+  String get settingsWordsFeatures =>
+      'forvalg, slå på, slå av, skjule, forenkle';
+  @override
+  String get settingsWordsAbout =>
+      'om, versjon, informasjon, hjelp, meld fra om et problem';
+  @override
+  String get settingsWordsProperties => 'metadata, topptekst, felt';
+  @override
+  String get settingsWordsOcr => 'skanne, bilde, foto, tekst fra bilder';
+  @override
+  String get settingsWordsTranscription =>
+      'stemme, diktering, tale til tekst, opptak';
+  @override
+  String get settingsWordsTrash =>
+      'gjenopprette, slettede notater, gamle versjoner, angre';
+  @override
+  String get settingsWordsReminders => 'varsler, påminnelser, alarm';
+  @override
+  String get settingsWordsNavigation =>
+      'nederste linje, faner, meny, startside';
+  @override
+  String get settingsWordsStudy =>
+      'flashkort, spredt repetisjon, kortstokker, repetere';
+  @override
+  String get settingsWordsIndex =>
+      'reparere, manglende notater, søket finner ingenting';
+  @override
+  String get settingsWordsDictionaries =>
+      'betydning, definisjon, slå opp, ordforråd';
+  @override
   String get settingsToggleOn => 'På';
   @override
   String get settingsToggleOff => 'Av';

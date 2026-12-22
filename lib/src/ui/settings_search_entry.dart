@@ -1,11 +1,32 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/settings_search_row.dart';
+import 'package:niman/src/ui/settings_searchable.dart';
 import 'package:niman/src/ui/strings.dart';
 
-/// One answer of the settings search (issue #104): a [SettingsSearchRow] in
-/// its place — what the search lists, and where it opens.
-final class SettingsSearchEntry {
+/// One answer of the settings search (issue #104): an area, or a
+/// [SettingsSearchRow] in its place — what the search lists, and where it
+/// opens.
+final class SettingsSearchEntry implements SettingsSearchable {
+  /// [area] itself, found by its name and by [keywords]; it belongs to the
+  /// library named [libraryName] or to the app.
+  new ofArea(
+    SettingsArea area, {
+    required this.keywords,
+    required String libraryName,
+  }) : title = area.title,
+       areaTitle = area.title,
+       place = switch (area.group) {
+         SettingsGroup.app => AppStrings.settingsGroupApp,
+         SettingsGroup.library => AppStrings.settingsGroupLibrary(libraryName),
+       },
+       icon = area.icon,
+       areaId = area.id,
+       isArea = true,
+       rowKey = area.rowKey,
+       value = (() async => area.enabled ? area.subtitle?.call() : null),
+       disabledNote = area.enabled ? null : area.disabledNote ?? '';
+
   /// [row] in [area], which belongs to the library named [libraryName] or
   /// to the app.
   new inArea(
@@ -13,44 +34,65 @@ final class SettingsSearchEntry {
     SettingsArea area, {
     required String libraryName,
   }) : title = row.title,
+       areaTitle = area.title,
        place = switch (area.group) {
          SettingsGroup.app => area.title,
          SettingsGroup.library =>
            '${AppStrings.settingsGroupLibrary(libraryName)} › ${area.title}',
        },
+       icon = area.icon,
        areaId = area.id,
+       isArea = false,
        rowKey = row.rowKey,
        value = row.value,
-       keywords = row.keywords;
+       keywords = row.keywords,
+       disabledNote = null;
 
   /// [row] on the settings home, under Maintenance.
   new onHome(SettingsSearchRow row)
     : title = row.title,
+      areaTitle = AppStrings.settingsGroupMaintenance,
       place = AppStrings.settingsGroupMaintenance,
+      icon = (() => Icons.build_outlined),
       areaId = null,
+      isArea = false,
       rowKey = row.rowKey,
       value = row.value,
-      keywords = row.keywords;
+      keywords = row.keywords,
+      disabledNote = null;
 
-  /// What it is called.
+  @override
   final String title;
+
+  @override
+  final String areaTitle;
+
+  @override
+  final String keywords;
+
+  @override
+  final bool isArea;
 
   /// Where it is ("Library X › Trash and history"), so nothing is changed
   /// by accident in the wrong place.
   final String place;
 
-  /// The area it is in; null on the settings home.
+  /// The icon of its area, read at build as the area's own row reads it.
+  final IconData Function() icon;
+
+  /// The area it is, or is in; null on the settings home.
   final SettingsAreaId? areaId;
 
-  /// Its key: the highlight target on its screen.
+  /// Its key: the row to flash on its screen, or the area's in the list.
   final Key rowKey;
 
   /// Reads its current value for the result line; null shows none.
   final Future<String?> Function()? value;
 
-  /// Words that find it besides its title.
-  final String keywords;
+  /// Why it cannot be opened here (the shortcuts without a keyboard); null
+  /// when it can.
+  final String? disabledNote;
 
   /// Where the settings open for it.
-  SettingsTarget get target => (area: areaId, row: rowKey);
+  SettingsTarget get target => (area: areaId, row: isArea ? null : rowKey);
 }

@@ -15,6 +15,7 @@ import 'package:niman/src/ui/settings_maintenance.dart';
 import 'package:niman/src/ui/settings_navigation.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/settings_search.dart';
+import 'package:niman/src/ui/settings_search_results.dart';
 import 'package:niman/src/ui/settings_section_pane.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
@@ -92,9 +93,12 @@ final class _SettingsBodyState extends State<SettingsBody> {
   Timer? _searchDebounce;
   int _searchToken = 0;
 
-  /// The live search results (issue #104): each entry with its current
-  /// value, loaded for the matches only.
-  List<(SettingsSearchEntry, String?)> _results = const [];
+  /// The live search results (issue #104), each with its current value,
+  /// loaded for the matches only; null until the first search lands.
+  List<SettingsSearchResult>? _results;
+
+  /// The ways on when a search finds nothing.
+  List<SettingsSearchResult> _elsewhere = const [];
 
   /// The home row to flash in place (a maintenance action): the one the
   /// settings opened at, or the one the search landed on once it clears.
@@ -161,7 +165,7 @@ final class _SettingsBodyState extends State<SettingsBody> {
     final query = _searchController.text;
     setState(() => _homeHighlight = null);
     if (query.trim().isEmpty) {
-      setState(() => _results = const []);
+      setState(() => _results = null);
       return;
     }
     final token = ++_searchToken;
@@ -171,23 +175,19 @@ final class _SettingsBodyState extends State<SettingsBody> {
   }
 
   Future<void> _runSearch(String query, int token) async {
-    final controller = widget.controller;
-    final matches = matchSettingsEntries(
-      settingsSearchEntries(
-        controller: controller,
-        areas: _areas(),
-        transcription: widget.transcription,
-        ocr: widget.ocr,
-        spellCheck: widget.spellCheck,
-        libraryName: _libraryName ?? '',
-        keyboardAttached: _keyboard.attached,
-        libraryRows: widget.libraryRows,
-        convert: widget.host.convert,
-      ),
-      query,
+    final entries = settingsSearchEntries(
+      controller: widget.controller,
+      areas: _areas(),
+      transcription: widget.transcription,
+      ocr: widget.ocr,
+      spellCheck: widget.spellCheck,
+      libraryName: _libraryName ?? '',
+      keyboardAttached: _keyboard.attached,
+      libraryRows: widget.libraryRows,
+      convert: widget.host.convert,
     );
-    final loaded = await Future.wait([
-      for (final entry in matches)
+    final results = await Future.wait([
+      for (final entry in matchSettings(entries, query))
         () async {
           String? value;
           try {
@@ -195,11 +195,28 @@ final class _SettingsBodyState extends State<SettingsBody> {
           } on Object catch (_) {
             value = null;
           }
-          return (entry, value);
+          return (
+            entry: entry,
+            value: value,
+            reason: settingsMatchReason(entry, query),
+          );
         }(),
     ]);
     if (!mounted || token != _searchToken) return;
-    setState(() => _results = loaded);
+    setState(() {
+      _results = results;
+      _elsewhere = [
+        for (final entry in entries)
+          if (entry.isArea && entry.areaId == SettingsAreaId.features)
+            (
+              entry: entry,
+              value: AppStrings.settingsSearchFeaturesHint,
+              reason: null,
+            )
+          else if (entry.isArea && entry.areaId == SettingsAreaId.diagnostics)
+            (entry: entry, value: null, reason: null),
+      ];
+    });
   }
 
   /// Opens the place of [entry]: its area, or the home under the search.
@@ -208,7 +225,7 @@ final class _SettingsBodyState extends State<SettingsBody> {
     if (area == null) {
       _flashHome(entry.rowKey);
     } else {
-      _openArea(area, entry.rowKey);
+      _openArea(area, entry.isArea ? null : entry.rowKey);
     }
   }
 
@@ -219,7 +236,7 @@ final class _SettingsBodyState extends State<SettingsBody> {
     _searchToken++;
     _searchController.clear();
     setState(() {
-      _results = const [];
+      _results = null;
       _homeHighlight = row;
     });
   }
@@ -295,7 +312,7 @@ final class _SettingsBodyState extends State<SettingsBody> {
                             _searchToken++;
                             _searchController.clear();
                             setState(() {
-                              _results = const [];
+                              _results = null;
                               _homeHighlight = null;
                             });
                           },
@@ -306,7 +323,7 @@ final class _SettingsBodyState extends State<SettingsBody> {
             ),
             Expanded(
               child: _searching
-                  ? _buildResults(context)
+                  ? _buildResults()
                   : SettingsHighlight(
                       target: _homeHighlight,
                       child: _buildAreas(
@@ -324,49 +341,16 @@ final class _SettingsBodyState extends State<SettingsBody> {
     );
   }
 
-  /// The results of the live search (issue #104): each with its current
-  /// value and the area it came from, opening its screen highlighted.
-  Widget _buildResults(BuildContext context) {
-    final theme = Theme.of(context);
-    final results = _results;
-    return ListView(
-      padding: const EdgeInsets.only(bottom: 16),
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-          child: Text(
-            key: const Key('settings-search-count'),
-            AppStrings.settingsSearchResults(results.length),
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ),
-        for (final (entry, value) in results)
-          ListTile(
-            key: Key(
-              'settings-search-${(entry.rowKey as ValueKey<String>).value}',
-            ),
-            title: Text(entry.title),
-            // The value goes on with the area: beside the title, a long one
-            // left it no room.
-            subtitle: Text(
-              [entry.place, ?value].join(' · '),
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-              // Two lines' worth of text, in as many lines as the text size
-              // makes of it.
-              maxLines: (MediaQuery.textScalerOf(context).scale(20) / 10)
-                  .ceil(),
-              overflow: TextOverflow.ellipsis,
-            ),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => _openEntry(entry),
-          ),
-      ],
-    );
-  }
+  /// The results of the live search; nothing before the first ones land,
+  /// rather than a "nothing found" that is not so yet.
+  Widget _buildResults() => switch (_results) {
+    null => const SizedBox.shrink(),
+    final results => SettingsSearchResults(
+      results: results,
+      elsewhere: _elsewhere,
+      onOpen: _openEntry,
+    ),
+  };
 
   /// The settings home itself: the areas grouped by what they edit.
   Widget _buildAreas(

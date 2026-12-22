@@ -153,6 +153,27 @@ final class AppStrings {
   static String get settingsSearchHint => _s.settingsSearchHint;
   static String settingsSearchResults(int count) =>
       _s.settingsSearchResults(count);
+  static String get settingsSearchNothing => _s.settingsSearchNothing;
+  static String get settingsSearchFeaturesHint => _s.settingsSearchFeaturesHint;
+  static String get settingsWordsThemes => _s.settingsWordsThemes;
+  static String get settingsWordsTextSize => _s.settingsWordsTextSize;
+  static String get settingsWordsSpelling => _s.settingsWordsSpelling;
+  static String get settingsWordsSync => _s.settingsWordsSync;
+  static String get settingsWordsShortcuts => _s.settingsWordsShortcuts;
+  static String get settingsWordsFolders => _s.settingsWordsFolders;
+  static String get settingsWordsClock => _s.settingsWordsClock;
+  static String get settingsWordsTray => _s.settingsWordsTray;
+  static String get settingsWordsFeatures => _s.settingsWordsFeatures;
+  static String get settingsWordsAbout => _s.settingsWordsAbout;
+  static String get settingsWordsProperties => _s.settingsWordsProperties;
+  static String get settingsWordsOcr => _s.settingsWordsOcr;
+  static String get settingsWordsTranscription => _s.settingsWordsTranscription;
+  static String get settingsWordsTrash => _s.settingsWordsTrash;
+  static String get settingsWordsReminders => _s.settingsWordsReminders;
+  static String get settingsWordsNavigation => _s.settingsWordsNavigation;
+  static String get settingsWordsStudy => _s.settingsWordsStudy;
+  static String get settingsWordsIndex => _s.settingsWordsIndex;
+  static String get settingsWordsDictionaries => _s.settingsWordsDictionaries;
   static String get settingsToggleOn => _s.settingsToggleOn;
   static String get settingsToggleOff => _s.settingsToggleOff;
   static String get switchToWysiwygTooltip => _s.switchToWysiwygTooltip;

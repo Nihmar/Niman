@@ -123,6 +123,63 @@ final class FrenchStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 réglage trouvé' : '$count réglages trouvés';
   @override
+  String get settingsSearchNothing =>
+      'Aucun réglage ne porte ce nom. Essayez un mot plus court, ou ouvrez :';
+  @override
+  String get settingsSearchFeaturesHint => 'Tout ce que vous pouvez activer';
+  @override
+  String get settingsWordsThemes =>
+      'sombre, clair, thème sombre, mode nuit, couleurs';
+  @override
+  String get settingsWordsTextSize =>
+      'grand texte, petit texte, zoom, agrandir, gros caractères';
+  @override
+  String get settingsWordsSpelling =>
+      'orthographe, correcteur, fautes, erreurs, soulignement rouge';
+  @override
+  String get settingsWordsSync =>
+      'sauvegarde, cloud, mot de passe, compte, autres appareils';
+  @override
+  String get settingsWordsShortcuts =>
+      'touches, combinaisons de touches, clavier';
+  @override
+  String get settingsWordsFolders =>
+      'chemin, emplacement, où enregistrer les fichiers';
+  @override
+  String get settingsWordsClock => 'horloge, heure';
+  @override
+  String get settingsWordsTray => 'réduire, arrière-plan, icône, bouton fermer';
+  @override
+  String get settingsWordsFeatures =>
+      'préréglage, activer, désactiver, masquer, simplifier';
+  @override
+  String get settingsWordsAbout =>
+      'à propos, version, informations, aide, signaler un problème';
+  @override
+  String get settingsWordsProperties => 'métadonnées, en-tête, champs';
+  @override
+  String get settingsWordsOcr => 'numériser, scan, photo, texte des images';
+  @override
+  String get settingsWordsTranscription =>
+      'voix, dictée, parole en texte, enregistrement';
+  @override
+  String get settingsWordsTrash =>
+      'récupérer, restaurer, notes supprimées, anciennes versions';
+  @override
+  String get settingsWordsReminders => 'notifications, alertes, alarme';
+  @override
+  String get settingsWordsNavigation =>
+      'barre du bas, onglets, menu, page de démarrage';
+  @override
+  String get settingsWordsStudy =>
+      'cartes mémoire, répétition espacée, paquets, apprendre';
+  @override
+  String get settingsWordsIndex =>
+      'réparer, notes manquantes, la recherche ne trouve rien';
+  @override
+  String get settingsWordsDictionaries =>
+      'signification, définition, vocabulaire, chercher un mot';
+  @override
   String get settingsToggleOn => 'Activé';
   @override
   String get settingsToggleOff => 'Désactivé';

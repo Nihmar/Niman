@@ -122,6 +122,60 @@ final class CatalanStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 paràmetre trobat' : '$count paràmetres trobats';
   @override
+  String get settingsSearchNothing =>
+      'Cap paràmetre no es diu així. Prova amb una paraula més curta o obre:';
+  @override
+  String get settingsSearchFeaturesHint => 'Tot el que pots activar';
+  @override
+  String get settingsWordsThemes => 'fosc, clar, tema fosc, mode nit, colors';
+  @override
+  String get settingsWordsTextSize =>
+      'text gran, text petit, zoom, ampliar, lletra gran';
+  @override
+  String get settingsWordsSpelling =>
+      'ortografia, corrector, errors, faltes, subratllat vermell';
+  @override
+  String get settingsWordsSync =>
+      'còpia de seguretat, núvol, contrasenya, compte, altres dispositius';
+  @override
+  String get settingsWordsShortcuts => 'tecles, combinacions de tecles';
+  @override
+  String get settingsWordsFolders => 'camí, ubicació, on es desen els fitxers';
+  @override
+  String get settingsWordsClock => 'rellotge, horari';
+  @override
+  String get settingsWordsTray =>
+      'minimitzar, segon pla, icona, botó de tancar';
+  @override
+  String get settingsWordsFeatures =>
+      'predefinit, activar, desactivar, amagar, simplificar';
+  @override
+  String get settingsWordsAbout =>
+      'quant a, versió, informació, ajuda, informar d’un problema';
+  @override
+  String get settingsWordsProperties => 'metadades, capçalera, camps';
+  @override
+  String get settingsWordsOcr => 'escanejar, foto, text de les imatges';
+  @override
+  String get settingsWordsTranscription => 'veu, dictat, veu a text, gravació';
+  @override
+  String get settingsWordsTrash =>
+      'recuperar, restaurar, notes eliminades, versions anteriors';
+  @override
+  String get settingsWordsReminders => 'notificacions, avisos, alarma';
+  @override
+  String get settingsWordsNavigation =>
+      'barra inferior, pestanyes, menú, pàgina d’inici';
+  @override
+  String get settingsWordsStudy =>
+      'targetes, repetició espaiada, baralles, repàs';
+  @override
+  String get settingsWordsIndex =>
+      'reparar, notes que falten, la cerca no troba';
+  @override
+  String get settingsWordsDictionaries =>
+      'significat, definició, vocabulari, cercar una paraula';
+  @override
   String get settingsToggleOn => 'Activat';
   @override
   String get settingsToggleOff => 'Desactivat';

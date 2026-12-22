@@ -124,6 +124,64 @@ final class RomanianStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 setare găsită' : '$count setări găsite';
   @override
+  String get settingsSearchNothing =>
+      'Nicio setare nu se numește așa. Încearcă un cuvânt mai scurt sau '
+      'deschide:';
+  @override
+  String get settingsSearchFeaturesHint => 'Tot ce poți activa';
+  @override
+  String get settingsWordsThemes =>
+      'întunecat, luminos, temă întunecată, mod noapte, culori';
+  @override
+  String get settingsWordsTextSize =>
+      'text mare, text mic, zoom, mărire, litere mari';
+  @override
+  String get settingsWordsSpelling =>
+      'ortografie, corector, greșeli, erori, subliniere roșie';
+  @override
+  String get settingsWordsSync =>
+      'copie de rezervă, backup, cloud, parolă, cont, alte dispozitive';
+  @override
+  String get settingsWordsShortcuts => 'taste, combinații de taste';
+  @override
+  String get settingsWordsFolders =>
+      'cale, locație, unde se salvează fișierele';
+  @override
+  String get settingsWordsClock => 'ceas, orar';
+  @override
+  String get settingsWordsTray =>
+      'minimizare, fundal, pictogramă, buton de închidere';
+  @override
+  String get settingsWordsFeatures =>
+      'presetare, activare, dezactivare, ascundere, simplificare';
+  @override
+  String get settingsWordsAbout =>
+      'despre, versiune, informații, ajutor, raportează o problemă';
+  @override
+  String get settingsWordsProperties => 'metadate, antet, câmpuri';
+  @override
+  String get settingsWordsOcr => 'scanare, fotografie, text din imagini';
+  @override
+  String get settingsWordsTranscription =>
+      'voce, dictare, vorbire în text, înregistrare';
+  @override
+  String get settingsWordsTrash =>
+      'recuperare, restaurare, notițe șterse, versiuni vechi';
+  @override
+  String get settingsWordsReminders => 'notificări, alerte, alarmă';
+  @override
+  String get settingsWordsNavigation =>
+      'bara de jos, file, meniu, pagina de pornire';
+  @override
+  String get settingsWordsStudy =>
+      'carduri, repetiție spațiată, pachete, recapitulare';
+  @override
+  String get settingsWordsIndex =>
+      'reparare, notițe lipsă, căutarea nu găsește';
+  @override
+  String get settingsWordsDictionaries =>
+      'semnificație, definiție, vocabular, caută un cuvânt';
+  @override
   String get settingsToggleOn => 'Activat';
   @override
   String get settingsToggleOff => 'Dezactivat';

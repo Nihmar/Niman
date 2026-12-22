@@ -123,6 +123,64 @@ final class PolishStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 znalezione ustawienie' : '$count znalezionych ustawień';
   @override
+  String get settingsSearchNothing =>
+      'Żadne ustawienie tak się nie nazywa. Spróbuj krótszego słowa albo '
+      'otwórz:';
+  @override
+  String get settingsSearchFeaturesHint => 'Wszystko, co można włączyć';
+  @override
+  String get settingsWordsThemes =>
+      'ciemny, jasny, ciemny motyw, tryb nocny, noc, kolory';
+  @override
+  String get settingsWordsTextSize =>
+      'duży tekst, mały tekst, powiększenie, zoom, większe litery';
+  @override
+  String get settingsWordsSpelling =>
+      'pisownia, ortografia, literówki, błędy, czerwone podkreślenie';
+  @override
+  String get settingsWordsSync =>
+      'kopia zapasowa, chmura, hasło, konto, inne urządzenia';
+  @override
+  String get settingsWordsShortcuts =>
+      'klawisze, kombinacje klawiszy, klawiatura';
+  @override
+  String get settingsWordsFolders =>
+      'ścieżka, lokalizacja, gdzie zapisywać pliki';
+  @override
+  String get settingsWordsClock => 'zegar, czas';
+  @override
+  String get settingsWordsTray => 'minimalizuj, tło, ikona, przycisk zamykania';
+  @override
+  String get settingsWordsFeatures =>
+      'gotowy zestaw, włącz, wyłącz, ukryj, uprość';
+  @override
+  String get settingsWordsAbout =>
+      'o programie, wersja, informacje, pomoc, zgłoś problem';
+  @override
+  String get settingsWordsProperties => 'metadane, nagłówek, pola';
+  @override
+  String get settingsWordsOcr => 'skanowanie, zdjęcie, tekst z obrazów';
+  @override
+  String get settingsWordsTranscription =>
+      'głos, dyktowanie, mowa na tekst, nagranie';
+  @override
+  String get settingsWordsTrash =>
+      'odzyskaj, przywróć, usunięte notatki, stare wersje';
+  @override
+  String get settingsWordsReminders => 'powiadomienia, alerty, alarm';
+  @override
+  String get settingsWordsNavigation =>
+      'dolny pasek, karty, menu, strona startowa';
+  @override
+  String get settingsWordsStudy =>
+      'fiszki, powtórki, powtarzanie w odstępach, talie';
+  @override
+  String get settingsWordsIndex =>
+      'napraw, brakujące notatki, wyszukiwanie nic nie znajduje';
+  @override
+  String get settingsWordsDictionaries =>
+      'znaczenie, definicja, sprawdź słowo, słownictwo';
+  @override
   String get settingsToggleOn => 'Włączone';
   @override
   String get settingsToggleOff => 'Wyłączone';

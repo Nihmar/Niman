@@ -118,6 +118,60 @@ final class EnglishStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 setting found' : '$count settings found';
   @override
+  String get settingsSearchNothing =>
+      'No setting has this name. Try a shorter word, or open:';
+  @override
+  String get settingsSearchFeaturesHint => 'Everything you can turn on';
+  @override
+  String get settingsWordsThemes => 'dark, light, dark theme, night, colors';
+  @override
+  String get settingsWordsTextSize =>
+      'large text, small text, zoom, bigger letters';
+  @override
+  String get settingsWordsSpelling =>
+      'spelling, spell checker, typos, mistakes, red underline';
+  @override
+  String get settingsWordsSync =>
+      'backup, cloud, password, account, other devices';
+  @override
+  String get settingsWordsShortcuts => 'keys, key combinations, hotkeys';
+  @override
+  String get settingsWordsFolders => 'path, location, where files are saved';
+  @override
+  String get settingsWordsClock => 'clock, hour';
+  @override
+  String get settingsWordsTray =>
+      'minimize, background, keep running, close button';
+  @override
+  String get settingsWordsFeatures =>
+      'preset, turn on, turn off, hide, simplify';
+  @override
+  String get settingsWordsAbout =>
+      'about, version, information, help, report a problem';
+  @override
+  String get settingsWordsProperties => 'metadata, header, fields';
+  @override
+  String get settingsWordsOcr => 'scan, photo, text from images';
+  @override
+  String get settingsWordsTranscription =>
+      'voice, dictation, speech to text, recording';
+  @override
+  String get settingsWordsTrash =>
+      'recover, restore, deleted notes, old versions';
+  @override
+  String get settingsWordsReminders => 'notifications, alerts, alarm';
+  @override
+  String get settingsWordsNavigation => 'bottom bar, tabs, menu, start page';
+  @override
+  String get settingsWordsStudy =>
+      'flashcards, spaced repetition, decks, review';
+  @override
+  String get settingsWordsIndex =>
+      'repair, missing notes, search finds nothing';
+  @override
+  String get settingsWordsDictionaries =>
+      'meaning, definition, look up, vocabulary';
+  @override
   String get settingsToggleOn => 'On';
   @override
   String get settingsToggleOff => 'Off';

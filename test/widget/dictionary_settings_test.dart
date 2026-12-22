@@ -566,15 +566,11 @@ void main() {
         areas: areas,
         libraryName: 'Notes',
       ))
-        if (entry.areaId == SettingsAreaId.dictionaries) entry,
+        if (entry.areaId == SettingsAreaId.dictionaries && !entry.isArea) entry,
     ];
     expect(
       [for (final entry in entries) entry.title],
-      [
-        AppStrings.settingsSectionDictionaries,
-        AppStrings.dictionariesDownload,
-        AppStrings.dictionaryPdfLanguageTitle,
-      ],
+      [AppStrings.dictionariesDownload, AppStrings.dictionaryPdfLanguageTitle],
     );
     for (final entry in entries) {
       expect(entry.place, AppStrings.settingsSectionDictionaries);

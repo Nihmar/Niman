@@ -123,6 +123,63 @@ final class BulgarianStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 намерена настройка' : '$count намерени настройки';
   @override
+  String get settingsSearchNothing =>
+      'Няма настройка с това име. Опитайте с по-кратка дума или отворете:';
+  @override
+  String get settingsSearchFeaturesHint => 'Всичко, което може да се включи';
+  @override
+  String get settingsWordsThemes =>
+      'тъмно, светло, тъмна тема, нощен режим, нощ, цветове';
+  @override
+  String get settingsWordsTextSize =>
+      'голям текст, малък текст, мащаб, увеличи, по-големи букви';
+  @override
+  String get settingsWordsSpelling =>
+      'правопис, печатни грешки, грешки, червено подчертаване';
+  @override
+  String get settingsWordsSync =>
+      'резервно копие, архив, облак, парола, акаунт, други устройства';
+  @override
+  String get settingsWordsShortcuts =>
+      'клавиши, комбинации от клавиши, бързи клавиши, клавиатура';
+  @override
+  String get settingsWordsFolders =>
+      'път, местоположение, къде се пазят файловете';
+  @override
+  String get settingsWordsClock => 'часовник, часа';
+  @override
+  String get settingsWordsTray =>
+      'минимизиране, фон, икона, бутон за затваряне';
+  @override
+  String get settingsWordsFeatures =>
+      'готов набор, включване, изключване, скриване, опростяване';
+  @override
+  String get settingsWordsAbout =>
+      'относно, версия, информация, помощ, съобщи за проблем';
+  @override
+  String get settingsWordsProperties => 'метаданни, заглавна част, полета';
+  @override
+  String get settingsWordsOcr => 'сканиране, снимка, текст от изображения';
+  @override
+  String get settingsWordsTranscription => 'глас, диктовка, реч в текст, запис';
+  @override
+  String get settingsWordsTrash =>
+      'възстановяване, изтрити бележки, стари версии';
+  @override
+  String get settingsWordsReminders => 'известия, предупреждения, аларма';
+  @override
+  String get settingsWordsNavigation =>
+      'долна лента, раздели, меню, начална страница';
+  @override
+  String get settingsWordsStudy =>
+      'флашкарти, разпределено повторение, тестета, преговор';
+  @override
+  String get settingsWordsIndex =>
+      'поправка, липсващи бележки, търсенето не намира';
+  @override
+  String get settingsWordsDictionaries =>
+      'значение, определение, търсене на дума, речник';
+  @override
   String get settingsToggleOn => 'Вкл.';
   @override
   String get settingsToggleOff => 'Изкл.';

@@ -119,6 +119,62 @@ final class HungarianStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 beállítás található' : '$count beállítás található';
   @override
+  String get settingsSearchNothing =>
+      'Nincs ilyen nevű beállítás. Próbálj rövidebb szót, vagy nyisd meg:';
+  @override
+  String get settingsSearchFeaturesHint => 'Minden, ami bekapcsolható';
+  @override
+  String get settingsWordsThemes =>
+      'sötét, világos, sötét téma, éjszakai mód, színek';
+  @override
+  String get settingsWordsTextSize =>
+      'nagy szöveg, kis szöveg, nagyítás, zoom, nagyobb betűk';
+  @override
+  String get settingsWordsSpelling =>
+      'helyesírás, elütések, hibák, piros aláhúzás';
+  @override
+  String get settingsWordsSync =>
+      'biztonsági mentés, felhő, jelszó, fiók, más eszközök';
+  @override
+  String get settingsWordsShortcuts =>
+      'billentyűk, billentyűkombinációk, gyorsbillentyűk, billentyűzet';
+  @override
+  String get settingsWordsFolders => 'útvonal, hely, hová kerülnek a fájlok';
+  @override
+  String get settingsWordsClock => 'óra, pontos idő';
+  @override
+  String get settingsWordsTray => 'kis méret, háttér, ikon, bezárás gomb';
+  @override
+  String get settingsWordsFeatures =>
+      'előbeállítás, bekapcsolás, kikapcsolás, elrejtés, egyszerűsítés';
+  @override
+  String get settingsWordsAbout =>
+      'névjegy, verzió, információ, súgó, hiba bejelentése';
+  @override
+  String get settingsWordsProperties => 'metaadatok, fejléc, mezők';
+  @override
+  String get settingsWordsOcr => 'beolvasás, fénykép, szöveg képekből';
+  @override
+  String get settingsWordsTranscription =>
+      'hang, diktálás, beszédből szöveg, felvétel';
+  @override
+  String get settingsWordsTrash =>
+      'helyreállítás, visszaállítás, törölt jegyzetek, régi verziók';
+  @override
+  String get settingsWordsReminders =>
+      'értesítések, figyelmeztetések, ébresztő';
+  @override
+  String get settingsWordsNavigation => 'alsó sáv, lapok, menü, kezdőlap';
+  @override
+  String get settingsWordsStudy =>
+      'tanulókártyák, időközönkénti ismétlés, paklik, ismétlés';
+  @override
+  String get settingsWordsIndex =>
+      'javítás, hiányzó jegyzetek, a keresés nem talál';
+  @override
+  String get settingsWordsDictionaries =>
+      'jelentés, meghatározás, szó keresése, szókincs';
+  @override
   String get settingsToggleOn => 'Be';
   @override
   String get settingsToggleOff => 'Ki';

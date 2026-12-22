@@ -124,6 +124,64 @@ final class BosnianStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 pronađena postavka' : '$count pronađenih postavki';
   @override
+  String get settingsSearchNothing =>
+      'Nijedna postavka nema to ime. Probajte kraću riječ ili otvorite:';
+  @override
+  String get settingsSearchFeaturesHint => 'Sve što se može uključiti';
+  @override
+  String get settingsWordsThemes =>
+      'tamno, svijetlo, tamna tema, noćni režim, noć, boje';
+  @override
+  String get settingsWordsTextSize =>
+      'veliki tekst, mali tekst, zum, uvećanje, veća slova';
+  @override
+  String get settingsWordsSpelling =>
+      'pravopis, slovne greške, greške, crvena linija';
+  @override
+  String get settingsWordsSync =>
+      'rezervna kopija, sigurnosna kopija, oblak, lozinka, račun, drugi '
+      'uređaji';
+  @override
+  String get settingsWordsShortcuts => 'tipke, kombinacije tipki, tastatura';
+  @override
+  String get settingsWordsFolders =>
+      'putanja, lokacija, gdje se čuvaju datoteke';
+  @override
+  String get settingsWordsClock => 'sat, časovnik';
+  @override
+  String get settingsWordsTray =>
+      'umanji, pozadina, ikona, dugme za zatvaranje';
+  @override
+  String get settingsWordsFeatures =>
+      'gotov skup, uključi, isključi, sakrij, pojednostavi';
+  @override
+  String get settingsWordsAbout =>
+      'o aplikaciji, verzija, informacije, pomoć, prijavi problem';
+  @override
+  String get settingsWordsProperties => 'metapodaci, zaglavlje, polja';
+  @override
+  String get settingsWordsOcr => 'skeniranje, fotografija, tekst sa slika';
+  @override
+  String get settingsWordsTranscription =>
+      'glas, diktiranje, govor u tekst, snimak';
+  @override
+  String get settingsWordsTrash =>
+      'vrati, obrisane bilješke, stare verzije, oporavak';
+  @override
+  String get settingsWordsReminders => 'obavještenja, upozorenja, alarm';
+  @override
+  String get settingsWordsNavigation =>
+      'donja traka, kartice, meni, početna stranica';
+  @override
+  String get settingsWordsStudy =>
+      'kartice za učenje, razmaknuto ponavljanje, špilovi, ponavljanje';
+  @override
+  String get settingsWordsIndex =>
+      'popravi, bilješke koje nedostaju, pretraga ne nalazi';
+  @override
+  String get settingsWordsDictionaries =>
+      'značenje, definicija, potraži riječ, rječnik';
+  @override
   String get settingsToggleOn => 'Uključeno';
   @override
   String get settingsToggleOff => 'Isključeno';

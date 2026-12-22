@@ -120,6 +120,61 @@ final class FinnishStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 asetus löydetty' : '$count asetusta löydetty';
   @override
+  String get settingsSearchNothing =>
+      'Tämän nimistä asetusta ei ole. Kokeile lyhyempää sanaa tai avaa:';
+  @override
+  String get settingsSearchFeaturesHint => 'Kaikki, minkä voi ottaa käyttöön';
+  @override
+  String get settingsWordsThemes => 'tumma, vaalea, tumma teema, yötila, värit';
+  @override
+  String get settingsWordsTextSize =>
+      'iso teksti, pieni teksti, zoomaus, suurenna, isommat kirjaimet';
+  @override
+  String get settingsWordsSpelling =>
+      'oikeinkirjoitus, kirjoitusvirheet, virheet, punainen alleviivaus';
+  @override
+  String get settingsWordsSync =>
+      'varmuuskopio, pilvi, salasana, tili, muut laitteet';
+  @override
+  String get settingsWordsShortcuts =>
+      'näppäimet, näppäinyhdistelmät, pikanäppäimet';
+  @override
+  String get settingsWordsFolders =>
+      'polku, sijainti, minne tiedostot tallennetaan';
+  @override
+  String get settingsWordsClock => 'kellonaika, aika';
+  @override
+  String get settingsWordsTray => 'pienennä, tausta, kuvake, sulkemispainike';
+  @override
+  String get settingsWordsFeatures =>
+      'esiasetus, ota käyttöön, poista käytöstä, piilota, yksinkertaista';
+  @override
+  String get settingsWordsAbout =>
+      'tietoja, versio, apu, ohje, ilmoita ongelmasta';
+  @override
+  String get settingsWordsProperties => 'metatiedot, otsake, kentät';
+  @override
+  String get settingsWordsOcr => 'skannaa, valokuva, teksti kuvista';
+  @override
+  String get settingsWordsTranscription =>
+      'ääni, sanelu, puhe tekstiksi, nauhoitus';
+  @override
+  String get settingsWordsTrash =>
+      'palauta, poistetut muistiinpanot, vanhat versiot';
+  @override
+  String get settingsWordsReminders => 'ilmoitukset, hälytys, herätys';
+  @override
+  String get settingsWordsNavigation =>
+      'alapalkki, välilehdet, valikko, aloitussivu';
+  @override
+  String get settingsWordsStudy => 'muistikortit, välikertaus, pakat, kertaus';
+  @override
+  String get settingsWordsIndex =>
+      'korjaa, puuttuvat muistiinpanot, haku ei löydä';
+  @override
+  String get settingsWordsDictionaries =>
+      'merkitys, määritelmä, hae sana, sanasto';
+  @override
   String get settingsToggleOn => 'Päällä';
   @override
   String get settingsToggleOff => 'Pois';

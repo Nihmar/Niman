@@ -125,6 +125,63 @@ final class LithuanianStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 nustatymas rastas' : '$count nustatymai rasti';
   @override
+  String get settingsSearchNothing =>
+      'Nėra nustatymo tokiu pavadinimu. Pabandykite trumpesnį žodį arba '
+      'atverkite:';
+  @override
+  String get settingsSearchFeaturesHint => 'Viskas, ką galima įjungti';
+  @override
+  String get settingsWordsThemes =>
+      'tamsus, šviesus, tamsus režimas, naktis, spalvos';
+  @override
+  String get settingsWordsTextSize =>
+      'didelis tekstas, mažas tekstas, mastelis, padidinti, didesnės raidės';
+  @override
+  String get settingsWordsSpelling =>
+      'rašyba, rašybos klaidos, klaidos, raudonas pabraukimas';
+  @override
+  String get settingsWordsSync =>
+      'atsarginė kopija, debesis, slaptažodis, paskyra, kiti įrenginiai';
+  @override
+  String get settingsWordsShortcuts => 'klavišai, klavišų deriniai';
+  @override
+  String get settingsWordsFolders => 'kelias, vieta, kur saugomi failai';
+  @override
+  String get settingsWordsClock => 'laikrodis, valanda';
+  @override
+  String get settingsWordsTray =>
+      'sumažinti, fonas, piktograma, uždarymo mygtukas';
+  @override
+  String get settingsWordsFeatures =>
+      'išankstinis rinkinys, įjungti, išjungti, slėpti, supaprastinti';
+  @override
+  String get settingsWordsAbout =>
+      'apie, versija, informacija, pagalba, pranešti apie problemą';
+  @override
+  String get settingsWordsProperties => 'metaduomenys, antraštė, laukai';
+  @override
+  String get settingsWordsOcr => 'skenuoti, nuotrauka, tekstas iš paveikslėlių';
+  @override
+  String get settingsWordsTranscription =>
+      'balsas, diktavimas, kalba į tekstą, įrašas';
+  @override
+  String get settingsWordsTrash =>
+      'atkurti, susigrąžinti, ištrinti užrašai, senos versijos';
+  @override
+  String get settingsWordsReminders => 'pranešimai, įspėjimai, žadintuvas';
+  @override
+  String get settingsWordsNavigation =>
+      'apatinė juosta, kortelės, meniu, pradžios puslapis';
+  @override
+  String get settingsWordsStudy =>
+      'mokymosi kortelės, kartojimas su pertraukomis, kaladės, kartojimas';
+  @override
+  String get settingsWordsIndex =>
+      'taisyti, trūkstami užrašai, paieška neranda';
+  @override
+  String get settingsWordsDictionaries =>
+      'reikšmė, apibrėžimas, ieškoti žodžio, žodynas';
+  @override
   String get settingsToggleOn => 'Įjungta';
   @override
   String get settingsToggleOff => 'Išjungta';

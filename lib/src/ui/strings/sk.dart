@@ -122,6 +122,64 @@ final class SlovakStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 nájdené nastavenie' : '$count nájdených nastavení';
   @override
+  String get settingsSearchNothing =>
+      'Žiadne nastavenie sa tak nevolá. Skúste kratšie slovo alebo otvorte:';
+  @override
+  String get settingsSearchFeaturesHint => 'Všetko, čo sa dá zapnúť';
+  @override
+  String get settingsWordsThemes =>
+      'tmavý, svetlý, tmavý režim, noc, farby, vzhľad';
+  @override
+  String get settingsWordsTextSize =>
+      'veľký text, malý text, zväčšenie, lupa, väčšie písmo';
+  @override
+  String get settingsWordsSpelling =>
+      'pravopis, preklepy, chyby, červené podčiarknutie, korektor';
+  @override
+  String get settingsWordsSync =>
+      'záloha, zálohovanie, cloud, heslo, účet, ďalšie zariadenia';
+  @override
+  String get settingsWordsShortcuts =>
+      'klávesy, kombinácie klávesov, klávesnica';
+  @override
+  String get settingsWordsFolders =>
+      'cesta, umiestnenie, kam sa ukladajú súbory';
+  @override
+  String get settingsWordsClock => 'hodiny, hodina';
+  @override
+  String get settingsWordsTray =>
+      'minimalizovať, pozadie, ikona, tlačidlo zavrieť';
+  @override
+  String get settingsWordsFeatures =>
+      'predvoľba, zapnúť, vypnúť, skryť, zjednodušiť';
+  @override
+  String get settingsWordsAbout =>
+      'o aplikácii, verzia, informácie, pomoc, nahlásiť problém';
+  @override
+  String get settingsWordsProperties => 'metadáta, hlavička, polia';
+  @override
+  String get settingsWordsOcr => 'skenovať, fotka, text z obrázkov';
+  @override
+  String get settingsWordsTranscription =>
+      'hlas, diktovanie, reč na text, nahrávka';
+  @override
+  String get settingsWordsTrash =>
+      'obnoviť, vymazané poznámky, staré verzie, vrátiť';
+  @override
+  String get settingsWordsReminders => 'oznámenia, upozornenia, budík';
+  @override
+  String get settingsWordsNavigation =>
+      'dolná lišta, karty, ponuka, úvodná stránka';
+  @override
+  String get settingsWordsStudy =>
+      'kartičky, rozložené opakovanie, balíčky, opakovanie';
+  @override
+  String get settingsWordsIndex =>
+      'opraviť, chýbajúce poznámky, hľadanie nič nenájde';
+  @override
+  String get settingsWordsDictionaries =>
+      'význam, definícia, vyhľadať slovo, slovná zásoba';
+  @override
   String get settingsToggleOn => 'Zapnuté';
   @override
   String get settingsToggleOff => 'Vypnuté';

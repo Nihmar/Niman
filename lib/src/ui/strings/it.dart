@@ -123,6 +123,65 @@ final class ItalianStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 impostazione trovata' : '$count impostazioni trovate';
   @override
+  String get settingsSearchNothing =>
+      'Nessuna impostazione con questo nome. Prova una parola più breve, o '
+      'apri:';
+  @override
+  String get settingsSearchFeaturesHint => 'Tutto quello che si può accendere';
+  @override
+  String get settingsWordsThemes => 'scuro, chiaro, tema scuro, notte, colori';
+  @override
+  String get settingsWordsTextSize =>
+      'testo grande, testo piccolo, zoom, ingrandire, caratteri grandi';
+  @override
+  String get settingsWordsSpelling =>
+      'ortografia, correttore, controllo ortografico, errori, sottolineatura '
+      'rossa';
+  @override
+  String get settingsWordsSync =>
+      'backup, copia di sicurezza, cloud, password, account, altri dispositivi';
+  @override
+  String get settingsWordsShortcuts =>
+      'tasti, combinazioni di tasti, tasti rapidi';
+  @override
+  String get settingsWordsFolders => 'percorso, posizione, dove salvare i file';
+  @override
+  String get settingsWordsClock => 'orologio, orario';
+  @override
+  String get settingsWordsTray =>
+      'ridurre a icona, sfondo, icona, pulsante chiudi';
+  @override
+  String get settingsWordsFeatures =>
+      'preset, preimpostazioni, attivare, disattivare, nascondere, '
+      'semplificare';
+  @override
+  String get settingsWordsAbout =>
+      'informazioni, versione, aiuto, guida, segnalare un problema';
+  @override
+  String get settingsWordsProperties => 'metadati, intestazione, campi';
+  @override
+  String get settingsWordsOcr => 'scansione, foto, testo dalle immagini';
+  @override
+  String get settingsWordsTranscription =>
+      'voce, dettatura, parlato in testo, registrazione';
+  @override
+  String get settingsWordsTrash =>
+      'recuperare, ripristinare, note eliminate, versioni precedenti';
+  @override
+  String get settingsWordsReminders => 'notifiche, avvisi, sveglia';
+  @override
+  String get settingsWordsNavigation =>
+      'barra in basso, schede, menu, pagina iniziale';
+  @override
+  String get settingsWordsStudy =>
+      'flashcard, ripetizione dilazionata, mazzi, ripasso, carte';
+  @override
+  String get settingsWordsIndex =>
+      'riparare, note mancanti, la ricerca non trova';
+  @override
+  String get settingsWordsDictionaries =>
+      'significato, definizione, vocabolario, cercare una parola';
+  @override
   String get settingsToggleOn => 'Attivo';
   @override
   String get settingsToggleOff => 'Non attivo';
