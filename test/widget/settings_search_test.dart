@@ -4,6 +4,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/settings/features.dart';
@@ -23,6 +24,7 @@ import 'package:niman/src/ui/settings_commands.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/settings_search.dart';
+import 'package:niman/src/ui/strings.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path/path.dart' as p;
 
@@ -268,7 +270,100 @@ void main() {
       isNot(contains(SettingsKeys.transcriptionLanguage)),
     );
   });
+
+  /// The settings body on [size], the search asked for [query].
+  Future<void> search(
+    WidgetTester tester,
+    String query, {
+    Size size = const Size(360, 800),
+    double scale = 1,
+  }) async {
+    await pump(
+      tester,
+      Scaffold(
+        body: SettingsBody(
+          controller: controller,
+          spellCheck: spell,
+          transcription: transcription,
+          ocr: ocr,
+        ),
+      ),
+      size: size,
+      scale: scale,
+    );
+    await tester.enterText(
+      find.byKey(const Key('settings-search-field')),
+      query,
+    );
+    // The search waits out a typing pause.
+    await tester.pump(const Duration(milliseconds: 250));
+    await tester.pumpAndSettle();
+  }
+
+  Finder result(Key key) =>
+      find.byKey(Key('settings-search-${(key as ValueKey<String>).value}'));
+
+  RenderParagraph paragraph(WidgetTester tester, Finder tile, String text) =>
+      tester.renderObject(
+        find.descendant(
+          of: tile,
+          matching: find.textContaining(text, findRichText: true),
+        ),
+      );
+
+  group('a result', () {
+    // Beside the title, a long value left it one letter a line.
+    for (final width in [320.0, 360.0]) {
+      for (final scale in [1.0, 1.6, 2.0]) {
+        testWidgets('keeps the title its room beside a long value, '
+            '$width wide at $scale', (tester) async {
+          final folder = [
+            for (var i = 0; i < 12; i++) 'A folder with a long name $i',
+          ].join('/');
+          await controller.setTemplateFolder(folder: folder);
+          await search(
+            tester,
+            AppStrings.templateFolderTitle,
+            size: Size(width, 1600),
+            scale: scale,
+          );
+          expect(tester.takeException(), isNull);
+          final tile = result(SettingsKeys.templateFolder);
+          final title = paragraph(tester, tile, AppStrings.templateFolderTitle);
+          final second = paragraph(tester, tile, 'A folder with');
+          // One column: the value is under the title, both as wide as the
+          // row is between its icon and its chevron.
+          expect(title.constraints.maxWidth, second.constraints.maxWidth);
+          expect(
+            title.constraints.maxWidth,
+            greaterThan(width - 2 * kMinInteractiveDimension - 40),
+          );
+          expect(
+            tester.getTopLeft(find.byWidget(_widgetOf(tester, second))).dy,
+            greaterThan(
+              tester.getBottomLeft(find.byWidget(_widgetOf(tester, title))).dy -
+                  1,
+            ),
+          );
+          final chevron = find.descendant(
+            of: tile,
+            matching: find.byIcon(Icons.chevron_right),
+          );
+          expect(tester.getTopRight(chevron).dx, greaterThan(width - 40));
+          // The path is cut rather than listed in full.
+          expect(second.didExceedMaxLines, isTrue);
+        });
+      }
+    }
+    // end of a result
+  });
 }
+
+/// The widget that [paragraph] draws the text of.
+Widget _widgetOf(WidgetTester tester, RenderParagraph paragraph) =>
+    tester.allWidgets.whereType<RichText>().firstWhere(
+      (w) => identical(tester.renderObject(find.byWidget(w)), paragraph),
+    );
 
 /// The keys of the widget at [element] and of those it is drawn in.
 Iterable<Key> _keysAbove(Element element) sync* {

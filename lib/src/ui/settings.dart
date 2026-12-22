@@ -348,25 +348,20 @@ final class _SettingsBodyState extends State<SettingsBody> {
               'settings-search-${(entry.rowKey as ValueKey<String>).value}',
             ),
             title: Text(entry.title),
+            // The value goes on with the area: beside the title, a long one
+            // left it no room.
             subtitle: Text(
-              entry.place,
+              [entry.place, ?value].join(' · '),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
+              // Two lines' worth of text, in as many lines as the text size
+              // makes of it.
+              maxLines: (MediaQuery.textScalerOf(context).scale(20) / 10)
+                  .ceil(),
+              overflow: TextOverflow.ellipsis,
             ),
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (value != null)
-                  Text(
-                    value,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                const Icon(Icons.chevron_right),
-              ],
-            ),
+            trailing: const Icon(Icons.chevron_right),
             onTap: () => _openEntry(entry),
           ),
       ],

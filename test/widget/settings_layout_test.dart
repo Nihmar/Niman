@@ -527,14 +527,11 @@ void main() {
       expect(
         find.descendant(
           of: result,
-          matching: find.text(AppStrings.settingsSectionEditor),
-        ),
-        findsOne,
-      );
-      expect(
-        find.descendant(
-          of: result,
-          matching: find.text(AppStrings.indentWidthValue(2)),
+          matching: find.text(
+            '${AppStrings.settingsSectionEditor} · '
+            '${AppStrings.indentWidthValue(2)}',
+            findRichText: true,
+          ),
         ),
         findsOne,
       );
