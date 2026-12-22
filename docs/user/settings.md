@@ -249,7 +249,7 @@ leave the file at its next write.
 | `comicShowClock` | false | Full screen shows the time of day over the comic |
 | `comicShowBattery` | false | Full screen shows the battery level beside the clock |
 | `deviceNavigation` | none (= the library's `navigation`) | This device's own navigation, same shape as `navigation`, set by **Only on this device**; while there, it wins |
-| `deviceHome` | none (= the library's Home) | This device's own Home, the object `.niman/home.json` would hold, set by **Only on this device**; while there, it wins |
+| `deviceHome` | none (= the library's Home) | This device's own Home, the object `.niman/home.json` would hold, the phone's sizes with it, set by **Only on this device**; while there, it wins |
 
 The five folder keys — `listNoteFolder`, `templateFolder`,
 `attachmentsFolder`, `annotationsFolder`, `captureFolder` — are paths

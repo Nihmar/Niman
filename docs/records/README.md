@@ -35,6 +35,7 @@ block-parser plans followed on 2026-11-26.
 | [search-rework.md](search-rework.md) | What the search could not do and the plan to fix it in three phases; phase 1, one query language — the grammar's decisions, the filters left out, and what each filter costs at a million notes (#1511, #1502) |
 | [sync.md](sync.md) | Note history and WebDAV sync: the decisions, settled before the code |
 | [history-store.md](history-store.md) | The history as objects, deltas and an append-only log, with nothing flushed on a save's path (#1148) |
+| [home-phone-sizes.md](home-phone-sizes.md) | The Home on a phone: a tile's own width and height, where the two columns put it, the least each kind is useful at, editing in place, what an older build does to the sizes (#535) |
 | [index-reconcile.md](index-reconcile.md) | The index scan, a directory at a time with bounded memory (#302) |
 | [transcription.md](transcription.md) | On-device speech-to-text with `whisper_ggml` |
 | [ocr.md](ocr.md) | Text recognition with Tesseract, engine and languages downloaded on demand (#532) |

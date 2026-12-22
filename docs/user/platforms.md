@@ -677,8 +677,10 @@ most, in the order of the list above it — and More is always the last.
 ## Home
 
 On Linux, Windows and an Android tablet the [Home](home.md) is a grid
-of tiles; on a phone it is a column of the same tiles. One Home, one file:
-only the shape changes. The grid asks for 640 px of room, and that is all
+of tiles; on a phone, Android or iOS, it is a column of the same tiles, at
+sizes of its own. One Home, one file: only the shape changes. Both are
+edited in place, by dragging or by menu; a finger presses a tile a moment
+before it drags it, a mouse does not. The grid asks for 640 px of room, and that is all
 it asks: a phone turned to landscape is a phone still, with the phone's
 bottom bar and one screen at a time, but its Home has the room and so is
 the grid.
