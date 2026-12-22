@@ -17,7 +17,8 @@ import 'package:niman/src/epub/epub_text_bytes.dart';
 import 'package:xml/xml.dart';
 
 /// Opens the written book at [patched] as a book, whose entries named in
-/// [replaced] now hold what they map to. Throws whatever says it does not.
+/// [replaced], the added ones among them, hold what they map to. Throws
+/// whatever says it does not.
 ///
 /// A function with no state, so that a caller can pass its own to
 /// `saveEpubEdits`; it runs in the save's isolate.
@@ -34,17 +35,20 @@ const Set<String> _xmlExtensions = {'.xhtml', '.opf', '.ncx', '.xml'};
 /// Holds the zip at [patched] to the one at [original]: every entry that was
 /// not replaced is the same bytes from its header to its descriptor and its
 /// directory row differs only in where the record is; every replaced entry
-/// reads back as what it was given; the end of the zip, its comment too, is
-/// the same. Throws [EpubSaveUnverified].
+/// reads back as what it was given; the entries of [removed] are gone, those
+/// of [added] are the last and hold what they were given; the end of the zip,
+/// its comment too, is the same. Throws [EpubSaveUnverified].
 void verifyPatchedZip(
   String original,
   String patched,
-  Map<String, Uint8List> replacements,
-) {
+  Map<String, Uint8List> replacements, {
+  Map<String, Uint8List> added = const {},
+  Set<String> removed = const {},
+}) {
   final before = File(original).openSync();
   final after = File(patched).openSync();
   try {
-    _verify(before, after, replacements);
+    _verify(before, after, replacements, added, removed);
   } on ZipUnsupported catch (error) {
     throw EpubSaveUnverified('the written zip is not sound: ${error.detail}');
   } finally {
@@ -57,40 +61,65 @@ void _verify(
   RandomAccessFile before,
   RandomAccessFile after,
   Map<String, Uint8List> replacements,
+  Map<String, Uint8List> added,
+  Set<String> removed,
 ) {
   final a = ZipLayout.read(before);
   final b = ZipLayout.read(after);
-  if (a.entries.length != b.entries.length) {
-    throw const EpubSaveUnverified('the number of entries changed');
-  }
-  for (var i = 0; i < a.entries.length; i++) {
-    final entry = a.entries[i];
-    if (entry.name != b.entries[i].name ||
-        a.byPlace[i].name != b.byPlace[i].name) {
-      throw EpubSaveUnverified('"${entry.name}" is not where it was');
+  void sameOrder(List<ZipEntry> was, List<ZipEntry> now) {
+    final expected = [
+      for (final entry in was)
+        if (!removed.contains(entry.name)) entry.name,
+      ...added.keys,
+    ];
+    if (expected.length != now.length) {
+      throw const EpubSaveUnverified('the number of entries is not as asked');
+    }
+    for (final (i, name) in expected.indexed) {
+      if (name != now[i].name) {
+        throw EpubSaveUnverified('"$name" is not where it should be');
+      }
     }
   }
+
+  sameOrder(a.entries, b.entries);
+  sameOrder(a.byPlace, b.byPlace);
   final buffer = Uint8List(_chunk);
   final other = Uint8List(_chunk);
+  var j = 0;
   for (final (i, entry) in a.byPlace.indexed) {
-    final now = b.byPlace[i];
+    if (removed.contains(entry.name)) continue;
+    final at = j++;
+    final now = b.byPlace[at];
     final changed = replacements.containsKey(entry.name);
     _sameRow(a, b, entry, now, changed);
     if (changed) {
-      _replaced(before, after, a, b, i, replacements[entry.name]!);
+      _replaced(before, after, a, b, i, at, replacements[entry.name]!);
     } else {
       _sameBytes(
         before,
         after,
         (entry.localOffset, a.recordEnd(i)),
-        (now.localOffset, b.recordEnd(i)),
+        (now.localOffset, b.recordEnd(at)),
         buffer,
         other,
         entry.name,
       );
     }
   }
-  _sameEnd(before, after, a, b);
+  for (final MapEntry(key: name, value: content) in added.entries) {
+    final read = readZipEntry(after, b, b.named(name)!, limit: content.length);
+    if (!_equal(read, content)) {
+      throw EpubSaveUnverified('"$name" does not read back as given');
+    }
+  }
+  _sameEnd(
+    before,
+    after,
+    a,
+    b,
+    sameDirectory: added.isEmpty && removed.isEmpty,
+  );
 }
 
 /// The directory row of [was] and of [now] are the same bytes, but the
@@ -135,10 +164,11 @@ void _replaced(
   ZipLayout a,
   ZipLayout b,
   int index,
+  int newIndex,
   Uint8List content,
 ) {
   final was = a.byPlace[index];
-  final now = b.byPlace[index];
+  final now = b.byPlace[newIndex];
   final read = readZipEntry(after, b, now, limit: content.length);
   if (!_equal(read, content)) {
     throw EpubSaveUnverified('"${was.name}" does not read back as given');
@@ -154,7 +184,7 @@ void _replaced(
     after,
     now,
     _nameBytes(b, now),
-    b.recordEnd(index),
+    b.recordEnd(newIndex),
   );
   if (newLocal.hasDescriptor) {
     throw EpubSaveUnverified('"${was.name}" still has a data descriptor');
@@ -168,7 +198,7 @@ void _replaced(
     before,
     after,
     tail,
-    (newLocal.dataEnd(now), b.recordEnd(index)),
+    (newLocal.dataEnd(now), b.recordEnd(newIndex)),
     Uint8List(1 << 16),
     Uint8List(1 << 16),
     was.name,
@@ -206,21 +236,24 @@ Uint8List _nameBytes(ZipLayout layout, ZipEntry entry) => Uint8List.sublistView(
   entry.at + zipRowFixed + entry.nameLength,
 );
 
-/// What follows the directory, but for where the directory starts.
+/// What follows the directory, but for where the directory starts and, unless
+/// it is the [sameDirectory], how many rows and bytes it has.
 void _sameEnd(
   RandomAccessFile before,
   RandomAccessFile after,
   ZipLayout a,
-  ZipLayout b,
-) {
+  ZipLayout b, {
+  required bool sameDirectory,
+}) {
   final one = readExactly(before, a.directoryEnd, a.length - a.directoryEnd);
   final two = readExactly(after, b.directoryEnd, b.length - b.directoryEnd);
   if (one.length != two.length) {
     throw const EpubSaveUnverified('the end of the zip changed its length');
   }
-  final field = a.endAt - a.directoryEnd + 16;
+  final record = a.endAt - a.directoryEnd;
+  final from = record + (sameDirectory ? 16 : 8);
   for (var i = 0; i < one.length; i++) {
-    if ((i < field || i >= field + 4) && one[i] != two[i]) {
+    if ((i < from || i >= record + 20) && one[i] != two[i]) {
       throw EpubSaveUnverified('the end of the zip differs at byte $i');
     }
   }

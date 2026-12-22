@@ -6,6 +6,8 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/epub/edit/epub_edit_verify.dart';
+import 'package:niman/src/epub/edit/epub_save_failure.dart';
 import 'package:niman/src/epub/edit/zip_patch.dart';
 import 'package:niman/src/epub/edit/zip_unsupported.dart';
 import 'package:path/path.dart' as p;
@@ -454,6 +456,124 @@ void main() {
       expect(
         ZipInspection.read(path('out.zip')).contents[resolved],
         _bytes('new'),
+      );
+    });
+  });
+
+  group('entries added and taken out (a cover)', () {
+    ZipInspection change(
+      BuiltZip built, {
+      Map<String, Uint8List> replaced = const {},
+      Map<String, Uint8List> added = const {},
+      Set<String> removed = const {},
+    }) {
+      built.writeTo(path('in.zip'));
+      patchZip(
+        path('in.zip'),
+        replaced,
+        path('out.zip'),
+        added: added,
+        removed: removed,
+      );
+      verifyPatchedZip(
+        path('in.zip'),
+        path('out.zip'),
+        replaced,
+        added: added,
+        removed: removed,
+      );
+      return ZipInspection.read(path('out.zip'));
+    }
+
+    test('a new file is last, stored, and every record is as it was', () {
+      final built = buildZip(epubParts(streamed: true), comment: 'a comment');
+      final out = change(built, added: {'OEBPS/cover.jpg': _bytes('picture')});
+      final before = ZipInspection.read(path('in.zip'));
+      expect(out.fileOrder, [...before.fileOrder, 'OEBPS/cover.jpg']);
+      expect(out.directoryOrder, [...before.directoryOrder, 'OEBPS/cover.jpg']);
+      for (final name in before.fileOrder) {
+        expect(out.records[name], before.records[name], reason: name);
+        expect(out.rows[name], before.rows[name], reason: name);
+      }
+      // The comment follows the end record.
+      expect(out.tail.sublist(22), before.tail.sublist(22));
+      final read = ZipDecoder().decodeBytes(out.bytes, verify: true);
+      final file = read.findFile('OEBPS/cover.jpg')!;
+      expect(file.compression, CompressionType.none);
+      expect(file.readBytes(), _bytes('picture'));
+      expect(read.length, before.fileOrder.length + 1);
+    });
+
+    test('a file taken out leaves the others as they were', () {
+      final built = buildZip(epubParts(extras: true));
+      final out = change(built, removed: {'OEBPS/c1.xhtml'});
+      final before = ZipInspection.read(path('in.zip'));
+      expect(out.fileOrder, [...before.fileOrder]..remove('OEBPS/c1.xhtml'));
+      expect(out.fileOrder.first, 'mimetype');
+      for (final name in out.fileOrder) {
+        expect(out.records[name], before.records[name], reason: name);
+        expect(out.rows[name], before.rows[name], reason: name);
+      }
+      expect(ZipDecoder().decodeBytes(out.bytes).length, out.fileOrder.length);
+    });
+
+    test('all three at once, the new name not ASCII', () {
+      final out = change(
+        buildZip(epubParts()),
+        replaced: {'OEBPS/content.opf': _bytes('<package/>')},
+        added: {'OEBPS/im\u00e0genes/cover.png': _bytes('png')},
+        removed: {'OEBPS/picture.png'},
+      );
+      expect(out.contents['OEBPS/content.opf'], _bytes('<package/>'));
+      expect(out.contents.containsKey('OEBPS/picture.png'), isFalse);
+      final read = ZipDecoder().decodeBytes(out.bytes);
+      expect(
+        read.findFile('OEBPS/im\u00e0genes/cover.png')!.readBytes(),
+        _bytes('png'),
+      );
+    });
+
+    test('mimetype is not taken out, nor a name added twice', () {
+      buildZip(epubParts()).writeTo(path('in.zip'));
+      for (final call in [
+        () => patchZip(
+          path('in.zip'),
+          {},
+          path('out.zip'),
+          removed: {'mimetype'},
+        ),
+        () => patchZip(
+          path('in.zip'),
+          {},
+          path('out.zip'),
+          added: {'OEBPS/c1.xhtml': _bytes('x')},
+        ),
+      ]) {
+        expect(call, throwsA(isA<ZipEntryNotReplaceable>()));
+      }
+      expect(File(path('out.zip')).existsSync(), isFalse);
+    });
+
+    test('a file added or taken out unasked fails the check', () {
+      buildZip(epubParts()).writeTo(path('in.zip'));
+      patchZip(
+        path('in.zip'),
+        {},
+        path('out.zip'),
+        added: {'OEBPS/cover.jpg': _bytes('picture')},
+      );
+      expect(
+        () => verifyPatchedZip(path('in.zip'), path('out.zip'), {}),
+        throwsA(isA<EpubSaveUnverified>()),
+      );
+      expect(
+        () => verifyPatchedZip(
+          path('in.zip'),
+          path('out.zip'),
+          {},
+          added: {'OEBPS/cover.jpg': _bytes('another')},
+        ),
+        throwsA(isA<EpubSaveUnverified>()),
       );
     });
   });
