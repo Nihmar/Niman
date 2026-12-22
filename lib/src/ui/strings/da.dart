@@ -927,6 +927,8 @@ final class DanishStrings extends Strings {
   String get epubStatusClockTitle => 'Klokkeslæt i fuld skærm';
   @override
   String get epubStatusBatteryTitle => 'Batteri i fuld skærm';
+  @override
+  String get epubStatusSubtitle => 'Mens du læser en bog i fuld skærm';
 
   // Books: read aloud (#1276).
   @override

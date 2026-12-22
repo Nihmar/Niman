@@ -496,6 +496,7 @@ final class AppStrings {
   /// The clock and the battery in full screen (#1414).
   static String get epubStatusClockTitle => _s.epubStatusClockTitle;
   static String get epubStatusBatteryTitle => _s.epubStatusBatteryTitle;
+  static String get epubStatusSubtitle => _s.epubStatusSubtitle;
 
   // Books: read aloud (#1276).
   static String get readAloud => _s.readAloud;

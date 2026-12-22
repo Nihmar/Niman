@@ -959,6 +959,8 @@ final class SlovakStrings extends Strings {
   String get epubStatusClockTitle => 'Čas na celej obrazovke';
   @override
   String get epubStatusBatteryTitle => 'Batéria na celej obrazovke';
+  @override
+  String get epubStatusSubtitle => 'Pri čítaní knihy na celej obrazovke';
 
   // Books: read aloud (#1276).
   @override

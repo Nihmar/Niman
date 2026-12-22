@@ -388,6 +388,7 @@ abstract base class Strings {
   // Books: the clock and the battery in full screen (#1414).
   String get epubStatusClockTitle;
   String get epubStatusBatteryTitle;
+  String get epubStatusSubtitle;
 
   // Books: read aloud (#1276).
   String get readAloud;

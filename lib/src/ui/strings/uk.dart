@@ -987,6 +987,8 @@ final class UkrainianStrings extends Strings {
   String get epubStatusClockTitle => 'Час на весь екран';
   @override
   String get epubStatusBatteryTitle => 'Батарея на весь екран';
+  @override
+  String get epubStatusSubtitle => 'Під час читання книги на весь екран';
 
   // Books: read aloud (#1276).
   @override

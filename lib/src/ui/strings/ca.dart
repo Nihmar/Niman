@@ -945,6 +945,9 @@ final class CatalanStrings extends Strings {
   String get epubStatusClockTitle => 'Hora a pantalla completa';
   @override
   String get epubStatusBatteryTitle => 'Bateria a pantalla completa';
+  @override
+  String get epubStatusSubtitle =>
+      'Mentre llegeixes un llibre a pantalla completa';
 
   // Books: read aloud (#1276).
   @override

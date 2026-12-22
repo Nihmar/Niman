@@ -964,6 +964,8 @@ final class GermanStrings extends Strings {
   String get epubStatusClockTitle => 'Uhrzeit im Vollbild';
   @override
   String get epubStatusBatteryTitle => 'Akkustand im Vollbild';
+  @override
+  String get epubStatusSubtitle => 'Beim Lesen eines Buchs im Vollbild';
 
   // Books: read aloud (#1276).
   @override

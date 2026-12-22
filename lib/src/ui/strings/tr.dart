@@ -890,6 +890,8 @@ final class TurkishStrings extends Strings {
   String get epubStatusClockTitle => 'Tam ekranda saat';
   @override
   String get epubStatusBatteryTitle => 'Tam ekranda pil';
+  @override
+  String get epubStatusSubtitle => 'Tam ekranda kitap okurken';
 
   // Books: read aloud (#1276).
   @override

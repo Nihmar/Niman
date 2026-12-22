@@ -917,6 +917,8 @@ final class LatvianStrings extends Strings {
   String get epubStatusClockTitle => 'Laiks pilnekrānā';
   @override
   String get epubStatusBatteryTitle => 'Akumulators pilnekrānā';
+  @override
+  String get epubStatusSubtitle => 'Lasot grāmatu pilnekrānā';
 
   // Books: read aloud (#1276).
   @override

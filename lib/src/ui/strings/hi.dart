@@ -910,6 +910,8 @@ final class HindiStrings extends Strings {
   String get epubStatusClockTitle => 'पूर्ण स्क्रीन में समय';
   @override
   String get epubStatusBatteryTitle => 'पूर्ण स्क्रीन में बैटरी';
+  @override
+  String get epubStatusSubtitle => 'पूर्ण स्क्रीन में किताब पढ़ते समय';
 
   // Books: read aloud (#1276).
   @override

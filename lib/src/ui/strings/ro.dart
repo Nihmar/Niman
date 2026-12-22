@@ -975,6 +975,8 @@ final class RomanianStrings extends Strings {
   String get epubStatusClockTitle => 'Ora pe tot ecranul';
   @override
   String get epubStatusBatteryTitle => 'Bateria pe tot ecranul';
+  @override
+  String get epubStatusSubtitle => 'Când citești o carte pe tot ecranul';
 
   // Books: read aloud (#1276).
   @override

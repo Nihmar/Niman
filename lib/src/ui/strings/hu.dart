@@ -917,6 +917,8 @@ final class HungarianStrings extends Strings {
   String get epubStatusClockTitle => 'Idő teljes képernyőn';
   @override
   String get epubStatusBatteryTitle => 'Akkumulátor teljes képernyőn';
+  @override
+  String get epubStatusSubtitle => 'Könyv olvasása közben, teljes képernyőn';
 
   // Books: read aloud (#1276).
   @override

@@ -958,6 +958,9 @@ final class DutchStrings extends Strings {
   String get epubStatusClockTitle => 'Tijd op volledig scherm';
   @override
   String get epubStatusBatteryTitle => 'Batterij op volledig scherm';
+  @override
+  String get epubStatusSubtitle =>
+      'Tijdens het lezen van een boek op volledig scherm';
 
   // Books: read aloud (#1276).
   @override

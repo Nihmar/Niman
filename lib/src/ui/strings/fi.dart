@@ -931,6 +931,8 @@ final class FinnishStrings extends Strings {
   String get epubStatusClockTitle => 'Kello koko näytössä';
   @override
   String get epubStatusBatteryTitle => 'Akku koko näytössä';
+  @override
+  String get epubStatusSubtitle => 'Kun luet kirjaa koko näytössä';
 
   // Books: read aloud (#1276).
   @override

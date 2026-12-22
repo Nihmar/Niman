@@ -939,6 +939,8 @@ final class SwedishStrings extends Strings {
   String get epubStatusClockTitle => 'Klocka i helskärm';
   @override
   String get epubStatusBatteryTitle => 'Batteri i helskärm';
+  @override
+  String get epubStatusSubtitle => 'När du läser en bok i helskärm';
 
   // Books: read aloud (#1276).
   @override

@@ -946,6 +946,8 @@ final class IcelandicStrings extends Strings {
   String get epubStatusClockTitle => 'Klukka á fullum skjá';
   @override
   String get epubStatusBatteryTitle => 'Hleðsla á fullum skjá';
+  @override
+  String get epubStatusSubtitle => 'Þegar þú lest bók á fullum skjá';
 
   // Books: read aloud (#1276).
   @override

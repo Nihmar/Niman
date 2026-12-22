@@ -961,6 +961,8 @@ final class LithuanianStrings extends Strings {
   String get epubStatusClockTitle => 'Laikas visame ekrane';
   @override
   String get epubStatusBatteryTitle => 'Baterija visame ekrane';
+  @override
+  String get epubStatusSubtitle => 'Skaitant knygą visame ekrane';
 
   // Books: read aloud (#1276).
   @override

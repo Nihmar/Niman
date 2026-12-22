@@ -948,6 +948,8 @@ final class BulgarianStrings extends Strings {
   String get epubStatusClockTitle => 'Час на цял екран';
   @override
   String get epubStatusBatteryTitle => 'Батерия на цял екран';
+  @override
+  String get epubStatusSubtitle => 'Докато четете книга на цял екран';
 
   // Books: read aloud (#1276).
   @override

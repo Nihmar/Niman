@@ -995,6 +995,8 @@ final class PolishStrings extends Strings {
   String get epubStatusClockTitle => 'Godzina na pełnym ekranie';
   @override
   String get epubStatusBatteryTitle => 'Bateria na pełnym ekranie';
+  @override
+  String get epubStatusSubtitle => 'Podczas czytania książki na pełnym ekranie';
 
   // Books: read aloud (#1276).
   @override

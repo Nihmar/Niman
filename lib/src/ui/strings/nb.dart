@@ -929,6 +929,8 @@ final class NorwegianStrings extends Strings {
   String get epubStatusClockTitle => 'Klokke i fullskjerm';
   @override
   String get epubStatusBatteryTitle => 'Batteri i fullskjerm';
+  @override
+  String get epubStatusSubtitle => 'Mens du leser en bok i fullskjerm';
 
   // Books: read aloud (#1276).
   @override

@@ -810,6 +810,8 @@ final class ChineseStrings extends Strings {
   String get epubStatusClockTitle => '全屏时间';
   @override
   String get epubStatusBatteryTitle => '全屏电池';
+  @override
+  String get epubStatusSubtitle => '全屏阅读图书时';
 
   // Books: read aloud (#1276).
   @override

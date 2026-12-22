@@ -972,6 +972,9 @@ final class FrenchStrings extends Strings {
   String get epubStatusClockTitle => 'Heure en plein écran';
   @override
   String get epubStatusBatteryTitle => 'Batterie en plein écran';
+  @override
+  String get epubStatusSubtitle =>
+      'Pendant la lecture d’un livre en plein écran';
 
   // Books: read aloud (#1276).
   @override

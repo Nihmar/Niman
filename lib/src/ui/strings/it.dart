@@ -954,6 +954,8 @@ final class ItalianStrings extends Strings {
   String get epubStatusClockTitle => 'Ora a schermo intero';
   @override
   String get epubStatusBatteryTitle => 'Batteria a schermo intero';
+  @override
+  String get epubStatusSubtitle => 'Mentre leggi un libro a schermo intero';
 
   // Books: read aloud (#1276).
   @override

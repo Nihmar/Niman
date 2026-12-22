@@ -928,6 +928,8 @@ final class EnglishStrings extends Strings {
   String get epubStatusClockTitle => 'Time in full screen';
   @override
   String get epubStatusBatteryTitle => 'Battery in full screen';
+  @override
+  String get epubStatusSubtitle => 'While reading a book in full screen';
 
   // Books: read aloud (#1276).
   @override

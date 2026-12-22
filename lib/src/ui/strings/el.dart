@@ -966,6 +966,8 @@ final class GreekStrings extends Strings {
   String get epubStatusClockTitle => 'Ώρα σε πλήρη οθόνη';
   @override
   String get epubStatusBatteryTitle => 'Μπαταρία σε πλήρη οθόνη';
+  @override
+  String get epubStatusSubtitle => 'Όταν διαβάζετε βιβλίο σε πλήρη οθόνη';
 
   // Books: read aloud (#1276).
   @override

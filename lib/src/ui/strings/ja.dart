@@ -821,6 +821,8 @@ final class JapaneseStrings extends Strings {
   String get epubStatusClockTitle => '全画面の時刻';
   @override
   String get epubStatusBatteryTitle => '全画面のバッテリー';
+  @override
+  String get epubStatusSubtitle => '本を全画面で読んでいるとき';
 
   // Books: read aloud (#1276).
   @override

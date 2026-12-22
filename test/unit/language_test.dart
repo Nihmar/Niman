@@ -596,6 +596,7 @@ void main() {
         'settingsStudyStartOver': () => AppStrings.settingsStudyStartOver,
         'editorKindSourceSubtitle': () => AppStrings.editorKindSourceSubtitle,
         'ocrAlsoTitle': () => AppStrings.ocrAlsoTitle,
+        'epubStatusSubtitle': () => AppStrings.epubStatusSubtitle,
       };
 
       test('no language answers the English text', () {

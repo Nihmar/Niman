@@ -950,6 +950,8 @@ final class SlovenianStrings extends Strings {
   String get epubStatusClockTitle => 'Ura prek celotnega zaslona';
   @override
   String get epubStatusBatteryTitle => 'Baterija prek celotnega zaslona';
+  @override
+  String get epubStatusSubtitle => 'Med branjem knjige na celotnem zaslonu';
 
   // Books: read aloud (#1276).
   @override

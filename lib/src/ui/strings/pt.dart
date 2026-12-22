@@ -941,6 +941,8 @@ final class PortugueseStrings extends Strings {
   String get epubStatusClockTitle => 'Hora em ecrã inteiro';
   @override
   String get epubStatusBatteryTitle => 'Bateria em ecrã inteiro';
+  @override
+  String get epubStatusSubtitle => 'Ao ler um livro em ecrã inteiro';
 
   // Books: read aloud (#1276).
   @override

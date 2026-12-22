@@ -946,6 +946,8 @@ final class MacedonianStrings extends Strings {
   String get epubStatusClockTitle => 'Време на целосен екран';
   @override
   String get epubStatusBatteryTitle => 'Батерија на целосен екран';
+  @override
+  String get epubStatusSubtitle => 'Додека читате книга на цел екран';
 
   // Books: read aloud (#1276).
   @override

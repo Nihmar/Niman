@@ -983,6 +983,8 @@ final class BelarusianStrings extends Strings {
   String get epubStatusClockTitle => 'Час на ўвесь экран';
   @override
   String get epubStatusBatteryTitle => 'Батарэя на ўвесь экран';
+  @override
+  String get epubStatusSubtitle => 'Падчас чытання кнігі на ўвесь экран';
 
   // Books: read aloud (#1276).
   @override

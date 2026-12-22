@@ -936,6 +936,8 @@ final class GalicianStrings extends Strings {
   String get epubStatusClockTitle => 'Hora a pantalla completa';
   @override
   String get epubStatusBatteryTitle => 'Batería a pantalla completa';
+  @override
+  String get epubStatusSubtitle => 'Mentres les un libro a pantalla completa';
 
   // Books: read aloud (#1276).
   @override

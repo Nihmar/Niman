@@ -987,6 +987,8 @@ final class BosnianStrings extends Strings {
   String get epubStatusClockTitle => 'Vrijeme na cijelom ekranu';
   @override
   String get epubStatusBatteryTitle => 'Baterija na cijelom ekranu';
+  @override
+  String get epubStatusSubtitle => 'Dok čitate knjigu na cijelom ekranu';
 
   // Books: read aloud (#1276).
   @override

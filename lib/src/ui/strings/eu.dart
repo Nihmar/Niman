@@ -937,6 +937,8 @@ final class BasqueStrings extends Strings {
   String get epubStatusClockTitle => 'Ordua pantaila osoan';
   @override
   String get epubStatusBatteryTitle => 'Bateria pantaila osoan';
+  @override
+  String get epubStatusSubtitle => 'Liburu bat pantaila osoan irakurtzean';
 
   // Books: read aloud (#1276).
   @override

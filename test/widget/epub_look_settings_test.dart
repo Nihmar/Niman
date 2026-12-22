@@ -6,6 +6,7 @@ import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/ui/settings.dart';
 import 'package:niman/src/ui/settings_keys.dart';
+import 'package:niman/src/ui/strings.dart';
 
 import '../fakes/fake_library_session.dart';
 
@@ -66,6 +67,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('settings-area-appearance')));
     await tester.pumpAndSettle();
+
+    // Their titles do not name the books: the line under them does.
+    expect(find.text(AppStrings.epubStatusSubtitle), findsNWidgets(2));
 
     await tester.ensureVisible(find.byKey(SettingsKeys.epubStatusClock));
     await tester.tap(find.byKey(SettingsKeys.epubStatusClock));
