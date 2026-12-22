@@ -2,6 +2,7 @@
 // now grouped under headings, and every setting with more than two
 // choices is a row showing its current value, changed in a dialog.
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/language.dart';
@@ -11,6 +12,7 @@ import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/dictionary/dictionary_providers.dart';
 import 'package:niman/src/library/new_item_folder.dart';
+import 'package:niman/src/ui/keyboard_presence.dart';
 import 'package:niman/src/ui/keyboard_shortcuts.dart';
 import 'package:niman/src/ui/settings.dart';
 import 'package:niman/src/ui/settings_area_rows.dart';
@@ -391,6 +393,42 @@ void main() {
     await tester.tap(row);
     await tester.pumpAndSettle();
     expect(find.byType(KeyboardShortcutsScreen), findsOneWidget);
+  });
+
+  // Settings listened for a keyboard of its own, from when it was opened: one
+  // the app had already seen did not count, and the row stayed disabled.
+  testWidgets('a keyboard seen before Settings opened enables the shortcuts', (
+    tester,
+  ) async {
+    final wasAttached = KeyboardPresence.shared.attached;
+    addTearDown(() => KeyboardPresence.shared.attached = wasAttached);
+    bool enabled() => tester
+        .widget<ListTile>(
+          find.descendant(
+            of: find.byKey(const Key('keyboard-shortcuts')),
+            matching: find.byType(ListTile),
+          ),
+        )
+        .enabled;
+
+    KeyboardPresence.shared.attached = false;
+    // The binding drops the handlers between tests: listening again, as the
+    // app does from its start.
+    KeyboardPresence.shared
+      ..stopListening()
+      ..listen();
+    await pump(tester);
+    expect(enabled(), isFalse);
+
+    // The first press is heard with Settings open too.
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await tester.pumpAndSettle();
+    expect(enabled(), isTrue);
+
+    // Settings closed and opened again: still there.
+    await tester.pumpWidget(const SizedBox.shrink());
+    await pump(tester);
+    expect(enabled(), isTrue);
   });
 
   // The sentence saying why the shortcuts cannot be opened sat where the

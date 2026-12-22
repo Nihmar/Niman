@@ -39,6 +39,7 @@ final class SettingsBody extends StatefulWidget {
     this.libraryRows = true,
     this.target,
     this.host = const SettingsHost(),
+    this.keyboard,
     super.key,
   });
 
@@ -80,6 +81,10 @@ final class SettingsBody extends StatefulWidget {
   /// What the Features area asks of the shell (#1109).
   final SettingsHost host;
 
+  /// Whether a physical keyboard has been seen: the app's own answer when
+  /// null, so that one seen before Settings opened counts.
+  final KeyboardPresence? keyboard;
+
   @override
   State<SettingsBody> createState() => _SettingsBodyState();
 }
@@ -87,7 +92,9 @@ final class SettingsBody extends StatefulWidget {
 final class _SettingsBodyState extends State<SettingsBody> {
   String? _libraryName;
   String? _version;
-  late final KeyboardPresence _keyboard;
+
+  KeyboardPresence get _keyboard => widget.keyboard ?? KeyboardPresence.shared;
+
   final _searchController = TextEditingController();
   Timer? _searchDebounce;
   int _searchToken = 0;
@@ -105,8 +112,6 @@ final class _SettingsBodyState extends State<SettingsBody> {
   @override
   void initState() {
     super.initState();
-    _keyboard = KeyboardPresence();
-    _keyboard.listen();
     unawaited(_load());
     // Opened at a row (the palette's settings results, #229): the area
     // opens once there is a tree to push its screen onto.
@@ -122,9 +127,6 @@ final class _SettingsBodyState extends State<SettingsBody> {
   void dispose() {
     _searchDebounce?.cancel();
     _searchController.dispose();
-    _keyboard
-      ..stopListening()
-      ..dispose();
     super.dispose();
   }
 
