@@ -109,6 +109,48 @@ final class JapaneseStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1件の設定が見つかりました' : '$count件の設定が見つかりました';
   @override
+  String get settingsSearchNothing => 'この名前の設定はありません。短い言葉で試すか、次を開いてください:';
+  @override
+  String get settingsSearchFeaturesHint => 'オンにできるものすべて';
+  @override
+  String get settingsWordsThemes => 'ダークモード, ライト, 暗い, 夜, 色, 配色';
+  @override
+  String get settingsWordsTextSize => '大きい文字, 小さい文字, ズーム, 拡大, フォントサイズ';
+  @override
+  String get settingsWordsSpelling => 'スペル, つづり, 誤字, 間違い, 赤い下線';
+  @override
+  String get settingsWordsSync => 'バックアップ, クラウド, パスワード, アカウント, 他の端末';
+  @override
+  String get settingsWordsShortcuts => 'キー, キーの組み合わせ, ホットキー';
+  @override
+  String get settingsWordsFolders => '場所, 保存先, ディレクトリ';
+  @override
+  String get settingsWordsClock => '時計, 時間';
+  @override
+  String get settingsWordsTray => '最小化, バックグラウンド, アイコン, 閉じるボタン';
+  @override
+  String get settingsWordsFeatures => 'プリセット, オンにする, オフにする, 隠す, シンプル';
+  @override
+  String get settingsWordsAbout => 'このアプリについて, バージョン, 情報, ヘルプ, 問題を報告';
+  @override
+  String get settingsWordsProperties => 'メタデータ, ヘッダー, 項目';
+  @override
+  String get settingsWordsOcr => 'スキャン, 写真, 画像の文字';
+  @override
+  String get settingsWordsTranscription => '音声, 口述, 音声入力, 録音';
+  @override
+  String get settingsWordsTrash => '復元, 元に戻す, 削除したノート, 以前のバージョン';
+  @override
+  String get settingsWordsReminders => '通知, お知らせ, アラーム';
+  @override
+  String get settingsWordsNavigation => '下のバー, タブ, メニュー, 開始ページ';
+  @override
+  String get settingsWordsStudy => '単語カード, 間隔反復, デッキ, 復習';
+  @override
+  String get settingsWordsIndex => '修復, ノートが見つからない, 検索できない';
+  @override
+  String get settingsWordsDictionaries => '意味, 定義, 単語を調べる, 語彙';
+  @override
   String get settingsToggleOn => 'オン';
   @override
   String get settingsToggleOff => 'オフ';

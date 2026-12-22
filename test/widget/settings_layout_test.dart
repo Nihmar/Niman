@@ -23,6 +23,7 @@ import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/settings_search.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../fakes/fake_library_session.dart';
 import '../fakes/idle_dictionary_installation.dart';
@@ -31,6 +32,13 @@ void main() {
   late FakeLibrarySession controller;
 
   setUp(() async {
+    PackageInfo.setMockInitialValues(
+      appName: 'Niman',
+      packageName: 'dev.niman.niman',
+      version: '1.2.3',
+      buildNumber: '1',
+      buildSignature: '',
+    );
     controller = FakeLibrarySession();
     await controller.open('/fake/library', create: true);
   });
@@ -701,14 +709,11 @@ void main() {
       expect(
         find.descendant(
           of: result,
-          matching: find.text(AppStrings.settingsSectionEditor),
-        ),
-        findsOne,
-      );
-      expect(
-        find.descendant(
-          of: result,
-          matching: find.text(AppStrings.indentWidthValue(2)),
+          matching: find.text(
+            '${AppStrings.settingsSectionEditor} · '
+            '${AppStrings.indentWidthValue(2)}',
+            findRichText: true,
+          ),
         ),
         findsOne,
       );
@@ -751,18 +756,15 @@ void main() {
     ) async {
       await search(tester, 'trash');
       expect(tester.takeException(), isNull);
-      final keys = tester
-          .widgetList<ListTile>(find.byType(ListTile))
-          .map((tile) => tile.key)
-          .whereType<Key>()
-          .toList();
+      final keys = [
+        for (final widget in tester.allWidgets)
+          if (widget.key case ValueKey<String>(:final value)
+              when value.startsWith('settings-search-') &&
+                  !_searchChrome.contains(value))
+            value,
+      ];
       expect(keys, isNotEmpty);
       expect(keys.toSet().length, keys.length, reason: '$keys');
-    });
-
-    testWidgets('nothing matching reads as zero', (tester) async {
-      await search(tester, 'zzz-no-such-setting');
-      expect(find.text(AppStrings.settingsSearchResults(0)), findsOne);
     });
 
     // The index and the screens name each row through `SettingsKeys`, so
@@ -776,34 +778,31 @@ void main() {
       final context = tester.element(
         find.byKey(const Key('settings-search-field')),
       );
+      // The phone's way in: the area's own screen, pushed.
+      final areas = settingsAreas(
+        controller: controller,
+        spellCheck: null,
+        transcription: null,
+        keyboardAttached: true,
+      );
       final entries = settingsSearchEntries(
         controller: controller,
-        transcription: null,
-        spellCheck: null,
+        areas: areas,
         libraryName: 'Notes',
-        context: context,
-        flashHome: (_) {},
-        // The phone's way in: the area's own screen, pushed.
-        openArea: (area, row) => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => settingsAreas(
-              controller: controller,
-              spellCheck: null,
-              transcription: null,
-              keyboardAttached: true,
-            ).firstWhere((a) => a.id == area).build(row),
-          ),
-        ),
       );
       expect(entries, isNotEmpty);
 
       for (final entry in entries) {
-        if (entry.onHome) {
+        if (entry.isArea) continue;
+        final area = areas.where((a) => a.id == entry.areaId).firstOrNull;
+        if (area == null) {
           // Maintenance actions sit on the home itself.
           expect(find.byKey(entry.rowKey), findsOneWidget, reason: entry.title);
           continue;
         }
-        entry.open();
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => area.build(entry.rowKey)),
+        );
         await tester.pumpAndSettle();
         expect(find.byKey(entry.rowKey), findsOneWidget, reason: entry.title);
         await tester.pageBack();
@@ -812,3 +811,10 @@ void main() {
     });
   });
 }
+
+/// The keys of the search that are not results.
+const _searchChrome = {
+  'settings-search-field',
+  'settings-search-clear',
+  'settings-search-count',
+};

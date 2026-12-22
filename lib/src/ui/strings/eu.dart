@@ -118,6 +118,63 @@ final class BasqueStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 ezarpen aurkituta' : '$count ezarpen aurkituta';
   @override
+  String get settingsSearchNothing =>
+      'Ez dago izen hori duen ezarpenik. Saiatu hitz laburrago batekin, edo '
+      'ireki:';
+  @override
+  String get settingsSearchFeaturesHint => 'Aktiba dezakezun guztia';
+  @override
+  String get settingsWordsThemes => 'iluna, argia, gai iluna, gaua, koloreak';
+  @override
+  String get settingsWordsTextSize =>
+      'testu handia, testu txikia, zooma, handitu, letra handiak';
+  @override
+  String get settingsWordsSpelling =>
+      'ortografia, zuzentzailea, akatsak, erroreak, azpimarra gorria';
+  @override
+  String get settingsWordsSync =>
+      'babeskopia, hodeia, pasahitza, kontua, beste gailuak';
+  @override
+  String get settingsWordsShortcuts => 'teklak, tekla-konbinazioak, teklatua';
+  @override
+  String get settingsWordsFolders =>
+      'bidea, kokapena, non gordetzen diren fitxategiak';
+  @override
+  String get settingsWordsClock => 'erlojua, ordutegia';
+  @override
+  String get settingsWordsTray =>
+      'ikonotu, txikitu, atzeko planoa, ixteko botoia';
+  @override
+  String get settingsWordsFeatures =>
+      'aurrezarpena, gaitu, desgaitu, ezkutatu, sinplifikatu';
+  @override
+  String get settingsWordsAbout =>
+      'honi buruz, bertsioa, informazioa, laguntza, arazo baten berri eman';
+  @override
+  String get settingsWordsProperties => 'metadatuak, goiburua, eremuak';
+  @override
+  String get settingsWordsOcr => 'eskaneatu, argazkia, irudietako testua';
+  @override
+  String get settingsWordsTranscription =>
+      'ahotsa, diktaketa, ahotsa testura, grabazioa';
+  @override
+  String get settingsWordsTrash =>
+      'berreskuratu, leheneratu, ezabatutako oharrak, bertsio zaharrak';
+  @override
+  String get settingsWordsReminders => 'jakinarazpenak, abisuak, alarma';
+  @override
+  String get settingsWordsNavigation =>
+      'beheko barra, fitxak, menua, hasierako orria';
+  @override
+  String get settingsWordsStudy =>
+      'ikasteko txartelak, errepikapen tartekatua, sortak, errepasoa';
+  @override
+  String get settingsWordsIndex =>
+      'konpondu, falta diren oharrak, bilaketak ez du aurkitzen';
+  @override
+  String get settingsWordsDictionaries =>
+      'esanahia, definizioa, hitza bilatu, hiztegia';
+  @override
   String get settingsToggleOn => 'Aktibatuta';
   @override
   String get settingsToggleOff => 'Desaktibatuta';

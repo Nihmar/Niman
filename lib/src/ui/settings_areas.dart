@@ -12,12 +12,12 @@ import 'package:niman/src/ocr/ocr_installation.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/transcription/transcription_models.dart';
 import 'package:niman/src/ui/features/settings_features.dart';
-import 'package:niman/src/ui/features_link.dart';
 import 'package:niman/src/ui/journal/settings_journal.dart';
 import 'package:niman/src/ui/keyboard_shortcuts.dart';
 import 'package:niman/src/ui/ocr/ocr_settings_section.dart';
 import 'package:niman/src/ui/ocr/settings_text_recognition.dart';
 import 'package:niman/src/ui/settings_appearance.dart';
+import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_area_features.dart';
 import 'package:niman/src/ui/settings_book_search.dart';
 import 'package:niman/src/ui/settings_commands.dart';
@@ -110,8 +110,9 @@ enum SettingsAreaId {
 ///
 /// The command palette answers with settings rows as well as commands
 /// and notes, and a pick has to open the settings *there* — the area and
-/// the row — rather than on the home with a search to redo.
-typedef SettingsTarget = ({SettingsAreaId area, Key? row});
+/// the row — rather than on the home with a search to redo. A null area is
+/// the settings home, whose own rows are the maintenance actions.
+typedef SettingsTarget = ({SettingsAreaId? area, Key? row});
 
 /// What an area edits: the app, or the open library.
 enum SettingsGroup {
@@ -372,7 +373,7 @@ List<SettingsArea> settingsAreas({
         // Only where the way in is open: the page links to Features.
         openFeatures: openArea == null
             ? null
-            : () => openArea(featuresTarget.area, featuresTarget.row),
+            : () => openArea(SettingsAreaId.features, null),
       ),
     ),
     SettingsArea(
@@ -430,9 +431,12 @@ List<SettingsArea> settingsAreas({
             : Icons.cloud_off_outlined,
         title: AppStrings.settingsSectionSync,
         subtitle: () => syncStatusLine(sync.status, DateTime.now()),
-        build: (_) => SyncSettingsScreen(
-          sync: sync,
-          libraryName: p.basename(controller.root ?? ''),
+        build: (highlight) => SettingsHighlight(
+          target: highlight,
+          child: SyncSettingsScreen(
+            sync: sync,
+            libraryName: p.basename(controller.root ?? ''),
+          ),
         ),
       ),
     // App-wide, like the models it points at, but under the library:

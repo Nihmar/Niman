@@ -123,6 +123,63 @@ final class GalicianStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 axuste atopado' : '$count axustes atopados';
   @override
+  String get settingsSearchNothing =>
+      'Ningún axuste se chama así. Proba cunha palabra máis curta ou abre:';
+  @override
+  String get settingsSearchFeaturesHint => 'Todo o que podes activar';
+  @override
+  String get settingsWordsThemes =>
+      'escuro, claro, tema escuro, modo nocturno, noite, cores';
+  @override
+  String get settingsWordsTextSize =>
+      'texto grande, texto pequeno, zoom, ampliar, letra grande';
+  @override
+  String get settingsWordsSpelling =>
+      'ortografía, corrector, erros, faltas, subliñado vermello';
+  @override
+  String get settingsWordsSync =>
+      'copia de seguranza, nube, contrasinal, conta, outros dispositivos';
+  @override
+  String get settingsWordsShortcuts => 'teclas, combinacións de teclas';
+  @override
+  String get settingsWordsFolders =>
+      'ruta, camiño, localización, onde se gardan os ficheiros';
+  @override
+  String get settingsWordsClock => 'reloxo, horario';
+  @override
+  String get settingsWordsTray =>
+      'minimizar, segundo plano, icona, botón de pechar';
+  @override
+  String get settingsWordsFeatures =>
+      'axuste predefinido, activar, desactivar, agochar, simplificar';
+  @override
+  String get settingsWordsAbout =>
+      'acerca de, versión, información, axuda, informar dun problema';
+  @override
+  String get settingsWordsProperties => 'metadatos, cabeceira, campos';
+  @override
+  String get settingsWordsOcr => 'escanear, foto, texto das imaxes';
+  @override
+  String get settingsWordsTranscription =>
+      'voz, ditado, voz a texto, gravación';
+  @override
+  String get settingsWordsTrash =>
+      'recuperar, restaurar, notas eliminadas, versións anteriores';
+  @override
+  String get settingsWordsReminders => 'notificacións, avisos, alarma';
+  @override
+  String get settingsWordsNavigation =>
+      'barra inferior, lapelas, menú, páxina de inicio';
+  @override
+  String get settingsWordsStudy =>
+      'tarxetas, repetición espazada, barallas, repaso';
+  @override
+  String get settingsWordsIndex =>
+      'reparar, notas que faltan, a busca non atopa';
+  @override
+  String get settingsWordsDictionaries =>
+      'significado, definición, vocabulario, buscar unha palabra';
+  @override
   String get settingsToggleOn => 'Activado';
   @override
   String get settingsToggleOff => 'Desactivado';

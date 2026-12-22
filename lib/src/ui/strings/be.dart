@@ -122,6 +122,61 @@ final class BelarusianStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 наладу знойдзена' : '$count наладаў знойдзена';
   @override
+  String get settingsSearchNothing =>
+      'Няма налады з такой назвай. Паспрабуйце карацейшае слова або адкрыйце:';
+  @override
+  String get settingsSearchFeaturesHint => 'Усё, што можна ўключыць';
+  @override
+  String get settingsWordsThemes =>
+      'цёмны, светлы, цёмная тэма, начны рэжым, ноч, колеры';
+  @override
+  String get settingsWordsTextSize =>
+      'вялікі тэкст, дробны тэкст, маштаб, павялічыць, большыя літары';
+  @override
+  String get settingsWordsSpelling =>
+      'арфаграфія, правапіс, памылкі, апіскі, чырвонае падкрэсліванне';
+  @override
+  String get settingsWordsSync =>
+      'рэзервовая копія, воблака, пароль, уліковы запіс, іншыя прылады';
+  @override
+  String get settingsWordsShortcuts =>
+      'клавішы, гарачыя клавішы, спалучэнні клавіш, клавіятура';
+  @override
+  String get settingsWordsFolders => 'шлях, размяшчэнне, дзе захоўваюцца файлы';
+  @override
+  String get settingsWordsClock => 'гадзіннік, гадзіна';
+  @override
+  String get settingsWordsTray => 'згарнуць, фон, значок, кнопка закрыцця';
+  @override
+  String get settingsWordsFeatures =>
+      'гатовы набор, уключыць, выключыць, схаваць, спрасціць';
+  @override
+  String get settingsWordsAbout =>
+      'пра праграму, версія, інфармацыя, даведка, паведаміць пра праблему';
+  @override
+  String get settingsWordsProperties => 'метаданыя, загаловак, палі';
+  @override
+  String get settingsWordsOcr => 'сканаваць, фота, тэкст з малюнкаў';
+  @override
+  String get settingsWordsTranscription =>
+      'голас, дыктоўка, маўленне ў тэкст, запіс';
+  @override
+  String get settingsWordsTrash => 'аднавіць, выдаленыя нататкі, старыя версіі';
+  @override
+  String get settingsWordsReminders => 'апавяшчэнні, папярэджанні, будзільнік';
+  @override
+  String get settingsWordsNavigation =>
+      'ніжняя панэль, укладкі, меню, пачатковая старонка';
+  @override
+  String get settingsWordsStudy =>
+      'карткі, інтэрвальнае паўтарэнне, калоды, паўтарэнне';
+  @override
+  String get settingsWordsIndex =>
+      'выправіць, адсутныя нататкі, пошук не знаходзіць';
+  @override
+  String get settingsWordsDictionaries =>
+      'значэнне, вызначэнне, знайсці слова, слоўнікавы запас';
+  @override
   String get settingsToggleOn => 'Укл.';
   @override
   String get settingsToggleOff => 'Выкл.';

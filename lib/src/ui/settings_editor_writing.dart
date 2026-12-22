@@ -1,10 +1,17 @@
-import 'dart:io';
-
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/strings.dart';
+
+/// Whether this device has the on-screen keyboard the "keyboard on open" row
+/// is about: phones and tablets only, since on a desktop it would toggle a
+/// no-op (user, 2026-09-09).
+bool get offersKeyboardOnOpen => switch (defaultTargetPlatform) {
+  TargetPlatform.android || TargetPlatform.iOS => true,
+  _ => false,
+};
 
 /// The Editor area's writing switches: typewriter mode (#70), the
 /// cascading checklist (#326), link previews (#846), the properties panel
@@ -132,15 +139,15 @@ final class SettingsEditorWriting extends StatelessWidget {
             onChanged: onSmartTypography,
           ),
         ),
-        // Phones and tablets only: there is no on-screen keyboard to
-        // show on desktop, so the row would toggle a no-op (user,
-        // 2026-09-09).
-        if (Platform.isAndroid || Platform.isIOS)
-          SettingsSwitchRow(
-            title: AppStrings.keyboardOnOpenTitle,
-            description: AppStrings.keyboardOnOpenSubtitle,
-            value: autofocusEditor ?? false,
-            onChanged: onAutofocusEditor,
+        if (offersKeyboardOnOpen)
+          HighlightRow(
+            key: SettingsKeys.keyboardOnOpen,
+            child: SettingsSwitchRow(
+              title: AppStrings.keyboardOnOpenTitle,
+              description: AppStrings.keyboardOnOpenSubtitle,
+              value: autofocusEditor ?? false,
+              onChanged: onAutofocusEditor,
+            ),
           ),
       ],
     );

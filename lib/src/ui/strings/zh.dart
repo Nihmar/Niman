@@ -109,6 +109,48 @@ final class ChineseStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '找到 1 个设置' : '找到 $count 个设置';
   @override
+  String get settingsSearchNothing => '没有叫这个名字的设置。换个更短的词试试，或打开：';
+  @override
+  String get settingsSearchFeaturesHint => '所有可以开启的内容';
+  @override
+  String get settingsWordsThemes => '深色, 浅色, 深色主题, 夜间模式, 黑暗, 颜色, 外观';
+  @override
+  String get settingsWordsTextSize => '大字体, 小字体, 放大, 缩放, 字号';
+  @override
+  String get settingsWordsSpelling => '拼写, 错别字, 错误, 红色下划线, 校对';
+  @override
+  String get settingsWordsSync => '备份, 云端, 密码, 账户, 其他设备';
+  @override
+  String get settingsWordsShortcuts => '按键, 组合键, 热键, 键盘';
+  @override
+  String get settingsWordsFolders => '路径, 位置, 文件保存在哪里';
+  @override
+  String get settingsWordsClock => '时钟, 钟表, 几点';
+  @override
+  String get settingsWordsTray => '最小化, 后台, 图标, 关闭按钮';
+  @override
+  String get settingsWordsFeatures => '预设, 开启, 关闭, 隐藏, 精简';
+  @override
+  String get settingsWordsAbout => '关于, 版本, 信息, 帮助, 报告问题';
+  @override
+  String get settingsWordsProperties => '元数据, 文件头, 字段';
+  @override
+  String get settingsWordsOcr => '扫描, 照片, 图片文字';
+  @override
+  String get settingsWordsTranscription => '语音, 听写, 语音转文字, 录音';
+  @override
+  String get settingsWordsTrash => '恢复, 还原, 已删除的笔记, 旧版本';
+  @override
+  String get settingsWordsReminders => '通知, 提示, 闹钟';
+  @override
+  String get settingsWordsNavigation => '底栏, 标签页, 菜单, 起始页';
+  @override
+  String get settingsWordsStudy => '闪卡, 间隔重复, 卡组, 复习';
+  @override
+  String get settingsWordsIndex => '修复, 缺少笔记, 搜索不到';
+  @override
+  String get settingsWordsDictionaries => '释义, 含义, 查词, 词汇';
+  @override
   String get settingsToggleOn => '开';
   @override
   String get settingsToggleOff => '关';

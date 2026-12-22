@@ -122,6 +122,62 @@ final class CzechStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 nalezené nastavení' : '$count nalezená nastavení';
   @override
+  String get settingsSearchNothing =>
+      'Žádné nastavení se tak nejmenuje. Zkuste kratší slovo, nebo otevřete:';
+  @override
+  String get settingsSearchFeaturesHint => 'Všechno, co jde zapnout';
+  @override
+  String get settingsWordsThemes =>
+      'tmavý, světlý, tmavý režim, noc, barvy, vzhled';
+  @override
+  String get settingsWordsTextSize =>
+      'velký text, malý text, zvětšení, lupa, větší písmo';
+  @override
+  String get settingsWordsSpelling =>
+      'pravopis, překlepy, chyby, červené podtržení, korektor';
+  @override
+  String get settingsWordsSync =>
+      'záloha, zálohování, cloud, heslo, účet, další zařízení';
+  @override
+  String get settingsWordsShortcuts => 'klávesy, kombinace kláves, klávesnice';
+  @override
+  String get settingsWordsFolders => 'cesta, umístění, kam se ukládají soubory';
+  @override
+  String get settingsWordsClock => 'hodiny, hodina';
+  @override
+  String get settingsWordsTray =>
+      'minimalizovat, pozadí, ikona, zavírací tlačítko';
+  @override
+  String get settingsWordsFeatures =>
+      'předvolba, zapnout, vypnout, skrýt, zjednodušit';
+  @override
+  String get settingsWordsAbout =>
+      'o aplikaci, verze, informace, nápověda, nahlásit problém';
+  @override
+  String get settingsWordsProperties => 'metadata, hlavička, pole';
+  @override
+  String get settingsWordsOcr => 'skenovat, fotka, text z obrázků';
+  @override
+  String get settingsWordsTranscription =>
+      'hlas, diktování, řeč na text, nahrávka';
+  @override
+  String get settingsWordsTrash =>
+      'obnovit, smazané poznámky, staré verze, vrátit';
+  @override
+  String get settingsWordsReminders => 'oznámení, upozornění, budík';
+  @override
+  String get settingsWordsNavigation =>
+      'dolní lišta, karty, nabídka, úvodní stránka';
+  @override
+  String get settingsWordsStudy =>
+      'kartičky, rozložené opakování, balíčky, opakování';
+  @override
+  String get settingsWordsIndex =>
+      'opravit, chybějící poznámky, hledání nic nenajde';
+  @override
+  String get settingsWordsDictionaries =>
+      'význam, definice, vyhledat slovo, slovní zásoba';
+  @override
   String get settingsToggleOn => 'Zapnuto';
   @override
   String get settingsToggleOff => 'Vypnuto';

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/sync/sync_service.dart';
 import 'package:niman/src/ui/history/history_labels.dart';
+import 'package:niman/src/ui/settings_area.dart';
+import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/sync/sync_labels.dart';
@@ -90,72 +92,86 @@ final class SyncOverview extends StatelessWidget {
       children: [
         SyncOverviewCard(status: status, now: now, onSyncNow: onSyncNow),
         SettingsSection(AppStrings.syncSectionWhen),
-        SettingsSwitchRow(
-          key: const Key('sync-auto'),
-          title: AppStrings.syncAutoTitle,
-          description: AppStrings.syncAutoSubtitle,
-          value: destination.autoSync,
-          onChanged: (on) => _setTriggers(autoSync: on),
+        HighlightRow(
+          key: SettingsKeys.syncAuto,
+          child: SettingsSwitchRow(
+            title: AppStrings.syncAutoTitle,
+            description: AppStrings.syncAutoSubtitle,
+            value: destination.autoSync,
+            onChanged: (on) => _setTriggers(autoSync: on),
+          ),
         ),
-        SettingsValueRow(
-          key: const Key('sync-interval'),
-          title: AppStrings.syncIntervalTitle,
-          subtitle: AppStrings.syncIntervalSubtitle,
-          value: syncIntervalLabel(destination.intervalSeconds),
-          enabled: destination.autoSync,
-          onTap: () => _chooseInterval(context),
+        HighlightRow(
+          key: SettingsKeys.syncInterval,
+          child: SettingsValueRow(
+            title: AppStrings.syncIntervalTitle,
+            subtitle: AppStrings.syncIntervalSubtitle,
+            value: syncIntervalLabel(destination.intervalSeconds),
+            enabled: destination.autoSync,
+            onTap: () => _chooseInterval(context),
+          ),
         ),
         if (sync.offersWifiOnly)
-          SettingsSwitchRow(
-            key: const Key('sync-wifi-only'),
-            title: AppStrings.syncWifiOnlyTitle,
-            description: AppStrings.syncWifiOnlySubtitle,
-            value: destination.wifiOnly,
-            onChanged: destination.autoSync
-                ? (on) => _setTriggers(wifiOnly: on)
-                : null,
+          HighlightRow(
+            key: SettingsKeys.syncWifiOnly,
+            child: SettingsSwitchRow(
+              title: AppStrings.syncWifiOnlyTitle,
+              description: AppStrings.syncWifiOnlySubtitle,
+              value: destination.wifiOnly,
+              onChanged: destination.autoSync
+                  ? (on) => _setTriggers(wifiOnly: on)
+                  : null,
+            ),
           ),
         SettingsSection(AppStrings.syncSectionServer),
-        SettingsValueRow(
-          key: const Key('sync-edit-server'),
-          title: AppStrings.syncServerRow,
-          subtitle: [
-            if (destination.username.isNotEmpty) destination.username,
-            if (caps != null && syncIsCompatibleMode(caps))
-              AppStrings.syncModeCompatible
-            else if (caps != null)
-              AppStrings.syncModeFull,
-          ].join(' · '),
-          onTap: status.running ? () {} : onEditServer,
+        HighlightRow(
+          key: SettingsKeys.syncServer,
+          child: SettingsValueRow(
+            title: AppStrings.syncServerRow,
+            subtitle: [
+              if (destination.username.isNotEmpty) destination.username,
+              if (caps != null && syncIsCompatibleMode(caps))
+                AppStrings.syncModeCompatible
+              else if (caps != null)
+                AppStrings.syncModeFull,
+            ].join(' · '),
+            onTap: status.running ? () {} : onEditServer,
+          ),
         ),
-        SettingsActionRow(
-          key: const Key('sync-retest'),
-          enabled: !status.running,
-          busy: testing,
-          title: AppStrings.syncRetestTitle,
-          description: caps == null
-              ? null
-              : AppStrings.syncProbedAgo(historyWhen(caps.probedAt, now)),
-          onTap: onRetest,
+        HighlightRow(
+          key: SettingsKeys.syncRetest,
+          child: SettingsActionRow(
+            enabled: !status.running,
+            busy: testing,
+            title: AppStrings.syncRetestTitle,
+            description: caps == null
+                ? null
+                : AppStrings.syncProbedAgo(historyWhen(caps.probedAt, now)),
+            onTap: onRetest,
+          ),
         ),
         // The one certificate this destination may present, and the way
         // back out of trusting it (#454).
         if (destination.trustedCertFingerprint case final fingerprint?)
-          SettingsActionRow(
-            key: const Key('sync-forget-certificate'),
-            enabled: !status.running,
-            title: AppStrings.syncCertTrustedTitle,
-            description: AppStrings.syncCertTrustedSubtitle(fingerprint),
-            onTap: onForgetCertificate,
+          HighlightRow(
+            key: SettingsKeys.syncForgetCertificate,
+            child: SettingsActionRow(
+              enabled: !status.running,
+              title: AppStrings.syncCertTrustedTitle,
+              description: AppStrings.syncCertTrustedSubtitle(fingerprint),
+              onTap: onForgetCertificate,
+            ),
           ),
         const Divider(height: 24),
-        SettingsActionRow(
-          key: const Key('sync-disconnect'),
-          enabled: !status.running,
-          destructive: true,
-          title: AppStrings.syncDisconnectTitle,
-          description: AppStrings.syncDisconnectSubtitle,
-          onTap: onDisconnect,
+        HighlightRow(
+          key: SettingsKeys.syncDisconnect,
+          child: SettingsActionRow(
+            enabled: !status.running,
+            destructive: true,
+            title: AppStrings.syncDisconnectTitle,
+            description: AppStrings.syncDisconnectSubtitle,
+            onTap: onDisconnect,
+          ),
         ),
       ],
     );

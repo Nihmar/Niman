@@ -123,6 +123,64 @@ final class SpanishStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 ajuste encontrado' : '$count ajustes encontrados';
   @override
+  String get settingsSearchNothing =>
+      'Ningún ajuste se llama así. Prueba con una palabra más corta o abre:';
+  @override
+  String get settingsSearchFeaturesHint => 'Todo lo que puedes activar';
+  @override
+  String get settingsWordsThemes =>
+      'oscuro, claro, tema oscuro, modo noche, colores';
+  @override
+  String get settingsWordsTextSize =>
+      'texto grande, texto pequeño, zoom, ampliar, letra grande';
+  @override
+  String get settingsWordsSpelling =>
+      'ortografía, corrector, errores, faltas, subrayado rojo';
+  @override
+  String get settingsWordsSync =>
+      'copia de seguridad, nube, contraseña, cuenta, otros dispositivos';
+  @override
+  String get settingsWordsShortcuts =>
+      'teclas, combinaciones de teclas, teclado';
+  @override
+  String get settingsWordsFolders =>
+      'ruta, ubicación, dónde se guardan los archivos';
+  @override
+  String get settingsWordsClock => 'reloj, horario';
+  @override
+  String get settingsWordsTray =>
+      'minimizar, segundo plano, icono, botón de cerrar';
+  @override
+  String get settingsWordsFeatures =>
+      'ajuste predefinido, activar, desactivar, ocultar, simplificar';
+  @override
+  String get settingsWordsAbout =>
+      'acerca de, versión, información, ayuda, informar de un problema';
+  @override
+  String get settingsWordsProperties => 'metadatos, encabezado, campos';
+  @override
+  String get settingsWordsOcr => 'escanear, foto, texto de imágenes';
+  @override
+  String get settingsWordsTranscription =>
+      'voz, dictado, voz a texto, grabación';
+  @override
+  String get settingsWordsTrash =>
+      'recuperar, restaurar, notas eliminadas, versiones anteriores';
+  @override
+  String get settingsWordsReminders => 'notificaciones, avisos, alarma';
+  @override
+  String get settingsWordsNavigation =>
+      'barra inferior, pestañas, menú, página de inicio';
+  @override
+  String get settingsWordsStudy =>
+      'tarjetas, repetición espaciada, mazos, repaso';
+  @override
+  String get settingsWordsIndex =>
+      'reparar, notas que faltan, la búsqueda no encuentra';
+  @override
+  String get settingsWordsDictionaries =>
+      'significado, definición, vocabulario, buscar una palabra';
+  @override
   String get settingsToggleOn => 'Activado';
   @override
   String get settingsToggleOff => 'Desactivado';

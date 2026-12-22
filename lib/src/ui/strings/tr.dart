@@ -117,6 +117,62 @@ final class TurkishStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 ayar bulundu' : '$count ayar bulundu';
   @override
+  String get settingsSearchNothing =>
+      'Bu adda bir ayar yok. Daha kısa bir kelime deneyin ya da şunu açın:';
+  @override
+  String get settingsSearchFeaturesHint => 'Açabileceğiniz her şey';
+  @override
+  String get settingsWordsThemes =>
+      'karanlık, açık, koyu tema, gece modu, renkler';
+  @override
+  String get settingsWordsTextSize =>
+      'büyük yazı, küçük yazı, yakınlaştırma, büyütme, büyük harfler';
+  @override
+  String get settingsWordsSpelling =>
+      'imla, yazım hataları, hatalar, kırmızı alt çizgi';
+  @override
+  String get settingsWordsSync =>
+      'yedekleme, yedek, bulut, parola, şifre, hesap, diğer cihazlar';
+  @override
+  String get settingsWordsShortcuts =>
+      'tuşlar, tuş birleşimleri, kısayol tuşları';
+  @override
+  String get settingsWordsFolders => 'yol, konum, dosyalar nereye kaydedilir';
+  @override
+  String get settingsWordsClock => 'saat, zaman';
+  @override
+  String get settingsWordsTray =>
+      'simge durumuna küçültme, arka plan, simge, kapatma düğmesi';
+  @override
+  String get settingsWordsFeatures =>
+      'hazır ayar, açma, kapatma, gizleme, sadeleştirme';
+  @override
+  String get settingsWordsAbout =>
+      'hakkında, sürüm, bilgi, yardım, sorun bildirme';
+  @override
+  String get settingsWordsProperties => 'üst veri, başlık, alanlar';
+  @override
+  String get settingsWordsOcr => 'tarama, fotoğraf, resimdeki yazı';
+  @override
+  String get settingsWordsTranscription =>
+      'ses, dikte, konuşmayı yazıya çevirme, kayıt';
+  @override
+  String get settingsWordsTrash =>
+      'kurtarma, geri yükleme, silinen notlar, eski sürümler';
+  @override
+  String get settingsWordsReminders => 'bildirimler, uyarılar, alarm';
+  @override
+  String get settingsWordsNavigation =>
+      'alt çubuk, sekmeler, menü, başlangıç sayfası';
+  @override
+  String get settingsWordsStudy =>
+      'bilgi kartları, aralıklı tekrar, desteler, tekrar';
+  @override
+  String get settingsWordsIndex => 'onarma, eksik notlar, arama bulamıyor';
+  @override
+  String get settingsWordsDictionaries =>
+      'anlam, tanım, kelime arama, kelime dağarcığı';
+  @override
   String get settingsToggleOn => 'Açık';
   @override
   String get settingsToggleOff => 'Kapalı';

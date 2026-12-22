@@ -50,6 +50,30 @@ abstract base class Strings {
   String get settingsFolderToCreate;
   String get settingsSearchHint;
   String settingsSearchResults(int count);
+  String get settingsSearchNothing;
+  String get settingsSearchFeaturesHint;
+  // What people type in the settings search for a page or a row that is
+  // called something else: phrases separated by commas, in the words of the
+  // language rather than translated from the English.
+  String get settingsWordsThemes;
+  String get settingsWordsTextSize;
+  String get settingsWordsSpelling;
+  String get settingsWordsSync;
+  String get settingsWordsShortcuts;
+  String get settingsWordsFolders;
+  String get settingsWordsClock;
+  String get settingsWordsTray;
+  String get settingsWordsFeatures;
+  String get settingsWordsAbout;
+  String get settingsWordsProperties;
+  String get settingsWordsOcr;
+  String get settingsWordsTranscription;
+  String get settingsWordsTrash;
+  String get settingsWordsReminders;
+  String get settingsWordsNavigation;
+  String get settingsWordsStudy;
+  String get settingsWordsIndex;
+  String get settingsWordsDictionaries;
   String get settingsToggleOn;
   String get settingsToggleOff;
   String get switchToWysiwygTooltip;

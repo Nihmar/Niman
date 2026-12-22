@@ -119,6 +119,62 @@ final class AlbanianStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 cilësim u gjet' : '$count cilësime u gjetën';
   @override
+  String get settingsSearchNothing =>
+      'Asnjë parametër nuk quhet kështu. Provo një fjalë më të shkurtër, ose '
+      'hap:';
+  @override
+  String get settingsSearchFeaturesHint => 'Gjithçka që mund të aktivizosh';
+  @override
+  String get settingsWordsThemes => 'errët, çelët, temë e errët, natë, ngjyra';
+  @override
+  String get settingsWordsTextSize =>
+      'tekst i madh, tekst i vogël, zmadhim, zoom, shkronja më të mëdha';
+  @override
+  String get settingsWordsSpelling =>
+      'drejtshkrim, gabime shtypi, gabime, nënvizim i kuq';
+  @override
+  String get settingsWordsSync =>
+      'kopje rezervë, re, fjalëkalim, llogari, pajisje të tjera';
+  @override
+  String get settingsWordsShortcuts => 'taste, kombinime tastesh';
+  @override
+  String get settingsWordsFolders =>
+      'shteg, rrugë, vendndodhje, ku ruhen skedarët';
+  @override
+  String get settingsWordsClock => 'sahat, orar';
+  @override
+  String get settingsWordsTray => 'minimizo, sfond, ikonë, butoni i mbylljes';
+  @override
+  String get settingsWordsFeatures =>
+      'paracaktim, aktivizo, çaktivizo, fshih, thjeshto';
+  @override
+  String get settingsWordsAbout =>
+      'rreth, version, informacion, ndihmë, raporto një problem';
+  @override
+  String get settingsWordsProperties => 'metadata, krye, fusha';
+  @override
+  String get settingsWordsOcr => 'skano, foto, tekst nga figurat';
+  @override
+  String get settingsWordsTranscription =>
+      'zë, diktim, të folur në tekst, regjistrim';
+  @override
+  String get settingsWordsTrash =>
+      'rikthe, rikupero, shënime të fshira, versione të vjetra';
+  @override
+  String get settingsWordsReminders => 'njoftime, sinjalizime, alarm';
+  @override
+  String get settingsWordsNavigation =>
+      'shiriti i poshtëm, skeda, meny, faqja e nisjes';
+  @override
+  String get settingsWordsStudy =>
+      'karta mësimi, përsëritje me intervale, pako, përsëritje';
+  @override
+  String get settingsWordsIndex =>
+      'riparo, shënime që mungojnë, kërkimi nuk gjen';
+  @override
+  String get settingsWordsDictionaries =>
+      'kuptim, përkufizim, kërko një fjalë, fjalor';
+  @override
   String get settingsToggleOn => 'Aktiv';
   @override
   String get settingsToggleOff => 'Joaktiv';

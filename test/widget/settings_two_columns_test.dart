@@ -100,7 +100,13 @@ void main() {
       await tester.pumpAndSettle();
       final result = find.byKey(const Key('settings-search-shortcut-zenMode'));
       expect(result, findsOne);
-      expect(find.descendant(of: result, matching: find.text('F11')), findsOne);
+      expect(
+        find.descendant(
+          of: result,
+          matching: find.textContaining('F11', findRichText: true),
+        ),
+        findsOne,
+      );
       await tester.tap(result);
       await tester.pumpAndSettle();
       expect(find.byType(KeyboardShortcutsScreen), findsOne);

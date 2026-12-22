@@ -313,10 +313,12 @@ final class _SettingsFoldersPathsScreenState
           ),
           // The library's path is a fact, not a setting: nobody chooses
           // it, it is where the library is (T-ML-07).
-          SettingsRowFrame(
-            key: const Key('library-path'),
-            title: AppStrings.libraryPathTitle,
-            description: controller.root ?? '',
+          HighlightRow(
+            key: SettingsKeys.libraryPath,
+            child: SettingsRowFrame(
+              title: AppStrings.libraryPathTitle,
+              description: controller.root ?? '',
+            ),
           ),
         ],
       ),

@@ -498,12 +498,20 @@ void main() {
       await tester.pumpAndSettle();
       expect(sync.calls.last, 'triggers auto false');
       final interval = tester.widget<SettingsValueRow>(
-        find.byKey(const Key('sync-interval')),
+        find.descendant(
+          of: find.byKey(const Key('sync-interval')),
+          matching: find.byType(SettingsValueRow),
+        ),
       );
       expect(interval.enabled, isFalse);
       expect(
         tester
-            .widget<SettingsSwitchRow>(find.byKey(const Key('sync-wifi-only')))
+            .widget<SettingsSwitchRow>(
+              find.descendant(
+                of: find.byKey(const Key('sync-wifi-only')),
+                matching: find.byType(SettingsSwitchRow),
+              ),
+            )
             .onChanged,
         isNull,
       );

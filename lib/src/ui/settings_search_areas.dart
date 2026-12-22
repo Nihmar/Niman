@@ -1,0 +1,42 @@
+import 'package:niman/src/ui/settings_areas.dart';
+import 'package:niman/src/ui/strings.dart';
+
+/// What finds a whole area of the settings besides its name: the words people
+/// use for what is in it, in the app's language, and the names that are the
+/// same in all of them.
+///
+/// A switch, so that a new area does not compile until someone has thought of
+/// how it is looked for.
+String areaSearchWords(SettingsAreaId area) => switch (area) {
+  SettingsAreaId.themes => AppStrings.settingsWordsThemes,
+  SettingsAreaId.shortcuts => AppStrings.settingsWordsShortcuts,
+  SettingsAreaId.commands => 'palette',
+  SettingsAreaId.textRecognition =>
+    'OCR, Tesseract, ${AppStrings.settingsWordsOcr}',
+  SettingsAreaId.dictionaries => AppStrings.settingsWordsDictionaries,
+  SettingsAreaId.diagnostics => 'log, ${AppStrings.settingsWordsAbout}',
+  SettingsAreaId.features => [
+    AppStrings.settingsWordsFeatures,
+    AppStrings.featurePresetEverything,
+    AppStrings.featurePresetWriting,
+    AppStrings.featurePresetNotesOnly,
+    AppStrings.featurePresetTasks,
+  ].join(', '),
+  SettingsAreaId.folders => AppStrings.settingsWordsFolders,
+  SettingsAreaId.navigation => AppStrings.settingsWordsNavigation,
+  SettingsAreaId.study => AppStrings.settingsWordsStudy,
+  SettingsAreaId.catalogs => 'OPDS',
+  SettingsAreaId.search => 'PDF, EPUB',
+  SettingsAreaId.trashHistory => AppStrings.settingsWordsTrash,
+  SettingsAreaId.sync =>
+    'WebDAV, Nextcloud, server, ${AppStrings.settingsWordsSync}',
+  SettingsAreaId.transcription =>
+    'Whisper, ${AppStrings.settingsWordsTranscription}',
+  SettingsAreaId.reminders => AppStrings.settingsWordsReminders,
+  // Their rows are what is looked for, and carry the words.
+  SettingsAreaId.appearance ||
+  SettingsAreaId.editor ||
+  SettingsAreaId.export ||
+  SettingsAreaId.updates ||
+  SettingsAreaId.journal => '',
+};

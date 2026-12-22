@@ -119,6 +119,59 @@ final class EstonianStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 seade leitud' : '$count seadet leitud';
   @override
+  String get settingsSearchNothing =>
+      'Sellise nimega seadet pole. Proovi lühemat sõna või ava:';
+  @override
+  String get settingsSearchFeaturesHint => 'Kõik, mida saab sisse lülitada';
+  @override
+  String get settingsWordsThemes => 'tume, hele, tume teema, öörežiim, värvid';
+  @override
+  String get settingsWordsTextSize =>
+      'suur tekst, väike tekst, suum, suurenda, suuremad tähed';
+  @override
+  String get settingsWordsSpelling =>
+      'õigekiri, kirjavead, vead, punane allajoonimine';
+  @override
+  String get settingsWordsSync =>
+      'varukoopia, pilv, parool, konto, teised seadmed';
+  @override
+  String get settingsWordsShortcuts =>
+      'klahvid, klahvikombinatsioonid, kiirklahvid';
+  @override
+  String get settingsWordsFolders => 'tee, asukoht, kuhu failid salvestatakse';
+  @override
+  String get settingsWordsClock => 'kellaaeg, aeg';
+  @override
+  String get settingsWordsTray => 'minimeeri, taust, ikoon, sulgemisnupp';
+  @override
+  String get settingsWordsFeatures =>
+      'eelseadistus, lülita sisse, lülita välja, peida, lihtsusta';
+  @override
+  String get settingsWordsAbout => 'teave, versioon, abi, teata probleemist';
+  @override
+  String get settingsWordsProperties => 'metaandmed, päis, väljad';
+  @override
+  String get settingsWordsOcr => 'skanni, foto, tekst piltidelt';
+  @override
+  String get settingsWordsTranscription =>
+      'hääl, dikteerimine, kõne tekstiks, salvestus';
+  @override
+  String get settingsWordsTrash =>
+      'taasta, kustutatud märkmed, vanad versioonid';
+  @override
+  String get settingsWordsReminders => 'teavitused, märguanded, alarm, äratus';
+  @override
+  String get settingsWordsNavigation =>
+      'alumine riba, vahekaardid, menüü, avaleht';
+  @override
+  String get settingsWordsStudy =>
+      'mälukaardid, hajutatud kordamine, pakid, kordamine';
+  @override
+  String get settingsWordsIndex => 'paranda, puuduvad märkmed, otsing ei leia';
+  @override
+  String get settingsWordsDictionaries =>
+      'tähendus, definitsioon, otsi sõna, sõnavara';
+  @override
   String get settingsToggleOn => 'Sees';
   @override
   String get settingsToggleOff => 'Väljas';

@@ -122,6 +122,64 @@ final class GermanStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 Einstellung gefunden' : '$count Einstellungen gefunden';
   @override
+  String get settingsSearchNothing =>
+      'Keine Einstellung heißt so. Versuche ein kürzeres Wort oder öffne:';
+  @override
+  String get settingsSearchFeaturesHint => 'Alles, was du einschalten kannst';
+  @override
+  String get settingsWordsThemes =>
+      'dunkel, hell, dunkles Design, Dunkelmodus, Nacht, Farben, Thema';
+  @override
+  String get settingsWordsTextSize =>
+      'große Schrift, kleine Schrift, Zoom, vergrößern, Schriftgröße';
+  @override
+  String get settingsWordsSpelling =>
+      'Rechtschreibung, Rechtschreibprüfung, Tippfehler, Fehler, rot '
+      'unterstrichen';
+  @override
+  String get settingsWordsSync =>
+      'Backup, Sicherung, Cloud, Passwort, Konto, andere Geräte';
+  @override
+  String get settingsWordsShortcuts => 'Tasten, Tastenkombinationen, Shortcuts';
+  @override
+  String get settingsWordsFolders =>
+      'Pfad, Speicherort, wo Dateien gespeichert werden';
+  @override
+  String get settingsWordsClock => 'Uhr, Zeit';
+  @override
+  String get settingsWordsTray =>
+      'minimieren, Hintergrund, Symbol, Schließen-Schaltfläche';
+  @override
+  String get settingsWordsFeatures =>
+      'Voreinstellung, einschalten, ausschalten, ausblenden, vereinfachen';
+  @override
+  String get settingsWordsAbout =>
+      'Über, Version, Informationen, Hilfe, Problem melden';
+  @override
+  String get settingsWordsProperties => 'Metadaten, Kopfbereich, Felder';
+  @override
+  String get settingsWordsOcr => 'scannen, Foto, Text aus Bildern';
+  @override
+  String get settingsWordsTranscription =>
+      'Stimme, Diktat, Sprache zu Text, Aufnahme';
+  @override
+  String get settingsWordsTrash =>
+      'wiederherstellen, gelöschte Notizen, alte Versionen, zurückholen';
+  @override
+  String get settingsWordsReminders =>
+      'Benachrichtigungen, Hinweise, Alarm, Wecker';
+  @override
+  String get settingsWordsNavigation => 'untere Leiste, Tabs, Menü, Startseite';
+  @override
+  String get settingsWordsStudy =>
+      'Karteikarten, verteiltes Wiederholen, Stapel, Wiederholung';
+  @override
+  String get settingsWordsIndex =>
+      'reparieren, fehlende Notizen, Suche findet nichts';
+  @override
+  String get settingsWordsDictionaries =>
+      'Bedeutung, Definition, nachschlagen, Wortschatz';
+  @override
   String get settingsToggleOn => 'An';
   @override
   String get settingsToggleOff => 'Aus';

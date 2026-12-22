@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/spellcheck/hunspell_spell_checker.dart';
+import 'package:niman/src/ui/settings_area.dart';
+import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -41,20 +43,24 @@ final class SettingsEditorSpelling extends StatelessWidget {
           : Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                SettingsSwitchRow(
-                  key: const Key('spell-check-setting'),
-                  title: AppStrings.settingsSpellCheckTitle,
-                  description: AppStrings.settingsSpellCheckSubtitle,
-                  value: spell.enabled,
-                  onChanged: onEnabled,
+                HighlightRow(
+                  key: SettingsKeys.spellCheck,
+                  child: SettingsSwitchRow(
+                    title: AppStrings.settingsSpellCheckTitle,
+                    description: AppStrings.settingsSpellCheckSubtitle,
+                    value: spell.enabled,
+                    onChanged: onEnabled,
+                  ),
                 ),
-                SettingsValueRow(
-                  key: const Key('spell-dictionary-setting'),
-                  title: AppStrings.spellCheckDictionaryTitle,
-                  value: dictionaries.isEmpty
-                      ? AppStrings.spellCheckDictionarySystem
-                      : dictionaries.join(', '),
-                  onTap: onChooseDictionaries,
+                HighlightRow(
+                  key: SettingsKeys.spellDictionary,
+                  child: SettingsValueRow(
+                    title: AppStrings.spellCheckDictionaryTitle,
+                    value: dictionaries.isEmpty
+                        ? AppStrings.spellCheckDictionarySystem
+                        : dictionaries.join(', '),
+                    onTap: onChooseDictionaries,
+                  ),
                 ),
               ],
             ),

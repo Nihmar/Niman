@@ -120,6 +120,63 @@ final class IcelandicStrings extends Strings {
   String settingsSearchResults(int count) =>
       count == 1 ? '1 stilling fannst' : '$count stillingar fundust';
   @override
+  String get settingsSearchNothing =>
+      'Engin stilling heitir þetta. Prófaðu styttra orð eða opnaðu:';
+  @override
+  String get settingsSearchFeaturesHint => 'Allt sem hægt er að kveikja á';
+  @override
+  String get settingsWordsThemes =>
+      'dökkt, ljóst, dökkt þema, næturstilling, nótt, litir';
+  @override
+  String get settingsWordsTextSize =>
+      'stór texti, lítill texti, aðdráttur, stækka, stærri stafir';
+  @override
+  String get settingsWordsSpelling =>
+      'stafsetning, innsláttarvillur, villur, rautt undirstrik';
+  @override
+  String get settingsWordsSync =>
+      'öryggisafrit, ský, lykilorð, aðgangur, önnur tæki';
+  @override
+  String get settingsWordsShortcuts =>
+      'lyklar, lyklasamsetningar, flýtilyklar, lyklaborð';
+  @override
+  String get settingsWordsFolders =>
+      'slóð, staðsetning, hvar skrár eru vistaðar';
+  @override
+  String get settingsWordsClock => 'klukka, tími';
+  @override
+  String get settingsWordsTray => 'lágmarka, bakgrunnur, tákn, lokunarhnappur';
+  @override
+  String get settingsWordsFeatures =>
+      'forstilling, kveikja, slökkva, fela, einfalda';
+  @override
+  String get settingsWordsAbout =>
+      'um forritið, útgáfa, upplýsingar, hjálp, tilkynna vandamál';
+  @override
+  String get settingsWordsProperties => 'lýsigögn, haus, reitir';
+  @override
+  String get settingsWordsOcr => 'skanna, ljósmynd, texti úr myndum';
+  @override
+  String get settingsWordsTranscription =>
+      'rödd, upplestur, tal í texta, upptaka';
+  @override
+  String get settingsWordsTrash =>
+      'endurheimta, eyddir minnismiðar, gamlar útgáfur';
+  @override
+  String get settingsWordsReminders => 'tilkynningar, viðvaranir, vekjari';
+  @override
+  String get settingsWordsNavigation =>
+      'neðri stika, flipar, valmynd, upphafssíða';
+  @override
+  String get settingsWordsStudy =>
+      'minnisspjöld, dreifð endurtekning, stokkar, upprifjun';
+  @override
+  String get settingsWordsIndex =>
+      'gera við, minnismiðar sem vantar, leitin finnur ekkert';
+  @override
+  String get settingsWordsDictionaries =>
+      'merking, skilgreining, fletta upp orði, orðaforði';
+  @override
   String get settingsToggleOn => 'Kveikt';
   @override
   String get settingsToggleOff => 'Slökkt';
