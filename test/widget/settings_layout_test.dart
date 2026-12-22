@@ -66,6 +66,15 @@ void main() {
     find.descendant(of: row, matching: find.byType(Switch)),
   );
 
+  testWidgets('the areas wear outline icons', (tester) async {
+    await pump(tester);
+    // A filled icon says a state is on.
+    expect(find.byIcon(Icons.system_update), findsNothing);
+    expect(find.byIcon(Icons.health_and_safety), findsNothing);
+    expect(find.byIcon(Icons.system_update_outlined), findsOne);
+    expect(find.byIcon(Icons.health_and_safety_outlined), findsOne);
+  });
+
   testWidgets('the home groups the settings under its areas', (tester) async {
     await pump(tester);
     for (final heading in [

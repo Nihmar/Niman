@@ -310,7 +310,7 @@ List<SettingsArea> settingsAreas({
       id: SettingsAreaId.updates,
       group: SettingsGroup.app,
       rowKey: const Key('settings-area-updates'),
-      icon: () => Icons.system_update,
+      icon: () => Icons.system_update_outlined,
       title: AppStrings.settingsSectionUpdates,
       subtitle: () => version,
       build: (highlight) =>
@@ -320,7 +320,7 @@ List<SettingsArea> settingsAreas({
       id: SettingsAreaId.diagnostics,
       group: SettingsGroup.app,
       rowKey: const Key('settings-area-diagnostics'),
-      icon: () => Icons.health_and_safety,
+      icon: () => Icons.health_and_safety_outlined,
       title: AppStrings.settingsAreaDiagnostics,
       build: (highlight) => SettingsDiagnosticsScreen(
         controller: controller,
