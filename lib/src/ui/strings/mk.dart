@@ -6814,6 +6814,14 @@ final class MacedonianStrings extends Strings {
   String get shelfVerdictFailed =>
       'Белешката на книгата не можеше да се запише';
   @override
+  String get shelfSaveCopy => 'Зачувај копија…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Не успеа за $failed од $total книги';
+  @override
+  String get shelfTrashOff =>
+      'Корпата е исклучена: книга избришана тука не би можела да се врати';
+  @override
   String get shelfOpenPlace => 'Отвори го местото';
   @override
   String get shelfSearch => 'Барај по книгите';

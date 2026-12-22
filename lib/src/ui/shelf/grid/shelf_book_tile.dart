@@ -3,6 +3,10 @@ import 'package:niman/src/shelf/covers/cover_request.dart';
 import 'package:niman/src/shelf/grid/shelf_item.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/shelf/actions/shelf_book_actions.dart';
+import 'package:niman/src/ui/shelf/actions/shelf_book_ink.dart';
+import 'package:niman/src/ui/shelf/actions/shelf_book_mark.dart';
+import 'package:niman/src/ui/shelf/actions/shelf_book_semantics.dart';
 import 'package:niman/src/ui/shelf/book_cover.dart';
 import 'package:niman/src/ui/shelf/book_cover_tile.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_origin_line.dart';
@@ -25,6 +29,7 @@ final class ShelfBookTile extends StatelessWidget {
     required this.onOpen,
     this.covers,
     this.origin,
+    this.actions,
     super.key,
   });
 
@@ -39,6 +44,9 @@ final class ShelfBookTile extends StatelessWidget {
 
   /// What the line of origin says for the book's catalog.
   final ShelfOriginLabel? origin;
+
+  /// The book's menu and the selection; null where there is neither.
+  final ShelfBookActions? actions;
 
   static const double _gap = 6;
   static const double _titleFont = 13;
@@ -101,11 +109,11 @@ final class ShelfBookTile extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
-        return Semantics(
-          button: true,
+        return ShelfBookSemantics(
+          item: item,
           label: _label(),
-          excludeSemantics: true,
           onTap: () => onOpen(book),
+          actions: actions,
           child: SizedBox(
             width: width,
             height: extentFor(context, width),
@@ -126,6 +134,13 @@ final class ShelfBookTile extends StatelessWidget {
                           bottom: 5,
                           child: _Badge(text: format(item)),
                         ),
+                        if (actions?.selection case final selection?)
+                          Positioned.fill(
+                            child: ShelfBookMark(
+                              path: book.path,
+                              selection: selection,
+                            ),
+                          ),
                       ],
                     ),
                     const SizedBox(height: _gap),
@@ -192,8 +207,10 @@ final class ShelfBookTile extends StatelessWidget {
                 Positioned.fill(
                   child: Material(
                     type: MaterialType.transparency,
-                    child: InkWell(
-                      key: Key('shelf-book-${book.path}'),
+                    child: ShelfBookInk(
+                      item: item,
+                      actions: actions,
+                      inkKey: Key('shelf-book-${book.path}'),
                       borderRadius: BorderRadius.circular(
                         pointerDense(theme) ? 3 : 4,
                       ),

@@ -6720,6 +6720,14 @@ final class DanishStrings extends Strings {
   @override
   String get shelfVerdictFailed => 'Bogens note kunne ikke skrives';
   @override
+  String get shelfSaveCopy => 'Gem en kopi…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Mislykkedes for $failed af $total bøger';
+  @override
+  String get shelfTrashOff =>
+      'Affaldet er slået fra: en bog slettet her kunne ikke hentes tilbage';
+  @override
   String get shelfOpenPlace => 'Åbn stedet';
   @override
   String get shelfSearch => 'Søg i bøgerne';

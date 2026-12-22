@@ -3,6 +3,10 @@ import 'package:niman/src/shelf/covers/cover_request.dart';
 import 'package:niman/src/shelf/grid/shelf_item.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/shelf/actions/shelf_book_actions.dart';
+import 'package:niman/src/ui/shelf/actions/shelf_book_ink.dart';
+import 'package:niman/src/ui/shelf/actions/shelf_book_mark.dart';
+import 'package:niman/src/ui/shelf/actions/shelf_book_semantics.dart';
 import 'package:niman/src/ui/shelf/book_cover.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_origin_line.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -24,6 +28,7 @@ final class ShelfReadingRow extends StatelessWidget {
     this.covers,
     this.origin,
     this.loading = false,
+    this.actions,
     super.key,
   });
 
@@ -41,6 +46,9 @@ final class ShelfReadingRow extends StatelessWidget {
 
   /// What a card's line of origin says for its book's catalog.
   final ShelfOriginLabel? origin;
+
+  /// Each book's menu and the selection.
+  final ShelfBookActions? actions;
 
   /// Whether the books are still being read for the first time.
   final bool loading;
@@ -110,6 +118,7 @@ final class ShelfReadingRow extends StatelessWidget {
                 onBook: onBook,
                 covers: covers,
                 origin: origin,
+                actions: actions,
               ),
             ),
           ),
@@ -125,6 +134,7 @@ final class _ReadingCard extends StatelessWidget {
     required this.onBook,
     required this.covers,
     required this.origin,
+    required this.actions,
     super.key,
   });
 
@@ -133,6 +143,7 @@ final class _ReadingCard extends StatelessWidget {
   final ValueChanged<ShelfBook> onBook;
   final BookCoverSource? covers;
   final ShelfOriginLabel? origin;
+  final ShelfBookActions? actions;
 
   @override
   Widget build(BuildContext context) {
@@ -147,16 +158,26 @@ final class _ReadingCard extends StatelessWidget {
         key: Key('shelf-reading-${book.path}'),
         margin: EdgeInsets.zero,
         clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: () => onOpen(book.path),
+        child: _press(
           child: Padding(
             padding: const EdgeInsets.all(ShelfReadingRow._padding),
             child: Row(
               children: [
-                BookCover(
-                  book: book,
-                  height: ShelfReadingRow.coverHeight(theme),
-                  source: covers,
+                Stack(
+                  children: [
+                    BookCover(
+                      book: book,
+                      height: ShelfReadingRow.coverHeight(theme),
+                      source: covers,
+                    ),
+                    if (actions?.selection case final selection?)
+                      Positioned.fill(
+                        child: ShelfBookMark(
+                          path: book.path,
+                          selection: selection,
+                        ),
+                      ),
+                  ],
                 ),
                 const SizedBox(width: ShelfReadingRow._gap),
                 Expanded(
@@ -225,6 +246,21 @@ final class _ReadingCard extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _press({required Widget child}) {
+    void open() => onOpen(item.book.path);
+    return ShelfBookSemantics(
+      item: item,
+      onTap: open,
+      actions: actions,
+      child: ShelfBookInk(
+        item: item,
+        onTap: open,
+        actions: actions,
+        child: child,
       ),
     );
   }

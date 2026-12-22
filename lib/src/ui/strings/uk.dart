@@ -6861,6 +6861,14 @@ final class UkrainianStrings extends Strings {
   @override
   String get shelfVerdictFailed => 'Не вдалося записати нотатку книги';
   @override
+  String get shelfSaveCopy => 'Зберегти копію…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Не вдалося для $failed з $total книг';
+  @override
+  String get shelfTrashOff =>
+      'Кошик вимкнено: видалену тут книгу не вдалося б повернути';
+  @override
   String get shelfOpenPlace => 'Відкрити місце';
   @override
   String get shelfSearch => 'Пошук по книгах';

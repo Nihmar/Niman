@@ -85,6 +85,13 @@ final class TreeMarks extends ChangeNotifier {
     if (_paths.length != before) _changed();
   }
 
+  /// Lets go of every mark that is not in [paths].
+  void keepOnly(Set<String> paths) {
+    final before = _paths.length;
+    _paths.retainWhere(paths.contains);
+    if (_paths.length != before) _changed();
+  }
+
   /// Lets every mark go, and the selection with them.
   void clear() {
     if (_paths.isEmpty && !selecting) return;

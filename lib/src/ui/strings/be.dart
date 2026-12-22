@@ -6870,6 +6870,14 @@ final class BelarusianStrings extends Strings {
   @override
   String get shelfVerdictFailed => 'Не ўдалося запісаць нататку кнігі';
   @override
+  String get shelfSaveCopy => 'Захаваць копію…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Не атрымалася для $failed з $total кніг';
+  @override
+  String get shelfTrashOff =>
+      'Кошык выключаны: выдаленую тут кнігу нельга было б вярнуць';
+  @override
   String get shelfOpenPlace => 'Адкрыць месца';
   @override
   String get shelfSearch => 'Пошук па кнігах';

@@ -6770,6 +6770,14 @@ final class IcelandicStrings extends Strings {
   @override
   String get shelfVerdictFailed => 'Ekki tókst að skrifa glósu bókarinnar';
   @override
+  String get shelfSaveCopy => 'Vista afrit…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Mistókst fyrir $failed af $total bókum';
+  @override
+  String get shelfTrashOff =>
+      'Korpur er óvirkur: ekki væri hægt að endurheimta bók sem er eytt hér';
+  @override
   String get shelfOpenPlace => 'Opna staðinn';
   @override
   String get shelfSearch => 'Leita í bókunum';

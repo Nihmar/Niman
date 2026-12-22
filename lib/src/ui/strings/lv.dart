@@ -6744,6 +6744,14 @@ final class LatvianStrings extends Strings {
   @override
   String get shelfVerdictFailed => 'Grāmatas piezīmi neizdevās ierakstīt';
   @override
+  String get shelfSaveCopy => 'Saglabāt kopiju…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Neizdevās $failed no $total grāmatām';
+  @override
+  String get shelfTrashOff =>
+      'Konteiners ir izslēgts: šeit izdzēstu grāmatu nevarētu atgūt';
+  @override
   String get shelfOpenPlace => 'Atvērt vietu';
   @override
   String get shelfSearch => 'Meklēt grāmatās';

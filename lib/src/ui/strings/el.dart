@@ -6970,6 +6970,15 @@ final class GreekStrings extends Strings {
   String get shelfVerdictFailed =>
       'Δεν ήταν δυνατή η εγγραφή της σημείωσης του βιβλίου';
   @override
+  String get shelfSaveCopy => 'Αποθήκευση αντιγράφου…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Απέτυχε για $failed από $total βιβλία';
+  @override
+  String get shelfTrashOff =>
+      'Η σκουπιδιέρα είναι απενεργοποιημένη: ένα βιβλίο που διαγράφεται εδώ '
+      'δεν θα μπορούσε να ανακτηθεί';
+  @override
   String get shelfOpenPlace => 'Άνοιγμα του σημείου';
   @override
   String get shelfSearch => 'Αναζήτηση στα βιβλία';

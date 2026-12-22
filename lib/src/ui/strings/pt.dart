@@ -6804,6 +6804,15 @@ final class PortugueseStrings extends Strings {
   @override
   String get shelfVerdictFailed => 'Não foi possível escrever a nota do livro';
   @override
+  String get shelfSaveCopy => 'Guardar uma cópia…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Falhou para $failed de $total livros';
+  @override
+  String get shelfTrashOff =>
+      'A lixeira está desativada: um livro eliminado aqui não poderia ser '
+      'recuperado';
+  @override
   String get shelfOpenPlace => 'Abrir o local';
   @override
   String get shelfSearch => 'Procurar nos livros';

@@ -6820,6 +6820,14 @@ final class SerbianStrings extends Strings {
   @override
   String get shelfVerdictFailed => 'Белешка књиге није могла да се запише';
   @override
+  String get shelfSaveCopy => 'Сачувај копију…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Није успело за $failed од $total књига';
+  @override
+  String get shelfTrashOff =>
+      'Кош је искључен: књига обрисана овде не би могла да се врати';
+  @override
   String get shelfOpenPlace => 'Отвори место';
   @override
   String get shelfSearch => 'Претрага књига';

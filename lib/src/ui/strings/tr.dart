@@ -6686,6 +6686,14 @@ final class TurkishStrings extends Strings {
   @override
   String get shelfVerdictFailed => 'Kitabın notu yazılamadı';
   @override
+  String get shelfSaveCopy => 'Bir kopyasını kaydet…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      '$total kitaptan $failed tanesi için başarısız oldu';
+  @override
+  String get shelfTrashOff =>
+      'Çöp kutusu kapalı: buradan silinen bir kitap geri getirilemez';
+  @override
   String get shelfOpenPlace => 'Yeri aç';
   @override
   String get shelfSearch => 'Kitaplarda ara';

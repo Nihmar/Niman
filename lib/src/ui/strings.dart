@@ -3280,6 +3280,10 @@ final class AppStrings {
   static String get shelfReadAgain => _s.shelfReadAgain;
   static String get shelfBookDetails => _s.shelfBookDetails;
   static String get shelfVerdictFailed => _s.shelfVerdictFailed;
+  static String get shelfSaveCopy => _s.shelfSaveCopy;
+  static String shelfBatchFailed(int failed, int total) =>
+      _s.shelfBatchFailed(failed, total);
+  static String get shelfTrashOff => _s.shelfTrashOff;
   static String get shelfOpenPlace => _s.shelfOpenPlace;
   static String get shelfSearch => _s.shelfSearch;
   static String get shelfSearchHint => _s.shelfSearchHint;

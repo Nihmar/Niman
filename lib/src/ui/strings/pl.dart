@@ -6899,6 +6899,14 @@ final class PolishStrings extends Strings {
   @override
   String get shelfVerdictFailed => 'Nie udało się zapisać notatki książki';
   @override
+  String get shelfSaveCopy => 'Zapisz kopię…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Nie udało się dla $failed z $total książek';
+  @override
+  String get shelfTrashOff =>
+      'Kosz jest wyłączony: usuniętej tutaj książki nie dałoby się przywrócić';
+  @override
   String get shelfOpenPlace => 'Otwórz miejsce';
   @override
   String get shelfSearch => 'Szukaj w książkach';

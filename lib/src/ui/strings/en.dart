@@ -6680,6 +6680,14 @@ final class EnglishStrings extends Strings {
   @override
   String get shelfVerdictFailed => "The book's note could not be written";
   @override
+  String get shelfSaveCopy => 'Save a copy…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Failed for $failed of $total books';
+  @override
+  String get shelfTrashOff =>
+      'The trash is off: a book deleted here could not come back';
+  @override
   String get shelfOpenPlace => 'Open the place';
   @override
   String get shelfSearch => 'Search the books';

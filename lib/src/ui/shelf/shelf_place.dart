@@ -23,6 +23,8 @@ import 'package:niman/src/shelf/grid/shelf_grid_source.dart';
 import 'package:niman/src/shelf/grid/shelf_name.dart';
 import 'package:niman/src/shelf/grid/shelf_read_state.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
+import 'package:niman/src/ui/shelf/actions/shelf_book_actions.dart';
+import 'package:niman/src/ui/shelf/actions/shelf_selection.dart';
 import 'package:niman/src/ui/shelf/book/shelf_book_host.dart';
 import 'package:niman/src/ui/shelf/book/shelf_book_pages.dart';
 import 'package:niman/src/ui/shelf/catalog_actions.dart';
@@ -88,6 +90,18 @@ final class ShelfPlace extends ChangeNotifier {
       catalogName: (id) => catalogs.byId(id)?.name,
       onAuthor: (name) => unawaited(_showAuthor(name)),
     );
+    selection = ShelfSelection(this.grid);
+    bookActions = ShelfBookActions(
+      selection: selection,
+      session: session,
+      batch: () => pages.batch,
+      open: _open,
+      details: openBook,
+      host: host,
+      context: context,
+      mounted: mounted,
+    );
+    back?.first = selection.takeBack;
     catalogs.addListener(_notify);
   }
 
@@ -143,6 +157,12 @@ final class ShelfPlace extends ChangeNotifier {
 
   /// The books of the grid, under the filter and the order chosen.
   late final ShelfGridController grid;
+
+  /// The books of the grid selected together.
+  late final ShelfSelection selection;
+
+  /// What is done to the books from the page that lists them.
+  late final ShelfBookActions bookActions;
 
   /// What the catalogs' rows say about downloads.
   late final CatalogDownloads downloads;
@@ -200,6 +220,7 @@ final class ShelfPlace extends ChangeNotifier {
   }
 
   void _select(String id) {
+    selection.end();
     _selected = id;
     _book = null;
     _notify();
@@ -208,6 +229,7 @@ final class ShelfPlace extends ChangeNotifier {
   /// Opens a book: the pages the Shelf pushed over the shell go first, or the
   /// reader would open behind them.
   void _open(String path) {
+    selection.end();
     routes.closeAll();
     openFile(path);
   }
@@ -258,6 +280,7 @@ final class ShelfPlace extends ChangeNotifier {
   /// Opens the page of [book]: in the pane, or over the shell.
   void openBook(ShelfBook book) {
     if (_disposed || !mounted()) return;
+    selection.end();
     final context = this.context();
     if (ShelfShape.inPane(context)) {
       _book = book;
@@ -392,6 +415,9 @@ final class ShelfPlace extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     catalogs.removeListener(_notify);
+    if (back?.first == selection.takeBack) back?.first = null;
+    bookActions.dispose();
+    selection.dispose();
     grid.dispose();
     books.dispose();
     if (downloads case final ChangeNotifier notifier) notifier.dispose();

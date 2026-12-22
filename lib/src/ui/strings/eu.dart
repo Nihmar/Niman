@@ -6840,6 +6840,15 @@ final class BasqueStrings extends Strings {
   @override
   String get shelfVerdictFailed => 'Ezin izan da liburuaren oharra idatzi';
   @override
+  String get shelfSaveCopy => 'Gorde kopia bat…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Huts egin du $total liburutik ${failed}rekin';
+  @override
+  String get shelfTrashOff =>
+      'Zakarrontzia desaktibatuta dago: hemen ezabatutako liburua ezingo '
+      'litzateke berreskuratu';
+  @override
   String get shelfOpenPlace => 'Ireki lekua';
   @override
   String get shelfSearch => 'Bilatu liburuetan';

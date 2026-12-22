@@ -6826,6 +6826,14 @@ final class BosnianStrings extends Strings {
   @override
   String get shelfVerdictFailed => 'Bilješka knjige nije mogla biti zapisana';
   @override
+  String get shelfSaveCopy => 'Spremi kopiju…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Nije uspjelo za $failed od $total knjiga';
+  @override
+  String get shelfTrashOff =>
+      'Korpa je isključena: knjiga obrisana ovdje ne bi se mogla vratiti';
+  @override
   String get shelfOpenPlace => 'Otvori mjesto';
   @override
   String get shelfSearch => 'Pretraga knjiga';

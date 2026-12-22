@@ -6067,6 +6067,12 @@ final class ChineseStrings extends Strings {
   @override
   String get shelfVerdictFailed => '无法写入本书的笔记';
   @override
+  String get shelfSaveCopy => '保存副本…';
+  @override
+  String shelfBatchFailed(int failed, int total) => '$total 本书中有 $failed 本未成功';
+  @override
+  String get shelfTrashOff => '回收站已关闭：在此删除的书将无法找回';
+  @override
   String get shelfOpenPlace => '打开该处';
   @override
   String get shelfSearch => '搜索书籍';

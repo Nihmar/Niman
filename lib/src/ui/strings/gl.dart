@@ -6804,6 +6804,15 @@ final class GalicianStrings extends Strings {
   @override
   String get shelfVerdictFailed => 'Non se puido escribir a nota do libro';
   @override
+  String get shelfSaveCopy => 'Gardar unha copia…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Fallou en $failed de $total libros';
+  @override
+  String get shelfTrashOff =>
+      'O paperilleiro está desactivado: un libro eliminado aquí non se '
+      'podería recuperar';
+  @override
   String get shelfOpenPlace => 'Abrir o lugar';
   @override
   String get shelfSearch => 'Buscar nos libros';
