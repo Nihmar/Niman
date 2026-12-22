@@ -204,6 +204,20 @@ final class ShelfBookQueries {
         more: 'series IS NOT NULL',
       );
 
+  /// The publishers with [matching] in their name, in order.
+  Future<List<ShelfName>> publishers({
+    String matching = '',
+    int limit = 200,
+  }) => _names(
+    'SELECT min(publisher) AS name, publisher_key AS key, count(*) AS books '
+    'FROM $shelfBooksTable ',
+    name: 'publisher',
+    key: 'publisher_key',
+    matching: matching,
+    limit: limit,
+    more: 'publisher_key IS NOT NULL',
+  );
+
   Future<List<ShelfName>> _names(
     String select, {
     required String name,
@@ -251,6 +265,8 @@ final class ShelfBookQueries {
     },
     series: row.readNullable<String>('series'),
     seriesIndex: row.readNullable<String>('series_index'),
+    year: row.readNullable<int>('year'),
+    publisher: row.readNullable<String>('publisher'),
     language: row.readNullable<String>('language'),
     identifier: row.readNullable<String>('identifier'),
     fingerprint: row.readNullable<String>('fingerprint'),

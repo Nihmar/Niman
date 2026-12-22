@@ -211,6 +211,47 @@ void main() {
     });
   });
 
+  group('tables from before the year and the publisher', () {
+    test('get them, and the books are read once more', () async {
+      await addFile('a.epub');
+      await addFile('b.pdf');
+      await addFile('c.cbz');
+      await addFile('d.epub');
+      const said = BookDetails(title: 'Said', fingerprint: 'f');
+      for (var left = 3; left > 0; left--) {
+        await store.write((await store.next())!, said);
+      }
+      // One that could not be read has nothing more to say now.
+      await store.fail((await store.next())!);
+      for (final statement in [
+        'DROP INDEX shelf_books_year',
+        'DROP INDEX shelf_books_kind_year',
+        'DROP INDEX shelf_books_publisher',
+        for (final column in ['year', 'year_key', 'publisher', 'publisher_key'])
+          'ALTER TABLE $shelfBooksTable DROP COLUMN $column',
+      ]) {
+        await db.customStatement(statement);
+      }
+
+      await db.ensureShelfBooks();
+      expect(await store.waiting(), 2, reason: 'an EPUB and the comic');
+      final kept = await queries.byPaths(['d.epub', 'c.cbz']);
+      for (final book in kept.values) {
+        expect((book.title, book.fingerprint), ('Said', 'f'));
+      }
+      await readAll({
+        'd.epub': const BookDetails(title: 'D', year: 1923, publisher: 'P'),
+      });
+      await db.ensureShelfBooks();
+      expect(await store.waiting(), 0, reason: 'once');
+      final book = (await queries.byPaths(['d.epub']))['d.epub']!;
+      expect((book.year, book.publisher), (1923, 'P'));
+      await addFile('e.epub');
+      expect(await store.waiting(), 1, reason: 'kept from then on');
+      expect((await all(ShelfBookOrder.year)).first.path, 'd.epub');
+    });
+  });
+
   group('what was read', () {
     test('is kept whole', () async {
       await addFile('a.epub');
@@ -225,6 +266,8 @@ void main() {
           ],
           series: 'Classici',
           seriesIndex: '12.5',
+          year: 1923,
+          publisher: ' Cappelli ',
           language: 'it',
           identifier: '9788804',
           fingerprint: 'f',
@@ -235,6 +278,7 @@ void main() {
       expect(book.authors, ['Italo Svevo', r'"Anna" \ Bo']);
       expect((book.series, book.seriesIndex), ('Classici', '12.5'));
       expect((book.language, book.identifier), ('it', '9788804'));
+      expect((book.year, book.publisher), (1923, 'Cappelli'));
       expect(book.fingerprint, 'f');
       expect((await queries.byPaths(['a.epub', 'gone.epub'])).keys, ['a.epub']);
     });
@@ -268,6 +312,25 @@ void main() {
       expect((await store.next())?.path, 'new.epub');
       expect((await store.next(skip: {newest}))?.path, 'mid.epub');
     });
+  });
+
+  test('the publishers are found by a part of their name, once', () async {
+    await addFile('a.epub');
+    await addFile('b.epub');
+    await addFile('c.epub');
+    await readAll({
+      'a.epub': const BookDetails(publisher: 'Éditions du Seuil'),
+      'b.epub': const BookDetails(publisher: 'Einaudi'),
+      'c.epub': const BookDetails(publisher: 'einaudi'),
+    });
+    expect(
+      [for (final name in await queries.publishers()) (name.key, name.books)],
+      [('editions du seuil', 1), ('einaudi', 2)],
+    );
+    expect(
+      [for (final name in await queries.publishers(matching: 'sEU')) name.name],
+      ['Éditions du Seuil'],
+    );
   });
 
   group('the orders', () {

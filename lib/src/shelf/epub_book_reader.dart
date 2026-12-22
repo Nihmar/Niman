@@ -5,6 +5,7 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:archive/archive_io.dart';
+import 'package:niman/src/epub/details/epub_details_read.dart';
 import 'package:niman/src/epub/epub_archive.dart';
 import 'package:niman/src/epub/epub_info.dart';
 import 'package:niman/src/shelf/book_details.dart';
@@ -37,6 +38,8 @@ Future<BookDetails> _read(String path) async {
         authors: epubAuthors(info.creators),
         series: info.series,
         seriesIndex: info.seriesIndex,
+        year: epubYearOf(info.published),
+        publisher: info.publisher,
         language: info.language,
         identifier: info.isbn ?? info.identifier,
         fingerprint: fingerprint,

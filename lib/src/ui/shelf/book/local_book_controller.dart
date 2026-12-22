@@ -49,6 +49,10 @@ final class LocalBookController extends ChangeNotifier {
 
   final ShelfBook _book;
   LocalBook? _loaded;
+  String? _description;
+
+  // Which content of the file was asked what it is about.
+  ({String? fingerprint})? _described;
   bool _failed = false;
   bool _gone = false;
   bool _disposed = false;
@@ -84,6 +88,10 @@ final class LocalBookController extends ChangeNotifier {
   /// Whether the library annotates: without it there is nothing to rate,
   /// review or mark.
   bool get annotates => _source.annotates;
+
+  /// What the book says it is about; null when it does not, or was not read
+  /// for it yet.
+  String? get description => _description;
 
   /// The stars shown, 1 to 5; null for none.
   int? get stars =>
@@ -235,6 +243,7 @@ final class LocalBookController extends ChangeNotifier {
     _gone = read == null;
     if (read != null) {
       _loaded = read;
+      unawaited(_describe(read.book));
       // What the note says now is what was chosen, unless a write is still
       // on its way.
       if (_pending == 0) {
@@ -242,6 +251,23 @@ final class LocalBookController extends ChangeNotifier {
         _chosenDay = null;
       }
     }
+    notifyListeners();
+  }
+
+  // Asked again when the file's content is another. What it said before is
+  // shown until the answer comes.
+  Future<void> _describe(ShelfBook book) async {
+    final asked = (fingerprint: book.fingerprint);
+    if (_described == asked) return;
+    _described = asked;
+    String? description;
+    try {
+      description = await _source.describe(book);
+    } on Object catch (error) {
+      _log.warning('a book of the Shelf could not be described: $error');
+    }
+    if (_disposed || _described != asked || _description == description) return;
+    _description = description;
     notifyListeners();
   }
 

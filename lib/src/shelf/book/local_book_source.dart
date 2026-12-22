@@ -2,6 +2,7 @@
 library;
 
 import 'package:niman/src/shelf/book/local_book.dart';
+import 'package:niman/src/shelf/shelf_book.dart';
 
 /// The books of the open library, one at a time, and what their reader says
 /// of them. The verdict is read from the companion note on disk and written
@@ -14,6 +15,10 @@ abstract interface class LocalBookSource {
   /// The book at library-relative [path]; null when the library has none
   /// there.
   Future<LocalBook?> read(String path);
+
+  /// What [book] says it is about; null when it does not. It is read off the
+  /// file, and so apart from [read].
+  Future<String?> describe(ShelfBook book);
 
   /// Gives the book at [path] [stars], 1 to 5, or takes them away when null.
   Future<void> rate(String path, int? stars);

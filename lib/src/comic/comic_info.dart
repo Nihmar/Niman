@@ -16,6 +16,9 @@ final class ComicInfo {
     this.number,
     this.writer,
     this.languageIso,
+    this.year,
+    this.publisher,
+    this.summary,
     this.manga = ComicManga.unknown,
     this.format,
     this.doublePages = const {},
@@ -39,6 +42,9 @@ final class ComicInfo {
       number: text('number'),
       writer: text('writer'),
       languageIso: text('languageIso'),
+      year: json['year'] is int ? json['year']! as int : null,
+      publisher: text('publisher'),
+      summary: text('summary'),
       manga: ComicManga.parse(text('manga')),
       format: text('format'),
       doublePages: pages(json['doublePages']),
@@ -80,6 +86,13 @@ final class ComicInfo {
       number: field('Number'),
       writer: field('Writer'),
       languageIso: field('LanguageISO'),
+      // The tools write -1 for a year they do not know.
+      year: switch (int.tryParse(field('Year') ?? '')) {
+        final year? when year > 0 => year,
+        _ => null,
+      },
+      publisher: field('Publisher'),
+      summary: field('Summary'),
       manga: ComicManga.parse(field('Manga')),
       format: field('Format'),
       doublePages: doublePages,
@@ -102,6 +115,15 @@ final class ComicInfo {
   /// `LanguageISO`: the language it is written in, `en`.
   final String? languageIso;
 
+  /// `Year`: when it came out.
+  final int? year;
+
+  /// `Publisher`.
+  final String? publisher;
+
+  /// `Summary`: what it is about, as written.
+  final String? summary;
+
   /// `Manga`.
   final ComicManga manga;
 
@@ -121,6 +143,9 @@ final class ComicInfo {
     'number': ?number,
     'writer': ?writer,
     'languageIso': ?languageIso,
+    'year': ?year,
+    'publisher': ?publisher,
+    'summary': ?summary,
     'manga': manga.name,
     'format': ?format,
     if (doublePages.isNotEmpty) 'doublePages': doublePages.toList()..sort(),
@@ -135,6 +160,9 @@ final class ComicInfo {
       other.number == number &&
       other.writer == writer &&
       other.languageIso == languageIso &&
+      other.year == year &&
+      other.publisher == publisher &&
+      other.summary == summary &&
       other.manga == manga &&
       other.format == format &&
       _sameSet(other.doublePages, doublePages) &&
@@ -147,6 +175,9 @@ final class ComicInfo {
     number,
     writer,
     languageIso,
+    year,
+    publisher,
+    summary,
     manga,
     format,
     Object.hashAllUnordered(doublePages),
