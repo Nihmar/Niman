@@ -149,11 +149,9 @@ void main() {
     await settle(tester);
     await tester.tap(find.byKey(const Key('rail-menu-beside')));
     await settle(tester);
-    final selection = tester
-        .widget<ShelfView>(find.byType(ShelfView))
-        .place
-        .selection;
-    selection.start('a.epub');
+    final selection =
+        tester.widget<ShelfView>(find.byType(ShelfView)).place.selection
+          ..start('a.epub');
     await tester.pump();
     expect(selection.selecting, isTrue);
 
