@@ -508,6 +508,31 @@ void main() {
       expect(find.text(AppStrings.copyPlaceLink), findsNothing);
       expect(find.byKey(const Key('selection-more-selectAll')), findsOneWidget);
     });
+
+    for (final allowed in [true, false]) {
+      testWidgets('text is ${allowed ? '' : 'not '}handed to other apps where '
+          'copying is ${allowed ? 'allowed' : 'forbidden'}', (tester) async {
+        final apps = TextApps.platform = TextApps(
+          FakeTextAppSource([textApp('com.translate', 'Translate')]),
+          MemoryTextAppPins(),
+        );
+        addTearDown(() {
+          TextApps.platform = null;
+          apps.dispose();
+        });
+        selection.isCopyAllowed = allowed;
+        await pump(tester);
+        expect(
+          find.byKey(const Key('selection-bar-copy')),
+          allowed ? findsOneWidget : findsNothing,
+        );
+        await _more(tester);
+        expect(
+          find.byKey(const Key('selection-other-apps')),
+          allowed ? findsOneWidget : findsNothing,
+        );
+      });
+    }
   });
 }
 
@@ -522,7 +547,7 @@ final class _Selection implements PdfTextSelectionDelegate {
   bool get hasSelectedText => text.isNotEmpty;
 
   @override
-  bool get isCopyAllowed => true;
+  bool isCopyAllowed = true;
 
   @override
   bool get isSelectingAllText => false;

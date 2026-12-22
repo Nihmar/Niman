@@ -20,6 +20,7 @@ final class SelectionOffer {
     required this.done,
     this.highlight,
     this.hold,
+    this.leaves = true,
   });
 
   /// The commands, but the highlighting.
@@ -37,6 +38,10 @@ final class SelectionOffer {
   /// Called as the *More* sheet opens over the page: the commands chosen in
   /// it are of the selection as it is now.
   final VoidCallback? hold;
+
+  /// Whether the text may leave the page: a PDF can forbid copying its text,
+  /// and then no other app is offered it.
+  final bool leaves;
 
   /// The commands of [place], in their kinds' order.
   List<SelectionCommand> at(SelectionPlace place) => [

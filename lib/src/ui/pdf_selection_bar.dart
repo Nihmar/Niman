@@ -134,6 +134,7 @@ Widget? pdfSelectionBar(
               ),
         text: selection.getSelectedText,
         done: done,
+        leaves: selection.isCopyAllowed,
       ),
       above: params.anchorA,
       below: params.anchorB ?? params.anchorA,

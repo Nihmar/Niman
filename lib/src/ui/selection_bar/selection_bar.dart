@@ -61,14 +61,17 @@ final class _SelectionBarState extends State<SelectionBar> {
   void initState() {
     super.initState();
     // Asked now, so the sheet knows the apps by the time it is opened.
-    unawaited(TextApps.platform?.prepare());
+    unawaited(_apps?.prepare());
   }
+
+  /// The apps the text may be handed to, if any.
+  TextApps? get _apps => widget.offer.leaves ? TextApps.platform : null;
 
   Future<void> _more() async {
     if (_opening) return;
     _opening = true;
     final offer = widget.offer;
-    final apps = TextApps.platform;
+    final apps = _apps;
     final messenger = ScaffoldMessenger.maybeOf(context);
     offer.hold?.call();
     await apps?.prepare();
