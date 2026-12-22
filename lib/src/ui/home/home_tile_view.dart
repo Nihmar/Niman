@@ -3,6 +3,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/settings/features.dart';
+import 'package:niman/src/home/home_phone_size.dart';
 import 'package:niman/src/home/home_tile.dart';
 import 'package:niman/src/home/home_tile_feature.dart';
 import 'package:niman/src/ui/feature_off.dart';
@@ -72,6 +73,7 @@ final class HomeTileView extends StatelessWidget {
       host: host,
       actions: tile.actions,
       revision: revision,
+      narrow: fit && tile.phoneSize.columns < HomeTile.phoneColumnCount,
     ),
     HomeTileKind.journalToday => JournalTodayTile(
       host: host,

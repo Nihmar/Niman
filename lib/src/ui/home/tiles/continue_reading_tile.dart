@@ -71,6 +71,8 @@ final class ContinueReadingTile extends StatelessWidget {
         ],
         onOpen: host.openNote,
         empty: AppStrings.homeReadingEmpty,
+        // How far is half of what the tile says, and a short half.
+        endFrom: 110,
       ),
     ),
   );

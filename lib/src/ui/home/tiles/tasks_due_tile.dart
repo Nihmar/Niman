@@ -11,6 +11,7 @@ import 'package:niman/src/todo/todo_store.dart';
 import 'package:niman/src/todo/widget_todos.dart';
 import 'package:niman/src/ui/home/home_host.dart';
 import 'package:niman/src/ui/home/home_tile_frame.dart';
+import 'package:niman/src/ui/home/home_tile_room.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/todo_row_timing.dart';
 
@@ -40,49 +41,58 @@ final class TasksDueTile extends StatelessWidget {
             : sortTodosForWidget(snapshot, limit: limit);
         if (tasks.isEmpty) return HomeTileEmpty(AppStrings.homeTasksEmpty);
         final today = DateTime.now();
-        return ListView(
-          padding: EdgeInsets.zero,
-          physics: const NeverScrollableScrollPhysics(),
-          children: [
-            for (final entry in tasks)
-              InkWell(
-                key: Key('home-task-${entry.lineIndex}'),
-                borderRadius: BorderRadius.circular(6),
-                onTap: host.openTodo,
-                child: SizedBox(
-                  height: 32,
-                  child: Row(
-                    children: [
-                      SizedBox.square(
-                        dimension: 24,
-                        child: Checkbox(
-                          value: entry.task.completed,
-                          visualDensity: VisualDensity.compact,
-                          onChanged: (_) => unawaited(todo.check(entry)),
+        return LayoutBuilder(
+          builder: (context, box) => ListView(
+            padding: EdgeInsets.zero,
+            physics: const NeverScrollableScrollPhysics(),
+            children: [
+              for (final entry in tasks)
+                InkWell(
+                  key: Key('home-task-${entry.lineIndex}'),
+                  borderRadius: BorderRadius.circular(6),
+                  onTap: host.openTodo,
+                  child: SizedBox(
+                    height: 32,
+                    child: Row(
+                      children: [
+                        SizedBox.square(
+                          dimension: 24,
+                          child: Checkbox(
+                            value: entry.task.completed,
+                            visualDensity: VisualDensity.compact,
+                            onChanged: (_) => unawaited(todo.check(entry)),
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          _text(entry.task),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      if (entry.task.due case final due?) ...[
                         const SizedBox(width: 8),
-                        // Flexible: a narrow tile (a pane on a wide
-                        // window, #712) squeezes the label instead of
-                        // running past its edge.
-                        Flexible(
-                          child: TodoDueLabel(due: due, today: today),
+                        Expanded(
+                          child: Text(
+                            _text(entry.task),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
+                        // The words, or the date alone in their colour, or
+                        // nothing: the task comes first.
+                        if (entry.task.due case final due?
+                            when homeTileHolds(
+                              context,
+                              box.maxWidth,
+                              narrowHomeTile,
+                            )) ...[
+                          const SizedBox(width: 8),
+                          if (homeTileHolds(context, box.maxWidth, 220))
+                            Flexible(
+                              child: TodoDueLabel(due: due, today: today),
+                            )
+                          else
+                            TodoDueLabel(due: due, today: today, short: true),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
                 ),
-              ),
-          ],
+            ],
+          ),
         );
       },
     );
