@@ -66,6 +66,9 @@ public class NimanApplePlugin: NSObject, FlutterPlugin {
       let share = FlutterMethodChannel(name: "niman/share", binaryMessenger: messenger)
       share.setMethodCallHandler(shareInbox.handle)
       shareInbox.channel = share
+      // A passage of a book handed to the share sheet.
+      let textShare = FlutterMethodChannel(name: "niman/text_share", binaryMessenger: messenger)
+      textShare.setMethodCallHandler(TextShareIOS.handle)
       // A sync or a capture under way finishes once the app is left.
       let background = FlutterMethodChannel(name: "niman/background", binaryMessenger: messenger)
       background.setMethodCallHandler(backgroundBridge.handle)
