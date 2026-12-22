@@ -113,6 +113,7 @@ const Map<String, String> _offTheUiIsolate = {
       "books.json and its files' stats, in Isolate.run",
   'reading/outside_book_key.dart': 'the package read, in Isolate.run',
   'search/replace.dart': 'the preview and replace chunks, in Isolate.run',
+  'shelf/book/book_copies.dart': 'the copies, in Isolate.run',
   'spellcheck/hunspell_spell_checker.dart':
       'the dictionary search and load, in Isolate.run',
   'sync/local/local_folder_server.dart':
