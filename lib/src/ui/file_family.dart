@@ -20,8 +20,8 @@ enum FileFamily {
   /// A web page.
   web(Icons.language_outlined, Icons.language),
 
-  /// An EPUB book.
-  book(Icons.menu_book_outlined, Icons.menu_book),
+  /// An EPUB book: closed, for the open one is a comic's.
+  book(Icons.book_outlined, Icons.book),
 
   /// A PDF.
   pdf(Icons.picture_as_pdf_outlined, Icons.picture_as_pdf),
@@ -38,8 +38,8 @@ enum FileFamily {
   /// A video.
   video(Icons.movie_outlined, Icons.movie),
 
-  /// A compressed archive.
-  archive(Icons.folder_zip_outlined, Icons.folder_zip),
+  /// A compressed archive: a box, for the zipped folder reads as a folder.
+  archive(Icons.inventory_2_outlined, Icons.inventory_2),
 
   /// A spreadsheet or a table of values.
   table(Icons.table_chart_outlined, Icons.table_chart),
