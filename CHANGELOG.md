@@ -6,6 +6,54 @@ This file ships inside the build and feeds the in-app changelog (the
 launch dialog after an update and the screen under Settings → Diagnostics
 and info). Update it in the release commit, before the tag.
 
+## [0.5.2] - 2026-12-22
+
+Your books, in your hands.
+
+Every book in **Books** now has a menu, and several can be selected and
+handled together: rated, marked as read, copied out or deleted. An EPUB can
+be given **another cover** and have **its details edited** — title, authors,
+series, year, publisher, language, description, subjects — and both are
+written into the file itself, so they go wherever the book goes.
+
+**Settings → Navigation** is one list in three sections, *In the bar*,
+*Under More* and *Hidden*: where a place stands in the list is where you find
+it on the phone. The **Home** can be arranged on a phone too, each tile
+dragged and sized in place, at sizes of the phone's own.
+
+While a book is on screen the panel at the right is the reader's, and on a
+phone or a tablet a passage selected in a book or a PDF has a small bar of its
+own, with the four colours one tap away.
+
+After the update the EPUBs and the comics are read again once, for their year
+and publisher; the notes are not. If several of your devices share a library,
+update them all before you arrange the Home on the phone: an earlier version
+that changes the Home drops the phone's sizes (nothing else is lost).
+
+### Added
+- **Books** (#1567):
+  - a menu on every book (right click, or a long press): open it, its page, your rating, mark as read or unread, **Save a copy…**, **Edit details…** and **Set cover…** on an EPUB, **Select** and **Delete**, to the trash and with an Undo;
+  - **several books at once**: *Select* in the menu, or `Ctrl/⌘+click` and `Shift+click`, then a rating, read or unread, copies into a folder, or one delete with one Undo; what could not be done is said, and stays selected;
+  - **Set cover…** writes a picture into the EPUB, from a file, the clipboard or a web address; the rest of the book stays as it was, byte by byte, and the book as it was goes to the trash;
+  - **Edit details…** writes the title, authors, series and number, year, publisher, language, description and subjects into the EPUB, only the ones you changed, and offers the authors, series and publishers the library already has;
+  - a book's page shows its year, publisher, language and description, and the grid can be ordered by **Year**.
+- **Readers** (#1567):
+  - on a phone or a tablet, a bar over a selected passage in a book, a PDF or a scan's text: four colours, Annotate, Look up, Copy, Listen and **More**; on Android, More reaches the **other apps** that take a text, with a pin for the ones you use.
+- **Home** (#1567): on a phone the tiles are moved and resized in place, half the page or all of it and one to four rows tall, by dragging or from each tile's menu.
+- **Journal** (#1567): **Today's journal** in the launcher of an empty pane.
+- **Library tree** (#1567): an icon for the folders, and one for each kind of file — notes, web pages, EPUBs, PDFs, comics, pictures, sounds, archives, tables, code and more — the same wherever a file is named.
+
+### Changed
+- **Settings → Navigation** (#1567) is one list with each place in it once, in three sections, with a preview of the phone's bar or of the rail; a feature that is off stands apart with a way to its switch. The bar no longer fills itself when a place is taken out of it. The first change you make may rearrange the rail once, since it follows the list.
+- **Back** from the quick note opened from More returns to More (#1567).
+- **The side panel** (#1567) leaves its column to the reader's contents or pages while a book, a PDF or a comic is on screen, and comes back as you left it with the next note.
+- **A book's reading bar** (#1567) is right under its cover, in the grid.
+
+### Fixed
+- Deleting several files goes on past one that cannot be deleted, and says so when it could not run (#1567).
+- A PDF that forbids copying hands its text to no other app (#1567).
+- The strip over a journal entry fits a narrow pane (#1567).
+
 ## [0.5.1] - 2026-12-21
 
 More, in the New sheet's shape.
