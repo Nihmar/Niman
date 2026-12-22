@@ -1190,7 +1190,8 @@ search finds them as it finds any frontmatter field (`rating = 5`).
 Nothing is written to a PDF, a picture or a comic, ever — it is never
 reported as saved, because there is nothing of it in the editor to save. An
 EPUB is the exception: [its text can be edited](#editing-a-books-text), and
-the book is written when you save. A picture, a PDF or a book is shown, not
+the book is written when you save; and it can be given
+[another cover](shelf.md#setting-a-books-cover). A picture, a PDF or a book is shown, not
 edited as a note, so the editor's controls are not offered around it: no editor/preview switch, and its ⋮ menu (on a phone) keeps
 the file's own actions — rename, move, delete — without the outline,
 tags, typewriter, **Tidy Markdown**, cheatsheet or history. The palette
