@@ -17,6 +17,7 @@ import 'package:niman/src/ui/keyboard_shortcuts.dart';
 import 'package:niman/src/ui/settings.dart';
 import 'package:niman/src/ui/settings_area_rows.dart';
 import 'package:niman/src/ui/settings_areas.dart';
+import 'package:niman/src/ui/settings_folders_paths.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/settings_search.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -328,6 +329,23 @@ void main() {
     // create" badge rather than a confident value (issue #104).
     await pump(tester);
     await openArea(tester, const Key('settings-area-folders'));
+    expect(find.text(AppStrings.settingsFolderToCreate), findsNWidgets(5));
+  });
+
+  // Every folder read "to be created" for the moment the list took to load.
+  testWidgets('a folder says nothing until the folders are read', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(900, 2800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(home: SettingsFoldersPathsScreen(controller: controller)),
+    );
+    // The first frame, with nothing read yet.
+    expect(find.text(AppStrings.listFolderTitle), findsOne);
+    expect(find.text(AppStrings.settingsFolderToCreate), findsNothing);
+    await tester.pumpAndSettle();
     expect(find.text(AppStrings.settingsFolderToCreate), findsNWidgets(5));
   });
 

@@ -41,8 +41,8 @@ final class _SettingsFoldersPathsScreenState
 
   /// The folders the library actually holds, for the "to create" badge:
   /// a configured value outside this set names a folder that is not
-  /// there yet.
-  Set<String> _folderPaths = const {};
+  /// there yet. Null until they are read, when nothing can be said of any.
+  Set<String>? _folderPaths;
 
   /// Session events: a library setting changed somewhere else.
   StreamSubscription<int>? _sessionEvents;
@@ -84,9 +84,9 @@ final class _SettingsFoldersPathsScreenState
     });
   }
 
-  /// Whether [folder] is one the library holds: anything else wears the
-  /// "to create" badge rather than a confident value.
-  bool _exists(String folder) => _folderPaths.contains(folder);
+  /// Whether [folder] is known not to be there: it wears the "to create"
+  /// badge rather than a confident value.
+  bool _missing(String folder) => !(_folderPaths?.contains(folder) ?? true);
 
   /// Opens the folder picker for a folder setting, from the library's
   /// folders rather than typed, and keeps the answer with [save]: the
@@ -222,7 +222,7 @@ final class _SettingsFoldersPathsScreenState
       title: title,
       subtitle: subtitle,
       value: value,
-      badge: _exists(value) ? null : AppStrings.settingsFolderToCreate,
+      badge: _missing(value) ? AppStrings.settingsFolderToCreate : null,
       onTap: onTap,
     ),
   );
