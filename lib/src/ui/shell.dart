@@ -858,6 +858,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     reviewIn: _reviewIn,
     immersive: _immersive,
     journalUi: _journalUi,
+    journalFlow: _journalFlow,
     annotations: _annotations,
     annotating: () => _annotations.enabled,
     annotate: _annotate,

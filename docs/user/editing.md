@@ -120,7 +120,8 @@ motion keeps the ellipsis instead.
 - **`Ctrl+click`**, a middle click on a note in the tree, or the tree's
   right-click **Open in new tab** opens a note alongside.
 - **The + after the tabs** opens a **new tab** with no note in it, and
-  the launcher in its place: **New note**, **New from template**, **Go to
+  the launcher in its place: **New note**, **New from template**,
+  **Today's journal** (with the [Journal](journal.md) feature on), **Go to
   note**, and the notes you looked at last. The note you open next —
   from the launcher, the tree, the search or a link — fills that tab. A
   pane holds one new tab: **+** again shows the one it has, and a new
