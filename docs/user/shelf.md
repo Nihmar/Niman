@@ -159,11 +159,49 @@ landscape, and on a page of its own on a phone and on a tablet held upright:
   **Open note** opens: change it in either place.
 - The book's **highlights and annotations**. A tap opens the book there.
 - The author's name shows the author's other books.
+- **Set cover…**, for an EPUB, gives the book [another cover](#setting-a-books-cover).
+  On a narrow page it is in the **⋮** menu.
 
 Stars, the date and the review are in the companion note and nowhere else, so
 they sync with it and the [search](search.md) finds them. With **Annotations**
 off in [Features](features.md) the page shows none of them, and the notes stay
 as they are.
+
+### Setting a book's cover
+
+**Set cover…** on the page of an EPUB writes a picture into the book itself, so
+the cover goes wherever the file goes: other readers, other devices, a sync.
+A PDF's cover is its first page and a comic's one of its own, so they have no
+such command.
+
+The picture comes from:
+
+- **Choose a picture…**: the system's picker.
+- **Paste a picture**: one copied, a screenshot, or a picture file copied.
+- **Address of a picture**: an `http://` or `https://` address, and the
+  download button beside it. What the site sends has to be a picture, of
+  15 MB at most. The site is told nothing but the address you typed.
+
+It is shown beside the cover the book has, and nothing is written until **Set
+cover**. JPEG, PNG and GIF pictures go in as they are; a WebP, any other kind
+the system can read, a photo turned on its side and a picture larger than
+1600 × 2560 become a JPEG that fits in it, in the same proportions.
+
+- **The old cover** goes out of the book, unless one of its pages shows it too.
+- **A cover page**, when the book has one, shows the new picture. A book that
+  has none is given none: the cover shows in Books and in other readers' lists,
+  and the text starts where it did.
+- **Everything else in the book stays as it was**, byte by byte, and so do the
+  place you were reading at, the highlights and the notes.
+- **The book as it was goes to the trash.** To go back, delete the book and
+  restore the old one from there, which takes its own name again. With the
+  trash off there is no way back, and the dialog says so.
+- **In a library that syncs** the whole file is sent again.
+
+A book protected by DRM, signed by its publisher, damaged or read-only is left
+alone, and the dialog says why. So is one whose
+[text you are editing](organization.md#editing-a-books-text), or that has a
+draft: save it or discard it first.
 
 ## Catalogs
 

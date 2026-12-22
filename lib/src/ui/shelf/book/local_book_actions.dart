@@ -3,7 +3,8 @@ import 'package:niman/src/ui/strings.dart';
 
 /// The buttons of a library book's page (#1524): **Open** — **Continue
 /// reading** once the book is begun —, **Mark as read** or **Mark as
-/// unread**, and, where there is room for it, **Read again from the start**.
+/// unread**, and, where there is room for them, **Read again from the start**
+/// and **Set cover…**.
 ///
 /// Every button keeps its place and its size when its label changes. Until
 /// the book is [ready] they are all there, disabled.
@@ -12,7 +13,8 @@ final class LocalBookActions extends StatelessWidget {
   ///
   /// [annotates] says the library annotates: without it there is no mark
   /// button. [hasPlace] says the book has a place to forget. On a [wide] page
-  /// the buttons wrap in a row and **Read again** is among them; on a narrow
+  /// the buttons wrap in a row, **Read again** and **Set cover…** among them
+  /// (the last unless [onSetCover] is null); on a narrow
   /// one the mark and **Open** share the width and the menu has the rest.
   const new({
     required this.wide,
@@ -24,6 +26,7 @@ final class LocalBookActions extends StatelessWidget {
     required this.onOpen,
     required this.onReadAgain,
     required this.onToggleRead,
+    this.onSetCover,
     super.key,
   });
 
@@ -53,6 +56,9 @@ final class LocalBookActions extends StatelessWidget {
 
   /// Marks the book read, or not read.
   final VoidCallback onToggleRead;
+
+  /// Asks for a cover for the book; null when it cannot be given one.
+  final VoidCallback? onSetCover;
 
   @override
   Widget build(BuildContext context) {
@@ -92,6 +98,7 @@ final class LocalBookActions extends StatelessWidget {
         ),
       );
     }
+    final cover = onSetCover;
     return Wrap(
       spacing: 8,
       runSpacing: 8,
@@ -106,6 +113,12 @@ final class LocalBookActions extends StatelessWidget {
             key: const Key('local-book-read-again'),
             onPressed: ready ? onReadAgain : null,
             child: Text(AppStrings.shelfReadAgain),
+          ),
+        if (cover != null)
+          TextButton(
+            key: const Key('local-book-set-cover'),
+            onPressed: ready ? cover : null,
+            child: Text(AppStrings.epubCoverMenu),
           ),
       ],
     );

@@ -107,6 +107,10 @@ final class EpubArchive {
   final int _maxTextBytes;
   int _read = 0;
 
+  /// The files the zip holds, by their paths; its folders are left out.
+  Iterable<String> get names =>
+      _archive.files.where((file) => file.isFile).map((file) => file.name);
+
   /// Whether the zip holds [path].
   bool has(String path) => _archive.findFile(path) != null;
 

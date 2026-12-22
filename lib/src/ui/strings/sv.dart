@@ -862,6 +862,53 @@ final class SwedishStrings extends Strings {
   String get epubReviewKeepWriting => 'Fortsätt skriva';
 
   @override
+  String get epubCoverMenu => 'Ange omslag…';
+
+  @override
+  String get epubCoverTitle => 'Ange omslag';
+
+  @override
+  String get epubCoverCurrent => 'Nuvarande omslag';
+
+  @override
+  String get epubCoverNew => 'Nytt omslag';
+
+  @override
+  String get epubCoverChoose => 'Välj en bild…';
+
+  @override
+  String get epubCoverPaste => 'Klistra in en bild';
+
+  @override
+  String get epubCoverLink => 'Adress till en bild';
+
+  @override
+  String get epubCoverClipboardEmpty => 'Det finns ingen bild i urklipp.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Det här är ingen bild som Niman kan läsa.';
+
+  @override
+  String get epubCoverTooLarge => 'Bilden är för stor.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Boken redigeras eller har ändringar som inte är sparade. Spara eller '
+      'kasta dem och ange sedan omslaget.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Boken ändrades på disken under tiden och inget skrevs. Försök igen.';
+
+  @override
+  String get epubCoverSet => 'Omslaget har angetts.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Omslaget har angetts. Boken som den var ligger i papperskorgen.';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Inte placerad: den blir kvar i ditt utkast';
 

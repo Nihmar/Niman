@@ -895,6 +895,54 @@ final class RomanianStrings extends Strings {
   String get epubReviewKeepWriting => 'Continuă să scrii';
 
   @override
+  String get epubCoverMenu => 'Setează coperta…';
+
+  @override
+  String get epubCoverTitle => 'Setează coperta';
+
+  @override
+  String get epubCoverCurrent => 'Coperta actuală';
+
+  @override
+  String get epubCoverNew => 'Coperta nouă';
+
+  @override
+  String get epubCoverChoose => 'Alege o imagine…';
+
+  @override
+  String get epubCoverPaste => 'Lipește o imagine';
+
+  @override
+  String get epubCoverLink => 'Adresa unei imagini';
+
+  @override
+  String get epubCoverClipboardEmpty => 'Nu există nicio imagine în clipboard.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Aceasta nu este o imagine pe care Niman o poate citi.';
+
+  @override
+  String get epubCoverTooLarge => 'Această imagine este prea mare.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Cartea este în curs de editare sau are modificări nesalvate. '
+      'Salvează-le sau renunță la ele, apoi setează coperta.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Între timp, cartea s-a schimbat pe disc și nu s-a scris nimic. Încearcă '
+      'din nou.';
+
+  @override
+  String get epubCoverSet => 'Coperta a fost setată.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Coperta a fost setată. Cartea așa cum era este în coș.';
+
+  @override
   String get epubReviewUnplacedNote => 'Neplasat: rămâne în ciorna ta';
 
   @override

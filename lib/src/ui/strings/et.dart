@@ -848,6 +848,53 @@ final class EstonianStrings extends Strings {
   String get epubReviewKeepWriting => 'Jätka kirjutamist';
 
   @override
+  String get epubCoverMenu => 'Määra kaas…';
+
+  @override
+  String get epubCoverTitle => 'Määra kaas';
+
+  @override
+  String get epubCoverCurrent => 'Praegune kaas';
+
+  @override
+  String get epubCoverNew => 'Uus kaas';
+
+  @override
+  String get epubCoverChoose => 'Vali pilt…';
+
+  @override
+  String get epubCoverPaste => 'Kleebi pilt';
+
+  @override
+  String get epubCoverLink => 'Pildi aadress';
+
+  @override
+  String get epubCoverClipboardEmpty => 'Lõikelaual ei ole pilti.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'See ei ole pilt, mida Niman oskab lugeda.';
+
+  @override
+  String get epubCoverTooLarge => 'See pilt on liiga suur.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Seda raamatut muudetakse või on selles salvestamata muudatusi. Salvesta '
+      'need või loobu neist ja määra siis kaas.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Raamat muutus vahepeal kettal ja midagi ei kirjutatud. Proovi uuesti.';
+
+  @override
+  String get epubCoverSet => 'Kaas on määratud.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Kaas on määratud. Raamat sellisena, nagu see oli, on prügikastis.';
+
+  @override
   String get epubReviewUnplacedNote => 'Paigutamata: jääb sinu mustandisse';
 
   @override

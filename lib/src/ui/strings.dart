@@ -468,6 +468,22 @@ final class AppStrings {
   static String get epubReviewSave => _s.epubReviewSave;
   static String get epubReviewDiscardAll => _s.epubReviewDiscardAll;
   static String get epubReviewKeepWriting => _s.epubReviewKeepWriting;
+
+  // A cover written into the book.
+  static String get epubCoverMenu => _s.epubCoverMenu;
+  static String get epubCoverTitle => _s.epubCoverTitle;
+  static String get epubCoverCurrent => _s.epubCoverCurrent;
+  static String get epubCoverNew => _s.epubCoverNew;
+  static String get epubCoverChoose => _s.epubCoverChoose;
+  static String get epubCoverPaste => _s.epubCoverPaste;
+  static String get epubCoverLink => _s.epubCoverLink;
+  static String get epubCoverClipboardEmpty => _s.epubCoverClipboardEmpty;
+  static String get epubCoverNotAPicture => _s.epubCoverNotAPicture;
+  static String get epubCoverTooLarge => _s.epubCoverTooLarge;
+  static String get epubCoverUnsaved => _s.epubCoverUnsaved;
+  static String get epubCoverChangedOnDisk => _s.epubCoverChangedOnDisk;
+  static String get epubCoverSet => _s.epubCoverSet;
+  static String get epubCoverSetTrash => _s.epubCoverSetTrash;
   static String get epubReviewUnplacedNote => _s.epubReviewUnplacedNote;
   static String get epubReviewEmpty => _s.epubReviewEmpty;
   static String get epubReviewBroken => _s.epubReviewBroken;

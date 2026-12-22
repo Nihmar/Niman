@@ -871,6 +871,54 @@ final class BulgarianStrings extends Strings {
   String get epubReviewKeepWriting => 'Продължи писането';
 
   @override
+  String get epubCoverMenu => 'Задай корица…';
+
+  @override
+  String get epubCoverTitle => 'Задай корица';
+
+  @override
+  String get epubCoverCurrent => 'Текуща корица';
+
+  @override
+  String get epubCoverNew => 'Нова корица';
+
+  @override
+  String get epubCoverChoose => 'Избери изображение…';
+
+  @override
+  String get epubCoverPaste => 'Постави изображение';
+
+  @override
+  String get epubCoverLink => 'Адрес на изображение';
+
+  @override
+  String get epubCoverClipboardEmpty => 'В клипборда няма изображение.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Това не е изображение, което Niman може да прочете.';
+
+  @override
+  String get epubCoverTooLarge => 'Това изображение е твърде голямо.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Тази книга се редактира или има незапазени промени. Запазете ги или ги '
+      'откажете, след което задайте корицата.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Междувременно книгата е променена на диска и нищо не е записано. '
+      'Опитайте отново.';
+
+  @override
+  String get epubCoverSet => 'Корицата е зададена.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Корицата е зададена. Книгата във вида, в който беше, е в кошчето.';
+
+  @override
   String get epubReviewUnplacedNote => 'Не е поставен: остава в черновата ви';
 
   @override

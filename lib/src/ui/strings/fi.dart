@@ -856,6 +856,54 @@ final class FinnishStrings extends Strings {
   String get epubReviewKeepWriting => 'Jatka kirjoittamista';
 
   @override
+  String get epubCoverMenu => 'Aseta kansi…';
+
+  @override
+  String get epubCoverTitle => 'Aseta kansi';
+
+  @override
+  String get epubCoverCurrent => 'Nykyinen kansi';
+
+  @override
+  String get epubCoverNew => 'Uusi kansi';
+
+  @override
+  String get epubCoverChoose => 'Valitse kuva…';
+
+  @override
+  String get epubCoverPaste => 'Liitä kuva';
+
+  @override
+  String get epubCoverLink => 'Kuvan osoite';
+
+  @override
+  String get epubCoverClipboardEmpty => 'Leikepöydällä ei ole kuvaa.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Tämä ei ole kuva, jonka Niman osaa lukea.';
+
+  @override
+  String get epubCoverTooLarge => 'Tämä kuva on liian suuri.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Tätä kirjaa muokataan tai siinä on tallentamattomia muutoksia. Tallenna '
+      'tai hylkää ne ja aseta kansi sitten.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Kirja muuttui levyllä sillä välin, eikä mitään kirjoitettu. Yritä '
+      'uudelleen.';
+
+  @override
+  String get epubCoverSet => 'Kansi asetettu.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Kansi asetettu. Kirja entisessä muodossaan on roskakorissa.';
+
+  @override
   String get epubReviewUnplacedNote => 'Ei sijoitettu: jää luonnokseesi';
 
   @override

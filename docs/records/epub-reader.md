@@ -861,6 +861,68 @@ library), `test/widget/epub_edit_pane_test.dart`,
 `test/widget/epub_review_test.dart`, `test/widget/chapter_guard_paths_test.dart`;
 the speeds in `test/perf/epub_*_perf_test.dart`.
 
+## Setting a book's cover
+
+`lib/src/epub/cover/` and `lib/src/ui/shelf/cover/`. **Set cover…** on a
+library book's page writes a picture into the `.epub`, over the zip and the
+save of the text editing: `planEpubCover` says which files of the zip change,
+`patchZip` writes them (it adds and takes out entries now, besides replacing
+them), the copy is read back against the original, and
+`NoteOperations.replaceFileWith` puts it in the book's place, the old one to
+the trash.
+
+**The package.** The cover is an item of the manifest: EPUB 3 marks it
+`cover-image`, EPUB 2 names it in `<meta name="cover">`. An EPUB 3 book gets
+both, since many readers still look for the second alone. The edits are splices
+of the document's own text, prefixes and encoding kept.
+
+- **The old picture** gives its place to the new one when it is of the same
+  type: same path, same item, only other bytes. Of another type, the new file
+  is `cover.<ext>` beside it, the item keeps its id and the old file goes.
+- **Used elsewhere, it stays**, and the new one is another item. "Used" is
+  asked of every text file of the book by the picture's name, escaped or not,
+  and a file too large to look at counts as a use: a picture kept for nothing
+  costs its bytes, one taken away is a hole in a page.
+- **Names** are looked for free among the entries of the zip, whatever their
+  case, and among the ids of the package.
+
+**The cover page** is the one the guide or the landmarks call the cover, else
+the first of the spine when it shows the declared cover, else, where none is
+declared, a first page that is one picture and no words. Its picture is pointed
+at the new one; the `viewBox` of an SVG round it and a height in pixels take
+the new shape, or the picture would be stretched. A book without one is *given*
+none: it would be a page the author did not write, one more chapter for the
+reading positions, and every reader shows the cover from the package. A cover
+page that is not well-formed is left as it is.
+
+**The picture** (`prepareEpubCover`) is told by its bytes, whatever its name or
+the server say, and always decoded once: what does not decode is refused. JPEG,
+PNG and GIF, the types both versions of the format have to be read in, stay as
+they are within 1600 by 2560 and 4 MiB. The rest is encoded as a JPEG at
+quality 90 in those bounds: a WebP (no core type of EPUB 2, and of EPUB 3 only
+since 3.3), what else the system's decoder reads, and a JPEG whose EXIF turns
+it, since not every reader honours that.
+
+**Refused**: what the text editing refuses (DRM, a signature, a zip that is not
+plain), a file that is read-only, and a book with a draft or an editing session
+in any window, whose changes are held against the book's bytes.
+
+**What follows.** The write is the library's own, so the index hears of it as
+of any file. The Shelf's covers are kept under the file's fingerprint, which
+the size and the last 64 KiB of the zip are part of: the new book has another,
+and its cover is asked for again. Positions, highlights and bookmarks are kept
+by path, chapter and line, and none of them moves.
+
+**The dialog** takes its sources as a list of `CoverPictureSource`: another one
+is another entry in it. There is no undo of its own: like the text editing, it
+relies on the trash. Dropping a picture on it is not there: the window's drops
+go to the note on screen, and the dialog would need a target of its own.
+
+Tests: `epub_cover_plan_test.dart` (the package and the pages),
+`epub_cover_set_test.dart` (the picture, and a real library),
+`zip_patch_test.dart`, `test/widget/set_cover_flow_test.dart`, and
+`shelf_book_pages_test.dart` for the grid after it.
+
 ## Later, maybe
 
 - A chapter-per-scan cache is not needed once the converted book is kept

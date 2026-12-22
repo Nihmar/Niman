@@ -838,6 +838,54 @@ final class HungarianStrings extends Strings {
   String get epubReviewKeepWriting => 'Írás folytatása';
 
   @override
+  String get epubCoverMenu => 'Borító beállítása…';
+
+  @override
+  String get epubCoverTitle => 'Borító beállítása';
+
+  @override
+  String get epubCoverCurrent => 'Jelenlegi borító';
+
+  @override
+  String get epubCoverNew => 'Új borító';
+
+  @override
+  String get epubCoverChoose => 'Kép kiválasztása…';
+
+  @override
+  String get epubCoverPaste => 'Kép beillesztése';
+
+  @override
+  String get epubCoverLink => 'Egy kép címe';
+
+  @override
+  String get epubCoverClipboardEmpty => 'Nincs kép a vágólapon.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Ez nem olyan kép, amelyet a Niman be tud olvasni.';
+
+  @override
+  String get epubCoverTooLarge => 'Ez a kép túl nagy.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Ezt a könyvet éppen szerkeszted, vagy nem mentett módosításai vannak. '
+      'Mentsd vagy vesd el őket, majd állítsd be a borítót.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'A könyv közben megváltozott a lemezen, és semmi sem lett kiírva. '
+      'Próbáld újra.';
+
+  @override
+  String get epubCoverSet => 'A borító be van állítva.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'A borító be van állítva. A könyv korábbi állapota a kukában van.';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Nincs elhelyezve: a piszkozatodban marad';
 

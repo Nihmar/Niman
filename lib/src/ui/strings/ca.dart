@@ -867,6 +867,54 @@ final class CatalanStrings extends Strings {
   String get epubReviewKeepWriting => 'Continua escrivint';
 
   @override
+  String get epubCoverMenu => 'Defineix la coberta…';
+
+  @override
+  String get epubCoverTitle => 'Defineix la coberta';
+
+  @override
+  String get epubCoverCurrent => 'Coberta actual';
+
+  @override
+  String get epubCoverNew => 'Coberta nova';
+
+  @override
+  String get epubCoverChoose => 'Trieu una imatge…';
+
+  @override
+  String get epubCoverPaste => 'Enganxa una imatge';
+
+  @override
+  String get epubCoverLink => 'Adreça d’una imatge';
+
+  @override
+  String get epubCoverClipboardEmpty => 'No hi ha cap imatge al porta-retalls.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Això no és una imatge que el Niman pugui llegir.';
+
+  @override
+  String get epubCoverTooLarge => 'Aquesta imatge és massa gran.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Aquest llibre s’està editant o té canvis sense desar. Deseu-los o '
+      'descarteu-los i després definiu la coberta.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Mentrestant, el llibre ha canviat al disc i no s’hi ha escrit res. '
+      'Torneu-ho a provar.';
+
+  @override
+  String get epubCoverSet => 'S’ha definit la coberta.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'S’ha definit la coberta. El llibre tal com era és a la paperera.';
+
+  @override
   String get epubReviewUnplacedNote => 'No col·locat: es queda a l’esborrany';
 
   @override

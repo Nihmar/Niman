@@ -879,6 +879,54 @@ final class SlovakStrings extends Strings {
   String get epubReviewKeepWriting => 'Písať ďalej';
 
   @override
+  String get epubCoverMenu => 'Nastaviť obálku…';
+
+  @override
+  String get epubCoverTitle => 'Nastaviť obálku';
+
+  @override
+  String get epubCoverCurrent => 'Súčasná obálka';
+
+  @override
+  String get epubCoverNew => 'Nová obálka';
+
+  @override
+  String get epubCoverChoose => 'Vybrať obrázok…';
+
+  @override
+  String get epubCoverPaste => 'Vložiť obrázok';
+
+  @override
+  String get epubCoverLink => 'Adresa obrázka';
+
+  @override
+  String get epubCoverClipboardEmpty => 'V schránke nie je žiadny obrázok.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Toto nie je obrázok, ktorý Niman dokáže prečítať.';
+
+  @override
+  String get epubCoverTooLarge => 'Tento obrázok je príliš veľký.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Táto kniha sa práve upravuje alebo má neuložené zmeny. Uložte ich alebo '
+      'zahoďte a potom nastavte obálku.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Kniha sa medzitým na disku zmenila a nič sa nezapísalo. Skúste to '
+      'znova.';
+
+  @override
+  String get epubCoverSet => 'Obálka nastavená.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Obálka nastavená. Kniha v pôvodnej podobe je v koši.';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Neumiestnené: zostáva vo vašom koncepte';
 

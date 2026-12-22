@@ -840,6 +840,53 @@ final class LatvianStrings extends Strings {
   String get epubReviewKeepWriting => 'Rakstīt tālāk';
 
   @override
+  String get epubCoverMenu => 'Iestatīt vāku…';
+
+  @override
+  String get epubCoverTitle => 'Iestatīt vāku';
+
+  @override
+  String get epubCoverCurrent => 'Pašreizējais vāks';
+
+  @override
+  String get epubCoverNew => 'Jaunais vāks';
+
+  @override
+  String get epubCoverChoose => 'Izvēlēties attēlu…';
+
+  @override
+  String get epubCoverPaste => 'Ielīmēt attēlu';
+
+  @override
+  String get epubCoverLink => 'Attēla adrese';
+
+  @override
+  String get epubCoverClipboardEmpty => 'Starpliktuvē nav attēla.';
+
+  @override
+  String get epubCoverNotAPicture => 'Šis nav attēls, ko Niman var nolasīt.';
+
+  @override
+  String get epubCoverTooLarge => 'Šis attēls ir pārāk liels.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Šī grāmata tiek rediģēta vai tajā ir nesaglabātas izmaiņas. Saglabājiet '
+      'vai atmetiet tās un pēc tam iestatiet vāku.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Pa to laiku grāmata diskā mainījās, un nekas netika ierakstīts. '
+      'Mēģiniet vēlreiz.';
+
+  @override
+  String get epubCoverSet => 'Vāks iestatīts.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Vāks iestatīts. Grāmata tādā veidā, kāda tā bija, ir atkritnē.';
+
+  @override
   String get epubReviewUnplacedNote => 'Nenovietots: paliek jūsu melnrakstā';
 
   @override

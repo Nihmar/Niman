@@ -848,6 +848,53 @@ final class EnglishStrings extends Strings {
   String get epubReviewKeepWriting => 'Keep writing';
 
   @override
+  String get epubCoverMenu => 'Set cover…';
+
+  @override
+  String get epubCoverTitle => 'Set cover';
+
+  @override
+  String get epubCoverCurrent => 'Current cover';
+
+  @override
+  String get epubCoverNew => 'New cover';
+
+  @override
+  String get epubCoverChoose => 'Choose a picture…';
+
+  @override
+  String get epubCoverPaste => 'Paste a picture';
+
+  @override
+  String get epubCoverLink => 'Address of a picture';
+
+  @override
+  String get epubCoverClipboardEmpty => 'There is no picture on the clipboard.';
+
+  @override
+  String get epubCoverNotAPicture => 'This is not a picture Niman can read.';
+
+  @override
+  String get epubCoverTooLarge => 'This picture is too large.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'This book is being edited, or has changes that are not saved. Save or '
+      'discard them, then set the cover.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'The book changed on disk in the meantime, and nothing was written. Try '
+      'again.';
+
+  @override
+  String get epubCoverSet => 'Cover set.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Cover set. The book as it was is in the trash.';
+
+  @override
   String get epubReviewUnplacedNote => 'Not placed: it stays in your draft';
 
   @override

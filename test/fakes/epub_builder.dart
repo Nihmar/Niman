@@ -28,7 +28,9 @@ typedef TestChapter = ({String path, String body});
 /// lists chapters (by path) a second time at the end of the spine. [head]
 /// is what the chapters' and the navigation document's `<head>` holds;
 /// [encoded] writes a chapter (by its path) as these bytes instead of its
-/// XHTML, in an encoding of the test's choice.
+/// XHTML, in an encoding of the test's choice. [version] is the package's,
+/// [guide] is written after the spine (EPUB 2's `<guide>`), and [types] gives
+/// the media type of a file of [files] that is not a PNG, by its path.
 File writeTestEpub(
   String path, {
   required List<TestChapter> chapters,
@@ -46,6 +48,9 @@ File writeTestEpub(
   List<String> again = const [],
   String head = '<title>x</title>',
   Map<String, List<int>> encoded = const {},
+  String version = '3.0',
+  String guide = '',
+  Map<String, String> types = const {},
 }) {
   final o = prefix ? 'opf:' : '';
   final manifest = StringBuffer();
@@ -78,7 +83,7 @@ File writeTestEpub(
     if (!name.startsWith('OEBPS/')) continue;
     manifest.write(
       '<${o}item id="f$index" href="${name.substring(6)}" '
-      'media-type="image/png"/>',
+      'media-type="${types[name] ?? 'image/png'}"/>',
     );
   }
   final ns = prefix
@@ -86,12 +91,12 @@ File writeTestEpub(
       : 'xmlns="http://www.idpf.org/2007/opf"';
   final opf =
       '<?xml version="1.0" encoding="UTF-8"?>'
-      '<${o}package $ns version="3.0" '
+      '<${o}package $ns version="$version" '
       '${unique == null ? '' : 'unique-identifier="$unique" '}'
       'xmlns:dc="http://purl.org/dc/elements/1.1/">'
       '<${o}metadata><dc:title>$title</dc:title>$metadata</${o}metadata>'
       '<${o}manifest>$manifest$items</${o}manifest>'
-      '<${o}spine${ncx != null ? ' toc="ncx"' : ''}>$spine</${o}spine>'
+      '<${o}spine${ncx != null ? ' toc="ncx"' : ''}>$spine</${o}spine>$guide'
       '</${o}package>';
 
   final archive = Archive()

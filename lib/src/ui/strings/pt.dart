@@ -863,6 +863,54 @@ final class PortugueseStrings extends Strings {
   String get epubReviewKeepWriting => 'Continuar a escrever';
 
   @override
+  String get epubCoverMenu => 'Definir capa…';
+
+  @override
+  String get epubCoverTitle => 'Definir capa';
+
+  @override
+  String get epubCoverCurrent => 'Capa atual';
+
+  @override
+  String get epubCoverNew => 'Nova capa';
+
+  @override
+  String get epubCoverChoose => 'Escolher uma imagem…';
+
+  @override
+  String get epubCoverPaste => 'Colar uma imagem';
+
+  @override
+  String get epubCoverLink => 'Endereço de uma imagem';
+
+  @override
+  String get epubCoverClipboardEmpty =>
+      'Não há nenhuma imagem na área de transferência.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Isto não é uma imagem que o Niman consiga ler.';
+
+  @override
+  String get epubCoverTooLarge => 'Esta imagem é demasiado grande.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Este livro está a ser editado ou tem alterações não guardadas. '
+      'Guarde-as ou descarte-as e depois defina a capa.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Entretanto, o livro mudou no disco e nada foi escrito. Tente de novo.';
+
+  @override
+  String get epubCoverSet => 'Capa definida.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Capa definida. O livro tal como era está na lixeira.';
+
+  @override
   String get epubReviewUnplacedNote => 'Não colocado: fica no seu rascunho';
 
   @override

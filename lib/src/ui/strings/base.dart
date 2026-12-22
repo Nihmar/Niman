@@ -360,6 +360,22 @@ abstract base class Strings {
   String get epubReviewSave;
   String get epubReviewDiscardAll;
   String get epubReviewKeepWriting;
+
+  // A cover written into the book.
+  String get epubCoverMenu;
+  String get epubCoverTitle;
+  String get epubCoverCurrent;
+  String get epubCoverNew;
+  String get epubCoverChoose;
+  String get epubCoverPaste;
+  String get epubCoverLink;
+  String get epubCoverClipboardEmpty;
+  String get epubCoverNotAPicture;
+  String get epubCoverTooLarge;
+  String get epubCoverUnsaved;
+  String get epubCoverChangedOnDisk;
+  String get epubCoverSet;
+  String get epubCoverSetTrash;
   String get epubReviewUnplacedNote;
   String get epubReviewEmpty;
   String get epubReviewBroken;

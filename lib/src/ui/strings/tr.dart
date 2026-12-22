@@ -816,6 +816,53 @@ final class TurkishStrings extends Strings {
   String get epubReviewKeepWriting => 'Yazmaya devam et';
 
   @override
+  String get epubCoverMenu => 'Kapağı ayarla…';
+
+  @override
+  String get epubCoverTitle => 'Kapağı ayarla';
+
+  @override
+  String get epubCoverCurrent => 'Şimdiki kapak';
+
+  @override
+  String get epubCoverNew => 'Yeni kapak';
+
+  @override
+  String get epubCoverChoose => 'Bir resim seç…';
+
+  @override
+  String get epubCoverPaste => 'Bir resim yapıştır';
+
+  @override
+  String get epubCoverLink => 'Bir resmin adresi';
+
+  @override
+  String get epubCoverClipboardEmpty => 'Panoda resim yok.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Bu, Niman’ın okuyabildiği bir resim değil.';
+
+  @override
+  String get epubCoverTooLarge => 'Bu resim çok büyük.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Bu kitap düzenleniyor veya kaydedilmemiş değişiklikleri var. Onları '
+      'kaydedin veya geri alın, sonra kapağı ayarlayın.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Bu arada kitap diskte değişti ve hiçbir şey yazılmadı. Yeniden deneyin.';
+
+  @override
+  String get epubCoverSet => 'Kapak ayarlandı.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Kapak ayarlandı. Kitabın eski hâli çöp kutusunda.';
+
+  @override
   String get epubReviewUnplacedNote => 'Yerleştirilmedi: taslağınızda kalıyor';
 
   @override

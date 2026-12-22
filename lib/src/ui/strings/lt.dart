@@ -883,6 +883,53 @@ final class LithuanianStrings extends Strings {
   String get epubReviewKeepWriting => 'Rašyti toliau';
 
   @override
+  String get epubCoverMenu => 'Nustatyti viršelį…';
+
+  @override
+  String get epubCoverTitle => 'Nustatyti viršelį';
+
+  @override
+  String get epubCoverCurrent => 'Dabartinis viršelis';
+
+  @override
+  String get epubCoverNew => 'Naujas viršelis';
+
+  @override
+  String get epubCoverChoose => 'Pasirinkti paveikslėlį…';
+
+  @override
+  String get epubCoverPaste => 'Įklijuoti paveikslėlį';
+
+  @override
+  String get epubCoverLink => 'Paveikslėlio adresas';
+
+  @override
+  String get epubCoverClipboardEmpty => 'Iškarpinėje nėra paveikslėlio.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Tai nėra paveikslėlis, kurį Niman gali perskaityti.';
+
+  @override
+  String get epubCoverTooLarge => 'Šis paveikslėlis per didelis.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Ši knyga redaguojama arba turi neišsaugotų pakeitimų. Išsaugokite arba '
+      'atmeskite juos, tada nustatykite viršelį.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Tuo metu knyga diske pasikeitė ir nieko neįrašyta. Bandykite dar kartą.';
+
+  @override
+  String get epubCoverSet => 'Viršelis nustatytas.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Viršelis nustatytas. Knyga tokia, kokia buvo, yra šiukšlinėje.';
+
+  @override
   String get epubReviewUnplacedNote => 'Nepadėta: lieka jūsų juodraštyje';
 
   @override

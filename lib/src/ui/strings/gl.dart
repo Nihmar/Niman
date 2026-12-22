@@ -860,6 +860,55 @@ final class GalicianStrings extends Strings {
   String get epubReviewKeepWriting => 'Seguir escribindo';
 
   @override
+  String get epubCoverMenu => 'Establecer portada…';
+
+  @override
+  String get epubCoverTitle => 'Establecer portada';
+
+  @override
+  String get epubCoverCurrent => 'Portada actual';
+
+  @override
+  String get epubCoverNew => 'Portada nova';
+
+  @override
+  String get epubCoverChoose => 'Escoller unha imaxe…';
+
+  @override
+  String get epubCoverPaste => 'Pegar unha imaxe';
+
+  @override
+  String get epubCoverLink => 'Enderezo dunha imaxe';
+
+  @override
+  String get epubCoverClipboardEmpty =>
+      'Non hai ningunha imaxe no portapapeis.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Isto non é unha imaxe que Niman poida ler.';
+
+  @override
+  String get epubCoverTooLarge => 'Esta imaxe é grande de máis.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Este libro estase a editar ou ten cambios sen gardar. Gárdaos ou '
+      'descártaos e despois establece a portada.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Mentres tanto, o libro cambiou no disco e non se escribiu nada. Téntao '
+      'de novo.';
+
+  @override
+  String get epubCoverSet => 'Portada establecida.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Portada establecida. O libro tal como era está no lixo.';
+
+  @override
   String get epubReviewUnplacedNote => 'Sen colocar: queda no teu borrador';
 
   @override

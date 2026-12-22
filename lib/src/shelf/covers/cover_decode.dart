@@ -15,9 +15,21 @@ import 'package:niman/src/shelf/covers/cover_pixels.dart';
 ///
 /// The size is checked in the header first, and again in what the codec
 /// reports, before anything is decoded.
-Future<CoverPixels?> decodeCoverPicture(Uint8List bytes) async {
+Future<CoverPixels?> decodeCoverPicture(Uint8List bytes) async =>
+    pictureSizeOf(bytes) == null
+    ? null
+    : await decodePictureWithin(bytes, coverSizeFor);
+
+/// [decodeCoverPicture] at the size [fit] gives the picture's own, and for
+/// any format the engine decodes on this device: one whose header
+/// [pictureSizeOf] does not read (an iPhone's HEIC) is checked by the size
+/// the codec reports alone.
+Future<CoverPixels?> decodePictureWithin(
+  Uint8List bytes,
+  PictureSize Function(int width, int height) fit,
+) async {
   final declared = pictureSizeOf(bytes);
-  if (declared == null || !coverDeclaredSizeOk(declared)) return null;
+  if (declared != null && !coverDeclaredSizeOk(declared)) return null;
   ui.ImmutableBuffer? buffer;
   ui.ImageDescriptor? descriptor;
   ui.Codec? codec;
@@ -28,7 +40,7 @@ Future<CoverPixels?> decodeCoverPicture(Uint8List bytes) async {
     if (size.width < 1 || size.height < 1 || !coverDeclaredSizeOk(size)) {
       return null;
     }
-    final target = coverSizeFor(size.width, size.height);
+    final target = fit(size.width, size.height);
     codec = await descriptor.instantiateCodec(
       targetWidth: target.width,
       targetHeight: target.height,

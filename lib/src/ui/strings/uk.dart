@@ -906,6 +906,54 @@ final class UkrainianStrings extends Strings {
   String get epubReviewKeepWriting => 'Писати далі';
 
   @override
+  String get epubCoverMenu => 'Установити обкладинку…';
+
+  @override
+  String get epubCoverTitle => 'Установити обкладинку';
+
+  @override
+  String get epubCoverCurrent => 'Поточна обкладинка';
+
+  @override
+  String get epubCoverNew => 'Нова обкладинка';
+
+  @override
+  String get epubCoverChoose => 'Вибрати зображення…';
+
+  @override
+  String get epubCoverPaste => 'Вставити зображення';
+
+  @override
+  String get epubCoverLink => 'Адреса зображення';
+
+  @override
+  String get epubCoverClipboardEmpty => 'У буфері обміну немає зображення.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Це не зображення, яке Niman може прочитати.';
+
+  @override
+  String get epubCoverTooLarge => 'Це зображення завелике.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Цю книгу редагують, або вона має незбережені зміни. Збережіть чи '
+      'скасуйте їх, а потім установіть обкладинку.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Тим часом книга змінилася на диску, і нічого не було записано. '
+      'Спробуйте ще раз.';
+
+  @override
+  String get epubCoverSet => 'Обкладинку встановлено.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Обкладинку встановлено. Книга в колишньому вигляді в кошику.';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Не розміщено: залишається у вашій чернетці';
 

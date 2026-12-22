@@ -873,6 +873,54 @@ final class ItalianStrings extends Strings {
   String get epubReviewKeepWriting => 'Continua a scrivere';
 
   @override
+  String get epubCoverMenu => 'Imposta copertina…';
+
+  @override
+  String get epubCoverTitle => 'Imposta copertina';
+
+  @override
+  String get epubCoverCurrent => 'Copertina attuale';
+
+  @override
+  String get epubCoverNew => 'Nuova copertina';
+
+  @override
+  String get epubCoverChoose => 'Scegli un’immagine…';
+
+  @override
+  String get epubCoverPaste => 'Incolla un’immagine';
+
+  @override
+  String get epubCoverLink => 'Indirizzo di un’immagine';
+
+  @override
+  String get epubCoverClipboardEmpty => 'Negli appunti non c’è un’immagine.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Questa non è un’immagine che Niman sa leggere.';
+
+  @override
+  String get epubCoverTooLarge => 'Questa immagine è troppo grande.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Questo libro è in modifica o ha modifiche non salvate. Salvale o '
+      'scartale, poi imposta la copertina.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Nel frattempo il libro è cambiato sul disco e non è stato scritto '
+      'nulla. Riprova.';
+
+  @override
+  String get epubCoverSet => 'Copertina impostata.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Copertina impostata. Il libro com’era è nel cestino.';
+
+  @override
   String get epubReviewUnplacedNote => 'Non collocato: resta nella tua bozza';
 
   @override

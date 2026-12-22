@@ -835,6 +835,53 @@ final class HindiStrings extends Strings {
   String get epubReviewKeepWriting => 'लिखते रहें';
 
   @override
+  String get epubCoverMenu => 'कवर सेट करें…';
+
+  @override
+  String get epubCoverTitle => 'कवर सेट करें';
+
+  @override
+  String get epubCoverCurrent => 'मौजूदा कवर';
+
+  @override
+  String get epubCoverNew => 'नया कवर';
+
+  @override
+  String get epubCoverChoose => 'तस्वीर चुनें…';
+
+  @override
+  String get epubCoverPaste => 'तस्वीर चिपकाएँ';
+
+  @override
+  String get epubCoverLink => 'तस्वीर का पता';
+
+  @override
+  String get epubCoverClipboardEmpty => 'क्लिपबोर्ड पर कोई तस्वीर नहीं है।';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'यह ऐसी तस्वीर नहीं है जिसे Niman पढ़ सके।';
+
+  @override
+  String get epubCoverTooLarge => 'यह तस्वीर बहुत बड़ी है।';
+
+  @override
+  String get epubCoverUnsaved =>
+      'यह किताब संपादित की जा रही है या इसमें बिना सहेजे बदलाव हैं। उन्हें '
+      'सहेजें या छोड़ें, फिर कवर सेट करें।';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'इस बीच डिस्क पर किताब बदल गई और कुछ नहीं लिखा गया। फिर से कोशिश करें।';
+
+  @override
+  String get epubCoverSet => 'कवर सेट हो गया।';
+
+  @override
+  String get epubCoverSetTrash =>
+      'कवर सेट हो गया। किताब जैसी थी वैसी कचरे में है।';
+
+  @override
   String get epubReviewUnplacedNote =>
       'रखा नहीं गया: यह आपके ड्राफ़्ट में रहता है';
 

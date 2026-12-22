@@ -850,6 +850,55 @@ final class DanishStrings extends Strings {
   String get epubReviewKeepWriting => 'Fortsæt med at skrive';
 
   @override
+  String get epubCoverMenu => 'Angiv forside…';
+
+  @override
+  String get epubCoverTitle => 'Angiv forside';
+
+  @override
+  String get epubCoverCurrent => 'Nuværende forside';
+
+  @override
+  String get epubCoverNew => 'Ny forside';
+
+  @override
+  String get epubCoverChoose => 'Vælg et billede…';
+
+  @override
+  String get epubCoverPaste => 'Indsæt et billede';
+
+  @override
+  String get epubCoverLink => 'Adresse på et billede';
+
+  @override
+  String get epubCoverClipboardEmpty =>
+      'Der er ikke noget billede i udklipsholderen.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Dette er ikke et billede, Niman kan læse.';
+
+  @override
+  String get epubCoverTooLarge => 'Billedet er for stort.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Bogen er ved at blive redigeret eller har ændringer, der ikke er gemt. '
+      'Gem eller kassér dem, og angiv så forsiden.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Bogen blev ændret på disken i mellemtiden, og intet blev skrevet. Prøv '
+      'igen.';
+
+  @override
+  String get epubCoverSet => 'Forsiden er angivet.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Forsiden er angivet. Bogen, som den var, ligger i papirkurven.';
+
+  @override
   String get epubReviewUnplacedNote => 'Ikke placeret: det bliver i din kladde';
 
   @override

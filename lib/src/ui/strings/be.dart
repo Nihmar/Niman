@@ -902,6 +902,54 @@ final class BelarusianStrings extends Strings {
   String get epubReviewKeepWriting => 'Працягнуць пісаць';
 
   @override
+  String get epubCoverMenu => 'Задаць вокладку…';
+
+  @override
+  String get epubCoverTitle => 'Задаць вокладку';
+
+  @override
+  String get epubCoverCurrent => 'Цяперашняя вокладка';
+
+  @override
+  String get epubCoverNew => 'Новая вокладка';
+
+  @override
+  String get epubCoverChoose => 'Выбраць малюнак…';
+
+  @override
+  String get epubCoverPaste => 'Уставіць малюнак';
+
+  @override
+  String get epubCoverLink => 'Адрас малюнка';
+
+  @override
+  String get epubCoverClipboardEmpty => 'У буферы абмену няма малюнка.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Гэта не малюнак, які Niman можа прачытаць.';
+
+  @override
+  String get epubCoverTooLarge => 'Гэты малюнак занадта вялікі.';
+
+  @override
+  String get epubCoverUnsaved =>
+      'Гэтая кніга рэдагуецца або мае незахаваныя змены. Захавайце або '
+      'адмяніце іх, а потым задайце вокладку.';
+
+  @override
+  String get epubCoverChangedOnDisk =>
+      'Тым часам кніга змянілася на дыску, і нічога не было запісана. '
+      'Паспрабуйце яшчэ раз.';
+
+  @override
+  String get epubCoverSet => 'Вокладка зададзена.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Вокладка зададзена. Кніга ў ранейшым выглядзе ў кошыку.';
+
+  @override
   String get epubReviewUnplacedNote => 'Не размешчана: застаецца ў чарнавіку';
 
   @override
