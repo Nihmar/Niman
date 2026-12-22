@@ -120,6 +120,14 @@ final class GermanStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'zu erstellen';
   @override
+  String get settingsFolderOnUse =>
+      'Ein fehlender Ordner wird angelegt, sobald er zum ersten Mal gebraucht '
+      'wird.';
+  @override
+  String get settingsFolderIsFile => 'Eine Datei heißt so';
+  @override
+  String get settingsFolderUnreadable => 'Nicht lesbar';
+  @override
   String get settingsSearchHint => 'Einstellungen durchsuchen';
   @override
   String settingsSearchResults(int count) =>

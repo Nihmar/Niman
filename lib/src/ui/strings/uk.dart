@@ -120,6 +120,13 @@ final class UkrainianStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'створити';
   @override
+  String get settingsFolderOnUse =>
+      'Папка, якої немає, створюється, коли вперше знадобиться.';
+  @override
+  String get settingsFolderIsFile => 'Є файл із такою назвою';
+  @override
+  String get settingsFolderUnreadable => 'Не вдається прочитати';
+  @override
   String get settingsSearchHint => 'Пошук налаштувань';
   @override
   String settingsSearchResults(int count) =>

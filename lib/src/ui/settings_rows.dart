@@ -53,6 +53,29 @@ final class SettingsSection extends StatelessWidget {
   }
 }
 
+/// A line over a page's rows, about all of them.
+final class SettingsIntro extends StatelessWidget {
+  /// The line reading [text].
+  const new(this.text, {super.key});
+
+  /// What the line says.
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+      child: Text(
+        text,
+        style: theme.textTheme.bodySmall?.copyWith(
+          color: theme.colorScheme.onSurfaceVariant,
+        ),
+      ),
+    );
+  }
+}
+
 /// The shape every settings row shares: [title], [description] under it,
 /// [control] under that, in a column capped at [settingsRowMaxWidth].
 ///
@@ -64,6 +87,7 @@ final class SettingsRowFrame extends StatelessWidget {
   const new({
     required this.title,
     this.description,
+    this.warning,
     this.control,
     this.trailing,
     this.onTap,
@@ -81,6 +105,10 @@ final class SettingsRowFrame extends StatelessWidget {
   /// What the setting does, or — for a fact — what it is.
   final String? description;
 
+  /// What is wrong with the setting as it stands, under [description]
+  /// behind a warning icon.
+  final String? warning;
+
   /// What changes the setting, under the text.
   final Widget? control;
 
@@ -97,6 +125,7 @@ final class SettingsRowFrame extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final description = this.description;
+    final warning = this.warning;
     final trailing = this.trailing;
     final control = this.control;
     Widget row = Padding(
@@ -131,6 +160,22 @@ final class SettingsRowFrame extends StatelessWidget {
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
+                ),
+              ],
+              if (warning != null) ...[
+                const SizedBox(height: 4),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.warning_amber_outlined,
+                      size: 16,
+                      color: theme.colorScheme.error,
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(warning, style: theme.textTheme.bodySmall),
+                    ),
+                  ],
                 ),
               ],
               if (control != null) ...[const SizedBox(height: 8), control],
@@ -198,6 +243,7 @@ final class SettingsValueRow extends StatelessWidget {
     this.value,
     this.subtitle,
     this.badge,
+    this.warning,
     this.enabled = true,
     super.key,
   });
@@ -211,9 +257,13 @@ final class SettingsValueRow extends StatelessWidget {
   /// What the setting does, under the title.
   final String? subtitle;
 
-  /// A warning pill inside the field: the folders rows wear one naming a
-  /// folder the library does not have yet (issue #104).
+  /// A quiet word after the value: a folder the library does not have yet
+  /// says it is still to create (issue #104). Nothing is wrong with it, so
+  /// it wears no icon.
   final String? badge;
+
+  /// What is wrong with the value: see [SettingsRowFrame.warning].
+  final String? warning;
 
   /// Whether the row can be used; false greys it out.
   final bool enabled;
@@ -238,6 +288,7 @@ final class SettingsValueRow extends StatelessWidget {
     return SettingsRowFrame(
       title: title,
       description: subtitle,
+      warning: warning,
       enabled: enabled,
       onTap: value == null ? onTap : tap,
       trailing: value == null ? const Icon(Icons.chevron_right) : null,
@@ -344,16 +395,13 @@ final class _ValueField extends StatelessWidget {
             ),
             if (badge != null) ...[
               const SizedBox(width: 8),
-              Icon(
-                Icons.warning_amber_outlined,
-                size: 16,
-                color: theme.colorScheme.tertiary,
-              ),
-              const SizedBox(width: 4),
-              Text(
-                badge,
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
+              Flexible(
+                child: Text(
+                  badge,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
                 ),
               ),
             ],

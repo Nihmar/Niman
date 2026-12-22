@@ -121,6 +121,13 @@ final class RomanianStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'de creat';
   @override
+  String get settingsFolderOnUse =>
+      'Un dosar care lipsește este creat prima dată când e nevoie de el.';
+  @override
+  String get settingsFolderIsFile => 'Există un fișier cu acest nume';
+  @override
+  String get settingsFolderUnreadable => 'Nu poate fi citit';
+  @override
   String get settingsSearchHint => 'Caută în setări';
   @override
   String settingsSearchResults(int count) =>

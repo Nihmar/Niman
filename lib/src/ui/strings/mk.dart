@@ -120,6 +120,13 @@ final class MacedonianStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'за создавање';
   @override
+  String get settingsFolderOnUse =>
+      'Папка што недостасува се создава кога првпат ќе затреба.';
+  @override
+  String get settingsFolderIsFile => 'Постои датотека со ова име';
+  @override
+  String get settingsFolderUnreadable => 'Не може да се прочита';
+  @override
   String get settingsSearchHint => 'Пребарај поставки';
   @override
   String settingsSearchResults(int count) =>

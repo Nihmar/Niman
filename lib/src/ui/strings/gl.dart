@@ -121,6 +121,13 @@ final class GalicianStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'por crear';
   @override
+  String get settingsFolderOnUse =>
+      'Un cartafol que falta créase a primeira vez que se precisa.';
+  @override
+  String get settingsFolderIsFile => 'Hai un ficheiro con este nome';
+  @override
+  String get settingsFolderUnreadable => 'Non se pode ler';
+  @override
   String get settingsSearchHint => 'Buscar nos axustes';
   @override
   String settingsSearchResults(int count) =>

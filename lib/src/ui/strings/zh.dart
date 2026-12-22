@@ -108,6 +108,12 @@ final class ChineseStrings extends Strings {
   @override
   String get settingsFolderToCreate => '待创建';
   @override
+  String get settingsFolderOnUse => '缺少的文件夹会在首次用到时创建。';
+  @override
+  String get settingsFolderIsFile => '已有同名文件';
+  @override
+  String get settingsFolderUnreadable => '无法读取';
+  @override
   String get settingsSearchHint => '搜索设置';
   @override
   String settingsSearchResults(int count) =>

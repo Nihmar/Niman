@@ -586,6 +586,9 @@ void main() {
         'keyboardOnOpenSubtitle': () => AppStrings.keyboardOnOpenSubtitle,
         'reminderShowTokensSubtitle': () =>
             AppStrings.reminderShowTokensSubtitle,
+        'settingsFolderOnUse': () => AppStrings.settingsFolderOnUse,
+        'settingsFolderIsFile': () => AppStrings.settingsFolderIsFile,
+        'settingsFolderUnreadable': () => AppStrings.settingsFolderUnreadable,
       };
 
       test('no language answers the English text', () {

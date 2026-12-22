@@ -121,6 +121,13 @@ final class SpanishStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'por crear';
   @override
+  String get settingsFolderOnUse =>
+      'Una carpeta que falta se crea la primera vez que hace falta.';
+  @override
+  String get settingsFolderIsFile => 'Hay un archivo con este nombre';
+  @override
+  String get settingsFolderUnreadable => 'No se puede leer';
+  @override
   String get settingsSearchHint => 'Buscar ajustes';
   @override
   String settingsSearchResults(int count) =>

@@ -8,10 +8,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:niman/src/journal/journal_pattern.dart';
 import 'package:niman/src/journal/journal_settings.dart';
+import 'package:niman/src/library/folder_troubles.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/templates/repo.dart';
 import 'package:niman/src/ui/folder_picker.dart';
 import 'package:niman/src/ui/settings_area.dart';
+import 'package:niman/src/ui/settings_folder_trouble.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -38,6 +40,10 @@ final class SettingsJournalScreen extends StatefulWidget {
 final class _SettingsJournalScreenState extends State<SettingsJournalScreen> {
   JournalSettings? _settings;
   Set<String> _folderPaths = const {};
+
+  /// What is wrong with the entries' folder on disk, if anything is: by
+  /// folder, as another may be set while the disk is looked at.
+  Map<String, FolderTrouble> _troubles = const {};
   StreamSubscription<int>? _sessionEvents;
 
   @override
@@ -63,6 +69,10 @@ final class _SettingsJournalScreenState extends State<SettingsJournalScreen> {
       _settings = settings;
       _folderPaths = {for (final folder in folders) folder.path};
     });
+    final root = widget.controller.root;
+    if (root == null) return;
+    final troubles = await folderTroubles(root, [settings.folder]);
+    if (mounted) setState(() => _troubles = troubles);
   }
 
   DateTime get _now => widget.clock?.call() ?? DateTime.now();
@@ -188,7 +198,6 @@ final class _SettingsJournalScreenState extends State<SettingsJournalScreen> {
   @override
   Widget build(BuildContext context) {
     final settings = _settings;
-    final theme = Theme.of(context);
     return SettingsAreaShell(
       title: AppStrings.paletteGroupJournal,
       controller: widget.controller,
@@ -199,15 +208,7 @@ final class _SettingsJournalScreenState extends State<SettingsJournalScreen> {
           : ListView(
               padding: const EdgeInsets.only(bottom: 16),
               children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-                  child: Text(
-                    AppStrings.journalIntro,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ),
+                SettingsIntro(AppStrings.journalIntro),
                 HighlightRow(
                   key: SettingsKeys.journalFolder,
                   child: SettingsValueRow(
@@ -221,6 +222,7 @@ final class _SettingsJournalScreenState extends State<SettingsJournalScreen> {
                             _folderPaths.contains(settings.folder)
                         ? null
                         : AppStrings.settingsFolderToCreate,
+                    warning: folderTroubleText(_troubles[settings.folder]),
                     onTap: () => _pickFolder(settings),
                   ),
                 ),

@@ -121,6 +121,13 @@ final class SerbianStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'за прављење';
   @override
+  String get settingsFolderOnUse =>
+      'Фасцикла која недостаје прави се кад први пут затреба.';
+  @override
+  String get settingsFolderIsFile => 'Постоји датотека с тим именом';
+  @override
+  String get settingsFolderUnreadable => 'Не може да се прочита';
+  @override
   String get settingsSearchHint => 'Претражи поставке';
   @override
   String settingsSearchResults(int count) =>

@@ -121,6 +121,13 @@ final class CroatianStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'za stvoriti';
   @override
+  String get settingsFolderOnUse =>
+      'Mapa koja nedostaje stvara se kad prvi put zatreba.';
+  @override
+  String get settingsFolderIsFile => 'Postoji datoteka s tim imenom';
+  @override
+  String get settingsFolderUnreadable => 'Ne može se pročitati';
+  @override
   String get settingsSearchHint => 'Pretraži postavke';
   @override
   String settingsSearchResults(int count) =>

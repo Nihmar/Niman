@@ -116,6 +116,13 @@ final class BasqueStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'sortzeke';
   @override
+  String get settingsFolderOnUse =>
+      'Falta den karpeta bat behar den lehen aldian sortzen da.';
+  @override
+  String get settingsFolderIsFile => 'Bada izen hau duen fitxategi bat';
+  @override
+  String get settingsFolderUnreadable => 'Ezin da irakurri';
+  @override
   String get settingsSearchHint => 'Bilatu ezarpenetan';
   @override
   String settingsSearchResults(int count) =>

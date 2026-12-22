@@ -111,6 +111,13 @@ final class HindiStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'बनाना है';
   @override
+  String get settingsFolderOnUse =>
+      'जो फ़ोल्डर मौजूद नहीं है, वह पहली बार ज़रूरत पड़ने पर बन जाता है।';
+  @override
+  String get settingsFolderIsFile => 'इस नाम की फ़ाइल मौजूद है';
+  @override
+  String get settingsFolderUnreadable => 'पढ़ा नहीं जा सकता';
+  @override
   String get settingsSearchHint => 'सेटिंग खोजें';
   @override
   String settingsSearchResults(int count) =>

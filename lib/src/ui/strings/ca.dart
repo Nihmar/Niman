@@ -119,6 +119,13 @@ final class CatalanStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'per crear';
   @override
+  String get settingsFolderOnUse =>
+      'Una carpeta que falta es crea el primer cop que cal.';
+  @override
+  String get settingsFolderIsFile => 'Hi ha un fitxer amb aquest nom';
+  @override
+  String get settingsFolderUnreadable => 'No es pot llegir';
+  @override
   String get settingsSearchHint => 'Cerca la configuració';
   @override
   String settingsSearchResults(int count) =>

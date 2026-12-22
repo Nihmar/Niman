@@ -118,6 +118,13 @@ final class AlbanianStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'për t\u2019u krijuar';
   @override
+  String get settingsFolderOnUse =>
+      'Një dosje që mungon krijohet herën e parë që duhet.';
+  @override
+  String get settingsFolderIsFile => 'Ka një skedar me këtë emër';
+  @override
+  String get settingsFolderUnreadable => 'Nuk mund të lexohet';
+  @override
   String get settingsSearchHint => 'Kërko në cilësimet';
   @override
   String settingsSearchResults(int count) =>

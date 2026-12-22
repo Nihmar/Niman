@@ -1,6 +1,8 @@
 // 2026-09-08 user feedback: the settings screen read as one wall. It is
 // now grouped under headings, and every setting with more than two
 // choices is a row showing its current value, changed in a dialog.
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,9 +15,11 @@ import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/ui/keyboard_shortcuts.dart';
 import 'package:niman/src/ui/settings.dart';
 import 'package:niman/src/ui/settings_areas.dart';
+import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/settings_search.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:path/path.dart' as p;
 
 import '../fakes/fake_library_session.dart';
 import '../fakes/idle_dictionary_installation.dart';
@@ -342,13 +346,49 @@ void main() {
     expect(find.byKey(const Key('welcome-tour-setting')), findsOneWidget);
   });
 
-  testWidgets('a folder the library does not hold says so', (tester) async {
-    // A fresh library holds no folders: every configured folder (lists,
-    // templates, attachments, annotations, web captures) wears the "to
-    // create" badge rather than a confident value (issue #104).
+  testWidgets('a folder the library does not hold yet is no warning', (
+    tester,
+  ) async {
+    // A fresh library holds none of them, and nothing is wrong: one line
+    // over the rows says they are created on first use.
     await pump(tester);
     await openArea(tester, const Key('settings-area-folders'));
-    expect(find.text(AppStrings.settingsFolderToCreate), findsNWidgets(5));
+    expect(find.text(AppStrings.settingsFolderOnUse), findsOne);
+    expect(find.text(AppStrings.settingsFolderToCreate), findsNothing);
+    expect(find.byIcon(Icons.warning_amber_outlined), findsNothing);
+  });
+
+  testWidgets('a file in the place of a folder is a warning, on its row', (
+    tester,
+  ) async {
+    final dir = (await tester.runAsync(
+      () => Directory.systemTemp.createTemp('niman_settings_folders_'),
+    ))!;
+    addTearDown(() => tester.runAsync(() => dir.delete(recursive: true)));
+    await tester.runAsync(
+      () => File(p.join(dir.path, defaultAttachmentsFolder)).writeAsString(''),
+    );
+    await controller.close();
+    await controller.open(dir.path, create: true);
+    await pump(tester);
+    await openArea(tester, const Key('settings-area-folders'));
+
+    // The disk is looked at off the main isolate, on a real clock.
+    final warning = find.text(AppStrings.settingsFolderIsFile);
+    final deadline = DateTime.now().add(const Duration(seconds: 20));
+    while (warning.evaluate().isEmpty) {
+      if (DateTime.now().isAfter(deadline)) fail('the warning never came');
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump();
+    }
+    expect(warning, findsOne);
+    expect(
+      find.descendant(
+        of: find.byKey(SettingsKeys.attachmentsFolder),
+        matching: find.byIcon(Icons.warning_amber_outlined),
+      ),
+      findsOne,
+    );
   });
 
   testWidgets('the keyboard row shows on phones only, hidden on desktop', (

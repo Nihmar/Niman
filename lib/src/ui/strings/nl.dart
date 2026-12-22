@@ -119,6 +119,13 @@ final class DutchStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'aan te maken';
   @override
+  String get settingsFolderOnUse =>
+      'Een ontbrekende map wordt gemaakt zodra die voor het eerst nodig is.';
+  @override
+  String get settingsFolderIsFile => 'Er is een bestand met deze naam';
+  @override
+  String get settingsFolderUnreadable => 'Kan niet worden gelezen';
+  @override
   String get settingsSearchHint => 'Zoeken in instellingen';
   @override
   String settingsSearchResults(int count) =>

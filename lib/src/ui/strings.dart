@@ -152,6 +152,9 @@ final class AppStrings {
   static String get editorKindSourceSubtitle => _s.editorKindSourceSubtitle;
   static String get editorKindWysiwygSubtitle => _s.editorKindWysiwygSubtitle;
   static String get settingsFolderToCreate => _s.settingsFolderToCreate;
+  static String get settingsFolderOnUse => _s.settingsFolderOnUse;
+  static String get settingsFolderIsFile => _s.settingsFolderIsFile;
+  static String get settingsFolderUnreadable => _s.settingsFolderUnreadable;
   static String get settingsSearchHint => _s.settingsSearchHint;
   static String settingsSearchResults(int count) =>
       _s.settingsSearchResults(count);

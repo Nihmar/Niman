@@ -120,6 +120,13 @@ final class CzechStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'k vytvoření';
   @override
+  String get settingsFolderOnUse =>
+      'Chybějící složka se vytvoří, až bude poprvé potřeba.';
+  @override
+  String get settingsFolderIsFile => 'Existuje soubor s tímto názvem';
+  @override
+  String get settingsFolderUnreadable => 'Nelze přečíst';
+  @override
   String get settingsSearchHint => 'Hledat v nastavení';
   @override
   String settingsSearchResults(int count) =>

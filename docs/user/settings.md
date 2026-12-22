@@ -253,7 +253,10 @@ leave the file at its next write.
 
 The five folder keys — `listNoteFolder`, `templateFolder`,
 `attachmentsFolder`, `annotationsFolder`, `captureFolder` — are paths
-under the library root, created the first time something is written there. Their picker lists the folders
+under the library root, created the first time something is written there: the
+page says so once, over the rows, and a folder that is not there yet is not
+marked. One that cannot be used is, with a warning on its row: a file has its
+name, or it cannot be read. Their picker lists the folders
 the library actually holds, so a default naming one it has never had
 (`assets`, until an image or a voice clip is copied in) starts out
 unselected: *New folder* then builds it at the library root, and only

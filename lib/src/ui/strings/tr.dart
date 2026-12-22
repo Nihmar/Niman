@@ -115,6 +115,13 @@ final class TurkishStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'oluşturulacak';
   @override
+  String get settingsFolderOnUse =>
+      'Eksik bir klasör, ilk kez gerektiğinde oluşturulur.';
+  @override
+  String get settingsFolderIsFile => 'Bu adda bir dosya var';
+  @override
+  String get settingsFolderUnreadable => 'Okunamıyor';
+  @override
   String get settingsSearchHint => 'Ayarlarda ara';
   @override
   String settingsSearchResults(int count) =>

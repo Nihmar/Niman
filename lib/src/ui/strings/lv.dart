@@ -118,6 +118,13 @@ final class LatvianStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'jāizveido';
   @override
+  String get settingsFolderOnUse =>
+      'Trūkstoša mape tiek izveidota, kad tā pirmoreiz ir vajadzīga.';
+  @override
+  String get settingsFolderIsFile => 'Ir fails ar šādu nosaukumu';
+  @override
+  String get settingsFolderUnreadable => 'Nevar nolasīt';
+  @override
   String get settingsSearchHint => 'Meklēt iestatījumos';
   @override
   String settingsSearchResults(int count) =>

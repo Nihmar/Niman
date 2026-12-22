@@ -119,6 +119,13 @@ final class BelarusianStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'стварыць';
   @override
+  String get settingsFolderOnUse =>
+      'Папка, якой няма, ствараецца пры першым выкарыстанні.';
+  @override
+  String get settingsFolderIsFile => 'Ёсць файл з такой назвай';
+  @override
+  String get settingsFolderUnreadable => 'Немагчыма прачытаць';
+  @override
   String get settingsSearchHint => 'Пошук налад';
   @override
   String settingsSearchResults(int count) =>

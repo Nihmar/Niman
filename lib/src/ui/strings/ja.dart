@@ -109,6 +109,12 @@ final class JapaneseStrings extends Strings {
   @override
   String get settingsFolderToCreate => '未作成';
   @override
+  String get settingsFolderOnUse => 'ないフォルダーは、最初に必要になったときに作られます。';
+  @override
+  String get settingsFolderIsFile => '同じ名前のファイルがあります';
+  @override
+  String get settingsFolderUnreadable => '読み取れません';
+  @override
   String get settingsSearchHint => '設定を検索';
   @override
   String settingsSearchResults(int count) =>

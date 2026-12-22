@@ -120,6 +120,13 @@ final class GreekStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'για δημιουργία';
   @override
+  String get settingsFolderOnUse =>
+      'Ένας φάκελος που λείπει δημιουργείται την πρώτη φορά που χρειάζεται.';
+  @override
+  String get settingsFolderIsFile => 'Υπάρχει αρχείο με αυτό το όνομα';
+  @override
+  String get settingsFolderUnreadable => 'Δεν μπορεί να διαβαστεί';
+  @override
   String get settingsSearchHint => 'Αναζήτηση ρυθμίσεων';
   @override
   String settingsSearchResults(int count) =>

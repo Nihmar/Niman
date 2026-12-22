@@ -117,6 +117,13 @@ final class EnglishStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'to create';
   @override
+  String get settingsFolderOnUse =>
+      'A missing folder is created the first time it is needed.';
+  @override
+  String get settingsFolderIsFile => 'A file has this name';
+  @override
+  String get settingsFolderUnreadable => 'Cannot be read';
+  @override
   String get settingsSearchHint => 'Search settings';
   @override
   String settingsSearchResults(int count) =>

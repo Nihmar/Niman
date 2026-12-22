@@ -118,6 +118,13 @@ final class FinnishStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'luotava';
   @override
+  String get settingsFolderOnUse =>
+      'Puuttuva kansio luodaan, kun sitä tarvitaan ensimmäisen kerran.';
+  @override
+  String get settingsFolderIsFile => 'Samanniminen tiedosto on olemassa';
+  @override
+  String get settingsFolderUnreadable => 'Ei voi lukea';
+  @override
   String get settingsSearchHint => 'Hae asetuksista';
   @override
   String settingsSearchResults(int count) =>

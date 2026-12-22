@@ -118,6 +118,13 @@ final class IcelandicStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'búa til';
   @override
+  String get settingsFolderOnUse =>
+      'Mappa sem vantar er búin til þegar hennar er fyrst þörf.';
+  @override
+  String get settingsFolderIsFile => 'Til er skrá með þessu heiti';
+  @override
+  String get settingsFolderUnreadable => 'Ekki hægt að lesa';
+  @override
   String get settingsSearchHint => 'Leita í stillingum';
   @override
   String settingsSearchResults(int count) =>

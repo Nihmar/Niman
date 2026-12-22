@@ -122,6 +122,13 @@ final class FrenchStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'à créer';
   @override
+  String get settingsFolderOnUse =>
+      'Un dossier manquant est créé la première fois qu’il sert.';
+  @override
+  String get settingsFolderIsFile => 'Un fichier porte ce nom';
+  @override
+  String get settingsFolderUnreadable => 'Illisible';
+  @override
   String get settingsSearchHint => 'Rechercher dans les réglages';
   @override
   String settingsSearchResults(int count) =>

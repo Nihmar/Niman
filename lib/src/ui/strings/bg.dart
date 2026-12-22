@@ -120,6 +120,13 @@ final class BulgarianStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'за създаване';
   @override
+  String get settingsFolderOnUse =>
+      'Липсваща папка се създава при първото ѝ използване.';
+  @override
+  String get settingsFolderIsFile => 'Има файл с това име';
+  @override
+  String get settingsFolderUnreadable => 'Не може да се прочете';
+  @override
   String get settingsSearchHint => 'Търсене в настройките';
   @override
   String settingsSearchResults(int count) =>

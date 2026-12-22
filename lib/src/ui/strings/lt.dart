@@ -122,6 +122,13 @@ final class LithuanianStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'sukurti';
   @override
+  String get settingsFolderOnUse =>
+      'Trūkstamas aplankas sukuriamas, kai jo prireikia pirmą kartą.';
+  @override
+  String get settingsFolderIsFile => 'Yra failas tokiu pavadinimu';
+  @override
+  String get settingsFolderUnreadable => 'Nepavyksta perskaityti';
+  @override
   String get settingsSearchHint => 'Ieškoti nustatymuose';
   @override
   String settingsSearchResults(int count) =>

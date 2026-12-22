@@ -121,6 +121,13 @@ final class BosnianStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'za napraviti';
   @override
+  String get settingsFolderOnUse =>
+      'Folder koji nedostaje pravi se kad prvi put zatreba.';
+  @override
+  String get settingsFolderIsFile => 'Postoji datoteka s tim imenom';
+  @override
+  String get settingsFolderUnreadable => 'Ne može se pročitati';
+  @override
   String get settingsSearchHint => 'Pretraži postavke';
   @override
   String settingsSearchResults(int count) =>

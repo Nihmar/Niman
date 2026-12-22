@@ -121,6 +121,13 @@ final class ItalianStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'da creare';
   @override
+  String get settingsFolderOnUse =>
+      'Una cartella che manca nasce al primo uso.';
+  @override
+  String get settingsFolderIsFile => 'C’è un file con questo nome';
+  @override
+  String get settingsFolderUnreadable => 'Non si può leggere';
+  @override
   String get settingsSearchHint => 'Cerca nelle impostazioni';
   @override
   String settingsSearchResults(int count) =>

@@ -119,6 +119,13 @@ final class SwedishStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'skapas';
   @override
+  String get settingsFolderOnUse =>
+      'En mapp som saknas skapas första gången den behövs.';
+  @override
+  String get settingsFolderIsFile => 'Det finns en fil med det namnet';
+  @override
+  String get settingsFolderUnreadable => 'Kan inte läsas';
+  @override
   String get settingsSearchHint => 'Sök i inställningar';
   @override
   String settingsSearchResults(int count) =>

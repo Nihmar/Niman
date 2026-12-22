@@ -120,6 +120,13 @@ final class SlovakStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'na vytvorenie';
   @override
+  String get settingsFolderOnUse =>
+      'Chýbajúci priečinok sa vytvorí, keď bude prvýkrát potrebný.';
+  @override
+  String get settingsFolderIsFile => 'Existuje súbor s týmto názvom';
+  @override
+  String get settingsFolderUnreadable => 'Nedá sa prečítať';
+  @override
   String get settingsSearchHint => 'Hľadať v nastaveniach';
   @override
   String settingsSearchResults(int count) =>

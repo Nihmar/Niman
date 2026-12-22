@@ -119,6 +119,13 @@ final class DanishStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'oprettes';
   @override
+  String get settingsFolderOnUse =>
+      'En mappe, der mangler, oprettes, første gang der er brug for den.';
+  @override
+  String get settingsFolderIsFile => 'Der findes en fil med dette navn';
+  @override
+  String get settingsFolderUnreadable => 'Kan ikke læses';
+  @override
   String get settingsSearchHint => 'Søg i indstillinger';
   @override
   String settingsSearchResults(int count) =>

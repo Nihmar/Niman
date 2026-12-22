@@ -123,6 +123,13 @@ final class SlovenianStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'za ustvariti';
   @override
+  String get settingsFolderOnUse =>
+      'Manjkajoča mapa se ustvari, ko je prvič potrebna.';
+  @override
+  String get settingsFolderIsFile => 'Obstaja datoteka s tem imenom';
+  @override
+  String get settingsFolderUnreadable => 'Ni mogoče prebrati';
+  @override
   String get settingsSearchHint => 'Išči v nastavitvah';
   @override
   String settingsSearchResults(int count) =>

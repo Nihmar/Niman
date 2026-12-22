@@ -116,6 +116,13 @@ final class EstonianStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'luua';
   @override
+  String get settingsFolderOnUse =>
+      'Puuduv kaust luuakse siis, kui seda esimest korda vaja läheb.';
+  @override
+  String get settingsFolderIsFile => 'Selle nimega fail on olemas';
+  @override
+  String get settingsFolderUnreadable => 'Ei saa lugeda';
+  @override
   String get settingsSearchHint => 'Otsi seadetest';
   @override
   String settingsSearchResults(int count) =>

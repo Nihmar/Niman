@@ -116,6 +116,13 @@ final class HungarianStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'létrehozandó';
   @override
+  String get settingsFolderOnUse =>
+      'A hiányzó mappa akkor jön létre, amikor először szükség van rá.';
+  @override
+  String get settingsFolderIsFile => 'Van ilyen nevű fájl';
+  @override
+  String get settingsFolderUnreadable => 'Nem olvasható';
+  @override
   String get settingsSearchHint => 'Keresés a beállításokban';
   @override
   String settingsSearchResults(int count) =>

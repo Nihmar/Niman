@@ -50,6 +50,9 @@ abstract base class Strings {
   String get editorKindSourceSubtitle;
   String get editorKindWysiwygSubtitle;
   String get settingsFolderToCreate;
+  String get settingsFolderOnUse;
+  String get settingsFolderIsFile;
+  String get settingsFolderUnreadable;
   String get settingsSearchHint;
   String settingsSearchResults(int count);
   String get settingsToggleOn;

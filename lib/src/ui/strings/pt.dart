@@ -119,6 +119,13 @@ final class PortugueseStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'por criar';
   @override
+  String get settingsFolderOnUse =>
+      'Uma pasta em falta é criada na primeira vez que for necessária.';
+  @override
+  String get settingsFolderIsFile => 'Há um ficheiro com este nome';
+  @override
+  String get settingsFolderUnreadable => 'Não é possível ler';
+  @override
   String get settingsSearchHint => 'Pesquisar definições';
   @override
   String settingsSearchResults(int count) =>

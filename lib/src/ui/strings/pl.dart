@@ -120,6 +120,13 @@ final class PolishStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'do utworzenia';
   @override
+  String get settingsFolderOnUse =>
+      'Brakujący folder powstaje, gdy jest potrzebny po raz pierwszy.';
+  @override
+  String get settingsFolderIsFile => 'Istnieje plik o tej nazwie';
+  @override
+  String get settingsFolderUnreadable => 'Nie można odczytać';
+  @override
   String get settingsSearchHint => 'Szukaj w ustawieniach';
   @override
   String settingsSearchResults(int count) =>

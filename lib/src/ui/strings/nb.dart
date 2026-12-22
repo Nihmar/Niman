@@ -118,6 +118,13 @@ final class NorwegianStrings extends Strings {
   @override
   String get settingsFolderToCreate => 'opprettes';
   @override
+  String get settingsFolderOnUse =>
+      'En mappe som mangler, opprettes første gang den trengs.';
+  @override
+  String get settingsFolderIsFile => 'Det finnes en fil med dette navnet';
+  @override
+  String get settingsFolderUnreadable => 'Kan ikke leses';
+  @override
   String get settingsSearchHint => 'Søk i innstillinger';
   @override
   String settingsSearchResults(int count) =>
