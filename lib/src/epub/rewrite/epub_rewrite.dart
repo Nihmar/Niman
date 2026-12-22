@@ -33,9 +33,9 @@ typedef EpubPlanner = EpubRewritePlan Function(String path);
 /// The way there is the one of a book's text (`saveEpubEdits`): the new book
 /// is written beside the old one, checked against it and put in its place
 /// through [ops], which trashes the old one, tells the sync and has the book
-/// indexed again. Nothing is written when nothing changes. Its name does not change and, as no plan touches a
-/// chapter's text, where the reader is, the highlights and the links stay as
-/// they are.
+/// indexed again. Nothing is written when nothing changes. The book's name
+/// stays and, as no plan touches a chapter's text, so do the place the reader
+/// is at, the highlights and the links.
 ///
 /// A book being edited, or with a draft in [drafts], is left alone: the
 /// draft is of the file as it is. Never throws: what went wrong is the

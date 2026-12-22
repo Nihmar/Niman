@@ -44,6 +44,10 @@ const Map<String, String> _offTheUiIsolate = {
   'dictionary/tar_unpacker.dart':
       "unpackSync, in DictionaryDisk.install's Isolate.run",
   'epub/cover/epub_cover_plan.dart': "planEpubCover, in the save's Isolate.run",
+  'epub/details/epub_details_plan.dart':
+      "planEpubDetails, in the save's Isolate.run",
+  'epub/details/epub_details_read.dart':
+      'readEpubDetailsNow, which callers run in Isolate.run',
   'epub/draft/epub_drafts_blocking.dart':
       "the drafts' files, in EpubDrafts' Isolate.run",
   'epub/edit/epub_edit_check.dart':

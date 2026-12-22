@@ -55,6 +55,36 @@ void main() {
     });
   });
 
+  group('of several', () {
+    test('the main title is the title, and all are kept', () {
+      final info = _info(
+        '<dc:title id="a">A Subtitle</dc:title>'
+        '<meta refines="#a" property="title-type">subtitle</meta>'
+        '<dc:title>The Title</dc:title>',
+      );
+      expect(info.title, 'The Title');
+      expect(info.titles, ['A Subtitle', 'The Title']);
+    });
+
+    test('the date is the one it was published on', () {
+      final info = _info(
+        '<dc:date opf:event="creation">2010</dc:date><dc:date>1923</dc:date>',
+      );
+      expect(info.published, '1923');
+    });
+
+    test('the series is the collection that says so', () {
+      final info = _info(
+        '<meta property="belongs-to-collection" id="a">A Shelf</meta>'
+        '<meta refines="#a" property="collection-type">set</meta>'
+        '<meta property="belongs-to-collection" id="b">A Saga</meta>'
+        '<meta refines="#b" property="collection-type">series</meta>'
+        '<meta refines="#b" property="group-position">2</meta>',
+      );
+      expect((info.series, info.seriesIndex), ('A Saga', '2'));
+    });
+  });
+
   group('the authors among the creators', () {
     test('leave out whoever only illustrated, translated or edited', () {
       final authors = epubAuthors(const [
