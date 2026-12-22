@@ -14,6 +14,7 @@ import 'dart:math' as math;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/files.dart';
+import 'package:niman/src/ui/file_icon.dart';
 import 'package:niman/src/ui/marquee_text.dart';
 import 'package:niman/src/ui/note_menu_source.dart';
 import 'package:niman/src/ui/note_tab_menu.dart';
@@ -714,7 +715,7 @@ final class _TabListRow extends StatelessWidget {
     return Row(
       children: [
         Icon(
-          active ? Icons.description : Icons.description_outlined,
+          active ? currentFileIconFor(tab.path) : fileIconFor(tab.path),
           size: theme.menuIconSize,
           color: active ? theme.colorScheme.primary : null,
         ),

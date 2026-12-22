@@ -16,6 +16,7 @@ import 'package:flutter/gestures.dart' show kTouchSlop;
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/ui/file_icon.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tree_row_metrics.dart';
 import 'package:niman/src/ui/tree_spring_load.dart';
@@ -291,7 +292,7 @@ final class _TreeDragFeedback extends StatelessWidget {
                     ? Icons.layers_outlined
                     : (note.isDir
                           ? Icons.folder_outlined
-                          : Icons.description_outlined),
+                          : fileIconFor(note.name)),
                 size: 16,
               ),
               const SizedBox(width: 6),

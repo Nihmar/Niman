@@ -9,6 +9,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/ui/file_icon.dart';
 import 'package:niman/src/ui/note_tab_bar.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/workspace/workspace.dart';
@@ -185,7 +186,7 @@ final class _OpenNoteRow extends StatelessWidget {
           child: Row(
             children: [
               Icon(
-                current ? Icons.description : Icons.description_outlined,
+                current ? currentFileIconFor(path) : fileIconFor(path),
                 color: current ? scheme.primary : scheme.onSurfaceVariant,
               ),
               const SizedBox(width: 16),

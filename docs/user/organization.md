@@ -321,6 +321,16 @@ folder's own size is 0, and the folders keep the lead whichever field is
 chosen. Ties fall back to the name. The order and the way are one setting
 of this device, kept like the tree's width (see [settings](settings.md#library-settings-kept-on-this-device)).
 
+Each row has an icon, in one column for the folders and the files of the
+same level. A folder has a chevron before it, and its icon opens with it. A
+file's icon says what it is: a Markdown note, plain text, the task list
+(`todo.txt`, `done.txt`) or the events (`calendar.txt`), a web page, an EPUB,
+a PDF, a comic, a picture, a sound, a video, an archive, a table (CSV and
+spreadsheets), code or data (JSON, YAML, XML and the like), a document, a
+presentation, or a plain file for anything else. The same icons mark a file
+in the command palette, the open notes, the list of tabs and the rest of the
+places that name one.
+
 On a wide window a header tops the notes column, on a desktop and on a
 tablet: the place's name — **Notes** — with the sort control and the
 list/grid pair at its right. The library's name is on the rail, with the
