@@ -72,12 +72,14 @@ List<SettingsSearchEntry> settingsSearchEntries({
       keyboardAttached: keyboardAttached,
     ),
   ];
-  // A row of an area whose feature is off is not found (#1109): the area is
+  // A row whose feature is off, or its area's, is not found (#1109): it is
   // not listed either.
   final features = controller.librarySettings.features.value;
   return [
     for (final entry in all)
-      if (entry.areaId case final area? when !areaShown(area, features))
+      if (!rowShown(entry.rowKey, features))
+        ...const <SettingsSearchEntry>[]
+      else if (entry.areaId case final area? when !areaShown(area, features))
         ...const <SettingsSearchEntry>[]
       else
         entry,

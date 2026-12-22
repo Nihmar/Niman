@@ -59,7 +59,8 @@ EPUB and comic readers, annotations, text recognition, Home and the Android
 widgets. Four presets (Everything, Writing, Notes only, Tasks & journal)
 set the switches in one tap. An area of a feature that is off is not listed
 here, nor found by the search at the top (Reminders goes only when Todo
-and Calendar are both off). Nothing in the library's files is changed by a
+and Calendar are both off), and neither is a row of it inside an area that
+stays, such as the templates folder. Nothing in the library's files is changed by a
 switch. The whole story is in [features.md](features.md).
 
 ### Catalogs

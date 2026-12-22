@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/ui/settings_area_features.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -28,6 +29,9 @@ final class SettingsHighlight extends InheritedWidget {
 /// Carries the row's key itself (the key moves here from the row), so
 /// existing finders and taps keep working: the wrapper is transparent
 /// to hits, and on mount it scrolls itself into view and flashes.
+///
+/// The key is also what says which feature the row belongs to: with it off
+/// the row is not there ([SettingsRowFeatures]).
 final class HighlightRow extends StatefulWidget {
   /// Wraps the row identified by [key].
   const new({required this.child, super.key});
@@ -90,6 +94,9 @@ final class _HighlightRowState extends State<HighlightRow> {
 
   @override
   Widget build(BuildContext context) {
+    if (!SettingsRowFeatures.shows(context, widget.key)) {
+      return const SizedBox.shrink();
+    }
     // The inner Material carries the ListTile's inks: without it the
     // flash's ColoredBox would hide them, which the framework asserts
     // on.
@@ -158,7 +165,10 @@ final class SettingsAreaShell extends StatelessWidget {
               )
             : Text(title),
       ),
-      body: SettingsHighlight(target: highlight, child: body),
+      body: SettingsRowFeatures(
+        features: controller.librarySettings.features,
+        child: SettingsHighlight(target: highlight, child: body),
+      ),
     );
   }
 }

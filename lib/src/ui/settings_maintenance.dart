@@ -8,6 +8,7 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/calendar_ics_flow.dart';
 import 'package:niman/src/ui/folder_import_flow.dart';
 import 'package:niman/src/ui/settings_area.dart';
+import 'package:niman/src/ui/settings_area_features.dart';
 import 'package:niman/src/ui/settings_convert.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -156,135 +157,141 @@ final class SettingsMaintenanceGroup extends StatelessWidget {
     // the group on its own); in the settings list, which is a list already,
     // it is as tall as it is and does not.
     return SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
-            child: Text(
-              AppStrings.settingsGroupMaintenance,
-              style: theme.textTheme.titleSmall?.copyWith(
-                color: theme.colorScheme.primary,
+      child: SettingsRowFeatures(
+        features: controller.librarySettings.features,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
+              child: Text(
+                AppStrings.settingsGroupMaintenance,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  color: theme.colorScheme.primary,
+                ),
               ),
             ),
-          ),
-          HighlightRow(
-            key: SettingsKeys.reindex,
-            child: ListTile(
-              dense: compact,
-              visualDensity: compact ? VisualDensity.compact : null,
-              leading: const Icon(Icons.refresh_outlined),
-              title: Text(AppStrings.reindexTitle),
-              onTap: () => _rescan(context),
-            ),
-          ),
-          HighlightRow(
-            key: SettingsKeys.rebuildIndex,
-            child: _RebuildIndexTile(controller: controller, compact: compact),
-          ),
-          HighlightRow(
-            key: SettingsKeys.notionImport,
-            child: ListTile(
-              dense: compact,
-              visualDensity: compact ? VisualDensity.compact : null,
-              leading: const Icon(Icons.archive_outlined),
-              title: Text(AppStrings.notionImportTitle),
-              onTap: () => _importNotion(context),
-            ),
-          ),
-          // The calendar's events to and from an .ics file (#1491).
-          HighlightRow(
-            key: SettingsKeys.icsImport,
-            child: ListTile(
-              dense: compact,
-              visualDensity: compact ? VisualDensity.compact : null,
-              leading: const Icon(Icons.event_available_outlined),
-              title: Text(AppStrings.icsImportTitle),
-              onTap: () =>
-                  unawaited(CalendarIcsFlow(controller).import(context)),
-            ),
-          ),
-          HighlightRow(
-            key: SettingsKeys.icsExport,
-            child: ListTile(
-              dense: compact,
-              visualDensity: compact ? VisualDensity.compact : null,
-              leading: const Icon(Icons.event_outlined),
-              title: Text(AppStrings.icsExportTitle),
-              onTap: () =>
-                  unawaited(CalendarIcsFlow(controller).export(context)),
-            ),
-          ),
-          // A folder of Markdown files and web pages outside the library, into
-          // notes (#1295): a drop on the window brings one already at hand.
-          HighlightRow(
-            key: SettingsKeys.importFolder,
-            child: ListTile(
-              dense: compact,
-              visualDensity: compact ? VisualDensity.compact : null,
-              leading: const Icon(Icons.folder_open_outlined),
-              title: Text(AppStrings.importFolderSettingsTitle),
-              onTap: () => unawaited(
-                FolderImportFlow(
-                  session: controller,
-                  reveal: (_) {},
-                ).pickAndRun(context),
-              ),
-            ),
-          ),
-          // A book or a saved web page from outside the library, converted
-          // (#1138, #1293, #1548): the tree's menu, the reader's row and a drop
-          // convert one already at hand.
-          if (convert case final convert?) ...[
             HighlightRow(
-              key: SettingsKeys.epubConvert,
+              key: SettingsKeys.reindex,
               child: ListTile(
                 dense: compact,
                 visualDensity: compact ? VisualDensity.compact : null,
-                leading: const Icon(Icons.menu_book_outlined),
-                title: Text(AppStrings.convertBookCommand),
+                leading: const Icon(Icons.refresh_outlined),
+                title: Text(AppStrings.reindexTitle),
+                onTap: () => _rescan(context),
+              ),
+            ),
+            HighlightRow(
+              key: SettingsKeys.rebuildIndex,
+              child: _RebuildIndexTile(
+                controller: controller,
+                compact: compact,
+              ),
+            ),
+            HighlightRow(
+              key: SettingsKeys.notionImport,
+              child: ListTile(
+                dense: compact,
+                visualDensity: compact ? VisualDensity.compact : null,
+                leading: const Icon(Icons.archive_outlined),
+                title: Text(AppStrings.notionImportTitle),
+                onTap: () => _importNotion(context),
+              ),
+            ),
+            // The calendar's events to and from an .ics file (#1491).
+            HighlightRow(
+              key: SettingsKeys.icsImport,
+              child: ListTile(
+                dense: compact,
+                visualDensity: compact ? VisualDensity.compact : null,
+                leading: const Icon(Icons.event_available_outlined),
+                title: Text(AppStrings.icsImportTitle),
                 onTap: () =>
-                    unawaited(convert.pickAndConvert(context, page: false)),
+                    unawaited(CalendarIcsFlow(controller).import(context)),
               ),
             ),
             HighlightRow(
-              key: SettingsKeys.htmlConvert,
+              key: SettingsKeys.icsExport,
               child: ListTile(
                 dense: compact,
                 visualDensity: compact ? VisualDensity.compact : null,
-                leading: const Icon(Icons.web_outlined),
-                title: Text(AppStrings.convertPageCommand),
+                leading: const Icon(Icons.event_outlined),
+                title: Text(AppStrings.icsExportTitle),
                 onTap: () =>
-                    unawaited(convert.pickAndConvert(context, page: true)),
+                    unawaited(CalendarIcsFlow(controller).export(context)),
               ),
             ),
-          ],
-          // Above "Close library" on purpose: switching is the common
-          // move and closing is the way out of every library at once.
-          if (libraryRows) ...[
+            // A folder of Markdown files and web pages outside the library, into
+            // notes (#1295): a drop on the window brings one already at hand.
             HighlightRow(
-              key: SettingsKeys.switchLibrary,
+              key: SettingsKeys.importFolder,
               child: ListTile(
                 dense: compact,
                 visualDensity: compact ? VisualDensity.compact : null,
-                leading: const Icon(Icons.swap_horiz_outlined),
-                title: Text(AppStrings.switchLibraryTitle),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => _switchLibrary(context),
+                leading: const Icon(Icons.folder_open_outlined),
+                title: Text(AppStrings.importFolderSettingsTitle),
+                onTap: () => unawaited(
+                  FolderImportFlow(
+                    session: controller,
+                    reveal: (_) {},
+                  ).pickAndRun(context),
+                ),
               ),
             ),
-            HighlightRow(
-              key: SettingsKeys.closeLibrary,
-              child: ListTile(
-                dense: compact,
-                visualDensity: compact ? VisualDensity.compact : null,
-                leading: const Icon(Icons.link_off_outlined),
-                title: Text(AppStrings.closeLibraryTitle),
-                onTap: () => _closeLibrary(context),
+            // A book or a saved web page from outside the library, converted
+            // (#1138, #1293, #1548): the tree's menu, the reader's row and a drop
+            // convert one already at hand.
+            if (convert case final convert?) ...[
+              HighlightRow(
+                key: SettingsKeys.epubConvert,
+                child: ListTile(
+                  dense: compact,
+                  visualDensity: compact ? VisualDensity.compact : null,
+                  leading: const Icon(Icons.menu_book_outlined),
+                  title: Text(AppStrings.convertBookCommand),
+                  onTap: () =>
+                      unawaited(convert.pickAndConvert(context, page: false)),
+                ),
               ),
-            ),
+              HighlightRow(
+                key: SettingsKeys.htmlConvert,
+                child: ListTile(
+                  dense: compact,
+                  visualDensity: compact ? VisualDensity.compact : null,
+                  leading: const Icon(Icons.web_outlined),
+                  title: Text(AppStrings.convertPageCommand),
+                  onTap: () =>
+                      unawaited(convert.pickAndConvert(context, page: true)),
+                ),
+              ),
+            ],
+            // Above "Close library" on purpose: switching is the common
+            // move and closing is the way out of every library at once.
+            if (libraryRows) ...[
+              HighlightRow(
+                key: SettingsKeys.switchLibrary,
+                child: ListTile(
+                  dense: compact,
+                  visualDensity: compact ? VisualDensity.compact : null,
+                  leading: const Icon(Icons.swap_horiz_outlined),
+                  title: Text(AppStrings.switchLibraryTitle),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => _switchLibrary(context),
+                ),
+              ),
+              HighlightRow(
+                key: SettingsKeys.closeLibrary,
+                child: ListTile(
+                  dense: compact,
+                  visualDensity: compact ? VisualDensity.compact : null,
+                  leading: const Icon(Icons.link_off_outlined),
+                  title: Text(AppStrings.closeLibraryTitle),
+                  onTap: () => _closeLibrary(context),
+                ),
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
