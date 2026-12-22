@@ -155,6 +155,16 @@ void main() {
       expect(written, 1);
     });
 
+    test('a passage is highlighted in the colour given, which is the last '
+        'chosen then', () async {
+      session.highlightColourId = 'blue';
+      final shell = flow();
+      expect(await shell.colour, HighlightColour.blue);
+      await shell.highlight(annotation, colour: HighlightColour.pink);
+      expect(session.contentOf(note), contains('&highlight=pink|'));
+      expect(await shell.colour, HighlightColour.pink);
+    });
+
     test('a colour chosen is the one the next highlight takes', () async {
       // The highlight as its note holds it: the mark `marksOf` gives, read
       // here from the text, the fake keeping no index of frontmatter.

@@ -840,8 +840,8 @@ library.
   see [platforms](platforms.md#reading-a-book-aloud)): *Read aloud* (in the
   book's **⋯** sheet on a phone, a speaker on its row on a tablet) reads
   from the paragraph at the top of the view, and
-  *Read aloud from here*, in the menu of a passage selected, from that
-  paragraph. The voice is the device's own text-to-speech, in the book's
+  *Read aloud from here*, in the menu of a passage selected (**Listen**, in
+  the bar on a phone or a tablet), from that paragraph. The voice is the device's own text-to-speech, in the book's
   language (the device's when the book names none); with no voice
   installed for it, Niman says so and, where the system has a settings page
   for them (Android), offers it to install one, or the default voice. While it reads, a player takes the
@@ -1032,6 +1032,33 @@ scrolling or tapping there does what it does on a page.
 Read one at a time or in pairs, the pages are already whole in the window, so
 the control is greyed: zoom a page instead.
 
+### The bar over a selection
+
+On a phone or a tablet, a passage selected in a book, in a PDF or in the text
+read from a scan has a small bar beside it — above the words, or below them
+where there is no room above:
+
+- **four dots**, one for each colour: a tap highlights the passage in that
+  colour, and that is all. The ring marks the one last chosen. Beside them,
+  **Annotate**;
+- **Look up**, **Copy**, **Listen** — a book is read aloud from there — and
+  **More**.
+
+What a file cannot do is not there: a book or a PDF opened from outside a
+library has no colours and no *Annotate*, and only a book is read aloud.
+
+**More** opens a sheet with the rest: *Copy link to this place*, *Share*,
+*Select all*, *Edit from here* where a book can be edited, and then, on
+Android, **Other apps**: the installed apps that take a text, such as a
+translator. Tap one to hand it the passage. The **pin** at the end of an app's
+row keeps it on the first sheet, above *Other apps*; it is remembered on this
+device. On an iPhone or an iPad the sheet ends with the system's own *Look Up*
+and *Search Web* instead (see
+[platforms](platforms.md#the-bar-over-a-selection)). Closing the sheet leaves
+the passage selected.
+
+With a mouse, the same commands are in the selection's right-click menu.
+
 ### Annotating a PDF, a book or a comic
 
 Annotations are one of the [Features](features.md), and need the readers: switched off, there is no annotating or highlighting, and the companion notes stay.
@@ -1043,7 +1070,9 @@ note**, without leaving the file:
   handles on a phone; drag with the mouse on desktop, where a double
   click selects a word and a triple click a paragraph — and pick
   **Annotate** in its menu; the same menu copies the text, or a link to
-  the passage (on a phone, behind ⋮). **Annotate** on the book's row
+  the passage (with a thumb, in
+  [the selection's bar](#the-bar-over-a-selection), behind **More**).
+  **Annotate** on the book's row
   (in its **⋯** sheet on a phone) annotates the passage selected, or
   the paragraph at the top of the view when nothing is.
 - In a PDF, **select a passage** and pick **Annotate** in its menu. The
@@ -1126,9 +1155,10 @@ delete an annotation there, and the file follows.
 ### Highlighting a PDF or a book
 
 To mark a passage without writing about it, **select it** and pick
-**Highlight** in its menu — first in a book's menu, beside Annotate in a
-PDF's. It is drawn at once in the colour last chosen, yellow to start;
-there is nothing to fill in.
+**Highlight** in its menu, which takes the colour last chosen, yellow to
+start — or, with a thumb, one of the four colours in
+[the selection's bar](#the-bar-over-a-selection). It is drawn at once; there
+is nothing to fill in.
 
 **Tap a highlight** for its menu: its four colours — yellow, green,
 blue, pink, the current one marked — **Annotate**, which asks for a
@@ -1204,9 +1234,11 @@ is sent anywhere. It is offered for every selection — a word, a phrase, a
 sentence — in a book, in a PDF, in the text read from a scan and in the note
 editor:
 
-- In a book it is **first** in the selection's menu, where a phone keeps it
-  in sight; *Read aloud from here* follows the other actions.
-- In a PDF it comes after Annotate, and in a PDF outside any library as well,
+- With a thumb it is the first command under the colours, in
+  [the selection's bar](#the-bar-over-a-selection) of a book, of a PDF and of
+  a scan's text.
+- With a mouse it is **first** in the menu of a book's selection, and after
+  Annotate in a PDF's; in a PDF outside any library as well,
   where only annotating the passage with the definition is missing.
 - On a line of a scan's recognized text, picked on the PDF, it is first in the
   line's menu and opens with the line's words as chips over the meaning (see

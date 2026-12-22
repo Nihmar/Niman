@@ -5011,6 +5011,46 @@ final class HungarianStrings extends Strings {
   String get highlightPink => 'Rózsaszín';
 
   @override
+  String get selectionListen => 'Hallgatás';
+
+  @override
+  String get highlightInYellow => 'Kiemelés sárgával';
+
+  @override
+  String get highlightInGreen => 'Kiemelés zölddel';
+
+  @override
+  String get highlightInBlue => 'Kiemelés kékkel';
+
+  @override
+  String get highlightInPink => 'Kiemelés rózsaszínnel';
+
+  @override
+  String get otherApps => 'Más alkalmazások';
+
+  @override
+  String otherAppsCount(int count) =>
+      'Fordítók, asszisztensek, keresés: $count alkalmazás';
+
+  @override
+  String get otherAppsPinned => 'Kitűzöttek';
+
+  @override
+  String get otherAppsAll => 'Összes';
+
+  @override
+  String get otherAppsPinHint =>
+      'A rajzszög az első lapra, a „Más alkalmazások” fölé teszi az '
+      'alkalmazást.';
+
+  @override
+  String otherAppsFailed(String app) =>
+      'A(z) $app nem tudta átvenni a szöveget';
+
+  @override
+  String get otherAppsBack => 'Vissza ide: Továbbiak';
+
+  @override
   String get highlightCopy => 'Másolás';
 
   @override

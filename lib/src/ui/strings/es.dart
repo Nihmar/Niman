@@ -5078,6 +5078,46 @@ final class SpanishStrings extends Strings {
   String get highlightPink => 'Rosa';
 
   @override
+  String get selectionListen => 'Escuchar';
+
+  @override
+  String get highlightInYellow => 'Resaltar en amarillo';
+
+  @override
+  String get highlightInGreen => 'Resaltar en verde';
+
+  @override
+  String get highlightInBlue => 'Resaltar en azul';
+
+  @override
+  String get highlightInPink => 'Resaltar en rosa';
+
+  @override
+  String get otherApps => 'Otras aplicaciones';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Traductores, asistentes, búsqueda: 1 aplicación'
+      : 'Traductores, asistentes, búsqueda: $count aplicaciones';
+
+  @override
+  String get otherAppsPinned => 'Fijadas';
+
+  @override
+  String get otherAppsAll => 'Todas';
+
+  @override
+  String get otherAppsPinHint =>
+      'La chincheta pone una aplicación en la primera hoja, encima de «Otras '
+      'aplicaciones».';
+
+  @override
+  String otherAppsFailed(String app) => '$app no pudo recibir el texto';
+
+  @override
+  String get otherAppsBack => 'Volver a Más';
+
+  @override
   String get highlightCopy => 'Copiar';
 
   @override

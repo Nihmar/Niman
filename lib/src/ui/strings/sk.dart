@@ -5042,6 +5042,44 @@ final class SlovakStrings extends Strings {
   String get highlightPink => 'Ružová';
 
   @override
+  String get selectionListen => 'Počúvať';
+
+  @override
+  String get highlightInYellow => 'Zvýrazniť nažlto';
+
+  @override
+  String get highlightInGreen => 'Zvýrazniť nazeleno';
+
+  @override
+  String get highlightInBlue => 'Zvýrazniť namodro';
+
+  @override
+  String get highlightInPink => 'Zvýrazniť naružovo';
+
+  @override
+  String get otherApps => 'Ďalšie aplikácie';
+
+  @override
+  String otherAppsCount(int count) =>
+      'Prekladače, asistenti, hľadanie · $count';
+
+  @override
+  String get otherAppsPinned => 'Pripnuté';
+
+  @override
+  String get otherAppsAll => 'Všetky';
+
+  @override
+  String get otherAppsPinHint =>
+      'Špendlík dá aplikáciu na prvý list, nad „Ďalšie aplikácie“.';
+
+  @override
+  String otherAppsFailed(String app) => 'Aplikácia $app text neprevzala';
+
+  @override
+  String get otherAppsBack => 'Späť na Viac';
+
+  @override
   String get highlightCopy => 'Kopírovať';
 
   @override

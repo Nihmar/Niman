@@ -4457,6 +4457,42 @@ final class ChineseStrings extends Strings {
   String get highlightPink => '粉色';
 
   @override
+  String get selectionListen => '朗读';
+
+  @override
+  String get highlightInYellow => '用黄色高亮';
+
+  @override
+  String get highlightInGreen => '用绿色高亮';
+
+  @override
+  String get highlightInBlue => '用蓝色高亮';
+
+  @override
+  String get highlightInPink => '用粉色高亮';
+
+  @override
+  String get otherApps => '其他应用';
+
+  @override
+  String otherAppsCount(int count) => '翻译、助手、搜索：$count 个应用';
+
+  @override
+  String get otherAppsPinned => '已固定';
+
+  @override
+  String get otherAppsAll => '全部';
+
+  @override
+  String get otherAppsPinHint => '图钉会把应用放到第一个面板，位于“其他应用”上方。';
+
+  @override
+  String otherAppsFailed(String app) => '$app 无法接收文本';
+
+  @override
+  String get otherAppsBack => '返回“更多”';
+
+  @override
   String get highlightCopy => '复制';
 
   @override

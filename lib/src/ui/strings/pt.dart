@@ -5042,6 +5042,46 @@ final class PortugueseStrings extends Strings {
   String get highlightPink => 'Rosa';
 
   @override
+  String get selectionListen => 'Ouvir';
+
+  @override
+  String get highlightInYellow => 'Destacar a amarelo';
+
+  @override
+  String get highlightInGreen => 'Destacar a verde';
+
+  @override
+  String get highlightInBlue => 'Destacar a azul';
+
+  @override
+  String get highlightInPink => 'Destacar a rosa';
+
+  @override
+  String get otherApps => 'Outras aplicações';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Tradutores, assistentes, pesquisa: 1 aplicação'
+      : 'Tradutores, assistentes, pesquisa: $count aplicações';
+
+  @override
+  String get otherAppsPinned => 'Fixadas';
+
+  @override
+  String get otherAppsAll => 'Todas';
+
+  @override
+  String get otherAppsPinHint =>
+      'O pino põe uma aplicação na primeira folha, acima de «Outras '
+      'aplicações».';
+
+  @override
+  String otherAppsFailed(String app) => '$app não conseguiu receber o texto';
+
+  @override
+  String get otherAppsBack => 'Voltar a Mais';
+
+  @override
   String get highlightCopy => 'Copiar';
 
   @override

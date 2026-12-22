@@ -4996,6 +4996,45 @@ final class NorwegianStrings extends Strings {
   String get highlightPink => 'Rosa';
 
   @override
+  String get selectionListen => 'Lytt';
+
+  @override
+  String get highlightInYellow => 'Uthev med gult';
+
+  @override
+  String get highlightInGreen => 'Uthev med grønt';
+
+  @override
+  String get highlightInBlue => 'Uthev med blått';
+
+  @override
+  String get highlightInPink => 'Uthev med rosa';
+
+  @override
+  String get otherApps => 'Andre apper';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Oversettere, assistenter, søk: 1 app'
+      : 'Oversettere, assistenter, søk: $count apper';
+
+  @override
+  String get otherAppsPinned => 'Festede';
+
+  @override
+  String get otherAppsAll => 'Alle';
+
+  @override
+  String get otherAppsPinHint =>
+      'Nålen setter en app på det første arket, over «Andre apper».';
+
+  @override
+  String otherAppsFailed(String app) => '$app kunne ikke ta imot teksten';
+
+  @override
+  String get otherAppsBack => 'Tilbake til Mer';
+
+  @override
   String get highlightCopy => 'Kopier';
 
   @override

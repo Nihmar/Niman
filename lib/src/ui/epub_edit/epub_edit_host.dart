@@ -29,6 +29,7 @@ import 'package:niman/src/ui/epub_edit/epub_review_flow.dart';
 import 'package:niman/src/ui/epub_edit/epub_save_notes_strip.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
+import 'package:niman/src/ui/selection_bar/selection_command.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -239,6 +240,7 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
   ReadSelectionAction? selectionAction() {
     if (command.run == null) return null;
     return ReadSelectionAction(
+      kind: SelectionCommandKind.edit,
       label: AppStrings.epubEditFromHere,
       onPressed: (selection) =>
           unawaited(begin(line: selection.line, column: selection.start)),

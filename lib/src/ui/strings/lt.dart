@@ -5080,6 +5080,43 @@ final class LithuanianStrings extends Strings {
   String get highlightPink => 'Rožinė';
 
   @override
+  String get selectionListen => 'Klausyti';
+
+  @override
+  String get highlightInYellow => 'Paryškinti geltonai';
+
+  @override
+  String get highlightInGreen => 'Paryškinti žaliai';
+
+  @override
+  String get highlightInBlue => 'Paryškinti mėlynai';
+
+  @override
+  String get highlightInPink => 'Paryškinti rožine';
+
+  @override
+  String get otherApps => 'Kitos programos';
+
+  @override
+  String otherAppsCount(int count) => 'Vertėjai, asistentai, paieška · $count';
+
+  @override
+  String get otherAppsPinned => 'Prisegtos';
+
+  @override
+  String get otherAppsAll => 'Visos';
+
+  @override
+  String get otherAppsPinHint =>
+      'Smeigtukas perkelia programą į pirmą lapą, virš „Kitos programos“.';
+
+  @override
+  String otherAppsFailed(String app) => '$app negalėjo priimti teksto';
+
+  @override
+  String get otherAppsBack => 'Atgal į Daugiau';
+
+  @override
   String get highlightCopy => 'Kopijuoti';
 
   @override

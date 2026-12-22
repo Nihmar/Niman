@@ -4936,6 +4936,44 @@ final class TurkishStrings extends Strings {
   String get highlightPink => 'Pembe';
 
   @override
+  String get selectionListen => 'Dinle';
+
+  @override
+  String get highlightInYellow => 'Sarıyla vurgula';
+
+  @override
+  String get highlightInGreen => 'Yeşille vurgula';
+
+  @override
+  String get highlightInBlue => 'Maviyle vurgula';
+
+  @override
+  String get highlightInPink => 'Pembeyle vurgula';
+
+  @override
+  String get otherApps => 'Diğer uygulamalar';
+
+  @override
+  String otherAppsCount(int count) =>
+      'Çevirmenler, asistanlar, arama: $count uygulama';
+
+  @override
+  String get otherAppsPinned => 'Sabitlenenler';
+
+  @override
+  String get otherAppsAll => 'Tümü';
+
+  @override
+  String get otherAppsPinHint =>
+      'Raptiye, uygulamayı ilk sayfada “Diğer uygulamalar”ın üstüne koyar.';
+
+  @override
+  String otherAppsFailed(String app) => '$app metni alamadı';
+
+  @override
+  String get otherAppsBack => 'Daha fazla’ya dön';
+
+  @override
   String get highlightCopy => 'Kopyala';
 
   @override

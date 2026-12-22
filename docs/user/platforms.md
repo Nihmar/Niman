@@ -994,6 +994,24 @@ Windows, macOS and an iPad with a mouse or a trackpad. A finger on a phone
 or a tablet keeps the selection handles and a long press, and its drag
 scrolls the note: a decision, not an omission.
 
+## The bar over a selection
+
+A passage selected with a thumb in a book, a PDF or a scan's text has the same
+[bar](organization.md#the-bar-over-a-selection) on Android and iOS, phone and
+tablet, and the same **More** sheet. The end of the sheet is the platform's:
+
+- **Android** has **Other apps**, every installed app that offers to take a
+  text, by its icon and its name, with a pin for the ones to keep at hand.
+  Niman asks the system for them and hands the passage to the one tapped.
+- **iOS** has no such apps for one app to list: the sheet ends with the
+  system's **Look Up** and **Search Web**, and *Share* reaches the extensions
+  of the apps installed. The system's *Translate* is not there: Apple offers
+  it to a native view only. A decision, not an omission. Not tried on a device
+  yet.
+
+With a pointer — Linux, Windows, macOS — a selection has the compact menu of
+the right click.
+
 ## Moving the caret by touch
 
 The **magnifier** over a handle, or a long press, being dragged is the

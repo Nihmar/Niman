@@ -5090,6 +5090,44 @@ final class CroatianStrings extends Strings {
   String get highlightPink => 'Ružičasta';
 
   @override
+  String get selectionListen => 'Slušaj';
+
+  @override
+  String get highlightInYellow => 'Istakni žutom';
+
+  @override
+  String get highlightInGreen => 'Istakni zelenom';
+
+  @override
+  String get highlightInBlue => 'Istakni plavom';
+
+  @override
+  String get highlightInPink => 'Istakni ružičastom';
+
+  @override
+  String get otherApps => 'Druge aplikacije';
+
+  @override
+  String otherAppsCount(int count) =>
+      'Prevoditelji, asistenti, pretraživanje · $count';
+
+  @override
+  String get otherAppsPinned => 'Prikvačene';
+
+  @override
+  String get otherAppsAll => 'Sve';
+
+  @override
+  String get otherAppsPinHint =>
+      'Pribadača stavlja aplikaciju na prvi list, iznad „Druge aplikacije”.';
+
+  @override
+  String otherAppsFailed(String app) => '$app nije mogla preuzeti tekst';
+
+  @override
+  String get otherAppsBack => 'Natrag na Više';
+
+  @override
   String get highlightCopy => 'Kopiraj';
 
   @override

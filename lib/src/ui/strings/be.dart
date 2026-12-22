@@ -5095,6 +5095,43 @@ final class BelarusianStrings extends Strings {
   String get highlightPink => 'Ружовы';
 
   @override
+  String get selectionListen => 'Слухаць';
+
+  @override
+  String get highlightInYellow => 'Вылучыць жоўтым';
+
+  @override
+  String get highlightInGreen => 'Вылучыць зялёным';
+
+  @override
+  String get highlightInBlue => 'Вылучыць сінім';
+
+  @override
+  String get highlightInPink => 'Вылучыць ружовым';
+
+  @override
+  String get otherApps => 'Іншыя праграмы';
+
+  @override
+  String otherAppsCount(int count) => 'Перакладчыкі, памочнікі, пошук · $count';
+
+  @override
+  String get otherAppsPinned => 'Замацаваныя';
+
+  @override
+  String get otherAppsAll => 'Усе';
+
+  @override
+  String get otherAppsPinHint =>
+      'Шпілька ставіць праграму на першы аркуш, над «Іншымі праграмамі».';
+
+  @override
+  String otherAppsFailed(String app) => '$app не змагла прыняць тэкст';
+
+  @override
+  String get otherAppsBack => 'Назад да «Яшчэ»';
+
+  @override
   String get highlightCopy => 'Капіраваць';
 
   @override

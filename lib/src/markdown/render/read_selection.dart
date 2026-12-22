@@ -1,5 +1,5 @@
 /// Selecting text in the read view (#283): Flutter's own selection over the
-/// blocks — handles and a toolbar on a phone, a mouse drag and a context
+/// blocks — handles and a bar on a phone, a mouse drag and a context
 /// menu on desktop, Ctrl+C and Ctrl+A with the keyboard — and where the
 /// selection is, in the note's own terms: the block it starts in and its
 /// characters there.
@@ -18,8 +18,11 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:niman/src/editor/selection_buttons_menu.dart';
+import 'package:niman/src/markdown/render/mark_highlight.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/selection_bar/read_selection_bar.dart';
+import 'package:niman/src/ui/selection_bar/selection_command.dart';
 
 /// Where a selection of the read view is: `line`, the first line of the
 /// block it starts in; `start`, its first character in that block's text;
@@ -37,10 +40,19 @@ typedef ReadSelection = ({
 });
 
 /// An action the selection's menu offers beside Copy and Select all.
-final class ReadSelectionAction {
+base class ReadSelectionAction {
   /// An action called [label], run on the selection when it is chosen, or
-  /// when [shortcut] is pressed while a selection exists.
-  const new({required this.label, required this.onPressed, this.shortcut});
+  /// when [shortcut] is pressed while a selection exists; [kind] is what it
+  /// does, which places it in a thumb's bar.
+  const new({
+    required this.kind,
+    required this.label,
+    required this.onPressed,
+    this.shortcut,
+  });
+
+  /// What it does.
+  final SelectionCommandKind kind;
 
   /// What the menu says.
   final String label;
@@ -50,6 +62,26 @@ final class ReadSelectionAction {
 
   /// The keys that run it without the menu, on a desktop; null for none.
   final SingleActivator? shortcut;
+}
+
+/// The highlighting of the selection: in the colour last chosen, as a
+/// pointer's menu has it, or in one of the four, as a thumb's bar does.
+final class ReadHighlightAction extends ReadSelectionAction {
+  /// Highlights in the colour [last] answers by `onPressed`, in any other by
+  /// [highlightIn].
+  const new({
+    required super.label,
+    required super.onPressed,
+    required this.highlightIn,
+    required this.last,
+  }) : super(kind: SelectionCommandKind.highlight);
+
+  /// Highlights the selection in a colour, which is the last chosen then.
+  final void Function(ReadSelection selection, HighlightColour colour)
+  highlightIn;
+
+  /// The colour last chosen.
+  final Future<HighlightColour> Function() last;
 }
 
 /// The parts of the blocks selected, as their listeners report them.
@@ -66,6 +98,9 @@ final class ReadSelectionScope {
   /// Where the pointer last was over the area, in the window's coordinates:
   /// the stand-in for the selection's box when no menu gave it.
   Offset? _pointer;
+
+  /// The text selected, empty when none is.
+  String get text => _text;
 
   /// The selection, or null when nothing is selected.
   ReadSelection? get selection {
@@ -222,12 +257,21 @@ final class ReadSelectionArea extends StatelessWidget {
     },
     // The actions are offered whatever the scope says as the menu is built:
     // the blocks report the selection after it. They read it when pressed.
-    // The first comes first, where a phone's toolbar keeps it in sight; the
-    // rest after Copy and Select all, which a phone may fold away.
+    // A thumb has the bar, which places them by what they do; in a pointer's
+    // menu the first comes first, the rest after Copy and Select all.
     contextMenuBuilder: (context, region) {
       // Asked once: a right click's point is given only to the first ask.
       final anchors = region.contextMenuAnchors;
       scope._anchor = _boxOf(anchors);
+      if (!pointerDense(Theme.of(context))) {
+        return readSelectionBar(
+          context,
+          region,
+          anchors: anchors,
+          scope: scope,
+          actions: actions,
+        );
+      }
       final items = [
         for (final action in actions)
           ContextMenuButtonItem(
@@ -248,24 +292,18 @@ final class ReadSelectionArea extends StatelessWidget {
       ];
       // A pointer's menu is the app's compact one; Flutter's desktop
       // toolbar sets its own button size and cannot be themed.
-      if (pointerDense(Theme.of(context))) {
-        final overlay = Overlay.of(context).context.findRenderObject();
-        final at = anchors.primaryAnchor;
-        return SelectionButtonsMenu(
-          anchor: overlay is RenderBox && overlay.hasSize
-              ? overlay.globalToLocal(at)
-              : at,
-          items: buttons,
-          shortcuts: {
-            for (final action in actions)
-              if (action.shortcut case final keys?)
-                action.label: describeActivator(keys),
-          },
-        );
-      }
-      return AdaptiveTextSelectionToolbar.buttonItems(
-        anchors: anchors,
-        buttonItems: buttons,
+      final overlay = Overlay.of(context).context.findRenderObject();
+      final at = anchors.primaryAnchor;
+      return SelectionButtonsMenu(
+        anchor: overlay is RenderBox && overlay.hasSize
+            ? overlay.globalToLocal(at)
+            : at,
+        items: buttons,
+        shortcuts: {
+          for (final action in actions)
+            if (action.shortcut case final keys?)
+              action.label: describeActivator(keys),
+        },
       );
     },
     child: child,

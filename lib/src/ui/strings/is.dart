@@ -5021,6 +5021,43 @@ final class IcelandicStrings extends Strings {
   String get highlightPink => 'Bleikur';
 
   @override
+  String get selectionListen => 'Hlusta';
+
+  @override
+  String get highlightInYellow => 'Áherslumerkja með gulu';
+
+  @override
+  String get highlightInGreen => 'Áherslumerkja með grænu';
+
+  @override
+  String get highlightInBlue => 'Áherslumerkja með bláu';
+
+  @override
+  String get highlightInPink => 'Áherslumerkja með bleiku';
+
+  @override
+  String get otherApps => 'Önnur forrit';
+
+  @override
+  String otherAppsCount(int count) => 'Þýðendur, aðstoð, leit: $count forrit';
+
+  @override
+  String get otherAppsPinned => 'Fest';
+
+  @override
+  String get otherAppsAll => 'Öll';
+
+  @override
+  String get otherAppsPinHint =>
+      'Pinninn setur forrit á fyrsta blaðið, fyrir ofan „Önnur forrit“.';
+
+  @override
+  String otherAppsFailed(String app) => '$app gat ekki tekið við textanum';
+
+  @override
+  String get otherAppsBack => 'Aftur í Meira';
+
+  @override
   String get highlightCopy => 'Afrita';
 
   @override

@@ -5123,6 +5123,46 @@ final class PolishStrings extends Strings {
   String get highlightPink => 'Różowy';
 
   @override
+  String get selectionListen => 'Słuchaj';
+
+  @override
+  String get highlightInYellow => 'Zaznacz na żółto';
+
+  @override
+  String get highlightInGreen => 'Zaznacz na zielono';
+
+  @override
+  String get highlightInBlue => 'Zaznacz na niebiesko';
+
+  @override
+  String get highlightInPink => 'Zaznacz na różowo';
+
+  @override
+  String get otherApps => 'Inne aplikacje';
+
+  @override
+  String otherAppsCount(int count) =>
+      'Tłumacze, asystenci, wyszukiwanie · $count';
+
+  @override
+  String get otherAppsPinned => 'Przypięte';
+
+  @override
+  String get otherAppsAll => 'Wszystkie';
+
+  @override
+  String get otherAppsPinHint =>
+      'Pinezka umieszcza aplikację na pierwszym arkuszu, nad „Innymi '
+      'aplikacjami”.';
+
+  @override
+  String otherAppsFailed(String app) =>
+      'Aplikacja $app nie mogła przyjąć tekstu';
+
+  @override
+  String get otherAppsBack => 'Wróć do Więcej';
+
+  @override
   String get highlightCopy => 'Kopiuj';
 
   @override

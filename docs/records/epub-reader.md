@@ -638,6 +638,54 @@ actions' place with no progress), `test/widget/epub_controls_test.dart`,
 `test/widget/read_text_tap_test.dart`, `test/widget/epub_pane_test.dart`,
 `test/widget/epub_status_line_test.dart`.
 
+## A selection's bar, under a thumb
+
+Until 2026-12-22 a selection on a phone had Flutter's toolbar,
+`AdaptiveTextSelectionToolbar.buttonItems`. On Android that is the system's:
+as many words as fit in a row, then a ⋮ whose list is as tall as the screen,
+and in it every `ACTION_PROCESS_TEXT` activity installed, by whatever label it
+declares (some a class's name), before Niman's own actions. Of three
+directions drawn ([the design](../design/selection-bar/README.md)) the one
+taken is a compact bar beside the words, with a *More* sheet behind it.
+
+- **What an action is, not what it is called.** `ReadSelectionAction` carries
+  a `SelectionCommandKind`, and the kind has its icon and its
+  `SelectionPlace`: the bar's colours, its first row, its second, the sheet,
+  the sheet's end. A surface lists what it can do; nothing looks at a label.
+  Highlighting is a `ReadHighlightAction`, which also takes a colour and tells
+  the one last chosen (`AnnotationMarkSource.colour`): a colour tapped becomes
+  the last, for a pointer's *Highlight* and a highlight's menu as well.
+- **One bar for every surface** (`lib/src/ui/selection_bar/`). `SelectionBar`
+  draws a `SelectionOffer`; `readSelectionBar` makes one from a
+  `SelectableRegion` (a book, a scan's text), `pdfSelectionBar` from pdfrx's
+  delegate. `pointerDense` decides: a pointer keeps `SelectionButtonsMenu`.
+- **Placed by its measured size** (`SelectionBarPlacement`). Flutter's toolbar
+  assumes its height and can land on the words. The bar is laid out first, then
+  set above the words if it fits whole, else below the handles, else at the
+  edge of the roomier side. It wraps by measuring its names (`labelsFit`)
+  rather than by a list of languages: a row becomes two before a word is cut.
+- **The book's colours.** The menu is drawn in the root overlay, and Flutter
+  carries over only the themes above it: the bar is wrapped in the ones of the
+  region, so it follows the book's look.
+- **The selection outlives the sheet.** The sheet opens without taking the
+  focus (`requestFocus: false`), since a `SelectableRegion` that loses it drops
+  what is selected; and the selection is held as *More* is tapped, so a command
+  chosen in the sheet runs on it whatever happens under it. The bar hides while
+  the sheet is up and is back if nothing was chosen.
+- **Other apps are asked for by Niman** (`ProcessTextBridge.kt`, channel
+  `niman/process_text`): the framework's own list gives a label and nothing
+  else. The name is the activity's label, or the app's where the label is
+  missing or is a class's name (`ProcessTextLabel`); two that would read the
+  same get the app's name beside them (`toldApart`). Asked off the main thread
+  as the first bar shows, and again once Niman has been left and come back to.
+  Pins are the device's, not the library's: `text-apps.json` in the support
+  folder, a list of `package/activity`; one uninstalled stays in it and is not
+  shown, so an app put back is pinned again.
+- **iOS** has no apps of the kind. Flutter offers *Look Up* and *Search Web*
+  over a page through `SystemChannels.platform`, which the sheet uses; its
+  `Share.invoke` places an iPad's popover by a text field, which a book has
+  none of, so sharing is a channel of ours (`TextShareIOS.swift`).
+
 ## Editing a book's text (#1532–#1536)
 
 The text of a book of a library is edited in the reader, a chapter at a

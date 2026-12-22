@@ -4953,6 +4953,45 @@ final class EnglishStrings extends Strings {
   String get highlightPink => 'Pink';
 
   @override
+  String get selectionListen => 'Listen';
+
+  @override
+  String get highlightInYellow => 'Highlight in yellow';
+
+  @override
+  String get highlightInGreen => 'Highlight in green';
+
+  @override
+  String get highlightInBlue => 'Highlight in blue';
+
+  @override
+  String get highlightInPink => 'Highlight in pink';
+
+  @override
+  String get otherApps => 'Other apps';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Translators, assistants, search: 1 app'
+      : 'Translators, assistants, search: $count apps';
+
+  @override
+  String get otherAppsPinned => 'Pinned';
+
+  @override
+  String get otherAppsAll => 'All';
+
+  @override
+  String get otherAppsPinHint =>
+      'The pin puts an app on the first sheet, above “Other apps”.';
+
+  @override
+  String otherAppsFailed(String app) => '$app could not take the text';
+
+  @override
+  String get otherAppsBack => 'Back to More';
+
+  @override
   String get highlightCopy => 'Copy';
 
   @override

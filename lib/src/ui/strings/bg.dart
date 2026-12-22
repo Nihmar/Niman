@@ -5036,6 +5036,45 @@ final class BulgarianStrings extends Strings {
   String get highlightPink => 'Розово';
 
   @override
+  String get selectionListen => 'Слушай';
+
+  @override
+  String get highlightInYellow => 'Маркирай в жълто';
+
+  @override
+  String get highlightInGreen => 'Маркирай в зелено';
+
+  @override
+  String get highlightInBlue => 'Маркирай в синьо';
+
+  @override
+  String get highlightInPink => 'Маркирай в розово';
+
+  @override
+  String get otherApps => 'Други приложения';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Преводачи, асистенти, търсене: 1 приложение'
+      : 'Преводачи, асистенти, търсене: $count приложения';
+
+  @override
+  String get otherAppsPinned => 'Закачени';
+
+  @override
+  String get otherAppsAll => 'Всички';
+
+  @override
+  String get otherAppsPinHint =>
+      'Кабърчето поставя приложението на първия лист, над „Други приложения“.';
+
+  @override
+  String otherAppsFailed(String app) => '$app не можа да приеме текста';
+
+  @override
+  String get otherAppsBack => 'Обратно към „Още“';
+
+  @override
   String get highlightCopy => 'Копирай';
 
   @override

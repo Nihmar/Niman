@@ -5042,6 +5042,46 @@ final class FinnishStrings extends Strings {
   String get highlightPink => 'Vaaleanpunainen';
 
   @override
+  String get selectionListen => 'Kuuntele';
+
+  @override
+  String get highlightInYellow => 'Korosta keltaisella';
+
+  @override
+  String get highlightInGreen => 'Korosta vihreällä';
+
+  @override
+  String get highlightInBlue => 'Korosta sinisellä';
+
+  @override
+  String get highlightInPink => 'Korosta vaaleanpunaisella';
+
+  @override
+  String get otherApps => 'Muut sovellukset';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Kääntäjät, avustajat, haku: 1 sovellus'
+      : 'Kääntäjät, avustajat, haku: $count sovellusta';
+
+  @override
+  String get otherAppsPinned => 'Kiinnitetyt';
+
+  @override
+  String get otherAppsAll => 'Kaikki';
+
+  @override
+  String get otherAppsPinHint =>
+      'Nasta tuo sovelluksen ensimmäiselle arkille, kohdan ”Muut sovellukset” '
+      'yläpuolelle.';
+
+  @override
+  String otherAppsFailed(String app) => '$app ei voinut vastaanottaa tekstiä';
+
+  @override
+  String get otherAppsBack => 'Takaisin: Lisää';
+
+  @override
   String get highlightCopy => 'Kopioi';
 
   @override

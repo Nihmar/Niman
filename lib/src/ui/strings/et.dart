@@ -4949,6 +4949,45 @@ final class EstonianStrings extends Strings {
   String get highlightPink => 'Roosa';
 
   @override
+  String get selectionListen => 'Kuula';
+
+  @override
+  String get highlightInYellow => 'Tõsta esile kollasega';
+
+  @override
+  String get highlightInGreen => 'Tõsta esile rohelisega';
+
+  @override
+  String get highlightInBlue => 'Tõsta esile sinisega';
+
+  @override
+  String get highlightInPink => 'Tõsta esile roosaga';
+
+  @override
+  String get otherApps => 'Teised rakendused';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Tõlkijad, assistendid, otsing: 1 rakendus'
+      : 'Tõlkijad, assistendid, otsing: $count rakendust';
+
+  @override
+  String get otherAppsPinned => 'Kinnitatud';
+
+  @override
+  String get otherAppsAll => 'Kõik';
+
+  @override
+  String get otherAppsPinHint =>
+      'Nööpnõel toob rakenduse esimesele lehele, „Teiste rakenduste“ kohale.';
+
+  @override
+  String otherAppsFailed(String app) => '$app ei saanud teksti vastu võtta';
+
+  @override
+  String get otherAppsBack => 'Tagasi: Veel';
+
+  @override
   String get highlightCopy => 'Kopeeri';
 
   @override

@@ -5063,6 +5063,47 @@ final class BasqueStrings extends Strings {
   String get highlightPink => 'Arrosa';
 
   @override
+  String get selectionListen => 'Entzun';
+
+  @override
+  String get highlightInYellow => 'Nabarmendu horiz';
+
+  @override
+  String get highlightInGreen => 'Nabarmendu berdez';
+
+  @override
+  String get highlightInBlue => 'Nabarmendu urdinez';
+
+  @override
+  String get highlightInPink => 'Nabarmendu arrosaz';
+
+  @override
+  String get otherApps => 'Beste aplikazioak';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Itzultzaileak, laguntzaileak, bilaketa: aplikazio 1'
+      : 'Itzultzaileak, laguntzaileak, bilaketa: $count aplikazio';
+
+  @override
+  String get otherAppsPinned => 'Ainguratuak';
+
+  @override
+  String get otherAppsAll => 'Guztiak';
+
+  @override
+  String get otherAppsPinHint =>
+      'Txintxetak aplikazioa lehen orrian jartzen du, «Beste aplikazioak» '
+      'gainean.';
+
+  @override
+  String otherAppsFailed(String app) =>
+      '$app aplikazioak ezin izan du testua hartu';
+
+  @override
+  String get otherAppsBack => 'Itzuli Gehiago orrira';
+
+  @override
   String get highlightCopy => 'Kopiatu';
 
   @override

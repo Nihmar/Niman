@@ -4573,6 +4573,42 @@ final class JapaneseStrings extends Strings {
   String get highlightPink => 'ピンク';
 
   @override
+  String get selectionListen => '聴く';
+
+  @override
+  String get highlightInYellow => '黄でハイライト';
+
+  @override
+  String get highlightInGreen => '緑でハイライト';
+
+  @override
+  String get highlightInBlue => '青でハイライト';
+
+  @override
+  String get highlightInPink => 'ピンクでハイライト';
+
+  @override
+  String get otherApps => 'ほかのアプリ';
+
+  @override
+  String otherAppsCount(int count) => '翻訳、アシスタント、検索: $count 個のアプリ';
+
+  @override
+  String get otherAppsPinned => 'ピン留め';
+
+  @override
+  String get otherAppsAll => 'すべて';
+
+  @override
+  String get otherAppsPinHint => 'ピン留めしたアプリは、最初のシートの「ほかのアプリ」の上に表示されます。';
+
+  @override
+  String otherAppsFailed(String app) => '$app にテキストを渡せませんでした';
+
+  @override
+  String get otherAppsBack => '「その他」に戻る';
+
+  @override
   String get highlightCopy => 'コピー';
 
   @override
