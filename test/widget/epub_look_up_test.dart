@@ -22,6 +22,7 @@ import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
+import 'package:niman/src/ui/selection_bar/selection_bar.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -280,6 +281,7 @@ void main() {
     await selectFirstWord(tester);
     expect(find.text(AppStrings.lookUpAction), findsOne);
     expect(find.text('Ctrl+D'), findsOne);
+    expect(find.byType(SelectionBar), findsNothing, reason: "a thumb's");
     await tester.pumpWidget(const SizedBox());
   });
 

@@ -6,6 +6,7 @@ library;
 
 import 'package:meta/meta.dart';
 import 'package:niman/src/epub/epub_creator.dart';
+import 'package:niman/src/epub/package/package_metadata.dart';
 import 'package:xml/xml.dart';
 
 /// A book's metadata, as its package document gives it.
@@ -14,6 +15,7 @@ final class EpubInfo {
   /// The metadata of a book.
   const new({
     this.title,
+    this.titles = const [],
     this.authors = const [],
     this.creators = const [],
     this.language,
@@ -29,8 +31,11 @@ final class EpubInfo {
     this.cover,
   });
 
-  /// `dc:title`.
+  /// The main `dc:title`.
   final String? title;
+
+  /// Every `dc:title`, a subtitle among them, in order.
+  final List<String> titles;
 
   /// Every `dc:creator`, in order.
   final List<String> authors;
@@ -44,7 +49,7 @@ final class EpubInfo {
   /// `dc:publisher`.
   final String? publisher;
 
-  /// `dc:date`, as written.
+  /// The `dc:date` it was published on, as written.
   final String? published;
 
   /// The book's identifier when it is not an ISBN.
@@ -76,96 +81,49 @@ final class EpubInfo {
 /// The metadata of the package document [opf], whose manifest maps item ids
 /// to paths in the zip through [pathOf].
 EpubInfo epubInfoOf(XmlDocument opf, String? Function(String id) pathOf) {
-  final metadata = opf.descendantElements
-      .where((element) => element.localName == 'metadata')
-      .firstOrNull;
+  final metadata = PackageMetadata.of(opf);
   if (metadata == null) return const EpubInfo();
-  List<String> all(String local) => [
-    for (final element in metadata.descendantElements)
-      if (element.localName == local)
-        if (_clean(element.innerText) case final text when text.isNotEmpty)
-          text,
-  ];
-  String? first(String local) => all(local).firstOrNull;
-  final metas = [
-    for (final element in metadata.descendantElements)
-      if (element.localName == 'meta') element,
-  ];
-  String? named(String name) => metas
-      .where((meta) => meta.getAttribute('name') == name)
-      .map((meta) => meta.getAttribute('content')?.trim())
-      .nonNulls
-      .where((value) => value.isNotEmpty)
-      .firstOrNull;
+  String? said(XmlElement? element) => switch (element) {
+    null => null,
+    final element => switch (PackageMetadata.textOf(element)) {
+      '' => null,
+      final text => text,
+    },
+  };
   final identifier = _identifier(opf, metadata);
-  final collection = _collection(metas);
+  final creators = [
+    for (final (:creator, element: _) in metadata.creators) creator,
+  ];
   return EpubInfo(
-    title: first('title'),
-    authors: all('creator'),
-    creators: _creators(metadata, metas),
-    language: first('language'),
-    publisher: first('publisher'),
-    published: first('date'),
+    title: said(metadata.title),
+    titles: metadata.texts('title'),
+    authors: [for (final creator in creators) creator.name],
+    creators: creators,
+    language: said(metadata.first('language')),
+    publisher: said(metadata.first('publisher')),
+    published: said(metadata.published),
     identifier: identifier.isbn == null ? identifier.value : null,
     isbn: identifier.isbn,
-    description: switch (first('description')) {
+    description: switch (said(metadata.first('description'))) {
       final text? => _clean(text.replaceAll(_markup, ' ')),
       null => null,
     },
-    subjects: all('subject'),
-    series: collection?.name ?? named('calibre:series'),
-    seriesIndex: collection?.index ?? named('calibre:series_index'),
-    rights: first('rights'),
-    cover: _cover(opf, metas, pathOf),
+    subjects: metadata.texts('subject'),
+    series: metadata.series?.name,
+    seriesIndex: metadata.series?.index,
+    rights: said(metadata.first('rights')),
+    cover: _cover(opf, metadata.named('meta'), pathOf),
   );
-}
-
-/// Every `dc:creator` with its filing and its role: EPUB 2 writes them as
-/// attributes (`opf:file-as`, `opf:role`), EPUB 3 as `<meta refines>`.
-List<EpubCreator> _creators(XmlElement metadata, List<XmlElement> metas) {
-  String? refined(String? id, String property) => id == null
-      ? null
-      : metas
-            .where(
-              (meta) =>
-                  meta.getAttribute('refines') == '#$id' &&
-                  meta.getAttribute('property') == property,
-            )
-            .map((meta) => _clean(meta.innerText))
-            .where((text) => text.isNotEmpty)
-            .firstOrNull;
-  String? attribute(XmlElement element, String local) => element.attributes
-      .where((attribute) => attribute.name.local == local)
-      .map((attribute) => _clean(attribute.value))
-      .where((text) => text.isNotEmpty)
-      .firstOrNull;
-  return [
-    for (final element in metadata.descendantElements)
-      if (element.localName == 'creator')
-        if (_clean(element.innerText) case final name when name.isNotEmpty)
-          EpubCreator(
-            name,
-            fileAs:
-                attribute(element, 'file-as') ??
-                refined(element.getAttribute('id'), 'file-as'),
-            role:
-                attribute(element, 'role') ??
-                refined(element.getAttribute('id'), 'role'),
-          ),
-  ];
 }
 
 /// The book's own identifier: the one the package names as unique, else
 /// the first; and its ISBN when it is one.
 ({String? value, String? isbn}) _identifier(
   XmlDocument opf,
-  XmlElement metadata,
+  PackageMetadata metadata,
 ) {
   final unique = opf.rootElement.getAttribute('unique-identifier');
-  final ids = [
-    for (final element in metadata.descendantElements)
-      if (element.localName == 'identifier') element,
-  ];
+  final ids = metadata.named('identifier');
   final chosen =
       ids.where((id) => id.getAttribute('id') == unique).firstOrNull ??
       ids.firstOrNull;
@@ -189,30 +147,6 @@ List<EpubCreator> _creators(XmlElement metadata, List<XmlElement> metas) {
   return (value: value == null || value.isEmpty ? null : value, isbn: null);
 }
 
-/// EPUB 3's series: a `belongs-to-collection` and the `group-position`
-/// that refines it.
-({String name, String? index})? _collection(List<XmlElement> metas) {
-  for (final meta in metas) {
-    if (meta.getAttribute('property') != 'belongs-to-collection') continue;
-    final name = _clean(meta.innerText);
-    if (name.isEmpty) continue;
-    final id = meta.getAttribute('id');
-    final position = id == null
-        ? null
-        : metas
-              .where(
-                (other) =>
-                    other.getAttribute('refines') == '#$id' &&
-                    other.getAttribute('property') == 'group-position',
-              )
-              .map((other) => _clean(other.innerText))
-              .where((text) => text.isNotEmpty)
-              .firstOrNull;
-    return (name: name, index: position);
-  }
-  return null;
-}
-
 /// The cover picture's path: EPUB 3's `cover-image` item, else EPUB 2's
 /// `<meta name="cover">` naming one.
 String? _cover(
@@ -234,9 +168,8 @@ String? _cover(
   return id == null ? null : pathOf(id);
 }
 
-String _clean(String text) => text.replaceAll(_space, ' ').trim();
+String _clean(String text) => PackageMetadata.cleanText(text);
 
-final RegExp _space = RegExp(r'\s+');
 final RegExp _markup = RegExp('<[^>]*>');
 final RegExp _isbnNoise = RegExp(r'urn:isbn:|[\s-]', caseSensitive: false);
 final RegExp _isbnDigits = RegExp(r'^(\d{9}[\dXx]|\d{13})$');

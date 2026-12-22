@@ -923,6 +923,109 @@ final class NorwegianStrings extends Strings {
   String get epubReviewKeepWriting => 'Fortsett å skrive';
 
   @override
+  String get epubCoverMenu => 'Angi omslag…';
+
+  @override
+  String get epubCoverTitle => 'Angi omslag';
+
+  @override
+  String get epubCoverCurrent => 'Nåværende omslag';
+
+  @override
+  String get epubCoverNew => 'Nytt omslag';
+
+  @override
+  String get epubCoverChoose => 'Velg et bilde…';
+
+  @override
+  String get epubCoverPaste => 'Lim inn et bilde';
+
+  @override
+  String get epubCoverLink => 'Adressen til et bilde';
+
+  @override
+  String get epubCoverClipboardEmpty =>
+      'Det er ikke noe bilde på utklippstavlen.';
+
+  @override
+  String get epubCoverNotAPicture => 'Dette er ikke et bilde Niman kan lese.';
+
+  @override
+  String get epubCoverTooLarge => 'Bildet er for stort.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'Boken er under redigering eller har endringer som ikke er lagret. '
+      'Lagre eller forkast dem, og prøv så igjen.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'Boken ble endret på disken i mellomtiden, og ingenting ble skrevet. '
+      'Prøv igjen.';
+
+  @override
+  String get epubCoverSet => 'Omslaget er angitt.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Omslaget er angitt. Boken slik den var ligger i papirkurven.';
+
+  @override
+  String get epubDetailsMenu => 'Rediger detaljer…';
+
+  @override
+  String get epubDetailsTitle => 'Rediger detaljer';
+
+  @override
+  String get epubDetailsTitleMissing => 'En bok trenger en tittel.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Legg til forfatter';
+
+  @override
+  String get epubDetailsSortedAs => 'Sorteres som';
+
+  @override
+  String get epubDetailsNumber => 'Nummer';
+
+  @override
+  String get epubDetailsNumberWrong =>
+      'Skriv et tall, for eksempel 3 eller 2.5.';
+
+  @override
+  String get epubDetailsYear => 'År';
+
+  @override
+  String get epubDetailsYearWrong => 'Skriv året med sifre, for eksempel 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Forlag';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Skriv en språkkode, for eksempel nb, en eller pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Emner';
+
+  @override
+  String get epubDetailsAddSubject => 'Legg til et emne';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Beskrivelsen har formatering, som går tapt hvis du endrer den.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Lagret i boken. Boken slik den var ligger i papirkurven.';
+
+  @override
+  String get shelfDescriptionMore => 'Vis mer';
+
+  @override
+  String get shelfDescriptionLess => 'Vis mindre';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Ikke plassert: det blir værende i kladden din';
 
@@ -5071,6 +5174,45 @@ final class NorwegianStrings extends Strings {
   String get highlightPink => 'Rosa';
 
   @override
+  String get selectionListen => 'Lytt';
+
+  @override
+  String get highlightInYellow => 'Uthev med gult';
+
+  @override
+  String get highlightInGreen => 'Uthev med grønt';
+
+  @override
+  String get highlightInBlue => 'Uthev med blått';
+
+  @override
+  String get highlightInPink => 'Uthev med rosa';
+
+  @override
+  String get otherApps => 'Andre apper';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Oversettere, assistenter, søk: 1 app'
+      : 'Oversettere, assistenter, søk: $count apper';
+
+  @override
+  String get otherAppsPinned => 'Festede';
+
+  @override
+  String get otherAppsAll => 'Alle';
+
+  @override
+  String get otherAppsPinHint =>
+      'Nålen setter en app på det første arket, over «Andre apper».';
+
+  @override
+  String otherAppsFailed(String app) => '$app kunne ikke ta imot teksten';
+
+  @override
+  String get otherAppsBack => 'Tilbake til Mer';
+
+  @override
   String get highlightCopy => 'Kopier';
 
   @override
@@ -5100,8 +5242,9 @@ final class NorwegianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Rekkefølgen i navigasjonen og målene den viser. Et skjult mål finnes '
-      'fortsatt i kommandopaletten.';
+      'Dra et sted dit du vil ha det; et skjult sted finnes fortsatt i '
+      'kommandopaletten. På en datamaskin viser kolonnen til venstre alle '
+      'unntatt de skjulte, i denne rekkefølgen.';
 
   @override
   String get navigationScopeLibrary => 'Dette biblioteket';
@@ -5114,8 +5257,24 @@ final class NorwegianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Telefonlinjen';
   @override
-  String get navigationPhoneBarHint =>
-      'Opptil fire steder blir værende i linjen, resten ligger under Mer.';
+  String get navigationSectionBar => 'I linjen';
+  @override
+  String get navigationSectionMore => 'Under Mer';
+  @override
+  String get navigationSectionHidden => 'Skjult';
+  @override
+  String get navigationNothingHidden => 'Ingenting er skjult';
+  @override
+  String get navigationMoveToBar => 'Flytt til linjen';
+  @override
+  String get navigationMoveUnderMore => 'Flytt under Mer';
+  @override
+  String get navigationBarFull =>
+      'Linjen har plass til fire steder: ta ut ett først';
+  @override
+  String get navigationLastInBar => 'Ett sted blir alltid værende i linjen';
+  @override
+  String navigationNotInBar(String place) => '$place kan ikke stå i linjen';
   @override
   String backToPlace(String place) => 'tilbake til $place';
   @override
@@ -5546,8 +5705,8 @@ final class NorwegianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Dra i et håndtak for å endre rekkefølgen. En bryter viser eller '
-      'skjuler et felt på alle enheter.';
+      'Hold på et felt og dra for å flytte det. Dra i hjørnet for å endre '
+      'størrelsen.';
 
   @override
   String get homeActionAdd => 'Legg til handling';
@@ -6855,6 +7014,14 @@ final class NorwegianStrings extends Strings {
   String get shelfBookDetails => 'Om boken';
   @override
   String get shelfVerdictFailed => 'Notatet til boken kunne ikke skrives';
+  @override
+  String get shelfSaveCopy => 'Lagre en kopi…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Mislyktes for $failed av $total bøker';
+  @override
+  String get shelfTrashOff =>
+      'Papirkorgen er av: en bok slettet her kunne ikke hentes tilbake';
   @override
   String get shelfOpenPlace => 'Åpne stedet';
   @override

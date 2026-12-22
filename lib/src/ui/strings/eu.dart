@@ -932,6 +932,109 @@ final class BasqueStrings extends Strings {
   String get epubReviewKeepWriting => 'Jarraitu idazten';
 
   @override
+  String get epubCoverMenu => 'Ezarri azala…';
+
+  @override
+  String get epubCoverTitle => 'Ezarri azala';
+
+  @override
+  String get epubCoverCurrent => 'Uneko azala';
+
+  @override
+  String get epubCoverNew => 'Azal berria';
+
+  @override
+  String get epubCoverChoose => 'Aukeratu irudi bat…';
+
+  @override
+  String get epubCoverPaste => 'Itsatsi irudi bat';
+
+  @override
+  String get epubCoverLink => 'Irudi baten helbidea';
+
+  @override
+  String get epubCoverClipboardEmpty => 'Ez dago irudirik arbelean.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Hau ez da Nimanek irakur dezakeen irudi bat.';
+
+  @override
+  String get epubCoverTooLarge => 'Irudi hau handiegia da.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'Liburu hau editatzen ari dira edo gorde gabeko aldaketak ditu. Gorde '
+      'edo baztertu itzazu, eta gero saiatu berriro.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'Bitartean liburua aldatu egin da diskoan, eta ez da ezer idatzi. Saiatu '
+      'berriro.';
+
+  @override
+  String get epubCoverSet => 'Azala ezarri da.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Azala ezarri da. Liburua zegoen bezala zakarrontzian dago.';
+
+  @override
+  String get epubDetailsMenu => 'Editatu xehetasunak…';
+
+  @override
+  String get epubDetailsTitle => 'Editatu xehetasunak';
+
+  @override
+  String get epubDetailsTitleMissing => 'Liburu batek izenburua behar du.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Gehitu egilea';
+
+  @override
+  String get epubDetailsSortedAs => 'Honela ordenatua';
+
+  @override
+  String get epubDetailsNumber => 'Zenbakia';
+
+  @override
+  String get epubDetailsNumberWrong =>
+      'Idatzi zenbaki bat, adibidez 3 edo 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Urtea';
+
+  @override
+  String get epubDetailsYearWrong => 'Idatzi urtea zifraz, adibidez 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Argitaletxea';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Idatzi hizkuntza-kode bat, adibidez eu, en edo pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Gaiak';
+
+  @override
+  String get epubDetailsAddSubject => 'Gehitu gai bat';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Deskribapen honek formatua du, eta galdu egiten da aldatzen baduzu.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Liburuan gordeta. Liburua zegoen bezala zakarrontzian dago.';
+
+  @override
+  String get shelfDescriptionMore => 'Erakutsi gehiago';
+
+  @override
+  String get shelfDescriptionLess => 'Erakutsi gutxiago';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Kokatu gabe: zure zirriborroan geratzen da';
 
@@ -5139,6 +5242,47 @@ final class BasqueStrings extends Strings {
   String get highlightPink => 'Arrosa';
 
   @override
+  String get selectionListen => 'Entzun';
+
+  @override
+  String get highlightInYellow => 'Nabarmendu horiz';
+
+  @override
+  String get highlightInGreen => 'Nabarmendu berdez';
+
+  @override
+  String get highlightInBlue => 'Nabarmendu urdinez';
+
+  @override
+  String get highlightInPink => 'Nabarmendu arrosaz';
+
+  @override
+  String get otherApps => 'Beste aplikazioak';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Itzultzaileak, laguntzaileak, bilaketa: aplikazio 1'
+      : 'Itzultzaileak, laguntzaileak, bilaketa: $count aplikazio';
+
+  @override
+  String get otherAppsPinned => 'Ainguratuak';
+
+  @override
+  String get otherAppsAll => 'Guztiak';
+
+  @override
+  String get otherAppsPinHint =>
+      'Txintxetak aplikazioa lehen orrian jartzen du, «Beste aplikazioak» '
+      'gainean.';
+
+  @override
+  String otherAppsFailed(String app) =>
+      '$app aplikazioak ezin izan du testua hartu';
+
+  @override
+  String get otherAppsBack => 'Itzuli Gehiago orrira';
+
+  @override
   String get highlightCopy => 'Kopiatu';
 
   @override
@@ -5168,8 +5312,9 @@ final class BasqueStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Nabigazioaren ordena eta erakusten dituen helmugak. Ezkutatutako bat '
-      'komando-paletan geratzen da.';
+      'Arrastatu leku bat nahi duzun tokira; ezkutatutakoa komando-paletan '
+      'geratzen da. Ordenagailuan, ezkerreko zutabeak guztiak erakusten ditu, '
+      'ezkutukoak izan ezik, ordena honetan.';
 
   @override
   String get navigationScopeLibrary => 'Liburutegi hau';
@@ -5182,9 +5327,24 @@ final class BasqueStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Telefonoaren barra';
   @override
-  String get navigationPhoneBarHint =>
-      'Gehienez lau toki geratzen dira barran, gainerakoak «Gehiago» atalean '
-      'daude.';
+  String get navigationSectionBar => 'Barran';
+  @override
+  String get navigationSectionMore => '«Gehiago» atalean';
+  @override
+  String get navigationSectionHidden => 'Ezkutuak';
+  @override
+  String get navigationNothingHidden => 'Ez dago ezer ezkutatuta';
+  @override
+  String get navigationMoveToBar => 'Eraman barrara';
+  @override
+  String get navigationMoveUnderMore => 'Eraman «Gehiago» atalera';
+  @override
+  String get navigationBarFull =>
+      'Barran lau leku sartzen dira: kendu bat lehenik';
+  @override
+  String get navigationLastInBar => 'Leku bat beti geratzen da barran';
+  @override
+  String navigationNotInBar(String place) => '$place ezin da barran egon';
   @override
   String backToPlace(String place) => 'itzuli hona: $place';
   @override
@@ -5636,8 +5796,8 @@ final class BasqueStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Arrastatu helduleku bat ordena aldatzeko. Etengailu batek lauza bat '
-      'erakusten edo ezkutatzen du gailu guztietan.';
+      'Eduki sakatuta lauza bat eta arrastatu mugitzeko. Arrastatu haren '
+      'izkina tamaina aldatzeko.';
 
   @override
   String get homeActionAdd => 'Gehitu ekintza';
@@ -6964,6 +7124,15 @@ final class BasqueStrings extends Strings {
   String get shelfBookDetails => 'Liburuari buruz';
   @override
   String get shelfVerdictFailed => 'Ezin izan da liburuaren oharra idatzi';
+  @override
+  String get shelfSaveCopy => 'Gorde kopia bat…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Huts egin du $total liburutik ${failed}rekin';
+  @override
+  String get shelfTrashOff =>
+      'Zakarrontzia desaktibatuta dago: hemen ezabatutako liburua ezingo '
+      'litzateke berreskuratu';
   @override
   String get shelfOpenPlace => 'Ireki lekua';
   @override

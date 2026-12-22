@@ -6,7 +6,10 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/home/home_action.dart';
 import 'package:niman/src/home/home_layout.dart';
+import 'package:niman/src/home/home_phone_size.dart';
 import 'package:niman/src/home/home_tile.dart';
+import 'package:niman/src/home/home_tile_move.dart';
+import 'package:niman/src/sync/state_merge.dart';
 
 HomeLayout _read(String json) => HomeLayout.fromJson(jsonDecode(json))!;
 
@@ -143,6 +146,206 @@ void main() {
       expect(layout['h']!.cell, (x: 0, y: 0, w: 4, h: 4));
       expect(layout['a']!.cell.y, 3, reason: 'not pushed by a hidden one');
     });
+  });
+
+  group('sizes on a phone', () {
+    HomeTile tile(String phone, {String kind = 'recent', int h = 2}) => _read(
+      '{"t": {"kind": "$kind", "grid": [0, 0, 1, $h], "phone": $phone}}',
+    )['t']!;
+
+    test('a tile nobody sized is written as before, byte for byte', () {
+      const text =
+          '{"recent":{"kind":"recent","grid":[1,1,1,2],"phone":{"at":3}},'
+          '"a":{"kind":"actions","grid":[0,0,2,1],"phone":{"at":0},'
+          '"actions":[{"id":"n","label":"","do":"newNote"}]}}';
+      expect(jsonEncode(_read(text).toJson()), text);
+      for (final t in HomeLayout.defaults.toJson().values) {
+        expect((t! as Map)['phone'], {'at': isA<int>()});
+      }
+    });
+
+    test('without one it is as wide as the page, as tall as its cell', () {
+      expect(tile('{"at": 0}').phoneSize, (columns: 2, rows: 2));
+      expect(tile('{"at": 0}', h: 4).phoneSize, (columns: 2, rows: 4));
+      expect(tile('{"at": 0}', kind: 'actions').phoneSize, (
+        columns: 2,
+        rows: null,
+      ), reason: 'as tall as its buttons');
+      expect(tile('{"at": 0}', kind: 'journalCalendar', h: 1).phoneSize, (
+        columns: 2,
+        rows: 1,
+      ), reason: 'the least is for a size chosen here');
+    });
+
+    test('a size is read, clamped, and written back', () {
+      final sized = tile('{"at": 0, "w": 1, "h": 3}');
+      expect(sized.phoneSize, (columns: 1, rows: 3));
+      expect(sized.cell, (x: 0, y: 0, w: 1, h: 2));
+      expect(sized.toJson()['phone'], {'at': 0, 'w': 1, 'h': 3});
+      expect(tile('{"at": 0, "w": 9, "h": -4}').phoneSize, (
+        columns: 2,
+        rows: 1,
+      ));
+      expect(tile('{"at": 0, "w": 0, "h": 40}').phoneSize, (
+        columns: 1,
+        rows: 4,
+      ));
+      final broken = tile('{"at": 0, "w": "wide", "h": [2]}');
+      expect(broken.phoneSize, (columns: 2, rows: 2));
+      expect(tile('"nonsense"').phoneSize, (columns: 2, rows: 2));
+    });
+
+    test('a calendar is never half a phone wide, nor one row tall', () {
+      expect(
+        tile('{"at": 0, "w": 1, "h": 1}', kind: 'journalCalendar').phoneSize,
+        (columns: 2, rows: 2),
+      );
+    });
+
+    test('what a later build writes there is written back', () {
+      final layout = _read(
+        '{"t": {"kind": "recent", "grid": [0, 0, 1, 2],'
+        ' "phone": {"at": 1, "tint": "red", "h": 3}}}',
+      );
+      final next = layout
+          .put(layout['t']!.sizedOnPhone((columns: 1, rows: 3)))
+          .hide('t')
+          .show('t');
+      expect(next['t']!.toJson()['phone'], {
+        'at': 2,
+        'w': 1,
+        'h': 3,
+        'tint': 'red',
+      });
+    });
+
+    test('sizing writes only what changed, and nothing once put back', () {
+      final start = tile('{"at": 0}');
+      final narrow = start.sizedOnPhone((columns: 1, rows: 2));
+      expect(narrow.toJson()['phone'], {'at': 0, 'w': 1});
+      expect(narrow.cell, start.cell);
+      final tall = narrow.sizedOnPhone((columns: 1, rows: 4));
+      expect(tall.toJson()['phone'], {'at': 0, 'w': 1, 'h': 4});
+      expect(tall.sizedOnPhone((columns: 2, rows: 2)).toJson(), start.toJson());
+      // Said in the file, and not touched here: it stays said.
+      final said = tile('{"at": 0, "w": 2, "h": 2}');
+      expect(said.sizedOnPhone((columns: 2, rows: 2)).toJson(), said.toJson());
+    });
+
+    test('a tile not sized in height follows the grid, a sized one not', () {
+      final narrow = tile('{"at": 0, "w": 1}');
+      const taller = (x: 0, y: 0, w: 1, h: 4);
+      expect(narrow.copyWith(cell: taller).phoneSize, (columns: 1, rows: 4));
+      final sized = tile('{"at": 0, "h": 1}');
+      expect(sized.copyWith(cell: taller).phoneSize, (columns: 2, rows: 1));
+    });
+
+    test('hiding, showing, reordering and settling keep a size', () {
+      final sized = HomeLayout.defaults.put(
+        HomeLayout.defaults['recent']!.sizedOnPhone((columns: 1, rows: 3)),
+      );
+      for (final next in [
+        sized.hide('recent').show('recent'),
+        sized.moved('recent', 0),
+        sized.settled(first: 'recent'),
+        sized.ordered(['pinned']),
+        sized.renamed('Work', 'Job', isDir: true),
+      ]) {
+        expect(next['recent']!.phoneSize, (columns: 1, rows: 3));
+      }
+      expect(sized, isNot(HomeLayout.defaults));
+      expect(sized.settled(), sized, reason: 'the grid has not moved');
+    });
+
+    test('an edit carries a size onto the Home the file holds (#691)', () {
+      final sized = HomeLayout.defaults.put(
+        HomeLayout.defaults['recent']!.sizedOnPhone((columns: 1, rows: 3)),
+      );
+      final kept = HomeLayout.defaults
+          .hide('pinned')
+          .withEdit(from: HomeLayout.defaults, to: sized);
+      expect(kept['recent']!.phoneSize, (columns: 1, rows: 3));
+      expect(kept['pinned']!.hidden, isTrue);
+    });
+
+    test('a size set here and a tile moved elsewhere merge, key by key', () {
+      const base =
+          '{"a": {"kind": "recent", "grid": [0, 0, 1, 2], "phone": {"at": 0}},'
+          ' "b": {"kind": "pinned", "grid": [1, 0, 1, 1], "phone": {"at": 1}}}';
+      final home = _read(base);
+      final here = home.put(home['a']!.sizedOnPhone((columns: 1, rows: 2)));
+      final there = home.put(
+        home['b']!.copyWith(cell: (x: 3, y: 0, w: 1, h: 1)),
+      );
+      final merged = _read(
+        mergeSettingsJson(
+          base: base,
+          local: jsonEncode(here.toJson()),
+          remote: jsonEncode(there.toJson()),
+          localNewer: false,
+        )!,
+      );
+      expect(merged['a']!.phoneSize, (columns: 1, rows: 2));
+      expect(merged['b']!.cell.x, 3);
+    });
+
+    test('a step that there is no room for is not one', () {
+      Set<HomeTileMove> can(HomeTile tile) => {
+        for (final move in HomeTileMove.values)
+          if (tile.canSizeOnPhone(move)) move,
+      };
+      expect(can(tile('{"at": 0}')), {
+        HomeTileMove.narrower,
+        HomeTileMove.taller,
+        HomeTileMove.shorter,
+      });
+      expect(can(tile('{"at": 0, "w": 1, "h": 1}')), {
+        HomeTileMove.wider,
+        HomeTileMove.taller,
+      });
+      expect(can(tile('{"at": 0, "h": 4}')), {
+        HomeTileMove.narrower,
+        HomeTileMove.shorter,
+      });
+      expect(can(tile('{"at": 0}', kind: 'journalCalendar')), {
+        HomeTileMove.taller,
+      });
+      expect(can(tile('{"at": 0}', kind: 'actions')), {
+        HomeTileMove.narrower,
+        HomeTileMove.taller,
+      });
+      expect(can(tile('{"at": 0, "h": 2}', kind: 'actions')), {
+        HomeTileMove.narrower,
+        HomeTileMove.taller,
+        HomeTileMove.shorter,
+      });
+    });
+  });
+
+  group('moved', () {
+    List<String> ids(HomeLayout layout) => [
+      for (final t in layout.column) t.id,
+    ];
+
+    test('puts a shown tile at a place of the column', () {
+      expect(ids(HomeLayout.defaults.moved('pinned', 0)).first, 'pinned');
+      expect(ids(HomeLayout.defaults.moved('actions', 99)).last, 'actions');
+      expect(ids(HomeLayout.defaults.moved('actions', 1)).take(2), [
+        'journalToday',
+        'actions',
+      ]);
+    });
+
+    test(
+      'leaves the hidden ones among the others, and written as they were',
+      () {
+        final layout = HomeLayout.defaults.hide('tasksDue');
+        final next = layout.moved('recent', 0);
+        expect(ids(next).first, 'recent');
+        expect(next['tasksDue']!.at, layout['tasksDue']!.at);
+        expect(identical(layout.moved('tasksDue', 0), layout), isTrue);
+      },
+    );
   });
 
   group('add', () {

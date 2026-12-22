@@ -51,7 +51,7 @@ and the **saved searches** bookmark in it and a **✕** that closes it and gives
 the left column back to the place it covered — to Notes once you opened a
 result from it, so that no page covers the note; `Esc` in the field does the same
 once the field is empty (with text in it, it clears the text first). Search
-has no item in the rail unless you turn it on in
+has no item in the rail unless you take it out of **Hidden** in
 [Settings → Navigation](settings.md#navigation): while its column shows, the
 rail marks the place it covers. The result you opened stays highlighted in the
 list, and `F4` / `Shift+F4` step to the next / previous one from wherever the

@@ -243,6 +243,20 @@ void main() {
     );
   });
 
+  testWidgets('the bar is right under the cover, before the title', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_app(fakeShelfItem(1, progress: 0.4)));
+    final cover = tester.getRect(find.byKey(const Key('book-cover')));
+    final bar = tester.getRect(find.byKey(const Key('shelf-tile-bar')));
+    expect(bar.top - cover.bottom, lessThanOrEqualTo(4));
+    expect(bar.width, cover.width);
+    expect(
+      tester.getTopLeft(find.text('Book 001').last).dy,
+      greaterThan(bar.bottom),
+    );
+  });
+
   testWidgets('is one button, labelled with all it says', (tester) async {
     final handle = tester.ensureSemantics();
     await tester.pumpWidget(

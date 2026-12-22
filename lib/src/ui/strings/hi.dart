@@ -901,6 +901,107 @@ final class HindiStrings extends Strings {
   String get epubReviewKeepWriting => 'लिखते रहें';
 
   @override
+  String get epubCoverMenu => 'कवर सेट करें…';
+
+  @override
+  String get epubCoverTitle => 'कवर सेट करें';
+
+  @override
+  String get epubCoverCurrent => 'मौजूदा कवर';
+
+  @override
+  String get epubCoverNew => 'नया कवर';
+
+  @override
+  String get epubCoverChoose => 'तस्वीर चुनें…';
+
+  @override
+  String get epubCoverPaste => 'तस्वीर चिपकाएँ';
+
+  @override
+  String get epubCoverLink => 'तस्वीर का पता';
+
+  @override
+  String get epubCoverClipboardEmpty => 'क्लिपबोर्ड पर कोई तस्वीर नहीं है।';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'यह ऐसी तस्वीर नहीं है जिसे Niman पढ़ सके।';
+
+  @override
+  String get epubCoverTooLarge => 'यह तस्वीर बहुत बड़ी है।';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'यह किताब संपादित की जा रही है या इसमें बिना सहेजे बदलाव हैं। उन्हें '
+      'सहेजें या छोड़ें, फिर दोबारा कोशिश करें।';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'इस बीच डिस्क पर किताब बदल गई और कुछ नहीं लिखा गया। फिर से कोशिश करें।';
+
+  @override
+  String get epubCoverSet => 'कवर सेट हो गया।';
+
+  @override
+  String get epubCoverSetTrash =>
+      'कवर सेट हो गया। किताब जैसी थी वैसी कचरे में है।';
+
+  @override
+  String get epubDetailsMenu => 'विवरण संपादित करें…';
+
+  @override
+  String get epubDetailsTitle => 'विवरण संपादित करें';
+
+  @override
+  String get epubDetailsTitleMissing => 'किताब का शीर्षक होना चाहिए।';
+
+  @override
+  String get epubDetailsAddAuthor => 'लेखक जोड़ें';
+
+  @override
+  String get epubDetailsSortedAs => 'क्रम के लिए नाम';
+
+  @override
+  String get epubDetailsNumber => 'संख्या';
+
+  @override
+  String get epubDetailsNumberWrong => 'कोई संख्या लिखें, जैसे 3 या 2.5।';
+
+  @override
+  String get epubDetailsYear => 'वर्ष';
+
+  @override
+  String get epubDetailsYearWrong => 'वर्ष अंकों में लिखें, जैसे 1923।';
+
+  @override
+  String get epubDetailsPublisher => 'प्रकाशक';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'भाषा का कोड लिखें, जैसे hi, en या pt-BR।';
+
+  @override
+  String get epubDetailsSubjects => 'विषय';
+
+  @override
+  String get epubDetailsAddSubject => 'विषय जोड़ें';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'इस विवरण में फ़ॉर्मेटिंग है, जो इसे बदलने पर हट जाएगी।';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'किताब में सहेजा गया। किताब जैसी थी वैसी कचरे में है।';
+
+  @override
+  String get shelfDescriptionMore => 'और दिखाएँ';
+
+  @override
+  String get shelfDescriptionLess => 'कम दिखाएँ';
+
+  @override
   String get epubReviewUnplacedNote =>
       'रखा नहीं गया: यह आपके ड्राफ़्ट में रहता है';
 
@@ -5012,6 +5113,43 @@ final class HindiStrings extends Strings {
   String get highlightPink => 'गुलाबी';
 
   @override
+  String get selectionListen => 'सुनें';
+
+  @override
+  String get highlightInYellow => 'पीले रंग से हाइलाइट करें';
+
+  @override
+  String get highlightInGreen => 'हरे रंग से हाइलाइट करें';
+
+  @override
+  String get highlightInBlue => 'नीले रंग से हाइलाइट करें';
+
+  @override
+  String get highlightInPink => 'गुलाबी रंग से हाइलाइट करें';
+
+  @override
+  String get otherApps => 'अन्य ऐप';
+
+  @override
+  String otherAppsCount(int count) => 'अनुवादक, सहायक, खोज: $count ऐप';
+
+  @override
+  String get otherAppsPinned => 'पिन किए गए';
+
+  @override
+  String get otherAppsAll => 'सभी';
+
+  @override
+  String get otherAppsPinHint =>
+      'पिन ऐप को पहली शीट पर, “अन्य ऐप” के ऊपर रखता है।';
+
+  @override
+  String otherAppsFailed(String app) => '$app यह टेक्स्ट नहीं ले सका';
+
+  @override
+  String get otherAppsBack => '“और” पर वापस';
+
+  @override
   String get highlightCopy => 'कॉपी करें';
 
   @override
@@ -5041,8 +5179,9 @@ final class HindiStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'नेविगेशन का क्रम और वह जो गंतव्य दिखाता है। छिपा हुआ गंतव्य कमांड '
-      'पैलेट में बना रहता है।';
+      'किसी जगह को जहाँ चाहें वहाँ खींचें; छिपी हुई जगह कमांड पैलेट में बनी '
+      'रहती है। कंप्यूटर पर बाईं ओर का कॉलम छिपी हुई जगहों को छोड़कर सभी को '
+      'इसी क्रम में दिखाता है।';
 
   @override
   String get navigationScopeLibrary => 'यह लाइब्रेरी';
@@ -5055,8 +5194,23 @@ final class HindiStrings extends Strings {
   @override
   String get navigationPhoneBar => 'फ़ोन बार';
   @override
-  String get navigationPhoneBarHint =>
-      'बार में चार तक जगहें रहती हैं, बाकी ‘और’ में हैं।';
+  String get navigationSectionBar => 'बार में';
+  @override
+  String get navigationSectionMore => '‘और’ में';
+  @override
+  String get navigationSectionHidden => 'छिपी हुई';
+  @override
+  String get navigationNothingHidden => 'कुछ भी छिपा नहीं है';
+  @override
+  String get navigationMoveToBar => 'बार में ले जाएँ';
+  @override
+  String get navigationMoveUnderMore => '‘और’ में ले जाएँ';
+  @override
+  String get navigationBarFull => 'बार में चार जगहें आती हैं: पहले एक हटाएँ';
+  @override
+  String get navigationLastInBar => 'एक जगह हमेशा बार में रहती है';
+  @override
+  String navigationNotInBar(String place) => '$place बार में नहीं रह सकता';
   @override
   String backToPlace(String place) => '$place पर वापस';
   @override
@@ -5489,8 +5643,8 @@ final class HindiStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'क्रम बदलने के लिए हैंडल खींचें। स्विच हर डिवाइस पर टाइल दिखाता या '
-      'छिपाता है।';
+      'टाइल को खिसकाने के लिए उसे दबाकर रखें, फिर खींचें। आकार बदलने के '
+      'लिए उसका कोना खींचें।';
 
   @override
   String get homeActionAdd => 'क्रिया जोड़ें';
@@ -6791,6 +6945,14 @@ final class HindiStrings extends Strings {
   String get shelfBookDetails => 'पुस्तक के बारे में';
   @override
   String get shelfVerdictFailed => 'पुस्तक का नोट लिखा नहीं जा सका';
+  @override
+  String get shelfSaveCopy => 'एक प्रति सहेजें…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      '$total में से $failed पुस्तकों के लिए विफल';
+  @override
+  String get shelfTrashOff =>
+      'ट्रैश बंद है: यहाँ हटाई गई पुस्तक वापस नहीं लाई जा सकेगी';
   @override
   String get shelfOpenPlace => 'स्थान खोलें';
   @override

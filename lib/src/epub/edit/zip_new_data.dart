@@ -29,6 +29,15 @@ final class ZipNewData {
     );
   }
 
+  /// [content] stored as it is: a new entry that is a picture, which a
+  /// deflate would not make smaller.
+  factory asIs(Uint8List content) => ZipNewData._(
+    stored: content,
+    method: 0,
+    crc: getCrc32(content),
+    uncompressedSize: content.length,
+  );
+
   /// The bytes of the data, as written.
   final Uint8List stored;
 

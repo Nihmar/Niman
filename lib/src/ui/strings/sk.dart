@@ -954,6 +954,108 @@ final class SlovakStrings extends Strings {
   String get epubReviewKeepWriting => 'Písať ďalej';
 
   @override
+  String get epubCoverMenu => 'Nastaviť obálku…';
+
+  @override
+  String get epubCoverTitle => 'Nastaviť obálku';
+
+  @override
+  String get epubCoverCurrent => 'Súčasná obálka';
+
+  @override
+  String get epubCoverNew => 'Nová obálka';
+
+  @override
+  String get epubCoverChoose => 'Vybrať obrázok…';
+
+  @override
+  String get epubCoverPaste => 'Vložiť obrázok';
+
+  @override
+  String get epubCoverLink => 'Adresa obrázka';
+
+  @override
+  String get epubCoverClipboardEmpty => 'V schránke nie je žiadny obrázok.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Toto nie je obrázok, ktorý Niman dokáže prečítať.';
+
+  @override
+  String get epubCoverTooLarge => 'Tento obrázok je príliš veľký.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'Táto kniha sa práve upravuje alebo má neuložené zmeny. Uložte ich '
+      'alebo zahoďte a potom to skúste znova.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'Kniha sa medzitým na disku zmenila a nič sa nezapísalo. Skúste to '
+      'znova.';
+
+  @override
+  String get epubCoverSet => 'Obálka nastavená.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Obálka nastavená. Kniha v pôvodnej podobe je v koši.';
+
+  @override
+  String get epubDetailsMenu => 'Upraviť podrobnosti…';
+
+  @override
+  String get epubDetailsTitle => 'Upraviť podrobnosti';
+
+  @override
+  String get epubDetailsTitleMissing => 'Kniha potrebuje názov.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Pridať autora';
+
+  @override
+  String get epubDetailsSortedAs => 'Zoradiť ako';
+
+  @override
+  String get epubDetailsNumber => 'Číslo';
+
+  @override
+  String get epubDetailsNumberWrong => 'Napíšte číslo, napríklad 3 alebo 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Rok';
+
+  @override
+  String get epubDetailsYearWrong => 'Napíšte rok číslicami, napríklad 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Vydavateľ';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Napíšte kód jazyka, napríklad sk, en alebo pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Témy';
+
+  @override
+  String get epubDetailsAddSubject => 'Pridať tému';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Tento popis má formátovanie, ktoré sa stratí, ak ho zmeníte.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Uložené do knihy. Kniha v pôvodnej podobe je v koši.';
+
+  @override
+  String get shelfDescriptionMore => 'Zobraziť viac';
+
+  @override
+  String get shelfDescriptionLess => 'Zobraziť menej';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Neumiestnené: zostáva vo vašom koncepte';
 
@@ -5119,6 +5221,44 @@ final class SlovakStrings extends Strings {
   String get highlightPink => 'Ružová';
 
   @override
+  String get selectionListen => 'Počúvať';
+
+  @override
+  String get highlightInYellow => 'Zvýrazniť nažlto';
+
+  @override
+  String get highlightInGreen => 'Zvýrazniť nazeleno';
+
+  @override
+  String get highlightInBlue => 'Zvýrazniť namodro';
+
+  @override
+  String get highlightInPink => 'Zvýrazniť naružovo';
+
+  @override
+  String get otherApps => 'Ďalšie aplikácie';
+
+  @override
+  String otherAppsCount(int count) =>
+      'Prekladače, asistenti, hľadanie · $count';
+
+  @override
+  String get otherAppsPinned => 'Pripnuté';
+
+  @override
+  String get otherAppsAll => 'Všetky';
+
+  @override
+  String get otherAppsPinHint =>
+      'Špendlík dá aplikáciu na prvý list, nad „Ďalšie aplikácie“.';
+
+  @override
+  String otherAppsFailed(String app) => 'Aplikácia $app text neprevzala';
+
+  @override
+  String get otherAppsBack => 'Späť na Viac';
+
+  @override
   String get highlightCopy => 'Kopírovať';
 
   @override
@@ -5148,8 +5288,9 @@ final class SlovakStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Poradie navigácie a ciele, ktoré zobrazuje. Skrytý cieľ zostáva v '
-      'palete príkazov.';
+      'Presuňte miesto tam, kde ho chcete mať; skryté zostáva v palete '
+      'príkazov. Na počítači stĺpec vľavo ukazuje všetky okrem skrytých, v '
+      'tomto poradí.';
 
   @override
   String get navigationScopeLibrary => 'Táto knižnica';
@@ -5162,8 +5303,24 @@ final class SlovakStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Lišta telefónu';
   @override
-  String get navigationPhoneBarHint =>
-      'V lište sú najviac štyri miesta, ostatné sú pod položkou „Viac“.';
+  String get navigationSectionBar => 'V lište';
+  @override
+  String get navigationSectionMore => 'Pod „Viac“';
+  @override
+  String get navigationSectionHidden => 'Skryté';
+  @override
+  String get navigationNothingHidden => 'Nič nie je skryté';
+  @override
+  String get navigationMoveToBar => 'Presunúť do lišty';
+  @override
+  String get navigationMoveUnderMore => 'Presunúť pod „Viac“';
+  @override
+  String get navigationBarFull =>
+      'Do lišty sa zmestia štyri miesta: najprv jedno vyberte';
+  @override
+  String get navigationLastInBar => 'Jedno miesto v lište vždy zostáva';
+  @override
+  String navigationNotInBar(String place) => '$place nemôže byť v lište';
   @override
   String backToPlace(String place) => 'späť na $place';
   @override
@@ -5599,8 +5756,8 @@ final class SlovakStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Potiahnutím úchytu zmeníte poradie. Prepínač zobrazí alebo skryje '
-      'dlaždicu na všetkých zariadeniach.';
+      'Podržte dlaždicu a potiahnutím ju presuňte. Potiahnutím za roh '
+      'zmeníte jej veľkosť.';
 
   @override
   String get homeActionAdd => 'Pridať akciu';
@@ -6931,6 +7088,14 @@ final class SlovakStrings extends Strings {
   String get shelfBookDetails => 'O knihe';
   @override
   String get shelfVerdictFailed => 'Poznámku knihy sa nepodarilo zapísať';
+  @override
+  String get shelfSaveCopy => 'Uložiť kópiu…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Nepodarilo sa pri $failed z $total kníh';
+  @override
+  String get shelfTrashOff =>
+      'Kôš je vypnutý: knihu odstránenú tu by sa nedalo vrátiť';
   @override
   String get shelfOpenPlace => 'Otvoriť miesto';
   @override

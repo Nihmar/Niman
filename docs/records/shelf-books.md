@@ -27,6 +27,16 @@ is #1524.
   every device, for tables no note is in. They are made on a file from before
   them behind the tree, as the Home's indexes are (`ensureDerived`), from the
   rows on hand. An upgrade of the index drops them with the rest.
+- **The year and the publisher came later**, on tables already filled. An index
+  from before them gets the columns where it is (`ensureShelfBooks`), and the
+  EPUBs and comics already read are set back to *waiting*, once, in the same
+  transaction: they are read again behind the Shelf and show what they had
+  meanwhile. PDFs are not, since they say neither. Still no bump, for the same
+  reason.
+- **The description is not here.** It is one or two kilobytes against a row of a
+  few hundred bytes, every page of the grid would carry it, and only the page of
+  one book shows it. `BookDescriptions` reads it off the file when that page
+  asks, once for a fingerprint.
 - Nothing here is of the library's own: delete the index and the files fill it
   again.
 
@@ -44,7 +54,9 @@ others. The place in a series is ordered as file names are, so `2` comes before
 
 ### The orders
 
-Title, author, series and date added, each over every kind or one. Each has an
+Title, author, series, year and date added, each over every kind or one. The
+year is kept negated beside itself (`year_key`), so that the latest come first
+and the books without one last while the index is read forwards. Each has an
 index that ends in the id, and a page starts where the one before ended (a
 cursor of the last row's values), so a page costs the page wherever it is.
 
@@ -79,8 +91,8 @@ the covers, and `want()`, which the Shelf calls when it is opened.
 
 | Kind | What is read |
 |---|---|
-| EPUB | The container and the package: title, creators with how they are filed and their role, series, language, ISBN or identifier. A translator or an illustrator is no author, unless there is no one else. A book under DRM says all this too |
-| Comic | `ComicInfo.xml`: `Title`, or `Series` and `Number`; `Writer`; `LanguageISO` |
+| EPUB | The container and the package: title, creators with how they are filed and their role, series, year, publisher, language, ISBN or identifier. The description when its page asks. A translator or an illustrator is no author, unless there is no one else. A book under DRM says all this too |
+| Comic | `ComicInfo.xml`: `Title`, or `Series` and `Number`; `Writer`; `Year`; `Publisher`; `LanguageISO`. `Summary` when its page asks, and of a CBZ only: a CBR or CB7 is unpacked to be read |
 | PDF | `Title` and `Author` of the information dictionary, when they are a person's: a file name, `Microsoft Word - …`, `Untitled` and an account's name are dropped, and the file's own name is shown. XMP is not read |
 
 The **fingerprint** is a SHA-256 over the size, the first 64 KiB and the last

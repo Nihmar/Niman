@@ -813,6 +813,101 @@ final class JapaneseStrings extends Strings {
   String get epubReviewKeepWriting => '書き続ける';
 
   @override
+  String get epubCoverMenu => '表紙を設定…';
+
+  @override
+  String get epubCoverTitle => '表紙を設定';
+
+  @override
+  String get epubCoverCurrent => '現在の表紙';
+
+  @override
+  String get epubCoverNew => '新しい表紙';
+
+  @override
+  String get epubCoverChoose => '画像を選択…';
+
+  @override
+  String get epubCoverPaste => '画像を貼り付け';
+
+  @override
+  String get epubCoverLink => '画像のアドレス';
+
+  @override
+  String get epubCoverClipboardEmpty => 'クリップボードに画像がありません。';
+
+  @override
+  String get epubCoverNotAPicture => 'Niman で読み込める画像ではありません。';
+
+  @override
+  String get epubCoverTooLarge => 'この画像は大きすぎます。';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'この本は編集中か、未保存の変更があります。保存または破棄してから、もう一度お試しください。';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'その間に本がディスク上で変更されたため、何も書き込まれませんでした。もう一度お試しください。';
+
+  @override
+  String get epubCoverSet => '表紙を設定しました。';
+
+  @override
+  String get epubCoverSetTrash => '表紙を設定しました。元の本はゴミ箱にあります。';
+
+  @override
+  String get epubDetailsMenu => '詳細を編集…';
+
+  @override
+  String get epubDetailsTitle => '詳細を編集';
+
+  @override
+  String get epubDetailsTitleMissing => '本にはタイトルが必要です。';
+
+  @override
+  String get epubDetailsAddAuthor => '著者を追加';
+
+  @override
+  String get epubDetailsSortedAs => '並べ替え用の名前';
+
+  @override
+  String get epubDetailsNumber => '巻数';
+
+  @override
+  String get epubDetailsNumberWrong => '3 や 2.5 のような数字を入力してください。';
+
+  @override
+  String get epubDetailsYear => '出版年';
+
+  @override
+  String get epubDetailsYearWrong => '1923 のように年を数字で入力してください。';
+
+  @override
+  String get epubDetailsPublisher => '出版社';
+
+  @override
+  String get epubDetailsLanguageWrong => 'ja、en、pt-BR のような言語コードを入力してください。';
+
+  @override
+  String get epubDetailsSubjects => '件名';
+
+  @override
+  String get epubDetailsAddSubject => '件名を追加';
+
+  @override
+  String get epubDetailsDescriptionNote => 'この説明には書式があり、変更すると失われます。';
+
+  @override
+  String get epubDetailsSavedTrash => '本に保存しました。元の本はゴミ箱にあります。';
+
+  @override
+  String get shelfDescriptionMore => 'もっと見る';
+
+  @override
+  String get shelfDescriptionLess => '折りたたむ';
+
+  @override
   String get epubReviewUnplacedNote => '未配置：下書きに残ります';
 
   @override
@@ -4633,6 +4728,42 @@ final class JapaneseStrings extends Strings {
   String get highlightPink => 'ピンク';
 
   @override
+  String get selectionListen => '聴く';
+
+  @override
+  String get highlightInYellow => '黄でハイライト';
+
+  @override
+  String get highlightInGreen => '緑でハイライト';
+
+  @override
+  String get highlightInBlue => '青でハイライト';
+
+  @override
+  String get highlightInPink => 'ピンクでハイライト';
+
+  @override
+  String get otherApps => 'ほかのアプリ';
+
+  @override
+  String otherAppsCount(int count) => '翻訳、アシスタント、検索: $count 個のアプリ';
+
+  @override
+  String get otherAppsPinned => 'ピン留め';
+
+  @override
+  String get otherAppsAll => 'すべて';
+
+  @override
+  String get otherAppsPinHint => 'ピン留めしたアプリは、最初のシートの「ほかのアプリ」の上に表示されます。';
+
+  @override
+  String otherAppsFailed(String app) => '$app にテキストを渡せませんでした';
+
+  @override
+  String get otherAppsBack => '「その他」に戻る';
+
+  @override
   String get highlightCopy => 'コピー';
 
   @override
@@ -4661,7 +4792,9 @@ final class JapaneseStrings extends Strings {
   String get settingsAreaNavigation => 'ナビゲーション';
 
   @override
-  String get navigationIntro => 'ナビゲーションの並び順と表示する項目。非表示にした項目もコマンドパレットから開けます。';
+  String get navigationIntro =>
+      '場所を好きなところへドラッグします。非表示にした場所もコマンドパレットから開けます。'
+      'パソコンでは、左の列に非表示以外のすべてがこの順で並びます。';
 
   @override
   String get navigationScopeLibrary => 'このライブラリ';
@@ -4674,7 +4807,23 @@ final class JapaneseStrings extends Strings {
   @override
   String get navigationPhoneBar => 'スマートフォンのバー';
   @override
-  String get navigationPhoneBarHint => 'バーに置けるのは4か所までで、残りは「その他」にあります。';
+  String get navigationSectionBar => 'バーの中';
+  @override
+  String get navigationSectionMore => '「その他」の中';
+  @override
+  String get navigationSectionHidden => '非表示';
+  @override
+  String get navigationNothingHidden => '非表示の場所はありません';
+  @override
+  String get navigationMoveToBar => 'バーへ移動';
+  @override
+  String get navigationMoveUnderMore => '「その他」へ移動';
+  @override
+  String get navigationBarFull => 'バーに置けるのは4か所までです。先に1つ外してください';
+  @override
+  String get navigationLastInBar => 'バーには必ず1か所残ります';
+  @override
+  String navigationNotInBar(String place) => '$placeはバーに置けません';
   @override
   String backToPlace(String place) => '$placeに戻る';
   @override
@@ -5078,8 +5227,7 @@ final class JapaneseStrings extends Strings {
   String get homeGridHint => 'タイルをドラッグして移動、角をドラッグしてサイズを変更します。';
 
   @override
-  String get homeColumnHint =>
-      'ハンドルをドラッグして並べ替えます。スイッチはすべてのデバイスでタイルを表示または非表示にします。';
+  String get homeColumnHint => 'タイルを長押ししてからドラッグすると移動できます。角をドラッグするとサイズを変更できます。';
 
   @override
   String get homeActionAdd => 'アクションを追加';
@@ -6302,6 +6450,13 @@ final class JapaneseStrings extends Strings {
   String get shelfBookDetails => '本の情報';
   @override
   String get shelfVerdictFailed => '本のノートに書き込めませんでした';
+  @override
+  String get shelfSaveCopy => 'コピーを保存…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      '$total 冊中 $failed 冊で失敗しました';
+  @override
+  String get shelfTrashOff => 'ごみ箱がオフです：ここで削除した本は元に戻せません';
   @override
   String get shelfOpenPlace => 'この箇所を開く';
   @override

@@ -2,6 +2,7 @@
 // phone's bar, reached by its key, and gone with the readers; a page in the
 // pane on a tablet, with its column lying over it; and in Settings, the way
 // to the first catalog that needs no Shelf.
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -27,6 +28,7 @@ import 'package:niman/src/ui/shelf/filters/shelf_search_field.dart';
 import 'package:niman/src/ui/shelf/settings_catalogs.dart';
 import 'package:niman/src/ui/shelf/shelf_library_page.dart';
 import 'package:niman/src/ui/shelf/shelf_shape.dart';
+import 'package:niman/src/ui/shelf/shelf_view.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/window_controller.dart';
 import 'package:path/path.dart' as p;
@@ -86,6 +88,79 @@ void main() {
     await controller.createNote(parentPath: '', name: 'alpha');
     await settle(tester);
   }
+
+  testWidgets('the Books delete through the shell, as the tree does', (
+    tester,
+  ) async {
+    await pumpTabletShell(
+      tester,
+      controller: controller,
+      filePicker: filePicker,
+    );
+    for (final name in ['a.epub', 'b.epub', 'c.epub']) {
+      await controller.seedFile(name);
+    }
+    await shelfKey(tester);
+    final host = tester.widget<ShelfView>(find.byType(ShelfView)).place.host!;
+    final context = tester.element(find.byType(ShelfView));
+    unawaited(host.delete!(context, ['a.epub']));
+    await settle(tester);
+    expect(await controller.ops!.trashItems(), hasLength(1));
+    unawaited(host.delete!(context, ['b.epub', 'c.epub']));
+    await settle(tester);
+    expect(await controller.ops!.trashItems(), hasLength(3));
+    expect(host.saveFile, isNotNull);
+    expect(host.pickFolder, isNotNull);
+  }, variant: tabletPlatform);
+
+  testWidgets('a delete the shell is too busy for says so', (tester) async {
+    await pumpTabletShell(
+      tester,
+      controller: controller,
+      filePicker: filePicker,
+    );
+    for (final name in ['a.epub', 'b.epub', 'c.epub', 'd.epub']) {
+      await controller.seedFile(name);
+    }
+    await shelfKey(tester);
+    final host = tester.widget<ShelfView>(find.byType(ShelfView)).place.host!;
+    final context = tester.element(find.byType(ShelfView));
+    unawaited(host.delete!(context, ['a.epub', 'b.epub']));
+    unawaited(host.delete!(context, ['c.epub', 'd.epub']));
+    await settle(tester);
+    expect(await controller.ops!.trashItems(), hasLength(2));
+    // The refusal comes first, the other delete being under way still.
+    expect(find.textContaining(AppStrings.shellActionFailed), findsOne);
+  }, variant: tabletPlatform);
+
+  testWidgets('Back ends the selection of the Books beside the notes, and '
+      'leaves the pane and the note', (tester) async {
+    await pumpTabletShell(
+      tester,
+      controller: controller,
+      filePicker: filePicker,
+      // Two panes, each wide enough for the header in the font of the tests.
+      size: const Size(1900, 900),
+    );
+    await controller.seedFile('a.epub');
+    await tester.tap(noteRow('alpha.md'));
+    await settle(tester);
+    await tester.longPress(find.byKey(const Key('rail-shelf')));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('rail-menu-beside')));
+    await settle(tester);
+    final selection =
+        tester.widget<ShelfView>(find.byType(ShelfView)).place.selection
+          ..start('a.epub');
+    await tester.pump();
+    expect(selection.selecting, isTrue);
+
+    expect(await tester.binding.handlePopRoute(), isTrue);
+    await settle(tester);
+    expect(selection.selecting, isFalse);
+    expect(find.byType(ShelfView).hitTestable(), findsOne);
+    expect(controller.workspace.activePath, 'alpha.md');
+  }, variant: tabletPlatform);
 
   group('a tablet in landscape', () {
     testWidgets('the Shelf is in the rail, and Ctrl+5 opens it', (

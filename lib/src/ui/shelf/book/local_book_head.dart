@@ -7,6 +7,7 @@ import 'package:niman/src/shelf/shelf_timer.dart';
 import 'package:niman/src/ui/shelf/book/local_book_actions.dart';
 import 'package:niman/src/ui/shelf/book/local_book_authors.dart';
 import 'package:niman/src/ui/shelf/book/local_book_controller.dart';
+import 'package:niman/src/ui/shelf/book/local_book_description.dart';
 import 'package:niman/src/ui/shelf/book/local_book_facts.dart';
 import 'package:niman/src/ui/shelf/book/local_book_rating.dart';
 import 'package:niman/src/ui/shelf/book/local_book_review_section.dart';
@@ -18,7 +19,7 @@ import 'package:niman/src/ui/unsaved_notes.dart';
 
 /// Everything of a library book's page above its highlights (#1524): the
 /// cover, the title, the author, the facts, whether it is read, the buttons,
-/// the stars and the review.
+/// the stars, the review and what the book says it is about.
 ///
 /// A wide page puts the cover at the start and all the rest beside it; a
 /// narrow one a small cover beside the title, then the stars across the
@@ -38,6 +39,8 @@ final class LocalBookHead extends StatelessWidget {
     required this.onOpenNote,
     this.covers,
     this.onAuthor,
+    this.onEditDetails,
+    this.onSetCover,
     this.timer = Timer.new,
     this.unsaved,
     this.bookPath,
@@ -77,6 +80,12 @@ final class LocalBookHead extends StatelessWidget {
 
   /// Opens the book at its start.
   final VoidCallback onReadAgain;
+
+  /// Asks what the book is to say of itself; null when it cannot be changed.
+  final VoidCallback? onEditDetails;
+
+  /// Asks for a cover for the book; null when it cannot be given one.
+  final VoidCallback? onSetCover;
 
   /// Opens the companion note.
   final ValueChanged<String> onOpenNote;
@@ -146,6 +155,8 @@ final class LocalBookHead extends StatelessWidget {
       onOpen: onOpen,
       onReadAgain: onReadAgain,
       onToggleRead: () => unawaited(c.markRead(read: !c.isRead)),
+      onEditDetails: onEditDetails,
+      onSetCover: onSetCover,
     );
     final rating = c.annotates
         ? LocalBookRating(
@@ -168,6 +179,10 @@ final class LocalBookHead extends StatelessWidget {
             bookPath: bookPath,
           )
         : null;
+    final about = switch (c.description) {
+      final text? => LocalBookDescription(text: text),
+      null => null,
+    };
     if (wide) {
       return Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -189,6 +204,7 @@ final class LocalBookHead extends StatelessWidget {
                 actions,
                 if (rating != null) ...[const SizedBox(height: 16), rating],
                 if (review != null) ...[const SizedBox(height: 16), review],
+                if (about != null) ...[const SizedBox(height: 16), about],
               ],
             ),
           ),
@@ -229,6 +245,7 @@ final class LocalBookHead extends StatelessWidget {
         const SizedBox(height: 8),
         actions,
         if (review != null) ...[const SizedBox(height: 20), review],
+        if (about != null) ...[const SizedBox(height: 20), about],
       ],
     );
   }

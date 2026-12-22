@@ -9,11 +9,15 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/reading/reading_progress.dart';
 import 'package:niman/src/shelf/book/library_local_books.dart';
+import 'package:niman/src/shelf/book/local_book_batch.dart';
 import 'package:niman/src/shelf/library_shelf.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/ui/library_verdicts.dart';
 import 'package:niman/src/ui/shelf/book/local_book_page.dart';
 import 'package:niman/src/ui/shelf/book/shelf_book_host.dart';
+import 'package:niman/src/ui/shelf/cover/set_cover_flow.dart';
+import 'package:niman/src/ui/shelf/details/edit_details_flow.dart';
+import 'package:niman/src/ui/shelf/rewrite/book_rewrite_flow.dart';
 import 'package:niman/src/ui/shelf/shelf_back.dart';
 import 'package:niman/src/ui/shelf/shelf_library_books.dart';
 import 'package:path/path.dart' as p;
@@ -56,6 +60,13 @@ final class ShelfBookPages {
 
   LibrarySession get _session => books.session;
 
+  /// What writes to many books of the library open now: the pages' own queue,
+  /// so that no two writes run over each other. Null while no library is open.
+  LocalBookBatch? get batch => switch (_session.librarySettings.shelf) {
+    final shelf? => _sourceOf(shelf),
+    null => null,
+  };
+
   /// The books of the library open now, and the Shelf they are of: one for
   /// each library, for its writes to run one after another.
   (LibraryShelf, LibraryLocalBooks)? _source;
@@ -72,11 +83,13 @@ final class ShelfBookPages {
       beforeWrite: unsaved == null
           ? null
           : (note) => unsaved.saveUnder(p.join(shelf.root, note)),
-      onWritten: (note) {
+      onWritten: (notes) {
         session.notify();
-        // Its editors look at it again, whichever pane they are in.
-        if (note != null) {
-          unsaved?.notifyDiskChanged({p.join(shelf.root, note)});
+        // Their editors look at them again, whichever pane they are in.
+        if (notes.isNotEmpty) {
+          unsaved?.notifyDiskChanged({
+            for (final note in notes) p.join(shelf.root, note),
+          });
         }
       },
     );
@@ -115,6 +128,21 @@ final class ShelfBookPages {
         openPlace(book.path, place.toFragment());
       },
       onAuthor: onAuthor,
+      onEditDetails: canRewriteBook(book)
+          ? (context, book) => unawaited(
+              showEditDetailsFlow(context, session: _session, book: book),
+            )
+          : null,
+      onSetCover: canRewriteBook(book)
+          ? (context, book) => unawaited(
+              showSetCoverFlow(
+                context,
+                session: _session,
+                book: book,
+                covers: books.cover,
+              ),
+            )
+          : null,
       onClose: onClose,
       pushed: pushed,
       back: back,

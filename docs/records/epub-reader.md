@@ -638,6 +638,54 @@ actions' place with no progress), `test/widget/epub_controls_test.dart`,
 `test/widget/read_text_tap_test.dart`, `test/widget/epub_pane_test.dart`,
 `test/widget/epub_status_line_test.dart`.
 
+## A selection's bar, under a thumb
+
+Until 2026-12-22 a selection on a phone had Flutter's toolbar,
+`AdaptiveTextSelectionToolbar.buttonItems`. On Android that is the system's:
+as many words as fit in a row, then a ⋮ whose list is as tall as the screen,
+and in it every `ACTION_PROCESS_TEXT` activity installed, by whatever label it
+declares (some a class's name), before Niman's own actions. Of three
+directions drawn ([the design](../design/selection-bar/README.md)) the one
+taken is a compact bar beside the words, with a *More* sheet behind it.
+
+- **What an action is, not what it is called.** `ReadSelectionAction` carries
+  a `SelectionCommandKind`, and the kind has its icon and its
+  `SelectionPlace`: the bar's colours, its first row, its second, the sheet,
+  the sheet's end. A surface lists what it can do; nothing looks at a label.
+  Highlighting is a `ReadHighlightAction`, which also takes a colour and tells
+  the one last chosen (`AnnotationMarkSource.colour`): a colour tapped becomes
+  the last, for a pointer's *Highlight* and a highlight's menu as well.
+- **One bar for every surface** (`lib/src/ui/selection_bar/`). `SelectionBar`
+  draws a `SelectionOffer`; `readSelectionBar` makes one from a
+  `SelectableRegion` (a book, a scan's text), `pdfSelectionBar` from pdfrx's
+  delegate. `pointerDense` decides: a pointer keeps `SelectionButtonsMenu`.
+- **Placed by its measured size** (`SelectionBarPlacement`). Flutter's toolbar
+  assumes its height and can land on the words. The bar is laid out first, then
+  set above the words if it fits whole, else below the handles, else at the
+  edge of the roomier side. It wraps by measuring its names (`labelsFit`)
+  rather than by a list of languages: a row becomes two before a word is cut.
+- **The book's colours.** The menu is drawn in the root overlay, and Flutter
+  carries over only the themes above it: the bar is wrapped in the ones of the
+  region, so it follows the book's look.
+- **The selection outlives the sheet.** The sheet opens without taking the
+  focus (`requestFocus: false`), since a `SelectableRegion` that loses it drops
+  what is selected; and the selection is held as *More* is tapped, so a command
+  chosen in the sheet runs on it whatever happens under it. The bar hides while
+  the sheet is up and is back if nothing was chosen.
+- **Other apps are asked for by Niman** (`ProcessTextBridge.kt`, channel
+  `niman/process_text`): the framework's own list gives a label and nothing
+  else. The name is the activity's label, or the app's where the label is
+  missing or is a class's name (`ProcessTextLabel`); two that would read the
+  same get the app's name beside them (`toldApart`). Asked off the main thread
+  as the first bar shows, and again once Niman has been left and come back to.
+  Pins are the device's, not the library's: `text-apps.json` in the support
+  folder, a list of `package/activity`; one uninstalled stays in it and is not
+  shown, so an app put back is pinned again.
+- **iOS** has no apps of the kind. Flutter offers *Look Up* and *Search Web*
+  over a page through `SystemChannels.platform`, which the sheet uses; its
+  `Share.invoke` places an iPad's popover by a text field, which a book has
+  none of, so sharing is a channel of ours (`TextShareIOS.swift`).
+
 ## Editing a book's text (#1532–#1536)
 
 The text of a book of a library is edited in the reader, a chapter at a
@@ -812,6 +860,135 @@ Tests: `epub_chapter_*_test.dart` (with random edits of generated chapters),
 library), `test/widget/epub_edit_pane_test.dart`,
 `test/widget/epub_review_test.dart`, `test/widget/chapter_guard_paths_test.dart`;
 the speeds in `test/perf/epub_*_perf_test.dart`.
+
+## Setting a book's cover
+
+`lib/src/epub/cover/` and `lib/src/ui/shelf/cover/`. **Set cover…** on a
+library book's page writes a picture into the `.epub`, over the zip and the
+save of the text editing (`rewriteEpub` in `lib/src/epub/rewrite/`, which the
+[details](#editing-a-books-details) go through too): `planEpubCover` says which files of the zip change,
+`patchZip` writes them (it adds and takes out entries now, besides replacing
+them), the copy is read back against the original, and
+`NoteOperations.replaceFileWith` puts it in the book's place, the old one to
+the trash.
+
+**The package.** The cover is an item of the manifest: EPUB 3 marks it
+`cover-image`, EPUB 2 names it in `<meta name="cover">`. An EPUB 3 book gets
+both, since many readers still look for the second alone. The edits are splices
+of the document's own text, prefixes and encoding kept.
+
+- **The old picture** gives its place to the new one when it is of the same
+  type: same path, same item, only other bytes. Of another type, the new file
+  is `cover.<ext>` beside it, the item keeps its id and the old file goes.
+- **Used elsewhere, it stays**, and the new one is another item. "Used" is
+  asked of every text file of the book by the picture's name, escaped or not,
+  and a file too large to look at counts as a use: a picture kept for nothing
+  costs its bytes, one taken away is a hole in a page.
+- **Names** are looked for free among the entries of the zip, whatever their
+  case, and among the ids of the package.
+
+**The cover page** is the one the guide or the landmarks call the cover, else
+the first of the spine when it shows the declared cover, else, where none is
+declared, a first page that is one picture and no words. Its picture is pointed
+at the new one; the `viewBox` of an SVG round it and a height in pixels take
+the new shape, or the picture would be stretched. A book without one is *given*
+none: it would be a page the author did not write, one more chapter for the
+reading positions, and every reader shows the cover from the package. A cover
+page that is not well-formed is left as it is.
+
+**The picture** (`prepareEpubCover`) is told by its bytes, whatever its name or
+the server say, and always decoded once: what does not decode is refused. JPEG,
+PNG and GIF, the types both versions of the format have to be read in, stay as
+they are within 1600 by 2560 and 4 MiB. The rest is encoded as a JPEG at
+quality 90 in those bounds: a WebP (no core type of EPUB 2, and of EPUB 3 only
+since 3.3), what else the system's decoder reads, and a JPEG whose EXIF turns
+it, since not every reader honours that.
+
+**Refused**: what the text editing refuses (DRM, a signature, a zip that is not
+plain), a file that is read-only, and a book with a draft or an editing session
+in any window, whose changes are held against the book's bytes.
+
+**What follows.** The write is the library's own, so the index hears of it as
+of any file. The Shelf's covers are kept under the file's fingerprint, which
+the size and the last 64 KiB of the zip are part of: the new book has another,
+and its cover is asked for again. Positions, highlights and bookmarks are kept
+by path, chapter and line, and none of them moves.
+
+**The dialog** takes its sources as a list of `CoverPictureSource`: another one
+is another entry in it. There is no undo of its own: like the text editing, it
+relies on the trash. Dropping a picture on it is not there: the window's drops
+go to the note on screen, and the dialog would need a target of its own.
+
+Tests: `epub_cover_plan_test.dart` (the package and the pages),
+`epub_cover_set_test.dart` (the picture, and a real library),
+`zip_patch_test.dart`, `test/widget/set_cover_flow_test.dart`, and
+`shelf_book_pages_test.dart` for the grid after it.
+
+## Editing a book's details
+
+`lib/src/epub/details/` and `lib/src/ui/shelf/details/`. **Edit details…**
+changes title, authors, series, year, publisher, language, description and
+subjects in the package document, and no other file of the zip. It is
+`rewriteEpub` with another plan: the refusals, the check of the copy, the trash
+and the message at the end are the cover's.
+
+**Only the fields changed are written**, as splices of the document's own text
+(`MarkupEdits`): prefixes, quotes, comments, order and encoding stay. The plan
+is read back before the zip is written, and the package once more from the
+written copy: a book that would not say what was asked is not put in place.
+When nothing changed nothing is written.
+
+| Field | EPUB 3 | EPUB 2 |
+|---|---|---|
+| Title | The `dc:title` refined as `main`, else the first with no type | The first |
+| Authors | `dc:creator`, with `role` and `file-as` in metas that refine it | `opf:role`, `opf:file-as` |
+| Series | `belongs-to-collection` of type `series` and its `group-position` | `calibre:series`, `calibre:series_index` |
+| Year | `dc:date` | `dc:date`, of the event `publication` where dates have events |
+
+- **Calibre's metas in an EPUB 3** are kept in step when they are there, and not
+  added when they are not. An EPUB 3 whose series is only in them gets the
+  collection too.
+- **Authors** are the creators with no role, or none that is clearly another
+  part, as an illustrator's or a translator's is (`EpubCreator.isAuthor`). An
+  author put in gets the role `aut`. The others are not
+  in the form, and keep their place, their attributes and what refines them:
+  the authors move among the places authors had. Taking one out, or a series,
+  takes what refines it.
+- **What is not the main one stays**: a subtitle, a second language, the date
+  a file was made. A book whose only dates are those has no year.
+- **A title changed** drops how the old one was filed (`file-as`,
+  `calibre:title_sort`), which was the old one's.
+- **The last language** cleared becomes `und`: the format asks for one.
+- **`dcterms:modified`** is set in an EPUB 3, which requires it, and not in an
+  EPUB 2, which has none.
+- **The identifier is never touched**, nor offered: the obfuscated fonts are
+  deciphered by it.
+- **A description** with markup is shown as text and written only when the text
+  changed. Text that would read as markup is written as paragraphs of it.
+
+**The form** knows what the book said when it was read. A save finds a book that
+says something else in a field that was changed: nothing is written, the form
+takes what the book says now in the fields not typed in, and the next save is
+over that.
+
+**The suggestions** are the index's (`ShelfBookQueries.authors`, `series`,
+`publishers`). An author comes with how they are filed where the name alone
+would file them otherwise. `RawAutocomplete` takes its first offer on *Enter*;
+`SuggestField` takes one only once the arrows went to it, since on a phone
+*next* is how the form is gone through.
+
+**What follows.** The library's index and the covers hear of it as of the
+cover. A reader with the book open reads it again where it was
+(`EpubEditHost.changedOnDisk`). A book opened from outside any library is known
+by its identifier and its **title**
+(`outside_book_key.dart`): with another title it is another book there, with no
+place kept. The key was not changed for this, or every book known by it would
+lose its place.
+
+Tests: `epub_details_write_test.dart` (the package),
+`epub_details_save_test.dart` (a real library),
+`test/widget/edit_details_flow_test.dart` (the form),
+`shelf_book_pages_test.dart` for the page and the grid after it.
 
 ## Later, maybe
 

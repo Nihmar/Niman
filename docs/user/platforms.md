@@ -617,15 +617,18 @@ are on all five. What differs is the shape the window gives it
 ## The phone's bar
 
 A phone has one screen at a time and a bar along its foot with **four
-places and More**: by default Home, Notes, Todo and the Journal. The four
-are the library's to choose — [Settings → Navigation → Phone
-bar](settings.md#navigation) puts each place in the bar or out of it, four at
-most, in the order of the list above it — and More is always the last.
+places and More**: by default Home, Notes, Todo and the Journal. Which
+ones, and in which order, is the library's to choose, four at most: the
+section **In the bar** of [Settings → Navigation](settings.md#navigation). More
+is always the last.
 
 - **More** is a sheet, the shape of the **New** sheet: a bottom sheet over the
-  place on screen. Its tiles hold the places the bar does not hold — Books
-  and Study by default, with how many cards are due under Study once the
-  decks have been read — and **Settings**; under the library's name are its
+  place on screen. Its tiles are the section **Under More** of
+  [Settings → Navigation](settings.md#navigation), in its order — Books, Study
+  and **Settings** by default, with how many cards are due under Study once the
+  decks have been read; Search and the quick note too when they are put there.
+  A place in neither the bar nor More is **Hidden** there. Under the library's
+  name are the library's own
   rows: **Sync**, its state at the right (a conflict in the warning colour;
   it opens the sync panel), **Switch library**, **Import and convert** and the
   **Trash**. A dot on More says the sync needs a look, as the corner of the
@@ -637,7 +640,8 @@ most, in the order of the list above it — and More is always the last.
   stays under them —
   with More marked for what lives in More, and the place they came from marked
   for Search, which the magnifier on every place's bar opens. Back from a page
-  opened under More brings the sheet back over the place More was opened over.
+  opened under More brings the sheet back over the place More was opened over,
+  and so does Back from the quick note opened there.
 - **An open note keeps the bar.** It is the same bar the places have, marked
   on the place the note came from, and the line under the note's name says
   where Back goes (*back to Notes*; Notes shows the folder instead). Its own
@@ -670,15 +674,17 @@ most, in the order of the list above it — and More is always the last.
   place's own thing at once: a note in Notes and Home, a task in Todo, an event
   in the Journal. A note, a folder and the kinds go in the library root, as the
   Notes view's **New** does.
-- The **quick note** is not in the bar unless it is put there; it opens as a
-  page from **New** ([the quick note](organization.md#folders-quick-note-list-notes-voice-notes)),
+- The **quick note** is in neither the bar nor More unless it is put there; it
+  opens as a page from **New** ([the quick note](organization.md#folders-quick-note-list-notes-voice-notes)),
   the launcher shortcut, the widget and the command, and Back leaves it.
 
 ## Home
 
 On Linux, Windows and an Android tablet the [Home](home.md) is a grid
-of tiles; on a phone it is a column of the same tiles. One Home, one file:
-only the shape changes. The grid asks for 640 px of room, and that is all
+of tiles; on a phone, Android or iOS, it is a column of the same tiles, at
+sizes of its own. One Home, one file: only the shape changes. Both are
+edited in place, by dragging or by menu; a finger presses a tile a moment
+before it drags it, a mouse does not. The grid asks for 640 px of room, and that is all
 it asks: a phone turned to landscape is a phone still, with the phone's
 bottom bar and one screen at a time, but its Home has the room and so is
 the grid.
@@ -686,8 +692,8 @@ the grid.
 ## Density
 
 On Linux and Windows the note tree and its right-click menu are drawn
-for a mouse: shorter rows, a narrower slot for the folder chevron and
-the note icon, and a tighter menu. Every other menu is drawn the same
+for a mouse: shorter rows, narrower slots for the folder chevron and
+the row's icon, and a tighter menu. Every other menu is drawn the same
 way — the ☰ menu, the note's ⋮ menu, the tabs' right-click menu, the
 editor's and the reader's context menus, the pop-ups that stand in for a
 sheet: 32 px rows, small icons and the label in body text. A phone or a
@@ -817,8 +823,8 @@ place. The width and the divider are one for all of them.
 
 Notes, Search, Study and the tag tree swap what the left column shows and
 leave the open notes, the panes and the right panel where they are. Search
-and the quick note have no item in the rail until they are turned on in
-[Settings → Navigation](settings.md#navigation): `Ctrl+Shift+F` (or the
+and the quick note have no item in the rail until they are taken out of
+**Hidden** in [Settings → Navigation](settings.md#navigation): `Ctrl+Shift+F` (or the
 overlay's last row) shows the search column with its own header, **Search**,
 and a ✕ that closes it and gives the column back to the place it replaced —
 the rail marks that place meanwhile, and Back closes it too — and **New**
@@ -836,7 +842,7 @@ screen, with its column and the note's right panel
 **A place beside the notes.** A right click on a place of the rail — a long
 press on a touch screen — opens its menu: **Open**, with the key that goes to
 it; **Open beside**, for Home, Todo, the Journal and Books; and **Hide from
-the rail**, which does what the switch in
+the rail**, which does what *Hide* in
 [Settings → Navigation](settings.md#navigation) does (Settings itself and the
 trash have no menu). *Open beside* puts the place's page in the **second
 pane** — the window splits to the right when it is not split — with its chip
@@ -993,6 +999,24 @@ held past its edge, and moving or copying a selection by dragging it
 Windows, macOS and an iPad with a mouse or a trackpad. A finger on a phone
 or a tablet keeps the selection handles and a long press, and its drag
 scrolls the note: a decision, not an omission.
+
+## The bar over a selection
+
+A passage selected with a thumb in a book, a PDF or a scan's text has the same
+[bar](organization.md#the-bar-over-a-selection) on Android and iOS, phone and
+tablet, and the same **More** sheet. The end of the sheet is the platform's:
+
+- **Android** has **Other apps**, every installed app that offers to take a
+  text, by its icon and its name, with a pin for the ones to keep at hand.
+  Niman asks the system for them and hands the passage to the one tapped.
+- **iOS** has no such apps for one app to list: the sheet ends with the
+  system's **Look Up** and **Search Web**, and *Share* reaches the extensions
+  of the apps installed. The system's *Translate* is not there: Apple offers
+  it to a native view only. A decision, not an omission. Not tried on a device
+  yet.
+
+With a pointer — Linux, Windows, macOS — a selection has the compact menu of
+the right click.
 
 ## Moving the caret by touch
 
@@ -1285,3 +1309,26 @@ A library can have its exports' save dialog open in its own folder
 - On **macOS and iOS** the system chooses: the picker Niman opens there is
   not told where to start. This is a decision for now, not an omission,
   and it may change later.
+
+## Saving a copy of a book
+
+**Save a copy…** in [Books](shelf.md#a-books-menu) is on every platform, through
+the dialogs an export uses:
+
+- **One book** goes through the system's save dialog, with its name proposed:
+  the desktops' own, Android's document picker, the iPhone's and iPad's Files.
+  Every one of these takes the book's bytes and not a file, so the whole book is
+  in memory while the dialog is up. A book over **512 MB** on Linux, Windows and
+  macOS, or over **64 MB** on Android and iOS, where the bytes are copied to the
+  system's side as well, asks for a **folder** instead and is copied there a
+  piece at a time, under its own name.
+- **Several books** ask for a folder on every platform. A name already taken
+  there gets a number.
+- On **Android** the folder is written as a path, with the access to all files
+  the library itself needs: a folder of a cloud provider, which has no path,
+  cannot take them. One book saved through the document picker can go there.
+- On a **Mac**, an **iPhone** and an **iPad** this has not been tried on a
+  device.
+
+Selecting with `Ctrl/⌘+click` and `Shift+click` needs a keyboard; a phone or a
+tablet starts from **Select** in the menu.

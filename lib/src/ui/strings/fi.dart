@@ -927,6 +927,109 @@ final class FinnishStrings extends Strings {
   String get epubReviewKeepWriting => 'Jatka kirjoittamista';
 
   @override
+  String get epubCoverMenu => 'Aseta kansi…';
+
+  @override
+  String get epubCoverTitle => 'Aseta kansi';
+
+  @override
+  String get epubCoverCurrent => 'Nykyinen kansi';
+
+  @override
+  String get epubCoverNew => 'Uusi kansi';
+
+  @override
+  String get epubCoverChoose => 'Valitse kuva…';
+
+  @override
+  String get epubCoverPaste => 'Liitä kuva';
+
+  @override
+  String get epubCoverLink => 'Kuvan osoite';
+
+  @override
+  String get epubCoverClipboardEmpty => 'Leikepöydällä ei ole kuvaa.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Tämä ei ole kuva, jonka Niman osaa lukea.';
+
+  @override
+  String get epubCoverTooLarge => 'Tämä kuva on liian suuri.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'Tätä kirjaa muokataan tai siinä on tallentamattomia muutoksia. '
+      'Tallenna tai hylkää ne ja yritä sitten uudelleen.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'Kirja muuttui levyllä sillä välin, eikä mitään kirjoitettu. Yritä '
+      'uudelleen.';
+
+  @override
+  String get epubCoverSet => 'Kansi asetettu.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Kansi asetettu. Kirja entisessä muodossaan on roskakorissa.';
+
+  @override
+  String get epubDetailsMenu => 'Muokkaa tietoja…';
+
+  @override
+  String get epubDetailsTitle => 'Muokkaa tietoja';
+
+  @override
+  String get epubDetailsTitleMissing => 'Kirja tarvitsee nimen.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Lisää tekijä';
+
+  @override
+  String get epubDetailsSortedAs => 'Lajitellaan nimellä';
+
+  @override
+  String get epubDetailsNumber => 'Numero';
+
+  @override
+  String get epubDetailsNumberWrong => 'Kirjoita luku, esimerkiksi 3 tai 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Vuosi';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Kirjoita vuosi numeroin, esimerkiksi 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Kustantaja';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Kirjoita kielikoodi, esimerkiksi fi, en tai pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Aiheet';
+
+  @override
+  String get epubDetailsAddSubject => 'Lisää aihe';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Kuvauksessa on muotoiluja, jotka häviävät, jos muutat sitä.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Tallennettu kirjaan. Kirja entisessä muodossaan on roskakorissa.';
+
+  @override
+  String get shelfDescriptionMore => 'Näytä enemmän';
+
+  @override
+  String get shelfDescriptionLess => 'Näytä vähemmän';
+
+  @override
   String get epubReviewUnplacedNote => 'Ei sijoitettu: jää luonnokseesi';
 
   @override
@@ -5114,6 +5217,46 @@ final class FinnishStrings extends Strings {
   String get highlightPink => 'Vaaleanpunainen';
 
   @override
+  String get selectionListen => 'Kuuntele';
+
+  @override
+  String get highlightInYellow => 'Korosta keltaisella';
+
+  @override
+  String get highlightInGreen => 'Korosta vihreällä';
+
+  @override
+  String get highlightInBlue => 'Korosta sinisellä';
+
+  @override
+  String get highlightInPink => 'Korosta vaaleanpunaisella';
+
+  @override
+  String get otherApps => 'Muut sovellukset';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Kääntäjät, avustajat, haku: 1 sovellus'
+      : 'Kääntäjät, avustajat, haku: $count sovellusta';
+
+  @override
+  String get otherAppsPinned => 'Kiinnitetyt';
+
+  @override
+  String get otherAppsAll => 'Kaikki';
+
+  @override
+  String get otherAppsPinHint =>
+      'Nasta tuo sovelluksen ensimmäiselle arkille, kohdan ”Muut sovellukset” '
+      'yläpuolelle.';
+
+  @override
+  String otherAppsFailed(String app) => '$app ei voinut vastaanottaa tekstiä';
+
+  @override
+  String get otherAppsBack => 'Takaisin: Lisää';
+
+  @override
   String get highlightCopy => 'Kopioi';
 
   @override
@@ -5143,8 +5286,9 @@ final class FinnishStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Navigoinnin järjestys ja sen näyttämät kohteet. Piilotettu kohde '
-      'löytyy yhä komentopaletista.';
+      'Vedä paikka sinne, minne haluat sen; piilotettu löytyy yhä '
+      'komentopaletista. Tietokoneella vasen sarake näyttää kaikki paitsi '
+      'piilotetut tässä järjestyksessä.';
 
   @override
   String get navigationScopeLibrary => 'Tämä kirjasto';
@@ -5157,8 +5301,24 @@ final class FinnishStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Puhelimen palkki';
   @override
-  String get navigationPhoneBarHint =>
-      'Palkissa on enintään neljä paikkaa, loput ovat kohdassa Lisää.';
+  String get navigationSectionBar => 'Palkissa';
+  @override
+  String get navigationSectionMore => 'Kohdassa Lisää';
+  @override
+  String get navigationSectionHidden => 'Piilotetut';
+  @override
+  String get navigationNothingHidden => 'Mitään ei ole piilotettu';
+  @override
+  String get navigationMoveToBar => 'Siirrä palkkiin';
+  @override
+  String get navigationMoveUnderMore => 'Siirrä kohtaan Lisää';
+  @override
+  String get navigationBarFull =>
+      'Palkkiin mahtuu neljä paikkaa: ota ensin yksi pois';
+  @override
+  String get navigationLastInBar => 'Yksi paikka jää aina palkkiin';
+  @override
+  String navigationNotInBar(String place) => '$place ei voi olla palkissa';
   @override
   String backToPlace(String place) => 'takaisin: $place';
   @override
@@ -5597,8 +5757,8 @@ final class FinnishStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Järjestä vetämällä kahvasta. Kytkin näyttää tai piilottaa ruudun '
-      'kaikilla laitteilla.';
+      'Siirrä ruutua pitämällä sitä painettuna ja vetämällä. Muuta kokoa '
+      'vetämällä kulmasta.';
 
   @override
   String get homeActionAdd => 'Lisää toiminto';
@@ -6919,6 +7079,14 @@ final class FinnishStrings extends Strings {
   String get shelfBookDetails => 'Tietoja kirjasta';
   @override
   String get shelfVerdictFailed => 'Kirjan muistiinpanoa ei voitu kirjoittaa';
+  @override
+  String get shelfSaveCopy => 'Tallenna kopio…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Epäonnistui: $failed/$total kirjaa';
+  @override
+  String get shelfTrashOff =>
+      'Korisi on pois päältä: täältä poistettua kirjaa ei voisi palauttaa';
   @override
   String get shelfOpenPlace => 'Avaa kohta';
   @override

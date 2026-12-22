@@ -963,6 +963,113 @@ final class FrenchStrings extends Strings {
   String get epubReviewKeepWriting => 'Continuer à écrire';
 
   @override
+  String get epubCoverMenu => 'Définir la couverture…';
+
+  @override
+  String get epubCoverTitle => 'Définir la couverture';
+
+  @override
+  String get epubCoverCurrent => 'Couverture actuelle';
+
+  @override
+  String get epubCoverNew => 'Nouvelle couverture';
+
+  @override
+  String get epubCoverChoose => 'Choisir une image…';
+
+  @override
+  String get epubCoverPaste => 'Coller une image';
+
+  @override
+  String get epubCoverLink => 'Adresse d’une image';
+
+  @override
+  String get epubCoverClipboardEmpty =>
+      'Il n’y a pas d’image dans le presse-papiers.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Ce n’est pas une image que Niman peut lire.';
+
+  @override
+  String get epubCoverTooLarge => 'Cette image est trop grande.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'Ce livre est en cours de modification ou a des modifications non '
+      'enregistrées. Enregistrez-les ou abandonnez-les, puis réessayez.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'Entre-temps, le livre a changé sur le disque et rien n’a été écrit. '
+      'Réessayez.';
+
+  @override
+  String get epubCoverSet => 'Couverture définie.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Couverture définie. Le livre tel qu’il était est dans la corbeille.';
+
+  @override
+  String get epubDetailsMenu => 'Modifier les détails…';
+
+  @override
+  String get epubDetailsTitle => 'Modifier les détails';
+
+  @override
+  String get epubDetailsTitleMissing => 'Un livre a besoin d’un titre.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Ajouter un auteur';
+
+  @override
+  String get epubDetailsSortedAs => 'Classé sous';
+
+  @override
+  String get epubDetailsNumber => 'Numéro';
+
+  @override
+  String get epubDetailsNumberWrong =>
+      'Écrivez un nombre, par exemple 3 ou 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Année';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Écrivez l’année en chiffres, par exemple 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Éditeur';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Écrivez un code de langue, par exemple fr, en ou pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Sujets';
+
+  @override
+  String get epubDetailsAddSubject => 'Ajouter un sujet';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Cette description est mise en forme ; la modifier efface cette mise '
+      'en forme.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Enregistré dans le livre. Le livre tel qu’il était est dans la '
+      'corbeille.';
+
+  @override
+  String get shelfDescriptionMore => 'Afficher plus';
+
+  @override
+  String get shelfDescriptionLess => 'Afficher moins';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Non placé : il reste dans votre brouillon';
 
@@ -5247,6 +5354,46 @@ final class FrenchStrings extends Strings {
   String get highlightPink => 'Rose';
 
   @override
+  String get selectionListen => 'Écouter';
+
+  @override
+  String get highlightInYellow => 'Surligner en jaune';
+
+  @override
+  String get highlightInGreen => 'Surligner en vert';
+
+  @override
+  String get highlightInBlue => 'Surligner en bleu';
+
+  @override
+  String get highlightInPink => 'Surligner en rose';
+
+  @override
+  String get otherApps => 'Autres applis';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Traducteurs, assistants, recherche : 1 appli'
+      : 'Traducteurs, assistants, recherche : $count applis';
+
+  @override
+  String get otherAppsPinned => 'Épinglées';
+
+  @override
+  String get otherAppsAll => 'Toutes';
+
+  @override
+  String get otherAppsPinHint =>
+      'L’épingle place une appli sur la première feuille, au-dessus de « '
+      'Autres applis ».';
+
+  @override
+  String otherAppsFailed(String app) => '$app n’a pas pu recevoir le texte';
+
+  @override
+  String get otherAppsBack => 'Retour à Plus';
+
+  @override
   String get highlightCopy => 'Copier';
 
   @override
@@ -5276,8 +5423,9 @@ final class FrenchStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      "L'ordre de la navigation et les destinations qu'elle affiche. Une "
-      'destination masquée reste dans la palette de commandes.';
+      'Faites glisser un lieu là où vous le voulez ; un lieu masqué reste '
+      'dans la palette de commandes. Sur un ordinateur, la colonne de gauche '
+      'les affiche tous sauf les masqués, dans cet ordre.';
 
   @override
   String get navigationScopeLibrary => 'Cette bibliothèque';
@@ -5290,9 +5438,25 @@ final class FrenchStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Barre du téléphone';
   @override
-  String get navigationPhoneBarHint =>
-      'Jusqu’à quatre lieux restent dans la barre, les autres sont sous « '
-      'Plus ».';
+  String get navigationSectionBar => 'Dans la barre';
+  @override
+  String get navigationSectionMore => 'Sous « Plus »';
+  @override
+  String get navigationSectionHidden => 'Masqués';
+  @override
+  String get navigationNothingHidden => 'Rien n’est masqué';
+  @override
+  String get navigationMoveToBar => 'Déplacer dans la barre';
+  @override
+  String get navigationMoveUnderMore => 'Déplacer sous « Plus »';
+  @override
+  String get navigationBarFull =>
+      'La barre contient quatre lieux : retirez-en un d’abord';
+  @override
+  String get navigationLastInBar => 'Un lieu reste toujours dans la barre';
+  @override
+  String navigationNotInBar(String place) =>
+      '$place ne peut pas être dans la barre';
   @override
   String backToPlace(String place) => 'retour à $place';
   @override
@@ -5740,8 +5904,8 @@ final class FrenchStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Faites glisser une poignée pour réordonner. Un interrupteur affiche '
-      'ou masque une tuile sur chaque appareil.';
+      'Maintenez une tuile appuyée, puis faites-la glisser pour la '
+      'déplacer. Faites glisser son coin pour la redimensionner.';
 
   @override
   String get homeActionAdd => 'Ajouter une action';
@@ -7090,6 +7254,15 @@ final class FrenchStrings extends Strings {
   String get shelfBookDetails => 'À propos du livre';
   @override
   String get shelfVerdictFailed => "La note du livre n'a pas pu être écrite";
+  @override
+  String get shelfSaveCopy => 'Enregistrer une copie…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Échec pour $failed des $total livres';
+  @override
+  String get shelfTrashOff =>
+      'La corbeille est désactivée : un livre supprimé ici ne pourrait pas '
+      'être récupéré';
   @override
   String get shelfOpenPlace => 'Ouvrir le passage';
   @override

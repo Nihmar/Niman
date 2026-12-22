@@ -937,6 +937,110 @@ final class CatalanStrings extends Strings {
   String get epubReviewKeepWriting => 'Continua escrivint';
 
   @override
+  String get epubCoverMenu => 'Defineix la coberta…';
+
+  @override
+  String get epubCoverTitle => 'Defineix la coberta';
+
+  @override
+  String get epubCoverCurrent => 'Coberta actual';
+
+  @override
+  String get epubCoverNew => 'Coberta nova';
+
+  @override
+  String get epubCoverChoose => 'Trieu una imatge…';
+
+  @override
+  String get epubCoverPaste => 'Enganxa una imatge';
+
+  @override
+  String get epubCoverLink => 'Adreça d’una imatge';
+
+  @override
+  String get epubCoverClipboardEmpty => 'No hi ha cap imatge al porta-retalls.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Això no és una imatge que el Niman pugui llegir.';
+
+  @override
+  String get epubCoverTooLarge => 'Aquesta imatge és massa gran.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'Aquest llibre s’està editant o té canvis sense desar. Deseu-los o '
+      'descarteu-los i torneu-ho a provar.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'Mentrestant, el llibre ha canviat al disc i no s’hi ha escrit res. '
+      'Torneu-ho a provar.';
+
+  @override
+  String get epubCoverSet => 'S’ha definit la coberta.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'S’ha definit la coberta. El llibre tal com era és a la paperera.';
+
+  @override
+  String get epubDetailsMenu => 'Edita els detalls…';
+
+  @override
+  String get epubDetailsTitle => 'Edita els detalls';
+
+  @override
+  String get epubDetailsTitleMissing => 'Un llibre necessita un títol.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Afegeix un autor';
+
+  @override
+  String get epubDetailsSortedAs => 'Ordenat com';
+
+  @override
+  String get epubDetailsNumber => 'Número';
+
+  @override
+  String get epubDetailsNumberWrong =>
+      'Escriviu un número, per exemple 3 o 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Any';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Escriviu l’any en xifres, per exemple 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Editorial';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Escriviu un codi de llengua, per exemple ca, en o pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Temes';
+
+  @override
+  String get epubDetailsAddSubject => 'Afegeix un tema';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Aquesta descripció té format, que es perd si la canvieu.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Desat al llibre. El llibre tal com era és a la paperera.';
+
+  @override
+  String get shelfDescriptionMore => 'Mostra’n més';
+
+  @override
+  String get shelfDescriptionLess => 'Mostra’n menys';
+
+  @override
   String get epubReviewUnplacedNote => 'No col·locat: es queda a l’esborrany';
 
   @override
@@ -5168,6 +5272,46 @@ final class CatalanStrings extends Strings {
   String get highlightPink => 'Rosa';
 
   @override
+  String get selectionListen => 'Escolta';
+
+  @override
+  String get highlightInYellow => 'Ressalta en groc';
+
+  @override
+  String get highlightInGreen => 'Ressalta en verd';
+
+  @override
+  String get highlightInBlue => 'Ressalta en blau';
+
+  @override
+  String get highlightInPink => 'Ressalta en rosa';
+
+  @override
+  String get otherApps => 'Altres aplicacions';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Traductors, assistents, cerca: 1 aplicació'
+      : 'Traductors, assistents, cerca: $count aplicacions';
+
+  @override
+  String get otherAppsPinned => 'Fixades';
+
+  @override
+  String get otherAppsAll => 'Totes';
+
+  @override
+  String get otherAppsPinHint =>
+      'La xinxeta posa una aplicació al primer full, damunt d’«Altres '
+      'aplicacions».';
+
+  @override
+  String otherAppsFailed(String app) => '$app no ha pogut rebre el text';
+
+  @override
+  String get otherAppsBack => 'Torna a Més';
+
+  @override
   String get highlightCopy => 'Copia';
 
   @override
@@ -5197,8 +5341,9 @@ final class CatalanStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      "L'ordre de la navegació i les destinacions que mostra. Una d'amagada "
-      "continua a la paleta d'ordres.";
+      'Arrossega un lloc on el vulguis; un d’amagat continua a la paleta '
+      'd’ordres. En un ordinador, la columna de l’esquerra els mostra tots '
+      'menys els amagats, en aquest ordre.';
 
   @override
   String get navigationScopeLibrary => 'Aquesta biblioteca';
@@ -5211,8 +5356,24 @@ final class CatalanStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Barra del telèfon';
   @override
-  String get navigationPhoneBarHint =>
-      'A la barra hi caben fins a quatre llocs; la resta són a «Més».';
+  String get navigationSectionBar => 'A la barra';
+  @override
+  String get navigationSectionMore => 'A «Més»';
+  @override
+  String get navigationSectionHidden => 'Amagats';
+  @override
+  String get navigationNothingHidden => 'No hi ha res amagat';
+  @override
+  String get navigationMoveToBar => 'Mou a la barra';
+  @override
+  String get navigationMoveUnderMore => 'Mou a «Més»';
+  @override
+  String get navigationBarFull =>
+      'A la barra hi caben quatre llocs: treu-ne un primer';
+  @override
+  String get navigationLastInBar => 'Un lloc es queda sempre a la barra';
+  @override
+  String navigationNotInBar(String place) => '$place no pot estar a la barra';
   @override
   String backToPlace(String place) => 'torna a $place';
   @override
@@ -5654,8 +5815,8 @@ final class CatalanStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Arrossega una nansa per reordenar. Un interruptor mostra o amaga una '
-      'rajola a tots els dispositius.';
+      "Mantén premuda una rajola i arrossega-la per moure-la. Arrossega'n "
+      'la cantonada per canviar-ne la mida.';
 
   @override
   String get homeActionAdd => 'Afegeix una acció';
@@ -6979,6 +7140,15 @@ final class CatalanStrings extends Strings {
   String get shelfBookDetails => 'Fitxa del llibre';
   @override
   String get shelfVerdictFailed => "No s'ha pogut escriure la nota del llibre";
+  @override
+  String get shelfSaveCopy => 'Desa una còpia…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Ha fallat per a $failed de $total llibres';
+  @override
+  String get shelfTrashOff =>
+      'La paperera està desactivada: un llibre eliminat aquí no es podria '
+      'recuperar';
   @override
   String get shelfOpenPlace => 'Obre el lloc';
   @override

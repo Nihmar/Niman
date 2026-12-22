@@ -56,6 +56,10 @@ LocalBook fakeLocalBook({
   List<AnnotationMark> marks = const [],
   String? series,
   String? seriesIndex,
+  int? year,
+  String? publisher,
+  String? language,
+  String? fingerprint = 'f1',
   String? title = 'Dune',
   List<String> authors = const ['Frank Herbert'],
 }) => LocalBook(
@@ -64,6 +68,10 @@ LocalBook fakeLocalBook({
     authors: authors,
     series: series,
     seriesIndex: seriesIndex,
+    year: year,
+    publisher: publisher,
+    language: language,
+    fingerprint: fingerprint,
   ),
   state: finished != null
       ? ShelfReadState.read

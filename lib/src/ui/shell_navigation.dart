@@ -241,21 +241,6 @@ List<PlacedShellDestination> placedDestinations(
   ];
 }
 
-/// [layout] with the destination called [name] hidden, the others as they
-/// are: what Settings → Navigation's switch writes, and the rail's *Hide from
-/// the rail*.
-NavigationLayout hidingDestination(
-  NavigationLayout layout,
-  String name, {
-  Features features = const Features(),
-}) => layout.keep([
-  for (final placed in placedDestinations(layout, features: features))
-    (
-      name: placed.destination.name,
-      hidden: placed.hidden || placed.destination.name == name,
-    ),
-]);
-
 /// The fewest destinations the bar and the rail show.
 const int minShownDestinations = 2;
 

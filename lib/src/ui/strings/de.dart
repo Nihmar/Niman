@@ -955,6 +955,110 @@ final class GermanStrings extends Strings {
   String get epubReviewKeepWriting => 'Weiterschreiben';
 
   @override
+  String get epubCoverMenu => 'Cover festlegen…';
+
+  @override
+  String get epubCoverTitle => 'Cover festlegen';
+
+  @override
+  String get epubCoverCurrent => 'Aktuelles Cover';
+
+  @override
+  String get epubCoverNew => 'Neues Cover';
+
+  @override
+  String get epubCoverChoose => 'Bild auswählen…';
+
+  @override
+  String get epubCoverPaste => 'Bild einfügen';
+
+  @override
+  String get epubCoverLink => 'Adresse eines Bildes';
+
+  @override
+  String get epubCoverClipboardEmpty => 'In der Zwischenablage ist kein Bild.';
+
+  @override
+  String get epubCoverNotAPicture => 'Das ist kein Bild, das Niman lesen kann.';
+
+  @override
+  String get epubCoverTooLarge => 'Dieses Bild ist zu groß.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'Dieses Buch wird gerade bearbeitet oder hat nicht gespeicherte '
+      'Änderungen. Speichere oder verwirf sie und versuche es dann erneut.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'Das Buch hat sich inzwischen auf dem Datenträger geändert, und es wurde '
+      'nichts geschrieben. Versuche es erneut.';
+
+  @override
+  String get epubCoverSet => 'Cover festgelegt.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Cover festgelegt. Das Buch, wie es war, liegt im Papierkorb.';
+
+  @override
+  String get epubDetailsMenu => 'Details bearbeiten…';
+
+  @override
+  String get epubDetailsTitle => 'Details bearbeiten';
+
+  @override
+  String get epubDetailsTitleMissing => 'Ein Buch braucht einen Titel.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Autor hinzufügen';
+
+  @override
+  String get epubDetailsSortedAs => 'Einsortiert als';
+
+  @override
+  String get epubDetailsNumber => 'Nummer';
+
+  @override
+  String get epubDetailsNumberWrong =>
+      'Schreibe eine Zahl, zum Beispiel 3 oder 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Jahr';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Schreibe das Jahr in Ziffern, zum Beispiel 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Verlag';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Schreibe einen Sprachcode, zum Beispiel de, en oder pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Themen';
+
+  @override
+  String get epubDetailsAddSubject => 'Thema hinzufügen';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Diese Beschreibung ist formatiert. Wenn du sie änderst, geht die '
+      'Formatierung verloren.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Im Buch gespeichert. Das Buch, wie es war, liegt im Papierkorb.';
+
+  @override
+  String get shelfDescriptionMore => 'Mehr anzeigen';
+
+  @override
+  String get shelfDescriptionLess => 'Weniger anzeigen';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Nicht platziert: bleibt in deinem Entwurf';
 
@@ -5207,6 +5311,45 @@ final class GermanStrings extends Strings {
   String get highlightPink => 'Rosa';
 
   @override
+  String get selectionListen => 'Anhören';
+
+  @override
+  String get highlightInYellow => 'Gelb markieren';
+
+  @override
+  String get highlightInGreen => 'Grün markieren';
+
+  @override
+  String get highlightInBlue => 'Blau markieren';
+
+  @override
+  String get highlightInPink => 'Rosa markieren';
+
+  @override
+  String get otherApps => 'Andere Apps';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Übersetzer, Assistenten, Suche: 1 App'
+      : 'Übersetzer, Assistenten, Suche: $count Apps';
+
+  @override
+  String get otherAppsPinned => 'Angepinnt';
+
+  @override
+  String get otherAppsAll => 'Alle';
+
+  @override
+  String get otherAppsPinHint =>
+      'Die Pinnnadel setzt eine App auf das erste Blatt, über „Andere Apps“.';
+
+  @override
+  String otherAppsFailed(String app) => '$app konnte den Text nicht übernehmen';
+
+  @override
+  String get otherAppsBack => 'Zurück zu Mehr';
+
+  @override
   String get highlightCopy => 'Kopieren';
 
   @override
@@ -5236,8 +5379,9 @@ final class GermanStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Die Reihenfolge der Navigation und die Ziele, die sie zeigt. Ein '
-      'ausgeblendetes bleibt in der Befehlspalette.';
+      'Zieh einen Ort dorthin, wo du ihn haben willst; ein ausgeblendeter '
+      'bleibt in der Befehlspalette. Am Computer zeigt die Spalte links alle '
+      'außer den ausgeblendeten, in dieser Reihenfolge.';
 
   @override
   String get navigationScopeLibrary => 'Diese Bibliothek';
@@ -5250,8 +5394,25 @@ final class GermanStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Leiste auf dem Telefon';
   @override
-  String get navigationPhoneBarHint =>
-      'Bis zu vier Orte stehen in der Leiste, die übrigen unter „Mehr“.';
+  String get navigationSectionBar => 'In der Leiste';
+  @override
+  String get navigationSectionMore => 'Unter „Mehr“';
+  @override
+  String get navigationSectionHidden => 'Ausgeblendet';
+  @override
+  String get navigationNothingHidden => 'Nichts ist ausgeblendet';
+  @override
+  String get navigationMoveToBar => 'In die Leiste verschieben';
+  @override
+  String get navigationMoveUnderMore => 'Unter „Mehr“ verschieben';
+  @override
+  String get navigationBarFull =>
+      'In die Leiste passen vier Orte: Nimm zuerst einen heraus';
+  @override
+  String get navigationLastInBar => 'Ein Ort bleibt immer in der Leiste';
+  @override
+  String navigationNotInBar(String place) =>
+      '$place kann nicht in der Leiste stehen';
   @override
   String backToPlace(String place) => 'zurück zu $place';
   @override
@@ -5688,8 +5849,8 @@ final class GermanStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Ziehe einen Griff, um die Reihenfolge zu ändern. Ein Schalter blendet '
-      'eine Kachel auf jedem Gerät ein oder aus.';
+      'Halte eine Kachel gedrückt und ziehe sie, um sie zu verschieben. '
+      'Ziehe ihre Ecke, um die Größe zu ändern.';
 
   @override
   String get homeActionAdd => 'Aktion hinzufügen';
@@ -7027,6 +7188,15 @@ final class GermanStrings extends Strings {
   @override
   String get shelfVerdictFailed =>
       'Die Notiz des Buchs konnte nicht geschrieben werden';
+  @override
+  String get shelfSaveCopy => 'Kopie speichern…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Bei $failed von $total Büchern fehlgeschlagen';
+  @override
+  String get shelfTrashOff =>
+      'Der Papierkorb ist aus: Ein hier gelöschtes Buch ließe sich nicht '
+      'zurückholen';
   @override
   String get shelfOpenPlace => 'Stelle öffnen';
   @override

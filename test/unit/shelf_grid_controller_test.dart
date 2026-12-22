@@ -67,6 +67,18 @@ void main() {
     expect(controller.reading, hasLength(1));
   });
 
+  test(
+    'the paths are every book under the filter, not only those read',
+    () async {
+      build();
+      await pumpEventQueue();
+      expect(controller.library, source);
+      expect(await controller.paths(), hasLength(150));
+      controller.filter = const ShelfFilter(text: 'Book 00');
+      expect(await controller.paths(), hasLength(10));
+    },
+  );
+
   test('no source: nothing to show, no failure', () async {
     changed = ChangeNotifier();
     controller = ShelfGridController(

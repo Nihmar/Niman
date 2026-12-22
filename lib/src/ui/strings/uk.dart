@@ -980,6 +980,108 @@ final class UkrainianStrings extends Strings {
   String get epubReviewKeepWriting => 'Писати далі';
 
   @override
+  String get epubCoverMenu => 'Установити обкладинку…';
+
+  @override
+  String get epubCoverTitle => 'Установити обкладинку';
+
+  @override
+  String get epubCoverCurrent => 'Поточна обкладинка';
+
+  @override
+  String get epubCoverNew => 'Нова обкладинка';
+
+  @override
+  String get epubCoverChoose => 'Вибрати зображення…';
+
+  @override
+  String get epubCoverPaste => 'Вставити зображення';
+
+  @override
+  String get epubCoverLink => 'Адреса зображення';
+
+  @override
+  String get epubCoverClipboardEmpty => 'У буфері обміну немає зображення.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Це не зображення, яке Niman може прочитати.';
+
+  @override
+  String get epubCoverTooLarge => 'Це зображення завелике.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'Цю книгу редагують, або вона має незбережені зміни. Збережіть чи '
+      'скасуйте їх, а потім спробуйте ще раз.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'Тим часом книга змінилася на диску, і нічого не було записано. '
+      'Спробуйте ще раз.';
+
+  @override
+  String get epubCoverSet => 'Обкладинку встановлено.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Обкладинку встановлено. Книга в колишньому вигляді в кошику.';
+
+  @override
+  String get epubDetailsMenu => 'Змінити відомості…';
+
+  @override
+  String get epubDetailsTitle => 'Змінити відомості';
+
+  @override
+  String get epubDetailsTitleMissing => 'Книзі потрібна назва.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Додати автора';
+
+  @override
+  String get epubDetailsSortedAs => 'Упорядкувати як';
+
+  @override
+  String get epubDetailsNumber => 'Номер';
+
+  @override
+  String get epubDetailsNumberWrong => 'Напишіть число, наприклад 3 або 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Рік';
+
+  @override
+  String get epubDetailsYearWrong => 'Напишіть рік цифрами, наприклад 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Видавець';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Напишіть код мови, наприклад uk, en або pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Теми';
+
+  @override
+  String get epubDetailsAddSubject => 'Додати тему';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Цей опис має форматування, яке зникне, якщо його змінити.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Збережено в книзі. Книга в колишньому вигляді в кошику.';
+
+  @override
+  String get shelfDescriptionMore => 'Показати більше';
+
+  @override
+  String get shelfDescriptionLess => 'Показати менше';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Не розміщено: залишається у вашій чернетці';
 
@@ -5172,6 +5274,43 @@ final class UkrainianStrings extends Strings {
   String get highlightPink => 'Рожевий';
 
   @override
+  String get selectionListen => 'Слухати';
+
+  @override
+  String get highlightInYellow => 'Виділити жовтим';
+
+  @override
+  String get highlightInGreen => 'Виділити зеленим';
+
+  @override
+  String get highlightInBlue => 'Виділити синім';
+
+  @override
+  String get highlightInPink => 'Виділити рожевим';
+
+  @override
+  String get otherApps => 'Інші застосунки';
+
+  @override
+  String otherAppsCount(int count) => 'Перекладачі, помічники, пошук · $count';
+
+  @override
+  String get otherAppsPinned => 'Закріплені';
+
+  @override
+  String get otherAppsAll => 'Усі';
+
+  @override
+  String get otherAppsPinHint =>
+      'Шпилька ставить застосунок на перший аркуш, над «Іншими застосунками».';
+
+  @override
+  String otherAppsFailed(String app) => '$app не зміг прийняти текст';
+
+  @override
+  String get otherAppsBack => 'Назад до «Ще»';
+
+  @override
   String get highlightCopy => 'Копіювати';
 
   @override
@@ -5201,8 +5340,9 @@ final class UkrainianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Порядок навігації та пункти, які вона показує. Прихований пункт '
-      'лишається в палітрі команд.';
+      'Перетягніть місце туди, де воно має бути; приховане лишається в '
+      'палітрі команд. На комп’ютері стовпець ліворуч показує всі, крім '
+      'прихованих, у цьому порядку.';
 
   @override
   String get navigationScopeLibrary => 'Ця бібліотека';
@@ -5215,8 +5355,24 @@ final class UkrainianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Панель телефона';
   @override
-  String get navigationPhoneBarHint =>
-      'На панелі до чотирьох місць, решта — у «Ще».';
+  String get navigationSectionBar => 'На панелі';
+  @override
+  String get navigationSectionMore => 'У «Ще»';
+  @override
+  String get navigationSectionHidden => 'Приховані';
+  @override
+  String get navigationNothingHidden => 'Нічого не приховано';
+  @override
+  String get navigationMoveToBar => 'Перемістити на панель';
+  @override
+  String get navigationMoveUnderMore => 'Перемістити в «Ще»';
+  @override
+  String get navigationBarFull =>
+      'На панелі вміщається чотири місця: спершу заберіть одне';
+  @override
+  String get navigationLastInBar => 'Одне місце завжди лишається на панелі';
+  @override
+  String navigationNotInBar(String place) => '$place не може бути на панелі';
   @override
   String backToPlace(String place) => 'назад до $place';
   @override
@@ -5651,8 +5807,8 @@ final class UkrainianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Перетягніть ручку, щоб змінити порядок. Перемикач показує або '
-      'приховує плитку на всіх пристроях.';
+      'Утримуйте плитку, а потім перетягніть, щоб перемістити її. '
+      'Перетягніть її кут, щоб змінити розмір.';
 
   @override
   String get homeActionAdd => 'Додати дію';
@@ -6977,6 +7133,14 @@ final class UkrainianStrings extends Strings {
   String get shelfBookDetails => 'Про книгу';
   @override
   String get shelfVerdictFailed => 'Не вдалося записати нотатку книги';
+  @override
+  String get shelfSaveCopy => 'Зберегти копію…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Не вдалося для $failed з $total книг';
+  @override
+  String get shelfTrashOff =>
+      'Кошик вимкнено: видалену тут книгу не вдалося б повернути';
   @override
   String get shelfOpenPlace => 'Відкрити місце';
   @override

@@ -7,6 +7,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -31,6 +32,7 @@ import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/file_marks.dart';
 import 'package:niman/src/ui/full_screen.dart';
+import 'package:niman/src/ui/selection_bar/selection_bar.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -933,11 +935,13 @@ void main() {
         tester.getTopLeft(find.text('It begins.')) + const Offset(4, 8),
       );
       await tester.pumpAndSettle();
-      // The link to it, folded away on a phone.
-      await tester.tap(find.byIcon(Icons.more_vert));
+      // The link to it, behind the bar's More: closed on nothing, the word
+      // is selected still.
+      await tester.tap(find.byKey(const Key('selection-bar-more')));
       await tester.pumpAndSettle();
+      expect(find.text('“It”'), findsOneWidget);
       expect(find.text(AppStrings.copyPlaceLink), findsOneWidget);
-      await tester.tap(find.byIcon(Icons.arrow_back));
+      await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
       await tester.tap(find.text(AppStrings.annotateAction));
       await tester.pumpAndSettle();
@@ -951,6 +955,87 @@ void main() {
       expect(place.chars, (start: 0, end: 2));
       await tester.pumpWidget(const SizedBox());
     });
+
+    testWidgets('Select all, from More, selects the text and brings the bar '
+        'back', (tester) async {
+      await pump(tester, path, positions: ReadingPositions(dir.path));
+      await tester.longPressAt(
+        tester.getTopLeft(find.text('It begins.')) + const Offset(4, 8),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('selection-bar-more')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('selection-more-selectAll')));
+      await tester.pumpAndSettle();
+      final bar = find.byKey(const Key('selection-bar'));
+      expect(bar.hitTestable(), findsOneWidget);
+      expect(
+        (Offset.zero & tester.getSize(find.byType(MaterialApp)))
+            .expandToInclude(tester.getRect(bar)),
+        Offset.zero & tester.getSize(find.byType(MaterialApp)),
+      );
+      await tester.tap(find.byKey(const Key('selection-bar-more')));
+      await tester.pumpAndSettle();
+      final quote = tester.widget<Text>(
+        find.byKey(const Key('selection-more-quote')),
+      );
+      expect(quote.data, allOf(contains('Chapter one'), contains('It begins')));
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets(
+      "the end of More is the system's: sharing on both, looking up "
+      'and the web on iOS',
+      (tester) async {
+        final asked = <(String, Object?)>[];
+        const share = MethodChannel('niman/text_share');
+        final messenger = tester.binding.defaultBinaryMessenger
+          ..setMockMethodCallHandler(SystemChannels.platform, (call) async {
+            if (call.method.endsWith('.invoke')) {
+              asked.add((call.method, call.arguments));
+            }
+            return null;
+          })
+          ..setMockMethodCallHandler(share, (call) async {
+            final arguments = call.arguments as Map<Object?, Object?>;
+            asked.add((call.method, arguments['text']));
+            return null;
+          });
+        addTearDown(
+          () => messenger
+            ..setMockMethodCallHandler(SystemChannels.platform, null)
+            ..setMockMethodCallHandler(share, null),
+        );
+        await pump(tester, path);
+        final ios = defaultTargetPlatform == TargetPlatform.iOS;
+
+        Future<void> choose(String command) async {
+          await tester.longPressAt(
+            tester.getTopLeft(find.text('It begins.')) + const Offset(4, 8),
+          );
+          await tester.pumpAndSettle();
+          await tester.tap(find.byKey(const Key('selection-bar-more')));
+          await tester.pumpAndSettle();
+          await tester.tap(find.byKey(Key('selection-more-$command')));
+          await tester.pumpAndSettle();
+          expect(find.byType(SelectionBar), findsNothing);
+        }
+
+        await choose('share');
+        expect(asked.single, (ios ? 'share' : 'Share.invoke', 'It'));
+        if (ios) {
+          asked.clear();
+          await choose('systemLookUp');
+          await choose('searchWeb');
+          expect(asked, [('LookUp.invoke', 'It'), ('SearchWeb.invoke', 'It')]);
+        }
+        await tester.pumpWidget(const SizedBox());
+      },
+      variant: const TargetPlatformVariant({
+        TargetPlatform.android,
+        TargetPlatform.iOS,
+      }),
+    );
 
     testWidgets("the row's button annotates the paragraph being read", (
       tester,
@@ -1159,8 +1244,8 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    testWidgets('a word selected is highlighted from the toolbar, after the '
-        'look-up (#1383)', (tester) async {
+    testWidgets('a word selected is highlighted in the colour tapped in the '
+        'bar, which is the last chosen then', (tester) async {
       await pump(
         tester,
         path,
@@ -1172,17 +1257,11 @@ void main() {
         tester.getTopLeft(find.text('It begins.')) + const Offset(4, 8),
       );
       await tester.pumpAndSettle();
-      final labels = [
-        for (final button in tester.widgetList<TextSelectionToolbarTextButton>(
-          find.byType(TextSelectionToolbarTextButton),
-        ))
-          (button.child as Text).data,
-      ];
-      // Look up comes first, where a phone keeps it in sight (#1383).
-      expect(labels.first, AppStrings.lookUpAction);
-      expect(labels, contains(AppStrings.highlightAction));
-      await tester.tap(find.text(AppStrings.highlightAction));
+      expect(find.text(AppStrings.lookUpAction), findsOneWidget);
+      await tester.tap(find.byKey(const Key('selection-colour-blue')));
       await tester.pumpAndSettle();
+      expect(marks.last, HighlightColour.blue);
+      expect(find.byType(SelectionBar), findsNothing);
       final passage = marks.highlighted.single;
       expect(passage.quote, 'It');
       expect((passage.place as EpubLocation).chars, (start: 0, end: 2));
@@ -1367,8 +1446,19 @@ final class _FakeMarks implements AnnotationMarkSource {
   final List<(AnnotationMark, String)> annotated = [];
 
   @override
-  Future<void> highlight(Annotation annotation) async =>
-      highlighted.add(annotation);
+  Future<HighlightColour> get colour async => last;
+
+  @override
+  Future<void> highlight(
+    Annotation annotation, {
+    HighlightColour? colour,
+  }) async {
+    highlighted.add(annotation);
+    if (colour != null) last = colour;
+  }
+
+  /// The colour last chosen.
+  HighlightColour last = HighlightColour.green;
 
   /// Whether a recolour also changes [marks], as the notes on disk would.
   bool writes = false;

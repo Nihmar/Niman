@@ -43,6 +43,8 @@ time it is needed, as the OCR's languages are.
   manifest has the `<queries>` entry for them, so an installed dictionary
   app already shows in a book's and a note's selection menu (not in the
   PDF's, which pdfrx builds, nor in the editor's). That stays as it is.
+  (Since 2026-12-22 Niman lists them itself, a book's and a PDF's behind
+  *More* in [the selection's bar](epub-reader.md#a-selections-bar-under-a-thumb).)
 - **Downloads have a shape**: `core/download/` (`Downloadable`, the
   downloader) fetches the transcription models and the OCR's engine and
   languages into the support folder, each pinned by size and SHA-256 in a

@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
+import 'package:niman/src/ui/shelf/shelf_view.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/ui/window_controller.dart';
 import 'package:niman/src/workspace/workspace.dart';
@@ -199,6 +200,26 @@ void main() {
     expect(open.log, ['save', 'discard']);
     expect(open.restores, 1);
     expect(open.unsaved, isTrue, reason: 'the edits were never dropped');
+  });
+
+  testWidgets('one of several whose text cannot be saved stays, and the '
+      'others go', (tester) async {
+    await pumpShell(tester);
+    for (final name in ['alpha', 'beta']) {
+      await controller.createNote(parentPath: '', name: name);
+    }
+    await settle(tester);
+    unsaved.register(_DiscardNote('/fake/library/alpha.md')..failSave = true);
+    await tester.tap(find.byKey(const Key('rail-shelf')));
+    await settle(tester);
+    final shelf = find.byType(ShelfView);
+    final host = tester.widget<ShelfView>(shelf).place.host!;
+    unawaited(host.delete!(tester.element(shelf), ['alpha.md', 'beta.md']));
+    await settle(tester);
+
+    final trashed = await controller.ops!.trashItems();
+    expect(trashed, hasLength(1), reason: 'beta alone');
+    expect(await controller.ops!.find('alpha.md'), isNotNull);
   });
 
   // #1363: a write held for a note no longer on screen has nobody to say

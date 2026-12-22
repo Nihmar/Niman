@@ -43,6 +43,11 @@ const Map<String, String> _offTheUiIsolate = {
       'the scan, the install and the removal, in Isolate.run',
   'dictionary/tar_unpacker.dart':
       "unpackSync, in DictionaryDisk.install's Isolate.run",
+  'epub/cover/epub_cover_plan.dart': "planEpubCover, in the save's Isolate.run",
+  'epub/details/epub_details_plan.dart':
+      "planEpubDetails, in the save's Isolate.run",
+  'epub/details/epub_details_read.dart':
+      'readEpubDetailsNow, which callers run in Isolate.run',
   'epub/draft/epub_drafts_blocking.dart':
       "the drafts' files, in EpubDrafts' Isolate.run",
   'epub/edit/epub_edit_check.dart':
@@ -56,6 +61,7 @@ const Map<String, String> _offTheUiIsolate = {
   'epub/editing/chapter_load.dart': 'loadChapterToEditNow, in Isolate.run',
   'epub/editing/draft_reconcile.dart': 'reconcileDraftNow, in Isolate.run',
   'epub/editing/epub_edit_review.dart': 'reviewEditsNow, in Isolate.run',
+  'epub/rewrite/epub_rewrite.dart': "_prepare, in _prepared's Isolate.run",
   'epub/epub_document.dart': 'readEpub, in its Isolate.run',
   'epub/epub_document_cache.dart':
       "the kept book's read and write, called by readEpub in its Isolate.run",
@@ -111,6 +117,7 @@ const Map<String, String> _offTheUiIsolate = {
       "books.json and its files' stats, in Isolate.run",
   'reading/outside_book_key.dart': 'the package read, in Isolate.run',
   'search/replace.dart': 'the preview and replace chunks, in Isolate.run',
+  'shelf/book/book_copies.dart': 'the copies, in Isolate.run',
   'spellcheck/hunspell_spell_checker.dart':
       'the dictionary search and load, in Isolate.run',
   'sync/local/local_folder_server.dart':

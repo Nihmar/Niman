@@ -21,6 +21,10 @@ final class EpubCreator {
   /// from `opf:role` or a `role` refinement; null when the book says none.
   final String? role;
 
+  /// Whether they may be an author: whose role is clearly another part, as
+  /// one who only illustrated, translated or edited the book, is not.
+  bool get isAuthor => !_notAuthorRoles.contains(role?.toLowerCase());
+
   @override
   bool operator ==(Object other) =>
       other is EpubCreator &&
@@ -34,3 +38,26 @@ final class EpubCreator {
   @override
   String toString() => 'EpubCreator($name, fileAs: $fileAs, role: $role)';
 }
+
+/// The MARC relator codes of a part that is clearly not an author's.
+const Set<String> _notAuthorRoles = {
+  'adp', // adapter
+  'bkd', // book designer
+  'bkp', // book producer
+  'clb', // collaborator
+  'cov', // cover designer
+  'csl', // consultant
+  'ctb', // contributor
+  'dsr', // designer
+  'edt', // editor
+  'ill', // illustrator
+  'mte', // metal-engraver
+  'oth', // other
+  'pbl', // publisher
+  'pdr', // project director
+  'pht', // photographer
+  'prt', // printer
+  'red', // redactor
+  'rev', // reviewer
+  'trl', // translator
+};

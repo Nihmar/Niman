@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/files.dart';
+import 'package:niman/src/ui/file_icon.dart';
 import 'package:path/path.dart' as p;
 
 /// A note's name as the palette says it: its file name, the `.md` off.
@@ -23,7 +24,7 @@ final class PaletteNoteLine extends StatelessWidget {
     return Row(
       children: [
         Icon(
-          Icons.description_outlined,
+          fileIconFor(path),
           size: 18,
           color: theme.colorScheme.onSurfaceVariant,
         ),

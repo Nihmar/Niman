@@ -10,12 +10,18 @@ import 'package:niman/src/shelf/covers/cover_pixels.dart';
 /// The quality a cover is encoded at.
 const int coverJpegQuality = 85;
 
-/// [pixels] as a JPEG, on an isolate, a transparent picture laid on white.
-Future<Uint8List> encodeCoverJpeg(CoverPixels pixels) =>
-    Isolate.run(() => encodeCoverJpegHere(pixels));
+/// [pixels] as a JPEG of [quality], on an isolate, a transparent picture laid
+/// on white.
+Future<Uint8List> encodeCoverJpeg(
+  CoverPixels pixels, {
+  int quality = coverJpegQuality,
+}) => Isolate.run(() => encodeCoverJpegHere(pixels, quality: quality));
 
 /// [encodeCoverJpeg], here.
-Uint8List encodeCoverJpegHere(CoverPixels pixels) {
+Uint8List encodeCoverJpegHere(
+  CoverPixels pixels, {
+  int quality = coverJpegQuality,
+}) {
   final count = pixels.width * pixels.height;
   final source = pixels.data;
   final red = pixels.bgra ? 2 : 0;
@@ -34,7 +40,7 @@ Uint8List encodeCoverJpegHere(CoverPixels pixels) {
     bytes: rgb.buffer,
     numChannels: 3,
   );
-  return Uint8List.fromList(img.encodeJpg(picture, quality: coverJpegQuality));
+  return Uint8List.fromList(img.encodeJpg(picture, quality: quality));
 }
 
 int _onWhite(int value, int alpha) =>

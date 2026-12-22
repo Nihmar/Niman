@@ -14,6 +14,7 @@ import 'package:niman/src/convert/convert_sources.dart' show ConvertPick;
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/library/note_relocation.dart';
+import 'package:niman/src/library/note_trash.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/todo/task_link_rewrites.dart';
 import 'package:niman/src/ui/carried_notes.dart';
@@ -526,14 +527,28 @@ final class ShellRowActions {
   ///
   /// Deleting twice in a row stacks two entries for the same original
   /// path, so the newest deletion wins.
-  Future<String?> justDeleted(NoteOperations ops, String sel) async {
-    final matches = [
-      for (final item in await ops.trashItems())
-        if (item.originalPath == sel) item,
-    ];
-    if (matches.isEmpty) return null;
-    matches.sort((a, b) => b.deletedAt.compareTo(a.deletedAt));
-    return matches.first.name;
+  Future<String?> justDeleted(NoteOperations ops, String sel) async =>
+      (await justDeletedOf(ops, [sel]))[sel];
+
+  /// [justDeleted] of each of [paths], by path, over one read of the trash;
+  /// one that is not there is left out.
+  Future<Map<String, String>> justDeletedOf(
+    NoteOperations ops,
+    List<String> paths,
+  ) async {
+    final asked = paths.toSet();
+    final newest = <String, TrashItem>{};
+    for (final item in await ops.trashItems()) {
+      final path = item.originalPath;
+      if (!asked.contains(path)) continue;
+      final held = newest[path];
+      if (held == null || item.deletedAt.isAfter(held.deletedAt)) {
+        newest[path] = item;
+      }
+    }
+    return {
+      for (final MapEntry(:key, :value) in newest.entries) key: value.name,
+    };
   }
 
   /// Shows the note in the file manager, or opens it in its default app

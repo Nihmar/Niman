@@ -945,6 +945,109 @@ final class SlovenianStrings extends Strings {
   String get epubReviewKeepWriting => 'Nadaljuj s pisanjem';
 
   @override
+  String get epubCoverMenu => 'Nastavi naslovnico…';
+
+  @override
+  String get epubCoverTitle => 'Nastavi naslovnico';
+
+  @override
+  String get epubCoverCurrent => 'Trenutna naslovnica';
+
+  @override
+  String get epubCoverNew => 'Nova naslovnica';
+
+  @override
+  String get epubCoverChoose => 'Izberi sliko…';
+
+  @override
+  String get epubCoverPaste => 'Prilepi sliko';
+
+  @override
+  String get epubCoverLink => 'Naslov slike';
+
+  @override
+  String get epubCoverClipboardEmpty => 'V odložišču ni slike.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'To ni slika, ki bi jo Niman znal prebrati.';
+
+  @override
+  String get epubCoverTooLarge => 'Ta slika je prevelika.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'Ta knjiga se ureja ali ima neshranjene spremembe. Shranite jih ali '
+      'zavrzite in nato poskusite znova.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'Knjiga se je medtem na disku spremenila in nič ni bilo zapisano. '
+      'Poskusite znova.';
+
+  @override
+  String get epubCoverSet => 'Naslovnica je nastavljena.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Naslovnica je nastavljena. Knjiga, kakršna je bila, je v košu.';
+
+  @override
+  String get epubDetailsMenu => 'Uredi podrobnosti…';
+
+  @override
+  String get epubDetailsTitle => 'Uredi podrobnosti';
+
+  @override
+  String get epubDetailsTitleMissing => 'Knjiga potrebuje naslov.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Dodaj avtorja';
+
+  @override
+  String get epubDetailsSortedAs => 'Razvrščeno kot';
+
+  @override
+  String get epubDetailsNumber => 'Številka';
+
+  @override
+  String get epubDetailsNumberWrong => 'Vpišite število, na primer 3 ali 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Leto';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Vpišite leto s številkami, na primer 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Založba';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Vpišite kodo jezika, na primer sl, en ali pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Teme';
+
+  @override
+  String get epubDetailsAddSubject => 'Dodaj temo';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Ta opis je oblikovan; če ga spremenite, se oblikovanje izgubi.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Shranjeno v knjigo. Knjiga, kakršna je bila, je v košu.';
+
+  @override
+  String get shelfDescriptionMore => 'Pokaži več';
+
+  @override
+  String get shelfDescriptionLess => 'Pokaži manj';
+
+  @override
   String get epubReviewUnplacedNote => 'Ni umeščeno: ostane v vašem osnutku';
 
   @override
@@ -5116,6 +5219,44 @@ final class SlovenianStrings extends Strings {
   String get highlightPink => 'Roza';
 
   @override
+  String get selectionListen => 'Poslušaj';
+
+  @override
+  String get highlightInYellow => 'Označi z rumeno';
+
+  @override
+  String get highlightInGreen => 'Označi z zeleno';
+
+  @override
+  String get highlightInBlue => 'Označi z modro';
+
+  @override
+  String get highlightInPink => 'Označi z roza';
+
+  @override
+  String get otherApps => 'Druge aplikacije';
+
+  @override
+  String otherAppsCount(int count) =>
+      'Prevajalniki, pomočniki, iskanje · $count';
+
+  @override
+  String get otherAppsPinned => 'Pripete';
+
+  @override
+  String get otherAppsAll => 'Vse';
+
+  @override
+  String get otherAppsPinHint =>
+      'Bucika postavi aplikacijo na prvi list, nad »Druge aplikacije«.';
+
+  @override
+  String otherAppsFailed(String app) => '$app ni mogla prevzeti besedila';
+
+  @override
+  String get otherAppsBack => 'Nazaj na Več';
+
+  @override
   String get highlightCopy => 'Kopiraj';
 
   @override
@@ -5145,8 +5286,9 @@ final class SlovenianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Vrstni red krmarjenja in cilji, ki jih prikazuje. Skrit cilj ostane v '
-      'paleti ukazov.';
+      'Povlecite mesto tja, kjer ga želite; skrito ostane v paleti ukazov. Na '
+      'računalniku stolpec na levi prikazuje vsa razen skritih, v tem vrstnem '
+      'redu.';
 
   @override
   String get navigationScopeLibrary => 'Ta knjižnica';
@@ -5159,8 +5301,24 @@ final class SlovenianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Vrstica telefona';
   @override
-  String get navigationPhoneBarHint =>
-      'V vrstici so največ štiri mesta, druga so pod »Več«.';
+  String get navigationSectionBar => 'V vrstici';
+  @override
+  String get navigationSectionMore => 'Pod »Več«';
+  @override
+  String get navigationSectionHidden => 'Skrita';
+  @override
+  String get navigationNothingHidden => 'Nič ni skrito';
+  @override
+  String get navigationMoveToBar => 'Premakni v vrstico';
+  @override
+  String get navigationMoveUnderMore => 'Premakni pod »Več«';
+  @override
+  String get navigationBarFull =>
+      'V vrstico gredo štiri mesta: najprej eno odstranite';
+  @override
+  String get navigationLastInBar => 'Eno mesto vedno ostane v vrstici';
+  @override
+  String navigationNotInBar(String place) => '$place ne more biti v vrstici';
   @override
   String backToPlace(String place) => 'nazaj na $place';
   @override
@@ -5599,8 +5757,8 @@ final class SlovenianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Povlecite ročico, da spremenite vrstni red. Stikalo prikaže ali '
-      'skrije ploščico na vseh napravah.';
+      'Pridržite ploščico in jo povlecite, da jo premaknete. Povlecite '
+      'njen kot, da ji spremenite velikost.';
 
   @override
   String get homeActionAdd => 'Dodaj dejanje';
@@ -6935,6 +7093,14 @@ final class SlovenianStrings extends Strings {
   String get shelfBookDetails => 'O knjigi';
   @override
   String get shelfVerdictFailed => 'Zapiska knjige ni bilo mogoče zapisati';
+  @override
+  String get shelfSaveCopy => 'Shrani kopijo…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Ni uspelo za $failed od $total knjig';
+  @override
+  String get shelfTrashOff =>
+      'Koš je izklopljen: tukaj izbrisane knjige ne bi bilo mogoče vrniti';
   @override
   String get shelfOpenPlace => 'Odpri mesto';
   @override

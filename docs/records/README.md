@@ -35,6 +35,7 @@ block-parser plans followed on 2026-11-26.
 | [search-rework.md](search-rework.md) | What the search could not do and the plan to fix it in three phases; phase 1, one query language — the grammar's decisions, the filters left out, and what each filter costs at a million notes (#1511, #1502) |
 | [sync.md](sync.md) | Note history and WebDAV sync: the decisions, settled before the code |
 | [history-store.md](history-store.md) | The history as objects, deltas and an append-only log, with nothing flushed on a save's path (#1148) |
+| [home-phone-sizes.md](home-phone-sizes.md) | The Home on a phone: a tile's own width and height, where the two columns put it, the least each kind is useful at, editing in place, what an older build does to the sizes (#535) |
 | [index-reconcile.md](index-reconcile.md) | The index scan, a directory at a time with bounded memory (#302) |
 | [transcription.md](transcription.md) | On-device speech-to-text with `whisper_ggml` |
 | [ocr.md](ocr.md) | Text recognition with Tesseract, engine and languages downloaded on demand (#532) |
@@ -60,4 +61,4 @@ block-parser plans followed on 2026-11-26.
 | [shelf-books.md](shelf-books.md) | The Shelf's books in the index: the rows kept by triggers, what each file says about itself, the queue that reads it, the orders and their pages (#1522) |
 | [review-v0.1.3.md](review-v0.1.3.md) | Code review of everything merged after v0.1.3: what was fixed, what is open |
 | [shelf-covers.md](shelf-covers.md) | The covers of the library's books: which picture each kind gives, the bounds a picture is decoded within, the JPEG kept in the device's cache and what it is keyed by, how they are made (at most two at a time, newest first, the file held), the tile that stands in for one (#1522) |
-| [shelf-grid.md](shelf-grid.md) | The grid of the library's books: what is filtered in the index and what from the reading places, the origins and the companion notes, the three read states, the orders that put some books first, the search, what a page costs (#1523) |
+| [shelf-grid.md](shelf-grid.md) | The grid of the library's books: what is filtered in the index and what from the reading places, the origins and the companion notes, the three read states, the orders that put some books first, the search, what a page costs, the menu of a book and the selection of several (#1523) |

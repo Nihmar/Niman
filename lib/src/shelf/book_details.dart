@@ -13,6 +13,8 @@ final class BookDetails {
     this.authors = const [],
     this.series,
     this.seriesIndex,
+    this.year,
+    this.publisher,
     this.language,
     this.identifier,
     this.fingerprint,
@@ -29,6 +31,12 @@ final class BookDetails {
 
   /// Its place in the series, as written: `3`, `12.5`, `Annual 1`.
   final String? seriesIndex;
+
+  /// The year it was published.
+  final int? year;
+
+  /// Who published it.
+  final String? publisher;
 
   /// The language, as the book writes it: `it`, `en-GB`.
   final String? language;

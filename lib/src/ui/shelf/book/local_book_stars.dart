@@ -18,6 +18,7 @@ final class LocalBookStars extends StatelessWidget {
     this.enabled = true,
     this.spread = false,
     this.size = 28,
+    this.place = 48,
     super.key,
   });
 
@@ -33,8 +34,12 @@ final class LocalBookStars extends StatelessWidget {
   /// Whether the stars are spread over the width they are given.
   final bool spread;
 
-  /// The size of a star; the place it takes is never less than 48.
+  /// The size of a star.
   final double size;
+
+  /// The least a star's place measures on a side: a thumb's 48, but for a
+  /// pointer's menu.
+  final double place;
 
   @override
   Widget build(BuildContext context) {
@@ -62,9 +67,9 @@ final class LocalBookStars extends StatelessWidget {
                     iconSize: size,
                     color: color,
                     disabledColor: color.withValues(alpha: 0.38),
-                    constraints: const BoxConstraints(
-                      minWidth: 48,
-                      minHeight: 48,
+                    constraints: BoxConstraints(
+                      minWidth: place,
+                      minHeight: place,
                     ),
                     icon: Icon(
                       chosen != null && n <= chosen

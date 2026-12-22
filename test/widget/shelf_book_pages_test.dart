@@ -4,9 +4,11 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:drift/drift.dart' show driftRuntimeOptions;
+import 'package:drift/drift.dart' show Value, driftRuntimeOptions;
 import 'package:drift/native.dart';
+import 'package:flutter/gestures.dart' show kSecondaryButton;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/annotations/annotation.dart';
 import 'package:niman/src/core/file_holds.dart';
@@ -24,9 +26,11 @@ import 'package:niman/src/ui/shelf/shelf_library_page.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:path/path.dart' as p;
 
+import '../fakes/cover_pictures.dart';
 import '../fakes/epub_builder.dart';
 import '../fakes/shelf_fixture.dart';
 import '../fakes/shelf_place_host.dart';
+import '../fakes/shell_harness.dart' show useFakeFilePicker;
 
 const _wide = Size(1400, 900);
 const _phone = Size(400, 800);
@@ -42,6 +46,8 @@ void main() {
   late ShelfBack back;
   late List<String> opened;
   late List<(String, String)> places;
+  late StreamController<void> index;
+  late IndexDatabase db;
 
   final page = find.byType(LocalBookPage);
   final grid = find.byType(ShelfLibraryPage);
@@ -99,9 +105,9 @@ void main() {
     back = ShelfBack();
     unsaved = UnsavedTracker();
     addTearDown(unsaved.dispose);
-    final index = StreamController<void>.broadcast();
+    index = StreamController<void>.broadcast();
     addTearDown(index.close);
-    final db = IndexDatabase(NativeDatabase.memory());
+    db = IndexDatabase(NativeDatabase.memory());
     addTearDown(() => tester.runAsync(db.close));
     final holds = FileHolds();
     await tester.runAsync(() async {
@@ -163,6 +169,49 @@ void main() {
     );
   }
 
+  /// Where this device's files are, for the drafts of the books.
+  void deviceFolder(WidgetTester tester) {
+    const channel = MethodChannel('plugins.flutter.io/path_provider');
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      channel,
+      (call) async => p.join(fx.dir.path, '.device'),
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        channel,
+        null,
+      ),
+    );
+  }
+
+  /// Has the index see the book [name] as it is now.
+  Future<void> indexTold(WidgetTester tester, String name) async {
+    // What the library's index does with the book it is told of. Not under
+    // runAsync alone: a query of the page may be before it in the queue.
+    final stat = File(p.join(fx.dir.path, name)).statSync();
+    var indexed = false;
+    unawaited(
+      (db.update(db.notes)..where((note) => note.path.equals(name)))
+          .write(
+            NotesCompanion(
+              size: Value(stat.size),
+              modified: Value(stat.modified),
+            ),
+          )
+          .then((_) => indexed = true),
+    );
+    await until(tester, () => indexed);
+    index.add(null);
+  }
+
+  /// Ends a test whose books changed: one may still be being read, or about to
+  /// be told of on a timer, which is not to outlive it.
+  Future<void> close(WidgetTester tester) async {
+    await tester.pumpWidget(const SizedBox());
+    fx.session.shelf!.dispose();
+    await tester.pump();
+  }
+
   testWidgets(
     'a book of the grid opens beside the column, and Back closes it',
     (tester) async {
@@ -184,6 +233,99 @@ void main() {
       expect(page, findsNothing);
     },
   );
+
+  for (final size in [_wide, _phone]) {
+    testWidgets('a book edited from its page says so there and in the grid, '
+        '${size.width.round()} wide', (tester) async {
+      await boot(tester, size);
+      deviceFolder(tester);
+      await openPage(tester, 'Zeno.epub');
+      if (size == _phone) {
+        await tester.tap(find.byKey(const Key('local-book-menu')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('local-book-menu-edit')));
+      } else {
+        await tester.tap(find.byKey(const Key('local-book-edit-details')));
+      }
+      final title = find.byKey(const Key('details-title'));
+      await until(tester, () => title.evaluate().isNotEmpty);
+      await tester.enterText(title, 'The Conscience');
+      final year = find.byKey(const Key('details-year'));
+      await tester.ensureVisible(year);
+      await tester.enterText(year, '1923');
+      final about = find.byKey(const Key('details-description'));
+      await tester.ensureVisible(about);
+      await tester.enterText(about, 'He quits smoking.');
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('details-save')));
+      await until(tester, () => find.byType(SnackBar).evaluate().isNotEmpty);
+
+      await indexTold(tester, 'Zeno.epub');
+      Finder onPage(String text) =>
+          find.descendant(of: page, matching: find.textContaining(text));
+      await until(
+        tester,
+        () =>
+            onPage('The Conscience').evaluate().isNotEmpty &&
+            onPage('1923').evaluate().isNotEmpty &&
+            onPage('He quits smoking.').evaluate().isNotEmpty,
+      );
+      expect(back.take() || size == _phone, isTrue);
+      if (size == _phone) await tester.pageBack();
+      await tester.pumpAndSettle();
+      await until(
+        tester,
+        () => find
+            .descendant(of: grid, matching: find.text('The Conscience'))
+            .evaluate()
+            .isNotEmpty,
+      );
+      await close(tester);
+    });
+
+    testWidgets('a cover set from the page is the one of the grid, '
+        '${size.width.round()} wide', (tester) async {
+      await boot(tester, size);
+      deviceFolder(tester);
+      final picture = File(p.join(fx.dir.path, 'photo.jpg'))
+        ..writeAsBytesSync(solidJpeg(30, 48));
+      useFakeFilePicker().file = picture.path;
+      final image = find.byKey(const Key('book-cover-image'));
+      expect(image, findsNothing);
+
+      await openPage(tester, 'Zeno.epub');
+      if (size == _phone) {
+        await tester.tap(find.byKey(const Key('local-book-menu')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('local-book-menu-cover')));
+      } else {
+        await tester.tap(find.byKey(const Key('local-book-set-cover')));
+      }
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('set-cover-choose')));
+      await until(
+        tester,
+        () => find.byKey(const Key('set-cover-new')).evaluate().isNotEmpty,
+      );
+      await tester.tap(find.byKey(const Key('set-cover-set')));
+      await until(tester, () => find.byType(SnackBar).evaluate().isNotEmpty);
+
+      await indexTold(tester, 'Zeno.epub');
+      await until(
+        tester,
+        () => find.descendant(of: page, matching: image).evaluate().isNotEmpty,
+      );
+      expect(back.take() || size == _phone, isTrue);
+      if (size == _phone) await tester.pageBack();
+      await tester.pumpAndSettle();
+      // The only book of the grid that has a picture.
+      await until(
+        tester,
+        () => find.descendant(of: grid, matching: image).evaluate().isNotEmpty,
+      );
+      await close(tester);
+    });
+  }
 
   testWidgets('on a phone it is pushed, and gone once the book is opened', (
     tester,
@@ -265,6 +407,46 @@ void main() {
     await tester.tap(find.byKey(const Key('local-book-open-note')));
     await tester.pumpAndSettle();
     expect(opened, [_note]);
+  });
+
+  testWidgets('the menu and the selection write through the same notes', (
+    tester,
+  ) async {
+    await boot(tester, _wide);
+    final place = tester
+        .state<ShelfPlaceHostState>(find.byType(ShelfPlaceHost))
+        .place;
+    String note(String name) =>
+        p.url.join(defaultAnnotationsFolder, '$name - Annotation.md');
+    final told = <Set<String>>[];
+    final listening = unsaved.diskChanges.listen(told.add);
+    addTearDown(listening.cancel);
+
+    await tester.tap(tile('Zeno.epub'), buttons: kSecondaryButton);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('local-book-star-4')));
+    await until(tester, () => !place.bookActions.busy.value);
+    expect(await fx.session.readNote(note('Zeno')), contains('rating: 4'));
+
+    place.selection.start('Zeno.epub');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('selection-bar-all')));
+    await until(tester, () => place.selection.marks.length == 3);
+    await tester.tap(find.byKey(const Key('selection-bar-markRead')));
+    await until(tester, () => !place.selection.selecting);
+    for (final name in ['Dragon', 'Mockingbird', 'Zeno']) {
+      expect(await fx.session.readNote(note(name)), contains('finished: '));
+    }
+    expect(await fx.session.readNote(note('Zeno')), contains('rating: 4'));
+    // The editors are told once, of the note that was there.
+    expect(told, [
+      {p.join(fx.dir.path, note('Zeno'))},
+    ]);
+
+    // Back ends a selection before what is under it.
+    place.selection.start('Zeno.epub');
+    expect(back.take(), isTrue);
+    expect(back.take(), isFalse);
   });
 
   testWidgets('a highlight opens the book at its place', (tester) async {

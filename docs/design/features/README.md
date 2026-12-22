@@ -86,7 +86,8 @@ debug log, **trash** and **version history**.
 - **Navigation is two layers.** A destination shows when its feature is on
   *and* Navigation does not hide it; turning a feature off writes nothing
   to `navigation`, so turning it on restores the order and the visibility
-  the user had. In Navigation the row keeps its place, greyed, with
+  the user had. In Navigation the row keeps its place (since 2026-12-22 a
+  group of its own at the end), greyed, with
   **Off in Features ›** where its switch was.
 - **The areas follow the switches.** Settings drops the area of a feature
   that is off — Transcription with Audio off, Study with flashcards off,

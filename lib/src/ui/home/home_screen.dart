@@ -17,26 +17,31 @@ import 'package:niman/src/home/home_tile.dart';
 import 'package:niman/src/home/home_tile_feature.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/reading/reading_progress.dart';
-import 'package:niman/src/templates/engine.dart';
 import 'package:niman/src/ui/home/home_column.dart';
 import 'package:niman/src/ui/home/home_column_editor.dart';
-import 'package:niman/src/ui/home/home_edit_dialogs.dart';
+import 'package:niman/src/ui/home/home_edit_header.dart';
 import 'package:niman/src/ui/home/home_editing.dart';
 import 'package:niman/src/ui/home/home_grid.dart';
 import 'package:niman/src/ui/home/home_grid_editor.dart';
 import 'package:niman/src/ui/home/home_host.dart';
-import 'package:niman/src/ui/home/home_scope_switch.dart';
 import 'package:niman/src/ui/home/home_tile_view.dart';
 import 'package:niman/src/ui/home/tiles/continue_reading_tile.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
-import 'package:niman/src/ui/strings.dart';
 
 /// The Home tab's body.
 final class HomeScreen extends StatefulWidget {
   /// The Home of [host]'s library; [tab] says which tab is on screen, and
   /// [isShown], when given, whether the Home is on screen: it may stand beside
   /// the notes while another place is the tab.
-  const new({required this.host, required this.tab, this.isShown, super.key});
+  /// [editing] is on while the Home is edited: the shell turns it off with
+  /// Back.
+  const new({
+    required this.host,
+    required this.tab,
+    this.isShown,
+    this.editing,
+    super.key,
+  });
 
   /// The shell's side of the Home.
   final HomeHost host;
@@ -48,6 +53,9 @@ final class HomeScreen extends StatefulWidget {
   /// Whether the Home is on screen, asked when [tab] says it may have
   /// changed; its own tab being the one on screen when null.
   final bool Function()? isShown;
+
+  /// Whether the Home is being edited; its own when null.
+  final ValueNotifier<bool>? editing;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -63,8 +71,10 @@ final class _HomeScreenState extends State<HomeScreen> {
     null => null,
   };
 
-  /// Whether the grid is being edited, in place.
-  bool _editing = false;
+  /// Whether the Home is being edited, in place: the grid and the column
+  /// alike, so a phone turned round goes on where it was.
+  late final ValueNotifier<bool> _editing =
+      widget.editing ?? ValueNotifier(false);
 
   /// Bumped on every reload: the tiles read the library again.
   int _revision = 0;
@@ -75,6 +85,10 @@ final class _HomeScreenState extends State<HomeScreen> {
   /// Whether there is a book, a comic or a PDF begun and not finished:
   /// *Continue reading* is drawn only then (#1473).
   bool _reading = false;
+
+  /// A tile keeps what it loaded as it goes in and out of the editor: read
+  /// again there, it would blink empty under the finger that asked for it.
+  final Map<String, GlobalKey> _tiles = {};
 
   StreamSubscription<int>? _events;
   StreamSubscription<Set<String>>? _synced;
@@ -91,6 +105,7 @@ final class _HomeScreenState extends State<HomeScreen> {
     });
     widget.tab.addListener(_tabChanged);
     _home?.addListener(_homeChanged);
+    _editing.addListener(_homeChanged);
     ReadingProgress.written.addListener(_readingWritten);
     unawaited(_home?.load());
     unawaited(_loadReading());
@@ -110,6 +125,18 @@ final class _HomeScreenState extends State<HomeScreen> {
     ReadingProgress.written.removeListener(_readingWritten);
     widget.tab.removeListener(_tabChanged);
     _home?.removeListener(_homeChanged);
+    _editing.removeListener(_homeChanged);
+    if (widget.editing == null) {
+      _editing.dispose();
+    } else {
+      // The next library's Home starts as one to use. Once this frame is
+      // over: the shell draws its + by it, and cannot be told while the
+      // tree is being taken down.
+      final editing = _editing;
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => editing.value = false,
+      );
+    }
     _home?.dispose();
     unawaited(_events?.cancel());
     unawaited(_synced?.cancel());
@@ -136,6 +163,9 @@ final class _HomeScreenState extends State<HomeScreen> {
       widget.isShown?.call() ?? widget.tab.value == ShellTab.home;
 
   void _tabChanged() {
+    // Back belongs to the place on screen: the one being edited holds it
+    // only while it is that.
+    if (_editing.value) setState(() {});
     if (_visible && _stale) {
       _stale = false;
       _reload();
@@ -160,20 +190,23 @@ final class _HomeScreenState extends State<HomeScreen> {
     unawaited(_home?.load());
   }
 
-  Future<void> _editColumn(HomeEditing home) async {
-    await openHomeColumnEditor(context, home, widget.host.controller);
-    if (mounted) unawaited(home.load());
-  }
-
   @override
   Widget build(BuildContext context) {
     final home = _home;
     if (home == null || !home.loaded) return const SizedBox.shrink();
     // The tiles of a feature that is off are not built; the file keeps
     // them, so turning it back on finds the Home as it was (#1109).
-    return ValueListenableBuilder(
-      valueListenable: widget.host.controller.librarySettings.features,
-      builder: (context, features, _) => _body(home, features),
+    return PopScope(
+      canPop: !_editing.value || !_visible,
+      // The shell hears the same Back and ends the editing: it knows what
+      // else is open over the Home.
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && widget.editing == null) _editing.value = false;
+      },
+      child: ValueListenableBuilder(
+        valueListenable: widget.host.controller.librarySettings.features,
+        builder: (context, features, _) => _body(home, features),
+      ),
     );
   }
 
@@ -183,30 +216,45 @@ final class _HomeScreenState extends State<HomeScreen> {
       builder: (context, box) {
         final wide = box.maxWidth >= HomeGridMetrics.minWidth;
         Widget tile(HomeTile t, {bool fit = false}) => HomeTileView(
+          key: _tiles.putIfAbsent(t.id, GlobalKey.new),
           tile: t,
           host: widget.host,
           revision: _revision,
           fit: fit,
         );
-        final editing = wide && _editing;
+        final editing = _editing.value;
+        final floats =
+            Scaffold.maybeOf(context)?.hasFloatingActionButton ?? false;
         return SingleChildScrollView(
           key: const Key('home-screen'),
           padding: wide
               ? const EdgeInsets.fromLTRB(20, 8, 20, 20)
-              : const EdgeInsets.fromLTRB(12, 4, 12, 12),
+              // Under a phone's +, room to bring the last tile out from
+              // behind it: half a page wide, it could be all there.
+              : EdgeInsets.fromLTRB(12, 4, 12, floats ? 84 : 12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (wide)
-                _GridHeader(
+                HomeGridHeader(
                   home: home,
                   editing: editing,
-                  onEdit: (on) => setState(() => _editing = on),
+                  onEdit: (on) => _editing.value = on,
                 )
               else
-                _ColumnHeader(onEdit: () => unawaited(_editColumn(home))),
-              if (editing)
+                HomeColumnHeader(
+                  home: home,
+                  editing: editing,
+                  onEdit: (on) => _editing.value = on,
+                ),
+              if (editing && wide)
                 HomeGridEditor(
+                  editing: home,
+                  controller: widget.host.controller,
+                  tile: tile,
+                )
+              else if (editing)
+                HomeColumnEditor(
                   editing: home,
                   controller: widget.host.controller,
                   tile: tile,
@@ -219,119 +267,6 @@ final class _HomeScreenState extends State<HomeScreen> {
           ),
         );
       },
-    );
-  }
-}
-
-/// Today, said under the title or beside it.
-String _today() => formatDateTime(DateTime.now(), 'dddd D MMMM');
-
-/// The wide Home's title, today's date and the way into editing; while
-/// editing, where the Home is kept, a reset and *Done*.
-final class _GridHeader extends StatelessWidget {
-  const new({required this.home, required this.editing, required this.onEdit});
-
-  final HomeEditing home;
-  final bool editing;
-  final ValueChanged<bool> onEdit;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final muted = theme.textTheme.bodyMedium?.copyWith(
-      color: theme.colorScheme.onSurfaceVariant,
-    );
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // A Wrap, not a Row: the Home can be a pane on a wide window
-          // (#712), and the edit controls drop to a second line rather
-          // than run the header past a narrow pane's edge.
-          Wrap(
-            spacing: 12,
-            runSpacing: 4,
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    editing ? AppStrings.homeEdit : AppStrings.tabHome,
-                    style: theme.textTheme.titleLarge,
-                  ),
-                  const SizedBox(width: 12),
-                  if (!editing) Text(_today(), style: muted),
-                ],
-              ),
-              Wrap(
-                spacing: 8,
-                runSpacing: 4,
-                alignment: WrapAlignment.end,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  if (editing) ...[
-                    HomeScopeSwitch(editing: home),
-                    TextButton(
-                      key: const Key('home-reset'),
-                      onPressed: () async {
-                        if (await confirmHomeReset(context)) await home.reset();
-                      },
-                      child: Text(AppStrings.homeReset),
-                    ),
-                    FilledButton.icon(
-                      key: const Key('home-edit-done'),
-                      onPressed: () => onEdit(false),
-                      icon: const Icon(Icons.check),
-                      label: Text(AppStrings.homeEditDone),
-                    ),
-                  ] else
-                    TextButton.icon(
-                      key: const Key('home-edit'),
-                      onPressed: () => onEdit(true),
-                      icon: const Icon(Icons.edit_outlined),
-                      label: Text(AppStrings.homeEdit),
-                    ),
-                ],
-              ),
-            ],
-          ),
-          if (editing) Text(AppStrings.homeGridHint, style: muted),
-        ],
-      ),
-    );
-  }
-}
-
-/// The phone's line over the column: today's date (the app bar says
-/// *Home*) and the way into editing.
-final class _ColumnHeader extends StatelessWidget {
-  const new({required this.onEdit});
-
-  final VoidCallback onEdit;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Row(
-      children: [
-        Expanded(
-          child: Text(
-            _today(),
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ),
-        IconButton(
-          key: const Key('home-edit'),
-          tooltip: AppStrings.homeEdit,
-          onPressed: onEdit,
-          icon: const Icon(Icons.edit_outlined),
-        ),
-      ],
     );
   }
 }

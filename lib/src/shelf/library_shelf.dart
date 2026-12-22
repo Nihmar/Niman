@@ -12,6 +12,7 @@ import 'package:niman/src/db/shelf_books_table.dart';
 import 'package:niman/src/opds/download/book_origins.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/reading/reading_progress.dart';
+import 'package:niman/src/shelf/book_descriptions.dart';
 import 'package:niman/src/shelf/book_file_reader.dart';
 import 'package:niman/src/shelf/covers/book_covers.dart';
 import 'package:niman/src/shelf/grid/library_shelf_grid.dart';
@@ -56,7 +57,8 @@ final class LibraryShelf {
     BookCovers? covers,
     this._timer = Timer.new,
     this.coalesce = const Duration(milliseconds: 250),
-  }) : covers = covers ?? BookCovers(root: root, holds: holds) {
+  }) : covers = covers ?? BookCovers(root: root, holds: holds),
+       descriptions = BookDescriptions(root: root, holds: holds) {
     queries = ShelfBookQueries(_db);
     _grid = LibraryShelfGrid(root: root, db: _db);
     _queue = ShelfBookQueue(
@@ -99,6 +101,9 @@ final class LibraryShelf {
   /// The books' covers, made when one is asked for and kept on the device.
   final BookCovers covers;
 
+  /// What the books are about, read off their files when one is asked for.
+  final BookDescriptions descriptions;
+
   final IndexDatabase _db;
   final ShelfBookWrites _beside;
   final ShelfTimer _timer;
@@ -110,6 +115,10 @@ final class LibraryShelf {
   Future<void>? _wanting;
   Timer? _announcing;
   bool _disposed = false;
+
+  // How many runs hold the signal back, and whether one was asked meanwhile.
+  int _quiet = 0;
+  bool _asked = false;
 
   static const AppLogger _log = AppLogger(name: 'shelf');
 
@@ -170,7 +179,25 @@ final class LibraryShelf {
     )).books.isNotEmpty;
   }
 
+  /// Runs [run], many changes to the books that are one to who looks at them:
+  /// [changes] says nothing until it ends, and then once.
+  Future<T> quietly<T>(Future<T> Function() run) async {
+    _quiet++;
+    try {
+      return await run();
+    } finally {
+      if (--_quiet == 0 && _asked) {
+        _asked = false;
+        _announce();
+      }
+    }
+  }
+
   void _announce() {
+    if (_quiet > 0) {
+      _asked = true;
+      return;
+    }
     // Before the Shelf asks there is nothing for it to look at again.
     if (_disposed || _wanting == null || _announcing != null) return;
     if (!_changes.hasListener) return;

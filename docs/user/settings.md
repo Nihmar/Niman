@@ -89,50 +89,70 @@ in [Features](features.md): off, the area is not listed.
 
 ### Navigation
 
-**Settings → Navigation** orders the phone's bottom bar and the
-desktop's rail, and hides the destinations you do not use: drag a row by
-its handle to move it, flip its switch to hide it. The same entries mean
-different things on a wide window: Notes, Search (and the tag tree behind
-it) and [Study](flashcards.md#study-the-decks) are **sidebar views** — they swap what the left panel shows while the
-open notes and the right panel stay — and Home, Todo, the Journal and Books are **content
+**Settings → Navigation** is one list of the places, each in it once, under
+where it ends up on a phone:
+
+- **In the bar** — the places of the [bottom bar](platforms.md#the-phones-bar),
+  four at most and one at least; the count is at the title's right (*4 of 4*).
+- **Under More** — the tiles of the bar's **More** sheet, Settings among them.
+- **Hidden** — in neither. A hidden place is still in the command palette.
+
+On a computer or a tablet the rail, the column on the left, shows all but the
+hidden ones, in the order of the list; it keeps Settings at its foot, under the
+trash, and the library, **New** and the trash are on it whatever the list says.
+(A quick note that an earlier version left in the bar but off the rail stays so
+until you move it.)
+
+Drag a row by its handle, within a section or from one to another. The **⋮** at
+its end has the same moves without a drag: *Move to the bar*, *Move under
+More*, *Hide*, *Move up* and *Move down*, the ones that cannot be made greyed
+with the reason under them. Dropping a fifth place in the bar is refused — the
+row goes back, and a message says to take one out first — and so is taking the
+last one out. Search cannot stand in the bar (the magnifier on every place is
+its way in there), and neither can Settings, which has a lock: it can be moved
+about under More, never hidden. Hiding a place of the bar, or moving it under
+More, leaves the bar with one less: no other place takes its room by itself.
+
+Over the list, a phone shows the bar it makes, and a wide window has the rail
+beside it. The list is the same on every device, since the choice is the
+library's: a desktop can arrange the bar of the phone. **Only on this device**
+keeps an arrangement of its own here, and **This library** goes back to the
+shared one.
+
+**A place is missing from my phone: where is it?** Look for it in the list. In
+**Under More**, it is behind the bar's **More**; in **Hidden**, drag it out, or
+use *Move to the bar* or *Move under More* in its **⋮**; in the group at the
+end, *Off in this library*, its feature is switched off, and **Features ›** goes
+to the switch. A place hidden from the rail of a computer (below) is hidden on
+the phones that share the library too.
+
+They start in this order: Home, Notes, Todo and Journal in the bar;
+[Books](shelf.md), Study and Settings under More; Search and Quick note
+hidden: the [search box](search.md#one-search) in the title bar and **New** are
+the way to them (Search is also `Ctrl+Shift+F`, Quick note `Ctrl+8`). Until you
+choose, the bar is the first four places of the order that are shown. An
+arrangement you saved keeps what you chose; a destination it does not know yet
+takes the default and shows after the one that comes before it here.
+
+A destination whose feature is switched off in [Features](features.md) is not
+in the three sections: it stands apart at the end, greyed, under *Off in this
+library*, with **Features ›** at its right. Nothing is written for it, so
+turning the feature on restores what you had.
+
+On a wide window the rail's own menu — a right click, or a long press, on a
+place — has **Hide from the rail**, which is the same as *Hide* here (in this
+device's arrangement when it has one, else the library's): the place on screen
+gives way, and the row is greyed, saying why, when the place cannot be hidden
+([platforms](platforms.md#destinations)).
+
+The places mean different things on a wide window: Notes, Search (and the tag
+tree behind it) and [Study](flashcards.md#study-the-decks) are **sidebar
+views** — they swap what the left panel shows while the open notes and the
+right panel stay — and Home, Todo, the Journal and Books are **content
 destinations**, opening as a pinned tab in the focused pane; each has the left
 column that suits it — Todo its task views, the Journal its month and its latest
 entries, Books the read states and the catalogs, Home none —
-([platforms](platforms.md#destinations)). Settings cannot be
-hidden (it shows a lock), but it can be moved; the rail keeps it at its
-foot, under the trash, either way, and the library, **New** and the trash
-are on the rail whatever the list says. At least one destination
-besides Settings stays shown: its switch is off-limits while it is the
-last one. The bar or the rail under or
-beside the list is a preview of the result. On a wide window the rail's
-own menu — a right click, or a long press, on a place — has **Hide from the
-rail**, which writes the same layout (this device's when it has one, else the
-library's): the place on screen gives way as it does here, and the entry is
-shown disabled while only two destinations are left
 ([platforms](platforms.md#destinations)).
-
-They start in this order: Home, Notes, Todo, Journal, [Books](shelf.md),
-Study, Search, Quick note, Settings. Search and Quick note start **off**:
-the [search box](search.md#one-search) in the title bar and **New** are the
-way to them (Search is also `Ctrl+Shift+F`, Quick note `Ctrl+8`), and their
-switches here are off, to turn on. A layout you saved keeps what you chose for
-them; a destination it does not know yet takes the default and shows after
-the one that comes before it here.
-
-A destination whose feature is switched off in
-[Features](features.md) stays in this list, greyed, *Off in this library*,
-with **Off in Features ›** where its switch was; nothing is written to the
-layout for it, so turning the feature on restores what you had.
-
-**Phone bar** is the group of switches under the list: it chooses which places
-stand in the phone's bottom bar, four at most, and the others are under **More**
-([platforms](platforms.md#the-phones-bar)). Every place can be put in or out, and so
-can the quick note, which is not in the bar until you put it there. The bar
-shows them in the order of the list above; a place you hide is not in it, and
-not filled in by another one you did not choose. One place at least stays in the bar,
-and a fifth cannot go in until one is out. The group is on every window, since
-the choice is the library's (or this device's, with **Only on this device**),
-and a desktop can make it for the phone; the preview under the list shows the phone's bar on a phone.
 
 A hidden destination is still in the command palette (*Go to: …*) and
 keeps its key. On a phone it opens as a page, with a back arrow to where you
@@ -203,7 +223,7 @@ sync) in `.niman/settings.json`.
 | `features` | none (= every feature on) | The switches that are off, by id: `{"todo": false}` (**Settings → Features**); an absent id reads as on, so a feature a later build adds is born on, and an id this build does not know is kept. Written only once a switch has been flipped (see [features](features.md)) |
 | `savedSearches` | [] (key absent) | The searches saved in Search (#1462), in the order they are listed: `[{"query": "#work in:Projects", "name": "Work"}]`, the `name` optional. The query is the text of the search box. An entry may be written as the bare query text; an entry this build cannot read (no query) is dropped, and the keys of an entry it does not know are kept. Written only once there is one (see [search](search.md#recent-and-saved-searches)) |
 | `featuresReviewed` | false | Whether the Features introduction has been through its screen: written when the screen is left, never when it opens, and synced with the library |
-| `navigation` | none (= every destination, in the shipped order) | The bar's and the rail's order, hidden destinations and start (**Settings → Navigation**): `{"order": [names], "hidden": [names], "start": name, "bar": [names]}`, where `bar` (**Phone bar**) is absent for the first four places in the order, with the names, as shipped, `home`, `files`, `todo`, `journal`, `shelf`, `study`, `search`, `quicknote` and `settings`, where `search` and `quicknote` start hidden and `start` (**Opens on**) is absent for Notes (`files`); a destination a later build adds goes in after its default neighbour, shown, and a name this build does not know is kept |
+| `navigation` | none (= every destination, in the shipped order) | The bar's and the rail's order, hidden destinations and start (**Settings → Navigation**): `{"order": [names], "hidden": [names], "start": name, "bar": [names]}`, where `order` is the sections one after the other, `hidden` the third of them, and `bar` (**In the bar**) is absent for the first four places in the order, with the names, as shipped, `home`, `files`, `todo`, `journal`, `shelf`, `study`, `search`, `quicknote` and `settings`, where `search` and `quicknote` start hidden and `start` (**Opens on**) is absent for Notes (`files`); a destination a later build adds goes in after its default neighbour, shown, and a name this build does not know is kept |
 
 The **Diagnostics and info** area also carries the first run again
 (#266): *What Niman can do* reopens the welcome deck read-only, and
@@ -262,7 +282,7 @@ leave the file at its next write.
 | `comicShowClock` | false | Full screen shows the time of day over the comic |
 | `comicShowBattery` | false | Full screen shows the battery level beside the clock |
 | `deviceNavigation` | none (= the library's `navigation`) | This device's own navigation, same shape as `navigation`, set by **Only on this device**; while there, it wins |
-| `deviceHome` | none (= the library's Home) | This device's own Home, the object `.niman/home.json` would hold, set by **Only on this device**; while there, it wins |
+| `deviceHome` | none (= the library's Home) | This device's own Home, the object `.niman/home.json` would hold, the phone's sizes with it, set by **Only on this device**; while there, it wins |
 
 The five folder keys — `listNoteFolder`, `templateFolder`,
 `attachmentsFolder`, `annotationsFolder`, `captureFolder` — are paths

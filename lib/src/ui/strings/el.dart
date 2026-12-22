@@ -963,6 +963,110 @@ final class GreekStrings extends Strings {
   String get epubReviewKeepWriting => 'Συνέχεια γραφής';
 
   @override
+  String get epubCoverMenu => 'Ορισμός εξωφύλλου…';
+
+  @override
+  String get epubCoverTitle => 'Ορισμός εξωφύλλου';
+
+  @override
+  String get epubCoverCurrent => 'Τρέχον εξώφυλλο';
+
+  @override
+  String get epubCoverNew => 'Νέο εξώφυλλο';
+
+  @override
+  String get epubCoverChoose => 'Επιλογή εικόνας…';
+
+  @override
+  String get epubCoverPaste => 'Επικόλληση εικόνας';
+
+  @override
+  String get epubCoverLink => 'Διεύθυνση εικόνας';
+
+  @override
+  String get epubCoverClipboardEmpty => 'Δεν υπάρχει εικόνα στο πρόχειρο.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Αυτή δεν είναι εικόνα που μπορεί να διαβάσει το Niman.';
+
+  @override
+  String get epubCoverTooLarge => 'Αυτή η εικόνα είναι πολύ μεγάλη.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'Το βιβλίο βρίσκεται υπό επεξεργασία ή έχει αλλαγές που δεν έχουν '
+      'αποθηκευτεί. Αποθηκεύστε ή απορρίψτε τις και μετά δοκιμάστε ξανά.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'Στο μεταξύ το βιβλίο άλλαξε στον δίσκο και δεν γράφτηκε τίποτα. '
+      'Δοκιμάστε ξανά.';
+
+  @override
+  String get epubCoverSet => 'Το εξώφυλλο ορίστηκε.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Το εξώφυλλο ορίστηκε. Το βιβλίο όπως ήταν βρίσκεται στον κάδο.';
+
+  @override
+  String get epubDetailsMenu => 'Επεξεργασία στοιχείων…';
+
+  @override
+  String get epubDetailsTitle => 'Επεξεργασία στοιχείων';
+
+  @override
+  String get epubDetailsTitleMissing => 'Ένα βιβλίο χρειάζεται τίτλο.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Προσθήκη συγγραφέα';
+
+  @override
+  String get epubDetailsSortedAs => 'Ταξινόμηση ως';
+
+  @override
+  String get epubDetailsNumber => 'Αριθμός';
+
+  @override
+  String get epubDetailsNumberWrong =>
+      'Γράψτε έναν αριθμό, για παράδειγμα 3 ή 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Έτος';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Γράψτε το έτος με ψηφία, για παράδειγμα 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Εκδότης';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Γράψτε έναν κωδικό γλώσσας, για παράδειγμα el, en ή pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Θέματα';
+
+  @override
+  String get epubDetailsAddSubject => 'Προσθήκη θέματος';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Αυτή η περιγραφή έχει μορφοποίηση, που χάνεται αν την αλλάξετε.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Αποθηκεύτηκε στο βιβλίο. Το βιβλίο όπως ήταν βρίσκεται στον κάδο.';
+
+  @override
+  String get shelfDescriptionMore => 'Εμφάνιση περισσότερων';
+
+  @override
+  String get shelfDescriptionLess => 'Εμφάνιση λιγότερων';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Δεν τοποθετήθηκε: μένει στο πρόχειρό σας';
 
@@ -5258,6 +5362,47 @@ final class GreekStrings extends Strings {
   String get highlightPink => 'Ροζ';
 
   @override
+  String get selectionListen => 'Ακρόαση';
+
+  @override
+  String get highlightInYellow => 'Επισήμανση με κίτρινο';
+
+  @override
+  String get highlightInGreen => 'Επισήμανση με πράσινο';
+
+  @override
+  String get highlightInBlue => 'Επισήμανση με μπλε';
+
+  @override
+  String get highlightInPink => 'Επισήμανση με ροζ';
+
+  @override
+  String get otherApps => 'Άλλες εφαρμογές';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Μεταφραστές, βοηθοί, αναζήτηση: 1 εφαρμογή'
+      : 'Μεταφραστές, βοηθοί, αναζήτηση: $count εφαρμογές';
+
+  @override
+  String get otherAppsPinned => 'Καρφιτσωμένες';
+
+  @override
+  String get otherAppsAll => 'Όλες';
+
+  @override
+  String get otherAppsPinHint =>
+      'Η πινέζα βάζει μια εφαρμογή στο πρώτο φύλλο, πάνω από τις «Άλλες '
+      'εφαρμογές».';
+
+  @override
+  String otherAppsFailed(String app) =>
+      'Η εφαρμογή $app δεν μπόρεσε να λάβει το κείμενο';
+
+  @override
+  String get otherAppsBack => 'Πίσω στα Περισσότερα';
+
+  @override
   String get highlightCopy => 'Αντιγραφή';
 
   @override
@@ -5287,8 +5432,9 @@ final class GreekStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Η σειρά της πλοήγησης και οι προορισμοί που δείχνει. Ένας κρυμμένος '
-      'μένει στην παλέτα εντολών.';
+      'Σύρετε ένα μέρος εκεί που το θέλετε· ένα κρυφό μένει στην παλέτα '
+      'εντολών. Σε υπολογιστή η στήλη αριστερά τα δείχνει όλα εκτός από τα '
+      'κρυφά, με αυτή τη σειρά.';
 
   @override
   String get navigationScopeLibrary => 'Αυτή η βιβλιοθήκη';
@@ -5301,9 +5447,24 @@ final class GreekStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Γραμμή τηλεφώνου';
   @override
-  String get navigationPhoneBarHint =>
-      'Έως τέσσερα μέρη μένουν στη γραμμή, τα υπόλοιπα είναι στο '
-      '«Περισσότερα».';
+  String get navigationSectionBar => 'Στη γραμμή';
+  @override
+  String get navigationSectionMore => 'Στο «Περισσότερα»';
+  @override
+  String get navigationSectionHidden => 'Κρυφά';
+  @override
+  String get navigationNothingHidden => 'Τίποτα δεν είναι κρυφό';
+  @override
+  String get navigationMoveToBar => 'Μετακίνηση στη γραμμή';
+  @override
+  String get navigationMoveUnderMore => 'Μετακίνηση στο «Περισσότερα»';
+  @override
+  String get navigationBarFull =>
+      'Η γραμμή χωράει τέσσερα μέρη: βγάλτε πρώτα ένα';
+  @override
+  String get navigationLastInBar => 'Ένα μέρος μένει πάντα στη γραμμή';
+  @override
+  String navigationNotInBar(String place) => 'Δεν μπαίνει στη γραμμή: $place';
   @override
   String backToPlace(String place) => 'πίσω στο $place';
   @override
@@ -5751,8 +5912,8 @@ final class GreekStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Σύρε μια λαβή για αναδιάταξη. Ένας διακόπτης εμφανίζει ή κρύβει ένα '
-      'πλακίδιο σε κάθε συσκευή.';
+      'Κράτησε πατημένο ένα πλακίδιο και σύρε το για να το μετακινήσεις. '
+      'Σύρε τη γωνία του για να αλλάξεις μέγεθος.';
 
   @override
   String get homeActionAdd => 'Προσθήκη ενέργειας';
@@ -7098,6 +7259,15 @@ final class GreekStrings extends Strings {
   @override
   String get shelfVerdictFailed =>
       'Δεν ήταν δυνατή η εγγραφή της σημείωσης του βιβλίου';
+  @override
+  String get shelfSaveCopy => 'Αποθήκευση αντιγράφου…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Απέτυχε για $failed από $total βιβλία';
+  @override
+  String get shelfTrashOff =>
+      'Η σκουπιδιέρα είναι απενεργοποιημένη: ένα βιβλίο που διαγράφεται εδώ '
+      'δεν θα μπορούσε να ανακτηθεί';
   @override
   String get shelfOpenPlace => 'Άνοιγμα του σημείου';
   @override

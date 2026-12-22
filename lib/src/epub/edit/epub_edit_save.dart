@@ -28,7 +28,8 @@ typedef EpubPublish = Future<FileReplacement> Function(
 
 /// Writes the book at [path] again with the entries of [replacements] (by
 /// their names in the zip) holding the bytes they map to, and everything
-/// else as it was.
+/// else as it was. The files of [added] are put in and those of [removed]
+/// taken out: a chapter's text needs neither, a cover may need both.
 ///
 /// [opened] is the stamp of the book when it was opened: if the file is not
 /// that one any more, nothing is written ([EpubChangedOnDisk]). The new
@@ -48,6 +49,8 @@ Future<FileReplacement> saveEpubEdits({
   required DiskStamp opened,
   required Map<String, Uint8List> replacements,
   required EpubPublish publish,
+  Map<String, Uint8List> added = const {},
+  Set<String> removed = const {},
   EpubVerifier? verify,
 }) async {
   if (replacements.isEmpty) {
@@ -67,6 +70,8 @@ Future<FileReplacement> saveEpubEdits({
         opened: opened,
         replacements: replacements,
         temp: tempPath,
+        added: added,
+        removed: removed,
         verify: verify,
       ),
     );

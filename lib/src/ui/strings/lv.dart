@@ -913,6 +913,109 @@ final class LatvianStrings extends Strings {
   String get epubReviewKeepWriting => 'Rakstīt tālāk';
 
   @override
+  String get epubCoverMenu => 'Iestatīt vāku…';
+
+  @override
+  String get epubCoverTitle => 'Iestatīt vāku';
+
+  @override
+  String get epubCoverCurrent => 'Pašreizējais vāks';
+
+  @override
+  String get epubCoverNew => 'Jaunais vāks';
+
+  @override
+  String get epubCoverChoose => 'Izvēlēties attēlu…';
+
+  @override
+  String get epubCoverPaste => 'Ielīmēt attēlu';
+
+  @override
+  String get epubCoverLink => 'Attēla adrese';
+
+  @override
+  String get epubCoverClipboardEmpty => 'Starpliktuvē nav attēla.';
+
+  @override
+  String get epubCoverNotAPicture => 'Šis nav attēls, ko Niman var nolasīt.';
+
+  @override
+  String get epubCoverTooLarge => 'Šis attēls ir pārāk liels.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'Šī grāmata tiek rediģēta vai tajā ir nesaglabātas izmaiņas. '
+      'Saglabājiet vai atmetiet tās un pēc tam mēģiniet vēlreiz.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'Pa to laiku grāmata diskā mainījās, un nekas netika ierakstīts. '
+      'Mēģiniet vēlreiz.';
+
+  @override
+  String get epubCoverSet => 'Vāks iestatīts.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Vāks iestatīts. Grāmata tādā veidā, kāda tā bija, ir atkritnē.';
+
+  @override
+  String get epubDetailsMenu => 'Rediģēt informāciju…';
+
+  @override
+  String get epubDetailsTitle => 'Rediģēt informāciju';
+
+  @override
+  String get epubDetailsTitleMissing => 'Grāmatai ir vajadzīgs nosaukums.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Pievienot autoru';
+
+  @override
+  String get epubDetailsSortedAs => 'Kārtot kā';
+
+  @override
+  String get epubDetailsNumber => 'Numurs';
+
+  @override
+  String get epubDetailsNumberWrong =>
+      'Ierakstiet skaitli, piemēram, 3 vai 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Gads';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Ierakstiet gadu ar cipariem, piemēram, 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Izdevējs';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Ierakstiet valodas kodu, piemēram, lv, en vai pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Temati';
+
+  @override
+  String get epubDetailsAddSubject => 'Pievienot tematu';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Šim aprakstam ir formatējums, kas zūd, ja to maināt.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Saglabāts grāmatā. Grāmata tādā veidā, kāda tā bija, ir atkritnē.';
+
+  @override
+  String get shelfDescriptionMore => 'Rādīt vairāk';
+
+  @override
+  String get shelfDescriptionLess => 'Rādīt mazāk';
+
+  @override
   String get epubReviewUnplacedNote => 'Nenovietots: paliek jūsu melnrakstā';
 
   @override
@@ -5054,6 +5157,43 @@ final class LatvianStrings extends Strings {
   String get highlightPink => 'Rozā';
 
   @override
+  String get selectionListen => 'Klausīties';
+
+  @override
+  String get highlightInYellow => 'Izcelt dzeltenā krāsā';
+
+  @override
+  String get highlightInGreen => 'Izcelt zaļā krāsā';
+
+  @override
+  String get highlightInBlue => 'Izcelt zilā krāsā';
+
+  @override
+  String get highlightInPink => 'Izcelt rozā krāsā';
+
+  @override
+  String get otherApps => 'Citas lietotnes';
+
+  @override
+  String otherAppsCount(int count) => 'Tulkotāji, palīgi, meklēšana · $count';
+
+  @override
+  String get otherAppsPinned => 'Piespraustās';
+
+  @override
+  String get otherAppsAll => 'Visas';
+
+  @override
+  String get otherAppsPinHint =>
+      'Kniepadata novieto lietotni pirmajā lapā, virs “Citas lietotnes”.';
+
+  @override
+  String otherAppsFailed(String app) => '$app nevarēja saņemt tekstu';
+
+  @override
+  String get otherAppsBack => 'Atpakaļ uz Vairāk';
+
+  @override
   String get highlightCopy => 'Kopēt';
 
   @override
@@ -5083,8 +5223,8 @@ final class LatvianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Navigācijas secība un galamērķi, ko tā rāda. Paslēpts galamērķis '
-      'paliek komandu paletē.';
+      'Velc vietu tur, kur to vēlies; paslēpta vieta paliek komandu paletē. '
+      'Datorā kolonna pa kreisi rāda visas, izņemot paslēptās, šādā secībā.';
 
   @override
   String get navigationScopeLibrary => 'Šī bibliotēka';
@@ -5097,8 +5237,24 @@ final class LatvianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Tālruņa josla';
   @override
-  String get navigationPhoneBarHint =>
-      'Joslā ir līdz četrām vietām, pārējās ir sadaļā „Vairāk“.';
+  String get navigationSectionBar => 'Joslā';
+  @override
+  String get navigationSectionMore => 'Sadaļā „Vairāk“';
+  @override
+  String get navigationSectionHidden => 'Paslēptās';
+  @override
+  String get navigationNothingHidden => 'Nekas nav paslēpts';
+  @override
+  String get navigationMoveToBar => 'Pārvietot uz joslu';
+  @override
+  String get navigationMoveUnderMore => 'Pārvietot uz „Vairāk“';
+  @override
+  String get navigationBarFull =>
+      'Joslā ietilpst četras vietas: vispirms izņem vienu';
+  @override
+  String get navigationLastInBar => 'Viena vieta vienmēr paliek joslā';
+  @override
+  String navigationNotInBar(String place) => '$place nevar atrasties joslā';
   @override
   String backToPlace(String place) => 'atpakaļ uz $place';
   @override
@@ -5538,8 +5694,8 @@ final class LatvianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Velciet turi, lai mainītu secību. Slēdzis rāda vai paslēpj flīzi '
-      'visās ierīcēs.';
+      'Turiet flīzi nospiestu un velciet, lai to pārvietotu. Velciet tās '
+      'stūri, lai mainītu izmēru.';
 
   @override
   String get homeActionAdd => 'Pievienot darbību';
@@ -6865,6 +7021,14 @@ final class LatvianStrings extends Strings {
   String get shelfBookDetails => 'Par grāmatu';
   @override
   String get shelfVerdictFailed => 'Grāmatas piezīmi neizdevās ierakstīt';
+  @override
+  String get shelfSaveCopy => 'Saglabāt kopiju…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Neizdevās $failed no $total grāmatām';
+  @override
+  String get shelfTrashOff =>
+      'Konteiners ir izslēgts: šeit izdzēstu grāmatu nevarētu atgūt';
   @override
   String get shelfOpenPlace => 'Atvērt vietu';
   @override

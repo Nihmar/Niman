@@ -4,7 +4,9 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/ui/file_icon.dart';
 import 'package:niman/src/ui/home/home_tile_frame.dart';
+import 'package:niman/src/ui/home/home_tile_room.dart';
 import 'package:path/path.dart' as p;
 
 /// One row: the note's path, what it is called, and a short text at the
@@ -26,12 +28,17 @@ final class HomeNoteList extends StatelessWidget {
     required this.rows,
     required this.onOpen,
     required this.empty,
-    this.icon = Icons.description_outlined,
+    this.icon,
+    this.endFrom = narrowHomeTile,
     super.key,
   });
 
   /// The notes, in order.
   final List<HomeNoteRow> rows;
+
+  /// The width from which a row has room for its `end`: under it
+  /// the title takes the whole row.
+  final double endFrom;
 
   /// Opens a note by path.
   final void Function(String path) onOpen;
@@ -39,8 +46,8 @@ final class HomeNoteList extends StatelessWidget {
   /// What the tile says with no note.
   final String empty;
 
-  /// The rows' icon.
-  final IconData icon;
+  /// The one icon every row wears, or null for each file's own.
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -52,6 +59,16 @@ final class HomeNoteList extends StatelessWidget {
     );
     // Not scrollable: a tile shows what its height holds, and a scroll
     // inside the phone's scrolling column would fight it.
+    return LayoutBuilder(
+      builder: (context, box) => _list(
+        theme,
+        muted,
+        ends: homeTileHolds(context, box.maxWidth, endFrom),
+      ),
+    );
+  }
+
+  Widget _list(ThemeData theme, TextStyle? muted, {required bool ends}) {
     return ListView(
       padding: EdgeInsets.zero,
       physics: const NeverScrollableScrollPhysics(),
@@ -65,7 +82,11 @@ final class HomeNoteList extends StatelessWidget {
               height: 32,
               child: Row(
                 children: [
-                  Icon(icon, size: 16, color: theme.colorScheme.outline),
+                  Icon(
+                    icon ?? fileIconFor(row.path),
+                    size: 16,
+                    color: theme.colorScheme.outline,
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -74,7 +95,7 @@ final class HomeNoteList extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  if (row.end case final text?) ...[
+                  if (row.end case final text? when ends) ...[
                     const SizedBox(width: 8),
                     Text(text, style: muted),
                   ],

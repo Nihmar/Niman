@@ -258,7 +258,6 @@ final class EpubPaneState extends State<EpubPane> {
     _document = null;
     _buffer = null;
     _edit.reset();
-    _contents.load(const []);
     _dropProgress();
     _dropAloud();
     _find.detach();
@@ -305,6 +304,7 @@ final class EpubPaneState extends State<EpubPane> {
 
   Future<void> _open() async {
     final open = ++_opens;
+    _contents.expect(coming: true);
     _followMarks();
     _fromStart = false;
     final reading = _reading = widget.readingTracker();
@@ -354,6 +354,7 @@ final class EpubPaneState extends State<EpubPane> {
     } on Object catch (error) {
       _log.warning('could not read ${widget.path}: $error');
       if (!mounted || open != _opens) return;
+      _contents.expect(coming: false);
       setState(() => _failed = true);
     }
   }

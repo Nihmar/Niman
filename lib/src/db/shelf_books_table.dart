@@ -12,7 +12,8 @@
 /// Not a drift table: declaring one is a schema bump, and an upgrade of the
 /// index file is a wipe and a full rescan. A new or upgraded file gets the
 /// tables as it is created, empty; an older one gets them, filled from the
-/// rows on hand, behind the tree once the library is open.
+/// rows on hand, behind the tree once the library is open. What was added to
+/// the tables since is added to them there too ([ensureShelfBooks]).
 library;
 
 import 'package:drift/drift.dart';
@@ -37,7 +38,22 @@ const int shelfBookFailed = 2;
 /// is, so that such books come after the others.
 const String shelfNoKey = '\u{10FFFF}';
 
-const String _createBooks =
+/// The key of a book of no known year. The others have their year below
+/// zero, so that the newest is first and these are last.
+const int shelfNoYearKey = 1;
+
+/// The columns that tables made before them lack, with their types.
+const Map<String, String> _addedColumns = {
+  'year': 'INTEGER',
+  'year_key': 'INTEGER NOT NULL DEFAULT $shelfNoYearKey',
+  'publisher': 'TEXT',
+  'publisher_key': 'TEXT',
+};
+
+Iterable<String> get _added =>
+    _addedColumns.entries.map((column) => '${column.key} ${column.value}');
+
+final String _createBooks =
     'CREATE TABLE IF NOT EXISTS $shelfBooksTable ( '
     'id INTEGER NOT NULL PRIMARY KEY, '
     'kind INTEGER NOT NULL, '
@@ -55,7 +71,8 @@ const String _createBooks =
     "series_index_key TEXT NOT NULL DEFAULT '', "
     'language TEXT, '
     'identifier TEXT, '
-    'fingerprint TEXT)';
+    'fingerprint TEXT, '
+    '${_added.join(', ')})';
 
 const String _createAuthors =
     'CREATE TABLE IF NOT EXISTS $shelfAuthorsTable ( '
@@ -77,6 +94,9 @@ final List<String> _createIndexes = [
   _books('kind_added', 'kind, added, id'),
   _books('series', 'series_key, series_index_key, title_key, id'),
   _books('kind_series', 'kind, series_key, series_index_key, title_key, id'),
+  _books('year', 'year_key, title_key, id'),
+  _books('kind_year', 'kind, year_key, title_key, id'),
+  _books('publisher', 'publisher_key, publisher', 'publisher_key IS NOT NULL'),
   _books('waiting', 'modified, id', 'state = $shelfBookWaiting'),
   _createAuthorsIndex,
 ];
@@ -89,12 +109,17 @@ String _books(String name, String columns, [String? where]) =>
     'CREATE INDEX IF NOT EXISTS shelf_books_$name ON $shelfBooksTable '
     '($columns)${where == null ? '' : ' WHERE $where'}';
 
+// `BookKind.stored`.
+const int _epub = 0;
+const int _comic = 2;
+
 /// The stored kind of the file named [name] (`BookKind.stored`), NULL for a
 /// file that is no book: `BookKind.of`, in SQL.
 String _kindOf(String name) =>
-    "CASE WHEN lower(substr($name, -5)) = '.epub' THEN 0 "
+    "CASE WHEN lower(substr($name, -5)) = '.epub' THEN $_epub "
     "WHEN lower(substr($name, -4)) = '.pdf' THEN 1 "
-    "WHEN lower(substr($name, -4)) IN ('.cbz', '.cbr', '.cb7', '.cbt') THEN 2 "
+    "WHEN lower(substr($name, -4)) IN ('.cbz', '.cbr', '.cb7', '.cbt') "
+    'THEN $_comic '
     'END';
 
 String _isBook(String row) =>
@@ -160,27 +185,57 @@ Future<void> createShelfBooks(DatabaseConnectionUser db) async {
   }
 }
 
-/// Whether [db] keeps the books.
-Future<bool> hasShelfBooks(DatabaseConnectionUser db) async =>
-    (await db
-            .customSelect(
-              "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?",
-              variables: [Variable.withString(shelfBooksTable)],
-            )
-            .get())
-        .isNotEmpty;
+/// How far the tables of a file have come.
+enum _Tables {
+  /// It has none.
+  none,
+
+  /// It has them from before a column of theirs.
+  older,
+
+  /// It has them.
+  whole,
+}
+
+Future<_Tables> _tablesOf(DatabaseConnectionUser db) async {
+  final rows = await db
+      .customSelect("SELECT name FROM pragma_table_info('$shelfBooksTable')")
+      .get();
+  if (rows.isEmpty) return _Tables.none;
+  final has = {for (final row in rows) row.read<String>('name')};
+  return has.containsAll(_addedColumns.keys) ? _Tables.whole : _Tables.older;
+}
 
 /// Makes the tables on a file from before them, filled from the rows on hand
 /// in the same transaction as the triggers, so no write falls between the
-/// fill and the keeping; nothing where they exist.
+/// fill and the keeping; nothing where they are whole.
+///
+/// Tables from before a column get it, and the books that may say what goes
+/// in it wait to be read again, once: they show what they did until then, by
+/// the covers they have. A PDF says nothing of the kind.
 Future<void> ensureShelfBooks(GeneratedDatabase db) async {
-  if (await hasShelfBooks(db)) return;
+  if (await _tablesOf(db) == _Tables.whole) return;
   await db.transaction(() async {
-    if (await hasShelfBooks(db)) return;
-    await createShelfBooks(db);
-    await db.customStatement(
-      'INSERT INTO $shelfBooksTable $_columns SELECT ${_values('n')} '
-      'FROM notes AS n WHERE ${_isBook('n')}',
-    );
+    switch (await _tablesOf(db)) {
+      case _Tables.whole:
+        return;
+      case _Tables.none:
+        await createShelfBooks(db);
+        await db.customStatement(
+          'INSERT INTO $shelfBooksTable $_columns SELECT ${_values('n')} '
+          'FROM notes AS n WHERE ${_isBook('n')}',
+        );
+      case _Tables.older:
+        for (final column in _added) {
+          await db.customStatement(
+            'ALTER TABLE $shelfBooksTable ADD COLUMN $column',
+          );
+        }
+        await createShelfBooks(db);
+        await db.customStatement(
+          'UPDATE $shelfBooksTable SET state = $shelfBookWaiting '
+          'WHERE state = $shelfBookRead AND kind IN ($_epub, $_comic)',
+        );
+    }
   });
 }

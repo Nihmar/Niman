@@ -15,8 +15,9 @@ import 'package:niman/src/epub/edit/partial_file_blocking.dart';
 import 'package:niman/src/epub/edit/zip_patch.dart';
 import 'package:niman/src/epub/edit/zip_unsupported.dart';
 
-/// Writes the book at [path], with [replacements] in place, to [temp], and
-/// checks what was written. Synchronous: it runs in an isolate.
+/// Writes the book at [path], with [replacements] in place, the files of
+/// [added] put in and those of [removed] left out, to [temp], and checks what
+/// was written. Synchronous: it runs in an isolate.
 ///
 /// The book must still be the file [opened] stamped, and must be one that
 /// may be edited. Throws an [EpubSaveFailure] (or a [ZipEntryNotReplaceable]
@@ -27,6 +28,8 @@ void prepareEpubEdit({
   required DiskStamp opened,
   required Map<String, Uint8List> replacements,
   required String temp,
+  Map<String, Uint8List> added = const {},
+  Set<String> removed = const {},
   EpubVerifier? verify,
 }) {
   try {
@@ -35,7 +38,7 @@ void prepareEpubEdit({
     if (check.refusal case final reason?) {
       throw EpubEditRefused(reason, check.detail);
     }
-    for (final name in replacements.keys) {
+    for (final name in [...replacements.keys, ...removed]) {
       if (check.obfuscated.contains(name)) {
         throw ZipEntryNotReplaceable(
           name,
@@ -44,9 +47,9 @@ void prepareEpubEdit({
       }
     }
     if (check.obfuscated.isNotEmpty) guardFontKey(path, replacements);
-    patchZip(path, replacements, temp);
-    verifyPatchedZip(path, temp, replacements);
-    (verify ?? verifyEpubReads)(temp, replacements);
+    patchZip(path, replacements, temp, added: added, removed: removed);
+    verifyPatchedZip(path, temp, replacements, added: added, removed: removed);
+    (verify ?? verifyEpubReads)(temp, {...replacements, ...added});
     _mustBeUnchanged(path, opened);
   } on ZipUnsupported catch (error) {
     dropPartialFileBlocking(temp);

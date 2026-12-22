@@ -952,6 +952,111 @@ final class DutchStrings extends Strings {
   String get epubReviewKeepWriting => 'Verder schrijven';
 
   @override
+  String get epubCoverMenu => 'Omslag instellen…';
+
+  @override
+  String get epubCoverTitle => 'Omslag instellen';
+
+  @override
+  String get epubCoverCurrent => 'Huidige omslag';
+
+  @override
+  String get epubCoverNew => 'Nieuwe omslag';
+
+  @override
+  String get epubCoverChoose => 'Een afbeelding kiezen…';
+
+  @override
+  String get epubCoverPaste => 'Een afbeelding plakken';
+
+  @override
+  String get epubCoverLink => 'Adres van een afbeelding';
+
+  @override
+  String get epubCoverClipboardEmpty =>
+      'Er staat geen afbeelding op het klembord.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Dit is geen afbeelding die Niman kan lezen.';
+
+  @override
+  String get epubCoverTooLarge => 'Deze afbeelding is te groot.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'Dit boek wordt bewerkt of heeft wijzigingen die niet zijn opgeslagen. '
+      'Sla ze op of verwerp ze en probeer het daarna opnieuw.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'Het boek is intussen op schijf gewijzigd en er is niets geschreven. '
+      'Probeer het opnieuw.';
+
+  @override
+  String get epubCoverSet => 'Omslag ingesteld.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Omslag ingesteld. Het boek zoals het was staat in de prullenbak.';
+
+  @override
+  String get epubDetailsMenu => 'Details bewerken…';
+
+  @override
+  String get epubDetailsTitle => 'Details bewerken';
+
+  @override
+  String get epubDetailsTitleMissing => 'Een boek heeft een titel nodig.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Auteur toevoegen';
+
+  @override
+  String get epubDetailsSortedAs => 'Gesorteerd als';
+
+  @override
+  String get epubDetailsNumber => 'Nummer';
+
+  @override
+  String get epubDetailsNumberWrong =>
+      'Schrijf een getal, bijvoorbeeld 3 of 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Jaar';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Schrijf het jaar in cijfers, bijvoorbeeld 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Uitgever';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Schrijf een taalcode, bijvoorbeeld nl, en of pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Onderwerpen';
+
+  @override
+  String get epubDetailsAddSubject => 'Onderwerp toevoegen';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Deze beschrijving heeft opmaak, die verloren gaat als je haar wijzigt.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Opgeslagen in het boek. Het boek zoals het was staat in de prullenbak.';
+
+  @override
+  String get shelfDescriptionMore => 'Meer tonen';
+
+  @override
+  String get shelfDescriptionLess => 'Minder tonen';
+
+  @override
   String get epubReviewUnplacedNote => 'Niet geplaatst: blijft in je concept';
 
   @override
@@ -5164,6 +5269,45 @@ final class DutchStrings extends Strings {
   String get highlightPink => 'Roze';
 
   @override
+  String get selectionListen => 'Luisteren';
+
+  @override
+  String get highlightInYellow => 'Geel markeren';
+
+  @override
+  String get highlightInGreen => 'Groen markeren';
+
+  @override
+  String get highlightInBlue => 'Blauw markeren';
+
+  @override
+  String get highlightInPink => 'Roze markeren';
+
+  @override
+  String get otherApps => 'Andere apps';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Vertalers, assistenten, zoeken: 1 app'
+      : 'Vertalers, assistenten, zoeken: $count apps';
+
+  @override
+  String get otherAppsPinned => 'Vastgezet';
+
+  @override
+  String get otherAppsAll => 'Alle';
+
+  @override
+  String get otherAppsPinHint =>
+      'De punaise zet een app op het eerste blad, boven ‘Andere apps’.';
+
+  @override
+  String otherAppsFailed(String app) => '$app kon de tekst niet overnemen';
+
+  @override
+  String get otherAppsBack => 'Terug naar Meer';
+
+  @override
   String get highlightCopy => 'Kopiëren';
 
   @override
@@ -5193,8 +5337,9 @@ final class DutchStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'De volgorde van de navigatie en de bestemmingen die ze toont. Een '
-      'verborgen bestemming blijft in het opdrachtenpalet.';
+      'Sleep een plaats waar je haar wilt; een verborgen plaats blijft in het '
+      'opdrachtenpalet. Op een computer toont de kolom links alles behalve de '
+      'verborgen plaatsen, in deze volgorde.';
 
   @override
   String get navigationScopeLibrary => 'Deze bibliotheek';
@@ -5207,8 +5352,24 @@ final class DutchStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Telefoonbalk';
   @override
-  String get navigationPhoneBarHint =>
-      'Maximaal vier plaatsen staan in de balk, de rest staat onder Meer.';
+  String get navigationSectionBar => 'In de balk';
+  @override
+  String get navigationSectionMore => 'Onder Meer';
+  @override
+  String get navigationSectionHidden => 'Verborgen';
+  @override
+  String get navigationNothingHidden => 'Er is niets verborgen';
+  @override
+  String get navigationMoveToBar => 'Naar de balk verplaatsen';
+  @override
+  String get navigationMoveUnderMore => 'Onder Meer verplaatsen';
+  @override
+  String get navigationBarFull =>
+      'In de balk passen vier plaatsen: haal er eerst een uit';
+  @override
+  String get navigationLastInBar => 'Eén plaats blijft altijd in de balk';
+  @override
+  String navigationNotInBar(String place) => '$place kan niet in de balk staan';
   @override
   String backToPlace(String place) => 'terug naar $place';
   @override
@@ -5644,8 +5805,8 @@ final class DutchStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Sleep een greep om de volgorde te wijzigen. Een schakelaar toont of '
-      'verbergt een tegel op elk apparaat.';
+      'Houd een tegel ingedrukt en sleep om hem te verplaatsen. Sleep zijn '
+      'hoek om het formaat te wijzigen.';
 
   @override
   String get homeActionAdd => 'Actie toevoegen';
@@ -6978,6 +7139,15 @@ final class DutchStrings extends Strings {
   @override
   String get shelfVerdictFailed =>
       'De notitie van het boek kon niet worden geschreven';
+  @override
+  String get shelfSaveCopy => 'Een kopie opslaan…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Mislukt voor $failed van $total boeken';
+  @override
+  String get shelfTrashOff =>
+      'De prullenbak staat uit: een hier verwijderd boek zou niet terug te '
+      'halen zijn';
   @override
   String get shelfOpenPlace => 'Plek openen';
   @override

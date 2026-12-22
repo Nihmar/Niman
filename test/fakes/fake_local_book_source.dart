@@ -14,6 +14,10 @@ ShelfBook fakeShelfBook({
   List<String> authors = const ['Frank Herbert'],
   String? series,
   String? seriesIndex,
+  int? year,
+  String? publisher,
+  String? language,
+  String? fingerprint = 'f1',
   BookKind kind = BookKind.epub,
 }) => ShelfBook(
   id: 1,
@@ -23,7 +27,10 @@ ShelfBook fakeShelfBook({
   authors: authors,
   series: series,
   seriesIndex: seriesIndex,
-  fingerprint: 'f1',
+  year: year,
+  publisher: publisher,
+  language: language,
+  fingerprint: fingerprint,
 );
 
 /// A write asked of [FakeLocalBookSource] and held: the test answers it.
@@ -49,6 +56,12 @@ final class FakeLocalBookSource implements LocalBookSource {
 
   /// What [read] answers; null for a book the library has not.
   LocalBook? book;
+
+  /// What [describe] answers.
+  String? description;
+
+  /// How many times the book was asked what it is about.
+  int described = 0;
 
   /// Whether a read waits for the test.
   bool holdReads = false;
@@ -91,6 +104,12 @@ final class FakeLocalBookSource implements LocalBookSource {
       return answer.future;
     }
     return Future.value(book);
+  }
+
+  @override
+  Future<String?> describe(ShelfBook book) {
+    described++;
+    return Future.value(description);
   }
 
   @override

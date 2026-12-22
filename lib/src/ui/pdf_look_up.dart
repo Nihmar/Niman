@@ -95,15 +95,25 @@ final class PdfLookUp {
   ContextMenuButtonItem menuItem(PdfViewerContextMenuBuilderParams params) =>
       ContextMenuButtonItem(
         label: AppStrings.lookUpAction,
-        onPressed: () {
-          params.dismissContextMenu();
-          unawaited(_run(params.textSelectionDelegate, _anchorOf(params)));
-        },
+        onPressed: () =>
+            unawaited(lookUp(params, onOpen: params.dismissContextMenu)),
       );
+
+  /// Looks up the selection of [params]' delegate, under the anchor its menu
+  /// was placed by: [onOpen] is called at once, and [onRead] once what is
+  /// selected has been read, when the selection may go.
+  Future<void> lookUp(
+    PdfViewerContextMenuBuilderParams params, {
+    VoidCallback? onOpen,
+    VoidCallback? onRead,
+  }) {
+    onOpen?.call();
+    return _run(params.textSelectionDelegate, anchorOf(params), onRead);
+  }
 
   /// The menu's anchors, which are local to the viewer, in the window's
   /// coordinates.
-  Rect? _anchorOf(PdfViewerContextMenuBuilderParams params) {
+  Rect? anchorOf(PdfViewerContextMenuBuilderParams params) {
     final box = _owner.context.findRenderObject();
     if (box is! RenderBox || !box.hasSize) return null;
     final from = box.localToGlobal(params.anchorA);
@@ -114,11 +124,16 @@ final class PdfLookUp {
         : Rect.fromCenter(center: anchor.center, width: 0, height: 20);
   }
 
-  Future<void> _run(PdfTextSelection selection, Rect? anchor) async {
+  Future<void> _run(
+    PdfTextSelection selection,
+    Rect? anchor, [
+    VoidCallback? onRead,
+  ]) async {
     final text = await selection.getSelectedText();
     // The passage is read now: another may be selected by the time the
     // reader annotates.
     final annotation = await _passage(selection);
+    onRead?.call();
     if (text.trim().isEmpty || !_owner.mounted) return;
     await showDictionaryLookup(
       _owner.context,

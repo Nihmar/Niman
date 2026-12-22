@@ -46,6 +46,19 @@ void main() {
     expect(modes, [true, false]);
   });
 
+  test('only the marks among those kept stay, and none ends it', () {
+    marks
+      ..start('a.md')
+      ..addAll(['b.md', 'c.md']);
+    final before = told;
+    marks.keepOnly({'b.md', 'a.md', 'z.md'});
+    expect(marks.toList(), ['a.md', 'b.md']);
+    marks.keepOnly({'b.md', 'a.md'});
+    expect(told, before + 1, reason: 'nothing let go of tells nobody');
+    marks.keepOnly({});
+    expect(marks.selecting, isFalse);
+  });
+
   test('clear lets every mark go, and the selection with them', () {
     marks
       ..start('a.md')

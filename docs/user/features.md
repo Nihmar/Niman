@@ -90,8 +90,8 @@ a preset and selected when they match none.
   [Navigation](settings.md#navigation) does not hide it. Turning a feature
   off writes nothing to the navigation setting, so turning it on restores
   the order and visibility you had. In **Settings → Navigation** the
-  row stays in its place, greyed, *Off in this library*, with
-  **Off in Features ›** where its switch was. The settings areas of a
+  row stands apart at the end, greyed, under *Off in this library*, with
+  **Features ›** at its right. The settings areas of a
   feature that is off are not listed, and the settings search does not find
   their rows: Journal, Study, Transcription and Text recognition each
   follow their own switch, and Reminders goes only when Todo and Calendar

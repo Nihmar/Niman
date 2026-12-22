@@ -34,7 +34,13 @@ final class _Source implements AnnotationMarkSource {
   void open(AnnotationMark mark) {}
 
   @override
-  Future<void> highlight(Annotation annotation) async {}
+  Future<HighlightColour> get colour async => HighlightColour.yellow;
+
+  @override
+  Future<void> highlight(
+    Annotation annotation, {
+    HighlightColour? colour,
+  }) async {}
 
   @override
   Future<void> recolour(AnnotationMark mark, HighlightColour colour) async {}

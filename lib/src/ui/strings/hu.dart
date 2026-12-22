@@ -912,6 +912,108 @@ final class HungarianStrings extends Strings {
   String get epubReviewKeepWriting => 'Írás folytatása';
 
   @override
+  String get epubCoverMenu => 'Borító beállítása…';
+
+  @override
+  String get epubCoverTitle => 'Borító beállítása';
+
+  @override
+  String get epubCoverCurrent => 'Jelenlegi borító';
+
+  @override
+  String get epubCoverNew => 'Új borító';
+
+  @override
+  String get epubCoverChoose => 'Kép kiválasztása…';
+
+  @override
+  String get epubCoverPaste => 'Kép beillesztése';
+
+  @override
+  String get epubCoverLink => 'Egy kép címe';
+
+  @override
+  String get epubCoverClipboardEmpty => 'Nincs kép a vágólapon.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Ez nem olyan kép, amelyet a Niman be tud olvasni.';
+
+  @override
+  String get epubCoverTooLarge => 'Ez a kép túl nagy.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'Ezt a könyvet éppen szerkeszted, vagy nem mentett módosításai vannak. '
+      'Mentsd vagy vesd el őket, majd próbáld újra.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'A könyv közben megváltozott a lemezen, és semmi sem lett kiírva. '
+      'Próbáld újra.';
+
+  @override
+  String get epubCoverSet => 'A borító be van állítva.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'A borító be van állítva. A könyv korábbi állapota a kukában van.';
+
+  @override
+  String get epubDetailsMenu => 'Részletek szerkesztése…';
+
+  @override
+  String get epubDetailsTitle => 'Részletek szerkesztése';
+
+  @override
+  String get epubDetailsTitleMissing => 'Egy könyvnek kell egy cím.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Szerző hozzáadása';
+
+  @override
+  String get epubDetailsSortedAs => 'Rendezés mint';
+
+  @override
+  String get epubDetailsNumber => 'Szám';
+
+  @override
+  String get epubDetailsNumberWrong => 'Írj egy számot, például 3 vagy 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Év';
+
+  @override
+  String get epubDetailsYearWrong => 'Írd számjegyekkel az évet, például 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Kiadó';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Írj egy nyelvkódot, például hu, en vagy pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Témák';
+
+  @override
+  String get epubDetailsAddSubject => 'Téma hozzáadása';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Ennek a leírásnak formázása van, ami elvész, ha módosítod.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Mentve a könyvbe. A könyv korábbi állapota a kukában van.';
+
+  @override
+  String get shelfDescriptionMore => 'Több megjelenítése';
+
+  @override
+  String get shelfDescriptionLess => 'Kevesebb megjelenítése';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Nincs elhelyezve: a piszkozatodban marad';
 
@@ -5087,6 +5189,46 @@ final class HungarianStrings extends Strings {
   String get highlightPink => 'Rózsaszín';
 
   @override
+  String get selectionListen => 'Hallgatás';
+
+  @override
+  String get highlightInYellow => 'Kiemelés sárgával';
+
+  @override
+  String get highlightInGreen => 'Kiemelés zölddel';
+
+  @override
+  String get highlightInBlue => 'Kiemelés kékkel';
+
+  @override
+  String get highlightInPink => 'Kiemelés rózsaszínnel';
+
+  @override
+  String get otherApps => 'Más alkalmazások';
+
+  @override
+  String otherAppsCount(int count) =>
+      'Fordítók, asszisztensek, keresés: $count alkalmazás';
+
+  @override
+  String get otherAppsPinned => 'Kitűzöttek';
+
+  @override
+  String get otherAppsAll => 'Összes';
+
+  @override
+  String get otherAppsPinHint =>
+      'A rajzszög az első lapra, a „Más alkalmazások” fölé teszi az '
+      'alkalmazást.';
+
+  @override
+  String otherAppsFailed(String app) =>
+      'A(z) $app nem tudta átvenni a szöveget';
+
+  @override
+  String get otherAppsBack => 'Vissza ide: Továbbiak';
+
+  @override
   String get highlightCopy => 'Másolás';
 
   @override
@@ -5116,8 +5258,9 @@ final class HungarianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'A navigáció sorrendje és a megjelenített célok. Egy elrejtett cél a '
-      'parancspalettán marad.';
+      'Húzz egy helyet oda, ahol látni szeretnéd; az elrejtett a '
+      'parancspalettán marad. Számítógépen a bal oldali oszlop az elrejtettek '
+      'kivételével mindet mutatja, ebben a sorrendben.';
 
   @override
   String get navigationScopeLibrary => 'Ez a könyvtár';
@@ -5130,8 +5273,24 @@ final class HungarianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Telefon sávja';
   @override
-  String get navigationPhoneBarHint =>
-      'A sávban legfeljebb négy hely marad, a többi a Továbbiak alatt van.';
+  String get navigationSectionBar => 'A sávban';
+  @override
+  String get navigationSectionMore => 'A Továbbiak alatt';
+  @override
+  String get navigationSectionHidden => 'Elrejtett';
+  @override
+  String get navigationNothingHidden => 'Semmi sincs elrejtve';
+  @override
+  String get navigationMoveToBar => 'Áthelyezés a sávba';
+  @override
+  String get navigationMoveUnderMore => 'Áthelyezés a Továbbiak alá';
+  @override
+  String get navigationBarFull =>
+      'A sávban négy hely fér el: előbb vegyél ki egyet';
+  @override
+  String get navigationLastInBar => 'Egy hely mindig a sávban marad';
+  @override
+  String navigationNotInBar(String place) => '$place nem lehet a sávban';
   @override
   String backToPlace(String place) => 'vissza: $place';
   @override
@@ -5576,8 +5735,8 @@ final class HungarianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Húzz egy fogantyút az átrendezéshez. A kapcsoló minden eszközön '
-      'megjeleníti vagy elrejti a csempét.';
+      'Az áthelyezéshez tartsd nyomva a csempét, majd húzd el. Az '
+      'átméretezéshez húzd a sarkát.';
 
   @override
   String get homeActionAdd => 'Művelet hozzáadása';
@@ -6901,6 +7060,14 @@ final class HungarianStrings extends Strings {
   String get shelfBookDetails => 'A könyvről';
   @override
   String get shelfVerdictFailed => 'A könyv jegyzetét nem sikerült megírni';
+  @override
+  String get shelfSaveCopy => 'Másolat mentése…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      '$total könyvből $failed esetén nem sikerült';
+  @override
+  String get shelfTrashOff =>
+      'A kuka ki van kapcsolva: az itt törölt könyvet nem lehetne visszahozni';
   @override
   String get shelfOpenPlace => 'Hely megnyitása';
   @override

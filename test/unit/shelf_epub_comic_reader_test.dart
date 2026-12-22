@@ -5,12 +5,15 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/shelf/book_descriptions.dart';
 import 'package:niman/src/shelf/book_details.dart';
 import 'package:niman/src/shelf/book_fingerprint.dart';
+import 'package:niman/src/shelf/book_kind.dart';
 import 'package:niman/src/shelf/book_read_failure.dart';
 import 'package:niman/src/shelf/comic_book_details.dart';
 import 'package:niman/src/shelf/comic_book_reader.dart';
 import 'package:niman/src/shelf/epub_book_reader.dart';
+import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/comic_builder.dart';
@@ -30,6 +33,40 @@ void main() {
 
   const chapter = (path: 'c1.xhtml', body: '<p>Call me Ishmael.</p>');
 
+  group('what a book is about', () {
+    Future<String?> about(String name, BookKind kind) =>
+        BookDescriptions(root: dir.path)
+            .of(ShelfBook(id: 1, path: name, kind: kind));
+
+    test('is read off an EPUB, as text', () async {
+      writeTestEpub(
+        path('a.epub'),
+        chapters: [chapter],
+        metadata:
+            '<dc:description>&lt;p&gt;One&lt;/p&gt;&lt;p&gt;Two&lt;/p&gt;'
+            '</dc:description>',
+      );
+      expect(await about('a.epub', BookKind.epub), 'One\n\nTwo');
+      writeTestEpub(path('b.epub'), chapters: [chapter]);
+      expect(await about('b.epub', BookKind.epub), isNull);
+    });
+
+    test('is the summary of a comic', () async {
+      writeTestComic(path('a.cbz'), {
+        'ComicInfo.xml': testComicInfo('<Summary>Two pilots.</Summary>'),
+        'p1.png': testPng(8, 8),
+      });
+      expect(await about('a.cbz', BookKind.comic), 'Two pilots.');
+    });
+
+    test('is nothing for a book that does not read, or a PDF', () async {
+      File(path('x.epub')).writeAsStringSync('no book');
+      expect(await about('x.epub', BookKind.epub), isNull);
+      expect(await about('gone.epub', BookKind.epub), isNull);
+      expect(await about('a.pdf', BookKind.pdf), isNull);
+    });
+  });
+
   group('an EPUB', () {
     test('gives what its package says, and its fingerprint', () async {
       final file = writeTestEpub(
@@ -42,6 +79,8 @@ void main() {
             '<dc:creator opf:role="ill" xmlns:opf="http://www.idpf.org/2007/opf">'
             'Pictures</dc:creator>'
             '<dc:language>it</dc:language>'
+            '<dc:publisher>Cappelli</dc:publisher>'
+            '<dc:date>1923-05-01</dc:date>'
             '<dc:identifier opf:scheme="ISBN" '
             'xmlns:opf="http://www.idpf.org/2007/opf">978-88-04-12345-6'
             '</dc:identifier>'
@@ -54,6 +93,7 @@ void main() {
         'Italo Svevo|Svevo, Italo',
       ]);
       expect(details.language, 'it');
+      expect((details.year, details.publisher), (1923, 'Cappelli'));
       expect(details.identifier, '9788804123456');
       expect(details.series, 'Opere');
       expect(details.seriesIndex, '2');
@@ -112,7 +152,8 @@ void main() {
       await reads(
         '<Title>Chapter One</Title><Series>Saga</Series><Number>12</Number>'
         '<Writer>Brian K. Vaughan, Fiona Staples</Writer>'
-        '<LanguageISO>en</LanguageISO>',
+        '<LanguageISO>en</LanguageISO>'
+        '<Year>2012</Year><Publisher>Image</Publisher>',
         (details) {
           expect(details.title, 'Chapter One');
           expect(details.authors.map((a) => a.name), [
@@ -122,6 +163,7 @@ void main() {
           expect(details.series, 'Saga');
           expect(details.seriesIndex, '12');
           expect(details.language, 'en');
+          expect((details.year, details.publisher), (2012, 'Image'));
         },
       );
     });

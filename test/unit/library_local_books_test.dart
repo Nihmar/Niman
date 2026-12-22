@@ -81,6 +81,7 @@ void main() {
   late bool hasVerdicts;
   late DateTime today;
   late List<String> events;
+  late List<Set<String>> written;
   Future<void>? hold;
   late bool failSaving;
 
@@ -126,6 +127,7 @@ void main() {
     hasVerdicts = true;
     today = DateTime(2026, 12, 15);
     events = [];
+    written = [];
     hold = null;
     failSaving = false;
     books = LibraryLocalBooks(
@@ -137,7 +139,10 @@ void main() {
         if (failSaving) throw StateError('not saved');
         await hold;
       },
-      onWritten: (_) => events.add('written'),
+      onWritten: (notes) {
+        written.add(notes);
+        events.add('written');
+      },
       today: () => today,
     );
   });
@@ -444,6 +449,73 @@ void main() {
       annotating = true;
       await books.rate(_dune, 3);
       expect((await books.read(_dune))!.verdict.rating, 3);
+    });
+  });
+
+  group('writing to many', () {
+    const both = [_dune, _emma];
+
+    test('each gets its note, the companions looked up once', () async {
+      await note('Dune notes', 'finished: 2026-12-02\n');
+      fields.lookups = 0;
+      expect(await books.rateAll(both, 4), isEmpty);
+      expect(fields.lookups, 1);
+      expect(file('Dune notes.md'), contains('rating: 4'));
+      expect(file('Annotations/Emma - Annotation.md'), contains('rating: 4'));
+      // One word at the end, with the note that was there and not the one
+      // that was made.
+      expect(written, [
+        {'Dune notes.md'},
+      ]);
+      expect(await books.markAllRead(both, read: true), isEmpty);
+      // A day it has is kept, as with one book.
+      expect(
+        (await books.read(_dune))!.verdict.finished,
+        DateTime(2026, 12, 2),
+      );
+      expect((await books.read(_emma))!.verdict.finished, today);
+      expect(await books.markAllRead(both, read: false), isEmpty);
+      expect(await books.rateAll(both, null), isEmpty);
+      for (final path in both) {
+        final book = (await books.read(path))!;
+        expect(book.state, ShelfReadState.unread);
+        expect(book.verdict.rating, isNull);
+      }
+      expect(written, hasLength(4));
+    });
+
+    test('one that cannot be written does not stop the others', () async {
+      await note('Dune notes', '');
+      failSaving = true;
+      // Dune's note is open in an editor that does not save; Emma has none.
+      expect(await books.rateAll(both, 3), [_dune]);
+      expect((await books.read(_emma))!.verdict.rating, 3);
+      expect(written, hasLength(1));
+      failSaving = false;
+      // Nor is one that failed the end of the line.
+      expect(await books.rateAll(both, 5), isEmpty);
+      expect((await books.read(_dune))!.verdict.rating, 5);
+    });
+
+    test('with no verdicts, none is written and none is told', () async {
+      annotating = false;
+      expect(await books.rateAll(both, 3), both);
+      annotating = true;
+      hasVerdicts = false;
+      expect(await books.markAllRead(both, read: true), both);
+      expect(events, isEmpty);
+      expect(exists('Annotations'), isFalse);
+    });
+
+    test('they wait for the write before them', () async {
+      await note('Dune notes', '');
+      final held = Completer<void>();
+      hold = held.future;
+      final one = books.rate(_dune, 1);
+      final all = books.rateAll(both, 5);
+      held.complete();
+      await Future.wait([one, all]);
+      expect((await books.read(_dune))!.verdict.rating, 5);
     });
   });
 

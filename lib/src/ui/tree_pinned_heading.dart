@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/editor/toolbar.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tree_drag.dart';
+import 'package:niman/src/ui/tree_row_metrics.dart';
 
 /// The pinned section's heading: a chevron, the word, and how many are
 /// in there. Tapping it rolls the section up or down.
@@ -44,7 +45,10 @@ final class TreePinnedHeading extends StatelessWidget {
           key: const Key('pinned-heading'),
           onTap: onToggle,
           child: Padding(
-            padding: const EdgeInsets.only(left: 12, right: 16),
+            padding: EdgeInsets.only(
+              left: TreeRowMetrics.of(context).headingInset,
+              right: 16,
+            ),
             child: Row(
               children: [
                 Icon(

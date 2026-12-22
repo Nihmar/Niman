@@ -933,6 +933,109 @@ final class SwedishStrings extends Strings {
   String get epubReviewKeepWriting => 'Fortsätt skriva';
 
   @override
+  String get epubCoverMenu => 'Ange omslag…';
+
+  @override
+  String get epubCoverTitle => 'Ange omslag';
+
+  @override
+  String get epubCoverCurrent => 'Nuvarande omslag';
+
+  @override
+  String get epubCoverNew => 'Nytt omslag';
+
+  @override
+  String get epubCoverChoose => 'Välj en bild…';
+
+  @override
+  String get epubCoverPaste => 'Klistra in en bild';
+
+  @override
+  String get epubCoverLink => 'Adress till en bild';
+
+  @override
+  String get epubCoverClipboardEmpty => 'Det finns ingen bild i urklipp.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Det här är ingen bild som Niman kan läsa.';
+
+  @override
+  String get epubCoverTooLarge => 'Bilden är för stor.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'Boken redigeras eller har ändringar som inte är sparade. Spara eller '
+      'kasta dem och försök sedan igen.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'Boken ändrades på disken under tiden och inget skrevs. Försök igen.';
+
+  @override
+  String get epubCoverSet => 'Omslaget har angetts.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Omslaget har angetts. Boken som den var ligger i papperskorgen.';
+
+  @override
+  String get epubDetailsMenu => 'Redigera detaljer…';
+
+  @override
+  String get epubDetailsTitle => 'Redigera detaljer';
+
+  @override
+  String get epubDetailsTitleMissing => 'En bok behöver en titel.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Lägg till författare';
+
+  @override
+  String get epubDetailsSortedAs => 'Sorteras som';
+
+  @override
+  String get epubDetailsNumber => 'Nummer';
+
+  @override
+  String get epubDetailsNumberWrong =>
+      'Skriv ett tal, till exempel 3 eller 2.5.';
+
+  @override
+  String get epubDetailsYear => 'År';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Skriv året med siffror, till exempel 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Förlag';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Skriv en språkkod, till exempel sv, en eller pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Ämnen';
+
+  @override
+  String get epubDetailsAddSubject => 'Lägg till ett ämne';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Beskrivningen har formatering, som försvinner om du ändrar den.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Sparad i boken. Boken som den var ligger i papperskorgen.';
+
+  @override
+  String get shelfDescriptionMore => 'Visa mer';
+
+  @override
+  String get shelfDescriptionLess => 'Visa mindre';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Inte placerad: den blir kvar i ditt utkast';
 
@@ -5109,6 +5212,45 @@ final class SwedishStrings extends Strings {
   String get highlightPink => 'Rosa';
 
   @override
+  String get selectionListen => 'Lyssna';
+
+  @override
+  String get highlightInYellow => 'Markera i gult';
+
+  @override
+  String get highlightInGreen => 'Markera i grönt';
+
+  @override
+  String get highlightInBlue => 'Markera i blått';
+
+  @override
+  String get highlightInPink => 'Markera i rosa';
+
+  @override
+  String get otherApps => 'Andra appar';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Översättare, assistenter, sökning: 1 app'
+      : 'Översättare, assistenter, sökning: $count appar';
+
+  @override
+  String get otherAppsPinned => 'Fästa';
+
+  @override
+  String get otherAppsAll => 'Alla';
+
+  @override
+  String get otherAppsPinHint =>
+      'Nålen sätter en app på det första bladet, ovanför ”Andra appar”.';
+
+  @override
+  String otherAppsFailed(String app) => '$app kunde inte ta emot texten';
+
+  @override
+  String get otherAppsBack => 'Tillbaka till Mer';
+
+  @override
   String get highlightCopy => 'Kopiera';
 
   @override
@@ -5138,8 +5280,9 @@ final class SwedishStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Navigeringens ordning och de mål den visar. Ett dolt mål finns kvar i '
-      'kommandopaletten.';
+      'Dra en plats dit du vill ha den; en dold finns kvar i '
+      'kommandopaletten. På en dator visar kolumnen till vänster alla utom de '
+      'dolda, i den här ordningen.';
 
   @override
   String get navigationScopeLibrary => 'Det här biblioteket';
@@ -5152,8 +5295,24 @@ final class SwedishStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Telefonens fält';
   @override
-  String get navigationPhoneBarHint =>
-      'Upp till fyra platser ligger i fältet, resten finns under Mer.';
+  String get navigationSectionBar => 'I fältet';
+  @override
+  String get navigationSectionMore => 'Under Mer';
+  @override
+  String get navigationSectionHidden => 'Dolda';
+  @override
+  String get navigationNothingHidden => 'Inget är dolt';
+  @override
+  String get navigationMoveToBar => 'Flytta till fältet';
+  @override
+  String get navigationMoveUnderMore => 'Flytta under Mer';
+  @override
+  String get navigationBarFull =>
+      'Fältet rymmer fyra platser: ta bort en först';
+  @override
+  String get navigationLastInBar => 'En plats finns alltid kvar i fältet';
+  @override
+  String navigationNotInBar(String place) => '$place kan inte ligga i fältet';
   @override
   String backToPlace(String place) => 'tillbaka till $place';
   @override
@@ -5589,8 +5748,8 @@ final class SwedishStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Dra i ett handtag för att ändra ordningen. En brytare visar eller '
-      'döljer en ruta på alla enheter.';
+      'Håll in en ruta och dra för att flytta den. Dra i dess hörn för att '
+      'ändra storlek.';
 
   @override
   String get homeActionAdd => 'Lägg till åtgärd';
@@ -6920,6 +7079,15 @@ final class SwedishStrings extends Strings {
   String get shelfBookDetails => 'Om boken';
   @override
   String get shelfVerdictFailed => 'Bokens anteckning kunde inte skrivas';
+  @override
+  String get shelfSaveCopy => 'Spara en kopia…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Misslyckades för $failed av $total böcker';
+  @override
+  String get shelfTrashOff =>
+      'Papperskorgen är avstängd: en bok som tas bort här skulle inte gå att '
+      'få tillbaka';
   @override
   String get shelfOpenPlace => 'Öppna stället';
   @override
