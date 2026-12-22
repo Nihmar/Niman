@@ -111,6 +111,8 @@ key on the book that has the focus. It has:
   ([Export folder](platforms.md#where-an-exports-dialog-opens)). A very large
   book asks for a folder instead
   ([platforms](platforms.md#saving-a-copy-of-a-book)).
+- **Set cover…**, on an EPUB: a picture
+  [written into the book](#setting-a-books-cover).
 - **Select**, to do the same to several books.
 - **Delete**: to the library's trash, as from the tree, with **Undo**. Books
   never deletes for good: with the trash off in the settings, **Delete** is
@@ -169,8 +171,8 @@ as they are.
 
 ### Setting a book's cover
 
-**Set cover…** on the page of an EPUB writes a picture into the book itself, so
-the cover goes wherever the file goes: other readers, other devices, a sync.
+**Set cover…**, in an EPUB's menu and on its page, writes a picture into the book
+itself, so the cover goes wherever the file goes: other readers, other devices, a sync.
 A PDF's cover is its first page and a comic's one of its own, so they have no
 such command.
 

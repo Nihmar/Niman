@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart' show SemanticsNode;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/shelf/book_kind.dart';
 import 'package:niman/src/shelf/grid/shelf_filter.dart';
 import 'package:niman/src/shelf/grid/shelf_item.dart';
 import 'package:niman/src/shelf/grid/shelf_read_state.dart';
@@ -45,6 +46,7 @@ void main() {
   late FakeLocalBookBatch batch;
   late List<String> opened;
   late List<String> details;
+  late List<String> covers;
   late List<List<String>> deleted;
   late List<_Saved> saved;
   String? saveTo;
@@ -77,6 +79,7 @@ void main() {
     addTearDown(tester.view.reset);
     opened = [];
     details = [];
+    covers = [];
     deleted = [];
     saved = [];
     saveTo = null;
@@ -114,6 +117,7 @@ void main() {
       batch: () => batch,
       open: opened.add,
       details: (book) => details.add(book.path),
+      setCover: (book) => covers.add(book.path),
       host: ShelfBookHost(
         openPlace: (_, _) {},
         delete: (context, paths) async {
@@ -231,6 +235,7 @@ void main() {
         'shelf-menu-details',
         'shelf-menu-markRead',
         'shelf-menu-save',
+        'shelf-menu-cover',
         'shelf-menu-select',
         'shelf-menu-delete',
       ]);
@@ -245,6 +250,27 @@ void main() {
       await rightClick(tester, tile(3));
       await tap(tester, key('shelf-menu-details'));
       expect(details, [path(3)]);
+    }, variant: _windows);
+
+    testWidgets('sets the cover of an EPUB, and offers it for no other', (
+      tester,
+    ) async {
+      await boot(
+        tester,
+        books: [
+          fakeShelfItem(0),
+          fakeShelfItem(1, kind: BookKind.pdf),
+          fakeShelfItem(2, kind: BookKind.comic),
+        ],
+      );
+      await rightClick(tester, tile(0));
+      await tap(tester, key('shelf-menu-cover'));
+      expect(covers, [path(0)]);
+      for (final other in ['Book 001.pdf', 'Book 002.cbz']) {
+        await rightClick(tester, key('shelf-book-$other'));
+        expect(entries(tester), isNot(contains('shelf-menu-cover')));
+        await tap(tester, key('shelf-menu-open'));
+      }
     }, variant: _windows);
 
     testWidgets('held on a phone is a sheet with the title of the book', (
@@ -319,6 +345,7 @@ void main() {
         'shelf-menu-open',
         'shelf-menu-details',
         'shelf-menu-save',
+        'shelf-menu-cover',
         'shelf-menu-select',
         'shelf-menu-delete',
       ]);

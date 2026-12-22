@@ -15,6 +15,7 @@ import 'package:niman/src/ui/shelf/actions/shelf_book_saver.dart';
 import 'package:niman/src/ui/shelf/actions/shelf_selection.dart';
 import 'package:niman/src/ui/shelf/actions/shelf_selection_bar.dart';
 import 'package:niman/src/ui/shelf/book/shelf_book_host.dart';
+import 'package:niman/src/ui/shelf/cover/set_cover_flow.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// What is done to the books of the Shelf from the page that lists them: the
@@ -25,15 +26,17 @@ import 'package:niman/src/ui/strings.dart';
 /// and one message counts them; with none, the selection ends.
 final class ShelfBookActions {
   /// The actions on the books of [session]'s library, in [selection];
-  /// [batch] writes what is said of them, [open] opens a file in its reader
-  /// and [details] a book's page. [host] is what the shell gives, and
-  /// [context] where the menus and the dialogs open while [mounted].
+  /// [batch] writes what is said of them, [open] opens a file in its reader,
+  /// [details] a book's page, and [setCover] asks for a book's cover. [host] is
+  /// what the shell gives, and [context] where the menus and the dialogs open
+  /// while [mounted].
   new({
     required this.selection,
     required this.session,
     required this.batch,
     required this.open,
     required this.details,
+    required this.setCover,
     required this.host,
     required this.context,
     required this.mounted,
@@ -53,6 +56,9 @@ final class ShelfBookActions {
 
   /// Opens a book's page.
   final ValueChanged<ShelfBook> details;
+
+  /// Asks for a picture for a book's cover, and writes it into the book.
+  final ValueChanged<ShelfBook> setCover;
 
   /// What the shell gives.
   final ShelfBookHost? host;
@@ -139,6 +145,7 @@ final class ShelfBookActions {
               title: item.book.name,
               rating: item.rating,
               read: item.state == ShelfReadState.read,
+              takesCover: canSetCover(item.book),
               annotates: annotates,
               trash: trash,
             ),
@@ -149,6 +156,8 @@ final class ShelfBookActions {
         open(path);
       case ShelfBookAction.details:
         details(item.book);
+      case ShelfBookAction.cover:
+        setCover(item.book);
       case ShelfBookAction.select:
         selection.start(path);
       case _ when several:
@@ -202,6 +211,7 @@ final class ShelfBookActions {
         return await _delete(paths);
       case ShelfBookAction.open ||
           ShelfBookAction.details ||
+          ShelfBookAction.cover ||
           ShelfBookAction.select:
         return null;
     }
