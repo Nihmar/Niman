@@ -229,14 +229,21 @@ final class ShellMarkedActions {
       if (sure != true || !context.mounted) return false;
     }
     final gone = <String>[];
+    var ran = false;
     var failed = 0;
     final messenger = ScaffoldMessenger.of(context);
+    final outermost = treeOutermost(paths);
     await rows.guard(() async {
-      for (final path in treeOutermost(paths)) {
+      ran = true;
+      for (final path in outermost) {
         // One that will not go — another program holds it — must not stop
         // the others, nor take their Undo away: it is counted.
         try {
-          if (!await rows.deleteOpen(messenger, ops, path)) return;
+          if (!await rows.deleteOpen(messenger, ops, path)) {
+            // Its text could not be saved first, which was said.
+            failed++;
+            continue;
+          }
           rows.onDeleted(path);
           gone.add(path);
         } on Object catch (error) {
@@ -246,6 +253,8 @@ final class ShellMarkedActions {
         }
       }
     });
+    // The guard was busy with another flow: nothing was tried.
+    if (!ran) failed = outermost.length;
     if (gone.isEmpty && failed == 0 || !context.mounted) {
       return gone.isNotEmpty;
     }
