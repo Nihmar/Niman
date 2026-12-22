@@ -1,5 +1,6 @@
-/// What the Features screen says about a row (#1109): its icon and the line
-/// that tells what *off* means.
+/// What the Features screen says about a row (#1109): its icon, the line
+/// that tells what the feature does, and the one that tells what *off*
+/// means.
 library;
 
 import 'package:flutter/material.dart';
@@ -34,10 +35,33 @@ IconData featureIcon(LibraryFeature feature) => switch (feature) {
   LibraryFeature.widgets => Icons.widgets_outlined,
 };
 
-/// What turning [feature] off means, as the row says it under the name.
+/// What [feature] does, as the row says it under the name.
+String featureAbout(LibraryFeature feature) => switch (feature) {
+  LibraryFeature.search => AppStrings.featureAboutSearch,
+  LibraryFeature.quickNote => AppStrings.featureAboutQuickNote,
+  LibraryFeature.templates => AppStrings.featureAboutTemplates,
+  LibraryFeature.capture => AppStrings.featureAboutCapture,
+  LibraryFeature.todo => AppStrings.featureAboutTodo,
+  LibraryFeature.journal => AppStrings.featureAboutJournal,
+  LibraryFeature.calendar => AppStrings.featureAboutCalendar,
+  LibraryFeature.kindList => AppStrings.featureAboutLists,
+  LibraryFeature.kindShopping => AppStrings.featureAboutShopping,
+  LibraryFeature.kindAudio => AppStrings.featureAboutAudio,
+  LibraryFeature.transcription => AppStrings.featureAboutTranscription,
+  LibraryFeature.kindSlides => AppStrings.featureAboutSlides,
+  LibraryFeature.kindFlashcards => AppStrings.featureAboutFlashcards,
+  LibraryFeature.kindKanban => AppStrings.featureAboutKanban,
+  LibraryFeature.readers => AppStrings.featureAboutReaders,
+  LibraryFeature.annotations => AppStrings.featureAboutAnnotations,
+  LibraryFeature.catalogs => AppStrings.featureAboutCatalogs,
+  LibraryFeature.ocr => AppStrings.featureAboutOcr,
+  LibraryFeature.home => AppStrings.featureAboutHome,
+  LibraryFeature.widgets => AppStrings.featureAboutWidgets,
+};
+
+/// What turning [feature] off means, as the row says it while it is off.
 ///
-/// The five note kinds say the same sentence: their notes open as plain
-/// Markdown and keep their `type:`.
+/// The note kinds say the same sentence: their notes open as ordinary ones.
 String featureOffLine(LibraryFeature feature) => switch (feature) {
   LibraryFeature.search => AppStrings.featureOffSearch,
   LibraryFeature.quickNote => AppStrings.featureOffQuickNote,

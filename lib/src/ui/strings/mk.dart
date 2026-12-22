@@ -5156,9 +5156,8 @@ final class MacedonianStrings extends Strings {
   String get featureNameWidgets => 'Виџети на почетниот екран';
   @override
   String get featuresDescription =>
-      'Што користи оваа библиотека. Исклучено е скриено насекаде, а неговата '
-      'работа во заднина запира; во вашите датотеки ништо не се менува ниту '
-      'брише.';
+      'Што користи оваа библиотека. Исклучувањето не брише ништо од вашите '
+      'датотеки.';
   @override
   String get featuresPresetLabel => 'Шаблон';
   @override
@@ -5193,9 +5192,57 @@ final class MacedonianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Бара: $feature';
   @override
+  String get featureAboutSearch => 'Наоѓа зборови во сите белешки';
+  @override
+  String get featureAboutQuickNote => 'Една белешка секогаш при рака';
+  @override
+  String get featureAboutTemplates =>
+      'Нови белешки кои почнуваат веќе пополнети';
+  @override
+  String get featureAboutCapture =>
+      'Зачувува веб-страници и цитати како белешки';
+  @override
+  String get featureAboutTodo => 'Работи за вршење во todo.txt, со потсетници';
+  @override
+  String get featureAboutJournal => 'Една белешка дневно';
+  @override
+  String get featureAboutCalendar => 'Настани во calendar.txt, со потсетници';
+  @override
+  String get featureAboutLists => 'Белешки со ставки за штиклирање';
+  @override
+  String get featureAboutShopping => 'Што да купите и колку';
+  @override
+  String get featureAboutAudio => 'Гласовни снимки во белешка';
+  @override
+  String get featureAboutTranscription =>
+      'Ги претвора гласовните снимки во текст';
+  @override
+  String get featureAboutSlides => 'Белешки прикажани како презентација';
+  @override
+  String get featureAboutFlashcards =>
+      'Картички со прашање и одговор, за учење напамет';
+  @override
+  String get featureAboutKanban =>
+      'Картички што преминуваат од колона во колона како што напредува '
+      'работата';
+  @override
+  String get featureAboutReaders => 'Отвора PDF, книги и стрипови во Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Истакнувања и коментари на она што го читате';
+  @override
+  String get featureAboutCatalogs => 'Наоѓа и презема книги од онлајн каталози';
+  @override
+  String get featureAboutOcr => 'Го чита текстот на слики и скенирани страници';
+  @override
+  String get featureAboutHome =>
+      'Почетна страница со плочките што ќе ги изберете';
+  @override
+  String get featureAboutWidgets =>
+      'Вашите задачи и белешки на почетниот екран на телефонот';
+  @override
   String get featureOffSearch =>
-      'Исклучено: нема екран ни команди за пребарување; индексот и понатаму '
-      'се води';
+      'Исклучено: нема екран ни команди за пребарување';
   @override
   String get featureOffQuickNote =>
       'Исклучено: споделениот текст оди наместо тоа во: Увези';
@@ -5217,9 +5264,7 @@ final class MacedonianStrings extends Strings {
       'Исклучено: calendar.txt останува обична датотека; нема потсетници за '
       'настани';
   @override
-  String get featureOffKind =>
-      'Исклучено: овие белешки се отвораат како обичен Markdown; type: '
-      'останува';
+  String get featureOffKind => 'Исклучено: се отвораат како обични белешки';
   @override
   String get featureOffTranscription =>
       'Исклучено: нема дејство за препишување; гласовните белешки и понатаму '
@@ -6638,7 +6683,7 @@ final class MacedonianStrings extends Strings {
   String get shelfYourLibrary => 'вашата библиотека';
   @override
   String get featureOffCatalogs =>
-      'Без каталози: само книгите на самата библиотека.';
+      'Исклучено: само книгите на самата библиотека';
   @override
   String get shelfAddCatalog => 'Додај каталог';
   @override

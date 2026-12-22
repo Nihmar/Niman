@@ -5145,9 +5145,8 @@ final class FinnishStrings extends Strings {
   String get featureNameWidgets => 'Aloitusnäytön widgetit';
   @override
   String get featuresDescription =>
-      'Mitä tämä kirjasto käyttää. Pois päältä oleva piilotetaan kaikkialta '
-      'ja sen taustatyö pysähtyy; tiedostoihisi ei muuteta eikä poisteta '
-      'mitään.';
+      'Mitä tämä kirjasto käyttää. Pois kytkeminen ei poista mitään '
+      'tiedostoistasi.';
   @override
   String get featuresPresetLabel => 'Esiasetus';
   @override
@@ -5181,9 +5180,58 @@ final class FinnishStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Vaatii: $feature';
   @override
-  String get featureOffSearch =>
-      'Pois: ei hakunäkymää eikä hakukomentoja; hakemistoa ylläpidetään '
-      'edelleen';
+  String get featureAboutSearch => 'Etsii sanoja kaikista muistiinpanoista';
+  @override
+  String get featureAboutQuickNote =>
+      'Yksi muistiinpano aina käden ulottuvilla';
+  @override
+  String get featureAboutTemplates =>
+      'Uudet muistiinpanot valmiiksi täytettyinä';
+  @override
+  String get featureAboutCapture =>
+      'Tallentaa verkkosivuja ja lainauksia muistiinpanoiksi';
+  @override
+  String get featureAboutTodo =>
+      'Tehtävät asiat tiedostossa todo.txt, muistutuksineen';
+  @override
+  String get featureAboutJournal => 'Yksi muistiinpano päivässä';
+  @override
+  String get featureAboutCalendar =>
+      'Tapahtumat tiedostossa calendar.txt, muistutuksineen';
+  @override
+  String get featureAboutLists =>
+      'Muistiinpanoja, joiden kohdat voi merkitä tehdyiksi';
+  @override
+  String get featureAboutShopping => 'Mitä ostaa ja kuinka paljon';
+  @override
+  String get featureAboutAudio => 'Äänitallenteet muistiinpanon sisällä';
+  @override
+  String get featureAboutTranscription => 'Muuttaa äänitallenteet tekstiksi';
+  @override
+  String get featureAboutSlides => 'Muistiinpanot esityksenä';
+  @override
+  String get featureAboutFlashcards =>
+      'Kysymys- ja vastauskortteja ulkoa opetteluun';
+  @override
+  String get featureAboutKanban =>
+      'Kortteja, jotka siirtyvät sarakkeesta toiseen työn edetessä';
+  @override
+  String get featureAboutReaders =>
+      'Avaa PDF:t, kirjat ja sarjakuvat Nimanissa';
+  @override
+  String get featureAboutAnnotations => 'Korostuksia ja kommentteja lukemaasi';
+  @override
+  String get featureAboutCatalogs =>
+      'Etsii ja lataa kirjoja verkkoluetteloista';
+  @override
+  String get featureAboutOcr => 'Lukee kuvien ja skannausten tekstin';
+  @override
+  String get featureAboutHome => 'Aloitussivu, jonka ruudut valitset itse';
+  @override
+  String get featureAboutWidgets =>
+      'Tehtäväsi ja muistiinpanosi puhelimen aloitusnäytöllä';
+  @override
+  String get featureOffSearch => 'Pois: ei hakunäkymää eikä hakukomentoja';
   @override
   String get featureOffQuickNote => 'Pois: jaettu teksti menee kohtaan Tuo';
   @override
@@ -5204,9 +5252,7 @@ final class FinnishStrings extends Strings {
       'Pois: calendar.txt pysyy tavallisena tiedostona; ei '
       'tapahtumamuistutuksia';
   @override
-  String get featureOffKind =>
-      'Pois: nämä muistiinpanot avautuvat tavallisena Markdownina; type: '
-      'säilyy';
+  String get featureOffKind => 'Pois: ne avautuvat tavallisina muistiinpanoina';
   @override
   String get featureOffTranscription =>
       'Pois: ei litterointitoimintoa; äänimuistiinpanoja voi edelleen '
@@ -6624,8 +6670,7 @@ final class FinnishStrings extends Strings {
   @override
   String get shelfYourLibrary => 'kirjastosi';
   @override
-  String get featureOffCatalogs =>
-      'Ei luetteloita: vain kirjaston omat kirjat.';
+  String get featureOffCatalogs => 'Pois: vain kirjaston omat kirjat';
   @override
   String get shelfAddCatalog => 'Lisää luettelo';
   @override

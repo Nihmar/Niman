@@ -5143,9 +5143,8 @@ final class AlbanianStrings extends Strings {
   String get featureNameWidgets => 'Widget-et e ekranit kryesor';
   @override
   String get featuresDescription =>
-      'Çfarë përdor kjo bibliotekë. Kur çaktivizohet, fshihet kudo dhe puna e '
-      'saj në sfond ndalon; në skedarët tuaj nuk ndryshohet e nuk fshihet '
-      'asgjë.';
+      'Çfarë përdor kjo bibliotekë. Çaktivizimi nuk fshin asgjë nga skedarët '
+      'tuaj.';
   @override
   String get featuresPresetLabel => 'Paravendosje';
   @override
@@ -5179,8 +5178,54 @@ final class AlbanianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Kërkon: $feature';
   @override
-  String get featureOffSearch =>
-      'Çaktivizuar: pa ekran e komanda kërkimi; indeksi vazhdon të mbahet';
+  String get featureAboutSearch => 'Gjen fjalë në të gjitha shënimet';
+  @override
+  String get featureAboutQuickNote => 'Një shënim gjithmonë pranë jush';
+  @override
+  String get featureAboutTemplates =>
+      'Shënime të reja që nisin tashmë të plotësuara';
+  @override
+  String get featureAboutCapture => 'Ruan faqe uebi dhe citime si shënime';
+  @override
+  String get featureAboutTodo => 'Gjëra për të bërë në todo.txt, me kujtesa';
+  @override
+  String get featureAboutJournal => 'Një shënim në ditë';
+  @override
+  String get featureAboutCalendar => 'Ngjarje në calendar.txt, me kujtesa';
+  @override
+  String get featureAboutLists => 'Shënime me zëra për t’u shënuar si të kryer';
+  @override
+  String get featureAboutShopping => 'Çfarë të blini dhe sa';
+  @override
+  String get featureAboutAudio => 'Regjistrime zanore brenda një shënimi';
+  @override
+  String get featureAboutTranscription =>
+      'I kthen regjistrimet zanore në tekst';
+  @override
+  String get featureAboutSlides => 'Shënime të shfaqura si prezantim';
+  @override
+  String get featureAboutFlashcards =>
+      'Karta me pyetje dhe përgjigje, për të mësuar përmendësh';
+  @override
+  String get featureAboutKanban =>
+      'Karta që kalojnë nga një kolonë në tjetrën ndërsa puna ecën përpara';
+  @override
+  String get featureAboutReaders => 'Hap PDF, libra dhe komike brenda Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Theksime dhe komente për atë që lexoni';
+  @override
+  String get featureAboutCatalogs =>
+      'Gjen dhe shkarkon libra nga katalogë në internet';
+  @override
+  String get featureAboutOcr => 'Lexon tekstin në figura dhe skanime';
+  @override
+  String get featureAboutHome => 'Një faqe fillestare me pllakat që zgjidhni';
+  @override
+  String get featureAboutWidgets =>
+      'Detyrat dhe shënimet tuaja në ekranin kryesor të telefonit';
+  @override
+  String get featureOffSearch => 'Çaktivizuar: pa ekran e komanda kërkimi';
   @override
   String get featureOffQuickNote =>
       'Çaktivizuar: teksti i ndarë shkon te Importo';
@@ -5202,8 +5247,7 @@ final class AlbanianStrings extends Strings {
       'Çaktivizuar: calendar.txt mbetet skedar i zakonshëm; pa kujtesa për '
       'ngjarje';
   @override
-  String get featureOffKind =>
-      'Çaktivizuar: këto shënime hapen si Markdown i thjeshtë; type: ruhet';
+  String get featureOffKind => 'Çaktivizuar: hapen si shënime të zakonshme';
   @override
   String get featureOffTranscription =>
       'Çaktivizuar: pa veprim transkriptimi; shënimet zanore regjistrohen e '
@@ -6632,7 +6676,7 @@ final class AlbanianStrings extends Strings {
   String get shelfYourLibrary => 'biblioteka juaj';
   @override
   String get featureOffCatalogs =>
-      'Pa katalogë: vetëm librat e vetë bibliotekës.';
+      'Çaktivizuar: vetëm librat e vetë bibliotekës';
   @override
   String get shelfAddCatalog => 'Shto katalog';
   @override

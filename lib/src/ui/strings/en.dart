@@ -5056,8 +5056,8 @@ final class EnglishStrings extends Strings {
   String get featureNameWidgets => 'Home-screen widgets';
   @override
   String get featuresDescription =>
-      'What this library uses. Off hides it everywhere and stops its '
-      'background work; nothing in your files is changed or deleted.';
+      'What this library uses. Turning something off deletes nothing from '
+      'your files.';
   @override
   String get featuresPresetLabel => 'Preset';
   @override
@@ -5091,8 +5091,52 @@ final class EnglishStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Needs $feature';
   @override
-  String get featureOffSearch =>
-      'Off: no search screen or commands; the index is still kept';
+  String get featureAboutSearch => 'Finds words in all your notes';
+  @override
+  String get featureAboutQuickNote => 'One note always at hand';
+  @override
+  String get featureAboutTemplates => 'New notes that start already filled in';
+  @override
+  String get featureAboutCapture => 'Saves web pages and quotes as notes';
+  @override
+  String get featureAboutTodo => 'Things to do in todo.txt, with reminders';
+  @override
+  String get featureAboutJournal => 'One note a day';
+  @override
+  String get featureAboutCalendar => 'Events in calendar.txt, with reminders';
+  @override
+  String get featureAboutLists => 'Notes with items to tick off';
+  @override
+  String get featureAboutShopping => 'What to buy, and how much of it';
+  @override
+  String get featureAboutAudio => 'Voice recordings kept in a note';
+  @override
+  String get featureAboutTranscription => 'Turns voice recordings into text';
+  @override
+  String get featureAboutSlides => 'Notes shown as a presentation';
+  @override
+  String get featureAboutFlashcards =>
+      'Question and answer cards, to learn by heart';
+  @override
+  String get featureAboutKanban =>
+      'Cards that move from column to column as the work goes on';
+  @override
+  String get featureAboutReaders => 'Opens PDFs, books and comics in Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Highlights and comments on what you read';
+  @override
+  String get featureAboutCatalogs =>
+      'Finds and downloads books from online catalogs';
+  @override
+  String get featureAboutOcr => 'Reads the text in pictures and scans';
+  @override
+  String get featureAboutHome => 'A start page with the tiles you choose';
+  @override
+  String get featureAboutWidgets =>
+      'Your tasks and notes on the phone’s home screen';
+  @override
+  String get featureOffSearch => 'Off: no search screen or commands';
   @override
   String get featureOffQuickNote => 'Off: shared text goes to Import instead';
   @override
@@ -5109,8 +5153,7 @@ final class EnglishStrings extends Strings {
   String get featureOffCalendar =>
       'Off: calendar.txt stays a plain file; no event reminders';
   @override
-  String get featureOffKind =>
-      'Off: these notes open as plain Markdown; type: is kept';
+  String get featureOffKind => 'Off: these open as ordinary notes';
   @override
   String get featureOffTranscription =>
       'Off: no transcribe action; audio notes still record and play';
@@ -6505,7 +6548,7 @@ final class EnglishStrings extends Strings {
   @override
   String get shelfYourLibrary => 'your library';
   @override
-  String get featureOffCatalogs => "No catalogs: only the library's own books.";
+  String get featureOffCatalogs => 'Off: only the library’s own books';
   @override
   String get shelfAddCatalog => 'Add catalog';
   @override

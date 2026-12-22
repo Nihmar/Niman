@@ -5052,8 +5052,8 @@ final class EstonianStrings extends Strings {
   String get featureNameWidgets => 'Avakuva vidinad';
   @override
   String get featuresDescription =>
-      'Mida see kogu kasutab. Väljas peidetakse see kõikjalt ja selle '
-      'taustatöö peatub; sinu failides ei muudeta ega kustutata midagi.';
+      'Mida see kogu kasutab. Väljalülitamine ei kustuta sinu failidest '
+      'midagi.';
   @override
   String get featuresPresetLabel => 'Eelseadistus';
   @override
@@ -5087,8 +5087,57 @@ final class EstonianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Vajab: $feature';
   @override
-  String get featureOffSearch =>
-      'Väljas: otsinguvaadet ega -käske pole; indeksit peetakse endiselt';
+  String get featureAboutSearch => 'Leiab sõnu kõigist märkmetest';
+  @override
+  String get featureAboutQuickNote => 'Üks märge alati käepärast';
+  @override
+  String get featureAboutTemplates => 'Uued märkmed, mis on kohe eeltäidetud';
+  @override
+  String get featureAboutCapture =>
+      'Salvestab veebilehti ja tsitaate märkmetena';
+  @override
+  String get featureAboutTodo =>
+      'Tegemist vajavad asjad failis todo.txt, koos meeldetuletustega';
+  @override
+  String get featureAboutJournal => 'Üks märge päevas';
+  @override
+  String get featureAboutCalendar =>
+      'Sündmused failis calendar.txt, koos meeldetuletustega';
+  @override
+  String get featureAboutLists => 'Märkmed ridadega, mida saab ära märkida';
+  @override
+  String get featureAboutShopping => 'Mida osta ja kui palju';
+  @override
+  String get featureAboutAudio => 'Helisalvestised märkme sees';
+  @override
+  String get featureAboutTranscription => 'Muudab häälsalvestised tekstiks';
+  @override
+  String get featureAboutSlides => 'Märkmed esitlusena näidatuna';
+  @override
+  String get featureAboutFlashcards =>
+      'Küsimuse ja vastusega kaardid pähe õppimiseks';
+  @override
+  String get featureAboutKanban =>
+      'Kaardid, mis liiguvad töö edenedes veerust veergu';
+  @override
+  String get featureAboutReaders =>
+      'Avab PDF-id, raamatud ja koomiksid Nimanis';
+  @override
+  String get featureAboutAnnotations =>
+      'Esiletõstmised ja kommentaarid loetu kohta';
+  @override
+  String get featureAboutCatalogs =>
+      'Leiab ja laadib alla raamatuid veebikataloogidest';
+  @override
+  String get featureAboutOcr =>
+      'Loeb piltidel ja skannitud lehtedel olevat teksti';
+  @override
+  String get featureAboutHome => 'Avaleht sinu valitud paanidega';
+  @override
+  String get featureAboutWidgets =>
+      'Sinu ülesanded ja märkmed telefoni avakuval';
+  @override
+  String get featureOffSearch => 'Väljas: otsinguvaadet ega -käske pole';
   @override
   String get featureOffQuickNote =>
       'Väljas: jagatud tekst läheb hoopis kohta Impordi';
@@ -5109,8 +5158,7 @@ final class EstonianStrings extends Strings {
       'Väljas: calendar.txt jääb tavaliseks failiks; sündmuste meeldetuletusi '
       'pole';
   @override
-  String get featureOffKind =>
-      'Väljas: need märkmed avanevad tavalise Markdownina; type: säilib';
+  String get featureOffKind => 'Väljas: need avanevad tavaliste märkmetena';
   @override
   String get featureOffTranscription =>
       'Väljas: transkribeerimistoimingut pole; helimärkmeid saab endiselt '
@@ -6514,8 +6562,7 @@ final class EstonianStrings extends Strings {
   @override
   String get shelfYourLibrary => 'sinu raamatukogu';
   @override
-  String get featureOffCatalogs =>
-      'Katalooge pole: ainult raamatukogu enda raamatud.';
+  String get featureOffCatalogs => 'Väljas: ainult raamatukogu enda raamatud';
   @override
   String get shelfAddCatalog => 'Lisa kataloog';
   @override

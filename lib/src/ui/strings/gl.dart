@@ -5145,9 +5145,8 @@ final class GalicianStrings extends Strings {
   String get featureNameWidgets => 'Widgets da pantalla de inicio';
   @override
   String get featuresDescription =>
-      'Que usa esta biblioteca. Desactivado, desaparece en todas partes e o '
-      'seu traballo en segundo plano detense; nos teus ficheiros non se '
-      'cambia nin se borra nada.';
+      'Que usa esta biblioteca. Desactivar algo non borra nada dos teus '
+      'ficheiros.';
   @override
   String get featuresPresetLabel => 'Predefinición';
   @override
@@ -5181,9 +5180,54 @@ final class GalicianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Precisa de $feature';
   @override
+  String get featureAboutSearch => 'Atopa palabras en todas as notas';
+  @override
+  String get featureAboutQuickNote => 'Unha nota sempre á man';
+  @override
+  String get featureAboutTemplates => 'Notas novas que xa comezan cubertas';
+  @override
+  String get featureAboutCapture => 'Garda páxinas web e citas como notas';
+  @override
+  String get featureAboutTodo => 'Cousas por facer en todo.txt, con lembranzas';
+  @override
+  String get featureAboutJournal => 'Unha nota ao día';
+  @override
+  String get featureAboutCalendar => 'Eventos en calendar.txt, con lembranzas';
+  @override
+  String get featureAboutLists => 'Notas con elementos para marcar';
+  @override
+  String get featureAboutShopping => 'Que mercar, e canto';
+  @override
+  String get featureAboutAudio => 'Gravacións de voz dentro dunha nota';
+  @override
+  String get featureAboutTranscription =>
+      'Converte as gravacións de voz en texto';
+  @override
+  String get featureAboutSlides => 'Notas amosadas como presentación';
+  @override
+  String get featureAboutFlashcards =>
+      'Tarxetas con pregunta e resposta, para aprender de memoria';
+  @override
+  String get featureAboutKanban =>
+      'Tarxetas que pasan dunha columna a outra segundo avanza o traballo';
+  @override
+  String get featureAboutReaders => 'Abre PDF, libros e cómics dentro de Niman';
+  @override
+  String get featureAboutAnnotations => 'Realces e comentarios sobre o que les';
+  @override
+  String get featureAboutCatalogs =>
+      'Atopa e descarga libros de catálogos en liña';
+  @override
+  String get featureAboutOcr => 'Le o texto das imaxes e dos escaneos';
+  @override
+  String get featureAboutHome =>
+      'Unha páxina inicial cos mosaicos que escollas';
+  @override
+  String get featureAboutWidgets =>
+      'As túas tarefas e notas na pantalla de inicio do teléfono';
+  @override
   String get featureOffSearch =>
-      'Desactivado: sen pantalla nin comandos de busca; o índice segue '
-      'mantendo';
+      'Desactivado: sen pantalla nin comandos de busca';
   @override
   String get featureOffQuickNote =>
       'Desactivado: o texto compartido vai a Importar';
@@ -5206,8 +5250,7 @@ final class GalicianStrings extends Strings {
       'Desactivado: calendar.txt segue sendo un ficheiro normal; sen '
       'lembranzas de eventos';
   @override
-  String get featureOffKind =>
-      'Desactivado: estas notas ábrense como Markdown simple; type: consérvase';
+  String get featureOffKind => 'Desactivado: ábrense como notas normais';
   @override
   String get featureOffTranscription =>
       'Desactivado: sen acción de transcribir; as notas de voz seguen '
@@ -6628,7 +6671,7 @@ final class GalicianStrings extends Strings {
   String get shelfYourLibrary => 'a túa biblioteca';
   @override
   String get featureOffCatalogs =>
-      'Sen catálogos: só os libros da propia biblioteca.';
+      'Desactivado: só os libros da propia biblioteca';
   @override
   String get shelfAddCatalog => 'Engadir catálogo';
   @override

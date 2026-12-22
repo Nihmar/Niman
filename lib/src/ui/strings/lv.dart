@@ -5082,8 +5082,7 @@ final class LatvianStrings extends Strings {
   String get featureNameWidgets => 'Sākumekrāna vidžeti';
   @override
   String get featuresDescription =>
-      'Ko izmanto šī bibliotēka. Izslēgtais tiek paslēpts visur, un tā darbs '
-      'fonā apstājas; jūsu failos nekas netiek mainīts vai dzēsts.';
+      'Ko izmanto šī bibliotēka. Izslēgšana neko neizdzēš no jūsu failiem.';
   @override
   String get featuresPresetLabel => 'Sagatave';
   @override
@@ -5119,9 +5118,57 @@ final class LatvianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Nepieciešams: $feature';
   @override
-  String get featureOffSearch =>
-      'Izslēgts: nav meklēšanas ekrāna un komandu; indekss joprojām tiek '
-      'uzturēts';
+  String get featureAboutSearch => 'Atrod vārdus visās piezīmēs';
+  @override
+  String get featureAboutQuickNote => 'Viena piezīme vienmēr pa rokai';
+  @override
+  String get featureAboutTemplates =>
+      'Jaunas piezīmes, kas jau sākumā ir aizpildītas';
+  @override
+  String get featureAboutCapture =>
+      'Saglabā tīmekļa lapas un citātus kā piezīmes';
+  @override
+  String get featureAboutTodo =>
+      'Darāmie darbi failā todo.txt, ar atgādinājumiem';
+  @override
+  String get featureAboutJournal => 'Viena piezīme dienā';
+  @override
+  String get featureAboutCalendar =>
+      'Notikumi failā calendar.txt, ar atgādinājumiem';
+  @override
+  String get featureAboutLists => 'Piezīmes ar atzīmējamiem punktiem';
+  @override
+  String get featureAboutShopping => 'Ko pirkt un cik daudz';
+  @override
+  String get featureAboutAudio => 'Balss ieraksti piezīmē';
+  @override
+  String get featureAboutTranscription => 'Pārvērš balss ierakstus tekstā';
+  @override
+  String get featureAboutSlides => 'Piezīmes, kas rādītas kā prezentācija';
+  @override
+  String get featureAboutFlashcards =>
+      'Kartītes ar jautājumu un atbildi, lai iemācītos no galvas';
+  @override
+  String get featureAboutKanban =>
+      'Kartītes, kas darba gaitā pāriet no kolonnas uz kolonnu';
+  @override
+  String get featureAboutReaders =>
+      'Atver PDF, grāmatas un komiksus programmā Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Izcēlumi un komentāri par to, ko lasāt';
+  @override
+  String get featureAboutCatalogs =>
+      'Atrod un lejupielādē grāmatas no tiešsaistes katalogiem';
+  @override
+  String get featureAboutOcr => 'Nolasa tekstu attēlos un skenētās lapās';
+  @override
+  String get featureAboutHome => 'Sākumlapa ar jūsu izvēlētajiem elementiem';
+  @override
+  String get featureAboutWidgets =>
+      'Jūsu uzdevumi un piezīmes tālruņa sākumekrānā';
+  @override
+  String get featureOffSearch => 'Izslēgts: nav meklēšanas ekrāna un komandu';
   @override
   String get featureOffQuickNote =>
       'Izslēgts: kopīgotais teksts tiek nosūtīts uz: Importēt';
@@ -5143,7 +5190,7 @@ final class LatvianStrings extends Strings {
       'notikumiem nav';
   @override
   String get featureOffKind =>
-      'Izslēgts: šīs piezīmes tiek atvērtas kā parasts Markdown; type: paliek';
+      'Izslēgts: tās tiek atvērtas kā parastas piezīmes';
   @override
   String get featureOffTranscription =>
       'Izslēgts: nav atšifrēšanas darbības; audio piezīmes joprojām var '
@@ -6571,8 +6618,7 @@ final class LatvianStrings extends Strings {
   @override
   String get shelfYourLibrary => 'jūsu bibliotēka';
   @override
-  String get featureOffCatalogs =>
-      'Bez katalogiem: tikai pašas bibliotēkas grāmatas.';
+  String get featureOffCatalogs => 'Izslēgts: tikai pašas bibliotēkas grāmatas';
   @override
   String get shelfAddCatalog => 'Pievienot katalogu';
   @override

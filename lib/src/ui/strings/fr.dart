@@ -5273,9 +5273,8 @@ final class FrenchStrings extends Strings {
   String get featureNameWidgets => 'Widgets de l’écran d’accueil';
   @override
   String get featuresDescription =>
-      'Ce que cette bibliothèque utilise. Désactivé, cela disparaît partout '
-      'et son travail en arrière-plan s’arrête ; rien n’est modifié ni '
-      'supprimé dans vos fichiers.';
+      'Ce que cette bibliothèque utilise. Désactiver ne supprime rien de vos '
+      'fichiers.';
   @override
   String get featuresPresetLabel => 'Préréglage';
   @override
@@ -5309,9 +5308,60 @@ final class FrenchStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Nécessite $feature';
   @override
+  String get featureAboutSearch => 'Trouve des mots dans toutes vos notes';
+  @override
+  String get featureAboutQuickNote => 'Une note toujours sous la main';
+  @override
+  String get featureAboutTemplates =>
+      'De nouvelles notes déjà remplies au départ';
+  @override
+  String get featureAboutCapture =>
+      'Enregistre des pages web et des citations comme notes';
+  @override
+  String get featureAboutTodo =>
+      'Les choses à faire dans todo.txt, avec des rappels';
+  @override
+  String get featureAboutJournal => 'Une note par jour';
+  @override
+  String get featureAboutCalendar =>
+      'Les événements dans calendar.txt, avec des rappels';
+  @override
+  String get featureAboutLists => 'Des notes avec des éléments à cocher';
+  @override
+  String get featureAboutShopping => 'Ce qu’il faut acheter, et combien';
+  @override
+  String get featureAboutAudio => 'Des enregistrements vocaux dans une note';
+  @override
+  String get featureAboutTranscription =>
+      'Transforme les enregistrements vocaux en texte';
+  @override
+  String get featureAboutSlides => 'Des notes affichées comme une présentation';
+  @override
+  String get featureAboutFlashcards =>
+      'Des cartes question-réponse, pour apprendre par cœur';
+  @override
+  String get featureAboutKanban =>
+      'Des cartes qui passent d’une colonne à l’autre au fil du travail';
+  @override
+  String get featureAboutReaders =>
+      'Ouvre les PDF, les livres et les BD dans Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Surlignages et commentaires sur ce que vous lisez';
+  @override
+  String get featureAboutCatalogs =>
+      'Trouve et télécharge des livres depuis des catalogues en ligne';
+  @override
+  String get featureAboutOcr => 'Lit le texte des images et des numérisations';
+  @override
+  String get featureAboutHome =>
+      'Une page de départ avec les tuiles que vous choisissez';
+  @override
+  String get featureAboutWidgets =>
+      'Vos tâches et vos notes sur l’écran d’accueil du téléphone';
+  @override
   String get featureOffSearch =>
-      'Désactivé : ni écran ni commandes de recherche ; l’index reste tenu à '
-      'jour';
+      'Désactivé : ni écran ni commandes de recherche';
   @override
   String get featureOffQuickNote =>
       'Désactivé : le texte partagé va dans Importer';
@@ -5334,7 +5384,7 @@ final class FrenchStrings extends Strings {
       'd’événements';
   @override
   String get featureOffKind =>
-      'Désactivé : ces notes s’ouvrent en Markdown simple ; type: est conservé';
+      'Désactivé : elles s’ouvrent comme des notes ordinaires';
   @override
   String get featureOffTranscription =>
       'Désactivé : pas d’action de transcription ; les notes audio '
@@ -6781,7 +6831,7 @@ final class FrenchStrings extends Strings {
   String get shelfYourLibrary => 'votre bibliothèque';
   @override
   String get featureOffCatalogs =>
-      'Pas de catalogues : seulement les livres de la bibliothèque elle-même.';
+      'Désactivé : seulement les livres de la bibliothèque';
   @override
   String get shelfAddCatalog => 'Ajouter un catalogue';
   @override

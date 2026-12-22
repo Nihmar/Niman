@@ -5183,8 +5183,7 @@ final class LithuanianStrings extends Strings {
   String get featureNameWidgets => 'Pradinio ekrano valdikliai';
   @override
   String get featuresDescription =>
-      'Ką naudoja ši biblioteka. Išjungta visur paslepiama, o jos darbas fone '
-      'sustoja; jūsų failuose niekas nekeičiama ir netrinama.';
+      'Ką naudoja ši biblioteka. Išjungus niekas neištrinama iš jūsų failų.';
   @override
   String get featuresPresetLabel => 'Išankstinis rinkinys';
   @override
@@ -5220,8 +5219,59 @@ final class LithuanianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Reikia: $feature';
   @override
-  String get featureOffSearch =>
-      'Išjungta: nėra paieškos ekrano ir komandų; indeksas vis dar tvarkomas';
+  String get featureAboutSearch => 'Randa žodžius visuose užrašuose';
+  @override
+  String get featureAboutQuickNote => 'Vienas užrašas visada po ranka';
+  @override
+  String get featureAboutTemplates =>
+      'Nauji užrašai, kurie iškart būna užpildyti';
+  @override
+  String get featureAboutCapture =>
+      'Išsaugo tinklalapius ir citatas kaip užrašus';
+  @override
+  String get featureAboutTodo => 'Darbai faile todo.txt, su priminimais';
+  @override
+  String get featureAboutJournal => 'Vienas užrašas per dieną';
+  @override
+  String get featureAboutCalendar =>
+      'Įvykiai faile calendar.txt, su priminimais';
+  @override
+  String get featureAboutLists =>
+      'Užrašai su punktais, kuriuos galima pažymėti';
+  @override
+  String get featureAboutShopping => 'Ką pirkti ir kiek';
+  @override
+  String get featureAboutAudio => 'Balso įrašai užraše';
+  @override
+  String get featureAboutTranscription => 'Paverčia balso įrašus tekstu';
+  @override
+  String get featureAboutSlides => 'Užrašai, rodomi kaip pateiktis';
+  @override
+  String get featureAboutFlashcards =>
+      'Kortelės su klausimu ir atsakymu, kad išmoktumėte mintinai';
+  @override
+  String get featureAboutKanban =>
+      'Kortelės, kurios darbui judant pereina iš stulpelio į stulpelį';
+  @override
+  String get featureAboutReaders =>
+      'Atidaro PDF, knygas ir komiksus programoje „Niman“';
+  @override
+  String get featureAboutAnnotations =>
+      'Paryškinimai ir komentarai prie to, ką skaitote';
+  @override
+  String get featureAboutCatalogs =>
+      'Randa ir atsisiunčia knygas iš internetinių katalogų';
+  @override
+  String get featureAboutOcr =>
+      'Perskaito tekstą paveikslėliuose ir nuskaitytuose puslapiuose';
+  @override
+  String get featureAboutHome =>
+      'Pradžios puslapis su jūsų pasirinktomis plytelėmis';
+  @override
+  String get featureAboutWidgets =>
+      'Jūsų užduotys ir užrašai telefono pradiniame ekrane';
+  @override
+  String get featureOffSearch => 'Išjungta: nėra paieškos ekrano ir komandų';
   @override
   String get featureOffQuickNote =>
       'Išjungta: bendrinamas tekstas keliauja į: Importuoti';
@@ -5242,8 +5292,7 @@ final class LithuanianStrings extends Strings {
       'Išjungta: calendar.txt lieka paprastas failas; priminimų apie įvykius '
       'nėra';
   @override
-  String get featureOffKind =>
-      'Išjungta: šie užrašai atsidaro kaip paprastas Markdown; type: išlieka';
+  String get featureOffKind => 'Išjungta: jie atsidaro kaip paprasti užrašai';
   @override
   String get featureOffTranscription =>
       'Išjungta: nėra perrašymo veiksmo; garso užrašus vis dar galima įrašyti '
@@ -6684,8 +6733,7 @@ final class LithuanianStrings extends Strings {
   @override
   String get shelfYourLibrary => 'jūsų biblioteka';
   @override
-  String get featureOffCatalogs =>
-      'Be katalogų: tik pačios bibliotekos knygos.';
+  String get featureOffCatalogs => 'Išjungta: tik pačios bibliotekos knygos';
   @override
   String get shelfAddCatalog => 'Pridėti katalogą';
   @override

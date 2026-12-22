@@ -5099,9 +5099,8 @@ final class NorwegianStrings extends Strings {
   String get featureNameWidgets => 'Startskjermwidgeter';
   @override
   String get featuresDescription =>
-      'Hva dette biblioteket bruker. Slått av skjules det overalt, og '
-      'arbeidet i bakgrunnen stopper; ingenting i filene dine endres eller '
-      'slettes.';
+      'Hva dette biblioteket bruker. Å slå av noe sletter ingenting fra '
+      'filene dine.';
   @override
   String get featuresPresetLabel => 'Forhåndsvalg';
   @override
@@ -5135,8 +5134,55 @@ final class NorwegianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Krever $feature';
   @override
-  String get featureOffSearch =>
-      'Av: ingen søkeskjerm eller søkekommandoer; indeksen føres fortsatt';
+  String get featureAboutSearch => 'Finner ord i alle notatene dine';
+  @override
+  String get featureAboutQuickNote => 'Ett notat som alltid er for hånden';
+  @override
+  String get featureAboutTemplates => 'Nye notater som er utfylt fra start';
+  @override
+  String get featureAboutCapture => 'Lagrer nettsider og sitater som notater';
+  @override
+  String get featureAboutTodo => 'Ting å gjøre i todo.txt, med påminnelser';
+  @override
+  String get featureAboutJournal => 'Ett notat om dagen';
+  @override
+  String get featureAboutCalendar =>
+      'Hendelser i calendar.txt, med påminnelser';
+  @override
+  String get featureAboutLists => 'Notater med punkter du kan krysse av';
+  @override
+  String get featureAboutShopping => 'Hva du skal kjøpe, og hvor mye';
+  @override
+  String get featureAboutAudio => 'Lydopptak lagret i et notat';
+  @override
+  String get featureAboutTranscription => 'Gjør taleopptak om til tekst';
+  @override
+  String get featureAboutSlides => 'Notater vist som en presentasjon';
+  @override
+  String get featureAboutFlashcards =>
+      'Kort med spørsmål og svar, for å lære utenat';
+  @override
+  String get featureAboutKanban =>
+      'Kort som flytter fra kolonne til kolonne etter hvert som arbeidet går '
+      'framover';
+  @override
+  String get featureAboutReaders =>
+      'Åpner PDF-er, bøker og tegneserier i Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Uthevinger og kommentarer til det du leser';
+  @override
+  String get featureAboutCatalogs =>
+      'Finner og laster ned bøker fra nettkataloger';
+  @override
+  String get featureAboutOcr => 'Leser teksten i bilder og skanninger';
+  @override
+  String get featureAboutHome => 'En startside med flisene du velger';
+  @override
+  String get featureAboutWidgets =>
+      'Oppgavene og notatene dine på telefonens startskjerm';
+  @override
+  String get featureOffSearch => 'Av: ingen søkeskjerm eller søkekommandoer';
   @override
   String get featureOffQuickNote => 'Av: delt tekst går til Importer i stedet';
   @override
@@ -5154,8 +5200,7 @@ final class NorwegianStrings extends Strings {
   String get featureOffCalendar =>
       'Av: calendar.txt forblir en vanlig fil; ingen påminnelser om hendelser';
   @override
-  String get featureOffKind =>
-      'Av: disse notatene åpnes som vanlig Markdown; type: beholdes';
+  String get featureOffKind => 'Av: de åpnes som vanlige notater';
   @override
   String get featureOffTranscription =>
       'Av: ingen transkripsjonshandling; lydnotater kan fortsatt tas opp og '
@@ -6562,8 +6607,7 @@ final class NorwegianStrings extends Strings {
   @override
   String get shelfYourLibrary => 'ditt bibliotek';
   @override
-  String get featureOffCatalogs =>
-      'Ingen kataloger: bare bibliotekets egne bøker.';
+  String get featureOffCatalogs => 'Av: bare bibliotekets egne bøker';
   @override
   String get shelfAddCatalog => 'Legg til katalog';
   @override

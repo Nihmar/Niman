@@ -5139,8 +5139,8 @@ final class SwedishStrings extends Strings {
   String get featureNameWidgets => 'Startskärmswidgetar';
   @override
   String get featuresDescription =>
-      'Vad det här biblioteket använder. Avstängt döljs det överallt och dess '
-      'arbete i bakgrunden upphör; inget i dina filer ändras eller tas bort.';
+      'Vad det här biblioteket använder. Att stänga av något tar inte bort '
+      'något ur dina filer.';
   @override
   String get featuresPresetLabel => 'Förval';
   @override
@@ -5174,8 +5174,58 @@ final class SwedishStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Kräver $feature';
   @override
-  String get featureOffSearch =>
-      'Av: ingen sökvy eller sökkommandon; indexet förs fortfarande';
+  String get featureAboutSearch => 'Hittar ord i alla dina anteckningar';
+  @override
+  String get featureAboutQuickNote =>
+      'En anteckning som alltid är nära till hands';
+  @override
+  String get featureAboutTemplates =>
+      'Nya anteckningar som är ifyllda från början';
+  @override
+  String get featureAboutCapture =>
+      'Sparar webbsidor och citat som anteckningar';
+  @override
+  String get featureAboutTodo => 'Saker att göra i todo.txt, med påminnelser';
+  @override
+  String get featureAboutJournal => 'En anteckning om dagen';
+  @override
+  String get featureAboutCalendar =>
+      'Händelser i calendar.txt, med påminnelser';
+  @override
+  String get featureAboutLists => 'Anteckningar med punkter att bocka av';
+  @override
+  String get featureAboutShopping => 'Vad du ska köpa, och hur mycket';
+  @override
+  String get featureAboutAudio => 'Röstinspelningar i en anteckning';
+  @override
+  String get featureAboutTranscription => 'Gör om röstinspelningar till text';
+  @override
+  String get featureAboutSlides => 'Anteckningar som visas som en presentation';
+  @override
+  String get featureAboutFlashcards =>
+      'Kort med fråga och svar, för att lära sig utantill';
+  @override
+  String get featureAboutKanban =>
+      'Kort som flyttas från kolumn till kolumn allteftersom arbetet går '
+      'framåt';
+  @override
+  String get featureAboutReaders =>
+      'Öppnar PDF-filer, böcker och serier i Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Markeringar och kommentarer till det du läser';
+  @override
+  String get featureAboutCatalogs =>
+      'Hittar och laddar ned böcker från kataloger på nätet';
+  @override
+  String get featureAboutOcr => 'Läser texten i bilder och skanningar';
+  @override
+  String get featureAboutHome => 'En startsida med de rutor du väljer';
+  @override
+  String get featureAboutWidgets =>
+      'Dina uppgifter och anteckningar på telefonens startskärm';
+  @override
+  String get featureOffSearch => 'Av: ingen sökvy eller sökkommandon';
   @override
   String get featureOffQuickNote =>
       'Av: delad text går till Importera i stället';
@@ -5194,8 +5244,7 @@ final class SwedishStrings extends Strings {
   String get featureOffCalendar =>
       'Av: calendar.txt förblir en vanlig fil; inga påminnelser om händelser';
   @override
-  String get featureOffKind =>
-      'Av: de här anteckningarna öppnas som vanlig Markdown; type: behålls';
+  String get featureOffKind => 'Av: de öppnas som vanliga anteckningar';
   @override
   String get featureOffTranscription =>
       'Av: ingen transkriberingsåtgärd; ljudanteckningar kan fortfarande '
@@ -6623,8 +6672,7 @@ final class SwedishStrings extends Strings {
   @override
   String get shelfYourLibrary => 'ditt bibliotek';
   @override
-  String get featureOffCatalogs =>
-      'Inga kataloger: bara bibliotekets egna böcker.';
+  String get featureOffCatalogs => 'Av: bara bibliotekets egna böcker';
   @override
   String get shelfAddCatalog => 'Lägg till katalog';
   @override

@@ -5189,9 +5189,8 @@ final class DutchStrings extends Strings {
   String get featureNameWidgets => 'Startschermwidgets';
   @override
   String get featuresDescription =>
-      'Wat deze bibliotheek gebruikt. Uit verbergt het overal en stopt het '
-      'werk op de achtergrond; er wordt niets in je bestanden gewijzigd of '
-      'verwijderd.';
+      'Wat deze bibliotheek gebruikt. Iets uitzetten verwijdert niets uit je '
+      'bestanden.';
   @override
   String get featuresPresetLabel => 'Voorinstelling';
   @override
@@ -5225,9 +5224,57 @@ final class DutchStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Vereist $feature';
   @override
-  String get featureOffSearch =>
-      'Uit: geen zoekscherm of zoekopdrachten; de index wordt nog wel '
-      'bijgehouden';
+  String get featureAboutSearch => 'Vindt woorden in al je notities';
+  @override
+  String get featureAboutQuickNote =>
+      'Eén notitie die je altijd bij de hand hebt';
+  @override
+  String get featureAboutTemplates =>
+      'Nieuwe notities die al ingevuld beginnen';
+  @override
+  String get featureAboutCapture =>
+      'Bewaart webpagina’s en citaten als notities';
+  @override
+  String get featureAboutTodo =>
+      'Dingen om te doen in todo.txt, met herinneringen';
+  @override
+  String get featureAboutJournal => 'Eén notitie per dag';
+  @override
+  String get featureAboutCalendar =>
+      'Afspraken in calendar.txt, met herinneringen';
+  @override
+  String get featureAboutLists => 'Notities met punten om af te vinken';
+  @override
+  String get featureAboutShopping => 'Wat je moet kopen, en hoeveel';
+  @override
+  String get featureAboutAudio => 'Spraakopnamen in een notitie';
+  @override
+  String get featureAboutTranscription => 'Zet spraakopnamen om in tekst';
+  @override
+  String get featureAboutSlides => 'Notities getoond als presentatie';
+  @override
+  String get featureAboutFlashcards =>
+      'Kaarten met vraag en antwoord, om uit het hoofd te leren';
+  @override
+  String get featureAboutKanban =>
+      'Kaarten die van kolom naar kolom gaan naarmate het werk vordert';
+  @override
+  String get featureAboutReaders => 'Opent pdf’s, boeken en strips in Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Markeringen en opmerkingen bij wat je leest';
+  @override
+  String get featureAboutCatalogs =>
+      'Vindt en downloadt boeken uit onlinecatalogi';
+  @override
+  String get featureAboutOcr => 'Leest de tekst in afbeeldingen en scans';
+  @override
+  String get featureAboutHome => 'Een startpagina met de tegels die je kiest';
+  @override
+  String get featureAboutWidgets =>
+      'Je taken en notities op het startscherm van de telefoon';
+  @override
+  String get featureOffSearch => 'Uit: geen zoekscherm of zoekopdrachten';
   @override
   String get featureOffQuickNote => 'Uit: gedeelde tekst gaat naar Importeren';
   @override
@@ -5246,8 +5293,7 @@ final class DutchStrings extends Strings {
       'Uit: calendar.txt blijft een gewoon bestand; geen herinneringen voor '
       'afspraken';
   @override
-  String get featureOffKind =>
-      'Uit: deze notities openen als gewone Markdown; type: blijft behouden';
+  String get featureOffKind => 'Uit: ze openen als gewone notities';
   @override
   String get featureOffTranscription =>
       'Uit: geen transcriptieactie; audionotities kun je nog steeds opnemen '
@@ -6676,7 +6722,7 @@ final class DutchStrings extends Strings {
   String get shelfYourLibrary => 'jouw bibliotheek';
   @override
   String get featureOffCatalogs =>
-      'Geen catalogi: alleen de eigen boeken van de bibliotheek.';
+      'Uit: alleen de eigen boeken van de bibliotheek';
   @override
   String get shelfAddCatalog => 'Catalogus toevoegen';
   @override

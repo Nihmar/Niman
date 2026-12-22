@@ -5114,9 +5114,8 @@ final class HungarianStrings extends Strings {
   String get featureNameWidgets => 'Kezdőképernyő-widgetek';
   @override
   String get featuresDescription =>
-      'Mit használ ez a könyvtár. Kikapcsolva mindenhonnan eltűnik, és a '
-      'háttérben végzett munkája leáll; a fájljaidban semmi sem változik és '
-      'semmi sem törlődik.';
+      'Mit használ ez a könyvtár. A kikapcsolás semmit sem töröl a '
+      'fájljaidból.';
   @override
   String get featuresPresetLabel => 'Előbeállítás';
   @override
@@ -5151,9 +5150,59 @@ final class HungarianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Szükséges hozzá: $feature';
   @override
-  String get featureOffSearch =>
-      'Ki: nincs keresőképernyő és keresési parancs; az indexet továbbra is '
-      'vezeti';
+  String get featureAboutSearch => 'Szavakat keres az összes jegyzetedben';
+  @override
+  String get featureAboutQuickNote => 'Egy jegyzet, amely mindig kéznél van';
+  @override
+  String get featureAboutTemplates =>
+      'Új jegyzetek, amelyek már kitöltve indulnak';
+  @override
+  String get featureAboutCapture =>
+      'Weboldalakat és idézeteket ment jegyzetként';
+  @override
+  String get featureAboutTodo =>
+      'Tennivalók a todo.txt fájlban, emlékeztetőkkel';
+  @override
+  String get featureAboutJournal => 'Naponta egy jegyzet';
+  @override
+  String get featureAboutCalendar =>
+      'Események a calendar.txt fájlban, emlékeztetőkkel';
+  @override
+  String get featureAboutLists => 'Jegyzetek kipipálható tételekkel';
+  @override
+  String get featureAboutShopping => 'Mit kell venni, és mennyit';
+  @override
+  String get featureAboutAudio => 'Hangfelvételek egy jegyzetben';
+  @override
+  String get featureAboutTranscription =>
+      'Szöveggé alakítja a hangfelvételeket';
+  @override
+  String get featureAboutSlides => 'Bemutatóként megjelenített jegyzetek';
+  @override
+  String get featureAboutFlashcards =>
+      'Kérdés-válasz kártyák, hogy fejből megtanuld';
+  @override
+  String get featureAboutKanban =>
+      'Kártyák, amelyek a munka haladtával oszlopról oszlopra lépnek';
+  @override
+  String get featureAboutReaders =>
+      'PDF-eket, könyveket és képregényeket nyit meg a Nimanban';
+  @override
+  String get featureAboutAnnotations =>
+      'Kiemelések és megjegyzések ahhoz, amit olvasol';
+  @override
+  String get featureAboutCatalogs =>
+      'Könyveket keres és tölt le online katalógusokból';
+  @override
+  String get featureAboutOcr =>
+      'Kiolvassa a képeken és a beolvasott oldalakon lévő szöveget';
+  @override
+  String get featureAboutHome => 'Kezdőlap az általad választott csempékkel';
+  @override
+  String get featureAboutWidgets =>
+      'A teendőid és a jegyzeteid a telefon kezdőképernyőjén';
+  @override
+  String get featureOffSearch => 'Ki: nincs keresőképernyő és keresési parancs';
   @override
   String get featureOffQuickNote =>
       'Ki: a megosztott szöveg a(z) Importálás helyre kerül';
@@ -5174,8 +5223,7 @@ final class HungarianStrings extends Strings {
   String get featureOffCalendar =>
       'Ki: a calendar.txt egyszerű fájl marad; nincsenek eseményemlékeztetők';
   @override
-  String get featureOffKind =>
-      'Ki: ezek a jegyzetek sima Markdownként nyílnak meg; a type: megmarad';
+  String get featureOffKind => 'Ki: ezek sima jegyzetként nyílnak meg';
   @override
   String get featureOffTranscription =>
       'Ki: nincs átírási művelet; a hangjegyzetek továbbra is rögzíthetők és '
@@ -6601,8 +6649,7 @@ final class HungarianStrings extends Strings {
   @override
   String get shelfYourLibrary => 'a könyvtárad';
   @override
-  String get featureOffCatalogs =>
-      'Nincs katalógus: csak a könyvtár saját könyvei.';
+  String get featureOffCatalogs => 'Ki: csak a könyvtár saját könyvei';
   @override
   String get shelfAddCatalog => 'Katalógus hozzáadása';
   @override

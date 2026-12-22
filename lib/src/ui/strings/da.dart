@@ -5082,8 +5082,8 @@ final class DanishStrings extends Strings {
   String get featureNameWidgets => 'Startskærmswidgets';
   @override
   String get featuresDescription =>
-      'Hvad dette bibliotek bruger. Slået fra skjules det overalt, og dets '
-      'arbejde i baggrunden stopper; intet i dine filer ændres eller slettes.';
+      'Hvad dette bibliotek bruger. At slå noget fra sletter intet i dine '
+      'filer.';
   @override
   String get featuresPresetLabel => 'Forvalg';
   @override
@@ -5117,8 +5117,57 @@ final class DanishStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Kræver $feature';
   @override
-  String get featureOffSearch =>
-      'Fra: ingen søgeskærm eller søgekommandoer; indekset bliver stadig ført';
+  String get featureAboutSearch => 'Finder ord i alle dine noter';
+  @override
+  String get featureAboutQuickNote => 'Én note, der altid er ved hånden';
+  @override
+  String get featureAboutTemplates =>
+      'Nye noter, der allerede er udfyldt fra start';
+  @override
+  String get featureAboutCapture => 'Gemmer websider og citater som noter';
+  @override
+  String get featureAboutTodo =>
+      'Ting, du skal gøre, i todo.txt med påmindelser';
+  @override
+  String get featureAboutJournal => 'Én note om dagen';
+  @override
+  String get featureAboutCalendar =>
+      'Begivenheder i calendar.txt med påmindelser';
+  @override
+  String get featureAboutLists => 'Noter med punkter, du kan krydse af';
+  @override
+  String get featureAboutShopping => 'Hvad du skal købe, og hvor meget';
+  @override
+  String get featureAboutAudio => 'Lydoptagelser gemt i en note';
+  @override
+  String get featureAboutTranscription => 'Laver stemmeoptagelser om til tekst';
+  @override
+  String get featureAboutSlides => 'Noter vist som en præsentation';
+  @override
+  String get featureAboutFlashcards =>
+      'Kort med spørgsmål og svar til at lære udenad';
+  @override
+  String get featureAboutKanban =>
+      'Kort, der flytter fra kolonne til kolonne, efterhånden som arbejdet '
+      'skrider frem';
+  @override
+  String get featureAboutReaders =>
+      'Åbner PDF’er, bøger og tegneserier i Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Fremhævninger og kommentarer til det, du læser';
+  @override
+  String get featureAboutCatalogs =>
+      'Finder og henter bøger fra onlinekataloger';
+  @override
+  String get featureAboutOcr => 'Læser teksten i billeder og scanninger';
+  @override
+  String get featureAboutHome => 'En startside med de felter, du vælger';
+  @override
+  String get featureAboutWidgets =>
+      'Dine opgaver og noter på telefonens startskærm';
+  @override
+  String get featureOffSearch => 'Fra: ingen søgeskærm eller søgekommandoer';
   @override
   String get featureOffQuickNote => 'Fra: delt tekst går til Importér i stedet';
   @override
@@ -5137,8 +5186,7 @@ final class DanishStrings extends Strings {
       'Fra: calendar.txt forbliver en almindelig fil; ingen påmindelser om '
       'begivenheder';
   @override
-  String get featureOffKind =>
-      'Fra: disse noter åbner som almindelig Markdown; type: bevares';
+  String get featureOffKind => 'Fra: de åbner som almindelige noter';
   @override
   String get featureOffTranscription =>
       'Fra: ingen transskriptionshandling; lydnoter kan stadig optages og '
@@ -6545,8 +6593,7 @@ final class DanishStrings extends Strings {
   @override
   String get shelfYourLibrary => 'dit bibliotek';
   @override
-  String get featureOffCatalogs =>
-      'Ingen kataloger: kun bibliotekets egne bøger.';
+  String get featureOffCatalogs => 'Fra: kun bibliotekets egne bøger';
   @override
   String get shelfAddCatalog => 'Tilføj katalog';
   @override

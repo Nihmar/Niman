@@ -5179,8 +5179,8 @@ final class BosnianStrings extends Strings {
   String get featureNameWidgets => 'Widgeti početnog ekrana';
   @override
   String get featuresDescription =>
-      'Šta ova biblioteka koristi. Isključeno je svuda skriveno, a njegov rad '
-      'u pozadini staje; u vašim datotekama ništa se ne mijenja niti briše.';
+      'Šta ova biblioteka koristi. Isključivanje ne briše ništa iz vaših '
+      'datoteka.';
   @override
   String get featuresPresetLabel => 'Šablon';
   @override
@@ -5214,8 +5214,55 @@ final class BosnianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Zahtijeva: $feature';
   @override
+  String get featureAboutSearch => 'Pronalazi riječi u svim bilješkama';
+  @override
+  String get featureAboutQuickNote => 'Jedna bilješka uvijek pri ruci';
+  @override
+  String get featureAboutTemplates => 'Nove bilješke koje su već popunjene';
+  @override
+  String get featureAboutCapture => 'Čuva web stranice i citate kao bilješke';
+  @override
+  String get featureAboutTodo =>
+      'Stvari za uraditi u todo.txt, s podsjetnicima';
+  @override
+  String get featureAboutJournal => 'Jedna bilješka dnevno';
+  @override
+  String get featureAboutCalendar => 'Događaji u calendar.txt, s podsjetnicima';
+  @override
+  String get featureAboutLists => 'Bilješke sa stavkama za označavanje';
+  @override
+  String get featureAboutShopping => 'Šta kupiti i koliko';
+  @override
+  String get featureAboutAudio => 'Glasovni snimci u bilješci';
+  @override
+  String get featureAboutTranscription => 'Pretvara glasovne snimke u tekst';
+  @override
+  String get featureAboutSlides => 'Bilješke prikazane kao prezentacija';
+  @override
+  String get featureAboutFlashcards =>
+      'Kartice s pitanjem i odgovorom, za učenje napamet';
+  @override
+  String get featureAboutKanban =>
+      'Kartice koje prelaze iz kolone u kolonu kako posao napreduje';
+  @override
+  String get featureAboutReaders =>
+      'Otvara PDF-ove, knjige i stripove u Nimanu';
+  @override
+  String get featureAboutAnnotations =>
+      'Isticanja i komentari na ono što čitate';
+  @override
+  String get featureAboutCatalogs =>
+      'Pronalazi i preuzima knjige iz online kataloga';
+  @override
+  String get featureAboutOcr => 'Čita tekst sa slika i skeniranih stranica';
+  @override
+  String get featureAboutHome => 'Početna stranica s pločicama koje izaberete';
+  @override
+  String get featureAboutWidgets =>
+      'Vaši zadaci i bilješke na početnom ekranu telefona';
+  @override
   String get featureOffSearch =>
-      'Isključeno: nema ekrana ni naredbi za pretragu; indeks se i dalje vodi';
+      'Isključeno: nema ekrana ni naredbi za pretragu';
   @override
   String get featureOffQuickNote =>
       'Isključeno: dijeljeni tekst ide umjesto toga u: Uvezi';
@@ -5235,8 +5282,7 @@ final class BosnianStrings extends Strings {
       'Isključeno: calendar.txt ostaje obična datoteka; nema podsjetnika za '
       'događaje';
   @override
-  String get featureOffKind =>
-      'Isključeno: ove se bilješke otvaraju kao običan Markdown; type: ostaje';
+  String get featureOffKind => 'Isključeno: otvaraju se kao obične bilješke';
   @override
   String get featureOffTranscription =>
       'Isključeno: nema radnje transkripcije; glasovne bilješke se i dalje '
@@ -6651,7 +6697,7 @@ final class BosnianStrings extends Strings {
   @override
   String get shelfYourLibrary => 'vaša biblioteka';
   @override
-  String get featureOffCatalogs => 'Bez kataloga: samo knjige same biblioteke.';
+  String get featureOffCatalogs => 'Isključeno: samo knjige same biblioteke';
   @override
   String get shelfAddCatalog => 'Dodaj katalog';
   @override

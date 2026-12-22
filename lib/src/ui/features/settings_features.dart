@@ -18,10 +18,10 @@ import 'package:niman/src/ui/strings.dart';
 /// Settings → Library → Features (#1109): what this library uses.
 ///
 /// The presets sit pinned over the list, the switches in cards under their
-/// section, a child greyed with *Needs …* while its parent is off, and
-/// **Show this introduction again** at the foot. A switch is written as it
-/// is flipped; one that turned Todo or Calendar off says how many reminders
-/// it cancelled, with **Undo**.
+/// section, each saying what it does, a child greyed with *Needs …* while
+/// its parent is off, and **Show this introduction again** at the foot. A
+/// switch is written as it is flipped; one that turned Todo or Calendar off
+/// says how many reminders it cancelled, with **Undo**.
 ///
 /// With an introduction up — the first normal open of a library — leaving
 /// the screen records that it was seen: *Done*, back, `Esc` and closing the
@@ -126,62 +126,76 @@ final class _SettingsFeaturesScreenState extends State<SettingsFeaturesScreen> {
       onPick: _pick,
       onDone: _done,
     );
-    return Column(
-      children: [
-        // Pinned, so the presets stay in reach while the list scrolls. A
-        // library being created has the cards in the introduction instead.
-        if (card == FeaturesIntroduction.existing) introduction(),
-        if (!created) FeaturePresetsStrip(features: features, onPick: _pick),
-        Expanded(
-          child: ListView(
-            key: const Key('features-list'),
-            padding: const EdgeInsets.only(bottom: 16),
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: Text(
-                  AppStrings.featuresDescription,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ),
-              if (created) introduction(),
-              for (final section in featureSections()) ...[
-                SettingsSection(section.title),
-                _Cards(
+    return LayoutBuilder(
+      builder: (context, constraints) => Column(
+        children: [
+          // Pinned, so the presets stay in reach while the list scrolls. A
+          // library being created has the cards in the introduction instead.
+          // Half the page at most: with large text on a small phone the list
+          // would have no room left.
+          if (!created)
+            ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: constraints.maxHeight / 2),
+              child: SingleChildScrollView(
+                child: Column(
                   children: [
-                    for (final feature in section.features)
-                      FeatureRow(
-                        feature: feature,
-                        features: features,
-                        onChanged: (on) => unawaited(
-                          _editor.edit((f) => f.withSwitch(feature, on: on)),
-                        ),
-                      ),
+                    if (card == FeaturesIntroduction.existing) introduction(),
+                    FeaturePresetsStrip(features: features, onPick: _pick),
                   ],
                 ),
-              ],
-              const SizedBox(height: 8),
-              SettingsRowFrame(
-                key: const Key('features-show-introduction'),
-                title: AppStrings.featuresShowIntroTitle,
-                description: AppStrings.featuresShowIntroBody,
-                onTap: () =>
-                    setState(() => _card = FeaturesIntroduction.existing),
-                control: Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: OutlinedButton(
-                    onPressed: () =>
-                        setState(() => _card = FeaturesIntroduction.existing),
-                    child: Text(AppStrings.featuresShowIntroAction),
+              ),
+            ),
+          Expanded(
+            child: ListView(
+              key: const Key('features-list'),
+              padding: const EdgeInsets.only(bottom: 16),
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                  child: Text(
+                    AppStrings.featuresDescription,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
                   ),
                 ),
-              ),
-            ],
+                if (created) introduction(),
+                for (final section in featureSections()) ...[
+                  SettingsSection(section.title),
+                  _Cards(
+                    children: [
+                      for (final feature in section.features)
+                        FeatureRow(
+                          feature: feature,
+                          features: features,
+                          onChanged: (on) => unawaited(
+                            _editor.edit((f) => f.withSwitch(feature, on: on)),
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+                const SizedBox(height: 8),
+                SettingsRowFrame(
+                  key: const Key('features-show-introduction'),
+                  title: AppStrings.featuresShowIntroTitle,
+                  description: AppStrings.featuresShowIntroBody,
+                  onTap: () =>
+                      setState(() => _card = FeaturesIntroduction.existing),
+                  control: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: OutlinedButton(
+                      onPressed: () =>
+                          setState(() => _card = FeaturesIntroduction.existing),
+                      child: Text(AppStrings.featuresShowIntroAction),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

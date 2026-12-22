@@ -5039,9 +5039,8 @@ final class TurkishStrings extends Strings {
   String get featureNameWidgets => 'Ana ekran widget’ları';
   @override
   String get featuresDescription =>
-      'Bu kütüphanenin neyi kullandığı. Kapalı olan her yerden gizlenir ve '
-      'arka plandaki işi durur; dosyalarınızda hiçbir şey değiştirilmez veya '
-      'silinmez.';
+      'Bu kütüphanenin neyi kullandığı. Kapatmak dosyalarınızdan hiçbir şey '
+      'silmez.';
   @override
   String get featuresPresetLabel => 'Hazır ayar';
   @override
@@ -5075,8 +5074,57 @@ final class TurkishStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Gerektirir: $feature';
   @override
-  String get featureOffSearch =>
-      'Kapalı: arama ekranı ve komutları yok; dizin yine de tutulur';
+  String get featureAboutSearch => 'Tüm notlarınızda sözcük bulur';
+  @override
+  String get featureAboutQuickNote => 'Her zaman elinizin altında bir not';
+  @override
+  String get featureAboutTemplates =>
+      'Baştan doldurulmuş olarak açılan yeni notlar';
+  @override
+  String get featureAboutCapture =>
+      'Web sayfalarını ve alıntıları not olarak kaydeder';
+  @override
+  String get featureAboutTodo =>
+      'todo.txt içindeki yapılacaklar, hatırlatıcılarla';
+  @override
+  String get featureAboutJournal => 'Günde bir not';
+  @override
+  String get featureAboutCalendar =>
+      'calendar.txt içindeki etkinlikler, hatırlatıcılarla';
+  @override
+  String get featureAboutLists => 'İşaretlenecek maddeleri olan notlar';
+  @override
+  String get featureAboutShopping => 'Ne alınacak ve ne kadar';
+  @override
+  String get featureAboutAudio => 'Bir notun içindeki ses kayıtları';
+  @override
+  String get featureAboutTranscription => 'Ses kayıtlarını metne dönüştürür';
+  @override
+  String get featureAboutSlides => 'Sunum olarak gösterilen notlar';
+  @override
+  String get featureAboutFlashcards => 'Ezberlemek için soru ve yanıt kartları';
+  @override
+  String get featureAboutKanban =>
+      'İş ilerledikçe sütundan sütuna geçen kartlar';
+  @override
+  String get featureAboutReaders =>
+      'PDF’leri, kitapları ve çizgi romanları Niman içinde açar';
+  @override
+  String get featureAboutAnnotations =>
+      'Okuduklarınızdaki vurgular ve yorumlar';
+  @override
+  String get featureAboutCatalogs =>
+      'Çevrimiçi kataloglardan kitap bulur ve indirir';
+  @override
+  String get featureAboutOcr => 'Resimlerdeki ve taramalardaki metni okur';
+  @override
+  String get featureAboutHome =>
+      'Seçtiğiniz kutucuklarla bir başlangıç sayfası';
+  @override
+  String get featureAboutWidgets =>
+      'Görevleriniz ve notlarınız telefonun ana ekranında';
+  @override
+  String get featureOffSearch => 'Kapalı: arama ekranı ve komutları yok';
   @override
   String get featureOffQuickNote =>
       'Kapalı: paylaşılan metin bunun yerine İçe aktar bölümüne gider';
@@ -5096,8 +5144,7 @@ final class TurkishStrings extends Strings {
       'Kapalı: calendar.txt düz bir dosya olarak kalır; etkinlik '
       'hatırlatıcısı yok';
   @override
-  String get featureOffKind =>
-      'Kapalı: bu notlar düz Markdown olarak açılır; type: korunur';
+  String get featureOffKind => 'Kapalı: bunlar sıradan notlar olarak açılır';
   @override
   String get featureOffTranscription =>
       'Kapalı: yazıya dökme eylemi yok; sesli notlar yine kaydedilir ve '
@@ -6512,7 +6559,7 @@ final class TurkishStrings extends Strings {
   String get shelfYourLibrary => 'kitaplığınız';
   @override
   String get featureOffCatalogs =>
-      'Katalog yok: yalnızca kitaplığın kendi kitapları.';
+      'Kapalı: yalnızca kitaplığın kendi kitapları';
   @override
   String get shelfAddCatalog => 'Katalog ekle';
   @override

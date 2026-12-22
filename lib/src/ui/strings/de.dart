@@ -5231,9 +5231,8 @@ final class GermanStrings extends Strings {
   String get featureNameWidgets => 'Widgets für den Startbildschirm';
   @override
   String get featuresDescription =>
-      'Was diese Bibliothek nutzt. Aus blendet es überall aus und stoppt die '
-      'Arbeit im Hintergrund; an deinen Dateien wird nichts geändert oder '
-      'gelöscht.';
+      'Was diese Bibliothek nutzt. Ausschalten löscht nichts aus deinen '
+      'Dateien.';
   @override
   String get featuresPresetLabel => 'Voreinstellung';
   @override
@@ -5267,9 +5266,55 @@ final class GermanStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Braucht $feature';
   @override
-  String get featureOffSearch =>
-      'Aus: kein Suchbildschirm, keine Suchbefehle; der Index wird weiter '
-      'geführt';
+  String get featureAboutSearch => 'Findet Wörter in allen Notizen';
+  @override
+  String get featureAboutQuickNote => 'Eine Notiz, die immer griffbereit ist';
+  @override
+  String get featureAboutTemplates =>
+      'Neue Notizen, die schon ausgefüllt beginnen';
+  @override
+  String get featureAboutCapture =>
+      'Speichert Webseiten und Zitate als Notizen';
+  @override
+  String get featureAboutTodo => 'Aufgaben in todo.txt, mit Erinnerungen';
+  @override
+  String get featureAboutJournal => 'Eine Notiz pro Tag';
+  @override
+  String get featureAboutCalendar =>
+      'Termine in calendar.txt, mit Erinnerungen';
+  @override
+  String get featureAboutLists => 'Notizen mit Punkten zum Abhaken';
+  @override
+  String get featureAboutShopping => 'Was zu kaufen ist, und wie viel davon';
+  @override
+  String get featureAboutAudio => 'Sprachaufnahmen in einer Notiz';
+  @override
+  String get featureAboutTranscription => 'Macht aus Sprachaufnahmen Text';
+  @override
+  String get featureAboutSlides => 'Notizen, als Präsentation gezeigt';
+  @override
+  String get featureAboutFlashcards =>
+      'Karten mit Frage und Antwort zum Auswendiglernen';
+  @override
+  String get featureAboutKanban =>
+      'Karten, die mit dem Fortschritt der Arbeit von Spalte zu Spalte wandern';
+  @override
+  String get featureAboutReaders => 'Öffnet PDFs, Bücher und Comics in Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Hervorhebungen und Kommentare zu dem, was du liest';
+  @override
+  String get featureAboutCatalogs =>
+      'Findet Bücher in Online-Katalogen und lädt sie herunter';
+  @override
+  String get featureAboutOcr => 'Liest den Text in Bildern und Scans';
+  @override
+  String get featureAboutHome => 'Eine Startseite mit den Kacheln deiner Wahl';
+  @override
+  String get featureAboutWidgets =>
+      'Deine Aufgaben und Notizen auf dem Startbildschirm des Telefons';
+  @override
+  String get featureOffSearch => 'Aus: kein Suchbildschirm, keine Suchbefehle';
   @override
   String get featureOffQuickNote =>
       'Aus: geteilter Text geht stattdessen nach „Importieren“';
@@ -5289,9 +5334,7 @@ final class GermanStrings extends Strings {
   String get featureOffCalendar =>
       'Aus: calendar.txt bleibt eine einfache Datei; keine Terminerinnerungen';
   @override
-  String get featureOffKind =>
-      'Aus: diese Notizen öffnen sich als einfaches Markdown; type: bleibt '
-      'erhalten';
+  String get featureOffKind => 'Aus: sie öffnen sich als gewöhnliche Notizen';
   @override
   String get featureOffTranscription =>
       'Aus: keine Transkriptionsaktion; Sprachnotizen lassen sich weiter '
@@ -6726,8 +6769,7 @@ final class GermanStrings extends Strings {
   @override
   String get shelfYourLibrary => 'deine Bibliothek';
   @override
-  String get featureOffCatalogs =>
-      'Keine Kataloge: nur die Bücher der Bibliothek selbst.';
+  String get featureOffCatalogs => 'Aus: nur die Bücher der Bibliothek selbst';
   @override
   String get shelfAddCatalog => 'Katalog hinzufügen';
   @override

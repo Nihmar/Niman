@@ -58,13 +58,15 @@ library and per device, and off until a server is connected.
 | | Home-screen widgets (*Android*) | The widgets say this is off |
 
 A switch that needs another one is greyed while that one is off, with
-*Needs …* under its name. It keeps its own value: turn Audio notes back on
-and Transcription is back as it was. The row's line under the name says
-what off means, as the table does.
+*Needs …* on it. It keeps its own value: turn Audio notes back on
+and Transcription is back as it was. The line under a row's name says what
+the feature does; while its switch is off, a second one says what that
+means, as the table does.
 
 ## The presets
 
-A strip of presets sits pinned above the list. A preset only sets the
+A strip of presets sits pinned above the list, on more than one line where
+the screen is narrow, with a check on the one in use. A preset only sets the
 switches — afterwards the library is just a set of them, and you can flip
 any.
 

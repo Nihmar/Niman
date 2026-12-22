@@ -4553,8 +4553,7 @@ final class ChineseStrings extends Strings {
   @override
   String get featureNameWidgets => '主屏幕组件';
   @override
-  String get featuresDescription =>
-      '此文库使用的内容。关闭后，它会在所有位置隐藏，后台工作也会停止；你的文件不会有任何更改或删除。';
+  String get featuresDescription => '此文库使用的内容。关闭某项不会从你的文件中删除任何内容。';
   @override
   String get featuresPresetLabel => '预设';
   @override
@@ -4588,7 +4587,47 @@ final class ChineseStrings extends Strings {
   @override
   String featureNeeds(String feature) => '需要$feature';
   @override
-  String get featureOffSearch => '关闭：没有搜索界面和命令；索引仍会保留';
+  String get featureAboutSearch => '在所有笔记中查找词语';
+  @override
+  String get featureAboutQuickNote => '一篇随手可用的笔记';
+  @override
+  String get featureAboutTemplates => '一开始就填好内容的新笔记';
+  @override
+  String get featureAboutCapture => '把网页和引文保存为笔记';
+  @override
+  String get featureAboutTodo => 'todo.txt 中的待办事项，带提醒';
+  @override
+  String get featureAboutJournal => '每天一篇笔记';
+  @override
+  String get featureAboutCalendar => 'calendar.txt 中的日程，带提醒';
+  @override
+  String get featureAboutLists => '带有可勾选项目的笔记';
+  @override
+  String get featureAboutShopping => '要买什么、买多少';
+  @override
+  String get featureAboutAudio => '保存在笔记里的语音录音';
+  @override
+  String get featureAboutTranscription => '把语音录音转成文字';
+  @override
+  String get featureAboutSlides => '以演示文稿的形式展示笔记';
+  @override
+  String get featureAboutFlashcards => '一问一答的卡片，帮助记忆';
+  @override
+  String get featureAboutKanban => '随着工作推进在各列之间移动的卡片';
+  @override
+  String get featureAboutReaders => '在 Niman 中打开 PDF、图书和漫画';
+  @override
+  String get featureAboutAnnotations => '为所读内容添加高亮和评论';
+  @override
+  String get featureAboutCatalogs => '从在线目录查找并下载图书';
+  @override
+  String get featureAboutOcr => '读取图片和扫描件中的文字';
+  @override
+  String get featureAboutHome => '由你选择磁贴的起始页';
+  @override
+  String get featureAboutWidgets => '手机主屏幕上的待办和笔记';
+  @override
+  String get featureOffSearch => '关闭：没有搜索界面和命令';
   @override
   String get featureOffQuickNote => '关闭：分享的文本改为进入导入';
   @override
@@ -4602,7 +4641,7 @@ final class ChineseStrings extends Strings {
   @override
   String get featureOffCalendar => '关闭：calendar.txt 仍是普通文件；没有日程提醒';
   @override
-  String get featureOffKind => '关闭：这些笔记按普通 Markdown 打开；type: 会保留';
+  String get featureOffKind => '关闭：这些笔记按普通笔记打开';
   @override
   String get featureOffTranscription => '关闭：没有转写操作；语音笔记仍可录制和播放';
   @override
@@ -5907,7 +5946,7 @@ final class ChineseStrings extends Strings {
   @override
   String get shelfYourLibrary => '你的资料库';
   @override
-  String get featureOffCatalogs => '没有目录:只有资料库自己的书。';
+  String get featureOffCatalogs => '关闭：只有资料库自己的书';
   @override
   String get shelfAddCatalog => '添加目录';
   @override

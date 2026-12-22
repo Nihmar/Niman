@@ -5127,8 +5127,7 @@ final class CzechStrings extends Strings {
   String get featureNameWidgets => 'Widgety na ploše';
   @override
   String get featuresDescription =>
-      'Co tato knihovna používá. Vypnuté je všude skryté a jeho práce na '
-      'pozadí se zastaví; ve vašich souborech se nic nemění ani nemaže.';
+      'Co tato knihovna používá. Vypnutí z vašich souborů nic nesmaže.';
   @override
   String get featuresPresetLabel => 'Předvolba';
   @override
@@ -5162,8 +5161,54 @@ final class CzechStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Vyžaduje: $feature';
   @override
-  String get featureOffSearch =>
-      'Vypnuto: žádná obrazovka ani příkazy hledání; index se stále vede';
+  String get featureAboutSearch => 'Najde slova ve všech poznámkách';
+  @override
+  String get featureAboutQuickNote => 'Jedna poznámka vždy po ruce';
+  @override
+  String get featureAboutTemplates =>
+      'Nové poznámky, které už jsou předvyplněné';
+  @override
+  String get featureAboutCapture =>
+      'Ukládá webové stránky a citace jako poznámky';
+  @override
+  String get featureAboutTodo => 'Věci k udělání v todo.txt, s připomínkami';
+  @override
+  String get featureAboutJournal => 'Jedna poznámka na den';
+  @override
+  String get featureAboutCalendar => 'Události v calendar.txt, s připomínkami';
+  @override
+  String get featureAboutLists => 'Poznámky s položkami k odškrtnutí';
+  @override
+  String get featureAboutShopping => 'Co koupit a kolik';
+  @override
+  String get featureAboutAudio => 'Hlasové nahrávky uložené v poznámce';
+  @override
+  String get featureAboutTranscription => 'Převádí hlasové nahrávky na text';
+  @override
+  String get featureAboutSlides => 'Poznámky zobrazené jako prezentace';
+  @override
+  String get featureAboutFlashcards =>
+      'Kartičky s otázkou a odpovědí k učení nazpaměť';
+  @override
+  String get featureAboutKanban =>
+      'Karty, které se s postupem práce přesouvají ze sloupce do sloupce';
+  @override
+  String get featureAboutReaders =>
+      'Otevírá PDF, knihy a komiksy přímo v Nimanu';
+  @override
+  String get featureAboutAnnotations =>
+      'Zvýraznění a komentáře k tomu, co čtete';
+  @override
+  String get featureAboutCatalogs => 'Hledá a stahuje knihy z online katalogů';
+  @override
+  String get featureAboutOcr => 'Přečte text na obrázcích a skenech';
+  @override
+  String get featureAboutHome =>
+      'Úvodní stránka s dlaždicemi podle vašeho výběru';
+  @override
+  String get featureAboutWidgets => 'Vaše úkoly a poznámky na ploše telefonu';
+  @override
+  String get featureOffSearch => 'Vypnuto: žádná obrazovka ani příkazy hledání';
   @override
   String get featureOffQuickNote =>
       'Vypnuto: sdílený text jde místo toho do: Importovat';
@@ -5184,9 +5229,7 @@ final class CzechStrings extends Strings {
       'Vypnuto: calendar.txt zůstává obyčejným souborem; žádné připomínky '
       'událostí';
   @override
-  String get featureOffKind =>
-      'Vypnuto: tyto poznámky se otevírají jako obyčejný Markdown; type: '
-      'zůstává';
+  String get featureOffKind => 'Vypnuto: otevírají se jako obyčejné poznámky';
   @override
   String get featureOffTranscription =>
       'Vypnuto: žádná akce přepisu; hlasové poznámky lze dál nahrávat a '
@@ -6601,7 +6644,7 @@ final class CzechStrings extends Strings {
   @override
   String get shelfYourLibrary => 'vaše knihovna';
   @override
-  String get featureOffCatalogs => 'Bez katalogů: jen knihy samotné knihovny.';
+  String get featureOffCatalogs => 'Vypnuto: jen knihy samotné knihovny';
   @override
   String get shelfAddCatalog => 'Přidat katalog';
   @override

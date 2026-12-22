@@ -12,6 +12,7 @@ import 'package:niman/src/core/settings/features_introduction.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/todo/reminder_cancellation.dart';
 import 'package:niman/src/ui/feature_names.dart';
+import 'package:niman/src/ui/features/feature_row_text.dart';
 import 'package:niman/src/ui/features/settings_features.dart';
 import 'package:niman/src/ui/features_link.dart';
 import 'package:niman/src/ui/settings.dart';
@@ -41,12 +42,20 @@ void main() {
     WidgetTester tester, {
     SettingsHost host = const SettingsHost(),
     Size size = const Size(900, 2000),
+    double textScale = 1,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
+    // A second pump in one test starts over from the home route.
+    await tester.pumpWidget(const SizedBox());
     await tester.pumpWidget(
       MaterialApp(
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(textScale)),
+          child: child!,
+        ),
         home: Builder(
           builder: (context) => Scaffold(
             body: Center(
@@ -189,10 +198,57 @@ void main() {
       expect(
         find.descendant(
           of: rowOf(LibraryFeature.transcription),
-          matching: find.text(AppStrings.featureOffTranscription),
+          matching: find.text(featureAbout(LibraryFeature.transcription)),
         ),
         findsOneWidget,
       );
+      expect(find.textContaining('Needs '), findsNothing);
+    });
+
+    testWidgets('every row says what the feature does, and what off means '
+        'only while it is off', (tester) async {
+      Finder inRow(LibraryFeature feature, String text) =>
+          find.descendant(of: rowOf(feature), matching: find.text(text));
+
+      await pump(tester);
+      for (final feature in LibraryFeature.values) {
+        await tester.ensureVisible(rowOf(feature));
+        expect(inRow(feature, featureAbout(feature)), findsOneWidget);
+        expect(inRow(feature, featureOffLine(feature)), findsNothing);
+      }
+
+      await flip(tester, LibraryFeature.capture);
+      const capture = LibraryFeature.capture;
+      expect(inRow(capture, featureAbout(capture)), findsOneWidget);
+      expect(inRow(capture, featureOffLine(capture)), findsOneWidget);
+      // The other rows keep to what they do.
+      expect(
+        inRow(LibraryFeature.search, featureOffLine(LibraryFeature.search)),
+        findsNothing,
+      );
+    });
+
+    testWidgets('holds on the narrowest phone with the largest text', (
+      tester,
+    ) async {
+      for (final scale in [1.0, 1.6, 2.0]) {
+        await pump(
+          tester,
+          size: const Size(320, 568),
+          textScale: scale,
+          host: const SettingsHost(introduction: FeaturesIntroduction.existing),
+        );
+        expect(tester.takeException(), isNull, reason: 'at $scale');
+        await tester.scrollUntilVisible(
+          rowOf(LibraryFeature.widgets),
+          200,
+          scrollable: find.descendant(
+            of: find.byKey(const Key('features-list')),
+            matching: find.byType(Scrollable),
+          ),
+        );
+        expect(tester.takeException(), isNull, reason: 'at $scale');
+      }
     });
 
     testWidgets('an off child stays off when its parent comes back', (
@@ -223,18 +279,65 @@ void main() {
       );
       expect(opacity.opacity, lessThan(1));
 
-      // Custom is the strip's last chip.
-      final custom = tester.getTopLeft(
+      // Custom is the strip's last chip, on whichever line it falls.
+      final custom = tester.getRect(
         find.byKey(const Key('feature-preset-custom')),
       );
       for (final preset in FeaturePreset.values) {
+        final at = tester.getRect(
+          find.byKey(Key('feature-preset-${preset.name}')),
+        );
         expect(
-          tester
-              .getTopLeft(find.byKey(Key('feature-preset-${preset.name}')))
-              .dx,
-          lessThan(custom.dx),
+          at.top < custom.top || at.top == custom.top && at.left < custom.left,
+          isTrue,
+          reason: preset.name,
         );
       }
+    });
+
+    testWidgets('the chips wrap where one line is too narrow, and none is '
+        'cut at the edge', (tester) async {
+      for (final width in [320.0, 360.0, 680.0]) {
+        await pump(tester, size: Size(width, 1200));
+        for (final name in [
+          for (final preset in FeaturePreset.values) preset.name,
+          'custom',
+        ]) {
+          final at = tester.getRect(find.byKey(Key('feature-preset-$name')));
+          expect(at.left, greaterThanOrEqualTo(0), reason: '$name at $width');
+          expect(at.right, lessThanOrEqualTo(width), reason: '$name at $width');
+        }
+      }
+    });
+
+    testWidgets('a check marks the selected chip, and no chip moves when it '
+        'changes', (tester) async {
+      Finder checkIn(String name) => find.descendant(
+        of: find.byKey(Key('feature-preset-$name')),
+        matching: find.byIcon(Icons.check),
+      );
+      List<Rect> places() => [
+        for (final name in [
+          for (final preset in FeaturePreset.values) preset.name,
+          'custom',
+        ])
+          tester.getRect(find.byKey(Key('feature-preset-$name'))),
+      ];
+
+      await pump(tester, size: const Size(360, 1200));
+      expect(checkIn('everything'), findsOneWidget);
+      expect(checkIn('writing'), findsNothing);
+      final before = places();
+
+      await tester.tap(find.byKey(const Key('feature-preset-writing')));
+      await tester.pumpAndSettle();
+      expect(checkIn('everything'), findsNothing);
+      expect(checkIn('writing'), findsOneWidget);
+      expect(places(), before);
+
+      await flip(tester, LibraryFeature.journal);
+      expect(checkIn('custom'), findsOneWidget);
+      expect(places(), before);
     });
 
     testWidgets('a preset writes every switch', (tester) async {

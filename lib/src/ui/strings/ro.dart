@@ -5223,9 +5223,8 @@ final class RomanianStrings extends Strings {
   String get featureNameWidgets => 'Widgeturi pentru ecranul de start';
   @override
   String get featuresDescription =>
-      'Ce folosește această bibliotecă. Dezactivat, dispare peste tot și '
-      'munca lui în fundal se oprește; în fișierele tale nu se schimbă și nu '
-      'se șterge nimic.';
+      'Ce folosește această bibliotecă. Dezactivarea nu șterge nimic din '
+      'fișierele tale.';
   @override
   String get featuresPresetLabel => 'Presetare';
   @override
@@ -5259,9 +5258,56 @@ final class RomanianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Necesită $feature';
   @override
+  String get featureAboutSearch => 'Găsește cuvinte în toate notițele';
+  @override
+  String get featureAboutQuickNote => 'O notiță mereu la îndemână';
+  @override
+  String get featureAboutTemplates => 'Notițe noi care încep deja completate';
+  @override
+  String get featureAboutCapture => 'Salvează pagini web și citate ca notițe';
+  @override
+  String get featureAboutTodo => 'Lucruri de făcut în todo.txt, cu mementouri';
+  @override
+  String get featureAboutJournal => 'O notiță pe zi';
+  @override
+  String get featureAboutCalendar =>
+      'Evenimente în calendar.txt, cu mementouri';
+  @override
+  String get featureAboutLists => 'Notițe cu elemente de bifat';
+  @override
+  String get featureAboutShopping => 'Ce să cumperi și cât';
+  @override
+  String get featureAboutAudio => 'Înregistrări vocale într-o notiță';
+  @override
+  String get featureAboutTranscription =>
+      'Transformă înregistrările vocale în text';
+  @override
+  String get featureAboutSlides => 'Notițe afișate ca prezentare';
+  @override
+  String get featureAboutFlashcards =>
+      'Carduri cu întrebare și răspuns, de învățat pe de rost';
+  @override
+  String get featureAboutKanban =>
+      'Carduri care trec dintr-o coloană în alta pe măsură ce lucrul avansează';
+  @override
+  String get featureAboutReaders =>
+      'Deschide PDF-uri, cărți și benzi desenate în Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Evidențieri și comentarii la ceea ce citești';
+  @override
+  String get featureAboutCatalogs =>
+      'Găsește și descarcă cărți din cataloage online';
+  @override
+  String get featureAboutOcr => 'Citește textul din imagini și scanări';
+  @override
+  String get featureAboutHome => 'O pagină de start cu dalele pe care le alegi';
+  @override
+  String get featureAboutWidgets =>
+      'Sarcinile și notițele tale pe ecranul de start al telefonului';
+  @override
   String get featureOffSearch =>
-      'Dezactivat: fără ecran sau comenzi de căutare; indexul rămâne '
-      'actualizat';
+      'Dezactivat: fără ecran sau comenzi de căutare';
   @override
   String get featureOffQuickNote =>
       'Dezactivat: textul partajat merge în Importă';
@@ -5283,9 +5329,7 @@ final class RomanianStrings extends Strings {
       'Dezactivat: calendar.txt rămâne un fișier simplu; fără mementouri '
       'pentru evenimente';
   @override
-  String get featureOffKind =>
-      'Dezactivat: aceste notițe se deschid ca Markdown simplu; type: se '
-      'păstrează';
+  String get featureOffKind => 'Dezactivat: se deschid ca notițe obișnuite';
   @override
   String get featureOffTranscription =>
       'Dezactivat: fără acțiunea de transcriere; notițele vocale se '
@@ -6713,7 +6757,7 @@ final class RomanianStrings extends Strings {
   String get shelfYourLibrary => 'biblioteca ta';
   @override
   String get featureOffCatalogs =>
-      'Fără cataloage: doar cărțile bibliotecii înseși.';
+      'Dezactivat: doar cărțile bibliotecii înseși';
   @override
   String get shelfAddCatalog => 'Adaugă catalog';
   @override

@@ -5124,9 +5124,8 @@ final class IcelandicStrings extends Strings {
   String get featureNameWidgets => 'Vísar á heimaskjá';
   @override
   String get featuresDescription =>
-      'Hvað þetta bókasafn notar. Þegar slökkt er, er það falið alls staðar '
-      'og vinna þess í bakgrunni stöðvast; engu í skrám þínum er breytt eða '
-      'eytt.';
+      'Hvað þetta bókasafn notar. Ekkert eyðist úr skránum þínum þótt slökkt '
+      'sé á einhverju.';
   @override
   String get featuresPresetLabel => 'Forstilling';
   @override
@@ -5160,9 +5159,57 @@ final class IcelandicStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Þarf $feature';
   @override
+  String get featureAboutSearch => 'Finnur orð í öllum minnismiðum';
+  @override
+  String get featureAboutQuickNote => 'Einn minnismiði alltaf við höndina';
+  @override
+  String get featureAboutTemplates =>
+      'Nýir minnismiðar sem eru þegar útfylltir';
+  @override
+  String get featureAboutCapture =>
+      'Vistar vefsíður og tilvitnanir sem minnismiða';
+  @override
+  String get featureAboutTodo =>
+      'Það sem þarf að gera í todo.txt, með áminningum';
+  @override
+  String get featureAboutJournal => 'Einn minnismiði á dag';
+  @override
+  String get featureAboutCalendar => 'Viðburðir í calendar.txt, með áminningum';
+  @override
+  String get featureAboutLists => 'Minnismiðar með atriðum til að haka við';
+  @override
+  String get featureAboutShopping => 'Hvað á að kaupa og hversu mikið';
+  @override
+  String get featureAboutAudio => 'Raddupptökur í minnismiða';
+  @override
+  String get featureAboutTranscription => 'Breytir raddupptökum í texta';
+  @override
+  String get featureAboutSlides => 'Minnismiðar sýndir sem kynning';
+  @override
+  String get featureAboutFlashcards =>
+      'Spjöld með spurningu og svari, til að læra utan að';
+  @override
+  String get featureAboutKanban =>
+      'Spjöld sem færast úr dálki í dálk eftir því sem verkinu miðar';
+  @override
+  String get featureAboutReaders =>
+      'Opnar PDF-skjöl, bækur og myndasögur í Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Áherslur og athugasemdir við það sem þú lest';
+  @override
+  String get featureAboutCatalogs =>
+      'Finnur og sækir bækur úr bókaskrám á netinu';
+  @override
+  String get featureAboutOcr => 'Les textann í myndum og skönnuðum síðum';
+  @override
+  String get featureAboutHome => 'Upphafssíða með þeim reitum sem þú velur';
+  @override
+  String get featureAboutWidgets =>
+      'Verkefnin þín og minnismiðarnir á heimaskjá símans';
+  @override
   String get featureOffSearch =>
-      'Slökkt: engin leitarskjámynd eða leitarskipanir; vísirinn er enn '
-      'haldinn við';
+      'Slökkt: engin leitarskjámynd eða leitarskipanir';
   @override
   String get featureOffQuickNote =>
       'Slökkt: deildur texti fer í Flytja inn í staðinn';
@@ -5182,9 +5229,7 @@ final class IcelandicStrings extends Strings {
   String get featureOffCalendar =>
       'Slökkt: calendar.txt helst venjuleg skrá; engar áminningar um viðburði';
   @override
-  String get featureOffKind =>
-      'Slökkt: þessir minnismiðar opnast sem venjulegt Markdown; type: er '
-      'haldið';
+  String get featureOffKind => 'Slökkt: þeir opnast sem venjulegir minnismiðar';
   @override
   String get featureOffTranscription =>
       'Slökkt: engin umritunaraðgerð; hljóðminnismiðar eru enn teknir upp og '
@@ -6595,8 +6640,7 @@ final class IcelandicStrings extends Strings {
   @override
   String get shelfYourLibrary => 'safnið þitt';
   @override
-  String get featureOffCatalogs =>
-      'Engar bókaskrár: aðeins bækur safnsins sjálfs.';
+  String get featureOffCatalogs => 'Slökkt: aðeins bækur safnsins sjálfs';
   @override
   String get shelfAddCatalog => 'Bæta við bókaskrá';
   @override

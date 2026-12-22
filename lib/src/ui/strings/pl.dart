@@ -5227,9 +5227,8 @@ final class PolishStrings extends Strings {
   String get featureNameWidgets => 'Widżety ekranu głównego';
   @override
   String get featuresDescription =>
-      'Z czego korzysta ta biblioteka. Wyłączone jest ukryte wszędzie, a jego '
-      'praca w tle ustaje; w twoich plikach nic nie jest zmieniane ani '
-      'usuwane.';
+      'Z czego korzysta ta biblioteka. Wyłączenie niczego nie usuwa z twoich '
+      'plików.';
   @override
   String get featuresPresetLabel => 'Ustawienie';
   @override
@@ -5264,9 +5263,59 @@ final class PolishStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Wymaga: $feature';
   @override
+  String get featureAboutSearch => 'Znajduje słowa we wszystkich notatkach';
+  @override
+  String get featureAboutQuickNote => 'Jedna notatka zawsze pod ręką';
+  @override
+  String get featureAboutTemplates =>
+      'Nowe notatki, które od razu są wypełnione';
+  @override
+  String get featureAboutCapture =>
+      'Zapisuje strony internetowe i cytaty jako notatki';
+  @override
+  String get featureAboutTodo =>
+      'Rzeczy do zrobienia w todo.txt, z przypomnieniami';
+  @override
+  String get featureAboutJournal => 'Jedna notatka dziennie';
+  @override
+  String get featureAboutCalendar =>
+      'Wydarzenia w calendar.txt, z przypomnieniami';
+  @override
+  String get featureAboutLists => 'Notatki z pozycjami do odhaczania';
+  @override
+  String get featureAboutShopping => 'Co kupić i ile';
+  @override
+  String get featureAboutAudio => 'Nagrania głosowe w notatce';
+  @override
+  String get featureAboutTranscription => 'Zamienia nagrania głosowe na tekst';
+  @override
+  String get featureAboutSlides => 'Notatki pokazywane jako prezentacja';
+  @override
+  String get featureAboutFlashcards =>
+      'Fiszki z pytaniem i odpowiedzią, do nauki na pamięć';
+  @override
+  String get featureAboutKanban =>
+      'Karty, które przechodzą z kolumny do kolumny wraz z postępem pracy';
+  @override
+  String get featureAboutReaders =>
+      'Otwiera pliki PDF, książki i komiksy w Nimanie';
+  @override
+  String get featureAboutAnnotations =>
+      'Wyróżnienia i komentarze do tego, co czytasz';
+  @override
+  String get featureAboutCatalogs =>
+      'Znajduje i pobiera książki z katalogów internetowych';
+  @override
+  String get featureAboutOcr => 'Odczytuje tekst z obrazów i skanów';
+  @override
+  String get featureAboutHome =>
+      'Strona startowa z wybranymi przez ciebie kafelkami';
+  @override
+  String get featureAboutWidgets =>
+      'Twoje zadania i notatki na ekranie głównym telefonu';
+  @override
   String get featureOffSearch =>
-      'Wyłączone: brak ekranu i poleceń wyszukiwania; indeks nadal jest '
-      'prowadzony';
+      'Wyłączone: brak ekranu i poleceń wyszukiwania';
   @override
   String get featureOffQuickNote =>
       'Wyłączone: udostępniony tekst trafia do: Importuj';
@@ -5288,8 +5337,7 @@ final class PolishStrings extends Strings {
       'Wyłączone: calendar.txt pozostaje zwykłym plikiem; brak przypomnień o '
       'wydarzeniach';
   @override
-  String get featureOffKind =>
-      'Wyłączone: te notatki otwierają się jako zwykły Markdown; type: zostaje';
+  String get featureOffKind => 'Wyłączone: otwierają się jako zwykłe notatki';
   @override
   String get featureOffTranscription =>
       'Wyłączone: brak akcji transkrypcji; notatki głosowe nadal można '
@@ -6723,8 +6771,7 @@ final class PolishStrings extends Strings {
   @override
   String get shelfYourLibrary => 'twoja biblioteka';
   @override
-  String get featureOffCatalogs =>
-      'Bez katalogów: tylko książki samej biblioteki.';
+  String get featureOffCatalogs => 'Wyłączone: tylko książki samej biblioteki';
   @override
   String get shelfAddCatalog => 'Dodaj katalog';
   @override

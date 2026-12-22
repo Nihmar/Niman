@@ -5139,9 +5139,8 @@ final class BulgarianStrings extends Strings {
   String get featureNameWidgets => 'Джаджи на началния екран';
   @override
   String get featuresDescription =>
-      'Какво използва тази библиотека. Изключеното е скрито навсякъде, а '
-      'работата му във фонов режим спира; във файловете ви нищо не се променя '
-      'и не се изтрива.';
+      'Какво използва тази библиотека. Изключването не изтрива нищо от '
+      'файловете ви.';
   @override
   String get featuresPresetLabel => 'Предварителна настройка';
   @override
@@ -5175,9 +5174,55 @@ final class BulgarianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Изисква: $feature';
   @override
-  String get featureOffSearch =>
-      'Изключено: няма екран и команди за търсене; индексът продължава да се '
-      'поддържа';
+  String get featureAboutSearch => 'Намира думи във всички бележки';
+  @override
+  String get featureAboutQuickNote => 'Една бележка винаги под ръка';
+  @override
+  String get featureAboutTemplates =>
+      'Нови бележки, които започват вече попълнени';
+  @override
+  String get featureAboutCapture =>
+      'Запазва уеб страници и цитати като бележки';
+  @override
+  String get featureAboutTodo => 'Неща за вършене в todo.txt, с напомняния';
+  @override
+  String get featureAboutJournal => 'По една бележка на ден';
+  @override
+  String get featureAboutCalendar => 'Събития в calendar.txt, с напомняния';
+  @override
+  String get featureAboutLists => 'Бележки с точки за отмятане';
+  @override
+  String get featureAboutShopping => 'Какво да купите и колко';
+  @override
+  String get featureAboutAudio => 'Гласови записи в бележка';
+  @override
+  String get featureAboutTranscription => 'Превръща гласовите записи в текст';
+  @override
+  String get featureAboutSlides => 'Бележки, показани като презентация';
+  @override
+  String get featureAboutFlashcards =>
+      'Карти с въпрос и отговор за учене наизуст';
+  @override
+  String get featureAboutKanban =>
+      'Карти, които се местят от колона в колона с напредъка на работата';
+  @override
+  String get featureAboutReaders => 'Отваря PDF, книги и комикси в Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Маркирания и коментари към прочетеното';
+  @override
+  String get featureAboutCatalogs =>
+      'Намира и изтегля книги от онлайн каталози';
+  @override
+  String get featureAboutOcr =>
+      'Чете текста в изображения и сканирани страници';
+  @override
+  String get featureAboutHome => 'Начална страница с плочките, които изберете';
+  @override
+  String get featureAboutWidgets =>
+      'Вашите задачи и бележки на началния екран на телефона';
+  @override
+  String get featureOffSearch => 'Изключено: няма екран и команди за търсене';
   @override
   String get featureOffQuickNote =>
       'Изключено: споделеният текст отива в: Импортиране';
@@ -5200,9 +5245,7 @@ final class BulgarianStrings extends Strings {
       'Изключено: calendar.txt остава обикновен файл; няма напомняния за '
       'събития';
   @override
-  String get featureOffKind =>
-      'Изключено: тези бележки се отварят като обикновен Markdown; type: се '
-      'запазва';
+  String get featureOffKind => 'Изключено: отварят се като обикновени бележки';
   @override
   String get featureOffTranscription =>
       'Изключено: няма действие за преписване; гласовите бележки продължават '
@@ -6619,7 +6662,7 @@ final class BulgarianStrings extends Strings {
   String get shelfYourLibrary => 'вашата библиотека';
   @override
   String get featureOffCatalogs =>
-      'Без каталози: само книгите на самата библиотека.';
+      'Изключено: само книгите на самата библиотека';
   @override
   String get shelfAddCatalog => 'Добавяне на каталог';
   @override

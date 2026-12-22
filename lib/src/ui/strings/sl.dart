@@ -5145,9 +5145,7 @@ final class SlovenianStrings extends Strings {
   String get featureNameWidgets => 'Pripomočki na domačem zaslonu';
   @override
   String get featuresDescription =>
-      'Kaj ta knjižnica uporablja. Izklopljeno je povsod skrito in njegovo '
-      'delo v ozadju se ustavi; v vaših datotekah se nič ne spremeni ali '
-      'izbriše.';
+      'Kaj ta knjižnica uporablja. Izklop ne izbriše ničesar iz vaših datotek.';
   @override
   String get featuresPresetLabel => 'Prednastavitev';
   @override
@@ -5181,8 +5179,57 @@ final class SlovenianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Potrebuje: $feature';
   @override
+  String get featureAboutSearch => 'Najde besede v vseh zapiskih';
+  @override
+  String get featureAboutQuickNote => 'En zapisek, ki je vedno pri roki';
+  @override
+  String get featureAboutTemplates => 'Novi zapiski, ki so že izpolnjeni';
+  @override
+  String get featureAboutCapture =>
+      'Shranjuje spletne strani in navedke kot zapiske';
+  @override
+  String get featureAboutTodo =>
+      'Stvari, ki jih je treba opraviti, v todo.txt, z opomniki';
+  @override
+  String get featureAboutJournal => 'En zapisek na dan';
+  @override
+  String get featureAboutCalendar => 'Dogodki v calendar.txt, z opomniki';
+  @override
+  String get featureAboutLists => 'Zapiski s postavkami za odkljukanje';
+  @override
+  String get featureAboutShopping => 'Kaj kupiti in koliko';
+  @override
+  String get featureAboutAudio => 'Glasovni posnetki v zapisku';
+  @override
+  String get featureAboutTranscription =>
+      'Pretvori glasovne posnetke v besedilo';
+  @override
+  String get featureAboutSlides => 'Zapiski, prikazani kot predstavitev';
+  @override
+  String get featureAboutFlashcards =>
+      'Kartice z vprašanjem in odgovorom za učenje na pamet';
+  @override
+  String get featureAboutKanban =>
+      'Kartice, ki z napredovanjem dela prehajajo iz stolpca v stolpec';
+  @override
+  String get featureAboutReaders => 'Odpre PDF-je, knjige in stripe v Nimanu';
+  @override
+  String get featureAboutAnnotations =>
+      'Označbe in komentarji k temu, kar berete';
+  @override
+  String get featureAboutCatalogs =>
+      'Poišče in prenese knjige iz spletnih katalogov';
+  @override
+  String get featureAboutOcr =>
+      'Prebere besedilo na slikah in skeniranih straneh';
+  @override
+  String get featureAboutHome => 'Začetna stran s ploščicami, ki jih izberete';
+  @override
+  String get featureAboutWidgets =>
+      'Vaše naloge in zapiski na domačem zaslonu telefona';
+  @override
   String get featureOffSearch =>
-      'Izklopljeno: brez iskalnega zaslona in ukazov; kazalo se še vedno vodi';
+      'Izklopljeno: brez iskalnega zaslona in ukazov';
   @override
   String get featureOffQuickNote =>
       'Izklopljeno: deljeno besedilo gre namesto tega v: Uvozi';
@@ -5204,8 +5251,7 @@ final class SlovenianStrings extends Strings {
       'Izklopljeno: calendar.txt ostane navadna datoteka; brez opomnikov za '
       'dogodke';
   @override
-  String get featureOffKind =>
-      'Izklopljeno: ti zapiski se odprejo kot navaden Markdown; type: ostane';
+  String get featureOffKind => 'Izklopljeno: odprejo se kot navadni zapiski';
   @override
   String get featureOffTranscription =>
       'Izklopljeno: brez dejanja prepisa; glasovne zapiske je še vedno mogoče '
@@ -6640,8 +6686,7 @@ final class SlovenianStrings extends Strings {
   @override
   String get shelfYourLibrary => 'vaša knjižnica';
   @override
-  String get featureOffCatalogs =>
-      'Brez katalogov: samo knjige same knjižnice.';
+  String get featureOffCatalogs => 'Izklopljeno: samo knjige same knjižnice';
   @override
   String get shelfAddCatalog => 'Dodaj katalog';
   @override

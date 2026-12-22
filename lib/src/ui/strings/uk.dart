@@ -5199,9 +5199,8 @@ final class UkrainianStrings extends Strings {
   String get featureNameWidgets => 'Віджети головного екрана';
   @override
   String get featuresDescription =>
-      'Що використовує ця бібліотека. Вимкнене приховано всюди, а його робота '
-      'у фоні припиняється; у ваших файлах нічого не змінюється й не '
-      'видаляється.';
+      'Що використовує ця бібліотека. Вимкнення нічого не видаляє з ваших '
+      'файлів.';
   @override
   String get featuresPresetLabel => 'Набір';
   @override
@@ -5235,8 +5234,51 @@ final class UkrainianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Потребує: $feature';
   @override
-  String get featureOffSearch =>
-      'Вимкнено: немає екрана й команд пошуку; індекс і далі ведеться';
+  String get featureAboutSearch => 'Знаходить слова в усіх нотатках';
+  @override
+  String get featureAboutQuickNote => 'Одна нотатка завжди під рукою';
+  @override
+  String get featureAboutTemplates => 'Нові нотатки, які одразу вже заповнені';
+  @override
+  String get featureAboutCapture => 'Зберігає вебсторінки й цитати як нотатки';
+  @override
+  String get featureAboutTodo => 'Справи в todo.txt з нагадуваннями';
+  @override
+  String get featureAboutJournal => 'Одна нотатка на день';
+  @override
+  String get featureAboutCalendar => 'Події в calendar.txt з нагадуваннями';
+  @override
+  String get featureAboutLists => 'Нотатки з пунктами, які можна позначати';
+  @override
+  String get featureAboutShopping => 'Що купити й скільки';
+  @override
+  String get featureAboutAudio => 'Голосові записи в нотатці';
+  @override
+  String get featureAboutTranscription => 'Перетворює голосові записи на текст';
+  @override
+  String get featureAboutSlides => 'Нотатки, показані як презентація';
+  @override
+  String get featureAboutFlashcards =>
+      'Картки із запитанням і відповіддю, щоб учити напам’ять';
+  @override
+  String get featureAboutKanban =>
+      'Картки, що переходять зі стовпця в стовпець у міру роботи';
+  @override
+  String get featureAboutReaders => 'Відкриває PDF, книги й комікси в Niman';
+  @override
+  String get featureAboutAnnotations => 'Виділення й коментарі до прочитаного';
+  @override
+  String get featureAboutCatalogs =>
+      'Знаходить і завантажує книги з онлайн-каталогів';
+  @override
+  String get featureAboutOcr => 'Читає текст на зображеннях і сканах';
+  @override
+  String get featureAboutHome => 'Початкова сторінка з плитками на ваш вибір';
+  @override
+  String get featureAboutWidgets =>
+      'Ваші завдання й нотатки на головному екрані телефона';
+  @override
+  String get featureOffSearch => 'Вимкнено: немає екрана й команд пошуку';
   @override
   String get featureOffQuickNote =>
       'Вимкнено: надісланий текст іде до: Імпортувати';
@@ -5260,8 +5302,7 @@ final class UkrainianStrings extends Strings {
       'про події';
   @override
   String get featureOffKind =>
-      'Вимкнено: ці нотатки відкриваються як звичайний Markdown; type: '
-      'зберігається';
+      'Вимкнено: вони відкриваються як звичайні нотатки';
   @override
   String get featureOffTranscription =>
       'Вимкнено: немає дії транскрибування; голосові нотатки й надалі можна '
@@ -6686,8 +6727,7 @@ final class UkrainianStrings extends Strings {
   @override
   String get shelfYourLibrary => 'ваша бібліотека';
   @override
-  String get featureOffCatalogs =>
-      'Без каталогів: тільки власні книги бібліотеки.';
+  String get featureOffCatalogs => 'Вимкнено: тільки власні книги бібліотеки';
   @override
   String get shelfAddCatalog => 'Додати каталог';
   @override

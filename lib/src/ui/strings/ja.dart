@@ -4670,8 +4670,7 @@ final class JapaneseStrings extends Strings {
   @override
   String get featureNameWidgets => 'ホーム画面ウィジェット';
   @override
-  String get featuresDescription =>
-      'このライブラリが使うもの。オフにするとあらゆる場所から消え、バックグラウンドの処理も止まります。ファイルは変更も削除もされません。';
+  String get featuresDescription => 'このライブラリが使うもの。オフにしてもファイルからは何も削除されません。';
   @override
   String get featuresPresetLabel => 'プリセット';
   @override
@@ -4705,7 +4704,47 @@ final class JapaneseStrings extends Strings {
   @override
   String featureNeeds(String feature) => '$feature が必要';
   @override
-  String get featureOffSearch => 'オフ: 検索画面もコマンドもなし。インデックスは維持されます';
+  String get featureAboutSearch => 'すべてのノートから言葉を探します';
+  @override
+  String get featureAboutQuickNote => 'いつでもすぐ開ける 1 つのノート';
+  @override
+  String get featureAboutTemplates => '最初から内容が入った新しいノート';
+  @override
+  String get featureAboutCapture => 'ウェブページや引用をノートとして保存します';
+  @override
+  String get featureAboutTodo => 'todo.txt のやること。リマインダー付き';
+  @override
+  String get featureAboutJournal => '1 日 1 つのノート';
+  @override
+  String get featureAboutCalendar => 'calendar.txt の予定。リマインダー付き';
+  @override
+  String get featureAboutLists => '項目にチェックを付けられるノート';
+  @override
+  String get featureAboutShopping => '買うものとその数量';
+  @override
+  String get featureAboutAudio => 'ノートに残す音声の録音';
+  @override
+  String get featureAboutTranscription => '音声の録音を文字にします';
+  @override
+  String get featureAboutSlides => 'ノートをプレゼンテーションとして表示します';
+  @override
+  String get featureAboutFlashcards => '質問と答えのカードで暗記します';
+  @override
+  String get featureAboutKanban => '作業の進み具合に合わせて列を移るカード';
+  @override
+  String get featureAboutReaders => 'PDF、本、コミックを Niman の中で開きます';
+  @override
+  String get featureAboutAnnotations => '読んだものに付けるハイライトとコメント';
+  @override
+  String get featureAboutCatalogs => 'オンラインカタログから本を探してダウンロードします';
+  @override
+  String get featureAboutOcr => '画像やスキャンの中の文字を読み取ります';
+  @override
+  String get featureAboutHome => '好きなタイルを並べるスタートページ';
+  @override
+  String get featureAboutWidgets => 'スマートフォンのホーム画面に表示するタスクとノート';
+  @override
+  String get featureOffSearch => 'オフ: 検索画面もコマンドもなし';
   @override
   String get featureOffQuickNote => 'オフ: 共有されたテキストは代わりに読み込むへ送られます';
   @override
@@ -4719,7 +4758,7 @@ final class JapaneseStrings extends Strings {
   @override
   String get featureOffCalendar => 'オフ: calendar.txt は通常のファイルのまま。予定のリマインダーなし';
   @override
-  String get featureOffKind => 'オフ: これらのノートは通常の Markdown として開きます。type: は保持されます';
+  String get featureOffKind => 'オフ: 通常のノートとして開きます';
   @override
   String get featureOffTranscription => 'オフ: 文字起こし操作なし。音声ノートの録音と再生はできます';
   @override
@@ -6039,7 +6078,7 @@ final class JapaneseStrings extends Strings {
   @override
   String get shelfYourLibrary => 'あなたのライブラリ';
   @override
-  String get featureOffCatalogs => 'カタログなし: ライブラリ自身の本だけです。';
+  String get featureOffCatalogs => 'オフ: ライブラリ自身の本だけ';
   @override
   String get shelfAddCatalog => 'カタログを追加';
   @override

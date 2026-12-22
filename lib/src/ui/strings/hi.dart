@@ -5047,9 +5047,8 @@ final class HindiStrings extends Strings {
   String get featureNameWidgets => 'होम स्क्रीन विजेट';
   @override
   String get featuresDescription =>
-      'यह लाइब्रेरी क्या इस्तेमाल करती है। बंद करने पर वह हर जगह छिप जाता है '
-      'और उसका बैकग्राउंड काम रुक जाता है; आपकी फ़ाइलों में कुछ भी बदला या '
-      'मिटाया नहीं जाता।';
+      'यह लाइब्रेरी क्या इस्तेमाल करती है। कुछ बंद करने से आपकी फ़ाइलों से '
+      'कुछ नहीं मिटता।';
   @override
   String get featuresPresetLabel => 'प्रीसेट';
   @override
@@ -5083,8 +5082,53 @@ final class HindiStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'इसके लिए ज़रूरी: $feature';
   @override
-  String get featureOffSearch =>
-      'बंद: कोई खोज स्क्रीन या कमांड नहीं; इंडेक्स फिर भी बना रहता है';
+  String get featureAboutSearch => 'आपके सभी नोट में शब्द ढूँढता है';
+  @override
+  String get featureAboutQuickNote => 'एक नोट जो हमेशा हाथ में रहे';
+  @override
+  String get featureAboutTemplates => 'नए नोट जो पहले से भरे हुए शुरू होते हैं';
+  @override
+  String get featureAboutCapture =>
+      'वेब पेज और उद्धरण नोट के रूप में सहेजता है';
+  @override
+  String get featureAboutTodo => 'todo.txt में करने के काम, रिमाइंडर के साथ';
+  @override
+  String get featureAboutJournal => 'हर दिन एक नोट';
+  @override
+  String get featureAboutCalendar => 'calendar.txt में इवेंट, रिमाइंडर के साथ';
+  @override
+  String get featureAboutLists => 'ऐसे नोट जिनकी चीज़ों पर टिक लगा सकें';
+  @override
+  String get featureAboutShopping => 'क्या खरीदना है, और कितना';
+  @override
+  String get featureAboutAudio => 'नोट के अंदर रखी आवाज़ की रिकॉर्डिंग';
+  @override
+  String get featureAboutTranscription =>
+      'आवाज़ की रिकॉर्डिंग को टेक्स्ट में बदलता है';
+  @override
+  String get featureAboutSlides => 'प्रस्तुति के रूप में दिखाए गए नोट';
+  @override
+  String get featureAboutFlashcards => 'याद करने के लिए सवाल-जवाब वाले कार्ड';
+  @override
+  String get featureAboutKanban =>
+      'काम आगे बढ़ने के साथ एक कॉलम से दूसरे में जाने वाले कार्ड';
+  @override
+  String get featureAboutReaders =>
+      'PDF, किताबें और कॉमिक Niman में ही खोलता है';
+  @override
+  String get featureAboutAnnotations =>
+      'आप जो पढ़ते हैं उस पर हाइलाइट और टिप्पणियाँ';
+  @override
+  String get featureAboutCatalogs =>
+      'ऑनलाइन कैटलॉग से किताबें ढूँढता और डाउनलोड करता है';
+  @override
+  String get featureAboutOcr => 'तस्वीरों और स्कैन में लिखा टेक्स्ट पढ़ता है';
+  @override
+  String get featureAboutHome => 'आपकी चुनी टाइलों वाला शुरुआती पेज';
+  @override
+  String get featureAboutWidgets => 'फ़ोन की होम स्क्रीन पर आपके कार्य और नोट';
+  @override
+  String get featureOffSearch => 'बंद: कोई खोज स्क्रीन या कमांड नहीं';
   @override
   String get featureOffQuickNote =>
       'बंद: साझा किया गया पाठ इसके बजाय आयात करें में जाता है';
@@ -5104,8 +5148,7 @@ final class HindiStrings extends Strings {
   String get featureOffCalendar =>
       'बंद: calendar.txt साधारण फ़ाइल ही रहती है; इवेंट के रिमाइंडर नहीं';
   @override
-  String get featureOffKind =>
-      'बंद: ये नोट साधारण Markdown की तरह खुलते हैं; type: बना रहता है';
+  String get featureOffKind => 'बंद: ये साधारण नोट की तरह खुलते हैं';
   @override
   String get featureOffTranscription =>
       'बंद: ट्रांसक्राइब करने की कार्रवाई नहीं; ऑडियो नोट फिर भी रिकॉर्ड और '
@@ -6504,8 +6547,7 @@ final class HindiStrings extends Strings {
   @override
   String get shelfYourLibrary => 'आपकी लाइब्रेरी';
   @override
-  String get featureOffCatalogs =>
-      'कैटलॉग नहीं: केवल लाइब्रेरी की अपनी किताबें।';
+  String get featureOffCatalogs => 'बंद: केवल लाइब्रेरी की अपनी किताबें';
   @override
   String get shelfAddCatalog => 'कैटलॉग जोड़ें';
   @override

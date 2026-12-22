@@ -5198,9 +5198,8 @@ final class BelarusianStrings extends Strings {
   String get featureNameWidgets => 'Віджэты галоўнага экрана';
   @override
   String get featuresDescription =>
-      'Што выкарыстоўвае гэтая бібліятэка. Выключанае схавана ўсюды, а яго '
-      'праца ў фоне спыняецца; у вашых файлах нічога не змяняецца і не '
-      'выдаляецца.';
+      'Што выкарыстоўвае гэтая бібліятэка. Выключэнне нічога не выдаляе з '
+      'вашых файлаў.';
   @override
   String get featuresPresetLabel => 'Набор';
   @override
@@ -5234,8 +5233,51 @@ final class BelarusianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Патрабуе: $feature';
   @override
-  String get featureOffSearch =>
-      'Выключана: няма экрана і каманд пошуку; індэкс і далей вядзецца';
+  String get featureAboutSearch => 'Знаходзіць словы ва ўсіх нататках';
+  @override
+  String get featureAboutQuickNote => 'Адна нататка заўсёды пад рукой';
+  @override
+  String get featureAboutTemplates => 'Новыя нататкі, ужо часткова запоўненыя';
+  @override
+  String get featureAboutCapture => 'Захоўвае вэб-старонкі і цытаты як нататкі';
+  @override
+  String get featureAboutTodo => 'Справы ў todo.txt з напамінамі';
+  @override
+  String get featureAboutJournal => 'Адна нататка на дзень';
+  @override
+  String get featureAboutCalendar => 'Падзеі ў calendar.txt з напамінамі';
+  @override
+  String get featureAboutLists => 'Нататкі з пунктамі, якія можна адзначаць';
+  @override
+  String get featureAboutShopping => 'Што купіць і колькі';
+  @override
+  String get featureAboutAudio => 'Галасавыя запісы ўнутры нататкі';
+  @override
+  String get featureAboutTranscription => 'Ператварае галасавыя запісы ў тэкст';
+  @override
+  String get featureAboutSlides => 'Нататкі, паказаныя як прэзентацыя';
+  @override
+  String get featureAboutFlashcards =>
+      'Карткі з пытаннем і адказам, каб вучыць на памяць';
+  @override
+  String get featureAboutKanban =>
+      'Карткі, якія пераходзяць са слупка ў слупок па ходзе працы';
+  @override
+  String get featureAboutReaders => 'Адкрывае PDF, кнігі і коміксы ў Niman';
+  @override
+  String get featureAboutAnnotations => 'Вылучэнні і каментарыі да прачытанага';
+  @override
+  String get featureAboutCatalogs =>
+      'Знаходзіць і спампоўвае кнігі з анлайн-каталогаў';
+  @override
+  String get featureAboutOcr => 'Чытае тэкст на відарысах і сканах';
+  @override
+  String get featureAboutHome => 'Пачатковая старонка з пліткамі на ваш выбар';
+  @override
+  String get featureAboutWidgets =>
+      'Вашы заданні і нататкі на галоўным экране тэлефона';
+  @override
+  String get featureOffSearch => 'Выключана: няма экрана і каманд пошуку';
   @override
   String get featureOffQuickNote =>
       'Выключана: падзелены тэкст ідзе ў: Імпартаваць';
@@ -5258,9 +5300,7 @@ final class BelarusianStrings extends Strings {
       'Выключана: calendar.txt застаецца звычайным файлам; няма напамінаў пра '
       'падзеі';
   @override
-  String get featureOffKind =>
-      'Выключана: гэтыя нататкі адчыняюцца як звычайны Markdown; type: '
-      'захоўваецца';
+  String get featureOffKind => 'Выключана: яны адчыняюцца як звычайныя нататкі';
   @override
   String get featureOffTranscription =>
       'Выключана: няма дзеяння транскрыпцыі; галасавыя нататкі і далей можна '
@@ -6693,8 +6733,7 @@ final class BelarusianStrings extends Strings {
   @override
   String get shelfYourLibrary => 'ваша бібліятэка';
   @override
-  String get featureOffCatalogs =>
-      'Без каталогаў: толькі ўласныя кнігі бібліятэкі.';
+  String get featureOffCatalogs => 'Выключана: толькі ўласныя кнігі бібліятэкі';
   @override
   String get shelfAddCatalog => 'Дадаць каталог';
   @override

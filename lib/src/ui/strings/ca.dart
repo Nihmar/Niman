@@ -5198,9 +5198,8 @@ final class CatalanStrings extends Strings {
   String get featureNameWidgets => 'Ginys de la pantalla d’inici';
   @override
   String get featuresDescription =>
-      'Què fa servir aquesta biblioteca. Desactivat, desapareix a tot arreu i '
-      'el seu treball en segon pla s’atura; als teus fitxers no es canvia ni '
-      's’esborra res.';
+      'Què fa servir aquesta biblioteca. Desactivar no esborra res dels teus '
+      'fitxers.';
   @override
   String get featuresPresetLabel => 'Predefinit';
   @override
@@ -5234,9 +5233,57 @@ final class CatalanStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Necessita $feature';
   @override
+  String get featureAboutSearch => 'Troba paraules a totes les notes';
+  @override
+  String get featureAboutQuickNote => 'Una nota sempre a mà';
+  @override
+  String get featureAboutTemplates => 'Notes noves que ja comencen emplenades';
+  @override
+  String get featureAboutCapture => 'Desa pàgines web i citacions com a notes';
+  @override
+  String get featureAboutTodo => 'Coses per fer a todo.txt, amb recordatoris';
+  @override
+  String get featureAboutJournal => 'Una nota al dia';
+  @override
+  String get featureAboutCalendar =>
+      'Esdeveniments a calendar.txt, amb recordatoris';
+  @override
+  String get featureAboutLists => 'Notes amb elements per marcar';
+  @override
+  String get featureAboutShopping => 'Què cal comprar, i quant';
+  @override
+  String get featureAboutAudio => 'Enregistraments de veu dins d’una nota';
+  @override
+  String get featureAboutTranscription =>
+      'Converteix els enregistraments de veu en text';
+  @override
+  String get featureAboutSlides => 'Notes mostrades com a presentació';
+  @override
+  String get featureAboutFlashcards =>
+      'Targetes amb pregunta i resposta, per aprendre de memòria';
+  @override
+  String get featureAboutKanban =>
+      'Targetes que passen d’una columna a l’altra a mesura que avança la '
+      'feina';
+  @override
+  String get featureAboutReaders => 'Obre PDF, llibres i còmics dins de Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Ressaltats i comentaris sobre el que llegeixes';
+  @override
+  String get featureAboutCatalogs =>
+      'Troba i baixa llibres de catàlegs en línia';
+  @override
+  String get featureAboutOcr =>
+      'Llegeix el text de les imatges i els escanejos';
+  @override
+  String get featureAboutHome => 'Una pàgina inicial amb les rajoles que triïs';
+  @override
+  String get featureAboutWidgets =>
+      'Les teves tasques i notes a la pantalla d’inici del telèfon';
+  @override
   String get featureOffSearch =>
-      'Desactivat: sense pantalla ni ordres de cerca; l’índex es continua '
-      'mantenint';
+      'Desactivat: sense pantalla ni ordres de cerca';
   @override
   String get featureOffQuickNote =>
       'Desactivat: el text compartit va a Importa';
@@ -5259,9 +5306,7 @@ final class CatalanStrings extends Strings {
       'Desactivat: calendar.txt continua sent un fitxer normal; sense '
       'recordatoris d’esdeveniments';
   @override
-  String get featureOffKind =>
-      'Desactivat: aquestes notes s’obren com a Markdown simple; type: es '
-      'conserva';
+  String get featureOffKind => 'Desactivat: s’obren com a notes normals';
   @override
   String get featureOffTranscription =>
       'Desactivat: sense acció de transcriure; les notes de veu continuen '
@@ -6684,7 +6729,7 @@ final class CatalanStrings extends Strings {
   String get shelfYourLibrary => 'la teva biblioteca';
   @override
   String get featureOffCatalogs =>
-      'Sense catàlegs: només els llibres de la mateixa biblioteca.';
+      'Desactivat: només els llibres de la biblioteca';
   @override
   String get shelfAddCatalog => 'Afegeix un catàleg';
   @override
