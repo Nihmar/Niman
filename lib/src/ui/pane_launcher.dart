@@ -1,7 +1,7 @@
 /// What a pane with no note on screen offers (#1134): the ways in — a new
-/// note, a note from a template, the note picker — and the notes shown
-/// last, where a session starts. A new tab shows it, and so does a pane
-/// with nothing open.
+/// note, a note from a template, today's journal entry, the note picker —
+/// and the notes shown last, where a session starts. A new tab shows it, and
+/// so does a pane with nothing open.
 library;
 
 import 'package:flutter/material.dart';
@@ -15,6 +15,7 @@ final class PaneLauncher extends StatelessWidget {
   const new({
     required this.onNewNote,
     required this.onNewFromTemplate,
+    required this.onTodayEntry,
     required this.onGoToNote,
     required this.recent,
     required this.onOpen,
@@ -26,6 +27,10 @@ final class PaneLauncher extends StatelessWidget {
 
   /// Makes a note from a template, in this pane.
   final VoidCallback onNewFromTemplate;
+
+  /// Opens today's journal entry, in this pane; null, and no button, while
+  /// the library keeps no journal.
+  final VoidCallback? onTodayEntry;
 
   /// Opens the note picker.
   final VoidCallback onGoToNote;
@@ -81,6 +86,13 @@ final class PaneLauncher extends StatelessWidget {
                 AppStrings.newFromTemplateTitle,
                 onNewFromTemplate,
               ),
+              if (onTodayEntry case final onToday?)
+                action(
+                  'launcher-today',
+                  Icons.today_outlined,
+                  AppStrings.homeTileJournalToday,
+                  onToday,
+                ),
               action(
                 'launcher-go-to-note',
                 Icons.search,

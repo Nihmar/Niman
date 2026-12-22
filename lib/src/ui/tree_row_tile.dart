@@ -27,8 +27,9 @@ typedef TreeRename = ({
 /// the box does.
 typedef TreeRowMark = ({bool marked, VoidCallback onToggle});
 
-/// One row tile: chevron (folders) or doc icon (files), then the name —
-/// the name column is shared, per the mockup.
+/// One row tile: the chevron's slot (folders), the folder or file icon,
+/// then the name. A file leaves the chevron's slot empty, so the icons and
+/// the names of siblings line up.
 final class TreeRowTile extends StatelessWidget {
   /// A tile for [note], drawn [depth] levels in.
   const new({
@@ -151,7 +152,7 @@ final class TreeRowTile extends StatelessWidget {
                 border: Border.all(color: theme.colorScheme.primary, width: 2),
               )
             : null,
-        padding: EdgeInsets.only(left: depth * metrics.indent + 8),
+        padding: EdgeInsets.only(left: metrics.rowStart(depth)),
         child: Row(
           children: [
             if (note.isDir)
@@ -160,7 +161,7 @@ final class TreeRowTile extends StatelessWidget {
                 // 48 px minimum, and its padded tap target, would widen a
                 // pointer's row back out.
                 constraints: BoxConstraints.tightFor(
-                  width: metrics.leading,
+                  width: metrics.chevronSlot,
                   height: metrics.height,
                 ),
                 padding: EdgeInsets.zero,
@@ -174,17 +175,16 @@ final class TreeRowTile extends StatelessWidget {
                 onPressed: () => onToggle(note.path),
               )
             else
-              SizedBox(
-                width: metrics.leading,
-                child: Icon(
-                  icon ??
-                      (sidecar
-                          ? Icons.document_scanner_outlined
-                          : fileIconFor(note.name)),
-                  size: sidecar ? 14 : 16,
-                  color: sidecar ? theme.colorScheme.onSurfaceVariant : null,
-                ),
+              SizedBox(width: metrics.chevronSlot),
+            // No button of its own: a tap on it is the row's.
+            SizedBox(
+              width: metrics.iconSlot,
+              child: Icon(
+                icon ?? _typeIcon(),
+                size: sidecar ? 14 : 16,
+                color: sidecar ? theme.colorScheme.onSurfaceVariant : null,
               ),
+            ),
             Expanded(
               child: renaming != null
                   ? TreeRenameField(
@@ -257,6 +257,14 @@ final class TreeRowTile extends StatelessWidget {
       },
       child: row,
     );
+  }
+
+  /// What the row is: a folder open or closed, a sidecar, or a file's kind.
+  IconData _typeIcon() {
+    if (note.isDir) {
+      return isExpanded ? Icons.folder_open_outlined : Icons.folder_outlined;
+    }
+    return sidecar ? Icons.document_scanner_outlined : fileIconFor(note.name);
   }
 }
 

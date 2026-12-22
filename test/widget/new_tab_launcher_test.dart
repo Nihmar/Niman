@@ -1,10 +1,13 @@
 // #1133, #1134: the tab row's `+` opens a new tab with no note in it, and
-// the pane's launcher shows there; the note opened next fills it.
+// the pane's launcher shows there; the note opened next fills it. While the
+// library keeps a journal, the launcher opens today's entry too.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
+import 'package:niman/src/core/settings/features.dart';
+import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/window_controller.dart';
@@ -24,8 +27,11 @@ void main() {
   });
 
   /// A tablet's shell with alpha and beta open, beta showing.
-  Future<void> pumpShell(WidgetTester tester) async {
-    setSurfaceSize(tester, const Size(1280, 800));
+  Future<void> pumpShell(
+    WidgetTester tester, {
+    Size size = const Size(1280, 800),
+  }) async {
+    setSurfaceSize(tester, size);
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -52,6 +58,11 @@ void main() {
   }
 
   final launcher = find.byKey(const Key('launcher-new-note'));
+  final todayEntry = find.byKey(const Key('launcher-today'));
+
+  Future<void> setJournal({required bool on}) => controller.setFeatures(
+    const Features().withSwitch(LibraryFeature.journal, on: on),
+  );
 
   testWidgets('`+` opens a new tab with the launcher; a note fills it', (
     tester,
@@ -127,6 +138,76 @@ void main() {
     await settle(tester);
     expect(controller.workspace.activePath, 'delta.md');
     expect(controller.workspace.tabs, hasLength(3));
+  });
+
+  testWidgets("today's entry stands between the template and the picker, and "
+      'fills the new tab', (tester) async {
+    await pumpShell(tester);
+    await tester.tap(find.byKey(const Key('tab-new')));
+    await settle(tester);
+    double top(Finder finder) => tester.getTopLeft(finder).dy;
+    expect(
+      top(todayEntry),
+      greaterThan(top(find.byKey(const Key('launcher-template')))),
+    );
+    expect(
+      top(todayEntry),
+      lessThan(top(find.byKey(const Key('launcher-go-to-note')))),
+    );
+
+    await tester.tap(todayEntry);
+    await settle(tester);
+    expect(controller.workspace.activePath, startsWith('Journal/'));
+    expect(controller.workspace.focusedPane.tabs, hasLength(3));
+    expect(controller.workspace.tabs, hasLength(3));
+  });
+
+  testWidgets("the journal's switch takes the button away and brings it back", (
+    tester,
+  ) async {
+    await pumpShell(tester);
+    await setJournal(on: false);
+    await tester.tap(find.byKey(const Key('tab-new')));
+    await settle(tester);
+    expect(launcher, findsOne);
+    expect(todayEntry, findsNothing);
+
+    // Under the launcher already on screen.
+    await setJournal(on: true);
+    await settle(tester);
+    expect(todayEntry, findsOne);
+
+    await setJournal(on: false);
+    await settle(tester);
+    expect(todayEntry, findsNothing);
+  });
+
+  testWidgets("today's entry opens in the pane whose launcher was asked", (
+    tester,
+  ) async {
+    // Wide enough for two panes that hold the strip over an entry.
+    await pumpShell(tester, size: const Size(1800, 900));
+    // Split right: beta goes to the second pane, which gets a new tab.
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.backslash);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('tab-new')).last);
+    await settle(tester);
+    // The focus goes back to the first pane.
+    final divider = tester.getRect(find.byKey(const Key('pane-divider')));
+    await tester.tapAt(Offset(divider.left - 60, 400));
+    await settle(tester);
+    expect(controller.workspace.focused, 0);
+
+    await tester.tap(todayEntry);
+    await settle(tester);
+    expect(controller.workspace.focused, 1);
+    expect(controller.workspace.activePath, startsWith('Journal/'));
+    expect(
+      [for (final tab in controller.workspace.panes[0].tabs) tab.path],
+      ['alpha.md'],
+    );
   });
 
   testWidgets("Back closes the new tab, as it does a note's", (tester) async {

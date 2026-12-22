@@ -4,6 +4,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/ui/file_icon.dart';
 import 'package:niman/src/ui/home/home_tile_frame.dart';
 import 'package:path/path.dart' as p;
 
@@ -26,7 +27,7 @@ final class HomeNoteList extends StatelessWidget {
     required this.rows,
     required this.onOpen,
     required this.empty,
-    this.icon = Icons.description_outlined,
+    this.icon,
     super.key,
   });
 
@@ -39,8 +40,8 @@ final class HomeNoteList extends StatelessWidget {
   /// What the tile says with no note.
   final String empty;
 
-  /// The rows' icon.
-  final IconData icon;
+  /// The one icon every row wears, or null for each file's own.
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -65,7 +66,11 @@ final class HomeNoteList extends StatelessWidget {
               height: 32,
               child: Row(
                 children: [
-                  Icon(icon, size: 16, color: theme.colorScheme.outline),
+                  Icon(
+                    icon ?? fileIconFor(row.path),
+                    size: 16,
+                    color: theme.colorScheme.outline,
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(

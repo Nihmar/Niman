@@ -18,6 +18,7 @@ import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/dead_link_flow.dart';
+import 'package:niman/src/ui/file_icon.dart';
 import 'package:niman/src/ui/link_snack.dart';
 import 'package:niman/src/ui/note_link_targets.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -208,7 +209,7 @@ Future<void> _pickAmbiguous(
     items: (context) => [
       for (final note in candidates)
         ListTile(
-          leading: const Icon(Icons.description_outlined),
+          leading: Icon(fileIconFor(note.name)),
           title: Text(note.path),
           onTap: () => Navigator.pop(context, note),
         ),

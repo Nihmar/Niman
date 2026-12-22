@@ -58,7 +58,6 @@ final class ContinueReadingTile extends StatelessWidget {
       revision: revision + written,
       load: _load,
       builder: (context, entries) => HomeNoteList(
-        icon: Icons.menu_book_outlined,
         rows: [
           for (final entry in entries)
             (

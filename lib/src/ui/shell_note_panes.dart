@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/annotations/annotation.dart';
 import 'package:niman/src/comic/comic_files.dart';
 import 'package:niman/src/core/files.dart';
+import 'package:niman/src/core/settings/features.dart';
+import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/core/text_scale.dart';
 import 'package:niman/src/export/export_folder.dart';
@@ -22,6 +24,7 @@ import 'package:niman/src/ui/epub_progress_line.dart';
 import 'package:niman/src/ui/epub_text_zoom.dart';
 import 'package:niman/src/ui/export_seams.dart';
 import 'package:niman/src/ui/hidden_slot.dart';
+import 'package:niman/src/ui/journal/journal_flow.dart';
 import 'package:niman/src/ui/kept_builds.dart';
 import 'package:niman/src/ui/library_folder_tile.dart';
 import 'package:niman/src/ui/note_services.dart';
@@ -87,6 +90,7 @@ final class ShellNotePanes {
     required this.reviewIn,
     required this.immersive,
     required this.journalUi,
+    required this.journalFlow,
     required this.annotations,
     required this.annotating,
     required this.annotate,
@@ -157,6 +161,9 @@ final class ShellNotePanes {
 
   /// The journal's header over an entry.
   final ShellJournalUi journalUi;
+
+  /// Opens today's entry, from the launcher.
+  final JournalFlow journalFlow;
 
   /// The marks a book or a PDF draws, and the annotating of them (#284).
   final ShellAnnotationFlow annotations;
@@ -718,15 +725,24 @@ final class ShellNotePanes {
     }
 
     return emptyLibrary().gate(
-      PaneLauncher(
-        onNewNote: () =>
-            inPane(() => unawaited(createFlow.createNote(context()))),
-        onNewFromTemplate: () =>
-            inPane(() => unawaited(templateFlow.createFromTemplate(context()))),
-        onGoToNote: () =>
-            inPane(() => unawaited(palette.open(context(), notesOnly: true))),
-        recent: workspace.history.recent(5),
-        onOpen: (path) => inPane(() => openSearchNote(path)),
+      // The journal's switch is heard here: its button comes and goes under
+      // a launcher already on screen.
+      ValueListenableBuilder<Features>(
+        valueListenable: controller.librarySettings.features,
+        builder: (_, features, _) => PaneLauncher(
+          onNewNote: () =>
+              inPane(() => unawaited(createFlow.createNote(context()))),
+          onNewFromTemplate: () => inPane(
+            () => unawaited(templateFlow.createFromTemplate(context())),
+          ),
+          onTodayEntry: features.isOn(LibraryFeature.journal)
+              ? () => inPane(() => unawaited(journalFlow.openToday(context())))
+              : null,
+          onGoToNote: () =>
+              inPane(() => unawaited(palette.open(context(), notesOnly: true))),
+          recent: workspace.history.recent(5),
+          onOpen: (path) => inPane(() => openSearchNote(path)),
+        ),
       ),
       before: () => workspace.focus(pane),
     );
