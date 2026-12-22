@@ -3541,6 +3541,16 @@ abstract base class Strings {
   /// Stars, a review or a read state could not be written.
   String get shelfVerdictFailed;
 
+  /// Puts a copy of a book, or of the books selected, where the user says.
+  String get shelfSaveCopy;
+
+  /// What was asked of [total] books was not done to [failed] of them.
+  String shelfBatchFailed(int failed, int total);
+
+  /// Why a book cannot be deleted from the Books while the library's trash is
+  /// off.
+  String get shelfTrashOff;
+
   /// Opens the book at a passage marked.
   String get shelfOpenPlace;
 

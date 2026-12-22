@@ -1302,3 +1302,26 @@ A library can have its exports' save dialog open in its own folder
 - On **macOS and iOS** the system chooses: the picker Niman opens there is
   not told where to start. This is a decision for now, not an omission,
   and it may change later.
+
+## Saving a copy of a book
+
+**Save a copy…** in [Books](shelf.md#a-books-menu) is on every platform, through
+the dialogs an export uses:
+
+- **One book** goes through the system's save dialog, with its name proposed:
+  the desktops' own, Android's document picker, the iPhone's and iPad's Files.
+  Every one of these takes the book's bytes and not a file, so the whole book is
+  in memory while the dialog is up. A book over **512 MB** on Linux, Windows and
+  macOS, or over **64 MB** on Android and iOS, where the bytes are copied to the
+  system's side as well, asks for a **folder** instead and is copied there a
+  piece at a time, under its own name.
+- **Several books** ask for a folder on every platform. A name already taken
+  there gets a number.
+- On **Android** the folder is written as a path, with the access to all files
+  the library itself needs: a folder of a cloud provider, which has no path,
+  cannot take them. One book saved through the document picker can go there.
+- On a **Mac**, an **iPhone** and an **iPad** this has not been tried on a
+  device.
+
+Selecting with `Ctrl/⌘+click` and `Shift+click` needs a keyboard; a phone or a
+tablet starts from **Select** in the menu.

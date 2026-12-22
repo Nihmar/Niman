@@ -6854,6 +6854,14 @@ final class SlovenianStrings extends Strings {
   @override
   String get shelfVerdictFailed => 'Zapiska knjige ni bilo mogoče zapisati';
   @override
+  String get shelfSaveCopy => 'Shrani kopijo…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Ni uspelo za $failed od $total knjig';
+  @override
+  String get shelfTrashOff =>
+      'Koš je izklopljen: tukaj izbrisane knjige ne bi bilo mogoče vrniti';
+  @override
   String get shelfOpenPlace => 'Odpri mesto';
   @override
   String get shelfSearch => 'Išči po knjigah';

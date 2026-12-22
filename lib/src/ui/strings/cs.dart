@@ -6812,6 +6812,14 @@ final class CzechStrings extends Strings {
   @override
   String get shelfVerdictFailed => 'Poznámku knihy se nepodařilo zapsat';
   @override
+  String get shelfSaveCopy => 'Uložit kopii…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Nepodařilo se u $failed z $total knih';
+  @override
+  String get shelfTrashOff =>
+      'Koš je vypnutý: knihu smazanou zde by nešlo vrátit';
+  @override
   String get shelfOpenPlace => 'Otevřít místo';
   @override
   String get shelfSearch => 'Hledat v knihách';

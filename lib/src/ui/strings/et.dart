@@ -6728,6 +6728,15 @@ final class EstonianStrings extends Strings {
   @override
   String get shelfVerdictFailed => 'Raamatu märget ei saanud kirjutada';
   @override
+  String get shelfSaveCopy => 'Salvesta koopia…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Ebaõnnestus $total raamatust $failed puhul';
+  @override
+  String get shelfTrashOff =>
+      'Prügikast on välja lülitatud: siin kustutatud raamatut ei saaks '
+      'taastada';
+  @override
   String get shelfOpenPlace => 'Ava koht';
   @override
   String get shelfSearch => 'Otsi raamatutest';

@@ -6239,6 +6239,13 @@ final class JapaneseStrings extends Strings {
   @override
   String get shelfVerdictFailed => '本のノートに書き込めませんでした';
   @override
+  String get shelfSaveCopy => 'コピーを保存…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      '$total 冊中 $failed 冊で失敗しました';
+  @override
+  String get shelfTrashOff => 'ごみ箱がオフです：ここで削除した本は元に戻せません';
+  @override
   String get shelfOpenPlace => 'この箇所を開く';
   @override
   String get shelfSearch => '本を検索';

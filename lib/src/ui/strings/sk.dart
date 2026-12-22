@@ -6849,6 +6849,14 @@ final class SlovakStrings extends Strings {
   @override
   String get shelfVerdictFailed => 'Poznámku knihy sa nepodarilo zapísať';
   @override
+  String get shelfSaveCopy => 'Uložiť kópiu…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Nepodarilo sa pri $failed z $total kníh';
+  @override
+  String get shelfTrashOff =>
+      'Kôš je vypnutý: knihu odstránenú tu by sa nedalo vrátiť';
+  @override
   String get shelfOpenPlace => 'Otvoriť miesto';
   @override
   String get shelfSearch => 'Hľadať v knihách';

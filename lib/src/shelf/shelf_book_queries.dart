@@ -69,6 +69,22 @@ final class ShelfBookQueries {
     );
   }
 
+  /// The paths of all the books that pass [where], in no order.
+  Future<List<String>> paths({
+    ShelfBookWhere where = const ShelfBookWhere(),
+  }) async {
+    if (where.isEmpty) return const [];
+    final (from, sources) = where.from;
+    final (conditions, values) = where.conditions;
+    final rows = await _db
+        .customSelect(
+          'SELECT n.path $from${_where(conditions)}',
+          variables: [...sources, ...values],
+        )
+        .get();
+    return [for (final row in rows) row.read<String>('path')];
+  }
+
   /// At most [limit] of the books [ids] that pass [where], in the order of
   /// [ids], from the one at [from]; each with its place in [ids].
   Future<List<({int place, ShelfBook book})>> ranked(

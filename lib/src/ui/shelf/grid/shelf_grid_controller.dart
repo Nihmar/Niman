@@ -61,6 +61,7 @@ final class ShelfGridController extends ChangeNotifier {
   bool _known = false;
   ShelfGridSource? _current;
   int _tops = 0;
+  int _landings = 0;
 
   /// What the books must pass.
   ShelfFilter get filter => _filter;
@@ -97,9 +98,21 @@ final class ShelfGridController extends ChangeNotifier {
   /// not landed.
   bool get isLoading => _loading;
 
+  /// What the books shown came from: another one is another library, whose
+  /// paths are not these.
+  Object? get library => _current;
+
+  /// The paths of every book that passes the filter, those not read yet too.
+  Future<List<String>> paths() async =>
+      await (await _source())?.paths(filter: _filter) ?? const [];
+
   /// How many times a first page has landed (a new filter, a new order,
   /// another library): the list is then at its top.
   int get firstPages => _tops;
+
+  /// How many times the books were read again, whatever for: a book shown
+  /// before may be gone since. A further page is not one.
+  int get landings => _landings;
 
   /// Whether the last read failed; the books shown are those before it.
   bool get hasFailed => _failed;
@@ -207,6 +220,7 @@ final class ShelfGridController extends ChangeNotifier {
     required bool first,
   }) {
     if (first) _tops++;
+    _landings++;
     _items = items;
     _counts = counts;
     _next = next;

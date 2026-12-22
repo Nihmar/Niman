@@ -49,6 +49,10 @@ abstract interface class ShelfGridSource {
     int limit = 60,
   });
 
+  /// The library-relative paths of every book that passes [filter], in no
+  /// order: what *Select all* takes, without reading the books.
+  Future<List<String>> paths({ShelfFilter filter = ShelfFilter.none});
+
   /// How many books there are, whatever the filters.
   Future<ShelfCounts> counts();
 

@@ -70,3 +70,44 @@ them opened, rated and from a catalog (`test/perf/shelf_grid_perf_test.dart`):
 | A search no book answers | 20–35 ms |
 | The authors that match a word | 2–15 ms |
 | Reading the facts again, with the counts | 170–270 ms |
+
+## What is done to the books from the grid
+
+A tile and a card of the Reading row have the same menu, and the books selected
+have what of it makes sense for many (`ui/shelf/actions/`).
+
+- **The menu is the tree's**: `showActionSheet`, a sheet under a thumb and a menu
+  at the pointer; a hold, a right click, the menu key. The stars are a row in
+  it (`LocalBookStars`, the page's own), so a rating is two taps.
+- **The selection is the tree's `TreeMarks`**, held by `ShelfPlace` through
+  `ShelfSelection`, which follows the grid: after each read it keeps the books
+  still under the filter — asked of the index when the list is not all loaded —,
+  and another library ends it. A range is over the books loaded, which are those
+  one can click.
+- **Select all is all**: `ShelfGridSource.paths` answers with the paths of every
+  book that passes the filter, one query without a page's reads, so it does not
+  stop at the page loaded.
+- **The bar lies over the foot of the page**, not in the header's place: the
+  header scrolls away with the books, and its height is not one. The page ends
+  with room for the bar whether it is there or not, so the last row is never
+  under it and nothing moves when a selection starts or ends. The box and the
+  outline are drawn over the cover.
+- **Writes are one queue.** The menu and the bar write through the
+  `LibraryLocalBooks` the book's page uses (`LocalBookBatch`), so a review being
+  saved and a rating of fifty books do not cross. A batch is one entry of the
+  queue: the companions are looked up once for all of it — each lookup resolves
+  every declared link of the library —, a book that fails does not stop the
+  others, and `LibraryShelf.quietly` makes the grid read again once, at its end.
+- **Delete is the tree's**, handed over by the shell (`ShelfBookHost.delete`):
+  the open editors, the companion notes' question for one file, the Undo. Two
+  things are the Books' own. Several are asked about once, because Select all is
+  one key and may be a thousand books. And with the trash off nothing is
+  deleted: the tree asks *delete for good?*, but a place that shows covers and
+  not files is not where a file should be lost.
+- **A copy goes through the save dialog or into a folder.** The dialog's plugin
+  takes bytes, not a path, on every platform, and on the desktops writes them
+  itself: there is no asking for a place first and copying after without
+  emptying the file chosen. So a book is read on an isolate up to a limit
+  (`largestThroughDialog`), and beyond it, or for several, a folder is asked for
+  and the files are copied by the system on an isolate, each name claimed with
+  an exclusive create so that nothing is written over.

@@ -6901,6 +6901,15 @@ final class CatalanStrings extends Strings {
   @override
   String get shelfVerdictFailed => "No s'ha pogut escriure la nota del llibre";
   @override
+  String get shelfSaveCopy => 'Desa una còpia…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Ha fallat per a $failed de $total llibres';
+  @override
+  String get shelfTrashOff =>
+      'La paperera està desactivada: un llibre eliminat aquí no es podria '
+      'recuperar';
+  @override
   String get shelfOpenPlace => 'Obre el lloc';
   @override
   String get shelfSearch => 'Cerca entre els llibres';

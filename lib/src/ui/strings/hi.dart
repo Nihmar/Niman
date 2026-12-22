@@ -6718,6 +6718,14 @@ final class HindiStrings extends Strings {
   @override
   String get shelfVerdictFailed => 'पुस्तक का नोट लिखा नहीं जा सका';
   @override
+  String get shelfSaveCopy => 'एक प्रति सहेजें…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      '$total में से $failed पुस्तकों के लिए विफल';
+  @override
+  String get shelfTrashOff =>
+      'ट्रैश बंद है: यहाँ हटाई गई पुस्तक वापस नहीं लाई जा सकेगी';
+  @override
   String get shelfOpenPlace => 'स्थान खोलें';
   @override
   String get shelfSearch => 'किताबों में खोजें';

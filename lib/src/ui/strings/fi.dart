@@ -6842,6 +6842,14 @@ final class FinnishStrings extends Strings {
   @override
   String get shelfVerdictFailed => 'Kirjan muistiinpanoa ei voitu kirjoittaa';
   @override
+  String get shelfSaveCopy => 'Tallenna kopio…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Epäonnistui: $failed/$total kirjaa';
+  @override
+  String get shelfTrashOff =>
+      'Korisi on pois päältä: täältä poistettua kirjaa ei voisi palauttaa';
+  @override
   String get shelfOpenPlace => 'Avaa kohta';
   @override
   String get shelfSearch => 'Hae kirjoista';

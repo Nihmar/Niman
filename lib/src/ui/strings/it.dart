@@ -6869,6 +6869,15 @@ final class ItalianStrings extends Strings {
   String get shelfVerdictFailed =>
       'Non è stato possibile scrivere la nota del libro';
   @override
+  String get shelfSaveCopy => 'Salva una copia…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Non riuscito per $failed di $total libri';
+  @override
+  String get shelfTrashOff =>
+      'Il cestino è disattivato: un libro eliminato da qui non si potrebbe '
+      'recuperare';
+  @override
   String get shelfOpenPlace => 'Apri il punto';
   @override
   String get shelfSearch => 'Cerca tra i libri';

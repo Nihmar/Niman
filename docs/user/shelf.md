@@ -94,6 +94,51 @@ upright and on a phone the reading states are there, and **Filters** opens the
 others. The filters go with the other pages of Books: they
 stay while you visit a catalog, and start again with the app.
 
+### A book's menu
+
+A right click on a book, of the grid or of the **Reading** row, or holding it
+on a touch screen, opens its menu; from the keyboard, `Shift+F10` or the menu
+key on the book that has the focus. It has:
+
+- **Open**, in the reader, and **About the book**, its
+  [own page](#a-books-page).
+- **Your rating**: tap a star to give it, or the one it has to take it away.
+- **Mark as read** or **Mark as unread**, whichever applies. With
+  **Annotations** off in [Features](features.md) neither this nor the stars are
+  there.
+- **Save a copy…**: the system's save dialog, with the file's own name. It
+  opens where the library's exports do
+  ([Export folder](platforms.md#where-an-exports-dialog-opens)). A very large
+  book asks for a folder instead
+  ([platforms](platforms.md#saving-a-copy-of-a-book)).
+- **Select**, to do the same to several books.
+- **Delete**: to the library's trash, as from the tree, with **Undo**. Books
+  never deletes for good: with the trash off in the settings, **Delete** is
+  disabled and says why.
+
+### Several books at once
+
+**Select** in a book's menu starts a selection with it; on a computer so does
+`Ctrl+click` (`⌘+click` on a Mac), and `Shift+click` takes every book from the
+last one to the one clicked. A tap then takes a book or lets it go. Each cover
+shows a box, and those taken an outline; nothing on the page moves.
+
+The bar at the foot of the page says how many they are and has **Select all**
+(`Ctrl/⌘+A`) — every book under the search and the filters, those you have not
+scrolled to as well —, the rating, **Mark as read**, **Mark as unread**, **Save
+a copy…** and **Delete**. A right click on a book of the selection offers the
+same.
+
+- **Save a copy…** asks for a folder once. A copy never takes the place of a
+  file that is there: it gets a number, `Dune_1.epub`.
+- **Delete** asks once for all of them, and one **Undo** brings them back.
+- What could not be done is said in one message (*Failed for 3 of 12 books*), and
+  those books stay selected.
+
+The selection ends when it has done what you asked, with its **×**, with `Esc`,
+with the system's Back, and when you open something else. With another search or
+filter it keeps the books that are still shown.
+
 ### A book's page
 
 In the pane, where the library's page was, on a computer and on a tablet in

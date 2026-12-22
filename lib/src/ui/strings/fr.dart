@@ -7002,6 +7002,15 @@ final class FrenchStrings extends Strings {
   @override
   String get shelfVerdictFailed => "La note du livre n'a pas pu être écrite";
   @override
+  String get shelfSaveCopy => 'Enregistrer une copie…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Échec pour $failed des $total livres';
+  @override
+  String get shelfTrashOff =>
+      'La corbeille est désactivée : un livre supprimé ici ne pourrait pas '
+      'être récupéré';
+  @override
   String get shelfOpenPlace => 'Ouvrir le passage';
   @override
   String get shelfSearch => 'Rechercher dans les livres';

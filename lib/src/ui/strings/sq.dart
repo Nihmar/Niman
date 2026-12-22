@@ -6847,6 +6847,15 @@ final class AlbanianStrings extends Strings {
   @override
   String get shelfVerdictFailed => 'Shënimi i librit nuk mund të shkruhej';
   @override
+  String get shelfSaveCopy => 'Ruaj një kopje…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Dështoi për $failed nga $total libra';
+  @override
+  String get shelfTrashOff =>
+      'Koshi është çaktivizuar: një libër i fshirë këtu nuk do të mund të '
+      'kthehej';
+  @override
   String get shelfOpenPlace => 'Hap vendin';
   @override
   String get shelfSearch => 'Kërko te librat';

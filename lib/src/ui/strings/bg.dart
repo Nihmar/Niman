@@ -6833,6 +6833,14 @@ final class BulgarianStrings extends Strings {
   String get shelfVerdictFailed =>
       'Бележката на книгата не можа да бъде записана';
   @override
+  String get shelfSaveCopy => 'Запазване на копие…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Неуспешно за $failed от $total книги';
+  @override
+  String get shelfTrashOff =>
+      'Кошът е изключен: книга, изтрита оттук, не би могла да се върне';
+  @override
   String get shelfOpenPlace => 'Отваряне на мястото';
   @override
   String get shelfSearch => 'Търсене в книгите';

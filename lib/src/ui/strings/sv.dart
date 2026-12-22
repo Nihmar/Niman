@@ -6838,6 +6838,15 @@ final class SwedishStrings extends Strings {
   @override
   String get shelfVerdictFailed => 'Bokens anteckning kunde inte skrivas';
   @override
+  String get shelfSaveCopy => 'Spara en kopia…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Misslyckades för $failed av $total böcker';
+  @override
+  String get shelfTrashOff =>
+      'Papperskorgen är avstängd: en bok som tas bort här skulle inte gå att '
+      'få tillbaka';
+  @override
   String get shelfOpenPlace => 'Öppna stället';
   @override
   String get shelfSearch => 'Sök i böckerna';

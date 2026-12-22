@@ -6818,6 +6818,14 @@ final class HungarianStrings extends Strings {
   @override
   String get shelfVerdictFailed => 'A könyv jegyzetét nem sikerült megírni';
   @override
+  String get shelfSaveCopy => 'Másolat mentése…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      '$total könyvből $failed esetén nem sikerült';
+  @override
+  String get shelfTrashOff =>
+      'A kuka ki van kapcsolva: az itt törölt könyvet nem lehetne visszahozni';
+  @override
   String get shelfOpenPlace => 'Hely megnyitása';
   @override
   String get shelfSearch => 'Keresés a könyvek között';

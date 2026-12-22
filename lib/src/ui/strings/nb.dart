@@ -6775,6 +6775,14 @@ final class NorwegianStrings extends Strings {
   @override
   String get shelfVerdictFailed => 'Notatet til boken kunne ikke skrives';
   @override
+  String get shelfSaveCopy => 'Lagre en kopi…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Mislyktes for $failed av $total bøker';
+  @override
+  String get shelfTrashOff =>
+      'Papirkorgen er av: en bok slettet her kunne ikke hentes tilbake';
+  @override
   String get shelfOpenPlace => 'Åpne stedet';
   @override
   String get shelfSearch => 'Søk i bøkene';

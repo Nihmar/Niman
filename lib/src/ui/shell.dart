@@ -904,6 +904,8 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     templateFlow: _templateFlow,
     captureFlow: _captureFlow,
     treeMenus: _treeMenus,
+    marked: _markedActions,
+    seams: _flows.seams,
     syncActions: _syncActions,
     windows: _windows,
     host: _settingsHost,

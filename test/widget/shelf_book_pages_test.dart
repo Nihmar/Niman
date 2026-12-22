@@ -6,6 +6,7 @@ import 'dart:io';
 
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
+import 'package:flutter/gestures.dart' show kSecondaryButton;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/annotations/annotation.dart';
@@ -265,6 +266,46 @@ void main() {
     await tester.tap(find.byKey(const Key('local-book-open-note')));
     await tester.pumpAndSettle();
     expect(opened, [_note]);
+  });
+
+  testWidgets('the menu and the selection write through the same notes', (
+    tester,
+  ) async {
+    await boot(tester, _wide);
+    final place = tester
+        .state<ShelfPlaceHostState>(find.byType(ShelfPlaceHost))
+        .place;
+    String note(String name) =>
+        p.url.join(defaultAnnotationsFolder, '$name - Annotation.md');
+    final told = <Set<String>>[];
+    final listening = unsaved.diskChanges.listen(told.add);
+    addTearDown(listening.cancel);
+
+    await tester.tap(tile('Zeno.epub'), buttons: kSecondaryButton);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('local-book-star-4')));
+    await until(tester, () => !place.bookActions.busy.value);
+    expect(await fx.session.readNote(note('Zeno')), contains('rating: 4'));
+
+    place.selection.start('Zeno.epub');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('selection-bar-all')));
+    await until(tester, () => place.selection.marks.length == 3);
+    await tester.tap(find.byKey(const Key('selection-bar-markRead')));
+    await until(tester, () => !place.selection.selecting);
+    for (final name in ['Dragon', 'Mockingbird', 'Zeno']) {
+      expect(await fx.session.readNote(note(name)), contains('finished: '));
+    }
+    expect(await fx.session.readNote(note('Zeno')), contains('rating: 4'));
+    // The editors are told once, of the note that was there.
+    expect(told, [
+      {p.join(fx.dir.path, note('Zeno'))},
+    ]);
+
+    // Back ends a selection before what is under it.
+    place.selection.start('Zeno.epub');
+    expect(back.take(), isTrue);
+    expect(back.take(), isFalse);
   });
 
   testWidgets('a highlight opens the book at its place', (tester) async {

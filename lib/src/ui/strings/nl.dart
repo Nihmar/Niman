@@ -6893,6 +6893,15 @@ final class DutchStrings extends Strings {
   String get shelfVerdictFailed =>
       'De notitie van het boek kon niet worden geschreven';
   @override
+  String get shelfSaveCopy => 'Een kopie opslaan…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Mislukt voor $failed van $total boeken';
+  @override
+  String get shelfTrashOff =>
+      'De prullenbak staat uit: een hier verwijderd boek zou niet terug te '
+      'halen zijn';
+  @override
   String get shelfOpenPlace => 'Plek openen';
   @override
   String get shelfSearch => 'In de boeken zoeken';

@@ -6945,6 +6945,15 @@ final class GermanStrings extends Strings {
   String get shelfVerdictFailed =>
       'Die Notiz des Buchs konnte nicht geschrieben werden';
   @override
+  String get shelfSaveCopy => 'Kopie speichern…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Bei $failed von $total Büchern fehlgeschlagen';
+  @override
+  String get shelfTrashOff =>
+      'Der Papierkorb ist aus: Ein hier gelöschtes Buch ließe sich nicht '
+      'zurückholen';
+  @override
   String get shelfOpenPlace => 'Stelle öffnen';
   @override
   String get shelfSearch => 'In den Büchern suchen';

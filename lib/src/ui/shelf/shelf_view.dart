@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/device_shape.dart';
+import 'package:niman/src/ui/shelf/actions/shelf_selection_area.dart';
 import 'package:niman/src/ui/shelf/catalog_browser.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_filter_labels.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_header.dart';
@@ -85,13 +86,18 @@ final class ShelfView extends StatelessWidget {
         key: const Key('shelf-view'),
         child: catalog == null
             ? (ShelfShape.inPane(context) ? place.bookPage() : null) ??
-                  ShelfLibraryPage(
-                    controller: place.grid,
-                    onOpen: place.openFile,
-                    onBook: place.openBook,
-                    covers: place.books.cover,
-                    origin: place.originOf,
-                    header: _header(context),
+                  ShelfSelectionArea(
+                    actions: place.bookActions,
+                    back: place.back,
+                    child: ShelfLibraryPage(
+                      controller: place.grid,
+                      onOpen: place.openFile,
+                      onBook: place.openBook,
+                      covers: place.books.cover,
+                      origin: place.originOf,
+                      header: _header(context),
+                      actions: place.bookActions,
+                    ),
                   )
             : CatalogBrowser(
                 key: ValueKey(catalog.id),

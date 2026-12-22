@@ -6925,6 +6925,15 @@ final class RomanianStrings extends Strings {
   @override
   String get shelfVerdictFailed => 'Nota cărții nu a putut fi scrisă';
   @override
+  String get shelfSaveCopy => 'Salvează o copie…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'A eșuat pentru $failed din $total cărți';
+  @override
+  String get shelfTrashOff =>
+      'Coșul este dezactivat: o carte ștearsă aici nu ar mai putea fi '
+      'recuperată';
+  @override
   String get shelfOpenPlace => 'Deschide locul';
   @override
   String get shelfSearch => 'Caută în cărți';

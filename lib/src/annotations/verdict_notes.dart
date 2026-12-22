@@ -40,6 +40,14 @@ final class VerdictNotes {
   /// What a new companion's name ends in, after the file's.
   final String suffix;
 
+  /// These with every file's companion looked up once, for a run of writes to
+  /// many files (`CompanionNotes.lookedUp`).
+  Future<VerdictNotes> lookedUp() async => VerdictNotes(
+    companions: await companions.lookedUp(),
+    folder: folder,
+    suffix: suffix,
+  );
+
   /// What the companion of the file at library-relative [path] says of it;
   /// [FileVerdict.none] when it has none.
   Future<FileVerdict> read(String path) async {

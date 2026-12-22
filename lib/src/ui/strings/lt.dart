@@ -6898,6 +6898,14 @@ final class LithuanianStrings extends Strings {
   @override
   String get shelfVerdictFailed => 'Nepavyko įrašyti knygos užrašo';
   @override
+  String get shelfSaveCopy => 'Išsaugoti kopiją…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Nepavyko $failed iš $total knygų';
+  @override
+  String get shelfTrashOff =>
+      'Šiukšlinė išjungta: čia ištrintos knygos nebūtų galima susigrąžinti';
+  @override
   String get shelfOpenPlace => 'Atverti vietą';
   @override
   String get shelfSearch => 'Ieškoti knygose';

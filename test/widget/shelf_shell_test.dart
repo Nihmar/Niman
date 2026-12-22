@@ -2,6 +2,7 @@
 // phone's bar, reached by its key, and gone with the readers; a page in the
 // pane on a tablet, with its column lying over it; and in Settings, the way
 // to the first catalog that needs no Shelf.
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -27,6 +28,7 @@ import 'package:niman/src/ui/shelf/filters/shelf_search_field.dart';
 import 'package:niman/src/ui/shelf/settings_catalogs.dart';
 import 'package:niman/src/ui/shelf/shelf_library_page.dart';
 import 'package:niman/src/ui/shelf/shelf_shape.dart';
+import 'package:niman/src/ui/shelf/shelf_view.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/window_controller.dart';
 import 'package:path/path.dart' as p;
@@ -86,6 +88,30 @@ void main() {
     await controller.createNote(parentPath: '', name: 'alpha');
     await settle(tester);
   }
+
+  testWidgets('the Books delete through the shell, as the tree does', (
+    tester,
+  ) async {
+    await pumpTabletShell(
+      tester,
+      controller: controller,
+      filePicker: filePicker,
+    );
+    for (final name in ['a.epub', 'b.epub', 'c.epub']) {
+      await controller.seedFile(name);
+    }
+    await shelfKey(tester);
+    final host = tester.widget<ShelfView>(find.byType(ShelfView)).place.host!;
+    final context = tester.element(find.byType(ShelfView));
+    unawaited(host.delete!(context, ['a.epub']));
+    await settle(tester);
+    expect(await controller.ops!.trashItems(), hasLength(1));
+    unawaited(host.delete!(context, ['b.epub', 'c.epub']));
+    await settle(tester);
+    expect(await controller.ops!.trashItems(), hasLength(3));
+    expect(host.saveFile, isNotNull);
+    expect(host.pickFolder, isNotNull);
+  }, variant: tabletPlatform);
 
   group('a tablet in landscape', () {
     testWidgets('the Shelf is in the rail, and Ctrl+5 opens it', (

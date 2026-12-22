@@ -77,15 +77,21 @@ final class FakeShelfGridSource implements ShelfGridSource {
   /// answered at once, held or not, and are not in [calls].
   int readingCalls = 0;
 
+  List<ShelfItem> _passing(ShelfFilter filter) => [
+    for (final item in books)
+      if ((filter.text.isEmpty || item.book.name.contains(filter.text)) &&
+          (filter.state == null || filter.state == item.state))
+        item,
+  ];
+
+  @override
+  Future<List<String>> paths({ShelfFilter filter = ShelfFilter.none}) async => [
+    for (final item in _passing(filter)) item.book.path,
+  ];
+
   /// What [page] answers for [call] now.
   ShelfGridPage answerFor(FakePageCall call) {
-    final shown = [
-      for (final item in books)
-        if ((call.filter.text.isEmpty ||
-                item.book.name.contains(call.filter.text)) &&
-            (call.filter.state == null || call.filter.state == item.state))
-          item,
-    ];
+    final shown = _passing(call.filter);
     final start = call.after?.ranked ?? 0;
     final end = start + call.limit;
     return ShelfGridPage(

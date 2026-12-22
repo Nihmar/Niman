@@ -229,29 +229,46 @@ final class ShellMarkedActions {
       if (sure != true || !context.mounted) return false;
     }
     final gone = <String>[];
+    var failed = 0;
     final messenger = ScaffoldMessenger.of(context);
     await rows.guard(() async {
       for (final path in treeOutermost(paths)) {
-        if (!await rows.deleteOpen(messenger, ops, path)) return;
-        rows.onDeleted(path);
-        gone.add(path);
+        // One that will not go — another program holds it — must not stop
+        // the others, nor take their Undo away: it is counted.
+        try {
+          if (!await rows.deleteOpen(messenger, ops, path)) return;
+          rows.onDeleted(path);
+          gone.add(path);
+        } on Object catch (error) {
+          const AppLogger(name: 'shell')
+              .error('could not delete "$path": $error');
+          failed++;
+        }
       }
     });
-    if (gone.isEmpty || !context.mounted) return gone.isNotEmpty;
+    if (gone.isEmpty && failed == 0 || !context.mounted) {
+      return gone.isNotEmpty;
+    }
+    final failedLine = AppStrings.treeMarkedCount(failed);
+    final said = trash ? AppStrings.movedToTrash : AppStrings.deletedMessage;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         persist: false,
         content: Text(
-          '${trash ? AppStrings.movedToTrash : AppStrings.deletedMessage}'
-          ' · ${AppStrings.treeMarkedCount(gone.length)}',
+          [
+            if (gone.isNotEmpty)
+              '$said · ${AppStrings.treeMarkedCount(gone.length)}',
+            if (failed > 0) '${AppStrings.shellActionFailed} · $failedLine',
+          ].join('\n'),
         ),
-        action: trash
+        action: trash && gone.isNotEmpty
             ? SnackBarAction(
                 label: AppStrings.actionUndo,
                 onPressed: () => unawaited(
                   rows.guard(() async {
+                    final names = await rows.justDeletedOf(ops, gone);
                     for (final path in gone) {
-                      final name = await rows.justDeleted(ops, path);
+                      final name = names[path];
                       if (name == null) continue;
                       await ops.restoreTrash(name);
                       rows.onDeleted(path);
@@ -262,6 +279,6 @@ final class ShellMarkedActions {
             : null,
       ),
     );
-    return true;
+    return gone.isNotEmpty;
   }
 }

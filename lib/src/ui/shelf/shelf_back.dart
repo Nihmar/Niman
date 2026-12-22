@@ -4,7 +4,11 @@ final class ShelfBack {
   /// there can.
   bool Function()? taker;
 
+  /// Asked before [taker]: the selection of the books, which lies over
+  /// whatever else could take it.
+  bool Function()? first;
+
   /// Gives the Back to the Shelf: true when something there took it, and the
   /// shell leaves it at that.
-  bool take() => taker?.call() ?? false;
+  bool take() => (first?.call() ?? false) || (taker?.call() ?? false);
 }
