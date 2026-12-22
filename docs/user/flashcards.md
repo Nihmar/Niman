@@ -173,7 +173,8 @@ card you suspend before ever studying it is still new when you resume it.
 **Difficult cards.** A card you forget again and again — graded Again eight
 times after having been remembered — is marked **difficult**, and the deck
 shows *Difficult* beside its question. **Settings → Study → Suspend difficult
-cards** also suspends it as it is marked (off by default); resuming it keeps the mark.
+cards** also suspends it as it is marked (off by default); resuming it keeps
+the mark.
 
 **The end** shows the cards reviewed, the Again grades, the minutes, how
 the grades spread, and when the next cards are due, with **Back to the
@@ -223,7 +224,8 @@ loses only the dates and these marks: the cards are in the notes.
 ## Settings, Home and widget
 
 - **Settings → Study:** **New cards per day** (per deck; 0 shows no new
-  cards; 20 by default), **Suspend difficult cards** and, under **Start over**, **Reset all reviews…**, which asks first (see
+  cards; 20 by default), **Suspend difficult cards** and, under **Start
+  over**, **Reset all reviews…**, which asks first (see
   [settings](settings.md)).
 - **Home:** the **Study** tile — today's cards and the decks that have
   some, Study on the first (see [home](home.md)).
