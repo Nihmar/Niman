@@ -1499,7 +1499,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       noteHidingTabs: _noteFade.hidingTabs,
       noteFade: ShellNoteFade.duration,
       shortcutBindings: _commands.shortcutBindings(),
-      onCloseFullScreenNote: _tabs.closeNote,
+      onCloseFullScreenNote: _phoneChrome.phone.closeNote,
       isQuickNote:
           selectedPath != null && selectedPath == _settings.quickNotePath,
       noteBarActions: _noteActions.barActions(_openNotes.button()),

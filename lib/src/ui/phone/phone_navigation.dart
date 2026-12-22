@@ -107,6 +107,11 @@ final class PhoneNavigation {
   /// the page that opened it, as the bar or More names it.
   ShellDestination get backTo => destinationOf(nav.noteFrom);
 
+  /// Whether Back from the open note lands on More: the quick note, opened
+  /// from there. It is a note rather than a place, so its own close is the
+  /// way back that [leavePage] is for the others.
+  bool get backToMore => _originMore && nav.tab == ShellTab.quickNote;
+
   void _refreshWayBack() => wayBack.value = pageOnScreen ? leavePage : null;
 
   void _onTab() {
@@ -176,6 +181,14 @@ final class PhoneNavigation {
       final start = tabs.startTab;
       tabs.destinationSelected(inBar(start) ? start : plan.bar.first.tab);
     }
+  }
+
+  /// Back from the open note: to where [backTo] and [backToMore] say. A book
+  /// in full screen only leaves full screen, and stays.
+  void closeNote() {
+    final toMore = backToMore;
+    tabs.closeNote();
+    if (toMore && nav.tab != ShellTab.quickNote) openMore();
   }
 
   /// Back from More: the tab it is over comes back.

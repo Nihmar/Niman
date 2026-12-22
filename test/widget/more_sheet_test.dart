@@ -13,6 +13,7 @@ import 'package:niman/src/sync/sync_report.dart';
 import 'package:niman/src/sync/sync_service.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/known_library_list.dart';
+import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/phone/phone_bar_view.dart';
 import 'package:niman/src/ui/rail/rail_sync_badge.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
@@ -225,6 +226,52 @@ void main() {
     await settle(tester);
     expect(bar(tester).moreSelected, isFalse);
     expect(bar(tester).selected, ShellTab.files);
+  });
+
+  testWidgets('the quick note from More opens the note, and its Back brings '
+      'the sheet back', (tester) async {
+    await boot(tester);
+    await controller.createNote(parentPath: '', name: 'Note');
+    await controller.setQuickNotePath(path: 'Note.md');
+    await allUnderMore(tester);
+    await openMore(tester);
+    await tester.tap(key('more-place-quicknote'));
+    await settle(tester);
+    expect(key('more-sheet'), findsNothing);
+    expect(find.byType(NoteView), findsOneWidget);
+    expect(bar(tester).moreSelected, isTrue);
+    expect(
+      find.text(AppStrings.backToPlace(AppStrings.tabMore)),
+      findsOneWidget,
+    );
+
+    expect(await tester.binding.handlePopRoute(), isTrue);
+    await settle(tester);
+    expect(find.byType(NoteView), findsNothing);
+    expect(key('more-sheet'), findsOneWidget);
+    expect(bar(tester).moreSelected, isTrue);
+
+    // Under it is the place More was opened over.
+    await tester.binding.handlePopRoute();
+    await settle(tester);
+    expect(key('more-sheet'), findsNothing);
+    expect(bar(tester).selected, ShellTab.files);
+  });
+
+  testWidgets('a place of the bar pressed over that note leaves More', (
+    tester,
+  ) async {
+    await boot(tester);
+    await controller.createNote(parentPath: '', name: 'Note');
+    await controller.setQuickNotePath(path: 'Note.md');
+    await allUnderMore(tester);
+    await openMore(tester);
+    await tester.tap(key('more-place-quicknote'));
+    await settle(tester);
+    await tester.tap(key('tab-todo'));
+    await settle(tester);
+    expect(key('more-sheet'), findsNothing);
+    expect(bar(tester).selected, ShellTab.todo);
   });
 
   testWidgets('Back and a tap outside put it away, leaving the tab it was '
