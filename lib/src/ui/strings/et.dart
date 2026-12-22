@@ -5609,7 +5609,7 @@ final class EstonianStrings extends Strings {
   @override
   String get flashcardsBuried => 'Edasi lükatud';
   @override
-  String get flashcardsLeech => 'Probleemne kaart';
+  String get flashcardsLeech => 'Raske';
   @override
   String get flashcardsSentence => 'Lause';
   @override
@@ -5710,11 +5710,12 @@ final class EstonianStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Paki kohta. 0 ei näita uusi kaarte.';
   @override
-  String get settingsSuspendLeeches => 'Peata probleemsed kaardid';
+  String get settingsSuspendLeeches => 'Peata rasked kaardid';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Kaart, mis on unustatud $lapses korda, märgitakse probleemseks; see '
-      'valik peatab selle ka.';
+      'Kaarti, mille oled $lapses korda unustanud, enam ei näidata.';
+  @override
+  String get settingsStudyStartOver => 'Alusta otsast';
   @override
   String get settingsResetAllReviews => 'Lähtesta kõik kordamised';
   @override

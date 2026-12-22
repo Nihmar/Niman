@@ -5190,7 +5190,7 @@ final class JapaneseStrings extends Strings {
   @override
   String get flashcardsBuried => '見送り中';
   @override
-  String get flashcardsLeech => '苦手カード';
+  String get flashcardsLeech => '苦手';
   @override
   String get flashcardsSentence => '文';
   @override
@@ -5284,8 +5284,9 @@ final class JapaneseStrings extends Strings {
   @override
   String get settingsSuspendLeeches => '苦手カードを保留する';
   @override
-  String settingsSuspendLeechesHint(int lapses) =>
-      '$lapses回忘れたカードは苦手カードとして印が付き、このオプションでは保留にもされます。';
+  String settingsSuspendLeechesHint(int lapses) => '$lapses 回忘れたカードは出てこなくなります。';
+  @override
+  String get settingsStudyStartOver => '最初からやり直す';
   @override
   String get settingsResetAllReviews => 'すべての学習をリセット';
   @override

@@ -2820,6 +2820,7 @@ final class AppStrings {
   static String get settingsSuspendLeeches => _s.settingsSuspendLeeches;
   static String settingsSuspendLeechesHint(int lapses) =>
       _s.settingsSuspendLeechesHint(lapses);
+  static String get settingsStudyStartOver => _s.settingsStudyStartOver;
   static String get settingsResetAllReviews => _s.settingsResetAllReviews;
   static String get resetAllReviewsTitle => _s.resetAllReviewsTitle;
   static String get resetAllReviewsBody => _s.resetAllReviewsBody;

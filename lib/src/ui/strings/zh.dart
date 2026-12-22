@@ -5070,7 +5070,7 @@ final class ChineseStrings extends Strings {
   @override
   String get flashcardsBuried => '已推迟';
   @override
-  String get flashcardsLeech => '难记卡片';
+  String get flashcardsLeech => '难记';
   @override
   String get flashcardsSentence => '句子';
   @override
@@ -5163,8 +5163,9 @@ final class ChineseStrings extends Strings {
   @override
   String get settingsSuspendLeeches => '暂停难记卡片';
   @override
-  String settingsSuspendLeechesHint(int lapses) =>
-      '忘记 $lapses 次的卡片会被标记为难记卡片；此选项还会将其暂停。';
+  String settingsSuspendLeechesHint(int lapses) => '忘记 $lapses 次的卡片不再出现。';
+  @override
+  String get settingsStudyStartOver => '重新开始';
   @override
   String get settingsResetAllReviews => '重置所有复习';
   @override

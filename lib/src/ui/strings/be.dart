@@ -5750,7 +5750,7 @@ final class BelarusianStrings extends Strings {
   @override
   String get flashcardsBuried => 'Адкладзена';
   @override
-  String get flashcardsLeech => "П'яўка";
+  String get flashcardsLeech => 'Складаная';
   @override
   String get flashcardsSentence => 'Сказ';
   @override
@@ -5847,11 +5847,12 @@ final class BelarusianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint => 'На калоду. 0 — без новых картак.';
   @override
-  String get settingsSuspendLeeches => "Прыпыняць п'яўкі";
+  String get settingsSuspendLeeches => 'Прыпыняць складаныя карткі';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      "Картка, забытая $lapses разоў, пазначаецца як п'яўка; тут жа яна "
-      'прыпыняецца.';
+      'Картка, забытая $lapses разоў, больш не паказваецца.';
+  @override
+  String get settingsStudyStartOver => 'Пачаць нанова';
   @override
   String get settingsResetAllReviews => 'Скінуць усе паўтарэнні';
   @override

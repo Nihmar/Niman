@@ -5700,7 +5700,7 @@ final class BulgarianStrings extends Strings {
   @override
   String get flashcardsBuried => 'Отложена';
   @override
-  String get flashcardsLeech => 'Пиявица';
+  String get flashcardsLeech => 'Трудна';
   @override
   String get flashcardsSentence => 'Изречение';
   @override
@@ -5800,11 +5800,12 @@ final class BulgarianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint => 'За тесте. 0 не показва нови карти.';
   @override
-  String get settingsSuspendLeeches => 'Спиране на пиявиците';
+  String get settingsSuspendLeeches => 'Спиране на трудните карти';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Карта, забравена $lapses пъти, се отбелязва като пиявица; тази опция я '
-      'и спира.';
+      'Карта, която сте забравили $lapses пъти, вече не се показва.';
+  @override
+  String get settingsStudyStartOver => 'Започване отначало';
   @override
   String get settingsResetAllReviews => 'Нулиране на всички прегледи';
   @override

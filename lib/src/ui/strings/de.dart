@@ -5791,7 +5791,7 @@ final class GermanStrings extends Strings {
   @override
   String get flashcardsBuried => 'Zurückgestellt';
   @override
-  String get flashcardsLeech => 'Egel';
+  String get flashcardsLeech => 'Schwierig';
   @override
   String get flashcardsSentence => 'Satz';
   @override
@@ -5894,11 +5894,12 @@ final class GermanStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Pro Stapel. 0 zeigt keine neuen Karten.';
   @override
-  String get settingsSuspendLeeches => 'Egel aussetzen';
+  String get settingsSuspendLeeches => 'Schwierige Karten aussetzen';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Eine Karte, die $lapses Mal vergessen wurde, wird als Egel markiert; '
-      'diese Option setzt sie zusätzlich aus.';
+      'Eine Karte, die du $lapses-mal vergessen hast, erscheint nicht mehr.';
+  @override
+  String get settingsStudyStartOver => 'Von vorn beginnen';
   @override
   String get settingsResetAllReviews => 'Alle Lernstände zurücksetzen';
   @override

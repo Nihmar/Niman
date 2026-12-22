@@ -5704,7 +5704,7 @@ final class PortugueseStrings extends Strings {
   @override
   String get flashcardsBuried => 'Adiado';
   @override
-  String get flashcardsLeech => 'Sanguessuga';
+  String get flashcardsLeech => 'Difícil';
   @override
   String get flashcardsSentence => 'Frase';
   @override
@@ -5806,11 +5806,12 @@ final class PortugueseStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Por baralho. 0 não mostra cartas novas.';
   @override
-  String get settingsSuspendLeeches => 'Suspender sanguessugas';
+  String get settingsSuspendLeeches => 'Suspender os cartões difíceis';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Um cartão esquecido $lapses vezes é marcado como sanguessuga; esta '
-      'opção também o suspende.';
+      'Um cartão que esqueceu $lapses vezes deixa de aparecer.';
+  @override
+  String get settingsStudyStartOver => 'Recomeçar';
   @override
   String get settingsResetAllReviews => 'Repor todas as revisões';
   @override

@@ -5696,7 +5696,7 @@ final class SwedishStrings extends Strings {
   @override
   String get flashcardsBuried => 'Uppskjutet';
   @override
-  String get flashcardsLeech => 'Igel';
+  String get flashcardsLeech => 'Svårt';
   @override
   String get flashcardsSentence => 'Mening';
   @override
@@ -5798,11 +5798,12 @@ final class SwedishStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Per kortlek. 0 visar inga nya kort.';
   @override
-  String get settingsSuspendLeeches => 'Pausa iglar';
+  String get settingsSuspendLeeches => 'Pausa svåra kort';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Ett kort som glömts $lapses gånger markeras som igel; det här '
-      'alternativet pausar det också.';
+      'Ett kort som du har glömt $lapses gånger dyker inte upp längre.';
+  @override
+  String get settingsStudyStartOver => 'Börja om';
   @override
   String get settingsResetAllReviews => 'Nollställ all repetition';
   @override

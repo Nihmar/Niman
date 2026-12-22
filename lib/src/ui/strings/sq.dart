@@ -5704,7 +5704,7 @@ final class AlbanianStrings extends Strings {
   @override
   String get flashcardsBuried => 'E shtyrë';
   @override
-  String get flashcardsLeech => 'Shushunjë';
+  String get flashcardsLeech => 'E vështirë';
   @override
   String get flashcardsSentence => 'Fjali';
   @override
@@ -5805,11 +5805,12 @@ final class AlbanianStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Për pako. 0 nuk shfaq karta të reja.';
   @override
-  String get settingsSuspendLeeches => 'Pezullo shushunjat';
+  String get settingsSuspendLeeches => 'Pezullo kartat e vështira';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Një kartë e harruar $lapses herë shënohet si shushunjë; kjo mundësi e '
-      'pezullon gjithashtu.';
+      'Një kartë që e keni harruar $lapses herë nuk shfaqet më.';
+  @override
+  String get settingsStudyStartOver => 'Fillo nga e para';
   @override
   String get settingsResetAllReviews => 'Rivendos të gjitha përsëritjet';
   @override

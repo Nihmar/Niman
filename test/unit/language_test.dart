@@ -593,6 +593,7 @@ void main() {
         'historyIntervalOff': () => AppStrings.historyIntervalOff,
         'editorKindLastOn': () => AppStrings.editorKindLastOn,
         'updateNoneFound': () => AppStrings.updateNoneFound,
+        'settingsStudyStartOver': () => AppStrings.settingsStudyStartOver,
       };
 
       test('no language answers the English text', () {

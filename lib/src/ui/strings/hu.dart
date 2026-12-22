@@ -5680,7 +5680,7 @@ final class HungarianStrings extends Strings {
   @override
   String get flashcardsBuried => 'Elhalasztva';
   @override
-  String get flashcardsLeech => 'Pióca';
+  String get flashcardsLeech => 'Nehéz';
   @override
   String get flashcardsSentence => 'Mondat';
   @override
@@ -5781,11 +5781,12 @@ final class HungarianStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Paklinként. 0 esetén nincs új kártya.';
   @override
-  String get settingsSuspendLeeches => 'Piócák felfüggesztése';
+  String get settingsSuspendLeeches => 'Nehéz kártyák felfüggesztése';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'A $lapses alkalommal elfelejtett kártya piócának lesz jelölve; ez a '
-      'beállítás fel is függeszti.';
+      'A $lapses alkalommal elfelejtett kártya többé nem kerül elő.';
+  @override
+  String get settingsStudyStartOver => 'Újrakezdés';
   @override
   String get settingsResetAllReviews => 'Minden ismétlés visszaállítása';
   @override

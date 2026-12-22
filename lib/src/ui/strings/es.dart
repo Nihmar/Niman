@@ -5745,7 +5745,7 @@ final class SpanishStrings extends Strings {
   @override
   String get flashcardsBuried => 'Aplazada';
   @override
-  String get flashcardsLeech => 'Sanguijuela';
+  String get flashcardsLeech => 'Difícil';
   @override
   String get flashcardsSentence => 'Frase';
   @override
@@ -5847,11 +5847,12 @@ final class SpanishStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Por mazo. 0 no muestra tarjetas nuevas.';
   @override
-  String get settingsSuspendLeeches => 'Suspender sanguijuelas';
+  String get settingsSuspendLeeches => 'Suspender las tarjetas difíciles';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Una tarjeta olvidada $lapses veces se marca como sanguijuela; esta '
-      'opción también la suspende.';
+      'Una tarjeta que has olvidado $lapses veces deja de aparecer.';
+  @override
+  String get settingsStudyStartOver => 'Empezar de nuevo';
   @override
   String get settingsResetAllReviews => 'Reiniciar todos los repasos';
   @override

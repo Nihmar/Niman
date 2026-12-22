@@ -5640,7 +5640,7 @@ final class DanishStrings extends Strings {
   @override
   String get flashcardsBuried => 'Udskudt';
   @override
-  String get flashcardsLeech => 'Igle';
+  String get flashcardsLeech => 'Svært';
   @override
   String get flashcardsSentence => 'Sætning';
   @override
@@ -5739,11 +5739,12 @@ final class DanishStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Pr. kortspil. 0 viser ingen nye kort.';
   @override
-  String get settingsSuspendLeeches => 'Sæt igler på pause';
+  String get settingsSuspendLeeches => 'Sæt svære kort på pause';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Et kort, der er glemt $lapses gange, markeres som igle; denne '
-      'indstilling sætter det også på pause.';
+      'Et kort, du har glemt $lapses gange, dukker ikke længere op.';
+  @override
+  String get settingsStudyStartOver => 'Start forfra';
   @override
   String get settingsResetAllReviews => 'Nulstil alle repetitioner';
   @override

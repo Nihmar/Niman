@@ -5724,7 +5724,7 @@ final class ItalianStrings extends Strings {
   @override
   String get flashcardsBuried => 'Rimandata';
   @override
-  String get flashcardsLeech => 'Sanguisuga';
+  String get flashcardsLeech => 'Difficile';
   @override
   String get flashcardsSentence => 'Frase';
   @override
@@ -5826,11 +5826,12 @@ final class ItalianStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Per mazzo. 0 non mostra carte nuove.';
   @override
-  String get settingsSuspendLeeches => 'Sospendi le sanguisughe';
+  String get settingsSuspendLeeches => 'Sospendi le carte difficili';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Una carta dimenticata $lapses volte è segnata come sanguisuga; questa '
-      'opzione la sospende anche.';
+      'Una carta dimenticata $lapses volte non viene più proposta.';
+  @override
+  String get settingsStudyStartOver => 'Ricomincia';
   @override
   String get settingsResetAllReviews => 'Azzera tutti i ripassi';
   @override

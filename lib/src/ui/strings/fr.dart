@@ -5845,7 +5845,7 @@ final class FrenchStrings extends Strings {
   @override
   String get flashcardsBuried => 'Enterrée';
   @override
-  String get flashcardsLeech => 'Sangsue';
+  String get flashcardsLeech => 'Difficile';
   @override
   String get flashcardsSentence => 'Phrase';
   @override
@@ -5948,11 +5948,12 @@ final class FrenchStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Par paquet. 0 n’affiche aucune nouvelle carte.';
   @override
-  String get settingsSuspendLeeches => 'Suspendre les sangsues';
+  String get settingsSuspendLeeches => 'Suspendre les cartes difficiles';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Une carte oubliée $lapses fois est marquée comme sangsue ; cette option '
-      'la suspend aussi.';
+      'Une carte oubliée $lapses fois ne vous est plus proposée.';
+  @override
+  String get settingsStudyStartOver => 'Recommencer';
   @override
   String get settingsResetAllReviews => 'Réinitialiser toutes les révisions';
   @override

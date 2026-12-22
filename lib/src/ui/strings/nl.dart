@@ -5747,7 +5747,7 @@ final class DutchStrings extends Strings {
   @override
   String get flashcardsBuried => 'Uitgesteld';
   @override
-  String get flashcardsLeech => 'Bloedzuiger';
+  String get flashcardsLeech => 'Moeilijk';
   @override
   String get flashcardsSentence => 'Zin';
   @override
@@ -5850,11 +5850,12 @@ final class DutchStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Per stapel. 0 toont geen nieuwe kaarten.';
   @override
-  String get settingsSuspendLeeches => 'Bloedzuigers opschorten';
+  String get settingsSuspendLeeches => 'Moeilijke kaarten opschorten';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Een kaart die $lapses keer is vergeten, wordt als bloedzuiger '
-      'gemarkeerd; deze optie schort hem ook op.';
+      'Een kaart die je $lapses keer bent vergeten, komt niet meer langs.';
+  @override
+  String get settingsStudyStartOver => 'Opnieuw beginnen';
   @override
   String get settingsResetAllReviews => 'Alle herhalingen resetten';
   @override

@@ -5650,7 +5650,7 @@ final class NorwegianStrings extends Strings {
   @override
   String get flashcardsBuried => 'Utsatt';
   @override
-  String get flashcardsLeech => 'Igle';
+  String get flashcardsLeech => 'Vanskelig';
   @override
   String get flashcardsSentence => 'Setning';
   @override
@@ -5750,11 +5750,12 @@ final class NorwegianStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Per kortstokk. 0 viser ingen nye kort.';
   @override
-  String get settingsSuspendLeeches => 'Sett igler på pause';
+  String get settingsSuspendLeeches => 'Sett vanskelige kort på pause';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Et kort som er glemt $lapses ganger, merkes som igle; dette valget '
-      'setter det også på pause.';
+      'Et kort du har glemt $lapses ganger, dukker ikke opp lenger.';
+  @override
+  String get settingsStudyStartOver => 'Begynn på nytt';
   @override
   String get settingsResetAllReviews => 'Nullstill all repetisjon';
   @override

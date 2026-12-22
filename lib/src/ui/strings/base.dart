@@ -3070,6 +3070,7 @@ abstract base class Strings {
   String get settingsNewCardsPerDayHint;
   String get settingsSuspendLeeches;
   String settingsSuspendLeechesHint(int lapses);
+  String get settingsStudyStartOver;
   String get settingsResetAllReviews;
   String get resetAllReviewsTitle;
   String get resetAllReviewsBody;

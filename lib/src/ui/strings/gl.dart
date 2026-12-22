@@ -5706,7 +5706,7 @@ final class GalicianStrings extends Strings {
   @override
   String get flashcardsBuried => 'Aprazada';
   @override
-  String get flashcardsLeech => 'Sanguixuga';
+  String get flashcardsLeech => 'Difícil';
   @override
   String get flashcardsSentence => 'Frase';
   @override
@@ -5807,11 +5807,12 @@ final class GalicianStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Por mazo. 0 non amosa tarxetas novas.';
   @override
-  String get settingsSuspendLeeches => 'Suspender as sanguixugas';
+  String get settingsSuspendLeeches => 'Suspender as tarxetas difíciles';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Unha tarxeta esquecida $lapses veces márcase como sanguixuga; esta '
-      'opción tamén a suspende.';
+      'Unha tarxeta que esqueciches $lapses veces deixa de aparecer.';
+  @override
+  String get settingsStudyStartOver => 'Comezar de novo';
   @override
   String get settingsResetAllReviews => 'Reiniciar todos os repasos';
   @override

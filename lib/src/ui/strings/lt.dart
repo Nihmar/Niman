@@ -5740,7 +5740,7 @@ final class LithuanianStrings extends Strings {
   @override
   String get flashcardsBuried => 'Atidėta';
   @override
-  String get flashcardsLeech => 'Dėlė';
+  String get flashcardsLeech => 'Sunki';
   @override
   String get flashcardsSentence => 'Sakinys';
   @override
@@ -5837,11 +5837,12 @@ final class LithuanianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint => 'Kaladei. 0 nerodo naujų kortelių.';
   @override
-  String get settingsSuspendLeeches => 'Sustabdyti dėles';
+  String get settingsSuspendLeeches => 'Sustabdyti sunkias korteles';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Kortelė, užmiršta $lapses kartus, pažymima kaip dėlė; ši parinktis ją '
-      'ir sustabdo.';
+      'Kortelė, kurią pamiršote $lapses kartus, daugiau neberodoma.';
+  @override
+  String get settingsStudyStartOver => 'Pradėti iš naujo';
   @override
   String get settingsResetAllReviews => 'Atstatyti visus kartojimus';
   @override

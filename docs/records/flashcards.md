@@ -340,7 +340,8 @@ is the side with the later `held`, a side that never held the card counting
 as the epoch. So a card suspended on one device and graded on the other keeps
 both, and the later of a suspend and a resume wins.
 
-**Leech**: the option **Suspend leeches** (`suspendLeeches` in
+**Leech** (*Difficult* in the app: *leech* said nothing to who does not come
+from another flashcards app): the option **Suspend difficult cards** (`suspendLeeches` in
 `.niman/settings.json`, off by default) suspends a card as it is marked,
 and the Again that did it does not requeue it. A card already marked is not
 suspended again by a later lapse, so a resumed leech stays in study.

@@ -5640,7 +5640,7 @@ final class LatvianStrings extends Strings {
   @override
   String get flashcardsBuried => 'Atlikta';
   @override
-  String get flashcardsLeech => 'Dēle';
+  String get flashcardsLeech => 'Grūta';
   @override
   String get flashcardsSentence => 'Teikums';
   @override
@@ -5738,11 +5738,12 @@ final class LatvianStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Katram komplektam. 0 nerāda jaunas kartītes.';
   @override
-  String get settingsSuspendLeeches => 'Apturēt dēles';
+  String get settingsSuspendLeeches => 'Apturēt grūtās kartītes';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Kartīte, kas aizmirsta $lapses reizes, tiek atzīmēta kā dēle; šī opcija '
-      'to arī aptur.';
+      'Kartīte, ko esat aizmirsis $lapses reizes, vairs netiek rādīta.';
+  @override
+  String get settingsStudyStartOver => 'Sākt no jauna';
   @override
   String get settingsResetAllReviews => 'Atiestatīt visu atkārtošanu';
   @override

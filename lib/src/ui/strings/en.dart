@@ -5601,7 +5601,7 @@ final class EnglishStrings extends Strings {
   @override
   String get flashcardsBuried => 'Buried';
   @override
-  String get flashcardsLeech => 'Leech';
+  String get flashcardsLeech => 'Difficult';
   @override
   String get flashcardsSentence => 'Sentence';
   @override
@@ -5701,11 +5701,12 @@ final class EnglishStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint => 'Per deck. 0 shows no new cards.';
   @override
-  String get settingsSuspendLeeches => 'Suspend leeches';
+  String get settingsSuspendLeeches => 'Suspend difficult cards';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'A card forgotten $lapses times is marked a leech; this also suspends '
-      'it.';
+      'A card you have forgotten $lapses times stops coming up.';
+  @override
+  String get settingsStudyStartOver => 'Start over';
   @override
   String get settingsResetAllReviews => 'Reset all reviews';
   @override

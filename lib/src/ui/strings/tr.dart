@@ -5598,7 +5598,7 @@ final class TurkishStrings extends Strings {
   @override
   String get flashcardsBuried => 'Ertelendi';
   @override
-  String get flashcardsLeech => 'Sülük';
+  String get flashcardsLeech => 'Zor';
   @override
   String get flashcardsSentence => 'Cümle';
   @override
@@ -5698,11 +5698,12 @@ final class TurkishStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Deste başına. 0 yeni kart göstermez.';
   @override
-  String get settingsSuspendLeeches => 'Sülükleri askıya al';
+  String get settingsSuspendLeeches => 'Zor kartları askıya al';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      '$lapses kez unutulan kart sülük olarak işaretlenir; bu seçenek onu '
-      'ayrıca askıya alır.';
+      '$lapses kez unuttuğunuz kart artık karşınıza çıkmaz.';
+  @override
+  String get settingsStudyStartOver => 'Baştan başla';
   @override
   String get settingsResetAllReviews => 'Tüm tekrarları sıfırla';
   @override

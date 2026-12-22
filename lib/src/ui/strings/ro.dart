@@ -5784,7 +5784,7 @@ final class RomanianStrings extends Strings {
   @override
   String get flashcardsBuried => 'Amânat';
   @override
-  String get flashcardsLeech => 'Lipitoare';
+  String get flashcardsLeech => 'Dificil';
   @override
   String get flashcardsSentence => 'Propoziție';
   @override
@@ -5884,11 +5884,12 @@ final class RomanianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint => 'Pe pachet. 0 nu arată cărți noi.';
   @override
-  String get settingsSuspendLeeches => 'Suspendă lipitorile';
+  String get settingsSuspendLeeches => 'Suspendă cardurile dificile';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Un card uitat de $lapses ori este marcat ca lipitoare; această opțiune '
-      'îl și suspendă.';
+      'Un card uitat de $lapses ori nu mai apare.';
+  @override
+  String get settingsStudyStartOver => 'Ia-o de la capăt';
   @override
   String get settingsResetAllReviews => 'Resetează toate repetările';
   @override

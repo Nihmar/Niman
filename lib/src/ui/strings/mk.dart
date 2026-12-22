@@ -5714,7 +5714,7 @@ final class MacedonianStrings extends Strings {
   @override
   String get flashcardsBuried => 'Одложена';
   @override
-  String get flashcardsLeech => 'Пиявица';
+  String get flashcardsLeech => 'Тешка';
   @override
   String get flashcardsSentence => 'Реченица';
   @override
@@ -5812,11 +5812,12 @@ final class MacedonianStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'По шпил. 0 не прикажува нови картички.';
   @override
-  String get settingsSuspendLeeches => 'Суспендирај ги пиявиците';
+  String get settingsSuspendLeeches => 'Суспендирај ги тешките картички';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Картичка заборавена $lapses пати се означува како пиявица; оваа опција '
-      'ја и суспендира.';
+      'Картичка што сте ја заборавиле $lapses пати повеќе не се појавува.';
+  @override
+  String get settingsStudyStartOver => 'Почни одново';
   @override
   String get settingsResetAllReviews => 'Ресетирај ги сите повторувања';
   @override

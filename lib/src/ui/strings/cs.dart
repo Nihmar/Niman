@@ -5677,7 +5677,7 @@ final class CzechStrings extends Strings {
   @override
   String get flashcardsBuried => 'Odložena';
   @override
-  String get flashcardsLeech => 'Pijavice';
+  String get flashcardsLeech => 'Obtížná';
   @override
   String get flashcardsSentence => 'Věta';
   @override
@@ -5775,11 +5775,12 @@ final class CzechStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Na balíček. 0 nezobrazí žádné nové karty.';
   @override
-  String get settingsSuspendLeeches => 'Pozastavovat pijavice';
+  String get settingsSuspendLeeches => 'Pozastavovat obtížné kartičky';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Karta, kterou jste $lapses krát zapomněli, se označí jako pijavice; '
-      'tato volba ji také pozastaví.';
+      'Kartička, kterou jste $lapses× zapomněli, se přestane objevovat.';
+  @override
+  String get settingsStudyStartOver => 'Začít znovu';
   @override
   String get settingsResetAllReviews => 'Vynulovat všechna opakování';
   @override

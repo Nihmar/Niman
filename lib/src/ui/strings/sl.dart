@@ -5699,7 +5699,7 @@ final class SlovenianStrings extends Strings {
   @override
   String get flashcardsBuried => 'Odložena';
   @override
-  String get flashcardsLeech => 'Pijavka';
+  String get flashcardsLeech => 'Težka';
   @override
   String get flashcardsSentence => 'Poved';
   @override
@@ -5796,11 +5796,12 @@ final class SlovenianStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Na kupček. 0 ne prikaže novih kartic.';
   @override
-  String get settingsSuspendLeeches => 'Začasno ustavi pijavke';
+  String get settingsSuspendLeeches => 'Začasno ustavi težke kartice';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Kartica, pozabljena $lapses-krat, je označena kot pijavka; ta možnost '
-      'jo tudi začasno ustavi.';
+      'Kartica, ki ste jo pozabili $lapses-krat, se ne prikazuje več.';
+  @override
+  String get settingsStudyStartOver => 'Začni znova';
   @override
   String get settingsResetAllReviews => 'Ponastavi vsa ponavljanja';
   @override

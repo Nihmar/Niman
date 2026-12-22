@@ -5791,7 +5791,7 @@ final class PolishStrings extends Strings {
   @override
   String get flashcardsBuried => 'Odłożona';
   @override
-  String get flashcardsLeech => 'Pijawka';
+  String get flashcardsLeech => 'Trudna';
   @override
   String get flashcardsSentence => 'Zdanie';
   @override
@@ -5889,11 +5889,12 @@ final class PolishStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Na talię. 0 nie pokazuje nowych fiszek.';
   @override
-  String get settingsSuspendLeeches => 'Zawieszaj pijawki';
+  String get settingsSuspendLeeches => 'Zawieszaj trudne fiszki';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Fiszka zapomniana $lapses razy jest oznaczana jako pijawka; ta opcja '
-      'dodatkowo ją zawiesza.';
+      'Fiszka zapomniana $lapses razy przestaje się pojawiać.';
+  @override
+  String get settingsStudyStartOver => 'Zacznij od nowa';
   @override
   String get settingsResetAllReviews => 'Zresetuj całą naukę';
   @override

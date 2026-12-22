@@ -5702,7 +5702,7 @@ final class FinnishStrings extends Strings {
   @override
   String get flashcardsBuried => 'Siirretty';
   @override
-  String get flashcardsLeech => 'Ongelmakortti';
+  String get flashcardsLeech => 'Vaikea';
   @override
   String get flashcardsSentence => 'Lause';
   @override
@@ -5806,11 +5806,12 @@ final class FinnishStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Pakkaa kohden. 0 ei näytä uusia kortteja.';
   @override
-  String get settingsSuspendLeeches => 'Keskeytä ongelmakortit';
+  String get settingsSuspendLeeches => 'Keskeytä vaikeat kortit';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Kortti, joka on unohdettu $lapses kertaa, merkitään ongelmakortiksi; '
-      'tämä valinta myös keskeyttää sen.';
+      'Korttia, jonka olet unohtanut $lapses kertaa, ei enää näytetä.';
+  @override
+  String get settingsStudyStartOver => 'Aloita alusta';
   @override
   String get settingsResetAllReviews => 'Nollaa kaikki kertaukset';
   @override

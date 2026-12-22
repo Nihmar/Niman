@@ -5598,7 +5598,7 @@ final class HindiStrings extends Strings {
   @override
   String get flashcardsBuried => 'टाली गई';
   @override
-  String get flashcardsLeech => 'अड़ियल कार्ड';
+  String get flashcardsLeech => 'कठिन';
   @override
   String get flashcardsSentence => 'वाक्य';
   @override
@@ -5698,11 +5698,12 @@ final class HindiStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'प्रति डेक। 0 कोई नया कार्ड नहीं दिखाता।';
   @override
-  String get settingsSuspendLeeches => 'अड़ियल कार्ड स्थगित करें';
+  String get settingsSuspendLeeches => 'कठिन कार्ड स्थगित करें';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      '$lapses बार भूला गया कार्ड अड़ियल के रूप में चिह्नित होता है; यह विकल्प '
-      'उसे स्थगित भी करता है।';
+      'जो कार्ड आप $lapses बार भूल चुके हैं, वह फिर नहीं आता।';
+  @override
+  String get settingsStudyStartOver => 'फिर से शुरू करें';
   @override
   String get settingsResetAllReviews => 'सभी दोहराव रीसेट करें';
   @override

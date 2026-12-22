@@ -5682,7 +5682,7 @@ final class IcelandicStrings extends Strings {
   @override
   String get flashcardsBuried => 'Frestað';
   @override
-  String get flashcardsLeech => 'Blóðsuga';
+  String get flashcardsLeech => 'Erfitt';
   @override
   String get flashcardsSentence => 'Setning';
   @override
@@ -5782,11 +5782,12 @@ final class IcelandicStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint => 'Á stokk. 0 sýnir engin ný spjöld.';
   @override
-  String get settingsSuspendLeeches => 'Setja blóðsugur í bið';
+  String get settingsSuspendLeeches => 'Setja erfið spjöld í bið';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Spil sem gleymist hefur $lapses sinnum er merkt sem blóðsuga; þessi '
-      'valkostur setur það einnig í bið.';
+      'Spjald sem þú hefur gleymt $lapses sinnum hættir að birtast.';
+  @override
+  String get settingsStudyStartOver => 'Byrja upp á nýtt';
   @override
   String get settingsResetAllReviews => 'Endurstilla alla upprifjun';
   @override

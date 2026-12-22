@@ -5760,7 +5760,7 @@ final class CatalanStrings extends Strings {
   @override
   String get flashcardsBuried => 'Ajornada';
   @override
-  String get flashcardsLeech => 'Sangonera';
+  String get flashcardsLeech => 'Difícil';
   @override
   String get flashcardsSentence => 'Frase';
   @override
@@ -5861,11 +5861,12 @@ final class CatalanStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Per baralla. 0 no mostra cap targeta nova.';
   @override
-  String get settingsSuspendLeeches => 'Suspèn les sangoneres';
+  String get settingsSuspendLeeches => 'Suspèn les targetes difícils';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Una targeta oblidada $lapses vegades es marca com a sangonera; aquesta '
-      'opció també la suspèn.';
+      'Una targeta que has oblidat $lapses vegades deixa de sortir.';
+  @override
+  String get settingsStudyStartOver => 'Torna a començar';
   @override
   String get settingsResetAllReviews => 'Reinicia totes les revisions';
   @override
