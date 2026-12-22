@@ -325,8 +325,8 @@ LibraryConfig libraryConfigFromJsonMap(Map<String, Object?> json) {
     sourceFont: normalizeSourceFont(json['sourceFont']),
     treeWidth: normalizeTreeWidth(json['treeWidth']),
     dockWidth: normalizeDockWidth(json['dockWidth']),
-    // The legacy single-dictionary key migrates to the list.
     spellCheck: _boolOr(json['spellCheck'], true),
+    // The legacy single-dictionary key migrates to the list.
     spellDictionaries: _spellDictionariesFrom(
       json['spellDictionaries'] ?? json['spellDictionary'],
     ),

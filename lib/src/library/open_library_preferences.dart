@@ -174,7 +174,6 @@ final class OpenLibraryPreferences implements LibraryPreferences {
     await _settings.edit((c) => c.copyWith(lintRulesOff: ids));
   }
 
-  /// The spell-check dictionary names, in selection order.
   @override
   Future<bool> get spellCheckEnabled async =>
       (await _settings.config).spellCheck;
@@ -185,6 +184,7 @@ final class OpenLibraryPreferences implements LibraryPreferences {
     await _settings.edit((c) => c.copyWith(spellCheck: enabled));
   }
 
+  /// The spell-check dictionary names, in selection order.
   @override
   Future<List<String>> get spellDictionaries async =>
       (await _settings.config).spellDictionaries;
