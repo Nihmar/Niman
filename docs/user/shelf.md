@@ -85,7 +85,9 @@ in any order, and capitals and accents do not matter.
   in their order.
 
 **Sort by** last read (the books you opened, the latest first, then the rest by
-title), title, author, rating or date added. The date added is the file's date of
+title), title, author, rating, year or date added. **Year** starts from the
+latest, and a book that does not say one, as no PDF does here, comes after the
+others. The date added is the file's date of
 creation; on Linux and Android, which do not report one, it is its last change
 (see [platforms](platforms.md#date-created)).
 
@@ -111,6 +113,8 @@ key on the book that has the focus. It has:
   ([Export folder](platforms.md#where-an-exports-dialog-opens)). A very large
   book asks for a folder instead
   ([platforms](platforms.md#saving-a-copy-of-a-book)).
+- **Edit details…**, on an EPUB: its title, its authors, its series and the
+  rest, [written into the book](#editing-a-books-details).
 - **Set cover…**, on an EPUB: a picture
   [written into the book](#setting-a-books-cover).
 - **Select**, to do the same to several books.
@@ -150,6 +154,8 @@ landscape, and on a page of its own on a phone and on a tablet held upright:
   again from the start** forgets the place you were at, on this device and on
   the ones the library syncs with, and opens the book at its beginning; a book
   already open goes back to its start. The day you finished it stays.
+- What the book says of itself: its authors, its series, the year, the
+  publisher and the language. A PDF says only its title and its authors.
 - Whether you have read it: *Read on* a day, *Reading* with how far you are, or
   *Unread*. **Mark as read** gives it today's date, for a book you read
   elsewhere or a PDF nobody reads to the end; **Mark as unread** takes the date
@@ -159,15 +165,62 @@ landscape, and on a page of its own on a phone and on a tablet held upright:
   when you leave. It is plain Markdown at the top of the book's
   [companion note](organization.md#annotating-a-pdf-a-book-or-a-comic), which
   **Open note** opens: change it in either place.
+- The **description** in the book, for an EPUB and a CBZ comic that have one,
+  under your review and apart from it. A long one shows its first lines, and
+  **Show more** the rest.
 - The book's **highlights and annotations**. A tap opens the book there.
 - The author's name shows the author's other books.
-- **Set cover…**, for an EPUB, gives the book [another cover](#setting-a-books-cover).
-  On a narrow page it is in the **⋮** menu.
+- **Edit details…**, for an EPUB, changes [what it says of
+  itself](#editing-a-books-details), and **Set cover…** gives it [another
+  cover](#setting-a-books-cover). On a narrow page they are in the **⋮** menu.
 
 Stars, the date and the review are in the companion note and nowhere else, so
 they sync with it and the [search](search.md) finds them. With **Annotations**
 off in [Features](features.md) the page shows none of them, and the notes stay
 as they are.
+
+### Editing a book's details
+
+**Edit details…**, in an EPUB's menu and on its page, changes what the book says
+of itself. It is written into the file, so it goes wherever the file goes: other
+readers, other devices, a sync. PDFs and comics have no such command.
+
+- **Title**, which a book cannot be without.
+- **Authors**, one field each. The **⋮** beside a name moves it up or down,
+  removes it, and has **Sorted as**: how the name is filed, `Svevo, Italo`, for
+  one the app would file otherwise. Translators, illustrators and the others who
+  worked on the book are not listed here, and stay in it as they are.
+- **Series** and its **number**, which can be `2.5`.
+- **Year**. A book that had a whole date keeps it unless you change the year;
+  then it has the year alone.
+- **Publisher**.
+- **Language**, as a code (`en`, `pt-BR`). A language's own name is taken too,
+  and found as you type it.
+- **Description**, as plain text. One with formatting is shown without it, and
+  keeps it unless you change the text.
+- **Subjects**: type one and press **Enter**; the **×** of one takes it out.
+
+The authors, the series and the publishers your library already has are offered
+as you type, so that a saga is spelled one way. Only what you pick is taken:
+**Enter** keeps what you typed.
+
+**Save** is there once something changed and nothing is wrong. Leaving with
+changes asks first.
+
+- **Only what you changed is written.** The rest of the book stays as it was,
+  byte by byte, and so do its file name, the place you were reading at, the
+  highlights, your stars and your review. Its ISBN is shown, not changed.
+- **A book open in the reader** is read again and stays where it was.
+- **The book as it was goes to the trash**, as with [a new
+  cover](#setting-a-books-cover), and in a library that syncs the whole file is
+  sent again.
+- **The same books are left alone**, and the form says why: one protected by
+  DRM, signed, damaged or read-only, and one whose [text you are
+  editing](organization.md#editing-a-books-text) or that has a draft. What you
+  typed stays in the form.
+- **Opened from outside a library** ([how that
+  works](organization.md#a-book-opened-from-outside-a-library)), a book is known by its identifier and its title: a
+  copy with another title is another book there, and starts from its beginning.
 
 ### Setting a book's cover
 

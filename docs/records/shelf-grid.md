@@ -46,7 +46,7 @@ The Reading row is the books of that state, the latest first.
 
 ## The orders
 
-Title, author and date added are the index's. **Last read** and **rating** have
+Title, author, year and date added are the index's. **Last read** and **rating** have
 some books to put first, and the facts know their order: those come first, by
 id, and the rest follow by title. A page's cursor says how many of the first
 were given, or where in the rest it is.
