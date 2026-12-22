@@ -105,8 +105,8 @@ final class BelarusianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Клавіятура пры адкрыцці';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Паказвае клавіятуру пры адкрыцці заўвагі (адключана = пры першым '
-      'дотыку)';
+      'Паказвае клавіятуру адразу пры адкрыцці нататкі. Калі выключана — пры '
+      'першым дотыку.';
   @override
   String get editorKindSource => 'Markdown-крэйс';
   @override
@@ -2082,8 +2082,8 @@ final class BelarusianStrings extends Strings {
   String get reminderShowTokensTitle => 'Мэткі ў паведамленнях напамінаў';
   @override
   String get reminderShowTokensSubtitle =>
-      'Застаўце +праект, @кантэкст і #метку ў тэксце паведамлення. '
-      'Калі адключана, паказваецца толькі заданне, якое вы напісалі.';
+      'Пакідае +праект, @кантэкст і #метку ў паведамленні. Калі выключана — '
+      'толькі тэкст задання.';
   @override
   String get todoReminderFixAction => 'Адкрыць налады';
   @override

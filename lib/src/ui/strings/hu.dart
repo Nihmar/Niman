@@ -102,8 +102,8 @@ final class HungarianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Billentyűzet megnyitáskor';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Billentyűzet megjelenítése a jegyzet megnyitásakor (kikapcsolva = '
-      'első érintésre)';
+      'Megjeleníti a billentyűzetet, amint megnyílik egy jegyzet. Kikapcsolva '
+      'csak az első érintésre.';
   @override
   String get editorKindSource => 'Markdown forrás';
   @override
@@ -2027,8 +2027,8 @@ final class HungarianStrings extends Strings {
   String get reminderShowTokensTitle => 'Címkék az emlékeztető értesítésekben';
   @override
   String get reminderShowTokensSubtitle =>
-      'Hagyja a +projekt, @kontextus és #címke szöveget az értesítésben. '
-      'Kikapcsolva csak a megírt feladatot jeleníti.';
+      'Megtartja a +projekt, @kontextus és #címke jelöléseket az '
+      'értesítésben. Kikapcsolva csak a teendő szövegét.';
   @override
   String get todoReminderFixAction => 'Beállítások megnyitása';
   @override

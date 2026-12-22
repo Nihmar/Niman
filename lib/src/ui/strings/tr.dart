@@ -102,7 +102,7 @@ final class TurkishStrings extends Strings {
   String get keyboardOnOpenTitle => 'Açılışta klavye';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Not açılır açılmaz klavyeyi gösterir (kapalı = ilk dokunuşta)';
+      'Not açılır açılmaz klavyeyi gösterir. Kapalıyken ilk dokunuşta.';
   @override
   String get editorKindSource => 'Markdown kaynağı';
   @override
@@ -1993,8 +1993,8 @@ final class TurkishStrings extends Strings {
   String get reminderShowTokensTitle => 'Hatırlatıcı bildirimlerinde etiketler';
   @override
   String get reminderShowTokensSubtitle =>
-      '+proje, @bağlam ve #etiketi bildirim metninde tutar. Kapalıyken '
-      'yalnızca atadığınız görevi gösterir.';
+      'Bildirimde +proje, @bağlam ve #etiket kalır. Kapalıyken yalnızca '
+      'görevin metni.';
   @override
   String get todoReminderFixAction => 'Ayarları aç';
   @override

@@ -106,8 +106,8 @@ final class GalicianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Teclado ao abrir';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Mostra o teclado ao abrirse unha nota (desactivado = co primeiro '
-      'toque)';
+      'Mostra o teclado en canto se abre unha nota. Se está desactivado, co '
+      'primeiro toque.';
   @override
   String get editorKindSource => 'Fonte Markdown';
   @override
@@ -2048,8 +2048,8 @@ final class GalicianStrings extends Strings {
       'Etiquetas nas notificacións de lembranza';
   @override
   String get reminderShowTokensSubtitle =>
-      'Mantén +proxecto, @contexto e #etiqueta no texto da '
-      'notificación. Desactivado só mostra a tarefa que escribiches.';
+      'Mantén +proxecto, @contexto e #etiqueta na notificación. Se está '
+      'desactivado, só o texto da tarefa.';
   @override
   String get todoReminderFixAction => 'Abrir a configuración';
   @override

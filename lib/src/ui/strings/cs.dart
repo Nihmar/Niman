@@ -107,8 +107,8 @@ final class CzechStrings extends Strings {
   String get keyboardOnOpenTitle => 'Klávesnice při otevření';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Zobrazí klávesnici po otevření poznámky (vypnuto = při prvním '
-      'dotyku)';
+      'Zobrazí klávesnici hned po otevření poznámky. Když je vypnuto, až při '
+      'prvním dotyku.';
   @override
   String get editorKindSource => 'Zdrojový Markdown';
   @override
@@ -2051,8 +2051,8 @@ final class CzechStrings extends Strings {
   String get reminderShowTokensTitle => 'Štítky v oznámeních o připomínkách';
   @override
   String get reminderShowTokensSubtitle =>
-      'Ponechte +projekt, @kontext a #štítek v textu oznámení. Vypnuté '
-      'zobrazí pouze úkol, který jste napsali.';
+      'Ponechá v oznámení +projekt, @kontext a #štítek. Když je vypnuto, jen '
+      'text úkolu.';
   @override
   String get todoReminderFixAction => 'Otevřít nastavení';
   @override

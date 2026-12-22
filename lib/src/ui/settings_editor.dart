@@ -354,8 +354,8 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
                 unawaited(_toggleEditorEnabled(kind, enabled)),
           ),
           // Switches keep their subtitle: a switch has no dialog to move
-          // the explanation into, and "off = on first tap" is exactly
-          // what someone reads the row for.
+          // the explanation into, and what off does is exactly what someone
+          // reads the row for.
           HighlightRow(
             key: SettingsKeys.lineNumbers,
             child: SettingsSwitchRow(

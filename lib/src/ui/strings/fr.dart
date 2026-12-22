@@ -107,7 +107,8 @@ final class FrenchStrings extends Strings {
   String get keyboardOnOpenTitle => 'Clavier à l’ouverture';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Affiche le clavier dès qu’une note s’ouvre (off = au premier tap)';
+      'Affiche le clavier dès qu’une note s’ouvre. Si c’est désactivé, au '
+      'premier appui.';
   @override
   String get editorKindSource => 'Source Markdown';
   @override
@@ -2096,8 +2097,8 @@ final class FrenchStrings extends Strings {
       'Étiquettes dans les notifications de rappel';
   @override
   String get reminderShowTokensSubtitle =>
-      'Conserve +projet, @contexte et #tag dans le texte de la '
-      'notification. Off n’affiche que la tâche que vous avez saisie.';
+      'Conserve +projet, @contexte et #tag dans la notification. Si c’est '
+      'désactivé, seulement le texte de la tâche.';
   @override
   String get todoReminderFixAction => 'Ouvrir les paramètres';
   @override

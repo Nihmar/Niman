@@ -107,8 +107,8 @@ final class CroatianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Tipkovnica pri otvaranju';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Prikaži tipkovnicu pri otvaranju napomene (isključeno = na prvi '
-      'dodir)';
+      'Prikazuje tipkovnicu čim se bilješka otvori. Ako je isključeno, na '
+      'prvi dodir.';
   @override
   String get editorKindSource => 'Markdown izvor';
   @override
@@ -2091,8 +2091,8 @@ final class CroatianStrings extends Strings {
   String get reminderShowTokensTitle => 'Oznake u obavještenjima podsjetnika';
   @override
   String get reminderShowTokensSubtitle =>
-      'Ostavi +projekt, @kontekst i #oznaku u tekstu obavještenja. '
-      'Isključeno prikazuje samo napisani zadatak.';
+      'Zadržava +projekt, @kontekst i #oznaku u obavijesti. Ako je '
+      'isključeno, samo tekst zadatka.';
   @override
   String get todoReminderFixAction => 'Otvori postavke';
   @override

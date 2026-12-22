@@ -96,7 +96,7 @@ final class ChineseStrings extends Strings {
   @override
   String get keyboardOnOpenTitle => '打开时弹出键盘';
   @override
-  String get keyboardOnOpenSubtitle => '打开笔记时立即弹出键盘（关闭 = 首次输入时弹出）';
+  String get keyboardOnOpenSubtitle => '打开笔记时立即显示键盘。关闭后，首次点按时才显示。';
   @override
   String get editorKindSource => 'Markdown 源码';
   @override
@@ -1833,8 +1833,7 @@ final class ChineseStrings extends Strings {
   @override
   String get reminderShowTokensTitle => '提醒通知中显示标签';
   @override
-  String get reminderShowTokensSubtitle =>
-      '在通知文字中保留 +项目、@上下文 和 #标签。关闭则只显示你输入的任务。';
+  String get reminderShowTokensSubtitle => '在通知中保留 +项目、@上下文 和 #标签。关闭后，只显示任务文字。';
   @override
   String get todoReminderFixAction => '打开设置';
   @override

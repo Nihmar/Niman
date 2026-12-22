@@ -99,7 +99,7 @@ final class HindiStrings extends Strings {
   String get keyboardOnOpenTitle => 'खोलने पर कीबोर्ड';
   @override
   String get keyboardOnOpenSubtitle =>
-      'नोट खोलते ही कीबोर्ड दिखाएँ (बंद = पहली टैप पर)';
+      'नोट खुलते ही कीबोर्ड दिखाता है। बंद होने पर पहले टैप पर।';
   @override
   String get editorKindSource => 'Markdown स्रोत';
   @override
@@ -2001,8 +2001,8 @@ final class HindiStrings extends Strings {
   String get reminderShowTokensTitle => 'रिमाइंडर नोटिफ़िकेशन में टैग';
   @override
   String get reminderShowTokensSubtitle =>
-      '+प्रोजेक्ट, @संदर्भ और #tag को नोटिफ़िकेशन-पाठ में रखें। बंद करने '
-      'पर सिर्फ़ वही कार्य दिखता है जो आपने टाइप किया।';
+      'सूचना में +प्रोजेक्ट, @संदर्भ और #टैग रखता है। बंद होने पर केवल कार्य '
+      'का टेक्स्ट।';
   @override
   String get todoReminderFixAction => 'सेटिंग खोलें';
   @override

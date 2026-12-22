@@ -102,8 +102,8 @@ final class BasqueStrings extends Strings {
   String get keyboardOnOpenTitle => 'Teklategia irekitzean';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Erakutsi teklatua oharra irekitzen denekoan (desaktibatuta = '
-      'lehen ukitzean)';
+      'Teklatua erakusten du oharra ireki bezain laster. Itzalita badago, '
+      'lehen ukituan.';
   @override
   String get editorKindSource => 'Markdown-iturria';
   @override
@@ -2051,8 +2051,8 @@ final class BasqueStrings extends Strings {
   String get reminderShowTokensTitle => 'Etiketak gogorapen abisuetan';
   @override
   String get reminderShowTokensSubtitle =>
-      'Mantendu +proiektua, @testuingurua eta #etiketa abisuaren testuan. '
-      'Desaktibatuta zure idatzitako zeregin bakarrik erakusten da.';
+      '+proiektua, @testuingurua eta #etiketa jakinarazpenean uzten ditu. '
+      'Itzalita badago, zereginaren testua bakarrik.';
   @override
   String get todoReminderFixAction => 'Ireki ezarpenak';
   @override

@@ -107,8 +107,8 @@ final class SerbianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Тастатура при отварању';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Приказује тастатуру чим се белешка отвори (искључено = по првом '
-      'додиром)';
+      'Приказује тастатуру чим се белешка отвори. Ако је искључено, на први '
+      'додир.';
   @override
   String get editorKindSource => 'Markdown извор';
   @override
@@ -2082,8 +2082,8 @@ final class SerbianStrings extends Strings {
   String get reminderShowTokensTitle => 'Означења у обавештењима подсећања';
   @override
   String get reminderShowTokensSubtitle =>
-      'Чува +пројекат, @контекст и #ознаку у тексту обавештења. '
-      'Искључено приказује само задатак који сте навели.';
+      'Задржава +пројекат, @контекст и #ознаку у обавештењу. Ако је '
+      'искључено, само текст задатка.';
   @override
   String get todoReminderFixAction => 'Отвори подешавања';
   @override

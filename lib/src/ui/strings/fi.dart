@@ -105,8 +105,8 @@ final class FinnishStrings extends Strings {
   String get keyboardOnOpenTitle => 'Näppäimistö avattaessa';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Näytä näppäimistö, kun muistiinpano avataan (pois päältä = '
-      'ensi kosketuksesta)';
+      'Näyttää näppäimistön heti, kun muistiinpano avataan. Kun tämä on pois, '
+      'vasta ensimmäisellä kosketuksella.';
   @override
   String get editorKindSource => 'Markdown-lähdekoodi';
   @override
@@ -2048,8 +2048,8 @@ final class FinnishStrings extends Strings {
   String get reminderShowTokensTitle => 'Tunnisteet muistutusilmoituksissa';
   @override
   String get reminderShowTokensSubtitle =>
-      'Jätä +projekti, @konteksti ja #tunniste ilmoituksen tekstiin. '
-      'Poiskytkettynä näytetään vain kirjoittamasi tehtävä.';
+      'Säilyttää +projektin, @kontekstin ja #tunnisteen ilmoituksessa. Kun '
+      'tämä on pois, vain tehtävän tekstin.';
   @override
   String get todoReminderFixAction => 'Avaa asetukset';
   @override

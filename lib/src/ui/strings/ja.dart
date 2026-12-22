@@ -96,7 +96,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get keyboardOnOpenTitle => '開いたときのキーボード';
   @override
-  String get keyboardOnOpenSubtitle => 'ノートを開いた瞬間にキーボードを表示（オフ = 初回入力のとき）';
+  String get keyboardOnOpenSubtitle =>
+      'ノートを開くとすぐにキーボードを表示します。オフのときは最初のタップで表示します。';
   @override
   String get editorKindSource => 'Markdown ソース';
   @override
@@ -1861,8 +1862,7 @@ final class JapaneseStrings extends Strings {
   String get reminderShowTokensTitle => 'リマインダー通知にタグを含める';
   @override
   String get reminderShowTokensSubtitle =>
-      '+プロジェクト、@コンテキスト、#tag を通知テキストに残します。'
-      'オフだと入力したタスクのみ表示されます。';
+      '通知に +プロジェクト、@コンテキスト、#タグ を残します。オフのときはタスクの本文だけです。';
   @override
   String get todoReminderFixAction => '設定を開く';
   @override

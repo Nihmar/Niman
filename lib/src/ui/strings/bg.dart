@@ -106,8 +106,8 @@ final class BulgarianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Клавиатура при отваряне';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Показва клавиатурата при отваряне на бележка (изключено = при '
-      'първо докосване)';
+      'Показва клавиатурата веднага щом се отвори бележка. Ако е изключено — '
+      'при първото докосване.';
   @override
   String get editorKindSource => 'Изходен код на Markdown';
   @override
@@ -2051,8 +2051,8 @@ final class BulgarianStrings extends Strings {
       'напомняне';
   @override
   String get reminderShowTokensSubtitle =>
-      'Оставете +проект, @контекст и #етикета в текста на известията. '
-      'Изключено показва само задачата, която написахте.';
+      'Запазва +проект, @контекст и #етикет в известието. Ако е изключено — '
+      'само текста на задачата.';
   @override
   String get todoReminderFixAction => 'Отвори настройките';
   @override

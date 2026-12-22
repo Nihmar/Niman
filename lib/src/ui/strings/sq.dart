@@ -103,7 +103,8 @@ final class AlbanianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Tastatura te hapja';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Tregon tastaturën sapo hapet shënima (jo aktiv = me prekje e parë)';
+      'Shfaq tastierën sapo hapet një shënim. Kur është çaktivizuar, me '
+      'prekjen e parë.';
   @override
   String get editorKindSource => 'Burimi Markdown';
   @override
@@ -2039,8 +2040,8 @@ final class AlbanianStrings extends Strings {
   String get reminderShowTokensTitle => 'Etiketa në njoftimet e kujtesave';
   @override
   String get reminderShowTokensSubtitle =>
-      'Ruan +projekt, @kontekst dhe #etiketë në tekstin e njoftimit. '
-      'Jo aktiv shfaq vetëm detyrën që e keni vendosur.';
+      'Mban +projekt, @kontekst dhe #etiketë te njoftimi. Kur është '
+      'çaktivizuar, vetëm tekstin e detyrës.';
   @override
   String get todoReminderFixAction => 'Hap vendosjet';
   @override

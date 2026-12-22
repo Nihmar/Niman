@@ -104,8 +104,8 @@ final class IcelandicStrings extends Strings {
   String get keyboardOnOpenTitle => 'Lyklaborð við opnun';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Sýnir lyklaborðið þegar athugasraðan er opnuð (óvirkt = við '
-      'fyrstu snertingu)';
+      'Sýnir lyklaborðið um leið og minnismiði opnast. Ef slökkt er á þessu, '
+      'við fyrstu snertingu.';
   @override
   String get editorKindSource => 'Markdown upprunatexti';
   @override
@@ -2053,8 +2053,8 @@ final class IcelandicStrings extends Strings {
   String get reminderShowTokensTitle => 'Merki í ábendingum minnisbrot';
   @override
   String get reminderShowTokensSubtitle =>
-      'Heldur +verkefni, @aðstæður og #merki í texta ábendingar. Óvirkt '
-      'sýnir aðeins verkefnið sem þú stillti.';
+      'Heldur +verkefni, @samhengi og #merki í tilkynningunni. Ef slökkt er á '
+      'þessu, aðeins texta verkefnisins.';
   @override
   String get todoReminderFixAction => 'Opna stilling';
   @override

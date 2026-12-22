@@ -105,7 +105,8 @@ final class NorwegianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Tastatur ved åpning';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Vis tastaturet så snart et notat åpnes (av = ved første trykk)';
+      'Viser tastaturet så snart et notat åpnes. Når dette er av: ved første '
+      'trykk.';
   @override
   String get editorKindSource => 'Markdown-kilde';
   @override
@@ -2026,8 +2027,8 @@ final class NorwegianStrings extends Strings {
   String get reminderShowTokensTitle => 'Tags i påminnelsevarsler';
   @override
   String get reminderShowTokensSubtitle =>
-      'Behold +prosjekt, @kontekst og #tag i varslsteksten. Av viser bare '
-      'oppgaven du skrev.';
+      'Beholder +prosjekt, @kontekst og #tag i varselet. Når dette er av: '
+      'bare teksten i oppgaven.';
   @override
   String get todoReminderFixAction => 'Åpne innstillinger';
   @override

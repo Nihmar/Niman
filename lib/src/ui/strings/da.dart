@@ -106,7 +106,8 @@ final class DanishStrings extends Strings {
   String get keyboardOnOpenTitle => 'Tastatur ved åbning';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Vis tastaturet, så snart en note åbnes (fra = ved første berøring)';
+      'Viser tastaturet, så snart en note åbnes. Når det er slået fra: ved '
+      'første tryk.';
   @override
   String get editorKindSource => 'Markdown-kilde';
   @override
@@ -2020,8 +2021,8 @@ final class DanishStrings extends Strings {
   String get reminderShowTokensTitle => 'Tags i påmindelsesvarsler';
   @override
   String get reminderShowTokensSubtitle =>
-      'Behold +projekt, @kontekst og #tag i varslsteksten. Fra viser kun '
-      'den opgave, du skrev.';
+      'Beholder +projekt, @kontekst og #tag i notifikationen. Når det er '
+      'slået fra: kun opgavens tekst.';
   @override
   String get todoReminderFixAction => 'Åbn indstillinger';
   @override

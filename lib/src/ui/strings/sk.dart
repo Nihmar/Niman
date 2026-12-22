@@ -107,8 +107,8 @@ final class SlovakStrings extends Strings {
   String get keyboardOnOpenTitle => 'Klávesnica pri otvorení';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Zobraziť klávesnicu pri otvorení poznámky (vypnuté = pri prvom '
-      'dotyku)';
+      'Zobrazí klávesnicu hneď po otvorení poznámky. Keď je vypnuté, až pri '
+      'prvom dotyku.';
   @override
   String get editorKindSource => 'Markdown zdroj';
   @override
@@ -2060,8 +2060,8 @@ final class SlovakStrings extends Strings {
   String get reminderShowTokensTitle => 'Značky v notifikáciách pripomienok';
   @override
   String get reminderShowTokensSubtitle =>
-      'Nechajte +projekt, @kontext a #značku v texte notifikácie. Vypnuté '
-      'zobrazí len úlohu, ktorú ste napísali.';
+      'Ponechá v oznámení +projekt, @kontext a #značku. Keď je vypnuté, len '
+      'text úlohy.';
   @override
   String get todoReminderFixAction => 'Otvoriť nastavenia';
   @override

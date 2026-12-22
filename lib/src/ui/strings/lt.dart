@@ -107,8 +107,8 @@ final class LithuanianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Klaviatūra atidarant';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Rodys klaviatūrą atidarant pastabą (išjungta = pirmojo prisilietimo '
-      'metu)';
+      'Parodo klaviatūrą vos atidarius užrašą. Kai išjungta – pirmą kartą '
+      'palietus.';
   @override
   String get editorKindSource => 'Markdown šaltinis';
   @override
@@ -2063,8 +2063,8 @@ final class LithuanianStrings extends Strings {
   String get reminderShowTokensTitle => 'Žymos primINIMO prANEŠIMUOSE';
   @override
   String get reminderShowTokensSubtitle =>
-      'Palikite +projektą, @konteksą ir #žymą prANEŠIMO tekste. Išjungus '
-      'rodoma tik užduotis, kurią parašėte.';
+      'Palieka pranešime +projektą, @kontekstą ir #žymą. Kai išjungta – tik '
+      'užduoties tekstą.';
   @override
   String get todoReminderFixAction => 'Atidaryti nustatymus';
   @override

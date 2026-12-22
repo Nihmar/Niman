@@ -106,7 +106,8 @@ final class DutchStrings extends Strings {
   String get keyboardOnOpenTitle => 'Toetsenbord bij openen';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Toon het toetsenbord zodra een notitie opent (uit = bij de eerste tik)';
+      'Toont het toetsenbord zodra een notitie opent. Als dit uit staat, bij '
+      'de eerste tik.';
   @override
   String get editorKindSource => 'Markdown-brontekst';
   @override
@@ -2067,8 +2068,8 @@ final class DutchStrings extends Strings {
   String get reminderShowTokensTitle => 'Tags in herinneringsmeldingen';
   @override
   String get reminderShowTokensSubtitle =>
-      'Houd +project, @context en #tag in de meldingstekst. Uit toont '
-      'alleen de taak die je typte.';
+      'Houdt +project, @context en #tag in de melding. Als dit uit staat, '
+      'alleen de tekst van de taak.';
   @override
   String get todoReminderFixAction => 'Instellingen openen';
   @override

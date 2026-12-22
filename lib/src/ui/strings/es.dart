@@ -106,8 +106,8 @@ final class SpanishStrings extends Strings {
   String get keyboardOnOpenTitle => 'Teclado al abrir';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Muestra el teclado en cuanto se abre una nota (off = al primer '
-      'toque)';
+      'Muestra el teclado en cuanto se abre una nota. Si está desactivado, al '
+      'primer toque.';
   @override
   String get editorKindSource => 'Fuente Markdown';
   @override
@@ -2061,8 +2061,8 @@ final class SpanishStrings extends Strings {
       'Etiquetas en las notificaciones de recordatorio';
   @override
   String get reminderShowTokensSubtitle =>
-      'Mantiene +proyecto, @contexto y #tag en el texto de la '
-      'notificación. Off solo muestra la tarea que escribiste.';
+      'Mantiene +proyecto, @contexto y #etiqueta en la notificación. Si está '
+      'desactivado, solo el texto de la tarea.';
   @override
   String get todoReminderFixAction => 'Abrir ajustes';
   @override

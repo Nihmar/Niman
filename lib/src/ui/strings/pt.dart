@@ -106,7 +106,8 @@ final class PortugueseStrings extends Strings {
   String get keyboardOnOpenTitle => 'Teclado ao abrir';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Mostra o teclado assim que uma nota abre (off = no primeiro toque)';
+      'Mostra o teclado assim que uma nota abre. Se estiver desativado, ao '
+      'primeiro toque.';
   @override
   String get editorKindSource => 'Fonte Markdown';
   @override
@@ -2046,8 +2047,8 @@ final class PortugueseStrings extends Strings {
   String get reminderShowTokensTitle => 'Tags nas notificações de lembrete';
   @override
   String get reminderShowTokensSubtitle =>
-      'Mantém +projeto, @contexto e #tag no texto da notificação. Off '
-      'mostra só a tarefa que você digitou.';
+      'Mantém +projeto, @contexto e #tag na notificação. Se estiver '
+      'desativado, só o texto da tarefa.';
   @override
   String get todoReminderFixAction => 'Abrir configurações';
   @override

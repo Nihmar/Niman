@@ -103,8 +103,8 @@ final class EstonianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Klaviatuur avamisel';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Kuvab klaviatuuri märgise avamisel (välja lülitatud = esimesel '
-      'puudutusel)';
+      'Näitab klaviatuuri kohe, kui märge avaneb. Kui see on väljas, siis '
+      'esimesel puudutusel.';
   @override
   String get editorKindSource => 'Markdowni allikas';
   @override
@@ -2019,8 +2019,8 @@ final class EstonianStrings extends Strings {
   String get reminderShowTokensTitle => 'Sildid meeldetuletuse teavitustes';
   @override
   String get reminderShowTokensSubtitle =>
-      'Jätke +projekt, @kontekst ja #sild teavituse teksti. Välja lülitatud '
-      'kuvab ainult ülesande, mille te kirjutasite.';
+      'Jätab teavitusse +projekti, @konteksti ja #sildi. Kui see on väljas, '
+      'siis ainult ülesande teksti.';
   @override
   String get todoReminderFixAction => 'Ava seaded';
   @override

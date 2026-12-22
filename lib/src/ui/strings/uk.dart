@@ -106,8 +106,8 @@ final class UkrainianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Клавіатура при відкритті';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Показує клавіатуру при відкритті нотатки (вимкнено = при першому '
-      'дотику)';
+      'Показує клавіатуру, щойно відкривається нотатка. Якщо вимкнено — після '
+      'першого дотику.';
   @override
   String get editorKindSource => 'Markdown-джерело';
   @override
@@ -2086,8 +2086,8 @@ final class UkrainianStrings extends Strings {
   String get reminderShowTokensTitle => 'Мітки в повідомленнях нагадувань';
   @override
   String get reminderShowTokensSubtitle =>
-      'Залиште +проєкт, @контекст і #мітку в тексті повідомлення. '
-      'Вимкнене показує лише завдання, яке ви написали.';
+      'Залишає +проєкт, @контекст і #мітку в сповіщенні. Якщо вимкнено — лише '
+      'текст завдання.';
   @override
   String get todoReminderFixAction => 'Відкрити налаштування';
   @override

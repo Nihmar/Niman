@@ -106,8 +106,8 @@ final class PolishStrings extends Strings {
   String get keyboardOnOpenTitle => 'Klawiatura po otwarciu';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Pokaż klawiaturę po otwarciu notatki (wyłączone = przy pierwszym '
-      'dotknięciu)';
+      'Pokazuje klawiaturę zaraz po otwarciu notatki. Gdy wyłączone, przy '
+      'pierwszym dotknięciu.';
   @override
   String get editorKindSource => 'Źródło Markdown';
   @override
@@ -2105,8 +2105,8 @@ final class PolishStrings extends Strings {
       'Tagi w powiadomieniach o przypomnieniach';
   @override
   String get reminderShowTokensSubtitle =>
-      'Zostaw +projekt, @kontekst i #tag w tekście powiadomienia. '
-      'Wyłączone pokaże tylko zadanie, które napisałeś.';
+      'Zostawia +projekt, @kontekst i #tag w powiadomieniu. Gdy wyłączone, '
+      'tylko treść zadania.';
   @override
   String get todoReminderFixAction => 'Otwórz ustawienia';
   @override

@@ -106,8 +106,8 @@ final class GermanStrings extends Strings {
   String get keyboardOnOpenTitle => 'Tastatur beim Öffnen';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Zeigt die Tastatur, sobald eine Notiz geöffnet wird (aus = beim '
-      'ersten Tippen)';
+      'Zeigt die Tastatur, sobald eine Notiz geöffnet wird. Wenn aus, erst '
+      'beim ersten Tippen.';
   @override
   String get editorKindSource => 'Markdown-Quelltext';
   @override
@@ -2081,8 +2081,8 @@ final class GermanStrings extends Strings {
       'Tags in Erinnerungs-Benachrichtigungen';
   @override
   String get reminderShowTokensSubtitle =>
-      'Behält +projekt, @kontext und #tag im Benachrichtigungstext. Aus '
-      'zeigt nur die Aufgabe, die du eingegeben hast.';
+      'Behält +projekt, @kontext und #tag in der Benachrichtigung. Wenn aus, '
+      'nur den Text der Aufgabe.';
   @override
   String get todoReminderFixAction => 'Einstellungen öffnen';
   @override

@@ -106,7 +106,8 @@ final class ItalianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Tastiera all’apertura';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Mostra la tastiera appena si apre una nota (off = al primo tocco)';
+      'Mostra la tastiera appena si apre una nota. Se è disattivato, al primo '
+      'tocco.';
   @override
   String get editorKindSource => 'Sorgente Markdown';
   @override
@@ -2065,8 +2066,8 @@ final class ItalianStrings extends Strings {
   String get reminderShowTokensTitle => 'Tag nelle notifiche dei promemoria';
   @override
   String get reminderShowTokensSubtitle =>
-      'Mantiene +progetto, @contesto e #tag nel testo della notifica. Off '
-      'mostra solo l’attività che hai scritto.';
+      'Mantiene +progetto, @contesto e #tag nella notifica. Se è disattivato, '
+      'solo il testo dell’attività.';
   @override
   String get todoReminderFixAction => 'Apri impostazioni';
   @override

@@ -108,8 +108,8 @@ final class RomanianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Tastatura la deschidere';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Afișează tastatura la deschiderea unei note (dezactivat = la prima '
-      'atingere)';
+      'Afișează tastatura imediat ce se deschide o notă. Dacă e dezactivat, '
+      'la prima atingere.';
   @override
   String get editorKindSource => 'Sursă Markdown';
   @override
@@ -2091,8 +2091,8 @@ final class RomanianStrings extends Strings {
   String get reminderShowTokensTitle => 'Etichete în notificările de mementou';
   @override
   String get reminderShowTokensSubtitle =>
-      'Păstrează +proiect, @context și #etichetă în textul notificării. '
-      'Dezactivat arată doar sarcina pe care ai scris-o.';
+      'Păstrează +proiect, @context și #etichetă în notificare. Dacă e '
+      'dezactivat, doar textul sarcinii.';
   @override
   String get todoReminderFixAction => 'Deschide setările';
   @override

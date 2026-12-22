@@ -105,7 +105,7 @@ final class EnglishStrings extends Strings {
   String get keyboardOnOpenTitle => 'Keyboard on open';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Show the keyboard as soon as a note opens (off = on first tap)';
+      'Shows the keyboard as soon as a note opens. Off: at the first tap.';
   @override
   String get editorKindSource => 'Markdown source';
   @override
@@ -2021,8 +2021,8 @@ final class EnglishStrings extends Strings {
   String get reminderShowTokensTitle => 'Tags in reminder notifications';
   @override
   String get reminderShowTokensSubtitle =>
-      'Keep +project, @context and #tag in the notification text. Off '
-      'shows only the task you typed.';
+      'Keeps +project, @context and #tag in the notification. Off: only the '
+      'text of the task.';
   @override
   String get todoReminderFixAction => 'Open settings';
   @override

@@ -106,8 +106,8 @@ final class MacedonianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Тастатура при отворање';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Ја прикажува тастатурата веднаш што белешката ќе се отвори '
-      '(исклучено = при прв допир)';
+      'Ја прикажува тастатурата штом ќе се отвори белешка. Ако е исклучено, '
+      'при првиот допир.';
   @override
   String get editorKindSource => 'Markdown извор';
   @override
@@ -2059,8 +2059,8 @@ final class MacedonianStrings extends Strings {
   String get reminderShowTokensTitle => 'Ознаки во известувањата на подсетници';
   @override
   String get reminderShowTokensSubtitle =>
-      'Ги зачувува +проект, @контекст и #ознака во текстот на '
-      'известувањето. Исклучено прикажува само задача што сте ја наведеле.';
+      'Ги задржува +проект, @контекст и #ознака во известувањето. Ако е '
+      'исклучено, само текстот на задачата.';
   @override
   String get todoReminderFixAction => 'Отвори поставки';
   @override

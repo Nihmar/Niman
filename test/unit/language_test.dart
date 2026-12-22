@@ -583,6 +583,9 @@ void main() {
         'trashUseTitle': () => AppStrings.trashUseTitle,
         'trashSubtitle': () => AppStrings.trashSubtitle,
         'historyVersionsSubtitle': () => AppStrings.historyVersionsSubtitle,
+        'keyboardOnOpenSubtitle': () => AppStrings.keyboardOnOpenSubtitle,
+        'reminderShowTokensSubtitle': () =>
+            AppStrings.reminderShowTokensSubtitle,
       };
 
       test('no language answers the English text', () {

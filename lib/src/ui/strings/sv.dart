@@ -106,8 +106,8 @@ final class SwedishStrings extends Strings {
   String get keyboardOnOpenTitle => 'Tangentbord vid öppning';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Visa tangentbordet så snart en anteckning öppnas (av = vid första '
-      'beröringen)';
+      'Visar tangentbordet så snart en anteckning öppnas. När detta är av: '
+      'vid första tryckningen.';
   @override
   String get editorKindSource => 'Markdown-källa';
   @override
@@ -2048,8 +2048,8 @@ final class SwedishStrings extends Strings {
   String get reminderShowTokensTitle => 'Taggar i påminnelseaviseringar';
   @override
   String get reminderShowTokensSubtitle =>
-      'Behåll +projekt, @kontext och #tag i aviseringstexten. Av visar '
-      'bara den uppgift du skrev.';
+      'Behåller +projekt, @kontext och #tag i aviseringen. När detta är av: '
+      'bara uppgiftens text.';
   @override
   String get todoReminderFixAction => 'Öppna inställningar';
   @override

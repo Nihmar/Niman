@@ -106,8 +106,8 @@ final class CatalanStrings extends Strings {
   String get keyboardOnOpenTitle => 'Teclat en obrir';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Mostra el teclat en obrir una nota (desactivat = amb la primera '
-      'tocada)';
+      'Mostra el teclat tan bon punt s’obre una nota. Si està desactivat, amb '
+      'el primer toc.';
   @override
   String get editorKindSource => 'Font Markdown';
   @override
@@ -2068,8 +2068,8 @@ final class CatalanStrings extends Strings {
       'Etiquetes a les notificacions de recordatori';
   @override
   String get reminderShowTokensSubtitle =>
-      'Manté +projecte, @contexte i #etiqueta al text de la '
-      'notificació. Desactivat només mostra la tasca que vas escriure.';
+      'Manté +projecte, @context i #etiqueta a la notificació. Si està '
+      'desactivat, només el text de la tasca.';
   @override
   String get todoReminderFixAction => 'Obre la configuració';
   @override

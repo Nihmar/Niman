@@ -104,7 +104,8 @@ final class LatvianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Tastatūra atverot';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Rāda tastatūru piezīmes atverot (izslēgts = pie pirmās pieskāres)';
+      'Parāda tastatūru, tiklīdz tiek atvērta piezīme. Ja izslēgts, tad pie '
+      'pirmā pieskāriena.';
   @override
   String get editorKindSource => 'Markdown avots';
   @override
@@ -2014,8 +2015,8 @@ final class LatvianStrings extends Strings {
   String get reminderShowTokensTitle => 'Cilpes atgādinājumu ziņojumos';
   @override
   String get reminderShowTokensSubtitle =>
-      'Atstājiet +projekts, @konteksts un #cilpe ziņojuma tekstā. Izslēgts '
-      'rāda tikai uzdevumu, ko jūs uzrakstījāt.';
+      'Paziņojumā atstāj +projektu, @kontekstu un #tagu. Ja izslēgts, tikai '
+      'uzdevuma tekstu.';
   @override
   String get todoReminderFixAction => 'Atvērt iestatījumus';
   @override

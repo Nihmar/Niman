@@ -109,8 +109,8 @@ final class SlovenianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Tipkovnica ob odpiranju';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Prikaži tipkovnico ob odpiranju opombe (izklopljeno = ob prvem '
-      'dotiku)';
+      'Prikaže tipkovnico takoj, ko se zapisek odpre. Če je izklopljeno, ob '
+      'prvem dotiku.';
   @override
   String get editorKindSource => 'Markdown vir';
   @override
@@ -2049,8 +2049,8 @@ final class SlovenianStrings extends Strings {
   String get reminderShowTokensTitle => 'Oznake v obvestilih opomnikov';
   @override
   String get reminderShowTokensSubtitle =>
-      'Pustite +projekt, @kontekst in #oznako v besedilu obvestila. '
-      'Izklopljeno prikaže samo nalogo, ki ste jo napisali.';
+      'V obvestilu ohrani +projekt, @kontekst in #oznako. Če je izklopljeno, '
+      'samo besedilo naloge.';
   @override
   String get todoReminderFixAction => 'Odpri nastavitve';
   @override

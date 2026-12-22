@@ -107,8 +107,8 @@ final class BosnianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Tastatura pri otvaranju';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Prikazuje tastaturu čim se bilješka otvori (isključeno = na prvi '
-      'dodir)';
+      'Prikazuje tastaturu čim se bilješka otvori. Ako je isključeno, na prvi '
+      'dodir.';
   @override
   String get editorKindSource => 'Markdown izvor';
   @override
@@ -2084,8 +2084,8 @@ final class BosnianStrings extends Strings {
   String get reminderShowTokensTitle => 'Oznake u obavještenjima podsjetnika';
   @override
   String get reminderShowTokensSubtitle =>
-      'Čuva +projekt, @kontekst i #oznaku u tekstu obavještenja. '
-      'Isključeno prikazuje samo zadatak koji ste naveli.';
+      'Zadržava +projekt, @kontekst i #oznaku u obavještenju. Ako je '
+      'isključeno, samo tekst zadatka.';
   @override
   String get todoReminderFixAction => 'Otvori podešavanja';
   @override

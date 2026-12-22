@@ -106,8 +106,8 @@ final class GreekStrings extends Strings {
   String get keyboardOnOpenTitle => 'Πληκτρολόγιο στο άνοιγμα';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Εμφανίζει το πληκτρολόγιο μόλις ανοίξει η σημείωση '
-      '(ανενεργό = στην πρώτη άγγιση)';
+      'Εμφανίζει το πληκτρολόγιο μόλις ανοίξει μια σημείωση. Αν είναι '
+      'ανενεργό, με το πρώτο άγγιγμα.';
   @override
   String get editorKindSource => 'Πηγή Markdown';
   @override
@@ -2103,8 +2103,8 @@ final class GreekStrings extends Strings {
       'Ετικέτες στις ειδοποιήσεις υπενθύμισης';
   @override
   String get reminderShowTokensSubtitle =>
-      'Διατηρεί +πρόγραμμα, @πλαίσιο και #ετικέτα στο κείμενο της '
-      'ειδοποίησης. Ανενεργό, εμφανίζει μόνο το καθήκον που οριστήκατε.';
+      'Διατηρεί τα +έργο, @πλαίσιο και #ετικέτα στην ειδοποίηση. Αν είναι '
+      'ανενεργό, μόνο το κείμενο της εργασίας.';
   @override
   String get todoReminderFixAction => 'Ανοίξτε τις ρυθμίσεις';
   @override
