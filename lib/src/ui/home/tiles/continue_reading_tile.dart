@@ -58,7 +58,6 @@ final class ContinueReadingTile extends StatelessWidget {
       revision: revision + written,
       load: _load,
       builder: (context, entries) => HomeNoteList(
-        icon: Icons.menu_book_outlined,
         rows: [
           for (final entry in entries)
             (
@@ -72,6 +71,8 @@ final class ContinueReadingTile extends StatelessWidget {
         ],
         onOpen: host.openNote,
         empty: AppStrings.homeReadingEmpty,
+        // How far is half of what the tile says, and a short half.
+        endFrom: 110,
       ),
     ),
   );

@@ -1,6 +1,7 @@
 /// Reading the publications and navigation links of an OPDS 2.0 document.
 library;
 
+import 'package:niman/src/core/plain_text.dart';
 import 'package:niman/src/opds/opds_acquisition.dart';
 import 'package:niman/src/opds/opds_acquisition_kind.dart';
 import 'package:niman/src/opds/opds_acquisition_parser.dart';
@@ -12,7 +13,6 @@ import 'package:niman/src/opds/opds_json_images.dart';
 import 'package:niman/src/opds/opds_json_link_parser.dart';
 import 'package:niman/src/opds/opds_json_page_stream.dart';
 import 'package:niman/src/opds/opds_link.dart';
-import 'package:niman/src/opds/opds_plain_text.dart';
 
 /// Turns the JSON of OPDS 2.0 publications and navigation links into
 /// [OpdsEntry]s, the same entries the Atom parser makes.
@@ -44,7 +44,7 @@ abstract final class OpdsJsonEntryParser {
           ? OpdsEntryKind.acquisition
           : OpdsEntryKind.other,
       authors: OpdsJson.texts(metadata['author']),
-      summary: summary == null ? null : opdsPlainTextOfString(summary),
+      summary: summary == null ? null : plainTextOf(summary),
       language: OpdsJson.texts(metadata['language']).firstOrNull,
       publisher: OpdsJson.texts(metadata['publisher']).firstOrNull,
       issued: parseOpdsDate(OpdsJson.text(metadata['published'])),

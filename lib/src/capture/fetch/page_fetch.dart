@@ -85,12 +85,32 @@ const Set<String> _htmlTypes = {'text/html', 'application/xhtml+xml'};
 Future<FetchedPage> fetchPage(
   Uri url, {
   PageFetchLimits limits = const PageFetchLimits(),
+}) => fetchWeb(
+  url,
+  limits: limits,
+  accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.1',
+  types: _htmlTypes,
+);
+
+/// Downloads what is at [url] as [fetchPage] does a page, asking for
+/// [accept]. With [types], an answer that says it is of another media type is
+/// refused ([PageFetchFailure.notHtml]); without, the caller tells what came
+/// by its bytes.
+///
+/// Nothing of the user's goes with the request: no cookie, no referrer, no
+/// account but one written in [url] itself, which a redirect to another host
+/// does not take along.
+Future<FetchedPage> fetchWeb(
+  Uri url, {
+  PageFetchLimits limits = const PageFetchLimits(),
+  String accept = '*/*',
+  Set<String>? types,
 }) async {
   final client = HttpClient()
     ..connectionTimeout = limits.connect
     ..userAgent = 'Niman';
   try {
-    return await _follow(client, url, limits).timeout(
+    return await _follow(client, url, limits, accept, types).timeout(
       limits.total,
       onTimeout: () => throw const PageFetchException(PageFetchFailure.timeout),
     );
@@ -113,6 +133,8 @@ Future<FetchedPage> _follow(
   HttpClient client,
   Uri start,
   PageFetchLimits limits,
+  String accept,
+  Set<String>? types,
 ) async {
   var url = start;
   for (var hop = 0; ; hop++) {
@@ -120,10 +142,7 @@ Future<FetchedPage> _follow(
     final request = await client.getUrl(url);
     request
       ..followRedirects = false
-      ..headers.set(
-        HttpHeaders.acceptHeader,
-        'text/html,application/xhtml+xml;q=0.9,*/*;q=0.1',
-      );
+      ..headers.set(HttpHeaders.acceptHeader, accept);
     final response = await request.close();
     if (response.isRedirect) {
       final location = response.headers.value(HttpHeaders.locationHeader);
@@ -155,8 +174,9 @@ Future<FetchedPage> _follow(
       );
     }
     final contentType = response.headers.value(HttpHeaders.contentTypeHeader);
-    if (contentType != null &&
-        !_htmlTypes.contains(ContentType.parse(contentType).mimeType)) {
+    if (types != null &&
+        contentType != null &&
+        !types.contains(ContentType.parse(contentType).mimeType)) {
       await response.drain<void>();
       throw PageFetchException(PageFetchFailure.notHtml, contentType);
     }

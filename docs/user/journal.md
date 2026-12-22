@@ -77,6 +77,10 @@ and the date picker follow the same day.
 - Everywhere: the day in the strip over an entry, or *Journal: Show the
   calendar* in the command palette.
 
+On a desktop or a tablet, a pane with no note in it (and a new tab) offers
+**Today's journal** in its launcher: it opens today's entry in that pane,
+making it first when there is none.
+
 The phone's **New** sheet has *Today's journal entry* among its six tiles,
 and a long press on the **+** in the Journal adds an event on the day it
 shows.

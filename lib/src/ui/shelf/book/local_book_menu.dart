@@ -5,9 +5,15 @@ import 'package:niman/src/ui/strings.dart';
 /// The **⋮** menu of a narrow library book's page (#1524): what the buttons
 /// have no room for. Nothing when there is nothing to offer.
 final class LocalBookMenu extends StatelessWidget {
-  /// A menu with **Read again from the start** and **Open note**; a null one
-  /// is left out.
-  const new({required this.onReadAgain, required this.onOpenNote, super.key});
+  /// A menu with **Read again from the start**, **Open note**, **Edit
+  /// details…** and **Set cover…**; a null one is left out.
+  const new({
+    required this.onReadAgain,
+    required this.onOpenNote,
+    this.onEditDetails,
+    this.onSetCover,
+    super.key,
+  });
 
   /// Opens the book at its start; null when the book has no place.
   final VoidCallback? onReadAgain;
@@ -15,11 +21,21 @@ final class LocalBookMenu extends StatelessWidget {
   /// Opens the companion note; null when there is none.
   final VoidCallback? onOpenNote;
 
+  /// Asks what the book is to say of itself; null when it cannot be changed.
+  final VoidCallback? onEditDetails;
+
+  /// Asks for a cover for the book; null when it cannot be given one.
+  final VoidCallback? onSetCover;
+
   @override
   Widget build(BuildContext context) {
     final again = onReadAgain;
     final note = onOpenNote;
-    if (again == null && note == null) return const SizedBox.shrink();
+    final edit = onEditDetails;
+    final cover = onSetCover;
+    if ([again, note, edit, cover].nonNulls.isEmpty) {
+      return const SizedBox.shrink();
+    }
     return PopupMenuButton<VoidCallback>(
       key: const Key('local-book-menu'),
       icon: const Icon(Icons.more_vert),
@@ -36,6 +52,20 @@ final class LocalBookMenu extends StatelessWidget {
             context,
             value: note,
             child: Text(AppStrings.annotationOpenNote),
+          ),
+        if (edit != null)
+          menuItem(
+            context,
+            key: const Key('local-book-menu-edit'),
+            value: edit,
+            child: Text(AppStrings.epubDetailsMenu),
+          ),
+        if (cover != null)
+          menuItem(
+            context,
+            key: const Key('local-book-menu-cover'),
+            value: cover,
+            child: Text(AppStrings.epubCoverMenu),
           ),
       ],
     );

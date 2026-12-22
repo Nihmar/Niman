@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:niman/src/shelf/covers/cover_request.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
+import 'package:niman/src/ui/shelf/actions/shelf_book_actions.dart';
+import 'package:niman/src/ui/shelf/actions/shelf_selection_bar.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_book_sliver.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_grid_controller.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_grid_states.dart';
@@ -28,6 +30,7 @@ final class ShelfLibraryPage extends StatefulWidget {
     this.header,
     this.covers,
     this.origin,
+    this.actions,
     super.key,
   });
 
@@ -48,6 +51,10 @@ final class ShelfLibraryPage extends StatefulWidget {
 
   /// What the line of origin of a book of a catalog says.
   final ShelfOriginLabel? origin;
+
+  /// Each book's menu and the selection, whose bar lies over the page's foot;
+  /// null where there is neither.
+  final ShelfBookActions? actions;
 
   @override
   State<ShelfLibraryPage> createState() => _ShelfLibraryPageState();
@@ -97,6 +104,7 @@ final class _ShelfLibraryPageState extends State<ShelfLibraryPage> {
     final onBook = widget.onBook;
     final covers = widget.covers;
     final origin = widget.origin;
+    final actions = widget.actions;
     return ListenableBuilder(
       listenable: controller,
       builder: (context, _) {
@@ -116,6 +124,7 @@ final class _ShelfLibraryPageState extends State<ShelfLibraryPage> {
                   onBook: onBook,
                   covers: covers,
                   origin: origin,
+                  actions: actions,
                   loading: c.isLoading,
                 ),
               ),
@@ -135,10 +144,25 @@ final class _ShelfLibraryPageState extends State<ShelfLibraryPage> {
                 onOpen: onBook,
                 covers: covers,
                 origin: origin,
+                actions: actions,
                 onNearEnd: c.hasMore ? () => unawaited(c.loadMore()) : null,
               ),
             if (c.items.isEmpty || c.hasFailed) ShelfGridStates(controller: c),
-            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            // With room for the selection's bar, there or not: the last row
+            // is never under it, and nothing moves when it comes or goes.
+            SliverLayoutBuilder(
+              builder: (context, constraints) => SliverToBoxAdapter(
+                child: SizedBox(
+                  height: actions == null
+                      ? 24
+                      : 24 +
+                            ShelfSelectionBar.heightFor(
+                              context,
+                              constraints.crossAxisExtent,
+                            ),
+                ),
+              ),
+            ),
           ],
         );
       },

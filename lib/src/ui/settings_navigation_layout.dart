@@ -1,13 +1,15 @@
-/// Settings → Library → Navigation (#536): the order of the bar and the
-/// rail, the destinations they show, the one the app opens on (#706), and
-/// whether this device keeps its own.
+/// Settings → Library → Navigation (#536): one list of the destinations, each
+/// in it once, under where it ends up — in the phone's bar, under More or
+/// hidden — with the one the app opens on (#706) and whether this device
+/// keeps its own.
 ///
-/// The preview is the bar or the rail itself, drawn from the layout being
-/// edited: what the shell will show, not a picture of it.
+/// The list is what `navigation_sections.dart` makes of the layout, and every
+/// move goes through it. The preview is the bar or the rail itself, drawn
+/// from the layout being edited.
 ///
-/// A destination whose feature the library has off (#1109) keeps its row,
-/// greyed, with a link to Features where its switch was. The layout it is
-/// kept in is not touched, and the preview leaves it out.
+/// A destination whose feature the library has off (#1109) stands apart at
+/// the end, greyed, with a link to Features. The layout it is kept in is not
+/// touched, and the preview leaves it out.
 library;
 
 import 'dart:async';
@@ -16,16 +18,17 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/navigation_layout.dart';
 import 'package:niman/src/library/session.dart';
-import 'package:niman/src/ui/app_switch.dart';
 import 'package:niman/src/ui/device_shape.dart';
-import 'package:niman/src/ui/menu_choice_button.dart';
-import 'package:niman/src/ui/phone/phone_bar_view.dart';
+import 'package:niman/src/ui/navigation_refusal_text.dart';
+import 'package:niman/src/ui/navigation_sections.dart';
 import 'package:niman/src/ui/phone/phone_plan.dart';
-import 'package:niman/src/ui/rail/rail_metrics.dart';
-import 'package:niman/src/ui/rail/shell_rail.dart';
 import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_keys.dart';
-import 'package:niman/src/ui/settings_phone_bar.dart';
+import 'package:niman/src/ui/settings_navigation_items.dart';
+import 'package:niman/src/ui/settings_navigation_menu.dart';
+import 'package:niman/src/ui/settings_navigation_preview.dart';
+import 'package:niman/src/ui/settings_navigation_row.dart';
+import 'package:niman/src/ui/settings_navigation_start.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -60,6 +63,10 @@ final class _SettingsNavigationLayoutScreenState
   ({NavigationLayout? library, NavigationLayout? device})? _navigation;
   StreamSubscription<int>? _sessionEvents;
 
+  /// How many writes are under way: what is read meanwhile is older than what
+  /// is on screen.
+  int _writing = 0;
+
   @override
   void initState() {
     super.initState();
@@ -77,7 +84,7 @@ final class _SettingsNavigationLayoutScreenState
     super.dispose();
   }
 
-  /// A switch of Features: the rows and the preview follow it.
+  /// A switch of Features: the sections and the preview follow it.
   void _onFeaturesChanged() {
     if (mounted) setState(() {});
   }
@@ -86,7 +93,7 @@ final class _SettingsNavigationLayoutScreenState
 
   Future<void> _load() async {
     final navigation = await widget.controller.ops?.navigation;
-    if (navigation == null || !mounted) return;
+    if (navigation == null || !mounted || _writing > 0) return;
     setState(() => _navigation = navigation);
   }
 
@@ -95,152 +102,93 @@ final class _SettingsNavigationLayoutScreenState
 
   bool get _onDevice => _navigation?.device != null;
 
+  /// Keeps [layout], on screen at once: a row dropped stays where it was put
+  /// while the file is written.
   Future<void> _save(NavigationLayout layout, {required bool onDevice}) async {
     final ops = widget.controller.ops;
     if (ops == null) return;
-    await ops.setNavigation(layout, onDevice: onDevice);
-    widget.controller.notify();
-    await _load();
+    setState(
+      () => _navigation = onDevice
+          ? (library: _navigation?.library, device: layout)
+          : (library: layout, device: null),
+    );
+    _writing++;
+    try {
+      await ops.setNavigation(layout, onDevice: onDevice);
+      widget.controller.notify();
+    } finally {
+      _writing--;
+      // What is kept now, the write failed or not.
+      await _load();
+    }
   }
 
-  /// The layout with [placed] as the user left it.
-  Future<void> _keep(List<PlacedShellDestination> placed) => _save(
-    _layout.keep([
-      for (final p in placed) (name: p.destination.name, hidden: p.hidden),
-    ]),
-    onDevice: _onDevice,
-  );
+  /// Keeps [layout] where the one being edited is; one that says nothing new
+  /// is not written.
+  void _edit(NavigationLayout layout) {
+    if (layout == _layout) return;
+    unawaited(_save(layout, onDevice: _onDevice));
+  }
+
+  /// The line at [from] was dropped at [to], or moved there by a screen
+  /// reader: a title and what is off stay where they are.
+  void _drop(List<NavigationItem> items, int from, int to) {
+    final item = items[from];
+    if (item is! NavigationPlaceItem) return;
+    final at = navigationDrop(items, from: from, to: to);
+    final move = moveDestination(
+      _layout,
+      item.destination.name,
+      to: at.section,
+      index: at.index,
+      features: _features,
+    );
+    if (move.refused case final refused?) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              navigationRefusalText(refused, item.destination.label),
+            ),
+          ),
+        );
+      return;
+    }
+    _edit(move.layout);
+  }
+
+  Future<void> _openMenu(BuildContext button, ShellDestination place) async {
+    final next = await showNavigationMenu(
+      button,
+      layout: _layout,
+      features: _features,
+      destination: place,
+    );
+    if (next != null && mounted) _edit(next);
+  }
 
   @override
   Widget build(BuildContext context) {
-    final navigation = _navigation;
-    final theme = Theme.of(context);
-    final placed = placedDestinations(_layout, features: _features);
-    final visible = visibleDestinations(_layout, features: _features);
     final wide = isWideShell(context);
-    final list = ReorderableListView(
+    final sections = NavigationSections.of(_layout, features: _features);
+    final items = navigationItems(sections);
+    final list = ReorderableListView.builder(
       key: const Key('navigation-layout-list'),
       buildDefaultDragHandles: false,
       padding: const EdgeInsets.only(bottom: 16),
-      onReorderItem: (from, to) {
-        final next = [...placed];
-        next.insert(to, next.removeAt(from));
-        unawaited(_keep(next));
-      },
-      header: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-            child: Text(
-              AppStrings.navigationIntro,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ),
-          HighlightRow(
-            key: SettingsKeys.navigationScope,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-              child: SegmentedButton<bool>(
-                segments: [
-                  ButtonSegment(
-                    value: false,
-                    label: Text(AppStrings.navigationScopeLibrary),
-                  ),
-                  ButtonSegment(
-                    value: true,
-                    label: Text(AppStrings.navigationScopeDevice),
-                  ),
-                ],
-                selected: {_onDevice},
-                showSelectedIcon: false,
-                onSelectionChanged: (choice) => unawaited(
-                  choice.first
-                      // The device starts from what it shows now.
-                      ? _save(_layout, onDevice: true)
-                      : _save(
-                          navigation?.library ?? const NavigationLayout(),
-                          onDevice: false,
-                        ),
-                ),
-              ),
-            ),
-          ),
-          _startRow(theme),
-          // Shown on every window: the layout is the library's, and a desktop
-          // can choose the bar the library's phone has.
-          SettingsPhoneBar(
-            layout: _layout,
-            features: _features,
-            onChanged: (next) => unawaited(_save(next, onDevice: _onDevice)),
-          ),
-        ],
-      ),
-      footer: wide
-          ? null
-          : Padding(
-              padding: const EdgeInsets.only(top: 16),
-              child: _preview(visible, wide: false),
-            ),
-      children: [
-        for (final (i, p) in placed.indexed)
-          ListTile(
-            key: Key('navigation-row-${p.destination.name}'),
-            leading: ReorderableDragStartListener(
-              index: i,
-              child: const Icon(Icons.drag_handle),
-            ),
-            // A feature that is off: the row keeps its place, greyed, and
-            // the link to Features stands where the switch was (#1109).
-            enabled: !p.off,
-            title: Text(p.destination.label),
-            subtitle: p.off ? Text(AppStrings.featureOffInLibrary) : null,
-            trailing: p.off
-                ? TextButton(
-                    key: Key('navigation-features-${p.destination.name}'),
-                    onPressed: widget.openFeatures,
-                    child: Text('${AppStrings.featureOffInFeatures} ›'),
-                  )
-                : lockedDestinations.contains(p.destination.name)
-                ? Tooltip(
-                    message: AppStrings.navigationAlwaysShown,
-                    child: const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 14),
-                      child: Icon(Icons.lock_outline),
-                    ),
-                  )
-                : AppSwitch(
-                    key: Key('navigation-switch-${p.destination.name}'),
-                    value: !p.hidden,
-                    // The last ones shown stay: a bar needs two (#667).
-                    onChanged:
-                        !p.hidden && visible.length <= minShownDestinations
-                        ? null
-                        : (shown) => unawaited(
-                            _keep([
-                              for (final q in placed)
-                                if (q.destination == p.destination)
-                                  (
-                                    destination: q.destination,
-                                    hidden: !shown,
-                                    off: q.off,
-                                  )
-                                else
-                                  q,
-                            ]),
-                          ),
-                  ),
-          ),
-      ],
+      onReorderItem: (from, to) => _drop(items, from, to),
+      proxyDecorator: _lifted,
+      header: _header(wide: wide),
+      itemCount: items.length,
+      itemBuilder: (context, i) => _item(items[i], i, sections),
     );
     return SettingsAreaShell(
       title: AppStrings.settingsAreaNavigation,
       controller: widget.controller,
       library: true,
       highlight: widget.highlight,
-      body: navigation == null
+      body: _navigation == null
           ? const SizedBox.shrink()
           : wide
           ? Row(
@@ -249,14 +197,10 @@ final class _SettingsNavigationLayoutScreenState
                 Expanded(child: list),
                 Padding(
                   padding: const EdgeInsets.all(16),
-                  child: SizedBox(
-                    // Room for every item the rail holds: each destination,
-                    // the library, New and the trash, 52 high with the names.
-                    height:
-                        (visible.length + 3) *
-                            (RailMetrics.itemHeight + RailMetrics.gap) +
-                        12,
-                    child: _preview(visible, wide: true),
+                  child: SettingsNavigationPreview(
+                    layout: _layout,
+                    features: _features,
+                    wide: true,
                   ),
                 ),
               ],
@@ -265,81 +209,123 @@ final class _SettingsNavigationLayoutScreenState
     );
   }
 
-  /// The destination the app opens on (#706), among the shown ones that
-  /// can be; a chosen one hidden since says which took its place.
-  Widget _startRow(ThemeData theme) {
-    final layout = _layout;
-    final features = _features;
-    final starts = startDestinations(layout, features: features);
-    final start = startDestination(layout, features: features);
-    String? hiddenStart;
-    if (layout.start case final name?) {
-      for (final p in placedDestinations(layout, features: features)) {
-        if (p.destination.name == name && p.destination.tab != start) {
-          hiddenStart = p.destination.label;
-        }
-      }
-    }
-    String nameOf(ShellTab tab) => starts.firstWhere((d) => d.tab == tab).name;
-    return HighlightRow(
-      key: SettingsKeys.navigationStart,
-      child: ListTile(
-        title: Text(AppStrings.navigationStart),
-        subtitle: switch ((
-          hiddenStart,
-          startLabel(layout, features: features),
-        )) {
-          (final hidden?, final shown?) => Text(
-            AppStrings.navigationStartHidden(hidden, shown),
-          ),
-          _ => null,
-        },
-        trailing: start == null
-            ? null
-            : MenuChoiceButton<ShellTab>(
-                key: const Key('navigation-start'),
-                value: start,
-                options: [for (final d in starts) (d.tab, d.label)],
-                itemKey: (tab) => Key('navigation-start-${nameOf(tab)}'),
-                onChanged: (tab) {
-                  final name = nameOf(tab);
-                  unawaited(
-                    _save(
-                      // Files is the start a layout without one has.
-                      layout.withStart(tab == ShellTab.files ? null : name),
-                      onDevice: _onDevice,
-                    ),
-                  );
-                },
-              ),
-      ),
-    );
-  }
-
-  /// The phone's bar as the layout makes it, with More.
-  Widget _phonePreview() {
-    final bar = phonePlan(_layout, features: _features).bar;
-    return PhoneBarView(
-      places: bar,
-      selected: bar.first.tab,
-      moreSelected: false,
-      onSelected: (_) {},
-      onMore: () {},
-    );
-  }
-
-  /// The bar or the rail as [visible] makes it, for looking at only.
-  Widget _preview(List<ShellDestination> visible, {required bool wide}) =>
-      ExcludeFocus(
-        child: IgnorePointer(
-          key: const Key('navigation-preview'),
-          child: wide
-              ? ShellRail(
-                  destinations: visible,
-                  current: visible.first.tab,
-                  onDestinationSelected: (_) {},
-                )
-              : _phonePreview(),
-        ),
+  /// A row while it is dragged: raised off the list.
+  Widget _lifted(Widget row, int index, Animation<double> animation) =>
+      Material(
+        elevation: 6,
+        color: Theme.of(context).colorScheme.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(12),
+        child: row,
       );
+
+  /// What stands over the sections: what they are, whose layout this is, the
+  /// start, and on a phone the bar they make.
+  Widget _header({required bool wide}) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+          child: Text(
+            AppStrings.navigationIntro,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+        HighlightRow(
+          key: SettingsKeys.navigationScope,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+            child: SegmentedButton<bool>(
+              segments: [
+                ButtonSegment(
+                  value: false,
+                  label: Text(AppStrings.navigationScopeLibrary),
+                ),
+                ButtonSegment(
+                  value: true,
+                  label: Text(AppStrings.navigationScopeDevice),
+                ),
+              ],
+              selected: {_onDevice},
+              showSelectedIcon: false,
+              onSelectionChanged: (choice) => unawaited(
+                choice.first
+                    // The device starts from what it shows now.
+                    ? _save(_layout, onDevice: true)
+                    : _save(
+                        _navigation?.library ?? const NavigationLayout(),
+                        onDevice: false,
+                      ),
+              ),
+            ),
+          ),
+        ),
+        HighlightRow(
+          key: SettingsKeys.navigationStart,
+          child: SettingsNavigationStart(
+            layout: _layout,
+            features: _features,
+            onChanged: _edit,
+          ),
+        ),
+        // On a wide window the rail stands beside the list instead.
+        if (!wide)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+            child: SettingsNavigationPreview(
+              layout: _layout,
+              features: _features,
+              wide: false,
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _item(NavigationItem item, int index, NavigationSections sections) =>
+      switch (item) {
+        // The settings search's *Phone bar* lands on the bar's section.
+        NavigationTitleItem(section: NavigationSection.bar) => HighlightRow(
+          key: SettingsKeys.navigationPhoneBar,
+          child: NavigationTitleRow(
+            text: AppStrings.navigationSectionBar,
+            count: AppStrings.todoFilteredCount(
+              sections.bar.length,
+              maxBarPlaces,
+            ),
+          ),
+        ),
+        NavigationTitleItem(:final section) => NavigationTitleRow(
+          key: Key('navigation-section-${section.name}'),
+          text: section == NavigationSection.more
+              ? AppStrings.navigationSectionMore
+              : AppStrings.navigationSectionHidden,
+        ),
+        // Only the hidden can be none: Settings is always under More, and the
+        // bar keeps one place.
+        NavigationEmptyItem(:final section) => NavigationEmptyRow(
+          key: Key('navigation-empty-${section.name}'),
+          text: AppStrings.navigationNothingHidden,
+        ),
+        NavigationPlaceItem(:final destination) => NavigationPlaceRow(
+          key: Key('navigation-row-${destination.name}'),
+          destination: destination,
+          index: index,
+          locked: lockedDestinations.contains(destination.name),
+          onMenu: (button) => unawaited(_openMenu(button, destination)),
+        ),
+        NavigationOffTitleItem() => NavigationTitleRow(
+          key: const Key('navigation-section-off'),
+          text: AppStrings.featureOffInLibrary,
+          muted: true,
+        ),
+        NavigationOffItem(:final destination) => NavigationOffRow(
+          key: Key('navigation-row-${destination.name}'),
+          destination: destination,
+          openFeatures: widget.openFeatures,
+        ),
+      };
 }

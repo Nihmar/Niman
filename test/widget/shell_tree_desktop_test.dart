@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
+import 'package:niman/src/ui/strings.dart';
 
 import '../fakes/fake_library_session.dart';
 import '../fakes/fake_todo_source.dart';
@@ -145,6 +146,28 @@ void main() {
     await tester.tap(find.text('Undo'));
     await settle(tester);
     expect(noteRow('alpha.md'), findsOne);
+    expect(noteRow('bravo.md'), findsOne);
+  }, variant: _linux);
+
+  testWidgets('a marked row that will not go does not stop the others', (
+    tester,
+  ) async {
+    await pump(tester);
+    controller.failDeletes.add('alpha.md');
+    await markAlphaToBravo(tester);
+    await tester.tap(find.byKey(const Key('marked-menu-delete')));
+    await settle(tester);
+    expect(noteRow('alpha.md'), findsOne);
+    expect(noteRow('bravo.md'), findsNothing);
+    expect(
+      find.text(
+        '${AppStrings.movedToTrash} · ${AppStrings.treeMarkedCount(1)}\n'
+        '${AppStrings.shellActionFailed} · ${AppStrings.treeMarkedCount(1)}',
+      ),
+      findsOne,
+    );
+    await tester.tap(find.text('Undo'));
+    await settle(tester);
     expect(noteRow('bravo.md'), findsOne);
   }, variant: _linux);
 

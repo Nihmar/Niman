@@ -747,6 +747,99 @@ final class ChineseStrings extends Strings {
   String get epubReviewKeepWriting => '继续写';
 
   @override
+  String get epubCoverMenu => '设置封面…';
+
+  @override
+  String get epubCoverTitle => '设置封面';
+
+  @override
+  String get epubCoverCurrent => '当前封面';
+
+  @override
+  String get epubCoverNew => '新封面';
+
+  @override
+  String get epubCoverChoose => '选择图片…';
+
+  @override
+  String get epubCoverPaste => '粘贴图片';
+
+  @override
+  String get epubCoverLink => '图片地址';
+
+  @override
+  String get epubCoverClipboardEmpty => '剪贴板中没有图片。';
+
+  @override
+  String get epubCoverNotAPicture => '这不是 Niman 能读取的图片。';
+
+  @override
+  String get epubCoverTooLarge => '这张图片太大。';
+
+  @override
+  String get epubRewriteUnsaved => '这本书正在编辑，或有尚未保存的更改。请先保存或放弃更改，然后重试。';
+
+  @override
+  String get epubRewriteChangedOnDisk => '这本书在此期间在磁盘上发生了变化，没有写入任何内容。请重试。';
+
+  @override
+  String get epubCoverSet => '封面已设置。';
+
+  @override
+  String get epubCoverSetTrash => '封面已设置。原来的书在回收站中。';
+
+  @override
+  String get epubDetailsMenu => '编辑详情…';
+
+  @override
+  String get epubDetailsTitle => '编辑详情';
+
+  @override
+  String get epubDetailsTitleMissing => '书必须有书名。';
+
+  @override
+  String get epubDetailsAddAuthor => '添加作者';
+
+  @override
+  String get epubDetailsSortedAs => '排序名称';
+
+  @override
+  String get epubDetailsNumber => '编号';
+
+  @override
+  String get epubDetailsNumberWrong => '请输入数字，例如 3 或 2.5。';
+
+  @override
+  String get epubDetailsYear => '年份';
+
+  @override
+  String get epubDetailsYearWrong => '请用数字输入年份，例如 1923。';
+
+  @override
+  String get epubDetailsPublisher => '出版社';
+
+  @override
+  String get epubDetailsLanguageWrong => '请输入语言代码，例如 zh、en 或 pt-BR。';
+
+  @override
+  String get epubDetailsSubjects => '主题';
+
+  @override
+  String get epubDetailsAddSubject => '添加主题';
+
+  @override
+  String get epubDetailsDescriptionNote => '这段简介带有格式，修改后格式会丢失。';
+
+  @override
+  String get epubDetailsSavedTrash => '已保存到书中。原来的书在回收站中。';
+
+  @override
+  String get shelfDescriptionMore => '展开';
+
+  @override
+  String get shelfDescriptionLess => '收起';
+
+  @override
   String get epubReviewUnplacedNote => '未放置：保留在你的草稿中';
 
   @override
@@ -4457,6 +4550,42 @@ final class ChineseStrings extends Strings {
   String get highlightPink => '粉色';
 
   @override
+  String get selectionListen => '朗读';
+
+  @override
+  String get highlightInYellow => '用黄色高亮';
+
+  @override
+  String get highlightInGreen => '用绿色高亮';
+
+  @override
+  String get highlightInBlue => '用蓝色高亮';
+
+  @override
+  String get highlightInPink => '用粉色高亮';
+
+  @override
+  String get otherApps => '其他应用';
+
+  @override
+  String otherAppsCount(int count) => '翻译、助手、搜索：$count 个应用';
+
+  @override
+  String get otherAppsPinned => '已固定';
+
+  @override
+  String get otherAppsAll => '全部';
+
+  @override
+  String get otherAppsPinHint => '图钉会把应用放到第一个面板，位于“其他应用”上方。';
+
+  @override
+  String otherAppsFailed(String app) => '$app 无法接收文本';
+
+  @override
+  String get otherAppsBack => '返回“更多”';
+
+  @override
   String get highlightCopy => '复制';
 
   @override
@@ -4484,7 +4613,8 @@ final class ChineseStrings extends Strings {
   String get settingsAreaNavigation => '导航';
 
   @override
-  String get navigationIntro => '导航的顺序以及显示的目标。隐藏的目标仍可在命令面板中找到。';
+  String get navigationIntro =>
+      '把位置拖到你想要的地方；隐藏的位置仍可在命令面板中找到。在电脑上，左侧栏按此顺序显示除隐藏项以外的所有位置。';
 
   @override
   String get navigationScopeLibrary => '此资料库';
@@ -4497,7 +4627,23 @@ final class ChineseStrings extends Strings {
   @override
   String get navigationPhoneBar => '手机栏';
   @override
-  String get navigationPhoneBarHint => '栏中最多放四个位置，其余的在“更多”里。';
+  String get navigationSectionBar => '在栏中';
+  @override
+  String get navigationSectionMore => '在“更多”中';
+  @override
+  String get navigationSectionHidden => '已隐藏';
+  @override
+  String get navigationNothingHidden => '没有隐藏任何位置';
+  @override
+  String get navigationMoveToBar => '移到栏中';
+  @override
+  String get navigationMoveUnderMore => '移到“更多”';
+  @override
+  String get navigationBarFull => '栏中最多放四个位置：请先移出一个';
+  @override
+  String get navigationLastInBar => '栏中始终保留一个位置';
+  @override
+  String navigationNotInBar(String place) => '$place不能放在栏中';
   @override
   String backToPlace(String place) => '返回$place';
   @override
@@ -4861,7 +5007,7 @@ final class ChineseStrings extends Strings {
   String get homeGridHint => '拖动磁贴可移动它，拖动它的角可调整大小。';
 
   @override
-  String get homeColumnHint => '拖动手柄可重新排序。开关会在所有设备上显示或隐藏磁贴。';
+  String get homeColumnHint => '按住磁贴再拖动即可移动它，拖动它的角可调整大小。';
 
   @override
   String get homeActionAdd => '添加操作';
@@ -6066,6 +6212,12 @@ final class ChineseStrings extends Strings {
   String get shelfBookDetails => '关于本书';
   @override
   String get shelfVerdictFailed => '无法写入本书的笔记';
+  @override
+  String get shelfSaveCopy => '保存副本…';
+  @override
+  String shelfBatchFailed(int failed, int total) => '$total 本书中有 $failed 本未成功';
+  @override
+  String get shelfTrashOff => '回收站已关闭：在此删除的书将无法找回';
   @override
   String get shelfOpenPlace => '打开该处';
   @override

@@ -112,6 +112,32 @@ final class JournalCalendar extends StatelessWidget {
   /// where it is from one month to the next.
   final bool fixedRows;
 
+  /// The empty days before the first of [month], and with it how many weeks
+  /// the grid takes, where a week begins on [firstWeekday] (0 for Sunday).
+  static ({int lead, int weeks}) shapeOf(DateTime month, int firstWeekday) {
+    final lead =
+        (DateTime(month.year, month.month).weekday % 7 - firstWeekday) % 7;
+    final length = DateTime(month.year, month.month + 1, 0).day;
+    return (lead: lead, weeks: ((lead + length) / 7).ceil());
+  }
+
+  /// How tall what stands over the days is with a [header]: the month's
+  /// name and arrows, and the weekdays.
+  static double headHeight(BuildContext context) {
+    final theme = Theme.of(context);
+    double line(TextStyle? style) =>
+        MediaQuery.textScalerOf(context).scale(style?.fontSize ?? 14) *
+        (style?.height ?? 1.4);
+    final density = VisualDensity.compact.baseSizeAdjustment.dy;
+    return math.max(
+          kMinInteractiveDimension + density,
+          line(theme.textTheme.titleSmall),
+        ) +
+        4 +
+        line(theme.textTheme.labelSmall) +
+        2;
+  }
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) => _grid(
@@ -130,7 +156,7 @@ final class JournalCalendar extends StatelessWidget {
     final length = DateTime(month.year, month.month + 1, 0).day;
     // Monday is 1 in DateTime, index 1 in the localizations' list.
     final firstWeekday = words.firstDayOfWeekIndex;
-    final lead = (first.weekday % 7 - firstWeekday) % 7;
+    final lead = shapeOf(month, firstWeekday).lead;
     final headers = [
       for (var i = 0; i < 7; i++) words.narrowWeekdays[(firstWeekday + i) % 7],
     ];
@@ -178,11 +204,17 @@ final class JournalCalendar extends StatelessWidget {
                 child: Stack(
                   alignment: Alignment.center,
                   children: [
-                    Text(
-                      '${date.day}',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: ink,
-                        fontWeight: isToday ? FontWeight.w700 : null,
+                    // Large text in a small cell shrinks to it: a day cut
+                    // to its first digit is another day.
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        '${date.day}',
+                        maxLines: 1,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: ink,
+                          fontWeight: isToday ? FontWeight.w700 : null,
+                        ),
                       ),
                     ),
                     if (hasEntry || hasEvents)
@@ -230,6 +262,8 @@ final class JournalCalendar extends StatelessWidget {
                   words.formatMonthYear(first),
                   key: const Key('journal-month'),
                   style: theme.textTheme.titleSmall,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
               JournalMonthButtons(month: month, onMonth: onMonth),

@@ -360,6 +360,39 @@ abstract base class Strings {
   String get epubReviewSave;
   String get epubReviewDiscardAll;
   String get epubReviewKeepWriting;
+
+  // A cover written into the book.
+  String get epubCoverMenu;
+  String get epubCoverTitle;
+  String get epubCoverCurrent;
+  String get epubCoverNew;
+  String get epubCoverChoose;
+  String get epubCoverPaste;
+  String get epubCoverLink;
+  String get epubCoverClipboardEmpty;
+  String get epubCoverNotAPicture;
+  String get epubCoverTooLarge;
+  String get epubRewriteUnsaved;
+  String get epubRewriteChangedOnDisk;
+  String get epubCoverSet;
+  String get epubCoverSetTrash;
+  String get epubDetailsMenu;
+  String get epubDetailsTitle;
+  String get epubDetailsTitleMissing;
+  String get epubDetailsAddAuthor;
+  String get epubDetailsSortedAs;
+  String get epubDetailsNumber;
+  String get epubDetailsNumberWrong;
+  String get epubDetailsYear;
+  String get epubDetailsYearWrong;
+  String get epubDetailsPublisher;
+  String get epubDetailsLanguageWrong;
+  String get epubDetailsSubjects;
+  String get epubDetailsAddSubject;
+  String get epubDetailsDescriptionNote;
+  String get epubDetailsSavedTrash;
+  String get shelfDescriptionMore;
+  String get shelfDescriptionLess;
   String get epubReviewUnplacedNote;
   String get epubReviewEmpty;
   String get epubReviewBroken;
@@ -2736,6 +2769,42 @@ abstract base class Strings {
   /// A highlight colour, as a swatch is named.
   String get highlightPink;
 
+  /// The selection bar's button that reads aloud from the selection.
+  String get selectionListen;
+
+  /// The selection bar's dot that highlights the passage in a colour.
+  String get highlightInYellow;
+
+  /// The selection bar's dot that highlights the passage in a colour.
+  String get highlightInGreen;
+
+  /// The selection bar's dot that highlights the passage in a colour.
+  String get highlightInBlue;
+
+  /// The selection bar's dot that highlights the passage in a colour.
+  String get highlightInPink;
+
+  /// The Android apps that take a selection's text: the row and its sheet.
+  String get otherApps;
+
+  /// Under [otherApps]: what they are, and [count] of them.
+  String otherAppsCount(int count);
+
+  /// Over the pinned ones, in the sheet of [otherApps].
+  String get otherAppsPinned;
+
+  /// Over the others, in the sheet of [otherApps].
+  String get otherAppsAll;
+
+  /// At the foot of the sheet of [otherApps]: what its pins do.
+  String get otherAppsPinHint;
+
+  /// [app], a name, is gone or did not take the text handed to it.
+  String otherAppsFailed(String app);
+
+  /// The arrow from [otherApps] to the sheet of [tabMore].
+  String get otherAppsBack;
+
   /// A highlight's action: copies its passage.
   String get highlightCopy;
 
@@ -2771,7 +2840,18 @@ abstract base class Strings {
   String get navigationScopeDevice;
   String get tabMore;
   String get navigationPhoneBar;
-  String get navigationPhoneBarHint;
+
+  /// The sections of Settings → Navigation, the moves of a place's menu, and
+  /// why one is refused.
+  String get navigationSectionBar;
+  String get navigationSectionMore;
+  String get navigationSectionHidden;
+  String get navigationNothingHidden;
+  String get navigationMoveToBar;
+  String get navigationMoveUnderMore;
+  String get navigationBarFull;
+  String get navigationLastInBar;
+  String navigationNotInBar(String place);
   String backToPlace(String place);
   String get morePlaces;
   String get moreImportConvert;
@@ -3504,6 +3584,16 @@ abstract base class Strings {
 
   /// Stars, a review or a read state could not be written.
   String get shelfVerdictFailed;
+
+  /// Puts a copy of a book, or of the books selected, where the user says.
+  String get shelfSaveCopy;
+
+  /// What was asked of [total] books was not done to [failed] of them.
+  String shelfBatchFailed(int failed, int total);
+
+  /// Why a book cannot be deleted from the Books while the library's trash is
+  /// off.
+  String get shelfTrashOff;
 
   /// Opens the book at a passage marked.
   String get shelfOpenPlace;

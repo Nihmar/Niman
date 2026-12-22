@@ -32,11 +32,12 @@ final class TreeCreateRow extends StatelessWidget {
     return Container(
       key: const Key('tree-create-row'),
       constraints: BoxConstraints(minHeight: metrics.height),
-      padding: EdgeInsets.only(left: depth * metrics.indent + 8),
+      padding: EdgeInsets.only(left: metrics.rowStart(depth)),
       child: Row(
         children: [
+          SizedBox(width: metrics.chevronSlot),
           SizedBox(
-            width: metrics.leading,
+            width: metrics.iconSlot,
             child: Icon(
               creating.isDir
                   ? Icons.create_new_folder_outlined

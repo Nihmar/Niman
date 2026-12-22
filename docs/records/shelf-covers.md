@@ -11,7 +11,8 @@ wherever a book is: first the Reading row of the Shelf, later its grid.
   the first picture of the first document of the spine, but only when that
   document is small (256 KiB): a cover page is a few lines of markup, and
   nothing else is worth opening a book's text for. Otherwise the book has no
-  cover.
+  cover. A cover can be written into the book from its page
+  ([EPUB reader](epub-reader.md#setting-a-books-cover)).
 - **Comic**: the page `ComicInfo.xml` marks `FrontCover`, else page 1.
 - **PDF**: page 1, rendered by pdfium at the size it needs, on white, as
   pdfrx *background work* so the pages a reader has on screen go first. The

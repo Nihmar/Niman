@@ -904,6 +904,108 @@ final class SerbianStrings extends Strings {
   String get epubReviewKeepWriting => 'Настави писање';
 
   @override
+  String get epubCoverMenu => 'Постави насловну страну…';
+
+  @override
+  String get epubCoverTitle => 'Постави насловну страну';
+
+  @override
+  String get epubCoverCurrent => 'Тренутна насловна страна';
+
+  @override
+  String get epubCoverNew => 'Нова насловна страна';
+
+  @override
+  String get epubCoverChoose => 'Изабери слику…';
+
+  @override
+  String get epubCoverPaste => 'Налепи слику';
+
+  @override
+  String get epubCoverLink => 'Адреса слике';
+
+  @override
+  String get epubCoverClipboardEmpty => 'У остави нема слике.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Ово није слика коју Niman може да прочита.';
+
+  @override
+  String get epubCoverTooLarge => 'Ова слика је превелика.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'Ова књига се уређује или има несачуване измене. Сачувајте их или '
+      'одбаците, па покушајте поново.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'Књига се у међувремену променила на диску и ништа није уписано. '
+      'Покушајте поново.';
+
+  @override
+  String get epubCoverSet => 'Насловна страна је постављена.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Насловна страна је постављена. Књига каква је била налази се у смећу.';
+
+  @override
+  String get epubDetailsMenu => 'Уреди детаље…';
+
+  @override
+  String get epubDetailsTitle => 'Уреди детаље';
+
+  @override
+  String get epubDetailsTitleMissing => 'Књига мора имати наслов.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Додај аутора';
+
+  @override
+  String get epubDetailsSortedAs => 'Сортирано као';
+
+  @override
+  String get epubDetailsNumber => 'Број';
+
+  @override
+  String get epubDetailsNumberWrong => 'Упишите број, на пример 3 или 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Година';
+
+  @override
+  String get epubDetailsYearWrong => 'Упишите годину цифрама, на пример 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Издавач';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Упишите код језика, на пример sr, en или pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Теме';
+
+  @override
+  String get epubDetailsAddSubject => 'Додај тему';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Овај опис има обликовање које се губи ако га промените.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Сачувано у књизи. Књига каква је била налази се у смећу.';
+
+  @override
+  String get shelfDescriptionMore => 'Прикажи више';
+
+  @override
+  String get shelfDescriptionLess => 'Прикажи мање';
+
+  @override
   String get epubReviewUnplacedNote => 'Није смештено: остаје у вашем нацрту';
 
   @override
@@ -5070,6 +5172,44 @@ final class SerbianStrings extends Strings {
   String get highlightPink => 'Розе';
 
   @override
+  String get selectionListen => 'Слушај';
+
+  @override
+  String get highlightInYellow => 'Истакни жутом';
+
+  @override
+  String get highlightInGreen => 'Истакни зеленом';
+
+  @override
+  String get highlightInBlue => 'Истакни плавом';
+
+  @override
+  String get highlightInPink => 'Истакни розом';
+
+  @override
+  String get otherApps => 'Друге апликације';
+
+  @override
+  String otherAppsCount(int count) =>
+      'Преводиоци, асистенти, претрага · $count';
+
+  @override
+  String get otherAppsPinned => 'Закачене';
+
+  @override
+  String get otherAppsAll => 'Све';
+
+  @override
+  String get otherAppsPinHint =>
+      'Чиода ставља апликацију на први лист, изнад „Друге апликације“.';
+
+  @override
+  String otherAppsFailed(String app) => '$app није могла да преузме текст';
+
+  @override
+  String get otherAppsBack => 'Назад на Више';
+
+  @override
   String get highlightCopy => 'Копирај';
 
   @override
@@ -5099,8 +5239,8 @@ final class SerbianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Редослед навигације и одредишта која приказује. Скривено одредиште '
-      'остаје у палети команди.';
+      'Превуците место где желите; скривено остаје у палети команди. На '
+      'рачунару колона слева приказује сва осим скривених, овим редом.';
 
   @override
   String get navigationScopeLibrary => 'Ова библиотека';
@@ -5113,8 +5253,24 @@ final class SerbianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Трака телефона';
   @override
-  String get navigationPhoneBarHint =>
-      'У траци је највише четири места, остала су под „Више“.';
+  String get navigationSectionBar => 'У траци';
+  @override
+  String get navigationSectionMore => 'Под „Више“';
+  @override
+  String get navigationSectionHidden => 'Скривена';
+  @override
+  String get navigationNothingHidden => 'Ништа није скривено';
+  @override
+  String get navigationMoveToBar => 'Премести у траку';
+  @override
+  String get navigationMoveUnderMore => 'Премести под „Више“';
+  @override
+  String get navigationBarFull =>
+      'У траку стају четири места: прво једно извадите';
+  @override
+  String get navigationLastInBar => 'Једно место увек остаје у траци';
+  @override
+  String navigationNotInBar(String place) => '$place не може бити у траци';
   @override
   String backToPlace(String place) => 'назад на $place';
   @override
@@ -5506,8 +5662,8 @@ final class SerbianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Превуците ручицу да промените редослед. Прекидач приказује или скрива '
-      'плочицу на сваком уређају.';
+      'Задржите плочицу, па је превуците да бисте је померили. Превуците '
+      'њен угао да бисте променили величину.';
 
   @override
   String get homeActionAdd => 'Додај радњу';
@@ -6819,6 +6975,14 @@ final class SerbianStrings extends Strings {
   String get shelfBookDetails => 'О књизи';
   @override
   String get shelfVerdictFailed => 'Белешка књиге није могла да се запише';
+  @override
+  String get shelfSaveCopy => 'Сачувај копију…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Није успело за $failed од $total књига';
+  @override
+  String get shelfTrashOff =>
+      'Кош је искључен: књига обрисана овде не би могла да се врати';
   @override
   String get shelfOpenPlace => 'Отвори место';
   @override

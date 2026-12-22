@@ -19,8 +19,8 @@ final class DockToggle extends StatefulWidget {
   /// Whether the panel shows.
   final bool on;
 
-  /// Shows or hides the panel.
-  final VoidCallback onPressed;
+  /// Shows or hides the panel; null where there is nothing it could show.
+  final VoidCallback? onPressed;
 
   @override
   State<DockToggle> createState() => _DockToggleState();

@@ -816,6 +816,107 @@ final class TurkishStrings extends Strings {
   String get epubReviewKeepWriting => 'Yazmaya devam et';
 
   @override
+  String get epubCoverMenu => 'Kapağı ayarla…';
+
+  @override
+  String get epubCoverTitle => 'Kapağı ayarla';
+
+  @override
+  String get epubCoverCurrent => 'Şimdiki kapak';
+
+  @override
+  String get epubCoverNew => 'Yeni kapak';
+
+  @override
+  String get epubCoverChoose => 'Bir resim seç…';
+
+  @override
+  String get epubCoverPaste => 'Bir resim yapıştır';
+
+  @override
+  String get epubCoverLink => 'Bir resmin adresi';
+
+  @override
+  String get epubCoverClipboardEmpty => 'Panoda resim yok.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Bu, Niman’ın okuyabildiği bir resim değil.';
+
+  @override
+  String get epubCoverTooLarge => 'Bu resim çok büyük.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'Bu kitap düzenleniyor veya kaydedilmemiş değişiklikleri var. Onları '
+      'kaydedin veya geri alın, sonra yeniden deneyin.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'Bu arada kitap diskte değişti ve hiçbir şey yazılmadı. Yeniden deneyin.';
+
+  @override
+  String get epubCoverSet => 'Kapak ayarlandı.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Kapak ayarlandı. Kitabın eski hâli çöp kutusunda.';
+
+  @override
+  String get epubDetailsMenu => 'Ayrıntıları düzenle…';
+
+  @override
+  String get epubDetailsTitle => 'Ayrıntıları düzenle';
+
+  @override
+  String get epubDetailsTitleMissing => 'Bir kitabın adı olmalı.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Yazar ekle';
+
+  @override
+  String get epubDetailsSortedAs => 'Sıralama adı';
+
+  @override
+  String get epubDetailsNumber => 'Numara';
+
+  @override
+  String get epubDetailsNumberWrong => '3 veya 2.5 gibi bir sayı yazın.';
+
+  @override
+  String get epubDetailsYear => 'Yıl';
+
+  @override
+  String get epubDetailsYearWrong => 'Yılı rakamla yazın, örneğin 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Yayınevi';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'tr, en veya pt-BR gibi bir dil kodu yazın.';
+
+  @override
+  String get epubDetailsSubjects => 'Konular';
+
+  @override
+  String get epubDetailsAddSubject => 'Konu ekle';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Bu açıklamada biçimlendirme var; değiştirirseniz kaybolur.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Kitaba kaydedildi. Kitabın eski hâli çöp kutusunda.';
+
+  @override
+  String get shelfDescriptionMore => 'Daha fazla göster';
+
+  @override
+  String get shelfDescriptionLess => 'Daha az göster';
+
+  @override
   String get epubReviewUnplacedNote => 'Yerleştirilmedi: taslağınızda kalıyor';
 
   @override
@@ -4936,6 +5037,44 @@ final class TurkishStrings extends Strings {
   String get highlightPink => 'Pembe';
 
   @override
+  String get selectionListen => 'Dinle';
+
+  @override
+  String get highlightInYellow => 'Sarıyla vurgula';
+
+  @override
+  String get highlightInGreen => 'Yeşille vurgula';
+
+  @override
+  String get highlightInBlue => 'Maviyle vurgula';
+
+  @override
+  String get highlightInPink => 'Pembeyle vurgula';
+
+  @override
+  String get otherApps => 'Diğer uygulamalar';
+
+  @override
+  String otherAppsCount(int count) =>
+      'Çevirmenler, asistanlar, arama: $count uygulama';
+
+  @override
+  String get otherAppsPinned => 'Sabitlenenler';
+
+  @override
+  String get otherAppsAll => 'Tümü';
+
+  @override
+  String get otherAppsPinHint =>
+      'Raptiye, uygulamayı ilk sayfada “Diğer uygulamalar”ın üstüne koyar.';
+
+  @override
+  String otherAppsFailed(String app) => '$app metni alamadı';
+
+  @override
+  String get otherAppsBack => 'Daha fazla’ya dön';
+
+  @override
   String get highlightCopy => 'Kopyala';
 
   @override
@@ -4965,8 +5104,9 @@ final class TurkishStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Gezinmenin sırası ve gösterdiği hedefler. Gizlenen bir hedef komut '
-      'paletinde kalır.';
+      'Bir yeri istediğiniz yere sürükleyin; gizlenen bir yer komut paletinde '
+      'kalır. Bilgisayarda soldaki sütun, gizliler dışında hepsini bu sırayla '
+      'gösterir.';
 
   @override
   String get navigationScopeLibrary => 'Bu kitaplık';
@@ -4979,8 +5119,23 @@ final class TurkishStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Telefon çubuğu';
   @override
-  String get navigationPhoneBarHint =>
-      'Çubukta en fazla dört yer durur, diğerleri Daha fazla altındadır.';
+  String get navigationSectionBar => 'Çubukta';
+  @override
+  String get navigationSectionMore => 'Daha fazla altında';
+  @override
+  String get navigationSectionHidden => 'Gizli';
+  @override
+  String get navigationNothingHidden => 'Gizli bir şey yok';
+  @override
+  String get navigationMoveToBar => 'Çubuğa taşı';
+  @override
+  String get navigationMoveUnderMore => 'Daha fazla altına taşı';
+  @override
+  String get navigationBarFull => 'Çubuk dört yer alır: önce birini çıkarın';
+  @override
+  String get navigationLastInBar => 'Çubukta her zaman bir yer kalır';
+  @override
+  String navigationNotInBar(String place) => '$place çubukta duramaz';
   @override
   String backToPlace(String place) => '$place sayfasına dön';
   @override
@@ -5373,8 +5528,8 @@ final class TurkishStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Sıralamak için bir tutamacı sürükleyin. Bir anahtar, kutucuğu her '
-      'cihazda gösterir veya gizler.';
+      'Bir kutucuğu taşımak için basılı tutup sürükleyin. Boyutlandırmak '
+      'için köşesini sürükleyin.';
 
   @override
   String get homeActionAdd => 'Eylem ekle';
@@ -6685,6 +6840,14 @@ final class TurkishStrings extends Strings {
   String get shelfBookDetails => 'Kitap hakkında';
   @override
   String get shelfVerdictFailed => 'Kitabın notu yazılamadı';
+  @override
+  String get shelfSaveCopy => 'Bir kopyasını kaydet…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      '$total kitaptan $failed tanesi için başarısız oldu';
+  @override
+  String get shelfTrashOff =>
+      'Çöp kutusu kapalı: buradan silinen bir kitap geri getirilemez';
   @override
   String get shelfOpenPlace => 'Yeri aç';
   @override

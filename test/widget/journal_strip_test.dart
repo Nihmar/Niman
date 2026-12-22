@@ -80,6 +80,34 @@ void main() {
     expect(find.byKey(const Key('journal-next')), findsOne);
   });
 
+  for (final scale in [1.0, 1.6]) {
+    testWidgets('fits any width a pane has, with text x$scale, and moves '
+        'through the days still', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      for (var width = 200.0; width <= 700; width += 20) {
+        tester.view.physicalSize = Size(width, 700);
+        final calls = await pump(
+          tester,
+          day: today,
+          days: [DateTime(2026, 9, 21), today],
+        );
+        expect(tester.takeException(), isNull, reason: 'at $width');
+        await tester.tap(find.byKey(const Key('journal-previous')));
+        expect(calls, ['previous'], reason: 'at $width');
+        expect(
+          find.text('Mon 21'),
+          (width - 12) / scale >= JournalStrip.sidesWidth
+              ? findsOne
+              : findsNothing,
+          reason: 'at $width',
+        );
+      }
+    });
+  }
+
   testWidgets('today: its date, the badge, and nowhere further', (
     tester,
   ) async {

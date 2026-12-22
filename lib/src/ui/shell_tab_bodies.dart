@@ -13,6 +13,7 @@ import 'package:niman/src/todo/reminders.dart';
 import 'package:niman/src/transcription/transcription_models.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/capture/capture_flow.dart';
+import 'package:niman/src/ui/export_seams.dart';
 import 'package:niman/src/ui/home/action_runner.dart';
 import 'package:niman/src/ui/home/home_host.dart';
 import 'package:niman/src/ui/home/home_note_action.dart';
@@ -34,6 +35,7 @@ import 'package:niman/src/ui/shell_empty_library.dart';
 import 'package:niman/src/ui/shell_files_pane.dart';
 import 'package:niman/src/ui/shell_journal_ui.dart';
 import 'package:niman/src/ui/shell_library_menu.dart';
+import 'package:niman/src/ui/shell_marked_actions.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/shell_navigation_state.dart';
 import 'package:niman/src/ui/shell_phone_chrome.dart';
@@ -85,6 +87,8 @@ final class ShellTabBodies {
     required this.templateFlow,
     required this.captureFlow,
     required this.treeMenus,
+    required this.marked,
+    required this.seams,
     required this.syncActions,
     required this.windows,
     required this.host,
@@ -176,6 +180,12 @@ final class ShellTabBodies {
 
   /// The tree's menus: the rail's New runs its create flow.
   final ShellTreeMenus treeMenus;
+
+  /// What is done to several files together: the Books delete through it.
+  final ShellMarkedActions marked;
+
+  /// The system's dialogs a copy of a book is saved through.
+  final ExportSeams seams;
 
   /// The sync's panel and run, which the library's menu opens.
   final ShellSyncActions syncActions;
@@ -313,13 +323,29 @@ final class ShellTabBodies {
       openPlace: (path, fragment) =>
           showNote(path, anchor: fragment, followsLink: true),
       unsaved: unsaved,
+      delete: (context, paths) => paths.length == 1
+          ? treeMenus.rows.delete(context, paths.single)
+          : marked.delete(context, paths),
+      saveFile: seams.saveExportFile,
+      pickFolder: seams.pickExportFolder,
     ),
     context: context,
     mounted: mounted,
   );
 
-  /// Offers Back to the tab on screen; true when it closed something.
-  bool tabTakesBack() => nav.tab == ShellTab.shelf && shelf.takeBack();
+  /// Offers Back to the page on screen, the one beside the notes too; true
+  /// when it closed something.
+  bool tabTakesBack() {
+    if (homeEditing.value && tabs.pageOn(ShellTab.home)) {
+      homeEditing.value = false;
+      return true;
+    }
+    return tabs.pageOn(ShellTab.shelf) && shelf.takeBack();
+  }
+
+  /// Whether the Home is being edited: Back ends that before anything else,
+  /// and the phone's `+` leaves the corners to the tiles.
+  final ValueNotifier<bool> homeEditing = ValueNotifier(false);
 
   /// The body for [tab], or a placeholder until its first visit (lazy so
   /// opening a library does not inflate all five tabs up front).
@@ -353,6 +379,7 @@ final class ShellTabBodies {
         host: _homeHost(controller),
         tab: nav.tabListenable,
         isShown: () => tabs.pageOn(ShellTab.home),
+        editing: homeEditing,
       ),
       // A wide window has the Journal's day page, beside its column.
       ShellTab.journal when wide() => journalUi().page(context()),

@@ -6,7 +6,8 @@ import 'package:niman/src/shelf/book_author.dart';
 import 'package:niman/src/shelf/book_details.dart';
 
 /// The details [info] gives a comic: its `Title`, else its `Series` with its
-/// `Number`; the `Writer`s as its authors. [fingerprint] is the file's.
+/// `Number`; the `Writer`s as its authors; its `Year` and `Publisher`.
+/// [fingerprint] is the file's.
 ///
 /// A comic whose archive carries no `ComicInfo.xml` ([info] null) has the
 /// details of nothing: the file's name stands for its title.
@@ -24,6 +25,8 @@ BookDetails comicBookDetails(ComicInfo? info, {String? fingerprint}) {
     ],
     series: named ? series : null,
     seriesIndex: named && numbered ? number : null,
+    year: info.year,
+    publisher: info.publisher,
     language: info.languageIso,
     fingerprint: fingerprint,
   );

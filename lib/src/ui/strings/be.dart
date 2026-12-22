@@ -902,6 +902,108 @@ final class BelarusianStrings extends Strings {
   String get epubReviewKeepWriting => 'Працягнуць пісаць';
 
   @override
+  String get epubCoverMenu => 'Задаць вокладку…';
+
+  @override
+  String get epubCoverTitle => 'Задаць вокладку';
+
+  @override
+  String get epubCoverCurrent => 'Цяперашняя вокладка';
+
+  @override
+  String get epubCoverNew => 'Новая вокладка';
+
+  @override
+  String get epubCoverChoose => 'Выбраць малюнак…';
+
+  @override
+  String get epubCoverPaste => 'Уставіць малюнак';
+
+  @override
+  String get epubCoverLink => 'Адрас малюнка';
+
+  @override
+  String get epubCoverClipboardEmpty => 'У буферы абмену няма малюнка.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Гэта не малюнак, які Niman можа прачытаць.';
+
+  @override
+  String get epubCoverTooLarge => 'Гэты малюнак занадта вялікі.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'Гэтая кніга рэдагуецца або мае незахаваныя змены. Захавайце або '
+      'адмяніце іх, а потым паўтарыце спробу.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'Тым часам кніга змянілася на дыску, і нічога не было запісана. '
+      'Паспрабуйце яшчэ раз.';
+
+  @override
+  String get epubCoverSet => 'Вокладка зададзена.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Вокладка зададзена. Кніга ў ранейшым выглядзе ў кошыку.';
+
+  @override
+  String get epubDetailsMenu => 'Змяніць звесткі…';
+
+  @override
+  String get epubDetailsTitle => 'Змяніць звесткі';
+
+  @override
+  String get epubDetailsTitleMissing => 'Кнізе патрэбна назва.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Дадаць аўтара';
+
+  @override
+  String get epubDetailsSortedAs => 'Упарадкаваць як';
+
+  @override
+  String get epubDetailsNumber => 'Нумар';
+
+  @override
+  String get epubDetailsNumberWrong => 'Напішыце лік, напрыклад 3 або 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Год';
+
+  @override
+  String get epubDetailsYearWrong => 'Напішыце год лічбамі, напрыклад 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Выдавец';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Напішыце код мовы, напрыклад be, en або pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Тэмы';
+
+  @override
+  String get epubDetailsAddSubject => 'Дадаць тэму';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Гэтае апісанне мае фарматаванне, якое знікне, калі яго змяніць.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Захавана ў кнізе. Кніга ў ранейшым выглядзе ў кошыку.';
+
+  @override
+  String get shelfDescriptionMore => 'Паказаць больш';
+
+  @override
+  String get shelfDescriptionLess => 'Паказаць менш';
+
+  @override
   String get epubReviewUnplacedNote => 'Не размешчана: застаецца ў чарнавіку';
 
   @override
@@ -5095,6 +5197,43 @@ final class BelarusianStrings extends Strings {
   String get highlightPink => 'Ружовы';
 
   @override
+  String get selectionListen => 'Слухаць';
+
+  @override
+  String get highlightInYellow => 'Вылучыць жоўтым';
+
+  @override
+  String get highlightInGreen => 'Вылучыць зялёным';
+
+  @override
+  String get highlightInBlue => 'Вылучыць сінім';
+
+  @override
+  String get highlightInPink => 'Вылучыць ружовым';
+
+  @override
+  String get otherApps => 'Іншыя праграмы';
+
+  @override
+  String otherAppsCount(int count) => 'Перакладчыкі, памочнікі, пошук · $count';
+
+  @override
+  String get otherAppsPinned => 'Замацаваныя';
+
+  @override
+  String get otherAppsAll => 'Усе';
+
+  @override
+  String get otherAppsPinHint =>
+      'Шпілька ставіць праграму на першы аркуш, над «Іншымі праграмамі».';
+
+  @override
+  String otherAppsFailed(String app) => '$app не змагла прыняць тэкст';
+
+  @override
+  String get otherAppsBack => 'Назад да «Яшчэ»';
+
+  @override
   String get highlightCopy => 'Капіраваць';
 
   @override
@@ -5124,8 +5263,9 @@ final class BelarusianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Парадак навігацыі і пункты, якія яна паказвае. Схаваны пункт застаецца '
-      'ў палітры каманд.';
+      'Перацягніце месца туды, дзе яно вам патрэбна; схаванае застаецца ў '
+      'палітры каманд. На камп’ютары слупок злева паказвае ўсе, акрамя '
+      'схаваных, у гэтым парадку.';
 
   @override
   String get navigationScopeLibrary => 'Гэтая бібліятэка';
@@ -5138,8 +5278,24 @@ final class BelarusianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Панэль тэлефона';
   @override
-  String get navigationPhoneBarHint =>
-      'У панэлі да чатырох месцаў, астатнія — у «Яшчэ».';
+  String get navigationSectionBar => 'У панэлі';
+  @override
+  String get navigationSectionMore => 'У «Яшчэ»';
+  @override
+  String get navigationSectionHidden => 'Схаваныя';
+  @override
+  String get navigationNothingHidden => 'Нічога не схавана';
+  @override
+  String get navigationMoveToBar => 'Перамясціць у панэль';
+  @override
+  String get navigationMoveUnderMore => 'Перамясціць у «Яшчэ»';
+  @override
+  String get navigationBarFull =>
+      'У панэль змяшчаецца чатыры месцы: спачатку прыбярыце адно';
+  @override
+  String get navigationLastInBar => 'Адно месца заўсёды застаецца ў панэлі';
+  @override
+  String navigationNotInBar(String place) => '$place не можа быць у панэлі';
   @override
   String backToPlace(String place) => 'назад да $place';
   @override
@@ -5533,8 +5689,8 @@ final class BelarusianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Цягніце за ручку, каб змяніць парадак. Пераключальнік паказвае ці '
-      'хавае плітку на ўсіх прыладах.';
+      'Утрымлівайце плітку, потым цягніце, каб перамясціць яе. Цягніце яе '
+      'вугал, каб змяніць памер.';
 
   @override
   String get homeActionAdd => 'Дадаць дзеянне';
@@ -6869,6 +7025,14 @@ final class BelarusianStrings extends Strings {
   String get shelfBookDetails => 'Пра кнігу';
   @override
   String get shelfVerdictFailed => 'Не ўдалося запісаць нататку кнігі';
+  @override
+  String get shelfSaveCopy => 'Захаваць копію…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Не атрымалася для $failed з $total кніг';
+  @override
+  String get shelfTrashOff =>
+      'Кошык выключаны: выдаленую тут кнігу нельга было б вярнуць';
   @override
   String get shelfOpenPlace => 'Адкрыць месца';
   @override

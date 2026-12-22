@@ -883,6 +883,109 @@ final class LithuanianStrings extends Strings {
   String get epubReviewKeepWriting => 'Rašyti toliau';
 
   @override
+  String get epubCoverMenu => 'Nustatyti viršelį…';
+
+  @override
+  String get epubCoverTitle => 'Nustatyti viršelį';
+
+  @override
+  String get epubCoverCurrent => 'Dabartinis viršelis';
+
+  @override
+  String get epubCoverNew => 'Naujas viršelis';
+
+  @override
+  String get epubCoverChoose => 'Pasirinkti paveikslėlį…';
+
+  @override
+  String get epubCoverPaste => 'Įklijuoti paveikslėlį';
+
+  @override
+  String get epubCoverLink => 'Paveikslėlio adresas';
+
+  @override
+  String get epubCoverClipboardEmpty => 'Iškarpinėje nėra paveikslėlio.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Tai nėra paveikslėlis, kurį Niman gali perskaityti.';
+
+  @override
+  String get epubCoverTooLarge => 'Šis paveikslėlis per didelis.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'Ši knyga redaguojama arba turi neišsaugotų pakeitimų. Išsaugokite '
+      'arba atmeskite juos, tada bandykite dar kartą.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'Tuo metu knyga diske pasikeitė ir nieko neįrašyta. Bandykite dar kartą.';
+
+  @override
+  String get epubCoverSet => 'Viršelis nustatytas.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Viršelis nustatytas. Knyga tokia, kokia buvo, yra šiukšlinėje.';
+
+  @override
+  String get epubDetailsMenu => 'Redaguoti informaciją…';
+
+  @override
+  String get epubDetailsTitle => 'Redaguoti informaciją';
+
+  @override
+  String get epubDetailsTitleMissing => 'Knygai reikia pavadinimo.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Pridėti autorių';
+
+  @override
+  String get epubDetailsSortedAs => 'Rikiuojama kaip';
+
+  @override
+  String get epubDetailsNumber => 'Numeris';
+
+  @override
+  String get epubDetailsNumberWrong =>
+      'Įrašykite skaičių, pavyzdžiui, 3 arba 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Metai';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Įrašykite metus skaitmenimis, pavyzdžiui, 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Leidykla';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Įrašykite kalbos kodą, pavyzdžiui, lt, en arba pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Temos';
+
+  @override
+  String get epubDetailsAddSubject => 'Pridėti temą';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Šis aprašymas turi formatavimą, kuris dings, jei jį pakeisite.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Išsaugota knygoje. Knyga tokia, kokia buvo, yra šiukšlinėje.';
+
+  @override
+  String get shelfDescriptionMore => 'Rodyti daugiau';
+
+  @override
+  String get shelfDescriptionLess => 'Rodyti mažiau';
+
+  @override
   String get epubReviewUnplacedNote => 'Nepadėta: lieka jūsų juodraštyje';
 
   @override
@@ -5080,6 +5183,43 @@ final class LithuanianStrings extends Strings {
   String get highlightPink => 'Rožinė';
 
   @override
+  String get selectionListen => 'Klausyti';
+
+  @override
+  String get highlightInYellow => 'Paryškinti geltonai';
+
+  @override
+  String get highlightInGreen => 'Paryškinti žaliai';
+
+  @override
+  String get highlightInBlue => 'Paryškinti mėlynai';
+
+  @override
+  String get highlightInPink => 'Paryškinti rožine';
+
+  @override
+  String get otherApps => 'Kitos programos';
+
+  @override
+  String otherAppsCount(int count) => 'Vertėjai, asistentai, paieška · $count';
+
+  @override
+  String get otherAppsPinned => 'Prisegtos';
+
+  @override
+  String get otherAppsAll => 'Visos';
+
+  @override
+  String get otherAppsPinHint =>
+      'Smeigtukas perkelia programą į pirmą lapą, virš „Kitos programos“.';
+
+  @override
+  String otherAppsFailed(String app) => '$app negalėjo priimti teksto';
+
+  @override
+  String get otherAppsBack => 'Atgal į Daugiau';
+
+  @override
   String get highlightCopy => 'Kopijuoti';
 
   @override
@@ -5109,8 +5249,9 @@ final class LithuanianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Naršymo tvarka ir rodomos paskirties vietos. Paslėpta lieka komandų '
-      'paletėje.';
+      'Nutempkite vietą ten, kur norite; paslėpta lieka komandų paletėje. '
+      'Kompiuteryje kairysis stulpelis rodo visas, išskyrus paslėptas, šia '
+      'tvarka.';
 
   @override
   String get navigationScopeLibrary => 'Ši biblioteka';
@@ -5123,8 +5264,24 @@ final class LithuanianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Telefono juosta';
   @override
-  String get navigationPhoneBarHint =>
-      'Juostoje telpa iki keturių vietų, kitos yra skiltyje „Daugiau“.';
+  String get navigationSectionBar => 'Juostoje';
+  @override
+  String get navigationSectionMore => 'Skiltyje „Daugiau“';
+  @override
+  String get navigationSectionHidden => 'Paslėptos';
+  @override
+  String get navigationNothingHidden => 'Nieko nepaslėpta';
+  @override
+  String get navigationMoveToBar => 'Perkelti į juostą';
+  @override
+  String get navigationMoveUnderMore => 'Perkelti į „Daugiau“';
+  @override
+  String get navigationBarFull =>
+      'Juostoje telpa keturios vietos: pirmiausia vieną išimkite';
+  @override
+  String get navigationLastInBar => 'Viena vieta visada lieka juostoje';
+  @override
+  String navigationNotInBar(String place) => '$place negali būti juostoje';
   @override
   String backToPlace(String place) => 'atgal į $place';
   @override
@@ -5516,8 +5673,8 @@ final class LithuanianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Vilkite rankenėlę, kad pakeistumėte tvarką. Jungiklis rodo arba '
-      'slepia plytelę visuose įrenginiuose.';
+      'Palaikykite plytelę nuspaudę ir vilkite, kad ją perkeltumėte. '
+      'Vilkite jos kampą, kad pakeistumėte dydį.';
 
   @override
   String get homeActionAdd => 'Pridėti veiksmą';
@@ -6860,6 +7017,14 @@ final class LithuanianStrings extends Strings {
   String get shelfBookDetails => 'Apie knygą';
   @override
   String get shelfVerdictFailed => 'Nepavyko įrašyti knygos užrašo';
+  @override
+  String get shelfSaveCopy => 'Išsaugoti kopiją…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Nepavyko $failed iš $total knygų';
+  @override
+  String get shelfTrashOff =>
+      'Šiukšlinė išjungta: čia ištrintos knygos nebūtų galima susigrąžinti';
   @override
   String get shelfOpenPlace => 'Atverti vietą';
   @override

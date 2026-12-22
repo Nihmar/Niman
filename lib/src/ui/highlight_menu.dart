@@ -29,16 +29,17 @@ final class _Colour extends _Choice {
 
 enum _Act implements _Choice { annotate, card, copy, link, remove }
 
-/// Highlights [annotation]'s passage through [source] (#626), in the colour
-/// last chosen; one that cannot be written says so.
+/// Highlights [annotation]'s passage through [source] (#626), in [colour], or
+/// in the one last chosen; one that cannot be written says so.
 Future<void> highlightPassage(
   BuildContext context,
   AnnotationMarkSource source,
-  Annotation annotation,
-) async {
+  Annotation annotation, {
+  HighlightColour? colour,
+}) async {
   final messenger = ScaffoldMessenger.of(context);
   try {
-    await source.highlight(annotation);
+    await source.highlight(annotation, colour: colour);
   } on Object {
     messenger.showSnackBar(SnackBar(content: Text(AppStrings.highlightFailed)));
   }

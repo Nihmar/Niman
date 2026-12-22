@@ -18,4 +18,8 @@ enum ShelfSort {
 
   /// By the date the file came, the newest first.
   added,
+
+  /// By the year they were published, the newest first; those of no known
+  /// year last.
+  year,
 }

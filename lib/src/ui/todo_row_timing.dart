@@ -64,14 +64,24 @@ List<Widget> todoRowTiming(
 /// today", "Due 7 Sep") so it can never be read as the reminder's date.
 /// The Home's tasks tile (#535) wears it too.
 final class TodoDueLabel extends StatelessWidget {
-  /// The label of a task due on [due], read on [today].
-  const new({required this.due, required this.today, super.key});
+  /// The label of a task due on [due], read on [today]; [short], the date
+  /// alone.
+  const new({
+    required this.due,
+    required this.today,
+    this.short = false,
+    super.key,
+  });
 
   /// The task's due date.
   final DateTime due;
 
   /// The day it is read on.
   final DateTime today;
+
+  /// Whether only the date is shown, its colour saying the rest: a narrow
+  /// row. A screen reader still hears the words.
+  final bool short;
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +100,13 @@ final class TodoDueLabel extends StatelessWidget {
         '${AppStrings.todoRowDue} ${todoShortDate(due, today)}',
     };
     final style = Theme.of(context).textTheme.bodySmall?.copyWith(color: color);
-    return Text(label, style: style);
+    if (!short) return Text(label, style: style);
+    return Text(
+      todoShortDate(due, today),
+      semanticsLabel: label,
+      style: style,
+      maxLines: 1,
+    );
   }
 }
 

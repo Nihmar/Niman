@@ -1,40 +1,47 @@
-/// The phone's Home being edited (#535): the tiles in a list, a handle to
-/// reorder each and a switch to show it — on every device: a phone that
-/// wants its own picks *Only on this device* at the top.
+/// The phone's Home being edited (#535): the real tiles, each moved by
+/// pressing it a moment and dragging, sized by its corner, hidden by its ✕,
+/// and stepped from its menu by whoever cannot drag. The hidden tiles and
+/// the ones to add wait under them.
+///
+/// While a tile is dragged the others make room, and an outline stands where
+/// it will land at the size it will have. Nothing is written before the
+/// drop, nor by a drop that changes nothing. The sizes are the phone's own:
+/// the desktop's grid never moves for them.
 library;
 
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:niman/src/core/settings/features.dart';
+import 'package:flutter/services.dart';
+import 'package:niman/src/home/home_layout.dart';
+import 'package:niman/src/home/home_phone_size.dart';
 import 'package:niman/src/home/home_tile.dart';
-import 'package:niman/src/home/home_tile_feature.dart';
+import 'package:niman/src/home/home_tile_move.dart';
 import 'package:niman/src/library/session.dart';
-import 'package:niman/src/ui/app_switch.dart';
-import 'package:niman/src/ui/home/home_edit_dialogs.dart';
+import 'package:niman/src/ui/edge_scroll.dart';
+import 'package:niman/src/ui/home/home_add_panel.dart';
+import 'package:niman/src/ui/home/home_column_drag.dart';
+import 'package:niman/src/ui/home/home_column_layout.dart';
+import 'package:niman/src/ui/home/home_column_render.dart';
+import 'package:niman/src/ui/home/home_drop_ghost.dart';
+import 'package:niman/src/ui/home/home_edit_tile.dart';
 import 'package:niman/src/ui/home/home_editing.dart';
-import 'package:niman/src/ui/home/home_icons.dart';
-import 'package:niman/src/ui/home/home_scope_switch.dart';
+import 'package:niman/src/ui/home/home_phone_steps.dart';
+import 'package:niman/src/ui/home/home_resize_handle.dart';
+import 'package:niman/src/ui/home/home_tile_menu.dart';
 import 'package:niman/src/ui/home/home_tile_settings.dart';
-import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/pointer_density.dart';
 
-/// Opens the editor of [editing]'s Home, in [controller]'s library, as a
-/// page.
-Future<void> openHomeColumnEditor(
-  BuildContext context,
-  HomeEditing editing,
-  LibrarySession controller,
-) => Navigator.of(context).push(
-  MaterialPageRoute<void>(
-    builder: (_) => HomeColumnEditor(editing: editing, controller: controller),
-  ),
-);
-
-/// The list of tiles, as a page.
-final class HomeColumnEditor extends StatelessWidget {
-  /// Edits [editing]'s Home in [controller]'s library.
-  const new({required this.editing, required this.controller, super.key});
+/// The phone's column in edit mode, inside the Home's scroll view.
+final class HomeColumnEditor extends StatefulWidget {
+  /// Edits [editing]'s layout in [controller]'s library; [tile] draws a
+  /// tile's content.
+  const new({
+    required this.editing,
+    required this.controller,
+    required this.tile,
+    super.key,
+  });
 
   /// The Home being edited.
   final HomeEditing editing;
@@ -42,172 +49,217 @@ final class HomeColumnEditor extends StatelessWidget {
   /// The open library, for the tiles' settings.
   final LibrarySession controller;
 
-  void _reorder(List<HomeTile> tiles, int from, int to) {
-    final ids = [for (final t in tiles) t.id];
-    ids.insert(to, ids.removeAt(from));
-    unawaited(editing.change(editing.layout.ordered(ids)));
+  /// Draws one tile; `fit` asks it to take its content's height.
+  final Widget Function(HomeTile tile, {bool fit}) tile;
+
+  @override
+  State<HomeColumnEditor> createState() => _HomeColumnEditorState();
+}
+
+final class _HomeColumnEditorState extends State<HomeColumnEditor> {
+  final GlobalKey _column = GlobalKey();
+
+  /// The page's scroll position, as the edge scroller asks for it.
+  final ScrollController _page = ScrollController();
+  ScrollPosition? _position;
+
+  HomeColumnDrag? _drag;
+
+  /// Where the finger is, on screen.
+  Offset _pointer = Offset.zero;
+
+  late final EdgeScroller _scroller = EdgeScroller(
+    controller: () => _page,
+    velocity: _velocity,
+    onScrolled: _retarget,
+  );
+
+  HomeEditing get _editing => widget.editing;
+
+  RenderHomeColumn get _box =>
+      _column.currentContext!.findRenderObject()! as RenderHomeColumn;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final position = Scrollable.of(context).position;
+    if (position == _position) return;
+    if (_position case final old?) _page.detach(old);
+    _page.attach(_position = position);
   }
 
-  void _show(HomeTile tile, bool shown) {
-    final layout = editing.layout;
-    unawaited(
-      editing.change(
-        shown
-            ? layout.show(tile.id).settled(first: tile.id)
-            : layout.hide(tile.id),
-      ),
+  @override
+  void dispose() {
+    _scroller.stop();
+    if (_position case final position?) _page.detach(position);
+    _page.dispose();
+    super.dispose();
+  }
+
+  double _velocity() {
+    if (_drag == null || !mounted) return 0;
+    final view = Scrollable.of(context).context.findRenderObject();
+    if (view is! RenderBox) return 0;
+    return edgeScrollVelocity(
+      y: view.globalToLocal(_pointer).dy,
+      height: view.size.height,
     );
   }
+
+  int _indexOf(HomeLayout layout, String id) =>
+      layout.column.indexWhere((t) => t.id == id);
+
+  bool _start(String id, Offset at, {required bool resize}) {
+    final layout = _editing.layout;
+    final index = _indexOf(layout, id);
+    if (index < 0 || _drag != null) return false;
+    if (!resize && !pointerDense(Theme.of(context))) {
+      unawaited(HapticFeedback.mediumImpact());
+    }
+    _pointer = at;
+    setState(
+      () =>
+          _drag = HomeColumnDrag.start(layout, index, _box, at, resize: resize),
+    );
+    return true;
+  }
+
+  void _update(DragUpdateDetails details) {
+    _pointer = details.globalPosition;
+    _retarget();
+    _scroller.update();
+  }
+
+  /// Follows the finger: after it moved, or the page did under it.
+  void _retarget() {
+    final drag = _drag;
+    if (drag == null || !mounted) return;
+    setState(() => _drag = drag.to(_pointer, _editing.layout, _box));
+  }
+
+  void _end({required bool drop}) {
+    _scroller.stop();
+    final drag = _drag;
+    if (drag == null) return;
+    // Asked again of the Home shown now, which a sync may have moved on.
+    final layout = _editing.layout;
+    final target = drag.to(_pointer, layout, _box).target;
+    setState(() => _drag = null);
+    if (drop && target != layout) unawaited(_editing.change(target));
+  }
+
+  /// One step of the menu, on the tile [id] as it is now: a sync may have
+  /// changed it, or taken it away, while the menu was open.
+  void _step(String id, HomeTileMove move) {
+    final layout = _editing.layout;
+    final index = _indexOf(layout, id);
+    if (index < 0) return;
+    final tile = layout.column[index];
+    if (!(_moves(tile, index, layout.column.length)[move] ?? false)) return;
+    final next = switch (move) {
+      HomeTileMove.up => layout.moved(tile.id, index - 1),
+      HomeTileMove.down => layout.moved(tile.id, index + 1),
+      _ => layout.put(
+        tile.sizedOnPhone(
+          homePhoneSizeAfter(
+            tile,
+            move,
+            content: tile.kind!.phoneFits
+                ? _box.contentHeight(
+                    index,
+                    _box.widthOf(tile.phoneSize.columns),
+                  )
+                : 0,
+          ),
+        ),
+      ),
+    };
+    if (next != layout) unawaited(_editing.change(next));
+  }
+
+  /// The steps of the [index]th of [count] tiles' menus.
+  static HomeTileMoves _moves(HomeTile tile, int index, int count) => {
+    for (final move in const [
+      HomeTileMove.wider,
+      HomeTileMove.narrower,
+      HomeTileMove.taller,
+      HomeTileMove.shorter,
+    ])
+      move: tile.canSizeOnPhone(move),
+    HomeTileMove.up: index > 0,
+    HomeTileMove.down: index < count - 1,
+  };
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      key: const Key('home-column-editor'),
-      appBar: AppBar(
-        title: Text(AppStrings.homeEdit),
-        actions: [
-          TextButton(
-            key: const Key('home-reset'),
-            onPressed: () async {
-              if (await confirmHomeReset(context)) await editing.reset();
-            },
-            child: Text(AppStrings.homeReset),
-          ),
-        ],
-      ),
-      body: ListenableBuilder(
-        listenable: editing,
-        builder: (context, _) {
-          final tiles = editing.layout.editable;
-          return ReorderableListView.builder(
-            buildDefaultDragHandles: false,
-            padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
-            header: Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  HomeScopeSwitch(editing: editing),
-                  const SizedBox(height: 12),
-                  Text(
-                    AppStrings.homeColumnHint,
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                ],
-              ),
-            ),
-            footer: _AddSection(
-              editing: editing,
-              features: controller.librarySettings.features,
-            ),
-            itemCount: tiles.length,
-            onReorderItem: (from, to) => _reorder(tiles, from, to),
-            itemBuilder: (context, i) {
-              final tile = tiles[i];
-              return ListTile(
-                key: ValueKey(tile.id),
-                contentPadding: const EdgeInsets.only(right: 4),
-                leading: ReorderableDragStartListener(
-                  index: i,
-                  child: const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 12),
-                    child: Icon(Icons.drag_indicator),
-                  ),
-                ),
-                title: Row(
-                  children: [
-                    Icon(homeTileIcon(tile.kind!), size: 20),
-                    const SizedBox(width: 12),
-                    Expanded(child: Text(homeTileTitle(tile))),
-                  ],
-                ),
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (hasTileSettings(tile))
-                      IconButton(
-                        key: Key('home-settings-${tile.id}'),
-                        tooltip: AppStrings.homeTileSettings,
-                        onPressed: () => unawaited(
-                          openTileSettings(
-                            context,
-                            editing,
-                            tile,
-                            controller: controller,
-                          ),
-                        ),
-                        icon: const Icon(Icons.tune),
-                      ),
-                    AppSwitch(
-                      key: Key('home-switch-${tile.id}'),
-                      value: !tile.hidden,
-                      onChanged: (shown) => _show(tile, shown),
-                    ),
-                  ],
-                ),
-              );
-            },
-          );
-        },
-      ),
-    );
-  }
-}
-
-/// The kinds to add: the ones a Home holds several of, and the ones it
-/// holds none of yet.
-///
-/// A kind whose feature is off is not offered (#1109); the tiles the Home
-/// already holds are kept.
-final class _AddSection extends StatelessWidget {
-  const new({required this.editing, required this.features});
-
-  final HomeEditing editing;
-
-  final ValueListenable<Features> features;
-
-  @override
-  Widget build(BuildContext context) => ValueListenableBuilder<Features>(
-    valueListenable: features,
-    builder: (context, features, _) => _section(context, features),
-  );
-
-  Widget _section(BuildContext context, Features features) {
-    final layout = editing.layout;
-    final kinds = [
-      for (final kind in HomeTileKind.values)
-        if (tileKindIsOn(kind, features) &&
-            (kind.repeats || layout.tiles.every((t) => t.kind != kind)))
-          kind,
-    ];
-    final theme = Theme.of(context);
+    final drag = _drag;
+    final tiles = (drag?.target ?? _editing.layout).column;
+    final lifted = drag == null ? -1 : tiles.indexWhere((t) => t.id == drag.id);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(12, 20, 12, 4),
-          child: Text(
-            AppStrings.homeAddTiles.toUpperCase(),
-            style: theme.textTheme.labelMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-              letterSpacing: 0.4,
-            ),
-          ),
+        HomeColumnLayout(
+          key: _column,
+          slots: [for (final t in tiles) homeColumnSlot(t)],
+          tiles: [
+            for (final (i, t) in tiles.indexed)
+              _tile(t, _moves(t, i, tiles.length), lifted: i == lifted),
+          ],
+          handles: [
+            for (final t in tiles)
+              HomeResizeHandle(
+                key: Key('home-resize-${t.id}'),
+                size: thumbTarget,
+                hold: false,
+                onStart: (at) => _start(t.id, at, resize: true),
+                onUpdate: _update,
+                onEnd: _end,
+              ),
+          ],
+          lifted: lifted < 0
+              ? null
+              : (index: lifted, rect: drag!.rect, leftHandle: drag.leftHandle),
+          ghost: lifted < 0 ? null : const HomeDropGhost(),
+          minHeight: drag?.height ?? 0,
         ),
-        for (final kind in kinds)
-          ListTile(
-            key: Key('home-add-${kind.name}'),
-            leading: Icon(homeTileIcon(kind)),
-            title: Text(homeTileName(kind)),
-            trailing: const Icon(Icons.add),
-            onTap: () {
-              final next = layout.add(kind);
-              unawaited(
-                editing.change(next.settled(first: next.tiles.last.id)),
-              );
-            },
-          ),
+        const SizedBox(height: 12),
+        HomeAddPanel(
+          editing: _editing,
+          features: widget.controller.librarySettings.features,
+        ),
       ],
+    );
+  }
+
+  Widget _tile(HomeTile tile, HomeTileMoves moves, {required bool lifted}) {
+    void hide() => unawaited(_editing.change(_editing.layout.hide(tile.id)));
+    void settings() => unawaited(
+      openTileSettings(context, _editing, tile, controller: widget.controller),
+    );
+    return HomeEditTile(
+      key: Key('home-edit-${tile.id}'),
+      tile: tile,
+      content: widget.tile(tile, fit: tile.kind!.phoneFits),
+      lifted: lifted,
+      moves: moves,
+      toolsUnderTitle: tile.phoneSize.columns < HomeTile.phoneColumnCount,
+      onStart: (at) => _start(tile.id, at, resize: false),
+      onUpdate: _update,
+      onEnd: _end,
+      onMove: (move) => _step(tile.id, move),
+      onHide: hide,
+      onSettings: hasTileSettings(tile) ? settings : null,
+      onMenuAt: (at) => unawaited(
+        showHomeTileMenu(
+          context,
+          tile,
+          at,
+          moves: moves,
+          onMove: (move) => _step(tile.id, move),
+          onHide: hide,
+          onSettings: settings,
+        ),
+      ),
     );
   }
 }

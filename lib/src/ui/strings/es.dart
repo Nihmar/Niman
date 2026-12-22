@@ -865,6 +865,111 @@ final class SpanishStrings extends Strings {
   String get epubReviewKeepWriting => 'Seguir escribiendo';
 
   @override
+  String get epubCoverMenu => 'Establecer portada…';
+
+  @override
+  String get epubCoverTitle => 'Establecer portada';
+
+  @override
+  String get epubCoverCurrent => 'Portada actual';
+
+  @override
+  String get epubCoverNew => 'Portada nueva';
+
+  @override
+  String get epubCoverChoose => 'Elegir una imagen…';
+
+  @override
+  String get epubCoverPaste => 'Pegar una imagen';
+
+  @override
+  String get epubCoverLink => 'Dirección de una imagen';
+
+  @override
+  String get epubCoverClipboardEmpty =>
+      'No hay ninguna imagen en el portapapeles.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Esto no es una imagen que Niman pueda leer.';
+
+  @override
+  String get epubCoverTooLarge => 'Esta imagen es demasiado grande.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'Este libro se está editando o tiene cambios sin guardar. Guárdalos o '
+      'descártalos y vuelve a intentarlo.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'Mientras tanto, el libro cambió en el disco y no se escribió nada. '
+      'Inténtalo de nuevo.';
+
+  @override
+  String get epubCoverSet => 'Portada establecida.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Portada establecida. El libro tal como era está en la papelera.';
+
+  @override
+  String get epubDetailsMenu => 'Editar detalles…';
+
+  @override
+  String get epubDetailsTitle => 'Editar detalles';
+
+  @override
+  String get epubDetailsTitleMissing => 'Un libro necesita un título.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Añadir autor';
+
+  @override
+  String get epubDetailsSortedAs => 'Ordenado como';
+
+  @override
+  String get epubDetailsNumber => 'Número';
+
+  @override
+  String get epubDetailsNumberWrong =>
+      'Escribe un número, por ejemplo 3 o 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Año';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Escribe el año en cifras, por ejemplo 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Editorial';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Escribe un código de idioma, por ejemplo es, en o pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Temas';
+
+  @override
+  String get epubDetailsAddSubject => 'Añadir un tema';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Esta descripción tiene formato, que se pierde si la cambias.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Guardado en el libro. El libro tal como era está en la papelera.';
+
+  @override
+  String get shelfDescriptionMore => 'Mostrar más';
+
+  @override
+  String get shelfDescriptionLess => 'Mostrar menos';
+
+  @override
   String get epubReviewUnplacedNote => 'Sin colocar: se queda en tu borrador';
 
   @override
@@ -5078,6 +5183,46 @@ final class SpanishStrings extends Strings {
   String get highlightPink => 'Rosa';
 
   @override
+  String get selectionListen => 'Escuchar';
+
+  @override
+  String get highlightInYellow => 'Resaltar en amarillo';
+
+  @override
+  String get highlightInGreen => 'Resaltar en verde';
+
+  @override
+  String get highlightInBlue => 'Resaltar en azul';
+
+  @override
+  String get highlightInPink => 'Resaltar en rosa';
+
+  @override
+  String get otherApps => 'Otras aplicaciones';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Traductores, asistentes, búsqueda: 1 aplicación'
+      : 'Traductores, asistentes, búsqueda: $count aplicaciones';
+
+  @override
+  String get otherAppsPinned => 'Fijadas';
+
+  @override
+  String get otherAppsAll => 'Todas';
+
+  @override
+  String get otherAppsPinHint =>
+      'La chincheta pone una aplicación en la primera hoja, encima de «Otras '
+      'aplicaciones».';
+
+  @override
+  String otherAppsFailed(String app) => '$app no pudo recibir el texto';
+
+  @override
+  String get otherAppsBack => 'Volver a Más';
+
+  @override
   String get highlightCopy => 'Copiar';
 
   @override
@@ -5107,8 +5252,9 @@ final class SpanishStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'El orden de la navegación y los destinos que muestra. Uno oculto sigue '
-      'en la paleta de comandos.';
+      'Arrastra un lugar adonde lo quieras; uno oculto sigue en la paleta de '
+      'comandos. En un ordenador, la columna de la izquierda muestra todos '
+      'menos los ocultos, en este orden.';
 
   @override
   String get navigationScopeLibrary => 'Esta biblioteca';
@@ -5121,8 +5267,25 @@ final class SpanishStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Barra del teléfono';
   @override
-  String get navigationPhoneBarHint =>
-      'Hasta cuatro lugares están en la barra; los demás están en «Más».';
+  String get navigationSectionBar => 'En la barra';
+  @override
+  String get navigationSectionMore => 'En «Más»';
+  @override
+  String get navigationSectionHidden => 'Ocultos';
+  @override
+  String get navigationNothingHidden => 'No hay nada oculto';
+  @override
+  String get navigationMoveToBar => 'Mover a la barra';
+  @override
+  String get navigationMoveUnderMore => 'Mover a «Más»';
+  @override
+  String get navigationBarFull =>
+      'En la barra caben cuatro lugares: quita uno primero';
+  @override
+  String get navigationLastInBar => 'Un lugar se queda siempre en la barra';
+  @override
+  String navigationNotInBar(String place) =>
+      '$place no puede estar en la barra';
   @override
   String backToPlace(String place) => 'volver a $place';
   @override
@@ -5521,8 +5684,8 @@ final class SpanishStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Arrastra un asa para reordenar. Un interruptor muestra u oculta un '
-      'mosaico en todos los dispositivos.';
+      'Mantén pulsado un mosaico y arrástralo para moverlo. Arrastra su '
+      'esquina para cambiar su tamaño.';
 
   @override
   String get homeActionAdd => 'Añadir acción';
@@ -6845,6 +7008,15 @@ final class SpanishStrings extends Strings {
   String get shelfBookDetails => 'Ficha del libro';
   @override
   String get shelfVerdictFailed => 'No se pudo escribir la nota del libro';
+  @override
+  String get shelfSaveCopy => 'Guardar una copia…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Ha fallado en $failed de $total libros';
+  @override
+  String get shelfTrashOff =>
+      'La papelera está desactivada: un libro eliminado aquí no se podría '
+      'recuperar';
   @override
   String get shelfOpenPlace => 'Abrir el lugar';
   @override

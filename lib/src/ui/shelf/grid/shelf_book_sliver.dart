@@ -5,6 +5,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:niman/src/shelf/covers/cover_request.dart';
 import 'package:niman/src/shelf/grid/shelf_item.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
+import 'package:niman/src/ui/shelf/actions/shelf_book_actions.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_book_tile.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_origin_line.dart';
 
@@ -22,6 +23,7 @@ final class ShelfBookSliver extends StatelessWidget {
     this.onNearEnd,
     this.covers,
     this.origin,
+    this.actions,
     super.key,
   });
 
@@ -40,6 +42,9 @@ final class ShelfBookSliver extends StatelessWidget {
 
   /// What each tile's line of origin says.
   final ShelfOriginLabel? origin;
+
+  /// Each book's menu and the selection.
+  final ShelfBookActions? actions;
 
   /// The side margin of the grid.
   static const double margin = 16;
@@ -87,6 +92,7 @@ final class ShelfBookSliver extends StatelessWidget {
                   onOpen: onOpen,
                   covers: covers,
                   origin: origin,
+                  actions: actions,
                 );
               },
               childCount: items.length,

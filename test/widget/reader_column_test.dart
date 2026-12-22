@@ -69,6 +69,7 @@ void main() {
   late bool enabled;
   late double across;
   late String? active;
+  late bool open;
 
   ReaderContents contents() => ReaderContents(onPick: (_) {}, onLeave: () {})
     ..load([
@@ -79,11 +80,13 @@ void main() {
     enabled = true;
     across = 1000;
     active = '/a.pdf';
+    open = false;
     column = ReaderColumn()
       ..bind(
         enabled: () => enabled,
         across: () => across,
         active: () => active,
+        open: () => open,
       );
   });
   tearDown(() => column.dispose());
@@ -217,12 +220,73 @@ void main() {
   testWidgets('closing the panel from the column puts it away', (tester) async {
     final reader = await pump(tester);
     await press(tester, reader);
-    column.closePanel();
+    reader.close();
     await tester.pumpAndSettle();
     expect(column.held, isNull);
     expect(panel, findsNothing);
     expect(dock, findsOne);
     expect(reader.beside, isFalse);
+  });
+
+  group('with the side panel open', () {
+    setUp(() => open = true);
+
+    testWidgets('the panel is there without being asked for', (tester) async {
+      final reader = await pump(tester);
+      await tester.pumpAndSettle();
+      expect(column.held?.contents, same(reader));
+      expect(island, findsOne);
+      expect(panel, findsOne);
+      expect(dock, findsNothing);
+    });
+
+    testWidgets('shut by the reader it stays shut, for the next file too, and '
+        'the file keeps the column', (tester) async {
+      final reader = await pump(tester);
+      await tester.pumpAndSettle();
+      reader.close();
+      await tester.pumpAndSettle();
+      expect(column.held, isNull);
+      expect(column.reader?.contents, same(reader));
+
+      final next = contents();
+      addTearDown(next.dispose);
+      next.fit(1000, phone: false, unasked: true);
+      expect(next.beside, isFalse);
+    });
+
+    testWidgets('its place is kept while the file is read', (tester) async {
+      final reader = await pump(tester);
+      reader.expect(coming: true);
+      await tester.pumpAndSettle();
+      expect(column.held?.contents, same(reader));
+      expect(island, findsOne);
+      expect(panel, findsNothing);
+
+      reader.load([const ReaderContentsEntry(title: 'One')]);
+      await tester.pumpAndSettle();
+      expect(panel, findsOne);
+    });
+
+    testWidgets('a file that turns out to have no contents gives it back', (
+      tester,
+    ) async {
+      final reader = await pump(tester);
+      reader.expect(coming: true);
+      await tester.pumpAndSettle();
+      expect(island, findsOne);
+      reader.load(const []);
+      await tester.pumpAndSettle();
+      expect(column.held, isNull);
+      expect(island, findsNothing);
+      expect(reader.offers, isFalse);
+    });
+
+    test('a pane of its own does not open one by itself', () {
+      final reader = contents()..fit(1000, phone: false);
+      addTearDown(reader.dispose);
+      expect(reader.beside, isFalse);
+    });
   });
 
   testWidgets("a file's contents that arrive after the frame are told", (

@@ -69,6 +69,22 @@ final class ShelfBookQueries {
     );
   }
 
+  /// The paths of all the books that pass [where], in no order.
+  Future<List<String>> paths({
+    ShelfBookWhere where = const ShelfBookWhere(),
+  }) async {
+    if (where.isEmpty) return const [];
+    final (from, sources) = where.from;
+    final (conditions, values) = where.conditions;
+    final rows = await _db
+        .customSelect(
+          'SELECT n.path $from${_where(conditions)}',
+          variables: [...sources, ...values],
+        )
+        .get();
+    return [for (final row in rows) row.read<String>('path')];
+  }
+
   /// At most [limit] of the books [ids] that pass [where], in the order of
   /// [ids], from the one at [from]; each with its place in [ids].
   Future<List<({int place, ShelfBook book})>> ranked(
@@ -188,6 +204,20 @@ final class ShelfBookQueries {
         more: 'series IS NOT NULL',
       );
 
+  /// The publishers with [matching] in their name, in order.
+  Future<List<ShelfName>> publishers({
+    String matching = '',
+    int limit = 200,
+  }) => _names(
+    'SELECT min(publisher) AS name, publisher_key AS key, count(*) AS books '
+    'FROM $shelfBooksTable ',
+    name: 'publisher',
+    key: 'publisher_key',
+    matching: matching,
+    limit: limit,
+    more: 'publisher_key IS NOT NULL',
+  );
+
   Future<List<ShelfName>> _names(
     String select, {
     required String name,
@@ -235,6 +265,8 @@ final class ShelfBookQueries {
     },
     series: row.readNullable<String>('series'),
     seriesIndex: row.readNullable<String>('series_index'),
+    year: row.readNullable<int>('year'),
+    publisher: row.readNullable<String>('publisher'),
     language: row.readNullable<String>('language'),
     identifier: row.readNullable<String>('identifier'),
     fingerprint: row.readNullable<String>('fingerprint'),

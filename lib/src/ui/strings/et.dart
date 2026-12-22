@@ -848,6 +848,108 @@ final class EstonianStrings extends Strings {
   String get epubReviewKeepWriting => 'Jätka kirjutamist';
 
   @override
+  String get epubCoverMenu => 'Määra kaas…';
+
+  @override
+  String get epubCoverTitle => 'Määra kaas';
+
+  @override
+  String get epubCoverCurrent => 'Praegune kaas';
+
+  @override
+  String get epubCoverNew => 'Uus kaas';
+
+  @override
+  String get epubCoverChoose => 'Vali pilt…';
+
+  @override
+  String get epubCoverPaste => 'Kleebi pilt';
+
+  @override
+  String get epubCoverLink => 'Pildi aadress';
+
+  @override
+  String get epubCoverClipboardEmpty => 'Lõikelaual ei ole pilti.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'See ei ole pilt, mida Niman oskab lugeda.';
+
+  @override
+  String get epubCoverTooLarge => 'See pilt on liiga suur.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'Seda raamatut muudetakse või on selles salvestamata muudatusi. '
+      'Salvesta need või loobu neist ja proovi siis uuesti.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'Raamat muutus vahepeal kettal ja midagi ei kirjutatud. Proovi uuesti.';
+
+  @override
+  String get epubCoverSet => 'Kaas on määratud.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Kaas on määratud. Raamat sellisena, nagu see oli, on prügikastis.';
+
+  @override
+  String get epubDetailsMenu => 'Muuda andmeid…';
+
+  @override
+  String get epubDetailsTitle => 'Muuda andmeid';
+
+  @override
+  String get epubDetailsTitleMissing => 'Raamatul peab olema pealkiri.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Lisa autor';
+
+  @override
+  String get epubDetailsSortedAs => 'Järjestatakse kui';
+
+  @override
+  String get epubDetailsNumber => 'Number';
+
+  @override
+  String get epubDetailsNumberWrong => 'Kirjuta arv, näiteks 3 või 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Aasta';
+
+  @override
+  String get epubDetailsYearWrong => 'Kirjuta aasta numbritega, näiteks 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Kirjastus';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Kirjuta keelekood, näiteks et, en või pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Teemad';
+
+  @override
+  String get epubDetailsAddSubject => 'Lisa teema';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Sellel kirjeldusel on vormindus, mis läheb muutmisel kaotsi.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Raamatusse salvestatud. Raamat sellisena, nagu see oli, on '
+      'prügikastis.';
+
+  @override
+  String get shelfDescriptionMore => 'Näita rohkem';
+
+  @override
+  String get shelfDescriptionLess => 'Näita vähem';
+
+  @override
   String get epubReviewUnplacedNote => 'Paigutamata: jääb sinu mustandisse';
 
   @override
@@ -4949,6 +5051,45 @@ final class EstonianStrings extends Strings {
   String get highlightPink => 'Roosa';
 
   @override
+  String get selectionListen => 'Kuula';
+
+  @override
+  String get highlightInYellow => 'Tõsta esile kollasega';
+
+  @override
+  String get highlightInGreen => 'Tõsta esile rohelisega';
+
+  @override
+  String get highlightInBlue => 'Tõsta esile sinisega';
+
+  @override
+  String get highlightInPink => 'Tõsta esile roosaga';
+
+  @override
+  String get otherApps => 'Teised rakendused';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Tõlkijad, assistendid, otsing: 1 rakendus'
+      : 'Tõlkijad, assistendid, otsing: $count rakendust';
+
+  @override
+  String get otherAppsPinned => 'Kinnitatud';
+
+  @override
+  String get otherAppsAll => 'Kõik';
+
+  @override
+  String get otherAppsPinHint =>
+      'Nööpnõel toob rakenduse esimesele lehele, „Teiste rakenduste“ kohale.';
+
+  @override
+  String otherAppsFailed(String app) => '$app ei saanud teksti vastu võtta';
+
+  @override
+  String get otherAppsBack => 'Tagasi: Veel';
+
+  @override
   String get highlightCopy => 'Kopeeri';
 
   @override
@@ -4978,8 +5119,8 @@ final class EstonianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Navigeerimise järjekord ja sihtkohad, mida see näitab. Peidetud '
-      'sihtkoht jääb käsupaletti.';
+      'Lohista koht sinna, kuhu soovid; peidetud koht jääb käsupaletti. '
+      'Arvutis näitab vasak veerg selles järjekorras kõiki peale peidetute.';
 
   @override
   String get navigationScopeLibrary => 'See teek';
@@ -4992,8 +5133,23 @@ final class EstonianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Telefoni riba';
   @override
-  String get navigationPhoneBarHint =>
-      'Ribal on kuni neli kohta, ülejäänud on jaotises „Veel“.';
+  String get navigationSectionBar => 'Ribal';
+  @override
+  String get navigationSectionMore => 'Jaotises „Veel“';
+  @override
+  String get navigationSectionHidden => 'Peidetud';
+  @override
+  String get navigationNothingHidden => 'Midagi pole peidetud';
+  @override
+  String get navigationMoveToBar => 'Teisalda ribale';
+  @override
+  String get navigationMoveUnderMore => 'Teisalda jaotisse „Veel“';
+  @override
+  String get navigationBarFull => 'Ribale mahub neli kohta: võta enne üks ära';
+  @override
+  String get navigationLastInBar => 'Üks koht jääb alati ribale';
+  @override
+  String navigationNotInBar(String place) => '$place ei saa ribal olla';
   @override
   String backToPlace(String place) => 'tagasi: $place';
   @override
@@ -5383,8 +5539,8 @@ final class EstonianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Järjestuse muutmiseks lohista pidet. Lüliti näitab või peidab paani '
-      'igas seadmes.';
+      'Hoia paani all ja lohista seda liigutamiseks. Suuruse muutmiseks '
+      'lohista selle nurka.';
 
   @override
   String get homeActionAdd => 'Lisa toiming';
@@ -6688,6 +6844,15 @@ final class EstonianStrings extends Strings {
   String get shelfBookDetails => 'Raamatu teave';
   @override
   String get shelfVerdictFailed => 'Raamatu märget ei saanud kirjutada';
+  @override
+  String get shelfSaveCopy => 'Salvesta koopia…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Ebaõnnestus $total raamatust $failed puhul';
+  @override
+  String get shelfTrashOff =>
+      'Prügikast on välja lülitatud: siin kustutatud raamatut ei saaks '
+      'taastada';
   @override
   String get shelfOpenPlace => 'Ava koht';
   @override

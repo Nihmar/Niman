@@ -871,6 +871,109 @@ final class BulgarianStrings extends Strings {
   String get epubReviewKeepWriting => 'Продължи писането';
 
   @override
+  String get epubCoverMenu => 'Задай корица…';
+
+  @override
+  String get epubCoverTitle => 'Задай корица';
+
+  @override
+  String get epubCoverCurrent => 'Текуща корица';
+
+  @override
+  String get epubCoverNew => 'Нова корица';
+
+  @override
+  String get epubCoverChoose => 'Избери изображение…';
+
+  @override
+  String get epubCoverPaste => 'Постави изображение';
+
+  @override
+  String get epubCoverLink => 'Адрес на изображение';
+
+  @override
+  String get epubCoverClipboardEmpty => 'В клипборда няма изображение.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Това не е изображение, което Niman може да прочете.';
+
+  @override
+  String get epubCoverTooLarge => 'Това изображение е твърде голямо.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'Тази книга се редактира или има незапазени промени. Запазете ги или '
+      'ги откажете, след което опитайте отново.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'Междувременно книгата е променена на диска и нищо не е записано. '
+      'Опитайте отново.';
+
+  @override
+  String get epubCoverSet => 'Корицата е зададена.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Корицата е зададена. Книгата във вида, в който беше, е в кошчето.';
+
+  @override
+  String get epubDetailsMenu => 'Редактиране на данните…';
+
+  @override
+  String get epubDetailsTitle => 'Редактиране на данните';
+
+  @override
+  String get epubDetailsTitleMissing => 'Книгата трябва да има заглавие.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Добавяне на автор';
+
+  @override
+  String get epubDetailsSortedAs => 'Подредено като';
+
+  @override
+  String get epubDetailsNumber => 'Номер';
+
+  @override
+  String get epubDetailsNumberWrong => 'Напишете число, например 3 или 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Година';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Напишете годината с цифри, например 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Издател';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Напишете код на език, например bg, en или pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Теми';
+
+  @override
+  String get epubDetailsAddSubject => 'Добавяне на тема';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Това описание има форматиране, което се губи, ако го промените.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Запазено в книгата. Книгата във вида, в който беше, е в кошчето.';
+
+  @override
+  String get shelfDescriptionMore => 'Показване на още';
+
+  @override
+  String get shelfDescriptionLess => 'Показване на по-малко';
+
+  @override
   String get epubReviewUnplacedNote => 'Не е поставен: остава в черновата ви';
 
   @override
@@ -5036,6 +5139,45 @@ final class BulgarianStrings extends Strings {
   String get highlightPink => 'Розово';
 
   @override
+  String get selectionListen => 'Слушай';
+
+  @override
+  String get highlightInYellow => 'Маркирай в жълто';
+
+  @override
+  String get highlightInGreen => 'Маркирай в зелено';
+
+  @override
+  String get highlightInBlue => 'Маркирай в синьо';
+
+  @override
+  String get highlightInPink => 'Маркирай в розово';
+
+  @override
+  String get otherApps => 'Други приложения';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Преводачи, асистенти, търсене: 1 приложение'
+      : 'Преводачи, асистенти, търсене: $count приложения';
+
+  @override
+  String get otherAppsPinned => 'Закачени';
+
+  @override
+  String get otherAppsAll => 'Всички';
+
+  @override
+  String get otherAppsPinHint =>
+      'Кабърчето поставя приложението на първия лист, над „Други приложения“.';
+
+  @override
+  String otherAppsFailed(String app) => '$app не можа да приеме текста';
+
+  @override
+  String get otherAppsBack => 'Обратно към „Още“';
+
+  @override
   String get highlightCopy => 'Копирай';
 
   @override
@@ -5065,8 +5207,9 @@ final class BulgarianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Редът на навигацията и местата, които показва. Скритото място остава в '
-      'палитрата с команди.';
+      'Плъзнете място там, където го искате; скритото остава в палитрата с '
+      'команди. На компютър колоната вляво показва всички без скритите, в '
+      'този ред.';
 
   @override
   String get navigationScopeLibrary => 'Тази библиотека';
@@ -5079,8 +5222,24 @@ final class BulgarianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Лента на телефона';
   @override
-  String get navigationPhoneBarHint =>
-      'В лентата има до четири места, останалите са в „Още“.';
+  String get navigationSectionBar => 'В лентата';
+  @override
+  String get navigationSectionMore => 'В „Още“';
+  @override
+  String get navigationSectionHidden => 'Скрити';
+  @override
+  String get navigationNothingHidden => 'Нищо не е скрито';
+  @override
+  String get navigationMoveToBar => 'Преместване в лентата';
+  @override
+  String get navigationMoveUnderMore => 'Преместване в „Още“';
+  @override
+  String get navigationBarFull =>
+      'В лентата се събират четири места: първо извадете едно';
+  @override
+  String get navigationLastInBar => 'Едно място винаги остава в лентата';
+  @override
+  String navigationNotInBar(String place) => '$place не може да бъде в лентата';
   @override
   String backToPlace(String place) => 'назад към $place';
   @override
@@ -5479,8 +5638,8 @@ final class BulgarianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Плъзнете дръжката, за да пренаредите. Превключвателят показва или '
-      'скрива плочката на всяко устройство.';
+      'Задръжте плочка, после я плъзнете, за да я преместите. Плъзнете '
+      'ъгъла ѝ, за да промените размера.';
 
   @override
   String get homeActionAdd => 'Добавяне на действие';
@@ -6793,6 +6952,14 @@ final class BulgarianStrings extends Strings {
   @override
   String get shelfVerdictFailed =>
       'Бележката на книгата не можа да бъде записана';
+  @override
+  String get shelfSaveCopy => 'Запазване на копие…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Неуспешно за $failed от $total книги';
+  @override
+  String get shelfTrashOff =>
+      'Кошът е изключен: книга, изтрита оттук, не би могла да се върне';
   @override
   String get shelfOpenPlace => 'Отваряне на мястото';
   @override

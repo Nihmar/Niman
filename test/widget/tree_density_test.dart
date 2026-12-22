@@ -19,12 +19,17 @@ void main() {
 
   Future<Set<String>> pumpTree(
     WidgetTester tester,
-    VisualDensity density,
-  ) async {
+    VisualDensity density, {
+    Set<String> expanded = const <String>{},
+    List<String>? selected,
+    bool seed = true,
+  }) async {
     final toggled = <String>{};
-    await session.open('/lib', create: false);
-    await session.createFolder(parentPath: '', name: 'Docs');
-    await session.createNote(parentPath: '', name: 'nota', content: 'x');
+    if (seed) {
+      await session.open('/lib', create: false);
+      await session.createFolder(parentPath: '', name: 'Docs');
+      await session.createNote(parentPath: '', name: 'nota', content: 'x');
+    }
     await tester.pumpWidget(
       MaterialApp(
         theme: ThemeData(visualDensity: density),
@@ -32,9 +37,9 @@ void main() {
           body: NoteTree(
             controller: session,
             selectedPath: null,
-            expanded: const <String>{},
+            expanded: expanded,
             onToggle: toggled.add,
-            onSelect: (_) {},
+            onSelect: (note) => selected?.add(note.path),
           ),
         ),
       ),
@@ -53,9 +58,10 @@ void main() {
   ) async {
     final toggled = await pumpTree(tester, VisualDensity.compact);
     expect(rowOf(tester, 'nota.md').height, 28);
-    expect(tester.getTopLeft(find.text('nota.md')).dx, 8 + 24);
+    // Inset, chevron slot, icon slot.
+    expect(tester.getTopLeft(find.text('nota.md')).dx, 4 + 18 + 20);
     // The folder's name lines up with the note's.
-    expect(tester.getTopLeft(find.text('Docs')).dx, 8 + 24);
+    expect(tester.getTopLeft(find.text('Docs')).dx, 4 + 18 + 20);
 
     // The narrowed chevron still takes the click.
     await tester.tap(find.byIcon(Icons.chevron_right));
@@ -65,7 +71,62 @@ void main() {
   testWidgets('a touch screen keeps the thumb-sized rows', (tester) async {
     await pumpTree(tester, VisualDensity.standard);
     expect(rowOf(tester, 'nota.md').height, 40);
-    expect(tester.getTopLeft(find.text('nota.md')).dx, 8 + 48);
+    expect(tester.getTopLeft(find.text('nota.md')).dx, 48 + 24);
+    expect(tester.getTopLeft(find.text('Docs')).dx, 48 + 24);
+    // The chevron keeps its thumb-sized target.
+    expect(
+      tester.getSize(find.widgetWithIcon(IconButton, Icons.chevron_right)),
+      const Size(48, 40),
+    );
+  });
+
+  for (final density in [VisualDensity.compact, VisualDensity.standard]) {
+    testWidgets('icons of siblings stand in one column ($density)', (
+      tester,
+    ) async {
+      await pumpTree(tester, density);
+      final folder = find.byIcon(Icons.folder_outlined);
+      final note = find.byIcon(Icons.description_outlined);
+      expect(tester.getCenter(folder).dx, tester.getCenter(note).dx);
+      expect(
+        tester.getCenter(folder).dx,
+        greaterThan(tester.getCenter(find.byIcon(Icons.chevron_right)).dx),
+      );
+    });
+  }
+
+  testWidgets("a folder's icon says whether it is open", (tester) async {
+    await pumpTree(tester, VisualDensity.compact);
+    expect(find.byIcon(Icons.folder_outlined), findsOne);
+    expect(find.byIcon(Icons.folder_open_outlined), findsNothing);
+
+    await pumpTree(
+      tester,
+      VisualDensity.compact,
+      expanded: {'Docs'},
+      seed: false,
+    );
+    expect(find.byIcon(Icons.folder_outlined), findsNothing);
+    expect(find.byIcon(Icons.folder_open_outlined), findsOne);
+  });
+
+  testWidgets("a tap on a folder's icon is a tap on its row", (tester) async {
+    final selected = <String>[];
+    final toggled = await pumpTree(
+      tester,
+      VisualDensity.compact,
+      selected: selected,
+    );
+    await tester.tap(find.text('Docs'));
+    await tester.pumpAndSettle();
+    final byName = [...selected];
+    selected.clear();
+
+    await tester.tap(find.byIcon(Icons.folder_outlined));
+    await tester.pumpAndSettle();
+    expect(selected, byName);
+    expect(selected, ['Docs']);
+    expect(toggled, isEmpty);
   });
 
   Future<void> openMenu(WidgetTester tester, VisualDensity density) async {

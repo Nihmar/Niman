@@ -2,6 +2,7 @@
 /// over it.
 library;
 
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -94,6 +95,9 @@ final class _ReaderContentsScopeState extends State<ReaderContentsScope> {
         path: path,
         phone: phone,
         look: look,
+        toggle: () {
+          if (mounted) unawaited(widget.contents.toggle(this.context));
+        },
       );
     } else {
       column.update(claim, path: path, phone: phone, look: look);
@@ -109,7 +113,11 @@ final class _ReaderContentsScopeState extends State<ReaderContentsScope> {
     return LayoutBuilder(
       builder: (context, box) {
         final hosted = _hosted(context, look, phone: phone);
-        contents.fit(hosted ? _column!.across : box.maxWidth, phone: phone);
+        contents.fit(
+          hosted ? _column!.across : box.maxWidth,
+          phone: phone,
+          unasked: hosted && _column!.open,
+        );
         return ListenableBuilder(
           listenable: contents,
           builder: (context, child) => _ContentsAt(

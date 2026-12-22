@@ -23,6 +23,7 @@ final class ActionsTile extends StatelessWidget {
     required this.host,
     required this.actions,
     required this.revision,
+    this.narrow = false,
     super.key,
   });
 
@@ -34,6 +35,10 @@ final class ActionsTile extends StatelessWidget {
 
   /// The Home's revision.
   final int revision;
+
+  /// Whether the tile is half a phone wide: its buttons then spend less of
+  /// that on their own edges, their names wrapping between words.
+  final bool narrow;
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +77,16 @@ final class ActionsTile extends StatelessWidget {
         : homeActionLabel(action);
     final button = FilledButton.icon(
       key: Key('home-action-${action.id}'),
-      style: homeTileButtonStyle(context),
+      style: narrow
+          ? homeTileButtonStyle(context).copyWith(
+              padding: const WidgetStatePropertyAll(
+                EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+              ),
+              shape: WidgetStatePropertyAll(
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              ),
+            )
+          : homeTileButtonStyle(context),
       onPressed: () => host.runAction(action),
       icon: missing == null
           ? Icon(homeActionIcon(action), size: 18)

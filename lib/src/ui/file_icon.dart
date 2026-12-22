@@ -1,15 +1,33 @@
 import 'package:flutter/material.dart';
+import 'package:niman/src/calendar/calendar_txt_tokens.dart';
+import 'package:niman/src/todo/todo_txt_tokens.dart';
+import 'package:niman/src/ui/file_family.dart';
 
-/// The tree icon for a file, chosen by its extension.
+/// The icon for a file, chosen by its name or path.
 ///
 /// A note is a document, an image is an image: the icon says what the row
 /// opens as, which is the one thing the name does not always make
 /// obvious at a glance.
-IconData fileIconFor(String name) {
-  final dot = name.lastIndexOf('.');
-  final extension = dot <= 0 ? '' : name.substring(dot + 1).toLowerCase();
+IconData fileIconFor(String name) => fileFamilyOf(name).outline;
+
+/// The filled [fileIconFor], for the row of the current file.
+IconData currentFileIconFor(String name) => fileFamilyOf(name).filled;
+
+/// The family of the file [name], by its extension — and, among the `.txt`
+/// files, by the names the app reads as its task and event lists.
+FileFamily fileFamilyOf(String name) {
+  final base = name.substring(name.lastIndexOf('/') + 1);
+  final dot = base.lastIndexOf('.');
+  final extension = dot <= 0 ? '' : base.substring(dot + 1).toLowerCase();
   return switch (extension) {
-    'md' || 'markdown' || 'txt' || 'text' => Icons.description_outlined,
+    'md' || 'markdown' => FileFamily.note,
+    'txt' when isTodoTxtFile(base) => FileFamily.todo,
+    'txt' when isCalendarTxtFile(base) => FileFamily.calendar,
+    'txt' || 'text' => FileFamily.text,
+    'html' || 'htm' || 'xhtml' => FileFamily.web,
+    'epub' => FileFamily.book,
+    'pdf' => FileFamily.pdf,
+    'cbz' || 'cbr' || 'cb7' || 'cbt' => FileFamily.comic,
     'png' ||
     'jpg' ||
     'jpeg' ||
@@ -17,15 +35,35 @@ IconData fileIconFor(String name) {
     'webp' ||
     'bmp' ||
     'svg' ||
+    'tif' ||
+    'tiff' ||
     'heic' ||
-    'avif' => Icons.image_outlined,
-    'pdf' => Icons.picture_as_pdf_outlined,
-    'epub' => Icons.menu_book_outlined,
-    // The comic archives (`comicExtensions`, #1420).
-    'cbz' || 'cbr' || 'cb7' || 'cbt' => Icons.auto_stories_outlined,
-    'mp3' || 'wav' || 'm4a' || 'ogg' || 'flac' => Icons.audiotrack_outlined,
-    'mp4' || 'mov' || 'mkv' || 'webm' || 'avi' => Icons.movie_outlined,
-    'zip' || 'gz' || 'tar' || '7z' || 'rar' => Icons.folder_zip_outlined,
-    _ => Icons.insert_drive_file_outlined,
+    'avif' => FileFamily.image,
+    'mp3' ||
+    'wav' ||
+    'm4a' ||
+    'ogg' ||
+    'oga' ||
+    'opus' ||
+    'aac' ||
+    'flac' ||
+    '3gp' => FileFamily.audio,
+    'mp4' || 'm4v' || 'mov' || 'mkv' || 'webm' || 'avi' => FileFamily.video,
+    'zip' || 'gz' || 'tar' || '7z' || 'rar' => FileFamily.archive,
+    'csv' || 'tsv' || 'xls' || 'xlsx' || 'ods' => FileFamily.table,
+    'json' ||
+    'yaml' ||
+    'yml' ||
+    'toml' ||
+    'xml' ||
+    'css' ||
+    'js' ||
+    'ts' ||
+    'dart' ||
+    'py' ||
+    'sh' => FileFamily.code,
+    'doc' || 'docx' || 'odt' || 'rtf' => FileFamily.document,
+    'ppt' || 'pptx' || 'odp' => FileFamily.slides,
+    _ => FileFamily.other,
   };
 }

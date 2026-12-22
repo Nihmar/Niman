@@ -853,6 +853,110 @@ final class AlbanianStrings extends Strings {
   String get epubReviewKeepWriting => 'Vazhdo të shkruash';
 
   @override
+  String get epubCoverMenu => 'Vendos kopertinën…';
+
+  @override
+  String get epubCoverTitle => 'Vendos kopertinën';
+
+  @override
+  String get epubCoverCurrent => 'Kopertina e tanishme';
+
+  @override
+  String get epubCoverNew => 'Kopertina e re';
+
+  @override
+  String get epubCoverChoose => 'Zgjidh një imazh…';
+
+  @override
+  String get epubCoverPaste => 'Ngjit një imazh';
+
+  @override
+  String get epubCoverLink => 'Adresa e një imazhi';
+
+  @override
+  String get epubCoverClipboardEmpty =>
+      'Nuk ka imazh në kujtesën e fragmenteve.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Ky nuk është një imazh që Niman mund ta lexojë.';
+
+  @override
+  String get epubCoverTooLarge => 'Ky imazh është tepër i madh.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'Ky libër po redaktohet ose ka ndryshime të paruajtura. Ruajini ose '
+      'hiqini dhe pastaj provoni përsëri.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'Ndërkohë libri ndryshoi në disk dhe nuk u shkrua asgjë. Provoni sërish.';
+
+  @override
+  String get epubCoverSet => 'Kopertina u vendos.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Kopertina u vendos. Libri siç ishte është në kosh.';
+
+  @override
+  String get epubDetailsMenu => 'Redakto hollësitë…';
+
+  @override
+  String get epubDetailsTitle => 'Redakto hollësitë';
+
+  @override
+  String get epubDetailsTitleMissing => 'Një libër ka nevojë për titull.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Shto autor';
+
+  @override
+  String get epubDetailsSortedAs => 'Renditur si';
+
+  @override
+  String get epubDetailsNumber => 'Numri';
+
+  @override
+  String get epubDetailsNumberWrong =>
+      'Shkruani një numër, për shembull 3 ose 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Viti';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Shkruani vitin me shifra, për shembull 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Botuesi';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Shkruani një kod gjuhe, për shembull sq, en ose pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Temat';
+
+  @override
+  String get epubDetailsAddSubject => 'Shto një temë';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Ky përshkrim ka formatim, i cili humbet nëse e ndryshoni.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'U ruajt në libër. Libri siç ishte është në kosh.';
+
+  @override
+  String get shelfDescriptionMore => 'Shfaq më shumë';
+
+  @override
+  String get shelfDescriptionLess => 'Shfaq më pak';
+
+  @override
   String get epubReviewUnplacedNote => 'Nuk u vendos: mbetet në skicën tuaj';
 
   @override
@@ -5040,6 +5144,46 @@ final class AlbanianStrings extends Strings {
   String get highlightPink => 'Rozë';
 
   @override
+  String get selectionListen => 'Dëgjo';
+
+  @override
+  String get highlightInYellow => 'Thekso me të verdhë';
+
+  @override
+  String get highlightInGreen => 'Thekso me të gjelbër';
+
+  @override
+  String get highlightInBlue => 'Thekso me blu';
+
+  @override
+  String get highlightInPink => 'Thekso me rozë';
+
+  @override
+  String get otherApps => 'Aplikacione të tjera';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Përkthyes, asistentë, kërkim: 1 aplikacion'
+      : 'Përkthyes, asistentë, kërkim: $count aplikacione';
+
+  @override
+  String get otherAppsPinned => 'Të fiksuara';
+
+  @override
+  String get otherAppsAll => 'Të gjitha';
+
+  @override
+  String get otherAppsPinHint =>
+      'Gjilpëra e vendos një aplikacion në fletën e parë, mbi «Aplikacione të '
+      'tjera».';
+
+  @override
+  String otherAppsFailed(String app) => '$app nuk mundi ta merrte tekstin';
+
+  @override
+  String get otherAppsBack => 'Kthehu te Më shumë';
+
+  @override
   String get highlightCopy => 'Kopjo';
 
   @override
@@ -5069,8 +5213,9 @@ final class AlbanianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Renditja e navigimit dhe destinacionet që shfaq. Një i fshehur mbetet '
-      'në paletën e komandave.';
+      'Tërhiqni një vend ku e doni; një i fshehur mbetet në paletën e '
+      'komandave. Në kompjuter, shtylla majtas i shfaq të gjitha përveç të '
+      'fshehurave, në këtë renditje.';
 
   @override
   String get navigationScopeLibrary => 'Kjo bibliotekë';
@@ -5083,8 +5228,24 @@ final class AlbanianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Shiriti i telefonit';
   @override
-  String get navigationPhoneBarHint =>
-      'Deri në katër vende qëndrojnë në shirit, të tjerat janë te «Më shumë».';
+  String get navigationSectionBar => 'Në shirit';
+  @override
+  String get navigationSectionMore => 'Te «Më shumë»';
+  @override
+  String get navigationSectionHidden => 'Të fshehura';
+  @override
+  String get navigationNothingHidden => 'Asgjë nuk është fshehur';
+  @override
+  String get navigationMoveToBar => 'Zhvendos në shirit';
+  @override
+  String get navigationMoveUnderMore => 'Zhvendos te «Më shumë»';
+  @override
+  String get navigationBarFull => 'Shiriti mban katër vende: hiqni një më parë';
+  @override
+  String get navigationLastInBar => 'Një vend mbetet gjithmonë në shirit';
+  @override
+  String navigationNotInBar(String place) =>
+      '$place nuk mund të rrijë në shirit';
   @override
   String backToPlace(String place) => 'kthehu te $place';
   @override
@@ -5479,8 +5640,8 @@ final class AlbanianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Tërhiqni një dorezë për të rirenditur. Një çelës shfaq ose fsheh një '
-      'pllakë në çdo pajisje.';
+      'Mbani shtypur një pllakë dhe tërhiqeni për ta lëvizur. Tërhiqni '
+      'këndin e saj për ta ndryshuar madhësinë.';
 
   @override
   String get homeActionAdd => 'Shto veprim';
@@ -6806,6 +6967,15 @@ final class AlbanianStrings extends Strings {
   String get shelfBookDetails => 'Rreth librit';
   @override
   String get shelfVerdictFailed => 'Shënimi i librit nuk mund të shkruhej';
+  @override
+  String get shelfSaveCopy => 'Ruaj një kopje…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Dështoi për $failed nga $total libra';
+  @override
+  String get shelfTrashOff =>
+      'Koshi është çaktivizuar: një libër i fshirë këtu nuk do të mund të '
+      'kthehej';
   @override
   String get shelfOpenPlace => 'Hap vendin';
   @override

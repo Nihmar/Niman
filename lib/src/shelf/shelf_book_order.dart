@@ -14,7 +14,11 @@ enum ShelfBookOrder {
   series(['series_key', 'series_index_key', 'title_key', 'id']),
 
   /// By the date the file came, the newest first.
-  added(['added', 'id'], descending: true);
+  added(['added', 'id'], descending: true),
+
+  /// By the year they were published, the newest first, then by title; the
+  /// books that say none last.
+  year(['year_key', 'title_key', 'id']);
 
   new(this.columns, {this.descending = false});
 

@@ -299,6 +299,9 @@ final class NarrowShellLayout extends StatelessWidget {
   /// The line under the title: where Back goes, or the folder of a note
   /// opened from Notes, which says more.
   String? _secondLine(String folder) {
+    if (props.phone.backToMore) {
+      return AppStrings.backToPlace(AppStrings.tabMore);
+    }
     final back = props.phone.backTo;
     if (back.tab == ShellTab.files && folder != '.') return folder;
     return AppStrings.backToPlace(back.label);

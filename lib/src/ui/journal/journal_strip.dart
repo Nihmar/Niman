@@ -23,7 +23,8 @@ final class JournalStrip extends StatefulWidget {
   /// when [day] or [revision] (the library's) changes. [onPrevious] and
   /// [onNext] move; [onDay], when given, is the day's own tap (the
   /// calendar). [tallies] stands at the right where the strip is at least
-  /// [talliesWidth] wide. [compact] is the phone's shorter date.
+  /// [talliesWidth] wide. [compact] is the phone's shorter date, which a
+  /// narrow strip has too, its neighbours chevrons alone.
   const new({
     required this.day,
     required this.today,
@@ -39,6 +40,12 @@ final class JournalStrip extends StatefulWidget {
 
   /// The width the strip keeps its days apart from [tallies] at.
   static const double talliesWidth = 560;
+
+  /// The width the neighbours keep their days at, in text of its own size.
+  static const double sidesWidth = 320;
+
+  /// The width *Today* stands beside its date at.
+  static const double badgeWidth = 260;
 
   /// The entry's day.
   final DateTime day;
@@ -105,17 +112,28 @@ final class _JournalStripState extends State<JournalStrip> {
         border: Border(bottom: BorderSide(color: scheme.outlineVariant)),
       ),
       child: LayoutBuilder(
-        builder: (context, box) => _row(
-          context,
-          tallies: box.maxWidth >= JournalStrip.talliesWidth
-              ? widget.tallies
-              : null,
-        ),
+        builder: (context, box) {
+          // What the words have: larger ones need more of the strip.
+          final room = box.maxWidth / MediaQuery.textScalerOf(context).scale(1);
+          return _row(
+            context,
+            tallies: box.maxWidth >= JournalStrip.talliesWidth
+                ? widget.tallies
+                : null,
+            sides: room >= JournalStrip.sidesWidth,
+            badge: room >= JournalStrip.badgeWidth,
+          );
+        },
       ),
     );
   }
 
-  Widget _row(BuildContext context, {required Widget? tallies}) {
+  Widget _row(
+    BuildContext context, {
+    required Widget? tallies,
+    required bool sides,
+    required bool badge,
+  }) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final day = widget.day;
@@ -137,12 +155,20 @@ final class _JournalStripState extends State<JournalStrip> {
       children: [
         Tooltip(
           message: AppStrings.journalPrevious,
-          child: TextButton.icon(
+          child: TextButton(
             key: const Key('journal-previous'),
             onPressed: widget.onPrevious,
             style: TextButton.styleFrom(foregroundColor: side(before)),
-            icon: const Icon(Icons.chevron_left, size: 18),
-            label: Text(formatDateTime(before, 'ddd D'), style: small),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.chevron_left, size: 18),
+                if (sides) ...[
+                  const SizedBox(width: 4),
+                  Text(formatDateTime(before, 'ddd D'), style: small),
+                ],
+              ],
+            ),
           ),
         ),
         Expanded(
@@ -161,14 +187,14 @@ final class _JournalStripState extends State<JournalStrip> {
                 const SizedBox(width: 8),
                 Flexible(
                   child: Text(
-                    widget.compact
+                    widget.compact || !sides
                         ? formatDateTime(day, 'ddd D MMM YYYY')
                         : journalDayLabel(day),
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.titleSmall,
                   ),
                 ),
-                if (isToday) ...[
+                if (isToday && badge) ...[
                   const SizedBox(width: 8),
                   Container(
                     key: const Key('journal-today-badge'),
@@ -204,11 +230,13 @@ final class _JournalStripState extends State<JournalStrip> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  after == null ? '' : formatDateTime(after, 'ddd D'),
-                  style: small,
-                ),
-                const SizedBox(width: 4),
+                if (sides) ...[
+                  Text(
+                    after == null ? '' : formatDateTime(after, 'ddd D'),
+                    style: small,
+                  ),
+                  const SizedBox(width: 4),
+                ],
                 const Icon(Icons.chevron_right, size: 18),
               ],
             ),

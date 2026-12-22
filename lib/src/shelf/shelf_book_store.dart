@@ -94,13 +94,16 @@ final class ShelfBookStore {
         final title = _text(details.title);
         final series = _text(details.series);
         final index = series == null ? null : _text(details.seriesIndex);
+        final publisher = _text(details.publisher);
+        final year = details.year;
         final written = await _db.customUpdate(
           'UPDATE $shelfBooksTable SET state = $shelfBookRead, title = ?, '
           'title_key = coalesce(?, '
           '(SELECT name_key FROM notes WHERE notes.id = $shelfBooksTable.id)), '
           'authors = ?, author_key = ?, series = ?, series_key = ?, '
           'series_index = ?, series_index_key = ?, language = ?, '
-          'identifier = ?, fingerprint = ? $_asFound',
+          'identifier = ?, fingerprint = ?, year = ?, year_key = ?, '
+          'publisher = ?, publisher_key = ? $_asFound',
           variables: [
             Variable<String>(title),
             Variable<String>(title == null ? null : nameSortKey(title)),
@@ -121,6 +124,10 @@ final class ShelfBookStore {
             Variable<String>(_text(details.language)),
             Variable<String>(_text(details.identifier)),
             Variable<String>(details.fingerprint),
+            Variable<int>(year),
+            Variable.withInt(year == null ? shelfNoYearKey : -year),
+            Variable<String>(publisher),
+            Variable<String>(publisher == null ? null : nameSortKey(publisher)),
             ..._asFoundArgs(job),
           ],
         );

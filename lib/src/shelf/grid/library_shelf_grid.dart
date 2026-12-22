@@ -3,8 +3,10 @@ library;
 
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/reading/reading_finished.dart';
+import 'package:niman/src/shelf/grid/shelf_companion.dart';
 import 'package:niman/src/shelf/grid/shelf_companion_texts.dart';
 import 'package:niman/src/shelf/grid/shelf_counts.dart';
+import 'package:niman/src/shelf/grid/shelf_facts.dart';
 import 'package:niman/src/shelf/grid/shelf_facts_reader.dart';
 import 'package:niman/src/shelf/grid/shelf_filter.dart';
 import 'package:niman/src/shelf/grid/shelf_grid_source.dart';
@@ -46,24 +48,8 @@ final class LibraryShelfGrid implements ShelfGridSource {
   }) async {
     final (:facts, :companions) = await _facts.read();
     final reading = facts.reading(readingFinished);
-    var (:among, :except) = facts.narrow(filter, reading);
-    if (filter.reviewed || filter.annotated) {
-      final texts = await _texts.of(companions);
-      for (final ids in [
-        if (filter.reviewed) texts.reviewed,
-        if (filter.annotated) texts.annotated,
-      ]) {
-        among = among?.intersection(ids) ?? ids.difference(except);
-      }
-    }
-    final where = ShelfBookWhere(
-      kind: filter.kind,
-      author: filter.author?.key,
-      series: filter.series?.key,
-      text: filter.text,
-      among: among,
-      except: except,
-    );
+    final where = await _passing(filter, facts, companions, reading);
+    final ShelfBookWhere(:among, :except) = where;
     final first = [
       for (final id in switch (sort) {
         ShelfSort.lastRead => facts.opened,
@@ -104,10 +90,48 @@ final class LibraryShelfGrid implements ShelfGridSource {
     );
   }
 
+  @override
+  Future<List<String>> paths({ShelfFilter filter = ShelfFilter.none}) async {
+    final (:facts, :companions) = await _facts.read();
+    final reading = facts.reading(readingFinished);
+    return await _queries.paths(
+      where: await _passing(filter, facts, companions, reading),
+    );
+  }
+
+  /// The books that pass [filter]: what the index holds of them, and the sets
+  /// of ids [facts] and the texts of their [companions] make of the rest.
+  Future<ShelfBookWhere> _passing(
+    ShelfFilter filter,
+    ShelfFacts facts,
+    List<ShelfCompanion> companions,
+    Set<int> reading,
+  ) async {
+    var (:among, :except) = facts.narrow(filter, reading);
+    if (filter.reviewed || filter.annotated) {
+      final texts = await _texts.of(companions);
+      for (final ids in [
+        if (filter.reviewed) texts.reviewed,
+        if (filter.annotated) texts.annotated,
+      ]) {
+        among = among?.intersection(ids) ?? ids.difference(except);
+      }
+    }
+    return ShelfBookWhere(
+      kind: filter.kind,
+      author: filter.author?.key,
+      series: filter.series?.key,
+      text: filter.text,
+      among: among,
+      except: except,
+    );
+  }
+
   static ShelfBookOrder _order(ShelfSort sort, ShelfFilter filter) =>
       switch (sort) {
         ShelfSort.author => ShelfBookOrder.author,
         ShelfSort.added => ShelfBookOrder.added,
+        ShelfSort.year => ShelfBookOrder.year,
         ShelfSort.title || ShelfSort.lastRead || ShelfSort.rating =>
           // The volumes of one series read in their order.
           filter.series == null ? ShelfBookOrder.title : ShelfBookOrder.series,

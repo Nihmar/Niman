@@ -895,6 +895,108 @@ final class RomanianStrings extends Strings {
   String get epubReviewKeepWriting => 'Continuă să scrii';
 
   @override
+  String get epubCoverMenu => 'Setează coperta…';
+
+  @override
+  String get epubCoverTitle => 'Setează coperta';
+
+  @override
+  String get epubCoverCurrent => 'Coperta actuală';
+
+  @override
+  String get epubCoverNew => 'Coperta nouă';
+
+  @override
+  String get epubCoverChoose => 'Alege o imagine…';
+
+  @override
+  String get epubCoverPaste => 'Lipește o imagine';
+
+  @override
+  String get epubCoverLink => 'Adresa unei imagini';
+
+  @override
+  String get epubCoverClipboardEmpty => 'Nu există nicio imagine în clipboard.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Aceasta nu este o imagine pe care Niman o poate citi.';
+
+  @override
+  String get epubCoverTooLarge => 'Această imagine este prea mare.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'Cartea este în curs de editare sau are modificări nesalvate. '
+      'Salvează-le sau renunță la ele, apoi încearcă din nou.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'Între timp, cartea s-a schimbat pe disc și nu s-a scris nimic. Încearcă '
+      'din nou.';
+
+  @override
+  String get epubCoverSet => 'Coperta a fost setată.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Coperta a fost setată. Cartea așa cum era este în coș.';
+
+  @override
+  String get epubDetailsMenu => 'Editează detaliile…';
+
+  @override
+  String get epubDetailsTitle => 'Editează detaliile';
+
+  @override
+  String get epubDetailsTitleMissing => 'O carte are nevoie de un titlu.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Adaugă autor';
+
+  @override
+  String get epubDetailsSortedAs => 'Ordonat ca';
+
+  @override
+  String get epubDetailsNumber => 'Număr';
+
+  @override
+  String get epubDetailsNumberWrong => 'Scrie un număr, de exemplu 3 sau 2.5.';
+
+  @override
+  String get epubDetailsYear => 'An';
+
+  @override
+  String get epubDetailsYearWrong => 'Scrie anul în cifre, de exemplu 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Editură';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Scrie un cod de limbă, de exemplu ro, en sau pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Subiecte';
+
+  @override
+  String get epubDetailsAddSubject => 'Adaugă un subiect';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Această descriere are formatare, care se pierde dacă o modifici.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Salvat în carte. Cartea așa cum era este în coș.';
+
+  @override
+  String get shelfDescriptionMore => 'Arată mai mult';
+
+  @override
+  String get shelfDescriptionLess => 'Arată mai puțin';
+
+  @override
   String get epubReviewUnplacedNote => 'Neplasat: rămâne în ciorna ta';
 
   @override
@@ -5120,6 +5222,44 @@ final class RomanianStrings extends Strings {
   String get highlightPink => 'Roz';
 
   @override
+  String get selectionListen => 'Ascultă';
+
+  @override
+  String get highlightInYellow => 'Evidențiază cu galben';
+
+  @override
+  String get highlightInGreen => 'Evidențiază cu verde';
+
+  @override
+  String get highlightInBlue => 'Evidențiază cu albastru';
+
+  @override
+  String get highlightInPink => 'Evidențiază cu roz';
+
+  @override
+  String get otherApps => 'Alte aplicații';
+
+  @override
+  String otherAppsCount(int count) =>
+      'Traducători, asistenți, căutare · $count';
+
+  @override
+  String get otherAppsPinned => 'Fixate';
+
+  @override
+  String get otherAppsAll => 'Toate';
+
+  @override
+  String get otherAppsPinHint =>
+      'Pioneza pune o aplicație pe prima foaie, deasupra „Alte aplicații”.';
+
+  @override
+  String otherAppsFailed(String app) => '$app nu a putut prelua textul';
+
+  @override
+  String get otherAppsBack => 'Înapoi la Mai mult';
+
+  @override
   String get highlightCopy => 'Copiază';
 
   @override
@@ -5149,8 +5289,9 @@ final class RomanianStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Ordinea navigării și destinațiile pe care le arată. Una ascunsă rămâne '
-      'în paleta de comenzi.';
+      'Trage un loc acolo unde îl vrei; unul ascuns rămâne în paleta de '
+      'comenzi. Pe un computer, coloana din stânga le arată pe toate în afară '
+      'de cele ascunse, în această ordine.';
 
   @override
   String get navigationScopeLibrary => 'Această bibliotecă';
@@ -5163,8 +5304,24 @@ final class RomanianStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Bara telefonului';
   @override
-  String get navigationPhoneBarHint =>
-      'În bară rămân până la patru locuri, celelalte sunt la „Mai mult”.';
+  String get navigationSectionBar => 'În bară';
+  @override
+  String get navigationSectionMore => 'La „Mai mult”';
+  @override
+  String get navigationSectionHidden => 'Ascunse';
+  @override
+  String get navigationNothingHidden => 'Nimic nu este ascuns';
+  @override
+  String get navigationMoveToBar => 'Mută în bară';
+  @override
+  String get navigationMoveUnderMore => 'Mută la „Mai mult”';
+  @override
+  String get navigationBarFull =>
+      'În bară încap patru locuri: scoate mai întâi unul';
+  @override
+  String get navigationLastInBar => 'Un loc rămâne mereu în bară';
+  @override
+  String navigationNotInBar(String place) => '$place nu poate sta în bară';
   @override
   String backToPlace(String place) => 'înapoi la $place';
   @override
@@ -5561,8 +5718,8 @@ final class RomanianStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Trage un mâner pentru a reordona. Un comutator afișează sau ascunde o '
-      'placă pe fiecare dispozitiv.';
+      'Ține apăsată o placă, apoi trage pentru a o muta. Trage colțul ei '
+      'pentru a o redimensiona.';
 
   @override
   String get homeActionAdd => 'Adaugă acțiune';
@@ -6886,6 +7043,15 @@ final class RomanianStrings extends Strings {
   String get shelfBookDetails => 'Despre carte';
   @override
   String get shelfVerdictFailed => 'Nota cărții nu a putut fi scrisă';
+  @override
+  String get shelfSaveCopy => 'Salvează o copie…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'A eșuat pentru $failed din $total cărți';
+  @override
+  String get shelfTrashOff =>
+      'Coșul este dezactivat: o carte ștearsă aici nu ar mai putea fi '
+      'recuperată';
   @override
   String get shelfOpenPlace => 'Deschide locul';
   @override

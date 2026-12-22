@@ -167,6 +167,7 @@ final class ShelfBookQueue {
           final job = await store.next(skip: _skipped());
           if (job == null || _stopped) break;
           await _readOne(job);
+          if (_stopped) break;
           // A turn of the event loop between two files: the UI's frames go
           // first.
           await Future<void>.delayed(Duration.zero);

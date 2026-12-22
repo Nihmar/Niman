@@ -848,6 +848,107 @@ final class EnglishStrings extends Strings {
   String get epubReviewKeepWriting => 'Keep writing';
 
   @override
+  String get epubCoverMenu => 'Set cover…';
+
+  @override
+  String get epubCoverTitle => 'Set cover';
+
+  @override
+  String get epubCoverCurrent => 'Current cover';
+
+  @override
+  String get epubCoverNew => 'New cover';
+
+  @override
+  String get epubCoverChoose => 'Choose a picture…';
+
+  @override
+  String get epubCoverPaste => 'Paste a picture';
+
+  @override
+  String get epubCoverLink => 'Address of a picture';
+
+  @override
+  String get epubCoverClipboardEmpty => 'There is no picture on the clipboard.';
+
+  @override
+  String get epubCoverNotAPicture => 'This is not a picture Niman can read.';
+
+  @override
+  String get epubCoverTooLarge => 'This picture is too large.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'This book is being edited, or has changes that are not saved. Save or '
+      'discard them, then try again.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'The book changed on disk in the meantime, and nothing was written. Try '
+      'again.';
+
+  @override
+  String get epubCoverSet => 'Cover set.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Cover set. The book as it was is in the trash.';
+
+  @override
+  String get epubDetailsMenu => 'Edit details…';
+
+  @override
+  String get epubDetailsTitle => 'Edit details';
+
+  @override
+  String get epubDetailsTitleMissing => 'A book needs a title.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Add author';
+
+  @override
+  String get epubDetailsSortedAs => 'Sorted as';
+
+  @override
+  String get epubDetailsNumber => 'Number';
+
+  @override
+  String get epubDetailsNumberWrong => 'Write a number, such as 3 or 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Year';
+
+  @override
+  String get epubDetailsYearWrong => 'Write a year in digits, such as 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Publisher';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Write a language code, such as en, it or pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Subjects';
+
+  @override
+  String get epubDetailsAddSubject => 'Add a subject';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'This description has formatting, which is lost if you change it.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Saved to the book. The book as it was is in the trash.';
+
+  @override
+  String get shelfDescriptionMore => 'Show more';
+
+  @override
+  String get shelfDescriptionLess => 'Show less';
+
+  @override
   String get epubReviewUnplacedNote => 'Not placed: it stays in your draft';
 
   @override
@@ -4953,6 +5054,45 @@ final class EnglishStrings extends Strings {
   String get highlightPink => 'Pink';
 
   @override
+  String get selectionListen => 'Listen';
+
+  @override
+  String get highlightInYellow => 'Highlight in yellow';
+
+  @override
+  String get highlightInGreen => 'Highlight in green';
+
+  @override
+  String get highlightInBlue => 'Highlight in blue';
+
+  @override
+  String get highlightInPink => 'Highlight in pink';
+
+  @override
+  String get otherApps => 'Other apps';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Translators, assistants, search: 1 app'
+      : 'Translators, assistants, search: $count apps';
+
+  @override
+  String get otherAppsPinned => 'Pinned';
+
+  @override
+  String get otherAppsAll => 'All';
+
+  @override
+  String get otherAppsPinHint =>
+      'The pin puts an app on the first sheet, above “Other apps”.';
+
+  @override
+  String otherAppsFailed(String app) => '$app could not take the text';
+
+  @override
+  String get otherAppsBack => 'Back to More';
+
+  @override
   String get highlightCopy => 'Copy';
 
   @override
@@ -4982,8 +5122,9 @@ final class EnglishStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'The order of the navigation and the destinations it shows. A hidden '
-      'one stays in the command palette.';
+      'Drag a place where you want it; a hidden one stays in the command '
+      'palette. On a computer the column on the left shows all but the hidden '
+      'ones, in this order.';
 
   @override
   String get navigationScopeLibrary => 'This library';
@@ -4996,8 +5137,24 @@ final class EnglishStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Phone bar';
   @override
-  String get navigationPhoneBarHint =>
-      'Up to four places stay in the bar, the others are under More.';
+  String get navigationSectionBar => 'In the bar';
+  @override
+  String get navigationSectionMore => 'Under More';
+  @override
+  String get navigationSectionHidden => 'Hidden';
+  @override
+  String get navigationNothingHidden => 'Nothing is hidden';
+  @override
+  String get navigationMoveToBar => 'Move to the bar';
+  @override
+  String get navigationMoveUnderMore => 'Move under More';
+  @override
+  String get navigationBarFull =>
+      'The bar holds four places: take one out first';
+  @override
+  String get navigationLastInBar => 'One place stays in the bar';
+  @override
+  String navigationNotInBar(String place) => '$place cannot stand in the bar';
   @override
   String backToPlace(String place) => 'back to $place';
   @override
@@ -5378,8 +5535,7 @@ final class EnglishStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Drag a handle to reorder. A switch shows or hides a tile on every '
-      'device.';
+      'Hold a tile, then drag it to move it. Drag its corner to resize it.';
 
   @override
   String get homeActionAdd => 'Add action';
@@ -6679,6 +6835,14 @@ final class EnglishStrings extends Strings {
   String get shelfBookDetails => 'About the book';
   @override
   String get shelfVerdictFailed => "The book's note could not be written";
+  @override
+  String get shelfSaveCopy => 'Save a copy…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Failed for $failed of $total books';
+  @override
+  String get shelfTrashOff =>
+      'The trash is off: a book deleted here could not come back';
   @override
   String get shelfOpenPlace => 'Open the place';
   @override

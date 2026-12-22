@@ -1379,8 +1379,12 @@ final class FakeLibrarySession
   @override
   Future<ReplaceSource?> get replaceSource async => FakeReplaceSource();
 
+  /// The tags the library holds, for a test that wants some.
+  TagSource? tagSourceOverride;
+
   @override
-  Future<TagSource?> get tagSource async => FakeTagSource();
+  Future<TagSource?> get tagSource async =>
+      tagSourceOverride ?? FakeTagSource();
 
   /// Answered from the fake's own rows rather than a canned fake: the
   /// content is right there, so pinned notes and `key = value` filters

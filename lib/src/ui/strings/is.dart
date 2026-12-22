@@ -866,6 +866,108 @@ final class IcelandicStrings extends Strings {
   String get epubReviewKeepWriting => 'Halda áfram að skrifa';
 
   @override
+  String get epubCoverMenu => 'Setja kápu…';
+
+  @override
+  String get epubCoverTitle => 'Setja kápu';
+
+  @override
+  String get epubCoverCurrent => 'Núverandi kápa';
+
+  @override
+  String get epubCoverNew => 'Ný kápa';
+
+  @override
+  String get epubCoverChoose => 'Velja mynd…';
+
+  @override
+  String get epubCoverPaste => 'Líma mynd';
+
+  @override
+  String get epubCoverLink => 'Slóð á mynd';
+
+  @override
+  String get epubCoverClipboardEmpty => 'Engin mynd er á klippiborðinu.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Þetta er ekki mynd sem Niman getur lesið.';
+
+  @override
+  String get epubCoverTooLarge => 'Þessi mynd er of stór.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'Verið er að breyta þessari bók eða hún er með óvistaðar breytingar. '
+      'Vistaðu þær eða hentu þeim og reyndu svo aftur.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'Bókin breyttist á diskinum á meðan og ekkert var skrifað. Reyndu aftur.';
+
+  @override
+  String get epubCoverSet => 'Kápan hefur verið sett.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Kápan hefur verið sett. Bókin eins og hún var er í ruslinu.';
+
+  @override
+  String get epubDetailsMenu => 'Breyta upplýsingum…';
+
+  @override
+  String get epubDetailsTitle => 'Breyta upplýsingum';
+
+  @override
+  String get epubDetailsTitleMissing => 'Bók þarf að hafa titil.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Bæta við höfundi';
+
+  @override
+  String get epubDetailsSortedAs => 'Raðað sem';
+
+  @override
+  String get epubDetailsNumber => 'Númer';
+
+  @override
+  String get epubDetailsNumberWrong => 'Skrifaðu tölu, til dæmis 3 eða 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Ár';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Skrifaðu árið með tölustöfum, til dæmis 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Útgefandi';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Skrifaðu tungumálakóða, til dæmis is, en eða pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Efnisorð';
+
+  @override
+  String get epubDetailsAddSubject => 'Bæta við efnisorði';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Þessi lýsing er með sniði sem glatast ef þú breytir henni.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Vistað í bókinni. Bókin eins og hún var er í ruslinu.';
+
+  @override
+  String get shelfDescriptionMore => 'Sýna meira';
+
+  @override
+  String get shelfDescriptionLess => 'Sýna minna';
+
+  @override
   String get epubReviewUnplacedNote =>
       'Ekki sett á stað: er áfram í drögunum þínum';
 
@@ -5021,6 +5123,43 @@ final class IcelandicStrings extends Strings {
   String get highlightPink => 'Bleikur';
 
   @override
+  String get selectionListen => 'Hlusta';
+
+  @override
+  String get highlightInYellow => 'Áherslumerkja með gulu';
+
+  @override
+  String get highlightInGreen => 'Áherslumerkja með grænu';
+
+  @override
+  String get highlightInBlue => 'Áherslumerkja með bláu';
+
+  @override
+  String get highlightInPink => 'Áherslumerkja með bleiku';
+
+  @override
+  String get otherApps => 'Önnur forrit';
+
+  @override
+  String otherAppsCount(int count) => 'Þýðendur, aðstoð, leit: $count forrit';
+
+  @override
+  String get otherAppsPinned => 'Fest';
+
+  @override
+  String get otherAppsAll => 'Öll';
+
+  @override
+  String get otherAppsPinHint =>
+      'Pinninn setur forrit á fyrsta blaðið, fyrir ofan „Önnur forrit“.';
+
+  @override
+  String otherAppsFailed(String app) => '$app gat ekki tekið við textanum';
+
+  @override
+  String get otherAppsBack => 'Aftur í Meira';
+
+  @override
   String get highlightCopy => 'Afrita';
 
   @override
@@ -5050,8 +5189,9 @@ final class IcelandicStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'Röð leiðsagnarinnar og áfangastaðirnir sem hún sýnir. Falinn '
-      'áfangastaður er áfram í skipanaspjaldinu.';
+      'Dragðu stað þangað sem þú vilt hafa hann; falinn staður er áfram í '
+      'skipanaspjaldinu. Í tölvu sýnir dálkurinn til vinstri alla nema þá '
+      'földu, í þessari röð.';
 
   @override
   String get navigationScopeLibrary => 'Þetta safn';
@@ -5064,8 +5204,25 @@ final class IcelandicStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Stika á símanum';
   @override
-  String get navigationPhoneBarHint =>
-      'Allt að fjórir staðir eru í stikunni, hinir eru undir Meira.';
+  String get navigationSectionBar => 'Í stikunni';
+  @override
+  String get navigationSectionMore => 'Undir Meira';
+  @override
+  String get navigationSectionHidden => 'Faldir';
+  @override
+  String get navigationNothingHidden => 'Ekkert er falið';
+  @override
+  String get navigationMoveToBar => 'Færa í stikuna';
+  @override
+  String get navigationMoveUnderMore => 'Færa undir Meira';
+  @override
+  String get navigationBarFull =>
+      'Stikan rúmar fjóra staði: taktu einn út fyrst';
+  @override
+  String get navigationLastInBar => 'Einn staður er alltaf í stikunni';
+  @override
+  String navigationNotInBar(String place) =>
+      '$place getur ekki verið í stikunni';
   @override
   String backToPlace(String place) => 'aftur í $place';
   @override
@@ -5457,8 +5614,8 @@ final class IcelandicStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Dragðu handfang til að endurraða. Rofi sýnir eða felur reit á öllum '
-      'tækjum.';
+      'Haltu reit inni og dragðu hann til að færa hann. Dragðu horn hans '
+      'til að breyta stærðinni.';
 
   @override
   String get homeActionAdd => 'Bæta við aðgerð';
@@ -6769,6 +6926,14 @@ final class IcelandicStrings extends Strings {
   String get shelfBookDetails => 'Um bókina';
   @override
   String get shelfVerdictFailed => 'Ekki tókst að skrifa glósu bókarinnar';
+  @override
+  String get shelfSaveCopy => 'Vista afrit…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Mistókst fyrir $failed af $total bókum';
+  @override
+  String get shelfTrashOff =>
+      'Korpur er óvirkur: ekki væri hægt að endurheimta bók sem er eytt hér';
   @override
   String get shelfOpenPlace => 'Opna staðinn';
   @override

@@ -321,6 +321,16 @@ folder's own size is 0, and the folders keep the lead whichever field is
 chosen. Ties fall back to the name. The order and the way are one setting
 of this device, kept like the tree's width (see [settings](settings.md#library-settings-kept-on-this-device)).
 
+Each row has an icon, in one column for the folders and the files of the
+same level. A folder has a chevron before it, and its icon opens with it. A
+file's icon says what it is: a Markdown note, plain text, the task list
+(`todo.txt`, `done.txt`) or the events (`calendar.txt`), a web page, an EPUB,
+a PDF, a comic, a picture, a sound, a video, an archive, a table (CSV and
+spreadsheets), code or data (JSON, YAML, XML and the like), a document, a
+presentation, or a plain file for anything else. The same icons mark a file
+in the command palette, the open notes, the list of tabs and the rest of the
+places that name one.
+
 On a wide window a header tops the notes column, on a desktop and on a
 tablet: the place's name — **Notes** — with the sort control and the
 list/grid pair at its right. The library's name is on the rail, with the
@@ -840,8 +850,8 @@ library.
   see [platforms](platforms.md#reading-a-book-aloud)): *Read aloud* (in the
   book's **⋯** sheet on a phone, a speaker on its row on a tablet) reads
   from the paragraph at the top of the view, and
-  *Read aloud from here*, in the menu of a passage selected, from that
-  paragraph. The voice is the device's own text-to-speech, in the book's
+  *Read aloud from here*, in the menu of a passage selected (**Listen**, in
+  the bar on a phone or a tablet), from that paragraph. The voice is the device's own text-to-speech, in the book's
   language (the device's when the book names none); with no voice
   installed for it, Niman says so and, where the system has a settings page
   for them (Android), offers it to install one, or the default voice. While it reads, a player takes the
@@ -879,16 +889,16 @@ library.
   how far into the book, or the page of a PDF. The button, or the panel's close
   button, puts it away; the next book you open has it as you left it, until
   Niman is closed.
-- It is the reader's own panel, not the [side panel](editing.md) of the notes,
-  but it stands in the same column. On a wide window with one pane, a panel
-  beside the text is an **island of its own** at the right, as high as the
-  window and with the same gap and corners as the side panel, which is not
-  shown while it is: the book's island, with its row, is the one beside it.
-  Closing the panel, or opening another kind of file in the pane, brings the
-  side panel back as you left it; asking for the side panel (its button,
-  `Ctrl+Shift+B`, or a command that opens one of its panes) puts the reader's
-  panel away instead. The last one asked for is the one shown, and the side
-  panel's button reads as off while the reader's panel is in its place.
+- **It takes the place of the notes' [side panel](editing.md)**, which has
+  nothing to say of a book. On a wide window with one pane, while a book, a
+  PDF or a comic is on screen the column at the right is the reader's: where
+  you keep the side panel open, a book opens with its contents there, as an
+  **island of its own** with the side panel's height, gap and corners. The
+  side panel's button and `Ctrl+Shift+B` show and hide the reader's panel, and
+  putting it away leaves the text the whole width. Back on a note, the side
+  panel is as you left it.
+- A comic, or a PDF without contents, does not open its pages by itself: the
+  same button shows them.
 - In full screen, for a book opened from outside any library, and in each pane
   of a split window (every book with its own) there is no column to share: the
   panel is a strip of the pane, with a line between it and the text, and the
@@ -1032,6 +1042,33 @@ scrolling or tapping there does what it does on a page.
 Read one at a time or in pairs, the pages are already whole in the window, so
 the control is greyed: zoom a page instead.
 
+### The bar over a selection
+
+On a phone or a tablet, a passage selected in a book, in a PDF or in the text
+read from a scan has a small bar beside it — above the words, or below them
+where there is no room above:
+
+- **four dots**, one for each colour: a tap highlights the passage in that
+  colour, and that is all. The ring marks the one last chosen. Beside them,
+  **Annotate**;
+- **Look up**, **Copy**, **Listen** — a book is read aloud from there — and
+  **More**.
+
+What a file cannot do is not there: a book or a PDF opened from outside a
+library has no colours and no *Annotate*, and only a book is read aloud.
+
+**More** opens a sheet with the rest: *Copy link to this place*, *Share*,
+*Select all*, *Edit from here* where a book can be edited, and then, on
+Android, **Other apps**: the installed apps that take a text, such as a
+translator. Tap one to hand it the passage. The **pin** at the end of an app's
+row keeps it on the first sheet, above *Other apps*; it is remembered on this
+device. On an iPhone or an iPad the sheet ends with the system's own *Look Up*
+and *Search Web* instead (see
+[platforms](platforms.md#the-bar-over-a-selection)). Closing the sheet leaves
+the passage selected.
+
+With a mouse, the same commands are in the selection's right-click menu.
+
 ### Annotating a PDF, a book or a comic
 
 Annotations are one of the [Features](features.md), and need the readers: switched off, there is no annotating or highlighting, and the companion notes stay.
@@ -1043,7 +1080,9 @@ note**, without leaving the file:
   handles on a phone; drag with the mouse on desktop, where a double
   click selects a word and a triple click a paragraph — and pick
   **Annotate** in its menu; the same menu copies the text, or a link to
-  the passage (on a phone, behind ⋮). **Annotate** on the book's row
+  the passage (with a thumb, in
+  [the selection's bar](#the-bar-over-a-selection), behind **More**).
+  **Annotate** on the book's row
   (in its **⋯** sheet on a phone) annotates the passage selected, or
   the paragraph at the top of the view when nothing is.
 - In a PDF, **select a passage** and pick **Annotate** in its menu. The
@@ -1126,9 +1165,10 @@ delete an annotation there, and the file follows.
 ### Highlighting a PDF or a book
 
 To mark a passage without writing about it, **select it** and pick
-**Highlight** in its menu — first in a book's menu, beside Annotate in a
-PDF's. It is drawn at once in the colour last chosen, yellow to start;
-there is nothing to fill in.
+**Highlight** in its menu, which takes the colour last chosen, yellow to
+start — or, with a thumb, one of the four colours in
+[the selection's bar](#the-bar-over-a-selection). It is drawn at once; there
+is nothing to fill in.
 
 **Tap a highlight** for its menu: its four colours — yellow, green,
 blue, pink, the current one marked — **Annotate**, which asks for a
@@ -1190,7 +1230,10 @@ search finds them as it finds any frontmatter field (`rating = 5`).
 Nothing is written to a PDF, a picture or a comic, ever — it is never
 reported as saved, because there is nothing of it in the editor to save. An
 EPUB is the exception: [its text can be edited](#editing-a-books-text), and
-the book is written when you save. A picture, a PDF or a book is shown, not
+the book is written when you save; and it can be given
+[another cover](shelf.md#setting-a-books-cover) and [other
+details](shelf.md#editing-a-books-details): title, authors, series, year and
+the rest. A picture, a PDF or a book is shown, not
 edited as a note, so the editor's controls are not offered around it: no editor/preview switch, and its ⋮ menu (on a phone) keeps
 the file's own actions — rename, move, delete — without the outline,
 tags, typewriter, **Tidy Markdown**, cheatsheet or history. The palette
@@ -1204,9 +1247,11 @@ is sent anywhere. It is offered for every selection — a word, a phrase, a
 sentence — in a book, in a PDF, in the text read from a scan and in the note
 editor:
 
-- In a book it is **first** in the selection's menu, where a phone keeps it
-  in sight; *Read aloud from here* follows the other actions.
-- In a PDF it comes after Annotate, and in a PDF outside any library as well,
+- With a thumb it is the first command under the colours, in
+  [the selection's bar](#the-bar-over-a-selection) of a book, of a PDF and of
+  a scan's text.
+- With a mouse it is **first** in the menu of a book's selection, and after
+  Annotate in a PDF's; in a PDF outside any library as well,
   where only annotating the passage with the definition is missing.
 - On a line of a scan's recognized text, picked on the PDF, it is first in the
   line's menu and opens with the line's words as chips over the meaning (see
@@ -1858,8 +1903,8 @@ else in it that is not Markdown is kept as a file.
 
 - Notes live in plain folders inside the library.
 - **Quick note:** one tap target for scratch text. On a phone it is not a
-  place of the bar unless you put it there ([Phone
-  bar](settings.md#navigation)): it opens from **New**, the launcher shortcut,
+  place of the bar, or under More, unless you put it there ([Settings →
+  Navigation](settings.md#navigation)): it opens from **New**, the launcher shortcut,
   the widget and the command, as a page that Back leaves. Defaults to
   `Quick note.md` at the library root; `quickNotePath` overrides it, and
   the note its **create** button makes goes where

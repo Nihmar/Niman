@@ -81,6 +81,9 @@ final class HomeTile {
     this.query = '',
     this.actions = const [],
     this.extra = const {},
+    this.phoneColumns,
+    this.phoneRows,
+    this.phoneExtra = const {},
   });
 
   /// Reads the tile [id] holds in the file; null when it is not an object.
@@ -91,8 +94,15 @@ final class HomeTile {
     final kind = HomeTileKind.values
         .where((k) => k.name == kindName)
         .firstOrNull;
-    final phone = map['phone'];
-    final at = phone is Map ? phone['at'] : null;
+    final phone = switch (map['phone']) {
+      final Map<Object?, Object?> phone => {
+        for (final e in phone.entries) e.key.toString(): e.value,
+      },
+      _ => const <String, Object?>{},
+    };
+    final at = phone['at'];
+    final columnsWide = phone['w'];
+    final rowsTall = phone['h'];
     final actions = map['actions'];
     final title = map['title'];
     final query = map['query'];
@@ -113,6 +123,14 @@ final class HomeTile {
           if (!_known.contains(e.key) || (e.key == 'kind' && kind == null))
             e.key: e.value,
       },
+      phoneColumns: columnsWide is int
+          ? columnsWide.clamp(1, phoneColumnCount)
+          : null,
+      phoneRows: rowsTall is int ? rowsTall.clamp(1, columns) : null,
+      phoneExtra: {
+        for (final e in phone.entries)
+          if (!_knownOnPhone.contains(e.key)) e.key: e.value,
+      },
     );
   }
 
@@ -126,12 +144,17 @@ final class HomeTile {
     'actions',
   };
 
+  static const Set<String> _knownOnPhone = {'at', 'w', 'h'};
+
   /// The place a tile takes when it has none: after every other one.
   /// The grid's settling moves it up to the first free row.
   static const int unplaced = 1 << 20;
 
   /// The grid's columns; also the widest and tallest a tile can be.
   static const int columns = 4;
+
+  /// The columns of the phone's Home.
+  static const int phoneColumnCount = 2;
 
   /// The tile's key in the file.
   final String id;
@@ -142,8 +165,20 @@ final class HomeTile {
   /// Where the desktop grid places it.
   final HomeCell cell;
 
-  /// Its place in the phone's column.
+  /// Its place in the phone's order.
   final int at;
+
+  /// How many of the phone's columns it takes, or null while it was never
+  /// made narrower there: both. Read it through `phoneSize`.
+  final int? phoneColumns;
+
+  /// How many rows it takes on a phone, or null while it was never sized
+  /// there: its [cell]'s. Read it through `phoneSize`.
+  final int? phoneRows;
+
+  /// Keys of the file's `phone` this build does not know, written back
+  /// untouched.
+  final Map<String, Object?> phoneExtra;
 
   /// Hidden on every device; it keeps everything else, so showing it
   /// again brings it back as it was.
@@ -182,13 +217,33 @@ final class HomeTile {
     query: query ?? this.query,
     actions: actions ?? this.actions,
     extra: extra,
+    phoneColumns: phoneColumns,
+    phoneRows: phoneRows,
+    phoneExtra: phoneExtra,
   );
+
+  /// A copy with this size on a phone; a null side is as without a size.
+  HomeTile withPhoneSize({required int? columns, required int? rows}) =>
+      HomeTile(
+        id: id,
+        kind: kind,
+        cell: cell,
+        at: at,
+        hidden: hidden,
+        title: title,
+        query: query,
+        actions: actions,
+        extra: extra,
+        phoneColumns: columns,
+        phoneRows: rows,
+        phoneExtra: phoneExtra,
+      );
 
   /// The JSON [fromJson] reads back.
   Map<String, Object?> toJson() => {
     if (kind case final kind?) 'kind': kind.name,
     'grid': [cell.x, cell.y, cell.w, cell.h],
-    'phone': {'at': at},
+    'phone': {'at': at, 'w': ?phoneColumns, 'h': ?phoneRows, ...phoneExtra},
     if (hidden) 'hidden': true,
     if (title.isNotEmpty) 'title': title,
     if (query.isNotEmpty) 'query': query,

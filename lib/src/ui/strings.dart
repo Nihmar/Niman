@@ -468,6 +468,39 @@ final class AppStrings {
   static String get epubReviewSave => _s.epubReviewSave;
   static String get epubReviewDiscardAll => _s.epubReviewDiscardAll;
   static String get epubReviewKeepWriting => _s.epubReviewKeepWriting;
+
+  // A cover written into the book.
+  static String get epubCoverMenu => _s.epubCoverMenu;
+  static String get epubCoverTitle => _s.epubCoverTitle;
+  static String get epubCoverCurrent => _s.epubCoverCurrent;
+  static String get epubCoverNew => _s.epubCoverNew;
+  static String get epubCoverChoose => _s.epubCoverChoose;
+  static String get epubCoverPaste => _s.epubCoverPaste;
+  static String get epubCoverLink => _s.epubCoverLink;
+  static String get epubCoverClipboardEmpty => _s.epubCoverClipboardEmpty;
+  static String get epubCoverNotAPicture => _s.epubCoverNotAPicture;
+  static String get epubCoverTooLarge => _s.epubCoverTooLarge;
+  static String get epubRewriteUnsaved => _s.epubRewriteUnsaved;
+  static String get epubRewriteChangedOnDisk => _s.epubRewriteChangedOnDisk;
+  static String get epubCoverSet => _s.epubCoverSet;
+  static String get epubCoverSetTrash => _s.epubCoverSetTrash;
+  static String get epubDetailsMenu => _s.epubDetailsMenu;
+  static String get epubDetailsTitle => _s.epubDetailsTitle;
+  static String get epubDetailsTitleMissing => _s.epubDetailsTitleMissing;
+  static String get epubDetailsAddAuthor => _s.epubDetailsAddAuthor;
+  static String get epubDetailsSortedAs => _s.epubDetailsSortedAs;
+  static String get epubDetailsNumber => _s.epubDetailsNumber;
+  static String get epubDetailsNumberWrong => _s.epubDetailsNumberWrong;
+  static String get epubDetailsYear => _s.epubDetailsYear;
+  static String get epubDetailsYearWrong => _s.epubDetailsYearWrong;
+  static String get epubDetailsPublisher => _s.epubDetailsPublisher;
+  static String get epubDetailsLanguageWrong => _s.epubDetailsLanguageWrong;
+  static String get epubDetailsSubjects => _s.epubDetailsSubjects;
+  static String get epubDetailsAddSubject => _s.epubDetailsAddSubject;
+  static String get epubDetailsDescriptionNote => _s.epubDetailsDescriptionNote;
+  static String get epubDetailsSavedTrash => _s.epubDetailsSavedTrash;
+  static String get shelfDescriptionMore => _s.shelfDescriptionMore;
+  static String get shelfDescriptionLess => _s.shelfDescriptionLess;
   static String get epubReviewUnplacedNote => _s.epubReviewUnplacedNote;
   static String get epubReviewEmpty => _s.epubReviewEmpty;
   static String get epubReviewBroken => _s.epubReviewBroken;
@@ -2504,6 +2537,18 @@ final class AppStrings {
   static String get highlightGreen => _s.highlightGreen;
   static String get highlightBlue => _s.highlightBlue;
   static String get highlightPink => _s.highlightPink;
+  static String get selectionListen => _s.selectionListen;
+  static String get highlightInYellow => _s.highlightInYellow;
+  static String get highlightInGreen => _s.highlightInGreen;
+  static String get highlightInBlue => _s.highlightInBlue;
+  static String get highlightInPink => _s.highlightInPink;
+  static String get otherApps => _s.otherApps;
+  static String otherAppsCount(int count) => _s.otherAppsCount(count);
+  static String get otherAppsPinned => _s.otherAppsPinned;
+  static String get otherAppsAll => _s.otherAppsAll;
+  static String get otherAppsPinHint => _s.otherAppsPinHint;
+  static String otherAppsFailed(String app) => _s.otherAppsFailed(app);
+  static String get otherAppsBack => _s.otherAppsBack;
   static String get highlightCopy => _s.highlightCopy;
   static String get pasteAsMarkdown => _s.pasteAsMarkdown;
   static String get pastedAsMarkdown => _s.pastedAsMarkdown;
@@ -2519,7 +2564,16 @@ final class AppStrings {
   static String get navigationScopeDevice => _s.navigationScopeDevice;
   static String get tabMore => _s.tabMore;
   static String get navigationPhoneBar => _s.navigationPhoneBar;
-  static String get navigationPhoneBarHint => _s.navigationPhoneBarHint;
+  static String get navigationSectionBar => _s.navigationSectionBar;
+  static String get navigationSectionMore => _s.navigationSectionMore;
+  static String get navigationSectionHidden => _s.navigationSectionHidden;
+  static String get navigationNothingHidden => _s.navigationNothingHidden;
+  static String get navigationMoveToBar => _s.navigationMoveToBar;
+  static String get navigationMoveUnderMore => _s.navigationMoveUnderMore;
+  static String get navigationBarFull => _s.navigationBarFull;
+  static String get navigationLastInBar => _s.navigationLastInBar;
+  static String navigationNotInBar(String place) =>
+      _s.navigationNotInBar(place);
   static String backToPlace(String place) => _s.backToPlace(place);
   static String get morePlaces => _s.morePlaces;
   static String get moreImportConvert => _s.moreImportConvert;
@@ -3280,6 +3334,10 @@ final class AppStrings {
   static String get shelfReadAgain => _s.shelfReadAgain;
   static String get shelfBookDetails => _s.shelfBookDetails;
   static String get shelfVerdictFailed => _s.shelfVerdictFailed;
+  static String get shelfSaveCopy => _s.shelfSaveCopy;
+  static String shelfBatchFailed(int failed, int total) =>
+      _s.shelfBatchFailed(failed, total);
+  static String get shelfTrashOff => _s.shelfTrashOff;
   static String get shelfOpenPlace => _s.shelfOpenPlace;
   static String get shelfSearch => _s.shelfSearch;
   static String get shelfSearchHint => _s.shelfSearchHint;

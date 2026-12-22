@@ -36,19 +36,22 @@ the paragraph's place, quoting all of it.
 
 - The read view's text is selectable when it is given `selectionActions`
   (#283, `markdown/render/read_selection.dart`): Flutter's `SelectionArea`
-  over the blocks — handles and a toolbar on a phone, a mouse drag and a
+  over the blocks — handles and
+  [a bar](epub-reader.md#a-selections-bar-under-a-thumb) on a phone, a mouse
+  drag and a
   context menu on desktop — and a `SelectionListener` per block reporting
   the part of it selected to a `ReadSelectionScope`. The view's `selection`
   is the first block's line, the start in its text, the end when the
-  selection ends in that block, and the text. The actions join the menu —
-  the first before Copy, where a phone keeps it in sight, the rest after.
+  selection ends in that block, and the text. The actions join the pointer's
+  menu — the first before Copy, the rest after — and the thumb's bar by their
+  kind.
   `blockTextAt(line)` gives a block's text as a reader sees it
   (`plainTextOf`). The book's pane (`EpubPane`, its places in
   `EpubPlaces`) offers **Annotate** and **Copy link to this place** on a
   selection, and its row's annotate button annotates the selection, or
   the paragraph at the top of the view.
-- `PdfDocumentView` adds **Annotate** to pdfrx's selection menu
-  (`customizeContextMenuItems`) and tracks the selection
+- `PdfDocumentView` adds **Annotate** to pdfrx's selection menu (a thumb's
+  bar has it too, `pdf_selection_bar.dart`) and tracks the selection
   (`onTextSelectionChange`) for the row's button, which annotates the
   selection, or the page when there is none.
 - `ShellAnnotationFlow` takes the `Annotation` from either: asks for the

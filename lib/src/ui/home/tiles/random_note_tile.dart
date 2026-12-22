@@ -52,8 +52,9 @@ final class _RandomNoteTileState extends State<RandomNoteTile> {
                 key: const Key('home-random-open'),
                 borderRadius: BorderRadius.circular(6),
                 onTap: () => widget.host.openNote(note.path),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                child: ListView(
+                  padding: EdgeInsets.zero,
+                  physics: const NeverScrollableScrollPhysics(),
                   children: [
                     Text(
                       note.title ?? p.basenameWithoutExtension(note.name),

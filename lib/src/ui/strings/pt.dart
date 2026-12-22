@@ -863,6 +863,110 @@ final class PortugueseStrings extends Strings {
   String get epubReviewKeepWriting => 'Continuar a escrever';
 
   @override
+  String get epubCoverMenu => 'Definir capa…';
+
+  @override
+  String get epubCoverTitle => 'Definir capa';
+
+  @override
+  String get epubCoverCurrent => 'Capa atual';
+
+  @override
+  String get epubCoverNew => 'Nova capa';
+
+  @override
+  String get epubCoverChoose => 'Escolher uma imagem…';
+
+  @override
+  String get epubCoverPaste => 'Colar uma imagem';
+
+  @override
+  String get epubCoverLink => 'Endereço de uma imagem';
+
+  @override
+  String get epubCoverClipboardEmpty =>
+      'Não há nenhuma imagem na área de transferência.';
+
+  @override
+  String get epubCoverNotAPicture =>
+      'Isto não é uma imagem que o Niman consiga ler.';
+
+  @override
+  String get epubCoverTooLarge => 'Esta imagem é demasiado grande.';
+
+  @override
+  String get epubRewriteUnsaved =>
+      'Este livro está a ser editado ou tem alterações não guardadas. '
+      'Guarde-as ou descarte-as e depois tente novamente.';
+
+  @override
+  String get epubRewriteChangedOnDisk =>
+      'Entretanto, o livro mudou no disco e nada foi escrito. Tente de novo.';
+
+  @override
+  String get epubCoverSet => 'Capa definida.';
+
+  @override
+  String get epubCoverSetTrash =>
+      'Capa definida. O livro tal como era está na lixeira.';
+
+  @override
+  String get epubDetailsMenu => 'Editar detalhes…';
+
+  @override
+  String get epubDetailsTitle => 'Editar detalhes';
+
+  @override
+  String get epubDetailsTitleMissing => 'Um livro precisa de um título.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Adicionar autor';
+
+  @override
+  String get epubDetailsSortedAs => 'Ordenado como';
+
+  @override
+  String get epubDetailsNumber => 'Número';
+
+  @override
+  String get epubDetailsNumberWrong =>
+      'Escreva um número, por exemplo 3 ou 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Ano';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Escreva o ano em algarismos, por exemplo 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Editora';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Escreva um código de idioma, por exemplo pt, en ou pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Assuntos';
+
+  @override
+  String get epubDetailsAddSubject => 'Adicionar um assunto';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Esta descrição tem formatação, que se perde se a alterar.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Guardado no livro. O livro tal como era está na lixeira.';
+
+  @override
+  String get shelfDescriptionMore => 'Mostrar mais';
+
+  @override
+  String get shelfDescriptionLess => 'Mostrar menos';
+
+  @override
   String get epubReviewUnplacedNote => 'Não colocado: fica no seu rascunho';
 
   @override
@@ -5042,6 +5146,46 @@ final class PortugueseStrings extends Strings {
   String get highlightPink => 'Rosa';
 
   @override
+  String get selectionListen => 'Ouvir';
+
+  @override
+  String get highlightInYellow => 'Destacar a amarelo';
+
+  @override
+  String get highlightInGreen => 'Destacar a verde';
+
+  @override
+  String get highlightInBlue => 'Destacar a azul';
+
+  @override
+  String get highlightInPink => 'Destacar a rosa';
+
+  @override
+  String get otherApps => 'Outras aplicações';
+
+  @override
+  String otherAppsCount(int count) => count == 1
+      ? 'Tradutores, assistentes, pesquisa: 1 aplicação'
+      : 'Tradutores, assistentes, pesquisa: $count aplicações';
+
+  @override
+  String get otherAppsPinned => 'Fixadas';
+
+  @override
+  String get otherAppsAll => 'Todas';
+
+  @override
+  String get otherAppsPinHint =>
+      'O pino põe uma aplicação na primeira folha, acima de «Outras '
+      'aplicações».';
+
+  @override
+  String otherAppsFailed(String app) => '$app não conseguiu receber o texto';
+
+  @override
+  String get otherAppsBack => 'Voltar a Mais';
+
+  @override
   String get highlightCopy => 'Copiar';
 
   @override
@@ -5071,8 +5215,9 @@ final class PortugueseStrings extends Strings {
 
   @override
   String get navigationIntro =>
-      'A ordem da navegação e os destinos que ela mostra. Um destino oculto '
-      'continua na paleta de comandos.';
+      'Arraste um lugar para onde o quiser; um oculto continua na paleta de '
+      'comandos. No computador, a coluna da esquerda mostra todos menos os '
+      'ocultos, nesta ordem.';
 
   @override
   String get navigationScopeLibrary => 'Esta biblioteca';
@@ -5085,8 +5230,24 @@ final class PortugueseStrings extends Strings {
   @override
   String get navigationPhoneBar => 'Barra do telefone';
   @override
-  String get navigationPhoneBarHint =>
-      'Até quatro lugares ficam na barra; os outros estão em «Mais».';
+  String get navigationSectionBar => 'Na barra';
+  @override
+  String get navigationSectionMore => 'Em «Mais»';
+  @override
+  String get navigationSectionHidden => 'Ocultos';
+  @override
+  String get navigationNothingHidden => 'Nada está oculto';
+  @override
+  String get navigationMoveToBar => 'Mover para a barra';
+  @override
+  String get navigationMoveUnderMore => 'Mover para «Mais»';
+  @override
+  String get navigationBarFull =>
+      'A barra tem quatro lugares: retire um primeiro';
+  @override
+  String get navigationLastInBar => 'Um lugar fica sempre na barra';
+  @override
+  String navigationNotInBar(String place) => '$place não pode ficar na barra';
   @override
   String backToPlace(String place) => 'voltar a $place';
   @override
@@ -5480,8 +5641,8 @@ final class PortugueseStrings extends Strings {
 
   @override
   String get homeColumnHint =>
-      'Arraste uma alça para reordenar. Um interruptor mostra ou oculta um '
-      'bloco em todos os dispositivos.';
+      'Segure um bloco e arraste para movê-lo. Arraste o canto dele para '
+      'redimensionar.';
 
   @override
   String get homeActionAdd => 'Adicionar ação';
@@ -6803,6 +6964,15 @@ final class PortugueseStrings extends Strings {
   String get shelfBookDetails => 'Sobre o livro';
   @override
   String get shelfVerdictFailed => 'Não foi possível escrever a nota do livro';
+  @override
+  String get shelfSaveCopy => 'Guardar uma cópia…';
+  @override
+  String shelfBatchFailed(int failed, int total) =>
+      'Falhou para $failed de $total livros';
+  @override
+  String get shelfTrashOff =>
+      'A lixeira está desativada: um livro eliminado aqui não poderia ser '
+      'recuperado';
   @override
   String get shelfOpenPlace => 'Abrir o local';
   @override

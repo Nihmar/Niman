@@ -29,3 +29,8 @@ shows More. The photos are rendered by the app's own theme and widgets.
   rows: its state at the right has room to read without clipping, and a
   tick of the sync moves nothing else. Without a sync destination it is
   absent, as in the first mockup.
+- **The tiles are what Settings → Navigation has under More, in its order**
+  (2026-12-22): that page is one list in three sections, *In the bar*, *Under
+  More* and *Hidden*, and the second is the sheet. Settings is a tile among
+  the others, last until it is moved, and Search and the quick note are tiles
+  too when they are put there. The library's rows stay fixed.

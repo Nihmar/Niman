@@ -120,7 +120,8 @@ motion keeps the ellipsis instead.
 - **`Ctrl+click`**, a middle click on a note in the tree, or the tree's
   right-click **Open in new tab** opens a note alongside.
 - **The + after the tabs** opens a **new tab** with no note in it, and
-  the launcher in its place: **New note**, **New from template**, **Go to
+  the launcher in its place: **New note**, **New from template**,
+  **Today's journal** (with the [Journal](journal.md) feature on), **Go to
   note**, and the notes you looked at last. The note you open next —
   from the launcher, the tree, the search or a link — fills that tab. A
   pane holds one new tab: **+** again shows the one it has, and a new
@@ -246,14 +247,13 @@ remembered: the window starts, and is resized, with the panel shut over
 the note, while the docked state you left (open or shut) comes back as
 soon as the window has room again.
 
-A PDF, a book or a comic read in a window with one pane can show its own
-panel (the contents or the pages) beside it. It takes the side panel's
-place, as an island of the same size and shape, and the side panel is
-not shown meanwhile: one column at a time, whichever was asked for last. The
-button, `Ctrl+Shift+B` or a command that opens a pane of the side panel puts
-the reader's panel away and shows the side panel as you left it, and the
-button reads as off while the reader's panel is in its place. With the window
-split, the side panel stays as it is. See
+While a PDF, a book or a comic is on screen in a window with one pane, the
+side panel gives its column to the reader's own panel (the contents or the
+pages): the side panel's button and `Ctrl+Shift+B` show and hide that one,
+and the button is greyed for a file that has neither. The panes that are not
+about a note, such as the journal's calendar, open as a page or a sheet
+meanwhile. The side panel is back, as you left it, with the next note. With
+the window split, the side panel stays as it is. See
 [the reader's panel](organization.md#the-contents-of-a-book-or-a-pdf).
 
 Each tab keeps its own way of showing its note: the source editor or the

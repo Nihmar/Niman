@@ -71,8 +71,16 @@ hints (Desktop-5).
 
 Destinations are two layers: shown when the feature is on and Navigation
 does not hide them. Nothing is written to `navigation`; Navigation's row
-keeps its place, greyed, with the link to Features (Desktop-4). *Opens on*
+is greyed, with the link to Features (Desktop-4). *Opens on*
 follows the shown destinations as it already does for a hidden one.
+
+Since 2026-12-22 Navigation is one list in three sections — in the phone's
+bar, under More, hidden — and the rows of the features that are off are a group
+of their own after them, rather than in their place among the others: a row in
+a section says where its destination is, and those are nowhere. An edit still
+writes nothing for them: they keep their visibility, their choice of the bar
+and their place in `order`, after the destination before them that did not
+move (`lib/src/ui/navigation_sections.dart`).
 
 ## The screen and the introduction (phase 3)
 

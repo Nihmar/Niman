@@ -9,7 +9,8 @@ review and highlights. The engine is `lib/src/shelf/book/`, the screen
 
 | On the page | Read from |
 |---|---|
-| Title, authors, series, cover | The index and the covers' cache, as on the grid |
+| Title, authors, series, year, publisher, language, cover | The index and the covers' cache, as on the grid |
+| The description | The book's file, when the page opens and when the file is another (`BookDescriptions`) |
 | The place, how far | The book's entry in `.niman/reading.json` |
 | The catalog it came from | The book's entry in `.niman/books.json` |
 | Stars, the day it was read, the review | The first companion note, **on disk** |
