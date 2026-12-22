@@ -892,12 +892,12 @@ final class GalicianStrings extends Strings {
   String get epubCoverTooLarge => 'Esta imaxe é grande de máis.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Este libro estase a editar ou ten cambios sen gardar. Gárdaos ou '
-      'descártaos e despois establece a portada.';
+      'descártaos e téntao de novo.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Mentres tanto, o libro cambiou no disco e non se escribiu nada. Téntao '
       'de novo.';
 
@@ -907,6 +907,62 @@ final class GalicianStrings extends Strings {
   @override
   String get epubCoverSetTrash =>
       'Portada establecida. O libro tal como era está no lixo.';
+
+  @override
+  String get epubDetailsMenu => 'Editar detalles…';
+
+  @override
+  String get epubDetailsTitle => 'Editar detalles';
+
+  @override
+  String get epubDetailsTitleMissing => 'Un libro precisa un título.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Engadir autor';
+
+  @override
+  String get epubDetailsSortedAs => 'Ordenado como';
+
+  @override
+  String get epubDetailsNumber => 'Número';
+
+  @override
+  String get epubDetailsNumberWrong =>
+      'Escribe un número, por exemplo 3 ou 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Ano';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Escribe o ano en cifras, por exemplo 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Editorial';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Escribe un código de lingua, por exemplo gl, en ou pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Temas';
+
+  @override
+  String get epubDetailsAddSubject => 'Engadir un tema';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Esta descrición ten formato, que se perde se a cambias.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Gardado no libro. O libro tal como era está no lixo.';
+
+  @override
+  String get shelfDescriptionMore => 'Amosar máis';
+
+  @override
+  String get shelfDescriptionLess => 'Amosar menos';
 
   @override
   String get epubReviewUnplacedNote => 'Sen colocar: queda no teu borrador';

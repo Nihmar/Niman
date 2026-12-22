@@ -66,6 +66,17 @@ void main() {
     expect(await outsideBookKey(path), 'id:9783161484100|A Test Book');
   });
 
+  test('goes by the first title, whichever is the main one', () async {
+    final path = book(
+      'a.epub',
+      metadata:
+          '<dc:identifier>one</dc:identifier>'
+          '<dc:title id="m">Main</dc:title>'
+          '<meta refines="#m" property="title-type">main</meta>',
+    );
+    expect(await outsideBookKey(path), 'id:one|A Test Book');
+  });
+
   test('is the same for the same book at another path', () async {
     const metadata = '<dc:identifier>urn:uuid:1234</dc:identifier>';
     final first = book('a.epub', metadata: metadata);

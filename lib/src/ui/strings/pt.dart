@@ -895,12 +895,12 @@ final class PortugueseStrings extends Strings {
   String get epubCoverTooLarge => 'Esta imagem é demasiado grande.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Este livro está a ser editado ou tem alterações não guardadas. '
-      'Guarde-as ou descarte-as e depois defina a capa.';
+      'Guarde-as ou descarte-as e depois tente novamente.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Entretanto, o livro mudou no disco e nada foi escrito. Tente de novo.';
 
   @override
@@ -909,6 +909,62 @@ final class PortugueseStrings extends Strings {
   @override
   String get epubCoverSetTrash =>
       'Capa definida. O livro tal como era está na lixeira.';
+
+  @override
+  String get epubDetailsMenu => 'Editar detalhes…';
+
+  @override
+  String get epubDetailsTitle => 'Editar detalhes';
+
+  @override
+  String get epubDetailsTitleMissing => 'Um livro precisa de um título.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Adicionar autor';
+
+  @override
+  String get epubDetailsSortedAs => 'Ordenado como';
+
+  @override
+  String get epubDetailsNumber => 'Número';
+
+  @override
+  String get epubDetailsNumberWrong =>
+      'Escreva um número, por exemplo 3 ou 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Ano';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Escreva o ano em algarismos, por exemplo 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Editora';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Escreva um código de idioma, por exemplo pt, en ou pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Assuntos';
+
+  @override
+  String get epubDetailsAddSubject => 'Adicionar um assunto';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Esta descrição tem formatação, que se perde se a alterar.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Guardado no livro. O livro tal como era está na lixeira.';
+
+  @override
+  String get shelfDescriptionMore => 'Mostrar mais';
+
+  @override
+  String get shelfDescriptionLess => 'Mostrar menos';
 
   @override
   String get epubReviewUnplacedNote => 'Não colocado: fica no seu rascunho';

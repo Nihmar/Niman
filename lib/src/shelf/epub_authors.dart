@@ -4,31 +4,6 @@ library;
 import 'package:niman/src/epub/epub_creator.dart';
 import 'package:niman/src/shelf/book_author.dart';
 
-/// The MARC relator codes of a part that is clearly not an author's: a
-/// creator who only illustrated, translated or edited the book is not
-/// listed beside the one who wrote it.
-const Set<String> _notAuthorRoles = {
-  'adp', // adapter
-  'bkd', // book designer
-  'bkp', // book producer
-  'clb', // collaborator
-  'cov', // cover designer
-  'csl', // consultant
-  'ctb', // contributor
-  'dsr', // designer
-  'edt', // editor
-  'ill', // illustrator
-  'mte', // metal-engraver
-  'oth', // other
-  'pbl', // publisher
-  'pdr', // project director
-  'pht', // photographer
-  'prt', // printer
-  'red', // redactor
-  'rev', // reviewer
-  'trl', // translator
-};
-
 /// The authors among [creators], in the book's order, each once.
 ///
 /// A creator whose role is clearly not an author's is left out, unless that
@@ -40,7 +15,7 @@ List<BookAuthor> epubAuthors(List<EpubCreator> creators) {
   ];
   final writers = [
     for (final (place, creator) in creators.indexed)
-      if (!_notAuthorRoles.contains(creator.role?.toLowerCase())) named[place],
+      if (creator.isAuthor) named[place],
   ];
   return _once(writers.isEmpty ? named : writers);
 }

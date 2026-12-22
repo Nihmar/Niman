@@ -908,12 +908,12 @@ final class GermanStrings extends Strings {
   String get epubCoverTooLarge => 'Dieses Bild ist zu groß.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Dieses Buch wird gerade bearbeitet oder hat nicht gespeicherte '
-      'Änderungen. Speichere oder verwirf sie und lege dann das Cover fest.';
+      'Änderungen. Speichere oder verwirf sie und versuche es dann erneut.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Das Buch hat sich inzwischen auf dem Datenträger geändert, und es wurde '
       'nichts geschrieben. Versuche es erneut.';
 
@@ -923,6 +923,63 @@ final class GermanStrings extends Strings {
   @override
   String get epubCoverSetTrash =>
       'Cover festgelegt. Das Buch, wie es war, liegt im Papierkorb.';
+
+  @override
+  String get epubDetailsMenu => 'Details bearbeiten…';
+
+  @override
+  String get epubDetailsTitle => 'Details bearbeiten';
+
+  @override
+  String get epubDetailsTitleMissing => 'Ein Buch braucht einen Titel.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Autor hinzufügen';
+
+  @override
+  String get epubDetailsSortedAs => 'Einsortiert als';
+
+  @override
+  String get epubDetailsNumber => 'Nummer';
+
+  @override
+  String get epubDetailsNumberWrong =>
+      'Schreibe eine Zahl, zum Beispiel 3 oder 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Jahr';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Schreibe das Jahr in Ziffern, zum Beispiel 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Verlag';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Schreibe einen Sprachcode, zum Beispiel de, en oder pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Themen';
+
+  @override
+  String get epubDetailsAddSubject => 'Thema hinzufügen';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Diese Beschreibung ist formatiert. Wenn du sie änderst, geht die '
+      'Formatierung verloren.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Im Buch gespeichert. Das Buch, wie es war, liegt im Papierkorb.';
+
+  @override
+  String get shelfDescriptionMore => 'Mehr anzeigen';
+
+  @override
+  String get shelfDescriptionLess => 'Weniger anzeigen';
 
   @override
   String get epubReviewUnplacedNote =>

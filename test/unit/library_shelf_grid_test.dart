@@ -60,6 +60,7 @@ void main() {
       authors: [BookAuthor('Frank Herbert')],
       series: 'Dune',
       seriesIndex: '1',
+      year: 1965,
     ),
     'Books/messiah.epub': BookDetails(
       title: 'A Messiah of Dune',
@@ -70,6 +71,7 @@ void main() {
     'Books/omens.epub': BookDetails(
       title: 'Good Omens',
       authors: [BookAuthor('Terry Pratchett'), BookAuthor('Neil Gaiman')],
+      year: 1990,
     ),
     'Books/zola.pdf': BookDetails(
       title: 'Thérèse Raquin',
@@ -180,6 +182,21 @@ void main() {
     });
     expect(counts.states[ShelfReadState.unread], 5);
     expect((await all()).first.bar, isNull);
+  });
+
+  test('by year the newest is first, and those without one last', () async {
+    await scan();
+    expect(await names(ShelfFilter.none, ShelfSort.year), [
+      omens,
+      dune,
+      comic,
+      messiah,
+      zola,
+    ]);
+    expect(
+      await names(const ShelfFilter(kind: BookKind.epub), ShelfSort.year),
+      [omens, dune, messiah],
+    );
   });
 
   test('finds words in the title, the authors and the file name', () async {

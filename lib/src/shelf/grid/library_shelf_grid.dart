@@ -131,6 +131,7 @@ final class LibraryShelfGrid implements ShelfGridSource {
       switch (sort) {
         ShelfSort.author => ShelfBookOrder.author,
         ShelfSort.added => ShelfBookOrder.added,
+        ShelfSort.year => ShelfBookOrder.year,
         ShelfSort.title || ShelfSort.lastRead || ShelfSort.rating =>
           // The volumes of one series read in their order.
           filter.series == null ? ShelfBookOrder.title : ShelfBookOrder.series,

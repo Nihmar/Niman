@@ -904,12 +904,12 @@ final class ItalianStrings extends Strings {
   String get epubCoverTooLarge => 'Questa immagine è troppo grande.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Questo libro è in modifica o ha modifiche non salvate. Salvale o '
-      'scartale, poi imposta la copertina.';
+      'scartale, poi riprova.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Nel frattempo il libro è cambiato sul disco e non è stato scritto '
       'nulla. Riprova.';
 
@@ -919,6 +919,61 @@ final class ItalianStrings extends Strings {
   @override
   String get epubCoverSetTrash =>
       'Copertina impostata. Il libro com’era è nel cestino.';
+
+  @override
+  String get epubDetailsMenu => 'Modifica dettagli…';
+
+  @override
+  String get epubDetailsTitle => 'Modifica dettagli';
+
+  @override
+  String get epubDetailsTitleMissing => 'Un libro ha bisogno di un titolo.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Aggiungi autore';
+
+  @override
+  String get epubDetailsSortedAs => 'Ordinato come';
+
+  @override
+  String get epubDetailsNumber => 'Numero';
+
+  @override
+  String get epubDetailsNumberWrong => 'Scrivi un numero, per esempio 3 o 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Anno';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Scrivi l’anno in cifre, per esempio 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Editore';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Scrivi il codice di una lingua, per esempio it, en o pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Argomenti';
+
+  @override
+  String get epubDetailsAddSubject => 'Aggiungi un argomento';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Questa descrizione ha una formattazione, che si perde se la modifichi.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Salvato nel libro. Il libro com’era è nel cestino.';
+
+  @override
+  String get shelfDescriptionMore => 'Mostra tutto';
+
+  @override
+  String get shelfDescriptionLess => 'Mostra meno';
 
   @override
   String get epubReviewUnplacedNote => 'Non collocato: resta nella tua bozza';

@@ -866,12 +866,12 @@ final class HindiStrings extends Strings {
   String get epubCoverTooLarge => 'यह तस्वीर बहुत बड़ी है।';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'यह किताब संपादित की जा रही है या इसमें बिना सहेजे बदलाव हैं। उन्हें '
-      'सहेजें या छोड़ें, फिर कवर सेट करें।';
+      'सहेजें या छोड़ें, फिर दोबारा कोशिश करें।';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'इस बीच डिस्क पर किताब बदल गई और कुछ नहीं लिखा गया। फिर से कोशिश करें।';
 
   @override
@@ -880,6 +880,60 @@ final class HindiStrings extends Strings {
   @override
   String get epubCoverSetTrash =>
       'कवर सेट हो गया। किताब जैसी थी वैसी कचरे में है।';
+
+  @override
+  String get epubDetailsMenu => 'विवरण संपादित करें…';
+
+  @override
+  String get epubDetailsTitle => 'विवरण संपादित करें';
+
+  @override
+  String get epubDetailsTitleMissing => 'किताब का शीर्षक होना चाहिए।';
+
+  @override
+  String get epubDetailsAddAuthor => 'लेखक जोड़ें';
+
+  @override
+  String get epubDetailsSortedAs => 'क्रम के लिए नाम';
+
+  @override
+  String get epubDetailsNumber => 'संख्या';
+
+  @override
+  String get epubDetailsNumberWrong => 'कोई संख्या लिखें, जैसे 3 या 2.5।';
+
+  @override
+  String get epubDetailsYear => 'वर्ष';
+
+  @override
+  String get epubDetailsYearWrong => 'वर्ष अंकों में लिखें, जैसे 1923।';
+
+  @override
+  String get epubDetailsPublisher => 'प्रकाशक';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'भाषा का कोड लिखें, जैसे hi, en या pt-BR।';
+
+  @override
+  String get epubDetailsSubjects => 'विषय';
+
+  @override
+  String get epubDetailsAddSubject => 'विषय जोड़ें';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'इस विवरण में फ़ॉर्मेटिंग है, जो इसे बदलने पर हट जाएगी।';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'किताब में सहेजा गया। किताब जैसी थी वैसी कचरे में है।';
+
+  @override
+  String get shelfDescriptionMore => 'और दिखाएँ';
+
+  @override
+  String get shelfDescriptionLess => 'कम दिखाएँ';
 
   @override
   String get epubReviewUnplacedNote =>

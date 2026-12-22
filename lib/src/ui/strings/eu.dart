@@ -889,12 +889,12 @@ final class BasqueStrings extends Strings {
   String get epubCoverTooLarge => 'Irudi hau handiegia da.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Liburu hau editatzen ari dira edo gorde gabeko aldaketak ditu. Gorde '
-      'edo baztertu itzazu, eta gero ezarri azala.';
+      'edo baztertu itzazu, eta gero saiatu berriro.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Bitartean liburua aldatu egin da diskoan, eta ez da ezer idatzi. Saiatu '
       'berriro.';
 
@@ -904,6 +904,61 @@ final class BasqueStrings extends Strings {
   @override
   String get epubCoverSetTrash =>
       'Azala ezarri da. Liburua zegoen bezala zakarrontzian dago.';
+
+  @override
+  String get epubDetailsMenu => 'Editatu xehetasunak…';
+
+  @override
+  String get epubDetailsTitle => 'Editatu xehetasunak';
+
+  @override
+  String get epubDetailsTitleMissing => 'Liburu batek izenburua behar du.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Gehitu egilea';
+
+  @override
+  String get epubDetailsSortedAs => 'Honela ordenatua';
+
+  @override
+  String get epubDetailsNumber => 'Zenbakia';
+
+  @override
+  String get epubDetailsNumberWrong =>
+      'Idatzi zenbaki bat, adibidez 3 edo 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Urtea';
+
+  @override
+  String get epubDetailsYearWrong => 'Idatzi urtea zifraz, adibidez 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Argitaletxea';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Idatzi hizkuntza-kode bat, adibidez eu, en edo pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Gaiak';
+
+  @override
+  String get epubDetailsAddSubject => 'Gehitu gai bat';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Deskribapen honek formatua du, eta galdu egiten da aldatzen baduzu.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Liburuan gordeta. Liburua zegoen bezala zakarrontzian dago.';
+
+  @override
+  String get shelfDescriptionMore => 'Erakutsi gehiago';
+
+  @override
+  String get shelfDescriptionLess => 'Erakutsi gutxiago';
 
   @override
   String get epubReviewUnplacedNote =>

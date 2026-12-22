@@ -869,12 +869,12 @@ final class HungarianStrings extends Strings {
   String get epubCoverTooLarge => 'Ez a kép túl nagy.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Ezt a könyvet éppen szerkeszted, vagy nem mentett módosításai vannak. '
-      'Mentsd vagy vesd el őket, majd állítsd be a borítót.';
+      'Mentsd vagy vesd el őket, majd próbáld újra.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'A könyv közben megváltozott a lemezen, és semmi sem lett kiírva. '
       'Próbáld újra.';
 
@@ -884,6 +884,60 @@ final class HungarianStrings extends Strings {
   @override
   String get epubCoverSetTrash =>
       'A borító be van állítva. A könyv korábbi állapota a kukában van.';
+
+  @override
+  String get epubDetailsMenu => 'Részletek szerkesztése…';
+
+  @override
+  String get epubDetailsTitle => 'Részletek szerkesztése';
+
+  @override
+  String get epubDetailsTitleMissing => 'Egy könyvnek kell egy cím.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Szerző hozzáadása';
+
+  @override
+  String get epubDetailsSortedAs => 'Rendezés mint';
+
+  @override
+  String get epubDetailsNumber => 'Szám';
+
+  @override
+  String get epubDetailsNumberWrong => 'Írj egy számot, például 3 vagy 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Év';
+
+  @override
+  String get epubDetailsYearWrong => 'Írd számjegyekkel az évet, például 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Kiadó';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Írj egy nyelvkódot, például hu, en vagy pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Témák';
+
+  @override
+  String get epubDetailsAddSubject => 'Téma hozzáadása';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Ennek a leírásnak formázása van, ami elvész, ha módosítod.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Mentve a könyvbe. A könyv korábbi állapota a kukában van.';
+
+  @override
+  String get shelfDescriptionMore => 'Több megjelenítése';
+
+  @override
+  String get shelfDescriptionLess => 'Kevesebb megjelenítése';
 
   @override
   String get epubReviewUnplacedNote =>

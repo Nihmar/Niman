@@ -878,12 +878,12 @@ final class EnglishStrings extends Strings {
   String get epubCoverTooLarge => 'This picture is too large.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'This book is being edited, or has changes that are not saved. Save or '
-      'discard them, then set the cover.';
+      'discard them, then try again.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'The book changed on disk in the meantime, and nothing was written. Try '
       'again.';
 
@@ -893,6 +893,60 @@ final class EnglishStrings extends Strings {
   @override
   String get epubCoverSetTrash =>
       'Cover set. The book as it was is in the trash.';
+
+  @override
+  String get epubDetailsMenu => 'Edit details…';
+
+  @override
+  String get epubDetailsTitle => 'Edit details';
+
+  @override
+  String get epubDetailsTitleMissing => 'A book needs a title.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Add author';
+
+  @override
+  String get epubDetailsSortedAs => 'Sorted as';
+
+  @override
+  String get epubDetailsNumber => 'Number';
+
+  @override
+  String get epubDetailsNumberWrong => 'Write a number, such as 3 or 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Year';
+
+  @override
+  String get epubDetailsYearWrong => 'Write a year in digits, such as 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Publisher';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Write a language code, such as en, it or pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Subjects';
+
+  @override
+  String get epubDetailsAddSubject => 'Add a subject';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'This description has formatting, which is lost if you change it.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Saved to the book. The book as it was is in the trash.';
+
+  @override
+  String get shelfDescriptionMore => 'Show more';
+
+  @override
+  String get shelfDescriptionLess => 'Show less';
 
   @override
   String get epubReviewUnplacedNote => 'Not placed: it stays in your draft';

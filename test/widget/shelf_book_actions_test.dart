@@ -46,6 +46,7 @@ void main() {
   late FakeLocalBookBatch batch;
   late List<String> opened;
   late List<String> details;
+  late List<String> edited;
   late List<String> covers;
   late List<List<String>> deleted;
   late List<_Saved> saved;
@@ -79,6 +80,7 @@ void main() {
     addTearDown(tester.view.reset);
     opened = [];
     details = [];
+    edited = [];
     covers = [];
     deleted = [];
     saved = [];
@@ -117,6 +119,7 @@ void main() {
       batch: () => batch,
       open: opened.add,
       details: (book) => details.add(book.path),
+      editDetails: (book) => edited.add(book.path),
       setCover: (book) => covers.add(book.path),
       host: ShelfBookHost(
         openPlace: (_, _) {},
@@ -235,6 +238,7 @@ void main() {
         'shelf-menu-details',
         'shelf-menu-markRead',
         'shelf-menu-save',
+        'shelf-menu-edit',
         'shelf-menu-cover',
         'shelf-menu-select',
         'shelf-menu-delete',
@@ -252,26 +256,34 @@ void main() {
       expect(details, [path(3)]);
     }, variant: _windows);
 
-    testWidgets('sets the cover of an EPUB, and offers it for no other', (
-      tester,
-    ) async {
-      await boot(
-        tester,
-        books: [
-          fakeShelfItem(0),
-          fakeShelfItem(1, kind: BookKind.pdf),
-          fakeShelfItem(2, kind: BookKind.comic),
-        ],
-      );
-      await rightClick(tester, tile(0));
-      await tap(tester, key('shelf-menu-cover'));
-      expect(covers, [path(0)]);
-      for (final other in ['Book 001.pdf', 'Book 002.cbz']) {
-        await rightClick(tester, key('shelf-book-$other'));
-        expect(entries(tester), isNot(contains('shelf-menu-cover')));
-        await tap(tester, key('shelf-menu-open'));
-      }
-    }, variant: _windows);
+    testWidgets(
+      'edits an EPUB and sets its cover, and offers it for no other',
+      (tester) async {
+        await boot(
+          tester,
+          books: [
+            fakeShelfItem(0),
+            fakeShelfItem(1, kind: BookKind.pdf),
+            fakeShelfItem(2, kind: BookKind.comic),
+          ],
+        );
+        await rightClick(tester, tile(0));
+        await tap(tester, key('shelf-menu-edit'));
+        expect(edited, [path(0)]);
+        expect(covers, isEmpty);
+        await rightClick(tester, tile(0));
+        await tap(tester, key('shelf-menu-cover'));
+        expect(edited, hasLength(1));
+        expect(covers, [path(0)]);
+        for (final other in ['Book 001.pdf', 'Book 002.cbz']) {
+          await rightClick(tester, key('shelf-book-$other'));
+          expect(entries(tester), isNot(contains('shelf-menu-edit')));
+          expect(entries(tester), isNot(contains('shelf-menu-cover')));
+          await tap(tester, key('shelf-menu-open'));
+        }
+      },
+      variant: _windows,
+    );
 
     testWidgets('held on a phone is a sheet with the title of the book', (
       tester,
@@ -345,6 +357,7 @@ void main() {
         'shelf-menu-open',
         'shelf-menu-details',
         'shelf-menu-save',
+        'shelf-menu-edit',
         'shelf-menu-cover',
         'shelf-menu-select',
         'shelf-menu-delete',

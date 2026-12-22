@@ -100,9 +100,12 @@ void main() {
     test('keeps what it has through JSON', () {
       final info = _info(
         '<Title>T</Title><Manga>Yes</Manga><Format>Web</Format>'
+        '<Year>2012</Year><Publisher>P</Publisher><Summary>S</Summary>'
         '<Pages><Page Image="2" DoublePage="True" Type="FrontCover"/></Pages>',
       );
       expect(ComicInfo.fromJson(info.toJson()), info);
+      expect((info.year, info.publisher, info.summary), (2012, 'P', 'S'));
+      expect(_info('<Year>-1</Year>').year, isNull);
       expect(ComicInfo.fromJson(const ComicInfo().toJson()), const ComicInfo());
       expect(ComicInfo.fromJson('nope'), isNull);
     });

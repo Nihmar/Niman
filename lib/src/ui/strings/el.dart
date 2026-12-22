@@ -915,12 +915,12 @@ final class GreekStrings extends Strings {
   String get epubCoverTooLarge => 'Αυτή η εικόνα είναι πολύ μεγάλη.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Το βιβλίο βρίσκεται υπό επεξεργασία ή έχει αλλαγές που δεν έχουν '
-      'αποθηκευτεί. Αποθηκεύστε ή απορρίψτε τις και μετά ορίστε το εξώφυλλο.';
+      'αποθηκευτεί. Αποθηκεύστε ή απορρίψτε τις και μετά δοκιμάστε ξανά.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Στο μεταξύ το βιβλίο άλλαξε στον δίσκο και δεν γράφτηκε τίποτα. '
       'Δοκιμάστε ξανά.';
 
@@ -930,6 +930,62 @@ final class GreekStrings extends Strings {
   @override
   String get epubCoverSetTrash =>
       'Το εξώφυλλο ορίστηκε. Το βιβλίο όπως ήταν βρίσκεται στον κάδο.';
+
+  @override
+  String get epubDetailsMenu => 'Επεξεργασία στοιχείων…';
+
+  @override
+  String get epubDetailsTitle => 'Επεξεργασία στοιχείων';
+
+  @override
+  String get epubDetailsTitleMissing => 'Ένα βιβλίο χρειάζεται τίτλο.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Προσθήκη συγγραφέα';
+
+  @override
+  String get epubDetailsSortedAs => 'Ταξινόμηση ως';
+
+  @override
+  String get epubDetailsNumber => 'Αριθμός';
+
+  @override
+  String get epubDetailsNumberWrong =>
+      'Γράψτε έναν αριθμό, για παράδειγμα 3 ή 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Έτος';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Γράψτε το έτος με ψηφία, για παράδειγμα 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Εκδότης';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Γράψτε έναν κωδικό γλώσσας, για παράδειγμα el, en ή pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Θέματα';
+
+  @override
+  String get epubDetailsAddSubject => 'Προσθήκη θέματος';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Αυτή η περιγραφή έχει μορφοποίηση, που χάνεται αν την αλλάξετε.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Αποθηκεύτηκε στο βιβλίο. Το βιβλίο όπως ήταν βρίσκεται στον κάδο.';
+
+  @override
+  String get shelfDescriptionMore => 'Εμφάνιση περισσότερων';
+
+  @override
+  String get shelfDescriptionLess => 'Εμφάνιση λιγότερων';
 
   @override
   String get epubReviewUnplacedNote =>

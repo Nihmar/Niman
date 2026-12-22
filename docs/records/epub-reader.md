@@ -865,7 +865,8 @@ the speeds in `test/perf/epub_*_perf_test.dart`.
 
 `lib/src/epub/cover/` and `lib/src/ui/shelf/cover/`. **Set cover…** on a
 library book's page writes a picture into the `.epub`, over the zip and the
-save of the text editing: `planEpubCover` says which files of the zip change,
+save of the text editing (`rewriteEpub` in `lib/src/epub/rewrite/`, which the
+[details](#editing-a-books-details) go through too): `planEpubCover` says which files of the zip change,
 `patchZip` writes them (it adds and takes out entries now, besides replacing
 them), the copy is read back against the original, and
 `NoteOperations.replaceFileWith` puts it in the book's place, the old one to
@@ -922,6 +923,72 @@ Tests: `epub_cover_plan_test.dart` (the package and the pages),
 `epub_cover_set_test.dart` (the picture, and a real library),
 `zip_patch_test.dart`, `test/widget/set_cover_flow_test.dart`, and
 `shelf_book_pages_test.dart` for the grid after it.
+
+## Editing a book's details
+
+`lib/src/epub/details/` and `lib/src/ui/shelf/details/`. **Edit details…**
+changes title, authors, series, year, publisher, language, description and
+subjects in the package document, and no other file of the zip. It is
+`rewriteEpub` with another plan: the refusals, the check of the copy, the trash
+and the message at the end are the cover's.
+
+**Only the fields changed are written**, as splices of the document's own text
+(`MarkupEdits`): prefixes, quotes, comments, order and encoding stay. The plan
+is read back before the zip is written, and the package once more from the
+written copy: a book that would not say what was asked is not put in place.
+When nothing changed nothing is written.
+
+| Field | EPUB 3 | EPUB 2 |
+|---|---|---|
+| Title | The `dc:title` refined as `main`, else the first with no type | The first |
+| Authors | `dc:creator`, with `role` and `file-as` in metas that refine it | `opf:role`, `opf:file-as` |
+| Series | `belongs-to-collection` of type `series` and its `group-position` | `calibre:series`, `calibre:series_index` |
+| Year | `dc:date` | `dc:date`, of the event `publication` where dates have events |
+
+- **Calibre's metas in an EPUB 3** are kept in step when they are there, and not
+  added when they are not. An EPUB 3 whose series is only in them gets the
+  collection too.
+- **Authors** are the creators with no role, or none that is clearly another
+  part, as an illustrator's or a translator's is (`EpubCreator.isAuthor`). An
+  author put in gets the role `aut`. The others are not
+  in the form, and keep their place, their attributes and what refines them:
+  the authors move among the places authors had. Taking one out, or a series,
+  takes what refines it.
+- **What is not the main one stays**: a subtitle, a second language, the date
+  a file was made. A book whose only dates are those has no year.
+- **A title changed** drops how the old one was filed (`file-as`,
+  `calibre:title_sort`), which was the old one's.
+- **The last language** cleared becomes `und`: the format asks for one.
+- **`dcterms:modified`** is set in an EPUB 3, which requires it, and not in an
+  EPUB 2, which has none.
+- **The identifier is never touched**, nor offered: the obfuscated fonts are
+  deciphered by it.
+- **A description** with markup is shown as text and written only when the text
+  changed. Text that would read as markup is written as paragraphs of it.
+
+**The form** knows what the book said when it was read. A save finds a book that
+says something else in a field that was changed: nothing is written, the form
+takes what the book says now in the fields not typed in, and the next save is
+over that.
+
+**The suggestions** are the index's (`ShelfBookQueries.authors`, `series`,
+`publishers`). An author comes with how they are filed where the name alone
+would file them otherwise. `RawAutocomplete` takes its first offer on *Enter*;
+`SuggestField` takes one only once the arrows went to it, since on a phone
+*next* is how the form is gone through.
+
+**What follows.** The library's index and the covers hear of it as of the
+cover. A reader with the book open reads it again where it was
+(`EpubEditHost.changedOnDisk`). A book opened from outside any library is known
+by its identifier and its **title**
+(`outside_book_key.dart`): with another title it is another book there, with no
+place kept. The key was not changed for this, or every book known by it would
+lose its place.
+
+Tests: `epub_details_write_test.dart` (the package),
+`epub_details_save_test.dart` (a real library),
+`test/widget/edit_details_flow_test.dart` (the form),
+`shelf_book_pages_test.dart` for the page and the grid after it.
 
 ## Later, maybe
 

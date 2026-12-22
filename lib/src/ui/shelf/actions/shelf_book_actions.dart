@@ -15,7 +15,7 @@ import 'package:niman/src/ui/shelf/actions/shelf_book_saver.dart';
 import 'package:niman/src/ui/shelf/actions/shelf_selection.dart';
 import 'package:niman/src/ui/shelf/actions/shelf_selection_bar.dart';
 import 'package:niman/src/ui/shelf/book/shelf_book_host.dart';
-import 'package:niman/src/ui/shelf/cover/set_cover_flow.dart';
+import 'package:niman/src/ui/shelf/rewrite/book_rewrite_flow.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// What is done to the books of the Shelf from the page that lists them: the
@@ -27,15 +27,16 @@ import 'package:niman/src/ui/strings.dart';
 final class ShelfBookActions {
   /// The actions on the books of [session]'s library, in [selection];
   /// [batch] writes what is said of them, [open] opens a file in its reader,
-  /// [details] a book's page, and [setCover] asks for a book's cover. [host] is
-  /// what the shell gives, and [context] where the menus and the dialogs open
-  /// while [mounted].
+  /// [details] a book's page, [editDetails] asks what a book is to say of
+  /// itself and [setCover] for its cover. [host] is what the shell gives, and
+  /// [context] where the menus and the dialogs open while [mounted].
   new({
     required this.selection,
     required this.session,
     required this.batch,
     required this.open,
     required this.details,
+    required this.editDetails,
     required this.setCover,
     required this.host,
     required this.context,
@@ -56,6 +57,9 @@ final class ShelfBookActions {
 
   /// Opens a book's page.
   final ValueChanged<ShelfBook> details;
+
+  /// Asks what a book is to say of itself, and writes it into the book.
+  final ValueChanged<ShelfBook> editDetails;
 
   /// Asks for a picture for a book's cover, and writes it into the book.
   final ValueChanged<ShelfBook> setCover;
@@ -145,7 +149,7 @@ final class ShelfBookActions {
               title: item.book.name,
               rating: item.rating,
               read: item.state == ShelfReadState.read,
-              takesCover: canSetCover(item.book),
+              isRewritable: canRewriteBook(item.book),
               annotates: annotates,
               trash: trash,
             ),
@@ -156,6 +160,8 @@ final class ShelfBookActions {
         open(path);
       case ShelfBookAction.details:
         details(item.book);
+      case ShelfBookAction.edit:
+        editDetails(item.book);
       case ShelfBookAction.cover:
         setCover(item.book);
       case ShelfBookAction.select:
@@ -211,6 +217,7 @@ final class ShelfBookActions {
         return await _delete(paths);
       case ShelfBookAction.open ||
           ShelfBookAction.details ||
+          ShelfBookAction.edit ||
           ShelfBookAction.cover ||
           ShelfBookAction.select:
         return null;

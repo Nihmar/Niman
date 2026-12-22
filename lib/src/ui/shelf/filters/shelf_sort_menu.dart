@@ -8,7 +8,7 @@ import 'package:niman/src/ui/strings.dart';
 /// The order of the grid, in the menu that checks the one in use (#1523).
 final class ShelfSortMenu extends StatelessWidget {
   /// The menu over [controls]; its keys are `shelf-sort` and `shelf-sort-0`
-  /// to `shelf-sort-4`, in the order of [ShelfSort].
+  /// to `shelf-sort-5`, in the order of [ShelfSort].
   const new({required this.controls, super.key});
 
   /// What the menu shows and changes.

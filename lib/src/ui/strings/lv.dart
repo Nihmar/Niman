@@ -870,12 +870,12 @@ final class LatvianStrings extends Strings {
   String get epubCoverTooLarge => 'Šis attēls ir pārāk liels.';
 
   @override
-  String get epubCoverUnsaved =>
-      'Šī grāmata tiek rediģēta vai tajā ir nesaglabātas izmaiņas. Saglabājiet '
-      'vai atmetiet tās un pēc tam iestatiet vāku.';
+  String get epubRewriteUnsaved =>
+      'Šī grāmata tiek rediģēta vai tajā ir nesaglabātas izmaiņas. '
+      'Saglabājiet vai atmetiet tās un pēc tam mēģiniet vēlreiz.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Pa to laiku grāmata diskā mainījās, un nekas netika ierakstīts. '
       'Mēģiniet vēlreiz.';
 
@@ -885,6 +885,62 @@ final class LatvianStrings extends Strings {
   @override
   String get epubCoverSetTrash =>
       'Vāks iestatīts. Grāmata tādā veidā, kāda tā bija, ir atkritnē.';
+
+  @override
+  String get epubDetailsMenu => 'Rediģēt informāciju…';
+
+  @override
+  String get epubDetailsTitle => 'Rediģēt informāciju';
+
+  @override
+  String get epubDetailsTitleMissing => 'Grāmatai ir vajadzīgs nosaukums.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Pievienot autoru';
+
+  @override
+  String get epubDetailsSortedAs => 'Kārtot kā';
+
+  @override
+  String get epubDetailsNumber => 'Numurs';
+
+  @override
+  String get epubDetailsNumberWrong =>
+      'Ierakstiet skaitli, piemēram, 3 vai 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Gads';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Ierakstiet gadu ar cipariem, piemēram, 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Izdevējs';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Ierakstiet valodas kodu, piemēram, lv, en vai pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Temati';
+
+  @override
+  String get epubDetailsAddSubject => 'Pievienot tematu';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Šim aprakstam ir formatējums, kas zūd, ja to maināt.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Saglabāts grāmatā. Grāmata tādā veidā, kāda tā bija, ir atkritnē.';
+
+  @override
+  String get shelfDescriptionMore => 'Rādīt vairāk';
+
+  @override
+  String get shelfDescriptionLess => 'Rādīt mazāk';
 
   @override
   String get epubReviewUnplacedNote => 'Nenovietots: paliek jūsu melnrakstā';

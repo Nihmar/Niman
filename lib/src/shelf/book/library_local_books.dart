@@ -20,6 +20,7 @@ import 'package:niman/src/shelf/book/local_book_batch.dart';
 import 'package:niman/src/shelf/book/local_book_source.dart';
 import 'package:niman/src/shelf/grid/shelf_read_state.dart';
 import 'package:niman/src/shelf/library_shelf.dart';
+import 'package:niman/src/shelf/shelf_book.dart';
 
 /// The books of one library, read and written through explicit seams.
 ///
@@ -104,6 +105,10 @@ final class LibraryLocalBooks implements LocalBookSource, LocalBookBatch {
       marks: marks,
     );
   }
+
+  @override
+  Future<String?> describe(ShelfBook book) async =>
+      shelf.isDisposed ? null : await shelf.descriptions.of(book);
 
   @override
   Future<void> rate(String path, int? stars) =>

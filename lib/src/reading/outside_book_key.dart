@@ -55,8 +55,10 @@ String? _namedBy(String path) {
     final info = epubInfoOf(archive.xml(archive.packagePath()), (_) => null);
     final identifier = (info.identifier ?? info.isbn)?.trim();
     if (identifier == null || identifier.isEmpty) return null;
-    final title = info.title?.trim();
-    return title == null || title.isEmpty ? identifier : '$identifier|$title';
+    // The first title written, whichever of them is the main one: what the
+    // books already known by a key were named by.
+    final title = info.titles.firstOrNull;
+    return title == null ? identifier : '$identifier|$title';
   } on FormatException {
     return null;
   } finally {

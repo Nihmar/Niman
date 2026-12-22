@@ -899,12 +899,12 @@ final class MacedonianStrings extends Strings {
   String get epubCoverTooLarge => 'Оваа слика е преголема.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Оваа книга се уредува или има незачувани промени. Зачувајте ги или '
-      'отфрлете ги, а потоа поставете ја корицата.';
+      'отфрлете ги, а потоа обидете се повторно.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Во меѓувреме книгата се промени на дискот и ништо не е запишано. '
       'Обидете се повторно.';
 
@@ -914,6 +914,61 @@ final class MacedonianStrings extends Strings {
   @override
   String get epubCoverSetTrash =>
       'Корицата е поставена. Книгата каква што беше е во ѓубрето.';
+
+  @override
+  String get epubDetailsMenu => 'Уреди детали…';
+
+  @override
+  String get epubDetailsTitle => 'Уреди детали';
+
+  @override
+  String get epubDetailsTitleMissing => 'На книгата ѝ треба наслов.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Додај автор';
+
+  @override
+  String get epubDetailsSortedAs => 'Подредено како';
+
+  @override
+  String get epubDetailsNumber => 'Број';
+
+  @override
+  String get epubDetailsNumberWrong => 'Напишете број, на пример 3 или 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Година';
+
+  @override
+  String get epubDetailsYearWrong =>
+      'Напишете ја годината со цифри, на пример 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Издавач';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Напишете код на јазик, на пример mk, en или pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Теми';
+
+  @override
+  String get epubDetailsAddSubject => 'Додај тема';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Овој опис има форматирање, кое се губи ако го промените.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Зачувано во книгата. Книгата каква што беше е во ѓубрето.';
+
+  @override
+  String get shelfDescriptionMore => 'Прикажи повеќе';
+
+  @override
+  String get shelfDescriptionLess => 'Прикажи помалку';
 
   @override
   String get epubReviewUnplacedNote =>

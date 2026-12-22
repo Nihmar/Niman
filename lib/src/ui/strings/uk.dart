@@ -937,12 +937,12 @@ final class UkrainianStrings extends Strings {
   String get epubCoverTooLarge => 'Це зображення завелике.';
 
   @override
-  String get epubCoverUnsaved =>
+  String get epubRewriteUnsaved =>
       'Цю книгу редагують, або вона має незбережені зміни. Збережіть чи '
-      'скасуйте їх, а потім установіть обкладинку.';
+      'скасуйте їх, а потім спробуйте ще раз.';
 
   @override
-  String get epubCoverChangedOnDisk =>
+  String get epubRewriteChangedOnDisk =>
       'Тим часом книга змінилася на диску, і нічого не було записано. '
       'Спробуйте ще раз.';
 
@@ -952,6 +952,60 @@ final class UkrainianStrings extends Strings {
   @override
   String get epubCoverSetTrash =>
       'Обкладинку встановлено. Книга в колишньому вигляді в кошику.';
+
+  @override
+  String get epubDetailsMenu => 'Змінити відомості…';
+
+  @override
+  String get epubDetailsTitle => 'Змінити відомості';
+
+  @override
+  String get epubDetailsTitleMissing => 'Книзі потрібна назва.';
+
+  @override
+  String get epubDetailsAddAuthor => 'Додати автора';
+
+  @override
+  String get epubDetailsSortedAs => 'Упорядкувати як';
+
+  @override
+  String get epubDetailsNumber => 'Номер';
+
+  @override
+  String get epubDetailsNumberWrong => 'Напишіть число, наприклад 3 або 2.5.';
+
+  @override
+  String get epubDetailsYear => 'Рік';
+
+  @override
+  String get epubDetailsYearWrong => 'Напишіть рік цифрами, наприклад 1923.';
+
+  @override
+  String get epubDetailsPublisher => 'Видавець';
+
+  @override
+  String get epubDetailsLanguageWrong =>
+      'Напишіть код мови, наприклад uk, en або pt-BR.';
+
+  @override
+  String get epubDetailsSubjects => 'Теми';
+
+  @override
+  String get epubDetailsAddSubject => 'Додати тему';
+
+  @override
+  String get epubDetailsDescriptionNote =>
+      'Цей опис має форматування, яке зникне, якщо його змінити.';
+
+  @override
+  String get epubDetailsSavedTrash =>
+      'Збережено в книзі. Книга в колишньому вигляді в кошику.';
+
+  @override
+  String get shelfDescriptionMore => 'Показати більше';
+
+  @override
+  String get shelfDescriptionLess => 'Показати менше';
 
   @override
   String get epubReviewUnplacedNote =>

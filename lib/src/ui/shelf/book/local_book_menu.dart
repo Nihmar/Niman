@@ -5,11 +5,12 @@ import 'package:niman/src/ui/strings.dart';
 /// The **⋮** menu of a narrow library book's page (#1524): what the buttons
 /// have no room for. Nothing when there is nothing to offer.
 final class LocalBookMenu extends StatelessWidget {
-  /// A menu with **Read again from the start**, **Open note** and **Set
-  /// cover…**; a null one is left out.
+  /// A menu with **Read again from the start**, **Open note**, **Edit
+  /// details…** and **Set cover…**; a null one is left out.
   const new({
     required this.onReadAgain,
     required this.onOpenNote,
+    this.onEditDetails,
     this.onSetCover,
     super.key,
   });
@@ -20,6 +21,9 @@ final class LocalBookMenu extends StatelessWidget {
   /// Opens the companion note; null when there is none.
   final VoidCallback? onOpenNote;
 
+  /// Asks what the book is to say of itself; null when it cannot be changed.
+  final VoidCallback? onEditDetails;
+
   /// Asks for a cover for the book; null when it cannot be given one.
   final VoidCallback? onSetCover;
 
@@ -27,8 +31,9 @@ final class LocalBookMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     final again = onReadAgain;
     final note = onOpenNote;
+    final edit = onEditDetails;
     final cover = onSetCover;
-    if (again == null && note == null && cover == null) {
+    if ([again, note, edit, cover].nonNulls.isEmpty) {
       return const SizedBox.shrink();
     }
     return PopupMenuButton<VoidCallback>(
@@ -47,6 +52,13 @@ final class LocalBookMenu extends StatelessWidget {
             context,
             value: note,
             child: Text(AppStrings.annotationOpenNote),
+          ),
+        if (edit != null)
+          menuItem(
+            context,
+            key: const Key('local-book-menu-edit'),
+            value: edit,
+            child: Text(AppStrings.epubDetailsMenu),
           ),
         if (cover != null)
           menuItem(

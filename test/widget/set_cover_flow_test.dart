@@ -351,7 +351,7 @@ void main() {
     await until(tester, () => picture.evaluate().isNotEmpty);
     await tester.tap(set);
     await until(tester, () => error.evaluate().isNotEmpty);
-    expect(said(tester), AppStrings.epubCoverUnsaved);
+    expect(said(tester), AppStrings.epubRewriteUnsaved);
     expect(find.byKey(const Key('set-cover-dialog')), findsOneWidget);
     expect(File(lib.bookPath).readAsBytesSync(), before);
     // It can be asked again once they are saved.

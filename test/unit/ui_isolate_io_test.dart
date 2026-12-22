@@ -44,7 +44,10 @@ const Map<String, String> _offTheUiIsolate = {
   'dictionary/tar_unpacker.dart':
       "unpackSync, in DictionaryDisk.install's Isolate.run",
   'epub/cover/epub_cover_plan.dart': "planEpubCover, in the save's Isolate.run",
-  'epub/cover/epub_cover_save.dart': "_prepare, in _prepared's Isolate.run",
+  'epub/details/epub_details_plan.dart':
+      "planEpubDetails, in the save's Isolate.run",
+  'epub/details/epub_details_read.dart':
+      'readEpubDetailsNow, which callers run in Isolate.run',
   'epub/draft/epub_drafts_blocking.dart':
       "the drafts' files, in EpubDrafts' Isolate.run",
   'epub/edit/epub_edit_check.dart':
@@ -58,6 +61,7 @@ const Map<String, String> _offTheUiIsolate = {
   'epub/editing/chapter_load.dart': 'loadChapterToEditNow, in Isolate.run',
   'epub/editing/draft_reconcile.dart': 'reconcileDraftNow, in Isolate.run',
   'epub/editing/epub_edit_review.dart': 'reviewEditsNow, in Isolate.run',
+  'epub/rewrite/epub_rewrite.dart': "_prepare, in _prepared's Isolate.run",
   'epub/epub_document.dart': 'readEpub, in its Isolate.run',
   'epub/epub_document_cache.dart':
       "the kept book's read and write, called by readEpub in its Isolate.run",
