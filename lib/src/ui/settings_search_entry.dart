@@ -1,47 +1,56 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/foundation.dart';
 import 'package:niman/src/ui/settings_areas.dart';
+import 'package:niman/src/ui/settings_search_row.dart';
+import 'package:niman/src/ui/strings.dart';
 
-/// One searchable settings row (issue #104): its title, where it lives,
-/// its current value, and how to open it.
+/// One answer of the settings search (issue #104): a [SettingsSearchRow] in
+/// its place — what the search lists, and where it opens.
 final class SettingsSearchEntry {
-  /// Describes the row titled [title] in [area].
-  const new({
-    required this.title,
-    required this.area,
-    required this.rowKey,
-    required this.value,
-    required this.open,
-    this.areaId,
-    this.onHome = false,
-    this.keywords = '',
-  });
+  /// [row] in [area], which belongs to the library named [libraryName] or
+  /// to the app.
+  new inArea(
+    SettingsSearchRow row,
+    SettingsArea area, {
+    required String libraryName,
+  }) : title = row.title,
+       place = switch (area.group) {
+         SettingsGroup.app => area.title,
+         SettingsGroup.library =>
+           '${AppStrings.settingsGroupLibrary(libraryName)} › ${area.title}',
+       },
+       areaId = area.id,
+       rowKey = row.rowKey,
+       value = row.value,
+       keywords = row.keywords;
 
-  /// The row's title.
+  /// [row] on the settings home, under Maintenance.
+  new onHome(SettingsSearchRow row)
+    : title = row.title,
+      place = AppStrings.settingsGroupMaintenance,
+      areaId = null,
+      rowKey = row.rowKey,
+      value = row.value,
+      keywords = row.keywords;
+
+  /// What it is called.
   final String title;
 
-  /// Where the row lives ("Library X › Trash and history"), so nothing
-  /// is changed by accident in the wrong place.
-  final String area;
+  /// Where it is ("Library X › Trash and history"), so nothing is changed
+  /// by accident in the wrong place.
+  final String place;
 
-  /// The row's key: the highlight target on its screen.
-  final Key rowKey;
-
-  /// The row's current value for the result line; null shows none.
-  final Future<String?> Function() value;
-
-  /// Opens the row's screen with the row highlighted.
-  final VoidCallback open;
-
-  /// Which area the row lives in, for a caller that opens settings
-  /// itself — the command palette (#229). Null for the rows that sit on
-  /// the settings home.
+  /// The area it is in; null on the settings home.
   final SettingsAreaId? areaId;
 
-  /// Words that find the row without being its title: what the entry it
-  /// replaced was called (#1548), so that searching for them still finds it.
+  /// Its key: the highlight target on its screen.
+  final Key rowKey;
+
+  /// Reads its current value for the result line; null shows none.
+  final Future<String?> Function()? value;
+
+  /// Words that find it besides its title.
   final String keywords;
 
-  /// True for the maintenance actions: they sit on the home itself, so
-  /// opening them means clearing the search and flashing in place.
-  final bool onHome;
+  /// Where the settings open for it.
+  SettingsTarget get target => (area: areaId, row: rowKey);
 }

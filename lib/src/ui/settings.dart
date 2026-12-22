@@ -96,8 +96,8 @@ final class _SettingsBodyState extends State<SettingsBody> {
   /// value, loaded for the matches only.
   List<(SettingsSearchEntry, String?)> _results = const [];
 
-  /// The home row the search landed on (a maintenance action): flashed
-  /// in place once the search clears.
+  /// The home row to flash in place (a maintenance action): the one the
+  /// settings opened at, or the one the search landed on once it clears.
   Key? _homeHighlight;
 
   bool get _searching => _searchController.text.trim().isNotEmpty;
@@ -111,10 +111,13 @@ final class _SettingsBodyState extends State<SettingsBody> {
     // Opened at a row (the palette's settings results, #229): the area
     // opens once there is a tree to push its screen onto.
     final target = widget.target;
-    if (target != null) {
+    if (target == null) return;
+    if (target.area case final area?) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _openArea(target.area, target.row);
+        if (mounted) _openArea(area, target.row);
       });
+    } else {
+      _homeHighlight = target.row;
     }
   }
 
@@ -172,13 +175,11 @@ final class _SettingsBodyState extends State<SettingsBody> {
     final matches = matchSettingsEntries(
       settingsSearchEntries(
         controller: controller,
+        areas: _areas(),
         transcription: widget.transcription,
         ocr: widget.ocr,
         spellCheck: widget.spellCheck,
         libraryName: _libraryName ?? '',
-        context: context,
-        flashHome: _flashHome,
-        openArea: _openArea,
         keyboardAttached: _keyboard.attached,
         libraryRows: widget.libraryRows,
         convert: widget.host.convert,
@@ -190,7 +191,7 @@ final class _SettingsBodyState extends State<SettingsBody> {
         () async {
           String? value;
           try {
-            value = await entry.value();
+            value = await entry.value?.call();
           } on Object catch (_) {
             value = null;
           }
@@ -199,6 +200,16 @@ final class _SettingsBodyState extends State<SettingsBody> {
     ]);
     if (!mounted || token != _searchToken) return;
     setState(() => _results = loaded);
+  }
+
+  /// Opens the place of [entry]: its area, or the home under the search.
+  void _openEntry(SettingsSearchEntry entry) {
+    final area = entry.areaId;
+    if (area == null) {
+      _flashHome(entry.rowKey);
+    } else {
+      _openArea(area, entry.rowKey);
+    }
   }
 
   /// Clears the search and flashes the home [row] (a maintenance
@@ -338,7 +349,7 @@ final class _SettingsBodyState extends State<SettingsBody> {
             ),
             title: Text(entry.title),
             subtitle: Text(
-              entry.area,
+              entry.place,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -356,7 +367,7 @@ final class _SettingsBodyState extends State<SettingsBody> {
                 const Icon(Icons.chevron_right),
               ],
             ),
-            onTap: entry.open,
+            onTap: () => _openEntry(entry),
           ),
       ],
     );

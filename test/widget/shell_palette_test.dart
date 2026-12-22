@@ -20,6 +20,8 @@ import 'package:niman/src/ui/palette/command_palette.dart';
 import 'package:niman/src/ui/palette/palette_filter.dart';
 import 'package:niman/src/ui/palette/palette_note_line.dart';
 import 'package:niman/src/ui/palette/palette_task_line.dart';
+import 'package:niman/src/ui/settings_area.dart';
+import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/todo_tab.dart';
 import 'package:niman/src/ui/window_controller.dart';
@@ -117,6 +119,45 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await settle(tester);
     expect(find.byKey(const Key('settings-search-field')), findsOne);
+  });
+
+  // The maintenance actions are rows of the settings home, not of an area:
+  // the palette opens the settings there.
+  testWidgets('a row of the settings home opens the settings at it', (
+    tester,
+  ) async {
+    await pumpAt(tester, const Size(1400, 900));
+    await keys(tester, LogicalKeyboardKey.keyP, shift: true);
+    await type(tester, AppStrings.notionImportTitle);
+    await tester.tap(
+      find
+          .descendant(
+            of: find.byType(CommandPalette),
+            matching: find.text(AppStrings.notionImportTitle),
+          )
+          .last,
+    );
+    await settle(tester);
+    expect(
+      tester
+          .widgetList<SettingsHighlight>(find.byType(SettingsHighlight))
+          .map((highlight) => highlight.target),
+      contains(SettingsKeys.notionImport),
+    );
+  });
+
+  testWidgets('a maintenance action that is a command is listed once', (
+    tester,
+  ) async {
+    await pumpAt(tester, const Size(1400, 900));
+    await keys(tester, LogicalKeyboardKey.keyP, shift: true);
+    await type(tester, AppStrings.reindexTitle);
+    final palette = tester.widget<CommandPalette>(find.byType(CommandPalette));
+    expect(
+      palette.settings().map((setting) => setting.title),
+      isNot(contains(AppStrings.reindexTitle)),
+    );
+    expect(offered(tester), contains(AppCommand.reindexLibrary));
   });
 
   testWidgets('it offers what can run now', (tester) async {

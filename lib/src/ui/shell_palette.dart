@@ -20,6 +20,7 @@ import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/transcription/transcription_models.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/features_link.dart';
+import 'package:niman/src/ui/keyboard_presence.dart';
 import 'package:niman/src/ui/note_view_handle.dart';
 import 'package:niman/src/ui/palette/command_palette.dart';
 import 'package:niman/src/ui/palette/heading_palette.dart';
@@ -117,7 +118,7 @@ final class ShellPalette {
       recentCommands: _recentCommands,
       recentNotes: recentNotes(),
       // Gathered when a text first asks for them, not as the palette opens.
-      settings: () => context.mounted ? _paletteSettings(context) : const [],
+      settings: _paletteSettings,
       homeActions: _homeActionsOffered,
       tasks: _paletteTasks(),
       showAll: searchOn,
@@ -144,7 +145,7 @@ final class ShellPalette {
     commands: _paletteCommands(),
     offCommands: _offCommands(),
     recentCommands: _recentCommands,
-    settings: () => context.mounted ? _paletteSettings(context) : const [],
+    settings: _paletteSettings,
     homeActions: _homeActionsOffered,
   );
 
@@ -258,37 +259,47 @@ final class ShellPalette {
         PaletteCommand.of(command, label: shellCommands.labelOf(command)),
   ];
 
-  /// The settings rows the palette can answer with (#229).
-  ///
-  /// The same rows the settings search finds, read for their titles and
-  /// their places: the palette opens the settings itself, so the
-  /// callbacks the settings screen builds them with are not used here.
-  List<PaletteSetting> _paletteSettings(BuildContext context) {
+  /// The settings rows the palette can answer with (#229): what the settings
+  /// search finds, opened by the palette itself.
+  List<PaletteSetting> _paletteSettings() {
     final root = controller.root;
     if (root == null) return const [];
-    return [
-      for (final entry in settingsSearchEntries(
+    final keyboard = KeyboardPresence.shared.attached;
+    final entries = settingsSearchEntries(
+      controller: controller,
+      areas: settingsAreas(
         controller: controller,
+        spellCheck: spellCheck,
         transcription: transcription,
         ocr: ocr,
-        spellCheck: spellCheck,
-        libraryName: p.basename(root),
-        context: context,
-        flashHome: (_) {},
-        openArea: (_, _) {},
-        libraryRows: !wide(),
-      ))
-        // The keyboard and Commands pages hold a row per command, which
-        // the palette already lists as the commands themselves: a second
-        // row saying the same name would be noise, and the key is on the
-        // command's own row anyway.
-        if (entry.areaId case final area?
-            when area != SettingsAreaId.shortcuts &&
-                area != SettingsAreaId.commands)
+        keyboardAttached: keyboard,
+      ),
+      transcription: transcription,
+      ocr: ocr,
+      spellCheck: spellCheck,
+      libraryName: p.basename(root),
+      keyboardAttached: keyboard,
+      libraryRows: !wide(),
+    );
+    // What the palette already lists as a command: the rows of the keyboard
+    // and Commands pages, one per command, and the maintenance actions that
+    // are commands too. A second line saying the same name would be noise.
+    final commands = {
+      for (final command in shellCommands.handlers().keys)
+        appCommandLabel(command),
+    };
+    bool listed(SettingsSearchEntry entry) => switch (entry.areaId) {
+      SettingsAreaId.shortcuts || SettingsAreaId.commands => true,
+      null => commands.contains(entry.title),
+      _ => false,
+    };
+    return [
+      for (final entry in entries)
+        if (!listed(entry))
           PaletteSetting(
             title: entry.title,
-            area: entry.area,
-            target: (area: area, row: entry.rowKey),
+            area: entry.place,
+            target: entry.target,
             keywords: entry.keywords,
           ),
     ];

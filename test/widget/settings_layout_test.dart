@@ -16,6 +16,7 @@ import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/settings_search.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../fakes/fake_library_session.dart';
 import '../fakes/idle_dictionary_installation.dart';
@@ -24,6 +25,13 @@ void main() {
   late FakeLibrarySession controller;
 
   setUp(() async {
+    PackageInfo.setMockInitialValues(
+      appName: 'Niman',
+      packageName: 'dev.niman.niman',
+      version: '1.2.3',
+      buildNumber: '1',
+      buildSignature: '',
+    );
     controller = FakeLibrarySession();
     await controller.open('/fake/library', create: true);
   });
@@ -594,34 +602,30 @@ void main() {
       final context = tester.element(
         find.byKey(const Key('settings-search-field')),
       );
+      // The phone's way in: the area's own screen, pushed.
+      final areas = settingsAreas(
+        controller: controller,
+        spellCheck: null,
+        transcription: null,
+        keyboardAttached: true,
+      );
       final entries = settingsSearchEntries(
         controller: controller,
-        transcription: null,
-        spellCheck: null,
+        areas: areas,
         libraryName: 'Notes',
-        context: context,
-        flashHome: (_) {},
-        // The phone's way in: the area's own screen, pushed.
-        openArea: (area, row) => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => settingsAreas(
-              controller: controller,
-              spellCheck: null,
-              transcription: null,
-              keyboardAttached: true,
-            ).firstWhere((a) => a.id == area).build(row),
-          ),
-        ),
       );
       expect(entries, isNotEmpty);
 
       for (final entry in entries) {
-        if (entry.onHome) {
+        final area = areas.where((a) => a.id == entry.areaId).firstOrNull;
+        if (area == null) {
           // Maintenance actions sit on the home itself.
           expect(find.byKey(entry.rowKey), findsOneWidget, reason: entry.title);
           continue;
         }
-        entry.open();
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => area.build(entry.rowKey)),
+        );
         await tester.pumpAndSettle();
         expect(find.byKey(entry.rowKey), findsOneWidget, reason: entry.title);
         await tester.pageBack();

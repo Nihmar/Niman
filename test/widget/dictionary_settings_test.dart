@@ -553,24 +553,18 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
     final context = tester.element(find.byType(SettingsBody));
+    final areas = settingsAreas(
+      controller: controller,
+      spellCheck: null,
+      transcription: null,
+      keyboardAttached: true,
+    );
+    final area = areas.firstWhere((a) => a.id == SettingsAreaId.dictionaries);
     final entries = [
       for (final entry in settingsSearchEntries(
         controller: controller,
-        transcription: null,
-        spellCheck: null,
+        areas: areas,
         libraryName: 'Notes',
-        context: context,
-        flashHome: (_) {},
-        openArea: (area, row) => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => settingsAreas(
-              controller: controller,
-              spellCheck: null,
-              transcription: null,
-              keyboardAttached: true,
-            ).firstWhere((a) => a.id == area).build(row),
-          ),
-        ),
       ))
         if (entry.areaId == SettingsAreaId.dictionaries) entry,
     ];
@@ -583,8 +577,10 @@ void main() {
       ],
     );
     for (final entry in entries) {
-      expect(entry.area, AppStrings.settingsSectionDictionaries);
-      entry.open();
+      expect(entry.place, AppStrings.settingsSectionDictionaries);
+      Navigator.of(
+        context,
+      ).push(MaterialPageRoute<void>(builder: (_) => area.build(entry.rowKey)));
       await tester.pumpAndSettle();
       expect(find.byKey(entry.rowKey), findsOneWidget, reason: entry.title);
       await tester.pageBack();

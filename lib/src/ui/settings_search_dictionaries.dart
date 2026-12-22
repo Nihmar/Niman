@@ -1,8 +1,6 @@
-import 'package:flutter/widgets.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/settings_keys.dart';
-import 'package:niman/src/ui/settings_search_entry.dart';
-import 'package:niman/src/ui/settings_search_scope.dart';
+import 'package:niman/src/ui/settings_search_row.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The settings search's rows of Dictionaries (#1382): the area itself,
@@ -10,33 +8,22 @@ import 'package:niman/src/ui/strings.dart';
 ///
 /// None shows a value: what is installed is read from the folder, which a
 /// search result has no business listing.
-List<SettingsSearchEntry> dictionarySearchEntries(SettingsSearchScope scope) {
-  Future<String?> none() async => null;
-  void open(Key row) => scope.openArea(SettingsAreaId.dictionaries, row);
+List<SettingsSearchRow> dictionarySearchRows() {
   return [
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.settingsSectionDictionaries,
-      area: AppStrings.settingsSectionDictionaries,
       rowKey: SettingsKeys.dictionaries,
-      value: none,
       areaId: SettingsAreaId.dictionaries,
-      open: () => open(SettingsKeys.dictionaries),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.dictionariesDownload,
-      area: AppStrings.settingsSectionDictionaries,
       rowKey: SettingsKeys.dictionaryDownload,
-      value: none,
       areaId: SettingsAreaId.dictionaries,
-      open: () => open(SettingsKeys.dictionaryDownload),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.dictionaryPdfLanguageTitle,
-      area: AppStrings.settingsSectionDictionaries,
       rowKey: SettingsKeys.dictionaryPdfLanguage,
-      value: none,
       areaId: SettingsAreaId.dictionaries,
-      open: () => open(SettingsKeys.dictionaryPdfLanguage),
     ),
   ];
 }

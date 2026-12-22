@@ -1,10 +1,9 @@
-import 'package:flutter/widgets.dart';
 import 'package:niman/src/ocr/ocr_installation.dart';
 import 'package:niman/src/transcription/transcription_models.dart';
 import 'package:niman/src/ui/ocr/ocr_settings_section.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/settings_keys.dart';
-import 'package:niman/src/ui/settings_search_entry.dart';
+import 'package:niman/src/ui/settings_search_row.dart';
 import 'package:niman/src/ui/settings_search_scope.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/sync/sync_labels.dart';
@@ -14,64 +13,43 @@ import 'package:niman/src/ui/transcription/transcription_settings_section.dart';
 /// Transcription and Sync (#104), in the order the search lists them:
 /// text recognition's only with an [ocr], transcription's only with
 /// [transcription] models, and sync's only when the library syncs.
-List<SettingsSearchEntry> serviceSearchEntries(
+List<SettingsSearchRow> serviceSearchRows(
   SettingsSearchScope scope, {
   required OcrInstallation? ocr,
   required TranscriptionModels? transcription,
 }) {
   final controller = scope.controller;
   return [
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.reminderShowTokensTitle,
-      area: scope.libraryArea(AppStrings.settingsSectionReminders),
       rowKey: SettingsKeys.reminderShowTokens,
       value: () async =>
           scope.onOff(on: await controller.librarySettings.reminderShowTokens),
       areaId: SettingsAreaId.reminders,
-      open: () => scope.openArea(
-        SettingsAreaId.reminders,
-        SettingsKeys.reminderShowTokens,
-      ),
     ),
     if (ocr case final ocr?) ...[
-      SettingsSearchEntry(
+      SettingsSearchRow(
         title: AppStrings.ocrQualityTitle,
-        area: AppStrings.settingsSectionTextRecognition,
         rowKey: SettingsKeys.ocrQuality,
         value: () async => ocrQualityLabel(ocr.settings.quality),
         areaId: SettingsAreaId.textRecognition,
-        open: () => scope.openArea(
-          SettingsAreaId.textRecognition,
-          SettingsKeys.ocrQuality,
-        ),
       ),
-      SettingsSearchEntry(
+      SettingsSearchRow(
         title: AppStrings.ocrLanguageTitle,
-        area: AppStrings.settingsSectionTextRecognition,
         rowKey: SettingsKeys.ocrLanguage,
         value: () async => ocr.defaultLanguage().native,
         areaId: SettingsAreaId.textRecognition,
-        open: () => scope.openArea(
-          SettingsAreaId.textRecognition,
-          SettingsKeys.ocrLanguage,
-        ),
       ),
-      SettingsSearchEntry(
+      SettingsSearchRow(
         title: AppStrings.ocrAlsoTitle,
-        area: AppStrings.settingsSectionTextRecognition,
         rowKey: SettingsKeys.ocrAlso,
         value: () async => ocr.alsoLanguage()?.native ?? AppStrings.ocrAlsoNone,
         areaId: SettingsAreaId.textRecognition,
-        open: () => scope.openArea(
-          SettingsAreaId.textRecognition,
-          SettingsKeys.ocrAlso,
-        ),
       ),
     ],
     if (transcription case final models?) ...[
-      SettingsSearchEntry(
+      SettingsSearchRow(
         title: AppStrings.transcriptionModelTitle,
-        area: scope.libraryArea(AppStrings.settingsSectionTranscription),
         rowKey: SettingsKeys.transcriptionModel,
         value: () async {
           final model = models.defaultModel;
@@ -80,35 +58,60 @@ List<SettingsSearchEntry> serviceSearchEntries(
               : AppStrings.transcriptionModelName(model);
         },
         areaId: SettingsAreaId.transcription,
-        open: () => scope.openArea(
-          SettingsAreaId.transcription,
-          SettingsKeys.transcriptionModel,
-        ),
       ),
-      SettingsSearchEntry(
+      SettingsSearchRow(
         title: AppStrings.transcriptionLanguageTitle,
-        area: scope.libraryArea(AppStrings.settingsSectionTranscription),
+        areaId: SettingsAreaId.transcription,
         rowKey: SettingsKeys.transcriptionLanguage,
         value: () async => TranscriptionSettingsSection.languageLabel(
           models.settings.language,
         ),
-        open: () => scope.openArea(
-          SettingsAreaId.transcription,
-          SettingsKeys.transcriptionLanguage,
-        ),
       ),
     ],
+    // The rows of the sync page once the library has its server; until then
+    // the page is the form, which the area itself answers for.
     if (controller.sync case final sync?)
-      SettingsSearchEntry(
-        title: AppStrings.settingsSectionSync,
-        area: scope.libraryArea(AppStrings.settingsSectionSync),
-        rowKey: const Key('settings-area-sync'),
-        value: () async => syncStatusLine(sync.status, DateTime.now()),
-        areaId: SettingsAreaId.sync,
-        open: () => scope.openArea(
-          SettingsAreaId.sync,
-          const Key('settings-area-sync'),
+      if (sync.status.destination case final destination?) ...[
+        SettingsSearchRow(
+          title: AppStrings.syncAutoTitle,
+          areaId: SettingsAreaId.sync,
+          rowKey: SettingsKeys.syncAuto,
+          value: () async => scope.onOff(on: destination.autoSync),
         ),
-      ),
+        SettingsSearchRow(
+          title: AppStrings.syncIntervalTitle,
+          areaId: SettingsAreaId.sync,
+          rowKey: SettingsKeys.syncInterval,
+          value: () async => syncIntervalLabel(destination.intervalSeconds),
+        ),
+        if (sync.offersWifiOnly)
+          SettingsSearchRow(
+            title: AppStrings.syncWifiOnlyTitle,
+            areaId: SettingsAreaId.sync,
+            rowKey: SettingsKeys.syncWifiOnly,
+            value: () async => scope.onOff(on: destination.wifiOnly),
+          ),
+        SettingsSearchRow(
+          title: AppStrings.syncServerRow,
+          areaId: SettingsAreaId.sync,
+          rowKey: SettingsKeys.syncServer,
+        ),
+        SettingsSearchRow(
+          title: AppStrings.syncRetestTitle,
+          areaId: SettingsAreaId.sync,
+          rowKey: SettingsKeys.syncRetest,
+        ),
+        if (destination.trustedCertFingerprint != null)
+          SettingsSearchRow(
+            title: AppStrings.syncCertTrustedTitle,
+            areaId: SettingsAreaId.sync,
+            rowKey: SettingsKeys.syncForgetCertificate,
+          ),
+        SettingsSearchRow(
+          title: AppStrings.syncDisconnectTitle,
+          areaId: SettingsAreaId.sync,
+          rowKey: SettingsKeys.syncDisconnect,
+        ),
+      ],
   ];
 }

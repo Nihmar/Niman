@@ -176,7 +176,7 @@ final class _SettingsTrashHistoryScreenState
           // The trash itself opens from here too: the setting and what
           // it governs sit on the same screen.
           HighlightRow(
-            key: const Key('open-trash-setting'),
+            key: SettingsKeys.openTrash,
             child: SettingsValueRow(
               title: AppStrings.trashTitle,
               onTap: () => Navigator.push(

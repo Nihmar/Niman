@@ -1,124 +1,117 @@
-import 'package:flutter/widgets.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/lint/lint_rule.dart';
+import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/ui/settings_areas.dart';
+import 'package:niman/src/ui/settings_editor_writing.dart';
 import 'package:niman/src/ui/settings_keys.dart';
-import 'package:niman/src/ui/settings_search_entry.dart';
+import 'package:niman/src/ui/settings_search_row.dart';
 import 'package:niman/src/ui/settings_search_scope.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The settings search's rows of Editor (#104), in the order the search
-/// lists them.
-List<SettingsSearchEntry> editorSearchEntries(SettingsSearchScope scope) {
+/// lists them: the spelling's only where [spellCheck] is offered.
+List<SettingsSearchRow> editorSearchRows(
+  SettingsSearchScope scope, {
+  EditorSpellCheck? spellCheck,
+}) {
   final settings = scope.controller.librarySettings;
-  void pushEditor(Key row) => scope.openArea(SettingsAreaId.editor, row);
-  final editor = AppStrings.settingsSectionEditor;
   return [
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.toolbarSettingsTitle,
-      area: editor,
       rowKey: SettingsKeys.toolbar,
-      value: scope.noValue,
       areaId: SettingsAreaId.editor,
-      open: () => pushEditor(SettingsKeys.toolbar),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.editorKindSource,
-      area: editor,
+      areaId: SettingsAreaId.editor,
       rowKey: SettingsKeys.editorSource,
       value: () async => scope.onOff(
         on: (await settings.enabledEditors).contains(EditorKind.source),
       ),
-      open: () => pushEditor(SettingsKeys.editorSource),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.editorKindWysiwyg,
-      area: editor,
+      areaId: SettingsAreaId.editor,
       rowKey: SettingsKeys.editorWysiwyg,
       value: () async => scope.onOff(
         on: (await settings.enabledEditors).contains(EditorKind.wysiwyg),
       ),
-      open: () => pushEditor(SettingsKeys.editorWysiwyg),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.lineNumbersTitle,
-      area: editor,
       rowKey: SettingsKeys.lineNumbers,
       value: () async => scope.onOff(on: await settings.lineNumbersEnabled),
       areaId: SettingsAreaId.editor,
-      open: () => pushEditor(SettingsKeys.lineNumbers),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.readableLineLengthTitle,
-      area: editor,
       rowKey: SettingsKeys.readableLineLength,
       value: () async => scope.onOff(on: await settings.readableLineLength),
       areaId: SettingsAreaId.editor,
-      open: () => pushEditor(SettingsKeys.readableLineLength),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.noteColumnWidthTitle,
-      area: editor,
+      areaId: SettingsAreaId.editor,
       rowKey: SettingsKeys.noteColumnWidth,
       value: () async =>
           AppStrings.noteColumnWidthValue(await settings.noteColumnWidth),
-      open: () => pushEditor(SettingsKeys.noteColumnWidth),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.typewriterTitle,
-      area: editor,
       rowKey: SettingsKeys.typewriter,
       value: () async => scope.onOff(on: await settings.typewriter),
       areaId: SettingsAreaId.editor,
-      open: () => pushEditor(SettingsKeys.typewriter),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.cascadeChecklistTitle,
-      area: editor,
       rowKey: SettingsKeys.cascadeChecklist,
       value: () async => scope.onOff(on: await settings.cascadeChecklist),
       areaId: SettingsAreaId.editor,
-      open: () => pushEditor(SettingsKeys.cascadeChecklist),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.linkPreviewTitle,
-      area: editor,
       rowKey: SettingsKeys.linkPreview,
       value: () async => scope.onOff(on: await settings.linkPreview),
       areaId: SettingsAreaId.editor,
-      open: () => pushEditor(SettingsKeys.linkPreview),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
+      title: AppStrings.frontmatterPanelTitle,
+      areaId: SettingsAreaId.editor,
+      rowKey: SettingsKeys.frontmatterPanel,
+      value: () async => scope.onOff(on: await settings.frontmatterPanel),
+    ),
+    SettingsSearchRow(
       title: AppStrings.convertHtmlOnPasteTitle,
-      area: editor,
       rowKey: SettingsKeys.convertHtmlOnPaste,
       value: () async => scope.onOff(on: await settings.convertHtmlOnPaste),
       areaId: SettingsAreaId.editor,
-      open: () => pushEditor(SettingsKeys.convertHtmlOnPaste),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.smartTypographyTitle,
-      area: editor,
       rowKey: SettingsKeys.smartTypography,
       value: () async => scope.onOff(on: await settings.smartTypography),
       areaId: SettingsAreaId.editor,
-      open: () => pushEditor(SettingsKeys.smartTypography),
     ),
-    SettingsSearchEntry(
+    if (offersKeyboardOnOpen)
+      SettingsSearchRow(
+        title: AppStrings.keyboardOnOpenTitle,
+        areaId: SettingsAreaId.editor,
+        rowKey: SettingsKeys.keyboardOnOpen,
+        value: () async =>
+            scope.onOff(on: await settings.editorAutofocusEnabled),
+      ),
+    SettingsSearchRow(
       title: AppStrings.linkTypeTitle,
-      area: editor,
       rowKey: SettingsKeys.linkType,
       value: () async => switch (await settings.linkType) {
         LinkType.wikilink => AppStrings.linkTypeWikilink,
         LinkType.markdown => AppStrings.linkTypeMarkdown,
       },
       areaId: SettingsAreaId.editor,
-      open: () => pushEditor(SettingsKeys.linkType),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.linkUpdateTitle,
-      area: editor,
       rowKey: SettingsKeys.linkUpdate,
       value: () async => switch (await settings.linkUpdate) {
         LinkUpdate.automatic => AppStrings.linkUpdateAutomatic,
@@ -126,31 +119,25 @@ List<SettingsSearchEntry> editorSearchEntries(SettingsSearchScope scope) {
         LinkUpdate.never => AppStrings.linkUpdateNever,
       },
       areaId: SettingsAreaId.editor,
-      open: () => pushEditor(SettingsKeys.linkUpdate),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.newItemLocationTitle,
-      area: editor,
       rowKey: SettingsKeys.newItemLocation,
       value: () async => switch (await settings.newItemLocation) {
         NewItemLocation.libraryRoot => AppStrings.newItemLocationRoot,
         NewItemLocation.openNoteFolder => AppStrings.newItemLocationOpenNote,
       },
       areaId: SettingsAreaId.editor,
-      open: () => pushEditor(SettingsKeys.newItemLocation),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.noteTextScaleTitle,
-      area: editor,
       rowKey: SettingsKeys.noteTextScale,
       value: () async =>
           AppStrings.textScaleValue(await settings.noteTextScale),
       areaId: SettingsAreaId.editor,
-      open: () => pushEditor(SettingsKeys.noteTextScale),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.sourceFontTitle,
-      area: editor,
       rowKey: SettingsKeys.sourceFont,
       value: () async => switch (await settings.sourceFont) {
         SourceFont.monospace => AppStrings.sourceFontMonospace,
@@ -158,28 +145,22 @@ List<SettingsSearchEntry> editorSearchEntries(SettingsSearchScope scope) {
         SourceFont.serif => AppStrings.sourceFontSerif,
       },
       areaId: SettingsAreaId.editor,
-      open: () => pushEditor(SettingsKeys.sourceFont),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.indentWidthTitle,
-      area: editor,
       rowKey: SettingsKeys.indentWidth,
       value: () async =>
           AppStrings.indentWidthValue(await settings.indentWidth),
       areaId: SettingsAreaId.editor,
-      open: () => pushEditor(SettingsKeys.indentWidth),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.tidyOnCloseTitle,
-      area: editor,
       rowKey: SettingsKeys.tidyOnClose,
       value: () async => scope.onOff(on: await settings.tidyOnClose),
       areaId: SettingsAreaId.editor,
-      open: () => pushEditor(SettingsKeys.tidyOnClose),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.lintRulesTitle,
-      area: editor,
       rowKey: SettingsKeys.lintRules,
       value: () async {
         final off = await settings.lintRulesOff;
@@ -189,7 +170,25 @@ List<SettingsSearchEntry> editorSearchEntries(SettingsSearchScope scope) {
         );
       },
       areaId: SettingsAreaId.editor,
-      open: () => pushEditor(SettingsKeys.lintRules),
     ),
+    if (spellCheck case final spell? when spell.offered) ...[
+      SettingsSearchRow(
+        title: AppStrings.settingsSpellCheckTitle,
+        areaId: SettingsAreaId.editor,
+        rowKey: SettingsKeys.spellCheck,
+        value: () async => scope.onOff(on: spell.enabled),
+      ),
+      SettingsSearchRow(
+        title: AppStrings.spellCheckDictionaryTitle,
+        areaId: SettingsAreaId.editor,
+        rowKey: SettingsKeys.spellDictionary,
+        value: () async {
+          final dictionaries = await settings.spellDictionaries;
+          return dictionaries.isEmpty
+              ? AppStrings.spellCheckDictionarySystem
+              : dictionaries.join(', ');
+        },
+      ),
+    ],
   ];
 }

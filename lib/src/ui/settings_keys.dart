@@ -71,6 +71,9 @@ abstract final class SettingsKeys {
   static const indentWidth = Key('indent-width');
   static const tidyOnClose = Key('tidy-on-close-setting');
   static const lintRules = Key('lint-rules-setting');
+  static const keyboardOnOpen = Key('keyboard-on-open-setting');
+  static const spellCheck = Key('spell-check-setting');
+  static const spellDictionary = Key('spell-dictionary-setting');
 
   // Folders and paths.
   static const quickNote = Key('quick-note-setting');
@@ -81,6 +84,7 @@ abstract final class SettingsKeys {
   static const annotationsFolder = Key('annotations-folder-setting');
   static const captureFolder = Key('capture-folder-setting');
   static const exportFolder = Key('export-folder-setting');
+  static const libraryPath = Key('library-path');
   static const journalFolder = Key('journal-folder-setting');
   static const journalEntryName = Key('journal-entry-name-setting');
   static const journalTemplate = Key('journal-template-setting');
@@ -104,8 +108,8 @@ abstract final class SettingsKeys {
 
   // Trash and history.
   static const trash = Key('trash-setting');
-  // Not a settings row: the trash screen's own Empty action, which is
-  // what the "delete permanently" entry goes to.
+  static const openTrash = Key('open-trash-setting');
+  // Not a settings row: the trash screen's own Empty action.
   static const trashEmptyAction = Key('empty-trash-action');
   static const trashAutoEmpty = Key('trash-auto-empty-setting');
   static const historyVersions = Key('history-versions-setting');
@@ -119,10 +123,20 @@ abstract final class SettingsKeys {
   // Diagnostics and about.
   static const debugLogs = Key('debug-logs-setting');
   static const exportLog = Key('export-log-setting');
+  static const appVersion = Key('app-version');
   static const changelog = Key('changelog-setting');
   static const welcomeDeck = Key('welcome-deck-setting');
   static const welcomeTour = Key('welcome-tour-setting');
   static const cheatsheet = Key('cheatsheet-setting');
+
+  // Sync: the rows of a library that has its server.
+  static const syncAuto = Key('sync-auto');
+  static const syncInterval = Key('sync-interval');
+  static const syncWifiOnly = Key('sync-wifi-only');
+  static const syncServer = Key('sync-edit-server');
+  static const syncRetest = Key('sync-retest');
+  static const syncForgetCertificate = Key('sync-forget-certificate');
+  static const syncDisconnect = Key('sync-disconnect');
 
   // Reminders.
   static const reminderShowTokens = Key('reminder-show-tokens');

@@ -281,10 +281,12 @@ final class _SettingsDiagnosticsScreenState
           // A fact about the installation, like the library path:
           // nothing to change, only to know (issue #80).
           if (_version != null)
-            SettingsRowFrame(
-              key: const Key('app-version'),
-              title: AppStrings.versionTitle,
-              description: _version,
+            HighlightRow(
+              key: SettingsKeys.appVersion,
+              child: SettingsRowFrame(
+                title: AppStrings.versionTitle,
+                description: _version,
+              ),
             ),
           HighlightRow(
             key: SettingsKeys.changelog,
