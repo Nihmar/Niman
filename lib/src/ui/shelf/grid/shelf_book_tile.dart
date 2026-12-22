@@ -10,10 +10,10 @@ import 'package:niman/src/ui/shelf/grid/shelf_stars.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
-/// A book of the Shelf's grid (#1523): its cover with the format's badge, the
-/// title, the first author, where it came from when a catalog gave it, and
-/// the stars and the progress bar when it has them. A tap opens the book's
-/// page.
+/// A book of the Shelf's grid (#1523): its cover with the format's badge and,
+/// right under it, how far it was read; the title, the first author, where it
+/// came from when a catalog gave it, and the stars when it has them. A tap
+/// opens the book's page.
 ///
 /// The tile is as tall as [extentFor] says at a given width and text scale,
 /// with or without origin, stars and bar: their place is kept, so nothing
@@ -46,20 +46,22 @@ final class ShelfBookTile extends StatelessWidget {
   static const double _originFont = 11;
   static const double _lineHeight = 1.3;
   static const double _starsPlace = 16;
+  static const double _barGap = 3;
   static const double _barHeight = 3;
 
   /// The height of a tile [width] wide, at the text scale of [context].
   static double extentFor(BuildContext context, double width) {
     final scaler = MediaQuery.textScalerOf(context);
     return width / BookCoverTile.aspect +
+        _barGap +
+        _barHeight +
         _gap +
-        scaler.scale(_titleFont) * _lineHeight +
-        scaler.scale(_authorFont) * _lineHeight +
+        // A line of text is whole pixels high.
+        (scaler.scale(_titleFont) * _lineHeight).ceilToDouble() +
+        (scaler.scale(_authorFont) * _lineHeight).ceilToDouble() +
         scaler.scale(_originFont) * _lineHeight +
         _gap / 2 +
-        _starsPlace +
-        _barHeight +
-        _gap;
+        _starsPlace;
   }
 
   /// What the badge says: the file's own extension, upper-cased.
@@ -128,6 +130,17 @@ final class ShelfBookTile extends StatelessWidget {
                         ),
                       ],
                     ),
+                    const SizedBox(height: _barGap),
+                    SizedBox(
+                      height: _barHeight,
+                      child: bar == null
+                          ? null
+                          : LinearProgressIndicator(
+                              key: const Key('shelf-tile-bar'),
+                              value: bar,
+                              minHeight: _barHeight,
+                            ),
+                    ),
                     const SizedBox(height: _gap),
                     Text(
                       book.name,
@@ -175,16 +188,6 @@ final class ShelfBookTile extends StatelessWidget {
                           : Align(
                               alignment: AlignmentDirectional.topStart,
                               child: ShelfStars(stars: rating),
-                            ),
-                    ),
-                    SizedBox(
-                      height: _barHeight,
-                      child: bar == null
-                          ? null
-                          : LinearProgressIndicator(
-                              key: const Key('shelf-tile-bar'),
-                              value: bar,
-                              minHeight: _barHeight,
                             ),
                     ),
                   ],

@@ -57,7 +57,7 @@ library titles fill in little by little. Covers are kept on the device: they
 are not in the library and do not sync.
 
 Under the row are **all the books**, as a grid: the cover with its format, the
-title, the author, your stars and how far you got. More load as you scroll. A
+title, the author and your stars, and right under the cover how far you got. More load as you scroll. A
 tap opens the book's [own page](#a-books-page).
 
 A book you downloaded from a catalog says so under its author, in the accent
