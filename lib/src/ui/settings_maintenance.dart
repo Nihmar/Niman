@@ -212,8 +212,9 @@ final class SettingsMaintenanceGroup extends StatelessWidget {
                     unawaited(CalendarIcsFlow(controller).export(context)),
               ),
             ),
-            // A folder of Markdown files and web pages outside the library, into
-            // notes (#1295): a drop on the window brings one already at hand.
+            // A folder of Markdown files and web pages outside the library,
+            // into notes (#1295): a drop on the window brings one already at
+            // hand.
             HighlightRow(
               key: SettingsKeys.importFolder,
               child: ListTile(
@@ -230,8 +231,8 @@ final class SettingsMaintenanceGroup extends StatelessWidget {
               ),
             ),
             // A book or a saved web page from outside the library, converted
-            // (#1138, #1293, #1548): the tree's menu, the reader's row and a drop
-            // convert one already at hand.
+            // (#1138, #1293, #1548): the tree's menu, the reader's row and a
+            // drop convert one already at hand.
             if (convert case final convert?) ...[
               HighlightRow(
                 key: SettingsKeys.epubConvert,
