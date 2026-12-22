@@ -111,7 +111,8 @@ final class EnglishStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdown source, as written';
+  String get editorKindSourceSubtitle =>
+      'The text with its symbols, such as # and **';
   @override
   String get editorKindWysiwygSubtitle => 'Formatted text, edited in place';
   @override
@@ -4642,7 +4643,7 @@ final class EnglishStrings extends Strings {
   String get ocrLanguageTitle => 'Default language';
 
   @override
-  String get ocrAlsoTitle => 'Also';
+  String get ocrAlsoTitle => 'Second language';
 
   @override
   String get ocrAlsoSubtitle => 'For pages that mix two languages';

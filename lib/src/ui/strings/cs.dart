@@ -114,7 +114,8 @@ final class CzechStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Zdroj Markdown, tak jak je napsán';
+  String get editorKindSourceSubtitle =>
+      'Text se svými značkami, například # a **';
   @override
   String get editorKindWysiwygSubtitle => 'Formátovaný text, upravovaný přímo';
   @override
@@ -4715,7 +4716,7 @@ final class CzechStrings extends Strings {
   String get ocrLanguageTitle => 'Výchozí jazyk';
 
   @override
-  String get ocrAlsoTitle => 'Také';
+  String get ocrAlsoTitle => 'Druhý jazyk';
 
   @override
   String get ocrAlsoSubtitle => 'Pro stránky, kde se mísí dva jazyky';

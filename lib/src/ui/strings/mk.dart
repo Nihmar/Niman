@@ -113,7 +113,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdown извор, како што е напишан';
+  String get editorKindSourceSubtitle =>
+      'Текстот со неговите знаци, како # и **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Форматиран текст, се уредува директно';
@@ -4737,7 +4738,7 @@ final class MacedonianStrings extends Strings {
   String get ocrLanguageTitle => 'Стандарден јазик';
 
   @override
-  String get ocrAlsoTitle => 'Исто така';
+  String get ocrAlsoTitle => 'Втор јазик';
 
   @override
   String get ocrAlsoSubtitle => 'За страници што мешаат два јазика';

@@ -114,7 +114,7 @@ final class SpanishStrings extends Strings {
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
   String get editorKindSourceSubtitle =>
-      'Fuente Markdown, tal como está escrita';
+      'El texto con sus símbolos, como # y **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Texto con formato, editado directamente';
@@ -4761,7 +4761,7 @@ final class SpanishStrings extends Strings {
   String get ocrLanguageTitle => 'Idioma predeterminado';
 
   @override
-  String get ocrAlsoTitle => 'También';
+  String get ocrAlsoTitle => 'Segundo idioma';
 
   @override
   String get ocrAlsoSubtitle => 'Para páginas que mezclan dos idiomas';

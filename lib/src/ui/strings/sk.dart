@@ -114,7 +114,8 @@ final class SlovakStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Zdroj Markdown, tak ako je napísaný';
+  String get editorKindSourceSubtitle =>
+      'Text so svojimi značkami, napríklad # a **';
   @override
   String get editorKindWysiwygSubtitle => 'Formátovaný text, upravovaný priamo';
   @override
@@ -4730,7 +4731,7 @@ final class SlovakStrings extends Strings {
   String get ocrLanguageTitle => 'Predvolený jazyk';
 
   @override
-  String get ocrAlsoTitle => 'Aj';
+  String get ocrAlsoTitle => 'Druhý jazyk';
 
   @override
   String get ocrAlsoSubtitle => 'Pre stránky, kde sa miešajú dva jazyky';

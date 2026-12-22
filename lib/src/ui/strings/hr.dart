@@ -114,7 +114,8 @@ final class CroatianStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdown izvor, kako je napisan';
+  String get editorKindSourceSubtitle =>
+      'Tekst sa svojim znakovima, kao što su # i **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Formatirani tekst, uređuje se izravno';
@@ -4779,7 +4780,7 @@ final class CroatianStrings extends Strings {
   String get ocrLanguageTitle => 'Zadani jezik';
 
   @override
-  String get ocrAlsoTitle => 'Također';
+  String get ocrAlsoTitle => 'Drugi jezik';
 
   @override
   String get ocrAlsoSubtitle => 'Za stranice na kojima se miješaju dva jezika';

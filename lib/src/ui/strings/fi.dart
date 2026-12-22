@@ -112,7 +112,7 @@ final class FinnishStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdown-lähde, kirjoitettuna';
+  String get editorKindSourceSubtitle => 'Teksti merkkeineen, kuten # ja **';
   @override
   String get editorKindWysiwygSubtitle => 'Muotoiltu teksti, muokataan suoraan';
   @override
@@ -4728,7 +4728,7 @@ final class FinnishStrings extends Strings {
   String get ocrLanguageTitle => 'Oletuskieli';
 
   @override
-  String get ocrAlsoTitle => 'Myös';
+  String get ocrAlsoTitle => 'Toinen kieli';
 
   @override
   String get ocrAlsoSubtitle => 'Sivuille, joilla on kahta kieltä sekaisin';

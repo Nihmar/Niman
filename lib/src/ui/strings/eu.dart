@@ -110,7 +110,7 @@ final class BasqueStrings extends Strings {
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
   String get editorKindSourceSubtitle =>
-      'Markdown jatorria, idatzita dagoen bezala';
+      'Testua bere ikurrekin, hala nola # eta **';
   @override
   String get editorKindWysiwygSubtitle => 'Formatodun testua, bertan editatua';
   @override
@@ -4749,7 +4749,7 @@ final class BasqueStrings extends Strings {
   String get ocrLanguageTitle => 'Hizkuntza lehenetsia';
 
   @override
-  String get ocrAlsoTitle => 'Baita ere';
+  String get ocrAlsoTitle => 'Bigarren hizkuntza';
 
   @override
   String get ocrAlsoSubtitle => 'Bi hizkuntza nahasten dituzten orrietarako';

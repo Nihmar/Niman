@@ -594,6 +594,8 @@ void main() {
         'editorKindLastOn': () => AppStrings.editorKindLastOn,
         'updateNoneFound': () => AppStrings.updateNoneFound,
         'settingsStudyStartOver': () => AppStrings.settingsStudyStartOver,
+        'editorKindSourceSubtitle': () => AppStrings.editorKindSourceSubtitle,
+        'ocrAlsoTitle': () => AppStrings.ocrAlsoTitle,
       };
 
       test('no language answers the English text', () {

@@ -113,7 +113,8 @@ final class DanishStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdown-kilde, som skrevet';
+  String get editorKindSourceSubtitle =>
+      'Teksten med dens symboler, f.eks. # og **';
   @override
   String get editorKindWysiwygSubtitle => 'Formateret tekst, redigeres direkte';
   @override
@@ -4667,7 +4668,7 @@ final class DanishStrings extends Strings {
   String get ocrLanguageTitle => 'Standardsprog';
 
   @override
-  String get ocrAlsoTitle => 'Også';
+  String get ocrAlsoTitle => 'Andet sprog';
 
   @override
   String get ocrAlsoSubtitle => 'Til sider, der blander to sprog';

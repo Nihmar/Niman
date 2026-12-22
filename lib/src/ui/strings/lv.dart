@@ -111,7 +111,8 @@ final class LatvianStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdown avots, kā uzrakstīts';
+  String get editorKindSourceSubtitle =>
+      'Teksts ar tā simboliem, piemēram, # un **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Formatēts teksts, rediģēts uz vietas';
@@ -4670,7 +4671,7 @@ final class LatvianStrings extends Strings {
   String get ocrLanguageTitle => 'Noklusējuma valoda';
 
   @override
-  String get ocrAlsoTitle => 'Arī';
+  String get ocrAlsoTitle => 'Otrā valoda';
 
   @override
   String get ocrAlsoSubtitle => 'Lapām, kurās jaucas divas valodas';

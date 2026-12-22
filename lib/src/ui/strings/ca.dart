@@ -113,7 +113,8 @@ final class CatalanStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Font Markdown, tal com està escrita';
+  String get editorKindSourceSubtitle =>
+      'El text amb els seus símbols, com ara # i **';
   @override
   String get editorKindWysiwygSubtitle => 'Text amb format, editat directament';
   @override
@@ -4774,7 +4775,7 @@ final class CatalanStrings extends Strings {
   String get ocrLanguageTitle => 'Idioma per defecte';
 
   @override
-  String get ocrAlsoTitle => 'També';
+  String get ocrAlsoTitle => 'Segon idioma';
 
   @override
   String get ocrAlsoSubtitle => 'Per a pàgines que barregen dos idiomes';

@@ -110,7 +110,8 @@ final class EstonianStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdowni lähtekood, nagu kirjutatud';
+  String get editorKindSourceSubtitle =>
+      'Tekst koos märkidega, näiteks # ja **';
   @override
   String get editorKindWysiwygSubtitle => 'Vormindatud tekst, muudetakse otse';
   @override
@@ -4639,7 +4640,7 @@ final class EstonianStrings extends Strings {
   String get ocrLanguageTitle => 'Vaikekeel';
 
   @override
-  String get ocrAlsoTitle => 'Lisaks';
+  String get ocrAlsoTitle => 'Teine keel';
 
   @override
   String get ocrAlsoSubtitle => 'Lehtedele, kus on segamini kaks keelt';

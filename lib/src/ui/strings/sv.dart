@@ -113,7 +113,7 @@ final class SwedishStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdown-källa, som skriven';
+  String get editorKindSourceSubtitle => 'Texten med sina tecken, som # och **';
   @override
   String get editorKindWysiwygSubtitle => 'Formaterad text, redigeras direkt';
   @override
@@ -4720,7 +4720,7 @@ final class SwedishStrings extends Strings {
   String get ocrLanguageTitle => 'Standardspråk';
 
   @override
-  String get ocrAlsoTitle => 'Även';
+  String get ocrAlsoTitle => 'Andra språk';
 
   @override
   String get ocrAlsoSubtitle => 'För sidor som blandar två språk';

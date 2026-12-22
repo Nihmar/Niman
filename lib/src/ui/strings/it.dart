@@ -114,7 +114,7 @@ final class ItalianStrings extends Strings {
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
   String get editorKindSourceSubtitle =>
-      'Sorgente Markdown, così com\u2019è scritta';
+      'Il testo con i suoi simboli, come # e **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Testo formattato, modificato sul posto';
@@ -4749,7 +4749,7 @@ final class ItalianStrings extends Strings {
   String get ocrLanguageTitle => 'Lingua predefinita';
 
   @override
-  String get ocrAlsoTitle => 'Anche';
+  String get ocrAlsoTitle => 'Seconda lingua';
 
   @override
   String get ocrAlsoSubtitle => 'Per le pagine che mescolano due lingue';

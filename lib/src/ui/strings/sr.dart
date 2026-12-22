@@ -114,7 +114,8 @@ final class SerbianStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdown извор, како је написано';
+  String get editorKindSourceSubtitle =>
+      'Текст са својим знаковима, као што су # и **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Форматирани текст, уређује се директно';
@@ -4760,7 +4761,7 @@ final class SerbianStrings extends Strings {
   String get ocrLanguageTitle => 'Подразумевани језик';
 
   @override
-  String get ocrAlsoTitle => 'Такође';
+  String get ocrAlsoTitle => 'Други језик';
 
   @override
   String get ocrAlsoSubtitle => 'За странице на којима се мешају два језика';

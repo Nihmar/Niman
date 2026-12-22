@@ -113,7 +113,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Fonte Markdown, tal como escrita';
+  String get editorKindSourceSubtitle =>
+      'O texto com os seus símbolos, como # e **';
   @override
   String get editorKindWysiwygSubtitle => 'Texto formatado, editado no local';
   @override
@@ -4728,7 +4729,7 @@ final class PortugueseStrings extends Strings {
   String get ocrLanguageTitle => 'Idioma padrão';
 
   @override
-  String get ocrAlsoTitle => 'Também';
+  String get ocrAlsoTitle => 'Segundo idioma';
 
   @override
   String get ocrAlsoSubtitle => 'Para páginas que misturam dois idiomas';

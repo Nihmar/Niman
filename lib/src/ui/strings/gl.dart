@@ -114,7 +114,7 @@ final class GalicianStrings extends Strings {
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
   String get editorKindSourceSubtitle =>
-      'Fonte Markdown, tal como está escrita';
+      'O texto cos seus símbolos, como # e **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Texto con formato, editado directamente';
@@ -4726,7 +4726,7 @@ final class GalicianStrings extends Strings {
   String get ocrLanguageTitle => 'Idioma predeterminado';
 
   @override
-  String get ocrAlsoTitle => 'Tamén';
+  String get ocrAlsoTitle => 'Segundo idioma';
 
   @override
   String get ocrAlsoSubtitle => 'Para páxinas que mesturan dous idiomas';

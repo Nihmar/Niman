@@ -112,7 +112,7 @@ final class IcelandicStrings extends Strings {
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
   String get editorKindSourceSubtitle =>
-      'Markdown-kóði, eins og hann er skrifaður';
+      'Textinn með táknum sínum, svo sem # og **';
   @override
   String get editorKindWysiwygSubtitle => 'Forsniðinn texti, breytt á staðnum';
   @override
@@ -4710,7 +4710,7 @@ final class IcelandicStrings extends Strings {
   String get ocrLanguageTitle => 'Sjálfgefið tungumál';
 
   @override
-  String get ocrAlsoTitle => 'Einnig';
+  String get ocrAlsoTitle => 'Annað tungumál';
 
   @override
   String get ocrAlsoSubtitle => 'Fyrir síður þar sem tvö tungumál blandast';

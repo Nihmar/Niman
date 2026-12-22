@@ -102,7 +102,7 @@ final class ChineseStrings extends Strings {
   @override
   String get editorKindWysiwyg => '所见即所得';
   @override
-  String get editorKindSourceSubtitle => '按原样显示的 Markdown 源码';
+  String get editorKindSourceSubtitle => '带有 # 和 ** 等符号的文本';
   @override
   String get editorKindWysiwygSubtitle => '就地编辑的格式化文本';
   @override
@@ -4164,7 +4164,7 @@ final class ChineseStrings extends Strings {
   String get ocrLanguageTitle => '默认语言';
 
   @override
-  String get ocrAlsoTitle => '另加';
+  String get ocrAlsoTitle => '第二语言';
 
   @override
   String get ocrAlsoSubtitle => '用于混合两种语言的页面';

@@ -112,7 +112,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Зыходнік Markdown, як напісана';
+  String get editorKindSourceSubtitle =>
+      'Тэкст з яго сімваламі, напрыклад # і **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Адфарматаваны тэкст, рэдагуецца на месцы';
@@ -4781,7 +4782,7 @@ final class BelarusianStrings extends Strings {
   String get ocrLanguageTitle => 'Мова па змаўчанні';
 
   @override
-  String get ocrAlsoTitle => 'Таксама';
+  String get ocrAlsoTitle => 'Другая мова';
 
   @override
   String get ocrAlsoSubtitle => 'Для старонак, дзе змешаны дзве мовы';

@@ -109,7 +109,8 @@ final class HungarianStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdown-forrás, ahogy írva van';
+  String get editorKindSourceSubtitle =>
+      'A szöveg a jeleivel együtt, például # és **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Formázott szöveg, helyben szerkesztve';
@@ -4697,7 +4698,7 @@ final class HungarianStrings extends Strings {
   String get ocrLanguageTitle => 'Alapértelmezett nyelv';
 
   @override
-  String get ocrAlsoTitle => 'Ezen kívül';
+  String get ocrAlsoTitle => 'Második nyelv';
 
   @override
   String get ocrAlsoSubtitle => 'Két nyelvet keverő oldalakhoz';

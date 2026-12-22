@@ -113,7 +113,8 @@ final class DutchStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdown-bron, zoals geschreven';
+  String get editorKindSourceSubtitle =>
+      'De tekst met zijn tekens, zoals # en **';
   @override
   String get editorKindWysiwygSubtitle => 'Opgemaakte tekst, direct bewerkt';
   @override
@@ -4771,7 +4772,7 @@ final class DutchStrings extends Strings {
   String get ocrLanguageTitle => 'Standaardtaal';
 
   @override
-  String get ocrAlsoTitle => 'Ook';
+  String get ocrAlsoTitle => 'Tweede taal';
 
   @override
   String get ocrAlsoSubtitle => "Voor pagina's met twee talen door elkaar";

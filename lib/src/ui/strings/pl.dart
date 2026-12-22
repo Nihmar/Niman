@@ -113,7 +113,8 @@ final class PolishStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Źródło Markdown, tak jak napisane';
+  String get editorKindSourceSubtitle =>
+      'Tekst ze swoimi znakami, takimi jak # i **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Tekst sformatowany, edytowany w miejscu';
@@ -4810,7 +4811,7 @@ final class PolishStrings extends Strings {
   String get ocrLanguageTitle => 'Domyślny język';
 
   @override
-  String get ocrAlsoTitle => 'Także';
+  String get ocrAlsoTitle => 'Drugi język';
 
   @override
   String get ocrAlsoSubtitle => 'Dla stron, na których mieszają się dwa języki';

@@ -113,7 +113,8 @@ final class GreekStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Πηγή Markdown, όπως γράφτηκε';
+  String get editorKindSourceSubtitle =>
+      'Το κείμενο με τα σύμβολά του, όπως # και **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Μορφοποιημένο κείμενο, επεξεργασία επιτόπου';
@@ -4856,7 +4857,7 @@ final class GreekStrings extends Strings {
   String get ocrLanguageTitle => 'Προεπιλεγμένη γλώσσα';
 
   @override
-  String get ocrAlsoTitle => 'Επίσης';
+  String get ocrAlsoTitle => 'Δεύτερη γλώσσα';
 
   @override
   String get ocrAlsoSubtitle => 'Για σελίδες που αναμειγνύουν δύο γλώσσες';

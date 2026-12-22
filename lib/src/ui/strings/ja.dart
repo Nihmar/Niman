@@ -103,7 +103,7 @@ final class JapaneseStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => '書いたままのMarkdownソース';
+  String get editorKindSourceSubtitle => '# や ** などの記号も見えるテキスト';
   @override
   String get editorKindWysiwygSubtitle => 'その場で編集する整形済みテキスト';
   @override
@@ -4278,7 +4278,7 @@ final class JapaneseStrings extends Strings {
   String get ocrLanguageTitle => '既定の言語';
 
   @override
-  String get ocrAlsoTitle => '追加';
+  String get ocrAlsoTitle => '2 つ目の言語';
 
   @override
   String get ocrAlsoSubtitle => '2 つの言語が混ざったページ用';

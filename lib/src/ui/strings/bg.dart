@@ -113,7 +113,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdown изходник, както е написан';
+  String get editorKindSourceSubtitle =>
+      'Текстът с неговите символи, например # и **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Форматиран текст, редактира се директно';
@@ -4721,7 +4722,7 @@ final class BulgarianStrings extends Strings {
   String get ocrLanguageTitle => 'Език по подразбиране';
 
   @override
-  String get ocrAlsoTitle => 'Също';
+  String get ocrAlsoTitle => 'Втори език';
 
   @override
   String get ocrAlsoSubtitle => 'За страници, в които се смесват два езика';

@@ -113,7 +113,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Джерело Markdown, як написано';
+  String get editorKindSourceSubtitle =>
+      'Текст із його символами, як-от # і **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Форматований текст, редагується на місці';
@@ -4784,7 +4785,7 @@ final class UkrainianStrings extends Strings {
   String get ocrLanguageTitle => 'Мова за замовчуванням';
 
   @override
-  String get ocrAlsoTitle => 'Також';
+  String get ocrAlsoTitle => 'Друга мова';
 
   @override
   String get ocrAlsoSubtitle => 'Для сторінок, де змішано дві мови';

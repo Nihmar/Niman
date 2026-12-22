@@ -105,7 +105,8 @@ final class HindiStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdown स्रोत, जैसा लिखा है';
+  String get editorKindSourceSubtitle =>
+      'टेक्स्ट अपने चिह्नों के साथ, जैसे # और **';
   @override
   String get editorKindWysiwygSubtitle => 'फ़ॉर्मेटेड टेक्स्ट, सीधे संपादित';
   @override
@@ -4632,7 +4633,7 @@ final class HindiStrings extends Strings {
   String get ocrLanguageTitle => 'डिफ़ॉल्ट भाषा';
 
   @override
-  String get ocrAlsoTitle => 'साथ में';
+  String get ocrAlsoTitle => 'दूसरी भाषा';
 
   @override
   String get ocrAlsoSubtitle => 'दो भाषाओं वाले पन्नों के लिए';

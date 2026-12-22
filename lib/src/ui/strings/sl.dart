@@ -116,7 +116,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Izvor Markdown, kot je napisan';
+  String get editorKindSourceSubtitle =>
+      'Besedilo s svojimi znaki, na primer # in **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Oblikovano besedilo, urejeno na mestu';
@@ -4729,7 +4730,7 @@ final class SlovenianStrings extends Strings {
   String get ocrLanguageTitle => 'Privzeti jezik';
 
   @override
-  String get ocrAlsoTitle => 'Tudi';
+  String get ocrAlsoTitle => 'Drugi jezik';
 
   @override
   String get ocrAlsoSubtitle => 'Za strani, ki mešajo dva jezika';

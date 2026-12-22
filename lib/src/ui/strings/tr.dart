@@ -108,7 +108,8 @@ final class TurkishStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Yazıldığı gibi Markdown kaynağı';
+  String get editorKindSourceSubtitle =>
+      '# ve ** gibi simgeleriyle birlikte metin';
   @override
   String get editorKindWysiwygSubtitle =>
       'Biçimlendirilmiş metin, yerinde düzenlenir';
@@ -4621,7 +4622,7 @@ final class TurkishStrings extends Strings {
   String get ocrLanguageTitle => 'Varsayılan dil';
 
   @override
-  String get ocrAlsoTitle => 'Ayrıca';
+  String get ocrAlsoTitle => 'İkinci dil';
 
   @override
   String get ocrAlsoSubtitle => 'İki dilin karıştığı sayfalar için';

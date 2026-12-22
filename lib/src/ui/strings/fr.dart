@@ -115,7 +115,7 @@ final class FrenchStrings extends Strings {
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
   String get editorKindSourceSubtitle =>
-      'Source Markdown, telle qu\u2019écrite';
+      'Le texte avec ses symboles, comme # et **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Texte mis en forme, modifié sur place';
@@ -4853,7 +4853,7 @@ final class FrenchStrings extends Strings {
   String get ocrLanguageTitle => 'Langue par défaut';
 
   @override
-  String get ocrAlsoTitle => 'Aussi';
+  String get ocrAlsoTitle => 'Deuxième langue';
 
   @override
   String get ocrAlsoSubtitle => 'Pour les pages qui mêlent deux langues';

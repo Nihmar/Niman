@@ -115,7 +115,7 @@ final class LithuanianStrings extends Strings {
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
   String get editorKindSourceSubtitle =>
-      'Markdown pirminis tekstas, kaip parašyta';
+      'Tekstas su jo simboliais, pavyzdžiui, # ir **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Suformatuotas tekstas, redaguojamas vietoje';
@@ -4766,7 +4766,7 @@ final class LithuanianStrings extends Strings {
   String get ocrLanguageTitle => 'Numatytoji kalba';
 
   @override
-  String get ocrAlsoTitle => 'Taip pat';
+  String get ocrAlsoTitle => 'Antroji kalba';
 
   @override
   String get ocrAlsoSubtitle => 'Puslapiams, kuriuose maišosi dvi kalbos';

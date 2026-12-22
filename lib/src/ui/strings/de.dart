@@ -113,7 +113,8 @@ final class GermanStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdown-Quelle, wie geschrieben';
+  String get editorKindSourceSubtitle =>
+      'Der Text mit seinen Zeichen, etwa # und **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Formatierter Text, direkt bearbeitet';
@@ -4813,7 +4814,7 @@ final class GermanStrings extends Strings {
   String get ocrLanguageTitle => 'Standardsprache';
 
   @override
-  String get ocrAlsoTitle => 'Zusätzlich';
+  String get ocrAlsoTitle => 'Zweite Sprache';
 
   @override
   String get ocrAlsoSubtitle => 'Für Seiten, die zwei Sprachen mischen';

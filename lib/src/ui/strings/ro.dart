@@ -115,7 +115,8 @@ final class RomanianStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Sursă Markdown, așa cum e scrisă';
+  String get editorKindSourceSubtitle =>
+      'Textul cu simbolurile lui, precum # și **';
   @override
   String get editorKindWysiwygSubtitle => 'Text formatat, editat pe loc';
   @override
@@ -4805,7 +4806,7 @@ final class RomanianStrings extends Strings {
   String get ocrLanguageTitle => 'Limba implicită';
 
   @override
-  String get ocrAlsoTitle => 'De asemenea';
+  String get ocrAlsoTitle => 'A doua limbă';
 
   @override
   String get ocrAlsoSubtitle => 'Pentru pagini care amestecă două limbi';

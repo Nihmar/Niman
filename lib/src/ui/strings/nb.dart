@@ -112,7 +112,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdown-kilde, som skrevet';
+  String get editorKindSourceSubtitle =>
+      'Teksten med symbolene sine, som # og **';
   @override
   String get editorKindWysiwygSubtitle => 'Formatert tekst, redigeres direkte';
   @override
@@ -4682,7 +4683,7 @@ final class NorwegianStrings extends Strings {
   String get ocrLanguageTitle => 'Standardspråk';
 
   @override
-  String get ocrAlsoTitle => 'Også';
+  String get ocrAlsoTitle => 'Andre språk';
 
   @override
   String get ocrAlsoSubtitle => 'For sider som blander to språk';

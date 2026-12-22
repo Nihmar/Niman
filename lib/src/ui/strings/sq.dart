@@ -111,7 +111,7 @@ final class AlbanianStrings extends Strings {
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
   String get editorKindSourceSubtitle =>
-      'Burimi Markdown, ashtu siç është shkruar';
+      'Teksti me simbolet e tij, si # dhe **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Tekst i formatuar, redaktohet në vend';
@@ -4729,7 +4729,7 @@ final class AlbanianStrings extends Strings {
   String get ocrLanguageTitle => 'Gjuha e parazgjedhur';
 
   @override
-  String get ocrAlsoTitle => 'Gjithashtu';
+  String get ocrAlsoTitle => 'Gjuha e dytë';
 
   @override
   String get ocrAlsoSubtitle => 'Për faqe që përziejnë dy gjuhë';
