@@ -2610,11 +2610,11 @@ final class ItalianStrings extends Strings {
       "Non c'è ancora una voce per $day. Crearla?";
   @override
   String journalTemplateMissing(String path) =>
-      'Il template del diario $path non si può leggere: la voce è stata '
+      'Il modello del diario $path non si può leggere: la voce è stata '
       'creata senza.';
   @override
   String get journalIntro =>
-      'Una nota al giorno, creata da un template la prima volta che apri quel '
+      'Una nota al giorno, creata da un modello la prima volta che apri quel '
       'giorno. Queste impostazioni viaggiano con la libreria.';
   @override
   String get journalFolderTitle => 'Cartella del diario';
@@ -2633,7 +2633,7 @@ final class ItalianStrings extends Strings {
       'Servono YYYY, un mese (MM o M) e un giorno (DD o D), e niente che un '
       'nome di file non possa contenere';
   @override
-  String get journalTemplateTitle => 'Template';
+  String get journalTemplateTitle => 'Modello';
   @override
   String get journalTemplateSubtitle => 'Con cosa inizia una voce nuova';
   @override
