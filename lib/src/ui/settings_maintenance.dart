@@ -55,23 +55,6 @@ final class SettingsMaintenanceGroup extends StatelessWidget {
   /// wired (a test of the settings alone): the rows are then left out.
   final SettingsConvert? convert;
 
-  /// Re-reads every note from disk into the index.
-  Future<void> _rescan(BuildContext context) async {
-    try {
-      await controller.rescanNow();
-      if (context.mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(AppStrings.reindexDone)));
-      }
-    } on Object catch (error) {
-      const AppLogger(name: 'maintenance').error('re-scan failed: $error');
-      if (context.mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(AppStrings.reindexFailed)));
-      }
-    }
-  }
-
   /// Imports a Notion export (#25): picks the `.zip` Notion's "Markdown &
   /// CSV" export downloads, brings its pages into a new folder of the
   /// library, and says where they landed.
@@ -173,19 +156,27 @@ final class SettingsMaintenanceGroup extends StatelessWidget {
             ),
             HighlightRow(
               key: SettingsKeys.reindex,
-              child: ListTile(
-                dense: compact,
-                visualDensity: compact ? VisualDensity.compact : null,
-                leading: const Icon(Icons.refresh_outlined),
-                title: Text(AppStrings.reindexTitle),
-                onTap: () => _rescan(context),
+              child: _IndexTile(
+                compact: compact,
+                icon: Icons.refresh_outlined,
+                title: AppStrings.reindexTitle,
+                failure: 're-scan failed',
+                run: controller.rescanNow,
               ),
             ),
+            // Deletes the index file and reads every note from disk into a
+            // fresh one (#368): the repair for an index that went bad, which a
+            // re-index over the damaged file could not do. The library is not
+            // forgotten — its entry, its workspace, its settings and its sync
+            // destination all stay.
             HighlightRow(
               key: SettingsKeys.rebuildIndex,
-              child: _RebuildIndexTile(
-                controller: controller,
+              child: _IndexTile(
                 compact: compact,
+                icon: Icons.build_outlined,
+                title: AppStrings.rebuildIndexTitle,
+                failure: 'index rebuild failed',
+                run: controller.rebuildIndex,
               ),
             ),
             HighlightRow(
@@ -297,55 +288,66 @@ final class SettingsMaintenanceGroup extends StatelessWidget {
   }
 }
 
-/// The "Rebuild index" row (#493): it carries its own busy state, so the
-/// row is disabled while a rebuild runs and a second tap cannot tear down
-/// and delete the fresh index the first is building.
-final class _RebuildIndexTile extends StatefulWidget {
-  const new({required this.controller, required this.compact});
-
-  /// The session whose index is rebuilt.
-  final LibrarySession controller;
+/// A row that reads the notes into the index again: *Re-index now* and
+/// *Rebuild the index* (#493).
+///
+/// It carries its own busy state: the row is disabled while its work runs,
+/// so a second tap cannot tear down and delete the fresh index the first is
+/// building, nor start a second reading over the first.
+final class _IndexTile extends StatefulWidget {
+  const new({
+    required this.compact,
+    required this.icon,
+    required this.title,
+    required this.failure,
+    required this.run,
+  });
 
   /// Whether the row sits in the desktop's narrow column (#172).
   final bool compact;
 
+  final IconData icon;
+  final String title;
+
+  /// What the log says before the error, when [run] fails.
+  final String failure;
+
+  /// The work.
+  final Future<void> Function() run;
+
   @override
-  State<_RebuildIndexTile> createState() => _RebuildIndexTileState();
+  State<_IndexTile> createState() => _IndexTileState();
 }
 
-final class _RebuildIndexTileState extends State<_RebuildIndexTile> {
-  bool _rebuilding = false;
+final class _IndexTileState extends State<_IndexTile> {
+  bool _busy = false;
 
-  /// Deletes the index file and reads every note from disk into a fresh one
-  /// (#368): the repair for an index that went bad, which a re-index over the
-  /// damaged file could not do. The library is not forgotten — its entry, its
-  /// workspace, its settings and its sync destination all stay.
-  Future<void> _rebuild() async {
-    setState(() => _rebuilding = true);
+  Future<void> _run() async {
+    setState(() => _busy = true);
     try {
-      await widget.controller.rebuildIndex();
-      if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(AppStrings.reindexDone)));
-      }
+      await widget.run();
+      _say(AppStrings.reindexDone);
     } on Object catch (error) {
-      const AppLogger(name: 'maintenance')
-          .error('index rebuild failed: $error');
-      if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(AppStrings.reindexFailed)));
-      }
+      const AppLogger(name: 'maintenance').error('${widget.failure}: $error');
+      _say(AppStrings.reindexFailed);
     } finally {
-      if (mounted) setState(() => _rebuilding = false);
+      if (mounted) setState(() => _busy = false);
     }
+  }
+
+  void _say(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
   Widget build(BuildContext context) => ListTile(
     dense: widget.compact,
     visualDensity: widget.compact ? VisualDensity.compact : null,
-    leading: const Icon(Icons.build_outlined),
-    title: Text(AppStrings.rebuildIndexTitle),
-    onTap: _rebuilding ? null : _rebuild,
+    leading: Icon(widget.icon),
+    title: Text(widget.title),
+    enabled: !_busy,
+    onTap: _busy ? null : _run,
   );
 }

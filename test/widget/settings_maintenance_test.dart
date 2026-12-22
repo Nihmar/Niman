@@ -51,6 +51,39 @@ void main() {
     );
   });
 
+  testWidgets('a second tap during a re-index does nothing', (tester) async {
+    final session = FakeLibrarySession();
+    await session.open(p.join('/fake', 'library'), create: false);
+    final before = session.rescans;
+    final gate = Completer<void>();
+    session.rescanGate = gate;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: SettingsMaintenanceGroup(controller: session)),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final tile = find.descendant(
+      of: find.byKey(SettingsKeys.reindex),
+      matching: find.byType(ListTile),
+    );
+    await tester.tap(tile);
+    await tester.pump();
+    expect(session.rescans, before + 1);
+    expect(tester.widget<ListTile>(tile).enabled, isFalse);
+
+    await tester.tap(tile);
+    await tester.pump();
+    expect(session.rescans, before + 1, reason: 'the second tap did nothing');
+
+    gate.complete();
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.reindexDone), findsOneWidget);
+    expect(tester.widget<ListTile>(tile).enabled, isTrue);
+  });
+
   // The failure snackbar said the exception's own text, in English, whatever
   // the language: a rebuild that fails says what the re-scan says.
   testWidgets('a failed rebuild says so in the language, not the error', (

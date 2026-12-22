@@ -417,7 +417,12 @@ final class FakeLibrarySession
   Future<void> rescanNow() async {
     if (_root == null) throw StateError('No library is open');
     rescans++;
+    final gate = rescanGate;
+    if (gate != null) await gate.future;
   }
+
+  /// Set to pause [rescanNow] in flight; complete it to finish.
+  Completer<void>? rescanGate;
 
   /// How many times the library was re-read on request.
   int rescans = 0;
