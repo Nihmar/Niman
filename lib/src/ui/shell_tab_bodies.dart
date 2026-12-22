@@ -333,13 +333,14 @@ final class ShellTabBodies {
     mounted: mounted,
   );
 
-  /// Offers Back to the tab on screen; true when it closed something.
+  /// Offers Back to the page on screen, the one beside the notes too; true
+  /// when it closed something.
   bool tabTakesBack() {
     if (homeEditing.value && tabs.pageOn(ShellTab.home)) {
       homeEditing.value = false;
       return true;
     }
-    return nav.tab == ShellTab.shelf && shelf.takeBack();
+    return tabs.pageOn(ShellTab.shelf) && shelf.takeBack();
   }
 
   /// Whether the Home is being edited: Back ends that before anything else,
