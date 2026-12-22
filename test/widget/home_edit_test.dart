@@ -519,6 +519,31 @@ void main() {
       expect(controller.libraryHome, isNull);
     });
 
+    testWidgets('a tile a sync hides while it is dragged stays hidden', (
+      tester,
+    ) async {
+      await open(tester, _phone);
+      final gesture = await finger(
+        tester,
+        handle('journalToday'),
+        const Offset(0, 124),
+        up: false,
+      );
+      expect(find.byKey(const Key('home-drop-ghost')), findsOne);
+
+      final synced = HomeLayout.defaults.hide('journalToday').hide('pinned');
+      controller
+        ..libraryHome = synced
+        ..notify();
+      await settle(tester);
+      await gesture.moveBy(const Offset(0, 12));
+      await tester.pump();
+      expect(find.byKey(const Key('home-drop-ghost')), findsNothing);
+      await gesture.up();
+      await settle(tester);
+      expect(controller.libraryHome, synced, reason: 'nothing written');
+    });
+
     testWidgets('a second finger does not take over a drag', (tester) async {
       await open(tester, _phone);
       final first = await finger(

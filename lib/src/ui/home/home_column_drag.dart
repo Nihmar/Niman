@@ -80,10 +80,10 @@ final class HomeColumnDrag {
   final Map<String, HomeColumnBox> _boxes;
 
   /// This drag with the finger at [pointer] on screen, over [layout] drawn
-  /// in [box]; itself when the tile is gone, a sync having taken it away.
+  /// in [box]; one that changes nothing when a sync took the tile away.
   HomeColumnDrag to(Offset pointer, HomeLayout layout, RenderHomeColumn box) {
     final index = layout.column.indexWhere((t) => t.id == id);
-    if (index < 0) return this;
+    if (index < 0) return _with(layout, rect);
     final delta = box.globalToLocal(pointer) - _grabbed;
     return resize
         ? _resized(layout, index, box, delta)
