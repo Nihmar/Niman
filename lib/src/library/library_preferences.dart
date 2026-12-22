@@ -140,6 +140,13 @@ abstract interface class LibraryPreferences {
   /// Sets (and persists) the rules turned off.
   Future<void> setLintRulesOff(Set<String> ids);
 
+  /// Whether the editor underlines misspelled words, on this device
+  /// (default true).
+  Future<bool> get spellCheckEnabled;
+
+  /// Sets (and persists) the spell-check toggle.
+  Future<void> setSpellCheckEnabled({required bool enabled});
+
   /// The hunspell dictionaries the spell checker uses (`<name>`s found
   /// on the machine), in selection order; empty means the locale default.
   Future<List<String>> get spellDictionaries;

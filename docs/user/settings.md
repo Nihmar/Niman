@@ -232,6 +232,7 @@ leave the file at its next write.
 | `sourceFont` | `monospace` | The source pane's face (**Settings → Editor → Source editor font**): `monospace`, `sansSerif` or `serif`; the preview and `live` keep the note's own face |
 | `treeWidth` | 340 | Tree pane width, px (200–600) |
 | `dockWidth` | 280 | Side panel width, px (200–600); drag its left edge |
+| `spellCheck` | true | Underline misspelled words (**Settings → Editor → Check spelling**); the dictionaries it checks with travel with the library (`spellDictionaries`) |
 | `epubTheme` | none (= the app's) | The theme the EPUB books wear: a theme id, a shipped one or `custom:…` |
 | `epubBrightness` | none (= the app's) | The books' brightness: `system`, `day` or `night` |
 | `epubFont` | `literata` | The books' face: `literata`, `serif`, `sans` or `mono` |

@@ -307,6 +307,15 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
     if (mounted) setState(() => _enabledEditors = next);
   }
 
+  /// Persists the spell-check toggle for the library, on this device; the
+  /// open note's underlines come and go with it.
+  Future<void> _toggleSpellCheck(EditorSpellCheck spell, bool value) async {
+    final controller = widget.controller;
+    await controller.librarySettings.setSpellCheckEnabled(enabled: value);
+    spell.setEnabled(enabled: value);
+    controller.notify();
+  }
+
   /// Asks which dictionaries the editor should use (T-PP-09, revised).
   /// Choosing none means the locale default.
   Future<void> _chooseSpellDictionaries(EditorSpellCheck spell) async {
@@ -421,8 +430,7 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
             SettingsEditorSpelling(
               spell: spell,
               dictionaries: _spellDictionaries,
-              onEnabled: (value) =>
-                  setState(() => spell.setEnabled(enabled: value)),
+              onEnabled: (value) => unawaited(_toggleSpellCheck(spell, value)),
               onChooseDictionaries: () =>
                   unawaited(_chooseSpellDictionaries(spell)),
             ),

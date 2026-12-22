@@ -397,7 +397,10 @@ final class EditorSpellCheck extends ChangeNotifier implements Reclaimable {
     notifyListeners();
   }
 
-  /// Turns underlining on/off (a settings toggle).
+  /// Turns underlining on/off.
+  ///
+  /// The choice is the library's setting (`spellCheckEnabled`): whoever
+  /// changes it keeps it there, and this follows what is kept.
   ///
   /// Off, nothing is checked, so nothing of it is kept (#1202): the engines
   /// are released — a hunspell dictionary is its whole word list in native

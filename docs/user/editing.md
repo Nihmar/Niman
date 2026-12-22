@@ -2052,6 +2052,10 @@ knows it. The same languages are the ones Search finds the other forms of a
 word in (see [search](search.md#other-forms-of-a-word)); changing them makes
 the library's notes be read again for it, in the background.
 
+**Settings → Editor → Check spelling** turns the underlines off and on. The
+choice is the library's, kept on this device: it holds after a restart, and
+another library keeps its own.
+
 Every platform with a checker of its own (Linux, Windows, macOS and iOS)
 additionally has a per-library personal dictionary: right-clicking
 a flagged word in either editor offers *Add to dictionary*, which writes

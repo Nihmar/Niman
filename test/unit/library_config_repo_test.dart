@@ -171,6 +171,15 @@ void main() {
       expect((await fresh.config).sourceFont, SourceFont.serif);
     });
 
+    test("the spell-check switch is the device's, and reads back", () async {
+      expect((await split.config).spellCheck, isTrue, reason: 'on by default');
+      await split.update((c) => c.copyWith(spellCheck: false));
+      expect(fileJson().containsKey('spellCheck'), isFalse);
+      expect((await device.read(lib.path))!['spellCheck'], isFalse);
+      final fresh = LibraryConfigRepo(lib.path, device: device);
+      expect((await fresh.config).spellCheck, isFalse);
+    });
+
     test('a device key alone never touches the file', () async {
       await split.update((c) => c.copyWith(trashEnabled: false));
       final before = store.file.statSync().modified;

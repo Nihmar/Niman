@@ -180,6 +180,7 @@ const Set<String> _knownKeys = {
   'sourceFont',
   'treeWidth',
   'dockWidth',
+  'spellCheck',
   'spellDictionary', // Legacy single-dictionary key (read, never written).
   'spellDictionaries',
   'editorKind',
@@ -325,6 +326,7 @@ LibraryConfig libraryConfigFromJsonMap(Map<String, Object?> json) {
     treeWidth: normalizeTreeWidth(json['treeWidth']),
     dockWidth: normalizeDockWidth(json['dockWidth']),
     // The legacy single-dictionary key migrates to the list.
+    spellCheck: _boolOr(json['spellCheck'], true),
     spellDictionaries: _spellDictionariesFrom(
       json['spellDictionaries'] ?? json['spellDictionary'],
     ),
@@ -410,6 +412,7 @@ Map<String, Object?> libraryConfigToJsonMap(LibraryConfig config) {
     'sourceFont': config.sourceFont.name,
     'treeWidth': config.treeWidth,
     'dockWidth': config.dockWidth,
+    'spellCheck': config.spellCheck,
     'editorKind': config.editorKind.name,
     // Canonical order, so the file does not churn when the set is
     // rebuilt insertion-ordered differently.

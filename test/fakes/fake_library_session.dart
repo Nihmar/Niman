@@ -672,6 +672,15 @@ final class FakeLibrarySession
   }
 
   @override
+  Future<bool> get spellCheckEnabled async => _config.spellCheck;
+
+  @override
+  Future<void> setSpellCheckEnabled({required bool enabled}) async {
+    _config = _config.copyWith(spellCheck: enabled);
+    _bump();
+  }
+
+  @override
   Future<List<String>> get spellDictionaries async => _config.spellDictionaries;
 
   @override

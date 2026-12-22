@@ -176,6 +176,16 @@ final class OpenLibraryPreferences implements LibraryPreferences {
 
   /// The spell-check dictionary names, in selection order.
   @override
+  Future<bool> get spellCheckEnabled async =>
+      (await _settings.config).spellCheck;
+
+  @override
+  Future<void> setSpellCheckEnabled({required bool enabled}) async {
+    _log.info('spell check set to $enabled');
+    await _settings.edit((c) => c.copyWith(spellCheck: enabled));
+  }
+
+  @override
   Future<List<String>> get spellDictionaries async =>
       (await _settings.config).spellDictionaries;
 
