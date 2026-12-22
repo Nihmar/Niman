@@ -117,7 +117,7 @@ final class ShellWideLayout {
   /// Where the window is measured.
   final BuildContext Function() context;
 
-  /// Tells the column a reader's panel takes in the dock's place what only
+  /// Tells the column a reader takes from the dock what only
   /// this layout knows. A panel can take it in a window of one pane, with no
   /// Zen and no book over the shell, and nothing laid over the deck; the
   /// room it has is judged by the pane's width with the column free, from the
@@ -145,6 +145,7 @@ final class ShellWideLayout {
         final path = workspace.value.activePath;
         return root == null || path == null ? null : p.join(root, path);
       },
+      open: () => dock.room && workspace.value.dockOpen,
     );
     immersive.fullScreen.addListener(dock.column.changedLater);
     // A place that covers the pane takes the column from a reader's panel,

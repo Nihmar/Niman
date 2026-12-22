@@ -48,7 +48,12 @@ final class ReaderPanelBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final part = contents.showing;
-    if (part == null) return const SizedBox.shrink();
+    // The island is there before its contents are: its ground, and no more.
+    if (part == null) {
+      return surface == ReaderPanelSurface.island
+          ? const SizedBox.expand()
+          : const SizedBox.shrink();
+    }
     final keyboard = contents.takeKeyboard() && pointerDense(look);
     final view = switch (part) {
       ReaderPanelPart.contents => ReaderContentsView(

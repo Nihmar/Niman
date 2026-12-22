@@ -60,6 +60,17 @@ mockup and the app disagree, the app is what ships. How it works is
   window (the side panel speaks for the focused pane, and hiding it by focus
   would move the layout at every click), in full screen and for a book from
   outside any library.
+- **The column is the reader's while its file is on stage** (changed
+  2026-12-22; before, the side panel came back whenever the reader's panel was
+  shut, and "the last one asked for wins"). In use the side panel beside a book
+  was a calendar or an empty outline, and a book's own contents were one press
+  further. Now a reader's file never has the side panel beside it: its panel
+  opens with it where the side panel is open, the side panel's button and
+  shortcut are the panel's, and shut, the text has the width. What the reader
+  does to the panel is remembered apart from the side panel's *open or shut*,
+  so reading without the contents does not close the notes' outline. While the
+  file is being read the island is there, empty, so that the text does not
+  move when its contents come.
 - **Pages are the panel's second part** (2026-12-17). A PDF's and a comic's
   page grid was a modal sheet. It is the same panel as the contents now, with
   the same three shapes; its button swaps what the panel shows, the lit one

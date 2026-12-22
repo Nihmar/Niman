@@ -4,9 +4,10 @@
 /// gets instead of the docked panel, and the sheet a phone gets instead
 /// of it.
 ///
-/// A reader's panel (`reader_column.dart`) stands in the dock's place while it
-/// shows beside the text: the dock is not drawn then, and asking for it puts
-/// the panel away.
+/// The dock speaks of notes: while a book, a comic or a PDF is on stage its
+/// reader has the column (`reader_column.dart`), the button and the command
+/// are its panel's, and the dock is not drawn. A note on stage has the dock
+/// back as it was left.
 ///
 /// The dock belongs to the notes: while a place covers the window's one pane
 /// (Home, Todo, the Journal) it gives up its room, and shows again, as it
@@ -118,27 +119,31 @@ final class ShellDock {
   /// The buttons on screen, which the overlay keeps clear.
   final DockToggles toggles = DockToggles();
 
-  /// The column a reader's panel takes in the dock's place.
+  /// The column a reader takes from the dock.
   final ReaderColumn column = ReaderColumn();
 
-  /// Whether a reader's panel stands in the dock's place: the docked state
-  /// is as it was left, and shows again when the panel goes.
+  /// Whether a reader's panel stands in the dock's place.
   bool get displaced => column.held != null;
+
+  /// Whether the file on stage is a reader's: the dock is not there, shut or
+  /// open, and the docked state is as it was left.
+  bool get _yielded => column.reader != null;
 
   /// Whether the window has room for the right dock beside a note (#175):
   /// a desktop, a tablet, a phone in landscape — on the same rule.
   bool get room => windowWidth() >= RightDock.minWindowWidth;
 
   /// Whether the dock can be shown at once where a note is: there is room
-  /// for it and the notes are on screen. What writes the dock's state
-  /// itself, without [showPanel], asks this: under a place the state would
-  /// change with nothing to see, and the way in goes another way.
-  bool get roomNow => room && !covered();
+  /// for it, the notes are on screen and no reader has its column. What writes
+  /// the dock's state itself, without [showPanel], asks this: under a place
+  /// the state would change with nothing to see, and the way in goes another
+  /// way.
+  bool get roomNow => room && !covered() && !_yielded;
 
   /// Whether the dock is open where it docks: there is room, it was not
-  /// closed, and no reader's panel has its place. A place over the notes may
+  /// closed, and no reader has its column. A place over the notes may
   /// still hide it.
-  bool get wouldShow => room && workspace.value.dockOpen && !displaced;
+  bool get wouldShow => room && workspace.value.dockOpen && !_yielded;
 
   /// Whether the dock shows beside the note: [wouldShow], and the notes are
   /// on screen.
@@ -146,17 +151,30 @@ final class ShellDock {
 
   /// Whether the panel shows over the note instead: a wide layout
   /// without room for the dock, the panel asked for, and the notes on screen.
-  bool get overlayShown => wide() && !room && _overlay && !covered();
+  bool get overlayShown =>
+      wide() && !room && _overlay && !covered() && !_yielded;
 
   /// Whether the toggle reads as on: the dock open where it docks, the
-  /// overlay where it does not. Off while a reader's panel is in its place.
-  bool get on => room ? workspace.value.dockOpen && !displaced : _overlay;
+  /// overlay where it does not, or the reader's panel, wherever it shows.
+  bool get on {
+    if (column.reader case final reader?) {
+      return reader.contents.showing != null || reader.contents.awaited;
+    }
+    return room ? workspace.value.dockOpen : _overlay;
+  }
+
+  /// Whether the toggle has something to show: a reader's file may have
+  /// neither contents nor pages.
+  bool get _toggles => switch (column.reader?.contents) {
+    final contents? => contents.offers || contents.awaited,
+    null => true,
+  };
 
   /// Drops an overlay request once the window has room again, so that
   /// narrowing it later does not bring the panel back by itself: the
-  /// remembered state is the docked one.
+  /// remembered state is the docked one. A reader on stage drops it too.
   void settle() {
-    if (room) _overlay = false;
+    if (room || _yielded) _overlay = false;
   }
 
   /// Closes the overlay, if it is open.
@@ -253,43 +271,53 @@ final class ShellDock {
   };
 
   /// Shows or hides the dock (the note row's button, Ctrl+Shift+B): the
-  /// docked panel where there is room, the overlay where there is not. With
-  /// a reader's panel in its place it puts that away and shows the dock:
-  /// one at a time, the last asked for.
+  /// docked panel where there is room, the overlay where there is not. With a
+  /// reader on stage it is the reader's panel that shows or goes.
   void toggleOpen() {
     // Under a place the dock is not on screen: the command brings the notes
     // back with the dock open, not flip a state nobody sees.
     final covering = covered();
     if (covering) uncover();
-    final instead = displaced || covering;
-    column.closePanel();
+    if (column.reader case final reader?) {
+      if (!covering || !on) reader.toggle?.call();
+      return;
+    }
     if (room) {
       workspace.controller.update(
-        (w) => w.withDock(open: instead || !w.dockOpen),
+        (w) => w.withDock(open: covering || !w.dockOpen),
       );
       return;
     }
-    _overlay = instead || !_overlay;
+    _overlay = covering || !_overlay;
     onChanged();
   }
 
   /// The note row's dock button. It is always there on the wide layout,
   /// whatever the window's width: a control that shows in only some
   /// states would move the row under a thumb crossing the threshold.
-  Widget toggle() =>
-      DockToggle(toggles: toggles, on: on, onPressed: toggleOpen);
+  Widget toggle() => DockToggle(
+    toggles: toggles,
+    on: on,
+    onPressed: _toggles ? toggleOpen : null,
+  );
 
   /// Opens [pane] for the note: in the dock where it fits, else as a
   /// sheet (the phone's way to the same panes, #175). The outline, as a
-  /// pointer's menu, grows from [anchor], the control that asked for it.
+  /// pointer's menu, grows from [anchor], the control that asked for it. With
+  /// a reader on stage the outline is its own panel, and any other pane that
+  /// can speak a sheet.
   Future<void> showPanel(
     BuildContext context,
     DockPane pane, {
     Rect? anchor,
   }) async {
     if (covered()) uncover();
-    if (wide() && room) {
-      column.closePanel();
+    final reader = column.reader;
+    if (reader != null && pane == DockPane.outline) {
+      if (!on) reader.toggle?.call();
+      return;
+    }
+    if (wide() && room && reader == null) {
       workspace.controller.update((w) => w.withDock(open: true, pane: pane));
       return;
     }

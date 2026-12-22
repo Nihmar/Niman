@@ -1,7 +1,8 @@
-// The notes' right column holds one thing at a time. A reader's panel beside
-// its text takes the side panel's place, as an island of its own; the dock
-// comes back, as it was left, when the panel goes; and asking for the dock
-// puts the panel away. Over a PDF pdfium lays out, in the whole shell.
+// The notes' right column is the reader's while its file is on stage: its
+// panel stands there as an island of its own, open from the start where the
+// side panel is, and the side panel's button is the panel's. A note on stage
+// has the dock back, as it was left. Over a PDF pdfium lays out, in the whole
+// shell.
 // XHTML is written in pieces, and a space between two would be a word of the
 // book: its literals run on without one.
 // ignore_for_file: missing_whitespace_between_adjacent_strings
@@ -22,6 +23,7 @@ import 'package:niman/src/ui/epub_edit/epub_editor.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/island.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
+import 'package:niman/src/ui/reader_contents/reader_contents_view.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/window_controller.dart';
 import 'package:path/path.dart' as p;
@@ -172,35 +174,20 @@ void main() {
 
   group('one right column', () {
     testWidgets("the panel stands in the dock's place, as an island of its "
-        'own', (tester) async {
+        'own, without being asked for', (tester) async {
       if (!await open(tester, const Size(1600, 900))) return;
-      expect(dock, findsOne);
-      final docked = rect(tester, find.byKey(const Key('dock-island')));
-      final texted = rect(tester, text);
-
-      await tap(tester, contents);
       expect(dock, findsNothing);
       expect(panel, findsOne);
       expect(island, findsOne);
       final standing = rect(tester, island);
+      final beside = rect(tester, text);
       expect(standing.width, ReaderContents.width);
-      expect(standing.top, docked.top, reason: 'as high as the dock was');
-      expect(standing.bottom, docked.bottom);
-      expect(standing.right, docked.right, reason: "at the window's edge");
       expect(
         standing.left - rect(tester, paneIsland()).right,
         Island.gap,
         reason: 'the gap of the islands',
       );
-      expect(
-        rect(tester, text).width,
-        greaterThan(ReaderContents.minTextWidth),
-      );
-      expect(
-        rect(tester, text).width,
-        lessThan(texted.width),
-        reason: 'the text gave the room',
-      );
+      expect(beside.width, greaterThan(ReaderContents.minTextWidth));
 
       // The island has its corners, and the text island its own beside it.
       for (final key in ['reader-island', 'panes-island']) {
@@ -214,33 +201,44 @@ void main() {
         );
         expect(clip.borderRadius, BorderRadius.circular(Island.radius));
       }
+
+      await tap(tester, contents);
+      expect(
+        rect(tester, text).width,
+        greaterThan(beside.width),
+        reason: 'the text has the room',
+      );
+
+      // As high as the dock, and where it is.
+      await controller.createNote(parentPath: '', name: 'alpha');
+      await settle(tester);
+      await tap(tester, noteRow('alpha.md'));
+      final docked = rect(tester, find.byKey(const Key('dock-island')));
+      expect(standing.top, docked.top);
+      expect(standing.bottom, docked.bottom);
+      expect(standing.right, docked.right, reason: "at the window's edge");
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('the dock is back as it was left when the panel goes', (
-      tester,
-    ) async {
+    testWidgets('the panel put away leaves the column free, and the dock is '
+        'as it was left', (tester) async {
       if (!await open(tester, const Size(1600, 900))) return;
-      final docked = rect(tester, find.byKey(const Key('dock-island')));
-      await tap(tester, contents);
-      expect(dock, findsNothing);
-      expect(controller.workspace.dockOpen, isTrue, reason: 'remembered');
-
-      await tap(tester, contents);
-      expect(panel, findsNothing);
-      expect(dock, findsOne);
-      expect(rect(tester, find.byKey(const Key('dock-island'))), docked);
-
-      await tap(tester, contents);
-      await tap(tester, find.byKey(const Key('reader-contents-close')));
-      expect(dock, findsOne);
+      for (final close in [
+        contents,
+        find.byKey(const Key('reader-contents-close')),
+      ]) {
+        expect(panel, findsOne);
+        await tap(tester, close);
+        expect(panel, findsNothing);
+        expect(island, findsNothing);
+        expect(dock, findsNothing, reason: 'it speaks of notes');
+        expect(controller.workspace.dockOpen, isTrue, reason: 'remembered');
+        await tap(tester, contents);
+      }
     });
 
-    testWidgets('another kind of file takes the pane, and the dock is back', (
-      tester,
-    ) async {
+    testWidgets('a note takes the pane, and the dock is back', (tester) async {
       if (!await open(tester, const Size(1600, 900))) return;
-      await tap(tester, contents);
       expect(dock, findsNothing);
       await controller.createNote(parentPath: '', name: 'alpha');
       await settle(tester);
@@ -255,63 +253,65 @@ void main() {
       expect(island, findsOne, reason: 'the PDF is on stage again');
     });
 
-    testWidgets("the dock's button reads off while the panel is in its "
-        'place, and brings the dock back', (tester) async {
+    testWidgets("the dock's button is the panel's: lit with it, and shows or "
+        'hides it', (tester) async {
       if (!await open(tester, const Size(1600, 900))) return;
       expect(lit(tester), isTrue);
-      await tap(tester, contents);
-      expect(lit(tester), isFalse);
-      expect(controller.workspace.dockOpen, isTrue);
-
       await tap(tester, toggle);
       expect(panel, findsNothing);
-      expect(dock, findsOne);
+      expect(dock, findsNothing);
+      expect(lit(tester), isFalse);
+      expect(controller.workspace.dockOpen, isTrue, reason: "the notes' own");
+
+      await tap(tester, toggle);
+      expect(panel, findsOne);
+      expect(dock, findsNothing);
       expect(lit(tester), isTrue);
-      expect(controller.workspace.dockOpen, isTrue);
     });
 
     testWidgets("Ctrl+Shift+B does the same, from the panel's filter too", (
       tester,
     ) async {
       if (!await open(tester, const Size(1600, 900))) return;
-      await tap(tester, contents);
       await ctrlShiftB(tester);
       expect(panel, findsNothing);
-      expect(dock, findsOne);
-
-      await tap(tester, contents);
       expect(dock, findsNothing);
       await ctrlShiftB(tester);
-      expect(dock, findsOne);
+      expect(panel, findsOne);
+      await ctrlShiftB(tester);
+      expect(panel, findsNothing);
     });
 
-    testWidgets('a dock that was shut opens when asked for over the panel', (
-      tester,
-    ) async {
+    testWidgets('with the dock shut the panel waits to be asked for, and '
+        'leaves the dock shut', (tester) async {
       if (!await open(tester, const Size(1600, 900))) return;
+      await controller.createNote(parentPath: '', name: 'alpha');
+      await settle(tester);
+      await tap(tester, noteRow('alpha.md'));
       await tap(tester, toggle);
-      expect(dock, findsNothing);
       expect(controller.workspace.dockOpen, isFalse);
-      await tap(tester, contents);
-      expect(panel, findsOne);
-      expect(lit(tester), isFalse);
 
-      await tap(tester, toggle);
+      await tap(tester, noteRow('a.pdf'));
+      await ready(tester);
       expect(panel, findsNothing);
-      expect(dock, findsOne);
-      expect(controller.workspace.dockOpen, isTrue);
+      await tap(tester, toggle);
+      expect(panel, findsOne);
+      expect(controller.workspace.dockOpen, isFalse);
+
+      await tap(tester, noteRow('alpha.md'));
+      expect(dock, findsNothing);
     });
 
-    testWidgets('the panel is asked for last: it wins over an open dock', (
-      tester,
-    ) async {
-      if (!await open(tester, const Size(1600, 900))) return;
-      await tap(tester, contents);
-      await tap(tester, toggle);
-      expect(dock, findsOne);
-      await tap(tester, contents);
+    testWidgets('without the room beside the text the button opens what the '
+        "reader's own does, a thumb's sheet", (tester) async {
+      if (!await open(tester, const Size(1010, 900))) return;
       expect(dock, findsNothing);
-      expect(panel, findsOne);
+      expect(panel, findsNothing);
+      expect(lit(tester), isFalse);
+      await tap(tester, toggle);
+      expect(find.byType(ReaderContentsView), findsOne);
+      expect(island, findsNothing);
+      expect(dock, findsNothing);
     });
 
     testWidgets('the pages stand in the column as the contents do', (
@@ -331,7 +331,6 @@ void main() {
     testWidgets('a file moved while its tab is open keeps its panel in the '
         'column', (tester) async {
       if (!await open(tester, const Size(1600, 900))) return;
-      await tap(tester, contents);
       expect(island, findsOne);
       final root = controller.root!;
       await controller.createFolder(parentPath: '', name: 'Docs');
@@ -358,7 +357,7 @@ void main() {
       expect(island, findsOne, reason: "the panel is still the column's");
       expect(panel, findsOne);
       expect(dock, findsNothing);
-      expect(lit(tester), isFalse);
+      expect(lit(tester), isTrue);
       expect(tester.widget<IconButton>(contents).isSelected, isTrue);
     });
 
@@ -386,7 +385,6 @@ void main() {
     tester,
   ) async {
     if (!await open(tester, const Size(1600, 900))) return;
-    await tap(tester, contents);
     // The narrowest window the panel is beside the text in.
     var width = 1160.0;
     for (; width < 1600; width++) {
@@ -460,12 +458,9 @@ void main() {
       );
     }
 
-    testWidgets('the contents are an island and the dock goes; closed, the '
-        'dock is back; the editor over it keeps one column', (tester) async {
+    testWidgets('the contents are an island and the dock goes, closed or '
+        'not; the editor over it keeps one column', (tester) async {
       await openBook(tester);
-      expect(dock, findsOne);
-      await tester.tap(bookContents);
-      await settle(tester);
       expect(island, findsOne);
       expect(panel, findsOne);
       expect(dock, findsNothing);
@@ -473,12 +468,12 @@ void main() {
       await tester.tap(bookContents);
       await settle(tester);
       expect(island, findsNothing);
-      expect(dock, findsOne);
+      expect(dock, findsNothing);
 
       // Opened again, and the chapter editor over the book.
       await tester.tap(bookContents);
       await settle(tester);
-      expect(dock, findsNothing);
+      expect(island, findsOne);
       // The book is checked for editing on an isolate, before its sheet.
       final state = tester.state<EpubPaneState>(find.byType(EpubPane));
       await untilBook(
@@ -497,11 +492,12 @@ void main() {
       expect(dock, findsNothing);
       expect(find.byKey(const Key('right-dock')), findsNothing);
 
-      // Its panel put away, the dock is back and no panel stays behind.
+      // Its panel put away, no panel stays behind.
       await tester.tap(find.byKey(const Key('reader-contents-close')));
       await settle(tester);
       expect(island, findsNothing);
-      expect(dock, findsOne);
+      expect(panel, findsNothing);
+      expect(dock, findsNothing);
       await tester.pumpWidget(const SizedBox());
     });
   });
@@ -545,7 +541,6 @@ void main() {
       required double from,
       required double to,
       Set<double> also = const {},
-      bool shut = false,
     }) async {
       final crossings = {...also};
       bool? before;
@@ -570,15 +565,9 @@ void main() {
           final now = await steady(tester);
           final start = rect(tester, paneIsland()).left;
           expect(now.island, fits(width, start), reason: 'panel at $width');
+          expect(now.dock, isFalse, reason: 'a reader on stage, at $width');
           if (now.island) {
-            expect(now.dock, isFalse, reason: 'one column at $width');
             expect(now.text, greaterThanOrEqualTo(480), reason: '$width');
-          } else {
-            expect(
-              now.dock,
-              !shut && width >= RightDock.minWindowWidth,
-              reason: 'dock at $width',
-            );
           }
           final earlier = seen[width];
           if (earlier != null) expect(now, earlier, reason: '$width');
@@ -587,21 +576,12 @@ void main() {
       }
     }
 
-    testWidgets('the panel fits by the window alone: up and down, with the '
-        'side panel open or shut, the tree beside the panes', (tester) async {
+    testWidgets('the panel fits by the window alone: up and down, the tree '
+        'beside the panes', (tester) async {
       if (!await open(tester, const Size(1600, 900))) return;
-      await tap(tester, contents);
       // Narrower, the PDF's own row has no room for its buttons, with the
-      // tree and the dock at either side.
+      // tree at its side.
       await sweep(tester, from: 1160, to: 1700);
-      await resize(tester, 1600);
-      // The first press puts the panel away and shows the dock, the second
-      // shuts it, and the panel is asked for again.
-      await tap(tester, toggle);
-      await tap(tester, toggle);
-      expect(controller.workspace.dockOpen, isFalse);
-      await tap(tester, contents);
-      await sweep(tester, from: 1160, to: 1700, shut: true);
     });
 
     testWidgets('and with the tree away, across where the dock has room', (
@@ -609,6 +589,8 @@ void main() {
     ) async {
       if (!await open(tester, const Size(1600, 900))) return;
       await tap(tester, find.byKey(const Key('tabs-toggle-sidebar')));
+      // Asked for: under the dock's least width nothing is open by itself.
+      await tap(tester, contents);
       await tap(tester, contents);
       await sweep(
         tester,

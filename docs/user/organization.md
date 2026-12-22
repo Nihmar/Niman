@@ -879,16 +879,16 @@ library.
   how far into the book, or the page of a PDF. The button, or the panel's close
   button, puts it away; the next book you open has it as you left it, until
   Niman is closed.
-- It is the reader's own panel, not the [side panel](editing.md) of the notes,
-  but it stands in the same column. On a wide window with one pane, a panel
-  beside the text is an **island of its own** at the right, as high as the
-  window and with the same gap and corners as the side panel, which is not
-  shown while it is: the book's island, with its row, is the one beside it.
-  Closing the panel, or opening another kind of file in the pane, brings the
-  side panel back as you left it; asking for the side panel (its button,
-  `Ctrl+Shift+B`, or a command that opens one of its panes) puts the reader's
-  panel away instead. The last one asked for is the one shown, and the side
-  panel's button reads as off while the reader's panel is in its place.
+- **It takes the place of the notes' [side panel](editing.md)**, which has
+  nothing to say of a book. On a wide window with one pane, while a book, a
+  PDF or a comic is on screen the column at the right is the reader's: where
+  you keep the side panel open, a book opens with its contents there, as an
+  **island of its own** with the side panel's height, gap and corners. The
+  side panel's button and `Ctrl+Shift+B` show and hide the reader's panel, and
+  putting it away leaves the text the whole width. Back on a note, the side
+  panel is as you left it.
+- A comic, or a PDF without contents, does not open its pages by itself: the
+  same button shows them.
 - In full screen, for a book opened from outside any library, and in each pane
   of a split window (every book with its own) there is no column to share: the
   panel is a strip of the pane, with a line between it and the text, and the

@@ -72,14 +72,15 @@ final class ReaderContents extends ChangeNotifier {
   /// Whether the panel was left open beside the text, and with which part:
   /// the next file opened starts the same way. For this run of the app, and
   /// only where the panel has room of its own: it never opens over a text by
-  /// itself.
-  static bool _leftOpen = false;
+  /// itself. Null until the reader has opened or shut one, and then the
+  /// window's right column says it (see [fit]).
+  static bool? _leftOpen;
   static ReaderPanelPart _leftPart = ReaderPanelPart.contents;
 
   /// Forgets how the panel was left, for a test.
   @visibleForTesting
   static void forget() {
-    _leftOpen = false;
+    _leftOpen = null;
     _leftPart = ReaderPanelPart.contents;
   }
 
@@ -106,7 +107,9 @@ final class ReaderContents extends ChangeNotifier {
   ReaderPages? get pages => _pages;
   ReaderPages? _pages;
 
-  bool _open = _leftOpen;
+  bool? _open = _leftOpen;
+  bool _unasked = false;
+  bool _awaited = false;
   bool _over = false;
   bool _room = false;
   bool _phone = false;
@@ -127,8 +130,24 @@ final class ReaderContents extends ChangeNotifier {
     return null;
   }
 
+  /// Whether there is anything the panel could show.
+  bool get offers => _part != null;
+
+  /// Whether the panel is open where it has room: as the reader left it, or,
+  /// before a word from them, with the window's column, for a file that has
+  /// contents. Pages alone wait to be asked for.
+  bool get _wanted =>
+      _open ??
+      (_unasked &&
+          (_leftOpen ?? true) &&
+          (_awaited || _has(ReaderPanelPart.contents)));
+
   /// Whether the panel shows beside the text.
-  bool get beside => _room && _open && _part != null;
+  bool get beside => _room && _wanted && _part != null;
+
+  /// Whether its place beside the text is kept while the file is read: what
+  /// it will show is not known yet.
+  bool get awaited => _room && _wanted && _awaited && _part == null;
 
   /// Whether it shows over the text.
   bool get over => !_room && _over && _part != null;
@@ -141,9 +160,19 @@ final class ReaderContents extends ChangeNotifier {
   /// empty while there are none. The pane, which builds itself anew with the
   /// file, is not told; whoever else listens is, once the frame is done.
   void load(List<ReaderContentsEntry> entries, {int at = -1}) {
+    _awaited = false;
     _entries = entries;
     if (_asked == ReaderPanelPart.contents) _over = false;
     _read(at);
+    _announce();
+  }
+
+  /// The file is being read, and its contents come with it: until [load], or
+  /// for good when it cannot be read, there are none.
+  void expect({required bool coming}) {
+    if (coming) load(const []);
+    if (_awaited == coming) return;
+    _awaited = coming;
     _announce();
   }
 
@@ -191,10 +220,18 @@ final class ReaderContents extends ChangeNotifier {
   }
 
   /// The pane is laid out [across] wide, on a [phone] or not: called as it
-  /// builds, before anything asks where the panel is.
-  void fit(double across, {required bool phone}) {
+  /// builds, before anything asks where the panel is. [unasked] says the
+  /// window's right column is open and the panel's: it opens there with the
+  /// file, until the reader says otherwise.
+  void fit(double across, {required bool phone, bool unasked = false}) {
     _phone = phone;
     _room = !phone && across >= width + minTextWidth;
+    if (unasked != _unasked) {
+      final before = _wanted;
+      _unasked = unasked;
+      // Those who asked before the shell did are told.
+      if (_wanted != before) _announce();
+    }
     // Asked for over the text, it is not back there when a window made wide
     // is made narrow.
     if (_room) _over = false;
@@ -224,6 +261,16 @@ final class ReaderContents extends ChangeNotifier {
       _opened();
     } else {
       await _sheet(context, part);
+    }
+  }
+
+  /// The side panel's button, whose column the panel has: puts away what
+  /// shows, or shows what there is.
+  Future<void> toggle(BuildContext context) async {
+    if (showing != null || awaited) {
+      close();
+    } else if (_part case final part?) {
+      await press(context, part: part);
     }
   }
 
@@ -270,7 +317,7 @@ final class ReaderContents extends ChangeNotifier {
 
   /// Puts the panel away, and the keyboard back in the text.
   void close() {
-    if (beside) {
+    if (beside || awaited) {
       onMoves?.call();
       _leftOpen = _open = false;
     }

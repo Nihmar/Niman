@@ -1,12 +1,13 @@
-/// The right column of the notes' window, where a reader's panel stands in
-/// the side panel's place: one column at a time, whichever was asked for last.
+/// The right column of the notes' window, which is a reader's while its file
+/// is on stage: its panel stands in the side panel's place, and the side
+/// panel, which speaks of notes, is not there at all.
 ///
 /// The shell owns the column and says what it needs to know: whether the
-/// window is one where a reader's panel can take it (one pane, no full
-/// screen, no Zen), how wide the pane would be with the column free, and
-/// which file is on stage. A reader's pane claims the column for its file;
-/// the claim that is on stage and has its panel beside the text is what
-/// `held` answers, and the side panel stays out of the way while there is one.
+/// window is one where a reader can take it (one pane, no full screen, no
+/// Zen), how wide the pane would be with the column free, which file is on
+/// stage and whether the side panel is open. A reader's pane claims the
+/// column for its file: `reader` is the claim on stage, and `held` that claim
+/// when it has something to draw there.
 ///
 /// What decides whether the panel fits is the window, never the pane as it
 /// is laid out. The pane is wider once the side panel gives way, and a
@@ -25,6 +26,7 @@ final class ReaderColumnClaim {
     required this.path,
     required this.phone,
     required this.look,
+    this.toggle,
   });
 
   /// The reader's panel.
@@ -39,6 +41,11 @@ final class ReaderColumnClaim {
 
   /// The panel's look.
   ThemeData look;
+
+  /// Shows the panel, or puts it away, from the reader's own place in the
+  /// tree: where there is no room beside the text it opens over it, or as a
+  /// sheet.
+  final VoidCallback? toggle;
 }
 
 /// The column, as the shell and the readers see it.
@@ -49,6 +56,7 @@ final class ReaderColumn extends ChangeNotifier {
   bool Function() _enabled = _never;
   double Function() _across = _nothing;
   String? Function() _active = _none;
+  bool Function() _open = _never;
   final List<ReaderColumnClaim> _claims = [];
   bool _announcing = false;
   bool _disposed = false;
@@ -59,15 +67,19 @@ final class ReaderColumn extends ChangeNotifier {
 
   /// Tells it what only the shell knows: whether a panel can take the
   /// column ([enabled]), how wide the pane is with the column free
-  /// ([across]), and the path of the file on stage ([active]).
+  /// ([across]), the path of the file on stage ([active]), and whether the
+  /// side panel is open for the notes ([open]), which a reader's panel starts
+  /// from.
   void bind({
     required bool Function() enabled,
     required double Function() across,
     required String? Function() active,
+    bool Function() open = _never,
   }) {
     _enabled = enabled;
     _across = across;
     _active = active;
+    _open = open;
   }
 
   /// Whether a panel can take the column now.
@@ -77,18 +89,23 @@ final class ReaderColumn extends ChangeNotifier {
   /// text is judged by.
   double get across => _across();
 
+  /// Whether a reader's panel nobody has opened or shut yet is open.
+  bool get open => _open();
+
   /// Claims the column for [contents], the panel of the file at [path].
   ReaderColumnClaim claim(
     ReaderContents contents, {
     required String path,
     required bool phone,
     required ThemeData look,
+    VoidCallback? toggle,
   }) {
     final claim = ReaderColumnClaim(
       contents: contents,
       path: path,
       phone: phone,
       look: look,
+      toggle: toggle,
     );
     contents.addListener(notifyListeners);
     _claims.add(claim);
@@ -139,21 +156,26 @@ final class ReaderColumn extends ChangeNotifier {
   /// whenever it is not, so a panel it says is shown always has a place.
   bool owns(ReaderColumnClaim claim) => identical(_onStage, claim);
 
-  /// The claim whose panel stands in the column: the one on stage, when it
-  /// has its panel beside the text. Null when there is none, and then the
-  /// side panel has the column.
+  /// The claim of the file on stage, whose column it is, whether its panel
+  /// shows or not. Null when a note is there, or the window is not one a
+  /// reader's panel can take the column of: then it is the side panel's.
   ///
   /// The panel is fitted to the column's width first, so that this and the
   /// reader's own pane answer from the one number.
-  ReaderColumnClaim? get held {
+  ReaderColumnClaim? get reader {
     final claim = _onStage;
-    if (claim == null) return null;
-    claim.contents.fit(across, phone: claim.phone);
-    return claim.contents.beside ? claim : null;
+    claim?.contents.fit(across, phone: claim.phone, unasked: open);
+    return claim;
   }
 
-  /// Puts the panel away, when one holds the column.
-  void closePanel() => held?.contents.close();
+  /// The [reader] whose panel stands in the column, or has its place kept
+  /// there while its file is read; null while the column is free.
+  ReaderColumnClaim? get held {
+    final claim = reader;
+    if (claim == null) return null;
+    final contents = claim.contents;
+    return contents.beside || contents.awaited ? claim : null;
+  }
 
   /// Something changed that a build or an unmount did: the shell is told
   /// once the frame is done, as it cannot be while it is being built.
