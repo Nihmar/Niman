@@ -54,7 +54,7 @@ final class CodePieceView extends StatelessWidget {
   Widget build(BuildContext context) {
     final language = block.fenceInfo;
     final radius = Radius.circular(first || last ? 4 : 0);
-    final text = _text();
+    final text = codeOfPiece(buffer, block, first: first, last: last);
     // The fences' rows, as the whole block has them (`LeafView._code`).
     final fenced = block.kind == BlockKind.fencedCode;
     final row = MediaQuery.textScalerOf(context).scale(theme.lineHeight);
@@ -89,38 +89,64 @@ final class CodePieceView extends StatelessWidget {
     if (range == null) return box;
     // Every piece has the button, which copies the whole block.
     return CodeCopyFrame(
-      code: () => _code(range.start, range.end, opens: true, ends: true),
+      code: () => _codeOf(
+        buffer,
+        range.start,
+        range.end,
+        fenced: fenced,
+        opens: true,
+        ends: true,
+      ),
       child: box,
     );
   }
 
   /// Whether the block ends on its closing fence: the note may never close
   /// it.
-  bool get _closed => _closes(block.endLine);
+  bool get _closed => _closes(buffer, block.endLine);
+}
 
-  bool _closes(int end) {
-    final closing = buffer.lineAt(end - 1).trim();
-    return closing.startsWith('```') || closing.startsWith('~~~');
+/// The code of [block] of [buffer], a piece of a longer code block, as it is
+/// drawn: its lines, without a fence line, without an indented block's four
+/// spaces. The [first] piece starts with the block's opening fence, the [last]
+/// ends where the block does.
+String codeOfPiece(
+  SourceBuffer buffer,
+  Block block, {
+  required bool first,
+  required bool last,
+}) => _codeOf(
+  buffer,
+  block.startLine,
+  block.endLine,
+  fenced: block.kind == BlockKind.fencedCode,
+  opens: first,
+  ends: last,
+);
+
+bool _closes(SourceBuffer buffer, int end) {
+  final closing = buffer.lineAt(end - 1).trim();
+  return closing.startsWith('```') || closing.startsWith('~~~');
+}
+
+/// The code of lines `[start, end)`: [opens] when they start with the block's
+/// opening fence, [ends] when they end where the block does.
+String _codeOf(
+  SourceBuffer buffer,
+  int start,
+  int end, {
+  required bool fenced,
+  required bool opens,
+  required bool ends,
+}) {
+  var from = start;
+  var to = end;
+  if (fenced && opens) from++;
+  if (fenced && ends && _closes(buffer, end)) to--;
+  final lines = <String>[];
+  for (var at = from; at < to; at++) {
+    final line = buffer.lineAt(at);
+    lines.add(!fenced && line.startsWith('    ') ? line.substring(4) : line);
   }
-
-  /// The piece's code: its lines, without a fence line, without an indented
-  /// block's four spaces.
-  String _text() =>
-      _code(block.startLine, block.endLine, opens: first, ends: last);
-
-  /// The code of lines `[start, end)`: [opens] when they start with the
-  /// block's opening fence, [ends] when they end where the block does.
-  String _code(int start, int end, {required bool opens, required bool ends}) {
-    final fenced = block.kind == BlockKind.fencedCode;
-    var from = start;
-    var to = end;
-    if (fenced && opens) from++;
-    if (fenced && ends && _closes(end)) to--;
-    final lines = <String>[];
-    for (var at = from; at < to; at++) {
-      final line = buffer.lineAt(at);
-      lines.add(!fenced && line.startsWith('    ') ? line.substring(4) : line);
-    }
-    return lines.join('\n');
-  }
+  return lines.join('\n');
 }

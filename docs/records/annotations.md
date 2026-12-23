@@ -39,17 +39,41 @@ the paragraph's place, quoting all of it.
   over the blocks — handles and
   [a bar](epub-reader.md#a-selections-bar-under-a-thumb) on a phone, a mouse
   drag and a
-  context menu on desktop — and a `SelectionListener` per block reporting
-  the part of it selected to a `ReadSelectionScope`. The view's `selection`
+  context menu on desktop — and a `SelectableBlock` around each block, known
+  to a `ReadSelectionScope` by its first line. The view's `selection`
   is the first block's line, the start in its text, the end when the
   selection ends in that block, and the text. The actions join the pointer's
   menu — the first before Copy, the rest after — and the thumb's bar by their
   kind. A right click on the selection keeps it by the boxes `ReadSelectedArea`
   (`read_selected_area.dart`) reports: Flutter's own are none for a selection
-  over several blocks dragged from its end, which such a click dropped. The
-  selection's text is written there too: Flutter's own runs the paragraphs
-  together, so each starts a line, and a row's cells have a tab between. A
-  quote keeps none of it: `Annotation.toMarkdown` writes one line.
+  over several blocks dragged from its end, which such a click dropped. A
+  quote keeps no line break: `Annotation.toMarkdown` writes one line.
+- **What is selected is told from the text** (2026-12-23). Flutter's selection
+  knows the blocks that are built, and the view builds those around the page:
+  *Select all* took about twenty paragraphs of five hundred, and a click
+  followed by a `Shift`+click far away left out every block never drawn between
+  the two. So the scope keeps the two edges itself, each a `ReadSelectionEdge`:
+  a block's line, and whether it is over, in or under that block. What lies
+  between them (`ReadSelectionParts`) is read from the note by `copiedTextOf`,
+  and only a block with an edge inside is read from its drawn text
+  (`drawn_selection.dart`). Both write a paragraph on a line of its own and a
+  tab between a row's cells, and a test holds one to the other over every kind
+  of block.
+  - A block built later is told where the edges are by the scope
+    (`SelectedBlock`), not by the point Flutter remembers: that one is a
+    distance from the top of the note, and moves as the blocks above are
+    measured.
+  - Blocks kept alive out of sight have a place (`KeptAlivePlace`). Flutter
+    gives them none, so their order in the selection was lost.
+  - *Select all* takes `selectAllRange` around the selection when it is in
+    sight, else around the line at the top. A book answers with its chapter
+    (`EpubDocument.chapterLinesAt`); a scan's text gives no range, and all of
+    it is taken. Taking the whole book was the alternative, and rarely what a
+    reader who asks for *all* on a page wants.
+  - The text is read when a command needs it, a few milliseconds at a time
+    (`gather`), and not as a menu opens or a drag goes on: a book in one file
+    is one chapter.
+- **The view tells places**:
   `blockTextAt(line)` gives a block's text as a reader sees it
   (`plainTextOf`). The book's pane (`EpubPane`, its places in
   `EpubPlaces`) offers **Annotate** and **Copy link to this place** on a

@@ -28,6 +28,7 @@ import 'package:flutter/rendering.dart' show OverflowBoxFit;
 import 'package:niman/src/links/dead_links.dart';
 import 'package:niman/src/markdown/block.dart';
 import 'package:niman/src/markdown/block_node.dart';
+import 'package:niman/src/markdown/drawn_text.dart' show drawnNesting;
 import 'package:niman/src/markdown/read_block.dart';
 import 'package:niman/src/markdown/render/callout_box.dart';
 import 'package:niman/src/markdown/render/columns_view.dart';
@@ -108,7 +109,7 @@ final class BlockView extends StatelessWidget {
   /// Past this many containers inside one another, one is drawn as its
   /// blocks alone, with no bar or marker column of its own: a pathological
   /// note's thousand quotes would be a page of indent.
-  static const int _maxNesting = 8;
+  static const int _maxNesting = drawnNesting;
 
   @override
   Widget build(BuildContext context) {

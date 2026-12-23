@@ -1111,6 +1111,14 @@ paragraphs; elsewhere it lets it go.
 A passage over several paragraphs is copied with each on a line of its own, and
 the cells of a table's row with a tab between them.
 
+**Select all** (`Ctrl`+`A`, `Cmd`+`A` on a Mac) in a book takes the chapter: the
+one of the passage selected or of the click, or the one at the top of the page
+when the selection is out of sight. A passage that runs over two chapters takes
+both. A chapter is a part of the book's file, the one the progress line counts;
+in a book that is all one part, it is the whole book. In the text read from a
+scan, *Select all* takes all of it. Copying, annotating and the other commands
+take the whole of what is selected, the part you have not scrolled to as well.
+
 ### Annotating a PDF, a book or a comic
 
 Annotations are one of the [Features](features.md), and need the readers: switched off, there is no annotating or highlighting, and the companion notes stay.
