@@ -506,8 +506,8 @@ themselves the button is off, because the hits come as they are found.
 ## PDFs and books
 
 Search can look inside the library's **PDFs and EPUB books** as well (#1510).
-It is off until you ask for it, library by library: **Settings → Search →
-Search inside PDFs and books**. The switch is a setting of the library, so
+It is off until you ask for it, library by library: **Settings → Index and
+search → Search inside PDFs and books**. The switch is a setting of the library, so
 it travels with it and with the sync; the reading it starts is each device's
 own.
 

@@ -111,6 +111,7 @@ final class LibraryConfig {
     this.sourceFont = defaultSourceFont,
     this.treeWidth = defaultTreeWidth,
     this.dockWidth = defaultDockWidth,
+    this.spellCheck = true,
     this.spellDictionaries = const <String>[],
     this.editorKind = EditorKind.source,
     this.enabledEditors = const {EditorKind.source, EditorKind.wysiwyg},
@@ -385,6 +386,9 @@ final class LibraryConfig {
   /// [defaultDockWidth]), dragged on wide screens (#297).
   final double dockWidth;
 
+  /// Whether the editor underlines misspelled words (default true).
+  final bool spellCheck;
+
   /// The hunspell dictionaries the spell checker uses (`<name>`s found
   /// on the machine), in selection order. Empty means the locale's default.
   /// Several are checked at once, a word passing when any of them knows it
@@ -489,6 +493,7 @@ final class LibraryConfig {
     SourceFont? sourceFont,
     double? treeWidth,
     double? dockWidth,
+    bool? spellCheck,
     List<String>? spellDictionaries,
     EditorKind? editorKind,
     Set<EditorKind>? enabledEditors,
@@ -560,6 +565,7 @@ final class LibraryConfig {
       sourceFont: sourceFont ?? this.sourceFont,
       treeWidth: treeWidth ?? this.treeWidth,
       dockWidth: dockWidth ?? this.dockWidth,
+      spellCheck: spellCheck ?? this.spellCheck,
       spellDictionaries: spellDictionaries ?? this.spellDictionaries,
       editorKind: editorKind ?? this.editorKind,
       enabledEditors: enabledEditors ?? this.enabledEditors,
@@ -625,6 +631,7 @@ final class LibraryConfig {
     'sourceFont',
     'treeWidth',
     'dockWidth',
+    'spellCheck',
     'editorKind',
     'enabledEditors',
     'deviceNavigation',
@@ -729,6 +736,7 @@ final class LibraryConfig {
         sourceFont == other.sourceFont &&
         treeWidth == other.treeWidth &&
         dockWidth == other.dockWidth &&
+        spellCheck == other.spellCheck &&
         jsonDeepEquals(spellDictionaries, other.spellDictionaries) &&
         editorKind == other.editorKind &&
         enabledEditors.length == other.enabledEditors.length &&

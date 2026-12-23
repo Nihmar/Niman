@@ -96,7 +96,6 @@ void main() {
 
   group('settings areas', () {
     test('the areas of a feature answer it', () {
-      expect(featureOfArea(SettingsAreaId.journal), LibraryFeature.journal);
       expect(
         featureOfArea(SettingsAreaId.study),
         LibraryFeature.kindFlashcards,
@@ -111,10 +110,10 @@ void main() {
     });
 
     test('an area is shown while its feature is on', () {
-      final noJournal = off([LibraryFeature.journal]);
-      expect(areaShown(SettingsAreaId.journal, noJournal), isFalse);
-      expect(areaShown(SettingsAreaId.journal, const Features()), isTrue);
-      expect(areaShown(SettingsAreaId.folders, noJournal), isTrue);
+      final noStudy = off([LibraryFeature.kindFlashcards]);
+      expect(areaShown(SettingsAreaId.study, noStudy), isFalse);
+      expect(areaShown(SettingsAreaId.study, const Features()), isTrue);
+      expect(areaShown(SettingsAreaId.folders, noStudy), isTrue);
       // The audio notes take transcription with them.
       expect(
         areaShown(
@@ -125,22 +124,22 @@ void main() {
       );
     });
 
-    test('Reminders goes only when todo and the calendar are both off', () {
-      expect(
-        areaShown(SettingsAreaId.reminders, off([LibraryFeature.todo])),
-        isTrue,
-      );
-      expect(
-        areaShown(SettingsAreaId.reminders, off([LibraryFeature.calendar])),
-        isTrue,
-      );
-      expect(
-        areaShown(
-          SettingsAreaId.reminders,
-          off([LibraryFeature.todo, LibraryFeature.calendar]),
-        ),
-        isFalse,
-      );
+    test('Journal and calendar goes only when the journal, the calendar and '
+        'the tasks are all off', () {
+      const three = [
+        LibraryFeature.journal,
+        LibraryFeature.calendar,
+        LibraryFeature.todo,
+      ];
+      for (final left in three) {
+        final others = three.where((feature) => feature != left);
+        expect(
+          areaShown(SettingsAreaId.journal, off(others)),
+          isTrue,
+          reason: left.name,
+        );
+      }
+      expect(areaShown(SettingsAreaId.journal, off(three)), isFalse);
     });
   });
 

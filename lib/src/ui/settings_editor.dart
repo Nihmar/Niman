@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/settings/library_config.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
-import 'package:niman/src/library/new_item_folder.dart';
+import 'package:niman/src/library/library_preferences.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/lint/lint_rule.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
@@ -12,6 +12,7 @@ import 'package:niman/src/ui/settings_editor_column.dart';
 import 'package:niman/src/ui/settings_editor_kinds.dart';
 import 'package:niman/src/ui/settings_editor_links.dart';
 import 'package:niman/src/ui/settings_editor_spelling.dart';
+import 'package:niman/src/ui/settings_editor_surface.dart';
 import 'package:niman/src/ui/settings_editor_text.dart';
 import 'package:niman/src/ui/settings_editor_tidy.dart';
 import 'package:niman/src/ui/settings_editor_writing.dart';
@@ -20,9 +21,10 @@ import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/toolbar_settings.dart';
 
-/// The Editor area of the settings home (issue #104): which editors the
-/// library offers, what the toolbar can do, and the editor's own
-/// behaviour — line numbers, links, text size, indentation, spelling.
+/// The Editor area of the settings home (issue #104), in sections that say
+/// where they are kept: how the editor looks on this device, then what the
+/// library writes the same way on every one — writing, links, tidying — and
+/// the spelling, which is a little of both.
 final class SettingsEditorScreen extends StatefulWidget {
   /// Creates the screen for [controller]'s library session.
   const new({
@@ -50,7 +52,7 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
     EditorKind.source,
     EditorKind.wysiwyg,
   };
-  bool? _lineNumbers;
+  bool _lineNumbers = true;
   bool _readableLineLength = true;
   double _noteColumnWidth = defaultNoteColumnWidth;
   bool _typewriter = false;
@@ -62,10 +64,9 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
   bool _smartTypography = false;
   bool _tidyOnClose = true;
   Set<String> _lintRulesOff = LintRule.offByDefaultIds;
-  bool? _autofocusEditor;
+  bool _autofocusEditor = false;
   LinkType _linkType = LinkType.wikilink;
   LinkUpdate _linkUpdate = LinkUpdate.automatic;
-  NewItemLocation _newItemLocation = NewItemLocation.openNoteFolder;
   double _noteTextScale = defaultTextScale;
   SourceFont _sourceFont = defaultSourceFont;
   int _indentWidth = 2;
@@ -94,7 +95,6 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
     final autofocus = await settings.editorAutofocusEnabled;
     final linkType = await settings.linkType;
     final linkUpdate = await settings.linkUpdate;
-    final newItemLocation = await settings.newItemLocation;
     final noteTextScale = await settings.noteTextScale;
     final sourceFont = await settings.sourceFont;
     final indentWidth = await settings.indentWidth;
@@ -117,7 +117,6 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
       _autofocusEditor = autofocus;
       _linkType = linkType;
       _linkUpdate = linkUpdate;
-      _newItemLocation = newItemLocation;
       _noteTextScale = noteTextScale;
       _sourceFont = sourceFont;
       _indentWidth = indentWidth;
@@ -126,186 +125,25 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
     });
   }
 
-  /// Persists the line-numbers toggle (T-WYS-02).
-  ///
-  /// The editor shows the change without reopening the note: the
-  /// notification reaches the shell, which re-lays the open surface.
-  Future<void> _toggleLineNumbers(bool value) async {
+  /// Persists a setting with [write] and [show]s it. The session's
+  /// notification reaches the shell, which re-lays the open note: nothing
+  /// is reopened to see the change.
+  void _keep(
+    Future<void> Function(LibraryPreferences settings) write,
+    VoidCallback show,
+  ) => unawaited(() async {
     final controller = widget.controller;
-    await controller.librarySettings.setLineNumbersEnabled(enabled: value);
-    // Notify so the shell refreshes its cached value — an open editor
-    // shows/hides the column without reopening the note.
+    await write(controller.librarySettings);
     controller.notify();
-    if (mounted) {
-      setState(() => _lineNumbers = value);
-    }
-  }
-
-  /// Persists the readable-line-length toggle (issue #171); an open note
-  /// takes the column on the spot, through the shell's refresh.
-  Future<void> _toggleReadableLineLength(bool value) async {
-    final controller = widget.controller;
-    await controller.librarySettings.setReadableLineLength(enabled: value);
-    controller.notify();
-    if (mounted) setState(() => _readableLineLength = value);
-  }
-
-  /// Persists typewriter mode (#70); an open note takes it on the spot,
-  /// through the shell's refresh.
-  Future<void> _toggleTypewriter(bool value) async {
-    final controller = widget.controller;
-    await controller.librarySettings.setTypewriter(enabled: value);
-    controller.notify();
-    if (mounted) setState(() => _typewriter = value);
-  }
-
-  /// Persists the cascade-checklist setting (#326); an open note takes it
-  /// on the spot, through the shell's refresh.
-  Future<void> _toggleCascadeChecklist(bool value) async {
-    final controller = widget.controller;
-    await controller.librarySettings.setCascadeChecklist(enabled: value);
-    controller.notify();
-    if (mounted) setState(() => _cascadeChecklist = value);
-  }
-
-  /// Persists the link-preview setting (#846); an open note takes it on the
-  /// spot, through the shell's refresh.
-  Future<void> _toggleLinkPreview(bool value) async {
-    final controller = widget.controller;
-    await controller.librarySettings.setLinkPreview(enabled: value);
-    controller.notify();
-    if (mounted) setState(() => _linkPreview = value);
-  }
-
-  /// Persists the properties-panel setting (#157); an open note takes it on
-  /// the spot, through the shell's refresh.
-  Future<void> _toggleFrontmatterPanel(bool value) async {
-    final controller = widget.controller;
-    await controller.librarySettings.setFrontmatterPanel(enabled: value);
-    controller.notify();
-    if (mounted) setState(() => _frontmatterPanel = value);
-  }
-
-  /// Persists whether source mode shows that panel too; an open note takes
-  /// it on the spot, through the shell's refresh.
-  Future<void> _toggleFrontmatterPanelInSource(bool value) async {
-    final controller = widget.controller;
-    await controller.librarySettings.setFrontmatterPanelInSource(
-      enabled: value,
-    );
-    controller.notify();
-    if (mounted) setState(() => _frontmatterPanelInSource = value);
-  }
-
-  /// Persists converting HTML on paste (#1397); an open note takes it on the
-  /// spot, through the shell's refresh.
-  Future<void> _toggleConvertHtmlOnPaste(bool value) async {
-    final controller = widget.controller;
-    await controller.librarySettings.setConvertHtmlOnPaste(enabled: value);
-    controller.notify();
-    if (mounted) setState(() => _convertHtmlOnPaste = value);
-  }
-
-  /// Persists smart typography (#1469); an open note takes it on the spot,
-  /// through the shell's refresh.
-  Future<void> _toggleSmartTypography(bool value) async {
-    final controller = widget.controller;
-    await controller.librarySettings.setSmartTypography(enabled: value);
-    controller.notify();
-    if (mounted) setState(() => _smartTypography = value);
-  }
-
-  /// Persists tidy-on-close; the shell picks it up through its refresh,
-  /// so the next note closed after an edit follows it.
-  Future<void> _toggleTidyOnClose(bool value) async {
-    final controller = widget.controller;
-    await controller.librarySettings.setTidyOnClose(enabled: value);
-    controller.notify();
-    if (mounted) setState(() => _tidyOnClose = value);
-  }
-
-  /// Persists the rules a tidy skips (#72); the shell picks them up
-  /// through its refresh.
-  Future<void> _setLintRulesOff(Set<String> off) async {
-    await widget.controller.librarySettings.setLintRulesOff(off);
-    widget.controller.notify();
-    if (mounted) setState(() => _lintRulesOff = off);
-  }
-
-  Future<void> _setNoteColumnWidth(double width) async {
-    final controller = widget.controller;
-    await controller.librarySettings.setNoteColumnWidth(width.roundToDouble());
-    controller.notify();
-    if (mounted) setState(() => _noteColumnWidth = width.roundToDouble());
-  }
-
-  Future<void> _toggleAutofocusEditor(bool value) async {
-    final controller = widget.controller;
-    await controller.librarySettings.setEditorAutofocusEnabled(enabled: value);
-    // Notify so the shell picks the value up; the next opened note
-    // focuses (an already-open note keeps its current keyboard state).
-    controller.notify();
-    if (mounted) {
-      setState(() => _autofocusEditor = value);
-    }
-  }
-
-  Future<void> _setLinkType(LinkType type) async {
-    final controller = widget.controller;
-    await controller.librarySettings.setLinkType(type);
-    controller.notify();
-    if (mounted) {
-      setState(() => _linkType = type);
-    }
-  }
-
-  Future<void> _setLinkUpdate(LinkUpdate mode) async {
-    final controller = widget.controller;
-    await controller.librarySettings.setLinkUpdate(mode);
-    controller.notify();
-    if (mounted) {
-      setState(() => _linkUpdate = mode);
-    }
-  }
-
-  Future<void> _setNewItemLocation(NewItemLocation location) async {
-    final controller = widget.controller;
-    await controller.librarySettings.setNewItemLocation(location);
-    controller.notify();
-    if (mounted) {
-      setState(() => _newItemLocation = location);
-    }
-  }
-
-  Future<void> _setIndentWidth(int width) async {
-    final controller = widget.controller;
-    await controller.librarySettings.setIndentWidth(width);
-    controller.notify();
-    if (mounted) {
-      setState(() => _indentWidth = width);
-    }
-  }
-
-  Future<void> _setNoteTextScale(double scale) async {
-    await widget.controller.librarySettings.setNoteTextScale(scale);
-    if (mounted) setState(() => _noteTextScale = scale);
-  }
-
-  /// Persists the source editor's face (issue #259).
-  Future<void> _setSourceFont(SourceFont font) async {
-    await widget.controller.librarySettings.setSourceFont(font);
-    // Notify so the shell re-reads the value and an open source pane takes
-    // the new face without the note being reopened.
-    widget.controller.notify();
-    if (mounted) setState(() => _sourceFont = font);
-  }
+    if (mounted) setState(show);
+  }());
 
   /// Enables or disables one of the library's editors (T-WYS-03).
   ///
-  /// The last enabled editor cannot be switched off: the callback arrives
-  /// null for it, so its switch reads as disabled rather than opening a
-  /// dead end with no editor at all.
-  Future<void> _toggleEditorEnabled(EditorKind kind, bool enabled) async {
+  /// The last enabled editor cannot be switched off: its switch reads as
+  /// disabled, and says why, rather than opening a dead end with no editor
+  /// at all.
+  void _toggleEditorEnabled(EditorKind kind, bool enabled) {
     final next = {..._enabledEditors};
     if (enabled) {
       next.add(kind);
@@ -313,12 +151,16 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
       if (next.length < 2) return;
       next.remove(kind);
     }
-    await widget.controller.librarySettings.setEnabledEditors(next);
-    // Notify so the shell refreshes its cached value — the open note swaps
-    // surfaces, and the status row gains or loses its switch, without
-    // reopening it.
-    widget.controller.notify();
-    if (mounted) setState(() => _enabledEditors = next);
+    _keep((s) => s.setEnabledEditors(next), () => _enabledEditors = next);
+  }
+
+  /// Persists the spell-check toggle for the library, on this device; the
+  /// open note's underlines come and go with it.
+  Future<void> _toggleSpellCheck(EditorSpellCheck spell, bool value) async {
+    final controller = widget.controller;
+    await controller.librarySettings.setSpellCheckEnabled(enabled: value);
+    spell.setEnabled(enabled: value);
+    controller.notify();
   }
 
   /// Asks which dictionaries the editor should use (T-PP-09, revised).
@@ -340,10 +182,15 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
     return SettingsAreaShell(
       title: AppStrings.settingsSectionEditor,
       controller: widget.controller,
+      library: true,
       highlight: widget.highlight,
       body: ListView(
         padding: const EdgeInsets.only(bottom: 16),
         children: [
+          SettingsSection(
+            AppStrings.settingsEditorLook,
+            scope: SettingsScope.device,
+          ),
           // The toolbar is an editor setting, not an appearance one: it
           // decides what the editor can do, not how the app looks.
           HighlightRow(
@@ -359,87 +206,115 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
               ),
             ),
           ),
-          // Which editors the library offers: both, or one alone. The
-          // last one on cannot be switched off (its switch disables
-          // itself), so the choice never resolves to no editor.
           SettingsEditorKinds(
             enabledEditors: _enabledEditors,
             onToggle: (kind, {required enabled}) =>
-                unawaited(_toggleEditorEnabled(kind, enabled)),
-          ),
-          // Switches keep their subtitle: a switch has no dialog to move
-          // the explanation into, and "off = on first tap" is exactly
-          // what someone reads the row for.
-          HighlightRow(
-            key: SettingsKeys.lineNumbers,
-            child: SettingsSwitchRow(
-              title: AppStrings.lineNumbersTitle,
-              description: AppStrings.lineNumbersSubtitle,
-              value: _lineNumbers ?? true,
-              onChanged: _toggleLineNumbers,
-            ),
-          ),
-          SettingsEditorColumn(
-            readableLineLength: _readableLineLength,
-            noteColumnWidth: _noteColumnWidth,
-            onReadableLineLength: (value) =>
-                unawaited(_toggleReadableLineLength(value)),
-            onNoteColumnWidth: (width) => unawaited(_setNoteColumnWidth(width)),
-          ),
-          SettingsEditorWriting(
-            typewriter: _typewriter,
-            cascadeChecklist: _cascadeChecklist,
-            linkPreview: _linkPreview,
-            frontmatterPanel: _frontmatterPanel,
-            frontmatterPanelInSource: _frontmatterPanelInSource,
-            convertHtmlOnPaste: _convertHtmlOnPaste,
-            smartTypography: _smartTypography,
-            autofocusEditor: _autofocusEditor,
-            onTypewriter: (value) => unawaited(_toggleTypewriter(value)),
-            onCascadeChecklist: (value) =>
-                unawaited(_toggleCascadeChecklist(value)),
-            onLinkPreview: (value) => unawaited(_toggleLinkPreview(value)),
-            onFrontmatterPanel: (value) =>
-                unawaited(_toggleFrontmatterPanel(value)),
-            onFrontmatterPanelInSource: (value) =>
-                unawaited(_toggleFrontmatterPanelInSource(value)),
-            onConvertHtmlOnPaste: (value) =>
-                unawaited(_toggleConvertHtmlOnPaste(value)),
-            onSmartTypography: (value) =>
-                unawaited(_toggleSmartTypography(value)),
-            onAutofocusEditor: _toggleAutofocusEditor,
-          ),
-          SettingsEditorLinks(
-            linkType: _linkType,
-            linkUpdate: _linkUpdate,
-            newItemLocation: _newItemLocation,
-            onLinkType: (type) => unawaited(_setLinkType(type)),
-            onLinkUpdate: (mode) => unawaited(_setLinkUpdate(mode)),
-            onNewItemLocation: (location) =>
-                unawaited(_setNewItemLocation(location)),
+                _toggleEditorEnabled(kind, enabled),
           ),
           SettingsEditorText(
             noteTextScale: _noteTextScale,
             sourceFont: _sourceFont,
-            indentWidth: _indentWidth,
-            onNoteTextScale: (scale) => unawaited(_setNoteTextScale(scale)),
-            onSourceFont: (font) => unawaited(_setSourceFont(font)),
-            onIndentWidth: (width) => unawaited(_setIndentWidth(width)),
+            onNoteTextScale: (value) => _keep(
+              (s) => s.setNoteTextScale(value),
+              () => _noteTextScale = value,
+            ),
+            onSourceFont: (value) =>
+                _keep((s) => s.setSourceFont(value), () => _sourceFont = value),
           ),
-          // Next to the indentation: both decide how the library's
-          // Markdown is written out.
+          SettingsEditorColumn(
+            readableLineLength: _readableLineLength,
+            noteColumnWidth: _noteColumnWidth,
+            onReadableLineLength: (value) => _keep(
+              (s) => s.setReadableLineLength(enabled: value),
+              () => _readableLineLength = value,
+            ),
+            onNoteColumnWidth: (value) {
+              final width = value.roundToDouble();
+              _keep(
+                (s) => s.setNoteColumnWidth(width),
+                () => _noteColumnWidth = width,
+              );
+            },
+          ),
+          SettingsEditorSurface(
+            lineNumbers: _lineNumbers,
+            typewriter: _typewriter,
+            convertHtmlOnPaste: _convertHtmlOnPaste,
+            autofocusEditor: _autofocusEditor,
+            onLineNumbers: (value) => _keep(
+              (s) => s.setLineNumbersEnabled(enabled: value),
+              () => _lineNumbers = value,
+            ),
+            onTypewriter: (value) => _keep(
+              (s) => s.setTypewriter(enabled: value),
+              () => _typewriter = value,
+            ),
+            onConvertHtmlOnPaste: (value) => _keep(
+              (s) => s.setConvertHtmlOnPaste(enabled: value),
+              () => _convertHtmlOnPaste = value,
+            ),
+            onAutofocusEditor: (value) => _keep(
+              (s) => s.setEditorAutofocusEnabled(enabled: value),
+              () => _autofocusEditor = value,
+            ),
+          ),
+          SettingsEditorWriting(
+            indentWidth: _indentWidth,
+            smartTypography: _smartTypography,
+            cascadeChecklist: _cascadeChecklist,
+            frontmatterPanel: _frontmatterPanel,
+            frontmatterPanelInSource: _frontmatterPanelInSource,
+            onIndentWidth: (value) => _keep(
+              (s) => s.setIndentWidth(value),
+              () => _indentWidth = value,
+            ),
+            onSmartTypography: (value) => _keep(
+              (s) => s.setSmartTypography(enabled: value),
+              () => _smartTypography = value,
+            ),
+            onCascadeChecklist: (value) => _keep(
+              (s) => s.setCascadeChecklist(enabled: value),
+              () => _cascadeChecklist = value,
+            ),
+            onFrontmatterPanel: (value) => _keep(
+              (s) => s.setFrontmatterPanel(enabled: value),
+              () => _frontmatterPanel = value,
+            ),
+            onFrontmatterPanelInSource: (value) => _keep(
+              (s) => s.setFrontmatterPanelInSource(enabled: value),
+              () => _frontmatterPanelInSource = value,
+            ),
+          ),
+          SettingsEditorLinks(
+            linkPreview: _linkPreview,
+            linkType: _linkType,
+            linkUpdate: _linkUpdate,
+            onLinkPreview: (value) => _keep(
+              (s) => s.setLinkPreview(enabled: value),
+              () => _linkPreview = value,
+            ),
+            onLinkType: (value) =>
+                _keep((s) => s.setLinkType(value), () => _linkType = value),
+            onLinkUpdate: (value) =>
+                _keep((s) => s.setLinkUpdate(value), () => _linkUpdate = value),
+          ),
           SettingsEditorTidy(
             tidyOnClose: _tidyOnClose,
             lintRulesOff: _lintRulesOff,
-            onTidyOnClose: (value) => unawaited(_toggleTidyOnClose(value)),
-            onLintRulesOff: (off) => unawaited(_setLintRulesOff(off)),
+            onTidyOnClose: (value) => _keep(
+              (s) => s.setTidyOnClose(enabled: value),
+              () => _tidyOnClose = value,
+            ),
+            onLintRulesOff: (value) => _keep(
+              (s) => s.setLintRulesOff(value),
+              () => _lintRulesOff = value,
+            ),
           ),
           if (spell != null)
             SettingsEditorSpelling(
               spell: spell,
               dictionaries: _spellDictionaries,
-              onEnabled: (value) =>
-                  setState(() => spell.setEnabled(enabled: value)),
+              onEnabled: (value) => unawaited(_toggleSpellCheck(spell, value)),
               onChooseDictionaries: () =>
                   unawaited(_chooseSpellDictionaries(spell)),
             ),

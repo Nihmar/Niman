@@ -133,10 +133,26 @@ final class _SettingsTrashHistoryScreenState
       body: ListView(
         padding: const EdgeInsets.only(bottom: 16),
         children: [
+          SettingsSection(AppStrings.trashTitle),
+          // The trash itself opens from here too: the setting and what
+          // it governs sit on the same screen.
+          HighlightRow(
+            key: SettingsKeys.openTrash,
+            child: SettingsValueRow(
+              title: AppStrings.trashOpenTitle,
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (context) =>
+                      TrashScreen(controller: widget.controller),
+                ),
+              ),
+            ),
+          ),
           HighlightRow(
             key: SettingsKeys.trash,
             child: SettingsSwitchRow(
-              title: AppStrings.trashTitle,
+              title: AppStrings.trashUseTitle,
               description: AppStrings.trashSubtitle,
               value: _trash ?? true,
               onChanged: _toggleTrash,
@@ -150,10 +166,13 @@ final class _SettingsTrashHistoryScreenState
               title: AppStrings.trashAutoEmptyTitle,
               subtitle: AppStrings.trashAutoEmptySubtitle,
               value: AppStrings.trashAutoEmptyValue(_trashAutoEmptyDays),
-              enabled: _trash ?? true,
+              disabledNote: _trash ?? true
+                  ? null
+                  : AppStrings.settingTurnOnFirst(AppStrings.trashUseTitle),
               onTap: _chooseTrashAutoEmpty,
             ),
           ),
+          SettingsSection(AppStrings.noteHistoryTitle),
           HighlightRow(
             key: SettingsKeys.historyVersions,
             child: SettingsValueRow(
@@ -169,23 +188,10 @@ final class _SettingsTrashHistoryScreenState
               title: AppStrings.historyIntervalTitle,
               subtitle: AppStrings.historyIntervalSubtitle,
               value: AppStrings.historyIntervalValue(_historyInterval),
-              enabled: _historyVersions > 0,
+              disabledNote: _historyVersions > 0
+                  ? null
+                  : AppStrings.historyIntervalOff,
               onTap: _chooseHistoryInterval,
-            ),
-          ),
-          // The trash itself opens from here too: the setting and what
-          // it governs sit on the same screen.
-          HighlightRow(
-            key: const Key('open-trash-setting'),
-            child: SettingsValueRow(
-              title: AppStrings.trashTitle,
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute<void>(
-                  builder: (context) =>
-                      TrashScreen(controller: widget.controller),
-                ),
-              ),
             ),
           ),
         ],

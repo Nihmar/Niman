@@ -10,18 +10,15 @@ import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/settings_slider_row.dart';
 import 'package:niman/src/ui/strings.dart';
 
-/// The Editor area's text rows: how large the note text is, the face the
-/// source editor is set in (#259), and the spaces added per indent level.
+/// The Editor area's text rows: how large the note text is, and the face the
+/// source editor is set in (#259).
 final class SettingsEditorText extends StatelessWidget {
-  /// Creates the rows for the current [noteTextScale], [sourceFont] and
-  /// [indentWidth].
+  /// Creates the rows for the current [noteTextScale] and [sourceFont].
   const new({
     required this.noteTextScale,
     required this.sourceFont,
-    required this.indentWidth,
     required this.onNoteTextScale,
     required this.onSourceFont,
-    required this.onIndentWidth,
     super.key,
   });
 
@@ -31,17 +28,11 @@ final class SettingsEditorText extends StatelessWidget {
   /// The face the source editor is set in.
   final SourceFont sourceFont;
 
-  /// The spaces added per indent level.
-  final int indentWidth;
-
   /// Persists the text size chosen, or slid to.
   final ValueChanged<double> onNoteTextScale;
 
   /// Persists the source face chosen.
   final ValueChanged<SourceFont> onSourceFont;
-
-  /// Persists the indent width chosen.
-  final ValueChanged<int> onIndentWidth;
 
   /// Steps of 5% between [minTextScale] and [maxTextScale]: fine enough
   /// to land on a size that fits, coarse enough to be hit on a phone.
@@ -91,15 +82,6 @@ final class SettingsEditorText extends StatelessWidget {
             onTap: () => unawaited(_chooseSourceFont(context)),
           ),
         ),
-        HighlightRow(
-          key: SettingsKeys.indentWidth,
-          child: SettingsValueRow(
-            title: AppStrings.indentWidthTitle,
-            subtitle: AppStrings.indentWidthSubtitle,
-            value: AppStrings.indentWidthValue(indentWidth),
-            onTap: () => unawaited(_chooseIndentWidth(context)),
-          ),
-        ),
       ],
     );
   }
@@ -137,21 +119,5 @@ final class SettingsEditorText extends StatelessWidget {
       ],
     );
     if (font != null) onSourceFont(font);
-  }
-
-  /// Asks for the spaces added per indent level.
-  Future<void> _chooseIndentWidth(BuildContext context) async {
-    final width = await showSettingsChoice<int>(
-      context,
-      dialogKey: const Key('indent-width-dialog'),
-      title: AppStrings.indentWidthTitle,
-      subtitle: AppStrings.indentWidthSubtitle,
-      current: indentWidth,
-      options: [
-        for (final spaces in const [2, 4, 6, 8])
-          SettingsOption(spaces, AppStrings.indentWidthValue(spaces)),
-      ],
-    );
-    if (width != null) onIndentWidth(width);
   }
 }

@@ -33,8 +33,8 @@ properties, which read the same values in the same pass.
 ## Phase 2: the manager (#1580)
 
 **Where.** As the trash: a window over the note on a desktop, a page on a phone.
-From the library's menu, More, the palette, and Settings → Maintenance. No place
-in Navigation: it is a tool, not somewhere to stay. No switch in Features:
+From the library's menu, More, the palette, and Settings → Folders and paths. No
+place in Navigation: it is a tool, not somewhere to stay. No switch in Features:
 attachments are core.
 
 **What it lists.** Every file that is not a note, but not Niman's own

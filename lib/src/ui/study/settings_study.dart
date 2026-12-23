@@ -135,11 +135,16 @@ final class _SettingsStudyScreenState extends State<SettingsStudyScreen> {
             onChanged: (value) => unawaited(_toggleSuspendLeeches(value)),
           ),
         ),
+        // On its own: it takes something away, the rows above set
+        // something.
+        SettingsSection(AppStrings.settingsStudyStartOver),
         HighlightRow(
           key: SettingsKeys.resetAllReviews,
-          child: SettingsValueRow(
-            title: AppStrings.settingsResetAllReviews,
-            onTap: _resetAll,
+          child: SettingsRowFrame(
+            title: '${AppStrings.settingsResetAllReviews}…',
+            description: AppStrings.resetAllReviewsBody,
+            destructive: true,
+            onTap: () => unawaited(_resetAll()),
           ),
         ),
       ],

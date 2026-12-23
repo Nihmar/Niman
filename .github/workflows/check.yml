@@ -17,6 +17,12 @@ on:
   push:
     branches:
       - main
+    # A release's commit is these two files and nothing else: its code was
+    # checked before, and the Macs asked for here are the ones the release
+    # itself waits for. A push that touches any other file runs as usual.
+    paths-ignore:
+      - CHANGELOG.md
+      - pubspec.yaml
 
 # A push to a pull request cancels the run of the commit it replaces, which
 # held a Mac for an answer nobody waits for. Every commit of main keeps its

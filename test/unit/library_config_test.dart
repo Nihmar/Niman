@@ -550,6 +550,7 @@ void main() {
         cascadeChecklist: false,
         frontmatterPanel: false,
         frontmatterPanelInSource: false,
+        spellCheck: false,
       );
       await store.write(config);
       expect(await store.read(), config);
@@ -587,6 +588,7 @@ void main() {
         'searchBooks',
         'frontmatterPanel',
         'frontmatterPanelInSource',
+        'spellCheck',
       ]) {
         expect(content, contains('"$key"'), reason: key);
       }

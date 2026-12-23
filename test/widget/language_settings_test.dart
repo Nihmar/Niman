@@ -49,14 +49,14 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  /// Opens the Appearance area (issue #104: the language row lives in
+  /// Opens the General area (issue #104: the language row lives in
   /// the pushed area screen), then the language row's dialog, and picks
   /// [language].
   ///
   /// The row shows the current language and the choice happens in a
   /// dialog, so a bare `find.text` would match the row's own value.
   Future<void> chooseLanguage(WidgetTester tester, AppLanguage language) async {
-    await tester.tap(find.byKey(const Key('settings-area-appearance')));
+    await tester.tap(find.byKey(const Key('settings-area-general')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('language-choice')));
     await tester.pumpAndSettle();
@@ -68,27 +68,27 @@ void main() {
     tester,
   ) async {
     await pump(tester);
-    expect(find.text('Appearance'), findsOneWidget);
+    expect(find.text('General'), findsOneWidget);
 
     await chooseLanguage(tester, AppLanguage.italian);
 
     // The area screen's app bar and rows follow the app root's rebuild.
-    expect(find.text('Aspetto'), findsOneWidget);
+    expect(find.text('Generale'), findsOneWidget);
     expect(find.text('Lingua'), findsOneWidget);
-    expect(find.text('Appearance'), findsNothing);
+    expect(find.text('General'), findsNothing);
     expect(await controller.language, AppLanguage.italian);
     expect(AppLanguages.resolved, AppLanguage.italian);
   });
 
   testWidgets('a newly added language picks its own text', (tester) async {
     await pump(tester);
-    expect(find.text('Appearance'), findsOneWidget);
+    expect(find.text('General'), findsOneWidget);
 
     await chooseLanguage(tester, AppLanguage.french);
 
-    expect(find.text('Apparence'), findsOneWidget);
+    expect(find.text('Général'), findsOneWidget);
     expect(find.text('Langue'), findsOneWidget);
-    expect(find.text('Appearance'), findsNothing);
+    expect(find.text('General'), findsNothing);
     expect(await controller.language, AppLanguage.french);
     expect(AppLanguages.resolved, AppLanguage.french);
   });
@@ -97,11 +97,11 @@ void main() {
     await controller.setLanguage(AppLanguage.italian);
     AppLanguages.choice = AppLanguage.italian;
     await pump(tester);
-    expect(find.text('Aspetto'), findsOneWidget);
+    expect(find.text('Generale'), findsOneWidget);
 
     await chooseLanguage(tester, AppLanguage.english);
 
-    expect(find.text('Appearance'), findsOneWidget);
+    expect(find.text('General'), findsOneWidget);
     expect(await controller.language, AppLanguage.english);
   });
 
@@ -110,12 +110,12 @@ void main() {
     AppLanguages.choice = AppLanguage.english;
     AppLanguages.system = AppLanguage.italian;
     await pump(tester);
-    expect(find.text('Appearance'), findsOneWidget);
+    expect(find.text('General'), findsOneWidget);
 
     await chooseLanguage(tester, AppLanguage.system);
 
     // The OS is Italian, so "System" means Italian.
-    expect(find.text('Aspetto'), findsOneWidget);
+    expect(find.text('Generale'), findsOneWidget);
     expect(find.text('Lingua'), findsOneWidget);
     expect(await controller.language, AppLanguage.system);
     expect(AppLanguages.resolved, AppLanguage.italian);

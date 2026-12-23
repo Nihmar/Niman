@@ -65,8 +65,11 @@ final class FinnishStrings extends Strings {
   @override
   String get trashTitle => 'Korisi';
   @override
-  String get trashSubtitle =>
-      'Poistetut siirtyvät kansioon .trash/ (pois päältä = pysyvä poisto)';
+  String get trashOpenTitle => 'Avaa roskakori';
+  @override
+  String get trashUseTitle => 'Käytä roskakoria';
+  @override
+  String get trashSubtitle => 'Kun tämä on pois, poistaminen on lopullista';
   @override
   String get trashAutoEmptyTitle => 'Tyhjennä kori automaattisesti';
   @override
@@ -102,27 +105,93 @@ final class FinnishStrings extends Strings {
   String get keyboardOnOpenTitle => 'Näppäimistö avattaessa';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Näytä näppäimistö, kun muistiinpano avataan (pois päältä = '
-      'ensi kosketuksesta)';
+      'Näyttää näppäimistön heti, kun muistiinpano avataan. Kun tämä on pois, '
+      'vasta ensimmäisellä kosketuksella.';
   @override
   String get editorKindSource => 'Markdown-lähdekoodi';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdown-lähde, kirjoitettuna';
+  String get editorKindSourceSubtitle => 'Teksti merkkeineen, kuten # ja **';
   @override
   String get editorKindWysiwygSubtitle => 'Muotoiltu teksti, muokataan suoraan';
   @override
+  String get editorKindLastOn => 'Ainakin yhden editorin on oltava päällä';
+  @override
   String get settingsFolderToCreate => 'luotava';
+  @override
+  String get settingsFolderOnUse =>
+      'Puuttuva kansio luodaan, kun sitä tarvitaan ensimmäisen kerran.';
+  @override
+  String get settingsFolderIsFile => 'Samanniminen tiedosto on olemassa';
+  @override
+  String get settingsFolderUnreadable => 'Ei voi lukea';
   @override
   String get settingsSearchHint => 'Hae asetuksista';
   @override
   String settingsSearchResults(int count) =>
       count == 1 ? '1 asetus löydetty' : '$count asetusta löydetty';
   @override
+  String get settingsSearchNothing =>
+      'Tämän nimistä asetusta ei ole. Kokeile lyhyempää sanaa tai avaa:';
+  @override
+  String get settingsSearchFeaturesHint => 'Kaikki, minkä voi ottaa käyttöön';
+  @override
+  String get settingsWordsThemes => 'tumma, vaalea, tumma teema, yötila, värit';
+  @override
+  String get settingsWordsTextSize =>
+      'iso teksti, pieni teksti, zoomaus, suurenna, isommat kirjaimet';
+  @override
+  String get settingsWordsSpelling =>
+      'oikeinkirjoitus, kirjoitusvirheet, virheet, punainen alleviivaus';
+  @override
+  String get settingsWordsSync =>
+      'varmuuskopio, pilvi, salasana, tili, muut laitteet';
+  @override
+  String get settingsWordsShortcuts =>
+      'näppäimet, näppäinyhdistelmät, pikanäppäimet';
+  @override
+  String get settingsWordsFolders =>
+      'polku, sijainti, minne tiedostot tallennetaan';
+  @override
+  String get settingsWordsClock => 'kellonaika, aika';
+  @override
+  String get settingsWordsTray => 'pienennä, tausta, kuvake, sulkemispainike';
+  @override
+  String get settingsWordsFeatures =>
+      'esiasetus, ota käyttöön, poista käytöstä, piilota, yksinkertaista';
+  @override
+  String get settingsWordsAbout =>
+      'tietoja, versio, apu, ohje, ilmoita ongelmasta';
+  @override
+  String get settingsWordsProperties => 'metatiedot, otsake, kentät';
+  @override
+  String get settingsWordsOcr => 'skannaa, valokuva, teksti kuvista';
+  @override
+  String get settingsWordsTranscription =>
+      'ääni, sanelu, puhe tekstiksi, nauhoitus';
+  @override
+  String get settingsWordsTrash =>
+      'palauta, poistetut muistiinpanot, vanhat versiot';
+  @override
+  String get settingsWordsReminders => 'ilmoitukset, hälytys, herätys';
+  @override
+  String get settingsWordsNavigation =>
+      'alapalkki, välilehdet, valikko, aloitussivu';
+  @override
+  String get settingsWordsStudy => 'muistikortit, välikertaus, pakat, kertaus';
+  @override
+  String get settingsWordsIndex =>
+      'korjaa, puuttuvat muistiinpanot, haku ei löydä';
+  @override
+  String get settingsWordsDictionaries =>
+      'merkitys, määritelmä, hae sana, sanasto';
+  @override
   String get settingsToggleOn => 'Päällä';
   @override
   String get settingsToggleOff => 'Pois';
+  @override
+  String settingTurnOnFirst(String setting) => 'Kytke ensin päälle ”$setting”';
   @override
   String get switchToWysiwygTooltip => 'Vaihda WYSIWYG-muokkainniin';
   @override
@@ -134,9 +203,13 @@ final class FinnishStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Ulkoasu';
+  String get settingsSectionAppearance => 'Ulkoasu ja lukeminen';
   @override
   String get settingsSectionEditor => 'Muokkain';
+  @override
+  String get settingsEditorLook => 'Muokkaimen ulkoasu';
+  @override
+  String get settingsEditorTidy => 'Markdownin siivous';
   @override
   String get settingsSectionReminders => 'Muistutukset';
   @override
@@ -150,15 +223,55 @@ final class FinnishStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'pätee vain tähän kirjastoon';
   @override
-  String get settingsGroupMaintenance => 'Ylläpito';
+  String get settingsGroupAppHint => 'pätee kaikkiin kirjastoihin';
+  @override
+  String get settingsAreaGeneral => 'Yleiset';
+  @override
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Kieli, ilmoitusalue, päivitykset' : 'Kieli, päivitykset';
+  @override
+  String get settingsAreaHelp => 'Ohje ja tiedot';
+  @override
+  String get settingsHelpHint =>
+      'Komennot, Markdown-lunttilappu, muutoshistoria, diagnostiikka';
+  @override
+  String get settingsAppearanceHint => 'Teksti, kirjat, sarjakuvat';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostiikka';
+  @override
+  String get settingsAreaJournal => 'Päiväkirja ja kalenteri';
+  @override
+  String get settingsJournalHint => 'Merkinnät, tapahtumat, muistutukset';
+  @override
+  String get settingsAreaIndex => 'Hakemisto ja haku';
+  @override
+  String get settingsIndexHint => 'PDF-tiedostot ja kirjat, hakemiston korjaus';
+  @override
+  String get settingsSectionSearchMisses => 'Jos haku ei löydä muistiinpanoa';
+  @override
+  String get reindexSubtitle =>
+      'Lukee muistiinpanot levyltä uudelleen. Kokeile ensin tätä.';
+  @override
+  String get rebuildIndexSubtitle =>
+      'Aloittaa tyhjästä. Muistiinpanoihin ei kosketa.';
+  @override
+  String get settingsAreaTransfer => 'Tuonti, muunto, vienti';
+  @override
+  String get settingsSectionImport => 'Tuonti';
+  @override
+  String get settingsSectionConvert => 'Muunto';
+  @override
+  String get settingsSectionCalendars => 'Kalenterit';
+  @override
+  String get settingsScopeDevice => 'vain tällä laitteella';
+  @override
+  String get settingsScopeLibrary => 'tälle kirjastolle, kaikilla laitteilla';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Kansiot ja polut';
   @override
   String get settingsAreaTrashHistory => 'Roskakori ja kronologia';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostikka ja tiedot';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Vaatii yhdistetyn fyysisen näppäimiston';
@@ -176,6 +289,8 @@ final class FinnishStrings extends Strings {
       'Niman $version on saatavilla';
   @override
   String get updateUpToDate => 'Niman on ajan tasalla';
+  @override
+  String get updateNoneFound => 'Uutta versiota ei ole vielä löytynyt';
   @override
   String get updateCheckFailed => 'Päivitysten tarkistus epäonnistui';
   @override
@@ -1073,6 +1188,8 @@ final class FinnishStrings extends Strings {
   String get epubStatusClockTitle => 'Kello koko näytössä';
   @override
   String get epubStatusBatteryTitle => 'Akku koko näytössä';
+  @override
+  String get epubStatusSubtitle => 'Kun luet kirjaa koko näytössä';
 
   // Books: read aloud (#1276).
   @override
@@ -2203,8 +2320,8 @@ final class FinnishStrings extends Strings {
   String get reminderShowTokensTitle => 'Tunnisteet muistutusilmoituksissa';
   @override
   String get reminderShowTokensSubtitle =>
-      'Jätä +projekti, @konteksti ja #tunniste ilmoituksen tekstiin. '
-      'Poiskytkettynä näytetään vain kirjoittamasi tehtävä.';
+      'Säilyttää +projektin, @kontekstin ja #tunnisteen ilmoituksessa. Kun '
+      'tämä on pois, vain tehtävän tekstin.';
   @override
   String get todoReminderFixAction => 'Avaa asetukset';
   @override
@@ -3080,7 +3197,8 @@ final class FinnishStrings extends Strings {
   @override
   String get pdfPaperTitle => 'PDF:n paperi';
   @override
-  String get pdfPaperSubtitle => 'Arkki, jolle viety PDF tulostetaan';
+  String get pdfPaperSubtitle =>
+      'Arkki, jolle viety PDF tulostetaan, kaikille kirjastoille';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override
@@ -3673,8 +3791,7 @@ final class FinnishStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Säilytettävät versiot';
   @override
-  String get historyVersionsSubtitle =>
-      'Muistiinpanoa kohden, kansiossa .history/';
+  String get historyVersionsSubtitle => 'Jokaisesta muistiinpanosta';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Ei yhtään' : '$count';
   @override
@@ -3682,6 +3799,8 @@ final class FinnishStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Kirjoittaessa; muokkauksen aloittaminen säilyttää aina yhden version';
+  @override
+  String get historyIntervalOff => 'Versioita ei säilytetä';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override
@@ -3805,8 +3924,6 @@ final class FinnishStrings extends Strings {
   String get transcriptionReplace => 'Korvaa';
   @override
   String get settingsSectionSync => 'Synkronointi';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Ei määritetty tälle kirjastolle';
   @override
@@ -4878,7 +4995,7 @@ final class FinnishStrings extends Strings {
   String get ocrLanguageTitle => 'Oletuskieli';
 
   @override
-  String get ocrAlsoTitle => 'Myös';
+  String get ocrAlsoTitle => 'Toinen kieli';
 
   @override
   String get ocrAlsoSubtitle => 'Sivuille, joilla on kahta kieltä sekaisin';
@@ -5367,9 +5484,8 @@ final class FinnishStrings extends Strings {
   String get featureNameWidgets => 'Aloitusnäytön widgetit';
   @override
   String get featuresDescription =>
-      'Mitä tämä kirjasto käyttää. Pois päältä oleva piilotetaan kaikkialta '
-      'ja sen taustatyö pysähtyy; tiedostoihisi ei muuteta eikä poisteta '
-      'mitään.';
+      'Mitä tämä kirjasto käyttää. Pois kytkeminen ei poista mitään '
+      'tiedostoistasi.';
   @override
   String get featuresPresetLabel => 'Esiasetus';
   @override
@@ -5403,9 +5519,58 @@ final class FinnishStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Vaatii: $feature';
   @override
-  String get featureOffSearch =>
-      'Pois: ei hakunäkymää eikä hakukomentoja; hakemistoa ylläpidetään '
-      'edelleen';
+  String get featureAboutSearch => 'Etsii sanoja kaikista muistiinpanoista';
+  @override
+  String get featureAboutQuickNote =>
+      'Yksi muistiinpano aina käden ulottuvilla';
+  @override
+  String get featureAboutTemplates =>
+      'Uudet muistiinpanot valmiiksi täytettyinä';
+  @override
+  String get featureAboutCapture =>
+      'Tallentaa verkkosivuja ja lainauksia muistiinpanoiksi';
+  @override
+  String get featureAboutTodo =>
+      'Tehtävät asiat tiedostossa todo.txt, muistutuksineen';
+  @override
+  String get featureAboutJournal => 'Yksi muistiinpano päivässä';
+  @override
+  String get featureAboutCalendar =>
+      'Tapahtumat tiedostossa calendar.txt, muistutuksineen';
+  @override
+  String get featureAboutLists =>
+      'Muistiinpanoja, joiden kohdat voi merkitä tehdyiksi';
+  @override
+  String get featureAboutShopping => 'Mitä ostaa ja kuinka paljon';
+  @override
+  String get featureAboutAudio => 'Äänitallenteet muistiinpanon sisällä';
+  @override
+  String get featureAboutTranscription => 'Muuttaa äänitallenteet tekstiksi';
+  @override
+  String get featureAboutSlides => 'Muistiinpanot esityksenä';
+  @override
+  String get featureAboutFlashcards =>
+      'Kysymys- ja vastauskortteja ulkoa opetteluun';
+  @override
+  String get featureAboutKanban =>
+      'Kortteja, jotka siirtyvät sarakkeesta toiseen työn edetessä';
+  @override
+  String get featureAboutReaders =>
+      'Avaa PDF:t, kirjat ja sarjakuvat Nimanissa';
+  @override
+  String get featureAboutAnnotations => 'Korostuksia ja kommentteja lukemaasi';
+  @override
+  String get featureAboutCatalogs =>
+      'Etsii ja lataa kirjoja verkkoluetteloista';
+  @override
+  String get featureAboutOcr => 'Lukee kuvien ja skannausten tekstin';
+  @override
+  String get featureAboutHome => 'Aloitussivu, jonka ruudut valitset itse';
+  @override
+  String get featureAboutWidgets =>
+      'Tehtäväsi ja muistiinpanosi puhelimen aloitusnäytöllä';
+  @override
+  String get featureOffSearch => 'Pois: ei hakunäkymää eikä hakukomentoja';
   @override
   String get featureOffQuickNote => 'Pois: jaettu teksti menee kohtaan Tuo';
   @override
@@ -5426,9 +5591,7 @@ final class FinnishStrings extends Strings {
       'Pois: calendar.txt pysyy tavallisena tiedostona; ei '
       'tapahtumamuistutuksia';
   @override
-  String get featureOffKind =>
-      'Pois: nämä muistiinpanot avautuvat tavallisena Markdownina; type: '
-      'säilyy';
+  String get featureOffKind => 'Pois: ne avautuvat tavallisina muistiinpanoina';
   @override
   String get featureOffTranscription =>
       'Pois: ei litterointitoimintoa; äänimuistiinpanoja voi edelleen '
@@ -5861,7 +6024,7 @@ final class FinnishStrings extends Strings {
   @override
   String get flashcardsBuried => 'Siirretty';
   @override
-  String get flashcardsLeech => 'Ongelmakortti';
+  String get flashcardsLeech => 'Vaikea';
   @override
   String get flashcardsSentence => 'Lause';
   @override
@@ -5965,11 +6128,12 @@ final class FinnishStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Pakkaa kohden. 0 ei näytä uusia kortteja.';
   @override
-  String get settingsSuspendLeeches => 'Keskeytä ongelmakortit';
+  String get settingsSuspendLeeches => 'Keskeytä vaikeat kortit';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Kortti, joka on unohdettu $lapses kertaa, merkitään ongelmakortiksi; '
-      'tämä valinta myös keskeyttää sen.';
+      'Korttia, jonka olet unohtanut $lapses kertaa, ei enää näytetä.';
+  @override
+  String get settingsStudyStartOver => 'Aloita alusta';
   @override
   String get settingsResetAllReviews => 'Nollaa kaikki kertaukset';
   @override
@@ -6846,8 +7010,7 @@ final class FinnishStrings extends Strings {
   @override
   String get shelfYourLibrary => 'kirjastosi';
   @override
-  String get featureOffCatalogs =>
-      'Ei luetteloita: vain kirjaston omat kirjat.';
+  String get featureOffCatalogs => 'Pois: vain kirjaston omat kirjat';
   @override
   String get shelfAddCatalog => 'Lisää luettelo';
   @override

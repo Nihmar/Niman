@@ -22,6 +22,7 @@ import 'package:niman/src/core/shortcuts.dart';
 import 'package:niman/src/core/single_instance.dart';
 import 'package:niman/src/core/word_segmenter/platform_word_segmenter.dart';
 import 'package:niman/src/markdown/edit/word_breaker.dart';
+import 'package:niman/src/ui/keyboard_presence.dart';
 import 'package:niman/src/widget/widget_toggle.dart';
 import 'package:path/path.dart' as p;
 
@@ -33,6 +34,8 @@ Future<void> main(List<String> args) async {
   // every dialog unless told not to look for one.
   if (Platform.isMacOS) await FilePicker.skipEntitlementsChecks();
   CrashReporter.install();
+  // Before anything asks: a key pressed until then counts too.
+  KeyboardPresence.shared.listen();
   // Before anything keeps a cache: the system's call for memory and the
   // app going to the background empty the ones that can be rebuilt (#1195).
   MemoryReclaimObserver.install();

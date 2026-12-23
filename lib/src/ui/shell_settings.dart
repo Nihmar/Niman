@@ -28,7 +28,8 @@ final class ShellSettings extends ChangeNotifier {
   /// The open library.
   final LibrarySession controller;
 
-  /// The editor's spelling, which follows the library's dictionaries.
+  /// The editor's spelling, which follows the library's switch and
+  /// dictionaries.
   final EditorSpellCheck spellCheck;
 
   /// The editor settings toggles, held here so every note view gets the
@@ -61,9 +62,11 @@ final class ShellSettings extends ChangeNotifier {
   /// place; null without a library.
   Future<NavigationLayout?> refresh() async {
     final settings = await ShellEditorSettings.read(controller);
-    // The spell checker follows the library's dictionaries (T-PP-09,
-    // revised); it notifies the open editor itself, so it stays out of
-    // the settings value.
+    // The spell checker follows the library's switch and dictionaries
+    // (T-PP-09, revised); it notifies the open editor itself, so it stays
+    // out of the settings value.
+    final spellCheckEnabled =
+        await controller.librarySettings.spellCheckEnabled;
     final spellDictionaries =
         await controller.librarySettings.spellDictionaries;
     final ops = controller.ops;
@@ -71,7 +74,9 @@ final class ShellSettings extends ChangeNotifier {
     final journal = ops == null ? null : await ops.journal;
     final navigation = ops == null ? null : await ops.navigation;
     if (_disposed) return null;
-    spellCheck.setDictionaries(spellDictionaries);
+    spellCheck
+      ..setEnabled(enabled: spellCheckEnabled)
+      ..setDictionaries(spellDictionaries);
     var changed = false;
     if (journal != null && journal != _journal) {
       _journal = journal;

@@ -7,7 +7,6 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/dictionaries/dictionary_notes.dart';
 import 'package:niman/src/ui/dictionaries/dictionary_pack_list.dart';
 import 'package:niman/src/ui/settings_area.dart';
-import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The Dictionaries area of the settings (#1382): the dictionaries Look up
@@ -56,16 +55,12 @@ final class _SettingsDictionariesScreenState
         builder: (context, _) => ListView(
           padding: const EdgeInsets.only(bottom: 16),
           children: [
-            // What the search lands on for the area itself.
-            HighlightRow(
-              key: SettingsKeys.dictionaries,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                child: Text(
-                  AppStrings.dictionariesIntro,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+              child: Text(
+                AppStrings.dictionariesIntro,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
                 ),
               ),
             ),

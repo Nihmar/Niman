@@ -394,7 +394,7 @@ final class ShellTabBodies {
         // A palette pick opens the tab where it points, once (#229).
         key: ValueKey(_settingsTarget),
         controller: controller,
-        // The phone's Maintenance rows switch the library themselves:
+        // The phone's settings switch and close the library themselves:
         // they save the open notes first (#351).
         unsaved: unsaved,
         spellCheck: spellCheck,

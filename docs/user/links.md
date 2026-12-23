@@ -462,7 +462,7 @@ A link that more than one note answers asks which one: on a desktop in a
 menu where it was clicked, on a phone in a sheet.
 
 Where the new note lands is the library setting `newItemLocation`
-(Settings → Editor → **New notes and folders go to**), the one rule every
+(Settings → Folders and paths → **New notes and folders go to**), the one rule every
 new note and folder follows (see
 [organization](organization.md#where-new-notes-and-folders-go)); the note
 open is the one the link was clicked in:

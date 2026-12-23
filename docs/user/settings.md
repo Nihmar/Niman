@@ -10,22 +10,32 @@ library.
 
 ## The Settings screen
 
-Settings is split into areas, grouped by what they change: **App**
-(appearance, themes, editor, keyboard shortcuts, commands, text
-recognition, dictionaries, export, updates, diagnostics),
-the open **Library** (features, folders, journal, study, catalogs, navigation, search, trash and history, sync,
-transcription, reminders), and **Maintenance** (re-index, rebuild the index, import a Notion
-export or a folder, import or export the calendar's events as `.ics` (see [journal](journal.md#import-and-export-ics)), convert a book or a saved web page picked there (**Convert a book…**, **Convert a web page…**), switch
-or close the library; in the settings window only the two library rows,
-switch and close, are left out, since the rail's library menu switches
-and closes).
-Rebuilding deletes the library's index file and reads every note into a
-fresh one — the repair for an index a full disk or an interrupted update
-left unreadable, which a re-index over the same file could not fix. The
-library itself is untouched: it stays on the list, with what was open in
-it, its settings and its sync.
-The search at the top looks through the settings themselves, not only
-the area names, and takes you to the row it found.
+Settings is split into areas, in two groups that say what they apply to.
+
+**App** applies to every library: general, themes, keyboard shortcuts, text
+recognition, transcription, dictionaries, help and info.
+
+**Library**, under the open library's name, applies only to it: sync, features,
+look and reading, editor, folders and paths, navigation, journal and calendar,
+study, catalogs, trash and history, index and search, and import, convert,
+export. Its pages carry the library's name under their title. Where a page has
+settings that stay on this device beside others that travel with the library,
+the heading of each section says which: *only on this device*, or *for this
+library, on every device*.
+
+After the areas come **Switch library** and **Close library**; in the settings
+window they are left out, since the rail's library menu switches and closes.
+
+The search at the top looks through the areas and the settings in them, and
+takes you to the page or the row it found. A result says under its name where
+it is and what it is set to. Capitals and accents do not count, and a word is
+found from its start; inside a longer word only from four letters on (*log*
+does not find *chronology*). The areas whose name has the word come first,
+then the settings that have it in their name, then what other words lead to:
+*dark* finds Themes, *spell check* the spelling, *webdav* or *backup* Sync,
+*monday* the start of the week, in the words of the app's language. A result
+found that way shows the word that found it. When nothing is found, two ways
+on are offered: **Features** and **Help and info**.
 
 - **Wide windows** (desktop and tablets; a phone is not one, in landscape
   or not): Settings
@@ -40,30 +50,110 @@ the area names, and takes you to the row it found.
   stay, one click from the next. The window is at most 960 × 680 and
   shrinks with a small window.
 - **Phones**, upright or turned: the list of areas, each opening a screen
-  of its own.
+  of its own. **Keyboard shortcuts** opens once a physical keyboard has
+  been seen; until then its row is greyed and says so under its name.
 
 Every setting reads the same on both: its name, a line saying what it
-does, and the control under that. A switch flips in place; anything with
-more than two choices shows its current value in a field that opens the
-choices: a drop-down under the field on a desktop, a dialog on a phone
-(#712). A size or a width is a slider: in the row itself on a desktop,
-the value at its end and kept when you let go; in a dialog on a phone.
+does, and the control beside them, in a column that stays readable in a wide
+window. A switch flips in place, from a tap anywhere on its row; anything with
+more than two choices shows its current value at the end of the name's line,
+or under the text where both do not fit, and opens the choices: a drop-down
+under the value on a desktop, a dialog on a phone (#712). A size or a width is
+a slider: in the row itself on a desktop, the value at its end and kept when
+you let go; in a dialog on a phone.
+A row that cannot be used at the moment stays in its place, greyed, and says
+why where its description was: *Turn on “Readable line length” first*.
 
 ### Features
 
-**Settings → Library → Features**, the group's first row, switches the
+**Settings → Features** switches the
 macro features of the open library on and off: search, quick note,
 templates, web capture, todo, journal, calendar, the note kinds, the PDF,
 EPUB and comic readers, annotations, text recognition, Home and the Android
 widgets. Four presets (Everything, Writing, Notes only, Tasks & journal)
 set the switches in one tap. An area of a feature that is off is not listed
-here, nor found by the search at the top (Reminders goes only when Todo
-and Calendar are both off). Nothing in the library's files is changed by a
+here, nor found by the search at the top (Journal and calendar goes only
+when Todo is off as well as the two it is named after), and neither is a row of it inside an area that
+stays, such as the templates folder. Nothing in the library's files is changed by a
 switch. The whole story is in [features.md](features.md).
+
+### Look and reading
+
+**Settings → Look and reading** has four sections: **Interface** (the size of
+the interface's text and, on a desktop, *Checkboxes always visible*),
+**Calendars** (the first day of the week, the one section that travels with the
+library), **Books** (*Book appearance*, and the time and the battery in full
+screen) and **Comics** (*Comic appearance*). See
+[organization](organization.md) for the readers.
+
+### Journal and calendar
+
+**Settings → Journal and calendar** is three sections, each there while what it
+serves is on: **Journal** (the entries' folder, their name, their template and
+when a new day begins), **Calendar** (which tab an entry opens in, how the times
+of the events read, and the import and the export of the events as `.ics`), and
+**Reminders** (the tags in a notification), which Todo and Calendar share. See
+[journal](journal.md) and [tasks](tasks.md#reminders).
+
+### Index and search
+
+**Settings → Index and search** holds *Search inside PDFs and books*
+([search](search.md#pdfs-and-books)), there while the search is on, and, under
+*If the search misses a note*, the two ways of reading the notes again:
+
+- **Re-index now** reads the notes from the disk into the index there is. It is
+  the one to try first.
+- **Rebuild the index** deletes the library's index file and reads every note
+  into a fresh one: the repair for an index a full disk or an interrupted
+  update left unreadable, which a re-index over the same file could not fix.
+  The library itself is untouched: it stays on the list, with what was open in
+  it, its settings and its sync.
+
+### Import, convert, export
+
+**Settings → Import, convert, export** has three sections. **Import** brings
+notes in: *Import Notion export* and *Import a folder* (see
+[organization](organization.md#importing-a-folder)). **Convert** starts a
+conversion:
+
+- **Convert…** converts the note on screen: it asks the format and where the
+  file goes, as the note's ⋮ menu does. The row names the note; with none on
+  screen it stays in its place, greyed, and says to open a note first.
+- **Convert library…** converts the whole library, as the palette's
+  *Convert library…* does: one file a note, one book or one zip.
+- **Convert a book…** and **Convert a web page…** ask for a file outside the
+  library. One in it is converted from its row menu in the tree
+  (**Convert…**), as a folder is.
+
+Searching *export* — or *markdown*, *epub*, *pdf*, *html*, or what the entry
+was called in your language — still finds these rows: the conversion took the
+place of the exports.
+
+**Export** holds what a PDF is made on, the same for every library:
+
+- **PDF paper**: the sheet a PDF export is printed on: A0, A1, A2, A3,
+  **A4** (the default), A5, Letter, Legal or Tabloid. A note prints on it
+  standing up; a kanban board on its side when its columns fit one row
+  of it. A slides note keeps its own 16:9 sheets. The HTML export's page
+  asks a printer for the same paper.
+
+### Editor
+
+**Settings → Editor** is in five sections, and says beside each
+heading where its settings are kept. **Editor look** stays on this device:
+the toolbar, the two editors, the text size, the source editor's font, the
+readable line length and the column width, the line numbers, typewriter mode,
+converting HTML on paste and, on a phone or a tablet, the keyboard on opening
+a note. **Writing** (indent width, smart typography, nested checkboxes, the
+properties panel), **Links** (previews, the format, what a move does to them)
+and **Markdown tidying** (on close, and its rules) belong to the library and
+are the same on every device that opens it, with or without a sync.
+**Spelling** has one of each: the switch is this device's, the dictionaries
+are the library's.
 
 ### Catalogs
 
-**Settings → Library → Catalogs** lists the library's OPDS catalogs, with
+**Settings → Catalogs** lists the library's OPDS catalogs, with
 **Add catalog** under them; tapping one, or its ⋮ menu's **Edit**, changes
 it, and **Remove** takes it away. Above them, **Download folder** shows where
 the books go (the default name, in the language of the app, until the first
@@ -171,7 +261,7 @@ sync) in `.niman/settings.json`.
 
 | Key | Default | Meaning |
 |-----|---------|---------|
-| `trashEnabled` | true | Deletes move to `.trash/`; false = hard delete |
+| `trashEnabled` | true | Deletes move to `.trash/` (**Settings → Trash and history → Use the trash**, under the row that opens it); false = deleting is permanent |
 | `trashAutoEmptyDays` | 0 (= never) | Days an item waits in `.trash/` before the library opening deletes it for good (1–3650; anything else reads as never) |
 | `historyVersions` | 10 | Kept `.history/` versions per note (0–100, 0 = none) |
 | `historyIntervalMinutes` | 5 | Least minutes between two versions kept while editing (1–60) |
@@ -187,15 +277,16 @@ sync) in `.niman/settings.json`.
 | `linkType` | `wikilink` | What the link button inserts (`wikilink` or `markdown`) |
 | `exportFolder` | `system` | Where an export's save dialog opens (**Settings → Folders and paths → Export folder**, #1286): `system` (wherever the system opens it) or `library` (this library's folder); see [export](export.md#where-it-lands) for what each platform's dialog takes |
 | `linkUpdate` | `automatic` | What a rename or a move does to the links other notes hold to what moved (**Settings → Editor → Update links after rename or move**): `automatic` rewrites them, `ask` asks once per move how many notes would change and rewrites on a yes, `never` leaves them as written. History, reading positions, settings and the Home follow the move whichever it is (see [links](links.md)) |
-| `weekStart` | `system` | The day every calendar starts the week on (**Settings → Appearance → First day of the week**): `system` — the system's region's first day, not the app language's (on Linux `LC_ALL`, `LC_TIME`, `LANG`; on Windows the region settings' first day) — or `monday`, `saturday`, `sunday`, the same on every device of the library |
-| `newItemLocation` | `openNoteFolder` | Where new notes and folders go (**Settings → Editor → New notes and folders go to**): `libraryRoot`, or `openNoteFolder` — the folder of the note open at the time, the library root while none is open. One rule for a new note, a new folder, new slides, a voice note, the quick note's *create*, a note from a template, the note a dead link creates and a shared text file imported as a note; the Notes view's own *New* (the phone's **New** sheet, the rail's **New**: always the library root), the tree's *Create … here*, a link that names a path, the journal's folder, list notes (`listNoteFolder`) and web captures (`captureFolder`) do not ask it (see [organization](organization.md#where-new-notes-and-folders-go)). It replaced `missingNoteLocation` (`currentFolder` reads as `openNoteFolder`), which is read when `newItemLocation` is absent and no longer written |
+| `weekStart` | `system` | The day every calendar starts the week on (**Settings → Look and reading → First day of the week**): `system` — the system's region's first day, not the app language's (on Linux `LC_ALL`, `LC_TIME`, `LANG`; on Windows the region settings' first day) — or `monday`, `saturday`, `sunday`, the same on every device of the library |
+| `newItemLocation` | `openNoteFolder` | Where new notes and folders go (**Settings → Folders and paths → New notes and folders go to**): `libraryRoot`, or `openNoteFolder` — the folder of the note open at the time, the library root while none is open. One rule for a new note, a new folder, new slides, a voice note, the quick note's *create*, a note from a template, the note a dead link creates and a shared text file imported as a note; the Notes view's own *New* (the phone's **New** sheet, the rail's **New**: always the library root), the tree's *Create … here*, a link that names a path, the journal's folder, list notes (`listNoteFolder`) and web captures (`captureFolder`) do not ask it (see [organization](organization.md#where-new-notes-and-folders-go)). It replaced `missingNoteLocation` (`currentFolder` reads as `openNoteFolder`), which is read when `newItemLocation` is absent and no longer written |
 | `indentWidth` | 2 | Spaces per indent (2–8, clamped) |
-| `newCardsPerDay` | 20 | New flashcards each deck shows per day (**Settings → Study → New cards per day**; 0 = none, up to 1000, clamped). **Reset all reviews** there makes every card of every deck new again; no note changes |
-| `suspendLeeches` | off | Whether a card marked a leech (graded Again eight times after being remembered) is also suspended (**Settings → Study → Suspend leeches**) |
+| `newCardsPerDay` | 20 | New flashcards each deck shows per day (**Settings → Study → New cards per day**; 0 = none, up to 1000, clamped). **Reset all reviews…** there, under **Start over**, makes every card of every deck new again; no note changes |
+| `suspendLeeches` | off | Whether a card marked difficult (graded Again eight times after being remembered) is also suspended (**Settings → Study → Suspend difficult cards**) |
 | `tidyOnClose` | true | Tidy the Markdown of a note closed after an edit (**Settings → Editor → Tidy the Markdown on close**); notes over 4 MB are left as they are, and a `type: audio` note's clip document is never tidied |
 | `deleteCarriesNotes` | true | Which answer the delete question emphasises when the file's own notes (annotations, an OCR sidecar) could go with it (#717): the last one given, so the usual choice is one Enter away. The notes are never taken without the question |
 | `cascadeChecklist` | true | Ticking a checklist item ticks the tasks nested under it (**Settings → Editor → Tick nested checkboxes**); clearing a parent leaves its children as they are |
-| `searchBooks` | false | Whether the text of the library's PDFs and EPUBs is searched (**Settings → Search → Search inside PDFs and books**, #1510): read in the background into a file of its own on each device, deleted when this goes off; the switch syncs, the reading does not. See [search](search.md#pdfs-and-books) |
+| `smartTypography` | false | Whether typing sets quotes, dashes and ellipses typographically (**Settings → Editor → Smart typography**, #1469; see [editing](editing.md#smart-typography)) |
+| `searchBooks` | false | Whether the text of the library's PDFs and EPUBs is searched (**Settings → Index and search → Search inside PDFs and books**, #1510): read in the background into a file of its own on each device, deleted when this goes off; the switch syncs, the reading does not. See [search](search.md#pdfs-and-books) |
 | `linkPreview` | true | Whether hovering a link previews the note it points at (**Settings → Editor → Preview links**): a card at the pointer in the read view, with Ctrl (⌘) held in the editor, and a sheet from a long press on a touch screen (see [links](links.md#preview-a-link)) |
 | `frontmatterPanel` | true | Whether a note's frontmatter is drawn as the properties panel above it (**Settings → Editor → Properties panel**): closed until it is opened, scrolled off with the note's first lines. Off, a note is its own text everywhere (see [frontmatter](organization.md)) |
 | `frontmatterPanelInSource` | true | Whether the properties panel stands over the note in source mode too, where the block it draws is on screen as text (**Settings → Editor → Properties panel in source mode**). Greyed out while the panel itself is off |
@@ -207,18 +298,12 @@ sync) in `.niman/settings.json`.
 | `journalEntryName` | `YYYY/MM/YYYY-MM-DD` | An entry's name: `YYYY` `MM` `M` `DD` `D`, `/` for a folder, `'quoted'` text |
 | `journalTemplate` | none (= a heading with the date) | The template an entry is made from, library-relative |
 | `journalDayStart` | 0 | The hour a new day begins (0–6): at 4, until four in the morning is still yesterday |
-| `journalCalendarNewTab` | false | Whether an entry opened from the calendar gets a tab of its own instead of taking the open note's place (**Settings → Journal → Calendar → Open entries in a new tab**); a phone has no tabs, so it changes nothing there (see [journal](journal.md#which-tab-an-entry-opens-in)) |
-| `journalClockTimes` | false | Read an event's time as a clock (`09:00–12:00`, in the device's zone) rather than as `calendar.txt` writes it (`9-12`); the file is never touched by it (**Settings → Journal → Calendar → Event times**) |
+| `journalCalendarNewTab` | false | Whether an entry opened from the calendar gets a tab of its own instead of taking the open note's place (**Settings → Journal and calendar → Calendar → Open entries in a new tab**); a phone has no tabs, so it changes nothing there (see [journal](journal.md#which-tab-an-entry-opens-in)) |
+| `journalClockTimes` | false | Read an event's time as a clock (`09:00–12:00`, in the device's zone) rather than as `calendar.txt` writes it (`9-12`); the file is never touched by it (**Settings → Journal and calendar → Calendar → Event times**) |
 | `features` | none (= every feature on) | The switches that are off, by id: `{"todo": false}` (**Settings → Features**); an absent id reads as on, so a feature a later build adds is born on, and an id this build does not know is kept. Written only once a switch has been flipped (see [features](features.md)) |
 | `savedSearches` | [] (key absent) | The searches saved in Search (#1462), in the order they are listed: `[{"query": "#work in:Projects", "name": "Work"}]`, the `name` optional. The query is the text of the search box. An entry may be written as the bare query text; an entry this build cannot read (no query) is dropped, and the keys of an entry it does not know are kept. Written only once there is one (see [search](search.md#recent-and-saved-searches)) |
 | `featuresReviewed` | false | Whether the Features introduction has been through its screen: written when the screen is left, never when it opens, and synced with the library |
 | `navigation` | none (= every destination, in the shipped order) | The bar's and the rail's order, hidden destinations and start (**Settings → Navigation**): `{"order": [names], "hidden": [names], "start": name, "bar": [names]}`, where `order` is the sections one after the other, `hidden` the third of them, and `bar` (**In the bar**) is absent for the first four places in the order, with the names, as shipped, `home`, `files`, `todo`, `journal`, `shelf`, `study`, `search`, `quicknote` and `settings`, where `search` and `quicknote` start hidden and `start` (**Opens on**) is absent for Notes (`files`); a destination a later build adds goes in after its default neighbour, shown, and a name this build does not know is kept |
-
-The **Diagnostics and info** area also carries the first run again
-(#266): *What Niman can do* reopens the welcome deck read-only, and
-*Take the tour* runs the guided tour — resuming one left halfway,
-starting a finished one over. Both are device settings, like the deck's
-Markdown answer themselves.
 
 ## Library settings kept on this device
 
@@ -236,7 +321,7 @@ leave the file at its next write.
 | `recentSearches` | [] (key absent) | The last 20 searches meant on this device (#1462), newest first, as the text of the box: never in the library file (see [search](search.md#recent-and-saved-searches)) |
 | `todoCollapsedSections` | `{done}` | The todo list's sections folded on this device, by section id (#1003): Done starts folded, and an empty set leaves every section open |
 | `treeView` | `list` | How the Notes pane shows a folder: `list` (the tree) or `grid` |
-| `treeBoxes` | false | A check box at the end of every row of the Notes list, on a desktop (**Settings → Appearance → Checkboxes always visible**, #1549); kept on the device, and not offered on a phone or a tablet, which have the selection (see [organization](organization.md#the-tree)) |
+| `treeBoxes` | false | A check box at the end of every row of the Notes list, on a desktop (**Settings → Look and reading → Checkboxes always visible**, #1549); kept on the device, and not offered on a phone or a tablet, which have the selection (see [organization](organization.md#the-tree)) |
 | `pinnedCollapsed` | false | Tree's pinned section rolled up |
 | `lineNumbers` | true | Editor row-number column |
 | `readableLineLength` | true | Keep a note's text in a centred column |
@@ -244,7 +329,6 @@ leave the file at its next write.
 | `typewriter` | false | Keep the line being written in the middle of the editor |
 | `editorAutofocus` | false | Raise the keyboard on note open |
 | `editorToolbar` | "" (= shipped) | Arranged toolbar layout |
-| `smartTypography` | false | Whether typing sets quotes, dashes and ellipses typographically (**Settings → Editor → Smart typography**, #1469; see [editing](editing.md#smart-typography)) |
 | `convertHtmlOnPaste` | false | Whether a plain paste whose clipboard carries a web page's HTML goes in as Markdown (**Settings → Editor → Convert HTML on paste**, #1397); `Ctrl/⌘+Shift+V` then pastes the plain text (see [web capture](web-capture.md#convert-html-on-paste)) |
 | `findOptions` | "" (none on) | The note find bar's options that are on, comma separated: `case`, `regex`, `word`, `preserve` (#1394); flipped on the bar itself |
 | `uiTextScale` | 1.0 | Interface text size (0.8–1.8) |
@@ -252,12 +336,13 @@ leave the file at its next write.
 | `sourceFont` | `monospace` | The source pane's face (**Settings → Editor → Source editor font**): `monospace`, `sansSerif` or `serif`; the preview and `live` keep the note's own face |
 | `treeWidth` | 340 | Tree pane width, px (200–600) |
 | `dockWidth` | 280 | Side panel width, px (200–600); drag its left edge |
+| `spellCheck` | true | Underline misspelled words (**Settings → Editor → Check spelling**); the dictionaries it checks with travel with the library (`spellDictionaries`) |
 | `epubTheme` | none (= the app's) | The theme the EPUB books wear: a theme id, a shipped one or `custom:…` |
 | `epubBrightness` | none (= the app's) | The books' brightness: `system`, `day` or `night` |
 | `epubFont` | `literata` | The books' face: `literata`, `serif`, `sans` or `mono` |
 | `epubProgress` | `chapter` | What the books' progress line shows: `chapter`, `book` or `time` (the time left); also set by a tap on the line |
 | `epubTextScale` | 1.0 | The books' text size (0.8–2.5, wider than the note's); also set by a pinch over a book and, with a book on screen, by the zoom keys and commands |
-| `epubShowClock` | false | Full screen shows the time of day over the book, in a small line at the top, where the status bar was (**Settings → Appearance**, or the **Aa** sheet while reading, #1414) |
+| `epubShowClock` | false | Full screen shows the time of day over the book, in a small line at the top, where the status bar was (**Settings → Look and reading**, or the **Aa** sheet while reading, #1414) |
 | `epubShowBattery` | false | Full screen shows the battery level beside the clock, on its own switch; a device without a battery, or one that cannot read it, shows none |
 | `comicTheme` | none (= the app's) | The theme the comics wear (#1420): a theme id, a shipped one or `custom:…` |
 | `comicBrightness` | none (= the app's) | The comics' brightness: `system`, `day` or `night` |
@@ -274,7 +359,10 @@ leave the file at its next write.
 
 The five folder keys — `listNoteFolder`, `templateFolder`,
 `attachmentsFolder`, `annotationsFolder`, `captureFolder` — are paths
-under the library root, created the first time something is written there. Their picker lists the folders
+under the library root, created the first time something is written there: the
+page says so once, over the rows, and a folder that is not there yet is not
+marked. One that cannot be used is, with a warning on its row: a file has its
+name, or it cannot be read. Their picker lists the folders
 the library actually holds, so a default naming one it has never had
 (`assets`, until an image or a voice clip is copied in) starts out
 unselected: *New folder* then builds it at the library root, and only
@@ -285,31 +373,50 @@ takes the app down. Writes are atomic (temp file + rename).
 
 ## App settings (on device)
 
+The app's own settings are the same for every library of the device.
+
+### General
+
+**Settings → General** holds the app's language, *Close to the tray* on Linux
+and Windows (default on: the window's × hides Niman and leaves it running), and
+the [updates](#updates), under a line that says the version installed.
+
+### Help and info
+
+**Settings → Help and info** has two sections. **Help** holds:
+
+- **Commands**: a page of its own, the palette's reference, with each
+  command's keys and what it needs to show (see [shortcuts](shortcuts.md)).
+- **Markdown cheatsheet**: every construct Niman reads, written and shown (see
+  [editing](editing.md#markdown-support)); from here its examples are copied,
+  since no note is open to insert them in.
+- **What Niman can do**, which reopens the welcome deck (#266) read-only, and
+  **Take the tour**, the guided tour: resumed where it was left, or started
+  over once finished.
+- **Changelog**: the full list of shipped versions, newest first. Each entry's
+  bullets are Markdown, and their bold, code and links read as they would in a
+  note. The same changelog appears as a dialog on the first launch after an
+  update, listing only what is new since the version you last saw.
+- **Version**: the version installed.
+
+**Diagnostics** holds the debug log switch (default on) and **Export debug
+log**. A test (beta) build lists one more row, *Text input probe*: a tool of
+the developers, in English only, that shows what a keyboard sends.
+
+An exported debug log starts by naming what it came from: the version and
+build number, the channel (release or test), the build mode and the commit
+it was built from, the system and its cores, the device (Android: maker,
+model and Android version), and every screen's size, density and refresh
+rate. A log handed over for a bug or a slow screen is then comparable with
+the next one, and a frame time can be read against the screen's own
+budget — 16.7 ms at 60 Hz, 8.3 ms at 120.
+
+### Elsewhere
+
 Brightness (day / night / system) and the theme the app wears are on
-**Themes** (below); UI language, last opened library, debug log toggle
-(default on), the keyboard shortcuts and the formatting keys, the
-commands pinned in the palette, and — on Linux and Windows — *Close to the
-tray* (default on: the window's × hides Niman and leaves it running).
-
-### Export
-
-**Settings → Export** starts a conversion and holds what a PDF is made on,
-the same for every library:
-
-- **Convert…** — converts the note on screen: it asks the format and where the
-  file goes, as the note's ⋮ menu does. The row names the note; with none on
-  screen it stays in its place, greyed, and says to open a note first.
-- **Convert library…** — converts the whole library, as the palette's
-  *Convert library…* does: one file a note, one book or one zip.
-- A folder, a book or a web page is converted from its row menu in the tree
-  (**Convert…**). Searching *export* — or *markdown*, *epub*, *pdf*, *html*, or
-  what the entry was called in your language — still finds these rows: the
-  conversion took the place of the exports.
-- **PDF paper** — the sheet a PDF export is printed on: A0, A1, A2, A3,
-  **A4** (the default), A5, Letter, Legal or Tabloid. A note prints on it
-  standing up; a kanban board on its side when its columns fit one row
-  of it. A slides note keeps its own 16:9 sheets. The HTML export's page
-  asks a printer for the same paper.
+**Themes** (below); the last opened
+library, the keyboard shortcuts and the formatting keys and the commands
+pinned in the palette are the app's too.
 
 ### Themes
 
@@ -365,7 +472,7 @@ library does not carry them.
 
 ### Sync
 
-**Sync → WebDAV** holds the open library's sync destination: folder
+**Settings → Sync** holds the open library's sync destination: folder
 address, user, the password (in the device keychain), what the server
 can do, when to sync (automatically, how often to check the server,
 Wi-Fi only on phones), and Disconnect. It is per library *and* per device — not in
@@ -375,14 +482,15 @@ original's server. See [sync.md](sync.md).
 ### Updates
 
 On a computer — Linux, Windows, macOS — Niman does not look for new
-versions and does not offer them (#1270). The Updates screen holds one row,
+versions and does not offer them (#1270). The **Updates** section of
+**Settings → General** holds one row,
 **Release page**, which opens the latest release on GitHub in the browser:
 download the new version there and install it as you installed this one.
 A desktop install takes too many shapes (an AppImage run from anywhere, a
 tarball, a package, a setup, a disk image) for the app to replace the one
 that runs.
 
-On iOS the screen holds one row too, and it only says that the App Store
+On iOS it holds one line, and it only says that the App Store
 keeps Niman up to date: there is nothing to check or download.
 
 On Android, `Automatic updates` (default off) checks GitHub Releases
@@ -400,7 +508,7 @@ downloaded APK is cleared at the next launch.
 says whether a newer release is out, and when one is, the **Download** row
 under it turns on. Nothing is fetched until you press it. It works even
 with automatic updates off, and an update the automatic check already
-found is ready to download when you open the screen.
+found is ready to download when you open the page.
 
 While an update downloads, the banner (and the **Download** row) show how
 far it got; **Cancel** there stops it and leaves nothing behind, and a
@@ -408,22 +516,4 @@ second Download is not started over one already running. **Later** puts the
 banner away for this run.
 
 A test (beta) build has no updates of its own, on any platform: the
-screen says so, and the next one is installed by hand.
-
-The **Diagnostics and info** section holds two read-only facts about the
-installation: the app's own **Version**, and **Changelog**, which opens
-the full list of shipped versions, newest first. Each entry's bullets are
-Markdown — their bold, code and links read as they would in a note. The
-same changelog appears as a dialog on the first launch after an update,
-listing only what is new since the version you last saw. Beside them, the **Markdown
-cheatsheet**: every construct Niman reads, written and shown (see
-[editing](editing.md#markdown-support)); from here its examples are
-copied, since no note is open to insert them in.
-
-An exported debug log starts by naming what it came from: the version and
-build number, the channel (release or test), the build mode and the commit
-it was built from, the system and its cores, the device (Android: maker,
-model and Android version), and every screen's size, density and refresh
-rate. A log handed over for a bug or a slow screen is then comparable with
-the next one, and a frame time can be read against the screen's own
-budget — 16.7 ms at 60 Hz, 8.3 ms at 120.
+section says so, and the next one is installed by hand.

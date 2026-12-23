@@ -417,7 +417,12 @@ final class FakeLibrarySession
   Future<void> rescanNow() async {
     if (_root == null) throw StateError('No library is open');
     rescans++;
+    final gate = rescanGate;
+    if (gate != null) await gate.future;
   }
+
+  /// Set to pause [rescanNow] in flight; complete it to finish.
+  Completer<void>? rescanGate;
 
   /// How many times the library was re-read on request.
   int rescans = 0;
@@ -677,6 +682,15 @@ final class FakeLibrarySession
   @override
   Future<void> setLintRulesOff(Set<String> ids) async {
     _config = _config.copyWith(lintRulesOff: ids);
+    _bump();
+  }
+
+  @override
+  Future<bool> get spellCheckEnabled async => _config.spellCheck;
+
+  @override
+  Future<void> setSpellCheckEnabled({required bool enabled}) async {
+    _config = _config.copyWith(spellCheck: enabled);
     _bump();
   }
 

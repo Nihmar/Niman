@@ -65,9 +65,11 @@ final class SlovenianStrings extends Strings {
   @override
   String get trashTitle => 'Koš';
   @override
-  String get trashSubtitle =>
-      'Izbrisani elementi se prenesejo v .trash/ (izklopljeno = trajno '
-      'brisanje)';
+  String get trashOpenTitle => 'Odpri koš';
+  @override
+  String get trashUseTitle => 'Uporabljaj koš';
+  @override
+  String get trashSubtitle => 'Če je izklopljeno, je brisanje dokončno';
   @override
   String get trashAutoEmptyTitle => 'Samodejno praznjenje koša';
   @override
@@ -107,28 +109,96 @@ final class SlovenianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Tipkovnica ob odpiranju';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Prikaži tipkovnico ob odpiranju opombe (izklopljeno = ob prvem '
-      'dotiku)';
+      'Prikaže tipkovnico takoj, ko se zapisek odpre. Če je izklopljeno, ob '
+      'prvem dotiku.';
   @override
   String get editorKindSource => 'Markdown vir';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Izvor Markdown, kot je napisan';
+  String get editorKindSourceSubtitle =>
+      'Besedilo s svojimi znaki, na primer # in **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Oblikovano besedilo, urejeno na mestu';
   @override
+  String get editorKindLastOn => 'Vsaj en urejevalnik mora ostati vklopljen';
+  @override
   String get settingsFolderToCreate => 'za ustvariti';
+  @override
+  String get settingsFolderOnUse =>
+      'Manjkajoča mapa se ustvari, ko je prvič potrebna.';
+  @override
+  String get settingsFolderIsFile => 'Obstaja datoteka s tem imenom';
+  @override
+  String get settingsFolderUnreadable => 'Ni mogoče prebrati';
   @override
   String get settingsSearchHint => 'Išči v nastavitvah';
   @override
   String settingsSearchResults(int count) =>
       count == 1 ? '1 najdena nastavitev' : '$count najdenih nastavitev';
   @override
+  String get settingsSearchNothing =>
+      'Nobena nastavitev nima tega imena. Poskusite s krajšo besedo ali '
+      'odprite:';
+  @override
+  String get settingsSearchFeaturesHint => 'Vse, kar lahko vklopite';
+  @override
+  String get settingsWordsThemes =>
+      'temno, svetlo, temna tema, nočni način, barve';
+  @override
+  String get settingsWordsTextSize =>
+      'veliko besedilo, majhno besedilo, povečava, zoom, večje črke';
+  @override
+  String get settingsWordsSpelling =>
+      'pravopis, črkovalnik, tipkarske napake, napake, rdeča podčrtava';
+  @override
+  String get settingsWordsSync =>
+      'varnostna kopija, oblak, geslo, račun, druge naprave';
+  @override
+  String get settingsWordsShortcuts => 'tipke, kombinacije tipk, tipkovnica';
+  @override
+  String get settingsWordsFolders => 'pot, mesto, kam se shranijo datoteke';
+  @override
+  String get settingsWordsClock => 'čas, koliko je ura';
+  @override
+  String get settingsWordsTray => 'pomanjšaj, ozadje, ikona, gumb za zapiranje';
+  @override
+  String get settingsWordsFeatures =>
+      'prednastavitev, vklopi, izklopi, skrij, poenostavi';
+  @override
+  String get settingsWordsAbout =>
+      'o programu, različica, informacije, pomoč, prijavi težavo';
+  @override
+  String get settingsWordsProperties => 'metapodatki, glava, polja';
+  @override
+  String get settingsWordsOcr => 'skeniranje, fotografija, besedilo s slik';
+  @override
+  String get settingsWordsTranscription =>
+      'glas, narekovanje, govor v besedilo, posnetek';
+  @override
+  String get settingsWordsTrash =>
+      'obnovi, povrni, izbrisani zapiski, stare različice';
+  @override
+  String get settingsWordsReminders => 'obvestila, opozorila, alarm, budilka';
+  @override
+  String get settingsWordsNavigation =>
+      'spodnja vrstica, zavihki, meni, začetna stran';
+  @override
+  String get settingsWordsStudy =>
+      'kartice, ponavljanje z razmiki, kompleti, ponavljanje';
+  @override
+  String get settingsWordsIndex =>
+      'popravi, manjkajoči zapiski, iskanje ne najde';
+  @override
+  String get settingsWordsDictionaries =>
+      'pomen, definicija, poišči besedo, besedišče';
+  @override
   String get settingsToggleOn => 'Vklopljeno';
   @override
   String get settingsToggleOff => 'Izklopljeno';
+  @override
+  String settingTurnOnFirst(String setting) => 'Najprej vklopite „$setting”';
   @override
   String get switchToWysiwygTooltip => 'Preklopi na urejevalnik WYSIWYG';
   @override
@@ -140,9 +210,13 @@ final class SlovenianStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Videz';
+  String get settingsSectionAppearance => 'Videz in branje';
   @override
   String get settingsSectionEditor => 'Urejevalnik';
+  @override
+  String get settingsEditorLook => 'Videz urejevalnika';
+  @override
+  String get settingsEditorTidy => 'Pospravljanje Markdowna';
   @override
   String get settingsSectionReminders => 'Opomniki';
   @override
@@ -156,15 +230,55 @@ final class SlovenianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'veli samo za to knjižnico';
   @override
-  String get settingsGroupMaintenance => 'Vzdrževanje';
+  String get settingsGroupAppHint => 'velja za vse knjižnice';
+  @override
+  String get settingsAreaGeneral => 'Splošno';
+  @override
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Jezik, vrstica z obvestili, posodobitve' : 'Jezik, posodobitve';
+  @override
+  String get settingsAreaHelp => 'Pomoč in info';
+  @override
+  String get settingsHelpHint =>
+      'Ukazi, plonkec za Markdown, dnevnik sprememb, diagnostika';
+  @override
+  String get settingsAppearanceHint => 'Besedilo, knjige, stripi';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostika';
+  @override
+  String get settingsAreaJournal => 'Dnevnik in koledar';
+  @override
+  String get settingsJournalHint => 'Vnosi, dogodki, opomniki';
+  @override
+  String get settingsAreaIndex => 'Indeks in iskanje';
+  @override
+  String get settingsIndexHint => 'PDF-ji in knjige, popravilo indeksa';
+  @override
+  String get settingsSectionSearchMisses => 'Če iskanje ne najde zapiska';
+  @override
+  String get reindexSubtitle =>
+      'Znova prebere zapiske z diska. Najprej poskusite to.';
+  @override
+  String get rebuildIndexSubtitle =>
+      'Začne od začetka. Zapiskov se ne dotakne.';
+  @override
+  String get settingsAreaTransfer => 'Uvoz, pretvorba, izvoz';
+  @override
+  String get settingsSectionImport => 'Uvoz';
+  @override
+  String get settingsSectionConvert => 'Pretvorba';
+  @override
+  String get settingsSectionCalendars => 'Koledarji';
+  @override
+  String get settingsScopeDevice => 'samo v tej napravi';
+  @override
+  String get settingsScopeLibrary => 'za to knjižnico, v vseh napravah';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Mape in poti';
   @override
   String get settingsAreaTrashHistory => 'Koš in kronologija';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostika in info';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Potrebna je priključena fizična tipkovnica';
@@ -181,6 +295,8 @@ final class SlovenianStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Na voljo je Niman $version';
   @override
   String get updateUpToDate => 'Niman je posodobljen';
+  @override
+  String get updateNoneFound => 'Nova različica še ni bila najdena';
   @override
   String get updateCheckFailed => 'Preverjanje posodobitev ni uspelo';
   @override
@@ -1091,6 +1207,8 @@ final class SlovenianStrings extends Strings {
   String get epubStatusClockTitle => 'Ura prek celotnega zaslona';
   @override
   String get epubStatusBatteryTitle => 'Baterija prek celotnega zaslona';
+  @override
+  String get epubStatusSubtitle => 'Med branjem knjige na celotnem zaslonu';
 
   // Books: read aloud (#1276).
   @override
@@ -2204,8 +2322,8 @@ final class SlovenianStrings extends Strings {
   String get reminderShowTokensTitle => 'Oznake v obvestilih opomnikov';
   @override
   String get reminderShowTokensSubtitle =>
-      'Pustite +projekt, @kontekst in #oznako v besedilu obvestila. '
-      'Izklopljeno prikaže samo nalogo, ki ste jo napisali.';
+      'V obvestilu ohrani +projekt, @kontekst in #oznako. Če je izklopljeno, '
+      'samo besedilo naloge.';
   @override
   String get todoReminderFixAction => 'Odpri nastavitve';
   @override
@@ -3064,7 +3182,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get pdfPaperTitle => 'Papir PDF';
   @override
-  String get pdfPaperSubtitle => 'List, na katerega se natisne izvoženi PDF';
+  String get pdfPaperSubtitle =>
+      'List, na katerega se natisne izvoženi PDF, za vse knjižnice';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override
@@ -3656,7 +3775,7 @@ final class SlovenianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Število shranjenih različic';
   @override
-  String get historyVersionsSubtitle => 'Za vsako opombo, v .history/';
+  String get historyVersionsSubtitle => 'Za vsak zapisek';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Brez' : '$count';
   @override
@@ -3664,6 +3783,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Med pisanjem; ob začetku urejanja opombe se ena vedno shrani';
+  @override
+  String get historyIntervalOff => 'Nobena različica se ne hrani';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override
@@ -3789,8 +3910,6 @@ final class SlovenianStrings extends Strings {
   String get transcriptionReplace => 'Zamenjaj';
   @override
   String get settingsSectionSync => 'Sinhronizacija';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Za to knjižnico ni nastavljena';
   @override
@@ -4879,7 +4998,7 @@ final class SlovenianStrings extends Strings {
   String get ocrLanguageTitle => 'Privzeti jezik';
 
   @override
-  String get ocrAlsoTitle => 'Tudi';
+  String get ocrAlsoTitle => 'Drugi jezik';
 
   @override
   String get ocrAlsoSubtitle => 'Za strani, ki mešajo dva jezika';
@@ -5365,9 +5484,7 @@ final class SlovenianStrings extends Strings {
   String get featureNameWidgets => 'Pripomočki na domačem zaslonu';
   @override
   String get featuresDescription =>
-      'Kaj ta knjižnica uporablja. Izklopljeno je povsod skrito in njegovo '
-      'delo v ozadju se ustavi; v vaših datotekah se nič ne spremeni ali '
-      'izbriše.';
+      'Kaj ta knjižnica uporablja. Izklop ne izbriše ničesar iz vaših datotek.';
   @override
   String get featuresPresetLabel => 'Prednastavitev';
   @override
@@ -5401,8 +5518,57 @@ final class SlovenianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Potrebuje: $feature';
   @override
+  String get featureAboutSearch => 'Najde besede v vseh zapiskih';
+  @override
+  String get featureAboutQuickNote => 'En zapisek, ki je vedno pri roki';
+  @override
+  String get featureAboutTemplates => 'Novi zapiski, ki so že izpolnjeni';
+  @override
+  String get featureAboutCapture =>
+      'Shranjuje spletne strani in navedke kot zapiske';
+  @override
+  String get featureAboutTodo =>
+      'Stvari, ki jih je treba opraviti, v todo.txt, z opomniki';
+  @override
+  String get featureAboutJournal => 'En zapisek na dan';
+  @override
+  String get featureAboutCalendar => 'Dogodki v calendar.txt, z opomniki';
+  @override
+  String get featureAboutLists => 'Zapiski s postavkami za odkljukanje';
+  @override
+  String get featureAboutShopping => 'Kaj kupiti in koliko';
+  @override
+  String get featureAboutAudio => 'Glasovni posnetki v zapisku';
+  @override
+  String get featureAboutTranscription =>
+      'Pretvori glasovne posnetke v besedilo';
+  @override
+  String get featureAboutSlides => 'Zapiski, prikazani kot predstavitev';
+  @override
+  String get featureAboutFlashcards =>
+      'Kartice z vprašanjem in odgovorom za učenje na pamet';
+  @override
+  String get featureAboutKanban =>
+      'Kartice, ki z napredovanjem dela prehajajo iz stolpca v stolpec';
+  @override
+  String get featureAboutReaders => 'Odpre PDF-je, knjige in stripe v Nimanu';
+  @override
+  String get featureAboutAnnotations =>
+      'Označbe in komentarji k temu, kar berete';
+  @override
+  String get featureAboutCatalogs =>
+      'Poišče in prenese knjige iz spletnih katalogov';
+  @override
+  String get featureAboutOcr =>
+      'Prebere besedilo na slikah in skeniranih straneh';
+  @override
+  String get featureAboutHome => 'Začetna stran s ploščicami, ki jih izberete';
+  @override
+  String get featureAboutWidgets =>
+      'Vaše naloge in zapiski na domačem zaslonu telefona';
+  @override
   String get featureOffSearch =>
-      'Izklopljeno: brez iskalnega zaslona in ukazov; kazalo se še vedno vodi';
+      'Izklopljeno: brez iskalnega zaslona in ukazov';
   @override
   String get featureOffQuickNote =>
       'Izklopljeno: deljeno besedilo gre namesto tega v: Uvozi';
@@ -5424,8 +5590,7 @@ final class SlovenianStrings extends Strings {
       'Izklopljeno: calendar.txt ostane navadna datoteka; brez opomnikov za '
       'dogodke';
   @override
-  String get featureOffKind =>
-      'Izklopljeno: ti zapiski se odprejo kot navaden Markdown; type: ostane';
+  String get featureOffKind => 'Izklopljeno: odprejo se kot navadni zapiski';
   @override
   String get featureOffTranscription =>
       'Izklopljeno: brez dejanja prepisa; glasovne zapiske je še vedno mogoče '
@@ -5856,7 +6021,7 @@ final class SlovenianStrings extends Strings {
   @override
   String get flashcardsBuried => 'Odložena';
   @override
-  String get flashcardsLeech => 'Pijavka';
+  String get flashcardsLeech => 'Težka';
   @override
   String get flashcardsSentence => 'Poved';
   @override
@@ -5953,11 +6118,12 @@ final class SlovenianStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Na kupček. 0 ne prikaže novih kartic.';
   @override
-  String get settingsSuspendLeeches => 'Začasno ustavi pijavke';
+  String get settingsSuspendLeeches => 'Začasno ustavi težke kartice';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Kartica, pozabljena $lapses-krat, je označena kot pijavka; ta možnost '
-      'jo tudi začasno ustavi.';
+      'Kartica, ki ste jo pozabili $lapses-krat, se ne prikazuje več.';
+  @override
+  String get settingsStudyStartOver => 'Začni znova';
   @override
   String get settingsResetAllReviews => 'Ponastavi vsa ponavljanja';
   @override
@@ -6860,8 +7026,7 @@ final class SlovenianStrings extends Strings {
   @override
   String get shelfYourLibrary => 'vaša knjižnica';
   @override
-  String get featureOffCatalogs =>
-      'Brez katalogov: samo knjige same knjižnice.';
+  String get featureOffCatalogs => 'Izklopljeno: samo knjige same knjižnice';
   @override
   String get shelfAddCatalog => 'Dodaj katalog';
   @override

@@ -20,7 +20,7 @@ final class SettingsAreaRow extends StatelessWidget {
   });
 
   /// The row for [area], opened by [onTap]; a disabled area reads as
-  /// one, with its note where the chevron would be.
+  /// one, with its note under the title.
   static Widget of(SettingsArea area, {required VoidCallback onTap}) =>
       SettingsAreaRow(
         key: area.rowKey,
@@ -41,7 +41,9 @@ final class SettingsAreaRow extends StatelessWidget {
   /// shown under the title the way the mockup draws it.
   final String? subtitle;
 
-  /// Why the area cannot be opened here; non-null disables the row.
+  /// Why the area cannot be opened here; non-null disables the row and
+  /// takes [subtitle]'s place: a sentence beside the title would leave the
+  /// title a letter per line on a phone.
   final String? disabledNote;
 
   /// Opens the area's screen.
@@ -52,7 +54,9 @@ final class SettingsAreaRow extends StatelessWidget {
     final theme = Theme.of(context);
     final muted = theme.colorScheme.onSurfaceVariant;
     final note = disabledNote;
+    final under = note ?? subtitle;
     return ListTile(
+      enabled: note == null,
       leading: Icon(
         icon,
         color: note == null ? theme.colorScheme.primary : muted,
@@ -63,14 +67,17 @@ final class SettingsAreaRow extends StatelessWidget {
             ? null
             : theme.textTheme.titleMedium?.copyWith(color: muted),
       ),
-      subtitle: subtitle == null ? null : Text(subtitle!),
-      trailing: note == null
-          ? const Icon(Icons.chevron_right)
+      subtitle: under == null
+          ? null
           : Text(
-              note,
-              style: theme.textTheme.bodySmall?.copyWith(color: muted),
+              under,
+              // Readable on a disabled row too: it is what says why.
+              style: note == null
+                  ? null
+                  : theme.textTheme.bodyMedium?.copyWith(color: muted),
             ),
-      onTap: note == null ? onTap : null,
+      trailing: const Icon(Icons.chevron_right),
+      onTap: onTap,
     );
   }
 }
@@ -114,8 +121,8 @@ final class SettingsNavItem extends StatelessWidget {
             selected: selected,
             button: true,
             child: Container(
-              height: 36,
-              padding: const EdgeInsets.symmetric(horizontal: 10),
+              constraints: const BoxConstraints(minHeight: 36),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
                 border: Border(
                   left: BorderSide(
@@ -129,17 +136,27 @@ final class SettingsNavItem extends StatelessWidget {
                   Icon(area.icon(), size: 18, color: color),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Text(
-                      area.title,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodyMedium?.copyWith(color: color),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          area.title,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: color,
+                          ),
+                        ),
+                        if (!enabled && area.disabledNote != null)
+                          Text(
+                            area.disabledNote!,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: color,
+                            ),
+                          ),
+                      ],
                     ),
                   ),
-                  if (!enabled && area.disabledNote != null)
-                    Text(
-                      area.disabledNote!,
-                      style: theme.textTheme.bodySmall?.copyWith(color: color),
-                    ),
                 ],
               ),
             ),

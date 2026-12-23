@@ -4,12 +4,12 @@ import 'package:niman/src/ui/settings_convert.dart';
 
 /// What the settings ask of the shell around them, given down through the
 /// settings the way the transcription models and the spell checker are:
-/// the Features screen's reconcile and introduction (#1109), the exports
-/// the Export area starts (#1411).
+/// the Features screen's reconcile and introduction (#1109), the
+/// conversions Import, convert, export starts (#1411).
 final class SettingsHost {
   /// A host with the [featureReconcile] of the shell's todo controller, the
-  /// [introduction] the Features screen opens with, and the [convert] the
-  /// Export area and Maintenance start.
+  /// [introduction] the Features screen opens with, and the [convert]
+  /// Import, convert, export starts.
   const new({
     this.featureReconcile,
     this.introduction = FeaturesIntroduction.none,
@@ -28,10 +28,9 @@ final class SettingsHost {
   /// that it was seen.
   final FeaturesIntroduction introduction;
 
-  /// The conversions the Export area and Maintenance start: the note on
-  /// screen, the library, books and pages picked. Null where no shell is wired
-  /// (a test of the settings alone): the Export area then holds the paper
-  /// alone, and Maintenance no conversion.
+  /// The conversions Import, convert, export starts: the note on screen, the
+  /// library, books and pages picked. Null where no shell is wired (a test of
+  /// the settings alone): the area then has no Convert section.
   final SettingsConvert? convert;
 
   /// This host with [introduction] set.

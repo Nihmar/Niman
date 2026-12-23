@@ -1,5 +1,5 @@
 /// Importing a folder from outside the library (#75, #1295), from wherever
-/// it is asked: a folder dropped on the window and Settings → Maintenance.
+/// it is asked: a folder dropped on the window, or picked from the settings.
 /// One flow for both: the walk that counts what the folder holds, the offer
 /// that says what will be made, the import on its isolate with its progress
 /// and a cancel, and afterwards the tree showing the new folder.
@@ -17,6 +17,7 @@ import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/import/folder/folder_import.dart';
 import 'package:niman/src/library/library_written.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/ui/convert/convert_ui.dart';
 import 'package:niman/src/ui/import_progress_dialog.dart';
 import 'package:niman/src/ui/library_picker.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -48,23 +49,22 @@ final class FolderImportFlow {
   /// own folder — it lists the folders in Niman's own, as opening a library
   /// there does.
   Future<void> pickAndRun(BuildContext context) async {
-    final messenger = ScaffoldMessenger.maybeOf(context);
+    final ui = ConvertUi(context);
     final pick = await pickLibraryFolder(
       context,
       AppStrings.importFolderSettingsTitle,
     );
-    if (!context.mounted) return;
+    final here = ui.now;
+    if (!here.mounted) return;
     switch (pick) {
       case LibraryPicked(:final path):
-        await run(context, path);
+        await run(here, path);
       case LibraryPickCancelled():
         break;
       case LibraryPickNeedsAccess():
-        messenger?.showSnackBar(
-          SnackBar(content: Text(AppStrings.storageAccessNeeded)),
-        );
+        ui.say(AppStrings.storageAccessNeeded);
       case LibraryPickFailed(:final message):
-        messenger?.showSnackBar(SnackBar(content: Text(message)));
+        ui.say(message);
     }
   }
 
@@ -79,7 +79,7 @@ final class FolderImportFlow {
       reveal(p.equals(root, path) ? '' : relPath(path, root));
       return;
     }
-    final messenger = ScaffoldMessenger.maybeOf(context);
+    final ui = ConvertUi(context);
     final name = p.basename(p.normalize(path));
     // The walk is a FUSE round trip per folder on Android: it runs off the
     // UI isolate, so the count is awaited rather than read inline (#382).
@@ -88,28 +88,20 @@ final class FolderImportFlow {
       scan = await scanFolder(path, limits: limits);
     } on FolderImportRefused catch (refused) {
       _log.warning('import "$name" refused: $refused');
-      messenger?.showSnackBar(
-        SnackBar(content: Text(AppStrings.importFolderTooLarge)),
-      );
+      ui.say(AppStrings.importFolderTooLarge);
       return;
     } on Object catch (error) {
       _log.warning('import "$name" failed: $error');
-      messenger?.showSnackBar(
-        SnackBar(content: Text(AppStrings.importFolderFailed)),
-      );
+      ui.say(AppStrings.importFolderFailed);
       return;
     }
-    if (!context.mounted) return;
     if (scan.markdown.isEmpty && scan.pages.isEmpty) {
-      messenger?.showSnackBar(
-        SnackBar(content: Text(AppStrings.importFolderEmpty(name))),
-      );
+      ui.say(AppStrings.importFolderEmpty(name));
       return;
     }
-    if (!await _offer(context, name, scan) || !context.mounted) return;
+    if (!await _offer(ui, name, scan)) return;
     final attachments = await ops.attachmentsFolder;
     final linkType = await session.librarySettings.linkType;
-    if (!context.mounted) return;
     final FolderImport import;
     try {
       import = await FolderImport.start(
@@ -121,18 +113,17 @@ final class FolderImportFlow {
       );
     } on Object catch (error) {
       _log.warning('import "$name" failed to start: $error');
-      messenger?.showSnackBar(
-        SnackBar(content: Text(AppStrings.importFolderFailed)),
-      );
+      ui.say(AppStrings.importFolderFailed);
       return;
     }
-    if (!context.mounted) {
+    final here = ui.now;
+    if (!here.mounted) {
       await import.cancel();
       return;
     }
     final finished = indexed(import.done, root: root, attachments: attachments);
     ImportProgressDialog.show(
-      context,
+      here,
       progress: import.progress,
       done: finished,
       cancel: import.cancel,
@@ -141,13 +132,7 @@ final class FolderImportFlow {
       key: const Key('import-folder-progress'),
       cancelKey: const Key('import-folder-cancel-progress'),
     );
-    await settle(
-      context,
-      done: finished,
-      name: name,
-      root: root,
-      messenger: messenger,
-    );
+    await settle(ui, done: finished, name: name, root: root);
   }
 
   /// [done] once the folder the import made, in the library at [root], is
@@ -174,17 +159,16 @@ final class FolderImportFlow {
     );
   });
 
-  /// Tells, on [messenger], how the import that [done] answers for ended —
+  /// Tells, over [ui], how the import that [done] answers for ended —
   /// [done] being [indexed]'s — and, when it wrote, shows the folder it
   /// made, if the library it wrote into ([root]) is still the one open and
   /// the screen still there: an import takes a while, and the user may have
   /// switched library meanwhile.
   Future<void> settle(
-    BuildContext context, {
+    ConvertUi ui, {
     required Future<FolderImported?> done,
     required String name,
     required String root,
-    required ScaffoldMessengerState? messenger,
   }) async {
     final FolderImported? imported;
     try {
@@ -194,15 +178,11 @@ final class FolderImportFlow {
       return;
     } on Object catch (error) {
       _log.warning('import "$name" failed: $error');
-      messenger?.showSnackBar(
-        SnackBar(content: Text(AppStrings.importFolderFailed)),
-      );
+      ui.say(AppStrings.importFolderFailed);
       return;
     }
     if (imported == null) {
-      messenger?.showSnackBar(
-        SnackBar(content: Text(AppStrings.importFolderEmpty(name))),
-      );
+      ui.say(AppStrings.importFolderEmpty(name));
       return;
     }
     _log.info(
@@ -211,51 +191,42 @@ final class FolderImportFlow {
       '${imported.skipped} left out',
     );
     if (session.root == root) reveal(imported.folder);
-    messenger?.showSnackBar(
-      SnackBar(
-        content: Text(
-          imported.skipped == 0
-              ? AppStrings.importFolderDone(imported.folder)
-              : AppStrings.importFolderSkipped(
-                  imported.folder,
-                  imported.skipped,
-                ),
-        ),
-      ),
+    ui.say(
+      imported.skipped == 0
+          ? AppStrings.importFolderDone(imported.folder)
+          : AppStrings.importFolderSkipped(imported.folder, imported.skipped),
     );
   }
 
   /// Asks whether to import [name], saying what it will make: its Markdown
   /// files copied and, when it has web pages, those converted into notes.
-  Future<bool> _offer(
-    BuildContext context,
-    String name,
-    FolderScan scan,
-  ) async {
-    final go = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        key: const Key('import-folder'),
-        title: Text(AppStrings.importFolderTitle(name)),
-        content: Text(
-          scan.pages.isEmpty
-              ? AppStrings.importFolderBody(scan.markdown.length)
-              : AppStrings.importFolderBodyPages(
-                  scan.markdown.length,
-                  scan.pages.length,
-                ),
+  Future<bool> _offer(ConvertUi ui, String name, FolderScan scan) async {
+    final go = await ui.over(
+      (over) => showDialog<bool>(
+        context: over,
+        builder: (context) => AlertDialog(
+          key: const Key('import-folder'),
+          title: Text(AppStrings.importFolderTitle(name)),
+          content: Text(
+            scan.pages.isEmpty
+                ? AppStrings.importFolderBody(scan.markdown.length)
+                : AppStrings.importFolderBodyPages(
+                    scan.markdown.length,
+                    scan.pages.length,
+                  ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(AppStrings.actionCancel),
+            ),
+            FilledButton(
+              key: const Key('import-folder-yes'),
+              onPressed: () => Navigator.of(context).pop(true),
+              child: Text(AppStrings.importFolderAction),
+            ),
+          ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(AppStrings.actionCancel),
-          ),
-          FilledButton(
-            key: const Key('import-folder-yes'),
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(AppStrings.importFolderAction),
-          ),
-        ],
       ),
     );
     return go ?? false;

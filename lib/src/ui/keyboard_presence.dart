@@ -11,7 +11,7 @@ import 'package:flutter/services.dart';
 /// soft keyboard never sends — modifiers, arrows and the function row —
 /// count as the first sign of hardware.
 final class KeyboardPresence extends ChangeNotifier {
-  /// The app's own, listening from the first time anything asks.
+  /// The app's own, listening from its start (`main`).
   ///
   /// The settings home, the command palette and the Commands page all
   /// want the same answer, and a keyboard seen by one is a keyboard seen
@@ -25,9 +25,10 @@ final class KeyboardPresence extends ChangeNotifier {
   /// The key handler, to hand to [HardwareKeyboard] and back.
   KeyEventCallback? _handler;
 
-  /// Starts listening for keys.
+  /// Starts listening for keys, once.
   void listen() {
-    final handler = _handler ??= _onKey;
+    if (_handler != null) return;
+    final handler = _handler = _onKey;
     HardwareKeyboard.instance.addHandler(handler);
   }
 

@@ -65,8 +65,11 @@ final class CzechStrings extends Strings {
   @override
   String get trashTitle => 'Koš';
   @override
-  String get trashSubtitle =>
-      'Smazané položky se přesouvají do .trash/ (vypnuto = trvalé smazání)';
+  String get trashOpenTitle => 'Otevřít koš';
+  @override
+  String get trashUseTitle => 'Používat koš';
+  @override
+  String get trashSubtitle => 'Když je vypnuto, mazání je trvalé';
   @override
   String get trashAutoEmptyTitle => 'Automatické vyprázdnění koše';
   @override
@@ -104,27 +107,95 @@ final class CzechStrings extends Strings {
   String get keyboardOnOpenTitle => 'Klávesnice při otevření';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Zobrazí klávesnici po otevření poznámky (vypnuto = při prvním '
-      'dotyku)';
+      'Zobrazí klávesnici hned po otevření poznámky. Když je vypnuto, až při '
+      'prvním dotyku.';
   @override
   String get editorKindSource => 'Zdrojový Markdown';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Zdroj Markdown, tak jak je napsán';
+  String get editorKindSourceSubtitle =>
+      'Text se svými značkami, například # a **';
   @override
   String get editorKindWysiwygSubtitle => 'Formátovaný text, upravovaný přímo';
   @override
+  String get editorKindLastOn => 'Alespoň jeden editor musí zůstat zapnutý';
+  @override
   String get settingsFolderToCreate => 'k vytvoření';
+  @override
+  String get settingsFolderOnUse =>
+      'Chybějící složka se vytvoří, až bude poprvé potřeba.';
+  @override
+  String get settingsFolderIsFile => 'Existuje soubor s tímto názvem';
+  @override
+  String get settingsFolderUnreadable => 'Nelze přečíst';
   @override
   String get settingsSearchHint => 'Hledat v nastavení';
   @override
   String settingsSearchResults(int count) =>
       count == 1 ? '1 nalezené nastavení' : '$count nalezená nastavení';
   @override
+  String get settingsSearchNothing =>
+      'Žádné nastavení se tak nejmenuje. Zkuste kratší slovo, nebo otevřete:';
+  @override
+  String get settingsSearchFeaturesHint => 'Všechno, co jde zapnout';
+  @override
+  String get settingsWordsThemes =>
+      'tmavý, světlý, tmavý režim, noc, barvy, vzhled';
+  @override
+  String get settingsWordsTextSize =>
+      'velký text, malý text, zvětšení, lupa, větší písmo';
+  @override
+  String get settingsWordsSpelling =>
+      'pravopis, překlepy, chyby, červené podtržení, korektor';
+  @override
+  String get settingsWordsSync =>
+      'záloha, zálohování, cloud, heslo, účet, další zařízení';
+  @override
+  String get settingsWordsShortcuts => 'klávesy, kombinace kláves, klávesnice';
+  @override
+  String get settingsWordsFolders => 'cesta, umístění, kam se ukládají soubory';
+  @override
+  String get settingsWordsClock => 'hodiny, hodina';
+  @override
+  String get settingsWordsTray =>
+      'minimalizovat, pozadí, ikona, zavírací tlačítko';
+  @override
+  String get settingsWordsFeatures =>
+      'předvolba, zapnout, vypnout, skrýt, zjednodušit';
+  @override
+  String get settingsWordsAbout =>
+      'o aplikaci, verze, informace, nápověda, nahlásit problém';
+  @override
+  String get settingsWordsProperties => 'metadata, hlavička, pole';
+  @override
+  String get settingsWordsOcr => 'skenovat, fotka, text z obrázků';
+  @override
+  String get settingsWordsTranscription =>
+      'hlas, diktování, řeč na text, nahrávka';
+  @override
+  String get settingsWordsTrash =>
+      'obnovit, smazané poznámky, staré verze, vrátit';
+  @override
+  String get settingsWordsReminders => 'oznámení, upozornění, budík';
+  @override
+  String get settingsWordsNavigation =>
+      'dolní lišta, karty, nabídka, úvodní stránka';
+  @override
+  String get settingsWordsStudy =>
+      'kartičky, rozložené opakování, balíčky, opakování';
+  @override
+  String get settingsWordsIndex =>
+      'opravit, chybějící poznámky, hledání nic nenajde';
+  @override
+  String get settingsWordsDictionaries =>
+      'význam, definice, vyhledat slovo, slovní zásoba';
+  @override
   String get settingsToggleOn => 'Zapnuto';
   @override
   String get settingsToggleOff => 'Vypnuto';
+  @override
+  String settingTurnOnFirst(String setting) => 'Nejdřív zapněte „$setting“';
   @override
   String get switchToWysiwygTooltip => 'Přepnout na editor WYSIWYG';
   @override
@@ -136,9 +207,13 @@ final class CzechStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Vzhled';
+  String get settingsSectionAppearance => 'Vzhled a čtení';
   @override
   String get settingsSectionEditor => 'Editor';
+  @override
+  String get settingsEditorLook => 'Vzhled editoru';
+  @override
+  String get settingsEditorTidy => 'Úklid Markdownu';
   @override
   String get settingsSectionReminders => 'Připomínky';
   @override
@@ -152,15 +227,54 @@ final class CzechStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'platí jen pro tuto knihovnu';
   @override
-  String get settingsGroupMaintenance => 'Údržba';
+  String get settingsGroupAppHint => 'platí pro všechny knihovny';
+  @override
+  String get settingsAreaGeneral => 'Obecné';
+  @override
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Jazyk, oznamovací oblast, aktualizace' : 'Jazyk, aktualizace';
+  @override
+  String get settingsAreaHelp => 'Nápověda a info';
+  @override
+  String get settingsHelpHint =>
+      'Příkazy, tahák k Markdownu, changelog, diagnostika';
+  @override
+  String get settingsAppearanceHint => 'Text, knihy, komiksy';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostika';
+  @override
+  String get settingsAreaJournal => 'Deník a kalendář';
+  @override
+  String get settingsJournalHint => 'Záznamy, události, připomínky';
+  @override
+  String get settingsAreaIndex => 'Index a hledání';
+  @override
+  String get settingsIndexHint => 'PDF a knihy, oprava indexu';
+  @override
+  String get settingsSectionSearchMisses => 'Když hledání nenajde poznámku';
+  @override
+  String get reindexSubtitle =>
+      'Znovu načte poznámky z disku. Zkuste nejdřív tohle.';
+  @override
+  String get rebuildIndexSubtitle => 'Začne od nuly. Poznámek se to nedotkne.';
+  @override
+  String get settingsAreaTransfer => 'Import, převod, export';
+  @override
+  String get settingsSectionImport => 'Import';
+  @override
+  String get settingsSectionConvert => 'Převod';
+  @override
+  String get settingsSectionCalendars => 'Kalendáře';
+  @override
+  String get settingsScopeDevice => 'jen na tomto zařízení';
+  @override
+  String get settingsScopeLibrary => 'pro tuto knihovnu, na všech zařízeních';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Složky a cesty';
   @override
   String get settingsAreaTrashHistory => 'Koš a historie';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostika a info';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Je potřeba připojená fyzická klávesnice';
@@ -178,6 +292,8 @@ final class CzechStrings extends Strings {
       'Je k dispozici Niman $version';
   @override
   String get updateUpToDate => 'Niman je aktuální';
+  @override
+  String get updateNoneFound => 'Zatím nebyla nalezena žádná nová verze';
   @override
   String get updateCheckFailed => 'Kontrola aktualizací selhala';
   @override
@@ -1091,6 +1207,8 @@ final class CzechStrings extends Strings {
   String get epubStatusClockTitle => 'Čas na celé obrazovce';
   @override
   String get epubStatusBatteryTitle => 'Baterie na celé obrazovce';
+  @override
+  String get epubStatusSubtitle => 'Při čtení knihy na celé obrazovce';
 
   // Books: read aloud (#1276).
   @override
@@ -2204,8 +2322,8 @@ final class CzechStrings extends Strings {
   String get reminderShowTokensTitle => 'Štítky v oznámeních o připomínkách';
   @override
   String get reminderShowTokensSubtitle =>
-      'Ponechte +projekt, @kontext a #štítek v textu oznámení. Vypnuté '
-      'zobrazí pouze úkol, který jste napsali.';
+      'Ponechá v oznámení +projekt, @kontext a #štítek. Když je vypnuto, jen '
+      'text úkolu.';
   @override
   String get todoReminderFixAction => 'Otevřít nastavení';
   @override
@@ -3063,7 +3181,8 @@ final class CzechStrings extends Strings {
   @override
   String get pdfPaperTitle => 'Papír PDF';
   @override
-  String get pdfPaperSubtitle => 'List, na který se tiskne exportované PDF';
+  String get pdfPaperSubtitle =>
+      'List, na který se tiskne exportované PDF, pro všechny knihovny';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override
@@ -3657,7 +3776,7 @@ final class CzechStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Počet uchovávaných verzí';
   @override
-  String get historyVersionsSubtitle => 'Pro každou poznámku, v .history/';
+  String get historyVersionsSubtitle => 'Pro každou poznámku';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Žádné' : '$count';
   @override
@@ -3665,6 +3784,8 @@ final class CzechStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Během psaní; začátek úprav poznámky vždy jednu uchová';
+  @override
+  String get historyIntervalOff => 'Žádné verze se neuchovávají';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override
@@ -3787,8 +3908,6 @@ final class CzechStrings extends Strings {
   String get transcriptionReplace => 'Nahradit';
   @override
   String get settingsSectionSync => 'Synchronizace';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Pro tuto knihovnu není nastaveno';
   @override
@@ -4863,7 +4982,7 @@ final class CzechStrings extends Strings {
   String get ocrLanguageTitle => 'Výchozí jazyk';
 
   @override
-  String get ocrAlsoTitle => 'Také';
+  String get ocrAlsoTitle => 'Druhý jazyk';
 
   @override
   String get ocrAlsoSubtitle => 'Pro stránky, kde se mísí dva jazyky';
@@ -5345,8 +5464,7 @@ final class CzechStrings extends Strings {
   String get featureNameWidgets => 'Widgety na ploše';
   @override
   String get featuresDescription =>
-      'Co tato knihovna používá. Vypnuté je všude skryté a jeho práce na '
-      'pozadí se zastaví; ve vašich souborech se nic nemění ani nemaže.';
+      'Co tato knihovna používá. Vypnutí z vašich souborů nic nesmaže.';
   @override
   String get featuresPresetLabel => 'Předvolba';
   @override
@@ -5380,8 +5498,54 @@ final class CzechStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Vyžaduje: $feature';
   @override
-  String get featureOffSearch =>
-      'Vypnuto: žádná obrazovka ani příkazy hledání; index se stále vede';
+  String get featureAboutSearch => 'Najde slova ve všech poznámkách';
+  @override
+  String get featureAboutQuickNote => 'Jedna poznámka vždy po ruce';
+  @override
+  String get featureAboutTemplates =>
+      'Nové poznámky, které už jsou předvyplněné';
+  @override
+  String get featureAboutCapture =>
+      'Ukládá webové stránky a citace jako poznámky';
+  @override
+  String get featureAboutTodo => 'Věci k udělání v todo.txt, s připomínkami';
+  @override
+  String get featureAboutJournal => 'Jedna poznámka na den';
+  @override
+  String get featureAboutCalendar => 'Události v calendar.txt, s připomínkami';
+  @override
+  String get featureAboutLists => 'Poznámky s položkami k odškrtnutí';
+  @override
+  String get featureAboutShopping => 'Co koupit a kolik';
+  @override
+  String get featureAboutAudio => 'Hlasové nahrávky uložené v poznámce';
+  @override
+  String get featureAboutTranscription => 'Převádí hlasové nahrávky na text';
+  @override
+  String get featureAboutSlides => 'Poznámky zobrazené jako prezentace';
+  @override
+  String get featureAboutFlashcards =>
+      'Kartičky s otázkou a odpovědí k učení nazpaměť';
+  @override
+  String get featureAboutKanban =>
+      'Karty, které se s postupem práce přesouvají ze sloupce do sloupce';
+  @override
+  String get featureAboutReaders =>
+      'Otevírá PDF, knihy a komiksy přímo v Nimanu';
+  @override
+  String get featureAboutAnnotations =>
+      'Zvýraznění a komentáře k tomu, co čtete';
+  @override
+  String get featureAboutCatalogs => 'Hledá a stahuje knihy z online katalogů';
+  @override
+  String get featureAboutOcr => 'Přečte text na obrázcích a skenech';
+  @override
+  String get featureAboutHome =>
+      'Úvodní stránka s dlaždicemi podle vašeho výběru';
+  @override
+  String get featureAboutWidgets => 'Vaše úkoly a poznámky na ploše telefonu';
+  @override
+  String get featureOffSearch => 'Vypnuto: žádná obrazovka ani příkazy hledání';
   @override
   String get featureOffQuickNote =>
       'Vypnuto: sdílený text jde místo toho do: Importovat';
@@ -5402,9 +5566,7 @@ final class CzechStrings extends Strings {
       'Vypnuto: calendar.txt zůstává obyčejným souborem; žádné připomínky '
       'událostí';
   @override
-  String get featureOffKind =>
-      'Vypnuto: tyto poznámky se otevírají jako obyčejný Markdown; type: '
-      'zůstává';
+  String get featureOffKind => 'Vypnuto: otevírají se jako obyčejné poznámky';
   @override
   String get featureOffTranscription =>
       'Vypnuto: žádná akce přepisu; hlasové poznámky lze dál nahrávat a '
@@ -5834,7 +5996,7 @@ final class CzechStrings extends Strings {
   @override
   String get flashcardsBuried => 'Odložena';
   @override
-  String get flashcardsLeech => 'Pijavice';
+  String get flashcardsLeech => 'Obtížná';
   @override
   String get flashcardsSentence => 'Věta';
   @override
@@ -5932,11 +6094,12 @@ final class CzechStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Na balíček. 0 nezobrazí žádné nové karty.';
   @override
-  String get settingsSuspendLeeches => 'Pozastavovat pijavice';
+  String get settingsSuspendLeeches => 'Pozastavovat obtížné kartičky';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Karta, kterou jste $lapses krát zapomněli, se označí jako pijavice; '
-      'tato volba ji také pozastaví.';
+      'Kartička, kterou jste $lapses× zapomněli, se přestane objevovat.';
+  @override
+  String get settingsStudyStartOver => 'Začít znovu';
   @override
   String get settingsResetAllReviews => 'Vynulovat všechna opakování';
   @override
@@ -6819,7 +6982,7 @@ final class CzechStrings extends Strings {
   @override
   String get shelfYourLibrary => 'vaše knihovna';
   @override
-  String get featureOffCatalogs => 'Bez katalogů: jen knihy samotné knihovny.';
+  String get featureOffCatalogs => 'Vypnuto: jen knihy samotné knihovny';
   @override
   String get shelfAddCatalog => 'Přidat katalog';
   @override

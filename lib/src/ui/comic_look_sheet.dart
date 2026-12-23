@@ -1,5 +1,5 @@
 /// How the comics look and read (#1420): the sheet the comic's look button
-/// opens and Settings → Appearance opens too.
+/// opens and Settings → Look and reading opens too.
 ///
 /// Over one comic it sets the choice made for that comic, which wins over
 /// what the comic says of itself and over the library's look; over all the

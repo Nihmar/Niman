@@ -65,9 +65,11 @@ final class EstonianStrings extends Strings {
   @override
   String get trashTitle => 'Prügikast';
   @override
-  String get trashSubtitle =>
-      'Kustutatud elemendid liigutatakse .trash/-i (välja lülitatud = püsiv '
-      'kustutamine)';
+  String get trashOpenTitle => 'Ava prügikast';
+  @override
+  String get trashUseTitle => 'Kasuta prügikasti';
+  @override
+  String get trashSubtitle => 'Kui see on väljas, on kustutamine jäädav';
   @override
   String get trashAutoEmptyTitle => 'Prügikasti automaatne tühjendamine';
   @override
@@ -101,27 +103,92 @@ final class EstonianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Klaviatuur avamisel';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Kuvab klaviatuuri märgise avamisel (välja lülitatud = esimesel '
-      'puudutusel)';
+      'Näitab klaviatuuri kohe, kui märge avaneb. Kui see on väljas, siis '
+      'esimesel puudutusel.';
   @override
   String get editorKindSource => 'Markdowni allikas';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdowni lähtekood, nagu kirjutatud';
+  String get editorKindSourceSubtitle =>
+      'Tekst koos märkidega, näiteks # ja **';
   @override
   String get editorKindWysiwygSubtitle => 'Vormindatud tekst, muudetakse otse';
   @override
+  String get editorKindLastOn => 'Vähemalt üks redaktor peab sisse jääma';
+  @override
   String get settingsFolderToCreate => 'luua';
+  @override
+  String get settingsFolderOnUse =>
+      'Puuduv kaust luuakse siis, kui seda esimest korda vaja läheb.';
+  @override
+  String get settingsFolderIsFile => 'Selle nimega fail on olemas';
+  @override
+  String get settingsFolderUnreadable => 'Ei saa lugeda';
   @override
   String get settingsSearchHint => 'Otsi seadetest';
   @override
   String settingsSearchResults(int count) =>
       count == 1 ? '1 seade leitud' : '$count seadet leitud';
   @override
+  String get settingsSearchNothing =>
+      'Sellise nimega seadet pole. Proovi lühemat sõna või ava:';
+  @override
+  String get settingsSearchFeaturesHint => 'Kõik, mida saab sisse lülitada';
+  @override
+  String get settingsWordsThemes => 'tume, hele, tume teema, öörežiim, värvid';
+  @override
+  String get settingsWordsTextSize =>
+      'suur tekst, väike tekst, suum, suurenda, suuremad tähed';
+  @override
+  String get settingsWordsSpelling =>
+      'õigekiri, kirjavead, vead, punane allajoonimine';
+  @override
+  String get settingsWordsSync =>
+      'varukoopia, pilv, parool, konto, teised seadmed';
+  @override
+  String get settingsWordsShortcuts =>
+      'klahvid, klahvikombinatsioonid, kiirklahvid';
+  @override
+  String get settingsWordsFolders => 'tee, asukoht, kuhu failid salvestatakse';
+  @override
+  String get settingsWordsClock => 'kellaaeg, aeg';
+  @override
+  String get settingsWordsTray => 'minimeeri, taust, ikoon, sulgemisnupp';
+  @override
+  String get settingsWordsFeatures =>
+      'eelseadistus, lülita sisse, lülita välja, peida, lihtsusta';
+  @override
+  String get settingsWordsAbout => 'teave, versioon, abi, teata probleemist';
+  @override
+  String get settingsWordsProperties => 'metaandmed, päis, väljad';
+  @override
+  String get settingsWordsOcr => 'skanni, foto, tekst piltidelt';
+  @override
+  String get settingsWordsTranscription =>
+      'hääl, dikteerimine, kõne tekstiks, salvestus';
+  @override
+  String get settingsWordsTrash =>
+      'taasta, kustutatud märkmed, vanad versioonid';
+  @override
+  String get settingsWordsReminders => 'teavitused, märguanded, alarm, äratus';
+  @override
+  String get settingsWordsNavigation =>
+      'alumine riba, vahekaardid, menüü, avaleht';
+  @override
+  String get settingsWordsStudy =>
+      'mälukaardid, hajutatud kordamine, pakid, kordamine';
+  @override
+  String get settingsWordsIndex => 'paranda, puuduvad märkmed, otsing ei leia';
+  @override
+  String get settingsWordsDictionaries =>
+      'tähendus, definitsioon, otsi sõna, sõnavara';
+  @override
   String get settingsToggleOn => 'Sees';
   @override
   String get settingsToggleOff => 'Väljas';
+  @override
+  String settingTurnOnFirst(String setting) => 'Lülita enne sisse „$setting“';
   @override
   String get switchToWysiwygTooltip => 'Lülita WYSIWYG-redaktorile';
   @override
@@ -133,9 +200,13 @@ final class EstonianStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Välimus';
+  String get settingsSectionAppearance => 'Välimus ja lugemine';
   @override
   String get settingsSectionEditor => 'Redaktor';
+  @override
+  String get settingsEditorLook => 'Redaktori välimus';
+  @override
+  String get settingsEditorTidy => 'Markdowni korrastamine';
   @override
   String get settingsSectionReminders => 'Meeldetuletused';
   @override
@@ -149,15 +220,54 @@ final class EstonianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'kehtib ainult selle kogu puhul';
   @override
-  String get settingsGroupMaintenance => 'Hooldamine';
+  String get settingsGroupAppHint => 'kehtib kõigi kogude puhul';
+  @override
+  String get settingsAreaGeneral => 'Üldine';
+  @override
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Keel, teavitusala, uuendused' : 'Keel, uuendused';
+  @override
+  String get settingsAreaHelp => 'Abi ja info';
+  @override
+  String get settingsHelpHint =>
+      'Käsud, Markdowni spikker, muudatuste logi, diagnostika';
+  @override
+  String get settingsAppearanceHint => 'Tekst, raamatud, koomiksid';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostika';
+  @override
+  String get settingsAreaJournal => 'Päevik ja kalender';
+  @override
+  String get settingsJournalHint => 'Sissekanded, sündmused, meeldetuletused';
+  @override
+  String get settingsAreaIndex => 'Indeks ja otsing';
+  @override
+  String get settingsIndexHint => 'PDF-id ja raamatud, indeksi parandamine';
+  @override
+  String get settingsSectionSearchMisses => 'Kui otsing ei leia märget';
+  @override
+  String get reindexSubtitle =>
+      'Loeb märkmed kettalt uuesti. Proovi kõigepealt seda.';
+  @override
+  String get rebuildIndexSubtitle => 'Alustab nullist. Märkmeid ei puudutata.';
+  @override
+  String get settingsAreaTransfer => 'Import, teisendamine, eksport';
+  @override
+  String get settingsSectionImport => 'Import';
+  @override
+  String get settingsSectionConvert => 'Teisendamine';
+  @override
+  String get settingsSectionCalendars => 'Kalendrid';
+  @override
+  String get settingsScopeDevice => 'ainult selles seadmes';
+  @override
+  String get settingsScopeLibrary => 'selle kogu jaoks, kõigis seadmetes';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Kaustad ja aadressid';
   @override
   String get settingsAreaTrashHistory => 'Prügikast ja ajalugu';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostika ja info';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Vajab ühendatud füüsilist klaviatuuri';
@@ -174,6 +284,8 @@ final class EstonianStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Niman $version on saadaval';
   @override
   String get updateUpToDate => 'Niman on ajakohane';
+  @override
+  String get updateNoneFound => 'Uut versiooni pole veel leitud';
   @override
   String get updateCheckFailed => 'Uuenduste kontroll ebaõnnestus';
   @override
@@ -1065,6 +1177,8 @@ final class EstonianStrings extends Strings {
   String get epubStatusClockTitle => 'Kell täisekraanil';
   @override
   String get epubStatusBatteryTitle => 'Aku täisekraanil';
+  @override
+  String get epubStatusSubtitle => 'Raamatu lugemisel täisekraanil';
 
   // Books: read aloud (#1276).
   @override
@@ -2173,8 +2287,8 @@ final class EstonianStrings extends Strings {
   String get reminderShowTokensTitle => 'Sildid meeldetuletuse teavitustes';
   @override
   String get reminderShowTokensSubtitle =>
-      'Jätke +projekt, @kontekst ja #sild teavituse teksti. Välja lülitatud '
-      'kuvab ainult ülesande, mille te kirjutasite.';
+      'Jätab teavitusse +projekti, @konteksti ja #sildi. Kui see on väljas, '
+      'siis ainult ülesande teksti.';
   @override
   String get todoReminderFixAction => 'Ava seaded';
   @override
@@ -3026,7 +3140,8 @@ final class EstonianStrings extends Strings {
   @override
   String get pdfPaperTitle => 'PDF-i paber';
   @override
-  String get pdfPaperSubtitle => 'Leht, millele eksporditud PDF prinditakse';
+  String get pdfPaperSubtitle =>
+      'Leht, millele eksporditud PDF prinditakse, kõigi kogude jaoks';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override
@@ -3608,7 +3723,7 @@ final class EstonianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Säilitatavad versioonid';
   @override
-  String get historyVersionsSubtitle => 'Iga märkme kohta, kaustas .history/';
+  String get historyVersionsSubtitle => 'Iga märkme kohta';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Pole' : '$count';
   @override
@@ -3616,6 +3731,8 @@ final class EstonianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Kirjutamise ajal; märkme muutmise alustamine salvestab alati ühe';
+  @override
+  String get historyIntervalOff => 'Ühtegi versiooni ei säilitata';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override
@@ -3741,8 +3858,6 @@ final class EstonianStrings extends Strings {
   String get transcriptionReplace => 'Asenda';
   @override
   String get settingsSectionSync => 'Sünkroonimine';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Selle kogu jaoks pole seadistatud';
   @override
@@ -4786,7 +4901,7 @@ final class EstonianStrings extends Strings {
   String get ocrLanguageTitle => 'Vaikekeel';
 
   @override
-  String get ocrAlsoTitle => 'Lisaks';
+  String get ocrAlsoTitle => 'Teine keel';
 
   @override
   String get ocrAlsoSubtitle => 'Lehtedele, kus on segamini kaks keelt';
@@ -5268,8 +5383,8 @@ final class EstonianStrings extends Strings {
   String get featureNameWidgets => 'Avakuva vidinad';
   @override
   String get featuresDescription =>
-      'Mida see kogu kasutab. Väljas peidetakse see kõikjalt ja selle '
-      'taustatöö peatub; sinu failides ei muudeta ega kustutata midagi.';
+      'Mida see kogu kasutab. Väljalülitamine ei kustuta sinu failidest '
+      'midagi.';
   @override
   String get featuresPresetLabel => 'Eelseadistus';
   @override
@@ -5303,8 +5418,57 @@ final class EstonianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Vajab: $feature';
   @override
-  String get featureOffSearch =>
-      'Väljas: otsinguvaadet ega -käske pole; indeksit peetakse endiselt';
+  String get featureAboutSearch => 'Leiab sõnu kõigist märkmetest';
+  @override
+  String get featureAboutQuickNote => 'Üks märge alati käepärast';
+  @override
+  String get featureAboutTemplates => 'Uued märkmed, mis on kohe eeltäidetud';
+  @override
+  String get featureAboutCapture =>
+      'Salvestab veebilehti ja tsitaate märkmetena';
+  @override
+  String get featureAboutTodo =>
+      'Tegemist vajavad asjad failis todo.txt, koos meeldetuletustega';
+  @override
+  String get featureAboutJournal => 'Üks märge päevas';
+  @override
+  String get featureAboutCalendar =>
+      'Sündmused failis calendar.txt, koos meeldetuletustega';
+  @override
+  String get featureAboutLists => 'Märkmed ridadega, mida saab ära märkida';
+  @override
+  String get featureAboutShopping => 'Mida osta ja kui palju';
+  @override
+  String get featureAboutAudio => 'Helisalvestised märkme sees';
+  @override
+  String get featureAboutTranscription => 'Muudab häälsalvestised tekstiks';
+  @override
+  String get featureAboutSlides => 'Märkmed esitlusena näidatuna';
+  @override
+  String get featureAboutFlashcards =>
+      'Küsimuse ja vastusega kaardid pähe õppimiseks';
+  @override
+  String get featureAboutKanban =>
+      'Kaardid, mis liiguvad töö edenedes veerust veergu';
+  @override
+  String get featureAboutReaders =>
+      'Avab PDF-id, raamatud ja koomiksid Nimanis';
+  @override
+  String get featureAboutAnnotations =>
+      'Esiletõstmised ja kommentaarid loetu kohta';
+  @override
+  String get featureAboutCatalogs =>
+      'Leiab ja laadib alla raamatuid veebikataloogidest';
+  @override
+  String get featureAboutOcr =>
+      'Loeb piltidel ja skannitud lehtedel olevat teksti';
+  @override
+  String get featureAboutHome => 'Avaleht sinu valitud paanidega';
+  @override
+  String get featureAboutWidgets =>
+      'Sinu ülesanded ja märkmed telefoni avakuval';
+  @override
+  String get featureOffSearch => 'Väljas: otsinguvaadet ega -käske pole';
   @override
   String get featureOffQuickNote =>
       'Väljas: jagatud tekst läheb hoopis kohta Impordi';
@@ -5325,8 +5489,7 @@ final class EstonianStrings extends Strings {
       'Väljas: calendar.txt jääb tavaliseks failiks; sündmuste meeldetuletusi '
       'pole';
   @override
-  String get featureOffKind =>
-      'Väljas: need märkmed avanevad tavalise Markdownina; type: säilib';
+  String get featureOffKind => 'Väljas: need avanevad tavaliste märkmetena';
   @override
   String get featureOffTranscription =>
       'Väljas: transkribeerimistoimingut pole; helimärkmeid saab endiselt '
@@ -5760,7 +5923,7 @@ final class EstonianStrings extends Strings {
   @override
   String get flashcardsBuried => 'Edasi lükatud';
   @override
-  String get flashcardsLeech => 'Probleemne kaart';
+  String get flashcardsLeech => 'Raske';
   @override
   String get flashcardsSentence => 'Lause';
   @override
@@ -5861,11 +6024,12 @@ final class EstonianStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Paki kohta. 0 ei näita uusi kaarte.';
   @override
-  String get settingsSuspendLeeches => 'Peata probleemsed kaardid';
+  String get settingsSuspendLeeches => 'Peata rasked kaardid';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Kaart, mis on unustatud $lapses korda, märgitakse probleemseks; see '
-      'valik peatab selle ka.';
+      'Kaarti, mille oled $lapses korda unustanud, enam ei näidata.';
+  @override
+  String get settingsStudyStartOver => 'Alusta otsast';
   @override
   String get settingsResetAllReviews => 'Lähtesta kõik kordamised';
   @override
@@ -6730,8 +6894,7 @@ final class EstonianStrings extends Strings {
   @override
   String get shelfYourLibrary => 'sinu raamatukogu';
   @override
-  String get featureOffCatalogs =>
-      'Katalooge pole: ainult raamatukogu enda raamatud.';
+  String get featureOffCatalogs => 'Väljas: ainult raamatukogu enda raamatud';
   @override
   String get shelfAddCatalog => 'Lisa kataloog';
   @override

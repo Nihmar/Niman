@@ -65,8 +65,11 @@ final class NorwegianStrings extends Strings {
   @override
   String get trashTitle => 'Papirkorg';
   @override
-  String get trashSubtitle =>
-      'Slettinger flyttes til .trash/ (av = permanent sletting)';
+  String get trashOpenTitle => 'Åpne papirkorgen';
+  @override
+  String get trashUseTitle => 'Bruk papirkorgen';
+  @override
+  String get trashSubtitle => 'Når dette er av, er sletting permanent';
   @override
   String get trashAutoEmptyTitle => 'Tøm papirkorgen automatisk';
   @override
@@ -102,26 +105,94 @@ final class NorwegianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Tastatur ved åpning';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Vis tastaturet så snart et notat åpnes (av = ved første trykk)';
+      'Viser tastaturet så snart et notat åpnes. Når dette er av: ved første '
+      'trykk.';
   @override
   String get editorKindSource => 'Markdown-kilde';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdown-kilde, som skrevet';
+  String get editorKindSourceSubtitle =>
+      'Teksten med symbolene sine, som # og **';
   @override
   String get editorKindWysiwygSubtitle => 'Formatert tekst, redigeres direkte';
   @override
+  String get editorKindLastOn => 'Minst én editor må være på';
+  @override
   String get settingsFolderToCreate => 'opprettes';
+  @override
+  String get settingsFolderOnUse =>
+      'En mappe som mangler, opprettes første gang den trengs.';
+  @override
+  String get settingsFolderIsFile => 'Det finnes en fil med dette navnet';
+  @override
+  String get settingsFolderUnreadable => 'Kan ikke leses';
   @override
   String get settingsSearchHint => 'Søk i innstillinger';
   @override
   String settingsSearchResults(int count) =>
       count == 1 ? '1 innstilling funnet' : '$count innstillinger funnet';
   @override
+  String get settingsSearchNothing =>
+      'Ingen innstilling heter dette. Prøv et kortere ord, eller åpne:';
+  @override
+  String get settingsSearchFeaturesHint => 'Alt du kan slå på';
+  @override
+  String get settingsWordsThemes => 'mørk, lys, mørkt tema, nattmodus, farger';
+  @override
+  String get settingsWordsTextSize =>
+      'stor tekst, liten tekst, zoom, forstørre, større bokstaver';
+  @override
+  String get settingsWordsSpelling =>
+      'staving, rettskriving, skrivefeil, feil, rød understreking';
+  @override
+  String get settingsWordsSync =>
+      'sikkerhetskopi, backup, sky, passord, konto, andre enheter';
+  @override
+  String get settingsWordsShortcuts =>
+      'taster, tastekombinasjoner, hurtigtaster';
+  @override
+  String get settingsWordsFolders => 'sti, plassering, hvor filer lagres';
+  @override
+  String get settingsWordsClock => 'klokke, tid';
+  @override
+  String get settingsWordsTray => 'minimere, bakgrunn, ikon, lukkeknapp';
+  @override
+  String get settingsWordsFeatures =>
+      'forvalg, slå på, slå av, skjule, forenkle';
+  @override
+  String get settingsWordsAbout =>
+      'om, versjon, informasjon, hjelp, meld fra om et problem';
+  @override
+  String get settingsWordsProperties => 'metadata, topptekst, felt';
+  @override
+  String get settingsWordsOcr => 'skanne, bilde, foto, tekst fra bilder';
+  @override
+  String get settingsWordsTranscription =>
+      'stemme, diktering, tale til tekst, opptak';
+  @override
+  String get settingsWordsTrash =>
+      'gjenopprette, slettede notater, gamle versjoner, angre';
+  @override
+  String get settingsWordsReminders => 'varsler, påminnelser, alarm';
+  @override
+  String get settingsWordsNavigation =>
+      'nederste linje, faner, meny, startside';
+  @override
+  String get settingsWordsStudy =>
+      'flashkort, spredt repetisjon, kortstokker, repetere';
+  @override
+  String get settingsWordsIndex =>
+      'reparere, manglende notater, søket finner ingenting';
+  @override
+  String get settingsWordsDictionaries =>
+      'betydning, definisjon, slå opp, ordforråd';
+  @override
   String get settingsToggleOn => 'På';
   @override
   String get settingsToggleOff => 'Av';
+  @override
+  String settingTurnOnFirst(String setting) => 'Slå på «$setting» først';
   @override
   String get switchToWysiwygTooltip => 'Bytt til WYSIWYG-editoren';
   @override
@@ -133,9 +204,13 @@ final class NorwegianStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Utseende';
+  String get settingsSectionAppearance => 'Utseende og lesing';
   @override
   String get settingsSectionEditor => 'Editor';
+  @override
+  String get settingsEditorLook => 'Editorens utseende';
+  @override
+  String get settingsEditorTidy => 'Opprydding i Markdown';
   @override
   String get settingsSectionReminders => 'Påminnelser';
   @override
@@ -149,15 +224,55 @@ final class NorwegianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'gjelder bare for dette biblioteket';
   @override
-  String get settingsGroupMaintenance => 'Vedlikehold';
+  String get settingsGroupAppHint => 'gjelder for alle biblioteker';
+  @override
+  String get settingsAreaGeneral => 'Generelt';
+  @override
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Språk, varslingsområde, oppdateringer' : 'Språk, oppdateringer';
+  @override
+  String get settingsAreaHelp => 'Hjelp og info';
+  @override
+  String get settingsHelpHint =>
+      'Kommandoer, Markdown-jukselapp, endringslogg, diagnostikk';
+  @override
+  String get settingsAppearanceHint => 'Tekst, bøker, tegneserier';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostikk';
+  @override
+  String get settingsAreaJournal => 'Dagbok og kalender';
+  @override
+  String get settingsJournalHint => 'Innlegg, hendelser, påminnelser';
+  @override
+  String get settingsAreaIndex => 'Indeks og søk';
+  @override
+  String get settingsIndexHint => 'PDF-er og bøker, reparasjon av indeksen';
+  @override
+  String get settingsSectionSearchMisses => 'Hvis søket ikke finner et notat';
+  @override
+  String get reindexSubtitle =>
+      'Leser notatene fra disken på nytt. Prøv dette først.';
+  @override
+  String get rebuildIndexSubtitle =>
+      'Begynner helt på nytt. Notatene røres ikke.';
+  @override
+  String get settingsAreaTransfer => 'Import, konvertering, eksport';
+  @override
+  String get settingsSectionImport => 'Import';
+  @override
+  String get settingsSectionConvert => 'Konvertering';
+  @override
+  String get settingsSectionCalendars => 'Kalendere';
+  @override
+  String get settingsScopeDevice => 'bare på denne enheten';
+  @override
+  String get settingsScopeLibrary => 'for dette biblioteket, på alle enheter';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Mapper og stier';
   @override
   String get settingsAreaTrashHistory => 'Papirkorg og historikk';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostikk og info';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Krever et tilkoblet fysisk tastatur';
@@ -175,6 +290,8 @@ final class NorwegianStrings extends Strings {
       'Niman $version er tilgjengelig';
   @override
   String get updateUpToDate => 'Niman er oppdatert';
+  @override
+  String get updateNoneFound => 'Ingen ny versjon funnet ennå';
   @override
   String get updateCheckFailed => 'Kunne ikke se etter oppdateringer';
   @override
@@ -1070,6 +1187,8 @@ final class NorwegianStrings extends Strings {
   String get epubStatusClockTitle => 'Klokke i fullskjerm';
   @override
   String get epubStatusBatteryTitle => 'Batteri i fullskjerm';
+  @override
+  String get epubStatusSubtitle => 'Mens du leser en bok i fullskjerm';
 
   // Books: read aloud (#1276).
   @override
@@ -2182,8 +2301,8 @@ final class NorwegianStrings extends Strings {
   String get reminderShowTokensTitle => 'Tags i påminnelsevarsler';
   @override
   String get reminderShowTokensSubtitle =>
-      'Behold +prosjekt, @kontekst og #tag i varslsteksten. Av viser bare '
-      'oppgaven du skrev.';
+      'Beholder +prosjekt, @kontekst og #tag i varselet. Når dette er av: '
+      'bare teksten i oppgaven.';
   @override
   String get todoReminderFixAction => 'Åpne innstillinger';
   @override
@@ -3040,7 +3159,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get pdfPaperTitle => 'PDF-papir';
   @override
-  String get pdfPaperSubtitle => 'Arket en eksportert PDF skrives ut på';
+  String get pdfPaperSubtitle =>
+      'Arket en eksportert PDF skrives ut på, for alle biblioteker';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override
@@ -3632,7 +3752,7 @@ final class NorwegianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Versjoner som beholdes';
   @override
-  String get historyVersionsSubtitle => 'Per notat, i .history/';
+  String get historyVersionsSubtitle => 'For hvert notat';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Ingen' : '$count';
   @override
@@ -3640,6 +3760,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Mens du skriver; når du begynner å redigere et notat, lagres alltid én';
+  @override
+  String get historyIntervalOff => 'Ingen versjoner tas vare på';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override
@@ -3766,8 +3888,6 @@ final class NorwegianStrings extends Strings {
   String get transcriptionReplace => 'Erstatt';
   @override
   String get settingsSectionSync => 'Synkronisering';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Ikke satt opp for dette biblioteket';
   @override
@@ -4830,7 +4950,7 @@ final class NorwegianStrings extends Strings {
   String get ocrLanguageTitle => 'Standardspråk';
 
   @override
-  String get ocrAlsoTitle => 'Også';
+  String get ocrAlsoTitle => 'Andre språk';
 
   @override
   String get ocrAlsoSubtitle => 'For sider som blander to språk';
@@ -5320,9 +5440,8 @@ final class NorwegianStrings extends Strings {
   String get featureNameWidgets => 'Startskjermwidgeter';
   @override
   String get featuresDescription =>
-      'Hva dette biblioteket bruker. Slått av skjules det overalt, og '
-      'arbeidet i bakgrunnen stopper; ingenting i filene dine endres eller '
-      'slettes.';
+      'Hva dette biblioteket bruker. Å slå av noe sletter ingenting fra '
+      'filene dine.';
   @override
   String get featuresPresetLabel => 'Forhåndsvalg';
   @override
@@ -5356,8 +5475,55 @@ final class NorwegianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Krever $feature';
   @override
-  String get featureOffSearch =>
-      'Av: ingen søkeskjerm eller søkekommandoer; indeksen føres fortsatt';
+  String get featureAboutSearch => 'Finner ord i alle notatene dine';
+  @override
+  String get featureAboutQuickNote => 'Ett notat som alltid er for hånden';
+  @override
+  String get featureAboutTemplates => 'Nye notater som er utfylt fra start';
+  @override
+  String get featureAboutCapture => 'Lagrer nettsider og sitater som notater';
+  @override
+  String get featureAboutTodo => 'Ting å gjøre i todo.txt, med påminnelser';
+  @override
+  String get featureAboutJournal => 'Ett notat om dagen';
+  @override
+  String get featureAboutCalendar =>
+      'Hendelser i calendar.txt, med påminnelser';
+  @override
+  String get featureAboutLists => 'Notater med punkter du kan krysse av';
+  @override
+  String get featureAboutShopping => 'Hva du skal kjøpe, og hvor mye';
+  @override
+  String get featureAboutAudio => 'Lydopptak lagret i et notat';
+  @override
+  String get featureAboutTranscription => 'Gjør taleopptak om til tekst';
+  @override
+  String get featureAboutSlides => 'Notater vist som en presentasjon';
+  @override
+  String get featureAboutFlashcards =>
+      'Kort med spørsmål og svar, for å lære utenat';
+  @override
+  String get featureAboutKanban =>
+      'Kort som flytter fra kolonne til kolonne etter hvert som arbeidet går '
+      'framover';
+  @override
+  String get featureAboutReaders =>
+      'Åpner PDF-er, bøker og tegneserier i Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Uthevinger og kommentarer til det du leser';
+  @override
+  String get featureAboutCatalogs =>
+      'Finner og laster ned bøker fra nettkataloger';
+  @override
+  String get featureAboutOcr => 'Leser teksten i bilder og skanninger';
+  @override
+  String get featureAboutHome => 'En startside med flisene du velger';
+  @override
+  String get featureAboutWidgets =>
+      'Oppgavene og notatene dine på telefonens startskjerm';
+  @override
+  String get featureOffSearch => 'Av: ingen søkeskjerm eller søkekommandoer';
   @override
   String get featureOffQuickNote => 'Av: delt tekst går til Importer i stedet';
   @override
@@ -5375,8 +5541,7 @@ final class NorwegianStrings extends Strings {
   String get featureOffCalendar =>
       'Av: calendar.txt forblir en vanlig fil; ingen påminnelser om hendelser';
   @override
-  String get featureOffKind =>
-      'Av: disse notatene åpnes som vanlig Markdown; type: beholdes';
+  String get featureOffKind => 'Av: de åpnes som vanlige notater';
   @override
   String get featureOffTranscription =>
       'Av: ingen transkripsjonshandling; lydnotater kan fortsatt tas opp og '
@@ -5807,7 +5972,7 @@ final class NorwegianStrings extends Strings {
   @override
   String get flashcardsBuried => 'Utsatt';
   @override
-  String get flashcardsLeech => 'Igle';
+  String get flashcardsLeech => 'Vanskelig';
   @override
   String get flashcardsSentence => 'Setning';
   @override
@@ -5907,11 +6072,12 @@ final class NorwegianStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Per kortstokk. 0 viser ingen nye kort.';
   @override
-  String get settingsSuspendLeeches => 'Sett igler på pause';
+  String get settingsSuspendLeeches => 'Sett vanskelige kort på pause';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Et kort som er glemt $lapses ganger, merkes som igle; dette valget '
-      'setter det også på pause.';
+      'Et kort du har glemt $lapses ganger, dukker ikke opp lenger.';
+  @override
+  String get settingsStudyStartOver => 'Begynn på nytt';
   @override
   String get settingsResetAllReviews => 'Nullstill all repetisjon';
   @override
@@ -6783,8 +6949,7 @@ final class NorwegianStrings extends Strings {
   @override
   String get shelfYourLibrary => 'ditt bibliotek';
   @override
-  String get featureOffCatalogs =>
-      'Ingen kataloger: bare bibliotekets egne bøker.';
+  String get featureOffCatalogs => 'Av: bare bibliotekets egne bøker';
   @override
   String get shelfAddCatalog => 'Legg til katalog';
   @override

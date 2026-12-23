@@ -4,14 +4,17 @@
 // the command it collides with; the text fields' own keys may be taken
 // after a warning; the map is kept in the device's settings.
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/core/language.dart';
 import 'package:niman/src/editor/toolbar_item.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/keyboard_shortcuts.dart';
 import 'package:niman/src/ui/strings.dart';
 
+import '../fakes/app_font.dart';
 import '../fakes/fake_library_session.dart';
 
 void main() {
@@ -296,5 +299,150 @@ void main() {
     await tester.pumpAndSettle();
     expect(AppKeyMap.current.value, KeyMap.defaults);
     expect(session.keyMapJson, '{}');
+  });
+
+  // At 320 wide and text at 1.6 the names were a letter a line beside "No
+  // shortcut", and the restore button's words left "S…" of the title.
+  group('on a narrow screen', () {
+    setUpAll(loadAppFont);
+    tearDown(() => AppLanguages.choice = AppLanguage.system);
+
+    Future<void> pumpAt(
+      WidgetTester tester, {
+      required double width,
+      double textScale = 1,
+    }) async {
+      tester.view.physicalSize = Size(width, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          // Another language, another page: nothing of the last one stays.
+          key: UniqueKey(),
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(textScale)),
+            child: child!,
+          ),
+          home: KeyboardShortcutsScreen(controller: session),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    RenderParagraph paragraph(WidgetTester tester, Finder text) =>
+        tester.renderObject<RenderParagraph>(
+          find.descendant(
+            of: text,
+            matching: find.byType(RichText),
+            matchRoot: true,
+          ),
+        );
+
+    /// The row of [command], its name and what is beside it.
+    (Finder name, Finder keys) partsOf(AppCommand command) {
+      final row = find.byKey(shortcutRowKey(command));
+      final keys = AppKeyMap.current.value.bindingOf(command);
+      return (
+        find.descendant(of: row, matching: find.text(appCommandLabel(command))),
+        find.descendant(
+          of: row,
+          matching: find.text(
+            keys == null ? AppStrings.shortcutNone : describeActivator(keys),
+          ),
+        ),
+      );
+    }
+
+    for (final textScale in [1.6, 2.0]) {
+      testWidgets('a name keeps its words whole, the keys under it when they '
+          'do not fit beside it (320 wide, text at $textScale)', (
+        tester,
+      ) async {
+        for (final language in [AppLanguage.english, AppLanguage.italian]) {
+          AppLanguages.choice = language;
+          await pumpAt(tester, width: 320, textScale: textScale);
+          expect(tester.takeException(), isNull);
+          var under = 0;
+          for (final command in AppCommand.values) {
+            final (name, keys) = partsOf(command);
+            final text = paragraph(tester, name);
+            expect(
+              text.getMinIntrinsicWidth(double.infinity),
+              lessThanOrEqualTo(text.constraints.maxWidth),
+              reason: 'a word broken: ${appCommandLabel(command)}',
+            );
+            if (tester.getRect(keys).top >= tester.getRect(name).bottom) {
+              under++;
+            } else {
+              expect(
+                text.getMaxIntrinsicWidth(double.infinity),
+                lessThanOrEqualTo(text.size.width + 0.5),
+                reason: 'beside the keys, on one line',
+              );
+            }
+          }
+          expect(under, greaterThan(0));
+        }
+      });
+    }
+
+    testWidgets('no language overflows at 320 wide and text at 2', (
+      tester,
+    ) async {
+      for (final language in AppLanguages.supported) {
+        AppLanguages.choice = language;
+        await pumpAt(tester, width: 320, textScale: 2);
+        expect(tester.takeException(), isNull, reason: language.id);
+      }
+    });
+
+    testWidgets('the title is whole at 360 wide, in every language', (
+      tester,
+    ) async {
+      for (final language in AppLanguages.supported) {
+        AppLanguages.choice = language;
+        await pumpAt(tester, width: 360);
+        final title = find.descendant(
+          of: find.byType(AppBar),
+          matching: find.text(AppStrings.keyboardShortcutsTitle),
+        );
+        final text = paragraph(tester, title);
+        expect(text.didExceedMaxLines, isFalse, reason: language.id);
+        expect(
+          text.size.width + 0.5,
+          greaterThanOrEqualTo(text.getMaxIntrinsicWidth(double.infinity)),
+          reason: language.id,
+        );
+        // On the screen, not past the bar's edge, and at its own size.
+        final shown = tester.getRect(title);
+        expect(shown.right, lessThanOrEqualTo(360), reason: language.id);
+        expect(shown.width, closeTo(text.size.width, 0.5), reason: language.id);
+      }
+    });
+  });
+
+  testWidgets('on a wide window the keys stay at the end of the line', (
+    tester,
+  ) async {
+    await pump(tester);
+    for (final command in [AppCommand.newNote, AppCommand.welcomeDeck]) {
+      final row = find.byKey(shortcutRowKey(command));
+      final name = tester.getRect(
+        find.descendant(of: row, matching: find.text(appCommandLabel(command))),
+      );
+      final keys = AppKeyMap.current.value.bindingOf(command);
+      final shown = tester.getRect(
+        find.descendant(
+          of: row,
+          matching: keys == null
+              ? find.text(AppStrings.shortcutNone)
+              : find.byType(ShortcutKeys),
+        ),
+      );
+      expect(shown.center.dy, closeTo(name.center.dy, 1));
+      // The two slots after the keys, and the row's own margin.
+      expect(shown.right, closeTo(900 - 24 - 72, 0.5));
+    }
   });
 }

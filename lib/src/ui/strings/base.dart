@@ -28,6 +28,8 @@ abstract base class Strings {
 
   // Settings: editor toggles.
   String get trashTitle;
+  String get trashOpenTitle;
+  String get trashUseTitle;
   String get trashSubtitle;
   String get trashAutoEmptyTitle;
   String get trashAutoEmptySubtitle;
@@ -47,11 +49,40 @@ abstract base class Strings {
   String get editorKindWysiwyg;
   String get editorKindSourceSubtitle;
   String get editorKindWysiwygSubtitle;
+  String get editorKindLastOn;
   String get settingsFolderToCreate;
+  String get settingsFolderOnUse;
+  String get settingsFolderIsFile;
+  String get settingsFolderUnreadable;
   String get settingsSearchHint;
   String settingsSearchResults(int count);
+  String get settingsSearchNothing;
+  String get settingsSearchFeaturesHint;
+  // What people type in the settings search for a page or a row that is
+  // called something else: phrases separated by commas, in the words of the
+  // language rather than translated from the English.
+  String get settingsWordsThemes;
+  String get settingsWordsTextSize;
+  String get settingsWordsSpelling;
+  String get settingsWordsSync;
+  String get settingsWordsShortcuts;
+  String get settingsWordsFolders;
+  String get settingsWordsClock;
+  String get settingsWordsTray;
+  String get settingsWordsFeatures;
+  String get settingsWordsAbout;
+  String get settingsWordsProperties;
+  String get settingsWordsOcr;
+  String get settingsWordsTranscription;
+  String get settingsWordsTrash;
+  String get settingsWordsReminders;
+  String get settingsWordsNavigation;
+  String get settingsWordsStudy;
+  String get settingsWordsIndex;
+  String get settingsWordsDictionaries;
   String get settingsToggleOn;
   String get settingsToggleOff;
+  String settingTurnOnFirst(String setting);
   String get switchToWysiwygTooltip;
   String get switchToSourceTooltip;
   String get switchToSourceLabel;
@@ -60,6 +91,10 @@ abstract base class Strings {
   // Settings: the section headings the list is grouped under.
   String get settingsSectionAppearance;
   String get settingsSectionEditor;
+
+  // The Editor area's sections.
+  String get settingsEditorLook;
+  String get settingsEditorTidy;
   String get settingsSectionReminders;
   String get keyboardShortcutsTitle;
 
@@ -67,12 +102,46 @@ abstract base class Strings {
   String get settingsGroupApp;
   String settingsGroupLibrary(String name);
   String get settingsGroupLibraryHint;
-  String get settingsGroupMaintenance;
+  String get settingsGroupAppHint;
+  String get settingsAreaGeneral;
+
+  /// Under General in the list: what is in it, `tray` where there is one.
+  String settingsGeneralHint({required bool tray});
+  String get settingsAreaHelp;
+
+  /// Under Help and info in the list: what is in it.
+  String get settingsHelpHint;
+
+  /// Under Look and reading in the list, with the readers on.
+  String get settingsAppearanceHint;
+  String get settingsSectionDiagnostics;
+  String get settingsAreaJournal;
+
+  /// Under Journal and calendar in the list, with all it is about on.
+  String get settingsJournalHint;
+  String get settingsAreaIndex;
+
+  /// Under Index and search in the list, with the search on.
+  String get settingsIndexHint;
+
+  /// Over the two ways of reading the notes into the index again.
+  String get settingsSectionSearchMisses;
+  String get reindexSubtitle;
+  String get rebuildIndexSubtitle;
+  String get settingsAreaTransfer;
+  String get settingsSectionImport;
+  String get settingsSectionConvert;
+  String get settingsSectionCalendars;
+
+  // Under a settings section: where its rows are kept.
+  String get settingsScopeDevice;
+  String get settingsScopeLibrary;
+
+  // Under a settings section: where its rows are kept.
 
   // Settings home rows.
   String get settingsAreaFolders;
   String get settingsAreaTrashHistory;
-  String get settingsAreaDiagnostics;
   String get settingsAreaKeyboardDisabled;
   String get settingsSectionUpdates;
   String get autoUpdateTitle;
@@ -80,6 +149,7 @@ abstract base class Strings {
   String get checkForUpdatesTitle;
   String updateAvailableMessage(Object version);
   String get updateUpToDate;
+  String get updateNoneFound;
   String get updateCheckFailed;
   String get updateInstallerStarted;
   String updateDownloading(Object percent);
@@ -428,6 +498,7 @@ abstract base class Strings {
   // Books: the clock and the battery in full screen (#1414).
   String get epubStatusClockTitle;
   String get epubStatusBatteryTitle;
+  String get epubStatusSubtitle;
 
   // Books: read aloud (#1276).
   String get readAloud;
@@ -2006,6 +2077,7 @@ abstract base class Strings {
   String historyVersionsValue(int count);
   String get historyIntervalTitle;
   String get historyIntervalSubtitle;
+  String get historyIntervalOff;
   String historyIntervalValue(int minutes);
   String get settingsSectionTranscription;
   String get transcriptionModelTitle;
@@ -2076,7 +2148,6 @@ abstract base class Strings {
   /// The decimal separator of the language's numbers (`1.5` / `1,5`).
   String get decimalSeparator;
   String get settingsSectionSync;
-  String get syncWebDavTitle;
   String get syncNotConfigured;
   String get syncNeverSynced;
   String syncLastSynced(String when);
@@ -2915,6 +2986,26 @@ abstract base class Strings {
   String get featuresSectionReading;
   String get featuresSectionAround;
   String featureNeeds(String feature);
+  String get featureAboutSearch;
+  String get featureAboutQuickNote;
+  String get featureAboutTemplates;
+  String get featureAboutCapture;
+  String get featureAboutTodo;
+  String get featureAboutJournal;
+  String get featureAboutCalendar;
+  String get featureAboutLists;
+  String get featureAboutShopping;
+  String get featureAboutAudio;
+  String get featureAboutTranscription;
+  String get featureAboutSlides;
+  String get featureAboutFlashcards;
+  String get featureAboutKanban;
+  String get featureAboutReaders;
+  String get featureAboutAnnotations;
+  String get featureAboutCatalogs;
+  String get featureAboutOcr;
+  String get featureAboutHome;
+  String get featureAboutWidgets;
   String get featureOffSearch;
   String get featureOffQuickNote;
   String get featureOffTemplates;
@@ -3140,6 +3231,7 @@ abstract base class Strings {
   String get settingsNewCardsPerDayHint;
   String get settingsSuspendLeeches;
   String settingsSuspendLeechesHint(int lapses);
+  String get settingsStudyStartOver;
   String get settingsResetAllReviews;
   String get resetAllReviewsTitle;
   String get resetAllReviewsBody;

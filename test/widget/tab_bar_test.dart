@@ -92,8 +92,8 @@ void main() {
     // Go to the Settings tab and back: the tree keeps its expansion.
     await openPlace(tester, 'settings');
     await settle(tester);
-    // The first section heading: what the settings list opens on.
-    expect(find.text(AppStrings.settingsSectionAppearance), findsOne);
+    // The first area: what the settings list opens on.
+    expect(find.text(AppStrings.settingsAreaGeneral), findsOne);
     await tester.tap(find.byKey(const Key('tab-files')));
     await settle(tester);
     expect(noteRow('Docs'), findsOne);

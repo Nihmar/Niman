@@ -1600,9 +1600,7 @@ void main() {
       expect(find.text(AppStrings.tabSettings.toUpperCase()), findsOne);
 
       await tester.tap(find.byKey(const Key('search-phone-command-newNote')));
-      await tester.tap(
-        find.byKey(const Key('search-phone-setting-New note folder')),
-      );
+      await tester.tap(find.text('New note folder'));
       expect(choices, hasLength(2));
       expect(
         (choices.first as PaletteCommandChoice).command,

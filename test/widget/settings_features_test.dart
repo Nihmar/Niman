@@ -5,23 +5,29 @@
 // introduction above the presets (recorded when the screen is left, never
 // when it opens), and *Show this introduction again*.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/settings/feature_preset.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/features_introduction.dart';
 import 'package:niman/src/core/settings/library_features.dart';
+import 'package:niman/src/dictionary/dictionary_providers.dart';
 import 'package:niman/src/todo/reminder_cancellation.dart';
 import 'package:niman/src/ui/feature_names.dart';
+import 'package:niman/src/ui/features/feature_row_text.dart';
 import 'package:niman/src/ui/features/settings_features.dart';
 import 'package:niman/src/ui/features_link.dart';
 import 'package:niman/src/ui/settings.dart';
 import 'package:niman/src/ui/settings_area_features.dart';
 import 'package:niman/src/ui/settings_areas.dart';
+import 'package:niman/src/ui/settings_convert.dart';
 import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/settings_keys.dart';
+import 'package:niman/src/ui/settings_search.dart';
 import 'package:niman/src/ui/strings.dart';
 
 import '../fakes/fake_library_session.dart';
+import '../fakes/idle_dictionary_installation.dart';
 
 void main() {
   late FakeLibrarySession controller;
@@ -41,12 +47,20 @@ void main() {
     WidgetTester tester, {
     SettingsHost host = const SettingsHost(),
     Size size = const Size(900, 2000),
+    double textScale = 1,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
+    // A second pump in one test starts over from the home route.
+    await tester.pumpWidget(const SizedBox());
     await tester.pumpWidget(
       MaterialApp(
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(textScale)),
+          child: child!,
+        ),
         home: Builder(
           builder: (context) => Scaffold(
             body: Center(
@@ -189,10 +203,57 @@ void main() {
       expect(
         find.descendant(
           of: rowOf(LibraryFeature.transcription),
-          matching: find.text(AppStrings.featureOffTranscription),
+          matching: find.text(featureAbout(LibraryFeature.transcription)),
         ),
         findsOneWidget,
       );
+      expect(find.textContaining('Needs '), findsNothing);
+    });
+
+    testWidgets('every row says what the feature does, and what off means '
+        'only while it is off', (tester) async {
+      Finder inRow(LibraryFeature feature, String text) =>
+          find.descendant(of: rowOf(feature), matching: find.text(text));
+
+      await pump(tester);
+      for (final feature in LibraryFeature.values) {
+        await tester.ensureVisible(rowOf(feature));
+        expect(inRow(feature, featureAbout(feature)), findsOneWidget);
+        expect(inRow(feature, featureOffLine(feature)), findsNothing);
+      }
+
+      await flip(tester, LibraryFeature.capture);
+      const capture = LibraryFeature.capture;
+      expect(inRow(capture, featureAbout(capture)), findsOneWidget);
+      expect(inRow(capture, featureOffLine(capture)), findsOneWidget);
+      // The other rows keep to what they do.
+      expect(
+        inRow(LibraryFeature.search, featureOffLine(LibraryFeature.search)),
+        findsNothing,
+      );
+    });
+
+    testWidgets('holds on the narrowest phone with the largest text', (
+      tester,
+    ) async {
+      for (final scale in [1.0, 1.6, 2.0]) {
+        await pump(
+          tester,
+          size: const Size(320, 568),
+          textScale: scale,
+          host: const SettingsHost(introduction: FeaturesIntroduction.existing),
+        );
+        expect(tester.takeException(), isNull, reason: 'at $scale');
+        await tester.scrollUntilVisible(
+          rowOf(LibraryFeature.widgets),
+          200,
+          scrollable: find.descendant(
+            of: find.byKey(const Key('features-list')),
+            matching: find.byType(Scrollable),
+          ),
+        );
+        expect(tester.takeException(), isNull, reason: 'at $scale');
+      }
     });
 
     testWidgets('an off child stays off when its parent comes back', (
@@ -223,18 +284,65 @@ void main() {
       );
       expect(opacity.opacity, lessThan(1));
 
-      // Custom is the strip's last chip.
-      final custom = tester.getTopLeft(
+      // Custom is the strip's last chip, on whichever line it falls.
+      final custom = tester.getRect(
         find.byKey(const Key('feature-preset-custom')),
       );
       for (final preset in FeaturePreset.values) {
+        final at = tester.getRect(
+          find.byKey(Key('feature-preset-${preset.name}')),
+        );
         expect(
-          tester
-              .getTopLeft(find.byKey(Key('feature-preset-${preset.name}')))
-              .dx,
-          lessThan(custom.dx),
+          at.top < custom.top || at.top == custom.top && at.left < custom.left,
+          isTrue,
+          reason: preset.name,
         );
       }
+    });
+
+    testWidgets('the chips wrap where one line is too narrow, and none is '
+        'cut at the edge', (tester) async {
+      for (final width in [320.0, 360.0, 680.0]) {
+        await pump(tester, size: Size(width, 1200));
+        for (final name in [
+          for (final preset in FeaturePreset.values) preset.name,
+          'custom',
+        ]) {
+          final at = tester.getRect(find.byKey(Key('feature-preset-$name')));
+          expect(at.left, greaterThanOrEqualTo(0), reason: '$name at $width');
+          expect(at.right, lessThanOrEqualTo(width), reason: '$name at $width');
+        }
+      }
+    });
+
+    testWidgets('a check marks the selected chip, and no chip moves when it '
+        'changes', (tester) async {
+      Finder checkIn(String name) => find.descendant(
+        of: find.byKey(Key('feature-preset-$name')),
+        matching: find.byIcon(Icons.check),
+      );
+      List<Rect> places() => [
+        for (final name in [
+          for (final preset in FeaturePreset.values) preset.name,
+          'custom',
+        ])
+          tester.getRect(find.byKey(Key('feature-preset-$name'))),
+      ];
+
+      await pump(tester, size: const Size(360, 1200));
+      expect(checkIn('everything'), findsOneWidget);
+      expect(checkIn('writing'), findsNothing);
+      final before = places();
+
+      await tester.tap(find.byKey(const Key('feature-preset-writing')));
+      await tester.pumpAndSettle();
+      expect(checkIn('everything'), findsNothing);
+      expect(checkIn('writing'), findsOneWidget);
+      expect(places(), before);
+
+      await flip(tester, LibraryFeature.journal);
+      expect(checkIn('custom'), findsOneWidget);
+      expect(places(), before);
     });
 
     testWidgets('a preset writes every switch', (tester) async {
@@ -566,6 +674,245 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(SettingsFeaturesScreen), findsOneWidget);
       expect(controller.featuresReviewed, isFalse);
+    });
+  });
+
+  // "Gone from every place it showed" was not true of the settings: only a
+  // feature's own area went, and the folders, the books' look and the .ics
+  // rows stayed.
+  group('the rows of a feature that is off', () {
+    final convert = SettingsConvert(
+      shownNote: () => null,
+      convertNote: (_) async {},
+      convertLibrary: (_) async {},
+      pickAndConvert: (_, {required page}) async {},
+    );
+
+    /// Every row that is a feature's own within an area it is not the whole of.
+    final rows = <(SettingsAreaId, Key, String, LibraryFeature)>[
+      (
+        SettingsAreaId.appearance,
+        SettingsKeys.epubLook,
+        AppStrings.epubLookTitle,
+        LibraryFeature.readers,
+      ),
+      (
+        SettingsAreaId.appearance,
+        SettingsKeys.epubStatusClock,
+        AppStrings.epubStatusClockTitle,
+        LibraryFeature.readers,
+      ),
+      (
+        SettingsAreaId.appearance,
+        SettingsKeys.epubStatusBattery,
+        AppStrings.epubStatusBatteryTitle,
+        LibraryFeature.readers,
+      ),
+      (
+        SettingsAreaId.appearance,
+        SettingsKeys.comicLook,
+        AppStrings.comicLookTitle,
+        LibraryFeature.readers,
+      ),
+      (
+        SettingsAreaId.editor,
+        SettingsKeys.convertHtmlOnPaste,
+        AppStrings.convertHtmlOnPasteTitle,
+        LibraryFeature.capture,
+      ),
+      (
+        SettingsAreaId.dictionaries,
+        SettingsKeys.dictionaryPdfLanguage,
+        AppStrings.dictionaryPdfLanguageTitle,
+        LibraryFeature.readers,
+      ),
+      (
+        SettingsAreaId.folders,
+        SettingsKeys.listFolder,
+        AppStrings.listFolderTitle,
+        LibraryFeature.kindList,
+      ),
+      (
+        SettingsAreaId.folders,
+        SettingsKeys.templateFolder,
+        AppStrings.templateFolderTitle,
+        LibraryFeature.templates,
+      ),
+      (
+        SettingsAreaId.folders,
+        SettingsKeys.templateHelp,
+        AppStrings.templateHelpTitle,
+        LibraryFeature.templates,
+      ),
+      (
+        SettingsAreaId.folders,
+        SettingsKeys.annotationsFolder,
+        AppStrings.annotationsFolderTitle,
+        LibraryFeature.annotations,
+      ),
+      (
+        SettingsAreaId.folders,
+        SettingsKeys.captureFolder,
+        AppStrings.captureFolderTitle,
+        LibraryFeature.capture,
+      ),
+      (
+        SettingsAreaId.folders,
+        SettingsKeys.quickNote,
+        AppStrings.quickNoteTitle,
+        LibraryFeature.quickNote,
+      ),
+      (
+        SettingsAreaId.journal,
+        SettingsKeys.journalFolder,
+        AppStrings.journalFolderTitle,
+        LibraryFeature.journal,
+      ),
+      (
+        SettingsAreaId.journal,
+        SettingsKeys.journalEntryName,
+        AppStrings.journalEntryNameTitle,
+        LibraryFeature.journal,
+      ),
+      (
+        SettingsAreaId.journal,
+        SettingsKeys.journalDayStart,
+        AppStrings.journalDayStartTitle,
+        LibraryFeature.journal,
+      ),
+      (
+        SettingsAreaId.journal,
+        SettingsKeys.journalCalendarNewTab,
+        AppStrings.journalCalendarNewTabTitle,
+        LibraryFeature.journal,
+      ),
+      (
+        SettingsAreaId.journal,
+        SettingsKeys.journalTemplate,
+        AppStrings.journalTemplateTitle,
+        LibraryFeature.templates,
+      ),
+      (
+        SettingsAreaId.journal,
+        SettingsKeys.journalEventTimes,
+        AppStrings.journalEventTimesTitle,
+        LibraryFeature.calendar,
+      ),
+      (
+        SettingsAreaId.journal,
+        SettingsKeys.icsImport,
+        AppStrings.icsImportTitle,
+        LibraryFeature.calendar,
+      ),
+      (
+        SettingsAreaId.journal,
+        SettingsKeys.icsExport,
+        AppStrings.icsExportTitle,
+        LibraryFeature.calendar,
+      ),
+      (
+        SettingsAreaId.searchIndex,
+        SettingsKeys.searchBooks,
+        AppStrings.searchBooksTitle,
+        LibraryFeature.search,
+      ),
+    ];
+
+    /// Pumps [area]'s page.
+    Future<void> pumpPage(WidgetTester tester, SettingsAreaId area) async {
+      tester.view.physicalSize = const Size(900, 4000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final dictionaries = idleDictionaryInstallation();
+      addTearDown(dictionaries.dispose);
+      final host = SettingsHost(convert: convert);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            dictionaryInstallationProvider.overrideWithValue(dictionaries),
+          ],
+          child: MaterialApp(
+            home: settingsAreas(
+              controller: controller,
+              spellCheck: null,
+              transcription: null,
+              keyboardAttached: true,
+              host: host,
+            ).firstWhere((a) => a.id == area).build(null),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    for (final area in {for (final (area, _, _, _) in rows) area}) {
+      testWidgets('leave ${area.name} as the switch is '
+          'flipped, and come back', (tester) async {
+        await pumpPage(tester, area);
+        for (final (_, _, title, feature) in rows.where((r) => r.$1 == area)) {
+          expect(find.text(title), findsOne);
+          controller.features.value = off([feature]);
+          await tester.pumpAndSettle();
+          expect(find.text(title), findsNothing, reason: title);
+          controller.features.value = const Features();
+          await tester.pumpAndSettle();
+          expect(find.text(title), findsOne, reason: title);
+        }
+      });
+    }
+
+    test('are not found by the search', () {
+      final areas = settingsAreas(
+        controller: controller,
+        spellCheck: null,
+        transcription: null,
+        keyboardAttached: true,
+      );
+      Set<Key> found() => {
+        for (final entry in settingsSearchEntries(
+          controller: controller,
+          areas: areas,
+          libraryName: 'Notes',
+          convert: convert,
+        ))
+          entry.rowKey,
+      };
+      for (final (_, key, title, feature) in rows) {
+        controller.features.value = const Features();
+        expect(found(), contains(key), reason: title);
+        controller.features.value = off([feature]);
+        expect(found(), isNot(contains(key)), reason: title);
+      }
+    });
+
+    testWidgets('are the only ones to go: with everything off the core rows '
+        'stay', (tester) async {
+      controller.features.value = off(LibraryFeature.values);
+      await pumpPage(tester, SettingsAreaId.folders);
+      expect(find.text(AppStrings.attachmentsFolderTitle), findsOne);
+      expect(find.text(AppStrings.exportOpensInTitle), findsOne);
+      expect(find.text(AppStrings.libraryPathTitle), findsOne);
+
+      await pumpPage(tester, SettingsAreaId.appearance);
+      expect(find.text(AppStrings.weekStartTitle), findsOne);
+
+      await pumpPage(tester, SettingsAreaId.searchIndex);
+      expect(find.text(AppStrings.rebuildIndexTitle), findsOne);
+
+      await pumpPage(tester, SettingsAreaId.transfer);
+      expect(find.text(AppStrings.importFolderSettingsTitle), findsOne);
+      // Its command is core too: a conversion asks nothing of the readers.
+      expect(find.text(AppStrings.convertBookCommand), findsOne);
+    });
+
+    // The month the journal is read by is the journal's own: only the events
+    // under its days are the calendar's.
+    testWidgets("the journal's calendar keeps its row with the calendar's "
+        'events off', (tester) async {
+      controller.features.value = off([LibraryFeature.calendar]);
+      await pumpPage(tester, SettingsAreaId.journal);
+      expect(find.text(AppStrings.journalCalendarNewTabTitle), findsOne);
+      expect(find.text(AppStrings.journalEventTimesTitle), findsNothing);
     });
   });
 }

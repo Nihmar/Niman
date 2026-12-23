@@ -65,8 +65,11 @@ final class IcelandicStrings extends Strings {
   @override
   String get trashTitle => 'Korpur';
   @override
-  String get trashSubtitle =>
-      'Eyddir hlutir fara í .trash/ (óvirkt = varanleg eyðing)';
+  String get trashOpenTitle => 'Opna korpuna';
+  @override
+  String get trashUseTitle => 'Nota korpuna';
+  @override
+  String get trashSubtitle => 'Ef slökkt er á þessu er eyðing endanleg';
   @override
   String get trashAutoEmptyTitle => 'Tæma korpu sjálfkrafa';
   @override
@@ -101,28 +104,97 @@ final class IcelandicStrings extends Strings {
   String get keyboardOnOpenTitle => 'Lyklaborð við opnun';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Sýnir lyklaborðið þegar athugasraðan er opnuð (óvirkt = við '
-      'fyrstu snertingu)';
+      'Sýnir lyklaborðið um leið og minnismiði opnast. Ef slökkt er á þessu, '
+      'við fyrstu snertingu.';
   @override
   String get editorKindSource => 'Markdown upprunatexti';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
   String get editorKindSourceSubtitle =>
-      'Markdown-kóði, eins og hann er skrifaður';
+      'Textinn með táknum sínum, svo sem # og **';
   @override
   String get editorKindWysiwygSubtitle => 'Forsniðinn texti, breytt á staðnum';
   @override
+  String get editorKindLastOn =>
+      'Að minnsta kosti einn ritill þarf að vera virkur';
+  @override
   String get settingsFolderToCreate => 'búa til';
+  @override
+  String get settingsFolderOnUse =>
+      'Mappa sem vantar er búin til þegar hennar er fyrst þörf.';
+  @override
+  String get settingsFolderIsFile => 'Til er skrá með þessu heiti';
+  @override
+  String get settingsFolderUnreadable => 'Ekki hægt að lesa';
   @override
   String get settingsSearchHint => 'Leita í stillingum';
   @override
   String settingsSearchResults(int count) =>
       count == 1 ? '1 stilling fannst' : '$count stillingar fundust';
   @override
+  String get settingsSearchNothing =>
+      'Engin stilling heitir þetta. Prófaðu styttra orð eða opnaðu:';
+  @override
+  String get settingsSearchFeaturesHint => 'Allt sem hægt er að kveikja á';
+  @override
+  String get settingsWordsThemes =>
+      'dökkt, ljóst, dökkt þema, næturstilling, nótt, litir';
+  @override
+  String get settingsWordsTextSize =>
+      'stór texti, lítill texti, aðdráttur, stækka, stærri stafir';
+  @override
+  String get settingsWordsSpelling =>
+      'stafsetning, innsláttarvillur, villur, rautt undirstrik';
+  @override
+  String get settingsWordsSync =>
+      'öryggisafrit, ský, lykilorð, aðgangur, önnur tæki';
+  @override
+  String get settingsWordsShortcuts =>
+      'lyklar, lyklasamsetningar, flýtilyklar, lyklaborð';
+  @override
+  String get settingsWordsFolders =>
+      'slóð, staðsetning, hvar skrár eru vistaðar';
+  @override
+  String get settingsWordsClock => 'klukka, tími';
+  @override
+  String get settingsWordsTray => 'lágmarka, bakgrunnur, tákn, lokunarhnappur';
+  @override
+  String get settingsWordsFeatures =>
+      'forstilling, kveikja, slökkva, fela, einfalda';
+  @override
+  String get settingsWordsAbout =>
+      'um forritið, útgáfa, upplýsingar, hjálp, tilkynna vandamál';
+  @override
+  String get settingsWordsProperties => 'lýsigögn, haus, reitir';
+  @override
+  String get settingsWordsOcr => 'skanna, ljósmynd, texti úr myndum';
+  @override
+  String get settingsWordsTranscription =>
+      'rödd, upplestur, tal í texta, upptaka';
+  @override
+  String get settingsWordsTrash =>
+      'endurheimta, eyddir minnismiðar, gamlar útgáfur';
+  @override
+  String get settingsWordsReminders => 'tilkynningar, viðvaranir, vekjari';
+  @override
+  String get settingsWordsNavigation =>
+      'neðri stika, flipar, valmynd, upphafssíða';
+  @override
+  String get settingsWordsStudy =>
+      'minnisspjöld, dreifð endurtekning, stokkar, upprifjun';
+  @override
+  String get settingsWordsIndex =>
+      'gera við, minnismiðar sem vantar, leitin finnur ekkert';
+  @override
+  String get settingsWordsDictionaries =>
+      'merking, skilgreining, fletta upp orði, orðaforði';
+  @override
   String get settingsToggleOn => 'Kveikt';
   @override
   String get settingsToggleOff => 'Slökkt';
+  @override
+  String settingTurnOnFirst(String setting) => 'Kveiktu fyrst á „$setting“';
   @override
   String get switchToWysiwygTooltip => 'Skipta yfir í WYSIWYG ritara';
   @override
@@ -134,9 +206,13 @@ final class IcelandicStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Útlit';
+  String get settingsSectionAppearance => 'Útlit og lestur';
   @override
   String get settingsSectionEditor => 'Ritari';
+  @override
+  String get settingsEditorLook => 'Útlit ritarans';
+  @override
+  String get settingsEditorTidy => 'Tiltekt í Markdown';
   @override
   String get settingsSectionReminders => 'Minnisbrot';
   @override
@@ -150,15 +226,55 @@ final class IcelandicStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'gildir eingöngu fyrir þetta bókasafn';
   @override
-  String get settingsGroupMaintenance => 'Úthald';
+  String get settingsGroupAppHint => 'gildir fyrir öll bókasöfn';
+  @override
+  String get settingsAreaGeneral => 'Almennt';
+  @override
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Tungumál, tilkynningasvæði, uppfærslur' : 'Tungumál, uppfærslur';
+  @override
+  String get settingsAreaHelp => 'Hjálp og upplýsingar';
+  @override
+  String get settingsHelpHint =>
+      'Skipanir, Markdown-minnisblað, breytingar, greining';
+  @override
+  String get settingsAppearanceHint => 'Texti, bækur, teiknimyndasögur';
+  @override
+  String get settingsSectionDiagnostics => 'Greining';
+  @override
+  String get settingsAreaJournal => 'Dagbók og dagatal';
+  @override
+  String get settingsJournalHint => 'Færslur, viðburðir, áminningar';
+  @override
+  String get settingsAreaIndex => 'Vísir og leit';
+  @override
+  String get settingsIndexHint => 'PDF-skjöl og bækur, viðgerð á vísinum';
+  @override
+  String get settingsSectionSearchMisses => 'Ef leitin finnur ekki minnismiða';
+  @override
+  String get reindexSubtitle =>
+      'Les minnismiðana aftur af diski. Prófaðu þetta fyrst.';
+  @override
+  String get rebuildIndexSubtitle =>
+      'Byrjar frá grunni. Ekki er hreyft við minnismiðunum.';
+  @override
+  String get settingsAreaTransfer => 'Innflutningur, umbreyting, útflutningur';
+  @override
+  String get settingsSectionImport => 'Innflutningur';
+  @override
+  String get settingsSectionConvert => 'Umbreyting';
+  @override
+  String get settingsSectionCalendars => 'Dagatöl';
+  @override
+  String get settingsScopeDevice => 'aðeins á þessu tæki';
+  @override
+  String get settingsScopeLibrary => 'fyrir þetta bókasafn, á öllum tækjum';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Mapar og slóðir';
   @override
   String get settingsAreaTrashHistory => 'Korpur og tímará';
-  @override
-  String get settingsAreaDiagnostics => 'Greining og upplýsingar';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Þarf eðlilegt lyklaborð sem er tengt';
@@ -175,6 +291,8 @@ final class IcelandicStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Niman $version er fáanlegt';
   @override
   String get updateUpToDate => 'Niman er uppfært';
+  @override
+  String get updateNoneFound => 'Engin ný útgáfa hefur fundist enn';
   @override
   String get updateCheckFailed => 'Ekki tókst að leita að uppfærslum';
   @override
@@ -1087,6 +1205,8 @@ final class IcelandicStrings extends Strings {
   String get epubStatusClockTitle => 'Klukka á fullum skjá';
   @override
   String get epubStatusBatteryTitle => 'Hleðsla á fullum skjá';
+  @override
+  String get epubStatusSubtitle => 'Þegar þú lest bók á fullum skjá';
 
   // Books: read aloud (#1276).
   @override
@@ -2208,8 +2328,8 @@ final class IcelandicStrings extends Strings {
   String get reminderShowTokensTitle => 'Merki í ábendingum minnisbrot';
   @override
   String get reminderShowTokensSubtitle =>
-      'Heldur +verkefni, @aðstæður og #merki í texta ábendingar. Óvirkt '
-      'sýnir aðeins verkefnið sem þú stillti.';
+      'Heldur +verkefni, @samhengi og #merki í tilkynningunni. Ef slökkt er á '
+      'þessu, aðeins texta verkefnisins.';
   @override
   String get todoReminderFixAction => 'Opna stilling';
   @override
@@ -3072,7 +3192,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get pdfPaperTitle => 'Pappír PDF-skjala';
   @override
-  String get pdfPaperSubtitle => 'Örkin sem útflutt PDF er prentuð á';
+  String get pdfPaperSubtitle =>
+      'Örkin sem útflutt PDF er prentuð á, fyrir öll bókasöfn';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override
@@ -3664,7 +3785,7 @@ final class IcelandicStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Fjöldi geymdra útgáfna';
   @override
-  String get historyVersionsSubtitle => 'Fyrir hvert minnisblað, í .history/';
+  String get historyVersionsSubtitle => 'Fyrir hvern minnismiða';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Engar' : '$count';
   @override
@@ -3673,6 +3794,8 @@ final class IcelandicStrings extends Strings {
   String get historyIntervalSubtitle =>
       'Meðan þú skrifar; alltaf er ein geymd þegar byrjað er að breyta '
       'minnisblaði';
+  @override
+  String get historyIntervalOff => 'Engar útgáfur eru geymdar';
   @override
   String historyIntervalValue(int minutes) => '$minutes mín';
   @override
@@ -3793,8 +3916,6 @@ final class IcelandicStrings extends Strings {
   String get transcriptionReplace => 'Skipta út';
   @override
   String get settingsSectionSync => 'Samstilling';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Ekki sett upp fyrir þetta bókasafn';
   @override
@@ -4858,7 +4979,7 @@ final class IcelandicStrings extends Strings {
   String get ocrLanguageTitle => 'Sjálfgefið tungumál';
 
   @override
-  String get ocrAlsoTitle => 'Einnig';
+  String get ocrAlsoTitle => 'Annað tungumál';
 
   @override
   String get ocrAlsoSubtitle => 'Fyrir síður þar sem tvö tungumál blandast';
@@ -5344,9 +5465,8 @@ final class IcelandicStrings extends Strings {
   String get featureNameWidgets => 'Vísar á heimaskjá';
   @override
   String get featuresDescription =>
-      'Hvað þetta bókasafn notar. Þegar slökkt er, er það falið alls staðar '
-      'og vinna þess í bakgrunni stöðvast; engu í skrám þínum er breytt eða '
-      'eytt.';
+      'Hvað þetta bókasafn notar. Ekkert eyðist úr skránum þínum þótt slökkt '
+      'sé á einhverju.';
   @override
   String get featuresPresetLabel => 'Forstilling';
   @override
@@ -5380,9 +5500,57 @@ final class IcelandicStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Þarf $feature';
   @override
+  String get featureAboutSearch => 'Finnur orð í öllum minnismiðum';
+  @override
+  String get featureAboutQuickNote => 'Einn minnismiði alltaf við höndina';
+  @override
+  String get featureAboutTemplates =>
+      'Nýir minnismiðar sem eru þegar útfylltir';
+  @override
+  String get featureAboutCapture =>
+      'Vistar vefsíður og tilvitnanir sem minnismiða';
+  @override
+  String get featureAboutTodo =>
+      'Það sem þarf að gera í todo.txt, með áminningum';
+  @override
+  String get featureAboutJournal => 'Einn minnismiði á dag';
+  @override
+  String get featureAboutCalendar => 'Viðburðir í calendar.txt, með áminningum';
+  @override
+  String get featureAboutLists => 'Minnismiðar með atriðum til að haka við';
+  @override
+  String get featureAboutShopping => 'Hvað á að kaupa og hversu mikið';
+  @override
+  String get featureAboutAudio => 'Raddupptökur í minnismiða';
+  @override
+  String get featureAboutTranscription => 'Breytir raddupptökum í texta';
+  @override
+  String get featureAboutSlides => 'Minnismiðar sýndir sem kynning';
+  @override
+  String get featureAboutFlashcards =>
+      'Spjöld með spurningu og svari, til að læra utan að';
+  @override
+  String get featureAboutKanban =>
+      'Spjöld sem færast úr dálki í dálk eftir því sem verkinu miðar';
+  @override
+  String get featureAboutReaders =>
+      'Opnar PDF-skjöl, bækur og myndasögur í Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Áherslur og athugasemdir við það sem þú lest';
+  @override
+  String get featureAboutCatalogs =>
+      'Finnur og sækir bækur úr bókaskrám á netinu';
+  @override
+  String get featureAboutOcr => 'Les textann í myndum og skönnuðum síðum';
+  @override
+  String get featureAboutHome => 'Upphafssíða með þeim reitum sem þú velur';
+  @override
+  String get featureAboutWidgets =>
+      'Verkefnin þín og minnismiðarnir á heimaskjá símans';
+  @override
   String get featureOffSearch =>
-      'Slökkt: engin leitarskjámynd eða leitarskipanir; vísirinn er enn '
-      'haldinn við';
+      'Slökkt: engin leitarskjámynd eða leitarskipanir';
   @override
   String get featureOffQuickNote =>
       'Slökkt: deildur texti fer í Flytja inn í staðinn';
@@ -5402,9 +5570,7 @@ final class IcelandicStrings extends Strings {
   String get featureOffCalendar =>
       'Slökkt: calendar.txt helst venjuleg skrá; engar áminningar um viðburði';
   @override
-  String get featureOffKind =>
-      'Slökkt: þessir minnismiðar opnast sem venjulegt Markdown; type: er '
-      'haldið';
+  String get featureOffKind => 'Slökkt: þeir opnast sem venjulegir minnismiðar';
   @override
   String get featureOffTranscription =>
       'Slökkt: engin umritunaraðgerð; hljóðminnismiðar eru enn teknir upp og '
@@ -5838,7 +6004,7 @@ final class IcelandicStrings extends Strings {
   @override
   String get flashcardsBuried => 'Frestað';
   @override
-  String get flashcardsLeech => 'Blóðsuga';
+  String get flashcardsLeech => 'Erfitt';
   @override
   String get flashcardsSentence => 'Setning';
   @override
@@ -5938,11 +6104,12 @@ final class IcelandicStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint => 'Á stokk. 0 sýnir engin ný spjöld.';
   @override
-  String get settingsSuspendLeeches => 'Setja blóðsugur í bið';
+  String get settingsSuspendLeeches => 'Setja erfið spjöld í bið';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Spil sem gleymist hefur $lapses sinnum er merkt sem blóðsuga; þessi '
-      'valkostur setur það einnig í bið.';
+      'Spjald sem þú hefur gleymt $lapses sinnum hættir að birtast.';
+  @override
+  String get settingsStudyStartOver => 'Byrja upp á nýtt';
   @override
   String get settingsResetAllReviews => 'Endurstilla alla upprifjun';
   @override
@@ -6815,8 +6982,7 @@ final class IcelandicStrings extends Strings {
   @override
   String get shelfYourLibrary => 'safnið þitt';
   @override
-  String get featureOffCatalogs =>
-      'Engar bókaskrár: aðeins bækur safnsins sjálfs.';
+  String get featureOffCatalogs => 'Slökkt: aðeins bækur safnsins sjálfs';
   @override
   String get shelfAddCatalog => 'Bæta við bókaskrá';
   @override

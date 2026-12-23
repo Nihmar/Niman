@@ -2,18 +2,23 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
+import 'package:niman/src/library/folder_troubles.dart';
+import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/folder_picker.dart';
 import 'package:niman/src/ui/note_picker.dart';
 import 'package:niman/src/ui/settings_area.dart';
+import 'package:niman/src/ui/settings_folder_check.dart';
+import 'package:niman/src/ui/settings_folder_trouble.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/template_help.dart';
 
 /// The Folders and paths area of the settings home (issue #104): where
-/// the library's notes, templates, attachments and captured pages live,
-/// where its exports' dialog opens (#1286), and the library itself.
+/// a new note goes (#850), where the library's lists, templates, attachments
+/// and captured pages live, where its exports' dialog opens (#1286), and the
+/// library itself.
 final class SettingsFoldersPathsScreen extends StatefulWidget {
   /// Creates the screen for [controller]'s library session.
   const new({required this.controller, this.highlight, super.key});
@@ -31,6 +36,7 @@ final class SettingsFoldersPathsScreen extends StatefulWidget {
 
 final class _SettingsFoldersPathsScreenState
     extends State<SettingsFoldersPathsScreen> {
+  NewItemLocation _newItemLocation = NewItemLocation.openNoteFolder;
   String? _listFolder;
   String? _templateFolder;
   String? _attachmentsFolder;
@@ -39,10 +45,13 @@ final class _SettingsFoldersPathsScreenState
   String? _quickNotePath;
   ExportFolder _exportFolder = ExportFolder.system;
 
-  /// The folders the library actually holds, for the "to create" badge:
-  /// a configured value outside this set names a folder that is not
-  /// there yet.
-  Set<String> _folderPaths = const {};
+  /// What is wrong with the folders on disk. One that is not there yet is
+  /// not in here: the line over the rows says it is created on first use.
+  Map<String, FolderTrouble> _troubles = const {};
+
+  late final SettingsFolderCheck _check = SettingsFolderCheck((troubles) {
+    if (mounted) setState(() => _troubles = troubles);
+  });
 
   /// Session events: a library setting changed somewhere else.
   StreamSubscription<int>? _sessionEvents;
@@ -69,10 +78,12 @@ final class _SettingsFoldersPathsScreenState
     final annotationsFolder = await ops.annotationsFolder;
     final captureFolder = await ops.captureFolder;
     final quickNotePath = await ops.quickNotePath;
-    final exportFolder = await widget.controller.librarySettings.exportFolder;
-    final folders = await widget.controller.tree.folders();
+    final settings = widget.controller.librarySettings;
+    final exportFolder = await settings.exportFolder;
+    final newItemLocation = await settings.newItemLocation;
     if (!mounted) return;
     setState(() {
+      _newItemLocation = newItemLocation;
       _listFolder = listFolder;
       _templateFolder = templateFolder;
       _attachmentsFolder = attachmentsFolder;
@@ -80,13 +91,17 @@ final class _SettingsFoldersPathsScreenState
       _captureFolder = captureFolder;
       _quickNotePath = quickNotePath;
       _exportFolder = exportFolder;
-      _folderPaths = {for (final folder in folders) folder.path};
     });
+    final root = widget.controller.root;
+    if (root == null) return;
+    await _check.look(root, [
+      listFolder,
+      templateFolder,
+      attachmentsFolder,
+      annotationsFolder,
+      captureFolder,
+    ]);
   }
-
-  /// Whether [folder] is one the library holds: anything else wears the
-  /// "to create" badge rather than a confident value.
-  bool _exists(String folder) => _folderPaths.contains(folder);
 
   /// Opens the folder picker for a folder setting, from the library's
   /// folders rather than typed, and keeps the answer with [save]: the
@@ -174,6 +189,30 @@ final class _SettingsFoldersPathsScreenState
     if (saved != null && mounted) setState(() => _captureFolder = saved);
   }
 
+  /// Asks where new notes and folders go (#850).
+  Future<void> _chooseNewItemLocation() async {
+    final location = await showSettingsChoice<NewItemLocation>(
+      context,
+      dialogKey: const Key('new-item-location-dialog'),
+      title: AppStrings.newItemLocationTitle,
+      current: _newItemLocation,
+      options: [
+        SettingsOption(
+          NewItemLocation.libraryRoot,
+          AppStrings.newItemLocationRoot,
+        ),
+        SettingsOption(
+          NewItemLocation.openNoteFolder,
+          AppStrings.newItemLocationOpenNote,
+        ),
+      ],
+    );
+    if (location == null) return;
+    await widget.controller.librarySettings.setNewItemLocation(location);
+    widget.controller.notify();
+    if (mounted) setState(() => _newItemLocation = location);
+  }
+
   /// Asks where an export's save dialog opens (#1286).
   Future<void> _chooseExportFolder() async {
     final folder = await showSettingsChoice<ExportFolder>(
@@ -208,8 +247,8 @@ final class _SettingsFoldersPathsScreenState
     }
   }
 
-  /// A folder setting's row: its [value], with the "to create" badge
-  /// while the library does not hold that folder.
+  /// A folder setting's row: its [value], with what is wrong with that
+  /// folder on disk, if anything is.
   Widget _folderRow({
     required Key key,
     required String title,
@@ -222,7 +261,7 @@ final class _SettingsFoldersPathsScreenState
       title: title,
       subtitle: subtitle,
       value: value,
-      badge: _exists(value) ? null : AppStrings.settingsFolderToCreate,
+      warning: folderTroubleText(_troubles[value]),
       onTap: onTap,
     ),
   );
@@ -243,6 +282,21 @@ final class _SettingsFoldersPathsScreenState
       body: ListView(
         padding: const EdgeInsets.only(bottom: 16),
         children: [
+          SettingsIntro(AppStrings.settingsFolderOnUse),
+          // The one rule for where every new note and folder lands (#850),
+          // the note a dead link creates (issue #78) among them.
+          HighlightRow(
+            key: SettingsKeys.newItemLocation,
+            child: SettingsValueRow(
+              title: AppStrings.newItemLocationTitle,
+              value: switch (_newItemLocation) {
+                NewItemLocation.libraryRoot => AppStrings.newItemLocationRoot,
+                NewItemLocation.openNoteFolder =>
+                  AppStrings.newItemLocationOpenNote,
+              },
+              onTap: () => unawaited(_chooseNewItemLocation()),
+            ),
+          ),
           _folderRow(
             key: SettingsKeys.listFolder,
             title: AppStrings.listFolderTitle,
@@ -313,10 +367,12 @@ final class _SettingsFoldersPathsScreenState
           ),
           // The library's path is a fact, not a setting: nobody chooses
           // it, it is where the library is (T-ML-07).
-          SettingsRowFrame(
-            key: const Key('library-path'),
-            title: AppStrings.libraryPathTitle,
-            description: controller.root ?? '',
+          HighlightRow(
+            key: SettingsKeys.libraryPath,
+            child: SettingsRowFrame(
+              title: AppStrings.libraryPathTitle,
+              description: controller.root ?? '',
+            ),
           ),
         ],
       ),

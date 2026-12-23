@@ -44,6 +44,9 @@ final class SettingsEditorColumn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final widthDisabled = readableLineLength
+        ? null
+        : AppStrings.settingTurnOnFirst(AppStrings.readableLineLengthTitle);
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -72,14 +75,14 @@ final class SettingsEditorColumn extends StatelessWidget {
                   max: maxNoteColumnWidth,
                   divisions: _columnWidthSteps,
                   format: AppStrings.noteColumnWidthValue,
-                  enabled: readableLineLength,
+                  disabledNote: widthDisabled,
                   onChanged: onNoteColumnWidth,
                 )
               : SettingsValueRow(
                   title: AppStrings.noteColumnWidthTitle,
                   subtitle: AppStrings.noteColumnWidthSubtitle,
                   value: AppStrings.noteColumnWidthValue(noteColumnWidth),
-                  enabled: readableLineLength,
+                  disabledNote: widthDisabled,
                   onTap: () => unawaited(_chooseNoteColumnWidth(context)),
                 ),
         ),

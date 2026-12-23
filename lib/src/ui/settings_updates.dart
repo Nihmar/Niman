@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/app_channel.dart';
+import 'package:niman/src/core/changelog.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/settings_area.dart';
@@ -12,14 +13,13 @@ import 'package:niman/src/ui/update_actions.dart';
 import 'package:niman/src/update/update_check.dart';
 import 'package:niman/src/update/update_service.dart';
 
-/// The Updates area of the settings home (issue #104). Exists only on
-/// the release channel (issue #106): testing builds check no release
-/// channel, so the whole area is out, not just its toggles.
-final class SettingsUpdatesScreen extends StatefulWidget {
-  /// Creates the screen for [controller]'s library session.
+/// The updates in General (issue #104): the version there is and, as the
+/// build and the platform have it, the check and the download, the releases
+/// page, or why there is nothing to check (#900, #1270).
+final class SettingsUpdatesSection extends StatefulWidget {
+  /// Creates the section for [controller]'s library session.
   const new({
     required this.controller,
-    this.highlight,
     this.checkUpdate = checkThisDevice,
     this.downloadUpdate = downloadAndApplyUpdate,
     super.key,
@@ -27,9 +27,6 @@ final class SettingsUpdatesScreen extends StatefulWidget {
 
   /// The session holding the settings.
   final LibrarySession controller;
-
-  /// The row the settings search landed on, flashed once.
-  final Key? highlight;
 
   /// Asks the release channel for an update to this device; a test hands in
   /// its own answer instead of the network's.
@@ -41,11 +38,12 @@ final class SettingsUpdatesScreen extends StatefulWidget {
   downloadUpdate;
 
   @override
-  State<SettingsUpdatesScreen> createState() => _SettingsUpdatesScreenState();
+  State<SettingsUpdatesSection> createState() => _SettingsUpdatesSectionState();
 }
 
-final class _SettingsUpdatesScreenState extends State<SettingsUpdatesScreen> {
+final class _SettingsUpdatesSectionState extends State<SettingsUpdatesSection> {
   bool? _autoUpdate;
+  String? _version;
   bool _checkingUpdates = false;
   String? _updateStatus;
 
@@ -61,12 +59,22 @@ final class _SettingsUpdatesScreenState extends State<SettingsUpdatesScreen> {
       _updateStatus = AppStrings.updateAvailableMessage(update.version);
     }
     unawaited(_load());
+    unawaited(_loadVersion());
   }
 
   Future<void> _load() async {
     final autoUpdate = await widget.controller.appSettings.autoUpdateEnabled;
     if (!mounted) return;
     setState(() => _autoUpdate = autoUpdate);
+  }
+
+  Future<void> _loadVersion() async {
+    try {
+      final version = await appVersion();
+      if (mounted) setState(() => _version = version);
+    } on Exception catch (_) {
+      // Display-only: no answer just leaves the line out.
+    }
   }
 
   Future<void> _toggleAutoUpdate(bool value) async {
@@ -135,76 +143,79 @@ final class _SettingsUpdatesScreenState extends State<SettingsUpdatesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return SettingsAreaShell(
-      title: AppStrings.settingsSectionUpdates,
-      controller: widget.controller,
-      highlight: widget.highlight,
-      body: ListView(
-        padding: const EdgeInsets.only(bottom: 16),
-        children: [
-          if (appUpdatesItself) ...[
-            HighlightRow(
-              key: SettingsKeys.autoUpdate,
-              child: SettingsSwitchRow(
-                title: AppStrings.autoUpdateTitle,
-                description: AppStrings.autoUpdateSubtitle,
-                value: _autoUpdate ?? false,
-                onChanged: _toggleAutoUpdate,
-              ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SettingsSection(AppStrings.settingsSectionUpdates),
+        // There before the platform has answered, so that no row moves.
+        SettingsIntro('${AppStrings.versionTitle} ${_version ?? ''}'),
+        if (appUpdatesItself) ...[
+          HighlightRow(
+            key: SettingsKeys.autoUpdate,
+            child: SettingsSwitchRow(
+              title: AppStrings.autoUpdateTitle,
+              description: AppStrings.autoUpdateSubtitle,
+              value: _autoUpdate ?? false,
+              onChanged: _toggleAutoUpdate,
             ),
-            HighlightRow(
-              key: SettingsKeys.checkUpdates,
-              child: SettingsActionRow(
-                title: AppStrings.checkForUpdatesTitle,
-                description: _updateStatus,
-                busy: _checkingUpdates,
-                onTap: _checkUpdatesManually,
-              ),
+          ),
+          HighlightRow(
+            key: SettingsKeys.checkUpdates,
+            child: SettingsActionRow(
+              title: AppStrings.checkForUpdatesTitle,
+              description: _updateStatus,
+              busy: _checkingUpdates,
+              onTap: _checkUpdatesManually,
             ),
-            // Always here, enabled once a check found something: the row a
-            // thumb is on does not move when the check answers. While the
-            // download runs it says how far it got, and stops it (#900).
-            ListenableBuilder(
-              listenable: updateDownload,
-              builder: (context, _) {
-                final running = updateDownload.running;
-                return SettingsActionRow(
-                  key: const Key('settings-update-download'),
-                  title: running
-                      ? AppStrings.actionCancel
-                      : AppStrings.actionDownload,
-                  description: running
-                      ? AppStrings.updateDownloading(
-                          ((updateDownload.progress ?? 0) * 100).floor(),
-                        )
-                      : null,
-                  enabled:
-                      _update != null &&
-                      !_checkingUpdates &&
-                      !(running && updateDownload.cancelled),
-                  onTap: () => unawaited(_download()),
-                );
-              },
+          ),
+          // Always here, enabled once a check found something: the row a
+          // thumb is on does not move when the check answers. While the
+          // download runs it says how far it got, and stops it (#900).
+          ListenableBuilder(
+            listenable: updateDownload,
+            builder: (context, _) {
+              final update = _update;
+              final running = updateDownload.running;
+              final progress = running
+                  ? AppStrings.updateDownloading(
+                      ((updateDownload.progress ?? 0) * 100).floor(),
+                    )
+                  : null;
+              return SettingsActionRow(
+                key: const Key('settings-update-download'),
+                title: running
+                    ? AppStrings.actionCancel
+                    : AppStrings.actionDownload,
+                description: progress,
+                disabledNote: update == null
+                    ? AppStrings.updateNoneFound
+                    : _checkingUpdates
+                    ? progress ??
+                          AppStrings.updateAvailableMessage(update.version)
+                    : updateDownload.cancelled
+                    ? progress
+                    : null,
+                onTap: () => unawaited(_download()),
+              );
+            },
+          ),
+        ] else if (updatesFromReleasePage)
+          HighlightRow(
+            key: SettingsKeys.releasePage,
+            child: SettingsActionRow(
+              title: AppStrings.updateReleasePage,
+              description: AppStrings.updateFromReleasePage,
+              onTap: openReleasePage,
             ),
-          ] else if (updatesFromReleasePage)
-            HighlightRow(
-              key: SettingsKeys.releasePage,
-              child: SettingsActionRow(
-                title: AppStrings.updateReleasePage,
-                description: AppStrings.updateFromReleasePage,
-                onTap: openReleasePage,
-              ),
-            )
-          else
-            SettingsRowFrame(
-              key: const Key('settings-update-testing'),
-              title: AppStrings.settingsSectionUpdates,
-              description: isTestingBuild
-                  ? AppStrings.updateTestingBuild
-                  : AppStrings.updateFromAppStore,
-            ),
-        ],
-      ),
+          )
+        else
+          SettingsIntro(
+            key: const Key('settings-update-testing'),
+            isTestingBuild
+                ? AppStrings.updateTestingBuild
+                : AppStrings.updateFromAppStore,
+          ),
+      ],
     );
   }
 }

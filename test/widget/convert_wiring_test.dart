@@ -197,16 +197,23 @@ void main() {
       await dismiss(tester);
     }, variant: _linux);
 
-    testWidgets('Settings → Export converts the note on screen', (
-      tester,
-    ) async {
+    testWidgets('Settings → Import, convert, export converts the note on '
+        'screen', (tester) async {
       await openShell(tester, _desktop);
       await tester.tap(noteRow('bravo.md'));
       await settle(tester);
       await tester.tap(key('rail-settings'));
       await settle(tester);
-      final area = key('settings-area-export');
-      await tester.ensureVisible(area);
+      final area = key('settings-area-transfer');
+      // The last of the list, which builds only the rows near the window.
+      await tester.scrollUntilVisible(
+        area,
+        200,
+        scrollable: find.descendant(
+          of: key('settings-areas'),
+          matching: find.byType(Scrollable),
+        ),
+      );
       await tester.tap(area);
       await settle(tester);
       await tester.tap(key('export-note-setting'));

@@ -3,8 +3,47 @@
 All notable changes to Niman, newest version first.
 
 This file ships inside the build and feeds the in-app changelog (the
-launch dialog after an update and the screen under Settings → Diagnostics
-and info). Update it in the release commit, before the tag.
+launch dialog after an update and the screen under Settings → Help and
+info). Update it in the release commit, before the tag.
+
+## [0.5.4] - 2026-12-23
+
+Settings, in order.
+
+**Settings** is in two groups that say what they apply to: **App**, for every
+library, and **Library**, under the open library's name, for that one only.
+There are fewer pages, each with more in it, and every row has the same
+shape. Nothing is lost and nothing has to be set again: a setting that
+changed page kept its value, and the search at the top finds it by its name.
+
+The only page left as it was is **Navigation**.
+
+### Added
+- **The search in Settings** (#1620) finds every row and the areas too, also by the words people use for them: *dark* finds Themes, *backup* finds Sync. A result says where it is and what it is set to.
+- **A row that cannot be used** (#1620) is greyed and says why.
+- **Folders and paths** (#1620) says when a folder is still to be created, and when it cannot be used.
+- Where a page mixes the two, each section says whether its settings stay on this device or go with the library (#1620).
+
+### Changed
+- **New pages in Settings** (#1620):
+  - **General**: the language, closing to the tray, the updates;
+  - **Help and info**: the commands, the Markdown guide, the tour, the changelog, the version and the diagnostics;
+  - **Look and reading**, in the library's group, in place of Appearance;
+  - **Journal and calendar**, with the reminders and the import and export of `.ics` files;
+  - **Index and search**: the search inside PDFs and books, and the two ways of reading the notes again;
+  - **Import, convert, export**.
+- **Editor** (#1620) is in five sections instead of one long list, and *New notes and folders go to* is in **Folders and paths**.
+- **Features** (#1620) says what each feature does, and the rows of a feature that is off leave Settings with it.
+- **Flashcards** (#1620): a *leech* is now a **difficult** card.
+- **The command palette** (#1620) opens a setting where it is, and lists each command once.
+
+### Fixed
+- **Check spelling** turned off stays off: it was on again at every launch (#1620).
+- A re-index, and the import of a folder, of a Notion export or of an `.ics` file, go on when you leave the page that started them, and say how they ended (#1620).
+- **Re-index now** cannot be started twice at once (#1620).
+- A sync that starts no longer moves the rows of its page (#1620).
+- On a tablet whose keyboard Niman had already seen, **Keyboard shortcuts** opens at once (#1620).
+- The shortcuts and the toolbar pages can be read on a narrow screen and with large text (#1620).
 
 ## [0.5.3] - 2026-12-23
 

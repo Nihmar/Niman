@@ -65,8 +65,11 @@ final class DutchStrings extends Strings {
   @override
   String get trashTitle => 'Prullenbak';
   @override
-  String get trashSubtitle =>
-      'Verwijderingen gaan naar .trash/ (uit = definitief verwijderen)';
+  String get trashOpenTitle => 'Prullenbak openen';
+  @override
+  String get trashUseTitle => 'Prullenbak gebruiken';
+  @override
+  String get trashSubtitle => 'Als dit uit staat, is verwijderen definitief';
   @override
   String get trashAutoEmptyTitle => 'Prullenbak automatisch legen';
   @override
@@ -103,26 +106,96 @@ final class DutchStrings extends Strings {
   String get keyboardOnOpenTitle => 'Toetsenbord bij openen';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Toon het toetsenbord zodra een notitie opent (uit = bij de eerste tik)';
+      'Toont het toetsenbord zodra een notitie opent. Als dit uit staat, bij '
+      'de eerste tik.';
   @override
   String get editorKindSource => 'Markdown-brontekst';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdown-bron, zoals geschreven';
+  String get editorKindSourceSubtitle =>
+      'De tekst met zijn tekens, zoals # en **';
   @override
   String get editorKindWysiwygSubtitle => 'Opgemaakte tekst, direct bewerkt';
   @override
+  String get editorKindLastOn => 'Minstens één editor moet aan blijven';
+  @override
   String get settingsFolderToCreate => 'aan te maken';
+  @override
+  String get settingsFolderOnUse =>
+      'Een ontbrekende map wordt gemaakt zodra die voor het eerst nodig is.';
+  @override
+  String get settingsFolderIsFile => 'Er is een bestand met deze naam';
+  @override
+  String get settingsFolderUnreadable => 'Kan niet worden gelezen';
   @override
   String get settingsSearchHint => 'Zoeken in instellingen';
   @override
   String settingsSearchResults(int count) =>
       count == 1 ? '1 instelling gevonden' : '$count instellingen gevonden';
   @override
+  String get settingsSearchNothing =>
+      'Geen instelling heet zo. Probeer een korter woord, of open:';
+  @override
+  String get settingsSearchFeaturesHint => 'Alles wat je kunt inschakelen';
+  @override
+  String get settingsWordsThemes =>
+      'donker, licht, donker thema, nachtmodus, kleuren';
+  @override
+  String get settingsWordsTextSize =>
+      'grote tekst, kleine tekst, zoom, vergroten, grote letters';
+  @override
+  String get settingsWordsSpelling =>
+      'spelling, spellingcontrole, typefouten, fouten, rode onderstreping';
+  @override
+  String get settingsWordsSync =>
+      'back-up, reservekopie, cloud, wachtwoord, account, andere apparaten';
+  @override
+  String get settingsWordsShortcuts => 'toetsen, toetscombinaties, toetsenbord';
+  @override
+  String get settingsWordsFolders => 'pad, locatie, waar bestanden staan';
+  @override
+  String get settingsWordsClock => 'klok, uur';
+  @override
+  String get settingsWordsTray =>
+      'minimaliseren, achtergrond, pictogram, sluitknop';
+  @override
+  String get settingsWordsFeatures =>
+      'voorinstelling, inschakelen, uitschakelen, verbergen, vereenvoudigen';
+  @override
+  String get settingsWordsAbout =>
+      'over, versie, informatie, hulp, probleem melden';
+  @override
+  String get settingsWordsProperties => 'metadata, kop, velden';
+  @override
+  String get settingsWordsOcr => 'scannen, foto, tekst uit afbeeldingen';
+  @override
+  String get settingsWordsTranscription =>
+      'stem, dicteren, spraak naar tekst, opname';
+  @override
+  String get settingsWordsTrash =>
+      'herstellen, terughalen, verwijderde notities, oude versies';
+  @override
+  String get settingsWordsReminders =>
+      'meldingen, waarschuwingen, alarm, wekker';
+  @override
+  String get settingsWordsNavigation =>
+      'onderste balk, tabbladen, menu, startpagina';
+  @override
+  String get settingsWordsStudy =>
+      'flashcards, gespreide herhaling, stapels, herhalen';
+  @override
+  String get settingsWordsIndex =>
+      'repareren, ontbrekende notities, zoeken vindt niets';
+  @override
+  String get settingsWordsDictionaries =>
+      'betekenis, definitie, opzoeken, woordenschat';
+  @override
   String get settingsToggleOn => 'Aan';
   @override
   String get settingsToggleOff => 'Uit';
+  @override
+  String settingTurnOnFirst(String setting) => 'Zet eerst “$setting” aan';
   @override
   String get switchToWysiwygTooltip => 'Over naar de WYSIWYG-editor';
   @override
@@ -134,9 +207,13 @@ final class DutchStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Uiterlijk';
+  String get settingsSectionAppearance => 'Uiterlijk en lezen';
   @override
   String get settingsSectionEditor => 'Editor';
+  @override
+  String get settingsEditorLook => 'Uiterlijk van de editor';
+  @override
+  String get settingsEditorTidy => 'Markdown opruimen';
   @override
   String get settingsSectionReminders => 'Herinneringen';
   @override
@@ -150,15 +227,56 @@ final class DutchStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'geldt alleen voor deze bibliotheek';
   @override
-  String get settingsGroupMaintenance => 'Onderhoud';
+  String get settingsGroupAppHint => 'geldt voor alle bibliotheken';
+  @override
+  String get settingsAreaGeneral => 'Algemeen';
+  @override
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Taal, systeemvak, updates' : 'Taal, updates';
+  @override
+  String get settingsAreaHelp => 'Hulp en info';
+  @override
+  String get settingsHelpHint =>
+      'Opdrachten, Markdown-spiekbrief, wijzigingslog, diagnostiek';
+  @override
+  String get settingsAppearanceHint => 'Tekst, boeken, strips';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostiek';
+  @override
+  String get settingsAreaJournal => 'Dagboek en kalender';
+  @override
+  String get settingsJournalHint =>
+      'Notities per dag, afspraken, herinneringen';
+  @override
+  String get settingsAreaIndex => 'Index en zoeken';
+  @override
+  String get settingsIndexHint => 'Pdf’s en boeken, de index herstellen';
+  @override
+  String get settingsSectionSearchMisses => 'Als zoeken een notitie niet vindt';
+  @override
+  String get reindexSubtitle =>
+      'Leest de notities opnieuw van de schijf. Probeer dit eerst.';
+  @override
+  String get rebuildIndexSubtitle =>
+      'Begint helemaal opnieuw. De notities blijven zoals ze zijn.';
+  @override
+  String get settingsAreaTransfer => 'Importeren, omzetten, exporteren';
+  @override
+  String get settingsSectionImport => 'Importeren';
+  @override
+  String get settingsSectionConvert => 'Omzetten';
+  @override
+  String get settingsSectionCalendars => 'Kalenders';
+  @override
+  String get settingsScopeDevice => 'alleen op dit apparaat';
+  @override
+  String get settingsScopeLibrary => 'voor deze bibliotheek, op elk apparaat';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Mappen en paden';
   @override
   String get settingsAreaTrashHistory => 'Prullenbak en chronologie';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostiek en info';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Vereist een aangesloten fysiek toetsenbord';
@@ -176,6 +294,8 @@ final class DutchStrings extends Strings {
       'Niman $version is beschikbaar';
   @override
   String get updateUpToDate => 'Niman is up-to-date';
+  @override
+  String get updateNoneFound => 'Nog geen nieuwe versie gevonden';
   @override
   String get updateCheckFailed => 'Controleren op updates mislukt';
   @override
@@ -1102,6 +1222,9 @@ final class DutchStrings extends Strings {
   String get epubStatusClockTitle => 'Tijd op volledig scherm';
   @override
   String get epubStatusBatteryTitle => 'Batterij op volledig scherm';
+  @override
+  String get epubStatusSubtitle =>
+      'Tijdens het lezen van een boek op volledig scherm';
 
   // Books: read aloud (#1276).
   @override
@@ -2226,8 +2349,8 @@ final class DutchStrings extends Strings {
   String get reminderShowTokensTitle => 'Tags in herinneringsmeldingen';
   @override
   String get reminderShowTokensSubtitle =>
-      'Houd +project, @context en #tag in de meldingstekst. Uit toont '
-      'alleen de taak die je typte.';
+      'Houdt +project, @context en #tag in de melding. Als dit uit staat, '
+      'alleen de tekst van de taak.';
   @override
   String get todoReminderFixAction => 'Instellingen openen';
   @override
@@ -3111,7 +3234,8 @@ final class DutchStrings extends Strings {
   String get pdfPaperTitle => 'Pdf-papier';
   @override
   String get pdfPaperSubtitle =>
-      'Het vel waarop een geëxporteerde pdf wordt afgedrukt';
+      'Het vel waarop een geëxporteerde pdf wordt afgedrukt, voor alle '
+      'bibliotheken';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override
@@ -3711,7 +3835,7 @@ final class DutchStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Te bewaren versies';
   @override
-  String get historyVersionsSubtitle => 'Per notitie, in .history/';
+  String get historyVersionsSubtitle => 'Voor elke notitie';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Geen' : '$count';
   @override
@@ -3719,6 +3843,8 @@ final class DutchStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Tijdens het schrijven; beginnen met bewerken bewaart er altijd een';
+  @override
+  String get historyIntervalOff => 'Er worden geen versies bewaard';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override
@@ -3847,8 +3973,6 @@ final class DutchStrings extends Strings {
   String get transcriptionReplace => 'Vervangen';
   @override
   String get settingsSectionSync => 'Synchronisatie';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Niet ingesteld voor deze bibliotheek';
   @override
@@ -4924,7 +5048,7 @@ final class DutchStrings extends Strings {
   String get ocrLanguageTitle => 'Standaardtaal';
 
   @override
-  String get ocrAlsoTitle => 'Ook';
+  String get ocrAlsoTitle => 'Tweede taal';
 
   @override
   String get ocrAlsoSubtitle => "Voor pagina's met twee talen door elkaar";
@@ -5415,9 +5539,8 @@ final class DutchStrings extends Strings {
   String get featureNameWidgets => 'Startschermwidgets';
   @override
   String get featuresDescription =>
-      'Wat deze bibliotheek gebruikt. Uit verbergt het overal en stopt het '
-      'werk op de achtergrond; er wordt niets in je bestanden gewijzigd of '
-      'verwijderd.';
+      'Wat deze bibliotheek gebruikt. Iets uitzetten verwijdert niets uit je '
+      'bestanden.';
   @override
   String get featuresPresetLabel => 'Voorinstelling';
   @override
@@ -5451,9 +5574,57 @@ final class DutchStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Vereist $feature';
   @override
-  String get featureOffSearch =>
-      'Uit: geen zoekscherm of zoekopdrachten; de index wordt nog wel '
-      'bijgehouden';
+  String get featureAboutSearch => 'Vindt woorden in al je notities';
+  @override
+  String get featureAboutQuickNote =>
+      'Eén notitie die je altijd bij de hand hebt';
+  @override
+  String get featureAboutTemplates =>
+      'Nieuwe notities die al ingevuld beginnen';
+  @override
+  String get featureAboutCapture =>
+      'Bewaart webpagina’s en citaten als notities';
+  @override
+  String get featureAboutTodo =>
+      'Dingen om te doen in todo.txt, met herinneringen';
+  @override
+  String get featureAboutJournal => 'Eén notitie per dag';
+  @override
+  String get featureAboutCalendar =>
+      'Afspraken in calendar.txt, met herinneringen';
+  @override
+  String get featureAboutLists => 'Notities met punten om af te vinken';
+  @override
+  String get featureAboutShopping => 'Wat je moet kopen, en hoeveel';
+  @override
+  String get featureAboutAudio => 'Spraakopnamen in een notitie';
+  @override
+  String get featureAboutTranscription => 'Zet spraakopnamen om in tekst';
+  @override
+  String get featureAboutSlides => 'Notities getoond als presentatie';
+  @override
+  String get featureAboutFlashcards =>
+      'Kaarten met vraag en antwoord, om uit het hoofd te leren';
+  @override
+  String get featureAboutKanban =>
+      'Kaarten die van kolom naar kolom gaan naarmate het werk vordert';
+  @override
+  String get featureAboutReaders => 'Opent pdf’s, boeken en strips in Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Markeringen en opmerkingen bij wat je leest';
+  @override
+  String get featureAboutCatalogs =>
+      'Vindt en downloadt boeken uit onlinecatalogi';
+  @override
+  String get featureAboutOcr => 'Leest de tekst in afbeeldingen en scans';
+  @override
+  String get featureAboutHome => 'Een startpagina met de tegels die je kiest';
+  @override
+  String get featureAboutWidgets =>
+      'Je taken en notities op het startscherm van de telefoon';
+  @override
+  String get featureOffSearch => 'Uit: geen zoekscherm of zoekopdrachten';
   @override
   String get featureOffQuickNote => 'Uit: gedeelde tekst gaat naar Importeren';
   @override
@@ -5472,8 +5643,7 @@ final class DutchStrings extends Strings {
       'Uit: calendar.txt blijft een gewoon bestand; geen herinneringen voor '
       'afspraken';
   @override
-  String get featureOffKind =>
-      'Uit: deze notities openen als gewone Markdown; type: blijft behouden';
+  String get featureOffKind => 'Uit: ze openen als gewone notities';
   @override
   String get featureOffTranscription =>
       'Uit: geen transcriptieactie; audionotities kun je nog steeds opnemen '
@@ -5908,7 +6078,7 @@ final class DutchStrings extends Strings {
   @override
   String get flashcardsBuried => 'Uitgesteld';
   @override
-  String get flashcardsLeech => 'Bloedzuiger';
+  String get flashcardsLeech => 'Moeilijk';
   @override
   String get flashcardsSentence => 'Zin';
   @override
@@ -6011,11 +6181,12 @@ final class DutchStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Per stapel. 0 toont geen nieuwe kaarten.';
   @override
-  String get settingsSuspendLeeches => 'Bloedzuigers opschorten';
+  String get settingsSuspendLeeches => 'Moeilijke kaarten opschorten';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Een kaart die $lapses keer is vergeten, wordt als bloedzuiger '
-      'gemarkeerd; deze optie schort hem ook op.';
+      'Een kaart die je $lapses keer bent vergeten, komt niet meer langs.';
+  @override
+  String get settingsStudyStartOver => 'Opnieuw beginnen';
   @override
   String get settingsResetAllReviews => 'Alle herhalingen resetten';
   @override
@@ -6902,7 +7073,7 @@ final class DutchStrings extends Strings {
   String get shelfYourLibrary => 'jouw bibliotheek';
   @override
   String get featureOffCatalogs =>
-      'Geen catalogi: alleen de eigen boeken van de bibliotheek.';
+      'Uit: alleen de eigen boeken van de bibliotheek';
   @override
   String get shelfAddCatalog => 'Catalogus toevoegen';
   @override
