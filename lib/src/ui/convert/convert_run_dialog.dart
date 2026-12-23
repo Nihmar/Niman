@@ -5,6 +5,7 @@
 library;
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/convert/convert_runner.dart';
@@ -92,14 +93,17 @@ final class _ProgressPanel extends StatelessWidget {
   final VoidCallback? onStop;
 
   static const double _cardWidth = 360;
-  static const double _headHeight = 32;
-  static const double _statusHeight = 20;
-  static const double _fileHeight = 18;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final scaler = MediaQuery.textScalerOf(context);
+    double slot(double font, double minimum) =>
+        math.max(minimum, scaler.scale(font) * 1.45);
+    final headHeight = slot(16, 32);
+    final statusHeight = slot(14, 20);
+    final fileHeight = slot(12, 18);
     // "n of m" says something only past one file; for one, the name of the
     // file in hand is under the bar.
     final text = progress.paused
@@ -116,7 +120,7 @@ final class _ProgressPanel extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SizedBox(
-            height: _headHeight,
+            height: headHeight,
             child: Row(
               children: [
                 Expanded(
@@ -132,13 +136,13 @@ final class _ProgressPanel extends StatelessWidget {
                 const SizedBox(width: 12),
                 SizedBox(
                   width: 84,
-                  height: _headHeight,
+                  height: headHeight,
                   child: TextButton(
                     key: const Key('convert-stop'),
                     onPressed: onStop,
                     style: TextButton.styleFrom(
                       padding: EdgeInsets.zero,
-                      minimumSize: const Size(84, _headHeight),
+                      minimumSize: Size(84, headHeight),
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
                     child: Text(
@@ -165,7 +169,7 @@ final class _ProgressPanel extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           SizedBox(
-            height: _statusHeight,
+            height: statusHeight,
             child: text == null
                 ? null
                 : Semantics(
@@ -180,7 +184,7 @@ final class _ProgressPanel extends StatelessWidget {
           ),
           const SizedBox(height: 3),
           SizedBox(
-            height: _fileHeight,
+            height: fileHeight,
             child: progress.current.isEmpty
                 ? null
                 : Text(

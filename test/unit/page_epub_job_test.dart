@@ -11,7 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/convert/page_epub_job.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/export/epub_note_writer.dart'
-    show EpubExportCancelled;
+    show EpubExportCancelled, EpubExportFailed;
 import 'package:niman/src/export/printed_todo_block.dart';
 import 'package:niman/src/import/html/html_convert_types.dart';
 import 'package:niman/src/import/html/html_page.dart' show HtmlExtent;
@@ -126,8 +126,8 @@ void main() {
     final withTodo = p.join(tmp.path, 'Todo.html');
     File(withTodo).writeAsStringSync(
       '<html><head><title>Todo</title></head><body> '
-      '<pre><code class="language-markdown">```todo\nproject: home\n```'
-      '</code></pre><p>Body</p></body></html>',
+      '<pre><code class="language-todo">project: home</code></pre>'
+      '<p>Body</p></body></html>',
     );
     var asked = <String>[];
     final payload = await exportPageEpub(
@@ -147,15 +147,40 @@ void main() {
       },
       onProgress: (_, _) {},
     );
-    // The page may not preserve a todo fence as a fence; when it does, the
-    // callback is asked on this isolate and the block is printed.
-    if (asked.isNotEmpty) {
-      final archive = ZipDecoder().decodeBytes(payload!.bytes);
-      final text = [
-        for (final file in archive.files)
-          if (file.name.startsWith('OEBPS/text/')) utf8.decode(file.content),
-      ].join();
-      expect(text, contains('Write it'));
-    }
+    expect(asked, ['project: home']);
+    final archive = ZipDecoder().decodeBytes(payload!.bytes);
+    final text = [
+      for (final file in archive.files)
+        if (file.name.startsWith('OEBPS/text/')) utf8.decode(file.content),
+    ].join();
+    expect(text, contains('todo-block'));
+    expect(text, contains('home · 1'));
+    expect(text, contains('Write it'));
+  });
+
+  test('a todo the caller cannot read fails instead of hanging', () async {
+    final withTodo = p.join(tmp.path, 'Todo.html');
+    File(withTodo).writeAsStringSync(
+      '<html><head><title>Todo</title></head><body> '
+      '<pre><code class="language-todo">project: home</code></pre>'
+      '</body></html>',
+    );
+    await expectLater(
+      exportPageEpub(
+        page: request(withTodo),
+        language: 'en',
+        kanban: false,
+        isCancelled: () => false,
+        todoBlocks: (sources, note) async => throw StateError('no tasks'),
+        onProgress: (_, _) {},
+      ),
+      throwsA(
+        isA<EpubExportFailed>().having(
+          (error) => error.message,
+          'message',
+          contains('no tasks'),
+        ),
+      ),
+    );
   });
 }

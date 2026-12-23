@@ -56,10 +56,17 @@ Future<ExportPayload?> exportPageEpub({
         final SendPort reply,
       ):
         unawaited(() async {
-          var blocks = <String, PrintedTodoBlock>{};
+          var blocks = const <String, PrintedTodoBlock>{};
           final ask = todoBlocks;
           if (ask != null && sources.isNotEmpty) {
-            blocks = await ask(sources.cast<String>(), note);
+            try {
+              blocks = await ask(sources.cast<String>(), note);
+            } on Object catch (error) {
+              // The worker waits for an answer: a failure must travel back
+              // as one, or the export would hang until it is stopped.
+              reply.send('$error');
+              return;
+            }
           }
           reply.send(blocks);
         }());
@@ -94,18 +101,27 @@ Future<ExportPayload?> exportPageEpub({
   final stop = Timer.periodic(const Duration(milliseconds: 100), (_) {
     if (isCancelled()) control?.send('stop');
   });
-  final isolate = await Isolate.spawn(
-    _convertPageEpubEntry,
-    (
-      page: page,
-      language: language,
-      kanban: kanban,
-      events: events.sendPort,
-      probe: probe,
-    ),
-    onError: errors.sendPort,
-    onExit: exits.sendPort,
-  );
+  final Isolate isolate;
+  try {
+    isolate = await Isolate.spawn(
+      _convertPageEpubEntry,
+      (
+        page: page,
+        language: language,
+        kanban: kanban,
+        events: events.sendPort,
+        probe: probe,
+      ),
+      onError: errors.sendPort,
+      onExit: exits.sendPort,
+    );
+  } on Object {
+    stop.cancel();
+    events.close();
+    errors.close();
+    exits.close();
+    rethrow;
+  }
   try {
     final result = await answer.future;
     if (isCancelled()) throw const EpubExportCancelled();
@@ -164,12 +180,13 @@ Future<void> _convertPageEpubEntry(_PageEpubJob job) async {
       events.send(('todo', sources, note.path, reply.sendPort));
       final answer = await reply.first;
       reply.close();
-      if (answer is Map) {
-        todo = {
-          for (final entry in answer.entries)
-            '${entry.key}': entry.value as PrintedTodoBlock,
-        };
+      if (answer is! Map) {
+        throw EpubExportFailed('the todo blocks could not be read: $answer');
       }
+      todo = {
+        for (final entry in answer.entries)
+          '${entry.key}': entry.value as PrintedTodoBlock,
+      };
     }
     if (stopped) throw const HtmlConvertStopped();
     final title = p.basenameWithoutExtension(note.path);
@@ -209,6 +226,8 @@ Future<void> _convertPageEpubEntry(_PageEpubJob job) async {
     events.send(('stopped',));
   } on EpubPicturesStopped {
     events.send(('stopped',));
+  } on EpubExportFailed catch (failed) {
+    events.send(('failed', failed.message));
   } on Object catch (error) {
     events.send(('failed', '$error'));
   } finally {
