@@ -57,8 +57,9 @@ final class BookText {
   String paragraph(int index) => text.substring(starts[index], endOf(index));
 }
 
-/// Reads [markdown], a book's text, into its paragraphs, here.
-BookText buildBookText(String markdown) {
+/// Reads [markdown], a book's text, into its paragraphs, here; without
+/// [footnotes], the ones of its footnotes are left out.
+BookText buildBookText(String markdown, {bool footnotes = true}) {
   final buffer = SourceBuffer.fromText(markdown);
   final scan = DocumentScan.of(buffer);
   final parser = ReadParser()..scope = scan.scope;
@@ -68,6 +69,7 @@ BookText buildBookText(String markdown) {
   final alone = <int>[];
   var length = 0;
   for (final block in scan.blocks) {
+    if (!footnotes && block.footnote != 0) continue;
     for (final leaf in readableLeaves(parser.of(block, buffer))) {
       if (starts.isNotEmpty) {
         text.write('\n');
