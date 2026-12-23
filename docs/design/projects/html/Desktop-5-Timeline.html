@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The timeline: chronology and plot</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Literata:opsz,wght@7..72,400;7..72,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1B1D21}
+a{color:#8FB0F0}
+.app{width:1440px;height:900px;box-sizing:border-box;overflow:hidden;background:#1B1D21;color:#F2EDE5;font:14px/1.45 Inter, 'Segoe UI', system-ui, sans-serif}
+#rails svg{position:absolute;opacity:.32;pointer-events:none}
+#rails svg.on{opacity:1}
+.c{position:absolute;width:90px;height:78px;box-sizing:border-box;border:1px solid #4A4F59;background:#2C3037;border-radius:8px;padding:6px 7px;color:#F2EDE5;font:500 12px/1.25 Inter, 'Segoe UI', system-ui, sans-serif;text-align:left;display:flex;flex-direction:column;gap:3px;cursor:grab}
+.c small{font:400 11px Inter, 'Segoe UI', system-ui, sans-serif;color:#B0ACA4;white-space:nowrap}
+.c.fl small{color:#D8A56B}
+.c.ev{background:none;border-color:#7FD1C4;border-style:dashed}
+.c.ev small{color:#7FD1C4}
+.c.on{background:#363B44;border-color:#8FB0F0}
+.f{display:flex;gap:10px}
+.f span{width:66px;flex:none;color:#B0ACA4}
+.f b{font-weight:400}
+.f[hidden]{display:none}
+.s1{background: none; color: #B0ACA4; width: 36px; height: 36px; border: 0; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 0}
+.s2{flex: 0 0 auto; display: block}
+.s3{background: none; color: #B0ACA4; height: 32px; border: 0; border-radius: 8px; padding: 0 12px; display: flex; align-items: center; gap: 8px; font: 500 13px Inter, 'Segoe UI', system-ui, sans-serif}
+.s4{flex: 1}
+.s5{display: flex; gap: 2px; background: #2C3037; border-radius: 8px; padding: 2px}
+.s6{height: 28px; border: 0; border-radius: 6px; padding: 0 10px; font: 500 12px Inter, 'Segoe UI', system-ui, sans-serif; background: #363B44; color: #F2EDE5}
+.s7{height: 28px; border: 0; border-radius: 6px; padding: 0 10px; font: 500 12px Inter, 'Segoe UI', system-ui, sans-serif; background: none; color: #B0ACA4}
+.s8{margin: 0; font-size: 16px; font-weight: 600}
+.s9{font-size: 12px; color: #B0ACA4}
+.s10{font-size: 12px; display: flex; gap: 6px; align-items: center; color: #B0ACA4}
+.s11{left: 45px; top: 138px}
+.s12{color: #B0ACA4}
+</style>
+</head>
+<body>
+<div class="app">
+<div style="display: flex; width: 100%; height: 100%"><nav aria-label="Places" style="width: 48px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 44px 0 10px; box-sizing: border-box"><button class="s1" aria-label="Home"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-6v-6h-4v6H4z"></path></svg></button>
+<button class="s1" aria-label="Notes"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"></path></svg></button>
+<button aria-label="Projects" style="background: #363B44; color: #8FB0F0; width: 36px; height: 36px; border: 0; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 0"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v6H4zM13 5h7v14h-7zM4 13h7v6H4z"></path></svg></button>
+<button class="s1" aria-label="Todo"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 12l3 3 5-6"></path></svg></button>
+<button class="s1" aria-label="Journal"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"></path></svg></button>
+<button class="s1" aria-label="Books"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5V18c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6zM12 6v13"></path></svg></button>
+<button class="s1" aria-label="Search"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5a6 6 0 1 0 0 12a6 6 0 0 0 0-12zM20 20l-4.6-4.6"></path></svg></button>
+</nav>
+<main style="flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 0 4px 4px"><div style="height: 38px; flex: 0 0 auto; display: flex; align-items: center; gap: 4px; padding: 0 6px"><div style="border: 1px solid transparent; color: #B0ACA4; height: 30px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 7px; font-size: 13px; white-space: nowrap">The Tides of Orsa<svg class="s2" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></div><div style="border: 1px solid #587CD3; background: #23262B; color: #F2EDE5; height: 30px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 7px; font-size: 13px; white-space: nowrap">Timeline<svg class="s2" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></div><span style="color: #B0ACA4; padding: 0 6px"><svg class="s2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></div><div style="flex: 1; min-height: 0; background: #23262B; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column"><div style="height: 48px; flex: 0 0 auto; display: flex; align-items: center; gap: 4px; padding: 0 16px; border-bottom: 1px solid #363B44"><button class="s3"><svg class="s2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v6H4zM13 5h7v14h-7zM4 13h7v6H4z"></path></svg>Overview</button>
+<button class="s3"><svg class="s2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v12h-4z"></path></svg>Manuscript</button>
+<button style="background: #363B44; color: #F2EDE5; height: 32px; border: 0; border-radius: 8px; padding: 0 12px; display: flex; align-items: center; gap: 8px; font: 500 13px Inter, 'Segoe UI', system-ui, sans-serif"><svg class="s2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M7 16h14M13 5v6M7 13v6"></path></svg>Timeline</button>
+<button class="s3"><svg class="s2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM4 20c1-4 4-6 8-6s7 2 8 6"></path></svg>Characters</button>
+<button class="s3"><svg class="s2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11zM12 8a2 2 0 1 0 0 4a2 2 0 0 0 0-4z"></path></svg>World</button>
+<span class="s4"></span><div class="s5"><button class="s6">Chronology and plot</button>
+<button class="s7">Characters</button>
+<button class="s7">Places</button>
+</div><span style="width: 8px"></span><div class="s5"><button class="s6">Compact</button>
+<button class="s7">To scale</button>
+</div></div><div style="flex: 1; min-height: 0; display: flex"><div style="flex: 1; min-width: 0; padding: 18px 24px; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; align-items: center; gap: 16px"><h1 class="s8">Chronology</h1>
+<span class="s9">as it happens</span><span class="s4"></span><span class="s10"><span style="width: 10px; height: 10px; border-radius: 5px; background: #D8A56B"></span>Flashback</span><span class="s10"><svg class="s2" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7FD1C4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 5h12l-2.5 4L17 13H5"></path></svg>Event</span><select id="cal" aria-label="Calendar" style="height: 30px; border-radius: 8px; border: 1px solid #4A4F59; background: #2C3037; color: #F2EDE5; padding: 0 8px; font: 500 12px Inter, 'Segoe UI', system-ui, sans-serif"><option value="a">Calendar of the Tides</option><option value="b">Islanders’ reckoning</option></select></div><div style="position: relative; width: 1052px; height: 680px" id="rails"><div style="position: absolute; left: 3px; top: 34px; width: 186px; border-top: 2px solid #4A4F59"></div><div style="position: absolute; left: 3px; top: 10px; font-size: 12px; font-weight: 600; white-space: nowrap" data-a="298" data-b="2 and 3" class="z">298</div><div style="position: absolute; left: 194px; top: 34px; width: 90px; border-top: 2px solid #4A4F59"></div><div style="position: absolute; left: 194px; top: 10px; font-size: 12px; font-weight: 600; white-space: nowrap" data-a="305" data-b="9" class="z">305</div><div style="position: absolute; left: 290px; top: 34px; width: 664px; border-top: 2px solid #4A4F59"></div><div style="position: absolute; left: 290px; top: 10px; font-size: 12px; font-weight: 600; white-space: nowrap" data-a="312 · Frost" data-b="17 · Oar and Net" class="z">312 · Frost</div><div style="position: absolute; left: 959px; top: 34px; width: 90px; border-top: 2px solid #4A4F59"></div><div style="position: absolute; left: 959px; top: 10px; font-size: 12px; font-weight: 600; white-space: nowrap" data-a="312 · Mist" data-b="17 · Pearl" class="z">312 · Mist</div><svg class="s11" data-l="1" width="293" height="362" aria-hidden="true"><path d="M290 0 C290 199 3 163 3 362" fill="none" stroke="#587CD3" stroke-width="2"></path></svg><svg data-l="2" width="293" height="362" aria-hidden="true" style="left: 141px; top: 138px"><path d="M290 0 C290 199 3 163 3 362" fill="none" stroke="#587CD3" stroke-width="2"></path></svg><svg class="s11" data-l="3" width="197" height="362" aria-hidden="true"><path d="M3 0 C3 199 194 163 194 362" fill="none" stroke="#D8A56B" stroke-width="2"></path></svg><svg data-l="4" width="197" height="362" aria-hidden="true" style="left: 332px; top: 138px"><path d="M194 0 C194 199 3 163 3 362" fill="none" stroke="#587CD3" stroke-width="2"></path></svg><svg data-l="5" width="102" height="276" aria-hidden="true" style="left: 427px; top: 224px"><path d="M99 0 C99 152 3 124 3 276" fill="none" stroke="#587CD3" stroke-width="2"></path></svg><svg data-l="6" width="197" height="362" aria-hidden="true" style="left: 523px; top: 138px"><path d="M194 0 C194 199 3 163 3 362" fill="none" stroke="#587CD3" stroke-width="2"></path></svg><svg data-l="7" width="388" height="362" aria-hidden="true" style="left: 236px; top: 138px"><path d="M3 0 C3 199 385 163 385 362" fill="none" stroke="#D8A56B" stroke-width="2"></path></svg><svg data-l="8" width="102" height="362" aria-hidden="true" style="left: 714px; top: 138px"><path d="M99 0 C99 199 3 163 3 362" fill="none" stroke="#587CD3" stroke-width="2"></path></svg><svg data-l="9" width="102" height="362" aria-hidden="true" style="left: 810px; top: 138px"><path d="M99 0 C99 199 3 163 3 362" fill="none" stroke="#587CD3" stroke-width="2"></path></svg><svg data-l="10" width="102" height="362" aria-hidden="true" style="left: 905px; top: 138px"><path d="M99 0 C99 199 3 163 3 362" fill="none" stroke="#587CD3" stroke-width="2"></path></svg><button data-k="1" data-rail="c" class="c" style="left: 289.8px; top: 60px"><small>14 Frost</small><span>The lighthouse goes dark</span></button>
+<button data-k="1" data-rail="p" class="c" style="left: 3.0px; top: 500px"><small>1</small><span>The lighthouse goes dark</span></button>
+<button data-k="2" data-rail="c" class="c" style="left: 385.4px; top: 60px"><small>16 Frost</small><span>Arrival at Port Cinder</span></button>
+<button data-k="2" data-rail="p" class="c" style="left: 98.6px; top: 500px"><small>2</small><span>Arrival at Port Cinder</span></button>
+<button data-k="3" data-rail="c" class="c fl" style="left: 3.0px; top: 60px"><small>3 Sowing</small><span>Her father’s letter</span></button>
+<button data-k="3" data-rail="p" class="c fl" style="left: 194.2px; top: 500px"><small>3</small><span>Her father’s letter</span></button>
+<button data-k="4" data-rail="c" class="c" style="left: 481.0px; top: 60px"><small>17 Frost</small><span>The salt market</span></button>
+<button data-k="4" data-rail="p" class="c" style="left: 289.8px; top: 500px"><small>4</small><span>The salt market</span></button>
+<button data-k="5" data-rail="c" class="c" style="left: 481.0px; top: 146px"><small>17 Frost</small><span>Nerina lies</span></button>
+<button data-k="5" data-rail="p" class="c" style="left: 385.4px; top: 500px"><small>5</small><span>Nerina lies</span></button>
+<button data-k="6" data-rail="c" class="c" style="left: 672.2px; top: 60px"><small>19 Frost</small><span>Down into the library</span></button>
+<button data-k="6" data-rail="p" class="c" style="left: 481.0px; top: 500px"><small>6</small><span>Down into the library</span></button>
+<button data-k="7" data-rail="c" class="c fl" style="left: 194.2px; top: 60px"><small>21 Wind</small><span>The shipwreck</span></button>
+<button data-k="7" data-rail="p" class="c fl" style="left: 576.6px; top: 500px"><small>7</small><span>The shipwreck</span></button>
+<button data-k="8" data-rail="c" class="c" style="left: 767.8px; top: 60px"><small>20 Frost</small><span>The wet map</span></button>
+<button data-k="8" data-rail="p" class="c" style="left: 672.2px; top: 500px"><small>8</small><span>The wet map</span></button>
+<button data-k="9" data-rail="c" class="c" style="left: 863.4px; top: 60px"><small>22 Frost</small><span>Teo confesses</span></button>
+<button data-k="9" data-rail="p" class="c" style="left: 767.8px; top: 500px"><small>9</small><span>Teo confesses</span></button>
+<button data-k="10" data-rail="c" class="c" style="left: 959.0px; top: 60px"><small>1 Mist</small><span>The lamp relit</span></button>
+<button data-k="10" data-rail="p" class="c" style="left: 863.4px; top: 500px"><small>10</small><span>The lamp relit</span></button>
+<button data-k="11" data-rail="p" class="c" style="left: 959.0px; top: 500px"><small>11</small><span>Epilogue</span></button>
+<button data-k="a" data-rail="c" class="c ev" style="left: 98.6px; top: 60px"><small>2 Harvest</small><span>The keeper vanishes</span></button>
+<button data-k="b" data-rail="c" class="c ev" style="left: 576.6px; top: 60px"><small>18 Frost</small><span>The harbour closes</span></button>
+<div style="position: absolute; left: 3px; top: 590px; width: 281px; border-top: 2px solid #4A4F59; padding-top: 8px; font-size: 12px"><span class="s12">1</span> The dead lamp</div><div style="position: absolute; left: 290px; top: 590px; width: 281px; border-top: 2px solid #4A4F59; padding-top: 8px; font-size: 12px"><span class="s12">2</span> Low water</div><div style="position: absolute; left: 577px; top: 590px; width: 281px; border-top: 2px solid #4A4F59; padding-top: 8px; font-size: 12px"><span class="s12">3</span> What the sea keeps</div><div style="position: absolute; left: 863px; top: 590px; width: 186px; border-top: 2px solid #4A4F59; padding-top: 8px; font-size: 12px"><span class="s12">4</span> Tide</div><div style="position: absolute; left: 0; top: 634px; display: flex; gap: 12px; align-items: baseline"><h2 class="s8">Plot</h2>
+<span class="s9">as it is told</span></div></div></div><aside style="width: 268px; flex: 0 0 auto; border-left: 1px solid #363B44; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px"><div><div class="s9" id="kind"></div><h2 id="title" style="margin: 4px 0 0; font: 600 21px/1.2 Literata, Georgia, serif"></h2>
+</div><div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px"><div class="f" data-f="date"><span>Date</span><b></b></div><div class="f" data-f="other"><span>Also</span><b></b></div><div class="f" data-f="ch"><span>Chapter</span><b></b></div><div class="f" data-f="pov"><span>Seen by</span><b></b></div><div class="f" data-f="pl"><span>Place</span><b></b></div><div class="f" data-f="w"><span>Text</span><b></b></div></div><div id="yaml" style="background: #1B1D21; border-radius: 8px; padding: 12px; font: 400 12px/1.6 'JetBrains Mono', Consolas, monospace; color: #B0ACA4; white-space: pre-wrap"></div><p id="hint" style="margin: 0; font-size: 12px; color: #B0ACA4"></p><button style="background: #4762BE; color: #F2EDE5; border: 0; height: 32px; border-radius: 8px; padding: 0 12px; display: flex; align-items: center; justify-content: center; gap: 6px; font: 500 13px Inter, 'Segoe UI', system-ui, sans-serif; white-space: nowrap"><svg class="s2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5zM9 12h6M9 16h6"></path></svg>Open the note</button>
+<div class="s4"></div><div style="border-top: 1px solid #363B44; padding-top: 14px; font-size: 13px; display: flex; flex-direction: column; gap: 8px"><div style="font-weight: 600">No date</div><div style="height: 36px; border-radius: 8px; border: 1px dashed #4A4F59; display: flex; align-items: center; gap: 8px; padding: 0 8px; color: #B0ACA4"><svg class="s2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v.01M15 6v.01M9 12v.01M15 12v.01M9 18v.01M15 18v.01"></path></svg>Epilogue</div><div class="s9">Drag it onto the chronology to give it one.</div></div></aside>
+</div></div></main>
+</div>
+</div>
+<script>
+const D = [{"k": "1", "n": 1, "t": "The lighthouse goes dark", "iso": "312-08-14", "a": "14 Frost 312", "b": "27 Oar 17", "fl": 0, "ch": "1. The dead lamp", "pov": "Ilde Marren", "pl": "Orsa Lighthouse", "st": "Done", "w": "1,840 words"}, {"k": "2", "n": 2, "t": "Arrival at Port Cinder", "iso": "312-08-16", "a": "16 Frost 312", "b": "1 Net 17", "fl": 0, "ch": "1. The dead lamp", "pov": "Ilde Marren", "pl": "Port Cinder", "st": "Done", "w": "2,210 words"}, {"k": "3", "n": 3, "t": "Her father’s letter", "iso": "298-01-03", "a": "3 Sowing 298", "b": "16 Squall 2", "fl": 1, "ch": "1. The dead lamp", "pov": "Ilde Marren", "pl": "Orsa Lighthouse", "st": "Revision", "w": "960 words"}, {"k": "4", "n": 4, "t": "The salt market", "iso": "312-08-17", "a": "17 Frost 312", "b": "2 Net 17", "fl": 0, "ch": "2. Low water", "pov": "Teo Varga", "pl": "Port Cinder", "st": "Revision", "w": "1,720 words"}, {"k": "5", "n": 5, "t": "Nerina lies", "iso": "312-08-17", "a": "17 Frost 312", "b": "2 Net 17", "fl": 0, "ch": "2. Low water", "pov": "Nerina Sall", "pl": "Port Cinder", "st": "Draft", "w": "1,480 words"}, {"k": "6", "n": 6, "t": "Down into the library", "iso": "312-08-19", "a": "19 Frost 312", "b": "4 Net 17", "fl": 0, "ch": "2. Low water", "pov": "Ilde Marren", "pl": "Sunken Library", "st": "Draft", "w": "2,650 words"}, {"k": "7", "n": 7, "t": "The shipwreck", "iso": "305-02-21", "a": "21 Wind 305", "b": "14 Lantern 9", "fl": 1, "ch": "3. What the sea keeps", "pov": "Teo Varga", "pl": "Open sea", "st": "Draft", "w": "1,310 words"}, {"k": "8", "n": 8, "t": "The wet map", "iso": "312-08-20", "a": "20 Frost 312", "b": "5 Net 17", "fl": 0, "ch": "3. What the sea keeps", "pov": "Ilde Marren", "pl": "Sunken Library", "st": "Idea", "w": "Not written"}, {"k": "9", "n": 9, "t": "Teo confesses", "iso": "312-08-22", "a": "22 Frost 312", "b": "7 Net 17", "fl": 0, "ch": "3. What the sea keeps", "pov": "Nerina Sall", "pl": "Port Cinder", "st": "Idea", "w": "Not written"}, {"k": "10", "n": 10, "t": "The lamp relit", "iso": "312-10-01", "a": "1 Mist 312", "b": "2 Pearl 17", "fl": 0, "ch": "4. Tide", "pov": "Ilde Marren", "pl": "Orsa Lighthouse", "st": "Idea", "w": "Not written"}, {"k": "11", "n": 11, "t": "Epilogue", "iso": "", "a": "No date", "b": "No date", "fl": 0, "ch": "4. Tide", "pov": "Teo Varga", "pl": "Not set", "st": "Idea", "w": "Not written"}, {"k": "a", "ev": 1, "t": "The keeper vanishes", "iso": "298-05-02", "a": "2 Harvest 298", "b": "19 Heron 3", "pl": "Orsa Lighthouse"}, {"k": "b", "ev": 1, "t": "The harbour closes", "iso": "312-08-18", "a": "18 Frost 312", "b": "3 Net 17", "pl": "Port Cinder"}];
+const q = (s) => document.querySelector(s), all = (s) => document.querySelectorAll(s);
+let sel = '7', cal = 'a';
+function draw() {
+  const d = D.find((x) => x.k === sel);
+  all('.c').forEach((c) => {
+    c.classList.toggle('on', c.dataset.k === sel);
+    const x = D.find((y) => y.k === c.dataset.k);
+    if (c.dataset.rail === 'c') c.firstChild.textContent = x[cal].replace(/ \d+$/, '');
+  });
+  all('#rails svg').forEach((l) => l.classList.toggle('on', l.dataset.l === sel));
+  all('.z').forEach((z) => { z.textContent = z.dataset[cal]; });
+  q('#kind').textContent = d.ev ? 'Event' : `Scene ${d.n} · ${d.st}`;
+  q('#title').textContent = d.t;
+  const v = { ...d, date: d[cal], other: d.iso ? d[cal === 'a' ? 'b' : 'a'] : '' };
+  all('.f').forEach((f) => { f.hidden = !v[f.dataset.f]; f.lastChild.textContent = v[f.dataset.f] || ''; });
+  q('#yaml').textContent = ['---', `type: ${d.ev ? 'event' : 'scene'}`, `when: ${d.iso}`, d.ev ? `place: "[[${d.pl}]]"` : `pov: "[[${d.pov}]]"`, '---'].join('\n');
+  q('#hint').textContent = d.ev
+    ? 'Dragging rewrites its when: line. An event is not in the plot: it has no line below.'
+    : 'Dragging above rewrites the when: line of this scene. Dragging below moves its line in the Manuscript: the date stays.';
+}
+all('.c').forEach((c) => c.addEventListener('click', () => { sel = c.dataset.k; draw(); }));
+q('#cal').addEventListener('change', (e) => { cal = e.target.value; draw(); });
+if (location.hash === '#islanders') { cal = 'b'; q('#cal').value = 'b'; sel = 'b'; }
+draw();
+</script>
+</body>
+</html>

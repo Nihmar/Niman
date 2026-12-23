@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New project</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Literata:opsz,wght@7..72,400;7..72,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1B1D21}
+a{color:#8FB0F0}
+.app{width:860px;height:900px;box-sizing:border-box;overflow:hidden;background:#1B1D21;color:#F2EDE5;font:14px/1.45 Inter, 'Segoe UI', system-ui, sans-serif}
+
+.s1{flex: 0 0 auto; display: block}
+.s2{font-size: 15px; font-weight: 600; margin-top: 4px}
+.s3{color: #B0ACA4}
+.s4{background: #2C3037; border: 1px solid #2C3037; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; text-align: left; color: #F2EDE5; font: 400 13px/1.4 Inter, 'Segoe UI', system-ui, sans-serif}
+.s5{flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #B0ACA4}
+.s6{height: 40px; box-sizing: border-box; width: 100%; border: 1px solid #4A4F59; border-radius: 8px; background: #23262B; color: #F2EDE5; padding: 0 12px; font: 400 14px Inter, 'Segoe UI', system-ui, sans-serif}
+</style>
+</head>
+<body>
+<div class="app">
+<div style="height: 100%; box-sizing: border-box; padding: 40px 48px; display: flex; align-items: center; justify-content: center"><div style="width: 100%; background: #23262B; border: 1px solid #363B44; border-radius: 16px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px"><div style="display: flex; align-items: center"><h1 style="margin: 0; flex: 1; font-size: 20px; font-weight: 600">New project</h1>
+<button aria-label="Close" style="background: none; border: 0; color: inherit; font: inherit; padding: 0; cursor: pointer; text-align: left; color: #B0ACA4"><svg class="s1" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px"><button aria-pressed="true" style="background: #363B44; border: 1px solid #8FB0F0; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; text-align: left; color: #F2EDE5; font: 400 13px/1.4 Inter, 'Segoe UI', system-ui, sans-serif"><span style="color: #8FB0F0"><svg class="s1" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5V18c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6zM12 6v13"></path></svg></span><span class="s2">Novel</span><span class="s3">Scenes, characters, places, events, manuscript, timeline</span></button>
+<button class="s4" aria-pressed="false"><span class="s3"><svg class="s1" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-4 9 4-9 4zM7 11v5c3 2 7 2 10 0v-5"></path></svg></span><span class="s2">Course</span><span class="s3">Lessons, assignments, materials</span></button>
+<button class="s4" aria-pressed="false"><span class="s3"><svg class="s1" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4h4M11 4v6l-6 9h14l-6-9V4"></path></svg></span><span class="s2">Research</span><span class="s3">Sources, questions, experiments, drafts</span></button>
+<button class="s4" aria-pressed="false"><span class="s3"><svg class="s1" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"></path></svg></span><span class="s2">Software</span><span class="s3">Decisions, versions, problems, tasks</span></button>
+<button class="s4" aria-pressed="false"><span class="s3"><svg class="s1" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v6H4zM13 5h7v14h-7zM4 13h7v6H4z"></path></svg></span><span class="s2">Empty</span><span class="s3">A project note and nothing else</span></button>
+<button class="s4" aria-pressed="false"><span class="s3"><svg class="s1" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span><span class="s2">A type of your own</span><span class="s3">Start from one of these and change it</span></button>
+</div>
+<label class="s5">Name<input class="s6" value="The Tides of Orsa"></label><div style="display: flex; gap: 16px"><label class="s5">Folder<input class="s6" value="Projects/The Orsa Cycle"></label><label class="s5">Part of<input class="s6" value="The Orsa Cycle"></label></div>
+<div style="font-size: 13px; color: #B0ACA4; display: flex; flex-direction: column; gap: 6px"><span style="color: #F2EDE5; font-weight: 500">This will be created</span><span style="font: 400 12px/1.7 'JetBrains Mono', Consolas, monospace">The Tides of Orsa.md &nbsp; Manuscript.md<br>Scenes/ &nbsp; Characters/ &nbsp; World/</span></div>
+<div style="display: flex; justify-content: flex-end; gap: 10px"><button style="background: none; color: #F2EDE5; border: 1px solid #4A4F59; height: 40px; border-radius: 8px; padding: 0 12px; display: flex; align-items: center; justify-content: center; gap: 6px; font: 500 13px Inter, 'Segoe UI', system-ui, sans-serif; white-space: nowrap">Cancel</button>
+<button style="background: #4762BE; color: #F2EDE5; border: 0; height: 40px; border-radius: 8px; padding: 0 12px; display: flex; align-items: center; justify-content: center; gap: 6px; font: 500 13px Inter, 'Segoe UI', system-ui, sans-serif; white-space: nowrap">Create the project</button>
+</div></div></div>
+</div>
+</body>
+</html>

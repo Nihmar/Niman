@@ -1,0 +1,365 @@
+# Projects (#1587)
+
+The plan, written before the code (2026-12-23). Nothing is built yet. The
+screens are in [docs/design/projects](../design/projects/README.md).
+
+A **project** is a folder whose notes work together: a novel with its scenes,
+its characters, its places and its timeline; later a course, a piece of
+research, a piece of software. The first type is the **novel**, and it is the
+one designed in full. The others test whether the model holds.
+
+One constraint shapes all of it: **the disk is the source of truth.** A project
+is notes, links and frontmatter. Switched off, or opened in another program, it
+is a folder of Markdown that still reads.
+
+## Decisions (with the owner, 2026-12-23)
+
+1. **A project is a folder that holds a note with `type: project`.** New ones
+   are made in a *Projects* folder, whose name is a library setting, and the
+   Projects place looks there. Not "every subfolder is a project": a series has
+   to hold its books.
+2. **A project type is a folder of templates** (`Templates/Projects/Novel/`).
+   The fields of each kind of note are declared in its template's `niman:`
+   block. A type of your own is an edited copy.
+3. **The order of the plot lives in a Manuscript note**, not in the scenes. A
+   number in every scene would rewrite many files to move one.
+4. **A story's date is `when:`**, not `date:`, which Niman reads as a real date.
+5. **Links in declared fields are real links**: indexed, and followed by a
+   rename.
+6. **A `view` block** asks the index a question in the search's own language
+   and draws the answer as a table, cards, columns or counts. No formulas.
+7. **The whiteboard is a work of its own**, in the open `.canvas` format
+   (JSON Canvas). See [below](#the-whiteboard).
+8. **Projects are linked with `part_of:`**, inside one library.
+9. **A scene is a note**, never a part of one.
+10. **No vague dates.** A story date is whole, or it is not there.
+11. **A story can have several calendars**, one per culture say. One is the main
+    one, absolute; the others are other names and other divisions of the same
+    days, at an offset from it.
+12. **Events** are a kind of note beside scenes, characters and places: on the
+    timeline, never in the manuscript.
+13. **Both views stay** where two were drawn: the manuscript in columns and as a
+    list, the timeline as two rails and as a lane per character. A character's
+    sheet stands beside the text on a desktop and above it on a phone.
+
+## Where things stand
+
+- `NoteKinds` (`lib/src/frontmatter/note_kind.dart`) draws a note by its `type:`
+  and is gated by `LibraryFeature`. Both take new values.
+- Templates are already listed from subfolders, and their `niman:` block already
+  says where a note goes and what it is called (`templates/directives.dart`).
+- The search already filters by `type:`, by any field, by folder (`in:`) and by
+  link (`linksto:`).
+- **A link in frontmatter is never a link today**, on purpose and everywhere
+  ([links](../user/links.md)). `pov: "[[Ilde]]"` is text: not indexed, not
+  followed by a rename.
+- Field values are stored as text (`FrontmatterFields.value`), so numbers and
+  dates do not compare.
+- The index does not know how many words a note has; the editor counts them
+  live, and reads `goal:` (#1471).
+- *One book* makes an EPUB of a folder in **name** order, with its metadata from
+  `index.md` ([export](../user/export.md)). A manuscript needs its own order.
+- The `todo` block (#1152) is a fenced query drawn in place: the pattern for
+  `view`.
+
+## On disk
+
+The whole example is in [Files](../design/projects/html/Files.html).
+
+```
+Projects/
+  The Orsa Cycle/
+    The Orsa Cycle.md          type: project   (the series)
+    The Tides of Orsa/
+      The Tides of Orsa.md     type: project
+      Manuscript.md            type: manuscript
+      Scenes/  Characters/  World/
+```
+
+**The project note.** `type: project`, and `project: Novel`, the name of the
+type's folder. `goal:` is the words the book aims at; on this note it is counted
+over the manuscript, not over the note. `calendar:` names the main calendar.
+`author:`, `cover:` and the rest are what the export already reads.
+
+**A note of the project** has a `type:` (`scene`, `character`, `place`,
+`event`) and its fields. Which project it belongs to is where it is: the nearest
+folder up the path that holds a project note. Outside any project these types
+mean nothing and the note is plain Markdown, so a library that already uses
+`type: event` for something else is not touched.
+
+**Links are written quoted**, `place: "[[Port Cinder]]"`: without the quotes
+YAML reads two nested lists. Niman writes the quotes, and reads the unquoted
+form as the link it was meant to be.
+
+**The Manuscript:**
+
+```markdown
+---
+type: manuscript
+---
+## The dead lamp
+
+- [[The lighthouse goes dark]]
+- [[Arrival at Port Cinder]]
+
+## Low water
+
+- [[The salt market]]
+```
+
+A `##` heading is a chapter, a list item that is one link is a scene. Any other
+line stays where it is and is drawn as a note between scenes. An edit moves
+lines and touches nothing else, as on a kanban board. Two devices that move
+different scenes merge as any note does.
+
+## Project types and fields
+
+```yaml
+---
+niman:
+  folder: "{{project}}/Characters"
+  fields:
+    role:
+      label: Role
+      choice: [protagonist, ally, antagonist]
+    born:
+      label: Born
+      type: story-date
+    home:
+      label: Lives at
+      link: place
+type: character
+role:
+born:
+home:
+---
+```
+
+- **A field** is text (the default), `number`, `date`, `story-date`, `boolean`,
+  `picture`, a `choice` from a list, a `link` to a kind of note, or `links` to
+  several. `show:` says where it appears besides the sheet: the lists, the
+  timeline.
+- **`{{project}}`** is a new placeholder: the folder of the project the note is
+  made in.
+- As every `niman:` directive, `fields:` stays in the template and is not
+  written into the note. The note is matched to its declaration by project type
+  and `type:`.
+- **The built-in types are copied into the library** the first time a project of
+  that type is made, in the app's language. From then on they are the user's
+  files, and an update of the app does not rewrite them.
+- **A declaration that is missing or does not parse** leaves the note with the
+  properties panel it has today, and says why.
+- A value that does not fit its field (`age: many`) is shown as it is and kept.
+
+## Phase 1: a novel that gets written
+
+A novel can be planned, written and exported without the timeline.
+
+**The index (#1588).** Two facts it lacks: the links in properties, and the
+words of a note. Links resolve and follow a rename in the form they were written
+in, as the ones in the text do, and show in *Links to this note* with the name
+of the field. Words are counted as the editor counts them. It is one schema bump
+and one rescan, **shared with the attachments** (#1579), which read the same
+values for files, and with tasks (#1529): whoever starts first does all of it.
+
+**The model and the types (#1589).** The project note, the types and the fields
+above; the Novel type; the *Projects* switch in Features. Off is inert, as for
+every feature.
+
+**The place (#1590).** *Projects* in the rail and in Navigation, with the
+projects and what is in them in the left column on a wide window, a page of
+projects on a phone. *New project* asks the type, the name and the folder, and
+says what it will create before creating it. An existing folder can be made a
+project: it gets the project note, and nothing in it is moved.
+
+**The sheet (#1591).** The declared fields of a scene, a character, a place or
+an event, instead of the generic panel: with labels, choices to pick from, and
+links picked from the notes of the right kind, or made on the spot. Fields the
+note has and the type does not declare are under them, so nothing is hidden. A
+character also lists the scenes it is in, from the index's links.
+
+**The Manuscript (#1592).** Columns by chapter, and a list with filters,
+order and groups. Scenes are dragged on a desktop and moved from a sheet on a
+phone, as a board's cards are. *Add a scene* makes the note and its line. A
+scene of the project that no chapter names is under **Not placed**. A line whose
+note is gone is shown as a dead link, not dropped.
+
+**The Overview (#1593).** What the project note opens on: the words against
+the goal, the scene worked on last, the chapters, the scenes by status, the
+characters, the project's tasks, and what needs sorting out (a scene in no
+chapter, a character in no scene). The note's own text is under the title, and
+*Edit as Markdown* is one tap away. In this phase its content is fixed.
+
+**Reading and exporting (#1594).** *Read* shows the scenes one after the other
+in the manuscript's order. *Export the book* makes the EPUB in that order: a
+`##` is a chapter, the scenes in it are joined with a scene break, their
+frontmatter is left out, and the metadata comes from the project note. The two
+are built from the same assembly, so what is read is what is exported. PDF and
+HTML follow from it.
+
+## Phase 2: the timeline
+
+**Story dates and calendars (#1595).** `when: 312-08-17` is year, month and
+day in numbers, and `when: 312-08-17 14:30` adds a time of day. It is **always in
+the main calendar**. The month's name comes from the calendar, never from the
+note, so renaming a month touches no scene.
+
+```yaml
+---
+type: story-calendar
+months:
+  - Sowing 36
+  - Wind 36
+week: [First, High, Dead]
+era: "after the Founding"
+---
+```
+
+- The project's `calendar:` names the **main** one. Without it, the real
+  calendar applies, leap years included.
+- Any other calendar of the project adds **`day_one:`**, the main calendar's day
+  its own first day falls on. That is the offset. A form takes any day the two
+  share and works `day_one:` out.
+- Another calendar is a way to **read** a date and to **type** it. What is saved
+  is the main calendar's day. Changing its offset or its months moves no scene.
+- **Order needs no calendar**: year, month and day compare as numbers.
+  Distances do, and conversions: they go through a count of days.
+- **Changing the main calendar's months** is the one delicate edit: a date can
+  name a day that no longer exists. Niman lists those dates before saving, and
+  rewrites none without a yes.
+- A date outside its calendar (day 40 of a month of 36) is kept as written and
+  listed in *To sort out*.
+
+**Chronology and plot (#1596).** Two rails: above, scenes and events in the
+order they happen; below, the scenes in the order they are told, by chapter. A
+line joins the two places of a scene, so a flashback is a line that crosses the
+others. *Compact* gives every day the same width, *To scale* gives time its true
+length.
+
+- **Dragging above rewrites `when:`** in that note, and only that. On a day it
+  takes the day; between two days it asks which, offering the days between.
+- **Dragging below moves the scene's line** in the Manuscript. The date stays.
+- Notes without a date wait at the side, to be dragged in.
+- Everything a drag does can be done from a menu and undone. The writes go
+  through the normal save, history included.
+- **On a phone** the same data is a vertical list, *Chronology* or *Plot*, moved
+  by the handle or from the scene's menu.
+
+**Lanes (#1597).** The same days with a row per character, or per place: who is
+where, and who is in two scenes at once. An event with no characters crosses all
+the rows.
+
+## Phase 3: views and sheets of your own
+
+**The `view` block (#1599).**
+
+    ```view
+    find: type:scene -status:done
+    show: table
+    fields: title, when, pov, status, words
+    sort: when
+    ```
+
+| Key | What it says |
+|---|---|
+| `find` | a query, in the language of the [search box](../user/search.md) |
+| `show` | `table` (default), `cards`, `columns` or `counts` |
+| `fields` | what a row or a card shows, in order; `title` when left out |
+| `group` | the field that makes the columns, the groups or the counts |
+| `sort` | a field, `-` in front for the reverse |
+| `limit` | how many, 50 when left out |
+
+In a project it looks inside the project; anywhere else, in the library; `in:`
+says otherwise. It follows the `todo` block in everything else: the block holds
+the question and never the answers, an unknown key is marked and not guessed at,
+the source shows with the caret inside. It is useful in any note, so it is not
+gated by Projects.
+
+**Numbers and dates in the search (#1598).** `words:>1000`, `when:<312-08`,
+`age:18..30`, for any field. The index keeps the text of a value; it has to keep
+what the text is worth as a number or a date beside it.
+
+**An Overview made of blocks (#1600).** A project note with a `view` block in
+its text draws its text; one without keeps the standard Overview. *Customise*
+writes the standard one out as blocks, to move, change or delete. Four things a
+query cannot draw get a `show:` of their own: `progress`, `chapters`,
+`timeline`, `checks`.
+
+**Editing the types (#1601).** A screen over the templates: add, order, rename
+and remove fields, add a kind of note, copy a type as one's own. It writes the
+template, which stays readable and editable by hand. Notes already written are
+not rewritten: a removed field stays in them, shown among the undeclared ones.
+
+## Phase 4: series, and a second type
+
+**Linked projects (#1602).** `part_of: "[[The Orsa Cycle]]"`. The characters,
+the places, the events and the calendars of the series are offered in each of
+its books, and there is one note for each of them, no copies. The series'
+Overview has its books and its words; its timeline can show all of them
+together. A project can be part of one other. A loop is reported and ignored.
+
+**Course (#1603).** Taught or followed: lessons, assignments, materials. **This
+is the test of the model**: if a course needs an exception in the engine, the
+engine is too much of a novel and is corrected. The format of the types is
+called stable only after this.
+
+**Research and Software (#1604).** Sources, questions, experiments and drafts;
+decisions, versions, problems and tasks. Designed when Course has taught what it
+can.
+
+## The whiteboard
+
+A free surface with notes, pictures and arrows is as large as all of this, and
+useful without projects, so it is planned apart. What the two owe each other: a
+project can hold whiteboards and shows them among its views; a scene or a
+character can be put on one; a note put on a board is a use of that note and
+follows its renames. Moving a card on a board never changes a story's order or
+its dates.
+
+## Rules for the code
+
+- **Nothing in `shell.dart` or `note_view.dart`** beyond the wiring: the module
+  is `lib/src/projects/`, its screens `lib/src/ui/projects/`.
+- **Everything is read from the index, inside the project's folder.** No view
+  opens the notes one by one, except *Read*, which reads them as they come on
+  screen. A project is expected to hold a few thousand notes in a library of a
+  million: `test/perf/` gets a fixture of that shape, with the design's bars
+  behind `NIMAN_PERF`, set when the first screen is measured.
+- **Writes** go through `setFrontmatterKey` and the note writer: one line
+  changes, the rest of the file stays as it was.
+- **Every phase ships on Android, Linux, Windows, macOS and iOS.** It is all
+  Dart. The shape changes with the surface; `docs/user/platforms.md` says what
+  differs.
+
+## Risks
+
+- **Generalising too early.** The engine is built on the novel and judged on the
+  course.
+- **The index bump** rescans every library once. Hence one bump for everything
+  that waits for one.
+- **Dragging on a small screen.** The phone gets a list and a menu, not two
+  rails.
+- **The Manuscript edited by hand** into something unexpected: unknown lines are
+  kept and shown, never dropped.
+
+## To settle before the code that needs it
+
+These were not put to the owner; each has a proposal.
+
+| Question | Proposal | Before |
+|---|---|---|
+| Are links real only in declared fields, as decided, or in every property? | In every property whose value is a link. An index that depends on the templates has to be redone when a template changes, and the attachments (#1579) already read every property | #1588 |
+| Is the Projects switch on in a library that never had a project? | On, as every feature is born, with the place under **More** on a phone | #1589 |
+| Do scene titles appear in the exported book? | No, with a switch in the dialog | #1594 |
+| Parts above chapters (`#`) | Read them, in the Manuscript and in the book | #1592 |
+| An event that lasts, such as a war | `until:` beside `when:`, drawn as a bar | #1596 |
+| Years before the first | A negative year, with a name for that era | #1595 |
+| Leap days in an invented calendar | Not at first | #1595 |
+
+## Not planned
+
+- Vague or partial dates, and scenes that share a note (decisions 9 and 10).
+- Projects that span two libraries.
+- Words written per day in a project: the statistics keep daily totals only
+  (#1576).
+- A Gantt chart: it belongs to the diagrams (#1585).

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The timeline, a lane per character</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Literata:opsz,wght@7..72,400;7..72,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1B1D21}
+a{color:#8FB0F0}
+.app{width:1440px;height:900px;box-sizing:border-box;overflow:hidden;background:#1B1D21;color:#F2EDE5;font:14px/1.45 Inter, 'Segoe UI', system-ui, sans-serif}
+
+.s1{background: none; color: #B0ACA4; width: 36px; height: 36px; border: 0; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 0}
+.s2{flex: 0 0 auto; display: block}
+.s3{background: none; color: #B0ACA4; height: 32px; border: 0; border-radius: 8px; padding: 0 12px; display: flex; align-items: center; gap: 8px; font: 500 13px Inter, 'Segoe UI', system-ui, sans-serif}
+.s4{flex: 1}
+.s5{display: flex; gap: 2px; background: #2C3037; border-radius: 8px; padding: 2px}
+.s6{height: 28px; border: 0; border-radius: 6px; padding: 0 10px; font: 500 12px Inter, 'Segoe UI', system-ui, sans-serif; background: none; color: #B0ACA4}
+.s7{height: 28px; border: 0; border-radius: 6px; padding: 0 10px; font: 500 12px Inter, 'Segoe UI', system-ui, sans-serif; background: #363B44; color: #F2EDE5}
+.s8{font-size: 12px; color: #B0ACA4; display: flex; gap: 8px; align-items: center}
+.s9{font-size: 12px; font-weight: 500; color: #D8A56B}
+.s10{font-size: 12px; font-weight: 500; color: #F2EDE5}
+.s11{display: grid; grid-template-columns: 150px repeat(11, minmax(0, 1fr)); gap: 6px; align-items: stretch; padding: 14px 0; border-bottom: 1px solid #363B44}
+.s12{display: flex; gap: 10px; align-items: center}
+.s13{font-size: 13px}
+.s14{min-height: 104px; border-radius: 8px; border: 1px solid #8FB0F0; background: #2C3037; color: #F2EDE5; padding: 8px; text-align: left; font: 500 12px/1.3 Inter, 'Segoe UI', system-ui, sans-serif; display: flex; flex-direction: column; gap: 6px; min-width: 0}
+.s15{font: 400 11px Inter, 'Segoe UI', system-ui, sans-serif; color: #B0ACA4}
+.s16{min-height: 104px; display: flex; align-items: center}
+.s17{width: 100%; border-top: 1px dashed #363B44}
+.s18{min-height: 104px; border-radius: 8px; border: 1px solid #4A4F59; background: none; color: #B0ACA4; padding: 8px; text-align: left; font: 500 12px/1.3 Inter, 'Segoe UI', system-ui, sans-serif; display: flex; flex-direction: column; gap: 6px; min-width: 0}
+.s19{min-height: 104px; border-left: 1px dashed #7FD1C4; margin-left: 50%}
+.s20{min-height: 104px; border-radius: 8px; border: 1px solid #D8A56B; background: #2C3037; color: #F2EDE5; padding: 8px; text-align: left; font: 500 12px/1.3 Inter, 'Segoe UI', system-ui, sans-serif; display: flex; flex-direction: column; gap: 6px; min-width: 0}
+.s21{min-height: 104px; border-radius: 8px; border: 1px solid #C9A0DE; background: #2C3037; color: #F2EDE5; padding: 8px; text-align: left; font: 500 12px/1.3 Inter, 'Segoe UI', system-ui, sans-serif; display: flex; flex-direction: column; gap: 6px; min-width: 0}
+</style>
+</head>
+<body>
+<div class="app">
+<div style="display: flex; width: 100%; height: 100%"><nav aria-label="Places" style="width: 48px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 44px 0 10px; box-sizing: border-box"><button class="s1" aria-label="Home"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-6v-6h-4v6H4z"></path></svg></button>
+<button class="s1" aria-label="Notes"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"></path></svg></button>
+<button aria-label="Projects" style="background: #363B44; color: #8FB0F0; width: 36px; height: 36px; border: 0; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 0"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v6H4zM13 5h7v14h-7zM4 13h7v6H4z"></path></svg></button>
+<button class="s1" aria-label="Todo"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 12l3 3 5-6"></path></svg></button>
+<button class="s1" aria-label="Journal"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"></path></svg></button>
+<button class="s1" aria-label="Books"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5V18c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6zM12 6v13"></path></svg></button>
+<button class="s1" aria-label="Search"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5a6 6 0 1 0 0 12a6 6 0 0 0 0-12zM20 20l-4.6-4.6"></path></svg></button>
+</nav>
+<main style="flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 0 4px 4px"><div style="height: 38px; flex: 0 0 auto; display: flex; align-items: center; gap: 4px; padding: 0 6px"><div style="border: 1px solid transparent; color: #B0ACA4; height: 30px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 7px; font-size: 13px; white-space: nowrap">The Tides of Orsa<svg class="s2" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></div><div style="border: 1px solid #587CD3; background: #23262B; color: #F2EDE5; height: 30px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 7px; font-size: 13px; white-space: nowrap">Timeline<svg class="s2" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></div><span style="color: #B0ACA4; padding: 0 6px"><svg class="s2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></div><div style="flex: 1; min-height: 0; background: #23262B; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column"><div style="height: 48px; flex: 0 0 auto; display: flex; align-items: center; gap: 4px; padding: 0 16px; border-bottom: 1px solid #363B44"><button class="s3"><svg class="s2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v6H4zM13 5h7v14h-7zM4 13h7v6H4z"></path></svg>Overview</button>
+<button class="s3"><svg class="s2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v12h-4z"></path></svg>Manuscript</button>
+<button style="background: #363B44; color: #F2EDE5; height: 32px; border: 0; border-radius: 8px; padding: 0 12px; display: flex; align-items: center; gap: 8px; font: 500 13px Inter, 'Segoe UI', system-ui, sans-serif"><svg class="s2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M7 16h14M13 5v6M7 13v6"></path></svg>Timeline</button>
+<button class="s3"><svg class="s2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM4 20c1-4 4-6 8-6s7 2 8 6"></path></svg>Characters</button>
+<button class="s3"><svg class="s2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11zM12 8a2 2 0 1 0 0 4a2 2 0 0 0 0-4z"></path></svg>World</button>
+<span class="s4"></span><div class="s5"><button class="s6">Chronology and plot</button>
+<button class="s7">Characters</button>
+<button class="s6">Places</button>
+</div><span style="width: 8px"></span><div class="s5"><button class="s7">Compact</button>
+<button class="s6">To scale</button>
+</div></div><div style="padding: 24px 28px; display: flex; flex-direction: column; gap: 18px"><div style="display: flex; align-items: center; gap: 20px"><h1 style="margin: 0; font-size: 16px; font-weight: 600">Who is where, day by day</h1>
+<span class="s4"></span><span class="s8"><span style="width: 14px; height: 14px; border-radius: 4px; background: #2C3037; border: 1px solid #8FB0F0; box-sizing: border-box"></span>Point of view</span><span class="s8"><span style="width: 14px; height: 14px; border-radius: 4px; background: none; border: 1px solid #4A4F59; box-sizing: border-box"></span>Present</span><span class="s8"><span style="width: 14px; height: 14px; border-radius: 4px; background: none; border: 1px solid #7FD1C4; box-sizing: border-box"></span>Event</span></div><div><div style="display: grid; grid-template-columns: 150px repeat(11, minmax(0, 1fr)); gap: 6px; align-items: end; padding-bottom: 10px; border-bottom: 1px solid #363B44"><span style="font-size: 12px; color: #B0ACA4">Calendar of the Tides</span><span class="s9">3 Sowing 298</span><span class="s9">21 Wind 305</span><span class="s10">14 Frost 312</span><span class="s10">16 Frost</span><span class="s10">17 Frost</span><span class="s10">17 Frost</span><span style="font-size: 12px; font-weight: 500; color: #7FD1C4">The harbour closes<br>18 Frost</span><span class="s10">19 Frost</span><span class="s10">20 Frost</span><span class="s10">22 Frost</span><span class="s10">1 Mist 312</span></div><div class="s11"><div class="s12"><span style="width: 32px; height: 32px; border-radius: 16px; background: #363B44; color: #8FB0F0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex: none">IM</span><span class="s13">Ilde Marren</span></div><button class="s14"><span class="s15">scene 3</span><span>Her father’s letter</span></button>
+<div class="s16"><span class="s17"></span></div><button class="s14"><span class="s15">scene 1</span><span>The lighthouse goes dark</span></button>
+<button class="s14"><span class="s15">scene 2</span><span>Arrival at Port Cinder</span></button>
+<div class="s16"><span class="s17"></span></div><button class="s18"><span class="s15">scene 5</span><span>Nerina lies</span></button>
+<div class="s19"></div><button class="s14"><span class="s15">scene 6</span><span>Down into the library</span></button>
+<button class="s14"><span class="s15">scene 8</span><span>The wet map</span></button>
+<div class="s16"><span class="s17"></span></div><button class="s14"><span class="s15">scene 10</span><span>The lamp relit</span></button>
+</div><div class="s11"><div class="s12"><span style="width: 32px; height: 32px; border-radius: 16px; background: #363B44; color: #D8A56B; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex: none">TV</span><span class="s13">Teo Varga</span></div><div class="s16"><span class="s17"></span></div><button class="s20"><span class="s15">scene 7</span><span>The shipwreck</span></button>
+<div class="s16"><span class="s17"></span></div><button class="s18"><span class="s15">scene 2</span><span>Arrival at Port Cinder</span></button>
+<button class="s20"><span class="s15">scene 4</span><span>The salt market</span></button>
+<div class="s16"><span class="s17"></span></div><div class="s19"></div><button class="s18"><span class="s15">scene 6</span><span>Down into the library</span></button>
+<div class="s16"><span class="s17"></span></div><button class="s18"><span class="s15">scene 9</span><span>Teo confesses</span></button>
+<div class="s16"><span class="s17"></span></div></div><div class="s11"><div class="s12"><span style="width: 32px; height: 32px; border-radius: 16px; background: #363B44; color: #C9A0DE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex: none">NS</span><span class="s13">Nerina Sall</span></div><div class="s16"><span class="s17"></span></div><div class="s16"><span class="s17"></span></div><div class="s16"><span class="s17"></span></div><div class="s16"><span class="s17"></span></div><button class="s18"><span class="s15">scene 4</span><span>The salt market</span></button>
+<button class="s21"><span class="s15">scene 5</span><span>Nerina lies</span></button>
+<div class="s19"></div><div class="s16"><span class="s17"></span></div><button class="s18"><span class="s15">scene 8</span><span>The wet map</span></button>
+<button class="s21"><span class="s15">scene 9</span><span>Teo confesses</span></button>
+<div class="s16"><span class="s17"></span></div></div></div><div style="display: flex; gap: 12px; align-items: center; font-size: 13px"><span style="color: #B0ACA4">No date</span><span style="height: 32px; border-radius: 8px; border: 1px dashed #4A4F59; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 8px; color: #B0ACA4"><svg class="s2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v.01M15 6v.01M9 12v.01M15 12v.01M9 18v.01M15 18v.01"></path></svg>Epilogue</span></div><div style="background: #2C3037; border-radius: 12px; padding: 16px 20px; display: flex; gap: 14px; align-items: center"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D8A56B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.01"></path></svg><span style="flex: 1; font-size: 13px">On 17 Frost Nerina is in <strong>The salt market</strong> and in <strong>Nerina lies</strong>. Neither scene has a time.</span><button style="background: none; color: #F2EDE5; border: 1px solid #4A4F59; height: 32px; border-radius: 8px; padding: 0 12px; display: flex; align-items: center; justify-content: center; gap: 6px; font: 500 13px Inter, 'Segoe UI', system-ui, sans-serif; white-space: nowrap">Set a time</button>
+</div></div></div></main>
+</div>
+</div>
+</body>
+</html>
