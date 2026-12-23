@@ -3507,6 +3507,8 @@ final class DanishStrings extends Strings {
   @override
   String get selectRowAction => 'Vælg';
   @override
+  String get selectAllInFolderAction => 'Vælg alle filer i mappen';
+  @override
   String get selectionCloseTooltip => 'Afslut valg';
   @override
   String get deletedMessage => 'Slettet';

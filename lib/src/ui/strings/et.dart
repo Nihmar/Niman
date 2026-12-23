@@ -3487,6 +3487,8 @@ final class EstonianStrings extends Strings {
   @override
   String get selectRowAction => 'Vali';
   @override
+  String get selectAllInFolderAction => 'Vali kõik kaustas olevad failid';
+  @override
   String get selectionCloseTooltip => 'Sulge valik';
   @override
   String get deletedMessage => 'Kustutatud';

@@ -1987,6 +1987,7 @@ final class AppStrings {
   static String get treeBoxesTitle => _s.treeBoxesTitle;
   static String get treeBoxesSubtitle => _s.treeBoxesSubtitle;
   static String get selectRowAction => _s.selectRowAction;
+  static String get selectAllInFolderAction => _s.selectAllInFolderAction;
   static String get selectionCloseTooltip => _s.selectionCloseTooltip;
   static String get deletedMessage => _s.deletedMessage;
   static String deleteForeverConfirm(String name) =>

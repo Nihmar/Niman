@@ -49,6 +49,10 @@ const String searchInFolderAction = 'searchfolder';
 /// selection starts.
 const String selectRowAction = 'select';
 
+/// The action *Select all files in folder* resolves to: the folder's files
+/// are marked and the selection starts.
+const String selectAllInFolderAction = 'selectallfolder';
+
 /// The phone's long-press sheet (T-UI-05): the note actions, scoped to
 /// the pressed row. Resolves to the chosen action, or null. A pointer's
 /// menu grows from [anchor], the row held.
@@ -319,6 +323,14 @@ List<List<RowMenuEntry>> rowMenuGroups(
           value: selectRowAction,
           destructive: false,
         ),
+        if (note.isDir)
+          (
+            key: const Key('menu-select-all-folder'),
+            icon: Icons.select_all,
+            label: AppStrings.selectAllInFolderAction,
+            value: selectAllInFolderAction,
+            destructive: false,
+          ),
       ],
     if (note.isDir) parts.create,
     if (parts.roles.isNotEmpty) parts.roles,

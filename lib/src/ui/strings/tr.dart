@@ -3470,6 +3470,8 @@ final class TurkishStrings extends Strings {
   @override
   String get selectRowAction => 'Seç';
   @override
+  String get selectAllInFolderAction => 'Klasördeki tüm dosyaları seç';
+  @override
   String get selectionCloseTooltip => 'Seçimi kapat';
   @override
   String get deletedMessage => 'Silindi';

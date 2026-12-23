@@ -627,6 +627,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     actions: _markedActions,
     nav: _nav,
     selection: _selection,
+    gridFolder: () => _files.gridOn ? _files.gridStart : null,
     context: () => context,
     mounted: () => mounted,
   );
@@ -642,6 +643,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     offersOcr: () => _ocr.offers,
     wide: () => _wide,
     startSelection: _selecting.start,
+    selectAllInFolder: (folder) => _selecting.selectAllInFolder(folder: folder),
   );
 
   late final ShellRowActions _rowActions = ShellRowActions(

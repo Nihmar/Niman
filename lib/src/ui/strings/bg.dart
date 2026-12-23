@@ -3554,6 +3554,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get selectRowAction => 'Избери';
   @override
+  String get selectAllInFolderAction => 'Избери всички файлове в папката';
+  @override
   String get selectionCloseTooltip => 'Затвори избора';
   @override
   String get deletedMessage => 'Изтрито';

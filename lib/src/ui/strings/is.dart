@@ -3541,6 +3541,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get selectRowAction => 'Velja';
   @override
+  String get selectAllInFolderAction => 'Velja allar skrár í möppunni';
+  @override
   String get selectionCloseTooltip => 'Loka vali';
   @override
   String get deletedMessage => 'Eytt';

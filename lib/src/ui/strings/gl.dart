@@ -3550,6 +3550,9 @@ final class GalicianStrings extends Strings {
   @override
   String get selectRowAction => 'Seleccionar';
   @override
+  String get selectAllInFolderAction =>
+      'Seleccionar todos os ficheiros da carpeta';
+  @override
   String get selectionCloseTooltip => 'Pechar a selección';
   @override
   String get deletedMessage => 'Borrado';

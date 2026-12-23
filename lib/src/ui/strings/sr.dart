@@ -3569,6 +3569,8 @@ final class SerbianStrings extends Strings {
   @override
   String get selectRowAction => 'Изабери';
   @override
+  String get selectAllInFolderAction => 'Изабери све датотеке у фасцикли';
+  @override
   String get selectionCloseTooltip => 'Затвори избор';
   @override
   String get deletedMessage => 'Обрисано';

@@ -114,6 +114,17 @@ final class TreeMarks extends ChangeNotifier {
     _changed();
   }
 
+  /// Starts the selection with every row at [paths] marked; nothing happens
+  /// for none. The first is the anchor.
+  void startAll(Iterable<String> paths) {
+    final list = paths.toList();
+    if (list.isEmpty) return;
+    _anchored(list.first);
+    _add(list);
+    _selecting.value = true;
+    _changed();
+  }
+
   /// Marks the row at [path], whether it was marked or not.
   void mark(String path) {
     _anchored(path);

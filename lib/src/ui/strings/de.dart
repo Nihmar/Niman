@@ -3616,6 +3616,8 @@ final class GermanStrings extends Strings {
   @override
   String get selectRowAction => 'Auswählen';
   @override
+  String get selectAllInFolderAction => 'Alle Dateien im Ordner auswählen';
+  @override
   String get selectionCloseTooltip => 'Auswahl beenden';
   @override
   String get deletedMessage => 'Gelöscht';

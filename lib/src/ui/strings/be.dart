@@ -3576,6 +3576,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get selectRowAction => 'Выбраць';
   @override
+  String get selectAllInFolderAction => 'Выбраць усе файлы ў папцы';
+  @override
   String get selectionCloseTooltip => 'Закрыць выбар';
   @override
   String get deletedMessage => 'Выдалена';

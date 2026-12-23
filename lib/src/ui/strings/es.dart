@@ -3579,6 +3579,9 @@ final class SpanishStrings extends Strings {
   @override
   String get selectRowAction => 'Seleccionar';
   @override
+  String get selectAllInFolderAction =>
+      'Seleccionar todos los archivos de la carpeta';
+  @override
   String get selectionCloseTooltip => 'Cerrar la selección';
   @override
   String get deletedMessage => 'Eliminado';

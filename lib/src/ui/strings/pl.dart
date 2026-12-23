@@ -3620,6 +3620,8 @@ final class PolishStrings extends Strings {
   @override
   String get selectRowAction => 'Zaznacz';
   @override
+  String get selectAllInFolderAction => 'Zaznacz wszystkie pliki w folderze';
+  @override
   String get selectionCloseTooltip => 'Zamknij zaznaczanie';
   @override
   String get deletedMessage => 'Usunięto';

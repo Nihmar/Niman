@@ -34,6 +34,17 @@ void main() {
     expect(modes, [true]);
   });
 
+  test(
+    'startAll starts the selection with every path, anchored at the first',
+    () {
+      marks.startAll(['a.md', 'b.md', 'c.md']);
+      expect(marks.selecting, isTrue);
+      expect(marks.toList(), ['a.md', 'b.md', 'c.md']);
+      expect(marks.anchor, 'a.md');
+      expect(modes, [true]);
+    },
+  );
+
   test('the last mark let go ends the selection', () {
     marks
       ..start('a.md')

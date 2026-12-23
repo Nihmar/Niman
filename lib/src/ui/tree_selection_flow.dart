@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:niman/src/core/files.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/ui/shell_marked_actions.dart';
 import 'package:niman/src/ui/shell_marked_entries.dart';
@@ -23,6 +26,7 @@ final class TreeSelectionFlow {
     required this.actions,
     required this.nav,
     required this.selection,
+    required this.gridFolder,
     required this.context,
     required this.mounted,
   });
@@ -38,6 +42,9 @@ final class TreeSelectionFlow {
 
   /// The shell's selected note: one opened ends it.
   final ShellSelection selection;
+
+  /// The folder the grid shows, or null while the tree holds the pane.
+  final String? Function() gridFolder;
 
   /// The shell's context, which an action runs on: the bar's own goes with
   /// the selection the moment the last marked row leaves the index, and an
@@ -62,6 +69,32 @@ final class TreeSelectionFlow {
 
   /// Starts the selection with the row at [path] marked.
   void start(String path) => marks.start(path);
+
+  /// Starts the selection with every file under [folder] marked — all of its
+  /// files, at any depth, and no folders. Without [folder], it is the grid's
+  /// shown folder or the folder holding the anchored row in the tree.
+  Future<void> selectAllInFolder({String? folder}) async {
+    final controller = actions.rows.controller;
+    final ops = controller.ops;
+    if (ops == null) return;
+    var target = folder;
+    if (target == null) {
+      final grid = gridFolder();
+      if (grid != null) {
+        target = grid;
+      } else {
+        final anchor = marks.anchor;
+        if (anchor == null) return;
+        final found = await controller.tree.byPaths([anchor]);
+        final note = found[anchor];
+        if (note == null) return;
+        target = note.isDir ? note.path : parentOf(note.path);
+      }
+    }
+    final paths = await ops.notePathsUnder(target);
+    if (!mounted() || paths.isEmpty) return;
+    marks.startAll(paths);
+  }
 
   /// Ends it: every mark goes. The desktop's plain marks are not its own to
   /// let go of.
@@ -89,7 +122,11 @@ final class TreeSelectionFlow {
                 left: 0,
                 right: 0,
                 top: 0,
-                child: TreeSelectionHeader(marks: marks, height: height),
+                child: TreeSelectionHeader(
+                  marks: marks,
+                  height: height,
+                  onSelectAll: () => unawaited(selectAllInFolder()),
+                ),
               ),
           ],
         ),

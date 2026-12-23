@@ -3227,6 +3227,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get selectRowAction => '選択';
   @override
+  String get selectAllInFolderAction => 'フォルダ内のファイルをすべて選択';
+  @override
   String get selectionCloseTooltip => '選択を閉じる';
   @override
   String get deletedMessage => '削除しました';

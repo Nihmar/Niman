@@ -3589,6 +3589,8 @@ final class DutchStrings extends Strings {
   @override
   String get selectRowAction => 'Selecteren';
   @override
+  String get selectAllInFolderAction => 'Alle bestanden in de map selecteren';
+  @override
   String get selectionCloseTooltip => 'Selectie sluiten';
   @override
   String get deletedMessage => 'Verwijderd';

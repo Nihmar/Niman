@@ -281,6 +281,38 @@ void main() {
       expect(find.text('Selected: 3'), findsOne);
     });
 
+    testWidgets('a folder menu selects all its files, recursively, and no '
+        'folders', (tester) async {
+      await openShell(tester, _phone);
+      await session.createFolder(parentPath: 'Zulu', name: 'Deep');
+      await session.createNote(parentPath: 'Zulu/Deep', name: 'nested');
+      await settle(tester);
+      await tester.longPress(noteRow('Zulu'));
+      await settle(tester);
+      expect(key('menu-select-all-folder'), findsOne);
+      await tester.tap(key('menu-select-all-folder'));
+      await settle(tester);
+      expect(find.text('Selected: 2'), findsOne);
+      expect(key('selection-bar'), findsOne);
+      // Neither the folder nor a folder inside it is marked.
+      expect(key('selection-count'), findsOne);
+      await tester.tap(key('selection-close'));
+      await settle(tester);
+      expect(key('selection-count'), findsNothing);
+    });
+
+    testWidgets('the selection header selects all files in the folder of '
+        'the anchor', (tester) async {
+      await openShell(tester, _phone);
+      await startOn(tester, 'alpha.md');
+      expect(key('selection-select-all'), findsOne);
+      await tester.tap(key('selection-select-all'));
+      await settle(tester);
+      // The four files of the library, under the root and Zulu; the folder
+      // itself is not marked.
+      expect(find.text('Selected: 4'), findsOne);
+    });
+
     testWidgets('a hold marks a row and opens no menu', (tester) async {
       await openShell(tester, _phone);
       await startOn(tester, 'alpha.md');
@@ -846,6 +878,24 @@ void main() {
       await tester.binding.handlePopRoute();
       await settle(tester);
       expect(tester.widget<FolderGrid>(find.byType(FolderGrid)).folder, '');
+    });
+
+    testWidgets('the selection header selects the files of the folder shown', (
+      tester,
+    ) async {
+      await openShell(tester, _phone);
+      await session.createNote(parentPath: 'Zulu', name: 'second');
+      await settle(tester);
+      await showGrid(tester);
+      await tester.tap(tile('Zulu'));
+      await settle(tester);
+      expect(key('selection-bar'), findsNothing);
+      // Start on one of Zulu's files, then select all of its files.
+      await startOnTile(tester, 'Zulu/inner.md');
+      await tester.tap(key('selection-select-all'));
+      await settle(tester);
+      expect(find.text('Selected: 2'), findsOne);
+      expect(key('full-note'), findsNothing);
     });
 
     testWidgets('an action goes through the bar, and ends it', (tester) async {

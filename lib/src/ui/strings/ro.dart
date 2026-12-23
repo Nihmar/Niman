@@ -3596,6 +3596,8 @@ final class RomanianStrings extends Strings {
   @override
   String get selectRowAction => 'Selectează';
   @override
+  String get selectAllInFolderAction => 'Selectează toate fișierele din folder';
+  @override
   String get selectionCloseTooltip => 'Închide selecția';
   @override
   String get deletedMessage => 'Șters';

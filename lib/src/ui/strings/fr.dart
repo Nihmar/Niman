@@ -3644,6 +3644,9 @@ final class FrenchStrings extends Strings {
   @override
   String get selectRowAction => 'Sélectionner';
   @override
+  String get selectAllInFolderAction =>
+      'Sélectionner tous les fichiers du dossier';
+  @override
   String get selectionCloseTooltip => 'Fermer la sélection';
   @override
   String get deletedMessage => 'Supprimé';

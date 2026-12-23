@@ -3555,6 +3555,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get selectRowAction => 'Selecionar';
   @override
+  String get selectAllInFolderAction => 'Selecionar todos os arquivos da pasta';
+  @override
   String get selectionCloseTooltip => 'Fechar a seleção';
   @override
   String get deletedMessage => 'Excluído';

@@ -3529,6 +3529,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get selectRowAction => 'Izberi';
   @override
+  String get selectAllInFolderAction => 'Izberi vse datoteke v mapi';
+  @override
   String get selectionCloseTooltip => 'Zapri izbiro';
   @override
   String get deletedMessage => 'Izbrisano';

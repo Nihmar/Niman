@@ -3510,6 +3510,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get selectRowAction => 'Velg';
   @override
+  String get selectAllInFolderAction => 'Velg alle filer i mappen';
+  @override
   String get selectionCloseTooltip => 'Lukk utvalg';
   @override
   String get deletedMessage => 'Slettet';

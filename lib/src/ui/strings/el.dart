@@ -3657,6 +3657,8 @@ final class GreekStrings extends Strings {
   @override
   String get selectRowAction => 'Επιλογή';
   @override
+  String get selectAllInFolderAction => 'Επιλογή όλων των αρχείων στον φάκελο';
+  @override
   String get selectionCloseTooltip => 'Κλείσιμο επιλογής';
   @override
   String get deletedMessage => 'Διαγράφηκε';
