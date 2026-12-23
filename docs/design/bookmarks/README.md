@@ -21,5 +21,14 @@ How it works is
 - **One list with the contents**, not a panel more: the two are the ways to go
   somewhere in a book, and share the filter.
 
+- **The switch takes the title's place at the panel's head** (2026-12-23, while
+  building #1573). The mockup's head has the title, the switch and the filter
+  in three rows; the panel has since had the pencil of the contents (#1539) in
+  it. One row: `Outline | Bookmarks`, then the pencil on the contents and the
+  close button; the count goes to the end of the filter. A file with no
+  bookmarks to have keeps the title.
+- **A row's menu is behind a ⋮ that always shows**, and a right click or a long
+  press opens it too. The mockup showed the menu and not what opened it.
+
 The key was first meant to be `Ctrl+D`, as in a browser. It is already *Look
 up* in the readers, so it is `Ctrl/⌘+Shift+D`.

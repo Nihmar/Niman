@@ -978,6 +978,11 @@ final class CatalanStrings extends Strings {
       : '$count anotacions segueixen el text';
 
   @override
+  String epubReviewBookmarks(int count) => count == 1
+      ? '1 marcador segueix el text'
+      : '$count marcadors segueixen el text';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? '1 enllaç a aquest llibre s’actualitza'
       : '$count enllaços a aquest llibre s’actualitzen';
@@ -3528,6 +3533,39 @@ final class CatalanStrings extends Strings {
   String get annotationOpenNote => 'Obre la nota';
   @override
   String get annotationFailed => "No s'ha pogut desar l'anotació";
+
+  @override
+  String get bookmarks => 'Marcadors';
+
+  @override
+  String get bookmark => 'Marcador';
+
+  @override
+  String get bookmarkAdd => 'Posa un marcador aquí';
+
+  @override
+  String get bookmarkRemove => 'Elimina el marcador';
+
+  @override
+  String get bookmarkRemoved => 'S’ha eliminat el marcador';
+
+  @override
+  String get bookmarkFailed => 'No s’ha pogut desar el marcador';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Afegiu-lo a la biblioteca per desar marcadors.';
+
+  @override
+  String get bookmarksFilter => 'Filtra els marcadors';
+
+  @override
+  String get bookmarksEmpty =>
+      'Encara no hi ha marcadors. El botó del marcador desa el lloc que esteu '
+      'llegint.';
+
+  @override
+  String get bookmarkRename => 'Canvia el nom del marcador';
 
   @override
   String get movedToTrash => 'Moguda a la paperera';

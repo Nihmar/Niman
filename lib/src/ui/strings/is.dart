@@ -975,6 +975,11 @@ final class IcelandicStrings extends Strings {
       : '$count athugasemdir fylgja textanum';
 
   @override
+  String epubReviewBookmarks(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count bókamerki fylgir textanum'
+      : '$count bókamerki fylgja textanum';
+
+  @override
   String epubReviewLinks(int count) => count % 10 == 1 && count % 100 != 11
       ? '$count tengill á þessa bók er uppfærður'
       : '$count tenglar á þessa bók eru uppfærðir';
@@ -3487,6 +3492,39 @@ final class IcelandicStrings extends Strings {
   String get annotationOpenNote => 'Opna glósu';
   @override
   String get annotationFailed => 'Ekki tókst að vista athugasemdina';
+
+  @override
+  String get bookmarks => 'Bókamerki';
+
+  @override
+  String get bookmark => 'Bókamerki';
+
+  @override
+  String get bookmarkAdd => 'Setja bókamerki hér';
+
+  @override
+  String get bookmarkRemove => 'Fjarlægja bókamerki';
+
+  @override
+  String get bookmarkRemoved => 'Bókamerki fjarlægt';
+
+  @override
+  String get bookmarkFailed => 'Ekki tókst að vista bókamerkið';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Bættu þessu við safnið til að geyma bókamerki.';
+
+  @override
+  String get bookmarksFilter => 'Sía bókamerki';
+
+  @override
+  String get bookmarksEmpty =>
+      'Engin bókamerki enn. Bókamerkjahnappurinn geymir staðinn sem þú ert að '
+      'lesa.';
+
+  @override
+  String get bookmarkRename => 'Endurnefna bókamerki';
 
   @override
   String get movedToTrash => 'Fært í korpu';

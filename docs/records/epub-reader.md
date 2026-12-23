@@ -164,7 +164,7 @@ time; a tooltip has the three at once. The pane follows the view's top
 anchor into a `ValueNotifier` on every scroll, and the book's end once the
 view can go no further, so only the line rebuilds. `EpubBar` lays it out
 in one of its `EpubProgressShape`s: `compact` (label over track, filling
-the phone's row between its buttons) below 600 logical pixels, `inline`
+the phone's row between its buttons) below 640 logical pixels, `inline`
 from there (the book's title over the label, then the track across the
 room the actions leave — see the row below), and `hairline` while the
 controls are hidden (see
@@ -542,9 +542,10 @@ tap hides, a top bar for the book, one row); the one taken is one row
 ordered by use, with a tap that hides the controls and a full screen in
 two levels.
 
-`lib/src/ui/epub_bar.dart` — `EpubBar`. Below 600 logical pixels one row
-a thumb high: contents, the `compact` progress, full screen, more. From
-600 the row is three zones, 56 pixels high (`EpubBar.wideHeight`):
+`lib/src/ui/epub_bar.dart` — `EpubBar`. Below 640 logical pixels one row
+a thumb high: contents, the `compact` progress, the bookmark, full screen,
+more. From 640 (600 before the bookmark's button took 40) the row is three
+zones, 56 pixels high (`EpubBar.wideHeight`):
 
 - the book's title (`EpubDocument.title`, its own metadata, the file's
   name without its extension when it gives none) over the progress label,
@@ -553,8 +554,8 @@ a thumb high: contents, the `compact` progress, full screen, more. From
 - the track, taking every pixel the zone left, the three dots at its end;
 - after a 24-pixel gap (`EpubBar.wideGap`) the actions in three groups
   split by a thin line (`RowGroupDivider`, `row_group_divider.dart`):
-  reading (contents, look, read aloud), marking (annotate, link) and the
-  screen (full screen, more), so they end the row on its right edge.
+  reading (contents, look, read aloud), marking (bookmark, annotate, link) and
+  the screen (full screen, more), so they end the row on its right edge.
 
 The progress line draws the first two zones, the title handed to it by the
 row through `EpubProgressBuilder`'s `heading`; with no line (the book

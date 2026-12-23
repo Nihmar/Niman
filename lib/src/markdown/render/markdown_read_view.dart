@@ -49,6 +49,7 @@ import 'package:niman/src/markdown/render/read_selection_blocks.dart';
 import 'package:niman/src/markdown/render/read_slivers.dart';
 import 'package:niman/src/markdown/render/read_text_tap.dart';
 import 'package:niman/src/markdown/render/read_view_keys.dart';
+import 'package:niman/src/markdown/render/ribboned_block.dart';
 import 'package:niman/src/markdown/render/scroll_anchor.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/preview/math_cache.dart';
@@ -73,6 +74,7 @@ final class MarkdownReadView extends StatefulWidget {
     this.sharedScan,
     this.onToggleTask,
     this.marks = const [],
+    this.ribbons,
     this.onTapMark,
     this.selectionActions,
     this.selectAllRange,
@@ -84,6 +86,10 @@ final class MarkdownReadView extends StatefulWidget {
   /// (#285), or the part of one annotated (#283), tinted as a highlighter
   /// marks.
   final List<BlockMark> marks;
+
+  /// The lines bookmarked (#1573): the block of each has a ribbon beside it.
+  /// Null for a page that has no bookmarks at all.
+  final Set<int>? ribbons;
 
   /// Called with a marked block's lines, its first and one past its last,
   /// when it is tapped, and where on screen the tap landed.
@@ -371,6 +377,10 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
   /// that line and a code block of forty is cut in forty. Null while there
   /// is nothing drawn to ask.
   ScrollAnchor? get topAnchor => _jumps.topAnchor;
+
+  /// The lines of the blocks on screen, whole or in part, the end excluded;
+  /// null while there is nothing drawn to ask.
+  ({int start, int end})? get visibleLines => _jumps.visibleLines;
 
   /// Whether the view has the note drawn to show an anchor in
   /// ([showAnchor]): it is laid out, and holds blocks or is still reading
@@ -725,7 +735,14 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
     double availableWidth, {
     int outerItems = 0,
   }) {
-    final block = _drawBlock(index, availableWidth, outerItems);
+    var block = _drawBlock(index, availableWidth, outerItems);
+    if (widget.ribbons case final ribbons?) {
+      block = RibbonedBlock(
+        bookmarked: ribbons.any(_entries.blocks[index].contains),
+        lineHeight: _entries.textScaler.scale(_entries.theme.lineHeight),
+        child: block,
+      );
+    }
     return switch (widget.onTapText) {
       final onTap? => ReadTextTap(
         onTap: onTap,

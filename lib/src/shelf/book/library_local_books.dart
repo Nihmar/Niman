@@ -114,7 +114,12 @@ final class LibraryLocalBooks implements LocalBookSource, LocalBookBatch {
       verdict: verdict,
       companion: companions.firstOrNull,
       catalogId: origin?.catalogId,
-      marks: marks,
+      // The page lists what was made of the book; its bookmarks are not yet
+      // there (#1575).
+      marks: [
+        for (final mark in marks)
+          if (!mark.isBookmark) mark,
+      ],
       rewriteBar: bar,
     );
   }

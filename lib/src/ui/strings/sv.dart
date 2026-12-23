@@ -974,6 +974,11 @@ final class SwedishStrings extends Strings {
       : '$count annoteringar följer texten';
 
   @override
+  String epubReviewBookmarks(int count) => count == 1
+      ? '1 bokmärke följer texten'
+      : '$count bokmärken följer texten';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? '1 länk till den här boken uppdateras'
       : '$count länkar till den här boken uppdateras';
@@ -3494,6 +3499,38 @@ final class SwedishStrings extends Strings {
   String get annotationOpenNote => 'Öppna anteckning';
   @override
   String get annotationFailed => 'Annoteringen kunde inte sparas';
+
+  @override
+  String get bookmarks => 'Bokmärken';
+
+  @override
+  String get bookmark => 'Bokmärke';
+
+  @override
+  String get bookmarkAdd => 'Sätt ett bokmärke här';
+
+  @override
+  String get bookmarkRemove => 'Ta bort bokmärket';
+
+  @override
+  String get bookmarkRemoved => 'Bokmärket har tagits bort';
+
+  @override
+  String get bookmarkFailed => 'Bokmärket kunde inte sparas';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Lägg till i biblioteket för att spara bokmärken.';
+
+  @override
+  String get bookmarksFilter => 'Filtrera bokmärken';
+
+  @override
+  String get bookmarksEmpty =>
+      'Inga bokmärken än. Bokmärkesknappen sparar stället du läser.';
+
+  @override
+  String get bookmarkRename => 'Byt namn på bokmärket';
 
   @override
   String get movedToTrash => 'Flyttad till papperskorgen';

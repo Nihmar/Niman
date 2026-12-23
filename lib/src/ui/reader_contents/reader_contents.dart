@@ -1,19 +1,22 @@
 /// What a reader's panel holds, and where it is open: a book's and a PDF's
-/// contents and the pages of a PDF or a comic, so that they are listed and
-/// followed the same way.
+/// contents, a book's bookmarks (#1573) and the pages of a PDF or a comic, so
+/// that they are listed and followed the same way.
 ///
 /// The panel has three shapes, and the room in the reader's own pane says
 /// which. With room for it beside the text it is a panel there, which stays
 /// open while the file is read. Without, a pointer has the same panel over
 /// the text, closed by a pick, and a thumb a sheet from the bottom. A phone
-/// has the sheet whichever way it is turned. What it shows is one of two
-/// parts, the contents or the pages: the button of the other swaps it, and
-/// the button of the one that shows puts the panel away.
+/// has the sheet whichever way it is turned. What it shows is one of three
+/// parts. The contents and the pages have a button each: the button of the
+/// other swaps it, and the button of the one that shows puts the panel away.
+/// The bookmarks share the contents' button, and a switch at the panel's head
+/// goes from the ones to the others.
 library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/reader_contents/reader_bookmarks.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents_sheet.dart';
 import 'package:niman/src/ui/reader_contents/reader_pages.dart';
 import 'package:niman/src/ui/reader_contents/reader_pages_sheet.dart';
@@ -22,6 +25,9 @@ import 'package:niman/src/ui/reader_contents/reader_pages_sheet.dart';
 enum ReaderPanelPart {
   /// The entries of the file's outline, listed.
   contents,
+
+  /// The places the reader keeps in the file, listed.
+  bookmarks,
 
   /// The pages as a grid of thumbnails.
   pages,
@@ -129,6 +135,30 @@ final class ReaderContents extends ChangeNotifier {
     if (edit.shown != was) _announce();
   }
 
+  /// The file's bookmarks; null for one that has none to have. A build sets
+  /// them, so the listeners are told after the frame.
+  ReaderBookmarks? get bookmarks => _bookmarks;
+  ReaderBookmarks? _bookmarks;
+  set bookmarks(ReaderBookmarks? bookmarks) {
+    if (identical(bookmarks, _bookmarks)) return;
+    _bookmarks?.removeListener(_onBookmarks);
+    _bookmarks = bookmarks?..addListener(_onBookmarks);
+    _marked = bookmarks?.rows.isNotEmpty ?? false;
+    _announce();
+  }
+
+  /// Whether the file has any bookmark.
+  bool _marked = false;
+
+  void _onBookmarks() {
+    final marked = _bookmarks?.rows.isNotEmpty ?? false;
+    if (marked == _marked) return;
+    // The last one taken away leaves the list open where it was open.
+    if (showing == ReaderPanelPart.bookmarks) _asked = showing!;
+    _marked = marked;
+    _announce();
+  }
+
   /// Whether contents that have no entry were asked for, to be given some.
   bool _emptyAsked = false;
 
@@ -143,17 +173,26 @@ final class ReaderContents extends ChangeNotifier {
 
   bool _has(ReaderPanelPart part) => switch (part) {
     ReaderPanelPart.contents =>
-      _entries.isNotEmpty || (_emptyAsked && _edit?.run != null),
+      _entries.isNotEmpty ||
+          (_emptyAsked && (_edit?.run != null || _bookmarks != null)),
+    // An empty list is shown to who asks for it, not in place of another.
+    ReaderPanelPart.bookmarks =>
+      _bookmarks != null && (_marked || _asked == ReaderPanelPart.bookmarks),
     ReaderPanelPart.pages => (_pages?.count ?? 0) > 0,
   };
 
   /// Whether the button of [part] has something to show: contents with no
-  /// entry are, where the file can be given some.
-  bool canShow(ReaderPanelPart part) =>
-      _has(part) || (part == ReaderPanelPart.contents && _edit?.run != null);
+  /// entry are, where the file can be given some, or has bookmarks beside
+  /// them.
+  bool canShow(ReaderPanelPart part) => switch (part) {
+    ReaderPanelPart.contents =>
+      _has(part) || _edit?.run != null || _bookmarks != null,
+    ReaderPanelPart.bookmarks => _bookmarks != null,
+    ReaderPanelPart.pages => _has(part),
+  };
 
   /// The part the panel shows when it is open: the one last asked for, or
-  /// the other where the file has not the one asked for; null with none.
+  /// another where the file has not the one asked for; null with none.
   ReaderPanelPart? get _part {
     for (final part in [_asked, ...ReaderPanelPart.values]) {
       if (_has(part)) return part;
@@ -196,7 +235,7 @@ final class ReaderContents extends ChangeNotifier {
     _awaited = false;
     _emptyAsked = false;
     _entries = entries;
-    if (_asked == ReaderPanelPart.contents) _over = false;
+    if (_asked != ReaderPanelPart.pages) _over = false;
     _read(at);
     _announce();
   }
@@ -280,7 +319,17 @@ final class ReaderContents extends ChangeNotifier {
   }) async {
     if (!canShow(part)) return;
     final shown = showing;
-    if (part == ReaderPanelPart.contents) _emptyAsked = _entries.isEmpty;
+    if (part == ReaderPanelPart.contents) {
+      // The bookmarks are behind the same button: put away with it, and what
+      // it brings for a file that has no contents and can be given none.
+      if (shown == ReaderPanelPart.bookmarks) return close();
+      if (_bookmarks != null &&
+          (_asked == ReaderPanelPart.bookmarks ||
+              (_entries.isEmpty && _edit?.run == null))) {
+        return await press(context, part: ReaderPanelPart.bookmarks);
+      }
+      _emptyAsked = _entries.isEmpty;
+    }
     if (shown == part) {
       close();
     } else if (shown != null) {
@@ -310,6 +359,14 @@ final class ReaderContents extends ChangeNotifier {
     }
   }
 
+  /// The switch at the panel's head: lists [part] in the place of the other.
+  void swap(ReaderPanelPart part) {
+    if (part == showing) return;
+    if (part == ReaderPanelPart.contents) _emptyAsked = _entries.isEmpty;
+    _ask(part);
+    _opened();
+  }
+
   /// The pages' button: [press] for the pages.
   Future<void> pressPages(BuildContext context) =>
       press(context, part: ReaderPanelPart.pages);
@@ -318,16 +375,24 @@ final class ReaderContents extends ChangeNotifier {
 
   Future<void> _sheet(BuildContext context, ReaderPanelPart part) async {
     switch (part) {
-      case ReaderPanelPart.contents:
+      case ReaderPanelPart.contents || ReaderPanelPart.bookmarks:
         final listed = _entries;
-        final index = await showReaderContentsSheet(
+        final picked = await showReaderContentsSheet(
           context,
           listed,
           current,
           edit: _edit,
+          bookmarks: _bookmarks,
+          part: part,
+          onPart: _ask,
         );
         // Not where the pane has gone, or reads another file, meanwhile.
-        if (index != null && identical(listed, _entries)) onPick(index);
+        if (picked == null || !identical(listed, _entries)) return;
+        if (picked.part == ReaderPanelPart.bookmarks) {
+          _bookmarks?.open(picked.index);
+        } else {
+          onPick(picked.index);
+        }
       case ReaderPanelPart.pages:
         final listed = _pages!;
         final target = await showReaderPagesSheet(context, listed, page);
@@ -375,6 +440,12 @@ final class ReaderContents extends ChangeNotifier {
     _picked(byKey: byKey);
   }
 
+  /// A bookmark was picked, as an entry is ([pick]).
+  void pickBookmark(int index, {required bool byKey}) {
+    _bookmarks?.open(index);
+    _picked(byKey: byKey);
+  }
+
   /// A page was picked in the grid, which a click does and no key.
   void pickPage(int target) {
     _pages?.onPick(target);
@@ -397,6 +468,8 @@ final class ReaderContents extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _entries = const [];
+    _bookmarks?.removeListener(_onBookmarks);
+    _bookmarks = null;
     _pages = null;
     current.dispose();
     page.dispose();

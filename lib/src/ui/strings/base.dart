@@ -431,6 +431,7 @@ abstract base class Strings {
   String epubReviewHintLost(int count);
   String epubReviewHighlights(int count);
   String epubReviewAnnotations(int count);
+  String epubReviewBookmarks(int count);
   String epubReviewLinks(int count);
   String epubReviewLost(int count);
   String epubReviewLostItem(String note, String quote);
@@ -1902,6 +1903,18 @@ abstract base class Strings {
   String get annotationSaved;
   String get annotationOpenNote;
   String get annotationFailed;
+
+  // Bookmarks of a book, a PDF or a comic (#1573).
+  String get bookmarks;
+  String get bookmark;
+  String get bookmarkAdd;
+  String get bookmarkRemove;
+  String get bookmarkRemoved;
+  String get bookmarkFailed;
+  String get bookmarkNeedsLibrary;
+  String get bookmarksFilter;
+  String get bookmarksEmpty;
+  String get bookmarkRename;
   String get movedToTrash;
   String get movedMessage;
   String treeMarkedCount(int count);

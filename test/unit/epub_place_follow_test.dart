@@ -154,7 +154,12 @@ void main() {
       plan.notes.map((n) => n.path),
       unorderedEquals([companionPath, deck, other]),
     );
-    expect(plan.changing, (highlights: 1, annotations: 1, links: 2));
+    expect(plan.changing, (
+      highlights: 1,
+      annotations: 1,
+      bookmarks: 0,
+      links: 2,
+    ));
     expect(plan.lost, isEmpty);
     expect(plan.pending, containsAll([companionPath, deck, other]));
     final report = await plan.apply();
@@ -229,10 +234,48 @@ void main() {
     final plan = await follow.plan(_book, gone);
     expect(plan.lost, hasLength(1));
     expect(plan.lost.single.quote, _words);
-    expect(plan.changing, (highlights: 0, annotations: 0, links: 0));
+    expect(plan.changing, (
+      highlights: 0,
+      annotations: 0,
+      bookmarks: 0,
+      links: 0,
+    ));
     final report = await plan.apply();
     expect(report.updated, isEmpty);
     expect(read(path), text);
+  });
+
+  test('a bookmark whose words are gone is not lost (#1573)', () async {
+    final place = passage('Second, a long').place;
+    await annotate(
+      Annotation(
+        path: _book,
+        place: place,
+        label: 'Marsupials',
+        quote: 'Second, a long',
+        bookmark: true,
+      ),
+    );
+    final path = (await companions.of(_book)).single;
+    final gone = {
+      _chapter: ChapterMoves.between(before, _md([_a, _c])),
+    };
+    final plan = await follow.plan(_book, gone);
+    expect(plan.lost, isEmpty);
+    expect(plan.changing, (
+      highlights: 0,
+      annotations: 0,
+      bookmarks: 1,
+      links: 0,
+    ));
+    expect((await plan.apply()).updated, [path]);
+    final mark = (await companions.marksOf(_book)).single;
+    expect(mark.isBookmark, isTrue);
+    expect(mark.label, 'Marsupials');
+    expect(_c, startsWith(mark.quote));
+    final written = read(path);
+    expect((await (await follow.plan(_book, gone)).apply()).updated, isEmpty);
+    expect(read(path), written);
   });
 
   test('applied twice, nothing moves twice; a note that failed is done '

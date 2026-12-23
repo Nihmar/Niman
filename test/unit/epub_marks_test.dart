@@ -83,6 +83,33 @@ void main() {
     });
   });
 
+  group('bookmarks (#1573)', () {
+    AnnotationMark bookmark(String chapter, int line) => AnnotationMark(
+      note: 'Two.md',
+      offset: 100 + line,
+      place: EpubLocation(chapter: chapter, line: line),
+      bookmark: true,
+    );
+
+    test('are listed as the book goes, and not drawn as marks', () {
+      final document = _book();
+      final late = bookmark('OEBPS/Text/ch2.xhtml', 1);
+      final early = bookmark('OEBPS/Text/ch1.xhtml', 3);
+      final gone = bookmark('OEBPS/Text/none.xhtml', 0);
+      final marks = [late, _mark('OEBPS/Text/ch1.xhtml', 1), gone, early];
+      final cache = EpubBlockMarksCache();
+      expect(cache.bookmarksOf(document, marks), [
+        (line: 3, mark: early),
+        (line: 9, mark: late),
+      ]);
+      expect(cache.of(document, marks).map((m) => m.line), [1]);
+      expect(
+        cache.bookmarksOf(document, marks),
+        same(cache.bookmarksOf(document, marks)),
+      );
+    });
+  });
+
   group('the block marks of a book are placed once per change', () {
     test('the same marks of the same book are the same answer', () {
       final document = _book();

@@ -988,6 +988,11 @@ final class ItalianStrings extends Strings {
       : '$count annotazioni seguono il testo';
 
   @override
+  String epubReviewBookmarks(int count) => count == 1
+      ? '1 segnalibro segue il testo'
+      : '$count segnalibri seguono il testo';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? '1 link a questo libro viene aggiornato'
       : '$count link a questo libro vengono aggiornati';
@@ -3526,6 +3531,39 @@ final class ItalianStrings extends Strings {
   String get annotationOpenNote => 'Apri la nota';
   @override
   String get annotationFailed => "Impossibile salvare l'annotazione";
+
+  @override
+  String get bookmarks => 'Segnalibri';
+
+  @override
+  String get bookmark => 'Segnalibro';
+
+  @override
+  String get bookmarkAdd => 'Metti un segnalibro qui';
+
+  @override
+  String get bookmarkRemove => 'Rimuovi il segnalibro';
+
+  @override
+  String get bookmarkRemoved => 'Segnalibro rimosso';
+
+  @override
+  String get bookmarkFailed => 'Impossibile salvare il segnalibro';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Aggiungilo alla libreria per tenere i segnalibri.';
+
+  @override
+  String get bookmarksFilter => 'Filtra i segnalibri';
+
+  @override
+  String get bookmarksEmpty =>
+      'Ancora nessun segnalibro. Il pulsante del segnalibro tiene il punto che '
+      'stai leggendo.';
+
+  @override
+  String get bookmarkRename => 'Rinomina il segnalibro';
 
   @override
   String get movedToTrash => 'Spostato nel cestino';

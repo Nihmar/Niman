@@ -24,6 +24,13 @@ the index only answers which notes declare the key.
   (`NoteOperations.appendToNote`), or creates `<folder>/<file> - <suffix>.md`
   with the frontmatter, and returns where the annotation starts in the
   note, for the note to open there.
+- **A file renamed or moved** (#1573): `annotates:` is a property, so no
+  link edge leads from the companion to the file and `rewriteMovedLinks`
+  does not read it; until #1573 a renamed book lost its companion.
+  `library/companion_moves.dart` asks the index before the move which notes
+  declare a file that moves, and `NoteRelocator` writes them with the
+  referrers, under the same setting (*Update links after rename or move*).
+  Only the value changes, in the form it was written in.
 
 A passage's place carries its characters: a PDF's in the page's text
 (`PdfLocation.chars`, fragment `page=34&chars=120-180`), a book's in the

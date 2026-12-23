@@ -984,6 +984,11 @@ final class PortugueseStrings extends Strings {
       : '$count anotações acompanham o texto';
 
   @override
+  String epubReviewBookmarks(int count) => count == 1
+      ? '1 marcador acompanha o texto'
+      : '$count marcadores acompanham o texto';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? '1 link para este livro é atualizado'
       : '$count links para este livro são atualizados';
@@ -3501,6 +3506,39 @@ final class PortugueseStrings extends Strings {
   String get annotationOpenNote => 'Abrir nota';
   @override
   String get annotationFailed => 'Não foi possível salvar a anotação';
+
+  @override
+  String get bookmarks => 'Marcadores';
+
+  @override
+  String get bookmark => 'Marcador';
+
+  @override
+  String get bookmarkAdd => 'Pôr um marcador aqui';
+
+  @override
+  String get bookmarkRemove => 'Remover o marcador';
+
+  @override
+  String get bookmarkRemoved => 'Marcador removido';
+
+  @override
+  String get bookmarkFailed => 'Não foi possível guardar o marcador';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Adicione à biblioteca para guardar marcadores.';
+
+  @override
+  String get bookmarksFilter => 'Filtrar marcadores';
+
+  @override
+  String get bookmarksEmpty =>
+      'Ainda não há marcadores. O botão do marcador guarda o ponto que está a '
+      'ler.';
+
+  @override
+  String get bookmarkRename => 'Mudar o nome do marcador';
 
   @override
   String get movedToTrash => 'Movido para a lixeira';

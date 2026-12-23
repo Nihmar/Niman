@@ -1,11 +1,12 @@
 /// A book's row, under it in the note pane (#280): how far it has been read
 /// (#1275), finding words in it (#1498), its contents, how the books look,
-/// reading it aloud on Android (#1276), annotating it (#284), a link to the
-/// place being read (#282), full screen (#621) and, in a sheet, the rest.
+/// reading it aloud on Android (#1276), a bookmark (#1573), annotating it
+/// (#284), a link to the place being read (#282), full screen (#621) and, in a
+/// sheet, the rest.
 ///
 /// The actions run in the order they are used while reading. A phone's row
 /// is one line, a thumb high, with the progress between the contents and
-/// full screen. A wider pane's is three zones: the book's title over how far
+/// the bookmark. A wider pane's is three zones: the book's title over how far
 /// it has been read, the progress track across the room left, and the
 /// buttons at the end, in three groups — reading, marking, the screen.
 /// What the row has no room for is in the book sheet (`epub_book_sheet.dart`)
@@ -20,6 +21,8 @@ import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/attachment_bar.dart';
 import 'package:niman/src/ui/epub_book_sheet.dart';
+import 'package:niman/src/ui/epub_bookmark_button.dart';
+import 'package:niman/src/ui/epub_bookmarks.dart';
 import 'package:niman/src/ui/epub_edit/epub_edit_host.dart';
 import 'package:niman/src/ui/epub_progress_line.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
@@ -49,6 +52,7 @@ final class EpubBar extends StatelessWidget {
     this.edit,
     this.rewrite,
     this.onGather,
+    this.bookmarks,
     this.here,
     this.onAnnotate,
     this.fullScreen = false,
@@ -62,7 +66,8 @@ final class EpubBar extends StatelessWidget {
   /// Below this width the row is a phone's: the book's name is left to the
   /// app bar, and the progress takes the room between the buttons. From it
   /// the row names the book over the progress, its track across the row.
-  static const double inlineProgressWidth = 600;
+  /// Its nine buttons leave the name and the track their least at this width.
+  static const double inlineProgressWidth = 640;
 
   /// The height of a wider pane's row: the name over the label.
   static const double wideHeight = 56;
@@ -113,6 +118,10 @@ final class EpubBar extends StatelessWidget {
   /// read, or outside a library.
   final VoidCallback? onGather;
 
+  /// The book's bookmarks, for the button that puts one; null leaves it out,
+  /// in a library that does not annotate.
+  final EpubBookmarks? bookmarks;
+
   /// The place being read, for the link to it.
   final PlaceToLink? Function()? here;
 
@@ -143,7 +152,8 @@ final class EpubBar extends StatelessWidget {
         box.maxWidth < inlineProgressWidth ? _narrow(context) : _wide(context),
   );
 
-  /// The phone's row: the contents, the progress, full screen, more.
+  /// The phone's row: the contents, the progress, the bookmark, full screen,
+  /// more.
   Widget _narrow(BuildContext context) => SafeArea(
     top: false,
     child: Padding(
@@ -158,6 +168,8 @@ final class EpubBar extends StatelessWidget {
                   progress?.call(shape: EpubProgressShape.compact) ??
                   const SizedBox.shrink(),
             ),
+            if (bookmarks case final bookmarks?)
+              EpubBookmarkButton(bookmarks: bookmarks),
             _fullScreen(),
             _more(narrow: true),
           ],
@@ -210,6 +222,11 @@ final class EpubBar extends StatelessWidget {
                   onPressed: onReadAloud,
                 ),
               const RowGroupDivider(),
+              if (bookmarks case final bookmarks?)
+                EpubBookmarkButton(
+                  bookmarks: bookmarks,
+                  density: VisualDensity.compact,
+                ),
               IconButton(
                 key: const Key('annotate-button'),
                 tooltip: AppStrings.annotateAction,

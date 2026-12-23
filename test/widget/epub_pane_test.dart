@@ -29,15 +29,18 @@ import 'package:niman/src/reading/outside_place.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/reading/reading_progress.dart';
 import 'package:niman/src/ui/attachment_view.dart';
+import 'package:niman/src/ui/epub_edit/epub_editor.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/file_marks.dart';
 import 'package:niman/src/ui/full_screen.dart';
+import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/selection_bar/selection_bar.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/epub_builder.dart';
+import '../fakes/kept_bookmarks.dart';
 import '../fakes/text_tops.dart';
 
 void main() {
@@ -1488,6 +1491,365 @@ void main() {
     });
   });
 
+  group('bookmarks (#1573)', () {
+    late String path;
+    late EpubChapter one;
+    late EpubChapter two;
+    late _FakeMarks marks;
+    setUp(() {
+      path = twoChapters();
+      final chapters = readEpub(path, p.join(dir.path, 'probe')).chapters;
+      one = chapters.first;
+      two = chapters.last;
+      marks = _FakeMarks();
+    });
+    tearDown(() => marks.dispose());
+
+    Finder button() => find.byKey(const Key('bookmark-button'));
+    Finder ribbon() => find.byKey(const Key('bookmark-ribbon'));
+    Finder removed() => find.byKey(const Key('bookmark-removed'));
+    bool filled(WidgetTester tester) =>
+        tester.widget<IconButton>(button()).isSelected!;
+
+    AnnotationMark at(EpubChapter chapter, int line, [String? name]) =>
+        AnnotationMark(
+          note: 'Annotations/note.md',
+          offset: line,
+          end: line + 1,
+          place: EpubLocation(
+            chapter: chapter.file,
+            line: line,
+            chars: (start: 0, end: 4),
+          ),
+          bookmark: true,
+          label: name,
+          quote: 'some words of it',
+        );
+
+    Future<void> open(
+      WidgetTester tester, {
+      ValueNotifier<BookScreen?>? fullScreen,
+    }) => pump(
+      tester,
+      path,
+      positions: ReadingPositions(dir.path),
+      marks: marks,
+      fullScreen: fullScreen,
+    );
+
+    testWidgets('the button keeps the paragraph read, takes it away, and Undo '
+        'puts it back', (tester) async {
+      await open(tester);
+      expect(filled(tester), isFalse);
+      expect(ribbon(), findsNothing);
+
+      await tester.tap(button());
+      await tester.pumpAndSettle();
+      final put = marks.marks.single;
+      expect(put.isBookmark, isTrue);
+      expect(put.label, 'One');
+      expect(put.quote, 'Chapter one');
+      expect(
+        put.place,
+        EpubLocation(chapter: one.file, line: 0, chars: (start: 0, end: 11)),
+      );
+      expect(filled(tester), isTrue);
+      expect(
+        tester.widget<IconButton>(button()).tooltip,
+        AppStrings.bookmarkRemove,
+      );
+      expect(ribbon(), findsOneWidget);
+      final beside = tester.getRect(ribbon());
+      final words = tester.getRect(find.text('Chapter one'));
+      expect(beside.overlaps(words), isFalse, reason: 'beside the text');
+      expect(beside.top, inInclusiveRange(words.top - 4, words.bottom));
+
+      await tester.tap(button());
+      await tester.pumpAndSettle();
+      expect(marks.marks, isEmpty);
+      expect(filled(tester), isFalse);
+      expect(ribbon(), findsNothing);
+      expect(removed(), findsOneWidget);
+
+      await tester.tap(find.text(AppStrings.actionUndo));
+      await tester.pumpAndSettle();
+      expect(marks.marks, [put]);
+      expect(filled(tester), isTrue);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('what says one was taken away goes by itself', (tester) async {
+      marks.marks = [at(one, 0)];
+      await open(tester);
+      await tester.tap(button());
+      await tester.pumpAndSettle();
+      expect(removed(), findsOneWidget);
+      await tester.pump(tester.widget<SnackBar>(removed()).duration);
+      await tester.pumpAndSettle();
+      expect(removed(), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('the button is filled while a bookmark is on screen', (
+      tester,
+    ) async {
+      marks.marks = [at(two, 160)];
+      await open(tester);
+      expect(filled(tester), isFalse);
+      await tester.fling(
+        find.byType(MarkdownReadView),
+        const Offset(0, -20000),
+        20000,
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('The end.'), findsOneWidget);
+      expect(filled(tester), isTrue);
+      await tester.fling(
+        find.byType(MarkdownReadView),
+        const Offset(0, 20000),
+        20000,
+      );
+      await tester.pumpAndSettle();
+      expect(filled(tester), isFalse);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('Ctrl+Shift+D is the button', (tester) async {
+      await open(tester);
+      Future<void> press() async {
+        await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+        await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+        await tester.sendKeyEvent(LogicalKeyboardKey.keyD);
+        await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+        await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+        await tester.pumpAndSettle();
+      }
+
+      await tester.tapAt(tester.getCenter(find.byType(MarkdownReadView)));
+      await tester.pumpAndSettle();
+      await press();
+      expect(marks.marks.single.isBookmark, isTrue);
+      await press();
+      expect(marks.marks, isEmpty);
+      await tester.pumpWidget(const SizedBox());
+    }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+
+    testWidgets('the key does nothing while the text is edited', (
+      tester,
+    ) async {
+      await open(tester);
+      await tester.tap(find.byKey(const Key('epub-more-button')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('epub-book-edit')));
+      // Real time: the chapter is read on an isolate.
+      while (!tester.any(find.byType(EpubEditor)) ||
+          tester.state<EpubEditorState>(find.byType(EpubEditor)).editing ==
+              null) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump(const Duration(milliseconds: 20));
+      }
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyD);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await tester.pump();
+      expect(marks.marks, isEmpty);
+      await tester.pumpWidget(const SizedBox());
+    }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+
+    testWidgets('Annotations switched on and off is followed', (tester) async {
+      marks.marks = [at(one, 0)];
+      final positions = ReadingPositions(dir.path);
+      await pump(tester, path, positions: positions);
+      expect(button(), findsNothing);
+      await tester.pumpWidget(pane(path, positions: positions, marks: marks));
+      await tester.pumpAndSettle();
+      expect(filled(tester), isTrue);
+      expect(ribbon(), findsOneWidget);
+      await tester.pumpWidget(pane(path, positions: positions));
+      await tester.pumpAndSettle();
+      expect(button(), findsNothing);
+      expect(ribbon(), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets("a phone's row has the button", (tester) async {
+      tester.view
+        ..physicalSize = const Size(380, 780)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await open(tester);
+      expect(button(), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.tap(button());
+      await tester.pumpAndSettle();
+      expect(filled(tester), isTrue);
+      await tester.pumpWidget(const SizedBox());
+    }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+    testWidgets('a bookmarked paragraph is not a mark to open', (tester) async {
+      marks.marks = [at(one, 2)];
+      await open(tester);
+      expect(
+        find.byKey(ValueKey('marked-block-${one.line + 2}')),
+        findsNothing,
+      );
+      await tester.tap(find.text('It begins.'));
+      await tester.pumpAndSettle();
+      expect(marks.opened, isEmpty);
+      expect(find.byKey(const Key('highlight-menu')), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('a book from outside a library says why it has none', (
+      tester,
+    ) async {
+      await pump(tester, path);
+      final off = tester.widget<IconButton>(button());
+      expect(off.onPressed, isNull);
+      expect(off.tooltip, AppStrings.bookmarkNeedsLibrary);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('a library that does not annotate has no button', (
+      tester,
+    ) async {
+      await pump(tester, path, positions: ReadingPositions(dir.path));
+      expect(button(), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('a note that cannot be written says so', (tester) async {
+      marks.refuses = true;
+      await open(tester);
+      await tester.tap(button());
+      await tester.pumpAndSettle();
+      expect(find.text(AppStrings.bookmarkFailed), findsOneWidget);
+      expect(filled(tester), isFalse);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('in full screen Undo is over the book', (tester) async {
+      final fullScreen = ValueNotifier<BookScreen?>(null);
+      addTearDown(fullScreen.dispose);
+      marks.marks = [at(one, 0)];
+      await open(tester, fullScreen: fullScreen);
+      await tester.tap(find.byKey(const Key('epub-full-screen-button')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('epub-progress')));
+      await tester.pumpAndSettle();
+      await tester.tap(button());
+      await tester.pumpAndSettle();
+      expect(marks.marks, isEmpty);
+      // Hit where it is drawn: not behind the book.
+      await tester.tap(find.text(AppStrings.actionUndo).hitTestable());
+      await tester.pumpAndSettle();
+      expect(marks.marks, hasLength(1));
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    group('in the panel', () {
+      setUp(ReaderContents.forget);
+      tearDown(ReaderContents.forget);
+
+      Finder row(int index) => find.byKey(Key('reader-bookmark-$index'));
+      Finder menu(String act) => find.byKey(Key('reader-bookmark-$act'));
+
+      Future<void> list(WidgetTester tester) async {
+        await tester.tap(find.byKey(const Key('epub-contents-button')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('reader-panel-bookmarks')));
+        await tester.pumpAndSettle();
+      }
+
+      Future<void> act(WidgetTester tester, int index, String act) async {
+        await tester.tap(find.byKey(Key('reader-bookmark-more-$index')));
+        await tester.pumpAndSettle();
+        await tester.tap(menu(act));
+        await tester.pumpAndSettle();
+      }
+
+      testWidgets('they are listed, and a pick goes there', (tester) async {
+        marks.marks = [at(two, 160, 'The last word'), at(one, 0)];
+        await open(tester);
+        await list(tester);
+        expect(
+          find.descendant(of: row(0), matching: find.text('One')),
+          findsOneWidget,
+          reason: 'without a name, its chapter',
+        );
+        expect(
+          find.descendant(of: row(1), matching: find.text('The last word')),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(
+            of: row(1),
+            matching: find.text('“some words of it…”'),
+          ),
+          findsOneWidget,
+        );
+        await tester.tap(row(1));
+        await tester.pumpAndSettle();
+        expect(find.text('The end.'), findsOneWidget);
+        await tester.pumpWidget(const SizedBox());
+      });
+
+      testWidgets('the menu renames one and takes one away', (tester) async {
+        marks.marks = [at(one, 0, 'Start'), at(one, 2, 'Then')];
+        await open(tester);
+        await list(tester);
+        await act(tester, 1, 'rename');
+        await tester.enterText(find.byType(TextField).last, 'Another');
+        await tester.testTextInput.receiveAction(TextInputAction.done);
+        await tester.pumpAndSettle();
+        expect(marks.marks.last.label, 'Another');
+        expect(
+          find.descendant(of: row(1), matching: find.text('Another')),
+          findsOneWidget,
+        );
+
+        await act(tester, 0, 'remove');
+        expect(marks.marks.single.label, 'Another');
+        expect(row(1), findsNothing);
+        await tester.tap(find.text(AppStrings.actionUndo));
+        await tester.pumpAndSettle();
+        expect(row(1), findsOneWidget);
+        await tester.pumpWidget(const SizedBox());
+      });
+
+      testWidgets('the menu copies a link to the place', (tester) async {
+        String? copied;
+        tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          SystemChannels.platform,
+          (call) async {
+            if (call.method == 'Clipboard.setData') {
+              copied = (call.arguments as Map)['text'] as String;
+            }
+            return null;
+          },
+        );
+        addTearDown(
+          () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+            SystemChannels.platform,
+            null,
+          ),
+        );
+        marks.marks = [at(one, 2, 'Start')];
+        await open(tester);
+        await list(tester);
+        await act(tester, 0, 'copyLink');
+        expect(copied, contains('novel.epub#'));
+        expect(copied, contains('novel, Start'));
+        expect(copied, isNot(contains('bookmark')), reason: 'a plain link');
+        await tester.pumpWidget(const SizedBox());
+      });
+    });
+  });
+
   testWidgets('a file that is not a book says so', (tester) async {
     final file = File(p.join(dir.path, 'broken.epub'))
       ..writeAsStringSync('not a zip');
@@ -1516,7 +1878,8 @@ void main() {
 }
 
 /// Marks set by the test, a change fired by it, the marks opened recorded.
-final class _FakeMarks implements AnnotationMarkSource {
+final class _FakeMarks with KeptBookmarks implements AnnotationMarkSource {
+  @override
   List<AnnotationMark> marks = const [];
   final List<AnnotationMark> opened = [];
   final StreamController<Object?> _changes = StreamController.broadcast();

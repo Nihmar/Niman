@@ -373,7 +373,9 @@ void main() {
       );
       expect(
         track.width,
-        greaterThan(EpubProgressLine.headingWidth),
+        greaterThan(
+          EpubProgressLine.headingWidthIn(tester.getRect(line()).width - 16),
+        ),
         reason: 'the track has the room, not the words',
       );
       await tester.pumpWidget(const SizedBox());
@@ -381,7 +383,7 @@ void main() {
 
     testWidgets('just past the breakpoint the words give way before the '
         'track', (tester) async {
-      await sized(tester, const Size(640, 700));
+      await sized(tester, const Size(680, 700));
       final inner = tester.getRect(line()).width - 16;
       final heading = find.byKey(const Key('epub-progress-heading'));
       expect(

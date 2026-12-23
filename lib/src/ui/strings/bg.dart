@@ -980,6 +980,10 @@ final class BulgarianStrings extends Strings {
       : '$count анотации следват текста';
 
   @override
+  String epubReviewBookmarks(int count) =>
+      count == 1 ? '1 отметка следва текста' : '$count отметки следват текста';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? '1 връзка към тази книга се обновява'
       : '$count връзки към тази книга се обновяват';
@@ -3502,6 +3506,38 @@ final class BulgarianStrings extends Strings {
   String get annotationOpenNote => 'Отвори бележката';
   @override
   String get annotationFailed => 'Анотацията не можа да бъде запазена';
+
+  @override
+  String get bookmarks => 'Отметки';
+
+  @override
+  String get bookmark => 'Отметка';
+
+  @override
+  String get bookmarkAdd => 'Постави отметка тук';
+
+  @override
+  String get bookmarkRemove => 'Премахни отметката';
+
+  @override
+  String get bookmarkRemoved => 'Отметката е премахната';
+
+  @override
+  String get bookmarkFailed => 'Отметката не можа да бъде запазена';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Добавете в библиотеката, за да пазите отметки.';
+
+  @override
+  String get bookmarksFilter => 'Филтър на отметките';
+
+  @override
+  String get bookmarksEmpty =>
+      'Още няма отметки. Бутонът за отметка пази мястото, което четете.';
+
+  @override
+  String get bookmarkRename => 'Преименуване на отметката';
 
   @override
   String get movedToTrash => 'Преместен в коша';

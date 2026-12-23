@@ -336,6 +336,16 @@ void main() {
       );
     });
 
+    test('a book with bookmarks alone has no annotations (#1573)', () async {
+      companion(
+        'Books/messiah.epub',
+        '',
+        '> Such\n> — [[Books/messiah.epub#chapter=a.xhtml&bookmark=1|Here]]\n',
+      );
+      await scan();
+      expect(await names(const ShelfFilter(annotated: true)), [dune]);
+    });
+
     test('filters by origin', () async {
       expect(
         await names(const ShelfFilter(origin: ShelfOrigin.catalog('home'))),

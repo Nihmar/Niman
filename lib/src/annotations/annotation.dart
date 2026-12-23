@@ -25,6 +25,15 @@
 /// > — [[Books/Dune.pdf#page=34&chars=120-180&highlight=green|Dune, p. 34]]
 /// ```
 ///
+/// A bookmark (#1573) is written as a highlight is, its place marked and
+/// nothing said: the paragraph's first words and a link whose label is the
+/// bookmark's name —
+///
+/// ```markdown
+/// > Marta counted the crates one by one. One was
+/// > — [[Books/Isle.epub#chapter=ch2.xhtml&line=4&chars=0-44&bookmark=1|Charts]]
+/// ```
+///
 /// An annotation of a comic (#1420) may carry a picture, the page or the area
 /// of it that was annotated, which the note embeds above the link back, as
 /// any attachment is embedded (`attachmentEmbed`): by its library-relative
@@ -58,6 +67,7 @@ final class Annotation {
     this.quote = '',
     this.comment = '',
     this.highlight,
+    this.bookmark = false,
     this.picture,
   });
 
@@ -78,6 +88,9 @@ final class Annotation {
 
   /// The colour of a highlight; null for an annotation.
   final HighlightColour? highlight;
+
+  /// Whether it is a bookmark, named [label] (#1573).
+  final bool bookmark;
 
   /// The picture of a comic's page or area; null for none. The note embeds
   /// it once it is stored (`AnnotationPicture.path`).
@@ -127,9 +140,10 @@ final class Annotation {
       label: label,
       linkType: linkType,
       highlight: highlight,
+      bookmark: bookmark,
     );
     final passage = quote.replaceAll(_blank, ' ').trim();
-    if (highlight != null) {
+    if (highlight != null || bookmark) {
       return passage.isEmpty
           ? '> — $link\n'
           : '> ${escapeMarkdownText(passage)}\n> — $link\n';

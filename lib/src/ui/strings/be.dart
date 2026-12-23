@@ -991,6 +991,15 @@ final class BelarusianStrings extends Strings {
       : '$count анатацый ідуць за тэкстам';
 
   @override
+  String epubReviewBookmarks(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count закладка ідзе за тэкстам'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count закладкі ідуць за тэкстам'
+      : '$count закладак ідуць за тэкстам';
+
+  @override
   String epubReviewLinks(int count) => count % 10 == 1 && count % 100 != 11
       ? 'Абноўліваецца $count спасылка на гэту кнігу'
       : count % 10 >= 2 &&
@@ -3519,6 +3528,38 @@ final class BelarusianStrings extends Strings {
   String get annotationOpenNote => 'Адкрыць нататку';
   @override
   String get annotationFailed => 'Не ўдалося захаваць анатацыю';
+
+  @override
+  String get bookmarks => 'Закладкі';
+
+  @override
+  String get bookmark => 'Закладка';
+
+  @override
+  String get bookmarkAdd => 'Паставіць тут закладку';
+
+  @override
+  String get bookmarkRemove => 'Выдаліць закладку';
+
+  @override
+  String get bookmarkRemoved => 'Закладка выдалена';
+
+  @override
+  String get bookmarkFailed => 'Не ўдалося захаваць закладку';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Дадайце ў бібліятэку, каб захоўваць закладкі.';
+
+  @override
+  String get bookmarksFilter => 'Фільтр закладак';
+
+  @override
+  String get bookmarksEmpty =>
+      'Закладак пакуль няма. Кнопка закладкі захоўвае месца, якое вы чытаеце.';
+
+  @override
+  String get bookmarkRename => 'Перайменаваць закладку';
 
   @override
   String get movedToTrash => 'Перамешчана ў кошык';

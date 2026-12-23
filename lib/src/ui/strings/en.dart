@@ -959,6 +959,11 @@ final class EnglishStrings extends Strings {
       : '$count annotations follow the text';
 
   @override
+  String epubReviewBookmarks(int count) => count == 1
+      ? '1 bookmark follows the text'
+      : '$count bookmarks follow the text';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? '1 link to this book is updated'
       : '$count links to this book are updated';
@@ -3437,6 +3442,37 @@ final class EnglishStrings extends Strings {
   String get annotationOpenNote => 'Open note';
   @override
   String get annotationFailed => 'The annotation could not be saved';
+
+  @override
+  String get bookmarks => 'Bookmarks';
+
+  @override
+  String get bookmark => 'Bookmark';
+
+  @override
+  String get bookmarkAdd => 'Bookmark this place';
+
+  @override
+  String get bookmarkRemove => 'Remove bookmark';
+
+  @override
+  String get bookmarkRemoved => 'Bookmark removed';
+
+  @override
+  String get bookmarkFailed => 'The bookmark could not be saved';
+
+  @override
+  String get bookmarkNeedsLibrary => 'Add it to the library to keep bookmarks.';
+
+  @override
+  String get bookmarksFilter => 'Filter bookmarks';
+
+  @override
+  String get bookmarksEmpty =>
+      'No bookmarks yet. The bookmark button keeps the place you are reading.';
+
+  @override
+  String get bookmarkRename => 'Rename bookmark';
 
   @override
   String get movedToTrash => 'Moved to trash';

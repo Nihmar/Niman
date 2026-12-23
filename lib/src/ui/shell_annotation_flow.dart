@@ -11,8 +11,9 @@
 /// its own copy back over the annotation.
 ///
 /// It is also where a pane asks where its file was annotated (#285), how
-/// a mark opens its note, and where a passage is highlighted, a highlight
-/// recoloured, removed or annotated (#626).
+/// a mark opens its note, where a passage is highlighted, a highlight
+/// recoloured, removed or annotated (#626), and where a place is bookmarked
+/// (#1573).
 ///
 /// And where the files the reader reaches the end of are marked as read
 /// (#1524, [FinishOnArrival]), while the library annotates.
@@ -25,6 +26,7 @@ import 'package:niman/src/annotations/annotation.dart';
 import 'package:niman/src/annotations/annotation_mark.dart';
 import 'package:niman/src/annotations/annotation_mark_source.dart';
 import 'package:niman/src/annotations/annotation_picture.dart';
+import 'package:niman/src/annotations/bookmark_notes.dart';
 import 'package:niman/src/annotations/companion_notes.dart';
 import 'package:niman/src/annotations/finish_on_arrival.dart';
 import 'package:niman/src/core/logging.dart';
@@ -158,6 +160,34 @@ final class ShellAnnotationFlow
       comment: comment,
     ),
   );
+
+  @override
+  Future<void> addBookmark(Annotation bookmark) => _write((companions) async {
+    final written = await companions.write(
+      bookmark,
+      folder: await controller.ops!.annotationsFolder,
+      suffix: AppStrings.annotationNoteSuffix,
+      linkType: linkType(),
+    );
+    _log.info('bookmarked ${bookmark.path} in ${written.path}');
+  });
+
+  @override
+  Future<void> renameBookmark(AnnotationMark mark, String name) =>
+      _write((companions) => BookmarkNotes(companions).rename(mark, name));
+
+  @override
+  Future<RemovedBookmark> removeBookmark(AnnotationMark mark) async {
+    late final RemovedBookmark removed;
+    await _write((companions) async {
+      removed = await BookmarkNotes(companions).remove(mark);
+    });
+    return removed;
+  }
+
+  @override
+  Future<void> putBackBookmark(RemovedBookmark removed) =>
+      _write((companions) => BookmarkNotes(companions).putBack(removed));
 
   HighlightCardsFlow get _cards => HighlightCardsFlow(
     controller: controller,

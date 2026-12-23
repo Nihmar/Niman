@@ -791,7 +791,8 @@ library.
   own text size is left alone, and still stops at 180%.
 - **The book's row**, under it, carries what is used while reading, in
   that order. On a phone it is one row, a thumb high: **Outline**, how far
-  you have read, **full screen**, and **⋯**, which opens a sheet naming
+  you have read, the [**bookmark**](#bookmarks-in-a-book), **full screen**,
+  and **⋯**, which opens a sheet naming
   the book — *Read aloud* (Android), *Annotate* and the look (**Aa**),
   then *Copy the link to this place* and *Convert…*, then what changes the
   book — *Edit text*, [*Edit details…*](shelf.md#editing-a-books-details) and
@@ -800,8 +801,8 @@ library.
   desktop the row has three parts: the book's title (as the book gives it,
   else its file's name) over how far you have read; the progress track,
   across all the room the buttons leave; and the buttons, at the right end
-  in three groups — Outline, Aa and read aloud; annotate and the link;
-  full screen and **⋯**, which keeps converting, what changes the book and the
+  in three groups — Outline, Aa and read aloud; the bookmark, annotate and the
+  link; full screen and **⋯**, which keeps converting, what changes the book and the
   default app. An entry
   that cannot run yet (the book still opening, a book outside a library)
   is greyed, not left out, so nothing moves under a thumb. A book that cannot
@@ -941,6 +942,8 @@ library.
   once you pick an entry, click the text or press **Esc**.
 - On a phone, and on a tablet without the room, it is a **sheet** from the
   bottom, opened at the chapter you are reading.
+- A book's [bookmarks](#bookmarks-in-a-book) are behind the same button: the
+  **Outline | Bookmarks** switch at the top goes from the ones to the others.
 - **Filter titles** leaves the entries with what you type in their title,
   whatever the case and the accents.
 - **From the keyboard**: opened on a desktop, the filter has the keys. The
@@ -1212,6 +1215,43 @@ its annotation in the companion note; where several mark the same place,
 a sheet asks which. The marks are read from the companion notes: edit or
 delete an annotation there, and the file follows.
 
+### Bookmarks in a book
+
+A bookmark is a place to come back to, for an EPUB in a library (#1573). PDFs
+and comics have none yet.
+
+- **The bookmark button**, on the book's row, keeps the paragraph at the top
+  of the page; so does `Ctrl/⌘+Shift+D`. A small ribbon beside the paragraph
+  shows it. While a bookmark is on screen the button is filled, and pressing it
+  takes that bookmark away; the message that says so has **Undo**. With several
+  on screen, the first goes.
+- **The list** is with the book's contents: **Outline**, then **Bookmarks** in
+  the switch at the top of the panel, or of the sheet on a phone. A book that
+  has no contents opens at its bookmarks. Each says its name, the first words
+  of its paragraph, its chapter and how far into the book it is; pick one to go
+  there. The filter looks in the names and in those words.
+- **A bookmark's menu** — the **⋮** at the end of its row, a right click, a
+  long press — has **Rename**, **Copy link to this place** and **Delete**. A
+  bookmark is named after its chapter until you rename it.
+
+A bookmark is kept in the book's companion note, made if there is none, as a
+highlight is, with `bookmark=1` in its link and its name as the link's text:
+
+```markdown
+> Marta counted the crates one by one. One was
+> — [[Books/Archipelago.epub#chapter=ch02.xhtml&line=41&chars=0-44&bookmark=1|Grandfather's charts]]
+```
+
+So it syncs with the note, is still there after the book is renamed or moved
+in Niman, and follows its paragraph when you [edit the book's
+text](#editing-a-books-text) in Niman; if the paragraph is gone, it is at the
+nearest one left. *Gather highlights*, the flashcards made from a book and the
+*With highlights* filter of [Books](shelf.md) do not count bookmarks.
+
+With *Annotations* off in [Features](features.md) there are no bookmarks, and
+the notes stay. For a book opened from outside a library the button is greyed,
+and says that the book has to be added to one.
+
 ### Highlighting a PDF or a book
 
 To mark a passage without writing about it, **select it** and pick
@@ -1255,7 +1295,8 @@ To export it, export the companion note ([export](export.md)).
 
 A companion is a plain note that names its file in its frontmatter,
 `annotates: "[[Books/Dune.pdf]]"` — not by its name or its folder: it can
-live anywhere and be renamed, and you can write one by hand. The first
+live anywhere and be renamed, and you can write one by hand. When the file
+is renamed or moved in Niman the property follows it, as the links do. The first
 annotation of a file that has none makes one in the **annotations folder**
 (Settings → Folders and paths, `Annotations` by default), named after the
 file: `Dune - Annotation.md`. Later ones are added at its end. A file with

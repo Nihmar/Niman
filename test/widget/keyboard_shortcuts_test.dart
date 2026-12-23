@@ -272,6 +272,34 @@ void main() {
     await record(tester, AppCommand.newNote, LogicalKeyboardKey.keyD);
     expect(row, findsNothing);
     expect(editorRow, findsNothing);
+  });
+
+  testWidgets("the readers' bookmark key is listed, and leaves while a "
+      'command holds it (#1573)', (tester) async {
+    await pump(tester);
+    final row = find.byKey(const Key('shortcut-reader-bookmark'));
+    expect(row, findsOne);
+    expect(
+      find.descendant(of: row, matching: find.text('Ctrl+Shift+D')),
+      findsOne,
+    );
+    AppKeyMap.current.value = KeyMap.defaults.withBinding(
+      AppCommand.newNote,
+      const SingleActivator(
+        LogicalKeyboardKey.keyD,
+        control: true,
+        shift: true,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(row, findsNothing);
+    expect(find.byKey(const Key('shortcut-reader-look-up')), findsOne);
+    // With both taken there is nothing to head.
+    AppKeyMap.current.value = AppKeyMap.current.value.withBinding(
+      AppCommand.focusSearch,
+      const SingleActivator(LogicalKeyboardKey.keyD, control: true),
+    );
+    await tester.pumpAndSettle();
     expect(
       find.text(AppStrings.shortcutReaderSection.toUpperCase()),
       findsNothing,

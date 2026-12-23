@@ -13,6 +13,7 @@ import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkUpdate;
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
+import 'package:niman/src/frontmatter/fields.dart';
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/library/note_relocation.dart';
 import 'package:niman/src/links/resolver.dart';
@@ -49,6 +50,7 @@ void main() {
       root: root.path,
       dao: indexer.dao,
       resolver: LinkResolver(db),
+      fields: FieldRepo(db),
       indexer: indexer,
       history: ops.history,
       config: config,

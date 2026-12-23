@@ -343,6 +343,16 @@ void main() {
       },
     );
 
+    test("a bookmark is not of the book page's marks (#1573)", () async {
+      final bookmark = mark(3).replaceFirst('page=3', 'page=3&bookmark=1');
+      expect(bookmark, contains('bookmark=1'));
+      await note('a', '', '${mark(7)}\n\n$bookmark\n');
+      expect(
+        [for (final m in (await books.read(_dune))!.marks) m.place],
+        [const PdfLocation(page: 7)],
+      );
+    });
+
     test('the companions are looked up once for a read', () async {
       await note('b', 'rating: 1\n', '${mark(2)}\n');
       await note('a', 'rating: 3\n', '${mark(7)}\n');

@@ -14,6 +14,7 @@ import 'package:niman/src/annotations/annotation_gather.dart'
     show gatheredRegions;
 import 'package:niman/src/annotations/annotation_mark.dart' show quoteAround;
 import 'package:niman/src/core/percent.dart';
+import 'package:niman/src/epub/edit/epub_bookmark_moves.dart';
 import 'package:niman/src/epub/edit/epub_moves.dart';
 import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/markdown/text_escape.dart';
@@ -33,6 +34,7 @@ final class EpubPlaceSpot {
     required this.markdown,
     required this.place,
     required this.highlight,
+    required this.bookmark,
     required this.gathered,
     required this.quote,
     required this.lineStart,
@@ -62,6 +64,9 @@ final class EpubPlaceSpot {
 
   /// Whether it is a highlight's link.
   final bool highlight;
+
+  /// Whether it is a bookmark's link (#1573).
+  final bool bookmark;
 
   /// Whether it is in a gathered section.
   final bool gathered;
@@ -136,6 +141,7 @@ List<EpubPlaceSpot> epubPlaceSpotsIn(String text) {
           markdown: markdown,
           place: place,
           highlight: _highlight.hasMatch(fragment),
+          bookmark: _bookmark.hasMatch(fragment),
           gathered: gathered.any(
             (r) => link.start >= r.start && link.start < r.end,
           ),
@@ -203,7 +209,7 @@ final class EpubPlaceChange {
               .replaceFirst(_nested, '')
               .replaceFirst(_nestedEnd, '')
         : '';
-    final move = moves.move(
+    final move = (quotes && spot.bookmark ? moves.moveBookmark : moves.move)(
       spot.place.line,
       chars: spot.place.chars,
       quote: quote,
@@ -281,3 +287,4 @@ final RegExp _nestedEnd = RegExp(r'(?:\s*>)+$');
 final RegExp _marks = RegExp('^ {0,3}(?:> ?)+');
 final RegExp _separator = RegExp(r'\s*—\s*$');
 final RegExp _highlight = RegExp('(^|&)highlight=', caseSensitive: false);
+final RegExp _bookmark = RegExp(r'(^|&)bookmark=1(&|$)', caseSensitive: false);

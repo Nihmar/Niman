@@ -18,6 +18,7 @@ import 'package:niman/src/editor/toolbar_item.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/markdown/edit/cursor_keys.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
+import 'package:niman/src/ui/bookmark_shortcut.dart';
 import 'package:niman/src/ui/cursor_key_labels.dart';
 import 'package:niman/src/ui/dictionary_look_up_action.dart';
 import 'package:niman/src/ui/key_capture_dialog.dart';
@@ -365,18 +366,25 @@ final class KeyboardShortcutsScreen extends StatelessWidget {
                       ShortcutKeys(describeActivator(keys)),
                     ),
                   ),
-                // The readers' own key (#1383): not a command, so not a row
-                // to change, and left out while a command holds it.
-                if (lookUpShortcut() case final keys?) ...[
+                // The readers' own keys (#1383, #1573): not commands, so not
+                // rows to change, and left out while a command holds them.
+                if ([
+                      if (lookUpShortcut() case final keys?)
+                        ('look-up', AppStrings.lookUpAction, keys),
+                      if (bookmarkShortcut() case final keys?)
+                        ('bookmark', AppStrings.bookmarkAdd, keys),
+                    ]
+                    case final rows when rows.isNotEmpty) ...[
                   SettingsListHeading(AppStrings.shortcutReaderSection),
-                  ListTile(
-                    dense: true,
-                    key: const Key('shortcut-reader-look-up'),
-                    title: ShortcutNameAndKeys(
-                      AppStrings.lookUpAction,
-                      ShortcutKeys(describeActivator(keys)),
+                  for (final (key, name, keys) in rows)
+                    ListTile(
+                      dense: true,
+                      key: Key('shortcut-reader-$key'),
+                      title: ShortcutNameAndKeys(
+                        name,
+                        ShortcutKeys(describeActivator(keys)),
+                      ),
                     ),
-                  ),
                 ],
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),

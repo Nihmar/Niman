@@ -4,16 +4,23 @@ import 'dart:io';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/annotations/annotation.dart';
+import 'package:niman/src/annotations/bookmark_notes.dart';
+import 'package:niman/src/annotations/companion_notes.dart';
 import 'package:niman/src/core/settings/device_settings_store.dart';
 import 'package:niman/src/core/settings/library_config_repo.dart';
+import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
+import 'package:niman/src/frontmatter/fields.dart';
 import 'package:niman/src/history/history_manifest.dart';
 import 'package:niman/src/home/home_action.dart';
 import 'package:niman/src/home/home_layout.dart';
 import 'package:niman/src/home/home_tile.dart';
 import 'package:niman/src/library/note_ops.dart';
+import 'package:niman/src/links/resolver.dart';
+import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/sync/reconcile.dart';
 import 'package:niman/src/sync/sync_engine.dart';
 import 'package:niman/src/sync/sync_failure.dart';
@@ -1522,6 +1529,61 @@ void main() {
       expect((await a.sync()).summary(), 'nothing to do');
       expect((await b.sync()).done[SyncActionKind.download], 1);
       expect(b.read('note.md'), merged);
+    });
+
+    test("a book's bookmarks outlive it, changed on two devices "
+        '(#1573)', () async {
+      const book = 'Books/Dune.epub';
+      CompanionNotes notes(_Device d) => CompanionNotes(
+        fields: FieldRepo(d.index),
+        links: LinkResolver(d.index),
+        ops: d.ops,
+      );
+      Future<void> bookmark(_Device d, int line, String name) async {
+        await notes(d).write(
+          Annotation(
+            path: book,
+            place: EpubLocation(
+              chapter: 'OEBPS/ch1.xhtml',
+              line: line,
+              chars: (start: 0, end: 7),
+            ),
+            label: name,
+            quote: 'Words $line',
+            bookmark: true,
+          ),
+          folder: 'Annotations',
+          suffix: 'Annotation',
+          linkType: LinkType.wikilink,
+        );
+        await d.ops.writer.indexed;
+      }
+
+      Future<List<String?>> names(_Device d) async => [
+        for (final mark in await notes(d).marksOf(book))
+          if (mark.isBookmark) mark.label,
+      ];
+      a.write(book, 'not read here');
+      await Indexer(a.index).fullScan(a.path);
+      await a.sync();
+      await bookmark(a, 2, 'Here');
+      await bookmark(a, 8, 'There');
+      expect((await a.sync()).clean, isTrue);
+      expect((await b.sync()).clean, isTrue);
+      expect(await names(b), ['Here', 'There']);
+
+      // One renamed there, another made here: both are kept.
+      final first = (await notes(b).marksOf(book)).first;
+      await BookmarkNotes(notes(b)).rename(first, 'The start');
+      await b.ops.writer.indexed;
+      await bookmark(a, 12, 'Later');
+      expect((await b.sync()).clean, isTrue);
+      final report = await a.sync();
+      expect(report.conflicts, isEmpty);
+      expect(report.merged, hasLength(1), reason: report.summary());
+      expect(await names(a), ['The start', 'There', 'Later']);
+      await b.sync();
+      expect(await names(b), ['The start', 'There', 'Later']);
     });
 
     test('a remote-only change still merges, without touching the row '

@@ -955,6 +955,10 @@ final class HungarianStrings extends Strings {
       '$count kommentár követi a szöveget';
 
   @override
+  String epubReviewBookmarks(int count) =>
+      '$count könyvjelző követi a szöveget';
+
+  @override
   String epubReviewLinks(int count) =>
       '$count erre a könyvre mutató hivatkozás frissül';
 
@@ -3473,6 +3477,39 @@ final class HungarianStrings extends Strings {
   String get annotationOpenNote => 'Jegyzet megnyitása';
   @override
   String get annotationFailed => 'A kommentárt nem sikerült menteni';
+
+  @override
+  String get bookmarks => 'Könyvjelzők';
+
+  @override
+  String get bookmark => 'Könyvjelző';
+
+  @override
+  String get bookmarkAdd => 'Könyvjelző ide';
+
+  @override
+  String get bookmarkRemove => 'Könyvjelző eltávolítása';
+
+  @override
+  String get bookmarkRemoved => 'Könyvjelző eltávolítva';
+
+  @override
+  String get bookmarkFailed => 'A könyvjelzőt nem sikerült menteni';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Könyvjelzők mentéséhez add hozzá a könyvtárhoz.';
+
+  @override
+  String get bookmarksFilter => 'Könyvjelzők szűrése';
+
+  @override
+  String get bookmarksEmpty =>
+      'Még nincs könyvjelző. A könyvjelző gomb megjegyzi, hol tartasz az '
+      'olvasásban.';
+
+  @override
+  String get bookmarkRename => 'Könyvjelző átnevezése';
 
   @override
   String get movedToTrash => 'A kukába került';
