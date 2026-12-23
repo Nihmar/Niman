@@ -669,6 +669,19 @@ void main() {
       expect(page, findsNothing);
       expect(grid.hitTestable(), findsOne);
     }, variant: desktopDensity);
+
+    testWidgets("closes a book's page over a narrow window", (tester) async {
+      await boot(tester, const Size(1400, 900));
+      setSurfaceSize(tester, const Size(400, 800));
+      await settle(tester);
+      await openPlace(tester, 'shelf');
+      await openBook(tester);
+
+      await press(tester, page, kBackMouseButton);
+      expect(page, findsNothing);
+      expect(grid.hitTestable(), findsOne);
+      expect(note(), 'beta.md');
+    }, variant: desktopDensity);
   });
 
   group('Settings → Catalogs', () {

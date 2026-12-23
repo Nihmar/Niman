@@ -43,6 +43,7 @@ import 'package:niman/src/ui/shelf/shelf_catalogs.dart';
 import 'package:niman/src/ui/shelf/shelf_catalogs_page.dart';
 import 'package:niman/src/ui/shelf/shelf_library_books.dart';
 import 'package:niman/src/ui/shelf/shelf_page_closing.dart';
+import 'package:niman/src/ui/shelf/shelf_page_route.dart';
 import 'package:niman/src/ui/shelf/shelf_routes.dart';
 import 'package:niman/src/ui/shelf/shelf_shape.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -302,7 +303,7 @@ final class ShelfPlace extends ChangeNotifier {
     unawaited(
       routes.push(
         context,
-        MaterialPageRoute<void>(
+        ShelfPageRoute(
           builder: (context) =>
               pages.page(
                 book,
@@ -392,7 +393,7 @@ final class ShelfPlace extends ChangeNotifier {
     unawaited(
       routes.push(
         context(),
-        MaterialPageRoute<void>(
+        ShelfPageRoute(
           builder: (context) => CatalogBrowserPage(
             catalogs: catalogs,
             catalogId: catalog.id,
@@ -413,7 +414,7 @@ final class ShelfPlace extends ChangeNotifier {
     unawaited(
       routes.push(
         context(),
-        MaterialPageRoute<void>(
+        ShelfPageRoute(
           builder: (context) => ShelfCatalogsPage(
             catalogs: catalogs,
             actions: actions,
