@@ -18,6 +18,6 @@ final class ShelfBack {
 
   /// Goes up a level, as the arrow at the top of the page does: true when a
   /// page stood in the grid's place, false on the grid, where the mouse's
-  /// back button goes on to the notes.
+  /// button, the key and the arrows go on to the notes.
   bool leavePage() => taker?.call() ?? false;
 }

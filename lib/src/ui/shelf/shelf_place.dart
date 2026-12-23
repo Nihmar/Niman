@@ -203,6 +203,9 @@ final class ShelfPlace extends ChangeNotifier {
   /// The library book whose page stands in the pane, if one does.
   ShelfBook? get book => _book;
 
+  /// Whether a book's page or a catalog's stands in the grid's place.
+  bool get inside => _book != null || openCatalog != null;
+
   /// Whether the page shows exactly [state] and nothing else — all the books
   /// for null — and no catalog: the column's row for it is the selected one.
   bool showsState(ShelfReadState? state) =>

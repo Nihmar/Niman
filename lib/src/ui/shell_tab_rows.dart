@@ -91,6 +91,12 @@ final class ShellTabRows {
   /// title bar, or the one at the end of a pane's row.
   final OpenSearch openSearch;
 
+  /// What a row with the history's arrows redraws on: where Back goes too.
+  late final Listenable _chromeChanges = Listenable.merge([
+    changes,
+    history.page()?.changes,
+  ]);
+
   /// Back and forward through the notes, for the title bar: the two arrows
   /// follow the history on their own.
   Widget historyArrows() =>
@@ -106,7 +112,7 @@ final class ShellTabRows {
     required double panesWidth,
     bool chrome = false,
   }) => ListenableBuilder(
-    listenable: changes,
+    listenable: chrome ? _chromeChanges : changes,
     builder: (context, _) {
       final w = workspace.value;
       if (!w.isSplit || w.axis == SplitAxis.down) {
@@ -151,9 +157,9 @@ final class ShellTabRows {
                 sidebarVisible: sidebarVisible(),
                 onToggleSidebar: onToggleSidebar(),
                 arrows: constraints.maxWidth >= TabRowLead.arrowsRoom,
-                onBack: history.backTarget == null
-                    ? null
-                    : () => unawaited(history.back()),
+                onBack: history.canBack
+                    ? () => unawaited(history.back())
+                    : null,
                 onForward: shown.next == null
                     ? null
                     : () => unawaited(history.forward()),

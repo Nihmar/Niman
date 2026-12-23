@@ -31,6 +31,7 @@ import 'package:niman/src/ui/phone/phone_bar_view.dart';
 import 'package:niman/src/ui/settings_area_features.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/shelf/book/local_book_page.dart';
+import 'package:niman/src/ui/shelf/catalog_browser.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_header.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_search_field.dart';
 import 'package:niman/src/ui/shelf/settings_catalogs.dart';
@@ -394,6 +395,42 @@ void main() {
     }, variant: tabletPlatform);
   });
 
+  testWidgets("the tab row's arrow on a tablet goes up from a catalog", (
+    tester,
+  ) async {
+    await pumpTabletShell(
+      tester,
+      controller: controller,
+      filePicker: filePicker,
+    );
+    final fx = (await tester.runAsync(ShelfFixture.open))!;
+    addTearDown(() => tester.runAsync(fx.dispose));
+    final catalog = (await tester.runAsync(() => fx.addCatalog('Home')))!;
+    controller
+      ..catalogs = fx.service
+      ..books = fx.books;
+    await tester.tap(find.byKey(const Key('rail-shelf')));
+    await settle(tester);
+    final place = tester.widget<ShelfView>(find.byType(ShelfView)).place;
+    final arrow = find.byKey(const Key('tabs-back'));
+    expect(tester.widget<IconButton>(arrow).onPressed, isNull);
+    final deadline = DateTime.now().add(const Duration(minutes: 1));
+    while (place.catalogs.byId(catalog.id) == null) {
+      if (DateTime.now().isAfter(deadline)) fail('the catalogs never came');
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump();
+    }
+
+    place.showCatalog(catalog);
+    await settle(tester);
+    expect(find.byType(CatalogBrowser), findsOne);
+    await tester.tap(arrow);
+    await settle(tester);
+    expect(find.byType(CatalogBrowser), findsNothing);
+    expect(find.byType(ShelfLibraryPage), findsOne);
+    expect(tester.widget<IconButton>(arrow).onPressed, isNull);
+  }, variant: tabletPlatform);
+
   group('a phone', () {
     testWidgets('More has the Shelf, a page with its title', (tester) async {
       await bootPhone(tester);
@@ -510,7 +547,7 @@ void main() {
     }, variant: tabletPlatform);
   });
 
-  group("the mouse's Back in the Books, on a desktop", () {
+  group('Back in the Books, on a desktop', () {
     final page = find.byType(LocalBookPage);
     final grid = find.byType(ShelfLibraryPage);
     final review = find.byKey(const Key('local-book-review'));
@@ -528,9 +565,13 @@ void main() {
       }
     }
 
-    /// The app in a window of [size] over a library with a book, `alpha.md`
-    /// and then `beta.md` looked at.
-    Future<void> boot(WidgetTester tester, Size size) async {
+    /// The app in a window of [size] over a library with a book, [notes]
+    /// looked at one after the other.
+    Future<void> boot(
+      WidgetTester tester,
+      Size size, {
+      List<String> notes = const ['alpha.md', 'beta.md'],
+    }) async {
       driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
       setSurfaceSize(tester, size);
       final dir = Directory.systemTemp.createTempSync('niman_shell_mouse_');
@@ -586,7 +627,7 @@ void main() {
       }
       await controller.seedFile('Zeno.epub');
       await settle(tester);
-      for (final name in ['alpha.md', 'beta.md']) {
+      for (final name in notes) {
         await tester.tap(noteRow(name));
         await settle(tester);
       }
@@ -615,8 +656,92 @@ void main() {
       await settle(tester);
     }
 
-    testWidgets("goes from a book's page up to the grid, and only from there "
-        'to the notes', (tester) async {
+    Future<void> alt(WidgetTester tester, LogicalKeyboardKey key) async {
+      await sendWithModifiers(tester, key, [LogicalKeyboardKey.altLeft]);
+      await settle(tester);
+    }
+
+    final arrow = find.byKey(const Key('title-back'));
+    bool enabled(WidgetTester tester) =>
+        tester.widget<IconButton>(arrow).onPressed != null;
+
+    for (final (way, back) in <(String, Future<void> Function(WidgetTester))>[
+      ('Alt+Left', (tester) => alt(tester, LogicalKeyboardKey.arrowLeft)),
+      (
+        "the title bar's arrow",
+        (tester) async {
+          await tester.tap(arrow);
+          await settle(tester);
+        },
+      ),
+    ]) {
+      testWidgets("$way goes from a book's page up to the grid, and only from "
+          'there to the notes', (tester) async {
+        await boot(tester, const Size(1400, 900));
+        await tester.tap(find.byKey(const Key('rail-shelf')));
+        await openBook(tester);
+
+        await back(tester);
+        expect(page, findsNothing);
+        expect(grid.hitTestable(), findsOne);
+        expect(note(), 'beta.md');
+
+        await back(tester);
+        expect(grid.hitTestable(), findsNothing);
+        expect(note(), 'alpha.md');
+      }, variant: desktopDensity);
+    }
+
+    testWidgets("the title bar's arrow is there for a book's page with no note "
+        'to go back to', (tester) async {
+      await boot(tester, const Size(1400, 900), notes: const []);
+      await tester.tap(find.byKey(const Key('rail-shelf')));
+      await settle(tester);
+      expect(enabled(tester), isFalse);
+      await openBook(tester);
+      expect(enabled(tester), isTrue);
+
+      // Another place on screen: the page is not what Back goes up from.
+      await tester.tap(find.byKey(const Key('rail-home')));
+      await settle(tester);
+      expect(enabled(tester), isFalse);
+      await tester.tap(find.byKey(const Key('rail-shelf')));
+      await settle(tester);
+      expect(enabled(tester), isTrue);
+
+      await tester.tap(arrow);
+      await settle(tester);
+      expect(grid.hitTestable(), findsOne);
+      expect(enabled(tester), isFalse);
+    }, variant: desktopDensity);
+
+    for (final typing in [false, true]) {
+      testWidgets("Alt+Left closes a book's page over a narrow window, "
+          '${typing ? 'its review being written' : 'nothing focused'}', (
+        tester,
+      ) async {
+        await boot(tester, const Size(1400, 900));
+        setSurfaceSize(tester, const Size(400, 800));
+        await settle(tester);
+        await openPlace(tester, 'shelf');
+        await openBook(tester);
+        if (typing) {
+          await tester.ensureVisible(review);
+          await tester.tap(review);
+        } else {
+          FocusManager.instance.primaryFocus?.unfocus();
+        }
+        await settle(tester);
+
+        await alt(tester, LogicalKeyboardKey.arrowLeft);
+        expect(page, findsNothing);
+        expect(grid.hitTestable(), findsOne);
+        expect(note(), 'beta.md');
+      }, variant: desktopDensity);
+    }
+
+    testWidgets("the mouse goes from a book's page up to the grid, and only "
+        'from there to the notes', (tester) async {
       await boot(tester, const Size(1400, 900));
       await tester.tap(find.byKey(const Key('rail-shelf')));
       await openBook(tester);
@@ -634,43 +759,57 @@ void main() {
       expect(note(), 'alpha.md');
     }, variant: desktopDensity);
 
-    testWidgets('goes up wherever in the window it is pressed, and loses '
-        'nothing of the review being written', (tester) async {
-      await boot(tester, const Size(1400, 900));
-      await tester.tap(find.byKey(const Key('rail-shelf')));
-      await openBook(tester);
-      await tester.enterText(review, 'A clerk quits smoking.');
+    testWidgets(
+      'the mouse goes up wherever in the window it is pressed, and loses '
+      'nothing of the review being written',
+      (tester) async {
+        await boot(tester, const Size(1400, 900));
+        await tester.tap(find.byKey(const Key('rail-shelf')));
+        await openBook(tester);
+        await tester.enterText(review, 'A clerk quits smoking.');
 
-      await press(tester, find.byKey(const Key('title-bar')), kBackMouseButton);
-      expect(grid.hitTestable(), findsOne);
-      await openBook(tester);
-      expect(
-        tester.widget<TextField>(review).controller!.text,
-        'A clerk quits smoking.',
-      );
-    }, variant: desktopDensity);
+        await press(
+          tester,
+          find.byKey(const Key('title-bar')),
+          kBackMouseButton,
+        );
+        expect(grid.hitTestable(), findsOne);
+        await openBook(tester);
+        expect(
+          tester.widget<TextField>(review).controller!.text,
+          'A clerk quits smoking.',
+        );
+      },
+      variant: desktopDensity,
+    );
 
-    testWidgets('beside the notes, goes up over the book and through the '
-        'notes over them', (tester) async {
-      await boot(tester, const Size(1900, 900));
-      await tester.longPress(find.byKey(const Key('rail-shelf')));
-      await settle(tester);
-      await tester.tap(find.byKey(const Key('rail-menu-beside')));
-      await openBook(tester);
+    testWidgets(
+      'the mouse, beside the notes, goes up over the book and through the '
+      'notes over them',
+      (tester) async {
+        await boot(tester, const Size(1900, 900));
+        await tester.longPress(find.byKey(const Key('rail-shelf')));
+        await settle(tester);
+        await tester.tap(find.byKey(const Key('rail-menu-beside')));
+        await openBook(tester);
 
-      await press(
-        tester,
-        find.byType(NoteView).hitTestable(),
-        kBackMouseButton,
-      );
-      expect(note(), 'alpha.md');
-      expect(page, findsOneWidget);
-      await press(tester, page, kBackMouseButton);
-      expect(page, findsNothing);
-      expect(grid.hitTestable(), findsOne);
-    }, variant: desktopDensity);
+        await press(
+          tester,
+          find.byType(NoteView).hitTestable(),
+          kBackMouseButton,
+        );
+        expect(note(), 'alpha.md');
+        expect(page, findsOneWidget);
+        await press(tester, page, kBackMouseButton);
+        expect(page, findsNothing);
+        expect(grid.hitTestable(), findsOne);
+      },
+      variant: desktopDensity,
+    );
 
-    testWidgets("closes a book's page over a narrow window", (tester) async {
+    testWidgets("the mouse closes a book's page over a narrow window", (
+      tester,
+    ) async {
       await boot(tester, const Size(1400, 900));
       setSurfaceSize(tester, const Size(400, 800));
       await settle(tester);

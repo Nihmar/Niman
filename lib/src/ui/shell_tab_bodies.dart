@@ -38,6 +38,7 @@ import 'package:niman/src/ui/shell_library_menu.dart';
 import 'package:niman/src/ui/shell_marked_actions.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/shell_navigation_state.dart';
+import 'package:niman/src/ui/shell_page_back.dart';
 import 'package:niman/src/ui/shell_phone_chrome.dart';
 import 'package:niman/src/ui/shell_place_menu.dart';
 import 'package:niman/src/ui/shell_quick_note.dart';
@@ -343,11 +344,13 @@ final class ShellTabBodies {
     return tabs.pageOn(ShellTab.shelf) && shelf.takeBack();
   }
 
-  /// Offers the mouse's back button to the page of the focused pane, which is
-  /// the one pressed: true when it went up a level of its own.
-  bool pageTakesMouseBack() =>
-      tabs.pageIn(workspace.value.focused) == ShellTab.shelf &&
-      shelf.leavePage();
+  /// What Back asks of the page on screen before the notes' history steps.
+  late final ShellPageBack pageBack = ShellPageBack(
+    nav: nav,
+    tabs: tabs,
+    workspace: workspace,
+    shelf: shelf,
+  );
 
   /// Whether the Home is being edited: Back ends that before anything else,
   /// and the phone's `+` leaves the corners to the tiles.
