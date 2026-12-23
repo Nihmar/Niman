@@ -40,8 +40,11 @@ wherever a book is: first the Reading row of the Shelf, later its grid.
   reads the file), and loses it at once when the file changes. A fingerprinted
   book whose key is missing is looked for under the key of its file as it is
   now (the empty "none" too) and, when found, kept under the fingerprint and
-  answered without opening the book. A cover being made for a path joins the
-  request that arrives for it with a fingerprint, and ends up under that key.
+  answered without opening the book. A cover that waits to be made for a path
+  is joined by the request that arrives for it with a fingerprint, and ends up
+  under that key. One that is being made is not: it may be of the file as it
+  was, and what is found there would stay under the new fingerprint. The
+  request waits for it to end, then looks as above.
   On screen the old picture stays until the new request answers.
 - A book with **no cover** is an empty file under its key, so its file is not
   opened at every scroll. A failure that may pass (the file busy, an I/O
