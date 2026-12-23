@@ -221,6 +221,12 @@ final class BasqueStrings extends Strings {
   String get settingsGroupLibraryHint => 'soilik honi balio du';
   @override
   String get settingsGroupMaintenance => 'Mantentze';
+  @override
+  String get settingsAreaGeneral => 'Orokorra';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Hizkuntza, jakinarazpen-eremua, eguneratzeak'
+      : 'Hizkuntza, eguneratzeak';
 
   // Settings home rows.
   @override

@@ -226,6 +226,12 @@ final class SlovakStrings extends Strings {
   String get settingsGroupLibraryHint => 'platí len pre túto knižnicu';
   @override
   String get settingsGroupMaintenance => 'Údržba';
+  @override
+  String get settingsAreaGeneral => 'Všeobecné';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Jazyk, oblasť upozornení, aktualizácie'
+      : 'Jazyk, aktualizácie';
 
   // Settings home rows.
   @override

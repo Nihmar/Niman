@@ -1,15 +1,12 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/comic/comic_look.dart';
-import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/settings/library_config.dart';
 import 'package:niman/src/core/week_start.dart';
 import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/action_sheet.dart';
-import 'package:niman/src/ui/close_to_tray.dart';
 import 'package:niman/src/ui/comic_labels.dart';
 import 'package:niman/src/ui/comic_look_sheet.dart';
 import 'package:niman/src/ui/epub_look_sheet.dart';
@@ -43,16 +40,11 @@ final class SettingsAppearanceScreen extends StatefulWidget {
 
 final class _SettingsAppearanceScreenState
     extends State<SettingsAppearanceScreen> {
-  AppLanguage _language = AppLanguage.system;
   WeekStart _weekStart = WeekStart.system;
   double _uiTextScale = defaultTextScale;
   EpubLook _epubLook = const EpubLook();
   ComicLook _comicLook = const ComicLook();
-  bool _closeToTray = true;
   bool _treeBoxes = false;
-
-  /// The tray is the desktops': elsewhere there is nothing to close into.
-  static final bool _hasTray = Platform.isLinux || Platform.isWindows;
 
   /// Steps of 5% between [minTextScale] and [maxTextScale]: fine enough
   /// to land on a size that fits, coarse enough to be hit on a phone.
@@ -67,53 +59,19 @@ final class _SettingsAppearanceScreenState
 
   Future<void> _load() async {
     final controller = widget.controller;
-    final language = await controller.appSettings.language;
     final weekStart = await controller.librarySettings.weekStart;
     final uiTextScale = await controller.librarySettings.uiTextScale;
     final epubLook = await controller.librarySettings.epubLook;
     final comicLook = await controller.librarySettings.comicLook;
-    final closeToTray = await controller.appSettings.closeToTray;
     final treeBoxes = await controller.librarySettings.treeBoxes;
     if (!mounted) return;
     setState(() {
-      _language = language;
       _weekStart = weekStart;
       _uiTextScale = uiTextScale;
       _epubLook = epubLook;
       _comicLook = comicLook;
-      _closeToTray = closeToTray;
       _treeBoxes = treeBoxes;
     });
-  }
-
-  /// Persists the UI language and applies it immediately (T-L10N-04):
-  /// the app root listens to [AppLanguages] and rebuilds every screen.
-  Future<void> _setLanguage(AppLanguage language) async {
-    await widget.controller.appSettings.setLanguage(language);
-    AppLanguages.choice = language;
-    if (mounted) {
-      setState(() => _language = language);
-    }
-  }
-
-  /// Asks which language the app speaks in.
-  Future<void> _chooseLanguage() async {
-    final language = await showSettingsChoice<AppLanguage>(
-      context,
-      dialogKey: const Key('language-dialog'),
-      title: AppStrings.languageTitle,
-      subtitle: AppStrings.languageSubtitle,
-      current: _language,
-      options: [
-        SettingsOption(
-          AppLanguage.system,
-          AppStrings.languageName(AppLanguage.system),
-        ),
-        for (final language in AppLanguages.supported)
-          SettingsOption(language, AppStrings.languageName(language)),
-      ],
-    );
-    if (language != null) await _setLanguage(language);
   }
 
   /// Asks which day the calendars start the week on (#566).
@@ -184,12 +142,6 @@ final class _SettingsAppearanceScreenState
     if (mounted) setState(() => _treeBoxes = enabled);
   }
 
-  Future<void> _setCloseToTray({required bool enabled}) async {
-    await widget.controller.appSettings.setCloseToTray(enabled: enabled);
-    CloseToTray.enabled.value = enabled;
-    if (mounted) setState(() => _closeToTray = enabled);
-  }
-
   /// Keeps [look] as the books' look: the switches under the look's row
   /// (#1414), which an open book follows at once.
   Future<void> _setEpubLook(EpubLook look) async {
@@ -206,15 +158,6 @@ final class _SettingsAppearanceScreenState
       body: ListView(
         padding: const EdgeInsets.only(bottom: 16),
         children: [
-          HighlightRow(
-            key: SettingsKeys.language,
-            child: SettingsValueRow(
-              title: AppStrings.languageTitle,
-              subtitle: AppStrings.languageSubtitle,
-              value: AppStrings.languageName(_language),
-              onTap: () => unawaited(_chooseLanguage()),
-            ),
-          ),
           HighlightRow(
             key: SettingsKeys.weekStart,
             child: SettingsValueRow(
@@ -302,19 +245,6 @@ final class _SettingsAppearanceScreenState
                 description: AppStrings.treeBoxesSubtitle,
                 value: _treeBoxes,
                 onChanged: (value) => unawaited(_setTreeBoxes(enabled: value)),
-              ),
-            ),
-          // The window's × (#209): the desktops only, where there is a
-          // tray to hide into.
-          if (_hasTray)
-            HighlightRow(
-              key: SettingsKeys.closeToTray,
-              child: SettingsSwitchRow(
-                title: AppStrings.closeToTrayTitle,
-                description: AppStrings.closeToTraySubtitle,
-                value: _closeToTray,
-                onChanged: (value) =>
-                    unawaited(_setCloseToTray(enabled: value)),
               ),
             ),
         ],

@@ -11,6 +11,7 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ocr/ocr_installation.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/transcription/transcription_models.dart';
+import 'package:niman/src/ui/close_to_tray.dart';
 import 'package:niman/src/ui/features/settings_features.dart';
 import 'package:niman/src/ui/journal/settings_journal.dart';
 import 'package:niman/src/ui/keyboard_shortcuts.dart';
@@ -26,13 +27,13 @@ import 'package:niman/src/ui/settings_dictionaries.dart';
 import 'package:niman/src/ui/settings_editor.dart';
 import 'package:niman/src/ui/settings_export.dart';
 import 'package:niman/src/ui/settings_folders_paths.dart';
+import 'package:niman/src/ui/settings_general.dart';
 import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/settings_navigation_layout.dart';
 import 'package:niman/src/ui/settings_reminders.dart';
 import 'package:niman/src/ui/settings_themes.dart';
 import 'package:niman/src/ui/settings_transcription.dart';
 import 'package:niman/src/ui/settings_trash_history.dart';
-import 'package:niman/src/ui/settings_updates.dart';
 import 'package:niman/src/ui/shelf/settings_catalogs.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/study/settings_study.dart';
@@ -42,7 +43,10 @@ import 'package:path/path.dart' as p;
 
 /// Which area a settings row lives in.
 enum SettingsAreaId {
-  /// The app's own look: language, text sizes, layout.
+  /// The app for every library: its language, the tray, its updates.
+  general,
+
+  /// The look of the interface, the books and the comics.
   appearance,
 
   /// How bright the app is, and the theme it wears (issue #269).
@@ -59,9 +63,6 @@ enum SettingsAreaId {
 
   /// What an export is made on: the PDF's paper (#1285).
   export,
-
-  /// The release channel.
-  updates,
 
   /// Logs, version, changelog.
   diagnostics,
@@ -154,7 +155,7 @@ final class SettingsArea {
   /// Its name.
   final String title;
 
-  /// What it is about right now (the sync status, the version), or what
+  /// What it is about right now (the sync status), what is in it, or what
   /// tells it apart from a neighbour that looks alike (#264), read at
   /// build; null shows nothing.
   final String? Function()? subtitle;
@@ -175,9 +176,8 @@ final class SettingsArea {
 
 /// Every area the settings show, in their order.
 ///
-/// Some exist only where they can work: Updates on the release channel
-/// (issue #106), Sync when the session has a sync engine, Transcription
-/// when the installation has models. [version] rides on the Updates row.
+/// Some exist only where they can work: Sync when the session has a sync
+/// engine, Transcription when the installation has models.
 /// [openArea] opens another area at a row, the way the settings search
 /// does: Commands uses it to lead to Keyboard shortcuts.
 List<SettingsArea> settingsAreas({
@@ -186,17 +186,26 @@ List<SettingsArea> settingsAreas({
   required TranscriptionModels? transcription,
   required bool keyboardAttached,
   OcrInstallation? ocr,
-  String? version,
   SettingsHost host = const SettingsHost(),
   void Function(SettingsAreaId area, Key? row)? openArea,
 }) {
   final sync = controller.sync;
   final all = <SettingsArea>[
     SettingsArea(
+      id: SettingsAreaId.general,
+      group: SettingsGroup.app,
+      rowKey: const Key('settings-area-general'),
+      icon: () => Icons.tune,
+      title: AppStrings.settingsAreaGeneral,
+      subtitle: () => AppStrings.settingsGeneralHint(tray: CloseToTray.offered),
+      build: (highlight) =>
+          SettingsGeneralScreen(controller: controller, highlight: highlight),
+    ),
+    SettingsArea(
       id: SettingsAreaId.appearance,
       group: SettingsGroup.app,
       rowKey: const Key('settings-area-appearance'),
-      icon: () => Icons.tune,
+      icon: () => Icons.text_fields,
       title: AppStrings.settingsSectionAppearance,
       build: (highlight) => SettingsAppearanceScreen(
         controller: controller,
@@ -304,18 +313,6 @@ List<SettingsArea> settingsAreas({
         convert: host.convert,
         highlight: highlight,
       ),
-    ),
-    // A test build lists it too, to say why it has nothing to check (#900),
-    // and so does iOS, which the App Store updates.
-    SettingsArea(
-      id: SettingsAreaId.updates,
-      group: SettingsGroup.app,
-      rowKey: const Key('settings-area-updates'),
-      icon: () => Icons.system_update_outlined,
-      title: AppStrings.settingsSectionUpdates,
-      subtitle: () => version,
-      build: (highlight) =>
-          SettingsUpdatesScreen(controller: controller, highlight: highlight),
     ),
     SettingsArea(
       id: SettingsAreaId.diagnostics,

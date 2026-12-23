@@ -64,14 +64,14 @@ void main() {
     var downloads = 0;
     await tester.pumpWidget(
       MaterialApp(
-        home: SettingsUpdatesScreen(
+        home: Scaffold(body: SingleChildScrollView(child: SettingsUpdatesSection(
           controller: session,
           checkUpdate: () async => _update,
           downloadUpdate: (_, _) async {
             downloads++;
             return false;
           },
-        ),
+        )),),
       ),
     );
     await tester.pumpAndSettle();
@@ -96,11 +96,11 @@ void main() {
   testWidgets('up to date leaves Download off', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
-        home: SettingsUpdatesScreen(
+        home: Scaffold(body: SingleChildScrollView(child: SettingsUpdatesSection(
           controller: FakeLibrarySession(),
           checkUpdate: () async => null,
           downloadUpdate: (_, _) async => false,
-        ),
+        )),),
       ),
     );
     await tester.pumpAndSettle();
@@ -115,11 +115,11 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
-        home: SettingsUpdatesScreen(
+        home: Scaffold(body: SingleChildScrollView(child: SettingsUpdatesSection(
           controller: FakeLibrarySession()..pendingUpdate = _update,
           checkUpdate: () async => null,
           downloadUpdate: (_, _) async => false,
-        ),
+        )),),
       ),
     );
     await tester.pumpAndSettle();
@@ -155,13 +155,13 @@ void main() {
       var checks = 0;
       await tester.pumpWidget(
         MaterialApp(
-          home: SettingsUpdatesScreen(
+          home: Scaffold(body: SingleChildScrollView(child: SettingsUpdatesSection(
             controller: FakeLibrarySession(),
             checkUpdate: () async {
               checks++;
               return _update;
             },
-          ),
+          )),),
         ),
       );
       await tester.pumpAndSettle();
@@ -181,7 +181,7 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
-        home: SettingsUpdatesScreen(controller: FakeLibrarySession()),
+        home: Scaffold(body: SingleChildScrollView(child: SettingsUpdatesSection(controller: FakeLibrarySession())),),
       ),
     );
     await tester.pumpAndSettle();

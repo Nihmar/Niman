@@ -196,6 +196,12 @@ final class ChineseStrings extends Strings {
   String get settingsGroupLibraryHint => '仅适用于此文库';
   @override
   String get settingsGroupMaintenance => '维护';
+  @override
+  String get settingsAreaGeneral => '通用';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? '语言、通知区域、更新'
+      : '语言、更新';
 
   // Settings home rows.
   @override

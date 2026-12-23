@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:niman/src/core/theme.dart';
 import 'package:niman/src/core/week_start.dart';
 import 'package:niman/src/ui/comic_labels.dart';
@@ -17,14 +15,6 @@ import 'package:niman/src/ui/tree_boxes.dart';
 List<SettingsSearchRow> appearanceSearchRows(SettingsSearchScope scope) {
   final controller = scope.controller;
   return [
-    SettingsSearchRow(
-      title: AppStrings.languageTitle,
-      keywords: 'language',
-      rowKey: SettingsKeys.language,
-      value: () async =>
-          AppStrings.languageName(await controller.appSettings.language),
-      areaId: SettingsAreaId.appearance,
-    ),
     SettingsSearchRow(
       title: AppStrings.weekStartTitle,
       keywords: WeekStart.values.map(AppStrings.weekStartName).join(', '),
@@ -105,16 +95,6 @@ List<SettingsSearchRow> appearanceSearchRows(SettingsSearchScope scope) {
         rowKey: SettingsKeys.treeBoxes,
         value: () async =>
             scope.onOff(on: await controller.librarySettings.treeBoxes),
-        areaId: SettingsAreaId.appearance,
-      ),
-    // The desktops only (#209): elsewhere there is no tray to close into.
-    if (Platform.isLinux || Platform.isWindows)
-      SettingsSearchRow(
-        title: AppStrings.closeToTrayTitle,
-        keywords: 'tray, ${AppStrings.settingsWordsTray}',
-        rowKey: SettingsKeys.closeToTray,
-        value: () async =>
-            scope.onOff(on: await controller.appSettings.closeToTray),
         areaId: SettingsAreaId.appearance,
       ),
   ];

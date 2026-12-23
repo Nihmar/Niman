@@ -228,6 +228,12 @@ final class GermanStrings extends Strings {
   String get settingsGroupLibraryHint => 'gilt nur für diese Bibliothek';
   @override
   String get settingsGroupMaintenance => 'Wartung';
+  @override
+  String get settingsAreaGeneral => 'Allgemein';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Sprache, Infobereich, Updates'
+      : 'Sprache, Updates';
 
   // Settings home rows.
   @override

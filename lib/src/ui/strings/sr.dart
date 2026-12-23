@@ -225,6 +225,12 @@ final class SerbianStrings extends Strings {
   String get settingsGroupLibraryHint => 'важи само за ову библиотеку';
   @override
   String get settingsGroupMaintenance => 'Одржавање';
+  @override
+  String get settingsAreaGeneral => 'Опште';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Језик, трака обавештења, ажурирања'
+      : 'Језик, ажурирања';
 
   // Settings home rows.
   @override

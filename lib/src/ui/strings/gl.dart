@@ -225,6 +225,12 @@ final class GalicianStrings extends Strings {
   String get settingsGroupLibraryHint => 'aplícase só a esta biblioteca';
   @override
   String get settingsGroupMaintenance => 'Mantemento';
+  @override
+  String get settingsAreaGeneral => 'Xeral';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Lingua, área de notificación, actualizacións'
+      : 'Lingua, actualizacións';
 
   // Settings home rows.
   @override

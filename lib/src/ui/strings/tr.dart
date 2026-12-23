@@ -219,6 +219,12 @@ final class TurkishStrings extends Strings {
   String get settingsGroupLibraryHint => 'yalnızca bu kütüphaneye uygulanır';
   @override
   String get settingsGroupMaintenance => 'Bakım';
+  @override
+  String get settingsAreaGeneral => 'Genel';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Dil, bildirim alanı, güncellemeler'
+      : 'Dil, güncellemeler';
 
   // Settings home rows.
   @override

@@ -222,6 +222,12 @@ final class AlbanianStrings extends Strings {
   String get settingsGroupLibraryHint => 'vlen vetëm për këtë bibliotekë';
   @override
   String get settingsGroupMaintenance => 'Mirëmbajtja';
+  @override
+  String get settingsAreaGeneral => 'Të përgjithshme';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Gjuha, zona e njoftimeve, përditësimet'
+      : 'Gjuha, përditësimet';
 
   // Settings home rows.
   @override

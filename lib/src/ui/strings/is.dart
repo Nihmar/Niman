@@ -223,6 +223,12 @@ final class IcelandicStrings extends Strings {
   String get settingsGroupLibraryHint => 'gildir eingöngu fyrir þetta bókasafn';
   @override
   String get settingsGroupMaintenance => 'Úthald';
+  @override
+  String get settingsAreaGeneral => 'Almennt';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Tungumál, tilkynningasvæði, uppfærslur'
+      : 'Tungumál, uppfærslur';
 
   // Settings home rows.
   @override

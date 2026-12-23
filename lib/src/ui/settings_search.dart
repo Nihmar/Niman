@@ -11,6 +11,7 @@ import 'package:niman/src/ui/settings_search_dictionaries.dart';
 import 'package:niman/src/ui/settings_search_editor.dart';
 import 'package:niman/src/ui/settings_search_entry.dart';
 import 'package:niman/src/ui/settings_search_export.dart';
+import 'package:niman/src/ui/settings_search_general.dart';
 import 'package:niman/src/ui/settings_search_library.dart';
 import 'package:niman/src/ui/settings_search_maintenance.dart';
 import 'package:niman/src/ui/settings_search_row.dart';
@@ -43,6 +44,7 @@ List<SettingsSearchEntry> settingsSearchEntries({
 }) {
   final scope = SettingsSearchScope(controller: controller);
   final rows = <SettingsSearchRow>[
+    ...generalSearchRows(scope),
     ...appearanceSearchRows(scope),
     ...editorSearchRows(scope, spellCheck: spellCheck),
     ...librarySearchRows(scope),

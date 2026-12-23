@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:niman/src/core/changelog.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ocr/ocr_installation.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
@@ -92,7 +91,6 @@ final class SettingsBody extends StatefulWidget {
 
 final class _SettingsBodyState extends State<SettingsBody> {
   String? _libraryName;
-  String? _version;
 
   KeyboardPresence get _keyboard => widget.keyboard ?? KeyboardPresence.shared;
 
@@ -141,23 +139,6 @@ final class _SettingsBodyState extends State<SettingsBody> {
     final root = widget.controller.root;
     if (!mounted || root == null) return;
     setState(() => _libraryName = p.basename(root));
-    // Kept out of the load above: the platform channel behind
-    // [appVersion] has no answer in the test environment and would hold
-    // the home's first build hostage.
-    unawaited(_loadVersion());
-  }
-
-  /// Loads the installed version for the Updates row (issue #104).
-  Future<void> _loadVersion() async {
-    String? version;
-    try {
-      version = await appVersion();
-    } on Exception catch (_) {
-      // Display-only: no answer just leaves the row bare.
-    }
-    if (mounted && version != null) {
-      setState(() => _version = version);
-    }
   }
 
   /// Re-runs the search 200 ms after the last keystroke: every keystroke
@@ -257,7 +238,6 @@ final class _SettingsBodyState extends State<SettingsBody> {
     transcription: widget.transcription,
     ocr: widget.ocr,
     keyboardAttached: _keyboard.attached,
-    version: _version,
     host: widget.host,
     openArea: _openArea,
   );

@@ -201,6 +201,9 @@ final class AppStrings {
       _s.settingsGroupLibrary(name);
   static String get settingsGroupLibraryHint => _s.settingsGroupLibraryHint;
   static String get settingsGroupMaintenance => _s.settingsGroupMaintenance;
+  static String get settingsAreaGeneral => _s.settingsAreaGeneral;
+  static String settingsGeneralHint({required bool tray}) =>
+      _s.settingsGeneralHint(tray: tray);
 
   // Settings home rows.
   static String get settingsAreaFolders => _s.settingsAreaFolders;

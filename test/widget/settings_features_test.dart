@@ -871,7 +871,6 @@ void main() {
       expect(find.text(AppStrings.libraryPathTitle), findsOne);
 
       await pumpPage(tester, SettingsAreaId.appearance);
-      expect(find.text(AppStrings.languageTitle), findsOne);
       expect(find.text(AppStrings.weekStartTitle), findsOne);
 
       await pumpPage(tester, null);

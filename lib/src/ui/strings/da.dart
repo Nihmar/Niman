@@ -223,6 +223,12 @@ final class DanishStrings extends Strings {
   String get settingsGroupLibraryHint => 'gælder kun for dette bibliotek';
   @override
   String get settingsGroupMaintenance => 'Vedligeholdelse';
+  @override
+  String get settingsAreaGeneral => 'Generelt';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Sprog, meddelelsesområde, opdateringer'
+      : 'Sprog, opdateringer';
 
   // Settings home rows.
   @override

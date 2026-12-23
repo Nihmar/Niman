@@ -196,7 +196,7 @@ for the keyboard.
   Niman* at the top, the quick actions (today's journal entry among
   them), and *Quit*. By default the
   window's × **hides Niman to the tray** and leaves it running, so
-  desktop reminders keep firing; Settings → Appearance → *Close to the
+  desktop reminders keep firing; Settings → General → *Close to the
   tray* turns that off, and then the × quits as it used to. *Quit* asks
   about unsaved notes exactly as the × does.
   On Linux the click on the icon **is** the menu — a StatusNotifier item
@@ -231,7 +231,7 @@ for the keyboard.
   `./niman-<version>-linux-x64.AppImage note.md` — or symlink the AppImage
   itself as `niman`. The flags are under
   [shortcuts](shortcuts.md#cli-launch-flags-desktop).
-- **Updates** are not looked for: Settings → Updates → **Release page**
+- **Updates** are not looked for: Settings → General → **Release page**
   opens the latest release. Download the AppImage, the `.tar.gz` or the
   Arch package again, the one you run now, and replace it (#1270): an
   AppImage left in Downloads beside the old one is not what the launcher
@@ -333,7 +333,7 @@ for the keyboard.
   installer puts nothing on `PATH`, so call it by path or add that folder
   yourself; the flags are under
   [shortcuts](shortcuts.md#cli-launch-flags-desktop).
-- **Updates** are not looked for: Settings → Updates → **Release page**
+- **Updates** are not looked for: Settings → General → **Release page**
   opens the latest release, whose setup installs over this one (#1270).
 - **Dropping files and folders on the window** goes through an OLE drop
   target the window registers (#224, #531), and the drop opens or imports
@@ -377,7 +377,7 @@ says what else it lacks.
   macOS refuses it: open System Settings → Privacy & Security and choose
   **Open Anyway** (a right click → Open no longer gets past it since
   macOS 15).
-- **Updates** are not looked for: Settings → Updates → **Release page**
+- **Updates** are not looked for: Settings → General → **Release page**
   opens the latest release, whose disk image you drag onto Applications
   again to replace Niman (#1270).
 - **A library is any folder**: the app is not sandboxed, so it reads and

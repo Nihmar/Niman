@@ -99,6 +99,10 @@ abstract base class Strings {
   String settingsGroupLibrary(String name);
   String get settingsGroupLibraryHint;
   String get settingsGroupMaintenance;
+  String get settingsAreaGeneral;
+
+  /// Under General in the list: what is in it, `tray` where there is one.
+  String settingsGeneralHint({required bool tray});
 
   // Settings home rows.
   String get settingsAreaFolders;

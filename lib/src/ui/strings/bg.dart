@@ -227,6 +227,12 @@ final class BulgarianStrings extends Strings {
   String get settingsGroupLibraryHint => 'важи само за тази библиотека';
   @override
   String get settingsGroupMaintenance => 'Поддръжка';
+  @override
+  String get settingsAreaGeneral => 'Общи';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Език, област за известия, актуализации'
+      : 'Език, актуализации';
 
   // Settings home rows.
   @override

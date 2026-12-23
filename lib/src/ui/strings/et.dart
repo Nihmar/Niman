@@ -217,6 +217,12 @@ final class EstonianStrings extends Strings {
   String get settingsGroupLibraryHint => 'kehtib ainult selle kogu puhul';
   @override
   String get settingsGroupMaintenance => 'Hooldamine';
+  @override
+  String get settingsAreaGeneral => 'Üldine';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Keel, teavitusala, uuendused'
+      : 'Keel, uuendused';
 
   // Settings home rows.
   @override

@@ -19,13 +19,13 @@ LibraryFeature? featureOfArea(SettingsAreaId area) => switch (area) {
   SettingsAreaId.catalogs => LibraryFeature.catalogs,
   SettingsAreaId.transcription => LibraryFeature.transcription,
   SettingsAreaId.textRecognition => LibraryFeature.ocr,
+  SettingsAreaId.general ||
   SettingsAreaId.appearance ||
   SettingsAreaId.themes ||
   SettingsAreaId.editor ||
   SettingsAreaId.shortcuts ||
   SettingsAreaId.commands ||
   SettingsAreaId.export ||
-  SettingsAreaId.updates ||
   SettingsAreaId.diagnostics ||
   // Core: a look-up is offered wherever there is text to select.
   SettingsAreaId.dictionaries ||

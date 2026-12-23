@@ -208,6 +208,12 @@ final class HindiStrings extends Strings {
   String get settingsGroupLibraryHint => 'केवल इस लाइब्रेरी के लिए';
   @override
   String get settingsGroupMaintenance => 'रखरखाव';
+  @override
+  String get settingsAreaGeneral => 'सामान्य';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'भाषा, सूचना क्षेत्र, अपडेट'
+      : 'भाषा, अपडेट';
 
   // Settings home rows.
   @override

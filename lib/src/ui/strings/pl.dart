@@ -227,6 +227,12 @@ final class PolishStrings extends Strings {
   String get settingsGroupLibraryHint => 'dotyczy tylko tej biblioteki';
   @override
   String get settingsGroupMaintenance => 'Konserwacja';
+  @override
+  String get settingsAreaGeneral => 'Ogólne';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Język, obszar powiadomień, aktualizacje'
+      : 'Język, aktualizacje';
 
   // Settings home rows.
   @override

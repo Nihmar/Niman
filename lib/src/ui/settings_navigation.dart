@@ -9,7 +9,7 @@ import 'package:niman/src/ui/settings_areas.dart';
 /// [token] moves on every selection, so selecting the area already shown
 /// with a new highlight still rebuilds it and flashes the row.
 final class SettingsNavigation extends ChangeNotifier {
-  SettingsAreaId _selected = SettingsAreaId.appearance;
+  SettingsAreaId _selected = SettingsAreaId.general;
   Key? _highlight;
   int _token = 0;
 

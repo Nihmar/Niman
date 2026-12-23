@@ -224,6 +224,12 @@ final class DutchStrings extends Strings {
   String get settingsGroupLibraryHint => 'geldt alleen voor deze bibliotheek';
   @override
   String get settingsGroupMaintenance => 'Onderhoud';
+  @override
+  String get settingsAreaGeneral => 'Algemeen';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Taal, systeemvak, updates'
+      : 'Taal, updates';
 
   // Settings home rows.
   @override

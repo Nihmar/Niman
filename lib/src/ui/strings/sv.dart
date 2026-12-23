@@ -221,6 +221,12 @@ final class SwedishStrings extends Strings {
   String get settingsGroupLibraryHint => 'gäller bara för det här biblioteket';
   @override
   String get settingsGroupMaintenance => 'Underhåll';
+  @override
+  String get settingsAreaGeneral => 'Allmänt';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Språk, meddelandefält, uppdateringar'
+      : 'Språk, uppdateringar';
 
   // Settings home rows.
   @override

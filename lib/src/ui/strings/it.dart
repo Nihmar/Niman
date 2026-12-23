@@ -227,6 +227,12 @@ final class ItalianStrings extends Strings {
   String get settingsGroupLibraryHint => 'vale solo per questa libreria';
   @override
   String get settingsGroupMaintenance => 'Manutenzione';
+  @override
+  String get settingsAreaGeneral => 'Generale';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Lingua, area di notifica, aggiornamenti'
+      : 'Lingua, aggiornamenti';
 
   // Settings home rows.
   @override

@@ -222,6 +222,12 @@ final class LatvianStrings extends Strings {
   String get settingsGroupLibraryHint => 'piemērojams tikai šai bibliotēkai';
   @override
   String get settingsGroupMaintenance => 'Apkope';
+  @override
+  String get settingsAreaGeneral => 'Vispārīgi';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Valoda, paziņojumu josla, atjauninājumi'
+      : 'Valoda, atjauninājumi';
 
   // Settings home rows.
   @override

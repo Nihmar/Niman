@@ -226,6 +226,12 @@ final class SpanishStrings extends Strings {
   String get settingsGroupLibraryHint => 'aplica solo a esta biblioteca';
   @override
   String get settingsGroupMaintenance => 'Mantenimiento';
+  @override
+  String get settingsAreaGeneral => 'General';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Idioma, área de notificación, actualizaciones'
+      : 'Idioma, actualizaciones';
 
   // Settings home rows.
   @override

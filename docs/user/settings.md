@@ -11,8 +11,8 @@ library.
 ## The Settings screen
 
 Settings is split into areas, grouped by what they change: **App**
-(appearance, themes, editor, keyboard shortcuts, commands, text
-recognition, dictionaries, export, updates, diagnostics),
+(general, look, themes, editor, keyboard shortcuts, commands, text
+recognition, dictionaries, export, diagnostics),
 the open **Library** (features, folders, journal, study, catalogs, navigation, search, trash and history, sync,
 transcription, reminders), and **Maintenance** (re-index, rebuild the index, import a Notion
 export or a folder, import or export the calendar's events as `.ics` (see [journal](journal.md#import-and-export-ics)), convert a book or a saved web page picked there (**Convert a book…**, **Convert a web page…**), switch
@@ -300,11 +300,20 @@ takes the app down. Writes are atomic (temp file + rename).
 
 ## App settings (on device)
 
+The app's own settings are the same for every library of the device.
+
+### General
+
+**Settings → General** holds the app's language, *Close to the tray* on Linux
+and Windows (default on: the window's × hides Niman and leaves it running), and
+the [updates](#updates), under a line that says the version installed.
+
+### Elsewhere
+
 Brightness (day / night / system) and the theme the app wears are on
-**Themes** (below); UI language, last opened library, debug log toggle
-(default on), the keyboard shortcuts and the formatting keys, the
-commands pinned in the palette, and — on Linux and Windows — *Close to the
-tray* (default on: the window's × hides Niman and leaves it running).
+**Themes** (below); the debug log toggle (default on), the last opened
+library, the keyboard shortcuts and the formatting keys and the commands
+pinned in the palette are the app's too.
 
 ### Export
 
@@ -390,14 +399,15 @@ original's server. See [sync.md](sync.md).
 ### Updates
 
 On a computer — Linux, Windows, macOS — Niman does not look for new
-versions and does not offer them (#1270). The Updates screen holds one row,
+versions and does not offer them (#1270). The **Updates** section of
+**Settings → General** holds one row,
 **Release page**, which opens the latest release on GitHub in the browser:
 download the new version there and install it as you installed this one.
 A desktop install takes too many shapes (an AppImage run from anywhere, a
 tarball, a package, a setup, a disk image) for the app to replace the one
 that runs.
 
-On iOS the screen holds one row too, and it only says that the App Store
+On iOS it holds one line, and it only says that the App Store
 keeps Niman up to date: there is nothing to check or download.
 
 On Android, `Automatic updates` (default off) checks GitHub Releases
@@ -415,7 +425,7 @@ downloaded APK is cleared at the next launch.
 says whether a newer release is out, and when one is, the **Download** row
 under it turns on. Nothing is fetched until you press it. It works even
 with automatic updates off, and an update the automatic check already
-found is ready to download when you open the screen.
+found is ready to download when you open the page.
 
 While an update downloads, the banner (and the **Download** row) show how
 far it got; **Cancel** there stops it and leaves nothing behind, and a
@@ -423,7 +433,7 @@ second Download is not started over one already running. **Later** puts the
 banner away for this run.
 
 A test (beta) build has no updates of its own, on any platform: the
-screen says so, and the next one is installed by hand.
+section says so, and the next one is installed by hand.
 
 The **Diagnostics and info** section holds two read-only facts about the
 installation: the app's own **Version**, and **Changelog**, which opens

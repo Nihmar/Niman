@@ -221,6 +221,12 @@ final class NorwegianStrings extends Strings {
   String get settingsGroupLibraryHint => 'gjelder bare for dette biblioteket';
   @override
   String get settingsGroupMaintenance => 'Vedlikehold';
+  @override
+  String get settingsAreaGeneral => 'Generelt';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Språk, varslingsområde, oppdateringer'
+      : 'Språk, oppdateringer';
 
   // Settings home rows.
   @override

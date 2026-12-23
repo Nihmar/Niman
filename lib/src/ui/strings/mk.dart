@@ -225,6 +225,12 @@ final class MacedonianStrings extends Strings {
   String get settingsGroupLibraryHint => 'важи само за оваа библиотека';
   @override
   String get settingsGroupMaintenance => 'Одржување';
+  @override
+  String get settingsAreaGeneral => 'Општо';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Јазик, лента со известувања, ажурирања'
+      : 'Јазик, ажурирања';
 
   // Settings home rows.
   @override

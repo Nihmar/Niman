@@ -224,6 +224,12 @@ final class BelarusianStrings extends Strings {
       'дзейнічае толькі для гэтай бібліятэкі';
   @override
   String get settingsGroupMaintenance => 'Тэхнаабслугоўванне';
+  @override
+  String get settingsAreaGeneral => 'Агульныя';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Мова, вобласць апавяшчэнняў, абнаўленні'
+      : 'Мова, абнаўленні';
 
   // Settings home rows.
   @override

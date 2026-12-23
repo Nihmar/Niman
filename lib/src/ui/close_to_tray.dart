@@ -26,6 +26,9 @@ import 'package:flutter/foundation.dart';
 final class CloseToTray {
   const new _();
 
+  /// Whether it is a setting here: where there is a tray to hide into.
+  static final bool offered = Platform.isLinux || Platform.isWindows;
+
   /// Whether the × hides the window instead of quitting; false on a
   /// platform with no tray to hide into, and whatever the device's
   /// settings say on the desktops.

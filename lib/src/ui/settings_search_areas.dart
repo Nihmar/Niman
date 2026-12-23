@@ -8,6 +8,7 @@ import 'package:niman/src/ui/strings.dart';
 /// A switch, so that a new area does not compile until someone has thought of
 /// how it is looked for.
 String areaSearchWords(SettingsAreaId area) => switch (area) {
+  SettingsAreaId.general => AppStrings.settingsSectionUpdates,
   SettingsAreaId.themes => AppStrings.settingsWordsThemes,
   SettingsAreaId.shortcuts => AppStrings.settingsWordsShortcuts,
   SettingsAreaId.commands => 'palette',
@@ -37,6 +38,5 @@ String areaSearchWords(SettingsAreaId area) => switch (area) {
   SettingsAreaId.appearance ||
   SettingsAreaId.editor ||
   SettingsAreaId.export ||
-  SettingsAreaId.updates ||
   SettingsAreaId.journal => '',
 };

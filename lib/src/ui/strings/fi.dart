@@ -220,6 +220,12 @@ final class FinnishStrings extends Strings {
   String get settingsGroupLibraryHint => 'pätee vain tähän kirjastoon';
   @override
   String get settingsGroupMaintenance => 'Ylläpito';
+  @override
+  String get settingsAreaGeneral => 'Yleiset';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Kieli, ilmoitusalue, päivitykset'
+      : 'Kieli, päivitykset';
 
   // Settings home rows.
   @override

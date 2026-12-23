@@ -197,6 +197,12 @@ final class JapaneseStrings extends Strings {
   String get settingsGroupLibraryHint => 'このライブラリにのみ適用';
   @override
   String get settingsGroupMaintenance => 'メンテナンス';
+  @override
+  String get settingsAreaGeneral => '一般';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? '言語、通知領域、アップデート'
+      : '言語、アップデート';
 
   // Settings home rows.
   @override

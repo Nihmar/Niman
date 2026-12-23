@@ -225,6 +225,12 @@ final class CroatianStrings extends Strings {
   String get settingsGroupLibraryHint => 'važi samo za ovu biblioteku';
   @override
   String get settingsGroupMaintenance => 'Održavanje';
+  @override
+  String get settingsAreaGeneral => 'Općenito';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Jezik, traka obavijesti, ažuriranja'
+      : 'Jezik, ažuriranja';
 
   // Settings home rows.
   @override

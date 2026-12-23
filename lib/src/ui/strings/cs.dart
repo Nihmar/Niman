@@ -224,6 +224,12 @@ final class CzechStrings extends Strings {
   String get settingsGroupLibraryHint => 'platí jen pro tuto knihovnu';
   @override
   String get settingsGroupMaintenance => 'Údržba';
+  @override
+  String get settingsAreaGeneral => 'Obecné';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Jazyk, oznamovací oblast, aktualizace'
+      : 'Jazyk, aktualizace';
 
   // Settings home rows.
   @override

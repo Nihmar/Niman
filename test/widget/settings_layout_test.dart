@@ -14,6 +14,7 @@ import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/dictionary/dictionary_providers.dart';
 import 'package:niman/src/library/new_item_folder.dart';
+import 'package:niman/src/ui/close_to_tray.dart';
 import 'package:niman/src/ui/keyboard_presence.dart';
 import 'package:niman/src/ui/keyboard_shortcuts.dart';
 import 'package:niman/src/ui/settings.dart';
@@ -82,15 +83,14 @@ void main() {
   testWidgets('the areas wear outline icons', (tester) async {
     await pump(tester);
     // A filled icon says a state is on.
-    expect(find.byIcon(Icons.system_update), findsNothing);
     expect(find.byIcon(Icons.health_and_safety), findsNothing);
-    expect(find.byIcon(Icons.system_update_outlined), findsOne);
     expect(find.byIcon(Icons.health_and_safety_outlined), findsOne);
   });
 
   testWidgets('the home groups the settings under its areas', (tester) async {
     await pump(tester);
     for (final heading in [
+      AppStrings.settingsAreaGeneral,
       AppStrings.settingsSectionAppearance,
       AppStrings.settingsSectionEditor,
       AppStrings.settingsAreaFolders,
@@ -103,6 +103,26 @@ void main() {
     }
     // The About section is gone: its rows sit under Diagnostics.
     expect(find.text('About'), findsNothing);
+  });
+
+  testWidgets('General holds the language, the tray and the updates', (
+    tester,
+  ) async {
+    await pump(tester);
+    // What the app is for every library, out of the look of this one.
+    await openArea(tester, const Key('settings-area-appearance'));
+    expect(find.byKey(SettingsKeys.language), findsNothing);
+    expect(find.byKey(SettingsKeys.closeToTray), findsNothing);
+    await tester.tap(find.backButton());
+    await tester.pumpAndSettle();
+    await openArea(tester, const Key('settings-area-general'));
+    expect(find.byKey(SettingsKeys.language), findsOne);
+    expect(
+      find.byKey(SettingsKeys.closeToTray),
+      CloseToTray.offered ? findsOne : findsNothing,
+    );
+    expect(find.text(AppStrings.settingsSectionUpdates), findsOne);
+    expect(find.text('${AppStrings.versionTitle} 1.2.3'), findsOne);
   });
 
   testWidgets('no setting is a SegmentedButton any more', (tester) async {

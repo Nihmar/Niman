@@ -227,6 +227,12 @@ final class FrenchStrings extends Strings {
       "s'applique uniquement à cette bibliothèque";
   @override
   String get settingsGroupMaintenance => 'Maintenance';
+  @override
+  String get settingsAreaGeneral => 'Général';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Langue, zone de notification, mises à jour'
+      : 'Langue, mises à jour';
 
   // Settings home rows.
   @override

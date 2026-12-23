@@ -226,6 +226,12 @@ final class LithuanianStrings extends Strings {
   String get settingsGroupLibraryHint => 'taiko tik šiai bibliotekai';
   @override
   String get settingsGroupMaintenance => 'Priežiūra';
+  @override
+  String get settingsAreaGeneral => 'Bendrieji';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Kalba, pranešimų sritis, atnaujinimai'
+      : 'Kalba, atnaujinimai';
 
   // Settings home rows.
   @override

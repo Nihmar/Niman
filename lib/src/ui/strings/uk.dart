@@ -227,6 +227,12 @@ final class UkrainianStrings extends Strings {
       'застосовується лише до цієї бібліотеки';
   @override
   String get settingsGroupMaintenance => 'Обслуговування';
+  @override
+  String get settingsAreaGeneral => 'Загальні';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Мова, область сповіщень, оновлення'
+      : 'Мова, оновлення';
 
   // Settings home rows.
   @override

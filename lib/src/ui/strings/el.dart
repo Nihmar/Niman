@@ -231,6 +231,12 @@ final class GreekStrings extends Strings {
   String get settingsGroupLibraryHint => 'ισχύει μόνο για αυτή τη βιβλιοθήκη';
   @override
   String get settingsGroupMaintenance => 'Συντήρηση';
+  @override
+  String get settingsAreaGeneral => 'Γενικά';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Γλώσσα, περιοχή ειδοποιήσεων, ενημερώσεις'
+      : 'Γλώσσα, ενημερώσεις';
 
   // Settings home rows.
   @override
