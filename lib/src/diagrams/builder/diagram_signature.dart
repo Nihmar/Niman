@@ -1,21 +1,41 @@
-/// What a parsed diagram says, as one string (#1415): the fields the
-/// builder models, so two diagrams can be compared by what they draw.
+/// What a parsed diagram says, as one string (#1415): everything the engine
+/// reads, drawn or not, so two diagrams can be compared by what they draw,
+/// here and in another Mermaid (#1584).
 library;
 
 import 'dart:convert';
 
+import 'package:niman/src/diagrams/builder/draft_lines.dart';
 import 'package:niman/src/diagrams/flow_model.dart';
+import 'package:niman/src/diagrams/flow_node_style.dart';
+import 'package:niman/src/diagrams/mermaid_error.dart';
 import 'package:niman/src/diagrams/mermaid_parser.dart';
 import 'package:niman/src/diagrams/sequence_model.dart';
+
+/// The signature of [body], a fence's content: its diagram's
+/// ([diagramSignature]) and the comments, directives and front matter in
+/// it, in order. Null when it is no flowchart, sequence or pie.
+///
+/// Throws a [MermaidParseException] when the engine cannot read it.
+String? bodySignature(String body) {
+  final diagram = diagramSignature(parseMermaid(body));
+  if (diagram == null) return null;
+  return jsonEncode([
+    diagram,
+    for (final line in readBodyLines(body))
+      if (line.kept) line.text,
+  ]);
+}
 
 /// The signature of a flowchart, sequence or pie that [diagram] is, and null
 /// for any other kind.
 ///
-/// It lists what the builder writes and reads — direction, steps (id,
-/// label, shape), arrows (ends, label, line); participants and their
-/// order, messages, notes and blocks; title, `showData`, slices — and
-/// whether a node or a box carries a style or a subgraph, which it does
-/// not model.
+/// It lists what the builder writes and reads: a flowchart's direction,
+/// nodes (id, label, shape, look, classes), edges, subgraphs, classes and
+/// the statements stepped over; a sequence's participants and their boxes,
+/// and all that happens, in order; a pie's title, `showData` and slices.
+/// What is not drawn is in it too, such as a `stroke-dasharray` or a
+/// `click`: another Mermaid may draw it.
 String? diagramSignature(MermaidDiagram diagram) => switch (diagram) {
   MermaidFlowchart(:final chart) => jsonEncode(_flowchart(chart)),
   MermaidSequence(:final sequence) => jsonEncode(_sequence(sequence)),
@@ -30,35 +50,91 @@ String? diagramSignature(MermaidDiagram diagram) => switch (diagram) {
   _ => null,
 };
 
-Map<String, Object?> _flowchart(Flowchart chart) => {
-  'kind': 'flowchart',
-  'direction': chart.direction.name,
-  'nodes': [
-    for (final node in chart.nodes)
-      [node.id, node.label, node.shape.name, node.style != null],
-  ],
-  'edges': [
-    for (final edge in chart.edges)
-      [
-        edge.from,
-        edge.to,
-        edge.label,
-        edge.style.name,
-        edge.start.name,
-        edge.end.name,
-        edge.startLabel,
-        edge.endLabel,
-      ],
-  ],
-  'subgraphs': chart.subgraphs.length,
-};
+Map<String, Object?> _flowchart(Flowchart chart) {
+  // A subgraph's own id is never drawn: it stands here for its place, so
+  // that one no arrow could name may be given a better one.
+  final place = {
+    for (final (i, subgraph) in chart.subgraphs.indexed) subgraph.id: '#$i',
+  };
+  final nodes = {for (final node in chart.nodes) node.id};
+  final order = {for (final (i, node) in chart.nodes.indexed) node.id: i};
+  String end(String id) => nodes.contains(id) ? id : place[id] ?? id;
+  final looks = chart.looks;
+  List<String> classes(String id) => [
+    ...{...?looks?.classesOf(id)},
+  ];
+  return {
+    'kind': 'flowchart',
+    'direction': chart.direction.name,
+    'nodes': [
+      for (final node in chart.nodes)
+        [
+          node.id,
+          node.label,
+          node.shape.name,
+          _look(node.style),
+          classes(node.id),
+        ],
+    ],
+    'edges': [
+      for (final edge in chart.edges)
+        [
+          end(edge.from),
+          end(edge.to),
+          edge.label,
+          edge.style.name,
+          edge.start.name,
+          edge.end.name,
+          edge.startLabel,
+          edge.endLabel,
+        ],
+    ],
+    'subgraphs': [
+      for (final subgraph in chart.subgraphs)
+        [
+          subgraph.title,
+          // The layout takes them as a set.
+          [...subgraph.nodeIds]
+            ..sort((a, b) => (order[a] ?? 0).compareTo(order[b] ?? 0)),
+          subgraph.direction?.name,
+          place[subgraph.parent],
+          _look(subgraph.style),
+          classes(subgraph.id),
+        ],
+    ],
+    'classes': [
+      for (final name in [...?looks?.classes.keys]..sort())
+        [name, _look(looks!.classes[name])],
+    ],
+    'named': [
+      for (final id in [...?looks?.named]..sort())
+        if (!nodes.contains(id) && !place.containsKey(id)) id,
+    ],
+    'skipped': [for (final line in chart.skipped) _spaced(line)],
+  };
+}
+
+Object? _look(FlowNodeStyle? style) => style == null
+    ? null
+    : [
+        style.fill?.toARGB32(),
+        style.stroke?.toARGB32(),
+        style.strokeWidth,
+        style.color?.toARGB32(),
+        for (final name in [...style.undrawn.keys]..sort())
+          '$name:${_spaced(style.undrawn[name]!)}',
+      ];
 
 Map<String, Object?> _sequence(SequenceDiagram diagram) => {
   'kind': 'sequence',
   'participants': [
-    for (final p in diagram.participants) [p.id, p.label],
+    for (final p in diagram.participants) [p.id, p.label, p.isActor, p.box],
+  ],
+  'boxes': [
+    for (final box in diagram.boxes) [box.title, _colour(box.colorText)],
   ],
   'items': _items(diagram.items),
+  'skipped': [for (final line in diagram.skipped) _spaced(line)],
 };
 
 List<Object?> _items(List<SequenceItem> items) => [
@@ -72,6 +148,8 @@ List<Object?> _items(List<SequenceItem> items) => [
         item.dashed,
         item.twoWay,
         item.arrow.name,
+        item.activates,
+        item.deactivates,
       ],
       SequenceNote() => [
         'note',
@@ -79,6 +157,9 @@ List<Object?> _items(List<SequenceItem> items) => [
         item.participants,
         item.text,
       ],
+      SequenceActivation() => ['activation', item.participant, item.active],
+      SequenceNumbering() => ['number', item.start, item.step, item.visible],
+      SequenceShade() => ['shade', _colour(item.colorText), _items(item.items)],
       SequenceBlock() => [
         'block',
         item.kind.name,
@@ -89,3 +170,8 @@ List<Object?> _items(List<SequenceItem> items) => [
       ],
     },
 ];
+
+String? _colour(String? text) => text == null ? null : _spaced(text);
+
+/// [text] with every run of spaces made one.
+String _spaced(String text) => text.trim().replaceAll(RegExp(r'\s+'), ' ');

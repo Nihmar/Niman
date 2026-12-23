@@ -31,7 +31,7 @@ import 'package:niman/src/diagrams/mermaid_parser.dart';
 DraftRead readDraft(String body) {
   final DiagramDraft draft;
   try {
-    final lines = readBodyLines(body);
+    final lines = withoutKeptLines(readBodyLines(body));
     if (lines.isEmpty) {
       return const DraftUnsupported(1, DraftIssue.wrongKind);
     }

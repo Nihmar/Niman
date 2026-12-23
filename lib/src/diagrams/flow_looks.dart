@@ -23,6 +23,16 @@ final class FlowLooks {
   /// The classes each id was given, in the order given.
   final Map<String, List<String>> _classesOf = {};
 
+  /// The look of each class a `classDef` gave one, by its name.
+  Map<String, FlowNodeStyle> get classes => Map.unmodifiable(_classes);
+
+  /// The classes [id] was given, in the order given, with a look or not.
+  List<String> classesOf(String id) => List.unmodifiable(_classesOf[id] ?? []);
+
+  /// The ids a statement styled or gave a class, whether or not the chart
+  /// has them.
+  Set<String> get named => {..._styles.keys, ..._classesOf.keys};
+
   /// Reads `style <id> <properties>`; [rest] is what follows `style`.
   void style(String rest, int number) {
     final (id, properties) = _split(rest, 'style', number);

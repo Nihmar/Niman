@@ -12,6 +12,7 @@
 /// direction.
 library;
 
+import 'package:niman/src/diagrams/flow_looks.dart';
 import 'package:niman/src/diagrams/flow_node_style.dart';
 
 /// The direction a flowchart is laid out in.
@@ -301,6 +302,8 @@ final class Flowchart {
     required this.nodes,
     required this.edges,
     required this.subgraphs,
+    this.looks,
+    this.skipped = const [],
   });
 
   /// The direction ranks run in.
@@ -315,4 +318,12 @@ final class Flowchart {
   /// Every subgraph, in the order each is closed: one inside another comes
   /// before it.
   final List<FlowSubgraph> subgraphs;
+
+  /// Every look its statements gave, already resolved in [nodes] and
+  /// [subgraphs]; null for a chart that was not read from a flowchart.
+  final FlowLooks? looks;
+
+  /// The statements the parser stepped over, as they were written: a
+  /// `click`, a `linkStyle`, a `direction` outside every subgraph.
+  final List<String> skipped;
 }

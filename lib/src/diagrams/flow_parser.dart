@@ -60,6 +60,9 @@ final class _FlowParser {
   /// The looks `style`, `classDef`, `class` and `:::` give.
   final FlowLooks _looks = FlowLooks();
 
+  /// The statements that draw nothing.
+  final List<String> _skipped = [];
+
   /// Runs the parse and returns the chart.
   Flowchart parse() {
     final lines = source.split('\n');
@@ -142,6 +145,8 @@ final class _FlowParser {
             style: _looks.subgraph(subgraph.id),
           ),
       ]),
+      looks: _looks,
+      skipped: List.unmodifiable(_skipped),
     );
   }
 
@@ -164,7 +169,11 @@ final class _FlowParser {
       if (dir == null) {
         throw MermaidParseException(number, 'unknown direction');
       }
-      if (_stack.isNotEmpty) _stack.last.direction = dir;
+      if (_stack.isEmpty) {
+        _skipped.add(line);
+      } else {
+        _stack.last.direction = dir;
+      }
       return;
     }
     if (_isDirective(line)) {
@@ -177,6 +186,8 @@ final class _FlowParser {
           _looks.classDef(rest, number);
         case 'class':
           _looks.assign(rest, number);
+        case _:
+          _skipped.add(line);
       }
       return;
     }
