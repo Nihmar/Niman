@@ -1,9 +1,12 @@
-// #712: where a pointer aims, a settings choice is a drop-down under its
-// field and a scale is a slider in its row; a phone keeps the dialogs.
+// The shape of a settings row: a switch beside its text, a value at the end
+// of the title's line or under the text. And #712: where a pointer aims, a
+// choice is a drop-down under its value and a scale is a slider in its row; a
+// phone keeps the dialogs.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/settings_slider_row.dart';
+import 'package:niman/src/ui/strings.dart';
 
 void main() {
   Widget app(Widget child, {required bool dense}) => MaterialApp(
@@ -72,20 +75,21 @@ void main() {
     }
   });
 
-  testWidgets('a pointer picks from a drop-down under the field', (
+  testWidgets('a pointer picks from a drop-down under the value', (
     tester,
   ) async {
     final picked = <String>[];
     await tester.pumpWidget(app(choiceRow(picked), dense: true));
-    final field = find.byType(OutlinedButton);
-    await tester.tap(field);
+    final value = find.text('7 days');
+    final valueBottom = tester.getBottomLeft(value).dy;
+    await tester.tap(value);
     await tester.pumpAndSettle();
     expect(find.byType(SimpleDialog), findsNothing);
     final option = find.byKey(const Key('settings-choice-30'));
     expect(
       tester.getTopLeft(option).dy,
-      greaterThanOrEqualTo(tester.getBottomLeft(field).dy - 1),
-      reason: 'under the field',
+      greaterThanOrEqualTo(valueBottom - 1),
+      reason: 'under the value',
     );
     await tester.tap(option);
     await tester.pumpAndSettle();
@@ -94,7 +98,7 @@ void main() {
 
   testWidgets('a phone keeps the dialog', (tester) async {
     await tester.pumpWidget(app(choiceRow([]), dense: false));
-    await tester.tap(find.byType(OutlinedButton));
+    await tester.tap(find.text('7 days'));
     await tester.pumpAndSettle();
     expect(find.byType(SimpleDialog), findsOne);
   });
@@ -127,5 +131,289 @@ void main() {
     await tester.pump();
     expect(kept, hasLength(1));
     expect(kept.single, greaterThan(1));
+  });
+
+  group('the shape of a row', () {
+    /// Pumps [row] in a window [width] wide, with the text [scale] times as
+    /// large.
+    Future<void> pump(
+      WidgetTester tester,
+      Widget row, {
+      double width = 360,
+      double scale = 1,
+    }) async {
+      tester.view.physicalSize = Size(width, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) => MediaQuery(
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: TextScaler.linear(scale)),
+              child: Scaffold(body: ListView(children: [row])),
+            ),
+          ),
+        ),
+      );
+    }
+
+    const about = 'A line about what the setting does, in a few words';
+
+    testWidgets('a switch stands beside its text, and near it in a wide '
+        'window', (tester) async {
+      for (final width in [320.0, 360.0, 1400.0]) {
+        await pump(
+          tester,
+          SettingsSwitchRow(
+            title: 'Line numbers',
+            description: about,
+            value: true,
+            onChanged: (_) {},
+          ),
+          width: width,
+        );
+        final toggle = tester.getRect(find.byType(Switch));
+        final description = tester.getRect(find.text(about));
+        expect(toggle.left, greaterThan(description.right), reason: '$width');
+        expect(toggle.center.dy, lessThan(description.bottom));
+        // The column's own padding, and the cap (#172).
+        expect(toggle.right, lessThanOrEqualTo(settingsRowMaxWidth + 16));
+      }
+    });
+
+    testWidgets('a short value ends the title’s line, before the chevron', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        SettingsValueRow(
+          title: 'Text size',
+          subtitle: about,
+          value: '100%',
+          onTap: () {},
+        ),
+      );
+      final title = tester.getRect(find.text('Text size'));
+      final value = tester.getRect(find.text('100%'));
+      final chevron = tester.getRect(find.byIcon(Icons.chevron_right));
+      expect(value.center.dy, moreOrLessEquals(title.center.dy, epsilon: 1));
+      expect(value.left, greaterThan(title.right));
+      expect(chevron.left, greaterThanOrEqualTo(value.right));
+      expect(chevron.right, 360 - 16);
+      expect(
+        tester.getRect(find.text(about)).top,
+        greaterThanOrEqualTo(title.bottom),
+      );
+    });
+
+    testWidgets('a value that does not fit goes under the text, and never '
+        'takes the title’s room', (tester) async {
+      const title = 'New notes and folders go to';
+      const value = 'The folder of the note that is open';
+      Future<Rect> titleWith(String? value, {double scale = 1}) async {
+        await pump(
+          tester,
+          SettingsValueRow(
+            title: title,
+            subtitle: about,
+            value: value,
+            onTap: () {},
+          ),
+          width: 320,
+          scale: scale,
+        );
+        expect(tester.takeException(), isNull);
+        return tester.getRect(find.text(title));
+      }
+
+      for (final (text, scale) in [
+        (value, 1.0),
+        (value, 1.6),
+        (value, 2.0),
+        // Short, and too much all the same beside a large title.
+        ('Monospace', 1.6),
+        ('Monospace', 2.0),
+      ]) {
+        final alone = await titleWith(null, scale: scale);
+        expect(await titleWith(text, scale: scale), alone, reason: '$scale');
+        final under = tester.getRect(find.text(text));
+        expect(
+          under.top,
+          greaterThanOrEqualTo(tester.getRect(find.text(about)).bottom),
+        );
+        expect(under.left, alone.left);
+        // The chevron keeps the end of the title's line.
+        expect(
+          tester.getCenter(find.byIcon(Icons.chevron_right)).dy,
+          moreOrLessEquals(alone.center.dy, epsilon: 1),
+        );
+      }
+    });
+
+    testWidgets('right to left, the row is mirrored', (tester) async {
+      await pump(
+        tester,
+        Directionality(
+          textDirection: TextDirection.rtl,
+          child: SettingsValueRow(
+            title: 'Text size',
+            value: '100%',
+            onTap: () {},
+          ),
+        ),
+      );
+      final title = tester.getRect(find.text('Text size'));
+      expect(title.right, 360 - 16);
+      expect(tester.getRect(find.text('100%')).right, lessThan(title.left));
+    });
+
+    testWidgets('a row is one thing to a screen reader: its name, what it '
+        'does, its value or its state', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await pump(
+        tester,
+        SettingsValueRow(
+          title: 'Text size',
+          subtitle: about,
+          value: '100%',
+          onTap: () {},
+        ),
+      );
+      expect(
+        tester.getSemantics(find.text('Text size')),
+        isSemantics(
+          label: 'Text size\n$about',
+          value: '100%',
+          hasTapAction: true,
+        ),
+      );
+      await pump(
+        tester,
+        SettingsSwitchRow(
+          title: 'Line numbers',
+          description: about,
+          value: true,
+          onChanged: (_) {},
+        ),
+      );
+      expect(
+        tester.getSemantics(find.text('Line numbers')),
+        isSemantics(
+          label: 'Line numbers\n$about',
+          hasToggledState: true,
+          isToggled: true,
+          hasTapAction: true,
+        ),
+      );
+      semantics.dispose();
+    });
+
+    testWidgets('a tap anywhere on the row acts, on a target a thumb hits', (
+      tester,
+    ) async {
+      var taps = 0;
+      for (final row in [
+        SettingsValueRow(title: 'Size', value: '1', onTap: () => taps++),
+        SettingsSwitchRow(title: 'Size', value: true, onChanged: (_) => taps++),
+        SettingsActionRow(title: 'Size', onTap: () => taps++),
+      ]) {
+        await pump(tester, row, width: 1400);
+        final rect = tester.getRect(find.byType(InkWell).first);
+        expect(rect.height, greaterThanOrEqualTo(48));
+        taps = 0;
+        await tester.tapAt(rect.topLeft + const Offset(4, 4));
+        await tester.tapAt(rect.bottomRight - const Offset(4, 4));
+        expect(taps, 2, reason: '${row.runtimeType}');
+      }
+    });
+
+    testWidgets('busy or off, a row keeps its height and its places', (
+      tester,
+    ) async {
+      Future<(Size, Offset)> action({bool busy = false}) async {
+        await pump(
+          tester,
+          SettingsActionRow(
+            title: 'Check now',
+            description: about,
+            busy: busy,
+            onTap: () {},
+          ),
+        );
+        return (
+          tester.getSize(find.byType(SettingsActionRow)),
+          tester.getTopLeft(find.text('Check now')),
+        );
+      }
+
+      expect(await action(busy: true), await action());
+
+      Future<(Size, Rect)> toggle({String? note}) async {
+        await pump(
+          tester,
+          SettingsSwitchRow(
+            title: 'Wi-Fi only',
+            description: 'What it does',
+            disabledNote: note,
+            value: false,
+            onChanged: (_) {},
+          ),
+        );
+        return (
+          tester.getSize(find.byType(SettingsSwitchRow)),
+          tester.getRect(find.byType(Switch)),
+        );
+      }
+
+      expect(await toggle(note: 'Why it is off'), await toggle());
+    });
+  });
+
+  group('a section’s heading', () {
+    testWidgets('says where its rows are kept, on its own line where it does '
+        'not fit', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      Future<(Rect, Rect)> headed(double width, double scale) async {
+        tester.view.physicalSize = Size(width, 900);
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Builder(
+              builder: (context) => MediaQuery(
+                data: MediaQuery.of(context)
+                    .copyWith(textScaler: TextScaler.linear(scale)),
+                child: Scaffold(
+                  body: ListView(
+                    children: const [
+                      SettingsSection(
+                        'Editor look',
+                        scope: SettingsScope.device,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        expect(tester.takeException(), isNull);
+        expect(find.byIcon(Icons.devices_outlined), findsOne);
+        return (
+          tester.getRect(find.text('Editor look')),
+          tester.getRect(
+            find.textContaining(
+              AppStrings.settingsScopeDevice,
+              findRichText: true,
+            ),
+          ),
+        );
+      }
+
+      final (title, caption) = await headed(960, 1);
+      expect(caption.left, greaterThan(title.right));
+      final (large, under) = await headed(320, 2);
+      expect(under.top, greaterThanOrEqualTo(large.bottom));
+    });
   });
 }
