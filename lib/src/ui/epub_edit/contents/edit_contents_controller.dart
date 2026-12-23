@@ -54,8 +54,15 @@ final class EditContentsController extends ChangeNotifier {
   /// Whether something was changed.
   bool get isChanged => _draft?.isChanged ?? false;
 
-  /// Whether the book can be written now.
-  bool get canSave => !_saving && isChanged && _draft!.entries.isNotEmpty;
+  /// Whether the book can be written now: with what was changed, or with its
+  /// two lists made to say the same.
+  bool get canSave => switch (_draft) {
+    final draft? =>
+      !_saving &&
+          draft.entries.isNotEmpty &&
+          (draft.isChanged || draft.book.differs),
+    null => false,
+  };
 
   Future<void> _open() async {
     final loaded = await desk.load();

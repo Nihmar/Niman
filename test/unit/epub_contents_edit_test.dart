@@ -238,6 +238,22 @@ void main() {
       expectOnly(files, edited(files, (entries) => entries), {});
     });
 
+    test('two lists that differ say the same once saved as they are', () {
+      final files = contentsBook(
+        nav: navFile(_nav),
+        ncx: ncxFile(
+          '<navPoint id="x"><navLabel><text>Second</text></navLabel>'
+          '<content src="two.xhtml"/></navPoint>',
+        ),
+      );
+      final now = edited(files, (entries) => entries);
+      expectOnly(files, now, {'toc.ncx', 'content.opf'});
+      writeBook(path, now);
+      final read = readEpubContentsNow(path);
+      expect(read.differs, isFalse);
+      expect(read.entries, hasLength(4));
+    });
+
     test('a new title changes that title alone', () {
       final files = book();
       final now = edited(

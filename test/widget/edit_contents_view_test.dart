@@ -487,6 +487,23 @@ void main() {
         '${AppStrings.epubReviewNoTrash}',
       );
     });
+
+    testWidgets('two lists that differ can be saved as they are', (
+      tester,
+    ) async {
+      book(
+        ncx: ncxFile(
+          '<navPoint id="a" playOrder="1"><navLabel><text>Only</text>'
+          '</navLabel><content src="one.xhtml"/></navPoint>',
+        ),
+      );
+      await open(tester);
+      expect(enabled(tester, 'contents-save'), isTrue);
+      await tap(tester, 'contents-save');
+      final (:was, :now) = applied.single;
+      expect(now, was.entries);
+      expect(done, isNotNull);
+    });
   });
 
   testWidgets('thousands of entries are built as they are seen', (

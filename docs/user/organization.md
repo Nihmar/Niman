@@ -1620,7 +1620,8 @@ opens nothing: it stays unless you remove it.
   and your place in the book stay as they are.
 - A book may have **two lists**, one for newer readers and one for older
   ones. Both are written and say the same. If they did not, the dialog says
-  so.
+  so, and you can save without changing anything else to make them. A list for
+  older readers that is in a file with errors in it is left as it is.
 - An entry inside a chapter needs a mark in the text to open at. When there is
   none Niman adds one, which does not show. In a chapter that cannot be marked
   the entry opens at the start, and the dialog says so.
