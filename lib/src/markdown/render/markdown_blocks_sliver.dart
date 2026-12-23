@@ -32,6 +32,7 @@ import 'package:flutter/foundation.dart' show precisionErrorTolerance;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/markdown/render/block_heights.dart';
+import 'package:niman/src/markdown/render/kept_alive_place.dart';
 
 /// The read view's sliver: children placed by [heights], measured as they are
 /// laid out.
@@ -105,7 +106,8 @@ final class SliverMarkdownBlocks extends SliverMultiBoxAdaptorWidget {
 typedef _Held = ({int index, double offset});
 
 /// The render object behind [SliverMarkdownBlocks].
-final class RenderSliverMarkdownBlocks extends RenderSliverMultiBoxAdaptor {
+final class RenderSliverMarkdownBlocks extends RenderSliverMultiBoxAdaptor
+    with KeptAlivePlace {
   /// Creates the render object.
   new({required super.childManager, required this.heights});
 
@@ -440,6 +442,11 @@ final class RenderSliverMarkdownBlocks extends RenderSliverMultiBoxAdaptor {
   @override
   double? childScrollOffset(RenderObject child) {
     final parentData = child.parentData! as SliverMultiBoxAdaptorParentData;
+    // No layout places a child kept alive out of sight: the map has where it
+    // is now, not where it was when it left.
+    if (parentData.keptAlive) {
+      return heights.offsetOf(math.min(parentData.index!, heights.length));
+    }
     return parentData.layoutOffset;
   }
 }

@@ -341,4 +341,130 @@ void main() {
       expect(view.selection?.text, 'Casting Shadows\nBy: Wakefan');
     }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
   });
+
+  group('a selection past the edge of the page is whole', () {
+    const count = 500;
+    String of(int i) => 'Paragraph number $i.';
+    final book = [for (var i = 0; i < count; i++) of(i)].join('\n\n');
+    String through(int first, int last) =>
+        [for (var i = first; i <= last; i++) of(i)].join('\n');
+
+    Offset lineOf(WidgetTester tester, int i) =>
+        _startOf(tester, 'number $i.') - const Offset(2, 0);
+
+    /// After the last letter of paragraph [i].
+    Offset endOf(WidgetTester tester, int i) =>
+        lineOf(tester, i) + const Offset(400, 0);
+
+    void expectWhole(String? text, int first, int last) {
+      final lines = (text ?? '').split('\n');
+      expect(lines.length, last - first + 1, reason: 'paragraphs copied');
+      expect(text, through(first, last));
+    }
+
+    testWidgets('dragged past the edge, which scrolls the page', (
+      tester,
+    ) async {
+      final controller = ScrollController();
+      addTearDown(controller.dispose);
+      final view = await _pump(tester, text: book, controller: controller);
+      final mouse = await tester.startGesture(
+        lineOf(tester, 2),
+        kind: PointerDeviceKind.mouse,
+      );
+      await tester.pump();
+      // Out of the page: it scrolls for as long as the pointer is there.
+      await mouse.moveTo(const Offset(500, 660));
+      for (var i = 0; i < 600 && controller.offset < 1500; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(controller.offset, greaterThanOrEqualTo(1500));
+      final last = List.generate(count, (i) => i).lastWhere(
+        (i) =>
+            _paragraph('number $i.').evaluate().isNotEmpty &&
+            tester.getRect(_paragraph('number $i.').last).bottom < 560,
+      );
+      await mouse.moveTo(endOf(tester, last));
+      await tester.pump();
+      await mouse.up();
+      await tester.pumpAndSettle();
+      expectWhole(view.selection?.text, 2, last);
+      expect(view.selection?.line, 4);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+
+    testWidgets('dragged up past the edge, which scrolls the page', (
+      tester,
+    ) async {
+      final controller = ScrollController();
+      addTearDown(controller.dispose);
+      final view = await _pump(tester, text: book, controller: controller);
+      view.jumpToLine(200);
+      await tester.pumpAndSettle();
+      final from = controller.offset;
+      final mouse = await tester.startGesture(
+        endOf(tester, 105),
+        kind: PointerDeviceKind.mouse,
+      );
+      await tester.pump();
+      await mouse.moveTo(const Offset(500, -60));
+      for (var i = 0; i < 600 && controller.offset > from - 1500; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(controller.offset, lessThanOrEqualTo(from - 1500));
+      final first = List.generate(count, (i) => i).firstWhere(
+        (i) =>
+            _paragraph('number $i.').evaluate().isNotEmpty &&
+            tester.getRect(_paragraph('number $i.').last).top > 40,
+      );
+      await mouse.moveTo(lineOf(tester, first));
+      await tester.pump();
+      await mouse.up();
+      await tester.pumpAndSettle();
+      expectWhole(view.selection?.text, first, 105);
+      expect(view.selection?.line, first * 2);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+
+    testWidgets('a table scrolled out of sight keeps its rows', (tester) async {
+      final view = await _pump(
+        tester,
+        text: 'Before.\n\n| a | b |\n|---|---|\n| c | d |\n\nAfter.\n\n$book',
+      );
+      await _drag(
+        tester,
+        _startOf(tester, 'Before.') - const Offset(2, 0),
+        _startOf(tester, 'After.') + const Offset(300, 0),
+      );
+      const whole = 'Before.\na\tb\nc\td\nAfter.';
+      expect(view.selection?.text, whole);
+      view.jumpToLine(800);
+      await tester.pumpAndSettle();
+      final copied = _clipboard(tester);
+      tester
+          .state<SelectableRegionState>(find.byType(SelectableRegion))
+          .contextMenuButtonItems
+          .firstWhere((item) => item.type == ContextMenuButtonType.copy)
+          .onPressed!();
+      await tester.pumpAndSettle();
+      expect(copied, [whole]);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+
+    testWidgets('a passage scrolled out of sight', (tester) async {
+      final controller = ScrollController();
+      addTearDown(controller.dispose);
+      final view = await _pump(tester, text: book, controller: controller);
+      await _drag(tester, lineOf(tester, 2), endOf(tester, 5));
+      expectWhole(view.selection?.text, 2, 5);
+      view.jumpToLine(800);
+      await tester.pumpAndSettle();
+      expectWhole(view.selection?.text, 2, 5);
+      final copied = _clipboard(tester);
+      tester
+          .state<SelectableRegionState>(find.byType(SelectableRegion))
+          .contextMenuButtonItems
+          .firstWhere((item) => item.type == ContextMenuButtonType.copy)
+          .onPressed!();
+      await tester.pumpAndSettle();
+      expectWhole(copied.single, 2, 5);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+  });
 }
