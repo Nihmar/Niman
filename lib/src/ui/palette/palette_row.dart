@@ -23,7 +23,8 @@ final class PaletteRow extends StatelessWidget {
   /// The row was tapped.
   final VoidCallback onTap;
 
-  /// The pointer came onto this row.
+  /// The pointer moved on this row: not the row under a pointer at rest, as
+  /// one does when the arrows scroll the list, or the palette opens there.
   final VoidCallback onHover;
 
   /// What the row shows.
@@ -38,25 +39,27 @@ final class PaletteRow extends StatelessWidget {
       child: Material(
         color: selected ? railTint(theme.colorScheme) : Colors.transparent,
         borderRadius: BorderRadius.circular(6),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(6),
-          // The field keeps the keyboard: a row that took the focus left
-          // the arrows and Alt+P doing nothing until Tab put it back.
-          canRequestFocus: false,
-          onHover: (over) {
-            if (over) onHover();
-          },
-          onTap: onTap,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              minHeight: thumbDense(theme) ? thumbTarget : 0,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                heightFactor: 1,
-                child: child,
+        // Not the ink's own hover, nor `onEnter`: both also tell of a row that
+        // scrolled under the pointer, which took the selection from the arrows.
+        child: MouseRegion(
+          onHover: (_) => onHover(),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(6),
+            // The field keeps the keyboard: a row that took the focus left
+            // the arrows and Alt+P doing nothing until Tab put it back.
+            canRequestFocus: false,
+            onTap: onTap,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                minHeight: thumbDense(theme) ? thumbTarget : 0,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  heightFactor: 1,
+                  child: child,
+                ),
               ),
             ),
           ),
