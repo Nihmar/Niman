@@ -319,6 +319,44 @@ void main() {
       expect(result.changes, hasLength(2));
     });
 
+    test('the link back of a note stays when its formatting changes', () {
+      for (final back in [
+        ' <a href="#r1">&#8617;</a>',
+        '<a href="#r1">&#8617;</a>',
+        '&nbsp;<sup class="b"><a href="#r1" id="b1">&#8617;</a></sup>',
+      ]) {
+        final note = chapterOf(
+          page(
+            '<p>Prima<a href="#n1" id="r1" epub:type="noteref">1</a>.</p>'
+            '<aside id="n1" epub:type="footnote"><p>Una <em>nota lunga</em>'
+            ' qui.$back</p></aside>',
+          ),
+        );
+        expect(
+          writeChecked(
+            note,
+            note.markdown.replaceFirst('*nota lunga*', 'nota *lunga*'),
+          ).xhtml,
+          note.xhtml.replaceFirst('<em>nota lunga', 'nota <em>lunga'),
+        );
+      }
+      // One before the words.
+      final first = chapterOf(
+        page(
+          '<p>Prima<a href="#n1" id="r1" epub:type="noteref">1</a>.</p>'
+          '<aside id="n1" epub:type="footnote">\n<p> <a href="#r1">&#8617;</a>'
+          ' Una <em>nota lunga</em>.</p></aside>',
+        ),
+      );
+      expect(
+        writeChecked(
+          first,
+          first.markdown.replaceFirst('*nota lunga*', 'nota *lunga*'),
+        ).xhtml,
+        first.xhtml.replaceFirst('<em>nota lunga', 'nota <em>lunga'),
+      );
+    });
+
     test('a reference moved with its sentence', () {
       final result = writeChecked(
         book,
