@@ -7509,6 +7509,9 @@ final class SpanishStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars estrellas o más';
   @override
   String shelfStars(int stars) => '$stars de 5 estrellas';
+
+  @override
+  String shelfChapters(int count) => '$count cap.';
   @override
   String get shelfWithReview => 'Con reseña';
   @override

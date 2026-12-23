@@ -25,7 +25,8 @@ final class ColumnRow extends StatelessWidget {
   /// The row's corner radius.
   static const double radius = 6;
 
-  /// The room the count has, whatever it says: nothing moves when it lands.
+  /// The least room the count has, there before it lands: nothing moves for
+  /// one of up to three digits, and a longer one takes its room from the name.
   static const double countWidth = 36;
 
   /// The room a [trailing] widget has, at the row's end.
@@ -98,8 +99,8 @@ final class ColumnRow extends StatelessWidget {
                       ),
                     ),
                   ),
-                  SizedBox(
-                    width: countWidth,
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(minWidth: countWidth),
                     child: Padding(
                       padding: const EdgeInsets.only(right: 10),
                       child: Text(

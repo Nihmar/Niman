@@ -48,10 +48,14 @@ const Map<String, String> _addedColumns = {
   'year_key': 'INTEGER NOT NULL DEFAULT $shelfNoYearKey',
   'publisher': 'TEXT',
   'publisher_key': 'TEXT',
+  _chapters: 'INTEGER',
 };
 
-Iterable<String> get _added =>
-    _addedColumns.entries.map((column) => '${column.key} ${column.value}');
+// The one added column a comic says nothing for.
+const String _chapters = 'chapters';
+
+Iterable<String> _added(Iterable<String> columns) =>
+    columns.map((column) => '$column ${_addedColumns[column]}');
 
 final String _createBooks =
     'CREATE TABLE IF NOT EXISTS $shelfBooksTable ( '
@@ -72,7 +76,7 @@ final String _createBooks =
     'language TEXT, '
     'identifier TEXT, '
     'fingerprint TEXT, '
-    '${_added.join(', ')})';
+    '${_added(_addedColumns.keys).join(', ')})';
 
 const String _createAuthors =
     'CREATE TABLE IF NOT EXISTS $shelfAuthorsTable ( '
@@ -185,25 +189,18 @@ Future<void> createShelfBooks(DatabaseConnectionUser db) async {
   }
 }
 
-/// How far the tables of a file have come.
-enum _Tables {
-  /// It has none.
-  none,
-
-  /// It has them from before a column of theirs.
-  older,
-
-  /// It has them.
-  whole,
-}
-
-Future<_Tables> _tablesOf(DatabaseConnectionUser db) async {
+/// The added columns the tables of a file lack: none when they are whole, null
+/// when the file has no tables.
+Future<List<String>?> _missingOf(DatabaseConnectionUser db) async {
   final rows = await db
       .customSelect("SELECT name FROM pragma_table_info('$shelfBooksTable')")
       .get();
-  if (rows.isEmpty) return _Tables.none;
+  if (rows.isEmpty) return null;
   final has = {for (final row in rows) row.read<String>('name')};
-  return has.containsAll(_addedColumns.keys) ? _Tables.whole : _Tables.older;
+  return [
+    for (final column in _addedColumns.keys)
+      if (!has.contains(column)) column,
+  ];
 }
 
 /// Makes the tables on a file from before them, filled from the rows on hand
@@ -212,30 +209,32 @@ Future<_Tables> _tablesOf(DatabaseConnectionUser db) async {
 ///
 /// Tables from before a column get it, and the books that may say what goes
 /// in it wait to be read again, once: they show what they did until then, by
-/// the covers they have. A PDF says nothing of the kind.
+/// the covers they have. A PDF says nothing of the kind, and a comic has no
+/// chapters.
 Future<void> ensureShelfBooks(GeneratedDatabase db) async {
-  if (await _tablesOf(db) == _Tables.whole) return;
+  if ((await _missingOf(db))?.isEmpty ?? false) return;
   await db.transaction(() async {
-    switch (await _tablesOf(db)) {
-      case _Tables.whole:
-        return;
-      case _Tables.none:
-        await createShelfBooks(db);
-        await db.customStatement(
-          'INSERT INTO $shelfBooksTable $_columns SELECT ${_values('n')} '
-          'FROM notes AS n WHERE ${_isBook('n')}',
-        );
-      case _Tables.older:
-        for (final column in _added) {
-          await db.customStatement(
-            'ALTER TABLE $shelfBooksTable ADD COLUMN $column',
-          );
-        }
-        await createShelfBooks(db);
-        await db.customStatement(
-          'UPDATE $shelfBooksTable SET state = $shelfBookWaiting '
-          'WHERE state = $shelfBookRead AND kind IN ($_epub, $_comic)',
-        );
+    final missing = await _missingOf(db);
+    if (missing == null) {
+      await createShelfBooks(db);
+      await db.customStatement(
+        'INSERT INTO $shelfBooksTable $_columns SELECT ${_values('n')} '
+        'FROM notes AS n WHERE ${_isBook('n')}',
+      );
+      return;
     }
+    if (missing.isEmpty) return;
+    for (final column in _added(missing)) {
+      await db.customStatement(
+        'ALTER TABLE $shelfBooksTable ADD COLUMN $column',
+      );
+    }
+    await createShelfBooks(db);
+    final comics = missing.any((column) => column != _chapters);
+    await db.customStatement(
+      'UPDATE $shelfBooksTable SET state = $shelfBookWaiting '
+      'WHERE state = $shelfBookRead '
+      'AND kind IN (${[_epub, if (comics) _comic].join(', ')})',
+    );
   });
 }

@@ -1,6 +1,7 @@
 /// What the readers made of the library's books, by book (#1523).
 library;
 
+import 'package:niman/src/reading/reading_chapter.dart';
 import 'package:niman/src/shelf/grid/shelf_filter.dart';
 import 'package:niman/src/shelf/grid/shelf_item.dart';
 import 'package:niman/src/shelf/grid/shelf_read_state.dart';
@@ -14,6 +15,7 @@ final class ShelfFacts {
   /// The facts given.
   const new({
     this.places = const {},
+    this.chapters = const {},
     this.opened = const [],
     this.finished = const {},
     this.ratings = const {},
@@ -24,6 +26,9 @@ final class ShelfFacts {
   /// How far through each book opened the reader is; null when it is not
   /// known.
   final Map<int, double?> places;
+
+  /// The chapter the reader is in, of the books opened whose reader said.
+  final Map<int, ReadingChapter> chapters;
 
   /// The books opened, the latest first.
   final List<int> opened;
@@ -64,6 +69,7 @@ final class ShelfFacts {
         : ShelfReadState.unread,
     rating: ratings[book.id],
     progress: places[book.id],
+    chapter: chapters[book.id],
     catalogId: catalogs[book.id],
   );
 

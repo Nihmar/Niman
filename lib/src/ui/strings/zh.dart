@@ -6635,6 +6635,9 @@ final class ChineseStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars 星及以上';
   @override
   String shelfStars(int stars) => '5 星中的 $stars 星';
+
+  @override
+  String shelfChapters(int count) => '共$count章';
   @override
   String get shelfWithReview => '有书评';
   @override

@@ -7322,6 +7322,9 @@ final class EstonianStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars tärni või rohkem';
   @override
   String shelfStars(int stars) => '$stars tärni 5-st';
+
+  @override
+  String shelfChapters(int count) => '$count ptk';
   @override
   String get shelfWithReview => 'Arvustusega';
   @override

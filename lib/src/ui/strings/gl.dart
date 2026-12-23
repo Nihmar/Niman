@@ -7458,6 +7458,9 @@ final class GalicianStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars estrelas ou máis';
   @override
   String shelfStars(int stars) => '$stars de 5 estrelas';
+
+  @override
+  String shelfChapters(int count) => '$count cap.';
   @override
   String get shelfWithReview => 'Con recensión';
   @override

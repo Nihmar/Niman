@@ -5,6 +5,7 @@
 library;
 
 import 'package:niman/src/reading/book_location.dart';
+import 'package:niman/src/reading/reading_chapter.dart';
 
 /// A keyed store of reading positions.
 abstract interface class PositionStore {
@@ -13,6 +14,12 @@ abstract interface class PositionStore {
   Future<BookLocation?> read(String key);
 
   /// Records that the document under [key] was left at [location], with how
-  /// far through it that is ([progress], 0 to 1) when the reader knows (#1473).
-  Future<void> write(String key, BookLocation location, {double? progress});
+  /// far through it that is ([progress], 0 to 1) when the reader knows (#1473),
+  /// and in which [chapter] of a book.
+  Future<void> write(
+    String key,
+    BookLocation location, {
+    double? progress,
+    ReadingChapter? chapter,
+  });
 }

@@ -7326,6 +7326,9 @@ final class TurkishStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars yıldız veya daha fazlası';
   @override
   String shelfStars(int stars) => '5 yıldız üzerinden $stars';
+
+  @override
+  String shelfChapters(int count) => '$count böl.';
   @override
   String get shelfWithReview => 'İncelemeli';
   @override

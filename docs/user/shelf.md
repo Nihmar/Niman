@@ -58,7 +58,14 @@ are not in the library and do not sync.
 
 Under the row are **all the books**, as a grid: the cover with its format and,
 right under it, how far you got; the title, the author and your stars. More
-load as you scroll. A tap opens the book's [own page](#a-books-page).
+load as you scroll; `Page Up` and `Page Down` go a screen at a time.
+A tap opens the book's [own page](#a-books-page).
+
+An EPUB says its chapters at the other corner of its cover: *52 ch.*, or, once
+you are reading it, the one you are in and how many they are, *7 / 23*, as the
+reader counts them. The place shows from the next time you move in the book. A
+book you never opened may count a page with no text too; one with a single
+chapter says nothing, and neither do PDFs and comics, which have pages.
 
 A book you downloaded from a catalog says so under its author, in the accent
 colour: *from* and the catalog's name, or only *from a catalog* once that

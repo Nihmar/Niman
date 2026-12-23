@@ -7432,6 +7432,9 @@ final class HungarianStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars csillag vagy több';
   @override
   String shelfStars(int stars) => '$stars csillag az 5-ből';
+
+  @override
+  String shelfChapters(int count) => '$count fej.';
   @override
   String get shelfWithReview => 'Értékeléssel';
   @override

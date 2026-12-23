@@ -21,6 +21,7 @@ final class ShelfBook {
     this.publisher,
     this.language,
     this.identifier,
+    this.chapters,
     this.fingerprint,
   });
 
@@ -57,6 +58,10 @@ final class ShelfBook {
 
   /// The ISBN, or whatever identifies the book.
   final String? identifier;
+
+  /// How many chapters it has (`BookDetails.chapters`); null for a book that
+  /// is no EPUB, or was not read yet.
+  final int? chapters;
 
   /// What tells the file's content apart: what its cover is kept by. Null
   /// while the file was never read.

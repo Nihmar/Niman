@@ -7482,6 +7482,9 @@ final class ItalianStrings extends Strings {
   String shelfStarsAtLeast(int stars) => 'Da $stars stelle in su';
   @override
   String shelfStars(int stars) => '$stars stelle su 5';
+
+  @override
+  String shelfChapters(int count) => '$count cap.';
   @override
   String get shelfWithReview => 'Con recensione';
   @override

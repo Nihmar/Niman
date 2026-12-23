@@ -6779,6 +6779,9 @@ final class JapaneseStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars つ星以上';
   @override
   String shelfStars(int stars) => '5 つ星中 $stars';
+
+  @override
+  String shelfChapters(int count) => '全$count章';
   @override
   String get shelfWithReview => 'レビューあり';
   @override

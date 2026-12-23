@@ -7317,6 +7317,9 @@ final class EnglishStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars stars or more';
   @override
   String shelfStars(int stars) => '$stars out of 5 stars';
+
+  @override
+  String shelfChapters(int count) => '$count ch.';
   @override
   String get shelfWithReview => 'With a review';
   @override

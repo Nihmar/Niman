@@ -13,7 +13,7 @@ What its **reader made of it** is not, and is not copied into it:
 
 | What | Where it is |
 |---|---|
-| A place and how far it is | `.niman/reading.json` |
+| A place, how far it is and in which chapter | `.niman/reading.json` |
 | Where the file came from | `.niman/books.json` |
 | Stars, and *read* | `rating` and `finished` of the companion note |
 | A review, annotations | The companion note's text |

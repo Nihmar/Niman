@@ -96,6 +96,14 @@ final class ShelfFactsReader {
     return (
       facts: ShelfFacts(
         places: places,
+        chapters: {
+          for (final entry in entries)
+            if ((keys[entry.path], entry.chapter) case (
+              final book?,
+              final chapter?,
+            ))
+              book.id: chapter,
+        },
         opened: places.keys.toList(),
         finished: finished,
         ratings: ratings,

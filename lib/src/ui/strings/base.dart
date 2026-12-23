@@ -3777,6 +3777,9 @@ abstract base class Strings {
   String get shelfUnrated;
   String shelfStarsAtLeast(int stars);
   String shelfStars(int stars);
+
+  /// How many chapters a book has, short enough for a cover: `52 ch.`.
+  String shelfChapters(int count);
   String get shelfWithReview;
   String get shelfWithHighlights;
   String get shelfOrigin;

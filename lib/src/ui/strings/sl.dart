@@ -7458,6 +7458,9 @@ final class SlovenianStrings extends Strings {
       stars == 2 ? '2 zvezdici ali več' : '$stars zvezde ali več';
   @override
   String shelfStars(int stars) => '$stars od 5 zvezdic';
+
+  @override
+  String shelfChapters(int count) => '$count pogl.';
   @override
   String get shelfWithReview => 'Z recenzijo';
   @override

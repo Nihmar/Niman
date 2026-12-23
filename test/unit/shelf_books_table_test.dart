@@ -252,6 +252,26 @@ void main() {
     });
   });
 
+  test('tables from before the chapters get them, and only the EPUBs are read '
+      'once more', () async {
+    await addFile('a.epub');
+    await addFile('b.pdf');
+    await addFile('c.cbz');
+    const said = BookDetails(title: 'Said', fingerprint: 'f');
+    await readAll({'a.epub': said, 'b.pdf': said, 'c.cbz': said});
+    await db.customStatement(
+      'ALTER TABLE $shelfBooksTable DROP COLUMN chapters',
+    );
+    await db.ensureShelfBooks();
+    expect((await store.next())!.path, 'a.epub');
+    expect(await store.waiting(), 1);
+    expect((await queries.byPaths(['a.epub']))['a.epub']!.title, 'Said');
+    await readAll({'a.epub': const BookDetails(title: 'A', chapters: 23)});
+    await db.ensureShelfBooks();
+    expect(await store.waiting(), 0, reason: 'once');
+    expect((await queries.byPaths(['a.epub']))['a.epub']!.chapters, 23);
+  });
+
   group('what was read', () {
     test('is kept whole', () async {
       await addFile('a.epub');

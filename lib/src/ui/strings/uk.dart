@@ -7501,6 +7501,9 @@ final class UkrainianStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars зірки і більше';
   @override
   String shelfStars(int stars) => '$stars із 5 зірок';
+
+  @override
+  String shelfChapters(int count) => '$count розд.';
   @override
   String get shelfWithReview => 'З відгуком';
   @override

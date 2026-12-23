@@ -7513,6 +7513,9 @@ final class DutchStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars sterren of meer';
   @override
   String shelfStars(int stars) => '$stars van de 5 sterren';
+
+  @override
+  String shelfChapters(int count) => '$count hfst.';
   @override
   String get shelfWithReview => 'Met recensie';
   @override

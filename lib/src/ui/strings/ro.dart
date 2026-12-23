@@ -7540,6 +7540,9 @@ final class RomanianStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars stele sau mai multe';
   @override
   String shelfStars(int stars) => '$stars din 5 stele';
+
+  @override
+  String shelfChapters(int count) => '$count cap.';
   @override
   String get shelfWithReview => 'Cu recenzie';
   @override

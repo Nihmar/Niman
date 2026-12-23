@@ -7434,6 +7434,9 @@ final class BulgarianStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars звезди или повече';
   @override
   String shelfStars(int stars) => '$stars от 5 звезди';
+
+  @override
+  String shelfChapters(int count) => '$count гл.';
   @override
   String get shelfWithReview => 'С отзив';
   @override

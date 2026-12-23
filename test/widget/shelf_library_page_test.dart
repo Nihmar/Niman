@@ -2,7 +2,10 @@
 // row while no filter is on, the grid in as many columns as the width holds,
 // the next page when the end comes near, and what stands in the grid's place
 // when there is nothing to show.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/shelf/grid/shelf_filter.dart';
 import 'package:niman/src/shelf/grid/shelf_read_state.dart';
@@ -139,6 +142,67 @@ void main() {
     testWidgets('nothing is built that is far from the screen', (tester) async {
       await boot(tester, books: 150, size: const Size(400, 800));
       expect(find.byType(ShelfBookTile).evaluate().length, lessThan(30));
+    });
+
+    group('the page keys', () {
+      double at(WidgetTester tester) => tester
+          .state<ScrollableState>(find.byType(Scrollable).first)
+          .position
+          .pixels;
+      Future<void> press(WidgetTester tester, LogicalKeyboardKey key) async {
+        await tester.sendKeyEvent(key);
+        // The next books, asked for near the end of those there are.
+        await tester.pumpAndSettle();
+      }
+
+      testWidgets('scroll it with no click first, and stop at the top', (
+        tester,
+      ) async {
+        await boot(tester, books: 150);
+        await press(tester, LogicalKeyboardKey.pageDown);
+        final one = at(tester);
+        expect(one, greaterThan(0));
+        await press(tester, LogicalKeyboardKey.pageDown);
+        expect(at(tester), greaterThan(one));
+        await press(tester, LogicalKeyboardKey.pageUp);
+        expect(at(tester), one);
+        await press(tester, LogicalKeyboardKey.pageUp);
+        await press(tester, LogicalKeyboardKey.pageUp);
+        expect(at(tester), 0);
+      });
+
+      testWidgets('scroll it from its search box, which keeps the focus', (
+        tester,
+      ) async {
+        final focus = FocusNode();
+        addTearDown(focus.dispose);
+        await boot(tester, books: 150, header: TextField(focusNode: focus));
+        focus.requestFocus();
+        // The box shows its caret first, scrolling the page to it.
+        await tester.pumpAndSettle();
+        await press(tester, LogicalKeyboardKey.pageDown);
+        expect(at(tester), greaterThan(0));
+        expect(focus.hasFocus, isTrue);
+      });
+
+      testWidgets('are not taken with Ctrl, nor under a dialog', (
+        tester,
+      ) async {
+        await boot(tester, books: 150);
+        await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+        await press(tester, LogicalKeyboardKey.pageDown);
+        await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+        expect(at(tester), 0);
+        unawaited(
+          showDialog<void>(
+            context: tester.element(find.byType(ShelfLibraryPage)),
+            builder: (_) => const Dialog(child: TextField(autofocus: true)),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await press(tester, LogicalKeyboardKey.pageDown);
+        expect(at(tester), 0);
+      });
     });
 
     testWidgets('a refresh keeps the tiles and the place', (tester) async {

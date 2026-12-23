@@ -20,6 +20,7 @@ import 'package:niman/src/comic/comic_width.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/outside_place.dart';
 import 'package:niman/src/reading/position_store.dart';
+import 'package:niman/src/reading/reading_chapter.dart';
 import 'package:niman/src/ui/comic_choice_keeper.dart';
 import 'package:niman/src/ui/comic_page_image.dart';
 import 'package:niman/src/ui/comic_page_layer.dart';
@@ -44,6 +45,7 @@ final class _Store implements PositionStore, ComicChoiceStore {
     String key,
     BookLocation location, {
     double? progress,
+    ReadingChapter? chapter,
   }) async => places[key] = location;
 
   @override

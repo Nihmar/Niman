@@ -7638,6 +7638,9 @@ final class FrenchStrings extends Strings {
   @override
   String shelfStars(int stars) =>
       stars == 1 ? '1 étoile sur 5' : '$stars étoiles sur 5';
+
+  @override
+  String shelfChapters(int count) => '$count chap.';
   @override
   String get shelfWithReview => 'Avec une critique';
   @override

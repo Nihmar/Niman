@@ -7313,6 +7313,9 @@ final class HindiStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars या अधिक स्टार';
   @override
   String shelfStars(int stars) => '5 में से $stars स्टार';
+
+  @override
+  String shelfChapters(int count) => '$count अध्याय';
   @override
   String get shelfWithReview => 'समीक्षा के साथ';
   @override

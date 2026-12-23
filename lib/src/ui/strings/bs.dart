@@ -7474,6 +7474,9 @@ final class BosnianStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars zvjezdice ili više';
   @override
   String shelfStars(int stars) => '$stars od 5 zvjezdica';
+
+  @override
+  String shelfChapters(int count) => '$count pogl.';
   @override
   String get shelfWithReview => 'S recenzijom';
   @override

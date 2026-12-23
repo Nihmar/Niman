@@ -27,6 +27,7 @@ import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/position_store.dart';
+import 'package:niman/src/reading/reading_chapter.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -84,13 +85,15 @@ final class OutsideBooks implements PositionStore, ComicChoiceStore {
   }
 
   /// Records that the book under [key] was left at [location], now or [at].
-  /// Never throws: a write that fails is logged.
+  /// Never throws: a write that fails is logged. The chapter is what a
+  /// library's shelf shows, and is not kept here.
   @override
   Future<void> write(
     String key,
     BookLocation location, {
     DateTime? at,
     double? progress,
+    ReadingChapter? chapter,
   }) async {
     final file = await _file();
     if (file == null) return;

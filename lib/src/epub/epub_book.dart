@@ -21,6 +21,7 @@ import 'package:niman/src/epub/contents/contents_lists.dart';
 import 'package:niman/src/epub/epub_archive.dart';
 import 'package:niman/src/epub/epub_info.dart';
 import 'package:niman/src/epub/epub_path.dart';
+import 'package:niman/src/epub/epub_spine.dart';
 import 'package:niman/src/markdown/from_html/html_markdown.dart';
 import 'package:path/path.dart' as p;
 import 'package:xml/xml.dart';
@@ -143,10 +144,7 @@ Iterable<EpubBook?> _readSteps(EpubArchive archive) sync* {
       properties: item.getAttribute('properties') ?? '',
     );
   }
-  final spine = [
-    for (final ref in _named(opf, 'itemref'))
-      if (manifest[ref.getAttribute('idref')] case final item?) item.path,
-  ];
+  final spine = epubSpineOf(opf, opfPath);
   if (spine.isEmpty) {
     throw const EpubRefused(EpubRefusal.notABook, 'the book has no chapters');
   }

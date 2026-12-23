@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:niman/src/reading/reading_chapter.dart';
 import 'package:niman/src/shelf/book_kind.dart';
 import 'package:niman/src/shelf/grid/shelf_counts.dart';
 import 'package:niman/src/shelf/grid/shelf_filter.dart';
@@ -22,6 +23,8 @@ ShelfItem fakeShelfItem(
   String? ext,
   String? path,
   String? catalogId,
+  int? chapters,
+  ReadingChapter? chapter,
 }) {
   final n = i.toString().padLeft(3, '0');
   final extension =
@@ -38,11 +41,13 @@ ShelfItem fakeShelfItem(
       kind: kind,
       title: title ?? 'Book $n',
       authors: authors ?? ['Author $i'],
+      chapters: chapters,
       fingerprint: 'f$i',
     ),
     state: state,
     rating: rating,
     progress: progress,
+    chapter: chapter,
     catalogId: catalogId,
   );
 }

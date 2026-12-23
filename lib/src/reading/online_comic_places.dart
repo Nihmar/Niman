@@ -9,6 +9,7 @@ import 'package:niman/src/comic/comic_choice_store.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/outside_books.dart';
 import 'package:niman/src/reading/position_store.dart';
+import 'package:niman/src/reading/reading_chapter.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 
 /// The key a comic of a catalog is kept under in `OutsideBooks`: the
@@ -73,6 +74,7 @@ final class OnlineComicPlaces implements PositionStore, ComicChoiceStore {
     String key,
     BookLocation location, {
     double? progress,
+    ReadingChapter? chapter,
   }) async {
     await device.write(key, location, progress: progress);
     final path = _mirror;

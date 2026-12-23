@@ -7462,6 +7462,9 @@ final class MacedonianStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars ѕвезди или повеќе';
   @override
   String shelfStars(int stars) => '$stars од 5 ѕвезди';
+
+  @override
+  String shelfChapters(int count) => '$count погл.';
   @override
   String get shelfWithReview => 'Со рецензија';
   @override

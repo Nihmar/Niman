@@ -7368,6 +7368,9 @@ final class DanishStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars stjerner eller flere';
   @override
   String shelfStars(int stars) => '$stars af 5 stjerner';
+
+  @override
+  String shelfChapters(int count) => '$count kap.';
   @override
   String get shelfWithReview => 'Med anmeldelse';
   @override

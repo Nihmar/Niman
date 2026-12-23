@@ -7461,6 +7461,9 @@ final class SerbianStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars звездице или више';
   @override
   String shelfStars(int stars) => '$stars од 5 звездица';
+
+  @override
+  String shelfChapters(int count) => '$count погл.';
   @override
   String get shelfWithReview => 'Са рецензијом';
   @override

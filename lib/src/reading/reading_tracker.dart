@@ -12,6 +12,7 @@ import 'dart:async';
 import 'package:niman/src/activity/activity_feed.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/position_store.dart';
+import 'package:niman/src/reading/reading_chapter.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/reading/reading_progress.dart';
 
@@ -51,6 +52,9 @@ final class ReadingTracker {
 
   /// How far through the document the reader was at [_unsaved], when known.
   double? _unsavedProgress;
+
+  /// The chapter of the book the reader was in at [_unsaved], when known.
+  ReadingChapter? _unsavedChapter;
   Timer? _timer;
 
   /// Where the document was left, or null.
@@ -75,11 +79,12 @@ final class ReadingTracker {
     _timer?.cancel();
     _unsaved = null;
     _unsavedProgress = null;
+    _unsavedChapter = null;
     _saved = start;
   }
 
   /// The reader is at [here].
-  void moved(BookLocation here, {double? progress}) {
+  void moved(BookLocation here, {double? progress, ReadingChapter? chapter}) {
     if (!_placed || _key == null) return;
     _tellMoved();
     _timer?.cancel();
@@ -89,6 +94,7 @@ final class ReadingTracker {
     }
     _unsaved = here;
     _unsavedProgress = progress;
+    _unsavedChapter = chapter;
     _timer = Timer(restDelay, _write);
   }
 
@@ -111,15 +117,17 @@ final class ReadingTracker {
     _timer?.cancel();
     final here = _unsaved;
     final progress = _unsavedProgress;
+    final chapter = _unsavedChapter;
     final store = _store;
     final key = _key;
     _unsaved = null;
     _unsavedProgress = null;
+    _unsavedChapter = null;
     if (here == null || store == null || key == null) return;
     _saved = here;
     unawaited(
       store
-          .write(key, here, progress: progress)
+          .write(key, here, progress: progress, chapter: chapter)
           .then((_) => ReadingProgress.written.value++),
     );
   }

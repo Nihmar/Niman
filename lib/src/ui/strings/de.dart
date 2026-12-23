@@ -7568,6 +7568,9 @@ final class GermanStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars Sterne oder mehr';
   @override
   String shelfStars(int stars) => '$stars von 5 Sternen';
+
+  @override
+  String shelfChapters(int count) => '$count Kap.';
   @override
   String get shelfWithReview => 'Mit Rezension';
   @override

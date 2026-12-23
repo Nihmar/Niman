@@ -510,7 +510,12 @@ final class EpubPaneState extends State<EpubPane> {
         ? null
         : _document?.locationAt(anchor.line, anchor.fraction);
     if (here != null) {
-      _reading.moved(here, progress: _here?.value.at.inBook);
+      final at = _here?.value.at;
+      _reading.moved(
+        here,
+        progress: at?.inBook,
+        chapter: at == null ? null : (at: at.chapter, of: at.chapters),
+      );
     }
   }
 

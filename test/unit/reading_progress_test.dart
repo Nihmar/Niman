@@ -51,6 +51,18 @@ void main() {
       expect(progress, {'a.pdf': 1.0, 'b.pdf': 0.123});
     });
 
+    test('hold the chapter the reader was in', () async {
+      const inBook = EpubLocation(chapter: 'c7.xhtml', line: 3);
+      await positions.write('a.epub', inBook, chapter: (at: 7, of: 23));
+      expect((await positions.entries()).single.chapter, (at: 7, of: 23));
+      expect(await positions.read('a.epub'), inBook);
+      await positions.write('a.epub', inBook);
+      expect((await positions.entries()).single.chapter, isNull);
+      // Not one of the book's: written by hand, or by something else.
+      await positions.write('a.epub', inBook, chapter: (at: 24, of: 23));
+      expect((await positions.entries()).single.chapter, isNull);
+    });
+
     test('leave out an entry that is no place', () async {
       await positions.setLanguage('lang.pdf', 'it');
       await positions.write('a.pdf', place);
@@ -102,10 +114,10 @@ void main() {
       File(p.join(root.path, 'unsaid.cbz')).writeAsStringSync('x');
       final base = DateTime.utc(2026);
       final entries = <ReadingEntry>[
-        (path: 'done.pdf', at: base, progress: 1.0),
-        (path: 'gone.epub', at: base, progress: 0.2),
-        (path: 'reading.pdf', at: base, progress: 0.5),
-        (path: 'unsaid.cbz', at: base, progress: null),
+        (path: 'done.pdf', at: base, progress: 1.0, chapter: null),
+        (path: 'gone.epub', at: base, progress: 0.2, chapter: null),
+        (path: 'reading.pdf', at: base, progress: 0.5, chapter: null),
+        (path: 'unsaid.cbz', at: base, progress: null, chapter: null),
       ];
       final out = await ContinueReadingTile.toContinue(root.path, entries);
       expect(out.map((e) => e.path), ['reading.pdf', 'unsaid.cbz']);
