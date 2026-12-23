@@ -208,7 +208,7 @@ final class PortugueseStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Aparência';
+  String get settingsSectionAppearance => 'Aparência e leitura';
   @override
   String get settingsSectionEditor => 'Editor';
   @override
@@ -224,6 +224,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'aplica apenas a esta biblioteca';
   @override
+  String get settingsGroupAppHint => 'aplica a todas as bibliotecas';
+  @override
   String get settingsAreaGeneral => 'Geral';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -234,6 +236,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Comandos, guia de Markdown, registro de alterações, diagnóstico';
+  @override
+  String get settingsAppearanceHint => 'Texto, livros, bandas desenhadas';
   @override
   String get settingsSectionDiagnostics => 'Diagnóstico';
   @override
@@ -259,6 +263,8 @@ final class PortugueseStrings extends Strings {
   String get settingsSectionImport => 'Importar';
   @override
   String get settingsSectionConvert => 'Converter';
+  @override
+  String get settingsSectionCalendars => 'Calendários';
   @override
   String get settingsScopeDevice => 'apenas neste dispositivo';
   @override

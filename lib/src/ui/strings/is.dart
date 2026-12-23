@@ -206,7 +206,7 @@ final class IcelandicStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Útlit';
+  String get settingsSectionAppearance => 'Útlit og lestur';
   @override
   String get settingsSectionEditor => 'Ritari';
   @override
@@ -222,6 +222,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'gildir eingöngu fyrir þetta bókasafn';
   @override
+  String get settingsGroupAppHint => 'gildir fyrir öll bókasöfn';
+  @override
   String get settingsAreaGeneral => 'Almennt';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -232,6 +234,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Skipanir, Markdown-minnisblað, breytingar, greining';
+  @override
+  String get settingsAppearanceHint => 'Texti, bækur, teiknimyndasögur';
   @override
   String get settingsSectionDiagnostics => 'Greining';
   @override
@@ -256,6 +260,8 @@ final class IcelandicStrings extends Strings {
   String get settingsSectionImport => 'Innflutningur';
   @override
   String get settingsSectionConvert => 'Umbreyting';
+  @override
+  String get settingsSectionCalendars => 'Dagatöl';
   @override
   String get settingsScopeDevice => 'aðeins á þessu tæki';
   @override

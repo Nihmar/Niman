@@ -208,7 +208,7 @@ final class GalicianStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Aparencia';
+  String get settingsSectionAppearance => 'Aparencia e lectura';
   @override
   String get settingsSectionEditor => 'Editor';
   @override
@@ -224,6 +224,8 @@ final class GalicianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'aplícase só a esta biblioteca';
   @override
+  String get settingsGroupAppHint => 'aplícase a todas as bibliotecas';
+  @override
   String get settingsAreaGeneral => 'Xeral';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -234,6 +236,8 @@ final class GalicianStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Ordes, guía de Markdown, rexistro de cambios, diagnóstico';
+  @override
+  String get settingsAppearanceHint => 'Texto, libros, cómics';
   @override
   String get settingsSectionDiagnostics => 'Diagnóstico';
   @override
@@ -257,6 +261,8 @@ final class GalicianStrings extends Strings {
   String get settingsSectionImport => 'Importar';
   @override
   String get settingsSectionConvert => 'Converter';
+  @override
+  String get settingsSectionCalendars => 'Calendarios';
   @override
   String get settingsScopeDevice => 'só neste dispositivo';
   @override

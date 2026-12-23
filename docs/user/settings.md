@@ -10,13 +10,22 @@ library.
 
 ## The Settings screen
 
-Settings is split into areas, grouped by what they change: **App**
-(general, look, themes, editor, keyboard shortcuts, text recognition,
-dictionaries, help and info),
-the open **Library** (features, folders, journal and calendar, study, catalogs, navigation,
-trash and history, sync, transcription, index and search, import, convert, export). After the areas come **Switch
-library** and **Close library**; in the settings window they are left out,
-since the rail's library menu switches and closes.
+Settings is split into areas, in two groups that say what they apply to.
+
+**App** applies to every library: general, themes, keyboard shortcuts, text
+recognition, transcription, dictionaries, help and info.
+
+**Library**, under the open library's name, applies only to it: sync, features,
+look and reading, editor, folders and paths, navigation, journal and calendar,
+study, catalogs, trash and history, index and search, and import, convert,
+export. Its pages carry the library's name under their title. Where a page has
+settings that stay on this device beside others that travel with the library,
+the heading of each section says which: *only on this device*, or *for this
+library, on every device*.
+
+After the areas come **Switch library** and **Close library**; in the settings
+window they are left out, since the rail's library menu switches and closes.
+
 The search at the top looks through the areas and the settings in them, and
 takes you to the page or the row it found. A result says under its name where
 it is and what it is set to. Capitals and accents do not count, and a word is
@@ -55,7 +64,7 @@ why where its description was: *Turn on “Readable line length” first*.
 
 ### Features
 
-**Settings → Library → Features**, the group's first row, switches the
+**Settings → Features** switches the
 macro features of the open library on and off: search, quick note,
 templates, web capture, todo, journal, calendar, the note kinds, the PDF,
 EPUB and comic readers, annotations, text recognition, Home and the Android
@@ -65,6 +74,15 @@ here, nor found by the search at the top (Journal and calendar goes only
 when Todo is off as well as the two it is named after), and neither is a row of it inside an area that
 stays, such as the templates folder. Nothing in the library's files is changed by a
 switch. The whole story is in [features.md](features.md).
+
+### Look and reading
+
+**Settings → Look and reading** has four sections: **Interface** (the size of
+the interface's text and, on a desktop, *Checkboxes always visible*),
+**Calendars** (the first day of the week, the one section that travels with the
+library), **Books** (*Book appearance*, and the time and the battery in full
+screen) and **Comics** (*Comic appearance*). See
+[organization](organization.md) for the readers.
 
 ### Journal and calendar
 
@@ -119,7 +137,7 @@ place of the exports.
 
 ### Catalogs
 
-**Settings → Library → Catalogs** lists the library's OPDS catalogs, with
+**Settings → Catalogs** lists the library's OPDS catalogs, with
 **Add catalog** under them; tapping one, or its ⋮ menu's **Edit**, changes
 it, and **Remove** takes it away. Above them, **Download folder** shows where
 the books go (the default name, in the language of the app, until the first
@@ -243,7 +261,7 @@ sync) in `.niman/settings.json`.
 | `linkType` | `wikilink` | What the link button inserts (`wikilink` or `markdown`) |
 | `exportFolder` | `system` | Where an export's save dialog opens (**Settings → Folders and paths → Export folder**, #1286): `system` (wherever the system opens it) or `library` (this library's folder); see [export](export.md#where-it-lands) for what each platform's dialog takes |
 | `linkUpdate` | `automatic` | What a rename or a move does to the links other notes hold to what moved (**Settings → Editor → Update links after rename or move**): `automatic` rewrites them, `ask` asks once per move how many notes would change and rewrites on a yes, `never` leaves them as written. History, reading positions, settings and the Home follow the move whichever it is (see [links](links.md)) |
-| `weekStart` | `system` | The day every calendar starts the week on (**Settings → Appearance → First day of the week**): `system` — the system's region's first day, not the app language's (on Linux `LC_ALL`, `LC_TIME`, `LANG`; on Windows the region settings' first day) — or `monday`, `saturday`, `sunday`, the same on every device of the library |
+| `weekStart` | `system` | The day every calendar starts the week on (**Settings → Look and reading → First day of the week**): `system` — the system's region's first day, not the app language's (on Linux `LC_ALL`, `LC_TIME`, `LANG`; on Windows the region settings' first day) — or `monday`, `saturday`, `sunday`, the same on every device of the library |
 | `newItemLocation` | `openNoteFolder` | Where new notes and folders go (**Settings → Editor → New notes and folders go to**): `libraryRoot`, or `openNoteFolder` — the folder of the note open at the time, the library root while none is open. One rule for a new note, a new folder, new slides, a voice note, the quick note's *create*, a note from a template, the note a dead link creates and a shared text file imported as a note; the Notes view's own *New* (the phone's **New** sheet, the rail's **New**: always the library root), the tree's *Create … here*, a link that names a path, the journal's folder, list notes (`listNoteFolder`) and web captures (`captureFolder`) do not ask it (see [organization](organization.md#where-new-notes-and-folders-go)). It replaced `missingNoteLocation` (`currentFolder` reads as `openNoteFolder`), which is read when `newItemLocation` is absent and no longer written |
 | `indentWidth` | 2 | Spaces per indent (2–8, clamped) |
 | `newCardsPerDay` | 20 | New flashcards each deck shows per day (**Settings → Study → New cards per day**; 0 = none, up to 1000, clamped). **Reset all reviews…** there, under **Start over**, makes every card of every deck new again; no note changes |
@@ -285,7 +303,7 @@ leave the file at its next write.
 | `recentSearches` | [] (key absent) | The last 20 searches meant on this device (#1462), newest first, as the text of the box: never in the library file (see [search](search.md#recent-and-saved-searches)) |
 | `todoCollapsedSections` | `{done}` | The todo list's sections folded on this device, by section id (#1003): Done starts folded, and an empty set leaves every section open |
 | `treeView` | `list` | How the Notes pane shows a folder: `list` (the tree) or `grid` |
-| `treeBoxes` | false | A check box at the end of every row of the Notes list, on a desktop (**Settings → Appearance → Checkboxes always visible**, #1549); kept on the device, and not offered on a phone or a tablet, which have the selection (see [organization](organization.md#the-tree)) |
+| `treeBoxes` | false | A check box at the end of every row of the Notes list, on a desktop (**Settings → Look and reading → Checkboxes always visible**, #1549); kept on the device, and not offered on a phone or a tablet, which have the selection (see [organization](organization.md#the-tree)) |
 | `pinnedCollapsed` | false | Tree's pinned section rolled up |
 | `lineNumbers` | true | Editor row-number column |
 | `readableLineLength` | true | Keep a note's text in a centred column |
@@ -307,7 +325,7 @@ leave the file at its next write.
 | `epubFont` | `literata` | The books' face: `literata`, `serif`, `sans` or `mono` |
 | `epubProgress` | `chapter` | What the books' progress line shows: `chapter`, `book` or `time` (the time left); also set by a tap on the line |
 | `epubTextScale` | 1.0 | The books' text size (0.8–2.5, wider than the note's); also set by a pinch over a book and, with a book on screen, by the zoom keys and commands |
-| `epubShowClock` | false | Full screen shows the time of day over the book, in a small line at the top, where the status bar was (**Settings → Appearance**, or the **Aa** sheet while reading, #1414) |
+| `epubShowClock` | false | Full screen shows the time of day over the book, in a small line at the top, where the status bar was (**Settings → Look and reading**, or the **Aa** sheet while reading, #1414) |
 | `epubShowBattery` | false | Full screen shows the battery level beside the clock, on its own switch; a device without a battery, or one that cannot read it, shows none |
 | `comicTheme` | none (= the app's) | The theme the comics wear (#1420): a theme id, a shipped one or `custom:…` |
 | `comicBrightness` | none (= the app's) | The comics' brightness: `system`, `day` or `night` |

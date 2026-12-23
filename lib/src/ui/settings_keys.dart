@@ -20,7 +20,7 @@ import 'package:niman/src/core/settings/library_features.dart';
 
 /// The key of every settings row that can be searched for.
 abstract final class SettingsKeys {
-  // Appearance.
+  // Look and reading.
   static const language = Key('language-choice');
   static const weekStart = Key('week-start-setting');
   static const uiTextScale = Key('ui-text-scale-setting');

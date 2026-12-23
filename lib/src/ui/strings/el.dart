@@ -214,7 +214,7 @@ final class GreekStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Εμφάνιση';
+  String get settingsSectionAppearance => 'Εμφάνιση και ανάγνωση';
   @override
   String get settingsSectionEditor => 'Επεξεργαστής';
   @override
@@ -230,6 +230,8 @@ final class GreekStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'ισχύει μόνο για αυτή τη βιβλιοθήκη';
   @override
+  String get settingsGroupAppHint => 'ισχύει για όλες τις βιβλιοθήκες';
+  @override
   String get settingsAreaGeneral => 'Γενικά';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -239,6 +241,8 @@ final class GreekStrings extends Strings {
   String get settingsAreaHelp => 'Βοήθεια και πληροφορίες';
   @override
   String get settingsHelpHint => 'Εντολές, σκονάκι Markdown, αλλαγές, διάγνωση';
+  @override
+  String get settingsAppearanceHint => 'Κείμενο, βιβλία, κόμικς';
   @override
   String get settingsSectionDiagnostics => 'Διάγνωση';
   @override
@@ -264,6 +268,8 @@ final class GreekStrings extends Strings {
   String get settingsSectionImport => 'Εισαγωγή';
   @override
   String get settingsSectionConvert => 'Μετατροπή';
+  @override
+  String get settingsSectionCalendars => 'Ημερολόγια';
   @override
   String get settingsScopeDevice => 'μόνο σε αυτή τη συσκευή';
   @override

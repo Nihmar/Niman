@@ -209,7 +209,7 @@ final class SlovakStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Vzhľad';
+  String get settingsSectionAppearance => 'Vzhľad a čítanie';
   @override
   String get settingsSectionEditor => 'Editor';
   @override
@@ -225,6 +225,8 @@ final class SlovakStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'platí len pre túto knižnicu';
   @override
+  String get settingsGroupAppHint => 'platí pre všetky knižnice';
+  @override
   String get settingsAreaGeneral => 'Všeobecné';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -235,6 +237,8 @@ final class SlovakStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Príkazy, ťahák k Markdownu, changelog, diagnostika';
+  @override
+  String get settingsAppearanceHint => 'Text, knihy, komiksy';
   @override
   String get settingsSectionDiagnostics => 'Diagnostika';
   @override
@@ -258,6 +262,8 @@ final class SlovakStrings extends Strings {
   String get settingsSectionImport => 'Import';
   @override
   String get settingsSectionConvert => 'Prevod';
+  @override
+  String get settingsSectionCalendars => 'Kalendáre';
   @override
   String get settingsScopeDevice => 'len v tomto zariadení';
   @override

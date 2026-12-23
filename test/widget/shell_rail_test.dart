@@ -484,12 +484,12 @@ void main() {
     await settle(tester);
     final window = find.byKey(const Key('settings-window'));
     expect(window, findsOne);
-    // Two columns (#172): Appearance is listed on the left and, as the
+    // Two columns (#172): General is listed on the left and, as the
     // first area, shown on the right.
     expect(
       find.descendant(
         of: window,
-        matching: find.text(AppStrings.settingsSectionAppearance),
+        matching: find.text(AppStrings.settingsAreaGeneral),
       ),
       findsNWidgets(2),
     );

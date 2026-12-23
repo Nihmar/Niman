@@ -211,7 +211,7 @@ final class RomanianStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Aspect';
+  String get settingsSectionAppearance => 'Aspect și citire';
   @override
   String get settingsSectionEditor => 'Editor';
   @override
@@ -227,6 +227,8 @@ final class RomanianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'se aplică numai acestei biblioteci';
   @override
+  String get settingsGroupAppHint => 'se aplică tuturor bibliotecilor';
+  @override
   String get settingsAreaGeneral => 'General';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -237,6 +239,8 @@ final class RomanianStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Comenzi, fițuică Markdown, jurnalul modificărilor, diagnostic';
+  @override
+  String get settingsAppearanceHint => 'Text, cărți, benzi desenate';
   @override
   String get settingsSectionDiagnostics => 'Diagnostic';
   @override
@@ -261,6 +265,8 @@ final class RomanianStrings extends Strings {
   String get settingsSectionImport => 'Importare';
   @override
   String get settingsSectionConvert => 'Conversie';
+  @override
+  String get settingsSectionCalendars => 'Calendare';
   @override
   String get settingsScopeDevice => 'numai pe acest dispozitiv';
   @override

@@ -428,7 +428,7 @@ While it is on:
   count says so — unlike the desktop's own marks above, which a folded
   folder lets go of. A row deleted or moved away is let go of in both.
 
-**Checkboxes always visible (desktops).** **Settings → Appearance →
+**Checkboxes always visible (desktops).** **Settings → Look and reading →
 Checkboxes always visible** (off by default, kept on this device) puts a check
 box at the end of every row of the Notes list, in a slot of its own, and of
 every tile of the grid. A click on the box marks or unmarks the row; a plain
@@ -742,7 +742,7 @@ library.
   jumps within it, a web link opens in the browser.
 - Books have **a look of their own**, apart from the notes: **Aa** (on
   the book's row on a tablet and a desktop, in its **⋯** sheet on a
-  phone) opens it, and so does Settings → Appearance →
+  phone) opens it, and so does Settings → Look and reading →
   **Book appearance**, on the same values. **Theme** is any of the app's
   themes, your own included, or *Same as the app*; **Brightness** is
   light, dark, the system's, or the app's; the **font** is Literata (a
@@ -839,7 +839,7 @@ library.
 - **The clock and the battery**: full screen has no system status bar, so
   the book can carry the time of day and the battery level in its place.
   Each has its own switch — **Time in full screen** and **Battery in full
-  screen** — in **Settings → Appearance** under the books' look, and in
+  screen** — in **Settings → Look and reading** under the books' look, and in
   the **Aa** sheet while a book is open, so the change shows at once. The
   two sit in a small line at the top, where the status bar was, the clock
   at one end and the battery at the other, and keep up as the book is
@@ -988,7 +988,7 @@ read safely is refused with a message.
   book's, and synced with it.
 - **The comics' look** is their own, apart from the books': the look
   button on the comic's row (in its **⋯** sheet on a phone) opens it, and
-  so does Settings → Appearance → **Comic appearance**. At the top,
+  so does Settings → Look and reading → **Comic appearance**. At the top,
   **Applies to** says what a change touches:
   - **All comics in this library**: theme and brightness, how the pages
     are read (one at a time or the stream), how wide the stream's pages are,
@@ -1446,7 +1446,7 @@ Android, are
 - **Its look is its own**: the **Aa** button opens the same sheet, and the
   choices are kept on this device for the books read this way. The first
   time, the look is the one that showed when the book opened — the open
-  library's, or the default. **Settings → Appearance → Book appearance** is
+  library's, or the default. **Settings → Look and reading → Book appearance** is
   the library's and is left as it was.
 - **No annotations, no highlights, no link to a place.** They need a note
   beside the book and a link by its place in the library, and a book

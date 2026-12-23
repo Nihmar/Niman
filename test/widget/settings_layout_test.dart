@@ -7,12 +7,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_config.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/dictionary/dictionary_providers.dart';
+import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/ui/close_to_tray.dart';
 import 'package:niman/src/ui/keyboard_presence.dart';
@@ -20,6 +22,7 @@ import 'package:niman/src/ui/keyboard_shortcuts.dart';
 import 'package:niman/src/ui/settings.dart';
 import 'package:niman/src/ui/settings_area_rows.dart';
 import 'package:niman/src/ui/settings_areas.dart';
+import 'package:niman/src/ui/settings_group_heading.dart';
 import 'package:niman/src/ui/settings_help.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
@@ -104,6 +107,88 @@ void main() {
     }
     // The About section is gone: its rows sit in Help and info.
     expect(find.text('About'), findsNothing);
+  });
+
+  testWidgets('the list is what the app is for every library, then what is '
+      "this one's", (tester) async {
+    await pump(tester);
+    // The rows of the list itself, by their place in it.
+    List<String> under(SettingsGroup group) => [
+      for (final area in settingsAreas(
+        controller: controller,
+        spellCheck: null,
+        transcription: null,
+        keyboardAttached: true,
+      ))
+        if (area.group == group) area.id.name,
+    ];
+    expect(under(SettingsGroup.app), [
+      'general',
+      'themes',
+      'shortcuts',
+      'dictionaries',
+      'help',
+    ]);
+    expect(under(SettingsGroup.library), [
+      'features',
+      'appearance',
+      'editor',
+      'folders',
+      'navigation',
+      'journal',
+      'study',
+      'catalogs',
+      'trashHistory',
+      'index',
+      'transfer',
+    ]);
+
+    // Two headings in one style, each with what its settings apply to on the
+    // line of its name.
+    final headings = tester
+        .widgetList<SettingsGroupHeading>(find.byType(SettingsGroupHeading))
+        .toList();
+    expect(
+      [for (final heading in headings) heading.hint],
+      [AppStrings.settingsGroupAppHint, AppStrings.settingsGroupLibraryHint],
+    );
+    double top(Finder finder) => tester.getTopLeft(finder).dy;
+    final library = find.byType(SettingsGroupHeading).last;
+    final help = find.text(AppStrings.settingsAreaHelp);
+    expect(top(library), greaterThan(top(help)));
+    expect(top(library), lessThan(top(find.text(AppStrings.featuresTitle))));
+  });
+
+  testWidgets('Look and reading says which rows stay on this device, under '
+      "the library's name", (tester) async {
+    await pump(tester);
+    await openArea(tester, const Key('settings-area-appearance'));
+    // Of this library, all of them: its name is under the title.
+    expect(
+      find.descendant(
+        of: find.byType(AppBar),
+        matching: find.text(AppStrings.settingsGroupLibrary('library')),
+      ),
+      findsOne,
+    );
+    final scopes = {
+      for (final section in tester.widgetList<SettingsSection>(
+        find.byType(SettingsSection),
+      ))
+        section.title: section.scope,
+    };
+    expect(scopes, {
+      AppStrings.themeEditorChrome: SettingsScope.device,
+      AppStrings.settingsSectionCalendars: SettingsScope.library,
+      AppStrings.tabShelf: SettingsScope.device,
+      AppStrings.shelfComics: SettingsScope.device,
+    });
+    // As the values are kept: a caption that says otherwise is a lie.
+    expect(LibraryConfig.deviceKeys, contains('uiTextScale'));
+    expect(LibraryConfig.deviceKeys, contains('treeBoxes'));
+    expect(LibraryConfig.deviceKeys, isNot(contains('weekStart')));
+    expect(LibraryConfig.deviceKeys, containsAll(EpubLook.keys));
+    expect(LibraryConfig.deviceKeys, containsAll(ComicLook.keys));
   });
 
   testWidgets('General holds the language, the tray and the updates', (

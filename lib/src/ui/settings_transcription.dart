@@ -8,8 +8,7 @@ import 'package:niman/src/ui/transcription/transcription_settings_section.dart';
 /// The Transcription area of the settings home (issue #104): the default
 /// model and the recordings' language.
 ///
-/// App-wide, like the models it points at, but under the library group:
-/// that is where the voice notes it transcribes live.
+/// App-wide, like the models it points at.
 final class SettingsTranscriptionScreen extends StatelessWidget {
   /// Creates the screen over the installation's [models].
   const new({
@@ -19,7 +18,7 @@ final class SettingsTranscriptionScreen extends StatelessWidget {
     super.key,
   });
 
-  /// The session the screen's library name comes from.
+  /// The session holding the settings.
   final LibrarySession controller;
 
   /// The installation's transcription models and settings.
@@ -33,7 +32,6 @@ final class SettingsTranscriptionScreen extends StatelessWidget {
     return SettingsAreaShell(
       title: AppStrings.settingsSectionTranscription,
       controller: controller,
-      library: true,
       highlight: highlight,
       body: ListView(
         padding: const EdgeInsets.only(bottom: 16),

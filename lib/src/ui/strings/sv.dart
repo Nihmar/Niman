@@ -204,7 +204,7 @@ final class SwedishStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Utseende';
+  String get settingsSectionAppearance => 'Utseende och läsning';
   @override
   String get settingsSectionEditor => 'Editor';
   @override
@@ -220,6 +220,8 @@ final class SwedishStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'gäller bara för det här biblioteket';
   @override
+  String get settingsGroupAppHint => 'gäller för alla bibliotek';
+  @override
   String get settingsAreaGeneral => 'Allmänt';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -230,6 +232,8 @@ final class SwedishStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Kommandon, Markdown-fusklapp, ändringslogg, diagnostik';
+  @override
+  String get settingsAppearanceHint => 'Text, böcker, serier';
   @override
   String get settingsSectionDiagnostics => 'Diagnostik';
   @override
@@ -256,6 +260,8 @@ final class SwedishStrings extends Strings {
   String get settingsSectionImport => 'Importera';
   @override
   String get settingsSectionConvert => 'Konvertera';
+  @override
+  String get settingsSectionCalendars => 'Kalendrar';
   @override
   String get settingsScopeDevice => 'bara på den här enheten';
   @override

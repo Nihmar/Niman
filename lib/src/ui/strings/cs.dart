@@ -207,7 +207,7 @@ final class CzechStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Vzhled';
+  String get settingsSectionAppearance => 'Vzhled a čtení';
   @override
   String get settingsSectionEditor => 'Editor';
   @override
@@ -223,6 +223,8 @@ final class CzechStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'platí jen pro tuto knihovnu';
   @override
+  String get settingsGroupAppHint => 'platí pro všechny knihovny';
+  @override
   String get settingsAreaGeneral => 'Obecné';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -233,6 +235,8 @@ final class CzechStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Příkazy, tahák k Markdownu, changelog, diagnostika';
+  @override
+  String get settingsAppearanceHint => 'Text, knihy, komiksy';
   @override
   String get settingsSectionDiagnostics => 'Diagnostika';
   @override
@@ -256,6 +260,8 @@ final class CzechStrings extends Strings {
   String get settingsSectionImport => 'Import';
   @override
   String get settingsSectionConvert => 'Převod';
+  @override
+  String get settingsSectionCalendars => 'Kalendáře';
   @override
   String get settingsScopeDevice => 'jen na tomto zařízení';
   @override

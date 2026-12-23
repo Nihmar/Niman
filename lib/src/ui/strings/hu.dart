@@ -205,7 +205,7 @@ final class HungarianStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Megjelenés';
+  String get settingsSectionAppearance => 'Megjelenés és olvasás';
   @override
   String get settingsSectionEditor => 'Szerkesztő';
   @override
@@ -221,6 +221,8 @@ final class HungarianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'csak ehhez a könyvtárhoz van';
   @override
+  String get settingsGroupAppHint => 'minden könyvtárra érvényes';
+  @override
   String get settingsAreaGeneral => 'Általános';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -231,6 +233,8 @@ final class HungarianStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Parancsok, Markdown puska, változási napló, diagnosztika';
+  @override
+  String get settingsAppearanceHint => 'Szöveg, könyvek, képregények';
   @override
   String get settingsSectionDiagnostics => 'Diagnosztika';
   @override
@@ -255,6 +259,8 @@ final class HungarianStrings extends Strings {
   String get settingsSectionImport => 'Importálás';
   @override
   String get settingsSectionConvert => 'Átalakítás';
+  @override
+  String get settingsSectionCalendars => 'Naptárak';
   @override
   String get settingsScopeDevice => 'csak ezen az eszközön';
   @override

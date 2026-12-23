@@ -57,6 +57,7 @@ final class _ToolbarSettingsScreenState extends State<ToolbarSettingsScreen> {
     return SettingsAreaShell(
       title: AppStrings.toolbarSettingsTitle,
       controller: widget.controller,
+      library: true,
       body: !_loaded
           ? const Center(child: CircularProgressIndicator())
           : ReorderableListView.builder(

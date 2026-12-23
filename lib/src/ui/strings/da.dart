@@ -206,7 +206,7 @@ final class DanishStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Udseende';
+  String get settingsSectionAppearance => 'Udseende og læsning';
   @override
   String get settingsSectionEditor => 'Editor';
   @override
@@ -222,6 +222,8 @@ final class DanishStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'gælder kun for dette bibliotek';
   @override
+  String get settingsGroupAppHint => 'gælder for alle biblioteker';
+  @override
   String get settingsAreaGeneral => 'Generelt';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -232,6 +234,8 @@ final class DanishStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Kommandoer, Markdown-snydeark, ændringslog, diagnostik';
+  @override
+  String get settingsAppearanceHint => 'Tekst, bøger, tegneserier';
   @override
   String get settingsSectionDiagnostics => 'Diagnostik';
   @override
@@ -256,6 +260,8 @@ final class DanishStrings extends Strings {
   String get settingsSectionImport => 'Import';
   @override
   String get settingsSectionConvert => 'Konvertering';
+  @override
+  String get settingsSectionCalendars => 'Kalendere';
   @override
   String get settingsScopeDevice => 'kun på denne enhed';
   @override

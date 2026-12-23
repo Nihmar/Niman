@@ -200,7 +200,7 @@ final class EstonianStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Välimus';
+  String get settingsSectionAppearance => 'Välimus ja lugemine';
   @override
   String get settingsSectionEditor => 'Redaktor';
   @override
@@ -216,6 +216,8 @@ final class EstonianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'kehtib ainult selle kogu puhul';
   @override
+  String get settingsGroupAppHint => 'kehtib kõigi kogude puhul';
+  @override
   String get settingsAreaGeneral => 'Üldine';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -226,6 +228,8 @@ final class EstonianStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Käsud, Markdowni spikker, muudatuste logi, diagnostika';
+  @override
+  String get settingsAppearanceHint => 'Tekst, raamatud, koomiksid';
   @override
   String get settingsSectionDiagnostics => 'Diagnostika';
   @override
@@ -249,6 +253,8 @@ final class EstonianStrings extends Strings {
   String get settingsSectionImport => 'Import';
   @override
   String get settingsSectionConvert => 'Teisendamine';
+  @override
+  String get settingsSectionCalendars => 'Kalendrid';
   @override
   String get settingsScopeDevice => 'ainult selles seadmes';
   @override

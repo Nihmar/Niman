@@ -206,7 +206,7 @@ final class BelarusianStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Знешні выгляд';
+  String get settingsSectionAppearance => 'Выгляд і чытанне';
   @override
   String get settingsSectionEditor => 'Рэдактар';
   @override
@@ -223,6 +223,8 @@ final class BelarusianStrings extends Strings {
   String get settingsGroupLibraryHint =>
       'дзейнічае толькі для гэтай бібліятэкі';
   @override
+  String get settingsGroupAppHint => 'дзейнічае для ўсіх бібліятэк';
+  @override
   String get settingsAreaGeneral => 'Агульныя';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -233,6 +235,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Каманды, шпаргалка па Markdown, журнал змен, дыягностыка';
+  @override
+  String get settingsAppearanceHint => 'Тэкст, кнігі, коміксы';
   @override
   String get settingsSectionDiagnostics => 'Дыягностыка';
   @override
@@ -256,6 +260,8 @@ final class BelarusianStrings extends Strings {
   String get settingsSectionImport => 'Імпарт';
   @override
   String get settingsSectionConvert => 'Пераўтварэнне';
+  @override
+  String get settingsSectionCalendars => 'Календары';
   @override
   String get settingsScopeDevice => 'толькі на гэтай прыладзе';
   @override

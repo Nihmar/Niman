@@ -14,15 +14,16 @@ import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
+import 'package:niman/src/ui/settings_rows_section.dart';
 import 'package:niman/src/ui/settings_slider_row.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tree_boxes.dart';
 
-/// The Appearance area of the settings home (issue #104): the app's own
-/// look — language, the interface text size, the books' own look (#280), the
-/// comics' (#1420)
-/// and, on the desktops, what the window's × does. The colors have their
-/// own area (issue #269).
+/// The Look and reading area of the settings (issue #104): how large the
+/// interface reads, the day the calendars start on, the books' own look (#280)
+/// and the comics' (#1420). The library's, and all but the calendars' day kept
+/// on this device: each section says which. The colors have their own area
+/// (issue #269).
 final class SettingsAppearanceScreen extends StatefulWidget {
   /// Creates the screen for [controller]'s library session.
   const new({required this.controller, this.highlight, super.key});
@@ -154,99 +155,127 @@ final class _SettingsAppearanceScreenState
     return SettingsAreaShell(
       title: AppStrings.settingsSectionAppearance,
       controller: widget.controller,
+      library: true,
       highlight: widget.highlight,
       body: ListView(
         padding: const EdgeInsets.only(bottom: 16),
         children: [
-          HighlightRow(
-            key: SettingsKeys.weekStart,
-            child: SettingsValueRow(
-              title: AppStrings.weekStartTitle,
-              subtitle: AppStrings.weekStartSubtitle,
-              value: AppStrings.weekStartName(_weekStart),
-              onTap: () => unawaited(_chooseWeekStart()),
-            ),
-          ),
-          HighlightRow(
-            key: SettingsKeys.uiTextScale,
-            // A desktop's slider sits in the row (#712).
-            child: pointerDense(Theme.of(context))
-                ? SettingsSliderRow(
-                    sliderKey: const Key('ui-text-scale-slider'),
-                    title: AppStrings.uiTextScaleTitle,
-                    subtitle: AppStrings.uiTextScaleSubtitle,
-                    value: _uiTextScale,
-                    min: minTextScale,
-                    max: maxTextScale,
-                    divisions: _textScaleSteps,
-                    format: AppStrings.textScaleValue,
-                    onChanged: (scale) => unawaited(_setUiTextScale(scale)),
-                  )
-                : SettingsValueRow(
-                    title: AppStrings.uiTextScaleTitle,
-                    subtitle: AppStrings.uiTextScaleSubtitle,
-                    value: AppStrings.textScaleValue(_uiTextScale),
-                    onTap: () => unawaited(_chooseUiTextScale()),
+          SettingsRowsSection(
+            title: AppStrings.themeEditorChrome,
+            scope: SettingsScope.device,
+            rows: [
+              HighlightRow(
+                key: SettingsKeys.uiTextScale,
+                // A desktop's slider sits in the row (#712).
+                child: pointerDense(Theme.of(context))
+                    ? SettingsSliderRow(
+                        sliderKey: const Key('ui-text-scale-slider'),
+                        title: AppStrings.uiTextScaleTitle,
+                        subtitle: AppStrings.uiTextScaleSubtitle,
+                        value: _uiTextScale,
+                        min: minTextScale,
+                        max: maxTextScale,
+                        divisions: _textScaleSteps,
+                        format: AppStrings.textScaleValue,
+                        onChanged: (scale) => unawaited(_setUiTextScale(scale)),
+                      )
+                    : SettingsValueRow(
+                        title: AppStrings.uiTextScaleTitle,
+                        subtitle: AppStrings.uiTextScaleSubtitle,
+                        value: AppStrings.textScaleValue(_uiTextScale),
+                        onTap: () => unawaited(_chooseUiTextScale()),
+                      ),
+              ),
+              // The desktops only (#1549): a phone and a tablet select by
+              // touch, and show the boxes when they do.
+              if (offersTreeBoxes)
+                HighlightRow(
+                  key: SettingsKeys.treeBoxes,
+                  child: SettingsSwitchRow(
+                    title: AppStrings.treeBoxesTitle,
+                    description: AppStrings.treeBoxesSubtitle,
+                    value: _treeBoxes,
+                    onChanged: (value) =>
+                        unawaited(_setTreeBoxes(enabled: value)),
                   ),
+                ),
+            ],
           ),
-          HighlightRow(
-            key: SettingsKeys.epubLook,
-            child: Builder(
-              builder: (row) => SettingsValueRow(
-                title: AppStrings.epubLookTitle,
-                subtitle: AppStrings.epubLookSubtitle,
-                value: epubLookSummary(_epubLook),
-                onTap: () => unawaited(_editEpubLook(menuAnchorOf(row))),
+          SettingsRowsSection(
+            title: AppStrings.settingsSectionCalendars,
+            scope: SettingsScope.library,
+            rows: [
+              HighlightRow(
+                key: SettingsKeys.weekStart,
+                child: SettingsValueRow(
+                  title: AppStrings.weekStartTitle,
+                  subtitle: AppStrings.weekStartSubtitle,
+                  value: AppStrings.weekStartName(_weekStart),
+                  onTap: () => unawaited(_chooseWeekStart()),
+                ),
               ),
-            ),
+            ],
           ),
-          // The comics' own look (#1420): the sheet holds the clock and the
-          // battery too, which the books have rows of their own for.
-          HighlightRow(
-            key: SettingsKeys.comicLook,
-            child: Builder(
-              builder: (row) => SettingsValueRow(
-                title: AppStrings.comicLookTitle,
-                subtitle: AppStrings.comicLookSubtitle,
-                value: comicLookSummary(_comicLook),
-                onTap: () => unawaited(_editComicLook(menuAnchorOf(row))),
+          SettingsRowsSection(
+            title: AppStrings.tabShelf,
+            scope: SettingsScope.device,
+            rows: [
+              HighlightRow(
+                key: SettingsKeys.epubLook,
+                child: Builder(
+                  builder: (row) => SettingsValueRow(
+                    title: AppStrings.epubLookTitle,
+                    subtitle: AppStrings.epubLookSubtitle,
+                    value: epubLookSummary(_epubLook),
+                    onTap: () => unawaited(_editEpubLook(menuAnchorOf(row))),
+                  ),
+                ),
               ),
-            ),
-          ),
-          // Full screen has no system status bar (#1414): the reader asks
-          // here for the clock and the battery on the book instead.
-          HighlightRow(
-            key: SettingsKeys.epubStatusClock,
-            child: SettingsSwitchRow(
-              title: AppStrings.epubStatusClockTitle,
-              description: AppStrings.epubStatusSubtitle,
-              value: _epubLook.showClock,
-              onChanged: (on) =>
-                  unawaited(_setEpubLook(_epubLook.copyWith(showClock: on))),
-            ),
-          ),
-          HighlightRow(
-            key: SettingsKeys.epubStatusBattery,
-            child: SettingsSwitchRow(
-              title: AppStrings.epubStatusBatteryTitle,
-              description: AppStrings.epubStatusSubtitle,
-              value: _epubLook.showBattery,
-              onChanged: (on) =>
-                  unawaited(_setEpubLook(_epubLook.copyWith(showBattery: on))),
-            ),
-          ),
-          // The desktops only (#1549): a phone and a tablet select by touch,
-          // and show the boxes when they do.
-          if (offersTreeBoxes)
-            HighlightRow(
-              key: SettingsKeys.treeBoxes,
-              child: SettingsSwitchRow(
-                title: AppStrings.treeBoxesTitle,
-                description: AppStrings.treeBoxesSubtitle,
-                value: _treeBoxes,
-                onChanged: (value) => unawaited(_setTreeBoxes(enabled: value)),
+              // Full screen has no system status bar (#1414): the reader asks
+              // here for the clock and the battery on the book instead.
+              HighlightRow(
+                key: SettingsKeys.epubStatusClock,
+                child: SettingsSwitchRow(
+                  title: AppStrings.epubStatusClockTitle,
+                  description: AppStrings.epubStatusSubtitle,
+                  value: _epubLook.showClock,
+                  onChanged: (on) => unawaited(
+                    _setEpubLook(_epubLook.copyWith(showClock: on)),
+                  ),
+                ),
               ),
-            ),
+              HighlightRow(
+                key: SettingsKeys.epubStatusBattery,
+                child: SettingsSwitchRow(
+                  title: AppStrings.epubStatusBatteryTitle,
+                  description: AppStrings.epubStatusSubtitle,
+                  value: _epubLook.showBattery,
+                  onChanged: (on) => unawaited(
+                    _setEpubLook(_epubLook.copyWith(showBattery: on)),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          SettingsRowsSection(
+            title: AppStrings.shelfComics,
+            scope: SettingsScope.device,
+            rows: [
+              // The comics' own look (#1420): the sheet holds the clock and the
+              // battery too, which the books have rows of their own for.
+              HighlightRow(
+                key: SettingsKeys.comicLook,
+                child: Builder(
+                  builder: (row) => SettingsValueRow(
+                    title: AppStrings.comicLookTitle,
+                    subtitle: AppStrings.comicLookSubtitle,
+                    value: comicLookSummary(_comicLook),
+                    onTap: () => unawaited(_editComicLook(menuAnchorOf(row))),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

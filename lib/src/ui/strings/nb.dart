@@ -204,7 +204,7 @@ final class NorwegianStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Utseende';
+  String get settingsSectionAppearance => 'Utseende og lesing';
   @override
   String get settingsSectionEditor => 'Editor';
   @override
@@ -220,6 +220,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'gjelder bare for dette biblioteket';
   @override
+  String get settingsGroupAppHint => 'gjelder for alle biblioteker';
+  @override
   String get settingsAreaGeneral => 'Generelt';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -230,6 +232,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Kommandoer, Markdown-jukselapp, endringslogg, diagnostikk';
+  @override
+  String get settingsAppearanceHint => 'Tekst, bøker, tegneserier';
   @override
   String get settingsSectionDiagnostics => 'Diagnostikk';
   @override
@@ -254,6 +258,8 @@ final class NorwegianStrings extends Strings {
   String get settingsSectionImport => 'Import';
   @override
   String get settingsSectionConvert => 'Konvertering';
+  @override
+  String get settingsSectionCalendars => 'Kalendere';
   @override
   String get settingsScopeDevice => 'bare på denne enheten';
   @override

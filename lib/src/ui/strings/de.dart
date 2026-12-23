@@ -211,7 +211,7 @@ final class GermanStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Erscheinungsbild';
+  String get settingsSectionAppearance => 'Aussehen und Lesen';
   @override
   String get settingsSectionEditor => 'Editor';
   @override
@@ -227,6 +227,8 @@ final class GermanStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'gilt nur für diese Bibliothek';
   @override
+  String get settingsGroupAppHint => 'gilt für alle Bibliotheken';
+  @override
   String get settingsAreaGeneral => 'Allgemein';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -237,6 +239,8 @@ final class GermanStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Befehle, Markdown-Spickzettel, Änderungsprotokoll, Diagnose';
+  @override
+  String get settingsAppearanceHint => 'Text, Bücher, Comics';
   @override
   String get settingsSectionDiagnostics => 'Diagnose';
   @override
@@ -262,6 +266,8 @@ final class GermanStrings extends Strings {
   String get settingsSectionImport => 'Importieren';
   @override
   String get settingsSectionConvert => 'Umwandeln';
+  @override
+  String get settingsSectionCalendars => 'Kalender';
   @override
   String get settingsScopeDevice => 'nur auf diesem Gerät';
   @override

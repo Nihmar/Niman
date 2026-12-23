@@ -204,7 +204,7 @@ final class BasqueStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Itxura';
+  String get settingsSectionAppearance => 'Itxura eta irakurketa';
   @override
   String get settingsSectionEditor => 'Erreditorra';
   @override
@@ -220,6 +220,8 @@ final class BasqueStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'soilik honi balio du';
   @override
+  String get settingsGroupAppHint => 'liburutegi guztietarako balio du';
+  @override
   String get settingsAreaGeneral => 'Orokorra';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -230,6 +232,8 @@ final class BasqueStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Komandoak, Markdown gida, aldaketen erregistroa, diagnostikoa';
+  @override
+  String get settingsAppearanceHint => 'Testua, liburuak, komikiak';
   @override
   String get settingsSectionDiagnostics => 'Diagnostikoa';
   @override
@@ -255,6 +259,8 @@ final class BasqueStrings extends Strings {
   String get settingsSectionImport => 'Inportatu';
   @override
   String get settingsSectionConvert => 'Bihurtu';
+  @override
+  String get settingsSectionCalendars => 'Egutegiak';
   @override
   String get settingsScopeDevice => 'gailu honetan soilik';
   @override

@@ -2,6 +2,7 @@
 // the areas on the left, the selected area on the right — with no
 // navigation between them. The phone keeps its list of screens.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/keyboard_presence.dart';
@@ -28,8 +29,10 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(body: SettingsTab(controller: controller)),
+      ProviderScope(
+        child: MaterialApp(
+          home: Scaffold(body: SettingsTab(controller: controller)),
+        ),
       ),
     );
     await tester.pumpAndSettle();

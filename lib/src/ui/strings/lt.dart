@@ -209,7 +209,7 @@ final class LithuanianStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Išvaizda';
+  String get settingsSectionAppearance => 'Išvaizda ir skaitymas';
   @override
   String get settingsSectionEditor => 'Redaktorius';
   @override
@@ -225,6 +225,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'taiko tik šiai bibliotekai';
   @override
+  String get settingsGroupAppHint => 'taikoma visoms bibliotekoms';
+  @override
   String get settingsAreaGeneral => 'Bendrieji';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -235,6 +237,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Komandos, Markdown atmintinė, pakeitimų žurnalas, diagnostika';
+  @override
+  String get settingsAppearanceHint => 'Tekstas, knygos, komiksai';
   @override
   String get settingsSectionDiagnostics => 'Diagnostika';
   @override
@@ -258,6 +262,8 @@ final class LithuanianStrings extends Strings {
   String get settingsSectionImport => 'Importas';
   @override
   String get settingsSectionConvert => 'Konvertavimas';
+  @override
+  String get settingsSectionCalendars => 'Kalendoriai';
   @override
   String get settingsScopeDevice => 'tik šiame įrenginyje';
   @override

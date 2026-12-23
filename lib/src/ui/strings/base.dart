@@ -98,6 +98,7 @@ abstract base class Strings {
   String get settingsGroupApp;
   String settingsGroupLibrary(String name);
   String get settingsGroupLibraryHint;
+  String get settingsGroupAppHint;
   String get settingsAreaGeneral;
 
   /// Under General in the list: what is in it, `tray` where there is one.
@@ -106,6 +107,9 @@ abstract base class Strings {
 
   /// Under Help and info in the list: what is in it.
   String get settingsHelpHint;
+
+  /// Under Look and reading in the list, with the readers on.
+  String get settingsAppearanceHint;
   String get settingsSectionDiagnostics;
   String get settingsAreaJournal;
 
@@ -123,6 +127,7 @@ abstract base class Strings {
   String get settingsAreaTransfer;
   String get settingsSectionImport;
   String get settingsSectionConvert;
+  String get settingsSectionCalendars;
 
   // Under a settings section: where its rows are kept.
   String get settingsScopeDevice;

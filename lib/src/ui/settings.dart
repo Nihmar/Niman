@@ -9,10 +9,10 @@ import 'package:niman/src/ui/keyboard_presence.dart';
 import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_area_rows.dart';
 import 'package:niman/src/ui/settings_areas.dart';
+import 'package:niman/src/ui/settings_group_heading.dart';
 import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/settings_library_rows.dart';
 import 'package:niman/src/ui/settings_navigation.dart';
-import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/settings_search.dart';
 import 'package:niman/src/ui/settings_search_results.dart';
 import 'package:niman/src/ui/settings_section_pane.dart';
@@ -21,8 +21,8 @@ import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:path/path.dart' as p;
 
 /// The settings home (issue #104): the areas a settings screen splits
-/// into, grouped by what they edit — the app, the library, and the app's
-/// own diagnostics — each opening its own screen.
+/// into, grouped by what they apply to — the app, for every library, and the
+/// open library — each opening its own screen.
 ///
 /// The settings content, embedded as the Settings tab (bottom bar on
 /// narrow, rail on wide).
@@ -262,7 +262,6 @@ final class _SettingsBodyState extends State<SettingsBody> {
   @override
   Widget build(BuildContext context) {
     final controller = widget.controller;
-    final theme = Theme.of(context);
     final libraryName = _libraryName;
     final keyboardAttached = _keyboard.attached;
     return ListenableBuilder(
@@ -312,7 +311,6 @@ final class _SettingsBodyState extends State<SettingsBody> {
                       child: _buildAreas(
                         context,
                         controller: controller,
-                        theme: theme,
                         libraryName: libraryName,
                         keyboardAttached: keyboardAttached,
                       ),
@@ -339,7 +337,6 @@ final class _SettingsBodyState extends State<SettingsBody> {
   Widget _buildAreas(
     BuildContext context, {
     required LibrarySession controller,
-    required ThemeData theme,
     required String? libraryName,
     required bool keyboardAttached,
   }) {
@@ -366,30 +363,15 @@ final class _SettingsBodyState extends State<SettingsBody> {
       key: const Key('settings-areas'),
       padding: const EdgeInsets.only(bottom: 16),
       children: [
-        SettingsSection(AppStrings.settingsGroupApp),
+        SettingsGroupHeading(
+          title: AppStrings.settingsGroupApp,
+          hint: AppStrings.settingsGroupAppHint,
+        ),
         for (final area in areas)
           if (area.group == SettingsGroup.app) row(area),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
-          // A Wrap, not a Row: a long library name next to its hint
-          // must flow onto the next line on a phone, never past the
-          // screen edge (the overflow the layout tests caught).
-          child: Wrap(
-            spacing: 4,
-            runSpacing: 2,
-            children: [
-              Text(
-                AppStrings.settingsGroupLibrary(libraryName ?? ''),
-                style: theme.textTheme.titleSmall,
-              ),
-              Text(
-                AppStrings.settingsGroupLibraryHint,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ],
-          ),
+        SettingsGroupHeading(
+          title: AppStrings.settingsGroupLibrary(libraryName ?? ''),
+          hint: AppStrings.settingsGroupLibraryHint,
         ),
         for (final area in areas)
           if (area.group == SettingsGroup.library) row(area),

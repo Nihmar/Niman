@@ -179,7 +179,7 @@ final class ChineseStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => '外观';
+  String get settingsSectionAppearance => '外观和阅读';
   @override
   String get settingsSectionEditor => '编辑器';
   @override
@@ -195,6 +195,8 @@ final class ChineseStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => '仅适用于此文库';
   @override
+  String get settingsGroupAppHint => '适用于所有文库';
+  @override
   String get settingsAreaGeneral => '通用';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -204,6 +206,8 @@ final class ChineseStrings extends Strings {
   String get settingsAreaHelp => '帮助和信息';
   @override
   String get settingsHelpHint => '命令、Markdown 速查表、更新日志、诊断';
+  @override
+  String get settingsAppearanceHint => '文字、书籍、漫画';
   @override
   String get settingsSectionDiagnostics => '诊断';
   @override
@@ -226,6 +230,8 @@ final class ChineseStrings extends Strings {
   String get settingsSectionImport => '导入';
   @override
   String get settingsSectionConvert => '转换';
+  @override
+  String get settingsSectionCalendars => '日历';
   @override
   String get settingsScopeDevice => '仅在此设备上';
   @override

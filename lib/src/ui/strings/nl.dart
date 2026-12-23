@@ -207,7 +207,7 @@ final class DutchStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Uiterlijk';
+  String get settingsSectionAppearance => 'Uiterlijk en lezen';
   @override
   String get settingsSectionEditor => 'Editor';
   @override
@@ -223,6 +223,8 @@ final class DutchStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'geldt alleen voor deze bibliotheek';
   @override
+  String get settingsGroupAppHint => 'geldt voor alle bibliotheken';
+  @override
   String get settingsAreaGeneral => 'Algemeen';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -233,6 +235,8 @@ final class DutchStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Opdrachten, Markdown-spiekbrief, wijzigingslog, diagnostiek';
+  @override
+  String get settingsAppearanceHint => 'Tekst, boeken, strips';
   @override
   String get settingsSectionDiagnostics => 'Diagnostiek';
   @override
@@ -258,6 +262,8 @@ final class DutchStrings extends Strings {
   String get settingsSectionImport => 'Importeren';
   @override
   String get settingsSectionConvert => 'Omzetten';
+  @override
+  String get settingsSectionCalendars => 'Kalenders';
   @override
   String get settingsScopeDevice => 'alleen op dit apparaat';
   @override

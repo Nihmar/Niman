@@ -210,7 +210,7 @@ final class PolishStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Wygląd';
+  String get settingsSectionAppearance => 'Wygląd i czytanie';
   @override
   String get settingsSectionEditor => 'Edytor';
   @override
@@ -226,6 +226,8 @@ final class PolishStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'dotyczy tylko tej biblioteki';
   @override
+  String get settingsGroupAppHint => 'dotyczy wszystkich bibliotek';
+  @override
   String get settingsAreaGeneral => 'Ogólne';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -236,6 +238,8 @@ final class PolishStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Polecenia, ściągawka Markdown, dziennik zmian, diagnostyka';
+  @override
+  String get settingsAppearanceHint => 'Tekst, książki, komiksy';
   @override
   String get settingsSectionDiagnostics => 'Diagnostyka';
   @override
@@ -261,6 +265,8 @@ final class PolishStrings extends Strings {
   String get settingsSectionImport => 'Import';
   @override
   String get settingsSectionConvert => 'Konwersja';
+  @override
+  String get settingsSectionCalendars => 'Kalendarze';
   @override
   String get settingsScopeDevice => 'tylko na tym urządzeniu';
   @override

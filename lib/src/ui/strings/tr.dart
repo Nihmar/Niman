@@ -202,7 +202,7 @@ final class TurkishStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Görünüm';
+  String get settingsSectionAppearance => 'Görünüm ve okuma';
   @override
   String get settingsSectionEditor => 'Düzenleyici';
   @override
@@ -218,6 +218,8 @@ final class TurkishStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'yalnızca bu kütüphaneye uygulanır';
   @override
+  String get settingsGroupAppHint => 'tüm kütüphanelere uygulanır';
+  @override
   String get settingsAreaGeneral => 'Genel';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -228,6 +230,8 @@ final class TurkishStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Komutlar, Markdown kopya kâğıdı, değişiklik geçmişi, teşhis';
+  @override
+  String get settingsAppearanceHint => 'Metin, kitaplar, çizgi romanlar';
   @override
   String get settingsSectionDiagnostics => 'Teşhis';
   @override
@@ -251,6 +255,8 @@ final class TurkishStrings extends Strings {
   String get settingsSectionImport => 'İçe aktarma';
   @override
   String get settingsSectionConvert => 'Dönüştürme';
+  @override
+  String get settingsSectionCalendars => 'Takvimler';
   @override
   String get settingsScopeDevice => 'yalnızca bu cihazda';
   @override

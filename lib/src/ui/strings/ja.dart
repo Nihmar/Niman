@@ -180,7 +180,7 @@ final class JapaneseStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => '外観';
+  String get settingsSectionAppearance => '外観と読書';
   @override
   String get settingsSectionEditor => 'エディタ';
   @override
@@ -196,6 +196,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'このライブラリにのみ適用';
   @override
+  String get settingsGroupAppHint => 'すべてのライブラリに適用';
+  @override
   String get settingsAreaGeneral => '一般';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -205,6 +207,8 @@ final class JapaneseStrings extends Strings {
   String get settingsAreaHelp => 'ヘルプと情報';
   @override
   String get settingsHelpHint => 'コマンド、Markdown チートシート、変更履歴、診断';
+  @override
+  String get settingsAppearanceHint => 'テキスト、本、コミック';
   @override
   String get settingsSectionDiagnostics => '診断';
   @override
@@ -227,6 +231,8 @@ final class JapaneseStrings extends Strings {
   String get settingsSectionImport => '読み込み';
   @override
   String get settingsSectionConvert => '変換';
+  @override
+  String get settingsSectionCalendars => 'カレンダー';
   @override
   String get settingsScopeDevice => 'このデバイスのみ';
   @override

@@ -210,7 +210,7 @@ final class BulgarianStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Външен вид';
+  String get settingsSectionAppearance => 'Изглед и четене';
   @override
   String get settingsSectionEditor => 'Редактор';
   @override
@@ -226,6 +226,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'важи само за тази библиотека';
   @override
+  String get settingsGroupAppHint => 'важи за всички библиотеки';
+  @override
   String get settingsAreaGeneral => 'Общи';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -236,6 +238,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Команди, пищов за Markdown, дневник на промените, диагностика';
+  @override
+  String get settingsAppearanceHint => 'Текст, книги, комикси';
   @override
   String get settingsSectionDiagnostics => 'Диагностика';
   @override
@@ -260,6 +264,8 @@ final class BulgarianStrings extends Strings {
   String get settingsSectionImport => 'Импортиране';
   @override
   String get settingsSectionConvert => 'Преобразуване';
+  @override
+  String get settingsSectionCalendars => 'Календари';
   @override
   String get settingsScopeDevice => 'само на това устройство';
   @override

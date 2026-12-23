@@ -205,7 +205,7 @@ final class LatvianStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Izskats';
+  String get settingsSectionAppearance => 'Izskats un lasīšana';
   @override
   String get settingsSectionEditor => 'Redaktors';
   @override
@@ -221,6 +221,8 @@ final class LatvianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'piemērojams tikai šai bibliotēkai';
   @override
+  String get settingsGroupAppHint => 'attiecas uz visām bibliotēkām';
+  @override
   String get settingsAreaGeneral => 'Vispārīgi';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -231,6 +233,8 @@ final class LatvianStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Komandas, Markdown špikeris, izmaiņu žurnāls, diagnostika';
+  @override
+  String get settingsAppearanceHint => 'Teksts, grāmatas, komiksi';
   @override
   String get settingsSectionDiagnostics => 'Diagnostika';
   @override
@@ -255,6 +259,8 @@ final class LatvianStrings extends Strings {
   String get settingsSectionImport => 'Importēšana';
   @override
   String get settingsSectionConvert => 'Pārvēršana';
+  @override
+  String get settingsSectionCalendars => 'Kalendāri';
   @override
   String get settingsScopeDevice => 'tikai šajā ierīcē';
   @override

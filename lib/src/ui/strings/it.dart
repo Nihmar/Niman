@@ -210,7 +210,7 @@ final class ItalianStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Aspetto';
+  String get settingsSectionAppearance => 'Aspetto e lettura';
   @override
   String get settingsSectionEditor => 'Editor';
   @override
@@ -226,6 +226,8 @@ final class ItalianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'vale solo per questa libreria';
   @override
+  String get settingsGroupAppHint => 'vale per tutte le librerie';
+  @override
   String get settingsAreaGeneral => 'Generale';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -236,6 +238,8 @@ final class ItalianStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Comandi, guida al Markdown, novità, diagnostica';
+  @override
+  String get settingsAppearanceHint => 'Testo, libri, fumetti';
   @override
   String get settingsSectionDiagnostics => 'Diagnostica';
   @override
@@ -260,6 +264,8 @@ final class ItalianStrings extends Strings {
   String get settingsSectionImport => 'Importa';
   @override
   String get settingsSectionConvert => 'Converti';
+  @override
+  String get settingsSectionCalendars => 'Calendari';
   @override
   String get settingsScopeDevice => 'solo su questo dispositivo';
   @override

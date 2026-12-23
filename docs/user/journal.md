@@ -57,7 +57,7 @@ The week starts on the system's first day — the one its region uses,
 whatever language the app or the system speaks (English set for Germany
 starts on Monday; on Windows, the first day the region settings name) —
 or on the day the library sets in
-**Settings → Appearance → First day of the week**; the task date panel
+**Settings → Look and reading → First day of the week**; the task date panel
 and the date picker follow the same day.
 
 - **Desktop** (a window wide enough for the side panel): the *Journal*
@@ -166,7 +166,7 @@ calendar file and `done.txt`:
   February finds only the leap years.
 - **Weekly review**: a week at a time — the week of today at first, the
   arrows moving by weeks, the first day being the library's
-  (**Settings → Appearance → First day of the week**) — with each day's
+  (**Settings → Look and reading → First day of the week**) — with each day's
   entry (its first words; a tap opens it), its events from
   [calendar.txt](#the-days-events) and the tasks completed on it
   (`done.txt`). Days with none of the three are left out; a week with

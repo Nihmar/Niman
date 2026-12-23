@@ -1,6 +1,6 @@
 # Features
 
-**Settings → Library → Features** is a switchboard for the open library:
+**Settings → Features** is a switchboard for the open library:
 what it uses. A feature turned off is gone from every place it showed —
 the rail and the bottom bar, the command palette, the keys, the menus, the
 toolbar, the Insert sheet, the Home, Settings — and its background work
@@ -97,8 +97,8 @@ a preset and selected when they match none.
   switch, and Journal and calendar goes only when Journal, Calendar and Todo
   are all off: until then it has the sections of those that are on. So does a row inside an area that stays: in **Folders and
   paths** the folders of the lists, the templates (with their placeholders),
-  the annotations and the captures, and the quick note; in **Appearance** the
-  look of the books and of the comics, with the full-screen clock and battery;
+  the annotations and the captures, and the quick note; in **Look and
+  reading** the look of the books and of the comics, with the full-screen clock and battery;
   in **Editor** *Convert HTML on paste* (Web capture's); in **Dictionaries**
   the language of a PDF; in **Journal and calendar** the template of an entry. The settings themselves are kept.
 - **Home.** A tile or button of a feature that is off is not drawn, and the

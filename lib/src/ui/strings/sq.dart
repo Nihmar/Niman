@@ -205,7 +205,7 @@ final class AlbanianStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Paraqitja';
+  String get settingsSectionAppearance => 'Pamja dhe leximi';
   @override
   String get settingsSectionEditor => 'Redaktues';
   @override
@@ -221,6 +221,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'vlen vetëm për këtë bibliotekë';
   @override
+  String get settingsGroupAppHint => 'vlen për të gjitha bibliotekat';
+  @override
   String get settingsAreaGeneral => 'Të përgjithshme';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -231,6 +233,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Komandat, përmbledhja e Markdown, ndryshimet, diagnostika';
+  @override
+  String get settingsAppearanceHint => 'Teksti, librat, komiket';
   @override
   String get settingsSectionDiagnostics => 'Diagnostika';
   @override
@@ -254,6 +258,8 @@ final class AlbanianStrings extends Strings {
   String get settingsSectionImport => 'Importimi';
   @override
   String get settingsSectionConvert => 'Shndërrimi';
+  @override
+  String get settingsSectionCalendars => 'Kalendarët';
   @override
   String get settingsScopeDevice => 'vetëm në këtë pajisje';
   @override

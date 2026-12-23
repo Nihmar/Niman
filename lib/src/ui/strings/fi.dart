@@ -203,7 +203,7 @@ final class FinnishStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Ulkoasu';
+  String get settingsSectionAppearance => 'Ulkoasu ja lukeminen';
   @override
   String get settingsSectionEditor => 'Muokkain';
   @override
@@ -219,6 +219,8 @@ final class FinnishStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'pätee vain tähän kirjastoon';
   @override
+  String get settingsGroupAppHint => 'pätee kaikkiin kirjastoihin';
+  @override
   String get settingsAreaGeneral => 'Yleiset';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -229,6 +231,8 @@ final class FinnishStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Komennot, Markdown-lunttilappu, muutoshistoria, diagnostiikka';
+  @override
+  String get settingsAppearanceHint => 'Teksti, kirjat, sarjakuvat';
   @override
   String get settingsSectionDiagnostics => 'Diagnostiikka';
   @override
@@ -253,6 +257,8 @@ final class FinnishStrings extends Strings {
   String get settingsSectionImport => 'Tuonti';
   @override
   String get settingsSectionConvert => 'Muunto';
+  @override
+  String get settingsSectionCalendars => 'Kalenterit';
   @override
   String get settingsScopeDevice => 'vain tällä laitteella';
   @override

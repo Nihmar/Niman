@@ -208,7 +208,7 @@ final class CroatianStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Izgled';
+  String get settingsSectionAppearance => 'Izgled i čitanje';
   @override
   String get settingsSectionEditor => 'Uređivač';
   @override
@@ -224,6 +224,8 @@ final class CroatianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'važi samo za ovu biblioteku';
   @override
+  String get settingsGroupAppHint => 'važi za sve biblioteke';
+  @override
   String get settingsAreaGeneral => 'Općenito';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -234,6 +236,8 @@ final class CroatianStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Naredbe, podsjetnik za Markdown, dnevnik promjena, dijagnostika';
+  @override
+  String get settingsAppearanceHint => 'Tekst, knjige, stripovi';
   @override
   String get settingsSectionDiagnostics => 'Dijagnostika';
   @override
@@ -257,6 +261,8 @@ final class CroatianStrings extends Strings {
   String get settingsSectionImport => 'Uvoz';
   @override
   String get settingsSectionConvert => 'Pretvorba';
+  @override
+  String get settingsSectionCalendars => 'Kalendari';
   @override
   String get settingsScopeDevice => 'samo na ovom uređaju';
   @override

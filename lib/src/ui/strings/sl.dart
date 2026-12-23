@@ -210,7 +210,7 @@ final class SlovenianStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Videz';
+  String get settingsSectionAppearance => 'Videz in branje';
   @override
   String get settingsSectionEditor => 'Urejevalnik';
   @override
@@ -226,6 +226,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'veli samo za to knjižnico';
   @override
+  String get settingsGroupAppHint => 'velja za vse knjižnice';
+  @override
   String get settingsAreaGeneral => 'Splošno';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -236,6 +238,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Ukazi, plonkec za Markdown, dnevnik sprememb, diagnostika';
+  @override
+  String get settingsAppearanceHint => 'Besedilo, knjige, stripi';
   @override
   String get settingsSectionDiagnostics => 'Diagnostika';
   @override
@@ -260,6 +264,8 @@ final class SlovenianStrings extends Strings {
   String get settingsSectionImport => 'Uvoz';
   @override
   String get settingsSectionConvert => 'Pretvorba';
+  @override
+  String get settingsSectionCalendars => 'Koledarji';
   @override
   String get settingsScopeDevice => 'samo v tej napravi';
   @override

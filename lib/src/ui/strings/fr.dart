@@ -209,7 +209,7 @@ final class FrenchStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Apparence';
+  String get settingsSectionAppearance => 'Apparence et lecture';
   @override
   String get settingsSectionEditor => 'Éditeur';
   @override
@@ -226,6 +226,8 @@ final class FrenchStrings extends Strings {
   String get settingsGroupLibraryHint =>
       "s'applique uniquement à cette bibliothèque";
   @override
+  String get settingsGroupAppHint => 's’applique à toutes les bibliothèques';
+  @override
   String get settingsAreaGeneral => 'Général';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -236,6 +238,8 @@ final class FrenchStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Commandes, aide-mémoire Markdown, modifications, diagnostic';
+  @override
+  String get settingsAppearanceHint => 'Texte, livres, bandes dessinées';
   @override
   String get settingsSectionDiagnostics => 'Diagnostic';
   @override
@@ -261,6 +265,8 @@ final class FrenchStrings extends Strings {
   String get settingsSectionImport => 'Importer';
   @override
   String get settingsSectionConvert => 'Convertir';
+  @override
+  String get settingsSectionCalendars => 'Calendriers';
   @override
   String get settingsScopeDevice => 'uniquement sur cet appareil';
   @override

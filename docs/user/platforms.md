@@ -738,7 +738,7 @@ desktop uses the same entry.
 - **iOS:** there is no system Back button; the close button in the header
   leaves the selection.
 - **Linux, Windows, macOS:** `Esc` lets the marks go, as it does for the
-  desktop's own marks. **Settings → Appearance → Checkboxes always visible**
+  desktop's own marks. **Settings → Look and reading → Checkboxes always visible**
   is theirs only (see [organization](organization.md#the-tree)): a phone and a
   tablet do not offer it, they have the selection, and its boxes come when it
   starts.

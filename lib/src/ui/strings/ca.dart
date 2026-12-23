@@ -204,7 +204,7 @@ final class CatalanStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Aparença';
+  String get settingsSectionAppearance => 'Aspecte i lectura';
   @override
   String get settingsSectionEditor => 'Editor';
   @override
@@ -220,6 +220,8 @@ final class CatalanStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => "només s'aplica a aquesta biblioteca";
   @override
+  String get settingsGroupAppHint => 's’aplica a totes les biblioteques';
+  @override
   String get settingsAreaGeneral => 'General';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -230,6 +232,8 @@ final class CatalanStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Ordres, guia de Markdown, registre de canvis, diagnòstic';
+  @override
+  String get settingsAppearanceHint => 'Text, llibres, còmics';
   @override
   String get settingsSectionDiagnostics => 'Diagnòstic';
   @override
@@ -253,6 +257,8 @@ final class CatalanStrings extends Strings {
   String get settingsSectionImport => 'Importació';
   @override
   String get settingsSectionConvert => 'Conversió';
+  @override
+  String get settingsSectionCalendars => 'Calendaris';
   @override
   String get settingsScopeDevice => 'només en aquest dispositiu';
   @override

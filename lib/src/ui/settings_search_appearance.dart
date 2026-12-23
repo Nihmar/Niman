@@ -10,8 +10,8 @@ import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/theme/theme_row.dart';
 import 'package:niman/src/ui/tree_boxes.dart';
 
-/// The settings search's rows of Appearance and Themes (#104), in the
-/// order the search lists them.
+/// The settings search's rows of Look and reading and Themes (#104), in
+/// the order the search lists them.
 List<SettingsSearchRow> appearanceSearchRows(SettingsSearchScope scope) {
   final controller = scope.controller;
   return [

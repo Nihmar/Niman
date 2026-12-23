@@ -59,7 +59,7 @@ bool areaShown(SettingsAreaId area, Features features) => switch (area) {
 /// *Convert a book* is not here: its command is core (`featureOf`), a
 /// conversion asks nothing of the readers.
 final Map<Key, Set<LibraryFeature>> _featuresOfRow = {
-  // Appearance.
+  // Look and reading.
   SettingsKeys.epubLook: {LibraryFeature.readers},
   SettingsKeys.epubStatusClock: {LibraryFeature.readers},
   SettingsKeys.epubStatusBattery: {LibraryFeature.readers},

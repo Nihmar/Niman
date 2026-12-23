@@ -208,7 +208,7 @@ final class MacedonianStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Изглед';
+  String get settingsSectionAppearance => 'Изглед и читање';
   @override
   String get settingsSectionEditor => 'Уредник';
   @override
@@ -224,6 +224,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'важи само за оваа библиотека';
   @override
+  String get settingsGroupAppHint => 'важи за сите библиотеки';
+  @override
   String get settingsAreaGeneral => 'Општо';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -234,6 +236,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Команди, потсетник за Markdown, дневник на промени, дијагностика';
+  @override
+  String get settingsAppearanceHint => 'Текст, книги, стрипови';
   @override
   String get settingsSectionDiagnostics => 'Дијагностика';
   @override
@@ -259,6 +263,8 @@ final class MacedonianStrings extends Strings {
   String get settingsSectionImport => 'Увоз';
   @override
   String get settingsSectionConvert => 'Претворање';
+  @override
+  String get settingsSectionCalendars => 'Календари';
   @override
   String get settingsScopeDevice => 'само на овој уред';
   @override

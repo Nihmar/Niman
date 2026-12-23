@@ -209,7 +209,7 @@ final class UkrainianStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Зовнішній вигляд';
+  String get settingsSectionAppearance => 'Вигляд і читання';
   @override
   String get settingsSectionEditor => 'Редактор';
   @override
@@ -226,6 +226,8 @@ final class UkrainianStrings extends Strings {
   String get settingsGroupLibraryHint =>
       'застосовується лише до цієї бібліотеки';
   @override
+  String get settingsGroupAppHint => 'застосовується до всіх бібліотек';
+  @override
   String get settingsAreaGeneral => 'Загальні';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -236,6 +238,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Команди, шпаргалка з Markdown, журнал змін, діагностика';
+  @override
+  String get settingsAppearanceHint => 'Текст, книги, комікси';
   @override
   String get settingsSectionDiagnostics => 'Діагностика';
   @override
@@ -259,6 +263,8 @@ final class UkrainianStrings extends Strings {
   String get settingsSectionImport => 'Імпорт';
   @override
   String get settingsSectionConvert => 'Перетворення';
+  @override
+  String get settingsSectionCalendars => 'Календарі';
   @override
   String get settingsScopeDevice => 'лише на цьому пристрої';
   @override

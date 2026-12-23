@@ -46,27 +46,42 @@ enum SettingsAreaId {
   /// The app for every library: its language, the tray, its updates.
   general,
 
-  /// The look of the interface, the books and the comics.
-  appearance,
-
   /// How bright the app is, and the theme it wears (issue #269).
   themes,
 
-  /// The editors and how they behave.
-  editor,
-
   /// The keyboard shortcuts.
   shortcuts,
+
+  /// Text recognition: the OCR engine and languages (#593).
+  textRecognition,
+
+  /// The voice-note models.
+  transcription,
+
+  /// Dictionaries: the packs Look up reads, downloaded per language (#1382).
+  dictionaries,
 
   /// What explains Niman, the commands (#207) among it, its version and its
   /// logs.
   help,
 
+  /// The library's server.
+  sync,
+
   /// What the library uses: the switches of its features (#1109).
   features,
 
+  /// How the interface, the books and the comics look in this library.
+  appearance,
+
+  /// The editors and how they behave.
+  editor,
+
   /// The library's folders.
   folders,
+
+  /// The bar's and the rail's order and destinations (#536).
+  navigation,
 
   /// The journal (#7), its calendar and the reminders.
   journal,
@@ -77,8 +92,8 @@ enum SettingsAreaId {
   /// The library's OPDS catalogs (#1520).
   catalogs,
 
-  /// The bar's and the rail's order and destinations (#536).
-  navigation,
+  /// Trash and note history.
+  trashHistory,
 
   /// What the library's search reads, its PDFs and books among it (#1510),
   /// and the repair of its index.
@@ -86,21 +101,6 @@ enum SettingsAreaId {
 
   /// Imports, conversions, and what an export is made on (#1285).
   transfer,
-
-  /// Trash and note history.
-  trashHistory,
-
-  /// The library's server.
-  sync,
-
-  /// The voice-note models.
-  transcription,
-
-  /// Text recognition: the OCR engine and languages (#593).
-  textRecognition,
-
-  /// Dictionaries: the packs Look up reads, downloaded per language (#1382).
-  dictionaries,
 }
 
 /// A place in the settings: an area, and a row in it to flash (#229).
@@ -198,17 +198,6 @@ List<SettingsArea> settingsAreas({
       build: (highlight) =>
           SettingsGeneralScreen(controller: controller, highlight: highlight),
     ),
-    SettingsArea(
-      id: SettingsAreaId.appearance,
-      group: SettingsGroup.app,
-      rowKey: const Key('settings-area-appearance'),
-      icon: () => Icons.text_fields,
-      title: AppStrings.settingsSectionAppearance,
-      build: (highlight) => SettingsAppearanceScreen(
-        controller: controller,
-        highlight: highlight,
-      ),
-    ),
     // The look has its own area (issue #269): the brightness, and the
     // theme the app wears, shipped or made.
     SettingsArea(
@@ -219,18 +208,6 @@ List<SettingsArea> settingsAreas({
       title: AppStrings.settingsSectionThemes,
       build: (highlight) =>
           SettingsThemesScreen(controller: controller, highlight: highlight),
-    ),
-    SettingsArea(
-      id: SettingsAreaId.editor,
-      group: SettingsGroup.app,
-      rowKey: const Key('settings-area-editor'),
-      icon: () => Icons.edit_outlined,
-      title: AppStrings.settingsSectionEditor,
-      build: (highlight) => SettingsEditorScreen(
-        controller: controller,
-        spellCheck: spellCheck,
-        highlight: highlight,
-      ),
     ),
     // The reference is useless without a keyboard to press: with none
     // seen, the row says so instead of opening a dead end.
@@ -261,6 +238,27 @@ List<SettingsArea> settingsAreas({
         build: (highlight) => SettingsTextRecognitionScreen(
           controller: controller,
           installation: ocr,
+          highlight: highlight,
+        ),
+      ),
+    // App-wide, like the models it points at.
+    if (transcription != null)
+      SettingsArea(
+        id: SettingsAreaId.transcription,
+        group: SettingsGroup.app,
+        rowKey: const Key('settings-area-transcription'),
+        listenable: transcription,
+        icon: () => Icons.mic_outlined,
+        title: AppStrings.settingsSectionTranscription,
+        subtitle: () {
+          final model = transcription.defaultModel;
+          return model == null
+              ? AppStrings.transcriptionModelNone
+              : AppStrings.transcriptionModelName(model);
+        },
+        build: (highlight) => SettingsTranscriptionScreen(
+          controller: controller,
+          models: transcription,
           highlight: highlight,
         ),
       ),
@@ -296,7 +294,27 @@ List<SettingsArea> settingsAreas({
               ),
       ),
     ),
-    // The library group's first row (#1109).
+    // The status rides on the row (issue #104): whether this library
+    // syncs, and when it last did, is what the row is for.
+    if (sync != null)
+      SettingsArea(
+        id: SettingsAreaId.sync,
+        group: SettingsGroup.library,
+        rowKey: const Key('settings-area-sync'),
+        listenable: sync,
+        icon: () => sync.status.configured
+            ? syncStatusIcon(sync.status)
+            : Icons.cloud_off_outlined,
+        title: AppStrings.settingsSectionSync,
+        subtitle: () => syncStatusLine(sync.status, DateTime.now()),
+        build: (highlight) => SettingsHighlight(
+          target: highlight,
+          child: SyncSettingsScreen(
+            sync: sync,
+            libraryName: p.basename(controller.root ?? ''),
+          ),
+        ),
+      ),
     SettingsArea(
       id: SettingsAreaId.features,
       group: SettingsGroup.library,
@@ -306,6 +324,32 @@ List<SettingsArea> settingsAreas({
       build: (highlight) => SettingsFeaturesScreen(
         controller: controller,
         host: host,
+        highlight: highlight,
+      ),
+    ),
+    SettingsArea(
+      id: SettingsAreaId.appearance,
+      group: SettingsGroup.library,
+      rowKey: const Key('settings-area-appearance'),
+      icon: () => Icons.text_fields,
+      title: AppStrings.settingsSectionAppearance,
+      subtitle: () => features.isOn(LibraryFeature.readers)
+          ? AppStrings.settingsAppearanceHint
+          : null,
+      build: (highlight) => SettingsAppearanceScreen(
+        controller: controller,
+        highlight: highlight,
+      ),
+    ),
+    SettingsArea(
+      id: SettingsAreaId.editor,
+      group: SettingsGroup.library,
+      rowKey: const Key('settings-area-editor'),
+      icon: () => Icons.edit_outlined,
+      title: AppStrings.settingsSectionEditor,
+      build: (highlight) => SettingsEditorScreen(
+        controller: controller,
+        spellCheck: spellCheck,
         highlight: highlight,
       ),
     ),
@@ -321,16 +365,6 @@ List<SettingsArea> settingsAreas({
       ),
     ),
     SettingsArea(
-      id: SettingsAreaId.journal,
-      group: SettingsGroup.library,
-      rowKey: const Key('settings-area-journal'),
-      icon: () => Icons.calendar_today_outlined,
-      title: AppStrings.settingsAreaJournal,
-      subtitle: () => _journalHint(features),
-      build: (highlight) =>
-          SettingsJournalScreen(controller: controller, highlight: highlight),
-    ),
-    SettingsArea(
       id: SettingsAreaId.navigation,
       group: SettingsGroup.library,
       rowKey: const Key('settings-area-navigation'),
@@ -344,6 +378,16 @@ List<SettingsArea> settingsAreas({
             ? null
             : () => openArea(SettingsAreaId.features, null),
       ),
+    ),
+    SettingsArea(
+      id: SettingsAreaId.journal,
+      group: SettingsGroup.library,
+      rowKey: const Key('settings-area-journal'),
+      icon: () => Icons.calendar_today_outlined,
+      title: AppStrings.settingsAreaJournal,
+      subtitle: () => _journalHint(features),
+      build: (highlight) =>
+          SettingsJournalScreen(controller: controller, highlight: highlight),
     ),
     SettingsArea(
       id: SettingsAreaId.study,
@@ -376,49 +420,6 @@ List<SettingsArea> settingsAreas({
         highlight: highlight,
       ),
     ),
-    // The status rides on the row (issue #104): whether this library
-    // syncs, and when it last did, is what the row is for.
-    if (sync != null)
-      SettingsArea(
-        id: SettingsAreaId.sync,
-        group: SettingsGroup.library,
-        rowKey: const Key('settings-area-sync'),
-        listenable: sync,
-        icon: () => sync.status.configured
-            ? syncStatusIcon(sync.status)
-            : Icons.cloud_off_outlined,
-        title: AppStrings.settingsSectionSync,
-        subtitle: () => syncStatusLine(sync.status, DateTime.now()),
-        build: (highlight) => SettingsHighlight(
-          target: highlight,
-          child: SyncSettingsScreen(
-            sync: sync,
-            libraryName: p.basename(controller.root ?? ''),
-          ),
-        ),
-      ),
-    // App-wide, like the models it points at, but under the library:
-    // that is where the voice notes it transcribes live.
-    if (transcription != null)
-      SettingsArea(
-        id: SettingsAreaId.transcription,
-        group: SettingsGroup.library,
-        rowKey: const Key('settings-area-transcription'),
-        listenable: transcription,
-        icon: () => Icons.mic_outlined,
-        title: AppStrings.settingsSectionTranscription,
-        subtitle: () {
-          final model = transcription.defaultModel;
-          return model == null
-              ? AppStrings.transcriptionModelNone
-              : AppStrings.transcriptionModelName(model);
-        },
-        build: (highlight) => SettingsTranscriptionScreen(
-          controller: controller,
-          models: transcription,
-          highlight: highlight,
-        ),
-      ),
     SettingsArea(
       id: SettingsAreaId.index,
       group: SettingsGroup.library,

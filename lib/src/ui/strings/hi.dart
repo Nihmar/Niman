@@ -191,7 +191,7 @@ final class HindiStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'दिखावट';
+  String get settingsSectionAppearance => 'दिखावट और पढ़ना';
   @override
   String get settingsSectionEditor => 'एडिटर';
   @override
@@ -207,6 +207,8 @@ final class HindiStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'केवल इस लाइब्रेरी के लिए';
   @override
+  String get settingsGroupAppHint => 'हर लाइब्रेरी के लिए';
+  @override
   String get settingsAreaGeneral => 'सामान्य';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -217,6 +219,8 @@ final class HindiStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'कमांड, Markdown चीटशीट, बदलावों की सूची, निदान';
+  @override
+  String get settingsAppearanceHint => 'टेक्स्ट, किताबें, कॉमिक्स';
   @override
   String get settingsSectionDiagnostics => 'निदान';
   @override
@@ -241,6 +245,8 @@ final class HindiStrings extends Strings {
   String get settingsSectionImport => 'आयात';
   @override
   String get settingsSectionConvert => 'बदलाव';
+  @override
+  String get settingsSectionCalendars => 'कैलेंडर';
   @override
   String get settingsScopeDevice => 'केवल इस डिवाइस पर';
   @override

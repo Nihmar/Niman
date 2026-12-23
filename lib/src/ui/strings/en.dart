@@ -202,7 +202,7 @@ final class EnglishStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Appearance';
+  String get settingsSectionAppearance => 'Look and reading';
   @override
   String get settingsSectionEditor => 'Editor';
   @override
@@ -218,6 +218,8 @@ final class EnglishStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'applies only to this library';
   @override
+  String get settingsGroupAppHint => 'applies to every library';
+  @override
   String get settingsAreaGeneral => 'General';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -228,6 +230,8 @@ final class EnglishStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Commands, Markdown cheatsheet, changelog, diagnostics';
+  @override
+  String get settingsAppearanceHint => 'Text, books, comics';
   @override
   String get settingsSectionDiagnostics => 'Diagnostics';
   @override
@@ -252,6 +256,8 @@ final class EnglishStrings extends Strings {
   String get settingsSectionImport => 'Import';
   @override
   String get settingsSectionConvert => 'Convert';
+  @override
+  String get settingsSectionCalendars => 'Calendars';
   @override
   String get settingsScopeDevice => 'only on this device';
   @override

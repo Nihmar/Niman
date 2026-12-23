@@ -3,6 +3,7 @@
 // row is.
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,6 +18,7 @@ import 'package:niman/src/spellcheck/spell_checker.dart';
 import 'package:niman/src/sync/sync_service.dart';
 import 'package:niman/src/transcription/transcription_models.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
+import 'package:niman/src/ui/close_to_tray.dart';
 import 'package:niman/src/ui/comic_labels.dart';
 import 'package:niman/src/ui/features/settings_features.dart';
 import 'package:niman/src/ui/keyboard_shortcuts.dart';
@@ -24,7 +26,9 @@ import 'package:niman/src/ui/settings.dart';
 import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/settings_commands.dart';
+import 'package:niman/src/ui/settings_convert.dart';
 import 'package:niman/src/ui/settings_help.dart';
+import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/settings_search.dart';
@@ -207,6 +211,94 @@ void main() {
       ),
     );
     expect(unfound(tester, entries()), isEmpty, reason: 'the settings home');
+  });
+
+  // The pages were cut and joined again: a row left out of the new ones, or
+  // put on two of them, is a setting lost or a setting with two switches.
+  testWidgets('every row is on one page, once, and the search opens that one', (
+    tester,
+  ) async {
+    final convert = SettingsConvert(
+      shownNote: () => 'Plan.md',
+      convertNote: (_) async {},
+      convertLibrary: (_) async {},
+      pickAndConvert: (_, {required page}) async {},
+    );
+    final host = SettingsHost(convert: convert);
+    final seen = <Key>{};
+    final problems = <String>[];
+    try {
+      // Between the two, every row but the ones of a platform's own machine.
+      for (final platform in [TargetPlatform.android, TargetPlatform.windows]) {
+        debugDefaultTargetPlatformOverride = platform;
+        final pages = settingsAreas(
+          controller: controller,
+          spellCheck: spell,
+          transcription: transcription,
+          ocr: ocr,
+          keyboardAttached: true,
+          host: host,
+        );
+        final opens = {
+          for (final entry in settingsSearchEntries(
+            controller: controller,
+            areas: pages,
+            spellCheck: spell,
+            transcription: transcription,
+            ocr: ocr,
+            convert: convert,
+            libraryName: 'library',
+          ))
+            if (!entry.isArea) entry.rowKey: entry.areaId,
+        };
+        final drawnOn = <Key, List<SettingsAreaId?>>{};
+        for (final page in [...pages, null]) {
+          await pump(
+            tester,
+            KeyedSubtree(
+              key: UniqueKey(),
+              child:
+                  page?.build(null) ??
+                  Scaffold(
+                    body: SettingsBody(
+                      controller: controller,
+                      spellCheck: spell,
+                      transcription: transcription,
+                      ocr: ocr,
+                      host: host,
+                    ),
+                  ),
+            ),
+          );
+          for (final key in _everyRow) {
+            for (final _ in find.byKey(key).evaluate()) {
+              (drawnOn[key] ??= []).add(page?.id);
+            }
+          }
+        }
+        for (final MapEntry(:key, value: areas) in drawnOn.entries) {
+          seen.add(key);
+          if (areas.length != 1) problems.add('$platform: $key on $areas');
+          if (!opens.containsKey(key)) {
+            problems.add('$platform: $key is not found');
+          } else if (opens[key] != areas.first) {
+            problems.add('$platform: $key opens ${opens[key]}, is on $areas');
+          }
+        }
+      }
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
+    expect(problems, isEmpty);
+    expect(
+      _everyRow.difference(seen),
+      {
+        // Asked of the machine itself: the phones' own keyboard, and the
+        // desktops' tray.
+        if (!offersKeyboardOnOpen) SettingsKeys.keyboardOnOpen,
+        if (!CloseToTray.offered) SettingsKeys.closeToTray,
+      },
+    );
   });
 
   test('a row says which area it is in, or that it is on the home', () {
@@ -602,3 +694,110 @@ String _textIn(Element element) {
   element.visitChildren(visit);
   return text ?? '';
 }
+
+/// Every row of the settings, wherever it was and wherever it goes.
+final _everyRow = <Key>{
+  SettingsKeys.language,
+  SettingsKeys.weekStart,
+  SettingsKeys.uiTextScale,
+  SettingsKeys.closeToTray,
+  SettingsKeys.treeBoxes,
+  SettingsKeys.epubLook,
+  SettingsKeys.epubStatusClock,
+  SettingsKeys.epubStatusBattery,
+  SettingsKeys.comicLook,
+  SettingsKeys.pdfPaper,
+  SettingsKeys.exportNote,
+  SettingsKeys.exportLibrary,
+  SettingsKeys.catalogs,
+  SettingsKeys.booksFolder,
+  SettingsKeys.brightness,
+  SettingsKeys.theme,
+  SettingsKeys.toolbar,
+  SettingsKeys.editorSource,
+  SettingsKeys.editorWysiwyg,
+  SettingsKeys.lineNumbers,
+  SettingsKeys.readableLineLength,
+  SettingsKeys.noteColumnWidth,
+  SettingsKeys.typewriter,
+  SettingsKeys.cascadeChecklist,
+  SettingsKeys.linkPreview,
+  SettingsKeys.frontmatterPanel,
+  SettingsKeys.convertHtmlOnPaste,
+  SettingsKeys.smartTypography,
+  SettingsKeys.linkType,
+  SettingsKeys.linkUpdate,
+  SettingsKeys.newItemLocation,
+  SettingsKeys.noteTextScale,
+  SettingsKeys.sourceFont,
+  SettingsKeys.indentWidth,
+  SettingsKeys.tidyOnClose,
+  SettingsKeys.lintRules,
+  SettingsKeys.keyboardOnOpen,
+  SettingsKeys.spellCheck,
+  SettingsKeys.spellDictionary,
+  SettingsKeys.quickNote,
+  SettingsKeys.listFolder,
+  SettingsKeys.templateFolder,
+  SettingsKeys.templateHelp,
+  SettingsKeys.attachmentsFolder,
+  SettingsKeys.annotationsFolder,
+  SettingsKeys.captureFolder,
+  SettingsKeys.exportFolder,
+  SettingsKeys.libraryPath,
+  SettingsKeys.journalFolder,
+  SettingsKeys.journalEntryName,
+  SettingsKeys.journalTemplate,
+  SettingsKeys.journalDayStart,
+  SettingsKeys.journalCalendarNewTab,
+  SettingsKeys.journalEventTimes,
+  SettingsKeys.newCardsPerDay,
+  SettingsKeys.suspendLeeches,
+  SettingsKeys.resetAllReviews,
+  SettingsKeys.navigationScope,
+  SettingsKeys.navigationStart,
+  SettingsKeys.navigationPhoneBar,
+  SettingsKeys.searchBooks,
+  SettingsKeys.trash,
+  SettingsKeys.openTrash,
+  SettingsKeys.trashAutoEmpty,
+  SettingsKeys.historyVersions,
+  SettingsKeys.historyInterval,
+  SettingsKeys.autoUpdate,
+  SettingsKeys.checkUpdates,
+  SettingsKeys.releasePage,
+  SettingsKeys.commands,
+  SettingsKeys.debugLogs,
+  SettingsKeys.exportLog,
+  SettingsKeys.appVersion,
+  SettingsKeys.changelog,
+  SettingsKeys.welcomeDeck,
+  SettingsKeys.welcomeTour,
+  SettingsKeys.cheatsheet,
+  SettingsKeys.syncAuto,
+  SettingsKeys.syncInterval,
+  SettingsKeys.syncWifiOnly,
+  SettingsKeys.syncServer,
+  SettingsKeys.syncRetest,
+  SettingsKeys.syncForgetCertificate,
+  SettingsKeys.syncDisconnect,
+  SettingsKeys.reminderShowTokens,
+  SettingsKeys.transcriptionModel,
+  SettingsKeys.transcriptionLanguage,
+  SettingsKeys.ocrQuality,
+  SettingsKeys.ocrLanguage,
+  SettingsKeys.ocrAlso,
+  SettingsKeys.dictionaryDownload,
+  SettingsKeys.dictionaryPdfLanguage,
+  SettingsKeys.reindex,
+  SettingsKeys.rebuildIndex,
+  SettingsKeys.notionImport,
+  SettingsKeys.icsImport,
+  SettingsKeys.icsExport,
+  SettingsKeys.importFolder,
+  SettingsKeys.epubConvert,
+  SettingsKeys.htmlConvert,
+  SettingsKeys.switchLibrary,
+  SettingsKeys.closeLibrary,
+  for (final feature in LibraryFeature.values) SettingsKeys.featureRow(feature),
+};

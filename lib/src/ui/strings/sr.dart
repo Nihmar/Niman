@@ -208,7 +208,7 @@ final class SerbianStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Изглед';
+  String get settingsSectionAppearance => 'Изглед и читање';
   @override
   String get settingsSectionEditor => 'Уредитељ';
   @override
@@ -224,6 +224,8 @@ final class SerbianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'важи само за ову библиотеку';
   @override
+  String get settingsGroupAppHint => 'важи за све библиотеке';
+  @override
   String get settingsAreaGeneral => 'Опште';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -234,6 +236,8 @@ final class SerbianStrings extends Strings {
   @override
   String get settingsHelpHint =>
       'Команде, подсетник за Markdown, белешке о изменама, дијагностика';
+  @override
+  String get settingsAppearanceHint => 'Текст, књиге, стрипови';
   @override
   String get settingsSectionDiagnostics => 'Дијагностика';
   @override
@@ -257,6 +261,8 @@ final class SerbianStrings extends Strings {
   String get settingsSectionImport => 'Увоз';
   @override
   String get settingsSectionConvert => 'Претварање';
+  @override
+  String get settingsSectionCalendars => 'Календари';
   @override
   String get settingsScopeDevice => 'само на овом уређају';
   @override
