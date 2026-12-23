@@ -32,6 +32,7 @@ final class ReviewTab extends ChangeNotifier {
   /// Opens [run], in [pane] when given (the next deck's study takes the
   /// place of the last), else where the shell places it.
   void open(ReviewRun run, {int? pane}) {
+    if (_run != run) _run?.end();
     _run = run;
     this.pane = pane;
     _shows = true;
@@ -48,6 +49,7 @@ final class ReviewTab extends ChangeNotifier {
   /// Ends the study.
   void close() {
     if (_run == null) return;
+    _run?.end();
     _run = null;
     pane = null;
     _shows = false;
