@@ -98,6 +98,37 @@ void main() {
       expect(result.xhtml, contains('$after<p>End.</p>'));
     }
 
+    test('a word that shares letters with the old one stays in its own', () {
+      const book = '<p>il <em>piano </em><em>onda</em> era</p>';
+      replaced(
+        book,
+        'onda',
+        'mare',
+        '<p>il <em>piano </em><em>mare</em> era</p>',
+      );
+      replaced(
+        book,
+        'piano',
+        'pieno',
+        '<p>il <em>pieno </em><em>onda</em> era</p>',
+      );
+      replaced(
+        '<p><i class="a"> la nave </i><i class="b">donna</i></p>',
+        'donna',
+        'luna',
+        '<p><i class="a"> la nave </i><i class="b">luna</i></p>',
+      );
+    });
+
+    test('a word before a break stays before an inline with no words', () {
+      replaced(
+        '<p>mare<em> </em><br/>onda</p>',
+        'mare',
+        'x',
+        '<p>x<em></em><br/>onda</p>',
+      );
+    });
+
     test('a word written in two of them is one word to edit', () {
       replaced(
         '<p>a <b>Wo</b><b>rd</b> b</p>',
