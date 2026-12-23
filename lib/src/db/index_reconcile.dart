@@ -390,7 +390,7 @@ final class IndexReconciler {
     var paired = const <String>{};
     final pending = <QueuedLink>[];
     await _db.transaction(() async {
-      final result = await _tree.applyDiff(
+      final result = await _tree.diff.applyDiff(
         entries: entries,
         old: old,
         shas: read.shas,
