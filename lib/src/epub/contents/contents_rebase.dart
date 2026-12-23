@@ -7,9 +7,9 @@ import 'package:niman/src/epub/contents/contents_match.dart';
 import 'package:niman/src/epub/contents/contents_tree.dart';
 import 'package:niman/src/epub/contents/epub_contents_list.dart';
 
-/// What a list being edited is, over a book that changed: its [entries], the
-/// [book]'s own list with the same numbers for the same entries, and the
-/// [next] number no entry has.
+/// What a list being edited is, over a book that changed: its entries, the
+/// book's own list with the same numbers for the same entries, and the next
+/// number no entry has.
 typedef RebasedContents = ({
   List<ContentsEntry> entries,
   EpubContentsList book,

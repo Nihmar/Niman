@@ -970,6 +970,51 @@ final class SwedishStrings extends Strings {
       'redigeras.';
 
   @override
+  String get epubContentsEdit => 'Redigera innehållet';
+
+  @override
+  String get epubContentsNone =>
+      'Den här boken har ingen innehållsförteckning.';
+
+  @override
+  String get epubContentsAddHere => 'Lägg till en post här';
+
+  @override
+  String get epubContentsFind => 'Hitta rubrikerna i texten';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Texten har inga rubriker som inte redan finns i innehållet.';
+
+  @override
+  String get epubContentsNote =>
+      'Att ta bort en post tar inte bort kapitlet: texten, markeringarna och '
+      'länkarna stannar där de är.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Visas inte vid läsning: den har ingen titel eller inget att öppna.';
+
+  @override
+  String get epubContentsFromText => 'Från texten';
+
+  @override
+  String get epubContentsDiffers =>
+      'Boken har två innehållsförteckningar, för nyare och för äldre läsare, '
+      'och de säger inte samma sak. När de har sparats gör de det.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Inget i det här kapitlet kan märkas, så posten öppnas vid dess början.';
+
+  @override
+  String get epubContentsEmpty =>
+      'En innehållsförteckning behöver minst en post.';
+
+  @override
+  String epubContentsLevel(int level) => 'Nivå $level';
+
+  @override
   String get shelfDescriptionMore => 'Visa mer';
 
   @override

@@ -991,6 +991,50 @@ final class LithuanianStrings extends Strings {
       'negalima.';
 
   @override
+  String get epubContentsEdit => 'Redaguoti turinį';
+
+  @override
+  String get epubContentsNone => 'Ši knyga neturi turinio.';
+
+  @override
+  String get epubContentsAddHere => 'Pridėti įrašą čia';
+
+  @override
+  String get epubContentsFind => 'Rasti antraštes tekste';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Tekste nėra antraščių, kurių dar nebūtų turinyje.';
+
+  @override
+  String get epubContentsNote =>
+      'Pašalinus įrašą skyrius nepašalinamas: tekstas, paryškinimai ir '
+      'nuorodos lieka savo vietose.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Skaitant nerodomas: neturi pavadinimo arba neturi ko atverti.';
+
+  @override
+  String get epubContentsFromText => 'Iš teksto';
+
+  @override
+  String get epubContentsDiffers =>
+      'Ši knyga turi du turinius, naujesnėms ir senesnėms skaityklėms, ir '
+      'jie nesutampa. Įrašius jie sutaps.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Šiame skyriuje nieko negalima pažymėti, todėl įrašas atveria jo '
+      'pradžią.';
+
+  @override
+  String get epubContentsEmpty => 'Turinyje turi būti bent vienas įrašas.';
+
+  @override
+  String epubContentsLevel(int level) => '$level lygis';
+
+  @override
   String get shelfDescriptionMore => 'Rodyti daugiau';
 
   @override

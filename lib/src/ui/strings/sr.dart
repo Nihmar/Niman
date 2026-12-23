@@ -1010,6 +1010,50 @@ final class SerbianStrings extends Strings {
       'Садржај ове књиге је у датотеци са грешкама и не може да се уређује.';
 
   @override
+  String get epubContentsEdit => 'Уреди садржај';
+
+  @override
+  String get epubContentsNone => 'Ова књига нема садржај.';
+
+  @override
+  String get epubContentsAddHere => 'Додај ставку овде';
+
+  @override
+  String get epubContentsFind => 'Пронађи наслове у тексту';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'У тексту нема наслова којих већ нема у садржају.';
+
+  @override
+  String get epubContentsNote =>
+      'Уклањање ставке не уклања поглавље: текст, истакнути делови и везе '
+      'остају где јесу.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Не приказује се при читању: нема наслов или нема шта да отвори.';
+
+  @override
+  String get epubContentsFromText => 'Из текста';
+
+  @override
+  String get epubContentsDiffers =>
+      'Ова књига има два садржаја, за новије и за старије читаче, и не слажу '
+      'се. Када се сачувају, биће исти.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'У овом поглављу ништа не може да се означи, па ставка отвара његов '
+      'почетак.';
+
+  @override
+  String get epubContentsEmpty => 'Садржај мора да има бар једну ставку.';
+
+  @override
+  String epubContentsLevel(int level) => 'Ниво $level';
+
+  @override
   String get shelfDescriptionMore => 'Прикажи више';
 
   @override

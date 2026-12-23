@@ -980,6 +980,50 @@ final class SlovenianStrings extends Strings {
       'Kazalo te knjige je v datoteki z napakami in ga ni mogoče urejati.';
 
   @override
+  String get epubContentsEdit => 'Uredi kazalo';
+
+  @override
+  String get epubContentsNone => 'Ta knjiga nima kazala.';
+
+  @override
+  String get epubContentsAddHere => 'Dodaj vnos tukaj';
+
+  @override
+  String get epubContentsFind => 'Poišči naslove v besedilu';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'V besedilu ni naslovov, ki jih še ne bi bilo v kazalu.';
+
+  @override
+  String get epubContentsNote =>
+      'Odstranitev vnosa ne odstrani poglavja: besedilo, poudarki in '
+      'povezave ostanejo, kjer so.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Med branjem ni prikazan: nima naslova ali nima česa odpreti.';
+
+  @override
+  String get epubContentsFromText => 'Iz besedila';
+
+  @override
+  String get epubContentsDiffers =>
+      'Ta knjiga ima dve kazali, za novejše in za starejše bralnike, in se '
+      'ne ujemata. Ko bosta shranjeni, se bosta.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'V tem poglavju ni mogoče ničesar označiti, zato vnos odpre njegov '
+      'začetek.';
+
+  @override
+  String get epubContentsEmpty => 'Kazalo potrebuje vsaj en vnos.';
+
+  @override
+  String epubContentsLevel(int level) => 'Raven $level';
+
+  @override
   String get shelfDescriptionMore => 'Pokaži več';
 
   @override

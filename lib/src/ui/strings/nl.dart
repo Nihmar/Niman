@@ -987,6 +987,52 @@ final class DutchStrings extends Strings {
       'niet worden bewerkt.';
 
   @override
+  String get epubContentsEdit => 'Inhoud bewerken';
+
+  @override
+  String get epubContentsNone => 'Dit boek heeft geen inhoudsopgave.';
+
+  @override
+  String get epubContentsAddHere => 'Hier een item toevoegen';
+
+  @override
+  String get epubContentsFind => 'De koppen in de tekst zoeken';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'De tekst heeft geen koppen die niet al in de inhoud staan.';
+
+  @override
+  String get epubContentsNote =>
+      'Een item verwijderen verwijdert het hoofdstuk niet: de tekst, de '
+      'markeringen en de links blijven waar ze zijn.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Niet zichtbaar tijdens het lezen: het heeft geen titel of niets om te '
+      'openen.';
+
+  @override
+  String get epubContentsFromText => 'Uit de tekst';
+
+  @override
+  String get epubContentsDiffers =>
+      'Dit boek heeft twee inhoudsopgaven, voor nieuwere en voor oudere '
+      'lezers, en ze zeggen niet hetzelfde. Na het opslaan wel.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'In dit hoofdstuk kan niets worden gemarkeerd, dus het item opent bij '
+      'het begin ervan.';
+
+  @override
+  String get epubContentsEmpty =>
+      'Een inhoudsopgave heeft minstens één item nodig.';
+
+  @override
+  String epubContentsLevel(int level) => 'Niveau $level';
+
+  @override
   String get shelfDescriptionMore => 'Meer tonen';
 
   @override

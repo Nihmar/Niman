@@ -945,6 +945,51 @@ final class HungarianStrings extends Strings {
       'szerkeszthető.';
 
   @override
+  String get epubContentsEdit => 'Tartalom szerkesztése';
+
+  @override
+  String get epubContentsNone => 'Ennek a könyvnek nincs tartalomjegyzéke.';
+
+  @override
+  String get epubContentsAddHere => 'Bejegyzés hozzáadása itt';
+
+  @override
+  String get epubContentsFind => 'Címsorok keresése a szövegben';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'A szövegben nincs olyan címsor, amely ne lenne már a tartalomban.';
+
+  @override
+  String get epubContentsNote =>
+      'Egy bejegyzés eltávolítása nem távolítja el a fejezetet: a szöveg, a '
+      'kiemelések és a hivatkozások a helyükön maradnak.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Olvasáskor nem látszik: nincs címe, vagy nincs mit megnyitnia.';
+
+  @override
+  String get epubContentsFromText => 'A szövegből';
+
+  @override
+  String get epubContentsDiffers =>
+      'Ennek a könyvnek két tartalomjegyzéke van, az újabb és a régebbi '
+      'olvasókhoz, és nem egyeznek. Mentés után egyezni fognak.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Ebben a fejezetben semmi sem jelölhető meg, ezért a bejegyzés az '
+      'elején nyílik meg.';
+
+  @override
+  String get epubContentsEmpty =>
+      'A tartalomjegyzékhez legalább egy bejegyzés kell.';
+
+  @override
+  String epubContentsLevel(int level) => '$level. szint';
+
+  @override
   String get shelfDescriptionMore => 'Több megjelenítése';
 
   @override

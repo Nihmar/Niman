@@ -1000,6 +1000,53 @@ final class FrenchStrings extends Strings {
       'des erreurs et ne peut pas être modifiée.';
 
   @override
+  String get epubContentsEdit => 'Modifier la table des matières';
+
+  @override
+  String get epubContentsNone => 'Ce livre n’a pas de table des matières.';
+
+  @override
+  String get epubContentsAddHere => 'Ajouter une entrée ici';
+
+  @override
+  String get epubContentsFind => 'Trouver les titres dans le texte';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Le texte n’a pas de titres qui ne soient déjà dans la table des '
+      'matières.';
+
+  @override
+  String get epubContentsNote =>
+      'Retirer une entrée ne retire pas le chapitre : le texte, les '
+      'surlignages et les liens restent où ils sont.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Pas affichée à la lecture : elle n’a pas de titre, ou rien à ouvrir.';
+
+  @override
+  String get epubContentsFromText => 'Du texte';
+
+  @override
+  String get epubContentsDiffers =>
+      'Ce livre a deux tables des matières, pour les liseuses récentes et '
+      'pour les anciennes, et elles ne disent pas la même chose. Une fois '
+      'enregistrées, si.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Rien dans ce chapitre ne peut être marqué : l’entrée s’ouvre donc à '
+      'son début.';
+
+  @override
+  String get epubContentsEmpty =>
+      'Une table des matières a besoin d’au moins une entrée.';
+
+  @override
+  String epubContentsLevel(int level) => 'Niveau $level';
+
+  @override
   String get shelfDescriptionMore => 'Afficher plus';
 
   @override

@@ -1009,6 +1009,50 @@ final class BelarusianStrings extends Strings {
       'нельга.';
 
   @override
+  String get epubContentsEdit => 'Змяніць змест';
+
+  @override
+  String get epubContentsNone => 'У гэтай кнізе няма зместу.';
+
+  @override
+  String get epubContentsAddHere => 'Дадаць пункт тут';
+
+  @override
+  String get epubContentsFind => 'Знайсці загалоўкі ў тэксце';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'У тэксце няма загалоўкаў, якіх яшчэ няма ў змесце.';
+
+  @override
+  String get epubContentsNote =>
+      'Выдаленне пункта не выдаляе раздзел: тэкст, вылучэнні і спасылкі '
+      'застаюцца на месцы.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Не паказваецца пры чытанні: няма назвы або няма чаго адкрываць.';
+
+  @override
+  String get epubContentsFromText => 'З тэксту';
+
+  @override
+  String get epubContentsDiffers =>
+      'У гэтай кнізе два зместы, для новых і для старых чытальнікаў, і яны '
+      'розныя. Пасля захавання яны стануць аднолькавымі.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'У гэтым раздзеле нічога нельга пазначыць, таму пункт адкрываецца на '
+      'яго пачатку.';
+
+  @override
+  String get epubContentsEmpty => 'У змесце павінен быць хаця б адзін пункт.';
+
+  @override
+  String epubContentsLevel(int level) => 'Узровень $level';
+
+  @override
   String get shelfDescriptionMore => 'Паказаць больш';
 
   @override

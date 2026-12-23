@@ -964,6 +964,50 @@ final class FinnishStrings extends Strings {
       'sitä voi muokata.';
 
   @override
+  String get epubContentsEdit => 'Muokkaa sisällystä';
+
+  @override
+  String get epubContentsNone => 'Tässä kirjassa ei ole sisällysluetteloa.';
+
+  @override
+  String get epubContentsAddHere => 'Lisää kohta tähän';
+
+  @override
+  String get epubContentsFind => 'Etsi otsikot tekstistä';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Tekstissä ei ole otsikoita, joita ei jo olisi sisällyksessä.';
+
+  @override
+  String get epubContentsNote =>
+      'Kohdan poistaminen ei poista lukua: teksti, korostukset ja linkit '
+      'pysyvät paikoillaan.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Ei näy luettaessa: sillä ei ole otsikkoa tai mitään avattavaa.';
+
+  @override
+  String get epubContentsFromText => 'Tekstistä';
+
+  @override
+  String get epubContentsDiffers =>
+      'Tässä kirjassa on kaksi sisällysluetteloa, uudemmille ja vanhemmille '
+      'lukulaitteille, eivätkä ne täsmää. Tallennettuina ne täsmäävät.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Tässä luvussa ei voi merkitä mitään, joten kohta avautuu sen alusta.';
+
+  @override
+  String get epubContentsEmpty =>
+      'Sisällysluettelossa on oltava vähintään yksi kohta.';
+
+  @override
+  String epubContentsLevel(int level) => 'Taso $level';
+
+  @override
   String get shelfDescriptionMore => 'Näytä enemmän';
 
   @override

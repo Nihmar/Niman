@@ -975,6 +975,50 @@ final class SpanishStrings extends Strings {
       'editar.';
 
   @override
+  String get epubContentsEdit => 'Editar el índice';
+
+  @override
+  String get epubContentsNone => 'Este libro no tiene índice.';
+
+  @override
+  String get epubContentsAddHere => 'Añadir una entrada aquí';
+
+  @override
+  String get epubContentsFind => 'Buscar los encabezados en el texto';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'El texto no tiene encabezados que no estén ya en el índice.';
+
+  @override
+  String get epubContentsNote =>
+      'Quitar una entrada no quita el capítulo: el texto, los resaltados y '
+      'los enlaces se quedan donde están.';
+
+  @override
+  String get epubContentsNotShown =>
+      'No se muestra al leer: no tiene título o no abre nada.';
+
+  @override
+  String get epubContentsFromText => 'Del texto';
+
+  @override
+  String get epubContentsDiffers =>
+      'Este libro tiene dos índices, para lectores nuevos y para antiguos, y '
+      'no dicen lo mismo. Una vez guardados, sí.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'En este capítulo no se puede marcar nada, así que la entrada se abre '
+      'en su comienzo.';
+
+  @override
+  String get epubContentsEmpty => 'Un índice necesita al menos una entrada.';
+
+  @override
+  String epubContentsLevel(int level) => 'Nivel $level';
+
+  @override
   String get shelfDescriptionMore => 'Mostrar más';
 
   @override

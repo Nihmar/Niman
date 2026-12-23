@@ -941,6 +941,51 @@ final class HindiStrings extends Strings {
       'जा सकती।';
 
   @override
+  String get epubContentsEdit => 'विषय-सूची संपादित करें';
+
+  @override
+  String get epubContentsNone => 'इस किताब में विषय-सूची नहीं है।';
+
+  @override
+  String get epubContentsAddHere => 'यहाँ प्रविष्टि जोड़ें';
+
+  @override
+  String get epubContentsFind => 'टेक्स्ट में शीर्षक खोजें';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'टेक्स्ट में ऐसा कोई शीर्षक नहीं है जो विषय-सूची में पहले से न हो।';
+
+  @override
+  String get epubContentsNote =>
+      'प्रविष्टि हटाने से अध्याय नहीं हटता: टेक्स्ट, हाइलाइट और लिंक अपनी '
+      'जगह रहते हैं।';
+
+  @override
+  String get epubContentsNotShown =>
+      'पढ़ते समय नहीं दिखती: इसका शीर्षक नहीं है, या खोलने के लिए कुछ नहीं '
+      'है।';
+
+  @override
+  String get epubContentsFromText => 'टेक्स्ट से';
+
+  @override
+  String get epubContentsDiffers =>
+      'इस किताब में दो विषय-सूचियाँ हैं, नए और पुराने रीडर के लिए, और वे एक '
+      'जैसी नहीं हैं। सहेजने पर वे एक जैसी हो जाएँगी।';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'इस अध्याय के भीतर कुछ चिह्नित नहीं किया जा सकता, इसलिए प्रविष्टि इसकी '
+      'शुरुआत पर खुलती है।';
+
+  @override
+  String get epubContentsEmpty => 'विषय-सूची में कम से कम एक प्रविष्टि चाहिए।';
+
+  @override
+  String epubContentsLevel(int level) => 'स्तर $level';
+
+  @override
   String get shelfDescriptionMore => 'और दिखाएँ';
 
   @override

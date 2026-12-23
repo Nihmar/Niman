@@ -954,6 +954,50 @@ final class EnglishStrings extends Strings {
       'cannot be edited.';
 
   @override
+  String get epubContentsEdit => 'Edit the contents';
+
+  @override
+  String get epubContentsNone => 'This book has no contents list.';
+
+  @override
+  String get epubContentsAddHere => 'Add an entry here';
+
+  @override
+  String get epubContentsFind => 'Find the headings in the text';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'The text has no headings that are not in the contents already.';
+
+  @override
+  String get epubContentsNote =>
+      'Removing an entry does not remove the chapter: the text, the '
+      'highlights and the links stay where they are.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Not shown while reading: it has no title, or nothing to open.';
+
+  @override
+  String get epubContentsFromText => 'From the text';
+
+  @override
+  String get epubContentsDiffers =>
+      'This book has two contents lists, for newer and for older readers, '
+      'and they do not say the same. Once saved, they do.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Nothing inside this chapter can be marked, so the entry opens at its '
+      'start.';
+
+  @override
+  String get epubContentsEmpty => 'A contents list needs at least one entry.';
+
+  @override
+  String epubContentsLevel(int level) => 'Level $level';
+
+  @override
   String get shelfDescriptionMore => 'Show more';
 
   @override

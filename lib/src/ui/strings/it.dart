@@ -981,6 +981,50 @@ final class ItalianStrings extends Strings {
       'modificare.';
 
   @override
+  String get epubContentsEdit => 'Modifica l’indice';
+
+  @override
+  String get epubContentsNone => 'Questo libro non ha un indice.';
+
+  @override
+  String get epubContentsAddHere => 'Aggiungi una voce qui';
+
+  @override
+  String get epubContentsFind => 'Trova i titoli nel testo';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Il testo non ha titoli che non siano già nell’indice.';
+
+  @override
+  String get epubContentsNote =>
+      'Togliere una voce non toglie il capitolo: il testo, le evidenziazioni '
+      'e i link restano dove sono.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Non si vede durante la lettura: non ha un titolo o non apre nulla.';
+
+  @override
+  String get epubContentsFromText => 'Dal testo';
+
+  @override
+  String get epubContentsDiffers =>
+      'Questo libro ha due indici, per i lettori nuovi e per quelli vecchi, '
+      'e non dicono lo stesso. Una volta salvati, sì.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'In questo capitolo non si può segnare nulla, quindi la voce si apre '
+      'al suo inizio.';
+
+  @override
+  String get epubContentsEmpty => 'Un indice ha bisogno di almeno una voce.';
+
+  @override
+  String epubContentsLevel(int level) => 'Livello $level';
+
+  @override
   String get shelfDescriptionMore => 'Mostra tutto';
 
   @override

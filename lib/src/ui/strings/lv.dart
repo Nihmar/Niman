@@ -947,6 +947,50 @@ final class LatvianStrings extends Strings {
       'Šīs grāmatas saturs ir failā ar kļūdām, un to nevar rediģēt.';
 
   @override
+  String get epubContentsEdit => 'Rediģēt saturu';
+
+  @override
+  String get epubContentsNone => 'Šai grāmatai nav satura rādītāja.';
+
+  @override
+  String get epubContentsAddHere => 'Pievienot ierakstu šeit';
+
+  @override
+  String get epubContentsFind => 'Atrast virsrakstus tekstā';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Tekstā nav virsrakstu, kuru vēl nebūtu saturā.';
+
+  @override
+  String get epubContentsNote =>
+      'Ieraksta noņemšana nenoņem nodaļu: teksts, izcēlumi un saites paliek '
+      'savās vietās.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Lasot netiek rādīts: tam nav nosaukuma vai nav, ko atvērt.';
+
+  @override
+  String get epubContentsFromText => 'No teksta';
+
+  @override
+  String get epubContentsDiffers =>
+      'Šai grāmatai ir divi satura rādītāji, jaunākiem un vecākiem '
+      'lasītājiem, un tie nesakrīt. Pēc saglabāšanas tie sakritīs.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Šajā nodaļā neko nevar atzīmēt, tāpēc ieraksts atver tās sākumu.';
+
+  @override
+  String get epubContentsEmpty =>
+      'Satura rādītājā jābūt vismaz vienam ierakstam.';
+
+  @override
+  String epubContentsLevel(int level) => '$level. līmenis';
+
+  @override
   String get shelfDescriptionMore => 'Rādīt vairāk';
 
   @override

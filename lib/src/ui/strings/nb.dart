@@ -958,6 +958,51 @@ final class NorwegianStrings extends Strings {
       'ikke redigeres.';
 
   @override
+  String get epubContentsEdit => 'Rediger innholdet';
+
+  @override
+  String get epubContentsNone => 'Denne boken har ingen innholdsfortegnelse.';
+
+  @override
+  String get epubContentsAddHere => 'Legg til en oppføring her';
+
+  @override
+  String get epubContentsFind => 'Finn overskriftene i teksten';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Teksten har ingen overskrifter som ikke allerede er i innholdet.';
+
+  @override
+  String get epubContentsNote =>
+      'Å fjerne en oppføring fjerner ikke kapittelet: teksten, uthevingene '
+      'og lenkene blir der de er.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Vises ikke under lesing: den har ingen tittel eller ingenting å åpne.';
+
+  @override
+  String get epubContentsFromText => 'Fra teksten';
+
+  @override
+  String get epubContentsDiffers =>
+      'Denne boken har to innholdsfortegnelser, for nyere og for eldre '
+      'lesere, og de sier ikke det samme. Når de er lagret, gjør de det.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Ingenting i dette kapittelet kan merkes, så oppføringen åpner ved '
+      'starten av det.';
+
+  @override
+  String get epubContentsEmpty =>
+      'En innholdsfortegnelse må ha minst én oppføring.';
+
+  @override
+  String epubContentsLevel(int level) => 'Nivå $level';
+
+  @override
   String get shelfDescriptionMore => 'Vis mer';
 
   @override

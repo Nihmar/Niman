@@ -922,6 +922,51 @@ final class TurkishStrings extends Strings {
       'düzenlenemez.';
 
   @override
+  String get epubContentsEdit => 'İçindekileri düzenle';
+
+  @override
+  String get epubContentsNone => 'Bu kitabın içindekiler listesi yok.';
+
+  @override
+  String get epubContentsAddHere => 'Buraya bir giriş ekle';
+
+  @override
+  String get epubContentsFind => 'Metindeki başlıkları bul';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Metinde, içindekilerde zaten olmayan bir başlık yok.';
+
+  @override
+  String get epubContentsNote =>
+      'Bir girişi kaldırmak bölümü kaldırmaz: metin, vurgular ve bağlantılar '
+      'yerinde kalır.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Okurken gösterilmez: başlığı ya da açacak bir yeri yok.';
+
+  @override
+  String get epubContentsFromText => 'Metinden';
+
+  @override
+  String get epubContentsDiffers =>
+      'Bu kitabın yeni ve eski okuyucular için iki içindekiler listesi var '
+      've aynı şeyi söylemiyorlar. Kaydedilince aynı olacaklar.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Bu bölümün içinde hiçbir yer işaretlenemiyor, bu yüzden giriş bölümün '
+      'başını açar.';
+
+  @override
+  String get epubContentsEmpty =>
+      'İçindekiler listesinde en az bir giriş olmalı.';
+
+  @override
+  String epubContentsLevel(int level) => '$level. düzey';
+
+  @override
   String get shelfDescriptionMore => 'Daha fazla göster';
 
   @override

@@ -975,6 +975,50 @@ final class CatalanStrings extends Strings {
       'L’índex d’aquest llibre és en un fitxer amb errors i no es pot editar.';
 
   @override
+  String get epubContentsEdit => 'Edita l’índex';
+
+  @override
+  String get epubContentsNone => 'Aquest llibre no té índex.';
+
+  @override
+  String get epubContentsAddHere => 'Afegeix una entrada aquí';
+
+  @override
+  String get epubContentsFind => 'Cerca els títols al text';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'El text no té títols que no siguin ja a l’índex.';
+
+  @override
+  String get epubContentsNote =>
+      'Treure una entrada no treu el capítol: el text, els ressaltats i els '
+      'enllaços es queden on són.';
+
+  @override
+  String get epubContentsNotShown =>
+      'No es mostra en llegir: no té títol o no obre res.';
+
+  @override
+  String get epubContentsFromText => 'Del text';
+
+  @override
+  String get epubContentsDiffers =>
+      'Aquest llibre té dos índexs, per a lectors nous i per a antics, i no '
+      'diuen el mateix. Un cop desats, sí.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'En aquest capítol no es pot marcar res, així que l’entrada s’obre al '
+      'començament.';
+
+  @override
+  String get epubContentsEmpty => 'Un índex necessita almenys una entrada.';
+
+  @override
+  String epubContentsLevel(int level) => 'Nivell $level';
+
+  @override
   String get shelfDescriptionMore => 'Mostra’n més';
 
   @override

@@ -1018,6 +1018,52 @@ final class PolishStrings extends Strings {
       'edytować.';
 
   @override
+  String get epubContentsEdit => 'Edytuj spis treści';
+
+  @override
+  String get epubContentsNone => 'Ta książka nie ma spisu treści.';
+
+  @override
+  String get epubContentsAddHere => 'Dodaj pozycję tutaj';
+
+  @override
+  String get epubContentsFind => 'Znajdź nagłówki w tekście';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'W tekście nie ma nagłówków, których nie byłoby już w spisie treści.';
+
+  @override
+  String get epubContentsNote =>
+      'Usunięcie pozycji nie usuwa rozdziału: tekst, wyróżnienia i linki '
+      'zostają na swoim miejscu.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Niewidoczna podczas czytania: nie ma tytułu albo nie ma czego '
+      'otworzyć.';
+
+  @override
+  String get epubContentsFromText => 'Z tekstu';
+
+  @override
+  String get epubContentsDiffers =>
+      'Ta książka ma dwa spisy treści, dla nowszych i dla starszych '
+      'czytników, i różnią się one od siebie. Po zapisaniu będą takie same.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'W tym rozdziale nie da się niczego oznaczyć, więc pozycja otwiera '
+      'jego początek.';
+
+  @override
+  String get epubContentsEmpty =>
+      'Spis treści musi mieć co najmniej jedną pozycję.';
+
+  @override
+  String epubContentsLevel(int level) => 'Poziom $level';
+
+  @override
   String get shelfDescriptionMore => 'Pokaż więcej';
 
   @override

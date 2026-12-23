@@ -1002,6 +1002,51 @@ final class RomanianStrings extends Strings {
       'editat.';
 
   @override
+  String get epubContentsEdit => 'Editează cuprinsul';
+
+  @override
+  String get epubContentsNone => 'Această carte nu are cuprins.';
+
+  @override
+  String get epubContentsAddHere => 'Adaugă o intrare aici';
+
+  @override
+  String get epubContentsFind => 'Găsește titlurile în text';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Textul nu are titluri care să nu fie deja în cuprins.';
+
+  @override
+  String get epubContentsNote =>
+      'Eliminarea unei intrări nu elimină capitolul: textul, evidențierile '
+      'și linkurile rămân unde sunt.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Nu apare la citire: nu are titlu sau nu are ce deschide.';
+
+  @override
+  String get epubContentsFromText => 'Din text';
+
+  @override
+  String get epubContentsDiffers =>
+      'Această carte are două cuprinsuri, pentru cititoare noi și pentru '
+      'cele vechi, iar ele nu spun același lucru. După salvare, da.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'În acest capitol nu se poate marca nimic, așa că intrarea se deschide '
+      'la începutul lui.';
+
+  @override
+  String get epubContentsEmpty =>
+      'Un cuprins are nevoie de cel puțin o intrare.';
+
+  @override
+  String epubContentsLevel(int level) => 'Nivelul $level';
+
+  @override
   String get shelfDescriptionMore => 'Arată mai mult';
 
   @override

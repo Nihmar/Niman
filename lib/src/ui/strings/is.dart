@@ -973,6 +973,51 @@ final class IcelandicStrings extends Strings {
       'breyta því.';
 
   @override
+  String get epubContentsEdit => 'Breyta efnisyfirlitinu';
+
+  @override
+  String get epubContentsNone => 'Þessi bók er ekki með efnisyfirlit.';
+
+  @override
+  String get epubContentsAddHere => 'Bæta við færslu hér';
+
+  @override
+  String get epubContentsFind => 'Finna fyrirsagnir í textanum';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Í textanum eru engar fyrirsagnir sem ekki eru þegar í efnisyfirlitinu.';
+
+  @override
+  String get epubContentsNote =>
+      'Að fjarlægja færslu fjarlægir ekki kaflann: textinn, yfirstrikanir og '
+      'tenglar haldast á sínum stað.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Sést ekki við lestur: hún hefur engan titil eða ekkert til að opna.';
+
+  @override
+  String get epubContentsFromText => 'Úr textanum';
+
+  @override
+  String get epubContentsDiffers =>
+      'Þessi bók er með tvö efnisyfirlit, fyrir nýrri og eldri lesara, og '
+      'þau eru ekki eins. Þegar þau eru vistuð verða þau það.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Ekki er hægt að merkja neitt í þessum kafla, svo færslan opnast í '
+      'upphafi hans.';
+
+  @override
+  String get epubContentsEmpty =>
+      'Efnisyfirlit þarf að minnsta kosti eina færslu.';
+
+  @override
+  String epubContentsLevel(int level) => 'Stig $level';
+
+  @override
   String get shelfDescriptionMore => 'Sýna meira';
 
   @override

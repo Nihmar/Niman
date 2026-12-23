@@ -843,6 +843,42 @@ final class ChineseStrings extends Strings {
   String get epubContentsDamaged => '这本书的目录所在的文件有错误，无法编辑。';
 
   @override
+  String get epubContentsEdit => '编辑目录';
+
+  @override
+  String get epubContentsNone => '这本书没有目录。';
+
+  @override
+  String get epubContentsAddHere => '在此处添加条目';
+
+  @override
+  String get epubContentsFind => '查找正文中的标题';
+
+  @override
+  String get epubContentsNoHeadings => '正文中没有尚未列入目录的标题。';
+
+  @override
+  String get epubContentsNote => '删除条目不会删除章节：正文、高亮和链接都留在原处。';
+
+  @override
+  String get epubContentsNotShown => '阅读时不显示：没有标题，或没有可打开的位置。';
+
+  @override
+  String get epubContentsFromText => '来自正文';
+
+  @override
+  String get epubContentsDiffers => '这本书有两份目录，分别供新旧阅读器使用，内容并不一致。保存后就会一致。';
+
+  @override
+  String get epubContentsOnlyStart => '这一章内无法做标记，因此条目会打开章节开头。';
+
+  @override
+  String get epubContentsEmpty => '目录至少需要一个条目。';
+
+  @override
+  String epubContentsLevel(int level) => '第 $level 级';
+
+  @override
   String get shelfDescriptionMore => '展开';
 
   @override

@@ -979,6 +979,50 @@ final class CzechStrings extends Strings {
       'Obsah této knihy je v souboru s chybami a nelze ho upravit.';
 
   @override
+  String get epubContentsEdit => 'Upravit obsah';
+
+  @override
+  String get epubContentsNone => 'Tato kniha nemá obsah.';
+
+  @override
+  String get epubContentsAddHere => 'Přidat položku zde';
+
+  @override
+  String get epubContentsFind => 'Najít nadpisy v textu';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'V textu nejsou nadpisy, které by v obsahu ještě nebyly.';
+
+  @override
+  String get epubContentsNote =>
+      'Odebráním položky se kapitola neodebere: text, zvýraznění i odkazy '
+      'zůstanou, kde jsou.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Při čtení se nezobrazuje: nemá název nebo nemá co otevřít.';
+
+  @override
+  String get epubContentsFromText => 'Z textu';
+
+  @override
+  String get epubContentsDiffers =>
+      'Tato kniha má dva obsahy, pro novější a pro starší čtečky, a liší se. '
+      'Po uložení budou stejné.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'V této kapitole nelze nic označit, položka se proto otevře na jejím '
+      'začátku.';
+
+  @override
+  String get epubContentsEmpty => 'Obsah musí mít aspoň jednu položku.';
+
+  @override
+  String epubContentsLevel(int level) => 'Úroveň $level';
+
+  @override
   String get shelfDescriptionMore => 'Zobrazit více';
 
   @override

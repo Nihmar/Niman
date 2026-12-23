@@ -394,6 +394,18 @@ abstract base class Strings {
   String get epubDetailsDescriptionNote;
   String get epubDetailsSavedTrash;
   String get epubContentsDamaged;
+  String get epubContentsEdit;
+  String get epubContentsNone;
+  String get epubContentsAddHere;
+  String get epubContentsFind;
+  String get epubContentsNoHeadings;
+  String get epubContentsNote;
+  String get epubContentsNotShown;
+  String get epubContentsFromText;
+  String get epubContentsDiffers;
+  String get epubContentsOnlyStart;
+  String get epubContentsEmpty;
+  String epubContentsLevel(int level);
   String get shelfDescriptionMore;
   String get shelfDescriptionLess;
   String get epubReviewUnplacedNote;

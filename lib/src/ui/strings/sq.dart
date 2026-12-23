@@ -962,6 +962,50 @@ final class AlbanianStrings extends Strings {
       'të redaktohet.';
 
   @override
+  String get epubContentsEdit => 'Redakto përmbajtjen';
+
+  @override
+  String get epubContentsNone => 'Ky libër nuk ka përmbajtje.';
+
+  @override
+  String get epubContentsAddHere => 'Shto një zë këtu';
+
+  @override
+  String get epubContentsFind => 'Gjej titujt në tekst';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Teksti nuk ka tituj që nuk janë tashmë në përmbajtje.';
+
+  @override
+  String get epubContentsNote =>
+      'Heqja e një zëri nuk e heq kapitullin: teksti, theksimet dhe lidhjet '
+      'mbeten aty ku janë.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Nuk shfaqet gjatë leximit: nuk ka titull ose nuk ka çfarë të hapë.';
+
+  @override
+  String get epubContentsFromText => 'Nga teksti';
+
+  @override
+  String get epubContentsDiffers =>
+      'Ky libër ka dy përmbajtje, për lexues të rinj dhe të vjetër, dhe nuk '
+      'thonë të njëjtën gjë. Pasi të ruhen, po.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Në këtë kapitull nuk mund të shënohet asgjë, prandaj zëri hapet në '
+      'fillim të tij.';
+
+  @override
+  String get epubContentsEmpty => 'Përmbajtja ka nevojë për të paktën një zë.';
+
+  @override
+  String epubContentsLevel(int level) => 'Niveli $level';
+
+  @override
   String get shelfDescriptionMore => 'Shfaq më shumë';
 
   @override

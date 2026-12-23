@@ -976,6 +976,50 @@ final class MacedonianStrings extends Strings {
       'уредува.';
 
   @override
+  String get epubContentsEdit => 'Уреди ја содржината';
+
+  @override
+  String get epubContentsNone => 'Оваа книга нема содржина.';
+
+  @override
+  String get epubContentsAddHere => 'Додај ставка тука';
+
+  @override
+  String get epubContentsFind => 'Најди ги насловите во текстот';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Во текстот нема наслови што веќе ги нема во содржината.';
+
+  @override
+  String get epubContentsNote =>
+      'Отстранувањето ставка не го отстранува поглавјето: текстот, '
+      'истакнувањата и врските остануваат каде што се.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Не се прикажува при читање: нема наслов или нема што да отвори.';
+
+  @override
+  String get epubContentsFromText => 'Од текстот';
+
+  @override
+  String get epubContentsDiffers =>
+      'Оваа книга има две содржини, за понови и за постари читачи, и не се '
+      'исти. Откако ќе се зачуваат, ќе бидат.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Во ова поглавје ништо не може да се означи, па ставката го отвора '
+      'неговиот почеток.';
+
+  @override
+  String get epubContentsEmpty => 'Содржината мора да има барем една ставка.';
+
+  @override
+  String epubContentsLevel(int level) => 'Ниво $level';
+
+  @override
   String get shelfDescriptionMore => 'Прикажи повеќе';
 
   @override

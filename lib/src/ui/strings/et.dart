@@ -954,6 +954,50 @@ final class EstonianStrings extends Strings {
       'Selle raamatu sisukord on vigases failis ja seda ei saa muuta.';
 
   @override
+  String get epubContentsEdit => 'Muuda sisukorda';
+
+  @override
+  String get epubContentsNone => 'Sellel raamatul ei ole sisukorda.';
+
+  @override
+  String get epubContentsAddHere => 'Lisa kirje siia';
+
+  @override
+  String get epubContentsFind => 'Leia tekstist pealkirjad';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Tekstis ei ole pealkirju, mida sisukorras juba poleks.';
+
+  @override
+  String get epubContentsNote =>
+      'Kirje eemaldamine ei eemalda peatükki: tekst, esiletõsted ja lingid '
+      'jäävad oma kohale.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Lugedes ei näidata: sel pole pealkirja või pole midagi avada.';
+
+  @override
+  String get epubContentsFromText => 'Tekstist';
+
+  @override
+  String get epubContentsDiffers =>
+      'Sellel raamatul on kaks sisukorda, uuematele ja vanematele '
+      'lugeritele, ja need ei ühti. Pärast salvestamist ühtivad.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Selles peatükis ei saa midagi märgistada, seega avaneb kirje selle '
+      'algusest.';
+
+  @override
+  String get epubContentsEmpty => 'Sisukorras peab olema vähemalt üks kirje.';
+
+  @override
+  String epubContentsLevel(int level) => 'Tase $level';
+
+  @override
   String get shelfDescriptionMore => 'Näita rohkem';
 
   @override

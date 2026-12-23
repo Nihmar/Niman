@@ -969,6 +969,50 @@ final class GalicianStrings extends Strings {
       'O índice deste libro está nun ficheiro con erros e non se pode editar.';
 
   @override
+  String get epubContentsEdit => 'Editar o índice';
+
+  @override
+  String get epubContentsNone => 'Este libro non ten índice.';
+
+  @override
+  String get epubContentsAddHere => 'Engadir unha entrada aquí';
+
+  @override
+  String get epubContentsFind => 'Atopar os títulos no texto';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'O texto non ten títulos que non estean xa no índice.';
+
+  @override
+  String get epubContentsNote =>
+      'Quitar unha entrada non quita o capítulo: o texto, os resaltados e as '
+      'ligazóns quedan onde están.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Non se amosa ao ler: non ten título ou non abre nada.';
+
+  @override
+  String get epubContentsFromText => 'Do texto';
+
+  @override
+  String get epubContentsDiffers =>
+      'Este libro ten dous índices, para lectores novos e para antigos, e '
+      'non din o mesmo. Unha vez gardados, si.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Neste capítulo non se pode marcar nada, así que a entrada se abre no '
+      'seu comezo.';
+
+  @override
+  String get epubContentsEmpty => 'Un índice precisa polo menos unha entrada.';
+
+  @override
+  String epubContentsLevel(int level) => 'Nivel $level';
+
+  @override
   String get shelfDescriptionMore => 'Amosar máis';
 
   @override

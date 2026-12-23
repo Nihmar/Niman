@@ -985,6 +985,50 @@ final class SlovakStrings extends Strings {
       'Obsah tejto knihy je v súbore s chybami a nedá sa upraviť.';
 
   @override
+  String get epubContentsEdit => 'Upraviť obsah';
+
+  @override
+  String get epubContentsNone => 'Táto kniha nemá obsah.';
+
+  @override
+  String get epubContentsAddHere => 'Pridať položku sem';
+
+  @override
+  String get epubContentsFind => 'Nájsť nadpisy v texte';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'V texte nie sú nadpisy, ktoré by ešte neboli v obsahu.';
+
+  @override
+  String get epubContentsNote =>
+      'Odstránením položky sa kapitola neodstráni: text, zvýraznenia aj '
+      'odkazy zostanú, kde sú.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Pri čítaní sa nezobrazuje: nemá názov alebo nemá čo otvoriť.';
+
+  @override
+  String get epubContentsFromText => 'Z textu';
+
+  @override
+  String get epubContentsDiffers =>
+      'Táto kniha má dva obsahy, pre novšie a pre staršie čítačky, a líšia '
+      'sa. Po uložení budú rovnaké.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'V tejto kapitole sa nedá nič označiť, položka sa preto otvorí na jej '
+      'začiatku.';
+
+  @override
+  String get epubContentsEmpty => 'Obsah musí mať aspoň jednu položku.';
+
+  @override
+  String epubContentsLevel(int level) => 'Úroveň $level';
+
+  @override
   String get shelfDescriptionMore => 'Zobraziť viac';
 
   @override

@@ -1012,6 +1012,50 @@ final class BosnianStrings extends Strings {
       'Sadržaj ove knjige je u datoteci s greškama i ne može se uređivati.';
 
   @override
+  String get epubContentsEdit => 'Uredi sadržaj';
+
+  @override
+  String get epubContentsNone => 'Ova knjiga nema sadržaj.';
+
+  @override
+  String get epubContentsAddHere => 'Dodaj stavku ovdje';
+
+  @override
+  String get epubContentsFind => 'Pronađi naslove u tekstu';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'U tekstu nema naslova kojih već nema u sadržaju.';
+
+  @override
+  String get epubContentsNote =>
+      'Uklanjanje stavke ne uklanja poglavlje: tekst, istaknuti dijelovi i '
+      'linkovi ostaju gdje jesu.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Ne prikazuje se pri čitanju: nema naslov ili nema šta da otvori.';
+
+  @override
+  String get epubContentsFromText => 'Iz teksta';
+
+  @override
+  String get epubContentsDiffers =>
+      'Ova knjiga ima dva sadržaja, za novije i za starije čitače, i ne '
+      'slažu se. Kada se sačuvaju, bit će isti.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'U ovom poglavlju se ništa ne može označiti, pa stavka otvara njegov '
+      'početak.';
+
+  @override
+  String get epubContentsEmpty => 'Sadržaj mora imati bar jednu stavku.';
+
+  @override
+  String epubContentsLevel(int level) => 'Nivo $level';
+
+  @override
   String get shelfDescriptionMore => 'Prikaži više';
 
   @override

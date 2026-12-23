@@ -1013,6 +1013,50 @@ final class UkrainianStrings extends Strings {
       'можна.';
 
   @override
+  String get epubContentsEdit => 'Змінити зміст';
+
+  @override
+  String get epubContentsNone => 'У цій книзі немає змісту.';
+
+  @override
+  String get epubContentsAddHere => 'Додати пункт тут';
+
+  @override
+  String get epubContentsFind => 'Знайти заголовки в тексті';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'У тексті немає заголовків, яких ще немає у змісті.';
+
+  @override
+  String get epubContentsNote =>
+      'Вилучення пункту не вилучає розділ: текст, виділення й посилання '
+      'лишаються на місці.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Не показується під час читання: немає назви або немає чого відкрити.';
+
+  @override
+  String get epubContentsFromText => 'З тексту';
+
+  @override
+  String get epubContentsDiffers =>
+      'У цій книзі два змісти, для новіших і для старіших читалок, і вони '
+      'різні. Після збереження вони стануть однаковими.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'У цьому розділі нічого не можна позначити, тож пункт відкривається на '
+      'його початку.';
+
+  @override
+  String get epubContentsEmpty => 'У змісті має бути принаймні один пункт.';
+
+  @override
+  String epubContentsLevel(int level) => 'Рівень $level';
+
+  @override
   String get shelfDescriptionMore => 'Показати більше';
 
   @override

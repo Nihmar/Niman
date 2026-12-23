@@ -987,6 +987,52 @@ final class GermanStrings extends Strings {
       'Datei und kann nicht bearbeitet werden.';
 
   @override
+  String get epubContentsEdit => 'Inhalt bearbeiten';
+
+  @override
+  String get epubContentsNone => 'Dieses Buch hat kein Inhaltsverzeichnis.';
+
+  @override
+  String get epubContentsAddHere => 'Hier einen Eintrag hinzufügen';
+
+  @override
+  String get epubContentsFind => 'Überschriften im Text suchen';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Der Text hat keine Überschriften, die nicht schon im Inhalt stehen.';
+
+  @override
+  String get epubContentsNote =>
+      'Einen Eintrag zu entfernen entfernt nicht das Kapitel: Text, '
+      'Markierungen und Links bleiben, wo sie sind.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Wird beim Lesen nicht gezeigt: Er hat keinen Titel oder nichts zu '
+      'öffnen.';
+
+  @override
+  String get epubContentsFromText => 'Aus dem Text';
+
+  @override
+  String get epubContentsDiffers =>
+      'Dieses Buch hat zwei Inhaltsverzeichnisse, für neuere und für ältere '
+      'Lesegeräte, und sie stimmen nicht überein. Nach dem Speichern schon.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'In diesem Kapitel lässt sich nichts markieren, daher öffnet der '
+      'Eintrag seinen Anfang.';
+
+  @override
+  String get epubContentsEmpty =>
+      'Ein Inhaltsverzeichnis braucht mindestens einen Eintrag.';
+
+  @override
+  String epubContentsLevel(int level) => 'Ebene $level';
+
+  @override
   String get shelfDescriptionMore => 'Mehr anzeigen';
 
   @override

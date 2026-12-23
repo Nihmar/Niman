@@ -852,6 +852,43 @@ final class JapaneseStrings extends Strings {
   String get epubContentsDamaged => 'この本の目次は誤りのあるファイルに入っているため、編集できません。';
 
   @override
+  String get epubContentsEdit => '目次を編集';
+
+  @override
+  String get epubContentsNone => 'この本には目次がありません。';
+
+  @override
+  String get epubContentsAddHere => 'ここに項目を追加';
+
+  @override
+  String get epubContentsFind => '本文の見出しを探す';
+
+  @override
+  String get epubContentsNoHeadings => '目次にまだない見出しは本文にありません。';
+
+  @override
+  String get epubContentsNote => '項目を削除しても章は削除されません。本文、ハイライト、リンクは元の場所に残ります。';
+
+  @override
+  String get epubContentsNotShown => '読書中は表示されません：タイトルがないか、開く場所がありません。';
+
+  @override
+  String get epubContentsFromText => '本文から';
+
+  @override
+  String get epubContentsDiffers =>
+      'この本には新しいリーダー用と古いリーダー用の2つの目次があり、内容が一致していません。保存すると同じになります。';
+
+  @override
+  String get epubContentsOnlyStart => 'この章の中には印を付けられないため、項目は章の先頭を開きます。';
+
+  @override
+  String get epubContentsEmpty => '目次には少なくとも1つの項目が必要です。';
+
+  @override
+  String epubContentsLevel(int level) => 'レベル $level';
+
+  @override
   String get shelfDescriptionMore => 'もっと見る';
 
   @override

@@ -979,6 +979,50 @@ final class BulgarianStrings extends Strings {
       'редактира.';
 
   @override
+  String get epubContentsEdit => 'Редактиране на съдържанието';
+
+  @override
+  String get epubContentsNone => 'Тази книга няма съдържание.';
+
+  @override
+  String get epubContentsAddHere => 'Добавяне на запис тук';
+
+  @override
+  String get epubContentsFind => 'Намиране на заглавията в текста';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'В текста няма заглавия, които още да не са в съдържанието.';
+
+  @override
+  String get epubContentsNote =>
+      'Премахването на запис не премахва главата: текстът, откроените места '
+      'и връзките остават, където са.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Не се показва при четене: няма заглавие или няма какво да отвори.';
+
+  @override
+  String get epubContentsFromText => 'От текста';
+
+  @override
+  String get epubContentsDiffers =>
+      'Тази книга има две съдържания, за по-нови и за по-стари четци, и те '
+      'не са еднакви. След записване ще бъдат.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Нищо в тази глава не може да се отбележи, затова записът отваря '
+      'началото ѝ.';
+
+  @override
+  String get epubContentsEmpty => 'Съдържанието трябва да има поне един запис.';
+
+  @override
+  String epubContentsLevel(int level) => 'Ниво $level';
+
+  @override
   String get shelfDescriptionMore => 'Показване на още';
 
   @override

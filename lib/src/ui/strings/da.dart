@@ -959,6 +959,51 @@ final class DanishStrings extends Strings {
       'redigeres.';
 
   @override
+  String get epubContentsEdit => 'Rediger indholdet';
+
+  @override
+  String get epubContentsNone => 'Denne bog har ingen indholdsfortegnelse.';
+
+  @override
+  String get epubContentsAddHere => 'Tilføj et punkt her';
+
+  @override
+  String get epubContentsFind => 'Find overskrifterne i teksten';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Teksten har ingen overskrifter, der ikke allerede er i indholdet.';
+
+  @override
+  String get epubContentsNote =>
+      'At fjerne et punkt fjerner ikke kapitlet: teksten, fremhævningerne og '
+      'linkene bliver, hvor de er.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Vises ikke under læsning: det har ingen titel eller intet at åbne.';
+
+  @override
+  String get epubContentsFromText => 'Fra teksten';
+
+  @override
+  String get epubContentsDiffers =>
+      'Bogen har to indholdsfortegnelser, til nyere og til ældre læsere, og '
+      'de siger ikke det samme. Når de er gemt, gør de.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Intet i dette kapitel kan mærkes, så punktet åbner ved dets '
+      'begyndelse.';
+
+  @override
+  String get epubContentsEmpty =>
+      'En indholdsfortegnelse skal have mindst ét punkt.';
+
+  @override
+  String epubContentsLevel(int level) => 'Niveau $level';
+
+  @override
   String get shelfDescriptionMore => 'Vis mere';
 
   @override

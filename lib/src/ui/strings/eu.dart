@@ -966,6 +966,51 @@ final class BasqueStrings extends Strings {
       'ezin da editatu.';
 
   @override
+  String get epubContentsEdit => 'Editatu aurkibidea';
+
+  @override
+  String get epubContentsNone => 'Liburu honek ez du aurkibiderik.';
+
+  @override
+  String get epubContentsAddHere => 'Gehitu sarrera bat hemen';
+
+  @override
+  String get epubContentsFind => 'Bilatu izenburuak testuan';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Testuak ez du aurkibidean jada ez dagoen izenbururik.';
+
+  @override
+  String get epubContentsNote =>
+      'Sarrera bat kentzeak ez du kapitulua kentzen: testua, nabarmentzeak '
+      'eta estekak dauden lekuan geratzen dira.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Irakurtzean ez da erakusten: ez du izenbururik, edo ez du zer ireki.';
+
+  @override
+  String get epubContentsFromText => 'Testutik';
+
+  @override
+  String get epubContentsDiffers =>
+      'Liburu honek bi aurkibide ditu, irakurgailu berrientzat eta '
+      'zaharrentzat, eta ez datoz bat. Gordetzean, bat etorriko dira.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Kapitulu honetan ezin da ezer markatu, beraz sarrera haren hasieran '
+      'irekitzen da.';
+
+  @override
+  String get epubContentsEmpty =>
+      'Aurkibide batek gutxienez sarrera bat behar du.';
+
+  @override
+  String epubContentsLevel(int level) => '$level. maila';
+
+  @override
   String get shelfDescriptionMore => 'Erakutsi gehiago';
 
   @override
