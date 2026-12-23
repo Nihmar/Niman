@@ -157,6 +157,8 @@ Future<ConvertPlan> _plan(ConvertRequest request) async {
         destination.parent,
         freeFolderName(destination.parent, destination.name),
       );
+    case ConvertIntoFolder():
+      folder = destination.folder;
     case ConvertBeside():
       folder = null;
   }
@@ -165,8 +167,9 @@ Future<ConvertPlan> _plan(ConvertRequest request) async {
     root: request.root,
     format: request.format,
     folder: folder,
-    taken: folder == null
-        ? await listTaken(ConvertPlanner.directoriesOf(tree))
-        : const <String, Set<String>>{},
+    // A new folder holds nothing yet.
+    taken: destination is ConvertNewFolder
+        ? const <String, Set<String>>{}
+        : await listTaken(ConvertPlanner.directoriesOf(tree, folder: folder)),
   );
 }

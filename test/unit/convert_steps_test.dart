@@ -1,12 +1,12 @@
 // The steps of a run on their real engines (#1548): a library on disk, the
 // files each step makes, where they land, what the index is told, and what a
 // retry runs again.
+import 'dart:async';
 import 'dart:io';
 
 import 'package:archive/archive_io.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/convert/convert_choices.dart';
-import 'package:niman/src/convert/convert_delivery.dart';
 import 'package:niman/src/convert/convert_env.dart';
 import 'package:niman/src/convert/convert_options.dart';
 import 'package:niman/src/convert/convert_report.dart';
@@ -188,25 +188,64 @@ void main() {
       ], root: root);
 
   group('several notes, loose', () {
-    test('into a new folder of the library, the index told', () async {
-      final sources = notes(['a.md', 'Trips/b.md']);
-      final report = await run(
+    for (final where in [ConvertWhere.library, ConvertWhere.outside]) {
+      final place = where == ConvertWhere.library
+          ? 'the library folder picked'
+          : 'the folder picked outside the app';
+      String picked() =>
+          where == ConvertWhere.library ? p.join(root, 'Out') : outside;
+      Future<ConvertReport> convertInto(ConvertSources sources) => run(
         choices(sources)
             .withNoteFormat(ConvertNoteFormat.markdown)
-            .withWhere(ConvertWhere.library)
-            .withFolder('Trips'),
+            .withWhere(where)
+            .withFolder('Out'),
+        outsideFolder: outside,
       );
-      expect(report.converted, 2);
-      expect(report.failures, isEmpty);
-      final folder = p.join(root, 'Trips', 'Selection');
-      expect(File(p.join(folder, 'a.md')).existsSync(), isTrue);
-      expect(File(p.join(folder, 'Trips', 'b.md')).existsSync(), isTrue);
-      expect(report.landings.single.path, folder);
-      expect(told.toSet(), {
-        p.join(folder, 'a.md'),
-        p.join(folder, 'Trips', 'b.md'),
+      Map<String, String> filesIn(String folder) => {
+        for (final file in Directory(folder).listSync(recursive: true))
+          if (file is File)
+            p.posix.joinAll(p.split(p.relative(file.path, from: folder))): file
+                .readAsStringSync(),
+      };
+
+      test('selected, go straight into $place, over nothing there', () async {
+        // The folder is the user's, a subfolder of the same name included.
+        Directory(p.join(picked(), 'Trips')).createSync(recursive: true);
+        File(p.join(picked(), 'A.md')).writeAsStringSync('mine');
+        File(p.join(picked(), 'Trips', 'b.md')).writeAsStringSync('mine too');
+        final report = await convertInto(notes(['a.md', 'Trips/b.md']));
+        expect(report.converted, 2);
+        expect(report.failures, isEmpty);
+        expect(filesIn(picked()), {
+          'A.md': 'mine',
+          'a 2.md': '# A\n',
+          'Trips/b.md': 'mine too',
+          'Trips/b 2.md': '# B\n',
+        });
+        expect(report.landings.single.path, picked());
+        expect(report.landings.single.isFolder, isTrue);
+        expect(told.toSet(), {
+          p.join(picked(), 'a 2.md'),
+          p.join(picked(), 'Trips', 'b 2.md'),
+        });
       });
-    });
+
+      test('selected, that all fail leave $place as it was', () async {
+        Directory(picked()).createSync();
+        Directory(p.join(root, 'Work')).createSync();
+        await makeUnreadable(p.join(root, 'Work', 'd.md'));
+        await makeUnreadable(p.join(root, 'Trips', 'b.md'));
+        File(p.join(root, 'Trips', 'Deep', 'c.md')).deleteSync();
+        final report = await convertInto(
+          notes(const [], folders: ['Trips', 'Work']).withFolderNotes(2),
+        );
+        expect(report.converted, 0);
+        expect(report.failures, hasLength(2));
+        // Even empty, it is not the run's to remove; the subfolders are.
+        expect(Directory(picked()).existsSync(), isTrue);
+        expect(Directory(picked()).listSync(), isEmpty);
+      });
+    }
 
     test('beside the originals, each in its own folder', () async {
       final sources = notes(['a.md', 'Trips/b.md']);
@@ -398,26 +437,137 @@ void main() {
       );
     });
 
-    test('several pages made EPUBs go in one new folder', () async {
-      final pages = [
-        for (final name in ['one', 'two'])
-          () {
-            final path = p.join(outside, '$name.html');
-            File(path).writeAsStringSync(_page);
-            return path;
-          }(),
-      ];
-      final sources = ConvertSources.fromFiles(pages, root: root);
+    group('several pages made EPUBs', () {
+      ConvertSources pages(List<String> names, {String text = _page}) {
+        final from = Directory(p.join(tmp.path, 'from'))..createSync();
+        return ConvertSources.fromFiles([
+          for (final name in names)
+            (File(
+              p.join(from.path, '$name.html'),
+            )..writeAsStringSync(text)).path,
+        ], root: root);
+      }
+
+      List<String> namesIn(String folder) => [
+        for (final entry in Directory(folder).listSync())
+          p.basename(entry.path),
+      ]..sort();
+
+      for (final where in [ConvertWhere.library, ConvertWhere.outside]) {
+        final place = where == ConvertWhere.library
+            ? 'the library folder picked'
+            : 'the folder picked outside the app';
+        String picked() =>
+            where == ConvertWhere.library ? p.join(root, 'Books') : outside;
+        ConvertChoices into(ConvertSources sources) =>
+            choices(sources)
+                .withPageFormat(ConvertPageFormat.epub)
+                .withWhere(where)
+                .withFolder('Books');
+
+        test('go straight into $place, over nothing there', () async {
+          Directory(p.join(root, 'Books')).createSync();
+          final first = await run(
+            into(pages(['one', 'two'])),
+            outsideFolder: outside,
+          );
+          expect(first.converted, 2);
+          // Two pages of one title: two files, and no folder.
+          expect(namesIn(picked()), ['Page.epub', 'Page_1.epub']);
+          expect(first.landings.map((l) => l.path).toSet(), {
+            p.join(picked(), 'Page.epub'),
+            p.join(picked(), 'Page_1.epub'),
+          });
+          expect(first.landings.map((l) => l.isFolder), [false, false]);
+          expect(saved, isEmpty);
+          expect(told, where == ConvertWhere.library ? hasLength(2) : isEmpty);
+          // The user's own file, of a name the next run would take.
+          final own = File(p.join(picked(), 'Page.epub'))
+            ..writeAsStringSync('mine');
+          await run(into(pages(['one', 'two'])), outsideFolder: outside);
+          expect(own.readAsStringSync(), 'mine');
+          expect(namesIn(picked()), [
+            'Page.epub',
+            'Page_1.epub',
+            'Page_2.epub',
+            'Page_3.epub',
+          ]);
+        });
+
+        test('that fail or are stopped leave $place as it was', () async {
+          Directory(p.join(root, 'Books')).createSync();
+          File(p.join(picked(), 'mine.txt')).writeAsStringSync('mine');
+          final sources = pages(['one', 'two']);
+          for (final page in sources.pages) {
+            File(page.path).deleteSync();
+          }
+          final failed = await run(into(sources), outsideFolder: outside);
+          expect(failed.converted, 0);
+          expect(failed.failures, hasLength(2));
+          expect(namesIn(picked()), ['mine.txt']);
+
+          // Retry goes to the same place, with no folder made for it.
+          pages(['one', 'two']);
+          final again = await ConvertRunner(failed.retries).run();
+          expect(again.converted, 2);
+          expect(namesIn(picked()), ['Page.epub', 'Page_1.epub', 'mine.txt']);
+
+          // Stopped as the second page starts: the first file stays.
+          final runner = ConvertRunner(
+            ConvertSteps.of(
+              ConvertSpecs.of(
+                into(pages(['one', 'two'])),
+                root: root,
+                libraryName: 'Lib',
+                selectionName: 'Selection',
+              ),
+              env(outsideFolder: outside),
+            ),
+          );
+          runner.progress.addListener(() {
+            if (runner.progress.value.done == 1) unawaited(runner.stop());
+          });
+          final stopped = await runner.run();
+          expect(stopped.end, ConvertRunEnd.stopped);
+          expect(stopped.converted, 1);
+          expect(namesIn(picked()), [
+            'Page.epub',
+            'Page_1.epub',
+            'Page_2.epub',
+            'mine.txt',
+          ]);
+          expect(File(p.join(picked(), 'mine.txt')).readAsStringSync(), 'mine');
+        });
+      }
+    });
+
+    test('several books made notes keep a folder each, by title', () async {
+      Directory(p.join(root, 'Books')).createSync();
+      for (final name in ['dune', 'emma']) {
+        writeTestEpub(
+          p.join(outside, '$name.epub'),
+          chapters: [
+            (path: 'c1.xhtml', body: '<h1>One</h1><p>First chapter.</p>'),
+            (path: 'c2.xhtml', body: '<h1>Two</h1><p>Second chapter.</p>'),
+          ],
+        );
+      }
       final report = await run(
-        choices(sources)
-            .withPageFormat(ConvertPageFormat.epub)
-            .withWhere(ConvertWhere.outside),
-        outsideFolder: outside,
+        choices(
+          ConvertSources.fromFiles([
+            p.join(outside, 'dune.epub'),
+            p.join(outside, 'emma.epub'),
+          ], root: root),
+        ).withWhere(ConvertWhere.library).withFolder('Books'),
       );
       expect(report.converted, 2);
-      final folder = p.join(outside, 'Selection');
-      expect(Directory(folder).listSync(), hasLength(2));
-      expect(report.landings.map((l) => p.dirname(l.path)).toSet(), {folder});
+      expect(
+        Directory(p.join(root, 'Books'))
+            .listSync()
+            .map((entry) => p.basename(entry.path))
+            .toSet(),
+        {'A Test Book', 'A Test Book 2'},
+      );
     });
   });
 
@@ -515,19 +665,6 @@ void main() {
         isNull,
       );
       expect(step.retry(const ConvertStepResult.notRun(['x'], 1)), isNotNull);
-    });
-  });
-
-  group('the folder of several files', () {
-    test('that could not be made is made again next time', () async {
-      final parent = p.join(tmp.path, 'blocked');
-      File(parent).writeAsStringSync('a file where a folder should be');
-      final folder = ConvertSharedFolder(parent: parent, name: 'Out');
-      await expectLater(folder.path, throwsA(isA<FileSystemException>()));
-      File(parent).deleteSync();
-      Directory(parent).createSync();
-      expect(await folder.path, p.join(parent, 'Out'));
-      expect(Directory(p.join(parent, 'Out')).existsSync(), isTrue);
     });
   });
 }

@@ -35,19 +35,19 @@ final class LooseNotesStep implements ConvertStep {
   bool _paused = false;
 
   static ConvertRequest _requestOf(LooseNotesSpec spec, ConvertEnv env) {
-    final destination = switch (spec.where) {
-      ConvertWhere.beside => const ConvertBeside(),
-      ConvertWhere.library => ConvertNewFolder(
-        parent: spec.folder.isEmpty
+    final folder = switch (spec.where) {
+      ConvertWhere.beside => null,
+      ConvertWhere.library =>
+        spec.folder.isEmpty
             ? env.root
             : p.joinAll([env.root, ...spec.folder.split('/')]),
-        name: spec.name,
-      ),
-      ConvertWhere.outside => ConvertNewFolder(
-        parent: env.outsideFolder!,
-        name: spec.name,
-      ),
+      ConvertWhere.outside => env.outsideFolder!,
     };
+    final destination = folder == null
+        ? const ConvertBeside()
+        : spec.ownFolder
+        ? ConvertNewFolder(parent: folder, name: spec.name)
+        : ConvertIntoFolder(folder);
     return ConvertRequest(
       root: env.root,
       dir: spec.dir.isEmpty

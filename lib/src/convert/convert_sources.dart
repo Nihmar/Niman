@@ -192,6 +192,10 @@ final class ConvertSources {
   bool get isOneFile =>
       folders.isEmpty && notes.length + books.length + pages.length == 1;
 
+  /// Whether the notes are those of one folder, or of the library: they are
+  /// converted under its name, where a selection has none.
+  bool get isOneFolder => notes.isEmpty && folders.length == 1;
+
   /// Whether every source is in the open library, so that a result can go
   /// beside it.
   bool get allInLibrary =>

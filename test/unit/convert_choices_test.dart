@@ -182,7 +182,7 @@ void main() {
       );
       final loose = specs(_start(sources)).single as LooseNotesSpec;
       expect(loose.paths, ['a.md', 'Trips/b.md']);
-      expect(loose.name, 'Selection');
+      expect(loose.ownFolder, isFalse);
       expect(loose.notes, 2);
       final zip =
           specs(_start(sources).withHow(ConvertHow.zip)).single as TreeSpec;
@@ -227,6 +227,7 @@ void main() {
       expect(spec.dir, 'A/Trips');
       expect(spec.paths, isNull);
       expect(spec.name, 'Trips');
+      expect(spec.ownFolder, isTrue);
       expect(spec.notes, 24);
     });
 
@@ -365,7 +366,7 @@ void main() {
       ]);
     });
 
-    test('several pages made files go in a folder of their own', () {
+    test('several pages made files are asked one place, not one each', () {
       final choices = _start(several)
           .withPageFormat(ConvertPageFormat.pdf)
           .withWhere(ConvertWhere.outside);
@@ -375,7 +376,7 @@ void main() {
         libraryName: 'Lib',
         selectionName: 'Selection',
       );
-      expect(specs.whereType<PageFileSpec>().map((s) => s.inFolder), [
+      expect(specs.whereType<PageFileSpec>().map((s) => s.oneOfSeveral), [
         true,
         true,
       ]);

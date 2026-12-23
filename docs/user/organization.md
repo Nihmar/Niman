@@ -1732,9 +1732,10 @@ removed when the export ends, whether it was written, stopped or failed.
   [a note](export.md#what-each-format-is). The choice of how to cut it is not
   asked.
 - **Several pages** dropped at once are each converted in turn, in one run
-  with one progress: outside the app they are written into a new folder, at a
-  place picked once. **Stop** keeps the ones finished and starts no more; the
-  report lists the ones that failed, with **Retry**.
+  with one progress: into the library folder you pick, or, outside the app,
+  into a folder picked once — straight into it, with no folder made for them,
+  and over nothing that is there. **Stop** keeps the ones finished and starts
+  no more; the report lists the ones that failed, with **Retry**.
 
 ### A page that is a book
 

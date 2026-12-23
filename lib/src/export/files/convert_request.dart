@@ -27,6 +27,17 @@ final class ConvertNewFolder extends ConvertDestination {
   final String name;
 }
 
+/// The folder [folder] (absolute) itself, which may hold anything already:
+/// the notes' subfolders are kept inside it, joining those of the same name,
+/// and a file whose name is taken gets the next free one (`name 2`).
+final class ConvertIntoFolder extends ConvertDestination {
+  /// Files in [folder].
+  const new(this.folder);
+
+  /// The folder the files go in.
+  final String folder;
+}
+
 /// Each file beside its note, in the note's own folder.
 final class ConvertBeside extends ConvertDestination {
   /// Files beside their notes.
