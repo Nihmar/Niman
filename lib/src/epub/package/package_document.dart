@@ -9,6 +9,13 @@ import 'package:niman/src/epub/epub_text_bytes.dart';
 import 'package:niman/src/epub/package/markup_edits.dart';
 import 'package:path/path.dart' as p;
 
+/// What an EPUB 3 says of when it was changed.
+const String modifiedProperty = 'dcterms:modified';
+
+/// [at] as [modifiedProperty] has to write it: UTC, to the second.
+String packageTime(DateTime at) =>
+    '${at.toUtc().toIso8601String().substring(0, 19)}Z';
+
 /// A book's package document as text to edit in place: its elements, where
 /// each stands, and the edits made so far.
 final class PackageDocument {
@@ -99,6 +106,31 @@ final class PackageDocument {
     if (line < 0) return '';
     final start = line > 0 && blank[line - 1] == '\r' ? line - 1 : line;
     return blank.substring(start);
+  }
+
+  /// Says that the book was changed [at], as an EPUB 3 has to; an EPUB 2 has
+  /// no way to say it, and is left alone.
+  void setModified(DateTime at) {
+    if (!isEpub3) return;
+    final text = packageTime(at);
+    final now = metadata.descendants
+        .where(
+          (element) =>
+              localNameOf(element) == 'meta' &&
+              element.attr('property')?.trim() == modifiedProperty &&
+              element.attribute('refines') == null,
+        )
+        .firstOrNull;
+    if (now != null && !now.selfClosed) {
+      edits.replace(now.openEnd, now.closeStart, text);
+      return;
+    }
+    final last = metadata.children.whereType<XEl>().lastOrNull;
+    final name = '${prefixOf(metadata)}meta';
+    edits.insert(
+      last?.end ?? metadata.openEnd,
+      '${indentOf(last)}<$name property="$modifiedProperty">$text</$name>',
+    );
   }
 
   /// The document with its edits, as its file's bytes; null when there is

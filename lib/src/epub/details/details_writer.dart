@@ -8,6 +8,7 @@ import 'package:niman/src/epub/details/epub_details_field.dart';
 import 'package:niman/src/epub/details/metadata_editor.dart';
 import 'package:niman/src/epub/details/series_writer.dart';
 import 'package:niman/src/epub/edit/chapter_entities.dart';
+import 'package:niman/src/epub/package/package_document.dart';
 import 'package:niman/src/epub/package/package_metadata.dart';
 
 /// Has the book [editor] edits, which says [was], say [now]: only the fields
@@ -156,19 +157,18 @@ void _addSubjects(MetadataEditor editor, List<String> subjects) {
 
 /// When the book was changed, which an EPUB 3 has to say.
 void _modified(MetadataEditor editor, DateTime at) {
-  const property = 'dcterms:modified';
-  final text = '${at.toUtc().toIso8601String().substring(0, 19)}Z';
+  final text = packageTime(at);
   final now = editor.metadata
       .named('meta')
       .where(
         (meta) =>
-            meta.getAttribute('property') == property &&
+            meta.getAttribute('property') == modifiedProperty &&
             meta.getAttribute('refines') == null,
       )
       .firstOrNull;
   if (now != null) {
     editor.setText(now, text);
   } else {
-    editor.insertMeta([editor.property(property, text)]);
+    editor.insertMeta([editor.property(modifiedProperty, text)]);
   }
 }

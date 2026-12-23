@@ -27,4 +27,4 @@ Future<EpubRewriteResult> setEpubCover({
 /// A function of its own: the closure goes to an isolate, and holds nothing
 /// but the picture.
 EpubPlanner _planner(EpubCoverPicture picture) =>
-    (path) => planEpubCover(path, picture);
+    (path) => planEpubCover(path, picture, DateTime.now());

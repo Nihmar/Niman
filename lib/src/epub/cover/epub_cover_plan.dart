@@ -26,7 +26,8 @@ final class EpubCoverPlan extends EpubRewritePlan {
   final String cover;
 }
 
-/// Plans [picture] as the cover of the book at [path] (absolute).
+/// Plans [picture] as the cover of the book at [path] (absolute), changed
+/// [at], which an EPUB 3 says of itself.
 ///
 /// - The package names the picture as each version does: `cover-image` in
 ///   EPUB 3, `<meta name="cover">` in both.
@@ -39,16 +40,24 @@ final class EpubCoverPlan extends EpubRewritePlan {
 ///
 /// Synchronous, for an isolate. Throws an [EpubRefused] for a book that
 /// cannot be read as one.
-EpubCoverPlan planEpubCover(String path, EpubCoverPicture picture) {
+EpubCoverPlan planEpubCover(
+  String path,
+  EpubCoverPicture picture,
+  DateTime at,
+) {
   final input = InputFileStream(path);
   try {
-    return _plan(EpubArchive.open(input), picture);
+    return _plan(EpubArchive.open(input), picture, at);
   } finally {
     input.closeSync();
   }
 }
 
-EpubCoverPlan _plan(EpubArchive archive, EpubCoverPicture picture) {
+EpubCoverPlan _plan(
+  EpubArchive archive,
+  EpubCoverPicture picture,
+  DateTime at,
+) {
   final opf = archive.packagePath();
   final bytes = archive.bytes(opf, limit: epubMaxTextBytes);
   if (bytes == null) {
@@ -103,6 +112,7 @@ EpubCoverPlan _plan(EpubArchive archive, EpubCoverPicture picture) {
   for (final picture in old) {
     if (picture != place) package.follow(picture, place);
   }
+  package.setModified(at);
   if (package.written case final bytes?) replaced[opf] = bytes;
   for (final page in shown.pages) {
     final now = page.showing(old, place, picture);
