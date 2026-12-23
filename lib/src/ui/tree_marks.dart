@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:niman/src/core/files.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/lazy_drag_paths.dart';
 
@@ -6,7 +7,7 @@ import 'package:niman/src/ui/lazy_drag_paths.dart';
 /// selection is on (#1549). One object for the list and the grid and for the
 /// bars over them: the marks are in one place, whoever shows them.
 ///
-/// On a desktop `Shift`+click, `Shift`+the arrows and `Space` mark, a plain
+/// `Shift`+click, `Ctrl`+click, `Shift`+the arrows and `Space` mark, a plain
 /// click or `Esc` lets go; so does a row folded away or leaving the tree
 /// (#979). In the selection a tap marks, and a mark under a folder that is
 /// folded stays: a thumb cannot Shift+click, and a mark out of sight is
@@ -22,6 +23,19 @@ final class TreeMarks extends ChangeNotifier {
 
   bool _disposed = false;
 
+  String? _anchor;
+  int _edition = 0;
+
+  /// The row the next range starts from: the last one marked or let go of by
+  /// itself, or the one the last range started from. Null once the cursor
+  /// was moved by a gesture that marks nothing ([moved]): a range then
+  /// starts from the cursor.
+  String? get anchor => _anchor;
+
+  /// Changes with every gesture on the marks: a range whose rows had to be
+  /// read is dropped when it is not the one it was asked in.
+  int get edition => _edition;
+
   /// The selection's state, for what follows the mode alone.
   ValueListenable<bool> get selectingListenable => _selecting;
 
@@ -34,6 +48,12 @@ final class TreeMarks extends ChangeNotifier {
   /// after it read it, so it tells nobody — a listener redrawing in the
   /// middle of a build would be an error.
   bool boxes = false;
+
+  /// Whether a mark starts the selection: a phone or a tablet, whose bars are
+  /// the way to what the marks are for, whatever hand made them.
+  ///
+  /// Set as [boxes] is.
+  bool startsSelecting = false;
 
   /// Whether every row wears its box and a plain click leaves the marks
   /// standing: in the selection, or by the desktop's setting.
@@ -56,11 +76,26 @@ final class TreeMarks extends ChangeNotifier {
   bool isAmongSeveral(String path) =>
       _paths.length > 1 && _paths.contains(path);
 
+  /// Whether `Delete` or the menu key, pressed with the cursor on the row at
+  /// [path] — null for one that cannot be marked — is for the marked rows:
+  /// it is one of several of them, or the last gesture was a mark's and left
+  /// the cursor off them, on a row it let go of.
+  bool actsFrom(String? path) =>
+      (path != null && isAmongSeveral(path)) ||
+      (_anchor != null && isNotEmpty && !_paths.contains(path));
+
+  /// Whether the row at [path] wears the selection's fill. The [open] note
+  /// does too, but not beside marks that only the fill tells: a row that
+  /// looks selected is one that `Delete` takes.
+  bool fills(String path, {required bool open}) =>
+      contains(path) || (open && (isEmpty || showsBoxes));
+
   /// The marked rows' paths.
   List<String> toList() => _paths.toList();
 
   /// Starts the selection with the row at [path] marked.
   void start(String path) {
+    _anchored(path);
     _paths.add(path);
     _selecting.value = true;
     _changed();
@@ -69,13 +104,39 @@ final class TreeMarks extends ChangeNotifier {
   /// Marks the row at [path], or lets it go when it is marked; the last one
   /// let go ends the selection.
   void toggle(String path) {
+    _anchored(path);
     if (!_paths.remove(path)) _paths.add(path);
     _changed();
   }
 
   /// Marks the row at [path], whether it was marked or not.
   void mark(String path) {
+    _anchored(path);
     if (_paths.add(path)) _changed();
+  }
+
+  /// Marks the rows at [paths], a range that starts [from] one of them, and
+  /// lets go of every other unless they [add] to what is marked. The next
+  /// range starts from the same row.
+  void range(Iterable<String> paths, {required String from, bool add = false}) {
+    _anchored(from);
+    if (!add) _paths.clear();
+    _paths.addAll(paths);
+    _changed();
+  }
+
+  /// With nothing marked and no row picked, the next range starts from the row
+  /// at [path], wherever the cursor goes; null leaves it to the cursor.
+  void startFrom(String? path) {
+    if (_paths.isEmpty && _anchor == null) _anchored(path);
+  }
+
+  /// The cursor went to a row without marking it.
+  void moved() => _anchored(null);
+
+  void _anchored(String? path) {
+    _anchor = path;
+    _edition++;
   }
 
   /// Marks the rows at [paths].
@@ -94,6 +155,7 @@ final class TreeMarks extends ChangeNotifier {
 
   /// Lets every mark go, and the selection with them.
   void clear() {
+    _anchored(null);
     if (_paths.isEmpty && !selecting) return;
     _paths.clear();
     _changed();
@@ -141,6 +203,18 @@ final class TreeMarks extends ChangeNotifier {
     if (_dropFolded(expanded)) _changed();
   }
 
+  /// Lets go of the marks on what is not a child of [folder], the one the
+  /// grid shows, where nothing says they are there: not in the selection,
+  /// which counts them, nor with the boxes shown. The next range starts in
+  /// [folder] either way.
+  void dropOutOf(String folder) {
+    if (_anchor case final anchor? when parentOf(anchor) != folder) moved();
+    if (showsBoxes) return;
+    final before = _paths.length;
+    _paths.removeWhere((path) => parentOf(path) != folder);
+    if (_paths.length != before) _changed();
+  }
+
   bool _dropFolded(Set<String> expanded) {
     if (selecting) return false;
     final before = _paths.length;
@@ -151,7 +225,11 @@ final class TreeMarks extends ChangeNotifier {
   /// Tells the listeners, and ends the selection when its last mark went.
   void _changed() {
     if (_disposed) return;
-    if (_paths.isEmpty) _selecting.value = false;
+    if (_paths.isEmpty) {
+      _selecting.value = false;
+    } else if (startsSelecting) {
+      _selecting.value = true;
+    }
     notifyListeners();
   }
 

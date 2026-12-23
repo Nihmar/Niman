@@ -1,6 +1,7 @@
 // 0.0.8 test round: a middle click or a double click on a note in the
 // tree opens it in a tab of its own; a single click still shows it in
 // place of the tab's note.
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -75,6 +76,27 @@ void main() {
     await settle(tester);
     expect(tabs(), ['beta.md', 'gamma.md']);
   });
+
+  testWidgets("Ctrl+click opens beside from a pinned note's copy alone: on a "
+      'row it selects', (tester) async {
+    await pumpShell(tester);
+    await controller.setPinned('gamma.md', pinned: true);
+    await settle(tester);
+    await tester.tap(noteRow('alpha.md'));
+    await settle(tester);
+
+    Future<void> ctrlClick(Finder target) async {
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.tap(target);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await settle(tester);
+    }
+
+    await ctrlClick(noteRow('beta.md'));
+    expect(tabs(), ['alpha.md']);
+    await ctrlClick(find.byKey(const Key('pinned-gamma.md')));
+    expect(tabs(), ['alpha.md', 'gamma.md']);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
 
   testWidgets('a double click opens beside, and two clicks past the window '
       'do not', (tester) async {

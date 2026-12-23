@@ -1,5 +1,5 @@
 // Issue #23, PR 2: the desktop's tabs. A click shows a note in the tab
-// on screen, Ctrl+click or the row menu opens it alongside, the tree
+// on screen, a middle click or the row menu opens it alongside, the tree
 // follows the showing tab, a folder leaves the tabs alone, and the tabs
 // behind keep their editor.
 import 'package:flutter/gestures.dart';
@@ -53,10 +53,8 @@ void main() {
 
   List<String> tabs() => controller.workspace.tabs.map((t) => t.path).toList();
 
-  Future<void> ctrlClick(WidgetTester tester, Finder target) async {
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
-    await tester.tap(target);
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+  Future<void> middleClick(WidgetTester tester, Finder target) async {
+    await tester.tap(target, buttons: kMiddleMouseButton);
     await settle(tester);
   }
 
@@ -93,11 +91,11 @@ void main() {
     expect(tabs(), ['beta.md']);
   });
 
-  testWidgets('Ctrl+click and the row menu open alongside', (tester) async {
+  testWidgets('a middle click and the row menu open alongside', (tester) async {
     await pumpShell(tester);
     await tester.tap(noteRow('alpha.md'));
     await settle(tester);
-    await ctrlClick(tester, noteRow('beta.md'));
+    await middleClick(tester, noteRow('beta.md'));
     expect(tabs(), ['alpha.md', 'beta.md']);
     expect(controller.workspace.activePath, 'beta.md');
 
@@ -116,7 +114,7 @@ void main() {
     await pumpShell(tester);
     await tester.tap(noteRow('alpha.md'));
     await settle(tester);
-    await ctrlClick(tester, noteRow('beta.md'));
+    await middleClick(tester, noteRow('beta.md'));
     await tester.tap(find.byKey(const Key('note-tab-0')));
     await settle(tester);
     expect(controller.workspace.activePath, 'alpha.md');
@@ -129,8 +127,8 @@ void main() {
     await pumpShell(tester);
     await tester.tap(noteRow('alpha.md'));
     await settle(tester);
-    await ctrlClick(tester, noteRow('beta.md'));
-    await ctrlClick(tester, noteRow('gamma.md'));
+    await middleClick(tester, noteRow('beta.md'));
+    await middleClick(tester, noteRow('gamma.md'));
     await tester.tap(find.byKey(const Key('note-tab-1')));
     await settle(tester);
     await tester.tap(find.byKey(const Key('note-tab-close-1')));
@@ -153,8 +151,8 @@ void main() {
     await pumpShell(tester);
     await tester.tap(noteRow('alpha.md'));
     await settle(tester);
-    await ctrlClick(tester, noteRow('beta.md'));
-    await ctrlClick(tester, noteRow('gamma.md'));
+    await middleClick(tester, noteRow('beta.md'));
+    await middleClick(tester, noteRow('gamma.md'));
     await tester.tap(find.byKey(const Key('note-tab-close-2')));
     await settle(tester);
     await tester.tap(find.byKey(const Key('note-tab-close-1')));
@@ -242,7 +240,7 @@ void main() {
     await pumpShell(tester);
     await tester.tap(noteRow('alpha.md'));
     await settle(tester);
-    await ctrlClick(tester, noteRow('beta.md'));
+    await middleClick(tester, noteRow('beta.md'));
     await press(tester, LogicalKeyboardKey.tab);
     expect(controller.workspace.activePath, 'alpha.md');
     await press(tester, LogicalKeyboardKey.tab, shift: true);
@@ -265,7 +263,7 @@ void main() {
     await pumpShell(tester);
     await tester.tap(noteRow('alpha.md'));
     await settle(tester);
-    await ctrlClick(tester, noteRow('beta.md'));
+    await middleClick(tester, noteRow('beta.md'));
     await tester.tap(find.byKey(const Key('editor-preview-toggle')));
     await settle(tester);
     NoteView shown() => tester.widget<NoteView>(find.byType(NoteView));
@@ -282,7 +280,7 @@ void main() {
     await pumpShell(tester);
     await tester.tap(noteRow('alpha.md'));
     await settle(tester);
-    await ctrlClick(tester, noteRow('beta.md'));
+    await middleClick(tester, noteRow('beta.md'));
     expect(tabs(), ['alpha.md', 'beta.md']);
 
     controller.addRemoval({'beta.md'});

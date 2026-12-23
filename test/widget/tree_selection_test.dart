@@ -602,6 +602,34 @@ void main() {
       expect(key('selection-bar'), findsNothing);
     });
 
+    testWidgets('with a keyboard Shift+click and Ctrl+click start the '
+        'selection, and Esc leaves it', (tester) async {
+      Future<void> click(String row, LogicalKeyboardKey held) async {
+        await tester.sendKeyDownEvent(held);
+        await tester.tap(noteRow(row), kind: PointerDeviceKind.mouse);
+        await tester.sendKeyUpEvent(held);
+        await settle(tester);
+      }
+
+      await openShell(tester, _tablet);
+      await tapRow(tester, 'alpha.md');
+      await click('charlie.md', LogicalKeyboardKey.shiftLeft);
+      expect(find.text('Selected: 3'), findsOne);
+      expect(key('selection-bar'), findsOne);
+      await click('bravo.md', LogicalKeyboardKey.shiftLeft);
+      expect(find.text('Selected: 2'), findsOne);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await settle(tester);
+      expect(key('selection-bar'), findsNothing);
+
+      // The open note is one of the two.
+      await click('charlie.md', LogicalKeyboardKey.controlLeft);
+      expect(find.text('Selected: 2'), findsOne);
+      // A finger goes on from there.
+      await tapRow(tester, 'bravo.md');
+      expect(find.text('Selected: 3'), findsOne);
+    });
+
     testWidgets("a pinned note's copy is not marked by a tap", (tester) async {
       await openShell(tester, _tablet);
       await session.setPinned('bravo.md', pinned: true);
@@ -661,6 +689,33 @@ void main() {
       },
       variant: linux,
     );
+    testWidgets('from the row the menu selected, Shift+click takes the rows '
+        'between, and gives the tree the keys', (tester) async {
+      await openShell(tester, const Size(1400, 900), ownBar: true);
+      await tapRow(tester, 'Zulu');
+      await tester.tap(
+        noteRow('alpha.md'),
+        buttons: kSecondaryButton,
+        kind: PointerDeviceKind.mouse,
+      );
+      await settle(tester);
+      await tester.tap(key('menu-select'), kind: PointerDeviceKind.mouse);
+      await settle(tester);
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      await settle(tester);
+      expect(find.text('Selected: 2'), findsOne);
+      await tester.tap(noteRow('charlie.md'), kind: PointerDeviceKind.mouse);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+      await settle(tester);
+      expect(find.text('Selected: 3'), findsOne);
+      expect(find.byIcon(Icons.check_box), findsNWidgets(3));
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await settle(tester);
+      expect(key('selection-bar'), findsNothing);
+    }, variant: linux);
+
     testWidgets('a mark under a folder folded stays in the selection and goes '
         "in the desktop's own marks (#979)", (tester) async {
       await openShell(tester, const Size(1400, 900), ownBar: true);

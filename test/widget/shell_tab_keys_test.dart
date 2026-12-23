@@ -1,6 +1,7 @@
 // #1078: Ctrl+Tab and Ctrl+W act on what the pane shows. With a pinned Home
 // or Todo covering the notes, the chip is the shown tab: Ctrl+W closes it,
 // and Ctrl+Tab goes on to a note tab, instead of moving the hidden one.
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -42,9 +43,7 @@ void main() {
     await settle(tester);
     await tester.tap(noteRow('alpha.md'));
     await settle(tester);
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
-    await tester.tap(noteRow('beta.md'));
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await tester.tap(noteRow('beta.md'), buttons: kMiddleMouseButton);
     await settle(tester);
     await tester.tap(find.byKey(const Key('rail-todo')));
     await settle(tester);

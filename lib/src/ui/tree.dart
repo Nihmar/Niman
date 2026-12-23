@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -10,6 +9,7 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ocr/ocr_queue.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/empty_library_invitation.dart';
+import 'package:niman/src/ui/row_marking.dart';
 import 'package:niman/src/ui/tree_create_placement.dart';
 import 'package:niman/src/ui/tree_create_row.dart';
 import 'package:niman/src/ui/tree_cursor.dart';
@@ -21,9 +21,9 @@ import 'package:niman/src/ui/tree_listing.dart';
 import 'package:niman/src/ui/tree_marks.dart';
 import 'package:niman/src/ui/tree_pages.dart';
 import 'package:niman/src/ui/tree_pinned_heading.dart';
-import 'package:niman/src/ui/tree_range_reader.dart';
 import 'package:niman/src/ui/tree_reveal.dart';
 import 'package:niman/src/ui/tree_row_list.dart';
+import 'package:niman/src/ui/tree_row_marking.dart';
 import 'package:niman/src/ui/tree_row_metrics.dart';
 import 'package:niman/src/ui/tree_row_tile.dart';
 import 'package:niman/src/ui/tree_rows.dart';
@@ -245,7 +245,7 @@ final class _NoteTreeState extends State<NoteTree> {
   /// The jump to a row by the name typed (#712).
   late final TreeTypeAhead _letters = TreeTypeAhead(
     walk: _walk,
-    move: _move,
+    move: _step,
     cursorAt: _cursor.atAsync,
     mounted: () => mounted,
   );
@@ -263,7 +263,17 @@ final class _NoteTreeState extends State<NoteTree> {
   late final TreeKeyWalk _keyWalk = TreeKeyWalk(
     walk: _walk,
     scroll: _scroll,
-    move: _move,
+    move: _step,
+    mounted: () => mounted,
+  );
+
+  /// What the keys held make of a press or a step: ranges, and one row more
+  /// (#712).
+  late final TreeRowMarking _marking = TreeRowMarking(
+    walk: _walk,
+    cursor: _cursor,
+    marks: () => widget.onMarkedMenu == null ? null : _marks,
+    selectedPath: () => widget.selectedPath,
     mounted: () => mounted,
   );
 
@@ -353,8 +363,8 @@ final class _NoteTreeState extends State<NoteTree> {
   }
 
   /// The menu of [row] from the keyboard (#1072), anchored at the row
-  /// itself: the marked rows' menu when the row is one of several marked,
-  /// the row's own otherwise — a right click's two answers.
+  /// itself: the marked rows' menu when the key is theirs, the row's own
+  /// otherwise — a right click's two answers.
   KeyEventResult _openRowMenu(TreeWalkRow row) {
     final box = context.findRenderObject();
     if (box is! RenderBox || !box.attached) return KeyEventResult.ignored;
@@ -363,7 +373,7 @@ final class _NoteTreeState extends State<NoteTree> {
     final anchor = origin & Size(box.size.width, row.height);
     if (!_cursor.ring) setState(() => _cursor.ring = true);
     final marked = widget.onMarkedMenu;
-    if (marked != null && !row.pinned && _marks.isAmongSeveral(row.path)) {
+    if (marked != null && _marks.actsFrom(row.pinned ? null : row.path)) {
       marked(_marks.toList(), anchor);
       return KeyEventResult.handled;
     }
@@ -374,16 +384,17 @@ final class _NoteTreeState extends State<NoteTree> {
     return KeyEventResult.handled;
   }
 
-  /// The keys of several rows and of a name (#712): `Shift`+`↑`/`↓` marks
-  /// on, `Space` marks or unmarks the cursor's row, `Esc` lets the marks
-  /// go, `Delete` deletes the marked rows, `Ctrl`+`Enter` opens the note
-  /// in a new tab, and letters jump to the next row whose name starts with
-  /// them. Null for a key that is not one of these.
+  /// The keys of several rows and of a name (#712): `Shift`+the keys that
+  /// step takes the rows on the way, `Ctrl`+`A` every row, `Space` marks or
+  /// unmarks the cursor's row, `Esc` lets the marks go, `Delete` deletes the
+  /// marked rows, `Ctrl`+`Enter` opens the note in a new tab, and letters
+  /// jump to the next row whose name starts with them. Null for a key that
+  /// is not one of these.
   KeyEventResult? _markKey(KeyEvent event, TreeWalkCursor cursor) {
     final keys = HardwareKeyboard.instance;
     final key = event.logicalKey;
     final (:at, :row) = cursor;
-    final ctrl = keys.isControlPressed || keys.isMetaPressed;
+    final ctrl = RowMarking.adding;
     final marks = widget.onMarkedMenu != null;
     if (ctrl &&
         !keys.isShiftPressed &&
@@ -393,19 +404,26 @@ final class _NoteTreeState extends State<NoteTree> {
       widget.onOpenInNewTab?.call(row.note);
       return KeyEventResult.handled;
     }
-    if (ctrl || keys.isAltPressed) return null;
     if (marks &&
-        keys.isShiftPressed &&
-        (key == LogicalKeyboardKey.arrowUp ||
-            key == LogicalKeyboardKey.arrowDown)) {
-      final to = (at + (key == LogicalKeyboardKey.arrowUp ? -1 : 1)).clamp(
-        0,
+        ctrl &&
+        !keys.isShiftPressed &&
+        key == LogicalKeyboardKey.keyA) {
+      _marking.selectAll();
+      return KeyEventResult.handled;
+    }
+    if (ctrl || keys.isAltPressed) return null;
+    if (keys.isShiftPressed) {
+      final step = marks ? _keyWalk.stepOf(cursor, key) : null;
+      if (step == null) return null;
+      // A range of the tree's rows stops at the first of them: the pinned
+      // block above is not markable.
+      final to = step.clamp(
+        row.pinned ? 0 : _walk.pinnedWalked,
         _walk.length - 1,
       );
-      _markRange(at, to);
+      _marking.extendTo(to);
       return _move(to);
     }
-    if (keys.isShiftPressed) return null;
     if (marks && key == LogicalKeyboardKey.space && !row.pinned) {
       _marks.toggle(row.path);
       return KeyEventResult.handled;
@@ -416,9 +434,9 @@ final class _NoteTreeState extends State<NoteTree> {
     }
     if (key == LogicalKeyboardKey.delete && _marks.isNotEmpty) {
       // As a right click does (#979): on a marked row, `Delete` is the
-      // marks'; on any other it is that row's alone, and the marks let go
-      // rather than wait to be deleted by a later key.
-      if (!row.pinned && _marks.isAmongSeveral(row.path)) {
+      // marks'; on one the cursor was moved to it is that row's alone, and
+      // the marks let go rather than wait to be deleted by a later key.
+      if (_marks.actsFrom(row.pinned ? null : row.path)) {
         final delete = widget.onDeleteMarked;
         if (delete == null) return KeyEventResult.ignored;
         delete(_marks.toList());
@@ -429,37 +447,6 @@ final class _NoteTreeState extends State<NoteTree> {
     }
     final typed = TreeTypeAhead.letterOf(event);
     return typed == null ? null : _letters.type(typed, at);
-  }
-
-  /// Marks every tree row from [from] to [to] in the walk, and [from]'s
-  /// own when nothing was marked yet. The rows are read a page at a time
-  /// when they are not all loaded.
-  void _markRange(int from, int to) {
-    // Asked after the cursor was found, which may have waited on the index.
-    if (!mounted) return;
-    final listing = _walk.rows?.listing;
-    if (listing == null) return;
-    final pinned = _walk.pinnedWalked;
-    final first = math.max(math.min(from, to), pinned) - pinned;
-    final last = math.max(from, to) - pinned;
-    if (last < first) return;
-    final reader = TreeRangeReader(listing);
-    final held = reader.heldPaths(first, last);
-    if (held != null) {
-      _marks.addAll(held);
-      return;
-    }
-    unawaited(
-      reader.paths(first, last).then((paths) {
-        if (mounted) _marks.addAll(paths);
-      }, onError: _logReadFailure),
-    );
-  }
-
-  /// A read of the index that failed under a gesture that did not wait for
-  /// it: the marks are simply not made, and the gesture can be made again.
-  void _logReadFailure(Object error) {
-    const AppLogger(name: 'tree.ui').debug('read failed ($error)');
   }
 
   /// A right click on [note]: on one of several marked rows, their menu;
@@ -473,6 +460,12 @@ final class _NoteTreeState extends State<NoteTree> {
     }
     if (!_marks.showsBoxes) _marks.clear();
     widget.onSecondaryTapDown?.call(note, details);
+  }
+
+  /// [_move] by a key that marks nothing: the next range starts there.
+  KeyEventResult _step(int index) {
+    _marks.moved();
+    return _move(index);
   }
 
   /// Puts the cursor on the row at [index], clamped to the rows there are,
@@ -514,37 +507,15 @@ final class _NoteTreeState extends State<NoteTree> {
   /// (#727) — taking the keys here would leave the note unable to be typed
   /// into.
   void _rowActivated(Note note, TreeWalkRow? row) {
-    // `Shift`+click marks the rows from the cursor's to this one (#712),
-    // and opens nothing.
-    if (widget.onMarkedMenu != null &&
-        HardwareKeyboard.instance.isShiftPressed &&
-        row != null &&
-        !row.pinned &&
-        _walk.length > 0) {
-      final to = row.index;
-      final from = _cursor.at();
-      if (from != null) {
-        _markRange(from, to);
-      } else {
-        // Asked before the cursor is moved to this row.
-        unawaited(
-          _cursor.atAsync().then(
-            (from) => _markRange(from, to),
-            onError: _logReadFailure,
-          ),
-        );
-      }
-      setState(() => _cursor.moveTo(note.path, pinned: false));
-      _focus.requestFocus();
-      return;
+    // The keys held mark, as a file manager's do (#712), and so does the
+    // selection: neither opens anything. A pinned copy is not markable.
+    if (row != null && !row.pinned && (_marking.keyed || _marks.selecting)) {
+      return _markPressed(row);
     }
-    // The selection marks and opens nothing; the desktop's boxes leave the
-    // marks standing under a click that opens a note (#1549).
-    if (_marks.selecting) {
-      if (row != null && !row.pinned) _marks.toggle(note.path);
-      return;
-    }
-    if (!_marks.showsBoxes) _marks.clear();
+    if (_marks.selecting) return;
+    // The desktop's boxes leave the marks standing under a click that opens
+    // a note (#1549).
+    _marks.showsBoxes ? _marks.moved() : _marks.clear();
     setState(() {
       _cursor.moveTo(
         row?.path ?? note.path,
@@ -556,9 +527,25 @@ final class _NoteTreeState extends State<NoteTree> {
     widget.onSelect(note);
   }
 
+  /// A press on [row] that marks: on its box, or anywhere on it with the keys
+  /// held or in the selection. The cursor comes to it.
+  void _markPressed(TreeWalkRow row) {
+    _marking.pressed(row.path, row.index);
+    _cursorTo(row.path);
+  }
+
+  /// The cursor on the tree's row at [path], which a pointer marked, and the
+  /// keyboard with it from a hand that has one.
+  void _cursorTo(String path) {
+    setState(() => _cursor.moveTo(path, pinned: false, ring: false));
+    if (_marking.takesKeys) _focus.requestFocus();
+  }
+
   /// A folder's chevron: the cursor follows the folder that was opened or
-  /// closed, and the pane takes the keyboard.
+  /// closed, and the pane takes the keyboard. A range still starts from the
+  /// row that looks selected.
   void _rowToggled(String path, {required bool pinned}) {
+    _marks.startFrom(widget.selectedPath);
     setState(() => _cursor.moveTo(path, pinned: pinned, ring: false));
     _focus.requestFocus();
     widget.onToggle(path);
@@ -569,6 +556,7 @@ final class _NoteTreeState extends State<NoteTree> {
     super.initState();
     _focus.addListener(_onFocusChanged);
     _marks.addListener(_onMarksChanged);
+    _marks.selectingListenable.addListener(_onSelecting);
     const AppLogger(name: 'tree.ui').debug('mount');
   }
 
@@ -576,6 +564,7 @@ final class _NoteTreeState extends State<NoteTree> {
   void dispose() {
     _focus.removeListener(_onFocusChanged);
     _marks.removeListener(_onMarksChanged);
+    _marks.selectingListenable.removeListener(_onSelecting);
     _ownMarks.dispose();
     if (widget.focusNode == null) _focus.dispose();
     _scroll.dispose();
@@ -605,12 +594,35 @@ final class _NoteTreeState extends State<NoteTree> {
     if (mounted) setState(() {});
   }
 
+  /// The selection started from a row's menu: the cursor comes to the row, for
+  /// the keys to go on from it.
+  void _onSelecting() {
+    final row = _marks.anchor;
+    // One row: a range's own gesture puts the cursor where it ended.
+    if (!_marks.selecting || _marks.length != 1 || row == null) return;
+    if (widget.active) _cursorTo(row);
+  }
+
   @override
   void didUpdateWidget(NoteTree oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.marks != oldWidget.marks) {
-      (oldWidget.marks ?? _ownMarks).removeListener(_onMarksChanged);
-      _marks.addListener(_onMarksChanged);
+      (oldWidget.marks ?? _ownMarks)
+        ..removeListener(_onMarksChanged)
+        ..selectingListenable.removeListener(_onSelecting);
+      _marks
+        ..addListener(_onMarksChanged)
+        ..selectingListenable.addListener(_onSelecting);
+    }
+    // Opened from elsewhere, the note that looks selected is where the keys
+    // and the next range start, unless the tree is being walked.
+    final selected = widget.selectedPath;
+    if (selected != oldWidget.selectedPath &&
+        selected != _cursor.path &&
+        _marks.isEmpty &&
+        !_focus.hasPrimaryFocus) {
+      _cursor.path = null;
+      _marks.moved();
     }
     if (widget.controller != oldWidget.controller) {
       // A new library: the rows belong to the old one, and so does the
@@ -633,16 +645,20 @@ final class _NoteTreeState extends State<NoteTree> {
 
   @override
   Widget build(BuildContext context) {
-    final background = widget.onBackgroundSecondaryTapUp;
-    final tree = _tree(context);
-    if (background == null) return tree;
-    // The rows answer their own right click (theirs is the inner detector);
-    // anywhere else in the pane is the tree's background.
-    return GestureDetector(
-      key: const Key('note-tree-background'),
-      behavior: HitTestBehavior.translucent,
-      onSecondaryTapUp: background,
-      child: tree,
+    // The rows answer their own clicks (theirs is the inner detector);
+    // anywhere else in the pane is the tree's background, where a mouse's
+    // click lets the marks go.
+    return Listener(
+      onPointerDown: (event) => _marking.pointer = event.kind,
+      child: GestureDetector(
+        key: const Key('note-tree-background'),
+        behavior: HitTestBehavior.translucent,
+        onTapUp: (details) {
+          if (RowMarking.isMouse(details.kind)) _marks.clear();
+        },
+        onSecondaryTapUp: widget.onBackgroundSecondaryTapUp,
+        child: _tree(context),
+      ),
     );
   }
 
@@ -762,7 +778,7 @@ final class _NoteTreeState extends State<NoteTree> {
       sidecar: entry.sidecar,
       ocrQueue: widget.ocrQueue,
       isExpanded: widget.expanded.contains(note.path),
-      selected: note.path == widget.selectedPath || _marks.contains(note.path),
+      selected: _marks.fills(note.path, open: note.path == widget.selectedPath),
       focused: _cursor.isOn(walked, focused: _focus.hasPrimaryFocus),
       onSelect: (note) => _rowActivated(note, walked),
       onToggle: (path) => _rowToggled(path, pinned: false),
@@ -774,7 +790,7 @@ final class _NoteTreeState extends State<NoteTree> {
       mark: _marks.showsBoxes
           ? (
               marked: _marks.contains(note.path),
-              onToggle: () => _marks.toggle(note.path),
+              onToggle: () => _markPressed(walked!),
             )
           : null,
       onSecondaryTapDown: widget.onSecondaryTapDown == null

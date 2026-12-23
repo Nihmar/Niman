@@ -8,8 +8,8 @@ import 'package:niman/src/ui/shell_selection.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
 
 /// A row of the tree, or a tile of the Files pane, opened (#23, #727,
-/// #1256): a click in place of the tab's note, a double click or a
-/// Ctrl+click in a tab of its own, a folder selected.
+/// #1256): a click in place of the tab's note, a double click in a tab of its
+/// own, a folder selected.
 final class ShellTreeOpen {
   /// Opens the tree's rows through [selection] and [workspace].
   new({
@@ -86,11 +86,12 @@ final class ShellTreeOpen {
   /// the 0.0.8 test round).
   ///
   /// - A click shows it in place of the tab's note.
-  /// - Ctrl+click, a middle click ([newTab]) or a double click opens it
-  ///   in a tab of its own. A double click starts as a click, so its
-  ///   second half puts back what the first replaced, then opens the note
-  ///   beside it. Waiting to tell the two apart instead would make every
-  ///   single click late.
+  /// - A middle click ([newTab]) or a double click opens it in a tab of its
+  ///   own, and so does Ctrl+click on a pinned note's copy: on a row of the
+  ///   tree or a tile it marks, and does not come here. A double click
+  ///   starts as a click, so its second half puts back what the first
+  ///   replaced, then opens the note beside it. Waiting to tell the two
+  ///   apart instead would make every single click late.
   void show(String path, {required bool newTab}) {
     // A note shows in the panes on a wide window: a content tab painting
     // over them (#712) or another destination would leave it out of

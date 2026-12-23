@@ -117,8 +117,9 @@ motion keeps the ellipsis instead.
   editor or the preview, so another window width, text size or note
   column lands on the same line. Renaming or moving an open note keeps its tab, its place and
   its undo.
-- **`Ctrl+click`**, a middle click on a note in the tree, or the tree's
-  right-click **Open in new tab** opens a note alongside.
+- **A middle click** on a note in the tree, or the tree's right-click **Open
+  in new tab**, opens a note alongside. `Ctrl+click` selects the row
+  ([organization](organization.md#the-tree)).
 - **The + after the tabs** opens a **new tab** with no note in it, and
   the launcher in its place: **New note**, **New from template**,
   **Today's journal** (with the [Journal](journal.md) feature on), **Go to

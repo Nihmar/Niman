@@ -31,7 +31,8 @@ What differs, for [Convert](export.md#convert):
   **PDF** is offered for one note or page, which is drawn after the question
   it has always asked.
 - **Marking rows** to convert them is the desktops' mouse and keyboard and, on
-  a phone or a tablet, **Select** in a row's long-press menu.
+  a phone or a tablet, **Select** in a row's long-press menu — or the same
+  clicks and keys, with a mouse or a keyboard attached.
 
 Dictionaries (**Settings → Dictionaries**, [settings](settings.md#dictionaries))
 are the same on every platform: one dictionary per language, downloaded
@@ -730,8 +731,10 @@ navigation: the header lies over the column's header, and the action bar
 stands at the column's foot, under the lines about indexing and sync; it takes
 its height from the list above it, so the rows keep their places. A desktop
 starts it from the row's right-click menu — **Select**, first — beside its own
-marking by `Shift`+click, `Space` and the arrows, and a touch screen on a
-desktop uses the same entry.
+marking by `Shift`+click, `Ctrl`+click and the keyboard, and a touch screen on
+a desktop uses the same entry. On a phone or a tablet with a mouse or a
+keyboard those clicks and keys start the selection itself, its bars being
+where the actions are.
 
 - **Android:** the system's Back, and the gesture that stands for it, leave
   the selection before they do anything else.

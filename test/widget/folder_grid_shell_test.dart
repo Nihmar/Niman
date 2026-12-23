@@ -313,9 +313,8 @@ void main() {
     expect(gridFolder(tester), 'Archive');
   });
 
-  testWidgets('a middle click and Ctrl+click open a note in its own tab', (
-    tester,
-  ) async {
+  testWidgets('a middle click opens a note in its own tab, Ctrl+click selects '
+      'it with the one that was', (tester) async {
     await openShell(tester);
     for (final name in ['alpha', 'bravo', 'charlie']) {
       await session.createNote(parentPath: '', name: name);
@@ -341,8 +340,14 @@ void main() {
     await tester.tap(find.byKey(const Key('grid-tile-charlie.md')));
     await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
     await settle(tester);
-    expect(tabs(), ['alpha.md', 'bravo.md', 'charlie.md']);
-  });
+    expect(tabs(), ['alpha.md', 'bravo.md']);
+    await tester.tap(
+      find.byKey(const Key('grid-tile-charlie.md')),
+      buttons: kSecondaryButton,
+    );
+    await settle(tester);
+    expect(find.text('Selected: 2'), findsOne);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
 
   testWidgets('the background menu makes a folder in the folder shown', (
     tester,
