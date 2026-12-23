@@ -58,7 +58,7 @@ are not in the library and do not sync.
 
 Under the row are **all the books**, as a grid: the cover with its format and,
 right under it, how far you got; the title, the author and your stars. More
-load as you scroll. A tap opens the book's [own page](#a-books-page).
+load as you scroll; `Page Up` and `Page Down` go a screen at a time. A tap opens the book's [own page](#a-books-page).
 
 A book you downloaded from a catalog says so under its author, in the accent
 colour: *from* and the catalog's name, or only *from a catalog* once that

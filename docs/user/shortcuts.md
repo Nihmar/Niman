@@ -301,6 +301,8 @@ books (a click among them gives them the keyboard):
   the last one to it
 - `Ctrl/⌘+A` — select every book under the search and the filters
 - `Esc` — end the selection
+- `Page Up` / `Page Down` — scroll the page, from when it opens: no click
+  needed, and with the search box in use too
 - Menu key / `Shift+F10` — open the menu of the book that has the focus, as a
   right click does
 

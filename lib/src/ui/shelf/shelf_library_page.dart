@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:niman/src/shelf/covers/cover_request.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
+import 'package:niman/src/ui/scroll_page_keys.dart';
 import 'package:niman/src/ui/shelf/actions/shelf_book_actions.dart';
 import 'package:niman/src/ui/shelf/actions/shelf_selection_bar.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_book_sliver.dart';
@@ -105,7 +106,7 @@ final class _ShelfLibraryPageState extends State<ShelfLibraryPage> {
     final covers = widget.covers;
     final origin = widget.origin;
     final actions = widget.actions;
-    return ListenableBuilder(
+    final page = ListenableBuilder(
       listenable: controller,
       builder: (context, _) {
         final c = controller;
@@ -167,5 +168,6 @@ final class _ShelfLibraryPageState extends State<ShelfLibraryPage> {
         );
       },
     );
+    return ScrollPageKeys(controller: _scroll, child: page);
   }
 }
