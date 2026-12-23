@@ -253,7 +253,8 @@ List<SettingsArea> settingsAreas({
         subtitle: () {
           final model = transcription.defaultModel;
           return model == null
-              ? AppStrings.transcriptionModelNone
+              ? '${AppStrings.transcriptionModelTitle}: '
+                    '${AppStrings.transcriptionModelNone}'
               : AppStrings.transcriptionModelName(model);
         },
         build: (highlight) => SettingsTranscriptionScreen(
