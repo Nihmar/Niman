@@ -793,6 +793,47 @@ books' look. Mockups: `docs/design/epub-edit/` (`sp.png` the phone,
   is one of the chapter as the book has it: `ChapterMarks.lineFrom` finds
   where it stands in the edited text, `originOf` the way back.
 
+### Replacing in the whole book (#1537)
+
+Mockup: `docs/design/epub-edit/Desktop2.html`. The model is in
+`lib/src/epub/replace/`, the panel in `lib/src/ui/epub_edit/replace/`.
+
+- **The search** (`ReplaceIndex`, `findToReplace`) is over the text the
+  reader's find searches, less the footnotes, a chapter at a time: a chapter
+  open in the session or in the draft gives its edited text, any other its
+  slice of `EpubDocument.markdown`. A chapter is read again only when its
+  edits changed. Off the UI isolate, with no limit (`bookFindLimit` is the
+  find's): the hits are typed lists, and the rows are built as they show.
+- **The ticks** (`ReplaceTicks`) are kept when only the new words change, or
+  when the text is edited under the panel (`carryTicks` finds the same
+  paragraphs again); a new query starts with all of them on.
+- **What is locked** is not known from the text: after a search each chapter
+  with hits is read from the book on an isolate, one at a time
+  (`readReplaceLocks`), and its hits show greyed with the reason. The button
+  does not wait for it: a lock met while replacing is counted and said.
+- **Replacing** (`replaceInBook`) opens only the chapters with chosen hits.
+  `planReplacements`, on an isolate, finds each paragraph again, maps the
+  hit from the read text to the Markdown through the inline nodes, writes the
+  new words where the first letter was, with its formatting, as literal text,
+  and reads the result again: a paragraph that does not read as it should is
+  left out (`ReplaceRefusal`). Only when every chapter is worked out are the
+  edits made, each chapter's as one step of its history, through the surface
+  and so past the guard. Cancelled before that, nothing changed.
+- **The host** (`EpubReplaceHost`) holds the panel over the reader or the
+  editor (400 px, the whole pane below 560), or a page on a phone.
+  `EpubEditHost.claim` gives it the session as the editor would have it —
+  the book read again if it changed, another pane's draft taken in, refused
+  while another edits it — and keeps the book from being read again while the
+  hits are replaced. Then `showReplaced` opens the editor on the first change,
+  or moves the open one.
+- Left out on purpose: regular expressions; a hit across two paragraphs;
+  tables, code and footnotes.
+
+Known limits: a hit that spans the end of one emphasis and the start of
+another of the same kind, with nothing left between them, is refused, as the
+write-back could not store it. The review may still refuse a paragraph a
+replace changed, as it does one typed by hand.
+
 ### The save
 
 `saveEpubBook` (`lib/src/epub/editing/epub_edit_saver.dart`), in an order
@@ -858,7 +899,9 @@ Tests: `epub_chapter_*_test.dart` (with random edits of generated chapters),
 `epub_edit_session_test.dart`, `epub_draft*_test.dart`,
 `epub_edit_save_test.dart` and `epub_edit_save_hardening_test.dart` (a real
 library), `test/widget/epub_edit_pane_test.dart`,
-`test/widget/epub_review_test.dart`, `test/widget/chapter_guard_paths_test.dart`;
+`test/widget/epub_review_test.dart`, `test/widget/chapter_guard_paths_test.dart`,
+`epub_replace_test.dart` (the unit one with random replaces, the widget one
+from the find bar to the saved zip);
 the speeds in `test/perf/epub_*_perf_test.dart`.
 
 ## Setting a book's cover

@@ -796,6 +796,9 @@ library.
   (code and tables are not searched); a search keeps the first 5000 hits and
   says so with a `+`. A long book is read and searched off the screen, so
   typing never waits on it. It is the same on every platform.
+  *Replace in the book* — a button of the bar, or at the top of the list of
+  hits where the bar is narrow — [replaces the
+  words](#replacing-words-in-the-whole-book) in a book that can be edited.
 - **How far you have read**: a line in the book's row says it, in one of
   three views a tap (or `Enter` on it) moves between — the dots beside
   it say which: the **chapter** and how far into it (`Chapter I · 62%`),
@@ -1555,6 +1558,35 @@ At the top of the editor:
   protected by DRM, signed by its publisher, a file that cannot be
   rewritten safely, or a book opened from outside any library (**Add to
   library** first).
+
+### Replacing words in the whole book
+
+**Replace in the book** changes a word, or a few, everywhere they are in the
+book. It opens from the bar of *Find* in the reader (on a phone, from the top
+of its list of hits), on the words you were looking for; with `Ctrl+H` or
+`Ctrl+Alt+F` in the reader (`⌥⌘F` on a Mac); and from the editor's **⋮** menu.
+It is a panel beside the book, or a page on a phone.
+
+- Every hit in the book is listed, with its chapter and the words around it:
+  the ones that go struck through, the ones that come underlined. All are
+  ticked. Take the tick off the ones to leave as they are, or use the box
+  above the list to tick all or none.
+- *Match case* and *Whole word* narrow the search. There is no limit to how
+  many hits it finds, as there is in the reader's *Find*.
+- It searches the headings, paragraphs, list items and quotes, of the book
+  as you have edited it, saved or not. **Tables, code and footnotes are not
+  searched.**
+- A hit in text that cannot be edited is in the list, greyed, with a lock and
+  the reason.
+- **Nothing changes until you press *Replace the N chosen*.** Then the new
+  words are in your changes, marked as any other, and the editor is open on
+  the first one: **Save** shows them in the [review](#saving-into-the-book)
+  and writes the book once. In the editor, one undo takes back what was
+  replaced in that chapter.
+- A replaced word keeps the look of the first letter it replaces: bold stays
+  bold. A hit is left as it was, and the app says how many and why, when
+  nothing would be left of its paragraph or of a link, or when the words
+  cannot be written there.
 
 ### Saving into the book
 

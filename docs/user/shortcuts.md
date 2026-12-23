@@ -301,6 +301,10 @@ Editor find/replace follows the familiar bindings:
 - `Enter` / `Shift+Enter` — next / previous result (`Enter` in the
   replacement field replaces the match instead)
 - `Tab` / `Shift+Tab` — between the query and the replacement fields
+- In a book that is being read, the replace keys open [*Replace in the
+  book*](organization.md#replacing-words-in-the-whole-book); in a chapter
+  being edited they replace in that chapter, as in a note. In the panel,
+  `Alt+C` and `Alt+W` are its two options and `Esc` closes it
 - While the bar has the focus, the find options (also buttons on the bar):
   `Alt+C` match case, `Alt+W` whole word, `Alt+R` regular expression,
   `Alt+L` in selection, `Alt+P` preserve case (`⌥⌘` instead of `Alt` on a Mac
