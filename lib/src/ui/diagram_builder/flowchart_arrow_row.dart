@@ -6,6 +6,7 @@ import 'package:niman/src/ui/diagram_builder/row_action.dart';
 import 'package:niman/src/ui/diagram_builder/row_drag_handle.dart';
 import 'package:niman/src/ui/diagram_builder/row_frame.dart';
 import 'package:niman/src/ui/diagram_builder/row_menu.dart';
+import 'package:niman/src/ui/diagram_builder/row_moves.dart';
 
 /// One arrow of a flowchart (#1415): a handle, the two steps it joins, its
 /// label and how it is drawn. A tap opens its sheet.
@@ -17,6 +18,7 @@ final class FlowchartArrowRow extends StatelessWidget {
     required this.chart,
     required this.onEdit,
     required this.onDelete,
+    required this.moves,
     this.selected = false,
     super.key,
   });
@@ -35,6 +37,9 @@ final class FlowchartArrowRow extends StatelessWidget {
 
   /// Called to open the arrow's sheet.
   final VoidCallback onEdit;
+
+  /// What moves it from its menu.
+  final RowMoves Function() moves;
 
   /// Called to delete the arrow.
   final VoidCallback onDelete;
@@ -76,6 +81,7 @@ final class FlowchartArrowRow extends StatelessWidget {
           ),
           RowMenu(
             actions: const [RowAction.edit, RowAction.delete],
+            moves: moves,
             onAction: (action) =>
                 action == RowAction.edit ? onEdit() : onDelete(),
           ),

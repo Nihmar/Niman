@@ -5,6 +5,7 @@ import 'package:niman/src/ui/diagram_builder/row_action.dart';
 import 'package:niman/src/ui/diagram_builder/row_drag_handle.dart';
 import 'package:niman/src/ui/diagram_builder/row_frame.dart';
 import 'package:niman/src/ui/diagram_builder/row_menu.dart';
+import 'package:niman/src/ui/diagram_builder/row_moves.dart';
 import 'package:niman/src/ui/diagram_builder/selection_action.dart';
 import 'package:niman/src/ui/diagram_builder/step_shape_glyph.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
@@ -22,6 +23,7 @@ final class FlowchartStepRow extends StatelessWidget {
     required this.onLabel,
     required this.onShape,
     required this.onAction,
+    required this.moves,
     this.more = const [],
     this.group,
     this.autofocus = false,
@@ -48,6 +50,9 @@ final class FlowchartStepRow extends StatelessWidget {
 
   /// Called with the menu's choice.
   final ValueChanged<RowAction> onAction;
+
+  /// What moves it from its menu.
+  final RowMoves Function() moves;
 
   /// What else its menu offers.
   final List<SelectionAction> more;
@@ -166,7 +171,14 @@ final class FlowchartStepRow extends StatelessWidget {
                           ),
                       ],
                     ),
-                ],
+                  ),
+                ),
+              RowMenu(
+                key: Key('step-menu-${step.id}'),
+                actions: const [RowAction.duplicate, RowAction.delete],
+                more: more,
+                moves: moves,
+                onAction: onAction,
               ),
             ],
           );

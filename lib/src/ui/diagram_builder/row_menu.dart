@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/diagram_builder/row_action.dart';
+import 'package:niman/src/ui/diagram_builder/row_moves.dart';
 import 'package:niman/src/ui/diagram_builder/selection_action.dart';
 import 'package:niman/src/ui/diagram_builder/selection_menu.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
@@ -14,6 +15,7 @@ final class RowMenu extends StatelessWidget {
     required this.actions,
     required this.onAction,
     this.more = const [],
+    this.moves,
     super.key,
   });
 
@@ -25,6 +27,10 @@ final class RowMenu extends StatelessWidget {
 
   /// What else it offers, before deleting; a menu opens in its place.
   final List<SelectionAction> more;
+
+  /// What moves the row, asked for as the menu opens, or null for a row
+  /// that stays where it is.
+  final RowMoves Function()? moves;
 
   static String _label(RowAction action) => switch (action) {
     RowAction.edit => AppStrings.diagramBuilderEdit,
@@ -47,9 +53,14 @@ final class RowMenu extends StatelessWidget {
       final SelectionAction action => unawaited(
         openSelectionMenu(context, action),
       ),
+      final VoidCallback move => move(),
       _ => null,
     },
     itemBuilder: (context) => [
+      if (moves?.call() case (:final up, :final down)) ...[
+        _move(context, up, Icons.arrow_upward, AppStrings.kanbanMoveUp),
+        _move(context, down, Icons.arrow_downward, AppStrings.kanbanMoveDown),
+      ],
       for (final action in actions)
         if (action != RowAction.delete)
           _item(context, action, Icon(_icon(action), size: 20), _label(action)),
@@ -70,14 +81,29 @@ final class RowMenu extends StatelessWidget {
     ],
   );
 
+  PopupMenuEntry<Object> _move(
+    BuildContext context,
+    VoidCallback? move,
+    IconData icon,
+    String label,
+  ) => _item(
+    context,
+    move ?? label,
+    Icon(icon, size: 20),
+    label,
+    isOn: move != null,
+  );
+
   PopupMenuEntry<Object> _item(
     BuildContext context,
     Object value,
     Widget icon,
-    String label,
-  ) => menuItem<Object>(
+    String label, {
+    bool isOn = true,
+  }) => menuItem<Object>(
     context,
     value: value,
+    enabled: isOn,
     child: Row(
       children: [
         icon,

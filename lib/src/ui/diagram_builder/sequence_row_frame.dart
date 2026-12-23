@@ -5,6 +5,7 @@ import 'package:niman/src/ui/diagram_builder/row_action.dart';
 import 'package:niman/src/ui/diagram_builder/row_drag_handle.dart';
 import 'package:niman/src/ui/diagram_builder/row_frame.dart';
 import 'package:niman/src/ui/diagram_builder/row_menu.dart';
+import 'package:niman/src/ui/diagram_builder/row_moves.dart';
 import 'package:niman/src/ui/diagram_builder/selection_action.dart';
 
 /// What the one-line rows of a sequence share (#1584): the handle, the
@@ -59,6 +60,7 @@ final class SequenceRowFrame extends StatelessWidget {
             key: Key('row-menu-$index'),
             actions: const [RowAction.delete],
             more: more,
+            moves: () => rowMoves(controller, DraftRow(index), index),
             onAction: (_) => onDelete(),
           ),
         ],

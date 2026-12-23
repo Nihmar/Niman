@@ -220,6 +220,73 @@ void main() {
     expect(_written(tester).steps.length, 4);
   });
 
+  testWidgets('a step and an arrow go up and down from their menus', (
+    tester,
+  ) async {
+    await openBuilder(tester, DiagramKind.flowchart);
+    Iterable<String> steps() => _written(tester).steps.map((s) => s.id);
+    await chooseFromRow(tester, 'step-menu-A', 'Move down');
+    expect(steps(), ['B', 'A', 'C']);
+    // Nothing is above the first, so there is nowhere to go.
+    await chooseFromRow(tester, 'step-menu-B', 'Move up');
+    expect(steps(), ['B', 'A', 'C']);
+    await tester.tapAt(Offset.zero);
+    await tester.pumpAndSettle();
+    await chooseFromRow(tester, 'step-menu-C', 'Move up');
+    expect(steps(), ['B', 'C', 'A']);
+
+    final arrows = _written(tester).arrows;
+    await tester.tap(find.textContaining('Arrows '));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('More actions').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Move down'));
+    await tester.pumpAndSettle();
+    expect(_written(tester).arrows.take(2), [arrows[1], arrows[0]]);
+  });
+
+  testWidgets('on a narrow phone the label has the room of the id', (
+    tester,
+  ) async {
+    await openBuilder(
+      tester,
+      DiagramKind.flowchart,
+      size: const Size(360, 760),
+      body:
+          'flowchart TD\n  subgraph S["A rather long group"]\n'
+          '    warehouse["Pack the order"]\n  end\n  warehouse --> B',
+    );
+    await showList(tester);
+    final label = tester.getRect(_key('step-label-warehouse'));
+    final id = tester.getRect(_key('step-id-warehouse'));
+    expect(label.width, greaterThan(180));
+    expect(id.top, greaterThan(label.bottom));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the row chosen is said to be', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await openBuilder(tester, DiagramKind.flowchart);
+    await tester.tap(_key('step-id-B'));
+    await tester.pumpAndSettle();
+    bool isSelected(String id) => tester
+        .widget<Semantics>(
+          find
+              .ancestor(
+                of: _key('step-label-$id'),
+                matching: find.byWidgetPredicate(
+                  (w) => w is Semantics && w.properties.selected != null,
+                ),
+              )
+              .first,
+        )
+        .properties
+        .selected!;
+    expect(isSelected('B'), isTrue);
+    expect(isSelected('A'), isFalse);
+    semantics.dispose();
+  });
+
   testWidgets('on a phone the arrow sheet is a bottom sheet', (tester) async {
     await openBuilder(tester, DiagramKind.flowchart, size: phoneSize);
     await showList(tester);

@@ -14,6 +14,7 @@ import 'package:niman/src/diagrams/builder/sequence_participant_draft.dart';
 import 'package:niman/src/editor/diagram_kind.dart';
 import 'package:niman/src/ui/diagram_builder/add_button.dart';
 import 'package:niman/src/ui/diagram_builder/kept_line_row.dart';
+import 'package:niman/src/ui/diagram_builder/row_frame.dart';
 import 'package:niman/src/ui/diagram_builder/sequence_message_row.dart';
 import 'package:path/path.dart' as p;
 
@@ -393,6 +394,61 @@ void main() {
     expect(_written(tester).items.first, const AutonumberDraft());
     await _pick(tester, 'numbering-visible-0', 'Hidden from here');
     expect(_written(tester).items.first, const AutonumberDraft(visible: false));
+  });
+
+  testWidgets('a reply added in a block answers the message before it', (
+    tester,
+  ) async {
+    await openBuilder(
+      tester,
+      DiagramKind.sequence,
+      body:
+          'sequenceDiagram\n  opt gift\n  A->>B: wrap it\n  end\n'
+          '  C->>D: later',
+    );
+    await tester.tap(_key('msg-text-1'));
+    await tester.pumpAndSettle();
+    await tester.tap(_key('sequence-add-reply'));
+    await tester.pumpAndSettle();
+    expect(
+      _written(tester).items[2],
+      const MessageDraft(from: 'B', to: 'A', kind: MessageKind.reply),
+    );
+  });
+
+  testWidgets('a row goes up and down from its menu, in and out of a block', (
+    tester,
+  ) async {
+    await openBuilder(
+      tester,
+      DiagramKind.sequence,
+      body: 'sequenceDiagram\n  A->>B: one\n  opt gift\n  A->>B: two\n  end',
+    );
+    Future<void> move(String field, String way) async {
+      final row = find.ancestor(
+        of: _key(field),
+        matching: find.byType(RowFrame),
+      );
+      await tester.tap(
+        find.descendant(of: row, matching: find.byIcon(Icons.more_vert)),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(way));
+      await tester.pumpAndSettle();
+    }
+
+    List<Type> rows() => [
+      for (final item in _written(tester).items) item.runtimeType,
+    ];
+    await move('msg-text-0', 'Move down');
+    expect(rows(), [BlockDraft, MessageDraft, MessageDraft, BlockEndDraft]);
+    expect((_written(tester).items[1] as MessageDraft).text, 'one');
+    await move('msg-text-1', 'Move up');
+    expect(rows(), [MessageDraft, BlockDraft, MessageDraft, BlockEndDraft]);
+    // The whole block goes, not its first row.
+    await move('block-text-1', 'Move up');
+    expect(rows(), [BlockDraft, MessageDraft, BlockEndDraft, MessageDraft]);
+    expect((_written(tester).items[3] as MessageDraft).text, 'one');
   });
 
   testWidgets('a participant is put in a box, titled and coloured', (

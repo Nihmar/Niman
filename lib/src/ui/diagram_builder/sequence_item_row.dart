@@ -7,6 +7,7 @@ import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
 import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
 import 'package:niman/src/ui/diagram_builder/builder_deletes.dart';
 import 'package:niman/src/ui/diagram_builder/kept_line_row.dart';
+import 'package:niman/src/ui/diagram_builder/row_moves.dart';
 import 'package:niman/src/ui/diagram_builder/sequence_actions.dart';
 import 'package:niman/src/ui/diagram_builder/sequence_block_rows.dart';
 import 'package:niman/src/ui/diagram_builder/sequence_mark_rows.dart';
@@ -97,6 +98,7 @@ final class SequenceItemRow extends StatelessWidget {
         onChanged: _set,
         onText: (next) => _set(next, typing: true),
         onDelete: delete,
+        moves: () => rowMoves(controller, part, index),
       ),
       final NoteDraft note => SequenceNoteRow(
         index: index,
@@ -109,6 +111,7 @@ final class SequenceItemRow extends StatelessWidget {
         onChanged: _set,
         onText: (next) => _set(next, typing: true),
         onDelete: delete,
+        moves: () => rowMoves(controller, part, index),
       ),
       final BlockDraft block => SequenceBlockRow(
         controller: controller,

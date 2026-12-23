@@ -21,6 +21,7 @@ import 'package:niman/src/ui/diagram_builder/group_action.dart';
 import 'package:niman/src/ui/diagram_builder/kept_lines_section.dart';
 import 'package:niman/src/ui/diagram_builder/row_action.dart';
 import 'package:niman/src/ui/diagram_builder/row_keys.dart';
+import 'package:niman/src/ui/diagram_builder/row_moves.dart';
 import 'package:niman/src/ui/diagram_builder/row_revealer.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -328,6 +329,7 @@ final class _FlowchartFormState extends State<FlowchartForm> {
             flowColourAction(context, _controller, step.id),
             groupAction(context, _controller, step.id),
           ],
+          moves: () => rowMoves(_controller, DraftBox(step.id), index),
           onSelect: () => _controller.select(DraftBox(step.id)),
           onLabel: (label) => _controller.update(
             _chart.updateStep(step.id, label: label),
@@ -364,6 +366,7 @@ final class _FlowchartFormState extends State<FlowchartForm> {
         selected: _controller.part == DraftRow(index),
         onEdit: () => unawaited(_editArrow(index)),
         onDelete: () => _delete(DraftRow(index)),
+        moves: () => rowMoves(_controller, DraftRow(index), index),
       ),
     );
   }
