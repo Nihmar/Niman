@@ -1,7 +1,7 @@
 # The attachment manager (#1571)
 
-The plan, written before the code (2026-12-23). Nothing is built yet. The
-screens are in [docs/design/attachments](../design/attachments/README.md).
+The plan, written before the code (2026-12-23). Phase 1 is built, as *As
+built* under it says; the rest is not. The screens are in [docs/design/attachments](../design/attachments/README.md).
 
 Niman stores pictures, clips and documents and links them; it has no place that
 shows them all, says what they take, or finds the ones nothing uses.
@@ -29,6 +29,54 @@ not these two.
 It is a schema bump, so every library is scanned again once. It lands with the
 other work that needs one: tasks in the index (#1529), and links to notes in
 properties, which read the same values in the same pass.
+
+### As built (2026-12-23)
+
+It landed alone, as schema 15: #1529 and the links to notes in properties
+(#1588) will bump it again.
+
+- **Kinds.** `note_links.kind` is `wiki`, `md`, `html` or `prop`
+  (`links/link_kind.dart`). *Links to this note*, `has:link` and `linksto:`
+  read the first two; a rename asks for all four.
+- **One reading for the index and the rename**, so what is counted is what is
+  rewritten: `links/html_images.dart` for `<img src>`, over the read view's
+  own parse, and `links/property_files.dart` for the properties, over the
+  YAML the frontmatter is parsed into.
+- **What a property has to be.** The whole value is the file: a path,
+  `[[…]]`, `![[…]]` or `[t](p)`, on one line, with an extension that is not
+  `.md`. Lists and nested maps are walked. `title`, `aliases` and `tags` are
+  names. Without the extension every word of every property would be looked
+  up, and kept waiting for a file of that name.
+- **Beside the note, then the library**, for both kinds and whatever the
+  form, as a Markdown href is read. An edge of these kinds never points at a
+  note.
+- **A path from the root wins.** `cover: assets/dune.jpg` with an
+  `old/assets/dune.jpg` elsewhere was ambiguous, and so no edge at all. A
+  file, not a note, whose whole path is what is written is now the answer,
+  for links and embeds too.
+- **`notes_files`** is the partial index, `(is_dir, size DESC, name_key,
+  name)` where `IndexDatabase.filesWhere`. A query has to say that condition
+  in those words. The other orders of phase 2 can have their own, built on a
+  file that lacks them as `ensureNameIndex` is, without a schema bump.
+- **The scan is not slower.** A first scan of 600 notes of the perf fixture,
+  index in memory, nine times in each of three runs, before and after in
+  turn: the fastest took 1652 ms before and 1565 ms after, and which of the
+  two was ahead changed from run to run.
+
+What phase 3 has to know, since "unused" must be exact:
+
+- **Not edges:** `<video>`, `<audio>`, `<source>` and `<a href>` in HTML; a
+  path in a sentence or in a value of several lines; a name without an
+  extension. The search of the text before the trash is what catches them.
+- **An ambiguous name is no edge.** `![[photo.png]]` with two files of that
+  name draws one of them, and neither has the use.
+- **The app looks elsewhere first.** Embeds and covers are drawn from the
+  root, then beside the note (`links/embed_path.dart`); the index reads a
+  Markdown path beside first. With a file at both places the edge is on the
+  one not drawn.
+- **An edge is made when its note is read.** A nearer file that appears
+  later does not take it over, and a file deleted and put back is found
+  again only when the note is read again: the Undo has to see to it.
 
 ## Phase 2: the manager (#1580)
 
