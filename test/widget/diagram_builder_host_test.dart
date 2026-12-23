@@ -17,8 +17,8 @@ const List<DiagramKind> _builders = [
 ];
 
 void main() {
-  testWidgets('on a phone it is a page of its own, with Insert on top and '
-      'no text', (tester) async {
+  testWidgets('on a phone it is a page of its own, the drawing first, with '
+      'Insert on top and no text', (tester) async {
     await openBuilder(tester, DiagramKind.flowchart, size: phoneSize);
     expect(_key('diagram-builder-dialog'), findsNothing);
     expect(find.byType(AppBar), findsOne);
@@ -33,7 +33,7 @@ void main() {
       'text under it, read-only', (tester) async {
     await openBuilder(tester, DiagramKind.sequence);
     expect(_key('diagram-builder-dialog'), findsOne);
-    expect(tester.getSize(_key('diagram-builder-body')), const Size(960, 640));
+    expect(tester.getSize(_key('diagram-builder-body')), const Size(1100, 760));
     final form = tester.getCenter(_key('sequence-items'));
     final preview = tester.getCenter(_key('builder-preview-canvas'));
     final text = tester.getCenter(_key('builder-mermaid-text'));
@@ -119,6 +119,7 @@ void main() {
       DiagramKind.flowchart,
       size: phoneSize,
     );
+    await showList(tester);
     await tester.tap(_key('flowchart-add-step'));
     await tester.pumpAndSettle();
     await tester.binding.handlePopRoute();
@@ -248,6 +249,9 @@ void main() {
       ) async {
         await openBuilder(tester, kind, size: size, textScale: 2);
         expect(tester.takeException(), isNull);
+        if (size == phoneSize && kind != DiagramKind.pie) {
+          await showList(tester);
+        }
         final add = switch (kind) {
           DiagramKind.pie => 'pie-add-slice',
           DiagramKind.flowchart => 'flowchart-add-step',

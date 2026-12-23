@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:niman/src/diagrams/builder/diagram_draft.dart';
 import 'package:niman/src/diagrams/builder/draft_part.dart';
 import 'package:niman/src/diagrams/builder/draft_targets.dart';
@@ -10,10 +12,11 @@ import 'package:niman/src/diagrams/diagram_painter.dart';
 import 'package:niman/src/diagrams/diagram_result.dart';
 import 'package:niman/src/diagrams/diagram_style.dart';
 import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
+import 'package:niman/src/ui/diagram_builder/builder_deletes.dart';
 import 'package:niman/src/ui/diagram_builder/draft_summary.dart';
-import 'package:niman/src/ui/diagram_builder/handle_centers.dart';
-import 'package:niman/src/ui/diagram_builder/plus_handle.dart';
 import 'package:niman/src/ui/diagram_builder/preview_handles.dart';
+import 'package:niman/src/ui/diagram_builder/preview_overlay.dart';
+import 'package:niman/src/ui/diagram_builder/preview_view.dart';
 import 'package:niman/src/ui/diagram_builder/selection_outline_painter.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -24,15 +27,16 @@ const Duration previewDebounce = Duration(milliseconds: 150);
 /// writes (#1415): the note's own style, so it shows what the note will.
 ///
 /// It is not drawn through the shared cache: every keystroke is a source
-/// nobody will ask for again. A tap on a box selects the step or
-/// participant it is drawn for; a flowchart's selected step carries its
-/// **+** handles.
+/// nobody will ask for again. A tap on a part selects it, a tap on the
+/// selected one opens its text there (#1583), and the selected step or
+/// participant carries its **+** handles.
 final class DiagramBuilderPreview extends StatefulWidget {
   /// A preview of [controller]'s draft drawn with [style].
   const new({
     required this.controller,
     required this.style,
     this.handlesFor,
+    this.bar = true,
     super.key,
   });
 
@@ -42,9 +46,13 @@ final class DiagramBuilderPreview extends StatefulWidget {
   /// The note's diagram style.
   final DiagramStyle style;
 
-  /// The handles a flowchart's selected step carries for the draft, or
+  /// The handles the selected step or participant carries for the draft, or
   /// null for a kind that has none.
   final PreviewHandles Function(DiagramDraft draft)? handlesFor;
+
+  /// Whether the selected part's bar is beside it; a phone has it at the
+  /// bottom of the page.
+  final bool bar;
 
   @override
   State<DiagramBuilderPreview> createState() => _DiagramBuilderPreviewState();
@@ -52,17 +60,48 @@ final class DiagramBuilderPreview extends StatefulWidget {
 
 final class _DiagramBuilderPreviewState extends State<DiagramBuilderPreview> {
   final TransformationController _transform = TransformationController();
+  final FocusNode _focus = FocusNode(skipTraversal: true);
   Timer? _debounce;
   DiagramResult? _result;
   List<DraftTarget> _targets = const [];
+
+  /// The draft [_targets] are of: between an edit and its drawing it is not
+  /// the controller's.
+  late DiagramDraft _drawn;
+
+  /// Whether the drawing is shown whole, and stays so as it changes.
   bool _fitted = true;
-  Object? _fitKey;
+
+  /// The preview's size, and the drawing's, the view was last made for.
+  (Size, Size)? _viewKey;
+
+  /// What was selected, and whether its text was open, at the last change.
+  DraftPart? _seenPart;
+  bool _wasEditing = false;
+
+  /// Where the selected line was tapped, on the drawing, or null.
+  Offset? _tappedAt;
+
+  /// How far from a line a tap still takes it: a finger covers more than a
+  /// pointer points at.
+  static const double _fingerReach = 22;
+  static const double _pointerReach = 8;
+
+  /// The least height that leaves the drawing some once the caption has its
+  /// own: under it, on a phone on its side or with its keyboard up, the
+  /// drawing has it all and the fit button stands over its corner.
+  static const double _roomForCaption = 180;
+
+  DiagramBuilderController get _controller => widget.controller;
+
+  DiagramDraft get _draft => _controller.draft;
 
   @override
   void initState() {
     super.initState();
     _draw();
-    widget.controller.addListener(_onChanged);
+    _seenPart = _controller.part;
+    _controller.addListener(_onChanged);
   }
 
   @override
@@ -78,25 +117,42 @@ final class _DiagramBuilderPreviewState extends State<DiagramBuilderPreview> {
   @override
   void dispose() {
     _debounce?.cancel();
-    widget.controller.removeListener(_onChanged);
+    _controller.removeListener(_onChanged);
+    _focus.dispose();
     _transform.dispose();
     super.dispose();
   }
 
-  DiagramDraft get _draft => widget.controller.draft;
-
   /// A draft that was not complete says so at once; the rest waits for the
   /// edits to pause.
   void _onChanged() {
-    _debounce?.cancel();
-    _debounce = Timer(previewDebounce, () {
-      if (!mounted) return;
-      setState(_draw);
-    });
+    if (!identical(_draft, _drawn)) {
+      _debounce?.cancel();
+      _debounce = Timer(previewDebounce, _redraw);
+    }
+    final part = _controller.part;
+    final editing = _controller.isEditingText;
+    if (part != _seenPart) {
+      _tappedAt = null;
+      _bringIntoView();
+    }
+    // The view was held under the field: it is shown whole again.
+    if (_wasEditing && !editing && _fitted) _viewKey = null;
+    _seenPart = part;
+    _wasEditing = editing;
     setState(() {});
   }
 
+  void _redraw() {
+    if (!mounted) return;
+    final before = _target?.rect;
+    setState(_draw);
+    _tappedAt = null;
+    if (!_showsWhole) _bringIntoView(before: before);
+  }
+
   void _draw() {
+    _drawn = _draft;
     if (draftEmptyHint(_draft) != null) {
       _result = null;
       _targets = const [];
@@ -104,44 +160,91 @@ final class _DiagramBuilderPreviewState extends State<DiagramBuilderPreview> {
     }
     final result = resolveDiagram(writeDraft(_draft), widget.style);
     _result = result;
-    _targets = result is DiagramReady ? draftTargets(result.drawing) : const [];
+    _targets = result is DiagramReady
+        ? draftTargets(_draft, result.drawing)
+        : const [];
   }
 
-  void _fit() {
-    setState(() {
-      _fitted = true;
-      _fitKey = null;
-    });
+  /// The selected part as it is drawn now, or null.
+  DraftTarget? get _target {
+    final part = _controller.part;
+    if (part == null) return null;
+    final drawn = followPart(part, _draft, _drawn);
+    return drawn == null ? null : draftTargetOf(_targets, drawn);
   }
 
-  Matrix4 _fitMatrix(Size viewport, Size drawing) {
-    const margin = 12.0;
-    final scale = [
-      1.0,
-      (viewport.width - 2 * margin) / drawing.width,
-      (viewport.height - 2 * margin) / drawing.height,
-    ].reduce((a, b) => a < b ? a : b).clamp(0.05, 1.0);
-    final dx = (viewport.width - drawing.width * scale) / 2;
-    final dy = (viewport.height - drawing.height * scale) / 2;
-    return Matrix4.identity()
-      ..translateByDouble(dx, dy, 0, 1)
-      ..scaleByDouble(scale, scale, 1, 1);
+  /// Whether the view is the one that shows the drawing whole. With the
+  /// field open it is held still under it.
+  bool get _showsWhole => _fitted && !_controller.isEditingText;
+
+  void _fit() => setState(() {
+    _fitted = true;
+    _viewKey = null;
+  });
+
+  /// Moves the view so that the selected part is in it, and, given where it
+  /// was drawn [before], still where it was seen.
+  void _bringIntoView({Rect? before}) {
+    final viewport = _viewKey?.$1;
+    final now = _target?.rect;
+    if (viewport == null || now == null || _showsWhole) return;
+    _transform.value = followView(
+      _transform.value,
+      viewport,
+      now: now,
+      before: before,
+    );
   }
 
-  void _syncFit(Size viewport, Size drawing) {
-    if (!_fitted) return;
+  void _syncView(Size viewport, Size drawing) {
     final key = (viewport, drawing);
-    if (key == _fitKey) return;
-    _fitKey = key;
-    final matrix = _fitMatrix(viewport, drawing);
+    if (key == _viewKey) return;
+    final resized = _viewKey?.$1 != viewport;
+    _viewKey = key;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _transform.value = matrix;
+      if (!mounted || _viewKey != key) return;
+      if (_showsWhole) {
+        _transform.value = fitView(
+          viewport,
+          drawing,
+          handles: widget.handlesFor != null,
+        );
+      } else if (resized) {
+        _bringIntoView();
+      }
     });
   }
 
-  void _tap(Offset point) {
-    final id = draftTargetAt(_targets, point);
-    if (id != null) widget.controller.select(DraftBox(id), reveal: true);
+  void _tap(TapUpDetails details) {
+    _focus.requestFocus();
+    final point = _transform.toScene(details.localPosition);
+    final reach = switch (details.kind) {
+      PointerDeviceKind.mouse || PointerDeviceKind.trackpad => _pointerReach,
+      _ => _fingerReach,
+    };
+    final hit = draftTargetAt(
+      _targets,
+      point,
+      reach: reach / _transform.value.getMaxScaleOnAxis(),
+    );
+    final part = hit == null ? null : followPart(hit, _drawn, _draft);
+    if (part != null && part == _controller.part) {
+      _controller.editText();
+      return;
+    }
+    // It is where the finger is: it needs no moving, and the second tap of
+    // a double one lands on it.
+    _seenPart = part;
+    _controller.select(part, reveal: part != null);
+    _tappedAt = part != null && _isLine(hit!) ? point : null;
+  }
+
+  bool _isLine(DraftPart part) =>
+      draftTargetOf(_targets, part)?.line.isNotEmpty ?? false;
+
+  void _delete() {
+    final part = _controller.part;
+    if (part != null) unawaited(deletePart(context, _controller, part));
   }
 
   @override
@@ -149,6 +252,9 @@ final class _DiagramBuilderPreviewState extends State<DiagramBuilderPreview> {
     final scheme = Theme.of(context).colorScheme;
     final result = _result;
     final hint = draftEmptyHint(_draft);
+    final drawing = result is DiagramReady && hint == null
+        ? result.drawing
+        : null;
     return DecoratedBox(
       decoration: BoxDecoration(
         color: scheme.surface,
@@ -157,58 +263,71 @@ final class _DiagramBuilderPreviewState extends State<DiagramBuilderPreview> {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(12),
-        child: Column(
-          children: [
-            Expanded(
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    child: Semantics(
-                      container: true,
-                      image: true,
-                      label: draftSummary(_draft),
-                      child: switch (result) {
-                        DiagramReady(:final drawing) when hint == null =>
-                          _canvas(drawing),
-                        _ when hint != null => _placeholder(hint),
-                        // The draft just stopped being empty: its drawing
-                        // is on the way.
-                        _ when _debounce?.isActive ?? false =>
-                          const SizedBox.shrink(),
-                        _ => _placeholder(AppStrings.diagramBuilderCannotDraw),
-                      },
+        child: LayoutBuilder(
+          builder: (context, box) => Column(
+            children: [
+              Expanded(
+                child: Stack(
+                  children: [
+                    Positioned.fill(
+                      child: drawing != null
+                          ? _canvas(drawing)
+                          : _noDrawing(hint),
                     ),
-                  ),
-                  if (result is DiagramReady && hint == null)
-                    Positioned(
-                      top: 2,
-                      right: 2,
-                      child: IconButton(
-                        key: const Key('builder-fit'),
-                        tooltip: AppStrings.diagramBuilderFit,
-                        icon: const Icon(Icons.fit_screen_outlined),
-                        onPressed: _fit,
+                    if (box.maxHeight < _roomForCaption)
+                      PositionedDirectional(
+                        end: 0,
+                        bottom: 0,
+                        child: _fitButton(enabled: drawing != null),
                       ),
-                    ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 0, 12, 6),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  AppStrings.diagramBuilderPreviewCaption,
-                  style: Theme.of(context).textTheme.bodySmall
-                      ?.copyWith(color: scheme.onSurfaceVariant),
+                  ],
                 ),
               ),
-            ),
-          ],
+              if (box.maxHeight >= _roomForCaption)
+                _caption(canFit: drawing != null),
+            ],
+          ),
         ),
       ),
     );
   }
+
+  /// What stands where there is no drawing: [hint], what the draft misses.
+  Widget _noDrawing(String? hint) => Semantics(
+    container: true,
+    image: true,
+    label: draftSummary(_draft),
+    child: hint != null
+        ? _placeholder(hint)
+        // The draft just stopped being empty: its drawing is on the way.
+        : _debounce?.isActive ?? false
+        ? const SizedBox.expand()
+        : _placeholder(AppStrings.diagramBuilderCannotDraw),
+  );
+
+  Widget _fitButton({required bool enabled}) => IconButton(
+    key: const Key('builder-fit'),
+    tooltip: AppStrings.diagramBuilderFit,
+    icon: const Icon(Icons.fit_screen_outlined),
+    onPressed: enabled ? _fit : null,
+  );
+
+  Widget _caption({required bool canFit}) => Padding(
+    padding: const EdgeInsets.only(left: 12),
+    child: Row(
+      children: [
+        Expanded(
+          child: Text(
+            AppStrings.diagramBuilderPreviewCaption,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+        _fitButton(enabled: canFit),
+      ],
+    ),
+  );
 
   Widget _placeholder(String text) => Center(
     child: Padding(
@@ -226,46 +345,28 @@ final class _DiagramBuilderPreviewState extends State<DiagramBuilderPreview> {
   Widget _canvas(DiagramDrawing drawing) => LayoutBuilder(
     builder: (context, box) {
       final viewport = box.biggest;
-      _syncFit(viewport, drawing.size);
+      _syncView(viewport, drawing.size);
       return AnimatedBuilder(
         animation: _transform,
         builder: (context, _) {
-          final matrix = _transform.value;
-          final scale = matrix.getMaxScaleOnAxis();
-          final selected = widget.controller.selected;
-          final rect = selected == null
-              ? null
-              : draftTargetRect(_targets, selected);
+          final target = _target;
           return Stack(
             children: [
-              InteractiveViewer(
-                transformationController: _transform,
-                constrained: false,
-                minScale: 0.1,
-                maxScale: 4,
-                boundaryMargin: const EdgeInsets.all(double.infinity),
-                onInteractionStart: (_) => _fitted = false,
-                child: GestureDetector(
-                  key: const Key('builder-preview-canvas'),
-                  behavior: HitTestBehavior.opaque,
-                  onTapUp: (details) => _tap(details.localPosition),
-                  child: RepaintBoundary(
-                    child: CustomPaint(
-                      size: drawing.size,
-                      painter: DiagramPainter(
-                        drawing: drawing,
-                        style: widget.style,
-                      ),
-                      foregroundPainter: SelectionOutlinePainter(
-                        rect: rect,
-                        color: Theme.of(context).colorScheme.primary,
-                        width: 2.5 / (scale <= 0 ? 1 : scale),
-                      ),
-                    ),
+              Positioned.fill(child: _drawing(drawing, target)),
+              if (target != null)
+                Positioned.fill(
+                  child: PreviewOverlay(
+                    controller: _controller,
+                    targets: _targets,
+                    target: target,
+                    view: _transform.value,
+                    viewport: viewport,
+                    handles: widget.handlesFor?.call(_draft),
+                    tappedAt: _tappedAt,
+                    bar: widget.bar,
+                    onTextClosed: _focus.requestFocus,
                   ),
                 ),
-              ),
-              ..._handles(rect, matrix, viewport),
             ],
           );
         },
@@ -273,34 +374,53 @@ final class _DiagramBuilderPreviewState extends State<DiagramBuilderPreview> {
     },
   );
 
-  List<Widget> _handles(Rect? rect, Matrix4 matrix, Size viewport) {
-    final handles = widget.handlesFor?.call(_draft);
-    final selected = widget.controller.selected;
-    if (handles == null || rect == null || selected == null) return const [];
-    final topLeft = MatrixUtils.transformPoint(matrix, rect.topLeft);
-    final bottomRight = MatrixUtils.transformPoint(matrix, rect.bottomRight);
-    final centers = handleCenters(
-      Rect.fromPoints(topLeft, bottomRight),
-      handles.direction,
-    );
-    Offset keep(Offset at) => Offset(
-      at.dx.clamp(26, viewport.width - 26 < 26 ? 26 : viewport.width - 26),
-      at.dy.clamp(26, viewport.height - 26 < 26 ? 26 : viewport.height - 26),
-    );
-    return [
-      PlusHandle(
-        key: const Key('builder-add-after'),
-        center: keep(centers.after),
-        label: AppStrings.diagramBuilderAddAfter,
-        onPressed: () => handles.onAfter(selected),
-      ),
-      if (handles.canBeside(selected))
-        PlusHandle(
-          key: const Key('builder-add-beside'),
-          center: keep(centers.beside),
-          label: AppStrings.diagramBuilderAddBeside,
-          onPressed: () => handles.onBeside(selected),
+  /// The drawing itself: moved and zoomed, tapped, and with the focus a tap
+  /// gives it, the keys of what is selected.
+  Widget _drawing(DiagramDrawing drawing, DraftTarget? target) {
+    final scale = _transform.value.getMaxScaleOnAxis();
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.enter): _controller.editText,
+        const SingleActivator(LogicalKeyboardKey.f2): _controller.editText,
+        const SingleActivator(LogicalKeyboardKey.delete): _delete,
+        const SingleActivator(LogicalKeyboardKey.backspace): _delete,
+      },
+      child: Focus(
+        focusNode: _focus,
+        child: Semantics(
+          container: true,
+          image: true,
+          label: draftSummary(_draft),
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            excludeFromSemantics: true,
+            onTapUp: _tap,
+            child: InteractiveViewer(
+              transformationController: _transform,
+              constrained: false,
+              minScale: 0.1,
+              maxScale: 4,
+              boundaryMargin: const EdgeInsets.all(double.infinity),
+              onInteractionStart: (_) => _fitted = false,
+              child: RepaintBoundary(
+                key: const Key('builder-preview-canvas'),
+                child: CustomPaint(
+                  size: drawing.size,
+                  painter: DiagramPainter(
+                    drawing: drawing,
+                    style: widget.style,
+                  ),
+                  foregroundPainter: SelectionOutlinePainter(
+                    target: target,
+                    color: Theme.of(context).colorScheme.primary,
+                    width: 2.5 / (scale <= 0 ? 1 : scale),
+                  ),
+                ),
+              ),
+            ),
+          ),
         ),
-    ];
+      ),
+    );
   }
 }

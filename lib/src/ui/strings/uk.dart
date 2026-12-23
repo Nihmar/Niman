@@ -6575,6 +6575,18 @@ final class UkrainianStrings extends Strings {
   String get diagramBuilderAddAfter => 'Додати крок після цього';
   @override
   String get diagramBuilderAddBeside => 'Додати крок поруч із цим';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Малюнок';
+
+  @override
+  String get diagramBuilderListTab => 'Список';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Перетягніть, щоб з’єднати';
+
+  @override
+  String get diagramBuilderAddParticipantAfter => 'Додати учасника після цього';
   @override
   String get diagramBuilderParticipants => 'Хто бере участь';
   @override

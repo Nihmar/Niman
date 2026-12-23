@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/diagrams/builder/diagram_draft.dart';
 import 'package:niman/src/diagrams/builder/draft_part.dart';
+import 'package:niman/src/diagrams/builder/draft_part_text.dart';
 
 /// A draft of the history, with what was selected in it.
 typedef _Moment = ({DiagramDraft draft, DraftPart? part});
@@ -47,6 +48,13 @@ final class DiagramBuilderController extends ChangeNotifier {
   /// The field being typed in, while its edits are one step.
   Object? _typing;
 
+  /// The selected part's text as it was when it was opened on the drawing,
+  /// or null while it is not.
+  String? _textBefore;
+
+  /// Whether the selected part's text is open on the drawing.
+  bool get isEditingText => _textBefore != null;
+
   /// Whether there is an edit to undo.
   bool get canUndo => _undo.isNotEmpty;
 
@@ -81,7 +89,9 @@ final class DiagramBuilderController extends ChangeNotifier {
       }
     }
     final part = _part;
-    _part = select ?? (part == null ? null : followPart(part, _draft, next));
+    final now = part == null ? null : followPart(part, _draft, next);
+    _part = select ?? now;
+    if (_part != now || now == null) _textBefore = null;
     _draft = next;
     if (reveal) _revealTick++;
     notifyListeners();
@@ -93,9 +103,36 @@ final class DiagramBuilderController extends ChangeNotifier {
   /// Selects [part], or nothing for null.
   void select(DraftPart? part, {bool reveal = false}) {
     if (part == _part && !reveal) return;
-    if (part != _part) seal();
+    if (part != _part) {
+      seal();
+      _textBefore = null;
+    }
     _part = part;
     if (reveal) _revealTick++;
+    notifyListeners();
+  }
+
+  /// Opens the selected part's text on the drawing.
+  void editText() {
+    final part = _part;
+    final text = part == null ? null : draftPartText(_draft, part);
+    if (text == null || isEditingText) return;
+    seal();
+    _textBefore = text;
+    notifyListeners();
+  }
+
+  /// Closes the text open on the drawing; with [restore] it is again what
+  /// it was when it was opened, and there is no step to undo.
+  void endText({bool restore = false}) {
+    final before = _textBefore;
+    final part = _part;
+    if (before == null) return;
+    _textBefore = null;
+    if (restore && part != null) {
+      update(withDraftPartText(_draft, part, before), typing: part);
+    }
+    seal();
     notifyListeners();
   }
 
@@ -108,6 +145,7 @@ final class DiagramBuilderController extends ChangeNotifier {
   void _step(List<_Moment> from, List<_Moment> to) {
     if (from.isEmpty) return;
     seal();
+    _textBefore = null;
     to.add((draft: _draft, part: _part));
     final moment = from.removeLast();
     _draft = moment.draft;

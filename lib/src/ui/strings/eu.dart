@@ -6554,6 +6554,19 @@ final class BasqueStrings extends Strings {
   String get diagramBuilderAddAfter => 'Gehitu urrats bat honen ondoren';
   @override
   String get diagramBuilderAddBeside => 'Gehitu urrats bat honen ondoan';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Marrazkia';
+
+  @override
+  String get diagramBuilderListTab => 'Zerrenda';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Arrastatu konektatzeko';
+
+  @override
+  String get diagramBuilderAddParticipantAfter =>
+      'Gehitu parte-hartzaile bat honen ondoren';
   @override
   String get diagramBuilderParticipants => 'Nork parte hartzen duen';
   @override

@@ -6518,6 +6518,19 @@ final class PortugueseStrings extends Strings {
   String get diagramBuilderAddAfter => 'Adicionar um passo depois deste';
   @override
   String get diagramBuilderAddBeside => 'Adicionar um passo ao lado deste';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Desenho';
+
+  @override
+  String get diagramBuilderListTab => 'Lista';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Arraste para ligar';
+
+  @override
+  String get diagramBuilderAddParticipantAfter =>
+      'Adicionar um participante depois deste';
   @override
   String get diagramBuilderParticipants => 'Quem participa';
   @override

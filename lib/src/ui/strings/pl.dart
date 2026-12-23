@@ -6611,6 +6611,18 @@ final class PolishStrings extends Strings {
   String get diagramBuilderAddAfter => 'Dodaj krok po tym';
   @override
   String get diagramBuilderAddBeside => 'Dodaj krok obok tego';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Rysunek';
+
+  @override
+  String get diagramBuilderListTab => 'Lista';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Przeciągnij, aby połączyć';
+
+  @override
+  String get diagramBuilderAddParticipantAfter => 'Dodaj uczestnika po tym';
   @override
   String get diagramBuilderParticipants => 'Kto bierze udział';
   @override

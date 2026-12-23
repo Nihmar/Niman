@@ -6561,6 +6561,19 @@ final class SpanishStrings extends Strings {
   String get diagramBuilderAddAfter => 'Añadir un paso después de este';
   @override
   String get diagramBuilderAddBeside => 'Añadir un paso junto a este';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Dibujo';
+
+  @override
+  String get diagramBuilderListTab => 'Lista';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Arrastra para conectar';
+
+  @override
+  String get diagramBuilderAddParticipantAfter =>
+      'Añadir un participante después de este';
   @override
   String get diagramBuilderParticipants => 'Quién participa';
   @override

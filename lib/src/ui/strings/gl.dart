@@ -6520,6 +6520,19 @@ final class GalicianStrings extends Strings {
   String get diagramBuilderAddAfter => 'Engadir un paso despois deste';
   @override
   String get diagramBuilderAddBeside => 'Engadir un paso xunto a este';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Debuxo';
+
+  @override
+  String get diagramBuilderListTab => 'Lista';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Arrastra para conectar';
+
+  @override
+  String get diagramBuilderAddParticipantAfter =>
+      'Engadir un participante despois deste';
   @override
   String get diagramBuilderParticipants => 'Quen participa';
   @override

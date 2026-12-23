@@ -14,7 +14,8 @@ String arrowLineLabel(ArrowLine line) => switch (line) {
   ArrowLine.invisible => AppStrings.diagramBuilderLineHidden,
 };
 
-String _endsLabel(ArrowEnds ends) => switch (ends) {
+/// The name a person knows an arrow's [ends] by, after a picture of them.
+String arrowEndsLabel(ArrowEnds ends) => switch (ends) {
   ArrowEnds.arrow => '→ ${AppStrings.diagramBuilderEndsArrow}',
   ArrowEnds.both => '↔ ${AppStrings.diagramBuilderEndsBoth}',
   ArrowEnds.none => '— ${AppStrings.diagramBuilderEndsNone}',
@@ -200,7 +201,7 @@ final class _ArrowEditorState extends State<ArrowEditor> {
             AppStrings.diagramBuilderEnds,
             ArrowEnds.values,
             _ends,
-            _endsLabel,
+            arrowEndsLabel,
             _line == ArrowLine.invisible
                 ? null
                 : (ends) => setState(() => _ends = ends),

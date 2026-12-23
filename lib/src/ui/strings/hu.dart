@@ -6489,6 +6489,19 @@ final class HungarianStrings extends Strings {
   String get diagramBuilderAddAfter => 'Lépés hozzáadása ez után';
   @override
   String get diagramBuilderAddBeside => 'Lépés hozzáadása ez mellé';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Rajz';
+
+  @override
+  String get diagramBuilderListTab => 'Lista';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Húzza az összekötéshez';
+
+  @override
+  String get diagramBuilderAddParticipantAfter =>
+      'Résztvevő hozzáadása ez után';
   @override
   String get diagramBuilderParticipants => 'Kik vesznek részt';
   @override

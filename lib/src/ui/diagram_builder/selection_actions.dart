@@ -1,0 +1,223 @@
+/// What the bar over the drawing offers for the selected part of each kind
+/// of draft (#1583). Colour is not among it until the builder can read one
+/// back (#1584): what it writes must always open in it.
+library;
+
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:niman/src/diagrams/builder/arrow_draft.dart';
+import 'package:niman/src/diagrams/builder/diagram_draft.dart';
+import 'package:niman/src/diagrams/builder/draft_part.dart';
+import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
+import 'package:niman/src/diagrams/builder/sequence_draft.dart';
+import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
+import 'package:niman/src/diagrams/builder/sequence_participant_draft.dart';
+import 'package:niman/src/diagrams/builder/step_draft.dart';
+import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
+import 'package:niman/src/ui/diagram_builder/builder_deletes.dart';
+import 'package:niman/src/ui/diagram_builder/flowchart_arrow_sheet.dart';
+import 'package:niman/src/ui/diagram_builder/message_kind_glyph.dart';
+import 'package:niman/src/ui/diagram_builder/selection_action.dart';
+import 'package:niman/src/ui/diagram_builder/sequence_note_row.dart';
+import 'package:niman/src/ui/diagram_builder/step_shape_glyph.dart';
+import 'package:niman/src/ui/strings.dart';
+
+/// The actions on [controller]'s selected part. With nothing selected they
+/// are a step's or a participant's, all off, for a bar that keeps its
+/// place; a pie has none.
+List<SelectionAction> selectionActions(
+  BuildContext context,
+  DiagramBuilderController controller,
+) {
+  final draft = controller.draft;
+  final part = controller.part;
+  final color = Theme.of(context).colorScheme.onSurface;
+  final rows = draftRows(draft);
+  final row = part is DraftRow && part.index < rows.length
+      ? rows[part.index]
+      : null;
+  final own = switch ((draft, row)) {
+    (final FlowchartDraft chart, final ArrowDraft arrow) => _arrow(
+      arrow,
+      (next) =>
+          controller.update(chart.updateArrow((part! as DraftRow).index, next)),
+    ),
+    (final SequenceDraft sequence, final MessageDraft message) => [
+      _messageKind(
+        message,
+        color,
+        (next) => controller.update(
+          sequence.updateItem((part! as DraftRow).index, next),
+        ),
+      ),
+    ],
+    (final SequenceDraft sequence, final NoteDraft note) => [
+      _placement(
+        note,
+        (next) => controller.update(
+          sequence.updateItem((part! as DraftRow).index, next),
+        ),
+      ),
+    ],
+    (final FlowchartDraft chart, _) => [
+      _stepShape(
+        controller.selected == null ? null : chart.step(controller.selected!),
+        color,
+        (id, shape) => controller.update(chart.updateStep(id, shape: shape)),
+      ),
+    ],
+    (final SequenceDraft sequence, _) => [
+      _participantKind(
+        controller.selected == null
+            ? null
+            : sequence.participant(controller.selected!),
+        (id, kind) =>
+            controller.update(sequence.updateParticipant(id, kind: kind)),
+      ),
+    ],
+    _ => null,
+  };
+  if (own == null) return const [];
+  return [
+    SelectionAction(
+      name: 'text',
+      label: partTextName(draft, part),
+      icon: const Icon(Icons.edit_outlined),
+      onPressed: part == null ? null : controller.editText,
+    ),
+    ...own,
+    SelectionAction(
+      name: 'delete',
+      label: AppStrings.actionDelete,
+      icon: const Icon(Icons.delete_outline),
+      onPressed: part == null
+          ? null
+          : () => unawaited(deletePart(context, controller, part)),
+    ),
+  ];
+}
+
+/// What the text of [part] of [draft] is called, as its field in the form
+/// is.
+String partTextName(DiagramDraft draft, DraftPart? part) => switch (part) {
+  DraftTitle() => AppStrings.diagramBuilderTitle,
+  DraftRow() when draft is! SequenceDraft => AppStrings.diagramBuilderLabel,
+  DraftBox() when draft is SequenceDraft => AppStrings.diagramBuilderName,
+  _ => AppStrings.diagramBuilderText,
+};
+
+SelectionAction _stepShape(
+  StepDraft? step,
+  Color color,
+  void Function(String id, StepShape shape) onShape,
+) => SelectionAction.menu(
+  name: 'shape',
+  label: AppStrings.diagramBuilderShape,
+  icon: StepShapeGlyph(shape: step?.shape ?? StepShape.box, color: color),
+  value: step == null ? null : stepShapeLabel(step.shape),
+  choices: [
+    for (final shape in StepShape.values)
+      SelectionChoice(
+        label: stepShapeLabel(shape),
+        icon: StepShapeGlyph(shape: shape, color: color),
+        onChosen: () => onShape(step!.id, shape),
+      ),
+  ],
+);
+
+List<SelectionAction> _arrow(
+  ArrowDraft arrow,
+  ValueChanged<ArrowDraft> onChanged,
+) => [
+  SelectionAction.menu(
+    name: 'line',
+    label: AppStrings.diagramBuilderLine,
+    icon: const Icon(Icons.line_style),
+    value: arrowLineLabel(arrow.line),
+    choices: [
+      for (final line in ArrowLine.values)
+        SelectionChoice(
+          label: arrowLineLabel(line),
+          onChosen: () => onChanged(arrow.copyWith(line: line)),
+        ),
+    ],
+  ),
+  SelectionAction.menu(
+    name: 'ends',
+    label: AppStrings.diagramBuilderEnds,
+    icon: const Icon(Icons.arrow_right_alt),
+    // A hidden arrow has no ends to choose.
+    value: arrow.line == ArrowLine.invisible
+        ? null
+        : arrowEndsLabel(arrow.ends),
+    choices: [
+      for (final ends in ArrowEnds.values)
+        SelectionChoice(
+          label: arrowEndsLabel(ends),
+          onChosen: () => onChanged(arrow.copyWith(ends: ends)),
+        ),
+    ],
+  ),
+];
+
+SelectionAction _participantKind(
+  SequenceParticipantDraft? participant,
+  void Function(String id, ParticipantKind kind) onKind,
+) {
+  Icon icon(ParticipantKind kind) => Icon(
+    kind == ParticipantKind.actor ? Icons.person_outline : Icons.crop_16_9,
+    size: 20,
+  );
+  String label(ParticipantKind kind) => kind == ParticipantKind.actor
+      ? AppStrings.diagramBuilderActor
+      : AppStrings.diagramBuilderParticipant;
+  return SelectionAction.menu(
+    name: 'shape',
+    label: AppStrings.diagramBuilderShape,
+    icon: icon(participant?.kind ?? ParticipantKind.participant),
+    value: participant == null ? null : label(participant.kind),
+    choices: [
+      for (final kind in ParticipantKind.values)
+        SelectionChoice(
+          label: label(kind),
+          icon: icon(kind),
+          onChosen: () => onKind(participant!.id, kind),
+        ),
+    ],
+  );
+}
+
+SelectionAction _messageKind(
+  MessageDraft message,
+  Color color,
+  ValueChanged<MessageDraft> onChanged,
+) => SelectionAction.menu(
+  name: 'line',
+  label: AppStrings.diagramBuilderMessageKind,
+  icon: MessageKindGlyph(kind: message.kind, color: color),
+  value: messageKindLabel(message.kind),
+  choices: [
+    for (final kind in MessageKind.values)
+      SelectionChoice(
+        label: messageKindLabel(kind),
+        icon: MessageKindGlyph(kind: kind, color: color),
+        onChosen: () => onChanged(message.copyWith(kind: kind)),
+      ),
+  ],
+);
+
+SelectionAction _placement(NoteDraft note, ValueChanged<NoteDraft> onChanged) =>
+    SelectionAction.menu(
+      name: 'place',
+      label: AppStrings.diagramBuilderNotePlacement,
+      icon: const Icon(Icons.sticky_note_2_outlined),
+      value: notePlacementLabel(note.placement),
+      choices: [
+        for (final placement in NotePlacement.values)
+          SelectionChoice(
+            label: notePlacementLabel(placement),
+            onChosen: () => onChanged(note.placed(placement)),
+          ),
+      ],
+    );

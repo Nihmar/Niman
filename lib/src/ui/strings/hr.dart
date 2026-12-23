@@ -6565,6 +6565,18 @@ final class CroatianStrings extends Strings {
   String get diagramBuilderAddAfter => 'Dodaj korak iza ovoga';
   @override
   String get diagramBuilderAddBeside => 'Dodaj korak pokraj ovoga';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Crtež';
+
+  @override
+  String get diagramBuilderListTab => 'Popis';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Povucite za povezivanje';
+
+  @override
+  String get diagramBuilderAddParticipantAfter => 'Dodaj sudionika iza ovoga';
   @override
   String get diagramBuilderParticipants => 'Tko sudjeluje';
   @override

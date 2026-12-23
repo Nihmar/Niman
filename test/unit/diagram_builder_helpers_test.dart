@@ -1,11 +1,16 @@
-// The small pure pieces of the diagram builder's UI (#1415): which box a tap
-// lands on, how a slice value reads, row identity, where the + handles
-// stand and the edit that writes the fence.
+// The small pure pieces of the diagram builder's UI (#1415): which part a tap
+// lands on, the view that keeps it in sight, how a slice value reads, row
+// identity, where the + handles stand and the edit that writes the fence.
 
-import 'package:flutter/painting.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/diagrams/builder/arrow_draft.dart';
+import 'package:niman/src/diagrams/builder/diagram_draft.dart';
+import 'package:niman/src/diagrams/builder/draft_part.dart';
+import 'package:niman/src/diagrams/builder/draft_read.dart';
+import 'package:niman/src/diagrams/builder/draft_reader.dart';
 import 'package:niman/src/diagrams/builder/draft_targets.dart';
+import 'package:niman/src/diagrams/builder/draft_writer.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
 import 'package:niman/src/diagrams/builder/pie_draft.dart';
 import 'package:niman/src/diagrams/builder/slice_draft.dart';
@@ -15,6 +20,7 @@ import 'package:niman/src/diagrams/diagram_result.dart';
 import 'package:niman/src/diagrams/diagram_style.dart';
 import 'package:niman/src/editor/diagram_starters.dart';
 import 'package:niman/src/ui/diagram_builder/handle_centers.dart';
+import 'package:niman/src/ui/diagram_builder/preview_view.dart';
 import 'package:niman/src/ui/diagram_builder/row_keys.dart';
 
 DiagramReady _drawn(String source) =>
@@ -22,45 +28,185 @@ DiagramReady _drawn(String source) =>
 
 void main() {
   group('draft targets', () {
-    test('a flowchart gives a box for each step, and a tap names its id', () {
-      final targets = draftTargets(
-        _drawn('flowchart TD\n  A["One"] --> B["Two"]').drawing,
-      );
-      expect(targets.map((t) => t.id), ['A', 'B']);
-      for (final target in targets) {
-        expect(draftTargetAt(targets, target.rect.center), target.id);
-        expect(draftTargetRect(targets, target.id), target.rect);
+    /// [source] read back, with where its parts are drawn.
+    (DiagramDraft, List<DraftTarget>) drawn(String source) {
+      final draft = (readDraft(source) as DraftOk).draft;
+      return (draft, draftTargets(draft, _drawn(writeDraft(draft)).drawing));
+    }
+
+    test('a flowchart gives a box for each step, and a tap names it', () {
+      final (_, targets) = drawn('flowchart TD\n  A["One"] --> B["Two"]');
+      for (final id in ['A', 'B']) {
+        final target = draftTargetOf(targets, DraftBox(id))!;
+        expect(draftTargetAt(targets, target.rect.center), DraftBox(id));
       }
-      // Between the two boxes, and outside the drawing: nothing.
-      final between = Offset(
-        targets[0].rect.center.dx,
-        (targets[0].rect.bottom + targets[1].rect.top) / 2,
-      );
-      expect(draftTargetAt(targets, between), isNull);
-      expect(draftTargetAt(targets, const Offset(-5, -5)), isNull);
+      expect(draftTargetAt(targets, const Offset(-50, -50)), isNull);
     });
 
-    test('a sequence gives the head and the foot of each participant', () {
-      final targets = draftTargets(
-        _drawn('sequenceDiagram\n  Alice->>Bob: Hi').drawing,
+    test('an arrow is taken along its whole path, as far as the reach', () {
+      final (_, targets) = drawn(
+        'flowchart TD\n  A["One"] --> B["Two"]\n  A -->|"yes"| C["Three"]',
       );
-      expect(targets.map((t) => t.id), ['Alice', 'Alice', 'Bob', 'Bob']);
-      expect(draftTargetAt(targets, targets[3].rect.center), 'Bob');
+      for (final index in [0, 1]) {
+        final arrow = draftTargetOf(targets, DraftRow(index))!;
+        for (final share in [0.25, 0.5, 0.75]) {
+          final on = arrow.line[(arrow.line.length * share).round()];
+          expect(draftTargetAt(targets, on, reach: 1), DraftRow(index));
+        }
+      }
+      final first = draftTargetOf(targets, const DraftRow(0))!;
+      final middle = first.line[first.line.length ~/ 2];
+      final beside = middle + const Offset(-10, 0);
+      expect(draftTargetAt(targets, beside, reach: 4), isNull);
+      expect(draftTargetAt(targets, beside, reach: 12), const DraftRow(0));
+      // Its label is its own too, and a box wins over a line that ends on it.
+      final labelled = draftTargetOf(targets, const DraftRow(1))!;
+      expect(draftTargetAt(targets, labelled.rect.center), const DraftRow(1));
+      final box = draftTargetOf(targets, const DraftBox('A'))!.rect;
       expect(
-        draftTargetRect(targets, 'Alice'),
-        targets.first.rect,
-        reason: 'the top box',
+        draftTargetAt(targets, box.bottomCenter - const Offset(0, 2), reach: 9),
+        const DraftBox('A'),
       );
     });
 
-    test('a pie has none, and where boxes overlap the later one wins', () {
-      expect(draftTargets(_drawn('pie\n  "A" : 1').drawing), isEmpty);
+    test('a hidden arrow has a place, and nothing to tap', () {
+      final (_, targets) = drawn('flowchart TD\n  A["One"] ~~~ B["Two"]');
+      final arrow = draftTargetOf(targets, const DraftRow(0))!;
+      expect(arrow.line, isNotEmpty);
+      expect(draftTargetAt(targets, arrow.rect.center, reach: 20), isNull);
+    });
+
+    test('a sequence gives the participants, the messages and the notes, '
+        'each by its row', () {
+      final (_, targets) = drawn(
+        'sequenceDiagram\n  Alice->>Bob: Hi\n  Note over Bob: Thinks\n'
+        '  Bob->>Bob: Hm\n  Bob-->>Alice:',
+      );
+      final alice = targets.where((t) => t.part == const DraftBox('Alice'));
+      expect(alice, hasLength(2), reason: 'at the top and at the foot');
+      expect(
+        draftTargetOf(targets, const DraftBox('Alice')),
+        same(alice.first),
+      );
+      expect(alice.first.rect.top, lessThan(alice.last.rect.top));
+      double top(int index) =>
+          draftTargetOf(targets, DraftRow(index))!.bounds.top;
+      for (var i = 0; i < 4; i++) {
+        final target = draftTargetOf(targets, DraftRow(i))!;
+        if (i > 0) expect(top(i), greaterThan(top(i - 1)));
+        final at = target.rect.isEmpty
+            ? target.line.first + (target.line.last - target.line.first) * 0.4
+            : target.rect.center;
+        expect(draftTargetAt(targets, at, reach: 2), DraftRow(i));
+      }
+    });
+
+    test('an arrow dragged to a participant reaches it anywhere on its '
+        'lifeline, and to a step only on its box', () {
+      final (_, sequence) = drawn('sequenceDiagram\n  Alice->>Bob: Hi');
+      final bob = draftTargetOf(sequence, const DraftBox('Bob'))!.rect;
+      expect(draftBoxAt(sequence, bob.center), 'Bob');
+      expect(
+        draftBoxAt(sequence, bob.bottomCenter + const Offset(0, 9)),
+        'Bob',
+      );
+      expect(draftBoxAt(sequence, bob.topRight + const Offset(9, 9)), isNull);
+      final (_, chart) = drawn('flowchart TD\n  A["One"] --> B["Two"]');
+      final box = draftTargetOf(chart, const DraftBox('B'))!.rect;
+      expect(draftBoxAt(chart, box.center), 'B');
+      expect(draftBoxAt(chart, box.topCenter - const Offset(0, 9)), isNull);
+    });
+
+    test('a pie gives its title and each slice, by the legend and on the '
+        'pie', () {
+      final (_, targets) = drawn('pie title Pets\n  "A" : 3\n  "B" : 1');
+      expect(targets.first.part, const DraftTitle());
+      final legend = draftTargetOf(targets, const DraftRow(1))!;
+      expect(draftTargetAt(targets, legend.rect.center), const DraftRow(1));
+      final slices = targets.where((t) => t.area.isNotEmpty).toList();
+      expect(slices.map((t) => t.part), const [DraftRow(0), DraftRow(1)]);
+      // B is the last quarter: up and to the left of the centre.
+      final centre = slices.first.area.first;
+      expect(
+        draftTargetAt(targets, centre + const Offset(-20, -20)),
+        const DraftRow(1),
+      );
+    });
+
+    test('the slices a pie draws as one are none of them', () {
+      final rows = [for (var i = 0; i < 11; i++) '  "S$i" : 1'];
+      final (_, targets) = drawn(['pie', ...rows].join('\n'));
+      expect(draftTargetOf(targets, const DraftRow(6)), isNotNull);
+      expect(draftTargetOf(targets, const DraftRow(7)), isNull);
+    });
+
+    test('where boxes overlap the later one wins', () {
       const targets = [
-        DraftTarget(id: 'under', rect: Rect.fromLTWH(0, 0, 10, 10)),
-        DraftTarget(id: 'over', rect: Rect.fromLTWH(5, 5, 10, 10)),
+        DraftTarget(part: DraftBox('under'), rect: Rect.fromLTWH(0, 0, 10, 10)),
+        DraftTarget(part: DraftBox('over'), rect: Rect.fromLTWH(5, 5, 10, 10)),
       ];
-      expect(draftTargetAt(targets, const Offset(7, 7)), 'over');
-      expect(draftTargetAt(targets, const Offset(2, 2)), 'under');
+      expect(
+        draftTargetAt(targets, const Offset(7, 7)),
+        const DraftBox('over'),
+      );
+      expect(
+        draftTargetAt(targets, const Offset(2, 2)),
+        const DraftBox('under'),
+      );
+    });
+  });
+
+  group('the view', () {
+    const viewport = Size(400, 300);
+    Rect seen(Matrix4 view, Rect rect) => MatrixUtils.transformRect(view, rect);
+
+    test('fits a large drawing whole, and leaves a small one its size', () {
+      final large = fitView(viewport, const Size(2000, 500));
+      final shown = seen(large, Offset.zero & const Size(2000, 500));
+      expect(shown.width, closeTo(376, 0.01));
+      expect(shown.center.dx, closeTo(200, 0.01));
+      expect(shown.center.dy, closeTo(150, 0.01));
+      expect(
+        fitView(viewport, const Size(100, 100)).getMaxScaleOnAxis(),
+        closeTo(1, 1e-9),
+      );
+    });
+
+    test('leaves the handles their room, less of it where there is little', () {
+      double width(Size viewport) => seen(
+        fitView(viewport, const Size(1000, 50), handles: true),
+        Offset.zero & const Size(1000, 50),
+      ).width;
+      expect(width(viewport), closeTo(400 - 92, 0.01));
+      expect(width(const Size(120, 300)), closeTo(120 - 40, 0.01));
+    });
+
+    test('keeps a part the layout moved where it was seen', () {
+      final view = Matrix4.diagonal3Values(2, 2, 1);
+      const before = Rect.fromLTWH(60, 50, 40, 20);
+      const now = Rect.fromLTWH(560, 350, 60, 20);
+      final next = followView(view, viewport, now: now, before: before);
+      expect(seen(next, now).center, seen(view, before).center);
+      expect(next.getMaxScaleOnAxis(), 2);
+    });
+
+    test('brings one out of sight in, and leaves one in sight alone', () {
+      final view = Matrix4.identity();
+      const inside = Rect.fromLTWH(150, 100, 60, 30);
+      expect(followView(view, viewport, now: inside), view);
+      const outside = Rect.fromLTWH(900, -500, 60, 30);
+      final next = seen(followView(view, viewport, now: outside), outside);
+      expect((Offset.zero & viewport).contains(next.topLeft), isTrue);
+      expect((Offset.zero & viewport).contains(next.bottomRight), isTrue);
+    });
+
+    test('centres one too large for it, unless it fills it already', () {
+      final view = Matrix4.identity();
+      const wide = Rect.fromLTWH(500, 100, 900, 30);
+      final next = followView(view, viewport, now: wide);
+      expect(seen(next, wide).center.dx, closeTo(200, 0.01));
+      const filling = Rect.fromLTWH(-300, 100, 900, 30);
+      expect(followView(view, viewport, now: filling), view);
     });
   });
 
@@ -152,29 +298,30 @@ void main() {
 
   group('handles', () {
     const box = Rect.fromLTWH(100, 100, 80, 40);
+    const viewport = Size(400, 300);
 
     test('one stands on the side the chart runs towards', () {
       expect(
-        handleCenters(box, FlowchartDirection.down).after.dy,
+        handleCenters(box, FlowchartDirection.down, viewport).after.dy,
         greaterThan(box.bottom),
       );
       expect(
-        handleCenters(box, FlowchartDirection.up).after.dy,
+        handleCenters(box, FlowchartDirection.up, viewport).after.dy,
         lessThan(box.top),
       );
       expect(
-        handleCenters(box, FlowchartDirection.right).after.dx,
+        handleCenters(box, FlowchartDirection.right, viewport).after.dx,
         greaterThan(box.right),
       );
       expect(
-        handleCenters(box, FlowchartDirection.left).after.dx,
+        handleCenters(box, FlowchartDirection.left, viewport).after.dx,
         lessThan(box.left),
       );
     });
 
     test('the other stands across it', () {
       for (final direction in FlowchartDirection.values) {
-        final centers = handleCenters(box, direction);
+        final centers = handleCenters(box, direction, viewport);
         final vertical =
             direction == FlowchartDirection.down ||
             direction == FlowchartDirection.up;
@@ -187,6 +334,14 @@ void main() {
         );
         expect(centers.beside, isNot(centers.after));
       }
+    });
+
+    test('where the preview ends, one stands on the other side, off the '
+        'box', () {
+      const low = Rect.fromLTWH(300, 250, 90, 40);
+      final centers = handleCenters(low, FlowchartDirection.down, viewport);
+      expect(centers.after.dy, lessThan(low.top - 24));
+      expect(centers.beside.dx, lessThan(low.left - 24));
     });
   });
 

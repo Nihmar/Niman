@@ -10,7 +10,8 @@ import 'package:niman/src/ui/diagram_builder/row_menu.dart';
 import 'package:niman/src/ui/menu_choice_button.dart';
 import 'package:niman/src/ui/strings.dart';
 
-String _placementLabel(NotePlacement placement) => switch (placement) {
+/// The name a person knows a note's [placement] by.
+String notePlacementLabel(NotePlacement placement) => switch (placement) {
   NotePlacement.leftOf => AppStrings.diagramBuilderNoteLeft,
   NotePlacement.rightOf => AppStrings.diagramBuilderNoteRight,
   NotePlacement.over => AppStrings.diagramBuilderNoteOver,
@@ -59,18 +60,6 @@ final class SequenceNoteRow extends StatelessWidget {
   /// Whether the text takes the focus when the row shows.
   final bool autofocus;
 
-  void _placement(NotePlacement placement) {
-    final first = note.participants.first;
-    onChanged(
-      note.copyWith(
-        placement: placement,
-        participants: placement == NotePlacement.over
-            ? note.participants
-            : [first],
-      ),
-    );
-  }
-
   void _across(String? second) {
     final first = note.participants.first;
     onChanged(
@@ -109,9 +98,9 @@ final class SequenceNoteRow extends StatelessWidget {
                   ),
                   options: [
                     for (final placement in NotePlacement.values)
-                      (placement, _placementLabel(placement)),
+                      (placement, notePlacementLabel(placement)),
                   ],
-                  onChanged: _placement,
+                  onChanged: (placement) => onChanged(note.placed(placement)),
                 ),
               ),
               RowMenu(

@@ -51,6 +51,24 @@ final class SequenceDraft implements DiagramDraft {
     );
   }
 
+  /// This sequence with a new participant to the right of [from] and a
+  /// message from [from] to it: the `+` of a participant.
+  SequenceDraft addParticipantAfter(String from) {
+    final id = nextDraftId(participants.map((p) => p.id));
+    return _with(
+      participants: [
+        for (final p in participants) ...[
+          p,
+          if (p.id == from) SequenceParticipantDraft(id: id),
+        ],
+      ],
+      items: [
+        ...items,
+        MessageDraft(from: from, to: id),
+      ],
+    );
+  }
+
   /// This sequence with participant [id] given [label] and [kind] where
   /// they are not null; its id and its messages stay.
   SequenceDraft updateParticipant(

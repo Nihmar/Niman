@@ -6529,6 +6529,18 @@ final class MacedonianStrings extends Strings {
   String get diagramBuilderAddAfter => 'Додај чекор по овој';
   @override
   String get diagramBuilderAddBeside => 'Додај чекор покрај овој';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Цртеж';
+
+  @override
+  String get diagramBuilderListTab => 'Список';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Повлечете за да поврзете';
+
+  @override
+  String get diagramBuilderAddParticipantAfter => 'Додај учесник по овој';
   @override
   String get diagramBuilderParticipants => 'Кој учествува';
   @override

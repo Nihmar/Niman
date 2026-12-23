@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:niman/src/diagrams/builder/draft_targets.dart';
 
-/// Outlines a box of the drawing, over it, in the primary colour.
+/// Outlines the selected part of the drawing, over it, in the primary
+/// colour: round its box, or along its line.
 final class SelectionOutlinePainter extends CustomPainter {
-  /// Outlines [rect] with a line [width] thick, in [color].
-  const new({required this.rect, required this.color, required this.width});
+  /// Outlines [target] with a line [width] thick, in [color].
+  const new({required this.target, required this.color, required this.width});
 
-  /// The box, or null for none.
-  final Rect? rect;
+  /// The selected part, or null for none.
+  final DraftTarget? target;
 
   /// The line's colour.
   final Color color;
@@ -16,23 +18,30 @@ final class SelectionOutlinePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final box = rect;
-    if (box == null) return;
+    final target = this.target;
+    if (target == null) return;
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = width
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..color = color;
+    if (target.line.isNotEmpty) {
+      canvas.drawPath(Path()..addPolygon(target.line, false), paint);
+      if (target.rect.isEmpty) return;
+    }
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-        box.inflate(width * 1.5),
+        target.rect.inflate(width * 1.5),
         Radius.circular(width * 2),
       ),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = width
-        ..color = color,
+      paint,
     );
   }
 
   @override
   bool shouldRepaint(SelectionOutlinePainter oldDelegate) =>
-      oldDelegate.rect != rect ||
+      !identical(oldDelegate.target, target) ||
       oldDelegate.color != color ||
       oldDelegate.width != width;
 }
