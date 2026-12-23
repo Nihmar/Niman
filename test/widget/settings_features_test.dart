@@ -604,7 +604,14 @@ void main() {
       );
       final before = controller.features.value;
 
-      await tester.ensureVisible(find.text(AppStrings.featuresShowIntroAction));
+      await tester.scrollUntilVisible(
+        find.text(AppStrings.featuresShowIntroAction),
+        200,
+        scrollable: find.descendant(
+          of: find.byKey(const Key('features-list')),
+          matching: find.byType(Scrollable),
+        ),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text(AppStrings.featuresShowIntroAction));
       await tester.pumpAndSettle();
