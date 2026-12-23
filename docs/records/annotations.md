@@ -44,7 +44,9 @@ the paragraph's place, quoting all of it.
   is the first block's line, the start in its text, the end when the
   selection ends in that block, and the text. The actions join the pointer's
   menu — the first before Copy, the rest after — and the thumb's bar by their
-  kind.
+  kind. A right click on the selection keeps it by the boxes `ReadSelectedArea`
+  (`read_selected_area.dart`) reports: Flutter's own are none for a selection
+  over several blocks dragged from its end, which such a click dropped.
   `blockTextAt(line)` gives a block's text as a reader sees it
   (`plainTextOf`). The book's pane (`EpubPane`, its places in
   `EpubPlaces`) offers **Annotate** and **Copy link to this place** on a

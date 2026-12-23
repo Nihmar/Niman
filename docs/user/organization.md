@@ -1066,7 +1066,9 @@ and *Search Web* instead (see
 [platforms](platforms.md#the-bar-over-a-selection)). Closing the sheet leaves
 the passage selected.
 
-With a mouse, the same commands are in the selection's right-click menu.
+With a mouse, the same commands are in the selection's right-click menu. The
+click keeps a passage selected when it lands on it, or between its lines and
+paragraphs; elsewhere it lets it go.
 
 ### Annotating a PDF, a book or a comic
 
