@@ -63,6 +63,8 @@ void main() {
       'docs/b.md',
     ]);
     expect(treeOutermost(const <String>[]), isEmpty);
+    // The library root is the outermost of all: it carries everything.
+    expect(treeOutermost(['', 'docs', 'docs/a.md', 'x.md']), ['']);
   });
 
   test('a drop then a move: what is listed, then what is moved', () {

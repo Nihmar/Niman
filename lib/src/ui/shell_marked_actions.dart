@@ -85,7 +85,7 @@ final class ShellMarkedActions {
       case MarkedAction.pin:
         done = await batch.pin(facts, unpin: facts.unpins);
       case MarkedAction.convert:
-        done = await batch.convert(context, paths);
+        done = await batch.convert(context, facts);
       case MarkedAction.duplicate:
         done = await batch.duplicate(context, facts);
       case MarkedAction.move:

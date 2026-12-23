@@ -30,11 +30,12 @@ final class ConvertSources {
   /// dropped; a file that is not a note, a book or a page is named in
   /// [leftOut]; what a folder holds that is not a note is not.
   factory fromLibrary(List<ConvertPick> picks, {required String root}) {
-    final folders = <ConvertSource>[];
+    final folders = <String, ConvertSource>{};
     for (final pick in picks) {
       if (pick.isDir) {
-        folders.add(
-          ConvertSource(
+        folders.putIfAbsent(
+          pick.path,
+          () => ConvertSource(
             kind: ConvertKind.note,
             path: pick.path,
             isFolder: true,
@@ -42,14 +43,18 @@ final class ConvertSources {
         );
       }
     }
-    final kept = _outermost(folders);
+    final folderPaths = folders.keys.toSet();
+    final kept = [
+      for (final entry in folders.entries)
+        if (!_underAny(folderPaths, entry.key)) entry.value,
+    ];
     final notes = <ConvertSource>[];
     final books = <ConvertSource>[];
     final pages = <ConvertSource>[];
     final leftOut = <String>[];
     for (final pick in picks) {
       if (pick.isDir) continue;
-      if (kept.any((folder) => _inside(folder.path, pick.path))) continue;
+      if (_underAny(folderPaths, pick.path)) continue;
       final kind = convertKindOf(pick.path);
       switch (kind) {
         case ConvertKind.note:
@@ -232,19 +237,15 @@ final class ConvertSources {
     for (final note in notes) note.path,
   ];
 
-  static List<ConvertSource> _outermost(List<ConvertSource> folders) {
-    final once = {for (final folder in folders) folder.path: folder}.values;
-    return [
-      for (final folder in once)
-        if (!once.any(
-          (other) =>
-              other.path != folder.path && _inside(other.path, folder.path),
-        ))
-          folder,
-    ];
+  /// Whether [path] is inside one of [folders], at any depth: the root ('')
+  /// holds every path but itself.
+  static bool _underAny(Set<String> folders, String path) {
+    if (path.isEmpty) return false;
+    if (folders.contains('')) return true;
+    for (var cut = path.lastIndexOf('/'); cut > 0;) {
+      if (folders.contains(path.substring(0, cut))) return true;
+      cut = path.lastIndexOf('/', cut - 1);
+    }
+    return false;
   }
-
-  /// Whether [path] is [folder] itself's content: under it, at any depth.
-  static bool _inside(String folder, String path) =>
-      folder.isEmpty || path.startsWith('$folder/');
 }

@@ -110,16 +110,18 @@ final class TreeSelectionFlow {
   Widget bar(TreeSelectionBarShape shape, {bool withCount = false}) =>
       TreeSelectionBar(
         marks: marks,
-        find: find,
+        findAll: _findAll,
         onAction: run,
         shape: shape,
         withCount: withCount,
       );
 
-  /// The row at [path] as the index has it, for the bar to know what the
+  /// The rows at [paths] as the index has them, for the bar to know what the
   /// marked rows can be given.
-  Future<Note?> find(String path) =>
-      actions.rows.controller.ops?.find(path) ?? Future<Note?>.value();
+  Future<Map<String, Note>> _findAll(Iterable<String> paths) =>
+      actions.rows.controller.ops == null
+      ? Future<Map<String, Note>>.value(const <String, Note>{})
+      : actions.rows.controller.tree.byPaths(paths);
 
   /// Carries out [action] on the marked rows, a dialog of it growing from
   /// [anchor]. The selection ends when it was carried out and stays when the
