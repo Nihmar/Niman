@@ -204,6 +204,10 @@ final class EstonianStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Redaktor';
   @override
+  String get settingsEditorLook => 'Redaktori välimus';
+  @override
+  String get settingsEditorTidy => 'Markdowni korrastamine';
+  @override
   String get settingsSectionReminders => 'Meeldetuletused';
   @override
   String get keyboardShortcutsTitle => 'Klaviatuuri lühendid';

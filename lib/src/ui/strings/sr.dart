@@ -212,6 +212,10 @@ final class SerbianStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Уредитељ';
   @override
+  String get settingsEditorLook => 'Изглед уредитеља';
+  @override
+  String get settingsEditorTidy => 'Слагање Markdown-а';
+  @override
   String get settingsSectionReminders => 'Подсећања';
   @override
   String get keyboardShortcutsTitle => 'Пречице на тастатури';

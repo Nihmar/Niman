@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/library/folder_troubles.dart';
+import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/folder_picker.dart';
 import 'package:niman/src/ui/note_picker.dart';
@@ -14,8 +15,9 @@ import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/template_help.dart';
 
 /// The Folders and paths area of the settings home (issue #104): where
-/// the library's notes, templates, attachments and captured pages live,
-/// where its exports' dialog opens (#1286), and the library itself.
+/// a new note goes (#850), where the library's lists, templates, attachments
+/// and captured pages live, where its exports' dialog opens (#1286), and the
+/// library itself.
 final class SettingsFoldersPathsScreen extends StatefulWidget {
   /// Creates the screen for [controller]'s library session.
   const new({required this.controller, this.highlight, super.key});
@@ -33,6 +35,7 @@ final class SettingsFoldersPathsScreen extends StatefulWidget {
 
 final class _SettingsFoldersPathsScreenState
     extends State<SettingsFoldersPathsScreen> {
+  NewItemLocation _newItemLocation = NewItemLocation.openNoteFolder;
   String? _listFolder;
   String? _templateFolder;
   String? _attachmentsFolder;
@@ -70,9 +73,12 @@ final class _SettingsFoldersPathsScreenState
     final annotationsFolder = await ops.annotationsFolder;
     final captureFolder = await ops.captureFolder;
     final quickNotePath = await ops.quickNotePath;
-    final exportFolder = await widget.controller.librarySettings.exportFolder;
+    final settings = widget.controller.librarySettings;
+    final exportFolder = await settings.exportFolder;
+    final newItemLocation = await settings.newItemLocation;
     if (!mounted) return;
     setState(() {
+      _newItemLocation = newItemLocation;
       _listFolder = listFolder;
       _templateFolder = templateFolder;
       _attachmentsFolder = attachmentsFolder;
@@ -179,6 +185,30 @@ final class _SettingsFoldersPathsScreenState
     if (saved != null && mounted) setState(() => _captureFolder = saved);
   }
 
+  /// Asks where new notes and folders go (#850).
+  Future<void> _chooseNewItemLocation() async {
+    final location = await showSettingsChoice<NewItemLocation>(
+      context,
+      dialogKey: const Key('new-item-location-dialog'),
+      title: AppStrings.newItemLocationTitle,
+      current: _newItemLocation,
+      options: [
+        SettingsOption(
+          NewItemLocation.libraryRoot,
+          AppStrings.newItemLocationRoot,
+        ),
+        SettingsOption(
+          NewItemLocation.openNoteFolder,
+          AppStrings.newItemLocationOpenNote,
+        ),
+      ],
+    );
+    if (location == null) return;
+    await widget.controller.librarySettings.setNewItemLocation(location);
+    widget.controller.notify();
+    if (mounted) setState(() => _newItemLocation = location);
+  }
+
   /// Asks where an export's save dialog opens (#1286).
   Future<void> _chooseExportFolder() async {
     final folder = await showSettingsChoice<ExportFolder>(
@@ -249,6 +279,20 @@ final class _SettingsFoldersPathsScreenState
         padding: const EdgeInsets.only(bottom: 16),
         children: [
           SettingsIntro(AppStrings.settingsFolderOnUse),
+          // The one rule for where every new note and folder lands (#850),
+          // the note a dead link creates (issue #78) among them.
+          HighlightRow(
+            key: SettingsKeys.newItemLocation,
+            child: SettingsValueRow(
+              title: AppStrings.newItemLocationTitle,
+              value: switch (_newItemLocation) {
+                NewItemLocation.libraryRoot => AppStrings.newItemLocationRoot,
+                NewItemLocation.openNoteFolder =>
+                  AppStrings.newItemLocationOpenNote,
+              },
+              onTap: () => unawaited(_chooseNewItemLocation()),
+            ),
+          ),
           _folderRow(
             key: SettingsKeys.listFolder,
             title: AppStrings.listFolderTitle,

@@ -210,6 +210,10 @@ final class BelarusianStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Рэдактар';
   @override
+  String get settingsEditorLook => 'Выгляд рэдактара';
+  @override
+  String get settingsEditorTidy => 'Парадак у Markdown';
+  @override
   String get settingsSectionReminders => 'Напамінні';
   @override
   String get keyboardShortcutsTitle => 'Комбінацыі клавіш';

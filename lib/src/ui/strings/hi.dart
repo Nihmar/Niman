@@ -195,6 +195,10 @@ final class HindiStrings extends Strings {
   @override
   String get settingsSectionEditor => 'एडिटर';
   @override
+  String get settingsEditorLook => 'एडिटर की दिखावट';
+  @override
+  String get settingsEditorTidy => 'मार्कडाउन की सफ़ाई';
+  @override
   String get settingsSectionReminders => 'रिमाइंडर';
   @override
   String get keyboardShortcutsTitle => 'कीबोर्ड शॉर्टकट';

@@ -210,6 +210,10 @@ final class DanishStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Editor';
   @override
+  String get settingsEditorLook => 'Editorens udseende';
+  @override
+  String get settingsEditorTidy => 'Oprydning i Markdown';
+  @override
   String get settingsSectionReminders => 'Påmindelser';
   @override
   String get keyboardShortcutsTitle => 'Genveje';

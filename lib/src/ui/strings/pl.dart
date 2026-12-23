@@ -214,6 +214,10 @@ final class PolishStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Edytor';
   @override
+  String get settingsEditorLook => 'Wygląd edytora';
+  @override
+  String get settingsEditorTidy => 'Porządkowanie Markdownu';
+  @override
   String get settingsSectionReminders => 'Przypomnienia';
   @override
   String get keyboardShortcutsTitle => 'Skróty klawiszowe';

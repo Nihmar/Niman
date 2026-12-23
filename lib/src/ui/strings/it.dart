@@ -214,6 +214,10 @@ final class ItalianStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Editor';
   @override
+  String get settingsEditorLook => 'Aspetto dell’editor';
+  @override
+  String get settingsEditorTidy => 'Pulizia del Markdown';
+  @override
   String get settingsSectionReminders => 'Promemoria';
   @override
   String get keyboardShortcutsTitle => 'Scorciatoie da tastiera';

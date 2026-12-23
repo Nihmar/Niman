@@ -209,6 +209,10 @@ final class LatvianStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Redaktors';
   @override
+  String get settingsEditorLook => 'Redaktora izskats';
+  @override
+  String get settingsEditorTidy => 'Markdown sakārtošana';
+  @override
   String get settingsSectionReminders => 'Atgādinājumi';
   @override
   String get keyboardShortcutsTitle => 'Tastatūras saīsinājumi';

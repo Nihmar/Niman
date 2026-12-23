@@ -14,9 +14,11 @@ import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/dictionary/dictionary_providers.dart';
 import 'package:niman/src/library/new_item_folder.dart';
+import 'package:niman/src/lint/lint_rule.dart';
 import 'package:niman/src/ui/keyboard_presence.dart';
 import 'package:niman/src/ui/keyboard_shortcuts.dart';
 import 'package:niman/src/ui/settings.dart';
+import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_area_rows.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/settings_diagnostics.dart';
@@ -222,11 +224,14 @@ void main() {
     expect(await controller.linkType, LinkType.wikilink);
   });
 
-  testWidgets('the dead-link location row reads and applies its value', (
-    tester,
-  ) async {
+  testWidgets('where new notes go is the first row of Folders and paths, and '
+      'reads and applies its value', (tester) async {
     await pump(tester);
-    await openArea(tester, const Key('settings-area-editor'));
+    await openArea(tester, const Key('settings-area-folders'));
+    expect(
+      tester.widget(find.byType(HighlightRow).first).key,
+      SettingsKeys.newItemLocation,
+    );
     final row = find.byKey(const Key('new-item-location'));
     expect(
       find.descendant(
@@ -290,6 +295,70 @@ void main() {
     await tester.pumpAndSettle();
     await openArea(tester, const Key('settings-area-editor'));
     expect(find.byKey(const Key('toolbar-setting')), findsOne);
+  });
+
+  testWidgets('each section of Editor says where its rows are kept, and it is '
+      'true', (tester) async {
+    await pump(tester);
+    await openArea(tester, const Key('settings-area-editor'));
+    final headings = [
+      for (final section in tester.widgetList<SettingsSection>(
+        find.byType(SettingsSection),
+      ))
+        (section.title, section.scope),
+    ];
+    expect(headings, [
+      (AppStrings.settingsEditorLook, SettingsScope.device),
+      (AppStrings.featurePresetWriting, SettingsScope.library),
+      (AppStrings.cheatLinks, SettingsScope.library),
+      (AppStrings.settingsEditorTidy, SettingsScope.library),
+    ]);
+    // Each row under a heading, by the key its value is stored under.
+    final stored = {
+      SettingsKeys.toolbar: 'editorToolbar',
+      SettingsKeys.editorSource: 'enabledEditors',
+      SettingsKeys.editorWysiwyg: 'enabledEditors',
+      SettingsKeys.noteTextScale: 'noteTextScale',
+      SettingsKeys.sourceFont: 'sourceFont',
+      SettingsKeys.readableLineLength: 'readableLineLength',
+      SettingsKeys.noteColumnWidth: 'noteColumnWidth',
+      SettingsKeys.lineNumbers: 'lineNumbers',
+      SettingsKeys.typewriter: 'typewriter',
+      SettingsKeys.convertHtmlOnPaste: 'convertHtmlOnPaste',
+      SettingsKeys.keyboardOnOpen: 'editorAutofocus',
+      SettingsKeys.indentWidth: 'indentWidth',
+      SettingsKeys.smartTypography: 'smartTypography',
+      SettingsKeys.cascadeChecklist: 'cascadeChecklist',
+      SettingsKeys.frontmatterPanel: 'frontmatterPanel',
+      SettingsKeys.linkPreview: 'linkPreview',
+      SettingsKeys.linkType: 'linkType',
+      SettingsKeys.linkUpdate: 'linkUpdate',
+      SettingsKeys.tidyOnClose: 'tidyOnClose',
+      SettingsKeys.lintRules: 'lintRulesOff',
+    };
+    // The rules are written once one is turned off.
+    final json = LibraryConfig.defaults
+        .copyWith(lintRulesOff: {LintRule.tightLists.id})
+        .toJsonMap();
+    final rows = <Key>[];
+    SettingsScope? scope;
+    for (final widget in tester.widgetList(
+      find.byWidgetPredicate((w) => w is SettingsSection || w is HighlightRow),
+    )) {
+      if (widget is SettingsSection) {
+        scope = widget.scope;
+        continue;
+      }
+      rows.add(widget.key!);
+      final key = stored[widget.key];
+      expect(json, contains(key), reason: '${widget.key}');
+      expect(
+        LibraryConfig.deviceKeys.contains(key),
+        scope == SettingsScope.device,
+        reason: '$key is under ${scope?.name}',
+      );
+    }
+    expect(rows, stored.keys);
   });
 
   testWidgets('switches keep their explanation, having no dialog', (

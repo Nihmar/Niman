@@ -218,6 +218,10 @@ final class GreekStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Επεξεργαστής';
   @override
+  String get settingsEditorLook => 'Εμφάνιση του επεξεργαστή';
+  @override
+  String get settingsEditorTidy => 'Τακτοποίηση του Markdown';
+  @override
   String get settingsSectionReminders => 'Υπενθυμίσεις';
   @override
   String get keyboardShortcutsTitle => 'Συντόμευση πληκτρολογίου';

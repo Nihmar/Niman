@@ -207,6 +207,10 @@ final class FinnishStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Muokkain';
   @override
+  String get settingsEditorLook => 'Muokkaimen ulkoasu';
+  @override
+  String get settingsEditorTidy => 'Markdownin siivous';
+  @override
   String get settingsSectionReminders => 'Muistutukset';
   @override
   String get keyboardShortcutsTitle => 'Näppäimistön oikotiet';

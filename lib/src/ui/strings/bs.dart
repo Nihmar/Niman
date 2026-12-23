@@ -214,6 +214,10 @@ final class BosnianStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Uređivač';
   @override
+  String get settingsEditorLook => 'Izgled uređivača';
+  @override
+  String get settingsEditorTidy => 'Slaganje Markdowna';
+  @override
   String get settingsSectionReminders => 'Podsjetke';
   @override
   String get keyboardShortcutsTitle => 'Prečice na tastaturi';

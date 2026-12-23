@@ -91,6 +91,10 @@ abstract base class Strings {
   // Settings: the section headings the list is grouped under.
   String get settingsSectionAppearance;
   String get settingsSectionEditor;
+
+  // The Editor area's sections.
+  String get settingsEditorLook;
+  String get settingsEditorTidy;
   String get settingsSectionReminders;
   String get keyboardShortcutsTitle;
 

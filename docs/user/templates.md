@@ -3,7 +3,7 @@
 Templates live in the library's `templateFolder` (default `Templates`).
 Creating a note from a template substitutes `{{placeholders}}` and merges
 the template's frontmatter into the new note. The note is made where the
-library's setting for new notes puts it (**Settings → Editor → New notes
+library's setting for new notes puts it (**Settings → Folders and paths → New notes
 and folders go to**: the library root, or the folder of the open note —
 see [organization](organization.md#where-new-notes-and-folders-go)),
 unless the template names a `folder` or the creation is *Create … here* on

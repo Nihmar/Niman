@@ -1,6 +1,7 @@
 import 'package:niman/src/core/settings/books_switch.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/navigation_layout.dart';
+import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/ui/feature_names.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/settings_keys.dart';
@@ -16,6 +17,17 @@ List<SettingsSearchRow> librarySearchRows(SettingsSearchScope scope) {
   final controller = scope.controller;
   final ops = controller.ops;
   return [
+    SettingsSearchRow(
+      title: AppStrings.newItemLocationTitle,
+      rowKey: SettingsKeys.newItemLocation,
+      value: () async =>
+          switch (await controller.librarySettings.newItemLocation) {
+            NewItemLocation.libraryRoot => AppStrings.newItemLocationRoot,
+            NewItemLocation.openNoteFolder =>
+              AppStrings.newItemLocationOpenNote,
+          },
+      areaId: SettingsAreaId.folders,
+    ),
     SettingsSearchRow(
       title: AppStrings.listFolderTitle,
       rowKey: SettingsKeys.listFolder,

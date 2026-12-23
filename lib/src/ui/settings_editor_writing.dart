@@ -1,83 +1,51 @@
-import 'package:flutter/foundation.dart';
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/strings.dart';
 
-/// Whether this device has the on-screen keyboard the "keyboard on open" row
-/// is about: phones and tablets only, since on a desktop it would toggle a
-/// no-op (user, 2026-09-09).
-bool get offersKeyboardOnOpen => switch (defaultTargetPlatform) {
-  TargetPlatform.android || TargetPlatform.iOS => true,
-  _ => false,
-};
-
-/// The Editor area's writing switches: typewriter mode (#70), the
-/// cascading checklist (#326), link previews (#846), the properties panel
-/// (#157), HTML converted on paste (#1397) and, on a phone or a tablet, the
-/// keyboard on opening a note.
+/// The Editor area's Writing section, what the library writes the same way
+/// on every device: the spaces per indent level, smart typography (#1469),
+/// the cascading checklist (#326) and the properties panel (#157).
 final class SettingsEditorWriting extends StatelessWidget {
-  /// Creates the switches for their current values.
+  /// Creates the section for the current values.
   const new({
-    required this.typewriter,
-    required this.cascadeChecklist,
-    required this.linkPreview,
-    required this.frontmatterPanel,
-    required this.convertHtmlOnPaste,
+    required this.indentWidth,
     required this.smartTypography,
-    required this.autofocusEditor,
-    required this.onTypewriter,
-    required this.onCascadeChecklist,
-    required this.onLinkPreview,
-    required this.onFrontmatterPanel,
-    required this.onConvertHtmlOnPaste,
+    required this.cascadeChecklist,
+    required this.frontmatterPanel,
+    required this.onIndentWidth,
     required this.onSmartTypography,
-    required this.onAutofocusEditor,
+    required this.onCascadeChecklist,
+    required this.onFrontmatterPanel,
     super.key,
   });
 
-  /// Whether the line being written stays in the middle of the editor.
-  final bool typewriter;
-
-  /// Whether ticking a checklist item ticks the ones nested under it.
-  final bool cascadeChecklist;
-
-  /// Whether a link shows what it points at.
-  final bool linkPreview;
-
-  /// Whether a note's properties show in a panel above it.
-  final bool frontmatterPanel;
-
-  /// Whether a plain paste of a web page's HTML goes in as Markdown.
-  final bool convertHtmlOnPaste;
+  /// The spaces added per indent level.
+  final int indentWidth;
 
   /// Whether typing sets quotes, dashes and ellipses typographically.
   final bool smartTypography;
 
-  /// Whether opening a note brings up the keyboard; null until read.
-  final bool? autofocusEditor;
+  /// Whether ticking a checklist item ticks the ones nested under it.
+  final bool cascadeChecklist;
 
-  /// Persists typewriter mode.
-  final ValueChanged<bool> onTypewriter;
+  /// Whether a note's properties show in a panel above it.
+  final bool frontmatterPanel;
 
-  /// Persists the cascading checklist.
-  final ValueChanged<bool> onCascadeChecklist;
-
-  /// Persists link previews.
-  final ValueChanged<bool> onLinkPreview;
-
-  /// Persists the properties panel.
-  final ValueChanged<bool> onFrontmatterPanel;
-
-  /// Persists converting HTML on paste.
-  final ValueChanged<bool> onConvertHtmlOnPaste;
+  /// Persists the indent width chosen.
+  final ValueChanged<int> onIndentWidth;
 
   /// Persists smart typography.
   final ValueChanged<bool> onSmartTypography;
 
-  /// Persists the keyboard on opening a note.
-  final ValueChanged<bool> onAutofocusEditor;
+  /// Persists the cascading checklist.
+  final ValueChanged<bool> onCascadeChecklist;
+
+  /// Persists the properties panel.
+  final ValueChanged<bool> onFrontmatterPanel;
 
   @override
   Widget build(BuildContext context) {
@@ -85,13 +53,26 @@ final class SettingsEditorWriting extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        SettingsSection(
+          AppStrings.featurePresetWriting,
+          scope: SettingsScope.library,
+        ),
         HighlightRow(
-          key: SettingsKeys.typewriter,
+          key: SettingsKeys.indentWidth,
+          child: SettingsValueRow(
+            title: AppStrings.indentWidthTitle,
+            subtitle: AppStrings.indentWidthSubtitle,
+            value: AppStrings.indentWidthValue(indentWidth),
+            onTap: () => unawaited(_chooseIndentWidth(context)),
+          ),
+        ),
+        HighlightRow(
+          key: SettingsKeys.smartTypography,
           child: SettingsSwitchRow(
-            title: AppStrings.typewriterTitle,
-            description: AppStrings.typewriterSubtitle,
-            value: typewriter,
-            onChanged: onTypewriter,
+            title: AppStrings.smartTypographyTitle,
+            description: AppStrings.smartTypographySubtitle,
+            value: smartTypography,
+            onChanged: onSmartTypography,
           ),
         ),
         HighlightRow(
@@ -104,15 +85,6 @@ final class SettingsEditorWriting extends StatelessWidget {
           ),
         ),
         HighlightRow(
-          key: SettingsKeys.linkPreview,
-          child: SettingsSwitchRow(
-            title: AppStrings.linkPreviewTitle,
-            description: AppStrings.linkPreviewSubtitle,
-            value: linkPreview,
-            onChanged: onLinkPreview,
-          ),
-        ),
-        HighlightRow(
           key: SettingsKeys.frontmatterPanel,
           child: SettingsSwitchRow(
             title: AppStrings.frontmatterPanelTitle,
@@ -121,35 +93,23 @@ final class SettingsEditorWriting extends StatelessWidget {
             onChanged: onFrontmatterPanel,
           ),
         ),
-        HighlightRow(
-          key: SettingsKeys.convertHtmlOnPaste,
-          child: SettingsSwitchRow(
-            title: AppStrings.convertHtmlOnPasteTitle,
-            description: AppStrings.convertHtmlOnPasteSubtitle,
-            value: convertHtmlOnPaste,
-            onChanged: onConvertHtmlOnPaste,
-          ),
-        ),
-        HighlightRow(
-          key: SettingsKeys.smartTypography,
-          child: SettingsSwitchRow(
-            title: AppStrings.smartTypographyTitle,
-            description: AppStrings.smartTypographySubtitle,
-            value: smartTypography,
-            onChanged: onSmartTypography,
-          ),
-        ),
-        if (offersKeyboardOnOpen)
-          HighlightRow(
-            key: SettingsKeys.keyboardOnOpen,
-            child: SettingsSwitchRow(
-              title: AppStrings.keyboardOnOpenTitle,
-              description: AppStrings.keyboardOnOpenSubtitle,
-              value: autofocusEditor ?? false,
-              onChanged: onAutofocusEditor,
-            ),
-          ),
       ],
     );
+  }
+
+  /// Asks for the spaces added per indent level.
+  Future<void> _chooseIndentWidth(BuildContext context) async {
+    final width = await showSettingsChoice<int>(
+      context,
+      dialogKey: const Key('indent-width-dialog'),
+      title: AppStrings.indentWidthTitle,
+      subtitle: AppStrings.indentWidthSubtitle,
+      current: indentWidth,
+      options: [
+        for (final spaces in const [2, 4, 6, 8])
+          SettingsOption(spaces, AppStrings.indentWidthValue(spaces)),
+      ],
+    );
+    if (width != null) onIndentWidth(width);
   }
 }

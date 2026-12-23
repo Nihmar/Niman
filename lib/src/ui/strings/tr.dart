@@ -206,6 +206,10 @@ final class TurkishStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Düzenleyici';
   @override
+  String get settingsEditorLook => 'Düzenleyicinin görünümü';
+  @override
+  String get settingsEditorTidy => 'Markdown düzenleme';
+  @override
   String get settingsSectionReminders => 'Hatırlatıcılar';
   @override
   String get keyboardShortcutsTitle => 'Klavye kısayolu';

@@ -497,7 +497,7 @@ that folder while it is the pane on screen.
 
 ## Where new notes and folders go
 
-One library setting, **Settings → Editor → New notes and folders go to**
+One library setting, **Settings → Folders and paths → New notes and folders go to**
 (`newItemLocation`, see [settings](settings.md)), decides where a new note
 or folder is made when nothing else names the place:
 

@@ -212,6 +212,10 @@ final class PortugueseStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Editor';
   @override
+  String get settingsEditorLook => 'Aspeto do editor';
+  @override
+  String get settingsEditorTidy => 'Arrumação do Markdown';
+  @override
   String get settingsSectionReminders => 'Lembretes';
   @override
   String get keyboardShortcutsTitle => 'Atalhos de teclado';

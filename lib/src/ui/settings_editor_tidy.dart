@@ -7,8 +7,8 @@ import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/strings.dart';
 
-/// The Editor area's tidy rows: whether a note is tidied when it closes,
-/// and the rules a tidy applies (#72).
+/// The Editor area's Markdown tidying section: whether a note is tidied when
+/// it closes, and the rules a tidy applies (#72).
 final class SettingsEditorTidy extends StatelessWidget {
   /// Creates the rows for the current [tidyOnClose] and [lintRulesOff].
   const new({
@@ -37,6 +37,10 @@ final class SettingsEditorTidy extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        SettingsSection(
+          AppStrings.settingsEditorTidy,
+          scope: SettingsScope.library,
+        ),
         HighlightRow(
           key: SettingsKeys.tidyOnClose,
           child: SettingsSwitchRow(

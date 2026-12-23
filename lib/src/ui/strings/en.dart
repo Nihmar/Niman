@@ -206,6 +206,10 @@ final class EnglishStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Editor';
   @override
+  String get settingsEditorLook => 'Editor look';
+  @override
+  String get settingsEditorTidy => 'Markdown tidying';
+  @override
   String get settingsSectionReminders => 'Reminders';
   @override
   String get keyboardShortcutsTitle => 'Keyboard shortcuts';

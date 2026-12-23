@@ -208,6 +208,10 @@ final class CatalanStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Editor';
   @override
+  String get settingsEditorLook => 'Aspecte de l’editor';
+  @override
+  String get settingsEditorTidy => 'Endreça del Markdown';
+  @override
   String get settingsSectionReminders => 'Recordatoris';
   @override
   String get keyboardShortcutsTitle => 'Dreceres de teclat';
