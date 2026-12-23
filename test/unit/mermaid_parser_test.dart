@@ -1,7 +1,9 @@
 // The Mermaid flowchart parser (#530): the shapes, the edge spellings and,
 // above all, the errors that name a line.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/diagrams/diagram_style.dart';
 import 'package:niman/src/diagrams/flow_model.dart';
+import 'package:niman/src/diagrams/flowchart_layout.dart';
 import 'package:niman/src/diagrams/mermaid_error.dart';
 import 'package:niman/src/diagrams/mermaid_parser.dart';
 
@@ -348,6 +350,26 @@ void main() {
         ),
       ),
     );
+  });
+
+  test('a subgraph of the same name inside another is another one', () {
+    // Following its parents never ended, and froze the app.
+    final chart = _chart(
+      'flowchart TD\nsubgraph S\nA\nsubgraph S\nB\nend\nsubgraph T\n'
+      'subgraph S\nC\nend\nend\nend\nsubgraph S\nT\nA --> D\nend\n'
+      'style S fill:#f00\nD --> S',
+    );
+    expect(chart.subgraphs.map((s) => s.title), ['S', 'S', 'T', 'S', 'S']);
+    expect(chart.subgraphs.map((s) => s.id).toSet(), hasLength(5));
+    expect(chart.subgraphs.map((s) => s.nodeIds), [
+      ['B'],
+      ['C'],
+      ['C'],
+      ['A', 'B', 'C'],
+      ['D'],
+    ]);
+    expect(chart.subgraphs.every((s) => s.style != null), isFalse);
+    expect(layoutFlowchart(chart, const DiagramStyle()).nodes, hasLength(4));
   });
 
   test('a quoted subgraph title is text, whatever is in it', () {

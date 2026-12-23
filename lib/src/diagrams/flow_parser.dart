@@ -34,6 +34,10 @@ final class _FlowParser {
   final List<FlowEdge> _edges = [];
   final List<FlowSubgraph> _subgraphs = [];
   final List<_SubgraphBuild> _stack = [];
+
+  /// The ids given to subgraphs so far, and the name each is written with.
+  final Set<String> _subgraphIds = {};
+  final Map<String, String> _nameOf = {};
   int? _subgraphStartLine;
 
   /// The subgraph each node belongs to: the first to close that mentions
@@ -132,7 +136,7 @@ final class _FlowParser {
             ),
             direction: subgraph.direction,
             parent: subgraph.parent,
-            style: _looks.subgraph(subgraph.id),
+            style: _looks.subgraph(_nameOf[subgraph.id]!),
           ),
       ]),
       looks: _looks,
@@ -184,14 +188,22 @@ final class _FlowParser {
 
   void _openSubgraph(String line, int number) {
     final header = readFlowSubgraph(line, number);
-    final id = header.id.isEmpty
+    final name = header.id.isEmpty
         ? 'subgraph-${_subgraphs.length + 1}'
         : header.id;
+    // A second subgraph of one name is another one: as the same, it could
+    // be inside itself, and following parents would never end. No edge can
+    // name what is added, so the name stays the first one's.
+    var id = name;
+    for (var n = 2; !_subgraphIds.add(id); n++) {
+      id = '$name#$n';
+    }
     _subgraphStartLine ??= number;
     _stack.add(
       _SubgraphBuild(
         id: id,
-        title: header.title.isEmpty ? id : header.title,
+        name: name,
+        title: header.title.isEmpty ? name : header.title,
         parent: _stack.isEmpty ? null : _stack.last.id,
       ),
     );
@@ -221,6 +233,7 @@ final class _FlowParser {
       _owner.putIfAbsent(id, () => build.id);
     }
     _parentOf[build.id] = build.parent;
+    _nameOf[build.id] = build.name;
     _subgraphs.add(
       FlowSubgraph(
         id: build.id,
@@ -345,9 +358,11 @@ final class _FlowParser {
 
 /// The mutable state of one open `subgraph`.
 final class _SubgraphBuild {
-  new({required this.id, required this.title, this.parent});
+  new({required this.id, required this.name, required this.title, this.parent});
 
+  /// What tells it from every other, and [name] as it is written.
   final String id;
+  final String name;
   final String title;
   final String? parent;
   final List<String> nodeIds = [];
