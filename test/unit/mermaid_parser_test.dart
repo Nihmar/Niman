@@ -350,6 +350,18 @@ void main() {
     );
   });
 
+  test('a quoted subgraph title is text, whatever is in it', () {
+    final chart = _chart(
+      'flowchart TD\nsubgraph "Two words"\nA\nend\n'
+      'subgraph S["a [b] c"]\nB\nend\nsubgraph "[x]"\nC\nend',
+    );
+    expect(chart.subgraphs.map((s) => s.title), [
+      'Two words',
+      'a [b] c',
+      '[x]',
+    ]);
+  });
+
   test('a subgraph inside another names it as its parent', () {
     final chart = _chart(
       'flowchart TD\nsubgraph outer\nsubgraph inner\nA-->B\nend\nC\nend',

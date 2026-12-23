@@ -103,7 +103,7 @@ final class _SequenceReader {
 
   void line(BodyLine line) {
     final text = line.text;
-    final issue = _refused[firstWord(text).toLowerCase()];
+    final issue = _refused[mermaidFirstWord(text).toLowerCase()];
     if (issue != null) throw DraftUnsupported(line.number, issue, text);
     final declaration = _participant.firstMatch(text);
     if (declaration != null) return _declare(line, declaration);

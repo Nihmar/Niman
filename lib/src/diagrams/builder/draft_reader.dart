@@ -11,6 +11,7 @@ import 'package:niman/src/diagrams/builder/flowchart_reader.dart';
 import 'package:niman/src/diagrams/builder/pie_reader.dart';
 import 'package:niman/src/diagrams/builder/sequence_reader.dart';
 import 'package:niman/src/diagrams/mermaid_error.dart';
+import 'package:niman/src/diagrams/mermaid_lines.dart';
 import 'package:niman/src/diagrams/mermaid_parser.dart';
 
 /// Reads [body], the content of a `mermaid` fence with its header line
@@ -35,7 +36,7 @@ DraftRead readDraft(String body) {
     if (lines.isEmpty) {
       return const DraftUnsupported(1, DraftIssue.wrongKind);
     }
-    draft = switch (firstWord(lines.first.text).toLowerCase()) {
+    draft = switch (mermaidFirstWord(lines.first.text).toLowerCase()) {
       'flowchart' || 'graph' => readFlowchart(lines),
       'sequencediagram' => readSequence(lines),
       'pie' => readPie(lines),

@@ -179,7 +179,7 @@ final class _FlowchartReader {
 
   /// The words that open a statement that is not a step or an edge.
   void _refuseKeywords(int number, String text) {
-    final word = firstWord(text);
+    final word = mermaidFirstWord(text);
     if (word.toLowerCase() == 'subgraph' || text == 'end') {
       throw DraftUnsupported(number, DraftIssue.subgraph, text);
     }

@@ -63,7 +63,3 @@ List<BodyLine> withoutKeptLines(List<BodyLine> lines) {
   }
   return lines;
 }
-
-/// The first word of [text]: what the drawing parser reads as a keyword.
-String firstWord(String text) =>
-    RegExp('^[A-Za-z_][A-Za-z0-9_-]*').firstMatch(text)?.group(0) ?? '';

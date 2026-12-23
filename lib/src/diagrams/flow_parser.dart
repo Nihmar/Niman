@@ -15,22 +15,12 @@ import 'package:niman/src/diagrams/flow_cursor.dart';
 import 'package:niman/src/diagrams/flow_edge_scanner.dart';
 import 'package:niman/src/diagrams/flow_looks.dart';
 import 'package:niman/src/diagrams/flow_model.dart';
+import 'package:niman/src/diagrams/flow_statements.dart';
 import 'package:niman/src/diagrams/mermaid_error.dart';
 import 'package:niman/src/diagrams/mermaid_lines.dart';
 
 /// Parses a flowchart body (the fence's content, header included).
 Flowchart parseFlowchart(String source) => _FlowParser(source).parse();
-
-/// The keywords that open a directive: the looks are drawn, the rest a
-/// note draws nothing for and skips. Mermaid's own spelling, case and all:
-/// `Class` or `link` is a node.
-const Set<String> _directives = {
-  'classDef',
-  'class',
-  'style',
-  'linkStyle',
-  'click',
-};
 
 /// Parses one flowchart source.
 final class _FlowParser {
@@ -71,15 +61,15 @@ final class _FlowParser {
     FlowDirection? direction;
     var sawHeader = false;
     for (; index < lines.length; index++) {
-      for (final line in _statements(stripMermaidComment(lines[index]))) {
+      for (final line in flowStatements(stripMermaidComment(lines[index]))) {
         if (!sawHeader) {
-          final word = _firstWord(line);
+          final word = mermaidFirstWord(line);
           if (word == 'flowchart' || word == 'graph') {
             final rest = line.substring(word.length).trim();
             // No direction is top-down, as Mermaid draws it.
             final parsed = rest.isEmpty
                 ? FlowDirection.topDown
-                : FlowDirection.parse(_firstWord(rest));
+                : FlowDirection.parse(mermaidFirstWord(rest));
             if (parsed == null) {
               throw MermaidParseException(
                 index + 1,
@@ -153,7 +143,7 @@ final class _FlowParser {
   // -- statements --------------------------------------------------------
 
   void _statement(String line, int number) {
-    final word = _firstWord(line).toLowerCase();
+    final word = mermaidFirstWord(line).toLowerCase();
     if (word == 'subgraph') {
       _openSubgraph(line, number);
       return;
@@ -164,7 +154,7 @@ final class _FlowParser {
     }
     if (word == 'direction') {
       final dir = FlowDirection.parse(
-        _firstWord(line.substring('direction'.length).trim()),
+        mermaidFirstWord(line.substring('direction'.length).trim()),
       );
       if (dir == null) {
         throw MermaidParseException(number, 'unknown direction');
@@ -176,16 +166,14 @@ final class _FlowParser {
       }
       return;
     }
-    if (_isDirective(line)) {
-      final keyword = _firstWord(line);
-      final rest = line.substring(keyword.length);
-      switch (keyword) {
+    if (flowDirective(line) case final directive?) {
+      switch (directive.keyword) {
         case 'style':
-          _looks.style(rest, number);
+          _looks.style(directive.rest, number);
         case 'classDef':
-          _looks.classDef(rest, number);
+          _looks.classDef(directive.rest, number);
         case 'class':
-          _looks.assign(rest, number);
+          _looks.assign(directive.rest, number);
         case _:
           _skipped.add(line);
       }
@@ -195,28 +183,15 @@ final class _FlowParser {
   }
 
   void _openSubgraph(String line, int number) {
-    final rest = line.substring('subgraph'.length).trim();
-    String id;
-    String? title;
-    if (rest.contains('[')) {
-      final bracket = rest.indexOf('[');
-      id = rest.substring(0, bracket).trim();
-      final close = rest.indexOf(']', bracket);
-      if (close < 0) {
-        throw MermaidParseException(number, 'expected "]" to close the title');
-      }
-      title = decodeMermaidEntities(
-        unquoteMermaid(rest.substring(bracket + 1, close).trim()),
-      );
-    } else {
-      id = rest;
-    }
-    if (id.isEmpty) id = 'subgraph-${_subgraphs.length + 1}';
+    final header = readFlowSubgraph(line, number);
+    final id = header.id.isEmpty
+        ? 'subgraph-${_subgraphs.length + 1}'
+        : header.id;
     _subgraphStartLine ??= number;
     _stack.add(
       _SubgraphBuild(
         id: id,
-        title: (title == null || title.isEmpty) ? id : title,
+        title: header.title.isEmpty ? id : header.title,
         parent: _stack.isEmpty ? null : _stack.last.id,
       ),
     );
@@ -363,56 +338,6 @@ final class _FlowParser {
   }
 
   // -- small helpers -----------------------------------------------------
-
-  /// Whether [line] is a directive: its keyword, then a space and an
-  /// argument — not an edge or a shape, which make the word a node's id
-  /// (`click --> B`).
-  static bool _isDirective(String line) {
-    final word = _firstWord(line);
-    if (!_directives.contains(word)) return false;
-    final rest = line.substring(word.length);
-    if (rest.isEmpty || (rest[0] != ' ' && rest[0] != '\t')) return false;
-    final argument = rest.trimLeft();
-    return argument.isNotEmpty && !'-=.&[({>:'.contains(argument[0]);
-  }
-
-  static String _firstWord(String s) {
-    final match = RegExp('^[A-Za-z_][A-Za-z0-9_-]*').firstMatch(s);
-    return match?.group(0) ?? '';
-  }
-
-  /// The statements on [line], trimmed and not empty: Mermaid ends one at
-  /// a `;` as well as at the end of the line (`graph TD;`, `A-->B;C`). A
-  /// `;` inside quotes, a node's brackets or an edge's `|label|` is text.
-  static Iterable<String> _statements(String line) sync* {
-    var start = 0;
-    var depth = 0;
-    var quoted = false;
-    var piped = false;
-    for (var i = 0; i < line.length; i++) {
-      final ch = line[i];
-      if (quoted) {
-        if (ch == '"') quoted = false;
-        continue;
-      }
-      switch (ch) {
-        case '"':
-          quoted = true;
-        case '[' || '(' || '{':
-          depth++;
-        case ']' || ')' || '}':
-          if (depth > 0) depth--;
-        case '|' when depth == 0:
-          piped = !piped;
-        case ';' when depth == 0 && !piped:
-          final statement = line.substring(start, i).trim();
-          if (statement.isNotEmpty) yield statement;
-          start = i + 1;
-      }
-    }
-    final last = line.substring(start).trim();
-    if (last.isNotEmpty) yield last;
-  }
 
   static String? _unquoteOrNull(String? text) =>
       text == null ? null : decodeMermaidEntities(unquoteMermaid(text));

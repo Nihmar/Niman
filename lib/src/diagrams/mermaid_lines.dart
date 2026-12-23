@@ -46,6 +46,10 @@ String stripMermaidComment(String line) {
   return line;
 }
 
+/// The first word of [text]: what the parsers read as a keyword.
+String mermaidFirstWord(String text) =>
+    RegExp('^[A-Za-z_][A-Za-z0-9_-]*').firstMatch(text)?.group(0) ?? '';
+
 /// [text] without the double quotes around it. Only `"` quotes in
 /// Mermaid: an apostrophe is a letter (`Don't`, `l'utente`).
 String unquoteMermaid(String text) {
