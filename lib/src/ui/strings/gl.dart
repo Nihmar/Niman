@@ -3130,7 +3130,7 @@ final class GalicianStrings extends Strings {
 
   // Settings: export (#1285).
   @override
-  String get settingsSectionExport => 'Exportación';
+  String get settingsSectionExport => 'Exportar';
   @override
   String get pdfPaperTitle => 'Papel do PDF';
   @override
