@@ -971,6 +971,11 @@ final class MacedonianStrings extends Strings {
       'Зачувано во книгата. Книгата каква што беше е во ѓубрето.';
 
   @override
+  String get epubContentsDamaged =>
+      'Содржината на оваа книга е во датотека со грешки и не може да се '
+      'уредува.';
+
+  @override
   String get shelfDescriptionMore => 'Прикажи повеќе';
 
   @override

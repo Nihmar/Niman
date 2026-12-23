@@ -840,6 +840,9 @@ final class ChineseStrings extends Strings {
   String get epubDetailsSavedTrash => '已保存到书中。原来的书在回收站中。';
 
   @override
+  String get epubContentsDamaged => '这本书的目录所在的文件有错误，无法编辑。';
+
+  @override
   String get shelfDescriptionMore => '展开';
 
   @override

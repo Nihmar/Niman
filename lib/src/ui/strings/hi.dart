@@ -936,6 +936,11 @@ final class HindiStrings extends Strings {
       'किताब में सहेजा गया। किताब जैसी थी वैसी कचरे में है।';
 
   @override
+  String get epubContentsDamaged =>
+      'इस किताब की विषय-सूची त्रुटियों वाली फ़ाइल में है और संपादित नहीं की '
+      'जा सकती।';
+
+  @override
   String get shelfDescriptionMore => 'और दिखाएँ';
 
   @override

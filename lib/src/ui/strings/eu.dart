@@ -961,6 +961,11 @@ final class BasqueStrings extends Strings {
       'Liburuan gordeta. Liburua zegoen bezala zakarrontzian dago.';
 
   @override
+  String get epubContentsDamaged =>
+      'Liburu honen aurkibidea erroreak dituen fitxategi batean dago, eta '
+      'ezin da editatu.';
+
+  @override
   String get shelfDescriptionMore => 'Erakutsi gehiago';
 
   @override

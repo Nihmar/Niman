@@ -1006,6 +1006,10 @@ final class SerbianStrings extends Strings {
       'Сачувано у књизи. Књига каква је била налази се у смећу.';
 
   @override
+  String get epubContentsDamaged =>
+      'Садржај ове књиге је у датотеци са грешкама и не може да се уређује.';
+
+  @override
   String get shelfDescriptionMore => 'Прикажи више';
 
   @override

@@ -950,6 +950,10 @@ final class EstonianStrings extends Strings {
       'prügikastis.';
 
   @override
+  String get epubContentsDamaged =>
+      'Selle raamatu sisukord on vigases failis ja seda ei saa muuta.';
+
+  @override
   String get shelfDescriptionMore => 'Näita rohkem';
 
   @override

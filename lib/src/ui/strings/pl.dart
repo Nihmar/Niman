@@ -1013,6 +1013,11 @@ final class PolishStrings extends Strings {
       'Zapisano w książce. Książka w dawnej postaci jest w koszu.';
 
   @override
+  String get epubContentsDamaged =>
+      'Spis treści tej książki jest w pliku z błędami i nie można go '
+      'edytować.';
+
+  @override
   String get shelfDescriptionMore => 'Pokaż więcej';
 
   @override

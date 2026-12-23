@@ -1008,6 +1008,11 @@ final class UkrainianStrings extends Strings {
       'Збережено в книзі. Книга в колишньому вигляді в кошику.';
 
   @override
+  String get epubContentsDamaged =>
+      'Зміст цієї книги міститься у файлі з помилками, тож змінити його не '
+      'можна.';
+
+  @override
   String get shelfDescriptionMore => 'Показати більше';
 
   @override

@@ -965,6 +965,11 @@ final class SwedishStrings extends Strings {
       'Sparad i boken. Boken som den var ligger i papperskorgen.';
 
   @override
+  String get epubContentsDamaged =>
+      'Bokens innehållsförteckning ligger i en fil med fel och kan inte '
+      'redigeras.';
+
+  @override
   String get shelfDescriptionMore => 'Visa mer';
 
   @override

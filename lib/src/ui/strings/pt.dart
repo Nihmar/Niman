@@ -967,6 +967,11 @@ final class PortugueseStrings extends Strings {
       'Guardado no livro. O livro tal como era está na lixeira.';
 
   @override
+  String get epubContentsDamaged =>
+      'O índice deste livro está num ficheiro com erros e não pode ser '
+      'editado.';
+
+  @override
   String get shelfDescriptionMore => 'Mostrar mais';
 
   @override

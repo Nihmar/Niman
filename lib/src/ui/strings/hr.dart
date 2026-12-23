@@ -1018,6 +1018,11 @@ final class CroatianStrings extends Strings {
       'Spremljeno u knjigu. Knjiga onakva kakva je bila nalazi se u smeću.';
 
   @override
+  String get epubContentsDamaged =>
+      'Sadržaj ove knjige nalazi se u datoteci s pogreškama i ne može se '
+      'uređivati.';
+
+  @override
   String get shelfDescriptionMore => 'Prikaži više';
 
   @override

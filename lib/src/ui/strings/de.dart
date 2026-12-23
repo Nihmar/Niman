@@ -982,6 +982,11 @@ final class GermanStrings extends Strings {
       'Im Buch gespeichert. Das Buch, wie es war, liegt im Papierkorb.';
 
   @override
+  String get epubContentsDamaged =>
+      'Das Inhaltsverzeichnis dieses Buches steht in einer fehlerhaften '
+      'Datei und kann nicht bearbeitet werden.';
+
+  @override
   String get shelfDescriptionMore => 'Mehr anzeigen';
 
   @override

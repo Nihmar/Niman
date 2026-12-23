@@ -971,6 +971,10 @@ final class CatalanStrings extends Strings {
       'Desat al llibre. El llibre tal com era és a la paperera.';
 
   @override
+  String get epubContentsDamaged =>
+      'L’índex d’aquest llibre és en un fitxer amb errors i no es pot editar.';
+
+  @override
   String get shelfDescriptionMore => 'Mostra’n més';
 
   @override

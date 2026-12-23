@@ -981,6 +981,10 @@ final class SlovakStrings extends Strings {
       'Uložené do knihy. Kniha v pôvodnej podobe je v koši.';
 
   @override
+  String get epubContentsDamaged =>
+      'Obsah tejto knihy je v súbore s chybami a nedá sa upraviť.';
+
+  @override
   String get shelfDescriptionMore => 'Zobraziť viac';
 
   @override

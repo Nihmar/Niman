@@ -975,6 +975,10 @@ final class CzechStrings extends Strings {
       'Uloženo do knihy. Kniha, jaká byla, je v koši.';
 
   @override
+  String get epubContentsDamaged =>
+      'Obsah této knihy je v souboru s chybami a nelze ho upravit.';
+
+  @override
   String get shelfDescriptionMore => 'Zobrazit více';
 
   @override

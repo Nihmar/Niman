@@ -974,6 +974,11 @@ final class BulgarianStrings extends Strings {
       'Запазено в книгата. Книгата във вида, в който беше, е в кошчето.';
 
   @override
+  String get epubContentsDamaged =>
+      'Съдържанието на тази книга е във файл с грешки и не може да се '
+      'редактира.';
+
+  @override
   String get shelfDescriptionMore => 'Показване на още';
 
   @override

@@ -89,6 +89,7 @@ final class EpubChapterSource {
     this.xhtml,
     this.encoding,
     this.markdown,
+    this.anchors,
     this.document,
     this.markup,
     this.notes,
@@ -107,7 +108,7 @@ final class EpubChapterSource {
     final xhtml = decodeEpubText(bytes);
     final encoding = ChapterEncoding.of(bytes);
     final converter = chapterConverter(pictureInBook);
-    final markdown = converter.convert(xhtml, xhtml: true).markdown;
+    final (:markdown, :anchors) = converter.convert(xhtml, xhtml: true);
     final document = MdDoc(markdown);
     ChapterLock? lock;
     XDoc? markup;
@@ -164,6 +165,7 @@ final class EpubChapterSource {
       xhtml,
       encoding,
       markdown,
+      anchors,
       document,
       markup,
       notes,
@@ -188,6 +190,9 @@ final class EpubChapterSource {
   /// The chapter as Markdown, the lines of the reader's, its links and
   /// pictures pointing at what the chapter wrote.
   final String markdown;
+
+  /// The line of [markdown] each `id` of the chapter is on.
+  final Map<String, int> anchors;
 
   /// The Markdown read into blocks.
   final MdDoc document;

@@ -976,6 +976,11 @@ final class ItalianStrings extends Strings {
       'Salvato nel libro. Il libro com’era è nel cestino.';
 
   @override
+  String get epubContentsDamaged =>
+      'L’indice di questo libro è in un file con degli errori e non si può '
+      'modificare.';
+
+  @override
   String get shelfDescriptionMore => 'Mostra tutto';
 
   @override

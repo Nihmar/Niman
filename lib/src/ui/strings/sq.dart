@@ -957,6 +957,11 @@ final class AlbanianStrings extends Strings {
       'U ruajt në libër. Libri siç ishte është në kosh.';
 
   @override
+  String get epubContentsDamaged =>
+      'Përmbajtja e këtij libri është në një skedar me gabime dhe nuk mund '
+      'të redaktohet.';
+
+  @override
   String get shelfDescriptionMore => 'Shfaq më shumë';
 
   @override

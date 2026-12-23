@@ -976,6 +976,10 @@ final class SlovenianStrings extends Strings {
       'Shranjeno v knjigo. Knjiga, kakršna je bila, je v košu.';
 
   @override
+  String get epubContentsDamaged =>
+      'Kazalo te knjige je v datoteki z napakami in ga ni mogoče urejati.';
+
+  @override
   String get shelfDescriptionMore => 'Pokaži več';
 
   @override

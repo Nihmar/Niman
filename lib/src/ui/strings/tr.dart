@@ -917,6 +917,11 @@ final class TurkishStrings extends Strings {
       'Kitaba kaydedildi. Kitabın eski hâli çöp kutusunda.';
 
   @override
+  String get epubContentsDamaged =>
+      'Bu kitabın içindekiler listesi hatalı bir dosyada, bu yüzden '
+      'düzenlenemez.';
+
+  @override
   String get shelfDescriptionMore => 'Daha fazla göster';
 
   @override

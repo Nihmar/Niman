@@ -959,6 +959,11 @@ final class FinnishStrings extends Strings {
       'Tallennettu kirjaan. Kirja entisessä muodossaan on roskakorissa.';
 
   @override
+  String get epubContentsDamaged =>
+      'Tämän kirjan sisällysluettelo on virheellisessä tiedostossa, eikä '
+      'sitä voi muokata.';
+
+  @override
   String get shelfDescriptionMore => 'Näytä enemmän';
 
   @override

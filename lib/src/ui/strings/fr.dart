@@ -995,6 +995,11 @@ final class FrenchStrings extends Strings {
       'corbeille.';
 
   @override
+  String get epubContentsDamaged =>
+      'La table des matières de ce livre est dans un fichier qui contient '
+      'des erreurs et ne peut pas être modifiée.';
+
+  @override
   String get shelfDescriptionMore => 'Afficher plus';
 
   @override

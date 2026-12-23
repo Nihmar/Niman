@@ -953,6 +953,11 @@ final class NorwegianStrings extends Strings {
       'Lagret i boken. Boken slik den var ligger i papirkurven.';
 
   @override
+  String get epubContentsDamaged =>
+      'Innholdsfortegnelsen i denne boken ligger i en fil med feil og kan '
+      'ikke redigeres.';
+
+  @override
   String get shelfDescriptionMore => 'Vis mer';
 
   @override

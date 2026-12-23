@@ -997,6 +997,11 @@ final class RomanianStrings extends Strings {
       'Salvat în carte. Cartea așa cum era este în coș.';
 
   @override
+  String get epubContentsDamaged =>
+      'Cuprinsul acestei cărți este într-un fișier cu erori și nu poate fi '
+      'editat.';
+
+  @override
   String get shelfDescriptionMore => 'Arată mai mult';
 
   @override

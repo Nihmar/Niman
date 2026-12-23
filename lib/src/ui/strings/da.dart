@@ -954,6 +954,11 @@ final class DanishStrings extends Strings {
       'Gemt i bogen. Bogen, som den var, ligger i papirkurven.';
 
   @override
+  String get epubContentsDamaged =>
+      'Bogens indholdsfortegnelse ligger i en fil med fejl og kan ikke '
+      'redigeres.';
+
+  @override
   String get shelfDescriptionMore => 'Vis mere';
 
   @override

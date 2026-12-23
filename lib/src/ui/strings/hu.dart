@@ -940,6 +940,11 @@ final class HungarianStrings extends Strings {
       'Mentve a könyvbe. A könyv korábbi állapota a kukában van.';
 
   @override
+  String get epubContentsDamaged =>
+      'Ennek a könyvnek a tartalomjegyzéke egy hibás fájlban van, ezért nem '
+      'szerkeszthető.';
+
+  @override
   String get shelfDescriptionMore => 'Több megjelenítése';
 
   @override

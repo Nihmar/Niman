@@ -393,6 +393,7 @@ abstract base class Strings {
   String get epubDetailsAddSubject;
   String get epubDetailsDescriptionNote;
   String get epubDetailsSavedTrash;
+  String get epubContentsDamaged;
   String get shelfDescriptionMore;
   String get shelfDescriptionLess;
   String get epubReviewUnplacedNote;

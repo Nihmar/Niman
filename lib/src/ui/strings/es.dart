@@ -970,6 +970,11 @@ final class SpanishStrings extends Strings {
       'Guardado en el libro. El libro tal como era está en la papelera.';
 
   @override
+  String get epubContentsDamaged =>
+      'El índice de este libro está en un archivo con errores y no se puede '
+      'editar.';
+
+  @override
   String get shelfDescriptionMore => 'Mostrar más';
 
   @override

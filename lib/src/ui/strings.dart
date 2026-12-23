@@ -502,6 +502,7 @@ final class AppStrings {
   static String get epubDetailsAddSubject => _s.epubDetailsAddSubject;
   static String get epubDetailsDescriptionNote => _s.epubDetailsDescriptionNote;
   static String get epubDetailsSavedTrash => _s.epubDetailsSavedTrash;
+  static String get epubContentsDamaged => _s.epubContentsDamaged;
   static String get shelfDescriptionMore => _s.shelfDescriptionMore;
   static String get shelfDescriptionLess => _s.shelfDescriptionLess;
   static String get epubReviewUnplacedNote => _s.epubReviewUnplacedNote;

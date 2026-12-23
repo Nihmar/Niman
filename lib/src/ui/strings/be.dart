@@ -1004,6 +1004,11 @@ final class BelarusianStrings extends Strings {
       'Захавана ў кнізе. Кніга ў ранейшым выглядзе ў кошыку.';
 
   @override
+  String get epubContentsDamaged =>
+      'Змест гэтай кнігі знаходзіцца ў файле з памылкамі, таму змяніць яго '
+      'нельга.';
+
+  @override
   String get shelfDescriptionMore => 'Паказаць больш';
 
   @override

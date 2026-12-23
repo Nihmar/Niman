@@ -968,6 +968,11 @@ final class IcelandicStrings extends Strings {
       'Vistað í bókinni. Bókin eins og hún var er í ruslinu.';
 
   @override
+  String get epubContentsDamaged =>
+      'Efnisyfirlit bókarinnar er í skrá með villum og ekki er hægt að '
+      'breyta því.';
+
+  @override
   String get shelfDescriptionMore => 'Sýna meira';
 
   @override

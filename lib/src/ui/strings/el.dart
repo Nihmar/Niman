@@ -988,6 +988,11 @@ final class GreekStrings extends Strings {
       'Αποθηκεύτηκε στο βιβλίο. Το βιβλίο όπως ήταν βρίσκεται στον κάδο.';
 
   @override
+  String get epubContentsDamaged =>
+      'Τα περιεχόμενα αυτού του βιβλίου βρίσκονται σε αρχείο με σφάλματα και '
+      'δεν μπορούν να αλλάξουν.';
+
+  @override
   String get shelfDescriptionMore => 'Εμφάνιση περισσότερων';
 
   @override

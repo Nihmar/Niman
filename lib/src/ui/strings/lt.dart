@@ -986,6 +986,11 @@ final class LithuanianStrings extends Strings {
       'Išsaugota knygoje. Knyga tokia, kokia buvo, yra šiukšlinėje.';
 
   @override
+  String get epubContentsDamaged =>
+      'Šios knygos turinys yra faile su klaidomis, todėl jo redaguoti '
+      'negalima.';
+
+  @override
   String get shelfDescriptionMore => 'Rodyti daugiau';
 
   @override

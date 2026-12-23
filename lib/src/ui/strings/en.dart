@@ -949,6 +949,11 @@ final class EnglishStrings extends Strings {
       'Saved to the book. The book as it was is in the trash.';
 
   @override
+  String get epubContentsDamaged =>
+      'The contents list of this book is in a file with errors in it, and '
+      'cannot be edited.';
+
+  @override
   String get shelfDescriptionMore => 'Show more';
 
   @override

@@ -982,6 +982,11 @@ final class DutchStrings extends Strings {
       'Opgeslagen in het boek. Het boek zoals het was staat in de prullenbak.';
 
   @override
+  String get epubContentsDamaged =>
+      'De inhoudsopgave van dit boek staat in een bestand met fouten en kan '
+      'niet worden bewerkt.';
+
+  @override
   String get shelfDescriptionMore => 'Meer tonen';
 
   @override

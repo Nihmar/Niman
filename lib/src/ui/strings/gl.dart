@@ -965,6 +965,10 @@ final class GalicianStrings extends Strings {
       'Gardado no libro. O libro tal como era está no lixo.';
 
   @override
+  String get epubContentsDamaged =>
+      'O índice deste libro está nun ficheiro con erros e non se pode editar.';
+
+  @override
   String get shelfDescriptionMore => 'Amosar máis';
 
   @override

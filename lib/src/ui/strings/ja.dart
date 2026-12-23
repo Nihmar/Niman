@@ -849,6 +849,9 @@ final class JapaneseStrings extends Strings {
   String get epubDetailsSavedTrash => '本に保存しました。元の本はゴミ箱にあります。';
 
   @override
+  String get epubContentsDamaged => 'この本の目次は誤りのあるファイルに入っているため、編集できません。';
+
+  @override
   String get shelfDescriptionMore => 'もっと見る';
 
   @override

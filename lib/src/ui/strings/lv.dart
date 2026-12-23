@@ -943,6 +943,10 @@ final class LatvianStrings extends Strings {
       'Saglabāts grāmatā. Grāmata tādā veidā, kāda tā bija, ir atkritnē.';
 
   @override
+  String get epubContentsDamaged =>
+      'Šīs grāmatas saturs ir failā ar kļūdām, un to nevar rediģēt.';
+
+  @override
   String get shelfDescriptionMore => 'Rādīt vairāk';
 
   @override

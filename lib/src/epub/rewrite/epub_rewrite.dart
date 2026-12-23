@@ -7,6 +7,7 @@ import 'dart:isolate';
 
 import 'package:niman/src/core/disk_stamp.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/epub/contents/contents_damaged.dart';
 import 'package:niman/src/epub/draft/epub_drafts.dart';
 import 'package:niman/src/epub/edit/epub_edit_check.dart';
 import 'package:niman/src/epub/edit/epub_edit_refusal.dart';
@@ -34,7 +35,7 @@ typedef EpubPlanner = EpubRewritePlan Function(String path);
 /// is written beside the old one, checked against it and put in its place
 /// through [ops], which trashes the old one, tells the sync and has the book
 /// indexed again. Nothing is written when nothing changes. The book's name
-/// stays and, as no plan touches a chapter's text, so do the place the reader
+/// stays and, as no plan changes a chapter's text, so do the place the reader
 /// is at, the highlights and the links.
 ///
 /// A book being edited, or with a draft in [drafts], is left alone: the
@@ -120,6 +121,7 @@ EpubNotRewritten epubNotRewritten(Object error) {
     ),
     EpubRefused() ||
     ZipEntryNotReplaceable() => refused(EpubEditRefusal.unsupportedZip),
+    ContentsDamaged() => failed(EpubRewriteProblem.contentsDamaged),
     EpubSaveUnverified() => failed(EpubRewriteProblem.unverified),
     EpubChangedOnDisk() ||
     FileChangedOnDisk() => failed(EpubRewriteProblem.changedOnDisk),
