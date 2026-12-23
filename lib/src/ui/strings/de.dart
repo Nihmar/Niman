@@ -764,8 +764,8 @@ final class GermanStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Durchsucht werden Überschriften, Absätze, Listenpunkte und Zitate, '
-      'nicht aber Tabellen, Code und Fußnoten.';
+      'Durchsucht werden Überschriften, Absätze, Listenpunkte, Zitate und '
+      'Fußnoten, nicht aber Tabellen und Code.';
 
   @override
   String epubReplaceButton(int count) => '$count ausgewählte ersetzen';

@@ -657,7 +657,7 @@ final class ChineseStrings extends Strings {
   String get epubReplaceChooseAll => '选择全部匹配';
 
   @override
-  String get epubReplaceScope => '搜索标题、段落、列表项和引用；不搜索表格、代码和脚注。';
+  String get epubReplaceScope => '搜索标题、段落、列表项、引用和脚注；不搜索表格和代码。';
 
   @override
   String epubReplaceButton(int count) => '替换所选的 $count 处';

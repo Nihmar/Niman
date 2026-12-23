@@ -753,8 +753,8 @@ final class UkrainianStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Пошук ведеться в заголовках, абзацах, пунктах списків і цитатах, '
-      'але не в таблицях, коді та виносках.';
+      'Пошук ведеться в заголовках, абзацах, пунктах списків, цитатах і '
+      'виносках, але не в таблицях і коді.';
 
   @override
   String epubReplaceButton(int count) => 'Замінити вибрані ($count)';

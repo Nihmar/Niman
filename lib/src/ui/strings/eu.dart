@@ -745,8 +745,8 @@ final class BasqueStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Izenburuetan, paragrafoetan, zerrendako elementuetan eta aipuetan '
-      'bilatzen da; ez tauletan, kodean eta oin-oharretan.';
+      'Izenburuetan, paragrafoetan, zerrendako elementuetan, aipuetan eta '
+      'oin-oharretan bilatzen da; ez tauletan eta kodean.';
 
   @override
   String epubReplaceButton(int count) => 'Ordezkatu hautatuak ($count)';

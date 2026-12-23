@@ -744,8 +744,8 @@ final class AlbanianStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Kërkohet në tituj, paragrafë, elemente listash dhe citime; jo në '
-      'tabela, kod dhe shënime në fund të faqes.';
+      'Kërkohet në tituj, paragrafë, elemente listash, citime dhe shënime në '
+      'fund të faqes; jo në tabela dhe kod.';
 
   @override
   String epubReplaceButton(int count) => 'Zëvendëso të zgjedhurat ($count)';

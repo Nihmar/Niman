@@ -752,8 +752,8 @@ final class GalicianStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Búscase en títulos, parágrafos, elementos de lista e citas; non en '
-      'táboas, código nin notas ao pé.';
+      'Búscase en títulos, parágrafos, elementos de lista, citas e notas ao '
+      'pé; non en táboas nin código.';
 
   @override
   String epubReplaceButton(int count) =>

@@ -758,8 +758,8 @@ final class PortugueseStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'A pesquisa abrange títulos, parágrafos, itens de lista e citações; '
-      'não abrange tabelas, código nem notas de rodapé.';
+      'A pesquisa abrange títulos, parágrafos, itens de lista, citações e '
+      'notas de rodapé; não abrange tabelas nem código.';
 
   @override
   String epubReplaceButton(int count) =>

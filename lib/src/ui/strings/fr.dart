@@ -772,9 +772,8 @@ final class FrenchStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'La recherche porte sur les titres, paragraphes, éléments de liste '
-      'et citations, pas sur les tableaux, le code ni les notes de bas de '
-      'page.';
+      'La recherche porte sur les titres, paragraphes, éléments de liste, '
+      'citations et notes de bas de page, pas sur les tableaux ni le code.';
 
   @override
   String epubReplaceButton(int count) => count == 1

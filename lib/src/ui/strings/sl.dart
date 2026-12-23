@@ -760,8 +760,8 @@ final class SlovenianStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Išče se v naslovih, odstavkih, elementih seznamov in citatih; v '
-      'tabelah, kodi in opombah pa ne.';
+      'Išče se v naslovih, odstavkih, elementih seznamov, citatih in '
+      'opombah; v tabelah in kodi pa ne.';
 
   @override
   String epubReplaceButton(int count) => 'Zamenjaj izbrane ($count)';

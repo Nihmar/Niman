@@ -751,8 +751,8 @@ final class SwedishStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Sökningen gäller rubriker, stycken, listpunkter och citat; inte '
-      'tabeller, kod och fotnoter.';
+      'Sökningen gäller rubriker, stycken, listpunkter, citat och fotnoter; '
+      'inte tabeller och kod.';
 
   @override
   String epubReplaceButton(int count) =>

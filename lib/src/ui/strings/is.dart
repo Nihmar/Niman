@@ -747,8 +747,8 @@ final class IcelandicStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Leitað er í fyrirsögnum, málsgreinum, listaliðum og tilvitnunum; '
-      'ekki í töflum, kóða og neðanmálsgreinum.';
+      'Leitað er í fyrirsögnum, málsgreinum, listaliðum, tilvitnunum og '
+      'neðanmálsgreinum; ekki í töflum og kóða.';
 
   @override
   String epubReplaceButton(int count) => 'Skipta út völdum ($count)';

@@ -739,8 +739,8 @@ final class LatvianStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Meklē virsrakstos, rindkopās, sarakstu vienumos un citātos; '
-      'tabulās, kodā un vērēs nemeklē.';
+      'Meklē virsrakstos, rindkopās, sarakstu vienumos, citātos un vērēs; '
+      'tabulās un kodā nemeklē.';
 
   @override
   String epubReplaceButton(int count) => 'Aizstāt izvēlētos ($count)';

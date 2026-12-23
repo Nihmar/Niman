@@ -748,8 +748,8 @@ final class SerbianStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Претражују се наслови, пасуси, ставке листе и цитати; табеле, кôд и '
-      'фусноте не.';
+      'Претражују се наслови, пасуси, ставке листе, цитати и фусноте; табеле '
+      'и кôд не.';
 
   @override
   String epubReplaceButton(int count) => 'Замени изабране ($count)';

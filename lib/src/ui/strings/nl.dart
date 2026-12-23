@@ -758,8 +758,8 @@ final class DutchStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Er wordt gezocht in koppen, alinea’s, lijstitems en citaten; niet '
-      'in tabellen, code en voetnoten.';
+      'Er wordt gezocht in koppen, alinea’s, lijstitems, citaten en '
+      'voetnoten; niet in tabellen en code.';
 
   @override
   String epubReplaceButton(int count) => 'De $count gekozen vervangen';

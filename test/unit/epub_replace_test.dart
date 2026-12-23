@@ -10,6 +10,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/disk_stamp.dart';
+import 'package:niman/src/epub/book_text.dart';
 import 'package:niman/src/epub/draft/epub_draft.dart';
 import 'package:niman/src/epub/draft/epub_drafts.dart';
 import 'package:niman/src/epub/edit/chapter_failure.dart';
@@ -138,13 +139,25 @@ void main() {
 
     test('none for an empty query, or in what is not searched', () {
       final read = readReplaceChapters(
-        book:
-            '| wolf |\n| --- |\n| wolf |\n\n```\nwolf\n```\n\n'
-            'A[^1].\n\n[^1]: wolf\n',
+        book: '| wolf |\n| --- |\n| wolf |\n\n```\nwolf\n```\n',
         chapters: const [(file: 'a', line: 0)],
       );
       expect(findToReplace(read, 'wolf').length, 0);
       expect(findToReplace(read, '').length, 0);
+    });
+
+    test('in the footnotes too, as the find has them', () {
+      const book =
+          'A wolf[^wolf].\n\n[^wolf]: One *wolf*.\n\n    Two wolf.\n\n'
+          '    - a wolf\n';
+      final read = readReplaceChapters(
+        book: book,
+        chapters: const [(file: 'a', line: 0)],
+      );
+      expect(read.single.text.text, buildBookText(book).text);
+      final hits = findToReplace(read, 'wolf');
+      expect(hits.leaves, [0, 1, 2, 3]);
+      expect(hits.starts, [2, 4, 4, 2]);
     });
   });
 
@@ -286,6 +299,36 @@ void main() {
         '',
         '[^1]\\: b\n\n[^1]: N',
       ),
+      (
+        'on the first line of a note, its mark as it was',
+        'A[^wolf].\n\n[^wolf]: wolf, *a wolf*',
+        'wolf',
+        'fox',
+        'A[^wolf].\n\n[^wolf]: fox, *a fox*',
+      ),
+      (
+        'in a note of several paragraphs',
+        'A[^1].\n\n[^1]: A wolf.\n\n    A grey\n    wolf ran.\n\n'
+            '    > The wolf.\n\n    - a wolf\n    - b\n\n[^2]: wolf',
+        'wolf',
+        'fox',
+        'A[^1].\n\n[^1]: A fox.\n\n    A grey\n    fox ran.\n\n'
+            '    > The fox.\n\n    - a fox\n    - b\n\n[^2]: fox',
+      ),
+      (
+        'over a line break in a note',
+        'A[^1].\n\n[^1]: The grey\n    wolf ran.',
+        'grey wolf',
+        'fox',
+        'A[^1].\n\n[^1]: The fox ran.',
+      ),
+      (
+        'a list mark at the start of a note',
+        'A[^1].\n\n[^1]: a - b',
+        'a ',
+        '',
+        'A[^1].\n\n[^1]: \\- b',
+      ),
       ('in a code span', 'a `wolf*` b', 'wolf', 'f`x', 'a ``f`x*`` b'),
       ('a code span taken out', 'a `wolf` b', 'wolf', '', 'a b'),
       ('in an item', '1. a wolf\n2. b', 'wolf', 'fox', '1. a fox\n2. b'),
@@ -320,6 +363,13 @@ void main() {
       expect(done.plan.refused, {0: ReplaceRefusal.empties});
       expect(done.plan.replaced, 1);
       expect(done.plan.at, isNotNull);
+    });
+
+    test('is not made where nothing would be left of a note', () {
+      const text = 'A[^1] wolf.\n\n[^1]: wolf\n\n[^2]: a wolf';
+      final done = replaceAll(text, 'wolf', '');
+      expect(done.text, 'A[^1] .\n\n[^1]: wolf\n\n[^2]: a');
+      expect(done.plan.refused, {1: ReplaceRefusal.empties});
     });
 
     test('is not made where a link would lose its words', () {
@@ -455,6 +505,100 @@ void main() {
         expect(written.xhtml, contains('$after<p>End.</p>'));
       });
     }
+  });
+
+  group('written back into a note', () {
+    const cited =
+        '<p>One<a href="#n1" id="r1" epub:type="noteref">1</a> and '
+        'two<a href="#n2" id="r2" epub:type="noteref">2</a>.</p>\n';
+    const formula =
+        '<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math>';
+    // How books write their notes.
+    final kinds = <(String, String)>[
+      (
+        'an aside each',
+        '<aside id="n1" epub:type="footnote"><p class="n">A <i>grey wolf</i> '
+            'ran. <a href="#r1">&#8617;</a></p></aside>\n'
+            '<aside id="n2" epub:type="footnote"><p>No animal.</p>\n'
+            '<p class="b">Then a wolf.</p></aside>\n',
+      ),
+      (
+        'a list of endnotes',
+        '<section epub:type="endnotes"><h2>Notes</h2><ol>\n'
+            '<li id="n1"><p>A <i>grey wolf</i> ran. '
+            '<a href="#r1">&#8617;</a></p></li>\n'
+            '<li id="n2" class="b"><p>Then a wolf. '
+            '<a href="#r2">&#8617;</a></p></li></ol></section>\n',
+      ),
+      (
+        'a list of footnotes of an EPUB 2',
+        '<div class="footnotes"><ol><li id="n1">A <i>grey wolf</i> ran.</li>'
+            '\n<li id="n2">Then a wolf.</li></ol></div>\n',
+      ),
+      (
+        'notes of a word, one of them the word it becomes',
+        '<aside id="n1" epub:type="footnote"><p>wolf</p></aside>\n'
+            '<aside id="n2" epub:type="footnote"><p>fox &amp; co</p></aside>\n'
+            '<p>A wolf.</p>\n',
+      ),
+    ];
+    for (final (name, notes) in kinds) {
+      test('$name, the rest byte for byte', () {
+        final source = chapterOf(page('$cited$notes<p>End.</p>'));
+        expect(source.markdown, contains('[^1]: '));
+        final done = replaceAll(source.markdown, 'wolf', 'fox & co');
+        expect(done.hits, 2);
+        expect(done.plan.refused, isEmpty);
+        final written = writeChecked(source, done.text);
+        expect(written.xhtml, source.xhtml.replaceAll('wolf', 'fox &amp; co'));
+      });
+    }
+
+    test('words that would start a list', () {
+      final source = chapterOf(page('$cited${kinds.first.$2}'));
+      final done = replaceAll(source.markdown, 'A grey', '1. Grey');
+      expect(done.text, contains(r'[^1]: 1\. '));
+      // The hit is across the start of the italics: the inside of the note
+      // is written again, and its link back stays.
+      expect(
+        writeChecked(source, done.text).xhtml,
+        source.xhtml.replaceFirst('A <i>grey wolf', '1. Grey <i>wolf'),
+      );
+    });
+
+    test('one that cannot be edited is left, the other is not', () {
+      final source = chapterOf(
+        page(
+          '$cited<aside id="n1" epub:type="footnote"><p>A wolf $formula.</p>'
+          '</aside>\n<aside id="n2" epub:type="footnote"><p>A wolf.</p>'
+          '</aside>\n',
+        ),
+      );
+      final locked = [
+        for (final block in source.blocks)
+          if (block.lock case final lock?)
+            (first: block.firstLine, last: block.lastLine, lock: lock),
+      ];
+      final locks = replaceLocksOf(
+        markdown: source.markdown,
+        whole: source.lock,
+        locked: locked,
+        searched: buildBookText(source.markdown).paragraphs,
+      );
+      expect(locks.leaves.keys, [1]);
+      expect(locks.of(1)?.reason, ChapterLockReason.mathml);
+      final done = replaceAll(
+        source.markdown,
+        'wolf',
+        'fox',
+        locked: _lockedOf(source),
+      );
+      expect(done.plan.refused, {0: ReplaceRefusal.locked});
+      expect(
+        writeChecked(source, done.text).xhtml,
+        source.xhtml.replaceFirst('A wolf.', 'A fox.'),
+      );
+    });
   });
 
   group('in the edits of a book', () {
@@ -665,12 +809,21 @@ void main() {
         var written = 0;
         var refused = 0;
         var asked = 0;
+        var inNotes = 0;
         for (var n = 0; n < sequences; n++) {
           final rnd = Random(seed * 1000003 + style.index * 7919 + n);
           final source = chapterOf(generateChapter(rnd, style));
           final reading = ReplaceReading.of(source.markdown);
           if (reading.leaves.isEmpty) continue;
-          final leaf = reading.leaves[rnd.nextInt(reading.leaves.length)].text;
+          final lines = source.markdown.split('\n');
+          final notes = [
+            for (final leaf in reading.leaves)
+              if (lines[leaf.node.lines.first.line].startsWith('[^')) leaf,
+          ];
+          // One in three is of a note's words, where there is a note.
+          final inNote = notes.isNotEmpty && n % 3 == 0;
+          final among = inNote ? notes : reading.leaves;
+          final leaf = among[rnd.nextInt(among.length)].text;
           final from = rnd.nextInt(leaf.length);
           final to = min(leaf.length, from + 1 + rnd.nextInt(12));
           final find = leaf.substring(from, to);
@@ -695,6 +848,7 @@ void main() {
             expect(done.text, source.markdown);
             continue;
           }
+          if (inNote) inNotes++;
           final wrong = _wrong(source.markdown, done, find, replacement);
           if (wrong != null) failures.add('$what: $wrong');
           try {
@@ -707,6 +861,11 @@ void main() {
               },
             );
             if (result.changes.isNotEmpty) written++;
+            // No link back is in the Markdown, and none is lost.
+            expect(
+              '&#8617;'.allMatches(result.xhtml).length,
+              '&#8617;'.allMatches(source.xhtml).length,
+            );
           } on ChapterWriteFailure catch (e) {
             // A paragraph changed almost whole is another paragraph to the
             // write-back: one taken out and one added, which a figure, a
@@ -723,6 +882,10 @@ void main() {
         }
         expect(failures, isEmpty, reason: failures.take(5).join('\n---\n'));
         expect(written, greaterThan(sequences ~/ 3));
+        // The other styles write their notes as paragraphs.
+        if (style == ChapterStyle.clean) {
+          expect(inNotes, greaterThan(sequences ~/ 10));
+        }
         // The refusals are the exception.
         expect(refused, lessThan(asked ~/ 5));
       });

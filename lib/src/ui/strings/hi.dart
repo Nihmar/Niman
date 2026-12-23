@@ -723,8 +723,8 @@ final class HindiStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'शीर्षकों, अनुच्छेदों, सूची के आइटमों और उद्धरणों में खोजा जाता है; '
-      'तालिकाओं, कोड और फ़ुटनोट में नहीं।';
+      'शीर्षकों, अनुच्छेदों, सूची के आइटमों, उद्धरणों और फ़ुटनोट में खोजा '
+      'जाता है; तालिकाओं और कोड में नहीं।';
 
   @override
   String epubReplaceButton(int count) => 'चुने हुए $count बदलें';

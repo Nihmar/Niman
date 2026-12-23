@@ -751,8 +751,8 @@ final class SlovakStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Prehľadávajú sa nadpisy, odseky, položky zoznamov a citáty; '
-      'tabuľky, kód a poznámky pod čiarou nie.';
+      'Prehľadávajú sa nadpisy, odseky, položky zoznamov, citáty a poznámky '
+      'pod čiarou; tabuľky a kód nie.';
 
   @override
   String epubReplaceButton(int count) => 'Nahradiť vybrané ($count)';

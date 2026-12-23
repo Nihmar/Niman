@@ -23,7 +23,9 @@ final class ReplaceReading {
     final inlines = <ReadInline>[];
     for (final block in scan.blocks) {
       final read = parser.of(block, buffer);
-      if (block.footnote == 0) leaves.addAll(readableLeaves(read));
+      leaves.addAll(readableLeaves(read));
+      // A note's blocks stand among the others: which they are is said here.
+      if (block.footnote != 0) shape.write('note ${block.footnote} ');
       _shapeOf(read, read.node, shape, inlines);
     }
     return ReplaceReading._(markdown, leaves, '$shape', inlines);
@@ -41,7 +43,7 @@ final class ReplaceReading {
   final String shape;
 
   /// The words of every heading, paragraph, item and quote, those with
-  /// nothing to search and the footnotes' too, in order.
+  /// nothing to search too, in order.
   final List<ReadInline> inlines;
 
   static void _shapeOf(

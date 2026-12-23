@@ -761,8 +761,8 @@ final class PolishStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Przeszukiwane są nagłówki, akapity, elementy list i cytaty; tabele, '
-      'kod i przypisy nie.';
+      'Przeszukiwane są nagłówki, akapity, elementy list, cytaty i przypisy; '
+      'tabele i kod nie.';
 
   @override
   String epubReplaceButton(int count) => 'Zamień wybrane ($count)';

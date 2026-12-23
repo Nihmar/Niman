@@ -751,8 +751,8 @@ final class BelarusianStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Пошук вядзецца ў загалоўках, абзацах, пунктах спісаў і цытатах, але '
-      'не ў табліцах, кодзе і зносках.';
+      'Пошук вядзецца ў загалоўках, абзацах, пунктах спісаў, цытатах і '
+      'зносках, але не ў табліцах і кодзе.';
 
   @override
   String epubReplaceButton(int count) => 'Замяніць выбраныя ($count)';

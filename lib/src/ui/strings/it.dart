@@ -761,8 +761,8 @@ final class ItalianStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Si cerca in titoli, paragrafi, elementi di elenco e citazioni; non '
-      'in tabelle, codice e note a piè di pagina.';
+      'Si cerca in titoli, paragrafi, elementi di elenco, citazioni e note a '
+      'piè di pagina; non in tabelle e codice.';
 
   @override
   String epubReplaceButton(int count) =>

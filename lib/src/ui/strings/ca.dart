@@ -754,8 +754,8 @@ final class CatalanStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Es cerca als títols, paràgrafs, elements de llista i citacions; no '
-      'a les taules, el codi ni les notes al peu.';
+      'Es cerca als títols, paràgrafs, elements de llista, citacions i notes '
+      'al peu; no a les taules ni al codi.';
 
   @override
   String epubReplaceButton(int count) =>

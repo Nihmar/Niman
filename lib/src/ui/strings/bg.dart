@@ -754,8 +754,8 @@ final class BulgarianStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Търси се в заглавия, абзаци, елементи на списъци и цитати; не и в '
-      'таблици, код и бележки под линия.';
+      'Търси се в заглавия, абзаци, елементи на списъци, цитати и бележки '
+      'под линия; не и в таблици и код.';
 
   @override
   String epubReplaceButton(int count) => 'Замени избраните ($count)';

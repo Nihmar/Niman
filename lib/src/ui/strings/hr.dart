@@ -756,8 +756,8 @@ final class CroatianStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Pretražuju se naslovi, odlomci, stavke popisa i citati; tablice, '
-      'kôd i fusnote ne.';
+      'Pretražuju se naslovi, odlomci, stavke popisa, citati i fusnote; '
+      'tablice i kôd ne.';
 
   @override
   String epubReplaceButton(int count) => 'Zamijeni odabrane ($count)';

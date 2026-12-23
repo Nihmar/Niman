@@ -740,8 +740,8 @@ final class HungarianStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'A keresés a címekre, bekezdésekre, listaelemekre és idézetekre '
-      'terjed ki; a táblázatokra, a kódra és a lábjegyzetekre nem.';
+      'A keresés a címekre, bekezdésekre, listaelemekre, idézetekre és '
+      'lábjegyzetekre terjed ki; a táblázatokra és a kódra nem.';
 
   @override
   String epubReplaceButton(int count) => 'A kiválasztott $count cseréje';

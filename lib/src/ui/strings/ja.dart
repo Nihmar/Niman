@@ -663,7 +663,7 @@ final class JapaneseStrings extends Strings {
   String get epubReplaceChooseAll => 'すべての結果を選択';
 
   @override
-  String get epubReplaceScope => '見出し、段落、リスト項目、引用を検索します。表、コード、脚注は検索しません。';
+  String get epubReplaceScope => '見出し、段落、リスト項目、引用、脚注を検索します。表とコードは検索しません。';
 
   @override
   String epubReplaceButton(int count) => '選択した $count 件を置換';

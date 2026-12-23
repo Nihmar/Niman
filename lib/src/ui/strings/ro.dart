@@ -765,8 +765,8 @@ final class RomanianStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Se caută în titluri, paragrafe, elemente de listă și citate; nu în '
-      'tabele, cod și note de subsol.';
+      'Se caută în titluri, paragrafe, elemente de listă, citate și note de '
+      'subsol; nu în tabele și cod.';
 
   @override
   String epubReplaceButton(int count) => 'Înlocuiește cele alese ($count)';

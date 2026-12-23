@@ -750,8 +750,8 @@ final class BosnianStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Pretražuju se naslovi, pasusi, stavke liste i citati; tabele, kod i '
-      'fusnote ne.';
+      'Pretražuju se naslovi, pasusi, stavke liste, citati i fusnote; tabele '
+      'i kod ne.';
 
   @override
   String epubReplaceButton(int count) => 'Zamijeni odabrane ($count)';

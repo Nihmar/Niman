@@ -10,7 +10,7 @@ import 'package:niman/src/epub/epub_document.dart' show EpubChapter;
 /// One chapter as the replace searches it.
 final class ReplaceChapter {
   /// The chapter [file], whose headings, paragraphs, list items and quotes
-  /// are [text]. A footnote's words are not among them.
+  /// are [text], its footnotes' among them.
   const new({required this.file, required this.text});
 
   /// Its path in the book's zip.
@@ -38,10 +38,7 @@ List<ReplaceChapter> readReplaceChapters({
       if (only == null || only.contains(chapter.file))
         ReplaceChapter(
           file: chapter.file,
-          text: buildBookText(
-            edited[chapter.file] ?? texts[chapter.file]!,
-            footnotes: false,
-          ),
+          text: buildBookText(edited[chapter.file] ?? texts[chapter.file]!),
         ),
   ];
 }

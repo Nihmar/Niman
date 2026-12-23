@@ -792,8 +792,8 @@ library.
   The list button shows every hit under the chapter it is in, each with the
   words around it, and a tap goes to it; the close button, or **Esc**, puts
   the bar and the marks away. The words are those of the headings,
-  paragraphs, list items and quotes, as the book shows them, case apart
-  (code and tables are not searched); a search keeps the first 5000 hits and
+  paragraphs, list items, quotes and footnotes, as the book shows them, case
+  apart (code and tables are not searched); a search keeps the first 5000 hits and
   says so with a `+`. A long book is read and searched off the screen, so
   typing never waits on it. It is the same on every platform.
   *Replace in the book* — a button of the bar, or at the top of the list of
@@ -1573,9 +1573,9 @@ It is a panel beside the book, or a page on a phone.
   above the list to tick all or none.
 - *Match case* and *Whole word* narrow the search. There is no limit to how
   many hits it finds, as there is in the reader's *Find*.
-- It searches the headings, paragraphs, list items and quotes, of the book
-  as you have edited it, saved or not. **Tables, code and footnotes are not
-  searched.**
+- It searches the headings, paragraphs, list items, quotes and footnotes, of
+  the book as you have edited it, saved or not. **Tables and code are not
+  searched.** A footnote keeps its number: only its words are replaced.
 - A hit in text that cannot be edited is in the list, greyed, with a lock and
   the reason.
 - **Nothing changes until you press *Replace the N chosen*.** Then the new

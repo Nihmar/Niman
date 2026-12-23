@@ -725,8 +725,8 @@ final class TurkishStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Başlıklarda, paragraflarda, liste öğelerinde ve alıntılarda aranır; '
-      'tablolarda, kodda ve dipnotlarda aranmaz.';
+      'Başlıklarda, paragraflarda, liste öğelerinde, alıntılarda ve '
+      'dipnotlarda aranır; tablolarda ve kodda aranmaz.';
 
   @override
   String epubReplaceButton(int count) => 'Seçilen $count sonucu değiştir';

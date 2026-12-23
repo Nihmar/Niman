@@ -799,7 +799,7 @@ Mockup: `docs/design/epub-edit/Desktop2.html`. The model is in
 `lib/src/epub/replace/`, the panel in `lib/src/ui/epub_edit/replace/`.
 
 - **The search** (`ReplaceIndex`, `findToReplace`) is over the text the
-  reader's find searches, less the footnotes, a chapter at a time: a chapter
+  reader's find searches, footnotes among it, a chapter at a time: a chapter
   open in the session or in the draft gives its edited text, any other its
   slice of `EpubDocument.markdown`. A chapter is read again only when its
   edits changed. Off the UI isolate, with no limit (`bookFindLimit` is the
@@ -827,7 +827,11 @@ Mockup: `docs/design/epub-edit/Desktop2.html`. The model is in
   hits are replaced. Then `showReplaced` opens the editor on the first change,
   or moves the open one.
 - Left out on purpose: regular expressions; a hit across two paragraphs;
-  tables, code and footnotes.
+  tables and code.
+
+A footnote is often a word or two, and a replace can leave none of them. The
+write-back knows it by its label then (`alignLeaves`): paired by its words
+alone it was one note taken out and one added, which is refused.
 
 Known limits: a hit that spans the end of one emphasis and the start of
 another of the same kind, with nothing left between them, is refused, as the

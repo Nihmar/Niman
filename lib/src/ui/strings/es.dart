@@ -758,8 +758,8 @@ final class SpanishStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Se busca en títulos, párrafos, elementos de lista y citas; no en '
-      'tablas, código ni notas al pie.';
+      'Se busca en títulos, párrafos, elementos de lista, citas y notas al '
+      'pie; no en tablas ni código.';
 
   @override
   String epubReplaceButton(int count) =>

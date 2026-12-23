@@ -741,8 +741,8 @@ final class NorwegianStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Det søkes i overskrifter, avsnitt, listepunkter og sitater; ikke i '
-      'tabeller, kode og fotnoter.';
+      'Det søkes i overskrifter, avsnitt, listepunkter, sitater og fotnoter; '
+      'ikke i tabeller og kode.';
 
   @override
   String epubReplaceButton(int count) =>

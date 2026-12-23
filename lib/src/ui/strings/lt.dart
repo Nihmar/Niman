@@ -743,8 +743,8 @@ final class LithuanianStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Ieškoma antraštėse, pastraipose, sąrašų elementuose ir citatose; '
-      'lentelėse, kode ir išnašose neieškoma.';
+      'Ieškoma antraštėse, pastraipose, sąrašų elementuose, citatose ir '
+      'išnašose; lentelėse ir kode neieškoma.';
 
   @override
   String epubReplaceButton(int count) => 'Pakeisti pasirinktus ($count)';

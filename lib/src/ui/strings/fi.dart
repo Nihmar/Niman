@@ -742,8 +742,8 @@ final class FinnishStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Haku kattaa otsikot, kappaleet, luettelokohdat ja lainaukset, ei '
-      'taulukoita, koodia eikä alaviitteitä.';
+      'Haku kattaa otsikot, kappaleet, luettelokohdat, lainaukset ja '
+      'alaviitteet, ei taulukoita eikä koodia.';
 
   @override
   String epubReplaceButton(int count) => 'Korvaa valitut ($count)';

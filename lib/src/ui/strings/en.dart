@@ -740,8 +740,8 @@ final class EnglishStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Headings, paragraphs, list items and quotes are searched; tables, '
-      'code and footnotes are not.';
+      'Headings, paragraphs, list items, quotes and footnotes are searched; '
+      'tables and code are not.';
 
   @override
   String epubReplaceButton(int count) => 'Replace the $count chosen';

@@ -734,9 +734,8 @@ final class EstonianStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Otsitakse pealkirjadest, lõikudest, loendi üksustest ja '
-      'tsitaatidest; mitte tabelitest, koodist ega joonealustest '
-      'märkustest.';
+      'Otsitakse pealkirjadest, lõikudest, loendi üksustest, tsitaatidest ja '
+      'joonealustest märkustest; mitte tabelitest ega koodist.';
 
   @override
   String epubReplaceButton(int count) => 'Asenda valitud ($count)';

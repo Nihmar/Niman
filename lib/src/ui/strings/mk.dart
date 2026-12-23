@@ -749,8 +749,8 @@ final class MacedonianStrings extends Strings {
 
   @override
   String get epubReplaceScope =>
-      'Се пребаруваат наслови, пасуси, ставки од листи и цитати; табели, '
-      'код и фусноти не.';
+      'Се пребаруваат наслови, пасуси, ставки од листи, цитати и фусноти; '
+      'табели и код не.';
 
   @override
   String epubReplaceButton(int count) => 'Замени ги избраните ($count)';
