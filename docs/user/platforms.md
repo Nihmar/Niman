@@ -1067,7 +1067,8 @@ again where you left it.
 
 **Back and forward** through the notes looked at work everywhere from a
 keyboard (`Alt+←` / `Alt+→`), and on a tablet from the tab row's arrows.
-The mouse's side buttons do it on Linux and Windows; on Android a mouse's back button is the system's Back, which
+Over a page inside Books, Back first goes up to the library's books.
+The mouse's side buttons do it on Linux, Windows and macOS; on Android a mouse's back button is the system's Back, which
 keeps its meaning — closing the note, leaving a screen. On a phone that
 is the note's page, a screen opened from the navigation, the folder the
 grid is in; on a tablet's wide layout it takes the topmost thing off the

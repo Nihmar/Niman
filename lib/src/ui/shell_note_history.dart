@@ -1,5 +1,6 @@
-/// Back and forward through the notes shown (#700), and the mouse's two
-/// side buttons that ask for it on a desktop.
+/// Back and forward through the notes shown (#700), Back going up the page on
+/// screen first, and the mouse's two side buttons that ask for it on a
+/// desktop.
 library;
 
 import 'dart:async';
@@ -10,17 +11,19 @@ import 'package:flutter/widgets.dart';
 import 'package:niman/src/core/host_platform.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/key_map.dart';
+import 'package:niman/src/ui/shell_page_back.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
 
 /// Takes the window back and forward through its [ShellWorkspace.history].
 final class NoteHistoryNavigator {
   /// Steps through [workspace]'s history; [missing] answers which of the
   /// paths it is given the disk no longer has, and [show] shows a note the
-  /// way the shell shows any other.
+  /// way the shell shows any other. [page] is asked before [back] steps.
   const new({
     required this.workspace,
     required this.missing,
     required this.show,
+    this.page = _noPage,
   });
 
   /// The window's notes and their history.
@@ -31,6 +34,15 @@ final class NoteHistoryNavigator {
 
   /// Shows the note at a library-relative path.
   final void Function(String path) show;
+
+  /// The page on screen, which may go up a level of its own while the
+  /// history stays where it is; null where there is none to ask.
+  final ShellPageBack? Function() page;
+
+  static ShellPageBack? _noPage() => null;
+
+  /// Whether [back] has somewhere to go, up the page or to a note.
+  bool get canBack => (page()?.available ?? false) || backTarget != null;
 
   /// The note [back] shows: the one the history has as shown while no
   /// note is on screen — a new tab, an empty pane, left without a step —
@@ -43,8 +55,11 @@ final class NoteHistoryNavigator {
   bool get _reopens =>
       workspace.value.activePath == null && workspace.history.current != null;
 
-  /// Shows the note before, if there is one.
-  Future<void> back() => _step(back: true);
+  /// Goes up the page on screen, or shows the note before, if there is one.
+  Future<void> back() async {
+    if (page()?.take() ?? false) return;
+    await _step(back: true);
+  }
 
   /// Shows the note after, once the history went back.
   Future<void> forward() => _step(back: false);

@@ -364,6 +364,19 @@ void main() {
     );
     expect(page, findsNothing);
     expect(tile('Zeno.epub'), findsNothing);
+
+    // A book opened from there goes back there, by any Back.
+    for (final leave in <Future<void> Function()>[
+      () => tester.tap(find.byKey(const Key('catalog-back'))),
+      () async => expect(back.leavePage(), isTrue),
+    ]) {
+      await openPage(tester, 'Mockingbird.epub');
+      await leave();
+      await tester.pumpAndSettle();
+      expect(tile('Mockingbird.epub'), findsOneWidget);
+      expect(tile('Zeno.epub'), findsNothing);
+    }
+    expect(back.leavePage(), isFalse);
   });
 
   testWidgets('read again forgets the place and opens the book', (

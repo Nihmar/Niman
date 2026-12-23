@@ -35,7 +35,7 @@ final class TabRowLead extends StatelessWidget {
   /// Shows or hides the sidebar; null disables the button where it is.
   final VoidCallback? onToggleSidebar;
 
-  /// Shows the note before; null with none.
+  /// Goes up the page on screen, or shows the note before; null with neither.
   final VoidCallback? onBack;
 
   /// Shows the note after; null with none.

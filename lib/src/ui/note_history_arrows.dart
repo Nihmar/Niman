@@ -1,5 +1,5 @@
 /// Back and forward through the notes shown, as two arrows beside the
-/// sidebar's toggle in the title bar.
+/// sidebar's toggle in the title bar; Back goes up the page on screen first.
 library;
 
 import 'dart:async';
@@ -35,27 +35,36 @@ final class _NoteHistoryArrowsState extends State<NoteHistoryArrows> {
   late bool _back = _canBack;
   late bool _forward = _canForward;
 
-  bool get _canBack => widget.history.backTarget != null;
+  bool get _canBack => widget.history.canBack;
   bool get _canForward => widget.workspace.history.next != null;
+
+  late Listenable _moves = _movesOf(widget);
+
+  static Listenable _movesOf(NoteHistoryArrows arrows) => Listenable.merge([
+    arrows.workspace.controller,
+    arrows.history.page()?.changes,
+  ]);
 
   @override
   void initState() {
     super.initState();
-    widget.workspace.controller.addListener(_follow);
+    _moves.addListener(_follow);
   }
 
   @override
   void didUpdateWidget(NoteHistoryArrows old) {
     super.didUpdateWidget(old);
-    if (old.workspace == widget.workspace) return;
-    old.workspace.controller.removeListener(_follow);
-    widget.workspace.controller.addListener(_follow);
+    if (old.workspace == widget.workspace && old.history == widget.history) {
+      return;
+    }
+    _moves.removeListener(_follow);
+    _moves = _movesOf(widget)..addListener(_follow);
     _follow();
   }
 
   @override
   void dispose() {
-    widget.workspace.controller.removeListener(_follow);
+    _moves.removeListener(_follow);
     super.dispose();
   }
 

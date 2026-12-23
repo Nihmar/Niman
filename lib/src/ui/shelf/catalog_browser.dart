@@ -16,6 +16,7 @@ import 'package:niman/src/ui/shelf/catalog_level.dart';
 import 'package:niman/src/ui/shelf/catalog_search_facets.dart';
 import 'package:niman/src/ui/shelf/catalog_thumbnail.dart';
 import 'package:niman/src/ui/shelf/shelf_back.dart';
+import 'package:niman/src/ui/shelf/shelf_page_route.dart';
 import 'package:niman/src/ui/shelf/shelf_routes.dart';
 import 'package:niman/src/ui/shelf/shelf_shape.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -194,7 +195,7 @@ final class _CatalogBrowserState extends State<CatalogBrowser> {
       unawaited(
         widget.routes.push(
           context,
-          MaterialPageRoute<void>(
+          ShelfPageRoute(
             builder: (context) => Scaffold(
               appBar: AppBar(
                 title: Text(

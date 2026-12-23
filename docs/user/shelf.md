@@ -177,6 +177,13 @@ landscape, and on a page of its own on a phone and on a tablet held upright:
   cover](#setting-a-books-cover). On a narrow page they are in the **⋮** menu.
   Both are greyed, with the reason, for a book that takes no change now.
 
+The arrow at the top of the page goes back to where the book was opened from:
+the library's books under the filters they had — an author's, a series', a
+read state's. So do the **mouse's back button** on a computer, `Alt+←` (`⌘[` on
+a Mac) and the back arrow of the title bar or the tab row; in a catalog they go
+up one feed at a time. From the library's books they go on to the
+[notes you looked at](editing.md#open-notes-and-tabs).
+
 Stars, the date and the review are in the companion note and nowhere else, so
 they sync with it and the [search](search.md) finds them. With **Annotations**
 off in [Features](features.md) the page shows none of them, and the notes stay
