@@ -49,21 +49,25 @@ final class ShellMarkedActions {
       context,
       anchor: anchor,
       title: AppStrings.treeMarkedCount(paths.length),
-      items: (context) => [
-        for (final entry in markedEntries(facts))
-          if (entry.enabled)
-            ListTile(
-              key: Key('marked-menu-${entry.action.name}'),
-              leading: Icon(
-                entry.icon,
-                color: entry.destructive
-                    ? Theme.of(context).colorScheme.error
-                    : null,
+      items: (context) {
+        final error = Theme.of(context).colorScheme.error;
+        return [
+          for (final entry in markedEntries(facts))
+            if (entry.enabled)
+              ListTile(
+                key: Key('marked-menu-${entry.action.name}'),
+                leading: Icon(
+                  entry.icon,
+                  color: entry.destructive ? error : null,
+                ),
+                title: Text(
+                  entry.label,
+                  style: entry.destructive ? TextStyle(color: error) : null,
+                ),
+                onTap: () => Navigator.pop(context, entry.action),
               ),
-              title: Text(entry.label),
-              onTap: () => Navigator.pop(context, entry.action),
-            ),
-      ],
+        ];
+      },
     );
     if (action == null || !context.mounted) return;
     await run(context, action, paths, facts, anchor);

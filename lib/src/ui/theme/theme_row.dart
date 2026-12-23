@@ -153,11 +153,14 @@ final class ThemeRow extends StatelessWidget {
     IconData icon,
     String label,
   ) {
+    final color = action == ThemeRowAction.delete
+        ? Theme.of(context).colorScheme.error
+        : null;
     return menuItem(
       context,
       key: Key('theme-menu-${action.name}'),
       value: action,
-      child: MenuRow(icon: icon, label: label),
+      child: MenuRow(icon: icon, label: label, color: color),
     );
   }
 }

@@ -245,6 +245,31 @@ void main() {
     await tap(tester, toBookmarks);
     await tap(tester, find.byKey(const Key('reader-bookmark-more-1')));
     expect(menu, findsOneWidget);
+    final remove = find.byKey(const Key('reader-bookmark-remove'));
+    final scheme = Theme.of(tester.element(remove)).colorScheme;
+    expect(
+      tester
+          .widget<Text>(
+            find.descendant(
+              of: remove,
+              matching: find.text(AppStrings.actionDelete),
+            ),
+          )
+          .style
+          ?.color,
+      scheme.error,
+    );
+    expect(
+      tester
+          .widget<Icon>(
+            find.descendant(
+              of: remove,
+              matching: find.byIcon(Icons.delete_outline),
+            ),
+          )
+          .color,
+      scheme.error,
+    );
     await tap(tester, find.byKey(const Key('reader-bookmark-rename')));
     expect(kept.done, ['rename 1']);
 

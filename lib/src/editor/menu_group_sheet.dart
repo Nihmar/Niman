@@ -19,27 +19,40 @@ void showMenuGroupSheet(
     showModalBottomSheet<void>(
       context: navigator.context,
       showDragHandle: true,
-      builder: (context) => SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          children: [
-            for (final (i, section) in group.sections.indexed) ...[
-              if (i > 0) const Divider(),
-              for (final action in section)
-                ListTile(
-                  key: Key(action.id),
-                  leading: Icon(action.icon),
-                  title: Text(action.label),
-                  enabled: action.onPressed != null,
-                  onTap: () {
-                    Navigator.of(context).pop();
-                    action.onPressed?.call();
-                  },
-                ),
+      builder: (context) {
+        final error = Theme.of(context).colorScheme.error;
+        return SafeArea(
+          child: ListView(
+            shrinkWrap: true,
+            children: [
+              for (final (i, section) in group.sections.indexed) ...[
+                if (i > 0) const Divider(),
+                for (final action in section)
+                  ListTile(
+                    key: Key(action.id),
+                    leading: Icon(
+                      action.icon,
+                      color: action.destructive && action.onPressed != null
+                          ? error
+                          : null,
+                    ),
+                    title: Text(
+                      action.label,
+                      style: action.destructive && action.onPressed != null
+                          ? TextStyle(color: error)
+                          : null,
+                    ),
+                    enabled: action.onPressed != null,
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      action.onPressed?.call();
+                    },
+                  ),
+              ],
             ],
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     ),
   );
 }

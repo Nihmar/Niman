@@ -162,6 +162,7 @@ final class _TodoPointerListState extends State<TodoPointerList> {
       menuChildren: _menuRow == null
           ? const []
           : todoRowMenuItems(
+              context,
               onPick: (pick) => unawaited(_runPick(_menuRow!, pick)),
             ),
       child: Focus(

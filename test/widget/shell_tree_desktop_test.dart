@@ -137,7 +137,32 @@ void main() {
       'brings them back', (tester) async {
     await pump(tester);
     await markAlphaToBravo(tester);
-    await tester.tap(find.byKey(const Key('marked-menu-delete')));
+    final delete = find.byKey(const Key('marked-menu-delete'));
+    final scheme = Theme.of(tester.element(delete)).colorScheme;
+    expect(
+      tester
+          .widget<Text>(
+            find.descendant(
+              of: delete,
+              matching: find.text(AppStrings.actionDelete),
+            ),
+          )
+          .style
+          ?.color,
+      scheme.error,
+    );
+    expect(
+      tester
+          .widget<Icon>(
+            find.descendant(
+              of: delete,
+              matching: find.byIcon(Icons.delete_outline),
+            ),
+          )
+          .color,
+      scheme.error,
+    );
+    await tester.tap(delete);
     await settle(tester);
     expect(noteRow('alpha.md'), findsNothing);
     expect(noteRow('bravo.md'), findsNothing);
