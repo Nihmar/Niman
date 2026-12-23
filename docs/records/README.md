@@ -51,6 +51,7 @@ block-parser plans followed on 2026-11-26.
 | [diagram-editing.md](diagram-editing.md) | The diagram builder after #1415: undo and editing on the drawing, reopening almost every diagram, mind map, Gantt, timeline and state — the plan (#1572) |
 | [flowchart-layout.md](flowchart-layout.md) | Why a flowchart with subgraphs drew them in one row, and the compound layered layout after dagre that replaced the first one (#530) |
 | [projects.md](projects.md) | Projects: folders whose notes work together, the novel first — scenes, characters, events, the Manuscript, a timeline over invented calendars, the `view` block, types of your own — the plan and its phases (#1587) |
+| [whiteboard.md](whiteboard.md) | Whiteboards: cards, groups and arrows in the open JSON Canvas format, links that follow renames, a merge card by card, and their place in a project — the plan |
 | [kanban.md](kanban.md) | A note as a board of columns and cards, shown and edited as a board on a phone, a tablet and the desktop (#1154) — built in 0.3.0 |
 | [calendar-txt.md](calendar-txt.md) | Reading and writing `calendar.txt` beside `todo.txt`: the journal's events, the line-wise sync merge, reminders on an event (#730) |
 | [recurring-tasks.md](recurring-tasks.md) | Recurring tasks: the `rec:` grammar shared with events, the copy completing one makes, its reminder and the sync merge (#1153) — built in 0.3.2 |
