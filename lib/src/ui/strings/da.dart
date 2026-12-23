@@ -7086,6 +7086,8 @@ final class DanishStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Sidst læst';
   @override
+  String get shelfSortUnread => 'Ulæste først';
+  @override
   String get shelfSortTitle => 'Titel';
   @override
   String get shelfSortAdded => 'Dato for tilføjelse';

@@ -7179,6 +7179,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Последно читање';
   @override
+  String get shelfSortUnread => 'Прво непрочитаните';
+  @override
   String get shelfSortTitle => 'Наслов';
   @override
   String get shelfSortAdded => 'Датум на додавање';

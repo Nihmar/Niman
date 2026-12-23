@@ -55,6 +55,15 @@ final class ShelfBookWhere {
           except: among == null ? {...except, ...ids} : except,
         );
 
+  /// This with only the books [ids] left.
+  ShelfBookWhere within(Set<int> ids) => ShelfBookWhere(
+    kind: kind,
+    author: author,
+    series: series,
+    text: text,
+    among: (among ?? ids).intersection(ids).difference(except),
+  );
+
   /// What the books are read from as `b`, with the file's row as `n`. The
   /// smallest set there is leads, so that a filter that keeps a few books
   /// reads those few, and not an order of them all.

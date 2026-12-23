@@ -7170,6 +7170,8 @@ final class GalicianStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Última lectura';
   @override
+  String get shelfSortUnread => 'Sen ler primeiro';
+  @override
   String get shelfSortTitle => 'Título';
   @override
   String get shelfSortAdded => 'Data de engadido';

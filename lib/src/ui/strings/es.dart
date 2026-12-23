@@ -7218,6 +7218,8 @@ final class SpanishStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Última lectura';
   @override
+  String get shelfSortUnread => 'Sin leer primero';
+  @override
   String get shelfSortTitle => 'Título';
   @override
   String get shelfSortAdded => 'Fecha de adición';

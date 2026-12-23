@@ -7197,6 +7197,8 @@ final class ItalianStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Ultima lettura';
   @override
+  String get shelfSortUnread => 'Prima i non letti';
+  @override
   String get shelfSortTitle => 'Titolo';
   @override
   String get shelfSortAdded => 'Data di aggiunta';

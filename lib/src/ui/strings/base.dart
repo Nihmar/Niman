@@ -3702,6 +3702,7 @@ abstract base class Strings {
   String get shelfSearchHint;
   String get shelfSort;
   String get shelfSortLastRead;
+  String get shelfSortUnread;
   String get shelfSortTitle;
   String get shelfSortAdded;
   String get shelfFilters;

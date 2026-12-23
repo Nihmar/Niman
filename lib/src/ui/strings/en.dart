@@ -7036,6 +7036,8 @@ final class EnglishStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Last read';
   @override
+  String get shelfSortUnread => 'Unread first';
+  @override
   String get shelfSortTitle => 'Title';
   @override
   String get shelfSortAdded => 'Date added';

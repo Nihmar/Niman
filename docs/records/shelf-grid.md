@@ -51,6 +51,14 @@ some books to put first, and the facts know their order: those come first, by
 id, and the rest follow by title. A page's cursor says how many of the first
 were given, or where in the rest it is.
 
+**Unread first** is three pages one after the other: the unread books, those
+being read, the read ones, each by title (chosen by the user, 2026-12-23). The
+unread are the index's titles without the ids the facts name, as their filter
+has them, and the other two groups are those ids: no read state is in the index,
+and none has to be. The cursor says which group a page ended in. A book opened
+or marked as read changes group when the grid reads again what it had loaded,
+and the grid stays where it was scrolled, as in the order of the last read.
+
 With a series chosen the title's place is taken by the place in the series.
 
 ## The search

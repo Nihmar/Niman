@@ -6387,6 +6387,8 @@ final class ChineseStrings extends Strings {
   @override
   String get shelfSortLastRead => '最近阅读';
   @override
+  String get shelfSortUnread => '未读优先';
+  @override
   String get shelfSortTitle => '书名';
   @override
   String get shelfSortAdded => '添加日期';

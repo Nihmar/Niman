@@ -7227,6 +7227,8 @@ final class CatalanStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Última lectura';
   @override
+  String get shelfSortUnread => 'Primer els no llegits';
+  @override
   String get shelfSortTitle => 'Títol';
   @override
   String get shelfSortAdded => "Data d'addició";

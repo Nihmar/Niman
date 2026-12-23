@@ -7223,6 +7223,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Апошняе чытанне';
   @override
+  String get shelfSortUnread => 'Спачатку непрачытаныя';
+  @override
   String get shelfSortTitle => 'Назва';
   @override
   String get shelfSortAdded => 'Дата даданя';

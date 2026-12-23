@@ -53,6 +53,7 @@ abstract final class ShelfLabels {
   /// An order.
   static String sort(ShelfSort sort) => switch (sort) {
     ShelfSort.lastRead => AppStrings.shelfSortLastRead,
+    ShelfSort.unread => AppStrings.shelfSortUnread,
     ShelfSort.title => AppStrings.shelfSortTitle,
     ShelfSort.author => AppStrings.shelfAuthor,
     ShelfSort.rating => AppStrings.shelfRating,

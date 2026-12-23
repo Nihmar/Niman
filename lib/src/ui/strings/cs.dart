@@ -7132,6 +7132,8 @@ final class CzechStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Naposledy čtené';
   @override
+  String get shelfSortUnread => 'Nejdřív nepřečtené';
+  @override
   String get shelfSortTitle => 'Název';
   @override
   String get shelfSortAdded => 'Datum přidání';

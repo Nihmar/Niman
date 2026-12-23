@@ -7267,6 +7267,8 @@ final class PolishStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Ostatnio czytane';
   @override
+  String get shelfSortUnread => 'Najpierw nieprzeczytane';
+  @override
   String get shelfSortTitle => 'Tytuł';
   @override
   String get shelfSortAdded => 'Data dodania';

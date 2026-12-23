@@ -7212,6 +7212,8 @@ final class BasqueStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Azken irakurketa';
   @override
+  String get shelfSortUnread => 'Irakurri gabeak lehenik';
+  @override
   String get shelfSortTitle => 'Izenburua';
   @override
   String get shelfSortAdded => 'Gehitze-data';

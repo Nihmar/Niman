@@ -7216,6 +7216,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Останнє читання';
   @override
+  String get shelfSortUnread => 'Спочатку непрочитані';
+  @override
   String get shelfSortTitle => 'Назва';
   @override
   String get shelfSortAdded => 'Дата додавання';

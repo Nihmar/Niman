@@ -7163,6 +7163,8 @@ final class FinnishStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Viimeksi luettu';
   @override
+  String get shelfSortUnread => 'Lukemattomat ensin';
+  @override
   String get shelfSortTitle => 'Nimeke';
   @override
   String get shelfSortAdded => 'Lisäyspäivä';

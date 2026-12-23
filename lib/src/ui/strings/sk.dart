@@ -7172,6 +7172,8 @@ final class SlovakStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Naposledy čítané';
   @override
+  String get shelfSortUnread => 'Najprv neprečítané';
+  @override
   String get shelfSortTitle => 'Názov';
   @override
   String get shelfSortAdded => 'Dátum pridania';

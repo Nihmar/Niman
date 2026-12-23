@@ -7346,6 +7346,8 @@ final class GreekStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Τελευταία ανάγνωση';
   @override
+  String get shelfSortUnread => 'Πρώτα τα μη αναγνωσμένα';
+  @override
   String get shelfSortTitle => 'Τίτλος';
   @override
   String get shelfSortAdded => 'Ημερομηνία προσθήκης';

@@ -85,7 +85,9 @@ in any order, and capitals and accents do not matter.
   in their order.
 
 **Sort by** last read (the books you opened, the latest first, then the rest by
-title), title, author, rating, year or date added. **Year** starts from the
+title), unread first, title, author, rating, year or date added. **Unread
+first** has the books you have not read, then the ones you are reading, then the
+ones you have read, each group by title. **Year** starts from the
 latest, and a book that does not say one, as no PDF does here, comes after the
 others. The date added is the file's date of
 creation; on Linux and Android, which do not report one, it is its last change

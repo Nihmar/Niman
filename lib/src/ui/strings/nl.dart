@@ -7226,6 +7226,8 @@ final class DutchStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Laatst gelezen';
   @override
+  String get shelfSortUnread => 'Ongelezen eerst';
+  @override
   String get shelfSortTitle => 'Titel';
   @override
   String get shelfSortAdded => 'Datum toegevoegd';

@@ -7166,6 +7166,8 @@ final class SwedishStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Senast läst';
   @override
+  String get shelfSortUnread => 'Olästa först';
+  @override
   String get shelfSortTitle => 'Titel';
   @override
   String get shelfSortAdded => 'Datum tillagd';
