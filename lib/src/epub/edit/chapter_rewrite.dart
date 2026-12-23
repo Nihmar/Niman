@@ -331,7 +331,8 @@ String? rewriteWords({
         stack.add(iv);
       }
     } else if (i >= 0 && tokens[i].joint) {
-      out.write(tokens[i].spaced ? '' : ' ');
+      // Nothing else here writes the white space the source has by it.
+      out.write(' ');
     } else if (i >= 0) {
       out.write(source.substring(tokens[i].start, tokens[i].end));
     } else if (token.atom != null) {
