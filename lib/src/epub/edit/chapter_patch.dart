@@ -27,7 +27,7 @@ Fmt fmtInside(XEl element, Fmt outer, NoteRules notes) {
     return outer;
   }
   final flag = formatOf(element);
-  return flag == 0 ? outer : nestedFmt(outer, flag);
+  return flag == 0 ? outer : outer.withFlag(flag);
 }
 
 /// The splices that make [site]'s words [neu], or null when that cannot be

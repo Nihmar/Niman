@@ -81,6 +81,33 @@ void main() {
       expect(markdown('<p><mark><strong>b</strong></mark></p>'), '==**b**==');
     });
 
+    test('two of a kind side by side are one', () {
+      expect(markdown('<p><b>Wo</b><b>rd</b></p>'), '**Word**');
+      expect(markdown('<p><em>a</em><i>b</i>c</p>'), '*ab*c');
+      expect(markdown('<p><s>a</s><del>b</del></p>'), '~~ab~~');
+      expect(markdown('<p><mark>a</mark><mark>b</mark></p>'), '==ab==');
+      expect(markdown('<p><code>a</code><code>b</code></p>'), '`ab`');
+      expect(markdown('<p><code>a</code><code>`b</code></p>'), '`` a`b ``');
+      // Whatever dresses them, and whatever with no words is between them.
+      expect(
+        markdown(
+          '<p><span><em>a</em></span><a id="x"></a><em></em>'
+          '<em><span>b</span></em></p>',
+        ),
+        '*ab*',
+      );
+      expect(markdown('<p><b><i>a</i></b><b><i>b</i>c</b></p>'), '***ab*c**');
+      // A space between two keeps them apart, as it did.
+      expect(markdown('<p><em>a </em><em>b</em></p>'), '*a* *b*');
+      expect(markdown('<p><em>a</em><strong>b</strong></p>'), '*a***b**');
+    });
+
+    test('an emphasis in an emphasis is that emphasis', () {
+      expect(markdown('<p><em><i>a</i></em></p>'), '*a*');
+      expect(markdown('<p><em>a <i>b</i> c</em></p>'), '*a b c*');
+      expect(markdown('<p><b>a<strong>b</strong>c</b></p>'), '**abc**');
+    });
+
     test('underline and insertion stay plain text', () {
       expect(markdown('<p><u>a</u> <ins>b</ins></p>'), 'a b');
     });
@@ -100,6 +127,12 @@ void main() {
       expect(markdown('<p>a <br/> b</p>'), 'a\\\nb');
       expect(markdown('<p><em>a<br/>\n  b</em></p>'), '*a\\\nb*');
       expect(markdown('<p>a<br/><br/>b</p>'), 'a\\\n\\\nb');
+    });
+
+    test('a hard break at the end of an emphasis is after it', () {
+      expect(markdown('<p><em>a<br/></em>b</p>'), '*a*\\\nb');
+      expect(markdown('<p>a<b><br/>b</b></p>'), 'a\\\n**b**');
+      expect(markdown('<p>a<em><br/></em>b</p>'), 'a\\\nb');
     });
 
     test('a backslash before a hard break stays a backslash', () {

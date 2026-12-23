@@ -90,6 +90,45 @@ void main() {
     });
   });
 
+  group('two inlines side by side', () {
+    void replaced(String before, String from, String to, String after) {
+      final book = chapterOf(page('$before<p>End.</p>'));
+      expect(book.markdown, contains(from));
+      final result = writeChecked(book, book.markdown.replaceFirst(from, to));
+      expect(result.xhtml, contains('$after<p>End.</p>'));
+    }
+
+    test('a word written in two of them is one word to edit', () {
+      replaced(
+        '<p>a <b>Wo</b><b>rd</b> b</p>',
+        '**Word**',
+        '**Ward**',
+        '<p>a <b>Wa</b><b>rd</b> b</p>',
+      );
+      replaced(
+        '<p>a <em>pia</em><span><em>no</em></span> b</p>',
+        ' b',
+        ' c',
+        '<p>a <em>pia</em><span><em>no</em></span> c</p>',
+      );
+    });
+
+    test('an emphasis in an emphasis, and one that ends with a break', () {
+      replaced(
+        '<p><em>il <i>mare</i> era</em> blu</p>',
+        'blu',
+        'nero',
+        '<p><em>il <i>mare</i> era</em> nero</p>',
+      );
+      replaced(
+        '<p><i>una riga<br/>due righe<br/></i>fine</p>',
+        'fine',
+        'basta',
+        '<p><i>una riga<br/>due righe<br/></i>basta</p>',
+      );
+    });
+  });
+
   group('formatting', () {
     final book = chapterOf(
       page(
