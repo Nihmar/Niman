@@ -90,8 +90,9 @@ final class SyncOverview extends StatelessWidget {
     final autoOff = destination.autoSync
         ? null
         : AppStrings.settingTurnOnFirst(AppStrings.syncAutoTitle);
-    // The server's own rows wait for the sync that is using it.
-    final busy = status.running ? AppStrings.syncRunning : null;
+    // The server's own rows wait for the sync that is using it, which the card
+    // above shows.
+    final busy = status.running;
     return ListView(
       padding: const EdgeInsets.only(bottom: 24),
       children: [
@@ -139,14 +140,14 @@ final class SyncOverview extends StatelessWidget {
               else if (caps != null)
                 AppStrings.syncModeFull,
             ].join(' · '),
-            disabledNote: busy,
+            waiting: busy,
             onTap: onEditServer,
           ),
         ),
         HighlightRow(
           key: SettingsKeys.syncRetest,
           child: SettingsActionRow(
-            disabledNote: busy,
+            waiting: busy,
             busy: testing,
             title: AppStrings.syncRetestTitle,
             description: caps == null
@@ -161,7 +162,7 @@ final class SyncOverview extends StatelessWidget {
           HighlightRow(
             key: SettingsKeys.syncForgetCertificate,
             child: SettingsActionRow(
-              disabledNote: busy,
+              waiting: busy,
               title: AppStrings.syncCertTrustedTitle,
               description: AppStrings.syncCertTrustedSubtitle(fingerprint),
               onTap: onForgetCertificate,
@@ -171,7 +172,7 @@ final class SyncOverview extends StatelessWidget {
         HighlightRow(
           key: SettingsKeys.syncDisconnect,
           child: SettingsActionRow(
-            disabledNote: busy,
+            waiting: busy,
             destructive: true,
             title: AppStrings.syncDisconnectTitle,
             description: AppStrings.syncDisconnectSubtitle,

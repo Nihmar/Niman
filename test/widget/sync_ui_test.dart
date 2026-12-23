@@ -17,6 +17,8 @@ import 'package:niman/src/sync/sync_service.dart';
 import 'package:niman/src/sync/webdav/webdav_probe.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/settings.dart';
+import 'package:niman/src/ui/settings_keys.dart';
+import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/sync/sync_conflict_screen.dart';
 import 'package:niman/src/ui/sync/sync_flow.dart';
@@ -354,6 +356,39 @@ void main() {
         find.byKey(const Key('sync-forget-certificate')),
         findsNothing,
         reason: 'the next connection must have it confirmed again',
+      );
+    });
+
+    testWidgets('a sync that starts moves no row of the overview', (
+      tester,
+    ) async {
+      final idle = sync.status = SyncStatus(
+        destination: FakeSyncService.destination(
+          url: 'https://nas.local/dav/',
+          lastSyncAtMs: 1,
+          trustedFingerprint: 'AA:BB:CC:DD:' * 8,
+        ),
+      );
+      await pumpScreen(tester);
+      final server = find.byKey(SettingsKeys.syncServer);
+      final last = find.byKey(SettingsKeys.syncDisconnect);
+      double apart() =>
+          tester.getBottomLeft(last).dy - tester.getTopLeft(server).dy;
+      final before = apart();
+
+      sync.status = idle.copyWith(running: true);
+      await tester.pump();
+      expect(apart(), before);
+      expect(
+        tester
+            .widget<SettingsRowFrame>(
+              find.descendant(
+                of: last,
+                matching: find.byType(SettingsRowFrame),
+              ),
+            )
+            .waiting,
+        isTrue,
       );
     });
 

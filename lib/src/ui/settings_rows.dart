@@ -135,8 +135,10 @@ final class SettingsIntro extends StatelessWidget {
 /// [control] (a slider) under them. [onTap] makes the whole row a target.
 ///
 /// A row that cannot be used now says why: [disabledNote] greys it, drops
-/// the tap and takes [description]'s place. There is no way to grey a row
-/// without a reason.
+/// the tap and takes [description]'s place. One that only waits for work the
+/// page already shows ([waiting]) is greyed and keeps its text: nothing on the
+/// page moves when that work begins or ends. There is no other way to grey a
+/// row.
 final class SettingsRowFrame extends StatelessWidget {
   /// Creates the row for [title].
   const new({
@@ -149,6 +151,7 @@ final class SettingsRowFrame extends StatelessWidget {
     this.control,
     this.onTap,
     this.disabledNote,
+    this.waiting = false,
     this.destructive = false,
     super.key,
   });
@@ -184,13 +187,16 @@ final class SettingsRowFrame extends StatelessWidget {
   /// Why the row cannot be used now; null for a row that can.
   final String? disabledNote;
 
+  /// Whether the row waits for work the page shows elsewhere.
+  final bool waiting;
+
   /// Over and under the text; [end] is a target of its own size and takes
   /// that room too, so a switch makes no row taller.
   static const EdgeInsets _textPadding = EdgeInsets.symmetric(vertical: 10);
 
   @override
   Widget build(BuildContext context) {
-    final enabled = disabledNote == null;
+    final enabled = disabledNote == null && !waiting;
     final value = this.value;
     final trailing = this.trailing;
     final end = this.end;
@@ -379,6 +385,7 @@ final class SettingsValueRow extends StatelessWidget {
     this.badge,
     this.warning,
     this.disabledNote,
+    this.waiting = false,
     super.key,
   });
 
@@ -402,6 +409,9 @@ final class SettingsValueRow extends StatelessWidget {
   /// Why it cannot be changed now: see [SettingsRowFrame.disabledNote].
   final String? disabledNote;
 
+  /// See [SettingsRowFrame.waiting].
+  final bool waiting;
+
   /// Opens whatever changes the setting.
   final VoidCallback onTap;
 
@@ -424,6 +434,7 @@ final class SettingsValueRow extends StatelessWidget {
       description: subtitle,
       warning: warning,
       disabledNote: disabledNote,
+      waiting: waiting,
       onTap: value == null ? onTap : tap,
       trailing: const _RowEnd.chevron(),
       value: value == null
@@ -485,6 +496,7 @@ final class SettingsActionRow extends StatelessWidget {
     this.description,
     this.busy = false,
     this.disabledNote,
+    this.waiting = false,
     this.destructive = false,
     super.key,
   });
@@ -501,6 +513,9 @@ final class SettingsActionRow extends StatelessWidget {
   /// Why it cannot run now: see [SettingsRowFrame.disabledNote].
   final String? disabledNote;
 
+  /// See [SettingsRowFrame.waiting].
+  final bool waiting;
+
   /// Whether it undoes something that is hard to get back (disconnecting
   /// a library from its server): the title reads in the error colour.
   final bool destructive;
@@ -514,6 +529,7 @@ final class SettingsActionRow extends StatelessWidget {
       title: title,
       description: description,
       disabledNote: disabledNote,
+      waiting: waiting,
       destructive: destructive,
       onTap: busy ? null : onTap,
       trailing: busy ? const _RowEnd.busy() : const _RowEnd.chevron(),
