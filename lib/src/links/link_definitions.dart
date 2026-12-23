@@ -75,9 +75,12 @@ MarkdownLink? _definitionOf(SourceBuffer buffer, Block block) {
   if (destination == null) return null;
   final angled = at < joined.length && joined.codeUnitAt(at) == 0x3C;
   if (destination.$1.isEmpty) return null;
+  final start = inNote(at);
+  final end = inNote(destination.$2 - 1) + 1;
   return MarkdownLink(
-    start: inNote(at),
-    end: inNote(destination.$2 - 1) + 1,
+    start: start,
+    end: end,
+    hrefSpan: (start, end),
     text: label.$1.trim(),
     href: destination.$1,
     angled: angled,

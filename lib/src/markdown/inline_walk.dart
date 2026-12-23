@@ -8,10 +8,9 @@
 /// what it looks for, as the note draws them.
 library;
 
+import 'package:niman/src/markdown/block.dart' show blockHasInlineText;
 import 'package:niman/src/markdown/block_parser.dart';
 import 'package:niman/src/markdown/block_scanner.dart';
-import 'package:niman/src/markdown/note_references.dart'
-    show blockHasInlineText;
 import 'package:niman/src/markdown/read_block.dart';
 import 'package:niman/src/markdown/read_parser.dart';
 import 'package:niman/src/markdown/source_buffer.dart';

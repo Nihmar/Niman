@@ -10,7 +10,6 @@ import 'package:niman/src/markdown/block_parser.dart';
 import 'package:niman/src/markdown/block_scanner.dart';
 import 'package:niman/src/markdown/inline/inline_node.dart';
 import 'package:niman/src/markdown/inline/inline_scanners.dart';
-import 'package:niman/src/markdown/note_references.dart';
 import 'package:niman/src/markdown/read_block.dart';
 import 'package:niman/src/markdown/read_parser.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
@@ -68,8 +67,8 @@ final class HtmlImage {
 bool mayHoldHtmlImage(String text) =>
     text.contains('<') && _image.hasMatch(text);
 
-/// The pictures of the HTML [html], their offsets in it. One in a comment or
-/// in a script is none.
+/// The pictures of the HTML [html], their offsets in it. One in a comment,
+/// in a script or in another tag's attribute is none.
 List<HtmlImage> htmlImagesIn(String html) {
   final out = <HtmlImage>[];
   var at = html.indexOf('<');
@@ -79,17 +78,20 @@ List<HtmlImage> htmlImagesIn(String html) {
       final close = html.indexOf('-->', at + 4);
       if (close == -1) break;
       next = close + 3;
-    } else if (_rawText.matchAsPrefix(html, at) case final raw?) {
-      final close = html.indexOf(
-        RegExp('</${raw[1]}', caseSensitive: false),
-        raw.end,
-      );
-      if (close == -1) break;
-      next = close + 2;
-    } else if (_image.matchAsPrefix(html, at) != null) {
-      final (image, end) = _tag(html, at + 4);
-      if (image != null) out.add(image);
+    } else if (_tagName.matchAsPrefix(html, at) case final tag?) {
+      final (src, end) = _tag(html, tag.end);
       next = end;
+      final name = tag[1]!.toLowerCase();
+      if (name == 'img') {
+        if (src != null) out.add(src);
+      } else if (_rawText.contains(name)) {
+        final close = html.indexOf(
+          RegExp('</$name', caseSensitive: false),
+          end,
+        );
+        if (close == -1) break;
+        next = close + 2;
+      }
     }
     at = html.indexOf('<', next);
   }
@@ -200,23 +202,22 @@ List<HtmlImage> htmlImagesOf(String text) {
   final scope = DocumentScope.ofLines(buffer, 0, const <int>[]);
   return [
     for (final block in BlockScanner(buffer).index.blocks)
-      if (blockHasHtml(block.kind) &&
+      if (canHoldHtml(block.kind) &&
           mayHoldHtmlImage(BlockParser.blockText(block, buffer)))
         ...htmlImagesOfBlock(parser.read(block, buffer, scope: scope), buffer),
   ];
 }
 
 /// Whether a block of [kind] can have HTML in it.
-bool blockHasHtml(BlockKind kind) =>
+bool canHoldHtml(BlockKind kind) =>
     kind == BlockKind.html || blockHasInlineText(kind);
 
 final RegExp _image = RegExp(r'<img(?=[\s/>])', caseSensitive: false);
 
+final RegExp _tagName = RegExp(r'<([a-zA-Z][^\s/>]*)');
+
 /// The elements whose text is no HTML.
-final RegExp _rawText = RegExp(
-  r'<(script|style|textarea|title)(?=[\s/>])',
-  caseSensitive: false,
-);
+const Set<String> _rawText = {'script', 'style', 'textarea', 'title'};
 
 /// One attribute: its name, and its value as written when it has one.
 final RegExp _attribute = RegExp(

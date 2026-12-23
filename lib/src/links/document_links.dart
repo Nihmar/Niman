@@ -9,10 +9,10 @@
 library;
 
 import 'package:niman/src/links/parser.dart';
+import 'package:niman/src/markdown/block.dart' show blockHasInlineText;
 import 'package:niman/src/markdown/block_parser.dart';
 import 'package:niman/src/markdown/block_scanner.dart';
 import 'package:niman/src/markdown/inline/inline_node.dart';
-import 'package:niman/src/markdown/note_references.dart';
 import 'package:niman/src/markdown/read_block.dart';
 import 'package:niman/src/markdown/read_parser.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
@@ -61,27 +61,48 @@ void _collect(
   List<ParsedLink> out,
 ) {
   final text = inline.text;
-  // Where [node] starts and ends in the note: the offsets a rewrite edits.
-  (int, int) offsets(InlineNode node) {
-    final first = inline.map.positionOf(node.start)!;
-    final last = inline.map.positionOf(node.end - 1)!;
+  // Where [from, to) of the text is in the note: the offsets a rewrite edits.
+  (int, int) placed(int from, int to) {
+    final first = inline.map.positionOf(from)!;
+    final last = inline.map.positionOf(to - 1)!;
     return (
       buffer.offsetOfLine(first.line) + first.column,
       buffer.offsetOfLine(last.line) + last.column + 1,
     );
   }
 
-  /// The destination written between the parentheses that follow [node]'s
-  /// label, which ends at [labelEnd], or null for a node that is no inline
-  /// link: a reference, or one the parser made of something else.
-  (String, bool, String?)? written(InlineNode node, int labelEnd) {
+  /// The link [node] is, its label at `[open, labelEnd)`, when its
+  /// destination is written between the parentheses after it; null for a node
+  /// that is no inline link: a reference, or one the parser made of something
+  /// else.
+  MarkdownLink? written(
+    InlineNode node,
+    int open,
+    int labelEnd, {
+    bool embed = false,
+  }) {
     if (labelEnd + 1 >= node.end ||
         text.codeUnitAt(labelEnd) != 0x5D ||
         text.codeUnitAt(labelEnd + 1) != 0x28 ||
         text.codeUnitAt(node.end - 1) != 0x29) {
       return null;
     }
-    return linkDestinationOf(text.substring(labelEnd + 2, node.end - 1));
+    final inside = text.substring(labelEnd + 2, node.end - 1);
+    final (href, angled, title) = linkDestinationOf(inside);
+    final from = labelEnd + 2 + inside.length - inside.trimLeft().length;
+    final length = href.length + (angled ? 2 : 0);
+    final (start, end) = placed(node.start, node.end);
+    return MarkdownLink(
+      start: start,
+      end: end,
+      text: text.substring(open, labelEnd).trim(),
+      href: href,
+      // `[text]()` names nothing, and has no destination to place.
+      hrefSpan: length == 0 ? null : placed(from, from + length),
+      embed: embed,
+      angled: angled,
+      title: title,
+    );
   }
 
   final stack = <InlineNode>[...inline.nodes.reversed];
@@ -92,7 +113,7 @@ void _collect(
         // `![[…]]`: shown rather than linked, a reference a move carries.
         final ref = parseWikiRef(inner);
         if (!includeEmbeds || ref.target.isEmpty) continue;
-        final (start, end) = offsets(node);
+        final (start, end) = placed(node.start, node.end);
         out.add(WikiLink(start: start, end: end, ref: ref, embed: true));
       case WikiLinkNode(:final inner):
         final ref = parseWikiRef(inner);
@@ -100,46 +121,19 @@ void _collect(
         if (ref.target.isEmpty && ref.fragment == null && ref.alias == null) {
           continue;
         }
-        final (start, end) = offsets(node);
+        final (start, end) = placed(node.start, node.end);
         out.add(WikiLink(start: start, end: end, ref: ref));
       case LinkNode(:final children, auto: false):
         final open = node.start + 1;
         final labelEnd = children.isEmpty ? open : children.last.end;
-        final destination = written(node, labelEnd);
-        if (destination != null) {
-          final (href, angled, title) = destination;
-          final (start, end) = offsets(node);
-          out.add(
-            MarkdownLink(
-              start: start,
-              end: end,
-              text: text.substring(open, labelEnd).trim(),
-              href: href,
-              angled: angled,
-              title: title,
-            ),
-          );
-        }
+        if (written(node, open, labelEnd) case final link?) out.add(link);
         stack.addAll(children.reversed);
       case ImageNode(:final children):
+        if (!includeEmbeds) continue;
         final open = node.start + 2;
         final labelEnd = children.isEmpty ? open : children.last.end;
-        final destination = written(node, labelEnd);
-        if (includeEmbeds && destination != null) {
-          final (href, angled, title) = destination;
-          final (start, end) = offsets(node);
-          out.add(
-            MarkdownLink(
-              start: start,
-              end: end,
-              text: text.substring(open, labelEnd).trim(),
-              href: href,
-              embed: true,
-              angled: angled,
-              title: title,
-            ),
-          );
-        }
+        final image = written(node, open, labelEnd, embed: true);
+        if (image != null) out.add(image);
       case InlineContainer(:final children):
         stack.addAll(children.reversed);
       case TextNode() ||

@@ -51,6 +51,7 @@ final class MarkdownLink extends ParsedLink {
     required super.end,
     required this.text,
     required this.href,
+    this.hrefSpan,
     this.embed = false,
     this.angled = false,
     this.title,
@@ -62,6 +63,12 @@ final class MarkdownLink extends ParsedLink {
   /// The href between `(` and `)` (trimmed): may be a relative `.md` path, a
   /// `#anchor`, an http(s) URL, an image asset path, …
   final String href;
+
+  /// Where the destination is in the text, `[start, end)`, its angle brackets
+  /// included: what a rewrite replaces, since the label before it can hold a
+  /// picture, a link of its own. Null from the readers that only say what a
+  /// note names (`noteReferencesOf`), where a `[text][label]` has none.
+  final (int, int)? hrefSpan;
 
   /// Whether it was written as an image (`![…](…)`), which the app shows
   /// rather than links. A move still has to carry it (#507).

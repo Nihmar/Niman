@@ -122,7 +122,7 @@ BlockReferences blockReferencesOf(
   ReadParser parser,
   DocumentScope Function() scope,
 ) {
-  if (!blockHasHtml(block.kind)) return noBlockReferences;
+  if (!canHoldHtml(block.kind)) return noBlockReferences;
   final raw = BlockParser.blockText(block, buffer);
   final pictured = mayHoldHtmlImage(raw);
   if (block.kind == BlockKind.html && !pictured) return noBlockReferences;
@@ -285,13 +285,3 @@ NoteReferences collectReferences(Iterable<BlockReferences> blocks) {
     images: images,
   );
 }
-
-/// Whether a block of [kind] has inline text, where a tag or a link can be.
-bool blockHasInlineText(BlockKind kind) => switch (kind) {
-  BlockKind.paragraph ||
-  BlockKind.heading ||
-  BlockKind.listItem ||
-  BlockKind.quote ||
-  BlockKind.table => true,
-  _ => false,
-};
