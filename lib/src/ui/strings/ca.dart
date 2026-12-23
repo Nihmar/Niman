@@ -221,6 +221,11 @@ final class CatalanStrings extends Strings {
   String get settingsGroupLibraryHint => "només s'aplica a aquesta biblioteca";
   @override
   String get settingsGroupMaintenance => 'Manteniment';
+  @override
+  String get settingsScopeDevice => 'només en aquest dispositiu';
+  @override
+  String get settingsScopeLibrary =>
+      'per a aquesta biblioteca, a tots els dispositius';
 
   // Settings home rows.
   @override

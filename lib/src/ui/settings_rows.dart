@@ -23,6 +23,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/app_switch.dart';
 import 'package:niman/src/ui/settings_dialogs.dart';
+import 'package:niman/src/ui/strings.dart';
 
 export 'package:niman/src/ui/settings_dialogs.dart';
 
@@ -30,25 +31,73 @@ export 'package:niman/src/ui/settings_dialogs.dart';
 /// the same measure the note column keeps (#171).
 const double settingsRowMaxWidth = 620;
 
+/// Where a section's rows are kept, said beside its heading.
+enum SettingsScope {
+  /// On this device only: `LibraryConfig.deviceKeys`, and the app's own.
+  device,
+
+  /// With the library, so on every device that opens it.
+  library;
+
+  String get _caption => switch (this) {
+    SettingsScope.device => AppStrings.settingsScopeDevice,
+    SettingsScope.library => AppStrings.settingsScopeLibrary,
+  };
+
+  IconData get _icon => switch (this) {
+    SettingsScope.device => Icons.devices_outlined,
+    SettingsScope.library => Icons.folder_outlined,
+  };
+}
+
 /// A settings section heading.
 final class SettingsSection extends StatelessWidget {
   /// Creates the heading shown above a group of settings rows.
-  const new(this.title, {super.key});
+  const new(this.title, {this.scope, super.key});
 
   /// The group's name.
   final String title;
 
+  /// Where the group's rows are kept, when the page mixes them.
+  final SettingsScope? scope;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final muted = theme.colorScheme.onSurfaceVariant;
+    final scope = this.scope;
+    final heading = Text(
+      title,
+      style: theme.textTheme.labelLarge?.copyWith(
+        color: theme.colorScheme.primary,
+      ),
+    );
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 6),
-      child: Text(
-        title,
-        style: theme.textTheme.labelLarge?.copyWith(
-          color: theme.colorScheme.primary,
-        ),
-      ),
+      child: scope == null
+          ? heading
+          // The caption goes to a line of its own where both do not fit.
+          : Wrap(
+              spacing: 10,
+              runSpacing: 2,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                heading,
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      WidgetSpan(
+                        alignment: PlaceholderAlignment.middle,
+                        child: Icon(scope._icon, size: 14, color: muted),
+                      ),
+                      const WidgetSpan(child: SizedBox(width: 4)),
+                      TextSpan(text: scope._caption),
+                    ],
+                  ),
+                  style: theme.textTheme.bodySmall?.copyWith(color: muted),
+                ),
+              ],
+            ),
     );
   }
 }

@@ -227,6 +227,10 @@ final class UkrainianStrings extends Strings {
       'застосовується лише до цієї бібліотеки';
   @override
   String get settingsGroupMaintenance => 'Обслуговування';
+  @override
+  String get settingsScopeDevice => 'лише на цьому пристрої';
+  @override
+  String get settingsScopeLibrary => 'для цієї бібліотеки, на всіх пристроях';
 
   // Settings home rows.
   @override

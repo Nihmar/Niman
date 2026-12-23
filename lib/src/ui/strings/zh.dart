@@ -196,6 +196,10 @@ final class ChineseStrings extends Strings {
   String get settingsGroupLibraryHint => '仅适用于此文库';
   @override
   String get settingsGroupMaintenance => '维护';
+  @override
+  String get settingsScopeDevice => '仅在此设备上';
+  @override
+  String get settingsScopeLibrary => '适用于此文库，所有设备通用';
 
   // Settings home rows.
   @override

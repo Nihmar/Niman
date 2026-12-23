@@ -221,6 +221,10 @@ final class BasqueStrings extends Strings {
   String get settingsGroupLibraryHint => 'soilik honi balio du';
   @override
   String get settingsGroupMaintenance => 'Mantentze';
+  @override
+  String get settingsScopeDevice => 'gailu honetan soilik';
+  @override
+  String get settingsScopeLibrary => 'biblioteka honetarako, gailu guztietan';
 
   // Settings home rows.
   @override

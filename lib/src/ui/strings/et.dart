@@ -217,6 +217,10 @@ final class EstonianStrings extends Strings {
   String get settingsGroupLibraryHint => 'kehtib ainult selle kogu puhul';
   @override
   String get settingsGroupMaintenance => 'Hooldamine';
+  @override
+  String get settingsScopeDevice => 'ainult selles seadmes';
+  @override
+  String get settingsScopeLibrary => 'selle kogu jaoks, kõigis seadmetes';
 
   // Settings home rows.
   @override

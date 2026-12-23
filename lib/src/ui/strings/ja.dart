@@ -197,6 +197,10 @@ final class JapaneseStrings extends Strings {
   String get settingsGroupLibraryHint => 'このライブラリにのみ適用';
   @override
   String get settingsGroupMaintenance => 'メンテナンス';
+  @override
+  String get settingsScopeDevice => 'このデバイスのみ';
+  @override
+  String get settingsScopeLibrary => 'このライブラリ用、すべてのデバイスで共通';
 
   // Settings home rows.
   @override

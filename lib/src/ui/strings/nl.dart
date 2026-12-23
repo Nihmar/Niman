@@ -224,6 +224,10 @@ final class DutchStrings extends Strings {
   String get settingsGroupLibraryHint => 'geldt alleen voor deze bibliotheek';
   @override
   String get settingsGroupMaintenance => 'Onderhoud';
+  @override
+  String get settingsScopeDevice => 'alleen op dit apparaat';
+  @override
+  String get settingsScopeLibrary => 'voor deze bibliotheek, op elk apparaat';
 
   // Settings home rows.
   @override

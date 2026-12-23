@@ -224,6 +224,10 @@ final class BelarusianStrings extends Strings {
       'дзейнічае толькі для гэтай бібліятэкі';
   @override
   String get settingsGroupMaintenance => 'Тэхнаабслугоўванне';
+  @override
+  String get settingsScopeDevice => 'толькі на гэтай прыладзе';
+  @override
+  String get settingsScopeLibrary => 'для гэтай бібліятэкі, на ўсіх прыладах';
 
   // Settings home rows.
   @override

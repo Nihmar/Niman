@@ -227,6 +227,10 @@ final class ItalianStrings extends Strings {
   String get settingsGroupLibraryHint => 'vale solo per questa libreria';
   @override
   String get settingsGroupMaintenance => 'Manutenzione';
+  @override
+  String get settingsScopeDevice => 'solo su questo dispositivo';
+  @override
+  String get settingsScopeLibrary => 'per questa libreria, su ogni dispositivo';
 
   // Settings home rows.
   @override

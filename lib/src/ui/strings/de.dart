@@ -228,6 +228,10 @@ final class GermanStrings extends Strings {
   String get settingsGroupLibraryHint => 'gilt nur für diese Bibliothek';
   @override
   String get settingsGroupMaintenance => 'Wartung';
+  @override
+  String get settingsScopeDevice => 'nur auf diesem Gerät';
+  @override
+  String get settingsScopeLibrary => 'für diese Bibliothek, auf allen Geräten';
 
   // Settings home rows.
   @override

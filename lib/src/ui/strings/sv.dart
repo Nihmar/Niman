@@ -221,6 +221,10 @@ final class SwedishStrings extends Strings {
   String get settingsGroupLibraryHint => 'gäller bara för det här biblioteket';
   @override
   String get settingsGroupMaintenance => 'Underhåll';
+  @override
+  String get settingsScopeDevice => 'bara på den här enheten';
+  @override
+  String get settingsScopeLibrary => 'för det här biblioteket, på alla enheter';
 
   // Settings home rows.
   @override

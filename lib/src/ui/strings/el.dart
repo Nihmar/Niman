@@ -231,6 +231,10 @@ final class GreekStrings extends Strings {
   String get settingsGroupLibraryHint => 'ισχύει μόνο για αυτή τη βιβλιοθήκη';
   @override
   String get settingsGroupMaintenance => 'Συντήρηση';
+  @override
+  String get settingsScopeDevice => 'μόνο σε αυτή τη συσκευή';
+  @override
+  String get settingsScopeLibrary => 'για αυτή τη βιβλιοθήκη, σε κάθε συσκευή';
 
   // Settings home rows.
   @override

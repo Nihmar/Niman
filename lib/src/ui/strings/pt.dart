@@ -225,6 +225,11 @@ final class PortugueseStrings extends Strings {
   String get settingsGroupLibraryHint => 'aplica apenas a esta biblioteca';
   @override
   String get settingsGroupMaintenance => 'Manutenção';
+  @override
+  String get settingsScopeDevice => 'apenas neste dispositivo';
+  @override
+  String get settingsScopeLibrary =>
+      'para esta biblioteca, em todos os dispositivos';
 
   // Settings home rows.
   @override

@@ -225,6 +225,10 @@ final class CroatianStrings extends Strings {
   String get settingsGroupLibraryHint => 'važi samo za ovu biblioteku';
   @override
   String get settingsGroupMaintenance => 'Održavanje';
+  @override
+  String get settingsScopeDevice => 'samo na ovom uređaju';
+  @override
+  String get settingsScopeLibrary => 'za ovu biblioteku, na svim uređajima';
 
   // Settings home rows.
   @override

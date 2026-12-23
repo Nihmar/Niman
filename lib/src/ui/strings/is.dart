@@ -223,6 +223,10 @@ final class IcelandicStrings extends Strings {
   String get settingsGroupLibraryHint => 'gildir eingöngu fyrir þetta bókasafn';
   @override
   String get settingsGroupMaintenance => 'Úthald';
+  @override
+  String get settingsScopeDevice => 'aðeins á þessu tæki';
+  @override
+  String get settingsScopeLibrary => 'fyrir þetta bókasafn, á öllum tækjum';
 
   // Settings home rows.
   @override

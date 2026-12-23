@@ -222,6 +222,10 @@ final class HungarianStrings extends Strings {
   String get settingsGroupLibraryHint => 'csak ehhez a könyvtárhoz van';
   @override
   String get settingsGroupMaintenance => 'Karbantartás';
+  @override
+  String get settingsScopeDevice => 'csak ezen az eszközön';
+  @override
+  String get settingsScopeLibrary => 'ehhez a könyvtárhoz, minden eszközön';
 
   // Settings home rows.
   @override

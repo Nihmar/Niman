@@ -227,6 +227,11 @@ final class FrenchStrings extends Strings {
       "s'applique uniquement à cette bibliothèque";
   @override
   String get settingsGroupMaintenance => 'Maintenance';
+  @override
+  String get settingsScopeDevice => 'uniquement sur cet appareil';
+  @override
+  String get settingsScopeLibrary =>
+      'pour cette bibliothèque, sur tous les appareils';
 
   // Settings home rows.
   @override

@@ -228,6 +228,11 @@ final class RomanianStrings extends Strings {
   String get settingsGroupLibraryHint => 'se aplică numai acestei biblioteci';
   @override
   String get settingsGroupMaintenance => 'Mentenanță';
+  @override
+  String get settingsScopeDevice => 'numai pe acest dispozitiv';
+  @override
+  String get settingsScopeLibrary =>
+      'pentru această bibliotecă, pe toate dispozitivele';
 
   // Settings home rows.
   @override

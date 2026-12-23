@@ -100,6 +100,10 @@ abstract base class Strings {
   String get settingsGroupLibraryHint;
   String get settingsGroupMaintenance;
 
+  // Under a settings section: where its rows are kept.
+  String get settingsScopeDevice;
+  String get settingsScopeLibrary;
+
   // Settings home rows.
   String get settingsAreaFolders;
   String get settingsAreaTrashHistory;

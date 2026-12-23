@@ -227,6 +227,10 @@ final class SlovenianStrings extends Strings {
   String get settingsGroupLibraryHint => 'veli samo za to knjižnico';
   @override
   String get settingsGroupMaintenance => 'Vzdrževanje';
+  @override
+  String get settingsScopeDevice => 'samo v tej napravi';
+  @override
+  String get settingsScopeLibrary => 'za to knjižnico, v vseh napravah';
 
   // Settings home rows.
   @override

@@ -219,6 +219,10 @@ final class EnglishStrings extends Strings {
   String get settingsGroupLibraryHint => 'applies only to this library';
   @override
   String get settingsGroupMaintenance => 'Maintenance';
+  @override
+  String get settingsScopeDevice => 'only on this device';
+  @override
+  String get settingsScopeLibrary => 'for this library, on every device';
 
   // Settings home rows.
   @override

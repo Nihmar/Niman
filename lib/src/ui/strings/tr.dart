@@ -219,6 +219,10 @@ final class TurkishStrings extends Strings {
   String get settingsGroupLibraryHint => 'yalnızca bu kütüphaneye uygulanır';
   @override
   String get settingsGroupMaintenance => 'Bakım';
+  @override
+  String get settingsScopeDevice => 'yalnızca bu cihazda';
+  @override
+  String get settingsScopeLibrary => 'bu kütüphane için, tüm cihazlarda';
 
   // Settings home rows.
   @override

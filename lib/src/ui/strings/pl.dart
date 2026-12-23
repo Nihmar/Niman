@@ -227,6 +227,11 @@ final class PolishStrings extends Strings {
   String get settingsGroupLibraryHint => 'dotyczy tylko tej biblioteki';
   @override
   String get settingsGroupMaintenance => 'Konserwacja';
+  @override
+  String get settingsScopeDevice => 'tylko na tym urządzeniu';
+  @override
+  String get settingsScopeLibrary =>
+      'dla tej biblioteki, na wszystkich urządzeniach';
 
   // Settings home rows.
   @override

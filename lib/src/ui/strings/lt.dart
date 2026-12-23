@@ -226,6 +226,10 @@ final class LithuanianStrings extends Strings {
   String get settingsGroupLibraryHint => 'taiko tik šiai bibliotekai';
   @override
   String get settingsGroupMaintenance => 'Priežiūra';
+  @override
+  String get settingsScopeDevice => 'tik šiame įrenginyje';
+  @override
+  String get settingsScopeLibrary => 'šiai bibliotekai, visuose įrenginiuose';
 
   // Settings home rows.
   @override

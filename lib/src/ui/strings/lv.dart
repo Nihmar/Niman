@@ -222,6 +222,10 @@ final class LatvianStrings extends Strings {
   String get settingsGroupLibraryHint => 'piemērojams tikai šai bibliotēkai';
   @override
   String get settingsGroupMaintenance => 'Apkope';
+  @override
+  String get settingsScopeDevice => 'tikai šajā ierīcē';
+  @override
+  String get settingsScopeLibrary => 'šai bibliotēkai, visās ierīcēs';
 
   // Settings home rows.
   @override

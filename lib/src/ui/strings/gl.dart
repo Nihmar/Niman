@@ -225,6 +225,11 @@ final class GalicianStrings extends Strings {
   String get settingsGroupLibraryHint => 'aplícase só a esta biblioteca';
   @override
   String get settingsGroupMaintenance => 'Mantemento';
+  @override
+  String get settingsScopeDevice => 'só neste dispositivo';
+  @override
+  String get settingsScopeLibrary =>
+      'para esta biblioteca, en todos os dispositivos';
 
   // Settings home rows.
   @override

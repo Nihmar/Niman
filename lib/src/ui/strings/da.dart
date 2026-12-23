@@ -223,6 +223,10 @@ final class DanishStrings extends Strings {
   String get settingsGroupLibraryHint => 'gælder kun for dette bibliotek';
   @override
   String get settingsGroupMaintenance => 'Vedligeholdelse';
+  @override
+  String get settingsScopeDevice => 'kun på denne enhed';
+  @override
+  String get settingsScopeLibrary => 'for dette bibliotek, på alle enheder';
 
   // Settings home rows.
   @override

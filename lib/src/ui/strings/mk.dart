@@ -225,6 +225,10 @@ final class MacedonianStrings extends Strings {
   String get settingsGroupLibraryHint => 'важи само за оваа библиотека';
   @override
   String get settingsGroupMaintenance => 'Одржување';
+  @override
+  String get settingsScopeDevice => 'само на овој уред';
+  @override
+  String get settingsScopeLibrary => 'за оваа библиотека, на сите уреди';
 
   // Settings home rows.
   @override

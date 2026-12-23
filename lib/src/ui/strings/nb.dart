@@ -221,6 +221,10 @@ final class NorwegianStrings extends Strings {
   String get settingsGroupLibraryHint => 'gjelder bare for dette biblioteket';
   @override
   String get settingsGroupMaintenance => 'Vedlikehold';
+  @override
+  String get settingsScopeDevice => 'bare på denne enheten';
+  @override
+  String get settingsScopeLibrary => 'for dette biblioteket, på alle enheter';
 
   // Settings home rows.
   @override

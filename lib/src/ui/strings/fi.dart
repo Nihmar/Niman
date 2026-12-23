@@ -220,6 +220,10 @@ final class FinnishStrings extends Strings {
   String get settingsGroupLibraryHint => 'pätee vain tähän kirjastoon';
   @override
   String get settingsGroupMaintenance => 'Ylläpito';
+  @override
+  String get settingsScopeDevice => 'vain tällä laitteella';
+  @override
+  String get settingsScopeLibrary => 'tälle kirjastolle, kaikilla laitteilla';
 
   // Settings home rows.
   @override
