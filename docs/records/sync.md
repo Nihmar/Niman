@@ -289,7 +289,8 @@ deletes** on either side; it shows a summary before it starts.
 
 The library state files (`libraryStateFiles`: `.niman/settings.json`,
 `.niman/counters.json`, `.niman/dictionary.txt`, `.niman/reading.json`,
-`.niman/review.json`, `.niman/books.json`) are never deleted either: *deleted | same*
+`.niman/review.json`, `.niman/books.json`, `.niman/activity.json`) are never
+deleted either: *deleted | same*
 downloads and *same | deleted* uploads. A missing settings file is never
 what the user meant, and treating it as a deletion let one device that
 lost its copy delete it on the server, after which every other device
@@ -641,7 +642,11 @@ one runs joins it and gets the same report, saying that it joined.
      by book the same way, the later `at` winning a book both sides changed;
      `review.json` (#533) merges the same way card by card (a deck's cards
      are the entries inside its note's), the later review of a card
-     winning by its own `at`.
+     winning by its own `at`;
+     `activity.json` (#1576) merges entry by entry: an entry is a month of
+     one device, which only that device writes, so both sides' are in and
+     neither replaces the other. The `activity` answer in `settings.json`
+     merges kind by kind, and keeps the earlier of the two sides' days.
      A side that does not parse is not merged either: both sides stay and
      the path is reported. Anything else is left untouched on both sides
      and reported, with the pinned base, for the merge (step 7).

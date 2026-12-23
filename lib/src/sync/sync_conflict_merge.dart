@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 
+import 'package:niman/src/activity/activity_store.dart';
 import 'package:niman/src/calendar/calendar_store.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/diff/calendar_merge.dart';
@@ -163,7 +164,8 @@ final class SyncConflictMerger {
   /// Merges a library state file ([mergeSettingsJson] key by key, for the
   /// settings and for the Home's tiles (#535), [mergeCountersJson],
   /// [mergeWordList] word by word, [mergeReadingJson] and
-  /// [mergeBooksJson] book by book, [mergeReviewJson] card by card) and writes
+  /// [mergeBooksJson] book by book, [mergeReviewJson] card by card,
+  /// [mergeActivityJson] device by device) and writes
   /// the result on whichever side lacks it; [_StateMerge.notJson] when a
   /// JSON side does not parse, and [_StateMerge.clockDecides] when a settings
   /// key or a Home tile both sides changed differently, which only the file
@@ -220,6 +222,12 @@ final class SyncConflictMerger {
       text = mergeBooksJson(base: base, local: localText, remote: remoteText);
     } else if (d.path == ReviewStore.filePath) {
       text = mergeReviewJson(base: base, local: localText, remote: remoteText);
+    } else if (d.path == ActivityStore.filePath) {
+      text = mergeActivityJson(
+        base: base,
+        local: localText,
+        remote: remoteText,
+      );
     } else {
       text = mergeCountersJson(local: localText, remote: remoteText);
     }
