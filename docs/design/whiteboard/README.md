@@ -1,6 +1,6 @@
 # Whiteboards — the screens, and the decisions
 
-The mockups #1607 was agreed on 2026-12-23, before any code, in `html/`. They
+The mockups #1607 was agreed against (2026-12-23), before any code, in `html/`. They
 are drawn to look like Niman, in the Night palette of
 `lib/src/ui/theme/niman.dart`, with invented content; where a mockup and the app
 disagree, the app is what ships. How it works is
