@@ -1,7 +1,9 @@
 /// The marks the inline writer puts where a page's formatting begins and
 /// ends, and their Markdown once the whole run is known: two of a kind that
-/// touch are one.
+/// touch are one, and what stands at the start of a line is seen there.
 library;
+
+import 'package:niman/src/markdown/text_escape.dart';
 
 /// A formatting whose marker in Markdown is a run of characters, which two
 /// markers side by side would make a longer run of: `**a****b**` is no
@@ -68,7 +70,13 @@ abstract final class InlineMarks {
           .replaceAll(mark.open, mark.syntax)
           .replaceAll(mark.close, mark.syntax);
     }
-    return text.replaceAll(lineBreak, line ? ' ' : '\\\n');
+    if (line) return text.replaceAll(lineBreak, ' ');
+    // A line after a break opens a list as one after a blank line does.
+    final lines = text.split(lineBreak);
+    return [
+      lines.first,
+      for (final next in lines.skip(1)) escapeMarkdownLineStart(next),
+    ].join('\\\n');
   }
 
   static String _codeSpan(String code) =>

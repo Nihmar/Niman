@@ -135,6 +135,21 @@ void main() {
       expect(markdown('<p>a<em><br/></em>b</p>'), 'a\\\nb');
     });
 
+    test('a line after a hard break opens no list', () {
+      expect(
+        markdown('<p>a<br/>- b<br/> 1. c<br/>2) d<br/>+ e</p>'),
+        'a\\\n\\- b\\\n1\\. c\\\n2\\) d\\\n\\+ e',
+      );
+      expect(markdown('<ul><li>a<br/>- b</li></ul>'), '- a\\\n\\- b');
+      expect(markdown('<p>a<br/>::: b</p>'), 'a\\\n\\::: b');
+      // Where a break is a space there is no line to open.
+      expect(markdown('<h2>a<br/>- b</h2>'), '## a - b');
+      expect(
+        markdown('<table><tr><td>a<br/>1. b</td></tr></table>'),
+        '| a 1. b |\n| --- |',
+      );
+    });
+
     test('a backslash before a hard break stays a backslash', () {
       expect(markdown(r'<p>a\<br/> b</p>'), 'a\\\\\\\nb');
     });

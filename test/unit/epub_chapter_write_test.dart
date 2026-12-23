@@ -127,6 +127,15 @@ void main() {
         '<p><i>una riga<br/>due righe<br/></i>basta</p>',
       );
     });
+
+    test('a line after a break that opens as a list does', () {
+      replaced(
+        '<p>disse:<br/>- vieni<br/>1. mare</p>',
+        'vieni',
+        'vai',
+        '<p>disse:<br/>- vai<br/>1. mare</p>',
+      );
+    });
   });
 
   group('formatting', () {
