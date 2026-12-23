@@ -16,6 +16,7 @@ library;
 // ignore_for_file: public_member_api_docs
 
 import 'package:flutter/widgets.dart';
+import 'package:niman/src/activity/activity_choice.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 
 /// The key of every settings row that can be searched for.
@@ -97,6 +98,7 @@ abstract final class SettingsKeys {
   static const newCardsPerDay = Key('new-cards-per-day-setting');
   static const suspendLeeches = Key('suspend-leeches-setting');
   static const resetAllReviews = Key('reset-all-reviews-setting');
+  static Key recorded(ActivityKind kind) => Key('record-${kind.name}-setting');
   static const navigationScope = Key('navigation-scope-setting');
   static const navigationStart = Key('navigation-start-setting');
   static const navigationPhoneBar = Key('navigation-phone-bar-setting');

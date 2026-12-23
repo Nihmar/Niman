@@ -30,4 +30,5 @@ String featureName(LibraryFeature feature) => switch (feature) {
   LibraryFeature.ocr => AppStrings.featureNameOcr,
   LibraryFeature.home => AppStrings.featureNameHome,
   LibraryFeature.widgets => AppStrings.featureNameWidgets,
+  LibraryFeature.statistics => AppStrings.studyStatsTitle,
 };

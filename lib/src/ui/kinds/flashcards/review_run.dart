@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:flutter/foundation.dart';
+import 'package:niman/src/activity/activity_feed.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/flashcards/deck.dart';
 import 'package:niman/src/flashcards/grade.dart';
@@ -48,41 +49,68 @@ final class ReviewRun extends ChangeNotifier {
   /// library-relative path; null when there is none to look for.
   final Future<String?> Function()? nextDeck;
 
+  /// Whether its time counts: it is on screen with cards left (#1576).
+  bool _on = false;
+
+  /// The study is on screen, or back on it.
+  void begin() => _moved();
+
+  /// The study is closed.
+  void end() {
+    if (!_on) return;
+    _on = false;
+    ActivityFeed.tell(StudyLeft(root));
+  }
+
+  /// The user did something in the study: its time goes on, up to the last
+  /// card.
+  void _moved() {
+    if (session.isDone) return end();
+    _on = true;
+    ActivityFeed.tell(StudyMoved(root));
+  }
+
   /// Shows the answer.
   void show() {
     if (session.isDone || session.answerShown) return;
     session.show();
+    _moved();
     notifyListeners();
   }
 
   /// Grades the card on show; nothing before its answer is.
   void grade(Grade grade) {
     if (session.isDone || !session.answerShown) return;
-    _write(session.grade(grade));
+    _write(() => session.grade(grade));
   }
 
   /// Suspends the card on show (#1484): out of study until it is resumed.
   void suspend() {
     if (session.isDone) return;
-    _write(session.suspendCurrent());
+    _write(session.suspendCurrent);
   }
 
   /// Buries the card on show until tomorrow.
   void bury() {
     if (session.isDone) return;
-    _write(session.buryCurrent());
+    _write(session.buryCurrent);
   }
 
   /// Takes the last grade back.
   void undo() {
     if (session.undoable == 0) return;
-    _write(session.undo());
+    _write(session.undo);
   }
 
-  void _write(List<StateWrite> writes) {
-    for (final write in writes) {
+  void _write(List<StateWrite> Function() act) {
+    final before = session.summary.reviewed;
+    for (final write in act()) {
       unawaited(reviews.write(root, write.path, write.key, write.state));
     }
+    // Fewer than before when a grade is taken back.
+    final cards = session.summary.reviewed - before;
+    if (cards != 0) ActivityFeed.tell(CardsReviewed(root, cards));
+    _moved();
     notifyListeners();
   }
 }

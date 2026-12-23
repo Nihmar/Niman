@@ -51,6 +51,10 @@ List<FeatureSection> featureSections() => [
   ),
   (
     title: AppStrings.featuresSectionAround,
-    features: [LibraryFeature.home, LibraryFeature.widgets],
+    features: [
+      LibraryFeature.home,
+      LibraryFeature.widgets,
+      LibraryFeature.statistics,
+    ],
   ),
 ];

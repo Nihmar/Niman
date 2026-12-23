@@ -241,10 +241,13 @@ final class NoteEditCommands {
   /// lines either side: the palette's and the shell's inserts.
   void insertSnippetAtCaret(String markdown) {
     if (!canInsert()) return;
-    run(
-      (text, selection) =>
-          insertSnippet(text: text, selection: selection, snippet: markdown),
-      context: 1,
+    // A template or an example: words nobody wrote here.
+    surface()?.notWritten(
+      () => run(
+        (text, selection) =>
+            insertSnippet(text: text, selection: selection, snippet: markdown),
+        context: 1,
+      ),
     );
   }
 

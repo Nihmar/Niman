@@ -17,6 +17,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show TextSelection;
+import 'package:niman/src/activity/written_words.dart';
 import 'package:niman/src/editor/highlighting.dart';
 import 'package:niman/src/editor/md_editing.dart';
 import 'package:niman/src/editor/outline.dart';
@@ -62,6 +63,22 @@ final class MarkdownSurfaceController {
   /// when a reader asks, and none after a pause in the typing
   /// ([WordCount]).
   final WordCount words;
+
+  /// How many of them were written here ([WrittenWords]).
+  final WrittenWords _written = WrittenWords();
+
+  /// Follows [edit], already made to [buffer], in the word count, and returns
+  /// how many more words were written with it, or fewer.
+  int countEdit(SourceEdit edit) {
+    final before = words.words;
+    words.edited(edit, buffer);
+    return _written.edited(words.words - before, history.position);
+  }
+
+  /// Makes [edit], a call of this controller's, with text that nobody wrote
+  /// here: a paste, a template, a restored copy, or a [cut].
+  void notWritten(void Function() edit, {bool cut = false}) =>
+      _written.notWritten(edit, cut: cut);
 
   /// The revision [buffer] is at: what a caller compares to know whether
   /// what it derived from the note is still current.

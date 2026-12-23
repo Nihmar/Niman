@@ -9,6 +9,7 @@ library;
 
 import 'dart:async';
 
+import 'package:niman/src/activity/activity_feed.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/position_store.dart';
 import 'package:niman/src/reading/reading_positions.dart';
@@ -19,17 +20,23 @@ final class ReadingTracker {
   /// Follows the document at [path], an absolute path, among [positions];
   /// null positions, or a path outside their library, keep nothing.
   new(ReadingPositions? positions, String path)
-    : this.keyed(positions, positions?.keyOf(path));
+    : _store = positions,
+      _key = positions?.keyOf(path),
+      _root = positions?.root;
 
   /// Follows the document under a key among the positions of a store; a
   /// null store or key keeps nothing.
-  new keyed(this._store, this._key);
+  new keyed(this._store, this._key) : _root = null;
 
   /// How long the reader rests before the place is written down.
   static const Duration restDelay = Duration(seconds: 1);
 
   final PositionStore? _store;
   final String? _key;
+
+  /// The library the document is in, whose reading time it counts in
+  /// (#1576); null for one outside any.
+  final String? _root;
 
   /// Whether the document was set where it was left: moves before are the
   /// view settling, not the reader.
@@ -59,6 +66,7 @@ final class ReadingTracker {
   void placed(BookLocation? location) {
     _saved = location;
     _placed = true;
+    _tellMoved();
   }
 
   /// The document is read again from [start], null while it is being opened:
@@ -73,6 +81,7 @@ final class ReadingTracker {
   /// The reader is at [here].
   void moved(BookLocation here, {double? progress}) {
     if (!_placed || _key == null) return;
+    _tellMoved();
     _timer?.cancel();
     if (here.isNear(_saved)) {
       _unsaved = null;
@@ -80,12 +89,25 @@ final class ReadingTracker {
     }
     _unsaved = here;
     _unsavedProgress = progress;
-    _timer = Timer(restDelay, flush);
+    _timer = Timer(restDelay, _write);
   }
 
   /// Writes down where the reader moved to, if they moved: the pane is
   /// letting the document go.
   void flush() {
+    _write();
+    if (_root case final root? when _placed && _key != null) {
+      ActivityFeed.tell(ReaderLeft(root));
+    }
+  }
+
+  void _tellMoved() {
+    if (_root case final root? when _key != null) {
+      ActivityFeed.tell(ReaderMoved(root));
+    }
+  }
+
+  void _write() {
     _timer?.cancel();
     final here = _unsaved;
     final progress = _unsavedProgress;

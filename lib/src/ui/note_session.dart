@@ -343,11 +343,13 @@ final class NoteSession extends ChangeNotifier {
     disk.adoptReread(read);
     if (body == text.text) return;
     final caret = surface.selection;
-    surface.applyEdit(
-      body,
-      TextSelection(
-        baseOffset: caret.anchor.clamp(0, body.length),
-        extentOffset: caret.extent.clamp(0, body.length),
+    surface.notWritten(
+      () => surface.applyEdit(
+        body,
+        TextSelection(
+          baseOffset: caret.anchor.clamp(0, body.length),
+          extentOffset: caret.extent.clamp(0, body.length),
+        ),
       ),
     );
     // The disk holds this text: nothing is owed, until an undo brings the

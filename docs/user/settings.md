@@ -17,7 +17,7 @@ recognition, transcription, dictionaries, help and info.
 
 **Library**, under the open library's name, applies only to it: sync, features,
 look and reading, editor, folders and paths, navigation, journal and calendar,
-study, catalogs, trash and history, index and search, and import, convert,
+study, statistics, catalogs, trash and history, index and search, and import, convert,
 export. Its pages carry the library's name under their title. Where a page has
 settings that stay on this device beside others that travel with the library,
 the heading of each section says which: *only on this device*, or *for this
@@ -69,8 +69,8 @@ why where its description was: *Turn on “Readable line length” first*.
 **Settings → Features** switches the
 macro features of the open library on and off: search, quick note,
 templates, web capture, todo, journal, calendar, the note kinds, the PDF,
-EPUB and comic readers, annotations, text recognition, Home and the Android
-widgets. Four presets (Everything, Writing, Notes only, Tasks & journal)
+EPUB and comic readers, annotations, text recognition, Home, the Android
+widgets and the statistics. Four presets (Everything, Writing, Notes only, Tasks & journal)
 set the switches in one tap. An area of a feature that is off is not listed
 here, nor found by the search at the top (Journal and calendar goes only
 when Todo is off as well as the two it is named after), and neither is a row of it inside an area that
@@ -94,6 +94,13 @@ when a new day begins), **Calendar** (which tab an entry opens in, how the times
 of the events read, and the import and the export of the events as `.ics`), and
 **Reminders** (the tags in a notification), which Todo and Calendar share. See
 [journal](journal.md) and [tasks](tasks.md#reminders).
+
+### Statistics
+
+**Settings → Statistics** has the three switches of what the library records of
+your activity: *Reading time*, *Study* and *Words written*. They are the ones
+the page asks about the first time it is opened, and they travel with the
+library ([statistics](statistics.md#what-is-recorded-if-you-say-so)).
 
 ### Index and search
 
@@ -205,7 +212,7 @@ to the switch. A place hidden from the rail of a computer (below) is hidden on
 the phones that share the library too.
 
 They start in this order: Home, Notes, Todo and Journal in the bar;
-[Books](shelf.md), Study and Settings under More; Search and Quick note
+[Books](shelf.md), Study, [Statistics](statistics.md) and Settings under More; Search and Quick note
 hidden: the [search box](search.md#one-search) in the title bar and **New** are
 the way to them (Search is also `Ctrl+Shift+F`, Quick note `Ctrl+8`). Until you
 choose, the bar is the first four places of the order that are shown. An
@@ -226,10 +233,10 @@ gives way, and the row is greyed, saying why, when the place cannot be hidden
 The places mean different things on a wide window: Notes, Search (and the tag
 tree behind it) and [Study](flashcards.md#study-the-decks) are **sidebar
 views** — they swap what the left panel shows while the open notes and the
-right panel stay — and Home, Todo, the Journal and Books are **content
+right panel stay — and Home, Todo, the Journal, Books and Statistics are **content
 destinations**, opening as a pinned tab in the focused pane; each has the left
 column that suits it — Todo its task views, the Journal its month and its latest
-entries, Books the read states and the catalogs, Home none —
+entries, Books the read states and the catalogs, Home and Statistics none —
 ([platforms](platforms.md#destinations)).
 
 A hidden destination is still in the command palette (*Go to: …*) and
@@ -294,6 +301,7 @@ sync) in `.niman/settings.json`.
 | `lintRulesOn` | [] | The #72 rules off by default turned on, by id (`hard-breaks-as-paragraphs`), chosen in the same place |
 | `spellDictionaries` | [] (= locale default) | Spellcheck dictionaries, selection order: hunspell's on Linux, the system's languages (`it-IT`) on Windows, macOS and iOS. They are also the languages whose [other forms of a word](search.md#other-forms-of-a-word) Search finds |
 | `reminderShowTokens` | false | Keep `+`/`@`/`#` markers in reminder notifications |
+| `activity` | none (= never asked) | What the library records for its [statistics](statistics.md), and the day each thing was first turned on: `{"reading": {"on": true, "since": "2026-12-23"}, "study": …, "words": …}` |
 | `journalFolder` | `Journal` | Where the [journal](journal.md)'s entries go (empty = the root) |
 | `journalEntryName` | `YYYY/MM/YYYY-MM-DD` | An entry's name: `YYYY` `MM` `M` `DD` `D`, `/` for a folder, `'quoted'` text |
 | `journalTemplate` | none (= a heading with the date) | The template an entry is made from, library-relative |

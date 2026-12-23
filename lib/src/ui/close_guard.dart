@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/core/exit_work.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/ui/close_to_tray.dart';
 import 'package:niman/src/ui/mac_quit.dart';
@@ -17,7 +18,8 @@ import 'package:path/path.dart' as p;
 /// is told to prevent the close; a close request then asks before the
 /// window goes away (Save and close / Cancel). Where the platform has no
 /// close surface to guard (Android's [NoopWindowController]), everything
-/// here is inert.
+/// here is inert. What the app owes the disk besides ([ExitWork]) is written
+/// before the window goes, and nothing is asked for it.
 ///
 /// With close-to-tray on, the prevent flag stays on whatever the notes
 /// say, and a close request hides the window: nothing is saved or asked,
@@ -74,6 +76,7 @@ final class _CloseGuardState extends State<CloseGuard> {
   void initState() {
     super.initState();
     widget.tracker.addListener(_syncPrevent);
+    ExitWork.owed.addListener(_syncPrevent);
     CloseToTray.enabled.addListener(_syncPrevent);
     CloseToTray.trayShown.addListener(_syncPrevent);
     CloseToTray.quitRequests.addListener(_onQuitRequested);
@@ -104,6 +107,7 @@ final class _CloseGuardState extends State<CloseGuard> {
     CloseToTray.trayShown.removeListener(_syncPrevent);
     CloseToTray.quitRequests.removeListener(_onQuitRequested);
     widget.tracker.removeListener(_syncPrevent);
+    ExitWork.owed.removeListener(_syncPrevent);
     super.dispose();
   }
 
@@ -114,7 +118,10 @@ final class _CloseGuardState extends State<CloseGuard> {
   void _syncPrevent() {
     // Close-to-tray needs the flag on at all times: without it the OS
     // closes the window instead of reporting the request to hide it.
-    final prevent = widget.tracker.hasUnsaved || CloseToTray.active;
+    // What is owed to the disk is written before the window goes, which takes
+    // the close being reported too.
+    final prevent =
+        widget.tracker.hasUnsaved || CloseToTray.active || ExitWork.owed.value;
     if (prevent == _preventOn) return;
     _preventOn = prevent;
     if (_platformOff) return;
@@ -156,8 +163,10 @@ final class _CloseGuardState extends State<CloseGuard> {
     _onCloseRequested();
   }
 
-  /// Turns the prevent flag off and closes the window for real.
+  /// Writes what is still owed, turns the prevent flag off and closes the
+  /// window for real.
   Future<void> _finishClose() async {
+    await ExitWork.run();
     try {
       await widget.window.setPreventClose(prevent: false);
       await widget.window.close();

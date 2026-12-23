@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/editor/list_indent.dart';
 import 'package:niman/src/editor/list_window.dart';
 import 'package:niman/src/editor/md_editing.dart';
+import 'package:niman/src/editor/word_count_index.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/markdown/surface_controller.dart';
@@ -178,6 +179,74 @@ void main() {
         );
       }
     }
+  });
+
+  group('the words written (#1576)', () {
+    late MarkdownSurfaceController surface;
+    late int written;
+    void open(String text) {
+      final buffer = SourceBuffer.fromText(text);
+      surface = MarkdownSurfaceController(buffer, words: WordCount.of(buffer))
+        ..onChanged = (edit) => written += surface.countEdit(edit);
+      written = 0;
+    }
+
+    void insert(int at, String text) => surface.replaceRange(at, at, text);
+    void bring(int at, String text) =>
+        surface.notWritten(() => surface.replaceRange(at, at, text));
+    void cut(int start, int end) => surface.notWritten(
+      () => surface.replaceRange(start, end, ''),
+      cut: true,
+    );
+
+    test('are the growth of the note, and never less than none', () {
+      open('one two three');
+      insert(13, ' four five');
+      expect(written, 2);
+      surface.replaceRange(0, 8, '');
+      expect(written, 0);
+      surface.replaceRange(0, surface.buffer.length, '');
+      expect(written, 0, reason: 'what was there was not written now');
+      insert(0, 'six seven');
+      expect(written, 0, reason: 'the note is still smaller than it was');
+    });
+
+    test('leave out what was brought in, undone and redone too', () {
+      open('one');
+      insert(3, ' two');
+      bring(7, ' a pasted sentence of six words');
+      expect(written, 1);
+      insert(surface.buffer.length, ' three');
+      expect(written, 2);
+      surface.undo();
+      expect(written, 1);
+      surface.undo();
+      expect(written, 1, reason: 'the paste was never written');
+      surface.undo();
+      expect(written, 0);
+      for (var i = 0; i < 3; i++) {
+        surface.redo();
+      }
+      expect(written, 2);
+    });
+
+    test('are not lost by moving them: cut, and pasted back', () {
+      open('');
+      insert(0, 'one two three four');
+      cut(3, 13);
+      expect(surface.buffer.text, 'one four');
+      expect(written, 2);
+      bring(8, ' two three');
+      expect(written, 4);
+      bring(0, 'five six ');
+      expect(written, 4, reason: 'it was given back once');
+      for (var i = 0; i < 3; i++) {
+        surface.undo();
+      }
+      expect(written, 4, reason: 'nothing was cut');
+      surface.redo();
+      expect(written, 2);
+    });
   });
 
   group('applyEdit', () {

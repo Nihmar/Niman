@@ -6218,6 +6218,87 @@ final class GalicianStrings extends Strings {
   @override
   String get studyStatsToday => 'Hoxe';
   @override
+  String get statisticsWeek => 'Semana';
+  @override
+  String get statisticsMonth => 'Mes';
+  @override
+  String get statisticsYear => 'Ano';
+  @override
+  String get statisticsTasks => 'Tarefas feitas';
+  @override
+  String get statisticsJournal => 'Días de diario';
+  @override
+  String get statisticsBooks => 'Libros rematados';
+  @override
+  String get statisticsReading => 'Tempo de lectura';
+  @override
+  String get statisticsStudy => 'Tempo de estudo';
+  @override
+  String get statisticsCards => 'Tarxetas repasadas';
+  @override
+  String get statisticsWords => 'Palabras escritas';
+  @override
+  String get statisticsNotes => 'Notas creadas';
+  @override
+  String statisticsSince(String date) => 'desde o $date';
+  @override
+  String statisticsHours(int hours) => '$hours h';
+  @override
+  String get statisticsFromFiles =>
+      'As tarefas, os días de diario e os libros rematados cóntanse a '
+      'partir dos teus ficheiros, ata onde chegan.';
+  @override
+  String get statisticsFromRecord =>
+      'Os demais números cóntanse desde o día en que se activou o '
+      'rexistro.';
+  @override
+  String get statisticsNothing => 'Nada neste día';
+  @override
+  String statisticsActiveDays(int days) => 'Días activos: $days';
+  @override
+  String get statisticsLess => 'Menos';
+  @override
+  String get statisticsMore => 'Máis';
+  @override
+  String get statisticsRecorded => 'Que se rexistra';
+  @override
+  String get statisticsAskTitle =>
+      'Rexistrar a túa actividade nesta biblioteca?';
+  @override
+  String get statisticsAskBody =>
+      'Niman xa conta as tarefas, os días de diario e os libros '
+      'rematados a partir dos teus ficheiros. Isto só o pode contar '
+      'desde agora:';
+  @override
+  String get statisticsReadingHint => 'Minutos ao día, en libros, PDF e cómics';
+  @override
+  String get statisticsStudyHint => 'Minutos e tarxetas ao día';
+  @override
+  String get statisticsWordsHint =>
+      'Palabras escritas e notas creadas ao día, en todas as notas';
+  @override
+  String get statisticsAskPrivacy =>
+      'Só se gardan totais diarios, no cartafol da biblioteca: sen '
+      'títulos nin texto. Sincronízanse coa biblioteca. Nunha '
+      'biblioteca compartida son os de todos xuntos, sen nomes.';
+  @override
+  String get statisticsRecord => 'Rexistrar';
+  @override
+  String get statisticsPrevious => 'Período anterior';
+  @override
+  String get statisticsNext => 'Período seguinte';
+  @override
+  String get featureAboutStatistics =>
+      'Tarefas feitas, días de diario, libros rematados, e o tempo e '
+      'as palabras que lle deixes contar';
+  @override
+  String get featureOffStatistics =>
+      'Desactivado: sen páxina, e non se rexistra nada. O rexistrado '
+      'queda';
+  @override
+  String get settingsWordsStatistics =>
+      'actividade, seguimento, tempo de lectura, palabras, privacidade';
+  @override
   String get settingsNewCardsPerDay => 'Tarxetas novas ao día';
   @override
   String get settingsNewCardsPerDayHint =>

@@ -10,6 +10,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/activity/activity_feed.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/flashcards/card_edits.dart';
 import 'package:niman/src/library/new_item_folder.dart';
@@ -75,6 +76,13 @@ final class ShellCreateFlow {
   /// Reports what was created; the shell opens it.
   final void Function(CreatedItem item) onCreated;
 
+  /// A note was made by hand: it counts as one (#1576), and the shell opens
+  /// it.
+  void _made(CreatedItem note) {
+    ActivityFeed.noteMade(controller.root);
+    onCreated(note);
+  }
+
   /// A plain Markdown note in [parent] (default: where the library's
   /// rule puts new notes).
   Future<void> createNote(BuildContext context, {String? parent}) async {
@@ -92,7 +100,7 @@ final class ShellCreateFlow {
         parentPath: folder,
         name: name,
       );
-      onCreated((path: row.path, isDir: false, hasKind: false));
+      _made((path: row.path, isDir: false, hasKind: false));
     });
   }
 
@@ -103,7 +111,7 @@ final class ShellCreateFlow {
       parentPath: newItemRule.folder,
       name: name,
     );
-    onCreated((path: row.path, isDir: false, hasKind: false));
+    _made((path: row.path, isDir: false, hasKind: false));
   });
 
   /// A list note (T-TK-06): a note with `type: list` frontmatter in the
@@ -123,7 +131,7 @@ final class ShellCreateFlow {
         name: name,
         content: listNoteContent(),
       );
-      onCreated((path: row.path, isDir: false, hasKind: true));
+      _made((path: row.path, isDir: false, hasKind: true));
     });
   }
 
@@ -144,7 +152,7 @@ final class ShellCreateFlow {
         name: name,
         content: audioNoteContent(),
       );
-      onCreated((path: row.path, isDir: false, hasKind: true));
+      _made((path: row.path, isDir: false, hasKind: true));
     });
   }
 
@@ -166,7 +174,7 @@ final class ShellCreateFlow {
         name: name,
         content: slidesNoteContent(name),
       );
-      onCreated((path: row.path, isDir: false, hasKind: true));
+      _made((path: row.path, isDir: false, hasKind: true));
     });
   }
 
@@ -187,7 +195,7 @@ final class ShellCreateFlow {
         name: name,
         content: flashcardNoteContent(),
       );
-      onCreated((path: row.path, isDir: false, hasKind: true));
+      _made((path: row.path, isDir: false, hasKind: true));
     });
   }
 
@@ -208,7 +216,7 @@ final class ShellCreateFlow {
         name: name,
         content: kanbanNoteContent(),
       );
-      onCreated((path: row.path, isDir: false, hasKind: true));
+      _made((path: row.path, isDir: false, hasKind: true));
     });
   }
 

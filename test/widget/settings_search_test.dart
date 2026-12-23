@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/activity/activity_choice.dart';
 import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
@@ -738,6 +739,7 @@ final _everyRow = <Key>{
   SettingsKeys.newCardsPerDay,
   SettingsKeys.suspendLeeches,
   SettingsKeys.resetAllReviews,
+  for (final kind in ActivityKind.values) SettingsKeys.recorded(kind),
   SettingsKeys.navigationScope,
   SettingsKeys.navigationStart,
   SettingsKeys.navigationPhoneBar,

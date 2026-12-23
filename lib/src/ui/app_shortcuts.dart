@@ -348,6 +348,9 @@ enum AppCommand {
   /// Select the Journal tab: the calendar.
   tabJournal,
 
+  /// Select the Statistics tab (#1576).
+  tabStatistics,
+
   /// Add an OPDS catalog to the library (#1520).
   addCatalog,
 

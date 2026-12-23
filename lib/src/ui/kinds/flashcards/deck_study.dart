@@ -68,4 +68,5 @@ Future<void> studyDecks(
     ),
   );
   await (replace ? navigator.pushReplacement(route) : navigator.push(route));
+  run.end();
 }

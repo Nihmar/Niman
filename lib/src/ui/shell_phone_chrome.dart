@@ -293,6 +293,7 @@ final class ShellPhoneChrome {
     ShellTab.study => AppStrings.tabStudy,
     ShellTab.shelf => AppStrings.tabShelf,
     ShellTab.journal => AppStrings.paletteGroupJournal,
+    ShellTab.statistics => AppStrings.studyStatsTitle,
   };
 
   /// What the `+` does: opens the New sheet, or makes a place's own thing.

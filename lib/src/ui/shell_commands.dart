@@ -422,6 +422,8 @@ final class ShellCommands {
       AppCommand.tabStudy: () => tabs.destinationSelected(ShellTab.study),
       AppCommand.tabShelf: () => tabs.destinationSelected(ShellTab.shelf),
       AppCommand.tabJournal: () => tabs.destinationSelected(ShellTab.journal),
+      AppCommand.tabStatistics: () =>
+          tabs.destinationSelected(ShellTab.statistics),
       AppCommand.addCatalog: () =>
           unawaited(addCatalogFlow(context(), controller)),
       AppCommand.togglePreview: shown.togglePreview,

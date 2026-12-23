@@ -1,10 +1,12 @@
 // T-PP-11: the close guard over a fake window — it asks before closing
 // while a tracked note is dirty, stays out of the way when clean, and
 // degrades to tracking only when the platform is unavailable.
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/core/exit_work.dart';
 import 'package:niman/src/ui/close_guard.dart';
 import 'package:niman/src/ui/close_to_tray.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -203,6 +205,27 @@ void main() {
     await tester.pump();
 
     expect(find.byType(AlertDialog), findsNothing);
+    expect(window.closeCalls, 1);
+  });
+
+  testWidgets('what is owed is written before the window goes, unasked '
+      '(#1576)', (tester) async {
+    final window = FakeWindowController();
+    await tester.pumpWidget(_host(UnsavedTracker(), window));
+    await tester.pump();
+    final written = Completer<void>();
+    final owner = Object();
+    ExitWork.owe(owner, () => written.future);
+    addTearDown(() => ExitWork.settled(owner));
+    await tester.pump();
+    expect(window.preventHistory, [true], reason: 'the OS must report');
+
+    window.onCloseRequested!();
+    await tester.pump();
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(window.closeCalls, 0, reason: 'the write is not done');
+    written.complete();
+    await tester.pump();
     expect(window.closeCalls, 1);
   });
 

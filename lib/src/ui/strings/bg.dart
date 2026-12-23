@@ -6206,6 +6206,86 @@ final class BulgarianStrings extends Strings {
   @override
   String get studyStatsToday => 'Днес';
   @override
+  String get statisticsWeek => 'Седмица';
+  @override
+  String get statisticsMonth => 'Месец';
+  @override
+  String get statisticsYear => 'Година';
+  @override
+  String get statisticsTasks => 'Изпълнени задачи';
+  @override
+  String get statisticsJournal => 'Дни в дневника';
+  @override
+  String get statisticsBooks => 'Прочетени книги';
+  @override
+  String get statisticsReading => 'Време за четене';
+  @override
+  String get statisticsStudy => 'Време за учене';
+  @override
+  String get statisticsCards => 'Преговорени карти';
+  @override
+  String get statisticsWords => 'Написани думи';
+  @override
+  String get statisticsNotes => 'Създадени бележки';
+  @override
+  String statisticsSince(String date) => 'от $date';
+  @override
+  String statisticsHours(int hours) => '$hours ч';
+  @override
+  String get statisticsFromFiles =>
+      'Задачите, дните в дневника и прочетените книги се броят от '
+      'вашите файлове, докъдето стигат те.';
+  @override
+  String get statisticsFromRecord =>
+      'Останалите числа се броят от деня, в който записването е '
+      'включено.';
+  @override
+  String get statisticsNothing => 'Нищо на този ден';
+  @override
+  String statisticsActiveDays(int days) => 'Активни дни: $days';
+  @override
+  String get statisticsLess => 'По-малко';
+  @override
+  String get statisticsMore => 'Повече';
+  @override
+  String get statisticsRecorded => 'Какво се записва';
+  @override
+  String get statisticsAskTitle =>
+      'Да се записва ли дейността ви в тази библиотека?';
+  @override
+  String get statisticsAskBody =>
+      'Niman вече брои задачите, дните в дневника и прочетените книги '
+      'от вашите файлове. Това може да брои само отсега нататък:';
+  @override
+  String get statisticsReadingHint =>
+      'Минути на ден, в книги, PDF файлове и комикси';
+  @override
+  String get statisticsStudyHint => 'Минути и карти на ден';
+  @override
+  String get statisticsWordsHint =>
+      'Написани думи и създадени бележки на ден, във всички бележки';
+  @override
+  String get statisticsAskPrivacy =>
+      'Пазят се само дневни сборове, в папката на библиотеката: без '
+      'заглавия и без текст. Те се синхронизират с библиотеката. В '
+      'споделена библиотека са на всички заедно, без имена.';
+  @override
+  String get statisticsRecord => 'Записване';
+  @override
+  String get statisticsPrevious => 'Предишен период';
+  @override
+  String get statisticsNext => 'Следващ период';
+  @override
+  String get featureAboutStatistics =>
+      'Изпълнени задачи, дни в дневника, прочетени книги, както и '
+      'времето и думите, които позволите да се броят';
+  @override
+  String get featureOffStatistics =>
+      'Изключено: няма страница и нищо не се записва. Записаното остава';
+  @override
+  String get settingsWordsStatistics =>
+      'активност, проследяване, време за четене, думи, поверителност';
+  @override
   String get settingsNewCardsPerDay => 'Нови карти на ден';
   @override
   String get settingsNewCardsPerDayHint => 'За тесте. 0 не показва нови карти.';

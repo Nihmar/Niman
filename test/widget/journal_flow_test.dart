@@ -5,6 +5,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/activity/activity_feed.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/journal/journal_settings.dart';
@@ -68,7 +69,11 @@ void main() {
 
   testWidgets("today's entry is made at once, then opened", (tester) async {
     final context = await pump(tester);
+    final made = <ActivityEvent>[];
+    final events = ActivityFeed.events.listen(made.add);
+    addTearDown(events.cancel);
     await flow.openToday(context);
+    expect(made.single, isA<NoteMade>(), reason: 'a note created (#1576)');
     expect(created.single.$1, today);
     expect(session.contentOf(today), '# Wednesday 23 September 2026\n\n');
     expect(created.single.$2, '# Wednesday 23 September 2026\n\n'.length);
@@ -76,6 +81,7 @@ void main() {
     await flow.openToday(context);
     expect(opened, [today]);
     expect(created, hasLength(1));
+    expect(made, hasLength(1), reason: 'opened, not made');
   });
 
   testWidgets('a journal folder held under other capitals is the one the '

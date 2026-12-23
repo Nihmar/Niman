@@ -47,6 +47,7 @@ final class _ReviewViewState extends State<ReviewView> {
   @override
   void initState() {
     super.initState();
+    widget.run.begin();
     // Asked once the frame is drawn: a shell that takes the keys back when
     // a pane changes (#770) has had its turn by then.
     WidgetsBinding.instance.addPostFrameCallback((_) {
