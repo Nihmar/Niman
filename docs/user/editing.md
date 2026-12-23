@@ -143,7 +143,8 @@ motion keeps the ellipsis instead.
   closed since opens again in the place of the tab you are on, at the line
   where you left it, and adds no tab; one deleted since is skipped. From
   a new tab, or a pane with nothing open, Back first shows the note you
-  just left.
+  just left. On a page inside [Books](shelf.md#a-books-page) the mouse's back
+  button first goes up to the library's books.
 - **Dragging a tab** along its row reorders it; a line shows where it
   will land. A finger holds the tab a moment first, so a swipe along the
   row scrolls it instead. Dropped on the other pane's row or body it moves there,

@@ -99,6 +99,9 @@ final class ShellShelf {
   /// Offers Back to the Shelf: true when something of its own took it.
   bool takeBack() => _back.take();
 
+  /// Goes up from a page inside the Shelf: false on its grid.
+  bool leavePage() => _back.leavePage();
+
   /// Lets go of the Shelf.
   void dispose() => _place?.dispose();
 }

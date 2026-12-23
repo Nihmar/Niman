@@ -107,7 +107,7 @@ final class _ShelfHeaderState extends State<ShelfHeader> {
   @override
   void initState() {
     super.initState();
-    widget.back?.taker = _take;
+    widget.back?.search = _take;
   }
 
   @override
@@ -117,7 +117,7 @@ final class _ShelfHeaderState extends State<ShelfHeader> {
   }
 
   void _release(ShelfBack? back) {
-    if (back != null && back.taker == _take) back.taker = null;
+    if (back != null && back.search == _take) back.search = null;
   }
 
   // Back on an open search does what its close button does.
@@ -143,7 +143,7 @@ final class _ShelfHeaderState extends State<ShelfHeader> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.back != widget.back) {
       _release(oldWidget.back);
-      widget.back?.taker = _take;
+      widget.back?.search = _take;
     }
     // A text the filters hold is never hidden behind a closed search.
     if (widget.filter.text.isNotEmpty && !_searching) _searching = true;

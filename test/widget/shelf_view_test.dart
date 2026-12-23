@@ -242,6 +242,7 @@ void main() {
       for (final leave in <Future<void> Function()>[
         () => tester.tap(find.byKey(const Key('catalog-back'))),
         () async => expect(back.take(), isTrue),
+        () async => expect(back.leavePage(), isTrue),
       ]) {
         shown.value = true;
         await tester.pumpAndSettle();
@@ -260,6 +261,7 @@ void main() {
         );
       }
       expect(back.take(), isFalse, reason: 'the books have nothing to close');
+      expect(back.leavePage(), isFalse);
     });
 
     testWidgets("the tablet keeps a thumb's targets in the column", (

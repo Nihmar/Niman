@@ -343,6 +343,12 @@ final class ShellTabBodies {
     return tabs.pageOn(ShellTab.shelf) && shelf.takeBack();
   }
 
+  /// Offers the mouse's back button to the page of the focused pane, which is
+  /// the one pressed: true when it went up a level of its own.
+  bool pageTakesMouseBack() =>
+      tabs.pageIn(workspace.value.focused) == ShellTab.shelf &&
+      shelf.leavePage();
+
   /// Whether the Home is being edited: Back ends that before anything else,
   /// and the phone's `+` leaves the corners to the tiles.
   final ValueNotifier<bool> homeEditing = ValueNotifier(false);

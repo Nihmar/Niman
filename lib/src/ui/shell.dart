@@ -1107,6 +1107,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     show: (path) {
       if (mounted) _opener.fromHistory(path);
     },
+    pageTakesMouseBack: () => _bodies.pageTakesMouseBack(),
   );
 
   /// The library's name: what the title bar reads over the tree, once the

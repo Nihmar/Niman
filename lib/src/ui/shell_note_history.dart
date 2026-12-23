@@ -16,11 +16,13 @@ import 'package:niman/src/ui/shell_workspace.dart';
 final class NoteHistoryNavigator {
   /// Steps through [workspace]'s history; [missing] answers which of the
   /// paths it is given the disk no longer has, and [show] shows a note the
-  /// way the shell shows any other.
+  /// way the shell shows any other. [pageTakesMouseBack] is asked before the
+  /// mouse's back button steps.
   const new({
     required this.workspace,
     required this.missing,
     required this.show,
+    this.pageTakesMouseBack = _never,
   });
 
   /// The window's notes and their history.
@@ -31,6 +33,12 @@ final class NoteHistoryNavigator {
 
   /// Shows the note at a library-relative path.
   final void Function(String path) show;
+
+  /// Offers the mouse's back button to the page on screen: true when it went
+  /// up a level of its own, and the history stays where it is.
+  final bool Function() pageTakesMouseBack;
+
+  static bool _never() => false;
 
   /// The note [back] shows: the one the history has as shown while no
   /// note is on screen — a new tab, an empty pane, left without a step —
@@ -103,7 +111,9 @@ final class NoteHistoryNavigator {
   /// back button is the system's Back, which keeps its meaning.
   Widget mouseButtons(Widget child) => HostPlatform.isDesktop
       ? MouseHistoryButtons(
-          onBack: () => unawaited(back()),
+          onBack: () {
+            if (!pageTakesMouseBack()) unawaited(back());
+          },
           onForward: () => unawaited(forward()),
           child: child,
         )
