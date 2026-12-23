@@ -97,14 +97,16 @@ final class _SettingsHighlightState extends State<SettingsHighlight> {
     return false;
   }
 
-  /// The list the rows are in: the first thing below that scrolls down.
+  /// The list the rows are in: the first one below that scrolls down and
+  /// builds its rows as they come near. What scrolls whole, such as the head
+  /// pinned over the Features list, has built its rows already.
   ScrollableState? _list() {
     ScrollableState? found;
     void visit(Element element) {
       if (found != null) return;
-      if (element case StatefulElement(:final ScrollableState state)
-          when state.position.axis == Axis.vertical) {
-        found = state;
+      if (element.widget case Viewport(:final axisDirection)
+          when axisDirectionToAxis(axisDirection) == Axis.vertical) {
+        found = element.findAncestorStateOfType<ScrollableState>();
         return;
       }
       element.visitChildren(visit);
