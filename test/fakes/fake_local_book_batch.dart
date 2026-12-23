@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:niman/src/epub/rewrite/epub_rewrite_result.dart';
 import 'package:niman/src/shelf/book/local_book_batch.dart';
 
 /// Writes to many books that only note what was asked.
@@ -17,6 +18,12 @@ final class FakeLocalBookBatch implements LocalBookBatch {
 
   /// Held, a write waits for it.
   Completer<void>? hold;
+
+  /// Why a book would not take a change, by its path.
+  final Map<String, EpubNotRewritten> bars = {};
+
+  @override
+  Future<EpubNotRewritten?> rewriteBarOf(String path) async => bars[path];
 
   @override
   Future<List<String>> rateAll(List<String> paths, int? stars) =>

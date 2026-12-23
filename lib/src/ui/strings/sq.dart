@@ -729,6 +729,56 @@ final class AlbanianStrings extends Strings {
       'Dil nga redaktori. Nëse ka ndryshime, ju zgjidhni çfarë bëhet me to.';
 
   @override
+  String get epubReplaceTitle => 'Zëvendëso në libër';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      '${hits == 1 ? '1 rezultat' : '$hits rezultate'} në '
+      '${chapters == 1 ? '1 kapitull' : '$chapters kapituj'}';
+
+  @override
+  String epubReplaceChosen(int count) => 'të zgjedhura: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Zgjidh të gjitha rezultatet';
+
+  @override
+  String get epubReplaceScope =>
+      'Kërkohet në tituj, paragrafë, elemente listash, citime dhe shënime në '
+      'fund të faqes; jo në tabela dhe kod.';
+
+  @override
+  String epubReplaceButton(int count) => 'Zëvendëso të zgjedhurat ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '“$before” bëhet “$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Të zëvendësuara: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Të pazëvendësuara: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'në tekst që nuk mund të ndryshohet';
+
+  @override
+  String get epubReplaceWhyChanged => 'teksti ndryshoi ndërkohë';
+
+  @override
+  String get epubReplaceWhyEmpties => 'nuk do të mbetej asgjë nga paragrafi';
+
+  @override
+  String get epubReplaceWhyLink => 'një lidhje do të mbetej pa tekst';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'fjalët nuk mund të shkruhen aty';
+
+  @override
+  String get epubReplaceWhyUnopened => 'kapitulli nuk u hap dot';
+
+  @override
   String get epubLockBytes =>
       'teksti i tij nuk mund të shkruhet përsëri bajt pas bajti';
 
@@ -985,6 +1035,9 @@ final class AlbanianStrings extends Strings {
   String get epubCoverChoose => 'Zgjidh një imazh…';
 
   @override
+  String get epubCoverFromLibrary => 'Nga biblioteka…';
+
+  @override
   String get epubCoverPaste => 'Ngjit një imazh';
 
   @override
@@ -1054,6 +1107,9 @@ final class AlbanianStrings extends Strings {
       'Shkruani një kod gjuhe, për shembull sq, en ose pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifikuesi: $id';
+
+  @override
   String get epubDetailsSubjects => 'Temat';
 
   @override
@@ -1066,6 +1122,55 @@ final class AlbanianStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'U ruajt në libër. Libri siç ishte është në kosh.';
+
+  @override
+  String get epubContentsDamaged =>
+      'Përmbajtja e këtij libri është në një skedar me gabime dhe nuk mund '
+      'të redaktohet.';
+
+  @override
+  String get epubContentsEdit => 'Redakto përmbajtjen';
+
+  @override
+  String get epubContentsNone => 'Ky libër nuk ka përmbajtje.';
+
+  @override
+  String get epubContentsAddHere => 'Shto një zë këtu';
+
+  @override
+  String get epubContentsFind => 'Gjej titujt në tekst';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Teksti nuk ka tituj që nuk janë tashmë në përmbajtje.';
+
+  @override
+  String get epubContentsNote =>
+      'Heqja e një zëri nuk e heq kapitullin: teksti, theksimet dhe lidhjet '
+      'mbeten aty ku janë.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Nuk shfaqet gjatë leximit: nuk ka titull ose nuk ka çfarë të hapë.';
+
+  @override
+  String get epubContentsFromText => 'Nga teksti';
+
+  @override
+  String get epubContentsDiffers =>
+      'Ky libër ka dy përmbajtje, për lexues të rinj dhe të vjetër, dhe nuk '
+      'thonë të njëjtën gjë. Pasi të ruhen, po.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Në këtë kapitull nuk mund të shënohet asgjë, prandaj zëri hapet në '
+      'fillim të tij.';
+
+  @override
+  String get epubContentsEmpty => 'Përmbajtja ka nevojë për të paktën një zë.';
+
+  @override
+  String epubContentsLevel(int level) => 'Niveli $level';
 
   @override
   String get shelfDescriptionMore => 'Shfaq më shumë';
@@ -7172,6 +7277,8 @@ final class AlbanianStrings extends Strings {
   String get shelfSort => 'Rendit sipas';
   @override
   String get shelfSortLastRead => 'Leximi i fundit';
+  @override
+  String get shelfSortUnread => 'Të palexuarat së pari';
   @override
   String get shelfSortTitle => 'Titulli';
   @override

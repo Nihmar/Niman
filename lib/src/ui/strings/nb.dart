@@ -726,6 +726,58 @@ final class NorwegianStrings extends Strings {
       'dem.';
 
   @override
+  String get epubReplaceTitle => 'Erstatt i boken';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      '${hits == 1 ? '1 treff' : '$hits treff'} i '
+      '${chapters == 1 ? '1 kapittel' : '$chapters kapitler'}';
+
+  @override
+  String epubReplaceChosen(int count) => '$count valgt';
+
+  @override
+  String get epubReplaceChooseAll => 'Velg alle treff';
+
+  @override
+  String get epubReplaceScope =>
+      'Det søkes i overskrifter, avsnitt, listepunkter, sitater og fotnoter; '
+      'ikke i tabeller og kode.';
+
+  @override
+  String epubReplaceButton(int count) =>
+      count == 1 ? 'Erstatt det valgte' : 'Erstatt de $count valgte';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '«$before» blir til «$after»';
+
+  @override
+  String epubReplaceDone(int count) => 'Erstattet: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Ikke erstattet: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'i tekst som ikke kan redigeres';
+
+  @override
+  String get epubReplaceWhyChanged => 'teksten er endret i mellomtiden';
+
+  @override
+  String get epubReplaceWhyEmpties =>
+      'det ville ikke være noe igjen av avsnittet';
+
+  @override
+  String get epubReplaceWhyLink => 'en lenke ville stå uten tekst';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'ordene kan ikke skrives der';
+
+  @override
+  String get epubReplaceWhyUnopened => 'kapittelet kunne ikke åpnes';
+
+  @override
   String get epubLockBytes => 'teksten kan ikke skrives tilbake byte for byte';
 
   @override
@@ -982,6 +1034,9 @@ final class NorwegianStrings extends Strings {
   String get epubCoverChoose => 'Velg et bilde…';
 
   @override
+  String get epubCoverFromLibrary => 'Fra biblioteket…';
+
+  @override
   String get epubCoverPaste => 'Lim inn et bilde';
 
   @override
@@ -1050,6 +1105,9 @@ final class NorwegianStrings extends Strings {
       'Skriv en språkkode, for eksempel nb, en eller pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifikator: $id';
+
+  @override
   String get epubDetailsSubjects => 'Emner';
 
   @override
@@ -1062,6 +1120,56 @@ final class NorwegianStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Lagret i boken. Boken slik den var ligger i papirkurven.';
+
+  @override
+  String get epubContentsDamaged =>
+      'Innholdsfortegnelsen i denne boken ligger i en fil med feil og kan '
+      'ikke redigeres.';
+
+  @override
+  String get epubContentsEdit => 'Rediger innholdet';
+
+  @override
+  String get epubContentsNone => 'Denne boken har ingen innholdsfortegnelse.';
+
+  @override
+  String get epubContentsAddHere => 'Legg til en oppføring her';
+
+  @override
+  String get epubContentsFind => 'Finn overskriftene i teksten';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Teksten har ingen overskrifter som ikke allerede er i innholdet.';
+
+  @override
+  String get epubContentsNote =>
+      'Å fjerne en oppføring fjerner ikke kapittelet: teksten, uthevingene '
+      'og lenkene blir der de er.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Vises ikke under lesing: den har ingen tittel eller ingenting å åpne.';
+
+  @override
+  String get epubContentsFromText => 'Fra teksten';
+
+  @override
+  String get epubContentsDiffers =>
+      'Denne boken har to innholdsfortegnelser, for nyere og for eldre '
+      'lesere, og de sier ikke det samme. Når de er lagret, gjør de det.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Ingenting i dette kapittelet kan merkes, så oppføringen åpner ved '
+      'starten av det.';
+
+  @override
+  String get epubContentsEmpty =>
+      'En innholdsfortegnelse må ha minst én oppføring.';
+
+  @override
+  String epubContentsLevel(int level) => 'Nivå $level';
 
   @override
   String get shelfDescriptionMore => 'Vis mer';
@@ -7096,6 +7204,8 @@ final class NorwegianStrings extends Strings {
   String get shelfSort => 'Sorter etter';
   @override
   String get shelfSortLastRead => 'Sist lest';
+  @override
+  String get shelfSortUnread => 'Uleste først';
   @override
   String get shelfSortTitle => 'Tittel';
   @override

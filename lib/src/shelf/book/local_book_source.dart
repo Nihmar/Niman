@@ -16,6 +16,10 @@ abstract interface class LocalBookSource {
   /// there.
   Future<LocalBook?> read(String path);
 
+  /// Fires when what [read] says of the book at [path] may have changed with
+  /// no change of the library: the changes of its text that wait to be saved.
+  Stream<void> changesOf(String path);
+
   /// What [book] says it is about; null when it does not. It is read off the
   /// file, and so apart from [read].
   Future<String?> describe(ShelfBook book);

@@ -43,6 +43,7 @@ import 'package:niman/src/ui/shelf/shelf_catalogs.dart';
 import 'package:niman/src/ui/shelf/shelf_catalogs_page.dart';
 import 'package:niman/src/ui/shelf/shelf_library_books.dart';
 import 'package:niman/src/ui/shelf/shelf_page_closing.dart';
+import 'package:niman/src/ui/shelf/shelf_page_route.dart';
 import 'package:niman/src/ui/shelf/shelf_routes.dart';
 import 'package:niman/src/ui/shelf/shelf_shape.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -205,6 +206,9 @@ final class ShelfPlace extends ChangeNotifier {
   /// The library book whose page stands in the pane, if one does.
   ShelfBook? get book => _book;
 
+  /// Whether a book's page or a catalog's stands in the grid's place.
+  bool get inside => _book != null || openCatalog != null;
+
   /// Whether the page shows exactly [state] and nothing else — all the books
   /// for null — and no catalog: the column's row for it is the selected one.
   bool showsState(ShelfReadState? state) =>
@@ -305,7 +309,7 @@ final class ShelfPlace extends ChangeNotifier {
     unawaited(
       routes.push(
         context,
-        MaterialPageRoute<void>(
+        ShelfPageRoute(
           builder: (context) =>
               pages.page(
                 book,
@@ -395,7 +399,7 @@ final class ShelfPlace extends ChangeNotifier {
     unawaited(
       routes.push(
         context(),
-        MaterialPageRoute<void>(
+        ShelfPageRoute(
           builder: (context) => CatalogBrowserPage(
             catalogs: catalogs,
             catalogId: catalog.id,
@@ -416,7 +420,7 @@ final class ShelfPlace extends ChangeNotifier {
     unawaited(
       routes.push(
         context(),
-        MaterialPageRoute<void>(
+        ShelfPageRoute(
           builder: (context) => ShelfCatalogsPage(
             catalogs: catalogs,
             actions: actions,

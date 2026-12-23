@@ -736,6 +736,55 @@ final class BosnianStrings extends Strings {
       'Izlaz iz uređivača. Ako ima izmjena, vi birate što će biti s njima.';
 
   @override
+  String get epubReplaceTitle => 'Zamijeni u knjizi';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Rezultati: $hits · poglavlja: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'odabrano: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Odaberi sve rezultate';
+
+  @override
+  String get epubReplaceScope =>
+      'Pretražuju se naslovi, pasusi, stavke liste, citati i fusnote; tabele '
+      'i kod ne.';
+
+  @override
+  String epubReplaceButton(int count) => 'Zamijeni odabrane ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '„$before“ postaje „$after“';
+
+  @override
+  String epubReplaceDone(int count) => 'Zamijenjeno: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Nije zamijenjeno: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'u tekstu koji se ne može uređivati';
+
+  @override
+  String get epubReplaceWhyChanged => 'tekst se u međuvremenu promijenio';
+
+  @override
+  String get epubReplaceWhyEmpties => 'od pasusa ne bi ostalo ništa';
+
+  @override
+  String get epubReplaceWhyLink => 'veza bi ostala bez teksta';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'riječi se tamo ne mogu upisati';
+
+  @override
+  String get epubReplaceWhyUnopened => 'poglavlje nije moglo biti otvoreno';
+
+  @override
   String get epubLockBytes =>
       'njen tekst se ne može upisati nazad bajt po bajt';
 
@@ -1038,6 +1087,9 @@ final class BosnianStrings extends Strings {
   String get epubCoverChoose => 'Odaberi sliku…';
 
   @override
+  String get epubCoverFromLibrary => 'Iz biblioteke…';
+
+  @override
   String get epubCoverPaste => 'Zalijepi sliku';
 
   @override
@@ -1105,6 +1157,9 @@ final class BosnianStrings extends Strings {
       'Upišite kod jezika, na primjer bs, en ili pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifikator: $id';
+
+  @override
   String get epubDetailsSubjects => 'Teme';
 
   @override
@@ -1117,6 +1172,54 @@ final class BosnianStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Spremljeno u knjigu. Knjiga kakva je bila nalazi se u smeću.';
+
+  @override
+  String get epubContentsDamaged =>
+      'Sadržaj ove knjige je u datoteci s greškama i ne može se uređivati.';
+
+  @override
+  String get epubContentsEdit => 'Uredi sadržaj';
+
+  @override
+  String get epubContentsNone => 'Ova knjiga nema sadržaj.';
+
+  @override
+  String get epubContentsAddHere => 'Dodaj stavku ovdje';
+
+  @override
+  String get epubContentsFind => 'Pronađi naslove u tekstu';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'U tekstu nema naslova kojih već nema u sadržaju.';
+
+  @override
+  String get epubContentsNote =>
+      'Uklanjanje stavke ne uklanja poglavlje: tekst, istaknuti dijelovi i '
+      'linkovi ostaju gdje jesu.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Ne prikazuje se pri čitanju: nema naslov ili nema šta da otvori.';
+
+  @override
+  String get epubContentsFromText => 'Iz teksta';
+
+  @override
+  String get epubContentsDiffers =>
+      'Ova knjiga ima dva sadržaja, za novije i za starije čitače, i ne '
+      'slažu se. Kada se sačuvaju, bit će isti.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'U ovom poglavlju se ništa ne može označiti, pa stavka otvara njegov '
+      'početak.';
+
+  @override
+  String get epubContentsEmpty => 'Sadržaj mora imati bar jednu stavku.';
+
+  @override
+  String epubContentsLevel(int level) => 'Nivo $level';
 
   @override
   String get shelfDescriptionMore => 'Prikaži više';
@@ -7187,6 +7290,8 @@ final class BosnianStrings extends Strings {
   String get shelfSort => 'Poredaj po';
   @override
   String get shelfSortLastRead => 'Zadnje čitanje';
+  @override
+  String get shelfSortUnread => 'Prvo nepročitane';
   @override
   String get shelfSortTitle => 'Naslov';
   @override

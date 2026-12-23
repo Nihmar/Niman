@@ -751,6 +751,55 @@ final class RomanianStrings extends Strings {
       'ele.';
 
   @override
+  String get epubReplaceTitle => 'Înlocuiește în carte';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Rezultate: $hits · capitole: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'alese: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Alege toate rezultatele';
+
+  @override
+  String get epubReplaceScope =>
+      'Se caută în titluri, paragrafe, elemente de listă, citate și note de '
+      'subsol; nu în tabele și cod.';
+
+  @override
+  String epubReplaceButton(int count) => 'Înlocuiește cele alese ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '„$before” devine „$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Înlocuite: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Neînlocuite: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'în text care nu poate fi editat';
+
+  @override
+  String get epubReplaceWhyChanged => 'textul s-a schimbat între timp';
+
+  @override
+  String get epubReplaceWhyEmpties => 'din paragraf nu ar mai rămâne nimic';
+
+  @override
+  String get epubReplaceWhyLink => 'un link ar rămâne fără text';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'cuvintele nu pot fi scrise acolo';
+
+  @override
+  String get epubReplaceWhyUnopened => 'capitolul nu a putut fi deschis';
+
+  @override
   String get epubLockBytes =>
       'textul său nu poate fi scris înapoi octet cu octet';
 
@@ -1030,6 +1079,9 @@ final class RomanianStrings extends Strings {
   String get epubCoverChoose => 'Alege o imagine…';
 
   @override
+  String get epubCoverFromLibrary => 'Din bibliotecă…';
+
+  @override
   String get epubCoverPaste => 'Lipește o imagine';
 
   @override
@@ -1097,6 +1149,9 @@ final class RomanianStrings extends Strings {
       'Scrie un cod de limbă, de exemplu ro, en sau pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identificator: $id';
+
+  @override
   String get epubDetailsSubjects => 'Subiecte';
 
   @override
@@ -1109,6 +1164,56 @@ final class RomanianStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Salvat în carte. Cartea așa cum era este în coș.';
+
+  @override
+  String get epubContentsDamaged =>
+      'Cuprinsul acestei cărți este într-un fișier cu erori și nu poate fi '
+      'editat.';
+
+  @override
+  String get epubContentsEdit => 'Editează cuprinsul';
+
+  @override
+  String get epubContentsNone => 'Această carte nu are cuprins.';
+
+  @override
+  String get epubContentsAddHere => 'Adaugă o intrare aici';
+
+  @override
+  String get epubContentsFind => 'Găsește titlurile în text';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Textul nu are titluri care să nu fie deja în cuprins.';
+
+  @override
+  String get epubContentsNote =>
+      'Eliminarea unei intrări nu elimină capitolul: textul, evidențierile '
+      'și linkurile rămân unde sunt.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Nu apare la citire: nu are titlu sau nu are ce deschide.';
+
+  @override
+  String get epubContentsFromText => 'Din text';
+
+  @override
+  String get epubContentsDiffers =>
+      'Această carte are două cuprinsuri, pentru cititoare noi și pentru '
+      'cele vechi, iar ele nu spun același lucru. După salvare, da.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'În acest capitol nu se poate marca nimic, așa că intrarea se deschide '
+      'la începutul lui.';
+
+  @override
+  String get epubContentsEmpty =>
+      'Un cuprins are nevoie de cel puțin o intrare.';
+
+  @override
+  String epubContentsLevel(int level) => 'Nivelul $level';
 
   @override
   String get shelfDescriptionMore => 'Arată mai mult';
@@ -7251,6 +7356,8 @@ final class RomanianStrings extends Strings {
   String get shelfSort => 'Sortează după';
   @override
   String get shelfSortLastRead => 'Ultima citire';
+  @override
+  String get shelfSortUnread => 'Necitite mai întâi';
   @override
   String get shelfSortTitle => 'Titlu';
   @override

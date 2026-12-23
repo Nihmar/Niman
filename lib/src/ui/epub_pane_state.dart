@@ -21,13 +21,13 @@ import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/reading/reading_tracker.dart';
 import 'package:niman/src/ui/annotation_mark_chooser.dart';
-import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/attachment_unreadable.dart';
 import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/epub_bar.dart';
 import 'package:niman/src/ui/epub_chrome.dart';
 import 'package:niman/src/ui/epub_contents.dart';
 import 'package:niman/src/ui/epub_controls.dart';
+import 'package:niman/src/ui/epub_edit/contents/epub_contents_edit.dart';
 import 'package:niman/src/ui/epub_edit/epub_edit_host.dart';
 import 'package:niman/src/ui/epub_gather.dart';
 import 'package:niman/src/ui/epub_line_keeper.dart';
@@ -80,6 +80,7 @@ final class EpubPaneState extends State<EpubPane> {
   /// The find in the book (#1498), and its bar.
   late final EpubPaneFind _find = EpubPaneFind(
     view: () => _readKey.currentState,
+    replace: _edit.replace,
   )..addListener(_onFind);
 
   /// The engine books are read aloud with here; null where there is none.
@@ -150,6 +151,9 @@ final class EpubPaneState extends State<EpubPane> {
     topLine: () => _readKey.currentState?.topAnchor?.line ?? 0,
     holdReading: () => _reading.flush(),
   );
+
+  /// The editing of the book's contents list (#1539).
+  late final EpubContentsEdit _contentsEdit = EpubContentsEdit(_edit);
 
   /// What the pane does with the controls and the screen, so a test can ask.
   EpubControls get controls => _controls;
@@ -559,10 +563,7 @@ final class EpubPaneState extends State<EpubPane> {
   /// [child] with the zoom keys bound over it: the pane in its place, and
   /// the focus the full screen takes, which the pane sits under.
   Widget _zoomKeys(Widget child) => CallbackShortcuts(
-    bindings: {
-      ...?_zoom?.bindings,
-      if (_find.ready) findInNoteKey(): _find.open,
-    },
+    bindings: {...?_zoom?.bindings, ..._find.keys(context)},
     child: child,
   );
 
@@ -618,11 +619,10 @@ final class EpubPaneState extends State<EpubPane> {
             title: document?.title,
             onEditLook: widget.onEditLook,
             onFind: _find.ready ? _find.open : null,
-            onContents: document == null || document.contents.isEmpty
-                ? null
-                : () => unawaited(_contents.press(this.context)),
+            onContents: _contentsEdit.offerIn(_contents, this.context),
             onConvert: document == null ? null : widget.onConvert,
             edit: _edit.command,
+            rewrite: _edit.rewriteOf(widget.onRewrite),
             onGather:
                 document == null ||
                     widget.positions == null ||

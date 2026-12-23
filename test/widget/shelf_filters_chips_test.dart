@@ -284,9 +284,10 @@ void main() {
         findsOneWidget,
       );
       await _tap(tester, 'shelf-sort');
-      expect(_checked(tester, 'shelf-sort-1'), isTrue);
-      expect(_checked(tester, 'shelf-sort-0'), isFalse);
-      for (final (index, sort) in ShelfSort.values.indexed.skip(2)) {
+      for (final (index, sort) in ShelfSort.values.indexed) {
+        expect(_checked(tester, 'shelf-sort-$index'), sort == ShelfSort.title);
+      }
+      for (final (index, sort) in ShelfSort.values.indexed) {
         await _tap(tester, 'shelf-sort-$index');
         expect(log.sorts.last, sort);
         await _tap(tester, 'shelf-sort');

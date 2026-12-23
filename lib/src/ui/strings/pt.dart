@@ -742,6 +742,59 @@ final class PortugueseStrings extends Strings {
       'elas.';
 
   @override
+  String get epubReplaceTitle => 'Substituir no livro';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      '${hits == 1 ? '1 resultado' : '$hits resultados'} em '
+      '${chapters == 1 ? '1 capítulo' : '$chapters capítulos'}';
+
+  @override
+  String epubReplaceChosen(int count) =>
+      count == 1 ? '1 escolhido' : '$count escolhidos';
+
+  @override
+  String get epubReplaceChooseAll => 'Escolher todos os resultados';
+
+  @override
+  String get epubReplaceScope =>
+      'A pesquisa abrange títulos, parágrafos, itens de lista, citações e '
+      'notas de rodapé; não abrange tabelas nem código.';
+
+  @override
+  String epubReplaceButton(int count) =>
+      count == 1 ? 'Substituir o escolhido' : 'Substituir os $count escolhidos';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '“$before” passa a “$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Substituídos: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Não substituídos: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'em texto que não pode ser editado';
+
+  @override
+  String get epubReplaceWhyChanged => 'o texto mudou entretanto';
+
+  @override
+  String get epubReplaceWhyEmpties => 'não restaria nada do parágrafo';
+
+  @override
+  String get epubReplaceWhyLink => 'um link ficaria sem texto';
+
+  @override
+  String get epubReplaceWhyUnwritable =>
+      'as palavras não podem ser escritas aí';
+
+  @override
+  String get epubReplaceWhyUnopened => 'não foi possível abrir o capítulo';
+
+  @override
   String get epubLockBytes => 'o seu texto não pode ser reescrito byte a byte';
 
   @override
@@ -1001,6 +1054,9 @@ final class PortugueseStrings extends Strings {
   String get epubCoverChoose => 'Escolher uma imagem…';
 
   @override
+  String get epubCoverFromLibrary => 'Da biblioteca…';
+
+  @override
   String get epubCoverPaste => 'Colar uma imagem';
 
   @override
@@ -1070,6 +1126,9 @@ final class PortugueseStrings extends Strings {
       'Escreva um código de idioma, por exemplo pt, en ou pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identificador: $id';
+
+  @override
   String get epubDetailsSubjects => 'Assuntos';
 
   @override
@@ -1082,6 +1141,56 @@ final class PortugueseStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Guardado no livro. O livro tal como era está na lixeira.';
+
+  @override
+  String get epubContentsDamaged =>
+      'O índice deste livro está num ficheiro com erros e não pode ser '
+      'editado.';
+
+  @override
+  String get epubContentsEdit => 'Editar o índice';
+
+  @override
+  String get epubContentsNone => 'Este livro não tem índice.';
+
+  @override
+  String get epubContentsAddHere => 'Adicionar uma entrada aqui';
+
+  @override
+  String get epubContentsFind => 'Encontrar os títulos no texto';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'O texto não tem títulos que não estejam já no índice.';
+
+  @override
+  String get epubContentsNote =>
+      'Retirar uma entrada não retira o capítulo: o texto, os destaques e as '
+      'ligações ficam onde estão.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Não aparece na leitura: não tem título ou não abre nada.';
+
+  @override
+  String get epubContentsFromText => 'Do texto';
+
+  @override
+  String get epubContentsDiffers =>
+      'Este livro tem dois índices, para leitores novos e para antigos, e '
+      'não dizem o mesmo. Depois de guardados, sim.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Neste capítulo não se pode marcar nada, por isso a entrada abre no '
+      'seu início.';
+
+  @override
+  String get epubContentsEmpty =>
+      'Um índice precisa de pelo menos uma entrada.';
+
+  @override
+  String epubContentsLevel(int level) => 'Nível $level';
 
   @override
   String get shelfDescriptionMore => 'Mostrar mais';
@@ -7175,6 +7284,8 @@ final class PortugueseStrings extends Strings {
   String get shelfSort => 'Ordenar por';
   @override
   String get shelfSortLastRead => 'Última leitura';
+  @override
+  String get shelfSortUnread => 'Não lidos primeiro';
   @override
   String get shelfSortTitle => 'Título';
   @override

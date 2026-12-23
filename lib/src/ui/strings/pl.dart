@@ -747,6 +747,55 @@ final class PolishStrings extends Strings {
       'Zamknij edytor. Jeśli są zmiany, wybierasz, co się z nimi stanie.';
 
   @override
+  String get epubReplaceTitle => 'Zamień w książce';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Wyniki: $hits · rozdziały: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'wybrane: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Wybierz wszystkie wyniki';
+
+  @override
+  String get epubReplaceScope =>
+      'Przeszukiwane są nagłówki, akapity, elementy list, cytaty i przypisy; '
+      'tabele i kod nie.';
+
+  @override
+  String epubReplaceButton(int count) => 'Zamień wybrane ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '„$before” zmieni się w „$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Zamieniono: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Nie zamieniono: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'w tekście, którego nie można edytować';
+
+  @override
+  String get epubReplaceWhyChanged => 'tekst zmienił się w międzyczasie';
+
+  @override
+  String get epubReplaceWhyEmpties => 'z akapitu nic by nie zostało';
+
+  @override
+  String get epubReplaceWhyLink => 'link zostałby bez tekstu';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'tych słów nie można tam zapisać';
+
+  @override
+  String get epubReplaceWhyUnopened => 'nie udało się otworzyć rozdziału';
+
+  @override
   String get epubLockBytes =>
       'jego tekstu nie można zapisać z powrotem bajt po bajcie';
 
@@ -1047,6 +1096,9 @@ final class PolishStrings extends Strings {
   String get epubCoverChoose => 'Wybierz obraz…';
 
   @override
+  String get epubCoverFromLibrary => 'Z biblioteki…';
+
+  @override
   String get epubCoverPaste => 'Wklej obraz';
 
   @override
@@ -1114,6 +1166,9 @@ final class PolishStrings extends Strings {
       'Wpisz kod języka, na przykład pl, en lub pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identyfikator: $id';
+
+  @override
   String get epubDetailsSubjects => 'Tematy';
 
   @override
@@ -1126,6 +1181,57 @@ final class PolishStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Zapisano w książce. Książka w dawnej postaci jest w koszu.';
+
+  @override
+  String get epubContentsDamaged =>
+      'Spis treści tej książki jest w pliku z błędami i nie można go '
+      'edytować.';
+
+  @override
+  String get epubContentsEdit => 'Edytuj spis treści';
+
+  @override
+  String get epubContentsNone => 'Ta książka nie ma spisu treści.';
+
+  @override
+  String get epubContentsAddHere => 'Dodaj pozycję tutaj';
+
+  @override
+  String get epubContentsFind => 'Znajdź nagłówki w tekście';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'W tekście nie ma nagłówków, których nie byłoby już w spisie treści.';
+
+  @override
+  String get epubContentsNote =>
+      'Usunięcie pozycji nie usuwa rozdziału: tekst, wyróżnienia i linki '
+      'zostają na swoim miejscu.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Niewidoczna podczas czytania: nie ma tytułu albo nie ma czego '
+      'otworzyć.';
+
+  @override
+  String get epubContentsFromText => 'Z tekstu';
+
+  @override
+  String get epubContentsDiffers =>
+      'Ta książka ma dwa spisy treści, dla nowszych i dla starszych '
+      'czytników, i różnią się one od siebie. Po zapisaniu będą takie same.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'W tym rozdziale nie da się niczego oznaczyć, więc pozycja otwiera '
+      'jego początek.';
+
+  @override
+  String get epubContentsEmpty =>
+      'Spis treści musi mieć co najmniej jedną pozycję.';
+
+  @override
+  String epubContentsLevel(int level) => 'Poziom $level';
 
   @override
   String get shelfDescriptionMore => 'Pokaż więcej';
@@ -7266,6 +7372,8 @@ final class PolishStrings extends Strings {
   String get shelfSort => 'Sortuj według';
   @override
   String get shelfSortLastRead => 'Ostatnio czytane';
+  @override
+  String get shelfSortUnread => 'Najpierw nieprzeczytane';
   @override
   String get shelfSortTitle => 'Tytuł';
   @override

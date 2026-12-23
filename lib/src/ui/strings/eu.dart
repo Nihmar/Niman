@@ -731,6 +731,55 @@ final class BasqueStrings extends Strings {
       'haiekin.';
 
   @override
+  String get epubReplaceTitle => 'Ordezkatu liburuan';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Emaitzak: $hits · kapituluak: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'hautatuak: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Hautatu emaitza guztiak';
+
+  @override
+  String get epubReplaceScope =>
+      'Izenburuetan, paragrafoetan, zerrendako elementuetan, aipuetan eta '
+      'oin-oharretan bilatzen da; ez tauletan eta kodean.';
+
+  @override
+  String epubReplaceButton(int count) => 'Ordezkatu hautatuak ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) => '“$before” → “$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Ordezkatuak: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Ordezkatu gabeak: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'editatu ezin den testuan';
+
+  @override
+  String get epubReplaceWhyChanged => 'testua aldatu egin da bitartean';
+
+  @override
+  String get epubReplaceWhyEmpties => 'paragrafotik ez litzateke ezer geratuko';
+
+  @override
+  String get epubReplaceWhyLink =>
+      'esteka bat testurik gabe geratuko litzateke';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'hitzak ezin dira hor idatzi';
+
+  @override
+  String get epubReplaceWhyUnopened => 'ezin izan da kapitulua ireki';
+
+  @override
   String get epubLockBytes => 'bere testua ezin da bytez byte berridatzi';
 
   @override
@@ -993,6 +1042,9 @@ final class BasqueStrings extends Strings {
   String get epubCoverChoose => 'Aukeratu irudi bat…';
 
   @override
+  String get epubCoverFromLibrary => 'Liburutegitik…';
+
+  @override
   String get epubCoverPaste => 'Itsatsi irudi bat';
 
   @override
@@ -1061,6 +1113,9 @@ final class BasqueStrings extends Strings {
       'Idatzi hizkuntza-kode bat, adibidez eu, en edo pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifikatzailea: $id';
+
+  @override
   String get epubDetailsSubjects => 'Gaiak';
 
   @override
@@ -1073,6 +1128,56 @@ final class BasqueStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Liburuan gordeta. Liburua zegoen bezala zakarrontzian dago.';
+
+  @override
+  String get epubContentsDamaged =>
+      'Liburu honen aurkibidea erroreak dituen fitxategi batean dago, eta '
+      'ezin da editatu.';
+
+  @override
+  String get epubContentsEdit => 'Editatu aurkibidea';
+
+  @override
+  String get epubContentsNone => 'Liburu honek ez du aurkibiderik.';
+
+  @override
+  String get epubContentsAddHere => 'Gehitu sarrera bat hemen';
+
+  @override
+  String get epubContentsFind => 'Bilatu izenburuak testuan';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Testuak ez du aurkibidean jada ez dagoen izenbururik.';
+
+  @override
+  String get epubContentsNote =>
+      'Sarrera bat kentzeak ez du kapitulua kentzen: testua, nabarmentzeak '
+      'eta estekak dauden lekuan geratzen dira.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Irakurtzean ez da erakusten: ez du izenbururik, edo ez du zer ireki.';
+
+  @override
+  String get epubContentsFromText => 'Testutik';
+
+  @override
+  String get epubContentsDiffers =>
+      'Liburu honek bi aurkibide ditu, irakurgailu berrientzat eta '
+      'zaharrentzat, eta ez datoz bat. Gordetzean, bat etorriko dira.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Kapitulu honetan ezin da ezer markatu, beraz sarrera haren hasieran '
+      'irekitzen da.';
+
+  @override
+  String get epubContentsEmpty =>
+      'Aurkibide batek gutxienez sarrera bat behar du.';
+
+  @override
+  String epubContentsLevel(int level) => '$level. maila';
 
   @override
   String get shelfDescriptionMore => 'Erakutsi gehiago';
@@ -7211,6 +7316,8 @@ final class BasqueStrings extends Strings {
   String get shelfSort => 'Ordenatu honen arabera';
   @override
   String get shelfSortLastRead => 'Azken irakurketa';
+  @override
+  String get shelfSortUnread => 'Irakurri gabeak lehenik';
   @override
   String get shelfSortTitle => 'Izenburua';
   @override

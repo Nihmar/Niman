@@ -756,6 +756,61 @@ final class FrenchStrings extends Strings {
       'qu’elles deviennent.';
 
   @override
+  String get epubReplaceTitle => 'Remplacer dans le livre';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      '${hits == 1 ? '1 résultat' : '$hits résultats'} dans '
+      '${chapters == 1 ? '1 chapitre' : '$chapters chapitres'}';
+
+  @override
+  String epubReplaceChosen(int count) =>
+      count == 1 ? '1 choisi' : '$count choisis';
+
+  @override
+  String get epubReplaceChooseAll => 'Choisir tous les résultats';
+
+  @override
+  String get epubReplaceScope =>
+      'La recherche porte sur les titres, paragraphes, éléments de liste, '
+      'citations et notes de bas de page, pas sur les tableaux ni le code.';
+
+  @override
+  String epubReplaceButton(int count) => count == 1
+      ? 'Remplacer le résultat choisi'
+      : 'Remplacer les $count choisis';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '« $before » devient « $after »';
+
+  @override
+  String epubReplaceDone(int count) => 'Remplacés : $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Non remplacés : $count';
+
+  @override
+  String get epubReplaceWhyLocked =>
+      'dans un texte qui ne peut pas être modifié';
+
+  @override
+  String get epubReplaceWhyChanged => 'le texte a changé entre-temps';
+
+  @override
+  String get epubReplaceWhyEmpties => 'il ne resterait rien du paragraphe';
+
+  @override
+  String get epubReplaceWhyLink => 'un lien resterait sans texte';
+
+  @override
+  String get epubReplaceWhyUnwritable =>
+      'les mots ne peuvent pas être écrits à cet endroit';
+
+  @override
+  String get epubReplaceWhyUnopened => 'le chapitre n’a pas pu être ouvert';
+
+  @override
   String get epubLockBytes =>
       'son texte ne peut pas être réécrit octet par octet';
 
@@ -1025,6 +1080,9 @@ final class FrenchStrings extends Strings {
   String get epubCoverChoose => 'Choisir une image…';
 
   @override
+  String get epubCoverFromLibrary => 'Depuis la bibliothèque…';
+
+  @override
   String get epubCoverPaste => 'Coller une image';
 
   @override
@@ -1095,6 +1153,9 @@ final class FrenchStrings extends Strings {
       'Écrivez un code de langue, par exemple fr, en ou pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifiant : $id';
+
+  @override
   String get epubDetailsSubjects => 'Sujets';
 
   @override
@@ -1109,6 +1170,58 @@ final class FrenchStrings extends Strings {
   String get epubDetailsSavedTrash =>
       'Enregistré dans le livre. Le livre tel qu’il était est dans la '
       'corbeille.';
+
+  @override
+  String get epubContentsDamaged =>
+      'La table des matières de ce livre est dans un fichier qui contient '
+      'des erreurs et ne peut pas être modifiée.';
+
+  @override
+  String get epubContentsEdit => 'Modifier la table des matières';
+
+  @override
+  String get epubContentsNone => 'Ce livre n’a pas de table des matières.';
+
+  @override
+  String get epubContentsAddHere => 'Ajouter une entrée ici';
+
+  @override
+  String get epubContentsFind => 'Trouver les titres dans le texte';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Le texte n’a pas de titres qui ne soient déjà dans la table des '
+      'matières.';
+
+  @override
+  String get epubContentsNote =>
+      'Retirer une entrée ne retire pas le chapitre : le texte, les '
+      'surlignages et les liens restent où ils sont.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Pas affichée à la lecture : elle n’a pas de titre, ou rien à ouvrir.';
+
+  @override
+  String get epubContentsFromText => 'Du texte';
+
+  @override
+  String get epubContentsDiffers =>
+      'Ce livre a deux tables des matières, pour les liseuses récentes et '
+      'pour les anciennes, et elles ne disent pas la même chose. Une fois '
+      'enregistrées, si.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Rien dans ce chapitre ne peut être marqué : l’entrée s’ouvre donc à '
+      'son début.';
+
+  @override
+  String get epubContentsEmpty =>
+      'Une table des matières a besoin d’au moins une entrée.';
+
+  @override
+  String epubContentsLevel(int level) => 'Niveau $level';
 
   @override
   String get shelfDescriptionMore => 'Afficher plus';
@@ -7342,6 +7455,8 @@ final class FrenchStrings extends Strings {
   String get shelfSort => 'Trier par';
   @override
   String get shelfSortLastRead => 'Dernière lecture';
+  @override
+  String get shelfSortUnread => 'Non lus en premier';
   @override
   String get shelfSortTitle => 'Titre';
   @override

@@ -3,7 +3,6 @@
 // with them.
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
@@ -52,11 +51,9 @@ void main() {
     await settle(tester);
     await tester.tap(noteRow('alpha.md'));
     await settle(tester);
-    // Ctrl+click: beta opens in a tab of its own instead of taking
+    // A middle click: beta opens in a tab of its own instead of taking
     // alpha's (#210).
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
-    await tester.tap(noteRow('beta.md'));
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await tester.tap(noteRow('beta.md'), buttons: kMiddleMouseButton);
     await settle(tester);
   }
 

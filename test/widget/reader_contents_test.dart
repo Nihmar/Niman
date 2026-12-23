@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents_pane.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents_row.dart';
+import 'package:niman/src/ui/strings.dart';
 
 /// A pane that reads nothing, with a button where a reader's row is.
 final class _Pane extends StatefulWidget {
@@ -338,6 +339,94 @@ void main() {
       await press(tester);
       await pump(tester, const [], key: const Key('another'));
       expect(panel(), findsNothing);
+    });
+  });
+
+  group('its editing', () {
+    final edit = find.byKey(const Key('reader-contents-edit'));
+
+    testWidgets('a file that has none has no button for it', (tester) async {
+      await pump(tester, chapters(3));
+      await press(tester);
+      expect(edit, findsNothing);
+    });
+
+    testWidgets('is in the head, or off with the reason', (tester) async {
+      final pane = await pump(tester, chapters(3));
+      var edits = 0;
+      await press(tester);
+      pane.contents.edit = (run: () => edits++, reason: null);
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<IconButton>(edit).tooltip,
+        AppStrings.epubContentsEdit,
+      );
+      await tester.tap(edit);
+      expect(edits, 1);
+      pane.contents.edit = (run: null, reason: 'Signed.');
+      await tester.pumpAndSettle();
+      expect(tester.widget<IconButton>(edit).onPressed, isNull);
+      expect(tester.widget<IconButton>(edit).tooltip, 'Signed.');
+    });
+
+    testWidgets('takes the place of the sheet', (tester) async {
+      final pane = await pump(
+        tester,
+        chapters(3),
+        size: const Size(400, 800),
+        pointer: false,
+      );
+      var edits = 0;
+      pane.contents.edit = (run: () => edits++, reason: null);
+      await press(tester);
+      await tester.tap(edit);
+      await tester.pumpAndSettle();
+      expect(edits, 1);
+      expect(find.byKey(const Key('reader-contents-sheet')), findsNothing);
+      expect(pane.picked, isEmpty);
+    });
+
+    testWidgets('no contents show when asked for, where they can be given', (
+      tester,
+    ) async {
+      // Left open by the file before: it is not opened with nothing in it.
+      await pump(tester, chapters(3));
+      await press(tester);
+      final pane = await pump(tester, const [], key: const Key('another'));
+      final contents = pane.contents;
+      expect(contents.canShow(ReaderPanelPart.contents), isFalse);
+      expect(contents.offers, isFalse);
+      var edits = 0;
+      contents.edit = (run: () => edits++, reason: null);
+      await tester.pumpAndSettle();
+      expect(contents.canShow(ReaderPanelPart.contents), isTrue);
+      expect(contents.offers, isFalse);
+      expect(panel(), findsNothing);
+
+      await press(tester);
+      expect(find.text(AppStrings.epubContentsNone), findsOneWidget);
+      expect(contents.offers, isTrue);
+      await press(tester);
+      expect(panel(), findsNothing);
+      expect(contents.offers, isFalse);
+      await press(tester);
+      expect(filter(), findsNothing);
+      await tester.tap(find.byKey(const Key('reader-contents-give')));
+      expect(edits, 1);
+      // Given some, the panel lists them.
+      contents.load(chapters(2));
+      await tester.pumpAndSettle();
+      expect(row(1), findsOneWidget);
+      expect(find.text(AppStrings.epubContentsNone), findsNothing);
+
+      contents.load(const []);
+      await tester.pumpAndSettle();
+      await press(tester);
+      expect(find.text(AppStrings.epubContentsNone), findsOneWidget);
+      contents.edit = (run: null, reason: 'Signed.');
+      await tester.pumpAndSettle();
+      expect(panel(), findsNothing);
+      expect(contents.offers, isFalse);
     });
   });
 

@@ -151,7 +151,10 @@ final class HtmlBlocks {
   /// its own: `[^n]: text`, the paragraphs of a note run into one line.
   void writeFootnotes(MarkdownBlocks out) {
     footnotes
-        .definitions((note) => inline.of(_flatten(note.nodes)).trim())
+        .definitions(
+          (note) =>
+              escapeMarkdownLineStart(inline.of(_flatten(note.nodes)).trim()),
+        )
         .forEach(out.add);
   }
 

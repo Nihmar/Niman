@@ -106,6 +106,12 @@ final class FakeLocalBookSource implements LocalBookSource {
     return Future.value(book);
   }
 
+  /// Says that the book may read otherwise, as its draft does.
+  final StreamController<void> changes = StreamController.broadcast();
+
+  @override
+  Stream<void> changesOf(String path) => changes.stream;
+
   @override
   Future<String?> describe(ShelfBook book) {
     described++;
@@ -176,6 +182,7 @@ final class FakeLocalBookSource implements LocalBookSource {
       companion: was.companion ?? 'Annotations/Dune - Annotation.md',
       catalogId: was.catalogId,
       marks: was.marks,
+      rewriteBar: was.rewriteBar,
     );
   }
 }

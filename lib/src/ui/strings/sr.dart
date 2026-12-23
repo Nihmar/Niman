@@ -734,6 +734,55 @@ final class SerbianStrings extends Strings {
       'Изађите из уређивача. Ако има измена, ви бирате шта ће бити с њима.';
 
   @override
+  String get epubReplaceTitle => 'Замени у књизи';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Резултати: $hits · поглавља: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'изабрано: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Изабери све резултате';
+
+  @override
+  String get epubReplaceScope =>
+      'Претражују се наслови, пасуси, ставке листе, цитати и фусноте; табеле '
+      'и кôд не.';
+
+  @override
+  String epubReplaceButton(int count) => 'Замени изабране ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '„$before“ постаје „$after“';
+
+  @override
+  String epubReplaceDone(int count) => 'Замењено: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Није замењено: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'у тексту који не може да се уређује';
+
+  @override
+  String get epubReplaceWhyChanged => 'текст се у међувремену променио';
+
+  @override
+  String get epubReplaceWhyEmpties => 'од пасуса не би остало ништа';
+
+  @override
+  String get epubReplaceWhyLink => 'веза би остала без текста';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'речи тамо не могу да се упишу';
+
+  @override
+  String get epubReplaceWhyUnopened => 'поглавље није могло да се отвори';
+
+  @override
   String get epubLockBytes =>
       'његов текст не може да се упише назад бајт по бајт';
 
@@ -1034,6 +1083,9 @@ final class SerbianStrings extends Strings {
   String get epubCoverChoose => 'Изабери слику…';
 
   @override
+  String get epubCoverFromLibrary => 'Из библиотеке…';
+
+  @override
   String get epubCoverPaste => 'Налепи слику';
 
   @override
@@ -1101,6 +1153,9 @@ final class SerbianStrings extends Strings {
       'Упишите код језика, на пример sr, en или pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Идентификатор: $id';
+
+  @override
   String get epubDetailsSubjects => 'Теме';
 
   @override
@@ -1113,6 +1168,54 @@ final class SerbianStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Сачувано у књизи. Књига каква је била налази се у смећу.';
+
+  @override
+  String get epubContentsDamaged =>
+      'Садржај ове књиге је у датотеци са грешкама и не може да се уређује.';
+
+  @override
+  String get epubContentsEdit => 'Уреди садржај';
+
+  @override
+  String get epubContentsNone => 'Ова књига нема садржај.';
+
+  @override
+  String get epubContentsAddHere => 'Додај ставку овде';
+
+  @override
+  String get epubContentsFind => 'Пронађи наслове у тексту';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'У тексту нема наслова којих већ нема у садржају.';
+
+  @override
+  String get epubContentsNote =>
+      'Уклањање ставке не уклања поглавље: текст, истакнути делови и везе '
+      'остају где јесу.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Не приказује се при читању: нема наслов или нема шта да отвори.';
+
+  @override
+  String get epubContentsFromText => 'Из текста';
+
+  @override
+  String get epubContentsDiffers =>
+      'Ова књига има два садржаја, за новије и за старије читаче, и не слажу '
+      'се. Када се сачувају, биће исти.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'У овом поглављу ништа не може да се означи, па ставка отвара његов '
+      'почетак.';
+
+  @override
+  String get epubContentsEmpty => 'Садржај мора да има бар једну ставку.';
+
+  @override
+  String epubContentsLevel(int level) => 'Ниво $level';
 
   @override
   String get shelfDescriptionMore => 'Прикажи више';
@@ -7178,6 +7281,8 @@ final class SerbianStrings extends Strings {
   String get shelfSort => 'Поређај по';
   @override
   String get shelfSortLastRead => 'Последње читање';
+  @override
+  String get shelfSortUnread => 'Прво непрочитане';
   @override
   String get shelfSortTitle => 'Наслов';
   @override

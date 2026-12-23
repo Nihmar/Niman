@@ -738,6 +738,58 @@ final class CatalanStrings extends Strings {
       'Surt de l’editor. Si hi ha canvis, vosaltres decidiu què se’n fa.';
 
   @override
+  String get epubReplaceTitle => 'Reemplaça al llibre';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      '${hits == 1 ? '1 resultat' : '$hits resultats'} en '
+      '${chapters == 1 ? '1 capítol' : '$chapters capítols'}';
+
+  @override
+  String epubReplaceChosen(int count) =>
+      count == 1 ? '1 triat' : '$count triats';
+
+  @override
+  String get epubReplaceChooseAll => 'Tria tots els resultats';
+
+  @override
+  String get epubReplaceScope =>
+      'Es cerca als títols, paràgrafs, elements de llista, citacions i notes '
+      'al peu; no a les taules ni al codi.';
+
+  @override
+  String epubReplaceButton(int count) =>
+      count == 1 ? 'Reemplaça el triat' : 'Reemplaça els $count triats';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '«$before» passa a ser «$after»';
+
+  @override
+  String epubReplaceDone(int count) => 'Reemplaçats: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'No reemplaçats: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'en text que no es pot editar';
+
+  @override
+  String get epubReplaceWhyChanged => 'el text ha canviat mentrestant';
+
+  @override
+  String get epubReplaceWhyEmpties => 'no quedaria res del paràgraf';
+
+  @override
+  String get epubReplaceWhyLink => 'un enllaç es quedaria sense text';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'les paraules no s’hi poden escriure';
+
+  @override
+  String get epubReplaceWhyUnopened => 'no s’ha pogut obrir el capítol';
+
+  @override
   String get epubLockBytes =>
       'el seu text no es pot escriure de nou byte per byte';
 
@@ -997,6 +1049,9 @@ final class CatalanStrings extends Strings {
   String get epubCoverChoose => 'Trieu una imatge…';
 
   @override
+  String get epubCoverFromLibrary => 'De la biblioteca…';
+
+  @override
   String get epubCoverPaste => 'Enganxa una imatge';
 
   @override
@@ -1066,6 +1121,9 @@ final class CatalanStrings extends Strings {
       'Escriviu un codi de llengua, per exemple ca, en o pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identificador: $id';
+
+  @override
   String get epubDetailsSubjects => 'Temes';
 
   @override
@@ -1078,6 +1136,54 @@ final class CatalanStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Desat al llibre. El llibre tal com era és a la paperera.';
+
+  @override
+  String get epubContentsDamaged =>
+      'L’índex d’aquest llibre és en un fitxer amb errors i no es pot editar.';
+
+  @override
+  String get epubContentsEdit => 'Edita l’índex';
+
+  @override
+  String get epubContentsNone => 'Aquest llibre no té índex.';
+
+  @override
+  String get epubContentsAddHere => 'Afegeix una entrada aquí';
+
+  @override
+  String get epubContentsFind => 'Cerca els títols al text';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'El text no té títols que no siguin ja a l’índex.';
+
+  @override
+  String get epubContentsNote =>
+      'Treure una entrada no treu el capítol: el text, els ressaltats i els '
+      'enllaços es queden on són.';
+
+  @override
+  String get epubContentsNotShown =>
+      'No es mostra en llegir: no té títol o no obre res.';
+
+  @override
+  String get epubContentsFromText => 'Del text';
+
+  @override
+  String get epubContentsDiffers =>
+      'Aquest llibre té dos índexs, per a lectors nous i per a antics, i no '
+      'diuen el mateix. Un cop desats, sí.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'En aquest capítol no es pot marcar res, així que l’entrada s’obre al '
+      'començament.';
+
+  @override
+  String get epubContentsEmpty => 'Un índex necessita almenys una entrada.';
+
+  @override
+  String epubContentsLevel(int level) => 'Nivell $level';
 
   @override
   String get shelfDescriptionMore => 'Mostra’n més';
@@ -7226,6 +7332,8 @@ final class CatalanStrings extends Strings {
   String get shelfSort => 'Ordena per';
   @override
   String get shelfSortLastRead => 'Última lectura';
+  @override
+  String get shelfSortUnread => 'Primer els no llegits';
   @override
   String get shelfSortTitle => 'Títol';
   @override

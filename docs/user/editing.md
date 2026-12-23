@@ -117,8 +117,9 @@ motion keeps the ellipsis instead.
   editor or the preview, so another window width, text size or note
   column lands on the same line. Renaming or moving an open note keeps its tab, its place and
   its undo.
-- **`Ctrl+click`**, a middle click on a note in the tree, or the tree's
-  right-click **Open in new tab** opens a note alongside.
+- **A middle click** on a note in the tree, or the tree's right-click **Open
+  in new tab**, opens a note alongside. `Ctrl+click` selects the row
+  ([organization](organization.md#the-tree)).
 - **The + after the tabs** opens a **new tab** with no note in it, and
   the launcher in its place: **New note**, **New from template**,
   **Today's journal** (with the [Journal](journal.md) feature on), **Go to
@@ -143,7 +144,8 @@ motion keeps the ellipsis instead.
   closed since opens again in the place of the tab you are on, at the line
   where you left it, and adds no tab; one deleted since is skipped. From
   a new tab, or a pane with nothing open, Back first shows the note you
-  just left.
+  just left. On a page inside [Books](shelf.md#a-books-page) Back first
+  goes up to the library's books.
 - **Dragging a tab** along its row reorders it; a line shows where it
   will land. A finger holds the tab a moment first, so a swipe along the
   row scrolls it instead. Dropped on the other pane's row or body it moves there,

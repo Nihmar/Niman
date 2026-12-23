@@ -12,11 +12,11 @@
 /// tile or a breadcrumb crumb, and a rename in place lays the tree's own
 /// field over the tile being renamed. The keyboard walks the tiles; Enter
 /// opens, Backspace or Alt+Up goes up, F2 renames and Delete deletes the
-/// focused tile.
+/// focused tile. Several tiles are marked as in a file manager, with
+/// `Shift`, `Ctrl` or `Cmd` held, by a click or by the keys that walk.
 library;
 
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -28,22 +28,17 @@ import 'package:niman/src/ocr/ocr_queue.dart';
 import 'package:niman/src/ui/empty_library_invitation.dart';
 import 'package:niman/src/ui/folder_crumbs.dart';
 import 'package:niman/src/ui/folder_grid_empty.dart';
+import 'package:niman/src/ui/folder_grid_geometry.dart';
 import 'package:niman/src/ui/folder_grid_marked.dart';
+import 'package:niman/src/ui/folder_grid_marking.dart';
+import 'package:niman/src/ui/folder_grid_rename.dart';
 import 'package:niman/src/ui/folder_grid_tile.dart';
 import 'package:niman/src/ui/ocr/ocr_tree_order.dart';
+import 'package:niman/src/ui/row_marking.dart';
 import 'package:niman/src/ui/tree.dart' show TreeRename;
 import 'package:niman/src/ui/tree_drag.dart';
 import 'package:niman/src/ui/tree_drag_scroll.dart';
 import 'package:niman/src/ui/tree_marks.dart';
-import 'package:niman/src/ui/tree_rename_field.dart';
-
-/// A tile's height, and the least width one takes: the columns follow the
-/// pane's width at roughly these.
-const double _tileHeight = 110;
-const double _minTileWidth = 88;
-
-const double _gap = 4;
-const double _padding = 8;
 
 /// What the grid reads: the folder it settled on — the asked one, or the
 /// nearest ancestor that still exists — and its children.
@@ -52,6 +47,14 @@ final class _GridRows {
 
   final String folder;
   final List<(Note, bool)> rows;
+
+  /// The index of the tile at [path], or null when there is none.
+  int? indexOf(String? path) {
+    final at = path == null
+        ? -1
+        : rows.indexWhere((row) => row.$1.path == path);
+    return at < 0 ? null : at;
+  }
 }
 
 /// The folder grid: the Files pane's second view.
@@ -197,9 +200,19 @@ final class _FolderGridState extends State<FolderGrid> {
   int? _focusIndex;
   bool _keyboardFocus = false;
 
-  /// The columns and viewport height of the last build, for key steps.
-  int _columns = 1;
-  double _viewportHeight = 0;
+  /// Where the tiles of the last build are, for the keys and the menus.
+  FolderGridGeometry _tiles = FolderGridGeometry(Size.zero);
+
+  /// What the keys held make of a press or a step: ranges, and one tile more.
+  late final FolderGridMarking _marking = FolderGridMarking(
+    paths: () => [
+      for (final (note, _) in _current?.rows ?? const <(Note, bool)>[])
+        note.path,
+    ],
+    cursor: () => _focusIndex,
+    marks: () => widget.marks,
+    selectedPath: () => widget.selectedPath,
+  );
 
   /// The tile a rename has been revealed for, so it is scrolled to once.
   String? _revealed;
@@ -212,11 +225,14 @@ final class _FolderGridState extends State<FolderGrid> {
     super.initState();
     _focus.addListener(_onFocusChanged);
     widget.marks?.addListener(_onMarksChanged);
+    widget.marks?.selectingListenable.addListener(_onSelecting);
+    if (widget.active) _dropHidden();
   }
 
   @override
   void dispose() {
     widget.marks?.removeListener(_onMarksChanged);
+    widget.marks?.selectingListenable.removeListener(_onSelecting);
     _focus.removeListener(_onFocusChanged);
     _focus.dispose();
     _scroll.dispose();
@@ -228,7 +244,9 @@ final class _FolderGridState extends State<FolderGrid> {
     super.didUpdateWidget(oldWidget);
     if (widget.marks != oldWidget.marks) {
       oldWidget.marks?.removeListener(_onMarksChanged);
+      oldWidget.marks?.selectingListenable.removeListener(_onSelecting);
       widget.marks?.addListener(_onMarksChanged);
+      widget.marks?.selectingListenable.addListener(_onSelecting);
     }
     if (widget.controller != oldWidget.controller) {
       _rows = null;
@@ -236,8 +254,42 @@ final class _FolderGridState extends State<FolderGrid> {
     if (widget.folder != oldWidget.folder) {
       _focusIndex = null;
       _revealed = null;
+    } else if (widget.selectedPath != oldWidget.selectedPath &&
+        !_focus.hasPrimaryFocus) {
+      // Opened from elsewhere, the note that looks selected is where the keys
+      // and the next range start, unless the tiles are being walked.
+      _focusIndex = _current?.indexOf(widget.selectedPath) ?? _focusIndex;
     }
     if (!widget.active && oldWidget.active) _focus.unfocus();
+    if (widget.active &&
+        (!oldWidget.active || widget.folder != oldWidget.folder)) {
+      _dropHidden();
+    }
+  }
+
+  /// Lets go of the marks on what the folder now shown does not hold, once the
+  /// frame is built: they are not to be acted on out of sight (#979).
+  void _dropHidden() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (mounted) widget.marks?.dropOutOf(widget.folder);
+  });
+
+  /// The selection started from a tile's menu: the cursor comes to the tile,
+  /// for the keys to go on from it.
+  void _onSelecting() {
+    final marks = widget.marks;
+    if (marks == null || !marks.selecting || marks.length != 1) return;
+    final index = _current?.indexOf(marks.anchor);
+    if (widget.active && index != null) _cursorTo(index);
+  }
+
+  /// The cursor on the tile at [index], which a pointer marked, and the
+  /// keyboard with it from a hand that has one.
+  void _cursorTo(int index) {
+    setState(() {
+      _focusIndex = index;
+      _keyboardFocus = false;
+    });
+    if (_marking.takesKeys) _focus.requestFocus();
   }
 
   void _onFocusChanged() {
@@ -397,22 +449,21 @@ final class _FolderGridState extends State<FolderGrid> {
   Widget _grid(BuildContext context, _GridRows rows) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final width = constraints.maxWidth;
-        _viewportHeight = constraints.maxHeight;
-        _columns = math.max(
-          1,
-          ((width - _padding * 2 + _gap) / (_minTileWidth + _gap)).floor(),
-        );
+        _tiles = FolderGridGeometry(constraints.biggest);
         final renaming = widget.renaming;
-        final renameIndex = renaming == null
-            ? -1
-            : rows.rows.indexWhere((row) => row.$1.path == renaming.path);
-        if (renameIndex >= 0) _revealRenaming(renameIndex, _columns);
+        final renamed = rows.indexOf(renaming?.path);
+        if (renamed != null) _revealRenaming(renamed);
         return Stack(
           children: [
             _scrollable(context, rows),
-            if (renameIndex >= 0)
-              _renameOverlay(context, rows, renameIndex, width, _columns),
+            if (renaming != null && renamed != null)
+              FolderGridRename(
+                note: rows.rows[renamed].$1,
+                renaming: renaming,
+                tile: _tiles.tileAt(renamed),
+                pane: _tiles.size,
+                scroll: _scroll,
+              ),
           ],
         );
       },
@@ -424,12 +475,12 @@ final class _FolderGridState extends State<FolderGrid> {
     final grid = GridView.builder(
       key: const Key('folder-grid-scroll'),
       controller: _scroll,
-      padding: const EdgeInsets.all(_padding),
+      padding: const EdgeInsets.all(FolderGridGeometry.padding),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: _columns,
-        mainAxisExtent: _tileHeight,
-        crossAxisSpacing: _gap,
-        mainAxisSpacing: _gap,
+        crossAxisCount: _tiles.columns,
+        mainAxisExtent: FolderGridGeometry.tileHeight,
+        crossAxisSpacing: FolderGridGeometry.gap,
+        mainAxisSpacing: FolderGridGeometry.gap,
       ),
       itemCount: rows.rows.length,
       itemBuilder: (context, index) {
@@ -448,12 +499,17 @@ final class _FolderGridState extends State<FolderGrid> {
     return GestureDetector(
       key: const Key('folder-grid-background'),
       behavior: HitTestBehavior.translucent,
+      // A mouse's click on nothing lets the marks go.
+      onTapUp: (details) {
+        if (RowMarking.isMouse(details.kind)) widget.marks?.clear();
+      },
       onSecondaryTapUp: background == null
           ? null
           : (details) => unawaited(background(rows.folder, details)),
       child: Listener(
         key: _paneKey,
-        onPointerDown: (_) {
+        onPointerDown: (event) {
+          _marking.pointer = event.kind;
           if (_keyboardFocus) setState(() => _keyboardFocus = false);
         },
         child: move == null
@@ -483,22 +539,19 @@ final class _FolderGridState extends State<FolderGrid> {
     final middle = widget.onOpenInNewTab;
     final marks = widget.marks;
     final selecting = marks?.selecting ?? false;
+    final open = !note.isDir && note.path == widget.selectedPath;
     return FolderGridTile(
       note: note,
       sidecar: sidecar,
-      selected: !note.isDir && note.path == widget.selectedPath,
+      selected: marks?.fills(note.path, open: open) ?? open,
       mark: marks != null && marks.showsBoxes
           ? (
               marked: marks.contains(note.path),
               // A click on the box is a click in the pane: the cursor comes
               // to the tile, and `Delete` and the menu key act from it.
               onToggle: () {
-                setState(() {
-                  _focusIndex = index;
-                  _keyboardFocus = false;
-                });
+                _markPressed(note, index);
                 _focus.requestFocus();
-                marks.toggle(note.path);
               },
             )
           : null,
@@ -509,13 +562,12 @@ final class _FolderGridState extends State<FolderGrid> {
       sort: widget.sort,
       ocrQueue: widget.ocrQueue,
       onTap: () {
-        if (selecting) {
-          marks!.toggle(note.path);
-          return;
-        }
-        // A plain tap lets the desktop's marks go, as the tree's does,
-        // unless the boxes are shown (#1549).
-        if (marks != null && !marks.showsBoxes) marks.clear();
+        // The keys held mark, as a file manager's do, and so does the
+        // selection: neither opens anything.
+        if (selecting || _marking.keyed) return _markPressed(note, index);
+        // A plain tap lets the marks go, as the tree's does, unless the boxes
+        // are shown (#1549).
+        if (marks != null) marks.showsBoxes ? marks.moved() : marks.clear();
         _open(note, index);
       },
       onLongPress: selecting
@@ -530,6 +582,12 @@ final class _FolderGridState extends State<FolderGrid> {
       onMove: widget.onMove,
       renaming: widget.renaming?.path == note.path,
     );
+  }
+
+  /// A press on the tile at [index] that marks it, and brings the cursor.
+  void _markPressed(Note note, int index) {
+    _marking.pressed(note.path, index);
+    _cursorTo(index);
   }
 
   /// What several marked tiles ask of a menu and of `Delete`.
@@ -553,15 +611,11 @@ final class _FolderGridState extends State<FolderGrid> {
         !box.attached) {
       return KeyEventResult.ignored;
     }
-    final width = _tileWidth(box.size.width, _columns);
     final scrolled = _scroll.hasClients ? _scroll.offset : 0.0;
-    final at = Offset(
-      _padding + (index % _columns) * (width + _gap),
-      _padding + (index ~/ _columns) * (_tileHeight + _gap) - scrolled,
-    );
+    final tile = _tiles.tileAt(index).translate(0, -scrolled);
     final opened = _marked.menu(
       rows.rows[index].$1,
-      box.localToGlobal(at) & Size(width, _tileHeight),
+      box.localToGlobal(tile.topLeft) & tile.size,
     );
     return opened ? KeyEventResult.handled : KeyEventResult.ignored;
   }
@@ -579,69 +633,19 @@ final class _FolderGridState extends State<FolderGrid> {
     widget.onOpen(note);
   }
 
-  /// The rename field over the tile at [index]: at least 220 px wide,
-  /// growing past the tile over its neighbours, and staying inside the
-  /// pane.
-  Widget _renameOverlay(
-    BuildContext context,
-    _GridRows rows,
-    int index,
-    double width,
-    int columns,
-  ) {
-    final note = rows.rows[index].$1;
-    final tileWidth = _tileWidth(width, columns);
-    // The field is wider than a tile — a name needs the room — and never
-    // leaves the pane.
-    const fieldMin = 220.0;
-    final fieldWidth = math.min(math.max(fieldMin, tileWidth), width - 8);
-    final center =
-        _padding + (index % columns) * (tileWidth + _gap) + tileWidth / 2;
-    final left = (center - fieldWidth / 2).clamp(4.0, width - fieldWidth - 4);
-    final top = _padding + (index ~/ columns) * (_tileHeight + _gap) + 40;
-    final renaming = widget.renaming!;
-    return AnimatedBuilder(
-      animation: _scroll,
-      builder: (context, child) {
-        final at = top - (_scroll.hasClients ? _scroll.offset : 0);
-        if (at + 48 < 0 || at > _viewportHeight) return const SizedBox.shrink();
-        return Positioned(
-          left: left,
-          top: at,
-          width: fieldWidth,
-          child: child!,
-        );
-      },
-      child: Material(
-        elevation: 6,
-        borderRadius: BorderRadius.circular(6),
-        color: Theme.of(context).colorScheme.surfaceContainerHigh,
-        child: Padding(
-          padding: const EdgeInsets.all(4),
-          child: TreeRenameField(
-            name: note.name,
-            isDir: note.isDir,
-            style: Theme.of(context).textTheme.bodyMedium,
-            onSubmit: renaming.submit,
-            onCancel: renaming.cancel,
-          ),
-        ),
-      ),
-    );
-  }
-
   /// Brings the tile being renamed into view, so its field is on screen
   /// when it opens.
-  void _revealRenaming(int index, int columns) {
+  void _revealRenaming(int index) {
     final path = widget.renaming?.path;
     if (path == null || path == _revealed) return;
     _revealed = path;
-    _ensureVisible(index, columns);
+    _ensureVisible(index);
   }
 
   /// The keyboard: the arrows, Home/End and PgUp/PgDn walk the tiles,
   /// Enter opens, Backspace or Alt+Up goes up, F2 renames and Delete
-  /// deletes the focused tile.
+  /// deletes the focused tile. `Shift`+a key that walks takes the tiles on
+  /// the way, `Ctrl`+`A` every tile, and `Space` marks the focused one.
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
     if (!widget.active) return KeyEventResult.ignored;
     // Ancestor of the rename field too: keys reach here from it, and a
@@ -672,67 +676,64 @@ final class _FolderGridState extends State<FolderGrid> {
     // Alt+Up is the pane's own way up (#727) — the one modified key the
     // walk keeps.
     if (key == LogicalKeyboardKey.arrowUp && keys.isAltPressed) return _up();
+    final rows = _current;
+    final count = rows?.rows.length ?? 0;
+    final shift = keys.isShiftPressed;
+    if (marks != null &&
+        count > 0 &&
+        RowMarking.adding &&
+        !shift &&
+        !keys.isAltPressed &&
+        key == LogicalKeyboardKey.keyA) {
+      _marking.selectAll();
+      return KeyEventResult.handled;
+    }
+    // A range begun with the keys starts where the pane already is.
+    final at = _focusIndex ?? (shift ? rows?.indexOf(widget.selectedPath) : 0);
+    final step = RowMarking.adding || keys.isAltPressed || count == 0
+        ? null
+        : _tiles.stepOf(key, at ?? 0, count)?.clamp(0, count - 1);
+    if (step != null && (!shift || marks != null)) {
+      shift ? _marking.extendTo(step) : marks?.moved();
+      setState(() {
+        _focusIndex = step;
+        _keyboardFocus = true;
+      });
+      _ensureVisible(step);
+      return KeyEventResult.handled;
+    }
     // Every other modified key belongs to the app's accelerators (#23):
     // Alt+Left and Alt+Right walk the notes' history, Ctrl+Shift+PageUp
     // and PageDown the journal — the walk claims the plain key or none.
     if (keys.isControlPressed ||
         keys.isAltPressed ||
         keys.isMetaPressed ||
-        keys.isShiftPressed) {
+        shift) {
       return KeyEventResult.ignored;
     }
     // The way up needs no tile: an empty folder is left as a full one is.
     if (key == LogicalKeyboardKey.backspace) return _up();
-    final rows = _current;
-    if (rows == null || rows.rows.isEmpty) return KeyEventResult.ignored;
-    final count = rows.rows.length;
-    final columns = _columns;
-    int? next;
-    if (key == LogicalKeyboardKey.arrowLeft) {
-      next = (_focusIndex ?? 0) - 1;
-    } else if (key == LogicalKeyboardKey.arrowRight) {
-      next = (_focusIndex ?? 0) + 1;
-    } else if (key == LogicalKeyboardKey.arrowUp) {
-      next = (_focusIndex ?? 0) - columns;
-    } else if (key == LogicalKeyboardKey.arrowDown) {
-      next = (_focusIndex ?? 0) + columns;
-    } else if (key == LogicalKeyboardKey.home) {
-      next = 0;
-    } else if (key == LogicalKeyboardKey.end) {
-      next = count - 1;
-    } else if (key == LogicalKeyboardKey.pageUp ||
-        key == LogicalKeyboardKey.pageDown) {
-      final perPage = math.max(
-        1,
-        (_viewportHeight / (_tileHeight + _gap)).floor(),
-      );
-      final step = columns * perPage;
-      next =
-          (_focusIndex ?? 0) +
-          (key == LogicalKeyboardKey.pageUp ? -step : step);
-    } else if (key == LogicalKeyboardKey.enter ||
+    if (rows == null || count == 0) return KeyEventResult.ignored;
+    if (key == LogicalKeyboardKey.enter ||
         key == LogicalKeyboardKey.numpadEnter) {
       return _activate(rows);
-    } else if (key == LogicalKeyboardKey.f2) {
-      final path = _focusedPath(rows);
-      if (path == null) return KeyEventResult.ignored;
+    }
+    final path = _focusedPath(rows);
+    if (key == LogicalKeyboardKey.delete) {
+      return _marked.delete(path)
+          ? KeyEventResult.handled
+          : KeyEventResult.ignored;
+    }
+    if (path == null) return KeyEventResult.ignored;
+    if (key == LogicalKeyboardKey.f2) {
       widget.onRename?.call(path);
       return KeyEventResult.handled;
-    } else if (key == LogicalKeyboardKey.delete) {
-      final path = _focusedPath(rows);
-      if (path == null) return KeyEventResult.ignored;
-      _marked.delete(path);
-      return KeyEventResult.handled;
-    } else {
-      return KeyEventResult.ignored;
     }
-    final target = next.clamp(0, count - 1);
-    setState(() {
-      _focusIndex = target;
-      _keyboardFocus = true;
-    });
-    _ensureVisible(target, columns);
-    return KeyEventResult.handled;
+    if (key == LogicalKeyboardKey.space && marks != null) {
+      marks.toggle(path);
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
   }
 
   /// Backspace or Alt+Up: up one folder, or nothing at the root.
@@ -761,13 +762,13 @@ final class _FolderGridState extends State<FolderGrid> {
 
   /// Scrolls the tile at [index] into view, a third down the pane when it
   /// has to move: the focused tile, or the one being renamed.
-  void _ensureVisible(int index, int columns) {
+  void _ensureVisible(int index) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || !_scroll.hasClients) return;
-      final top = _padding + (index ~/ columns) * (_tileHeight + _gap);
+      final Rect(:top, :bottom) = _tiles.tileAt(index);
       final position = _scroll.position;
       if (top >= position.pixels &&
-          top + _tileHeight <= position.pixels + position.viewportDimension) {
+          bottom <= position.pixels + position.viewportDimension) {
         return;
       }
       _scroll.jumpTo(
@@ -779,7 +780,3 @@ final class _FolderGridState extends State<FolderGrid> {
     });
   }
 }
-
-/// The width of one tile in a pane [width] wide with [columns] columns.
-double _tileWidth(double width, int columns) =>
-    (width - _padding * 2 - (columns - 1) * _gap) / columns;

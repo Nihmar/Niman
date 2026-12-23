@@ -70,8 +70,12 @@ String? rewriteWords({
       if (t.element != null) (t.start, t.end),
   ];
   var order = 0;
+  // Where the last element that stayed for its own sake ends: what is in it
+  // is written with it.
+  var keptTo = -1;
   for (final element in old.elements) {
     order++;
+    if (element.start < keptTo) continue;
     if (const {'br', 'img', 'image', 'svg', 'input'}.contains(element.local)) {
       continue;
     }
@@ -95,10 +99,22 @@ String? rewriteWords({
     if (to >= 0) {
       decorations.add(_Dec(element, order, from, to));
     } else if (first == last) {
-      // Holds no words: an anchor, a page break. It stays where it was.
-      (anchors[boundary[first]] ??= <String>[]).add(
-        _withoutText(source, element),
-      );
+      // Holds no words: an anchor, a page break, a note's link back. It
+      // stays where it was.
+      keptTo = element.end;
+      var stays = _withoutText(source, element, notes.backlinks);
+      if (_holdsAny(element, notes.backlinks)) {
+        // The space between it and the words is not in the Markdown either.
+        // No word is between the two: what is not a tag is white space.
+        if (first > 0) {
+          final gap = source.substring(tokens[first - 1].end, element.start);
+          stays = '${gap.substring(gap.lastIndexOf('>') + 1)}$stays';
+        } else if (tokens.isNotEmpty) {
+          final gap = source.substring(element.end, tokens.first.start);
+          stays = '$stays${gap.split('<').first}';
+        }
+      }
+      (anchors[boundary[first]] ??= <String>[]).add(stays);
     } else {
       for (final id in [
         if (element.id.isNotEmpty) element.id,
@@ -327,15 +343,22 @@ String? rewriteWords({
   return (out..write(trail)).toString();
 }
 
+/// Whether [element] is one of [links] or has one in it.
+bool _holdsAny(XEl element, Set<XEl> links) =>
+    links.contains(element) || element.descendants.any(links.contains);
+
 /// [element] as it is in [source], its white space left out: where it
 /// stays may be inside a word, and a space there is one the book has not.
-String _withoutText(String source, XEl element) {
-  if (element.selfClosed) return source.substring(element.start, element.end);
+/// The words of [links], which the Markdown does not have, stay.
+String _withoutText(String source, XEl element, Set<XEl> links) {
+  if (element.selfClosed || links.contains(element)) {
+    return source.substring(element.start, element.end);
+  }
   final out = StringBuffer(source.substring(element.start, element.openEnd));
   for (final child in element.children) {
     switch (child) {
       case XEl():
-        out.write(_withoutText(source, child));
+        out.write(_withoutText(source, child, links));
       case XOther() || XCdata():
         out.write(source.substring(child.start, child.end));
       case XText():

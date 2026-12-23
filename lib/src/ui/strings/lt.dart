@@ -729,6 +729,55 @@ final class LithuanianStrings extends Strings {
       'jais bus.';
 
   @override
+  String get epubReplaceTitle => 'Pakeisti knygoje';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Rezultatai: $hits · skyriai: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'pasirinkta: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Pasirinkti visus rezultatus';
+
+  @override
+  String get epubReplaceScope =>
+      'Ieškoma antraštėse, pastraipose, sąrašų elementuose, citatose ir '
+      'išnašose; lentelėse ir kode neieškoma.';
+
+  @override
+  String epubReplaceButton(int count) => 'Pakeisti pasirinktus ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '„$before“ virsta „$after“';
+
+  @override
+  String epubReplaceDone(int count) => 'Pakeista: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Nepakeista: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'tekste, kurio negalima redaguoti';
+
+  @override
+  String get epubReplaceWhyChanged => 'tekstas tuo metu pasikeitė';
+
+  @override
+  String get epubReplaceWhyEmpties => 'iš pastraipos nieko neliktų';
+
+  @override
+  String get epubReplaceWhyLink => 'nuoroda liktų be teksto';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'žodžių ten įrašyti negalima';
+
+  @override
+  String get epubReplaceWhyUnopened => 'skyriaus nepavyko atidaryti';
+
+  @override
   String get epubLockBytes =>
       'jos teksto negalima įrašyti atgal baitas į baitą';
 
@@ -1013,6 +1062,9 @@ final class LithuanianStrings extends Strings {
   String get epubCoverChoose => 'Pasirinkti paveikslėlį…';
 
   @override
+  String get epubCoverFromLibrary => 'Iš bibliotekos…';
+
+  @override
   String get epubCoverPaste => 'Įklijuoti paveikslėlį';
 
   @override
@@ -1081,6 +1133,9 @@ final class LithuanianStrings extends Strings {
       'Įrašykite kalbos kodą, pavyzdžiui, lt, en arba pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifikatorius: $id';
+
+  @override
   String get epubDetailsSubjects => 'Temos';
 
   @override
@@ -1093,6 +1148,55 @@ final class LithuanianStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Išsaugota knygoje. Knyga tokia, kokia buvo, yra šiukšlinėje.';
+
+  @override
+  String get epubContentsDamaged =>
+      'Šios knygos turinys yra faile su klaidomis, todėl jo redaguoti '
+      'negalima.';
+
+  @override
+  String get epubContentsEdit => 'Redaguoti turinį';
+
+  @override
+  String get epubContentsNone => 'Ši knyga neturi turinio.';
+
+  @override
+  String get epubContentsAddHere => 'Pridėti įrašą čia';
+
+  @override
+  String get epubContentsFind => 'Rasti antraštes tekste';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Tekste nėra antraščių, kurių dar nebūtų turinyje.';
+
+  @override
+  String get epubContentsNote =>
+      'Pašalinus įrašą skyrius nepašalinamas: tekstas, paryškinimai ir '
+      'nuorodos lieka savo vietose.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Skaitant nerodomas: neturi pavadinimo arba neturi ko atverti.';
+
+  @override
+  String get epubContentsFromText => 'Iš teksto';
+
+  @override
+  String get epubContentsDiffers =>
+      'Ši knyga turi du turinius, naujesnėms ir senesnėms skaityklėms, ir '
+      'jie nesutampa. Įrašius jie sutaps.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Šiame skyriuje nieko negalima pažymėti, todėl įrašas atveria jo '
+      'pradžią.';
+
+  @override
+  String get epubContentsEmpty => 'Turinyje turi būti bent vienas įrašas.';
+
+  @override
+  String epubContentsLevel(int level) => '$level lygis';
 
   @override
   String get shelfDescriptionMore => 'Rodyti daugiau';
@@ -7219,6 +7323,8 @@ final class LithuanianStrings extends Strings {
   String get shelfSort => 'Rūšiuoti pagal';
   @override
   String get shelfSortLastRead => 'Paskutinis skaitymas';
+  @override
+  String get shelfSortUnread => 'Pirmiausia neskaitytos';
   @override
   String get shelfSortTitle => 'Pavadinimas';
   @override

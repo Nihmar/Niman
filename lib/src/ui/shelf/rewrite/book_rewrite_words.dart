@@ -11,6 +11,7 @@ String bookRewriteFailureWords(EpubNotRewritten failed) =>
         failed.refusal ?? EpubEditRefusal.unsupportedZip,
       ),
       EpubRewriteProblem.changedOnDisk => AppStrings.epubRewriteChangedOnDisk,
+      EpubRewriteProblem.contentsDamaged => AppStrings.epubContentsDamaged,
       EpubRewriteProblem.unverified => AppStrings.epubSaveUnverified,
       EpubRewriteProblem.unwritable => AppStrings.epubSaveUnwritable,
       EpubRewriteProblem.unexpected => AppStrings.epubSaveUnexpected,

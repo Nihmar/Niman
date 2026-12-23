@@ -518,6 +518,15 @@ void main() {
       expect(_key('shelf-search'), findsOneWidget);
     }, variant: shelfThumb);
 
+    testWidgets('an open search is not a page to go up from', (tester) async {
+      final back = ShelfBack();
+      final page = _Page(tester, back: back);
+      await page.open(_phone);
+      await page.tap('shelf-search-open');
+      expect(back.leavePage(), isFalse);
+      expect(_key('shelf-search'), findsOneWidget);
+    }, variant: shelfThumb);
+
     testWidgets('an open search on a shown Shelf blocks the pop', (
       tester,
     ) async {
@@ -530,9 +539,9 @@ void main() {
     testWidgets('the taker goes with the header', (tester) async {
       final back = ShelfBack();
       await _Page(tester, back: back).open(_phone);
-      expect(back.taker, isNotNull);
+      expect(back.search, isNotNull);
       await tester.pumpWidget(const SizedBox());
-      expect(back.taker, isNull);
+      expect(back.search, isNull);
     }, variant: shelfThumb);
   });
 
@@ -580,7 +589,7 @@ void main() {
       expect(page.filter.value.stars, 5);
       expect(page.filter.value.origin, isNotNull);
       await page.tap('shelf-sort');
-      await page.tap('shelf-sort-4');
+      await page.tap('shelf-sort-${ShelfSort.added.index}');
       expect(page.log.sorts.last, ShelfSort.added);
       expect(_key('shelf-clear-filters'), findsOneWidget);
       expect(find.text(AppStrings.shelfClearFilters), findsOneWidget);

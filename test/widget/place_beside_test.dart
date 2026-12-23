@@ -326,9 +326,7 @@ void main() {
       'whose chip stays and shows it again; closed, it leaves the pane to '
       'the note', (tester) async {
     await pumpWide(tester);
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
-    await tester.tap(noteRow('beta.md'));
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await tester.tap(noteRow('beta.md'), buttons: kMiddleMouseButton);
     await settle(tester);
     await openBeside(tester, 'todo');
     expect(todoPage.hitTestable(), findsOne);

@@ -6,9 +6,9 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:niman/src/core/theme_tokens.dart';
 import 'package:niman/src/epub/edit/chapter_changes.dart';
 import 'package:niman/src/epub/editing/review_text.dart';
+import 'package:niman/src/ui/epub_edit/epub_change_styles.dart';
 import 'package:niman/src/ui/epub_edit/epub_edit_words.dart';
 import 'package:niman/src/ui/epub_edit/epub_review_controller.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -68,26 +68,10 @@ final class EpubReviewRowView extends StatelessWidget {
     List<ReviewSegment> segments, {
     required bool added,
   }) {
-    final scheme = Theme.of(context).colorScheme;
-    final green = SyntaxColors.of(context).task;
+    final style = added ? addedWordsStyle(context) : removedWordsStyle(context);
     return [
       for (final s in reviewExcerpt(segments))
-        TextSpan(
-          text: s.text,
-          style: !s.marked
-              ? null
-              : added
-              ? TextStyle(
-                  backgroundColor: green.withValues(alpha: 0.18),
-                  decoration: TextDecoration.underline,
-                  decorationColor: green,
-                )
-              : TextStyle(
-                  color: scheme.error,
-                  decoration: TextDecoration.lineThrough,
-                  decorationColor: scheme.error,
-                ),
-        ),
+        TextSpan(text: s.text, style: s.marked ? style : null),
     ];
   }
 

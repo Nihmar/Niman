@@ -19,6 +19,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:niman/src/editor/selection_buttons_menu.dart';
 import 'package:niman/src/markdown/render/mark_highlight.dart';
+import 'package:niman/src/markdown/render/read_selected_area.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/selection_bar/read_selection_bar.dart';
@@ -306,6 +307,6 @@ final class ReadSelectionArea extends StatelessWidget {
         },
       );
     },
-    child: child,
+    child: ReadSelectedArea(child: child),
   );
 }

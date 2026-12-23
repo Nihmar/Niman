@@ -92,6 +92,56 @@ void main() {
     expect(marks.showsBoxes, isTrue);
   });
 
+  test('a range takes the place of the marks, or adds to them, and keeps '
+      'where it started', () {
+    marks
+      ..toggle('z.md')
+      ..range(['a.md', 'b.md', 'c.md'], from: 'a.md');
+    expect(marks.toList(), ['a.md', 'b.md', 'c.md']);
+    expect(marks.anchor, 'a.md');
+    marks.range(['a.md', 'b.md'], from: 'a.md');
+    expect(marks.toList(), ['a.md', 'b.md']);
+    marks.range(['y.md'], from: 'y.md', add: true);
+    expect(marks.toList(), ['a.md', 'b.md', 'y.md']);
+    marks.moved();
+    expect(marks.anchor, isNull);
+    expect(marks.length, 3);
+  });
+
+  test('a mark starts the selection where the bars are the way to it', () {
+    marks
+      ..startsSelecting = true
+      ..range(['a.md', 'b.md'], from: 'a.md');
+    expect(marks.selecting, isTrue);
+    marks.clear();
+    expect(marks.selecting, isFalse);
+  });
+
+  test('a key off the marks is theirs until the cursor is moved', () {
+    marks.range(['a.md', 'b.md', 'c.md'], from: 'a.md');
+    expect(marks.actsFrom('b.md'), isTrue);
+    expect(marks.actsFrom(null), isTrue);
+    marks.toggle('b.md');
+    expect(marks.actsFrom('b.md'), isTrue);
+    marks.moved();
+    expect(marks.actsFrom('b.md'), isFalse);
+    expect(marks.actsFrom('a.md'), isTrue);
+    // One mark, and the cursor on it: the row's own.
+    marks
+      ..clear()
+      ..toggle('a.md');
+    expect(marks.actsFrom('a.md'), isFalse);
+  });
+
+  test('the open note looks selected only while it is, or the boxes tell', () {
+    expect(marks.fills('open.md', open: true), isTrue);
+    marks.toggle('a.md');
+    expect(marks.fills('open.md', open: true), isFalse);
+    expect(marks.fills('a.md', open: false), isTrue);
+    marks.boxes = true;
+    expect(marks.fills('open.md', open: true), isTrue);
+  });
+
   test('several marked rows drag together, one does not', () {
     marks.toggle('a.md');
     expect(marks.dragPaths('a.md'), isNull);

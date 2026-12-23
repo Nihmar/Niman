@@ -737,6 +737,55 @@ final class BelarusianStrings extends Strings {
       'рабіць.';
 
   @override
+  String get epubReplaceTitle => 'Замяніць у кнізе';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Вынікі: $hits · раздзелы: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'выбрана: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Выбраць усе вынікі';
+
+  @override
+  String get epubReplaceScope =>
+      'Пошук вядзецца ў загалоўках, абзацах, пунктах спісаў, цытатах і '
+      'зносках, але не ў табліцах і кодзе.';
+
+  @override
+  String epubReplaceButton(int count) => 'Замяніць выбраныя ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '«$before» стане «$after»';
+
+  @override
+  String epubReplaceDone(int count) => 'Заменена: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Не заменена: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'у тэксце, які нельга рэдагаваць';
+
+  @override
+  String get epubReplaceWhyChanged => 'тэкст тым часам змяніўся';
+
+  @override
+  String get epubReplaceWhyEmpties => 'ад абзаца нічога не засталося б';
+
+  @override
+  String get epubReplaceWhyLink => 'спасылка засталася б без тэксту';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'словы нельга туды запісаць';
+
+  @override
+  String get epubReplaceWhyUnopened => 'не ўдалося адкрыць раздзел';
+
+  @override
   String get epubLockBytes => 'яго тэкст нельга запісаць назад байт у байт';
 
   @override
@@ -1032,6 +1081,9 @@ final class BelarusianStrings extends Strings {
   String get epubCoverChoose => 'Выбраць малюнак…';
 
   @override
+  String get epubCoverFromLibrary => 'З бібліятэкі…';
+
+  @override
   String get epubCoverPaste => 'Уставіць малюнак';
 
   @override
@@ -1099,6 +1151,9 @@ final class BelarusianStrings extends Strings {
       'Напішыце код мовы, напрыклад be, en або pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Ідэнтыфікатар: $id';
+
+  @override
   String get epubDetailsSubjects => 'Тэмы';
 
   @override
@@ -1111,6 +1166,55 @@ final class BelarusianStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Захавана ў кнізе. Кніга ў ранейшым выглядзе ў кошыку.';
+
+  @override
+  String get epubContentsDamaged =>
+      'Змест гэтай кнігі знаходзіцца ў файле з памылкамі, таму змяніць яго '
+      'нельга.';
+
+  @override
+  String get epubContentsEdit => 'Змяніць змест';
+
+  @override
+  String get epubContentsNone => 'У гэтай кнізе няма зместу.';
+
+  @override
+  String get epubContentsAddHere => 'Дадаць пункт тут';
+
+  @override
+  String get epubContentsFind => 'Знайсці загалоўкі ў тэксце';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'У тэксце няма загалоўкаў, якіх яшчэ няма ў змесце.';
+
+  @override
+  String get epubContentsNote =>
+      'Выдаленне пункта не выдаляе раздзел: тэкст, вылучэнні і спасылкі '
+      'застаюцца на месцы.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Не паказваецца пры чытанні: няма назвы або няма чаго адкрываць.';
+
+  @override
+  String get epubContentsFromText => 'З тэксту';
+
+  @override
+  String get epubContentsDiffers =>
+      'У гэтай кнізе два зместы, для новых і для старых чытальнікаў, і яны '
+      'розныя. Пасля захавання яны стануць аднолькавымі.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'У гэтым раздзеле нічога нельга пазначыць, таму пункт адкрываецца на '
+      'яго пачатку.';
+
+  @override
+  String get epubContentsEmpty => 'У змесце павінен быць хаця б адзін пункт.';
+
+  @override
+  String epubContentsLevel(int level) => 'Узровень $level';
 
   @override
   String get shelfDescriptionMore => 'Паказаць больш';
@@ -7222,6 +7326,8 @@ final class BelarusianStrings extends Strings {
   String get shelfSort => 'Сартаваць па';
   @override
   String get shelfSortLastRead => 'Апошняе чытанне';
+  @override
+  String get shelfSortUnread => 'Спачатку непрачытаныя';
   @override
   String get shelfSortTitle => 'Назва';
   @override

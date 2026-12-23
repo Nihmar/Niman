@@ -739,6 +739,55 @@ final class UkrainianStrings extends Strings {
       'Вийти з редактора. Якщо є зміни, ви самі вирішуєте, що з ними буде.';
 
   @override
+  String get epubReplaceTitle => 'Замінити в книзі';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Результати: $hits · розділи: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'вибрано: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Вибрати всі результати';
+
+  @override
+  String get epubReplaceScope =>
+      'Пошук ведеться в заголовках, абзацах, пунктах списків, цитатах і '
+      'виносках, але не в таблицях і коді.';
+
+  @override
+  String epubReplaceButton(int count) => 'Замінити вибрані ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '«$before» стане «$after»';
+
+  @override
+  String epubReplaceDone(int count) => 'Замінено: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Не замінено: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'у тексті, який не можна редагувати';
+
+  @override
+  String get epubReplaceWhyChanged => 'текст тим часом змінився';
+
+  @override
+  String get epubReplaceWhyEmpties => 'від абзацу нічого не залишилося б';
+
+  @override
+  String get epubReplaceWhyLink => 'посилання залишилося б без тексту';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'слова не можна туди записати';
+
+  @override
+  String get epubReplaceWhyUnopened => 'розділ не вдалося відкрити';
+
+  @override
   String get epubLockBytes => 'його текст не можна записати назад байт у байт';
 
   @override
@@ -1038,6 +1087,9 @@ final class UkrainianStrings extends Strings {
   String get epubCoverChoose => 'Вибрати зображення…';
 
   @override
+  String get epubCoverFromLibrary => 'З бібліотеки…';
+
+  @override
   String get epubCoverPaste => 'Вставити зображення';
 
   @override
@@ -1105,6 +1157,9 @@ final class UkrainianStrings extends Strings {
       'Напишіть код мови, наприклад uk, en або pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Ідентифікатор: $id';
+
+  @override
   String get epubDetailsSubjects => 'Теми';
 
   @override
@@ -1117,6 +1172,55 @@ final class UkrainianStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Збережено в книзі. Книга в колишньому вигляді в кошику.';
+
+  @override
+  String get epubContentsDamaged =>
+      'Зміст цієї книги міститься у файлі з помилками, тож змінити його не '
+      'можна.';
+
+  @override
+  String get epubContentsEdit => 'Змінити зміст';
+
+  @override
+  String get epubContentsNone => 'У цій книзі немає змісту.';
+
+  @override
+  String get epubContentsAddHere => 'Додати пункт тут';
+
+  @override
+  String get epubContentsFind => 'Знайти заголовки в тексті';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'У тексті немає заголовків, яких ще немає у змісті.';
+
+  @override
+  String get epubContentsNote =>
+      'Вилучення пункту не вилучає розділ: текст, виділення й посилання '
+      'лишаються на місці.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Не показується під час читання: немає назви або немає чого відкрити.';
+
+  @override
+  String get epubContentsFromText => 'З тексту';
+
+  @override
+  String get epubContentsDiffers =>
+      'У цій книзі два змісти, для новіших і для старіших читалок, і вони '
+      'різні. Після збереження вони стануть однаковими.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'У цьому розділі нічого не можна позначити, тож пункт відкривається на '
+      'його початку.';
+
+  @override
+  String get epubContentsEmpty => 'У змісті має бути принаймні один пункт.';
+
+  @override
+  String epubContentsLevel(int level) => 'Рівень $level';
 
   @override
   String get shelfDescriptionMore => 'Показати більше';
@@ -7215,6 +7319,8 @@ final class UkrainianStrings extends Strings {
   String get shelfSort => 'Сортувати за';
   @override
   String get shelfSortLastRead => 'Останнє читання';
+  @override
+  String get shelfSortUnread => 'Спочатку непрочитані';
   @override
   String get shelfSortTitle => 'Назва';
   @override

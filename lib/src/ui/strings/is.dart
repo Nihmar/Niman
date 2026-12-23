@@ -733,6 +733,55 @@ final class IcelandicStrings extends Strings {
       'þær.';
 
   @override
+  String get epubReplaceTitle => 'Skipta út í bókinni';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Niðurstöður: $hits · kaflar: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'valdar: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Velja allar niðurstöður';
+
+  @override
+  String get epubReplaceScope =>
+      'Leitað er í fyrirsögnum, málsgreinum, listaliðum, tilvitnunum og '
+      'neðanmálsgreinum; ekki í töflum og kóða.';
+
+  @override
+  String epubReplaceButton(int count) => 'Skipta út völdum ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '„$before“ verður „$after“';
+
+  @override
+  String epubReplaceDone(int count) => 'Skipt út: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Ekki skipt út: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'í texta sem ekki er hægt að breyta';
+
+  @override
+  String get epubReplaceWhyChanged => 'textinn breyttist á meðan';
+
+  @override
+  String get epubReplaceWhyEmpties => 'ekkert yrði eftir af málsgreininni';
+
+  @override
+  String get epubReplaceWhyLink => 'tengill stæði eftir án texta';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'ekki er hægt að skrifa orðin þar';
+
+  @override
+  String get epubReplaceWhyUnopened => 'ekki tókst að opna kaflann';
+
+  @override
   String get epubLockBytes =>
       'ekki er hægt að skrifa texta þess aftur bæti fyrir bæti';
 
@@ -999,6 +1048,9 @@ final class IcelandicStrings extends Strings {
   String get epubCoverChoose => 'Velja mynd…';
 
   @override
+  String get epubCoverFromLibrary => 'Úr safninu…';
+
+  @override
   String get epubCoverPaste => 'Líma mynd';
 
   @override
@@ -1066,6 +1118,9 @@ final class IcelandicStrings extends Strings {
       'Skrifaðu tungumálakóða, til dæmis is, en eða pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Auðkenni: $id';
+
+  @override
   String get epubDetailsSubjects => 'Efnisorð';
 
   @override
@@ -1078,6 +1133,56 @@ final class IcelandicStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Vistað í bókinni. Bókin eins og hún var er í ruslinu.';
+
+  @override
+  String get epubContentsDamaged =>
+      'Efnisyfirlit bókarinnar er í skrá með villum og ekki er hægt að '
+      'breyta því.';
+
+  @override
+  String get epubContentsEdit => 'Breyta efnisyfirlitinu';
+
+  @override
+  String get epubContentsNone => 'Þessi bók er ekki með efnisyfirlit.';
+
+  @override
+  String get epubContentsAddHere => 'Bæta við færslu hér';
+
+  @override
+  String get epubContentsFind => 'Finna fyrirsagnir í textanum';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Í textanum eru engar fyrirsagnir sem ekki eru þegar í efnisyfirlitinu.';
+
+  @override
+  String get epubContentsNote =>
+      'Að fjarlægja færslu fjarlægir ekki kaflann: textinn, yfirstrikanir og '
+      'tenglar haldast á sínum stað.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Sést ekki við lestur: hún hefur engan titil eða ekkert til að opna.';
+
+  @override
+  String get epubContentsFromText => 'Úr textanum';
+
+  @override
+  String get epubContentsDiffers =>
+      'Þessi bók er með tvö efnisyfirlit, fyrir nýrri og eldri lesara, og '
+      'þau eru ekki eins. Þegar þau eru vistuð verða þau það.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Ekki er hægt að merkja neitt í þessum kafla, svo færslan opnast í '
+      'upphafi hans.';
+
+  @override
+  String get epubContentsEmpty =>
+      'Efnisyfirlit þarf að minnsta kosti eina færslu.';
+
+  @override
+  String epubContentsLevel(int level) => 'Stig $level';
 
   @override
   String get shelfDescriptionMore => 'Sýna meira';
@@ -7130,6 +7235,8 @@ final class IcelandicStrings extends Strings {
   String get shelfSort => 'Raða eftir';
   @override
   String get shelfSortLastRead => 'Síðast lesið';
+  @override
+  String get shelfSortUnread => 'Ólesnar fyrst';
   @override
   String get shelfSortTitle => 'Titill';
   @override

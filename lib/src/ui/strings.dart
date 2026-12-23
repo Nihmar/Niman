@@ -446,6 +446,23 @@ final class AppStrings {
   static String get epubEditReadTooltip => _s.epubEditReadTooltip;
   static String get epubEditSaveTooltip => _s.epubEditSaveTooltip;
   static String get epubEditCancelTooltip => _s.epubEditCancelTooltip;
+  static String get epubReplaceTitle => _s.epubReplaceTitle;
+  static String epubReplaceFound(int hits, int chapters) =>
+      _s.epubReplaceFound(hits, chapters);
+  static String epubReplaceChosen(int count) => _s.epubReplaceChosen(count);
+  static String get epubReplaceChooseAll => _s.epubReplaceChooseAll;
+  static String get epubReplaceScope => _s.epubReplaceScope;
+  static String epubReplaceButton(int count) => _s.epubReplaceButton(count);
+  static String epubReplaceRow(String before, String after) =>
+      _s.epubReplaceRow(before, after);
+  static String epubReplaceDone(int count) => _s.epubReplaceDone(count);
+  static String epubReplaceLeft(int count) => _s.epubReplaceLeft(count);
+  static String get epubReplaceWhyLocked => _s.epubReplaceWhyLocked;
+  static String get epubReplaceWhyChanged => _s.epubReplaceWhyChanged;
+  static String get epubReplaceWhyEmpties => _s.epubReplaceWhyEmpties;
+  static String get epubReplaceWhyLink => _s.epubReplaceWhyLink;
+  static String get epubReplaceWhyUnwritable => _s.epubReplaceWhyUnwritable;
+  static String get epubReplaceWhyUnopened => _s.epubReplaceWhyUnopened;
   static String get epubLockBytes => _s.epubLockBytes;
   static String get epubLockNotXml => _s.epubLockNotXml;
   static String get epubLockNoBody => _s.epubLockNoBody;
@@ -527,6 +544,7 @@ final class AppStrings {
   static String get epubCoverCurrent => _s.epubCoverCurrent;
   static String get epubCoverNew => _s.epubCoverNew;
   static String get epubCoverChoose => _s.epubCoverChoose;
+  static String get epubCoverFromLibrary => _s.epubCoverFromLibrary;
   static String get epubCoverPaste => _s.epubCoverPaste;
   static String get epubCoverLink => _s.epubCoverLink;
   static String get epubCoverClipboardEmpty => _s.epubCoverClipboardEmpty;
@@ -547,10 +565,25 @@ final class AppStrings {
   static String get epubDetailsYearWrong => _s.epubDetailsYearWrong;
   static String get epubDetailsPublisher => _s.epubDetailsPublisher;
   static String get epubDetailsLanguageWrong => _s.epubDetailsLanguageWrong;
+  static String epubDetailsIdentifier(String id) =>
+      _s.epubDetailsIdentifier(id);
   static String get epubDetailsSubjects => _s.epubDetailsSubjects;
   static String get epubDetailsAddSubject => _s.epubDetailsAddSubject;
   static String get epubDetailsDescriptionNote => _s.epubDetailsDescriptionNote;
   static String get epubDetailsSavedTrash => _s.epubDetailsSavedTrash;
+  static String get epubContentsDamaged => _s.epubContentsDamaged;
+  static String get epubContentsEdit => _s.epubContentsEdit;
+  static String get epubContentsNone => _s.epubContentsNone;
+  static String get epubContentsAddHere => _s.epubContentsAddHere;
+  static String get epubContentsFind => _s.epubContentsFind;
+  static String get epubContentsNoHeadings => _s.epubContentsNoHeadings;
+  static String get epubContentsNote => _s.epubContentsNote;
+  static String get epubContentsNotShown => _s.epubContentsNotShown;
+  static String get epubContentsFromText => _s.epubContentsFromText;
+  static String get epubContentsDiffers => _s.epubContentsDiffers;
+  static String get epubContentsOnlyStart => _s.epubContentsOnlyStart;
+  static String get epubContentsEmpty => _s.epubContentsEmpty;
+  static String epubContentsLevel(int level) => _s.epubContentsLevel(level);
   static String get shelfDescriptionMore => _s.shelfDescriptionMore;
   static String get shelfDescriptionLess => _s.shelfDescriptionLess;
   static String get epubReviewUnplacedNote => _s.epubReviewUnplacedNote;
@@ -3427,6 +3460,7 @@ final class AppStrings {
   static String get shelfSearchHint => _s.shelfSearchHint;
   static String get shelfSort => _s.shelfSort;
   static String get shelfSortLastRead => _s.shelfSortLastRead;
+  static String get shelfSortUnread => _s.shelfSortUnread;
   static String get shelfSortTitle => _s.shelfSortTitle;
   static String get shelfSortAdded => _s.shelfSortAdded;
   static String get shelfFilters => _s.shelfFilters;

@@ -78,10 +78,31 @@ final class TreeKeyWalk {
     if (keys.isAltPressed) return false;
     if (keys.isControlPressed || keys.isMetaPressed) {
       return key == LogicalKeyboardKey.enter ||
-          key == LogicalKeyboardKey.numpadEnter;
+          key == LogicalKeyboardKey.numpadEnter ||
+          (key == LogicalKeyboardKey.keyA && !keys.isShiftPressed);
     }
     if (_walkKeys.contains(key)) return true;
     return !keys.isShiftPressed && TreeTypeAhead.letterOf(event) != null;
+  }
+
+  /// The index [key] takes [cursor] to along the rows, which may be past
+  /// either end, or null for a key that is no step: the arrows up and down,
+  /// `Home`/`End` and `PgUp`/`PgDn`.
+  int? stepOf(TreeWalkCursor cursor, LogicalKeyboardKey key) {
+    final (:at, :row) = cursor;
+    if (key == LogicalKeyboardKey.arrowUp) return at - 1;
+    if (key == LogicalKeyboardKey.arrowDown) return at + 1;
+    if (key == LogicalKeyboardKey.home) return 0;
+    if (key == LogicalKeyboardKey.end) return walk.length - 1;
+    if (key != LogicalKeyboardKey.pageUp &&
+        key != LogicalKeyboardKey.pageDown) {
+      return null;
+    }
+    final viewport = scroll.hasClients
+        ? scroll.position.viewportDimension
+        : 0.0;
+    final page = math.max(1, viewport ~/ math.max(1.0, row.height));
+    return at + (key == LogicalKeyboardKey.pageUp ? -page : page);
   }
 
   /// One key of the walk: [cursor] is the cursor's place in it, and what the
@@ -99,18 +120,7 @@ final class TreeKeyWalk {
   }) {
     final (:at, :row) = cursor;
     final length = walk.length;
-    if (key == LogicalKeyboardKey.arrowUp) return move(at - 1);
-    if (key == LogicalKeyboardKey.arrowDown) return move(at + 1);
-    if (key == LogicalKeyboardKey.home) return move(0);
-    if (key == LogicalKeyboardKey.end) return move(length - 1);
-    if (key == LogicalKeyboardKey.pageUp ||
-        key == LogicalKeyboardKey.pageDown) {
-      final viewport = scroll.hasClients
-          ? scroll.position.viewportDimension
-          : 0.0;
-      final page = math.max(1, viewport ~/ math.max(1.0, row.height));
-      return move(at + (key == LogicalKeyboardKey.pageUp ? -page : page));
-    }
+    if (stepOf(cursor, key) case final to?) return move(to);
     if (key == LogicalKeyboardKey.enter ||
         key == LogicalKeyboardKey.numpadEnter) {
       select(row.note);

@@ -14,6 +14,7 @@ import 'package:niman/src/shelf/grid/shelf_item.dart';
 import 'package:niman/src/shelf/grid/shelf_name.dart';
 import 'package:niman/src/shelf/grid/shelf_read_state.dart';
 import 'package:niman/src/shelf/grid/shelf_sort.dart';
+import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/shelf/shelf_book_order.dart';
 import 'package:niman/src/shelf/shelf_book_queries.dart';
 import 'package:niman/src/shelf/shelf_book_where.dart';
@@ -24,6 +25,7 @@ import 'package:niman/src/shelf/shelf_book_where.dart';
 /// it is in sets of ids, which are few, and the index is asked for those ids
 /// or for the others. *Last read* and *rating* have books to put first, whose
 /// order is the facts'; the rest follows by title, as a page of the index.
+/// *Unread first* is three such pages, one for each read state.
 final class LibraryShelfGrid implements ShelfGridSource {
   /// The grid of the library at `root` (absolute) over its index [db], which
   /// must have the books' tables.
@@ -49,6 +51,19 @@ final class LibraryShelfGrid implements ShelfGridSource {
     final (:facts, :companions) = await _facts.read();
     final reading = facts.reading(readingFinished);
     final where = await _passing(filter, facts, companions, reading);
+    if (sort == ShelfSort.unread) {
+      return await _grouped(
+        [
+          where.without({...reading, ...facts.finished}),
+          where.within(reading),
+          where.within(facts.finished),
+        ],
+        order: _order(sort, filter),
+        after: after,
+        limit: limit,
+        itemOf: (book) => facts.itemOf(book, reading),
+      );
+    }
     final ShelfBookWhere(:among, :except) = where;
     final first = [
       for (final id in switch (sort) {
@@ -87,6 +102,36 @@ final class LibraryShelfGrid implements ShelfGridSource {
       next: rest.next == null
           ? null
           : ShelfGridCursor(ranked: ranked, rest: rest.next),
+    );
+  }
+
+  /// The books of each of [groups] in turn, in [order] inside it.
+  Future<ShelfGridPage> _grouped(
+    List<ShelfBookWhere> groups, {
+    required ShelfBookOrder order,
+    required ShelfGridCursor? after,
+    required int limit,
+    required ShelfItem Function(ShelfBook book) itemOf,
+  }) async {
+    final items = <ShelfItem>[];
+    var group = after?.group ?? 0;
+    var rest = after?.rest;
+    while (group < groups.length && items.length < limit) {
+      final page = await _queries.page(
+        order: order,
+        where: groups[group],
+        after: rest,
+        limit: limit - items.length,
+      );
+      items.addAll(page.books.map(itemOf));
+      rest = page.next;
+      if (rest == null) group++;
+    }
+    return ShelfGridPage(
+      items,
+      next: group == groups.length
+          ? null
+          : ShelfGridCursor(group: group, rest: rest),
     );
   }
 
@@ -132,7 +177,10 @@ final class LibraryShelfGrid implements ShelfGridSource {
         ShelfSort.author => ShelfBookOrder.author,
         ShelfSort.added => ShelfBookOrder.added,
         ShelfSort.year => ShelfBookOrder.year,
-        ShelfSort.title || ShelfSort.lastRead || ShelfSort.rating =>
+        ShelfSort.title ||
+        ShelfSort.lastRead ||
+        ShelfSort.unread ||
+        ShelfSort.rating =>
           // The volumes of one series read in their order.
           filter.series == null ? ShelfBookOrder.title : ShelfBookOrder.series,
       };

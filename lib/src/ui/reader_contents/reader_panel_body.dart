@@ -59,6 +59,7 @@ final class ReaderPanelBody extends StatelessWidget {
       ReaderPanelPart.contents => ReaderContentsView(
         entries: contents.entries,
         current: contents.current,
+        edit: contents.edit,
         keyboard: keyboard,
         onPick: contents.pick,
         onLeave: contents.leave,

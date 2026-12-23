@@ -735,6 +735,56 @@ final class MacedonianStrings extends Strings {
       'нив.';
 
   @override
+  String get epubReplaceTitle => 'Замени во книгата';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Резултати: $hits · поглавја: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'избрани: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Избери ги сите резултати';
+
+  @override
+  String get epubReplaceScope =>
+      'Се пребаруваат наслови, пасуси, ставки од листи, цитати и фусноти; '
+      'табели и код не.';
+
+  @override
+  String epubReplaceButton(int count) => 'Замени ги избраните ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '„$before“ станува „$after“';
+
+  @override
+  String epubReplaceDone(int count) => 'Заменети: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Незаменети: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'во текст што не може да се уредува';
+
+  @override
+  String get epubReplaceWhyChanged => 'текстот во меѓувреме се промени';
+
+  @override
+  String get epubReplaceWhyEmpties => 'од пасусот не би останало ништо';
+
+  @override
+  String get epubReplaceWhyLink => 'врска би останала без текст';
+
+  @override
+  String get epubReplaceWhyUnwritable =>
+      'зборовите не можат да се запишат таму';
+
+  @override
+  String get epubReplaceWhyUnopened => 'поглавјето не можеше да се отвори';
+
+  @override
   String get epubLockBytes =>
       'неговиот текст не може да се запише назад бајт по бајт';
 
@@ -1001,6 +1051,9 @@ final class MacedonianStrings extends Strings {
   String get epubCoverChoose => 'Избери слика…';
 
   @override
+  String get epubCoverFromLibrary => 'Од библиотеката…';
+
+  @override
   String get epubCoverPaste => 'Залепи слика';
 
   @override
@@ -1069,6 +1122,9 @@ final class MacedonianStrings extends Strings {
       'Напишете код на јазик, на пример mk, en или pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Идентификатор: $id';
+
+  @override
   String get epubDetailsSubjects => 'Теми';
 
   @override
@@ -1081,6 +1137,55 @@ final class MacedonianStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Зачувано во книгата. Книгата каква што беше е во ѓубрето.';
+
+  @override
+  String get epubContentsDamaged =>
+      'Содржината на оваа книга е во датотека со грешки и не може да се '
+      'уредува.';
+
+  @override
+  String get epubContentsEdit => 'Уреди ја содржината';
+
+  @override
+  String get epubContentsNone => 'Оваа книга нема содржина.';
+
+  @override
+  String get epubContentsAddHere => 'Додај ставка тука';
+
+  @override
+  String get epubContentsFind => 'Најди ги насловите во текстот';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Во текстот нема наслови што веќе ги нема во содржината.';
+
+  @override
+  String get epubContentsNote =>
+      'Отстранувањето ставка не го отстранува поглавјето: текстот, '
+      'истакнувањата и врските остануваат каде што се.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Не се прикажува при читање: нема наслов или нема што да отвори.';
+
+  @override
+  String get epubContentsFromText => 'Од текстот';
+
+  @override
+  String get epubContentsDiffers =>
+      'Оваа книга има две содржини, за понови и за постари читачи, и не се '
+      'исти. Откако ќе се зачуваат, ќе бидат.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Во ова поглавје ништо не може да се означи, па ставката го отвора '
+      'неговиот почеток.';
+
+  @override
+  String get epubContentsEmpty => 'Содржината мора да има барем една ставка.';
+
+  @override
+  String epubContentsLevel(int level) => 'Ниво $level';
 
   @override
   String get shelfDescriptionMore => 'Прикажи повеќе';
@@ -7178,6 +7283,8 @@ final class MacedonianStrings extends Strings {
   String get shelfSort => 'Подреди по';
   @override
   String get shelfSortLastRead => 'Последно читање';
+  @override
+  String get shelfSortUnread => 'Прво непрочитаните';
   @override
   String get shelfSortTitle => 'Наслов';
   @override

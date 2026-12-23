@@ -55,6 +55,9 @@ final class BookText {
 
   /// Paragraph [index].
   String paragraph(int index) => text.substring(starts[index], endOf(index));
+
+  /// Every paragraph, in order.
+  List<String> get paragraphs => [for (var i = 0; i < count; i++) paragraph(i)];
 }
 
 /// Reads [markdown], a book's text, into its paragraphs, here.

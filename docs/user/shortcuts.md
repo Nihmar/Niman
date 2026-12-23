@@ -267,10 +267,24 @@ open** setting:
 - Menu key / `Shift+F10` — open the menu of the row the cursor is on, as a
   right click does
 - `Backspace` / `Alt+Up` — in the grid, up one folder
+- `Shift` with the keys that walk — select the rows or tiles on the way;
+  `Ctrl/⌘+A` — select them all; `Space` — select the one under the cursor, or
+  let it go; `Esc` — let them all go (see
+  [organization](organization.md#the-tree))
 
 A modified key is left to the app's own shortcuts: `Alt+←` / `Alt+→` (`⌘[`
 / `⌘]` on a Mac, where `⌥←` moves by a word) walk the notes' history and `Ctrl/⌘+Shift+PageUp` / `PageDown` the journal,
 even while a row or a tile holds the cursor.
+
+Editing [a book's contents list](organization.md#editing-a-books-contents-list),
+in the list:
+
+- `↑` / `↓`, `Page Up` / `Page Down`, `Home` / `End` — go from entry to entry
+- `Enter` / `F2` — change the title; `Enter` keeps it, `Esc` takes it back
+- `Alt+↑` / `Alt+↓` — move the entry, with what is nested in it
+- `Alt+→` / `Alt+←` — nest it one level deeper, or one less
+- `Delete` / `Backspace` — remove it
+- `Ctrl/⌘+Z` — undo
 
 In [Books](shelf.md#several-books-at-once), over the grid of the library's
 books (a click among them gives them the keyboard):
@@ -291,6 +305,10 @@ Editor find/replace follows the familiar bindings:
 - `Enter` / `Shift+Enter` — next / previous result (`Enter` in the
   replacement field replaces the match instead)
 - `Tab` / `Shift+Tab` — between the query and the replacement fields
+- In a book that is being read, the replace keys open [*Replace in the
+  book*](organization.md#replacing-words-in-the-whole-book); in a chapter
+  being edited they replace in that chapter, as in a note. In the panel,
+  `Alt+C` and `Alt+W` are its two options and `Esc` closes it
 - While the bar has the focus, the find options (also buttons on the bar):
   `Alt+C` match case, `Alt+W` whole word, `Alt+R` regular expression,
   `Alt+L` in selection, `Alt+P` preserve case (`⌥⌘` instead of `Alt` on a Mac
@@ -431,9 +449,10 @@ the Search page), full width, with the same chips and groups; its last row,
 the same commands and settings itself, under its **Commands** chip, ranked as
 the palette ranks them and run through it ([search](search.md#search-on-a-phone)).
 
-In the file tree, `Ctrl+click` a note (or middle-click its tab to close
-it) to open it in a tab of its own — see
-[editing](editing.md#open-notes-and-tabs).
+In the file tree, middle-click a note, or double-click it, to open it in a tab
+of its own (a middle click on a tab closes it) — see
+[editing](editing.md#open-notes-and-tabs). `Ctrl+click` and `Shift+click`
+select rows — see [organization](organization.md#the-tree).
 
 ## Launcher quick actions (Android and iOS)
 

@@ -725,6 +725,55 @@ final class LatvianStrings extends Strings {
       'Iziet no redaktora. Ja ir izmaiņas, jūs izvēlaties, ko ar tām darīt.';
 
   @override
+  String get epubReplaceTitle => 'Aizstāt grāmatā';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Rezultāti: $hits · nodaļas: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'izvēlēti: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Izvēlēties visus rezultātus';
+
+  @override
+  String get epubReplaceScope =>
+      'Meklē virsrakstos, rindkopās, sarakstu vienumos, citātos un vērēs; '
+      'tabulās un kodā nemeklē.';
+
+  @override
+  String epubReplaceButton(int count) => 'Aizstāt izvēlētos ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '“$before” kļūst par “$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Aizstāts: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Nav aizstāts: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'tekstā, ko nevar rediģēt';
+
+  @override
+  String get epubReplaceWhyChanged => 'teksts pa to laiku ir mainījies';
+
+  @override
+  String get epubReplaceWhyEmpties => 'no rindkopas nekas nepaliktu pāri';
+
+  @override
+  String get epubReplaceWhyLink => 'saite paliktu bez teksta';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'vārdus tur nevar ierakstīt';
+
+  @override
+  String get epubReplaceWhyUnopened => 'nodaļu neizdevās atvērt';
+
+  @override
   String get epubLockBytes =>
       'tās tekstu nevar ierakstīt atpakaļ baits pa baitam';
 
@@ -973,6 +1022,9 @@ final class LatvianStrings extends Strings {
   String get epubCoverChoose => 'Izvēlēties attēlu…';
 
   @override
+  String get epubCoverFromLibrary => 'No bibliotēkas…';
+
+  @override
   String get epubCoverPaste => 'Ielīmēt attēlu';
 
   @override
@@ -1041,6 +1093,9 @@ final class LatvianStrings extends Strings {
       'Ierakstiet valodas kodu, piemēram, lv, en vai pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifikators: $id';
+
+  @override
   String get epubDetailsSubjects => 'Temati';
 
   @override
@@ -1053,6 +1108,54 @@ final class LatvianStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Saglabāts grāmatā. Grāmata tādā veidā, kāda tā bija, ir atkritnē.';
+
+  @override
+  String get epubContentsDamaged =>
+      'Šīs grāmatas saturs ir failā ar kļūdām, un to nevar rediģēt.';
+
+  @override
+  String get epubContentsEdit => 'Rediģēt saturu';
+
+  @override
+  String get epubContentsNone => 'Šai grāmatai nav satura rādītāja.';
+
+  @override
+  String get epubContentsAddHere => 'Pievienot ierakstu šeit';
+
+  @override
+  String get epubContentsFind => 'Atrast virsrakstus tekstā';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Tekstā nav virsrakstu, kuru vēl nebūtu saturā.';
+
+  @override
+  String get epubContentsNote =>
+      'Ieraksta noņemšana nenoņem nodaļu: teksts, izcēlumi un saites paliek '
+      'savās vietās.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Lasot netiek rādīts: tam nav nosaukuma vai nav, ko atvērt.';
+
+  @override
+  String get epubContentsFromText => 'No teksta';
+
+  @override
+  String get epubContentsDiffers =>
+      'Šai grāmatai ir divi satura rādītāji, jaunākiem un vecākiem '
+      'lasītājiem, un tie nesakrīt. Pēc saglabāšanas tie sakritīs.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Šajā nodaļā neko nevar atzīmēt, tāpēc ieraksts atver tās sākumu.';
+
+  @override
+  String get epubContentsEmpty =>
+      'Satura rādītājā jābūt vismaz vienam ierakstam.';
+
+  @override
+  String epubContentsLevel(int level) => '$level. līmenis';
 
   @override
   String get shelfDescriptionMore => 'Rādīt vairāk';
@@ -7103,6 +7206,8 @@ final class LatvianStrings extends Strings {
   String get shelfSort => 'Kārtot pēc';
   @override
   String get shelfSortLastRead => 'Pēdējā lasīšana';
+  @override
+  String get shelfSortUnread => 'Vispirms nelasītās';
   @override
   String get shelfSortTitle => 'Nosaukums';
   @override

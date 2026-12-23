@@ -729,6 +729,9 @@ void main() {
         '<dc:identifier id="uid">urn:isbn:978-3-16-148410-0</dc:identifier>'
         '<dc:title>T</dc:title>';
     expect(_read(_package(metadata)).isbn, '9783161484100');
+    const uuid = '<dc:identifier id="uid">urn:uuid:1f-2e</dc:identifier>';
+    expect(_read(_package(uuid)).isbn, isEmpty);
+    expect(_read(_package(uuid)).identifier, 'urn:uuid:1f-2e');
     expect(
       _written(metadata, _with(title: 'U'), version: 2),
       metadata.replaceFirst('>T<', '>U<'),

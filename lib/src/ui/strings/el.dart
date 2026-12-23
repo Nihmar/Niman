@@ -757,6 +757,60 @@ final class GreekStrings extends Strings {
       'θα γίνουν.';
 
   @override
+  String get epubReplaceTitle => 'Αντικατάσταση στο βιβλίο';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      '${hits == 1 ? '1 αποτέλεσμα' : '$hits αποτελέσματα'} σε '
+      '${chapters == 1 ? '1 κεφάλαιο' : '$chapters κεφάλαια'}';
+
+  @override
+  String epubReplaceChosen(int count) =>
+      count == 1 ? '1 επιλεγμένο' : '$count επιλεγμένα';
+
+  @override
+  String get epubReplaceChooseAll => 'Επιλογή όλων των αποτελεσμάτων';
+
+  @override
+  String get epubReplaceScope =>
+      'Η αναζήτηση γίνεται σε τίτλους, παραγράφους, στοιχεία λίστας, '
+      'παραθέσεις και υποσημειώσεις· όχι σε πίνακες και κώδικα.';
+
+  @override
+  String epubReplaceButton(int count) => 'Αντικατάσταση επιλεγμένων ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '«$before» γίνεται «$after»';
+
+  @override
+  String epubReplaceDone(int count) => 'Αντικαταστάθηκαν: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Δεν αντικαταστάθηκαν: $count';
+
+  @override
+  String get epubReplaceWhyLocked =>
+      'σε κείμενο που δεν μπορεί να τροποποιηθεί';
+
+  @override
+  String get epubReplaceWhyChanged => 'το κείμενο άλλαξε στο μεταξύ';
+
+  @override
+  String get epubReplaceWhyEmpties => 'δεν θα έμενε τίποτα από την παράγραφο';
+
+  @override
+  String get epubReplaceWhyLink => 'ένας σύνδεσμος θα έμενε χωρίς κείμενο';
+
+  @override
+  String get epubReplaceWhyUnwritable =>
+      'οι λέξεις δεν μπορούν να γραφτούν εκεί';
+
+  @override
+  String get epubReplaceWhyUnopened =>
+      'το κεφάλαιο δεν ήταν δυνατό να ανοιχτεί';
+
+  @override
   String get epubLockBytes =>
       'το κείμενό του δεν μπορεί να γραφτεί πίσω byte προς byte';
 
@@ -1023,6 +1077,9 @@ final class GreekStrings extends Strings {
   String get epubCoverChoose => 'Επιλογή εικόνας…';
 
   @override
+  String get epubCoverFromLibrary => 'Από τη βιβλιοθήκη…';
+
+  @override
   String get epubCoverPaste => 'Επικόλληση εικόνας';
 
   @override
@@ -1092,6 +1149,9 @@ final class GreekStrings extends Strings {
       'Γράψτε έναν κωδικό γλώσσας, για παράδειγμα el, en ή pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Αναγνωριστικό: $id';
+
+  @override
   String get epubDetailsSubjects => 'Θέματα';
 
   @override
@@ -1104,6 +1164,59 @@ final class GreekStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Αποθηκεύτηκε στο βιβλίο. Το βιβλίο όπως ήταν βρίσκεται στον κάδο.';
+
+  @override
+  String get epubContentsDamaged =>
+      'Τα περιεχόμενα αυτού του βιβλίου βρίσκονται σε αρχείο με σφάλματα και '
+      'δεν μπορούν να αλλάξουν.';
+
+  @override
+  String get epubContentsEdit => 'Επεξεργασία περιεχομένων';
+
+  @override
+  String get epubContentsNone => 'Αυτό το βιβλίο δεν έχει περιεχόμενα.';
+
+  @override
+  String get epubContentsAddHere => 'Προσθήκη καταχώρισης εδώ';
+
+  @override
+  String get epubContentsFind => 'Εύρεση επικεφαλίδων στο κείμενο';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Το κείμενο δεν έχει επικεφαλίδες που να μην υπάρχουν ήδη στα '
+      'περιεχόμενα.';
+
+  @override
+  String get epubContentsNote =>
+      'Η αφαίρεση μιας καταχώρισης δεν αφαιρεί το κεφάλαιο: το κείμενο, οι '
+      'επισημάνσεις και οι σύνδεσμοι μένουν στη θέση τους.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Δεν εμφανίζεται στην ανάγνωση: δεν έχει τίτλο ή δεν έχει τι να '
+      'ανοίξει.';
+
+  @override
+  String get epubContentsFromText => 'Από το κείμενο';
+
+  @override
+  String get epubContentsDiffers =>
+      'Αυτό το βιβλίο έχει δύο λίστες περιεχομένων, για νεότερες και για '
+      'παλαιότερες συσκευές, και δεν συμφωνούν. Μόλις αποθηκευτούν, θα '
+      'συμφωνούν.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Τίποτα σε αυτό το κεφάλαιο δεν μπορεί να σημειωθεί, οπότε η '
+      'καταχώριση ανοίγει στην αρχή του.';
+
+  @override
+  String get epubContentsEmpty =>
+      'Τα περιεχόμενα χρειάζονται τουλάχιστον μία καταχώριση.';
+
+  @override
+  String epubContentsLevel(int level) => 'Επίπεδο $level';
 
   @override
   String get shelfDescriptionMore => 'Εμφάνιση περισσότερων';
@@ -7345,6 +7458,8 @@ final class GreekStrings extends Strings {
   String get shelfSort => 'Ταξινόμηση κατά';
   @override
   String get shelfSortLastRead => 'Τελευταία ανάγνωση';
+  @override
+  String get shelfSortUnread => 'Πρώτα τα μη αναγνωσμένα';
   @override
   String get shelfSortTitle => 'Τίτλος';
   @override

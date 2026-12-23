@@ -10,6 +10,7 @@ import 'package:niman/src/epub/epub_document.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/epub_find.dart';
 import 'package:niman/src/ui/panel_sheet.dart';
+import 'package:niman/src/ui/reader_find_bar.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// How many characters of the paragraph show either side of the hit.
@@ -20,31 +21,34 @@ const int epubFindContext = 40;
 typedef EpubFindSnippet = ({String before, String match, String after});
 
 /// The snippet of [hit] in [book].
-EpubFindSnippet epubFindSnippet(BookText book, BookHit hit) {
-  final text = book.paragraph(hit.paragraph);
-  var from = hit.start - epubFindContext;
-  var to = hit.end + epubFindContext;
+EpubFindSnippet epubFindSnippet(BookText book, BookHit hit) =>
+    epubSnippetOf(book.paragraph(hit.paragraph), hit.start, hit.end);
+
+/// The snippet of the hit `[start, end)` of the paragraph [text].
+EpubFindSnippet epubSnippetOf(String text, int start, int end) {
+  var from = start - epubFindContext;
+  var to = end + epubFindContext;
   var head = '';
   var tail = '';
   if (from > 0) {
     // Cut at a space, not through a word.
     final space = text.indexOf(' ', from);
-    from = space == -1 || space >= hit.start ? from : space + 1;
+    from = space == -1 || space >= start ? from : space + 1;
     head = '…';
   } else {
     from = 0;
   }
   if (to < text.length) {
     final space = text.lastIndexOf(' ', to);
-    to = space <= hit.end ? to : space;
+    to = space <= end ? to : space;
     tail = '…';
   } else {
     to = text.length;
   }
   return (
-    before: '$head${text.substring(from, hit.start)}',
-    match: text.substring(hit.start, hit.end),
-    after: '${text.substring(hit.end, to)}$tail',
+    before: '$head${text.substring(from, start)}',
+    match: text.substring(start, end),
+    after: '${text.substring(end, to)}$tail',
   );
 }
 
@@ -58,21 +62,28 @@ String epubChapterTitleAt(EpubDocument document, int line) {
 }
 
 /// Shows every hit of [find] and resolves to the one picked, from 0, or
-/// null when the list was dismissed.
-Future<int?> showEpubFindResults(BuildContext context, EpubFind find) =>
-    showPanelSheet<int>(
-      context,
-      sheetKey: 'epub-find-results',
-      panel: EpubFindResults(find: find),
-    );
+/// null when the list was dismissed — for [action], where the bar had no room
+/// for it, which then runs.
+Future<int?> showEpubFindResults(
+  BuildContext context,
+  EpubFind find, {
+  ReaderFindAction? action,
+}) => showPanelSheet<int>(
+  context,
+  sheetKey: 'epub-find-results',
+  panel: EpubFindResults(find: find, action: action),
+);
 
 /// The title and the list.
 final class EpubFindResults extends StatelessWidget {
   /// The list of [find]'s hits.
-  const new({required this.find, super.key});
+  const new({required this.find, this.action, super.key});
 
   /// The search listed.
   final EpubFind find;
+
+  /// What else is done with the hits, in the list's head.
+  final ReaderFindAction? action;
 
   @override
   Widget build(BuildContext context) {
@@ -94,9 +105,30 @@ final class EpubFindResults extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ActionSheetTitle(
-          '${AppStrings.readerFindListTooltip} '
-          '(${hits.length}${find.truncated ? '+' : ''})',
+        Row(
+          children: [
+            Expanded(
+              child: ActionSheetTitle(
+                '${AppStrings.readerFindListTooltip} '
+                '(${hits.length}${find.truncated ? '+' : ''})',
+              ),
+            ),
+            if (action case final action?) ...[
+              ReaderFindActionButton((
+                key: action.key,
+                icon: action.icon,
+                tooltip: action.tooltip,
+                run: switch (action.run) {
+                  null => null,
+                  final run => () {
+                    Navigator.of(context).pop();
+                    run();
+                  },
+                },
+              )),
+              const SizedBox(width: 8),
+            ],
+          ],
         ),
         Expanded(
           child: ListView.builder(

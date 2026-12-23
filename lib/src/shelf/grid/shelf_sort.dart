@@ -6,6 +6,10 @@ enum ShelfSort {
   /// The books opened, the latest first; then the others by title.
   lastRead,
 
+  /// The books not read yet, then those being read, then the read ones; each
+  /// group by title.
+  unread,
+
   /// By title; the books of one series by their place in it, when only that
   /// series is shown.
   title,

@@ -13,6 +13,7 @@ final class LocalBookMenu extends StatelessWidget {
     required this.onOpenNote,
     this.onEditDetails,
     this.onSetCover,
+    this.rewriteBar,
     this.onDelete,
     super.key,
   });
@@ -28,6 +29,9 @@ final class LocalBookMenu extends StatelessWidget {
 
   /// Asks for a cover for the book; null when it cannot be given one.
   final VoidCallback? onSetCover;
+
+  /// Why the book would not take either now: the two are greyed with it.
+  final String? rewriteBar;
 
   /// Deletes the book; null where nothing can be deleted.
   final VoidCallback? onDelete;
@@ -59,18 +63,18 @@ final class LocalBookMenu extends StatelessWidget {
             child: Text(AppStrings.annotationOpenNote),
           ),
         if (edit != null)
-          menuItem(
+          _rewrite(
             context,
-            key: const Key('local-book-menu-edit'),
-            value: edit,
-            child: Text(AppStrings.epubDetailsMenu),
+            'local-book-menu-edit',
+            AppStrings.epubDetailsMenu,
+            edit,
           ),
         if (cover != null)
-          menuItem(
+          _rewrite(
             context,
-            key: const Key('local-book-menu-cover'),
-            value: cover,
-            child: Text(AppStrings.epubCoverMenu),
+            'local-book-menu-cover',
+            AppStrings.epubCoverMenu,
+            cover,
           ),
         if (delete != null) ...[
           if (others) menuDivider(context),
@@ -85,6 +89,34 @@ final class LocalBookMenu extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+
+  PopupMenuItem<VoidCallback> _rewrite(
+    BuildContext context,
+    String key,
+    String label,
+    VoidCallback run,
+  ) {
+    final why = rewriteBar;
+    return menuItem(
+      context,
+      key: Key(key),
+      value: run,
+      enabled: why == null,
+      child: why == null
+          ? Text(label)
+          : Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(label),
+                  Text(why, style: const TextStyle(fontSize: 12)),
+                ],
+              ),
+            ),
     );
   }
 }

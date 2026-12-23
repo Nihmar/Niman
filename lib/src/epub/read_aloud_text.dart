@@ -52,7 +52,15 @@ List<ReadAloudSentence> _sentencesOf(ReadBlock block, int maxLength) => [
 /// A leaf of a block with text to read: its `text`, and whether the block is
 /// that leaf alone, so the text's characters are the block's own. A leaf in a
 /// list or a quote is not alone: the block draws more than its text.
-typedef ReadableLeaf = ({String text, bool alone});
+///
+/// `inline` is what the text was read from, and `node` the leaf in the tree:
+/// the way back to the Markdown of each character.
+typedef ReadableLeaf = ({
+  String text,
+  bool alone,
+  LeafNode node,
+  ReadInline inline,
+});
 
 /// The leaves of [block] with something to read, in order: a book's
 /// headings, paragraphs, list items and quotes, which a voice speaks and
@@ -60,8 +68,8 @@ typedef ReadableLeaf = ({String text, bool alone});
 List<ReadableLeaf> readableLeaves(ReadBlock block) {
   final node = block.node;
   if (node is LeafNode) {
-    final text = _spokenOf(block, node);
-    return text == null ? const [] : [(text: text, alone: true)];
+    final leaf = _spokenOf(block, node, alone: true);
+    return leaf == null ? const [] : [leaf];
   }
   final out = <ReadableLeaf>[];
   void add(BlockNode node) {
@@ -77,8 +85,8 @@ List<ReadableLeaf> readableLeaves(ReadBlock block) {
       case FootnoteNode():
         break;
       case LeafNode():
-        final text = _spokenOf(block, node);
-        if (text != null) out.add((text: text, alone: false));
+        final leaf = _spokenOf(block, node, alone: false);
+        if (leaf != null) out.add(leaf);
     }
   }
 
@@ -88,12 +96,19 @@ List<ReadableLeaf> readableLeaves(ReadBlock block) {
 
 /// What [leaf] says aloud: a heading's or a paragraph's text, its
 /// pictures left out; null for the leaves that are not read.
-String? _spokenOf(ReadBlock block, LeafNode leaf) {
+ReadableLeaf? _spokenOf(ReadBlock block, LeafNode leaf, {required bool alone}) {
   if (leaf.kind != BlockKind.paragraph && leaf.kind != BlockKind.heading) {
     return null;
   }
   final inline = block.leaf(leaf).inline;
   if (inline == null) return null;
+  final text = readableText(inline);
+  if (text.trim().isEmpty) return null;
+  return (text: text, alone: alone, node: leaf, inline: inline);
+}
+
+/// What a reader hears of [inline]: its plain text, the pictures left out.
+String readableText(ReadInline inline) {
   final pictures = <InlineNode, String>{};
   final stack = <InlineNode>[...inline.nodes];
   while (stack.isNotEmpty) {
@@ -106,8 +121,7 @@ String? _spokenOf(ReadBlock block, LeafNode leaf) {
         break;
     }
   }
-  final text = ReadInline.plainOf(inline.nodes, instead: pictures);
-  return text.trim().isEmpty ? null : text;
+  return ReadInline.plainOf(inline.nodes, instead: pictures);
 }
 
 /// Where [text]'s sentences are, each without the spaces around it: a

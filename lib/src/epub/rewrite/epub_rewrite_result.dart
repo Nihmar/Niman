@@ -11,6 +11,10 @@ enum EpubRewriteProblem {
   /// The book changed on disk in the meantime.
   changedOnDisk,
 
+  /// The book's contents list is in a file that is not well-formed: a reader
+  /// makes what it can of it, but it cannot be edited in place.
+  contentsDamaged,
+
   /// The new book did not check out against the old, or does not say what it
   /// was to say.
   unverified,

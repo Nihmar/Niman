@@ -20,6 +20,7 @@ import 'package:niman/src/epub/editing/epub_edit_saver.dart';
 import 'package:niman/src/epub/editing/epub_edit_session.dart';
 import 'package:niman/src/epub/epub_document.dart';
 import 'package:niman/src/markdown/render/read_selection.dart';
+import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/ui/epub_controls.dart';
 import 'package:niman/src/ui/epub_edit/epub_edit_strip.dart';
@@ -27,9 +28,11 @@ import 'package:niman/src/ui/epub_edit/epub_edit_words.dart';
 import 'package:niman/src/ui/epub_edit/epub_editor.dart';
 import 'package:niman/src/ui/epub_edit/epub_review_flow.dart';
 import 'package:niman/src/ui/epub_edit/epub_save_notes_strip.dart';
+import 'package:niman/src/ui/epub_edit/replace/epub_replace_host.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/selection_bar/selection_command.dart';
+import 'package:niman/src/ui/shelf/rewrite/open_book_rewrite.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -129,6 +132,15 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
   /// The session of the book, once it has one.
   EpubEditSession? get session => _session;
 
+  /// The book as the reader has it, once it is read.
+  EpubDocument? get document => _document;
+
+  /// The file the reader read.
+  DiskStamp? get stamp => _readStamp;
+
+  /// The replace in the whole book (#1537).
+  late final EpubReplaceHost replace = EpubReplaceHost(this);
+
   /// Starts for [document], once it is read: the check, the stamp and the
   /// draft.
   void attach(EpubDocument document) {
@@ -208,6 +220,7 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
   @override
   void dispose() {
     _disposed = true;
+    replace.dispose();
     WidgetsBinding.instance.removeObserver(this);
     unawaited(_changes?.cancel());
     unawaited(_draftChanges.cancel());
@@ -233,6 +246,24 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
       return (run: null, reason: AppStrings.epubEditElsewhere);
     }
     return (run: () => unawaited(begin()), reason: null);
+  }
+
+  /// Why the book cannot be written again with a change that is not of its
+  /// text; null when it can. What keeps the text from being edited keeps this
+  /// too, and so does a text that is edited, or not saved into the book yet:
+  /// its draft is of the file as it is.
+  String? get rewriteBar =>
+      command.reason ??
+      (_editing || (_session?.hasChanges ?? false)
+          ? AppStrings.epubRewriteUnsaved
+          : null);
+
+  /// The command that has [run] write the book again: pressable, or greyed
+  /// with why; null where there is no [run].
+  BookRewriteCommand? rewriteOf(ValueChanged<BookRewrite>? run) {
+    if (run == null) return null;
+    final reason = rewriteBar;
+    return (run: reason == null ? run : null, reason: reason);
   }
 
   /// The menu entry of a selection: Edit from here, where the book can be
@@ -279,7 +310,7 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
         if (changed.contains(chapter.file)) chapter.file,
     ].firstOrNull;
     if (line == null && first != null) {
-      return (file: first, line: 0, column: 0, notice: null);
+      return (file: first, line: 0, column: 0, notice: null, edited: false);
     }
     final place = document.locationAt(line ?? topLine(), 0);
     if (place == null) return null;
@@ -288,6 +319,7 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
       line: place.line,
       column: column,
       notice: null,
+      edited: false,
     );
   }
 
@@ -306,10 +338,67 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
       line: start.line,
       column: start.column,
       notice: notice,
+      edited: start.edited,
     );
     _editing = true;
     controls.beginEditing(cover: phone());
     notifyListeners();
+  }
+
+  /// The session, held as being edited so that the replace can change the
+  /// book's text, or why it cannot be; [release] lets go of it. The book is
+  /// not read again meanwhile, whatever changes on disk.
+  Future<({EpubEditSession? session, String? reason})> claim() async {
+    ({EpubEditSession? session, String? reason}) no(String? why) =>
+        (session: null, reason: why);
+    if (_saving || command.run == null) return no(command.reason);
+    if (!_editing) {
+      final known = _readStamp;
+      if (known != null && !await known.matchesAsync(path)) {
+        if (_disposed) return no(null);
+        holdReading();
+        await reread();
+        return no(AppStrings.epubEditBookChanged);
+      }
+      await _refreshIfBehind();
+    }
+    final document = _document;
+    if (_disposed || _saving || document == null || command.run == null) {
+      return no(_disposed ? null : command.reason);
+    }
+    _saving = true;
+    final session = (_session ??= _newSession(document, null, _revision))
+      ..editing = true;
+    return (session: session, reason: null);
+  }
+
+  /// Lets go of what [claim] held.
+  void release() {
+    _saving = false;
+    if (_disposed) return;
+    if (!_editing) _session?.editing = false;
+    unawaited(changedOnDisk());
+  }
+
+  /// The editor on the first of the [places] a replace changed, lines of the
+  /// edited text by chapter, saying [notice]: in the chapter it is on, when
+  /// that is one of them.
+  Future<void> showReplaced(Map<String, int> places, String notice) async {
+    if (_disposed || places.isEmpty) return;
+    final here = _editing ? _session?.where?.call().file : null;
+    final file = places.containsKey(here) ? here! : places.keys.first;
+    final line = places[file]!;
+    if (_editing) {
+      _session?.goTo?.call(file, line, notice: notice);
+      return;
+    }
+    await _open((
+      file: file,
+      line: line,
+      column: 0,
+      notice: null,
+      edited: true,
+    ), notice: notice);
   }
 
   /// Whether another session wrote the draft since this one read it.
@@ -436,6 +525,10 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
   }
 
+  /// Where the reader is: the chapter and the line of its text at the top;
+  /// null until the book is read.
+  EpubLocation? get placeRead => _document?.locationAt(topLine(), 0);
+
   /// A chapter's name: the contents entry that opens it, else its file.
   String titleOf(String file) {
     final document = _document;
@@ -530,6 +623,7 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
       line: where?.line ?? start?.line ?? 0,
       column: 0,
       notice: null,
+      edited: false,
     ), notice: notice);
   }
 
@@ -577,8 +671,12 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
 
   /// [reader] with the editor over it while the book is edited. The reader
   /// stays where it is, under, so that leaving puts the reader back as it was.
-  /// The editor lists the same [contents].
-  Widget wrap(Widget reader, List<ReaderContentsEntry> contents) {
+  /// The editor lists the same [contents], and the replace in the whole book
+  /// goes over either.
+  Widget wrap(Widget reader, List<ReaderContentsEntry> contents) =>
+      replace.wrap(_edited(reader, contents));
+
+  Widget _edited(Widget reader, List<ReaderContentsEntry> contents) {
     final session = _session;
     final document = _document;
     final start = _start;
@@ -600,6 +698,7 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
             onLeave: leave,
             onSave: (context) => unawaited(save(context)),
             onDiscard: discard,
+            onReplace: replace.open,
           ),
         ),
       ],

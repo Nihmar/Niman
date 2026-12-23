@@ -711,6 +711,55 @@ final class TurkishStrings extends Strings {
       'Düzenleyiciden çık. Değişiklik varsa ne yapılacağını siz seçersiniz.';
 
   @override
+  String get epubReplaceTitle => 'Kitapta değiştir';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      '$chapters bölümde $hits sonuç';
+
+  @override
+  String epubReplaceChosen(int count) => '$count seçili';
+
+  @override
+  String get epubReplaceChooseAll => 'Tüm sonuçları seç';
+
+  @override
+  String get epubReplaceScope =>
+      'Başlıklarda, paragraflarda, liste öğelerinde, alıntılarda ve '
+      'dipnotlarda aranır; tablolarda ve kodda aranmaz.';
+
+  @override
+  String epubReplaceButton(int count) => 'Seçilen $count sonucu değiştir';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '“$before” yerine “$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Değiştirildi: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Değiştirilmedi: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'düzenlenemeyen metinde';
+
+  @override
+  String get epubReplaceWhyChanged => 'metin bu arada değişti';
+
+  @override
+  String get epubReplaceWhyEmpties => 'paragraftan geriye bir şey kalmazdı';
+
+  @override
+  String get epubReplaceWhyLink => 'bir bağlantı metinsiz kalırdı';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'sözcükler oraya yazılamaz';
+
+  @override
+  String get epubReplaceWhyUnopened => 'bölüm açılamadı';
+
+  @override
   String get epubLockBytes => 'metni bayt bayt geri yazılamaz';
 
   @override
@@ -947,6 +996,9 @@ final class TurkishStrings extends Strings {
   String get epubCoverChoose => 'Bir resim seç…';
 
   @override
+  String get epubCoverFromLibrary => 'Kitaplıktan…';
+
+  @override
   String get epubCoverPaste => 'Bir resim yapıştır';
 
   @override
@@ -1013,6 +1065,9 @@ final class TurkishStrings extends Strings {
       'tr, en veya pt-BR gibi bir dil kodu yazın.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Tanımlayıcı: $id';
+
+  @override
   String get epubDetailsSubjects => 'Konular';
 
   @override
@@ -1025,6 +1080,56 @@ final class TurkishStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Kitaba kaydedildi. Kitabın eski hâli çöp kutusunda.';
+
+  @override
+  String get epubContentsDamaged =>
+      'Bu kitabın içindekiler listesi hatalı bir dosyada, bu yüzden '
+      'düzenlenemez.';
+
+  @override
+  String get epubContentsEdit => 'İçindekileri düzenle';
+
+  @override
+  String get epubContentsNone => 'Bu kitabın içindekiler listesi yok.';
+
+  @override
+  String get epubContentsAddHere => 'Buraya bir giriş ekle';
+
+  @override
+  String get epubContentsFind => 'Metindeki başlıkları bul';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Metinde, içindekilerde zaten olmayan bir başlık yok.';
+
+  @override
+  String get epubContentsNote =>
+      'Bir girişi kaldırmak bölümü kaldırmaz: metin, vurgular ve bağlantılar '
+      'yerinde kalır.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Okurken gösterilmez: başlığı ya da açacak bir yeri yok.';
+
+  @override
+  String get epubContentsFromText => 'Metinden';
+
+  @override
+  String get epubContentsDiffers =>
+      'Bu kitabın yeni ve eski okuyucular için iki içindekiler listesi var '
+      've aynı şeyi söylemiyorlar. Kaydedilince aynı olacaklar.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Bu bölümün içinde hiçbir yer işaretlenemiyor, bu yüzden giriş bölümün '
+      'başını açar.';
+
+  @override
+  String get epubContentsEmpty =>
+      'İçindekiler listesinde en az bir giriş olmalı.';
+
+  @override
+  String epubContentsLevel(int level) => '$level. düzey';
 
   @override
   String get shelfDescriptionMore => 'Daha fazla göster';
@@ -7045,6 +7150,8 @@ final class TurkishStrings extends Strings {
   String get shelfSort => 'Sıralama ölçütü';
   @override
   String get shelfSortLastRead => 'Son okunan';
+  @override
+  String get shelfSortUnread => 'Önce okunmamışlar';
   @override
   String get shelfSortTitle => 'Başlık';
   @override

@@ -11,7 +11,9 @@ import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/ui/folder_crumbs.dart';
 import 'package:niman/src/ui/folder_grid.dart';
+import 'package:niman/src/ui/folder_grid_tile.dart';
 import 'package:niman/src/ui/tree.dart' show TreeRename;
+import 'package:niman/src/ui/tree_marks.dart';
 
 import '../fakes/fake_library_session.dart';
 import '../fakes/shell_harness.dart';
@@ -48,6 +50,8 @@ void main() {
     ValueChanged<String>? onRename,
     ValueChanged<String>? onDelete,
     TreeRename? renaming,
+    TreeMarks? marks,
+    ValueChanged<List<String>>? onDeleteMarked,
   }) {
     final grid = FolderGrid(
       controller: session,
@@ -66,6 +70,8 @@ void main() {
       onRename: onRename,
       onDelete: onDelete,
       renaming: renaming,
+      marks: marks,
+      onDeleteMarked: onDeleteMarked,
     );
     return MaterialApp(
       home: Scaffold(
@@ -639,5 +645,219 @@ void main() {
     await tester.pumpWidget(gridFor());
     await tester.pumpAndSettle();
     expect(session.childrenCalls, greaterThan(reads));
+  });
+
+  // The tree's own rules (test/widget/tree_marks_test.dart), over the tiles.
+  group('several tiles, as a file manager selects', () {
+    const shift = LogicalKeyboardKey.shiftLeft;
+    const ctrl = LogicalKeyboardKey.controlLeft;
+    late TreeMarks marks;
+    late List<String> opened;
+    late List<Set<String>> deleted;
+    late List<String> deletedOne;
+
+    setUp(() {
+      marks = TreeMarks();
+      opened = [];
+      deleted = [];
+      deletedOne = [];
+    });
+    tearDown(() => marks.dispose());
+
+    Set<String> marked() => marks.toList().toSet();
+    Finder tile(String path) => find.byKey(Key('grid-tile-$path'));
+    Finder box(String path) => find.byKey(Key('tile-box-$path'));
+
+    Widget grid({String folder = '', String? selected}) => gridFor(
+      folder: folder,
+      selectedPath: selected,
+      // Three tiles to a line.
+      width: 300,
+      marks: marks,
+      onOpen: (note) => opened.add(note.path),
+      onDelete: deletedOne.add,
+      onDeleteMarked: (paths) => deleted.add(paths.toSet()),
+    );
+
+    /// Zulu and the notes a to g, `a` open: Zulu a b / c d e / f g.
+    Future<void> pump(WidgetTester tester) async {
+      await session.open('/lib', create: false);
+      await session.createFolder(parentPath: '', name: 'Zulu');
+      await session.createNote(parentPath: 'Zulu', name: 'inner');
+      for (final name in ['a', 'b', 'c', 'd', 'e', 'f', 'g']) {
+        await session.createNote(parentPath: '', name: name);
+      }
+      await tester.pumpWidget(grid(selected: 'a.md'));
+      await tester.pumpAndSettle();
+      expect(
+        tester.getTopLeft(tile('c.md')).dx,
+        tester.getTopLeft(tile('Zulu')).dx,
+      );
+    }
+
+    Future<void> hold(
+      WidgetTester tester,
+      List<LogicalKeyboardKey> held,
+      Future<void> Function() act,
+    ) async {
+      for (final key in held) {
+        await tester.sendKeyDownEvent(key);
+      }
+      await act();
+      for (final key in held.reversed) {
+        await tester.sendKeyUpEvent(key);
+      }
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> click(
+      WidgetTester tester,
+      Finder target, [
+      List<LogicalKeyboardKey> held = const [],
+    ]) => hold(
+      tester,
+      held,
+      () => tester.tap(target, kind: PointerDeviceKind.mouse),
+    );
+
+    Future<void> press(
+      WidgetTester tester,
+      LogicalKeyboardKey key, [
+      List<LogicalKeyboardKey> held = const [],
+    ]) => hold(tester, held, () => tester.sendKeyEvent(key));
+
+    Set<String> filled(WidgetTester tester) => {
+      for (final tile in tester.widgetList<FolderGridTile>(
+        find.byType(FolderGridTile),
+      ))
+        if (tile.selected) tile.note.path,
+    };
+
+    testWidgets('a range starts from the tile picked first and shrinks back', (
+      tester,
+    ) async {
+      await pump(tester);
+      await click(tester, tile('b.md'));
+      expect(opened, ['b.md']);
+      await click(tester, tile('e.md'), [shift]);
+      expect(marked(), {'b.md', 'c.md', 'd.md', 'e.md'});
+      expect(filled(tester), marked());
+      await click(tester, tile('c.md'), [shift]);
+      expect(marked(), {'b.md', 'c.md'});
+      await click(tester, tile('Zulu'), [shift]);
+      expect(marked(), {'Zulu', 'a.md', 'b.md'});
+      expect(opened, ['b.md'], reason: 'a mark opens none');
+    });
+
+    testWidgets('in the selection and from a box ticked too', (tester) async {
+      await pump(tester);
+      marks.start('c.md');
+      await tester.pumpAndSettle();
+      await click(tester, tile('e.md'), [shift]);
+      expect(marked(), {'c.md', 'd.md', 'e.md'});
+      await click(tester, tile('g.md'));
+      await click(tester, tile('f.md'), [shift]);
+      expect(marked(), {'f.md', 'g.md'});
+
+      marks
+        ..clear()
+        ..boxes = true;
+      await tester.pumpWidget(grid(selected: 'a.md'));
+      await tester.pumpAndSettle();
+      await click(tester, box('d.md'));
+      await click(tester, tile('f.md'), [shift]);
+      expect(marked(), {'d.md', 'e.md', 'f.md'});
+      await click(tester, box('e.md'), [shift]);
+      expect(marked(), {'d.md', 'e.md'});
+      expect(opened, isEmpty);
+    });
+
+    testWidgets('Ctrl picks one tile more beside the open one, Ctrl+Shift a '
+        'range more', (tester) async {
+      await pump(tester);
+      await click(tester, tile('c.md'), [ctrl]);
+      expect(marked(), {'a.md', 'c.md'});
+      await click(tester, tile('f.md'), [ctrl]);
+      await click(tester, tile('g.md'), [ctrl, shift]);
+      expect(marked(), {'a.md', 'c.md', 'f.md', 'g.md'});
+      await click(tester, tile('a.md'), [ctrl]);
+      expect(marked(), {'c.md', 'f.md', 'g.md'});
+      expect(filled(tester), marked());
+      expect(opened, isEmpty);
+
+      // The cursor is on the tile let go of; the marked ones are deleted.
+      await press(tester, LogicalKeyboardKey.delete);
+      expect(deleted.single, {'c.md', 'f.md', 'g.md'});
+      expect(deletedOne, isEmpty);
+    });
+
+    testWidgets('Shift with the keys that walk takes the tiles on the way', (
+      tester,
+    ) async {
+      await pump(tester);
+      await click(tester, tile('b.md'), [ctrl]);
+      await press(tester, LogicalKeyboardKey.arrowDown, [shift]);
+      expect(marked(), {'b.md', 'c.md', 'd.md', 'e.md'});
+      await press(tester, LogicalKeyboardKey.arrowLeft, [shift]);
+      expect(marked(), {'b.md', 'c.md', 'd.md'});
+      await press(tester, LogicalKeyboardKey.home, [shift]);
+      expect(marked(), {'Zulu', 'a.md', 'b.md'});
+      // A plain arrow marks nothing, and the next range starts after it.
+      await press(tester, LogicalKeyboardKey.arrowRight);
+      await press(tester, LogicalKeyboardKey.arrowRight, [shift]);
+      expect(marked(), {'a.md', 'b.md'});
+      await press(tester, LogicalKeyboardKey.space);
+      expect(marked(), {'a.md'});
+    });
+
+    testWidgets('a range begun with the keys starts from the open note', (
+      tester,
+    ) async {
+      await pump(tester);
+      await click(tester, tile('Zulu'));
+      await tester.pumpWidget(grid(folder: 'Zulu'));
+      await tester.pumpWidget(grid(selected: 'c.md'));
+      await tester.pumpAndSettle();
+      await press(tester, LogicalKeyboardKey.arrowRight, [shift]);
+      expect(marked(), {'c.md', 'd.md'});
+    });
+
+    testWidgets('Ctrl+A takes every tile, Esc and a click on the empty space '
+        'let them go', (tester) async {
+      await pump(tester);
+      await click(tester, tile('b.md'), [ctrl]);
+      await press(tester, LogicalKeyboardKey.keyA, [ctrl]);
+      expect(marks.length, 8);
+      await press(tester, LogicalKeyboardKey.escape);
+      expect(marked(), isEmpty);
+
+      await press(tester, LogicalKeyboardKey.keyA, [ctrl]);
+      final empty =
+          tester.getBottomRight(find.byKey(const Key('folder-grid-scroll'))) -
+          const Offset(20, 20);
+      await tester.tapAt(empty);
+      await tester.pumpAndSettle();
+      expect(marks.length, 8, reason: 'a finger does not');
+      await tester.tapAt(empty, kind: PointerDeviceKind.mouse);
+      await tester.pumpAndSettle();
+      expect(marked(), isEmpty);
+    });
+
+    testWidgets('another folder shown lets go of what is out of sight', (
+      tester,
+    ) async {
+      await pump(tester);
+      await click(tester, tile('b.md'), [ctrl]);
+      await tester.pumpWidget(grid(folder: 'Zulu'));
+      await tester.pumpAndSettle();
+      expect(marked(), isEmpty);
+
+      // The selection counts them, and keeps them.
+      marks.start('b.md');
+      await tester.pumpWidget(grid());
+      await tester.pumpWidget(grid(folder: 'Zulu'));
+      await tester.pumpAndSettle();
+      expect(marked(), {'b.md'});
+    });
   });
 }

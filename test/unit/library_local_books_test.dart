@@ -14,6 +14,10 @@ import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
+import 'package:niman/src/epub/draft/epub_draft.dart';
+import 'package:niman/src/epub/draft/epub_drafts.dart';
+import 'package:niman/src/epub/edit/epub_edit_refusal.dart';
+import 'package:niman/src/epub/rewrite/epub_rewrite_result.dart';
 import 'package:niman/src/frontmatter/fields.dart';
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/links/resolver.dart';
@@ -24,6 +28,8 @@ import 'package:niman/src/shelf/book_details.dart';
 import 'package:niman/src/shelf/grid/shelf_read_state.dart';
 import 'package:niman/src/shelf/library_shelf.dart';
 import 'package:path/path.dart' as p;
+
+import '../fakes/epub_builder.dart';
 
 const String _dune = 'Books/Dune.pdf';
 const String _emma = 'Books/Emma.epub';
@@ -144,6 +150,7 @@ void main() {
         events.add('written');
       },
       today: () => today,
+      drafts: EpubDrafts(() async => dbDir.path),
     );
   });
 
@@ -187,6 +194,46 @@ void main() {
       expect(await books.read('Plain.md'), isNull);
       shelf.dispose();
       expect(await books.read(_dune), isNull);
+    });
+
+    test('an EPUB says why it would take no change, and follows its '
+        'draft', () async {
+      const rel = 'Books/Zeno.epub';
+      void write([Map<String, List<int>> files = const {}]) => writeTestEpub(
+        p.join(root.path, 'Books', 'Zeno.epub'),
+        chapters: [(path: 'ch1.xhtml', body: '<p>Text.</p>')],
+        files: files,
+      );
+      write();
+      await indexer.fullScan(root.path);
+      expect((await books.read(rel))!.rewriteBar, isNull);
+      // A book of another kind takes none, and is not asked.
+      expect((await books.read(_dune))!.rewriteBar, isNull);
+
+      final changed = books.changesOf(rel).first;
+      await books.drafts.write(
+        EpubDraft(
+          root: root.path,
+          path: rel,
+          size: 1,
+          modifiedMs: 1,
+          chapters: const {
+            'ch1.xhtml': DraftChapter(original: 'a\n', edited: 'b\n'),
+          },
+          savedAt: DateTime(2026),
+        ),
+      );
+      await changed;
+      final bar = (await books.read(rel))!.rewriteBar!;
+      expect(bar.problem, EpubRewriteProblem.unsavedChanges);
+      await books.drafts.delete(root.path, rel);
+
+      write({
+        'META-INF/signatures.xml': const [1],
+      });
+      final signed = (await books.rewriteBarOf(rel))!;
+      expect(signed.problem, EpubRewriteProblem.refused);
+      expect(signed.refusal, EpubEditRefusal.signed);
     });
 
     test('a book nothing is said of is unread, and no note is made', () async {

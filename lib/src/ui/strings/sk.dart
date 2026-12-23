@@ -737,6 +737,55 @@ final class SlovakStrings extends Strings {
       'Opustiť editor. Ak sú tu zmeny, sami rozhodnete, čo sa s nimi stane.';
 
   @override
+  String get epubReplaceTitle => 'Nahradiť v knihe';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Výsledky: $hits · kapitoly: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'vybrané: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Vybrať všetky výsledky';
+
+  @override
+  String get epubReplaceScope =>
+      'Prehľadávajú sa nadpisy, odseky, položky zoznamov, citáty a poznámky '
+      'pod čiarou; tabuľky a kód nie.';
+
+  @override
+  String epubReplaceButton(int count) => 'Nahradiť vybrané ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '„$before“ sa zmení na „$after“';
+
+  @override
+  String epubReplaceDone(int count) => 'Nahradené: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Nenahradené: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'v texte, ktorý sa nedá upraviť';
+
+  @override
+  String get epubReplaceWhyChanged => 'text sa medzitým zmenil';
+
+  @override
+  String get epubReplaceWhyEmpties => 'z odseku by nič nezostalo';
+
+  @override
+  String get epubReplaceWhyLink => 'odkaz by zostal bez textu';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'slová sa tam nedajú zapísať';
+
+  @override
+  String get epubReplaceWhyUnopened => 'kapitolu sa nepodarilo otvoriť';
+
+  @override
   String get epubLockBytes => 'jeho text sa nedá zapísať späť bajt po bajte';
 
   @override
@@ -1013,6 +1062,9 @@ final class SlovakStrings extends Strings {
   String get epubCoverChoose => 'Vybrať obrázok…';
 
   @override
+  String get epubCoverFromLibrary => 'Z knižnice…';
+
+  @override
   String get epubCoverPaste => 'Vložiť obrázok';
 
   @override
@@ -1080,6 +1132,9 @@ final class SlovakStrings extends Strings {
       'Napíšte kód jazyka, napríklad sk, en alebo pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifikátor: $id';
+
+  @override
   String get epubDetailsSubjects => 'Témy';
 
   @override
@@ -1092,6 +1147,54 @@ final class SlovakStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Uložené do knihy. Kniha v pôvodnej podobe je v koši.';
+
+  @override
+  String get epubContentsDamaged =>
+      'Obsah tejto knihy je v súbore s chybami a nedá sa upraviť.';
+
+  @override
+  String get epubContentsEdit => 'Upraviť obsah';
+
+  @override
+  String get epubContentsNone => 'Táto kniha nemá obsah.';
+
+  @override
+  String get epubContentsAddHere => 'Pridať položku sem';
+
+  @override
+  String get epubContentsFind => 'Nájsť nadpisy v texte';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'V texte nie sú nadpisy, ktoré by ešte neboli v obsahu.';
+
+  @override
+  String get epubContentsNote =>
+      'Odstránením položky sa kapitola neodstráni: text, zvýraznenia aj '
+      'odkazy zostanú, kde sú.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Pri čítaní sa nezobrazuje: nemá názov alebo nemá čo otvoriť.';
+
+  @override
+  String get epubContentsFromText => 'Z textu';
+
+  @override
+  String get epubContentsDiffers =>
+      'Táto kniha má dva obsahy, pre novšie a pre staršie čítačky, a líšia '
+      'sa. Po uložení budú rovnaké.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'V tejto kapitole sa nedá nič označiť, položka sa preto otvorí na jej '
+      'začiatku.';
+
+  @override
+  String get epubContentsEmpty => 'Obsah musí mať aspoň jednu položku.';
+
+  @override
+  String epubContentsLevel(int level) => 'Úroveň $level';
 
   @override
   String get shelfDescriptionMore => 'Zobraziť viac';
@@ -7171,6 +7274,8 @@ final class SlovakStrings extends Strings {
   String get shelfSort => 'Zoradiť podľa';
   @override
   String get shelfSortLastRead => 'Naposledy čítané';
+  @override
+  String get shelfSortUnread => 'Najprv neprečítané';
   @override
   String get shelfSortTitle => 'Názov';
   @override

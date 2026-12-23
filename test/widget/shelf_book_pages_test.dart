@@ -364,6 +364,19 @@ void main() {
     );
     expect(page, findsNothing);
     expect(tile('Zeno.epub'), findsNothing);
+
+    // A book opened from there goes back there, by any Back.
+    for (final leave in <Future<void> Function()>[
+      () => tester.tap(find.byKey(const Key('catalog-back'))),
+      () async => expect(back.leavePage(), isTrue),
+    ]) {
+      await openPage(tester, 'Mockingbird.epub');
+      await leave();
+      await tester.pumpAndSettle();
+      expect(tile('Mockingbird.epub'), findsOneWidget);
+      expect(tile('Zeno.epub'), findsNothing);
+    }
+    expect(back.leavePage(), isFalse);
   });
 
   testWidgets('read again forgets the place and opens the book', (
@@ -423,8 +436,11 @@ void main() {
     addTearDown(listening.cancel);
 
     await tester.tap(tile('Zeno.epub'), buttons: kSecondaryButton);
+    // Whether the book takes a change is read from its file first.
+    final star = find.byKey(const Key('local-book-star-4'));
+    await until(tester, () => star.evaluate().isNotEmpty);
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('local-book-star-4')));
+    await tester.tap(star);
     await until(tester, () => !place.bookActions.busy.value);
     expect(await fx.session.readNote(note('Zeno')), contains('rating: 4'));
 

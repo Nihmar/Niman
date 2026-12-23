@@ -49,6 +49,7 @@ EpubDetails epubDetailsOf(XmlDocument opf) {
             looksLikeHtml(description.innerText)),
     subjects: info.subjects,
     isbn: info.isbn ?? '',
+    identifier: info.identifier ?? '',
   ).tidied;
 }
 

@@ -731,6 +731,55 @@ final class CzechStrings extends Strings {
       'Opustit editor. Pokud jsou tu změny, sami rozhodnete, co s nimi bude.';
 
   @override
+  String get epubReplaceTitle => 'Nahradit v knize';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Výsledky: $hits · kapitoly: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'vybráno: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Vybrat všechny výsledky';
+
+  @override
+  String get epubReplaceScope =>
+      'Prohledávají se nadpisy, odstavce, položky seznamů, citace a poznámky '
+      'pod čarou; tabulky a kód ne.';
+
+  @override
+  String epubReplaceButton(int count) => 'Nahradit vybrané ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '„$before“ se změní na „$after“';
+
+  @override
+  String epubReplaceDone(int count) => 'Nahrazeno: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Nenahrazeno: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'v textu, který nelze upravit';
+
+  @override
+  String get epubReplaceWhyChanged => 'text se mezitím změnil';
+
+  @override
+  String get epubReplaceWhyEmpties => 'z odstavce by nic nezbylo';
+
+  @override
+  String get epubReplaceWhyLink => 'odkaz by zůstal bez textu';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'slova tam nelze zapsat';
+
+  @override
+  String get epubReplaceWhyUnopened => 'kapitolu se nepodařilo otevřít';
+
+  @override
   String get epubLockBytes => 'jeho text nelze zapsat zpět bajt po bajtu';
 
   @override
@@ -1004,6 +1053,9 @@ final class CzechStrings extends Strings {
   String get epubCoverChoose => 'Vybrat obrázek…';
 
   @override
+  String get epubCoverFromLibrary => 'Z knihovny…';
+
+  @override
   String get epubCoverPaste => 'Vložit obrázek';
 
   @override
@@ -1071,6 +1123,9 @@ final class CzechStrings extends Strings {
       'Napište kód jazyka, například cs, en nebo pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifikátor: $id';
+
+  @override
   String get epubDetailsSubjects => 'Témata';
 
   @override
@@ -1083,6 +1138,54 @@ final class CzechStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Uloženo do knihy. Kniha, jaká byla, je v koši.';
+
+  @override
+  String get epubContentsDamaged =>
+      'Obsah této knihy je v souboru s chybami a nelze ho upravit.';
+
+  @override
+  String get epubContentsEdit => 'Upravit obsah';
+
+  @override
+  String get epubContentsNone => 'Tato kniha nemá obsah.';
+
+  @override
+  String get epubContentsAddHere => 'Přidat položku zde';
+
+  @override
+  String get epubContentsFind => 'Najít nadpisy v textu';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'V textu nejsou nadpisy, které by v obsahu ještě nebyly.';
+
+  @override
+  String get epubContentsNote =>
+      'Odebráním položky se kapitola neodebere: text, zvýraznění i odkazy '
+      'zůstanou, kde jsou.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Při čtení se nezobrazuje: nemá název nebo nemá co otevřít.';
+
+  @override
+  String get epubContentsFromText => 'Z textu';
+
+  @override
+  String get epubContentsDiffers =>
+      'Tato kniha má dva obsahy, pro novější a pro starší čtečky, a liší se. '
+      'Po uložení budou stejné.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'V této kapitole nelze nic označit, položka se proto otevře na jejím '
+      'začátku.';
+
+  @override
+  String get epubContentsEmpty => 'Obsah musí mít aspoň jednu položku.';
+
+  @override
+  String epubContentsLevel(int level) => 'Úroveň $level';
 
   @override
   String get shelfDescriptionMore => 'Zobrazit více';
@@ -7131,6 +7234,8 @@ final class CzechStrings extends Strings {
   String get shelfSort => 'Řadit podle';
   @override
   String get shelfSortLastRead => 'Naposledy čtené';
+  @override
+  String get shelfSortUnread => 'Nejdřív nepřečtené';
   @override
   String get shelfSortTitle => 'Název';
   @override

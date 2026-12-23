@@ -31,6 +31,7 @@ import 'package:niman/src/ui/ocr/ocr_file_actions.dart';
 import 'package:niman/src/ui/ocr/ocr_scan_text.dart';
 import 'package:niman/src/ui/pdf_document_view.dart';
 import 'package:niman/src/ui/picture_attachment.dart';
+import 'package:niman/src/ui/shelf/rewrite/open_book_rewrite.dart';
 import 'package:path/path.dart' as p;
 
 /// The picture files the pane shows itself: the ones Flutter decodes on
@@ -83,6 +84,7 @@ final class AttachmentView extends StatelessWidget {
     this.linkType = LinkType.wikilink,
     this.onAnnotate,
     this.onConvertBook,
+    this.onRewriteBook,
     this.marks,
     this.ocr,
     this.fullScreen,
@@ -144,6 +146,10 @@ final class AttachmentView extends StatelessWidget {
   /// Converts the book at the path it is handed into notes (#1138).
   final ValueChanged<String>? onConvertBook;
 
+  /// Edits the details, or sets the cover, of the book at the path it is
+  /// handed (#1538).
+  final void Function(String path, BookRewrite what)? onRewriteBook;
+
   /// Where the library's books and PDFs were annotated (#285); null marks
   /// nothing.
   final AnnotationMarkSource? marks;
@@ -185,6 +191,10 @@ final class AttachmentView extends StatelessWidget {
         onAnnotate: onAnnotate,
         onConvert: switch (onConvertBook) {
           final convert? => () => convert(path),
+          null => null,
+        },
+        onRewrite: switch (onRewriteBook) {
+          final rewrite? => (what) => rewrite(path, what),
           null => null,
         },
         marks: marks,

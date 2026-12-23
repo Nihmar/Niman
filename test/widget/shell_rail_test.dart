@@ -815,9 +815,7 @@ void main() {
     // Two tabs, the second opened with Ctrl from the tree.
     await tester.tap(noteRow('alpha.md'));
     await settle(tester);
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
-    await tester.tap(noteRow('beta.md'));
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await tester.tap(noteRow('beta.md'), buttons: kMiddleMouseButton);
     await settle(tester);
     expect(find.byKey(const Key('note-tab-1')), findsOne);
 

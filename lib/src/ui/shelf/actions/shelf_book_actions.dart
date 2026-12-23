@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/epub/rewrite/epub_rewrite_result.dart';
 import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/shelf/book/local_book_batch.dart';
@@ -16,6 +17,7 @@ import 'package:niman/src/ui/shelf/actions/shelf_selection.dart';
 import 'package:niman/src/ui/shelf/actions/shelf_selection_bar.dart';
 import 'package:niman/src/ui/shelf/book/shelf_book_host.dart';
 import 'package:niman/src/ui/shelf/rewrite/book_rewrite_flow.dart';
+import 'package:niman/src/ui/shelf/rewrite/book_rewrite_words.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// What is done to the books of the Shelf from the page that lists them: the
@@ -133,7 +135,12 @@ final class ShelfBookActions {
     if (_busy.value) return;
     final path = item.book.path;
     final several = selection.contains(path);
-    final trash = deletes ? await _trash() : null;
+    final rewritable = !several && canRewriteBook(item.book);
+    final (trash, bar) = await (
+      deletes ? _trash() : Future<bool?>.value(),
+      (rewritable ? batch()?.rewriteBarOf(path) : null) ??
+          Future<EpubNotRewritten?>.value(),
+    ).wait;
     if (!_there) return;
     final choice = await showShelfBookMenu(
       context(),
@@ -149,7 +156,8 @@ final class ShelfBookActions {
               title: item.book.name,
               rating: item.rating,
               read: item.state == ShelfReadState.read,
-              isRewritable: canRewriteBook(item.book),
+              isRewritable: rewritable,
+              rewriteBar: bar == null ? null : bookRewriteFailureWords(bar),
               annotates: annotates,
               trash: trash,
             ),

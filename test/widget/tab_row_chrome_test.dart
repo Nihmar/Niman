@@ -1,8 +1,8 @@
 // #1134: where the panes head their own tab row — an Android tablet — the
 // row carries the sidebar's toggle and the history's arrows at its start
 // and the dock's toggle at its end, with a note open or none.
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
@@ -107,9 +107,7 @@ void main() {
     await settle(tester);
     expect(button(tester, 'tabs-back').onPressed, isNull);
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
-    await tester.tap(noteRow('beta.md'));
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await tester.tap(noteRow('beta.md'), buttons: kMiddleMouseButton);
     await settle(tester);
     expect(controller.workspace.activePath, 'beta.md');
     expect(button(tester, 'tabs-forward').onPressed, isNull);

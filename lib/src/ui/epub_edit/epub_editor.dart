@@ -35,8 +35,23 @@ import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents_pane.dart';
 import 'package:niman/src/ui/strings.dart';
 
-/// Where the editor opens: a chapter, and a place in it.
-typedef EpubEditStart = ({String file, int line, int column, String? notice});
+/// Where the editor opens: a chapter, and a place in it — of its text as it
+/// is `edited`, or as the book has it.
+typedef EpubEditStart = ({
+  String file,
+  int line,
+  int column,
+  String? notice,
+  bool edited,
+});
+
+/// Opens the replace in the whole book on `query`; `onClosed` takes the
+/// keyboard back.
+typedef EpubReplaceOpener = void Function(
+  BuildContext context, {
+  String query,
+  VoidCallback? onClosed,
+});
 
 /// The editor of the chapters of [session].
 final class EpubEditor extends StatefulWidget {
@@ -50,6 +65,7 @@ final class EpubEditor extends StatefulWidget {
     required this.onLeave,
     required this.onSave,
     required this.onDiscard,
+    required this.onReplace,
     this.column = NoteColumn.off,
     this.spellCheck,
     super.key,
@@ -76,6 +92,9 @@ final class EpubEditor extends StatefulWidget {
   /// Throws every change away, once the writer has said so; false when the
   /// draft is not this editor's to throw away.
   final Future<bool> Function() onDiscard;
+
+  /// Opens the replace in the whole book.
+  final EpubReplaceOpener onReplace;
 
   /// The note column the text is set in.
   final NoteColumn column;
@@ -136,7 +155,10 @@ final class EpubEditorState extends State<EpubEditor> {
     widget.session.addListener(_changed);
     _keys.attach();
     _contents.load(widget.contents);
-    unawaited(_open(widget.start.file, widget.start.line, widget.start.column));
+    final start = widget.start;
+    unawaited(
+      _open(start.file, start.line, start.column, edited: start.edited),
+    );
   }
 
   @override
@@ -231,8 +253,10 @@ final class EpubEditorState extends State<EpubEditor> {
   }
 
   /// Brings the caret to [line] of the chapter [file], as the edited text has
-  /// it: the paragraph the review said cannot be written.
-  void _goTo(String file, int line) {
+  /// it: the paragraph the review said cannot be written, or the first words
+  /// replaced, of which [notice] tells.
+  void _goTo(String file, int line, {String? notice}) {
+    if (notice != null) _notice.say(notice);
     if (file != _file) {
       unawaited(_open(file, line, 0, edited: true));
       return;
@@ -383,6 +407,13 @@ final class EpubEditorState extends State<EpubEditor> {
           Icons.subdirectory_arrow_left,
           AppStrings.epubEditNewParagraph,
         ),
+        const Divider(height: 1, indent: 16, endIndent: 16),
+        _entry(
+          context,
+          'replace-book',
+          Icons.find_replace,
+          AppStrings.epubReplaceTitle,
+        ),
       ],
     );
     if (!mounted) return;
@@ -397,6 +428,12 @@ final class EpubEditorState extends State<EpubEditor> {
         _actions.lineBreak();
       case 'paragraph':
         _actions.newParagraph();
+      case 'replace-book':
+        widget.onReplace(
+          context,
+          query: _find.visible && !_find.regex ? _find.findInput.text : '',
+          onClosed: _focus.requestFocus,
+        );
     }
   }
 

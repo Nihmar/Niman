@@ -31,7 +31,8 @@ What differs, for [Convert](export.md#convert):
   **PDF** is offered for one note or page, which is drawn after the question
   it has always asked.
 - **Marking rows** to convert them is the desktops' mouse and keyboard and, on
-  a phone or a tablet, **Select** in a row's long-press menu.
+  a phone or a tablet, **Select** in a row's long-press menu — or the same
+  clicks and keys, with a mouse or a keyboard attached.
 
 Dictionaries (**Settings → Dictionaries**, [settings](settings.md#dictionaries))
 are the same on every platform: one dictionary per language, downloaded
@@ -730,8 +731,10 @@ navigation: the header lies over the column's header, and the action bar
 stands at the column's foot, under the lines about indexing and sync; it takes
 its height from the list above it, so the rows keep their places. A desktop
 starts it from the row's right-click menu — **Select**, first — beside its own
-marking by `Shift`+click, `Space` and the arrows, and a touch screen on a
-desktop uses the same entry.
+marking by `Shift`+click, `Ctrl`+click and the keyboard, and a touch screen on
+a desktop uses the same entry. On a phone or a tablet with a mouse or a
+keyboard those clicks and keys start the selection itself, its bars being
+where the actions are.
 
 - **Android:** the system's Back, and the gesture that stands for it, leave
   the selection before they do anything else.
@@ -1064,7 +1067,8 @@ again where you left it.
 
 **Back and forward** through the notes looked at work everywhere from a
 keyboard (`Alt+←` / `Alt+→`), and on a tablet from the tab row's arrows.
-The mouse's side buttons do it on Linux and Windows; on Android a mouse's back button is the system's Back, which
+Over a page inside Books, Back first goes up to the library's books.
+The mouse's side buttons do it on Linux, Windows and macOS; on Android a mouse's back button is the system's Back, which
 keeps its meaning — closing the note, leaving a screen. On a phone that
 is the note's page, a screen opened from the navigation, the folder the
 grid is in; on a tablet's wide layout it takes the topmost thing off the

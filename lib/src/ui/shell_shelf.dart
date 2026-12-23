@@ -61,14 +61,25 @@ final class ShellShelf {
 
   /// The Shelf's state: made when first asked for, which is the first visit
   /// to the Books, by the page or the column, whichever is built first.
-  ShelfPlace get place => _place ??= ShelfPlace(
-    session: session,
-    openFile: openFile,
-    context: context,
-    mounted: mounted,
-    back: _back,
-    host: host,
-  );
+  ShelfPlace get place => _place ??= _make();
+
+  ShelfPlace _make() {
+    final place = ShelfPlace(
+      session: session,
+      openFile: openFile,
+      context: context,
+      mounted: mounted,
+      back: _back,
+      host: host,
+    );
+    return place..addListener(() => _inside.value = place.inside);
+  }
+
+  final ValueNotifier<bool> _inside = ValueNotifier(false);
+
+  /// Whether a page inside the Shelf, a book's or a catalog's, stands in the
+  /// grid's place.
+  ValueListenable<bool> get inside => _inside;
 
   /// The page of the Books, in the pane or as the phone's tab.
   ///
@@ -99,8 +110,18 @@ final class ShellShelf {
   /// Offers Back to the Shelf: true when something of its own took it.
   bool takeBack() => _back.take();
 
+  /// Goes up from a page inside the Shelf: false on its grid.
+  bool leavePage() => _back.leavePage();
+
+  /// Goes back from the page the Shelf pushed over the shell: false with none
+  /// on top.
+  bool popPushed() => _place?.routes.popTop() ?? false;
+
   /// Lets go of the Shelf.
-  void dispose() => _place?.dispose();
+  void dispose() {
+    _place?.dispose();
+    _inside.dispose();
+  }
 }
 
 /// A listenable that never tells.

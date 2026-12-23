@@ -35,6 +35,7 @@ import 'package:niman/src/ui/ocr/ocr_job_status.dart';
 import 'package:niman/src/ui/pane_launcher.dart';
 import 'package:niman/src/ui/pane_split.dart';
 import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/shelf/rewrite/open_book_rewrite.dart';
 import 'package:niman/src/ui/shell_annotation_flow.dart';
 import 'package:niman/src/ui/shell_compare_tab.dart';
 import 'package:niman/src/ui/shell_create_flow.dart';
@@ -286,6 +287,7 @@ final class ShellNotePanes {
           linkType: settings.editor.linkType,
           onAnnotate: annotating() ? annotate : null,
           onConvertBook: convertBook,
+          onRewriteBook: _rewriteBook,
           marks: annotating() ? annotations : null,
           ocr: ocrActions(),
           fullScreen: immersive.fullScreen,
@@ -640,6 +642,7 @@ final class ShellNotePanes {
     linksFollowed: selection.linksFollowed,
     onAnnotate: annotating() ? annotate : null,
     onConvertBook: convertBook,
+    onRewriteBook: _rewriteBook,
     ocr: ocrActions(),
     marks: annotating() ? annotations : null,
     statusActions: noteActions.statusActionsFor(pane),
@@ -651,6 +654,11 @@ final class ShellNotePanes {
     onEpubProgressView: (view) =>
         unawaited(keepEpubProgressView(controller, view)),
     epubFullScreen: immersive.fullScreen,
+  );
+
+  /// Edits the details, or sets the cover, of the book at [path] (#1538).
+  void _rewriteBook(String path, BookRewrite what) => unawaited(
+    rewriteOpenBook(context(), session: controller, path: path, what: what),
   );
 
   /// Opens the sheet that sets how the books look (#280); a pointer's menu

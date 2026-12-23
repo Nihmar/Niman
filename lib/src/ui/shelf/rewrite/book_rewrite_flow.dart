@@ -45,6 +45,36 @@ Future<void> runBookRewrite<T>(
   final root = session.root;
   final ops = session.ops;
   if (root == null || ops == null) return;
+  await runRewrite(
+    context,
+    root: root,
+    ops: ops,
+    ask: ask,
+    write: write,
+    written: written,
+  );
+}
+
+/// [runBookRewrite] in the library at [root], whose operations are [ops].
+Future<void> runRewrite<T>(
+  BuildContext context, {
+  required String root,
+  required NoteOperations ops,
+  required Future<EpubRewritten?> Function(
+    BuildContext context, {
+    required String root,
+    required bool trash,
+    required Future<EpubRewriteResult> Function(T change) apply,
+  })
+  ask,
+  required Future<EpubRewriteResult> Function(
+    String root,
+    NoteOperations ops,
+    T change,
+  )
+  write,
+  required String Function(EpubRewritten result) written,
+}) async {
   final messenger = ScaffoldMessenger.maybeOf(context);
   final trash = await ops.trashEnabled;
   if (!context.mounted) return;

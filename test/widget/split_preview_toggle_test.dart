@@ -1,5 +1,6 @@
 // #1081: each pane's preview toggle (the eye in its status row) is decided
 // by its own note, not by the note of the pane that has the focus.
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -39,9 +40,7 @@ void main() {
 
     await tester.tap(noteRow('alpha.md'));
     await settle(tester);
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
-    await tester.tap(noteRow('doc.pdf'));
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await tester.tap(noteRow('doc.pdf'), buttons: kMiddleMouseButton);
     await settle(tester);
     // Ctrl+\ moves the PDF into a pane of its own, which has the focus.
     await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);

@@ -22,6 +22,7 @@ final class ReaderContentsView extends StatefulWidget {
     required this.current,
     required this.onPick,
     required this.onLeave,
+    this.edit,
     this.onClose,
     this.keyboard = false,
     this.foot = 0,
@@ -39,6 +40,9 @@ final class ReaderContentsView extends StatefulWidget {
 
   /// Esc, with no filter to clear.
   final VoidCallback onLeave;
+
+  /// Their editing; null for contents that have none.
+  final ReaderContentsEdit? edit;
 
   /// The button that closes the contents; null for none.
   final VoidCallback? onClose;
@@ -74,7 +78,7 @@ final class _ReaderContentsViewState extends State<ReaderContentsView> {
   @override
   void initState() {
     super.initState();
-    if (widget.keyboard) _focus.requestFocus();
+    if (widget.keyboard && _all.isNotEmpty) _focus.requestFocus();
   }
 
   @override
@@ -188,34 +192,71 @@ final class _ReaderContentsViewState extends State<ReaderContentsView> {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       if (headed) _header(context),
-      Padding(
-        key: _field,
-        padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
-        child: TextField(
-          key: const Key('reader-contents-filter'),
-          controller: _filter,
-          focusNode: _focus,
-          textInputAction: TextInputAction.go,
-          decoration: InputDecoration(
-            hintText: AppStrings.readerContentsFilter,
-            prefixIcon: const Icon(Icons.search),
-            isDense: true,
-            border: const OutlineInputBorder(),
-          ),
-          onChanged: _filtered,
-          // Not the field's own way to finish, which lets go of the
-          // keyboard: the next arrow is for the list.
-          onEditingComplete: _enter,
-        ),
-      ),
-      Expanded(child: _rows.isEmpty ? _none(context) : _list()),
+      if (_all.isEmpty)
+        Expanded(child: _empty(context))
+      else
+        ..._listed(context),
     ],
   );
+
+  /// A file with no contents, that can be given some.
+  Widget _empty(BuildContext context) => SingleChildScrollView(
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+    child: Column(
+      key: const Key('reader-contents-empty'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(AppStrings.epubContentsNone),
+        const SizedBox(height: 12),
+        FilledButton.tonalIcon(
+          key: const Key('reader-contents-give'),
+          autofocus: widget.keyboard,
+          icon: const Icon(Icons.edit_outlined),
+          label: Text(AppStrings.epubContentsEdit),
+          onPressed: widget.edit?.run,
+        ),
+      ],
+    ),
+  );
+
+  List<Widget> _listed(BuildContext context) => [
+    Padding(
+      key: _field,
+      padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+      child: TextField(
+        key: const Key('reader-contents-filter'),
+        controller: _filter,
+        focusNode: _focus,
+        textInputAction: TextInputAction.go,
+        decoration: InputDecoration(
+          hintText: AppStrings.readerContentsFilter,
+          prefixIcon: const Icon(Icons.search),
+          isDense: true,
+          border: const OutlineInputBorder(),
+        ),
+        onChanged: _filtered,
+        // Not the field's own way to finish, which lets go of the
+        // keyboard: the next arrow is for the list.
+        onEditingComplete: _enter,
+      ),
+    ),
+    Expanded(child: _rows.isEmpty ? _none(context) : _list()),
+  ];
 
   Widget _header(BuildContext context) => ReaderPanelHeader(
     title: AppStrings.outlineTooltip,
     closeKey: const Key('reader-contents-close'),
     onClose: widget.onClose,
+    action: switch (widget.edit) {
+      (:final run, :final reason) => IconButton(
+        key: const Key('reader-contents-edit'),
+        tooltip: reason ?? AppStrings.epubContentsEdit,
+        icon: const Icon(Icons.edit_outlined),
+        visualDensity: VisualDensity.compact,
+        onPressed: run,
+      ),
+      null => null,
+    },
     count: ValueListenableBuilder(
       valueListenable: widget.current,
       builder: (context, current, _) =>
