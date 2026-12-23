@@ -6853,6 +6853,19 @@ final class GreekStrings extends Strings {
   String get diagramBuilderAddAfter => 'Προσθήκη βήματος μετά από αυτό';
   @override
   String get diagramBuilderAddBeside => 'Προσθήκη βήματος δίπλα σε αυτό';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Σχέδιο';
+
+  @override
+  String get diagramBuilderListTab => 'Λίστα';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Σύρετε για σύνδεση';
+
+  @override
+  String get diagramBuilderAddParticipantAfter =>
+      'Προσθήκη συμμετέχοντα μετά από αυτόν';
   @override
   String get diagramBuilderParticipants => 'Ποιοι συμμετέχουν';
   @override

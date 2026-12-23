@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:niman/src/diagrams/builder/draft_part.dart';
 import 'package:niman/src/diagrams/builder/pie_draft.dart';
 import 'package:niman/src/diagrams/builder/slice_value.dart';
 import 'package:niman/src/diagrams/diagram_style.dart';
@@ -6,10 +9,12 @@ import 'package:niman/src/ui/app_switch_list_tile.dart';
 import 'package:niman/src/ui/diagram_builder/add_button.dart';
 import 'package:niman/src/ui/diagram_builder/builder_action_bar.dart';
 import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
+import 'package:niman/src/ui/diagram_builder/builder_deletes.dart';
 import 'package:niman/src/ui/diagram_builder/builder_heading.dart';
 import 'package:niman/src/ui/diagram_builder/draft_text_field.dart';
 import 'package:niman/src/ui/diagram_builder/pie_slice_row.dart';
 import 'package:niman/src/ui/diagram_builder/row_keys.dart';
+import 'package:niman/src/ui/diagram_builder/row_revealer.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The pie builder's form (#1415): a title, whether the values show, and
@@ -26,28 +31,51 @@ final class PieForm extends StatefulWidget {
 }
 
 final class _PieFormState extends State<PieForm> {
-  late final RowKeys _keys = RowKeys(_pie.slices.length);
+  late final RowKeys _keys = RowKeys(_pie.slices);
+  final RowRevealer _rows = RowRevealer();
+  int _seenReveal = 0;
   int? _fresh;
 
   DiagramBuilderController get _controller => widget.controller;
 
   PieDraft get _pie => widget.controller.draft as PieDraft;
 
-  void _set(PieDraft pie) => _controller.update(pie);
+  @override
+  void initState() {
+    super.initState();
+    _seenReveal = _controller.revealTick;
+    _controller.addListener(_onController);
+  }
+
+  @override
+  void dispose() {
+    _controller.removeListener(_onController);
+    _rows.dispose();
+    super.dispose();
+  }
+
+  void _onController() {
+    _keys.follow(_pie.slices);
+    final ids = [for (var i = 0; i < _keys.length; i++) _keys[i]];
+    _rows.keepOnly(ids);
+    if (_controller.revealTick == _seenReveal) return;
+    _seenReveal = _controller.revealTick;
+    switch (_controller.part) {
+      case DraftRow(:final index):
+        _rows.reveal(ids, index);
+      case DraftTitle():
+        _rows.revealTop();
+      case _:
+    }
+  }
+
+  void _set(PieDraft pie, {Object? typing}) =>
+      _controller.update(pie, typing: typing);
 
   void _add() {
-    _fresh = _keys.add();
-    _set(_pie.addSlice());
-  }
-
-  void _remove(int index) {
-    _keys.removeAt(index);
-    _set(_pie.removeSlice(index));
-  }
-
-  void _move(int from, int to) {
-    _keys.move(from, to);
-    _set(_pie.moveSlice(from, to));
+    final index = _pie.slices.length;
+    _fresh = index;
+    _controller.update(_pie.addSlice(), select: DraftRow(index), reveal: true);
   }
 
   @override
@@ -63,25 +91,36 @@ final class _PieFormState extends State<PieForm> {
           Expanded(
             child: ReorderableListView.builder(
               key: const Key('pie-slices'),
+              scrollController: _rows.scroll,
               buildDefaultDragHandles: false,
               padding: const EdgeInsets.only(bottom: 8),
               header: _header(pie),
               itemCount: pie.slices.length,
-              onReorderItem: _move,
+              onReorderItem: (from, to) => _set(_pie.moveSlice(from, to)),
               itemBuilder: (context, index) {
                 final slice = pie.slices[index];
                 return PieSliceRow(
-                  key: ValueKey(_keys[index]),
+                  key: _rows.keyOf(_keys[index]),
                   index: index,
                   slice: slice,
                   color:
                       series[index < series.length ? index : series.length - 1],
-                  autofocus: fresh == _keys[index],
-                  onLabel: (label) =>
-                      _set(_pie.updateSlice(index, label: label)),
+                  selected: _controller.part == DraftRow(index),
+                  autofocus: fresh == index,
+                  onSelect: () => _controller.select(DraftRow(index)),
+                  onLabel: (label) => _set(
+                    _pie.updateSlice(index, label: label),
+                    typing: DraftRow(index),
+                  ),
                   onValue: (value) =>
                       _set(_pie.updateSlice(index, value: value)),
-                  onDelete: () => _remove(index),
+                  onTypedValue: (value) => _set(
+                    _pie.updateSlice(index, value: value),
+                    typing: ('value', index),
+                  ),
+                  onDelete: () => unawaited(
+                    deletePart(context, _controller, DraftRow(index)),
+                  ),
                 );
               },
             ),
@@ -113,7 +152,9 @@ final class _PieFormState extends State<PieForm> {
             fieldKey: const Key('pie-title'),
             value: pie.title ?? '',
             label: AppStrings.diagramBuilderTitle,
-            onChanged: (title) => _set(_pie.withTitle(title)),
+            onFocus: () => _controller.select(const DraftTitle()),
+            onChanged: (title) =>
+                _set(_pie.withTitle(title), typing: const DraftTitle()),
           ),
         ),
         AppSwitchListTile(

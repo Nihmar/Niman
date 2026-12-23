@@ -6682,6 +6682,19 @@ final class FinnishStrings extends Strings {
   String get diagramBuilderAddAfter => 'Lisää vaihe tämän jälkeen';
   @override
   String get diagramBuilderAddBeside => 'Lisää vaihe tämän viereen';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Piirros';
+
+  @override
+  String get diagramBuilderListTab => 'Luettelo';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Yhdistä vetämällä';
+
+  @override
+  String get diagramBuilderAddParticipantAfter =>
+      'Lisää osallistuja tämän jälkeen';
   @override
   String get diagramBuilderParticipants => 'Osallistujat';
   @override

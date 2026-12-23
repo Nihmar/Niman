@@ -1,11 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/diagrams/builder/draft_part.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_participant_draft.dart';
 import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
+import 'package:niman/src/ui/diagram_builder/builder_deletes.dart';
 import 'package:niman/src/ui/diagram_builder/builder_heading.dart';
-import 'package:niman/src/ui/diagram_builder/confirm_builder_dialog.dart';
 import 'package:niman/src/ui/diagram_builder/draft_text_field.dart';
 import 'package:niman/src/ui/diagram_builder/row_frame.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -14,40 +15,21 @@ import 'package:niman/src/ui/strings.dart';
 /// for the one selected, its name, whether it is a box or a person, where
 /// it stands and a way to remove it.
 final class SequenceParticipants extends StatelessWidget {
-  /// The section over [controller]'s sequence; [onRemoved] hears that a
-  /// participant went, and with it some of the items.
-  const new({required this.controller, required this.onRemoved, super.key});
+  /// The section over [controller]'s sequence.
+  const new({required this.controller, super.key});
 
   /// What is being built.
   final DiagramBuilderController controller;
-
-  /// Called when a participant was removed from the draft.
-  final VoidCallback onRemoved;
 
   SequenceDraft get _sequence => controller.draft as SequenceDraft;
 
   void _add() {
     final next = _sequence.addParticipant();
-    controller.update(next, select: next.participants.last.id, reveal: true);
-  }
-
-  Future<void> _remove(BuildContext context, String id) async {
-    final sequence = _sequence;
-    final touching = sequence.items
-        .where((item) => item.participantIds.contains(id))
-        .length;
-    if (touching > 0) {
-      final go = await confirmBuilderDialog(
-        context,
-        title: AppStrings.diagramBuilderRemoveParticipantTitle,
-        body: AppStrings.diagramBuilderRemoveParticipantBody(touching),
-        confirm: AppStrings.diagramBuilderRemove,
-      );
-      if (!go || !context.mounted) return;
-    }
-    controller.update(_sequence.removeParticipant(id));
-    controller.select(null);
-    onRemoved();
+    controller.update(
+      next,
+      select: DraftBox(next.participants.last.id),
+      reveal: true,
+    );
   }
 
   void _move(String id, int by) {
@@ -83,7 +65,7 @@ final class SequenceParticipants extends StatelessWidget {
                       : null,
                   label: Text(p.shownLabel),
                   selected: p.id == selected,
-                  onSelected: (_) => controller.select(p.id),
+                  onSelected: (_) => controller.select(DraftBox(p.id)),
                 ),
               ActionChip(
                 key: const Key('participant-add'),
@@ -120,6 +102,7 @@ final class SequenceParticipants extends StatelessWidget {
               hint: participant.id,
               onChanged: (label) => controller.update(
                 _sequence.updateParticipant(participant.id, label: label),
+                typing: DraftBox(participant.id),
               ),
             ),
             const SizedBox(height: 8),
@@ -166,7 +149,9 @@ final class SequenceParticipants extends StatelessWidget {
                   key: const Key('participant-remove'),
                   tooltip: AppStrings.diagramBuilderRemove,
                   icon: const Icon(Icons.delete_outline),
-                  onPressed: () => unawaited(_remove(context, participant.id)),
+                  onPressed: () => unawaited(
+                    deletePart(context, controller, DraftBox(participant.id)),
+                  ),
                 ),
               ],
             ),

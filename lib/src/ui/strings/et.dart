@@ -6571,6 +6571,18 @@ final class EstonianStrings extends Strings {
   String get diagramBuilderAddAfter => 'Lisa samm pärast seda';
   @override
   String get diagramBuilderAddBeside => 'Lisa samm selle kõrvale';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Joonis';
+
+  @override
+  String get diagramBuilderListTab => 'Loend';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Ühendamiseks lohista';
+
+  @override
+  String get diagramBuilderAddParticipantAfter => 'Lisa osaleja pärast seda';
   @override
   String get diagramBuilderParticipants => 'Osalejad';
   @override

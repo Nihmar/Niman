@@ -1,14 +1,18 @@
+import 'package:niman/src/diagrams/builder/draft_part.dart';
+
 /// The identity of rows that have none of their own (#1415): slices, arrows,
 /// messages and notes are plain values, so a list that reorders them keeps
-/// a key for each, moved and removed with the row it names.
+/// a key for each, and follows the rows from draft to draft (#1583) — the
+/// form is not the only one that edits them: the drawing and undo do too.
 final class RowKeys {
-  /// Keys for [count] rows.
-  new(int count) : _keys = [for (var i = 0; i < count; i++) i] {
-    _next = count;
+  /// Keys for [rows].
+  new(List<Object> rows) : _rows = rows, _next = rows.length {
+    _keys = [for (var i = 0; i < rows.length; i++) i];
   }
 
-  final List<int> _keys;
-  late int _next;
+  List<Object> _rows;
+  late List<int> _keys;
+  int _next;
 
   /// The key of the row at [index].
   int operator [](int index) => _keys[index];
@@ -16,15 +20,14 @@ final class RowKeys {
   /// How many rows there are.
   int get length => _keys.length;
 
-  /// A row was added at the end; its key.
-  int add() {
-    _keys.add(_next);
-    return _next++;
+  /// The rows are now [rows]: each one that was there keeps its key,
+  /// wherever it went, and a new one gets a key never used before.
+  void follow(List<Object> rows) {
+    if (identical(rows, _rows)) return;
+    _keys = [
+      for (final from in followRows(_rows, rows))
+        if (from < 0) _next++ else _keys[from],
+    ];
+    _rows = rows;
   }
-
-  /// The row at [index] was removed.
-  void removeAt(int index) => _keys.removeAt(index);
-
-  /// The row at [from] was moved to [to] of the list it ends up in.
-  void move(int from, int to) => _keys.insert(to, _keys.removeAt(from));
 }

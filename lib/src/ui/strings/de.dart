@@ -6780,6 +6780,19 @@ final class GermanStrings extends Strings {
   String get diagramBuilderAddAfter => 'Schritt nach diesem hinzufügen';
   @override
   String get diagramBuilderAddBeside => 'Schritt neben diesem hinzufügen';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Zeichnung';
+
+  @override
+  String get diagramBuilderListTab => 'Liste';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Zum Verbinden ziehen';
+
+  @override
+  String get diagramBuilderAddParticipantAfter =>
+      'Teilnehmer nach diesem hinzufügen';
   @override
   String get diagramBuilderParticipants => 'Wer teilnimmt';
   @override

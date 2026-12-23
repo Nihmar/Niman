@@ -6766,6 +6766,19 @@ final class RomanianStrings extends Strings {
   String get diagramBuilderAddAfter => 'Adaugă un pas după acesta';
   @override
   String get diagramBuilderAddBeside => 'Adaugă un pas lângă acesta';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Desen';
+
+  @override
+  String get diagramBuilderListTab => 'Listă';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Trage pentru a conecta';
+
+  @override
+  String get diagramBuilderAddParticipantAfter =>
+      'Adaugă un participant după acesta';
   @override
   String get diagramBuilderParticipants => 'Cine participă';
   @override

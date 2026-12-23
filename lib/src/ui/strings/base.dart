@@ -3452,6 +3452,10 @@ abstract base class Strings {
   String get diagramBuilderArrowSave;
   String get diagramBuilderAddAfter;
   String get diagramBuilderAddBeside;
+  String get diagramBuilderDrawingTab;
+  String get diagramBuilderListTab;
+  String get diagramBuilderDragToConnect;
+  String get diagramBuilderAddParticipantAfter;
   String get diagramBuilderParticipants;
   String get diagramBuilderParticipant;
   String get diagramBuilderActor;

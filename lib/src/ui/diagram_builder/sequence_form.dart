@@ -1,12 +1,17 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:niman/src/diagrams/builder/draft_part.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
 import 'package:niman/src/ui/diagram_builder/add_button.dart';
 import 'package:niman/src/ui/diagram_builder/builder_action_bar.dart';
 import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
+import 'package:niman/src/ui/diagram_builder/builder_deletes.dart';
 import 'package:niman/src/ui/diagram_builder/builder_empty.dart';
 import 'package:niman/src/ui/diagram_builder/builder_heading.dart';
 import 'package:niman/src/ui/diagram_builder/row_keys.dart';
+import 'package:niman/src/ui/diagram_builder/row_revealer.dart';
 import 'package:niman/src/ui/diagram_builder/sequence_message_row.dart';
 import 'package:niman/src/ui/diagram_builder/sequence_note_row.dart';
 import 'package:niman/src/ui/diagram_builder/sequence_participants.dart';
@@ -26,8 +31,9 @@ final class SequenceForm extends StatefulWidget {
 }
 
 final class _SequenceFormState extends State<SequenceForm> {
-  late RowKeys _keys = RowKeys(_sequence.items.length);
-  final ScrollController _scroll = ScrollController();
+  late final RowKeys _keys = RowKeys(_sequence.items);
+  final RowRevealer _rows = RowRevealer();
+  int _seenReveal = 0;
   int? _fresh;
 
   DiagramBuilderController get _controller => widget.controller;
@@ -35,9 +41,32 @@ final class _SequenceFormState extends State<SequenceForm> {
   SequenceDraft get _sequence => widget.controller.draft as SequenceDraft;
 
   @override
+  void initState() {
+    super.initState();
+    _seenReveal = _controller.revealTick;
+    _controller.addListener(_onController);
+  }
+
+  @override
   void dispose() {
-    _scroll.dispose();
+    _controller.removeListener(_onController);
+    _rows.dispose();
     super.dispose();
+  }
+
+  void _onController() {
+    _keys.follow(_sequence.items);
+    final ids = [for (var i = 0; i < _keys.length; i++) _keys[i]];
+    _rows.keepOnly(ids);
+    if (_controller.revealTick == _seenReveal) return;
+    _seenReveal = _controller.revealTick;
+    switch (_controller.part) {
+      case DraftRow(:final index):
+        _rows.reveal(ids, index);
+      case DraftBox():
+        _rows.revealTop();
+      case _:
+    }
   }
 
   MessageDraft? get _lastMessage {
@@ -48,16 +77,13 @@ final class _SequenceFormState extends State<SequenceForm> {
   }
 
   void _append(SequenceItemDraft item) {
-    _fresh = _keys.add();
-    _controller.update(_sequence.addItem(item));
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!_scroll.hasClients) return;
-      _scroll.animateTo(
-        _scroll.position.maxScrollExtent,
-        duration: const Duration(milliseconds: 150),
-        curve: Curves.easeOut,
-      );
-    });
+    final index = _sequence.items.length;
+    _fresh = index;
+    _controller.update(
+      _sequence.addItem(item),
+      select: DraftRow(index),
+      reveal: true,
+    );
   }
 
   void _addMessage() {
@@ -83,10 +109,14 @@ final class _SequenceFormState extends State<SequenceForm> {
     _append(NoteDraft(placement: NotePlacement.over, participants: [target]));
   }
 
-  void _removeItem(int index) {
-    _keys.removeAt(index);
-    _controller.update(_sequence.removeItem(index));
-  }
+  void _edit(int index, SequenceItemDraft item, {bool typing = false}) =>
+      _controller.update(
+        _sequence.updateItem(index, item),
+        typing: typing ? DraftRow(index) : null,
+      );
+
+  void _delete(int index) =>
+      unawaited(deletePart(context, _controller, DraftRow(index)));
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -101,17 +131,13 @@ final class _SequenceFormState extends State<SequenceForm> {
           Expanded(
             child: ReorderableListView.builder(
               key: const Key('sequence-items'),
-              scrollController: _scroll,
+              scrollController: _rows.scroll,
               buildDefaultDragHandles: false,
               padding: const EdgeInsets.only(bottom: 8),
               header: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  SequenceParticipants(
-                    controller: _controller,
-                    onRemoved: () =>
-                        setState(() => _keys = RowKeys(_sequence.items.length)),
-                  ),
+                  SequenceParticipants(controller: _controller),
                   BuilderHeading(text: AppStrings.diagramBuilderMessages),
                 ],
               ),
@@ -119,30 +145,32 @@ final class _SequenceFormState extends State<SequenceForm> {
                   ? BuilderEmpty(text: AppStrings.diagramBuilderNoMessages)
                   : null,
               itemCount: sequence.items.length,
-              onReorderItem: (from, to) {
-                _keys.move(from, to);
-                _controller.update(_sequence.moveItem(from, to));
-              },
+              onReorderItem: (from, to) =>
+                  _controller.update(_sequence.moveItem(from, to)),
               itemBuilder: (context, index) => switch (sequence.items[index]) {
                 final MessageDraft message => SequenceMessageRow(
-                  key: ValueKey(_keys[index]),
+                  key: _rows.keyOf(_keys[index]),
                   index: index,
                   message: message,
                   participants: sequence.participants,
-                  autofocus: fresh == _keys[index],
-                  onChanged: (next) =>
-                      _controller.update(_sequence.updateItem(index, next)),
-                  onDelete: () => _removeItem(index),
+                  selected: _controller.part == DraftRow(index),
+                  autofocus: fresh == index,
+                  onSelect: () => _controller.select(DraftRow(index)),
+                  onChanged: (next) => _edit(index, next),
+                  onText: (next) => _edit(index, next, typing: true),
+                  onDelete: () => _delete(index),
                 ),
                 final NoteDraft note => SequenceNoteRow(
-                  key: ValueKey(_keys[index]),
+                  key: _rows.keyOf(_keys[index]),
                   index: index,
                   note: note,
                   participants: sequence.participants,
-                  autofocus: fresh == _keys[index],
-                  onChanged: (next) =>
-                      _controller.update(_sequence.updateItem(index, next)),
-                  onDelete: () => _removeItem(index),
+                  selected: _controller.part == DraftRow(index),
+                  autofocus: fresh == index,
+                  onSelect: () => _controller.select(DraftRow(index)),
+                  onChanged: (next) => _edit(index, next),
+                  onText: (next) => _edit(index, next, typing: true),
+                  onDelete: () => _delete(index),
                 ),
               },
             ),

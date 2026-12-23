@@ -6844,6 +6844,19 @@ final class FrenchStrings extends Strings {
   String get diagramBuilderAddAfter => 'Ajouter une étape après celle-ci';
   @override
   String get diagramBuilderAddBeside => 'Ajouter une étape à côté de celle-ci';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Dessin';
+
+  @override
+  String get diagramBuilderListTab => 'Liste';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Glisser pour relier';
+
+  @override
+  String get diagramBuilderAddParticipantAfter =>
+      'Ajouter un participant après celui-ci';
   @override
   String get diagramBuilderParticipants => 'Qui participe';
   @override

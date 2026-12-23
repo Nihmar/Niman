@@ -19,8 +19,11 @@ final class SequenceMessageRow extends StatelessWidget {
     required this.index,
     required this.message,
     required this.participants,
+    required this.onSelect,
     required this.onChanged,
+    required this.onText,
     required this.onDelete,
+    this.selected = false,
     this.autofocus = false,
     super.key,
   });
@@ -34,8 +37,17 @@ final class SequenceMessageRow extends StatelessWidget {
   /// The participants to choose from.
   final List<SequenceParticipantDraft> participants;
 
-  /// Called with the message after an edit.
+  /// Whether it is the selected one.
+  final bool selected;
+
+  /// Called when the row is chosen.
+  final VoidCallback onSelect;
+
+  /// Called with the message after a choice.
   final ValueChanged<MessageDraft> onChanged;
+
+  /// Called with the message after each edit of its text.
+  final ValueChanged<MessageDraft> onText;
 
   /// Called to delete it.
   final VoidCallback onDelete;
@@ -47,6 +59,8 @@ final class SequenceMessageRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return RowFrame(
+      selected: selected,
+      onTap: onSelect,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -123,7 +137,8 @@ final class SequenceMessageRow extends StatelessWidget {
               value: message.text,
               label: AppStrings.diagramBuilderText,
               autofocus: autofocus,
-              onChanged: (text) => onChanged(message.copyWith(text: text)),
+              onFocus: onSelect,
+              onChanged: (text) => onText(message.copyWith(text: text)),
             ),
           ),
         ],

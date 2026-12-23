@@ -6652,6 +6652,19 @@ final class IcelandicStrings extends Strings {
   String get diagramBuilderAddAfter => 'Bæta við skrefi á eftir þessu';
   @override
   String get diagramBuilderAddBeside => 'Bæta við skrefi við hlið þessa';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Teikning';
+
+  @override
+  String get diagramBuilderListTab => 'Listi';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Dragðu til að tengja';
+
+  @override
+  String get diagramBuilderAddParticipantAfter =>
+      'Bæta við þátttakanda á eftir þessum';
   @override
   String get diagramBuilderParticipants => 'Hverjir taka þátt';
   @override

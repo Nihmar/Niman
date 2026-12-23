@@ -6716,6 +6716,18 @@ final class BosnianStrings extends Strings {
   String get diagramBuilderAddAfter => 'Dodaj korak poslije ovog';
   @override
   String get diagramBuilderAddBeside => 'Dodaj korak pored ovog';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Crtež';
+
+  @override
+  String get diagramBuilderListTab => 'Lista';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Prevucite da povežete';
+
+  @override
+  String get diagramBuilderAddParticipantAfter => 'Dodaj učesnika poslije ovog';
   @override
   String get diagramBuilderParticipants => 'Ko učestvuje';
   @override

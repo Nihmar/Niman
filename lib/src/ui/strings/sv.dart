@@ -6678,6 +6678,19 @@ final class SwedishStrings extends Strings {
   String get diagramBuilderAddAfter => 'Lägg till ett steg efter det här';
   @override
   String get diagramBuilderAddBeside => 'Lägg till ett steg bredvid det här';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Ritning';
+
+  @override
+  String get diagramBuilderListTab => 'Lista';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Dra för att koppla';
+
+  @override
+  String get diagramBuilderAddParticipantAfter =>
+      'Lägg till en deltagare efter den här';
   @override
   String get diagramBuilderParticipants => 'Vilka som deltar';
   @override

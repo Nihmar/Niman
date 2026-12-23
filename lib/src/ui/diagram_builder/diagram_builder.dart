@@ -16,12 +16,15 @@ import 'package:niman/src/editor/diagram_starters.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
+import 'package:niman/src/ui/diagram_builder/builder_history.dart';
+import 'package:niman/src/ui/diagram_builder/builder_phone_body.dart';
 import 'package:niman/src/ui/diagram_builder/builder_preview.dart';
 import 'package:niman/src/ui/diagram_builder/builder_text_view.dart';
 import 'package:niman/src/ui/diagram_builder/flowchart_form.dart';
 import 'package:niman/src/ui/diagram_builder/flowchart_handles.dart';
 import 'package:niman/src/ui/diagram_builder/pie_form.dart';
 import 'package:niman/src/ui/diagram_builder/sequence_form.dart';
+import 'package:niman/src/ui/diagram_builder/sequence_handles.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Whether [kind] has a builder: pie, flowchart and sequence (#1415).
@@ -103,7 +106,21 @@ final class _DiagramBuilderState extends State<DiagramBuilder> {
   );
 
   @override
+  void initState() {
+    super.initState();
+    FocusManager.instance.addListener(_onFocusMoved);
+  }
+
+  /// A field left is a step of the history done: typing in it again is
+  /// another. The text open on the drawing is one until it is closed, also
+  /// across a look at another window.
+  void _onFocusMoved() {
+    if (!_controller.isEditingText) _controller.seal();
+  }
+
+  @override
   void dispose() {
+    FocusManager.instance.removeListener(_onFocusMoved);
     _controller.dispose();
     super.dispose();
   }
@@ -170,9 +187,12 @@ final class _DiagramBuilderState extends State<DiagramBuilder> {
   Widget _preview(BuildContext context) => DiagramBuilderPreview(
     controller: _controller,
     style: _style(context),
-    handlesFor: widget.kind == DiagramKind.flowchart
-        ? (draft) => flowchartHandles(_controller)
-        : null,
+    bar: widget.dialog,
+    handlesFor: switch (widget.kind) {
+      DiagramKind.flowchart => (_) => flowchartHandles(_controller),
+      DiagramKind.sequence => (_) => sequenceHandles(_controller),
+      _ => null,
+    },
   );
 
   Widget _insertButton() => ListenableBuilder(
@@ -206,13 +226,17 @@ final class _DiagramBuilderState extends State<DiagramBuilder> {
               _insert,
           const SingleActivator(LogicalKeyboardKey.enter, meta: true): _insert,
         },
-        child: body,
+        // A scope of its own: with no field focused the keys above still
+        // hear, which they would not from the route's.
+        child: BuilderHistoryKeys(
+          controller: _controller,
+          child: FocusScope(autofocus: true, child: body),
+        ),
       ),
     );
   }
 
   Widget _pageBody(BuildContext context) {
-    final height = MediaQuery.sizeOf(context).height;
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -222,20 +246,39 @@ final class _DiagramBuilderState extends State<DiagramBuilder> {
           onPressed: () => Navigator.of(context).maybePop(),
         ),
         title: Text(_title),
-        actions: [_insertButton(), const SizedBox(width: 12)],
-      ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
-            child: SizedBox(
-              height: (height * 0.34).clamp(140.0, 320.0),
-              child: _preview(context),
-            ),
-          ),
-          Expanded(child: _form()),
+        actions: [
+          BuilderHistoryButtons(controller: _controller),
+          _insertButton(),
+          const SizedBox(width: 12),
         ],
       ),
+      body: widget.kind == DiagramKind.pie
+          ? _pieBody(context)
+          : BuilderPhoneBody(
+              controller: _controller,
+              preview: _preview(context),
+              form: _form(),
+              // Asked here: the page's Scaffold takes the insets away.
+              typing: MediaQuery.viewInsetsOf(context).bottom > 0,
+            ),
+    );
+  }
+
+  /// A pie is made of its values, which only the form has: the drawing
+  /// stays over it, and has its labels to tap.
+  Widget _pieBody(BuildContext context) {
+    final height = MediaQuery.sizeOf(context).height;
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
+          child: SizedBox(
+            height: (height * 0.34).clamp(140.0, 320.0),
+            child: _preview(context),
+          ),
+        ),
+        Expanded(child: _form()),
+      ],
     );
   }
 
@@ -244,8 +287,8 @@ final class _DiagramBuilderState extends State<DiagramBuilder> {
     final theme = Theme.of(context);
     return SizedBox(
       key: const Key('diagram-builder-body'),
-      width: math.min(960, size.width - 48),
-      height: math.min(640, size.height - 48),
+      width: math.min(1100, size.width - 48),
+      height: math.min(760, size.height - 48),
       child: Column(
         children: [
           Padding(
@@ -264,6 +307,7 @@ final class _DiagramBuilderState extends State<DiagramBuilder> {
                     child: Text(_title, style: theme.textTheme.titleLarge),
                   ),
                 ),
+                BuilderHistoryButtons(controller: _controller),
               ],
             ),
           ),
@@ -271,9 +315,10 @@ final class _DiagramBuilderState extends State<DiagramBuilder> {
           Expanded(
             child: Row(
               children: [
-                Expanded(child: _form()),
+                Expanded(flex: 2, child: _form()),
                 const VerticalDivider(width: 1),
                 Expanded(
+                  flex: 3,
                   child: Padding(
                     padding: const EdgeInsets.all(12),
                     child: Column(
@@ -281,7 +326,7 @@ final class _DiagramBuilderState extends State<DiagramBuilder> {
                         Expanded(child: _preview(context)),
                         const SizedBox(height: 8),
                         SizedBox(
-                          height: 140,
+                          height: 112,
                           child: BuilderTextView(controller: _controller),
                         ),
                       ],

@@ -3192,6 +3192,12 @@ final class AppStrings {
   static String get diagramBuilderArrowSave => _s.diagramBuilderArrowSave;
   static String get diagramBuilderAddAfter => _s.diagramBuilderAddAfter;
   static String get diagramBuilderAddBeside => _s.diagramBuilderAddBeside;
+  static String get diagramBuilderDrawingTab => _s.diagramBuilderDrawingTab;
+  static String get diagramBuilderListTab => _s.diagramBuilderListTab;
+  static String get diagramBuilderDragToConnect =>
+      _s.diagramBuilderDragToConnect;
+  static String get diagramBuilderAddParticipantAfter =>
+      _s.diagramBuilderAddParticipantAfter;
   static String get diagramBuilderParticipants => _s.diagramBuilderParticipants;
   static String get diagramBuilderParticipant => _s.diagramBuilderParticipant;
   static String get diagramBuilderActor => _s.diagramBuilderActor;

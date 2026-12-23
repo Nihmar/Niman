@@ -6619,6 +6619,19 @@ final class NorwegianStrings extends Strings {
   String get diagramBuilderAddAfter => 'Legg til et trinn etter dette';
   @override
   String get diagramBuilderAddBeside => 'Legg til et trinn ved siden av dette';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Tegning';
+
+  @override
+  String get diagramBuilderListTab => 'Liste';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Dra for å koble til';
+
+  @override
+  String get diagramBuilderAddParticipantAfter =>
+      'Legg til en deltaker etter denne';
   @override
   String get diagramBuilderParticipants => 'Hvem som deltar';
   @override

@@ -1545,12 +1545,41 @@ is the diagram for a screen reader, and the preview carries a one-line
 summary. The preview is drawn by Niman's own engine from the text the
 builder writes, so it is what the note will show; it follows the edits
 after a short pause, and says calmly what is missing when there is nothing
-to draw yet. A tap on a step or a participant in the preview selects its
-row. The selected step of a flowchart carries two round **+** handles: one
-adds a step joined after it, the other a step joined from the step before
-it, beside it. The fit button puts a zoomed or dragged preview back.
+to draw yet. The fit button puts a zoomed or dragged preview back.
 
-On a phone the builder is a page of its own with **Insert** at the top; on
+**On the drawing.** What the form does, the drawing does too:
+
+- **Select** with a tap: a step, an arrow anywhere along its line, a
+  participant, a message, a note, a slice or the title of a pie. Its row in
+  the form is selected with it, and the other way round. A tap on nothing
+  lets it go. When the drawing is zoomed, the view follows what is selected
+  as the layout moves it.
+- **Type its text in place**: tap what is already selected, or double click.
+  Enter or a tap elsewhere keeps the text, Esc puts back what was there.
+- **Add and connect** from the round **+** of the selected step: a tap adds
+  a step joined after it, and dragging it to another step draws an arrow to
+  that one. Let go on empty space it adds a step, as the tap does; back on
+  its own step, or outside the drawing, it does nothing. Only the **+**
+  starts an arrow: a drag anywhere else moves the view. A second **+** adds
+  a step beside it, joined from the step before it. A participant has one
+  too: dragged to another it adds a message, and a tap adds a participant
+  with a message to it. An arrow from a step to itself is made in the form.
+- **The bar** of the selection, beside it on the desktop and at the bottom
+  on a phone: text, shape and delete for a step (name for a participant);
+  label, line, ends and delete for an arrow; text, arrow style and delete
+  for a message; text, where it sits and delete for a note. A pie has no
+  bar: its values are in the form.
+- **Keys**, once the drawing has been clicked: Enter or F2 opens the text of
+  what is selected, Delete or Backspace deletes it.
+
+**Undo and redo** have their buttons at the top, and Ctrl+Z and Ctrl+Shift+Z
+or Ctrl+Y (Cmd+Z and Cmd+Shift+Z on a Mac). They go back through the builder's own edits, a
+field typed in being one step, and give back what was selected. The history
+ends with the builder: in the note, Insert or Save is one step.
+
+On a phone the builder is a page of its own with **Insert** at the top, and
+a flowchart or a sequence has the drawing and the forms on two sides of a
+switch, **Drawing** and **List**; a pie has its drawing over its form. On
 the desktop it is a dialog, the form on the left, the preview on the right
 and, under it, the Mermaid text being written, read-only. Ctrl+Enter
 inserts (Cmd+Enter on a Mac); Esc or the close button asks before it

@@ -150,6 +150,15 @@ final class NoteDraft extends SequenceItemDraft {
     text: text ?? this.text,
   );
 
+  /// This note at [placement]: beside one participant it keeps only the
+  /// first, as Mermaid does.
+  NoteDraft placed(NotePlacement placement) => copyWith(
+    placement: placement,
+    participants: placement == NotePlacement.over
+        ? participants
+        : [participants.first],
+  );
+
   @override
   bool operator ==(Object other) =>
       other is NoteDraft &&

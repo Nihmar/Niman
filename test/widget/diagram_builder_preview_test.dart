@@ -108,11 +108,9 @@ void main() {
   testWidgets('the handle beside adds a sibling, where the step has a '
       'predecessor', (tester) async {
     await openBuilder(tester, DiagramKind.flowchart);
-    // A step nothing leads to has no sibling to make.
+    // A step nothing leads to has no sibling to make; a new one is selected.
     await tester.tap(_key('flowchart-add-step'));
     await settlePreview(tester);
-    await tester.tapAt(previewPoint(tester, 'D'));
-    await tester.pumpAndSettle();
     expect(_key('builder-add-after'), findsOne);
     expect(_key('builder-add-beside'), findsNothing);
 

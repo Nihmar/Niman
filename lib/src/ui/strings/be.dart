@@ -6740,6 +6740,19 @@ final class BelarusianStrings extends Strings {
   String get diagramBuilderAddAfter => 'Дадаць крок пасля гэтага';
   @override
   String get diagramBuilderAddBeside => 'Дадаць крок побач з гэтым';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Малюнак';
+
+  @override
+  String get diagramBuilderListTab => 'Спіс';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Перацягніце, каб злучыць';
+
+  @override
+  String get diagramBuilderAddParticipantAfter =>
+      'Дадаць удзельніка пасля гэтага';
   @override
   String get diagramBuilderParticipants => 'Хто ўдзельнічае';
   @override

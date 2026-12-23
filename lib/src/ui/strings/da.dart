@@ -6609,6 +6609,19 @@ final class DanishStrings extends Strings {
   String get diagramBuilderAddAfter => 'Tilføj et trin efter dette';
   @override
   String get diagramBuilderAddBeside => 'Tilføj et trin ved siden af dette';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Tegning';
+
+  @override
+  String get diagramBuilderListTab => 'Liste';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Træk for at forbinde';
+
+  @override
+  String get diagramBuilderAddParticipantAfter =>
+      'Tilføj en deltager efter denne';
   @override
   String get diagramBuilderParticipants => 'Hvem deltager';
   @override

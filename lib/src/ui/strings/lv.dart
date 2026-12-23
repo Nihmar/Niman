@@ -6630,6 +6630,18 @@ final class LatvianStrings extends Strings {
   String get diagramBuilderAddAfter => 'Pievienot soli pēc šī';
   @override
   String get diagramBuilderAddBeside => 'Pievienot soli blakus šim';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Zīmējums';
+
+  @override
+  String get diagramBuilderListTab => 'Saraksts';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Velciet, lai savienotu';
+
+  @override
+  String get diagramBuilderAddParticipantAfter => 'Pievienot dalībnieku pēc šī';
   @override
   String get diagramBuilderParticipants => 'Kas piedalās';
   @override

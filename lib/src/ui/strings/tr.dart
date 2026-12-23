@@ -6565,6 +6565,18 @@ final class TurkishStrings extends Strings {
   String get diagramBuilderAddAfter => 'Bunun ardına adım ekle';
   @override
   String get diagramBuilderAddBeside => 'Bunun yanına adım ekle';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Çizim';
+
+  @override
+  String get diagramBuilderListTab => 'Liste';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Bağlamak için sürükleyin';
+
+  @override
+  String get diagramBuilderAddParticipantAfter => 'Bunun ardına katılımcı ekle';
   @override
   String get diagramBuilderParticipants => 'Katılanlar';
   @override

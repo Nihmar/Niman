@@ -6553,6 +6553,19 @@ final class HindiStrings extends Strings {
   String get diagramBuilderAddAfter => 'इसके बाद एक चरण जोड़ें';
   @override
   String get diagramBuilderAddBeside => 'इसके बगल में एक चरण जोड़ें';
+
+  @override
+  String get diagramBuilderDrawingTab => 'चित्र';
+
+  @override
+  String get diagramBuilderListTab => 'सूची';
+
+  @override
+  String get diagramBuilderDragToConnect => 'जोड़ने के लिए खींचें';
+
+  @override
+  String get diagramBuilderAddParticipantAfter =>
+      'इसके बाद एक प्रतिभागी जोड़ें';
   @override
   String get diagramBuilderParticipants => 'कौन भाग ले रहा है';
   @override

@@ -6707,6 +6707,18 @@ final class SerbianStrings extends Strings {
   String get diagramBuilderAddAfter => 'Додај корак после овог';
   @override
   String get diagramBuilderAddBeside => 'Додај корак поред овог';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Цртеж';
+
+  @override
+  String get diagramBuilderListTab => 'Листа';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Превуците да повежете';
+
+  @override
+  String get diagramBuilderAddParticipantAfter => 'Додај учесника после овог';
   @override
   String get diagramBuilderParticipants => 'Ко учествује';
   @override

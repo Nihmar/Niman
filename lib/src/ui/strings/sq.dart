@@ -6686,6 +6686,19 @@ final class AlbanianStrings extends Strings {
   String get diagramBuilderAddAfter => 'Shto një hap pas këtij';
   @override
   String get diagramBuilderAddBeside => 'Shto një hap pranë këtij';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Vizatimi';
+
+  @override
+  String get diagramBuilderListTab => 'Lista';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Zvarrit për të lidhur';
+
+  @override
+  String get diagramBuilderAddParticipantAfter =>
+      'Shto një pjesëmarrës pas këtij';
   @override
   String get diagramBuilderParticipants => 'Kush merr pjesë';
   @override

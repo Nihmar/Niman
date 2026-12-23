@@ -113,7 +113,7 @@ void main() {
     );
     await tester.tap(find.byTooltip('More actions').first);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Delete'));
+    await tester.tap(find.text('Delete').last);
     await tester.pumpAndSettle();
     expect(_written(tester).arrows.length, 2);
     expect(find.text('Arrows 2'), findsOne);
@@ -219,6 +219,7 @@ void main() {
 
   testWidgets('on a phone the arrow sheet is a bottom sheet', (tester) async {
     await openBuilder(tester, DiagramKind.flowchart, size: phoneSize);
+    await showList(tester);
     await tester.tap(_key('flowchart-add-arrow'));
     await tester.pumpAndSettle();
     expect(find.byType(BottomSheet), findsOne);

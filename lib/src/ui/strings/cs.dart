@@ -6662,6 +6662,18 @@ final class CzechStrings extends Strings {
   String get diagramBuilderAddAfter => 'Přidat krok za tento';
   @override
   String get diagramBuilderAddBeside => 'Přidat krok vedle tohoto';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Kresba';
+
+  @override
+  String get diagramBuilderListTab => 'Seznam';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Tažením propojíte';
+
+  @override
+  String get diagramBuilderAddParticipantAfter => 'Přidat účastníka za tohoto';
   @override
   String get diagramBuilderParticipants => 'Kdo se účastní';
   @override

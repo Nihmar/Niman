@@ -6737,6 +6737,19 @@ final class DutchStrings extends Strings {
   String get diagramBuilderAddAfter => 'Een stap na deze toevoegen';
   @override
   String get diagramBuilderAddBeside => 'Een stap naast deze toevoegen';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Tekening';
+
+  @override
+  String get diagramBuilderListTab => 'Lijst';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Sleep om te verbinden';
+
+  @override
+  String get diagramBuilderAddParticipantAfter =>
+      'Een deelnemer na deze toevoegen';
   @override
   String get diagramBuilderParticipants => 'Wie doet mee';
   @override

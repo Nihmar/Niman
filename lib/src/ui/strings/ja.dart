@@ -6092,6 +6092,18 @@ final class JapaneseStrings extends Strings {
   String get diagramBuilderAddAfter => 'この後にステップを追加';
   @override
   String get diagramBuilderAddBeside => 'この横にステップを追加';
+
+  @override
+  String get diagramBuilderDrawingTab => '図';
+
+  @override
+  String get diagramBuilderListTab => 'リスト';
+
+  @override
+  String get diagramBuilderDragToConnect => 'ドラッグして接続';
+
+  @override
+  String get diagramBuilderAddParticipantAfter => 'この後に参加者を追加';
   @override
   String get diagramBuilderParticipants => '参加者';
   @override

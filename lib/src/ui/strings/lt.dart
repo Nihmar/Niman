@@ -6738,6 +6738,18 @@ final class LithuanianStrings extends Strings {
   String get diagramBuilderAddAfter => 'Pridėti žingsnį po šio';
   @override
   String get diagramBuilderAddBeside => 'Pridėti žingsnį šalia šio';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Piešinys';
+
+  @override
+  String get diagramBuilderListTab => 'Sąrašas';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Vilkite, kad sujungtumėte';
+
+  @override
+  String get diagramBuilderAddParticipantAfter => 'Pridėti dalyvį po šio';
   @override
   String get diagramBuilderParticipants => 'Kas dalyvauja';
   @override

@@ -6701,6 +6701,18 @@ final class SlovenianStrings extends Strings {
   String get diagramBuilderAddAfter => 'Dodaj korak za tem';
   @override
   String get diagramBuilderAddBeside => 'Dodaj korak ob tem';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Risba';
+
+  @override
+  String get diagramBuilderListTab => 'Seznam';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Povlecite za povezavo';
+
+  @override
+  String get diagramBuilderAddParticipantAfter => 'Dodaj udeleženca za tem';
   @override
   String get diagramBuilderParticipants => 'Kdo sodeluje';
   @override
