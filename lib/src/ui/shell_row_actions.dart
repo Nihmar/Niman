@@ -330,7 +330,8 @@ final class ShellRowActions {
   /// answer given last time as the emphasised action, and one Undo brings
   /// the file and its notes back together. The question appears only when
   /// there is something to carry, so a plain note still deletes without
-  /// one.
+  /// one. The open editors write first: what one of them has not saved may
+  /// be what makes such a note, and the question would not know of it.
   Future<void> delete(BuildContext context, [String? path]) async {
     final sel = path ?? selectedPath();
     if (sel == null) return;
@@ -340,6 +341,8 @@ final class ShellRowActions {
     if (!context.mounted) return;
     final name = p.basename(sel);
     final isDir = (await ops.find(sel))?.isDir ?? false;
+    if (!context.mounted) return;
+    if (!await _saveOpen(ScaffoldMessenger.of(context), sel)) return;
     var carry = await _notesAbout(sel, isDir: isDir);
     if (!context.mounted) return;
     // The last answer is the emphasised one, so the usual choice is one
@@ -492,28 +495,11 @@ final class ShellRowActions {
     NoteOperations ops,
     String path,
   ) async {
+    if (!await _saveOpen(messenger, path)) return false;
     final root = controller.root;
     final abs = root == null ? null : p.join(root, path);
     final tracker = unsaved;
-    if (abs != null && tracker != null) {
-      try {
-        await tracker.saveUnder(abs);
-      } on SaveUnderFailed catch (failure) {
-        if (messenger.mounted) {
-          messenger.showSnackBar(
-            SnackBar(
-              content: Text(
-                AppStrings.noteHeldSaveFailed(
-                  p.basenameWithoutExtension(failure.path),
-                ),
-              ),
-            ),
-          );
-        }
-        return false;
-      }
-      await tracker.discardUnder(abs);
-    }
+    if (abs != null) await tracker?.discardUnder(abs);
     try {
       await ops.delete(path);
     } on Object {
@@ -521,6 +507,30 @@ final class ShellRowActions {
       rethrow;
     }
     return true;
+  }
+
+  /// Has the open editors at or under the library-relative [path] write what
+  /// they have not saved; false, once said, when one of them cannot.
+  Future<bool> _saveOpen(ScaffoldMessengerState messenger, String path) async {
+    final root = controller.root;
+    if (root == null) return true;
+    try {
+      await unsaved?.saveUnder(p.join(root, path));
+      return true;
+    } on SaveUnderFailed catch (failure) {
+      if (messenger.mounted) {
+        messenger.showSnackBar(
+          SnackBar(
+            content: Text(
+              AppStrings.noteHeldSaveFailed(
+                p.basenameWithoutExtension(failure.path),
+              ),
+            ),
+          ),
+        );
+      }
+      return false;
+    }
   }
 
   /// The trash name of [sel]'s freshest deletion: what Undo restores.

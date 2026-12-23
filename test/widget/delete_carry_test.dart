@@ -7,6 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/unsaved_notes.dart';
+import 'package:path/path.dart' as p;
 
 import '../fakes/fake_library_session.dart';
 import '../fakes/shell_harness.dart';
@@ -247,6 +249,27 @@ void main() {
     expect(noteRow('Dune notes.md', offstage: true), findsOne);
   });
 
+  testWidgets('a note that only what is not saved yet makes is asked about', (
+    tester,
+  ) async {
+    await open(tester);
+    await controller.seedFile('Dune.pdf');
+    await settle(tester);
+    ProviderScope.containerOf(tester.element(find.byType(NimanApp)))
+        .read(unsavedTrackerProvider)
+        .register(
+          _Owed(
+            p.join(controller.root!, 'Dune.pdf'),
+            () => seedCompanion('Dune.pdf'),
+          ),
+        );
+
+    await deleteRow(tester, 'Dune.pdf');
+    expect(find.text(AppStrings.deleteNotesToo(1)), findsOne);
+    await confirmDelete(tester);
+    expect(await controller.ops!.trashItems(), hasLength(2));
+  });
+
   testWidgets('deleting for good asks once, notes on the same question', (
     tester,
   ) async {
@@ -264,4 +287,26 @@ void main() {
     expect(noteRow('Dune.pdf', offstage: true), findsNothing);
     expect(noteRow('Dune.ocr.md', offstage: true), findsNothing);
   });
+}
+
+/// Text owed to the file at [path] until it is written.
+final class _Owed implements UnsavedNote {
+  new(this.path, this._write);
+
+  final Future<void> Function() _write;
+
+  @override
+  final String path;
+
+  @override
+  bool unsaved = true;
+
+  @override
+  String get text => '';
+
+  @override
+  Future<void> save() async {
+    await _write();
+    unsaved = false;
+  }
 }
