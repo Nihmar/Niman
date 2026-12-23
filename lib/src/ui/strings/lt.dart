@@ -65,9 +65,11 @@ final class LithuanianStrings extends Strings {
   @override
   String get trashTitle => 'Šiukšlinė';
   @override
-  String get trashSubtitle =>
-      'Ištrinti elementai perkeliama į .trash/ (išjungta = nevildinamas '
-      'ištrininimas)';
+  String get trashOpenTitle => 'Atidaryti šiukšlinę';
+  @override
+  String get trashUseTitle => 'Naudoti šiukšlinę';
+  @override
+  String get trashSubtitle => 'Kai išjungta, ištrinama negrįžtamai';
   @override
   String get trashAutoEmptyTitle => 'Automatiškai ištuštinti šiukšlinę';
   @override
@@ -105,29 +107,97 @@ final class LithuanianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Klaviatūra atidarant';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Rodys klaviatūrą atidarant pastabą (išjungta = pirmojo prisilietimo '
-      'metu)';
+      'Parodo klaviatūrą vos atidarius užrašą. Kai išjungta – pirmą kartą '
+      'palietus.';
   @override
   String get editorKindSource => 'Markdown šaltinis';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
   String get editorKindSourceSubtitle =>
-      'Markdown pirminis tekstas, kaip parašyta';
+      'Tekstas su jo simboliais, pavyzdžiui, # ir **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Suformatuotas tekstas, redaguojamas vietoje';
   @override
+  String get editorKindLastOn => 'Bent vienas redaktorius turi likti įjungtas';
+  @override
   String get settingsFolderToCreate => 'sukurti';
+  @override
+  String get settingsFolderOnUse =>
+      'Trūkstamas aplankas sukuriamas, kai jo prireikia pirmą kartą.';
+  @override
+  String get settingsFolderIsFile => 'Yra failas tokiu pavadinimu';
+  @override
+  String get settingsFolderUnreadable => 'Nepavyksta perskaityti';
   @override
   String get settingsSearchHint => 'Ieškoti nustatymuose';
   @override
   String settingsSearchResults(int count) =>
       count == 1 ? '1 nustatymas rastas' : '$count nustatymai rasti';
   @override
+  String get settingsSearchNothing =>
+      'Nėra nustatymo tokiu pavadinimu. Pabandykite trumpesnį žodį arba '
+      'atverkite:';
+  @override
+  String get settingsSearchFeaturesHint => 'Viskas, ką galima įjungti';
+  @override
+  String get settingsWordsThemes =>
+      'tamsus, šviesus, tamsus režimas, naktis, spalvos';
+  @override
+  String get settingsWordsTextSize =>
+      'didelis tekstas, mažas tekstas, mastelis, padidinti, didesnės raidės';
+  @override
+  String get settingsWordsSpelling =>
+      'rašyba, rašybos klaidos, klaidos, raudonas pabraukimas';
+  @override
+  String get settingsWordsSync =>
+      'atsarginė kopija, debesis, slaptažodis, paskyra, kiti įrenginiai';
+  @override
+  String get settingsWordsShortcuts => 'klavišai, klavišų deriniai';
+  @override
+  String get settingsWordsFolders => 'kelias, vieta, kur saugomi failai';
+  @override
+  String get settingsWordsClock => 'laikrodis, valanda';
+  @override
+  String get settingsWordsTray =>
+      'sumažinti, fonas, piktograma, uždarymo mygtukas';
+  @override
+  String get settingsWordsFeatures =>
+      'išankstinis rinkinys, įjungti, išjungti, slėpti, supaprastinti';
+  @override
+  String get settingsWordsAbout =>
+      'apie, versija, informacija, pagalba, pranešti apie problemą';
+  @override
+  String get settingsWordsProperties => 'metaduomenys, antraštė, laukai';
+  @override
+  String get settingsWordsOcr => 'skenuoti, nuotrauka, tekstas iš paveikslėlių';
+  @override
+  String get settingsWordsTranscription =>
+      'balsas, diktavimas, kalba į tekstą, įrašas';
+  @override
+  String get settingsWordsTrash =>
+      'atkurti, susigrąžinti, ištrinti užrašai, senos versijos';
+  @override
+  String get settingsWordsReminders => 'pranešimai, įspėjimai, žadintuvas';
+  @override
+  String get settingsWordsNavigation =>
+      'apatinė juosta, kortelės, meniu, pradžios puslapis';
+  @override
+  String get settingsWordsStudy =>
+      'mokymosi kortelės, kartojimas su pertraukomis, kaladės, kartojimas';
+  @override
+  String get settingsWordsIndex =>
+      'taisyti, trūkstami užrašai, paieška neranda';
+  @override
+  String get settingsWordsDictionaries =>
+      'reikšmė, apibrėžimas, ieškoti žodžio, žodynas';
+  @override
   String get settingsToggleOn => 'Įjungta';
   @override
   String get settingsToggleOff => 'Išjungta';
+  @override
+  String settingTurnOnFirst(String setting) => 'Pirmiausia įjunkite „$setting“';
   @override
   String get switchToWysiwygTooltip => 'Perjungti į WYSIWYG redaktorių';
   @override
@@ -139,9 +209,13 @@ final class LithuanianStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Išvaizda';
+  String get settingsSectionAppearance => 'Išvaizda ir skaitymas';
   @override
   String get settingsSectionEditor => 'Redaktorius';
+  @override
+  String get settingsEditorLook => 'Redaktoriaus išvaizda';
+  @override
+  String get settingsEditorTidy => 'Markdown tvarkymas';
   @override
   String get settingsSectionReminders => 'PrimINIMAI';
   @override
@@ -155,15 +229,54 @@ final class LithuanianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'taiko tik šiai bibliotekai';
   @override
-  String get settingsGroupMaintenance => 'Priežiūra';
+  String get settingsGroupAppHint => 'taikoma visoms bibliotekoms';
+  @override
+  String get settingsAreaGeneral => 'Bendrieji';
+  @override
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Kalba, pranešimų sritis, atnaujinimai' : 'Kalba, atnaujinimai';
+  @override
+  String get settingsAreaHelp => 'Pagalba ir info';
+  @override
+  String get settingsHelpHint =>
+      'Komandos, Markdown atmintinė, pakeitimų žurnalas, diagnostika';
+  @override
+  String get settingsAppearanceHint => 'Tekstas, knygos, komiksai';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostika';
+  @override
+  String get settingsAreaJournal => 'Dienoraštis ir kalendorius';
+  @override
+  String get settingsJournalHint => 'Įrašai, įvykiai, priminimai';
+  @override
+  String get settingsAreaIndex => 'Indeksas ir paieška';
+  @override
+  String get settingsIndexHint => 'PDF failai ir knygos, indekso taisymas';
+  @override
+  String get settingsSectionSearchMisses => 'Jei paieška neranda užrašo';
+  @override
+  String get reindexSubtitle =>
+      'Iš naujo perskaito užrašus iš disko. Pirmiausia išbandykite tai.';
+  @override
+  String get rebuildIndexSubtitle => 'Pradeda nuo nulio. Užrašai neliečiami.';
+  @override
+  String get settingsAreaTransfer => 'Importas, konvertavimas, eksportas';
+  @override
+  String get settingsSectionImport => 'Importas';
+  @override
+  String get settingsSectionConvert => 'Konvertavimas';
+  @override
+  String get settingsSectionCalendars => 'Kalendoriai';
+  @override
+  String get settingsScopeDevice => 'tik šiame įrenginyje';
+  @override
+  String get settingsScopeLibrary => 'šiai bibliotekai, visuose įrenginiuose';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Katalogai ir keliai';
   @override
   String get settingsAreaTrashHistory => 'Šiukšlinė ir istorija';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostika ir info';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Reikia prijungtos fizinės klaviatūros';
@@ -180,6 +293,8 @@ final class LithuanianStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Pasiekiama Niman $version';
   @override
   String get updateUpToDate => 'Naudojate naujausią Niman versiją';
+  @override
+  String get updateNoneFound => 'Naujos versijos dar nerasta';
   @override
   String get updateCheckFailed => 'Nepavyko patikrinti atnaujinimų';
   @override
@@ -1049,6 +1164,8 @@ final class LithuanianStrings extends Strings {
   String get epubStatusClockTitle => 'Laikas visame ekrane';
   @override
   String get epubStatusBatteryTitle => 'Baterija visame ekrane';
+  @override
+  String get epubStatusSubtitle => 'Skaitant knygą visame ekrane';
 
   // Books: read aloud (#1276).
   @override
@@ -2164,8 +2281,8 @@ final class LithuanianStrings extends Strings {
   String get reminderShowTokensTitle => 'Žymos primINIMO prANEŠIMUOSE';
   @override
   String get reminderShowTokensSubtitle =>
-      'Palikite +projektą, @konteksą ir #žymą prANEŠIMO tekste. Išjungus '
-      'rodoma tik užduotis, kurią parašėte.';
+      'Palieka pranešime +projektą, @kontekstą ir #žymą. Kai išjungta – tik '
+      'užduoties tekstą.';
   @override
   String get todoReminderFixAction => 'Atidaryti nustatymus';
   @override
@@ -3031,7 +3148,7 @@ final class LithuanianStrings extends Strings {
   String get pdfPaperTitle => 'PDF popierius';
   @override
   String get pdfPaperSubtitle =>
-      'Lapas, ant kurio spausdinamas eksportuotas PDF';
+      'Lapas, ant kurio spausdinamas eksportuotas PDF, visoms bibliotekoms';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override
@@ -3631,8 +3748,7 @@ final class LithuanianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Kiek versijų saugoti';
   @override
-  String get historyVersionsSubtitle =>
-      'Kiekvienai pastabai, kataloge .history/';
+  String get historyVersionsSubtitle => 'Kiekvienam užrašui';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Nė vienos' : '$count';
   @override
@@ -3640,6 +3756,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Rašant; pradėjus redaguoti pastabą, versija išsaugoma visada';
+  @override
+  String get historyIntervalOff => 'Nesaugoma jokių versijų';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override
@@ -3762,8 +3880,6 @@ final class LithuanianStrings extends Strings {
   String get transcriptionReplace => 'Pakeisti';
   @override
   String get settingsSectionSync => 'Sinchronizavimas';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Šiai bibliotekai nenustatyta';
   @override
@@ -4862,7 +4978,7 @@ final class LithuanianStrings extends Strings {
   String get ocrLanguageTitle => 'Numatytoji kalba';
 
   @override
-  String get ocrAlsoTitle => 'Taip pat';
+  String get ocrAlsoTitle => 'Antroji kalba';
 
   @override
   String get ocrAlsoSubtitle => 'Puslapiams, kuriuose maišosi dvi kalbos';
@@ -5347,8 +5463,7 @@ final class LithuanianStrings extends Strings {
   String get featureNameWidgets => 'Pradinio ekrano valdikliai';
   @override
   String get featuresDescription =>
-      'Ką naudoja ši biblioteka. Išjungta visur paslepiama, o jos darbas fone '
-      'sustoja; jūsų failuose niekas nekeičiama ir netrinama.';
+      'Ką naudoja ši biblioteka. Išjungus niekas neištrinama iš jūsų failų.';
   @override
   String get featuresPresetLabel => 'Išankstinis rinkinys';
   @override
@@ -5384,8 +5499,59 @@ final class LithuanianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Reikia: $feature';
   @override
-  String get featureOffSearch =>
-      'Išjungta: nėra paieškos ekrano ir komandų; indeksas vis dar tvarkomas';
+  String get featureAboutSearch => 'Randa žodžius visuose užrašuose';
+  @override
+  String get featureAboutQuickNote => 'Vienas užrašas visada po ranka';
+  @override
+  String get featureAboutTemplates =>
+      'Nauji užrašai, kurie iškart būna užpildyti';
+  @override
+  String get featureAboutCapture =>
+      'Išsaugo tinklalapius ir citatas kaip užrašus';
+  @override
+  String get featureAboutTodo => 'Darbai faile todo.txt, su priminimais';
+  @override
+  String get featureAboutJournal => 'Vienas užrašas per dieną';
+  @override
+  String get featureAboutCalendar =>
+      'Įvykiai faile calendar.txt, su priminimais';
+  @override
+  String get featureAboutLists =>
+      'Užrašai su punktais, kuriuos galima pažymėti';
+  @override
+  String get featureAboutShopping => 'Ką pirkti ir kiek';
+  @override
+  String get featureAboutAudio => 'Balso įrašai užraše';
+  @override
+  String get featureAboutTranscription => 'Paverčia balso įrašus tekstu';
+  @override
+  String get featureAboutSlides => 'Užrašai, rodomi kaip pateiktis';
+  @override
+  String get featureAboutFlashcards =>
+      'Kortelės su klausimu ir atsakymu, kad išmoktumėte mintinai';
+  @override
+  String get featureAboutKanban =>
+      'Kortelės, kurios darbui judant pereina iš stulpelio į stulpelį';
+  @override
+  String get featureAboutReaders =>
+      'Atidaro PDF, knygas ir komiksus programoje „Niman“';
+  @override
+  String get featureAboutAnnotations =>
+      'Paryškinimai ir komentarai prie to, ką skaitote';
+  @override
+  String get featureAboutCatalogs =>
+      'Randa ir atsisiunčia knygas iš internetinių katalogų';
+  @override
+  String get featureAboutOcr =>
+      'Perskaito tekstą paveikslėliuose ir nuskaitytuose puslapiuose';
+  @override
+  String get featureAboutHome =>
+      'Pradžios puslapis su jūsų pasirinktomis plytelėmis';
+  @override
+  String get featureAboutWidgets =>
+      'Jūsų užduotys ir užrašai telefono pradiniame ekrane';
+  @override
+  String get featureOffSearch => 'Išjungta: nėra paieškos ekrano ir komandų';
   @override
   String get featureOffQuickNote =>
       'Išjungta: bendrinamas tekstas keliauja į: Importuoti';
@@ -5406,8 +5572,7 @@ final class LithuanianStrings extends Strings {
       'Išjungta: calendar.txt lieka paprastas failas; priminimų apie įvykius '
       'nėra';
   @override
-  String get featureOffKind =>
-      'Išjungta: šie užrašai atsidaro kaip paprastas Markdown; type: išlieka';
+  String get featureOffKind => 'Išjungta: jie atsidaro kaip paprasti užrašai';
   @override
   String get featureOffTranscription =>
       'Išjungta: nėra perrašymo veiksmo; garso užrašus vis dar galima įrašyti '
@@ -5839,7 +6004,7 @@ final class LithuanianStrings extends Strings {
   @override
   String get flashcardsBuried => 'Atidėta';
   @override
-  String get flashcardsLeech => 'Dėlė';
+  String get flashcardsLeech => 'Sunki';
   @override
   String get flashcardsSentence => 'Sakinys';
   @override
@@ -5936,11 +6101,12 @@ final class LithuanianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint => 'Kaladei. 0 nerodo naujų kortelių.';
   @override
-  String get settingsSuspendLeeches => 'Sustabdyti dėles';
+  String get settingsSuspendLeeches => 'Sustabdyti sunkias korteles';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Kortelė, užmiršta $lapses kartus, pažymima kaip dėlė; ši parinktis ją '
-      'ir sustabdo.';
+      'Kortelė, kurią pamiršote $lapses kartus, daugiau neberodoma.';
+  @override
+  String get settingsStudyStartOver => 'Pradėti iš naujo';
   @override
   String get settingsResetAllReviews => 'Atstatyti visus kartojimus';
   @override
@@ -6848,8 +7014,7 @@ final class LithuanianStrings extends Strings {
   @override
   String get shelfYourLibrary => 'jūsų biblioteka';
   @override
-  String get featureOffCatalogs =>
-      'Be katalogų: tik pačios bibliotekos knygos.';
+  String get featureOffCatalogs => 'Išjungta: tik pačios bibliotekos knygos';
   @override
   String get shelfAddCatalog => 'Pridėti katalogą';
   @override

@@ -65,9 +65,11 @@ final class MacedonianStrings extends Strings {
   @override
   String get trashTitle => 'Корпа';
   @override
-  String get trashSubtitle =>
-      'Избришаните елементи се преместуваат во .trash/ (исклучено = '
-      'трајно брисање)';
+  String get trashOpenTitle => 'Отвори ја корпата';
+  @override
+  String get trashUseTitle => 'Користи ја корпата';
+  @override
+  String get trashSubtitle => 'Ако е исклучено, бришењето е трајно';
   @override
   String get trashAutoEmptyTitle => 'Автоматско празнење на корпата';
   @override
@@ -104,28 +106,97 @@ final class MacedonianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Тастатура при отворање';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Ја прикажува тастатурата веднаш што белешката ќе се отвори '
-      '(исклучено = при прв допир)';
+      'Ја прикажува тастатурата штом ќе се отвори белешка. Ако е исклучено, '
+      'при првиот допир.';
   @override
   String get editorKindSource => 'Markdown извор';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdown извор, како што е напишан';
+  String get editorKindSourceSubtitle =>
+      'Текстот со неговите знаци, како # и **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Форматиран текст, се уредува директно';
   @override
+  String get editorKindLastOn => 'Барем еден уредувач мора да остане вклучен';
+  @override
   String get settingsFolderToCreate => 'за создавање';
+  @override
+  String get settingsFolderOnUse =>
+      'Папка што недостасува се создава кога првпат ќе затреба.';
+  @override
+  String get settingsFolderIsFile => 'Постои датотека со ова име';
+  @override
+  String get settingsFolderUnreadable => 'Не може да се прочита';
   @override
   String get settingsSearchHint => 'Пребарај поставки';
   @override
   String settingsSearchResults(int count) =>
       count == 1 ? '1 пронајдена поставка' : '$count пронајдени поставки';
   @override
+  String get settingsSearchNothing =>
+      'Ниедна поставка нема такво име. Пробајте со пократок збор или отворете:';
+  @override
+  String get settingsSearchFeaturesHint => 'Сѐ што може да се вклучи';
+  @override
+  String get settingsWordsThemes =>
+      'темно, светло, темна тема, ноќен режим, ноќ, бои';
+  @override
+  String get settingsWordsTextSize =>
+      'голем текст, мал текст, зум, зголемување, поголеми букви';
+  @override
+  String get settingsWordsSpelling =>
+      'правопис, печатни грешки, грешки, црвена линија';
+  @override
+  String get settingsWordsSync =>
+      'резервна копија, облак, лозинка, сметка, други уреди';
+  @override
+  String get settingsWordsShortcuts =>
+      'копчиња, комбинации од копчиња, тастатура';
+  @override
+  String get settingsWordsFolders =>
+      'патека, локација, каде се чуваат датотеките';
+  @override
+  String get settingsWordsClock => 'часовник, саат';
+  @override
+  String get settingsWordsTray => 'спушти, заднина, икона, копче за затворање';
+  @override
+  String get settingsWordsFeatures =>
+      'готов збир, вклучи, исклучи, скриј, поедностави';
+  @override
+  String get settingsWordsAbout =>
+      'за апликацијата, верзија, информации, помош, пријави проблем';
+  @override
+  String get settingsWordsProperties => 'метаподатоци, заглавие, полиња';
+  @override
+  String get settingsWordsOcr => 'скенирање, фотографија, текст од слики';
+  @override
+  String get settingsWordsTranscription =>
+      'глас, диктирање, говор во текст, снимка';
+  @override
+  String get settingsWordsTrash =>
+      'врати, избришани белешки, стари верзии, обнови';
+  @override
+  String get settingsWordsReminders => 'известувања, предупредувања, аларм';
+  @override
+  String get settingsWordsNavigation =>
+      'долна лента, јазичиња, мени, почетна страница';
+  @override
+  String get settingsWordsStudy =>
+      'картички, повторување со растојание, шпилови, повторување';
+  @override
+  String get settingsWordsIndex =>
+      'поправи, белешки што недостасуваат, пребарувањето не наоѓа';
+  @override
+  String get settingsWordsDictionaries =>
+      'значење, дефиниција, побарај збор, речник';
+  @override
   String get settingsToggleOn => 'Вклучено';
   @override
   String get settingsToggleOff => 'Исклучено';
+  @override
+  String settingTurnOnFirst(String setting) => 'Прво вклучете „$setting“';
   @override
   String get switchToWysiwygTooltip => 'Префрли на WYSIWYG уредник';
   @override
@@ -137,9 +208,13 @@ final class MacedonianStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Изглед';
+  String get settingsSectionAppearance => 'Изглед и читање';
   @override
   String get settingsSectionEditor => 'Уредник';
+  @override
+  String get settingsEditorLook => 'Изглед на уредникот';
+  @override
+  String get settingsEditorTidy => 'Средување на Markdown';
   @override
   String get settingsSectionReminders => 'Подсетници';
   @override
@@ -153,15 +228,56 @@ final class MacedonianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'важи само за оваа библиотека';
   @override
-  String get settingsGroupMaintenance => 'Одржување';
+  String get settingsGroupAppHint => 'важи за сите библиотеки';
+  @override
+  String get settingsAreaGeneral => 'Општо';
+  @override
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Јазик, лента со известувања, ажурирања' : 'Јазик, ажурирања';
+  @override
+  String get settingsAreaHelp => 'Помош и инфо';
+  @override
+  String get settingsHelpHint =>
+      'Команди, потсетник за Markdown, дневник на промени, дијагностика';
+  @override
+  String get settingsAppearanceHint => 'Текст, книги, стрипови';
+  @override
+  String get settingsSectionDiagnostics => 'Дијагностика';
+  @override
+  String get settingsAreaJournal => 'Дневник и календар';
+  @override
+  String get settingsJournalHint => 'Записи, настани, потсетници';
+  @override
+  String get settingsAreaIndex => 'Индекс и пребарување';
+  @override
+  String get settingsIndexHint => 'PDF и книги, поправка на индексот';
+  @override
+  String get settingsSectionSearchMisses =>
+      'Ако пребарувањето не најде белешка';
+  @override
+  String get reindexSubtitle =>
+      'Повторно ги чита белешките од дискот. Прво пробајте го ова.';
+  @override
+  String get rebuildIndexSubtitle =>
+      'Почнува од нула. Белешките не се допираат.';
+  @override
+  String get settingsAreaTransfer => 'Увоз, претворање, извоз';
+  @override
+  String get settingsSectionImport => 'Увоз';
+  @override
+  String get settingsSectionConvert => 'Претворање';
+  @override
+  String get settingsSectionCalendars => 'Календари';
+  @override
+  String get settingsScopeDevice => 'само на овој уред';
+  @override
+  String get settingsScopeLibrary => 'за оваа библиотека, на сите уреди';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Папки и патеши';
   @override
   String get settingsAreaTrashHistory => 'Корпа и хронологија';
-  @override
-  String get settingsAreaDiagnostics => 'Дијагностика и инфо';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Потребна е поврзана физичка тастатура';
@@ -178,6 +294,8 @@ final class MacedonianStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Достапен е Niman $version';
   @override
   String get updateUpToDate => 'Niman е ажуриран';
+  @override
+  String get updateNoneFound => 'Сè уште не е најдена нова верзија';
   @override
   String get updateCheckFailed => 'Проверката за ажурирања не успеа';
   @override
@@ -1033,6 +1151,8 @@ final class MacedonianStrings extends Strings {
   String get epubStatusClockTitle => 'Време на целосен екран';
   @override
   String get epubStatusBatteryTitle => 'Батерија на целосен екран';
+  @override
+  String get epubStatusSubtitle => 'Додека читате книга на цел екран';
 
   // Books: read aloud (#1276).
   @override
@@ -2160,8 +2280,8 @@ final class MacedonianStrings extends Strings {
   String get reminderShowTokensTitle => 'Ознаки во известувањата на подсетници';
   @override
   String get reminderShowTokensSubtitle =>
-      'Ги зачувува +проект, @контекст и #ознака во текстот на '
-      'известувањето. Исклучено прикажува само задача што сте ја наведеле.';
+      'Ги задржува +проект, @контекст и #ознака во известувањето. Ако е '
+      'исклучено, само текстот на задачата.';
   @override
   String get todoReminderFixAction => 'Отвори поставки';
   @override
@@ -3033,7 +3153,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get pdfPaperTitle => 'Хартија за PDF';
   @override
-  String get pdfPaperSubtitle => 'Листот на кој се печати извезен PDF';
+  String get pdfPaperSubtitle =>
+      'Листот на кој се печати извезен PDF, за сите библиотеки';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override
@@ -3629,7 +3750,7 @@ final class MacedonianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Број на зачувани верзии';
   @override
-  String get historyVersionsSubtitle => 'За секоја белешка, во .history/';
+  String get historyVersionsSubtitle => 'За секоја белешка';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Ниедна' : '$count';
   @override
@@ -3637,6 +3758,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Додека пишувате; почнувањето со уредување секогаш зачувува една';
+  @override
+  String get historyIntervalOff => 'Не се чува ниту една верзија';
   @override
   String historyIntervalValue(int minutes) => '$minutes мин';
   @override
@@ -3761,8 +3884,6 @@ final class MacedonianStrings extends Strings {
   String get transcriptionReplace => 'Замени';
   @override
   String get settingsSectionSync => 'Синхронизација';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Не е поставена за оваа библиотека';
   @override
@@ -4833,7 +4954,7 @@ final class MacedonianStrings extends Strings {
   String get ocrLanguageTitle => 'Стандарден јазик';
 
   @override
-  String get ocrAlsoTitle => 'Исто така';
+  String get ocrAlsoTitle => 'Втор јазик';
 
   @override
   String get ocrAlsoSubtitle => 'За страници што мешаат два јазика';
@@ -5324,9 +5445,8 @@ final class MacedonianStrings extends Strings {
   String get featureNameWidgets => 'Виџети на почетниот екран';
   @override
   String get featuresDescription =>
-      'Што користи оваа библиотека. Исклучено е скриено насекаде, а неговата '
-      'работа во заднина запира; во вашите датотеки ништо не се менува ниту '
-      'брише.';
+      'Што користи оваа библиотека. Исклучувањето не брише ништо од вашите '
+      'датотеки.';
   @override
   String get featuresPresetLabel => 'Шаблон';
   @override
@@ -5361,9 +5481,57 @@ final class MacedonianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Бара: $feature';
   @override
+  String get featureAboutSearch => 'Наоѓа зборови во сите белешки';
+  @override
+  String get featureAboutQuickNote => 'Една белешка секогаш при рака';
+  @override
+  String get featureAboutTemplates =>
+      'Нови белешки кои почнуваат веќе пополнети';
+  @override
+  String get featureAboutCapture =>
+      'Зачувува веб-страници и цитати како белешки';
+  @override
+  String get featureAboutTodo => 'Работи за вршење во todo.txt, со потсетници';
+  @override
+  String get featureAboutJournal => 'Една белешка дневно';
+  @override
+  String get featureAboutCalendar => 'Настани во calendar.txt, со потсетници';
+  @override
+  String get featureAboutLists => 'Белешки со ставки за штиклирање';
+  @override
+  String get featureAboutShopping => 'Што да купите и колку';
+  @override
+  String get featureAboutAudio => 'Гласовни снимки во белешка';
+  @override
+  String get featureAboutTranscription =>
+      'Ги претвора гласовните снимки во текст';
+  @override
+  String get featureAboutSlides => 'Белешки прикажани како презентација';
+  @override
+  String get featureAboutFlashcards =>
+      'Картички со прашање и одговор, за учење напамет';
+  @override
+  String get featureAboutKanban =>
+      'Картички што преминуваат од колона во колона како што напредува '
+      'работата';
+  @override
+  String get featureAboutReaders => 'Отвора PDF, книги и стрипови во Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Истакнувања и коментари на она што го читате';
+  @override
+  String get featureAboutCatalogs => 'Наоѓа и презема книги од онлајн каталози';
+  @override
+  String get featureAboutOcr => 'Го чита текстот на слики и скенирани страници';
+  @override
+  String get featureAboutHome =>
+      'Почетна страница со плочките што ќе ги изберете';
+  @override
+  String get featureAboutWidgets =>
+      'Вашите задачи и белешки на почетниот екран на телефонот';
+  @override
   String get featureOffSearch =>
-      'Исклучено: нема екран ни команди за пребарување; индексот и понатаму '
-      'се води';
+      'Исклучено: нема екран ни команди за пребарување';
   @override
   String get featureOffQuickNote =>
       'Исклучено: споделениот текст оди наместо тоа во: Увези';
@@ -5385,9 +5553,7 @@ final class MacedonianStrings extends Strings {
       'Исклучено: calendar.txt останува обична датотека; нема потсетници за '
       'настани';
   @override
-  String get featureOffKind =>
-      'Исклучено: овие белешки се отвораат како обичен Markdown; type: '
-      'останува';
+  String get featureOffKind => 'Исклучено: се отвораат како обични белешки';
   @override
   String get featureOffTranscription =>
       'Исклучено: нема дејство за препишување; гласовните белешки и понатаму '
@@ -5820,7 +5986,7 @@ final class MacedonianStrings extends Strings {
   @override
   String get flashcardsBuried => 'Одложена';
   @override
-  String get flashcardsLeech => 'Пиявица';
+  String get flashcardsLeech => 'Тешка';
   @override
   String get flashcardsSentence => 'Реченица';
   @override
@@ -5918,11 +6084,12 @@ final class MacedonianStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'По шпил. 0 не прикажува нови картички.';
   @override
-  String get settingsSuspendLeeches => 'Суспендирај ги пиявиците';
+  String get settingsSuspendLeeches => 'Суспендирај ги тешките картички';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Картичка заборавена $lapses пати се означува како пиявица; оваа опција '
-      'ја и суспендира.';
+      'Картичка што сте ја заборавиле $lapses пати повеќе не се појавува.';
+  @override
+  String get settingsStudyStartOver => 'Почни одново';
   @override
   String get settingsResetAllReviews => 'Ресетирај ги сите повторувања';
   @override
@@ -6806,7 +6973,7 @@ final class MacedonianStrings extends Strings {
   String get shelfYourLibrary => 'вашата библиотека';
   @override
   String get featureOffCatalogs =>
-      'Без каталози: само книгите на самата библиотека.';
+      'Исклучено: само книгите на самата библиотека';
   @override
   String get shelfAddCatalog => 'Додај каталог';
   @override

@@ -66,7 +66,11 @@ final class JapaneseStrings extends Strings {
   @override
   String get trashTitle => 'ごみ箱';
   @override
-  String get trashSubtitle => '削除したものを .trash/ に移動（オフ = 完全に削除）';
+  String get trashOpenTitle => 'ごみ箱を開く';
+  @override
+  String get trashUseTitle => 'ごみ箱を使う';
+  @override
+  String get trashSubtitle => 'オフにすると、削除は元に戻せません';
   @override
   String get trashAutoEmptyTitle => 'ごみ箱の自動削除';
   @override
@@ -92,26 +96,79 @@ final class JapaneseStrings extends Strings {
   @override
   String get keyboardOnOpenTitle => '開いたときのキーボード';
   @override
-  String get keyboardOnOpenSubtitle => 'ノートを開いた瞬間にキーボードを表示（オフ = 初回入力のとき）';
+  String get keyboardOnOpenSubtitle =>
+      'ノートを開くとすぐにキーボードを表示します。オフのときは最初のタップで表示します。';
   @override
   String get editorKindSource => 'Markdown ソース';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => '書いたままのMarkdownソース';
+  String get editorKindSourceSubtitle => '# や ** などの記号も見えるテキスト';
   @override
   String get editorKindWysiwygSubtitle => 'その場で編集する整形済みテキスト';
   @override
+  String get editorKindLastOn => '少なくとも 1 つのエディターはオンのままにします';
+  @override
   String get settingsFolderToCreate => '未作成';
+  @override
+  String get settingsFolderOnUse => 'ないフォルダーは、最初に必要になったときに作られます。';
+  @override
+  String get settingsFolderIsFile => '同じ名前のファイルがあります';
+  @override
+  String get settingsFolderUnreadable => '読み取れません';
   @override
   String get settingsSearchHint => '設定を検索';
   @override
   String settingsSearchResults(int count) =>
       count == 1 ? '1件の設定が見つかりました' : '$count件の設定が見つかりました';
   @override
+  String get settingsSearchNothing => 'この名前の設定はありません。短い言葉で試すか、次を開いてください:';
+  @override
+  String get settingsSearchFeaturesHint => 'オンにできるものすべて';
+  @override
+  String get settingsWordsThemes => 'ダークモード, ライト, 暗い, 夜, 色, 配色';
+  @override
+  String get settingsWordsTextSize => '大きい文字, 小さい文字, ズーム, 拡大, フォントサイズ';
+  @override
+  String get settingsWordsSpelling => 'スペル, つづり, 誤字, 間違い, 赤い下線';
+  @override
+  String get settingsWordsSync => 'バックアップ, クラウド, パスワード, アカウント, 他の端末';
+  @override
+  String get settingsWordsShortcuts => 'キー, キーの組み合わせ, ホットキー';
+  @override
+  String get settingsWordsFolders => '場所, 保存先, ディレクトリ';
+  @override
+  String get settingsWordsClock => '時計, 時間';
+  @override
+  String get settingsWordsTray => '最小化, バックグラウンド, アイコン, 閉じるボタン';
+  @override
+  String get settingsWordsFeatures => 'プリセット, オンにする, オフにする, 隠す, シンプル';
+  @override
+  String get settingsWordsAbout => 'このアプリについて, バージョン, 情報, ヘルプ, 問題を報告';
+  @override
+  String get settingsWordsProperties => 'メタデータ, ヘッダー, 項目';
+  @override
+  String get settingsWordsOcr => 'スキャン, 写真, 画像の文字';
+  @override
+  String get settingsWordsTranscription => '音声, 口述, 音声入力, 録音';
+  @override
+  String get settingsWordsTrash => '復元, 元に戻す, 削除したノート, 以前のバージョン';
+  @override
+  String get settingsWordsReminders => '通知, お知らせ, アラーム';
+  @override
+  String get settingsWordsNavigation => '下のバー, タブ, メニュー, 開始ページ';
+  @override
+  String get settingsWordsStudy => '単語カード, 間隔反復, デッキ, 復習';
+  @override
+  String get settingsWordsIndex => '修復, ノートが見つからない, 検索できない';
+  @override
+  String get settingsWordsDictionaries => '意味, 定義, 単語を調べる, 語彙';
+  @override
   String get settingsToggleOn => 'オン';
   @override
   String get settingsToggleOff => 'オフ';
+  @override
+  String settingTurnOnFirst(String setting) => '先に「$setting」をオンにしてください';
   @override
   String get switchToWysiwygTooltip => 'WYSIWYG エディタに切り替え';
   @override
@@ -123,9 +180,13 @@ final class JapaneseStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => '外観';
+  String get settingsSectionAppearance => '外観と読書';
   @override
   String get settingsSectionEditor => 'エディタ';
+  @override
+  String get settingsEditorLook => 'エディタの見た目';
+  @override
+  String get settingsEditorTidy => 'Markdown の整形';
   @override
   String get settingsSectionReminders => 'リマインダー';
   @override
@@ -139,15 +200,52 @@ final class JapaneseStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'このライブラリにのみ適用';
   @override
-  String get settingsGroupMaintenance => 'メンテナンス';
+  String get settingsGroupAppHint => 'すべてのライブラリに適用';
+  @override
+  String get settingsAreaGeneral => '一般';
+  @override
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? '言語、通知領域、アップデート' : '言語、アップデート';
+  @override
+  String get settingsAreaHelp => 'ヘルプと情報';
+  @override
+  String get settingsHelpHint => 'コマンド、Markdown チートシート、変更履歴、診断';
+  @override
+  String get settingsAppearanceHint => 'テキスト、本、コミック';
+  @override
+  String get settingsSectionDiagnostics => '診断';
+  @override
+  String get settingsAreaJournal => '日記とカレンダー';
+  @override
+  String get settingsJournalHint => 'エントリ、予定、リマインダー';
+  @override
+  String get settingsAreaIndex => 'インデックスと検索';
+  @override
+  String get settingsIndexHint => 'PDF と本、インデックスの修復';
+  @override
+  String get settingsSectionSearchMisses => '検索でノートが見つからないとき';
+  @override
+  String get reindexSubtitle => 'ディスクからノートを読み直します。まずこちらを試してください。';
+  @override
+  String get rebuildIndexSubtitle => '最初から作り直します。ノートには手を加えません。';
+  @override
+  String get settingsAreaTransfer => '読み込み、変換、エクスポート';
+  @override
+  String get settingsSectionImport => '読み込み';
+  @override
+  String get settingsSectionConvert => '変換';
+  @override
+  String get settingsSectionCalendars => 'カレンダー';
+  @override
+  String get settingsScopeDevice => 'このデバイスのみ';
+  @override
+  String get settingsScopeLibrary => 'このライブラリ用、すべてのデバイスで共通';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'フォルダとパス';
   @override
   String get settingsAreaTrashHistory => 'ごみ箱と履歴';
-  @override
-  String get settingsAreaDiagnostics => '診断と情報';
   @override
   String get settingsAreaKeyboardDisabled => '接続された物理キーボードが必要です';
   @override
@@ -162,6 +260,8 @@ final class JapaneseStrings extends Strings {
   String updateAvailableMessage(Object version) => 'Niman $version が利用可能です';
   @override
   String get updateUpToDate => 'Niman は最新です';
+  @override
+  String get updateNoneFound => '新しいバージョンはまだ見つかっていません';
   @override
   String get updateCheckFailed => 'アップデートの確認に失敗しました';
   @override
@@ -899,6 +999,8 @@ final class JapaneseStrings extends Strings {
   String get epubStatusClockTitle => '全画面の時刻';
   @override
   String get epubStatusBatteryTitle => '全画面のバッテリー';
+  @override
+  String get epubStatusSubtitle => '本を全画面で読んでいるとき';
 
   // Books: read aloud (#1276).
   @override
@@ -1952,8 +2054,7 @@ final class JapaneseStrings extends Strings {
   String get reminderShowTokensTitle => 'リマインダー通知にタグを含める';
   @override
   String get reminderShowTokensSubtitle =>
-      '+プロジェクト、@コンテキスト、#tag を通知テキストに残します。'
-      'オフだと入力したタスクのみ表示されます。';
+      '通知に +プロジェクト、@コンテキスト、#タグ を残します。オフのときはタスクの本文だけです。';
   @override
   String get todoReminderFixAction => '設定を開く';
   @override
@@ -2759,7 +2860,7 @@ final class JapaneseStrings extends Strings {
   @override
   String get pdfPaperTitle => 'PDF の用紙';
   @override
-  String get pdfPaperSubtitle => 'エクスポートした PDF を印刷する用紙';
+  String get pdfPaperSubtitle => 'エクスポートした PDF を印刷する用紙（すべてのライブラリに共通）';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override
@@ -3303,13 +3404,15 @@ final class JapaneseStrings extends Strings {
   @override
   String get historyVersionsTitle => '保持するバージョン数';
   @override
-  String get historyVersionsSubtitle => 'ノートごとに .history/ に保存';
+  String get historyVersionsSubtitle => 'ノートごと';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'なし' : '$count';
   @override
   String get historyIntervalTitle => '新しいバージョンの最短間隔';
   @override
   String get historyIntervalSubtitle => '入力中に適用。ノートの編集を始めたときは必ず 1 つ保存されます';
+  @override
+  String get historyIntervalOff => 'バージョンは保存されていません';
   @override
   String historyIntervalValue(int minutes) => '$minutes 分';
   @override
@@ -3423,8 +3526,6 @@ final class JapaneseStrings extends Strings {
   String get transcriptionReplace => '置き換え';
   @override
   String get settingsSectionSync => '同期';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'このライブラリでは未設定';
   @override
@@ -4362,7 +4463,7 @@ final class JapaneseStrings extends Strings {
   String get ocrLanguageTitle => '既定の言語';
 
   @override
-  String get ocrAlsoTitle => '追加';
+  String get ocrAlsoTitle => '2 つ目の言語';
 
   @override
   String get ocrAlsoSubtitle => '2 つの言語が混ざったページ用';
@@ -4824,8 +4925,7 @@ final class JapaneseStrings extends Strings {
   @override
   String get featureNameWidgets => 'ホーム画面ウィジェット';
   @override
-  String get featuresDescription =>
-      'このライブラリが使うもの。オフにするとあらゆる場所から消え、バックグラウンドの処理も止まります。ファイルは変更も削除もされません。';
+  String get featuresDescription => 'このライブラリが使うもの。オフにしてもファイルからは何も削除されません。';
   @override
   String get featuresPresetLabel => 'プリセット';
   @override
@@ -4859,7 +4959,47 @@ final class JapaneseStrings extends Strings {
   @override
   String featureNeeds(String feature) => '$feature が必要';
   @override
-  String get featureOffSearch => 'オフ: 検索画面もコマンドもなし。インデックスは維持されます';
+  String get featureAboutSearch => 'すべてのノートから言葉を探します';
+  @override
+  String get featureAboutQuickNote => 'いつでもすぐ開ける 1 つのノート';
+  @override
+  String get featureAboutTemplates => '最初から内容が入った新しいノート';
+  @override
+  String get featureAboutCapture => 'ウェブページや引用をノートとして保存します';
+  @override
+  String get featureAboutTodo => 'todo.txt のやること。リマインダー付き';
+  @override
+  String get featureAboutJournal => '1 日 1 つのノート';
+  @override
+  String get featureAboutCalendar => 'calendar.txt の予定。リマインダー付き';
+  @override
+  String get featureAboutLists => '項目にチェックを付けられるノート';
+  @override
+  String get featureAboutShopping => '買うものとその数量';
+  @override
+  String get featureAboutAudio => 'ノートに残す音声の録音';
+  @override
+  String get featureAboutTranscription => '音声の録音を文字にします';
+  @override
+  String get featureAboutSlides => 'ノートをプレゼンテーションとして表示します';
+  @override
+  String get featureAboutFlashcards => '質問と答えのカードで暗記します';
+  @override
+  String get featureAboutKanban => '作業の進み具合に合わせて列を移るカード';
+  @override
+  String get featureAboutReaders => 'PDF、本、コミックを Niman の中で開きます';
+  @override
+  String get featureAboutAnnotations => '読んだものに付けるハイライトとコメント';
+  @override
+  String get featureAboutCatalogs => 'オンラインカタログから本を探してダウンロードします';
+  @override
+  String get featureAboutOcr => '画像やスキャンの中の文字を読み取ります';
+  @override
+  String get featureAboutHome => '好きなタイルを並べるスタートページ';
+  @override
+  String get featureAboutWidgets => 'スマートフォンのホーム画面に表示するタスクとノート';
+  @override
+  String get featureOffSearch => 'オフ: 検索画面もコマンドもなし';
   @override
   String get featureOffQuickNote => 'オフ: 共有されたテキストは代わりに読み込むへ送られます';
   @override
@@ -4873,7 +5013,7 @@ final class JapaneseStrings extends Strings {
   @override
   String get featureOffCalendar => 'オフ: calendar.txt は通常のファイルのまま。予定のリマインダーなし';
   @override
-  String get featureOffKind => 'オフ: これらのノートは通常の Markdown として開きます。type: は保持されます';
+  String get featureOffKind => 'オフ: 通常のノートとして開きます';
   @override
   String get featureOffTranscription => 'オフ: 文字起こし操作なし。音声ノートの録音と再生はできます';
   @override
@@ -5286,7 +5426,7 @@ final class JapaneseStrings extends Strings {
   @override
   String get flashcardsBuried => '見送り中';
   @override
-  String get flashcardsLeech => '苦手カード';
+  String get flashcardsLeech => '苦手';
   @override
   String get flashcardsSentence => '文';
   @override
@@ -5380,8 +5520,9 @@ final class JapaneseStrings extends Strings {
   @override
   String get settingsSuspendLeeches => '苦手カードを保留する';
   @override
-  String settingsSuspendLeechesHint(int lapses) =>
-      '$lapses回忘れたカードは苦手カードとして印が付き、このオプションでは保留にもされます。';
+  String settingsSuspendLeechesHint(int lapses) => '$lapses 回忘れたカードは出てこなくなります。';
+  @override
+  String get settingsStudyStartOver => '最初からやり直す';
   @override
   String get settingsResetAllReviews => 'すべての学習をリセット';
   @override
@@ -6192,7 +6333,7 @@ final class JapaneseStrings extends Strings {
   @override
   String get shelfYourLibrary => 'あなたのライブラリ';
   @override
-  String get featureOffCatalogs => 'カタログなし: ライブラリ自身の本だけです。';
+  String get featureOffCatalogs => 'オフ: ライブラリ自身の本だけ';
   @override
   String get shelfAddCatalog => 'カタログを追加';
   @override

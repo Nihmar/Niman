@@ -399,7 +399,8 @@ in the background never fires an alarm, whatever the notifications say.
 
 Notification text is the task's prose without `key:value` tags (and
 without `+`/`@`/`#` markers unless the library's `reminderShowTokens`
-is true — **Settings → Reminders → Tags in reminder notifications**).
+is true — **Settings → Journal and calendar → Tags in
+reminder notifications**).
 
 An event in `calendar.txt` carries its reminder the same way — `17-18
 jogging @park rem:16:30.`, a clock time on the line's own day
@@ -549,8 +550,8 @@ choose.
 ## Settings
 
 Per library (`.niman/settings.json`): `reminderShowTokens` (default
-false), shown in **Settings → Reminders** as **Tags in reminder
-notifications**. Global debug log (last 5 000 lines, exportable, survives
+false), shown in **Settings → Journal and calendar**, under Reminders,
+as **Tags in reminder notifications**. Global debug log (last 5 000 lines, exportable, survives
 reboots) helps diagnose missed reminders.
 
 A reminder whose time has passed gets a `todo reminders: overdue` line

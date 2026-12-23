@@ -2,7 +2,7 @@
 /// time, and the Markdown question that decides how the first library
 /// opens.
 ///
-/// The deck is read-only from Settings → About (`readOnly: true`): the
+/// The deck is read-only from Settings → Help and info (`readOnly: true`): the
 /// question is not asked twice and never rewrites an existing library.
 library;
 

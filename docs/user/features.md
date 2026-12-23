@@ -1,6 +1,6 @@
 # Features
 
-**Settings → Library → Features** is a switchboard for the open library:
+**Settings → Features** is a switchboard for the open library:
 what it uses. A feature turned off is gone from every place it showed —
 the rail and the bottom bar, the command palette, the keys, the menus, the
 toolbar, the Insert sheet, the Home, Settings — and its background work
@@ -58,13 +58,15 @@ library and per device, and off until a server is connected.
 | | Home-screen widgets (*Android*) | The widgets say this is off |
 
 A switch that needs another one is greyed while that one is off, with
-*Needs …* under its name. It keeps its own value: turn Audio notes back on
-and Transcription is back as it was. The row's line under the name says
-what off means, as the table does.
+*Needs …* on it. It keeps its own value: turn Audio notes back on
+and Transcription is back as it was. The line under a row's name says what
+the feature does; while its switch is off, a second one says what that
+means, as the table does.
 
 ## The presets
 
-A strip of presets sits pinned above the list. A preset only sets the
+A strip of presets sits pinned above the list, on more than one line where
+the screen is narrow, with a check on the one in use. A preset only sets the
 switches — afterwards the library is just a set of them, and you can flip
 any.
 
@@ -81,8 +83,8 @@ a preset and selected when they match none.
 - **Palette, keys and menus.** A command of a feature that is off is not
   offered and does not fire from its key. When a palette query matches only
   such commands, a quiet line under the key hints says *Todo is off in this
-  library*, with a link to Features. **Settings → Commands** lists them
-  greyed, with *Off in Features*.
+  library*, with a link to Features. The Commands page, in
+  **Settings → Help and info**, lists them greyed, with *Off in Features*.
 - **Navigation and settings.** A
   destination is shown when its feature is on *and*
   [Navigation](settings.md#navigation) does not hide it. Turning a feature
@@ -91,9 +93,14 @@ a preset and selected when they match none.
   row stands apart at the end, greyed, under *Off in this library*, with
   **Features ›** at its right. The settings areas of a
   feature that is off are not listed, and the settings search does not find
-  their rows: Journal, Study, Transcription and Text recognition each
-  follow their own switch, and Reminders goes only when Todo and Calendar
-  are both off.
+  their rows: Study, Transcription and Text recognition each follow their own
+  switch, and Journal and calendar goes only when Journal, Calendar and Todo
+  are all off: until then it has the sections of those that are on. So does a row inside an area that stays: in **Folders and
+  paths** the folders of the lists, the templates (with their placeholders),
+  the annotations and the captures, and the quick note; in **Look and
+  reading** the look of the books and of the comics, with the full-screen clock and battery;
+  in **Editor** *Convert HTML on paste* (Web capture's); in **Dictionaries**
+  the language of a PDF; in **Journal and calendar** the template of an entry. The settings themselves are kept.
 - **Home.** A tile or button of a feature that is off is not drawn, and the
   Home's file is not touched. With Home off there is no Home.
 - **Reminders.** Turning Todo or Calendar off cancels the alarms already

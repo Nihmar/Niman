@@ -28,6 +28,10 @@ const String appChannel = String.fromEnvironment(
 /// release channel, so there is nothing for them to check.
 const bool isTestingBuild = appChannel == 'testing';
 
+/// Whether the app shows the tools its developers use on a device: a testing
+/// build and a debug one, never a release.
+const bool offersDeveloperTools = isTestingBuild || kDebugMode;
+
 /// Whether this build checks for and installs its own updates: an Android
 /// release build. A testing build checks no release channel
 /// ([isTestingBuild]), iOS is the App Store's (or TestFlight's), and a

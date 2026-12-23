@@ -20,7 +20,7 @@ import 'package:niman/src/core/settings/library_features.dart';
 
 /// The key of every settings row that can be searched for.
 abstract final class SettingsKeys {
-  // Appearance.
+  // Look and reading.
   static const language = Key('language-choice');
   static const weekStart = Key('week-start-setting');
   static const uiTextScale = Key('ui-text-scale-setting');
@@ -74,6 +74,9 @@ abstract final class SettingsKeys {
   static const indentWidth = Key('indent-width');
   static const tidyOnClose = Key('tidy-on-close-setting');
   static const lintRules = Key('lint-rules-setting');
+  static const keyboardOnOpen = Key('keyboard-on-open-setting');
+  static const spellCheck = Key('spell-check-setting');
+  static const spellDictionary = Key('spell-dictionary-setting');
 
   // Folders and paths.
   static const quickNote = Key('quick-note-setting');
@@ -84,6 +87,7 @@ abstract final class SettingsKeys {
   static const annotationsFolder = Key('annotations-folder-setting');
   static const captureFolder = Key('capture-folder-setting');
   static const exportFolder = Key('export-folder-setting');
+  static const libraryPath = Key('library-path');
   static const journalFolder = Key('journal-folder-setting');
   static const journalEntryName = Key('journal-entry-name-setting');
   static const journalTemplate = Key('journal-template-setting');
@@ -107,8 +111,8 @@ abstract final class SettingsKeys {
 
   // Trash and history.
   static const trash = Key('trash-setting');
-  // Not a settings row: the trash screen's own Empty action, which is
-  // what the "delete permanently" entry goes to.
+  static const openTrash = Key('open-trash-setting');
+  // Not a settings row: the trash screen's own Empty action.
   static const trashEmptyAction = Key('empty-trash-action');
   static const trashAutoEmpty = Key('trash-auto-empty-setting');
   static const historyVersions = Key('history-versions-setting');
@@ -119,13 +123,24 @@ abstract final class SettingsKeys {
   static const checkUpdates = Key('check-updates-setting');
   static const releasePage = Key('release-page-setting');
 
-  // Diagnostics and about.
+  // Help and info.
+  static const commands = Key('commands-setting');
   static const debugLogs = Key('debug-logs-setting');
   static const exportLog = Key('export-log-setting');
+  static const appVersion = Key('app-version');
   static const changelog = Key('changelog-setting');
   static const welcomeDeck = Key('welcome-deck-setting');
   static const welcomeTour = Key('welcome-tour-setting');
   static const cheatsheet = Key('cheatsheet-setting');
+
+  // Sync: the rows of a library that has its server.
+  static const syncAuto = Key('sync-auto');
+  static const syncInterval = Key('sync-interval');
+  static const syncWifiOnly = Key('sync-wifi-only');
+  static const syncServer = Key('sync-edit-server');
+  static const syncRetest = Key('sync-retest');
+  static const syncForgetCertificate = Key('sync-forget-certificate');
+  static const syncDisconnect = Key('sync-disconnect');
 
   // Reminders.
   static const reminderShowTokens = Key('reminder-show-tokens');
@@ -140,11 +155,11 @@ abstract final class SettingsKeys {
   static const ocrAlso = Key('ocr-also-setting');
 
   // Dictionaries.
-  static const dictionaries = Key('dictionaries-setting');
   static const dictionaryDownload = Key('dictionary-download-setting');
   static const dictionaryPdfLanguage = Key('dictionary-pdf-language-setting');
 
-  // Maintenance: actions rather than settings, searchable all the same.
+  // Index and search, Import, convert, export, and the library's own two
+  // rows: actions rather than settings, searchable all the same.
   static const reindex = Key('reindex-setting');
   static const rebuildIndex = Key('rebuild-index-setting');
   static const notionImport = Key('notion-import-setting');

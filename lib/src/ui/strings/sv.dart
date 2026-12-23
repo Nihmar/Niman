@@ -65,8 +65,11 @@ final class SwedishStrings extends Strings {
   @override
   String get trashTitle => 'Papperskorgen';
   @override
-  String get trashSubtitle =>
-      'Borttagningar flyttas till .trash/ (av = permanent radering)';
+  String get trashOpenTitle => 'Öppna papperskorgen';
+  @override
+  String get trashUseTitle => 'Använd papperskorgen';
+  @override
+  String get trashSubtitle => 'När detta är av tas allt bort permanent';
   @override
   String get trashAutoEmptyTitle => 'Töm papperskorgen automatiskt';
   @override
@@ -103,27 +106,93 @@ final class SwedishStrings extends Strings {
   String get keyboardOnOpenTitle => 'Tangentbord vid öppning';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Visa tangentbordet så snart en anteckning öppnas (av = vid första '
-      'beröringen)';
+      'Visar tangentbordet så snart en anteckning öppnas. När detta är av: '
+      'vid första tryckningen.';
   @override
   String get editorKindSource => 'Markdown-källa';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Markdown-källa, som skriven';
+  String get editorKindSourceSubtitle => 'Texten med sina tecken, som # och **';
   @override
   String get editorKindWysiwygSubtitle => 'Formaterad text, redigeras direkt';
   @override
+  String get editorKindLastOn => 'Minst en redigerare måste vara på';
+  @override
   String get settingsFolderToCreate => 'skapas';
+  @override
+  String get settingsFolderOnUse =>
+      'En mapp som saknas skapas första gången den behövs.';
+  @override
+  String get settingsFolderIsFile => 'Det finns en fil med det namnet';
+  @override
+  String get settingsFolderUnreadable => 'Kan inte läsas';
   @override
   String get settingsSearchHint => 'Sök i inställningar';
   @override
   String settingsSearchResults(int count) =>
       count == 1 ? '1 inställning hittades' : '$count inställningar hittades';
   @override
+  String get settingsSearchNothing =>
+      'Ingen inställning heter så. Prova ett kortare ord, eller öppna:';
+  @override
+  String get settingsSearchFeaturesHint => 'Allt du kan slå på';
+  @override
+  String get settingsWordsThemes =>
+      'mörkt, ljust, mörkt tema, nattläge, färger';
+  @override
+  String get settingsWordsTextSize =>
+      'stor text, liten text, zooma, förstora, större bokstäver';
+  @override
+  String get settingsWordsSpelling =>
+      'stavning, rättstavning, stavfel, fel, röd understrykning';
+  @override
+  String get settingsWordsSync =>
+      'säkerhetskopia, backup, moln, lösenord, konto, andra enheter';
+  @override
+  String get settingsWordsShortcuts =>
+      'tangenter, tangentkombinationer, snabbtangenter';
+  @override
+  String get settingsWordsFolders => 'sökväg, plats, var filer sparas';
+  @override
+  String get settingsWordsClock => 'klocka, tid';
+  @override
+  String get settingsWordsTray => 'minimera, bakgrund, ikon, stängknapp';
+  @override
+  String get settingsWordsFeatures =>
+      'förval, slå på, stänga av, dölja, förenkla';
+  @override
+  String get settingsWordsAbout =>
+      'om, version, information, hjälp, rapportera ett problem';
+  @override
+  String get settingsWordsProperties => 'metadata, sidhuvud, fält';
+  @override
+  String get settingsWordsOcr => 'skanna, foto, text i bilder';
+  @override
+  String get settingsWordsTranscription =>
+      'röst, diktering, tal till text, inspelning';
+  @override
+  String get settingsWordsTrash =>
+      'återställa, raderade anteckningar, gamla versioner, ångra';
+  @override
+  String get settingsWordsReminders => 'aviseringar, notiser, larm';
+  @override
+  String get settingsWordsNavigation => 'nedre fältet, flikar, meny, startsida';
+  @override
+  String get settingsWordsStudy =>
+      'minneskort, spridd repetition, kortlekar, repetera';
+  @override
+  String get settingsWordsIndex =>
+      'reparera, saknade anteckningar, sökningen hittar inget';
+  @override
+  String get settingsWordsDictionaries =>
+      'betydelse, definition, slå upp, ordförråd';
+  @override
   String get settingsToggleOn => 'På';
   @override
   String get settingsToggleOff => 'Av';
+  @override
+  String settingTurnOnFirst(String setting) => 'Slå på ”$setting” först';
   @override
   String get switchToWysiwygTooltip => 'Byt till WYSIWYG-editorn';
   @override
@@ -135,9 +204,13 @@ final class SwedishStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Utseende';
+  String get settingsSectionAppearance => 'Utseende och läsning';
   @override
   String get settingsSectionEditor => 'Editor';
+  @override
+  String get settingsEditorLook => 'Editorns utseende';
+  @override
+  String get settingsEditorTidy => 'Uppstädning av Markdown';
   @override
   String get settingsSectionReminders => 'Påminnelser';
   @override
@@ -151,15 +224,57 @@ final class SwedishStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'gäller bara för det här biblioteket';
   @override
-  String get settingsGroupMaintenance => 'Underhåll';
+  String get settingsGroupAppHint => 'gäller för alla bibliotek';
+  @override
+  String get settingsAreaGeneral => 'Allmänt';
+  @override
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Språk, meddelandefält, uppdateringar' : 'Språk, uppdateringar';
+  @override
+  String get settingsAreaHelp => 'Hjälp och info';
+  @override
+  String get settingsHelpHint =>
+      'Kommandon, Markdown-fusklapp, ändringslogg, diagnostik';
+  @override
+  String get settingsAppearanceHint => 'Text, böcker, serier';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostik';
+  @override
+  String get settingsAreaJournal => 'Dagbok och kalender';
+  @override
+  String get settingsJournalHint =>
+      'Dagboksanteckningar, händelser, påminnelser';
+  @override
+  String get settingsAreaIndex => 'Index och sökning';
+  @override
+  String get settingsIndexHint => 'PDF-filer och böcker, reparation av indexet';
+  @override
+  String get settingsSectionSearchMisses =>
+      'Om sökningen inte hittar en anteckning';
+  @override
+  String get reindexSubtitle =>
+      'Läser anteckningarna från disken igen. Prova det här först.';
+  @override
+  String get rebuildIndexSubtitle =>
+      'Börjar om från noll. Anteckningarna rörs inte.';
+  @override
+  String get settingsAreaTransfer => 'Importera, konvertera, exportera';
+  @override
+  String get settingsSectionImport => 'Importera';
+  @override
+  String get settingsSectionConvert => 'Konvertera';
+  @override
+  String get settingsSectionCalendars => 'Kalendrar';
+  @override
+  String get settingsScopeDevice => 'bara på den här enheten';
+  @override
+  String get settingsScopeLibrary => 'för det här biblioteket, på alla enheter';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Mappar och sökvägar';
   @override
   String get settingsAreaTrashHistory => 'Papperskorgen och kronologi';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostik och info';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Kräver ett anslutet fysiskt tangentbord';
@@ -177,6 +292,8 @@ final class SwedishStrings extends Strings {
       'Niman $version finns tillgänglig';
   @override
   String get updateUpToDate => 'Niman är uppdaterad';
+  @override
+  String get updateNoneFound => 'Ingen ny version har hittats än';
   @override
   String get updateCheckFailed => 'Det gick inte att söka efter uppdateringar';
   @override
@@ -1026,6 +1143,8 @@ final class SwedishStrings extends Strings {
   String get epubStatusClockTitle => 'Klocka i helskärm';
   @override
   String get epubStatusBatteryTitle => 'Batteri i helskärm';
+  @override
+  String get epubStatusSubtitle => 'När du läser en bok i helskärm';
 
   // Books: read aloud (#1276).
   @override
@@ -2148,8 +2267,8 @@ final class SwedishStrings extends Strings {
   String get reminderShowTokensTitle => 'Taggar i påminnelseaviseringar';
   @override
   String get reminderShowTokensSubtitle =>
-      'Behåll +projekt, @kontext och #tag i aviseringstexten. Av visar '
-      'bara den uppgift du skrev.';
+      'Behåller +projekt, @kontext och #tag i aviseringen. När detta är av: '
+      'bara uppgiftens text.';
   @override
   String get todoReminderFixAction => 'Öppna inställningar';
   @override
@@ -3016,11 +3135,12 @@ final class SwedishStrings extends Strings {
 
   // Settings: export (#1285).
   @override
-  String get settingsSectionExport => 'Export';
+  String get settingsSectionExport => 'Exportera';
   @override
   String get pdfPaperTitle => 'PDF-papper';
   @override
-  String get pdfPaperSubtitle => 'Arket som en exporterad PDF skrivs ut på';
+  String get pdfPaperSubtitle =>
+      'Arket som en exporterad PDF skrivs ut på, för alla bibliotek';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override
@@ -3614,7 +3734,7 @@ final class SwedishStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Versioner att spara';
   @override
-  String get historyVersionsSubtitle => 'Per anteckning, i .history/';
+  String get historyVersionsSubtitle => 'För varje anteckning';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Inga' : '$count';
   @override
@@ -3622,6 +3742,8 @@ final class SwedishStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Medan du skriver; när du börjar redigera en anteckning sparas alltid en';
+  @override
+  String get historyIntervalOff => 'Inga versioner sparas';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override
@@ -3751,8 +3873,6 @@ final class SwedishStrings extends Strings {
   String get transcriptionReplace => 'Ersätt';
   @override
   String get settingsSectionSync => 'Synkronisering';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Inte konfigurerad för det här biblioteket';
   @override
@@ -4814,7 +4934,7 @@ final class SwedishStrings extends Strings {
   String get ocrLanguageTitle => 'Standardspråk';
 
   @override
-  String get ocrAlsoTitle => 'Även';
+  String get ocrAlsoTitle => 'Andra språk';
 
   @override
   String get ocrAlsoSubtitle => 'För sidor som blandar två språk';
@@ -5305,8 +5425,8 @@ final class SwedishStrings extends Strings {
   String get featureNameWidgets => 'Startskärmswidgetar';
   @override
   String get featuresDescription =>
-      'Vad det här biblioteket använder. Avstängt döljs det överallt och dess '
-      'arbete i bakgrunden upphör; inget i dina filer ändras eller tas bort.';
+      'Vad det här biblioteket använder. Att stänga av något tar inte bort '
+      'något ur dina filer.';
   @override
   String get featuresPresetLabel => 'Förval';
   @override
@@ -5340,8 +5460,58 @@ final class SwedishStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Kräver $feature';
   @override
-  String get featureOffSearch =>
-      'Av: ingen sökvy eller sökkommandon; indexet förs fortfarande';
+  String get featureAboutSearch => 'Hittar ord i alla dina anteckningar';
+  @override
+  String get featureAboutQuickNote =>
+      'En anteckning som alltid är nära till hands';
+  @override
+  String get featureAboutTemplates =>
+      'Nya anteckningar som är ifyllda från början';
+  @override
+  String get featureAboutCapture =>
+      'Sparar webbsidor och citat som anteckningar';
+  @override
+  String get featureAboutTodo => 'Saker att göra i todo.txt, med påminnelser';
+  @override
+  String get featureAboutJournal => 'En anteckning om dagen';
+  @override
+  String get featureAboutCalendar =>
+      'Händelser i calendar.txt, med påminnelser';
+  @override
+  String get featureAboutLists => 'Anteckningar med punkter att bocka av';
+  @override
+  String get featureAboutShopping => 'Vad du ska köpa, och hur mycket';
+  @override
+  String get featureAboutAudio => 'Röstinspelningar i en anteckning';
+  @override
+  String get featureAboutTranscription => 'Gör om röstinspelningar till text';
+  @override
+  String get featureAboutSlides => 'Anteckningar som visas som en presentation';
+  @override
+  String get featureAboutFlashcards =>
+      'Kort med fråga och svar, för att lära sig utantill';
+  @override
+  String get featureAboutKanban =>
+      'Kort som flyttas från kolumn till kolumn allteftersom arbetet går '
+      'framåt';
+  @override
+  String get featureAboutReaders =>
+      'Öppnar PDF-filer, böcker och serier i Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Markeringar och kommentarer till det du läser';
+  @override
+  String get featureAboutCatalogs =>
+      'Hittar och laddar ned böcker från kataloger på nätet';
+  @override
+  String get featureAboutOcr => 'Läser texten i bilder och skanningar';
+  @override
+  String get featureAboutHome => 'En startsida med de rutor du väljer';
+  @override
+  String get featureAboutWidgets =>
+      'Dina uppgifter och anteckningar på telefonens startskärm';
+  @override
+  String get featureOffSearch => 'Av: ingen sökvy eller sökkommandon';
   @override
   String get featureOffQuickNote =>
       'Av: delad text går till Importera i stället';
@@ -5360,8 +5530,7 @@ final class SwedishStrings extends Strings {
   String get featureOffCalendar =>
       'Av: calendar.txt förblir en vanlig fil; inga påminnelser om händelser';
   @override
-  String get featureOffKind =>
-      'Av: de här anteckningarna öppnas som vanlig Markdown; type: behålls';
+  String get featureOffKind => 'Av: de öppnas som vanliga anteckningar';
   @override
   String get featureOffTranscription =>
       'Av: ingen transkriberingsåtgärd; ljudanteckningar kan fortfarande '
@@ -5795,7 +5964,7 @@ final class SwedishStrings extends Strings {
   @override
   String get flashcardsBuried => 'Uppskjutet';
   @override
-  String get flashcardsLeech => 'Igel';
+  String get flashcardsLeech => 'Svårt';
   @override
   String get flashcardsSentence => 'Mening';
   @override
@@ -5897,11 +6066,12 @@ final class SwedishStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Per kortlek. 0 visar inga nya kort.';
   @override
-  String get settingsSuspendLeeches => 'Pausa iglar';
+  String get settingsSuspendLeeches => 'Pausa svåra kort';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Ett kort som glömts $lapses gånger markeras som igel; det här '
-      'alternativet pausar det också.';
+      'Ett kort som du har glömt $lapses gånger dyker inte upp längre.';
+  @override
+  String get settingsStudyStartOver => 'Börja om';
   @override
   String get settingsResetAllReviews => 'Nollställ all repetition';
   @override
@@ -6789,8 +6959,7 @@ final class SwedishStrings extends Strings {
   @override
   String get shelfYourLibrary => 'ditt bibliotek';
   @override
-  String get featureOffCatalogs =>
-      'Inga kataloger: bara bibliotekets egna böcker.';
+  String get featureOffCatalogs => 'Av: bara bibliotekets egna böcker';
   @override
   String get shelfAddCatalog => 'Lägg till katalog';
   @override

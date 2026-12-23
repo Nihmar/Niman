@@ -196,7 +196,7 @@ for the keyboard.
   Niman* at the top, the quick actions (today's journal entry among
   them), and *Quit*. By default the
   window's × **hides Niman to the tray** and leaves it running, so
-  desktop reminders keep firing; Settings → Appearance → *Close to the
+  desktop reminders keep firing; Settings → General → *Close to the
   tray* turns that off, and then the × quits as it used to. *Quit* asks
   about unsaved notes exactly as the × does.
   On Linux the click on the icon **is** the menu — a StatusNotifier item
@@ -231,7 +231,7 @@ for the keyboard.
   `./niman-<version>-linux-x64.AppImage note.md` — or symlink the AppImage
   itself as `niman`. The flags are under
   [shortcuts](shortcuts.md#cli-launch-flags-desktop).
-- **Updates** are not looked for: Settings → Updates → **Release page**
+- **Updates** are not looked for: Settings → General → **Release page**
   opens the latest release. Download the AppImage, the `.tar.gz` or the
   Arch package again, the one you run now, and replace it (#1270): an
   AppImage left in Downloads beside the old one is not what the launcher
@@ -333,7 +333,7 @@ for the keyboard.
   installer puts nothing on `PATH`, so call it by path or add that folder
   yourself; the flags are under
   [shortcuts](shortcuts.md#cli-launch-flags-desktop).
-- **Updates** are not looked for: Settings → Updates → **Release page**
+- **Updates** are not looked for: Settings → General → **Release page**
   opens the latest release, whose setup installs over this one (#1270).
 - **Dropping files and folders on the window** goes through an OLE drop
   target the window registers (#224, #531), and the drop opens or imports
@@ -377,7 +377,7 @@ says what else it lacks.
   macOS refuses it: open System Settings → Privacy & Security and choose
   **Open Anyway** (a right click → Open no longer gets past it since
   macOS 15).
-- **Updates** are not looked for: Settings → Updates → **Release page**
+- **Updates** are not looked for: Settings → General → **Release page**
   opens the latest release, whose disk image you drag onto Applications
   again to replace Niman (#1270).
 - **A library is any folder**: the app is not sandboxed, so it reads and
@@ -738,7 +738,7 @@ desktop uses the same entry.
 - **iOS:** there is no system Back button; the close button in the header
   leaves the selection.
 - **Linux, Windows, macOS:** `Esc` lets the marks go, as it does for the
-  desktop's own marks. **Settings → Appearance → Checkboxes always visible**
+  desktop's own marks. **Settings → Look and reading → Checkboxes always visible**
   is theirs only (see [organization](organization.md#the-tree)): a phone and a
   tablet do not offer it, they have the selection, and its boxes come when it
   starts.
@@ -938,7 +938,7 @@ by typing `[[` and picking from the panel. A decision, not an omission.
 
 ## Searching PDFs and books
 
-**Settings → Search → Search inside PDFs and books** ([search](search.md#pdfs-and-books),
+**Settings → Index and search → Search inside PDFs and books** ([search](search.md#pdfs-and-books),
 #1510) is one feature on all five platforms, the same code and the same file
 format: a PDF is read page by page through the PDF engine the reader uses
 (pdfium), an EPUB by the book reader's own conversion, and the words are kept in
@@ -1093,20 +1093,22 @@ its own thing,
 apart from the library's search page: **two
 fingers dragged down** anywhere open it, and so does *Command palette* in
 an open note's ⋮ menu, and on a phone the ⚡ on the Search page's bar. Either
-way the palette offers only the commands that can run where you are; Settings
-→ **Commands** lists them all, with their keys and what each one needs to show
+way the palette offers only the commands that can run where you are;
+**Commands**, in Settings → Help and info, lists them all, with their keys and
+what each one needs to show
 (an open note, a wide window, the desktop, and so on).
 
 On a device that has never had a hardware keyboard, nothing mentions
-keys you cannot press: the palette's rows and Settings → Commands drop
+keys you cannot press: the palette's rows and the Commands page drop
 the key column (what a command needs is still there), and the palette's
 footer says the pin is a tap. Plug a keyboard in and they come back.
 
 Typing in the palette also finds **settings**, listed last: pick one and the
-settings open on that row; they are read once, the first time something is
-typed. The rows of
-the keyboard and Commands pages are left out, since the palette already
-lists those commands itself.
+settings open on that row, the areas themselves and the actions on their
+pages included, found as the [search in Settings](settings.md) finds
+them; they are read once, the first time something is typed. The rows of
+the commands and of their keys are left out, and so are the actions
+that are commands, since the palette already lists those commands itself.
 
 **Pinned commands** head the commands before anything is typed, above the
 ones used lately. The pin on a command's row pins and unpins it, and
@@ -1178,7 +1180,7 @@ browser's Share does it.
 
 **Importing a folder** (see
 [organization](organization.md#importing-a-folder)) is *Settings →
-Maintenance → Import a folder* on every platform, and a drop on the
+Import, convert, export → Import a folder* on every platform, and a drop on the
 window on Linux, Windows and macOS. What the picker gives depends on the
 platform:
 

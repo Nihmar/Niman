@@ -11,7 +11,7 @@
 ///
 /// This screen is that device's microphone: it owns a bare
 /// [TextInputConnection] and writes down every event it is handed, on screen
-/// and in the app log (logger `input`, exported from Settings → Diagnostics).
+/// and in the app log (logger `input`, exported from Settings → Help and info).
 /// The instructions are on the screen itself, in English: it is a maintainer's
 /// tool, not a surface a user meets, and `AppStrings` would need 38
 /// translations for a screen that exists for one afternoon.
@@ -199,7 +199,7 @@ final class _TextInputProbeScreenState extends State<TextInputProbeScreen>
           const SizedBox(height: 24),
           Text(
             'The same lines are in the app log under [input]: share it from '
-            'Settings → Diagnostics.',
+            'Settings → Help and info.',
             style: theme.textTheme.bodySmall,
           ),
         ],

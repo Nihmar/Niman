@@ -1,7 +1,7 @@
 // Importing a folder from outside the library (#75, #1295), in the app: the
 // offer says what it will make — the Markdown copied, the pages converted —
 // a folder past the limits is refused before anything is offered, an import
-// ends by showing the folder it made, and Settings → Maintenance has a row
+// ends by showing the folder it made, and the settings have a row
 // that picks one.
 import 'dart:async';
 import 'dart:io';
@@ -9,9 +9,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/import/folder/folder_import.dart';
+import 'package:niman/src/ui/convert/convert_ui.dart';
 import 'package:niman/src/ui/folder_import_flow.dart';
 import 'package:niman/src/ui/settings_keys.dart';
-import 'package:niman/src/ui/settings_maintenance.dart';
+import 'package:niman/src/ui/settings_transfer.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -103,7 +104,7 @@ void main() {
       final flow = await pumpFlow(tester);
       final done = Completer<FolderImported?>();
       final settling = flow.settle(
-        context,
+        ConvertUi(context),
         done: flow.indexed(
           done.future,
           root: root ?? library,
@@ -111,7 +112,6 @@ void main() {
         ),
         name: 'Site',
         root: root ?? library,
-        messenger: ScaffoldMessenger.of(context),
       );
       if (error != null) {
         done.completeError(error);
@@ -202,6 +202,34 @@ void main() {
       await tester.pumpAndSettle();
       expect(Directory(p.join(library, 'Site')).existsSync(), isFalse);
       expect(revealed, isEmpty);
+    });
+
+    testWidgets('is made though the page it was asked on has been left', (
+      tester,
+    ) async {
+      put('a.md', '# A');
+      final flow = await pumpFlow(tester);
+      final navigator = Navigator.of(context);
+      late BuildContext page;
+
+      navigator.push(
+        MaterialPageRoute<void>(
+          builder: (c) {
+            page = c;
+            return const Scaffold();
+          },
+        ),
+      );
+      await tester.pumpAndSettle();
+      unawaited(flow.run(page, site));
+      navigator.pop();
+      await tester.pumpAndSettle();
+      expect(page.mounted, isFalse);
+      await letRun(
+        tester,
+        () => find.byKey(const Key('import-folder')).evaluate().isNotEmpty,
+      );
+      expect(find.byKey(const Key('import-folder')), findsOne);
     });
 
     testWidgets('says only the Markdown copied for a folder without pages', (
@@ -349,22 +377,16 @@ void main() {
     });
   });
 
-  group('Settings → Maintenance', () {
+  group('Settings → Import, convert, export', () {
     late FakeFilePicker picker;
 
     setUp(() => picker = useFakeFilePicker());
 
-    Future<void> pumpGroup(WidgetTester tester) async {
+    Future<void> pumpPage(WidgetTester tester) async {
       session = FakeLibrarySession();
       await session.open(library, create: false);
       await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: SingleChildScrollView(
-              child: SettingsMaintenanceGroup(controller: session),
-            ),
-          ),
-        ),
+        MaterialApp(home: SettingsTransferScreen(controller: session)),
       );
       await tester.pumpAndSettle();
     }
@@ -373,7 +395,7 @@ void main() {
       put('a.md', '# A');
       put('b.html', '<title>B</title><p>b</p>');
       picker.directory = site;
-      await pumpGroup(tester);
+      await pumpPage(tester);
       final row = find.byKey(SettingsKeys.importFolder);
       expect(row, findsOne);
       expect(
@@ -384,9 +406,7 @@ void main() {
         findsOne,
       );
       await tester.ensureVisible(row);
-      await tester.tap(
-        find.descendant(of: row, matching: find.byType(ListTile)),
-      );
+      await tester.tap(row);
       await letRun(
         tester,
         () => find.byKey(const Key('import-folder')).evaluate().isNotEmpty,
@@ -397,12 +417,10 @@ void main() {
 
     testWidgets('a cancelled pick does nothing', (tester) async {
       picker.directory = null;
-      await pumpGroup(tester);
+      await pumpPage(tester);
       final row = find.byKey(SettingsKeys.importFolder);
       await tester.ensureVisible(row);
-      await tester.tap(
-        find.descendant(of: row, matching: find.byType(ListTile)),
-      );
+      await tester.tap(row);
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('import-folder')), findsNothing);
       expect(find.byType(SnackBar), findsNothing);

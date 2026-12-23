@@ -9,10 +9,11 @@ import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// One switch of Settings → Features (#1109): its outline icon, its name,
-/// what *off* means, and the switch.
+/// what it does, and the switch — with what *off* means under that only
+/// while it is off.
 ///
-/// A child whose parent is off is greyed and cannot be flipped: its line
-/// reads *Needs …* and its switch keeps the value it had, so
+/// A child whose parent is off is greyed and cannot be flipped: its second
+/// line reads *Needs …* and its switch keeps the value it had, so
 /// turning the parent back on brings it back as it was. A child sits
 /// indented under its parent.
 final class FeatureRow extends StatelessWidget {
@@ -41,8 +42,13 @@ final class FeatureRow extends StatelessWidget {
     final needsParent = parent != null && !features.isOn(parent);
     final own = features.own(feature);
     final dim = theme.colorScheme.onSurface.withValues(alpha: 0.38);
-    final line = needsParent
+    final about = theme.textTheme.bodySmall?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    final note = needsParent
         ? AppStrings.featureNeeds(featureName(parent))
+        : own
+        ? null
         : featureOffLine(feature);
     return HighlightRow(
       key: SettingsKeys.featureRow(feature),
@@ -84,13 +90,13 @@ final class FeatureRow extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        line,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: needsParent
-                              ? dim
-                              : theme.colorScheme.onSurfaceVariant,
-                        ),
+                        featureAbout(feature),
+                        style: needsParent
+                            ? about?.copyWith(color: dim)
+                            : about,
                       ),
+                      // Not greyed with the row: it says why it is.
+                      if (note != null) Text(note, style: about),
                     ],
                   ),
                 ),

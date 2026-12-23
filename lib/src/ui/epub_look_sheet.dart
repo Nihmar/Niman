@@ -1,5 +1,5 @@
 /// How the books look (#280): the sheet the book's Aa button opens and
-/// Settings → Appearance opens too, on the same values.
+/// Settings → Look and reading opens too, on the same values.
 library;
 
 import 'dart:async';

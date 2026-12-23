@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/flashcards/review_state.dart';
 import 'package:niman/src/flashcards/review_store.dart';
+import 'package:niman/src/ui/settings_keys.dart';
+import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/study/settings_study.dart';
 
 import '../fakes/fake_library_session.dart';
@@ -46,14 +48,42 @@ void main() {
     expect(find.text('5'), findsOne);
   });
 
-  testWidgets('Suspend leeches is off, then on when switched (#1484)', (
+  testWidgets('Suspend difficult cards is off, then on when switched (#1484)', (
     tester,
   ) async {
     await pump(tester);
     expect(await session.suspendLeeches, isFalse);
-    await tester.tap(find.text('Suspend leeches'));
+    await tester.tap(find.text('Suspend difficult cards'));
     await tester.pumpAndSettle();
     expect(await session.suspendLeeches, isTrue);
+  });
+
+  testWidgets('Reset all reviews is an action set apart, not a page', (
+    tester,
+  ) async {
+    await pump(tester);
+    final row = find.byKey(SettingsKeys.resetAllReviews);
+    final title = tester.widget<Text>(find.text('Reset all reviews…'));
+    final scheme = Theme.of(tester.element(row)).colorScheme;
+    expect(title.style?.color, scheme.error);
+    expect(
+      find.descendant(of: row, matching: find.byIcon(Icons.chevron_right)),
+      findsNothing,
+    );
+    // Says what it does before it is tapped, under a heading of its own.
+    expect(
+      find.descendant(
+        of: row,
+        matching: find.text(AppStrings.resetAllReviewsBody),
+      ),
+      findsOne,
+    );
+    expect(
+      tester.getTopLeft(find.text(AppStrings.settingsStudyStartOver)).dy,
+      greaterThan(
+        tester.getBottomLeft(find.byKey(SettingsKeys.suspendLeeches)).dy,
+      ),
+    );
   });
 
   testWidgets('Reset all reviews asks, then empties review.json', (
@@ -75,7 +105,7 @@ void main() {
       ),
     );
     await pump(tester);
-    await tester.tap(find.text('Reset all reviews'));
+    await tester.tap(find.text('Reset all reviews…'));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('reset-all-reviews-confirm')));
     // The file is written on an isolate, on a real clock.

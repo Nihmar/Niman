@@ -148,8 +148,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text(AppStrings.settingsAreaDiagnostics), findsOne);
-    await tester.tap(find.byKey(const Key('settings-area-diagnostics')));
+    expect(find.text(AppStrings.settingsAreaHelp), findsOne);
+    await tester.tap(find.byKey(const Key('settings-area-help')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('changelog-setting')));
     await tester.pumpAndSettle();

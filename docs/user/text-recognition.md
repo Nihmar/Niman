@@ -22,7 +22,7 @@ Never automatic: you ask for it, on a PDF or a picture —
 
 It asks:
 
-- **Default language** and **Also** — the language the page is read in
+- **Default language** and **Second language** — the language the page is read in
   (the one set in Settings to start with) and a second one for pages that
   mix two.
 - **Pages**, for a PDF of more than one — all of them, the page on
@@ -209,7 +209,7 @@ The same page on the desktop and on the phone:
   ones of the other.
 - **Default language** — the language a page is read in; until you pick
   one it follows the app's language.
-- **Also** — a second language read with it, for pages that mix two
+- **Second language** — a second language read with it, for pages that mix two
   (`Italiano` and `English`, say).
 - **On this device** — the languages downloaded for the current quality,
   with the space they take; a download in progress shows its bytes and can
@@ -228,7 +228,7 @@ In the app's own folder, under `ocr/`, never in the library:
 |---|---|
 | Engine | `ocr/engine/<release>/niman-ocr-<platform>.so` (`.dll` on Windows) |
 | Languages | `ocr/fast/<code>.traineddata`, `ocr/best/<code>.traineddata` |
-| Settings | `ocr/ocr.json` (quality, default language, "Also") |
+| Settings | `ocr/ocr.json` (quality, default language, second language) |
 
 The app folder is `~/.local/share/dev.niman.niman` on Linux,
 `%APPDATA%\dev.niman\niman` on Windows, `~/Library/Application

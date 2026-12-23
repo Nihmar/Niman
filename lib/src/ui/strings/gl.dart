@@ -65,8 +65,11 @@ final class GalicianStrings extends Strings {
   @override
   String get trashTitle => 'Paperilleiro';
   @override
-  String get trashSubtitle =>
-      'Os borrados móvense a .trash/ (desactivado = borrado permanente)';
+  String get trashOpenTitle => 'Abrir o paperilleiro';
+  @override
+  String get trashUseTitle => 'Usar o paperilleiro';
+  @override
+  String get trashSubtitle => 'Se está desactivado, borrar é definitivo';
   @override
   String get trashAutoEmptyTitle => 'Baleirado automático do paperilleiro';
   @override
@@ -103,29 +106,97 @@ final class GalicianStrings extends Strings {
   String get keyboardOnOpenTitle => 'Teclado ao abrir';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Mostra o teclado ao abrirse unha nota (desactivado = co primeiro '
-      'toque)';
+      'Mostra o teclado en canto se abre unha nota. Se está desactivado, co '
+      'primeiro toque.';
   @override
   String get editorKindSource => 'Fonte Markdown';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
   String get editorKindSourceSubtitle =>
-      'Fonte Markdown, tal como está escrita';
+      'O texto cos seus símbolos, como # e **';
   @override
   String get editorKindWysiwygSubtitle =>
       'Texto con formato, editado directamente';
   @override
+  String get editorKindLastOn => 'Polo menos un editor ten que quedar activado';
+  @override
   String get settingsFolderToCreate => 'por crear';
+  @override
+  String get settingsFolderOnUse =>
+      'Un cartafol que falta créase a primeira vez que se precisa.';
+  @override
+  String get settingsFolderIsFile => 'Hai un ficheiro con este nome';
+  @override
+  String get settingsFolderUnreadable => 'Non se pode ler';
   @override
   String get settingsSearchHint => 'Buscar nos axustes';
   @override
   String settingsSearchResults(int count) =>
       count == 1 ? '1 axuste atopado' : '$count axustes atopados';
   @override
+  String get settingsSearchNothing =>
+      'Ningún axuste se chama así. Proba cunha palabra máis curta ou abre:';
+  @override
+  String get settingsSearchFeaturesHint => 'Todo o que podes activar';
+  @override
+  String get settingsWordsThemes =>
+      'escuro, claro, tema escuro, modo nocturno, noite, cores';
+  @override
+  String get settingsWordsTextSize =>
+      'texto grande, texto pequeno, zoom, ampliar, letra grande';
+  @override
+  String get settingsWordsSpelling =>
+      'ortografía, corrector, erros, faltas, subliñado vermello';
+  @override
+  String get settingsWordsSync =>
+      'copia de seguranza, nube, contrasinal, conta, outros dispositivos';
+  @override
+  String get settingsWordsShortcuts => 'teclas, combinacións de teclas';
+  @override
+  String get settingsWordsFolders =>
+      'ruta, camiño, localización, onde se gardan os ficheiros';
+  @override
+  String get settingsWordsClock => 'reloxo, horario';
+  @override
+  String get settingsWordsTray =>
+      'minimizar, segundo plano, icona, botón de pechar';
+  @override
+  String get settingsWordsFeatures =>
+      'axuste predefinido, activar, desactivar, agochar, simplificar';
+  @override
+  String get settingsWordsAbout =>
+      'acerca de, versión, información, axuda, informar dun problema';
+  @override
+  String get settingsWordsProperties => 'metadatos, cabeceira, campos';
+  @override
+  String get settingsWordsOcr => 'escanear, foto, texto das imaxes';
+  @override
+  String get settingsWordsTranscription =>
+      'voz, ditado, voz a texto, gravación';
+  @override
+  String get settingsWordsTrash =>
+      'recuperar, restaurar, notas eliminadas, versións anteriores';
+  @override
+  String get settingsWordsReminders => 'notificacións, avisos, alarma';
+  @override
+  String get settingsWordsNavigation =>
+      'barra inferior, lapelas, menú, páxina de inicio';
+  @override
+  String get settingsWordsStudy =>
+      'tarxetas, repetición espazada, barallas, repaso';
+  @override
+  String get settingsWordsIndex =>
+      'reparar, notas que faltan, a busca non atopa';
+  @override
+  String get settingsWordsDictionaries =>
+      'significado, definición, vocabulario, buscar unha palabra';
+  @override
   String get settingsToggleOn => 'Activado';
   @override
   String get settingsToggleOff => 'Desactivado';
+  @override
+  String settingTurnOnFirst(String setting) => 'Activa antes “$setting”';
   @override
   String get switchToWysiwygTooltip => 'Cambiar ao editor WYSIWYG';
   @override
@@ -137,9 +208,13 @@ final class GalicianStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Aparencia';
+  String get settingsSectionAppearance => 'Aparencia e lectura';
   @override
   String get settingsSectionEditor => 'Editor';
+  @override
+  String get settingsEditorLook => 'Aspecto do editor';
+  @override
+  String get settingsEditorTidy => 'Arranxo do Markdown';
   @override
   String get settingsSectionReminders => 'Lembranzas';
   @override
@@ -153,15 +228,56 @@ final class GalicianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'aplícase só a esta biblioteca';
   @override
-  String get settingsGroupMaintenance => 'Mantemento';
+  String get settingsGroupAppHint => 'aplícase a todas as bibliotecas';
+  @override
+  String get settingsAreaGeneral => 'Xeral';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Lingua, área de notificación, actualizacións'
+      : 'Lingua, actualizacións';
+  @override
+  String get settingsAreaHelp => 'Axuda e información';
+  @override
+  String get settingsHelpHint =>
+      'Ordes, guía de Markdown, rexistro de cambios, diagnóstico';
+  @override
+  String get settingsAppearanceHint => 'Texto, libros, cómics';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnóstico';
+  @override
+  String get settingsAreaJournal => 'Diario e calendario';
+  @override
+  String get settingsJournalHint => 'Entradas, eventos, lembranzas';
+  @override
+  String get settingsAreaIndex => 'Índice e busca';
+  @override
+  String get settingsIndexHint => 'PDF e libros, reparación do índice';
+  @override
+  String get settingsSectionSearchMisses => 'Se a busca non atopa unha nota';
+  @override
+  String get reindexSubtitle =>
+      'Volve ler as notas do disco. Proba primeiro isto.';
+  @override
+  String get rebuildIndexSubtitle => 'Empeza de cero. As notas non se tocan.';
+  @override
+  String get settingsAreaTransfer => 'Importar, converter, exportar';
+  @override
+  String get settingsSectionImport => 'Importar';
+  @override
+  String get settingsSectionConvert => 'Converter';
+  @override
+  String get settingsSectionCalendars => 'Calendarios';
+  @override
+  String get settingsScopeDevice => 'só neste dispositivo';
+  @override
+  String get settingsScopeLibrary =>
+      'para esta biblioteca, en todos os dispositivos';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Cartafols e camiños';
   @override
   String get settingsAreaTrashHistory => 'Paperilleiro e cronoloxía';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnóstico e información';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Necesita un teclado físico conectado';
@@ -179,6 +295,8 @@ final class GalicianStrings extends Strings {
       'Niman $version está dispoñible';
   @override
   String get updateUpToDate => 'Niman está actualizado';
+  @override
+  String get updateNoneFound => 'Aínda non se atopou ningunha versión nova';
   @override
   String get updateCheckFailed => 'Non se puideron comprobar as actualizacións';
   @override
@@ -1025,6 +1143,8 @@ final class GalicianStrings extends Strings {
   String get epubStatusClockTitle => 'Hora a pantalla completa';
   @override
   String get epubStatusBatteryTitle => 'Batería a pantalla completa';
+  @override
+  String get epubStatusSubtitle => 'Mentres les un libro a pantalla completa';
 
   // Books: read aloud (#1276).
   @override
@@ -2150,8 +2270,8 @@ final class GalicianStrings extends Strings {
       'Etiquetas nas notificacións de lembranza';
   @override
   String get reminderShowTokensSubtitle =>
-      'Mantén +proxecto, @contexto e #etiqueta no texto da '
-      'notificación. Desactivado só mostra a tarefa que escribiches.';
+      'Mantén +proxecto, @contexto e #etiqueta na notificación. Se está '
+      'desactivado, só o texto da tarefa.';
   @override
   String get todoReminderFixAction => 'Abrir a configuración';
   @override
@@ -3021,11 +3141,12 @@ final class GalicianStrings extends Strings {
 
   // Settings: export (#1285).
   @override
-  String get settingsSectionExport => 'Exportación';
+  String get settingsSectionExport => 'Exportar';
   @override
   String get pdfPaperTitle => 'Papel do PDF';
   @override
-  String get pdfPaperSubtitle => 'A folla na que se imprime un PDF exportado';
+  String get pdfPaperSubtitle =>
+      'A folla na que se imprime un PDF exportado, para todas as bibliotecas';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override
@@ -3619,7 +3740,7 @@ final class GalicianStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Versións que conservar';
   @override
-  String get historyVersionsSubtitle => 'Por nota, en .history/';
+  String get historyVersionsSubtitle => 'Para cada nota';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Ningunha' : '$count';
   @override
@@ -3627,6 +3748,8 @@ final class GalicianStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Mentres escribes; comezar a editar unha nota sempre garda unha';
+  @override
+  String get historyIntervalOff => 'Non se conserva ningunha versión';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override
@@ -3751,8 +3874,6 @@ final class GalicianStrings extends Strings {
   String get transcriptionReplace => 'Substituír';
   @override
   String get settingsSectionSync => 'Sincronización';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Non configurada para esta biblioteca';
   @override
@@ -4822,7 +4943,7 @@ final class GalicianStrings extends Strings {
   String get ocrLanguageTitle => 'Idioma predeterminado';
 
   @override
-  String get ocrAlsoTitle => 'Tamén';
+  String get ocrAlsoTitle => 'Segundo idioma';
 
   @override
   String get ocrAlsoSubtitle => 'Para páxinas que mesturan dous idiomas';
@@ -5314,9 +5435,8 @@ final class GalicianStrings extends Strings {
   String get featureNameWidgets => 'Widgets da pantalla de inicio';
   @override
   String get featuresDescription =>
-      'Que usa esta biblioteca. Desactivado, desaparece en todas partes e o '
-      'seu traballo en segundo plano detense; nos teus ficheiros non se '
-      'cambia nin se borra nada.';
+      'Que usa esta biblioteca. Desactivar algo non borra nada dos teus '
+      'ficheiros.';
   @override
   String get featuresPresetLabel => 'Predefinición';
   @override
@@ -5350,9 +5470,54 @@ final class GalicianStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Precisa de $feature';
   @override
+  String get featureAboutSearch => 'Atopa palabras en todas as notas';
+  @override
+  String get featureAboutQuickNote => 'Unha nota sempre á man';
+  @override
+  String get featureAboutTemplates => 'Notas novas que xa comezan cubertas';
+  @override
+  String get featureAboutCapture => 'Garda páxinas web e citas como notas';
+  @override
+  String get featureAboutTodo => 'Cousas por facer en todo.txt, con lembranzas';
+  @override
+  String get featureAboutJournal => 'Unha nota ao día';
+  @override
+  String get featureAboutCalendar => 'Eventos en calendar.txt, con lembranzas';
+  @override
+  String get featureAboutLists => 'Notas con elementos para marcar';
+  @override
+  String get featureAboutShopping => 'Que mercar, e canto';
+  @override
+  String get featureAboutAudio => 'Gravacións de voz dentro dunha nota';
+  @override
+  String get featureAboutTranscription =>
+      'Converte as gravacións de voz en texto';
+  @override
+  String get featureAboutSlides => 'Notas amosadas como presentación';
+  @override
+  String get featureAboutFlashcards =>
+      'Tarxetas con pregunta e resposta, para aprender de memoria';
+  @override
+  String get featureAboutKanban =>
+      'Tarxetas que pasan dunha columna a outra segundo avanza o traballo';
+  @override
+  String get featureAboutReaders => 'Abre PDF, libros e cómics dentro de Niman';
+  @override
+  String get featureAboutAnnotations => 'Realces e comentarios sobre o que les';
+  @override
+  String get featureAboutCatalogs =>
+      'Atopa e descarga libros de catálogos en liña';
+  @override
+  String get featureAboutOcr => 'Le o texto das imaxes e dos escaneos';
+  @override
+  String get featureAboutHome =>
+      'Unha páxina inicial cos mosaicos que escollas';
+  @override
+  String get featureAboutWidgets =>
+      'As túas tarefas e notas na pantalla de inicio do teléfono';
+  @override
   String get featureOffSearch =>
-      'Desactivado: sen pantalla nin comandos de busca; o índice segue '
-      'mantendo';
+      'Desactivado: sen pantalla nin comandos de busca';
   @override
   String get featureOffQuickNote =>
       'Desactivado: o texto compartido vai a Importar';
@@ -5375,8 +5540,7 @@ final class GalicianStrings extends Strings {
       'Desactivado: calendar.txt segue sendo un ficheiro normal; sen '
       'lembranzas de eventos';
   @override
-  String get featureOffKind =>
-      'Desactivado: estas notas ábrense como Markdown simple; type: consérvase';
+  String get featureOffKind => 'Desactivado: ábrense como notas normais';
   @override
   String get featureOffTranscription =>
       'Desactivado: sen acción de transcribir; as notas de voz seguen '
@@ -5814,7 +5978,7 @@ final class GalicianStrings extends Strings {
   @override
   String get flashcardsBuried => 'Aprazada';
   @override
-  String get flashcardsLeech => 'Sanguixuga';
+  String get flashcardsLeech => 'Difícil';
   @override
   String get flashcardsSentence => 'Frase';
   @override
@@ -5915,11 +6079,12 @@ final class GalicianStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Por mazo. 0 non amosa tarxetas novas.';
   @override
-  String get settingsSuspendLeeches => 'Suspender as sanguixugas';
+  String get settingsSuspendLeeches => 'Suspender as tarxetas difíciles';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Unha tarxeta esquecida $lapses veces márcase como sanguixuga; esta '
-      'opción tamén a suspende.';
+      'Unha tarxeta que esqueciches $lapses veces deixa de aparecer.';
+  @override
+  String get settingsStudyStartOver => 'Comezar de novo';
   @override
   String get settingsResetAllReviews => 'Reiniciar todos os repasos';
   @override
@@ -6797,7 +6962,7 @@ final class GalicianStrings extends Strings {
   String get shelfYourLibrary => 'a túa biblioteca';
   @override
   String get featureOffCatalogs =>
-      'Sen catálogos: só os libros da propia biblioteca.';
+      'Desactivado: só os libros da propia biblioteca';
   @override
   String get shelfAddCatalog => 'Engadir catálogo';
   @override

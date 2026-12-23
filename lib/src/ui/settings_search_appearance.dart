@@ -1,48 +1,34 @@
-import 'dart:io';
-
-import 'package:flutter/widgets.dart';
 import 'package:niman/src/core/theme.dart';
+import 'package:niman/src/core/week_start.dart';
 import 'package:niman/src/ui/comic_labels.dart';
 import 'package:niman/src/ui/epub_look_sheet.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/settings_keys.dart';
-import 'package:niman/src/ui/settings_search_entry.dart';
+import 'package:niman/src/ui/settings_search_row.dart';
 import 'package:niman/src/ui/settings_search_scope.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/theme/theme_row.dart';
 import 'package:niman/src/ui/tree_boxes.dart';
 
-/// The settings search's rows of Appearance and Themes (#104), in the
-/// order the search lists them.
-List<SettingsSearchEntry> appearanceSearchEntries(SettingsSearchScope scope) {
+/// The settings search's rows of Look and reading and Themes (#104), in
+/// the order the search lists them.
+List<SettingsSearchRow> appearanceSearchRows(SettingsSearchScope scope) {
   final controller = scope.controller;
-  void pushAppearance(Key row) =>
-      scope.openArea(SettingsAreaId.appearance, row);
-  void pushThemes(Key row) => scope.openArea(SettingsAreaId.themes, row);
-  final appearance = AppStrings.settingsSectionAppearance;
-  final themes = AppStrings.settingsSectionThemes;
   return [
-    SettingsSearchEntry(
-      title: AppStrings.languageTitle,
-      area: appearance,
-      rowKey: SettingsKeys.language,
-      value: () async =>
-          AppStrings.languageName(await controller.appSettings.language),
-      areaId: SettingsAreaId.appearance,
-      open: () => pushAppearance(SettingsKeys.language),
-    ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.weekStartTitle,
-      area: appearance,
+      keywords: WeekStart.values.map(AppStrings.weekStartName).join(', '),
       rowKey: SettingsKeys.weekStart,
       value: () async =>
           AppStrings.weekStartName(await controller.librarySettings.weekStart),
       areaId: SettingsAreaId.appearance,
-      open: () => pushAppearance(SettingsKeys.weekStart),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.themeBrightnessTitle,
-      area: themes,
+      keywords: [
+        AppStrings.themeBrightnessDay,
+        AppStrings.themeBrightnessNight,
+      ].join(', '),
       rowKey: SettingsKeys.brightness,
       value: () async => switch (await controller.appSettings.themeBrightness) {
         AppBrightness.system => AppStrings.themeBrightnessSystem,
@@ -50,85 +36,66 @@ List<SettingsSearchEntry> appearanceSearchEntries(SettingsSearchScope scope) {
         AppBrightness.night => AppStrings.themeBrightnessNight,
       },
       areaId: SettingsAreaId.themes,
-      open: () => pushThemes(SettingsKeys.brightness),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.themeTitle,
-      area: themes,
+      keywords: '${AppStrings.themeNewTitle}, ${AppStrings.themeImport}',
       rowKey: SettingsKeys.theme,
       value: () async => themeLabel(await controller.appSettings.theme),
       areaId: SettingsAreaId.themes,
-      open: () => pushThemes(SettingsKeys.theme),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.uiTextScaleTitle,
-      area: appearance,
+      keywords: AppStrings.settingsWordsTextSize,
       rowKey: SettingsKeys.uiTextScale,
       value: () async => AppStrings.textScaleValue(
         await controller.librarySettings.uiTextScale,
       ),
       areaId: SettingsAreaId.appearance,
-      open: () => pushAppearance(SettingsKeys.uiTextScale),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.epubLookTitle,
-      area: appearance,
+      keywords:
+          'font, ${AppStrings.settingsWordsThemes}, '
+          '${AppStrings.settingsWordsTextSize}',
       rowKey: SettingsKeys.epubLook,
       value: () async =>
           epubLookSummary(await controller.librarySettings.epubLook),
       areaId: SettingsAreaId.appearance,
-      open: () => pushAppearance(SettingsKeys.epubLook),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.epubStatusClockTitle,
-      area: appearance,
+      keywords: AppStrings.settingsWordsClock,
       rowKey: SettingsKeys.epubStatusClock,
       value: () async => scope.onOff(
         on: (await controller.librarySettings.epubLook).showClock,
       ),
       areaId: SettingsAreaId.appearance,
-      open: () => pushAppearance(SettingsKeys.epubStatusClock),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.epubStatusBatteryTitle,
-      area: appearance,
       rowKey: SettingsKeys.epubStatusBattery,
       value: () async => scope.onOff(
         on: (await controller.librarySettings.epubLook).showBattery,
       ),
       areaId: SettingsAreaId.appearance,
-      open: () => pushAppearance(SettingsKeys.epubStatusBattery),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.comicLookTitle,
-      area: appearance,
+      keywords: 'CBZ, CBR',
       rowKey: SettingsKeys.comicLook,
       value: () async =>
           comicLookSummary(await controller.librarySettings.comicLook),
       areaId: SettingsAreaId.appearance,
-      open: () => pushAppearance(SettingsKeys.comicLook),
     ),
     // The desktops only (#1549): elsewhere the selection brings its boxes.
     if (offersTreeBoxes)
-      SettingsSearchEntry(
+      SettingsSearchRow(
         title: AppStrings.treeBoxesTitle,
-        area: appearance,
         rowKey: SettingsKeys.treeBoxes,
         value: () async =>
             scope.onOff(on: await controller.librarySettings.treeBoxes),
         areaId: SettingsAreaId.appearance,
-        open: () => pushAppearance(SettingsKeys.treeBoxes),
-      ),
-    // The desktops only (#209): elsewhere there is no tray to close into.
-    if (Platform.isLinux || Platform.isWindows)
-      SettingsSearchEntry(
-        title: AppStrings.closeToTrayTitle,
-        area: appearance,
-        rowKey: SettingsKeys.closeToTray,
-        value: () async =>
-            scope.onOff(on: await controller.appSettings.closeToTray),
-        areaId: SettingsAreaId.appearance,
-        open: () => pushAppearance(SettingsKeys.closeToTray),
       ),
   ];
 }

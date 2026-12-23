@@ -2,27 +2,29 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
-import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/strings.dart';
 
-/// The Editor area's link rows: the format the link button inserts, what
-/// a rename or a move does to the links pointing at what moved (#848),
-/// and where new notes and folders go (#850).
+/// The Editor area's Links section: whether a link previews its note (#846),
+/// the format the link button inserts, and what a rename or a move does to
+/// the links pointing at what moved (#848).
 final class SettingsEditorLinks extends StatelessWidget {
-  /// Creates the rows for the current [linkType], [linkUpdate] and
-  /// [newItemLocation].
+  /// Creates the section for the current [linkPreview], [linkType] and
+  /// [linkUpdate].
   const new({
+    required this.linkPreview,
     required this.linkType,
     required this.linkUpdate,
-    required this.newItemLocation,
+    required this.onLinkPreview,
     required this.onLinkType,
     required this.onLinkUpdate,
-    required this.onNewItemLocation,
     super.key,
   });
+
+  /// Whether a link shows what it points at.
+  final bool linkPreview;
 
   /// The link format the editor's link button inserts.
   final LinkType linkType;
@@ -30,8 +32,8 @@ final class SettingsEditorLinks extends StatelessWidget {
   /// What a rename or a move does to the links pointing at what moved.
   final LinkUpdate linkUpdate;
 
-  /// Where new notes and folders go.
-  final NewItemLocation newItemLocation;
+  /// Persists link previews.
+  final ValueChanged<bool> onLinkPreview;
 
   /// Persists the link format chosen.
   final ValueChanged<LinkType> onLinkType;
@@ -39,15 +41,22 @@ final class SettingsEditorLinks extends StatelessWidget {
   /// Persists the link update chosen.
   final ValueChanged<LinkUpdate> onLinkUpdate;
 
-  /// Persists the new items' place chosen.
-  final ValueChanged<NewItemLocation> onNewItemLocation;
-
   @override
   Widget build(BuildContext context) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        SettingsSection(AppStrings.cheatLinks, scope: SettingsScope.library),
+        HighlightRow(
+          key: SettingsKeys.linkPreview,
+          child: SettingsSwitchRow(
+            title: AppStrings.linkPreviewTitle,
+            description: AppStrings.linkPreviewSubtitle,
+            value: linkPreview,
+            onChanged: onLinkPreview,
+          ),
+        ),
         HighlightRow(
           key: SettingsKeys.linkType,
           child: SettingsValueRow(
@@ -60,9 +69,6 @@ final class SettingsEditorLinks extends StatelessWidget {
             onTap: () => unawaited(_chooseLinkType(context)),
           ),
         ),
-        // Next to the link format: they decide what a link does — what
-        // it inserts, what happens to it when its target moves (#848),
-        // where a new note lands (#850).
         HighlightRow(
           key: SettingsKeys.linkUpdate,
           child: SettingsValueRow(
@@ -74,20 +80,6 @@ final class SettingsEditorLinks extends StatelessWidget {
               LinkUpdate.never => AppStrings.linkUpdateNever,
             },
             onTap: () => unawaited(_chooseLinkUpdate(context)),
-          ),
-        ),
-        // The one rule for where every new note and folder lands (#850),
-        // the note a dead link creates (issue #78) among them.
-        HighlightRow(
-          key: SettingsKeys.newItemLocation,
-          child: SettingsValueRow(
-            title: AppStrings.newItemLocationTitle,
-            value: switch (newItemLocation) {
-              NewItemLocation.libraryRoot => AppStrings.newItemLocationRoot,
-              NewItemLocation.openNoteFolder =>
-                AppStrings.newItemLocationOpenNote,
-            },
-            onTap: () => unawaited(_chooseNewItemLocation(context)),
           ),
         ),
       ],
@@ -126,26 +118,5 @@ final class SettingsEditorLinks extends StatelessWidget {
       ],
     );
     if (mode != null) onLinkUpdate(mode);
-  }
-
-  /// Asks where new notes and folders go (#850).
-  Future<void> _chooseNewItemLocation(BuildContext context) async {
-    final location = await showSettingsChoice<NewItemLocation>(
-      context,
-      dialogKey: const Key('new-item-location-dialog'),
-      title: AppStrings.newItemLocationTitle,
-      current: newItemLocation,
-      options: [
-        SettingsOption(
-          NewItemLocation.libraryRoot,
-          AppStrings.newItemLocationRoot,
-        ),
-        SettingsOption(
-          NewItemLocation.openNoteFolder,
-          AppStrings.newItemLocationOpenNote,
-        ),
-      ],
-    );
-    if (location != null) onNewItemLocation(location);
   }
 }

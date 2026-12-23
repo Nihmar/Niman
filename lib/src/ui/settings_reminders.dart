@@ -5,31 +5,29 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
+import 'package:niman/src/ui/settings_rows_section.dart';
 import 'package:niman/src/ui/strings.dart';
 
-/// The Reminders area of the settings home (issue #104): what a task's
-/// reminder notification carries.
+/// The Reminders section of Journal and calendar (issue #104): what a
+/// reminder's notification carries, a task's or an event's.
 ///
 /// Restored from the single-column settings (the split dropped the
 /// section with no UI at all): a library setting with no row is a
 /// setting that cannot be changed.
-final class SettingsRemindersScreen extends StatefulWidget {
-  /// Creates the screen for [controller]'s library session.
-  const new({required this.controller, this.highlight, super.key});
+final class SettingsRemindersSection extends StatefulWidget {
+  /// Creates the section for [controller]'s library session.
+  const new({required this.controller, super.key});
 
   /// The session holding the settings.
   final LibrarySession controller;
 
-  /// The row the settings search landed on, flashed once.
-  final Key? highlight;
-
   @override
-  State<SettingsRemindersScreen> createState() =>
-      _SettingsRemindersScreenState();
+  State<SettingsRemindersSection> createState() =>
+      _SettingsRemindersSectionState();
 }
 
-final class _SettingsRemindersScreenState
-    extends State<SettingsRemindersScreen> {
+final class _SettingsRemindersSectionState
+    extends State<SettingsRemindersSection> {
   bool? _showTokens;
 
   /// Session events: a library setting changed somewhere else.
@@ -71,25 +69,19 @@ final class _SettingsRemindersScreenState
 
   @override
   Widget build(BuildContext context) {
-    return SettingsAreaShell(
+    return SettingsRowsSection(
       title: AppStrings.settingsSectionReminders,
-      controller: widget.controller,
-      library: true,
-      highlight: widget.highlight,
-      body: ListView(
-        padding: const EdgeInsets.only(bottom: 16),
-        children: [
-          HighlightRow(
-            key: SettingsKeys.reminderShowTokens,
-            child: SettingsSwitchRow(
-              title: AppStrings.reminderShowTokensTitle,
-              description: AppStrings.reminderShowTokensSubtitle,
-              value: _showTokens ?? false,
-              onChanged: _toggleShowTokens,
-            ),
+      rows: [
+        HighlightRow(
+          key: SettingsKeys.reminderShowTokens,
+          child: SettingsSwitchRow(
+            title: AppStrings.reminderShowTokensTitle,
+            description: AppStrings.reminderShowTokensSubtitle,
+            value: _showTokens ?? false,
+            onChanged: _toggleShowTokens,
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

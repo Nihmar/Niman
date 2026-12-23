@@ -1,5 +1,7 @@
-// #7: Settings → Library → Journal — the folder, the entry name with
+// #7: Settings → Journal and calendar — the folder, the entry name with
 // today's entry shown as it is typed, the template, and the day's start.
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/journal/journal_settings.dart';
@@ -7,6 +9,7 @@ import 'package:niman/src/ui/journal/settings_journal.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_tab.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:path/path.dart' as p;
 
 import '../fakes/fake_library_session.dart';
 
@@ -44,6 +47,35 @@ void main() {
     expect(find.text("Today's entry: Journal/2026/09/2026-09-23.md"), findsOne);
     expect(find.text('None: a heading with the date'), findsOne);
     expect(find.text('00:00'), findsOne);
+  });
+
+  testWidgets('a folder still to create is a quiet word, a file in its place '
+      'a warning', (tester) async {
+    await pump(tester);
+    final toCreate = find.text(AppStrings.settingsFolderToCreate);
+    final icon = find.byIcon(Icons.warning_amber_outlined);
+    expect(toCreate, findsOne);
+    expect(icon, findsNothing);
+
+    final dir = (await tester.runAsync(
+      () => Directory.systemTemp.createTemp('niman_settings_journal_'),
+    ))!;
+    addTearDown(() => tester.runAsync(() => dir.delete(recursive: true)));
+    await tester.runAsync(
+      () => File(p.join(dir.path, defaultJournalFolder)).writeAsString(''),
+    );
+    await tester.pumpWidget(const SizedBox());
+    await session.close();
+    await session.open(dir.path, create: true);
+    await pump(tester);
+    // The disk is looked at off the main isolate, on a real clock.
+    final deadline = DateTime.now().add(const Duration(seconds: 20));
+    while (icon.evaluate().isEmpty) {
+      if (DateTime.now().isAfter(deadline)) fail('the warning never came');
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump();
+    }
+    expect(find.text(AppStrings.settingsFolderIsFile), findsOne);
   });
 
   testWidgets('an entry name that cannot be one is not saved', (tester) async {

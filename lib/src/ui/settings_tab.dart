@@ -5,6 +5,7 @@ import 'package:niman/src/ocr/ocr_installation.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/transcription/transcription_models.dart';
 import 'package:niman/src/ui/device_shape.dart';
+import 'package:niman/src/ui/keyboard_presence.dart';
 import 'package:niman/src/ui/settings.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/settings_host.dart';
@@ -37,7 +38,7 @@ final class SettingsTab extends StatefulWidget {
   final LibrarySession controller;
 
   /// The open notes, saved before the library leaves (#351): the switch
-  /// screen Maintenance opens saves them through it. Null where none is
+  /// screen the settings open saves them through it. Null where none is
   /// wired.
   final UnsavedTracker? unsaved;
 
@@ -116,13 +117,16 @@ final class _SettingsTabState extends State<SettingsTab> {
             Expanded(
               child: SettingsSectionPane(
                 navigation: _navigation,
-                refresh: widget.controller.librarySettings.features,
+                refresh: Listenable.merge([
+                  widget.controller.librarySettings.features,
+                  KeyboardPresence.shared,
+                ]),
                 areas: () => settingsAreas(
                   controller: widget.controller,
                   spellCheck: widget.spellCheck,
                   transcription: widget.transcription,
                   ocr: widget.ocr,
-                  keyboardAttached: true,
+                  keyboardAttached: KeyboardPresence.shared.attached,
                   host: widget.host,
                   openArea: (area, row) =>
                       _navigation.select(area, highlight: row),

@@ -65,9 +65,11 @@ final class CatalanStrings extends Strings {
   @override
   String get trashTitle => 'Paperera';
   @override
-  String get trashSubtitle =>
-      'Les eliminacions es mouen a .trash/ (desactivat = esborrament '
-      'permanent)';
+  String get trashOpenTitle => 'Obre la paperera';
+  @override
+  String get trashUseTitle => 'Fes servir la paperera';
+  @override
+  String get trashSubtitle => 'Si està desactivat, esborrar és definitiu';
   @override
   String get trashAutoEmptyTitle => 'Buidatge automàtic de la paperera';
   @override
@@ -104,27 +106,93 @@ final class CatalanStrings extends Strings {
   String get keyboardOnOpenTitle => 'Teclat en obrir';
   @override
   String get keyboardOnOpenSubtitle =>
-      'Mostra el teclat en obrir una nota (desactivat = amb la primera '
-      'tocada)';
+      'Mostra el teclat tan bon punt s’obre una nota. Si està desactivat, amb '
+      'el primer toc.';
   @override
   String get editorKindSource => 'Font Markdown';
   @override
   String get editorKindWysiwyg => 'WYSIWYG';
   @override
-  String get editorKindSourceSubtitle => 'Font Markdown, tal com està escrita';
+  String get editorKindSourceSubtitle =>
+      'El text amb els seus símbols, com ara # i **';
   @override
   String get editorKindWysiwygSubtitle => 'Text amb format, editat directament';
   @override
+  String get editorKindLastOn => 'Almenys un editor ha de quedar activat';
+  @override
   String get settingsFolderToCreate => 'per crear';
+  @override
+  String get settingsFolderOnUse =>
+      'Una carpeta que falta es crea el primer cop que cal.';
+  @override
+  String get settingsFolderIsFile => 'Hi ha un fitxer amb aquest nom';
+  @override
+  String get settingsFolderUnreadable => 'No es pot llegir';
   @override
   String get settingsSearchHint => 'Cerca la configuració';
   @override
   String settingsSearchResults(int count) =>
       count == 1 ? '1 paràmetre trobat' : '$count paràmetres trobats';
   @override
+  String get settingsSearchNothing =>
+      'Cap paràmetre no es diu així. Prova amb una paraula més curta o obre:';
+  @override
+  String get settingsSearchFeaturesHint => 'Tot el que pots activar';
+  @override
+  String get settingsWordsThemes => 'fosc, clar, tema fosc, mode nit, colors';
+  @override
+  String get settingsWordsTextSize =>
+      'text gran, text petit, zoom, ampliar, lletra gran';
+  @override
+  String get settingsWordsSpelling =>
+      'ortografia, corrector, errors, faltes, subratllat vermell';
+  @override
+  String get settingsWordsSync =>
+      'còpia de seguretat, núvol, contrasenya, compte, altres dispositius';
+  @override
+  String get settingsWordsShortcuts => 'tecles, combinacions de tecles';
+  @override
+  String get settingsWordsFolders => 'camí, ubicació, on es desen els fitxers';
+  @override
+  String get settingsWordsClock => 'rellotge, horari';
+  @override
+  String get settingsWordsTray =>
+      'minimitzar, segon pla, icona, botó de tancar';
+  @override
+  String get settingsWordsFeatures =>
+      'predefinit, activar, desactivar, amagar, simplificar';
+  @override
+  String get settingsWordsAbout =>
+      'quant a, versió, informació, ajuda, informar d’un problema';
+  @override
+  String get settingsWordsProperties => 'metadades, capçalera, camps';
+  @override
+  String get settingsWordsOcr => 'escanejar, foto, text de les imatges';
+  @override
+  String get settingsWordsTranscription => 'veu, dictat, veu a text, gravació';
+  @override
+  String get settingsWordsTrash =>
+      'recuperar, restaurar, notes eliminades, versions anteriors';
+  @override
+  String get settingsWordsReminders => 'notificacions, avisos, alarma';
+  @override
+  String get settingsWordsNavigation =>
+      'barra inferior, pestanyes, menú, pàgina d’inici';
+  @override
+  String get settingsWordsStudy =>
+      'targetes, repetició espaiada, baralles, repàs';
+  @override
+  String get settingsWordsIndex =>
+      'reparar, notes que falten, la cerca no troba';
+  @override
+  String get settingsWordsDictionaries =>
+      'significat, definició, vocabulari, cercar una paraula';
+  @override
   String get settingsToggleOn => 'Activat';
   @override
   String get settingsToggleOff => 'Desactivat';
+  @override
+  String settingTurnOnFirst(String setting) => 'Primer activa “$setting”';
   @override
   String get switchToWysiwygTooltip => 'Canvia a l’editor WYSIWYG';
   @override
@@ -136,9 +204,13 @@ final class CatalanStrings extends Strings {
   @override
   // Settings: the section headings the list is grouped under.
   @override
-  String get settingsSectionAppearance => 'Aparença';
+  String get settingsSectionAppearance => 'Aspecte i lectura';
   @override
   String get settingsSectionEditor => 'Editor';
+  @override
+  String get settingsEditorLook => 'Aspecte de l’editor';
+  @override
+  String get settingsEditorTidy => 'Endreça del Markdown';
   @override
   String get settingsSectionReminders => 'Recordatoris';
   @override
@@ -152,15 +224,56 @@ final class CatalanStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => "només s'aplica a aquesta biblioteca";
   @override
-  String get settingsGroupMaintenance => 'Manteniment';
+  String get settingsGroupAppHint => 's’aplica a totes les biblioteques';
+  @override
+  String get settingsAreaGeneral => 'General';
+  @override
+  String settingsGeneralHint({required bool tray}) => tray
+      ? 'Idioma, àrea de notificació, actualitzacions'
+      : 'Idioma, actualitzacions';
+  @override
+  String get settingsAreaHelp => 'Ajuda i informació';
+  @override
+  String get settingsHelpHint =>
+      'Ordres, guia de Markdown, registre de canvis, diagnòstic';
+  @override
+  String get settingsAppearanceHint => 'Text, llibres, còmics';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnòstic';
+  @override
+  String get settingsAreaJournal => 'Diari i calendari';
+  @override
+  String get settingsJournalHint => 'Entrades, esdeveniments, recordatoris';
+  @override
+  String get settingsAreaIndex => 'Índex i cerca';
+  @override
+  String get settingsIndexHint => 'PDF i llibres, reparació de l’índex';
+  @override
+  String get settingsSectionSearchMisses => 'Si la cerca no troba una nota';
+  @override
+  String get reindexSubtitle =>
+      'Torna a llegir les notes del disc. Prova primer això.';
+  @override
+  String get rebuildIndexSubtitle => 'Comença de zero. Les notes no es toquen.';
+  @override
+  String get settingsAreaTransfer => 'Importa, converteix, exporta';
+  @override
+  String get settingsSectionImport => 'Importació';
+  @override
+  String get settingsSectionConvert => 'Conversió';
+  @override
+  String get settingsSectionCalendars => 'Calendaris';
+  @override
+  String get settingsScopeDevice => 'només en aquest dispositiu';
+  @override
+  String get settingsScopeLibrary =>
+      'per a aquesta biblioteca, a tots els dispositius';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Carpetes i camins';
   @override
   String get settingsAreaTrashHistory => 'Paperera i cronologia';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnòstic i informació';
   @override
   String get settingsAreaKeyboardDisabled => 'Cal un teclat físic connectat';
   @override
@@ -177,6 +290,8 @@ final class CatalanStrings extends Strings {
       'Niman $version està disponible';
   @override
   String get updateUpToDate => 'Niman està actualitzat';
+  @override
+  String get updateNoneFound => 'Encara no s’ha trobat cap versió nova';
   @override
   String get updateCheckFailed =>
       'No s’han pogut comprovar les actualitzacions';
@@ -1033,6 +1148,9 @@ final class CatalanStrings extends Strings {
   String get epubStatusClockTitle => 'Hora a pantalla completa';
   @override
   String get epubStatusBatteryTitle => 'Bateria a pantalla completa';
+  @override
+  String get epubStatusSubtitle =>
+      'Mentre llegeixes un llibre a pantalla completa';
 
   // Books: read aloud (#1276).
   @override
@@ -2170,8 +2288,8 @@ final class CatalanStrings extends Strings {
       'Etiquetes a les notificacions de recordatori';
   @override
   String get reminderShowTokensSubtitle =>
-      'Manté +projecte, @contexte i #etiqueta al text de la '
-      'notificació. Desactivat només mostra la tasca que vas escriure.';
+      'Manté +projecte, @context i #etiqueta a la notificació. Si està '
+      'desactivat, només el text de la tasca.';
   @override
   String get todoReminderFixAction => 'Obre la configuració';
   @override
@@ -3056,7 +3174,8 @@ final class CatalanStrings extends Strings {
   @override
   String get pdfPaperTitle => 'Paper del PDF';
   @override
-  String get pdfPaperSubtitle => 'El full on s’imprimeix un PDF exportat';
+  String get pdfPaperSubtitle =>
+      'El full on s’imprimeix un PDF exportat, per a totes les biblioteques';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override
@@ -3654,7 +3773,7 @@ final class CatalanStrings extends Strings {
   @override
   String get historyVersionsTitle => 'Versions que es conserven';
   @override
-  String get historyVersionsSubtitle => 'Per nota, a .history/';
+  String get historyVersionsSubtitle => 'Per a cada nota';
   @override
   String historyVersionsValue(int count) => count == 0 ? 'Cap' : '$count';
   @override
@@ -3662,6 +3781,8 @@ final class CatalanStrings extends Strings {
   @override
   String get historyIntervalSubtitle =>
       'Mentre escrius; començar a editar una nota sempre en guarda una';
+  @override
+  String get historyIntervalOff => 'No es desa cap versió';
   @override
   String historyIntervalValue(int minutes) => '$minutes min';
   @override
@@ -3789,8 +3910,6 @@ final class CatalanStrings extends Strings {
   String get transcriptionReplace => 'Substitueix';
   @override
   String get settingsSectionSync => 'Sincronització';
-  @override
-  String get syncWebDavTitle => 'WebDAV';
   @override
   String get syncNotConfigured => 'Sense configurar per a aquesta biblioteca';
   @override
@@ -4871,7 +4990,7 @@ final class CatalanStrings extends Strings {
   String get ocrLanguageTitle => 'Idioma per defecte';
 
   @override
-  String get ocrAlsoTitle => 'També';
+  String get ocrAlsoTitle => 'Segon idioma';
 
   @override
   String get ocrAlsoSubtitle => 'Per a pàgines que barregen dos idiomes';
@@ -5367,9 +5486,8 @@ final class CatalanStrings extends Strings {
   String get featureNameWidgets => 'Ginys de la pantalla d’inici';
   @override
   String get featuresDescription =>
-      'Què fa servir aquesta biblioteca. Desactivat, desapareix a tot arreu i '
-      'el seu treball en segon pla s’atura; als teus fitxers no es canvia ni '
-      's’esborra res.';
+      'Què fa servir aquesta biblioteca. Desactivar no esborra res dels teus '
+      'fitxers.';
   @override
   String get featuresPresetLabel => 'Predefinit';
   @override
@@ -5403,9 +5521,57 @@ final class CatalanStrings extends Strings {
   @override
   String featureNeeds(String feature) => 'Necessita $feature';
   @override
+  String get featureAboutSearch => 'Troba paraules a totes les notes';
+  @override
+  String get featureAboutQuickNote => 'Una nota sempre a mà';
+  @override
+  String get featureAboutTemplates => 'Notes noves que ja comencen emplenades';
+  @override
+  String get featureAboutCapture => 'Desa pàgines web i citacions com a notes';
+  @override
+  String get featureAboutTodo => 'Coses per fer a todo.txt, amb recordatoris';
+  @override
+  String get featureAboutJournal => 'Una nota al dia';
+  @override
+  String get featureAboutCalendar =>
+      'Esdeveniments a calendar.txt, amb recordatoris';
+  @override
+  String get featureAboutLists => 'Notes amb elements per marcar';
+  @override
+  String get featureAboutShopping => 'Què cal comprar, i quant';
+  @override
+  String get featureAboutAudio => 'Enregistraments de veu dins d’una nota';
+  @override
+  String get featureAboutTranscription =>
+      'Converteix els enregistraments de veu en text';
+  @override
+  String get featureAboutSlides => 'Notes mostrades com a presentació';
+  @override
+  String get featureAboutFlashcards =>
+      'Targetes amb pregunta i resposta, per aprendre de memòria';
+  @override
+  String get featureAboutKanban =>
+      'Targetes que passen d’una columna a l’altra a mesura que avança la '
+      'feina';
+  @override
+  String get featureAboutReaders => 'Obre PDF, llibres i còmics dins de Niman';
+  @override
+  String get featureAboutAnnotations =>
+      'Ressaltats i comentaris sobre el que llegeixes';
+  @override
+  String get featureAboutCatalogs =>
+      'Troba i baixa llibres de catàlegs en línia';
+  @override
+  String get featureAboutOcr =>
+      'Llegeix el text de les imatges i els escanejos';
+  @override
+  String get featureAboutHome => 'Una pàgina inicial amb les rajoles que triïs';
+  @override
+  String get featureAboutWidgets =>
+      'Les teves tasques i notes a la pantalla d’inici del telèfon';
+  @override
   String get featureOffSearch =>
-      'Desactivat: sense pantalla ni ordres de cerca; l’índex es continua '
-      'mantenint';
+      'Desactivat: sense pantalla ni ordres de cerca';
   @override
   String get featureOffQuickNote =>
       'Desactivat: el text compartit va a Importa';
@@ -5428,9 +5594,7 @@ final class CatalanStrings extends Strings {
       'Desactivat: calendar.txt continua sent un fitxer normal; sense '
       'recordatoris d’esdeveniments';
   @override
-  String get featureOffKind =>
-      'Desactivat: aquestes notes s’obren com a Markdown simple; type: es '
-      'conserva';
+  String get featureOffKind => 'Desactivat: s’obren com a notes normals';
   @override
   String get featureOffTranscription =>
       'Desactivat: sense acció de transcriure; les notes de veu continuen '
@@ -5867,7 +6031,7 @@ final class CatalanStrings extends Strings {
   @override
   String get flashcardsBuried => 'Ajornada';
   @override
-  String get flashcardsLeech => 'Sangonera';
+  String get flashcardsLeech => 'Difícil';
   @override
   String get flashcardsSentence => 'Frase';
   @override
@@ -5968,11 +6132,12 @@ final class CatalanStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'Per baralla. 0 no mostra cap targeta nova.';
   @override
-  String get settingsSuspendLeeches => 'Suspèn les sangoneres';
+  String get settingsSuspendLeeches => 'Suspèn les targetes difícils';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Una targeta oblidada $lapses vegades es marca com a sangonera; aquesta '
-      'opció també la suspèn.';
+      'Una targeta que has oblidat $lapses vegades deixa de sortir.';
+  @override
+  String get settingsStudyStartOver => 'Torna a començar';
   @override
   String get settingsResetAllReviews => 'Reinicia totes les revisions';
   @override
@@ -6853,7 +7018,7 @@ final class CatalanStrings extends Strings {
   String get shelfYourLibrary => 'la teva biblioteca';
   @override
   String get featureOffCatalogs =>
-      'Sense catàlegs: només els llibres de la mateixa biblioteca.';
+      'Desactivat: només els llibres de la biblioteca';
   @override
   String get shelfAddCatalog => 'Afegeix un catàleg';
   @override

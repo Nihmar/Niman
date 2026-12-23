@@ -20,6 +20,8 @@ import 'package:niman/src/ui/palette/command_palette.dart';
 import 'package:niman/src/ui/palette/palette_filter.dart';
 import 'package:niman/src/ui/palette/palette_note_line.dart';
 import 'package:niman/src/ui/palette/palette_task_line.dart';
+import 'package:niman/src/ui/settings_area.dart';
+import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/todo_tab.dart';
 import 'package:niman/src/ui/window_controller.dart';
@@ -117,6 +119,42 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await settle(tester);
     expect(find.byKey(const Key('settings-search-field')), findsOne);
+  });
+
+  testWidgets('a row of the settings opens them at it', (tester) async {
+    await pumpAt(tester, const Size(1400, 900));
+    await keys(tester, LogicalKeyboardKey.keyP, shift: true);
+    await type(tester, AppStrings.notionImportTitle);
+    await tester.tap(
+      find
+          .descendant(
+            of: find.byType(CommandPalette),
+            matching: find.text(AppStrings.notionImportTitle),
+          )
+          .last,
+    );
+    await settle(tester);
+    expect(
+      tester
+          .widgetList<SettingsHighlight>(find.byType(SettingsHighlight))
+          .map((highlight) => highlight.target),
+      contains(SettingsKeys.notionImport),
+    );
+  });
+
+  testWidgets('a settings action that is a command is listed once', (
+    tester,
+  ) async {
+    await pumpAt(tester, const Size(1400, 900));
+    await keys(tester, LogicalKeyboardKey.keyP, shift: true);
+    await type(tester, AppStrings.reindexTitle);
+    final palette = tester.widget<CommandPalette>(find.byType(CommandPalette));
+    final settings = palette.settings().map((setting) => setting.title);
+    expect(settings, isNot(contains(AppStrings.reindexTitle)));
+    expect(settings, isNot(contains(AppStrings.cheatsheetTitle)));
+    // A command too, but here it is the setting with its value.
+    expect(settings, contains(AppStrings.typewriterTitle));
+    expect(offered(tester), contains(AppCommand.reindexLibrary));
   });
 
   testWidgets('it offers what can run now', (tester) async {

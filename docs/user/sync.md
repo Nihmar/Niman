@@ -13,7 +13,7 @@ library at home can go to the NAS and one at work to the office server.
 
 ### Set it up
 
-1. **Settings → Sync → WebDAV.**
+1. **Settings → Sync.**
 2. **Folder address**: the address of the folder on the server, as the
    server shows it, for example `https://cloud.example.com/remote.php/dav/files/you/Notes/`
    or `http://10.8.0.1:8080/webdav/Niman/`. The folder must already
@@ -61,7 +61,7 @@ as before. Transfers go four at a time.
 You can also sync by hand at any time: **Sync now** in the library's menu
 on a wide window (the library item at the head of the rail), the **Sync**
 row of **More** on a phone, which opens the sync's panel with its **Sync
-now**, or **Sync now** in Settings → Sync → WebDAV. A manual sync shows a
+now**, or **Sync now** in Settings → Sync. A manual sync shows a
 progress bar under the tree; an automatic one only turns the glyph on the
 library item. You can keep writing either
 way. Open notes are saved before a manual sync, and a note that sync
@@ -82,7 +82,7 @@ page.
 
 #### When to sync
 
-In Settings → Sync → WebDAV:
+In Settings → Sync:
 
 - **Automatically**: off, Niman syncs only when you ask.
 - **Check the server every** 1, 5, 15 or 30 minutes, or **Never** (then
@@ -226,7 +226,7 @@ touched when it stops:
 
 ### Change or disconnect
 
-In Settings → Sync → WebDAV:
+In Settings → Sync:
 
 - **Address, user and password** changes the destination. A different
   address or user makes the next sync a first sync again (which deletes

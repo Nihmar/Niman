@@ -115,7 +115,7 @@ void main() {
       await pumpSettings(tester);
       await openArea(tester, const Key('settings-area-appearance'));
 
-      expect(find.byKey(SettingsKeys.language), findsOneWidget);
+      expect(find.byKey(SettingsKeys.weekStart), findsOneWidget);
       expect(find.byKey(SettingsKeys.brightness), findsNothing);
       expect(find.byKey(SettingsKeys.theme), findsNothing);
     });

@@ -1,21 +1,37 @@
 // 2026-09-08 user feedback: the settings screen read as one wall. It is
 // now grouped under headings, and every setting with more than two
 // choices is a row showing its current value, changed in a dialog.
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/comic/comic_look.dart';
+import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_config.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/dictionary/dictionary_providers.dart';
+import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/library/new_item_folder.dart';
+import 'package:niman/src/lint/lint_rule.dart';
+import 'package:niman/src/ui/close_to_tray.dart';
+import 'package:niman/src/ui/keyboard_presence.dart';
 import 'package:niman/src/ui/keyboard_shortcuts.dart';
 import 'package:niman/src/ui/settings.dart';
+import 'package:niman/src/ui/settings_area.dart';
+import 'package:niman/src/ui/settings_area_rows.dart';
 import 'package:niman/src/ui/settings_areas.dart';
+import 'package:niman/src/ui/settings_group_heading.dart';
+import 'package:niman/src/ui/settings_help.dart';
+import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/settings_search.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:path/path.dart' as p;
 
 import '../fakes/fake_library_session.dart';
 import '../fakes/idle_dictionary_installation.dart';
@@ -24,6 +40,13 @@ void main() {
   late FakeLibrarySession controller;
 
   setUp(() async {
+    PackageInfo.setMockInitialValues(
+      appName: 'Niman',
+      packageName: 'dev.niman.niman',
+      version: '1.2.3',
+      buildNumber: '1',
+      buildSignature: '',
+    );
     controller = FakeLibrarySession();
     await controller.open('/fake/library', create: true);
   });
@@ -62,21 +85,132 @@ void main() {
     find.descendant(of: row, matching: find.byType(Switch)),
   );
 
+  testWidgets('the areas wear outline icons', (tester) async {
+    await pump(tester);
+    // A filled icon says a state is on.
+    expect(find.byIcon(Icons.help), findsNothing);
+    expect(find.byIcon(Icons.help_outline), findsOne);
+  });
+
   testWidgets('the home groups the settings under its areas', (tester) async {
     await pump(tester);
     for (final heading in [
+      AppStrings.settingsAreaGeneral,
       AppStrings.settingsSectionAppearance,
       AppStrings.settingsSectionEditor,
       AppStrings.settingsAreaFolders,
       AppStrings.settingsAreaTrashHistory,
-      AppStrings.settingsSectionReminders,
-      AppStrings.settingsAreaDiagnostics,
-      AppStrings.settingsGroupMaintenance,
+      AppStrings.settingsAreaJournal,
+      AppStrings.settingsAreaHelp,
+      AppStrings.settingsAreaIndex,
+      AppStrings.settingsAreaTransfer,
     ]) {
       expect(find.text(heading), findsOne, reason: heading);
     }
-    // The About section is gone: its rows sit under Diagnostics.
+    // The About section is gone: its rows sit in Help and info.
     expect(find.text('About'), findsNothing);
+  });
+
+  testWidgets('the list is what the app is for every library, then what is '
+      "this one's", (tester) async {
+    await pump(tester);
+    // The rows of the list itself, by their place in it.
+    List<String> under(SettingsGroup group) => [
+      for (final area in settingsAreas(
+        controller: controller,
+        spellCheck: null,
+        transcription: null,
+        keyboardAttached: true,
+      ))
+        if (area.group == group) area.id.name,
+    ];
+    expect(under(SettingsGroup.app), [
+      'general',
+      'themes',
+      'shortcuts',
+      'dictionaries',
+      'help',
+    ]);
+    expect(under(SettingsGroup.library), [
+      'features',
+      'appearance',
+      'editor',
+      'folders',
+      'navigation',
+      'journal',
+      'study',
+      'catalogs',
+      'trashHistory',
+      'searchIndex',
+      'transfer',
+    ]);
+
+    // Two headings in one style, each with what its settings apply to on the
+    // line of its name.
+    final headings = tester
+        .widgetList<SettingsGroupHeading>(find.byType(SettingsGroupHeading))
+        .toList();
+    expect(
+      [for (final heading in headings) heading.hint],
+      [AppStrings.settingsGroupAppHint, AppStrings.settingsGroupLibraryHint],
+    );
+    double top(Finder finder) => tester.getTopLeft(finder).dy;
+    final library = find.byType(SettingsGroupHeading).last;
+    final help = find.text(AppStrings.settingsAreaHelp);
+    expect(top(library), greaterThan(top(help)));
+    expect(top(library), lessThan(top(find.text(AppStrings.featuresTitle))));
+  });
+
+  testWidgets('Look and reading says which rows stay on this device, under '
+      "the library's name", (tester) async {
+    await pump(tester);
+    await openArea(tester, const Key('settings-area-appearance'));
+    // Of this library, all of them: its name is under the title.
+    expect(
+      find.descendant(
+        of: find.byType(AppBar),
+        matching: find.text(AppStrings.settingsGroupLibrary('library')),
+      ),
+      findsOne,
+    );
+    final scopes = {
+      for (final section in tester.widgetList<SettingsSection>(
+        find.byType(SettingsSection),
+      ))
+        section.title: section.scope,
+    };
+    expect(scopes, {
+      AppStrings.themeEditorChrome: SettingsScope.device,
+      AppStrings.settingsSectionCalendars: SettingsScope.library,
+      AppStrings.tabShelf: SettingsScope.device,
+      AppStrings.shelfComics: SettingsScope.device,
+    });
+    // As the values are kept: a caption that says otherwise is a lie.
+    expect(LibraryConfig.deviceKeys, contains('uiTextScale'));
+    expect(LibraryConfig.deviceKeys, contains('treeBoxes'));
+    expect(LibraryConfig.deviceKeys, isNot(contains('weekStart')));
+    expect(LibraryConfig.deviceKeys, containsAll(EpubLook.keys));
+    expect(LibraryConfig.deviceKeys, containsAll(ComicLook.keys));
+  });
+
+  testWidgets('General holds the language, the tray and the updates', (
+    tester,
+  ) async {
+    await pump(tester);
+    // What the app is for every library, out of the look of this one.
+    await openArea(tester, const Key('settings-area-appearance'));
+    expect(find.byKey(SettingsKeys.language), findsNothing);
+    expect(find.byKey(SettingsKeys.closeToTray), findsNothing);
+    await tester.tap(find.backButton());
+    await tester.pumpAndSettle();
+    await openArea(tester, const Key('settings-area-general'));
+    expect(find.byKey(SettingsKeys.language), findsOne);
+    expect(
+      find.byKey(SettingsKeys.closeToTray),
+      CloseToTray.offered ? findsOne : findsNothing,
+    );
+    expect(find.text(AppStrings.settingsSectionUpdates), findsOne);
+    expect(find.text('${AppStrings.versionTitle} 1.2.3'), findsOne);
   });
 
   testWidgets('no setting is a SegmentedButton any more', (tester) async {
@@ -196,11 +330,14 @@ void main() {
     expect(await controller.linkType, LinkType.wikilink);
   });
 
-  testWidgets('the dead-link location row reads and applies its value', (
-    tester,
-  ) async {
+  testWidgets('where new notes go is the first row of Folders and paths, and '
+      'reads and applies its value', (tester) async {
     await pump(tester);
-    await openArea(tester, const Key('settings-area-editor'));
+    await openArea(tester, const Key('settings-area-folders'));
+    expect(
+      tester.widget(find.byType(HighlightRow).first).key,
+      SettingsKeys.newItemLocation,
+    );
     final row = find.byKey(const Key('new-item-location'));
     expect(
       find.descendant(
@@ -266,6 +403,71 @@ void main() {
     expect(find.byKey(const Key('toolbar-setting')), findsOne);
   });
 
+  testWidgets('each section of Editor says where its rows are kept, and it is '
+      'true', (tester) async {
+    await pump(tester);
+    await openArea(tester, const Key('settings-area-editor'));
+    final headings = [
+      for (final section in tester.widgetList<SettingsSection>(
+        find.byType(SettingsSection),
+      ))
+        (section.title, section.scope),
+    ];
+    expect(headings, [
+      (AppStrings.settingsEditorLook, SettingsScope.device),
+      (AppStrings.featurePresetWriting, SettingsScope.library),
+      (AppStrings.cheatLinks, SettingsScope.library),
+      (AppStrings.settingsEditorTidy, SettingsScope.library),
+    ]);
+    // Each row under a heading, by the key its value is stored under.
+    final stored = {
+      SettingsKeys.toolbar: 'editorToolbar',
+      SettingsKeys.editorSource: 'enabledEditors',
+      SettingsKeys.editorWysiwyg: 'enabledEditors',
+      SettingsKeys.noteTextScale: 'noteTextScale',
+      SettingsKeys.sourceFont: 'sourceFont',
+      SettingsKeys.readableLineLength: 'readableLineLength',
+      SettingsKeys.noteColumnWidth: 'noteColumnWidth',
+      SettingsKeys.lineNumbers: 'lineNumbers',
+      SettingsKeys.typewriter: 'typewriter',
+      SettingsKeys.convertHtmlOnPaste: 'convertHtmlOnPaste',
+      SettingsKeys.keyboardOnOpen: 'editorAutofocus',
+      SettingsKeys.indentWidth: 'indentWidth',
+      SettingsKeys.smartTypography: 'smartTypography',
+      SettingsKeys.cascadeChecklist: 'cascadeChecklist',
+      SettingsKeys.frontmatterPanel: 'frontmatterPanel',
+      SettingsKeys.frontmatterPanelInSource: 'frontmatterPanelInSource',
+      SettingsKeys.linkPreview: 'linkPreview',
+      SettingsKeys.linkType: 'linkType',
+      SettingsKeys.linkUpdate: 'linkUpdate',
+      SettingsKeys.tidyOnClose: 'tidyOnClose',
+      SettingsKeys.lintRules: 'lintRulesOff',
+    };
+    // The rules are written once one is turned off.
+    final json = LibraryConfig.defaults
+        .copyWith(lintRulesOff: {LintRule.tightLists.id})
+        .toJsonMap();
+    final rows = <Key>[];
+    SettingsScope? scope;
+    for (final widget in tester.widgetList(
+      find.byWidgetPredicate((w) => w is SettingsSection || w is HighlightRow),
+    )) {
+      if (widget is SettingsSection) {
+        scope = widget.scope;
+        continue;
+      }
+      rows.add(widget.key!);
+      final key = stored[widget.key];
+      expect(json, contains(key), reason: '${widget.key}');
+      expect(
+        LibraryConfig.deviceKeys.contains(key),
+        scope == SettingsScope.device,
+        reason: '$key is under ${scope?.name}',
+      );
+    }
+    expect(rows, stored.keys);
+  });
+
   testWidgets('switches keep their explanation, having no dialog', (
     tester,
   ) async {
@@ -274,11 +476,35 @@ void main() {
     expect(find.text(AppStrings.trashSubtitle), findsOne);
   });
 
+  testWidgets('Trash and history: two sections, and the way into the trash '
+      'and its switch do not share a name', (tester) async {
+    await pump(tester);
+    await openArea(tester, const Key('settings-area-trash-history'));
+    double top(Finder finder) => tester.getTopLeft(finder).dy;
+    // The heading alone is called Trash.
+    final heading = find.text(AppStrings.trashTitle);
+    expect(heading, findsOne);
+    final open = find.text(AppStrings.trashOpenTitle);
+    final use = find.text(AppStrings.trashUseTitle);
+    final history = find.text(AppStrings.noteHistoryTitle);
+    expect(top(open), greaterThan(top(heading)));
+    expect(top(use), greaterThan(top(open)));
+    expect(top(history), greaterThan(top(use)));
+    expect(
+      top(find.text(AppStrings.historyVersionsTitle)),
+      greaterThan(top(history)),
+    );
+    // Plain words: no folder of the library's own, no "off =".
+    expect(find.textContaining('.trash'), findsNothing);
+    expect(find.textContaining('.history'), findsNothing);
+    expect(find.textContaining('off ='), findsNothing);
+  });
+
   testWidgets('the reminders toggle flips and persists', (tester) async {
     // Restored from the single-column settings: the split dropped the
     // section with no UI at all (issue #104).
     await pump(tester);
-    await openArea(tester, const Key('settings-area-reminders'));
+    await openArea(tester, const Key('settings-area-journal'));
     final row = find.byKey(const Key('reminder-show-tokens'));
     expect(switchOf(tester, row).value, isFalse);
     await tester.tap(row);
@@ -287,24 +513,27 @@ void main() {
     expect(switchOf(tester, row).value, isTrue);
   });
 
-  testWidgets('maintenance holds the actions, not settings', (tester) async {
-    // Reindex, switch and close sit under their own heading on the
-    // home (issue #104), not scattered among the settings.
+  testWidgets('the home ends with switching and closing the library', (
+    tester,
+  ) async {
+    // The other actions that sat with them (issue #104) are on the pages of
+    // what they act on.
     await pump(tester);
-    expect(find.text(AppStrings.settingsGroupMaintenance), findsOne);
-    expect(find.byKey(const Key('reindex-setting')), findsOneWidget);
-    expect(find.byKey(const Key('notion-import-setting')), findsOneWidget);
-    expect(find.byKey(const Key('import-folder-setting')), findsOneWidget);
     expect(find.byKey(const Key('switch-library-setting')), findsOneWidget);
     expect(find.byKey(const Key('close-library-setting')), findsOneWidget);
-    // And they are out of the areas they used to hide in.
-    await openArea(tester, const Key('settings-area-trash-history'));
     expect(find.byKey(const Key('reindex-setting')), findsNothing);
+    expect(find.byKey(const Key('notion-import-setting')), findsNothing);
+    await openArea(tester, const Key('settings-area-index'));
+    // Which of the two to try first is what the lines under them are for.
+    expect(find.text(AppStrings.settingsSectionSearchMisses), findsOne);
+    expect(find.text(AppStrings.reindexSubtitle), findsOne);
+    expect(find.text(AppStrings.rebuildIndexSubtitle), findsOne);
     await tester.tap(find.backButton());
     await tester.pumpAndSettle();
-    await openArea(tester, const Key('settings-area-folders'));
-    expect(find.byKey(const Key('switch-library-setting')), findsNothing);
-    expect(find.byKey(const Key('close-library-setting')), findsNothing);
+    await openArea(tester, const Key('settings-area-transfer'));
+    expect(find.byKey(const Key('notion-import-setting')), findsOneWidget);
+    expect(find.byKey(const Key('import-folder-setting')), findsOneWidget);
+    expect(find.byKey(const Key('pdf-paper-setting')), findsOneWidget);
   });
 
   testWidgets('the welcome and the tour sit beside the changelog', (
@@ -313,18 +542,78 @@ void main() {
     // #266: the deck is once, but nothing of it is lost — the pages come
     // back read-only, and the tour picks up where it stopped.
     await pump(tester);
-    await openArea(tester, const Key('settings-area-diagnostics'));
+    await openArea(tester, const Key('settings-area-help'));
     expect(find.byKey(const Key('welcome-deck-setting')), findsOneWidget);
     expect(find.byKey(const Key('welcome-tour-setting')), findsOneWidget);
   });
 
-  testWidgets('a folder the library does not hold says so', (tester) async {
-    // A fresh library holds no folders: every configured folder (lists,
-    // templates, attachments, annotations, web captures) wears the "to
-    // create" badge rather than a confident value (issue #104).
+  testWidgets("a release does not list the developers' text input probe", (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(900, 2800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final probe = find.byKey(const Key('text-input-probe'));
+    for (final (tools, found) in [(true, findsOne), (false, findsNothing)]) {
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            home: SettingsHelpScreen(
+              controller: controller,
+              developerTools: tools,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(SettingsKeys.debugLogs), findsOne);
+      expect(probe, found);
+    }
+  });
+
+  testWidgets('a folder the library does not hold yet is no warning', (
+    tester,
+  ) async {
+    // A fresh library holds none of them, and nothing is wrong: one line
+    // over the rows says they are created on first use.
     await pump(tester);
     await openArea(tester, const Key('settings-area-folders'));
-    expect(find.text(AppStrings.settingsFolderToCreate), findsNWidgets(5));
+    expect(find.text(AppStrings.settingsFolderOnUse), findsOne);
+    expect(find.text(AppStrings.settingsFolderToCreate), findsNothing);
+    expect(find.byIcon(Icons.warning_amber_outlined), findsNothing);
+  });
+
+  testWidgets('a file in the place of a folder is a warning, on its row', (
+    tester,
+  ) async {
+    final dir = (await tester.runAsync(
+      () => Directory.systemTemp.createTemp('niman_settings_folders_'),
+    ))!;
+    addTearDown(() => tester.runAsync(() => dir.delete(recursive: true)));
+    await tester.runAsync(
+      () => File(p.join(dir.path, defaultAttachmentsFolder)).writeAsString(''),
+    );
+    await controller.close();
+    await controller.open(dir.path, create: true);
+    await pump(tester);
+    await openArea(tester, const Key('settings-area-folders'));
+
+    // The disk is looked at off the main isolate, on a real clock.
+    final warning = find.text(AppStrings.settingsFolderIsFile);
+    final deadline = DateTime.now().add(const Duration(seconds: 20));
+    while (warning.evaluate().isEmpty) {
+      if (DateTime.now().isAfter(deadline)) fail('the warning never came');
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump();
+    }
+    expect(warning, findsOne);
+    expect(
+      find.descendant(
+        of: find.byKey(SettingsKeys.attachmentsFolder),
+        matching: find.byIcon(Icons.warning_amber_outlined),
+      ),
+      findsOne,
+    );
   });
 
   testWidgets('the keyboard row shows on phones only, hidden on desktop', (
@@ -391,6 +680,140 @@ void main() {
     expect(find.byType(KeyboardShortcutsScreen), findsOneWidget);
   });
 
+  // Settings listened for a keyboard of its own, from when it was opened: one
+  // the app had already seen did not count, and the row stayed disabled.
+  testWidgets('a keyboard seen before Settings opened enables the shortcuts', (
+    tester,
+  ) async {
+    final wasAttached = KeyboardPresence.shared.attached;
+    addTearDown(() => KeyboardPresence.shared.attached = wasAttached);
+    bool enabled() => tester
+        .widget<ListTile>(
+          find.descendant(
+            of: find.byKey(const Key('keyboard-shortcuts')),
+            matching: find.byType(ListTile),
+          ),
+        )
+        .enabled;
+
+    KeyboardPresence.shared.attached = false;
+    // The binding drops the handlers between tests: listening again, as the
+    // app does from its start.
+    KeyboardPresence.shared
+      ..stopListening()
+      ..listen();
+    await pump(tester);
+    expect(enabled(), isFalse);
+
+    // The first press is heard with Settings open too.
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await tester.pumpAndSettle();
+    expect(enabled(), isTrue);
+
+    // Settings closed and opened again: still there.
+    await tester.pumpWidget(const SizedBox.shrink());
+    await pump(tester);
+    expect(enabled(), isTrue);
+  });
+
+  // The sentence saying why the shortcuts cannot be opened sat where the
+  // chevron is and took the row: 892 px tall in German at 360 wide, and an
+  // assertion of the framework at larger text.
+  group('an area that cannot be opened', () {
+    tearDown(() => AppLanguages.choice = AppLanguage.system);
+
+    SettingsArea shortcuts() => settingsAreas(
+      controller: controller,
+      spellCheck: null,
+      transcription: null,
+      keyboardAttached: false,
+    ).firstWhere((area) => area.id == SettingsAreaId.shortcuts);
+
+    Future<void> pumpRow(
+      WidgetTester tester,
+      Widget row, {
+      required double width,
+      required double textScale,
+    }) async {
+      tester.view.physicalSize = Size(width, 1200);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(textScale)),
+            child: child!,
+          ),
+          home: Scaffold(body: ListView(children: [row])),
+        ),
+      );
+    }
+
+    for (final width in [320.0, 360.0]) {
+      for (final textScale in [1.0, 1.6, 2.0]) {
+        testWidgets('says why under its title, in every language '
+            '($width wide, text at $textScale)', (tester) async {
+          for (final language in AppLanguages.supported) {
+            AppLanguages.choice = language;
+            var opened = false;
+            final area = shortcuts();
+            await pumpRow(
+              tester,
+              SettingsAreaRow.of(area, onTap: () => opened = true),
+              width: width,
+              textScale: textScale,
+            );
+            expect(tester.takeException(), isNull, reason: language.id);
+            final title = tester.getRect(find.text(area.title));
+            final note = tester.getRect(find.text(area.disabledNote!));
+            expect(title.width, greaterThan(width / 2), reason: language.id);
+            expect(
+              note.top,
+              greaterThanOrEqualTo(title.bottom),
+              reason: language.id,
+            );
+            // The chevron keeps its place, disabled.
+            expect(find.byIcon(Icons.chevron_right), findsOne);
+            await tester.tap(find.byType(ListTile), warnIfMissed: false);
+            expect(opened, isFalse, reason: language.id);
+          }
+        });
+      }
+    }
+
+    for (final textScale in [1.0, 2.0]) {
+      testWidgets('says why under its name in the left column too '
+          '(text at $textScale)', (tester) async {
+        for (final language in AppLanguages.supported) {
+          AppLanguages.choice = language;
+          final area = shortcuts();
+          await pumpRow(
+            tester,
+            SettingsNavItem(area: area, selected: false, onTap: () {}),
+            width: 280,
+            textScale: textScale,
+          );
+          expect(tester.takeException(), isNull, reason: language.id);
+          final title = tester.getRect(find.text(area.title));
+          final note = tester.getRect(find.text(area.disabledNote!));
+          expect(
+            note.top,
+            greaterThanOrEqualTo(title.bottom),
+            reason: language.id,
+          );
+          expect(
+            note.bottom,
+            lessThanOrEqualTo(
+              tester.getRect(find.byType(SettingsNavItem)).bottom,
+            ),
+            reason: language.id,
+          );
+        }
+      });
+    }
+  });
+
   testWidgets('a disabled row cannot be tapped', (tester) async {
     // Phones and tablets have no physical keyboard: the shortcuts row
     // reads as disabled and its tap goes nowhere.
@@ -400,7 +823,8 @@ void main() {
         home: Scaffold(
           body: SettingsValueRow(
             title: 'Shortcuts',
-            enabled: false,
+            subtitle: 'What they do',
+            disabledNote: 'Needs a keyboard',
             onTap: () => tapped = true,
           ),
         ),
@@ -411,6 +835,62 @@ void main() {
     await tester.tap(tile, warnIfMissed: false);
     await tester.pumpAndSettle();
     expect(tapped, isFalse);
+    // Why, in place of what it does, and not greyed with the row.
+    expect(find.text('What they do'), findsNothing);
+    expect(
+      find.ancestor(
+        of: find.text('Needs a keyboard'),
+        matching: find.byType(Opacity),
+      ),
+      findsNothing,
+    );
+  });
+
+  group('a row that waits on another says so', () {
+    Finder inRow(Key row, String text) =>
+        find.descendant(of: find.byKey(row), matching: find.text(text));
+
+    testWidgets('Trash and history', (tester) async {
+      await pump(tester);
+      await openArea(tester, const Key('settings-area-trash-history'));
+      final needsTrash = AppStrings.settingTurnOnFirst(
+        AppStrings.trashUseTitle,
+      );
+      expect(inRow(SettingsKeys.trashAutoEmpty, needsTrash), findsNothing);
+      await tester.tap(find.byKey(SettingsKeys.trash));
+      await tester.pumpAndSettle();
+      expect(inRow(SettingsKeys.trashAutoEmpty, needsTrash), findsOne);
+
+      final keepsNone = AppStrings.historyIntervalOff;
+      expect(inRow(SettingsKeys.historyInterval, keepsNone), findsNothing);
+      await tester.tap(find.byKey(SettingsKeys.historyVersions));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('settings-choice-0')));
+      await tester.pumpAndSettle();
+      expect(inRow(SettingsKeys.historyInterval, keepsNone), findsOne);
+    });
+
+    testWidgets('the column width and the last editor', (tester) async {
+      await pump(tester);
+      await openArea(tester, const Key('settings-area-editor'));
+      await tester.tap(find.byKey(SettingsKeys.readableLineLength));
+      await tester.pumpAndSettle();
+      expect(
+        inRow(
+          SettingsKeys.noteColumnWidth,
+          AppStrings.settingTurnOnFirst(AppStrings.readableLineLengthTitle),
+        ),
+        findsOne,
+      );
+
+      expect(find.text(AppStrings.editorKindLastOn), findsNothing);
+      await tester.tap(find.byKey(SettingsKeys.editorWysiwyg));
+      await tester.pumpAndSettle();
+      expect(
+        inRow(SettingsKeys.editorSource, AppStrings.editorKindLastOn),
+        findsOne,
+      );
+    });
   });
 
   // #1109: the area of a feature that is off is not listed, and the search
@@ -422,43 +902,57 @@ void main() {
 
     const journalArea = Key('settings-area-journal');
     const studyArea = Key('settings-area-study');
-    const remindersArea = Key('settings-area-reminders');
 
     testWidgets('the home drops the area of an off feature, and brings it '
         'back', (tester) async {
       await pump(tester);
-      expect(find.byKey(journalArea), findsOne);
       expect(find.byKey(studyArea), findsOne);
 
-      controller.features.value = off([
-        LibraryFeature.journal,
-        LibraryFeature.kindFlashcards,
-      ]);
+      controller.features.value = off([LibraryFeature.kindFlashcards]);
       await tester.pumpAndSettle();
-      expect(find.byKey(journalArea), findsNothing);
       expect(find.byKey(studyArea), findsNothing);
       expect(find.byKey(const Key('settings-area-folders')), findsOne);
 
       controller.features.value = const Features();
       await tester.pumpAndSettle();
-      expect(find.byKey(journalArea), findsOne);
       expect(find.byKey(studyArea), findsOne);
     });
 
-    testWidgets('Reminders goes only with todo and the calendar both', (
-      tester,
-    ) async {
+    testWidgets('Journal and calendar keeps the sections of what is on, and '
+        'goes with the last', (tester) async {
       await pump(tester);
-      controller.features.value = off([LibraryFeature.todo]);
-      await tester.pumpAndSettle();
-      expect(find.byKey(remindersArea), findsOne);
+      expect(find.text(AppStrings.settingsJournalHint), findsOne);
 
+      // With the tasks alone, the reminders are all there is: the name of the
+      // area does not say so, the line under it does.
       controller.features.value = off([
-        LibraryFeature.todo,
+        LibraryFeature.journal,
         LibraryFeature.calendar,
       ]);
       await tester.pumpAndSettle();
-      expect(find.byKey(remindersArea), findsNothing);
+      expect(find.text(AppStrings.settingsJournalHint), findsNothing);
+      expect(find.text(AppStrings.settingsSectionReminders), findsOne);
+      await openArea(tester, journalArea);
+      expect(find.byKey(SettingsKeys.reminderShowTokens), findsOne);
+      expect(find.text(AppStrings.journalFolderTitle), findsNothing);
+      expect(find.text(AppStrings.paletteGroupJournal), findsNothing);
+      expect(find.text(AppStrings.journalCalendarTitle), findsNothing);
+
+      controller.features.value = off([LibraryFeature.todo]);
+      await tester.pumpAndSettle();
+      expect(find.text(AppStrings.journalFolderTitle), findsOne);
+      expect(find.text(AppStrings.icsImportTitle), findsOne);
+      expect(find.text(AppStrings.reminderShowTokensTitle), findsOne);
+      await tester.tap(find.backButton());
+      await tester.pumpAndSettle();
+
+      controller.features.value = off([
+        LibraryFeature.journal,
+        LibraryFeature.calendar,
+        LibraryFeature.todo,
+      ]);
+      await tester.pumpAndSettle();
+      expect(find.byKey(journalArea), findsNothing);
     });
 
     testWidgets('the search does not find the rows of an off feature', (
@@ -482,13 +976,6 @@ void main() {
 
       controller.features.value = off([LibraryFeature.journal]);
       await tester.pumpAndSettle();
-      // The same words again, asked afresh.
-      await tester.enterText(
-        find.byKey(const Key('settings-search-field')),
-        '',
-      );
-      await tester.pumpAndSettle();
-      await search();
       expect(
         find.widgetWithText(ListTile, AppStrings.journalFolderTitle),
         findsNothing,
@@ -519,14 +1006,12 @@ void main() {
       expect(
         find.descendant(
           of: result,
-          matching: find.text(AppStrings.settingsSectionEditor),
-        ),
-        findsOne,
-      );
-      expect(
-        find.descendant(
-          of: result,
-          matching: find.text(AppStrings.indentWidthValue(2)),
+          matching: find.text(
+            '${AppStrings.settingsGroupLibrary('library')} › '
+            '${AppStrings.settingsSectionEditor} · '
+            '${AppStrings.indentWidthValue(2)}',
+            findRichText: true,
+          ),
         ),
         findsOne,
       );
@@ -536,24 +1021,22 @@ void main() {
       expect(find.byKey(const Key('indent-width')), findsOneWidget);
     });
 
-    testWidgets('a maintenance result flashes the home row in place', (
+    testWidgets('a result on the home flashes its row in place', (
       tester,
     ) async {
-      // Maintenance actions sit on the home itself: opening one clears
-      // the search instead of pushing a screen.
-      await search(tester, 're-index');
+      // Switching the library sits on the home itself: opening it clears the
+      // search instead of pushing a screen.
+      await search(tester, 'switch library');
       expect(find.text(AppStrings.settingsSearchResults(1)), findsOne);
       await tester.tap(
-        find.byKey(const Key('settings-search-reindex-setting')),
+        find.byKey(const Key('settings-search-switch-library-setting')),
       );
       await tester.pumpAndSettle();
       expect(find.text(AppStrings.settingsSearchResults(1)), findsNothing);
-      expect(find.byKey(const Key('reindex-setting')), findsOneWidget);
+      expect(find.byKey(const Key('switch-library-setting')), findsOneWidget);
     });
 
-    testWidgets('finds Import a folder, a row of Maintenance (#1295)', (
-      tester,
-    ) async {
+    testWidgets('finds Import a folder (#1295)', (tester) async {
       await search(tester, 'import a folder');
       expect(
         find.byKey(const Key('settings-search-import-folder-setting')),
@@ -569,18 +1052,15 @@ void main() {
     ) async {
       await search(tester, 'trash');
       expect(tester.takeException(), isNull);
-      final keys = tester
-          .widgetList<ListTile>(find.byType(ListTile))
-          .map((tile) => tile.key)
-          .whereType<Key>()
-          .toList();
+      final keys = [
+        for (final widget in tester.allWidgets)
+          if (widget.key case ValueKey<String>(:final value)
+              when value.startsWith('settings-search-') &&
+                  !_searchChrome.contains(value))
+            value,
+      ];
       expect(keys, isNotEmpty);
       expect(keys.toSet().length, keys.length, reason: '$keys');
-    });
-
-    testWidgets('nothing matching reads as zero', (tester) async {
-      await search(tester, 'zzz-no-such-setting');
-      expect(find.text(AppStrings.settingsSearchResults(0)), findsOne);
     });
 
     // The index and the screens name each row through `SettingsKeys`, so
@@ -594,34 +1074,31 @@ void main() {
       final context = tester.element(
         find.byKey(const Key('settings-search-field')),
       );
+      // The phone's way in: the area's own screen, pushed.
+      final areas = settingsAreas(
+        controller: controller,
+        spellCheck: null,
+        transcription: null,
+        keyboardAttached: true,
+      );
       final entries = settingsSearchEntries(
         controller: controller,
-        transcription: null,
-        spellCheck: null,
+        areas: areas,
         libraryName: 'Notes',
-        context: context,
-        flashHome: (_) {},
-        // The phone's way in: the area's own screen, pushed.
-        openArea: (area, row) => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => settingsAreas(
-              controller: controller,
-              spellCheck: null,
-              transcription: null,
-              keyboardAttached: true,
-            ).firstWhere((a) => a.id == area).build(row),
-          ),
-        ),
       );
       expect(entries, isNotEmpty);
 
       for (final entry in entries) {
-        if (entry.onHome) {
-          // Maintenance actions sit on the home itself.
+        if (entry.isArea) continue;
+        final area = areas.where((a) => a.id == entry.areaId).firstOrNull;
+        if (area == null) {
+          // Switching and closing the library sit on the home itself.
           expect(find.byKey(entry.rowKey), findsOneWidget, reason: entry.title);
           continue;
         }
-        entry.open();
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => area.build(entry.rowKey)),
+        );
         await tester.pumpAndSettle();
         expect(find.byKey(entry.rowKey), findsOneWidget, reason: entry.title);
         await tester.pageBack();
@@ -629,4 +1106,47 @@ void main() {
       }
     });
   });
+
+  testWidgets('a highlighted row flashes once: come back to by hand, it does '
+      'not take the list again', (tester) async {
+    const target = Key('row-5');
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SettingsHighlight(
+            target: target,
+            child: ListView.builder(
+              itemCount: 100,
+              itemBuilder: (_, i) => HighlightRow(
+                key: Key('row-$i'),
+                child: const SizedBox(height: 100),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final position = tester
+        .state<ScrollableState>(find.byType(Scrollable))
+        .position;
+    Future<void> scrollTo(double pixels) async {
+      position.jumpTo(pixels);
+      await tester.pumpAndSettle();
+    }
+
+    await scrollTo(5000);
+    expect(find.byKey(target), findsNothing);
+    // Built again, below the screen's top but not where the flash puts it.
+    await scrollTo(200);
+    expect(find.byKey(target), findsOne);
+    expect(position.pixels, 200);
+  });
 }
+
+/// The keys of the search that are not results.
+const _searchChrome = {
+  'settings-search-field',
+  'settings-search-clear',
+  'settings-search-count',
+};

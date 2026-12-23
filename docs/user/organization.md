@@ -8,7 +8,7 @@ Deletes go to `.trash/` (soft delete) or remove the file permanently
 
 **The Trash screen.** It opens from the trash item at the foot of the
 rail (on a phone, the **Trash** row of More) and from *Settings → Trash and
-history → Trash*. Each item shows its name, the folder it was deleted
+history → Open the trash*. Each item shows its name, the folder it was deleted
 from (*was at …*, or *was in the library root*) and the day it went.
 **Restore** puts it back where it was; **Delete permanently** removes it
 for good, after asking; **Empty** (tooltip **Empty trash**) deletes
@@ -427,7 +427,7 @@ While it is on:
   count says so — unlike the desktop's own marks above, which a folded
   folder lets go of. A row deleted or moved away is let go of in both.
 
-**Checkboxes always visible (desktops).** **Settings → Appearance →
+**Checkboxes always visible (desktops).** **Settings → Look and reading →
 Checkboxes always visible** (off by default, kept on this device) puts a check
 box at the end of every row of the Notes list, in a slot of its own, and of
 every tile of the grid. A click on the box marks or unmarks the row; a plain
@@ -496,7 +496,7 @@ that folder while it is the pane on screen.
 
 ## Where new notes and folders go
 
-One library setting, **Settings → Editor → New notes and folders go to**
+One library setting, **Settings → Folders and paths → New notes and folders go to**
 (`newItemLocation`, see [settings](settings.md)), decides where a new note
 or folder is made when nothing else names the place:
 
@@ -741,7 +741,7 @@ library.
   jumps within it, a web link opens in the browser.
 - Books have **a look of their own**, apart from the notes: **Aa** (on
   the book's row on a tablet and a desktop, in its **⋯** sheet on a
-  phone) opens it, and so does Settings → Appearance →
+  phone) opens it, and so does Settings → Look and reading →
   **Book appearance**, on the same values. **Theme** is any of the app's
   themes, your own included, or *Same as the app*; **Brightness** is
   light, dark, the system's, or the app's; the **font** is Literata (a
@@ -838,7 +838,7 @@ library.
 - **The clock and the battery**: full screen has no system status bar, so
   the book can carry the time of day and the battery level in its place.
   Each has its own switch — **Time in full screen** and **Battery in full
-  screen** — in **Settings → Appearance** under the books' look, and in
+  screen** — in **Settings → Look and reading** under the books' look, and in
   the **Aa** sheet while a book is open, so the change shows at once. The
   two sit in a small line at the top, where the status bar was, the clock
   at one end and the battery at the other, and keep up as the book is
@@ -987,7 +987,7 @@ read safely is refused with a message.
   book's, and synced with it.
 - **The comics' look** is their own, apart from the books': the look
   button on the comic's row (in its **⋯** sheet on a phone) opens it, and
-  so does Settings → Appearance → **Comic appearance**. At the top,
+  so does Settings → Look and reading → **Comic appearance**. At the top,
   **Applies to** says what a change touches:
   - **All comics in this library**: theme and brightness, how the pages
     are read (one at a time or the stream), how wide the stream's pages are,
@@ -1445,7 +1445,7 @@ Android, are
 - **Its look is its own**: the **Aa** button opens the same sheet, and the
   choices are kept on this device for the books read this way. The first
   time, the look is the one that showed when the book opened — the open
-  library's, or the default. **Settings → Appearance → Book appearance** is
+  library's, or the default. **Settings → Look and reading → Book appearance** is
   the library's and is left as it was.
 - **No annotations, no highlights, no link to a place.** They need a note
   beside the book and a link by its place in the library, and a book
@@ -1584,7 +1584,7 @@ become notes of the library: editable, searchable, linkable, and exportable to a
 **Convert…** is in the book's own **⋯** sheet in the reader, in the
 tree's menu on an `.epub` row and in the menu of marked rows, in the palette
 (*Convert a book…*, which converts the book on screen or the one selected, and
-otherwise asks for a file), in *Settings → Maintenance* (a book outside
+otherwise asks for a file), in *Settings → Import, convert, export* (a book outside
 the library), on the row of a
 [book opened from outside a library](#a-book-opened-from-outside-a-library),
 and it is what dropping a book on the window while a library is open, and
@@ -1653,7 +1653,7 @@ browser's *Save page as* writes — can become a note of the library:
 editable, searchable, linkable. **Convert…** is in the tree's
 menu on such a row and in the menu of marked rows, in the palette
 (*Convert a web page…*, which converts the page on screen or the one
-selected, and otherwise asks for a file), in *Settings → Maintenance*
+selected, and otherwise asks for a file), in *Settings → Import, convert, export*
 (**Convert a web page…**, for a file outside the library), and it is what
 the **Convert** choice of a [drop on the window](#dropping-files-on-the-window)
 does, and what sharing a page to Niman, or opening it with Niman, does
@@ -1717,7 +1717,7 @@ Choose **EPUB** or **PDF** in the dialog and the page becomes that file
 instead of a note — no note is left in the library. The page is converted as
 above, into a scratch folder outside the library, and the note it made is
 made as a note's own [EPUB or PDF](export.md#what-each-format-is) is: the same page,
-the same paper (**Settings → Export**), the same browser engine for the PDF —
+the same paper (**Settings → Import, convert, export**), the same browser engine for the PDF —
 and, on a desktop with none, the same warning that the pages would be a
 picture — and the same working dialog with its stop. The scratch folder is
 removed when the export ends, whether it was written, stopped or failed.
@@ -1817,7 +1817,7 @@ A folder outside the library — a site saved for offline reading, another
 app's HTML export, a pile of Markdown — becomes a folder of notes. It starts
 from a **drop on the window** (Linux, Windows and macOS; see
 [Dropping files on the window](#dropping-files-on-the-window)) and from
-*Settings → Maintenance → Import a folder*, which picks the folder on every
+*Settings → Import, convert, export → Import a folder*, which picks the folder on every
 platform ([platforms](platforms.md) says how on Android
 and iOS). The offer names the folder and says what it will make — "its
 Markdown files (12) are copied and its web pages (30) converted into
@@ -1875,7 +1875,7 @@ look through — is refused before anything is converted.
 ## Importing a Notion export
 
 Notion's **Export → Markdown & CSV** downloads a zip of pages. *Settings
-→ Maintenance → Import Notion export* picks that zip, and so does sharing
+→ Import, convert, export → Import Notion export* picks that zip, and so does sharing
 it to Niman on Android or dropping it on the window on the desktop. The
 pages land in a new folder of the library named after the export: the
 page id goes from every name (`Roadmap 4a1b…​.md` is `Roadmap.md`), each

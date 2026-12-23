@@ -11,9 +11,9 @@ account, no format of ours to get back in. The originals always stay.
 note, a folder, a book (`.epub`) or a saved web page (`.html`) — in the tree's
 empty space (the library's, or the folder shown in the grid), in the menu and
 the bar of [marked rows](organization.md#the-tree), in the palette, in
-**Settings → Export**, in the reader's **⋯** sheet and on a book or a page
+**Settings → Import, convert, export**, in the reader's **⋯** sheet and on a book or a page
 opened from outside the library. A drop of web pages on the window, a book or a
-page shared to Niman, and the pickers in **Settings → Maintenance** (*Convert a
+page shared to Niman, and the pickers on that same page of the settings (*Convert a
 book…*, *Convert a web page…*) open the same dialog with what they were handed.
 
 It asks three things, each only when there is a choice:
@@ -91,7 +91,7 @@ A note made into a file, in any of these ways:
   in as a `data:image/svg+xml` URI); a picture of another type stays as
   the note wrote it rather than breaking the page.
 - **PDF** — the same page printed: on the paper picked in **Settings →
-  Export** (A4 unless another is), its paper style, its formulas and
+  Import, convert, export** (A4 unless another is), its paper style, its formulas and
   pictures in place. The machine prints it with its own browser — Edge on
   Windows, a Chromium-family browser on Linux (Chromium, Chrome, Brave,
   Vivaldi, Helium), the system WebView on Android, WebKit on a Mac or an

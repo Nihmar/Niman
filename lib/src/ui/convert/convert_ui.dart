@@ -1,8 +1,8 @@
-/// The screen a conversion shows things over (#1548): where it was asked from
-/// while that is there, the app's own when it is not.
+/// The screen a conversion, an import or a re-index shows things over (#1548):
+/// where it was asked from while that is there, the app's own when it is not.
 library;
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 
 /// A run goes on for minutes, under a card, after the settings window, the
 /// book's sheet or the pane it was started from has been closed. What it still
@@ -27,6 +27,13 @@ final class ConvertUi {
     final here = now;
     if (!here.mounted) return null;
     return await show(here);
+  }
+
+  /// Says [message] in a snack bar, over [now].
+  void say(String message) {
+    if (!alive) return;
+    ScaffoldMessenger.maybeOf(now)
+        ?.showSnackBar(SnackBar(content: Text(message)));
   }
 
   /// Whether there is anything to show over: the app itself is gone when the

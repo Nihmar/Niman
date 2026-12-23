@@ -1,120 +1,100 @@
-import 'package:flutter/widgets.dart';
 import 'package:niman/src/core/settings/books_switch.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/navigation_layout.dart';
+import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/ui/feature_names.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/settings_keys.dart';
-import 'package:niman/src/ui/settings_search_entry.dart';
+import 'package:niman/src/ui/settings_search_row.dart';
 import 'package:niman/src/ui/settings_search_scope.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/strings.dart';
-import 'package:niman/src/ui/trash.dart';
 
 /// The settings search's rows of the library's own areas (#104):
-/// Folders, Navigation, Features, Journal, Trash and history, Study and
-/// Catalogs, in the order the search lists them.
-List<SettingsSearchEntry> librarySearchEntries(SettingsSearchScope scope) {
+/// Folders, Navigation, Features, Journal and calendar, Trash and history,
+/// Index and search, Study and Catalogs, in the order the search lists them.
+List<SettingsSearchRow> librarySearchRows(SettingsSearchScope scope) {
   final controller = scope.controller;
-  void pushFolders(Key row) => scope.openArea(SettingsAreaId.folders, row);
-  void pushJournal(Key row) => scope.openArea(SettingsAreaId.journal, row);
-  void pushTrash(Key row) => scope.openArea(SettingsAreaId.trashHistory, row);
-  void pushStudy(Key row) => scope.openArea(SettingsAreaId.study, row);
-  void pushSearch(Key row) => scope.openArea(SettingsAreaId.search, row);
-  void pushCatalogs(Key row) => scope.openArea(SettingsAreaId.catalogs, row);
-  void pushNavigation(Key row) =>
-      scope.openArea(SettingsAreaId.navigation, row);
   final ops = controller.ops;
-  final folders = scope.libraryArea(AppStrings.settingsAreaFolders);
-  final journal = scope.libraryArea(AppStrings.paletteGroupJournal);
-  final trashHistory = scope.libraryArea(AppStrings.settingsAreaTrashHistory);
-  final study = scope.libraryArea(AppStrings.tabStudy);
-  final search = scope.libraryArea(AppStrings.tabSearch);
-  final catalogs = scope.libraryArea(AppStrings.shelfCatalogs);
-  final navigation = scope.libraryArea(AppStrings.settingsAreaNavigation);
-  final featuresArea = scope.libraryArea(AppStrings.featuresTitle);
   return [
-    SettingsSearchEntry(
+    SettingsSearchRow(
+      title: AppStrings.newItemLocationTitle,
+      rowKey: SettingsKeys.newItemLocation,
+      value: () async =>
+          switch (await controller.librarySettings.newItemLocation) {
+            NewItemLocation.libraryRoot => AppStrings.newItemLocationRoot,
+            NewItemLocation.openNoteFolder =>
+              AppStrings.newItemLocationOpenNote,
+          },
+      areaId: SettingsAreaId.folders,
+    ),
+    SettingsSearchRow(
       title: AppStrings.listFolderTitle,
-      area: folders,
       rowKey: SettingsKeys.listFolder,
       value: () async => ops == null ? null : await ops.listNoteFolder,
       areaId: SettingsAreaId.folders,
-      open: () => pushFolders(SettingsKeys.listFolder),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.templateFolderTitle,
-      area: folders,
       rowKey: SettingsKeys.templateFolder,
       value: () async => ops == null ? null : await ops.templateFolder,
       areaId: SettingsAreaId.folders,
-      open: () => pushFolders(SettingsKeys.templateFolder),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.templateHelpTitle,
-      area: folders,
       rowKey: SettingsKeys.templateHelp,
-      value: scope.noValue,
       areaId: SettingsAreaId.folders,
-      open: () => pushFolders(SettingsKeys.templateHelp),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.attachmentsFolderTitle,
-      area: folders,
       rowKey: SettingsKeys.attachmentsFolder,
       value: () async => ops == null ? null : await ops.attachmentsFolder,
       areaId: SettingsAreaId.folders,
-      open: () => pushFolders(SettingsKeys.attachmentsFolder),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.annotationsFolderTitle,
-      area: folders,
       rowKey: SettingsKeys.annotationsFolder,
       value: () async => ops == null ? null : await ops.annotationsFolder,
       areaId: SettingsAreaId.folders,
-      open: () => pushFolders(SettingsKeys.annotationsFolder),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.captureFolderTitle,
-      area: folders,
       rowKey: SettingsKeys.captureFolder,
       value: () async => ops == null ? null : await ops.captureFolder,
       areaId: SettingsAreaId.folders,
-      open: () => pushFolders(SettingsKeys.captureFolder),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.exportOpensInTitle,
-      area: folders,
       rowKey: SettingsKeys.exportFolder,
       value: () async => AppStrings.exportFolderName(
         await scope.controller.librarySettings.exportFolder,
       ),
       areaId: SettingsAreaId.folders,
-      open: () => pushFolders(SettingsKeys.exportFolder),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.quickNoteTitle,
-      area: folders,
       rowKey: SettingsKeys.quickNote,
       value: () async => ops == null
           ? null
           : (await ops.quickNotePath) ?? AppStrings.quickNoteUnset,
       areaId: SettingsAreaId.folders,
-      open: () => pushFolders(SettingsKeys.quickNote),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
+      title: AppStrings.libraryPathTitle,
+      areaId: SettingsAreaId.folders,
+      rowKey: SettingsKeys.libraryPath,
+      value: () async => controller.root,
+    ),
+    SettingsSearchRow(
       title: AppStrings.navigationScopeDevice,
-      area: navigation,
       rowKey: SettingsKeys.navigationScope,
       value: () async => ops == null
           ? null
           : scope.onOff(on: (await ops.navigation).device != null),
       areaId: SettingsAreaId.navigation,
-      open: () => pushNavigation(SettingsKeys.navigationScope),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.navigationStart,
-      area: navigation,
       rowKey: SettingsKeys.navigationStart,
       value: () async {
         if (ops == null) return null;
@@ -124,80 +104,59 @@ List<SettingsSearchEntry> librarySearchEntries(SettingsSearchScope scope) {
         );
       },
       areaId: SettingsAreaId.navigation,
-      open: () => pushNavigation(SettingsKeys.navigationStart),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.navigationPhoneBar,
-      area: navigation,
       rowKey: SettingsKeys.navigationPhoneBar,
-      value: scope.noValue,
       areaId: SettingsAreaId.navigation,
-      open: () => pushNavigation(SettingsKeys.navigationPhoneBar),
     ),
     // The switches of Features (#1109): found by their names, and opened
     // with their row flashed. The value is what the library does, so a
     // child whose parent is off reads Off.
     for (final feature in LibraryFeature.values)
-      SettingsSearchEntry(
+      SettingsSearchRow(
         title: featureName(feature),
-        area: featuresArea,
         rowKey: SettingsKeys.featureRow(feature),
         value: () async => scope.onOff(
           on: controller.librarySettings.features.value.isOn(feature),
         ),
         areaId: SettingsAreaId.features,
-        open: () => scope.openArea(
-          SettingsAreaId.features,
-          SettingsKeys.featureRow(feature),
-        ),
       ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.journalFolderTitle,
-      area: journal,
       rowKey: SettingsKeys.journalFolder,
       value: () async => ops == null ? null : (await ops.journal).folder,
       areaId: SettingsAreaId.journal,
-      open: () => pushJournal(SettingsKeys.journalFolder),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.journalEntryNameTitle,
-      area: journal,
       rowKey: SettingsKeys.journalEntryName,
       value: () async => ops == null ? null : (await ops.journal).entryName,
       areaId: SettingsAreaId.journal,
-      open: () => pushJournal(SettingsKeys.journalEntryName),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.journalTemplateTitle,
-      area: journal,
       rowKey: SettingsKeys.journalTemplate,
       value: () async => ops == null
           ? null
           : (await ops.journal).template ?? AppStrings.journalTemplateNone,
       areaId: SettingsAreaId.journal,
-      open: () => pushJournal(SettingsKeys.journalTemplate),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.journalDayStartTitle,
-      area: journal,
       rowKey: SettingsKeys.journalDayStart,
-      value: scope.noValue,
       areaId: SettingsAreaId.journal,
-      open: () => pushJournal(SettingsKeys.journalDayStart),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.journalCalendarNewTabTitle,
-      area: journal,
       rowKey: SettingsKeys.journalCalendarNewTab,
       value: () async => ops == null
           ? null
           : scope.onOff(on: (await ops.journal).calendarNewTab),
       areaId: SettingsAreaId.journal,
-      open: () => pushJournal(SettingsKeys.journalCalendarNewTab),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.journalEventTimesTitle,
-      area: journal,
       rowKey: SettingsKeys.journalEventTimes,
       value: () async => ops == null
           ? null
@@ -205,40 +164,67 @@ List<SettingsSearchEntry> librarySearchEntries(SettingsSearchScope scope) {
           ? AppStrings.journalEventTimesClock
           : AppStrings.journalEventTimesWritten,
       areaId: SettingsAreaId.journal,
-      open: () => pushJournal(SettingsKeys.journalEventTimes),
     ),
-    SettingsSearchEntry(
-      title: AppStrings.trashTitle,
-      area: trashHistory,
+    SettingsSearchRow(
+      title: AppStrings.icsImportTitle,
+      keywords: 'ICS',
+      rowKey: SettingsKeys.icsImport,
+      areaId: SettingsAreaId.journal,
+    ),
+    SettingsSearchRow(
+      title: AppStrings.icsExportTitle,
+      keywords: 'ICS',
+      rowKey: SettingsKeys.icsExport,
+      areaId: SettingsAreaId.journal,
+    ),
+    SettingsSearchRow(
+      title: AppStrings.reminderShowTokensTitle,
+      keywords:
+          '${AppStrings.settingsSectionReminders}, '
+          '${AppStrings.settingsWordsReminders}',
+      rowKey: SettingsKeys.reminderShowTokens,
+      value: () async =>
+          scope.onOff(on: await controller.librarySettings.reminderShowTokens),
+      areaId: SettingsAreaId.journal,
+    ),
+    SettingsSearchRow(
+      title: AppStrings.trashUseTitle,
       rowKey: SettingsKeys.trash,
       value: () async =>
           ops == null ? null : scope.onOff(on: await ops.trashEnabled),
       areaId: SettingsAreaId.trashHistory,
-      open: () => pushTrash(SettingsKeys.trash),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.trashAutoEmptyTitle,
-      area: trashHistory,
       rowKey: SettingsKeys.trashAutoEmpty,
       value: () async => AppStrings.trashAutoEmptyValue(
         await controller.librarySettings.trashAutoEmptyDays,
       ),
       areaId: SettingsAreaId.trashHistory,
-      open: () => pushTrash(SettingsKeys.trashAutoEmpty),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.searchBooksTitle,
-      area: search,
+      keywords: 'PDF, EPUB',
       rowKey: SettingsKeys.searchBooks,
       value: () async => scope.onOff(
         on: controller.librarySettings.searchBooks.value == BooksSwitch.on,
       ),
-      areaId: SettingsAreaId.search,
-      open: () => pushSearch(SettingsKeys.searchBooks),
+      areaId: SettingsAreaId.searchIndex,
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
+      title: AppStrings.reindexTitle,
+      keywords: AppStrings.settingsWordsIndex,
+      rowKey: SettingsKeys.reindex,
+      areaId: SettingsAreaId.searchIndex,
+    ),
+    SettingsSearchRow(
+      title: AppStrings.rebuildIndexTitle,
+      keywords: AppStrings.settingsWordsIndex,
+      rowKey: SettingsKeys.rebuildIndex,
+      areaId: SettingsAreaId.searchIndex,
+    ),
+    SettingsSearchRow(
       title: AppStrings.catalogDownloadFolderTitle,
-      area: catalogs,
       rowKey: SettingsKeys.booksFolder,
       value: () async {
         final folder =
@@ -248,70 +234,54 @@ List<SettingsSearchEntry> librarySearchEntries(SettingsSearchScope scope) {
         return folder.isEmpty ? AppStrings.booksFolderDefault : folder;
       },
       areaId: SettingsAreaId.catalogs,
-      open: () => pushCatalogs(SettingsKeys.booksFolder),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.shelfAddCatalog,
-      area: catalogs,
       rowKey: SettingsKeys.catalogs,
-      value: scope.noValue,
       areaId: SettingsAreaId.catalogs,
-      open: () => pushCatalogs(SettingsKeys.catalogs),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.settingsNewCardsPerDay,
-      area: study,
       rowKey: SettingsKeys.newCardsPerDay,
       value: () async => '${await controller.librarySettings.newCardsPerDay}',
       areaId: SettingsAreaId.study,
-      open: () => pushStudy(SettingsKeys.newCardsPerDay),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.settingsSuspendLeeches,
-      area: study,
       rowKey: SettingsKeys.suspendLeeches,
       value: () async =>
           scope.onOff(on: await controller.librarySettings.suspendLeeches),
       areaId: SettingsAreaId.study,
-      open: () => pushStudy(SettingsKeys.suspendLeeches),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.settingsResetAllReviews,
-      area: study,
       rowKey: SettingsKeys.resetAllReviews,
-      value: scope.noValue,
       areaId: SettingsAreaId.study,
-      open: () => pushStudy(SettingsKeys.resetAllReviews),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.historyVersionsTitle,
-      area: trashHistory,
       rowKey: SettingsKeys.historyVersions,
       value: () async => AppStrings.historyVersionsValue(
         await controller.librarySettings.historyVersions,
       ),
       areaId: SettingsAreaId.trashHistory,
-      open: () => pushTrash(SettingsKeys.historyVersions),
     ),
-    SettingsSearchEntry(
+    SettingsSearchRow(
       title: AppStrings.historyIntervalTitle,
-      area: trashHistory,
+      areaId: SettingsAreaId.trashHistory,
       rowKey: SettingsKeys.historyInterval,
       value: () async => AppStrings.historyIntervalValue(
         await controller.librarySettings.historyIntervalMinutes,
       ),
-      open: () => pushTrash(SettingsKeys.historyInterval),
     ),
-    // What empties the trash for good lands on the screen that
-    // holds it.
-    SettingsSearchEntry(
-      title: AppStrings.trashDeletePermanently,
-      area: trashHistory,
-      // Its own key: the trash toggle's would make two results in one
-      // list share an identity, and this one opens a different screen.
-      rowKey: SettingsKeys.trashEmptyAction,
-      value: scope.noValue,
-      open: () => scope.push(TrashScreen(controller: controller)),
+    // The way into the trash, where what is in it is deleted for good.
+    SettingsSearchRow(
+      title: AppStrings.trashOpenTitle,
+      areaId: SettingsAreaId.trashHistory,
+      rowKey: SettingsKeys.openTrash,
+      keywords:
+          '${AppStrings.trashDeletePermanently}, '
+          '${AppStrings.trashEmptyAction}',
     ),
   ];
 }

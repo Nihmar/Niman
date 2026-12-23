@@ -2,12 +2,12 @@
 
 One note per day, made the first time you open that day.
 
-The journal is one of the [Features](features.md). Switched off, entries stay ordinary notes and Settings has no Journal area. The day's events need the Calendar feature and the day's due tasks the Todo feature.
+The journal is one of the [Features](features.md). Switched off, entries stay ordinary notes and the journal's rows leave Settings. The day's events need the Calendar feature and the day's due tasks the Todo feature.
 
 An entry is an ordinary note: it lives in the library like any other,
 syncs, is found by search and links to and from other notes. What makes
 it an entry is where it is and what it is called, set in **Settings →
-Journal** and kept in the library's `settings.json`, so they
+Journal and calendar** and kept in the library's `settings.json`, so they
 travel with it (see [settings](settings.md)). The entry name shows today's
 entry as you type it, and a name that cannot make one entry per day is
 not saved:
@@ -57,7 +57,7 @@ The week starts on the system's first day — the one its region uses,
 whatever language the app or the system speaks (English set for Germany
 starts on Monday; on Windows, the first day the region settings name) —
 or on the day the library sets in
-**Settings → Appearance → First day of the week**; the task date panel
+**Settings → Look and reading → First day of the week**; the task date panel
 and the date picker follow the same day.
 
 - **Desktop** (a window wide enough for the side panel): the *Journal*
@@ -136,7 +136,7 @@ to that day's page.
 ### Which tab an entry opens in
 
 An entry opened from the calendar takes the place of the note in the
-current tab. With **Settings → Journal → Calendar → Open entries in a new
+current tab. With **Settings → Journal and calendar → Calendar → Open entries in a new
 tab** on, it gets a tab of its own in the focused pane and the note stays
 open in its tab. The setting belongs to the library and travels with it.
 
@@ -166,7 +166,7 @@ calendar file and `done.txt`:
   February finds only the leap years.
 - **Weekly review**: a week at a time — the week of today at first, the
   arrows moving by weeks, the first day being the library's
-  (**Settings → Appearance → First day of the week**) — with each day's
+  (**Settings → Look and reading → First day of the week**) — with each day's
   entry (its first words; a tap opens it), its events from
   [calendar.txt](#the-days-events) and the tasks completed on it
   (`done.txt`). Days with none of the three are left out; a week with
@@ -185,7 +185,7 @@ has its events shown where the day is read: in the dock's journal pane, on
 the Journal's day page and in the phone's day card, in an **Events** section above **Due**, with the
 day's goals — the week's, the month's, the year's — as a header over them
 (`Week 42`, `October`, `2026`), in the goal green a goal's head wears in
-`calendar.txt`. **Settings → Journal → Calendar → Event times** reads an
+`calendar.txt`. **Settings → Journal and calendar → Calendar → Event times** reads an
 event's time as the file writes it (`9-12`) or as a clock (`09:00–12:00`,
 in the device's own zone, a `Z` time included); the setting never changes
 the file.
@@ -226,7 +226,7 @@ events, and opens the journal on that day.
 
 ## Import and export (.ics)
 
-**Settings → Maintenance → Import events from an .ics file** adds the
+**Settings → Journal and calendar → Import events from an .ics file** adds the
 events of a calendar file — from Google Calendar, Apple Calendar,
 Outlook, Thunderbird — to `calendar.txt`; **Export events as an .ics
 file** writes them out, all of them or the days of a range you pick (a

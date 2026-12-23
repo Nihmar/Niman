@@ -28,7 +28,7 @@ final UpdateAvailable _update = UpdateAvailable(
 Finder _downloadRow() => find.byKey(const Key('settings-update-download'));
 
 bool _enabled(WidgetTester tester) =>
-    tester.widget<SettingsActionRow>(_downloadRow()).enabled;
+    tester.widget<SettingsActionRow>(_downloadRow()).disabledNote == null;
 
 void main() {
   testWidgets('the banner clears the status bar', (tester) async {
@@ -64,19 +64,24 @@ void main() {
     var downloads = 0;
     await tester.pumpWidget(
       MaterialApp(
-        home: SettingsUpdatesScreen(
-          controller: session,
-          checkUpdate: () async => _update,
-          downloadUpdate: (_, _) async {
-            downloads++;
-            return false;
-          },
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: SettingsUpdatesSection(
+              controller: session,
+              checkUpdate: () async => _update,
+              downloadUpdate: (_, _) async {
+                downloads++;
+                return false;
+              },
+            ),
+          ),
         ),
       ),
     );
     await tester.pumpAndSettle();
     expect(_downloadRow(), findsOne, reason: 'there before any check');
     expect(_enabled(tester), isFalse, reason: 'nothing found yet');
+    expect(find.text(AppStrings.updateNoneFound), findsOne);
     await tester.tap(_downloadRow());
     await tester.pumpAndSettle();
     expect(downloads, 0, reason: 'off, it fetches nothing');
@@ -95,10 +100,14 @@ void main() {
   testWidgets('up to date leaves Download off', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
-        home: SettingsUpdatesScreen(
-          controller: FakeLibrarySession(),
-          checkUpdate: () async => null,
-          downloadUpdate: (_, _) async => false,
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: SettingsUpdatesSection(
+              controller: FakeLibrarySession(),
+              checkUpdate: () async => null,
+              downloadUpdate: (_, _) async => false,
+            ),
+          ),
         ),
       ),
     );
@@ -114,10 +123,14 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
-        home: SettingsUpdatesScreen(
-          controller: FakeLibrarySession()..pendingUpdate = _update,
-          checkUpdate: () async => null,
-          downloadUpdate: (_, _) async => false,
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: SettingsUpdatesSection(
+              controller: FakeLibrarySession()..pendingUpdate = _update,
+              checkUpdate: () async => null,
+              downloadUpdate: (_, _) async => false,
+            ),
+          ),
         ),
       ),
     );
@@ -154,12 +167,16 @@ void main() {
       var checks = 0;
       await tester.pumpWidget(
         MaterialApp(
-          home: SettingsUpdatesScreen(
-            controller: FakeLibrarySession(),
-            checkUpdate: () async {
-              checks++;
-              return _update;
-            },
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: SettingsUpdatesSection(
+                controller: FakeLibrarySession(),
+                checkUpdate: () async {
+                  checks++;
+                  return _update;
+                },
+              ),
+            ),
           ),
         ),
       );
@@ -180,7 +197,11 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
-        home: SettingsUpdatesScreen(controller: FakeLibrarySession()),
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: SettingsUpdatesSection(controller: FakeLibrarySession()),
+          ),
+        ),
       ),
     );
     await tester.pumpAndSettle();

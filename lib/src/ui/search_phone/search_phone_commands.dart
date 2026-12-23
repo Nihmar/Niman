@@ -89,7 +89,7 @@ final class _SearchPhoneCommandListState extends State<SearchPhoneCommandList> {
             if (settings.isNotEmpty) PaletteHeading(AppStrings.tabSettings),
             for (final setting in settings)
               _row(
-                'setting-${setting.title}',
+                'setting-${setting.target}',
                 PaletteSettingChoice(setting),
                 PaletteSettingLine(setting: setting),
               ),

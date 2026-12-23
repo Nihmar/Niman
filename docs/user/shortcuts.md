@@ -326,8 +326,9 @@ opens with two fingers dragged down, with the ⚡ on the Search page's
 bar, or from an open note's ⋮ menu.
 
 Settings → **Keyboard shortcuts** lists every command, with its keys or
-with *No shortcut*, and is where they change. Settings → **Commands** is
-the palette's reference: the same commands, with when each one can run —
+with *No shortcut*, and is where they change. **Commands**, in
+Settings → Help and info, is the palette's reference: the same commands,
+with when each one can run —
 the palette and the keys offer a command only where it can, so one that
 needs an open note is not there without one, and one that works on a
 note's text (preview, tidy, history) is not there with a picture, a PDF
@@ -381,8 +382,9 @@ there.
 - **Remove and restore.** **×** removes a command's shortcut (or a cursor
   key's, which then does nothing). A command with none is still one
   `Ctrl+Shift+P` away in the command palette.
-  **↺** puts back the key Niman ships, and **Restore defaults** puts back
-  every one.
+  **↺** puts back the key Niman ships, and **Restore defaults**, first on the
+  page, puts back every one. On a narrow screen, or with larger text, the key
+  is under the name rather than beside it.
 
 A key you chose wins everywhere, both editors included: Niman looks for
 it before the editor hears the key. The keys as shipped are chosen not

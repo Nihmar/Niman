@@ -241,7 +241,7 @@ demands; the container is `mimetype` (stored, first),
 
 ## The paper (#1285)
 
-A PDF export is printed on the paper picked in **Settings → Export**, one
+A PDF export is printed on the paper picked in **Settings → Import, convert, export**, one
 app-wide setting (`AppPreferences.pdfPaper`, the `pdf_paper` column of
 `app_settings`, schema v34). It is A4 by default, and a name it does not
 know reads as A4.

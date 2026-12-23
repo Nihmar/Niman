@@ -336,7 +336,7 @@ void main() {
     await settle(tester);
     expect(key('more-sheet'), findsNothing);
     expect(key('hidden-tab-back'), findsOneWidget);
-    expect(find.text(AppStrings.settingsSectionAppearance), findsOneWidget);
+    expect(find.text(AppStrings.settingsAreaGeneral), findsOneWidget);
   });
 
   testWidgets('Trash opens the trash page, closing the sheet', (tester) async {

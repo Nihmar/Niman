@@ -20,7 +20,7 @@ release that points at it.
    including a re-cut of a version already released. Commit the two
    together. The changelog ships inside the build and feeds the in-app
    changelog (the launch dialog after an update and the screen under
-   Settings → About), so it must describe the version the tag is about,
+   Settings → Help and info), so it must describe the version the tag is about,
    not the next one.
 2. Tag: `git tag vX.Y.Z`.
 3. Push: `git push origin vX.Y.Z`.

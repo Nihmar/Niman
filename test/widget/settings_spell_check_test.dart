@@ -110,5 +110,13 @@ void main() {
     expect(spell.enabled, isFalse);
     expect(switchRow, findsOne, reason: 'the switch that turned it off stays');
     expect(dictionaryRow, findsOne);
+    // Kept with the library's settings: only changing the spell state, it
+    // was on again at the next launch.
+    expect(await controller.spellCheckEnabled, isFalse);
+
+    await tester.tap(switchRow);
+    await tester.pumpAndSettle();
+    expect(spell.enabled, isTrue);
+    expect(await controller.spellCheckEnabled, isTrue);
   });
 }
