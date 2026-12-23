@@ -324,6 +324,7 @@ final class ConvertFlow {
     showExportProgress(
       context,
       done: running.then<void>((_) {}, onError: (Object _) {}),
+      sheet: true,
       build: (context, {required modal}) =>
           ConvertRunDialog(runner: runner, done: running, closeOnDone: modal),
     );
