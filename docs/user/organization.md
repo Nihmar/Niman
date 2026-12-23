@@ -362,23 +362,49 @@ keys a note would need — on a desktop, where the keyboard is always there
 to the app's own shortcuts — `Alt`+`←`/`→` walk the notes' history and
 `Ctrl`+`Shift`+`PgUp`/`PgDn` the journal — so the walk never shadows one.
 
-On a desktop the tree also takes (#712): `Ctrl`+`Enter` opens the note
-under the cursor in a new tab, and typing a name jumps to the next row that
-starts with it. **Several rows at once:** `Shift`+click marks the rows from
-the cursor's to the one clicked, `Shift`+`↑`/`↓` marks on from the
-keyboard, `Space` marks or unmarks the cursor's row, and `Esc` or a plain
-click lets them go — as does a row leaving the tree. A right click on a
+The tree also takes (#712): `Ctrl`+`Enter` opens the note under the cursor in
+a new tab, and typing a name jumps to the next row that starts with it.
+
+**Several rows at once**, with a mouse and a keyboard, are selected as in the
+system's file manager, in the list and in the grid alike (`⌘` stands for
+`Ctrl` on a Mac):
+
+- **`Shift`+click** selects the rows from the one you picked first to the one
+  clicked, in the order they are on screen, in place of what was selected.
+  Another `Shift`+click starts from the same row, so it can shorten the range
+  or turn it the other way. A folder that is folded counts as its own row
+  alone.
+- **`Ctrl`+click** takes one row more, or lets it go, and opens nothing. With
+  nothing selected yet, the open note or the folder you clicked before — the
+  row that is highlighted — is one of the two; a folder is not when the row
+  clicked is inside it.
+- **`Ctrl`+`Shift`+click** adds a range to what is selected.
+- **`Shift`+the arrows**, `Home`, `End`, `PgUp` and `PgDn` do as `Shift`+click
+  from the keyboard, **`Ctrl`+`A`** takes every row on screen (every tile of
+  the folder, in the grid), and `Space` takes the cursor's row or lets it go.
+- **`Esc`**, a plain click on a row, which opens it, or a click on the empty
+  space lets them all go — as does a row leaving the tree, a folder folded
+  over it, or, in the grid, another folder shown.
+
+While rows are selected this way the open note is highlighted only if it is
+one of them. A note still opens in a new tab with a middle click, a double
+click, `Ctrl`+`Enter` or its menu. A pinned note's copy above the tree is not
+selected: `Ctrl`+click on it opens a new tab.
+
+A right click on a
 marked row opens their menu — *Selected: N*, **Pin** (the marked
 Markdown notes; **Unpin** when they all are), **Convert…** (everything
 marked, from anywhere in the tree: notes, folders, books and web pages, in
 one [Convert](export.md#convert) dialog and one run — a format for each
 kind, one file a note, a book or a zip), **Move…** into one folder, **Duplicate** (the marked files,
 each beside itself; a folder is not copied), **Delete** — and `Delete`
-with the cursor on a marked row deletes them all; on any other row it
-deletes that row alone, and the marks let go. Into the trash, one **Undo**
+with the cursor on a marked row, or on one you just let go of, deletes the
+marked ones; on a row the cursor was moved to it deletes that row alone, and
+the marks let go. Into the trash, one **Undo**
 brings them all back. (A file's own notes stay where they are in that case:
 the question about them is asked for one file at a time.) The same rows can
-be marked with the selection below, by any hand on any screen.
+be marked with the selection below, by any hand on any screen; on a phone or a
+tablet with a mouse or a keyboard, the clicks and keys above start it.
 
 **Selecting several rows (#1549).** A long press on a row opens its menu, and
 **Select** — the first entry, on a note and on a folder, in the list and in
@@ -396,7 +422,8 @@ While it is on:
   still unfolds by its arrow; in the grid, where a folder has no arrow, a
   folder's tile shows a small **Open** arrow in its corner that enters it,
   and a tap on the tile marks it. Unmarking the last row leaves the
-  selection.
+  selection. A mouse's click does as a tap, and with `Shift` or `Ctrl` as
+  above: a range starts from the last row marked.
 - Every row shows a check box at its right end (`check_box` marked, the
   outline when not) in a slot of its own, so the names do not move but for
   the room they have; a marked row has the selected background too, and a
@@ -432,14 +459,15 @@ Checkboxes always visible** (off by default, kept on this device) puts a check
 box at the end of every row of the Notes list, in a slot of its own, and of
 every tile of the grid. A click on the box marks or unmarks the row; a plain
 click on the row opens the note as ever and **keeps** the marks (with the
-setting off, a plain click lets them go). `Shift`+click, `Space` and
-`Shift`+the arrows mark as before, `Esc` lets the marks go, and so does a
-folder folded over them. A right click on a marked row opens the marked rows'
+setting off, a plain click lets them go). The keys and clicks above mark here
+too, a range starting from the last box ticked, and only what is ticked is
+marked: `Ctrl`+click does not add the open note. `Esc` or a click on the empty
+space lets the marks go, and so does a folder folded over them. A right click on a marked row opens the marked rows'
 menu when several are marked; when one is, it is the row's own menu, and the
 marks stay. The grid's tiles do the same: a box in the corner marks, a right
 click or the menu key on one of several marked tiles opens their menu, and
 `Delete` with the cursor on one of them deletes them all (a click on a box
-brings the cursor to the tile); on any other tile the menu is its own, the
+brings the cursor to its row or tile); on any other tile the menu is its own, the
 marks standing, and `Delete` is that tile's alone and lets them go. A mark
 made in the grid under a folder that is folded in the list stays while the
 grid holds the pane, and goes when the list is back, so nothing is deleted out
@@ -451,7 +479,6 @@ menu, shows the note on screen as the tree's row and gives the tree the
 keyboard; its key is `Ctrl`+`Shift`+`R` (`⇧⌘R` on a Mac) — `Ctrl`+`Shift`+`E`,
 the usual one, is the editor's inline code — and Settings → Keyboard
 shortcuts can change it.
-`Ctrl`+click keeps opening a note in a new tab.
 
 ### The grid
 
@@ -471,8 +498,8 @@ Nothing is read from disk to draw a tile — there are no thumbnails, so a
 picture wears its outline icon and a large folder costs the index alone.
 `index.md` is an ordinary note, as everywhere else.
 
-A tap opens a note or enters a folder; `Ctrl`+click or a middle click
-opens a note in a tab of its own. The breadcrumb above the tiles shows
+A tap opens a note or enters a folder; a middle click opens a note in a tab
+of its own. The breadcrumb above the tiles shows
 the way from the library — `Library › Projects › Niman`; **Up** (also
 `Backspace` or `Alt+Up`) leaves for the parent, and a crumb goes straight
 to its folder. At the library's root Up is disabled, not hidden; a narrow
@@ -485,7 +512,8 @@ A click on a folder's tile takes the keyboard, as a folder's row does; a
 click on a note's opens it with the caret in it. The walk is the tree's
 own: the arrows, `Home`/`End` and `PgUp`/`PgDn` move the cursor, `Enter`
 opens or enters, `F2` renames and `Delete` deletes the tile the cursor is
-on. A modified key stays the app's here too.
+on. Several tiles are selected as [several rows](#the-tree) are, by the same
+clicks and keys. Any other modified key stays the app's here too.
 
 Entering a folder writes the move through to the tree: the folder is
 selected and opened there, so switching back to the list finds it. The

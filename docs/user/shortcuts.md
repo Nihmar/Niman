@@ -267,6 +267,10 @@ open** setting:
 - Menu key / `Shift+F10` — open the menu of the row the cursor is on, as a
   right click does
 - `Backspace` / `Alt+Up` — in the grid, up one folder
+- `Shift` with the keys that walk — select the rows or tiles on the way;
+  `Ctrl/⌘+A` — select them all; `Space` — select the one under the cursor, or
+  let it go; `Esc` — let them all go (see
+  [organization](organization.md#the-tree))
 
 A modified key is left to the app's own shortcuts: `Alt+←` / `Alt+→` (`⌘[`
 / `⌘]` on a Mac, where `⌥←` moves by a word) walk the notes' history and `Ctrl/⌘+Shift+PageUp` / `PageDown` the journal,
@@ -431,9 +435,10 @@ the Search page), full width, with the same chips and groups; its last row,
 the same commands and settings itself, under its **Commands** chip, ranked as
 the palette ranks them and run through it ([search](search.md#search-on-a-phone)).
 
-In the file tree, `Ctrl+click` a note (or middle-click its tab to close
-it) to open it in a tab of its own — see
-[editing](editing.md#open-notes-and-tabs).
+In the file tree, middle-click a note, or double-click it, to open it in a tab
+of its own (a middle click on a tab closes it) — see
+[editing](editing.md#open-notes-and-tabs). `Ctrl+click` and `Shift+click`
+select rows — see [organization](organization.md#the-tree).
 
 ## Launcher quick actions (Android and iOS)
 

@@ -50,7 +50,7 @@ already changed something.
   draws its tabs from it at once; the phone's switcher lists the same
   notes.
 - **Opening.** On the desktop, a click in the tree shows a note in the
-  focused pane's tab (`replaceActive`). Ctrl+click, the row menu's Open
+  focused pane's tab (`replaceActive`). A middle click, the row menu's Open
   in new tab and the tab row's + open alongside (`open`). Open to the
   side opens it in the other pane (`openBeside`). On the phone a note
   opened joins the open ones (`follow(alongside: true)`).
