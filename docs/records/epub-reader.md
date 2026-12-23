@@ -906,7 +906,13 @@ it, since not every reader honours that.
 
 **Refused**: what the text editing refuses (DRM, a signature, a zip that is not
 plain), a file that is read-only, and a book with a draft or an editing session
-in any window, whose changes are held against the book's bytes.
+in any window, whose changes are held against the book's bytes. The commands
+are greyed with that reason before anything is asked: `epubRewriteBar` tells it
+from the zip's directory and the drafts, for the Shelf's menu as it opens and
+for the book's page with the rest of the book, read again when its draft
+changes; the reader's **⋯** has it from its own editing
+(`EpubEditHost.rewriteBar`). The write looks again, and its answer is the one
+that counts.
 
 **What follows.** The write is the library's own, so the index hears of it as
 of any file. The Shelf's covers are kept under the file's fingerprint, which
@@ -914,8 +920,14 @@ the size and the last 64 KiB of the zip are part of: the new book has another,
 and its cover is asked for again. Positions, highlights and bookmarks are kept
 by path, chapter and line, and none of them moves.
 
+**From the reader** (#1538) the same two forms open over the book, through one
+callback of the shell (`rewriteOpenBook`): the Shelf's index says its title and
+cover when it has them, and is not made to read the library's books for it.
+
 **The dialog** takes its sources as a list of `CoverPictureSource`: another one
-is another entry in it. There is no undo of its own: like the text editing, it
+is another entry in it. The library's pictures are one of their own, chosen in
+the library's tree, since the system's picker on iOS shows the photos and no
+file. The tree lists every file, and one that is no picture is said to be none. There is no undo of its own: like the text editing, it
 relies on the trash. Dropping a picture on it is not there: the window's drops
 go to the note on screen, and the dialog would need a target of its own.
 
@@ -961,8 +973,8 @@ When nothing changed nothing is written.
 - **The last language** cleared becomes `und`: the format asks for one.
 - **`dcterms:modified`** is set in an EPUB 3, which requires it, and not in an
   EPUB 2, which has none.
-- **The identifier is never touched**, nor offered: the obfuscated fonts are
-  deciphered by it.
+- **The identifier is never touched**: the obfuscated fonts are deciphered by
+  it. The form shows it as text, the ISBN when the book has one.
 - **A description** with markup is shown as text and written only when the text
   changed. Text that would read as markup is written as paragraphs of it.
 
