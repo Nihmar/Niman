@@ -436,6 +436,7 @@ void main() {
       SettingsKeys.smartTypography: 'smartTypography',
       SettingsKeys.cascadeChecklist: 'cascadeChecklist',
       SettingsKeys.frontmatterPanel: 'frontmatterPanel',
+      SettingsKeys.frontmatterPanelInSource: 'frontmatterPanelInSource',
       SettingsKeys.linkPreview: 'linkPreview',
       SettingsKeys.linkType: 'linkType',
       SettingsKeys.linkUpdate: 'linkUpdate',
@@ -975,13 +976,6 @@ void main() {
 
       controller.features.value = off([LibraryFeature.journal]);
       await tester.pumpAndSettle();
-      // The same words again, asked afresh.
-      await tester.enterText(
-        find.byKey(const Key('settings-search-field')),
-        '',
-      );
-      await tester.pumpAndSettle();
-      await search();
       expect(
         find.widgetWithText(ListTile, AppStrings.journalFolderTitle),
         findsNothing,
@@ -1111,6 +1105,42 @@ void main() {
         await tester.pumpAndSettle();
       }
     });
+  });
+
+  testWidgets('a highlighted row flashes once: come back to by hand, it does '
+      'not take the list again', (tester) async {
+    const target = Key('row-5');
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SettingsHighlight(
+            target: target,
+            child: ListView.builder(
+              itemCount: 100,
+              itemBuilder: (_, i) => HighlightRow(
+                key: Key('row-$i'),
+                child: const SizedBox(height: 100),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final position = tester
+        .state<ScrollableState>(find.byType(Scrollable))
+        .position;
+    Future<void> scrollTo(double pixels) async {
+      position.jumpTo(pixels);
+      await tester.pumpAndSettle();
+    }
+
+    await scrollTo(5000);
+    expect(find.byKey(target), findsNothing);
+    // Built again, below the screen's top but not where the flash puts it.
+    await scrollTo(200);
+    expect(find.byKey(target), findsOne);
+    expect(position.pixels, 200);
   });
 }
 

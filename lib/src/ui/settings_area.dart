@@ -34,6 +34,14 @@ final class SettingsHighlight extends StatefulWidget {
       .getInheritedWidgetOfExactType<_SettingsHighlightScope>()
       ?.onFound();
 
+  /// Whether the highlighted row, at [context], is still to flash: once for
+  /// each target, however often its list builds it again.
+  static bool _claim(BuildContext context) =>
+      context
+          .getInheritedWidgetOfExactType<_SettingsHighlightScope>()
+          ?.onClaim() ??
+      false;
+
   @override
   State<SettingsHighlight> createState() => _SettingsHighlightState();
 }
@@ -41,6 +49,9 @@ final class SettingsHighlight extends StatefulWidget {
 final class _SettingsHighlightState extends State<SettingsHighlight> {
   /// Whether the row was built, or the whole list looked through without it.
   bool _done = false;
+
+  /// Whether the row has flashed.
+  bool _flashed = false;
 
   /// Whether a look is waiting for its frame.
   bool _looking = false;
@@ -57,7 +68,13 @@ final class _SettingsHighlightState extends State<SettingsHighlight> {
     if (old.target != widget.target) _seek();
   }
 
+  bool _claim() {
+    if (_flashed) return false;
+    return _flashed = true;
+  }
+
   void _seek() {
+    _flashed = false;
     _done = widget.target == null;
     _look();
   }
@@ -120,6 +137,7 @@ final class _SettingsHighlightState extends State<SettingsHighlight> {
   Widget build(BuildContext context) => _SettingsHighlightScope(
     target: widget.target,
     onFound: () => _done = true,
+    onClaim: _claim,
     child: NotificationListener<ScrollMetricsNotification>(
       onNotification: _onMetrics,
       child: widget.child,
@@ -131,11 +149,13 @@ final class _SettingsHighlightScope extends InheritedWidget {
   const new({
     required this.target,
     required this.onFound,
+    required this.onClaim,
     required super.child,
   });
 
   final Key? target;
   final VoidCallback onFound;
+  final bool Function() onClaim;
 
   @override
   bool updateShouldNotify(_SettingsHighlightScope old) => old.target != target;
@@ -163,7 +183,6 @@ final class HighlightRow extends StatefulWidget {
 final class _HighlightRowState extends State<HighlightRow> {
   bool _flash = false;
   Timer? _timer;
-  bool _shown = false;
   bool _scheduled = false;
 
   @override
@@ -190,20 +209,20 @@ final class _HighlightRowState extends State<HighlightRow> {
   /// Always after layout: [Scrollable.ensureVisible] needs the
   /// scrollable laid out, which it is not while this row mounts.
   void _maybeFlash() {
-    if (_shown || _scheduled || !mounted) return;
+    if (_scheduled || !mounted) return;
     if (SettingsHighlight.of(context) != widget.key) return;
     SettingsHighlight._found(context);
     _scheduled = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _scheduled = false;
-      if (_shown || !mounted) return;
-      if (SettingsHighlight.of(context) != widget.key) return;
-      _shown = true;
+      if (!mounted || SettingsHighlight.of(context) != widget.key) return;
+      if (!SettingsHighlight._claim(context)) return;
       Scrollable.ensureVisible(
         context,
         duration: const Duration(milliseconds: 300),
       );
       setState(() => _flash = true);
+      _timer?.cancel();
       _timer = Timer(const Duration(seconds: 2), () {
         if (mounted) setState(() => _flash = false);
       });

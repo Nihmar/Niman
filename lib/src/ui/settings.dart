@@ -110,11 +110,19 @@ final class _SettingsBodyState extends State<SettingsBody> {
   /// clears.
   Key? _homeHighlight;
 
+  /// What decides which areas and rows there are: the library's features
+  /// (#1109) and the keyboard.
+  late final Listenable _offered = Listenable.merge([
+    _keyboard,
+    widget.controller.librarySettings.features,
+  ]);
+
   bool get _searching => _searchController.text.trim().isNotEmpty;
 
   @override
   void initState() {
     super.initState();
+    _offered.addListener(_searchAgain);
     unawaited(_load());
     // Opened at a row (the palette's settings results, #229): the area
     // opens once there is a tree to push its screen onto.
@@ -131,6 +139,7 @@ final class _SettingsBodyState extends State<SettingsBody> {
 
   @override
   void dispose() {
+    _offered.removeListener(_searchAgain);
     _searchDebounce?.cancel();
     _searchController.dispose();
     super.dispose();
@@ -146,16 +155,23 @@ final class _SettingsBodyState extends State<SettingsBody> {
   /// fans out into session reads, so they wait for a pause.
   void _onSearchChanged() {
     _searchDebounce?.cancel();
+    final token = ++_searchToken;
     final query = _searchController.text;
     setState(() => _homeHighlight = null);
     if (query.trim().isEmpty) {
       setState(() => _results = null);
       return;
     }
-    final token = ++_searchToken;
     _searchDebounce = Timer(const Duration(milliseconds: 200), () {
       unawaited(_runSearch(query, token));
     });
+  }
+
+  /// Asks the search on screen again, once what can be found has changed.
+  void _searchAgain() {
+    if (!_searching) return;
+    _searchDebounce?.cancel();
+    unawaited(_runSearch(_searchController.text, ++_searchToken));
   }
 
   Future<void> _runSearch(String query, int token) async {
@@ -265,11 +281,7 @@ final class _SettingsBodyState extends State<SettingsBody> {
     final libraryName = _libraryName;
     final keyboardAttached = _keyboard.attached;
     return ListenableBuilder(
-      // The areas follow the library's features too (#1109).
-      listenable: Listenable.merge([
-        _keyboard,
-        controller.librarySettings.features,
-      ]),
+      listenable: _offered,
       builder: (context, _) {
         return Column(
           children: [
