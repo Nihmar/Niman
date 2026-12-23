@@ -14,10 +14,12 @@
 /// walk of the library.
 library;
 
+import 'package:niman/src/links/html_images.dart';
 import 'package:niman/src/links/link_definitions.dart';
 import 'package:niman/src/links/link_moves.dart';
 import 'package:niman/src/links/link_query.dart';
 import 'package:niman/src/links/parser.dart';
+import 'package:niman/src/links/property_files.dart';
 import 'package:niman/src/links/resolver.dart';
 
 /// The links of a note that resolved to a moved file, each with the old path
@@ -58,6 +60,18 @@ final class MovedLinks {
       if (query != null &&
           moves.mayName(query.target, markdown: query.markdown)) {
         asked.add(query);
+      }
+    }
+    // The pictures in HTML and the properties name files only (#1579).
+    if (!moves.files.isEmpty) {
+      for (final href in [
+        for (final image in htmlImagesOf(text)) image.src,
+        for (final file in propertyFilesOf(text)) file.href,
+      ]) {
+        final query = fileQueryOf(href, from);
+        if (query != null && moves.files.mayName(href, markdown: true)) {
+          asked.add(query);
+        }
       }
     }
     if (asked.isEmpty) return none;

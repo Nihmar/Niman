@@ -5,11 +5,13 @@
 /// note's text.
 library;
 
+import 'package:niman/src/core/files.dart' show isMarkdownNote;
 import 'package:niman/src/core/percent.dart';
 import 'package:niman/src/links/link_moves.dart';
 import 'package:niman/src/links/link_path.dart';
 import 'package:niman/src/links/moved_links.dart';
 import 'package:niman/src/links/parser.dart';
+import 'package:niman/src/links/property_files.dart';
 
 /// How a written target named a file: the forms a link can be written in,
 /// each written back in its own form.
@@ -60,6 +62,20 @@ final class LinkRetarget {
   /// The links known to have resolved to a moved file, or null.
   final MovedLinks? resolved;
 
+  /// This one for what can only name a file that is not a note: a picture in
+  /// HTML, a property's value.
+  LinkRetarget forFiles() {
+    final note = isMarkdownNote(renamedFrom ?? '');
+    return LinkRetarget(
+      moves: moves.files,
+      from: from,
+      here: here,
+      renamedFrom: note ? null : renamedFrom,
+      renamedTo: note ? null : renamedTo,
+      resolved: resolved,
+    );
+  }
+
   /// The whole text of [link] after the move, or null when it need not
   /// change.
   String? link(ParsedLink link) {
@@ -81,7 +97,10 @@ final class LinkRetarget {
 
   /// The new href for the Markdown link [href], or null when it need not
   /// change (or is not a path at all: an anchor, a URL, a scheme).
-  String? href(String href) {
+  ///
+  /// With [typed] the path is written as a person types it, its spaces and
+  /// accents as they are, for an attribute that had it so.
+  String? href(String href, {bool typed = false}) {
     final only = resolved?.oldPathOf(href, markdown: true);
     if (resolved != null && only == null) return null;
     final trimmed = href.trim();
@@ -97,7 +116,32 @@ final class LinkRetarget {
     final decoded = percentDecoded(rawPath);
     final written = _movedPath(decoded, beside: true, only: only);
     if (written == null || written == _asWritten(decoded)) return null;
-    return '${percentEncoded(written)}$fragment';
+    // As it is, but for what would be read as an escape or a fragment.
+    final path = typed
+        ? written.replaceAll('%', '%25').replaceAll('#', '%23')
+        : percentEncoded(written);
+    return '$path$fragment';
+  }
+
+  /// The value of a property that named [file], or null when it need not
+  /// change: the link it is, retargeted, or its path in the form it has.
+  String? property(PropertyFile file) {
+    // Whatever its form, it was looked up as an href (`fileQueryOf`).
+    final only = resolved?.oldPathOf(file.href, markdown: true);
+    if (resolved != null && only == null) return null;
+    switch (file.link) {
+      case WikiLink(:final ref, :final embed):
+        final target = _wikiTarget(ref.target, only: only);
+        return target == null ? null : _wikiText(target, ref, embed: embed);
+      case final MarkdownLink written:
+        return link(written);
+      case null:
+        final (:path, :fragment) = file.path;
+        final moved = _movedPath(path, beside: true, only: only);
+        return moved == null || moved == _asWritten(path)
+            ? null
+            : '$moved$fragment';
+    }
   }
 
   /// The new target of the wikilink [target], or null when it need not

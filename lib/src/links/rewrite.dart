@@ -31,15 +31,21 @@
 /// * **A link reference definition** (`[label]: path.md`, #972) is the href of
 ///   every `[text][label]` that uses it: its destination follows as an inline
 ///   link's does, its label and title untouched.
+/// * **A picture in HTML** (`<img src>`) and **a file named in a property**
+///   (`cover: assets/dune.jpg`) are uses of a file, not links (#1579): they
+///   follow a file that is not a note, by the rules of a Markdown href, and
+///   keep the quotes and the brackets they were written with.
 /// * A `#fragment` and a `|alias` are carried through untouched; only the
 ///   target is rewritten.
 library;
 
+import 'package:niman/src/links/html_images.dart';
 import 'package:niman/src/links/link_definitions.dart';
 import 'package:niman/src/links/link_moves.dart';
 import 'package:niman/src/links/link_retarget.dart';
 import 'package:niman/src/links/moved_links.dart';
 import 'package:niman/src/links/parser.dart';
+import 'package:niman/src/links/property_files.dart';
 
 export 'package:niman/src/links/link_retarget.dart' show hrefFrom;
 
@@ -95,8 +101,24 @@ String rewriteMovedLinks(
       definition.angled ? '<$href>' : href,
     ));
   }
+  // What only a file can be named by: nothing to look for when notes moved.
+  if (!moves.files.isEmpty) {
+    final files = retarget.forFiles();
+    for (final image in htmlImagesOf(source)) {
+      final src = files.href(image.src, typed: image.typed);
+      if (src != null) {
+        replacements.add((image.start, image.end, image.withSrc(src)));
+      }
+    }
+    for (final file in propertyFilesOf(source)) {
+      final value = files.property(file);
+      if (value != null) {
+        replacements.add((file.start, file.end, file.rewritten(value)));
+      }
+    }
+  }
   if (replacements.isEmpty) return source;
-  // The definitions come after the links; the text is cut in order.
+  // Each kind was looked for on its own; the text is cut in order.
   replacements.sort((a, b) => a.$1.compareTo(b.$1));
   final buffer = StringBuffer();
   var cursor = 0;
