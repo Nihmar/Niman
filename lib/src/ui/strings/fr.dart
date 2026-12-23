@@ -3211,7 +3211,7 @@ final class FrenchStrings extends Strings {
 
   // Settings: export (#1285).
   @override
-  String get settingsSectionExport => 'Exportation';
+  String get settingsSectionExport => 'Exporter';
   @override
   String get pdfPaperTitle => 'Papier du PDF';
   @override

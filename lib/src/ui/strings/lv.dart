@@ -3086,7 +3086,7 @@ final class LatvianStrings extends Strings {
 
   // Settings: export (#1285).
   @override
-  String get settingsSectionExport => 'Eksports';
+  String get settingsSectionExport => 'Eksportēšana';
   @override
   String get pdfPaperTitle => 'PDF papīrs';
   @override

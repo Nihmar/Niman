@@ -3134,7 +3134,7 @@ final class PortugueseStrings extends Strings {
 
   // Settings: export (#1285).
   @override
-  String get settingsSectionExport => 'Exportação';
+  String get settingsSectionExport => 'Exportar';
   @override
   String get pdfPaperTitle => 'Papel do PDF';
   @override

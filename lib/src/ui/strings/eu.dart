@@ -3136,7 +3136,7 @@ final class BasqueStrings extends Strings {
 
   // Settings: export (#1285).
   @override
-  String get settingsSectionExport => 'Esportazioa';
+  String get settingsSectionExport => 'Esportatu';
   @override
   String get pdfPaperTitle => 'PDFaren papera';
   @override

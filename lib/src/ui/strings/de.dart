@@ -3180,7 +3180,7 @@ final class GermanStrings extends Strings {
 
   // Settings: export (#1285).
   @override
-  String get settingsSectionExport => 'Export';
+  String get settingsSectionExport => 'Exportieren';
   @override
   String get pdfPaperTitle => 'PDF-Papier';
   @override

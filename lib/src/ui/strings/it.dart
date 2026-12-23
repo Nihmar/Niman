@@ -3158,7 +3158,7 @@ final class ItalianStrings extends Strings {
 
   // Settings: export (#1285).
   @override
-  String get settingsSectionExport => 'Esportazione';
+  String get settingsSectionExport => 'Esporta';
   @override
   String get pdfPaperTitle => 'Carta del PDF';
   @override
