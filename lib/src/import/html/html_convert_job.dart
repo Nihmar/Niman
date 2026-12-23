@@ -12,16 +12,13 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:niman/src/core/files.dart';
-import 'package:niman/src/import/html/book/html_book_job.dart';
 import 'package:niman/src/import/html/html_convert_failures.dart';
 import 'package:niman/src/import/html/html_convert_types.dart';
-import 'package:niman/src/import/html/html_note.dart';
-import 'package:niman/src/import/html/html_page.dart';
-import 'package:niman/src/import/html/html_picture_pool.dart';
-import 'package:niman/src/import/html/html_picture_source.dart';
+import 'package:niman/src/import/html/html_job_steps.dart';
+import 'package:niman/src/import/html/html_page_note.dart';
+import 'package:niman/src/import/html/html_picture_sink.dart';
 import 'package:niman/src/import/html/html_picture_store.dart';
 import 'package:niman/src/library/note_writer.dart' show swapFileIn;
 import 'package:path/path.dart' as p;
@@ -32,10 +29,8 @@ export 'package:niman/src/import/html/html_convert_types.dart';
 /// got. [fetch] brings the web pictures; null downloads them as a capture
 /// does.
 ///
-/// A stop is cooperative, as the book's is (`convertEpub`): between its
-/// steps — the file's reading, each picture, the note, the moving in — it
-/// gives the event loop a turn, and [stopped] true ends it there with
-/// [HtmlConvertStopped], its hidden folder deleted. Before it moves
+/// A stop is cooperative ([HtmlJobSteps]): [stopped] true ends it at its next
+/// step with [HtmlConvertStopped], its hidden folder deleted. Before it moves
 /// anything into the library it asks [mayFinish]: a conversion cancelled by
 /// then answers false and stops with nothing moved in; one that goes on
 /// cannot be cancelled any more.
@@ -49,67 +44,28 @@ Future<HtmlConverted> convertHtml(
   bool Function()? stopped,
 }) async {
   final staging = Directory(request.staging);
-  Future<void> step() async {
-    await Future<void>.delayed(Duration.zero);
-    if (stopped?.call() ?? false) throw const HtmlConvertStopped();
-  }
-
-  HttpClient? client;
+  final steps = HtmlJobSteps(stopped: stopped, progress: progress);
   try {
-    await step();
-    final bytes = await readHtmlSource(request.source);
-    await step();
-    final page = readHtmlPage(
-      bytes,
-      fileName: htmlDisplayName(request.source, request.name),
-      extent: request.extent,
-    );
-    final file = Uri.file(request.source);
-    final base = page.baseUrl ?? file;
-    // Each picture once, whichever `src`s name it.
-    final sources = <String, PictureSource>{};
-    final addressOf = <String, String>{};
-    for (final src in htmlPictureSrcs(page)) {
-      final source = PictureSource.parse(src, base);
-      if (source == null) continue;
-      addressOf[src] = source.address;
-      sources.putIfAbsent(source.address, () => source);
-    }
-    staging.createSync(recursive: true);
-    final store = HtmlPictureStore(
-      staging: request.staging,
-      attachments: request.attachments,
-      fetch: fetch ?? httpPictureFetcher(client = pictureHttpClient()),
-    );
-    final total = sources.length + 1;
-    final kept = await keepPictures(
-      store,
-      sources.values.toList(),
-      step: step,
-      stopped: stopped,
-      progress: (done, what) =>
-          progress?.call((done: done, total: total, what: what)),
-    );
-    await step();
-    progress?.call((done: sources.length, total: total, what: page.title));
-    final text = htmlNote(
-      page,
-      imported: request.importedOn ?? DateTime.now(),
-      file: file,
-      pictures: {
-        for (final entry in addressOf.entries) entry.key: ?kept[entry.value],
+    return await withHtmlPictures(
+      (store) async {
+        final made = await makePageNote(request.page, store, steps);
+        staging.createSync(recursive: true);
+        final note = File(p.join(request.staging, '${made.stem}.md'))
+          ..writeAsStringSync(made.text);
+        await steps.step();
+        if (!(await mayFinish?.call() ?? true)) {
+          throw const HtmlConvertStopped();
+        }
+        return await _moveIn(request, note, made.stem, store.length);
       },
-      linkType: request.linkType,
-      folder: request.parent,
+      sink: StagedPictures(
+        staging: request.staging,
+        attachments: request.page.attachments,
+      ),
+      attachments: request.page.attachments,
+      fetch: fetch,
     );
-    final stem = sanitizeName(page.title, fallback: defaultNoteName);
-    final note = File(p.join(request.staging, '$stem.md'))
-      ..writeAsStringSync(text);
-    await step();
-    if (!(await mayFinish?.call() ?? true)) throw const HtmlConvertStopped();
-    return await _moveIn(request, note, stem, store.length);
   } finally {
-    client?.close(force: true);
     if (staging.existsSync()) staging.deleteSync(recursive: true);
   }
 }
@@ -123,10 +79,11 @@ Future<HtmlConverted> _moveIn(
   int pictures,
 ) async {
   var inAttachments = false;
-  final assets = Directory(p.join(request.staging, request.attachments));
+  final assets = Directory(p.join(request.staging, request.page.attachments));
   if (assets.existsSync()) {
-    final into = Directory(p.join(request.libraryRoot, request.attachments))
-      ..createSync(recursive: true);
+    final into = Directory(
+      p.join(request.libraryRoot, request.page.attachments),
+    )..createSync(recursive: true);
     for (final picture in assets.listSync().whereType<File>()) {
       final target = File(p.join(into.path, p.basename(picture.path)));
       // Named by its content: one already there is this one.
@@ -137,11 +94,13 @@ Future<HtmlConverted> _moveIn(
     }
   }
   final parent = Directory(
-    p.joinAll([request.libraryRoot, ...request.parent.split('/')]),
+    p.joinAll([request.libraryRoot, ...request.page.parent.split('/')]),
   )..createSync(recursive: true);
   final name = await uniqueFileName(parent, stem, '.md');
   await swapFileIn(p.join(parent.path, name), note.path);
-  final made = request.parent.isEmpty ? name : '${request.parent}/$name';
+  final made = request.page.parent.isEmpty
+      ? name
+      : '${request.page.parent}/$name';
   return (
     made: made,
     open: made,
@@ -149,59 +108,4 @@ Future<HtmlConverted> _moveIn(
     pictures: pictures,
     inAttachments: inAttachments,
   );
-}
-
-/// The entry of the conversion's isolate: [convertHtml], its progress and
-/// its end sent to the port it is handed, as plain messages.
-///
-/// Its first message hands the main isolate a port to stop it by: a `'stop'`
-/// sent there is seen at the next step boundary of [convertHtml].
-Future<void> convertHtmlEntry(
-  (HtmlConvertRequest request, SendPort events) message,
-) async {
-  final (request, events) = message;
-  var stop = false;
-  final control = ReceivePort()
-    ..listen((message) {
-      if (message == 'stop') stop = true;
-    });
-  events.send(('ready', control.sendPort));
-  try {
-    final convert = request.book == null ? convertHtml : convertHtmlBook;
-    final converted = await convert(
-      request,
-      stopped: () => stop,
-      progress: (progress) => events.send((
-        'progress',
-        progress.done,
-        progress.total,
-        progress.what,
-      )),
-      // The main isolate says whether the moving in may start: a cancel it
-      // took first says no, and one after the answer is refused there.
-      mayFinish: () async {
-        final reply = ReceivePort();
-        events.send(('finishing', reply.sendPort));
-        final go = await reply.first;
-        reply.close();
-        return go == true;
-      },
-    );
-    events.send((
-      'done',
-      converted.made,
-      converted.open,
-      converted.notes,
-      converted.pictures,
-      converted.inAttachments,
-    ));
-  } on HtmlConvertStopped {
-    events.send(('stopped',));
-  } on HtmlRefused catch (refused) {
-    events.send(('refused', refused.reason.name, refused.detail));
-  } on Object catch (error) {
-    events.send(('failed', '$error'));
-  } finally {
-    control.close();
-  }
 }

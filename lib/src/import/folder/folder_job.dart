@@ -27,6 +27,7 @@ import 'package:niman/src/import/folder/folder_types.dart';
 import 'package:niman/src/import/html/html_convert_failures.dart';
 import 'package:niman/src/import/html/html_convert_types.dart'
     show HtmlConvertProgress, htmlMaxBytes;
+import 'package:niman/src/import/html/html_picture_sink.dart';
 import 'package:niman/src/import/html/html_picture_store.dart';
 import 'package:niman/src/import/markdown_links.dart';
 import 'package:niman/src/library/markdown_import.dart' show freeFolderName;
@@ -95,7 +96,10 @@ Future<FolderImported?> importFolder(
       source: request.source,
       plan: plan,
       store: HtmlPictureStore(
-        staging: request.staging,
+        sink: StagedPictures(
+          staging: request.staging,
+          attachments: request.attachments,
+        ),
         attachments: request.attachments,
         fetch: fetch ?? httpPictureFetcher(client = pictureHttpClient()),
         maxDownloads: folderImportMaxDownloads,

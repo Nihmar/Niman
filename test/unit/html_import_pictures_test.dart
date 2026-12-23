@@ -7,6 +7,7 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/capture/capture_pictures.dart';
+import 'package:niman/src/import/html/html_picture_sink.dart';
 import 'package:niman/src/import/html/html_picture_source.dart';
 import 'package:niman/src/import/html/html_picture_store.dart';
 import 'package:path/path.dart' as p;
@@ -101,7 +102,7 @@ void main() {
     });
 
     HtmlPictureStore store() => HtmlPictureStore(
-      staging: staging,
+      sink: StagedPictures(staging: staging, attachments: 'assets'),
       attachments: 'assets',
       fetch: (url) async {
         fetched.add(url);
@@ -212,7 +213,7 @@ void main() {
         isNull,
       );
       final failing = HtmlPictureStore(
-        staging: staging,
+        sink: StagedPictures(staging: staging, attachments: 'assets'),
         attachments: 'assets',
         fetch: (url) async => throw const SocketException('offline'),
       );

@@ -25,7 +25,7 @@ final class PageNotesStep implements ConvertStep {
   /// The run's library.
   final ConvertEnv env;
 
-  HtmlConversion? _conversion;
+  HtmlConversion<HtmlConverted>? _conversion;
   bool _stopped = false;
 
   @override

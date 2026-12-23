@@ -1,8 +1,8 @@
 /// An HTML page's conversion to a note (#1293), from the main isolate's
-/// side: the isolate that writes it (`html_convert_job.dart`), its
+/// side: the isolate that makes it (`html_convert_isolate.dart`), its
 /// progress, and a cancel that leaves the library as it was: the isolate is
 /// asked to stop and ends through its own `finally` blocks — its hidden
-/// folder deleted — and is never killed mid-write.
+/// folder deleted, when it has one — and is never killed mid-write.
 library;
 
 import 'dart:async';
@@ -15,7 +15,9 @@ import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/import/book/book_plan.dart' show BookWords;
 import 'package:niman/src/import/html/book/html_book_preview.dart';
 import 'package:niman/src/import/html/html_convert_failures.dart';
-import 'package:niman/src/import/html/html_convert_job.dart';
+import 'package:niman/src/import/html/html_convert_isolate.dart';
+import 'package:niman/src/import/html/html_convert_types.dart';
+import 'package:niman/src/import/html/html_memory_job.dart';
 import 'package:niman/src/import/html/html_page.dart';
 import 'package:path/path.dart' as p;
 
@@ -30,10 +32,12 @@ export 'package:niman/src/import/html/html_convert_types.dart'
         defaultBookWords,
         htmlDisplayName,
         htmlMaxBytes;
+export 'package:niman/src/import/html/html_memory_job.dart'
+    show HtmlNoteInMemory;
 export 'package:niman/src/import/html/html_page.dart' show HtmlExtent;
 
-/// One conversion running.
-final class HtmlConversion {
+/// One conversion running; [T] is what it answers.
+final class HtmlConversion<T> {
   new _(this._staging, this._events, this._exits);
 
   /// Starts converting the page [source] (an `.html`, `.htm` or `.xhtml`)
@@ -42,7 +46,7 @@ final class HtmlConversion {
   /// called that (a share's copy); [extent] says how much of the page
   /// becomes the note. A page that is a book (#1294) is converted as one
   /// when [book] says how it is cut, written with [words].
-  static Future<HtmlConversion> start({
+  static Future<HtmlConversion<HtmlConverted>> start({
     required String source,
     required String libraryRoot,
     required String parent,
@@ -59,32 +63,67 @@ final class HtmlConversion {
       parentAbs,
       '.html.niman-tmp-${DateTime.now().microsecondsSinceEpoch}',
     );
+    final request = (
+      page: (
+        source: source,
+        name: name,
+        parent: parent,
+        attachments: attachments,
+        linkType: linkType,
+        extent: extent,
+        importedOn: importedOn,
+        book: book,
+        words: words,
+      ),
+      libraryRoot: libraryRoot,
+      staging: staging,
+    );
+    return await _spawn(convertHtmlEntry, request, source, staging: staging);
+  }
+
+  /// Starts converting the page [source] into one note in memory, for a file
+  /// to be built from (#1548): nothing is written to a disk. The rest is as
+  /// in [start]; [asBook] reads the page as a book, which is one note too.
+  static Future<HtmlConversion<HtmlNoteInMemory>> inMemory({
+    required String source,
+    required String attachments,
+    required LinkType linkType,
+    bool asBook = false,
+    BookWords words = defaultBookWords,
+    String? name,
+    DateTime? importedOn,
+  }) => _spawn(convertHtmlInMemoryEntry, (
+    source: source,
+    name: name,
+    parent: '',
+    attachments: attachments,
+    linkType: linkType,
+    extent: HtmlExtent.article,
+    importedOn: importedOn,
+    book: asBook ? HtmlBookSplit.oneNote : null,
+    words: words,
+  ), source);
+
+  static Future<HtmlConversion<T>> _spawn<T, R>(
+    Future<void> Function((R request, SendPort events) message) entry,
+    R request,
+    String source, {
+    String? staging,
+  }) async {
     final events = ReceivePort();
     final exits = ReceivePort();
-    final request = (
-      source: source,
-      name: name,
-      libraryRoot: libraryRoot,
-      parent: parent,
-      staging: staging,
-      attachments: attachments,
-      linkType: linkType,
-      extent: extent,
-      importedOn: importedOn,
-      book: book,
-      words: words,
-    );
-    await Isolate.spawn(convertHtmlEntry, (
+    await Isolate.spawn(entry, (
       request,
       events.sendPort,
     ), onExit: exits.sendPort);
-    return HtmlConversion._(staging, events, exits).._listen(source);
+    return HtmlConversion<T>._(staging, events, exits).._listen(source);
   }
 
-  final String _staging;
+  /// The hidden folder the isolate writes in; null when it writes nothing.
+  final String? _staging;
   final ReceivePort _events;
   final ReceivePort _exits;
-  final Completer<HtmlConverted> _done = Completer<HtmlConverted>();
+  final Completer<T> _done = Completer<T>();
   final Completer<void> _exited = Completer<void>();
   bool _finishing = false;
   bool _cancelling = false;
@@ -96,11 +135,12 @@ final class HtmlConversion {
   /// How far it has got; null before the first step.
   final ValueNotifier<HtmlConvertProgress?> progress = ValueNotifier(null);
 
-  /// Answers what was written, or throws [HtmlRefused],
+  /// Answers what was made, or throws [HtmlRefused],
   /// [HtmlConvertCancelled] or [HtmlConvertFailed].
-  Future<HtmlConverted> get done => _done.future;
+  Future<T> get done => _done.future;
 
-  /// Whether a cancel can still stop it: not once it moves its notes in.
+  /// Whether a cancel can still stop it: not once it moves its notes in, nor
+  /// once it has answered.
   bool get cancellable => !_finishing && !_cancelling && !_done.isCompleted;
 
   void _listen(String source) {
@@ -124,24 +164,8 @@ final class HtmlConversion {
             _finishing = true;
             reply.send(true);
           }
-        case (
-          'done',
-          final String made,
-          final String open,
-          final int notes,
-          final int pictures,
-          final bool inAttachments,
-        ):
-          _settle(
-            gauge,
-            value: (
-              made: made,
-              open: open,
-              notes: notes,
-              pictures: pictures,
-              inAttachments: inAttachments,
-            ),
-          );
+        case ('done', final T made):
+          _settle(gauge, value: made);
         case ('refused', final String reason, final String detail):
           _settle(
             gauge,
@@ -163,7 +187,7 @@ final class HtmlConversion {
     });
   }
 
-  void _settle(int gauge, {HtmlConverted? value, Object? error}) {
+  void _settle(int gauge, {T? value, Object? error}) {
     // A cancel answers for itself: a refusal or a failure the isolate had
     // sent before the stop reached it, delivered while the cancel waits for
     // its end, is not the answer any more.
@@ -207,8 +231,10 @@ final class HtmlConversion {
   }
 
   Future<void> _discard() async {
+    final staging = _staging;
+    if (staging == null) return;
     try {
-      await Directory(_staging).delete(recursive: true);
+      await Directory(staging).delete(recursive: true);
     } on FileSystemException {
       // Not made yet, or already gone; the sweep takes what a crash left.
     }
