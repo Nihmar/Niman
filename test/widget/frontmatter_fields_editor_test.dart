@@ -27,13 +27,14 @@ const String _note =
     'Body text.\n';
 
 /// A note view over [note] with the **editor** on stage, not the read pane.
-Widget _app(String note) => MaterialApp(
+Widget _app(String note, {bool typewriter = false}) => MaterialApp(
   home: Scaffold(
     body: NoteView(
       path: '/tmp/niman-frontmatter-editor-test.md',
-      options: const NoteEditorOptions(
+      options: NoteEditorOptions(
         showLineNumbers: true,
         autofocusEditor: false,
+        typewriter: typewriter,
       ),
       services: NoteServices(
         readNote: (_) async => note,
@@ -51,6 +52,28 @@ String _text(WidgetTester tester) => tester
     .widget
     .buffer
     .text;
+
+/// The editor on stage.
+MarkdownSourceViewState _editorOf(WidgetTester tester) =>
+    tester.state(find.byType(MarkdownSourceView, skipOffstage: false));
+
+/// The editor's scroll.
+ScrollController _scrollOf(WidgetTester tester) =>
+    tester.widget<MarkdownSurface>(find.byType(MarkdownSurface)).controller!;
+
+/// Where the line at [offset] is drawn on the screen.
+double _lineTop(WidgetTester tester, int offset) =>
+    _editorOf(tester).caretRectAt(offset)!.top;
+
+/// Where every line drawn now is on the screen, by its number.
+Map<int, double> _lineTops(WidgetTester tester) {
+  final editor = _editorOf(tester);
+  final buffer = editor.widget.buffer;
+  return {
+    for (var line = 0; line < buffer.lineCount; line++)
+      line: ?editor.caretRectAt(buffer.offsetOfLine(line))?.top,
+  };
+}
 
 /// Opens the field dialog and fills it in.
 Future<void> _fillField(
@@ -225,37 +248,82 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  // The editor's head is its own frontmatter block: the panel is away once
-  // those lines are scrolled off, and back — as the reader left it — when
-  // they are on screen again (#157).
-  testWidgets('scrolling the editor past the YAML puts the panel away', (
-    tester,
-  ) async {
-    final long = '$_note${'Body text.\n' * 80}';
-    await tester.pumpWidget(_app(long));
+  // The panel is the note's head and scrolls with it (#157). It used to sit
+  // over the editor and leave as the note was scrolled: the editor grew into
+  // its room, and the text jumped by the panel's height, there and back.
+  testWidgets('the text moves by what is scrolled and no more, past the panel '
+      'and back', (tester) async {
+    await tester.pumpWidget(_app('$_note${'Body text.\n' * 80}'));
     await tester.pumpAndSettle();
     await _openPanel(tester);
-    expect(find.byKey(const Key('frontmatter-add')), findsOneWidget);
+    final scroll = _scrollOf(tester);
+    final panel = tester.getRect(find.byKey(const Key('frontmatter-fields')));
 
-    final scroll = tester
-        .widget<MarkdownSurface>(find.byType(MarkdownSurface))
-        .controller!;
-    scroll.jumpTo(scroll.position.maxScrollExtent);
-    await tester.pumpAndSettle();
+    final way = [for (var y = 0.0; y <= 600; y += 40) y];
+    var last = 0.0;
+    for (final y in [...way, ...way.reversed]) {
+      final before = _lineTops(tester);
+      scroll.jumpTo(y);
+      await tester.pumpAndSettle();
+      expect(scroll.offset, y);
+      final after = _lineTops(tester);
+      final both = before.keys.toSet().intersection(after.keys.toSet());
+      expect(both, isNotEmpty);
+      for (final line in both) {
+        expect(
+          after[line]! - before[line]!,
+          moreOrLessEquals(last - y, epsilon: 0.5),
+          reason: 'line $line, scrolled from $last to $y',
+        );
+      }
+      last = y;
+    }
     expect(
-      find.byKey(const Key('frontmatter-fields')),
-      findsNothing,
-      reason: 'the note left its head, and the panel left with it',
-    );
-
-    scroll.jumpTo(0);
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('frontmatter-fields')), findsOneWidget);
-    expect(
-      find.byKey(const Key('frontmatter-value-title')),
-      findsOneWidget,
-      reason: 'the panel was left open, and the head brings it back open',
+      tester.getRect(find.byKey(const Key('frontmatter-fields'))),
+      panel,
+      reason: 'back at the top the panel is as it was left: open, in place',
     );
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a note barely longer than its pane does not bounce', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_app('$_note${'Body text.\n' * 16}'));
+    await tester.pumpAndSettle();
+    await _openPanel(tester);
+    final scroll = _scrollOf(tester);
+    final end = scroll.position.maxScrollExtent;
+    expect(end, greaterThan(0));
+
+    scroll.jumpTo(end);
+    await tester.pumpAndSettle();
+    expect(scroll.position.maxScrollExtent, end);
+    expect(scroll.offset, end);
+  });
+
+  // #522: the caret going from the head to the body put the panel away, and
+  // the text under the caret went up by it.
+  testWidgets('typewriter: the caret crossing the head leaves the text where '
+      'it is', (tester) async {
+    await tester.pumpWidget(_app(_note, typewriter: true));
+    await tester.pumpAndSettle();
+    final editor = _editorOf(tester);
+    final body = _note.indexOf('Body');
+    editor
+      ..requestKeyboard()
+      ..placeCaret(0);
+    await tester.pumpAndSettle();
+    final top = _lineTop(tester, body);
+    final offset = _scrollOf(tester).offset;
+
+    editor.placeCaret(body);
+    await tester.pumpAndSettle();
+    expect(
+      _lineTop(tester, body) - top,
+      moreOrLessEquals(offset - _scrollOf(tester).offset, epsilon: 0.5),
+      reason: 'the text moves only by what typewriter mode scrolled',
+    );
+    expect(find.byKey(const Key('frontmatter-fields')), findsOneWidget);
   });
 }

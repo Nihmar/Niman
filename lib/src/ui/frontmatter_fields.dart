@@ -15,14 +15,12 @@
 /// no block shows nothing.
 ///
 /// The panel is the note's *head*, and it behaves like one: it opens closed —
-/// one row of chrome, the fields a tap away — and it takes no room at all
-/// while the note is scrolled past its head, so a long note is never read
-/// through a panel that belongs to its first lines. Which of the three states
-/// it is in is the owner's ([FrontmatterFields.panel]), because the read pane
-/// and the live editor show the same panel and a state kept here would let the
-/// two drift; the owner is handed the taps through
-/// [FrontmatterFields.onToggle]. The three animate into one another, so
-/// neither the note nor the panel jumps.
+/// one row of chrome, the fields a tap away — and it scrolls off with the
+/// note's first lines, so a long note is never read through a panel that
+/// belongs to them (`NoteHeaded`). Whether it is open is the owner's
+/// ([FrontmatterFields.open]), because the read pane and the live editor show
+/// the same panel and a state kept here would let the two drift; the owner is
+/// handed the taps through [FrontmatterFields.onToggle].
 library;
 
 import 'package:flutter/material.dart';
@@ -35,20 +33,6 @@ import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
 
-/// How much of the frontmatter panel is showing (#157).
-enum FrontmatterPanel {
-  /// The note is scrolled past its head, and the panel with it: no room at
-  /// all, not even the handle's row.
-  hidden,
-
-  /// The note is at its head and the panel is closed: one row of chrome, the
-  /// fields a tap away.
-  closed,
-
-  /// The reader opened it: the fields, or the raw YAML behind the toggle.
-  open,
-}
-
 /// A note's frontmatter as fields.
 final class FrontmatterFields extends StatefulWidget {
   /// Builds the panel over the note's head, [note].
@@ -56,7 +40,7 @@ final class FrontmatterFields extends StatefulWidget {
     required this.note,
     required this.onSet,
     required this.onRemove,
-    required this.panel,
+    required this.open,
     required this.onToggle,
     super.key,
   });
@@ -71,9 +55,10 @@ final class FrontmatterFields extends StatefulWidget {
   /// Called with a key to take out of the block.
   final void Function(String key) onRemove;
 
-  /// How much of the panel is showing: the owner keeps this, because the two
-  /// surfaces show the panel at once and only one of them writes it down.
-  final FrontmatterPanel panel;
+  /// Whether the fields show under the panel's one row: the owner keeps this,
+  /// because the two surfaces show the panel at once and only one of them
+  /// writes it down.
+  final bool open;
 
   /// Called when the reader opens the closed panel, or closes the open one.
   final VoidCallback onToggle;
@@ -100,7 +85,7 @@ final class _FrontmatterFieldsState extends State<FrontmatterFields> {
   /// with many keys never pushes the note it is read with off the pane.
   static const double _maxListHeight = 260;
 
-  /// How long the panel takes to open, close or leave: the toolbar's own
+  /// How long the panel takes to open or close: the toolbar's own
   /// motion (note_view), so the chrome of a note moves at one pace.
   static const Duration _motion = Duration(milliseconds: 200);
 
@@ -125,35 +110,30 @@ final class _FrontmatterFieldsState extends State<FrontmatterFields> {
     if (block == null) return const SizedBox.shrink();
     final parsed = _fieldsIn(block.text);
     final malformed = parsed.error != null;
-    // A hidden panel is the same panel at no height, never an absent one:
-    // it keeps its state (the raw toggle), and the size it gains back when
-    // the note returns to its head is animated rather than jumped.
     return AnimatedSize(
       duration: _motion,
       curve: Curves.easeOutCubic,
       alignment: Alignment.topCenter,
-      child: widget.panel == FrontmatterPanel.hidden
-          ? const SizedBox(width: double.infinity, height: 0)
-          : Padding(
-              // Room above it as well as below: the panel is a box with an
-              // edge of its own, and one that touches the chrome over it —
-              // the journal's day strip, the find bar, the note's own row —
-              // reads as part of it (device report, 2026-09-29).
-              padding: const EdgeInsets.only(top: 12, bottom: 20),
-              child: _panel(
-                context,
-                // The add row is the panel's one action and it is always
-                // there: on a closed panel it is what the panel is for, and
-                // under a long list it is not scrolled away with the rows —
-                // adding a key is never behind a scroll or a tap. A block the
-                // parser refused gets none: its keys are not this panel's to
-                // add to.
-                add: malformed ? null : _addRow(context),
-                body: (context) => malformed
-                    ? _brokenBody(context, block.text, parsed.error!)
-                    : _fieldsBody(context, block.text, parsed.fields),
-              ),
-            ),
+      child: Padding(
+        // Room above it as well as below: the panel is a box with an
+        // edge of its own, and one that touches the chrome over it —
+        // the journal's day strip, the find bar, the note's own row —
+        // reads as part of it (device report, 2026-09-29).
+        padding: const EdgeInsets.only(top: 12, bottom: 20),
+        child: _panel(
+          context,
+          // The add row is the panel's one action and it is always
+          // there: on a closed panel it is what the panel is for, and
+          // under a long list it is not scrolled away with the rows —
+          // adding a key is never behind a scroll or a tap. A block the
+          // parser refused gets none: its keys are not this panel's to
+          // add to.
+          add: malformed ? null : _addRow(context),
+          body: (context) => malformed
+              ? _brokenBody(context, block.text, parsed.error!)
+              : _fieldsBody(context, block.text, parsed.fields),
+        ),
+      ),
     );
   }
 
@@ -167,7 +147,7 @@ final class _FrontmatterFieldsState extends State<FrontmatterFields> {
     Widget? add,
   }) {
     final theme = Theme.of(context);
-    final open = widget.panel == FrontmatterPanel.open;
+    final open = widget.open;
     return Container(
       key: const Key('frontmatter-fields'),
       decoration: BoxDecoration(

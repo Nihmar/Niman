@@ -61,6 +61,7 @@ final class MarkdownReadView extends StatefulWidget {
     required this.mathCache,
     this.controller,
     this.padding = const EdgeInsets.symmetric(vertical: 8),
+    this.headExtent = 0,
     this.column = NoteColumn.off,
     this.onTapLink,
     this.onTapWikiLink,
@@ -117,6 +118,10 @@ final class MarkdownReadView extends StatefulWidget {
   /// The inset above and below the content, and any beyond the note's own
   /// on the sides ([noteTextInsets]).
   final EdgeInsets padding;
+
+  /// The room left above the content, over [padding], for what the pane lays
+  /// there and scrolls with it: the properties panel (#157).
+  final double headExtent;
 
   /// The shell's note column: the text set in a centred column of its
   /// width, as the legacy preview and the source pane set it. Without it
@@ -298,7 +303,8 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
     entries: _entries,
     scroll: () => _scroll,
     mounted: () => mounted,
-    top: () => widget.padding.top,
+    head: () => widget.headExtent,
+    top: () => widget.headExtent + widget.padding.top,
   );
 
   /// Where the blocks report the part of them selected.
@@ -574,9 +580,12 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
     final heights = _entries.heights;
     if (heights == null || _entries.blocks.isEmpty || _entries.shown == null) {
       if (_scanning) {
-        return const Align(
-          alignment: Alignment.topCenter,
-          child: LinearProgressIndicator(key: Key('read-view-scanning')),
+        return Padding(
+          padding: EdgeInsets.only(top: widget.headExtent),
+          child: const Align(
+            alignment: Alignment.topCenter,
+            child: LinearProgressIndicator(key: Key('read-view-scanning')),
+          ),
         );
       }
       return const SizedBox.shrink();
@@ -671,6 +680,7 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
               entries: _entries,
               heights: heights,
               padding: padding,
+              headExtent: widget.headExtent,
               width: availableWidth,
               head: _head,
               parser: widget.parser,

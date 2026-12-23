@@ -1,6 +1,6 @@
 // The note view's frontmatter head, read off a buffer (issue #710): the
-// block with its blank line, the rows it takes, the caret in it, one field
-// edited, and the parse error from the first lines.
+// block with its blank line, one field edited, and the parse error from the
+// first lines.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
@@ -23,21 +23,6 @@ void main() {
     // Past the lookahead, an unclosed block is not read to its end.
     final long = 'k: ${'x' * frontmatterLookahead}\n';
     expect(frontmatterHeadOf(note('---\n$long---\n')), isNull);
-  });
-
-  test('the head takes a row per line, and none without one', () {
-    expect(frontmatterHeadRows(note('---\na: 1\n---\n\nBody')), 4);
-    expect(frontmatterHeadRows(note('Body')), 0);
-    expect(frontmatterHeadRows(null), 0);
-  });
-
-  test('the caret is in the head on its lines only', () {
-    final buffer = note('---\na: 1\n---\nBody\n');
-    expect(caretInFrontmatterHead(buffer, null), isTrue);
-    expect(caretInFrontmatterHead(buffer, 1), isTrue);
-    expect(caretInFrontmatterHead(buffer, 3), isTrue);
-    expect(caretInFrontmatterHead(buffer, 4), isFalse);
-    expect(caretInFrontmatterHead(note('Body'), 1), isFalse);
   });
 
   test('a field edit replaces the head alone', () {

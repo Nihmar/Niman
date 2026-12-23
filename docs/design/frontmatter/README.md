@@ -66,3 +66,18 @@ space."* The shape that answered it, settled the same day:
 * **A library can turn it off.** **Settings › Editor › Properties panel**
   (`frontmatterPanel` in `.niman/settings.json`), on by default; off, a note
   is its own text in both surfaces.
+
+## The head scrolls with the note (2026-12-23)
+
+The panel stepping aside was the next report: *"showing and hiding it moved the
+note's text up and down all the time."* It was a row over the note, so each
+time it left, the note grew into its room and the text jumped by its height;
+on a note barely longer than its pane the growth scrolled the note back and
+the panel with it, and typewriter mode needed a rule of its own (#522).
+
+* **It scrolls off like the note's first lines.** The note leaves it room at
+  its top (`headExtent`) and `NoteHeaded` moves it with the scroll: nothing
+  shows or hides, the note's box never changes, and typewriter mode needs no
+  rule.
+* **It is laid over the note, not in it.** The panel has text fields: inside
+  the editor they would share its focus, its keys and its gestures.

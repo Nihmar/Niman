@@ -82,6 +82,7 @@ final class MarkdownSurface extends StatelessWidget {
     this.history,
     this.surface,
     this.padding = const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+    this.headExtent = 0,
     this.showLineNumbers = true,
     this.onStage = true,
     this.indentWidth = 2,
@@ -190,6 +191,9 @@ final class MarkdownSurface extends StatelessWidget {
   /// The page margins.
   final EdgeInsets padding;
 
+  /// See [SourceLook.headExtent].
+  final double headExtent;
+
   /// Whether the gutter shows line numbers.
   final bool showLineNumbers;
 
@@ -286,6 +290,7 @@ final class MarkdownSurface extends StatelessWidget {
       theme: effectiveTheme,
       column: column,
       padding: padding,
+      headExtent: headExtent,
       showLineNumbers: showLineNumbers,
       syntax: syntax,
       dark: dark,

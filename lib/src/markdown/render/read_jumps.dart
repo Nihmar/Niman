@@ -19,6 +19,7 @@ final class ReadJumps {
     required this.entries,
     required this.scroll,
     required this.mounted,
+    required this.head,
     required this.top,
   });
 
@@ -31,6 +32,10 @@ final class ReadJumps {
   /// Whether the view is still mounted: a pass a frame later is dropped
   /// when it is not.
   final bool Function() mounted;
+
+  /// The room above the content that is not the note's, as of now
+  /// (`MarkdownReadView.headExtent`): part of [top].
+  final double Function() head;
 
   /// The inset above the content, as of now.
   final double Function() top;
@@ -125,9 +130,10 @@ final class ReadJumps {
     final controller = scroll();
     final pass = _passOf(since);
     if (heights == null || !controller.hasClients || pass == null) return;
-    final offset = heights
-        .offsetOf(index)
-        .clamp(0.0, controller.position.maxScrollExtent);
+    final offset = (head() + heights.offsetOf(index)).clamp(
+      0.0,
+      controller.position.maxScrollExtent,
+    );
     final moved = (controller.position.pixels - offset).abs() > _landing;
     if (moved) {
       controller.jumpTo(offset);

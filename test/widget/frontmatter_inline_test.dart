@@ -21,7 +21,7 @@ void main() {
         home: Scaffold(
           body: FrontmatterFields(
             note: note,
-            panel: FrontmatterPanel.open,
+            open: true,
             onToggle: () {},
             onSet: (key, yaml) => set.add((key, yaml)),
             onRemove: (_) {},
