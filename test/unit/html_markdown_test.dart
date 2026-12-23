@@ -464,6 +464,17 @@ void main() {
         '<a href="#fnref2" class="footnote-back" role="doc-backlink">'
         '↩︎</a></p></li></ol></section>';
 
+    test('a note that starts as a list would is no list', () {
+      expect(
+        convert(
+          '<p>a<a href="#a">1</a> b<a href="#b">2</a></p>'
+          '<div class="footnotes"><ol><li id="a">1. See</li>'
+          '<li id="b">- So</li></ol></div>',
+        ).markdown,
+        'a[^1] b[^2]\n\n[^1]: 1\\. See\n\n[^2]: \\- So',
+      );
+    });
+
     test('a reference is [^n], the notes written at the end', () {
       final chapter = convert('$pandoc<p>After.</p>');
       expect(

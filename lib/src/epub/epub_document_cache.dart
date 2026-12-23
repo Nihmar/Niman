@@ -22,7 +22,7 @@ import 'package:path/path.dart' as p;
 /// conversion of a chapter, the way chapters are joined), so the books
 /// already converted are converted again. A test pins what a book converts
 /// to, to say when it changed.
-const int epubConversionVersion = 2;
+const int epubConversionVersion = 3;
 
 /// The file of the converted book, in the book's folder of the cache.
 const String epubDocumentFile = 'document.json';
