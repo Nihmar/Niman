@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/library/folder_troubles.dart';
+import 'package:niman/src/ui/settings_folder_check.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
@@ -26,5 +27,21 @@ void main() {
       'assets': FolderTrouble.isFile,
       'assets/img': FolderTrouble.isFile,
     });
+  });
+
+  test('asked again while it looks, the page is told the newest last, and '
+      'the questions in between are not looked at', () async {
+    await File(p.join(root.path, 'first')).writeAsString('x');
+    await File(p.join(root.path, 'last')).writeAsString('x');
+    final answers = <Map<String, FolderTrouble>>[];
+    final check = SettingsFolderCheck(answers.add);
+    final looking = check.look(root.path, ['first']);
+    await check.look(root.path, ['between']);
+    await check.look(root.path, ['last']);
+    await looking;
+    expect(answers, [
+      {'first': FolderTrouble.isFile},
+      {'last': FolderTrouble.isFile},
+    ]);
   });
 }

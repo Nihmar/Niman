@@ -8,6 +8,7 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/folder_picker.dart';
 import 'package:niman/src/ui/note_picker.dart';
 import 'package:niman/src/ui/settings_area.dart';
+import 'package:niman/src/ui/settings_folder_check.dart';
 import 'package:niman/src/ui/settings_folder_trouble.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
@@ -47,6 +48,10 @@ final class _SettingsFoldersPathsScreenState
   /// What is wrong with the folders on disk. One that is not there yet is
   /// not in here: the line over the rows says it is created on first use.
   Map<String, FolderTrouble> _troubles = const {};
+
+  late final SettingsFolderCheck _check = SettingsFolderCheck((troubles) {
+    if (mounted) setState(() => _troubles = troubles);
+  });
 
   /// Session events: a library setting changed somewhere else.
   StreamSubscription<int>? _sessionEvents;
@@ -89,14 +94,13 @@ final class _SettingsFoldersPathsScreenState
     });
     final root = widget.controller.root;
     if (root == null) return;
-    final troubles = await folderTroubles(root, [
+    await _check.look(root, [
       listFolder,
       templateFolder,
       attachmentsFolder,
       annotationsFolder,
       captureFolder,
     ]);
-    if (mounted) setState(() => _troubles = troubles);
   }
 
   /// Opens the folder picker for a folder setting, from the library's

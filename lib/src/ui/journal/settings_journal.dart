@@ -7,6 +7,7 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/journal/settings_calendar.dart';
 import 'package:niman/src/ui/journal/settings_journal_entries.dart';
 import 'package:niman/src/ui/settings_area.dart';
+import 'package:niman/src/ui/settings_folder_check.dart';
 import 'package:niman/src/ui/settings_reminders.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -39,6 +40,10 @@ final class _SettingsJournalScreenState extends State<SettingsJournalScreen> {
   /// What is wrong with the entries' folder on disk, if anything is: by
   /// folder, as another may be set while the disk is looked at.
   Map<String, FolderTrouble> _troubles = const {};
+  late final SettingsFolderCheck _check = SettingsFolderCheck((troubles) {
+    if (mounted) setState(() => _troubles = troubles);
+  });
+
   StreamSubscription<int>? _sessionEvents;
 
   @override
@@ -66,8 +71,7 @@ final class _SettingsJournalScreenState extends State<SettingsJournalScreen> {
     });
     final root = widget.controller.root;
     if (root == null) return;
-    final troubles = await folderTroubles(root, [settings.folder]);
-    if (mounted) setState(() => _troubles = troubles);
+    await _check.look(root, [settings.folder]);
   }
 
   Future<void> _save(JournalSettings settings) async {
