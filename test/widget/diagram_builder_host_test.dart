@@ -141,6 +141,106 @@ void main() {
     expect(_key('diagram-builder-dialog'), findsNothing);
   });
 
+  group('undo and redo', () {
+    IconButton button(WidgetTester tester, String key) =>
+        tester.widget<IconButton>(_key(key));
+
+    testWidgets('the buttons take back an edit and put it back', (
+      tester,
+    ) async {
+      await openBuilder(tester, DiagramKind.flowchart);
+      final before = mermaidText(tester);
+      expect(button(tester, 'builder-undo').onPressed, isNull);
+      expect(button(tester, 'builder-redo').onPressed, isNull);
+      await tester.tap(_key('flowchart-add-step'));
+      await tester.pumpAndSettle();
+      final after = mermaidText(tester);
+      await tester.tap(_key('builder-undo'));
+      await tester.pumpAndSettle();
+      expect(mermaidText(tester), before);
+      expect(button(tester, 'builder-undo').onPressed, isNull);
+      await tester.tap(_key('builder-redo'));
+      await tester.pumpAndSettle();
+      expect(mermaidText(tester), after);
+    });
+
+    testWidgets('the keys undo the draft from inside a field, and from no '
+        'field', (tester) async {
+      await openBuilder(tester, DiagramKind.flowchart);
+      final before = mermaidText(tester);
+      Future<void> press({bool shift = false}) async {
+        final modifiers = [
+          LogicalKeyboardKey.controlLeft,
+          if (shift) LogicalKeyboardKey.shiftLeft,
+        ];
+        for (final key in modifiers) {
+          await tester.sendKeyDownEvent(key);
+        }
+        await tester.sendKeyEvent(LogicalKeyboardKey.keyZ);
+        for (final key in modifiers.reversed) {
+          await tester.sendKeyUpEvent(key);
+        }
+        await tester.pumpAndSettle();
+      }
+
+      await tester.enterText(_key('step-label-A'), 'Be');
+      await tester.enterText(_key('step-label-A'), 'Begin');
+      await tester.pump();
+      final typed = mermaidText(tester);
+      await press();
+      expect(mermaidText(tester), before);
+      expect(
+        tester.widget<TextField>(_key('step-label-A')).controller!.text,
+        'Start',
+      );
+      FocusManager.instance.primaryFocus!.unfocus();
+      await tester.pump();
+      await press(shift: true);
+      expect(mermaidText(tester), typed);
+    });
+
+    testWidgets('a field left and typed in again is undone in two steps', (
+      tester,
+    ) async {
+      await openBuilder(tester, DiagramKind.flowchart);
+      await tester.enterText(_key('step-label-A'), 'Begin');
+      await tester.showKeyboard(_key('step-label-B'));
+      await tester.pump();
+      await tester.enterText(_key('step-label-A'), 'Go');
+      await tester.pump();
+      await tester.tap(_key('builder-undo'));
+      await tester.pumpAndSettle();
+      expect(mermaidText(tester), contains('Begin'));
+    });
+
+    testWidgets('a deleted row comes back where it was', (tester) async {
+      await openBuilder(tester, DiagramKind.pie);
+      final before = mermaidText(tester);
+      await tester.tap(find.byTooltip('More actions').first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Delete'));
+      await tester.pumpAndSettle();
+      expect(mermaidText(tester), isNot(before));
+      await tester.tap(_key('builder-undo'));
+      await tester.pumpAndSettle();
+      expect(mermaidText(tester), before);
+      expect(_key('slice-label-2'), findsOne);
+    });
+
+    testWidgets('undone back to the start, it closes without asking', (
+      tester,
+    ) async {
+      final answers = await openBuilder(tester, DiagramKind.sequence);
+      await tester.tap(_key('sequence-add-message'));
+      await tester.pumpAndSettle();
+      await tester.tap(_key('builder-undo'));
+      await tester.pumpAndSettle();
+      await tester.tap(_key('builder-close'));
+      await tester.pumpAndSettle();
+      expect(answers, [null]);
+    });
+  });
+
   for (final kind in _builders) {
     for (final size in [phoneSize, desktopSize]) {
       testWidgets('with text at 200% nothing overflows: $kind at $size', (

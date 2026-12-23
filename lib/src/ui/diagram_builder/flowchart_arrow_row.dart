@@ -17,6 +17,7 @@ final class FlowchartArrowRow extends StatelessWidget {
     required this.chart,
     required this.onEdit,
     required this.onDelete,
+    this.selected = false,
     super.key,
   });
 
@@ -28,6 +29,9 @@ final class FlowchartArrowRow extends StatelessWidget {
 
   /// The chart, to name the steps by their text.
   final FlowchartDraft chart;
+
+  /// Whether it is the selected one.
+  final bool selected;
 
   /// Called to open the arrow's sheet.
   final VoidCallback onEdit;
@@ -46,6 +50,7 @@ final class FlowchartArrowRow extends StatelessWidget {
       arrowLineLabel(arrow.line),
     ].join(' · ');
     return RowFrame(
+      selected: selected,
       onTap: onEdit,
       child: Row(
         children: [

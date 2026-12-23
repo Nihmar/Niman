@@ -1,3 +1,4 @@
+import 'package:niman/src/diagrams/builder/draft_part.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
 import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
 import 'package:niman/src/ui/diagram_builder/preview_handles.dart';
@@ -19,7 +20,7 @@ PreviewHandles flowchartHandles(DiagramBuilderController controller) {
 
   void addAfter(String from) {
     final next = chart().addStepAfter(from);
-    controller.update(next, select: next.steps.last.id, reveal: true);
+    controller.update(next, select: DraftBox(next.steps.last.id), reveal: true);
   }
 
   return PreviewHandles(

@@ -4,9 +4,13 @@
 
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/diagrams/builder/arrow_draft.dart';
 import 'package:niman/src/diagrams/builder/draft_targets.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
+import 'package:niman/src/diagrams/builder/pie_draft.dart';
+import 'package:niman/src/diagrams/builder/slice_draft.dart';
 import 'package:niman/src/diagrams/builder/slice_value.dart';
+import 'package:niman/src/diagrams/builder/step_draft.dart';
 import 'package:niman/src/diagrams/diagram_result.dart';
 import 'package:niman/src/diagrams/diagram_style.dart';
 import 'package:niman/src/editor/diagram_starters.dart';
@@ -82,15 +86,68 @@ void main() {
     });
   });
 
-  test('row keys follow their rows through a move and a removal', () {
-    final keys = RowKeys(3);
-    expect([keys[0], keys[1], keys[2]], [0, 1, 2]);
-    keys.move(0, 2);
-    expect([keys[0], keys[1], keys[2]], [1, 2, 0]);
-    keys.removeAt(1);
-    expect(keys.length, 2);
-    expect(keys.add(), 3);
-    expect([keys[0], keys[1], keys[2]], [1, 0, 3]);
+  group('row keys', () {
+    const pie = PieDraft(
+      slices: [
+        SliceDraft(label: 'a', value: 1),
+        SliceDraft(label: 'b', value: 2),
+        SliceDraft(label: 'c', value: 3),
+      ],
+    );
+    List<int> keysOf(RowKeys keys) => [
+      for (var i = 0; i < keys.length; i++) keys[i],
+    ];
+
+    test('they follow a move, a removal and an addition', () {
+      final keys = RowKeys(pie.slices);
+      expect(keysOf(keys), [0, 1, 2]);
+      final moved = pie.moveSlice(0, 2);
+      keys.follow(moved.slices);
+      expect(keysOf(keys), [1, 2, 0]);
+      final removed = moved.removeSlice(1);
+      keys.follow(removed.slices);
+      expect(keysOf(keys), [1, 0]);
+      keys.follow(removed.addSlice().slices);
+      expect(keysOf(keys), [1, 0, 3]);
+    });
+
+    test('an edited row keeps its key, and so does one an undo puts back '
+        'as it was', () {
+      final keys = RowKeys(pie.slices);
+      final edited = pie.updateSlice(1, label: 'B');
+      keys.follow(edited.slices);
+      expect(keysOf(keys), [0, 1, 2]);
+      keys.follow(pie.slices);
+      expect(keysOf(keys), [0, 1, 2]);
+    });
+
+    test('several rows gone at once leave the others their keys', () {
+      const chart = FlowchartDraft(
+        steps: [
+          StepDraft(id: 'A', label: ''),
+          StepDraft(id: 'B', label: ''),
+          StepDraft(id: 'C', label: ''),
+        ],
+        arrows: [
+          ArrowDraft(from: 'A', to: 'B'),
+          ArrowDraft(from: 'A', to: 'C'),
+          ArrowDraft(from: 'B', to: 'C'),
+        ],
+      );
+      final keys = RowKeys(chart.arrows)..follow(chart.removeStep('B').arrows);
+      expect(keysOf(keys), [1]);
+    });
+
+    test('of two rows that are one object each keeps its own', () {
+      const twin = SliceDraft(label: 'a', value: 1);
+      final keys = RowKeys(const [twin, twin])..follow(const [twin, twin]);
+      expect(keysOf(keys), [0, 1]);
+      keys.follow([
+        ...const [twin, twin],
+        twin,
+      ]);
+      expect(keysOf(keys), [0, 1, 2]);
+    });
   });
 
   group('handles', () {

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/diagrams/builder/diagram_draft.dart';
+import 'package:niman/src/diagrams/builder/draft_part.dart';
 import 'package:niman/src/diagrams/builder/draft_targets.dart';
 import 'package:niman/src/diagrams/builder/draft_writer.dart';
 import 'package:niman/src/diagrams/diagram_drawing.dart';
@@ -140,7 +141,7 @@ final class _DiagramBuilderPreviewState extends State<DiagramBuilderPreview> {
 
   void _tap(Offset point) {
     final id = draftTargetAt(_targets, point);
-    if (id != null) widget.controller.select(id, reveal: true);
+    if (id != null) widget.controller.select(DraftBox(id), reveal: true);
   }
 
   @override

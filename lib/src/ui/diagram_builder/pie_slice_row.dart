@@ -20,9 +20,12 @@ final class PieSliceRow extends StatelessWidget {
     required this.index,
     required this.slice,
     required this.color,
+    required this.onSelect,
     required this.onLabel,
     required this.onValue,
+    required this.onTypedValue,
     required this.onDelete,
+    this.selected = false,
     this.autofocus = false,
     super.key,
   });
@@ -36,11 +39,20 @@ final class PieSliceRow extends StatelessWidget {
   /// The colour the pie draws it in.
   final Color color;
 
+  /// Whether it is the selected one.
+  final bool selected;
+
+  /// Called when the row is chosen.
+  final VoidCallback onSelect;
+
   /// Called with the label after an edit.
   final ValueChanged<String> onLabel;
 
-  /// Called with the value after an edit.
+  /// Called with the value after a step up or down.
   final ValueChanged<double> onValue;
+
+  /// Called with the value as it is typed.
+  final ValueChanged<double> onTypedValue;
 
   /// Called to delete the slice.
   final VoidCallback onDelete;
@@ -57,6 +69,7 @@ final class PieSliceRow extends StatelessWidget {
         value: slice.label,
         label: AppStrings.diagramBuilderLabel,
         autofocus: autofocus,
+        onFocus: onSelect,
         onChanged: onLabel,
       ),
     );
@@ -64,6 +77,7 @@ final class PieSliceRow extends StatelessWidget {
       index: index,
       value: slice.value,
       onChanged: onValue,
+      onTyped: onTypedValue,
     );
     final menu = RowMenu(
       actions: const [RowAction.delete],
@@ -79,6 +93,8 @@ final class PieSliceRow extends StatelessWidget {
       ),
     );
     return RowFrame(
+      selected: selected,
+      onTap: onSelect,
       child: LayoutBuilder(
         builder: (context, box) {
           final wide = box.maxWidth >= 520;
@@ -117,11 +133,13 @@ final class _ValueStepper extends StatefulWidget {
     required this.index,
     required this.value,
     required this.onChanged,
+    required this.onTyped,
   });
 
   final int index;
   final double value;
   final ValueChanged<double> onChanged;
+  final ValueChanged<double> onTyped;
 
   @override
   State<_ValueStepper> createState() => _ValueStepperState();
@@ -151,7 +169,7 @@ final class _ValueStepperState extends State<_ValueStepper> {
   }
 
   void _typedIn(String text) {
-    widget.onChanged(parseSliceValue(text) ?? 0);
+    widget.onTyped(parseSliceValue(text) ?? 0);
     setState(() {});
   }
 

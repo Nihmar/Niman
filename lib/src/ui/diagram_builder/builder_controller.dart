@@ -1,12 +1,17 @@
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/diagrams/builder/diagram_draft.dart';
+import 'package:niman/src/diagrams/builder/draft_part.dart';
+
+/// A draft of the history, with what was selected in it.
+typedef _Moment = ({DiagramDraft draft, DraftPart? part});
 
 /// What the diagram builder is editing (#1415): the draft, which of its
-/// steps or participants is selected, and whether it differs from where it
-/// started.
+/// parts is selected, whether it differs from where it started, and the way
+/// back (#1583).
 ///
 /// The forms and the preview share one; each edit replaces the draft, and
-/// every listener redraws.
+/// every listener redraws. The replaced draft is the undo step: drafts are
+/// values, so the history is a list of them.
 final class DiagramBuilderController extends ChangeNotifier {
   /// A controller that starts from [initial].
   new(this.initial) : _draft = initial;
@@ -19,10 +24,16 @@ final class DiagramBuilderController extends ChangeNotifier {
   /// The draft as it is now.
   DiagramDraft get draft => _draft;
 
-  String? _selected;
+  DraftPart? _part;
+
+  /// The selected part, or null.
+  DraftPart? get part => _part;
 
   /// The id of the selected step or participant, or null.
-  String? get selected => _selected;
+  String? get selected => switch (_part) {
+    DraftBox(:final id) => id,
+    _ => null,
+  };
 
   int _revealTick = 0;
 
@@ -30,23 +41,77 @@ final class DiagramBuilderController extends ChangeNotifier {
   /// a tap on the preview does, a tap on a row does not.
   int get revealTick => _revealTick;
 
+  final List<_Moment> _undo = [];
+  final List<_Moment> _redo = [];
+
+  /// The field being typed in, while its edits are one step.
+  Object? _typing;
+
+  /// Whether there is an edit to undo.
+  bool get canUndo => _undo.isNotEmpty;
+
+  /// Whether there is an undone edit to put back.
+  bool get canRedo => _redo.isNotEmpty;
+
   /// Whether the draft differs from the one the builder opened with.
   bool get isDirty => _draft != initial;
 
-  /// Takes [next] as the draft; [select] then selects that id, and
-  /// [reveal] asks the form to show its row.
-  void update(DiagramDraft next, {String? select, bool reveal = false}) {
+  /// Takes [next] as the draft, as one undo step; [select] then selects
+  /// that part, and [reveal] asks the form to show its row. Without
+  /// [select] the selection follows its part, and goes with it.
+  ///
+  /// [typing] names the field the edit was typed in: the edits typed in one
+  /// field, one after the other, are one step, until [seal].
+  void update(
+    DiagramDraft next, {
+    DraftPart? select,
+    bool reveal = false,
+    Object? typing,
+  }) {
+    if (next != _draft) {
+      if (typing == null || typing != _typing) {
+        _undo.add((draft: _draft, part: _part));
+      }
+      _typing = typing;
+      _redo.clear();
+      // Typed back to where the step began: there is nothing to undo.
+      if (_undo.last.draft == next) {
+        _undo.removeLast();
+        _typing = null;
+      }
+    }
+    final part = _part;
+    _part = select ?? (part == null ? null : followPart(part, _draft, next));
     _draft = next;
-    if (select != null) _selected = select;
     if (reveal) _revealTick++;
     notifyListeners();
   }
 
-  /// Selects [id], or nothing for null.
-  void select(String? id, {bool reveal = false}) {
-    if (id == _selected && !reveal) return;
-    _selected = id;
+  /// Ends the step being typed: what is typed next is a step of its own.
+  void seal() => _typing = null;
+
+  /// Selects [part], or nothing for null.
+  void select(DraftPart? part, {bool reveal = false}) {
+    if (part == _part && !reveal) return;
+    if (part != _part) seal();
+    _part = part;
     if (reveal) _revealTick++;
+    notifyListeners();
+  }
+
+  /// Puts back the draft before the last step, and what was selected in it.
+  void undo() => _step(_undo, _redo);
+
+  /// Puts back the last step undone.
+  void redo() => _step(_redo, _undo);
+
+  void _step(List<_Moment> from, List<_Moment> to) {
+    if (from.isEmpty) return;
+    seal();
+    to.add((draft: _draft, part: _part));
+    final moment = from.removeLast();
+    _draft = moment.draft;
+    _part = moment.part;
     notifyListeners();
   }
 }

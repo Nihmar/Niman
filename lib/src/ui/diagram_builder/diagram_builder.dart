@@ -16,6 +16,7 @@ import 'package:niman/src/editor/diagram_starters.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
+import 'package:niman/src/ui/diagram_builder/builder_history.dart';
 import 'package:niman/src/ui/diagram_builder/builder_preview.dart';
 import 'package:niman/src/ui/diagram_builder/builder_text_view.dart';
 import 'package:niman/src/ui/diagram_builder/flowchart_form.dart';
@@ -103,7 +104,18 @@ final class _DiagramBuilderState extends State<DiagramBuilder> {
   );
 
   @override
+  void initState() {
+    super.initState();
+    FocusManager.instance.addListener(_onFocusMoved);
+  }
+
+  /// A field left is a step of the history done: typing in it again is
+  /// another.
+  void _onFocusMoved() => _controller.seal();
+
+  @override
   void dispose() {
+    FocusManager.instance.removeListener(_onFocusMoved);
     _controller.dispose();
     super.dispose();
   }
@@ -206,7 +218,12 @@ final class _DiagramBuilderState extends State<DiagramBuilder> {
               _insert,
           const SingleActivator(LogicalKeyboardKey.enter, meta: true): _insert,
         },
-        child: body,
+        // A scope of its own: with no field focused the keys above still
+        // hear, which they would not from the route's.
+        child: BuilderHistoryKeys(
+          controller: _controller,
+          child: FocusScope(autofocus: true, child: body),
+        ),
       ),
     );
   }
@@ -222,7 +239,11 @@ final class _DiagramBuilderState extends State<DiagramBuilder> {
           onPressed: () => Navigator.of(context).maybePop(),
         ),
         title: Text(_title),
-        actions: [_insertButton(), const SizedBox(width: 12)],
+        actions: [
+          BuilderHistoryButtons(controller: _controller),
+          _insertButton(),
+          const SizedBox(width: 12),
+        ],
       ),
       body: Column(
         children: [
@@ -264,6 +285,7 @@ final class _DiagramBuilderState extends State<DiagramBuilder> {
                     child: Text(_title, style: theme.textTheme.titleLarge),
                   ),
                 ),
+                BuilderHistoryButtons(controller: _controller),
               ],
             ),
           ),

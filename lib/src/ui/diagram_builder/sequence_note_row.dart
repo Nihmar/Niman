@@ -23,8 +23,11 @@ final class SequenceNoteRow extends StatelessWidget {
     required this.index,
     required this.note,
     required this.participants,
+    required this.onSelect,
     required this.onChanged,
+    required this.onText,
     required this.onDelete,
+    this.selected = false,
     this.autofocus = false,
     super.key,
   });
@@ -38,8 +41,17 @@ final class SequenceNoteRow extends StatelessWidget {
   /// The participants to choose from.
   final List<SequenceParticipantDraft> participants;
 
-  /// Called with the note after an edit.
+  /// Whether it is the selected one.
+  final bool selected;
+
+  /// Called when the row is chosen.
+  final VoidCallback onSelect;
+
+  /// Called with the note after a choice.
   final ValueChanged<NoteDraft> onChanged;
+
+  /// Called with the note after each edit of its text.
+  final ValueChanged<NoteDraft> onText;
 
   /// Called to delete it.
   final VoidCallback onDelete;
@@ -76,6 +88,8 @@ final class SequenceNoteRow extends StatelessWidget {
     final over = note.placement == NotePlacement.over;
     final second = note.participants.length > 1 ? note.participants.last : null;
     return RowFrame(
+      selected: selected,
+      onTap: onSelect,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -151,7 +165,8 @@ final class SequenceNoteRow extends StatelessWidget {
               value: note.text,
               label: AppStrings.diagramBuilderText,
               autofocus: autofocus,
-              onChanged: (text) => onChanged(note.copyWith(text: text)),
+              onFocus: onSelect,
+              onChanged: (text) => onText(note.copyWith(text: text)),
             ),
           ),
         ],
