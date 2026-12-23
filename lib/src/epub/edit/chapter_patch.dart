@@ -253,19 +253,14 @@ Splice? _hunk({
         stack.insert(0, e);
       }
     }
-    // New words stay in the block of the words they follow, or of those
-    // they precede: never past the end or the start of a paragraph.
-    bool isBlock(_Chunk chunk) =>
-        chunk.element != null && blockTags.contains(chunk.element!.local);
-    var lowest = 0;
-    var highest = chunks.length;
-    if (a > 0) {
-      final cut = chunks.indexWhere(isBlock);
-      if (cut >= 0) highest = cut;
-    } else {
-      final cut = chunks.lastIndexWhere(isBlock);
-      if (cut >= 0) lowest = cut + 1;
-    }
+    final joins =
+        b < tokens.length && !tokens[b].isSpace && !inserted.last.isSpace;
+    final (lowest, highest) = _blockOf(
+      chunks,
+      starts:
+          a == 0 || tokens[a - 1].virtual || (joins && tokens[a - 1].isSpace),
+      joins: joins,
+    );
     int? best;
     var bestStack = const <XEl>[];
     var bestDepth = 1 << 30;
@@ -302,6 +297,32 @@ Splice? _hunk({
     if (t < chunks.length) out.write(chunks[t].text);
   }
   return Splice(from, to, out.toString());
+}
+
+/// Between which of [chunks] new words can go: they stay in the block of the
+/// words they follow, or, where they are the first of a block ([starts]), go
+/// inside the first block there is, or the last when they are one word with
+/// what follows ([joins]). Never between two paragraphs, where no block
+/// holds them.
+(int, int) _blockOf(
+  List<_Chunk> chunks, {
+  required bool starts,
+  required bool joins,
+}) {
+  bool isBlock(_Chunk chunk) =>
+      chunk.element != null && blockTags.contains(chunk.element!.local);
+  var lowest = 0;
+  if (starts && joins) {
+    lowest = chunks.lastIndexWhere(isBlock) + 1;
+  } else if (starts) {
+    while (true) {
+      final next = chunks.indexWhere(isBlock, lowest);
+      if (next < 0 || chunks[next].kind != _Kind.open) break;
+      lowest = next + 1;
+    }
+  }
+  final end = chunks.indexWhere(isBlock, lowest);
+  return (lowest, end < 0 ? chunks.length : end);
 }
 
 /// Stands for a cut between two blocks until the place it is written at is
