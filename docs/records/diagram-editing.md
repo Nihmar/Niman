@@ -129,14 +129,28 @@ diagram of the corpus passes it or is refused with its line.
   section or a box is taken only where no box or line is, the smallest first.
 - **One action, three places.** A `SelectionAction` is made once and shown in
   the drawing's bar, in a row's menu and in the form.
+- **Checked against Mermaid's own parser.** The signature is Niman's reading of
+  a diagram, and Mermaid's differs in places, so some thousands of diagrams,
+  as written and as rewritten, and as many edited at random, were read by
+  Mermaid 11 too, by hand, outside the test suite. What came out is in the
+  writer and its tests: a group's direction down is `TB`; every `#` in a
+  sequence is `#35;`; each `linkStyle` stays a line of its own; a `click` comes
+  after its step and nothing but participants and comments goes in a `box`;
+  the word before a box's title is a colour wherever a browser would take it
+  for one. A `click` or a `link` written before what it names is refused, since
+  its meaning would change (`unmet` in the parsed models). One reading still
+  differs, and did before: in a sequence Niman takes a `%%` after a text for a
+  comment, and Mermaid for part of the text.
+- **Moving without dragging.** A row's menu has *Move up* and *Move down*
+  (`row_moves.dart`), for the keyboard and a screen reader.
 - **Two faults of the engine** came up on the way: a quoted subgraph title was
   drawn with its quotes, or cut at a `]`, and a subgraph inside one of the same
   name never finished laying out, which froze the app.
 
 Still refused, each with its line: arrows longer than usual and the spellings
 `<--`, `o--o` and `x--x`, a `direction` set apart from the chart's own, groups
-that share a name with each other or with a step, `create` and `destroy`,
-`<<->>`, and a note over three participants or more. A pie keeps nothing it
+that share a name with each other or with a step, a `click` or a `link` before
+what it names, `create` and `destroy`, `<<->>`, and a note over three participants or more. A pie keeps nothing it
 does not edit.
 
 ## Phase 3: more kinds (#1585)

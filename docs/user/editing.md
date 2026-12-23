@@ -1546,14 +1546,15 @@ kind's small example, ready to edit.
   step is selected goes in its group. A group has a title, and in its menu a
   direction of its own, a colour, the group it is in and **Delete**, which
   keeps its steps. An arrow cannot join a group to what is inside it, and a
-  group left with no step is no longer drawn: where arrows go to it, Niman
-  asks before they are lost.
+  group left with no step is no longer drawn: where moving a step would lose
+  arrows for either reason, Niman asks first.
 - **Sequence**: who takes part as chips (rename, participant or actor, move
   left or right, remove — with a word on the messages that go with it), then
   the messages and notes in the order they happen. A message has a sender,
   a receiver, its text and the look of its arrow; a note sits left of, right
   of or over one or two participants. **Message**, **Note** and **Reply** add;
-  a reply goes back from the last message's receiver to its sender, dashed.
+  a reply goes back from the receiver of the message before it to its sender,
+  dashed.
 - **Blocks** of a sequence hold some of its rows: alternatives (`alt`), a loop,
   an optional part, things in parallel, a critical part, a break, or just a
   **shaded background**. **Block** adds an empty one, and **Put in a block**,
@@ -1574,7 +1575,8 @@ kind's small example, ready to edit.
 flowchart also the diagram's own classes (`classDef`) by their names. A colour
 written by hand that is none of these stays, and shows as **Custom**.
 
-Rows reorder by their handle; every row is a labelled control, so the form
+Rows reorder by their handle, or with **Move up** and **Move down** in their
+menu; every row is a labelled control, so the form
 is the diagram for a screen reader, and the preview carries a one-line
 summary. The preview is drawn by Niman's own engine from the text the
 builder writes, so it is what the note will show; it follows the edits
@@ -1644,14 +1646,19 @@ Insert.
   `link`, an accessibility text, a sequence's title, a directive
   (`%%{init: …}%%`) and the front matter. It says what it comes after, and is
   written back after it. If that is deleted the line stays where it was; its
-  own menu deletes it. A comment at the end of a line goes on the line below.
+  own menu deletes it. A comment at the end of a line goes on the line below;
+  a `click` whose step was moved further down goes after the step, and a
+  `link` or a title written in a `box` after the box, where every Mermaid app
+  reads them. A participant's links are deleted with it.
 - **What it refuses.** Anything else it could not write back with the same
   meaning keeps the diagram from opening: in a flowchart, an arrow longer
   than usual (`---->`) or in a spelling it does not offer (`<--`, `o--o`,
   `x--x`), a direction set apart from the chart's own, two groups with one
-  name or a group with a step's, and a `linkStyle` for an arrow there is not;
-  in a sequence, a participant created or destroyed on the way, a note over
-  three or more, and an `else` where it has no place; in a pie, any comment
+  name or a group with a step's, a `linkStyle` for an arrow there is not, and
+  a `click` written before its step, which other Mermaid apps ignore;
+  in a sequence, a participant created or destroyed on the way, a `link` of
+  one not named yet, a note over three or more, and an `else` where it has no
+  place; in a pie, any comment
   or directive, and a slice that is not above zero; and in any of them
   something defined twice in different ways, an id it cannot write back, or a
   line Mermaid itself does not read. A dialog
