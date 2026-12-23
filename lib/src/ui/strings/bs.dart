@@ -6367,6 +6367,24 @@ final class BosnianStrings extends Strings {
   @override
   String get newKanbanDefault => 'Moja ploča';
   @override
+  String get featureNameWhiteboards => 'Ploče';
+  @override
+  String get featureAboutWhiteboards => 'Slobodna površina kartica i strelica';
+  @override
+  String get newWhiteboardHere => 'Nova ploča ovdje';
+  @override
+  String get newWhiteboardTitle => 'Nova ploča';
+  @override
+  String get newWhiteboardDefault => 'Moja ploča';
+  @override
+  String get whiteboardEmpty => 'Ova ploča je prazna.';
+  @override
+  String get whiteboardUnreadable => 'Ovu ploču nije bilo moguće pročitati.';
+  @override
+  String get whiteboardAddText => 'Dodaj tekstnu karticu';
+  @override
+  String get whiteboardFit => 'Prilagodi ekranu';
+  @override
   String get kanbanColumnTodo => 'Za uraditi';
   @override
   String get kanbanColumnDoing => 'U toku';

@@ -6356,6 +6356,24 @@ final class SerbianStrings extends Strings {
   @override
   String get newKanbanDefault => 'Моја табла';
   @override
+  String get featureNameWhiteboards => 'Табле';
+  @override
+  String get featureAboutWhiteboards => 'Слободна површина картица и стрелица';
+  @override
+  String get newWhiteboardHere => 'Нова табла овде';
+  @override
+  String get newWhiteboardTitle => 'Нова табла';
+  @override
+  String get newWhiteboardDefault => 'Моја табла';
+  @override
+  String get whiteboardEmpty => 'Ова табла је празна.';
+  @override
+  String get whiteboardUnreadable => 'Ову таблу није било могуће прочитати.';
+  @override
+  String get whiteboardAddText => 'Додај текстуалну картицу';
+  @override
+  String get whiteboardFit => 'Прилагоди екрану';
+  @override
   String get kanbanColumnTodo => 'За урадити';
   @override
   String get kanbanColumnDoing => 'У току';

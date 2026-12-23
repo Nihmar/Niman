@@ -6373,6 +6373,25 @@ final class LithuanianStrings extends Strings {
   @override
   String get newKanbanDefault => 'Mano lenta';
   @override
+  String get featureNameWhiteboards => 'Lentos';
+  @override
+  String get featureAboutWhiteboards =>
+      'Laisvas kortelių ir rodyklių paviršius';
+  @override
+  String get newWhiteboardHere => 'Nauja lenta čia';
+  @override
+  String get newWhiteboardTitle => 'Nauja lenta';
+  @override
+  String get newWhiteboardDefault => 'Mano lenta';
+  @override
+  String get whiteboardEmpty => 'Ši lenta tuščia.';
+  @override
+  String get whiteboardUnreadable => 'Šios lentos nepavyko perskaityti.';
+  @override
+  String get whiteboardAddText => 'Pridėti teksto kortelę';
+  @override
+  String get whiteboardFit => 'Talpinti į ekraną';
+  @override
   String get kanbanColumnTodo => 'Planuojama';
   @override
   String get kanbanColumnDoing => 'Vykdoma';

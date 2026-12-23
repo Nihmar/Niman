@@ -98,9 +98,9 @@ void main() {
         ),
       );
       expect(
-        () => WhiteboardDocument.parse(
-          '{"nodes":[{"id":"a","type":"text","x":0,"y":0,"width":1,"height":1}]}',
-        ),
+        () => WhiteboardDocument.parse('''
+{"nodes":[{"id":"a","type":"text","x":0,"y":0,"width":1,"height":1}]}
+'''),
         throwsA(
           isA<WhiteboardParseException>().having(
             (e) => e.message,
@@ -128,7 +128,7 @@ void main() {
 
     test('the JSON spans remember every member and item', () {
       final root = parseJsonSpans(
-        '{"a": [1, {"b": "x\\n"}], "c": true}',
+        r'{"a": [1, {"b": "x\n"}], "c": true}',
       ) as JsonSpannedObject;
       final a = root.member('a')!.value as JsonSpannedArray;
       expect(a.items, hasLength(2));
@@ -231,8 +231,13 @@ void main() {
       expect(withoutColor, isNot(contains('"color":"2"')));
       expect(withoutColor, contains('"another-app":"cloud"'));
 
-      const bare =
-          '{\n  "nodes": [\n    {"id":"a","type":"text","text":"A","x":0,"y":0,"width":1,"height":1}\n  ]\n}\n';
+      const bare = '''
+{
+  "nodes": [
+    {"id":"a","type":"text","text":"A","x":0,"y":0,"width":1,"height":1}
+  ]
+}
+''';
       final added = addEdge(
         bare,
         const WhiteboardEdge(id: 'e', fromNode: 'a', toNode: 'a'),

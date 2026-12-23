@@ -3315,6 +3315,15 @@ abstract base class Strings {
   String get newKanbanHere;
   String get newKanbanTitle;
   String get newKanbanDefault;
+  String get featureNameWhiteboards;
+  String get featureAboutWhiteboards;
+  String get newWhiteboardHere;
+  String get newWhiteboardTitle;
+  String get newWhiteboardDefault;
+  String get whiteboardEmpty;
+  String get whiteboardUnreadable;
+  String get whiteboardAddText;
+  String get whiteboardFit;
   String get kanbanColumnTodo;
   String get kanbanColumnDoing;
   String get kanbanColumnDone;

@@ -9,10 +9,10 @@ import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_edits.dart';
 import 'package:niman/src/whiteboard/whiteboard_merge.dart';
 
-const _base = '''
+const _base = r'''
 {
   "nodes": [
-    {"id":"a","type":"text","text":"one\\ntwo\\nthree","x":0,"y":0,"width":100,"height":60,"color":"1"},
+    {"id":"a","type":"text","text":"one\ntwo\nthree","x":0,"y":0,"width":100,"height":60,"color":"1"},
     {"id":"b","type":"text","text":"other","x":200,"y":0,"width":100,"height":60},
     {"id":"c","type":"file","file":"notes/c.md","x":400,"y":0,"width":100,"height":60}
   ],

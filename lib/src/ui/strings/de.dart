@@ -6444,6 +6444,26 @@ final class GermanStrings extends Strings {
   @override
   String get newKanbanDefault => 'Mein Board';
   @override
+  String get featureNameWhiteboards => 'Whiteboards';
+  @override
+  String get featureAboutWhiteboards =>
+      'Eine freie Fläche aus Karten und Pfeilen';
+  @override
+  String get newWhiteboardHere => 'Neues Whiteboard hier';
+  @override
+  String get newWhiteboardTitle => 'Neues Whiteboard';
+  @override
+  String get newWhiteboardDefault => 'Mein Whiteboard';
+  @override
+  String get whiteboardEmpty => 'Dieses Whiteboard ist leer.';
+  @override
+  String get whiteboardUnreadable =>
+      'Dieses Whiteboard konnte nicht gelesen werden.';
+  @override
+  String get whiteboardAddText => 'Textkarte hinzufügen';
+  @override
+  String get whiteboardFit => 'An den Bildschirm anpassen';
+  @override
   String get kanbanColumnTodo => 'Zu erledigen';
   @override
   String get kanbanColumnDoing => 'In Arbeit';

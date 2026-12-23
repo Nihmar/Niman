@@ -6425,6 +6425,25 @@ final class RomanianStrings extends Strings {
   @override
   String get newKanbanDefault => 'Panoul meu';
   @override
+  String get featureNameWhiteboards => 'Tablouri albe';
+  @override
+  String get featureAboutWhiteboards =>
+      'O suprafață liberă de carduri și săgeți';
+  @override
+  String get newWhiteboardHere => 'Tablou alb nou aici';
+  @override
+  String get newWhiteboardTitle => 'Tablou alb nou';
+  @override
+  String get newWhiteboardDefault => 'Tabloul meu alb';
+  @override
+  String get whiteboardEmpty => 'Acest tablou alb este gol.';
+  @override
+  String get whiteboardUnreadable => 'Acest tablou alb nu a putut fi citit.';
+  @override
+  String get whiteboardAddText => 'Adaugă un card de text';
+  @override
+  String get whiteboardFit => 'Potrivește la ecran';
+  @override
   String get kanbanColumnTodo => 'De făcut';
   @override
   String get kanbanColumnDoing => 'În lucru';

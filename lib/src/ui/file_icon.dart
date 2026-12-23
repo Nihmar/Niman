@@ -26,6 +26,7 @@ FileFamily fileFamilyOf(String name) {
     'txt' || 'text' => FileFamily.text,
     'html' || 'htm' || 'xhtml' => FileFamily.web,
     'epub' => FileFamily.book,
+    'canvas' => FileFamily.whiteboard,
     'pdf' => FileFamily.pdf,
     'cbz' || 'cbr' || 'cb7' || 'cbt' => FileFamily.comic,
     'png' ||

@@ -6384,6 +6384,25 @@ final class BasqueStrings extends Strings {
   @override
   String get newKanbanDefault => 'Nire taula';
   @override
+  String get featureNameWhiteboards => 'Arbel zuriak';
+  @override
+  String get featureAboutWhiteboards =>
+      'Karta eta geziz osatutako gainazal librea';
+  @override
+  String get newWhiteboardHere => 'Arbel zuri berria hemen';
+  @override
+  String get newWhiteboardTitle => 'Arbel zuri berria';
+  @override
+  String get newWhiteboardDefault => 'Nire arbel zuria';
+  @override
+  String get whiteboardEmpty => 'Arbel zuri hau hutsik dago.';
+  @override
+  String get whiteboardUnreadable => 'Ezin izan da arbel zuri hau irakurri.';
+  @override
+  String get whiteboardAddText => 'Gehitu testu-txartela';
+  @override
+  String get whiteboardFit => 'Doitu pantailara';
+  @override
   String get kanbanColumnTodo => 'Egiteko';
   @override
   String get kanbanColumnDoing => 'Egiten';

@@ -311,6 +311,8 @@ final class ShellCommands {
       AppCommand.newFlashcards: () =>
           unawaited(createFlow.createFlashcards(context())),
       AppCommand.newKanban: () => unawaited(createFlow.createKanban(context())),
+      AppCommand.newWhiteboard: () =>
+          unawaited(createFlow.createWhiteboard(context())),
       AppCommand.studyDeck: () => unawaited(noteActions.studyDeck()),
       AppCommand.deckColumns: () => unawaited(noteActions.chooseDeckColumns()),
       AppCommand.deckReset: () => unawaited(noteActions.resetDeckReview()),

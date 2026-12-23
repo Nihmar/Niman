@@ -76,6 +76,8 @@ final class NewSheetFlow {
         inFiles(NewShellItem.audioNote);
       case NewSheetItem.board:
         inFiles(NewShellItem.kanban);
+      case NewSheetItem.whiteboard:
+        inFiles(NewShellItem.whiteboard);
       case NewSheetItem.flashcards:
         inFiles(NewShellItem.flashcards);
       case NewSheetItem.slides:

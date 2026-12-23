@@ -6506,6 +6506,25 @@ final class FrenchStrings extends Strings {
   @override
   String get newKanbanDefault => 'Mon tableau';
   @override
+  String get featureNameWhiteboards => 'Tableaux blancs';
+  @override
+  String get featureAboutWhiteboards =>
+      'Une surface libre de cartes et de flèches';
+  @override
+  String get newWhiteboardHere => 'Nouveau tableau blanc ici';
+  @override
+  String get newWhiteboardTitle => 'Nouveau tableau blanc';
+  @override
+  String get newWhiteboardDefault => 'Mon tableau blanc';
+  @override
+  String get whiteboardEmpty => 'Ce tableau blanc est vide.';
+  @override
+  String get whiteboardUnreadable => 'Ce tableau blanc n’a pas pu être lu.';
+  @override
+  String get whiteboardAddText => 'Ajouter une carte de texte';
+  @override
+  String get whiteboardFit => 'Ajuster à l’écran';
+  @override
   String get kanbanColumnTodo => 'À faire';
   @override
   String get kanbanColumnDoing => 'En cours';

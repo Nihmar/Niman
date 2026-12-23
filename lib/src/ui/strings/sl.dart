@@ -6328,6 +6328,24 @@ final class SlovenianStrings extends Strings {
   @override
   String get newKanbanDefault => 'Moja tabla';
   @override
+  String get featureNameWhiteboards => 'Table';
+  @override
+  String get featureAboutWhiteboards => 'Prosta površina kartic in puščic';
+  @override
+  String get newWhiteboardHere => 'Nova tabla tukaj';
+  @override
+  String get newWhiteboardTitle => 'Nova tabla';
+  @override
+  String get newWhiteboardDefault => 'Moja tabla';
+  @override
+  String get whiteboardEmpty => 'Ta tabla je prazna.';
+  @override
+  String get whiteboardUnreadable => 'Te table ni bilo mogoče prebrati.';
+  @override
+  String get whiteboardAddText => 'Dodaj besedilno kartico';
+  @override
+  String get whiteboardFit => 'Prilagodi zaslonu';
+  @override
   String get kanbanColumnTodo => 'Za narediti';
   @override
   String get kanbanColumnDoing => 'V teku';

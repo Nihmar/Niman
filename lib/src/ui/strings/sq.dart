@@ -6340,6 +6340,25 @@ final class AlbanianStrings extends Strings {
   @override
   String get newKanbanDefault => 'Tabela ime';
   @override
+  String get featureNameWhiteboards => 'Tabela të bardha';
+  @override
+  String get featureAboutWhiteboards =>
+      'Një sipërfaqe e lirë me karta dhe shigjeta';
+  @override
+  String get newWhiteboardHere => 'Tabelë e re e bardhë këtu';
+  @override
+  String get newWhiteboardTitle => 'Tabelë e re e bardhë';
+  @override
+  String get newWhiteboardDefault => 'Tabela ime e bardhë';
+  @override
+  String get whiteboardEmpty => 'Kjo tabelë e bardhë është bosh.';
+  @override
+  String get whiteboardUnreadable => 'Kjo tabelë e bardhë nuk mund të lexohej.';
+  @override
+  String get whiteboardAddText => 'Shto kartë teksti';
+  @override
+  String get whiteboardFit => 'Përshtat në ekran';
+  @override
   String get kanbanColumnTodo => 'Për të bërë';
   @override
   String get kanbanColumnDoing => 'Në proces';

@@ -3015,6 +3015,15 @@ final class AppStrings {
   static String get newKanbanHere => _s.newKanbanHere;
   static String get newKanbanTitle => _s.newKanbanTitle;
   static String get newKanbanDefault => _s.newKanbanDefault;
+  static String get featureNameWhiteboards => _s.featureNameWhiteboards;
+  static String get featureAboutWhiteboards => _s.featureAboutWhiteboards;
+  static String get newWhiteboardHere => _s.newWhiteboardHere;
+  static String get newWhiteboardTitle => _s.newWhiteboardTitle;
+  static String get newWhiteboardDefault => _s.newWhiteboardDefault;
+  static String get whiteboardEmpty => _s.whiteboardEmpty;
+  static String get whiteboardUnreadable => _s.whiteboardUnreadable;
+  static String get whiteboardAddText => _s.whiteboardAddText;
+  static String get whiteboardFit => _s.whiteboardFit;
   static String get kanbanColumnTodo => _s.kanbanColumnTodo;
   static String get kanbanColumnDoing => _s.kanbanColumnDoing;
   static String get kanbanColumnDone => _s.kanbanColumnDone;

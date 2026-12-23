@@ -6333,6 +6333,25 @@ final class BulgarianStrings extends Strings {
   @override
   String get newKanbanDefault => 'Моята дъска';
   @override
+  String get featureNameWhiteboards => 'Дъски';
+  @override
+  String get featureAboutWhiteboards =>
+      'Свободна повърхност от карти и стрелки';
+  @override
+  String get newWhiteboardHere => 'Нова дъска тук';
+  @override
+  String get newWhiteboardTitle => 'Нова дъска';
+  @override
+  String get newWhiteboardDefault => 'Моята дъска';
+  @override
+  String get whiteboardEmpty => 'Тази дъска е празна.';
+  @override
+  String get whiteboardUnreadable => 'Тази дъска не можа да бъде прочетена.';
+  @override
+  String get whiteboardAddText => 'Добави текстова карта';
+  @override
+  String get whiteboardFit => 'Побери в екрана';
+  @override
   String get kanbanColumnTodo => 'За правене';
   @override
   String get kanbanColumnDoing => 'В процес';

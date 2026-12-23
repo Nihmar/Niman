@@ -6354,6 +6354,25 @@ final class PortugueseStrings extends Strings {
   @override
   String get newKanbanDefault => 'O meu quadro';
   @override
+  String get featureNameWhiteboards => 'Quadros brancos';
+  @override
+  String get featureAboutWhiteboards =>
+      'Uma superfície livre de cartões e setas';
+  @override
+  String get newWhiteboardHere => 'Novo quadro branco aqui';
+  @override
+  String get newWhiteboardTitle => 'Novo quadro branco';
+  @override
+  String get newWhiteboardDefault => 'O meu quadro branco';
+  @override
+  String get whiteboardEmpty => 'Este quadro branco está vazio.';
+  @override
+  String get whiteboardUnreadable => 'Não foi possível ler este quadro branco.';
+  @override
+  String get whiteboardAddText => 'Adicionar cartão de texto';
+  @override
+  String get whiteboardFit => 'Ajustar ao ecrã';
+  @override
   String get kanbanColumnTodo => 'Por fazer';
   @override
   String get kanbanColumnDoing => 'Em curso';

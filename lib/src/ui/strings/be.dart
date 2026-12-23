@@ -6378,6 +6378,24 @@ final class BelarusianStrings extends Strings {
   @override
   String get newKanbanDefault => 'Мая дошка';
   @override
+  String get featureNameWhiteboards => 'Дошкі';
+  @override
+  String get featureAboutWhiteboards => 'Вольная паверхня з картак і стрэлак';
+  @override
+  String get newWhiteboardHere => 'Новая дошка тут';
+  @override
+  String get newWhiteboardTitle => 'Новая дошка';
+  @override
+  String get newWhiteboardDefault => 'Мая дошка';
+  @override
+  String get whiteboardEmpty => 'Гэта дошка пустая.';
+  @override
+  String get whiteboardUnreadable => 'Не ўдалося прачытаць гэту дошку.';
+  @override
+  String get whiteboardAddText => 'Дадаць тэкставую картку';
+  @override
+  String get whiteboardFit => 'Змясціць на экране';
+  @override
   String get kanbanColumnTodo => 'Трэба зрабіць';
   @override
   String get kanbanColumnDoing => 'У працы';

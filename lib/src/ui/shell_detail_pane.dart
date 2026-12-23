@@ -22,6 +22,8 @@ import 'package:niman/src/ui/ocr/ocr_file_actions.dart';
 import 'package:niman/src/ui/reader_contents/reader_column.dart';
 import 'package:niman/src/ui/shelf/rewrite/open_book_rewrite.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_pane.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:niman/src/workspace/note_memento.dart';
 import 'package:niman/src/workspace/workspace.dart';
 import 'package:path/path.dart' as p;
@@ -271,36 +273,52 @@ final class ShellDetailPane extends StatelessWidget {
     );
   }
 
-  Widget _view(String root, DetailTab tab) =>
-      isShownAttachment(tab.path, services.features?.value ?? const Features())
-      // A picture, a PDF or a book, shown rather than read as a note.
-      ? ReaderColumnFile(
-          path: p.join(root, tab.path),
-          child: AttachmentView(
-            key: tab.key,
+  Widget _view(String root, DetailTab tab) {
+    final features = services.features?.value ?? const Features();
+    if (isWhiteboardFile(tab.path, features)) {
+      return WhiteboardPane(
+        key: tab.key,
+        path: p.join(root, tab.path),
+        libraryPath: tab.path,
+        root: root,
+        services: services,
+        active: tab.active,
+        initialMemento: tab.memento,
+        onMemento: onMemento == null
+            ? null
+            : (memento) => onMemento!(tab.path, memento),
+      );
+    }
+    return isShownAttachment(tab.path, features)
+        // A picture, a PDF or a book, shown rather than read as a note.
+        ? ReaderColumnFile(
             path: p.join(root, tab.path),
-            column: options.noteColumn,
-            onEditEpubLook: onEditEpubLook,
-            onEditComicLook: onEditComicLook,
-            onEpubTextScale: onEpubTextScale,
-            onEpubProgressView: onEpubProgressView,
-            positions: ReadingPositions(root),
-            anchor: tab.anchor,
-            find: tab.find,
-            reloadToken: linksFollowed,
-            linkType: options.linkType,
-            onAnnotate: onAnnotate,
-            onConvertBook: onConvertBook,
-            onRewriteBook: onRewriteBook,
-            ocr: ocr,
-            marks: marks,
-            fullScreen: epubFullScreen,
-            spellCheck: services.spellCheck,
-            saveSeams: epubSave,
-            fileChanges: externalChanges,
-          ),
-        )
-      : _noteView(root, tab);
+            child: AttachmentView(
+              key: tab.key,
+              path: p.join(root, tab.path),
+              column: options.noteColumn,
+              onEditEpubLook: onEditEpubLook,
+              onEditComicLook: onEditComicLook,
+              onEpubTextScale: onEpubTextScale,
+              onEpubProgressView: onEpubProgressView,
+              positions: ReadingPositions(root),
+              anchor: tab.anchor,
+              find: tab.find,
+              reloadToken: linksFollowed,
+              linkType: options.linkType,
+              onAnnotate: onAnnotate,
+              onConvertBook: onConvertBook,
+              onRewriteBook: onRewriteBook,
+              ocr: ocr,
+              marks: marks,
+              fullScreen: epubFullScreen,
+              spellCheck: services.spellCheck,
+              saveSeams: epubSave,
+              fileChanges: externalChanges,
+            ),
+          )
+        : _noteView(root, tab);
+  }
 
   Widget _noteView(String root, DetailTab tab) => NoteView(
     // On the view itself, so the dock reaches its state (#175), and a tab

@@ -198,6 +198,23 @@ void main() {
       expect(created.last.path, 'My board.md');
     });
 
+    testWidgets('a whiteboard is a .canvas file and follows the rule too', (
+      tester,
+    ) async {
+      await pumpHost(tester);
+      await confirmName(tester, () => creates.createWhiteboard(context));
+      expect(created.single.path, 'Projects/Niman/My whiteboard.canvas');
+      expect(created.single.hasKind, isFalse);
+      expect(
+        await session.readNote('Projects/Niman/My whiteboard.canvas'),
+        contains('"nodes": []'),
+      );
+
+      location = NewItemLocation.libraryRoot;
+      await confirmName(tester, () => creates.createWhiteboard(context));
+      expect(created.last.path, 'My whiteboard.canvas');
+    });
+
     testWidgets('"Create here" names its folder and bypasses the rule', (
       tester,
     ) async {

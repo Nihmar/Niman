@@ -6267,6 +6267,24 @@ final class LatvianStrings extends Strings {
   @override
   String get newKanbanDefault => 'Mans dēlis';
   @override
+  String get featureNameWhiteboards => 'Tāfeles';
+  @override
+  String get featureAboutWhiteboards => 'Brīva virsma ar kartītēm un bultiņām';
+  @override
+  String get newWhiteboardHere => 'Jauna tāfele šeit';
+  @override
+  String get newWhiteboardTitle => 'Jauna tāfele';
+  @override
+  String get newWhiteboardDefault => 'Mana tāfele';
+  @override
+  String get whiteboardEmpty => 'Šī tāfele ir tukša.';
+  @override
+  String get whiteboardUnreadable => 'Šo tāfeli nevarēja nolasīt.';
+  @override
+  String get whiteboardAddText => 'Pievienot teksta kartīti';
+  @override
+  String get whiteboardFit => 'Pielāgot ekrānam';
+  @override
   String get kanbanColumnTodo => 'Darāmie';
   @override
   String get kanbanColumnDoing => 'Procesā';

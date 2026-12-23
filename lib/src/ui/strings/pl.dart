@@ -6433,6 +6433,24 @@ final class PolishStrings extends Strings {
   @override
   String get newKanbanDefault => 'Moja tablica';
   @override
+  String get featureNameWhiteboards => 'Tablice';
+  @override
+  String get featureAboutWhiteboards => 'Wolna powierzchnia kart i strzałek';
+  @override
+  String get newWhiteboardHere => 'Nowa tablica tutaj';
+  @override
+  String get newWhiteboardTitle => 'Nowa tablica';
+  @override
+  String get newWhiteboardDefault => 'Moja tablica';
+  @override
+  String get whiteboardEmpty => 'Ta tablica jest pusta.';
+  @override
+  String get whiteboardUnreadable => 'Nie udało się odczytać tej tablicy.';
+  @override
+  String get whiteboardAddText => 'Dodaj kartę tekstową';
+  @override
+  String get whiteboardFit => 'Dopasuj do ekranu';
+  @override
   String get kanbanColumnTodo => 'Do zrobienia';
   @override
   String get kanbanColumnDoing => 'W toku';

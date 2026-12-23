@@ -6511,6 +6511,26 @@ final class GreekStrings extends Strings {
   @override
   String get newKanbanDefault => 'Ο πίνακάς μου';
   @override
+  String get featureNameWhiteboards => 'Πίνακες';
+  @override
+  String get featureAboutWhiteboards =>
+      'Μια ελεύθερη επιφάνεια με κάρτες και βέλη';
+  @override
+  String get newWhiteboardHere => 'Νέος πίνακας εδώ';
+  @override
+  String get newWhiteboardTitle => 'Νέος πίνακας';
+  @override
+  String get newWhiteboardDefault => 'Ο πίνακας μου';
+  @override
+  String get whiteboardEmpty => 'Αυτός ο πίνακας είναι άδειος.';
+  @override
+  String get whiteboardUnreadable =>
+      'Αυτός ο πίνακας δεν μπόρεσε να διαβαστεί.';
+  @override
+  String get whiteboardAddText => 'Προσθήκη κάρτας κειμένου';
+  @override
+  String get whiteboardFit => 'Προσαρμογή στην οθόνη';
+  @override
   String get kanbanColumnTodo => 'Προς εκτέλεση';
   @override
   String get kanbanColumnDoing => 'Σε εξέλιξη';

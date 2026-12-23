@@ -6330,6 +6330,24 @@ final class SlovakStrings extends Strings {
   @override
   String get newKanbanDefault => 'Moja tabuľa';
   @override
+  String get featureNameWhiteboards => 'Tabule';
+  @override
+  String get featureAboutWhiteboards => 'Voľná plocha kariet a šípok';
+  @override
+  String get newWhiteboardHere => 'Nová tabuľa tu';
+  @override
+  String get newWhiteboardTitle => 'Nová tabuľa';
+  @override
+  String get newWhiteboardDefault => 'Moja tabuľa';
+  @override
+  String get whiteboardEmpty => 'Táto tabuľa je prázdna.';
+  @override
+  String get whiteboardUnreadable => 'Túto tabuľu sa nepodarilo prečítať.';
+  @override
+  String get whiteboardAddText => 'Pridať textovú kartu';
+  @override
+  String get whiteboardFit => 'Prispôsobiť obrazovke';
+  @override
   String get kanbanColumnTodo => 'Treba urobiť';
   @override
   String get kanbanColumnDoing => 'Rozpracované';

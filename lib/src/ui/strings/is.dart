@@ -6313,6 +6313,24 @@ final class IcelandicStrings extends Strings {
   @override
   String get newKanbanDefault => 'Taflan mín';
   @override
+  String get featureNameWhiteboards => 'Töflur';
+  @override
+  String get featureAboutWhiteboards => 'Frjálst borð af spjöldum og örvum';
+  @override
+  String get newWhiteboardHere => 'Ný tafla hér';
+  @override
+  String get newWhiteboardTitle => 'Ný tafla';
+  @override
+  String get newWhiteboardDefault => 'Taflan mín';
+  @override
+  String get whiteboardEmpty => 'Þessi tafla er tóm.';
+  @override
+  String get whiteboardUnreadable => 'Ekki tókst að lesa þessa töflu.';
+  @override
+  String get whiteboardAddText => 'Bæta við textaspjaldi';
+  @override
+  String get whiteboardFit => 'Laga að skjánum';
+  @override
   String get kanbanColumnTodo => 'Á döfinni';
   @override
   String get kanbanColumnDoing => 'Í vinnslu';

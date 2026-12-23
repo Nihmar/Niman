@@ -6273,6 +6273,24 @@ final class DanishStrings extends Strings {
   @override
   String get newKanbanDefault => 'Min tavle';
   @override
+  String get featureNameWhiteboards => 'Whiteboards';
+  @override
+  String get featureAboutWhiteboards => 'En fri flade af kort og pile';
+  @override
+  String get newWhiteboardHere => 'Ny whiteboard her';
+  @override
+  String get newWhiteboardTitle => 'Ny whiteboard';
+  @override
+  String get newWhiteboardDefault => 'Min whiteboard';
+  @override
+  String get whiteboardEmpty => 'Denne whiteboard er tom.';
+  @override
+  String get whiteboardUnreadable => 'Denne whiteboard kunne ikke læses.';
+  @override
+  String get whiteboardAddText => 'Tilføj tekstkort';
+  @override
+  String get whiteboardFit => 'Tilpas til skærmen';
+  @override
   String get kanbanColumnTodo => 'Skal gøres';
   @override
   String get kanbanColumnDoing => 'I gang';

@@ -30,6 +30,9 @@ final class NoteMemento {
     this.editorKind,
     this.preview,
     this.folds,
+    this.canvasX,
+    this.canvasY,
+    this.canvasZoom,
   });
 
   /// Reads one written by [toJson]; anything malformed reads as absent.
@@ -60,6 +63,12 @@ final class NoteMemento {
       folds: folds is List
           ? [for (final raw in folds) ?FoldAnchor.fromJson(raw)]
           : null,
+      canvasX: fraction(json['canvasX']),
+      canvasY: fraction(json['canvasY']),
+      canvasZoom: switch (json['canvasZoom']) {
+        final num zoom when zoom.isFinite && zoom > 0 => zoom.toDouble(),
+        _ => null,
+      },
     );
   }
 
@@ -90,11 +99,28 @@ final class NoteMemento {
   /// was folded, null when the memento does not know (#1396).
   final List<FoldAnchor>? folds;
 
+  /// The whiteboard's top left corner, x, in whiteboard units (#1609); null
+  /// on a note.
+  final double? canvasX;
+
+  /// The whiteboard's top left corner, y, in whiteboard units (#1609); null
+  /// on a note.
+  final double? canvasY;
+
+  /// The whiteboard's zoom, 1 being 100% (#1609); null on a note.
+  final double? canvasZoom;
+
   /// Whether it knows where the note was scrolled to.
   bool get hasScroll => scrollLine != null || scrollOffset != null;
 
   /// A copy with the given fields replaced.
-  NoteMemento copyWith({String? editorKind, bool? preview}) => NoteMemento(
+  NoteMemento copyWith({
+    String? editorKind,
+    bool? preview,
+    double? canvasX,
+    double? canvasY,
+    double? canvasZoom,
+  }) => NoteMemento(
     selectionBase: selectionBase,
     selectionExtent: selectionExtent,
     scrollLine: scrollLine,
@@ -103,6 +129,9 @@ final class NoteMemento {
     editorKind: editorKind ?? this.editorKind,
     preview: preview ?? this.preview,
     folds: folds,
+    canvasX: canvasX ?? this.canvasX,
+    canvasY: canvasY ?? this.canvasY,
+    canvasZoom: canvasZoom ?? this.canvasZoom,
   );
 
   /// This memento, with [previous]'s scroll where this one knows none: a
@@ -123,6 +152,9 @@ final class NoteMemento {
       editorKind: editorKind,
       preview: preview,
       folds: keepFolds ? previous.folds : folds,
+      canvasX: canvasX ?? previous.canvasX,
+      canvasY: canvasY ?? previous.canvasY,
+      canvasZoom: canvasZoom ?? previous.canvasZoom,
     );
   }
 
@@ -133,7 +165,10 @@ final class NoteMemento {
       !hasScroll &&
       editorKind == null &&
       preview == null &&
-      (folds == null || folds!.isEmpty);
+      (folds == null || folds!.isEmpty) &&
+      canvasX == null &&
+      canvasY == null &&
+      canvasZoom == null;
 
   /// The fields that are set, under short keys.
   Map<String, Object> toJson() => {
@@ -146,6 +181,9 @@ final class NoteMemento {
     'preview': ?preview,
     if (folds != null && folds!.isNotEmpty)
       'folds': [for (final fold in folds!) fold.toJson()],
+    'canvasX': ?canvasX,
+    'canvasY': ?canvasY,
+    'canvasZoom': ?canvasZoom,
   };
 
   @override
@@ -158,7 +196,10 @@ final class NoteMemento {
       other.scrollOffset == scrollOffset &&
       other.editorKind == editorKind &&
       other.preview == preview &&
-      listEquals(other.folds, folds);
+      listEquals(other.folds, folds) &&
+      other.canvasX == canvasX &&
+      other.canvasY == canvasY &&
+      other.canvasZoom == canvasZoom;
 
   @override
   int get hashCode => Object.hash(
@@ -170,5 +211,8 @@ final class NoteMemento {
     editorKind,
     preview,
     folds == null ? null : Object.hashAll(folds!),
+    canvasX,
+    canvasY,
+    canvasZoom,
   );
 }

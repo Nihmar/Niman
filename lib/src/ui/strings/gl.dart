@@ -6348,6 +6348,25 @@ final class GalicianStrings extends Strings {
   @override
   String get newKanbanDefault => 'O meu taboleiro';
   @override
+  String get featureNameWhiteboards => 'Encerados';
+  @override
+  String get featureAboutWhiteboards =>
+      'Unha superficie libre de tarxetas e frechas';
+  @override
+  String get newWhiteboardHere => 'Novo encerado aquí';
+  @override
+  String get newWhiteboardTitle => 'Novo encerado';
+  @override
+  String get newWhiteboardDefault => 'O meu encerado';
+  @override
+  String get whiteboardEmpty => 'Este encerado está baleiro.';
+  @override
+  String get whiteboardUnreadable => 'Non foi posible ler este encerado.';
+  @override
+  String get whiteboardAddText => 'Engadir tarxeta de texto';
+  @override
+  String get whiteboardFit => 'Axustar á pantalla';
+  @override
   String get kanbanColumnTodo => 'Por facer';
   @override
   String get kanbanColumnDoing => 'En curso';

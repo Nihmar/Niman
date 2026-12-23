@@ -6284,6 +6284,24 @@ final class NorwegianStrings extends Strings {
   @override
   String get newKanbanDefault => 'Min tavle';
   @override
+  String get featureNameWhiteboards => 'Whiteboards';
+  @override
+  String get featureAboutWhiteboards => 'En fri flate av kort og piler';
+  @override
+  String get newWhiteboardHere => 'Ny whiteboard her';
+  @override
+  String get newWhiteboardTitle => 'Ny whiteboard';
+  @override
+  String get newWhiteboardDefault => 'Min whiteboard';
+  @override
+  String get whiteboardEmpty => 'Denne whiteboarden er tom.';
+  @override
+  String get whiteboardUnreadable => 'Denne whiteboarden kunne ikke leses.';
+  @override
+  String get whiteboardAddText => 'Legg til tekstkort';
+  @override
+  String get whiteboardFit => 'Tilpass til skjermen';
+  @override
   String get kanbanColumnTodo => 'Å gjøre';
   @override
   String get kanbanColumnDoing => 'Pågår';

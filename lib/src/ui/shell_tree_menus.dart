@@ -235,6 +235,8 @@ final class ShellTreeMenus {
         unawaited(creates.createFlashcards(context, parent: root));
       case NewShellItem.kanban:
         unawaited(creates.createKanban(context, parent: root));
+      case NewShellItem.whiteboard:
+        unawaited(creates.createWhiteboard(context, parent: root));
       case NewShellItem.template:
         unawaited(rows.templates.createFromTemplate(context, parent: root));
       case NewShellItem.captureWebPage:

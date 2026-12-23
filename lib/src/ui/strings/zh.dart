@@ -5624,6 +5624,24 @@ final class ChineseStrings extends Strings {
   @override
   String get newKanbanDefault => '我的看板';
   @override
+  String get featureNameWhiteboards => '白板';
+  @override
+  String get featureAboutWhiteboards => '自由排列卡片与箭头的画布';
+  @override
+  String get newWhiteboardHere => '在此新建白板';
+  @override
+  String get newWhiteboardTitle => '新建白板';
+  @override
+  String get newWhiteboardDefault => '我的白板';
+  @override
+  String get whiteboardEmpty => '此白板为空。';
+  @override
+  String get whiteboardUnreadable => '无法读取此白板。';
+  @override
+  String get whiteboardAddText => '添加文本卡片';
+  @override
+  String get whiteboardFit => '适应屏幕';
+  @override
   String get kanbanColumnTodo => '待办';
   @override
   String get kanbanColumnDoing => '进行中';

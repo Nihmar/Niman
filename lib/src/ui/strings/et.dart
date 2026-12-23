@@ -6233,6 +6233,24 @@ final class EstonianStrings extends Strings {
   @override
   String get newKanbanDefault => 'Minu tahvel';
   @override
+  String get featureNameWhiteboards => 'Whiteboardid';
+  @override
+  String get featureAboutWhiteboards => 'Vaba pind kaartidest ja nooltest';
+  @override
+  String get newWhiteboardHere => 'Uus whiteboard siia';
+  @override
+  String get newWhiteboardTitle => 'Uus whiteboard';
+  @override
+  String get newWhiteboardDefault => 'Minu whiteboard';
+  @override
+  String get whiteboardEmpty => 'See whiteboard on tühi.';
+  @override
+  String get whiteboardUnreadable => 'Seda whiteboardi ei saanud lugeda.';
+  @override
+  String get whiteboardAddText => 'Lisa tekstikaart';
+  @override
+  String get whiteboardFit => 'Sobita ekraanile';
+  @override
   String get kanbanColumnTodo => 'Tegemata';
   @override
   String get kanbanColumnDoing => 'Tegemisel';

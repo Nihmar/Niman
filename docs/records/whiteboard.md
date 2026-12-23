@@ -42,6 +42,13 @@ ideas the diagram builder ([diagram-editing](diagram-editing.md)) is enough.
 
 ## Where things stand
 
+- **Built so far** (#1608, #1613 and the first of #1609): the JSON Canvas
+  reader with spans and the byte-preserving edits, history and the card-by-card
+  merge, the whiteboard file opening on a lazily-built surface with pan, zoom,
+  previews and the place kept in the tab's memento, New whiteboard, the
+  Whiteboards feature switch and the file's icon. The links (#1612), the rest
+  of editing (#1610) and the phone's List (#1611) are still to come.
+
 - **A `.canvas` file already opens, as text.** It is not a shown attachment
   (`isShownAttachment`, `lib/src/ui/attachment_view.dart`), so it falls to the
   editor, which shows its JSON and saves what is typed in it.

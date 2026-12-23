@@ -6396,6 +6396,25 @@ final class SpanishStrings extends Strings {
   @override
   String get newKanbanDefault => 'Mi tablero';
   @override
+  String get featureNameWhiteboards => 'Pizarras';
+  @override
+  String get featureAboutWhiteboards =>
+      'Una superficie libre de tarjetas y flechas';
+  @override
+  String get newWhiteboardHere => 'Nueva pizarra aquí';
+  @override
+  String get newWhiteboardTitle => 'Nueva pizarra';
+  @override
+  String get newWhiteboardDefault => 'Mi pizarra';
+  @override
+  String get whiteboardEmpty => 'Esta pizarra está vacía.';
+  @override
+  String get whiteboardUnreadable => 'No se pudo leer esta pizarra.';
+  @override
+  String get whiteboardAddText => 'Añadir tarjeta de texto';
+  @override
+  String get whiteboardFit => 'Ajustar a la pantalla';
+  @override
   String get kanbanColumnTodo => 'Por hacer';
   @override
   String get kanbanColumnDoing => 'En curso';

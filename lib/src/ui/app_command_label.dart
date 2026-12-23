@@ -9,6 +9,7 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.newSlides => AppStrings.newSlidesTitle,
   AppCommand.newFlashcards => AppStrings.newFlashcardsTitle,
   AppCommand.newKanban => AppStrings.newKanbanTitle,
+  AppCommand.newWhiteboard => AppStrings.newWhiteboardTitle,
   AppCommand.studyDeck => AppStrings.flashcardsStudyDeck,
   AppCommand.deckColumns => AppStrings.flashcardsColumnsTitle,
   AppCommand.deckReset => AppStrings.flashcardsResetAction,

@@ -8,6 +8,7 @@ import 'package:niman/src/ui/note_view_memento.dart';
 import 'package:niman/src/ui/shell_selection.dart';
 import 'package:niman/src/ui/shell_settings.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:niman/src/workspace/note_memento.dart';
 
 /// The note on screen, as the shell's commands, menus and panels ask
@@ -55,7 +56,8 @@ final class ShellShownNote {
   /// Whether the note on screen is a picture, a PDF or a book: shown by
   /// the pane rather than edited, so none of the editor's controls apply.
   bool get isAttachment => switch (path) {
-    final path? => isShownAttachment(path, features()),
+    final path? =>
+      isShownAttachment(path, features()) || isWhiteboardFile(path, features()),
     null => false,
   };
 

@@ -6226,6 +6226,24 @@ final class EnglishStrings extends Strings {
   @override
   String get newKanbanDefault => 'My board';
   @override
+  String get featureNameWhiteboards => 'Whiteboards';
+  @override
+  String get featureAboutWhiteboards => 'A free surface of cards and arrows';
+  @override
+  String get newWhiteboardHere => 'New whiteboard here';
+  @override
+  String get newWhiteboardTitle => 'New whiteboard';
+  @override
+  String get newWhiteboardDefault => 'My whiteboard';
+  @override
+  String get whiteboardEmpty => 'This whiteboard is empty.';
+  @override
+  String get whiteboardUnreadable => 'This whiteboard could not be read.';
+  @override
+  String get whiteboardAddText => 'Add text card';
+  @override
+  String get whiteboardFit => 'Fit to screen';
+  @override
   String get kanbanColumnTodo => 'To do';
   @override
   String get kanbanColumnDoing => 'Doing';

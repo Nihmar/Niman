@@ -6339,6 +6339,24 @@ final class FinnishStrings extends Strings {
   @override
   String get newKanbanDefault => 'Oma taulu';
   @override
+  String get featureNameWhiteboards => 'Whiteboardit';
+  @override
+  String get featureAboutWhiteboards => 'Vapaa pinta korteista ja nuolista';
+  @override
+  String get newWhiteboardHere => 'Uusi whiteboard tähän';
+  @override
+  String get newWhiteboardTitle => 'Uusi whiteboard';
+  @override
+  String get newWhiteboardDefault => 'Oma whiteboard';
+  @override
+  String get whiteboardEmpty => 'Tämä whiteboard on tyhjä.';
+  @override
+  String get whiteboardUnreadable => 'Tätä whiteboardia ei voitu lukea.';
+  @override
+  String get whiteboardAddText => 'Lisää tekstikortti';
+  @override
+  String get whiteboardFit => 'Sovita näyttöön';
+  @override
   String get kanbanColumnTodo => 'Tehtävänä';
   @override
   String get kanbanColumnDoing => 'Työn alla';

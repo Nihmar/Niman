@@ -6220,6 +6220,24 @@ final class HindiStrings extends Strings {
   @override
   String get newKanbanDefault => 'मेरा बोर्ड';
   @override
+  String get featureNameWhiteboards => 'व्हाइटबोर्ड';
+  @override
+  String get featureAboutWhiteboards => 'कार्ड और तीरों की मुक्त सतह';
+  @override
+  String get newWhiteboardHere => 'यहाँ नया व्हाइटबोर्ड';
+  @override
+  String get newWhiteboardTitle => 'नया व्हाइटबोर्ड';
+  @override
+  String get newWhiteboardDefault => 'मेरा व्हाइटबोर्ड';
+  @override
+  String get whiteboardEmpty => 'यह व्हाइटबोर्ड खाली है।';
+  @override
+  String get whiteboardUnreadable => 'यह व्हाइटबोर्ड पढ़ा नहीं जा सका।';
+  @override
+  String get whiteboardAddText => 'टेक्स्ट कार्ड जोड़ें';
+  @override
+  String get whiteboardFit => 'स्क्रीन में फ़िट करें';
+  @override
   String get kanbanColumnTodo => 'करना है';
   @override
   String get kanbanColumnDoing => 'जारी है';

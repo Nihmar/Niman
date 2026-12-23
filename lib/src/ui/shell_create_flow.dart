@@ -21,6 +21,7 @@ import 'package:niman/src/ui/kinds/list_note.dart';
 import 'package:niman/src/ui/kinds/slides/slides_kind.dart';
 import 'package:niman/src/ui/name_dialog.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/whiteboard/whiteboard_content.dart';
 
 /// What a finished create hands back: the row's path, whether it is a
 /// folder, and whether the note carries a kind the editor has a GUI for
@@ -217,6 +218,32 @@ final class ShellCreateFlow {
         content: kanbanNoteContent(),
       );
       _made((path: row.path, isDir: false, hasKind: true));
+    });
+  }
+
+  /// A whiteboard (`.canvas`) in [parent] (default: where the library's rule
+  /// puts new notes), empty and named as the user typed (#1609).
+  Future<void> createWhiteboard(BuildContext context, {String? parent}) async {
+    final folder = parent ?? newItemRule.folder;
+    final name = await showNameDialog(
+      context,
+      title: AppStrings.newWhiteboardTitle,
+      initial: AppStrings.newWhiteboardDefault,
+    );
+    if (name == null) return;
+    await guard(() async {
+      final ops = controller.ops!;
+      var base = sanitizeName(name, fallback: AppStrings.newWhiteboardDefault);
+      if (base.toLowerCase().endsWith('.canvas')) {
+        base = base.substring(0, base.length - 7).trim();
+      }
+      if (base.isEmpty) base = AppStrings.newWhiteboardDefault;
+      var rel = resolvePath(folder, '$base.canvas');
+      for (var n = 2; await ops.find(rel) != null; n++) {
+        rel = resolvePath(folder, '$base $n.canvas');
+      }
+      await ops.saveNote(rel, emptyWhiteboardText, editSession: 0);
+      _made((path: rel, isDir: false, hasKind: false));
     });
   }
 

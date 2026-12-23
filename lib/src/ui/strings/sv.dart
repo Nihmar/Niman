@@ -6336,6 +6336,24 @@ final class SwedishStrings extends Strings {
   @override
   String get newKanbanDefault => 'Min tavla';
   @override
+  String get featureNameWhiteboards => 'Whiteboards';
+  @override
+  String get featureAboutWhiteboards => 'En fri yta av kort och pilar';
+  @override
+  String get newWhiteboardHere => 'Ny whiteboard här';
+  @override
+  String get newWhiteboardTitle => 'Ny whiteboard';
+  @override
+  String get newWhiteboardDefault => 'Min whiteboard';
+  @override
+  String get whiteboardEmpty => 'Denna whiteboard är tom.';
+  @override
+  String get whiteboardUnreadable => 'Denna whiteboard kunde inte läsas.';
+  @override
+  String get whiteboardAddText => 'Lägg till textkort';
+  @override
+  String get whiteboardFit => 'Anpassa till skärmen';
+  @override
   String get kanbanColumnTodo => 'Att göra';
   @override
   String get kanbanColumnDoing => 'Pågår';

@@ -6380,6 +6380,24 @@ final class UkrainianStrings extends Strings {
   @override
   String get newKanbanDefault => 'Моя дошка';
   @override
+  String get featureNameWhiteboards => 'Дошки';
+  @override
+  String get featureAboutWhiteboards => 'Вільна поверхня з карток і стрілок';
+  @override
+  String get newWhiteboardHere => 'Нова дошка тут';
+  @override
+  String get newWhiteboardTitle => 'Нова дошка';
+  @override
+  String get newWhiteboardDefault => 'Моя дошка';
+  @override
+  String get whiteboardEmpty => 'Ця дошка порожня.';
+  @override
+  String get whiteboardUnreadable => 'Не вдалося прочитати цю дошку.';
+  @override
+  String get whiteboardAddText => 'Додати текстову картку';
+  @override
+  String get whiteboardFit => 'Вмістити на екрані';
+  @override
   String get kanbanColumnTodo => 'Зробити';
   @override
   String get kanbanColumnDoing => 'У роботі';

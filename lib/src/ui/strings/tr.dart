@@ -6224,6 +6224,25 @@ final class TurkishStrings extends Strings {
   @override
   String get newKanbanDefault => 'Panom';
   @override
+  String get featureNameWhiteboards => 'Beyaz tahtalar';
+  @override
+  String get featureAboutWhiteboards =>
+      'Kartlar ve oklardan oluşan serbest bir yüzey';
+  @override
+  String get newWhiteboardHere => 'Buraya yeni beyaz tahta';
+  @override
+  String get newWhiteboardTitle => 'Yeni beyaz tahta';
+  @override
+  String get newWhiteboardDefault => 'Beyaz tahtam';
+  @override
+  String get whiteboardEmpty => 'Bu beyaz tahta boş.';
+  @override
+  String get whiteboardUnreadable => 'Bu beyaz tahta okunamadı.';
+  @override
+  String get whiteboardAddText => 'Metin kartı ekle';
+  @override
+  String get whiteboardFit => 'Ekrana sığdır';
+  @override
   String get kanbanColumnTodo => 'Yapılacak';
   @override
   String get kanbanColumnDoing => 'Yapılıyor';

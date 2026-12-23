@@ -6398,6 +6398,25 @@ final class DutchStrings extends Strings {
   @override
   String get newKanbanDefault => 'Mijn bord';
   @override
+  String get featureNameWhiteboards => 'Whiteboards';
+  @override
+  String get featureAboutWhiteboards =>
+      'Een vrij oppervlak van kaarten en pijlen';
+  @override
+  String get newWhiteboardHere => 'Nieuw whiteboard hier';
+  @override
+  String get newWhiteboardTitle => 'Nieuw whiteboard';
+  @override
+  String get newWhiteboardDefault => 'Mijn whiteboard';
+  @override
+  String get whiteboardEmpty => 'Dit whiteboard is leeg.';
+  @override
+  String get whiteboardUnreadable => 'Dit whiteboard kon niet worden gelezen.';
+  @override
+  String get whiteboardAddText => 'Tekstkaart toevoegen';
+  @override
+  String get whiteboardFit => 'Passend maken';
+  @override
   String get kanbanColumnTodo => 'Te doen';
   @override
   String get kanbanColumnDoing => 'Bezig';

@@ -6351,6 +6351,25 @@ final class MacedonianStrings extends Strings {
   @override
   String get newKanbanDefault => 'Мојата табла';
   @override
+  String get featureNameWhiteboards => 'Табли';
+  @override
+  String get featureAboutWhiteboards =>
+      'Слободна површина од картички и стрелки';
+  @override
+  String get newWhiteboardHere => 'Нова табла тука';
+  @override
+  String get newWhiteboardTitle => 'Нова табла';
+  @override
+  String get newWhiteboardDefault => 'Мојата табла';
+  @override
+  String get whiteboardEmpty => 'Оваа табла е празна.';
+  @override
+  String get whiteboardUnreadable => 'Оваа табла не можеше да се прочита.';
+  @override
+  String get whiteboardAddText => 'Додај текстуална картичка';
+  @override
+  String get whiteboardFit => 'Прилагоди на екранот';
+  @override
   String get kanbanColumnTodo => 'За правење';
   @override
   String get kanbanColumnDoing => 'Во тек';

@@ -51,6 +51,9 @@ enum LibraryFeature {
   /// Note kinds: Kanban boards.
   kindKanban('kinds.kanban'),
 
+  /// Whiteboards: free surfaces of cards and arrows (`.canvas`).
+  whiteboards('whiteboards'),
+
   /// Reading: the PDF, EPUB and comic readers.
   readers('readers'),
 

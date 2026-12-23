@@ -6306,6 +6306,24 @@ final class CzechStrings extends Strings {
   @override
   String get newKanbanDefault => 'Moje tabule';
   @override
+  String get featureNameWhiteboards => 'Tabule';
+  @override
+  String get featureAboutWhiteboards => 'Volná plocha karet a šipek';
+  @override
+  String get newWhiteboardHere => 'Nová tabule zde';
+  @override
+  String get newWhiteboardTitle => 'Nová tabule';
+  @override
+  String get newWhiteboardDefault => 'Moje tabule';
+  @override
+  String get whiteboardEmpty => 'Tato tabule je prázdná.';
+  @override
+  String get whiteboardUnreadable => 'Tuto tabuli se nepodařilo přečíst.';
+  @override
+  String get whiteboardAddText => 'Přidat textovou kartu';
+  @override
+  String get whiteboardFit => 'Přizpůsobit obrazovce';
+  @override
   String get kanbanColumnTodo => 'K udělání';
   @override
   String get kanbanColumnDoing => 'Rozpracováno';

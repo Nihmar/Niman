@@ -41,6 +41,9 @@ enum AppCommand {
   /// A new `type: kanban` note (#1166).
   newKanban,
 
+  /// A new whiteboard (`.canvas`) file (#1609).
+  newWhiteboard,
+
   /// A new todo task.
   newTodo,
 

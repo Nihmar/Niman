@@ -174,6 +174,7 @@ Set<CommandNeed> commandNeeds(AppCommand command) => switch (command) {
   AppCommand.newSlides ||
   AppCommand.newFlashcards ||
   AppCommand.newKanban ||
+  AppCommand.newWhiteboard ||
   AppCommand.newTodo ||
   AppCommand.captureWebPage ||
   AppCommand.quickNote ||

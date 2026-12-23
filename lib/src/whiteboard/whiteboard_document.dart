@@ -304,7 +304,7 @@ Future<WhiteboardRead> readWhiteboard(String path) =>
       try {
         return WhiteboardRead.read(WhiteboardDocument.parse(text));
       } on WhiteboardParseException catch (error) {
-        return WhiteboardRead.failed(error.toString());
+        return WhiteboardRead.failed(error.toString(), text: text);
       }
     }, 'whiteboard "${p.basename(path)}"');
 
@@ -315,8 +315,8 @@ sealed class WhiteboardRead {
   /// The document read.
   const factory read(WhiteboardDocument document) = WhiteboardLoaded;
 
-  /// Why it is not a whiteboard.
-  const factory failed(String reason) = WhiteboardUnreadable;
+  /// Why it is not a whiteboard, with its text when it was read.
+  const factory failed(String reason, {String? text}) = WhiteboardUnreadable;
 }
 
 /// A whiteboard that was read.
@@ -330,11 +330,14 @@ final class WhiteboardLoaded extends WhiteboardRead {
 
 /// A file that is not JSON Canvas, shown as text.
 final class WhiteboardUnreadable extends WhiteboardRead {
-  /// The failure [reason].
-  const new(this.reason);
+  /// The failure [reason], with the file's [text] when it was read.
+  const new(this.reason, {this.text});
 
   /// What is wrong, for the text view and its history.
   final String reason;
+
+  /// The file's text, shown as it is, or null when it could not be read.
+  final String? text;
 }
 
 WhiteboardNode _node(JsonSpanned value, String text, String path) {

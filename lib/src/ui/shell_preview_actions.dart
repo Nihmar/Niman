@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/ui/attachment_view.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
 
 /// Whether the eye is offered for the note at [path] whose kind has the GUI
 /// [kindGui] (null for a plain note): not on an attachment, which has no
@@ -20,7 +21,10 @@ bool previewToggleOffered({
   required String path,
   required Object? kindGui,
   Features features = const Features(),
-}) => !isShownAttachment(path, features) && kindGui == null;
+}) =>
+    !isShownAttachment(path, features) &&
+    !isWhiteboardFile(path, features) &&
+    kindGui == null;
 
 /// The app-bar eye action: flips the editor and the preview in the note's
 /// one pane (the phone's app bar and the wide layout's status row).

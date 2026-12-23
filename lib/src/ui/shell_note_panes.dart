@@ -64,7 +64,9 @@ import 'package:niman/src/ui/text_zoom_pinch.dart';
 import 'package:niman/src/ui/tour/tour_steps.dart';
 import 'package:niman/src/ui/tour/tour_targets.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_pane.dart';
 import 'package:niman/src/ui/window_controller.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:niman/src/workspace/workspace.dart';
 import 'package:path/path.dart' as p;
 
@@ -259,11 +261,26 @@ final class ShellNotePanes {
   }
 
   Widget _phoneNote(LibrarySession controller, String selectedPath) {
+    final features = controller.librarySettings.features.value;
+    if (isWhiteboardFile(selectedPath, features)) {
+      return TourTarget(
+        id: TourTargets.note,
+        child: WhiteboardPane(
+          key: shown.phoneKey,
+          path: p.join(controller.root ?? '', selectedPath),
+          libraryPath: selectedPath,
+          root: controller.root,
+          services: _services(controller),
+          initialMemento: workspace.value.tabs
+              .where((tab) => tab.path == selectedPath)
+              .firstOrNull
+              ?.memento,
+          onMemento: (memento) => workspace.remember(selectedPath, memento),
+        ),
+      );
+    }
     // A picture, a PDF or a book, shown rather than read as a note.
-    if (isShownAttachment(
-      selectedPath,
-      controller.librarySettings.features.value,
-    )) {
+    if (isShownAttachment(selectedPath, features)) {
       return TourTarget(
         id: TourTargets.note,
         child: AttachmentView(

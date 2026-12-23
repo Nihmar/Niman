@@ -6319,6 +6319,25 @@ final class HungarianStrings extends Strings {
   @override
   String get newKanbanDefault => 'Saját tábla';
   @override
+  String get featureNameWhiteboards => 'Táblák';
+  @override
+  String get featureAboutWhiteboards =>
+      'Szabad felület kártyákkal és nyilakkal';
+  @override
+  String get newWhiteboardHere => 'Új tábla itt';
+  @override
+  String get newWhiteboardTitle => 'Új tábla';
+  @override
+  String get newWhiteboardDefault => 'Az én táblám';
+  @override
+  String get whiteboardEmpty => 'Ez a tábla üres.';
+  @override
+  String get whiteboardUnreadable => 'Ez a tábla nem olvasható.';
+  @override
+  String get whiteboardAddText => 'Szövegkártya hozzáadása';
+  @override
+  String get whiteboardFit => 'Illesztés a képernyőhöz';
+  @override
   String get kanbanColumnTodo => 'Teendő';
   @override
   String get kanbanColumnDoing => 'Folyamatban';

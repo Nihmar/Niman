@@ -42,6 +42,7 @@ PaletteGroup? paletteGroup(AppCommand command) => switch (command) {
   AppCommand.newSlides ||
   AppCommand.newFlashcards ||
   AppCommand.newKanban ||
+  AppCommand.newWhiteboard ||
   AppCommand.newTodo ||
   AppCommand.newTaskForNote ||
   AppCommand.captureWebPage ||

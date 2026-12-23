@@ -6402,6 +6402,25 @@ final class CatalanStrings extends Strings {
   @override
   String get newKanbanDefault => 'El meu tauler';
   @override
+  String get featureNameWhiteboards => 'Pissarres';
+  @override
+  String get featureAboutWhiteboards =>
+      'Una superfície lliure de targetes i fletxes';
+  @override
+  String get newWhiteboardHere => 'Nova pissarra aquí';
+  @override
+  String get newWhiteboardTitle => 'Nova pissarra';
+  @override
+  String get newWhiteboardDefault => 'La meva pissarra';
+  @override
+  String get whiteboardEmpty => 'Aquesta pissarra és buida.';
+  @override
+  String get whiteboardUnreadable => 'No s’ha pogut llegir aquesta pissarra.';
+  @override
+  String get whiteboardAddText => 'Afegeix una targeta de text';
+  @override
+  String get whiteboardFit => 'Ajusta a la pantalla';
+  @override
   String get kanbanColumnTodo => 'Per fer';
   @override
   String get kanbanColumnDoing => 'En curs';

@@ -6368,6 +6368,26 @@ final class ItalianStrings extends Strings {
   @override
   String get newKanbanDefault => 'La mia bacheca';
   @override
+  String get featureNameWhiteboards => 'Lavagne';
+  @override
+  String get featureAboutWhiteboards =>
+      'Una superficie libera di schede e frecce';
+  @override
+  String get newWhiteboardHere => 'Nuova lavagna qui';
+  @override
+  String get newWhiteboardTitle => 'Nuova lavagna';
+  @override
+  String get newWhiteboardDefault => 'La mia lavagna';
+  @override
+  String get whiteboardEmpty => 'Questa lavagna è vuota.';
+  @override
+  String get whiteboardUnreadable =>
+      'Non è stato possibile leggere questa lavagna.';
+  @override
+  String get whiteboardAddText => 'Aggiungi scheda di testo';
+  @override
+  String get whiteboardFit => 'Adatta allo schermo';
+  @override
   String get kanbanColumnTodo => 'Da fare';
   @override
   String get kanbanColumnDoing => 'In corso';

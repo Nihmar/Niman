@@ -5748,6 +5748,24 @@ final class JapaneseStrings extends Strings {
   @override
   String get newKanbanDefault => 'マイボード';
   @override
+  String get featureNameWhiteboards => 'ホワイトボード';
+  @override
+  String get featureAboutWhiteboards => 'カードと矢印の自由な面';
+  @override
+  String get newWhiteboardHere => 'ここに新しいホワイトボード';
+  @override
+  String get newWhiteboardTitle => '新しいホワイトボード';
+  @override
+  String get newWhiteboardDefault => 'マイホワイトボード';
+  @override
+  String get whiteboardEmpty => 'このホワイトボードは空です。';
+  @override
+  String get whiteboardUnreadable => 'このホワイトボードを読み込めませんでした。';
+  @override
+  String get whiteboardAddText => 'テキストカードを追加';
+  @override
+  String get whiteboardFit => '画面に合わせる';
+  @override
   String get kanbanColumnTodo => '未着手';
   @override
   String get kanbanColumnDoing => '進行中';
