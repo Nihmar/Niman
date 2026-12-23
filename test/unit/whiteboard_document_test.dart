@@ -1,0 +1,284 @@
+// The JSON Canvas reader (#1608): the places of nodes, edges and fields are
+// kept so an edit rewrites only what it touches; a file that is not JSON
+// Canvas says why and where.
+import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/whiteboard/json_spans.dart';
+import 'package:niman/src/whiteboard/whiteboard_document.dart';
+import 'package:niman/src/whiteboard/whiteboard_edits.dart';
+
+const _obsidian = '''
+{
+  "nodes": [
+    {"id":"a1","type":"file",
+     "file":"Projects/The Tides of Orsa/Scenes/Nerina lies.md",
+     "x":52,"y":384,"width":378,"height":96,"color":"2",
+     "another-app":"cloud"},
+    {"id":"b7","type":"text",
+     "text":"What if [[Teo Varga]] put the lamp out?",
+     "x":562,"y":524,"width":216,"height":92}
+  ],
+  "edges": [
+    {"id":"f3","fromNode":"a1","toNode":"b7","label":"so"}
+  ]
+}
+''';
+
+void main() {
+  group('the reader', () {
+    test('reads the nodes and edges Obsidian writes, unknown fields kept', () {
+      final doc = WhiteboardDocument.parse(_obsidian);
+      expect(doc.text, _obsidian);
+      expect(doc.nodes, hasLength(2));
+      expect(doc.edges, hasLength(1));
+      final file = doc.node('a1')!;
+      expect(
+        (file.type, file.x, file.y, file.width, file.height),
+        ('file', 52.0, 384.0, 378.0, 96.0),
+      );
+      expect(file.file, 'Projects/The Tides of Orsa/Scenes/Nerina lies.md');
+      expect(file.color, '2');
+      expect(file.extra, {'another-app': 'cloud'});
+      expect(doc.edge('f3')!.label, 'so');
+      expect(doc.hasRepeatedIds, isFalse);
+      expect(doc.rootExtra, isEmpty);
+    });
+
+    test('a group keeps its background and an unknown type is a card', () {
+      final doc = WhiteboardDocument.parse('''
+{
+  "nodes": [
+    {"id":"g","type":"group","x":0,"y":0,"width":100,"height":100,
+     "label":"First week","background":"cover.png","backgroundStyle":"cover"},
+    {"id":"u","type":"future-kind","x":1,"y":2,"width":3,"height":4,
+     "whatever":{"nested":true}}
+  ],
+  "edges": []
+}
+''');
+      final group = doc.node('g')!;
+      expect(
+        (group.isGroup, group.label, group.background, group.backgroundStyle),
+        (true, 'First week', 'cover.png', 'cover'),
+      );
+      final unknown = doc.node('u')!;
+      expect(unknown.type, 'future-kind');
+      expect(unknown.extra['whatever'], {'nested': true});
+    });
+
+    test('a broken file says what is wrong and where', () {
+      expect(
+        () => WhiteboardDocument.parse('{\n  "nodes": [\n    {"id": "a",\n'),
+        throwsA(
+          isA<WhiteboardParseException>().having(
+            (e) => (e.line, e.column),
+            'where',
+            (4, 1),
+          ),
+        ),
+      );
+      expect(
+        () => WhiteboardDocument.parse('[]'),
+        throwsA(
+          isA<WhiteboardParseException>().having(
+            (e) => e.message,
+            'message',
+            contains('object'),
+          ),
+        ),
+      );
+      expect(
+        () => WhiteboardDocument.parse(
+          '{"nodes":[{"id":"a","type":"text","x":0,"y":0,"width":1,"height":1}]}',
+        ),
+        throwsA(
+          isA<WhiteboardParseException>().having(
+            (e) => e.message,
+            'message',
+            contains('text'),
+          ),
+        ),
+      );
+      expect(
+        () => WhiteboardDocument.parse('{"nodes":[],"edges":[],"nodes":1}'),
+        throwsA(isA<WhiteboardParseException>()),
+      );
+    });
+
+    test('repeated ids are kept and told, for the merge to refuse them', () {
+      final doc = WhiteboardDocument.parse('''
+{"nodes":[
+  {"id":"a","type":"text","text":"one","x":0,"y":0,"width":1,"height":1},
+  {"id":"a","type":"text","text":"two","x":0,"y":0,"width":1,"height":1}
+],"edges":[]}
+''');
+      expect(doc.nodes, hasLength(2));
+      expect(doc.duplicateIds, {'a'});
+    });
+
+    test('the JSON spans remember every member and item', () {
+      final root = parseJsonSpans(
+        '{"a": [1, {"b": "x\\n"}], "c": true}',
+      ) as JsonSpannedObject;
+      final a = root.member('a')!.value as JsonSpannedArray;
+      expect(a.items, hasLength(2));
+      expect((a.items[0] as JsonSpannedNumber).value, 1);
+      final nested = a.items[1] as JsonSpannedObject;
+      expect((nested.member('b')!.value as JsonSpannedString).value, 'x\n');
+      expect((root.member('c')!.value as JsonSpannedBool).value, isTrue);
+    });
+  });
+
+  group('the edits', () {
+    test('moving one card changes only its x and y, byte for byte', () {
+      final moved = WhiteboardDocument.parse(_obsidian);
+      expect(moved.node('a1'), isNotNull);
+      final text = _moveA1(_obsidian);
+      expect(text, isNot(_obsidian));
+      // Everything but the two numbers is the same bytes, in the same order.
+      final expected = _obsidian
+          .replaceFirst('"x":52', '"x":100')
+          .replaceFirst('"y":384', '"y":420');
+      expect(text, expected);
+      final after = WhiteboardDocument.parse(text);
+      expect((after.node('a1')!.x, after.node('a1')!.y), (100.0, 420.0));
+      expect(after.node('a1')!.extra, {'another-app': 'cloud'});
+    });
+
+    test('a node changed and put in order keeps the others bytes', () {
+      final colored = _setNode(_obsidian, 'b7', {'color': '4'});
+      expect(colored, contains('"color":"4"'));
+      final doc = WhiteboardDocument.parse(colored);
+      expect(doc.node('b7')!.color, '4');
+      expect(doc.node('b7')!.text, contains('Teo Varga'));
+      // The key was added at the end of the node's object, not elsewhere.
+      expect(
+        colored.indexOf('"color":"4"'),
+        greaterThan(colored.indexOf('[[Teo Varga]]')),
+      );
+
+      final front = orderNode(colored, 'b7');
+      final frontDoc = WhiteboardDocument.parse(front);
+      expect(frontDoc.nodes.map((n) => n.id), ['b7', 'a1']);
+      expect(front, contains('"another-app":"cloud"'));
+      final back = orderNode(front, 'b7', front: false);
+      expect(WhiteboardDocument.parse(back).nodes.map((n) => n.id), [
+        'a1',
+        'b7',
+      ]);
+    });
+
+    test(
+      'adding and removing a card and its arrows keeps the file readable',
+      () {
+        const docText = '''
+{
+  "nodes": [
+    {"id":"a","type":"text","text":"A","x":0,"y":0,"width":1,"height":1}
+  ],
+  "edges": []
+}
+''';
+        final added = addNode(
+          docText,
+          const WhiteboardNode(
+            id: 'b',
+            type: 'text',
+            x: 10,
+            y: 20,
+            width: 30,
+            height: 40,
+            text: 'B',
+          ),
+        );
+        expect(WhiteboardDocument.parse(added).nodes.map((n) => n.id), [
+          'a',
+          'b',
+        ]);
+        final withEdge = addEdge(
+          added,
+          const WhiteboardEdge(
+            id: 'e',
+            fromNode: 'a',
+            toNode: 'b',
+            label: 'so',
+          ),
+        );
+        expect(WhiteboardDocument.parse(withEdge).edges.single.label, 'so');
+        final removed = removeNode(withEdge, 'a');
+        final after = WhiteboardDocument.parse(removed);
+        expect(after.nodes.map((n) => n.id), ['b']);
+        expect(after.edges, isEmpty);
+        expect(removed, isNot(contains('"id":"a"')));
+        expect(removed, contains('"id":"b"'));
+      },
+    );
+
+    test('a field can be taken out and a missing array made', () {
+      final withoutColor = setNodeFields(_obsidian, 'a1', {'color': null});
+      final doc = WhiteboardDocument.parse(withoutColor);
+      expect(doc.node('a1')!.color, isNull);
+      expect(withoutColor, isNot(contains('"color":"2"')));
+      expect(withoutColor, contains('"another-app":"cloud"'));
+
+      const bare =
+          '{\n  "nodes": [\n    {"id":"a","type":"text","text":"A","x":0,"y":0,"width":1,"height":1}\n  ]\n}\n';
+      final added = addEdge(
+        bare,
+        const WhiteboardEdge(id: 'e', fromNode: 'a', toNode: 'a'),
+      );
+      expect(WhiteboardDocument.parse(added).edges.single.id, 'e');
+    });
+
+    test(
+      'the same value or order is a no-op, and unknown fields can be set',
+      () {
+        expect(moveNode(_obsidian, 'a1', x: 52, y: 384), _obsidian);
+        expect(orderNode(_obsidian, 'a1'), _obsidian);
+        expect(orderNode(_obsidian, 'b7', front: false), _obsidian);
+        final changed = setNodeFields(_obsidian, 'a1', {
+          'another-app': 'cloud',
+        });
+        expect(changed, _obsidian);
+        final set = setNodeFields(_obsidian, 'a1', {'another-app': 'desktop'});
+        expect(
+          WhiteboardDocument.parse(set).node('a1')!.extra['another-app'],
+          'desktop',
+        );
+      },
+    );
+
+    test('bad edits refuse and leave the file alone', () {
+      expect(
+        () => removeNode(_obsidian, 'nope'),
+        throwsA(isA<WhiteboardEditException>()),
+      );
+      expect(
+        () => setNodeFields(_obsidian, 'a1', {'x': null}),
+        throwsA(isA<WhiteboardEditException>()),
+      );
+      expect(
+        () => addNode(
+          _obsidian,
+          const WhiteboardNode(
+            id: 'a1',
+            type: 'text',
+            x: 0,
+            y: 0,
+            width: 1,
+            height: 1,
+            text: 'x',
+          ),
+        ),
+        throwsA(isA<WhiteboardEditException>()),
+      );
+      expect(
+        () => WhiteboardDocument.parse('{bad'),
+        throwsA(isA<WhiteboardParseException>()),
+      );
+    });
+  });
+}
+
+String _moveA1(String text) => moveNode(text, 'a1', x: 100, y: 420);
+String _setNode(String text, String id, Map<String, Object?> fields) =>
+    setNodeFields(text, id, fields);
