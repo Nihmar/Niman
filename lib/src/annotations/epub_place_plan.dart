@@ -41,9 +41,14 @@ final class EpubNotePlan {
 typedef EpubPositionMove = ({EpubLocation from, EpubLocation to});
 
 /// How many places the edit moves, for the review before saving: of the
-/// highlights, of the annotations (a link that closes a quote), of the other
-/// links of the library to the book.
-typedef EpubPlaceCounts = ({int highlights, int annotations, int links});
+/// highlights, of the annotations (a link that closes a quote), of the
+/// bookmarks, of the other links of the library to the book.
+typedef EpubPlaceCounts = ({
+  int highlights,
+  int annotations,
+  int bookmarks,
+  int links,
+});
 
 /// A passage of a companion that has no place in the book any more.
 typedef EpubLostPassage = ({
