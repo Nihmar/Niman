@@ -521,6 +521,7 @@ final class AppStrings {
       _s.epubReviewHighlights(count);
   static String epubReviewAnnotations(int count) =>
       _s.epubReviewAnnotations(count);
+  static String epubReviewBookmarks(int count) => _s.epubReviewBookmarks(count);
   static String epubReviewLinks(int count) => _s.epubReviewLinks(count);
   static String epubReviewLost(int count) => _s.epubReviewLost(count);
   static String epubReviewLostItem(String note, String quote) =>
@@ -1970,6 +1971,16 @@ final class AppStrings {
   static String get annotationSaved => _s.annotationSaved;
   static String get annotationOpenNote => _s.annotationOpenNote;
   static String get annotationFailed => _s.annotationFailed;
+  static String get bookmarks => _s.bookmarks;
+  static String get bookmark => _s.bookmark;
+  static String get bookmarkAdd => _s.bookmarkAdd;
+  static String get bookmarkRemove => _s.bookmarkRemove;
+  static String get bookmarkRemoved => _s.bookmarkRemoved;
+  static String get bookmarkFailed => _s.bookmarkFailed;
+  static String get bookmarkNeedsLibrary => _s.bookmarkNeedsLibrary;
+  static String get bookmarksFilter => _s.bookmarksFilter;
+  static String get bookmarksEmpty => _s.bookmarksEmpty;
+  static String get bookmarkRename => _s.bookmarkRename;
   static String get movedToTrash => _s.movedToTrash;
   static String get movedMessage => _s.movedMessage;
   static String treeMarkedCount(int count) => _s.treeMarkedCount(count);

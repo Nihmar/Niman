@@ -45,9 +45,11 @@ import 'package:niman/src/markdown/render/read_code_pieces.dart';
 import 'package:niman/src/markdown/render/read_entries.dart';
 import 'package:niman/src/markdown/render/read_jumps.dart';
 import 'package:niman/src/markdown/render/read_selection.dart';
+import 'package:niman/src/markdown/render/read_selection_blocks.dart';
 import 'package:niman/src/markdown/render/read_slivers.dart';
 import 'package:niman/src/markdown/render/read_text_tap.dart';
 import 'package:niman/src/markdown/render/read_view_keys.dart';
+import 'package:niman/src/markdown/render/ribboned_block.dart';
 import 'package:niman/src/markdown/render/scroll_anchor.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/preview/math_cache.dart';
@@ -72,8 +74,10 @@ final class MarkdownReadView extends StatefulWidget {
     this.sharedScan,
     this.onToggleTask,
     this.marks = const [],
+    this.ribbons,
     this.onTapMark,
     this.selectionActions,
+    this.selectAllRange,
     this.onTapText,
     super.key,
   });
@@ -83,6 +87,10 @@ final class MarkdownReadView extends StatefulWidget {
   /// marks.
   final List<BlockMark> marks;
 
+  /// The lines bookmarked (#1573): the block of each has a ribbon beside it.
+  /// Null for a page that has no bookmarks at all.
+  final Set<int>? ribbons;
+
   /// Called with a marked block's lines, its first and one past its last,
   /// when it is tapped, and where on screen the tap landed.
   final void Function(int startLine, int endLine, Rect at)? onTapMark;
@@ -90,6 +98,10 @@ final class MarkdownReadView extends StatefulWidget {
   /// What the menu of a selection offers beside Copy and Select all; null
   /// leaves the text unselectable (#283).
   final List<ReadSelectionAction>? selectionActions;
+
+  /// The lines *Select all* takes around a line: a book's chapter. Null, or
+  /// an answer of null, is the whole text.
+  final ReadSelectionRange? Function(int line)? selectAllRange;
 
   /// Called when the text is tapped and nothing else takes the tap: not a
   /// link, a mark or a picture, not a selection to clear, not a press, a
@@ -307,8 +319,16 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
     top: () => widget.headExtent + widget.padding.top,
   );
 
-  /// Where the blocks report the part of them selected.
-  final ReadSelectionScope _selection = ReadSelectionScope();
+  /// Which text is shown: another one's blocks are others, for a selection
+  /// that was in the ones before to go with them.
+  int _text = 0;
+
+  /// The selection, and the blocks that show it.
+  late final ReadSelectionScope _selection = ReadSelectionScope(
+    blocks: () => ReadSelectionBlocks(_entries, widget.parser),
+    rangeAt: (line) => widget.selectAllRange?.call(line),
+    topLine: () => topAnchor?.line,
+  );
 
   /// The text selected, where it is; null when none is (#283).
   ReadSelection? get selection => _selection.selection;
@@ -357,6 +377,10 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
   /// that line and a code block of forty is cut in forty. Null while there
   /// is nothing drawn to ask.
   ScrollAnchor? get topAnchor => _jumps.topAnchor;
+
+  /// The lines of the blocks on screen, whole or in part, the end excluded;
+  /// null while there is nothing drawn to ask.
+  ({int start, int end})? get visibleLines => _jumps.visibleLines;
 
   /// Whether the view has the note drawn to show an anchor in
   /// ([showAnchor]): it is laid out, and holds blocks or is still reading
@@ -519,6 +543,10 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
   void _show(SourceBuffer buffer, DocumentScan scan, {bool keepTop = false}) {
     final top = widget.parser.scope;
     widget.parser.scope = scan.scope;
+    if (!keepTop) {
+      _text++;
+      _selection.drop();
+    }
     _entries.show(buffer, scan, keepTop: keepTop, topScope: top);
   }
 
@@ -686,6 +714,9 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
               parser: widget.parser,
               mathCache: widget.mathCache,
               blockAt: _blockAt,
+              footnoteWrap: widget.selectionActions == null
+                  ? null
+                  : _selectableFootnote,
             ),
           ),
         ),
@@ -704,7 +735,14 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
     double availableWidth, {
     int outerItems = 0,
   }) {
-    final block = _drawBlock(index, availableWidth, outerItems);
+    var block = _drawBlock(index, availableWidth, outerItems);
+    if (widget.ribbons case final ribbons?) {
+      block = RibbonedBlock(
+        bookmarked: ribbons.any(_entries.blocks[index].contains),
+        lineHeight: _entries.textScaler.scale(_entries.theme.lineHeight),
+        child: block,
+      );
+    }
     return switch (widget.onTapText) {
       final onTap? => ReadTextTap(
         onTap: onTap,
@@ -726,13 +764,16 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
     _traceFirstContent();
     final piece = entries.pieces[index];
     if (piece != null) {
-      return CodePieceView(
-        buffer: entries.shown!,
-        block: block,
-        first: piece.first,
-        last: piece.last,
-        theme: entries.theme,
-        whole: (start: piece.start, end: piece.end),
+      return _selectable(
+        block.startLine,
+        CodePieceView(
+          buffer: entries.shown!,
+          block: block,
+          first: piece.first,
+          last: piece.last,
+          theme: entries.theme,
+          whole: (start: piece.start, end: piece.end),
+        ),
       );
     }
     final view = BlockView(
@@ -750,7 +791,7 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
     );
     final marks = marksIn(widget.marks, block);
     final tapMark = widget.onTapMark;
-    Widget drawn = marks.isEmpty
+    final drawn = marks.isEmpty
         ? view
         : MarkedBlock(
             key: ValueKey('marked-block-${block.startLine}'),
@@ -760,13 +801,21 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
                 : (at) => tapMark(block.startLine, block.endLine, at),
             child: view,
           );
-    if (widget.selectionActions != null) {
-      drawn = SelectableBlock(
-        scope: _selection,
-        line: block.startLine,
-        child: drawn,
-      );
-    }
-    return drawn;
+    return _selectable(block.startLine, drawn);
   }
+
+  /// [block], on [line], one of the selection's when the text is selectable.
+  Widget _selectable(int line, Widget block) => widget.selectionActions == null
+      ? block
+      : SelectableBlock(
+          key: ValueKey(_text),
+          scope: _selection,
+          line: line,
+          child: block,
+        );
+
+  Widget _selectableFootnote(int number, Widget row) => _selectable(
+    ReadSelectionBlocks.footnoteLine(_entries.shown!, number),
+    row,
+  );
 }

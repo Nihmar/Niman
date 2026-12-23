@@ -932,6 +932,9 @@ final class TurkishStrings extends Strings {
   String epubReviewAnnotations(int count) => '$count açıklama metni izliyor';
 
   @override
+  String epubReviewBookmarks(int count) => '$count yer imi metni izliyor';
+
+  @override
   String epubReviewLinks(int count) =>
       'Bu kitaba giden $count bağlantı güncelleniyor';
 
@@ -3420,6 +3423,37 @@ final class TurkishStrings extends Strings {
   String get annotationOpenNote => 'Notu aç';
   @override
   String get annotationFailed => 'Açıklama kaydedilemedi';
+
+  @override
+  String get bookmarks => 'Yer imleri';
+
+  @override
+  String get bookmark => 'Yer imi';
+
+  @override
+  String get bookmarkAdd => 'Buraya yer imi koy';
+
+  @override
+  String get bookmarkRemove => 'Yer imini kaldır';
+
+  @override
+  String get bookmarkRemoved => 'Yer imi kaldırıldı';
+
+  @override
+  String get bookmarkFailed => 'Yer imi kaydedilemedi';
+
+  @override
+  String get bookmarkNeedsLibrary => 'Yer imi tutmak için kitaplığa ekleyin.';
+
+  @override
+  String get bookmarksFilter => 'Yer imlerini filtrele';
+
+  @override
+  String get bookmarksEmpty =>
+      'Henüz yer imi yok. Yer imi düğmesi okuduğunuz yeri saklar.';
+
+  @override
+  String get bookmarkRename => 'Yer imini yeniden adlandır';
 
   @override
   String get movedToTrash => 'Çöp kutusuna taşındı';

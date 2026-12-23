@@ -5,6 +5,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/ui/epub_theme.dart';
+import 'package:niman/src/ui/overlay_messenger.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents_pane.dart';
 
@@ -29,6 +30,47 @@ final class EpubPaneLook extends StatelessWidget {
         contents: contents,
         theme: epubPanelThemeOf(context),
         child: Builder(builder: pane),
+      ),
+    ),
+  );
+}
+
+/// The [pane] over the whole window (#621), in the root overlay: with the keys
+/// it has in its place, and snack bars of its own, the shell's being behind it.
+final class EpubPaneOverWindow extends StatelessWidget {
+  /// The [pane], left by [onLeave].
+  const new({
+    required this.focus,
+    required this.onLeave,
+    required this.keys,
+    required this.pane,
+    super.key,
+  });
+
+  /// The focus it takes.
+  final FocusNode focus;
+
+  /// Leaves the screen: Esc does, as it leaves Zen.
+  final VoidCallback onLeave;
+
+  /// Binds the pane's keys over a widget.
+  final Widget Function(Widget child) keys;
+
+  /// The pane.
+  final Widget pane;
+
+  @override
+  Widget build(BuildContext context) => Positioned.fill(
+    child: OverlayMessenger(
+      child: keys(
+        Actions(
+          actions: <Type, Action<Intent>>{
+            DismissIntent: CallbackAction<DismissIntent>(
+              onInvoke: (_) => onLeave(),
+            ),
+          },
+          child: Focus(focusNode: focus, child: pane),
+        ),
       ),
     ),
   );

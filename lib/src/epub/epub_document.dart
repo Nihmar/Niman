@@ -160,6 +160,19 @@ final class EpubDocument {
     );
   }
 
+  /// The lines of the chapter [line] is in, `end` one past its last; what
+  /// comes before the first chapter is the first's. Null for a book with no
+  /// chapters.
+  ({int start, int end})? chapterLinesAt(int line) {
+    if (chapters.isEmpty) return null;
+    final index = chapters.lastIndexWhere((c) => c.line <= line);
+    final next = index == -1 ? 1 : index + 1;
+    return (
+      start: index <= 0 ? 0 : chapters[index].line,
+      end: next < chapters.length ? chapters[next].line : lineCount,
+    );
+  }
+
   /// The line of the book's text [location] names, kept within its
   /// chapter when the chapter has grown shorter; null when the book has
   /// no such chapter.

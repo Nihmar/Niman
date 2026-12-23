@@ -1006,6 +1006,15 @@ final class PolishStrings extends Strings {
       : '$count adnotacji podąża za tekstem';
 
   @override
+  String epubReviewBookmarks(int count) => count == 1
+      ? '$count zakładka podąża za tekstem'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count zakładki podążają za tekstem'
+      : '$count zakładek podąża za tekstem';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? 'Aktualizowany jest $count link do tej książki'
       : count % 10 >= 2 &&
@@ -3562,6 +3571,38 @@ final class PolishStrings extends Strings {
   String get annotationOpenNote => 'Otwórz notatkę';
   @override
   String get annotationFailed => 'Nie udało się zapisać adnotacji';
+
+  @override
+  String get bookmarks => 'Zakładki';
+
+  @override
+  String get bookmark => 'Zakładka';
+
+  @override
+  String get bookmarkAdd => 'Wstaw tu zakładkę';
+
+  @override
+  String get bookmarkRemove => 'Usuń zakładkę';
+
+  @override
+  String get bookmarkRemoved => 'Zakładka usunięta';
+
+  @override
+  String get bookmarkFailed => 'Nie udało się zapisać zakładki';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Dodaj do biblioteki, aby przechowywać zakładki.';
+
+  @override
+  String get bookmarksFilter => 'Filtruj zakładki';
+
+  @override
+  String get bookmarksEmpty =>
+      'Nie ma jeszcze zakładek. Przycisk zakładki zapamiętuje czytane miejsce.';
+
+  @override
+  String get bookmarkRename => 'Zmień nazwę zakładki';
 
   @override
   String get movedToTrash => 'Przeniesiono do kosza';

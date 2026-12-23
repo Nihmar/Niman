@@ -988,6 +988,11 @@ final class DutchStrings extends Strings {
       : '$count aantekeningen volgen de tekst';
 
   @override
+  String epubReviewBookmarks(int count) => count == 1
+      ? '1 bladwijzer volgt de tekst'
+      : '$count bladwijzers volgen de tekst';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? '1 link naar dit boek wordt bijgewerkt'
       : '$count links naar dit boek worden bijgewerkt';
@@ -3535,6 +3540,38 @@ final class DutchStrings extends Strings {
   String get annotationOpenNote => 'Notitie openen';
   @override
   String get annotationFailed => 'De aantekening kon niet worden opgeslagen';
+
+  @override
+  String get bookmarks => 'Bladwijzers';
+
+  @override
+  String get bookmark => 'Bladwijzer';
+
+  @override
+  String get bookmarkAdd => 'Hier een bladwijzer zetten';
+
+  @override
+  String get bookmarkRemove => 'Bladwijzer verwijderen';
+
+  @override
+  String get bookmarkRemoved => 'Bladwijzer verwijderd';
+
+  @override
+  String get bookmarkFailed => 'De bladwijzer kon niet worden opgeslagen';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Voeg toe aan de bibliotheek om bladwijzers te bewaren.';
+
+  @override
+  String get bookmarksFilter => 'Bladwijzers filteren';
+
+  @override
+  String get bookmarksEmpty =>
+      'Nog geen bladwijzers. De bladwijzerknop onthoudt de plek die je leest.';
+
+  @override
+  String get bookmarkRename => 'Bladwijzer hernoemen';
 
   @override
   String get movedToTrash => 'Naar de prullenbak verplaatst';

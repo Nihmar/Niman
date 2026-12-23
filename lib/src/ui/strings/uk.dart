@@ -996,6 +996,15 @@ final class UkrainianStrings extends Strings {
       : '$count анотацій іде за текстом';
 
   @override
+  String epubReviewBookmarks(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count закладка йде за текстом'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count закладки йдуть за текстом'
+      : '$count закладок іде за текстом';
+
+  @override
   String epubReviewLinks(int count) => count % 10 == 1 && count % 100 != 11
       ? 'Оновлюється $count посилання на цю книгу'
       : count % 10 >= 2 &&
@@ -3524,6 +3533,38 @@ final class UkrainianStrings extends Strings {
   String get annotationOpenNote => 'Відкрити нотатку';
   @override
   String get annotationFailed => 'Не вдалося зберегти анотацію';
+
+  @override
+  String get bookmarks => 'Закладки';
+
+  @override
+  String get bookmark => 'Закладка';
+
+  @override
+  String get bookmarkAdd => 'Поставити тут закладку';
+
+  @override
+  String get bookmarkRemove => 'Вилучити закладку';
+
+  @override
+  String get bookmarkRemoved => 'Закладку вилучено';
+
+  @override
+  String get bookmarkFailed => 'Не вдалося зберегти закладку';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Додайте до бібліотеки, щоб зберігати закладки.';
+
+  @override
+  String get bookmarksFilter => 'Фільтр закладок';
+
+  @override
+  String get bookmarksEmpty =>
+      'Закладок ще немає. Кнопка закладки зберігає місце, яке ви читаєте.';
+
+  @override
+  String get bookmarkRename => 'Перейменувати закладку';
 
   @override
   String get movedToTrash => 'Переміщено в кошик';

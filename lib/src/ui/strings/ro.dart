@@ -998,6 +998,13 @@ final class RomanianStrings extends Strings {
       : '$count adnotări urmează textul';
 
   @override
+  String epubReviewBookmarks(int count) => count == 1
+      ? '1 semn de carte urmează textul'
+      : count % 100 >= 20 || count % 100 == 0
+      ? '$count de semne de carte urmează textul'
+      : '$count semne de carte urmează textul';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? '1 link către această carte este actualizat'
       : count % 100 >= 20 || count % 100 == 0
@@ -3540,6 +3547,39 @@ final class RomanianStrings extends Strings {
   String get annotationOpenNote => 'Deschide notița';
   @override
   String get annotationFailed => 'Adnotarea nu a putut fi salvată';
+
+  @override
+  String get bookmarks => 'Semne de carte';
+
+  @override
+  String get bookmark => 'Semn de carte';
+
+  @override
+  String get bookmarkAdd => 'Pune un semn de carte aici';
+
+  @override
+  String get bookmarkRemove => 'Elimină semnul de carte';
+
+  @override
+  String get bookmarkRemoved => 'Semnul de carte a fost eliminat';
+
+  @override
+  String get bookmarkFailed => 'Semnul de carte nu a putut fi salvat';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Adaugă în bibliotecă pentru a păstra semne de carte.';
+
+  @override
+  String get bookmarksFilter => 'Filtrează semnele de carte';
+
+  @override
+  String get bookmarksEmpty =>
+      'Încă nu există semne de carte. Butonul păstrează locul pe care îl '
+      'citești.';
+
+  @override
+  String get bookmarkRename => 'Redenumește semnul de carte';
 
   @override
   String get movedToTrash => 'Mutat în coș';

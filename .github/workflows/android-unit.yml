@@ -1,0 +1,191 @@
+name: android-unit
+
+# The Kotlin unit tests and the API-level lint of the Android app module, and
+# the only place that saves what Gradle downloads.
+#
+# check.yml calls it on every pull request. main runs it by itself for the
+# cache alone: a pull request reads the caches of its own runs and of main,
+# never another pull request's, and a release's tag reads main's too. With
+# none on main each of them downloaded everything from Maven Central, which
+# answers 429 to some (2026-12-23: the 0.5.5 release and #1632).
+on:
+  workflow_call:
+  push:
+    branches:
+      - main
+    # What decides the downloads, as in the key below.
+    paths:
+      - 'android/**/*.gradle.kts'
+      - android/gradle.properties
+      - android/gradle/wrapper/gradle-wrapper.properties
+      - 'packages/*/android/*.gradle*'
+      - pubspec.yaml
+      - .github/workflows/android-unit.yml
+  # GitHub drops a cache nobody read for a week, or the oldest ones over
+  # 10 GB, and pub may pick a newer plugin with no file changed here.
+  schedule:
+    - cron: '17 4 * * 1,4'
+  workflow_dispatch:
+
+# check.yml's env does not reach a workflow it calls.
+env:
+  FLUTTER_VERSION: '3.47.2'
+
+jobs:
+  android-unit:
+    name: Kotlin tests and lint
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      # The Java the release build uses. Not its `cache: gradle`: that key
+      # knows the repository's Gradle files only, see the cache step below.
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      # Configuring :app asks for the app's NDK (ndkVersion) whatever the
+      # task: the Gradle plugin installs it when missing, and NDK 29 is only
+      # on sdkmanager's beta channel, so that install fails (reported as a
+      # licence not accepted). release.yml's step, for the same reason; drop
+      # both once whisper_ggml moves to a stable NDK.
+      - name: Android NDK (beta channel)
+        run: |
+          NDK="$(grep -oP 'ndkVersion\s*=\s*"\K[^"]+' android/app/build.gradle.kts)"
+          echo "installing ndk;$NDK"
+          # No pipefail here: sdkmanager exits before `yes` does, `yes`
+          # dies of SIGPIPE with 141, and under pipefail that sinks the
+          # step even though the install worked. The directory check
+          # below is what actually says whether it did.
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            --channel=1 "ndk;$NDK"
+          if [ ! -d "$ANDROID_HOME/ndk/$NDK" ]; then
+            echo "error: ndk;$NDK is not under $ANDROID_HOME/ndk" >&2
+            ls -1 "$ANDROID_HOME/ndk" 2>/dev/null >&2 || true
+            exit 1
+          fi
+
+      - run: flutter pub get
+
+      # Each Android plugin is a Gradle project with a build classpath of its
+      # own, and pub picks its version here (pubspec.lock is not in the
+      # repository). So the cache key names the plugins as resolved:
+      # flutter_tts came in with no Gradle file touched, the old key still
+      # matched a cache without its artifacts, and an exact match is never
+      # saved again — every run fetched them from Maven Central, until it
+      # answered 429 (2026-12-14).
+      - name: Android plugins in this build
+        id: plugins
+        run: |
+          set -o pipefail
+          list="$(jq -er '.plugins.android[].path' .flutter-plugins-dependencies \
+            | xargs -n1 basename | sort)"
+          echo "$list"
+          echo "hash=$(sha256sum <<< "$list" | cut -c1-16)" >> "$GITHUB_OUTPUT"
+      # The rest of what decides the downloads: Flutter's version, the Gradle
+      # files, and this file, which names the tasks. Any other cache of the
+      # same Flutter is a start, so a new plugin downloads only its own.
+      # Only what is downloaded: the rest of ~/.gradle/caches is rebuilt from
+      # it, and weighs more than it against the repository's 10 GB of caches.
+      - name: Gradle and its dependencies
+        id: gradle
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+            ~/.gradle/sdk-packages
+          key: gradle-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ steps.plugins.outputs.hash }}-${{ hashFiles('android/**/*.gradle.kts', 'android/gradle.properties', 'android/gradle/wrapper/gradle-wrapper.properties', 'packages/*/android/*.gradle*', '.github/workflows/android-unit.yml') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-
+      - name: Files the cache brought
+        id: brought
+        run: |
+          mkdir -p ~/.gradle/caches/modules-2
+          echo "files=$(find ~/.gradle/caches/modules-2 -type f | wc -l)" >> "$GITHUB_OUTPUT"
+      # An exact match was saved by a green run of these same tasks: it holds
+      # everything. Offline is what makes Gradle believe it — online it asks
+      # again, a day later, for every file a repository said it does not have
+      # (a plugin marker's jar), and one refusal there fails the build.
+      # Offline it does not install SDK packages either (the plugins' NDK,
+      # CMake), so the ones the green run ended with are put back first.
+      - name: Gradle stays offline on an exact cache
+        if: steps.gradle.outputs.cache-hit == 'true' && github.event_name == 'pull_request'
+        run: |
+          mapfile -t missing < <(while read -r package; do
+            [ -d "$ANDROID_HOME/${package//;//}" ] || echo "$package"
+          done < ~/.gradle/sdk-packages)
+          echo "missing SDK packages: ${missing[*]:-none}"
+          if [ ${#missing[@]} -gt 0 ]; then
+            # No pipefail, as for the NDK above.
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+              --channel=1 "${missing[@]}"
+          fi
+          echo "GRADLE_OFFLINE=--offline" >> "$GITHUB_ENV"
+
+      # The pull request had its answer: on main the tasks run for what they
+      # download, and with an exact cache there is nothing to download.
+      #
+      # android/gradlew and android/local.properties (which carries the
+      # flutter.sdk path settings.gradle.kts reads) are not in the
+      # repository: the Flutter tool writes them. --config-only writes the
+      # Gradle project and builds nothing.
+      - name: Generate the Gradle project
+        if: github.event_name == 'pull_request' || steps.gradle.outputs.cache-hit != 'true'
+        run: flutter build apk --config-only
+      # One variant is enough: the tests do not depend on the flavor. A unit
+      # test task compiles the Kotlin sources and runs JUnit on the JVM — no
+      # APK, no native build (the NDK is only asked for), no device.
+      - name: Kotlin unit tests
+        if: github.event_name == 'pull_request' || steps.gradle.outputs.cache-hit != 'true'
+        working-directory: android
+        run: ./gradlew $GRADLE_OFFLINE :app:testBetaDebugUnitTest
+      # Every framework call in the app's own Kotlin exists at minSdk
+      # (NewApi / InlinedApi only; android/app/build.gradle.kts `lint`).
+      - name: Android API-level lint
+        if: github.event_name == 'pull_request' || steps.gradle.outputs.cache-hit != 'true'
+        working-directory: android
+        run: ./gradlew $GRADLE_OFFLINE :app:lintBetaDebug
+      # Maven Central can refuse a run that starts from nothing halfway
+      # (429), and a job that saved only when green began from nothing again,
+      # to be refused again. So a red run saves what it downloaded as well,
+      # under a key no run asks for exactly: the next one starts from there,
+      # online, and only a green run writes the key that means "complete".
+      # The SDK packages are listed last, once the tasks above made Gradle
+      # install them; a package's name is its folder's path.
+      - name: What to keep of the downloads
+        id: keep
+        if: ${{ !cancelled() && steps.brought.outcome == 'success' && steps.gradle.outputs.cache-hit != 'true' }}
+        env:
+          COMPLETE: ${{ steps.gradle.outputs.cache-primary-key }}
+          PARTIAL: gradle-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-partial-${{ github.run_id }}-${{ github.run_attempt }}
+          BROUGHT: ${{ steps.brought.outputs.files }}
+          STATUS: ${{ job.status }}
+        run: |
+          (cd "$ANDROID_HOME" && ls -d build-tools/* cmake/* ndk/* platforms/*) \
+            | tr / ';' | tee ~/.gradle/sdk-packages
+          files="$(find ~/.gradle/caches/modules-2 -type f | wc -l)"
+          echo "downloaded files: $BROUGHT before, $files now"
+          if [ "$STATUS" = success ]; then
+            echo "key=$COMPLETE" >> "$GITHUB_OUTPUT"
+          elif [ "$files" -gt "$BROUGHT" ]; then
+            echo "key=$PARTIAL" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Save Gradle and its dependencies
+        if: ${{ !cancelled() && steps.keep.outputs.key != '' }}
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+            ~/.gradle/sdk-packages
+          key: ${{ steps.keep.outputs.key }}

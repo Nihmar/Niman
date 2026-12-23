@@ -949,6 +949,10 @@ final class LatvianStrings extends Strings {
       'Anotācijas, kas seko tekstam: $count';
 
   @override
+  String epubReviewBookmarks(int count) =>
+      'Grāmatzīmes, kas seko tekstam: $count';
+
+  @override
   String epubReviewLinks(int count) =>
       'Atjaunināmās saites uz šo grāmatu: $count';
 
@@ -3442,6 +3446,38 @@ final class LatvianStrings extends Strings {
   String get annotationOpenNote => 'Atvērt piezīmi';
   @override
   String get annotationFailed => 'Anotāciju neizdevās saglabāt';
+
+  @override
+  String get bookmarks => 'Grāmatzīmes';
+
+  @override
+  String get bookmark => 'Grāmatzīme';
+
+  @override
+  String get bookmarkAdd => 'Ielikt šeit grāmatzīmi';
+
+  @override
+  String get bookmarkRemove => 'Noņemt grāmatzīmi';
+
+  @override
+  String get bookmarkRemoved => 'Grāmatzīme noņemta';
+
+  @override
+  String get bookmarkFailed => 'Grāmatzīmi neizdevās saglabāt';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Pievienojiet bibliotēkai, lai saglabātu grāmatzīmes.';
+
+  @override
+  String get bookmarksFilter => 'Filtrēt grāmatzīmes';
+
+  @override
+  String get bookmarksEmpty =>
+      'Grāmatzīmju vēl nav. Grāmatzīmes poga saglabā vietu, kuru lasāt.';
+
+  @override
+  String get bookmarkRename => 'Pārdēvēt grāmatzīmi';
 
   @override
   String get movedToTrash => 'Pārvietots konteinerā';

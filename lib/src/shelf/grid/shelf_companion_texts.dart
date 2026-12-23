@@ -77,7 +77,8 @@ final class ShelfCompanionTexts {
             final text = normalizedLineEndings(await file.readAsString());
             out.add((
               review: reviewOf(text).isNotEmpty,
-              annotated: annotationLinksIn(text).isNotEmpty,
+              // A bookmark is no highlight, and says nothing of the book.
+              annotated: annotationLinksIn(text).any((l) => !l.bookmark),
             ));
           } on FileSystemException {
             out.add(null);

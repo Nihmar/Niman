@@ -182,6 +182,29 @@ final class ReadJumps {
     );
   }
 
+  /// The lines of the blocks the view shows any of, the end excluded, a block
+  /// that only touches its edge left out; null while there is nothing drawn to
+  /// ask.
+  ({int start, int end})? get visibleLines {
+    final heights = entries.heights;
+    final blocks = entries.blocks;
+    final scroll = this.scroll();
+    if (heights == null ||
+        blocks.isEmpty ||
+        !scroll.hasClients ||
+        !scroll.position.hasViewportDimension) {
+      return null;
+    }
+    final from = scroll.offset - top();
+    final to = from + scroll.position.viewportDimension;
+    if (to <= _landing) return null;
+    final first = heights.indexAt(math.max(0, from + _landing));
+    // Past the blocks, in the footnotes.
+    if (first == null) return null;
+    final last = heights.indexAt(to - _landing) ?? blocks.length - 1;
+    return (start: blocks[first].startLine, end: blocks[last].endLine);
+  }
+
   /// Scrolls the view so [anchor]'s line is at its top, as far into it as
   /// the anchor says — and again after each frame that measured the blocks
   /// it landed among, as [toEntry] does.

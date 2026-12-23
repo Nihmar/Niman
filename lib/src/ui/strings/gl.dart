@@ -975,6 +975,11 @@ final class GalicianStrings extends Strings {
       : '$count anotacións seguen o texto';
 
   @override
+  String epubReviewBookmarks(int count) => count == 1
+      ? '1 marcador segue o texto'
+      : '$count marcadores seguen o texto';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? 'Actualízase 1 enlace a este libro'
       : 'Actualízanse $count enlaces a este libro';
@@ -3496,6 +3501,39 @@ final class GalicianStrings extends Strings {
   String get annotationOpenNote => 'Abrir a nota';
   @override
   String get annotationFailed => 'Non se puido gardar a anotación';
+
+  @override
+  String get bookmarks => 'Marcadores';
+
+  @override
+  String get bookmark => 'Marcador';
+
+  @override
+  String get bookmarkAdd => 'Poñer un marcador aquí';
+
+  @override
+  String get bookmarkRemove => 'Quitar o marcador';
+
+  @override
+  String get bookmarkRemoved => 'Marcador quitado';
+
+  @override
+  String get bookmarkFailed => 'Non se puido gardar o marcador';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Engádeo á biblioteca para gardar marcadores.';
+
+  @override
+  String get bookmarksFilter => 'Filtrar marcadores';
+
+  @override
+  String get bookmarksEmpty =>
+      'Aínda non hai marcadores. O botón do marcador garda o lugar que estás a '
+      'ler.';
+
+  @override
+  String get bookmarkRename => 'Cambiar o nome do marcador';
 
   @override
   String get movedToTrash => 'Movida ao paperilleiro';

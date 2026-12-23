@@ -1004,6 +1004,10 @@ final class FrenchStrings extends Strings {
       : '$count annotations suivent le texte';
 
   @override
+  String epubReviewBookmarks(int count) =>
+      count == 1 ? '1 signet suit le texte' : '$count signets suivent le texte';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? '1 lien vers ce livre est mis à jour'
       : '$count liens vers ce livre sont mis à jour';
@@ -3590,6 +3594,39 @@ final class FrenchStrings extends Strings {
   String get annotationOpenNote => 'Ouvrir la note';
   @override
   String get annotationFailed => "L'annotation n'a pas pu être enregistrée";
+
+  @override
+  String get bookmarks => 'Signets';
+
+  @override
+  String get bookmark => 'Signet';
+
+  @override
+  String get bookmarkAdd => 'Mettre un signet ici';
+
+  @override
+  String get bookmarkRemove => 'Retirer le signet';
+
+  @override
+  String get bookmarkRemoved => 'Signet retiré';
+
+  @override
+  String get bookmarkFailed => 'Le signet n’a pas pu être enregistré';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Ajoutez-le à la bibliothèque pour garder des signets.';
+
+  @override
+  String get bookmarksFilter => 'Filtrer les signets';
+
+  @override
+  String get bookmarksEmpty =>
+      'Aucun signet pour l’instant. Le bouton du signet garde l’endroit que '
+      'vous lisez.';
+
+  @override
+  String get bookmarkRename => 'Renommer le signet';
 
   @override
   String get movedToTrash => 'Mis à la corbeille';

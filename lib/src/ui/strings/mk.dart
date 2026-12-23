@@ -977,6 +977,11 @@ final class MacedonianStrings extends Strings {
       : '$count анотации го следат текстот';
 
   @override
+  String epubReviewBookmarks(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count обележувач го следи текстот'
+      : '$count обележувачи го следат текстот';
+
+  @override
   String epubReviewLinks(int count) => count % 10 == 1 && count % 100 != 11
       ? 'Се ажурира $count врска кон оваа книга'
       : 'Се ажурираат $count врски кон оваа книга';
@@ -3505,6 +3510,39 @@ final class MacedonianStrings extends Strings {
   String get annotationOpenNote => 'Отвори белешка';
   @override
   String get annotationFailed => 'Анотацијата не можеше да се зачува';
+
+  @override
+  String get bookmarks => 'Обележувачи';
+
+  @override
+  String get bookmark => 'Обележувач';
+
+  @override
+  String get bookmarkAdd => 'Стави обележувач тука';
+
+  @override
+  String get bookmarkRemove => 'Отстрани го обележувачот';
+
+  @override
+  String get bookmarkRemoved => 'Обележувачот е отстранет';
+
+  @override
+  String get bookmarkFailed => 'Обележувачот не можеше да се зачува';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Додајте во библиотеката за да чувате обележувачи.';
+
+  @override
+  String get bookmarksFilter => 'Филтрирај обележувачи';
+
+  @override
+  String get bookmarksEmpty =>
+      'Сè уште нема обележувачи. Копчето за обележувач го чува местото што го '
+      'читате.';
+
+  @override
+  String get bookmarkRename => 'Преименувај го обележувачот';
 
   @override
   String get movedToTrash => 'Преместено во корпа';

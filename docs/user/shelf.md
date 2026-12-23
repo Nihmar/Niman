@@ -77,7 +77,8 @@ in any order, and capitals and accents do not matter.
 - **EPUB**, **PDF** or **Comics**.
 - **Rating**: rated, not rated, or a number of stars and more.
 - **With a review** and **With highlights**, from the book's
-  [companion note](organization.md#annotating-a-pdf-a-book-or-a-comic).
+  [companion note](organization.md#annotating-a-pdf-a-book-or-a-comic). A book
+  with only [bookmarks](organization.md#bookmarks-in-a-book) has no highlights.
 - **Origin**: *Any origin*, one of the catalogs a book was downloaded from, by
   name, or *In the folder only* for the books that came from no catalog. It is
   there while the library has a catalog.

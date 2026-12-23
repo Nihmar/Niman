@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/markdown/render/read_selection.dart';
+import 'package:niman/src/markdown/render/read_selection_parts.dart';
 import 'package:niman/src/ui/selection_bar/selection_bar.dart';
 import 'package:niman/src/ui/selection_bar/selection_command.dart';
 import 'package:niman/src/ui/selection_bar/selection_offer.dart';
@@ -21,10 +24,9 @@ Widget readSelectionBar(
 }) {
   // What was selected as More opened, for a command chosen in its sheet: a
   // change of the page under it may have dropped the selection.
-  ReadSelection? held;
-  var heldText = '';
-  ReadSelection? selected() => scope.selection ?? held;
-  String text() => scope.text.isEmpty ? heldText : scope.text;
+  ReadSelectionParts? held;
+  ReadSelectionParts? selected() => scope.parts ?? held;
+  Future<String> text() async => await selected()?.gather() ?? '';
 
   void done() {
     if (!region.mounted) return;
@@ -34,9 +36,14 @@ Widget readSelectionBar(
   }
 
   VoidCallback onSelection(void Function(ReadSelection selection) act) => () {
-    final selection = selected();
+    final parts = selected();
     done();
-    if (selection != null) act(selection);
+    if (parts == null) return;
+    unawaited(
+      parts.gather().then((_) {
+        if (parts.selection case final selection?) act(selection);
+      }),
+    );
   };
 
   final highlight = actions.whereType<ReadHighlightAction>().firstOrNull;
@@ -52,7 +59,7 @@ Widget readSelectionBar(
                 : action.label,
             run: onSelection(action.onPressed),
           ),
-      for (final item in region.contextMenuButtonItems)
+      for (final item in readRegionButtons(region, scope))
         if (_kindOf(item.type) case final kind?)
           SelectionCommand(
             kind: kind,
@@ -61,7 +68,7 @@ Widget readSelectionBar(
           ),
       ...systemSelectionCommands(
         context,
-        text: () async => text(),
+        text: text,
         anchor: () => selected()?.anchor,
         done: done,
       ),
@@ -74,12 +81,9 @@ Widget readSelectionBar(
               (selection) => highlight.highlightIn(selection, colour),
             )(),
           ),
-    text: () async => text(),
+    text: text,
     done: done,
-    hold: () {
-      held = scope.selection;
-      heldText = scope.text;
-    },
+    hold: () => held = scope.parts,
   );
   final above = anchors.primaryAnchor;
   final bar = SelectionBar(
@@ -98,6 +102,53 @@ Widget readSelectionBar(
     from: region.context,
     to: navigator?.context,
   ).wrap(bar);
+}
+
+/// The buttons [region] has for the selection of [scope], whose text is read
+/// when one of them is pressed: a long passage a little at a time, the page
+/// going on meanwhile.
+List<ContextMenuButtonItem> readRegionButtons(
+  SelectableRegionState region,
+  ReadSelectionScope scope,
+) => [
+  for (final item in scope.unread(() => region.contextMenuButtonItems))
+    if (item.type == ContextMenuButtonType.selectAll)
+      item
+    else if (item.type == ContextMenuButtonType.copy)
+      item.copyWith(
+        onPressed: () {
+          unawaited(scope.copy());
+          // What the region's own does once it has copied.
+          switch (defaultTargetPlatform) {
+            case TargetPlatform.android:
+            case TargetPlatform.fuchsia:
+              region.clearSelection();
+            case TargetPlatform.iOS:
+              region.hideToolbar(false);
+            case TargetPlatform.linux:
+            case TargetPlatform.macOS:
+            case TargetPlatform.windows:
+              region.hideToolbar();
+          }
+        },
+      )
+    else
+      item.copyWith(onPressed: () => unawaited(_press(item, region, scope))),
+];
+
+/// Presses [item] of [region] again, now that its text is read.
+Future<void> _press(
+  ContextMenuButtonItem item,
+  SelectableRegionState region,
+  ReadSelectionScope scope,
+) async {
+  await scope.parts?.gather();
+  if (!region.mounted) return;
+  for (final read in region.contextMenuButtonItems) {
+    if (read.type == item.type && read.label == item.label) {
+      return read.onPressed?.call();
+    }
+  }
 }
 
 /// Free over the words, where Android's handles never stand.

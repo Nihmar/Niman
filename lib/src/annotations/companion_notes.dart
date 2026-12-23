@@ -189,6 +189,7 @@ final class CompanionNotes {
             place: link.place,
             title: link.title,
             highlight: link.highlight,
+            bookmark: link.bookmark,
             end: link.end,
             quote: link.quote,
             label: link.label,
@@ -269,16 +270,7 @@ final class CompanionNotes {
   /// blank line that kept it apart. Throws a [StateError] when the note no
   /// longer has it where [mark] says — it was edited since.
   Future<void> removeHighlight(AnnotationMark mark) =>
-      _rewrite(mark, (text, start, end) {
-        var before = text.substring(0, start);
-        var after = text.substring(end);
-        if (after.isEmpty) {
-          before = before.replaceFirst(RegExp(r'\n+$'), '\n');
-        } else if (before.isEmpty || before.endsWith('\n\n')) {
-          after = after.replaceFirst(RegExp(r'^\n+'), '');
-        }
-        return '$before$after';
-      });
+      rewriteMark(mark, withoutMark);
 
   /// Turns the highlight [mark] into an annotation saying [comment], where
   /// it is: its quote gains the heading an annotation has, named [label],
@@ -288,7 +280,7 @@ final class CompanionNotes {
     AnnotationMark mark, {
     required String label,
     required String comment,
-  }) => _rewrite(mark, (text, start, end) {
+  }) => rewriteMark(mark, (text, start, end) {
     final quote = text
         .substring(start, end)
         .replaceFirstMapped(
@@ -306,7 +298,7 @@ final class CompanionNotes {
   /// Gives the highlight [mark] the colour [colour]. Throws a [StateError]
   /// when the note no longer has it where [mark] says.
   Future<void> recolour(AnnotationMark mark, HighlightColour colour) =>
-      _rewrite(
+      rewriteMark(
         mark,
         (text, start, end) =>
             text.substring(0, start) +
@@ -319,16 +311,17 @@ final class CompanionNotes {
             text.substring(end),
       );
 
-  /// Rewrites the note of the highlight [mark] with [change], given its
-  /// text and where the highlight is in it; the note's line endings are
-  /// kept.
-  Future<void> _rewrite(
+  /// Rewrites the note of [mark], a highlight or a bookmark, with [change],
+  /// given its text and where the mark is in it; the note's line endings are
+  /// kept. Throws a [StateError] when the note no longer has it where [mark]
+  /// says.
+  Future<void> rewriteMark(
     AnnotationMark mark,
     String Function(String text, int start, int end) change,
   ) async {
     final end = mark.end;
-    if (!mark.isHighlight || end == null) {
-      throw StateError('$mark is not a highlight');
+    if (end == null) {
+      throw StateError('$mark is not a highlight or a bookmark');
     }
     final raw = await ops.readNote(mark.note);
     final text = normalizedLineEndings(raw);
@@ -336,6 +329,7 @@ final class CompanionNotes {
     final still = links.any(
       (link) =>
           link.highlight == mark.highlight &&
+          link.bookmark == mark.bookmark &&
           link.offset == mark.offset &&
           link.end == end &&
           link.place == mark.place,
@@ -437,6 +431,19 @@ final class CompanionNotes {
     final link = '[[$path]]'.replaceAll(r'\', r'\\').replaceAll('"', r'\"');
     return '---\n$key: "$link"\n---\n';
   }
+}
+
+/// [text] without the mark over `[start, end)`: its quote, and the blank line
+/// that kept it apart.
+String withoutMark(String text, int start, int end) {
+  var before = text.substring(0, start);
+  var after = text.substring(end);
+  if (after.isEmpty) {
+    before = before.replaceFirst(RegExp(r'\n+$'), '\n');
+  } else if (before.isEmpty || before.endsWith('\n\n')) {
+    after = after.replaceFirst(RegExp(r'^\n+'), '');
+  }
+  return '$before$after';
 }
 
 /// The `highlight=` pair of [colour] in a link's fragment, with the `#` or

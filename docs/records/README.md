@@ -31,7 +31,7 @@ block-parser plans followed on 2026-11-26.
 | [epub-reader.md](epub-reader.md) | Reading an EPUB into Markdown (#280) |
 | [comic-reader.md](comic-reader.md) | Reading comic archives (CBZ, CBR, CB7, CBT): RAR in pure Dart, the costly archives and their cache, the look, the hints and the choice per comic, spreads (#1420) |
 | [annotations.md](annotations.md) | Annotating a PDF or a book in a companion note (#284) |
-| [bookmarks.md](bookmarks.md) | Bookmarks in EPUBs, PDFs and comics, kept in the companion note as a highlight is: the plan and its phases (#1569) |
+| [bookmarks.md](bookmarks.md) | Bookmarks in EPUBs, PDFs and comics, kept in the companion note as a highlight is: the plan, its phases, and EPUB as built (#1569, #1573) |
 | [dictionary.md](dictionary.md) | Looking up a selected word's meaning in packs built from Wiktionary, downloaded per language: the sources weighed, the owner's decisions, the 35 packs, the engine, the pipeline, the phases (#1379) |
 | [search-rework.md](search-rework.md) | What the search could not do and the plan to fix it in three phases; phase 1, one query language — the grammar's decisions, the filters left out, and what each filter costs at a million notes (#1511, #1502) |
 | [sync.md](sync.md) | Note history and WebDAV sync: the decisions, settled before the code |

@@ -979,6 +979,10 @@ final class SlovenianStrings extends Strings {
       'Opombe, ki sledijo besedilu: $count';
 
   @override
+  String epubReviewBookmarks(int count) =>
+      'Zaznamki, ki sledijo besedilu: $count';
+
+  @override
   String epubReviewLinks(int count) =>
       'Posodobljene povezave na to knjigo: $count';
 
@@ -3477,6 +3481,38 @@ final class SlovenianStrings extends Strings {
   String get annotationOpenNote => 'Odpri zapisek';
   @override
   String get annotationFailed => 'Opombe ni bilo mogoče shraniti';
+
+  @override
+  String get bookmarks => 'Zaznamki';
+
+  @override
+  String get bookmark => 'Zaznamek';
+
+  @override
+  String get bookmarkAdd => 'Dodaj zaznamek tukaj';
+
+  @override
+  String get bookmarkRemove => 'Odstrani zaznamek';
+
+  @override
+  String get bookmarkRemoved => 'Zaznamek je odstranjen';
+
+  @override
+  String get bookmarkFailed => 'Zaznamka ni bilo mogoče shraniti';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Dodajte v knjižnico, da boste lahko hranili zaznamke.';
+
+  @override
+  String get bookmarksFilter => 'Filtriraj zaznamke';
+
+  @override
+  String get bookmarksEmpty =>
+      'Zaznamkov še ni. Gumb za zaznamek shrani mesto, ki ga berete.';
+
+  @override
+  String get bookmarkRename => 'Preimenuj zaznamek';
 
   @override
   String get movedToTrash => 'Preneseno v koš';

@@ -14,7 +14,8 @@ import 'package:niman/src/preview/math_cache.dart';
 /// The note's blocks of [entries], placed by [heights] and drawn by
 /// [blockAt] in [width], then its footnotes, each inset by [padding] —
 /// with a bar between them while [head] says the blocks are the top of
-/// the note alone. [headExtent] is left above the first block.
+/// the note alone. [headExtent] is left above the first block;
+/// [footnoteWrap] goes around each footnote, by its number.
 List<Widget> readSlivers({
   required ReadEntries entries,
   required BlockHeightMap heights,
@@ -25,6 +26,7 @@ List<Widget> readSlivers({
   required ReadParser parser,
   required MathCache mathCache,
   required ReadBlockBuilder blockAt,
+  Widget Function(int number, Widget row)? footnoteWrap,
 }) {
   return <Widget>[
     SliverPadding(
@@ -83,6 +85,7 @@ List<Widget> readSlivers({
         parser: parser,
         mathCache: mathCache,
         scope: parser.scope,
+        wrap: footnoteWrap,
       ),
     ),
   ];

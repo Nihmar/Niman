@@ -993,6 +993,15 @@ final class SerbianStrings extends Strings {
       : '$count анотација прати текст';
 
   @override
+  String epubReviewBookmarks(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count обележивач прати текст'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count обележивача прате текст'
+      : '$count обележивача прати текст';
+
+  @override
   String epubReviewLinks(int count) => count % 10 == 1 && count % 100 != 11
       ? 'Ажурира се $count веза ка овој књизи'
       : count % 10 >= 2 &&
@@ -3512,6 +3521,38 @@ final class SerbianStrings extends Strings {
   String get annotationOpenNote => 'Отвори белешку';
   @override
   String get annotationFailed => 'Анотација није могла да се сачува';
+
+  @override
+  String get bookmarks => 'Обележивачи';
+
+  @override
+  String get bookmark => 'Обележивач';
+
+  @override
+  String get bookmarkAdd => 'Постави обележивач овде';
+
+  @override
+  String get bookmarkRemove => 'Уклони обележивач';
+
+  @override
+  String get bookmarkRemoved => 'Обележивач је уклоњен';
+
+  @override
+  String get bookmarkFailed => 'Обележивач није могао да се сачува';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Додајте у библиотеку да бисте чували обележиваче.';
+
+  @override
+  String get bookmarksFilter => 'Филтрирај обележиваче';
+
+  @override
+  String get bookmarksEmpty =>
+      'Још нема обележивача. Дугме за обележивач чува место које читате.';
+
+  @override
+  String get bookmarkRename => 'Преименуј обележивач';
 
   @override
   String get movedToTrash => 'Премештено у кош';

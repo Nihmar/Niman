@@ -171,6 +171,8 @@ final class EpubReviewView extends StatelessWidget {
         AppStrings.epubReviewHighlights(counts.highlights),
       if (counts != null && counts.annotations > 0)
         AppStrings.epubReviewAnnotations(counts.annotations),
+      if (counts != null && counts.bookmarks > 0)
+        AppStrings.epubReviewBookmarks(counts.bookmarks),
       if (counts != null && counts.links > 0)
         AppStrings.epubReviewLinks(counts.links),
       if (plan != null && plan.quotesKept > 0)

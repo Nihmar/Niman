@@ -970,6 +970,11 @@ final class BasqueStrings extends Strings {
       : '$count oharpen testuari jarraitzen diote';
 
   @override
+  String epubReviewBookmarks(int count) => count == 1
+      ? 'Laster-marka 1 testuari jarraitzen dio'
+      : '$count laster-marka testuari jarraitzen diote';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? 'Liburu honetarako esteka 1 eguneratzen da'
       : 'Liburu honetarako $count esteka eguneratzen dira';
@@ -3501,6 +3506,39 @@ final class BasqueStrings extends Strings {
   String get annotationOpenNote => 'Ireki oharra';
   @override
   String get annotationFailed => 'Ezin izan da oharpena gorde';
+
+  @override
+  String get bookmarks => 'Laster-markak';
+
+  @override
+  String get bookmark => 'Laster-marka';
+
+  @override
+  String get bookmarkAdd => 'Jarri laster-marka hemen';
+
+  @override
+  String get bookmarkRemove => 'Kendu laster-marka';
+
+  @override
+  String get bookmarkRemoved => 'Laster-marka kendu da';
+
+  @override
+  String get bookmarkFailed => 'Ezin izan da laster-marka gorde';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Gehitu liburutegira laster-markak gordetzeko.';
+
+  @override
+  String get bookmarksFilter => 'Iragazi laster-markak';
+
+  @override
+  String get bookmarksEmpty =>
+      'Oraindik ez dago laster-markarik. Laster-markaren botoiak irakurtzen '
+      'ari zaren lekua gordetzen du.';
+
+  @override
+  String get bookmarkRename => 'Aldatu laster-markaren izena';
 
   @override
   String get movedToTrash => 'Zakarrontzira mugitua';

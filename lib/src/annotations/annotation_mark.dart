@@ -11,7 +11,8 @@
 /// A highlight (#626) is a link whose fragment names a colour,
 /// `highlight=green`: its mark is the quote the link closes, start and
 /// end, which is what removing it takes away and what its colour is
-/// changed in — no heading is its.
+/// changed in — no heading is its. A bookmark (#1573) is read the same way,
+/// from a link whose fragment says `bookmark=1`, the link's label its name.
 library;
 
 import 'package:meta/meta.dart';
@@ -25,17 +26,31 @@ import 'package:niman/src/markdown/render/mark_highlight.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/reading/book_location.dart';
 
-/// A place of a file, annotated or highlighted in a note.
+/// What a mark is.
+enum AnnotationMarkKind {
+  /// A place with something said of it, or a link to one.
+  annotation,
+
+  /// A passage in a colour (#626).
+  highlight,
+
+  /// A place to come back to (#1573).
+  bookmark,
+}
+
+/// A place of a file, annotated, highlighted or bookmarked in a note.
 @immutable
 final class AnnotationMark {
   /// The annotation at [offset] of the note at [note], of [place]; a
-  /// highlight's when it has a [highlight] colour.
+  /// highlight's when it has a [highlight] colour, a [bookmark]'s when it
+  /// says so.
   const new({
     required this.note,
     required this.offset,
     required this.place,
     this.title,
     this.highlight,
+    this.bookmark = false,
     this.end,
     this.quote = '',
     this.label,
@@ -58,8 +73,11 @@ final class AnnotationMark {
   /// A highlight's colour (#626); null for an annotation.
   final HighlightColour? highlight;
 
-  /// Where a highlight ends in the note's text: its quote, from [offset],
-  /// is what removing it takes away. Null for an annotation.
+  /// Whether it is a bookmark (#1573), its name the [label].
+  final bool bookmark;
+
+  /// Where a highlight or a bookmark ends in the note's text: its quote,
+  /// from [offset], is what removing it takes away. Null for an annotation.
   final int? end;
 
   /// The passage the mark quotes, as its quote says it: a highlight's, or an
@@ -79,8 +97,19 @@ final class AnnotationMark {
   /// annotation with no comment.
   final String comment;
 
-  /// Whether this is a highlight rather than an annotation.
-  bool get isHighlight => highlight != null;
+  /// Which of the three it is.
+  AnnotationMarkKind get kind => bookmark
+      ? AnnotationMarkKind.bookmark
+      : highlight != null
+      ? AnnotationMarkKind.highlight
+      : AnnotationMarkKind.annotation;
+
+  /// Whether this is a highlight rather than an annotation or a bookmark.
+  bool get isHighlight => kind == AnnotationMarkKind.highlight;
+
+  /// Whether this is a bookmark: a place to come back to, which says nothing
+  /// of the file and is left out of what gathers what the reader made of it.
+  bool get isBookmark => kind == AnnotationMarkKind.bookmark;
 
   @override
   bool operator ==(Object other) =>
@@ -90,6 +119,7 @@ final class AnnotationMark {
       other.place == place &&
       other.title == title &&
       other.highlight == highlight &&
+      other.bookmark == bookmark &&
       other.end == end &&
       other.quote == quote &&
       other.label == label &&
@@ -103,6 +133,7 @@ final class AnnotationMark {
     place,
     title,
     highlight,
+    bookmark,
     end,
     quote,
     label,
@@ -113,13 +144,15 @@ final class AnnotationMark {
   @override
   String toString() =>
       'AnnotationMark($note@$offset${end == null ? '' : '-$end'}, $place'
-      '${highlight == null ? '' : ', ${highlight!.id}'})';
+      '${highlight == null ? '' : ', ${highlight!.id}'}'
+      '${bookmark ? ', bookmark' : ''})';
 }
 
 /// A link of a note to a place of some file, before it is known to be the
 /// file's: its target as written, whether it is a Markdown href (resolved
 /// as one), the place, and the annotation it belongs to — or, for a
-/// highlight, its colour and the quote it is.
+/// highlight or a bookmark, its colour or that it is one, and the quote it
+/// is.
 typedef AnnotationLink = ({
   String target,
   bool markdown,
@@ -127,6 +160,7 @@ typedef AnnotationLink = ({
   int offset,
   String? title,
   HighlightColour? highlight,
+  bool bookmark,
   int? end,
   String quote,
   String? label,
@@ -179,8 +213,9 @@ List<AnnotationLink> annotationLinksIn(String text) {
         headings[heading].offset <= link.start) {
       heading++;
     }
-    final highlight = _highlightIn(fragment);
-    if (highlight != null) {
+    final bookmark = _bookmark.hasMatch(fragment);
+    final highlight = bookmark ? null : _highlightIn(fragment);
+    if (highlight != null || bookmark) {
       final quote = quoteAround(text, link.start);
       out.add((
         target: target,
@@ -189,6 +224,7 @@ List<AnnotationLink> annotationLinksIn(String text) {
         offset: quote.start,
         title: null,
         highlight: highlight,
+        bookmark: bookmark,
         end: quote.end,
         quote: quote.text,
         label: label,
@@ -209,6 +245,7 @@ List<AnnotationLink> annotationLinksIn(String text) {
       offset: section?.offset ?? lineStart,
       title: section?.title,
       highlight: null,
+      bookmark: false,
       end: null,
       // An annotation's link that closes a quote (`> — [[…]]`, #1485) quotes
       // its passage; one on a line of its own quotes none. What the reader
@@ -225,7 +262,7 @@ List<AnnotationLink> annotationLinksIn(String text) {
   }
   return [
     for (final (i, link) in out.indexed)
-      if (link.highlight != null)
+      if (link.end != null)
         link
       else
         _withComment(
@@ -233,14 +270,14 @@ List<AnnotationLink> annotationLinksIn(String text) {
           text,
           quoteAround(text, starts[i]).end,
           // To the next heading, or where the next mark's quote begins (a
-          // highlight follows an annotation with no heading of its own), or
-          // a gathered section: whichever comes first.
+          // highlight or a bookmark follows an annotation with no heading of
+          // its own), or a gathered section: whichever comes first.
           _commentEnd(text, quoteAround(text, starts[i]).end, [
             limits[i],
             // Only a mark that quotes: a link to a place inside the comment
             // (`see [[Other.pdf#page=1]]`) is part of what was said.
             if (i + 1 < out.length &&
-                (out[i + 1].highlight != null || out[i + 1].quote.isNotEmpty))
+                (out[i + 1].end != null || out[i + 1].quote.isNotEmpty))
               quoteAround(text, starts[i + 1]).start,
             for (final region in gathered) region.start,
           ]),
@@ -272,6 +309,7 @@ AnnotationLink _withComment(
   offset: link.offset,
   title: link.title,
   highlight: link.highlight,
+  bookmark: link.bookmark,
   end: link.end,
   quote: link.quote,
   label: link.label,
@@ -292,6 +330,12 @@ HighlightColour? _highlightIn(String fragment) {
   }
   return null;
 }
+
+/// The key that makes a link a bookmark's.
+final RegExp _bookmark = RegExp(
+  r'(?:^|&)\s*bookmark\s*=\s*1\s*(?:&|$)',
+  caseSensitive: false,
+);
 
 /// The quote the link at [at] closes: the run of `>` lines around
 /// it, from the start of its first line to past the end of its last, and

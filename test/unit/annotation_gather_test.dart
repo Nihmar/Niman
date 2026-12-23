@@ -145,6 +145,28 @@ void main() {
       );
     });
 
+    test('leaves the bookmarks out (#1573)', () {
+      const bookmark = AnnotationMark(
+        note: 'Annotations/Dune - Annotation.md',
+        offset: 0,
+        end: 10,
+        place: PdfLocation(page: 12),
+        label: 'Spice',
+        quote: 'The spice',
+        bookmark: true,
+      );
+      String gathered(List<AnnotationMark> marks) => gatherMarks(
+        path: 'Books/Dune.pdf',
+        marks: marks,
+        groupOf: byTen,
+        linkType: LinkType.wikilink,
+        heading: 'Highlights',
+        unlabelled: 'Highlight',
+      );
+      expect(gathered([bookmark]), isEmpty);
+      expect(gathered([...marks(), bookmark]), gathered(marks()));
+    });
+
     test('is empty with nothing to gather', () {
       expect(
         gatherMarks(

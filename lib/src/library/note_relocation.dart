@@ -10,8 +10,10 @@ import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
 import 'package:niman/src/epub/draft/epub_drafts.dart';
 import 'package:niman/src/flashcards/review_store.dart';
+import 'package:niman/src/frontmatter/fields.dart';
 import 'package:niman/src/history/note_history.dart';
 import 'package:niman/src/home/home_file.dart';
+import 'package:niman/src/library/companion_moves.dart';
 import 'package:niman/src/library/device_home_carry.dart';
 import 'package:niman/src/library/note_op_seams.dart';
 import 'package:niman/src/library/note_writer.dart';
@@ -92,6 +94,7 @@ final class _LinksToMove {
     required this.moves,
     required this.referrers,
     required this.followed,
+    this.companions = const {},
     this.tasks,
   });
 
@@ -115,6 +118,10 @@ final class _LinksToMove {
   /// link says what it named and nothing was read before the move.
   final Map<String, MovedLinks>? followed;
 
+  /// The companion notes of the moved files, by their old path (#1573):
+  /// among the [referrers], and what their `annotates:` named.
+  final Map<String, MovedLinks> companions;
+
   /// The rewrite of the tasks' links that named a moved file, planned
   /// before the move; null when none did (#1152).
   final PendingTaskRewrite? tasks;
@@ -133,6 +140,7 @@ final class NoteRelocator {
     required this.root,
     required this.dao,
     required this.resolver,
+    required this.fields,
     required this.indexer,
     required this.history,
     required this.config,
@@ -152,6 +160,10 @@ final class NoteRelocator {
   /// Resolves links against the index, to tell which links of a referrer
   /// named what moves (#919).
   final LinkResolver resolver;
+
+  /// The properties of the library's notes, asked for the companions of
+  /// what moves (#1573).
+  final FieldSource fields;
 
   /// The shared indexer; the move reaches the index through it.
   final Indexer indexer;
@@ -298,7 +310,7 @@ final class NoteRelocator {
         ? const <String, Note>{}
         : await dao.byPaths(oldPaths);
     if (rows.isEmpty) return _LinksToMove.none;
-    final referrers = await dao.referrers.pathsOf([
+    final linking = await dao.referrers.pathsOf([
       for (final row in rows.values) row.id,
     ]);
     // Indexed once for every referrer: a link is a lookup, not a walk of
@@ -307,6 +319,11 @@ final class NoteRelocator {
       for (final old in oldPaths)
         old: pathAfterMove(old, from, to, isDir: isDir)!,
     });
+    // A companion names its file in a property, which leaves no edge.
+    final companions = follow
+        ? await companionsOfMoved(moves, fields: fields, resolver: resolver)
+        : const <String, MovedLinks>{};
+    final referrers = {...linking, ...companions.keys}.toList();
     // A link can be taken for a moved file's only when another file has the
     // same name: with names that are unique in the library the text says
     // all there is, and no referrer is read before the move (a hub note's
@@ -351,6 +368,7 @@ final class NoteRelocator {
       moves: moves,
       referrers: referrers,
       followed: followed,
+      companions: companions,
       tasks: tasks,
     );
   }
@@ -416,7 +434,19 @@ final class NoteRelocator {
             ? null
             : (followed[oldReferrer] ?? MovedLinks.none),
       );
-      return next == text ? null : next;
+      final companion = links.companions[oldReferrer];
+      final all = companion == null
+          ? next
+          : rewriteMovedCompanion(
+              next,
+              from: oldReferrer,
+              at: path,
+              moves: links.moves,
+              named: companion,
+              renamedFrom: renamedFrom,
+              renamedTo: renamedTo,
+            );
+      return all == text ? null : all;
     }
 
     Future<void> write(OpTurn turn, {LinkRewriteProgress? progress}) async {

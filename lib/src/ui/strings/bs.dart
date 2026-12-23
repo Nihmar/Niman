@@ -995,6 +995,15 @@ final class BosnianStrings extends Strings {
       : '$count anotacija prati tekst';
 
   @override
+  String epubReviewBookmarks(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count oznaka prati tekst'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count oznake prate tekst'
+      : '$count oznaka prati tekst';
+
+  @override
   String epubReviewLinks(int count) => count % 10 == 1 && count % 100 != 11
       ? 'Ažurira se $count veza prema ovoj knjizi'
       : count % 10 >= 2 &&
@@ -3516,6 +3525,38 @@ final class BosnianStrings extends Strings {
   String get annotationOpenNote => 'Otvori bilješku';
   @override
   String get annotationFailed => 'Anotaciju nije moguće sačuvati';
+
+  @override
+  String get bookmarks => 'Oznake';
+
+  @override
+  String get bookmark => 'Oznaka';
+
+  @override
+  String get bookmarkAdd => 'Postavi oznaku ovdje';
+
+  @override
+  String get bookmarkRemove => 'Ukloni oznaku';
+
+  @override
+  String get bookmarkRemoved => 'Oznaka je uklonjena';
+
+  @override
+  String get bookmarkFailed => 'Oznaku nije moguće sačuvati';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Dodajte u biblioteku da biste čuvali oznake.';
+
+  @override
+  String get bookmarksFilter => 'Filtriraj oznake';
+
+  @override
+  String get bookmarksEmpty =>
+      'Još nema oznaka. Dugme za oznaku čuva mjesto koje čitate.';
+
+  @override
+  String get bookmarkRename => 'Preimenuj oznaku';
 
   @override
   String get movedToTrash => 'Pomaknuto u korpu';
