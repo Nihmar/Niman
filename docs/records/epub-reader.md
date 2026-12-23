@@ -920,6 +920,11 @@ the size and the last 64 KiB of the zip are part of: the new book has another,
 and its cover is asked for again. Positions, highlights and bookmarks are kept
 by path, chapter and line, and none of them moves.
 
+**Two commands, not one form.** The mockup of #1538 had the cover inside the
+details' form, one save for both. It stays a command of its own (decided
+2026-12-23): a cover alone is changed in fewer steps. Changing both is two
+saves, and two books in the trash.
+
 **From the reader** (#1538) the same two forms open over the book, through one
 callback of the shell (`rewriteOpenBook`): the Shelf's index says its title and
 cover when it has them, and is not made to read the library's books for it.
