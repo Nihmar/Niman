@@ -38,7 +38,7 @@ final class SettingsTab extends StatefulWidget {
   final LibrarySession controller;
 
   /// The open notes, saved before the library leaves (#351): the switch
-  /// screen Maintenance opens saves them through it. Null where none is
+  /// screen the settings open saves them through it. Null where none is
   /// wired.
   final UnsavedTracker? unsaved;
 

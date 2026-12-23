@@ -1,9 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 /// The conversions Settings starts (#1411, #1548): the shell's own flow,
-/// handed to the settings so that the Export area is a way into converting,
-/// not only the paper a PDF is printed on, and the Maintenance rows can
-/// convert a book or a page picked there.
+/// handed to the settings so that Import, convert, export is a way into
+/// converting, a book or a page picked there included.
 final class SettingsConvert {
   /// Converts over the shell's flow: [shownNote] is the note on screen,
   /// [convertNote], [convertLibrary] and [pickAndConvert] run a conversion over

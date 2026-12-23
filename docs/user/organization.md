@@ -1585,7 +1585,7 @@ become notes of the library: editable, searchable, linkable, and exportable to a
 **Convert…** is in the book's own **⋯** sheet in the reader, in the
 tree's menu on an `.epub` row and in the menu of marked rows, in the palette
 (*Convert a book…*, which converts the book on screen or the one selected, and
-otherwise asks for a file), in *Settings → Maintenance* (a book outside
+otherwise asks for a file), in *Settings → Import, convert, export* (a book outside
 the library), on the row of a
 [book opened from outside a library](#a-book-opened-from-outside-a-library),
 and it is what dropping a book on the window while a library is open, and
@@ -1654,7 +1654,7 @@ browser's *Save page as* writes — can become a note of the library:
 editable, searchable, linkable. **Convert…** is in the tree's
 menu on such a row and in the menu of marked rows, in the palette
 (*Convert a web page…*, which converts the page on screen or the one
-selected, and otherwise asks for a file), in *Settings → Maintenance*
+selected, and otherwise asks for a file), in *Settings → Import, convert, export*
 (**Convert a web page…**, for a file outside the library), and it is what
 the **Convert** choice of a [drop on the window](#dropping-files-on-the-window)
 does, and what sharing a page to Niman, or opening it with Niman, does
@@ -1718,7 +1718,7 @@ Choose **EPUB** or **PDF** in the dialog and the page becomes that file
 instead of a note — no note is left in the library. The page is converted as
 above, into a scratch folder outside the library, and the note it made is
 made as a note's own [EPUB or PDF](export.md#what-each-format-is) is: the same page,
-the same paper (**Settings → Export**), the same browser engine for the PDF —
+the same paper (**Settings → Import, convert, export**), the same browser engine for the PDF —
 and, on a desktop with none, the same warning that the pages would be a
 picture — and the same working dialog with its stop. The scratch folder is
 removed when the export ends, whether it was written, stopped or failed.
@@ -1818,7 +1818,7 @@ A folder outside the library — a site saved for offline reading, another
 app's HTML export, a pile of Markdown — becomes a folder of notes. It starts
 from a **drop on the window** (Linux, Windows and macOS; see
 [Dropping files on the window](#dropping-files-on-the-window)) and from
-*Settings → Maintenance → Import a folder*, which picks the folder on every
+*Settings → Import, convert, export → Import a folder*, which picks the folder on every
 platform ([platforms](platforms.md) says how on Android
 and iOS). The offer names the folder and says what it will make — "its
 Markdown files (12) are copied and its web pages (30) converted into
@@ -1876,7 +1876,7 @@ look through — is refused before anything is converted.
 ## Importing a Notion export
 
 Notion's **Export → Markdown & CSV** downloads a zip of pages. *Settings
-→ Maintenance → Import Notion export* picks that zip, and so does sharing
+→ Import, convert, export → Import Notion export* picks that zip, and so does sharing
 it to Niman on Android or dropping it on the window on the desktop. The
 pages land in a new folder of the library named after the export: the
 page id goes from every name (`Roadmap 4a1b…​.md` is `Roadmap.md`), each

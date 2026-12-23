@@ -515,10 +515,10 @@ void main() {
     await pumpWide(tester);
     await tester.tap(railDest('settings'));
     await settle(tester);
-    // The areas list is longer than the window; the maintenance group is
-    // at its end.
+    // The areas list is longer than the window, and ends with an area here.
+    final last = find.byKey(const Key('settings-area-transfer'));
     await tester.scrollUntilVisible(
-      find.byKey(const Key('reindex-setting')),
+      last,
       200,
       scrollable: find.descendant(
         of: find.byKey(const Key('settings-areas')),
@@ -526,7 +526,7 @@ void main() {
       ),
     );
     await settle(tester);
-    expect(find.byKey(const Key('reindex-setting')), findsOne);
+    expect(last, findsOne);
     expect(find.byKey(const Key('switch-library-setting')), findsNothing);
     expect(find.byKey(const Key('close-library-setting')), findsNothing);
   });

@@ -223,8 +223,6 @@ final class DutchStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'geldt alleen voor deze bibliotheek';
   @override
-  String get settingsGroupMaintenance => 'Onderhoud';
-  @override
   String get settingsAreaGeneral => 'Algemeen';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -242,6 +240,24 @@ final class DutchStrings extends Strings {
   @override
   String get settingsJournalHint =>
       'Notities per dag, afspraken, herinneringen';
+  @override
+  String get settingsAreaIndex => 'Index en zoeken';
+  @override
+  String get settingsIndexHint => 'Pdf’s en boeken, de index herstellen';
+  @override
+  String get settingsSectionSearchMisses => 'Als zoeken een notitie niet vindt';
+  @override
+  String get reindexSubtitle =>
+      'Leest de notities opnieuw van de schijf. Probeer dit eerst.';
+  @override
+  String get rebuildIndexSubtitle =>
+      'Begint helemaal opnieuw. De notities blijven zoals ze zijn.';
+  @override
+  String get settingsAreaTransfer => 'Importeren, omzetten, exporteren';
+  @override
+  String get settingsSectionImport => 'Importeren';
+  @override
+  String get settingsSectionConvert => 'Omzetten';
   @override
   String get settingsScopeDevice => 'alleen op dit apparaat';
   @override
@@ -3144,7 +3160,8 @@ final class DutchStrings extends Strings {
   String get pdfPaperTitle => 'Pdf-papier';
   @override
   String get pdfPaperSubtitle =>
-      'Het vel waarop een geëxporteerde pdf wordt afgedrukt';
+      'Het vel waarop een geëxporteerde pdf wordt afgedrukt, voor alle '
+      'bibliotheken';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

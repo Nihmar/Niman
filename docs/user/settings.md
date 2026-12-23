@@ -12,18 +12,11 @@ library.
 
 Settings is split into areas, grouped by what they change: **App**
 (general, look, themes, editor, keyboard shortcuts, text recognition,
-dictionaries, export, help and info),
-the open **Library** (features, folders, journal and calendar, study, catalogs, navigation, search,
-trash and history, sync, transcription), and **Maintenance** (re-index, rebuild the index, import a Notion
-export or a folder, convert a book or a saved web page picked there (**Convert a book…**, **Convert a web page…**), switch
-or close the library; in the settings window only the two library rows,
-switch and close, are left out, since the rail's library menu switches
-and closes).
-Rebuilding deletes the library's index file and reads every note into a
-fresh one — the repair for an index a full disk or an interrupted update
-left unreadable, which a re-index over the same file could not fix. The
-library itself is untouched: it stays on the list, with what was open in
-it, its settings and its sync.
+dictionaries, help and info),
+the open **Library** (features, folders, journal and calendar, study, catalogs, navigation,
+trash and history, sync, transcription, index and search, import, convert, export). After the areas come **Switch
+library** and **Close library**; in the settings window they are left out,
+since the rail's library menu switches and closes.
 The search at the top looks through the areas and the settings in them, and
 takes you to the page or the row it found. A result says under its name where
 it is and what it is set to. Capitals and accents do not count, and a word is
@@ -81,6 +74,48 @@ when a new day begins), **Calendar** (which tab an entry opens in, how the times
 of the events read, and the import and the export of the events as `.ics`), and
 **Reminders** (the tags in a notification), which Todo and Calendar share. See
 [journal](journal.md) and [tasks](tasks.md#reminders).
+
+### Index and search
+
+**Settings → Index and search** holds *Search inside PDFs and books*
+([search](search.md#pdfs-and-books)), there while the search is on, and, under
+*If the search misses a note*, the two ways of reading the notes again:
+
+- **Re-index now** reads the notes from the disk into the index there is. It is
+  the one to try first.
+- **Rebuild the index** deletes the library's index file and reads every note
+  into a fresh one: the repair for an index a full disk or an interrupted
+  update left unreadable, which a re-index over the same file could not fix.
+  The library itself is untouched: it stays on the list, with what was open in
+  it, its settings and its sync.
+
+### Import, convert, export
+
+**Settings → Import, convert, export** has three sections. **Import** brings
+notes in: *Import Notion export* and *Import a folder* (see
+[organization](organization.md#importing-a-folder)). **Convert** starts a
+conversion:
+
+- **Convert…** converts the note on screen: it asks the format and where the
+  file goes, as the note's ⋮ menu does. The row names the note; with none on
+  screen it stays in its place, greyed, and says to open a note first.
+- **Convert library…** converts the whole library, as the palette's
+  *Convert library…* does: one file a note, one book or one zip.
+- **Convert a book…** and **Convert a web page…** ask for a file outside the
+  library. One in it is converted from its row menu in the tree
+  (**Convert…**), as a folder is.
+
+Searching *export* — or *markdown*, *epub*, *pdf*, *html*, or what the entry
+was called in your language — still finds these rows: the conversion took the
+place of the exports.
+
+**Export** holds what a PDF is made on, the same for every library:
+
+- **PDF paper**: the sheet a PDF export is printed on: A0, A1, A2, A3,
+  **A4** (the default), A5, Letter, Legal or Tabloid. A note prints on it
+  standing up; a kanban board on its side when its columns fit one row
+  of it. A slides note keeps its own 16:9 sheets. The HTML export's page
+  asks a printer for the same paper.
 
 ### Catalogs
 
@@ -216,7 +251,7 @@ sync) in `.niman/settings.json`.
 | `tidyOnClose` | true | Tidy the Markdown of a note closed after an edit (**Settings → Editor → Tidy the Markdown on close**); notes over 4 MB are left as they are, and a `type: audio` note's clip document is never tidied |
 | `deleteCarriesNotes` | true | Which answer the delete question emphasises when the file's own notes (annotations, an OCR sidecar) could go with it (#717): the last one given, so the usual choice is one Enter away. The notes are never taken without the question |
 | `cascadeChecklist` | true | Ticking a checklist item ticks the tasks nested under it (**Settings → Editor → Tick nested checkboxes**); clearing a parent leaves its children as they are |
-| `searchBooks` | false | Whether the text of the library's PDFs and EPUBs is searched (**Settings → Search → Search inside PDFs and books**, #1510): read in the background into a file of its own on each device, deleted when this goes off; the switch syncs, the reading does not. See [search](search.md#pdfs-and-books) |
+| `searchBooks` | false | Whether the text of the library's PDFs and EPUBs is searched (**Settings → Index and search → Search inside PDFs and books**, #1510): read in the background into a file of its own on each device, deleted when this goes off; the switch syncs, the reading does not. See [search](search.md#pdfs-and-books) |
 | `linkPreview` | true | Whether hovering a link previews the note it points at (**Settings → Editor → Preview links**): a card at the pointer in the read view, with Ctrl (⌘) held in the editor, and a sheet from a long press on a touch screen (see [links](links.md#preview-a-link)) |
 | `frontmatterPanel` | true | Whether a note's frontmatter is drawn as the properties panel above it (**Settings → Editor → Properties panel**): closed until it is opened, away while the note is scrolled past its head. Off, a note is its own text everywhere (see [frontmatter](organization.md)) |
 | `lintRulesOff` | [] | The #72 rules on by default turned off, by id (`tight-lists`, `task-marker`, `list-spacing`, `closing-fence`, `fence-language`, `join-wrapped-items`, `join-paragraph-lines`, `split-paragraph-lines`), chosen in **Settings → Editor → Markdown rules**; a rule added in a later build runs, or not, as it ships |
@@ -347,26 +382,6 @@ Brightness (day / night / system) and the theme the app wears are on
 **Themes** (below); the last opened
 library, the keyboard shortcuts and the formatting keys and the commands
 pinned in the palette are the app's too.
-
-### Export
-
-**Settings → Export** starts a conversion and holds what a PDF is made on,
-the same for every library:
-
-- **Convert…** — converts the note on screen: it asks the format and where the
-  file goes, as the note's ⋮ menu does. The row names the note; with none on
-  screen it stays in its place, greyed, and says to open a note first.
-- **Convert library…** — converts the whole library, as the palette's
-  *Convert library…* does: one file a note, one book or one zip.
-- A folder, a book or a web page is converted from its row menu in the tree
-  (**Convert…**). Searching *export* — or *markdown*, *epub*, *pdf*, *html*, or
-  what the entry was called in your language — still finds these rows: the
-  conversion took the place of the exports.
-- **PDF paper** — the sheet a PDF export is printed on: A0, A1, A2, A3,
-  **A4** (the default), A5, Letter, Legal or Tabloid. A note prints on it
-  standing up; a kanban board on its side when its columns fit one row
-  of it. A slides note keeps its own 16:9 sheets. The HTML export's page
-  asks a printer for the same paper.
 
 ### Themes
 

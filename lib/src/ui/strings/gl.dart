@@ -224,8 +224,6 @@ final class GalicianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'aplícase só a esta biblioteca';
   @override
-  String get settingsGroupMaintenance => 'Mantemento';
-  @override
   String get settingsAreaGeneral => 'Xeral';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -242,6 +240,23 @@ final class GalicianStrings extends Strings {
   String get settingsAreaJournal => 'Diario e calendario';
   @override
   String get settingsJournalHint => 'Entradas, eventos, lembranzas';
+  @override
+  String get settingsAreaIndex => 'Índice e busca';
+  @override
+  String get settingsIndexHint => 'PDF e libros, reparación do índice';
+  @override
+  String get settingsSectionSearchMisses => 'Se a busca non atopa unha nota';
+  @override
+  String get reindexSubtitle =>
+      'Volve ler as notas do disco. Proba primeiro isto.';
+  @override
+  String get rebuildIndexSubtitle => 'Empeza de cero. As notas non se tocan.';
+  @override
+  String get settingsAreaTransfer => 'Importar, converter, exportar';
+  @override
+  String get settingsSectionImport => 'Importar';
+  @override
+  String get settingsSectionConvert => 'Converter';
   @override
   String get settingsScopeDevice => 'só neste dispositivo';
   @override
@@ -3113,7 +3128,8 @@ final class GalicianStrings extends Strings {
   @override
   String get pdfPaperTitle => 'Papel do PDF';
   @override
-  String get pdfPaperSubtitle => 'A folla na que se imprime un PDF exportado';
+  String get pdfPaperSubtitle =>
+      'A folla na que se imprime un PDF exportado, para todas as bibliotecas';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

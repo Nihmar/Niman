@@ -28,8 +28,8 @@ disk; the app's SQLite database is only a rebuildable index.
   are saved first; a note that cannot be saved keeps the library open
   and says why. On a phone **More** has them — **Switch library**, with the
   other known libraries, **Open existing**, **Create new** and **Close
-  library**, and **Import and convert** — and so does Settings →
-  Maintenance; both save the open notes the same way.
+  library**, and **Import and convert** — and so does the end of the
+  Settings list; both save the open notes the same way.
 - **Forgetting a library** takes it off that list; the folder, its notes
   and its settings stay where they are, and opening it again brings it
   back. It is in the row's own menu (⋯, right-click on a desktop, or a
@@ -71,7 +71,7 @@ large buttons: **Write the first note** (the *New note* flow, named in the
 tree on a desktop), **Import a folder** (an Obsidian vault too) and
 **Import from Notion** (the `.zip` of its Markdown & CSV export), the same
 imports as *Import a folder* in the library's menu and *Import Notion export*
-in Settings → Maintenance. It shows only once the library has been read and
+in Settings → Import, convert, export. It shows only once the library has been read and
 is empty, never while the index is still reading it, and goes as soon as the
 first note or folder exists. A library with notes, none of them open, shows
 the pane's launcher as before.

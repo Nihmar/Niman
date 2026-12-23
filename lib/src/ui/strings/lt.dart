@@ -225,8 +225,6 @@ final class LithuanianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'taiko tik šiai bibliotekai';
   @override
-  String get settingsGroupMaintenance => 'Priežiūra';
-  @override
   String get settingsAreaGeneral => 'Bendrieji';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -243,6 +241,23 @@ final class LithuanianStrings extends Strings {
   String get settingsAreaJournal => 'Dienoraštis ir kalendorius';
   @override
   String get settingsJournalHint => 'Įrašai, įvykiai, priminimai';
+  @override
+  String get settingsAreaIndex => 'Indeksas ir paieška';
+  @override
+  String get settingsIndexHint => 'PDF failai ir knygos, indekso taisymas';
+  @override
+  String get settingsSectionSearchMisses => 'Jei paieška neranda užrašo';
+  @override
+  String get reindexSubtitle =>
+      'Iš naujo perskaito užrašus iš disko. Pirmiausia išbandykite tai.';
+  @override
+  String get rebuildIndexSubtitle => 'Pradeda nuo nulio. Užrašai neliečiami.';
+  @override
+  String get settingsAreaTransfer => 'Importas, konvertavimas, eksportas';
+  @override
+  String get settingsSectionImport => 'Importas';
+  @override
+  String get settingsSectionConvert => 'Konvertavimas';
   @override
   String get settingsScopeDevice => 'tik šiame įrenginyje';
   @override
@@ -3117,7 +3132,7 @@ final class LithuanianStrings extends Strings {
   String get pdfPaperTitle => 'PDF popierius';
   @override
   String get pdfPaperSubtitle =>
-      'Lapas, ant kurio spausdinamas eksportuotas PDF';
+      'Lapas, ant kurio spausdinamas eksportuotas PDF, visoms bibliotekoms';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

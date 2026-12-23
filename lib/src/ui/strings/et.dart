@@ -216,8 +216,6 @@ final class EstonianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'kehtib ainult selle kogu puhul';
   @override
-  String get settingsGroupMaintenance => 'Hooldamine';
-  @override
   String get settingsAreaGeneral => 'Üldine';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -234,6 +232,23 @@ final class EstonianStrings extends Strings {
   String get settingsAreaJournal => 'Päevik ja kalender';
   @override
   String get settingsJournalHint => 'Sissekanded, sündmused, meeldetuletused';
+  @override
+  String get settingsAreaIndex => 'Indeks ja otsing';
+  @override
+  String get settingsIndexHint => 'PDF-id ja raamatud, indeksi parandamine';
+  @override
+  String get settingsSectionSearchMisses => 'Kui otsing ei leia märget';
+  @override
+  String get reindexSubtitle =>
+      'Loeb märkmed kettalt uuesti. Proovi kõigepealt seda.';
+  @override
+  String get rebuildIndexSubtitle => 'Alustab nullist. Märkmeid ei puudutata.';
+  @override
+  String get settingsAreaTransfer => 'Import, teisendamine, eksport';
+  @override
+  String get settingsSectionImport => 'Import';
+  @override
+  String get settingsSectionConvert => 'Teisendamine';
   @override
   String get settingsScopeDevice => 'ainult selles seadmes';
   @override
@@ -3056,7 +3071,8 @@ final class EstonianStrings extends Strings {
   @override
   String get pdfPaperTitle => 'PDF-i paber';
   @override
-  String get pdfPaperSubtitle => 'Leht, millele eksporditud PDF prinditakse';
+  String get pdfPaperSubtitle =>
+      'Leht, millele eksporditud PDF prinditakse, kõigi kogude jaoks';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

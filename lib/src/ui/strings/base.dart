@@ -98,7 +98,6 @@ abstract base class Strings {
   String get settingsGroupApp;
   String settingsGroupLibrary(String name);
   String get settingsGroupLibraryHint;
-  String get settingsGroupMaintenance;
   String get settingsAreaGeneral;
 
   /// Under General in the list: what is in it, `tray` where there is one.
@@ -112,6 +111,18 @@ abstract base class Strings {
 
   /// Under Journal and calendar in the list, with all it is about on.
   String get settingsJournalHint;
+  String get settingsAreaIndex;
+
+  /// Under Index and search in the list, with the search on.
+  String get settingsIndexHint;
+
+  /// Over the two ways of reading the notes into the index again.
+  String get settingsSectionSearchMisses;
+  String get reindexSubtitle;
+  String get rebuildIndexSubtitle;
+  String get settingsAreaTransfer;
+  String get settingsSectionImport;
+  String get settingsSectionConvert;
 
   // Under a settings section: where its rows are kept.
   String get settingsScopeDevice;

@@ -17,8 +17,8 @@ final class SettingsSearchRow {
     this.keywords = '',
   });
 
-  /// A row of the settings home itself, which no area holds: the
-  /// maintenance actions.
+  /// A row of the settings home itself, which no area holds: switching and
+  /// closing the library.
   const new onHome({
     required this.title,
     required this.rowKey,

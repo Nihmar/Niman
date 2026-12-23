@@ -220,8 +220,6 @@ final class NorwegianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'gjelder bare for dette biblioteket';
   @override
-  String get settingsGroupMaintenance => 'Vedlikehold';
-  @override
   String get settingsAreaGeneral => 'Generelt';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -238,6 +236,24 @@ final class NorwegianStrings extends Strings {
   String get settingsAreaJournal => 'Dagbok og kalender';
   @override
   String get settingsJournalHint => 'Innlegg, hendelser, påminnelser';
+  @override
+  String get settingsAreaIndex => 'Indeks og søk';
+  @override
+  String get settingsIndexHint => 'PDF-er og bøker, reparasjon av indeksen';
+  @override
+  String get settingsSectionSearchMisses => 'Hvis søket ikke finner et notat';
+  @override
+  String get reindexSubtitle =>
+      'Leser notatene fra disken på nytt. Prøv dette først.';
+  @override
+  String get rebuildIndexSubtitle =>
+      'Begynner helt på nytt. Notatene røres ikke.';
+  @override
+  String get settingsAreaTransfer => 'Import, konvertering, eksport';
+  @override
+  String get settingsSectionImport => 'Import';
+  @override
+  String get settingsSectionConvert => 'Konvertering';
   @override
   String get settingsScopeDevice => 'bare på denne enheten';
   @override
@@ -3072,7 +3088,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get pdfPaperTitle => 'PDF-papir';
   @override
-  String get pdfPaperSubtitle => 'Arket en eksportert PDF skrives ut på';
+  String get pdfPaperSubtitle =>
+      'Arket en eksportert PDF skrives ut på, for alle biblioteker';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

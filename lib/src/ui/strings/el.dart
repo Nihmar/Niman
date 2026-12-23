@@ -230,8 +230,6 @@ final class GreekStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'ισχύει μόνο για αυτή τη βιβλιοθήκη';
   @override
-  String get settingsGroupMaintenance => 'Συντήρηση';
-  @override
   String get settingsAreaGeneral => 'Γενικά';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -247,6 +245,25 @@ final class GreekStrings extends Strings {
   String get settingsAreaJournal => 'Ημερολόγιο και συμβάντα';
   @override
   String get settingsJournalHint => 'Καταχωρίσεις, συμβάντα, υπενθυμίσεις';
+  @override
+  String get settingsAreaIndex => 'Ευρετήριο και αναζήτηση';
+  @override
+  String get settingsIndexHint => 'PDF και βιβλία, επισκευή του ευρετηρίου';
+  @override
+  String get settingsSectionSearchMisses =>
+      'Αν η αναζήτηση δεν βρίσκει μια σημείωση';
+  @override
+  String get reindexSubtitle =>
+      'Διαβάζει ξανά τις σημειώσεις από τον δίσκο. Δοκιμάστε πρώτα αυτό.';
+  @override
+  String get rebuildIndexSubtitle =>
+      'Ξεκινά από το μηδέν. Οι σημειώσεις δεν αλλάζουν.';
+  @override
+  String get settingsAreaTransfer => 'Εισαγωγή, μετατροπή, εξαγωγή';
+  @override
+  String get settingsSectionImport => 'Εισαγωγή';
+  @override
+  String get settingsSectionConvert => 'Μετατροπή';
   @override
   String get settingsScopeDevice => 'μόνο σε αυτή τη συσκευή';
   @override
@@ -3198,7 +3215,8 @@ final class GreekStrings extends Strings {
   String get pdfPaperTitle => 'Χαρτί PDF';
   @override
   String get pdfPaperSubtitle =>
-      'Το φύλλο στο οποίο τυπώνεται ένα εξαγόμενο PDF';
+      'Το φύλλο στο οποίο τυπώνεται ένα εξαγόμενο PDF, για όλες τις '
+      'βιβλιοθήκες';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

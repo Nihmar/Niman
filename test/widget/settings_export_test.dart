@@ -1,13 +1,14 @@
-// Settings → Export (#1285): the paper a PDF export is printed on, picked
-// from the sizes offered, kept app-wide, and found by the settings search;
-// and, with a shell around it, the conversions it starts (#1411, #1548).
+// Settings → Import, convert, export: the paper a PDF export is printed on
+// (#1285), picked from the sizes offered, kept app-wide, and found by the
+// settings search; and, with a shell around it, the conversions it starts
+// (#1411, #1548).
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/language.dart';
 import 'package:niman/src/export/paper_size.dart';
 import 'package:niman/src/ui/settings.dart';
 import 'package:niman/src/ui/settings_convert.dart';
-import 'package:niman/src/ui/settings_export.dart';
+import 'package:niman/src/ui/settings_convert_section.dart';
 import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -47,7 +48,7 @@ void main() {
     tester,
   ) async {
     await pump(tester);
-    await tester.tap(find.byKey(const Key('settings-area-export')));
+    await tester.tap(find.byKey(const Key('settings-area-transfer')));
     await tester.pumpAndSettle();
     final row = find.byKey(const Key('pdf-paper-setting'));
     expect(
@@ -87,7 +88,7 @@ void main() {
     );
 
     Future<void> openArea(WidgetTester tester) async {
-      await tester.tap(find.byKey(const Key('settings-area-export')));
+      await tester.tap(find.byKey(const Key('settings-area-transfer')));
       await tester.pumpAndSettle();
     }
 
@@ -118,7 +119,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(notes, 1);
       // Run over the screen's own context, so what it shows lands on it.
-      expect(noteContext!.widget, isA<SettingsExportScreen>());
+      expect(noteContext!.widget, isA<SettingsConvertSection>());
     });
 
     testWidgets('with no note on screen the row stays, disabled', (
@@ -159,7 +160,7 @@ void main() {
       });
     }
 
-    testWidgets('a book and a page picked in Maintenance are found by their '
+    testWidgets('a book and a page picked here are found by their '
         'old words', (tester) async {
       await pump(tester, host: hostFor());
       for (final query in ['epub', 'markdown']) {
@@ -179,7 +180,7 @@ void main() {
       expect(find.text(AppStrings.convertLibraryCommand), findsOneWidget);
     });
 
-    testWidgets('Maintenance picks a book or a page, and converts it', (
+    testWidgets('a book or a page is picked, and converted', (
       tester,
     ) async {
       final picked = <bool>[];
@@ -195,6 +196,7 @@ void main() {
           ),
         ),
       );
+      await openArea(tester);
       await tester.tap(find.byKey(const Key('epub-convert-setting')));
       await tester.pump();
       await tester.tap(find.byKey(const Key('html-convert-setting')));
@@ -202,13 +204,13 @@ void main() {
       expect(picked, [false, true]);
     });
 
-    testWidgets('without a shell the area holds the paper alone', (
-      tester,
-    ) async {
+    testWidgets('without a shell the area has no conversion', (tester) async {
       await pump(tester);
       await openArea(tester);
       expect(find.byKey(const Key('export-note-setting')), findsNothing);
       expect(find.byKey(const Key('export-library-setting')), findsNothing);
+      expect(find.text(AppStrings.settingsSectionConvert), findsNothing);
+      expect(find.byKey(const Key('notion-import-setting')), findsOneWidget);
       expect(find.byKey(const Key('pdf-paper-setting')), findsOneWidget);
     });
   });

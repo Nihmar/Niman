@@ -48,12 +48,13 @@ final class SettingsSearchEntry implements SettingsSearchable {
        keywords = row.keywords,
        disabledNote = null;
 
-  /// [row] on the settings home, under Maintenance.
-  new onHome(SettingsSearchRow row)
+  /// [row] on the settings home, among those of the library named
+  /// [libraryName].
+  new onHome(SettingsSearchRow row, {required String libraryName})
     : title = row.title,
-      areaTitle = AppStrings.settingsGroupMaintenance,
-      place = AppStrings.settingsGroupMaintenance,
-      icon = (() => Icons.build_outlined),
+      areaTitle = '',
+      place = AppStrings.settingsGroupLibrary(libraryName),
+      icon = (() => Icons.library_books_outlined),
       areaId = null,
       isArea = false,
       rowKey = row.rowKey,

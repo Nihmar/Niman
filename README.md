@@ -192,7 +192,8 @@ stays plain Markdown.
 - **Import a Notion export.** Notion's *Markdown & CSV* zip lands as a new
   folder of the library: the page ids off every file name, the links
   between pages rewritten to the names they now have, pictures and
-  attachments kept. From *Settings → Maintenance → Import Notion export*,
+  attachments kept. From *Settings → Import, convert, export →
+  Import Notion export*,
   from sharing the zip to Niman on Android, or by dropping it on the
   desktop window.
 - **Capture a web page** as a note, or a passage of one, with its pictures —

@@ -10,15 +10,15 @@ import 'package:niman/src/ui/settings_search_areas.dart';
 import 'package:niman/src/ui/settings_search_dictionaries.dart';
 import 'package:niman/src/ui/settings_search_editor.dart';
 import 'package:niman/src/ui/settings_search_entry.dart';
-import 'package:niman/src/ui/settings_search_export.dart';
 import 'package:niman/src/ui/settings_search_general.dart';
 import 'package:niman/src/ui/settings_search_help.dart';
+import 'package:niman/src/ui/settings_search_home.dart';
 import 'package:niman/src/ui/settings_search_library.dart';
-import 'package:niman/src/ui/settings_search_maintenance.dart';
 import 'package:niman/src/ui/settings_search_row.dart';
 import 'package:niman/src/ui/settings_search_scope.dart';
 import 'package:niman/src/ui/settings_search_services.dart';
 import 'package:niman/src/ui/settings_search_shortcuts.dart';
+import 'package:niman/src/ui/settings_search_transfer.dart';
 
 export 'package:niman/src/ui/settings_search_entry.dart';
 export 'package:niman/src/ui/settings_search_match.dart';
@@ -53,14 +53,11 @@ List<SettingsSearchEntry> settingsSearchEntries({
     ...appearanceSearchRows(scope),
     ...editorSearchRows(scope, spellCheck: spellCheck),
     ...librarySearchRows(scope),
-    ...exportSearchRows(scope, convert: convert),
+    ...transferSearchRows(scope, convert: convert),
     ...helpSearchRows(scope),
     ...serviceSearchRows(scope, ocr: ocr, transcription: transcription),
     ...dictionarySearchRows(),
-    ...maintenanceSearchRows(
-      libraryRows: libraryRows,
-      convertRows: convert != null,
-    ),
+    if (libraryRows) ...homeSearchRows(),
   ];
   final titles = {for (final row in rows) row.title};
   final byId = {for (final area in areas) area.id: area};
@@ -87,6 +84,6 @@ List<SettingsSearchEntry> settingsSearchEntries({
         if (byId[id] case final area?)
           SettingsSearchEntry.inArea(row, area, libraryName: libraryName),
       ] else
-        SettingsSearchEntry.onHome(row),
+        SettingsSearchEntry.onHome(row, libraryName: libraryName),
   ];
 }

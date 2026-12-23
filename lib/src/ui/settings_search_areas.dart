@@ -26,7 +26,7 @@ String areaSearchWords(SettingsAreaId area) => switch (area) {
   SettingsAreaId.navigation => AppStrings.settingsWordsNavigation,
   SettingsAreaId.study => AppStrings.settingsWordsStudy,
   SettingsAreaId.catalogs => 'OPDS',
-  SettingsAreaId.search => 'PDF, EPUB',
+  SettingsAreaId.index => 'PDF, EPUB, ${AppStrings.settingsWordsIndex}',
   SettingsAreaId.trashHistory => AppStrings.settingsWordsTrash,
   SettingsAreaId.sync =>
     'WebDAV, Nextcloud, server, ${AppStrings.settingsWordsSync}',
@@ -35,6 +35,6 @@ String areaSearchWords(SettingsAreaId area) => switch (area) {
   // Their rows are what is looked for, and carry the words.
   SettingsAreaId.appearance ||
   SettingsAreaId.editor ||
-  SettingsAreaId.export ||
+  SettingsAreaId.transfer ||
   SettingsAreaId.journal => '',
 };

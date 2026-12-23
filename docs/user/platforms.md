@@ -938,7 +938,7 @@ by typing `[[` and picking from the panel. A decision, not an omission.
 
 ## Searching PDFs and books
 
-**Settings → Search → Search inside PDFs and books** ([search](search.md#pdfs-and-books),
+**Settings → Index and search → Search inside PDFs and books** ([search](search.md#pdfs-and-books),
 #1510) is one feature on all five platforms, the same code and the same file
 format: a PDF is read page by page through the PDF engine the reader uses
 (pdfium), an EPUB by the book reader's own conversion, and the words are kept in
@@ -1104,10 +1104,10 @@ the key column (what a command needs is still there), and the palette's
 footer says the pin is a tap. Plug a keyboard in and they come back.
 
 Typing in the palette also finds **settings**, listed last: pick one and the
-settings open on that row, the areas themselves and the actions under
-Maintenance included, found as the [search in Settings](settings.md) finds
+settings open on that row, the areas themselves and the actions on their
+pages included, found as the [search in Settings](settings.md) finds
 them; they are read once, the first time something is typed. The rows of
-the commands and of their keys are left out, and the maintenance actions
+the commands and of their keys are left out, and so are the actions
 that are commands, since the palette already lists those commands itself.
 
 **Pinned commands** head the commands before anything is typed, above the
@@ -1180,7 +1180,7 @@ browser's Share does it.
 
 **Importing a folder** (see
 [organization](organization.md#importing-a-folder)) is *Settings →
-Maintenance → Import a folder* on every platform, and a drop on the
+Import, convert, export → Import a folder* on every platform, and a drop on the
 window on Linux, Windows and macOS. What the picker gives depends on the
 platform:
 

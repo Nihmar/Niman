@@ -226,8 +226,6 @@ final class SlovenianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'veli samo za to knjižnico';
   @override
-  String get settingsGroupMaintenance => 'Vzdrževanje';
-  @override
   String get settingsAreaGeneral => 'Splošno';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -244,6 +242,24 @@ final class SlovenianStrings extends Strings {
   String get settingsAreaJournal => 'Dnevnik in koledar';
   @override
   String get settingsJournalHint => 'Vnosi, dogodki, opomniki';
+  @override
+  String get settingsAreaIndex => 'Indeks in iskanje';
+  @override
+  String get settingsIndexHint => 'PDF-ji in knjige, popravilo indeksa';
+  @override
+  String get settingsSectionSearchMisses => 'Če iskanje ne najde zapiska';
+  @override
+  String get reindexSubtitle =>
+      'Znova prebere zapiske z diska. Najprej poskusite to.';
+  @override
+  String get rebuildIndexSubtitle =>
+      'Začne od začetka. Zapiskov se ne dotakne.';
+  @override
+  String get settingsAreaTransfer => 'Uvoz, pretvorba, izvoz';
+  @override
+  String get settingsSectionImport => 'Uvoz';
+  @override
+  String get settingsSectionConvert => 'Pretvorba';
   @override
   String get settingsScopeDevice => 'samo v tej napravi';
   @override
@@ -3095,7 +3111,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get pdfPaperTitle => 'Papir PDF';
   @override
-  String get pdfPaperSubtitle => 'List, na katerega se natisne izvoženi PDF';
+  String get pdfPaperSubtitle =>
+      'List, na katerega se natisne izvoženi PDF, za vse knjižnice';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

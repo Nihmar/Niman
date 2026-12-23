@@ -97,7 +97,8 @@ void main() {
       AppStrings.settingsAreaTrashHistory,
       AppStrings.settingsAreaJournal,
       AppStrings.settingsAreaHelp,
-      AppStrings.settingsGroupMaintenance,
+      AppStrings.settingsAreaIndex,
+      AppStrings.settingsAreaTransfer,
     ]) {
       expect(find.text(heading), findsOne, reason: heading);
     }
@@ -357,24 +358,27 @@ void main() {
     expect(switchOf(tester, row).value, isTrue);
   });
 
-  testWidgets('maintenance holds the actions, not settings', (tester) async {
-    // Reindex, switch and close sit under their own heading on the
-    // home (issue #104), not scattered among the settings.
+  testWidgets('the home ends with switching and closing the library', (
+    tester,
+  ) async {
+    // The other actions that sat with them (issue #104) are on the pages of
+    // what they act on.
     await pump(tester);
-    expect(find.text(AppStrings.settingsGroupMaintenance), findsOne);
-    expect(find.byKey(const Key('reindex-setting')), findsOneWidget);
-    expect(find.byKey(const Key('notion-import-setting')), findsOneWidget);
-    expect(find.byKey(const Key('import-folder-setting')), findsOneWidget);
     expect(find.byKey(const Key('switch-library-setting')), findsOneWidget);
     expect(find.byKey(const Key('close-library-setting')), findsOneWidget);
-    // And they are out of the areas they used to hide in.
-    await openArea(tester, const Key('settings-area-trash-history'));
     expect(find.byKey(const Key('reindex-setting')), findsNothing);
+    expect(find.byKey(const Key('notion-import-setting')), findsNothing);
+    await openArea(tester, const Key('settings-area-index'));
+    // Which of the two to try first is what the lines under them are for.
+    expect(find.text(AppStrings.settingsSectionSearchMisses), findsOne);
+    expect(find.text(AppStrings.reindexSubtitle), findsOne);
+    expect(find.text(AppStrings.rebuildIndexSubtitle), findsOne);
     await tester.tap(find.backButton());
     await tester.pumpAndSettle();
-    await openArea(tester, const Key('settings-area-folders'));
-    expect(find.byKey(const Key('switch-library-setting')), findsNothing);
-    expect(find.byKey(const Key('close-library-setting')), findsNothing);
+    await openArea(tester, const Key('settings-area-transfer'));
+    expect(find.byKey(const Key('notion-import-setting')), findsOneWidget);
+    expect(find.byKey(const Key('import-folder-setting')), findsOneWidget);
+    expect(find.byKey(const Key('pdf-paper-setting')), findsOneWidget);
   });
 
   testWidgets('the welcome and the tour sit beside the changelog', (
@@ -868,22 +872,22 @@ void main() {
       expect(find.byKey(const Key('indent-width')), findsOneWidget);
     });
 
-    testWidgets('a maintenance result flashes the home row in place', (
+    testWidgets('a result on the home flashes its row in place', (
       tester,
     ) async {
-      // Maintenance actions sit on the home itself: opening one clears
-      // the search instead of pushing a screen.
-      await search(tester, 're-index');
+      // Switching the library sits on the home itself: opening it clears the
+      // search instead of pushing a screen.
+      await search(tester, 'switch library');
       expect(find.text(AppStrings.settingsSearchResults(1)), findsOne);
       await tester.tap(
-        find.byKey(const Key('settings-search-reindex-setting')),
+        find.byKey(const Key('settings-search-switch-library-setting')),
       );
       await tester.pumpAndSettle();
       expect(find.text(AppStrings.settingsSearchResults(1)), findsNothing);
-      expect(find.byKey(const Key('reindex-setting')), findsOneWidget);
+      expect(find.byKey(const Key('switch-library-setting')), findsOneWidget);
     });
 
-    testWidgets('finds Import a folder, a row of Maintenance (#1295)', (
+    testWidgets('finds Import a folder (#1295)', (
       tester,
     ) async {
       await search(tester, 'import a folder');
@@ -941,7 +945,7 @@ void main() {
         if (entry.isArea) continue;
         final area = areas.where((a) => a.id == entry.areaId).firstOrNull;
         if (area == null) {
-          // Maintenance actions sit on the home itself.
+          // Switching and closing the library sit on the home itself.
           expect(find.byKey(entry.rowKey), findsOneWidget, reason: entry.title);
           continue;
         }

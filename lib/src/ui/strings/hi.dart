@@ -207,8 +207,6 @@ final class HindiStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'केवल इस लाइब्रेरी के लिए';
   @override
-  String get settingsGroupMaintenance => 'रखरखाव';
-  @override
   String get settingsAreaGeneral => 'सामान्य';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -225,6 +223,24 @@ final class HindiStrings extends Strings {
   String get settingsAreaJournal => 'डायरी और कैलेंडर';
   @override
   String get settingsJournalHint => 'प्रविष्टियाँ, इवेंट, रिमाइंडर';
+  @override
+  String get settingsAreaIndex => 'इंडेक्स और खोज';
+  @override
+  String get settingsIndexHint => 'PDF और किताबें, इंडेक्स की मरम्मत';
+  @override
+  String get settingsSectionSearchMisses => 'अगर खोज में कोई नोट न मिले';
+  @override
+  String get reindexSubtitle =>
+      'डिस्क से नोट दोबारा पढ़ता है। पहले इसे आज़माएँ।';
+  @override
+  String get rebuildIndexSubtitle =>
+      'शून्य से शुरू करता है। नोट जैसे हैं वैसे ही रहते हैं।';
+  @override
+  String get settingsAreaTransfer => 'आयात, बदलाव, निर्यात';
+  @override
+  String get settingsSectionImport => 'आयात';
+  @override
+  String get settingsSectionConvert => 'बदलाव';
   @override
   String get settingsScopeDevice => 'केवल इस डिवाइस पर';
   @override
@@ -3032,7 +3048,8 @@ final class HindiStrings extends Strings {
   @override
   String get pdfPaperTitle => 'PDF का काग़ज़';
   @override
-  String get pdfPaperSubtitle => 'वह शीट जिस पर निर्यात किया गया PDF छपता है';
+  String get pdfPaperSubtitle =>
+      'वह शीट जिस पर निर्यात किया गया PDF छपता है, हर लाइब्रेरी के लिए';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

@@ -196,8 +196,6 @@ final class JapaneseStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'このライブラリにのみ適用';
   @override
-  String get settingsGroupMaintenance => 'メンテナンス';
-  @override
   String get settingsAreaGeneral => '一般';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -213,6 +211,22 @@ final class JapaneseStrings extends Strings {
   String get settingsAreaJournal => '日記とカレンダー';
   @override
   String get settingsJournalHint => 'エントリ、予定、リマインダー';
+  @override
+  String get settingsAreaIndex => 'インデックスと検索';
+  @override
+  String get settingsIndexHint => 'PDF と本、インデックスの修復';
+  @override
+  String get settingsSectionSearchMisses => '検索でノートが見つからないとき';
+  @override
+  String get reindexSubtitle => 'ディスクからノートを読み直します。まずこちらを試してください。';
+  @override
+  String get rebuildIndexSubtitle => '最初から作り直します。ノートには手を加えません。';
+  @override
+  String get settingsAreaTransfer => '読み込み、変換、エクスポート';
+  @override
+  String get settingsSectionImport => '読み込み';
+  @override
+  String get settingsSectionConvert => '変換';
   @override
   String get settingsScopeDevice => 'このデバイスのみ';
   @override
@@ -2832,7 +2846,7 @@ final class JapaneseStrings extends Strings {
   @override
   String get pdfPaperTitle => 'PDF の用紙';
   @override
-  String get pdfPaperSubtitle => 'エクスポートした PDF を印刷する用紙';
+  String get pdfPaperSubtitle => 'エクスポートした PDF を印刷する用紙（すべてのライブラリに共通）';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

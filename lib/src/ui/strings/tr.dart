@@ -218,8 +218,6 @@ final class TurkishStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'yalnızca bu kütüphaneye uygulanır';
   @override
-  String get settingsGroupMaintenance => 'Bakım';
-  @override
   String get settingsAreaGeneral => 'Genel';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -236,6 +234,23 @@ final class TurkishStrings extends Strings {
   String get settingsAreaJournal => 'Günlük ve takvim';
   @override
   String get settingsJournalHint => 'Girdiler, etkinlikler, hatırlatıcılar';
+  @override
+  String get settingsAreaIndex => 'Dizin ve arama';
+  @override
+  String get settingsIndexHint => 'PDF’ler ve kitaplar, dizin onarımı';
+  @override
+  String get settingsSectionSearchMisses => 'Arama bir notu bulamazsa';
+  @override
+  String get reindexSubtitle =>
+      'Notları diskten yeniden okur. Önce bunu deneyin.';
+  @override
+  String get rebuildIndexSubtitle => 'Sıfırdan başlar. Notlara dokunulmaz.';
+  @override
+  String get settingsAreaTransfer => 'İçe aktar, dönüştür, dışa aktar';
+  @override
+  String get settingsSectionImport => 'İçe aktarma';
+  @override
+  String get settingsSectionConvert => 'Dönüştürme';
   @override
   String get settingsScopeDevice => 'yalnızca bu cihazda';
   @override
@@ -3038,7 +3053,8 @@ final class TurkishStrings extends Strings {
   @override
   String get pdfPaperTitle => 'PDF kâğıdı';
   @override
-  String get pdfPaperSubtitle => 'Dışa aktarılan bir PDF’nin basıldığı sayfa';
+  String get pdfPaperSubtitle =>
+      'Dışa aktarılan bir PDF’nin basıldığı sayfa, tüm kütüphaneler için';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

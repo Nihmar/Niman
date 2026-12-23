@@ -226,8 +226,6 @@ final class PolishStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'dotyczy tylko tej biblioteki';
   @override
-  String get settingsGroupMaintenance => 'Konserwacja';
-  @override
   String get settingsAreaGeneral => 'Ogólne';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -244,6 +242,25 @@ final class PolishStrings extends Strings {
   String get settingsAreaJournal => 'Dziennik i kalendarz';
   @override
   String get settingsJournalHint => 'Wpisy, wydarzenia, przypomnienia';
+  @override
+  String get settingsAreaIndex => 'Indeks i wyszukiwanie';
+  @override
+  String get settingsIndexHint => 'Pliki PDF i książki, naprawa indeksu';
+  @override
+  String get settingsSectionSearchMisses =>
+      'Jeśli wyszukiwanie nie znajduje notatki';
+  @override
+  String get reindexSubtitle =>
+      'Ponownie odczytuje notatki z dysku. Najpierw spróbuj tego.';
+  @override
+  String get rebuildIndexSubtitle =>
+      'Zaczyna od zera. Notatki pozostają nietknięte.';
+  @override
+  String get settingsAreaTransfer => 'Import, konwersja, eksport';
+  @override
+  String get settingsSectionImport => 'Import';
+  @override
+  String get settingsSectionConvert => 'Konwersja';
   @override
   String get settingsScopeDevice => 'tylko na tym urządzeniu';
   @override
@@ -3173,7 +3190,8 @@ final class PolishStrings extends Strings {
   String get pdfPaperTitle => 'Papier PDF';
   @override
   String get pdfPaperSubtitle =>
-      'Arkusz, na którym drukowany jest eksportowany PDF';
+      'Arkusz, na którym drukowany jest eksportowany PDF, dla wszystkich '
+      'bibliotek';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

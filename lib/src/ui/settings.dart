@@ -10,7 +10,7 @@ import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_area_rows.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/settings_host.dart';
-import 'package:niman/src/ui/settings_maintenance.dart';
+import 'package:niman/src/ui/settings_library_rows.dart';
 import 'package:niman/src/ui/settings_navigation.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/settings_search.dart';
@@ -46,8 +46,8 @@ final class SettingsBody extends StatefulWidget {
   /// The session of the library whose settings this body edits.
   final LibrarySession controller;
 
-  /// The open notes, saved before the library leaves (#351): Maintenance
-  /// hands it to the switch screen. Null where none is wired.
+  /// The open notes, saved before the library leaves (#351): the
+  /// library's own rows hand it to the switch screen. Null where none is wired.
   final UnsavedTracker? unsaved;
 
   /// Called after "Close library" closes the session; the shell returns
@@ -70,7 +70,7 @@ final class SettingsBody extends StatefulWidget {
   /// the selection. Null on the phone, where each area is a screen.
   final SettingsNavigation? navigation;
 
-  /// Whether Maintenance offers Switch library and Close library. Not in
+  /// Whether the list ends with Switch library and Close library. Not in
   /// the settings window (#203): the rail's library window does both.
   final bool libraryRows;
 
@@ -105,8 +105,9 @@ final class _SettingsBodyState extends State<SettingsBody> {
   /// The ways on when a search finds nothing.
   List<SettingsSearchResult> _elsewhere = const [];
 
-  /// The home row to flash in place (a maintenance action): the one the
-  /// settings opened at, or the one the search landed on once it clears.
+  /// The home row to flash in place (switching or closing the library): the
+  /// one the settings opened at, or the one the search landed on once it
+  /// clears.
   Key? _homeHighlight;
 
   bool get _searching => _searchController.text.trim().isNotEmpty;
@@ -212,8 +213,8 @@ final class _SettingsBodyState extends State<SettingsBody> {
     }
   }
 
-  /// Clears the search and flashes the home [row] (a maintenance
-  /// action): the row remounts under the highlight scope and lights up.
+  /// Clears the search and flashes the home [row]: it remounts under the
+  /// highlight scope and lights up.
   void _flashHome(Key row) {
     _searchDebounce?.cancel();
     _searchToken++;
@@ -392,14 +393,13 @@ final class _SettingsBodyState extends State<SettingsBody> {
         ),
         for (final area in areas)
           if (area.group == SettingsGroup.library) row(area),
-        SettingsMaintenanceGroup(
-          controller: controller,
-          unsaved: widget.unsaved,
-          onClosed: widget.onClosed,
-          compact: navigation != null,
-          libraryRows: widget.libraryRows,
-          convert: widget.host.convert,
-        ),
+        if (widget.libraryRows)
+          SettingsLibraryRows(
+            controller: controller,
+            unsaved: widget.unsaved,
+            onClosed: widget.onClosed,
+            compact: navigation != null,
+          ),
       ],
     );
     return navigation == null

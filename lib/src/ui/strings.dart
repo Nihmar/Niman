@@ -200,7 +200,6 @@ final class AppStrings {
   static String settingsGroupLibrary(String name) =>
       _s.settingsGroupLibrary(name);
   static String get settingsGroupLibraryHint => _s.settingsGroupLibraryHint;
-  static String get settingsGroupMaintenance => _s.settingsGroupMaintenance;
   static String get settingsAreaGeneral => _s.settingsAreaGeneral;
   static String settingsGeneralHint({required bool tray}) =>
       _s.settingsGeneralHint(tray: tray);
@@ -209,6 +208,15 @@ final class AppStrings {
   static String get settingsSectionDiagnostics => _s.settingsSectionDiagnostics;
   static String get settingsAreaJournal => _s.settingsAreaJournal;
   static String get settingsJournalHint => _s.settingsJournalHint;
+  static String get settingsAreaIndex => _s.settingsAreaIndex;
+  static String get settingsIndexHint => _s.settingsIndexHint;
+  static String get settingsSectionSearchMisses =>
+      _s.settingsSectionSearchMisses;
+  static String get reindexSubtitle => _s.reindexSubtitle;
+  static String get rebuildIndexSubtitle => _s.rebuildIndexSubtitle;
+  static String get settingsAreaTransfer => _s.settingsAreaTransfer;
+  static String get settingsSectionImport => _s.settingsSectionImport;
+  static String get settingsSectionConvert => _s.settingsSectionConvert;
   static String get settingsScopeDevice => _s.settingsScopeDevice;
   static String get settingsScopeLibrary => _s.settingsScopeLibrary;
 

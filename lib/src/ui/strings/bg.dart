@@ -226,8 +226,6 @@ final class BulgarianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'важи само за тази библиотека';
   @override
-  String get settingsGroupMaintenance => 'Поддръжка';
-  @override
   String get settingsAreaGeneral => 'Общи';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -244,6 +242,24 @@ final class BulgarianStrings extends Strings {
   String get settingsAreaJournal => 'Дневник и календар';
   @override
   String get settingsJournalHint => 'Записи, събития, напомняния';
+  @override
+  String get settingsAreaIndex => 'Индекс и търсене';
+  @override
+  String get settingsIndexHint => 'PDF файлове и книги, поправка на индекса';
+  @override
+  String get settingsSectionSearchMisses => 'Ако търсенето не намира бележка';
+  @override
+  String get reindexSubtitle =>
+      'Прочита бележките от диска отново. Опитайте първо това.';
+  @override
+  String get rebuildIndexSubtitle =>
+      'Започва от нулата. Бележките не се променят.';
+  @override
+  String get settingsAreaTransfer => 'Импортиране, преобразуване, експортиране';
+  @override
+  String get settingsSectionImport => 'Импортиране';
+  @override
+  String get settingsSectionConvert => 'Преобразуване';
   @override
   String get settingsScopeDevice => 'само на това устройство';
   @override
@@ -3117,7 +3133,7 @@ final class BulgarianStrings extends Strings {
   String get pdfPaperTitle => 'Хартия за PDF';
   @override
   String get pdfPaperSubtitle =>
-      'Листът, на който се отпечатва експортиран PDF';
+      'Листът, на който се отпечатва експортиран PDF, за всички библиотеки';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

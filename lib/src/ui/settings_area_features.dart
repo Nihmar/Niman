@@ -13,7 +13,6 @@ import 'package:niman/src/ui/settings_keys.dart';
 /// The feature [area] belongs to, or null for one that is core — or, for
 /// Journal and calendar, for one that waits on three: see [areaShown].
 LibraryFeature? featureOfArea(SettingsAreaId area) => switch (area) {
-  SettingsAreaId.search => LibraryFeature.search,
   SettingsAreaId.study => LibraryFeature.kindFlashcards,
   SettingsAreaId.catalogs => LibraryFeature.catalogs,
   SettingsAreaId.transcription => LibraryFeature.transcription,
@@ -23,7 +22,6 @@ LibraryFeature? featureOfArea(SettingsAreaId area) => switch (area) {
   SettingsAreaId.themes ||
   SettingsAreaId.editor ||
   SettingsAreaId.shortcuts ||
-  SettingsAreaId.export ||
   SettingsAreaId.help ||
   // Core: a look-up is offered wherever there is text to select.
   SettingsAreaId.dictionaries ||
@@ -33,6 +31,10 @@ LibraryFeature? featureOfArea(SettingsAreaId area) => switch (area) {
   SettingsAreaId.navigation ||
   SettingsAreaId.trashHistory ||
   SettingsAreaId.sync ||
+  SettingsAreaId.transfer ||
+  // The index is what the lists and the links read too: only the PDFs and the
+  // books are the search's.
+  SettingsAreaId.index ||
   // The journal's, the calendar's and the tasks' reminders: see [areaShown].
   SettingsAreaId.journal => null,
 };
@@ -64,6 +66,8 @@ final Map<Key, Set<LibraryFeature>> _featuresOfRow = {
   SettingsKeys.comicLook: {LibraryFeature.readers},
   // Editor. The paste is web capture's: with it off nothing converts.
   SettingsKeys.convertHtmlOnPaste: {LibraryFeature.capture},
+  // Index and search.
+  SettingsKeys.searchBooks: {LibraryFeature.search},
   // Dictionaries.
   SettingsKeys.dictionaryPdfLanguage: {LibraryFeature.readers},
   // Folders and paths.

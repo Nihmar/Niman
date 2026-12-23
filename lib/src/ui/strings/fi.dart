@@ -219,8 +219,6 @@ final class FinnishStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'pätee vain tähän kirjastoon';
   @override
-  String get settingsGroupMaintenance => 'Ylläpito';
-  @override
   String get settingsAreaGeneral => 'Yleiset';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -237,6 +235,24 @@ final class FinnishStrings extends Strings {
   String get settingsAreaJournal => 'Päiväkirja ja kalenteri';
   @override
   String get settingsJournalHint => 'Merkinnät, tapahtumat, muistutukset';
+  @override
+  String get settingsAreaIndex => 'Hakemisto ja haku';
+  @override
+  String get settingsIndexHint => 'PDF-tiedostot ja kirjat, hakemiston korjaus';
+  @override
+  String get settingsSectionSearchMisses => 'Jos haku ei löydä muistiinpanoa';
+  @override
+  String get reindexSubtitle =>
+      'Lukee muistiinpanot levyltä uudelleen. Kokeile ensin tätä.';
+  @override
+  String get rebuildIndexSubtitle =>
+      'Aloittaa tyhjästä. Muistiinpanoihin ei kosketa.';
+  @override
+  String get settingsAreaTransfer => 'Tuonti, muunto, vienti';
+  @override
+  String get settingsSectionImport => 'Tuonti';
+  @override
+  String get settingsSectionConvert => 'Muunto';
   @override
   String get settingsScopeDevice => 'vain tällä laitteella';
   @override
@@ -3110,7 +3126,8 @@ final class FinnishStrings extends Strings {
   @override
   String get pdfPaperTitle => 'PDF:n paperi';
   @override
-  String get pdfPaperSubtitle => 'Arkki, jolle viety PDF tulostetaan';
+  String get pdfPaperSubtitle =>
+      'Arkki, jolle viety PDF tulostetaan, kaikille kirjastoille';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

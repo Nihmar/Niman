@@ -223,8 +223,6 @@ final class CzechStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'platí jen pro tuto knihovnu';
   @override
-  String get settingsGroupMaintenance => 'Údržba';
-  @override
   String get settingsAreaGeneral => 'Obecné';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -241,6 +239,23 @@ final class CzechStrings extends Strings {
   String get settingsAreaJournal => 'Deník a kalendář';
   @override
   String get settingsJournalHint => 'Záznamy, události, připomínky';
+  @override
+  String get settingsAreaIndex => 'Index a hledání';
+  @override
+  String get settingsIndexHint => 'PDF a knihy, oprava indexu';
+  @override
+  String get settingsSectionSearchMisses => 'Když hledání nenajde poznámku';
+  @override
+  String get reindexSubtitle =>
+      'Znovu načte poznámky z disku. Zkuste nejdřív tohle.';
+  @override
+  String get rebuildIndexSubtitle => 'Začne od nuly. Poznámek se to nedotkne.';
+  @override
+  String get settingsAreaTransfer => 'Import, převod, export';
+  @override
+  String get settingsSectionImport => 'Import';
+  @override
+  String get settingsSectionConvert => 'Převod';
   @override
   String get settingsScopeDevice => 'jen na tomto zařízení';
   @override
@@ -3095,7 +3110,8 @@ final class CzechStrings extends Strings {
   @override
   String get pdfPaperTitle => 'Papír PDF';
   @override
-  String get pdfPaperSubtitle => 'List, na který se tiskne exportované PDF';
+  String get pdfPaperSubtitle =>
+      'List, na který se tiskne exportované PDF, pro všechny knihovny';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

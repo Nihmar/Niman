@@ -224,8 +224,6 @@ final class MacedonianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'важи само за оваа библиотека';
   @override
-  String get settingsGroupMaintenance => 'Одржување';
-  @override
   String get settingsAreaGeneral => 'Општо';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -242,6 +240,25 @@ final class MacedonianStrings extends Strings {
   String get settingsAreaJournal => 'Дневник и календар';
   @override
   String get settingsJournalHint => 'Записи, настани, потсетници';
+  @override
+  String get settingsAreaIndex => 'Индекс и пребарување';
+  @override
+  String get settingsIndexHint => 'PDF и книги, поправка на индексот';
+  @override
+  String get settingsSectionSearchMisses =>
+      'Ако пребарувањето не најде белешка';
+  @override
+  String get reindexSubtitle =>
+      'Повторно ги чита белешките од дискот. Прво пробајте го ова.';
+  @override
+  String get rebuildIndexSubtitle =>
+      'Почнува од нула. Белешките не се допираат.';
+  @override
+  String get settingsAreaTransfer => 'Увоз, претворање, извоз';
+  @override
+  String get settingsSectionImport => 'Увоз';
+  @override
+  String get settingsSectionConvert => 'Претворање';
   @override
   String get settingsScopeDevice => 'само на овој уред';
   @override
@@ -3119,7 +3136,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get pdfPaperTitle => 'Хартија за PDF';
   @override
-  String get pdfPaperSubtitle => 'Листот на кој се печати извезен PDF';
+  String get pdfPaperSubtitle =>
+      'Листот на кој се печати извезен PDF, за сите библиотеки';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

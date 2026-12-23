@@ -195,8 +195,6 @@ final class ChineseStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => '仅适用于此文库';
   @override
-  String get settingsGroupMaintenance => '维护';
-  @override
   String get settingsAreaGeneral => '通用';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -212,6 +210,22 @@ final class ChineseStrings extends Strings {
   String get settingsAreaJournal => '日记和日历';
   @override
   String get settingsJournalHint => '条目、日程、提醒';
+  @override
+  String get settingsAreaIndex => '索引和搜索';
+  @override
+  String get settingsIndexHint => 'PDF 和书籍、修复索引';
+  @override
+  String get settingsSectionSearchMisses => '如果搜索找不到某篇笔记';
+  @override
+  String get reindexSubtitle => '重新从磁盘读取笔记。请先试试这个。';
+  @override
+  String get rebuildIndexSubtitle => '从零开始。不会改动笔记。';
+  @override
+  String get settingsAreaTransfer => '导入、转换、导出';
+  @override
+  String get settingsSectionImport => '导入';
+  @override
+  String get settingsSectionConvert => '转换';
   @override
   String get settingsScopeDevice => '仅在此设备上';
   @override
@@ -2772,7 +2786,7 @@ final class ChineseStrings extends Strings {
   @override
   String get pdfPaperTitle => 'PDF 纸张';
   @override
-  String get pdfPaperSubtitle => '导出的 PDF 所用的纸张';
+  String get pdfPaperSubtitle => '导出的 PDF 所用的纸张，对所有文库生效';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

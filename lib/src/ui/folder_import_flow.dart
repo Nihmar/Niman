@@ -1,5 +1,5 @@
 /// Importing a folder from outside the library (#75, #1295), from wherever
-/// it is asked: a folder dropped on the window and Settings → Maintenance.
+/// it is asked: a folder dropped on the window, or picked from the settings.
 /// One flow for both: the walk that counts what the folder holds, the offer
 /// that says what will be made, the import on its isolate with its progress
 /// and a cancel, and afterwards the tree showing the new folder.

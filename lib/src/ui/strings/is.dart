@@ -222,8 +222,6 @@ final class IcelandicStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'gildir eingöngu fyrir þetta bókasafn';
   @override
-  String get settingsGroupMaintenance => 'Úthald';
-  @override
   String get settingsAreaGeneral => 'Almennt';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -240,6 +238,24 @@ final class IcelandicStrings extends Strings {
   String get settingsAreaJournal => 'Dagbók og dagatal';
   @override
   String get settingsJournalHint => 'Færslur, viðburðir, áminningar';
+  @override
+  String get settingsAreaIndex => 'Vísir og leit';
+  @override
+  String get settingsIndexHint => 'PDF-skjöl og bækur, viðgerð á vísinum';
+  @override
+  String get settingsSectionSearchMisses => 'Ef leitin finnur ekki minnismiða';
+  @override
+  String get reindexSubtitle =>
+      'Les minnismiðana aftur af diski. Prófaðu þetta fyrst.';
+  @override
+  String get rebuildIndexSubtitle =>
+      'Byrjar frá grunni. Ekki er hreyft við minnismiðunum.';
+  @override
+  String get settingsAreaTransfer => 'Innflutningur, umbreyting, útflutningur';
+  @override
+  String get settingsSectionImport => 'Innflutningur';
+  @override
+  String get settingsSectionConvert => 'Umbreyting';
   @override
   String get settingsScopeDevice => 'aðeins á þessu tæki';
   @override
@@ -3104,7 +3120,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get pdfPaperTitle => 'Pappír PDF-skjala';
   @override
-  String get pdfPaperSubtitle => 'Örkin sem útflutt PDF er prentuð á';
+  String get pdfPaperSubtitle =>
+      'Örkin sem útflutt PDF er prentuð á, fyrir öll bókasöfn';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

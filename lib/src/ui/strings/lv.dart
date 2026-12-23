@@ -221,8 +221,6 @@ final class LatvianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'piemērojams tikai šai bibliotēkai';
   @override
-  String get settingsGroupMaintenance => 'Apkope';
-  @override
   String get settingsAreaGeneral => 'Vispārīgi';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -239,6 +237,24 @@ final class LatvianStrings extends Strings {
   String get settingsAreaJournal => 'Dienasgrāmata un kalendārs';
   @override
   String get settingsJournalHint => 'Ieraksti, notikumi, atgādinājumi';
+  @override
+  String get settingsAreaIndex => 'Indekss un meklēšana';
+  @override
+  String get settingsIndexHint => 'PDF faili un grāmatas, indeksa labošana';
+  @override
+  String get settingsSectionSearchMisses => 'Ja meklēšana neatrod piezīmi';
+  @override
+  String get reindexSubtitle =>
+      'Vēlreiz nolasa piezīmes no diska. Vispirms izmēģiniet šo.';
+  @override
+  String get rebuildIndexSubtitle =>
+      'Sāk no nulles. Piezīmes netiek aiztiktas.';
+  @override
+  String get settingsAreaTransfer => 'Importēšana, pārvēršana, eksportēšana';
+  @override
+  String get settingsSectionImport => 'Importēšana';
+  @override
+  String get settingsSectionConvert => 'Pārvēršana';
   @override
   String get settingsScopeDevice => 'tikai šajā ierīcē';
   @override
@@ -3064,7 +3080,8 @@ final class LatvianStrings extends Strings {
   @override
   String get pdfPaperTitle => 'PDF papīrs';
   @override
-  String get pdfPaperSubtitle => 'Lapa, uz kuras drukā eksportētu PDF';
+  String get pdfPaperSubtitle =>
+      'Lapa, uz kuras drukā eksportētu PDF, visām bibliotēkām';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

@@ -121,9 +121,7 @@ void main() {
     expect(find.byKey(const Key('settings-search-field')), findsOne);
   });
 
-  // The maintenance actions are rows of the settings home, not of an area:
-  // the palette opens the settings there.
-  testWidgets('a row of the settings home opens the settings at it', (
+  testWidgets('a row of the settings opens them at it', (
     tester,
   ) async {
     await pumpAt(tester, const Size(1400, 900));
@@ -146,7 +144,7 @@ void main() {
     );
   });
 
-  testWidgets('a maintenance action that is a command is listed once', (
+  testWidgets('a settings action that is a command is listed once', (
     tester,
   ) async {
     await pumpAt(tester, const Size(1400, 900));

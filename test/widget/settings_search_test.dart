@@ -211,10 +211,6 @@ void main() {
 
   test('a row says which area it is in, or that it is on the home', () {
     final home = {
-      SettingsKeys.reindex,
-      SettingsKeys.rebuildIndex,
-      SettingsKeys.notionImport,
-      SettingsKeys.importFolder,
       SettingsKeys.switchLibrary,
       SettingsKeys.closeLibrary,
     };

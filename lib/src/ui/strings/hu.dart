@@ -221,8 +221,6 @@ final class HungarianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'csak ehhez a könyvtárhoz van';
   @override
-  String get settingsGroupMaintenance => 'Karbantartás';
-  @override
   String get settingsAreaGeneral => 'Általános';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -239,6 +237,24 @@ final class HungarianStrings extends Strings {
   String get settingsAreaJournal => 'Napló és naptár';
   @override
   String get settingsJournalHint => 'Bejegyzések, események, emlékeztetők';
+  @override
+  String get settingsAreaIndex => 'Index és keresés';
+  @override
+  String get settingsIndexHint => 'PDF-ek és könyvek, az index javítása';
+  @override
+  String get settingsSectionSearchMisses =>
+      'Ha a keresés nem talál egy jegyzetet';
+  @override
+  String get reindexSubtitle =>
+      'Újra beolvassa a jegyzeteket a lemezről. Először ezt próbáld.';
+  @override
+  String get rebuildIndexSubtitle => 'Nulláról kezdi. A jegyzetekhez nem nyúl.';
+  @override
+  String get settingsAreaTransfer => 'Importálás, átalakítás, exportálás';
+  @override
+  String get settingsSectionImport => 'Importálás';
+  @override
+  String get settingsSectionConvert => 'Átalakítás';
   @override
   String get settingsScopeDevice => 'csak ezen az eszközön';
   @override
@@ -3086,7 +3102,8 @@ final class HungarianStrings extends Strings {
   @override
   String get pdfPaperTitle => 'PDF-papír';
   @override
-  String get pdfPaperSubtitle => 'A lap, amelyre az exportált PDF készül';
+  String get pdfPaperSubtitle =>
+      'A lap, amelyre az exportált PDF készül, minden könyvtárban';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

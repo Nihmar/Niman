@@ -226,8 +226,6 @@ final class BosnianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'važi samo za ovu biblioteku';
   @override
-  String get settingsGroupMaintenance => 'Održavanje';
-  @override
   String get settingsAreaGeneral => 'Općenito';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -244,6 +242,23 @@ final class BosnianStrings extends Strings {
   String get settingsAreaJournal => 'Dnevnik i kalendar';
   @override
   String get settingsJournalHint => 'Unosi, događaji, podsjetnici';
+  @override
+  String get settingsAreaIndex => 'Indeks i pretraga';
+  @override
+  String get settingsIndexHint => 'PDF-ovi i knjige, popravka indeksa';
+  @override
+  String get settingsSectionSearchMisses => 'Ako pretraga ne nađe bilješku';
+  @override
+  String get reindexSubtitle =>
+      'Ponovo čita bilješke s diska. Prvo probajte ovo.';
+  @override
+  String get rebuildIndexSubtitle => 'Počinje od nule. Bilješke se ne diraju.';
+  @override
+  String get settingsAreaTransfer => 'Uvoz, pretvaranje, izvoz';
+  @override
+  String get settingsSectionImport => 'Uvoz';
+  @override
+  String get settingsSectionConvert => 'Pretvaranje';
   @override
   String get settingsScopeDevice => 'samo na ovom uređaju';
   @override
@@ -3136,7 +3151,8 @@ final class BosnianStrings extends Strings {
   @override
   String get pdfPaperTitle => 'Papir za PDF';
   @override
-  String get pdfPaperSubtitle => 'List na koji se štampa izvezeni PDF';
+  String get pdfPaperSubtitle =>
+      'List na koji se štampa izvezeni PDF, za sve biblioteke';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

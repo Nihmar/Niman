@@ -155,7 +155,8 @@ abstract final class SettingsKeys {
   static const dictionaryDownload = Key('dictionary-download-setting');
   static const dictionaryPdfLanguage = Key('dictionary-pdf-language-setting');
 
-  // Maintenance: actions rather than settings, searchable all the same.
+  // Index and search, Import, convert, export, and the library's own two
+  // rows: actions rather than settings, searchable all the same.
   static const reindex = Key('reindex-setting');
   static const rebuildIndex = Key('rebuild-index-setting');
   static const notionImport = Key('notion-import-setting');

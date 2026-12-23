@@ -218,8 +218,6 @@ final class EnglishStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'applies only to this library';
   @override
-  String get settingsGroupMaintenance => 'Maintenance';
-  @override
   String get settingsAreaGeneral => 'General';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -236,6 +234,24 @@ final class EnglishStrings extends Strings {
   String get settingsAreaJournal => 'Journal and calendar';
   @override
   String get settingsJournalHint => 'Entries, events, reminders';
+  @override
+  String get settingsAreaIndex => 'Index and search';
+  @override
+  String get settingsIndexHint => 'PDFs and books, repairing the index';
+  @override
+  String get settingsSectionSearchMisses => 'If the search misses a note';
+  @override
+  String get reindexSubtitle =>
+      'Reads the notes from disk again. Try this first.';
+  @override
+  String get rebuildIndexSubtitle =>
+      'Starts from nothing. The notes are not touched.';
+  @override
+  String get settingsAreaTransfer => 'Import, convert, export';
+  @override
+  String get settingsSectionImport => 'Import';
+  @override
+  String get settingsSectionConvert => 'Convert';
   @override
   String get settingsScopeDevice => 'only on this device';
   @override
@@ -3058,7 +3074,8 @@ final class EnglishStrings extends Strings {
   @override
   String get pdfPaperTitle => 'PDF paper';
   @override
-  String get pdfPaperSubtitle => 'The sheet a PDF export is printed on';
+  String get pdfPaperSubtitle =>
+      'The sheet a PDF export is printed on, for every library';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

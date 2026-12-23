@@ -226,8 +226,6 @@ final class FrenchStrings extends Strings {
   String get settingsGroupLibraryHint =>
       "s'applique uniquement à cette bibliothèque";
   @override
-  String get settingsGroupMaintenance => 'Maintenance';
-  @override
   String get settingsAreaGeneral => 'Général';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -244,6 +242,25 @@ final class FrenchStrings extends Strings {
   String get settingsAreaJournal => 'Journal et calendrier';
   @override
   String get settingsJournalHint => 'Entrées, événements, rappels';
+  @override
+  String get settingsAreaIndex => 'Index et recherche';
+  @override
+  String get settingsIndexHint => 'PDF et livres, réparation de l’index';
+  @override
+  String get settingsSectionSearchMisses =>
+      'Si la recherche ne trouve pas une note';
+  @override
+  String get reindexSubtitle =>
+      'Relit les notes sur le disque. Essayez d’abord ceci.';
+  @override
+  String get rebuildIndexSubtitle =>
+      'Repart de zéro. Les notes ne sont pas touchées.';
+  @override
+  String get settingsAreaTransfer => 'Importer, convertir, exporter';
+  @override
+  String get settingsSectionImport => 'Importer';
+  @override
+  String get settingsSectionConvert => 'Convertir';
   @override
   String get settingsScopeDevice => 'uniquement sur cet appareil';
   @override
@@ -3189,7 +3206,8 @@ final class FrenchStrings extends Strings {
   String get pdfPaperTitle => 'Papier du PDF';
   @override
   String get pdfPaperSubtitle =>
-      'La feuille sur laquelle un export PDF est imprimé';
+      'La feuille sur laquelle un export PDF est imprimé, pour toutes les '
+      'bibliothèques';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

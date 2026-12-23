@@ -226,8 +226,6 @@ final class UkrainianStrings extends Strings {
   String get settingsGroupLibraryHint =>
       'застосовується лише до цієї бібліотеки';
   @override
-  String get settingsGroupMaintenance => 'Обслуговування';
-  @override
   String get settingsAreaGeneral => 'Загальні';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -244,6 +242,23 @@ final class UkrainianStrings extends Strings {
   String get settingsAreaJournal => 'Щоденник і календар';
   @override
   String get settingsJournalHint => 'Записи, події, нагадування';
+  @override
+  String get settingsAreaIndex => 'Індекс і пошук';
+  @override
+  String get settingsIndexHint => 'PDF і книги, відновлення індексу';
+  @override
+  String get settingsSectionSearchMisses => 'Якщо пошук не знаходить нотатку';
+  @override
+  String get reindexSubtitle =>
+      'Знову читає нотатки з диска. Спершу спробуйте це.';
+  @override
+  String get rebuildIndexSubtitle => 'Починає з нуля. Нотатки не змінюються.';
+  @override
+  String get settingsAreaTransfer => 'Імпорт, перетворення, експорт';
+  @override
+  String get settingsSectionImport => 'Імпорт';
+  @override
+  String get settingsSectionConvert => 'Перетворення';
   @override
   String get settingsScopeDevice => 'лише на цьому пристрої';
   @override
@@ -3140,7 +3155,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get pdfPaperTitle => 'Папір PDF';
   @override
-  String get pdfPaperSubtitle => 'Аркуш, на якому друкується експортований PDF';
+  String get pdfPaperSubtitle =>
+      'Аркуш, на якому друкується експортований PDF, для всіх бібліотек';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

@@ -225,8 +225,6 @@ final class SlovakStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'platí len pre túto knižnicu';
   @override
-  String get settingsGroupMaintenance => 'Údržba';
-  @override
   String get settingsAreaGeneral => 'Všeobecné';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -243,6 +241,23 @@ final class SlovakStrings extends Strings {
   String get settingsAreaJournal => 'Denník a kalendár';
   @override
   String get settingsJournalHint => 'Záznamy, udalosti, pripomienky';
+  @override
+  String get settingsAreaIndex => 'Index a hľadanie';
+  @override
+  String get settingsIndexHint => 'PDF a knihy, oprava indexu';
+  @override
+  String get settingsSectionSearchMisses => 'Keď hľadanie nenájde poznámku';
+  @override
+  String get reindexSubtitle =>
+      'Znovu načíta poznámky z disku. Skúste najprv toto.';
+  @override
+  String get rebuildIndexSubtitle => 'Začne od nuly. Poznámok sa to nedotkne.';
+  @override
+  String get settingsAreaTransfer => 'Import, prevod, export';
+  @override
+  String get settingsSectionImport => 'Import';
+  @override
+  String get settingsSectionConvert => 'Prevod';
   @override
   String get settingsScopeDevice => 'len v tomto zariadení';
   @override
@@ -3112,7 +3127,8 @@ final class SlovakStrings extends Strings {
   @override
   String get pdfPaperTitle => 'Papier PDF';
   @override
-  String get pdfPaperSubtitle => 'Hárok, na ktorý sa tlačí exportované PDF';
+  String get pdfPaperSubtitle =>
+      'Hárok, na ktorý sa tlačí exportované PDF, pre všetky knižnice';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

@@ -22,17 +22,17 @@ import 'package:niman/src/ui/ocr/settings_text_recognition.dart';
 import 'package:niman/src/ui/settings_appearance.dart';
 import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_area_features.dart';
-import 'package:niman/src/ui/settings_book_search.dart';
 import 'package:niman/src/ui/settings_dictionaries.dart';
 import 'package:niman/src/ui/settings_editor.dart';
-import 'package:niman/src/ui/settings_export.dart';
 import 'package:niman/src/ui/settings_folders_paths.dart';
 import 'package:niman/src/ui/settings_general.dart';
 import 'package:niman/src/ui/settings_help.dart';
 import 'package:niman/src/ui/settings_host.dart';
+import 'package:niman/src/ui/settings_index.dart';
 import 'package:niman/src/ui/settings_navigation_layout.dart';
 import 'package:niman/src/ui/settings_themes.dart';
 import 'package:niman/src/ui/settings_transcription.dart';
+import 'package:niman/src/ui/settings_transfer.dart';
 import 'package:niman/src/ui/settings_trash_history.dart';
 import 'package:niman/src/ui/shelf/settings_catalogs.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -58,9 +58,6 @@ enum SettingsAreaId {
   /// The keyboard shortcuts.
   shortcuts,
 
-  /// What an export is made on: the PDF's paper (#1285).
-  export,
-
   /// What explains Niman, the commands (#207) among it, its version and its
   /// logs.
   help,
@@ -83,8 +80,12 @@ enum SettingsAreaId {
   /// The bar's and the rail's order and destinations (#536).
   navigation,
 
-  /// What the library's search reads: its PDFs and books (#1510).
-  search,
+  /// What the library's search reads, its PDFs and books among it (#1510),
+  /// and the repair of its index.
+  index,
+
+  /// Imports, conversions, and what an export is made on (#1285).
+  transfer,
 
   /// Trash and note history.
   trashHistory,
@@ -107,7 +108,7 @@ enum SettingsAreaId {
 /// The command palette answers with settings rows as well as commands
 /// and notes, and a pick has to open the settings *there* — the area and
 /// the row — rather than on the home with a search to redo. A null area is
-/// the settings home, whose own rows are the maintenance actions.
+/// the settings home, whose own rows switch and close the library.
 typedef SettingsTarget = ({SettingsAreaId? area, Key? row});
 
 /// What an area edits: the app, or the open library.
@@ -276,19 +277,6 @@ List<SettingsArea> settingsAreas({
         highlight: highlight,
       ),
     ),
-    // What an export is made on (#1285), the same for every library.
-    SettingsArea(
-      id: SettingsAreaId.export,
-      group: SettingsGroup.app,
-      rowKey: const Key('settings-area-export'),
-      icon: () => Icons.ios_share,
-      title: AppStrings.settingsSectionExport,
-      build: (highlight) => SettingsExportScreen(
-        controller: controller,
-        convert: host.convert,
-        highlight: highlight,
-      ),
-    ),
     SettingsArea(
       id: SettingsAreaId.help,
       group: SettingsGroup.app,
@@ -378,17 +366,6 @@ List<SettingsArea> settingsAreas({
           SettingsCatalogsScreen(controller: controller, highlight: highlight),
     ),
     SettingsArea(
-      id: SettingsAreaId.search,
-      group: SettingsGroup.library,
-      rowKey: const Key('settings-area-search'),
-      icon: () => Icons.search,
-      title: AppStrings.tabSearch,
-      build: (highlight) => SettingsBookSearchScreen(
-        controller: controller,
-        highlight: highlight,
-      ),
-    ),
-    SettingsArea(
       id: SettingsAreaId.trashHistory,
       group: SettingsGroup.library,
       rowKey: const Key('settings-area-trash-history'),
@@ -442,6 +419,30 @@ List<SettingsArea> settingsAreas({
           highlight: highlight,
         ),
       ),
+    SettingsArea(
+      id: SettingsAreaId.index,
+      group: SettingsGroup.library,
+      rowKey: const Key('settings-area-index'),
+      icon: () => Icons.manage_search,
+      title: AppStrings.settingsAreaIndex,
+      subtitle: () => features.isOn(LibraryFeature.search)
+          ? AppStrings.settingsIndexHint
+          : null,
+      build: (highlight) =>
+          SettingsIndexScreen(controller: controller, highlight: highlight),
+    ),
+    SettingsArea(
+      id: SettingsAreaId.transfer,
+      group: SettingsGroup.library,
+      rowKey: const Key('settings-area-transfer'),
+      icon: () => Icons.swap_vert,
+      title: AppStrings.settingsAreaTransfer,
+      build: (highlight) => SettingsTransferScreen(
+        controller: controller,
+        convert: host.convert,
+        highlight: highlight,
+      ),
+    ),
   ];
   // The area of a feature that is off is not listed (#1109): the list and
   // the search read this one answer.

@@ -688,9 +688,8 @@ void main() {
       pickAndConvert: (_, {required page}) async {},
     );
 
-    /// Every row that is a feature's own within an area it is not the whole
-    /// of; a null area is the settings home (Maintenance).
-    final rows = <(SettingsAreaId?, Key, String, LibraryFeature)>[
+    /// Every row that is a feature's own within an area it is not the whole of.
+    final rows = <(SettingsAreaId, Key, String, LibraryFeature)>[
       (
         SettingsAreaId.appearance,
         SettingsKeys.epubLook,
@@ -811,10 +810,16 @@ void main() {
         AppStrings.icsExportTitle,
         LibraryFeature.calendar,
       ),
+      (
+        SettingsAreaId.index,
+        SettingsKeys.searchBooks,
+        AppStrings.searchBooksTitle,
+        LibraryFeature.search,
+      ),
     ];
 
-    /// Pumps [area]'s page, or the settings home.
-    Future<void> pumpPage(WidgetTester tester, SettingsAreaId? area) async {
+    /// Pumps [area]'s page.
+    Future<void> pumpPage(WidgetTester tester, SettingsAreaId area) async {
       tester.view.physicalSize = const Size(900, 4000);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -827,17 +832,13 @@ void main() {
             dictionaryInstallationProvider.overrideWithValue(dictionaries),
           ],
           child: MaterialApp(
-            home: area == null
-                ? Scaffold(
-                    body: SettingsBody(controller: controller, host: host),
-                  )
-                : settingsAreas(
-                    controller: controller,
-                    spellCheck: null,
-                    transcription: null,
-                    keyboardAttached: true,
-                    host: host,
-                  ).firstWhere((a) => a.id == area).build(null),
+            home: settingsAreas(
+              controller: controller,
+              spellCheck: null,
+              transcription: null,
+              keyboardAttached: true,
+              host: host,
+            ).firstWhere((a) => a.id == area).build(null),
           ),
         ),
       );
@@ -845,7 +846,7 @@ void main() {
     }
 
     for (final area in {for (final (area, _, _, _) in rows) area}) {
-      testWidgets('leave ${area?.name ?? 'the home'} as the switch is '
+      testWidgets('leave ${area.name} as the switch is '
           'flipped, and come back', (tester) async {
         await pumpPage(tester, area);
         for (final (_, _, title, feature) in rows.where((r) => r.$1 == area)) {
@@ -860,8 +861,7 @@ void main() {
       });
     }
 
-    testWidgets('are not found by the search', (tester) async {
-      await pumpPage(tester, null);
+    test('are not found by the search', () {
       Set<Key> found() => {
         for (final entry in settingsSearchEntries(
           controller: controller,
@@ -895,7 +895,10 @@ void main() {
       await pumpPage(tester, SettingsAreaId.appearance);
       expect(find.text(AppStrings.weekStartTitle), findsOne);
 
-      await pumpPage(tester, null);
+      await pumpPage(tester, SettingsAreaId.index);
+      expect(find.text(AppStrings.rebuildIndexTitle), findsOne);
+
+      await pumpPage(tester, SettingsAreaId.transfer);
       expect(find.text(AppStrings.importFolderSettingsTitle), findsOne);
       // Its command is core too: a conversion asks nothing of the readers.
       expect(find.text(AppStrings.convertBookCommand), findsOne);

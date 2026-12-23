@@ -227,8 +227,6 @@ final class RomanianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'se aplică numai acestei biblioteci';
   @override
-  String get settingsGroupMaintenance => 'Mentenanță';
-  @override
   String get settingsAreaGeneral => 'General';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -245,6 +243,24 @@ final class RomanianStrings extends Strings {
   String get settingsAreaJournal => 'Jurnal și calendar';
   @override
   String get settingsJournalHint => 'Intrări, evenimente, mementouri';
+  @override
+  String get settingsAreaIndex => 'Index și căutare';
+  @override
+  String get settingsIndexHint => 'PDF-uri și cărți, repararea indexului';
+  @override
+  String get settingsSectionSearchMisses => 'Dacă căutarea nu găsește o notiță';
+  @override
+  String get reindexSubtitle =>
+      'Recitește notițele de pe disc. Încearcă întâi asta.';
+  @override
+  String get rebuildIndexSubtitle =>
+      'Pornește de la zero. Notițele nu sunt atinse.';
+  @override
+  String get settingsAreaTransfer => 'Importă, convertește, exportă';
+  @override
+  String get settingsSectionImport => 'Importare';
+  @override
+  String get settingsSectionConvert => 'Conversie';
   @override
   String get settingsScopeDevice => 'numai pe acest dispozitiv';
   @override
@@ -3153,7 +3169,8 @@ final class RomanianStrings extends Strings {
   @override
   String get pdfPaperTitle => 'Hârtie PDF';
   @override
-  String get pdfPaperSubtitle => 'Coala pe care se tipărește un PDF exportat';
+  String get pdfPaperSubtitle =>
+      'Coala pe care se tipărește un PDF exportat, pentru toate bibliotecile';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

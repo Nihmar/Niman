@@ -197,7 +197,8 @@ void main() {
       await dismiss(tester);
     }, variant: _linux);
 
-    testWidgets('Settings → Export converts the note on screen', (
+    testWidgets('Settings → Import, convert, export converts the note on '
+        'screen', (
       tester,
     ) async {
       await openShell(tester, _desktop);
@@ -205,7 +206,7 @@ void main() {
       await settle(tester);
       await tester.tap(key('rail-settings'));
       await settle(tester);
-      final area = key('settings-area-export');
+      final area = key('settings-area-transfer');
       await tester.ensureVisible(area);
       await tester.tap(area);
       await settle(tester);

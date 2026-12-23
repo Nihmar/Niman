@@ -223,8 +223,6 @@ final class BelarusianStrings extends Strings {
   String get settingsGroupLibraryHint =>
       'дзейнічае толькі для гэтай бібліятэкі';
   @override
-  String get settingsGroupMaintenance => 'Тэхнаабслугоўванне';
-  @override
   String get settingsAreaGeneral => 'Агульныя';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -241,6 +239,23 @@ final class BelarusianStrings extends Strings {
   String get settingsAreaJournal => 'Дзённік і каляндар';
   @override
   String get settingsJournalHint => 'Запісы, падзеі, напаміны';
+  @override
+  String get settingsAreaIndex => 'Індэкс і пошук';
+  @override
+  String get settingsIndexHint => 'PDF і кнігі, выпраўленне індэкса';
+  @override
+  String get settingsSectionSearchMisses => 'Калі пошук не знаходзіць нататку';
+  @override
+  String get reindexSubtitle =>
+      'Зноў чытае нататкі з дыска. Паспрабуйце спачатку гэта.';
+  @override
+  String get rebuildIndexSubtitle => 'Пачынае з нуля. Нататкі не змяняюцца.';
+  @override
+  String get settingsAreaTransfer => 'Імпарт, пераўтварэнне, экспарт';
+  @override
+  String get settingsSectionImport => 'Імпарт';
+  @override
+  String get settingsSectionConvert => 'Пераўтварэнне';
   @override
   String get settingsScopeDevice => 'толькі на гэтай прыладзе';
   @override
@@ -3135,7 +3150,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get pdfPaperTitle => 'Папера PDF';
   @override
-  String get pdfPaperSubtitle => 'Аркуш, на якім друкуецца экспартаваны PDF';
+  String get pdfPaperSubtitle =>
+      'Аркуш, на якім друкуецца экспартаваны PDF, для ўсіх бібліятэк';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

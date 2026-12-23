@@ -220,8 +220,6 @@ final class CatalanStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => "només s'aplica a aquesta biblioteca";
   @override
-  String get settingsGroupMaintenance => 'Manteniment';
-  @override
   String get settingsAreaGeneral => 'General';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -238,6 +236,23 @@ final class CatalanStrings extends Strings {
   String get settingsAreaJournal => 'Diari i calendari';
   @override
   String get settingsJournalHint => 'Entrades, esdeveniments, recordatoris';
+  @override
+  String get settingsAreaIndex => 'Índex i cerca';
+  @override
+  String get settingsIndexHint => 'PDF i llibres, reparació de l’índex';
+  @override
+  String get settingsSectionSearchMisses => 'Si la cerca no troba una nota';
+  @override
+  String get reindexSubtitle =>
+      'Torna a llegir les notes del disc. Prova primer això.';
+  @override
+  String get rebuildIndexSubtitle => 'Comença de zero. Les notes no es toquen.';
+  @override
+  String get settingsAreaTransfer => 'Importa, converteix, exporta';
+  @override
+  String get settingsSectionImport => 'Importació';
+  @override
+  String get settingsSectionConvert => 'Conversió';
   @override
   String get settingsScopeDevice => 'només en aquest dispositiu';
   @override
@@ -3141,7 +3156,8 @@ final class CatalanStrings extends Strings {
   @override
   String get pdfPaperTitle => 'Paper del PDF';
   @override
-  String get pdfPaperSubtitle => 'El full on s’imprimeix un PDF exportat';
+  String get pdfPaperSubtitle =>
+      'El full on s’imprimeix un PDF exportat, per a totes les biblioteques';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

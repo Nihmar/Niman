@@ -221,8 +221,6 @@ final class AlbanianStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'vlen vetëm për këtë bibliotekë';
   @override
-  String get settingsGroupMaintenance => 'Mirëmbajtja';
-  @override
   String get settingsAreaGeneral => 'Të përgjithshme';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -239,6 +237,23 @@ final class AlbanianStrings extends Strings {
   String get settingsAreaJournal => 'Ditari dhe kalendari';
   @override
   String get settingsJournalHint => 'Hyrjet, ngjarjet, kujtesat';
+  @override
+  String get settingsAreaIndex => 'Indeksi dhe kërkimi';
+  @override
+  String get settingsIndexHint => 'PDF dhe libra, riparimi i indeksit';
+  @override
+  String get settingsSectionSearchMisses => 'Nëse kërkimi nuk gjen një shënim';
+  @override
+  String get reindexSubtitle =>
+      'I rilexon shënimet nga disku. Provo së pari këtë.';
+  @override
+  String get rebuildIndexSubtitle => 'Nis nga zeroja. Shënimet nuk preken.';
+  @override
+  String get settingsAreaTransfer => 'Importimi, shndërrimi, eksportimi';
+  @override
+  String get settingsSectionImport => 'Importimi';
+  @override
+  String get settingsSectionConvert => 'Shndërrimi';
   @override
   String get settingsScopeDevice => 'vetëm në këtë pajisje';
   @override
@@ -3110,7 +3125,8 @@ final class AlbanianStrings extends Strings {
   String get pdfPaperTitle => 'Letra e PDF-së';
   @override
   String get pdfPaperSubtitle =>
-      'Fleta në të cilën shtypet një PDF i eksportuar';
+      'Fleta në të cilën shtypet një PDF i eksportuar, për të gjitha '
+      'bibliotekat';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

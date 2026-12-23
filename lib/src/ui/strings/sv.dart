@@ -220,8 +220,6 @@ final class SwedishStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'gäller bara för det här biblioteket';
   @override
-  String get settingsGroupMaintenance => 'Underhåll';
-  @override
   String get settingsAreaGeneral => 'Allmänt';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -239,6 +237,25 @@ final class SwedishStrings extends Strings {
   @override
   String get settingsJournalHint =>
       'Dagboksanteckningar, händelser, påminnelser';
+  @override
+  String get settingsAreaIndex => 'Index och sökning';
+  @override
+  String get settingsIndexHint => 'PDF-filer och böcker, reparation av indexet';
+  @override
+  String get settingsSectionSearchMisses =>
+      'Om sökningen inte hittar en anteckning';
+  @override
+  String get reindexSubtitle =>
+      'Läser anteckningarna från disken igen. Prova det här först.';
+  @override
+  String get rebuildIndexSubtitle =>
+      'Börjar om från noll. Anteckningarna rörs inte.';
+  @override
+  String get settingsAreaTransfer => 'Importera, konvertera, exportera';
+  @override
+  String get settingsSectionImport => 'Importera';
+  @override
+  String get settingsSectionConvert => 'Konvertera';
   @override
   String get settingsScopeDevice => 'bara på den här enheten';
   @override
@@ -3106,7 +3123,8 @@ final class SwedishStrings extends Strings {
   @override
   String get pdfPaperTitle => 'PDF-papper';
   @override
-  String get pdfPaperSubtitle => 'Arket som en exporterad PDF skrivs ut på';
+  String get pdfPaperSubtitle =>
+      'Arket som en exporterad PDF skrivs ut på, för alla bibliotek';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

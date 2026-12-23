@@ -220,8 +220,6 @@ final class BasqueStrings extends Strings {
   @override
   String get settingsGroupLibraryHint => 'soilik honi balio du';
   @override
-  String get settingsGroupMaintenance => 'Mantentze';
-  @override
   String get settingsAreaGeneral => 'Orokorra';
   @override
   String settingsGeneralHint({required bool tray}) => tray
@@ -238,6 +236,25 @@ final class BasqueStrings extends Strings {
   String get settingsAreaJournal => 'Egunkaria eta egutegia';
   @override
   String get settingsJournalHint => 'Sarrerak, gertaerak, gogorapenak';
+  @override
+  String get settingsAreaIndex => 'Indizea eta bilaketa';
+  @override
+  String get settingsIndexHint => 'PDFak eta liburuak, indizea konpontzea';
+  @override
+  String get settingsSectionSearchMisses =>
+      'Bilaketak ohar bat aurkitzen ez badu';
+  @override
+  String get reindexSubtitle =>
+      'Oharrak diskotik berriro irakurtzen ditu. Probatu hau lehenik.';
+  @override
+  String get rebuildIndexSubtitle =>
+      'Hutsetik hasten da. Oharrak ez dira ukitzen.';
+  @override
+  String get settingsAreaTransfer => 'Inportatu, bihurtu, esportatu';
+  @override
+  String get settingsSectionImport => 'Inportatu';
+  @override
+  String get settingsSectionConvert => 'Bihurtu';
   @override
   String get settingsScopeDevice => 'gailu honetan soilik';
   @override
@@ -3113,7 +3130,8 @@ final class BasqueStrings extends Strings {
   @override
   String get pdfPaperTitle => 'PDFaren papera';
   @override
-  String get pdfPaperSubtitle => 'PDF esportatu bat inprimatzen den orria';
+  String get pdfPaperSubtitle =>
+      'PDF esportatu bat inprimatzen den orria, liburutegi guztietarako';
   @override
   String get exportFormatMarkdown => 'Markdown';
   @override

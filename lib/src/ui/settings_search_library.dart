@@ -11,7 +11,7 @@ import 'package:niman/src/ui/strings.dart';
 
 /// The settings search's rows of the library's own areas (#104):
 /// Folders, Navigation, Features, Journal and calendar, Trash and history,
-/// Study and Catalogs, in the order the search lists them.
+/// Index and search, Study and Catalogs, in the order the search lists them.
 List<SettingsSearchRow> librarySearchRows(SettingsSearchScope scope) {
   final controller = scope.controller;
   final ops = controller.ops;
@@ -197,7 +197,19 @@ List<SettingsSearchRow> librarySearchRows(SettingsSearchScope scope) {
       value: () async => scope.onOff(
         on: controller.librarySettings.searchBooks.value == BooksSwitch.on,
       ),
-      areaId: SettingsAreaId.search,
+      areaId: SettingsAreaId.index,
+    ),
+    SettingsSearchRow(
+      title: AppStrings.reindexTitle,
+      keywords: AppStrings.settingsWordsIndex,
+      rowKey: SettingsKeys.reindex,
+      areaId: SettingsAreaId.index,
+    ),
+    SettingsSearchRow(
+      title: AppStrings.rebuildIndexTitle,
+      keywords: AppStrings.settingsWordsIndex,
+      rowKey: SettingsKeys.rebuildIndex,
+      areaId: SettingsAreaId.index,
     ),
     SettingsSearchRow(
       title: AppStrings.catalogDownloadFolderTitle,
