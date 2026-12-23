@@ -33,8 +33,9 @@
 ///   link's does, its label and title untouched.
 /// * **A picture in HTML** (`<img src>`) and **a file named in a property**
 ///   (`cover: assets/dune.jpg`) are uses of a file, not links (#1579): they
-///   follow a file that is not a note, by the rules of a Markdown href, and
-///   keep the quotes and the brackets they were written with.
+///   follow a file that is not a note and keep the quotes and the brackets
+///   they were written with. A path is read as a Markdown href is; a
+///   `[[…]]` in a property is the wikilink it looks like.
 /// * A `#fragment` and a `|alias` are carried through untouched; only the
 ///   target is rewritten.
 library;
@@ -87,19 +88,22 @@ String rewriteMovedLinks(
     resolved: resolved,
   );
   final replacements = <(int, int, String)>[];
-  for (final link in parseLinks(source, includeEmbeds: true)) {
-    final text = retarget.link(link);
-    if (text != null) replacements.add((link.start, link.end, text));
-  }
-  for (final definition in linkDefinitionsOf(source)) {
-    final href = retarget.href(definition.href);
-    if (href == null) continue;
-    // Only the destination: the label and the title stay as written.
-    replacements.add((
-      definition.start,
-      definition.end,
-      definition.angled ? '<$href>' : href,
-    ));
+  for (final link in [
+    ...parseLinks(source, includeEmbeds: true),
+    ...linkDefinitionsOf(source),
+  ]) {
+    switch (link) {
+      case WikiLink():
+        final text = retarget.wikiLink(link);
+        if (text != null) replacements.add((link.start, link.end, text));
+      case MarkdownLink(hrefSpan: (final start, final end)):
+        // Only the destination: the title stays as written, and the label,
+        // which can hold a picture that moved too.
+        final text = retarget.destination(link);
+        if (text != null) replacements.add((start, end, text));
+      case MarkdownLink():
+        break;
+    }
   }
   // What only a file can be named by: nothing to look for when notes moved.
   if (!moves.files.isEmpty) {

@@ -11,7 +11,9 @@ import 'package:niman/src/core/files.dart' show isMarkdownNote;
 import 'package:niman/src/core/percent.dart';
 import 'package:niman/src/frontmatter/parser.dart';
 import 'package:niman/src/frontmatter/yaml_scalar.dart';
+import 'package:niman/src/links/link_kind.dart';
 import 'package:niman/src/links/link_path.dart';
+import 'package:niman/src/links/link_query.dart';
 import 'package:niman/src/links/parser.dart';
 import 'package:yaml/yaml.dart';
 
@@ -20,10 +22,10 @@ final class PropertyFile {
   const new _({
     required this.start,
     required this.end,
-    required this.href,
+    required this.target,
     required this.link,
     required this._written,
-    required this._text,
+    required this.text,
     required this._style,
     required this._inFlow,
   });
@@ -34,20 +36,22 @@ final class PropertyFile {
   /// Where the value ends.
   final int end;
 
-  /// What it names, as a Markdown href says it: percent-encoded, with its
-  /// `#fragment`. The path is read as one, beside the note first and then
-  /// from the library.
-  final String href;
+  /// What it names, as a link of its [kind] says it: the target of a
+  /// `[[…]]`, or a href, percent-encoded and with its `#fragment`.
+  final String target;
 
   /// The link the value is — `[[…]]`, `![[…]]`, `[t](p)` — or null for a
   /// path written on its own.
   final ParsedLink? link;
 
+  /// How the index tells its edge.
+  LinkKind get kind => link is WikiLink ? LinkKind.propWiki : LinkKind.prop;
+
   /// The value as written.
   final String _written;
 
   /// The value as YAML reads it, an unquoted `[[…]]` as its text.
-  final String _text;
+  final String text;
 
   /// How it is written; null for an unquoted `[[…]]`, a list to YAML.
   final ScalarStyle? _style;
@@ -56,12 +60,12 @@ final class PropertyFile {
   final bool _inFlow;
 
   /// The path written on its own, and the `#fragment` after it, empty when
-  /// there is none: what [href] says percent-encoded.
+  /// there is none: what [target] says percent-encoded.
   ({String path, String fragment}) get path {
-    final hash = _placeAt(_text);
+    final hash = _placeAt(text);
     return hash == -1
-        ? (path: _text, fragment: '')
-        : (path: _text.substring(0, hash), fragment: _text.substring(hash));
+        ? (path: text, fragment: '')
+        : (path: text.substring(0, hash), fragment: text.substring(hash));
   }
 
   /// The YAML that says [value] where this one is, quoted as this one is and
@@ -72,17 +76,21 @@ final class PropertyFile {
     ScalarStyle.SINGLE_QUOTED => "'${value.replaceAll("'", "''")}'",
     // A block's one line, under its `|` or `>`, is written as it reads.
     ScalarStyle.LITERAL || ScalarStyle.FOLDED => _written.replaceRange(
-      _written.lastIndexOf(_text),
+      _written.lastIndexOf(text),
       null,
       value,
     ),
     _ => yamlString(value, inFlow: _inFlow),
   };
 
-  static bool _isUnquotedLink(String value) => yamlReadsBack(
-    value,
-    (read) => read is YamlList && _unquotedLink(read) == value,
-  );
+  /// Whether `[[…]]` can stay without quotes. A comma would be two names to
+  /// another program.
+  static bool _isUnquotedLink(String value) =>
+      !value.contains(',') &&
+      yamlReadsBack(
+        value,
+        (read) => read is YamlList && _unquotedLink(read) == value,
+      );
 }
 
 /// The keys whose values are names, never files: a note titled `map.png` is
@@ -159,12 +167,11 @@ List<PropertyFile> propertyFilesIn(YamlMap document, {int offset = 0}) {
 }
 
 /// The text of `[[…]]` or `![[…]]` written without quotes, which YAML reads
-/// as a list in a list; null for any other [list].
+/// as a list in a list — of several items when the name has a comma; null for
+/// any other [list].
 String? _unquotedLink(YamlList list) {
   if (list.style != CollectionStyle.FLOW || list.nodes.length != 1) return null;
-  final inner = list.nodes.single;
-  if (inner is! YamlList || inner.nodes.length != 1) return null;
-  if (inner.nodes.single is! YamlScalar) return null;
+  if (list.nodes.single is! YamlList) return null;
   final written = list.span.text;
   return _brackets.hasMatch(written) ? written : null;
 }
@@ -181,16 +188,16 @@ PropertyFile? _fileOf(
   // A block's line folded over several is not written as it reads.
   if (block && !written.endsWith(text)) return null;
   final link = _linkOf(text);
-  final href = switch (link) {
+  final target = switch (link) {
     null => _hrefOfPath(text),
-    WikiLink(:final ref) => percentEncoded(ref.target),
-    MarkdownLink(:final href) => href.trim(),
+    WikiLink(:final ref) => _hasExtension(ref.target) ? ref.target : null,
+    MarkdownLink(:final href) => _hrefToFile(href),
   };
-  if (href == null || !_namesFile(href)) return null;
+  if (target == null) return null;
   return PropertyFile._(
     start: start,
     end: start + written.length,
-    href: href,
+    target: target,
     link: link,
     written: written,
     text: text,
@@ -208,35 +215,43 @@ ParsedLink? _linkOf(String text) {
   return link.start == 0 && link.end == text.length ? link : null;
 }
 
-/// The path [text], written on its own, as a href; null when it is an
-/// address or a number.
+/// The path [text], written on its own, as a href; null when it is no path of
+/// a file: an address, a number, a date, a word.
+///
+/// Without that every word of every property would be looked up, and kept
+/// waiting for a file of its name.
 String? _hrefOfPath(String text) {
-  if (LinkPaths.hasScheme(text) || num.tryParse(text) != null) return null;
+  if (LinkPaths.hasScheme(text)) return null;
   final hash = _placeAt(text);
-  if (hash == -1) return percentEncoded(text);
-  return '${percentEncoded(text.substring(0, hash))}${text.substring(hash)}';
+  final path = hash == -1 ? text : text.substring(0, hash);
+  if (!_wordExtension.hasMatch(path) || isMarkdownNote(path)) return null;
+  return '${percentEncoded(path)}${hash == -1 ? '' : text.substring(hash)}';
 }
 
 /// Where the `#fragment` of the path [text] starts, or -1.
 ///
-/// A `#` after a file's extension starts a place in it (`Dune.pdf#page=3`);
-/// any other is of the name (`C# notes.png`).
+/// A place in a file is said after its extension and by name
+/// (`Dune.pdf#page=3`); any other `#` is of the file's name
+/// (`C# notes.png`, `v1.2#3.png`).
 int _placeAt(String text) {
-  final hash = text.indexOf('#');
-  return hash > 0 && _extension.hasMatch(text.substring(0, hash)) ? hash : -1;
+  final place = _place.firstMatch(text);
+  return place == null ? -1 : text.indexOf('#', place.start);
 }
 
-/// Whether [href] can name a file of the library that is not a note: it has
-/// an extension, as a Markdown link to a file has.
-///
-/// Without that every word of every property would be looked up, and kept
-/// waiting for a file of its name.
-bool _namesFile(String href) {
-  if (LinkPaths.hasScheme(href) || href.startsWith('#')) return false;
+/// [href], when it can name a file that is not a note.
+String? _hrefToFile(String href) {
   final path = LinkPaths.markdownTarget(href)?.path;
-  return path != null && _extension.hasMatch(path) && !isMarkdownNote(path);
+  return namesPath(href) && !isMarkdownNote(path!) ? href : null;
 }
+
+/// Whether the wikilink target [path] can be a file that is not a note.
+bool _hasExtension(String path) =>
+    _extension.hasMatch(path) && !isMarkdownNote(path);
 
 final RegExp _extension = RegExp(r'\.[^\s./\\]+$');
+
+/// An extension with a letter in it, which `23.12.2026` and `1.2.3` have not.
+final RegExp _wordExtension = RegExp(r'\.(?=[^\s./\\]*[A-Za-z])[^\s./\\]+$');
+final RegExp _place = RegExp(r'\.[^\s./\\#]+#[\w-]+=');
 final RegExp _brackets = RegExp(r'^!?\[\[[^\[\]\n]+\]\]$');
 final RegExp _properties = RegExp(r'(?:[&!]\S*\s+)+');

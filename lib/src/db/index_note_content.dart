@@ -42,7 +42,7 @@ final class NoteContent {
     required this.links,
     this.embeds = const <ParsedLink>[],
     this.images = const <String>[],
-    this.propertyFiles = const <String>[],
+    this.propertyFiles = const <PropertyFile>[],
     this.headings = const <OutlineEntry>[],
     this.blocks = const <BlockAnchor>[],
     this.fields = const {},
@@ -87,9 +87,8 @@ final class NoteContent {
   /// uses of a file a rename or move must carry too (#1579).
   final List<String> images;
 
-  /// The files the note's properties name (`cover:`), as hrefs: uses too
-  /// (#1579).
-  final List<String> propertyFiles;
+  /// The files the note's properties name (`cover:`), uses too (#1579).
+  final List<PropertyFile> propertyFiles;
 
   /// The note's headings, in line order: what the `note_headings` rows are
   /// written from (#845).
@@ -325,10 +324,8 @@ NoteContent _extractContent(
     embeds: references.embeds,
     images: references.images,
     propertyFiles: switch (head?.document) {
-      final document? => [
-        for (final file in propertyFilesIn(document)) file.href,
-      ],
-      null => const <String>[],
+      final document? => propertyFilesIn(document),
+      null => const <PropertyFile>[],
     },
     // The headings come off the scan the pass already made (the outline's own
     // reading, `outlineOfBlocks`), the block ids off the lines.

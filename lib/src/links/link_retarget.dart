@@ -64,35 +64,30 @@ final class LinkRetarget {
 
   /// This one for what can only name a file that is not a note: a picture in
   /// HTML, a property's value.
-  LinkRetarget forFiles() {
-    final note = isMarkdownNote(renamedFrom ?? '');
-    return LinkRetarget(
-      moves: moves.files,
-      from: from,
-      here: here,
-      renamedFrom: note ? null : renamedFrom,
-      renamedTo: note ? null : renamedTo,
-      resolved: resolved,
-    );
+  LinkRetarget forFiles() => LinkRetarget(
+    moves: moves.files,
+    from: from,
+    here: here,
+    renamedFrom: renamedFrom,
+    renamedTo: renamedTo,
+    resolved: resolved?.files,
+  );
+
+  /// The whole text of the wikilink [link] after the move, or null when it
+  /// need not change.
+  String? wikiLink(WikiLink link) {
+    final WikiLink(:ref, :embed) = link;
+    final only = resolved?.oldPathOf(ref.target, markdown: false);
+    if (resolved != null && only == null) return null;
+    final target = _wikiTarget(ref.target, only: only);
+    return target == null ? null : _wikiText(target, ref, embed: embed);
   }
 
-  /// The whole text of [link] after the move, or null when it need not
-  /// change.
-  String? link(ParsedLink link) {
-    switch (link) {
-      case WikiLink(:final ref, :final embed):
-        final only = resolved?.oldPathOf(ref.target, markdown: false);
-        if (resolved != null && only == null) return null;
-        final target = _wikiTarget(ref.target, only: only);
-        return target == null ? null : _wikiText(target, ref, embed: embed);
-      case MarkdownLink(:final text, :final embed, :final angled, :final title):
-        final rewritten = href(link.href);
-        if (rewritten == null) return null;
-        final bang = embed ? '!' : '';
-        final target = angled ? '<$rewritten>' : rewritten;
-        final titled = title == null ? target : '$target $title';
-        return '$bang[$text]($titled)';
-    }
+  /// The destination of the Markdown link [link] after the move, in the
+  /// angle brackets it has, or null when it need not change.
+  String? destination(MarkdownLink link) {
+    final moved = href(link.href);
+    return moved == null || !link.angled ? moved : '<$moved>';
   }
 
   /// The new href for the Markdown link [href], or null when it need not
@@ -126,16 +121,18 @@ final class LinkRetarget {
   /// The value of a property that named [file], or null when it need not
   /// change: the link it is, retargeted, or its path in the form it has.
   String? property(PropertyFile file) {
-    // Whatever its form, it was looked up as an href (`fileQueryOf`).
-    final only = resolved?.oldPathOf(file.href, markdown: true);
-    if (resolved != null && only == null) return null;
     switch (file.link) {
-      case WikiLink(:final ref, :final embed):
-        final target = _wikiTarget(ref.target, only: only);
-        return target == null ? null : _wikiText(target, ref, embed: embed);
-      case final MarkdownLink written:
-        return link(written);
+      case final WikiLink link:
+        return wikiLink(link);
+      case final MarkdownLink link:
+        final moved = destination(link);
+        final span = link.hrefSpan;
+        return moved == null || span == null
+            ? null
+            : file.text.replaceRange(span.$1, span.$2, moved);
       case null:
+        final only = resolved?.oldPathOf(file.target, markdown: true);
+        if (resolved != null && only == null) return null;
         final (:path, :fragment) = file.path;
         final moved = _movedPath(path, beside: true, only: only);
         return moved == null || moved == _asWritten(path)
@@ -150,12 +147,27 @@ final class LinkRetarget {
     if (target.isEmpty) return null;
     // A name or a path as the resolver reads it: `Docs\Note` is `Docs/Note`,
     // not a bare name (#973).
-    if (_isBareName(LinkPaths.clean(target))) return _renamedBareName(target);
+    if (_isBareName(LinkPaths.clean(target))) {
+      return _renamedBareName(target) ?? _leftBehind(only);
+    }
     final keepMd = target.toLowerCase().endsWith('.md');
     final written = _movedPath(target, only: only);
     if (written == null) return null;
     final path = keepMd ? written : _withoutMd(written);
     return path == _asWritten(target) ? null : path;
+  }
+
+  /// The path to write for a bare wikilink that named the file at [only], one
+  /// of several of its name, now that it moved where the name alone does not
+  /// find it: neither at the library's root nor beside the note. Null when the
+  /// name still does, for a note, or when no other file has the name ([only]
+  /// is then null).
+  String? _leftBehind(String? only) {
+    if (only == null || isMarkdownNote(only)) return null;
+    final moved = moves.find(only, tail: false, only: only)?.path;
+    if (moved == null) return null;
+    final folder = _folderOf(moved);
+    return folder.isEmpty || folder == _folderOf(here ?? '') ? null : moved;
   }
 
   /// The new target of a bare wikilink that named a renamed file, or null.

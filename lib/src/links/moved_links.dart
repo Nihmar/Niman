@@ -16,6 +16,7 @@ library;
 
 import 'package:niman/src/links/html_images.dart';
 import 'package:niman/src/links/link_definitions.dart';
+import 'package:niman/src/links/link_kind.dart';
 import 'package:niman/src/links/link_moves.dart';
 import 'package:niman/src/links/link_query.dart';
 import 'package:niman/src/links/parser.dart';
@@ -29,13 +30,13 @@ import 'package:niman/src/links/resolver.dart';
 /// href), as the index tells them: the same text written twice in a note
 /// names the same file twice.
 final class MovedLinks {
-  const new _(this._old);
+  const new _(this._old, {this._files});
 
   /// The links already resolved to a moved file, each told by its target
   /// text and its form, with the old path it resolved to: for a reader that
   /// resolved its links before the move, and asks the resolver nothing more
   /// (the tasks of `todo.txt`, #1152).
-  const new resolved(this._old);
+  const new resolved(this._old) : _files = null;
 
   /// No link of the note resolved to a moved file.
   static const MovedLinks none = MovedLinks._(<(String, bool), String>{});
@@ -63,27 +64,39 @@ final class MovedLinks {
       }
     }
     // The pictures in HTML and the properties name files only (#1579).
+    final uses = <LinkQuery>{};
     if (!moves.files.isEmpty) {
-      for (final href in [
-        for (final image in htmlImagesOf(text)) image.src,
-        for (final file in propertyFilesOf(text)) file.href,
+      for (final (target, kind) in [
+        for (final image in htmlImagesOf(text)) (image.src, LinkKind.html),
+        for (final file in propertyFilesOf(text)) (file.target, file.kind),
       ]) {
-        final query = fileQueryOf(href, from);
-        if (query != null && moves.files.mayName(href, markdown: true)) {
-          asked.add(query);
+        final query = fileQueryOf(target, kind, from);
+        if (query != null &&
+            moves.files.mayName(query.target, markdown: query.markdown)) {
+          uses.add(query);
         }
       }
     }
-    if (asked.isEmpty) return none;
-    final resolved = await resolver.resolveQueries(asked);
-    final old = <(String, bool), String>{};
-    for (final MapEntry(key: query, value: outcome) in resolved.entries) {
-      if (outcome is ResolvedNote && moves.moved(outcome.note.path)) {
-        old[(query.target, query.markdown)] = outcome.note.path;
-      }
-    }
-    return old.isEmpty ? none : MovedLinks._(old);
+    if (asked.isEmpty && uses.isEmpty) return none;
+    Map<(String, bool), String> movedOf(
+      Map<LinkQuery, ResolveResult> resolved,
+    ) => {
+      for (final MapEntry(key: query, value: outcome) in resolved.entries)
+        if (outcome is ResolvedNote && moves.moved(outcome.note.path))
+          (query.target, query.markdown): outcome.note.path,
+    };
+    return MovedLinks._(
+      movedOf(await resolver.resolveQueries(asked)),
+      files: MovedLinks._(
+        movedOf(await resolver.resolveQueries(uses, filesOnly: true)),
+      ),
+    );
   }
+
+  /// The same for what can only name a file — a picture in HTML, a property
+  /// (#1579) — which the same text can name otherwise than a link does.
+  MovedLinks get files => _files ?? none;
+  final MovedLinks? _files;
 
   final Map<(String, bool), String> _old;
 

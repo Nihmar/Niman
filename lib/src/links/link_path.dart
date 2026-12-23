@@ -16,8 +16,15 @@ import 'package:path/path.dart' as p;
 /// `exact` — the target names one whole path, from the root (a leading `/`
 /// or a `..`); otherwise it is a tail, matched wherever it sits. `near` — a
 /// whole path to try first, the one beside the note a Markdown link is
-/// written in. An empty `t` is the note itself (`#heading`).
-typedef LinkSpec = ({String t, String? heading, bool exact, String? near});
+/// written in. An empty `t` is the note itself (`#heading`). `noted` says
+/// the target had its `.md`.
+typedef LinkSpec = ({
+  String t,
+  String? heading,
+  bool exact,
+  String? near,
+  bool noted,
+});
 
 /// A Markdown href read: the file it names, percent-decoded, and the
 /// `#fragment` after it (without the `#`), null when absent: a note's
@@ -113,6 +120,8 @@ abstract final class LinkPaths {
 
   static final RegExp _scheme = RegExp('^[a-zA-Z][a-zA-Z0-9+.-]+:');
 
+  static final RegExp _extension = RegExp(r'\.[^\s./]+$');
+
   /// Normalizes a target for matching: backslashes to slashes, `./` and
   /// whitespace trimmed, lowercased. The `.md` extension and any
   /// `#fragment` are handled by the resolver, in that order.
@@ -122,14 +131,16 @@ abstract final class LinkPaths {
   /// the folder the note is in: a Markdown path is tried beside the note
   /// first, and a wiki target that starts with `/`, or has a `.` or `..`
   /// segment, is walked from it (#491). A bare wiki name is not: it is found
-  /// by its name wherever the note is.
+  /// by its name wherever the note is — but a file's, which of two of the name
+  /// is the one beside the note (#1579).
   static bool dependsOnLocation(String target, {required bool markdown}) {
     if (markdown) return true;
     final kept = clean(target);
     final hash = kept.indexOf('#');
     final path = hash == -1 ? kept : kept.substring(0, hash);
     return path.startsWith('/') ||
-        path.split('/').any((s) => s == '.' || s == '..');
+        path.split('/').any((s) => s == '.' || s == '..') ||
+        (_extension.hasMatch(path) && !isMarkdownNote(path));
   }
 
   /// [target] trimmed, its backslashes slashes, its leading `./` gone.
@@ -173,10 +184,11 @@ abstract final class LinkPaths {
     String? from,
   }) {
     var target = clean(path).toLowerCase();
-    if (target.endsWith('.md')) target = target.substring(0, target.length - 3);
+    final noted = target.endsWith('.md');
+    if (noted) target = target.substring(0, target.length - 3);
     final heading = fragment == null || fragment.isEmpty ? null : fragment;
     if (target.isEmpty) {
-      return (t: '', heading: heading, exact: false, near: null);
+      return (t: '', heading: heading, exact: false, near: null, noted: noted);
     }
     final segments = target.split('/');
     if (!target.startsWith('/') &&
@@ -189,11 +201,12 @@ abstract final class LinkPaths {
         heading: heading,
         exact: false,
         near: folder == null ? null : [...folder, target].join('/'),
+        noted: noted,
       );
     }
     final walked = walk(segments, from, rooted: target.startsWith('/'));
     if (walked == null) return null;
-    return (t: walked, heading: heading, exact: true, near: null);
+    return (t: walked, heading: heading, exact: true, near: null, noted: noted);
   }
 
   /// The folder segments of the note at library-relative [from], lowercased

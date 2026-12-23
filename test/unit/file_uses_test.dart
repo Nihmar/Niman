@@ -91,7 +91,7 @@ void main() {
       expect(await usesOf('assets/map.png'), [
         'Block.md html',
         'Html.md html',
-        'Linked.md prop',
+        'Linked.md propWiki',
         'Prop.md prop',
         'Text.md md',
         'Text.md wiki',

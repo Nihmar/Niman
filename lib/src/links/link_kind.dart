@@ -15,18 +15,24 @@ enum LinkKind {
   /// A picture written in HTML, `<img src>` (#1579).
   html,
 
-  /// A file named in a property, `cover: assets/dune.jpg` (#1579).
-  prop;
+  /// A file a property names by its path, `cover: assets/dune.jpg` or
+  /// `cover: "[t](dune.jpg)"` (#1579).
+  prop,
+
+  /// A file a property names by a wikilink, `ocr: "[[Lease.pdf]]"` (#1579):
+  /// a name, looked for as any wikilink is, as the readers of `ocr:` and
+  /// `annotates:` do.
+  propWiki;
 
   /// The kind stored as [name].
   factory stored(String name) => LinkKind.values.byName(name);
 
   /// Whether its target is read as a Markdown href is — percent-decoded,
   /// beside the note first — rather than as a wiki target.
-  bool get markdown => this != wiki;
+  bool get markdown => this != wiki && this != propWiki;
 
-  /// Whether it is an edge only to a file that is not a note.
-  bool get filesOnly => this == html || this == prop;
+  /// Whether it can only name a file that is not a note.
+  bool get filesOnly => this != wiki && this != md;
 
   /// The kinds a note links with, as an SQL list: what *Links to this note*
   /// and the search read — `has:link`, `linksto:`, the ranking. A picture in

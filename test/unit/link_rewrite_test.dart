@@ -472,6 +472,67 @@ void main() {
       }
     });
 
+    test('a picture inside a link to the same file follows with it', () {
+      for (final (before, after) in [
+        (
+          '![[old.png]]\n\n[<img src="assets/old.png" width="9">](assets/old.png)',
+          '![[new.png]]\n\n[<img src="assets/new.png" width="9">](assets/new.png)',
+        ),
+        (
+          '[![a](assets/old.png)](<assets/old.png> "T")',
+          '[![a](assets/new.png)](<assets/new.png> "T")',
+        ),
+        (
+          '![a <img src="assets/old.png">]( assets/old.png )',
+          '![a <img src="assets/new.png">]( assets/new.png )',
+        ),
+      ]) {
+        expect(renamed(before), after, reason: before);
+      }
+    });
+
+    test('a name with a comma, in brackets without quotes, is one', () {
+      const source = '---\ncover: [[my, old.png]]\n---\n';
+      expect(renamed(source), source, reason: 'another file');
+      expect(
+        rewriteMovedLinks(
+          source,
+          from: 'Note.md',
+          moves: LinkMoves({'my, old.png': 'new.png'}),
+          renamedFrom: 'my, old.png',
+          renamedTo: 'new.png',
+        ),
+        '---\ncover: [[new.png]]\n---\n',
+      );
+    });
+
+    test('a `#` in a name is of the name, not a place in the file', () {
+      final once = renamed(
+        front('cover: assets/old.png'),
+        to: 'assets/v1.2#3.png',
+      );
+      expect(once, front('cover: assets/v1.2#3.png'));
+      expect(
+        rewriteMovedLinks(
+          once,
+          from: 'Note.md',
+          moves: LinkMoves({'assets/v1.2#3.png': 'assets/b.png'}),
+        ),
+        front('cover: assets/b.png'),
+      );
+    });
+
+    test('a tag named in the attribute of another is text', () {
+      const source = '<div title="<img src=assets/old.png>">\n</div>\n';
+      expect(renamed(source), source);
+      expect(
+        renamed(
+          '<div>\n<a title="<!--"><img src="assets/old.png"></a>\n</div>',
+        ),
+        '<div>\n<a title="<!--"><img src="assets/new.png"></a>\n</div>',
+      );
+    });
+
     test('its address is escaped as it was', () {
       String img(String src) => 'a <img src=$src> b\n';
       String moved(String src, String to) => rewriteMovedLinks(

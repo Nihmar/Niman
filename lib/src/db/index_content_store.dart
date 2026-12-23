@@ -364,12 +364,12 @@ final class IndexContentStore {
       yield (query, link is WikiLink ? LinkKind.wiki : LinkKind.md);
     }
     for (final src in c.images) {
-      final query = fileQueryOf(src, from);
+      final query = fileQueryOf(src, LinkKind.html, from);
       if (query != null) yield (query, LinkKind.html);
     }
-    for (final href in c.propertyFiles) {
-      final query = fileQueryOf(href, from);
-      if (query != null) yield (query, LinkKind.prop);
+    for (final file in c.propertyFiles) {
+      final query = fileQueryOf(file.target, file.kind, from);
+      if (query != null) yield (query, file.kind);
     }
   }
 
