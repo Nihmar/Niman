@@ -294,6 +294,19 @@ void main() {
       expect(answer!.pageFormat, ConvertPageFormat.pdf);
     });
 
+    testWidgets('several pages made files are promised no folder', (
+      tester,
+    ) async {
+      await open(tester, pages(['/else/p.html', '/else/q.html']));
+      await tester.tap(key('convert-format-page-epub'));
+      await tester.pump();
+      expect(find.text(AppStrings.convertWhereOutsideFiles), findsNothing);
+      expect(
+        find.text(AppStrings.exportDestinationOutsideDetail),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('a page that is a book is cut, as notes only', (tester) async {
       page = () async =>
           (title: 'A serial', authors: <String>[], notes: 8, folders: 1);

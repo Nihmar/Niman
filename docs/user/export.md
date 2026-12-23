@@ -27,10 +27,11 @@ It asks three things, each only when there is a choice:
 - **How** is not asked for a single note. A book — or a page that is a
   [book](organization.md#a-page-that-is-a-book) — is cut into a note a chapter
   (a folder with an `index.md`) or kept as one note.
-- **Where**: *outside the app* writes loose files into a new folder, at a
-  place you pick once — never one save dialog a file — and one file, a zip or
-  a book through the system's dialog or picker; *into the library* writes into
-  a folder of the open library, picked with Niman's own folder picker;
+- **Where**: *outside the app* writes loose notes into a new folder, at a
+  place you pick once, and several web pages straight into the folder you
+  pick — never one save dialog a file — and one file, a zip or a book through
+  the system's dialog or picker; *into the library* writes into a folder of
+  the open library, picked with Niman's own folder picker;
   *beside the originals* puts each result next to its file, under the first
   free name (`name.html`, then `name 2.html`). A book or a page that becomes
   notes is written into the library, so *outside the app* is not offered for it.
@@ -289,7 +290,9 @@ A cancelled run removes the half-written zip — unless Windows has not
 let go of the file yet, and then the app says so. A zip never overwrites the
 last one: a second zip of the same folder, placed outside the app, is written as
 `name (2).zip` beside it. A zip made from a selection is called `Selection.zip`;
-a loose conversion of a selection goes into a folder called `Selection`.
+a loose conversion of selected notes goes into a folder called `Selection`.
+Several web pages made EPUBs or PDFs get no such folder: the files go straight
+into the folder you picked.
 
 **A note that cannot be made does not end the run.** Loose files, and a
 Markdown, HTML or PDF zip, leave out a note they cannot read, build or print,
@@ -313,8 +316,10 @@ outside the library first, which is removed whatever happens.
 
 - **Outside the app** — through the system's own dialog, as
   [below](#where-it-lands): the save dialog for one file, the folder picker for
-  a zip or a book, and, for loose files, a folder picked once into which a new
-  folder is made, named after the folder, the library or *Selection*.
+  a zip or a book, and, for loose files, a folder picked once: a new folder is
+  made in it for notes, named after the folder, the library or *Selection*,
+  while the EPUBs and PDFs of several web pages are written straight into it,
+  each under the first free name (`name.epub`, then `name_1.epub`).
 - **Into the library** — written into a folder of the open library, picked with
   Niman's own folder picker (the one **Move to…** uses, which can also make a
   folder that does not exist yet). It starts on the note's own folder; for a
@@ -322,7 +327,9 @@ outside the library first, which is removed whatever happens.
   for the library itself; for a book or page in the library, where it is. The
   files are ordinary files of the library, in the tree: no system dialog is
   opened, and the tree shows their folder when the run is over (the one folder
-  they share, when there are several).
+  they share, when there are several). Several web pages made EPUBs or PDFs,
+  and books made notes, go straight into the folder picked; a book cut into
+  chapters has its own folder there, named after the book.
 - **Beside the originals** — each result next to its file, as above.
 
 Into the library, a file never replaces one that is there: it takes the

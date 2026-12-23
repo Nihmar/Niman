@@ -365,7 +365,7 @@ void main() {
       ]);
     });
 
-    test('several pages made files go in a folder of their own', () {
+    test('several pages made files are asked one place, not one each', () {
       final choices = _start(several)
           .withPageFormat(ConvertPageFormat.pdf)
           .withWhere(ConvertWhere.outside);
@@ -375,7 +375,7 @@ void main() {
         libraryName: 'Lib',
         selectionName: 'Selection',
       );
-      expect(specs.whereType<PageFileSpec>().map((s) => s.inFolder), [
+      expect(specs.whereType<PageFileSpec>().map((s) => s.oneOfSeveral), [
         true,
         true,
       ]);

@@ -194,6 +194,38 @@ void main() {
     expect(current.running, isFalse);
   });
 
+  testWidgets('marked web pages become EPUBs in the very folder picked', (
+    tester,
+  ) async {
+    for (final name in ['p', 'q']) {
+      File(p.join(library.path, '$name.html')).writeAsStringSync(
+        '<html><head><title>Page</title></head><body><p>Text.</p></body></html>',
+      );
+    }
+    final own = File(p.join(outside.path, 'n.epub'))..writeAsStringSync('mine');
+    await pumpApp(tester, const [
+      (path: 'p.html', isDir: false),
+      (path: 'q.html', isDir: false),
+    ]);
+    await tester.tap(key('start'));
+    await settle(tester);
+    await tester.tap(key('convert-format-page-epub'));
+    await tester.pump();
+    await tester.tap(key('convert-where-outside'));
+    await tester.pump();
+    await tester.tap(key('convert-start'));
+    await until(tester, () => key('convert-report').evaluate().isNotEmpty);
+    expect(find.text(AppStrings.convertReportConverted(2)), findsOneWidget);
+    expect(
+      {for (final entry in outside.listSync()) p.basename(entry.path)},
+      {'n.epub', 'n_1.epub', 'n_2.epub'},
+    );
+    expect(own.readAsStringSync(), 'mine');
+    await tester.tap(key('convert-close'));
+    await settle(tester);
+    expect(current.running, isFalse);
+  });
+
   testWidgets("a note's todo fences reach the builder as lists (#1152)", (
     tester,
   ) async {

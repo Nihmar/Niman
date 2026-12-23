@@ -180,9 +180,8 @@ final class PageFileSpec extends ConvertSpec {
     required this.format,
     required this.where,
     required this.folder,
-    required this.inFolder,
+    required this.oneOfSeveral,
     required this.asBook,
-    required this.folderName,
   });
 
   /// The page.
@@ -191,9 +190,6 @@ final class PageFileSpec extends ConvertSpec {
   /// Whether the page is read as a book, which an EPUB or a PDF makes one
   /// note of.
   final bool asBook;
-
-  /// What the folder of several files is called.
-  final String folderName;
 
   /// EPUB or PDF.
   final ConvertNoteFormat format;
@@ -205,9 +201,9 @@ final class PageFileSpec extends ConvertSpec {
   /// [ConvertWhere.beside].
   final String folder;
 
-  /// Whether the file is one of several, which are set in a folder of their
-  /// own rather than each asked for.
-  final bool inFolder;
+  /// Whether the file is one of several: outside the app they go in the one
+  /// folder picked for the run rather than each being asked for.
+  final bool oneOfSeveral;
 
   @override
   int get files => 1;
@@ -217,8 +213,8 @@ final class PageFileSpec extends ConvertSpec {
 abstract final class ConvertSpecs {
   /// The jobs of [choices] for the library at [root].
   ///
-  /// [libraryName] and [selectionName] name what a folder, a zip or a book
-  /// is called when it is the library, or a selection of several things.
+  /// [libraryName] and [selectionName] name what the notes' folder, zip or
+  /// book is called when it is the library, or a selection of several things.
   static List<ConvertSpec> of(
     ConvertChoices choices, {
     required String root,
@@ -262,9 +258,8 @@ abstract final class ConvertSpecs {
               folder: choices.where == ConvertWhere.beside
                   ? _parent(choices, page, root)
                   : choices.folder,
-              inFolder: several && choices.where != ConvertWhere.beside,
+              oneOfSeveral: several,
               asBook: !several && choices.pageIsBook,
-              folderName: selectionName,
             ),
           );
       }

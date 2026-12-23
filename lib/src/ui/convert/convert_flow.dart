@@ -375,7 +375,7 @@ final class ConvertFlow {
     (spec) => switch (spec) {
       LooseNotesSpec() => spec.where == ConvertWhere.outside,
       TreeSpec() => spec.where == ConvertWhere.outside,
-      PageFileSpec() => spec.where == ConvertWhere.outside && spec.inFolder,
+      PageFileSpec() => spec.where == ConvertWhere.outside && spec.oneOfSeveral,
       _ => false,
     },
   );
