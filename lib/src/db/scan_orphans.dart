@@ -4,6 +4,7 @@ library;
 import 'package:drift/drift.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/dao.dart';
+import 'package:niman/src/db/index_content_store.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/index_scan.dart';
 import 'package:niman/src/db/scan_touches.dart';
@@ -19,12 +20,14 @@ import 'package:niman/src/db/scan_touches.dart';
 final class ScanOrphans {
   /// Creates the tables' keeper over [_db], leaving out what [_touches]
   /// says a write outside the scan touched.
-  new(this._db, this._dao, this._touches)
+  new(this._db, this._dao, this._store, this._touches)
     : _log = const AppLogger(name: 'indexer');
 
   final IndexDatabase _db;
 
   final NoteDao _dao;
+
+  final IndexContentStore _store;
 
   final ScanTouches _touches;
 
@@ -148,9 +151,7 @@ final class ScanOrphans {
       for (final row in rows) {
         final path = row.read<String>('path');
         // Made again, or written inside, since the scan saw it gone.
-        final deleted = _touches.shields(path)
-            ? 0
-            : await _dao.deleteSubtree(path);
+        final deleted = _touches.shields(path) ? 0 : await _store.prune(path);
         await _db.customStatement('DELETE FROM scan_gone WHERE path = ?', [
           path,
         ]);

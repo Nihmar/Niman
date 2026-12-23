@@ -177,7 +177,8 @@ class NoteLinks extends Table {
   IntColumn get toNote => integer()();
 
   /// How it is named ([LinkKind]): `wiki` (`[[…]]`) or `md` (`[t](p)`), and
-  /// for a file also `html` (`<img src>`) or `prop` (a property's value).
+  /// for a file also `html` (`<img src>`), `prop` or `propWiki` (a
+  /// property's value).
   TextColumn get kind => text()();
 
   @override
@@ -231,6 +232,10 @@ class PendingLinks extends Table {
 /// to find the link still waiting. It goes when the note it belongs to is
 /// indexed again, which writes its links anew, or deleted.
 ///
+/// What names a file that is not a note is kept also when the file is there
+/// ([found], #1579): a file that moves or is restored gets a new row, and the
+/// edges to the old one are gone.
+///
 /// The primary key deletes a note's rows; the index finds the rows a stem
 /// is waited on by. A reserved device name has a row for each stem a note
 /// can be indexed under (`LinkPaths.stemVariants`).
@@ -247,6 +252,10 @@ class DanglingLinks extends Table {
 
   /// How the target is named ([LinkKind]), as in [NoteLinks].
   TextColumn get kind => text()();
+
+  /// Whether it names a file and has an edge to it: kept for when the file
+  /// goes, and not asked about until then (#1579).
+  BoolColumn get found => boolean()();
 
   @override
   Set<Column> get primaryKey => {noteId, target, kind, stem};

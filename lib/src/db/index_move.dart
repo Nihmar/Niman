@@ -142,7 +142,8 @@ final class IndexMove {
         .customSelect(
           'SELECT n.path AS path, d.target AS target, d.kind AS kind '
           'FROM dangling_links d JOIN notes n ON n.id = d.note_id '
-          'WHERE n.path >= ? AND n.path < ?',
+          'WHERE n.path >= ? AND n.path < ? '
+          'AND d.found = 0',
           variables: args.take(2).toList(),
           readsFrom: {_db.notes, _db.danglingLinks},
         )

@@ -107,6 +107,14 @@ final class IndexContentStore {
     dangling.appeared(stem);
   }
 
+  /// Deletes the row at [path] and all under it ([NoteDao.deleteSubtree]),
+  /// and has the uses of the files among them asked about again: another
+  /// file of the name may be the one they name now (#1579).
+  Future<int> prune(String path) async {
+    await dangling.filesGo(path);
+    return await _dao.deleteSubtree(path);
+  }
+
   /// Whether every md note has a content row (`notes_fts.rowid`
   /// = `notes.id`, same for tags/links — they are written together).
   ///
@@ -295,17 +303,10 @@ final class IndexContentStore {
     // of two queries per link (the per-link queries dominated the content
     // pass: hundreds of notes × a dozen links each). When the caller defers
     // the edges there is nothing to resolve yet.
-    final batchQueries = <LinkQuery>{};
-    if (pendingLink == null) {
-      for (final (row, c) in [...items, ...moved]) {
-        for (final (query, _) in _queriesOf(c, row.path)) {
-          batchQueries.add(query);
-        }
-      }
-    }
-    final resolved = pendingLink == null
-        ? await LinkResolver(_db).resolveQueries(batchQueries)
-        : const <LinkQuery, ResolveResult>{};
+    final edges = await LinkEdges.of(LinkResolver(_db), [
+      if (pendingLink == null)
+        for (final (row, c) in [...items, ...moved]) ..._queriesOf(c, row.path),
+    ]);
 
     // Chunked writes: each chunk its own transaction with a yield between
     // chunks, so a large backfill leaves frames free (typing stays
@@ -317,7 +318,7 @@ final class IndexContentStore {
           : items.length;
       await _db.transaction(() async {
         for (final (row, c) in items.sublist(i, end)) {
-          await _writeContentRow(row, c, resolved, pendingLink);
+          await _writeContentRow(row, c, edges, pendingLink);
         }
       });
       if (end < items.length) await Future<void>.delayed(Duration.zero);
@@ -328,7 +329,7 @@ final class IndexContentStore {
           : moved.length;
       await _db.transaction(() async {
         for (final (row, c) in moved.sublist(i, end)) {
-          await _writeLinks(row, c, resolved, pendingLink);
+          await _writeLinks(row, c, edges, pendingLink);
         }
       });
       if (end < moved.length) await Future<void>.delayed(Duration.zero);
@@ -390,7 +391,7 @@ final class IndexContentStore {
   Future<void> _writeContentRow(
     Note row,
     NoteContent c,
-    Map<LinkQuery, ResolveResult> resolved,
+    LinkEdges edges,
     void Function(QueuedLink link)? pendingLink,
   ) async {
     await _db.customStatement(
@@ -419,7 +420,7 @@ final class IndexContentStore {
     await _writeTags(row.id, c);
     await _writeAnchors(row.id, c);
     await writeFields(row.id, fields: c.fields, date: c.date, pinned: c.pinned);
-    await _writeLinks(row, c, resolved, pendingLink);
+    await _writeLinks(row, c, edges, pendingLink);
   }
 
   /// Rewrites the row of note [noteId] in the stem table to the stems of
@@ -615,9 +616,8 @@ final class IndexContentStore {
   /// what [c] names: links that resolve to another indexed note or file, and
   /// uses that resolve to a file, become edges; external URLs, anchors and
   /// self-links are skipped, and a dead link is kept in `dangling_links` for
-  /// the note that answers it later (#974). [resolved] carries the batched
-  /// resolution results (target text → outcome, same rules as the
-  /// single-target path).
+  /// the note that answers it later (#974). [edges] is what the batch
+  /// resolved them to, by the rules of the single-target path.
   ///
   /// With [pendingLink] the edges are handed over unresolved, after the
   /// note's stale ones are dropped: the caller resolves them against a
@@ -627,7 +627,7 @@ final class IndexContentStore {
   Future<void> _writeLinks(
     Note note,
     NoteContent c,
-    Map<LinkQuery, ResolveResult> resolved,
+    LinkEdges edges,
     void Function(QueuedLink link)? pendingLink,
   ) async {
     final noteId = note.id;
@@ -646,11 +646,9 @@ final class IndexContentStore {
           pending.add((fromNote: noteId, target: query.target, kind: kind));
           continue;
         }
-        final outcome = resolved[query];
-        if (outcome is UnresolvedNote) {
-          waiting.add((noteId: noteId, query: query, kind: kind));
-        }
-        final target = edgeTarget(outcome, kind, fromNote: noteId);
+        final waits = edges.waiting(query, kind, fromNote: noteId);
+        if (waits != null) waiting.add(waits);
+        final target = edges.target(query, kind, fromNote: noteId);
         if (target == null) continue;
         batch.insert(
           _db.noteLinks,
@@ -663,7 +661,8 @@ final class IndexContentStore {
         );
       }
     });
-    // A dead link is an edge once its target is made (#974).
+    // A dead link is an edge once its target is made (#974), and a use of a
+    // file is one again when the file comes back (#1579).
     await dangling.keep(waiting);
     if (pendingLink == null) return;
     pending.forEach(pendingLink);

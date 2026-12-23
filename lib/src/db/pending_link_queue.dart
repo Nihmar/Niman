@@ -78,25 +78,22 @@ final class PendingLinkQueue {
         from: row.readNullable<String>('path'),
         markdown: kindOf(row).markdown,
       );
-      final resolved = await LinkResolver(_db)
-          .resolveQueries({for (final row in rows) queryOf(row)});
+      final edges = await LinkEdges.of(LinkResolver(_db), [
+        for (final row in rows) (queryOf(row), kindOf(row)),
+      ]);
       final last = rows.last.read<int>('rowid');
       final waiting = <WaitingLink>[];
       await _db.transaction(() async {
         for (final row in rows) {
           final fromNote = row.read<int>('note_id');
-          final outcome = resolved[queryOf(row)];
-          // A note deleted since it queued the link has no row to wait for.
-          if (outcome is UnresolvedNote &&
-              row.readNullable<String>('path') != null) {
-            waiting.add((
-              noteId: fromNote,
-              query: queryOf(row),
-              kind: kindOf(row),
-            ));
-          }
+          final query = queryOf(row);
           final kind = kindOf(row);
-          final target = edgeTarget(outcome, kind, fromNote: fromNote);
+          // A note deleted since it queued the link has no row to wait for.
+          if (row.readNullable<String>('path') != null) {
+            final waits = edges.waiting(query, kind, fromNote: fromNote);
+            if (waits != null) waiting.add(waits);
+          }
+          final target = edges.target(query, kind, fromNote: fromNote);
           if (target == null) continue;
           await _db.customInsert(
             'INSERT OR IGNORE INTO note_links (from_note, to_note, kind) '
@@ -112,7 +109,8 @@ final class PendingLinkQueue {
           'DELETE FROM pending_links WHERE rowid <= ?',
           [last],
         );
-        // Dead links are kept for the note that answers them later (#974).
+        // Dead links are kept for the note that answers them later (#974), and
+        // the uses of files (#1579).
         await _store.dangling.keep(waiting);
       });
     }

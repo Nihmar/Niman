@@ -2,6 +2,8 @@
 library;
 
 import 'package:drift/drift.dart';
+import 'package:niman/src/core/files.dart' show isMarkdownNote;
+import 'package:niman/src/db/dao.dart' show subtreePathRange;
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/link_edge.dart';
 import 'package:niman/src/links/link_kind.dart';
@@ -9,8 +11,14 @@ import 'package:niman/src/links/resolver.dart';
 
 /// A link target a note holds that no note answered: the note it is written
 /// in, the target text as written, the link form, and where the note sits
-/// (a `..` walks from its folder).
-typedef WaitingLink = ({int noteId, LinkQuery query, LinkKind kind});
+/// (a `..` walks from its folder). Or one that names a file, which is kept
+/// also when it is `found` (#1579).
+typedef WaitingLink = ({
+  int noteId,
+  LinkQuery query,
+  LinkKind kind,
+  bool found,
+});
 
 /// Keeps the targets no note answers when a note is indexed, and turns them
 /// into `note_links` edges when a note that answers them appears (#974).
@@ -26,6 +34,12 @@ typedef WaitingLink = ({int noteId, LinkQuery query, LinkKind kind});
 /// them ([appeared]) and settled in one go ([flush]) by whoever finished a
 /// write — a bound on how many are kept makes a bulk write fall back to
 /// [resolveAll], so a first index of a million notes holds no set of them.
+///
+/// A link or a use that names a file is kept also when the file is there
+/// (#1579). A moved note is told by its digest and keeps its row and the edges
+/// to it; a file has none, so its row goes and another is made, and the edges
+/// to it with them. The note, unchanged, is not read again: the text kept here
+/// is what says it named the file.
 final class DanglingLinkStore {
   /// Creates the store over [_db].
   new(this._db);
@@ -51,6 +65,43 @@ final class DanglingLinkStore {
     if (_appeared.length > _stemBound) {
       _appeared.clear();
       _overflowed = true;
+    }
+  }
+
+  /// The files at [path] and under it are about to go, and the edges to them:
+  /// the uses that named one wait again, and are asked about at the next
+  /// [flush] — a file of the same name that stays, or that was just made
+  /// elsewhere, may answer them (#1579).
+  Future<void> filesGo(String path) async {
+    final range = subtreePathRange(path);
+    final args = [
+      Variable<String>(path),
+      Variable<String>(range.from),
+      Variable<String>(range.to),
+    ];
+    const files =
+        'SELECT id FROM notes WHERE (path = ?1 OR (path >= ?2 AND path < ?3)) '
+        'AND ${IndexDatabase.filesWhere}';
+    await _db.customUpdate(
+      'UPDATE dangling_links SET found = 0 WHERE rowid IN '
+      '(SELECT d.rowid FROM note_links l '
+      'JOIN note_stems s ON s.note_id = l.to_note '
+      'JOIN dangling_links d ON d.note_id = l.from_note '
+      'AND d.kind = l.kind AND d.stem = s.stem '
+      'WHERE l.to_note IN ($files))',
+      variables: args,
+      updates: {_db.danglingLinks},
+    );
+    final rows = await _db
+        .customSelect(
+          'SELECT DISTINCT stem FROM note_stems WHERE note_id IN ($files) '
+          'LIMIT ${_stemBound + 1}',
+          variables: args,
+          readsFrom: {_db.notes, _db.noteStems},
+        )
+        .get();
+    for (final row in rows) {
+      appeared(row.read<String>('stem'));
     }
   }
 
@@ -88,6 +139,7 @@ final class DanglingLinkStore {
             stem: stem,
             target: link.query.target,
             kind: link.kind.name,
+            found: link.found,
           ),
     ];
     if (rows.isEmpty) return;
@@ -132,6 +184,7 @@ final class DanglingLinkStore {
             'FROM dangling_links d JOIN notes n ON n.id = d.note_id '
             'WHERE d.rowid > ?1 AND EXISTS '
             '(SELECT 1 FROM note_stems s WHERE s.stem = d.stem) '
+            'AND d.found = 0 '
             'ORDER BY d.rowid LIMIT $_page',
             variables: [Variable<int>(after)],
             readsFrom: {_db.danglingLinks, _db.notes, _db.noteStems},
@@ -150,7 +203,8 @@ final class DanglingLinkStore {
       'SELECT d.rowid AS rid, d.note_id AS note_id, d.target AS target, '
       'd.kind AS kind, n.path AS path '
       'FROM dangling_links d JOIN notes n ON n.id = d.note_id '
-      'WHERE d.stem = ?1 AND d.rowid > ?2 ORDER BY d.rowid LIMIT $_page';
+      'WHERE d.stem = ?1 AND d.rowid > ?2 AND d.found = 0 '
+      'ORDER BY d.rowid LIMIT $_page';
 
   /// Resolves [rows] and writes the edge of each that a note answers now.
   Future<void> _resolve(List<QueryRow> rows) async {
@@ -160,17 +214,25 @@ final class DanglingLinkStore {
       from: row.read<String>('path'),
       markdown: kindOf(row).markdown,
     );
-    final resolved = await LinkResolver(_db)
-        .resolveQueries({for (final row in rows) queryOf(row)});
+    final edges = await LinkEdges.of(LinkResolver(_db), [
+      for (final row in rows) (queryOf(row), kindOf(row)),
+    ]);
     await _db.transaction(() async {
       for (final row in rows) {
         final fromNote = row.read<int>('note_id');
-        final target = edgeTarget(
-          resolved[queryOf(row)],
+        final target = edges.target(
+          queryOf(row),
           kindOf(row),
           fromNote: fromNote,
         );
         if (target == null) continue;
+        if (!isMarkdownNote(target.name)) {
+          await _db.customUpdate(
+            'UPDATE dangling_links SET found = 1 WHERE rowid = ?',
+            variables: [Variable<int>(row.read<int>('rid'))],
+            updates: {_db.danglingLinks},
+          );
+        }
         await _db.customInsert(
           'INSERT OR IGNORE INTO note_links (from_note, to_note, kind) '
           'VALUES (?, ?, ?)',

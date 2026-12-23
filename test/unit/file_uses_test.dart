@@ -7,11 +7,13 @@ import 'dart:io';
 import 'package:drift/drift.dart' show Variable;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/annotations/companion_notes.dart';
 import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkUpdate;
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
 import 'package:niman/src/library/note_ops.dart';
+import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/search/query/query_parser.dart';
 import 'package:niman/src/search/search_repo.dart';
 import 'package:path/path.dart' as p;
@@ -365,6 +367,200 @@ void main() {
       expect(await usesOf('A/map.png'), isEmpty);
       expect(await usesOf('B/map.png'), ['B/Trip.md html', 'B/Trip.md prop']);
     });
+  });
+
+  // A file has no digest to be told by: moved, its row is another one, and a
+  // note that names it by its name alone is right as it is, so it is not read
+  // again.
+  group('a file named by its name alone', () {
+    const all = ['Html.md html', 'Md.md md', 'Prop.md prop', 'Wiki.md wiki'];
+
+    setUp(() async {
+      write('Old/map.png', 'the map');
+      write('New/other.png');
+      write('Html.md', '<img src="map.png">\n');
+      write('Md.md', '![](map.png)\n');
+      write('Prop.md', '---\ncover: map.png\n---\n');
+      write('Wiki.md', '![[map.png]]\n');
+      await indexer.fullScan(root.path);
+      expect(await usesOf('Old/map.png'), all);
+    });
+
+    test('keeps its uses when it moves, and a rename follows them', () async {
+      await move('Old/map.png', 'New');
+      expect(read('Html.md'), '<img src="map.png">\n');
+      expect(await usesOf('New/map.png'), all);
+
+      await rename('New/map.png', 'plan.png');
+      expect(read('Html.md'), '<img src="New/plan.png">\n');
+      expect(read('Md.md'), '![](New/plan.png)\n');
+      expect(read('Prop.md'), '---\ncover: New/plan.png\n---\n');
+      expect(read('Wiki.md'), '![[plan.png]]\n');
+      expect(await usesOf('New/plan.png'), all);
+    });
+
+    test('keeps them when another program moves it', () async {
+      final file = File(p.join(root.path, 'Old', 'map.png'))
+        ..renameSync(p.join(root.path, 'New', 'map.png'));
+      await indexer.applyEvents(root.path, [
+        file.path,
+        p.join(root.path, 'New', 'map.png'),
+      ]);
+      expect(await usesOf('New/map.png'), all);
+
+      File(p.join(root.path, 'New', 'map.png'))
+          .renameSync(p.join(root.path, 'Old', 'map.png'));
+      await indexer.fullScan(root.path);
+      expect(await usesOf('Old/map.png'), all);
+    });
+
+    test('has them again when it is deleted and put back', () async {
+      final path = p.join(root.path, 'Old', 'map.png');
+      File(path).deleteSync();
+      await indexer.applyEvents(root.path, [path]);
+      expect(await db.select(db.noteLinks).get(), isEmpty);
+
+      write('Old/map.png', 'the map');
+      await indexer.applyEvents(root.path, [path]);
+      expect(await usesOf('Old/map.png'), all);
+    });
+
+    test('has them once its namesake is gone', () async {
+      write('New/map.png', 'another');
+      write('Late.md', '![[map.png]]\n');
+      await indexer.fullScan(root.path);
+      expect(await usesOf('New/map.png'), isEmpty);
+      expect(await usesOf('Old/map.png'), all, reason: 'two could be named');
+
+      final path = p.join(root.path, 'Old', 'map.png');
+      File(path).deleteSync();
+      await indexer.applyEvents(root.path, [path]);
+      expect(await usesOf('New/map.png'), [
+        'Html.md html',
+        'Late.md wiki',
+        ...all.skip(1),
+      ]);
+    });
+
+    test('is told from another of its name the note names too', () async {
+      write('New/map.png', 'another');
+      write('Two.md', '---\na: map.png\nb: /New/map.png\n---\n');
+      write('map.png', 'at the root');
+      await indexer.fullScan(root.path);
+      expect(await usesOf('map.png'), ['Two.md prop']);
+
+      final path = p.join(root.path, 'map.png');
+      File(path).renameSync(p.join(root.path, 'Old', 'plan.png'));
+      File(p.join(root.path, 'Old', 'map.png')).deleteSync();
+      write('Last/map.png');
+      File(p.join(root.path, 'New', 'map.png')).deleteSync();
+      await indexer.fullScan(root.path);
+      expect(await usesOf('Last/map.png'), [
+        ...all.take(3),
+        'Two.md prop',
+        'Wiki.md wiki',
+      ]);
+    });
+
+    test('costs a folder move nothing for the uses it has', () async {
+      write('Trips/A.md', '![](map.png)\n');
+      write('Trips/map.png');
+      await indexer.fullScan(root.path);
+      var reads = 0;
+      indexer.onProgress = (_) => reads++;
+      final from = Directory(p.join(root.path, 'Trips'))
+        ..renameSync(p.join(root.path, 'Travel'));
+      await indexer.relocateFolder(
+        root.path,
+        from.path,
+        p.join(root.path, 'Travel'),
+      );
+      expect(reads, 0);
+      expect(await usesOf('Travel/map.png'), ['Travel/A.md md']);
+    });
+  });
+
+  group('a wikilink in a property', () {
+    test('is the name its readers take it for', () async {
+      write('scan.png');
+      write('A/scan.png');
+      write('A/Note.md', '---\nannotates: "[[scan.png]]"\n---\n');
+      write('A/Path.md', '---\ncover: scan.png\n---\n');
+      await indexer.fullScan(root.path);
+      expect(await usesOf('scan.png'), ['A/Note.md propWiki']);
+      expect(await usesOf('A/scan.png'), ['A/Path.md prop']);
+      final companion = await LinkResolver(db).resolveQueries([
+        CompanionNotes.queryOf('[[scan.png]]', from: 'A/Note.md'),
+      ]);
+      expect(
+        (companion.values.single as ResolvedNote).note.path,
+        'scan.png',
+        reason: 'one rule for the index and for the companions',
+      );
+
+      await rename('scan.png', 'page.png');
+      expect(read('A/Note.md'), '---\nannotates: "[[page.png]]"\n---\n');
+      expect(read('A/Path.md'), '---\ncover: scan.png\n---\n');
+    });
+
+    test('of two files of the name is the one beside the note', () async {
+      write('A/scan.png');
+      write('B/scan.png');
+      write('C/other.png');
+      const text = '---\nocr: "[[scan.png]]"\n---\n![[scan.png]]\n';
+      write('A/scan.ocr.md', text);
+      write('B/scan.ocr.md', text);
+      await indexer.fullScan(root.path);
+      expect(await usesOf('A/scan.png'), [
+        'A/scan.ocr.md propWiki',
+        'A/scan.ocr.md wiki',
+      ]);
+
+      await move('A/scan.png', 'C');
+
+      expect(
+        read('A/scan.ocr.md'),
+        '---\nocr: "[[C/scan.png]]"\n---\n![[C/scan.png]]\n',
+        reason: 'the name alone would be the other one',
+      );
+      expect(read('B/scan.ocr.md'), text);
+      expect(await usesOf('C/scan.png'), [
+        'A/scan.ocr.md propWiki',
+        'A/scan.ocr.md wiki',
+      ]);
+
+      await move('B/scan.ocr.md', 'C');
+      expect(await usesOf('B/scan.png'), isEmpty);
+    });
+  });
+
+  test('a note of the name of a file does not hide the file', () async {
+    write('assets/map.png');
+    write('assets/map.png.md');
+    write(
+      'A.md',
+      '---\ncover: map.png\nocr: "[[map.png]]"\n---\n<img src="map.png">\n\n'
+          '![[map.png]] [[map.png.md]]\n',
+    );
+    await indexer.fullScan(root.path);
+    const all = ['A.md html', 'A.md prop', 'A.md propWiki', 'A.md wiki'];
+    expect(await usesOf('assets/map.png'), all);
+    expect(await usesOf('assets/map.png.md'), ['A.md wiki']);
+
+    await rename('assets/map.png', 'plan.png');
+
+    expect(
+      read('A.md'),
+      '---\ncover: assets/plan.png\nocr: "[[plan.png]]"\n---\n'
+      '<img src="assets/plan.png">\n\n![[plan.png]] [[map.png.md]]\n',
+    );
+    expect(await usesOf('assets/plan.png'), all);
+  });
+
+  test('dates and numbers of a property wait for no file', () async {
+    write('A.md', '---\ndate: 23.12.2026\nversion: 1.2.3\nsize: 1.5\n---\n');
+    await indexer.fullScan(root.path);
+    expect(await db.select(db.danglingLinks).get(), isEmpty);
   });
 
   test('the files of a library are read without its notes', () async {

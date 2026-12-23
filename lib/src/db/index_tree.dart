@@ -509,7 +509,7 @@ final class IndexTree {
       // passed can still pair (#302).
       goneLeft.add(rel);
       if (deferDeletes) continue;
-      await _dao.deleteSubtree(rel);
+      await _store.prune(rel);
       removed.add(rel);
       wrote = true;
     }
