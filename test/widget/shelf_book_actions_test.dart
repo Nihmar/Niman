@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart' show SemanticsNode;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/epub/edit/epub_edit_refusal.dart';
+import 'package:niman/src/epub/rewrite/epub_rewrite_result.dart';
 import 'package:niman/src/shelf/book_kind.dart';
 import 'package:niman/src/shelf/grid/shelf_filter.dart';
 import 'package:niman/src/shelf/grid/shelf_item.dart';
@@ -284,6 +286,31 @@ void main() {
       },
       variant: _windows,
     );
+
+    testWidgets('an EPUB that takes no change has both greyed, with why', (
+      tester,
+    ) async {
+      await boot(tester);
+      batch.bars[path(0)] = const EpubNotRewritten(
+        EpubRewriteProblem.refused,
+        refusal: EpubEditRefusal.signed,
+      );
+      await rightClick(tester, tile(0));
+      for (final entry in ['edit', 'cover']) {
+        final row = tester.widget<ListTile>(key('shelf-menu-$entry'));
+        expect(row.enabled, isFalse, reason: entry);
+        expect(
+          find.descendant(
+            of: key('shelf-menu-$entry'),
+            matching: find.text(AppStrings.epubEditSigned),
+          ),
+          findsOne,
+        );
+      }
+      await tap(tester, key('shelf-menu-open'));
+      await rightClick(tester, tile(1));
+      expect(tester.widget<ListTile>(key('shelf-menu-edit')).enabled, isTrue);
+    }, variant: _windows);
 
     testWidgets('held on a phone is a sheet with the title of the book', (
       tester,

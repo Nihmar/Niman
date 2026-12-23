@@ -423,8 +423,11 @@ void main() {
     addTearDown(listening.cancel);
 
     await tester.tap(tile('Zeno.epub'), buttons: kSecondaryButton);
+    // Whether the book takes a change is read from its file first.
+    final star = find.byKey(const Key('local-book-star-4'));
+    await until(tester, () => star.evaluate().isNotEmpty);
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('local-book-star-4')));
+    await tester.tap(star);
     await until(tester, () => !place.bookActions.busy.value);
     expect(await fx.session.readNote(note('Zeno')), contains('rating: 4'));
 

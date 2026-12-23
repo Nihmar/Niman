@@ -55,6 +55,7 @@ final class ShelfBookMenuSubject {
     required this.isRewritable,
     required this.annotates,
     required this.trash,
+    this.rewriteBar,
   }) : single = true,
        offersRead = !read,
        offersUnread = read;
@@ -67,6 +68,7 @@ final class ShelfBookMenuSubject {
     required this.trash,
   }) : single = false,
        isRewritable = false,
+       rewriteBar = null,
        rating = null,
        offersRead = true,
        offersUnread = true;
@@ -89,6 +91,9 @@ final class ShelfBookMenuSubject {
   /// Whether **Edit details…** and **Set cover…** are there: for a book that
   /// can be written again with a change.
   final bool isRewritable;
+
+  /// Why the book would not take either now: they are greyed with it.
+  final String? rewriteBar;
 
   /// Whether the library annotates: without it a book has neither stars nor a
   /// read mark to give.
@@ -196,11 +201,13 @@ List<Widget> _entries(BuildContext context, ShelfBookMenuSubject subject) {
           ShelfBookAction.edit,
           Icons.edit_outlined,
           AppStrings.epubDetailsMenu,
+          why: subject.rewriteBar,
         ),
         entry(
           ShelfBookAction.cover,
           Icons.image_outlined,
           AppStrings.epubCoverMenu,
+          why: subject.rewriteBar,
         ),
       ],
       if (subject.single)

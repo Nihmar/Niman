@@ -74,6 +74,29 @@ Future<EpubRewriteResult> rewriteEpub({
   }
 }
 
+/// Why the book at [relativePath] of the library at [root] would not take a
+/// change now, for its commands to be greyed with it; null when it would. Of
+/// the book, only its zip's directory and its `META-INF/` are read. Never
+/// throws.
+Future<EpubNotRewritten?> epubRewriteBar({
+  required String root,
+  required String relativePath,
+  EpubDrafts drafts = const EpubDrafts.device(),
+}) async {
+  try {
+    if (await epubHasUnsavedChanges(root, relativePath, drafts)) {
+      return const EpubNotRewritten(EpubRewriteProblem.unsavedChanges);
+    }
+    await _checked(epubPathIn(root, relativePath));
+    return null;
+  } on Object catch (error) {
+    return epubNotRewritten(error);
+  }
+}
+
+/// [mustBeRewritable] on an isolate: a function of its own, as [_prepared].
+Future<void> _checked(String path) => Isolate.run(() => mustBeRewritable(path));
+
 /// The file of the book at [relativePath] of the library at [root].
 String epubPathIn(String root, String relativePath) =>
     p.joinAll([root, ...p.url.split(relativePath)]);

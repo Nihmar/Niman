@@ -14,6 +14,7 @@ import 'package:niman/src/ui/shelf/book/local_book_review_section.dart';
 import 'package:niman/src/ui/shelf/book/local_book_state_line.dart';
 import 'package:niman/src/ui/shelf/book_cover.dart';
 import 'package:niman/src/ui/shelf/book_cover_tile.dart';
+import 'package:niman/src/ui/shelf/rewrite/book_rewrite_words.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 
@@ -157,6 +158,10 @@ final class LocalBookHead extends StatelessWidget {
       onToggleRead: () => unawaited(c.markRead(read: !c.isRead)),
       onEditDetails: onEditDetails,
       onSetCover: onSetCover,
+      rewriteBar: switch (c.rewriteBar) {
+        final bar? => bookRewriteFailureWords(bar),
+        null => null,
+      },
     );
     final rating = c.annotates
         ? LocalBookRating(
