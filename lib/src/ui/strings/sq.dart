@@ -966,6 +966,11 @@ final class AlbanianStrings extends Strings {
       count == 1 ? '1 anotim ndjek tekstin' : '$count anotime ndjekin tekstin';
 
   @override
+  String epubReviewBookmarks(int count) => count == 1
+      ? '1 faqerojtës ndjek tekstin'
+      : '$count faqerojtës ndjekin tekstin';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? '1 lidhje për këtë libër përditësohet'
       : '$count lidhje për këtë libër përditësohen';
@@ -3492,6 +3497,38 @@ final class AlbanianStrings extends Strings {
   String get annotationOpenNote => 'Hap shënimin';
   @override
   String get annotationFailed => 'Anotimi nuk mund të ruhej';
+
+  @override
+  String get bookmarks => 'Faqerojtësit';
+
+  @override
+  String get bookmark => 'Faqerojtës';
+
+  @override
+  String get bookmarkAdd => 'Vendos një faqerojtës këtu';
+
+  @override
+  String get bookmarkRemove => 'Hiq faqerojtësin';
+
+  @override
+  String get bookmarkRemoved => 'Faqerojtësi u hoq';
+
+  @override
+  String get bookmarkFailed => 'Faqerojtësi nuk u ruajt dot';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Shtojeni në bibliotekë që të mbani faqerojtës.';
+
+  @override
+  String get bookmarksFilter => 'Filtro faqerojtësit';
+
+  @override
+  String get bookmarksEmpty =>
+      'Ende s’ka faqerojtës. Butoni i faqerojtësit ruan vendin që po lexoni.';
+
+  @override
+  String get bookmarkRename => 'Riemërto faqerojtësin';
 
   @override
   String get movedToTrash => 'U zhvendos në kosh';

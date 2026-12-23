@@ -982,6 +982,13 @@ final class SlovakStrings extends Strings {
       : '$count anotácií sleduje text';
 
   @override
+  String epubReviewBookmarks(int count) => count == 1
+      ? '$count záložka sleduje text'
+      : count >= 2 && count <= 4
+      ? '$count záložky sledujú text'
+      : '$count záložiek sleduje text';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? 'Aktualizuje sa $count odkaz na túto knihu'
       : count >= 2 && count <= 4
@@ -3493,6 +3500,38 @@ final class SlovakStrings extends Strings {
   String get annotationOpenNote => 'Otvoriť poznámku';
   @override
   String get annotationFailed => 'Anotáciu sa nepodarilo uložiť';
+
+  @override
+  String get bookmarks => 'Záložky';
+
+  @override
+  String get bookmark => 'Záložka';
+
+  @override
+  String get bookmarkAdd => 'Pridať sem záložku';
+
+  @override
+  String get bookmarkRemove => 'Odstrániť záložku';
+
+  @override
+  String get bookmarkRemoved => 'Záložka odstránená';
+
+  @override
+  String get bookmarkFailed => 'Záložku sa nepodarilo uložiť';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Pridajte do knižnice, aby ste mohli ukladať záložky.';
+
+  @override
+  String get bookmarksFilter => 'Filtrovať záložky';
+
+  @override
+  String get bookmarksEmpty =>
+      'Zatiaľ žiadne záložky. Tlačidlo záložky uloží miesto, ktoré čítate.';
+
+  @override
+  String get bookmarkRename => 'Premenovať záložku';
 
   @override
   String get movedToTrash => 'Presunuté do koša';

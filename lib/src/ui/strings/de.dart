@@ -994,6 +994,11 @@ final class GermanStrings extends Strings {
       : '$count Anmerkungen folgen dem Text';
 
   @override
+  String epubReviewBookmarks(int count) => count == 1
+      ? '1 Lesezeichen folgt dem Text'
+      : '$count Lesezeichen folgen dem Text';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? '1 Link auf dieses Buch wird aktualisiert'
       : '$count Links auf dieses Buch werden aktualisiert';
@@ -3560,6 +3565,40 @@ final class GermanStrings extends Strings {
   @override
   String get annotationFailed =>
       'Die Anmerkung konnte nicht gespeichert werden';
+
+  @override
+  String get bookmarks => 'Lesezeichen';
+
+  @override
+  String get bookmark => 'Lesezeichen';
+
+  @override
+  String get bookmarkAdd => 'Hier ein Lesezeichen setzen';
+
+  @override
+  String get bookmarkRemove => 'Lesezeichen entfernen';
+
+  @override
+  String get bookmarkRemoved => 'Lesezeichen entfernt';
+
+  @override
+  String get bookmarkFailed =>
+      'Das Lesezeichen konnte nicht gespeichert werden';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Zur Bibliothek hinzufügen, um Lesezeichen zu speichern.';
+
+  @override
+  String get bookmarksFilter => 'Lesezeichen filtern';
+
+  @override
+  String get bookmarksEmpty =>
+      'Noch keine Lesezeichen. Die Lesezeichen-Taste merkt sich die Stelle, '
+      'die du gerade liest.';
+
+  @override
+  String get bookmarkRename => 'Lesezeichen umbenennen';
 
   @override
   String get movedToTrash => 'In den Papierkorb verschoben';

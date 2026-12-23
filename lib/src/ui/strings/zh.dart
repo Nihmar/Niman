@@ -849,6 +849,9 @@ final class ChineseStrings extends Strings {
   String epubReviewAnnotations(int count) => '$count 条批注跟随文本';
 
   @override
+  String epubReviewBookmarks(int count) => '$count 个书签跟随文本';
+
+  @override
   String epubReviewLinks(int count) => '指向本书的 $count 个链接会更新';
 
   @override
@@ -3113,6 +3116,36 @@ final class ChineseStrings extends Strings {
   String get annotationOpenNote => '打开笔记';
   @override
   String get annotationFailed => '无法保存批注';
+
+  @override
+  String get bookmarks => '书签';
+
+  @override
+  String get bookmark => '书签';
+
+  @override
+  String get bookmarkAdd => '在此处添加书签';
+
+  @override
+  String get bookmarkRemove => '移除书签';
+
+  @override
+  String get bookmarkRemoved => '已移除书签';
+
+  @override
+  String get bookmarkFailed => '无法保存书签';
+
+  @override
+  String get bookmarkNeedsLibrary => '添加到资料库后即可保存书签。';
+
+  @override
+  String get bookmarksFilter => '筛选书签';
+
+  @override
+  String get bookmarksEmpty => '还没有书签。书签按钮会记住您正在阅读的位置。';
+
+  @override
+  String get bookmarkRename => '重命名书签';
 
   @override
   String get movedToTrash => '已移入回收站';

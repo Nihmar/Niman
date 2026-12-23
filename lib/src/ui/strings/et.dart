@@ -954,6 +954,11 @@ final class EstonianStrings extends Strings {
       count == 1 ? '1 märkus järgib teksti' : '$count märkust järgivad teksti';
 
   @override
+  String epubReviewBookmarks(int count) => count == 1
+      ? '1 järjehoidja järgib teksti'
+      : '$count järjehoidjat järgivad teksti';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? '1 viide sellele raamatule uuendatakse'
       : '$count viidet sellele raamatule uuendatakse';
@@ -3434,6 +3439,38 @@ final class EstonianStrings extends Strings {
   String get annotationOpenNote => 'Ava märge';
   @override
   String get annotationFailed => 'Märkust ei õnnestunud salvestada';
+
+  @override
+  String get bookmarks => 'Järjehoidjad';
+
+  @override
+  String get bookmark => 'Järjehoidja';
+
+  @override
+  String get bookmarkAdd => 'Lisa siia järjehoidja';
+
+  @override
+  String get bookmarkRemove => 'Eemalda järjehoidja';
+
+  @override
+  String get bookmarkRemoved => 'Järjehoidja eemaldatud';
+
+  @override
+  String get bookmarkFailed => 'Järjehoidjat ei saanud salvestada';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Järjehoidjate hoidmiseks lisa see kogusse.';
+
+  @override
+  String get bookmarksFilter => 'Filtreeri järjehoidjaid';
+
+  @override
+  String get bookmarksEmpty =>
+      'Järjehoidjaid veel pole. Järjehoidja nupp jätab meelde koha, mida loed.';
+
+  @override
+  String get bookmarkRename => 'Nimeta järjehoidja ümber';
 
   @override
   String get movedToTrash => 'Liigutatud prügikastu';

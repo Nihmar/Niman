@@ -962,6 +962,11 @@ final class FinnishStrings extends Strings {
       : '$count merkintää seuraa tekstiä';
 
   @override
+  String epubReviewBookmarks(int count) => count == 1
+      ? '1 kirjanmerkki seuraa tekstiä'
+      : '$count kirjanmerkkiä seuraa tekstiä';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? '1 tähän kirjaan osoittava linkki päivitetään'
       : '$count tähän kirjaan osoittavaa linkkiä päivitetään';
@@ -3493,6 +3498,38 @@ final class FinnishStrings extends Strings {
   String get annotationOpenNote => 'Avaa muistiinpano';
   @override
   String get annotationFailed => 'Merkintää ei voitu tallentaa';
+
+  @override
+  String get bookmarks => 'Kirjanmerkit';
+
+  @override
+  String get bookmark => 'Kirjanmerkki';
+
+  @override
+  String get bookmarkAdd => 'Lisää kirjanmerkki tähän';
+
+  @override
+  String get bookmarkRemove => 'Poista kirjanmerkki';
+
+  @override
+  String get bookmarkRemoved => 'Kirjanmerkki poistettu';
+
+  @override
+  String get bookmarkFailed => 'Kirjanmerkkiä ei voitu tallentaa';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Lisää kirjastoon, jotta voit säilyttää kirjanmerkkejä.';
+
+  @override
+  String get bookmarksFilter => 'Suodata kirjanmerkkejä';
+
+  @override
+  String get bookmarksEmpty =>
+      'Ei vielä kirjanmerkkejä. Kirjanmerkkipainike muistaa kohdan, jota luet.';
+
+  @override
+  String get bookmarkRename => 'Nimeä kirjanmerkki uudelleen';
 
   @override
   String get movedToTrash => 'Siirretty koriin';

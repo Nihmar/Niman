@@ -964,6 +964,11 @@ final class DanishStrings extends Strings {
       : '$count annoteringer følger teksten';
 
   @override
+  String epubReviewBookmarks(int count) => count == 1
+      ? '1 bogmærke følger teksten'
+      : '$count bogmærker følger teksten';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? '1 link til denne bog opdateres'
       : '$count links til denne bog opdateres';
@@ -3454,6 +3459,38 @@ final class DanishStrings extends Strings {
   String get annotationOpenNote => 'Åbn note';
   @override
   String get annotationFailed => 'Annoteringen kunne ikke gemmes';
+
+  @override
+  String get bookmarks => 'Bogmærker';
+
+  @override
+  String get bookmark => 'Bogmærke';
+
+  @override
+  String get bookmarkAdd => 'Sæt et bogmærke her';
+
+  @override
+  String get bookmarkRemove => 'Fjern bogmærket';
+
+  @override
+  String get bookmarkRemoved => 'Bogmærket er fjernet';
+
+  @override
+  String get bookmarkFailed => 'Bogmærket kunne ikke gemmes';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Føj til biblioteket for at gemme bogmærker.';
+
+  @override
+  String get bookmarksFilter => 'Filtrér bogmærker';
+
+  @override
+  String get bookmarksEmpty =>
+      'Ingen bogmærker endnu. Bogmærkeknappen gemmer det sted, du læser.';
+
+  @override
+  String get bookmarkRename => 'Omdøb bogmærket';
 
   @override
   String get movedToTrash => 'Flyttet til affald';

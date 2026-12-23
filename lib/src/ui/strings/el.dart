@@ -1003,6 +1003,11 @@ final class GreekStrings extends Strings {
       : '$count σχολιασμοί ακολουθούν το κείμενο';
 
   @override
+  String epubReviewBookmarks(int count) => count == 1
+      ? '1 σελιδοδείκτης ακολουθεί το κείμενο'
+      : '$count σελιδοδείκτες ακολουθούν το κείμενο';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? '1 σύνδεσμος προς αυτό το βιβλίο ενημερώνεται'
       : '$count σύνδεσμοι προς αυτό το βιβλίο ενημερώνονται';
@@ -3602,6 +3607,39 @@ final class GreekStrings extends Strings {
   String get annotationOpenNote => 'Άνοιγμα σημείωσης';
   @override
   String get annotationFailed => 'Δεν ήταν δυνατή η αποθήκευση του σχολιασμού';
+
+  @override
+  String get bookmarks => 'Σελιδοδείκτες';
+
+  @override
+  String get bookmark => 'Σελιδοδείκτης';
+
+  @override
+  String get bookmarkAdd => 'Προσθήκη σελιδοδείκτη εδώ';
+
+  @override
+  String get bookmarkRemove => 'Αφαίρεση σελιδοδείκτη';
+
+  @override
+  String get bookmarkRemoved => 'Ο σελιδοδείκτης αφαιρέθηκε';
+
+  @override
+  String get bookmarkFailed => 'Δεν ήταν δυνατή η αποθήκευση του σελιδοδείκτη';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Προσθέστε το στη βιβλιοθήκη για να κρατάτε σελιδοδείκτες.';
+
+  @override
+  String get bookmarksFilter => 'Φίλτρο σελιδοδεικτών';
+
+  @override
+  String get bookmarksEmpty =>
+      'Δεν υπάρχουν ακόμη σελιδοδείκτες. Το κουμπί του σελιδοδείκτη κρατά το '
+      'σημείο που διαβάζετε.';
+
+  @override
+  String get bookmarkRename => 'Μετονομασία σελιδοδείκτη';
 
   @override
   String get movedToTrash => 'Μετακινήθηκε στη σκουπιδιέρα';

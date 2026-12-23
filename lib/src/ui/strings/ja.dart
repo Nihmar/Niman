@@ -856,6 +856,9 @@ final class JapaneseStrings extends Strings {
   String epubReviewAnnotations(int count) => '$count 件の注釈がテキストに追従します';
 
   @override
+  String epubReviewBookmarks(int count) => '$count 件のブックマークがテキストに追従します';
+
+  @override
   String epubReviewLinks(int count) => 'この本へのリンク $count 件を更新します';
 
   @override
@@ -3179,6 +3182,36 @@ final class JapaneseStrings extends Strings {
   String get annotationOpenNote => 'ノートを開く';
   @override
   String get annotationFailed => '注釈を保存できませんでした';
+
+  @override
+  String get bookmarks => 'ブックマーク';
+
+  @override
+  String get bookmark => 'ブックマーク';
+
+  @override
+  String get bookmarkAdd => 'ここにブックマークを付ける';
+
+  @override
+  String get bookmarkRemove => 'ブックマークを外す';
+
+  @override
+  String get bookmarkRemoved => 'ブックマークを外しました';
+
+  @override
+  String get bookmarkFailed => 'ブックマークを保存できませんでした';
+
+  @override
+  String get bookmarkNeedsLibrary => 'ブックマークを付けるには、ライブラリに追加してください。';
+
+  @override
+  String get bookmarksFilter => 'ブックマークを絞り込む';
+
+  @override
+  String get bookmarksEmpty => 'まだブックマークはありません。ブックマークボタンで、読んでいる場所を残せます。';
+
+  @override
+  String get bookmarkRename => 'ブックマークの名前を変更';
 
   @override
   String get movedToTrash => 'ごみ箱に移動しました';

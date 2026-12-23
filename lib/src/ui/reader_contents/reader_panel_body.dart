@@ -1,12 +1,14 @@
-/// What the reader's panel holds, in the surface it stands on: the contents
-/// or the pages, whichever [ReaderContents] says shows.
+/// What the reader's panel holds, in the surface it stands on: the contents,
+/// the bookmarks or the pages, whichever [ReaderContents] says shows.
 library;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/reader_contents/reader_bookmarks_view.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents_view.dart';
 import 'package:niman/src/ui/reader_contents/reader_pages_view.dart';
+import 'package:niman/src/ui/reader_contents/reader_panel_switch.dart';
 
 /// The surface the panel is drawn on.
 enum ReaderPanelSurface {
@@ -55,13 +57,27 @@ final class ReaderPanelBody extends StatelessWidget {
           : const SizedBox.shrink();
     }
     final keyboard = contents.takeKeyboard() && pointerDense(look);
+    final bookmarks = contents.bookmarks;
+    final switcher = bookmarks == null || part == ReaderPanelPart.pages
+        ? null
+        : ReaderPanelSwitch(part: part, onPick: contents.swap);
     final view = switch (part) {
       ReaderPanelPart.contents => ReaderContentsView(
         entries: contents.entries,
         current: contents.current,
         edit: contents.edit,
+        switcher: switcher,
         keyboard: keyboard,
         onPick: contents.pick,
+        onLeave: contents.leave,
+        onClose: contents.close,
+        foot: foot,
+      ),
+      ReaderPanelPart.bookmarks => ReaderBookmarksView(
+        bookmarks: bookmarks!,
+        switcher: switcher!,
+        keyboard: keyboard,
+        onPick: contents.pickBookmark,
         onLeave: contents.leave,
         onClose: contents.close,
         foot: foot,
@@ -79,7 +95,7 @@ final class ReaderPanelBody extends StatelessWidget {
       ),
     };
     final key = Key(
-      part == ReaderPanelPart.contents ? 'reader-contents' : 'reader-pages',
+      part == ReaderPanelPart.pages ? 'reader-pages' : 'reader-contents',
     );
     return Theme(
       data: look,

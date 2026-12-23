@@ -941,6 +941,11 @@ final class HindiStrings extends Strings {
       : '$count एनोटेशन पाठ के साथ चलते हैं';
 
   @override
+  String epubReviewBookmarks(int count) => count == 1
+      ? '1 बुकमार्क पाठ के साथ चलता है'
+      : '$count बुकमार्क पाठ के साथ चलते हैं';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? 'इस किताब का 1 लिंक अपडेट होता है'
       : 'इस किताब के $count लिंक अपडेट होते हैं';
@@ -3417,6 +3422,39 @@ final class HindiStrings extends Strings {
   String get annotationOpenNote => 'नोट खोलें';
   @override
   String get annotationFailed => 'एनोटेशन सहेजा नहीं जा सका';
+
+  @override
+  String get bookmarks => 'बुकमार्क';
+
+  @override
+  String get bookmark => 'बुकमार्क';
+
+  @override
+  String get bookmarkAdd => 'यहाँ बुकमार्क लगाएँ';
+
+  @override
+  String get bookmarkRemove => 'बुकमार्क हटाएँ';
+
+  @override
+  String get bookmarkRemoved => 'बुकमार्क हटाया गया';
+
+  @override
+  String get bookmarkFailed => 'बुकमार्क सहेजा नहीं जा सका';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'बुकमार्क रखने के लिए इसे लाइब्रेरी में जोड़ें।';
+
+  @override
+  String get bookmarksFilter => 'बुकमार्क फ़िल्टर करें';
+
+  @override
+  String get bookmarksEmpty =>
+      'अभी कोई बुकमार्क नहीं है। बुकमार्क बटन उस जगह को याद रखता है जिसे आप '
+      'पढ़ रहे हैं।';
+
+  @override
+  String get bookmarkRename => 'बुकमार्क का नाम बदलें';
 
   @override
   String get movedToTrash => 'ट्रैश में गया';

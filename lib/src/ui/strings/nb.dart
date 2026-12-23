@@ -964,6 +964,11 @@ final class NorwegianStrings extends Strings {
       : '$count merknader følger teksten';
 
   @override
+  String epubReviewBookmarks(int count) => count == 1
+      ? '1 bokmerke følger teksten'
+      : '$count bokmerker følger teksten';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? '1 lenke til denne boken oppdateres'
       : '$count lenker til denne boken oppdateres';
@@ -3457,6 +3462,38 @@ final class NorwegianStrings extends Strings {
   String get annotationOpenNote => 'Åpne notat';
   @override
   String get annotationFailed => 'Merknaden kunne ikke lagres';
+
+  @override
+  String get bookmarks => 'Bokmerker';
+
+  @override
+  String get bookmark => 'Bokmerke';
+
+  @override
+  String get bookmarkAdd => 'Sett et bokmerke her';
+
+  @override
+  String get bookmarkRemove => 'Fjern bokmerket';
+
+  @override
+  String get bookmarkRemoved => 'Bokmerket er fjernet';
+
+  @override
+  String get bookmarkFailed => 'Bokmerket kunne ikke lagres';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Legg til i biblioteket for å ta vare på bokmerker.';
+
+  @override
+  String get bookmarksFilter => 'Filtrer bokmerker';
+
+  @override
+  String get bookmarksEmpty =>
+      'Ingen bokmerker ennå. Bokmerkeknappen tar vare på stedet du leser.';
+
+  @override
+  String get bookmarkRename => 'Gi bokmerket nytt navn';
 
   @override
   String get movedToTrash => 'Flyttet til papirkorg';

@@ -4,10 +4,9 @@ library;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:niman/src/core/name_sort_key.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents_list.dart';
+import 'package:niman/src/ui/reader_contents/reader_panel_filter.dart';
 import 'package:niman/src/ui/reader_contents/reader_panel_header.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -23,6 +22,7 @@ final class ReaderContentsView extends StatefulWidget {
     required this.onPick,
     required this.onLeave,
     this.edit,
+    this.switcher,
     this.onClose,
     this.keyboard = false,
     this.foot = 0,
@@ -44,6 +44,10 @@ final class ReaderContentsView extends StatefulWidget {
   /// Their editing; null for contents that have none.
   final ReaderContentsEdit? edit;
 
+  /// The switch to the file's bookmarks, in the title's place; null for a file
+  /// that has none to have.
+  final Widget? switcher;
+
   /// The button that closes the contents; null for none.
   final VoidCallback? onClose;
 
@@ -58,141 +62,54 @@ final class ReaderContentsView extends StatefulWidget {
 }
 
 final class _ReaderContentsViewState extends State<ReaderContentsView> {
-  final TextEditingController _filter = TextEditingController();
-  final FocusNode _focus = FocusNode(debugLabel: 'contents filter');
+  late final ReaderPanelFilter _filter = ReaderPanelFilter(
+    textOf: (index) => widget.entries[index].title,
+    isEnabled: (index) => widget.entries[index].enabled,
+    current: () => widget.current.value,
+    onPick: (index) => widget.onPick(index, byKey: true),
+    onLeave: () => widget.onLeave(),
+  );
   static const Key _field = ValueKey('contents filter');
-  final ValueNotifier<int?> _cursor = ValueNotifier<int?>(null);
-
-  late List<int> _all = _every();
-  late List<int> _rows = _all;
-
-  /// The titles as the filter compares them, read once it is used.
-  List<String>? _folded;
-
-  /// The filter as it was last applied.
-  String _query = '';
-
-  List<int> _every() =>
-      List.generate(widget.entries.length, (index) => index, growable: false);
 
   @override
   void initState() {
     super.initState();
-    if (widget.keyboard && _all.isNotEmpty) _focus.requestFocus();
+    _filter.relist(widget.entries.length);
+    if (widget.keyboard && widget.entries.isNotEmpty) {
+      _filter.focus.requestFocus();
+    }
   }
 
   @override
   void didUpdateWidget(ReaderContentsView oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (identical(oldWidget.entries, widget.entries)) return;
-    // Another file's: the filter was of the one before.
-    _filter.clear();
-    _query = '';
-    _folded = null;
-    _rows = _all = _every();
-    _cursor.value = null;
+    _filter.relist(widget.entries.length);
   }
 
   @override
   void dispose() {
     _filter.dispose();
-    _focus.dispose();
-    _cursor.dispose();
     super.dispose();
   }
 
-  /// The entries the filter leaves: those with it in their title, whatever
-  /// their case and their accents.
-  List<int> _matching() {
-    if (_query.isEmpty) return _all;
-    final titles = _folded ??= [
-      for (final entry in widget.entries) foldName(entry.title),
-    ];
-    return [
-      for (final index in _all)
-        if (titles[index].contains(_query)) index,
-    ];
-  }
-
-  void _filtered(String text) {
-    final query = foldName(text).trim();
-    if (query == _query) return;
-    setState(() {
-      _query = query;
-      _rows = _matching();
-    });
-    // Enter goes to the first found, until the arrows say another.
-    _cursor.value = query.isEmpty ? null : _enabledFrom(0, 1);
-  }
-
-  /// The first entry listed, from the row [from] on by [step], there is a
-  /// place to go to; null when there is none.
-  int? _enabledFrom(int from, int step) {
-    for (var row = from; row >= 0 && row < _rows.length; row += step) {
-      if (widget.entries[_rows[row]].enabled) return _rows[row];
-    }
-    return null;
-  }
-
-  /// An arrow: from the row the keys are on, else from the entry read.
-  void _move(int step) {
-    final on = _rows.indexOf(_cursor.value ?? widget.current.value);
-    final next = _enabledFrom(on == -1 ? 0 : on + step, step);
-    if (next != null) _cursor.value = next;
-  }
-
-  void _enter() {
-    final on = _cursor.value;
-    if (on != null) widget.onPick(on, byKey: true);
-  }
-
-  void _escape() {
-    if (_filter.text.isEmpty) return widget.onLeave();
-    _filter.clear();
-    _filtered('');
-  }
-
-  late final Map<ShortcutActivator, VoidCallback> _keys = {
-    const SingleActivator(LogicalKeyboardKey.arrowDown): () => _move(1),
-    const SingleActivator(LogicalKeyboardKey.arrowUp): () => _move(-1),
-    const SingleActivator(LogicalKeyboardKey.escape): _escape,
-  };
-
-  /// The keys are the input method's while it composes a word: the arrows
-  /// choose among its candidates, Esc cancels it.
-  KeyEventResult _onKey(FocusNode node, KeyEvent event) {
-    final composing = _filter.value.composing;
-    if (composing.isValid && !composing.isCollapsed) {
-      return KeyEventResult.ignored;
-    }
-    for (final MapEntry(key: activator, value: run) in _keys.entries) {
-      if (!activator.accepts(event, HardwareKeyboard.instance)) continue;
-      run();
-      return KeyEventResult.handled;
-    }
-    return KeyEventResult.ignored;
-  }
-
   @override
-  Widget build(BuildContext context) => Focus(
-    canRequestFocus: false,
-    skipTraversal: true,
-    onKeyEvent: _onKey,
+  Widget build(BuildContext context) => ReaderPanelFilterKeys(
+    filter: _filter,
     child: LayoutBuilder(
-      builder: (context, box) =>
-          _column(context, headed: box.maxHeight >= _leastHeaded),
+      builder: (context, box) => ListenableBuilder(
+        listenable: _filter,
+        builder: (context, _) =>
+            _column(context, headed: box.maxHeight >= readerPanelLeastHeaded),
+      ),
     ),
   );
-
-  /// The least height the header is shown in: under it, as on a phone on its
-  /// side with the keyboard up, the room is the filter's and the list's.
-  static const double _leastHeaded = 160;
 
   Widget _column(BuildContext context, {required bool headed}) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       if (headed) _header(context),
-      if (_all.isEmpty)
+      if (widget.entries.isEmpty)
         Expanded(child: _empty(context))
       else
         ..._listed(context),
@@ -220,33 +137,21 @@ final class _ReaderContentsViewState extends State<ReaderContentsView> {
   );
 
   List<Widget> _listed(BuildContext context) => [
-    Padding(
+    ReaderPanelFilterField(
       key: _field,
-      padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
-      child: TextField(
-        key: const Key('reader-contents-filter'),
-        controller: _filter,
-        focusNode: _focus,
-        textInputAction: TextInputAction.go,
-        decoration: InputDecoration(
-          hintText: AppStrings.readerContentsFilter,
-          prefixIcon: const Icon(Icons.search),
-          isDense: true,
-          border: const OutlineInputBorder(),
-        ),
-        onChanged: _filtered,
-        // Not the field's own way to finish, which lets go of the
-        // keyboard: the next arrow is for the list.
-        onEditingComplete: _enter,
-      ),
+      filter: _filter,
+      fieldKey: const Key('reader-contents-filter'),
+      hint: AppStrings.readerContentsFilter,
+      count: widget.switcher == null ? null : _counted(),
     ),
-    Expanded(child: _rows.isEmpty ? _none(context) : _list()),
+    Expanded(child: _filter.rows.isEmpty ? _none(context) : _list()),
   ];
 
   Widget _header(BuildContext context) => ReaderPanelHeader(
     title: AppStrings.outlineTooltip,
     closeKey: const Key('reader-contents-close'),
     onClose: widget.onClose,
+    switcher: widget.switcher,
     action: switch (widget.edit) {
       (:final run, :final reason) => IconButton(
         key: const Key('reader-contents-edit'),
@@ -257,17 +162,19 @@ final class _ReaderContentsViewState extends State<ReaderContentsView> {
       ),
       null => null,
     },
-    count: ValueListenableBuilder(
-      valueListenable: widget.current,
-      builder: (context, current, _) =>
-          Text(_count(current), key: const Key('reader-contents-count')),
-    ),
+    count: _counted(),
+  );
+
+  Widget _counted() => ValueListenableBuilder(
+    valueListenable: widget.current,
+    builder: (context, current, _) =>
+        Text(_count(current), key: const Key('reader-contents-count')),
   );
 
   /// How many entries the filter leaves, or which one is being read, of all.
   String _count(int current) {
-    final all = _all.length;
-    if (_query.isNotEmpty) return '${_rows.length} / $all';
+    final all = _filter.length;
+    if (_filter.isActive) return '${_filter.rows.length} / $all';
     return current < 0 ? '$all' : '${current + 1} / $all';
   }
 
@@ -289,10 +196,10 @@ final class _ReaderContentsViewState extends State<ReaderContentsView> {
     padding: const EdgeInsets.symmetric(horizontal: 4),
     child: ReaderContentsList(
       entries: widget.entries,
-      rows: _rows,
-      nested: _query.isEmpty,
+      rows: _filter.rows,
+      nested: !_filter.isActive,
       current: widget.current,
-      cursor: _cursor,
+      cursor: _filter.cursor,
       onPick: (index) => widget.onPick(index, byKey: false),
       foot: widget.foot,
     ),

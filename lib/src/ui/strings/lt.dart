@@ -976,6 +976,14 @@ final class LithuanianStrings extends Strings {
       : '$count anotacijos seka tekstą';
 
   @override
+  String epubReviewBookmarks(int count) =>
+      count % 100 >= 11 && count % 100 <= 19 || count % 10 == 0
+      ? '$count žymių seka tekstą'
+      : count % 10 == 1
+      ? '$count žymė seka tekstą'
+      : '$count žymės seka tekstą';
+
+  @override
   String epubReviewLinks(int count) =>
       count % 100 >= 11 && count % 100 <= 19 || count % 10 == 0
       ? 'Atnaujinama $count nuorodų į šią knygą'
@@ -3498,6 +3506,38 @@ final class LithuanianStrings extends Strings {
   String get annotationOpenNote => 'Atverti užrašą';
   @override
   String get annotationFailed => 'Nepavyko išsaugoti anotacijos';
+
+  @override
+  String get bookmarks => 'Žymės';
+
+  @override
+  String get bookmark => 'Žymė';
+
+  @override
+  String get bookmarkAdd => 'Padėti žymę čia';
+
+  @override
+  String get bookmarkRemove => 'Pašalinti žymę';
+
+  @override
+  String get bookmarkRemoved => 'Žymė pašalinta';
+
+  @override
+  String get bookmarkFailed => 'Nepavyko išsaugoti žymės';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Pridėkite į biblioteką, kad galėtumėte saugoti žymes.';
+
+  @override
+  String get bookmarksFilter => 'Filtruoti žymes';
+
+  @override
+  String get bookmarksEmpty =>
+      'Žymių dar nėra. Žymės mygtukas išsaugo vietą, kurią skaitote.';
+
+  @override
+  String get bookmarkRename => 'Pervadinti žymę';
 
   @override
   String get movedToTrash => 'Perkelta į šiukšlinę';
