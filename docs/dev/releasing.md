@@ -28,7 +28,10 @@ release that points at it.
 The workflow builds all platforms on the tag and, when all of them are
 built, publishes artifacts on the tag's GitHub Release page. The whole suite
 on a Mac runs on pull requests (`.github/workflows/mac-suite.yml`), not on
-the release tag, so a release waits only on the platform builds. A failure
+the release tag, so a release waits only on the platform builds. Nor does
+the release's commit start `check` on `main`, as long as it holds only
+`CHANGELOG.md` and `pubspec.yaml` and is pushed by itself: pushed together
+with other commits, their files count too. A failure
 that is not the code's — a runner that never came, a build that timed out —
 needs no new tag: *Re-run failed jobs* on the run. To re-run from a fix:
 delete the tag locally and remotely, fix, tag again.
