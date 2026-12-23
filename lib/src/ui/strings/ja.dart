@@ -6260,10 +6260,10 @@ final class JapaneseStrings extends Strings {
   String diagramBuilderRemoveGroupBody(int arrows) =>
       '中身は残ります。グループにつながる矢印も削除されます：$arrows。';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'グループを空にしますか？';
+  String get diagramBuilderEmptyGroupTitle => '一部の矢印を削除しますか？';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      '空のグループには矢印をつなげないため、つながっている矢印も削除されます：$arrows。';
+      '矢印は空のグループにも、グループとその中身の間にもつなげません。削除される矢印：$arrows。';
   @override
   String get diagramBuilderKept => '書かれたまま保持';
   @override

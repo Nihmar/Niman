@@ -710,6 +710,44 @@ void main() {
       expect(views.top - add.bottom, lessThan(48));
     });
 
+    testWidgets('a group with no step is not drawn, nor typed over', (
+      tester,
+    ) async {
+      await openBuilder(tester, DiagramKind.flowchart, size: phoneSize);
+      await showList(tester);
+      await tester.tap(_key('flowchart-add-group'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Drawing'));
+      await settlePreview(tester);
+      final group = _chart(tester).groups.single;
+      expect(_controller(tester).part, DraftBox(group.id));
+      expect(tester.widget<InkWell>(_key('selection-text')).onTap, isNull);
+      expect(tester.widget<InkWell>(_key('selection-delete')).onTap, isNotNull);
+    });
+
+    testWidgets('a colour typed in the dialog holds, with the keyboard over '
+        'the bar', (tester) async {
+      await openBuilder(tester, DiagramKind.flowchart, size: phoneSize);
+      await _tapPart(tester, const DraftBox('A'));
+      await _choose(tester, 'colour', 'Other…');
+      tester.view.viewInsets = FakeViewPadding(bottom: phoneSize.height * 0.5);
+      await tester.pumpAndSettle();
+      expect(_key('selection-bar'), findsNothing);
+      await tester.enterText(_key('color-picker-hex'), '#123456');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find
+            .descendant(
+              of: find.byType(AlertDialog),
+              matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
+            )
+            .last,
+      );
+      await tester.pumpAndSettle();
+      expect(_chart(tester).colourOf('A')!.shown, const Color(0xFF123456));
+    });
+
     for (final size in [phoneSize, const Size(740, 340)]) {
       testWidgets('with the keyboard up the field is in sight: $size', (
         tester,

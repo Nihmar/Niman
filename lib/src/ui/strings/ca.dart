@@ -6929,11 +6929,11 @@ final class CatalanStrings extends Strings {
       'El que conté es queda. També es treuen les fletxes que toquen el grup: '
       '$arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Vols deixar buit un grup?';
+  String get diagramBuilderEmptyGroupTitle => 'Vols suprimir algunes fletxes?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Un grup buit no pot tenir fletxes, així que també es treuen les que el '
-      'toquen: $arrows.';
+      'Una fletxa no pot tocar un grup buit ni unir un grup amb el que conté. '
+      'Fletxes que se suprimiran: $arrows.';
   @override
   String get diagramBuilderKept => 'Es conserva tal com és';
   @override

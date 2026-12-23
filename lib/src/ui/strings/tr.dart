@@ -6748,11 +6748,11 @@ final class TurkishStrings extends Strings {
   String diagramBuilderRemoveGroupBody(int arrows) =>
       'İçindekiler kalır. Gruba bağlı oklar da kaldırılır: $arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Grup boş bırakılsın mı?';
+  String get diagramBuilderEmptyGroupTitle => 'Bazı oklar silinsin mi?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Boş bir grubun okları olamaz, bu yüzden ona bağlı olanlar da '
-      'kaldırılır: $arrows.';
+      'Bir ok boş bir gruba dokunamaz ya da bir grubu kendi içindekilere '
+      'bağlayamaz. Silinecek oklar: $arrows.';
   @override
   String get diagramBuilderKept => 'Yazıldığı gibi korunanlar';
   @override

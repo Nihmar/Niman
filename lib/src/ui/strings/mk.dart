@@ -6880,11 +6880,11 @@ final class MacedonianStrings extends Strings {
       'Содржината останува. Се бришат и стрелките што ја допираат групата: '
       '$arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Да остане групата празна?';
+  String get diagramBuilderEmptyGroupTitle => 'Да се избришат некои стрелки?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Празна група не може да има стрелки, па се бришат и тие што ја '
-      'допираат: $arrows.';
+      'Стрелка не може да допира празна група, ниту да поврзува група со она '
+      'што е во неа. Стрелки за бришење: $arrows.';
   @override
   String get diagramBuilderKept => 'Задржано како што е напишано';
   @override

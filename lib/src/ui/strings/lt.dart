@@ -6923,11 +6923,11 @@ final class LithuanianStrings extends Strings {
       'Jos turinys liks. Kartu bus ištrintos ir su grupe susijusios rodyklės: '
       '$arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Palikti grupę tuščią?';
+  String get diagramBuilderEmptyGroupTitle => 'Ištrinti kai kurias rodykles?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Tuščia grupė negali turėti rodyklių, todėl bus ištrintos ir su ja '
-      'susijusios: $arrows.';
+      'Rodyklė negali liesti tuščios grupės nei jungti grupės su tuo, kas '
+      'joje yra. Bus ištrinta rodyklių: $arrows.';
   @override
   String get diagramBuilderKept => 'Palikta taip, kaip parašyta';
   @override

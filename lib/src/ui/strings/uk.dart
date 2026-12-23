@@ -6921,11 +6921,11 @@ final class UkrainianStrings extends Strings {
       'Її вміст залишиться. Разом із групою вилучаються й стрілки, що до неї '
       'дотикаються: $arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Залишити групу порожньою?';
+  String get diagramBuilderEmptyGroupTitle => 'Видалити деякі стрілки?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Порожня група не може мати стрілок, тому вилучаються й ті, що до неї '
-      'дотикаються: $arrows.';
+      'Стрілка не може торкатися порожньої групи або з’єднувати групу з тим, '
+      'що всередині неї. Стрілок до видалення: $arrows.';
   @override
   String get diagramBuilderKept => 'Збережено як написано';
   @override

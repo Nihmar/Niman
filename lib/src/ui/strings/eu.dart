@@ -6913,11 +6913,11 @@ final class BasqueStrings extends Strings {
       'Barruan dagoena geratuko da. Taldearekin lotutako geziak ere kenduko '
       'dira: $arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Talde bat hutsik utzi?';
+  String get diagramBuilderEmptyGroupTitle => 'Gezi batzuk ezabatu?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Talde huts batek ezin du gezirik izan; beraz, harekin lotutakoak ere '
-      'kenduko dira: $arrows.';
+      'Gezi batek ezin du talde huts bat ukitu, ezta talde bat barruan '
+      'duenarekin lotu ere. Ezabatuko diren geziak: $arrows.';
   @override
   String get diagramBuilderKept => 'Idatzita dagoen bezala gordeta';
   @override

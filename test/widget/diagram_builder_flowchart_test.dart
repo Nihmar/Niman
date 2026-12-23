@@ -10,6 +10,7 @@ import 'package:niman/src/diagrams/builder/flowchart_colours.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
 import 'package:niman/src/diagrams/builder/step_draft.dart';
 import 'package:niman/src/editor/diagram_kind.dart';
+import 'package:niman/src/ui/diagram_builder/flowchart_arrow_sheet.dart';
 
 import 'diagram_builder_harness.dart';
 
@@ -277,12 +278,85 @@ void main() {
       expect(_written(tester).steps.last.group, 'D');
     });
 
+    testWidgets('a step put in one it has an arrow to asks for that', (
+      tester,
+    ) async {
+      await openBuilder(tester, DiagramKind.flowchart, body: body);
+      await chooseFromRow(tester, 'step-menu-B', 'Group: No group', 'Shop');
+      expect(
+        find.text(
+          'An arrow cannot touch an empty group, nor join a group to what is '
+          'inside it. Arrows to delete: 1.',
+        ),
+        findsOne,
+      );
+      await tester.tap(_key('builder-confirm'));
+      await tester.pumpAndSettle();
+      final chart = _written(tester);
+      expect(chart.step('B')!.group, 'S');
+      expect(chart.arrows, [const ArrowDraft(from: 'A', to: 'B')]);
+    });
+
+    testWidgets('an arrow of one with everything in it does not reach inside', (
+      tester,
+    ) async {
+      await openBuilder(
+        tester,
+        DiagramKind.flowchart,
+        body: 'flowchart TD\n  subgraph S["Shop"]\n    A["Pay"]\n  end',
+      );
+      await tester.tap(find.text('Groups 1'));
+      await tester.pumpAndSettle();
+      await tester.tap(_key('group-title-S'));
+      await tester.pumpAndSettle();
+      await tester.tap(_key('flowchart-add-arrow'));
+      await tester.pumpAndSettle();
+      // What is in it is not offered, nor chosen to begin with.
+      expect(find.byKey(const ValueKey('To-S')), findsOne);
+      await tester.tap(_key('arrow-done'));
+      await tester.pumpAndSettle();
+      expect(_written(tester).arrows, [const ArrowDraft(from: 'S', to: 'S')]);
+    });
+
+    testWidgets('an arrow that could not be made is off, unless it is there', (
+      tester,
+    ) async {
+      final chart =
+          (readDraft(
+                'flowchart TD\nsubgraph S\nA\nend\nA --> S',
+              ) as DraftOk).draft
+              as FlowchartDraft;
+      Future<void> pump(ArrowDraft initial) => tester.pumpWidget(
+        MaterialApp(
+          home: Material(
+            child: ArrowEditor(
+              key: ValueKey(initial),
+              chart: chart,
+              initial: initial,
+              onDone: (_) {},
+              onCancel: () {},
+            ),
+          ),
+        ),
+      );
+      bool isOn() =>
+          tester.widget<FilledButton>(_key('arrow-done')).onPressed != null;
+      await pump(chart.arrows.single);
+      expect(isOn(), isTrue, reason: 'its label may be edited');
+      await tester.tap(_key('arrow-swap'));
+      await tester.pump();
+      expect(isOn(), isFalse);
+      await tester.tap(_key('arrow-swap'));
+      await tester.pump();
+      expect(isOn(), isTrue);
+    });
+
     testWidgets('a step taken out of one it leaves empty asks for its arrows', (
       tester,
     ) async {
       await openBuilder(tester, DiagramKind.flowchart, body: body);
       await chooseFromRow(tester, 'step-menu-A', 'Group: Shop', 'No group');
-      expect(find.text('Leave a group empty?'), findsOne);
+      expect(find.text('Delete some arrows?'), findsOne);
       await tester.tap(find.text('Cancel').last);
       await tester.pumpAndSettle();
       expect(_written(tester).step('A')!.group, 'S');

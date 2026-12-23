@@ -6838,11 +6838,11 @@ final class IcelandicStrings extends Strings {
       'Það sem er í honum helst. Örvarnar sem snerta hópinn eyðast líka: '
       '$arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Skilja hóp eftir tóman?';
+  String get diagramBuilderEmptyGroupTitle => 'Eyða einhverjum örvum?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Tómur hópur getur ekki haft örvar, svo þær sem snerta hann eyðast '
-      'líka: $arrows.';
+      'Ör getur ekki snert tóman hóp né tengt hóp við það sem er í honum. '
+      'Örvar sem eyðast: $arrows.';
   @override
   String get diagramBuilderKept => 'Haldið eins og það er skrifað';
   @override

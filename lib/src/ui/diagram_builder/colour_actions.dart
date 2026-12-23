@@ -112,7 +112,9 @@ SelectionAction _colourAction(
       title: AppStrings.diagramBuilderColour,
       initial: shown ?? DraftColour.blue.color,
     );
-    if (picked != null && context.mounted) onColour(colourSetOf(picked));
+    // The bar it was chosen from may be gone: a phone's keyboard, up for the
+    // dialog, takes its room.
+    if (picked != null) onColour(colourSetOf(picked));
   }
 
   return SelectionAction.menu(

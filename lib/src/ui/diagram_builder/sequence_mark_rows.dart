@@ -122,6 +122,7 @@ final class SequenceNumberingRow extends StatelessWidget {
       value: value == null ? '' : '$value',
       label: label,
       hint: '1',
+      says: (text) => withValue(int.tryParse(text)) == numbering,
       keyboardType: TextInputType.number,
       inputFormatters: [
         FilteringTextInputFormatter.digitsOnly,
@@ -160,8 +161,8 @@ final class SequenceNumberingRow extends StatelessWidget {
                 AppStrings.diagramBuilderNumberingStart,
                 numbering.start,
                 (start) => AutonumberDraft(
-                  start: start,
-                  step: start == null ? null : numbering.step,
+                  start: start ?? (numbering.step == null ? null : 1),
+                  step: numbering.step,
                 ),
               ),
               const SizedBox(width: 8),

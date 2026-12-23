@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/diagrams/builder/draft_read.dart';
 import 'package:niman/src/diagrams/builder/draft_reader.dart';
@@ -368,6 +369,25 @@ void main() {
       _written(tester).items.first,
       const AutonumberDraft(start: 1, step: 5),
     );
+    String text(String name) =>
+        tester.widget<TextField>(_key('$name-0')).controller!.text;
+    // A start left out is 1, and what is typed is not written over.
+    expect(text('numbering-start'), isEmpty);
+    await tester.enterText(_key('numbering-start-0'), '05');
+    await tester.pumpAndSettle();
+    expect(text('numbering-start'), '05');
+    expect(
+      _written(tester).items.first,
+      const AutonumberDraft(start: 5, step: 5),
+    );
+    await tester.enterText(_key('numbering-start-0'), '');
+    await tester.pumpAndSettle();
+    expect(text('numbering-start'), isEmpty);
+    expect(
+      _written(tester).items.first,
+      const AutonumberDraft(start: 1, step: 5),
+    );
+    await tester.enterText(_key('numbering-step-0'), '');
     await tester.enterText(_key('numbering-start-0'), '');
     await tester.pumpAndSettle();
     expect(_written(tester).items.first, const AutonumberDraft());

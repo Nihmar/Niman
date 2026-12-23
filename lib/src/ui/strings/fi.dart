@@ -6868,11 +6868,11 @@ final class FinnishStrings extends Strings {
       'Ryhmän sisältö säilyy. Myös ryhmään liittyvät nuolet poistetaan: '
       '$arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Jätetäänkö ryhmä tyhjäksi?';
+  String get diagramBuilderEmptyGroupTitle => 'Poistetaanko joitakin nuolia?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Tyhjällä ryhmällä ei voi olla nuolia, joten myös siihen liittyvät '
-      'nuolet poistetaan: $arrows.';
+      'Nuoli ei voi koskettaa tyhjää ryhmää eikä yhdistää ryhmää sen '
+      'sisältöön. Poistettavia nuolia: $arrows.';
   @override
   String get diagramBuilderKept => 'Säilytetään kirjoitettuna';
   @override

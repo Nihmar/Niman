@@ -6739,11 +6739,11 @@ final class HindiStrings extends Strings {
       'इसके अंदर की चीज़ें बनी रहेंगी। समूह से जुड़े तीर भी हट जाएँगे: '
       '$arrows।';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'समूह को खाली छोड़ें?';
+  String get diagramBuilderEmptyGroupTitle => 'कुछ तीर हटाएँ?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'खाली समूह में तीर नहीं हो सकते, इसलिए उससे जुड़े तीर भी हट जाएँगे: '
-      '$arrows।';
+      'तीर न तो खाली समूह को छू सकता है और न ही किसी समूह को उसके भीतर की '
+      'चीज़ से जोड़ सकता है। हटाए जाने वाले तीर: $arrows।';
   @override
   String get diagramBuilderKept => 'जैसा लिखा है वैसा ही रखा गया';
   @override

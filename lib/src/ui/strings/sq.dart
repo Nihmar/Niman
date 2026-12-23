@@ -6872,11 +6872,11 @@ final class AlbanianStrings extends Strings {
       'Përmbajtja e tij mbetet. Hiqen edhe shigjetat që e prekin grupin: '
       '$arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Ta lësh një grup bosh?';
+  String get diagramBuilderEmptyGroupTitle => 'Të fshihen disa shigjeta?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Një grup bosh nuk mund të ketë shigjeta, prandaj hiqen edhe ato që e '
-      'prekin: $arrows.';
+      'Një shigjetë nuk mund të prekë një grup bosh, as të lidhë një grup me '
+      'atë që ka brenda. Shigjeta për t’u fshirë: $arrows.';
   @override
   String get diagramBuilderKept => 'Ruajtur siç është shkruar';
   @override

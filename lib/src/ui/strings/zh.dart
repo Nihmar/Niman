@@ -6130,10 +6130,10 @@ final class ChineseStrings extends Strings {
   String diagramBuilderRemoveGroupBody(int arrows) =>
       '其中的内容会保留。与分组相连的箭头也会一并移除：$arrows。';
   @override
-  String get diagramBuilderEmptyGroupTitle => '让分组为空？';
+  String get diagramBuilderEmptyGroupTitle => '删除一些箭头？';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      '空分组不能有箭头，因此与它相连的箭头也会一并移除：$arrows。';
+      '箭头不能连到空分组，也不能把分组与其内部的内容相连。将删除的箭头：$arrows。';
   @override
   String get diagramBuilderKept => '原样保留';
   @override

@@ -6920,11 +6920,11 @@ final class SpanishStrings extends Strings {
       'Lo que contiene se queda. También se quitan las flechas que tocan el '
       'grupo: $arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => '¿Dejar vacío un grupo?';
+  String get diagramBuilderEmptyGroupTitle => '¿Eliminar algunas flechas?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Un grupo vacío no puede tener flechas, así que también se quitan las '
-      'que lo tocan: $arrows.';
+      'Una flecha no puede tocar un grupo vacío ni unir un grupo con lo que '
+      'contiene. Flechas que se eliminarán: $arrows.';
   @override
   String get diagramBuilderKept => 'Se conserva tal cual';
   @override

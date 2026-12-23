@@ -6898,11 +6898,11 @@ final class BosnianStrings extends Strings {
       'Njen sadržaj ostaje. Uklanjaju se i strelice koje dodiruju grupu: '
       '$arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Ostaviti grupu praznom?';
+  String get diagramBuilderEmptyGroupTitle => 'Izbrisati neke strelice?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Prazna grupa ne može imati strelice, pa se uklanjaju i one koje je '
-      'dodiruju: $arrows.';
+      'Strelica ne može dodirivati praznu grupu, niti spajati grupu s onim '
+      'što je u njoj. Strelica za brisanje: $arrows.';
   @override
   String get diagramBuilderKept => 'Zadržano kako je napisano';
   @override

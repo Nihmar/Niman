@@ -6808,11 +6808,11 @@ final class NorwegianStrings extends Strings {
       'Innholdet blir værende. Pilene som berører gruppen, slettes også: '
       '$arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'La en gruppe stå tom?';
+  String get diagramBuilderEmptyGroupTitle => 'Slette noen piler?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'En tom gruppe kan ikke ha piler, så de som berører den, slettes også: '
-      '$arrows.';
+      'En pil kan ikke berøre en tom gruppe eller koble en gruppe til det som '
+      'er i den. Piler som slettes: $arrows.';
   @override
   String get diagramBuilderKept => 'Beholdt som skrevet';
   @override

@@ -6873,11 +6873,11 @@ final class GalicianStrings extends Strings {
       'O que contén queda. Tamén se borran as frechas que tocan o grupo: '
       '$arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Deixar un grupo baleiro?';
+  String get diagramBuilderEmptyGroupTitle => 'Eliminar algunhas frechas?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Un grupo baleiro non pode ter frechas, así que tamén se borran as que '
-      'o tocan: $arrows.';
+      'Unha frecha non pode tocar un grupo baleiro nin unir un grupo co que '
+      'contén. Frechas que se eliminarán: $arrows.';
   @override
   String get diagramBuilderKept => 'Conservado tal como está escrito';
   @override

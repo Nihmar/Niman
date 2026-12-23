@@ -6812,11 +6812,11 @@ final class LatvianStrings extends Strings {
   String diagramBuilderRemoveGroupBody(int arrows) =>
       'Tās saturs paliek. Tiks dzēstas arī bultas, kas skar grupu: $arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Atstāt grupu tukšu?';
+  String get diagramBuilderEmptyGroupTitle => 'Vai dzēst dažas bultas?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Tukšai grupai nevar būt bultu, tāpēc tiks dzēstas arī tās, kas to '
-      'skar: $arrows.';
+      'Bulta nevar skart tukšu grupu vai savienot grupu ar to, kas ir tajā. '
+      'Dzēšamās bultas: $arrows.';
   @override
   String get diagramBuilderKept => 'Saglabāts, kā uzrakstīts';
   @override

@@ -6747,11 +6747,11 @@ final class EnglishStrings extends Strings {
   String diagramBuilderRemoveGroupBody(int arrows) =>
       'What is in it stays. The arrows that touch the group go too: $arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Leave a group empty?';
+  String get diagramBuilderEmptyGroupTitle => 'Delete some arrows?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'An empty group cannot have arrows, so the ones that touch it go too: '
-      '$arrows.';
+      'An arrow cannot touch an empty group, nor join a group to what is '
+      'inside it. Arrows to delete: $arrows.';
   @override
   String get diagramBuilderKept => 'Kept as written';
   @override

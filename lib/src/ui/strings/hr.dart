@@ -6911,11 +6911,11 @@ final class CroatianStrings extends Strings {
   String diagramBuilderRemoveGroupBody(int arrows) =>
       'Njezin sadržaj ostaje. Brišu se i strelice povezane s grupom: $arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Ostaviti grupu praznom?';
+  String get diagramBuilderEmptyGroupTitle => 'Izbrisati neke strelice?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Prazna grupa ne može imati strelice, pa se brišu i one povezane s '
-      'njom: $arrows.';
+      'Strelica ne može dodirivati praznu grupu ni spajati grupu s onim što '
+      'je u njoj. Strelica za brisanje: $arrows.';
   @override
   String get diagramBuilderKept => 'Zadržano kako je zapisano';
   @override

@@ -6866,11 +6866,11 @@ final class SwedishStrings extends Strings {
   String diagramBuilderRemoveGroupBody(int arrows) =>
       'Innehållet blir kvar. Pilarna som rör gruppen tas också bort: $arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Lämna en grupp tom?';
+  String get diagramBuilderEmptyGroupTitle => 'Ta bort några pilar?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'En tom grupp kan inte ha pilar, så de som rör den tas också bort: '
-      '$arrows.';
+      'En pil kan inte röra en tom grupp eller koppla en grupp till det som '
+      'finns i den. Pilar som tas bort: $arrows.';
   @override
   String get diagramBuilderKept => 'Behålls som det är skrivet';
   @override

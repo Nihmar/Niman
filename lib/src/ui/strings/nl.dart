@@ -6927,11 +6927,11 @@ final class DutchStrings extends Strings {
       'De inhoud blijft. Ook de pijlen die de groep raken worden verwijderd: '
       '$arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Een groep leeg laten?';
+  String get diagramBuilderEmptyGroupTitle => 'Enkele pijlen verwijderen?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Een lege groep kan geen pijlen hebben, dus ook de pijlen die eraan '
-      'raken worden verwijderd: $arrows.';
+      'Een pijl kan geen lege groep raken en geen groep verbinden met wat '
+      'erin zit. Te verwijderen pijlen: $arrows.';
   @override
   String get diagramBuilderKept => 'Behouden zoals geschreven';
   @override

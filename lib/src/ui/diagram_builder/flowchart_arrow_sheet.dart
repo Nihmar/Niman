@@ -114,16 +114,23 @@ final class _ArrowEditorState extends State<ArrowEditor> {
         (chart.arrowEnds.contains(from) ? from! : chart.steps.last.id);
     _to =
         initial?.to ??
-        chart.steps
-            .firstWhere(
-              (s) => s.id != _from && chart.canJoin(_from, s.id),
-              orElse: () => chart.steps.last,
-            )
-            .id;
+        [
+          for (final step in chart.steps) step.id,
+          ...chart.arrowEnds,
+        ].firstWhere(
+          (id) => id != _from && chart.canJoin(_from, id),
+          orElse: () => _from,
+        );
     _label = initial?.label ?? '';
     _line = initial?.line ?? ArrowLine.solid;
     _ends = initial?.ends ?? ArrowEnds.arrow;
   }
+
+  /// Whether what it joins can be: a chart may hold an arrow that could not
+  /// be made here, and keeps it.
+  bool get _canJoin =>
+      widget.chart.canJoin(_from, _to) ||
+      (_from == widget.initial?.from && _to == widget.initial?.to);
 
   /// Leaves [id], and reaches what it reached where that can be joined to it.
   void _leave(String id) => setState(() {
@@ -244,7 +251,7 @@ final class _ArrowEditorState extends State<ArrowEditor> {
               const SizedBox(width: 8),
               FilledButton(
                 key: const Key('arrow-done'),
-                onPressed: _done,
+                onPressed: _canJoin ? _done : null,
                 child: Text(
                   editing
                       ? AppStrings.diagramBuilderArrowSave

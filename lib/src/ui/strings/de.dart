@@ -6972,11 +6972,11 @@ final class GermanStrings extends Strings {
       'Der Inhalt bleibt. Auch die Pfeile, die die Gruppe berühren, werden '
       'entfernt: $arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Eine Gruppe leer lassen?';
+  String get diagramBuilderEmptyGroupTitle => 'Einige Pfeile löschen?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Eine leere Gruppe kann keine Pfeile haben, daher werden auch die '
-      'entfernt, die sie berühren: $arrows.';
+      'Ein Pfeil kann weder eine leere Gruppe berühren noch eine Gruppe mit '
+      'ihrem eigenen Inhalt verbinden. Zu löschende Pfeile: $arrows.';
   @override
   String get diagramBuilderKept => 'Unverändert beibehalten';
   @override

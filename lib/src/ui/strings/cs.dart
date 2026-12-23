@@ -6845,11 +6845,11 @@ final class CzechStrings extends Strings {
       'Její obsah zůstane. Odeberou se i šipky, které se skupiny dotýkají: '
       '$arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Nechat skupinu prázdnou?';
+  String get diagramBuilderEmptyGroupTitle => 'Smazat některé šipky?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Prázdná skupina nemůže mít šipky, proto se odeberou i ty, které se jí '
-      'dotýkají: $arrows.';
+      'Šipka nemůže vést k prázdné skupině ani spojovat skupinu s tím, co je '
+      'v ní. Šipek ke smazání: $arrows.';
   @override
   String get diagramBuilderKept => 'Ponecháno, jak je napsáno';
   @override

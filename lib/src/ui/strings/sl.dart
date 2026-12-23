@@ -6884,11 +6884,11 @@ final class SlovenianStrings extends Strings {
       'Njena vsebina ostane. Odstranijo se tudi puščice, ki se dotikajo '
       'skupine: $arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Pustim skupino prazno?';
+  String get diagramBuilderEmptyGroupTitle => 'Izbrišem nekatere puščice?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Prazna skupina ne more imeti puščic, zato se odstranijo tudi tiste, ki '
-      'se je dotikajo: $arrows.';
+      'Puščica se ne more dotikati prazne skupine niti povezovati skupine s '
+      'tem, kar je v njej. Puščice za izbris: $arrows.';
   @override
   String get diagramBuilderKept => 'Ohranjeno, kot je zapisano';
   @override

@@ -6752,11 +6752,11 @@ final class EstonianStrings extends Strings {
       'Rühma sisu jääb alles. Samuti eemaldatakse nooled, mis rühma külge '
       'puutuvad: $arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Kas jätta rühm tühjaks?';
+  String get diagramBuilderEmptyGroupTitle => 'Kas kustutada mõned nooled?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Tühjal rühmal ei saa nooli olla, seega eemaldatakse ka need, mis selle '
-      'külge puutuvad: $arrows.';
+      'Nool ei saa puudutada tühja rühma ega ühendada rühma sellega, mis on '
+      'selle sees. Kustutatavaid nooli: $arrows.';
   @override
   String get diagramBuilderKept => 'Säilitatud kirjutatud kujul';
   @override

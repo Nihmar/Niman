@@ -6880,11 +6880,11 @@ final class PortugueseStrings extends Strings {
       'O que está dentro dele fica. As setas ligadas ao grupo também são '
       'removidas: $arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Deixar um grupo vazio?';
+  String get diagramBuilderEmptyGroupTitle => 'Excluir algumas setas?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Um grupo vazio não pode ter setas, então as que estão ligadas a ele '
-      'também são removidas: $arrows.';
+      'Uma seta não pode tocar um grupo vazio nem ligar um grupo ao que está '
+      'dentro dele. Setas a excluir: $arrows.';
   @override
   String get diagramBuilderKept => 'Mantido como está escrito';
   @override

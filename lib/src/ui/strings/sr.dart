@@ -6888,11 +6888,11 @@ final class SerbianStrings extends Strings {
       'Њен садржај остаје. Уклањају се и стрелице које додирују групу: '
       '$arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Оставити групу празну?';
+  String get diagramBuilderEmptyGroupTitle => 'Избрисати неке стрелице?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Празна група не може да има стрелице, па се уклањају и оне које је '
-      'додирују: $arrows.';
+      'Стрелица не може да додирује празну групу, нити да спаја групу са оним '
+      'што је у њој. Стрелица за брисање: $arrows.';
   @override
   String get diagramBuilderKept => 'Задржано како је написано';
   @override

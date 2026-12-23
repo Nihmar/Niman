@@ -6844,11 +6844,11 @@ final class HungarianStrings extends Strings {
       'A tartalma megmarad. A csoporthoz csatlakozó nyilak is törlődnek: '
       '$arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Üresen hagyod a csoportot?';
+  String get diagramBuilderEmptyGroupTitle => 'Törölsz néhány nyilat?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Üres csoportnak nem lehetnek nyilai, ezért a hozzá csatlakozók is '
-      'törlődnek: $arrows.';
+      'Egy nyíl nem érinthet üres csoportot, és nem köthet össze csoportot '
+      'azzal, ami benne van. Törlendő nyilak: $arrows.';
   @override
   String get diagramBuilderKept => 'Változatlanul megtartva';
   @override

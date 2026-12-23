@@ -6969,11 +6969,11 @@ final class PolishStrings extends Strings {
   String diagramBuilderRemoveGroupBody(int arrows) =>
       'Jej zawartość zostanie. Znikną też strzałki połączone z grupą: $arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Zostawić pustą grupę?';
+  String get diagramBuilderEmptyGroupTitle => 'Usunąć niektóre strzałki?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Pusta grupa nie może mieć strzałek, więc znikną też te, które są z nią '
-      'połączone: $arrows.';
+      'Strzałka nie może dotykać pustej grupy ani łączyć grupy z tym, co jest '
+      'w środku. Strzałki do usunięcia: $arrows.';
   @override
   String get diagramBuilderKept => 'Zachowane bez zmian';
   @override

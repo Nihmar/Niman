@@ -6798,11 +6798,11 @@ final class DanishStrings extends Strings {
   String diagramBuilderRemoveGroupBody(int arrows) =>
       'Indholdet bliver. De pile, der rører gruppen, fjernes også: $arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Lad en gruppe være tom?';
+  String get diagramBuilderEmptyGroupTitle => 'Slet nogle pile?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'En tom gruppe kan ikke have pile, så de pile, der rører den, fjernes '
-      'også: $arrows.';
+      'En pil kan ikke røre en tom gruppe eller forbinde en gruppe med det, '
+      'der er i den. Pile, der slettes: $arrows.';
   @override
   String get diagramBuilderKept => 'Beholdt som skrevet';
   @override

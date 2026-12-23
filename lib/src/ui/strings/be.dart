@@ -6926,11 +6926,11 @@ final class BelarusianStrings extends Strings {
       'Яе змест застанецца. Стрэлкі, звязаныя з групай, таксама выдаляюцца: '
       '$arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Пакінуць групу пустой?';
+  String get diagramBuilderEmptyGroupTitle => 'Выдаліць некаторыя стрэлкі?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'У пустой групы не можа быць стрэлак, таму звязаныя з ёй таксама '
-      'выдаляюцца: $arrows.';
+      'Стрэлка не можа весці да пустой групы або злучаць групу з тым, што ў '
+      'ёй. Стрэлак да выдалення: $arrows.';
   @override
   String get diagramBuilderKept => 'Пакінута як напісана';
   @override

@@ -6876,11 +6876,11 @@ final class SlovakStrings extends Strings {
       'Jej obsah zostane. Odstránia sa aj šípky, ktoré sa skupiny týkajú: '
       '$arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Nechať skupinu prázdnu?';
+  String get diagramBuilderEmptyGroupTitle => 'Odstrániť niektoré šípky?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Prázdna skupina nemôže mať šípky, preto sa odstránia aj tie, ktoré sa '
-      'jej týkajú: $arrows.';
+      'Šípka nemôže viesť k prázdnej skupine ani spájať skupinu s tým, čo je '
+      'v nej. Šípok na odstránenie: $arrows.';
   @override
   String get diagramBuilderKept => 'Ponechané tak, ako je napísané';
   @override

@@ -70,11 +70,12 @@ final class _SequenceFormState extends State<SequenceForm> {
     }
   }
 
+  /// The message a new row comes after, or the last one where none is
+  /// before it.
   MessageDraft? get _lastMessage {
-    for (final item in _sequence.items.reversed) {
-      if (item is MessageDraft) return item;
-    }
-    return null;
+    final items = _sequence.items;
+    return items.take(_place).whereType<MessageDraft>().lastOrNull ??
+        items.whereType<MessageDraft>().lastOrNull;
   }
 
   /// Where a new row goes: after the selected one where that is part of a

@@ -7039,11 +7039,11 @@ final class FrenchStrings extends Strings {
       'Son contenu reste. Les flèches qui touchent le groupe sont aussi '
       'supprimées : $arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Laisser un groupe vide ?';
+  String get diagramBuilderEmptyGroupTitle => 'Supprimer certaines flèches ?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Un groupe vide ne peut pas avoir de flèches, donc celles qui le '
-      'touchent sont aussi supprimées : $arrows.';
+      'Une flèche ne peut ni toucher un groupe vide, ni relier un groupe à ce '
+      'qu’il contient. Flèches à supprimer : $arrows.';
   @override
   String get diagramBuilderKept => 'Conservé tel quel';
   @override

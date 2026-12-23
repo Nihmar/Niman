@@ -7048,11 +7048,11 @@ final class GreekStrings extends Strings {
       'Το περιεχόμενό της μένει. Αφαιρούνται και τα βέλη που αγγίζουν την '
       'ομάδα: $arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Να μείνει κενή μια ομάδα;';
+  String get diagramBuilderEmptyGroupTitle => 'Διαγραφή ορισμένων βελών;';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Μια κενή ομάδα δεν μπορεί να έχει βέλη, οπότε αφαιρούνται και όσα την '
-      'αγγίζουν: $arrows.';
+      'Ένα βέλος δεν μπορεί να αγγίζει κενή ομάδα ούτε να ενώνει μια ομάδα με '
+      'κάτι που βρίσκεται μέσα της. Βέλη προς διαγραφή: $arrows.';
   @override
   String get diagramBuilderKept => 'Διατηρείται όπως γράφτηκε';
   @override

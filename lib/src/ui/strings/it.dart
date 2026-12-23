@@ -6896,11 +6896,11 @@ final class ItalianStrings extends Strings {
       'Il contenuto resta. Verranno eliminate anche le frecce che toccano il '
       'gruppo: $arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Lasciare vuoto un gruppo?';
+  String get diagramBuilderEmptyGroupTitle => 'Eliminare alcune frecce?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Un gruppo vuoto non può avere frecce: verranno eliminate anche quelle '
-      'che lo toccano: $arrows.';
+      'Una freccia non può toccare un gruppo vuoto, né unire un gruppo a ciò '
+      'che contiene. Frecce da eliminare: $arrows.';
   @override
   String get diagramBuilderKept => 'Lasciato com’è scritto';
   @override

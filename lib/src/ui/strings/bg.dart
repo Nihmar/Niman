@@ -6857,11 +6857,11 @@ final class BulgarianStrings extends Strings {
       'Съдържанието ѝ остава. Премахват се и стрелките, свързани с групата: '
       '$arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Да остане ли групата празна?';
+  String get diagramBuilderEmptyGroupTitle => 'Да се изтрият ли някои стрелки?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Празна група не може да има стрелки, затова се премахват и свързаните '
-      'с нея: $arrows.';
+      'Стрелка не може да води до празна група, нито да свързва група с нещо '
+      'в нея. Стрелки за изтриване: $arrows.';
   @override
   String get diagramBuilderKept => 'Запазено както е написано';
   @override

@@ -10,6 +10,7 @@ import 'package:niman/src/diagrams/builder/diagram_draft.dart';
 import 'package:niman/src/diagrams/builder/draft_part.dart';
 import 'package:niman/src/diagrams/builder/draft_part_text.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
+import 'package:niman/src/diagrams/builder/flowchart_groups.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_participant_draft.dart';
@@ -106,7 +107,10 @@ List<SelectionAction> selectionActions(
       name: 'text',
       label: partTextName(draft, part),
       icon: const Icon(Icons.edit_outlined),
-      onPressed: part == null || draftPartText(draft, part) == null
+      onPressed:
+          part == null ||
+              draftPartText(draft, part) == null ||
+              _isUndrawn(draft, part)
           ? null
           : controller.editText,
     ),
@@ -121,6 +125,14 @@ List<SelectionAction> selectionActions(
     ),
   ];
 }
+
+/// Whether [part] is a group with no step in it, which is not drawn: its
+/// title can be typed over only in its row.
+bool _isUndrawn(DiagramDraft draft, DraftPart part) =>
+    draft is FlowchartDraft &&
+    part is DraftBox &&
+    draft.group(part.id) != null &&
+    draft.stepsIn(part.id) == 0;
 
 /// What the text of [part] of [draft] is called, as its field in the form
 /// is.

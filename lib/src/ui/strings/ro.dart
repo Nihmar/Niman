@@ -6952,11 +6952,11 @@ final class RomanianStrings extends Strings {
       'Conținutul lui rămâne. Se elimină și săgețile care ating grupul: '
       '$arrows.';
   @override
-  String get diagramBuilderEmptyGroupTitle => 'Lași un grup gol?';
+  String get diagramBuilderEmptyGroupTitle => 'Ștergi unele săgeți?';
   @override
   String diagramBuilderEmptyGroupBody(int arrows) =>
-      'Un grup gol nu poate avea săgeți, așa că se elimină și cele care îl '
-      'ating: $arrows.';
+      'O săgeată nu poate atinge un grup gol și nici nu poate uni un grup cu '
+      'ce se află în el. Săgeți de șters: $arrows.';
   @override
   String get diagramBuilderKept => 'Păstrat așa cum este scris';
   @override
