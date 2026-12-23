@@ -227,14 +227,19 @@ final class NorwegianStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Språk, varslingsområde, oppdateringer'
       : 'Språk, oppdateringer';
+  @override
+  String get settingsAreaHelp => 'Hjelp og info';
+  @override
+  String get settingsHelpHint =>
+      'Kommandoer, Markdown-jukselapp, endringslogg, diagnostikk';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostikk';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Mapper og stier';
   @override
   String get settingsAreaTrashHistory => 'Papirkorg og historikk';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostikk og info';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Krever et tilkoblet fysisk tastatur';

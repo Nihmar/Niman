@@ -231,14 +231,19 @@ final class MacedonianStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Јазик, лента со известувања, ажурирања'
       : 'Јазик, ажурирања';
+  @override
+  String get settingsAreaHelp => 'Помош и инфо';
+  @override
+  String get settingsHelpHint =>
+      'Команди, потсетник за Markdown, дневник на промени, дијагностика';
+  @override
+  String get settingsSectionDiagnostics => 'Дијагностика';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Папки и патеши';
   @override
   String get settingsAreaTrashHistory => 'Корпа и хронологија';
-  @override
-  String get settingsAreaDiagnostics => 'Дијагностика и инфо';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Потребна е поврзана физичка тастатура';

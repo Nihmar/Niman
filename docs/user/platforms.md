@@ -1093,12 +1093,13 @@ its own thing,
 apart from the library's search page: **two
 fingers dragged down** anywhere open it, and so does *Command palette* in
 an open note's ⋮ menu, and on a phone the ⚡ on the Search page's bar. Either
-way the palette offers only the commands that can run where you are; Settings
-→ **Commands** lists them all, with their keys and what each one needs to show
+way the palette offers only the commands that can run where you are;
+**Commands**, in Settings → Help and info, lists them all, with their keys and
+what each one needs to show
 (an open note, a wide window, the desktop, and so on).
 
 On a device that has never had a hardware keyboard, nothing mentions
-keys you cannot press: the palette's rows and Settings → Commands drop
+keys you cannot press: the palette's rows and the Commands page drop
 the key column (what a command needs is still there), and the palette's
 footer says the pin is a tap. Plug a keyboard in and they come back.
 
@@ -1106,7 +1107,7 @@ Typing in the palette also finds **settings**, listed last: pick one and the
 settings open on that row, the areas themselves and the actions under
 Maintenance included, found as the [search in Settings](settings.md) finds
 them; they are read once, the first time something is typed. The rows of
-the keyboard and Commands pages are left out, and the maintenance actions
+the commands and of their keys are left out, and the maintenance actions
 that are commands, since the palette already lists those commands itself.
 
 **Pinned commands** head the commands before anything is typed, above the

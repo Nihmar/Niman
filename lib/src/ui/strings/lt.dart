@@ -232,14 +232,19 @@ final class LithuanianStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Kalba, pranešimų sritis, atnaujinimai'
       : 'Kalba, atnaujinimai';
+  @override
+  String get settingsAreaHelp => 'Pagalba ir info';
+  @override
+  String get settingsHelpHint =>
+      'Komandos, Markdown atmintinė, pakeitimų žurnalas, diagnostika';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostika';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Katalogai ir keliai';
   @override
   String get settingsAreaTrashHistory => 'Šiukšlinė ir istorija';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostika ir info';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Reikia prijungtos fizinės klaviatūros';

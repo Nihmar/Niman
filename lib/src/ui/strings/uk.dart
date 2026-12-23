@@ -233,14 +233,19 @@ final class UkrainianStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Мова, область сповіщень, оновлення'
       : 'Мова, оновлення';
+  @override
+  String get settingsAreaHelp => 'Довідка та інфо';
+  @override
+  String get settingsHelpHint =>
+      'Команди, шпаргалка з Markdown, журнал змін, діагностика';
+  @override
+  String get settingsSectionDiagnostics => 'Діагностика';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Папки та шляхи';
   @override
   String get settingsAreaTrashHistory => 'Кошик і хронологія';
-  @override
-  String get settingsAreaDiagnostics => 'Діагностика та інфа';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Потрібна підключена фізична клавіатура';

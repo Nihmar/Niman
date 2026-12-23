@@ -233,14 +233,19 @@ final class PolishStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Język, obszar powiadomień, aktualizacje'
       : 'Język, aktualizacje';
+  @override
+  String get settingsAreaHelp => 'Pomoc i info';
+  @override
+  String get settingsHelpHint =>
+      'Polecenia, ściągawka Markdown, dziennik zmian, diagnostyka';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostyka';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Foldery i ścieżki';
   @override
   String get settingsAreaTrashHistory => 'Kosz i historia';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostyka i info';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Wymaga podłączonej fizycznej klawiatury';

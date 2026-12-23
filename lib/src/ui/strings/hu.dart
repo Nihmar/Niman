@@ -228,14 +228,19 @@ final class HungarianStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Nyelv, értesítési terület, frissítések'
       : 'Nyelv, frissítések';
+  @override
+  String get settingsAreaHelp => 'Súgó és infó';
+  @override
+  String get settingsHelpHint =>
+      'Parancsok, Markdown puska, változási napló, diagnosztika';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnosztika';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Mappák és útvonalak';
   @override
   String get settingsAreaTrashHistory => 'Kuka és kronológia';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnosztika és infó';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Csatlakoztatott fizikai billentyűzet szükséges';

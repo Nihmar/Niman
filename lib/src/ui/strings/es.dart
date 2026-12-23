@@ -232,14 +232,19 @@ final class SpanishStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Idioma, área de notificación, actualizaciones'
       : 'Idioma, actualizaciones';
+  @override
+  String get settingsAreaHelp => 'Ayuda e información';
+  @override
+  String get settingsHelpHint =>
+      'Comandos, guía de Markdown, registro de cambios, diagnóstico';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnóstico';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Carpetas y rutas';
   @override
   String get settingsAreaTrashHistory => 'Papelera y cronología';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnóstico e información';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Necesita un teclado físico conectado';

@@ -229,14 +229,19 @@ final class DanishStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Sprog, meddelelsesområde, opdateringer'
       : 'Sprog, opdateringer';
+  @override
+  String get settingsAreaHelp => 'Hjælp og info';
+  @override
+  String get settingsHelpHint =>
+      'Kommandoer, Markdown-snydeark, ændringslog, diagnostik';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostik';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Mapper og stier';
   @override
   String get settingsAreaTrashHistory => 'Affald og historik';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostik og info';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Kræver et tilsluttet fysisk tastatur';

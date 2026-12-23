@@ -233,14 +233,19 @@ final class ItalianStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Lingua, area di notifica, aggiornamenti'
       : 'Lingua, aggiornamenti';
+  @override
+  String get settingsAreaHelp => 'Aiuto e info';
+  @override
+  String get settingsHelpHint =>
+      'Comandi, guida al Markdown, novità, diagnostica';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostica';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Cartelle e percorsi';
   @override
   String get settingsAreaTrashHistory => 'Cestino e cronologia';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostica e info';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Serve una tastiera fisica collegata';

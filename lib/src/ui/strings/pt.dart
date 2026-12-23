@@ -231,14 +231,19 @@ final class PortugueseStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Idioma, área de notificação, atualizações'
       : 'Idioma, atualizações';
+  @override
+  String get settingsAreaHelp => 'Ajuda e informações';
+  @override
+  String get settingsHelpHint =>
+      'Comandos, guia de Markdown, registro de alterações, diagnóstico';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnóstico';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Pastas e caminhos';
   @override
   String get settingsAreaTrashHistory => 'Lixeira e cronologia';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnóstico e informações';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Necessita de um teclado físico conectado';

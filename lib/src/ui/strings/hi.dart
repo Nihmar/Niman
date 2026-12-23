@@ -214,14 +214,19 @@ final class HindiStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'भाषा, सूचना क्षेत्र, अपडेट'
       : 'भाषा, अपडेट';
+  @override
+  String get settingsAreaHelp => 'सहायता और जानकारी';
+  @override
+  String get settingsHelpHint =>
+      'कमांड, Markdown चीटशीट, बदलावों की सूची, निदान';
+  @override
+  String get settingsSectionDiagnostics => 'निदान';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'फ़ोल्डर और पथ';
   @override
   String get settingsAreaTrashHistory => 'ट्रैश और क्रोनोलॉजी';
-  @override
-  String get settingsAreaDiagnostics => 'निदान और जानकारी';
   @override
   String get settingsAreaKeyboardDisabled =>
       'कनेक्टेड फिज़िकल कीबोर्ड ज़रूरी है';

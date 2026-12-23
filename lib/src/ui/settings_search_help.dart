@@ -5,50 +5,56 @@ import 'package:niman/src/ui/settings_search_row.dart';
 import 'package:niman/src/ui/settings_search_scope.dart';
 import 'package:niman/src/ui/strings.dart';
 
-/// The settings search's rows of Diagnostics (#104), in the order the search
+/// The settings search's rows of Help and info (#104), in the order the search
 /// lists them.
-List<SettingsSearchRow> diagnosticsSearchRows(SettingsSearchScope scope) {
+List<SettingsSearchRow> helpSearchRows(SettingsSearchScope scope) {
   final controller = scope.controller;
   return [
     SettingsSearchRow(
-      title: AppStrings.debugLogsTitle,
-      keywords: 'log',
-      rowKey: SettingsKeys.debugLogs,
-      value: () async =>
-          scope.onOff(on: await controller.appSettings.debugLogsEnabled),
-      areaId: SettingsAreaId.diagnostics,
-    ),
-    SettingsSearchRow(
-      title: AppStrings.exportLogTitle,
-      keywords: 'log',
-      rowKey: SettingsKeys.exportLog,
-      areaId: SettingsAreaId.diagnostics,
+      title: AppStrings.commandsTitle,
+      keywords: 'palette',
+      rowKey: SettingsKeys.commands,
+      areaId: SettingsAreaId.help,
     ),
     SettingsSearchRow(
       title: AppStrings.versionTitle,
-      areaId: SettingsAreaId.diagnostics,
+      areaId: SettingsAreaId.help,
       rowKey: SettingsKeys.appVersion,
       value: appVersion,
     ),
     SettingsSearchRow(
       title: AppStrings.changelogTitle,
       rowKey: SettingsKeys.changelog,
-      areaId: SettingsAreaId.diagnostics,
+      areaId: SettingsAreaId.help,
     ),
     SettingsSearchRow(
       title: AppStrings.cheatsheetTitle,
       rowKey: SettingsKeys.cheatsheet,
-      areaId: SettingsAreaId.diagnostics,
+      areaId: SettingsAreaId.help,
     ),
     SettingsSearchRow(
       title: AppStrings.welcomeDeckCommand,
       rowKey: SettingsKeys.welcomeDeck,
-      areaId: SettingsAreaId.diagnostics,
+      areaId: SettingsAreaId.help,
     ),
     SettingsSearchRow(
       title: AppStrings.welcomeTourCommand,
       rowKey: SettingsKeys.welcomeTour,
-      areaId: SettingsAreaId.diagnostics,
+      areaId: SettingsAreaId.help,
+    ),
+    SettingsSearchRow(
+      title: AppStrings.debugLogsTitle,
+      keywords: 'log',
+      rowKey: SettingsKeys.debugLogs,
+      value: () async =>
+          scope.onOff(on: await controller.appSettings.debugLogsEnabled),
+      areaId: SettingsAreaId.help,
+    ),
+    SettingsSearchRow(
+      title: AppStrings.exportLogTitle,
+      keywords: 'log',
+      rowKey: SettingsKeys.exportLog,
+      areaId: SettingsAreaId.help,
     ),
   ];
 }

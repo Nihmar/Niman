@@ -232,14 +232,19 @@ final class SlovakStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Jazyk, oblasť upozornení, aktualizácie'
       : 'Jazyk, aktualizácie';
+  @override
+  String get settingsAreaHelp => 'Pomocník a info';
+  @override
+  String get settingsHelpHint =>
+      'Príkazy, ťahák k Markdownu, changelog, diagnostika';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostika';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Priečinky a cesty';
   @override
   String get settingsAreaTrashHistory => 'Kôš a kronológia';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostika a info';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Vyžaduje pripojenú fyzickú klávesnicu';

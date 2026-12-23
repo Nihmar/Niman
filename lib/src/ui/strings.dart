@@ -204,11 +204,13 @@ final class AppStrings {
   static String get settingsAreaGeneral => _s.settingsAreaGeneral;
   static String settingsGeneralHint({required bool tray}) =>
       _s.settingsGeneralHint(tray: tray);
+  static String get settingsAreaHelp => _s.settingsAreaHelp;
+  static String get settingsHelpHint => _s.settingsHelpHint;
+  static String get settingsSectionDiagnostics => _s.settingsSectionDiagnostics;
 
   // Settings home rows.
   static String get settingsAreaFolders => _s.settingsAreaFolders;
   static String get settingsAreaTrashHistory => _s.settingsAreaTrashHistory;
-  static String get settingsAreaDiagnostics => _s.settingsAreaDiagnostics;
   static String get settingsAreaKeyboardDisabled =>
       _s.settingsAreaKeyboardDisabled;
 

@@ -12,7 +12,7 @@ import 'package:niman/src/ui/strings.dart';
 /// The full changelog, every shipped version from newest to oldest
 /// (issue #80).
 ///
-/// Reached from Settings → About. The update dialog on launch shows the
+/// Reached from Settings → Help and info. The update dialog on launch shows the
 /// same blocks, filtered to what the user has not seen yet.
 final class ChangelogScreen extends StatelessWidget {
   /// Creates the screen.

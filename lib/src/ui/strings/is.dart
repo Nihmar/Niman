@@ -229,14 +229,19 @@ final class IcelandicStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Tungumál, tilkynningasvæði, uppfærslur'
       : 'Tungumál, uppfærslur';
+  @override
+  String get settingsAreaHelp => 'Hjálp og upplýsingar';
+  @override
+  String get settingsHelpHint =>
+      'Skipanir, Markdown-minnisblað, breytingar, greining';
+  @override
+  String get settingsSectionDiagnostics => 'Greining';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Mapar og slóðir';
   @override
   String get settingsAreaTrashHistory => 'Korpur og tímará';
-  @override
-  String get settingsAreaDiagnostics => 'Greining og upplýsingar';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Þarf eðlilegt lyklaborð sem er tengt';

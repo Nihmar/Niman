@@ -233,14 +233,19 @@ final class BosnianStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Jezik, traka obavještenja, ažuriranja'
       : 'Jezik, ažuriranja';
+  @override
+  String get settingsAreaHelp => 'Pomoć i info';
+  @override
+  String get settingsHelpHint =>
+      'Komande, podsjetnik za Markdown, dnevnik promjena, dijagnostika';
+  @override
+  String get settingsSectionDiagnostics => 'Dijagnostika';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Mape i putanje';
   @override
   String get settingsAreaTrashHistory => 'Korpa i hronologija';
-  @override
-  String get settingsAreaDiagnostics => 'Dijagnostika i info';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Potrebna je povezana fizička tastatura';

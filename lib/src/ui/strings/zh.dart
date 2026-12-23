@@ -202,14 +202,18 @@ final class ChineseStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? '语言、通知区域、更新'
       : '语言、更新';
+  @override
+  String get settingsAreaHelp => '帮助和信息';
+  @override
+  String get settingsHelpHint => '命令、Markdown 速查表、更新日志、诊断';
+  @override
+  String get settingsSectionDiagnostics => '诊断';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => '文件夹和路径';
   @override
   String get settingsAreaTrashHistory => '回收站和版本';
-  @override
-  String get settingsAreaDiagnostics => '诊断和信息';
   @override
   String get settingsAreaKeyboardDisabled => '需要连接的物理键盘';
   @override

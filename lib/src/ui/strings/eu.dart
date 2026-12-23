@@ -227,14 +227,19 @@ final class BasqueStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Hizkuntza, jakinarazpen-eremua, eguneratzeak'
       : 'Hizkuntza, eguneratzeak';
+  @override
+  String get settingsAreaHelp => 'Laguntza eta informazioa';
+  @override
+  String get settingsHelpHint =>
+      'Komandoak, Markdown gida, aldaketen erregistroa, diagnostikoa';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostikoa';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Biltegiak eta bideak';
   @override
   String get settingsAreaTrashHistory => 'Zakarrontzia eta kronologia';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostika eta info';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Konektatutako teklatu fisiko bat behar du';

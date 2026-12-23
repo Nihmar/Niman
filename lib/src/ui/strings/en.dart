@@ -225,14 +225,19 @@ final class EnglishStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Language, notification area, updates'
       : 'Language, updates';
+  @override
+  String get settingsAreaHelp => 'Help and info';
+  @override
+  String get settingsHelpHint =>
+      'Commands, Markdown cheatsheet, changelog, diagnostics';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostics';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Folders and paths';
   @override
   String get settingsAreaTrashHistory => 'Trash and history';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostics and info';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Needs a connected physical keyboard';

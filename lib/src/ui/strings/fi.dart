@@ -226,14 +226,19 @@ final class FinnishStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Kieli, ilmoitusalue, päivitykset'
       : 'Kieli, päivitykset';
+  @override
+  String get settingsAreaHelp => 'Ohje ja tiedot';
+  @override
+  String get settingsHelpHint =>
+      'Komennot, Markdown-lunttilappu, muutoshistoria, diagnostiikka';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostiikka';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Kansiot ja polut';
   @override
   String get settingsAreaTrashHistory => 'Roskakori ja kronologia';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostikka ja tiedot';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Vaatii yhdistetyn fyysisen näppäimiston';

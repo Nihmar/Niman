@@ -233,14 +233,19 @@ final class SlovenianStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Jezik, vrstica z obvestili, posodobitve'
       : 'Jezik, posodobitve';
+  @override
+  String get settingsAreaHelp => 'Pomoč in info';
+  @override
+  String get settingsHelpHint =>
+      'Ukazi, plonkec za Markdown, dnevnik sprememb, diagnostika';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostika';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Mape in poti';
   @override
   String get settingsAreaTrashHistory => 'Koš in kronologija';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostika in info';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Potrebna je priključena fizična tipkovnica';

@@ -203,14 +203,18 @@ final class JapaneseStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? '言語、通知領域、アップデート'
       : '言語、アップデート';
+  @override
+  String get settingsAreaHelp => 'ヘルプと情報';
+  @override
+  String get settingsHelpHint => 'コマンド、Markdown チートシート、変更履歴、診断';
+  @override
+  String get settingsSectionDiagnostics => '診断';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'フォルダとパス';
   @override
   String get settingsAreaTrashHistory => 'ごみ箱と履歴';
-  @override
-  String get settingsAreaDiagnostics => '診断と情報';
   @override
   String get settingsAreaKeyboardDisabled => '接続された物理キーボードが必要です';
   @override

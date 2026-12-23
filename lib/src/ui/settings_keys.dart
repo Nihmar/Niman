@@ -120,7 +120,8 @@ abstract final class SettingsKeys {
   static const checkUpdates = Key('check-updates-setting');
   static const releasePage = Key('release-page-setting');
 
-  // Diagnostics and about.
+  // Help and info.
+  static const commands = Key('commands-setting');
   static const debugLogs = Key('debug-logs-setting');
   static const exportLog = Key('export-log-setting');
   static const appVersion = Key('app-version');

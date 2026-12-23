@@ -228,14 +228,19 @@ final class LatvianStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Valoda, paziņojumu josla, atjauninājumi'
       : 'Valoda, atjauninājumi';
+  @override
+  String get settingsAreaHelp => 'Palīdzība un info';
+  @override
+  String get settingsHelpHint =>
+      'Komandas, Markdown špikeris, izmaiņu žurnāls, diagnostika';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostika';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Katalogi un ceļi';
   @override
   String get settingsAreaTrashHistory => 'Konteiners un hronoloģija';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostika un info';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Nepieciešams pieslēgts fizisks tastatūrs';

@@ -234,14 +234,19 @@ final class RomanianStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Limbă, zona de notificare, actualizări'
       : 'Limbă, actualizări';
+  @override
+  String get settingsAreaHelp => 'Ajutor și info';
+  @override
+  String get settingsHelpHint =>
+      'Comenzi, fițuică Markdown, jurnalul modificărilor, diagnostic';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostic';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Dosare și căi';
   @override
   String get settingsAreaTrashHistory => 'Coș și cronologie';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostic și info';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Necesită o tastatură fizică conectată';

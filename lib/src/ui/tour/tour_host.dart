@@ -1,6 +1,6 @@
 /// Starting the guided tour (#266), from wherever it is asked for: the
 /// welcome's offer once a library opens, the command palette, and the
-/// Settings → About row.
+/// Settings → Help and info row.
 library;
 
 import 'package:flutter/material.dart';
@@ -125,7 +125,7 @@ Future<WelcomeStore?> welcomeStore(WidgetRef ref) async {
 }
 
 /// Opens the cheatsheet with nothing to insert into: the tour's hand-over
-/// from a caller that has no open note to offer (Settings → About).
+/// from a caller that has no open note to offer (Settings → Help and info).
 Future<void> _openCheatsheetForReading(BuildContext context) =>
     showMarkdownCheatsheet(context);
 

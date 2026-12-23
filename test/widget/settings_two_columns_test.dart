@@ -167,7 +167,11 @@ void main() {
     tearDown(() => KeyboardPresence.shared.attached = wasAttached);
 
     Future<void> openCommands(WidgetTester tester) async {
-      final row = find.byKey(const Key('settings-area-commands'));
+      final help = find.byKey(const Key('settings-area-help'));
+      await tester.ensureVisible(help);
+      await tester.tap(help);
+      await tester.pumpAndSettle();
+      final row = find.byKey(SettingsKeys.commands);
       await tester.ensureVisible(row);
       await tester.tap(row);
       await tester.pumpAndSettle();
@@ -177,11 +181,11 @@ void main() {
     testWidgets('the two rows say what tells them apart', (tester) async {
       // The phone's list: the desktop's compact rows carry no subtitles.
       await pumpAt(tester, 400);
-      await tester.ensureVisible(
-        find.byKey(const Key('settings-area-commands')),
-      );
-      expect(find.text(AppStrings.commandsSubtitle), findsOne);
       expect(find.text(AppStrings.keyboardShortcutsSubtitle), findsOne);
+      await openCommands(tester);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.text(AppStrings.commandsSubtitle), findsOne);
     });
 
     testWidgets('wide, a keycap shows its command beside the list', (
@@ -198,7 +202,7 @@ void main() {
       expect(find.byType(KeyboardShortcutsScreen), findsOne);
       expect(find.byType(SettingsCommandsScreen), findsNothing);
       expect(find.byKey(shortcutRowKey(AppCommand.openPalette)), findsOne);
-      expect(find.byKey(const Key('settings-area-commands')), findsOne);
+      expect(find.byKey(const Key('settings-area-help')), findsOne);
     });
 
     testWidgets('narrow, it opens over Commands, and back returns there', (

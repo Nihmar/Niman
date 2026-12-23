@@ -24,6 +24,7 @@ import 'package:niman/src/ui/settings.dart';
 import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/settings_commands.dart';
+import 'package:niman/src/ui/settings_help.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/settings_search.dart';
@@ -179,9 +180,6 @@ void main() {
       final found = entries(keyboard: keyboard);
       for (final area in areas(keyboard: keyboard)) {
         if (!area.enabled) continue;
-        // The Commands page's rows are found there without a keyboard; with
-        // one the search goes to the command's keys instead (#207).
-        if (keyboard && area.id == SettingsAreaId.commands) continue;
         await pump(tester, area.build(null));
         expect(
           unfound(tester, found),
@@ -190,6 +188,13 @@ void main() {
         );
       }
     }
+    // The Commands page's rows are found there without a keyboard; with one
+    // the search goes to the command's keys instead (#207).
+    await pump(
+      tester,
+      SettingsCommandsScreen(features: controller.features),
+    );
+    expect(unfound(tester, entries(keyboard: false)), isEmpty);
     await pump(
       tester,
       Scaffold(
@@ -255,6 +260,23 @@ void main() {
       }
     }
     expect(missing, isEmpty);
+  });
+
+  // Commands is a page Help and info opens, not an area: a command found
+  // without a keyboard opens it, with the way back to Help and info.
+  testWidgets('a command found without a keyboard opens the Commands page at '
+      'its row', (tester) async {
+    final entry = entries(keyboard: false).firstWhere(
+      (entry) => entry.rowKey == commandRowKey(AppCommand.values.last),
+    );
+    final area = areas(keyboard: false).firstWhere((a) => a.id == entry.areaId);
+    await pump(tester, area.build(entry.rowKey), size: const Size(360, 640));
+    expect(find.byType(SettingsCommandsScreen), findsOne);
+    expect(find.byKey(entry.rowKey).hitTestable(), findsOne);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byType(SettingsHelpScreen), findsOne);
+    expect(find.byKey(SettingsKeys.commands), findsOne);
   });
 
   test('with a feature off, no row of its area is found', () {
@@ -417,7 +439,7 @@ void main() {
     await search(tester, 'nextclod');
     expect(find.text(AppStrings.settingsSearchNothing), findsOne);
     expect(find.text(AppStrings.settingsSearchResults(0)), findsNothing);
-    expect(result(const Key('settings-area-diagnostics')), findsOne);
+    expect(result(const Key('settings-area-help')), findsOne);
     await tester.tap(result(const Key('settings-area-features')));
     await tester.pumpAndSettle();
     expect(find.byType(SettingsFeaturesScreen), findsOne);
@@ -488,7 +510,7 @@ void main() {
         'orologio': SettingsKeys.epubStatusClock,
         'solo note': SettingsAreaId.features,
         'versione': SettingsKeys.appVersion,
-        'informazioni': SettingsAreaId.diagnostics,
+        'informazioni': SettingsAreaId.help,
         'proprietà': SettingsKeys.frontmatterPanel,
         'proprieta': SettingsKeys.frontmatterPanel,
         'elimina definitivamente': SettingsKeys.openTrash,
@@ -512,7 +534,7 @@ void main() {
         'clock': SettingsKeys.epubStatusClock,
         'notes only': SettingsAreaId.features,
         'version': SettingsKeys.appVersion,
-        'about': SettingsAreaId.diagnostics,
+        'about': SettingsAreaId.help,
         'properties': SettingsKeys.frontmatterPanel,
         'delete permanently': SettingsKeys.openTrash,
       }, language: AppLanguage.english);

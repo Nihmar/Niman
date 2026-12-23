@@ -196,7 +196,7 @@ final class _SettingsBodyState extends State<SettingsBody> {
               value: AppStrings.settingsSearchFeaturesHint,
               reason: null,
             )
-          else if (entry.isArea && entry.areaId == SettingsAreaId.diagnostics)
+          else if (entry.isArea && entry.areaId == SettingsAreaId.help)
             (entry: entry, value: null, reason: null),
       ];
     });

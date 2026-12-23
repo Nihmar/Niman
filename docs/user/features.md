@@ -83,8 +83,8 @@ a preset and selected when they match none.
 - **Palette, keys and menus.** A command of a feature that is off is not
   offered and does not fire from its key. When a palette query matches only
   such commands, a quiet line under the key hints says *Todo is off in this
-  library*, with a link to Features. **Settings → Commands** lists them
-  greyed, with *Off in Features*.
+  library*, with a link to Features. The Commands page, in
+  **Settings → Help and info**, lists them greyed, with *Off in Features*.
 - **Navigation and settings.** A
   destination is shown when its feature is on *and*
   [Navigation](settings.md#navigation) does not hide it. Turning a feature

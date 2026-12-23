@@ -225,14 +225,19 @@ final class TurkishStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Dil, bildirim alanı, güncellemeler'
       : 'Dil, güncellemeler';
+  @override
+  String get settingsAreaHelp => 'Yardım ve bilgi';
+  @override
+  String get settingsHelpHint =>
+      'Komutlar, Markdown kopya kâğıdı, değişiklik geçmişi, teşhis';
+  @override
+  String get settingsSectionDiagnostics => 'Teşhis';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Klasörler ve yollar';
   @override
   String get settingsAreaTrashHistory => 'Çöp kutusu ve kronoloji';
-  @override
-  String get settingsAreaDiagnostics => 'Teşhis ve bilgi';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Bağlı fiziksel bir klavye gerekli';

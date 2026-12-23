@@ -223,14 +223,19 @@ final class EstonianStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Keel, teavitusala, uuendused'
       : 'Keel, uuendused';
+  @override
+  String get settingsAreaHelp => 'Abi ja info';
+  @override
+  String get settingsHelpHint =>
+      'Käsud, Markdowni spikker, muudatuste logi, diagnostika';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostika';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Kaustad ja aadressid';
   @override
   String get settingsAreaTrashHistory => 'Prügikast ja ajalugu';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostika ja info';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Vajab ühendatud füüsilist klaviatuuri';

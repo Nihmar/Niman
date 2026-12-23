@@ -1,4 +1,4 @@
-/// The Commands area of the settings (#207): every command the palette
+/// The Commands page of Help and info (#207): every command the palette
 /// can run, grouped as the palette groups them, with its keys and when
 /// it shows.
 ///

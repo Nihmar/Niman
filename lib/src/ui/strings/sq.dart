@@ -228,14 +228,19 @@ final class AlbanianStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Gjuha, zona e njoftimeve, përditësimet'
       : 'Gjuha, përditësimet';
+  @override
+  String get settingsAreaHelp => 'Ndihmë dhe info';
+  @override
+  String get settingsHelpHint =>
+      'Komandat, përmbledhja e Markdown, ndryshimet, diagnostika';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostika';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Tresët dhe rrugët';
   @override
   String get settingsAreaTrashHistory => 'Koshi e kronologjia';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostikë e info';
   @override
   String get settingsAreaKeyboardDisabled => 'Kërkon tastierë fizike të lidhur';
   @override

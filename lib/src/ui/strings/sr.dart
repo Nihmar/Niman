@@ -231,14 +231,19 @@ final class SerbianStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Језик, трака обавештења, ажурирања'
       : 'Језик, ажурирања';
+  @override
+  String get settingsAreaHelp => 'Помоћ и инфо';
+  @override
+  String get settingsHelpHint =>
+      'Команде, подсетник за Markdown, белешке о изменама, дијагностика';
+  @override
+  String get settingsSectionDiagnostics => 'Дијагностика';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Фасцикле и путање';
   @override
   String get settingsAreaTrashHistory => 'Кош и хронологија';
-  @override
-  String get settingsAreaDiagnostics => 'Дијагностика и инфо';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Потребна је повезана физичка тастатура';

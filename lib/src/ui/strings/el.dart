@@ -237,14 +237,18 @@ final class GreekStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Γλώσσα, περιοχή ειδοποιήσεων, ενημερώσεις'
       : 'Γλώσσα, ενημερώσεις';
+  @override
+  String get settingsAreaHelp => 'Βοήθεια και πληροφορίες';
+  @override
+  String get settingsHelpHint => 'Εντολές, σκονάκι Markdown, αλλαγές, διάγνωση';
+  @override
+  String get settingsSectionDiagnostics => 'Διάγνωση';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Φάκελοι και διαδρομές';
   @override
   String get settingsAreaTrashHistory => 'Σκουπιδιέρα και χρονολόγιο';
-  @override
-  String get settingsAreaDiagnostics => 'Διάγνωση και πληροφορίες';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Χρειέται συνδεδεμένο φυσικό πληκτρολόγιο';

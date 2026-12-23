@@ -103,11 +103,15 @@ abstract base class Strings {
 
   /// Under General in the list: what is in it, `tray` where there is one.
   String settingsGeneralHint({required bool tray});
+  String get settingsAreaHelp;
+
+  /// Under Help and info in the list: what is in it.
+  String get settingsHelpHint;
+  String get settingsSectionDiagnostics;
 
   // Settings home rows.
   String get settingsAreaFolders;
   String get settingsAreaTrashHistory;
-  String get settingsAreaDiagnostics;
   String get settingsAreaKeyboardDisabled;
   String get settingsSectionUpdates;
   String get autoUpdateTitle;

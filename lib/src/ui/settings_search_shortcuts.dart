@@ -11,8 +11,8 @@ import 'package:niman/src/ui/strings.dart';
 
 /// The settings search's rows of the commands and the formatting keys
 /// (#104), on Keyboard shortcuts with a [keyboardAttached] and on
-/// Commands without, leaving out a command named like one of [titles] —
-/// the rows already listed.
+/// Commands, which Help and info opens, without, leaving out a command named
+/// like one of [titles] — the rows already listed.
 List<SettingsSearchRow> shortcutSearchRows({
   required Set<String> titles,
   required bool keyboardAttached,
@@ -42,7 +42,7 @@ List<SettingsSearchRow> shortcutSearchRows({
         SettingsSearchRow(
           title: appCommandLabel(command),
           rowKey: commandRowKey(command),
-          areaId: SettingsAreaId.commands,
+          areaId: SettingsAreaId.help,
         ),
     // The formatting keys (#205), where there is a keyboard to press:
     // searching "bold" lands on its row rather than on nothing.

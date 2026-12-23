@@ -231,14 +231,19 @@ final class GalicianStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Lingua, área de notificación, actualizacións'
       : 'Lingua, actualizacións';
+  @override
+  String get settingsAreaHelp => 'Axuda e información';
+  @override
+  String get settingsHelpHint =>
+      'Ordes, guía de Markdown, rexistro de cambios, diagnóstico';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnóstico';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Cartafols e camiños';
   @override
   String get settingsAreaTrashHistory => 'Paperilleiro e cronoloxía';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnóstico e información';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Necesita un teclado físico conectado';

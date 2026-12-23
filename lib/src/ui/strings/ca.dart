@@ -227,14 +227,19 @@ final class CatalanStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Idioma, àrea de notificació, actualitzacions'
       : 'Idioma, actualitzacions';
+  @override
+  String get settingsAreaHelp => 'Ajuda i informació';
+  @override
+  String get settingsHelpHint =>
+      'Ordres, guia de Markdown, registre de canvis, diagnòstic';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnòstic';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Carpetes i camins';
   @override
   String get settingsAreaTrashHistory => 'Paperera i cronologia';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnòstic i informació';
   @override
   String get settingsAreaKeyboardDisabled => 'Cal un teclat físic connectat';
   @override

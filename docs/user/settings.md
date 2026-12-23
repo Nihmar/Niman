@@ -11,8 +11,8 @@ library.
 ## The Settings screen
 
 Settings is split into areas, grouped by what they change: **App**
-(general, look, themes, editor, keyboard shortcuts, commands, text
-recognition, dictionaries, export, diagnostics),
+(general, look, themes, editor, keyboard shortcuts, text recognition,
+dictionaries, export, help and info),
 the open **Library** (features, folders, journal, study, catalogs, navigation, search, trash and history, sync,
 transcription, reminders), and **Maintenance** (re-index, rebuild the index, import a Notion
 export or a folder, import or export the calendar's events as `.ics` (see [journal](journal.md#import-and-export-ics)), convert a book or a saved web page picked there (**Convert a book…**, **Convert a web page…**), switch
@@ -33,7 +33,7 @@ then the settings that have it in their name, then what other words lead to:
 *dark* finds Themes, *spell check* the spelling, *webdav* or *backup* Sync,
 *monday* the start of the week, in the words of the app's language. A result
 found that way shows the word that found it. When nothing is found, two ways
-on are offered: **Features** and **Diagnostics and info**.
+on are offered: **Features** and **Help and info**.
 
 - **Wide windows** (desktop and tablets; a phone is not one, in landscape
   or not): Settings
@@ -225,12 +225,6 @@ sync) in `.niman/settings.json`.
 | `featuresReviewed` | false | Whether the Features introduction has been through its screen: written when the screen is left, never when it opens, and synced with the library |
 | `navigation` | none (= every destination, in the shipped order) | The bar's and the rail's order, hidden destinations and start (**Settings → Navigation**): `{"order": [names], "hidden": [names], "start": name, "bar": [names]}`, where `order` is the sections one after the other, `hidden` the third of them, and `bar` (**In the bar**) is absent for the first four places in the order, with the names, as shipped, `home`, `files`, `todo`, `journal`, `shelf`, `study`, `search`, `quicknote` and `settings`, where `search` and `quicknote` start hidden and `start` (**Opens on**) is absent for Notes (`files`); a destination a later build adds goes in after its default neighbour, shown, and a name this build does not know is kept |
 
-The **Diagnostics and info** area also carries the first run again
-(#266): *What Niman can do* reopens the welcome deck read-only, and
-*Take the tour* runs the guided tour — resuming one left halfway,
-starting a finished one over. Both are device settings, like the deck's
-Markdown answer themselves.
-
 ## Library settings kept on this device
 
 Per library, but in the app's own storage rather than the folder: what
@@ -308,10 +302,40 @@ The app's own settings are the same for every library of the device.
 and Windows (default on: the window's × hides Niman and leaves it running), and
 the [updates](#updates), under a line that says the version installed.
 
+### Help and info
+
+**Settings → Help and info** has two sections. **Help** holds:
+
+- **Commands**: a page of its own, the palette's reference, with each
+  command's keys and what it needs to show (see [shortcuts](shortcuts.md)).
+- **Markdown cheatsheet**: every construct Niman reads, written and shown (see
+  [editing](editing.md#markdown-support)); from here its examples are copied,
+  since no note is open to insert them in.
+- **What Niman can do**, which reopens the welcome deck (#266) read-only, and
+  **Take the tour**, the guided tour: resumed where it was left, or started
+  over once finished.
+- **Changelog**: the full list of shipped versions, newest first. Each entry's
+  bullets are Markdown, and their bold, code and links read as they would in a
+  note. The same changelog appears as a dialog on the first launch after an
+  update, listing only what is new since the version you last saw.
+- **Version**: the version installed.
+
+**Diagnostics** holds the debug log switch (default on) and **Export debug
+log**. A test (beta) build lists one more row, *Text input probe*: a tool of
+the developers, in English only, that shows what a keyboard sends.
+
+An exported debug log starts by naming what it came from: the version and
+build number, the channel (release or test), the build mode and the commit
+it was built from, the system and its cores, the device (Android: maker,
+model and Android version), and every screen's size, density and refresh
+rate. A log handed over for a bug or a slow screen is then comparable with
+the next one, and a frame time can be read against the screen's own
+budget — 16.7 ms at 60 Hz, 8.3 ms at 120.
+
 ### Elsewhere
 
 Brightness (day / night / system) and the theme the app wears are on
-**Themes** (below); the debug log toggle (default on), the last opened
+**Themes** (below); the last opened
 library, the keyboard shortcuts and the formatting keys and the commands
 pinned in the palette are the app's too.
 
@@ -434,23 +458,3 @@ banner away for this run.
 
 A test (beta) build has no updates of its own, on any platform: the
 section says so, and the next one is installed by hand.
-
-The **Diagnostics and info** section holds two read-only facts about the
-installation: the app's own **Version**, and **Changelog**, which opens
-the full list of shipped versions, newest first. Each entry's bullets are
-Markdown — their bold, code and links read as they would in a note. The
-same changelog appears as a dialog on the first launch after an update,
-listing only what is new since the version you last saw. Beside them, the **Markdown
-cheatsheet**: every construct Niman reads, written and shown (see
-[editing](editing.md#markdown-support)); from here its examples are
-copied, since no note is open to insert them in. A test (beta) build lists
-one more row, *Text input probe*: a tool of the developers, in English only,
-that shows what a keyboard sends.
-
-An exported debug log starts by naming what it came from: the version and
-build number, the channel (release or test), the build mode and the commit
-it was built from, the system and its cores, the device (Android: maker,
-model and Android version), and every screen's size, density and refresh
-rate. A log handed over for a bug or a slow screen is then comparable with
-the next one, and a frame time can be read against the screen's own
-budget — 16.7 ms at 60 Hz, 8.3 ms at 120.

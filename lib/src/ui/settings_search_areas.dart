@@ -11,11 +11,10 @@ String areaSearchWords(SettingsAreaId area) => switch (area) {
   SettingsAreaId.general => AppStrings.settingsSectionUpdates,
   SettingsAreaId.themes => AppStrings.settingsWordsThemes,
   SettingsAreaId.shortcuts => AppStrings.settingsWordsShortcuts,
-  SettingsAreaId.commands => 'palette',
   SettingsAreaId.textRecognition =>
     'OCR, Tesseract, ${AppStrings.settingsWordsOcr}',
   SettingsAreaId.dictionaries => AppStrings.settingsWordsDictionaries,
-  SettingsAreaId.diagnostics => 'log, ${AppStrings.settingsWordsAbout}',
+  SettingsAreaId.help => 'log, ${AppStrings.settingsWordsAbout}',
   SettingsAreaId.features => [
     AppStrings.settingsWordsFeatures,
     AppStrings.featurePresetEverything,

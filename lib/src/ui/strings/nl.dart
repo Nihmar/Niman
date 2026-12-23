@@ -230,14 +230,19 @@ final class DutchStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Taal, systeemvak, updates'
       : 'Taal, updates';
+  @override
+  String get settingsAreaHelp => 'Hulp en info';
+  @override
+  String get settingsHelpHint =>
+      'Opdrachten, Markdown-spiekbrief, wijzigingslog, diagnostiek';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostiek';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Mappen en paden';
   @override
   String get settingsAreaTrashHistory => 'Prullenbak en chronologie';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostiek en info';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Vereist een aangesloten fysiek toetsenbord';

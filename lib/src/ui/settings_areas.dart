@@ -21,13 +21,12 @@ import 'package:niman/src/ui/settings_appearance.dart';
 import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_area_features.dart';
 import 'package:niman/src/ui/settings_book_search.dart';
-import 'package:niman/src/ui/settings_commands.dart';
-import 'package:niman/src/ui/settings_diagnostics.dart';
 import 'package:niman/src/ui/settings_dictionaries.dart';
 import 'package:niman/src/ui/settings_editor.dart';
 import 'package:niman/src/ui/settings_export.dart';
 import 'package:niman/src/ui/settings_folders_paths.dart';
 import 'package:niman/src/ui/settings_general.dart';
+import 'package:niman/src/ui/settings_help.dart';
 import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/settings_navigation_layout.dart';
 import 'package:niman/src/ui/settings_reminders.dart';
@@ -58,14 +57,12 @@ enum SettingsAreaId {
   /// The keyboard shortcuts.
   shortcuts,
 
-  /// What the command palette can run, and when (#207).
-  commands,
-
   /// What an export is made on: the PDF's paper (#1285).
   export,
 
-  /// Logs, version, changelog.
-  diagnostics,
+  /// What explains Niman, the commands (#207) among it, its version and its
+  /// logs.
+  help,
 
   /// What the library uses: the switches of its features (#1109).
   features,
@@ -179,7 +176,7 @@ final class SettingsArea {
 /// Some exist only where they can work: Sync when the session has a sync
 /// engine, Transcription when the installation has models.
 /// [openArea] opens another area at a row, the way the settings search
-/// does: Commands uses it to lead to Keyboard shortcuts.
+/// does: Commands, in Help and info, uses it to lead to Keyboard shortcuts.
 List<SettingsArea> settingsAreas({
   required LibrarySession controller,
   required EditorSpellCheck? spellCheck,
@@ -249,27 +246,6 @@ List<SettingsArea> settingsAreas({
       build: (highlight) =>
           KeyboardShortcutsScreen(controller: controller, highlight: highlight),
     ),
-    // Without a keyboard too: the phone reaches the palette's commands
-    // as well, and they show there on the same conditions.
-    SettingsArea(
-      id: SettingsAreaId.commands,
-      group: SettingsGroup.app,
-      rowKey: const Key('settings-area-commands'),
-      icon: () => Icons.bolt_outlined,
-      title: AppStrings.commandsTitle,
-      subtitle: () => AppStrings.commandsSubtitle,
-      build: (highlight) => SettingsCommandsScreen(
-        features: controller.librarySettings.features,
-        highlight: highlight,
-        // Only where the way in is open: the shortcuts need a keyboard.
-        openShortcuts: openArea == null || !keyboardAttached
-            ? null
-            : (command) => openArea(
-                SettingsAreaId.shortcuts,
-                command == null ? null : shortcutRowKey(command),
-              ),
-      ),
-    ),
     // App-wide, like the engine and the languages it lists.
     if (ocr != null)
       SettingsArea(
@@ -315,14 +291,22 @@ List<SettingsArea> settingsAreas({
       ),
     ),
     SettingsArea(
-      id: SettingsAreaId.diagnostics,
+      id: SettingsAreaId.help,
       group: SettingsGroup.app,
-      rowKey: const Key('settings-area-diagnostics'),
-      icon: () => Icons.health_and_safety_outlined,
-      title: AppStrings.settingsAreaDiagnostics,
-      build: (highlight) => SettingsDiagnosticsScreen(
+      rowKey: const Key('settings-area-help'),
+      icon: () => Icons.help_outline,
+      title: AppStrings.settingsAreaHelp,
+      subtitle: () => AppStrings.settingsHelpHint,
+      build: (highlight) => SettingsHelpScreen(
         controller: controller,
         highlight: highlight,
+        // Only where the way in is open: the shortcuts need a keyboard.
+        openShortcuts: openArea == null || !keyboardAttached
+            ? null
+            : (command) => openArea(
+                SettingsAreaId.shortcuts,
+                command == null ? null : shortcutRowKey(command),
+              ),
       ),
     ),
     // The library group's first row (#1109).

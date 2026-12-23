@@ -87,8 +87,8 @@ Future<void> _finish(
 }
 
 /// Opens the deck again, read-only: the pages, no question, no second
-/// answer to store — Settings → About, and the palette's *What Niman can
-/// do*.
+/// answer to store — Settings → Help and info, and the palette's *What Niman
+/// can do*.
 Future<void> showWelcomeDeck(BuildContext context) {
   return Navigator.of(context).push(
     MaterialPageRoute<void>(

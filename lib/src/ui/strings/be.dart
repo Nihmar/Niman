@@ -230,14 +230,19 @@ final class BelarusianStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Мова, вобласць апавяшчэнняў, абнаўленні'
       : 'Мова, абнаўленні';
+  @override
+  String get settingsAreaHelp => 'Даведка і інфармацыя';
+  @override
+  String get settingsHelpHint =>
+      'Каманды, шпаргалка па Markdown, журнал змен, дыягностыка';
+  @override
+  String get settingsSectionDiagnostics => 'Дыягностыка';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Папкі і шляхі';
   @override
   String get settingsAreaTrashHistory => 'Кошык і гісторыя';
-  @override
-  String get settingsAreaDiagnostics => 'Дыягностыка і інфармацыя';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Патрэбная падлучаная фізічная клавіятура';

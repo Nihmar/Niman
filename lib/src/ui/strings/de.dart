@@ -234,14 +234,19 @@ final class GermanStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Sprache, Infobereich, Updates'
       : 'Sprache, Updates';
+  @override
+  String get settingsAreaHelp => 'Hilfe und Info';
+  @override
+  String get settingsHelpHint =>
+      'Befehle, Markdown-Spickzettel, Änderungsprotokoll, Diagnose';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnose';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Ordner und Pfade';
   @override
   String get settingsAreaTrashHistory => 'Papierkorb und Verlauf';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnose und Info';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Benötigt eine angeschlossene physische Tastatur';

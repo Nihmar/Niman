@@ -280,10 +280,10 @@ final class ShellPalette {
       libraryName: p.basename(root),
       keyboardAttached: keyboard,
       libraryRows: !wide(),
+      commandRows: false,
     );
-    // What the palette already lists as a command: the rows of the keyboard
-    // and Commands pages, one per command, and the maintenance actions that
-    // are commands too. A second line saying the same name would be noise.
+    // What the palette already lists as a command: the maintenance actions
+    // that are commands too. A second line saying the same name would be noise.
     // Nor an area that does not open here (the shortcuts without a keyboard).
     final commands = {
       for (final command in shellCommands.handlers().keys)
@@ -291,7 +291,6 @@ final class ShellPalette {
     };
     bool offered(SettingsSearchEntry entry) => switch (entry.areaId) {
       _ when entry.isArea => entry.disabledNote == null,
-      SettingsAreaId.shortcuts || SettingsAreaId.commands => false,
       null => !commands.contains(entry.title),
       _ => true,
     };

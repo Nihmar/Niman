@@ -227,14 +227,19 @@ final class SwedishStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Språk, meddelandefält, uppdateringar'
       : 'Språk, uppdateringar';
+  @override
+  String get settingsAreaHelp => 'Hjälp och info';
+  @override
+  String get settingsHelpHint =>
+      'Kommandon, Markdown-fusklapp, ändringslogg, diagnostik';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostik';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Mappar och sökvägar';
   @override
   String get settingsAreaTrashHistory => 'Papperskorgen och kronologi';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostik och info';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Kräver ett anslutet fysiskt tangentbord';

@@ -233,14 +233,19 @@ final class FrenchStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Langue, zone de notification, mises à jour'
       : 'Langue, mises à jour';
+  @override
+  String get settingsAreaHelp => 'Aide et infos';
+  @override
+  String get settingsHelpHint =>
+      'Commandes, aide-mémoire Markdown, modifications, diagnostic';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostic';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Dossiers et chemins';
   @override
   String get settingsAreaTrashHistory => 'Corbeille et chronologie';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostic et infos';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Nécessite un clavier physique connecté';

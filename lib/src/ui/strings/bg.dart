@@ -233,14 +233,19 @@ final class BulgarianStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Език, област за известия, актуализации'
       : 'Език, актуализации';
+  @override
+  String get settingsAreaHelp => 'Помощ и инфо';
+  @override
+  String get settingsHelpHint =>
+      'Команди, пищов за Markdown, дневник на промените, диагностика';
+  @override
+  String get settingsSectionDiagnostics => 'Диагностика';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Папки и пътища';
   @override
   String get settingsAreaTrashHistory => 'Кош и история';
-  @override
-  String get settingsAreaDiagnostics => 'Диагностика и инфо';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Нужна е свързана физическа клавиатура';

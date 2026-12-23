@@ -24,9 +24,8 @@ LibraryFeature? featureOfArea(SettingsAreaId area) => switch (area) {
   SettingsAreaId.themes ||
   SettingsAreaId.editor ||
   SettingsAreaId.shortcuts ||
-  SettingsAreaId.commands ||
   SettingsAreaId.export ||
-  SettingsAreaId.diagnostics ||
+  SettingsAreaId.help ||
   // Core: a look-up is offered wherever there is text to select.
   SettingsAreaId.dictionaries ||
   // Always listed: it is where the switches are (#1109).

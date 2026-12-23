@@ -20,7 +20,7 @@ import 'package:niman/src/ui/keyboard_shortcuts.dart';
 import 'package:niman/src/ui/settings.dart';
 import 'package:niman/src/ui/settings_area_rows.dart';
 import 'package:niman/src/ui/settings_areas.dart';
-import 'package:niman/src/ui/settings_diagnostics.dart';
+import 'package:niman/src/ui/settings_help.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/settings_search.dart';
@@ -83,8 +83,8 @@ void main() {
   testWidgets('the areas wear outline icons', (tester) async {
     await pump(tester);
     // A filled icon says a state is on.
-    expect(find.byIcon(Icons.health_and_safety), findsNothing);
-    expect(find.byIcon(Icons.health_and_safety_outlined), findsOne);
+    expect(find.byIcon(Icons.help), findsNothing);
+    expect(find.byIcon(Icons.help_outline), findsOne);
   });
 
   testWidgets('the home groups the settings under its areas', (tester) async {
@@ -96,12 +96,12 @@ void main() {
       AppStrings.settingsAreaFolders,
       AppStrings.settingsAreaTrashHistory,
       AppStrings.settingsSectionReminders,
-      AppStrings.settingsAreaDiagnostics,
+      AppStrings.settingsAreaHelp,
       AppStrings.settingsGroupMaintenance,
     ]) {
       expect(find.text(heading), findsOne, reason: heading);
     }
-    // The About section is gone: its rows sit under Diagnostics.
+    // The About section is gone: its rows sit in Help and info.
     expect(find.text('About'), findsNothing);
   });
 
@@ -383,7 +383,7 @@ void main() {
     // #266: the deck is once, but nothing of it is lost — the pages come
     // back read-only, and the tour picks up where it stopped.
     await pump(tester);
-    await openArea(tester, const Key('settings-area-diagnostics'));
+    await openArea(tester, const Key('settings-area-help'));
     expect(find.byKey(const Key('welcome-deck-setting')), findsOneWidget);
     expect(find.byKey(const Key('welcome-tour-setting')), findsOneWidget);
   });
@@ -399,7 +399,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            home: SettingsDiagnosticsScreen(
+            home: SettingsHelpScreen(
               controller: controller,
               developerTools: tools,
             ),

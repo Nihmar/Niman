@@ -2,16 +2,17 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ocr/ocr_installation.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/transcription/transcription_models.dart';
+import 'package:niman/src/ui/settings_area_features.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/settings_convert.dart';
 import 'package:niman/src/ui/settings_search_appearance.dart';
 import 'package:niman/src/ui/settings_search_areas.dart';
-import 'package:niman/src/ui/settings_search_diagnostics.dart';
 import 'package:niman/src/ui/settings_search_dictionaries.dart';
 import 'package:niman/src/ui/settings_search_editor.dart';
 import 'package:niman/src/ui/settings_search_entry.dart';
 import 'package:niman/src/ui/settings_search_export.dart';
 import 'package:niman/src/ui/settings_search_general.dart';
+import 'package:niman/src/ui/settings_search_help.dart';
 import 'package:niman/src/ui/settings_search_library.dart';
 import 'package:niman/src/ui/settings_search_maintenance.dart';
 import 'package:niman/src/ui/settings_search_row.dart';
@@ -29,6 +30,9 @@ export 'package:niman/src/ui/settings_search_match.dart';
 /// row whose area is not among them — its feature is off (#1109), its engine
 /// is not in this build — is not found either.
 ///
+/// Without [commandRows] the rows of the commands and their keys are left out,
+/// for a list that has the commands themselves: the palette's.
+///
 /// Titles are localized at build time; values load on demand for the matches
 /// only.
 List<SettingsSearchEntry> settingsSearchEntries({
@@ -41,6 +45,7 @@ List<SettingsSearchEntry> settingsSearchEntries({
   SettingsConvert? convert,
   bool keyboardAttached = true,
   bool libraryRows = true,
+  bool commandRows = true,
 }) {
   final scope = SettingsSearchScope(controller: controller);
   final rows = <SettingsSearchRow>[
@@ -49,7 +54,7 @@ List<SettingsSearchEntry> settingsSearchEntries({
     ...editorSearchRows(scope, spellCheck: spellCheck),
     ...librarySearchRows(scope),
     ...exportSearchRows(scope, convert: convert),
-    ...diagnosticsSearchRows(scope),
+    ...helpSearchRows(scope),
     ...serviceSearchRows(scope, ocr: ocr, transcription: transcription),
     ...dictionarySearchRows(),
     ...maintenanceSearchRows(
@@ -70,7 +75,11 @@ List<SettingsSearchEntry> settingsSearchEntries({
       ),
     for (final row in [
       ...rows,
-      ...shortcutSearchRows(titles: titles, keyboardAttached: keyboardAttached),
+      if (commandRows)
+        ...shortcutSearchRows(
+          titles: titles,
+          keyboardAttached: keyboardAttached,
+        ),
     ])
       if (!rowShown(row.rowKey, features))
         ...const <SettingsSearchEntry>[]

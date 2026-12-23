@@ -326,8 +326,9 @@ opens with two fingers dragged down, with the ⚡ on the Search page's
 bar, or from an open note's ⋮ menu.
 
 Settings → **Keyboard shortcuts** lists every command, with its keys or
-with *No shortcut*, and is where they change. Settings → **Commands** is
-the palette's reference: the same commands, with when each one can run —
+with *No shortcut*, and is where they change. **Commands**, in
+Settings → Help and info, is the palette's reference: the same commands,
+with when each one can run —
 the palette and the keys offer a command only where it can, so one that
 needs an open note is not there without one, and one that works on a
 note's text (preview, tidy, history) is not there with a picture, a PDF

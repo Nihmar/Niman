@@ -230,14 +230,19 @@ final class CzechStrings extends Strings {
   String settingsGeneralHint({required bool tray}) => tray
       ? 'Jazyk, oznamovací oblast, aktualizace'
       : 'Jazyk, aktualizace';
+  @override
+  String get settingsAreaHelp => 'Nápověda a info';
+  @override
+  String get settingsHelpHint =>
+      'Příkazy, tahák k Markdownu, changelog, diagnostika';
+  @override
+  String get settingsSectionDiagnostics => 'Diagnostika';
 
   // Settings home rows.
   @override
   String get settingsAreaFolders => 'Složky a cesty';
   @override
   String get settingsAreaTrashHistory => 'Koš a historie';
-  @override
-  String get settingsAreaDiagnostics => 'Diagnostika a info';
   @override
   String get settingsAreaKeyboardDisabled =>
       'Je potřeba připojená fyzická klávesnice';
