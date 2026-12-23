@@ -311,8 +311,10 @@ note, an EPUB or a PDF — see
 and [converting a web page into a note](organization.md#converting-a-web-page-into-a-note).
 They can be converted with notes in the same run: a selection of marked rows
 may hold several books and pages, and each is converted in turn, a page as a
-page. A page made an EPUB or a PDF is converted into a note in a scratch folder
-outside the library first, which is removed whatever happens.
+page. A page made an EPUB or a PDF is converted into a note first, in memory: the
+only file written is the finished one, where you asked for it. The one exception
+is a PDF printed by a browser engine, which
+[reads and writes files](organization.md#a-web-page-as-an-epub-or-a-pdf).
 
 ## Where it goes
 

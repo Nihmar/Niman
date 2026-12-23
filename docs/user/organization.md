@@ -1889,12 +1889,18 @@ page, each under 15 MB; the ones past it keep their web address.
 
 Choose **EPUB** or **PDF** in the dialog and the page becomes that file
 instead of a note — no note is left in the library. The page is converted as
-above, into a scratch folder outside the library, and the note it made is
+above, but in memory, and the note it made is
 made as a note's own [EPUB or PDF](export.md#what-each-format-is) is: the same page,
 the same paper (**Settings → Import, convert, export**), the same browser engine for the PDF —
 and, on a desktop with none, the same warning that the pages would be a
-picture — and the same working dialog with its stop. The scratch folder is
-removed when the export ends, whether it was written, stopped or failed.
+picture — and the same working dialog with its stop.
+
+Nothing is written but the finished file: the pictures, the note and the EPUB are
+made in memory. Only a PDF printed by a browser engine or by the system's web
+view needs more, because those read a page from a file and write a file: one page,
+with its pictures inside it, and the PDF are then in a folder of the system's
+temporary files, removed when the export ends, whether it was written, stopped or
+failed. A PDF whose pages are drawn as pictures needs neither.
 
 - **Where it goes** is asked in the same dialog, as for any
   [conversion](export.md#where-it-goes): **Outside the app**, with the

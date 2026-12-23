@@ -141,6 +141,41 @@ Code: the pure model and the run in `lib/src/convert/`, the widgets in
   is left to the collector, not disposed as the run ends, for a dialog not yet
   built.
 
+## A web page made a file, in memory (#1548)
+
+A page made an EPUB or a PDF used to write, rename and delete a dozen files in
+the system's temp folder: the pictures and the note staged and moved, the
+pictures of the web, the container written and read back. It is made in memory:
+the finished file, written whole under a hidden name at its destination and
+renamed, is the only one.
+
+- **One reading, two ends.** `makePageNote` (`html_page_note.dart`) and
+  `readyHtmlBook`/`makeBookNote` (`book/html_book_note.dart`) read the page, keep
+  its pictures and write the text. `convertHtml` and `convertHtmlBook` stage and
+  move what they make into the library, all or nothing, as before;
+  `convertHtmlInMemory` (`html_memory_job.dart`) answers it.
+- **The seam is the picture sink** (`HtmlPictureSink`): `StagedPictures` writes
+  into the hidden folder, `PicturesInMemory` keeps bytes. Names, limits and
+  counts are the store's, over either.
+- **`HeldPictures`** (`links/held_pictures.dart`) are a note's pictures that are
+  on no disk, by the path its text names. They go from the page's isolate to
+  the one that builds the file as `TransferableTypedData`, through the UI
+  isolate and never read there. That spends them, so a build a pause cut short
+  starts from the page again.
+- **The EPUB** takes them as bytes (`NoteEpubJob.held`).
+- **The PDF, drawn** (no engine) takes them as bytes, and writes nothing.
+- **The PDF, printed** still has a scratch folder (`niman-pdf-*`): an engine
+  takes a `file:` page and `--print-to-pdf=<path>`, Android's and Apple's web
+  view a page's path and a PDF's. It holds one `page.html`, its pictures inside
+  as `data:` addresses (`HeldPictureMarks`), the `page.pdf`, and on a desktop the
+  profile the browser makes for itself. To do without: on a desktop, the
+  DevTools protocol over a pipe (`Page.setDocumentContent`, `Page.printToPDF`),
+  which still leaves the browser's own profile; on Android,
+  `loadDataWithBaseURL` and a pipe or a `memfd` for the file descriptor the print
+  adapter writes to; on iOS, `loadHTMLString` and the PDF's data, which is in
+  memory there already, sent over the channel; on macOS, the page can go in the
+  same way, but the print operation saves to a file.
+
 ## Where it is found, and what went (#1548)
 
 - **One entry, Convert…**, in the note's ⋮ menu, the row menu of a note, a
