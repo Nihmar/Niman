@@ -1,0 +1,34 @@
+---
+title: Release
+config:
+  theme: forest
+---
+%%{init: {"flowchart": {"curve": "basis"}}}%%
+graph LR; Tag((Tag)) --> Build & Test
+%% Both have to pass
+Build & Test ==> Gate{Green?}; Gate -->|yes| Ship[[Ship it]]
+Gate -. no .-> Fix>"Fix, then tag again"] --> Tag
+
+subgraph CI ["Runs on every tag"]
+  Build[/Build/]
+  Test[\Test\]
+end
+subgraph "After the release"
+  direction TB
+  Ship
+  News[/Announce\] %% on the site
+  Archive[(Archive)]
+  Ship --> News --- Archive
+end
+CI --> Archive
+class Build,Test,Missing ci
+class Gate gate;
+classDef ci fill:#dbeafe,stroke:#1d4ed8
+classDef gate,stop stroke-width:3px
+style Gate fill:orange
+style CI fill:none,stroke-dasharray:5 5
+click Ship "https://example.org/ship" "How a release goes" _blank
+click News call announce()
+linkStyle default stroke:#888
+linkStyle 0,1 stroke:#1d4ed8,stroke-width:2px
+%% the end

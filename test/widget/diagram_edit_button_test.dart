@@ -71,7 +71,7 @@ void main() {
       ) async {
         const note =
             'Intro\n\n```mermaid\nflowchart TD\n  A --> B\n  '
-            'A --> B %% later\n```\n';
+            'A ----> B\n```\n';
         final rig = await pumpNote(
           tester,
           MarkdownSurfaceMode.live,

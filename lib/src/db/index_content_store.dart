@@ -13,8 +13,10 @@ import 'package:niman/src/db/index_columns.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/index_note_content.dart';
 import 'package:niman/src/db/index_scan.dart';
+import 'package:niman/src/db/link_edge.dart';
 import 'package:niman/src/db/notes_fts.dart';
 import 'package:niman/src/db/stem_state.dart';
+import 'package:niman/src/links/link_kind.dart';
 import 'package:niman/src/links/link_path.dart';
 import 'package:niman/src/links/link_query.dart';
 import 'package:niman/src/links/parser.dart';
@@ -30,7 +32,7 @@ import 'package:path/path.dart' as p;
 /// the walk (#302), so a link resolves against the whole final tree —
 /// including a note a later directory introduces, and a rename whose
 /// pairing is only known once the old home has been walked.
-typedef QueuedLink = ({int fromNote, String target, String kind});
+typedef QueuedLink = ({int fromNote, String target, LinkKind kind});
 
 /// Writes and repairs the content-derived rows of the notes index (#51).
 ///
@@ -103,6 +105,14 @@ final class IndexContentStore {
           mode: InsertMode.insertOrIgnore,
         );
     dangling.appeared(stem);
+  }
+
+  /// Deletes the row at [path] and all under it ([NoteDao.deleteSubtree]),
+  /// and has the uses of the files among them asked about again: another
+  /// file of the name may be the one they name now (#1579).
+  Future<int> prune(String path) async {
+    await dangling.filesGo(path);
+    return await _dao.deleteSubtree(path);
   }
 
   /// Whether every md note has a content row (`notes_fts.rowid`
@@ -293,21 +303,10 @@ final class IndexContentStore {
     // of two queries per link (the per-link queries dominated the content
     // pass: hundreds of notes × a dozen links each). When the caller defers
     // the edges there is nothing to resolve yet.
-    final batchQueries = <LinkQuery>{};
-    if (pendingLink == null) {
-      for (final (row, c) in [...items, ...moved]) {
-        // Embeds and images resolve here too, or the direct path resolves no
-        // edge for them and the deferred path's are lost on the next save
-        // (#507).
-        for (final link in <ParsedLink>[...c.links, ...c.embeds]) {
-          final query = linkQueryOf(link, row.path);
-          if (query != null) batchQueries.add(query);
-        }
-      }
-    }
-    final resolved = pendingLink == null
-        ? await LinkResolver(_db).resolveQueries(batchQueries)
-        : const <LinkQuery, ResolveResult>{};
+    final edges = await LinkEdges.of(LinkResolver(_db), [
+      if (pendingLink == null)
+        for (final (row, c) in [...items, ...moved]) ..._queriesOf(c, row.path),
+    ]);
 
     // Chunked writes: each chunk its own transaction with a yield between
     // chunks, so a large backfill leaves frames free (typing stays
@@ -319,7 +318,7 @@ final class IndexContentStore {
           : items.length;
       await _db.transaction(() async {
         for (final (row, c) in items.sublist(i, end)) {
-          await _writeContentRow(row, c, resolved, pendingLink);
+          await _writeContentRow(row, c, edges, pendingLink);
         }
       });
       if (end < items.length) await Future<void>.delayed(Duration.zero);
@@ -330,7 +329,7 @@ final class IndexContentStore {
           : moved.length;
       await _db.transaction(() async {
         for (final (row, c) in moved.sublist(i, end)) {
-          await _writeLinks(row, c, resolved, pendingLink);
+          await _writeLinks(row, c, edges, pendingLink);
         }
       });
       if (end < moved.length) await Future<void>.delayed(Duration.zero);
@@ -352,19 +351,38 @@ final class IndexContentStore {
     return a.millisecondsSinceEpoch ~/ 1000 == b.millisecondsSinceEpoch ~/ 1000;
   }
 
-  /// Whether [link] resolves from the folder of the note it is written in,
-  /// so that moving the note can change what it names.
-  static bool _dependsOnLocation(ParsedLink link) {
-    final target = linkTargetOf(link);
-    return target != null &&
-        LinkPaths.dependsOnLocation(target, markdown: link is MarkdownLink);
+  /// Everything [c] names, asked as written in the note at [from], with the
+  /// kind its edge is written under: the links, the embeds and images, which
+  /// a rename or move has to find the note by as well (#507), the pictures in
+  /// HTML and the files in properties (#1579).
+  static Iterable<(LinkQuery, LinkKind)> _queriesOf(
+    NoteContent c,
+    String from,
+  ) sync* {
+    for (final link in c.links.followedBy(c.embeds)) {
+      final query = linkQueryOf(link, from);
+      if (query == null) continue;
+      yield (query, link is WikiLink ? LinkKind.wiki : LinkKind.md);
+    }
+    for (final src in c.images) {
+      final query = fileQueryOf(src, LinkKind.html, from);
+      if (query != null) yield (query, LinkKind.html);
+    }
+    for (final file in c.propertyFiles) {
+      final query = fileQueryOf(file.target, file.kind, from);
+      if (query != null) yield (query, file.kind);
+    }
   }
 
-  /// Whether any link or embed of [c] reads from the note's folder (#491):
-  /// the paired/moved note the edge is written again for. An embed counts
-  /// like the link it is (#507).
-  static bool _anyDependsOnLocation(NoteContent c) =>
-      c.links.any(_dependsOnLocation) || c.embeds.any(_dependsOnLocation);
+  /// Whether anything [c] names is read from the note's folder (#491), so
+  /// that moving the note can change what it is: the paired/moved note the
+  /// edges are written again for.
+  static bool _anyDependsOnLocation(NoteContent c) => _queriesOf(c, c.rel).any(
+    (asked) => LinkPaths.dependsOnLocation(
+      asked.$1.target,
+      markdown: asked.$1.markdown,
+    ),
+  );
 
   /// The content-derived rows of one note within a chunk transaction:
   /// FTS (its five columns), file + alias stems, tags, and the resolved
@@ -373,7 +391,7 @@ final class IndexContentStore {
   Future<void> _writeContentRow(
     Note row,
     NoteContent c,
-    Map<LinkQuery, ResolveResult> resolved,
+    LinkEdges edges,
     void Function(QueuedLink link)? pendingLink,
   ) async {
     await _db.customStatement(
@@ -402,7 +420,7 @@ final class IndexContentStore {
     await _writeTags(row.id, c);
     await _writeAnchors(row.id, c);
     await writeFields(row.id, fields: c.fields, date: c.date, pinned: c.pinned);
-    await _writeLinks(row, c, resolved, pendingLink);
+    await _writeLinks(row, c, edges, pendingLink);
   }
 
   /// Rewrites the row of note [noteId] in the stem table to the stems of
@@ -595,11 +613,11 @@ final class IndexContentStore {
   }
 
   /// Rewrites the resolved `note_links` edges of note [note] to match
-  /// [c]'s links: wiki and `.md` targets that resolve to another indexed
-  /// note become edges; external URLs, anchors and self-links are skipped,
-  /// and a dead link is kept in `dangling_links` for the note that answers
-  /// it later (#974). [resolved] carries the batched resolution results
-  /// (target text → outcome, same rules as the single-target path).
+  /// what [c] names: links that resolve to another indexed note or file, and
+  /// uses that resolve to a file, become edges; external URLs, anchors and
+  /// self-links are skipped, and a dead link is kept in `dangling_links` for
+  /// the note that answers it later (#974). [edges] is what the batch
+  /// resolved them to, by the rules of the single-target path.
   ///
   /// With [pendingLink] the edges are handed over unresolved, after the
   /// note's stale ones are dropped: the caller resolves them against a
@@ -609,7 +627,7 @@ final class IndexContentStore {
   Future<void> _writeLinks(
     Note note,
     NoteContent c,
-    Map<LinkQuery, ResolveResult> resolved,
+    LinkEdges edges,
     void Function(QueuedLink link)? pendingLink,
   ) async {
     final noteId = note.id;
@@ -623,33 +641,28 @@ final class IndexContentStore {
     final pending = <QueuedLink>[];
     final waiting = <WaitingLink>[];
     await _db.batch((batch) {
-      // Embeds and images are references too: they get an edge so a rename
-      // or move finds the note and carries the reference with it (#507).
-      for (final link in <ParsedLink>[...c.links, ...c.embeds]) {
-        final query = linkQueryOf(link, note.path);
-        if (query == null) continue;
-        final kind = link is WikiLink ? 'wiki' : 'md';
+      for (final (query, kind) in _queriesOf(c, note.path)) {
         if (pendingLink != null) {
           pending.add((fromNote: noteId, target: query.target, kind: kind));
           continue;
         }
-        final outcome = resolved[query];
-        if (outcome is UnresolvedNote) {
-          waiting.add((noteId: noteId, query: query, kind: kind));
-        }
-        if (outcome is! ResolvedNote || outcome.note.id == noteId) continue;
+        final waits = edges.waiting(query, kind, fromNote: noteId);
+        if (waits != null) waiting.add(waits);
+        final target = edges.target(query, kind, fromNote: noteId);
+        if (target == null) continue;
         batch.insert(
           _db.noteLinks,
           NoteLinksCompanion.insert(
             fromNote: noteId,
-            toNote: outcome.note.id,
-            kind: kind,
+            toNote: target.id,
+            kind: kind.name,
           ),
           mode: InsertMode.insertOrIgnore,
         );
       }
     });
-    // A dead link is an edge once its target is made (#974).
+    // A dead link is an edge once its target is made (#974), and a use of a
+    // file is one again when the file comes back (#1579).
     await dangling.keep(waiting);
     if (pendingLink == null) return;
     pending.forEach(pendingLink);

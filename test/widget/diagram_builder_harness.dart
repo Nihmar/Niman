@@ -3,6 +3,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/diagrams/builder/draft_part.dart';
+import 'package:niman/src/diagrams/builder/draft_read.dart';
+import 'package:niman/src/diagrams/builder/draft_reader.dart';
 import 'package:niman/src/diagrams/builder/draft_targets.dart';
 import 'package:niman/src/diagrams/diagram_painter.dart';
 import 'package:niman/src/editor/diagram_kind.dart';
@@ -12,13 +14,15 @@ import 'package:niman/src/ui/diagram_builder/diagram_builder.dart';
 const Size phoneSize = Size(400, 800);
 const Size desktopSize = Size(1200, 900);
 
-/// Opens the builder for [kind] at [size] and text scale [textScale]; the
+/// Opens the builder for [kind], or on the diagram [body] of that kind, at
+/// [size] and text scale [textScale]; the
 /// list collects what it answers (null for a close).
 Future<List<String?>> openBuilder(
   WidgetTester tester,
   DiagramKind kind, {
   Size size = desktopSize,
   double textScale = 1,
+  String? body,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -34,8 +38,13 @@ Future<List<String?>> openBuilder(
       home: Builder(
         builder: (context) => TextButton(
           key: const Key('open'),
-          onPressed: () async =>
-              answers.add(await showDiagramBuilder(context, kind: kind)),
+          onPressed: () async => answers.add(
+            await showDiagramBuilder(
+              context,
+              kind: kind,
+              initial: body == null ? null : (readDraft(body) as DraftOk).draft,
+            ),
+          ),
           child: const Text('Open'),
         ),
       ),
@@ -55,6 +64,24 @@ String mermaidText(WidgetTester tester) => tester
 Future<void> settlePreview(WidgetTester tester) async {
   await tester.pump(const Duration(milliseconds: 200));
   await tester.pumpAndSettle();
+}
+
+/// Chooses [entry] from the menu of the row's button [menu], and, where it
+/// opens another, [choice] from that.
+Future<void> chooseFromRow(
+  WidgetTester tester,
+  String menu,
+  String entry, [
+  String? choice,
+]) async {
+  await tester.ensureVisible(find.byKey(Key(menu)));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(Key(menu)));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(entry).last);
+  await tester.pumpAndSettle();
+  if (choice != null) await tester.tap(find.text(choice).last);
+  await settlePreview(tester);
 }
 
 /// Shows a phone's forms, under **List**.

@@ -7,6 +7,7 @@
 /// bound, never written into the statement.
 library;
 
+import 'package:niman/src/links/link_kind.dart';
 import 'package:niman/src/search/query/query_filter.dart';
 
 /// The values a statement binds, numbered in the order they are added.
@@ -42,7 +43,7 @@ String filterSql(
     FilterKind.created => _dates('notes.created', filter, args),
     FilterKind.hasLinks =>
       'EXISTS (SELECT 1 FROM note_links l '
-          'WHERE l.from_note = notes.id)',
+          'WHERE l.from_note = notes.id AND l.kind IN ${LinkKind.linksSql})',
     FilterKind.linksTo => _linksTo(filter, args),
   };
   return filter.negated ? 'NOT $condition' : condition;
@@ -104,5 +105,5 @@ String _linksTo(QueryFilter filter, SqlArgs args) {
         '${args.add(target.toLowerCase())}';
   }
   return 'notes.id IN (SELECT l.from_note FROM note_links l '
-      'WHERE l.to_note IN ($targets))';
+      'WHERE l.to_note IN ($targets) AND l.kind IN ${LinkKind.linksSql})';
 }

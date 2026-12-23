@@ -1,0 +1,24 @@
+flowchart TB
+  %% The path a request takes
+  U([User]) --> LB{{Load balancer}}
+  LB --> W1
+  LB --> W2
+  W1 --> DB
+  W2 --> DB
+  DB -.-> R
+
+  subgraph cluster["The cluster"]
+    subgraph web-tier["Web [2 nodes]"]
+      W1["web 1"]:::web
+      W2["web 2"]:::web
+    end
+    %% one writer, one reader
+    subgraph data
+      DB[(Primary)]
+      R[(Replica)]
+    end
+  end
+  Backup(((Backup))) <--> data
+  classDef web fill:#dcfce7,stroke:#15803d,color:#14532d
+  classDef default stroke-width:1px
+  style web-tier fill:#f8fafc

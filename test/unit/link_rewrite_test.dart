@@ -133,6 +133,15 @@ void main() {
     expect(out, '![](../media/pic.png) [a](./media/b.md) [r](/media/c.md)');
   });
 
+  test('a `./` is kept in a note at the root too', () {
+    final out = rewriteMovedLinks(
+      '![](./assets/pic.png) [a](assets/pic.png)',
+      from: 'Linker.md',
+      moves: LinkMoves({'assets/pic.png': 'media/pic.png'}),
+    );
+    expect(out, '![](./media/pic.png) [a](media/pic.png)');
+  });
+
   test('a tail the new path still ends with is left as written', () {
     // Written by the end of the path, found anywhere: the folder above it
     // changed, the tail did not, and the link finds the note as it did.
@@ -340,5 +349,218 @@ void main() {
       moves: LinkMoves({'Docs/Note.md': 'Archive/Note.md'}),
     );
     expect(out, '[[Archive/Note]] [[Archive/Note#H|x]] [[Note]]');
+  });
+
+  group('uses of a file (#1579)', () {
+    String renamed(String source, {String to = 'assets/new.png'}) =>
+        rewriteMovedLinks(
+          source,
+          from: 'Note.md',
+          moves: LinkMoves({'assets/old.png': to}),
+          renamedFrom: 'old.png',
+          renamedTo: to.split('/').last,
+        );
+    String front(String yaml) => '---\n$yaml\n---\nbody\n';
+
+    test('a property keeps the form it is written in', () {
+      for (final (before, after) in [
+        ('cover: assets/old.png', 'cover: assets/new.png'),
+        ('cover: /assets/old.png', 'cover: /assets/new.png'),
+        ('cover: ./assets/old.png # x', 'cover: ./assets/new.png # x'),
+        ('cover: "assets/old.png"', 'cover: "assets/new.png"'),
+        ("cover: 'assets/old.png'", "cover: 'assets/new.png'"),
+        ('cover: "[[assets/old.png]]"', 'cover: "[[assets/new.png]]"'),
+        ("cover: '[[old.png|200]]'", "cover: '[[new.png|200]]'"),
+        ('cover: [[old.png]]', 'cover: [[new.png]]'),
+        ('cover: [[assets/old.png|200]]', 'cover: [[assets/new.png|200]]'),
+        ('cover: "![[old.png]]"', 'cover: "![[new.png]]"'),
+        ('cover: ![[old.png]]', 'cover: ![[new.png]]'),
+        ('cover: "![a](assets/old.png)"', 'cover: "![a](assets/new.png)"'),
+        ('cover: &c assets/old.png', 'cover: &c assets/new.png'),
+        ('cover: >-\n  assets/old.png', 'cover: >-\n  assets/new.png'),
+        ('book:\n  cover: assets/old.png', 'book:\n  cover: assets/new.png'),
+        (
+          'all: [a.png, assets/old.png, "[[old.png]]"]',
+          'all: [a.png, assets/new.png, "[[new.png]]"]',
+        ),
+        (
+          'all:\n  - assets/old.png\n  - [[old.png]]\n  - a.png',
+          'all:\n  - assets/new.png\n  - [[new.png]]\n  - a.png',
+        ),
+        ('at: assets/old.png#page=3', 'at: assets/new.png#page=3'),
+      ]) {
+        expect(renamed(front(before)), front(after), reason: before);
+      }
+    });
+
+    test('a name YAML would misread is quoted, one it would not is not', () {
+      expect(
+        renamed(front('cover: assets/old.png'), to: 'assets/a b, c.png'),
+        front('cover: assets/a b, c.png'),
+      );
+      expect(
+        renamed(front('all: [assets/old.png]'), to: 'assets/a b, c.png'),
+        front('all: ["assets/a b, c.png"]'),
+      );
+      expect(
+        renamed(front('cover: assets/old.png'), to: 'assets/C #1.png'),
+        front('cover: "assets/C #1.png"'),
+      );
+      expect(
+        renamed(front("cover: 'assets/old.png'"), to: "assets/it's.png"),
+        front("cover: 'assets/it''s.png'"),
+      );
+      expect(
+        renamed(front('cover: [[old.png]]'), to: 'assets/a, b.png'),
+        front('cover: "[[a, b.png]]"'),
+      );
+    });
+
+    test('Windows line endings and the rest of the block stay', () {
+      const source =
+          '---\r\n# mine\r\ntitle:   T\r\ncover: assets/old.png\r\n---\r\nx\r\n';
+      expect(renamed(source), source.replaceAll('old', 'new'));
+    });
+
+    test('a name, a sentence and an address are no use of a file', () {
+      for (final yaml in [
+        'title: old.png',
+        'aliases: [old.png]',
+        'tags: [old.png]',
+        'about: see assets/old.png there',
+        'about: |\n  first\n  assets/old.png',
+        'from: https://example.com/assets/old.png',
+        'broken: [assets/old.png',
+      ]) {
+        expect(renamed(front(yaml)), front(yaml), reason: yaml);
+      }
+    });
+
+    test('a picture in HTML keeps its quotes and its other attributes', () {
+      for (final (before, after) in [
+        (
+          'a <img src="assets/old.png" width="30"> b',
+          'a <img src="assets/new.png" width="30"> b',
+        ),
+        (
+          "<IMG alt='a > b' SRC='assets/old.png'/>",
+          "<IMG alt='a > b' SRC='assets/new.png'/>",
+        ),
+        ('a <img src=assets/old.png> b', 'a <img src=assets/new.png> b'),
+        (
+          '<div>\n  <img\n    src="./assets/old.png">\n</div>',
+          '<div>\n  <img\n    src="./assets/new.png">\n</div>',
+        ),
+        (
+          '> <div>\n> <img src="assets/old.png">\n> </div>',
+          '> <div>\n> <img src="assets/new.png">\n> </div>',
+        ),
+        (
+          '- one\n- two <img src="assets/old.png">',
+          '- one\n- two <img src="assets/new.png">',
+        ),
+        (
+          '| a |\n|---|\n| <img src="assets/old.png"> |',
+          '| a |\n|---|\n| <img src="assets/new.png"> |',
+        ),
+        (
+          '**<img src="assets/old.png">** [[old.png]]',
+          '**<img src="assets/new.png">** [[new.png]]',
+        ),
+      ]) {
+        expect(renamed('$before\n'), '$after\n', reason: before);
+      }
+    });
+
+    test('a picture inside a link to the same file follows with it', () {
+      for (final (before, after) in [
+        (
+          '![[old.png]]\n\n[<img src="assets/old.png" width="9">](assets/old.png)',
+          '![[new.png]]\n\n[<img src="assets/new.png" width="9">](assets/new.png)',
+        ),
+        (
+          '[![a](assets/old.png)](<assets/old.png> "T")',
+          '[![a](assets/new.png)](<assets/new.png> "T")',
+        ),
+        (
+          '![a <img src="assets/old.png">]( assets/old.png )',
+          '![a <img src="assets/new.png">]( assets/new.png )',
+        ),
+      ]) {
+        expect(renamed(before), after, reason: before);
+      }
+    });
+
+    test('a name with a comma, in brackets without quotes, is one', () {
+      const source = '---\ncover: [[my, old.png]]\n---\n';
+      expect(renamed(source), source, reason: 'another file');
+      expect(
+        rewriteMovedLinks(
+          source,
+          from: 'Note.md',
+          moves: LinkMoves({'my, old.png': 'new.png'}),
+          renamedFrom: 'my, old.png',
+          renamedTo: 'new.png',
+        ),
+        '---\ncover: [[new.png]]\n---\n',
+      );
+    });
+
+    test('a `#` in a name is of the name, not a place in the file', () {
+      final once = renamed(
+        front('cover: assets/old.png'),
+        to: 'assets/v1.2#3.png',
+      );
+      expect(once, front('cover: assets/v1.2#3.png'));
+      expect(
+        rewriteMovedLinks(
+          once,
+          from: 'Note.md',
+          moves: LinkMoves({'assets/v1.2#3.png': 'assets/b.png'}),
+        ),
+        front('cover: assets/b.png'),
+      );
+    });
+
+    test('a tag named in the attribute of another is text', () {
+      const source = '<div title="<img src=assets/old.png>">\n</div>\n';
+      expect(renamed(source), source);
+      expect(
+        renamed(
+          '<div>\n<a title="<!--"><img src="assets/old.png"></a>\n</div>',
+        ),
+        '<div>\n<a title="<!--"><img src="assets/new.png"></a>\n</div>',
+      );
+    });
+
+    test('its address is escaped as it was', () {
+      String img(String src) => 'a <img src=$src> b\n';
+      String moved(String src, String to) => rewriteMovedLinks(
+        img(src),
+        from: 'Note.md',
+        moves: LinkMoves({'my & map.png': to}),
+      );
+      expect(moved('"my%20&amp;%20map.png"', 'a b.png'), img('"a%20b.png"'));
+      expect(
+        moved('"my & map.png"', 'è "1" #2.png'),
+        img('"è &quot;1&quot; %232.png"'),
+      );
+      expect(moved("'my & map.png'", "it's.png"), img("'it&#39;s.png'"));
+      expect(moved('my%20&amp;%20map.png', 'a=b.png'), img('"a=b.png"'));
+    });
+
+    test('one that is not drawn is left as written', () {
+      for (final source in [
+        '`<img src="assets/old.png">`\n',
+        '```\n<img src="assets/old.png">\n```\n',
+        '<!-- <img src="assets/old.png"> -->\n',
+        '<div>\n<!-- <img src="assets/old.png"> -->\n</div>\n',
+        '<script>\n"<img src=\'assets/old.png\'>"\n</script>\n',
+        '<img data-src="assets/old.png">\n',
+        '<img src="https://example.com/assets/old.png">\n',
+      ]) {
+        expect(renamed(source), source, reason: source);
+      }
+    });
   });
 }

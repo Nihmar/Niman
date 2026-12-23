@@ -11,6 +11,8 @@ final class PreviewHandles {
     required this.afterLabel,
     required this.onAfter,
     required this.onConnect,
+    required this.carries,
+    required this.canConnect,
     this.onBeside,
     this.canBeside,
   });
@@ -26,6 +28,12 @@ final class PreviewHandles {
 
   /// Joins the first to the second.
   final void Function(String from, String to) onConnect;
+
+  /// Whether the one with the id has handles.
+  final bool Function(String id) carries;
+
+  /// Whether the first may be joined to the second.
+  final bool Function(String from, String to) canConnect;
 
   /// Adds one beside the one with the id, or null where the kind has no
   /// such thing.

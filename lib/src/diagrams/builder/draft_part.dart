@@ -14,9 +14,10 @@ sealed class DraftPart {
   const new();
 }
 
-/// What has an id of its own: a flowchart's step, a sequence's participant.
+/// What has an id of its own: a flowchart's step or group, a sequence's
+/// participant or the box round some.
 final class DraftBox extends DraftPart {
-  /// The step or participant [id].
+  /// The part named [id].
   const new(this.id);
 
   /// Its id.
@@ -33,7 +34,7 @@ final class DraftBox extends DraftPart {
 }
 
 /// What is known by its place in a list ([draftRows]): a flowchart's arrow,
-/// a sequence's message or note, a pie's slice.
+/// a sequence's row, a pie's slice.
 final class DraftRow extends DraftPart {
   /// The row at [index].
   const new(this.index);
@@ -67,7 +68,7 @@ final class DraftTitle extends DraftPart {
 }
 
 /// The parts of [draft] a [DraftRow] counts: a flowchart's arrows, a
-/// sequence's messages and notes, a pie's slices.
+/// sequence's rows, a pie's slices.
 List<Object> draftRows(DiagramDraft draft) => switch (draft) {
   FlowchartDraft(:final arrows) => arrows,
   SequenceDraft(:final items) => items,
@@ -78,8 +79,8 @@ List<Object> draftRows(DiagramDraft draft) => switch (draft) {
 /// Whether [draft] has [part].
 bool draftHasPart(DiagramDraft draft, DraftPart part) => switch (part) {
   DraftBox(:final id) => switch (draft) {
-    FlowchartDraft() => draft.step(id) != null,
-    SequenceDraft() => draft.participant(id) != null,
+    FlowchartDraft() => draft.step(id) != null || draft.group(id) != null,
+    SequenceDraft() => draft.participant(id) != null || draft.box(id) != null,
     _ => false,
   },
   DraftRow(:final index) => index >= 0 && index < draftRows(draft).length,

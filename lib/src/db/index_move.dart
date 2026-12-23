@@ -9,6 +9,7 @@ import 'package:niman/src/db/dao.dart';
 import 'package:niman/src/db/index_content_store.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/index_tree.dart';
+import 'package:niman/src/links/link_kind.dart';
 import 'package:niman/src/links/link_path.dart';
 import 'package:path/path.dart' as p;
 
@@ -141,7 +142,8 @@ final class IndexMove {
         .customSelect(
           'SELECT n.path AS path, d.target AS target, d.kind AS kind '
           'FROM dangling_links d JOIN notes n ON n.id = d.note_id '
-          'WHERE n.path >= ? AND n.path < ?',
+          'WHERE n.path >= ? AND n.path < ? '
+          'AND d.found = 0',
           variables: args.take(2).toList(),
           readsFrom: {_db.notes, _db.danglingLinks},
         )
@@ -151,7 +153,7 @@ final class IndexMove {
       for (final row in dead)
         if (LinkPaths.dependsOnLocation(
           row.read<String>('target'),
-          markdown: row.read<String>('kind') == 'md',
+          markdown: LinkKind.stored(row.read<String>('kind')).markdown,
         ))
           row.read<String>('path'),
     }.toList();

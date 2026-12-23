@@ -2,6 +2,7 @@
 /// links are rewritten after it (#507).
 library;
 
+import 'package:niman/src/core/files.dart' show isMarkdownNote;
 import 'package:niman/src/links/link_path.dart';
 
 /// How a written target was found among the moved files.
@@ -37,6 +38,13 @@ final class LinkMoves {
   /// A moved file's own name, lowercased -> its (old path lowercased, new
   /// path) pairs: the few a tail can match, found without a walk.
   final Map<String, List<(String, String)>> _byName = {};
+
+  /// The moved files that are not notes: what a picture in HTML or a
+  /// property's value can name (#1579).
+  late final LinkMoves files = LinkMoves({
+    for (final MapEntry(key: old, value: moved) in _whole.entries)
+      if (!isMarkdownNote(old)) old: moved,
+  });
 
   /// Whether nothing moved.
   bool get isEmpty => _whole.isEmpty;

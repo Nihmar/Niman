@@ -7,6 +7,7 @@ import 'package:niman/src/ui/diagram_builder/row_action.dart';
 import 'package:niman/src/ui/diagram_builder/row_drag_handle.dart';
 import 'package:niman/src/ui/diagram_builder/row_frame.dart';
 import 'package:niman/src/ui/diagram_builder/row_menu.dart';
+import 'package:niman/src/ui/diagram_builder/row_moves.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// One slice of a pie (#1415): its colour as drawn, its label, its value
@@ -25,6 +26,7 @@ final class PieSliceRow extends StatelessWidget {
     required this.onValue,
     required this.onTypedValue,
     required this.onDelete,
+    required this.moves,
     this.selected = false,
     this.autofocus = false,
     super.key,
@@ -54,6 +56,9 @@ final class PieSliceRow extends StatelessWidget {
   /// Called with the value as it is typed.
   final ValueChanged<double> onTypedValue;
 
+  /// What moves it from its menu.
+  final RowMoves Function() moves;
+
   /// Called to delete the slice.
   final VoidCallback onDelete;
 
@@ -81,6 +86,7 @@ final class PieSliceRow extends StatelessWidget {
     );
     final menu = RowMenu(
       actions: const [RowAction.delete],
+      moves: moves,
       onAction: (_) => onDelete(),
     );
     final swatch = Padding(

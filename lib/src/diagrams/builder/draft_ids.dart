@@ -83,6 +83,16 @@ bool _isId(String id, Set<String> reserved) {
   return true;
 }
 
+/// The words of a line kept as written that may be ids: none in a comment,
+/// a directive or a front matter.
+Iterable<String> wordsOf(String line) =>
+    line.startsWith('%%') || line.startsWith('---')
+    ? const []
+    : RegExp(
+        r'[\p{L}\p{N}_]+',
+        unicode: true,
+      ).allMatches(line).map((word) => word.group(0)!);
+
 /// The first of A, B, … Z, AA, AB, … that is not in [used] and not a
 /// keyword.
 String nextDraftId(Iterable<String> used) {

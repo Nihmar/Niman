@@ -75,13 +75,19 @@ final class _PreviewOverlayState extends State<PreviewOverlay> {
 
   Rect get _rect => MatrixUtils.transformRect(widget.view, widget.target.rect);
 
+  /// Where its text is.
+  Rect get _face => MatrixUtils.transformRect(widget.view, widget.target.face);
+
   /// The one the arrow would reach if let go now, or null.
   String? get _reached {
     final pointer = _pointer;
-    if (pointer == null) return null;
+    final from = _controller.selected;
+    final handles = widget.handles;
+    if (pointer == null || from == null || handles == null) return null;
     return draftBoxAt(
       widget.targets,
       MatrixUtils.transformPoint(Matrix4.inverted(widget.view), pointer),
+      offers: (id) => handles.canConnect(from, id),
     );
   }
 
@@ -118,20 +124,27 @@ final class _PreviewOverlayState extends State<PreviewOverlay> {
   Widget build(BuildContext context) {
     if (_controller.isEditingText) return _text();
     final id = _controller.selected;
-    final handles = widget.handles;
+    final handles = _handlesOf(id);
     return Stack(
       children: [
-        if (handles != null && id != null) ..._handles(id, handles),
+        if (handles != null) ..._handles(id!, handles),
         if (widget.bar && _pointer == null) ?_bar(),
       ],
     );
   }
 
+  /// The handles the one with [id] carries, or null.
+  PreviewHandles? _handlesOf(String? id) {
+    final handles = widget.handles;
+    return id != null && (handles?.carries(id) ?? false) ? handles : null;
+  }
+
   Widget _text() {
     final part = widget.target.part;
-    final width = math.max(_rect.width + 32, 200).toDouble();
+    final face = _face;
+    final width = math.max(face.width + 32, 200).toDouble();
     return CustomSingleChildLayout(
-      delegate: BesideLayout.over(_rect),
+      delegate: BesideLayout.over(face),
       child: SizedBox(
         width: width,
         child: DrawingTextField(
@@ -159,8 +172,8 @@ final class _PreviewOverlayState extends State<PreviewOverlay> {
     const near = 16.0;
     const beyond = handleGap + 32;
     final id = _controller.selected;
-    final handles = widget.handles;
-    final centers = id == null || handles == null
+    final handles = _handlesOf(id);
+    final centers = handles == null
         ? null
         : handleCenters(_rect, handles.direction, widget.viewport);
     final heights = [

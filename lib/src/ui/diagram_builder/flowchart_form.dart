@@ -2,25 +2,33 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/diagrams/builder/draft_part.dart';
+import 'package:niman/src/diagrams/builder/flowchart_colours.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
+import 'package:niman/src/diagrams/builder/flowchart_groups.dart';
+import 'package:niman/src/diagrams/builder/kept_lines.dart';
 import 'package:niman/src/diagrams/builder/step_draft.dart';
 import 'package:niman/src/ui/diagram_builder/add_button.dart';
 import 'package:niman/src/ui/diagram_builder/builder_action_bar.dart';
 import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
 import 'package:niman/src/ui/diagram_builder/builder_deletes.dart';
 import 'package:niman/src/ui/diagram_builder/builder_empty.dart';
+import 'package:niman/src/ui/diagram_builder/colour_actions.dart';
 import 'package:niman/src/ui/diagram_builder/flowchart_arrow_row.dart';
 import 'package:niman/src/ui/diagram_builder/flowchart_arrow_sheet.dart';
+import 'package:niman/src/ui/diagram_builder/flowchart_group_row.dart';
 import 'package:niman/src/ui/diagram_builder/flowchart_step_row.dart';
+import 'package:niman/src/ui/diagram_builder/group_action.dart';
+import 'package:niman/src/ui/diagram_builder/kept_lines_section.dart';
 import 'package:niman/src/ui/diagram_builder/row_action.dart';
 import 'package:niman/src/ui/diagram_builder/row_keys.dart';
+import 'package:niman/src/ui/diagram_builder/row_moves.dart';
 import 'package:niman/src/ui/diagram_builder/row_revealer.dart';
 import 'package:niman/src/ui/strings.dart';
 
-enum _Tab { steps, arrows }
+enum _Tab { steps, arrows, groups }
 
-/// The flowchart builder's form (#1415): a direction, the steps and the
-/// arrows as two lists, and what adds to them.
+/// The flowchart builder's form (#1415): a direction, the steps, the arrows
+/// and the groups as three lists, and what adds to them.
 final class FlowchartForm extends StatefulWidget {
   /// A form over [controller]'s flowchart.
   const new({required this.controller, super.key});
@@ -37,6 +45,7 @@ final class _FlowchartFormState extends State<FlowchartForm> {
   late final RowKeys _arrowKeys = RowKeys(_chart.arrows);
   final RowRevealer _stepRows = RowRevealer();
   final RowRevealer _arrowRows = RowRevealer();
+  final RowRevealer _groupRows = RowRevealer();
   int _seenReveal = 0;
   String? _fresh;
 
@@ -56,6 +65,7 @@ final class _FlowchartFormState extends State<FlowchartForm> {
     _controller.removeListener(_onController);
     _stepRows.dispose();
     _arrowRows.dispose();
+    _groupRows.dispose();
     super.dispose();
   }
 
@@ -64,9 +74,14 @@ final class _FlowchartFormState extends State<FlowchartForm> {
     _arrowKeys.follow(chart.arrows);
     _stepRows.keepOnly(chart.steps.map((step) => step.id));
     _arrowRows.keepOnly(_arrowIds);
+    _groupRows.keepOnly(chart.groups.map((group) => group.id));
     if (_controller.revealTick == _seenReveal) return;
     _seenReveal = _controller.revealTick;
     switch (_controller.part) {
+      case DraftBox(:final id) when chart.group(id) != null:
+        _show(_Tab.groups);
+        final ids = [for (final group in chart.groups) group.id];
+        _groupRows.reveal(ids, ids.indexOf(id));
       case DraftBox(:final id):
         _show(_Tab.steps);
         final ids = [for (final step in chart.steps) step.id];
@@ -87,10 +102,30 @@ final class _FlowchartFormState extends State<FlowchartForm> {
   }
 
   void _addStep(StepShape shape) {
-    final next = _chart.addStep(shape: shape);
+    // Beside the selected one: in its group, or in the group itself.
+    final at = _controller.selected;
+    final next = _chart.addStep(
+      shape: shape,
+      group: at == null ? null : _chart.group(at)?.id ?? _chart.step(at)?.group,
+    );
     final id = next.steps.last.id;
     _fresh = id;
     _controller.update(next, select: DraftBox(id), reveal: true);
+  }
+
+  /// Puts the selected step in a new group, or, with none selected, adds an
+  /// empty one.
+  void _addGroup() {
+    final at = _controller.selected;
+    final step = at == null ? null : _chart.step(at);
+    final next = _chart.addGroup(parent: step?.group);
+    final id = next.groups.last.id;
+    _fresh = id;
+    _controller.update(
+      step == null ? next : next.withStepIn(step.id, id),
+      select: DraftBox(id),
+      reveal: true,
+    );
   }
 
   Future<void> _addArrow() async {
@@ -126,7 +161,7 @@ final class _FlowchartFormState extends State<FlowchartForm> {
       unawaited(deletePart(context, _controller, part));
 
   void _duplicate(StepDraft step) {
-    final next = _chart.addStep(label: step.label, shape: step.shape);
+    final next = _chart.duplicateStep(step.id);
     _controller.update(
       next,
       select: DraftBox(next.steps.last.id),
@@ -172,12 +207,24 @@ final class _FlowchartFormState extends State<FlowchartForm> {
                     AppStrings.diagramBuilderArrowsTab(chart.arrows.length),
                   ),
                 ),
+                ButtonSegment(
+                  value: _Tab.groups,
+                  label: Text(
+                    AppStrings.diagramBuilderGroupsTab(chart.groups.length),
+                  ),
+                ),
               ],
               selected: {_tab},
               onSelectionChanged: (set) => _show(set.first),
             ),
           ),
-          Expanded(child: _tab == _Tab.steps ? _steps(chart) : _arrows(chart)),
+          Expanded(
+            child: switch (_tab) {
+              _Tab.steps => _steps(chart),
+              _Tab.arrows => _arrows(chart),
+              _Tab.groups => _groups(chart),
+            },
+          ),
           BuilderActionBar(
             children: [
               AddButton(
@@ -197,6 +244,11 @@ final class _FlowchartFormState extends State<FlowchartForm> {
                     ? null
                     : () => unawaited(_addArrow()),
               ),
+              AddButton(
+                key: const Key('flowchart-add-group'),
+                label: AppStrings.diagramBuilderGroup,
+                onPressed: _addGroup,
+              ),
             ],
           ),
         ],
@@ -209,34 +261,48 @@ final class _FlowchartFormState extends State<FlowchartForm> {
         key: const Key('flowchart-direction'),
         showSelectedIcon: false,
         segments: [
-          ButtonSegment(
-            value: FlowchartDirection.down,
-            icon: const Icon(Icons.arrow_downward),
-            tooltip: AppStrings.diagramBuilderDirectionDown,
-          ),
-          ButtonSegment(
-            value: FlowchartDirection.right,
-            icon: const Icon(Icons.arrow_forward),
-            tooltip: AppStrings.diagramBuilderDirectionRight,
-          ),
-          ButtonSegment(
-            value: FlowchartDirection.up,
-            icon: const Icon(Icons.arrow_upward),
-            tooltip: AppStrings.diagramBuilderDirectionUp,
-          ),
-          ButtonSegment(
-            value: FlowchartDirection.left,
-            icon: const Icon(Icons.arrow_back),
-            tooltip: AppStrings.diagramBuilderDirectionLeft,
-          ),
+          for (final direction in FlowchartDirection.values)
+            ButtonSegment(
+              value: direction,
+              icon: Icon(directionIcon(direction)),
+              tooltip: directionLabel(direction),
+            ),
         ],
         selected: {chart.direction},
         onSelectionChanged: (set) =>
             _controller.update(chart.withDirection(set.first)),
       );
 
+  Widget _kept(List<KeptLine> lines) =>
+      KeptLinesSection(lines: lines, controller: _controller);
+
+  Widget _groups(FlowchartDraft chart) {
+    final kept = keptByGroup(chart);
+    if (chart.groups.isEmpty) {
+      return BuilderEmpty(text: AppStrings.diagramBuilderNoGroups);
+    }
+    final fresh = _fresh;
+    _fresh = null;
+    return ListView(
+      key: const Key('flowchart-groups'),
+      controller: _groupRows.scroll,
+      padding: const EdgeInsets.only(bottom: 8),
+      children: [
+        for (final group in chart.groups)
+          FlowchartGroupRow(
+            key: _groupRows.keyOf(group.id),
+            controller: _controller,
+            group: group,
+            autofocus: fresh == group.id,
+          ),
+        _kept(kept),
+      ],
+    );
+  }
+
   Widget _steps(FlowchartDraft chart) {
-    if (chart.steps.isEmpty) {
+    final kept = keptByStep(chart);
+    if (chart.steps.isEmpty && kept.isEmpty) {
       return BuilderEmpty(text: AppStrings.diagramBuilderNoSteps);
     }
     final fresh = _fresh;
@@ -246,6 +312,7 @@ final class _FlowchartFormState extends State<FlowchartForm> {
       scrollController: _stepRows.scroll,
       buildDefaultDragHandles: false,
       padding: const EdgeInsets.only(bottom: 8),
+      footer: _kept(kept),
       itemCount: chart.steps.length,
       onReorderItem: (from, to) =>
           _controller.update(_chart.moveStep(from, to)),
@@ -257,6 +324,12 @@ final class _FlowchartFormState extends State<FlowchartForm> {
           step: step,
           selected: _controller.selected == step.id,
           autofocus: fresh == step.id,
+          group: step.group == null ? null : chart.shownNameOf(step.group!),
+          more: [
+            flowColourAction(context, _controller, step.id),
+            groupAction(context, _controller, step.id),
+          ],
+          moves: () => rowMoves(_controller, DraftBox(step.id), index),
           onSelect: () => _controller.select(DraftBox(step.id)),
           onLabel: (label) => _controller.update(
             _chart.updateStep(step.id, label: label),
@@ -281,6 +354,7 @@ final class _FlowchartFormState extends State<FlowchartForm> {
       scrollController: _arrowRows.scroll,
       buildDefaultDragHandles: false,
       padding: const EdgeInsets.only(bottom: 8),
+      footer: _kept(keptByArrow(chart)),
       itemCount: chart.arrows.length,
       onReorderItem: (from, to) =>
           _controller.update(_chart.moveArrow(from, to)),
@@ -292,6 +366,7 @@ final class _FlowchartFormState extends State<FlowchartForm> {
         selected: _controller.part == DraftRow(index),
         onEdit: () => unawaited(_editArrow(index)),
         onDelete: () => _delete(DraftRow(index)),
+        moves: () => rowMoves(_controller, DraftRow(index), index),
       ),
     );
   }

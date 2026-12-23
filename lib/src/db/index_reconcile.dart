@@ -78,7 +78,7 @@ final class IndexReconciler {
   final ScanTouches touches = ScanTouches();
 
   /// The notes the walk found gone, kept for the rename pairing.
-  late final ScanOrphans _orphans = ScanOrphans(_db, _dao, touches);
+  late final ScanOrphans _orphans = ScanOrphans(_db, _dao, _store, touches);
 
   /// The second pairing pass, after the walk.
   late final LatePairing _late = LatePairing(

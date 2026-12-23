@@ -435,7 +435,7 @@ final class Indexer {
       for (final rel in gone) {
         if (gone.contains(parentOf(rel))) continue;
         if (pairedOld.contains(rel)) continue;
-        final deleted = await _dao.deleteSubtree(rel);
+        final deleted = await _store.prune(rel);
         if (deleted > 0) {
           _log.debug('applyEvents: pruned "$rel" ($deleted row(s))');
           removed.add(rel);
@@ -678,7 +678,7 @@ final class Indexer {
       return (wrote: result.wrote, removed: const <String>{});
     }
     _log.debug('$tag: "$abs" -> prune "$rel"');
-    final deleted = await _dao.deleteSubtree(rel);
+    final deleted = await _store.prune(rel);
     if (deleted > 0) {
       _log.debug('$tag: pruned "$rel" ($deleted row(s))');
       return (wrote: true, removed: <String>{rel});

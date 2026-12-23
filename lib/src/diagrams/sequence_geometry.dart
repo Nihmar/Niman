@@ -18,6 +18,9 @@ final class SequenceLayout {
     required this.messages,
     required this.notes,
     required this.frames,
+    this.boxes = const [],
+    this.shades = const [],
+    this.activations = const [],
   });
 
   /// The drawing's size.
@@ -34,6 +37,54 @@ final class SequenceLayout {
 
   /// The frames, outermost first, so they can be painted in order.
   final List<LaidOutFrame> frames;
+
+  /// The boxes round participants.
+  final List<LaidOutBox> boxes;
+
+  /// The shades of the `rect`s, outermost first.
+  final List<LaidOutShade> shades;
+
+  /// The bars on the lifelines of who is active, an outer one before the
+  /// ones it carries.
+  final List<Rect> activations;
+}
+
+/// One box round participants, from over their heads to under their feet.
+final class LaidOutBox {
+  /// Creates a placed box.
+  const new({required this.box, required this.rect, required this.titleBox});
+
+  /// The model.
+  final SequenceBox box;
+
+  /// Where it sits.
+  final Rect rect;
+
+  /// Where its title is written.
+  final Rect titleBox;
+
+  /// This, [dx] to the right.
+  LaidOutBox moved(double dx) => LaidOutBox(
+    box: box,
+    rect: rect.translate(dx, 0),
+    titleBox: titleBox.translate(dx, 0),
+  );
+}
+
+/// One `rect`'s shade.
+final class LaidOutShade {
+  /// Creates a placed shade.
+  const new({required this.shade, required this.rect});
+
+  /// The model.
+  final SequenceShade shade;
+
+  /// Where it lies.
+  final Rect rect;
+
+  /// This, [dx] to the right.
+  LaidOutShade moved(double dx) =>
+      LaidOutShade(shade: shade, rect: rect.translate(dx, 0));
 }
 
 /// One participant's boxes, at the top and the foot, and its lifeline.
@@ -81,6 +132,8 @@ final class LaidOutMessage {
     required this.textBox,
     required this.text,
     this.loop,
+    this.number,
+    this.numberBox,
   });
 
   /// The model.
@@ -104,6 +157,12 @@ final class LaidOutMessage {
   /// The box a message to its own sender loops round, or null.
   final Rect? loop;
 
+  /// Its number under an `autonumber`, or null.
+  final String? number;
+
+  /// The badge at its tail the number is written in, or null.
+  final Rect? numberBox;
+
   /// This, [dx] to the right.
   LaidOutMessage moved(double dx) => LaidOutMessage(
     message: message,
@@ -113,6 +172,8 @@ final class LaidOutMessage {
     textBox: textBox.translate(dx, 0),
     text: text,
     loop: loop?.translate(dx, 0),
+    number: number,
+    numberBox: numberBox?.translate(dx, 0),
   );
 }
 
@@ -139,15 +200,18 @@ final class LaidOutNote {
 final class LaidOutFrame {
   /// Creates a placed frame.
   const new({
-    required this.kind,
+    required this.block,
     required this.rect,
     required this.tab,
     required this.label,
     required this.separators,
   });
 
-  /// The model kind.
-  final SequenceBlockKind kind;
+  /// The model.
+  final SequenceBlock block;
+
+  /// The model's kind.
+  SequenceBlockKind get kind => block.kind;
 
   /// The frame's box.
   final Rect rect;
@@ -163,7 +227,7 @@ final class LaidOutFrame {
 
   /// This, [dx] to the right.
   LaidOutFrame moved(double dx) => LaidOutFrame(
-    kind: kind,
+    block: block,
     rect: rect.translate(dx, 0),
     tab: tab.translate(dx, 0),
     label: label,

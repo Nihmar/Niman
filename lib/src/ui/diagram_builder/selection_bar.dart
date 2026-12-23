@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/diagram_builder/selection_action.dart';
-import 'package:niman/src/ui/pointer_menu.dart';
+import 'package:niman/src/ui/diagram_builder/selection_menu.dart';
 
 /// What can be done to the selected part, over the drawing (#1583): beside
 /// the part on the desktop, along the bottom of the page on a phone.
@@ -79,27 +79,9 @@ final class _BarButton extends StatelessWidget {
     return PopupMenuButton<SelectionChoice>(
       key: key,
       enabled: value != null,
-      tooltip: value == null ? action.label : '${action.label}: $value',
+      tooltip: action.fullLabel,
       onSelected: (choice) => choice.onChosen(),
-      itemBuilder: (context) => [
-        for (final choice in action.choices)
-          menuItem<SelectionChoice>(
-            context,
-            value: choice,
-            child: Semantics(
-              selected: choice.label == value,
-              child: Row(
-                children: [
-                  if (choice.icon case final icon?) ...[
-                    icon,
-                    const SizedBox(width: 12),
-                  ],
-                  Flexible(child: Text(choice.label)),
-                ],
-              ),
-            ),
-          ),
-      ],
+      itemBuilder: (context) => selectionMenuItems(context, action),
       child: _face(context, on: value != null),
     );
   }

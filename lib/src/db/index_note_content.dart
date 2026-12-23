@@ -16,6 +16,7 @@ import 'package:niman/src/frontmatter/note_language.dart';
 import 'package:niman/src/frontmatter/parser.dart';
 import 'package:niman/src/links/block_anchors.dart';
 import 'package:niman/src/links/parser.dart';
+import 'package:niman/src/links/property_files.dart';
 import 'package:niman/src/markdown/block_scanner.dart';
 import 'package:niman/src/markdown/note_bytes.dart';
 import 'package:niman/src/markdown/note_references.dart';
@@ -40,6 +41,8 @@ final class NoteContent {
     required this.aliases,
     required this.links,
     this.embeds = const <ParsedLink>[],
+    this.images = const <String>[],
+    this.propertyFiles = const <PropertyFile>[],
     this.headings = const <OutlineEntry>[],
     this.blocks = const <BlockAnchor>[],
     this.fields = const {},
@@ -79,6 +82,13 @@ final class NoteContent {
   /// The note's embeds (`![[…]]`) and Markdown images (`![…](…)`), which a
   /// rename or move must carry too (#507).
   final List<ParsedLink> embeds;
+
+  /// The addresses of the note's pictures written in HTML (`<img src>`),
+  /// uses of a file a rename or move must carry too (#1579).
+  final List<String> images;
+
+  /// The files the note's properties name (`cover:`), uses too (#1579).
+  final List<PropertyFile> propertyFiles;
 
   /// The note's headings, in line order: what the `note_headings` rows are
   /// written from (#845).
@@ -287,7 +297,9 @@ NoteContent _extractContent(
   final buffer = SourceBuffer.fromText(text);
   final scan = BlockScanner(buffer).index;
   references ??= noteReferencesOfBuffer(buffer, blocks: scan.blocks);
-  final fm = parseFrontmatter(text);
+  final block = frontmatterBlock(text);
+  final head = block == null ? null : readFrontmatterBlock(block.text);
+  final fm = head?.frontmatter;
   final title = fm?.title ?? _titleFromName(rel);
   final headings = outlineOfBlocks(scan, buffer.lineAt);
   return NoteContent(
@@ -310,6 +322,11 @@ NoteContent _extractContent(
     aliases: fm?.aliases ?? const [],
     links: references.links,
     embeds: references.embeds,
+    images: references.images,
+    propertyFiles: switch (head?.document) {
+      final document? => propertyFilesIn(document),
+      null => const <PropertyFile>[],
+    },
     // The headings come off the scan the pass already made (the outline's own
     // reading, `outlineOfBlocks`), the block ids off the lines.
     headings: headings,

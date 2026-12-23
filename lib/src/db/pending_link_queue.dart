@@ -5,6 +5,8 @@ import 'package:drift/drift.dart';
 import 'package:niman/src/db/dangling_link_store.dart';
 import 'package:niman/src/db/index_content_store.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/db/link_edge.dart';
+import 'package:niman/src/links/link_kind.dart';
 import 'package:niman/src/links/resolver.dart';
 
 /// Queues the link edges a scan parses and writes them once the whole tree
@@ -39,7 +41,7 @@ final class PendingLinkQueue {
           PendingLinksCompanion.insert(
             noteId: link.fromNote,
             target: link.target,
-            kind: link.kind,
+            kind: link.kind.name,
           ),
           mode: InsertMode.insertOrIgnore,
         );
@@ -69,38 +71,37 @@ final class PendingLinkQueue {
       if (rows.isEmpty) break;
       // A link resolves from the note it is written in: a `..` walks from
       // that note's folder (#491).
+      LinkKind kindOf(QueryRow row) =>
+          LinkKind.stored(row.read<String>('kind'));
       LinkQuery queryOf(QueryRow row) => (
         target: row.read<String>('target'),
         from: row.readNullable<String>('path'),
-        markdown: row.read<String>('kind') == 'md',
+        markdown: kindOf(row).markdown,
       );
-      final resolved = await LinkResolver(_db)
-          .resolveQueries({for (final row in rows) queryOf(row)});
+      final edges = await LinkEdges.of(LinkResolver(_db), [
+        for (final row in rows) (queryOf(row), kindOf(row)),
+      ]);
       final last = rows.last.read<int>('rowid');
       final waiting = <WaitingLink>[];
       await _db.transaction(() async {
         for (final row in rows) {
           final fromNote = row.read<int>('note_id');
-          final outcome = resolved[queryOf(row)];
+          final query = queryOf(row);
+          final kind = kindOf(row);
           // A note deleted since it queued the link has no row to wait for.
-          if (outcome is UnresolvedNote &&
-              row.readNullable<String>('path') != null) {
-            waiting.add((
-              noteId: fromNote,
-              query: queryOf(row),
-              kind: row.read<String>('kind'),
-            ));
+          if (row.readNullable<String>('path') != null) {
+            final waits = edges.waiting(query, kind, fromNote: fromNote);
+            if (waits != null) waiting.add(waits);
           }
-          if (outcome is! ResolvedNote || outcome.note.id == fromNote) {
-            continue;
-          }
+          final target = edges.target(query, kind, fromNote: fromNote);
+          if (target == null) continue;
           await _db.customInsert(
             'INSERT OR IGNORE INTO note_links (from_note, to_note, kind) '
             'VALUES (?, ?, ?)',
             variables: [
               Variable<int>(fromNote),
-              Variable<int>(outcome.note.id),
-              Variable<String>(row.read<String>('kind')),
+              Variable<int>(target.id),
+              Variable<String>(kind.name),
             ],
           );
         }
@@ -108,7 +109,8 @@ final class PendingLinkQueue {
           'DELETE FROM pending_links WHERE rowid <= ?',
           [last],
         );
-        // Dead links are kept for the note that answers them later (#974).
+        // Dead links are kept for the note that answers them later (#974), and
+        // the uses of files (#1579).
         await _store.dangling.keep(waiting);
       });
     }

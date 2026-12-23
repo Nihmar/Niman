@@ -8,7 +8,8 @@
 ///
 /// * the **block scan** says which blocks have inline text at all — never a
 ///   fence, a formula, the frontmatter or an HTML block;
-/// * a block with no `#` and no `[` holds none;
+/// * a block with no `#` and no `[` holds none, nor a picture written in
+///   HTML when it has no `<img` (#1579);
 /// * any other is read as the read view reads it (`ReadParser`: the tree,
 ///   our inline parser), and its tags, wikilinks, embeds, links and images
 ///   are its nodes — a code span or a formula holds none of them.
@@ -18,6 +19,7 @@
 library;
 
 import 'package:niman/src/frontmatter/parser.dart' show normalizeTag;
+import 'package:niman/src/links/html_images.dart';
 import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/markdown/app_syntax.dart';
 import 'package:niman/src/markdown/block.dart';
@@ -35,6 +37,7 @@ final class NoteReferences {
     required this.tags,
     required this.links,
     this.embeds = const <ParsedLink>[],
+    this.images = const <String>[],
   });
 
   /// Its inline `#tags`, normalized, each once, in the order they first
@@ -55,6 +58,11 @@ final class NoteReferences {
   /// must carry all the same (#507): the index keeps an edge for them, so
   /// the note is found again and rewritten.
   final List<ParsedLink> embeds;
+
+  /// The addresses of its pictures written in HTML (`<img src>`), in
+  /// document order: uses of a file a rename or a move carries (#1579), no
+  /// links of the note's.
+  final List<String> images;
 }
 
 /// The tags and links of [text]; see the library comment for what is read.
@@ -92,14 +100,16 @@ typedef BlockReferences = ({
   List<String> tags,
   List<ParsedLink> links,
   List<ParsedLink> embeds,
+  List<String> images,
   bool scoped,
 });
 
-/// A block with no tag and no link and no embed.
+/// A block with no tag, no link, no embed and no picture.
 const BlockReferences noBlockReferences = (
   tags: <String>[],
   links: <ParsedLink>[],
   embeds: <ParsedLink>[],
+  images: <String>[],
   scoped: false,
 );
 
@@ -112,12 +122,16 @@ BlockReferences blockReferencesOf(
   ReadParser parser,
   DocumentScope Function() scope,
 ) {
-  if (!blockHasInlineText(block.kind)) return noBlockReferences;
+  if (!canHoldHtml(block.kind)) return noBlockReferences;
   final raw = BlockParser.blockText(block, buffer);
+  final pictured = mayHoldHtmlImage(raw);
+  if (block.kind == BlockKind.html && !pictured) return noBlockReferences;
   final bracket = raw.contains('[');
   // Without a `[` only a tag can be in it — and a heading's own hashes are
   // none: every heading was parsed whole for nothing (#581).
-  if (!bracket && !AppSyntax.mayHoldTag(raw)) return noBlockReferences;
+  if (!bracket && !pictured && !AppSyntax.mayHoldTag(raw)) {
+    return noBlockReferences;
+  }
   // A tag needs no definition: without a `[` the note's are not asked for.
   final read = parser.read(
     block,
@@ -126,9 +140,13 @@ BlockReferences blockReferencesOf(
   );
   final out = _Collected(buffer);
   read.forEachInline(out.read);
+  final images = pictured
+      ? [for (final image in htmlImagesOfBlock(read, buffer)) image.src]
+      : const <String>[];
   if (out.tags.isEmpty &&
       out.links.isEmpty &&
       out.embeds.isEmpty &&
+      images.isEmpty &&
       !out.scoped) {
     return noBlockReferences;
   }
@@ -137,6 +155,7 @@ BlockReferences blockReferencesOf(
     tags: out.tags,
     links: out.links,
     embeds: out.embeds,
+    images: images,
     scoped: out.scoped,
   );
 }
@@ -251,21 +270,18 @@ NoteReferences collectReferences(Iterable<BlockReferences> blocks) {
   final tags = <String>{};
   final links = <ParsedLink>[];
   final embeds = <ParsedLink>[];
+  final images = <String>[];
   for (final block in blocks) {
     if (identical(block, noBlockReferences)) continue;
     tags.addAll(block.tags);
     links.addAll(block.links);
     embeds.addAll(block.embeds);
+    images.addAll(block.images);
   }
-  return NoteReferences(tags: tags.toList(), links: links, embeds: embeds);
+  return NoteReferences(
+    tags: tags.toList(),
+    links: links,
+    embeds: embeds,
+    images: images,
+  );
 }
-
-/// Whether a block of [kind] has inline text, where a tag or a link can be.
-bool blockHasInlineText(BlockKind kind) => switch (kind) {
-  BlockKind.paragraph ||
-  BlockKind.heading ||
-  BlockKind.listItem ||
-  BlockKind.quote ||
-  BlockKind.table => true,
-  _ => false,
-};

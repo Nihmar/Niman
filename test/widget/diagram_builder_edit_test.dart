@@ -116,12 +116,14 @@ void main() {
 
   group('refusing', () {
     const blocks = {
-      'a comment': 'flowchart TD\n  %% hi\n  A --> B',
-      'a subgraph': 'flowchart TD\n  subgraph S\n  A\n  end',
-      'an alt block':
-          'sequenceDiagram\n  A->>B: x\n  alt ok\n  B-->>A: y\n  end',
-      'several targets': 'flowchart TD\n  A & B --> C',
-      'a style': 'flowchart TD\n  A --> B\n  style A fill:#f00',
+      'a comment in a pie': 'pie\n  %% hi\n  "A" : 1',
+      'a longer link': 'flowchart TD\n  A ----> B',
+      'an else in a loop':
+          'sequenceDiagram\n  loop x\n  A->>B: x\n  else y\n  end',
+      'a style of an arrow there is not':
+          'flowchart TD\n  A --> B\n  linkStyle 4 stroke:#f00',
+      'a created participant':
+          'sequenceDiagram\n  A->>B: x\n  create participant C\n  A->>C: y',
     };
     for (final MapEntry(key: name, value: body) in blocks.entries) {
       testWidgets('$name: the builder does not open, the line is named', (
@@ -150,7 +152,7 @@ void main() {
     testWidgets('a comment is said in words, and Edit as text lands on it', (
       tester,
     ) async {
-      const body = 'flowchart TD\n  %% hi\n  A --> B';
+      const body = 'pie\n  %% hi\n  "A" : 1';
       final rig = await _open(tester, MarkdownSurfaceMode.source, body);
       expect(
         find.text('Line 5: It has a comment (a line that starts with %%).'),
@@ -288,7 +290,7 @@ void main() {
     testWidgets('Edit as text leaves the pane for the editor, at the line', (
       tester,
     ) async {
-      const body = 'flowchart TD\n  A --> B\n  %% later';
+      const body = 'flowchart TD\n  A --> B\n  A ----> B';
       final rig = await pumpNote(
         tester,
         MarkdownSurfaceMode.source,

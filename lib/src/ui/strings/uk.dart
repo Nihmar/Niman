@@ -6975,6 +6975,141 @@ final class UkrainianStrings extends Strings {
   @override
   String get diagramBuilderAddParticipantAfter => 'Додати учасника після цього';
   @override
+  String get diagramBuilderShapeDoubleCircle => 'Подвійне коло';
+  @override
+  String get diagramBuilderShapeSubroutine => 'Підпроцес';
+  @override
+  String get diagramBuilderShapeDatabase => 'База даних';
+  @override
+  String get diagramBuilderShapeHexagon => 'Шестикутник';
+  @override
+  String get diagramBuilderShapeFlag => 'Прапорець';
+  @override
+  String get diagramBuilderShapeParallelogram =>
+      'Паралелограм з нахилом праворуч';
+  @override
+  String get diagramBuilderShapeParallelogramAlt =>
+      'Паралелограм з нахилом ліворуч';
+  @override
+  String get diagramBuilderShapeTrapezoid => 'Трапеція';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt => 'Перевернута трапеція';
+  @override
+  String get diagramBuilderColour => 'Колір';
+  @override
+  String get diagramBuilderColourNone => 'Немає';
+  @override
+  String get diagramBuilderColourGrey => 'Сірий';
+  @override
+  String get diagramBuilderColourRed => 'Червоний';
+  @override
+  String get diagramBuilderColourOrange => 'Помаранчевий';
+  @override
+  String get diagramBuilderColourYellow => 'Жовтий';
+  @override
+  String get diagramBuilderColourGreen => 'Зелений';
+  @override
+  String get diagramBuilderColourTeal => 'Бірюзовий';
+  @override
+  String get diagramBuilderColourBlue => 'Синій';
+  @override
+  String get diagramBuilderColourPurple => 'Фіолетовий';
+  @override
+  String get diagramBuilderColourOther => 'Інший…';
+  @override
+  String get diagramBuilderColourCustom => 'Власний';
+  @override
+  String diagramBuilderColourClass(String name) => 'Клас: $name';
+  @override
+  String diagramBuilderGroupsTab(int count) => 'Групи $count';
+  @override
+  String get diagramBuilderGroup => 'Група';
+  @override
+  String get diagramBuilderGroupNone => 'Без групи';
+  @override
+  String get diagramBuilderGroupNew => 'Нова група';
+  @override
+  String diagramBuilderGroupSteps(int count) => 'Кроки в групі: $count';
+  @override
+  String get diagramBuilderNoGroups =>
+      'Груп ще немає. Група — це рамка із заголовком навколо кількох кроків.';
+  @override
+  String get diagramBuilderDirectionAsChart => 'Як у блок-схеми';
+  @override
+  String get diagramBuilderRemoveGroupTitle => 'Вилучити цю групу?';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      'Її вміст залишиться. Разом із групою вилучаються й стрілки, що до неї '
+      'дотикаються: $arrows.';
+  @override
+  String get diagramBuilderEmptyGroupTitle => 'Видалити деякі стрілки?';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      'Стрілка не може торкатися порожньої групи або з’єднувати групу з тим, '
+      'що всередині неї. Стрілок до видалення: $arrows.';
+  @override
+  String get diagramBuilderKept => 'Збережено як написано';
+  @override
+  String diagramBuilderKeptAfter(String name) => 'Після: $name';
+  @override
+  String get diagramBuilderKeptAtStart => 'На початку';
+  @override
+  String get diagramBuilderBlock => 'Блок';
+  @override
+  String get diagramBuilderBlockAlt => 'Альтернативи';
+  @override
+  String get diagramBuilderBlockOpt => "Необов'язково";
+  @override
+  String get diagramBuilderBlockLoop => 'Цикл';
+  @override
+  String get diagramBuilderBlockPar => 'Паралельно';
+  @override
+  String get diagramBuilderBlockCritical => 'Критично';
+  @override
+  String get diagramBuilderBlockBreak => 'Переривання';
+  @override
+  String get diagramBuilderBlockRect => 'Кольорове тло';
+  @override
+  String get diagramBuilderBlockSection => 'Розділ';
+  @override
+  String get diagramBuilderBlockAddSection => 'Додати розділ';
+  @override
+  String diagramBuilderBlockEnd(String block) => 'Кінець блоку: $block';
+  @override
+  String get diagramBuilderBlockWrap => 'Помістити в блок';
+  @override
+  String get diagramBuilderActivationStart => 'Стає активним';
+  @override
+  String get diagramBuilderActivationEnd => 'Більше не активний';
+  @override
+  String get diagramBuilderActivity => 'Активність';
+  @override
+  String get diagramBuilderActivityNone => 'Без змін';
+  @override
+  String get diagramBuilderActivityReceiver => 'Отримувач стає активним';
+  @override
+  String get diagramBuilderActivitySender => 'Відправник більше не активний';
+  @override
+  String get diagramBuilderActivityStray =>
+      'Тут він не був активним, тому інші застосунки Mermaid відхиляють цю '
+      'діаграму.';
+  @override
+  String get diagramBuilderNumbering => 'Номери повідомлень';
+  @override
+  String get diagramBuilderNumberingOn => 'Показано звідси';
+  @override
+  String get diagramBuilderNumberingOff => 'Приховано звідси';
+  @override
+  String get diagramBuilderNumberingStart => 'Перший номер';
+  @override
+  String get diagramBuilderNumberingStep => 'Приріст';
+  @override
+  String get diagramBuilderBox => 'Рамка';
+  @override
+  String get diagramBuilderBoxNone => 'Без рамки';
+  @override
+  String get diagramBuilderBoxNew => 'Нова рамка';
+  @override
   String get diagramBuilderParticipants => 'Хто бере участь';
   @override
   String get diagramBuilderParticipant => 'Учасник';
@@ -7077,41 +7212,31 @@ final class UkrainianStrings extends Strings {
   String get diagramIssueFrontMatter => 'Містить блок front matter (---).';
   @override
   String get diagramIssueStyling =>
-      'Містить стилізацію (style, classDef, class, linkStyle або :::).';
+      'Містить рядок стилю, який візуальний редактор не може зіставити з тим, '
+      'що він стилізує (class або linkStyle).';
   @override
-  String get diagramIssueInteraction =>
-      'Робить блок клікабельним (click або link).';
+  String get diagramIssueSubgraph =>
+      'Містить subgraph, який візуальний редактор не може зберегти: з уже '
+      'використаною назвою, порожній зі стрілкою до нього або напрямок поза '
+      'будь-яким subgraph.';
   @override
-  String get diagramIssueSubgraph => 'Містить subgraph або рядок напрямку.';
-  @override
-  String get diagramIssueBlock => 'Містить блок, як-от alt, loop, opt або par.';
+  String get diagramIssueBlock =>
+      'Містить else, and, option або end, що не відповідає своєму блоку.';
   @override
   String get diagramIssueGroup =>
-      'Групує учасників або повідомлення за допомогою rect або box.';
+      'Містить box, який порожній або охоплює не лише учасників поруч.';
   @override
-  String get diagramIssueActivation =>
-      'Містить активацію (activate, deactivate, destroy, + або -).';
-  @override
-  String get diagramIssueAutonumber =>
-      'Нумерує свої повідомлення (autonumber).';
+  String get diagramIssueLifeline =>
+      'Учасника створюють або знищують по ходу діаграми (create або destroy).';
   @override
   String get diagramIssueMetadata =>
-      'Містить заголовок, посилання або текст для доступності, які візуальний '
-      'редактор не зберігає.';
-  @override
-  String get diagramIssueShape =>
-      'Крок має форму, якої візуальний редактор не пропонує.';
+      'Містить текст для доступності, який візуальний редактор не зберігає.';
   @override
   String get diagramIssueEdge =>
       'Стрілку записано в стилі, якого візуальний редактор не пропонує.';
   @override
-  String get diagramIssueMultiTarget =>
-      'Кілька кроків ділять одну стрілку (A & B --> C).';
-  @override
-  String get diagramIssueStatements =>
-      'Кілька операторів стоять в одному рядку (розділених символом ;).';
-  @override
-  String get diagramIssueRepeatedDefinition => 'Щось визначено двічі.';
+  String get diagramIssueRepeatedDefinition =>
+      'Щось визначено двічі, двома різними способами.';
   @override
   String get diagramIssueMessageArrow =>
       'Повідомлення використовує стрілку, якої візуальний редактор не '
@@ -7121,9 +7246,7 @@ final class UkrainianStrings extends Strings {
       'Нотатку розміщено біля учасників так, як візуальний редактор не '
       'пропонує.';
   @override
-  String get diagramIssueIdentifier =>
-      'Ідентифікатор не можна зберегти як є (це ключове слово або він містить '
-      'дефіс).';
+  String get diagramIssueIdentifier => 'Ідентифікатор не можна зберегти як є.';
   @override
   String get diagramIssueValue => 'Сектор має значення, яке не більше нуля.';
   @override

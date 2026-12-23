@@ -56,9 +56,9 @@ final class ShellRail extends StatelessWidget {
 
   /// The height a thumb's rail needs for the names: its head, then each
   /// place, the trash and Settings. A 1280 by 800 tablet, its system bars
-  /// taken off, has to fit all nine.
+  /// taken off, has to fit all ten.
   static double _touchLabelledHeight(int items) =>
-      12 + 48 + 8 + 56 + 12 + items * RailMetrics.touchItemHeight + 8;
+      8 + 48 + 8 + 56 + 8 + items * RailMetrics.touchItemHeight + 8;
 
   @override
   Widget build(BuildContext context) {
@@ -146,7 +146,7 @@ final class ShellRail extends StatelessWidget {
           ? CrossAxisAlignment.center
           : CrossAxisAlignment.start,
       children: [
-        SizedBox(height: touch ? (metrics.labelled ? 12 : 8) : 6),
+        SizedBox(height: touch ? 8 : 6),
         spaced(
           TourTarget(
             id: TourTargets.library,
@@ -160,7 +160,7 @@ final class ShellRail extends StatelessWidget {
         ),
         if (touch) SizedBox(height: metrics.labelled ? 8 : 6),
         spaced(_newItem(metrics)),
-        if (touch) SizedBox(height: metrics.labelled ? 12 : 8),
+        if (touch) const SizedBox(height: 8),
         for (final destination in places) place(destination),
         const Spacer(),
         spaced(

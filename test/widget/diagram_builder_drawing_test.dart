@@ -6,8 +6,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/diagrams/builder/arrow_draft.dart';
+import 'package:niman/src/diagrams/builder/draft_colour.dart';
 import 'package:niman/src/diagrams/builder/draft_part.dart';
 import 'package:niman/src/diagrams/builder/draft_targets.dart';
+import 'package:niman/src/diagrams/builder/flowchart_colours.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
 import 'package:niman/src/diagrams/builder/pie_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
@@ -129,22 +131,32 @@ void main() {
   });
 
   group('the bar', () {
-    testWidgets("a step's has its text, its shape and delete, and no colour", (
-      tester,
-    ) async {
-      await openBuilder(tester, DiagramKind.flowchart);
-      await _tapPart(tester, const DraftBox('A'));
-      final bar = _key('selection-bar');
-      final words = tester
-          .widgetList<Text>(find.descendant(of: bar, matching: _anyText))
-          .map((text) => text.data);
-      expect(words, ['Text', 'Shape', 'Delete']);
-      await _choose(tester, 'shape', 'Circle');
-      expect(_chart(tester).step('A')!.shape, StepShape.circle);
-      // It stands clear of the step it is of.
-      final step = previewPoint(tester, 'A');
-      expect(tester.getRect(bar).contains(step), isFalse);
-    });
+    testWidgets(
+      "a step's has its text, its shape, its colour, its group and delete",
+      (tester) async {
+        await openBuilder(tester, DiagramKind.flowchart);
+        await _tapPart(tester, const DraftBox('A'));
+        final bar = _key('selection-bar');
+        final words = tester
+            .widgetList<Text>(find.descendant(of: bar, matching: _anyText))
+            .map((text) => text.data);
+        expect(words, ['Text', 'Shape', 'Color', 'Group', 'Delete']);
+        await _choose(tester, 'shape', 'Circle');
+        expect(_chart(tester).step('A')!.shape, StepShape.circle);
+        await _choose(tester, 'colour', 'Teal');
+        expect(_chart(tester).colourOf('A')!.ready, DraftColour.teal);
+        await _choose(tester, 'group', 'New group');
+        expect(_chart(tester).step('A')!.group, 'D');
+        _controller(tester)
+          ..undo()
+          ..undo();
+        await settlePreview(tester);
+        expect(_chart(tester).colourOf('A'), isNull);
+        // It stands clear of the step it is of.
+        final step = previewPoint(tester, 'A');
+        expect(tester.getRect(bar).contains(step), isFalse);
+      },
+    );
 
     testWidgets("an arrow's changes its line and its ends, and a hidden one "
         'has none', (tester) async {
@@ -217,6 +229,94 @@ void main() {
       await _tapPart(tester, const DraftBox('Bob'));
       await _choose(tester, 'shape', 'Actor');
       expect(_sequence(tester).participant('Bob')!.kind, ParticipantKind.actor);
+    });
+  });
+
+  group('a frame', () {
+    const chart =
+        'flowchart TD\n  subgraph S["Shop"]\n    A["Pay"] --> B["Ship"]\n'
+        '  end\n  C["Bank"] --> A';
+    const sequence =
+        'sequenceDiagram\n  box Aqua Us\n  participant A\n  end\n'
+        '  A->>B: one\n  alt ok\n  B->>A: two\n  else no\n  B->>A: three\n'
+        '  end';
+
+    /// Taps [part] just inside its corner, where nothing is in it.
+    Future<void> tapCorner(WidgetTester tester, DraftPart part) async {
+      final target = draftTargetOf(previewTargets(tester), part)!;
+      await tester.tapAt(
+        tester
+            .renderObject<RenderBox>(_key('builder-preview-canvas'))
+            .localToGlobal(target.rect.topLeft + const Offset(4, 4)),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('of a flowchart is named, coloured and taken away', (
+      tester,
+    ) async {
+      await openBuilder(tester, DiagramKind.flowchart, body: chart);
+      await tapCorner(tester, const DraftBox('S'));
+      expect(_controller(tester).part, const DraftBox('S'));
+      expect(_key('group-title-S'), findsOne, reason: 'the form shows it');
+      await _choose(tester, 'colour', 'Yellow');
+      expect(_chart(tester).colourOf('S')!.ready, DraftColour.yellow);
+      await tapCorner(tester, const DraftBox('S'));
+      await tester.enterText(_key('drawing-text'), 'Store');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await settlePreview(tester);
+      expect(_chart(tester).group('S')!.title, 'Store');
+      await tester.tap(_key('selection-delete'));
+      await settlePreview(tester);
+      expect(_chart(tester).groups, isEmpty);
+      expect(_chart(tester).steps, hasLength(3));
+    });
+
+    testWidgets('of a flowchart is joined by the + of what is outside', (
+      tester,
+    ) async {
+      await openBuilder(tester, DiagramKind.flowchart, body: chart);
+      final target = draftTargetOf(
+        previewTargets(tester),
+        const DraftBox('S'),
+      )!;
+      final corner = tester
+          .renderObject<RenderBox>(_key('builder-preview-canvas'))
+          .localToGlobal(target.rect.topLeft + const Offset(4, 4));
+      await _tapPart(tester, const DraftBox('C'));
+      await _letGo(tester, await _dragPlus(tester, corner));
+      expect(_chart(tester).arrows.last, const ArrowDraft(from: 'C', to: 'S'));
+      // From a step in it there is nothing there to reach: a step is added.
+      await _tapPart(tester, const DraftBox('B'));
+      final again = tester
+          .renderObject<RenderBox>(_key('builder-preview-canvas'))
+          .localToGlobal(target.rect.topLeft + const Offset(4, 4));
+      await _letGo(tester, await _dragPlus(tester, again));
+      expect(_chart(tester).steps, hasLength(4));
+      expect(_chart(tester).steps.last.group, 'S');
+    });
+
+    testWidgets('of a sequence is a block, its section, or a box', (
+      tester,
+    ) async {
+      await openBuilder(tester, DiagramKind.sequence, body: sequence);
+      await tapCorner(tester, const DraftRow(1));
+      expect(_controller(tester).part, const DraftRow(1));
+      await _choose(tester, 'kind', 'Critical (critical)');
+      expect(
+        (_sequence(tester).items[1] as BlockDraft).kind,
+        BlockKind.critical,
+      );
+      await tester.tap(_key('selection-section'));
+      await settlePreview(tester);
+      expect(_sequence(tester).items[5], const SectionDraft());
+      expect(_controller(tester).part, const DraftRow(5));
+      _controller(tester).select(null);
+      await tester.pumpAndSettle();
+      await tapCorner(tester, DraftBox(_sequence(tester).boxes.single.id));
+      expect(_key('builder-add-after'), findsNothing);
+      await _choose(tester, 'colour', 'Red');
+      expect(_sequence(tester).boxes.single.colour, 'rgb(254, 226, 226)');
     });
   });
 
@@ -608,6 +708,44 @@ void main() {
       // Nor is the room given twice, over the switch.
       final add = tester.getRect(_key('flowchart-add-arrow'));
       expect(views.top - add.bottom, lessThan(48));
+    });
+
+    testWidgets('a group with no step is not drawn, nor typed over', (
+      tester,
+    ) async {
+      await openBuilder(tester, DiagramKind.flowchart, size: phoneSize);
+      await showList(tester);
+      await tester.tap(_key('flowchart-add-group'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Drawing'));
+      await settlePreview(tester);
+      final group = _chart(tester).groups.single;
+      expect(_controller(tester).part, DraftBox(group.id));
+      expect(tester.widget<InkWell>(_key('selection-text')).onTap, isNull);
+      expect(tester.widget<InkWell>(_key('selection-delete')).onTap, isNotNull);
+    });
+
+    testWidgets('a colour typed in the dialog holds, with the keyboard over '
+        'the bar', (tester) async {
+      await openBuilder(tester, DiagramKind.flowchart, size: phoneSize);
+      await _tapPart(tester, const DraftBox('A'));
+      await _choose(tester, 'colour', 'Other…');
+      tester.view.viewInsets = FakeViewPadding(bottom: phoneSize.height * 0.5);
+      await tester.pumpAndSettle();
+      expect(_key('selection-bar'), findsNothing);
+      await tester.enterText(_key('color-picker-hex'), '#123456');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find
+            .descendant(
+              of: find.byType(AlertDialog),
+              matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
+            )
+            .last,
+      );
+      await tester.pumpAndSettle();
+      expect(_chart(tester).colourOf('A')!.shown, const Color(0xFF123456));
     });
 
     for (final size in [phoneSize, const Size(740, 340)]) {

@@ -75,6 +75,8 @@ final class _ColorPickerDialogState extends State<_ColorPickerDialog> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return AlertDialog(
+      // A phone's keyboard leaves less room than the square needs.
+      scrollable: true,
       title: Text(widget.title),
       content: SizedBox(
         width: 320,

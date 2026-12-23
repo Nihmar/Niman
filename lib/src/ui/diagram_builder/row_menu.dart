@@ -1,18 +1,36 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/diagram_builder/row_action.dart';
+import 'package:niman/src/ui/diagram_builder/row_moves.dart';
+import 'package:niman/src/ui/diagram_builder/selection_action.dart';
+import 'package:niman/src/ui/diagram_builder/selection_menu.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The more menu of a row: [actions], reported to [onAction].
 final class RowMenu extends StatelessWidget {
   /// A menu of [actions].
-  const new({required this.actions, required this.onAction, super.key});
+  const new({
+    required this.actions,
+    required this.onAction,
+    this.more = const [],
+    this.moves,
+    super.key,
+  });
 
   /// What it offers, in order.
   final List<RowAction> actions;
 
   /// Called with the action chosen.
   final ValueChanged<RowAction> onAction;
+
+  /// What else it offers, before deleting; a menu opens in its place.
+  final List<SelectionAction> more;
+
+  /// What moves the row, asked for as the menu opens, or null for a row
+  /// that stays where it is.
+  final RowMoves Function()? moves;
 
   static String _label(RowAction action) => switch (action) {
     RowAction.edit => AppStrings.diagramBuilderEdit,
@@ -27,23 +45,71 @@ final class RowMenu extends StatelessWidget {
   };
 
   @override
-  Widget build(BuildContext context) => PopupMenuButton<RowAction>(
+  Widget build(BuildContext context) => PopupMenuButton<Object>(
     tooltip: AppStrings.diagramBuilderMore,
     icon: const Icon(Icons.more_vert),
-    onSelected: onAction,
+    onSelected: (chosen) => switch (chosen) {
+      final RowAction action => onAction(action),
+      final SelectionAction action => unawaited(
+        openSelectionMenu(context, action),
+      ),
+      final VoidCallback move => move(),
+      _ => null,
+    },
     itemBuilder: (context) => [
+      if (moves?.call() case (:final up, :final down)) ...[
+        _move(context, up, Icons.arrow_upward, AppStrings.kanbanMoveUp),
+        _move(context, down, Icons.arrow_downward, AppStrings.kanbanMoveDown),
+      ],
       for (final action in actions)
-        menuItem<RowAction>(
+        if (action != RowAction.delete)
+          _item(context, action, Icon(_icon(action), size: 20), _label(action)),
+      for (final action in more)
+        _item(
           context,
-          value: action,
-          child: Row(
-            children: [
-              Icon(_icon(action), size: 20),
-              const SizedBox(width: 12),
-              Flexible(child: Text(_label(action))),
-            ],
-          ),
+          action,
+          SizedBox(width: 26, child: Center(child: action.icon)),
+          action.fullLabel,
+        ),
+      if (actions.contains(RowAction.delete))
+        _item(
+          context,
+          RowAction.delete,
+          Icon(_icon(RowAction.delete), size: 20),
+          _label(RowAction.delete),
         ),
     ],
+  );
+
+  PopupMenuEntry<Object> _move(
+    BuildContext context,
+    VoidCallback? move,
+    IconData icon,
+    String label,
+  ) => _item(
+    context,
+    move ?? label,
+    Icon(icon, size: 20),
+    label,
+    isOn: move != null,
+  );
+
+  PopupMenuEntry<Object> _item(
+    BuildContext context,
+    Object value,
+    Widget icon,
+    String label, {
+    bool isOn = true,
+  }) => menuItem<Object>(
+    context,
+    value: value,
+    enabled: isOn,
+    child: Row(
+      children: [
+        icon,
+        const SizedBox(width: 12),
+        Flexible(child: Text(label)),
+      ],
+    ),
   );
 }

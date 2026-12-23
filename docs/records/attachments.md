@@ -1,7 +1,7 @@
 # The attachment manager (#1571)
 
-The plan, written before the code (2026-12-23). Nothing is built yet. The
-screens are in [docs/design/attachments](../design/attachments/README.md).
+The plan, written before the code (2026-12-23). Phase 1 is built, as *As
+built* under it says; the rest is not. The screens are in [docs/design/attachments](../design/attachments/README.md).
 
 Niman stores pictures, clips and documents and links them; it has no place that
 shows them all, says what they take, or finds the ones nothing uses.
@@ -29,6 +29,71 @@ not these two.
 It is a schema bump, so every library is scanned again once. It lands with the
 other work that needs one: tasks in the index (#1529), and links to notes in
 properties, which read the same values in the same pass.
+
+### As built (2026-12-23)
+
+It landed alone, as schema 15: #1529 and the links to notes in properties
+(#1588) will bump it again.
+
+- **Kinds.** `note_links.kind` is `wiki`, `md`, `html`, `prop` (a path in a
+  property) or `propWiki` (a `[[…]]` in one) (`links/link_kind.dart`). *Links
+  to this note*, `has:link` and `linksto:` read the first two; a rename asks
+  for all.
+- **One reading for the index and the rename**: `links/html_images.dart` for `<img src>`, over the read view's
+  own parse, and `links/property_files.dart` for the properties, over the
+  YAML the frontmatter is parsed into.
+- **What a property has to be.** The whole value is the file: a path,
+  `[[…]]`, `![[…]]` or `[t](p)`, on one line, with an extension that is not
+  `.md`. Lists and nested maps are walked. `title`, `aliases` and `tags` are
+  names. Without the extension every word of every property would be looked
+  up, and kept waiting for a file of that name; an extension has a letter in
+  it, so a date or a version is none.
+- **A path is read beside the note, then in the library**, as a Markdown href
+  is. **`[[…]]` in a property is read as a wikilink**, as the notes about a
+  file read theirs (`CompanionNotes.queryOf`), and so is a path on its own in
+  `annotates:`: the index, the rename and the
+  readers have to agree on the file. An edge of these three kinds never
+  points at a note.
+- **A file's name before a note's.** `map.png` is the file even with a
+  `map.png.md` beside it, which `map.png.md` written out names.
+- **Uses outlive the row.** A file has no digest to be paired by, so a move, a
+  sync or a restore gives it another row, and the note that names it by its
+  name alone is rightly not read again. What named a file is kept in
+  `dangling_links` with `found` set, and asked about again when the file goes
+  (`DanglingLinkStore.filesGo`). It costs one row a use.
+- **A Markdown link is rewritten by its destination alone**, so a picture in
+  its label is rewritten on its own, once.
+- **A path from the root wins.** `cover: assets/dune.jpg` with an
+  `old/assets/dune.jpg` elsewhere was ambiguous, and so no edge at all. A
+  file, not a note, whose whole path is what is written is now the answer,
+  for links and embeds too.
+- **`notes_files`** is the partial index, `(is_dir, size DESC, name_key,
+  name)` where `IndexDatabase.filesWhere`. A query has to say that condition
+  in those words. The other orders of phase 2 can have their own, built on a
+  file that lacks them as `ensureNameIndex` is, without a schema bump.
+- **The scan is not measurably slower.** A first scan of 600 notes, index in
+  memory, several times in each of three runs, before and after in turn, the
+  fastest of each run: 1598 to 1738 ms before and 1499 to 1683 ms after on the
+  perf fixture; 1602 to 1897 ms before and 1669 to 1699 ms after with three
+  pictures and two links added to every note. Which of the two was ahead
+  changed from one set of runs to another.
+
+What phase 3 has to know, since "unused" must be exact:
+
+- **Not edges:** `<video>`, `<audio>`, `<source>` and `<a href>` in HTML; a
+  path in a sentence or in a value of several lines; a name without an
+  extension. The search of the text before the trash is what catches them.
+- **An ambiguous name is no edge.** `![[photo.png]]` with two files of that
+  name, neither at the root nor beside the note, is a use of neither. When
+  one of them goes, the other has it.
+- **The app looks elsewhere first.** Embeds are drawn from the root, then
+  beside the note (`links/embed_path.dart`); the index reads a Markdown path
+  beside first. With a file at both places the edge is on the one not drawn.
+- **A nearer file that appears later does not take a use over** until the
+  note is read again. One moved beside a note that names its namesake by the
+  name alone is what the note then names.
+- **`[[…]]` cannot name a file with a `#` in its name**: what follows is a
+  heading.
 
 ## Phase 2: the manager (#1580)
 

@@ -3274,6 +3274,95 @@ final class AppStrings {
       _s.diagramBuilderDragToConnect;
   static String get diagramBuilderAddParticipantAfter =>
       _s.diagramBuilderAddParticipantAfter;
+  static String get diagramBuilderShapeDoubleCircle =>
+      _s.diagramBuilderShapeDoubleCircle;
+  static String get diagramBuilderShapeSubroutine =>
+      _s.diagramBuilderShapeSubroutine;
+  static String get diagramBuilderShapeDatabase =>
+      _s.diagramBuilderShapeDatabase;
+  static String get diagramBuilderShapeHexagon => _s.diagramBuilderShapeHexagon;
+  static String get diagramBuilderShapeFlag => _s.diagramBuilderShapeFlag;
+  static String get diagramBuilderShapeParallelogram =>
+      _s.diagramBuilderShapeParallelogram;
+  static String get diagramBuilderShapeParallelogramAlt =>
+      _s.diagramBuilderShapeParallelogramAlt;
+  static String get diagramBuilderShapeTrapezoid =>
+      _s.diagramBuilderShapeTrapezoid;
+  static String get diagramBuilderShapeTrapezoidAlt =>
+      _s.diagramBuilderShapeTrapezoidAlt;
+  static String get diagramBuilderColour => _s.diagramBuilderColour;
+  static String get diagramBuilderColourNone => _s.diagramBuilderColourNone;
+  static String get diagramBuilderColourGrey => _s.diagramBuilderColourGrey;
+  static String get diagramBuilderColourRed => _s.diagramBuilderColourRed;
+  static String get diagramBuilderColourOrange => _s.diagramBuilderColourOrange;
+  static String get diagramBuilderColourYellow => _s.diagramBuilderColourYellow;
+  static String get diagramBuilderColourGreen => _s.diagramBuilderColourGreen;
+  static String get diagramBuilderColourTeal => _s.diagramBuilderColourTeal;
+  static String get diagramBuilderColourBlue => _s.diagramBuilderColourBlue;
+  static String get diagramBuilderColourPurple => _s.diagramBuilderColourPurple;
+  static String get diagramBuilderColourOther => _s.diagramBuilderColourOther;
+  static String get diagramBuilderColourCustom => _s.diagramBuilderColourCustom;
+  static String diagramBuilderColourClass(String name) =>
+      _s.diagramBuilderColourClass(name);
+  static String diagramBuilderGroupsTab(int count) =>
+      _s.diagramBuilderGroupsTab(count);
+  static String get diagramBuilderGroup => _s.diagramBuilderGroup;
+  static String get diagramBuilderGroupNone => _s.diagramBuilderGroupNone;
+  static String get diagramBuilderGroupNew => _s.diagramBuilderGroupNew;
+  static String diagramBuilderGroupSteps(int count) =>
+      _s.diagramBuilderGroupSteps(count);
+  static String get diagramBuilderNoGroups => _s.diagramBuilderNoGroups;
+  static String get diagramBuilderDirectionAsChart =>
+      _s.diagramBuilderDirectionAsChart;
+  static String get diagramBuilderRemoveGroupTitle =>
+      _s.diagramBuilderRemoveGroupTitle;
+  static String diagramBuilderRemoveGroupBody(int arrows) =>
+      _s.diagramBuilderRemoveGroupBody(arrows);
+  static String get diagramBuilderEmptyGroupTitle =>
+      _s.diagramBuilderEmptyGroupTitle;
+  static String diagramBuilderEmptyGroupBody(int arrows) =>
+      _s.diagramBuilderEmptyGroupBody(arrows);
+  static String get diagramBuilderKept => _s.diagramBuilderKept;
+  static String diagramBuilderKeptAfter(String name) =>
+      _s.diagramBuilderKeptAfter(name);
+  static String get diagramBuilderKeptAtStart => _s.diagramBuilderKeptAtStart;
+  static String get diagramBuilderBlock => _s.diagramBuilderBlock;
+  static String get diagramBuilderBlockAlt => _s.diagramBuilderBlockAlt;
+  static String get diagramBuilderBlockOpt => _s.diagramBuilderBlockOpt;
+  static String get diagramBuilderBlockLoop => _s.diagramBuilderBlockLoop;
+  static String get diagramBuilderBlockPar => _s.diagramBuilderBlockPar;
+  static String get diagramBuilderBlockCritical =>
+      _s.diagramBuilderBlockCritical;
+  static String get diagramBuilderBlockBreak => _s.diagramBuilderBlockBreak;
+  static String get diagramBuilderBlockRect => _s.diagramBuilderBlockRect;
+  static String get diagramBuilderBlockSection => _s.diagramBuilderBlockSection;
+  static String get diagramBuilderBlockAddSection =>
+      _s.diagramBuilderBlockAddSection;
+  static String diagramBuilderBlockEnd(String block) =>
+      _s.diagramBuilderBlockEnd(block);
+  static String get diagramBuilderBlockWrap => _s.diagramBuilderBlockWrap;
+  static String get diagramBuilderActivationStart =>
+      _s.diagramBuilderActivationStart;
+  static String get diagramBuilderActivationEnd =>
+      _s.diagramBuilderActivationEnd;
+  static String get diagramBuilderActivity => _s.diagramBuilderActivity;
+  static String get diagramBuilderActivityNone => _s.diagramBuilderActivityNone;
+  static String get diagramBuilderActivityReceiver =>
+      _s.diagramBuilderActivityReceiver;
+  static String get diagramBuilderActivitySender =>
+      _s.diagramBuilderActivitySender;
+  static String get diagramBuilderActivityStray =>
+      _s.diagramBuilderActivityStray;
+  static String get diagramBuilderNumbering => _s.diagramBuilderNumbering;
+  static String get diagramBuilderNumberingOn => _s.diagramBuilderNumberingOn;
+  static String get diagramBuilderNumberingOff => _s.diagramBuilderNumberingOff;
+  static String get diagramBuilderNumberingStart =>
+      _s.diagramBuilderNumberingStart;
+  static String get diagramBuilderNumberingStep =>
+      _s.diagramBuilderNumberingStep;
+  static String get diagramBuilderBox => _s.diagramBuilderBox;
+  static String get diagramBuilderBoxNone => _s.diagramBuilderBoxNone;
+  static String get diagramBuilderBoxNew => _s.diagramBuilderBoxNew;
   static String get diagramBuilderParticipants => _s.diagramBuilderParticipants;
   static String get diagramBuilderParticipant => _s.diagramBuilderParticipant;
   static String get diagramBuilderActor => _s.diagramBuilderActor;
@@ -3331,17 +3420,12 @@ final class AppStrings {
   static String get diagramIssueDirective => _s.diagramIssueDirective;
   static String get diagramIssueFrontMatter => _s.diagramIssueFrontMatter;
   static String get diagramIssueStyling => _s.diagramIssueStyling;
-  static String get diagramIssueInteraction => _s.diagramIssueInteraction;
   static String get diagramIssueSubgraph => _s.diagramIssueSubgraph;
   static String get diagramIssueBlock => _s.diagramIssueBlock;
   static String get diagramIssueGroup => _s.diagramIssueGroup;
-  static String get diagramIssueActivation => _s.diagramIssueActivation;
-  static String get diagramIssueAutonumber => _s.diagramIssueAutonumber;
+  static String get diagramIssueLifeline => _s.diagramIssueLifeline;
   static String get diagramIssueMetadata => _s.diagramIssueMetadata;
-  static String get diagramIssueShape => _s.diagramIssueShape;
   static String get diagramIssueEdge => _s.diagramIssueEdge;
-  static String get diagramIssueMultiTarget => _s.diagramIssueMultiTarget;
-  static String get diagramIssueStatements => _s.diagramIssueStatements;
   static String get diagramIssueRepeatedDefinition =>
       _s.diagramIssueRepeatedDefinition;
   static String get diagramIssueMessageArrow => _s.diagramIssueMessageArrow;

@@ -6,6 +6,7 @@
 /// index drew an edge for.
 library;
 
+import 'package:niman/src/links/link_kind.dart';
 import 'package:niman/src/links/link_path.dart';
 import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/links/resolver.dart';
@@ -13,14 +14,16 @@ import 'package:niman/src/links/resolver.dart';
 /// The target text of [link] to resolve by, or null for a link that never
 /// resolves to an indexed note (external URL, anchor, no extension).
 String? linkTargetOf(ParsedLink link) => switch (link) {
-  final WikiLink w when w.ref.target.isNotEmpty => w.ref.target,
-  final MarkdownLink m
-      when !LinkPaths.hasScheme(m.href) &&
-          !m.href.trim().startsWith('#') &&
-          LinkPaths.markdownTarget(m.href) != null =>
-    m.href,
-  _ => null,
+  WikiLink(:final ref) => ref.target.isEmpty ? null : ref.target,
+  MarkdownLink(:final href) => namesPath(href) ? href : null,
 };
+
+/// Whether [href] is the path of a file, with its extension: no URL, no
+/// anchor.
+bool namesPath(String href) =>
+    !LinkPaths.hasScheme(href) &&
+    !href.trim().startsWith('#') &&
+    LinkPaths.markdownTarget(href) != null;
 
 /// [link] as the resolver is asked about it, written in the note at
 /// library-relative [from] (a `..` walks from its folder, #491), or null
@@ -31,3 +34,11 @@ LinkQuery? linkQueryOf(ParsedLink link, String from) {
       ? null
       : (target: target, from: from, markdown: link is MarkdownLink);
 }
+
+/// The file a use of [kind] names by [target] — an `<img src>`, a property's
+/// value — as the resolver is asked about it, written in the note at [from];
+/// null when it is no file of the library (#1579).
+LinkQuery? fileQueryOf(String target, LinkKind kind, String from) =>
+    kind.markdown && !namesPath(target)
+    ? null
+    : (target: target, from: from, markdown: kind.markdown);

@@ -8,7 +8,13 @@ import 'package:niman/src/diagrams/css_color.dart';
 /// is null.
 final class FlowNodeStyle {
   /// Creates a style.
-  const new({this.fill, this.stroke, this.strokeWidth, this.color});
+  const new({
+    this.fill,
+    this.stroke,
+    this.strokeWidth,
+    this.color,
+    this.undrawn = const {},
+  });
 
   /// Reads Mermaid's CSS-like list, `fill:#f9f,stroke:#333,stroke-width:4px,
   /// color:#fff`. A property it does not draw, or a value it cannot read,
@@ -19,21 +25,25 @@ final class FlowNodeStyle {
     Color? stroke;
     double? strokeWidth;
     Color? color;
-    for (final property in _properties(text)) {
+    final undrawn = <String, String>{};
+    for (final property in propertiesOf(text)) {
       final colon = property.indexOf(':');
       if (colon < 0) continue;
       final name = property.substring(0, colon).trim().toLowerCase();
       final value = property.substring(colon + 1).trim();
+      final painted = parseCssColor(value);
+      final width = double.tryParse(value.replaceFirst('px', '').trim());
       switch (name) {
-        case 'fill':
-          fill = parseCssColor(value) ?? fill;
-        case 'stroke':
-          stroke = parseCssColor(value) ?? stroke;
-        case 'stroke-width':
-          final width = double.tryParse(value.replaceFirst('px', '').trim());
-          if (width != null && width >= 0) strokeWidth = width;
-        case 'color':
-          color = parseCssColor(value) ?? color;
+        case 'fill' when painted != null:
+          fill = painted;
+        case 'stroke' when painted != null:
+          stroke = painted;
+        case 'stroke-width' when width != null && width >= 0:
+          strokeWidth = width;
+        case 'color' when painted != null:
+          color = painted;
+        case _:
+          undrawn[name] = value;
       }
     }
     return FlowNodeStyle(
@@ -41,6 +51,7 @@ final class FlowNodeStyle {
       stroke: stroke,
       strokeWidth: strokeWidth,
       color: color,
+      undrawn: undrawn,
     );
   }
 
@@ -56,6 +67,10 @@ final class FlowNodeStyle {
   /// What its text is written in.
   final Color? color;
 
+  /// The properties it sets and Niman does not draw, as they were written:
+  /// `stroke-dasharray`, a colour it cannot read.
+  final Map<String, String> undrawn;
+
   /// This style with what [later] sets put over it: a second `style`
   /// statement for the same id adds to the first.
   FlowNodeStyle overlaid(FlowNodeStyle later) => FlowNodeStyle(
@@ -63,6 +78,7 @@ final class FlowNodeStyle {
     stroke: later.stroke ?? stroke,
     strokeWidth: later.strokeWidth ?? strokeWidth,
     color: later.color ?? color,
+    undrawn: {...undrawn, ...later.undrawn},
   );
 
   /// The colour text reads in on this style's fill: its own [color], or
@@ -80,7 +96,7 @@ final class FlowNodeStyle {
 
   /// The properties of [text], split at the commas between them, not at
   /// those inside a value (`rgb(1, 2, 3)`).
-  static Iterable<String> _properties(String text) sync* {
+  static Iterable<String> propertiesOf(String text) sync* {
     var start = 0;
     var depth = 0;
     for (var i = 0; i < text.length; i++) {

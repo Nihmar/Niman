@@ -1,0 +1,54 @@
+%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    title Paying for an order
+    %% Who takes part
+    actor U as Customer
+    box rgb(219, 234, 254) The shop
+        participant W as Web app
+        participant order-api as Orders
+        %% the only one that talks to the bank
+        participant P as Payments
+    end
+    box Aqua
+        participant B as Bank
+    end
+    autonumber
+    U->>+W: Pay
+    W->>+order-api: POST /pay
+    critical The money moves once
+        order-api->>+P: charge
+        rect rgb(254, 249, 195)
+            P->>B: authorise
+            Note over P,B: 3-D Secure<br/>may ask the customer
+            alt accepted
+                B-->>P: ok
+            else refused
+                B--xP: no
+            else no answer
+                loop three times
+                    P-)B: ask again
+                end
+            end
+        end
+        P-->>-order-api: result
+    option the bank is down
+        order-api->>order-api: queue it
+    end
+    order-api-->>-W: 200 %% or 202 when queued
+    par Tell the customer
+        W-->>-U: Thank you
+    and Tell the warehouse
+        W-)S: Pack it
+    end
+    participant S as Warehouse
+    link S: Runbook @ https://example.org/runbook
+    autonumber off
+    activate S
+    S->>S: pack
+    deactivate S
+    opt a gift
+        S->>U: a card
+    end
+    break nothing in stock
+        S-->>U: sorry
+    end

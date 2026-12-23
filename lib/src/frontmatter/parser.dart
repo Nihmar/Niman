@@ -141,27 +141,39 @@ Frontmatter? parseFrontmatter(String text) {
 
 /// Parses the YAML [source] of a frontmatter block (without the `---`
 /// fences) into a [Frontmatter].
-Frontmatter parseFrontmatterBlock(String source) {
-  if (source.trim().isEmpty) {
-    return const Frontmatter(fields: {}, tags: [], aliases: []);
-  }
-  Object? doc;
+Frontmatter parseFrontmatterBlock(String source) =>
+    readFrontmatterBlock(source).frontmatter;
+
+/// [parseFrontmatterBlock], with the YAML it was read from: what knows where
+/// each value is written (#1579). The document is null when the block is
+/// empty or does not parse.
+({Frontmatter frontmatter, YamlMap? document}) readFrontmatterBlock(
+  String source,
+) {
+  const empty = Frontmatter(fields: {}, tags: [], aliases: []);
+  if (source.trim().isEmpty) return (frontmatter: empty, document: null);
+  final Object? doc;
   try {
     doc = loadYaml(source);
   } on YamlException catch (e) {
-    return Frontmatter.malformed(e.message);
+    return (frontmatter: Frontmatter.malformed(e.message), document: null);
   } on Object catch (e) {
-    return Frontmatter.malformed('$e');
+    return (frontmatter: Frontmatter.malformed('$e'), document: null);
   }
-  if (doc == null) {
-    return const Frontmatter(fields: {}, tags: [], aliases: []);
-  }
-  if (doc is! Map) {
-    return Frontmatter.malformed(
-      'Frontmatter must be a set of key: value pairs.',
+  if (doc == null) return (frontmatter: empty, document: null);
+  if (doc is! YamlMap) {
+    return (
+      frontmatter: Frontmatter.malformed(
+        'Frontmatter must be a set of key: value pairs.',
+      ),
+      document: null,
     );
   }
+  return (frontmatter: _frontmatterOf(doc), document: doc);
+}
 
+/// The frontmatter the YAML mapping [doc] is.
+Frontmatter _frontmatterOf(YamlMap doc) {
   final fields = <String, List<String>>{};
   _flattenInto(fields, '', doc);
   _splitCommas(fields, 'tags');
