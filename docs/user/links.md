@@ -369,8 +369,13 @@ count:
   files. The value keeps the form it had, with `[[ ]]` or without, and takes
   quotes when the new name needs them.
 
-Both are read as a Markdown link's path is: beside the note first, then from
-the library's root.
+A path is read as a Markdown link's is: beside the note first, then from the
+library's root, then anywhere it ends that way, so `cover: dune.jpg` is enough
+for a file kept in `assets`. A `[[name]]` in a property is read as a wikilink.
+When two files have the name, the one at the root or beside the note is meant;
+if neither is there, the note names neither of them, and a rename of one leaves
+it as it is. A `[[…]]` cannot name a file with a `#` in its name: write the
+path without brackets.
 
 **Settings →
 Editor → Update links after rename or move** chooses what happens:
