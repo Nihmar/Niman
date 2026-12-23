@@ -53,6 +53,17 @@ final class ReaderContentsEntry {
   final bool enabled;
 }
 
+/// The editing of a file's contents: what it does, null with the reason why
+/// it cannot be done now.
+typedef ReaderContentsEdit = ({VoidCallback? run, String? reason});
+
+/// What a button shows of an editing: each build has a `run` of its own.
+extension ReaderContentsEditShown on ReaderContentsEdit? {
+  /// Whether there is one, whether it can be done, and why not.
+  (bool, bool, String?) get shown =>
+      (this != null, this?.run != null, this?.reason);
+}
+
 /// The panel of the file one pane reads: its contents and its pages, and
 /// whether, and which, they show.
 final class ReaderContents extends ChangeNotifier {
@@ -107,6 +118,20 @@ final class ReaderContents extends ChangeNotifier {
   ReaderPages? get pages => _pages;
   ReaderPages? _pages;
 
+  /// The editing of the contents, offered at their head; null for a file that
+  /// has none. A build sets it, so the listeners are told after the frame, and
+  /// only of what they show.
+  ReaderContentsEdit? get edit => _edit;
+  ReaderContentsEdit? _edit;
+  set edit(ReaderContentsEdit? edit) {
+    final was = _edit.shown;
+    _edit = edit;
+    if (edit.shown != was) _announce();
+  }
+
+  /// Whether contents that have no entry were asked for, to be given some.
+  bool _emptyAsked = false;
+
   bool? _open = _leftOpen;
   bool _unasked = false;
   bool _awaited = false;
@@ -117,9 +142,15 @@ final class ReaderContents extends ChangeNotifier {
   ReaderPanelPart _asked = _leftPart;
 
   bool _has(ReaderPanelPart part) => switch (part) {
-    ReaderPanelPart.contents => _entries.isNotEmpty,
+    ReaderPanelPart.contents =>
+      _entries.isNotEmpty || (_emptyAsked && _edit?.run != null),
     ReaderPanelPart.pages => (_pages?.count ?? 0) > 0,
   };
+
+  /// Whether the button of [part] has something to show: contents with no
+  /// entry are, where the file can be given some.
+  bool canShow(ReaderPanelPart part) =>
+      _has(part) || (part == ReaderPanelPart.contents && _edit?.run != null);
 
   /// The part the panel shows when it is open: the one last asked for, or
   /// the other where the file has not the one asked for; null with none.
@@ -130,7 +161,9 @@ final class ReaderContents extends ChangeNotifier {
     return null;
   }
 
-  /// Whether there is anything the panel could show.
+  /// Whether there is anything the panel could show. Contents with no entry
+  /// count only while they are asked for: the window's button of the side
+  /// panel is not to give them.
   bool get offers => _part != null;
 
   /// Whether the panel is open where it has room: as the reader left it, or,
@@ -161,6 +194,7 @@ final class ReaderContents extends ChangeNotifier {
   /// file, is not told; whoever else listens is, once the frame is done.
   void load(List<ReaderContentsEntry> entries, {int at = -1}) {
     _awaited = false;
+    _emptyAsked = false;
     _entries = entries;
     if (_asked == ReaderPanelPart.contents) _over = false;
     _read(at);
@@ -244,10 +278,12 @@ final class ReaderContents extends ChangeNotifier {
     BuildContext context, {
     ReaderPanelPart part = ReaderPanelPart.contents,
   }) async {
-    if (!_has(part)) return;
-    if (showing == part) {
+    if (!canShow(part)) return;
+    final shown = showing;
+    if (part == ReaderPanelPart.contents) _emptyAsked = _entries.isEmpty;
+    if (shown == part) {
       close();
-    } else if (showing != null) {
+    } else if (shown != null) {
       _ask(part);
       _opened();
     } else if (_room) {
@@ -284,7 +320,12 @@ final class ReaderContents extends ChangeNotifier {
     switch (part) {
       case ReaderPanelPart.contents:
         final listed = _entries;
-        final index = await showReaderContentsSheet(context, listed, current);
+        final index = await showReaderContentsSheet(
+          context,
+          listed,
+          current,
+          edit: _edit,
+        );
         // Not where the pane has gone, or reads another file, meanwhile.
         if (index != null && identical(listed, _entries)) onPick(index);
       case ReaderPanelPart.pages:
@@ -321,7 +362,7 @@ final class ReaderContents extends ChangeNotifier {
       onMoves?.call();
       _leftOpen = _open = false;
     }
-    _over = false;
+    _over = _emptyAsked = false;
     onLeave();
     notifyListeners();
   }

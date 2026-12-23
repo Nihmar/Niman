@@ -13,6 +13,7 @@ final class ReaderPanelHeader extends StatelessWidget {
     required this.title,
     required this.count,
     required this.closeKey,
+    this.action,
     this.onClose,
     super.key,
   });
@@ -22,6 +23,9 @@ final class ReaderPanelHeader extends StatelessWidget {
 
   /// How far the reading is in the part, at the head's end.
   final Widget count;
+
+  /// What can be done to the part, before the close button.
+  final Widget? action;
 
   /// The key of the close button.
   final Key closeKey;
@@ -53,6 +57,7 @@ final class ReaderPanelHeader extends StatelessWidget {
               ),
               child: count,
             ),
+            ?action,
             if (onClose case final close?)
               IconButton(
                 key: closeKey,

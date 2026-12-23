@@ -20,6 +20,7 @@ import 'package:niman/src/epub/editing/epub_edit_saver.dart';
 import 'package:niman/src/epub/editing/epub_edit_session.dart';
 import 'package:niman/src/epub/epub_document.dart';
 import 'package:niman/src/markdown/render/read_selection.dart';
+import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/ui/epub_controls.dart';
 import 'package:niman/src/ui/epub_edit/epub_edit_strip.dart';
@@ -454,6 +455,10 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
         : EpubSaved(trashed: saved.trashed, plan: plan, report: report);
     notifyListeners();
   }
+
+  /// Where the reader is: the chapter and the line of its text at the top;
+  /// null until the book is read.
+  EpubLocation? get placeRead => _document?.locationAt(topLine(), 0);
 
   /// A chapter's name: the contents entry that opens it, else its file.
   String titleOf(String file) {

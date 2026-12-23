@@ -28,6 +28,7 @@ import 'package:niman/src/ui/epub_bar.dart';
 import 'package:niman/src/ui/epub_chrome.dart';
 import 'package:niman/src/ui/epub_contents.dart';
 import 'package:niman/src/ui/epub_controls.dart';
+import 'package:niman/src/ui/epub_edit/contents/epub_contents_edit.dart';
 import 'package:niman/src/ui/epub_edit/epub_edit_host.dart';
 import 'package:niman/src/ui/epub_gather.dart';
 import 'package:niman/src/ui/epub_line_keeper.dart';
@@ -150,6 +151,9 @@ final class EpubPaneState extends State<EpubPane> {
     topLine: () => _readKey.currentState?.topAnchor?.line ?? 0,
     holdReading: () => _reading.flush(),
   );
+
+  /// The editing of the book's contents list (#1539).
+  late final EpubContentsEdit _contentsEdit = EpubContentsEdit(_edit);
 
   /// What the pane does with the controls and the screen, so a test can ask.
   EpubControls get controls => _controls;
@@ -618,9 +622,7 @@ final class EpubPaneState extends State<EpubPane> {
             title: document?.title,
             onEditLook: widget.onEditLook,
             onFind: _find.ready ? _find.open : null,
-            onContents: document == null || document.contents.isEmpty
-                ? null
-                : () => unawaited(_contents.press(this.context)),
+            onContents: _contentsEdit.offerIn(_contents, this.context),
             onConvert: document == null ? null : widget.onConvert,
             edit: _edit.command,
             rewrite: _edit.rewriteOf(widget.onRewrite),

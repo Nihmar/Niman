@@ -125,6 +125,8 @@ final class _ReaderContentsScopeState extends State<ReaderContentsScope> {
             beside: contents.beside,
             over: contents.over,
             part: contents.showing,
+            entries: contents.entries,
+            edit: contents.edit,
             hosted: hosted,
             theme: widget.theme,
             child: child!,
@@ -143,6 +145,8 @@ final class _ContentsAt extends InheritedWidget {
     required this.beside,
     required this.over,
     required this.part,
+    required this.entries,
+    required this.edit,
     required this.hosted,
     required this.theme,
     required super.child,
@@ -152,6 +156,8 @@ final class _ContentsAt extends InheritedWidget {
   final bool beside;
   final bool over;
   final ReaderPanelPart? part;
+  final List<ReaderContentsEntry> entries;
+  final ReaderContentsEdit? edit;
   final bool hosted;
   final ThemeData? theme;
 
@@ -161,6 +167,8 @@ final class _ContentsAt extends InheritedWidget {
       beside != oldWidget.beside ||
       over != oldWidget.over ||
       part != oldWidget.part ||
+      !identical(entries, oldWidget.entries) ||
+      edit.shown != oldWidget.edit.shown ||
       hosted != oldWidget.hosted ||
       theme != oldWidget.theme;
 }
