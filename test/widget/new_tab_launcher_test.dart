@@ -1,6 +1,7 @@
 // #1133, #1134: the tab row's `+` opens a new tab with no note in it, and
 // the pane's launcher shows there; the note opened next fills it. While the
 // library keeps a journal, the launcher opens today's entry too.
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -51,9 +52,7 @@ void main() {
     await settle(tester);
     await tester.tap(noteRow('alpha.md'));
     await settle(tester);
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
-    await tester.tap(noteRow('beta.md'));
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await tester.tap(noteRow('beta.md'), buttons: kMiddleMouseButton);
     await settle(tester);
   }
 

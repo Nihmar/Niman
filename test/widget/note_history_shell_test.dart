@@ -128,9 +128,7 @@ void main() {
   testWidgets('a note still open shows its tab', (tester) async {
     await pumpShell(tester);
     await show(tester, 'alpha.md');
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
-    await tester.tap(noteRow('beta.md'));
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await tester.tap(noteRow('beta.md'), buttons: kMiddleMouseButton);
     await settle(tester);
     expect(tabs(), ['alpha.md', 'beta.md']);
 

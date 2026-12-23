@@ -81,7 +81,8 @@ final class ShellFilesPane extends ChangeNotifier {
   /// holds the sidebar's slot.
   final bool Function() treeActive;
 
-  /// Whether this is a desktop, whose pointer marks several rows (#712).
+  /// Whether this is a desktop, whose marks can stand without the selection's
+  /// bars (#712).
   final bool Function() desktop;
 
   /// The rows' and the empty space's menus.
@@ -234,8 +235,11 @@ final class ShellFilesPane extends ChangeNotifier {
       _gridFolder ??= treeFolder();
     }
     final sort = settings().treeSort;
-    // The desktops' own setting (#1549); read by the rows built below.
-    selecting.marks.boxes = desktop() && settings().treeBoxes;
+    // The desktops' own setting (#1549); read by the rows built below. On a
+    // phone or a tablet the keys and a mouse mark into the selection.
+    selecting.marks
+      ..boxes = desktop() && settings().treeBoxes
+      ..startsSelecting = !desktop();
     return TourTarget(
       id: TourTargets.tree,
       child: ReadingProgressScope(
@@ -277,10 +281,8 @@ final class ShellFilesPane extends ChangeNotifier {
                 onRename: (path) => unawaited(rows.rename(context, path)),
                 onDelete: (path) => unawaited(rows.delete(context, path)),
                 // Several rows at once (#712): a pointer's, with keys.
-                onMarkedMenu: desktop()
-                    ? (paths, anchor) =>
-                          unawaited(marked.menu(context, paths, anchor))
-                    : null,
+                onMarkedMenu: (paths, anchor) =>
+                    unawaited(marked.menu(context, paths, anchor)),
                 onDeleteMarked: (paths) =>
                     unawaited(marked.delete(context, paths)),
                 marks: selecting.marks,
@@ -324,10 +326,8 @@ final class ShellFilesPane extends ChangeNotifier {
                   emptyRoot: invites() ? emptyLibrary().invitation : null,
                   marks: selecting.marks,
                   // Several tiles at once (#712): a pointer's, with keys.
-                  onMarkedMenu: desktop()
-                      ? (paths, anchor) =>
-                            unawaited(marked.menu(context, paths, anchor))
-                      : null,
+                  onMarkedMenu: (paths, anchor) =>
+                      unawaited(marked.menu(context, paths, anchor)),
                   onDeleteMarked: (paths) =>
                       unawaited(marked.delete(context, paths)),
                 ),
