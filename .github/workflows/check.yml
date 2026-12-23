@@ -1,11 +1,12 @@
 name: check
 
 # The tests run on every pull request so the integration suite cannot rot
-# again unnoticed (issue #241). Everything a checkout can run runs here:
-# the formatting gate, analyze, the unit and widget suites, and the
-# integration files — the WebDAV sync flow included, on a virtual display
-# (`flutter test -d linux` under xvfb). The freeze harness keeps its
-# hand-seeded library and skips without it (issue #363).
+# again unnoticed (issue #241), and not a second time on main after the
+# merge: that asked for the same Macs to repeat the answer. Everything a
+# checkout can run runs here: the formatting gate, analyze, the unit and
+# widget suites, and the integration files — the WebDAV sync flow included,
+# on a virtual display (`flutter test -d linux` under xvfb). The freeze
+# harness keeps its hand-seeded library and skips without it (issue #363).
 #
 # The whole suite runs here on Linux, cut in parts that run at the same time.
 # A Mac runs the tests it can answer differently in its macOS job here (with
@@ -14,21 +15,11 @@ name: check
 # once (mac-suite.yml), on every pull request.
 on:
   pull_request:
-  push:
-    branches:
-      - main
-    # A release's commit is these two files and nothing else: its code was
-    # checked before, and the Macs asked for here are the ones the release
-    # itself waits for. A push that touches any other file runs as usual.
-    paths-ignore:
-      - CHANGELOG.md
-      - pubspec.yaml
 
 # A push to a pull request cancels the run of the commit it replaces, which
-# held a Mac for an answer nobody waits for. Every commit of main keeps its
-# own run.
+# held a Mac for an answer nobody waits for.
 concurrency:
-  group: check-${{ github.event.pull_request.number || github.run_id }}
+  group: check-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 env:

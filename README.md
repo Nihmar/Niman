@@ -356,8 +356,8 @@ asked. See [building](docs/dev/building.md).
 - **Credentials:** `flutter_secure_storage` (the WebDAV password, and
   whatever secrets a feature needs).
 - **Testing:** `flutter_test` + `integration_test`.
-- **CI:** GitHub Actions — `check.yml` (the checks) runs on every pull request
-  and on `main`, `mac-suite.yml` runs the whole suite on a Mac, in three parts,
+- **CI:** GitHub Actions — `check.yml` (the checks) runs on every pull request,
+  `mac-suite.yml` runs the whole suite on a Mac, in three parts,
   on every pull request, `site.yml` builds the documentation site on every pull
   request, `pages.yml` publishes it from `main`; only `release.yml` is
   triggered by version tags.
