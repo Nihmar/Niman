@@ -13,14 +13,14 @@ enum StatisticsSpan {
   year,
 }
 
-/// The days from [start] up to [end], which is not one of them.
+/// The days from `start` up to `end`, which is not one of them.
 typedef DayRange = ({DateTime start, DateTime end});
 
 /// A week, a month or a year on the Statistics page (#1576), and the parts
 /// its bars are of.
 @immutable
 final class StatisticsPeriod {
-  const new _(this.span, this.start, this.end, this._firstDayIndex);
+  const new _(this.span, this.start, this.end, this.firstDayIndex);
 
   /// The [span] that holds `day`, weeks starting on `firstDayIndex` as
   /// Material counts it: 0 for Sunday.
@@ -48,7 +48,8 @@ final class StatisticsPeriod {
   /// The day after its last.
   final DateTime end;
 
-  final int _firstDayIndex;
+  /// The day its weeks start on, 0 for Sunday.
+  final int firstDayIndex;
 
   /// Its last day.
   DateTime get last => DateTime(end.year, end.month, end.day - 1);
@@ -60,12 +61,12 @@ final class StatisticsPeriod {
   StatisticsPeriod get previous => StatisticsPeriod.of(
     span,
     DateTime(start.year, start.month, start.day - 1),
-    firstDayIndex: _firstDayIndex,
+    firstDayIndex: firstDayIndex,
   );
 
   /// The one after it.
   StatisticsPeriod get next =>
-      StatisticsPeriod.of(span, end, firstDayIndex: _firstDayIndex);
+      StatisticsPeriod.of(span, end, firstDayIndex: firstDayIndex);
 
   /// What its bars are of: a week's days, a month's weeks, each cut to the
   /// month, a year's months.
@@ -76,7 +77,7 @@ final class StatisticsPeriod {
       final next = switch (span) {
         StatisticsSpan.week => DateTime(at.year, at.month, at.day + 1),
         StatisticsSpan.month => () {
-          final week = journalWeekStart(at, _firstDayIndex);
+          final week = journalWeekStart(at, firstDayIndex);
           return DateTime(week.year, week.month, week.day + 7);
         }(),
         StatisticsSpan.year => DateTime(at.year, at.month + 1),
@@ -89,8 +90,11 @@ final class StatisticsPeriod {
 
   @override
   bool operator ==(Object other) =>
-      other is StatisticsPeriod && span == other.span && start == other.start;
+      other is StatisticsPeriod &&
+      span == other.span &&
+      start == other.start &&
+      firstDayIndex == other.firstDayIndex;
 
   @override
-  int get hashCode => Object.hash(span, start);
+  int get hashCode => Object.hash(span, start, firstDayIndex);
 }

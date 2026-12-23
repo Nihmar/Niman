@@ -150,26 +150,33 @@ void main() {
         DateTime(2026, 3, 3): const ActivityTotals({ActivityNumber.read: 40}),
       },
     );
-    StatisticsPeriod year(int year) => StatisticsPeriod.of(
-      StatisticsSpan.year,
-      DateTime(year),
-      firstDayIndex: 1,
-    );
+    int total(Statistic statistic, int year) =>
+        history.total(statistic, DateTime(year), DateTime(year + 1));
 
     test('adds each number up over a period', () {
-      expect(history.total(Statistic.tasks, year(2026)), 3);
-      expect(history.total(Statistic.tasks, year(2025)), 1);
-      expect(history.total(Statistic.reading, year(2026)), 40);
+      expect(total(Statistic.tasks, 2026), 3);
+      expect(total(Statistic.tasks, 2025), 1);
+      expect(total(Statistic.reading, 2026), 40);
       expect(history.on(day, Statistic.cards), 20);
       expect(history.has(Statistic.books), isFalse);
-      expect(history.firstOf(Statistic.tasks), DateTime(2025, 7));
+      expect(history.first, DateTime(2025, 7));
     });
 
     test('a day is as full as the kinds of thing done on it', () {
       // Tasks, the journal, studying with its cards, writing with its notes.
-      expect(history.kindsOn(day), 4);
-      expect(history.kindsOn(DateTime(2026, 3, 3)), 1);
-      expect(history.kindsOn(DateTime(2026, 3, 4)), 0);
+      final all = Statistic.values.toSet();
+      expect(history.kindsOn(day, among: all), 4);
+      expect(history.kindsOn(DateTime(2026, 3, 3), among: all), 1);
+      expect(history.kindsOn(DateTime(2026, 3, 4), among: all), 0);
+      expect(history.kindsOn(day, among: {Statistic.tasks}), 1);
+    });
+
+    test('the active days are the ones with anything of what is shown', () {
+      int active(Set<Statistic> among) =>
+          history.activeDays(DateTime(2026), DateTime(2027), among: among);
+      expect(active(Statistic.values.toSet()), 2);
+      expect(active({Statistic.reading}), 1);
+      expect(active(const {}), 0);
     });
   });
 

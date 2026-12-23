@@ -35,6 +35,7 @@ import 'package:niman/src/ui/settings_transcription.dart';
 import 'package:niman/src/ui/settings_transfer.dart';
 import 'package:niman/src/ui/settings_trash_history.dart';
 import 'package:niman/src/ui/shelf/settings_catalogs.dart';
+import 'package:niman/src/ui/statistics/settings_statistics.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/study/settings_study.dart';
 import 'package:niman/src/ui/sync/sync_labels.dart';
@@ -88,6 +89,9 @@ enum SettingsAreaId {
 
   /// Study: the flashcards' daily new cards and their reviews (#533).
   study,
+
+  /// What the activity record keeps (#1576).
+  statistics,
 
   /// The library's OPDS catalogs (#1520).
   catalogs,
@@ -398,6 +402,17 @@ List<SettingsArea> settingsAreas({
       title: AppStrings.tabStudy,
       build: (highlight) =>
           SettingsStudyScreen(controller: controller, highlight: highlight),
+    ),
+    SettingsArea(
+      id: SettingsAreaId.statistics,
+      group: SettingsGroup.library,
+      rowKey: const Key('settings-area-statistics'),
+      icon: () => Icons.insert_chart_outlined,
+      title: AppStrings.studyStatsTitle,
+      build: (highlight) => SettingsStatisticsScreen(
+        controller: controller,
+        highlight: highlight,
+      ),
     ),
     // The way to the first catalog that needs no Shelf (#1520): the tab
     // starts hidden and is offered once a catalog is added.

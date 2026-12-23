@@ -74,6 +74,7 @@ import 'package:niman/src/workspace/workspace.dart';
 import 'package:niman/src/workspace/workspace_slot.dart';
 import 'package:path/path.dart' as p;
 
+import 'fake_library_activity.dart';
 import 'fake_link_source.dart';
 import 'fake_replace_source.dart';
 import 'fake_search_source.dart';
@@ -178,7 +179,7 @@ final class FakeLibrarySession
   /// The fake library's activity record; tests of the Statistics page hand
   /// one in.
   @override
-  LibraryActivity? activity;
+  LibraryActivity? activity = FakeLibraryActivity();
 
   /// The fake library's books: a test that downloads hands in the engine.
   @override
