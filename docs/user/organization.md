@@ -793,15 +793,19 @@ library.
   that order. On a phone it is one row, a thumb high: **Outline**, how far
   you have read, **full screen**, and **⋯**, which opens a sheet naming
   the book — *Read aloud* (Android), *Annotate* and the look (**Aa**),
-  then *Copy the link to this place*, *Convert…* and *Open in
+  then *Copy the link to this place* and *Convert…*, then what changes the
+  book — *Edit text*, [*Edit details…*](shelf.md#editing-a-books-details) and
+  [*Set cover…*](shelf.md#setting-a-books-cover) — and *Open in
   default app*. The book's name is in the bar above. On a tablet and a
   desktop the row has three parts: the book's title (as the book gives it,
   else its file's name) over how far you have read; the progress track,
   across all the room the buttons leave; and the buttons, at the right end
   in three groups — Outline, Aa and read aloud; annotate and the link;
-  full screen and **⋯**, which keeps converting and the default app. An entry
+  full screen and **⋯**, which keeps converting, what changes the book and the
+  default app. An entry
   that cannot run yet (the book still opening, a book outside a library)
-  is greyed, not left out, so nothing moves under a thumb.
+  is greyed, not left out, so nothing moves under a thumb. A book that cannot
+  be changed says why under each of the three.
 - **Finding words in a book** (#1498): *Find* (the magnifier on the row, *Find*
   in the **⋯** sheet on a phone, or `Ctrl+F`, `⌘+F` on a Mac) opens a bar over
   the book, the same as a PDF's. Type, and every hit in the whole book —
@@ -816,10 +820,13 @@ library.
   The list button shows every hit under the chapter it is in, each with the
   words around it, and a tap goes to it; the close button, or **Esc**, puts
   the bar and the marks away. The words are those of the headings,
-  paragraphs, list items and quotes, as the book shows them, case apart
-  (code and tables are not searched); a search keeps the first 5000 hits and
+  paragraphs, list items, quotes and footnotes, as the book shows them, case
+  apart (code and tables are not searched); a search keeps the first 5000 hits and
   says so with a `+`. A long book is read and searched off the screen, so
   typing never waits on it. It is the same on every platform.
+  *Replace in the book* — a button of the bar, or at the top of the list of
+  hits where the bar is narrow — [replaces the
+  words](#replacing-words-in-the-whole-book) in a book that can be edited.
 - **How far you have read**: a line in the book's row says it, in one of
   three views a tap (or `Enter` on it) moves between — the dots beside
   it say which: the **chapter** and how far into it (`Chapter I · 62%`),
@@ -940,7 +947,10 @@ library.
   arrows move over the entries, **Enter** goes to the one they are on, and
   **Esc** clears the filter, then goes back to the text.
 
-A book or a PDF without a table of contents has the button greyed.
+A PDF without a table of contents has the button greyed. An EPUB without one
+opens an empty panel that offers to [give it
+some](#editing-a-books-contents-list); where the book cannot be edited, its
+button is greyed too.
 
 **Pages**, on the row of a PDF and of a [comic](#comics), is the other thing
 the same panel shows: every page as a thumbnail, built as it comes into view.
@@ -1258,9 +1268,9 @@ Nothing is written to a PDF, a picture or a comic, ever — it is never
 reported as saved, because there is nothing of it in the editor to save. An
 EPUB is the exception: [its text can be edited](#editing-a-books-text), and
 the book is written when you save; and it can be given
-[another cover](shelf.md#setting-a-books-cover) and [other
-details](shelf.md#editing-a-books-details): title, authors, series, year and
-the rest. A picture, a PDF or a book is shown, not
+[another cover](shelf.md#setting-a-books-cover), [other
+details](shelf.md#editing-a-books-details) — title, authors, series, year and
+the rest — and [another contents list](#editing-a-books-contents-list). A picture, a PDF or a book is shown, not
 edited as a note, so the editor's controls are not offered around it: no editor/preview switch, and its ⋮ menu (on a phone) keeps
 the file's own actions — rename, move, delete — without the outline,
 tags, typewriter, **Tidy Markdown**, cheatsheet or history. The palette
@@ -1577,6 +1587,35 @@ At the top of the editor:
   rewritten safely, or a book opened from outside any library (**Add to
   library** first).
 
+### Replacing words in the whole book
+
+**Replace in the book** changes a word, or a few, everywhere they are in the
+book. It opens from the bar of *Find* in the reader (on a phone, from the top
+of its list of hits), on the words you were looking for; with `Ctrl+H` or
+`Ctrl+Alt+F` in the reader (`⌥⌘F` on a Mac); and from the editor's **⋮** menu.
+It is a panel beside the book, or a page on a phone.
+
+- Every hit in the book is listed, with its chapter and the words around it:
+  the ones that go struck through, the ones that come underlined. All are
+  ticked. Take the tick off the ones to leave as they are, or use the box
+  above the list to tick all or none.
+- *Match case* and *Whole word* narrow the search. There is no limit to how
+  many hits it finds, as there is in the reader's *Find*.
+- It searches the headings, paragraphs, list items, quotes and footnotes, of
+  the book as you have edited it, saved or not. **Tables and code are not
+  searched.** A footnote keeps its number: only its words are replaced.
+- A hit in text that cannot be edited is in the list, greyed, with a lock and
+  the reason.
+- **Nothing changes until you press *Replace the N chosen*.** Then the new
+  words are in your changes, marked as any other, and the editor is open on
+  the first one: **Save** shows them in the [review](#saving-into-the-book)
+  and writes the book once. In the editor, one undo takes back what was
+  replaced in that chapter.
+- A replaced word keeps the look of the first letter it replaces: bold stays
+  bold. A hit is left as it was, and the app says how many and why, when
+  nothing would be left of its paragraph or of a link, or when the words
+  cannot be written there.
+
 ### Saving into the book
 
 **Save** opens the review first: every paragraph changed in the whole book,
@@ -1604,6 +1643,59 @@ as it was and as it will be, with the words that differ marked. Each has an
 - **In a library that syncs**, the whole file is sent again. A book edited on
   two devices before they sync is a conflict between two files, as for any
   attachment: the two texts are not merged.
+
+## Editing a book's contents list
+
+The **pencil** at the head of [a book's
+contents](#the-contents-of-a-book-or-a-pdf) — **Edit the contents** — changes
+the list itself, in a dialog, or on a page of its own on a phone.
+
+- **A tap on a title** changes it where it stands: **Enter** keeps it, **Esc**
+  takes it back. An empty title is not kept.
+- **The handle** before a title drags the entry, with what is nested in it.
+- **Outdent** and **Indent** change how deep it is nested, with what is
+  nested in it. They are greyed where the entry can go no further.
+- **Remove** takes the entry out. What was nested in it stays, one level up.
+- On a phone, and with large text, these are in the **⋮** of the row, with
+  **Move up** and **Move down**.
+- **Undo** takes the changes back, one at a time.
+
+Under the list:
+
+- **Add an entry here** puts one at the place you are reading, titled as the
+  heading there or as the first words of the paragraph, and lets you type
+  another title.
+- **Find the headings in the text…** lists the headings of every chapter that
+  the contents do not have. Take the tick from those you do not want; the
+  others go in where they are read, nested as their headings are.
+
+New entries say **From the text** until you save. An entry with a crossed-out
+eye is one the book has and readers do not show, because it has no title or
+opens nothing: it stays unless you remove it.
+
+**Save to the book** writes the list into the EPUB.
+
+- **Removing an entry does not remove the chapter**, and the order the
+  chapters are read in does not change. The text, your highlights, the links
+  and your place in the book stay as they are.
+- A book may have **two lists**, one for newer readers and one for older
+  ones. Both are written and say the same. If they did not, the dialog says
+  so, and you can save without changing anything else to make them. A list for
+  older readers that is in a file with errors in it is left as it is.
+- An entry inside a chapter needs a mark in the text to open at. When there is
+  none Niman adds one, which does not show. In a chapter that cannot be marked
+  the entry opens at the start, and the dialog says so.
+- **The book as it was goes to the trash**, as with every change of a book.
+  With the trash off there is no way back, and the dialog says so.
+- If the book changed meanwhile, on another device say, nothing is written:
+  the dialog says so and goes on from the book as it is now, with what you
+  did. Save again.
+
+The pencil is greyed, with the reason, for a book that is protected or signed,
+one opened from outside any library, and one whose text is being edited or has
+a draft not saved yet. A PDF does not have it.
+
+The [keys](shortcuts.md#keyboard-desktop) do all of it too.
 
 ## Converting a book into notes
 

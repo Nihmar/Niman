@@ -46,7 +46,11 @@ void main() {
   ({EpubCoverPlan plan, ZipInspection before, ZipInspection after, String path})
   set(File book, EpubCoverPicture picture) {
     final out = p.join(dir.path, 'out.epub');
-    final plan = planEpubCover(book.path, picture);
+    final plan = planEpubCover(
+      book.path,
+      picture,
+      DateTime.utc(2026, 5, 4, 3, 2, 1),
+    );
     patchZip(
       book.path,
       plan.replaced,
@@ -137,6 +141,28 @@ void main() {
       ));
       expectOthersKept(done.before, done.after, {_opf, 'OEBPS/cover.jpg'});
       expect(await epubCoverPicture(done.path), jpeg);
+    });
+
+    test('EPUB 3 says when it was changed, once; EPUB 2 does not', () {
+      List<String> modified(ZipInspection book) => [
+        for (final e in package(book).descendantElements)
+          if (e.getAttribute('property') == 'dcterms:modified') e.innerText,
+      ];
+      final none = writeTestEpub(at('none.epub'), chapters: [_text]);
+      expect(modified(set(none, newJpeg).after), ['2026-05-04T03:02:01Z']);
+      final has = writeTestEpub(
+        at('has.epub'),
+        chapters: [_text],
+        metadata:
+            '<meta property="dcterms:modified">2001-01-01T00:00:00Z</meta>',
+      );
+      expect(modified(set(has, newJpeg).after), ['2026-05-04T03:02:01Z']);
+      final old = writeTestEpub(
+        at('old.epub'),
+        chapters: [_text],
+        version: '2.0',
+      );
+      expect(modified(set(old, newJpeg).after), isEmpty);
     });
 
     test('EPUB 2 gets the item and the meta, and no properties', () async {

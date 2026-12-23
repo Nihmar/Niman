@@ -742,6 +742,55 @@ final class CroatianStrings extends Strings {
       'dogoditi.';
 
   @override
+  String get epubReplaceTitle => 'Zamijeni u knjizi';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Rezultati: $hits · poglavlja: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'odabrano: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Odaberi sve rezultate';
+
+  @override
+  String get epubReplaceScope =>
+      'Pretražuju se naslovi, odlomci, stavke popisa, citati i fusnote; '
+      'tablice i kôd ne.';
+
+  @override
+  String epubReplaceButton(int count) => 'Zamijeni odabrane ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '„$before” postaje „$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Zamijenjeno: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Nije zamijenjeno: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'u tekstu koji se ne može uređivati';
+
+  @override
+  String get epubReplaceWhyChanged => 'tekst se u međuvremenu promijenio';
+
+  @override
+  String get epubReplaceWhyEmpties => 'od odlomka ne bi ostalo ništa';
+
+  @override
+  String get epubReplaceWhyLink => 'poveznica bi ostala bez teksta';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'riječi se ondje ne mogu upisati';
+
+  @override
+  String get epubReplaceWhyUnopened => 'poglavlje se nije moglo otvoriti';
+
+  @override
   String get epubLockBytes =>
       'njegov se tekst ne može upisati natrag bajt po bajt';
 
@@ -1044,6 +1093,9 @@ final class CroatianStrings extends Strings {
   String get epubCoverChoose => 'Odaberi sliku…';
 
   @override
+  String get epubCoverFromLibrary => 'Iz knjižnice…';
+
+  @override
   String get epubCoverPaste => 'Zalijepi sliku';
 
   @override
@@ -1113,6 +1165,9 @@ final class CroatianStrings extends Strings {
       'Upišite kôd jezika, na primjer hr, en ili pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifikator: $id';
+
+  @override
   String get epubDetailsSubjects => 'Teme';
 
   @override
@@ -1125,6 +1180,55 @@ final class CroatianStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Spremljeno u knjigu. Knjiga onakva kakva je bila nalazi se u smeću.';
+
+  @override
+  String get epubContentsDamaged =>
+      'Sadržaj ove knjige nalazi se u datoteci s pogreškama i ne može se '
+      'uređivati.';
+
+  @override
+  String get epubContentsEdit => 'Uredi sadržaj';
+
+  @override
+  String get epubContentsNone => 'Ova knjiga nema sadržaj.';
+
+  @override
+  String get epubContentsAddHere => 'Dodaj stavku ovdje';
+
+  @override
+  String get epubContentsFind => 'Pronađi naslove u tekstu';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'U tekstu nema naslova kojih već nema u sadržaju.';
+
+  @override
+  String get epubContentsNote =>
+      'Uklanjanje stavke ne uklanja poglavlje: tekst, istaknuti dijelovi i '
+      'poveznice ostaju gdje jesu.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Ne prikazuje se pri čitanju: nema naslov ili nema što otvoriti.';
+
+  @override
+  String get epubContentsFromText => 'Iz teksta';
+
+  @override
+  String get epubContentsDiffers =>
+      'Ova knjiga ima dva sadržaja, za novije i za starije čitače, i ne '
+      'slažu se. Nakon spremanja bit će isti.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'U ovom se poglavlju ništa ne može označiti, pa stavka otvara njegov '
+      'početak.';
+
+  @override
+  String get epubContentsEmpty => 'Sadržaj mora imati barem jednu stavku.';
+
+  @override
+  String epubContentsLevel(int level) => 'Razina $level';
 
   @override
   String get shelfDescriptionMore => 'Prikaži više';

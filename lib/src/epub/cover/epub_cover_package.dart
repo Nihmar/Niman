@@ -159,6 +159,9 @@ final class CoverPackage {
     return true;
   }
 
+  /// Says that the book was changed [at], where its version can.
+  void setModified(DateTime at) => _package.setModified(at);
+
   /// The document with its edits, as its file's bytes; null when there is
   /// none.
   Uint8List? get written => _package.written;

@@ -17,6 +17,7 @@ import 'package:niman/src/shelf/book_file_reader.dart';
 import 'package:niman/src/shelf/covers/book_covers.dart';
 import 'package:niman/src/shelf/grid/library_shelf_grid.dart';
 import 'package:niman/src/shelf/grid/shelf_grid_source.dart';
+import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/shelf/shelf_book_order.dart';
 import 'package:niman/src/shelf/shelf_book_queries.dart';
 import 'package:niman/src/shelf/shelf_book_queue.dart';
@@ -167,6 +168,14 @@ final class LibraryShelf {
   void _factsChanged() {
     _grid.forget();
     _announce();
+  }
+
+  /// The book at library-relative [path]; null when the index has none there.
+  /// It starts no reading: a book is asked for by its reader as well, in a
+  /// library whose Shelf nobody may ever open.
+  Future<ShelfBook?> bookAt(String path) async {
+    await _beside(() => ensureShelfBooks(_db));
+    return (await queries.byPaths([path]))[path];
   }
 
   /// Whether the library has a book. It starts no reading: this is asked of a

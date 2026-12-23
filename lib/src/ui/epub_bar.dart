@@ -26,6 +26,7 @@ import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/place_link_button.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents_pane.dart';
 import 'package:niman/src/ui/row_group_divider.dart';
+import 'package:niman/src/ui/shelf/rewrite/open_book_rewrite.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -46,6 +47,7 @@ final class EpubBar extends StatelessWidget {
     this.onContents,
     this.onConvert,
     this.edit,
+    this.rewrite,
     this.onGather,
     this.here,
     this.onAnnotate,
@@ -102,6 +104,10 @@ final class EpubBar extends StatelessWidget {
   /// Edits the book's text (#1535): what it does, or why it cannot — it is
   /// listed greyed with the reason; null leaves it out.
   final EpubEditCommand? edit;
+
+  /// Edits the book's details or sets its cover (#1538): what it does, or why
+  /// it cannot, as [edit]; null leaves both out.
+  final BookRewriteCommand? rewrite;
 
   /// Gathers the book's highlights and annotations (#1474); null while it is
   /// read, or outside a library.
@@ -299,6 +305,7 @@ final class EpubBar extends StatelessWidget {
         EpubBookAction.gather,
         EpubBookAction.convert,
         if (edit != null) EpubBookAction.edit,
+        if (rewrite != null) ...[EpubBookAction.details, EpubBookAction.cover],
         if (supportsOpenInDefaultApp) EpubBookAction.openOutside,
       },
       enabled: {
@@ -310,9 +317,17 @@ final class EpubBar extends StatelessWidget {
         if (onGather != null) EpubBookAction.gather,
         if (onConvert != null) EpubBookAction.convert,
         if (edit?.run != null) EpubBookAction.edit,
+        if (rewrite?.run != null) ...[
+          EpubBookAction.details,
+          EpubBookAction.cover,
+        ],
         EpubBookAction.openOutside,
       },
-      reasons: {EpubBookAction.edit: ?edit?.reason},
+      reasons: {
+        EpubBookAction.edit: ?edit?.reason,
+        EpubBookAction.details: ?rewrite?.reason,
+        EpubBookAction.cover: ?rewrite?.reason,
+      },
       anchor: anchor,
     );
     if (action == null || !context.mounted) return;
@@ -334,6 +349,10 @@ final class EpubBar extends StatelessWidget {
         onConvert?.call();
       case EpubBookAction.edit:
         edit?.run?.call();
+      case EpubBookAction.details:
+        rewrite?.run?.call(BookRewrite.details);
+      case EpubBookAction.cover:
+        rewrite?.run?.call(BookRewrite.cover);
       case EpubBookAction.openOutside:
         unawaited(openOutside(context, path: path, launcher: launcher));
     }

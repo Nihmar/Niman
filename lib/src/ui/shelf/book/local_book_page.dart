@@ -11,6 +11,7 @@ import 'package:niman/src/ui/shelf/book/local_book_head.dart';
 import 'package:niman/src/ui/shelf/book/local_book_marks.dart';
 import 'package:niman/src/ui/shelf/book/local_book_menu.dart';
 import 'package:niman/src/ui/shelf/catalog_breadcrumb.dart';
+import 'package:niman/src/ui/shelf/rewrite/book_rewrite_words.dart';
 import 'package:niman/src/ui/shelf/shelf_back.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
@@ -261,6 +262,10 @@ final class _LocalBookPageState extends State<LocalBookPage> {
       onOpenNote: companion == null ? null : () => widget.onOpenNote(companion),
       onEditDetails: _editDetails,
       onSetCover: _setCover,
+      rewriteBar: switch (c.rewriteBar) {
+        final bar? => bookRewriteFailureWords(bar),
+        null => null,
+      },
     );
   }
 

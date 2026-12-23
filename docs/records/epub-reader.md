@@ -793,6 +793,51 @@ books' look. Mockups: `docs/design/epub-edit/` (`sp.png` the phone,
   is one of the chapter as the book has it: `ChapterMarks.lineFrom` finds
   where it stands in the edited text, `originOf` the way back.
 
+### Replacing in the whole book (#1537)
+
+Mockup: `docs/design/epub-edit/Desktop2.html`. The model is in
+`lib/src/epub/replace/`, the panel in `lib/src/ui/epub_edit/replace/`.
+
+- **The search** (`ReplaceIndex`, `findToReplace`) is over the text the
+  reader's find searches, footnotes among it, a chapter at a time: a chapter
+  open in the session or in the draft gives its edited text, any other its
+  slice of `EpubDocument.markdown`. A chapter is read again only when its
+  edits changed. Off the UI isolate, with no limit (`bookFindLimit` is the
+  find's): the hits are typed lists, and the rows are built as they show.
+- **The ticks** (`ReplaceTicks`) are kept when only the new words change, or
+  when the text is edited under the panel (`carryTicks` finds the same
+  paragraphs again); a new query starts with all of them on.
+- **What is locked** is not known from the text: after a search each chapter
+  with hits is read from the book on an isolate, one at a time
+  (`readReplaceLocks`), and its hits show greyed with the reason. The button
+  does not wait for it: a lock met while replacing is counted and said.
+- **Replacing** (`replaceInBook`) opens only the chapters with chosen hits.
+  `planReplacements`, on an isolate, finds each paragraph again, maps the
+  hit from the read text to the Markdown through the inline nodes, writes the
+  new words where the first letter was, with its formatting, as literal text,
+  and reads the result again: a paragraph that does not read as it should is
+  left out (`ReplaceRefusal`). Only when every chapter is worked out are the
+  edits made, each chapter's as one step of its history, through the surface
+  and so past the guard. Cancelled before that, nothing changed.
+- **The host** (`EpubReplaceHost`) holds the panel over the reader or the
+  editor (400 px, the whole pane below 560), or a page on a phone.
+  `EpubEditHost.claim` gives it the session as the editor would have it —
+  the book read again if it changed, another pane's draft taken in, refused
+  while another edits it — and keeps the book from being read again while the
+  hits are replaced. Then `showReplaced` opens the editor on the first change,
+  or moves the open one.
+- Left out on purpose: regular expressions; a hit across two paragraphs;
+  tables and code.
+
+A footnote is often a word or two, and a replace can leave none of them. The
+write-back knows it by its label then (`alignLeaves`): paired by its words
+alone it was one note taken out and one added, which is refused.
+
+Known limits: a hit that spans the end of one emphasis and the start of
+another of the same kind, with nothing left between them, is refused, as the
+write-back could not store it. The review may still refuse a paragraph a
+replace changed, as it does one typed by hand.
+
 ### The save
 
 `saveEpubBook` (`lib/src/epub/editing/epub_edit_saver.dart`), in an order
@@ -858,7 +903,9 @@ Tests: `epub_chapter_*_test.dart` (with random edits of generated chapters),
 `epub_edit_session_test.dart`, `epub_draft*_test.dart`,
 `epub_edit_save_test.dart` and `epub_edit_save_hardening_test.dart` (a real
 library), `test/widget/epub_edit_pane_test.dart`,
-`test/widget/epub_review_test.dart`, `test/widget/chapter_guard_paths_test.dart`;
+`test/widget/epub_review_test.dart`, `test/widget/chapter_guard_paths_test.dart`,
+`epub_replace_test.dart` (the unit one with random replaces, the widget one
+from the find bar to the saved zip);
 the speeds in `test/perf/epub_*_perf_test.dart`.
 
 ## Setting a book's cover
@@ -906,7 +953,13 @@ it, since not every reader honours that.
 
 **Refused**: what the text editing refuses (DRM, a signature, a zip that is not
 plain), a file that is read-only, and a book with a draft or an editing session
-in any window, whose changes are held against the book's bytes.
+in any window, whose changes are held against the book's bytes. The commands
+are greyed with that reason before anything is asked: `epubRewriteBar` tells it
+from the zip's directory and the drafts, for the Shelf's menu as it opens and
+for the book's page with the rest of the book, read again when its draft
+changes; the reader's **⋯** has it from its own editing
+(`EpubEditHost.rewriteBar`). The write looks again, and its answer is the one
+that counts.
 
 **What follows.** The write is the library's own, so the index hears of it as
 of any file. The Shelf's covers are kept under the file's fingerprint, which
@@ -914,8 +967,19 @@ the size and the last 64 KiB of the zip are part of: the new book has another,
 and its cover is asked for again. Positions, highlights and bookmarks are kept
 by path, chapter and line, and none of them moves.
 
+**Two commands, not one form.** The mockup of #1538 had the cover inside the
+details' form, one save for both. It stays a command of its own (decided
+2026-12-23): a cover alone is changed in fewer steps. Changing both is two
+saves, and two books in the trash.
+
+**From the reader** (#1538) the same two forms open over the book, through one
+callback of the shell (`rewriteOpenBook`): the Shelf's index says its title and
+cover when it has them, and is not made to read the library's books for it.
+
 **The dialog** takes its sources as a list of `CoverPictureSource`: another one
-is another entry in it. There is no undo of its own: like the text editing, it
+is another entry in it. The library's pictures are one of their own, chosen in
+the library's tree, since the system's picker on iOS shows the photos and no
+file. The tree lists every file, and one that is no picture is said to be none. There is no undo of its own: like the text editing, it
 relies on the trash. Dropping a picture on it is not there: the window's drops
 go to the note on screen, and the dialog would need a target of its own.
 
@@ -961,8 +1025,8 @@ When nothing changed nothing is written.
 - **The last language** cleared becomes `und`: the format asks for one.
 - **`dcterms:modified`** is set in an EPUB 3, which requires it, and not in an
   EPUB 2, which has none.
-- **The identifier is never touched**, nor offered: the obfuscated fonts are
-  deciphered by it.
+- **The identifier is never touched**: the obfuscated fonts are deciphered by
+  it. The form shows it as text, the ISBN when the book has one.
 - **A description** with markup is shown as text and written only when the text
   changed. Text that would read as markup is written as paragraphs of it.
 
@@ -989,6 +1053,99 @@ Tests: `epub_details_write_test.dart` (the package),
 `epub_details_save_test.dart` (a real library),
 `test/widget/edit_details_flow_test.dart` (the form),
 `shelf_book_pages_test.dart` for the page and the grid after it.
+
+## Editing a book's contents list (#1539)
+
+`lib/src/epub/contents/` and `lib/src/ui/epub_edit/contents/`. A list being
+edited is a flat one of `ContentsEntry`: a title, a level, a target as the
+book writes it, and which item of the navigation document and which point of
+the NCX it came from. `contents_tree.dart` has every operation on it, pure, and
+none can make an entry more than one level deeper than the one before.
+
+**What is read** is what the reader reads (`contents_lists.dart`, now shared
+with it): the navigation document, and the NCX when that has no contents.
+Nothing is left out: an entry with no title or no place in the book is in the
+editor, marked. Sharing it fixed two faults of the reader: a navigation
+document with only landmarks or pages gave those as the contents, and a title
+in a CDATA section was lost. `epubConversionVersion` is 2 for it, so converted
+books are converted once more. An entry of the navigation document is paired
+with the point of the NCX that says the same (`contents_match.dart`), and the
+editor says when the two lists differ.
+
+**The write** is `rewriteEpub` with `planEpubContents`. Both documents are
+patched as text, in their encoding:
+
+- A **rename** changes the text of the label and nothing else, and only the
+  run that differs where the label has markup.
+- When the **structure** changes the list is put together again from the
+  entries' own markup, with the indentation of the document around it
+  (`contents_rebuild.dart`). Outside the list every byte stays: the landmarks,
+  the page list, the headings.
+- A **label with no link** stays one in the navigation document. A point of
+  the NCX must have a target: it takes the one of its first entry.
+- **One document only** is written when the book has one. With neither, an
+  EPUB 3 gets a navigation document and an EPUB 2 an NCX, beside the package
+  and listed in it.
+- An NCX that is not well-formed, beside a navigation document, is left as it
+  is. Where the list being read is in such a file, the book is refused
+  (`contentsDamaged`).
+
+The plan is read back before the zip is written, and the copy once more, with
+the reader's own parse: titles, order, levels and targets in both documents,
+and the text of every chapter as it was.
+
+**`playOrder`.** The numbers of an NCX run through all its lists, the page list
+too. epubcheck (`ncx.sch`) asks for a 1, no gaps, and the same number for two
+targets only when they are the same place; and for the same number when they
+are. The attribute is optional on a point.
+
+- With **no numbered page list** the entries are counted again, a place that
+  comes back keeping its number.
+- With one, **the page list is not touched**, so its numbers are given. An
+  entry that stays keeps its number, one at the place of a page takes the
+  page's, a new one takes a number free between its neighbours', or has none
+  when there is none. The other way was to number the page list again too,
+  which changes a list nobody asked to change. The price: a number that only a
+  removed entry had leaves a gap, which epubcheck reports.
+- An NCX whose points had no number gets none.
+
+`dtb:depth` is set to the depth there is.
+
+**Anchors.** A new entry opens at the `id` of the element at its line, or at
+one right beside it. When there is none the start tag gets `id="toc-N"`, unique
+in the file: the one change of the chapter, whose Markdown must come out
+identical (`chapter_anchors.dart`). The start of a chapter needs none. Where a
+chapter cannot be patched, an entry opens at an `id` that is there already or
+at the start, and the editor says so. The navigation document as a page of the
+spine is never marked: it is written anew by the same save.
+
+**The editor.** One set of commands (`ContentsCommand`) is behind the row's
+buttons, its menu, the keys and the actions of a screen reader. The row's
+height is one for all, so that a list of thousands is built as it is seen and
+can still be scrolled to an entry that is not built. A list with no entry
+cannot be saved: neither format allows it.
+
+A book that changed on disk is read again. What was done goes over what it
+says now (`contents_rebase.dart`): an entry not renamed here takes the title it
+has there, one gone there goes, a new one comes in after the one it follows. A
+place that had no `id` yet is found again by the text of its line. The undo
+stops there.
+
+**The command** is `ReaderContents.edit`, in the head of the panel and of the
+sheet; its reason is `EpubEditHost.rewriteBar`. The button of the contents of a
+book that has none is enabled when the book can be given some, and shows them
+only when asked: the window's side-panel button goes on opening the notes'
+panel for it.
+
+Highlights, links and the place read are kept by chapter and text, and no text
+changes. The exception is a navigation document that is also a page of the
+book: its page says the new list.
+
+Tests: `epub_contents_edit_test.dart` (the plan, with a randomised one),
+`epub_contents_save_test.dart` (a real library),
+`test/widget/edit_contents_view_test.dart` (the editor),
+`reader_contents_test.dart` and `epub_contents_test.dart` (the command). They
+do not run epubcheck: its rules above were read from its sources.
 
 ## Later, maybe
 

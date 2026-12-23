@@ -4,8 +4,10 @@
 //
 // XHTML is written in pieces, and a space between two would be a word
 // of the book: its literals run on without one.
+import 'dart:async';
 import 'dart:io';
 
+import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -17,11 +19,16 @@ import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/full_screen.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
+import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/epub_builder.dart';
+import '../fakes/epub_contents_book.dart';
+import '../fakes/epub_library.dart';
+import '../fakes/epub_pane_closing.dart';
 
 void main() {
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   late Directory dir;
   final engine = ReadAloudEngine.platform;
   setUp(() {
@@ -270,6 +277,180 @@ void main() {
         lessThanOrEqualTo(tester.getRect(button()).top),
       );
       await tester.pumpWidget(const SizedBox());
+    });
+  });
+
+  group('its editing (#1539)', () {
+    late EpubTestLibrary lib;
+
+    /// Turns both event loops until [done]: isolates and real files.
+    Future<void> until(WidgetTester tester, bool Function() done) async {
+      while (!done()) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 5)),
+        );
+        await tester.pump(const Duration(milliseconds: 20));
+      }
+      await tester.pumpAndSettle();
+    }
+
+    /// The book of the library made of [files], in a pane.
+    Future<EpubPaneState> read(
+      WidgetTester tester,
+      BookFiles files, {
+      bool saves = true,
+      Size size = const Size(1200, 800),
+    }) async {
+      tester.view
+        ..physicalSize = size
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.runAsync(() async {
+        lib = await EpubTestLibrary.make();
+        writeBook(lib.bookPath, files);
+        await lib.indexer.fullScan(lib.root.path);
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: ThemeData(visualDensity: VisualDensity.compact),
+            home: Scaffold(
+              body: EpubPane(
+                path: lib.bookPath,
+                cacheDir: () async => p.join(dir.path, 'cache'),
+                positions: lib.positions,
+                drafts: lib.drafts,
+                saveSeams: saves ? () async => lib.seams : null,
+              ),
+            ),
+          ),
+        );
+      });
+      final state = tester.state<EpubPaneState>(find.byType(EpubPane));
+      await until(
+        tester,
+        () =>
+            state.document != null &&
+            state.edit.command.reason != AppStrings.epubEditChecking,
+      );
+      return state;
+    }
+
+    Future<void> close(WidgetTester tester) async {
+      await closeEpubPane(tester);
+      await tester.runAsync(lib.dispose);
+    }
+
+    Finder key(String name) => find.byKey(Key(name));
+    final edit = key('reader-contents-edit');
+    const list =
+        '<ol><li><a href="one.xhtml">One</a></li>\n'
+        '<li><a href="two.xhtml">Two</a></li></ol>';
+
+    testWidgets('goes into the book, read again where it was', (tester) async {
+      final state = await read(tester, contentsBook(nav: navFile(list)));
+      view(tester)
+          .showAnchor((line: state.document!.contents[1].line, fraction: 0));
+      await tester.pumpAndSettle();
+      final place = state.edit.placeRead;
+      await tap(tester, button());
+      await tester.tap(edit);
+      await until(tester, () => tester.any(key('contents-title-0')));
+      await tester.tap(key('contents-title-0'));
+      await tester.pump();
+      await tester.enterText(key('contents-title-field'), 'Uno');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pump();
+      final before = state.document;
+      await tester.tap(key('contents-save'));
+      await until(tester, () => !identical(state.document, before));
+      expect(key('edit-contents-dialog'), findsNothing);
+      expect(find.text(AppStrings.epubDetailsSavedTrash), findsOneWidget);
+      expect(state.document!.contents.map((entry) => entry.title), [
+        'Uno',
+        'Two',
+      ]);
+      expect(state.document!.markdown, before!.markdown);
+      expect(state.edit.placeRead, place);
+      expect(
+        find.descendant(of: row(0), matching: find.text('Uno')),
+        findsOneWidget,
+      );
+      await close(tester);
+    });
+
+    testWidgets('gives contents to a book with none', (tester) async {
+      final state = await read(
+        tester,
+        contentsBook(version: '2.0'),
+        size: const Size(360, 640),
+      );
+      expect(state.document!.contents, isEmpty);
+      // On a phone the sheet offers it, and the editor is a page.
+      await tap(tester, button());
+      expect(find.text(AppStrings.epubContentsNone), findsOneWidget);
+      await tester.tap(key('reader-contents-give'));
+      await until(
+        tester,
+        () =>
+            tester.any(key('edit-contents-page')) &&
+            tester.any(key('contents-find')),
+      );
+      await tester.tap(key('contents-find'));
+      await until(tester, () => tester.any(key('contents-headings-page')));
+      await tap(tester, key('contents-headings-add'));
+      final before = state.document;
+      await tester.tap(key('contents-save'));
+      await until(tester, () => !identical(state.document, before));
+      expect(state.document!.contents.map((entry) => entry.title), [
+        'One',
+        'The inn',
+        'The road',
+        'Two',
+        'Three',
+      ]);
+      await close(tester);
+    });
+
+    testWidgets('is off, with why, where the book cannot be saved', (
+      tester,
+    ) async {
+      await read(tester, contentsBook(nav: navFile(list)), saves: false);
+      await tap(tester, button());
+      expect(tester.widget<IconButton>(edit).onPressed, isNull);
+      expect(
+        tester.widget<IconButton>(edit).tooltip,
+        AppStrings.epubEditNeedsLibrary,
+      );
+      await close(tester);
+    });
+
+    testWidgets('a signed book with no contents has none to show', (
+      tester,
+    ) async {
+      await read(tester, {
+        ...contentsBook(),
+        'META-INF/signatures.xml': Uint8List.fromList([1, 2]),
+      });
+      expect(tester.widget<IconButton>(button()).onPressed, isNull);
+      await close(tester);
+    });
+
+    testWidgets('waits for the text being edited', (tester) async {
+      final state = await read(tester, contentsBook(nav: navFile(list)));
+      await tap(tester, button());
+      expect(tester.widget<IconButton>(edit).onPressed, isNotNull);
+      unawaited(state.edit.begin());
+      // Its caret blinks: a frame is always to come.
+      while (!state.edit.editing) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 5)),
+        );
+        await tester.pump(const Duration(milliseconds: 20));
+      }
+      await tester.pump();
+      expect(state.edit.rewriteBar, AppStrings.epubRewriteUnsaved);
+      // The editor's own list of the contents has no such button.
+      expect(edit, findsNothing);
+      await close(tester);
     });
   });
 }

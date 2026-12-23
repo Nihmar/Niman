@@ -89,11 +89,13 @@ final class MdReading {
   }
 }
 
-/// What [leaf] writes, for a first match: the same text, the same block.
+/// What [leaf] writes, for a first match: the same text, the same block. Two
+/// notes can say the same, and each is the one of its label.
 String rawKey(MdLeaf leaf) => switch (leaf.kind) {
   MdKind.table => 't|${leaf.aligns.join(',')}|${_cells(leaf)}',
   MdKind.code || MdKind.opaque => '${leaf.kind.name}|${leaf.raw}',
   MdKind.rule => 'r',
+  MdKind.note => 'note|${leaf.label}|${leaf.text}',
   _ => '${leaf.kind.name}|${leaf.level}|${leaf.task}|${leaf.text}',
 };
 

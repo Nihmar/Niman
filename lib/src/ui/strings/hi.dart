@@ -709,6 +709,56 @@ final class HindiStrings extends Strings {
       'संपादक से बाहर निकलें। बदलाव होने पर आप तय करते हैं कि उनका क्या होगा।';
 
   @override
+  String get epubReplaceTitle => 'किताब में बदलें';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      '$chapters अध्यायों में $hits मेल';
+
+  @override
+  String epubReplaceChosen(int count) => '$count चुने गए';
+
+  @override
+  String get epubReplaceChooseAll => 'सभी मेल चुनें';
+
+  @override
+  String get epubReplaceScope =>
+      'शीर्षकों, अनुच्छेदों, सूची के आइटमों, उद्धरणों और फ़ुटनोट में खोजा '
+      'जाता है; तालिकाओं और कोड में नहीं।';
+
+  @override
+  String epubReplaceButton(int count) => 'चुने हुए $count बदलें';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '“$before” की जगह “$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'बदले गए: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'नहीं बदले गए: $count';
+
+  @override
+  String get epubReplaceWhyLocked =>
+      'ऐसे पाठ में जिसे संपादित नहीं किया जा सकता';
+
+  @override
+  String get epubReplaceWhyChanged => 'इस बीच पाठ बदल गया';
+
+  @override
+  String get epubReplaceWhyEmpties => 'अनुच्छेद में कुछ नहीं बचता';
+
+  @override
+  String get epubReplaceWhyLink => 'एक लिंक बिना पाठ के रह जाता';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'शब्द वहाँ लिखे नहीं जा सकते';
+
+  @override
+  String get epubReplaceWhyUnopened => 'अध्याय खोला नहीं जा सका';
+
+  @override
   String get epubLockBytes => 'इसका पाठ बाइट-दर-बाइट वापस नहीं लिखा जा सकता';
 
   @override
@@ -960,6 +1010,9 @@ final class HindiStrings extends Strings {
   String get epubCoverChoose => 'तस्वीर चुनें…';
 
   @override
+  String get epubCoverFromLibrary => 'लाइब्रेरी से…';
+
+  @override
   String get epubCoverPaste => 'तस्वीर चिपकाएँ';
 
   @override
@@ -1026,6 +1079,9 @@ final class HindiStrings extends Strings {
       'भाषा का कोड लिखें, जैसे hi, en या pt-BR।';
 
   @override
+  String epubDetailsIdentifier(String id) => 'पहचानकर्ता: $id';
+
+  @override
   String get epubDetailsSubjects => 'विषय';
 
   @override
@@ -1038,6 +1094,56 @@ final class HindiStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'किताब में सहेजा गया। किताब जैसी थी वैसी कचरे में है।';
+
+  @override
+  String get epubContentsDamaged =>
+      'इस किताब की विषय-सूची त्रुटियों वाली फ़ाइल में है और संपादित नहीं की '
+      'जा सकती।';
+
+  @override
+  String get epubContentsEdit => 'विषय-सूची संपादित करें';
+
+  @override
+  String get epubContentsNone => 'इस किताब में विषय-सूची नहीं है।';
+
+  @override
+  String get epubContentsAddHere => 'यहाँ प्रविष्टि जोड़ें';
+
+  @override
+  String get epubContentsFind => 'टेक्स्ट में शीर्षक खोजें';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'टेक्स्ट में ऐसा कोई शीर्षक नहीं है जो विषय-सूची में पहले से न हो।';
+
+  @override
+  String get epubContentsNote =>
+      'प्रविष्टि हटाने से अध्याय नहीं हटता: टेक्स्ट, हाइलाइट और लिंक अपनी '
+      'जगह रहते हैं।';
+
+  @override
+  String get epubContentsNotShown =>
+      'पढ़ते समय नहीं दिखती: इसका शीर्षक नहीं है, या खोलने के लिए कुछ नहीं '
+      'है।';
+
+  @override
+  String get epubContentsFromText => 'टेक्स्ट से';
+
+  @override
+  String get epubContentsDiffers =>
+      'इस किताब में दो विषय-सूचियाँ हैं, नए और पुराने रीडर के लिए, और वे एक '
+      'जैसी नहीं हैं। सहेजने पर वे एक जैसी हो जाएँगी।';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'इस अध्याय के भीतर कुछ चिह्नित नहीं किया जा सकता, इसलिए प्रविष्टि इसकी '
+      'शुरुआत पर खुलती है।';
+
+  @override
+  String get epubContentsEmpty => 'विषय-सूची में कम से कम एक प्रविष्टि चाहिए।';
+
+  @override
+  String epubContentsLevel(int level) => 'स्तर $level';
 
   @override
   String get shelfDescriptionMore => 'और दिखाएँ';

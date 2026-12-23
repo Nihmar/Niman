@@ -168,6 +168,37 @@ void main() {
       expect(find.text(AppStrings.epubEditSigned), findsOneWidget);
     });
 
+    testEpubPane('what is not of its text can be changed until the text is', (
+      tester,
+    ) async {
+      final state = await open(tester, book().path);
+      expect(state.edit.rewriteOf(null), isNull);
+      expect(state.edit.rewriteOf((_) {})!.run, isNotNull);
+      final at = await startEditing(tester);
+      expect(state.edit.rewriteBar, AppStrings.epubRewriteUnsaved);
+      at.editing!.surface.replaceRange(0, 0, 'Prologue. ');
+      await tester.tap(find.text(AppStrings.noteModeRead));
+      await until(tester, () => state.edit.session?.hasChanges ?? false);
+      // Read again, it has a draft, which is of the file as it is.
+      final command = state.edit.rewriteOf((_) {})!;
+      expect(command.run, isNull);
+      expect(command.reason, AppStrings.epubRewriteUnsaved);
+      unawaited(state.edit.discard());
+      await until(tester, () => state.edit.rewriteBar == null);
+    });
+
+    testEpubPane('a signed book takes no change of its details either', (
+      tester,
+    ) async {
+      final file = book(
+        files: {
+          'META-INF/signatures.xml': const [1, 2],
+        },
+      );
+      final state = await open(tester, file.path);
+      expect(state.edit.rewriteBar, AppStrings.epubEditSigned);
+    });
+
     testEpubPane('a protected book says so', (tester) async {
       final file = book(
         files: {

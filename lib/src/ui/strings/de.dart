@@ -749,6 +749,59 @@ final class GermanStrings extends Strings {
       'Editor verlassen. Bei Änderungen entscheidest du, was damit geschieht.';
 
   @override
+  String get epubReplaceTitle => 'Im Buch ersetzen';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      '${hits == 1 ? '1 Treffer' : '$hits Treffer'} in '
+      '${chapters == 1 ? '1 Kapitel' : '$chapters Kapiteln'}';
+
+  @override
+  String epubReplaceChosen(int count) => '$count ausgewählt';
+
+  @override
+  String get epubReplaceChooseAll => 'Alle Treffer auswählen';
+
+  @override
+  String get epubReplaceScope =>
+      'Durchsucht werden Überschriften, Absätze, Listenpunkte, Zitate und '
+      'Fußnoten, nicht aber Tabellen und Code.';
+
+  @override
+  String epubReplaceButton(int count) => '$count ausgewählte ersetzen';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '„$before“ wird zu „$after“';
+
+  @override
+  String epubReplaceDone(int count) => 'Ersetzt: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Nicht ersetzt: $count';
+
+  @override
+  String get epubReplaceWhyLocked =>
+      'in Text, der nicht bearbeitet werden kann';
+
+  @override
+  String get epubReplaceWhyChanged => 'der Text hat sich inzwischen geändert';
+
+  @override
+  String get epubReplaceWhyEmpties => 'vom Absatz bliebe nichts übrig';
+
+  @override
+  String get epubReplaceWhyLink => 'ein Link bliebe ohne Text';
+
+  @override
+  String get epubReplaceWhyUnwritable =>
+      'die Wörter lassen sich dort nicht schreiben';
+
+  @override
+  String get epubReplaceWhyUnopened =>
+      'das Kapitel konnte nicht geöffnet werden';
+
+  @override
   String get epubLockBytes =>
       'sein Text lässt sich nicht Byte für Byte zurückschreiben';
 
@@ -1015,6 +1068,9 @@ final class GermanStrings extends Strings {
   String get epubCoverChoose => 'Bild auswählen…';
 
   @override
+  String get epubCoverFromLibrary => 'Aus der Bibliothek…';
+
+  @override
   String get epubCoverPaste => 'Bild einfügen';
 
   @override
@@ -1083,6 +1139,9 @@ final class GermanStrings extends Strings {
       'Schreibe einen Sprachcode, zum Beispiel de, en oder pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Kennung: $id';
+
+  @override
   String get epubDetailsSubjects => 'Themen';
 
   @override
@@ -1096,6 +1155,57 @@ final class GermanStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Im Buch gespeichert. Das Buch, wie es war, liegt im Papierkorb.';
+
+  @override
+  String get epubContentsDamaged =>
+      'Das Inhaltsverzeichnis dieses Buches steht in einer fehlerhaften '
+      'Datei und kann nicht bearbeitet werden.';
+
+  @override
+  String get epubContentsEdit => 'Inhalt bearbeiten';
+
+  @override
+  String get epubContentsNone => 'Dieses Buch hat kein Inhaltsverzeichnis.';
+
+  @override
+  String get epubContentsAddHere => 'Hier einen Eintrag hinzufügen';
+
+  @override
+  String get epubContentsFind => 'Überschriften im Text suchen';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Der Text hat keine Überschriften, die nicht schon im Inhalt stehen.';
+
+  @override
+  String get epubContentsNote =>
+      'Einen Eintrag zu entfernen entfernt nicht das Kapitel: Text, '
+      'Markierungen und Links bleiben, wo sie sind.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Wird beim Lesen nicht gezeigt: Er hat keinen Titel oder nichts zu '
+      'öffnen.';
+
+  @override
+  String get epubContentsFromText => 'Aus dem Text';
+
+  @override
+  String get epubContentsDiffers =>
+      'Dieses Buch hat zwei Inhaltsverzeichnisse, für neuere und für ältere '
+      'Lesegeräte, und sie stimmen nicht überein. Nach dem Speichern schon.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'In diesem Kapitel lässt sich nichts markieren, daher öffnet der '
+      'Eintrag seinen Anfang.';
+
+  @override
+  String get epubContentsEmpty =>
+      'Ein Inhaltsverzeichnis braucht mindestens einen Eintrag.';
+
+  @override
+  String epubContentsLevel(int level) => 'Ebene $level';
 
   @override
   String get shelfDescriptionMore => 'Mehr anzeigen';

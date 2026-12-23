@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:niman/src/annotations/annotation_mark.dart';
 import 'package:niman/src/annotations/file_verdict.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/epub/rewrite/epub_rewrite_result.dart';
 import 'package:niman/src/shelf/book/local_book.dart';
 import 'package:niman/src/shelf/book/local_book_source.dart';
 import 'package:niman/src/shelf/grid/shelf_read_state.dart';
@@ -31,6 +32,7 @@ final class LocalBookController extends ChangeNotifier {
     this._now = DateTime.now,
   }) {
     _changed.addListener(_onChanged);
+    _changes = _source.changesOf(path).listen((_) => _onChanged());
     unawaited(_read());
   }
 
@@ -39,6 +41,7 @@ final class LocalBookController extends ChangeNotifier {
   final LocalBookSource _source;
   final Listenable _changed;
   final DateTime Function() _now;
+  late final StreamSubscription<void> _changes;
 
   /// The book's library-relative path.
   final String path;
@@ -122,6 +125,10 @@ final class LocalBookController extends ChangeNotifier {
 
   /// What the note says of the review; empty when it says nothing.
   String get review => _loaded?.verdict.review ?? '';
+
+  /// Why the book would not take a change of its details or its cover now;
+  /// null when it would, or was not read yet.
+  EpubNotRewritten? get rewriteBar => _loaded?.rewriteBar;
 
   /// The companion note, library-relative; null while the book has none.
   String? get companion => _loaded?.companion;
@@ -275,6 +282,7 @@ final class LocalBookController extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _changed.removeListener(_onChanged);
+    unawaited(_changes.cancel());
     super.dispose();
   }
 }

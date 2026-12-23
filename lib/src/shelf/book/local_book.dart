@@ -4,6 +4,7 @@ library;
 import 'package:meta/meta.dart';
 import 'package:niman/src/annotations/annotation_mark.dart';
 import 'package:niman/src/annotations/file_verdict.dart';
+import 'package:niman/src/epub/rewrite/epub_rewrite_result.dart';
 import 'package:niman/src/shelf/grid/shelf_read_state.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
 
@@ -20,6 +21,7 @@ final class LocalBook {
     this.companion,
     this.catalogId,
     this.marks = const [],
+    this.rewriteBar,
   });
 
   /// The book, as the index has it.
@@ -45,4 +47,8 @@ final class LocalBook {
 
   /// Its highlights and annotations, in the notes' order.
   final List<AnnotationMark> marks;
+
+  /// Why an EPUB would not take a change of its details or its cover now;
+  /// null when it would, and for a book of another kind, which takes none.
+  final EpubNotRewritten? rewriteBar;
 }

@@ -304,6 +304,97 @@ void main() {
       expect(result.xhtml, contains('<p>Prima nota lunga. <a href="#r1">'));
     });
 
+    test('every word of a note is another', () {
+      final result = writeChecked(
+        book,
+        book.markdown
+            .replaceFirst('Prima nota.', 'Ivi.')
+            .replaceFirst('Seconda nota.', 'Ivi.'),
+      );
+      expect(result.xhtml, contains('id="n1" epub:type="footnote"><p>Ivi. <a'));
+      expect(
+        result.xhtml,
+        contains('id="n2" epub:type="footnote"><p>Ivi.</p>'),
+      );
+      expect(result.changes, hasLength(2));
+    });
+
+    test('words over two paragraphs of a note stay in one or the other', () {
+      const notes = {
+        ('<aside id="n1" epub:type="footnote">', '</aside>'),
+        (
+          '<section epub:type="endnotes"><ol><li id="n1">',
+          '</li></ol></section>',
+        ),
+      };
+      const edits = [
+        ('nota. S', 'lunga s', '<p>Una lunga</p>', 'seconda parte.'),
+        ('. S', ' e s', '<p>Una nota</p>', 'e seconda parte.'),
+        ('nota. Seconda', 'a b c', '<p>Una a</p>', 'b c parte.'),
+        ('nota. Seconda parte.', 'a b', '<p>Una a</p>', 'b'),
+        ('Una nota. S', 's', '<p></p>', 'seconda parte.'),
+        ('Una nota. S', 'a s', '<p>a </p>', 'seconda parte.'),
+        ('Una nota. Seconda parte.', 'a b c', '<p>a b</p>', 'c'),
+        ('Seconda parte.', 'a b', '<p>Una nota.</p>', 'a b'),
+      ];
+      for (final (open, close) in notes) {
+        String written(String first, String second) => page(
+          '<p>Uno<a href="#n1" id="r1" epub:type="noteref">1</a>.</p>'
+          '$open$first\n<p class="b">$second</p>$close',
+        );
+        final note = chapterOf(written('<p>Una nota.</p>', 'Seconda parte.'));
+        for (final (find, words, first, second) in edits) {
+          final xhtml = writeChecked(
+            note,
+            note.markdown.replaceFirst(find, words),
+          ).xhtml;
+          expect(
+            xhtml.replaceAll(RegExp(r'</p>\s*<p'), '</p>\n<p'),
+            written(first, second).replaceAll(RegExp(r'</p>\s*<p'), '</p>\n<p'),
+            reason: '$find -> $words',
+          );
+        }
+      }
+    });
+
+    test('the link back of a note stays when its formatting changes', () {
+      for (final back in [
+        ' <a href="#r1">&#8617;</a>',
+        '<a href="#r1">&#8617;</a>',
+        '&nbsp;<sup class="b"><a href="#r1" id="b1">&#8617;</a></sup>',
+      ]) {
+        final note = chapterOf(
+          page(
+            '<p>Prima<a href="#n1" id="r1" epub:type="noteref">1</a>.</p>'
+            '<aside id="n1" epub:type="footnote"><p>Una <em>nota lunga</em>'
+            ' qui.$back</p></aside>',
+          ),
+        );
+        expect(
+          writeChecked(
+            note,
+            note.markdown.replaceFirst('*nota lunga*', 'nota *lunga*'),
+          ).xhtml,
+          note.xhtml.replaceFirst('<em>nota lunga', 'nota <em>lunga'),
+        );
+      }
+      // One before the words.
+      final first = chapterOf(
+        page(
+          '<p>Prima<a href="#n1" id="r1" epub:type="noteref">1</a>.</p>'
+          '<aside id="n1" epub:type="footnote">\n<p> <a href="#r1">&#8617;</a>'
+          ' Una <em>nota lunga</em>.</p></aside>',
+        ),
+      );
+      expect(
+        writeChecked(
+          first,
+          first.markdown.replaceFirst('*nota lunga*', 'nota *lunga*'),
+        ).xhtml,
+        first.xhtml.replaceFirst('<em>nota lunga', 'nota <em>lunga'),
+      );
+    });
+
     test('a reference moved with its sentence', () {
       final result = writeChecked(
         book,

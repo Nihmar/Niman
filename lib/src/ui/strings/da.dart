@@ -727,6 +727,58 @@ final class DanishStrings extends Strings {
       'dem.';
 
   @override
+  String get epubReplaceTitle => 'Erstat i bogen';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      '${hits == 1 ? '1 resultat' : '$hits resultater'} i '
+      '${chapters == 1 ? '1 kapitel' : '$chapters kapitler'}';
+
+  @override
+  String epubReplaceChosen(int count) => '$count valgt';
+
+  @override
+  String get epubReplaceChooseAll => 'Vælg alle resultater';
+
+  @override
+  String get epubReplaceScope =>
+      'Der søges i overskrifter, afsnit, listepunkter, citater og fodnoter; '
+      'ikke i tabeller og kode.';
+
+  @override
+  String epubReplaceButton(int count) =>
+      count == 1 ? 'Erstat det valgte' : 'Erstat de $count valgte';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '“$before” bliver til “$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Erstattet: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Ikke erstattet: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'i tekst, der ikke kan redigeres';
+
+  @override
+  String get epubReplaceWhyChanged => 'teksten er ændret i mellemtiden';
+
+  @override
+  String get epubReplaceWhyEmpties =>
+      'der ville ikke være noget tilbage af afsnittet';
+
+  @override
+  String get epubReplaceWhyLink => 'et link ville stå uden tekst';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'ordene kan ikke skrives dér';
+
+  @override
+  String get epubReplaceWhyUnopened => 'kapitlet kunne ikke åbnes';
+
+  @override
   String get epubLockBytes =>
       'dens tekst kan ikke skrives tilbage byte for byte';
 
@@ -983,6 +1035,9 @@ final class DanishStrings extends Strings {
   String get epubCoverChoose => 'Vælg et billede…';
 
   @override
+  String get epubCoverFromLibrary => 'Fra biblioteket…';
+
+  @override
   String get epubCoverPaste => 'Indsæt et billede';
 
   @override
@@ -1052,6 +1107,9 @@ final class DanishStrings extends Strings {
       'Skriv en sprogkode, for eksempel da, en eller pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifikator: $id';
+
+  @override
   String get epubDetailsSubjects => 'Emner';
 
   @override
@@ -1064,6 +1122,56 @@ final class DanishStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Gemt i bogen. Bogen, som den var, ligger i papirkurven.';
+
+  @override
+  String get epubContentsDamaged =>
+      'Bogens indholdsfortegnelse ligger i en fil med fejl og kan ikke '
+      'redigeres.';
+
+  @override
+  String get epubContentsEdit => 'Rediger indholdet';
+
+  @override
+  String get epubContentsNone => 'Denne bog har ingen indholdsfortegnelse.';
+
+  @override
+  String get epubContentsAddHere => 'Tilføj et punkt her';
+
+  @override
+  String get epubContentsFind => 'Find overskrifterne i teksten';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Teksten har ingen overskrifter, der ikke allerede er i indholdet.';
+
+  @override
+  String get epubContentsNote =>
+      'At fjerne et punkt fjerner ikke kapitlet: teksten, fremhævningerne og '
+      'linkene bliver, hvor de er.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Vises ikke under læsning: det har ingen titel eller intet at åbne.';
+
+  @override
+  String get epubContentsFromText => 'Fra teksten';
+
+  @override
+  String get epubContentsDiffers =>
+      'Bogen har to indholdsfortegnelser, til nyere og til ældre læsere, og '
+      'de siger ikke det samme. Når de er gemt, gør de.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Intet i dette kapitel kan mærkes, så punktet åbner ved dets '
+      'begyndelse.';
+
+  @override
+  String get epubContentsEmpty =>
+      'En indholdsfortegnelse skal have mindst ét punkt.';
+
+  @override
+  String epubContentsLevel(int level) => 'Niveau $level';
 
   @override
   String get shelfDescriptionMore => 'Vis mere';

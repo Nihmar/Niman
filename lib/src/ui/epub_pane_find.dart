@@ -5,21 +5,27 @@ library;
 
 import 'dart:async';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:niman/src/epub/epub_document.dart';
 import 'package:niman/src/markdown/render/markdown_read_view.dart';
 import 'package:niman/src/markdown/render/range_highlight.dart';
+import 'package:niman/src/ui/app_shortcuts.dart';
+import 'package:niman/src/ui/epub_edit/replace/epub_replace_host.dart';
 import 'package:niman/src/ui/epub_find.dart';
 import 'package:niman/src/ui/epub_find_results.dart';
 import 'package:niman/src/ui/reader_find_bar.dart';
+import 'package:niman/src/ui/strings.dart';
 
 /// The find of one book pane, over the books it shows.
 final class EpubPaneFind extends ChangeNotifier {
-  /// Finds in the book [view] shows.
-  new({required this.view});
+  /// Finds in the book [view] shows, and replaces in it with [replace].
+  new({required this.view, required this.replace});
 
   /// The read view of the book, null while there is none.
   final MarkdownReadViewState? Function() view;
+
+  /// The replace in the whole book (#1537).
+  final EpubReplaceHost replace;
 
   EpubFind? _find;
   bool _finding = false;
@@ -97,12 +103,48 @@ final class EpubPaneFind extends ChangeNotifier {
       onClose: close,
       focus: _focus,
       onList: () => unawaited(_showResults(context, find)),
+      action: _replaceAction(context),
     ),
     _ => null,
   };
 
+  /// The keys of the find and of the replace, while there is a book.
+  Map<ShortcutActivator, VoidCallback> keys(BuildContext context) => {
+    if (ready) ...{
+      findInNoteKey(): open,
+      replaceInNoteKey(): () => _openReplace(context),
+      ?ctrlHReplaceKey(): () => _openReplace(context),
+    },
+  };
+
+  /// The replace in the whole book, or why the book cannot be edited.
+  ReaderFindAction _replaceAction(BuildContext context) {
+    final (:run, :reason) = replace.edit.command;
+    return (
+      key: const Key('reader-find-replace'),
+      icon: Icons.find_replace,
+      tooltip: reason ?? AppStrings.epubReplaceTitle,
+      run: run == null ? null : () => _openReplace(context),
+    );
+  }
+
+  /// Opens the replace on the words of the find, which has the keyboard back
+  /// when it is closed.
+  void _openReplace(BuildContext context) => replace.open(
+    context,
+    query: _finding ? _find?.query ?? '' : '',
+    onClosed: () => _finding ? _focus.raise() : view()?.focus(),
+  );
+
   Future<void> _showResults(BuildContext context, EpubFind find) async {
-    final hit = await showEpubFindResults(context, find);
+    final width = context.size?.width ?? 0;
+    final hit = await showEpubFindResults(
+      context,
+      find,
+      action: width >= ReaderFindBar.roomForAction
+          ? null
+          : _replaceAction(context),
+    );
     if (hit != null && identical(find, _find)) find.goTo(hit);
   }
 

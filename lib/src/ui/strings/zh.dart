@@ -645,6 +645,51 @@ final class ChineseStrings extends Strings {
   String get epubEditCancelTooltip => '离开编辑器。如果有更改，由你选择如何处理。';
 
   @override
+  String get epubReplaceTitle => '在书中替换';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) => '$chapters 章中有 $hits 处匹配';
+
+  @override
+  String epubReplaceChosen(int count) => '已选 $count 处';
+
+  @override
+  String get epubReplaceChooseAll => '选择全部匹配';
+
+  @override
+  String get epubReplaceScope => '搜索标题、段落、列表项、引用和脚注；不搜索表格和代码。';
+
+  @override
+  String epubReplaceButton(int count) => '替换所选的 $count 处';
+
+  @override
+  String epubReplaceRow(String before, String after) => '“$before”改为“$after”';
+
+  @override
+  String epubReplaceDone(int count) => '已替换：$count。';
+
+  @override
+  String epubReplaceLeft(int count) => '未替换：$count';
+
+  @override
+  String get epubReplaceWhyLocked => '位于无法编辑的文本中';
+
+  @override
+  String get epubReplaceWhyChanged => '文本在此期间已更改';
+
+  @override
+  String get epubReplaceWhyEmpties => '段落将不剩任何内容';
+
+  @override
+  String get epubReplaceWhyLink => '链接将失去文字';
+
+  @override
+  String get epubReplaceWhyUnwritable => '这些字词无法写入该处';
+
+  @override
+  String get epubReplaceWhyUnopened => '无法打开该章';
+
+  @override
   String get epubLockBytes => '其文本无法逐字节写回';
 
   @override
@@ -861,6 +906,9 @@ final class ChineseStrings extends Strings {
   String get epubCoverChoose => '选择图片…';
 
   @override
+  String get epubCoverFromLibrary => '从资料库…';
+
+  @override
   String get epubCoverPaste => '粘贴图片';
 
   @override
@@ -921,6 +969,9 @@ final class ChineseStrings extends Strings {
   String get epubDetailsLanguageWrong => '请输入语言代码，例如 zh、en 或 pt-BR。';
 
   @override
+  String epubDetailsIdentifier(String id) => '标识符：$id';
+
+  @override
   String get epubDetailsSubjects => '主题';
 
   @override
@@ -931,6 +982,45 @@ final class ChineseStrings extends Strings {
 
   @override
   String get epubDetailsSavedTrash => '已保存到书中。原来的书在回收站中。';
+
+  @override
+  String get epubContentsDamaged => '这本书的目录所在的文件有错误，无法编辑。';
+
+  @override
+  String get epubContentsEdit => '编辑目录';
+
+  @override
+  String get epubContentsNone => '这本书没有目录。';
+
+  @override
+  String get epubContentsAddHere => '在此处添加条目';
+
+  @override
+  String get epubContentsFind => '查找正文中的标题';
+
+  @override
+  String get epubContentsNoHeadings => '正文中没有尚未列入目录的标题。';
+
+  @override
+  String get epubContentsNote => '删除条目不会删除章节：正文、高亮和链接都留在原处。';
+
+  @override
+  String get epubContentsNotShown => '阅读时不显示：没有标题，或没有可打开的位置。';
+
+  @override
+  String get epubContentsFromText => '来自正文';
+
+  @override
+  String get epubContentsDiffers => '这本书有两份目录，分别供新旧阅读器使用，内容并不一致。保存后就会一致。';
+
+  @override
+  String get epubContentsOnlyStart => '这一章内无法做标记，因此条目会打开章节开头。';
+
+  @override
+  String get epubContentsEmpty => '目录至少需要一个条目。';
+
+  @override
+  String epubContentsLevel(int level) => '第 $level 级';
 
   @override
   String get shelfDescriptionMore => '展开';

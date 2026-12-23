@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/annotations/annotation_mark.dart';
 import 'package:niman/src/annotations/file_verdict.dart';
+import 'package:niman/src/epub/rewrite/epub_rewrite_result.dart';
 import 'package:niman/src/markdown/render/mark_highlight.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/shelf/book/local_book.dart';
@@ -62,6 +63,7 @@ LocalBook fakeLocalBook({
   String? fingerprint = 'f1',
   String? title = 'Dune',
   List<String> authors = const ['Frank Herbert'],
+  EpubNotRewritten? rewriteBar,
 }) => LocalBook(
   fakeShelfBook(
     title: title,
@@ -83,6 +85,7 @@ LocalBook fakeLocalBook({
   companion: companion,
   catalogId: catalogId,
   marks: marks,
+  rewriteBar: rewriteBar,
 );
 
 /// A library book's page on a screen, and what it was asked to do.
@@ -93,6 +96,7 @@ final class LocalBookHarness {
     this.catalogs = const {},
     this.onAuthor = true,
     this.covers,
+    this.rewrites = false,
   }) : source = source ?? FakeLocalBookSource(book: fakeLocalBook());
 
   final WidgetTester tester;
@@ -100,12 +104,15 @@ final class LocalBookHarness {
   final Map<String, String> catalogs;
   final bool onAuthor;
   final BookCoverSource? covers;
+
+  /// Whether the page offers to edit the details and set the cover.
+  final bool rewrites;
   final ChangeNotifier changed = ChangeNotifier();
   final FakeShelfTimers timers = FakeShelfTimers();
   final ShelfBack back = ShelfBack();
 
   /// What the page was asked to do: `open`, `again`, `note:<path>`,
-  /// `place:<page>`, `author:<name>`, `close`.
+  /// `place:<page>`, `author:<name>`, `edit:<path>`, `cover:<path>`, `close`.
   final List<String> log = [];
 
   int get closed => log.where((e) => e == 'close').length;
@@ -135,6 +142,10 @@ final class LocalBookHarness {
       onOpenNote: (path) => log.add('note:$path'),
       onOpenPlace: (place) => log.add('place:${(place as PdfLocation).page}'),
       onAuthor: onAuthor ? (name) => log.add('author:$name') : null,
+      onEditDetails: rewrites
+          ? (_, book) => log.add('edit:${book.path}')
+          : null,
+      onSetCover: rewrites ? (_, book) => log.add('cover:${book.path}') : null,
       onClose: () => log.add('close'),
       pushed: pushed,
       back: withBack ? back : null,

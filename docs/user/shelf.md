@@ -175,6 +175,7 @@ landscape, and on a page of its own on a phone and on a tablet held upright:
 - **Edit details…**, for an EPUB, changes [what it says of
   itself](#editing-a-books-details), and **Set cover…** gives it [another
   cover](#setting-a-books-cover). On a narrow page they are in the **⋮** menu.
+  Both are greyed, with the reason, for a book that takes no change now.
 
 Stars, the date and the review are in the companion note and nowhere else, so
 they sync with it and the [search](search.md) finds them. With **Annotations**
@@ -183,8 +184,8 @@ as they are.
 
 ### Editing a book's details
 
-**Edit details…**, in an EPUB's menu and on its page, changes what the book says
-of itself. It is written into the file, so it goes wherever the file goes: other
+**Edit details…**, in an EPUB's menu, on its page and in the **⋯** of the reader,
+changes what the book says of itself. It is written into the file, so it goes wherever the file goes: other
 readers, other devices, a sync. PDFs and comics have no such command.
 
 - **Title**, which a book cannot be without.
@@ -211,29 +212,33 @@ changes asks first.
 
 - **Only what you changed is written.** The rest of the book stays as it was,
   byte by byte, and so do its file name, the place you were reading at, the
-  highlights, your stars and your review. Its ISBN is shown, not changed.
+  highlights, your stars and your review.
+- **Its ISBN, or what else identifies it**, is shown at the end of the form and
+  cannot be changed: the fonts some books scramble are read with it.
 - **A book open in the reader** is read again and stays where it was.
 - **The book as it was goes to the trash**, as with [a new
   cover](#setting-a-books-cover), and in a library that syncs the whole file is
   sent again.
-- **The same books are left alone**, and the form says why: one protected by
-  DRM, signed, damaged or read-only, and one whose [text you are
-  editing](organization.md#editing-a-books-text) or that has a draft. What you
-  typed stays in the form.
+- **The same books are left alone**: one protected by DRM, signed, damaged or
+  read-only, and one whose [text you are
+  editing](organization.md#editing-a-books-text) or that has a draft. The
+  command is greyed, with the reason. Should the book become one of them while
+  the form is open, the form says why, and what you typed stays in it.
 - **Opened from outside a library** ([how that
   works](organization.md#a-book-opened-from-outside-a-library)), a book is known by its identifier and its title: a
   copy with another title is another book there, and starts from its beginning.
 
 ### Setting a book's cover
 
-**Set cover…**, in an EPUB's menu and on its page, writes a picture into the book
-itself, so the cover goes wherever the file goes: other readers, other devices, a sync.
+**Set cover…**, in an EPUB's menu, on its page and in the **⋯** of the reader,
+writes a picture into the book itself, so the cover goes wherever the file goes: other readers, other devices, a sync.
 A PDF's cover is its first page and a comic's one of its own, so they have no
 such command.
 
 The picture comes from:
 
-- **Choose a picture…**: the system's picker.
+- **Choose a picture…**: the system's picker. On iOS it shows your photos.
+- **From the library…**: a picture kept in the library, chosen in its tree.
 - **Paste a picture**: one copied, a screenshot, or a picture file copied.
 - **Address of a picture**: an `http://` or `https://` address, and the
   download button beside it. What the site sends has to be a picture, of
@@ -256,7 +261,7 @@ the system can read, a photo turned on its side and a picture larger than
 - **In a library that syncs** the whole file is sent again.
 
 A book protected by DRM, signed by its publisher, damaged or read-only is left
-alone, and the dialog says why. So is one whose
+alone: the command is greyed, with the reason. So it is for one whose
 [text you are editing](organization.md#editing-a-books-text), or that has a
 draft: save it or discard it first.
 

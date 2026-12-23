@@ -23,7 +23,7 @@ Future<void> showSetCoverFlow(
   required ShelfBook book,
   BookCoverSource? covers,
   EpubDrafts drafts = const EpubDrafts.device(),
-  SetCoverSeams seams = const SetCoverSeams(),
+  SetCoverSeams? seams,
 }) async {
   if (!canRewriteBook(book)) return;
   await runBookRewrite<EpubCoverPicture>(
@@ -36,7 +36,7 @@ Future<void> showSetCoverFlow(
           covers: covers,
           trash: trash,
           sheet: isPhone(context),
-          seams: seams,
+          seams: seams ?? SetCoverSeams.of(session),
           apply: apply,
         ),
     write: (root, ops, picture) => setEpubCover(

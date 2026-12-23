@@ -2,6 +2,7 @@
 // buttons, the stars and the review, and the library with the feature off.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/epub/rewrite/epub_rewrite_result.dart';
 import 'package:niman/src/ui/shelf/book/local_book_marks.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -244,6 +245,64 @@ void main() {
         findsOneWidget,
       );
       expect(h.key('catalog-back'), findsNothing);
+    });
+  });
+
+  group('what an EPUB takes', () {
+    const unsaved = EpubNotRewritten(EpubRewriteProblem.unsavedChanges);
+    const wide = ['local-book-edit-details', 'local-book-set-cover'];
+    const narrow = ['local-book-menu-edit', 'local-book-menu-cover'];
+
+    testWidgets('is asked for with a button each on a wide page', (
+      tester,
+    ) async {
+      final h = LocalBookHarness(tester, rewrites: true);
+      await h.open();
+      for (final button in wide) {
+        await tester.tap(h.key(button));
+      }
+      expect(h.log, ['edit:Books/Dune.epub', 'cover:Books/Dune.epub']);
+    });
+
+    testWidgets('is greyed with why it takes nothing now, and follows its '
+        'draft', (tester) async {
+      final source = FakeLocalBookSource(
+        book: fakeLocalBook(rewriteBar: unsaved),
+      );
+      final h = LocalBookHarness(tester, source: source, rewrites: true);
+      await h.open();
+      for (final button in wide) {
+        expect(tester.widget<TextButton>(h.key(button)).enabled, isFalse);
+      }
+      expect(find.byTooltip(AppStrings.epubRewriteUnsaved), findsNWidgets(2));
+      // The changes were saved, or thrown away.
+      source
+        ..book = fakeLocalBook()
+        ..changes.add(null);
+      await tester.pumpAndSettle();
+      for (final button in wide) {
+        expect(tester.widget<TextButton>(h.key(button)).enabled, isTrue);
+      }
+      expect(find.byTooltip(AppStrings.epubRewriteUnsaved), findsNothing);
+    });
+
+    testWidgets('is greyed with why in the menu of a narrow page', (
+      tester,
+    ) async {
+      final h = LocalBookHarness(
+        tester,
+        source: FakeLocalBookSource(book: fakeLocalBook(rewriteBar: unsaved)),
+        rewrites: true,
+      );
+      await h.open(size: _phone);
+      await tester.tap(h.key('local-book-menu'));
+      await tester.pumpAndSettle();
+      for (final entry in narrow) {
+        await tester.tap(h.key(entry));
+        await tester.pumpAndSettle();
+      }
+      expect(h.log, isEmpty);
+      expect(text(AppStrings.epubRewriteUnsaved), findsNWidgets(2));
     });
   });
 

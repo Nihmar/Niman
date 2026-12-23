@@ -720,6 +720,55 @@ final class EstonianStrings extends Strings {
       'Lahku redaktorist. Kui on muudatusi, otsustad sina, mis nendega juhtub.';
 
   @override
+  String get epubReplaceTitle => 'Asenda raamatus';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Tulemusi: $hits · peatükke: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'valitud: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Vali kõik tulemused';
+
+  @override
+  String get epubReplaceScope =>
+      'Otsitakse pealkirjadest, lõikudest, loendi üksustest, tsitaatidest ja '
+      'joonealustest märkustest; mitte tabelitest ega koodist.';
+
+  @override
+  String epubReplaceButton(int count) => 'Asenda valitud ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '„$before“ asemele tuleb „$after“';
+
+  @override
+  String epubReplaceDone(int count) => 'Asendatud: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Asendamata: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'tekstis, mida ei saa redigeerida';
+
+  @override
+  String get epubReplaceWhyChanged => 'tekst on vahepeal muutunud';
+
+  @override
+  String get epubReplaceWhyEmpties => 'lõigust ei jääks midagi järele';
+
+  @override
+  String get epubReplaceWhyLink => 'link jääks tekstita';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'sõnu ei saa sinna kirjutada';
+
+  @override
+  String get epubReplaceWhyUnopened => 'peatükki ei õnnestunud avada';
+
+  @override
   String get epubLockBytes => 'selle teksti ei saa baithaaval tagasi kirjutada';
 
   @override
@@ -975,6 +1024,9 @@ final class EstonianStrings extends Strings {
   String get epubCoverChoose => 'Vali pilt…';
 
   @override
+  String get epubCoverFromLibrary => 'Raamatukogust…';
+
+  @override
   String get epubCoverPaste => 'Kleebi pilt';
 
   @override
@@ -1041,6 +1093,9 @@ final class EstonianStrings extends Strings {
       'Kirjuta keelekood, näiteks et, en või pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifikaator: $id';
+
+  @override
   String get epubDetailsSubjects => 'Teemad';
 
   @override
@@ -1054,6 +1109,54 @@ final class EstonianStrings extends Strings {
   String get epubDetailsSavedTrash =>
       'Raamatusse salvestatud. Raamat sellisena, nagu see oli, on '
       'prügikastis.';
+
+  @override
+  String get epubContentsDamaged =>
+      'Selle raamatu sisukord on vigases failis ja seda ei saa muuta.';
+
+  @override
+  String get epubContentsEdit => 'Muuda sisukorda';
+
+  @override
+  String get epubContentsNone => 'Sellel raamatul ei ole sisukorda.';
+
+  @override
+  String get epubContentsAddHere => 'Lisa kirje siia';
+
+  @override
+  String get epubContentsFind => 'Leia tekstist pealkirjad';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Tekstis ei ole pealkirju, mida sisukorras juba poleks.';
+
+  @override
+  String get epubContentsNote =>
+      'Kirje eemaldamine ei eemalda peatükki: tekst, esiletõsted ja lingid '
+      'jäävad oma kohale.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Lugedes ei näidata: sel pole pealkirja või pole midagi avada.';
+
+  @override
+  String get epubContentsFromText => 'Tekstist';
+
+  @override
+  String get epubContentsDiffers =>
+      'Sellel raamatul on kaks sisukorda, uuematele ja vanematele '
+      'lugeritele, ja need ei ühti. Pärast salvestamist ühtivad.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Selles peatükis ei saa midagi märgistada, seega avaneb kirje selle '
+      'algusest.';
+
+  @override
+  String get epubContentsEmpty => 'Sisukorras peab olema vähemalt üks kirje.';
+
+  @override
+  String epubContentsLevel(int level) => 'Tase $level';
 
   @override
   String get shelfDescriptionMore => 'Näita rohkem';

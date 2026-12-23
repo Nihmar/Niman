@@ -13,6 +13,7 @@ import 'package:niman/src/reading/book_location.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/epub_builder.dart';
+import '../fakes/epub_contents_book.dart';
 
 void main() {
   late Directory dir;
@@ -254,6 +255,32 @@ void main() {
       'OEBPS/b.xhtml',
       'OEBPS/nav.xhtml',
     ]);
+  });
+
+  test('the landmarks and the pages are no contents (#1539)', () {
+    // A navigation document with no list of its contents: the NCX has it.
+    final page = navFile(
+      '',
+    ).replaceFirst(RegExp('<nav epub:type="toc".*?</nav>', dotAll: true), '');
+    final file = writeBook(
+      book('landmarks.epub'),
+      contentsBook(nav: page, ncx: ncxFile(ncxPoint('Two', 'two.xhtml'))),
+    );
+    final document = readEpub(file.path, pictures);
+    expect(document.contents.map((entry) => entry.title), ['Two']);
+  });
+
+  test('a title in a CDATA section is one (#1539)', () {
+    final file = writeBook(
+      book('cdata.epub'),
+      contentsBook(
+        nav: navFile(
+          '<ol><li><a href="one.xhtml"><![CDATA[Salt & sand]]></a></li></ol>',
+        ),
+      ),
+    );
+    final document = readEpub(file.path, pictures);
+    expect(document.contents.map((entry) => entry.title), ['Salt & sand']);
   });
 
   test('a file the spine lists twice is read twice (#1303)', () {

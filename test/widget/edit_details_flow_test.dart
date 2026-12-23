@@ -21,6 +21,7 @@ import 'package:niman/src/shelf/book_kind.dart';
 import 'package:niman/src/shelf/library_shelf.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/ui/shelf/details/edit_details_flow.dart';
+import 'package:niman/src/ui/shelf/rewrite/open_book_rewrite.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -102,6 +103,7 @@ void main() {
     double keyboard = 0,
     BookKind kind = BookKind.epub,
     String metadata = _metadata,
+    bool fromReader = false,
   }) async {
     tester.view
       ..physicalSize = size
@@ -157,17 +159,25 @@ void main() {
           body: Builder(
             builder: (context) => TextButton(
               onPressed: () => unawaited(
-                showEditDetailsFlow(
-                  context,
-                  session: _Session(lib, _Preferences(shelf)),
-                  book: ShelfBook(
-                    id: 1,
-                    path: epubTestRel,
-                    kind: kind,
-                    title: 'Zeno',
-                  ),
-                  drafts: lib.drafts,
-                ),
+                fromReader
+                    ? rewriteOpenBook(
+                        context,
+                        session: _Session(lib, _Preferences(shelf)),
+                        path: lib.bookPath,
+                        what: BookRewrite.details,
+                        drafts: lib.drafts,
+                      )
+                    : showEditDetailsFlow(
+                        context,
+                        session: _Session(lib, _Preferences(shelf)),
+                        book: ShelfBook(
+                          id: 1,
+                          path: epubTestRel,
+                          kind: kind,
+                          title: 'Zeno',
+                        ),
+                        drafts: lib.drafts,
+                      ),
               ),
               child: const Text('open'),
             ),
@@ -262,6 +272,24 @@ void main() {
     expect(book.publisher, 'Cappelli');
     expect(book.language, 'it');
     expect(book.description, 'He quits smoking.\nAgain.');
+  });
+
+  testWidgets('shows what identifies a book without an ISBN', (tester) async {
+    await open(
+      tester,
+      metadata: '<dc:identifier id="uid">urn:uuid:1f-2e</dc:identifier>',
+    );
+    expect(
+      find.text(AppStrings.epubDetailsIdentifier('urn:uuid:1f-2e')),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('is reached from the book open in the reader', (tester) async {
+    await open(tester, fromReader: true);
+    expect(typed(tester, 'title'), 'Zeno');
+    await type(tester, 'title', 'Conscience');
+    expect((await saved(tester)).title, 'Conscience');
   });
 
   testWidgets('is not saved while something in it is wrong', (tester) async {

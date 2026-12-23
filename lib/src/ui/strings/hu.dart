@@ -726,6 +726,55 @@ final class HungarianStrings extends Strings {
       'velük.';
 
   @override
+  String get epubReplaceTitle => 'Csere a könyvben';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      '$hits találat $chapters fejezetben';
+
+  @override
+  String epubReplaceChosen(int count) => '$count kiválasztva';
+
+  @override
+  String get epubReplaceChooseAll => 'Minden találat kiválasztása';
+
+  @override
+  String get epubReplaceScope =>
+      'A keresés a címekre, bekezdésekre, listaelemekre, idézetekre és '
+      'lábjegyzetekre terjed ki; a táblázatokra és a kódra nem.';
+
+  @override
+  String epubReplaceButton(int count) => 'A kiválasztott $count cseréje';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '„$before” helyett „$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Kicserélve: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Nincs kicserélve: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'nem szerkeszthető szövegben';
+
+  @override
+  String get epubReplaceWhyChanged => 'a szöveg közben megváltozott';
+
+  @override
+  String get epubReplaceWhyEmpties => 'semmi sem maradna a bekezdésből';
+
+  @override
+  String get epubReplaceWhyLink => 'egy hivatkozás szöveg nélkül maradna';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'a szavak oda nem írhatók be';
+
+  @override
+  String get epubReplaceWhyUnopened => 'a fejezetet nem sikerült megnyitni';
+
+  @override
   String get epubLockBytes => 'a szövege nem írható vissza bájtról bájtra';
 
   @override
@@ -971,6 +1020,9 @@ final class HungarianStrings extends Strings {
   String get epubCoverChoose => 'Kép kiválasztása…';
 
   @override
+  String get epubCoverFromLibrary => 'A könyvtárból…';
+
+  @override
   String get epubCoverPaste => 'Kép beillesztése';
 
   @override
@@ -1038,6 +1090,9 @@ final class HungarianStrings extends Strings {
       'Írj egy nyelvkódot, például hu, en vagy pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Azonosító: $id';
+
+  @override
   String get epubDetailsSubjects => 'Témák';
 
   @override
@@ -1050,6 +1105,56 @@ final class HungarianStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Mentve a könyvbe. A könyv korábbi állapota a kukában van.';
+
+  @override
+  String get epubContentsDamaged =>
+      'Ennek a könyvnek a tartalomjegyzéke egy hibás fájlban van, ezért nem '
+      'szerkeszthető.';
+
+  @override
+  String get epubContentsEdit => 'Tartalom szerkesztése';
+
+  @override
+  String get epubContentsNone => 'Ennek a könyvnek nincs tartalomjegyzéke.';
+
+  @override
+  String get epubContentsAddHere => 'Bejegyzés hozzáadása itt';
+
+  @override
+  String get epubContentsFind => 'Címsorok keresése a szövegben';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'A szövegben nincs olyan címsor, amely ne lenne már a tartalomban.';
+
+  @override
+  String get epubContentsNote =>
+      'Egy bejegyzés eltávolítása nem távolítja el a fejezetet: a szöveg, a '
+      'kiemelések és a hivatkozások a helyükön maradnak.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Olvasáskor nem látszik: nincs címe, vagy nincs mit megnyitnia.';
+
+  @override
+  String get epubContentsFromText => 'A szövegből';
+
+  @override
+  String get epubContentsDiffers =>
+      'Ennek a könyvnek két tartalomjegyzéke van, az újabb és a régebbi '
+      'olvasókhoz, és nem egyeznek. Mentés után egyezni fognak.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Ebben a fejezetben semmi sem jelölhető meg, ezért a bejegyzés az '
+      'elején nyílik meg.';
+
+  @override
+  String get epubContentsEmpty =>
+      'A tartalomjegyzékhez legalább egy bejegyzés kell.';
+
+  @override
+  String epubContentsLevel(int level) => '$level. szint';
 
   @override
   String get shelfDescriptionMore => 'Több megjelenítése';

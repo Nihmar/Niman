@@ -29,6 +29,7 @@ final class LocalBookActions extends StatelessWidget {
     required this.onToggleRead,
     this.onEditDetails,
     this.onSetCover,
+    this.rewriteBar,
     super.key,
   });
 
@@ -64,6 +65,9 @@ final class LocalBookActions extends StatelessWidget {
 
   /// Asks for a cover for the book; null when it cannot be given one.
   final VoidCallback? onSetCover;
+
+  /// Why the book would not take either now: the two are greyed with it.
+  final String? rewriteBar;
 
   @override
   Widget build(BuildContext context) {
@@ -121,20 +125,21 @@ final class LocalBookActions extends StatelessWidget {
             child: Text(AppStrings.shelfReadAgain),
           ),
         if (edit != null)
-          TextButton(
-            key: const Key('local-book-edit-details'),
-            onPressed: ready ? edit : null,
-            child: Text(AppStrings.epubDetailsMenu),
-          ),
+          _rewrite('local-book-edit-details', AppStrings.epubDetailsMenu, edit),
         if (cover != null)
-          TextButton(
-            key: const Key('local-book-set-cover'),
-            onPressed: ready ? cover : null,
-            child: Text(AppStrings.epubCoverMenu),
-          ),
+          _rewrite('local-book-set-cover', AppStrings.epubCoverMenu, cover),
       ],
     );
   }
+
+  Widget _rewrite(String key, String label, VoidCallback run) => Tooltip(
+    message: rewriteBar ?? '',
+    child: TextButton(
+      key: Key(key),
+      onPressed: ready && rewriteBar == null ? run : null,
+      child: Text(label),
+    ),
+  );
 }
 
 // The longest of the labels a button may have takes its place all the time.

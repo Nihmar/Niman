@@ -736,6 +736,58 @@ final class GalicianStrings extends Strings {
       'Saír do editor. Se hai cambios, ti decides que se fai con eles.';
 
   @override
+  String get epubReplaceTitle => 'Substituír no libro';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      '${hits == 1 ? '1 resultado' : '$hits resultados'} en '
+      '${chapters == 1 ? '1 capítulo' : '$chapters capítulos'}';
+
+  @override
+  String epubReplaceChosen(int count) =>
+      count == 1 ? '1 escollido' : '$count escollidos';
+
+  @override
+  String get epubReplaceChooseAll => 'Escoller todos os resultados';
+
+  @override
+  String get epubReplaceScope =>
+      'Búscase en títulos, parágrafos, elementos de lista, citas e notas ao '
+      'pé; non en táboas nin código.';
+
+  @override
+  String epubReplaceButton(int count) =>
+      count == 1 ? 'Substituír o escollido' : 'Substituír os $count escollidos';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '“$before” pasa a ser “$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Substituídos: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Non substituídos: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'en texto que non se pode editar';
+
+  @override
+  String get epubReplaceWhyChanged => 'o texto cambiou mentres tanto';
+
+  @override
+  String get epubReplaceWhyEmpties => 'non quedaría nada do parágrafo';
+
+  @override
+  String get epubReplaceWhyLink => 'unha ligazón quedaría sen texto';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'as palabras non se poden escribir aí';
+
+  @override
+  String get epubReplaceWhyUnopened => 'non se puido abrir o capítulo';
+
+  @override
   String get epubLockBytes =>
       'o seu texto non se pode volver escribir byte a byte';
 
@@ -993,6 +1045,9 @@ final class GalicianStrings extends Strings {
   String get epubCoverChoose => 'Escoller unha imaxe…';
 
   @override
+  String get epubCoverFromLibrary => 'Da biblioteca…';
+
+  @override
   String get epubCoverPaste => 'Pegar unha imaxe';
 
   @override
@@ -1063,6 +1118,9 @@ final class GalicianStrings extends Strings {
       'Escribe un código de lingua, por exemplo gl, en ou pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identificador: $id';
+
+  @override
   String get epubDetailsSubjects => 'Temas';
 
   @override
@@ -1075,6 +1133,54 @@ final class GalicianStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Gardado no libro. O libro tal como era está no lixo.';
+
+  @override
+  String get epubContentsDamaged =>
+      'O índice deste libro está nun ficheiro con erros e non se pode editar.';
+
+  @override
+  String get epubContentsEdit => 'Editar o índice';
+
+  @override
+  String get epubContentsNone => 'Este libro non ten índice.';
+
+  @override
+  String get epubContentsAddHere => 'Engadir unha entrada aquí';
+
+  @override
+  String get epubContentsFind => 'Atopar os títulos no texto';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'O texto non ten títulos que non estean xa no índice.';
+
+  @override
+  String get epubContentsNote =>
+      'Quitar unha entrada non quita o capítulo: o texto, os resaltados e as '
+      'ligazóns quedan onde están.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Non se amosa ao ler: non ten título ou non abre nada.';
+
+  @override
+  String get epubContentsFromText => 'Do texto';
+
+  @override
+  String get epubContentsDiffers =>
+      'Este libro ten dous índices, para lectores novos e para antigos, e '
+      'non din o mesmo. Unha vez gardados, si.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Neste capítulo non se pode marcar nada, así que a entrada se abre no '
+      'seu comezo.';
+
+  @override
+  String get epubContentsEmpty => 'Un índice precisa polo menos unha entrada.';
+
+  @override
+  String epubContentsLevel(int level) => 'Nivel $level';
 
   @override
   String get shelfDescriptionMore => 'Amosar máis';

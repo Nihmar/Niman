@@ -13,11 +13,15 @@ import 'package:niman/src/annotations/annotation_mark.dart';
 import 'package:niman/src/annotations/file_verdict.dart';
 import 'package:niman/src/annotations/verdict_notes.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/epub/draft/epub_drafts.dart';
+import 'package:niman/src/epub/rewrite/epub_rewrite.dart';
+import 'package:niman/src/epub/rewrite/epub_rewrite_result.dart';
 import 'package:niman/src/opds/download/book_origins.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/shelf/book/local_book.dart';
 import 'package:niman/src/shelf/book/local_book_batch.dart';
 import 'package:niman/src/shelf/book/local_book_source.dart';
+import 'package:niman/src/shelf/book_kind.dart';
 import 'package:niman/src/shelf/grid/shelf_read_state.dart';
 import 'package:niman/src/shelf/library_shelf.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
@@ -36,7 +40,8 @@ final class LibraryLocalBooks implements LocalBookSource, LocalBookBatch {
   /// it saves first, or it would write its copy back over the change); not for
   /// a note that is made. [onWritten] runs after a write, or once after the
   /// writes of a batch, with the notes that were there: one that was made is
-  /// not among them. [today] is the day a book is marked as read.
+  /// not among them. [today] is the day a book is marked as read, and
+  /// [drafts] is where the changes of a book's text wait to be saved.
   new({
     required this.shelf,
     required this.verdicts,
@@ -44,6 +49,7 @@ final class LibraryLocalBooks implements LocalBookSource, LocalBookBatch {
     this.beforeWrite,
     this.onWritten,
     this.today = DateTime.now,
+    this.drafts = const EpubDrafts.device(),
   });
 
   /// The library's Shelf.
@@ -63,6 +69,9 @@ final class LibraryLocalBooks implements LocalBookSource, LocalBookBatch {
   /// Today, local time.
   final DateTime Function() today;
 
+  /// The changes of the books' texts that are not saved yet.
+  final EpubDrafts drafts;
+
   final bool Function() _annotates;
   Future<void> _tail = Future<void>.value();
 
@@ -76,12 +85,15 @@ final class LibraryLocalBooks implements LocalBookSource, LocalBookBatch {
     final book = (await shelf.queries.byPaths([path]))[path];
     if (book == null) return null;
     final notes = annotates ? await verdicts() : null;
-    final (place, origin, companions) = await (
+    final (place, origin, companions, bar) = await (
       ReadingPositions(shelf.root).entryOf(path),
       BookOrigins(shelf.root).originOf(path),
       notes == null
           ? Future.value(const <String>[])
           : notes.companions.of(path),
+      book.kind == BookKind.epub
+          ? rewriteBarOf(path)
+          : Future<EpubNotRewritten?>.value(),
     ).wait;
     var verdict = FileVerdict.none;
     var marks = const <AnnotationMark>[];
@@ -103,8 +115,18 @@ final class LibraryLocalBooks implements LocalBookSource, LocalBookBatch {
       companion: companions.firstOrNull,
       catalogId: origin?.catalogId,
       marks: marks,
+      rewriteBar: bar,
     );
   }
+
+  @override
+  Stream<void> changesOf(String path) => EpubDrafts.changes.where(
+    (draft) => draft.root == shelf.root && draft.path == path,
+  );
+
+  @override
+  Future<EpubNotRewritten?> rewriteBarOf(String path) =>
+      epubRewriteBar(root: shelf.root, relativePath: path, drafts: drafts);
 
   @override
   Future<String?> describe(ShelfBook book) async =>

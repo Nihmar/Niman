@@ -743,6 +743,57 @@ final class DutchStrings extends Strings {
       'De editor verlaten. Als er wijzigingen zijn, kies je wat ermee gebeurt.';
 
   @override
+  String get epubReplaceTitle => 'Vervangen in het boek';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      '${hits == 1 ? '1 resultaat' : '$hits resultaten'} in '
+      '${chapters == 1 ? '1 hoofdstuk' : '$chapters hoofdstukken'}';
+
+  @override
+  String epubReplaceChosen(int count) => '$count gekozen';
+
+  @override
+  String get epubReplaceChooseAll => 'Alle resultaten kiezen';
+
+  @override
+  String get epubReplaceScope =>
+      'Er wordt gezocht in koppen, alinea’s, lijstitems, citaten en '
+      'voetnoten; niet in tabellen en code.';
+
+  @override
+  String epubReplaceButton(int count) => 'De $count gekozen vervangen';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '“$before” wordt “$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Vervangen: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Niet vervangen: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'in tekst die niet kan worden bewerkt';
+
+  @override
+  String get epubReplaceWhyChanged => 'de tekst is intussen gewijzigd';
+
+  @override
+  String get epubReplaceWhyEmpties => 'er zou niets van de alinea overblijven';
+
+  @override
+  String get epubReplaceWhyLink => 'een link zou zonder tekst achterblijven';
+
+  @override
+  String get epubReplaceWhyUnwritable =>
+      'de woorden kunnen daar niet worden geschreven';
+
+  @override
+  String get epubReplaceWhyUnopened => 'het hoofdstuk kon niet worden geopend';
+
+  @override
   String get epubLockBytes =>
       'de tekst kan niet byte voor byte worden teruggeschreven';
 
@@ -1012,6 +1063,9 @@ final class DutchStrings extends Strings {
   String get epubCoverChoose => 'Een afbeelding kiezen…';
 
   @override
+  String get epubCoverFromLibrary => 'Uit de bibliotheek…';
+
+  @override
   String get epubCoverPaste => 'Een afbeelding plakken';
 
   @override
@@ -1082,6 +1136,9 @@ final class DutchStrings extends Strings {
       'Schrijf een taalcode, bijvoorbeeld nl, en of pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identificatie: $id';
+
+  @override
   String get epubDetailsSubjects => 'Onderwerpen';
 
   @override
@@ -1094,6 +1151,57 @@ final class DutchStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Opgeslagen in het boek. Het boek zoals het was staat in de prullenbak.';
+
+  @override
+  String get epubContentsDamaged =>
+      'De inhoudsopgave van dit boek staat in een bestand met fouten en kan '
+      'niet worden bewerkt.';
+
+  @override
+  String get epubContentsEdit => 'Inhoud bewerken';
+
+  @override
+  String get epubContentsNone => 'Dit boek heeft geen inhoudsopgave.';
+
+  @override
+  String get epubContentsAddHere => 'Hier een item toevoegen';
+
+  @override
+  String get epubContentsFind => 'De koppen in de tekst zoeken';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'De tekst heeft geen koppen die niet al in de inhoud staan.';
+
+  @override
+  String get epubContentsNote =>
+      'Een item verwijderen verwijdert het hoofdstuk niet: de tekst, de '
+      'markeringen en de links blijven waar ze zijn.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Niet zichtbaar tijdens het lezen: het heeft geen titel of niets om te '
+      'openen.';
+
+  @override
+  String get epubContentsFromText => 'Uit de tekst';
+
+  @override
+  String get epubContentsDiffers =>
+      'Dit boek heeft twee inhoudsopgaven, voor nieuwere en voor oudere '
+      'lezers, en ze zeggen niet hetzelfde. Na het opslaan wel.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'In dit hoofdstuk kan niets worden gemarkeerd, dus het item opent bij '
+      'het begin ervan.';
+
+  @override
+  String get epubContentsEmpty =>
+      'Een inhoudsopgave heeft minstens één item nodig.';
+
+  @override
+  String epubContentsLevel(int level) => 'Niveau $level';
 
   @override
   String get shelfDescriptionMore => 'Meer tonen';

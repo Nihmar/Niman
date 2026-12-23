@@ -35,6 +35,7 @@ import 'package:niman/src/ui/epub_pane_state.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/full_screen.dart';
+import 'package:niman/src/ui/shelf/rewrite/open_book_rewrite.dart';
 
 export 'package:niman/src/epub/epub_cache_dir.dart' show epubCacheDir;
 export 'package:niman/src/ui/epub_pane_state.dart' show EpubPaneState;
@@ -58,6 +59,7 @@ final class EpubPane extends StatefulWidget {
     this.linkType = LinkType.wikilink,
     this.onAnnotate,
     this.onConvert,
+    this.onRewrite,
     this.marks,
     this.fullScreen,
     this.readAloud,
@@ -127,6 +129,9 @@ final class EpubPane extends StatefulWidget {
 
   /// Converts the book into notes (#1138); offered once it is read.
   final VoidCallback? onConvert;
+
+  /// Edits the book's details or sets its cover (#1538); null offers neither.
+  final ValueChanged<BookRewrite>? onRewrite;
 
   /// Where the library's files were annotated (#285): the paragraphs a
   /// companion note points at are marked, and a tap opens the note. Null

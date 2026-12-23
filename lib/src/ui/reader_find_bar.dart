@@ -63,6 +63,34 @@ final class ReaderFindFocus extends ChangeNotifier {
   }
 }
 
+/// Something else a reader does with what it finds, as the bar's button for
+/// it: pressable, or greyed when `run` is null, with what it does or why it
+/// cannot in `tooltip`.
+typedef ReaderFindAction = ({
+  Key key,
+  IconData icon,
+  String tooltip,
+  VoidCallback? run,
+});
+
+/// The button of a [ReaderFindAction].
+final class ReaderFindActionButton extends StatelessWidget {
+  /// The button of [action].
+  const new(this.action, {super.key});
+
+  /// What it does.
+  final ReaderFindAction action;
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+    key: action.key,
+    tooltip: action.tooltip,
+    icon: Icon(action.icon),
+    visualDensity: VisualDensity.compact,
+    onPressed: action.run,
+  );
+}
+
 /// The find bar of a reader, over [source]; [onClose] puts it away, and
 /// [onList], where there is one, opens the list of every hit.
 ///
@@ -78,8 +106,12 @@ final class ReaderFindBar extends StatefulWidget {
     required this.onClose,
     required this.focus,
     this.onList,
+    this.action,
     super.key,
   });
+
+  /// From how wide a bar has room for [action].
+  static const double roomForAction = 480;
 
   /// The search it shows and drives.
   final ReaderFindSource source;
@@ -89,6 +121,10 @@ final class ReaderFindBar extends StatefulWidget {
 
   /// Opens the list of every hit; null where the reader has none.
   final VoidCallback? onList;
+
+  /// What else the reader does with the words, where the bar is
+  /// [roomForAction] wide; null where there is nothing.
+  final ReaderFindAction? action;
 
   /// Where the reader asks for the field to take the keyboard.
   final ReaderFindFocus focus;
@@ -167,73 +203,87 @@ final class _ReaderFindBarState extends State<ReaderFindBar> {
     final source = widget.source;
     return Material(
       color: theme.colorScheme.surfaceContainer,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-        child: ListenableBuilder(
-          listenable: source,
-          builder: (context, _) => Row(
-            children: [
-              Expanded(
-                child: CallbackShortcuts(
-                  bindings: {
-                    const SingleActivator(LogicalKeyboardKey.escape):
-                        widget.onClose,
-                  },
-                  child: TextField(
-                    key: const Key('reader-find-field'),
-                    controller: _text,
-                    focusNode: _node,
-                    textInputAction: TextInputAction.search,
-                    decoration: InputDecoration(
-                      hintText: AppStrings.editorFindHint,
-                      isDense: true,
-                      border: InputBorder.none,
-                    ),
-                    onChanged: source.find,
-                    onSubmitted: (_) => source.next(),
-                  ),
-                ),
-              ),
-              Text(
-                _status(source),
-                key: const Key('reader-find-status'),
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-              if (widget.onList case final list?)
-                IconButton(
-                  key: const Key('reader-find-list'),
-                  tooltip: AppStrings.readerFindListTooltip,
-                  icon: const Icon(Icons.list),
-                  visualDensity: VisualDensity.compact,
-                  onPressed: source.count == 0 ? null : list,
-                ),
-              IconButton(
-                key: const Key('reader-find-previous'),
-                tooltip: AppStrings.editorFindPreviousTooltip,
-                icon: const Icon(Icons.keyboard_arrow_up),
-                visualDensity: VisualDensity.compact,
-                onPressed: source.count == 0 ? null : source.previous,
-              ),
-              IconButton(
-                key: const Key('reader-find-next'),
-                tooltip: AppStrings.editorFindNextTooltip,
-                icon: const Icon(Icons.keyboard_arrow_down),
-                visualDensity: VisualDensity.compact,
-                onPressed: source.count == 0 ? null : source.next,
-              ),
-              IconButton(
-                key: const Key('reader-find-close'),
-                tooltip: AppStrings.editorFindCloseTooltip,
-                icon: const Icon(Icons.close),
-                visualDensity: VisualDensity.compact,
-                onPressed: widget.onClose,
-              ),
-            ],
+      child: LayoutBuilder(
+        builder: (context, box) => Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          child: ListenableBuilder(
+            listenable: source,
+            builder: (context, _) => _row(
+              theme,
+              source,
+              action: box.maxWidth >= ReaderFindBar.roomForAction
+                  ? widget.action
+                  : null,
+            ),
           ),
         ),
       ),
     );
   }
+
+  Widget _row(
+    ThemeData theme,
+    ReaderFindSource source, {
+    required ReaderFindAction? action,
+  }) => Row(
+    children: [
+      Expanded(
+        child: CallbackShortcuts(
+          bindings: {
+            const SingleActivator(LogicalKeyboardKey.escape): widget.onClose,
+          },
+          child: TextField(
+            key: const Key('reader-find-field'),
+            controller: _text,
+            focusNode: _node,
+            textInputAction: TextInputAction.search,
+            decoration: InputDecoration(
+              hintText: AppStrings.editorFindHint,
+              isDense: true,
+              border: InputBorder.none,
+            ),
+            onChanged: source.find,
+            onSubmitted: (_) => source.next(),
+          ),
+        ),
+      ),
+      Text(
+        _status(source),
+        key: const Key('reader-find-status'),
+        style: theme.textTheme.labelSmall?.copyWith(
+          color: theme.colorScheme.onSurfaceVariant,
+        ),
+      ),
+      if (action != null) ReaderFindActionButton(action),
+      if (widget.onList case final list?)
+        IconButton(
+          key: const Key('reader-find-list'),
+          tooltip: AppStrings.readerFindListTooltip,
+          icon: const Icon(Icons.list),
+          visualDensity: VisualDensity.compact,
+          onPressed: source.count == 0 ? null : list,
+        ),
+      IconButton(
+        key: const Key('reader-find-previous'),
+        tooltip: AppStrings.editorFindPreviousTooltip,
+        icon: const Icon(Icons.keyboard_arrow_up),
+        visualDensity: VisualDensity.compact,
+        onPressed: source.count == 0 ? null : source.previous,
+      ),
+      IconButton(
+        key: const Key('reader-find-next'),
+        tooltip: AppStrings.editorFindNextTooltip,
+        icon: const Icon(Icons.keyboard_arrow_down),
+        visualDensity: VisualDensity.compact,
+        onPressed: source.count == 0 ? null : source.next,
+      ),
+      IconButton(
+        key: const Key('reader-find-close'),
+        tooltip: AppStrings.editorFindCloseTooltip,
+        icon: const Icon(Icons.close),
+        visualDensity: VisualDensity.compact,
+        onPressed: widget.onClose,
+      ),
+    ],
+  );
 }

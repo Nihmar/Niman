@@ -742,6 +742,59 @@ final class SpanishStrings extends Strings {
       'Salir del editor. Si hay cambios, tú decides qué se hace con ellos.';
 
   @override
+  String get epubReplaceTitle => 'Reemplazar en el libro';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      '${hits == 1 ? '1 resultado' : '$hits resultados'} en '
+      '${chapters == 1 ? '1 capítulo' : '$chapters capítulos'}';
+
+  @override
+  String epubReplaceChosen(int count) =>
+      count == 1 ? '1 elegido' : '$count elegidos';
+
+  @override
+  String get epubReplaceChooseAll => 'Elegir todos los resultados';
+
+  @override
+  String get epubReplaceScope =>
+      'Se busca en títulos, párrafos, elementos de lista, citas y notas al '
+      'pie; no en tablas ni código.';
+
+  @override
+  String epubReplaceButton(int count) =>
+      count == 1 ? 'Reemplazar el elegido' : 'Reemplazar los $count elegidos';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '“$before” pasa a ser “$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Reemplazados: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'No reemplazados: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'en texto que no se puede editar';
+
+  @override
+  String get epubReplaceWhyChanged => 'el texto ha cambiado mientras tanto';
+
+  @override
+  String get epubReplaceWhyEmpties => 'no quedaría nada del párrafo';
+
+  @override
+  String get epubReplaceWhyLink => 'un enlace se quedaría sin texto';
+
+  @override
+  String get epubReplaceWhyUnwritable =>
+      'las palabras no se pueden escribir ahí';
+
+  @override
+  String get epubReplaceWhyUnopened => 'no se pudo abrir el capítulo';
+
+  @override
   String get epubLockBytes =>
       'su texto no se puede volver a escribir byte a byte';
 
@@ -1000,6 +1053,9 @@ final class SpanishStrings extends Strings {
   String get epubCoverChoose => 'Elegir una imagen…';
 
   @override
+  String get epubCoverFromLibrary => 'De la biblioteca…';
+
+  @override
   String get epubCoverPaste => 'Pegar una imagen';
 
   @override
@@ -1070,6 +1126,9 @@ final class SpanishStrings extends Strings {
       'Escribe un código de idioma, por ejemplo es, en o pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identificador: $id';
+
+  @override
   String get epubDetailsSubjects => 'Temas';
 
   @override
@@ -1082,6 +1141,55 @@ final class SpanishStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Guardado en el libro. El libro tal como era está en la papelera.';
+
+  @override
+  String get epubContentsDamaged =>
+      'El índice de este libro está en un archivo con errores y no se puede '
+      'editar.';
+
+  @override
+  String get epubContentsEdit => 'Editar el índice';
+
+  @override
+  String get epubContentsNone => 'Este libro no tiene índice.';
+
+  @override
+  String get epubContentsAddHere => 'Añadir una entrada aquí';
+
+  @override
+  String get epubContentsFind => 'Buscar los encabezados en el texto';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'El texto no tiene encabezados que no estén ya en el índice.';
+
+  @override
+  String get epubContentsNote =>
+      'Quitar una entrada no quita el capítulo: el texto, los resaltados y '
+      'los enlaces se quedan donde están.';
+
+  @override
+  String get epubContentsNotShown =>
+      'No se muestra al leer: no tiene título o no abre nada.';
+
+  @override
+  String get epubContentsFromText => 'Del texto';
+
+  @override
+  String get epubContentsDiffers =>
+      'Este libro tiene dos índices, para lectores nuevos y para antiguos, y '
+      'no dicen lo mismo. Una vez guardados, sí.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'En este capítulo no se puede marcar nada, así que la entrada se abre '
+      'en su comienzo.';
+
+  @override
+  String get epubContentsEmpty => 'Un índice necesita al menos una entrada.';
+
+  @override
+  String epubContentsLevel(int level) => 'Nivel $level';
 
   @override
   String get shelfDescriptionMore => 'Mostrar más';

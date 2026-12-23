@@ -736,6 +736,57 @@ final class SwedishStrings extends Strings {
       'dem.';
 
   @override
+  String get epubReplaceTitle => 'Ersätt i boken';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      '${hits == 1 ? '1 träff' : '$hits träffar'} i '
+      '${chapters == 1 ? '1 kapitel' : '$chapters kapitel'}';
+
+  @override
+  String epubReplaceChosen(int count) => count == 1 ? '1 vald' : '$count valda';
+
+  @override
+  String get epubReplaceChooseAll => 'Välj alla träffar';
+
+  @override
+  String get epubReplaceScope =>
+      'Sökningen gäller rubriker, stycken, listpunkter, citat och fotnoter; '
+      'inte tabeller och kod.';
+
+  @override
+  String epubReplaceButton(int count) =>
+      count == 1 ? 'Ersätt den valda' : 'Ersätt de $count valda';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '”$before” blir ”$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Ersatta: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Inte ersatta: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'i text som inte kan redigeras';
+
+  @override
+  String get epubReplaceWhyChanged => 'texten har ändrats under tiden';
+
+  @override
+  String get epubReplaceWhyEmpties => 'inget skulle bli kvar av stycket';
+
+  @override
+  String get epubReplaceWhyLink => 'en länk skulle stå utan text';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'orden kan inte skrivas där';
+
+  @override
+  String get epubReplaceWhyUnopened => 'kapitlet kunde inte öppnas';
+
+  @override
   String get epubLockBytes => 'texten kan inte skrivas tillbaka byte för byte';
 
   @override
@@ -994,6 +1045,9 @@ final class SwedishStrings extends Strings {
   String get epubCoverChoose => 'Välj en bild…';
 
   @override
+  String get epubCoverFromLibrary => 'Från biblioteket…';
+
+  @override
   String get epubCoverPaste => 'Klistra in en bild';
 
   @override
@@ -1062,6 +1116,9 @@ final class SwedishStrings extends Strings {
       'Skriv en språkkod, till exempel sv, en eller pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifierare: $id';
+
+  @override
   String get epubDetailsSubjects => 'Ämnen';
 
   @override
@@ -1074,6 +1131,56 @@ final class SwedishStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Sparad i boken. Boken som den var ligger i papperskorgen.';
+
+  @override
+  String get epubContentsDamaged =>
+      'Bokens innehållsförteckning ligger i en fil med fel och kan inte '
+      'redigeras.';
+
+  @override
+  String get epubContentsEdit => 'Redigera innehållet';
+
+  @override
+  String get epubContentsNone =>
+      'Den här boken har ingen innehållsförteckning.';
+
+  @override
+  String get epubContentsAddHere => 'Lägg till en post här';
+
+  @override
+  String get epubContentsFind => 'Hitta rubrikerna i texten';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Texten har inga rubriker som inte redan finns i innehållet.';
+
+  @override
+  String get epubContentsNote =>
+      'Att ta bort en post tar inte bort kapitlet: texten, markeringarna och '
+      'länkarna stannar där de är.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Visas inte vid läsning: den har ingen titel eller inget att öppna.';
+
+  @override
+  String get epubContentsFromText => 'Från texten';
+
+  @override
+  String get epubContentsDiffers =>
+      'Boken har två innehållsförteckningar, för nyare och för äldre läsare, '
+      'och de säger inte samma sak. När de har sparats gör de det.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Inget i det här kapitlet kan märkas, så posten öppnas vid dess början.';
+
+  @override
+  String get epubContentsEmpty =>
+      'En innehållsförteckning behöver minst en post.';
+
+  @override
+  String epubContentsLevel(int level) => 'Nivå $level';
 
   @override
   String get shelfDescriptionMore => 'Visa mer';

@@ -651,6 +651,51 @@ final class JapaneseStrings extends Strings {
   String get epubEditCancelTooltip => '編集を終了します。変更がある場合は、その扱いを選べます。';
 
   @override
+  String get epubReplaceTitle => '本の中で置換';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) => '$chapters 章に $hits 件';
+
+  @override
+  String epubReplaceChosen(int count) => '$count 件を選択';
+
+  @override
+  String get epubReplaceChooseAll => 'すべての結果を選択';
+
+  @override
+  String get epubReplaceScope => '見出し、段落、リスト項目、引用、脚注を検索します。表とコードは検索しません。';
+
+  @override
+  String epubReplaceButton(int count) => '選択した $count 件を置換';
+
+  @override
+  String epubReplaceRow(String before, String after) => '「$before」を「$after」に';
+
+  @override
+  String epubReplaceDone(int count) => '置換: $count 件。';
+
+  @override
+  String epubReplaceLeft(int count) => '未置換: $count 件';
+
+  @override
+  String get epubReplaceWhyLocked => '編集できないテキストの中';
+
+  @override
+  String get epubReplaceWhyChanged => 'その間にテキストが変わりました';
+
+  @override
+  String get epubReplaceWhyEmpties => '段落に何も残らなくなります';
+
+  @override
+  String get epubReplaceWhyLink => 'リンクのテキストがなくなります';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'その場所には書き込めません';
+
+  @override
+  String get epubReplaceWhyUnopened => '章を開けませんでした';
+
+  @override
   String get epubLockBytes => '本文をバイト単位で元どおりに書き戻せない';
 
   @override
@@ -869,6 +914,9 @@ final class JapaneseStrings extends Strings {
   String get epubCoverChoose => '画像を選択…';
 
   @override
+  String get epubCoverFromLibrary => 'ライブラリから…';
+
+  @override
   String get epubCoverPaste => '画像を貼り付け';
 
   @override
@@ -931,6 +979,9 @@ final class JapaneseStrings extends Strings {
   String get epubDetailsLanguageWrong => 'ja、en、pt-BR のような言語コードを入力してください。';
 
   @override
+  String epubDetailsIdentifier(String id) => '識別子: $id';
+
+  @override
   String get epubDetailsSubjects => '件名';
 
   @override
@@ -941,6 +992,46 @@ final class JapaneseStrings extends Strings {
 
   @override
   String get epubDetailsSavedTrash => '本に保存しました。元の本はゴミ箱にあります。';
+
+  @override
+  String get epubContentsDamaged => 'この本の目次は誤りのあるファイルに入っているため、編集できません。';
+
+  @override
+  String get epubContentsEdit => '目次を編集';
+
+  @override
+  String get epubContentsNone => 'この本には目次がありません。';
+
+  @override
+  String get epubContentsAddHere => 'ここに項目を追加';
+
+  @override
+  String get epubContentsFind => '本文の見出しを探す';
+
+  @override
+  String get epubContentsNoHeadings => '目次にまだない見出しは本文にありません。';
+
+  @override
+  String get epubContentsNote => '項目を削除しても章は削除されません。本文、ハイライト、リンクは元の場所に残ります。';
+
+  @override
+  String get epubContentsNotShown => '読書中は表示されません：タイトルがないか、開く場所がありません。';
+
+  @override
+  String get epubContentsFromText => '本文から';
+
+  @override
+  String get epubContentsDiffers =>
+      'この本には新しいリーダー用と古いリーダー用の2つの目次があり、内容が一致していません。保存すると同じになります。';
+
+  @override
+  String get epubContentsOnlyStart => 'この章の中には印を付けられないため、項目は章の先頭を開きます。';
+
+  @override
+  String get epubContentsEmpty => '目次には少なくとも1つの項目が必要です。';
+
+  @override
+  String epubContentsLevel(int level) => 'レベル $level';
 
   @override
   String get shelfDescriptionMore => 'もっと見る';

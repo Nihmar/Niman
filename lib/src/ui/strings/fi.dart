@@ -728,6 +728,55 @@ final class FinnishStrings extends Strings {
       'tehdään.';
 
   @override
+  String get epubReplaceTitle => 'Korvaa kirjassa';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Osumia: $hits · lukuja: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'valittu: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Valitse kaikki osumat';
+
+  @override
+  String get epubReplaceScope =>
+      'Haku kattaa otsikot, kappaleet, luettelokohdat, lainaukset ja '
+      'alaviitteet, ei taulukoita eikä koodia.';
+
+  @override
+  String epubReplaceButton(int count) => 'Korvaa valitut ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '”$before” muuttuu muotoon ”$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Korvattu: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Ei korvattu: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'tekstissä, jota ei voi muokata';
+
+  @override
+  String get epubReplaceWhyChanged => 'teksti muuttui sillä välin';
+
+  @override
+  String get epubReplaceWhyEmpties => 'kappaleesta ei jäisi mitään';
+
+  @override
+  String get epubReplaceWhyLink => 'linkki jäisi ilman tekstiä';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'sanoja ei voi kirjoittaa siihen';
+
+  @override
+  String get epubReplaceWhyUnopened => 'lukua ei voitu avata';
+
+  @override
   String get epubLockBytes =>
       'sen tekstiä ei voi kirjoittaa takaisin tavu tavulta';
 
@@ -986,6 +1035,9 @@ final class FinnishStrings extends Strings {
   String get epubCoverChoose => 'Valitse kuva…';
 
   @override
+  String get epubCoverFromLibrary => 'Kirjastosta…';
+
+  @override
   String get epubCoverPaste => 'Liitä kuva';
 
   @override
@@ -1054,6 +1106,9 @@ final class FinnishStrings extends Strings {
       'Kirjoita kielikoodi, esimerkiksi fi, en tai pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Tunniste: $id';
+
+  @override
   String get epubDetailsSubjects => 'Aiheet';
 
   @override
@@ -1066,6 +1121,55 @@ final class FinnishStrings extends Strings {
   @override
   String get epubDetailsSavedTrash =>
       'Tallennettu kirjaan. Kirja entisessä muodossaan on roskakorissa.';
+
+  @override
+  String get epubContentsDamaged =>
+      'Tämän kirjan sisällysluettelo on virheellisessä tiedostossa, eikä '
+      'sitä voi muokata.';
+
+  @override
+  String get epubContentsEdit => 'Muokkaa sisällystä';
+
+  @override
+  String get epubContentsNone => 'Tässä kirjassa ei ole sisällysluetteloa.';
+
+  @override
+  String get epubContentsAddHere => 'Lisää kohta tähän';
+
+  @override
+  String get epubContentsFind => 'Etsi otsikot tekstistä';
+
+  @override
+  String get epubContentsNoHeadings =>
+      'Tekstissä ei ole otsikoita, joita ei jo olisi sisällyksessä.';
+
+  @override
+  String get epubContentsNote =>
+      'Kohdan poistaminen ei poista lukua: teksti, korostukset ja linkit '
+      'pysyvät paikoillaan.';
+
+  @override
+  String get epubContentsNotShown =>
+      'Ei näy luettaessa: sillä ei ole otsikkoa tai mitään avattavaa.';
+
+  @override
+  String get epubContentsFromText => 'Tekstistä';
+
+  @override
+  String get epubContentsDiffers =>
+      'Tässä kirjassa on kaksi sisällysluetteloa, uudemmille ja vanhemmille '
+      'lukulaitteille, eivätkä ne täsmää. Tallennettuina ne täsmäävät.';
+
+  @override
+  String get epubContentsOnlyStart =>
+      'Tässä luvussa ei voi merkitä mitään, joten kohta avautuu sen alusta.';
+
+  @override
+  String get epubContentsEmpty =>
+      'Sisällysluettelossa on oltava vähintään yksi kohta.';
+
+  @override
+  String epubContentsLevel(int level) => 'Taso $level';
 
   @override
   String get shelfDescriptionMore => 'Näytä enemmän';
