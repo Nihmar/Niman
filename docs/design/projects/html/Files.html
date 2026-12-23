@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is on disk</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Literata:opsz,wght@7..72,400;7..72,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1B1D21}
+a{color:#8FB0F0}
+.app{width:1440px;height:1000px;box-sizing:border-box;overflow:hidden;background:#1B1D21;color:#F2EDE5;font:14px/1.45 Inter, 'Segoe UI', system-ui, sans-serif}
+
+.s1{display: flex; gap: 28px; align-items: flex-start}
+.s2{flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px}
+.s3{margin: 0; font: 500 14px 'JetBrains Mono', Consolas, monospace}
+.s4{margin: 0; font-size: 13px; color: #B0ACA4; min-height: 38px}
+.s5{background: #23262B; border-radius: 12px; padding: 16px 18px; font: 400 13px/1.6 'JetBrains Mono', Consolas, monospace; white-space: pre; overflow: hidden; color: #F2EDE5}
+.s6{color: #8FB0F0}
+.s7{color: #B0ACA4}
+</style>
+</head>
+<body>
+<div class="app">
+<div style="padding: 44px 56px; display: flex; flex-direction: column; gap: 26px"><h1 style="margin: 0; font-size: 28px; font-weight: 600">Everything stays in files that read without Niman</h1>
+<div class="s1"><section class="s2"><h2 class="s3">Projects/</h2>
+<p class="s4">In blue, the project notes. The series is a project that holds others.</p><div class="s5">Projects/
+└ The Orsa Cycle/
+  ├ <span class="s6">The Orsa Cycle.md</span>
+  ├ World/
+  └ The Tides of Orsa/
+    ├ <span class="s6">The Tides of Orsa.md</span>
+    ├ Manuscript.md
+    ├ Scenes/
+    ├ Characters/
+    └ World/
+      ├ Calendar of the Tides.md
+      └ Islanders’ reckoning.md</div></section>
+<section class="s2"><h2 class="s3">The Tides of Orsa.md</h2>
+<p class="s4">The project note: its type, its goal and what its book says of itself.</p><div class="s5"><span class="s7">---</span>
+type: project
+project: Novel
+goal: 80000
+author: Ada Rossi
+cover: cover.jpg
+calendar: "[[Calendar of the Tides]]"
+<span class="s6">part_of: "[[The Orsa Cycle]]"</span>
+<span class="s7">---</span>
+A lighthouse goes dark, and the
+keeper’s daughter goes to find
+out why.</div></section>
+<section class="s2"><h2 class="s3">Manuscript.md</h2>
+<p class="s4">The plot: headings are chapters, lines are scenes. Moving a scene moves a line.</p><div class="s5"><span class="s7">---</span>
+type: manuscript
+<span class="s7">---</span>
+<span class="s6">## The dead lamp</span>
+- [[The lighthouse goes dark]]
+- [[Arrival at Port Cinder]]
+- [[Her father’s letter]]
+
+<span class="s6">## Low water</span>
+- [[The salt market]]
+- [[Nerina lies]]
+- [[Down into the library]]</div></section>
+</div>
+<div class="s1"><section class="s2"><h2 class="s3">The shipwreck.md</h2>
+<p class="s4">A scene. Its date is in numbers, always in the main calendar.</p><div class="s5"><span class="s7">---</span>
+type: scene
+<span class="s6">when: 305-02-21</span>
+pov: "[[Teo Varga]]"
+characters: ["[[Teo Varga]]"]
+place: "[[Open sea]]"
+status: draft
+<span class="s7">---</span>
+The wheel spun free…</div></section>
+<section class="s2"><h2 class="s3">The harbour closes.md</h2>
+<p class="s4">An event: on the timeline, never in the manuscript.</p><div class="s5"><span class="s7">---</span>
+type: event
+<span class="s6">when: 312-08-18</span>
+place: "[[Port Cinder]]"
+<span class="s7">---</span>
+The council chains the harbour.</div></section>
+<section class="s2"><h2 class="s3">Calendar of the Tides.md</h2>
+<p class="s4">The main calendar. Without one, the real calendar applies.</p><div class="s5"><span class="s7">---</span>
+type: story-calendar
+months:
+  - Sowing 36
+  - Wind 36
+  - Sun 36
+  <span class="s7">… 7 more</span>
+week: [First, High, Dead]
+era: "after the Founding"
+<span class="s7">---</span></div></section>
+</div></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The view block</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Literata:opsz,wght@7..72,400;7..72,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1B1D21}
+a{color:#8FB0F0}
+.app{width:1440px;height:900px;box-sizing:border-box;overflow:hidden;background:#1B1D21;color:#F2EDE5;font:14px/1.45 Inter, 'Segoe UI', system-ui, sans-serif}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.s1{background: none; color: #B0ACA4; width: 36px; height: 36px; border: 0; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 0}
+.s2{flex: 0 0 auto; display: block}
+.s3{display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 28px; align-items: start}
+.s4{background: #1B1D21; border-radius: 10px; padding: 16px 18px; font: 400 13px/1.7 'JetBrains Mono', Consolas, monospace; white-space: pre}
+.s5{color: #B0ACA4}
+.s6{color: #8FB0F0}
+.s7{text-align: left; height: 32px; font-size: 12px; font-weight: 500; color: #B0ACA4; border-bottom: 1px solid #4A4F59}
+.s8{height: 34px; border-bottom: 1px solid #363B44; padding-right: 12px; color: #8FB0F0}
+.s9{height: 34px; border-bottom: 1px solid #363B44; padding-right: 12px; color: #F2EDE5}
+.s10{display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #8FB0F0; white-space: nowrap}
+.s11{width: 8px; height: 8px; border-radius: 4px; box-sizing: border-box; background: #8FB0F0}
+.s12{height: 34px; border-bottom: 1px solid #363B44; padding-right: 12px; color: #B0ACA4}
+.s13{display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #D8A56B; white-space: nowrap}
+.s14{width: 8px; height: 8px; border-radius: 4px; box-sizing: border-box; background: #D8A56B}
+.s15{display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #B0ACA4; white-space: nowrap}
+.s16{width: 8px; height: 8px; border-radius: 4px; box-sizing: border-box; border: 1.5px solid #B0ACA4}
+.s17{display: flex; gap: 12px}
+.s18{flex: 1; background: #2C3037; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px}
+.s19{width: 100%; height: 96px; border-radius: 12px; background: #363B44; display: flex; align-items: center; justify-content: center; color: #B0ACA4; font-size: 12px; flex: 0 0 auto}
+.s20{font-weight: 500}
+.s21{font-size: 12px; color: #B0ACA4}
+.s22{flex: 1; background: #2C3037; border-radius: 10px; padding: 14px}
+.s23{font-size: 24px; font-weight: 600}
+</style>
+</head>
+<body>
+<div class="app">
+<div style="display: flex; width: 100%; height: 100%"><nav aria-label="Places" style="width: 48px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 44px 0 10px; box-sizing: border-box"><button class="s1" aria-label="Home"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-6v-6h-4v6H4z"></path></svg></button>
+<button class="s1" aria-label="Notes"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"></path></svg></button>
+<button aria-label="Projects" style="background: #363B44; color: #8FB0F0; width: 36px; height: 36px; border: 0; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 0"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v6H4zM13 5h7v14h-7zM4 13h7v6H4z"></path></svg></button>
+<button class="s1" aria-label="Todo"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 12l3 3 5-6"></path></svg></button>
+<button class="s1" aria-label="Journal"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"></path></svg></button>
+<button class="s1" aria-label="Books"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5V18c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6zM12 6v13"></path></svg></button>
+<button class="s1" aria-label="Search"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5a6 6 0 1 0 0 12a6 6 0 0 0 0-12zM20 20l-4.6-4.6"></path></svg></button>
+</nav>
+<main style="flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 0 4px 4px"><div style="height: 38px; flex: 0 0 auto; display: flex; align-items: center; gap: 4px; padding: 0 6px"><div style="border: 1px solid #587CD3; background: #23262B; color: #F2EDE5; height: 30px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 7px; font-size: 13px; white-space: nowrap">The Tides of Orsa<svg class="s2" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></div><span style="color: #B0ACA4; padding: 0 6px"><svg class="s2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></div><div style="flex: 1; min-height: 0; background: #23262B; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column"><div style="padding: 22px 36px; display: flex; flex-direction: column; gap: 20px"><div style="display: grid; grid-template-columns: 400px minmax(0,1fr); gap: 28px; font-size: 13px; color: #B0ACA4"><span>In the note</span><span>Drawn, in read and live</span></div><div class="s3"><div class="s4"><span class="s5">```</span><span class="s6">view</span>
+<span class="s6">find:</span> type:scene -status:done
+<span class="s6">show:</span> table
+<span class="s6">fields:</span> title, when, pov, status, words
+<span class="s6">sort:</span> when
+<span class="s5">```</span></div><div><div style="font-size: 13px; color: #B0ACA4; margin-bottom: 6px">Scenes · not done · 9</div><table class="t" style="width: 100%; font-size: 13px"><thead><tr><th class="s7" scope="col">Title</th><th class="s7" scope="col">When</th><th class="s7" scope="col">Point of view</th><th class="s7" scope="col">Status</th><th class="s7" scope="col">Words</th></tr>
+</thead><tbody><tr><td class="s8">Her father’s letter</td><td class="s9">3 Sowing 298</td><td class="s9">Ilde Marren</td><td class="s9"><span class="s10"><span class="s11"></span>Revision</span></td><td class="s12">960</td></tr>
+<tr><td class="s8">The shipwreck</td><td class="s9">21 Wind 305</td><td class="s9">Teo Varga</td><td class="s9"><span class="s13"><span class="s14"></span>Draft</span></td><td class="s12">1,310</td></tr>
+<tr><td class="s8">The salt market</td><td class="s9">17 Frost 312</td><td class="s9">Teo Varga</td><td class="s9"><span class="s10"><span class="s11"></span>Revision</span></td><td class="s12">1,720</td></tr>
+<tr><td class="s8">Nerina lies</td><td class="s9">17 Frost 312</td><td class="s9">Nerina Sall</td><td class="s9"><span class="s13"><span class="s14"></span>Draft</span></td><td class="s12">1,480</td></tr>
+<tr><td class="s8">Down into the library</td><td class="s9">19 Frost 312</td><td class="s9">Ilde Marren</td><td class="s9"><span class="s13"><span class="s14"></span>Draft</span></td><td class="s12">2,650</td></tr>
+<tr><td class="s8">The wet map</td><td class="s9">20 Frost 312</td><td class="s9">Ilde Marren</td><td class="s9"><span class="s15"><span class="s16"></span>Idea</span></td><td class="s12">0</td></tr>
+<tr><td class="s8">Teo confesses</td><td class="s9">22 Frost 312</td><td class="s9">Nerina Sall</td><td class="s9"><span class="s15"><span class="s16"></span>Idea</span></td><td class="s12">0</td></tr>
+<tr><td class="s8">The lamp relit</td><td class="s9">1 Mist 312</td><td class="s9">Ilde Marren</td><td class="s9"><span class="s15"><span class="s16"></span>Idea</span></td><td class="s12">0</td></tr>
+<tr><td class="s8">Epilogue</td><td style="height: 34px; border-bottom: 1px solid #363B44; padding-right: 12px; color: #D8A56B">No date</td><td class="s9">Teo Varga</td><td class="s9"><span class="s15"><span class="s16"></span>Idea</span></td><td class="s12">0</td></tr>
+</tbody></table>
+</div></div><div class="s3"><div class="s4"><span class="s5">```</span><span class="s6">view</span>
+<span class="s6">find:</span> type:character
+<span class="s6">show:</span> cards
+<span class="s6">fields:</span> portrait, role
+<span class="s5">```</span></div><div><div class="s17"><div class="s18"><div class="s19">Portrait</div><div><div class="s20">Ilde Marren</div><div class="s21">Protagonist</div></div></div><div class="s18"><div class="s19">Portrait</div><div><div class="s20">Teo Varga</div><div class="s21">Ally</div></div></div><div class="s18"><div class="s19">Portrait</div><div><div class="s20">Nerina Sall</div><div class="s21">Antagonist</div></div></div></div></div></div><div class="s3"><div class="s4"><span class="s5">```</span><span class="s6">view</span>
+<span class="s6">find:</span> type:scene
+<span class="s6">show:</span> counts
+<span class="s6">group:</span> status
+<span class="s5">```</span></div><div><div class="s17"><div class="s22"><div class="s23">2</div><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #A8C77A; white-space: nowrap"><span style="width: 8px; height: 8px; border-radius: 4px; box-sizing: border-box; background: #A8C77A"></span>Done</span></div><div class="s22"><div class="s23">2</div><span class="s10"><span class="s11"></span>Revision</span></div><div class="s22"><div class="s23">3</div><span class="s13"><span class="s14"></span>Draft</span></div><div class="s22"><div class="s23">4</div><span class="s15"><span class="s16"></span>Idea</span></div></div></div></div></div></div></main>
+</div>
+</div>
+</body>
+</html>
