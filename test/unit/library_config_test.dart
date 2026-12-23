@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/activity/activity_choice.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/library_config.dart';
 import 'package:niman/src/core/settings/library_settings.dart'
@@ -1000,6 +1001,39 @@ void main() {
             .copyWith(newCardsPerDay: 0)
             .toJsonMap()['newCardsPerDay'],
         0,
+      );
+    });
+
+    test("the activity answer is the library's, its writer the device's "
+        '(#1576)', () {
+      expect(LibraryConfig.defaults.activity, isNull, reason: 'never asked');
+      expect(
+        LibraryConfig.fromJsonMap(const {'activity': 'yes'}).activity,
+        isNull,
+      );
+      final config = LibraryConfig.defaults.copyWith(
+        activity: ActivityChoice(
+          on: const {ActivityKind.study},
+          since: {ActivityKind.study: DateTime(2026, 3, 10)},
+        ),
+        activityDevice: 'a1b2c3d4',
+      );
+      expect(config.libraryJsonMap()['activity'], {
+        'reading': {'on': false},
+        'study': {'on': true, 'since': '2026-03-10'},
+        'words': {'on': false},
+      });
+      expect(config.libraryJsonMap(), isNot(contains('activityDevice')));
+      expect(
+        config.deviceJsonMap(),
+        containsPair('activityDevice', 'a1b2c3d4'),
+      );
+      expect(
+        LibraryConfig.fromJsonMap({
+          ...config.libraryJsonMap(),
+          ...config.deviceJsonMap(),
+        }),
+        config,
       );
     });
 

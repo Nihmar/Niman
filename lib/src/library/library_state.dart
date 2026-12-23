@@ -850,9 +850,10 @@ final class LibraryController implements LibrarySession {
     _ops?.history.dispose();
     _ops = null;
     _sources.forgetLinks();
-    _settings.detach();
+    final recorded = _settings.detach();
     final sync = _sync;
     _sync = null;
+    await recorded;
     // A sync going now writes through the index about to close: its
     // triggers stop, and it gets a moment to finish.
     await sync?.close();
@@ -924,6 +925,7 @@ final class LibraryController implements LibrarySession {
   void appVisibilityChanged({required bool visible}) {
     _foreground = visible;
     _rescans?.setForeground(foreground: visible);
+    _settings.seen(visible: visible);
   }
 }
 

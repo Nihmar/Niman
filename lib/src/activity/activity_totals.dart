@@ -18,7 +18,7 @@ enum ActivityNumber {
   /// Notes created.
   notes('notes');
 
-  const ActivityNumber(this.key);
+  new(this.key);
 
   /// The number's name in the file.
   final String key;

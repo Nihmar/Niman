@@ -3242,6 +3242,41 @@ abstract base class Strings {
   String studyStatsRetention(int percent);
   String studyStatsStreak(int days);
   String get studyStatsToday;
+
+  // Statistics: the page, the question and the switches (#1576).
+  String get statisticsWeek;
+  String get statisticsMonth;
+  String get statisticsYear;
+  String get statisticsTasks;
+  String get statisticsJournal;
+  String get statisticsBooks;
+  String get statisticsReading;
+  String get statisticsStudy;
+  String get statisticsCards;
+  String get statisticsWords;
+  String get statisticsNotes;
+  String statisticsSince(String date);
+  String statisticsHours(int hours);
+  String get statisticsFromFiles;
+  String get statisticsFromRecord;
+  String get statisticsNothing;
+  String statisticsActiveDays(int days);
+  String get statisticsLess;
+  String get statisticsMore;
+  String get statisticsRecorded;
+  String get statisticsAskTitle;
+  String get statisticsAskBody;
+  String get statisticsReadingHint;
+  String get statisticsStudyHint;
+  String get statisticsWordsHint;
+  String get statisticsAskPrivacy;
+  String get statisticsRecord;
+  String get statisticsPrevious;
+  String get statisticsNext;
+  String get featureAboutStatistics;
+  String get featureOffStatistics;
+  String get settingsWordsStatistics;
+
   String get settingsNewCardsPerDay;
   String get settingsNewCardsPerDayHint;
   String get settingsSuspendLeeches;

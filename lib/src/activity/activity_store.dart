@@ -17,7 +17,7 @@ import 'package:niman/src/activity/activity_totals.dart';
 import 'package:niman/src/core/library_state_file.dart';
 
 /// The activity record of the library at [root].
-final class ActivityStore {
+class ActivityStore {
   /// The record of the library whose absolute path is [root].
   const new(this.root);
 

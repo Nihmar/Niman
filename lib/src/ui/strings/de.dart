@@ -6272,6 +6272,89 @@ final class GermanStrings extends Strings {
   @override
   String get studyStatsToday => 'Heute';
   @override
+  String get statisticsWeek => 'Woche';
+  @override
+  String get statisticsMonth => 'Monat';
+  @override
+  String get statisticsYear => 'Jahr';
+  @override
+  String get statisticsTasks => 'Erledigte Aufgaben';
+  @override
+  String get statisticsJournal => 'Tagebuchtage';
+  @override
+  String get statisticsBooks => 'Beendete Bücher';
+  @override
+  String get statisticsReading => 'Lesezeit';
+  @override
+  String get statisticsStudy => 'Lernzeit';
+  @override
+  String get statisticsCards => 'Wiederholte Karten';
+  @override
+  String get statisticsWords => 'Geschriebene Wörter';
+  @override
+  String get statisticsNotes => 'Erstellte Notizen';
+  @override
+  String statisticsSince(String date) => 'seit $date';
+  @override
+  String statisticsHours(int hours) => '$hours Std.';
+  @override
+  String get statisticsFromFiles =>
+      'Aufgaben, Tagebuchtage und beendete Bücher werden aus deinen '
+      'Dateien gezählt, so weit sie zurückreichen.';
+  @override
+  String get statisticsFromRecord =>
+      'Die anderen Zahlen werden ab dem Tag gezählt, an dem die '
+      'Aufzeichnung eingeschaltet wurde.';
+  @override
+  String get statisticsNothing => 'Nichts an diesem Tag';
+  @override
+  String statisticsActiveDays(int days) => 'Aktive Tage: $days';
+  @override
+  String get statisticsLess => 'Weniger';
+  @override
+  String get statisticsMore => 'Mehr';
+  @override
+  String get statisticsRecorded => 'Was aufgezeichnet wird';
+  @override
+  String get statisticsAskTitle =>
+      'Deine Aktivität in dieser Bibliothek aufzeichnen?';
+  @override
+  String get statisticsAskBody =>
+      'Niman zählt Aufgaben, Tagebuchtage und beendete Bücher schon '
+      'aus deinen Dateien. Dies kann es erst ab jetzt zählen:';
+  @override
+  String get statisticsReadingHint =>
+      'Minuten pro Tag, in Büchern, PDFs und Comics';
+  @override
+  String get statisticsStudyHint => 'Minuten und Karten pro Tag';
+  @override
+  String get statisticsWordsHint =>
+      'Geschriebene Wörter und erstellte Notizen pro Tag, über alle '
+      'Notizen';
+  @override
+  String get statisticsAskPrivacy =>
+      'Es werden nur Tagessummen aufbewahrt, im Ordner der Bibliothek: '
+      'keine Titel, kein Text. Sie werden mit der Bibliothek '
+      'synchronisiert. In einer geteilten Bibliothek sind es die von '
+      'allen zusammen, ohne Namen.';
+  @override
+  String get statisticsRecord => 'Aufzeichnen';
+  @override
+  String get statisticsPrevious => 'Vorheriger Zeitraum';
+  @override
+  String get statisticsNext => 'Nächster Zeitraum';
+  @override
+  String get featureAboutStatistics =>
+      'Erledigte Aufgaben, Tagebuchtage, beendete Bücher und die Zeit '
+      'und Wörter, die du zählen lässt';
+  @override
+  String get featureOffStatistics =>
+      'Aus: keine Seite, und nichts wird aufgezeichnet. Das '
+      'Aufgezeichnete bleibt';
+  @override
+  String get settingsWordsStatistics =>
+      'Aktivität, Verlauf, Lesezeit, Wörter, Datenschutz';
+  @override
   String get settingsNewCardsPerDay => 'Neue Karten pro Tag';
   @override
   String get settingsNewCardsPerDayHint =>

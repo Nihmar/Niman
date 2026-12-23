@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:niman/src/activity/activity_rules.dart';
 import 'package:niman/src/core/settings/books_switch.dart';
 import 'package:niman/src/core/settings/device_settings_store.dart';
 import 'package:niman/src/core/settings/features.dart';
@@ -48,6 +49,14 @@ final class LibraryConfigRepo {
   bool _detached = false;
   final ValueNotifier<CatalogList> _catalogs = ValueNotifier(
     const CatalogList(),
+  );
+
+  /// What the library lets be recorded of its activity (#1576): nothing until
+  /// the file has been read, nor while what stands for it is the defaults,
+  /// then what each read, write and reload says.
+  ValueListenable<ActivityRules> get activity => _activity;
+  final ValueNotifier<ActivityRules> _activity = ValueNotifier(
+    const ActivityRules(),
   );
 
   Future<LibraryConfig>? _config;
@@ -108,6 +117,13 @@ final class LibraryConfigRepo {
     if (_detached) return;
     _features.value = config.features;
     _catalogs.value = config.catalogs;
+    _activity.value = fallback
+        ? const ActivityRules()
+        : ActivityRules(
+            choice: config.activity,
+            enabled: config.features.isOn(LibraryFeature.statistics),
+            dayStartHour: config.journal.dayStartHour,
+          );
     _searchBooks.value =
         fallback || _unsure || !config.features.isOn(LibraryFeature.search)
         ? BooksSwitch.held

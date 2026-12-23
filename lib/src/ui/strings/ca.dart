@@ -6233,6 +6233,87 @@ final class CatalanStrings extends Strings {
   @override
   String get studyStatsToday => 'Avui';
   @override
+  String get statisticsWeek => 'Setmana';
+  @override
+  String get statisticsMonth => 'Mes';
+  @override
+  String get statisticsYear => 'Any';
+  @override
+  String get statisticsTasks => 'Tasques fetes';
+  @override
+  String get statisticsJournal => 'Dies de diari';
+  @override
+  String get statisticsBooks => 'Llibres acabats';
+  @override
+  String get statisticsReading => 'Temps de lectura';
+  @override
+  String get statisticsStudy => 'Temps d’estudi';
+  @override
+  String get statisticsCards => 'Targetes repassades';
+  @override
+  String get statisticsWords => 'Paraules escrites';
+  @override
+  String get statisticsNotes => 'Notes creades';
+  @override
+  String statisticsSince(String date) => 'des del $date';
+  @override
+  String statisticsHours(int hours) => '$hours h';
+  @override
+  String get statisticsFromFiles =>
+      'Les tasques, els dies de diari i els llibres acabats es compten '
+      'a partir dels teus fitxers, fins on arriben.';
+  @override
+  String get statisticsFromRecord =>
+      'Els altres nombres es compten des del dia que es va activar el '
+      'registre.';
+  @override
+  String get statisticsNothing => 'Res aquest dia';
+  @override
+  String statisticsActiveDays(int days) => 'Dies actius: $days';
+  @override
+  String get statisticsLess => 'Menys';
+  @override
+  String get statisticsMore => 'Més';
+  @override
+  String get statisticsRecorded => 'Què es registra';
+  @override
+  String get statisticsAskTitle =>
+      'Vols registrar la teva activitat en aquesta biblioteca?';
+  @override
+  String get statisticsAskBody =>
+      'Niman ja compta les tasques, els dies de diari i els llibres '
+      'acabats a partir dels teus fitxers. Això només ho pot comptar a '
+      'partir d’ara:';
+  @override
+  String get statisticsReadingHint => 'Minuts al dia, en llibres, PDF i còmics';
+  @override
+  String get statisticsStudyHint => 'Minuts i targetes al dia';
+  @override
+  String get statisticsWordsHint =>
+      'Paraules escrites i notes creades al dia, en totes les notes';
+  @override
+  String get statisticsAskPrivacy =>
+      'Només es guarden totals diaris, a la carpeta de la biblioteca: '
+      'ni títols ni text. Se sincronitzen amb la biblioteca. En una '
+      'biblioteca compartida són els de tothom junts, sense noms.';
+  @override
+  String get statisticsRecord => 'Registra';
+  @override
+  String get statisticsPrevious => 'Període anterior';
+  @override
+  String get statisticsNext => 'Període següent';
+  @override
+  String get featureAboutStatistics =>
+      'Tasques fetes, dies de diari, llibres acabats, i el temps i les '
+      'paraules que li deixis comptar';
+  @override
+  String get featureOffStatistics =>
+      'Desactivat: sense pàgina, i no es registra res. El que s’ha '
+      'registrat es queda';
+  @override
+  String get settingsWordsStatistics =>
+      'activitat, seguiment, temps de lectura, paraules, privadesa';
+  @override
   String get settingsNewCardsPerDay => 'Targetes noves al dia';
   @override
   String get settingsNewCardsPerDayHint =>

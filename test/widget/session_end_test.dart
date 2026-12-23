@@ -5,6 +5,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/core/exit_work.dart';
 import 'package:niman/src/ui/close_guard.dart';
 import 'package:niman/src/ui/session_end.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
@@ -98,6 +99,20 @@ void main() {
     expect(await runnerAsksToFlush(), isTrue);
   });
 
+  testWidgets('what is owed is written too, after the notes (#1576)', (
+    tester,
+  ) async {
+    final order = <String>[];
+    final owner = Object();
+    ExitWork.owe(owner, () async => order.add('owed'));
+    addTearDown(() => ExitWork.settled(owner));
+    final tracker = UnsavedTracker();
+    final note = _FailingNote('/lib/a.md', onSave: () => order.add('note'));
+    tracker.register(note);
+    expect(await SessionEnd(tracker: tracker).flush(), isFalse);
+    expect(order, ['note', 'owed']);
+  });
+
   testWidgets('a write that fails still answers, with false', (tester) async {
     final tracker = UnsavedTracker();
     final note = _FailingNote('/lib/a.md');
@@ -129,10 +144,12 @@ void main() {
 
 /// A note whose save throws.
 final class _FailingNote implements UnsavedNote {
-  new(this.path);
+  new(this.path, {this.onSave});
 
   @override
   final String path;
+
+  final void Function()? onSave;
 
   @override
   bool unsaved = true;
@@ -145,6 +162,7 @@ final class _FailingNote implements UnsavedNote {
   @override
   Future<void> save() async {
     saves++;
+    onSave?.call();
     throw StateError('disk full');
   }
 }

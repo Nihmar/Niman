@@ -6227,6 +6227,89 @@ final class DutchStrings extends Strings {
   @override
   String get studyStatsToday => 'Vandaag';
   @override
+  String get statisticsWeek => 'Week';
+  @override
+  String get statisticsMonth => 'Maand';
+  @override
+  String get statisticsYear => 'Jaar';
+  @override
+  String get statisticsTasks => 'Taken gedaan';
+  @override
+  String get statisticsJournal => 'Dagboekdagen';
+  @override
+  String get statisticsBooks => 'Boeken uitgelezen';
+  @override
+  String get statisticsReading => 'Leestijd';
+  @override
+  String get statisticsStudy => 'Studietijd';
+  @override
+  String get statisticsCards => 'Kaarten herhaald';
+  @override
+  String get statisticsWords => 'Woorden geschreven';
+  @override
+  String get statisticsNotes => 'Notities gemaakt';
+  @override
+  String statisticsSince(String date) => 'sinds $date';
+  @override
+  String statisticsHours(int hours) => '$hours u';
+  @override
+  String get statisticsFromFiles =>
+      'Taken, dagboekdagen en uitgelezen boeken worden geteld uit je '
+      'bestanden, zo ver als die teruggaan.';
+  @override
+  String get statisticsFromRecord =>
+      'De andere getallen worden geteld vanaf de dag dat het bijhouden '
+      'is aangezet.';
+  @override
+  String get statisticsNothing => 'Niets op deze dag';
+  @override
+  String statisticsActiveDays(int days) => 'Actieve dagen: $days';
+  @override
+  String get statisticsLess => 'Minder';
+  @override
+  String get statisticsMore => 'Meer';
+  @override
+  String get statisticsRecorded => 'Wat wordt bijgehouden';
+  @override
+  String get statisticsAskTitle =>
+      'Je activiteit in deze bibliotheek bijhouden?';
+  @override
+  String get statisticsAskBody =>
+      'Niman telt taken, dagboekdagen en uitgelezen boeken al uit je '
+      'bestanden. Dit kan pas vanaf nu worden geteld:';
+  @override
+  String get statisticsReadingHint =>
+      'Minuten per dag, in boeken, pdf’s en strips';
+  @override
+  String get statisticsStudyHint => 'Minuten en kaarten per dag';
+  @override
+  String get statisticsWordsHint =>
+      'Geschreven woorden en gemaakte notities per dag, over alle '
+      'notities';
+  @override
+  String get statisticsAskPrivacy =>
+      'Alleen dagtotalen worden bewaard, in de map van de bibliotheek: '
+      'geen titels, geen tekst. Ze synchroniseren met de bibliotheek. '
+      'In een gedeelde bibliotheek zijn ze van iedereen samen, zonder '
+      'namen.';
+  @override
+  String get statisticsRecord => 'Bijhouden';
+  @override
+  String get statisticsPrevious => 'Vorige periode';
+  @override
+  String get statisticsNext => 'Volgende periode';
+  @override
+  String get featureAboutStatistics =>
+      'Gedane taken, dagboekdagen, uitgelezen boeken, en de tijd en '
+      'woorden die je laat tellen';
+  @override
+  String get featureOffStatistics =>
+      'Uit: geen pagina en er wordt niets bijgehouden. Wat is '
+      'bijgehouden blijft';
+  @override
+  String get settingsWordsStatistics =>
+      'activiteit, bijhouden, leestijd, woorden, privacy';
+  @override
   String get settingsNewCardsPerDay => 'Nieuwe kaarten per dag';
   @override
   String get settingsNewCardsPerDayHint =>

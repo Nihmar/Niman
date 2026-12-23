@@ -6174,6 +6174,88 @@ final class AlbanianStrings extends Strings {
   @override
   String get studyStatsToday => 'Sot';
   @override
+  String get statisticsWeek => 'Java';
+  @override
+  String get statisticsMonth => 'Muaji';
+  @override
+  String get statisticsYear => 'Viti';
+  @override
+  String get statisticsTasks => 'Detyra të kryera';
+  @override
+  String get statisticsJournal => 'Ditë ditari';
+  @override
+  String get statisticsBooks => 'Libra të përfunduar';
+  @override
+  String get statisticsReading => 'Koha e leximit';
+  @override
+  String get statisticsStudy => 'Koha e studimit';
+  @override
+  String get statisticsCards => 'Karta të përsëritura';
+  @override
+  String get statisticsWords => 'Fjalë të shkruara';
+  @override
+  String get statisticsNotes => 'Shënime të krijuara';
+  @override
+  String statisticsSince(String date) => 'që nga $date';
+  @override
+  String statisticsHours(int hours) => '$hours orë';
+  @override
+  String get statisticsFromFiles =>
+      'Detyrat, ditët e ditarit dhe librat e përfunduar numërohen nga '
+      'skedarët e tu, deri ku arrijnë ata.';
+  @override
+  String get statisticsFromRecord =>
+      'Numrat e tjerë numërohen nga dita kur u aktivizua regjistrimi.';
+  @override
+  String get statisticsNothing => 'Asgjë këtë ditë';
+  @override
+  String statisticsActiveDays(int days) => 'Ditë aktive: $days';
+  @override
+  String get statisticsLess => 'Më pak';
+  @override
+  String get statisticsMore => 'Më shumë';
+  @override
+  String get statisticsRecorded => 'Çfarë regjistrohet';
+  @override
+  String get statisticsAskTitle =>
+      'Të regjistrohet aktiviteti yt në këtë bibliotekë?';
+  @override
+  String get statisticsAskBody =>
+      'Niman i numëron tashmë detyrat, ditët e ditarit dhe librat e '
+      'përfunduar nga skedarët e tu. Këto mund t’i numërojë vetëm nga '
+      'tani e tutje:';
+  @override
+  String get statisticsReadingHint =>
+      'Minuta në ditë, në libra, PDF dhe komike';
+  @override
+  String get statisticsStudyHint => 'Minuta dhe karta në ditë';
+  @override
+  String get statisticsWordsHint =>
+      'Fjalë të shkruara dhe shënime të krijuara në ditë, në të gjitha '
+      'shënimet';
+  @override
+  String get statisticsAskPrivacy =>
+      'Ruhen vetëm shumat ditore, në dosjen e bibliotekës: pa tituj, '
+      'pa tekst. Ato sinkronizohen me bibliotekën. Në një bibliotekë '
+      'të përbashkët janë të të gjithëve bashkë, pa emra.';
+  @override
+  String get statisticsRecord => 'Regjistro';
+  @override
+  String get statisticsPrevious => 'Periudha e mëparshme';
+  @override
+  String get statisticsNext => 'Periudha tjetër';
+  @override
+  String get featureAboutStatistics =>
+      'Detyra të kryera, ditë ditari, libra të përfunduar, si dhe koha '
+      'dhe fjalët që i lejon të numërojë';
+  @override
+  String get featureOffStatistics =>
+      'Çaktivizuar: pa faqe dhe asgjë nuk regjistrohet. Çfarë u '
+      'regjistrua mbetet';
+  @override
+  String get settingsWordsStatistics =>
+      'aktivitet, ndjekje, koha e leximit, fjalë, privatësi';
+  @override
   String get settingsNewCardsPerDay => 'Karta të reja në ditë';
   @override
   String get settingsNewCardsPerDayHint =>

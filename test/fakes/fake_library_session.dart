@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:meta/meta.dart';
+import 'package:niman/src/activity/library_activity.dart';
 import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/comic/comic_looks.dart';
 import 'package:niman/src/core/app_theme.dart';
@@ -173,6 +174,11 @@ final class FakeLibrarySession
   /// in a service over a temporary settings file and a fake secret store.
   @override
   CatalogService? catalogs;
+
+  /// The fake library's activity record; tests of the Statistics page hand
+  /// one in.
+  @override
+  LibraryActivity? activity;
 
   /// The fake library's books: a test that downloads hands in the engine.
   @override

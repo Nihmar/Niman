@@ -69,7 +69,7 @@ void main() {
         );
       });
 
-      test('a kind answered differently is the clock\'s to say', () {
+      test("a kind answered differently is the clock's to say", () {
         final yes = answer(reading: true, since: '2026-03-01');
         final no = answer(reading: false, since: '2026-03-01');
         expect(parsed(merge(const {}, yes, no)), yes);

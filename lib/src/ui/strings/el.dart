@@ -6341,6 +6341,89 @@ final class GreekStrings extends Strings {
   @override
   String get studyStatsToday => 'Σήμερα';
   @override
+  String get statisticsWeek => 'Εβδομάδα';
+  @override
+  String get statisticsMonth => 'Μήνας';
+  @override
+  String get statisticsYear => 'Έτος';
+  @override
+  String get statisticsTasks => 'Ολοκληρωμένα καθήκοντα';
+  @override
+  String get statisticsJournal => 'Ημέρες ημερολογίου';
+  @override
+  String get statisticsBooks => 'Ολοκληρωμένα βιβλία';
+  @override
+  String get statisticsReading => 'Χρόνος ανάγνωσης';
+  @override
+  String get statisticsStudy => 'Χρόνος μελέτης';
+  @override
+  String get statisticsCards => 'Κάρτες σε επανάληψη';
+  @override
+  String get statisticsWords => 'Λέξεις που γράφτηκαν';
+  @override
+  String get statisticsNotes => 'Σημειώσεις που δημιουργήθηκαν';
+  @override
+  String statisticsSince(String date) => 'από $date';
+  @override
+  String statisticsHours(int hours) => '$hours ώρες';
+  @override
+  String get statisticsFromFiles =>
+      'Τα καθήκοντα, οι ημέρες ημερολογίου και τα ολοκληρωμένα βιβλία '
+      'μετρώνται από τα αρχεία σας, όσο πίσω φτάνουν.';
+  @override
+  String get statisticsFromRecord =>
+      'Οι άλλοι αριθμοί μετρώνται από την ημέρα που ενεργοποιήθηκε η '
+      'καταγραφή.';
+  @override
+  String get statisticsNothing => 'Τίποτα αυτήν την ημέρα';
+  @override
+  String statisticsActiveDays(int days) => 'Ενεργές ημέρες: $days';
+  @override
+  String get statisticsLess => 'Λιγότερο';
+  @override
+  String get statisticsMore => 'Περισσότερο';
+  @override
+  String get statisticsRecorded => 'Τι καταγράφεται';
+  @override
+  String get statisticsAskTitle =>
+      'Να καταγράφεται η δραστηριότητά σας σε αυτήν τη βιβλιοθήκη;';
+  @override
+  String get statisticsAskBody =>
+      'Το Niman μετρά ήδη τα καθήκοντα, τις ημέρες ημερολογίου και τα '
+      'ολοκληρωμένα βιβλία από τα αρχεία σας. Αυτά μπορεί να τα μετρά '
+      'μόνο από τώρα και στο εξής:';
+  @override
+  String get statisticsReadingHint =>
+      'Λεπτά την ημέρα, σε βιβλία, PDF και κόμικς';
+  @override
+  String get statisticsStudyHint => 'Λεπτά και κάρτες την ημέρα';
+  @override
+  String get statisticsWordsHint =>
+      'Λέξεις που γράφτηκαν και σημειώσεις που δημιουργήθηκαν την '
+      'ημέρα, σε όλες τις σημειώσεις';
+  @override
+  String get statisticsAskPrivacy =>
+      'Διατηρούνται μόνο ημερήσια σύνολα, στον φάκελο της βιβλιοθήκης: '
+      'ούτε τίτλοι ούτε κείμενο. Συγχρονίζονται με τη βιβλιοθήκη. Σε '
+      'κοινόχρηστη βιβλιοθήκη είναι όλων μαζί, χωρίς ονόματα.';
+  @override
+  String get statisticsRecord => 'Καταγραφή';
+  @override
+  String get statisticsPrevious => 'Προηγούμενη περίοδος';
+  @override
+  String get statisticsNext => 'Επόμενη περίοδος';
+  @override
+  String get featureAboutStatistics =>
+      'Ολοκληρωμένα καθήκοντα, ημέρες ημερολογίου, ολοκληρωμένα '
+      'βιβλία, και ο χρόνος και οι λέξεις που επιτρέπετε να μετρά';
+  @override
+  String get featureOffStatistics =>
+      'Ανενεργό: χωρίς σελίδα και δεν καταγράφεται τίποτα. Ό,τι '
+      'καταγράφηκε παραμένει';
+  @override
+  String get settingsWordsStatistics =>
+      'δραστηριότητα, παρακολούθηση, χρόνος ανάγνωσης, λέξεις, απόρρητο';
+  @override
   String get settingsNewCardsPerDay => 'Νέες κάρτες ανά ημέρα';
   @override
   String get settingsNewCardsPerDayHint =>

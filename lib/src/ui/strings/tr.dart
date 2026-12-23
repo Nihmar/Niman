@@ -6062,6 +6062,87 @@ final class TurkishStrings extends Strings {
   @override
   String get studyStatsToday => 'Bugün';
   @override
+  String get statisticsWeek => 'Hafta';
+  @override
+  String get statisticsMonth => 'Ay';
+  @override
+  String get statisticsYear => 'Yıl';
+  @override
+  String get statisticsTasks => 'Biten görevler';
+  @override
+  String get statisticsJournal => 'Günlük yazılan günler';
+  @override
+  String get statisticsBooks => 'Biten kitaplar';
+  @override
+  String get statisticsReading => 'Okuma süresi';
+  @override
+  String get statisticsStudy => 'Çalışma süresi';
+  @override
+  String get statisticsCards => 'Tekrarlanan kartlar';
+  @override
+  String get statisticsWords => 'Yazılan kelimeler';
+  @override
+  String get statisticsNotes => 'Oluşturulan notlar';
+  @override
+  String statisticsSince(String date) => '$date tarihinden beri';
+  @override
+  String statisticsHours(int hours) => '$hours sa';
+  @override
+  String get statisticsFromFiles =>
+      'Görevler, günlük yazılan günler ve biten kitaplar '
+      'dosyalarınızdan, ne kadar geriye gidiyorlarsa o kadar sayılır.';
+  @override
+  String get statisticsFromRecord =>
+      'Diğer sayılar, kaydın açıldığı günden itibaren sayılır.';
+  @override
+  String get statisticsNothing => 'Bu günde bir şey yok';
+  @override
+  String statisticsActiveDays(int days) => 'Etkin günler: $days';
+  @override
+  String get statisticsLess => 'Daha az';
+  @override
+  String get statisticsMore => 'Daha çok';
+  @override
+  String get statisticsRecorded => 'Neler kaydediliyor';
+  @override
+  String get statisticsAskTitle =>
+      'Bu kütüphanedeki etkinliğiniz kaydedilsin mi?';
+  @override
+  String get statisticsAskBody =>
+      'Niman görevleri, günlük yazılan günleri ve biten kitapları '
+      'zaten dosyalarınızdan sayıyor. Bunları ancak bundan sonra '
+      'sayabilir:';
+  @override
+  String get statisticsReadingHint =>
+      'Günlük dakika; kitaplarda, PDF’lerde ve çizgi romanlarda';
+  @override
+  String get statisticsStudyHint => 'Günlük dakika ve kart';
+  @override
+  String get statisticsWordsHint =>
+      'Günlük yazılan kelimeler ve oluşturulan notlar, tüm notlarda';
+  @override
+  String get statisticsAskPrivacy =>
+      'Yalnızca günlük toplamlar, kütüphanenin kendi klasöründe '
+      'tutulur: başlık yok, metin yok. Kütüphaneyle birlikte '
+      'eşitlenirler. Paylaşılan bir kütüphanede herkesin toplamıdır, '
+      'isimsiz.';
+  @override
+  String get statisticsRecord => 'Kaydet';
+  @override
+  String get statisticsPrevious => 'Önceki dönem';
+  @override
+  String get statisticsNext => 'Sonraki dönem';
+  @override
+  String get featureAboutStatistics =>
+      'Biten görevler, günlük yazılan günler, biten kitaplar ve '
+      'saymasına izin verdiğiniz süre ve kelimeler';
+  @override
+  String get featureOffStatistics =>
+      'Kapalı: sayfa yok ve hiçbir şey kaydedilmez. Kaydedilenler kalır';
+  @override
+  String get settingsWordsStatistics =>
+      'etkinlik, izleme, okuma süresi, kelimeler, gizlilik';
+  @override
   String get settingsNewCardsPerDay => 'Günlük yeni kart';
   @override
   String get settingsNewCardsPerDayHint =>

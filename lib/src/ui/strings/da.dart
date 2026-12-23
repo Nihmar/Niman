@@ -6110,6 +6110,84 @@ final class DanishStrings extends Strings {
   @override
   String get studyStatsToday => 'I dag';
   @override
+  String get statisticsWeek => 'Uge';
+  @override
+  String get statisticsMonth => 'Måned';
+  @override
+  String get statisticsYear => 'År';
+  @override
+  String get statisticsTasks => 'Opgaver udført';
+  @override
+  String get statisticsJournal => 'Dagbogsdage';
+  @override
+  String get statisticsBooks => 'Bøger læst færdig';
+  @override
+  String get statisticsReading => 'Læsetid';
+  @override
+  String get statisticsStudy => 'Studietid';
+  @override
+  String get statisticsCards => 'Kort repeteret';
+  @override
+  String get statisticsWords => 'Ord skrevet';
+  @override
+  String get statisticsNotes => 'Noter oprettet';
+  @override
+  String statisticsSince(String date) => 'siden $date';
+  @override
+  String statisticsHours(int hours) => '$hours t';
+  @override
+  String get statisticsFromFiles =>
+      'Opgaver, dagbogsdage og færdiglæste bøger tælles ud fra dine '
+      'filer, så langt tilbage som de går.';
+  @override
+  String get statisticsFromRecord =>
+      'De andre tal tælles fra den dag, registreringen blev slået til.';
+  @override
+  String get statisticsNothing => 'Intet denne dag';
+  @override
+  String statisticsActiveDays(int days) => 'Aktive dage: $days';
+  @override
+  String get statisticsLess => 'Mindre';
+  @override
+  String get statisticsMore => 'Mere';
+  @override
+  String get statisticsRecorded => 'Hvad der registreres';
+  @override
+  String get statisticsAskTitle => 'Registrér din aktivitet i dette bibliotek?';
+  @override
+  String get statisticsAskBody =>
+      'Niman tæller allerede opgaver, dagbogsdage og færdiglæste bøger '
+      'ud fra dine filer. Dette kan først tælles fra nu af:';
+  @override
+  String get statisticsReadingHint =>
+      'Minutter om dagen, i bøger, PDF’er og tegneserier';
+  @override
+  String get statisticsStudyHint => 'Minutter og kort om dagen';
+  @override
+  String get statisticsWordsHint =>
+      'Skrevne ord og oprettede noter om dagen, for alle noter';
+  @override
+  String get statisticsAskPrivacy =>
+      'Kun daglige totaler gemmes, i bibliotekets egen mappe: ingen '
+      'titler, ingen tekst. De synkroniseres med biblioteket. I et '
+      'delt bibliotek er de alles tilsammen, uden navne.';
+  @override
+  String get statisticsRecord => 'Registrér';
+  @override
+  String get statisticsPrevious => 'Forrige periode';
+  @override
+  String get statisticsNext => 'Næste periode';
+  @override
+  String get featureAboutStatistics =>
+      'Udførte opgaver, dagbogsdage, færdiglæste bøger samt den tid og '
+      'de ord, du lader den tælle';
+  @override
+  String get featureOffStatistics =>
+      'Fra: ingen side, og intet registreres. Det registrerede bliver';
+  @override
+  String get settingsWordsStatistics =>
+      'aktivitet, sporing, læsetid, ord, privatliv';
+  @override
   String get settingsNewCardsPerDay => 'Nye kort pr. dag';
   @override
   String get settingsNewCardsPerDayHint =>

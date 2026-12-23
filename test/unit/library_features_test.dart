@@ -41,6 +41,7 @@ void main() {
           'ocr',
           'home',
           'widgets',
+          'statistics',
         ],
       );
     });
@@ -215,12 +216,14 @@ void main() {
       });
     });
 
-    test('Writing is search, templates, the readers and the catalogs', () {
+    test('Writing is search, templates, the readers, the catalogs and '
+        'Statistics', () {
       expect(on(const Features().withPreset(FeaturePreset.writing)), {
         LibraryFeature.search,
         LibraryFeature.templates,
         LibraryFeature.readers,
         LibraryFeature.catalogs,
+        LibraryFeature.statistics,
       });
     });
 
@@ -230,12 +233,14 @@ void main() {
       });
     });
 
-    test('Tasks and journal is todo, journal, calendar and Home', () {
+    test('Tasks and journal is todo, journal, calendar, Home and '
+        'Statistics', () {
       expect(on(const Features().withPreset(FeaturePreset.tasksAndJournal)), {
         LibraryFeature.todo,
         LibraryFeature.journal,
         LibraryFeature.calendar,
         LibraryFeature.home,
+        LibraryFeature.statistics,
       });
     });
 
