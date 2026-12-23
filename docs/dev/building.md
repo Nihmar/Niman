@@ -76,14 +76,12 @@ built from a worktree in the middle of an edit says so, and a log that
 names a bare hash can be trusted to be that commit. Both scripts do it the
 same way; the release workflow builds from a tag and passes the bare hash.
 
-`check` (`.github/workflows/check.yml`) runs on every pull request and on
-`main`, in five kinds of job that run in parallel. A push to `main` that
-touches only `CHANGELOG.md` and `pubspec.yaml`, which is a release's commit,
-does not start it. A push to a pull request
-cancels the run of the commit before it. The first job, `check`, runs the
-formatting gate, analyze and the integration files, so they cannot rot
-unnoticed again (issue #241). The WebDAV sync flow needs
-a device (`flutter test -d linux`), which CI provides on a virtual
+`check` (`.github/workflows/check.yml`) runs on every pull request, in
+five kinds of job that run in parallel, and not again on `main` after the
+merge. A push to a pull request cancels the run of the commit before it. The
+first job, `check`, runs the formatting gate, analyze and the integration
+files, so they cannot rot unnoticed again (issue #241). The WebDAV sync flow
+needs a device (`flutter test -d linux`), which CI provides on a virtual
 display.
 
 The second, `suite`, is the whole of `flutter test`, in four parts at once:
