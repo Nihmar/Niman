@@ -34,6 +34,9 @@ final class BuilderHistoryKeys extends StatelessWidget {
       bindings: {
         _keys(shift: false): controller.undo,
         _keys(shift: true): controller.redo,
+        if (!platformModifierIsMeta)
+          const SingleActivator(LogicalKeyboardKey.keyY, control: true):
+              controller.redo,
       },
       child: child,
     ),

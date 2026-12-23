@@ -1571,7 +1571,7 @@ to draw yet. The fit button puts a zoomed or dragged preview back.
   what is selected, Delete or Backspace deletes it.
 
 **Undo and redo** have their buttons at the top, and Ctrl+Z and Ctrl+Shift+Z
-or Ctrl+Y (Cmd on a Mac). They go back through the builder's own edits, a
+or Ctrl+Y (Cmd+Z and Cmd+Shift+Z on a Mac). They go back through the builder's own edits, a
 field typed in being one step, and give back what was selected. The history
 ends with the builder: in the note, Insert or Save is one step.
 

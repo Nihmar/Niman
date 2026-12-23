@@ -169,17 +169,20 @@ void main() {
         'field', (tester) async {
       await openBuilder(tester, DiagramKind.flowchart);
       final before = mermaidText(tester);
-      Future<void> press({bool shift = false}) async {
+      Future<void> press({
+        bool shift = false,
+        LogicalKeyboardKey key = LogicalKeyboardKey.keyZ,
+      }) async {
         final modifiers = [
           LogicalKeyboardKey.controlLeft,
           if (shift) LogicalKeyboardKey.shiftLeft,
         ];
-        for (final key in modifiers) {
-          await tester.sendKeyDownEvent(key);
+        for (final modifier in modifiers) {
+          await tester.sendKeyDownEvent(modifier);
         }
-        await tester.sendKeyEvent(LogicalKeyboardKey.keyZ);
-        for (final key in modifiers.reversed) {
-          await tester.sendKeyUpEvent(key);
+        await tester.sendKeyEvent(key);
+        for (final modifier in modifiers.reversed) {
+          await tester.sendKeyUpEvent(modifier);
         }
         await tester.pumpAndSettle();
       }
@@ -197,6 +200,10 @@ void main() {
       FocusManager.instance.primaryFocus!.unfocus();
       await tester.pump();
       await press(shift: true);
+      expect(mermaidText(tester), typed);
+      await press();
+      expect(mermaidText(tester), before);
+      await press(key: LogicalKeyboardKey.keyY);
       expect(mermaidText(tester), typed);
     });
 
