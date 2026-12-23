@@ -1,7 +1,7 @@
 # The diagram builder, next (#1572)
 
 The plan, written before the code (2026-12-23), and how each phase was built.
-Phase 1 is built; the others are not. The screens are in
+Phases 1 and 2 are built; phase 3 is not. The screens are in
 [docs/design/diagram-editing](../design/diagram-editing/README.md).
 
 ## Where it stood
@@ -92,6 +92,52 @@ where it was, and can be deleted by itself.
 The proof is the signature that exists (`diagram_signature.dart`), extended to
 what is new: read, written and read again, a diagram draws the same. Every
 diagram of the corpus passes it or is refused with its line.
+
+### As built
+
+- **The model says more, the writer has one form.** A `FlowchartDraft` has
+  steps, arrows, groups (`GroupDraft`: a step and a group each name the one
+  they are in) and looks (`LookDraft`: the `style`, `classDef` and `linkStyle`
+  lines). A `SequenceDraft` has one flat list of rows, in which a block is the
+  row that opens it and the one that ends it (`BlockDraft`, `SectionDraft`,
+  `BlockEndDraft`), so moving a row in or out of a block is only moving a
+  row; `sequence_rows.dart` keeps the two in pairs. `A & B`, `A --> B --> C`
+  and several statements on a line come back as one statement to a line.
+- **The signature covers all a diagram says** (`diagram_signature.dart`): the
+  shapes, groups, looks as resolved, blocks, boxes, activations and numbers of
+  the parsed model, and the lines kept, in their order. `readDraft` refuses
+  what does not read back to the same one, so a gap in a reader shows as a
+  refusal and never as a changed note. The corpus test, thousands of random
+  drafts and mutated diagrams hold it.
+- **Kept as written**, besides comments, `click` and links: accessibility
+  texts, a sequence's `title`, `%%{init}%%` directives and front matter, which
+  the owner chose to keep locked rather than refuse. They belong to what they
+  follow (`kept` on each part), and go to what is before it when that is
+  deleted. In a sequence they are rows among the others.
+- **`linkStyle` follows its arrow.** The arrows it names are known by identity
+  when the diagram is read, and numbered again when it is written, so it
+  survives an arrow added, moved or deleted. Only one that names an arrow
+  there is not is refused. The plan had it refused as soon as the order
+  changed.
+- **Colour** is none, eight ready ones, the chart's own classes, or any other;
+  a ready one is a `style` line of a fill, an outline and a text colour that
+  reads on it. One written by hand is shown as *Custom* and left alone.
+- **The engine draws what the forms offer**: `rect`, `box`, activations,
+  `autonumber` and the figure of an `actor` were read and left out of the
+  drawing, and are drawn now.
+- **Frames are targets too** (`DraftTarget.isFrame`): a group, a block, a
+  section or a box is taken only where no box or line is, the smallest first.
+- **One action, three places.** A `SelectionAction` is made once and shown in
+  the drawing's bar, in a row's menu and in the form.
+- **Two faults of the engine** came up on the way: a quoted subgraph title was
+  drawn with its quotes, or cut at a `]`, and a subgraph inside one of the same
+  name never finished laying out, which froze the app.
+
+Still refused, each with its line: arrows longer than usual and the spellings
+`<--`, `o--o` and `x--x`, a `direction` set apart from the chart's own, groups
+that share a name with each other or with a step, `create` and `destroy`,
+`<<->>`, and a note over three participants or more. A pie keeps nothing it
+does not edit.
 
 ## Phase 3: more kinds (#1585)
 
