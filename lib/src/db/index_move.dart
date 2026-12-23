@@ -9,6 +9,7 @@ import 'package:niman/src/db/dao.dart';
 import 'package:niman/src/db/index_content_store.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/index_tree.dart';
+import 'package:niman/src/links/link_kind.dart';
 import 'package:niman/src/links/link_path.dart';
 import 'package:path/path.dart' as p;
 
@@ -151,7 +152,7 @@ final class IndexMove {
       for (final row in dead)
         if (LinkPaths.dependsOnLocation(
           row.read<String>('target'),
-          markdown: row.read<String>('kind') == 'md',
+          markdown: LinkKind.stored(row.read<String>('kind')).markdown,
         ))
           row.read<String>('path'),
     }.toList();

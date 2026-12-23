@@ -3,12 +3,14 @@ library;
 
 import 'package:drift/drift.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/db/link_edge.dart';
+import 'package:niman/src/links/link_kind.dart';
 import 'package:niman/src/links/resolver.dart';
 
 /// A link target a note holds that no note answered: the note it is written
 /// in, the target text as written, the link form, and where the note sits
 /// (a `..` walks from its folder).
-typedef WaitingLink = ({int noteId, LinkQuery query, String kind});
+typedef WaitingLink = ({int noteId, LinkQuery query, LinkKind kind});
 
 /// Keeps the targets no note answers when a note is indexed, and turns them
 /// into `note_links` edges when a note that answers them appears (#974).
@@ -85,7 +87,7 @@ final class DanglingLinkStore {
             noteId: link.noteId,
             stem: stem,
             target: link.query.target,
-            kind: link.kind,
+            kind: link.kind.name,
           ),
     ];
     if (rows.isEmpty) return;
@@ -152,24 +154,29 @@ final class DanglingLinkStore {
 
   /// Resolves [rows] and writes the edge of each that a note answers now.
   Future<void> _resolve(List<QueryRow> rows) async {
+    LinkKind kindOf(QueryRow row) => LinkKind.stored(row.read<String>('kind'));
     LinkQuery queryOf(QueryRow row) => (
       target: row.read<String>('target'),
       from: row.read<String>('path'),
-      markdown: row.read<String>('kind') == 'md',
+      markdown: kindOf(row).markdown,
     );
     final resolved = await LinkResolver(_db)
         .resolveQueries({for (final row in rows) queryOf(row)});
     await _db.transaction(() async {
       for (final row in rows) {
         final fromNote = row.read<int>('note_id');
-        final outcome = resolved[queryOf(row)];
-        if (outcome is! ResolvedNote || outcome.note.id == fromNote) continue;
+        final target = edgeTarget(
+          resolved[queryOf(row)],
+          kindOf(row),
+          fromNote: fromNote,
+        );
+        if (target == null) continue;
         await _db.customInsert(
           'INSERT OR IGNORE INTO note_links (from_note, to_note, kind) '
           'VALUES (?, ?, ?)',
           variables: [
             Variable<int>(fromNote),
-            Variable<int>(outcome.note.id),
+            Variable<int>(target.id),
             Variable<String>(row.read<String>('kind')),
           ],
         );

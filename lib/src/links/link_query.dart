@@ -31,3 +31,13 @@ LinkQuery? linkQueryOf(ParsedLink link, String from) {
       ? null
       : (target: target, from: from, markdown: link is MarkdownLink);
 }
+
+/// The file named by [href] — an `<img src>`, a property's value — as the
+/// resolver is asked about it, written in the note at [from]; null when it is
+/// no file of the library (a URL, an anchor, no extension) (#1579).
+LinkQuery? fileQueryOf(String href, String from) =>
+    LinkPaths.hasScheme(href) ||
+        href.startsWith('#') ||
+        LinkPaths.markdownTarget(href) == null
+    ? null
+    : (target: href, from: from, markdown: true);

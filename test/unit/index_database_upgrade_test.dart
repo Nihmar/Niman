@@ -98,4 +98,23 @@ void main() {
     expect(rows, isEmpty, reason: 'the next full scan reads them anew');
     await db.close();
   });
+
+  test('an index from before every use of a file was an edge is emptied for a '
+      'rescan (#1579)', () async {
+    final dir = Directory.systemTemp.createTempSync('niman_index_v14_');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final file = File(p.join(dir.path, 'index.db'));
+
+    // A v14 index: the note whose `cover:` names a file has no edge to it.
+    sqlite3.sqlite3.open(file.path)
+      ..execute('CREATE TABLE note_links (from_note INTEGER, to_note INTEGER)')
+      ..execute('INSERT INTO note_links VALUES (1, 2)')
+      ..execute('PRAGMA user_version = 14')
+      ..close();
+
+    final db = IndexDatabase(NativeDatabase(file, setup: indexDatabaseSetup));
+    final edges = await db.select(db.noteLinks).get();
+    expect(edges, isEmpty, reason: 'the next full scan writes them anew');
+    await db.close();
+  });
 }

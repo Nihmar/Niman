@@ -13,8 +13,10 @@ import 'package:niman/src/db/index_columns.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/index_note_content.dart';
 import 'package:niman/src/db/index_scan.dart';
+import 'package:niman/src/db/link_edge.dart';
 import 'package:niman/src/db/notes_fts.dart';
 import 'package:niman/src/db/stem_state.dart';
+import 'package:niman/src/links/link_kind.dart';
 import 'package:niman/src/links/link_path.dart';
 import 'package:niman/src/links/link_query.dart';
 import 'package:niman/src/links/parser.dart';
@@ -30,7 +32,7 @@ import 'package:path/path.dart' as p;
 /// the walk (#302), so a link resolves against the whole final tree —
 /// including a note a later directory introduces, and a rename whose
 /// pairing is only known once the old home has been walked.
-typedef QueuedLink = ({int fromNote, String target, String kind});
+typedef QueuedLink = ({int fromNote, String target, LinkKind kind});
 
 /// Writes and repairs the content-derived rows of the notes index (#51).
 ///
@@ -296,12 +298,8 @@ final class IndexContentStore {
     final batchQueries = <LinkQuery>{};
     if (pendingLink == null) {
       for (final (row, c) in [...items, ...moved]) {
-        // Embeds and images resolve here too, or the direct path resolves no
-        // edge for them and the deferred path's are lost on the next save
-        // (#507).
-        for (final link in <ParsedLink>[...c.links, ...c.embeds]) {
-          final query = linkQueryOf(link, row.path);
-          if (query != null) batchQueries.add(query);
+        for (final (query, _) in _queriesOf(c, row.path)) {
+          batchQueries.add(query);
         }
       }
     }
@@ -352,19 +350,38 @@ final class IndexContentStore {
     return a.millisecondsSinceEpoch ~/ 1000 == b.millisecondsSinceEpoch ~/ 1000;
   }
 
-  /// Whether [link] resolves from the folder of the note it is written in,
-  /// so that moving the note can change what it names.
-  static bool _dependsOnLocation(ParsedLink link) {
-    final target = linkTargetOf(link);
-    return target != null &&
-        LinkPaths.dependsOnLocation(target, markdown: link is MarkdownLink);
+  /// Everything [c] names, asked as written in the note at [from], with the
+  /// kind its edge is written under: the links, the embeds and images, which
+  /// a rename or move has to find the note by as well (#507), the pictures in
+  /// HTML and the files in properties (#1579).
+  static Iterable<(LinkQuery, LinkKind)> _queriesOf(
+    NoteContent c,
+    String from,
+  ) sync* {
+    for (final link in c.links.followedBy(c.embeds)) {
+      final query = linkQueryOf(link, from);
+      if (query == null) continue;
+      yield (query, link is WikiLink ? LinkKind.wiki : LinkKind.md);
+    }
+    for (final src in c.images) {
+      final query = fileQueryOf(src, from);
+      if (query != null) yield (query, LinkKind.html);
+    }
+    for (final href in c.propertyFiles) {
+      final query = fileQueryOf(href, from);
+      if (query != null) yield (query, LinkKind.prop);
+    }
   }
 
-  /// Whether any link or embed of [c] reads from the note's folder (#491):
-  /// the paired/moved note the edge is written again for. An embed counts
-  /// like the link it is (#507).
-  static bool _anyDependsOnLocation(NoteContent c) =>
-      c.links.any(_dependsOnLocation) || c.embeds.any(_dependsOnLocation);
+  /// Whether anything [c] names is read from the note's folder (#491), so
+  /// that moving the note can change what it is: the paired/moved note the
+  /// edges are written again for.
+  static bool _anyDependsOnLocation(NoteContent c) => _queriesOf(c, c.rel).any(
+    (asked) => LinkPaths.dependsOnLocation(
+      asked.$1.target,
+      markdown: asked.$1.markdown,
+    ),
+  );
 
   /// The content-derived rows of one note within a chunk transaction:
   /// FTS (its five columns), file + alias stems, tags, and the resolved
@@ -595,11 +612,12 @@ final class IndexContentStore {
   }
 
   /// Rewrites the resolved `note_links` edges of note [note] to match
-  /// [c]'s links: wiki and `.md` targets that resolve to another indexed
-  /// note become edges; external URLs, anchors and self-links are skipped,
-  /// and a dead link is kept in `dangling_links` for the note that answers
-  /// it later (#974). [resolved] carries the batched resolution results
-  /// (target text → outcome, same rules as the single-target path).
+  /// what [c] names: links that resolve to another indexed note or file, and
+  /// uses that resolve to a file, become edges; external URLs, anchors and
+  /// self-links are skipped, and a dead link is kept in `dangling_links` for
+  /// the note that answers it later (#974). [resolved] carries the batched
+  /// resolution results (target text → outcome, same rules as the
+  /// single-target path).
   ///
   /// With [pendingLink] the edges are handed over unresolved, after the
   /// note's stale ones are dropped: the caller resolves them against a
@@ -623,12 +641,7 @@ final class IndexContentStore {
     final pending = <QueuedLink>[];
     final waiting = <WaitingLink>[];
     await _db.batch((batch) {
-      // Embeds and images are references too: they get an edge so a rename
-      // or move finds the note and carries the reference with it (#507).
-      for (final link in <ParsedLink>[...c.links, ...c.embeds]) {
-        final query = linkQueryOf(link, note.path);
-        if (query == null) continue;
-        final kind = link is WikiLink ? 'wiki' : 'md';
+      for (final (query, kind) in _queriesOf(c, note.path)) {
         if (pendingLink != null) {
           pending.add((fromNote: noteId, target: query.target, kind: kind));
           continue;
@@ -637,13 +650,14 @@ final class IndexContentStore {
         if (outcome is UnresolvedNote) {
           waiting.add((noteId: noteId, query: query, kind: kind));
         }
-        if (outcome is! ResolvedNote || outcome.note.id == noteId) continue;
+        final target = edgeTarget(outcome, kind, fromNote: noteId);
+        if (target == null) continue;
         batch.insert(
           _db.noteLinks,
           NoteLinksCompanion.insert(
             fromNote: noteId,
-            toNote: outcome.note.id,
-            kind: kind,
+            toNote: target.id,
+            kind: kind.name,
           ),
           mode: InsertMode.insertOrIgnore,
         );

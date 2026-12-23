@@ -1566,10 +1566,11 @@ class NoteLink extends DataClass implements Insertable<NoteLink> {
   /// The id of the note containing the link.
   final int fromNote;
 
-  /// The id of the linked note.
+  /// The id of the linked note, or of the file.
   final int toNote;
 
-  /// The link form: `wiki` (`[[…]]`) or `md` (`[t](p)`).
+  /// How it is named ([LinkKind]): `wiki` (`[[…]]`) or `md` (`[t](p)`), and
+  /// for a file also `html` (`<img src>`) or `prop` (a property's value).
   final String kind;
   const NoteLink({
     required this.fromNote,
@@ -2100,7 +2101,7 @@ class PendingLink extends DataClass implements Insertable<PendingLink> {
   /// The target text as written.
   final String target;
 
-  /// The link form: `wiki` (`[[…]]`) or `md` (`[t](p)`).
+  /// How the target is named ([LinkKind]), as in [NoteLinks].
   final String kind;
   const PendingLink({
     required this.noteId,
@@ -2390,7 +2391,7 @@ class DanglingLink extends DataClass implements Insertable<DanglingLink> {
   /// The target text as written.
   final String target;
 
-  /// The link form: `wiki` (`[[…]]`) or `md` (`[t](p)`).
+  /// How the target is named ([LinkKind]), as in [NoteLinks].
   final String kind;
   const DanglingLink({
     required this.noteId,

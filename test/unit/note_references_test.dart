@@ -178,4 +178,21 @@ void main() {
       'città',
     ]);
   });
+
+  test('the pictures in HTML, in a line and in a block (#1579)', () {
+    final refs = noteReferencesOf(
+      'one <img src="a.png"> and <img alt="x" src=\'b&amp;c.png\'>\n'
+      '\n'
+      '<figure>\n<img src=d.png>\n</figure>\n'
+      '\n'
+      '> <img src="e.png">\n'
+      '\n'
+      '`<img src="code.png">` <!-- <img src="gone.png"> -->\n'
+      '\n'
+      '```html\n<img src="fence.png">\n```\n',
+    );
+    expect(refs.images, ['a.png', 'b&c.png', 'd.png', 'e.png']);
+    expect(refs.links, isEmpty, reason: 'no link the note offers');
+    expect(refs.embeds, isEmpty);
+  });
 }

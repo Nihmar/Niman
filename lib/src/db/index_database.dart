@@ -4,6 +4,7 @@ import 'package:niman/src/db/shelf_books_table.dart' as shelf;
 import 'package:niman/src/db/stem_state.dart';
 import 'package:niman/src/db/stem_trigrams.dart' as stem_trigrams;
 import 'package:niman/src/db/tag_counts.dart' as tag_counts;
+import 'package:niman/src/links/link_kind.dart';
 import 'package:sqlite3/sqlite3.dart' as sqlite3;
 
 part 'index_database.g.dart';
@@ -162,6 +163,9 @@ class NoteTags extends Table {
 /// (`ReferrerDao.pathsOf`, #507) and by "Links to this note"
 /// (`ReferrerDao.page`, #842).
 ///
+/// A file that is not a note has its uses here too: the links and embeds of
+/// it, the pictures in HTML and the properties that name it (#1579).
+///
 /// The primary key reads a note's outgoing links; the index reads them the
 /// way those two do, which is the direction the key cannot answer.
 @TableIndex(name: 'links_to', columns: {#toNote, #fromNote, #kind})
@@ -169,10 +173,11 @@ class NoteLinks extends Table {
   /// The id of the note containing the link.
   IntColumn get fromNote => integer()();
 
-  /// The id of the linked note.
+  /// The id of the linked note, or of the file.
   IntColumn get toNote => integer()();
 
-  /// The link form: `wiki` (`[[…]]`) or `md` (`[t](p)`).
+  /// How it is named ([LinkKind]): `wiki` (`[[…]]`) or `md` (`[t](p)`), and
+  /// for a file also `html` (`<img src>`) or `prop` (a property's value).
   TextColumn get kind => text()();
 
   @override
@@ -202,7 +207,7 @@ class PendingLinks extends Table {
   /// The target text as written.
   TextColumn get target => text()();
 
-  /// The link form: `wiki` (`[[…]]`) or `md` (`[t](p)`).
+  /// How the target is named ([LinkKind]), as in [NoteLinks].
   TextColumn get kind => text()();
 
   @override
@@ -240,7 +245,7 @@ class DanglingLinks extends Table {
   /// The target text as written.
   TextColumn get target => text()();
 
-  /// The link form: `wiki` (`[[…]]`) or `md` (`[t](p)`).
+  /// How the target is named ([LinkKind]), as in [NoteLinks].
   TextColumn get kind => text()();
 
   @override
@@ -370,8 +375,11 @@ class IndexDatabase extends _$IndexDatabase {
   /// v14: the full-text table splits a note into `title`, `aliases`,
   /// `headings`, `tags` and `body`, so a word in a title or an alias weighs
   /// more than one in the text (#1507) — the same wipe and rescan.
+  /// v15: a picture in HTML and a file named in a property are edges, so a
+  /// rename finds the notes that use a file that way (#1579) — an index
+  /// written before holds none, and is wiped and rescanned.
   @override
-  int get schemaVersion => 14;
+  int get schemaVersion => 15;
 
   /// The word index of every note's headings and block ids (#844, #845):
   /// raw SQL like `notes_fts`, one row per note (`rowid` = `notes.id`) whose
@@ -418,6 +426,21 @@ class IndexDatabase extends _$IndexDatabase {
   static const String _createPinnedIndex =
       'CREATE INDEX IF NOT EXISTS notes_pinned ON notes (path) '
       'WHERE pinned = 1';
+
+  /// Which rows are files and not notes: what `notes_files` holds. A query
+  /// has to say it in these words for the planner to prove the index covers
+  /// it.
+  static const String filesWhere =
+      "is_dir = 0 AND lower(substr(name, -3)) <> '.md'";
+
+  /// The files that are not notes, the largest first: a partial index, so
+  /// the attachments of a library are paged and counted without reading its
+  /// notes (#1579). `is_dir` is one value in it, and leads: the planner,
+  /// which has no statistics, would take an index that does over one that
+  /// does not.
+  static const String _createFilesIndex =
+      'CREATE INDEX IF NOT EXISTS notes_files ON notes '
+      '(is_dir, size DESC, name_key, name) WHERE $filesWhere';
 
   /// Builds the `notes_recent` index the Home's recently modified tile
   /// (#535) walks, when this file lacks it; nothing when it has it.
@@ -495,6 +518,7 @@ class IndexDatabase extends _$IndexDatabase {
     await db.customStatement(_createCreatedIndex);
     await db.customStatement(_createNameIndex);
     await db.customStatement(_createPinnedIndex);
+    await db.customStatement(_createFilesIndex);
     await db.customStatement(_createTreeIndex);
     await tag_counts.createTagCounts(db);
     await stem_trigrams.createStemTrigrams(db);

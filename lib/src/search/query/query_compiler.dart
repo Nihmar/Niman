@@ -10,6 +10,7 @@
 library;
 
 import 'package:niman/src/db/notes_fts.dart';
+import 'package:niman/src/links/link_kind.dart';
 import 'package:niman/src/search/query/query_filter_sql.dart';
 import 'package:niman/src/search/query/query_stems.dart';
 import 'package:niman/src/search/query/search_order.dart';
@@ -186,7 +187,8 @@ final class CompiledQuery {
         sql:
             'SELECT $_hitColumns, notes.modified, '
             '(SELECT count(*) FROM (SELECT 1 FROM note_links '
-            'WHERE to_note = notes.id LIMIT $mostLinks)) AS links '
+            'WHERE to_note = notes.id AND kind IN ${LinkKind.linksSql} '
+            'LIMIT $mostLinks)) AS links '
             'FROM notes WHERE notes.id IN (${ids.join(', ')})',
         args: const [],
       );
