@@ -35,6 +35,7 @@ block-parser plans followed on 2026-11-26.
 | [dictionary.md](dictionary.md) | Looking up a selected word's meaning in packs built from Wiktionary, downloaded per language: the sources weighed, the owner's decisions, the 35 packs, the engine, the pipeline, the phases (#1379) |
 | [search-rework.md](search-rework.md) | What the search could not do and the plan to fix it in three phases; phase 1, one query language — the grammar's decisions, the filters left out, and what each filter costs at a million notes (#1511, #1502) |
 | [sync.md](sync.md) | Note history and WebDAV sync: the decisions, settled before the code |
+| [sync-server.md](sync-server.md) | A sync server of Niman's own beside WebDAV: what the sync costs today, the options compared, the shape proposed — an evaluation, in the backlog with no plan to implement it |
 | [history-store.md](history-store.md) | The history as objects, deltas and an append-only log, with nothing flushed on a save's path (#1148) |
 | [attachments.md](attachments.md) | The attachment manager: every use of a file in the index, a list and a grid, unused files removed safely, duplicates merged — the plan (#1571) |
 | [home-phone-sizes.md](home-phone-sizes.md) | The Home on a phone: a tile's own width and height, where the two columns put it, the least each kind is useful at, editing in place, what an older build does to the sizes (#535) |

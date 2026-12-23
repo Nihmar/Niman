@@ -711,6 +711,9 @@ isolates, the probe, the queue — runs unchanged. Decided with the user,
   *Test* runs the same probe through a temporary server.
 - **Not done**: S3-compatible storage and a cloud drive's own API.
 
+A server of Niman's own was evaluated later and is in the backlog, with no plan
+to implement it: [sync-server.md](sync-server.md).
+
 #### Skipping unchanged folders (#1492)
 
 On a server whose collection ETags change with the subtree (the probe's
