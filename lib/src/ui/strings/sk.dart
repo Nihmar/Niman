@@ -213,6 +213,10 @@ final class SlovakStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Editor';
   @override
+  String get settingsEditorLook => 'Vzhľad editora';
+  @override
+  String get settingsEditorTidy => 'Upratovanie Markdownu';
+  @override
   String get settingsSectionReminders => 'Pripomienky';
   @override
   String get keyboardShortcutsTitle => 'Klávesové skratky';

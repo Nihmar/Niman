@@ -212,6 +212,10 @@ final class GalicianStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Editor';
   @override
+  String get settingsEditorLook => 'Aspecto do editor';
+  @override
+  String get settingsEditorTidy => 'Arranxo do Markdown';
+  @override
   String get settingsSectionReminders => 'Lembranzas';
   @override
   String get keyboardShortcutsTitle => 'Atallos de teclado';

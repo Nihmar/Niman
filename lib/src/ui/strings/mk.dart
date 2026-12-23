@@ -212,6 +212,10 @@ final class MacedonianStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Уредник';
   @override
+  String get settingsEditorLook => 'Изглед на уредникот';
+  @override
+  String get settingsEditorTidy => 'Средување на Markdown';
+  @override
   String get settingsSectionReminders => 'Подсетници';
   @override
   String get keyboardShortcutsTitle => 'Тастатурски прецици';

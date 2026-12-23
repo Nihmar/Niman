@@ -214,6 +214,10 @@ final class BulgarianStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Редактор';
   @override
+  String get settingsEditorLook => 'Изглед на редактора';
+  @override
+  String get settingsEditorTidy => 'Подреждане на Markdown';
+  @override
   String get settingsSectionReminders => 'Напомняния';
   @override
   String get keyboardShortcutsTitle => 'Клавишни комбинации';

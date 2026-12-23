@@ -184,6 +184,10 @@ final class JapaneseStrings extends Strings {
   @override
   String get settingsSectionEditor => 'エディタ';
   @override
+  String get settingsEditorLook => 'エディタの見た目';
+  @override
+  String get settingsEditorTidy => 'Markdown の整形';
+  @override
   String get settingsSectionReminders => 'リマインダー';
   @override
   String get keyboardShortcutsTitle => 'キーボードショートカット';

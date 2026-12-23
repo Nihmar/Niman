@@ -91,6 +91,10 @@ abstract base class Strings {
   // Settings: the section headings the list is grouped under.
   String get settingsSectionAppearance;
   String get settingsSectionEditor;
+
+  // The Editor area's sections.
+  String get settingsEditorLook;
+  String get settingsEditorTidy;
   String get settingsSectionReminders;
   String get keyboardShortcutsTitle;
 
@@ -128,6 +132,10 @@ abstract base class Strings {
   String get settingsSectionImport;
   String get settingsSectionConvert;
   String get settingsSectionCalendars;
+
+  // Under a settings section: where its rows are kept.
+  String get settingsScopeDevice;
+  String get settingsScopeLibrary;
 
   // Under a settings section: where its rows are kept.
   String get settingsScopeDevice;

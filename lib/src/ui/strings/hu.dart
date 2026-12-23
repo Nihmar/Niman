@@ -209,6 +209,10 @@ final class HungarianStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Szerkesztő';
   @override
+  String get settingsEditorLook => 'A szerkesztő megjelenése';
+  @override
+  String get settingsEditorTidy => 'A Markdown rendbetétele';
+  @override
   String get settingsSectionReminders => 'Emlékeztetők';
   @override
   String get keyboardShortcutsTitle => 'Billentyűparancsok';

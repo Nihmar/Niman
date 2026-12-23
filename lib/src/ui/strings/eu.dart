@@ -208,6 +208,10 @@ final class BasqueStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Erreditorra';
   @override
+  String get settingsEditorLook => 'Erreditorraren itxura';
+  @override
+  String get settingsEditorTidy => 'Markdown txukuntzea';
+  @override
   String get settingsSectionReminders => 'Gogorapenak';
   @override
   String get keyboardShortcutsTitle => 'Teklatu-lasterdarrak';

@@ -215,6 +215,10 @@ final class GermanStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Editor';
   @override
+  String get settingsEditorLook => 'Aussehen des Editors';
+  @override
+  String get settingsEditorTidy => 'Aufräumen des Markdowns';
+  @override
   String get settingsSectionReminders => 'Erinnerungen';
   @override
   String get keyboardShortcutsTitle => 'Tastaturkürzel';

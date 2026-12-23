@@ -208,6 +208,10 @@ final class SwedishStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Editor';
   @override
+  String get settingsEditorLook => 'Editorns utseende';
+  @override
+  String get settingsEditorTidy => 'Uppstädning av Markdown';
+  @override
   String get settingsSectionReminders => 'Påminnelser';
   @override
   String get keyboardShortcutsTitle => 'Tangentbordsgenvägar';

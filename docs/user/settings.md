@@ -54,10 +54,11 @@ on are offered: **Features** and **Help and info**.
   been seen; until then its row is greyed and says so under its name.
 
 Every setting reads the same on both: its name, a line saying what it
-does, and the control under that. A switch flips in place; anything with
-more than two choices shows its current value in a field that opens the
-choices: a drop-down under the field on a desktop, a dialog on a phone
-(#712). A size or a width is a slider: in the row itself on a desktop,
+does, and the control beside them, in a column that stays readable in a wide
+window. A switch flips in place, from a tap anywhere on its row; anything with
+more than two choices shows its current value at the end of the name's line,
+or under the text where both do not fit, and opens the choices: a drop-down
+under the value on a desktop, a dialog on a phone (#712). A size or a width is a slider: in the row itself on a desktop,
 the value at its end and kept when you let go; in a dialog on a phone.
 A row that cannot be used at the moment stays in its place, greyed, and says
 why where its description was: *Turn on “Readable line length” first*.
@@ -134,6 +135,20 @@ place of the exports.
   standing up; a kanban board on its side when its columns fit one row
   of it. A slides note keeps its own 16:9 sheets. The HTML export's page
   asks a printer for the same paper.
+
+### Editor
+
+**Settings → Editor** is in five sections, and says beside each
+heading where its settings are kept. **Editor look** stays on this device:
+the toolbar, the two editors, the text size, the source editor's font, the
+readable line length and the column width, the line numbers, typewriter mode,
+converting HTML on paste and, on a phone or a tablet, the keyboard on opening
+a note. **Writing** (indent width, smart typography, nested checkboxes, the
+properties panel), **Links** (previews, the format, what a move does to them)
+and **Markdown tidying** (on close, and its rules) belong to the library and
+are the same on every device that opens it, with or without a sync.
+**Spelling** has one of each: the switch is this device's, the dictionaries
+are the library's.
 
 ### Catalogs
 
@@ -262,13 +277,14 @@ sync) in `.niman/settings.json`.
 | `exportFolder` | `system` | Where an export's save dialog opens (**Settings → Folders and paths → Export folder**, #1286): `system` (wherever the system opens it) or `library` (this library's folder); see [export](export.md#where-it-lands) for what each platform's dialog takes |
 | `linkUpdate` | `automatic` | What a rename or a move does to the links other notes hold to what moved (**Settings → Editor → Update links after rename or move**): `automatic` rewrites them, `ask` asks once per move how many notes would change and rewrites on a yes, `never` leaves them as written. History, reading positions, settings and the Home follow the move whichever it is (see [links](links.md)) |
 | `weekStart` | `system` | The day every calendar starts the week on (**Settings → Look and reading → First day of the week**): `system` — the system's region's first day, not the app language's (on Linux `LC_ALL`, `LC_TIME`, `LANG`; on Windows the region settings' first day) — or `monday`, `saturday`, `sunday`, the same on every device of the library |
-| `newItemLocation` | `openNoteFolder` | Where new notes and folders go (**Settings → Editor → New notes and folders go to**): `libraryRoot`, or `openNoteFolder` — the folder of the note open at the time, the library root while none is open. One rule for a new note, a new folder, new slides, a voice note, the quick note's *create*, a note from a template, the note a dead link creates and a shared text file imported as a note; the Notes view's own *New* (the phone's **New** sheet, the rail's **New**: always the library root), the tree's *Create … here*, a link that names a path, the journal's folder, list notes (`listNoteFolder`) and web captures (`captureFolder`) do not ask it (see [organization](organization.md#where-new-notes-and-folders-go)). It replaced `missingNoteLocation` (`currentFolder` reads as `openNoteFolder`), which is read when `newItemLocation` is absent and no longer written |
+| `newItemLocation` | `openNoteFolder` | Where new notes and folders go (**Settings → Folders and paths → New notes and folders go to**): `libraryRoot`, or `openNoteFolder` — the folder of the note open at the time, the library root while none is open. One rule for a new note, a new folder, new slides, a voice note, the quick note's *create*, a note from a template, the note a dead link creates and a shared text file imported as a note; the Notes view's own *New* (the phone's **New** sheet, the rail's **New**: always the library root), the tree's *Create … here*, a link that names a path, the journal's folder, list notes (`listNoteFolder`) and web captures (`captureFolder`) do not ask it (see [organization](organization.md#where-new-notes-and-folders-go)). It replaced `missingNoteLocation` (`currentFolder` reads as `openNoteFolder`), which is read when `newItemLocation` is absent and no longer written |
 | `indentWidth` | 2 | Spaces per indent (2–8, clamped) |
 | `newCardsPerDay` | 20 | New flashcards each deck shows per day (**Settings → Study → New cards per day**; 0 = none, up to 1000, clamped). **Reset all reviews…** there, under **Start over**, makes every card of every deck new again; no note changes |
 | `suspendLeeches` | off | Whether a card marked difficult (graded Again eight times after being remembered) is also suspended (**Settings → Study → Suspend difficult cards**) |
 | `tidyOnClose` | true | Tidy the Markdown of a note closed after an edit (**Settings → Editor → Tidy the Markdown on close**); notes over 4 MB are left as they are, and a `type: audio` note's clip document is never tidied |
 | `deleteCarriesNotes` | true | Which answer the delete question emphasises when the file's own notes (annotations, an OCR sidecar) could go with it (#717): the last one given, so the usual choice is one Enter away. The notes are never taken without the question |
 | `cascadeChecklist` | true | Ticking a checklist item ticks the tasks nested under it (**Settings → Editor → Tick nested checkboxes**); clearing a parent leaves its children as they are |
+| `smartTypography` | false | Whether typing sets quotes, dashes and ellipses typographically (**Settings → Editor → Smart typography**, #1469; see [editing](editing.md#smart-typography)) |
 | `searchBooks` | false | Whether the text of the library's PDFs and EPUBs is searched (**Settings → Index and search → Search inside PDFs and books**, #1510): read in the background into a file of its own on each device, deleted when this goes off; the switch syncs, the reading does not. See [search](search.md#pdfs-and-books) |
 | `linkPreview` | true | Whether hovering a link previews the note it points at (**Settings → Editor → Preview links**): a card at the pointer in the read view, with Ctrl (⌘) held in the editor, and a sheet from a long press on a touch screen (see [links](links.md#preview-a-link)) |
 | `frontmatterPanel` | true | Whether a note's frontmatter is drawn as the properties panel above it (**Settings → Editor → Properties panel**): closed until it is opened, away while the note is scrolled past its head. Off, a note is its own text everywhere (see [frontmatter](organization.md)) |
@@ -311,7 +327,6 @@ leave the file at its next write.
 | `typewriter` | false | Keep the line being written in the middle of the editor |
 | `editorAutofocus` | false | Raise the keyboard on note open |
 | `editorToolbar` | "" (= shipped) | Arranged toolbar layout |
-| `smartTypography` | false | Whether typing sets quotes, dashes and ellipses typographically (**Settings → Editor → Smart typography**, #1469; see [editing](editing.md#smart-typography)) |
 | `convertHtmlOnPaste` | false | Whether a plain paste whose clipboard carries a web page's HTML goes in as Markdown (**Settings → Editor → Convert HTML on paste**, #1397); `Ctrl/⌘+Shift+V` then pastes the plain text (see [web capture](web-capture.md#convert-html-on-paste)) |
 | `findOptions` | "" (none on) | The note find bar's options that are on, comma separated: `case`, `regex`, `word`, `preserve` (#1394); flipped on the bar itself |
 | `uiTextScale` | 1.0 | Interface text size (0.8–1.8) |

@@ -215,6 +215,10 @@ final class RomanianStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Editor';
   @override
+  String get settingsEditorLook => 'Aspectul editorului';
+  @override
+  String get settingsEditorTidy => 'Aranjarea Markdown-ului';
+  @override
   String get settingsSectionReminders => 'Mementouri';
   @override
   String get keyboardShortcutsTitle => 'Scurtături de tastatură';

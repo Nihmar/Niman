@@ -210,6 +210,10 @@ final class IcelandicStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Ritari';
   @override
+  String get settingsEditorLook => 'Útlit ritarans';
+  @override
+  String get settingsEditorTidy => 'Tiltekt í Markdown';
+  @override
   String get settingsSectionReminders => 'Minnisbrot';
   @override
   String get keyboardShortcutsTitle => 'Lyklaborðssnarstæður';

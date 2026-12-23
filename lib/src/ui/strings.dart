@@ -192,6 +192,8 @@ final class AppStrings {
   // Settings: the section headings the list is grouped under.
   static String get settingsSectionAppearance => _s.settingsSectionAppearance;
   static String get settingsSectionEditor => _s.settingsSectionEditor;
+  static String get settingsEditorLook => _s.settingsEditorLook;
+  static String get settingsEditorTidy => _s.settingsEditorTidy;
   static String get settingsSectionReminders => _s.settingsSectionReminders;
   static String get keyboardShortcutsTitle => _s.keyboardShortcutsTitle;
 

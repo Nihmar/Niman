@@ -213,6 +213,10 @@ final class FrenchStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Éditeur';
   @override
+  String get settingsEditorLook => 'Aspect de l’éditeur';
+  @override
+  String get settingsEditorTidy => 'Rangement du Markdown';
+  @override
   String get settingsSectionReminders => 'Rappels';
   @override
   String get keyboardShortcutsTitle => 'Raccourcis clavier';

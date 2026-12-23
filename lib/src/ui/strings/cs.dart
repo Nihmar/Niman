@@ -211,6 +211,10 @@ final class CzechStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Editor';
   @override
+  String get settingsEditorLook => 'Vzhled editoru';
+  @override
+  String get settingsEditorTidy => 'Úklid Markdownu';
+  @override
   String get settingsSectionReminders => 'Připomínky';
   @override
   String get keyboardShortcutsTitle => 'Klávesové zkratky';

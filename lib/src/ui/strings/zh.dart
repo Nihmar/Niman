@@ -183,6 +183,10 @@ final class ChineseStrings extends Strings {
   @override
   String get settingsSectionEditor => '编辑器';
   @override
+  String get settingsEditorLook => '编辑器外观';
+  @override
+  String get settingsEditorTidy => '整理 Markdown';
+  @override
   String get settingsSectionReminders => '提醒';
   @override
   String get keyboardShortcutsTitle => '键盘快捷键';

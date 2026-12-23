@@ -6,7 +6,7 @@ import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/strings.dart';
 
-/// The Editor area's spelling rows (T-PP-09): the switch that turns
+/// The Editor area's Spelling section (T-PP-09): the switch that turns
 /// checking on, and the dictionaries it checks against.
 final class SettingsEditorSpelling extends StatelessWidget {
   /// Creates the rows for [spell], set to [dictionaries].
@@ -42,7 +42,11 @@ final class SettingsEditorSpelling extends StatelessWidget {
           ? const SizedBox.shrink()
           : Column(
               mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                // No scope: the switch is this device's, the dictionaries
+                // the library's.
+                SettingsSection(AppStrings.spellCheckTitle),
                 HighlightRow(
                   key: SettingsKeys.spellCheck,
                   child: SettingsSwitchRow(

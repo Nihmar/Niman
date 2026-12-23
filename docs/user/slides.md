@@ -33,7 +33,7 @@ right-click menu, or the command palette. It asks for a name and
 starts with two slides, the second with a point and a speaker note. A new
 presentation made from the phone's **New** sheet or the rail's **New** goes in
 the library root; from the command palette, where the library's setting
-for new notes puts it (**Settings → Editor → New notes and folders go
+for new notes puts it (**Settings → Folders and paths → New notes and folders go
 to**: the library root, or the folder of the open note; see
 [organization](organization.md#where-new-notes-and-folders-go)) — or,
 from a folder's menu, in that folder; move it from the tree if it

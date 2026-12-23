@@ -1,17 +1,16 @@
 /// The building blocks of the settings list.
 ///
-/// Every setting is one shape (issue #172, replacing the 2026-09-08 rows):
-/// its **label**, the **description** under it, and the **control** under
-/// that, stacked in a column capped at [settingsRowMaxWidth]. The
-/// description is read before the control is touched rather than after,
-/// and on a wide window the control sits under its label instead of lost
-/// at the far edge. The phone and the desktop share the shape — a setting
-/// reads the same on both — and there is one row widget per kind of
+/// Every setting is one shape (issue #172): its **label** with the
+/// **description** under it, and the **control** beside them, in a column
+/// capped at [settingsRowMaxWidth]. The cap is what keeps the control by its
+/// label: at the far edge of a wide window it was lost, which is why #172
+/// had put it under the text. The phone and the desktop share the shape — a
+/// setting reads the same on both — and there is one row widget per kind of
 /// control, not one per platform:
 ///
 /// * [SettingsSwitchRow]: a switch, flipped in place;
-/// * [SettingsValueRow]: a field showing the current value, opening the
-///   dialog that changes it — or, with no value, a way to another screen;
+/// * [SettingsValueRow]: the current value, opening the dialog that changes
+///   it — or, with no value, a way to another screen;
 /// * [SettingsActionRow]: something that happens now (export the log);
 /// * [SettingsRowFrame]: the shape itself, and a fact with nothing to
 ///   change (the library's path).
@@ -23,6 +22,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/app_switch.dart';
 import 'package:niman/src/ui/settings_dialogs.dart';
+import 'package:niman/src/ui/settings_row_text.dart';
 import 'package:niman/src/ui/strings.dart';
 
 export 'package:niman/src/ui/settings_dialogs.dart';
@@ -125,11 +125,14 @@ final class SettingsIntro extends StatelessWidget {
   }
 }
 
-/// The shape every settings row shares: [title], [description] under it,
-/// [control] under that, in a column capped at [settingsRowMaxWidth].
+/// The shape every settings row shares: [title] with [description] under it,
+/// and what the row does beside them, in a column capped at
+/// [settingsRowMaxWidth].
 ///
-/// [trailing] sits at the end of the title's line (a navigation row's
-/// chevron). [onTap] makes the whole row a target.
+/// [value] and [trailing] (a chevron) sit on the title's line, the value
+/// under the text when the line is too short for both ([SettingsRowText]).
+/// [end] (a switch) sits beside the title and the description together, and
+/// [control] (a slider) under them. [onTap] makes the whole row a target.
 ///
 /// A row that cannot be used now says why: [disabledNote] greys it, drops
 /// the tap and takes [description]'s place. There is no way to grey a row
@@ -140,8 +143,10 @@ final class SettingsRowFrame extends StatelessWidget {
     required this.title,
     this.description,
     this.warning,
-    this.control,
+    this.value,
     this.trailing,
+    this.end,
+    this.control,
     this.onTap,
     this.disabledNote,
     this.destructive = false,
@@ -161,11 +166,17 @@ final class SettingsRowFrame extends StatelessWidget {
   /// behind a warning icon.
   final String? warning;
 
-  /// What changes the setting, under the text.
-  final Widget? control;
+  /// The current value.
+  final Widget? value;
 
   /// At the end of the title's line.
   final Widget? trailing;
+
+  /// Beside the title and the description.
+  final Widget? end;
+
+  /// What changes the setting, under the text.
+  final Widget? control;
 
   /// A tap anywhere on the row.
   final VoidCallback? onTap;
@@ -173,87 +184,144 @@ final class SettingsRowFrame extends StatelessWidget {
   /// Why the row cannot be used now; null for a row that can.
   final String? disabledNote;
 
+  /// Over and under the text; [end] is a target of its own size and takes
+  /// that room too, so a switch makes no row taller.
+  static const EdgeInsets _textPadding = EdgeInsets.symmetric(vertical: 10);
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final enabled = disabledNote == null;
-    final description = disabledNote ?? this.description;
-    final warning = this.warning;
+    final value = this.value;
     final trailing = this.trailing;
+    final end = this.end;
     final control = this.control;
     // The reason is what the greyed row is read for: it stays legible.
     Widget greyed(Widget child) =>
         enabled ? child : Opacity(opacity: 0.45, child: child);
+    final theme = Theme.of(context);
+    final text = Padding(
+      padding: _textPadding,
+      child: SettingsRowText(
+        title: greyed(
+          Text(
+            title,
+            style: destructive
+                ? theme.textTheme.titleSmall?.copyWith(
+                    color: theme.colorScheme.error,
+                  )
+                : theme.textTheme.titleSmall,
+          ),
+        ),
+        note: _note(theme),
+        value: value == null ? null : greyed(value),
+        trailing: trailing == null ? null : greyed(trailing),
+      ),
+    );
     Widget row = Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Align(
         alignment: AlignmentDirectional.centerStart,
+        heightFactor: 1,
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: settingsRowMaxWidth),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              greyed(
+              if (end == null)
+                text
+              else
                 Row(
                   children: [
-                    Expanded(
-                      child: Text(
-                        title,
-                        style: destructive
-                            ? theme.textTheme.titleSmall?.copyWith(
-                                color: theme.colorScheme.error,
-                              )
-                            : theme.textTheme.titleSmall,
-                      ),
-                    ),
-                    ?trailing,
+                    Expanded(child: text),
+                    const SizedBox(width: 16),
+                    greyed(end),
                   ],
                 ),
-              ),
-              if (description != null) ...[
-                const SizedBox(height: 2),
-                Text(
-                  description,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
+              if (control != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: greyed(control),
                 ),
-              ],
-              if (warning != null) ...[
-                const SizedBox(height: 4),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.warning_amber_outlined,
-                      size: 16,
-                      color: theme.colorScheme.error,
-                    ),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Text(warning, style: theme.textTheme.bodySmall),
-                    ),
-                  ],
-                ),
-              ],
-              if (control != null) ...[
-                const SizedBox(height: 8),
-                greyed(control),
-              ],
             ],
           ),
         ),
       ),
+    );
+    row = ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: kMinInteractiveDimension),
+      child: row,
     );
     if (onTap != null) {
       row = InkWell(onTap: enabled ? onTap : null, child: row);
     }
     return MergeSemantics(child: row);
   }
+
+  /// The description, or the reason in its place, and the warning.
+  Widget? _note(ThemeData theme) {
+    final description = disabledNote ?? this.description;
+    final warning = this.warning;
+    if (description == null && warning == null) return null;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (description != null)
+          Text(
+            description,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        if (warning != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.warning_amber_outlined,
+                  size: 16,
+                  color: theme.colorScheme.error,
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(warning, style: theme.textTheme.bodySmall),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
 }
 
-/// A setting that is on or off: the switch sits under the description,
-/// and a tap anywhere on the row flips it.
+/// What ends a row's title line, in a box of one size: a spinner taking the
+/// chevron's place moves nothing.
+final class _RowEnd extends StatelessWidget {
+  const new chevron() : busy = false;
+
+  const new busy() : busy = true;
+
+  final bool busy;
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: 24,
+    child: busy
+        ? const Padding(
+            padding: EdgeInsets.all(2),
+            child: CircularProgressIndicator(strokeWidth: 2),
+          )
+        : Icon(
+            Icons.chevron_right,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+  );
+}
+
+/// A setting that is on or off: the switch sits beside the text, as on
+/// Features, and a tap anywhere on the row flips it.
 final class SettingsSwitchRow extends StatelessWidget {
   /// Creates the row for [title], currently [value].
   const new({
@@ -287,7 +355,7 @@ final class SettingsSwitchRow extends StatelessWidget {
       description: description,
       disabledNote: disabledNote,
       onTap: () => onChanged(!value),
-      control: AppSwitch(
+      end: AppSwitch(
         value: value,
         onChanged: disabledNote == null ? onChanged : null,
       ),
@@ -297,10 +365,10 @@ final class SettingsSwitchRow extends StatelessWidget {
 
 /// A setting with a current value, tapped to change it.
 ///
-/// [value] is shown in a field under the description, the way a drop-down
-/// reads; the tap opens the dialog that changes it. A null [value] makes
-/// it a way to another screen instead: a chevron on the title's line and
-/// no field.
+/// [value] reads at the end of the title's line, before the chevron, or
+/// under the text when it does not fit there; the tap opens the dialog that
+/// changes it. A null [value] makes it a way to another screen: the chevron
+/// alone.
 final class SettingsValueRow extends StatelessWidget {
   /// Creates a row for [title] currently reading [value].
   const new({
@@ -340,11 +408,11 @@ final class SettingsValueRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final value = this.value;
-    // The field's place on screen, for a pointer's drop-down to open
-    // under (#712), whichever part of the row was clicked.
-    BuildContext? field;
+    // The value's place on screen, for a pointer's drop-down to open under
+    // (#712), whichever part of the row was clicked.
+    BuildContext? shown;
     void tap() {
-      final at = field == null || !field!.mounted ? null : menuAnchorOf(field!);
+      final at = shown == null || !shown!.mounted ? null : menuAnchorOf(shown!);
       anchorSettingsChoice(
         at == null ? null : Rect.fromLTWH(at.left, at.bottom, at.width, 0),
       );
@@ -357,18 +425,51 @@ final class SettingsValueRow extends StatelessWidget {
       warning: warning,
       disabledNote: disabledNote,
       onTap: value == null ? onTap : tap,
-      trailing: value == null ? const Icon(Icons.chevron_right) : null,
-      control: value == null
+      trailing: const _RowEnd.chevron(),
+      value: value == null
           ? null
           : Builder(
               builder: (context) {
-                field = context;
-                return _ValueField(
-                  value: value,
-                  badge: badge,
-                  onTap: disabledNote == null ? tap : null,
-                );
+                shown = context;
+                return _RowValue(value: value, badge: badge);
               },
+            ),
+    );
+  }
+}
+
+/// A row's current value and the word after it, read as the value of the
+/// row's one semantics node rather than as part of its name.
+final class _RowValue extends StatelessWidget {
+  const new({required this.value, this.badge});
+
+  final String value;
+  final String? badge;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final muted = theme.colorScheme.onSurfaceVariant;
+    final badge = this.badge;
+    final text = Text(
+      value,
+      style: theme.textTheme.bodyMedium?.copyWith(color: muted),
+    );
+    return Semantics(
+      value: badge == null ? value : '$value, $badge',
+      excludeSemantics: true,
+      child: badge == null
+          ? text
+          : Wrap(
+              spacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                text,
+                Text(
+                  badge,
+                  style: theme.textTheme.labelMedium?.copyWith(color: muted),
+                ),
+              ],
             ),
     );
   }
@@ -415,71 +516,7 @@ final class SettingsActionRow extends StatelessWidget {
       disabledNote: disabledNote,
       destructive: destructive,
       onTap: busy ? null : onTap,
-      trailing: busy
-          ? const SizedBox(
-              width: 20,
-              height: 20,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            )
-          : const Icon(Icons.chevron_right),
-    );
-  }
-}
-
-/// The current value in a bordered field, as a drop-down reads.
-final class _ValueField extends StatelessWidget {
-  const new({required this.value, required this.onTap, this.badge});
-
-  final String value;
-  final String? badge;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final badge = this.badge;
-    return ConstrainedBox(
-      constraints: const BoxConstraints(minWidth: 240),
-      child: OutlinedButton(
-        onPressed: onTap,
-        style: OutlinedButton.styleFrom(
-          alignment: AlignmentDirectional.centerStart,
-          padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 8, 0),
-          minimumSize: const Size(0, 40),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
-          foregroundColor: theme.colorScheme.onSurface,
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Flexible(
-              child: Text(
-                value,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.bodyMedium,
-              ),
-            ),
-            if (badge != null) ...[
-              const SizedBox(width: 8),
-              Flexible(
-                child: Text(
-                  badge,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ),
-            ],
-            const SizedBox(width: 8),
-            Icon(
-              Icons.expand_more,
-              size: 20,
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ],
-        ),
-      ),
+      trailing: busy ? const _RowEnd.busy() : const _RowEnd.chevron(),
     );
   }
 }

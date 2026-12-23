@@ -211,6 +211,10 @@ final class DutchStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Editor';
   @override
+  String get settingsEditorLook => 'Uiterlijk van de editor';
+  @override
+  String get settingsEditorTidy => 'Markdown opruimen';
+  @override
   String get settingsSectionReminders => 'Herinneringen';
   @override
   String get keyboardShortcutsTitle => 'Sneltoetsen';

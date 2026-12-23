@@ -213,6 +213,10 @@ final class SpanishStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Editor';
   @override
+  String get settingsEditorLook => 'Aspecto del editor';
+  @override
+  String get settingsEditorTidy => 'Orden del Markdown';
+  @override
   String get settingsSectionReminders => 'Recordatorios';
   @override
   String get keyboardShortcutsTitle => 'Atajos de teclado';

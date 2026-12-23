@@ -213,6 +213,10 @@ final class LithuanianStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Redaktorius';
   @override
+  String get settingsEditorLook => 'Redaktoriaus išvaizda';
+  @override
+  String get settingsEditorTidy => 'Markdown tvarkymas';
+  @override
   String get settingsSectionReminders => 'PrimINIMAI';
   @override
   String get keyboardShortcutsTitle => 'Klaviatūros santraupos';

@@ -214,6 +214,10 @@ final class SlovenianStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Urejevalnik';
   @override
+  String get settingsEditorLook => 'Videz urejevalnika';
+  @override
+  String get settingsEditorTidy => 'Pospravljanje Markdowna';
+  @override
   String get settingsSectionReminders => 'Opomniki';
   @override
   String get keyboardShortcutsTitle => 'Bližnjice';

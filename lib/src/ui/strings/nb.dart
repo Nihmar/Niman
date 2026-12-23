@@ -208,6 +208,10 @@ final class NorwegianStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Editor';
   @override
+  String get settingsEditorLook => 'Editorens utseende';
+  @override
+  String get settingsEditorTidy => 'Opprydding i Markdown';
+  @override
   String get settingsSectionReminders => 'Påminnelser';
   @override
   String get keyboardShortcutsTitle => 'Tastaturforkortelser';

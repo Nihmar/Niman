@@ -213,6 +213,10 @@ final class UkrainianStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Редактор';
   @override
+  String get settingsEditorLook => 'Вигляд редактора';
+  @override
+  String get settingsEditorTidy => 'Упорядкування Markdown';
+  @override
   String get settingsSectionReminders => 'Нагадування';
   @override
   String get keyboardShortcutsTitle => 'Комбінації клавіш';

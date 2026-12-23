@@ -209,6 +209,10 @@ final class AlbanianStrings extends Strings {
   @override
   String get settingsSectionEditor => 'Redaktues';
   @override
+  String get settingsEditorLook => 'Pamja e redaktuesit';
+  @override
+  String get settingsEditorTidy => 'Rregullimi i Markdown-it';
+  @override
   String get settingsSectionReminders => 'Kujtesat';
   @override
   String get keyboardShortcutsTitle => 'Shkurtoret e tastaturës';
@@ -346,7 +350,7 @@ final class AlbanianStrings extends Strings {
   @override
   String get spellCheckTooltip => 'Kontrolli i shkrimit';
   @override
-  String get spellCheckTitle => 'Shkrim';
+  String get spellCheckTitle => 'Drejtshkrim';
   @override
   String get spellCheckEmpty => 'Nuk ka gabime shkrimi.';
   @override
