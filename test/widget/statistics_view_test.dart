@@ -370,6 +370,29 @@ void main() {
       expect(inTotal('words', '5'), findsOneWidget);
     });
 
+    testWidgets('a file that cannot be read leaves what was counted', (
+      tester,
+    ) async {
+      var reads = 0;
+      await pump(
+        tester,
+        FakeLibraryActivity(choice: const ActivityChoice()),
+        read: (_, _) async => ++reads == 2
+            ? throw const FileSystemException('held')
+            : FileActivity(tasks: {_today: reads}),
+      );
+      expect(inTotal('tasks', '1'), findsOneWidget);
+      for (final (read, shown) in [(2, '1'), (3, '3')]) {
+        tab
+          ..value = ShellTab.files
+          ..value = ShellTab.statistics;
+        await tester.pumpAndSettle();
+        expect(reads, read);
+        expect(tester.takeException(), isNull);
+        expect(inTotal('tasks', shown), findsOneWidget);
+      }
+    });
+
     testWidgets('fits large text', (tester) async {
       tester.platformDispatcher.textScaleFactorTestValue = 2;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);

@@ -8,6 +8,7 @@ import 'package:niman/src/activity/activity_totals.dart';
 import 'package:niman/src/activity/file_activity.dart';
 import 'package:niman/src/activity/library_activity.dart';
 import 'package:niman/src/activity/statistics_period.dart';
+import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/week_start.dart';
 import 'package:niman/src/journal/journal_settings.dart';
@@ -65,6 +66,8 @@ final class StatisticsView extends StatefulWidget {
 }
 
 final class _StatisticsViewState extends State<StatisticsView> {
+  static const AppLogger _log = AppLogger(name: 'statistics');
+
   late final LibraryActivity? _activity =
       widget.session.librarySettings.activity;
   late final ValueListenable<Features> _features =
@@ -149,12 +152,21 @@ final class _StatisticsViewState extends State<StatisticsView> {
 
   Future<void> _count() async {
     final counting = ++_counting;
-    final (files, recorded) = await (
-      widget.readFiles(widget.session, _features.value),
-      _activity?.days() ?? Future.value(const <DateTime, ActivityTotals>{}),
-    ).wait;
+    final ActivityHistory history;
+    try {
+      final (files, recorded) = await (
+        widget.readFiles(widget.session, _features.value),
+        _activity?.days() ?? Future.value(const <DateTime, ActivityTotals>{}),
+      ).wait;
+      history = ActivityHistory.of(files, recorded);
+    } on Object catch (error) {
+      // A file held by something else, a library that is closing: the page
+      // keeps what it had, and counts again when it comes back.
+      _log.warning('the statistics could not be counted: $error');
+      return;
+    }
     if (!mounted || counting != _counting) return;
-    setState(() => _history = ActivityHistory.of(files, recorded));
+    setState(() => _history = history);
   }
 
   /// Asks what to record, in a library that was never asked.
